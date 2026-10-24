@@ -20,6 +20,7 @@ It reads two files, made beforehand with plain commands:
   * ``--diff``: ``git -C <canopy> diff -U0 <old> <new> -- <paths>``;
   * ``--text``: the markdown to scan.
 
+<<<<<<< HEAD
 A reference is a backticked ``<file>:<a>[-<b>]``, or a bare ``:<a>[-<b>]`` that inherits the file of the last
 ``<file>:<a>`` reference in the same paragraph (a blank line or a new top-level bullet ends a paragraph). A reference followed, in the
 same parenthesis, by `` at `<rev>` `` with a revision other than ``--old-label`` is listed as SKIPPED: it was
@@ -31,12 +32,26 @@ SKIPPED, UNKNOWN-FILE, NOFILE for a bare reference with no ``<file>:<a>`` refere
 or PORT for a bare reference that is one of the arc's service ports), the new range when one exists, and 60
 characters of context either side. The file attribution is a heuristic, not a parser of the
 prose: a row's file and revision are to be read against its context, and a NOFILE row by hand.
+=======
+A reference is a backticked ``<file>:<a>[-<b>]``, or a bare ``:<a>[-<b>]`` that inherits the last file named
+in the same paragraph (a blank line or a new top-level bullet ends a paragraph). A reference followed, in the
+same parenthesis, by `` at `<rev>` `` with a revision other than ``--old-label`` is listed as SKIPPED: it was
+read at another commit and is not this tool's to move. A file the diff does not name is UNCHANGED between the
+two commits, so its lines stand.
+
+For each reference it prints one JSON line: the file, the old range, the status (MOVED, UNCHANGED, TOUCHED,
+SKIPPED or UNKNOWN-FILE), the new range when one exists, and 60 characters of context either side.
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 
     python3 util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py --diff D --text T [--old-label 25c5c887] [--self-test]
 
 ``--self-test`` runs known answers for the hunk arithmetic (an insertion, a deletion, a replacement, a line
+<<<<<<< HEAD
 inside a hunk) and for the scan (an inherited file, a NOFILE reference, a port, a bare reference read at another
 revision, a reference after a double-backticked span), and exits 0 only if every one passes.
+=======
+inside a hunk) and exits 0 only if every one passes.
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 """
 import argparse
 import json
@@ -50,8 +65,11 @@ SPAN = re.compile(r"`([^`]+)`")
 NAMED = re.compile(r"([\w./-]+\.(?:py|md|js|yaml|yml|toml|txt|lock|cfg|ini)):(\d+)(?:-(\d+))?")
 BARE = re.compile(r"(?<![\w.]):(\d+)(?:-(\d+))?")
 QUALIFIER = re.compile(r"^[^;)]{0,40}?\bat\s+`([^`]+)`")
+<<<<<<< HEAD
 # The arc's service ports: the trio (8051, 8101, 8202) and the verify legs (8052, 8053, 8058, 8059).
 KNOWN_PORTS = {8051, 8052, 8053, 8058, 8059, 8101, 8202}
+=======
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 
 
 def parse_diff(text):
@@ -111,9 +129,12 @@ def scan(text, hunks, old_label):
     rows = []
     paths = list(hunks)
     for para in re.split(r"\n\s*\n|\n(?=- )", text):
+<<<<<<< HEAD
         # A double-backticked span (``x``) would shift the single-backtick pairing for the rest of the paragraph and
         # hide its references (round 2 of Phase 16's review, Lane 16P-R2A, found three hidden that way).
         para = re.sub(r"``([^`]+)``", r"`\1`", para)
+=======
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
         last_file = None
         for span in SPAN.finditer(para):
             body = span.group(1)
@@ -121,12 +142,16 @@ def scan(text, hunks, old_label):
             q = QUALIFIER.match(after)
             rev = q.group(1) if q else None
             for m in re.finditer(r"%s|%s" % (NAMED.pattern, BARE.pattern), body):
+<<<<<<< HEAD
                 ctx_lo = max(0, span.start() - 60)
+=======
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
                 if m.group(1):
                     fname, a, b = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
                     last_file = fname
                 elif last_file is not None and m.group(4):
                     fname, a, b = last_file, int(m.group(4)), int(m.group(5) or m.group(4))
+<<<<<<< HEAD
                 elif m.group(4):
                     # A bare reference with no file:line reference before it in its paragraph: reported, never dropped
                     # (round 1 of Phase 16's review, Lane 16P-A, found twelve such references the first version skipped).
@@ -138,6 +163,11 @@ def scan(text, hunks, old_label):
                     continue
                 else:
                     continue
+=======
+                else:
+                    continue
+                ctx_lo = max(0, span.start() - 60)
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
                 row = {"file": fname, "old": [a, b], "rev": rev or old_label,
                        "context": " ".join(para[ctx_lo:span.end() + 60].split())}
                 if rev and rev != old_label:
@@ -182,6 +212,7 @@ def self_test():
     rng = map_range(hunks, 9, 12)
     if rng != (None, True):
         bad.append(("range 9-12 across an insertion", (None, True), rng))
+<<<<<<< HEAD
     # The scan: an inherited file, a bare reference with no file before it, a port, and a reference read elsewhere.
     text = (
         "A claim (`dashboard_manager.py:11`, `:25`) holds.\n\n"
@@ -204,6 +235,11 @@ def self_test():
         print("FAIL", b)
     total = len(cases) + 3
     print("self-test:", "PASS" if not bad else "FAIL", f"({total - len(bad)} of {total})")
+=======
+    for b in bad:
+        print("FAIL", b)
+    print("self-test:", "PASS" if not bad else "FAIL", f"({len(cases) + 2 - len(bad)} of {len(cases) + 2})")
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
     return 0 if not bad else 1
 
 

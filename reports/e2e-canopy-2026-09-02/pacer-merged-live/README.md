@@ -1,11 +1,14 @@
 # Live checks of canopy#731 on its merge (F-CANOPY-055, -058, -068) — 2026-10-10
 
+<<<<<<< HEAD
 > **2026-10-23:** this README was written for the Linux host's local Phase 12, which never landed. On `main` these
 > files are the evidence of Phase 16 of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`, and the
 > numbering moved: "the ledger's Phase 12" below is that ledger's Phase 16, its F-CANOPY-069 to -072 are F-CANOPY-070
 > to -073 there (that ledger's F-CANOPY-069 is a different finding). Phase 16's "The local names, mapped" has the
 > table.
 
+=======
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 canopy#731 merged on 2026-10-09 as `25c5c887`. The live checks before the merge (`../pacer-live/`) served the
 branch, never the merge: two runs on an uncommitted tree recorded by no hash, one on commit 2's tree and one on
 `2689a207`. These run on the merge itself, and on its first parent `4f69524b` as the control, so each A/B pair

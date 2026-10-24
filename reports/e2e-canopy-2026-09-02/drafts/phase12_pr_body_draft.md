@@ -1,8 +1,11 @@
+<<<<<<< HEAD
 > **2026-10-23: never opened.** This was the body drafted for the Linux host's local Phase 12, which was ported onto
 > `main` as Phase 16 of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` instead. Its F-CANOPY-069
 > to -072 are that ledger's F-CANOPY-070 to -073, and its items 27, 28 and 29 are done (canopy 0.9.0), item 35 and item
 > 36. Kept as a record of the review; do not open it.
 
+=======
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 ## Summary
 
 The canopy E2E evidence ledger's **Phase 12** (`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`) records canopy#731, the request/ack pacer for canopy's top status bar and metrics store, and closes the three findings it fixes:

@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 # Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
+=======
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 7 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R7B.YMiD9P/extract.py
@@ -14,11 +17,18 @@
 """Lane 12-R7B: extract round-6 artifacts from the juniper-ml worktree object store (read-only)."""
 import os
 import subprocess
+<<<<<<< HEAD
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 os.environ["TMPDIR"] = SCR
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+=======
+
+SCR = os.path.dirname(os.path.abspath(__file__))
+os.environ["TMPDIR"] = SCR
+WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 
 FILES = {
     "ledger_r6.md": ("edf8984a", "notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md"),

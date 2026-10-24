@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 # Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
+=======
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 6 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R6A.EYWGbA/scripts/cmp_archive.py
@@ -16,7 +19,11 @@ import subprocess
 from pathlib import Path
 
 S = Path(__file__).resolve().parent.parent
+<<<<<<< HEAD
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+=======
+WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 env = dict(os.environ, TMPDIR=str(S))
 rebuilt = sorted((S / "rebuild/util/ad-hoc").glob("2026-10-10_phase12_r5_*.py"))
 ls = subprocess.run(["git", "-C", WT, "ls-tree", "--name-only", "3e755469", "util/ad-hoc/"], capture_output=True, text=True, env=env).stdout.split()
