@@ -44,9 +44,14 @@ How the transcript is read (``…_shim.py`` wraps ``store.dispatch``):
   flagged AMBIGUOUS, its pairing a guess (round 2 of Phase 11's review, Lane 11-R2B). There are none in the
   2026-10-05 runs. A lane change logged only by a non-thunk record would be missing from the innermost timeline;
   the report counts alternation breaks and exits 2 if there is any. A disable and the enable after it, both
-  logged only so, leave no break and are not caught, and ``--self-test`` does not check for a break (round 3 of
-  Phase 11's review, Lanes 11-R3A and 11-R3B). In the 2026-10-05 runs a walk of the records in push order
-  finds the same changes as this selection (Lanes 11-R2A and 11-R3A).
+  logged only so, leave no break (round 3 of Phase 11's review, Lanes 11-R3A and 11-R3B), so the report also
+  walks the records in push order (``push_order_walk``), compares the walk's changes with the type selection's,
+  and exits 2 on any difference, and ``--self-test`` refuses a transcript with either (item 24's repair, made in
+  round 1 of Phase 12's review; until then this file had neither). On every census v2 transcript in
+  ``reports/e2e-canopy-2026-09-02/`` when it was added (the two 2026-10-05 runs, the four on canopy#731's branch,
+  and Phase 12's five) the walk finds the same changes as the selection, in the same order: 617 and 610 in the
+  2026-10-05 runs, 713 on the parent ``4f69524b``'s training demo leg, 571 on its trio leg's same-day control, and
+  3 in each pacer run.
 
 What it prints:
 
@@ -63,20 +68,26 @@ How it could have come out otherwise: if an evicted request's completion did NOT
 would occur while its successor was in flight except the successor's own, and every row of the ``evictions``
 table would read ``late release: none``; a run of evictions would then need a new trigger for each eviction.
 A fire on a lane that really was disabled for the whole threshold would read ``enabled in prior 30 s: 0 ms``.
-``--self-test`` builds both cases from the transcript itself and checks that this reader reports them, and three
+``--self-test`` builds both cases from the transcript itself and checks that this reader reports them, and five
 more: one late release dropped, and every late release with an answered successor shifted into that successor's
-own window (in each, exactly the affected evictions must change, to "none", and no other pairing may move); and
-one release moved into the flight after the next eviction, with that eviction's own release dropped, which must
-be flagged AMBIGUOUS.
+own window (in each, exactly the affected evictions must change, to "none", and no other pairing may move); one
+release moved into the flight after the next eviction, with that eviction's own release dropped, which must be
+flagged AMBIGUOUS; the first disable and its enable re-typed as non-thunk records, which the alternation count
+cannot see and the push-order walk must name; and one innermost record dropped, which the report must flag both
+ways and ``--self-test`` must refuse. A case the transcript cannot build ("cannot run") fails the self-test: on
+the parent's training demo leg, (b) and (e) cannot run (no disabled episode past the threshold, no eviction run).
 
 Usage:
     python3 <this file> <transcript.json> [--own-ms 100] [--strand-ms 30000] [--write-ms 2]
-    python3 <this file> <transcript.json> --self-test   # five known-answer mutations; exit 0 only if all pass
+    python3 <this file> <transcript.json> --self-test   # seven known-answer mutations; exit 0 only if all pass,
+                                                        # 2 if the transcript itself breaks alternation or the walk
 """
 
 import argparse
 import bisect
+import contextlib
 import copy
+import io
 import json
 import sys
 from pathlib import Path
@@ -103,6 +114,51 @@ def alternation_breaks(lane_log):
     """Innermost records whose ``before`` is not the previous innermost record's ``after``."""
     inner = sorted(((t, i, before, after) for i, (t, before, after, types) in enumerate(lane_log) if types in ("", "SET_LAYOUT")), key=lambda x: (x[0], x[1]))
     return sum(1 for a, b in zip(inner, inner[1:]) if b[2] != a[3])
+
+
+def push_order_walk(lane_log):
+    """Each lane change, found by walking the records in PUSH order (the array's order): ``[(i, t, after)]``.
+
+    The shim reads ``before`` at a dispatch's entry and ``after`` at its exit, and pushes the record after the
+    dispatch returns, so a change's innermost record is pushed before every enclosing record that logs it again.
+    Walked in that order from the first record's ``before``, a record whose ``before`` equals the state so far is a
+    new change, and any other record re-logs a change already seen. The walk reads no record's type, so it finds a
+    change that only a non-thunk record carries, which the type selection (``lane_timeline``) cannot see (round 3
+    of Phase 11's review, Lanes 11-R3A and 11-R3B; the walk is the one Lanes 11-R2A and 11-R4A wrote from the
+    shim's JavaScript).
+    """
+    out, state = [], lane_log[0][1] if lane_log else None
+    for i, (t, before, after, _types) in enumerate(lane_log):
+        if before == state:
+            out.append((i, t, after))
+            state = after
+    return out
+
+
+def push_order_differences(lane_log):
+    """Where the push-order walk and the type selection disagree, by record index.
+
+    ``only_walk``: changes only a non-thunk record carries, missing from ``lane_timeline``; a disable and the enable
+    after it, both logged only so, leave no alternation break, so only this catches them. ``only_types``: selected
+    records the walk reads as re-logs (a thunk enclosing another), which ``lane_timeline`` would read as changes at
+    their earlier entry times. ``order_same``: whether the records both select are changes in the same order. Any
+    difference makes every lane timing in the report unreliable: the report exits 2 and ``--self-test`` refuses
+    (item 24's repair, owed since round 3 of Phase 11's review and made in round 1 of Phase 12's, Lanes 12-B1 and
+    12-B2).
+    """
+    walk = [i for i, _t, _after in push_order_walk(lane_log)]
+    typed = [i for _t, i in sorted((t, i) for i, (t, _b, _a, types) in enumerate(lane_log) if types in ("", "SET_LAYOUT"))]
+    both = set(walk) & set(typed)
+    return {
+        "walk_changes": len(walk),
+        "only_walk": sorted(set(walk) - set(typed)),
+        "only_types": sorted(set(typed) - set(walk)),
+        "order_same": [i for i in walk if i in both] == [i for i in typed if i in both],
+    }
+
+
+def push_order_difference_count(diff):
+    return len(diff["only_walk"]) + len(diff["only_types"]) + (0 if diff["order_same"] else 1)
 
 
 def disabled_episodes(timeline):
@@ -229,7 +285,9 @@ def analyze(d, own_ms=100, strand_ms=30000, write_ms=2):
                 "episode_ms": t - ep_start if ep_start is not None else None,
                 "enabled_ms": en,
                 "last_enabled_ms": t - last if last is not None else None,
-                "in_flight": cur and (cur["id"], cur["end"], cur["tEnd"] - t),
+                # A request still open at the census's close has no end; one was in flight at a fire on the parent's
+                # same-day control run (round 1 of Phase 12's review), where this first raised a TypeError.
+                "in_flight": cur and (cur["id"], cur["end"], cur["tEnd"] - t if cur["tEnd"] is not None else None),
             }
         )
     by_ev = {x["evicted"]: x for x in late}
@@ -238,6 +296,7 @@ def analyze(d, own_ms=100, strand_ms=30000, write_ms=2):
     return {
         "served_sha": d.get("served_sha"),
         "alternation_breaks": alternation_breaks(raw["lane"]),
+        "push_order": push_order_differences(raw["lane"]),
         "episodes": len(episodes),
         "episode_median_ms": sorted(episodes)[len(episodes) // 2] if episodes else None,
         "req_times": {r["id"]: (r["tW"], r["tEnd"], r["end"]) for r in reqs},
@@ -257,6 +316,14 @@ def report(res, strand_ms):
     if res["alternation_breaks"]:
         print("!! ALTERNATION BREAKS: a lane change was logged only by a non-thunk record, so the innermost timeline is "
               "incomplete and every lane timing below is unreliable (exit status 2)")
+    po = res["push_order"]
+    print(
+        f"lane, push-order walk: {po['walk_changes']} changes; against the type selection: {len(po['only_walk'])} only in the walk "
+        f"{po['only_walk'][:10]}, {len(po['only_types'])} only in the selection {po['only_types'][:10]}, same order {po['order_same']}"
+    )
+    if push_order_difference_count(po):
+        print("!! PUSH-ORDER DIFFERENCE: the type selection does not read the lane's changes as the push-order walk does, "
+              "so the innermost timeline is incomplete or backdated and every lane timing below is unreliable (exit status 2)")
     ambiguous = [x for x in res["late"] if x["ambiguous_with"]]
     print(f"late releases with more than one pending evicted request (pairing a guess): {len(ambiguous)}")
     for x in ambiguous:
@@ -293,8 +360,19 @@ def report(res, strand_ms):
 
 
 def self_test(d, args) -> int:
-    """Five mutated copies of the transcript, each with a known answer, so this reader is shown able to fail."""
+    """Seven mutated copies of the transcript, each with a known answer, so this reader is shown able to fail.
+
+    It refuses (exit 2) a transcript whose lane records already break alternation or differ from the push-order
+    walk, since every known answer below is read off that timeline (item 24; round 3 of Phase 11's review found it
+    did not, Lane 11-R3B).
+    """
     base = analyze(d, args.own_ms, args.strand_ms, args.write_ms)
+    if base["alternation_breaks"] or push_order_difference_count(base["push_order"]):
+        print(
+            f"self-test REFUSED: the transcript's lane records have {base['alternation_breaks']} alternation breaks and "
+            f"{push_order_difference_count(base['push_order'])} push-order differences; no known answer can be read off its timeline"
+        )
+        return 2
     ok = True
     # (a) A renderer whose evicted completions did NOT release: drop every late release from the lane log.
     late_t = {x["release_ms"] for x in base["late"]}
@@ -384,6 +462,40 @@ def self_test(d, args) -> int:
         e_ok = False
         print("self-test (e) no late release whose successor was evicted in this transcript; cannot run")
     ok &= e_ok
+    lane = d["raw"]["lane"]
+    inner = [i for _t, i in sorted((rec[0], i) for i, rec in enumerate(lane) if rec[3] in ("", "SET_LAYOUT"))]
+    first_dis = next((i for i in inner if lane[i][1] is False and lane[i][2] is True and lane[i][3] == ""), None)
+    its_en = next((i for i in inner if first_dis is not None and lane[i][0] >= lane[first_dis][0] and lane[i][1] is True and lane[i][2] is False and lane[i][3] == ""), None)
+    # (f) A disable and the enable after it, both carried only by non-thunk records (Lane 11-R3B's case): re-type the
+    # first innermost pair. The alternation count cannot see it; the push-order walk must name exactly those two.
+    if first_dis is not None and its_en is not None:
+        m = copy.deepcopy(d)
+        for i in (first_dis, its_en):
+            m["raw"]["lane"][i][3] = "Callbacks.Mutated"
+        rf = analyze(m, args.own_ms, args.strand_ms, args.write_ms)
+        f_ok = rf["alternation_breaks"] == 0 and rf["push_order"]["only_walk"] == sorted([first_dis, its_en]) and not rf["push_order"]["only_types"]
+        print(f"self-test (f) records {first_dis} and {its_en} re-typed as non-thunk: alternation breaks {rf['alternation_breaks']}, only in the walk {rf['push_order']['only_walk']} -> {f_ok}")
+    else:
+        f_ok = False
+        print("self-test (f) no innermost disable followed by an enable in this transcript; cannot run")
+    ok &= f_ok
+    # (g) One innermost record lost: the report must count a break and a push-order difference, and --self-test must
+    # refuse the copy (exit 2).
+    if first_dis is not None:
+        m = copy.deepcopy(d)
+        del m["raw"]["lane"][first_dis]
+        rg = analyze(m, args.own_ms, args.strand_ms, args.write_ms)
+        with contextlib.redirect_stdout(io.StringIO()):
+            refused = self_test(m, args) == 2
+        g_ok = rg["alternation_breaks"] > 0 and push_order_difference_count(rg["push_order"]) > 0 and refused
+        print(
+            f"self-test (g) record {first_dis} dropped: alternation breaks {rg['alternation_breaks']}, push-order differences "
+            f"{push_order_difference_count(rg['push_order'])}, --self-test refuses the copy {refused} -> {g_ok}"
+        )
+    else:
+        g_ok = False
+        print("self-test (g) no innermost disable in this transcript; cannot run")
+    ok &= g_ok
     print("SELF-TEST PASS" if ok else "SELF-TEST FAIL")
     return 0 if ok else 1
 
@@ -394,14 +506,14 @@ def main() -> int:
     ap.add_argument("--own-ms", type=int, default=100, help="a release followed by the in-flight request's own A within this is its OWN release")
     ap.add_argument("--strand-ms", type=int, default=30000, help="the watchdog's threshold (METRICS_STORE_STRAND_TIMEOUT_MS)")
     ap.add_argument("--write-ms", type=int, default=2, help="a thunk True -> False this close to a fire or a gate write is that write")
-    ap.add_argument("--self-test", action="store_true", help="run the five known-answer mutations instead of the report")
+    ap.add_argument("--self-test", action="store_true", help="run the seven known-answer mutations instead of the report")
     args = ap.parse_args()
     d = json.loads(Path(args.transcript).read_text(encoding="utf-8"))
     if args.self_test:
         return self_test(d, args)
     res = analyze(d, args.own_ms, args.strand_ms, args.write_ms)
     report(res, args.strand_ms)
-    return 2 if res["alternation_breaks"] else 0
+    return 2 if res["alternation_breaks"] or push_order_difference_count(res["push_order"]) else 0
 
 
 if __name__ == "__main__":

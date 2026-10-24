@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 1 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, lane12B2.PE50ln/extract_files.py
+# Written by Lane 12-B2 (analysis review, adversarial on universal claims and omissions), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round1.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Extract named files from a frozen commit of the juniper-ml worktree into one scratch directory (read-only git show)."""
+import os
+import subprocess
+import sys
+
+W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+COMMIT = sys.argv[1]
+OUT = sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+for n in sys.argv[3:]:
+    data = subprocess.run(["git", "-C", W, "show", f"{COMMIT}:{n}"], check=True, capture_output=True).stdout
+    dest = os.path.join(OUT, os.path.basename(n))
+    with open(dest, "wb") as fh:
+        fh.write(data)
+    print(len(data), dest)

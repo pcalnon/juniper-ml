@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 9 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, lane12R9B.Bc7AbP/bin/inj.py
+# Written by Lane 12-R9B (analysis review, adversarial, on round 8's corrections), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round9.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Read the failure-injection run 1 JSON (git blob) and print each injection's leg, lane, kind and gap."""
+import json
+import os
+import subprocess
+
+WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = "reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_failure_injection.json"
+raw = subprocess.run(["git", "-C", WT, "show", "2c7fdd57:" + P], capture_output=True, check=True).stdout
+d = json.loads(raw)
+print("top keys", list(d.keys())[:20])
+
+
+def walk(o, path=""):
+    if isinstance(o, dict):
+        keys = set(o.keys())
+        if {"kind"} & keys or {"failure"} & keys:
+            print(path, {k: o[k] for k in o if not isinstance(o[k], (dict, list))})
+        for k, v in o.items():
+            walk(v, path + "/" + str(k))
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            walk(v, path + "[%d]" % i)
+
+
+walk(d)

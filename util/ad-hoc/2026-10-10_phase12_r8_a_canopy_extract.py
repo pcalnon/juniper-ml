@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 8 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, lane12R8A.KEhEbh/bin/canopy_extract.py
+# Written by Lane 12-R8A (measurement re-creation, on round 7's corrections), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round8.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Extract canopy files from its object store (no fetch) into <scratch>/canopy/<rev>/<path>.
+
+Usage: canopy_extract.py <dest_root> <rev> <path> [<path> ...]
+"""
+import os
+import subprocess
+import sys
+
+C = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+
+
+def main():
+    dest, rev = sys.argv[1], sys.argv[2]
+    for p in sys.argv[3:]:
+        out = subprocess.run(["git", "-C", C, "show", f"{rev}:{p}"], capture_output=True, check=False)
+        if out.returncode != 0:
+            print(f"MISSING {rev}:{p} -> {out.stderr.decode().strip()}")
+            continue
+        tgt = os.path.join(dest, rev, p)
+        os.makedirs(os.path.dirname(tgt), exist_ok=True)
+        with open(tgt, "wb") as fh:
+            fh.write(out.stdout)
+        print(f"OK {rev}:{p} {len(out.stdout)} bytes")
+
+
+if __name__ == "__main__":
+    main()

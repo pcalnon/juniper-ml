@@ -1,0 +1,609 @@
+{
+  "probe": "2026-10-10_pacer_full_mode_cadence.py",
+  "args": {
+    "leg": [
+      "parent=http://127.0.0.1:8059"
+    ],
+    "settle": 45.0,
+    "window": 150.0,
+    "out": "reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_full_mode_cadence_demo_parent-4f69524b.json"
+  },
+  "started_utc": "2026-10-10T13:35:32Z",
+  "legs": [
+    {
+      "label": "parent",
+      "base": "http://127.0.0.1:8059",
+      "served": {
+        "git_sha": "4f69524b538b3414fc7834d9e6a1e97d7a2b10b8",
+        "build_date": "2026-10-10T11:07:10Z"
+      },
+      "mode_before": {
+        "mode": "window",
+        "window_size": 500
+      },
+      "mode_during": {
+        "mode": "full",
+        "window_size": 500
+      },
+      "switch_ms": 1791639378089.3,
+      "requests": [
+        {
+          "n_intervals": 20,
+          "changed": [
+            "metrics-panel-display-mode-store.data"
+          ],
+          "start_ms": 1791639378148.394,
+          "rtt_ms": 234.386,
+          "fetch": true,
+          "t_s": 0.059
+        },
+        {
+          "n_intervals": 21,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639380934.135,
+          "rtt_ms": 614.355,
+          "fetch": false,
+          "t_s": 2.845
+        },
+        {
+          "n_intervals": 22,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639383026.977,
+          "rtt_ms": 517.334,
+          "fetch": false,
+          "t_s": 4.938
+        },
+        {
+          "n_intervals": 23,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639385404.6619,
+          "rtt_ms": 318.018,
+          "fetch": false,
+          "t_s": 7.315
+        },
+        {
+          "n_intervals": 24,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639386924.5288,
+          "rtt_ms": 392.949,
+          "fetch": false,
+          "t_s": 8.835
+        },
+        {
+          "n_intervals": 25,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639388376.382,
+          "rtt_ms": 2394.71,
+          "fetch": true,
+          "t_s": 10.287
+        },
+        {
+          "n_intervals": 26,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639391987.286,
+          "rtt_ms": 735.744,
+          "fetch": false,
+          "t_s": 13.898
+        },
+        {
+          "n_intervals": 27,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639393975.84,
+          "rtt_ms": 1095.941,
+          "fetch": false,
+          "t_s": 15.887
+        },
+        {
+          "n_intervals": 28,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639396335.123,
+          "rtt_ms": 648.51,
+          "fetch": false,
+          "t_s": 18.246
+        },
+        {
+          "n_intervals": 29,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639398052.195,
+          "rtt_ms": 951.584,
+          "fetch": false,
+          "t_s": 19.963
+        },
+        {
+          "n_intervals": 30,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639400383.128,
+          "rtt_ms": 2079.373,
+          "fetch": true,
+          "t_s": 22.294
+        },
+        {
+          "n_intervals": 31,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639403529.675,
+          "rtt_ms": 1183.321,
+          "fetch": false,
+          "t_s": 25.44
+        },
+        {
+          "n_intervals": 32,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639406197.4412,
+          "rtt_ms": 346.992,
+          "fetch": false,
+          "t_s": 28.108
+        },
+        {
+          "n_intervals": 33,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639407926.668,
+          "rtt_ms": 1232.244,
+          "fetch": false,
+          "t_s": 29.837
+        },
+        {
+          "n_intervals": 34,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639411163.692,
+          "rtt_ms": 304.066,
+          "fetch": false,
+          "t_s": 33.074
+        },
+        {
+          "n_intervals": 35,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639412537.58,
+          "rtt_ms": 2718.71,
+          "fetch": true,
+          "t_s": 34.448
+        },
+        {
+          "n_intervals": 36,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639416422.3928,
+          "rtt_ms": 532.966,
+          "fetch": false,
+          "t_s": 38.333
+        },
+        {
+          "n_intervals": 37,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639418109.56,
+          "rtt_ms": 1053.263,
+          "fetch": false,
+          "t_s": 40.02
+        },
+        {
+          "n_intervals": 38,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639421047.141,
+          "rtt_ms": 309.274,
+          "fetch": false,
+          "t_s": 42.958
+        },
+        {
+          "n_intervals": 39,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639422427.03,
+          "rtt_ms": 1014.144,
+          "fetch": false,
+          "t_s": 44.338
+        },
+        {
+          "n_intervals": 40,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639424491.8608,
+          "rtt_ms": 3923.335,
+          "fetch": true,
+          "t_s": 46.403
+        },
+        {
+          "n_intervals": 41,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639429840.745,
+          "rtt_ms": 1328.877,
+          "fetch": false,
+          "t_s": 51.751
+        },
+        {
+          "n_intervals": 42,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639432230.4412,
+          "rtt_ms": 405.946,
+          "fetch": false,
+          "t_s": 54.141
+        },
+        {
+          "n_intervals": 43,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639433900.789,
+          "rtt_ms": 765.207,
+          "fetch": false,
+          "t_s": 55.811
+        },
+        {
+          "n_intervals": 44,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639436087.301,
+          "rtt_ms": 637.719,
+          "fetch": false,
+          "t_s": 57.998
+        },
+        {
+          "n_intervals": 45,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639437912.714,
+          "rtt_ms": 3429.733,
+          "fetch": true,
+          "t_s": 59.823
+        },
+        {
+          "n_intervals": 46,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639442409.2651,
+          "rtt_ms": 1168.302,
+          "fetch": false,
+          "t_s": 64.32
+        },
+        {
+          "n_intervals": 47,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639445204.5933,
+          "rtt_ms": 1270.114,
+          "fetch": false,
+          "t_s": 67.115
+        },
+        {
+          "n_intervals": 48,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639447768.692,
+          "rtt_ms": 1438.362,
+          "fetch": false,
+          "t_s": 69.679
+        },
+        {
+          "n_intervals": 49,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639451263.22,
+          "rtt_ms": 672.007,
+          "fetch": false,
+          "t_s": 73.174
+        },
+        {
+          "n_intervals": 50,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639453032.7039,
+          "rtt_ms": 3332.273,
+          "fetch": true,
+          "t_s": 74.943
+        },
+        {
+          "n_intervals": 51,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639457461.175,
+          "rtt_ms": 1072.763,
+          "fetch": false,
+          "t_s": 79.372
+        },
+        {
+          "n_intervals": 52,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639459839.7341,
+          "rtt_ms": 2245.943,
+          "fetch": false,
+          "t_s": 81.75
+        },
+        {
+          "n_intervals": 53,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639463182.212,
+          "rtt_ms": 1824.626,
+          "fetch": false,
+          "t_s": 85.093
+        },
+        {
+          "n_intervals": 54,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639466765.1318,
+          "rtt_ms": 814.875,
+          "fetch": false,
+          "t_s": 88.676
+        },
+        {
+          "n_intervals": 55,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639468946.5598,
+          "rtt_ms": 5797.801,
+          "fetch": true,
+          "t_s": 90.857
+        },
+        {
+          "n_intervals": 56,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639475992.986,
+          "rtt_ms": 824.819,
+          "fetch": false,
+          "t_s": 97.904
+        },
+        {
+          "n_intervals": 57,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639477922.3372,
+          "rtt_ms": 1906.874,
+          "fetch": false,
+          "t_s": 99.833
+        },
+        {
+          "n_intervals": 58,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639481449.6091,
+          "rtt_ms": 696.913,
+          "fetch": false,
+          "t_s": 103.36
+        },
+        {
+          "n_intervals": 59,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639483331.702,
+          "rtt_ms": 737.075,
+          "fetch": false,
+          "t_s": 105.242
+        },
+        {
+          "n_intervals": 60,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639486035.229,
+          "rtt_ms": 1930.312,
+          "fetch": true,
+          "t_s": 107.946
+        },
+        {
+          "n_intervals": 61,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639489562.2913,
+          "rtt_ms": 681.369,
+          "fetch": false,
+          "t_s": 111.473
+        },
+        {
+          "n_intervals": 62,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639491313.3599,
+          "rtt_ms": 681.988,
+          "fetch": false,
+          "t_s": 113.224
+        },
+        {
+          "n_intervals": 63,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639493121.062,
+          "rtt_ms": 1308.766,
+          "fetch": false,
+          "t_s": 115.032
+        },
+        {
+          "n_intervals": 64,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639496300.21,
+          "rtt_ms": 641.83,
+          "fetch": false,
+          "t_s": 118.211
+        },
+        {
+          "n_intervals": 65,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639498065.768,
+          "rtt_ms": 3233.251,
+          "fetch": true,
+          "t_s": 119.976
+        },
+        {
+          "n_intervals": 66,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639502383.3389,
+          "rtt_ms": 1021.318,
+          "fetch": false,
+          "t_s": 124.294
+        },
+        {
+          "n_intervals": 67,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639504462.29,
+          "rtt_ms": 1854.338,
+          "fetch": false,
+          "t_s": 126.373
+        },
+        {
+          "n_intervals": 68,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639507414.9282,
+          "rtt_ms": 1270.88,
+          "fetch": false,
+          "t_s": 129.326
+        },
+        {
+          "n_intervals": 69,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639509935.03,
+          "rtt_ms": 1999.532,
+          "fetch": false,
+          "t_s": 131.846
+        },
+        {
+          "n_intervals": 70,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639512996.5562,
+          "rtt_ms": 4440.808,
+          "fetch": true,
+          "t_s": 134.907
+        },
+        {
+          "n_intervals": 71,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639518502.126,
+          "rtt_ms": 1151.052,
+          "fetch": false,
+          "t_s": 140.413
+        },
+        {
+          "n_intervals": 72,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639521198.7761,
+          "rtt_ms": 860.532,
+          "fetch": false,
+          "t_s": 143.109
+        },
+        {
+          "n_intervals": 73,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639523119.132,
+          "rtt_ms": 1904.846,
+          "fetch": false,
+          "t_s": 145.03
+        },
+        {
+          "n_intervals": 74,
+          "changed": [
+            "metrics-store-interval.n_intervals"
+          ],
+          "start_ms": 1791639526964.71,
+          "rtt_ms": 472.494,
+          "fetch": false,
+          "t_s": 148.875
+        }
+      ],
+      "cycle_ms": {
+        "n": 54,
+        "median": 2454.9,
+        "min": 1373.9,
+        "max": 7046.4
+      },
+      "rtt_fetch_ms": {
+        "n": 11,
+        "median": 3233.3,
+        "min": 234.4,
+        "max": 5797.8
+      },
+      "rtt_skip_ms": {
+        "n": 44,
+        "median": 842.7,
+        "min": 304.1,
+        "max": 2245.9
+      },
+      "full_refetch_period_s": {
+        "n": 9,
+        "median": 13.4,
+        "min": 12.0,
+        "max": 17.1
+      },
+      "verdict": "REPORTED"
+    }
+  ],
+  "finished_utc": "2026-10-10T13:38:51Z"
+}

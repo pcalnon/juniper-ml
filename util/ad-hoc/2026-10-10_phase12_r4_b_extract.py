@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 4 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, /tmp/tmp.ejIeInSlRr/extract.py
+# Written by Lane 12-R4B (analysis review, adversarial, on round 3's corrections), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round4.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Extract read-only copies of canopy files from its object store into scratch (no fetch, no checkout)."""
+import os
+import subprocess
+import sys
+
+CANOPY = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+OUT = "/tmp/tmp.ejIeInSlRr"
+REVS = {"c25": "25c5c887", "c4f": "4f69524b", "v081": "v0.8.1", "v080": "v0.8.0", "v070": "v0.7.0"}
+PATHS = [
+    "src/frontend/dashboard_manager.py",
+    "src/frontend/components/metrics_panel.py",
+    "src/main.py",
+    "src/canopy_constants.py",
+    "docs/USER_MANUAL.md",
+    "CHANGELOG.md",
+]
+for tag, rev in REVS.items():
+    d = os.path.join(OUT, tag)
+    os.makedirs(d, exist_ok=True)
+    for p in PATHS:
+        r = subprocess.run(["git", "-C", CANOPY, "show", f"{rev}:{p}"], capture_output=True)
+        if r.returncode != 0:
+            print(tag, p, "MISSING", r.stderr.decode()[:200].strip())
+            continue
+        fn = os.path.join(d, os.path.basename(p))
+        with open(fn, "wb") as fh:
+            fh.write(r.stdout)
+        print(tag, p, len(r.stdout.splitlines()))
+sys.exit(0)

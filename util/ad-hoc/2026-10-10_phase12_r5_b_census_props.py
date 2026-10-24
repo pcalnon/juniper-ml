@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 5 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, lane12R5B.B29F57/census_props.py
+# Written by Lane 12-R5B (analysis review, adversarial, on round 4's corrections), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round5.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Count, per census transcript, answers by the number of props they carried (store+ack = 2, ack only = 1) (read-only)."""
+import json
+import subprocess
+import sys
+from collections import Counter
+
+WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+D = "reports/e2e-canopy-2026-09-02/pacer-merged-live/"
+for name in sys.argv[1:]:
+    doc = json.loads(subprocess.run(["git", "-C", WT, "show", f"7942895d:{D}{name}"], capture_output=True, check=True).stdout)
+    req = doc["raw"]["req"]
+    c = Counter(r[3] for r in req if r[1] == "A")
+    first2 = [r for r in req if r[1] == "A" and r[3] >= 2][:10]
+    print(name, "answers by props count:", dict(c), "first answers with >=2 props (t_ms, id):", [(r[0], r[2]) for r in first2])

@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 8 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, lane12R8B.h5n4yT/bin/canopy_extract.py
+# Written by Lane 12-R8B (analysis review, adversarial, on round 7's corrections), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round8.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Extract canopy files at given revs from the object store (read only, no fetch)."""
+import subprocess
+from pathlib import Path
+
+C = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+S = Path(__file__).resolve().parent.parent / "canopy"
+FILES = [
+    "src/frontend/dashboard_manager.py",
+    "src/frontend/components/metrics_panel.py",
+    "src/frontend/base_component.py",
+    "src/canopy_constants.py",
+    "src/settings.py",
+    "src/main.py",
+    "docs/USER_MANUAL.md",
+    "CHANGELOG.md",
+    "src/demo_mode.py",
+    "src/frontend/assets/ws_dash_bridge.js",
+]
+for rev in ("25c5c887", "4f69524b"):
+    for f in FILES:
+        r = subprocess.run(["git", "-C", C, "show", f"{rev}:{f}"], capture_output=True)
+        dest = S / rev / f
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if r.returncode == 0:
+            dest.write_bytes(r.stdout)
+            print(rev, f, len(r.stdout.splitlines()))
+        else:
+            print(rev, f, "MISSING")

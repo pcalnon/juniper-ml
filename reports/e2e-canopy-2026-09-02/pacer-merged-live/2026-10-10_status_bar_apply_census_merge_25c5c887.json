@@ -1,0 +1,266 @@
+{
+  "probe": "2026-09-23_status_bar_apply_census.py",
+  "canopy": "http://127.0.0.1:8052",
+  "serving": {
+    "ok": true,
+    "canopy": "http://127.0.0.1:8052",
+    "git_sha": "25c5c88719517c8238534bffa03eb40d55e57f7b",
+    "build_date": "2026-10-10T11:01:48Z",
+    "version": "0.6.0",
+    "read_at": "2026-10-10T11:28:35Z"
+  },
+  "tab": "Training Metrics",
+  "settle_s": 45.0,
+  "seconds": 150.0,
+  "period_ms": null,
+  "baseline": {
+    "install": {
+      "found": true,
+      "initial": {
+        "latency-display": "\"Latency: 6ms\"",
+        "top-status-display": "\"Completed \u2014 early stopped\"",
+        "top-epoch-display": "\"76\""
+      }
+    },
+    "elapsed_s": 150.8,
+    "wire": {
+      "requests": 31,
+      "responses": 31,
+      "latency_s_median": 1.706,
+      "latency_s_min": 0.488,
+      "latency_s_max": 3.219,
+      "latency_samples": 31
+    },
+    "renderer": {
+      "watched_entries": 32,
+      "executed_entries": 31,
+      "store_notifications": 17878
+    },
+    "store_changes": [
+      [
+        1791631784326,
+        "latency-display",
+        "\"Latency: 5ms\""
+      ],
+      [
+        1791631798482,
+        "latency-display",
+        "\"Latency: 6ms\""
+      ],
+      [
+        1791631807906,
+        "latency-display",
+        "\"Latency: 5ms\""
+      ],
+      [
+        1791631811888,
+        "latency-display",
+        "\"Latency: 6ms\""
+      ],
+      [
+        1791631817191,
+        "latency-display",
+        "\"Latency: 5ms\""
+      ],
+      [
+        1791631822749,
+        "latency-display",
+        "\"Latency: 6ms\""
+      ],
+      [
+        1791631827401,
+        "latency-display",
+        "\"Latency: 5ms\""
+      ],
+      [
+        1791631850455,
+        "latency-display",
+        "\"Latency: 6ms\""
+      ],
+      [
+        1791631854770,
+        "latency-display",
+        "\"Latency: 7ms\""
+      ],
+      [
+        1791631864941,
+        "latency-display",
+        "\"Latency: 6ms\""
+      ],
+      [
+        1791631870001,
+        "latency-display",
+        "\"Latency: 5ms\""
+      ],
+      [
+        1791631875092,
+        "latency-display",
+        "\"Latency: 6ms\""
+      ],
+      [
+        1791631880155,
+        "latency-display",
+        "\"Latency: 5ms\""
+      ],
+      [
+        1791631892331,
+        "latency-display",
+        "\"Latency: 8ms\""
+      ],
+      [
+        1791631897868,
+        "latency-display",
+        "\"Latency: 4ms\""
+      ],
+      [
+        1791631902483,
+        "latency-display",
+        "\"Latency: 6ms\""
+      ],
+      [
+        1791631906998,
+        "latency-display",
+        "\"Latency: 4ms\""
+      ],
+      [
+        1791631911845,
+        "latency-display",
+        "\"Latency: 6ms\""
+      ],
+      [
+        1791631916980,
+        "latency-display",
+        "\"Latency: 4ms\""
+      ]
+    ],
+    "latency_display_changes": 19,
+    "dom_bar": {
+      "top-status-display": "Completed \u2014 early stopped",
+      "top-epoch-display": "76",
+      "latency-display": "Latency: 5ms"
+    },
+    "verdict": "APPLIES"
+  },
+  "server_status": {
+    "is_running": false,
+    "phase": "output",
+    "current_epoch": 76,
+    "hidden_units": 68
+  },
+  "wire": {
+    "requests": 31,
+    "responses": 31
+  },
+  "renderer": {
+    "watched_entries": 32,
+    "executed_entries": 31,
+    "store_notifications": 17878
+  },
+  "store_changes": [
+    [
+      1791631784326,
+      "latency-display",
+      "\"Latency: 5ms\""
+    ],
+    [
+      1791631798482,
+      "latency-display",
+      "\"Latency: 6ms\""
+    ],
+    [
+      1791631807906,
+      "latency-display",
+      "\"Latency: 5ms\""
+    ],
+    [
+      1791631811888,
+      "latency-display",
+      "\"Latency: 6ms\""
+    ],
+    [
+      1791631817191,
+      "latency-display",
+      "\"Latency: 5ms\""
+    ],
+    [
+      1791631822749,
+      "latency-display",
+      "\"Latency: 6ms\""
+    ],
+    [
+      1791631827401,
+      "latency-display",
+      "\"Latency: 5ms\""
+    ],
+    [
+      1791631850455,
+      "latency-display",
+      "\"Latency: 6ms\""
+    ],
+    [
+      1791631854770,
+      "latency-display",
+      "\"Latency: 7ms\""
+    ],
+    [
+      1791631864941,
+      "latency-display",
+      "\"Latency: 6ms\""
+    ],
+    [
+      1791631870001,
+      "latency-display",
+      "\"Latency: 5ms\""
+    ],
+    [
+      1791631875092,
+      "latency-display",
+      "\"Latency: 6ms\""
+    ],
+    [
+      1791631880155,
+      "latency-display",
+      "\"Latency: 5ms\""
+    ],
+    [
+      1791631892331,
+      "latency-display",
+      "\"Latency: 8ms\""
+    ],
+    [
+      1791631897868,
+      "latency-display",
+      "\"Latency: 4ms\""
+    ],
+    [
+      1791631902483,
+      "latency-display",
+      "\"Latency: 6ms\""
+    ],
+    [
+      1791631906998,
+      "latency-display",
+      "\"Latency: 4ms\""
+    ],
+    [
+      1791631911845,
+      "latency-display",
+      "\"Latency: 6ms\""
+    ],
+    [
+      1791631916980,
+      "latency-display",
+      "\"Latency: 4ms\""
+    ]
+  ],
+  "latency_display_changes": 19,
+  "verdict": "APPLIES",
+  "install": {
+    "found": true,
+    "initial": {
+      "latency-display": "\"Latency: 6ms\"",
+      "top-status-display": "\"Completed \u2014 early stopped\"",
+      "top-epoch-display": "\"76\""
+    }
+  }
+}

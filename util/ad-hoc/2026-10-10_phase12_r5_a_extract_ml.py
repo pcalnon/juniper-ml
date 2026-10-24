@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 5 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, lane12R5A.a1GyI5/bin/extract_ml.py
+# Written by Lane 12-R5A (measurement re-creation, on round 4's corrections), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round5.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Extract juniper-ml blobs from the session worktree (read-only `git show rev:path`) into a scratch directory."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+S = Path(__file__).resolve().parent.parent
+env = dict(os.environ)
+env["TMPDIR"] = str(S)
+rev, outdir = sys.argv[1], Path(sys.argv[2])
+outdir.mkdir(parents=True, exist_ok=True)
+for p in sys.argv[3:]:
+    r = subprocess.run(["git", "-C", WT, "show", f"{rev}:{p}"], capture_output=True, env=env)
+    if r.returncode:
+        print("MISSING", p, r.stderr.decode().strip())
+        continue
+    (outdir / Path(p).name).write_bytes(r.stdout)
+    print("ok", rev, p, len(r.stdout))

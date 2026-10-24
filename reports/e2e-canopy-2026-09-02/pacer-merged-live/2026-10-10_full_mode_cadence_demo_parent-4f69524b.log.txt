@@ -1,0 +1,8 @@
+PREDICTION (fixed before this run, written 2026-10-10T13:35:32Z): full-refetch period about 5 x its own cycle, 8-12 s
+training on http://127.0.0.1:8059
+load before 2026-10-10T13:35:32Z   08:35:32 up 32 days,  9:23,  4 users,  load average: 5.25, 3.81, 3.18
+[t=  12892ms]   modal cleared after 1 attempt(s)
+[08:38:51] parent http://127.0.0.1:8059 serves {'git_sha': '4f69524b538b3414fc7834d9e6a1e97d7a2b10b8', 'build_date': '2026-10-10T11:07:10Z'}: cycle {'n': 54, 'median': 2454.9, 'min': 1373.9, 'max': 7046.4} fetch rtt {'n': 11, 'median': 3233.3, 'min': 234.4, 'max': 5797.8} skip rtt {'n': 44, 'median': 842.7, 'min': 304.1, 'max': 2245.9} full-refetch period {'n': 9, 'median': 13.4, 'min': 12.0, 'max': 17.1} -> REPORTED
+-> reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_full_mode_cadence_demo_parent-4f69524b.json
+exit=0
+load after  2026-10-10T13:38:51Z   08:38:51 up 32 days,  9:26,  4 users,  load average: 5.00, 4.74, 3.71

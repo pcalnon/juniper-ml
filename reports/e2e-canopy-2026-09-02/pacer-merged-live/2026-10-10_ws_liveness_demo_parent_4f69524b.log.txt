@@ -1,0 +1,20 @@
+load before 2026-10-10T12:12:00Z   07:12:00 up 32 days,  7:59,  4 users,  load average: 3.91, 4.92, 5.03
+{"t_s": 0.5, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 2.4, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 3.4, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 4.5, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 6.0, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 7.4, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 8.5, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 9.8, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 11.0, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 12.5, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 13.7, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 15.0, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 16.1, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 17.5, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 18.9, "data": {"metrics_live": true, "state_live": true}}
+{"t_s": 19.9, "data": {"metrics_live": true, "state_live": true}}
+metrics_live true at 16 of 16 readings
+exit=0
+load after  2026-10-10T12:12:42Z   07:12:42 up 32 days,  8:00,  4 users,  load average: 4.86, 5.06, 5.08

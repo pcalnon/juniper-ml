@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 1 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, lane12a2.a3XwwV/bin/extract.py
+# Written by Lane 12-A2 (measurement re-creation, raw-evidence-first), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round1.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Extract frozen-commit files into the scratch dir (read-only on the repo)."""
+import os
+import subprocess
+import sys
+
+W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+S = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHA = "9d514232"
+
+
+def show(path):
+    return subprocess.run(["git", "-C", W, "show", f"{SHA}:{path}"], check=True, capture_output=True).stdout
+
+
+def ls(prefix):
+    out = subprocess.run(["git", "-C", W, "ls-tree", "-r", "--name-only", SHA, "--", prefix], check=True, capture_output=True, text=True).stdout
+    return [x for x in out.splitlines() if x]
+
+
+def main():
+    dest = sys.argv[1]
+    os.makedirs(dest, exist_ok=True)
+    for p in sys.argv[2:]:
+        if p.endswith("/"):
+            for f in ls(p):
+                with open(os.path.join(dest, os.path.basename(f)), "wb") as fh:
+                    fh.write(show(f))
+                print("wrote", os.path.basename(f))
+        else:
+            with open(os.path.join(dest, os.path.basename(p)), "wb") as fh:
+                fh.write(show(p))
+            print("wrote", os.path.basename(p))
+
+
+if __name__ == "__main__":
+    main()

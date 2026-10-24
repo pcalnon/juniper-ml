@@ -1,0 +1,1019 @@
+{
+  "probe": "2026-10-10_pacer_full_mode_cadence.py",
+  "args": {
+    "leg": [
+      "pacer=http://127.0.0.1:8058"
+    ],
+    "settle": 45.0,
+    "window": 150.0,
+    "out": "reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_full_mode_cadence_demo_merge-25c5c887.json"
+  },
+  "started_utc": "2026-10-10T13:32:07Z",
+  "legs": [
+    {
+      "label": "pacer",
+      "base": "http://127.0.0.1:8058",
+      "served": {
+        "git_sha": "25c5c88719517c8238534bffa03eb40d55e57f7b",
+        "build_date": "2026-10-10T11:07:02Z"
+      },
+      "mode_before": {
+        "mode": "window",
+        "window_size": 500
+      },
+      "mode_during": {
+        "mode": "full",
+        "window_size": 500
+      },
+      "switch_ms": 1791639173481.2002,
+      "requests": [
+        {
+          "seq": 21,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639173545.019,
+          "rtt_ms": 116.617,
+          "fetch": false,
+          "t_s": 0.064
+        },
+        {
+          "seq": 22,
+          "reason": "extra",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639176147.542,
+          "rtt_ms": 184.532,
+          "fetch": true,
+          "t_s": 2.666
+        },
+        {
+          "seq": 23,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639177992.5,
+          "rtt_ms": 297.072,
+          "fetch": false,
+          "t_s": 4.511
+        },
+        {
+          "seq": 24,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639179261.886,
+          "rtt_ms": 643.524,
+          "fetch": false,
+          "t_s": 5.781
+        },
+        {
+          "seq": 25,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639181212.942,
+          "rtt_ms": 2033.777,
+          "fetch": true,
+          "t_s": 7.732
+        },
+        {
+          "seq": 26,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639184186.588,
+          "rtt_ms": 1566.504,
+          "fetch": false,
+          "t_s": 10.705
+        },
+        {
+          "seq": 27,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639186073.448,
+          "rtt_ms": 1021.141,
+          "fetch": false,
+          "t_s": 12.592
+        },
+        {
+          "seq": 28,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639188071.3289,
+          "rtt_ms": 1982.683,
+          "fetch": false,
+          "t_s": 14.59
+        },
+        {
+          "seq": 29,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639191072.6,
+          "rtt_ms": 1025.041,
+          "fetch": false,
+          "t_s": 17.591
+        },
+        {
+          "seq": 30,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639193111.094,
+          "rtt_ms": 2549.603,
+          "fetch": true,
+          "t_s": 19.63
+        },
+        {
+          "seq": 31,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639197058.378,
+          "rtt_ms": 774.133,
+          "fetch": false,
+          "t_s": 23.577
+        },
+        {
+          "seq": 32,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639199167.5051,
+          "rtt_ms": 1331.497,
+          "fetch": false,
+          "t_s": 25.686
+        },
+        {
+          "seq": 33,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639202079.4978,
+          "rtt_ms": 483.044,
+          "fetch": false,
+          "t_s": 28.598
+        },
+        {
+          "seq": 34,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639203079.509,
+          "rtt_ms": 407.621,
+          "fetch": false,
+          "t_s": 29.598
+        },
+        {
+          "seq": 35,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639204169.944,
+          "rtt_ms": 2387.052,
+          "fetch": true,
+          "t_s": 30.689
+        },
+        {
+          "seq": 36,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639207082.65,
+          "rtt_ms": 623.888,
+          "fetch": false,
+          "t_s": 33.601
+        },
+        {
+          "seq": 37,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639208070.838,
+          "rtt_ms": 248.784,
+          "fetch": false,
+          "t_s": 34.59
+        },
+        {
+          "seq": 38,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639209186.142,
+          "rtt_ms": 42.115,
+          "fetch": false,
+          "t_s": 35.705
+        },
+        {
+          "seq": 39,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639211772.978,
+          "rtt_ms": 52.583,
+          "fetch": false,
+          "t_s": 38.292
+        },
+        {
+          "seq": 40,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639213232.755,
+          "rtt_ms": 219.589,
+          "fetch": true,
+          "t_s": 39.752
+        },
+        {
+          "seq": 41,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639214388.664,
+          "rtt_ms": 926.565,
+          "fetch": false,
+          "t_s": 40.907
+        },
+        {
+          "seq": 42,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639216504.863,
+          "rtt_ms": 404.365,
+          "fetch": false,
+          "t_s": 43.024
+        },
+        {
+          "seq": 43,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639218080.1511,
+          "rtt_ms": 392.169,
+          "fetch": false,
+          "t_s": 44.599
+        },
+        {
+          "seq": 44,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639219160.6682,
+          "rtt_ms": 496.551,
+          "fetch": false,
+          "t_s": 45.679
+        },
+        {
+          "seq": 45,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639221120.7349,
+          "rtt_ms": 2183.943,
+          "fetch": true,
+          "t_s": 47.64
+        },
+        {
+          "seq": 46,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639224196.655,
+          "rtt_ms": 892.609,
+          "fetch": false,
+          "t_s": 50.715
+        },
+        {
+          "seq": 47,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639226241.791,
+          "rtt_ms": 277.968,
+          "fetch": false,
+          "t_s": 52.761
+        },
+        {
+          "seq": 48,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639227895.886,
+          "rtt_ms": 72.84,
+          "fetch": false,
+          "t_s": 54.415
+        },
+        {
+          "seq": 49,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639229388.28,
+          "rtt_ms": 51.384,
+          "fetch": false,
+          "t_s": 55.907
+        },
+        {
+          "seq": 50,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639231019.2769,
+          "rtt_ms": 248.339,
+          "fetch": true,
+          "t_s": 57.538
+        },
+        {
+          "seq": 51,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639232871.464,
+          "rtt_ms": 439.693,
+          "fetch": false,
+          "t_s": 59.39
+        },
+        {
+          "seq": 52,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639234173.4067,
+          "rtt_ms": 688.682,
+          "fetch": false,
+          "t_s": 60.692
+        },
+        {
+          "seq": 53,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639236132.9092,
+          "rtt_ms": 285.394,
+          "fetch": false,
+          "t_s": 62.652
+        },
+        {
+          "seq": 54,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639237052.012,
+          "rtt_ms": 334.633,
+          "fetch": false,
+          "t_s": 63.571
+        },
+        {
+          "seq": 55,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639238067.3198,
+          "rtt_ms": 2059.938,
+          "fetch": true,
+          "t_s": 64.586
+        },
+        {
+          "seq": 56,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639241667.305,
+          "rtt_ms": 372.138,
+          "fetch": false,
+          "t_s": 68.186
+        },
+        {
+          "seq": 57,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639243059.074,
+          "rtt_ms": 677.949,
+          "fetch": false,
+          "t_s": 69.578
+        },
+        {
+          "seq": 58,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639244156.394,
+          "rtt_ms": 1869.315,
+          "fetch": false,
+          "t_s": 70.675
+        },
+        {
+          "seq": 59,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639247189.024,
+          "rtt_ms": 635.605,
+          "fetch": false,
+          "t_s": 73.708
+        },
+        {
+          "seq": 60,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639248101.321,
+          "rtt_ms": 3569.854,
+          "fetch": true,
+          "t_s": 74.62
+        },
+        {
+          "seq": 61,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639253065.055,
+          "rtt_ms": 562.355,
+          "fetch": false,
+          "t_s": 79.584
+        },
+        {
+          "seq": 62,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639254131.279,
+          "rtt_ms": 760.754,
+          "fetch": false,
+          "t_s": 80.65
+        },
+        {
+          "seq": 63,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639256191.613,
+          "rtt_ms": 388.741,
+          "fetch": false,
+          "t_s": 82.71
+        },
+        {
+          "seq": 64,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639257059.604,
+          "rtt_ms": 275.894,
+          "fetch": false,
+          "t_s": 83.578
+        },
+        {
+          "seq": 65,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639258063.4382,
+          "rtt_ms": 1183.725,
+          "fetch": true,
+          "t_s": 84.582
+        },
+        {
+          "seq": 66,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639260130.772,
+          "rtt_ms": 441.044,
+          "fetch": false,
+          "t_s": 86.65
+        },
+        {
+          "seq": 67,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639262083.7551,
+          "rtt_ms": 297.805,
+          "fetch": false,
+          "t_s": 88.603
+        },
+        {
+          "seq": 68,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639263779.73,
+          "rtt_ms": 66.045,
+          "fetch": false,
+          "t_s": 90.299
+        },
+        {
+          "seq": 69,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639265918.19,
+          "rtt_ms": 70.886,
+          "fetch": false,
+          "t_s": 92.437
+        },
+        {
+          "seq": 70,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639267425.499,
+          "rtt_ms": 243.495,
+          "fetch": true,
+          "t_s": 93.944
+        },
+        {
+          "seq": 71,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639269141.0552,
+          "rtt_ms": 736.603,
+          "fetch": false,
+          "t_s": 95.66
+        },
+        {
+          "seq": 72,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639271641.784,
+          "rtt_ms": 341.597,
+          "fetch": false,
+          "t_s": 98.161
+        },
+        {
+          "seq": 73,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639273068.3599,
+          "rtt_ms": 435.517,
+          "fetch": false,
+          "t_s": 99.587
+        },
+        {
+          "seq": 74,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639274197.779,
+          "rtt_ms": 723.919,
+          "fetch": false,
+          "t_s": 100.717
+        },
+        {
+          "seq": 75,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639276324.047,
+          "rtt_ms": 1679.057,
+          "fetch": true,
+          "t_s": 102.843
+        },
+        {
+          "seq": 76,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639279151.95,
+          "rtt_ms": 647.376,
+          "fetch": false,
+          "t_s": 105.671
+        },
+        {
+          "seq": 77,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639281237.308,
+          "rtt_ms": 425.609,
+          "fetch": false,
+          "t_s": 107.756
+        },
+        {
+          "seq": 78,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639282067.698,
+          "rtt_ms": 58.657,
+          "fetch": false,
+          "t_s": 108.586
+        },
+        {
+          "seq": 79,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639283515.289,
+          "rtt_ms": 76.433,
+          "fetch": false,
+          "t_s": 110.034
+        },
+        {
+          "seq": 80,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639284363.669,
+          "rtt_ms": 240.204,
+          "fetch": true,
+          "t_s": 110.882
+        },
+        {
+          "seq": 81,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639286595.4292,
+          "rtt_ms": 334.285,
+          "fetch": false,
+          "t_s": 113.114
+        },
+        {
+          "seq": 82,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639288093.636,
+          "rtt_ms": 462.813,
+          "fetch": false,
+          "t_s": 114.612
+        },
+        {
+          "seq": 83,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639289188.143,
+          "rtt_ms": 601.954,
+          "fetch": false,
+          "t_s": 115.707
+        },
+        {
+          "seq": 84,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639290778.01,
+          "rtt_ms": 542.481,
+          "fetch": false,
+          "t_s": 117.297
+        },
+        {
+          "seq": 85,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639292074.388,
+          "rtt_ms": 2209.097,
+          "fetch": true,
+          "t_s": 118.593
+        },
+        {
+          "seq": 86,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639295184.971,
+          "rtt_ms": 1225.254,
+          "fetch": false,
+          "t_s": 121.704
+        },
+        {
+          "seq": 87,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639297180.5662,
+          "rtt_ms": 394.816,
+          "fetch": false,
+          "t_s": 123.699
+        },
+        {
+          "seq": 88,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639298099.92,
+          "rtt_ms": 474.756,
+          "fetch": false,
+          "t_s": 124.619
+        },
+        {
+          "seq": 89,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639299185.526,
+          "rtt_ms": 1344.587,
+          "fetch": false,
+          "t_s": 125.704
+        },
+        {
+          "seq": 90,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639301603.486,
+          "rtt_ms": 2390.168,
+          "fetch": true,
+          "t_s": 128.122
+        },
+        {
+          "seq": 91,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639305043.088,
+          "rtt_ms": 673.661,
+          "fetch": false,
+          "t_s": 131.562
+        },
+        {
+          "seq": 92,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639307072.9658,
+          "rtt_ms": 484.527,
+          "fetch": false,
+          "t_s": 133.592
+        },
+        {
+          "seq": 93,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639308091.626,
+          "rtt_ms": 296.382,
+          "fetch": false,
+          "t_s": 134.61
+        },
+        {
+          "seq": 94,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639309220.0168,
+          "rtt_ms": 1105.422,
+          "fetch": false,
+          "t_s": 135.739
+        },
+        {
+          "seq": 95,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639312070.186,
+          "rtt_ms": 2234.48,
+          "fetch": true,
+          "t_s": 138.589
+        },
+        {
+          "seq": 96,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639315088.347,
+          "rtt_ms": 1046.525,
+          "fetch": false,
+          "t_s": 141.607
+        },
+        {
+          "seq": 97,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639317101.272,
+          "rtt_ms": 480.403,
+          "fetch": false,
+          "t_s": 143.62
+        },
+        {
+          "seq": 98,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639318100.075,
+          "rtt_ms": 534.926,
+          "fetch": false,
+          "t_s": 144.619
+        },
+        {
+          "seq": 99,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639319175.365,
+          "rtt_ms": 1534.767,
+          "fetch": false,
+          "t_s": 145.694
+        },
+        {
+          "seq": 100,
+          "reason": "tick",
+          "stale": false,
+          "changed": [
+            "metrics-store-request.data"
+          ],
+          "start_ms": 1791639322071.5781,
+          "rtt_ms": 2215.744,
+          "fetch": true,
+          "t_s": 148.59
+        }
+      ],
+      "cycle_ms": {
+        "n": 79,
+        "median": 1845.0,
+        "min": 830.4,
+        "max": 4963.7
+      },
+      "rtt_fetch_ms": {
+        "n": 17,
+        "median": 2059.9,
+        "min": 184.5,
+        "max": 3569.9
+      },
+      "rtt_skip_ms": {
+        "n": 63,
+        "median": 480.4,
+        "min": 42.1,
+        "max": 1982.7
+      },
+      "full_refetch_period_s": {
+        "n": 15,
+        "median": 9.5,
+        "min": 7.0,
+        "max": 11.9
+      },
+      "verdict": "HOLDS"
+    }
+  ],
+  "finished_utc": "2026-10-10T13:35:26Z"
+}
