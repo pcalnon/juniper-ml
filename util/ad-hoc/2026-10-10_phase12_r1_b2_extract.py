@@ -12,8 +12,9 @@
 import os
 import subprocess
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 COMMIT = sys.argv[1]
 PREFIX = sys.argv[2]
 OUT = sys.argv[3]

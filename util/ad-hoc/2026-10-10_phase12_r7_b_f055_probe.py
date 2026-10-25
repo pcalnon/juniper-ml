@@ -12,10 +12,11 @@
 import json
 import os
 import subprocess
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 os.environ["TMPDIR"] = SCR
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 BASE = "reports/e2e-canopy-2026-09-02/pacer-merged-live/"
 for fn in ("2026-10-10_status_bar_apply_census_merge_25c5c887.json", "2026-10-10_status_bar_apply_census_parent_4f69524b.json", "2026-10-10_failure_injection.json", "2026-10-10_failure_injection_run2_shim.json"):
     r = subprocess.run(["git", "-C", WT, "show", f"edf8984a:{BASE}{fn}"], capture_output=True)

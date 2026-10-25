@@ -12,7 +12,7 @@
 import subprocess
 from pathlib import Path
 
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 OUT = Path(__file__).resolve().parent.parent / "probes"
 OUT.mkdir(exist_ok=True)
 names = subprocess.run(["git", "-C", WT, "ls-tree", "--name-only", "3a929ce9", "util/ad-hoc/"], capture_output=True, text=True, check=True).stdout.split()

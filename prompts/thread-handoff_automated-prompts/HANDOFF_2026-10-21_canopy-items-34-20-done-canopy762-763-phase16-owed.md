@@ -1,5 +1,10 @@
 # HANDOFF 2026-10-21 — P2 canopy Lane A: items 34 and 20 are DONE in canopy (canopy#762: the 1-D Patch Weights parse takes spaces, as the manual says; canopy#763: F-CANOPY-065, the WS leg's partition reaches the apply toast, verified live). Phase 16, recording both, is owed. Next: Phase 16, then items 18, 19 and 21, item 27, the Linux host's 25, 28 and 29, the owner's 33 and 26
 
+> **RENUMBERED 2026-10-23.** The ledger's Phase 16 is the port of the Linux host's 2026-10-10 checks of canopy#731's
+> merge (the owner's ruling, 2026-10-23; `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`). Read "Phase 16" below as **Phase 17**. After Phase 16 the
+> triage prints 86 / 64 / 1 / 2 / 19 (open P1 5, open P2 14), and item 20 recorded FIXED makes it 86 / 65 / 1 / 2 / 18
+> (open P1 4). The owner batch gains O18. Phase 16 adds items 35 to 37, so a new item here is numbered from 38.
+
 **Written**: 2026-10-21 by the session in juniper-ml worktree `.claude/worktrees/serene-splashing-wozniak` on host
 turing (macOS; no trio; throwaway legs from copies of the E2 tree), at a phase boundary, as its PR was opened.
 **Consensus**: none. This handoff and its records were NOT validated by consensus; they are the input to Phase 16's

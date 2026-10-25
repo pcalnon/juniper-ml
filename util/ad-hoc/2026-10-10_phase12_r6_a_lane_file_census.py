@@ -18,8 +18,8 @@ import subprocess
 from pathlib import Path
 
 SCR = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad")
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
-CANOPY = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+CANOPY = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 env = dict(os.environ, TMPDIR=str(SCR / "lane12R6A.EYWGbA"))
 ARCHIVED = {
     "lane12R5A.a1GyI5": {"bin/cadence.py", "bin/extract_canopy.py", "bin/extract_ml.py", "bin/pair_run.py", "bin/prescreen_changed.py"},

@@ -15,8 +15,8 @@ import subprocess
 from pathlib import Path
 
 SP = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad")
-W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
-C = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+C = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 ARCH = {
     "lane12R3A.LICwzA": {f"bin/{n}" for n in ["cadence_periods.py", "census_peek.py", "cmp_archive.py", "cmp_replay.py", "extract.py", "handler_gate.py", "inflight.py", "inj_dump.py", "inj_summary.py", "prescreen_all.py", "req_window.py", "shape.py"]},
     "tmp.ARbJPNm0rf": {f"bin/{n}" for n in ["extract_probes.py", "inj.py", "periods.py", "reverse_r2_edits.py"]},

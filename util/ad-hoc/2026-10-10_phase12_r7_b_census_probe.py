@@ -18,10 +18,11 @@ reports their structure: top-level keys, record kinds, and any record naming ws-
 import json
 import os
 import subprocess
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 os.environ["TMPDIR"] = SCR
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 BASE = "reports/e2e-canopy-2026-09-02/pacer-merged-live/"
 FILES = [
     "f058-census-demo-training-merge-25c5c887.json",

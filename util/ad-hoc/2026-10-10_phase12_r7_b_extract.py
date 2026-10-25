@@ -13,10 +13,11 @@
 """Lane 12-R7B: extract round-6 artifacts from the juniper-ml worktree object store (read-only)."""
 import os
 import subprocess
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 os.environ["TMPDIR"] = SCR
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 
 FILES = {
     "ledger_r6.md": ("edf8984a", "notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md"),

@@ -29,8 +29,9 @@ Usage: cmp_reports.py REPORTS.md [REPORTS.md ...]
 import json
 import re
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-T = "/home/pcalnon/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/60fd9f01-0659-4302-90c1-952ce784c71d/subagents/agent-{}.jsonl"
+T = str(Path.home() / ".claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/60fd9f01-0659-4302-90c1-952ce784c71d/subagents/agent-{}.jsonl")
 
 
 def last_assistant_text(path):

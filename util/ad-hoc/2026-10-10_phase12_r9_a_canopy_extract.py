@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-CANOPY = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+CANOPY = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 OUT = Path(__file__).resolve().parent.parent / "canopy"
 FILES = [
     "src/frontend/dashboard_manager.py",

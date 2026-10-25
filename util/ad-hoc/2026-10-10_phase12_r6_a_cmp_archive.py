@@ -15,7 +15,7 @@ import subprocess
 from pathlib import Path
 
 S = Path(__file__).resolve().parent.parent
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 env = dict(os.environ, TMPDIR=str(S))
 rebuilt = sorted((S / "rebuild/util/ad-hoc").glob("2026-10-10_phase12_r5_*.py"))
 ls = subprocess.run(["git", "-C", WT, "ls-tree", "--name-only", "3e755469", "util/ad-hoc/"], capture_output=True, text=True, env=env).stdout.split()

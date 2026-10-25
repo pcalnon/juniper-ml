@@ -11,7 +11,8 @@
 # The edits: util/ad-hoc/2026-10-10_phase12_probes_codeql_fixes.py.
 # ---------------------------------------------------------------------------
 import subprocess, os
-C = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+C = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 S = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R7A.5JjGiQ/canopy"
 files = ["src/frontend/dashboard_manager.py", "src/frontend/components/metrics_panel.py", "src/main.py", "docs/USER_MANUAL.md", "docs/demo/DEMO_MODE_QUICK_START.md", "CHANGELOG.md"]
 for tag, d in (("25c5c887", "m"), ("4f69524b", "p"), ("v0.8.1", "v081")):

@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 S = Path(__file__).resolve().parent.parent
 env = dict(os.environ, TMPDIR=str(S))
 names = subprocess.run(["git", "-C", WT, "diff", "--name-only", "2a69b817", "7942895d", "--", "*.py"], capture_output=True, text=True, env=env, check=True).stdout.split()

@@ -16,8 +16,9 @@ epoch's rate over time is the demo stream's metrics-frame rate. Prints per-leg r
 import json
 import subprocess
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 P = "reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_allow_arm_latency_drive.json"
 d = json.loads(subprocess.run(["git", "-C", W, "show", f"2df398ec:{P}"], check=True, capture_output=True).stdout)
 for i, leg in enumerate(d["legs"]):

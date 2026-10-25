@@ -13,7 +13,7 @@ import hashlib
 import subprocess
 from pathlib import Path
 
-W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 B = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/tmp.ARbJPNm0rf/bin")
 M = {
     "codeql_fixes.py": "util/ad-hoc/2026-10-10_phase12_probes_codeql_fixes.py",

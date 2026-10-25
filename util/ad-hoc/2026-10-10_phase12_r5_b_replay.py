@@ -14,8 +14,9 @@ import hashlib
 import os
 import subprocess
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 S = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(S, "replay_tree")
 LEDGER = "notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md"

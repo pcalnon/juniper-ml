@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 
 dest, commit, *paths = sys.argv[1:]
 for p in paths:

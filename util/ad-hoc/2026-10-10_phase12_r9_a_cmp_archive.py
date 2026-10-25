@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 rev, rebuilt = sys.argv[1], Path(sys.argv[2])
 ls = subprocess.run(["git", "-C", WT, "ls-tree", "--name-only", rev, "util/ad-hoc/"], capture_output=True, text=True, check=True).stdout.split()
 arch = sorted(Path(p).name for p in ls if Path(p).name.startswith("2026-10-10_phase12_r8_"))

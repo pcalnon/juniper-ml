@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 S = Path(__file__).resolve().parent.parent
 allp = (S / "changed_all.txt").read_text().split()
 live = set((S / "changed_2a69_2c7.txt").read_text().split())

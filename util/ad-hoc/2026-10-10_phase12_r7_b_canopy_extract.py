@@ -13,10 +13,11 @@
 """Lane 12-R7B: extract canopy files from canopy's object store at given revs (read-only; no fetch)."""
 import os
 import subprocess
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 os.environ["TMPDIR"] = SCR
-CAN = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+CAN = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 OUT = os.path.join(SCR, "canopy")
 os.makedirs(OUT, exist_ok=True)
 

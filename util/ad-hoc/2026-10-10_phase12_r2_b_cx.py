@@ -10,7 +10,8 @@
 # ---------------------------------------------------------------------------
 """Extract files from canopy's object store: args are rev:path; writes to ex/canopy__<rev>__<path>."""
 import subprocess, sys, os
-REPO = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+REPO = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 S = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(S, "ex")
 os.makedirs(OUT, exist_ok=True)

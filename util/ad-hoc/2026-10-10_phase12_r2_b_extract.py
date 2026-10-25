@@ -9,7 +9,8 @@
 # Everything below this block is the lane's file, unmodified.
 # ---------------------------------------------------------------------------
 import subprocess, sys, os
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 S = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(S, "ex")
 os.makedirs(OUT, exist_ok=True)

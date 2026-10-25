@@ -15,8 +15,9 @@
 import json
 import subprocess
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 D = "reports/e2e-canopy-2026-09-02/pacer-merged-live/"
 
 

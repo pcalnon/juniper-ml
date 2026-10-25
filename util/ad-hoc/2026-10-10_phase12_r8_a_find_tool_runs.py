@@ -17,8 +17,9 @@ Usage: find_tool_runs.py AGENT_ID NEEDLE [RESULT_REGEX]
 import json
 import re
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-T = "/home/pcalnon/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/agent-{}.jsonl"
+T = str(Path.home() / ".claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/agent-{}.jsonl")
 
 
 def main():

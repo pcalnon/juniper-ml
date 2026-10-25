@@ -16,8 +16,9 @@ Prints only equality / lengths / first differing offset; never prints transcript
 """
 import json
 import re
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-T = "/home/pcalnon/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/agent-{}.jsonl"
+T = str(Path.home() / ".claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/agent-{}.jsonl")
 REP = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R7A.5JjGiQ/at_edf/round6.md"
 with open(REP, encoding="utf-8") as rep_fh:
     text = rep_fh.read()

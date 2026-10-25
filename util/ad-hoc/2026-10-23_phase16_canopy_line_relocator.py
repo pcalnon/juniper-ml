@@ -27,7 +27,10 @@ read at another commit and is not this tool's to move. A file the diff does not 
 two commits, so its lines stand.
 
 For each reference it prints one JSON line: the file, the old range, the status (MOVED, UNCHANGED, TOUCHED,
-SKIPPED or UNKNOWN-FILE), the new range when one exists, and 60 characters of context either side.
+SKIPPED, UNKNOWN-FILE, NOFILE for a bare reference whose paragraph names no file before it, or PORT for a bare
+reference that is one of the arc's service ports), the new range when one exists, and 60 characters of context
+either side. The file attribution is a heuristic, not a parser of the
+prose: a row's file and revision are to be read against its context, and a NOFILE row by hand.
 
     python3 util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py --diff D --text T [--old-label 25c5c887] [--self-test]
 
@@ -46,6 +49,8 @@ SPAN = re.compile(r"`([^`]+)`")
 NAMED = re.compile(r"([\w./-]+\.(?:py|md|js|yaml|yml|toml|txt|lock|cfg|ini)):(\d+)(?:-(\d+))?")
 BARE = re.compile(r"(?<![\w.]):(\d+)(?:-(\d+))?")
 QUALIFIER = re.compile(r"^[^;)]{0,40}?\bat\s+`([^`]+)`")
+# The arc's service ports: the trio (8051, 8101, 8202) and the verify legs (8052, 8053, 8058, 8059).
+KNOWN_PORTS = {8051, 8052, 8053, 8058, 8059, 8101, 8202}
 
 
 def parse_diff(text):
@@ -112,14 +117,23 @@ def scan(text, hunks, old_label):
             q = QUALIFIER.match(after)
             rev = q.group(1) if q else None
             for m in re.finditer(r"%s|%s" % (NAMED.pattern, BARE.pattern), body):
+                ctx_lo = max(0, span.start() - 60)
                 if m.group(1):
                     fname, a, b = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
                     last_file = fname
                 elif last_file is not None and m.group(4):
                     fname, a, b = last_file, int(m.group(4)), int(m.group(5) or m.group(4))
+                elif m.group(4):
+                    # A bare reference with no file named before it in its paragraph: reported, never dropped
+                    # (round 1 of Phase 16's review, Lane 16P-A, found twelve such references the first version skipped).
+                    # The arc's legs and trio are named by bare ports in the same form, so those read PORT.
+                    a, b = int(m.group(4)), int(m.group(5) or m.group(4))
+                    status = "PORT" if a == b and a in KNOWN_PORTS else "NOFILE"
+                    rows.append({"file": None, "old": [a, b], "rev": rev or old_label, "status": status,
+                                 "context": " ".join(para[ctx_lo:span.end() + 60].split())})
+                    continue
                 else:
                     continue
-                ctx_lo = max(0, span.start() - 60)
                 row = {"file": fname, "old": [a, b], "rev": rev or old_label,
                        "context": " ".join(para[ctx_lo:span.end() + 60].split())}
                 if rev and rev != old_label:
@@ -164,9 +178,26 @@ def self_test():
     rng = map_range(hunks, 9, 12)
     if rng != (None, True):
         bad.append(("range 9-12 across an insertion", (None, True), rng))
+    # The scan: an inherited file, a bare reference with no file before it, a port, and a reference read elsewhere.
+    text = (
+        "A claim (`dashboard_manager.py:11`, `:25`) holds.\n\n"
+        "Another (`:30`) on `:8052`, and (`:40` at `4f69524b`).\n"
+    )
+    rows = scan(text, {"src/frontend/dashboard_manager.py": hunks}, "25c5c887")
+    got = [(r["file"], r["old"], r["status"], r.get("new")) for r in rows]
+    want = [
+        ("dashboard_manager.py", [11, 11], "MOVED", [13, 13]),
+        ("dashboard_manager.py", [25, 25], "MOVED", [24, 24]),
+        (None, [30, 30], "NOFILE", None),
+        (None, [8052, 8052], "PORT", None),
+        (None, [40, 40], "NOFILE", None),
+    ]
+    if got != want:
+        bad.append(("scan", want, got))
     for b in bad:
         print("FAIL", b)
-    print("self-test:", "PASS" if not bad else "FAIL", f"({len(cases) + 2 - len(bad)} of {len(cases) + 2})")
+    total = len(cases) + 3
+    print("self-test:", "PASS" if not bad else "FAIL", f"({total - len(bad)} of {total})")
     return 0 if not bad else 1
 
 

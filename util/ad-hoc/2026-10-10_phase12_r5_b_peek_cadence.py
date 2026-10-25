@@ -12,8 +12,9 @@
 """Peek at the full-mode cadence transcripts' structure (read-only, via git show)."""
 import json
 import subprocess
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 D = "reports/e2e-canopy-2026-09-02/pacer-merged-live/"
 for name in ("2026-10-10_full_mode_cadence.json", "2026-10-10_full_mode_cadence_demo_merge-25c5c887.json"):
     raw = subprocess.run(["git", "-C", WT, "show", f"7942895d:{D}{name}"], capture_output=True, check=True).stdout

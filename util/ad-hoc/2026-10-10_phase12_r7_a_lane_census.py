@@ -18,8 +18,9 @@ Read-only: hashes content in-process, asks `git cat-file -e` (no writes).
 import hashlib
 import os
 import subprocess
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 SP = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
 LANES = {"R6A": SP + "/lane12R6A.EYWGbA", "R6B": SP + "/lane12R6B.kagHIq"}
 EXT = (".py", ".bash", ".sh", ".js")

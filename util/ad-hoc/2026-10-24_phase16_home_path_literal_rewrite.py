@@ -1,0 +1,183 @@
+#!/usr/bin/env python
+# ---------------------------------------------------------------------------
+# Project     : Juniper
+# Sub-Project : juniper-ml (ad-hoc)
+# Application : canopy E2E validation arc
+# Author      : Paul Calnon
+# License     : MIT License
+# Created     : 2026-10-24
+# Status      : ad-hoc — Phase 16's rewrite of archived probes' home-path literals; RETAINED as provenance (owner policy 2026-08-25)
+# ---------------------------------------------------------------------------
+"""Rewrite archived lane probes' home-directory path assignments to derive from ``Path.home()``, reversibly.
+
+The 2026-10-10 review of the Linux host's local Phase 12 archived its lanes' probes as
+``util/ad-hoc/2026-10-10_phase12_r*_*.py``. Phase 16 of
+``notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`` lands them. Since then the turing bring-up's
+gate G5 (decision D12, ``util/home_path_literal_check.py``, in pre-commit and in CI since 2026-10-20) refuses a new
+line holding the Linux home directory under ``util/``. Seventy of those probes hold one or two such lines, and
+every one is a plain assignment of a path constant. This script rewrites exactly those, and nothing else:
+
+    NAME = "<home>/REST"          ->  NAME = str(Path.home() / "REST")
+    NAME = Path("<home>/REST")    ->  NAME = Path.home() / "REST"
+
+``<home>`` is the needle ``util/home_path_literal_check.py`` holds. On the host the probes ran on, ``Path.home()``
+is that directory, so every rewritten constant has its original value. A file that needs ``Path`` and does not
+import it gains ``from pathlib import Path`` after its last top-level import. A line holding the needle in any other
+form is refused, and the run stops before writing anything.
+
+- **``--check``** lists what would change and exits 1 if anything would.
+- **``--apply``** rewrites in place.
+- **``--reverse``** prints a rewritten file's original text on stdout, so the probe as the lane ran it is
+  recoverable: it undoes both forms and drops the import line this script added. The original's text is also in the
+  2026-10-10 freezes on the Linux host (branch ``provenance/canopy-e2e-phase12-local-2026-10-10``).
+- **``--self-test``** checks both forms, the import insertion, an f-string refusal and the round trip.
+
+    python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py (--check|--apply) FILE [FILE ...]
+    python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py --reverse FILE
+    python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py --self-test
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+NEEDLE = "/home/" + "pcalnon"
+ADDED = "from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py\n"
+STR_FORM = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)"' + re.escape(NEEDLE) + r'/(?P<rest>[^"\\]*)"(?P<tail>\s*(?:#.*)?)$')
+PATH_FORM = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)Path\("' + re.escape(NEEDLE) + r'/(?P<rest>[^"\\]*)"\)(?P<tail>\s*(?:#.*)?)$')
+REV_STR = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)str\(Path\.home\(\) / "(?P<rest>[^"\\]*)"\)(?P<tail>\s*(?:#.*)?)$')
+REV_PATH = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)Path\.home\(\) / "(?P<rest>[^"\\]*)"(?P<tail>\s*(?:#.*)?)$')
+IMPORT = re.compile(r"^(import |from \S+ import )")
+HAS_PATH = re.compile(r"^from pathlib import (?:.*\bPath\b)", re.M)
+
+
+def rewrite(text):
+    """Return (new_text, changes) or raise ValueError on a needle in an unhandled form."""
+    lines = text.splitlines(keepends=True)
+    out, changes, needs_path = [], [], False
+    for i, line in enumerate(lines, 1):
+        body = line.rstrip("\n")
+        nl = line[len(body):]
+        if NEEDLE not in body:
+            out.append(line)
+            continue
+        m = STR_FORM.match(body)
+        if m:
+            new = f'{m["lead"]}str(Path.home() / "{m["rest"]}"){m["tail"]}'
+        else:
+            m = PATH_FORM.match(body)
+            if not m:
+                raise ValueError(f"line {i}: the needle in an unhandled form: {body.strip()[:80]}")
+            new = f'{m["lead"]}Path.home() / "{m["rest"]}"{m["tail"]}'
+        out.append(new + nl)
+        changes.append((i, body.strip(), new.strip()))
+        needs_path = True
+    new_text = "".join(out)
+    if needs_path and not HAS_PATH.search(new_text):
+        if re.search(r"^import pathlib\b", new_text, re.M):
+            raise ValueError("'import pathlib' present: adding 'from pathlib import Path' would import it both ways")
+        top = new_text.splitlines(keepends=True)
+        last_import = max((j for j, ln in enumerate(top) if IMPORT.match(ln)), default=None)
+        if last_import is None:
+            raise ValueError("no top-level import to place 'from pathlib import Path' after")
+        if "(" in top[last_import] and ")" not in top[last_import]:
+            raise ValueError("the last top-level import spans lines; place the import by hand")
+        top.insert(last_import + 1, ADDED)
+        new_text = "".join(top)
+        changes.append((last_import + 2, "", ADDED.strip()))
+    return new_text, changes
+
+
+def reverse(text):
+    out = []
+    for line in text.splitlines(keepends=True):
+        if line == ADDED:
+            continue
+        body = line.rstrip("\n")
+        nl = line[len(body):]
+        m = REV_STR.match(body)
+        if m:
+            out.append(f'{m["lead"]}"{NEEDLE}/{m["rest"]}"{m["tail"]}' + nl)
+            continue
+        m = REV_PATH.match(body)
+        if m:
+            out.append(f'{m["lead"]}Path("{NEEDLE}/{m["rest"]}"){m["tail"]}' + nl)
+            continue
+        out.append(line)
+    return "".join(out)
+
+
+def self_test():
+    bad = []
+    a = 'import json\nimport sys\n\nWT = "' + NEEDLE + '/Dev/x"  # the worktree\nprint(WT)\n'
+    b = "from pathlib import Path\nC = Path(\"" + NEEDLE + "/Dev/canopy\")\n"
+    c = 'import os\nT = f"' + NEEDLE + '/{x}"\n'
+    na, _changes = rewrite(a)
+    if 'WT = str(Path.home() / "Dev/x")  # the worktree' not in na or ADDED not in na:
+        bad.append(("str form + import", na))
+    if reverse(na) != a:
+        bad.append(("round trip a", reverse(na)))
+    nb, _ = rewrite(b)
+    if 'C = Path.home() / "Dev/canopy"' not in nb or ADDED in nb:
+        bad.append(("Path form, no import added", nb))
+    if reverse(nb) != b:
+        bad.append(("round trip b", reverse(nb)))
+    refused = False
+    try:
+        rewrite(c)
+    except ValueError:
+        refused = True
+    if not refused:
+        bad.append(("f-string not refused", c))
+    for b_ in bad:
+        print("FAIL", b_)
+    print("self-test:", "PASS (5 of 5)" if not bad else f"FAIL ({5 - len(bad)} of 5)")
+    return 0 if not bad else 1
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--check", action="store_true")
+    g.add_argument("--apply", action="store_true")
+    g.add_argument("--reverse", action="store_true")
+    g.add_argument("--self-test", action="store_true")
+    ap.add_argument("files", nargs="*")
+    args = ap.parse_args()
+    if args.self_test:
+        return self_test()
+    if args.reverse:
+        if len(args.files) != 1:
+            ap.error("--reverse takes one file")
+        sys.stdout.write(reverse(Path(args.files[0]).read_text(encoding="utf-8")))
+        return 0
+    planned, errors = [], []
+    for f in args.files:
+        p = Path(f)
+        text = p.read_text(encoding="utf-8")
+        try:
+            new, changes = rewrite(text)
+        except ValueError as e:
+            errors.append(f"{f}: {e}")
+            continue
+        if changes:
+            if reverse(new) != text:
+                errors.append(f"{f}: the rewrite does not reverse to the original")
+                continue
+            planned.append((p, new, changes))
+    for e in errors:
+        print("REFUSED", e)
+    for p, _new, changes in planned:
+        print(f"{p}: {len(changes)} change(s)")
+    print(f"TOTAL files={len(planned)} refused={len(errors)}")
+    if errors:
+        return 2
+    if args.check:
+        return 1 if planned else 0
+    for p, new, _changes in planned:
+        p.write_text(new, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

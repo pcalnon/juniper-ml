@@ -332,7 +332,18 @@ A fresh dashboard ships S=1, T=1, R=1, so T+R=2≠S and the *first* Apply always
 
 **CLOSED (2026-08-24, canopy#514 `5f2e905`; run `20260825T041134Z`). Root cause was TWO defects.** (1) The gate callback could never win promotion: its `training-status-store` Input is an output the unified-status-bar feeder claims while in flight on every fast tick (the §12.6 claimed-Input race), and the gate is only *useful* during a run — exactly when the feeder's in-flight duty cycle saturates. Measured post-Stage-2: the gate fired at idle mount and **zero times across 80 s of training**; "registered, inputs live, never fires" was promotion starvation, not wiring. Fixed by computing the gate INSIDE `update_unified_status_bar` from the same `/api/status` payload (tuple 10 → 11; the flag rides as `State`, landing within one fast tick; suppressed on no-change). (2) **Every page load clobbered the server-side flag**: the mount reconciliation's *unchanged* toggle write fired the toggle handler — an unchanged write fires every consumer — which POSTed the mount-time value back to cascor, reverting operator changes made since that mount (observed live: a fresh page's echo reset `enabled:true` to `false` within seconds). Fixed with unchanged-write suppression in the reconcile plus an echo guard in the handler (`value == store` ⇒ programmatic write, no POST). **Verified live on the merged content** (tree `c2ec3998` == `5f2e905`): flag ON + run live + fresh mount → `disabled:false` at t+12 s (the arc's first-ever allow-arm observation), the button correctly re-disabling when the run completed; the flag now SURVIVES page attaches; and the enabled button's click opened the Live Switch modal (500×1044) with the full dataset summary — C2.7-10 and C2.10-02 re-scored PASS, W7's UI entry unblocked (C2.10-03, the confirm/swap arm, remains for a W7 drive). Operational note: the flag is cascor-process state — a cascor restart resets it to `false`; that is boot behaviour, not the echo defect.
 
-**Phase 16 (2026-10-23): the allow arm on canopy#731's pacer, where the old lane fails.** On 2026-10-10, on demo legs of canopy#731's merge `25c5c887` and its parent `4f69524b`, under 2,500 ms of emulated network latency (`util/ad-hoc/2026-10-10_pacer_allow_arm_latency_drive.py`, which imports this entry's 2026-09-23 procedure and verdict rule): the merge ALLOW LANDS (the switch enabled 35.0 s into the window and at 54 of its 84 samples, through the window's end), DENY RETURNS (disabled again 10.5 s after the stop) and BAR APPLIES; the parent ALLOW NEVER (disabled at all 85 samples while the run was live and the flag on) and BAR FROZEN. No status-bar round trip was under the old 1 s tick, which is why the parent cannot land there. So on a page that slow canopy 0.8.1 and earlier, whose status-bar feeder is the parent's, leave the switch disabled, and 0.9.0, whose `dashboard_manager.py` is the merge's, does not, for round trips under the pacer's stale bound (Phase 16, "F-CANOPY-055's census, and F-CANOPY-025's allow arm"). The drive does not click the enabled switch, which Phase 15's extension of item 27 asks for.
+**Phase 16 (2026-10-23): the allow arm on canopy#731's pacer, where the old lane fails.** On 2026-10-10, on demo
+legs of canopy#731's merge `25c5c887` and its parent `4f69524b`, under 2,500 ms of emulated network latency
+(`util/ad-hoc/2026-10-10_pacer_allow_arm_latency_drive.py`, which imports the procedure and verdict rule of Phase 9's
+2026-09-23 drive, `util/ad-hoc/2026-09-23_f055_f025_allow_arm_demo_drive.py`): the merge ALLOW LANDS (the switch
+enabled 35.0 s into the window and at 54 of its 84 samples, through the window's end), DENY RETURNS (disabled again
+10.5 s after the stop) and BAR APPLIES; the parent ALLOW NEVER (disabled at all 85 samples while the run was live and
+the flag on) and BAR FROZEN. No status-bar round trip was under the old 1 s tick, which is why the parent cannot land
+there. So on a page that slow canopy 0.7.0 to 0.8.1, whose status-bar feeder is the parent's, leave the switch
+disabled (releases before 0.7.0 never enable it, by this entry's own gate defect), and 0.9.0, whose
+`dashboard_manager.py` is the merge's, does not, for round trips under the pacer's stale bound and under dash 4.x
+(F-CANOPY-069) (Phase 16, "F-CANOPY-055's census, and F-CANOPY-025's allow arm"). The drive does not click the
+enabled switch, which Phase 15's extension of item 27 asks for.
 
 **F-CANOPY-026 — phase duration is inflated by the host's UTC offset: cascor emits naive LOCAL time, canopy stamps it as UTC (P2, FIXED cascor#594 + canopy#534, verified live 2026-09-08 — closure block at the end of this entry; segment 15).**
 `metrics-panel-phase-duration` read **"Phase Duration: 300m 37s"** on a run that had been alive for 37 seconds. Mechanism, both halves proven in source and live: cascor writes `phase_started_at=datetime.now().isoformat()` — **naive, LOCAL** — at `juniper-cascor/src/api/lifecycle/manager.py:1781` (candidate phase) and `:2326` (output phase); canopy's `_update_phase_duration_handler` (`juniper-canopy/src/frontend/components/metrics_panel.py:1375-1376`) does `if started.tzinfo is None: started = started.replace(tzinfo=timezone.utc)` and then subtracts from `datetime.now(timezone.utc)`. Stamping a local timestamp as UTC shifts it by the host offset, so the displayed elapsed time is inflated by exactly that offset. Measured live: `phase_started_at = 2026-08-20T03:11:17.347900` with the box on CDT (`date +%z` → `-0500`); canopy's arithmetic yields 302m29s where the correct value is 2m29s — **delta exactly 18000 s = 5 h**. The counter ticks correctly at 1 s/s (300m37s → 301m18s across 41 s wall), so this is a pure constant offset, not a broken clock. **Invisible in any UTC-0 environment** (CI, most containers), which is why 14 segments on this dashboard never surfaced it. Matrix row M-METRICS-03 **FAIL**. Fix direction: emit tz-aware UTC from cascor (`datetime.now(timezone.utc).isoformat()`), which also makes canopy's naive branch unreachable; treating a naive value as local on the canopy side would be the compatible stopgap.
@@ -4626,7 +4637,15 @@ The first pass could not tell this apart from correct behaviour at `max_index = 
 (`max_index = 400`) the clamps, the coincident start/end, and the short-circuited slider math are all out
 of the picture, and the controls are simply dead.
 
-**F-CANOPY-016 — the in-metrics replay control cluster never dispatches (P1, canopy repo; found in Phase 1, segment 7; FIXED by canopy#658, merged as `9fbd697a`, the fix of F-CANOPY-048, and canopy#670, verified live in Phases 7 and 8; header made parseable in Phase 16).** Filed with "(new, P1)" before its dash, this header escaped `e2e_finding_triage.py` until Phase 16, so every count before it left the finding out (Phase 16, "Two Phase 1 findings no count had included"). F-CANOPY-048 met the same controls again on 2026-09-08, and Phase 7 located the mechanism, a two-callback cycle that holds `update_replay_ui` and the controls' callback in `requested`, which is this finding's zero requests; canopy#658 merged the two, and Phase 7's live check found every control reaching the wire and M-METRICS-11, -12, -14, -15, -16 and -18 passing. Play advanced only once canopy#670 fixed F-CANOPY-054, M-METRICS-13 passing in Phase 8. F-CANOPY-048 rated the same defect P2; this entry keeps the P1 it was filed with. The evidence is on
+**F-CANOPY-016 — the in-metrics replay control cluster never dispatches (P1, canopy repo; found in Phase 1, segment 7; FIXED by canopy#658, merged as `9fbd697a`, the fix of F-CANOPY-048, and canopy#670, verified live in Phases 7 and 8; header made parseable in Phase 16).**
+Filed with "(new, P1)" before its dash, this header escaped `e2e_finding_triage.py` until Phase 16, so every count
+before it left the finding out (Phase 16, "Two Phase 1 findings no count had included"); it is F-CANOPY-048's defect,
+filed first, so counting it is a re-count. F-CANOPY-048 met the same controls again on 2026-09-08, and Phase 7 located
+the mechanism, a two-callback cycle that holds `update_replay_ui` and the controls' callback in `requested`, which is
+this finding's zero requests; canopy#658 merged the two, and Phase 7's live check found every control reaching the wire
+and M-METRICS-11, -12, -14, -15, -16 and -18 passing. Play advanced only once canopy#670 fixed F-CANOPY-054,
+M-METRICS-13 passing in Phase 8. F-CANOPY-048 rated the same defect P2; this entry keeps the P1 it was filed with. The
+evidence is on
 the wire, not inferred:
 
 | probe | result |
@@ -4834,7 +4853,13 @@ In fairness: arm B is not wholly silent. The outcome alert does say *"Re-staged 
 samples)."* But that is post-hoc, after the restart has run, and it auto-dismisses in ~8 s. Nothing before the
 click warns that the staged change is about to be dropped. **Upgraded P2 → P1.**
 
-**F-CANOPY-019 — the restart confirmation dialog describes the sidebar's dataset while Confirm applies the staged one, and an edit to any of its dataset fields silently discards the staged dataset (P1, canopy repo; found in Phase 1, its open question settled in segment 9 and upgraded P2 → P1 in segment 10; given this header in Phase 16, having had none, so no count before it included it; OPEN).** By the source at canopy `main` `afed03f0` both arms stand: the dialog still seeds its dataset fields and its Confirm-time baseline from the sidebar's fields (`src/frontend/dashboard_manager.py:6420-6428`, `:6599-6644`), and Confirm still re-stages only when a field differs from that baseline (`:6864`), the lines the 10-10 review read at `25c5c887` (`:6404-6412`, `:6590-6635`, `:6855`), moved and unchanged. Not driven since segment 10. Its disposition is item 37 (Phase 16).
+**F-CANOPY-019 — the restart confirmation dialog describes the sidebar's dataset while Confirm applies the staged one, and an edit to any of its dataset fields silently discards the staged dataset (P1, canopy repo; found in Phase 1, its open question settled in segment 9 and upgraded P2 → P1 in segment 10; given this header in Phase 16, having had none, so no count before it included it; OPEN).**
+By the source at canopy `main` `afed03f0` both arms stand: the dialog still seeds its dataset fields and its
+Confirm-time baseline from the sidebar's fields (`src/frontend/dashboard_manager.py:6420-6428`, `:6599-6644`), and
+Confirm still re-stages only when a field differs from that baseline (`:6864`), the lines the 10-10 review read at
+`25c5c887` (`:6404-6412`, `:6590-6635`, `:6855`), moved and unchanged. Checked against canopy's manual as Phase 13
+checked every open finding: Confirm "starts on the staged dataset" (`docs/USER_MANUAL.md:235` at `afed03f0`), which the
+second arm breaks, so the P1 stands on the manual. Not driven since segment 10. Its disposition is item 37 (Phase 16).
 
 ### F-CANOPY-005's trigger is broader than the timeout race
 
@@ -8547,9 +8572,9 @@ v3 is frozen as the local commit `a967a5bd`. It is both lanes' minimal change pl
   for two version strings. The Live Dataset Switch's allow arm, the second half of this entry's verification rule,
   landed on the merge and never on the parent, on demo legs whose every round trip exceeded the old 1 s tick
   (F-CANOPY-025's Phase 16 paragraph); the modal's click-through is still owed (item 27). The fix's cost, filed as
-  F-CANOPY-070: a request that fails outside the feeder's `try` holds the bar for the page's stale bound, 36.9 s and
-  37.1 s to the next request on the merge's page and 41.8 s and 42.0 s to the next tick, where the parent retried on
-  its next tick. Verified on headless Chromium with dash 4.2.0, on the trio's idle legs and on demo legs, with no
+  F-CANOPY-070: a request that fails outside the feeder's `try` holds the bar for the page's stale bound, 36.9 s (an
+  abort) and 37.1 s (a 500) to the next request on the merge's page, and 42.0 s and 41.8 s to the next tick, where the
+  parent retried on its next tick. Verified on headless Chromium with dash 4.2.0, on the trio's idle legs and on demo legs, with no
   cascor training (item 35). A limit read from the source and not driven: the pacer's stale bound rises only with an
   answered request (`dashboard_manager.py:581-587`, the same at `afed03f0`), so a page whose round trips stay above
   it, above 30 s before a slower one is answered, past three times the longest answered, or above 120 s, re-requests
@@ -9468,13 +9493,14 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
   dash 4.4.1 and any browser but headless Chromium (item 35). A limit read from the source and not driven: the
   pacer's stale re-issue evicts, deliberately, a request older than its bound, so on a page whose round trips stay
   above the bound every request is evicted and none applies until they fall (item 35). A second, also from the
-  source and not driven, is no limit of the fix but a regression, F-CANOPY-073: on the pacer a successful model
+  source and not driven, is no limit of the fix but, on a page whose round trips are under the parent's 1 s tick, a
+  regression, F-CANOPY-073: on the pacer a successful model
   selection during a fetch rebuilds the tab container, whose feeder initial call evicts the request in flight and is
   then dropped while the pacer answers `no_update`, so the lane waits out the bound, with the Training Metrics view
   empty until then on a page without a live metrics stream, where canopy#731's account, shipped in 0.9.0's CHANGELOG,
   says the path costs at most one response. With nothing unacknowledged, a selection costs about one round trip on a
-  page without a live metrics stream, as canopy says; on a page with one, it drops the view's history whatever the
-  pacer's state (F-CANOPY-072).
+  page without a live metrics stream, as canopy says; on a page with one, by the source, it drops the view's history
+  whatever the pacer's state (F-CANOPY-072).
 - **Status 2026-10-19: FIXED by canopy#731 (Phase 12).** The guard is gone, and nothing is left for an evicted
   request's completion to release: the feeder's only Input is `metrics-store-request`, written by a clientside
   pacer once the ack has caught up or the request is past its stale bound, and the display mode is State of the
@@ -10583,9 +10609,8 @@ either: round 1 of this phase's validation found it (Consensus record, below).
       recurrence backend answers `[]` until an LMU fit lands (`src/backend/recurrence_backend.py:312-315`),
       and an empty fetch never replaces a non-empty store (`dashboard_manager.py:7910-7912`). A Full History
       page fetches once every ~27-37 s (`canopy_constants.py:476-491`; on the pacer, since canopy#731, every five
-      of the lane's cycles, 24.0 s on the trio's idle legs and 9.5 s on a training demo leg, Phase 16), during a
-      run as well, so its store
-      can miss the run's last rows if W8 starts within that cycle. A page that took the fit's single point,
+      of the lane's cycles, medians of 24.0 s on the trio's idle legs and 9.5 s on a training demo leg, Phase 16),
+      during a run as well, so its store can miss the run's last rows if W8 starts within that cycle. A page that took the fit's single point,
       or whose store missed the run's last rows, is redrawn by its first fetch from cascor, usually after
       the burst, so there the zeros last until that fetch, up to about half a minute.
   - **Not bounded to a few seconds by source, mid-run in the Sliding Window view** (Lanes 10-R3A and 10-R3B). The
@@ -11611,10 +11636,12 @@ New items:
 
 > **Phase 16 (2026-10-23)** records live checks on the merge `25c5c887`, made on 2026-10-10 on the Linux host before
 > this phase was written and not available to it: F-CANOPY-055's and F-CANOPY-058's censuses on the merge with a
-> same-morning parent control, nine injected failures, F-CANOPY-025's allow arm under emulated latency, and the full
-> views' refetch period, with F-CANOPY-070 to -073 filed. Where this phase says that no run was made on the merged
-> tree, that no failure was injected, that item 24's reader change was dropped, or that item 27's demo drive cannot
-> discriminate, read Phase 16's "What this phase adds to Phase 12's record".
+> same-morning parent control, nine injected failures on each commit, F-CANOPY-025's allow arm under emulated latency,
+> and the full views' refetch period, with F-CANOPY-070 to -073 filed. Where this phase says that no run was made on
+> the merged tree, that no failure was injected, that no run trained, that item 24's reader change was dropped, that
+> item 27's demo drive cannot discriminate, that the full views' period was not measured, that the model-switch
+> initial call costs one response and is not filed, or how the cost compares with `main`'s, read Phase 16's "What this
+> phase adds to Phase 12's record".
 
 **Summary.**
 
@@ -13347,13 +13374,19 @@ New items:
   checks as a local Phase 12 and reviewed that text through ten consensus rounds, but never pushed it. Phase 12 on
   `main` (2026-10-19, juniper-ml#2263) was written on turing from the archived 2026-10-08 evidence and could not see
   it. This phase records what the 2026-10-10 work found that `main` lacks. Every claim is re-derived against
-  `main`'s ledger (Phases 12–15) and canopy `main` `afed03f0`, under this phase's own consensus rounds. The owner
-  ruled the port, and its number, on 2026-10-23.
+  `main`'s ledger (Phases 12–15) and canopy `main` `afed03f0`, under this phase's own consensus rounds; the renderer's
+  lines (dash 4.2.0's) and the 2026-10-10 lanes' own re-runs are carried as recorded. The owner ruled the port, and
+  its number, on 2026-10-23, so the phase `main`'s Lane A handoff owed as "Phase 16" (items 34 and 20) is Phase 17.
 - **canopy 0.9.0's source is what those legs served.** Between the merge and canopy's `v0.9.0` tag (`bd001153`),
-  `src/` differs in two version strings only (`src/__init__.py`, `canopy_constants.py`'s fallback); `pyproject.toml`
-  and `conf/requirements_ci.txt` differ in dependency pins. So the checks below ran the pacer, the feeders and the
-  model-selection path that 0.9.0 ships. They did not run the wheel itself, or its lock's dash 4.4.1: every page
-  ran dash 4.2.0.
+  `src/` differs in two version strings only (`src/__init__.py`, `canopy_constants.py`'s fallback), and
+  `juniper_canopy/__init__.py` holds a third. `pyproject.toml` (its version and dependency floors),
+  `conf/requirements_ci.txt` (test tooling) and `requirements.lock` differ too: the lock moves 12 server-side pins,
+  among them fastapi, starlette, pydantic, juniper-service-core, juniper-observability and juniper-data-client, and
+  keeps dash at 4.4.1. CI workflows, `AGENTS.md` and the CHANGELOG differ; no asset or packaged data does. So the
+  pacer and the feeders these checks exercised are the lines 0.9.0 ships, and so is the model-selection path
+  F-CANOPY-072 and -073 read from the source (no check made a selection). They did not run the wheel itself, or its
+  lock's dash 4.4.1: every page ran dash 4.2.0, served from `JuniperCanopy1`, whose stale editable install reported
+  `version` `0.6.0`.
 - **F-CANOPY-055, F-CANOPY-058 and F-CANOPY-068 verified on the merge** (Phase 12's item 28, first half):
   - **F-CANOPY-055:** the status bar's census reads APPLIES on the merge, 31 of 32 watched requests executed, and
     NEVER-APPLIES on the parent, 0 of 118, in one session.
@@ -13378,13 +13411,16 @@ New items:
 - **Three more findings, all P2:**
   - **F-CANOPY-071:** canopy's manual gives fixed 1 s and 5 s update cadences and run-state colours for the status
     dot. It states none of the freshness contract the owner accepted with F-CANOPY-004. Rated as drift.
-  - **F-CANOPY-072:** a model selection on a page whose metrics stream is live drops the Training Metrics view's
-    history. P2 pending a drive.
-  - **F-CANOPY-073:** on the pacer, a model selection made during a metrics fetch, on a page without a live stream,
-    leaves that view empty for the rest of the stale bound. P2 pending a drive.
+  - **F-CANOPY-072:** a successful model selection on a page whose metrics stream is live drops the Training Metrics
+    view's history. P2 pending a drive.
+  - **F-CANOPY-073:** on the pacer, a successful model selection made during a metrics fetch, on a page without a live
+    stream, leaves that view empty for the rest of the stale bound. P2 pending a drive. It overturns Phase 12's reading
+    of that path as one lost response.
   - F-CANOPY-072 and -073 are read from the source.
 - **Two Phase 1 findings no count had included.** F-CANOPY-016's header now parses, recorded FIXED by canopy#658 and
-  canopy#670. F-CANOPY-019 had no header and gets one, as an open P1: its two arms stand at `afed03f0`.
+  canopy#670; it is F-CANOPY-048's defect, filed first, so the total's +1 is a re-count, not a new defect.
+  F-CANOPY-019 had no header and gets one, as an open P1: by the source both arms stand at `afed03f0`, and neither has
+  been driven since Phase 1's segment 10.
 - **Phase 12's item 24 reader change was made** on 2026-10-10, not dropped. It lands with this phase.
 - **Counts** (`e2e_finding_triage.py`): 86 findings, **64 fixed**, 1 accepted, 2 withdrawn, **19 open**; no open P0,
   **5 open P1** and 14 open P2.
@@ -13395,7 +13431,7 @@ New items:
   local branch named `docs/canopy-e2e-phase12`. turing's session later used that same name for juniper-ml#2263, so
   the two are distinct branches that share a name. That work comprises:
   - the evidence, `reports/e2e-canopy-2026-09-02/pacer-merged-live/` (38 files), indexed by its README, which also
-    holds each run's predicted outcome, written before the run;
+    holds each run's predicted outcome, written before the run, except census run 1's (Instruments);
   - thirteen instruments and run wrappers, dated `2026-10-10_` (Instruments, below);
   - repairs to four of the 2026-10-04/05 census instruments;
   - the ten rounds' records: 25 briefs in `reports/e2e-canopy-2026-09-02/drafts/` (`lane12{A1,A2,A3,B1,B2}_…` for
@@ -13403,12 +13439,16 @@ New items:
     body draft beside them (`phase12_pr_body_draft.md`); verbatim reports in
     `reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round{1..10}.md`; ten replayable
     passes, `util/ad-hoc/2026-10-10_phase12_ledger_round{1..10}_corrections.py`; 182 archived lane probes,
-    `util/ad-hoc/2026-10-10_phase12_r*_*.py`; and four review tools (the probe archiver, its CodeQL fixer, round 1's
+    `util/ad-hoc/2026-10-10_phase12_r[0-9]*_*.py`; and four review tools (the probe archiver, its CodeQL fixer, round 1's
     claim checks and the push-order known answers);
   - its two handoffs, `HANDOFF_2026-10-10_canopy-phase12-round8-next.md` and
     `HANDOFF_2026-10-10_canopy-phase12-round11-next.md`.
 
-  This phase's PR lands all of it unchanged, apart from the banners on the two handoffs.
+  This phase's PR lands all of it unchanged, with two recorded exceptions: dated banners on the two handoffs, the
+  evidence README and the PR body draft, naming the numbering they use; and the home-directory path constants of 70
+  of the archived probes, rewritten to derive from `Path.home()` for the turing bring-up's gate G5 (decision D12, in
+  pre-commit and CI since 2026-10-20) by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`, whose
+  `--reverse` prints each probe as the lane ran it (Instruments).
 - **What does not land.** The freeze commits, `9d514232` (round 1) to `a0c731e2` (round 10), and the session's two
   handoff commits, `cb8f792c` and `1c38266a`, exist only on the Linux host. The local branch
   `provenance/canopy-e2e-phase12-local-2026-10-10` keeps them reachable; the records cite them, and nothing pushes
@@ -13416,7 +13456,8 @@ New items:
 - **Why it never landed.** The session handed off with round 11 briefed and not launched. The sessions that followed
   ran on turing, which cannot reach the Linux host's worktrees. The session that read that handoff on 2026-10-23
   found `main` at Phase 15.
-- **The local names, mapped.** The 2026-10-10 records keep their own numbering, and this phase cites them by it:
+- **The local names, mapped.** The 2026-10-10 records keep their own numbering. This phase uses the ledger's, and
+  gives an old number only where it quotes or cites those records:
 
 | in the 2026-10-10 records | in this ledger |
 |---|---|
@@ -13432,14 +13473,17 @@ New items:
 - **How it was re-derived.**
   - **The census numbers** were re-read with the archived readers on the archived files
     (`2026-10-10_pacer_census_totals.py` on the five census transcripts), and they reproduce the 2026-10-10 figures.
-  - **canopy source:** every canopy line the 2026-10-10 text cites for current behaviour was mapped to `afed03f0`
-    through the diff from `25c5c887` by `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py`
-    (`reports/e2e-canopy-2026-09-02/phase16-port/`).
-    - Of 121 references, 60 are unchanged, 41 moved and 20 were read at another commit or in the renderer, and none
-      lies in a changed hunk. Its file attribution is heuristic, so a reference read at the parent or at a tag was
-      checked by hand.
+  - **canopy source:** the canopy lines the 2026-10-10 text cites were mapped to `afed03f0` through the diff from
+    `25c5c887` by `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py` (`reports/e2e-canopy-2026-09-02/phase16-port/`).
+    - The relocator emits 133 rows for canopy line references: 41 MOVED, 60 UNCHANGED, 20 SKIPPED (read at another
+      revision, or the renderer's) and 12 NOFILE (a bare reference whose paragraph names no file before it); 15 more
+      rows are the legs' and the trio's ports. Its first version wrote no row for a NOFILE reference (round 1, Lane
+      16P-A).
+    - Its file attribution is heuristic, so the rows were read by hand. By that reading the 133 are 99 at the merge
+      (37 moved, 62 unchanged), 19 read at another commit or tag, and 15 in the renderer (round 1, Lane 16P-A), and
+      none lies in a changed hunk.
     - `dashboard_manager.py`'s cited sites moved by +2 to +16 lines (canopy#760, #761), and the manual's by +4 past
-      line 500 (canopy#761, #762). canopy#731's CHANGELOG entry moved from `[Unreleased]` to `[0.9.0]`, +89 lines.
+      line 500 (canopy#761). canopy#731's CHANGELOG entry moved from `[Unreleased]` to `[0.9.0]`, +89 lines.
     - No other cited line moved. `canopy_constants.py` and `settings.py` changed only in one line each that the text
       does not cite (`:35`, `:347`). `main.py`, `metrics_panel.py`, `base_component.py`, `demo_mode.py` and
       `src/backend/__init__.py` did not change.
@@ -13448,7 +13492,8 @@ New items:
 
 ### The live checks on the merge (2026-10-10)
 
-All ran on 2026-10-10 between 06:01 and 07:38 CDT on the Linux host (16 cores). Each run's `uptime` was read before
+The merge's checks ran on 2026-10-10 between 06:01 and 07:38 CDT on the Linux host (16 cores); the two runs the
+review added ran at 08:32–09:04 (below). Each run's `uptime` was read before
 and after it, and those 1-minute load averages ranged 2.1–5.6. A virus scan (`clamscan`) ran throughout, beside
 other sessions' work.
 
@@ -13554,8 +13599,9 @@ trigger 60 s, idle 120 s), the merge's through the wrapper and the parent's thro
   - **The parent NEVER-APPLIES:** 116 requests, 116 responses, 0 of 118 watched executed, no latency change, the bar
     at its layout defaults, `Stopped` and `0`.
 - **F-CANOPY-025's allow arm, where the old lane fails** (`util/ad-hoc/2026-10-10_pacer_allow_arm_latency_drive.py`
-  on the demo legs). It imports the 2026-09-23 drive's procedure and verdict rule, with Chromium's network latency
-  emulation set at 2,500 ms before the first navigation.
+  on the demo legs). It imports the procedure and verdict rule of Phase 9's 2026-09-23 drive
+  (`util/ad-hoc/2026-09-23_f055_f025_allow_arm_demo_drive.py`), with Chromium's network latency emulation set at
+  2,500 ms before the first navigation.
   - **The merge:**
     - **ALLOW LANDS:** the Live Dataset Switch enabled 35.0 s into the window, and stayed enabled at 54 of its 84
       samples, through the window's end.
@@ -13587,7 +13633,9 @@ trigger 60 s, idle 120 s), the merge's through the wrapper and the parent's thro
     - canopy 0.8.1's status-bar feeder has the same Input and the same Live Dataset Switch Output as the parent's
       (`dashboard_manager.py:3743-3763` at `v0.8.1`), as 0.7.0's and 0.8.0's do (`:3527-3529` and `:3748-3750` at
       their tags). So on a page this slow, those releases leave the switch disabled.
-    - 0.9.0, whose `dashboard_manager.py` is the merge's, does not, for round trips under the stale bound.
+    - 0.9.0, whose `dashboard_manager.py` is the merge's, does not, for round trips under the stale bound and under
+      dash 4.x: 0.9.0's floor, `dash>=3.0.0`, admits dash 3.x, under which canopy was inert until canopy#760
+      (F-CANOPY-069). Releases before 0.7.0 never enable the switch at all (F-CANOPY-025's own gate defect).
   - **What it does not answer.** It does not click through: it does not open the modal, Accept, or read
     `live-switch-progress-alert`, which Phase 15 added to item 27 for F-CANOPY-069. It also does not drive the restart
     confirm.
@@ -13643,7 +13691,7 @@ the bound (item 35).
   - **The prediction's assumption.** The 30–41 s predicted for run 1 assumed a clock starting at the abort. Run 1's
     7.1 s fits the same reading, its fire unrecorded.
 - **So canopy#731's disclosed cost is as stated, with a moving floor**, and is filed as F-CANOPY-070 (below).
-  - **Non-OK reply:** the merge waits 30–37 s where the parent retried in 1–4 s, about ten times as long on the
+  - **Non-OK reply:** the merge waits 31–37 s where the parent retried in 1–4 s, about ten times as long on the
     metrics store.
   - **Network failure on the metrics store:** the merge waits 30–35 s where the parent waited 7–41 s, on its
     watchdog's clock.
@@ -13793,14 +13841,19 @@ fetch by the handler's gate (the modulus on `seq`, or on `n_intervals` for the p
     ruled it must be in. Where the contract is silent, it rates against canopy's manual for a behaviour the code
     itself gets wrong, here one slower than the code it replaced. A manual that only differs from the code is drift,
     P2, as F-CANOPY-071 is (plan §11).
-  - **What is owed.** Item 35 owes the drive of both harms.
+  - **What is owed.** Item 35 owes the drive of both harms. Item 36's correction of the manual's `:173-176` would remove
+    the sentence the first harm's P1 branch rests on, so drive the bar harm first, or rate it afterwards on the
+    contract and item 3 alone.
   - **The rating's history.** The 10-10 review's rounds 3 to 6 rated this finding P1, conditionally or on the manual,
     or P2 under the contract's during-run row, each on the idle legs alone; its round 7 corrected that.
   - **Disclosure settles nothing.** canopy#731 discloses the cost (`:504-506`), and canopy 0.9.0's CHANGELOG does too.
     A CHANGELOG's standing is Phase 10's open question to the owner (O17's first limb).
   - **Why it is filed rather than recorded beside the fix.** canopy#613's cost and F-CANOPY-055's first fix were
-    recorded beside their fixes. This one is filed because it is slower than the code it replaced on a non-OK reply,
-    where those fixes replaced lanes that applied nothing on the pages they were measured on.
+    recorded beside their fixes, and Phase 12 recorded this cost beside canopy#731 (its Summary), unmeasured. It is
+    filed now that it is measured, because it is slower than the code it replaced on a non-OK reply, where those
+    fixes replaced lanes that applied nothing on the pages they were measured on. Phase 12's "recovered from a network
+    failure by the watchdog's 30 s" for `main` was 7.1–40.5 s on the parent, the watchdog's clock having started
+    before the failure (The cost).
 - **Not part of this finding:** the pacer's other limit, a page whose round trips stay above its stale bound applying
   nothing.
   - **Not disclosed or measured.** canopy#731 does not disclose it, and nothing measured it.
@@ -13827,13 +13880,16 @@ fetch by the handler's gate (the modulus on `seq`, or on `n_intervals` for the p
     Training Metrics tab: "**Real-time Updates** - Store updated every second (REST + WebSocket-assisted buffering)"
     (`:321`).
   - **The latency.** The manual and the demo quick start claim "<100ms latency" for WebSocket updates
-    (`docs/USER_MANUAL.md:39`, `:1449`; `docs/demo/DEMO_MODE_QUICK_START.md:59`).
+    (`docs/USER_MANUAL.md:39`; `docs/demo/DEMO_MODE_QUICK_START.md:59`), and the manual "<100ms for metric updates"
+    (`:1449`).
   - **The dot.** The manual gives the System Status dot run-state colours: Active, Training, Standby and Error
     (`:157-162`). The code colours it by latency: green under 100 ms, orange under 500 ms, and red above that or on a
     failed poll (`dashboard_manager.py:7720-7728`, `:7438` at `afed03f0`). No code draws Standby.
 - **Phase 13's reading.** Phase 13's manual sweep read § Status Indicators and § Update Intervals (`:155-176`) for
-  F-CANOPY-049's reach and filed nothing on them. Its manual rule files a finding only if a wrong sentence ships
-  unfixed, and these have shipped in every release since 0.7.0.
+  F-CANOPY-049's reach and filed nothing on them: it re-rated open findings and filed none. By its reach rule ("the
+  manual states, as the product's behaviour, the thing the finding measured to be otherwise") these sentences are
+  reached here. Its five P1s were all code that was itself wrong, which plan §11 excepts from drift; this code is not
+  wrong, so §11 rates it (Rating, below). The sentences have shipped in every release since at least 0.5.0.
 - **The contract** (F-CANOPY-004's owner disposition, 2026-08-26).
   - **The four rows.** Clientside callbacks are immediate; interaction-triggered renders come within 16 s; a fresh
     session is populated within 40 s; and during-run steady-state polling surfaces are "best-effort; **no freshness
@@ -13865,12 +13921,16 @@ fetch by the handler's gate (the modulus on `seq`, or on `n_intervals` for the p
   - **The 5 s Slow Updates** (item 35).
 - **Not a regression of canopy#731:** the parent's bar never applied on these legs.
 - **Rating: P2.**
-  - **The rule.** Plan §11 makes the code the truth, and a manual that differs from it is drift: P2, unless it would
-    mislead an operator into a destructive action, which a cadence or a dot's colour does not.
+  - **The rule.** Plan §11 (`notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md`): "code is truth.
+    A control that behaves differently from the manual is a *documentation* finding unless the code behaviour is
+    itself wrong", and drift is P2 unless it would mislead an operator into a destructive action, which a cadence or
+    a dot's colour does not. The cadence is canopy#731's self-clocked design, which the owner's contract leaves
+    without a freshness guarantee during a run, and the dot is coloured by latency by design, so neither code is
+    wrong.
   - **The cadence.** The measured cadence is the page's own under the pacer, and the parent's bar gave none on these
     legs.
-  - **The contrast.** F-CANOPY-070 is rated as a behaviour instead: a hold canopy#731 introduced, which the owner has
-    not accepted.
+  - **The contrast.** F-CANOPY-070 is rated as a behaviour instead, pending a drive: a hold canopy#731 introduced,
+    which the owner has not accepted.
   - **The rating's history.** The 10-10 review's round 4 rated this P1 on the manual read at its word, and its round
     5 gave it a P1 branch, both against §11; its round 6 corrected that.
 - **Fixed when** canopy's manual states the contract: its first three rows for any page and its steady-state row for
@@ -13969,7 +14029,8 @@ fetch by the handler's gate (the modulus on `seq`, or on `n_intervals` for the p
     -15, -16 and -18 passing. Play advanced only once canopy#670 fixed F-CANOPY-054, with M-METRICS-13 passing in
     Phase 8.
   - **The header now parses, as FIXED** by canopy#658 and canopy#670, keeping the P1 it was filed with (F-CANOPY-048
-    rated the same defect P2).
+    rated the same defect P2). It is F-CANOPY-048's defect, filed first, so it adds one to the total as a re-count, not
+    as a new defect.
   - **Where it came from.** The 10-10 review dispositioned it in rounds 9 and 10; this phase re-read Phases 7 and 8's
     records for it.
 - **F-CANOPY-019** (Phase 1, its open question settled in segment 9 and upgraded P2 → P1 in segment 10) never had a
@@ -13983,14 +14044,17 @@ fetch by the handler's gate (the modulus on `seq`, or on `n_intervals` for the p
       the handler at `:6599-6644`).
     - Confirm re-stages only when a field differs from that baseline (`_restart_dataset_changed`, `:6864`).
     - These are the lines the 10-10 review read at `25c5c887` (`:6404-6412`, `:6590-6635`, `:6855`), moved by
-      canopy#760's hunks between them and unchanged in content. canopy#760 rewrote the restart flow's progress alerts
-      (F-CANOPY-069, Phase 15), not its dataset logic.
+      canopy#760's and canopy#761's hunks and unchanged in content. canopy#760 rewrote the restart flow's progress
+      alerts (F-CANOPY-069, Phase 15), not its dataset logic.
+    - **Checked against canopy's manual**, as Phase 13 checked every open finding: step 5 of "A wider dataset needs
+      Start fresh" says Confirm "starts on the staged dataset" (`docs/USER_MANUAL.md:235` at `afed03f0`), which the
+      second arm breaks, so the P1 stands on the manual too.
   - **Not driven since segment 10.**
 
 ### What this phase adds to Phase 12's record
 
 Phase 12 described the evidence it had: the branch's four census runs, the renderer check and the PR's review.
-Runs on the merge had been made eight days before it was written, so several of its limits were limits of its
+Runs on the merge had been made nine days before it was written, so several of its limits were limits of its
 evidence, not of the arc's. A dated note under Phase 12's heading points here. Its text is unchanged.
 
 - **"No live run has been made on the merged tree or on the 0.9.0 wheel"** (Summary), and the limit "the merged tree
@@ -14003,8 +14067,9 @@ evidence, not of the arc's. A dated note under Phase 12's heading points here. I
 - **"No live run injected such a failure"** and the limit "an injected failure".
   - Nine were injected in the browser on the merge, and nine on the parent (The cost).
   - A stopped leg, item 28's recipe, has not been tried.
-- **The limit "a run that trained."** The demo legs trained, with their metrics stream live, under three of the
-  checks: the census, the full-history cadence and the allow arm. cascor training has still not been run (item 35).
+- **The limit "a run that trained."** The demo legs trained under three of the checks: the census, the full-history
+  cadence and the allow arm. Their metrics stream was read live on a fresh page on each leg (07:11–07:12), not on
+  those checks' pages. cascor training has still not been run (item 35).
 - **Item 24's reader change "was not made … so the change is dropped, not carried" (Instruments).**
   - **It was made**, on 2026-10-10 in round 1 of the 10-10 review, and it lands with this phase. The release trace
     and the replay walk the lane records in push order, compare the walk's changes with their type selection, and
@@ -14028,7 +14093,19 @@ evidence, not of the arc's. A dated note under Phase 12's heading points here. I
 - **Item 27's "a demo drive … cannot discriminate from the old code … unmet by design".** With latency emulation it
   discriminates: ALLOW LANDS on the merge, ALLOW NEVER on the parent (above).
 - **"expected every 5–10 s and not measured"** ("Also changed"): measured (Full-history refetches).
-- **F-CANOPY-058 on the parent, the same day.** Phase 12's control row for that mechanism is Phase 11's `main` census.
+- **"Two paths still re-request a feeder, each costing at most one response and no chain … Neither is filed as a
+  finding: one lost response, replaced by the initial call's own answer, with no chain"** ("The design, as merged").
+  For the first path, the renderer's initial call when a live/one-shot model switch rebuilds the tab container, the
+  source says otherwise on the pacer: while a metrics request is unacknowledged the call is dropped as the pacer
+  answers `no_update` (`dash_renderer.dev.js:3113-3136`, dash 4.2.0), so a selection made during a fetch costs the
+  rest of the stale bound, with the Training Metrics view empty until then on a page without a live stream. That is
+  F-CANOPY-073, read from the source and pending item 35's drive. The second path, a pacer write during that call, is
+  not re-examined.
+- **The cost** (Summary), recorded beside the fix and not filed, is filed as F-CANOPY-070 on its measurement. Its
+  "recovered from a network failure by the watchdog's 30 s" for `main` was 7.1–40.5 s on the parent, the watchdog's
+  clock having started before the failure (The cost).
+- **F-CANOPY-058 on the parent, the same day.** Phase 12's control for that mechanism is Phase 11's `main` census
+  ("against 29 of 611 on `main` in Phase 11").
   This phase adds a same-day reproduction on the merge's first parent: 20 evictions, all by the mechanism, 4 of the 7
   watchdog fires beginning the runs.
 
@@ -14043,7 +14120,7 @@ evidence, not of the arc's. A dated note under Phase 12's heading points here. I
     bound.
   - **F-CANOPY-058's** records F-CANOPY-073.
 - **F-CANOPY-025** stays FIXED, with a dated paragraph: its allow arm was driven on the pacer where the old lane
-  fails, and driven failing on the parent, whose feeder 0.8.1 and earlier ship.
+  fails, and driven failing on the parent, whose status-bar feeder canopy 0.7.0 to 0.8.1 ship.
 - **The full views' cadence** gains a parenthesis in F-CANOPY-067's entry, where a Full History page's fetch cycle
   is given as ~27-37 s, with the periods measured on the pacer.
 
@@ -14080,8 +14157,8 @@ before it, in the 2026-10-08 wrapper's docstring.
   rule is untested. 28 of 28 pass.
 - **`…_pacer_census_totals.py`**: totals for census transcripts, folded with the census's own `classify` and
   `window_stats`.
-  - On the branch's four runs it reproduces `…/pacer-live/README.md`: 912 answered, 0 evicted, 845 in the scored
-    windows.
+  - On the branch's four runs it reproduces `reports/e2e-canopy-2026-09-02/pacer-live/README.md`: 912 answered, 0
+    evicted, 845 in the scored windows.
   - This phase re-ran it on the five 2026-10-10 transcripts, with the figures above.
 - **`…_dash_dependencies_diff.py`**: the callback-by-callback difference between two legs' captured wiring.
 - **Run wrappers**, each bracketing a run with the host's `uptime`: `…_pacer_merged_census_run.bash`,
@@ -14104,9 +14181,50 @@ before it, in the 2026-10-08 wrapper's docstring.
       before the dispatch the shim wraps.
     - **So no clock start is recorded anywhere.** No transcript holds one (none of the 2026-10-05 runs' 28 fires
       does), and a fire's clock is deduced from the 30 s threshold, never read.
-- **New in this phase:** `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py`, with nine known answers for its
-  hunk arithmetic under `--self-test`. Its output and the zero-context diff it read are in
-  `reports/e2e-canopy-2026-09-02/phase16-port/`.
+- **New in this phase:**
+  - `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py`, with ten known answers under `--self-test`: nine for its
+    hunk arithmetic and one for its scan. Round 1 (Lane 16P-A) found the scan writing no row for a bare reference
+    whose paragraph names no file; such a row now reads NOFILE, and a bare service port PORT. Its output and the
+    zero-context diff it read are in `reports/e2e-canopy-2026-09-02/phase16-port/`.
+  - `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`, which rewrote the 77 home-directory path
+    assignments in 70 archived 2026-10-10 probes to derive from `Path.home()`, for gate G5 (decision D12;
+    `util/home_path_literal_check.py`). On this host every rewritten constant keeps its value, and `--reverse` prints
+    a probe as the lane ran it; `--self-test` checks both forms, the added import, a refusal and the round trip.
+    Round 1 (Lane 16P-C) offered baselining the 70 files instead, which keeps them byte-identical, as the gate's
+    baseline keeps Phases 10 and 11's probes. It was not taken: those were on `main` when the gate landed and these
+    were not, so baselining them would raise the bound for new files, where D12 rewrites them.
+  - `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py`, which copies a round's lane probes out of tmpfs, leaving
+    out by git blob id every copy of a juniper-ml or canopy file, and
+    `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py`, which fixes the CodeQL alerts the prescreen predicts on
+    them by rule (an `open()` closed through a `with` helper, an unused import dropped, an unread global renamed),
+    refusing to write unless every touched file compiles and the prescreen is then silent.
+
+### What this phase cannot support
+
+- **A renderer, a browser or an install other than the legs'.** Every page was headless Chromium on dash 4.2.0.
+  Nothing ran on dash 4.4.1, which canopy's lock ships, and no other browser was used. The canopy 0.9.0 wheel was not
+  run: the legs served its source from `JuniperCanopy1`, whose stale editable install reported `version` `0.6.0`. The
+  trio's canopy `:8051` has not been restarted on 0.9.0 (O13).
+- **cascor training.** Only demo training ran.
+- **A trigger fired and scored mid-request on a live leg** (item 25). T-apply tested no mid-request release.
+- **A history that grows while the stream is stale or the view is full**, the only state in which F-CANOPY-058's loss
+  shows.
+- **A page whose round trips stay above the stale bound.** By the source, no answer applies there (item 35).
+- **A model selection.** No check made one. F-CANOPY-072 and -073 are read from the source.
+- **F-CANOPY-070's two harms.** Both are from the source. The measured hold came on legs where the parent's bar
+  applied nothing.
+- **The first applied answer after a failure.** The failures were routed in the browser, and no leg was stopped. The
+  route adds 12–686 ms to each request it holds, and the answer is bracketed between the stale re-issue (30.1–37.1 s)
+  and the next tick (34.9–42.0 s), not measured.
+- **A concurrent control.** The parent's census on the trio's legs ran an hour after the merge's second run, under a
+  higher load.
+- **canopy#731's own effect on the full views' period.** There was one window per leg, run one after the other, so
+  this does not separate it from the page's.
+- **The allow arm beyond its window.** ALLOW LANDS is a 90-second result on a page whose round trips were still
+  rising; the 31.7 s between the bar applying and the button enabling is not explained; nothing was clicked through.
+- **F-CANOPY-019 as it behaves.** Both arms are read from the source at `afed03f0`; neither has been driven since
+  Phase 1's segment 10.
+- **F-CANOPY-016's fix, re-driven.** Its disposition rests on the records of Phases 7 and 8.
 
 ### Consensus record (§7 of `JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`)
 
@@ -14121,21 +14239,63 @@ before it, in the 2026-10-08 wrapper's docstring.
     F-CANOPY-019 its header. Round 11 was briefed (`lane12R11{A,B}_phase12_ledger_brief.md`) and never launched.
   - **What it was on.** Its text was the Linux host's Phase 12, on `main` at `2a69b817`, and its numbering is that
     text's (the mapping, above). This phase's rounds review the port, not that text.
-- **Round 1 of this phase:** _to be recorded by its pass._
+- **Round 1** (2026-10-24): three lanes on the frozen local commit `3050eaec`, briefed separately with different
+  entry points (`reports/e2e-canopy-2026-09-02/drafts/lane16P_common_brief.md` and
+  `lane16P{A,B,C}_phase16_port_brief.md`). The reports, verbatim, are in
+  `reports/e2e-canopy-2026-09-02/consensus/2026-10-24_validator_reports_phase16_port_round1.md`.
+  - **Lane 16P-A** (replay and re-derivation): SOUND-WITH-FIXES, two MAJORs and ten MINORs. Every measurement and
+    count re-derived; of the 220 numeric tokens in the phase and its edits, 210 trace to the port source and 10 to
+    `main`'s ledger; the renumbering is clean.
+  - **Lane 16P-B** (adversarial, on what the port adds and how it fits `main`): SOUND-WITH-FIXES, four MAJORs and eight
+    MINORs. Every mechanism re-read at `afed03f0` holds, and its reading of the ratings against Phase 13's practice
+    leaves every disposition as written.
+  - **Lane 16P-C** (records, consistency, conventions and hygiene): SOUND-WITH-FIXES, one BLOCKER, four MAJORs and six
+    MINORs. The 289 restored paths are blob-identical to `1c38266a`; the records reproduce byte for byte; gitleaks and
+    the prescreen find nothing.
+  - Their own probes are archived as `util/ad-hoc/2026-10-24_phase16_r1_{a,b,c}_*.py` (55 files: 26, 7 and 22) by
+    `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py --round 1`, which left out 2,250 copies, and the 45 CodeQL
+    alerts the prescreen predicted on them are fixed by `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round
+    r1`.
+  - **What round 1 changed** (`util/ad-hoc/2026-10-25_phase16_ledger_round1_corrections.py`; each re-derived by the
+    orchestrator before it was applied):
+    - the handoff chain: `main`'s Lane A handoff owed "Phase 16" for items 34 and 20, which is now Phase 17, with a
+      dated note on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`, O18 in the owner batch
+      of `HANDOFF_2026-10-03_canopy-consolidated.md`, the P2 row of
+      `HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md` and this phase's Still owed (Lanes 16P-A, 16P-B and
+      16P-C);
+    - two Phase 12 dispositions this phase reverses, now stated: the model-switch initial call (F-CANOPY-073) and the
+      cost recorded unfiled (F-CANOPY-070) (Lane 16P-B, with Lane 16P-A);
+    - item 37: the owner's point-4 ruling rests on "Confirm re-stages exactly what the modal displays", which the
+      source at `afed03f0` breaks for the swap too (Lane 16P-B);
+    - banners on the two 2026-10-10 handoffs, the evidence README and the PR body draft (Lanes 16P-A, 16P-B and 16P-C);
+    - the G5 gate: the 70 probes rewritten, and baselining declined (Lane 16P-C's BLOCKER; the rewrite was made before
+      the lane reported);
+    - the relocator's dropped references and its tallies (Lane 16P-A, with Lane 16P-C);
+    - "0.7.0 to 0.8.1" where the text said "0.8.1 and earlier", and 0.9.0's clause limited to dash 4.x (Lanes 16P-A
+      and 16P-B); the non-OK wait, 31–37 s, not 30–37 s (Lane 16P-C); plan §11's clause and Phase 13's reach rule in
+      F-CANOPY-071's rating (Lanes 16P-A and 16P-B); F-CANOPY-019 checked against the manual (Lane 16P-B); items 27,
+      28, 29, 35 and 36 (all three lanes); a "What this phase cannot support" section (Lane 16P-C); and wording.
+    - Not taken: Lane 16P-C's option (a), baselining the 70 probes (Instruments), and Lane 16P-B's alternative readings
+      of the ratings, which its own analysis leaves as written.
+  - **Round 1 changed owed actions** (the handoff chain, item 37, items 27–29 and 35–36), so §4 of the consensus
+    procedure requires round 2.
 
 ### Matrix effect and counts
 
 - **No matrix row changes**: this phase drove no matrix row.
 - **F-CANOPY-025** stays counted FIXED, now with its allow arm driven on the pacer where the old lane fails, for round
-  trips under the stale bound. It was driven failing on the parent, whose feeder canopy 0.8.1 and earlier ship.
+  trips under the stale bound. It was driven failing on the parent, whose status-bar feeder canopy 0.7.0 to 0.8.1
+  ship.
 - **Counts**, from `e2e_finding_triage.py`: **86 findings**, **64 fixed**, 1 accepted, 2 withdrawn, **19 open**.
   - **Two findings no count had included now are:** F-CANOPY-016, counted FIXED, and F-CANOPY-019, counted as an open
     P1. Every earlier count left out F-CANOPY-019, an open finding throughout, and F-CANOPY-016, an open P1 until
-    canopy#658 and a fix after it.
+    canopy#658 and canopy#670 fixed it, a re-count of F-CANOPY-048's defect.
   - **No open P0.**
   - **5 open P1:** F-CANOPY-019, F-CANOPY-064, F-CANOPY-065, F-CASCOR-001 and F-CASCOR-002. F-CANOPY-065 is P1 only
-    if a shipped CHANGELOG or design-plan promise counts as documented (O17's first limb). canopy#763 fixed it on
-    2026-10-21, and Phase 17 records that.
+    if a shipped CHANGELOG or design-plan promise counts as documented (O17's first limb). canopy#763 (`e30010c9`,
+    2026-10-21) is its fix, verified live on turing that day (juniper-ml#2308,
+    `reports/e2e-canopy-2026-09-02/item20-turing/`). Phase 17 records it; with it FIXED, the triage reads
+    86 / 65 / 1 / 2 / 18, 4 open P1.
   - **14 open P2,** F-CANOPY-070 to -073 among them.
     - **Pending drives.** F-CANOPY-070, -072 and -073 are each P2 pending a live drive that by the source could make
       it P1. Each that does moves one from P2 to P1.
@@ -14144,12 +14304,18 @@ before it, in the 2026-10-08 wrapper's docstring.
   on five P1s:
   - F-CANOPY-019 (item 37, new);
   - F-CANOPY-064 (item 18);
-  - F-CANOPY-065 (fixed in code; Phase 17);
+  - F-CANOPY-065 (item 20: fixed by canopy#763 and verified live, juniper-ml#2308; Phase 17 records it; P1 only by
+    O17's first limb);
   - the two cascor findings.
 
 ### Still owed after this phase
 
-Phase 15's list stands, items 0 to 34, with these changes:
+Phase 15's list stands, items 0 to 34, with these changes. Items 34 and 20 are done in canopy since Phase 15, and
+juniper-ml#2308 records them (`HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`): item 34 by
+canopy#762 (`11e8de90`), item 20 by canopy#763 (`e30010c9`, F-CANOPY-065), verified live on turing
+(`reports/e2e-canopy-2026-09-02/item20-turing/`). That handoff owed their record as "Phase 16"; this phase took the
+number (the owner, 2026-10-23), so they are Phase 17's to record. After this phase the triage prints
+86 / 64 / 1 / 2 / 19 (open P1 5, open P2 14).
 
 - **Item 3** (the owner's re-evaluation of F-CANOPY-004's contract) now also decides two questions.
   - **Its reach.** Whether its row for steady-state polling surfaces, the only one that reads "during-run", reaches
@@ -14160,7 +14326,8 @@ Phase 15's list stands, items 0 to 34, with these changes:
     selection starts with no failure, wherever the parent's lane would have refilled the view in time
     (F-CANOPY-073).
   - **The docs.** The contract was to be stated in user-facing docs and is in none of canopy's (F-CANOPY-071; item
-    36). O18 asks this with F-CANOPY-070's ACCEPT.
+    36). O18, added to the owner batch in `HANDOFF_2026-10-03_canopy-consolidated.md`, asks this with
+    F-CANOPY-070's ACCEPT.
 - **Item 4** (`FULL_HISTORY_POLL_TICK_MODULUS` → 1, the owner's) has its first measurements on the pacer: a full view
   refetched every 24.0 s on the trio's idle legs and every 9.5 s on a training demo leg (medians), against 26.8 s and
   13.4 s on the parent (Full-history refetches).
@@ -14175,38 +14342,47 @@ Phase 15's list stands, items 0 to 34, with these changes:
 - **Item 27** (F-CANOPY-055's Live Dataset Switch allow arm).
   - **Done in part.** Its discriminating half was done on 2026-10-10, under emulated latency, on demo legs of the merge
     and its parent.
-  - **What stays.** Phase 15's extension stays: on a leg serving canopy `main`, click the enabled switch, Accept, and
-    read `live-switch-progress-alert`, and drive the restart confirm likewise. A demo leg whose round trips are under
-    1 s still serves it, both commits being able to reach the paced bar there.
+  - **What stays.** Phase 15's extension stays: on a leg serving canopy `main` (`aeeaf29b` or later), click the enabled
+    switch, Accept, and read `live-switch-progress-alert`, and drive the restart confirm likewise (item 37's dialog).
+    It needs no latency emulation: on a fast demo leg canopy `main`'s paced bar enables the switch, which is all the
+    click-through needs.
   - **Recorded where asked.** The result is recorded in F-CANOPY-025's and F-CANOPY-055's entries, as the item asks.
 - **Item 28** (the first live run on the shipped pacer).
   - **The census half is done.** The 2026-10-10 runs on the merge ran the F-058 census twice and the status-bar census
     once, on canopy 0.9.0's source.
   - **The injected-failure half is done in another form**: nine browser-side injections, held 30.1–37.1 s to the next
     request.
-  - **Still owed:**
-    - the leg-stop recipe (stop the leg for 10 s with a page open, against the stale bound), which a failure of every
-      request tests and a routed one does not;
-    - the same checks on the trio's canopy once restarted on 0.9.0 (O13), or on a leg serving the 0.9.0 wheel and its
-      dash 4.4.1.
-- **Item 29**, on the Linux host, also covers:
+  - **Not measured:** the lane's wait before its first applied answer, which item 28 asks for. The routed failures
+    bracket it between the stale re-issue (30.1–37.1 s) and the next tick (34.9–42.0 s).
+  - **Still owed:** the leg-stop recipe (stop the leg for 10 s with a page open, against the stale bound), which a
+    failure of every request tests and a routed one does not, with the first applied answer timed. Item 28's venue,
+    "any leg serving the merged tree", is met; a run on the trio's canopy once restarted on 0.9.0 (O13), or under dash
+    4.4.1, adds a renderer, which item 35 owes.
+- **Item 29**, on the Linux host. Its canopy worktree
+  `juniper-canopy--fix--f055-f058-f068-request-ack-pacer--20261008-1713--3029d07d` is already gone from disk and from
+  `git worktree list` (2026-10-24), with no record of who removed it; its juniper-ml worktree `agile-napping-popcorn`
+  remains. It also covers:
   - the two canopy verify worktrees of 2026-10-10, `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887`
     and `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`;
   - their four legs (`:8052`, `:8053`, `:8058`, `:8059`), once item 35's drives have been run there or moved
     elsewhere;
   - this phase's juniper-ml worktree `distributed-giggling-clarke`, after the merge, keeping the local provenance
-    branch.
+    branch;
+  - the local branch `docs/canopy-e2e-phase12`, at `1c38266a` like the provenance branch, and named like juniper-ml#2263's
+    head.
 
 New items:
 
 35. **The regimes this arc has not run on the pacer, and the drives of F-CANOPY-070, -072 and -073** (the 10-10
     records' item 28). Run on legs serving canopy `main` (0.9.0 or later), on both commits wherever a comparison is
-    asked: the merge and its parent, or `main` and a pre-#731 tree.
+    asked: the merge and its parent, or `main` and a pre-#731 tree, every leg on dash 4.x (a pre-#731 tree's floor,
+    `dash>=3.0.0`, admits dash 3.x, under which canopy is inert: F-CANOPY-069).
     - **cascor training**, with cascor's live stream (only demo training has been run).
     - **A growing history**: a history that grows while the stream is stale or the view is full, with F-CANOPY-058's
       census running.
     - **A slow page**: a page whose round trips stay above the stale bound, where by the source the bar and the store
-      apply nothing (F-CANOPY-055's and F-CANOPY-058's Phase 16 Status).
+      apply nothing (F-CANOPY-055's and F-CANOPY-058's Phase 16 Status). By Phase 12's rule, a response evicted or a
+      lane stalled by the mechanism an entry describes reopens that entry; anything else found there is a new finding.
     - **F-CANOPY-073's drive.** A successful model selection made while a metrics request is unacknowledged, on a
       page whose round trips are under the parent's 1 s tick and on a slower one, with at least 5 selections per
       commit. Time it from the selection to the view's first applied answer, against F-CANOPY-004's 16 s, with the
@@ -14223,8 +14399,10 @@ New items:
       stream extends clientside (`metrics_panel.py:1003-1143`), and the manual's 5 s Slow Updates.
     - **A second browser**, other than headless Chromium.
     - **dash 4.4.1**, which canopy's lock ships. Every page in this arc's pacer checks ran 4.2.0.
-36. **canopy's text owed by the pacer's measurements** (the 10-10 records' item 29). These shipped in canopy 0.9.0, so
-    each correction belongs in the next release, its CHANGELOG correcting the `[0.9.0]` entry.
+36. **canopy's text owed by the pacer's measurements** (the 10-10 records' item 29). canopy#731's texts shipped in
+    canopy 0.9.0, so their corrections belong in the next release, its CHANGELOG correcting the `[0.9.0]` entry; the
+    manual's sentences are older (every release since at least 0.5.0). Phase 9's item 13 owes a neighbouring correction
+    of the manual, its stale refresh-rate configuration.
     - **The full-history expectation.** Correct "roughly every 5-10 s" (`canopy_constants.py:504-505`) and "expected
       every ~5–10 s; not measured" (`CHANGELOG.md:332`, `[0.9.0]`) to what the period is: five of the lane's cycles,
       which the page sets, about 24 s on the trio's idle legs and 9.5 s on a training demo leg. Or re-tune the
@@ -14252,5 +14430,10 @@ New items:
       on a leg serving the fix.
     - **Or an owner ruling that accepts the behaviour.**
     - **Read first:** §5.6.1 of `notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`. Its point
-      4 (2026-09-22) deliberately kept this dialog's dataset fallback, a neighbouring rule its code comment says not
-      to "reconcile" without reading.
+      4 (owner ruling, 2026-09-22) kept the dialog's swap of a stranded dataset because "Confirm re-stages exactly what
+      the modal displays". That is the property this finding breaks, and by the source at `afed03f0` it fails for the
+      swap too: the Confirm-time baseline is copied after the swap (`dashboard_manager.py:6639-6643`), so an untouched
+      Confirm re-stages nothing (`:6864`) and the restart starts the staged dataset (`:6881-6882`). A fix must take
+      that baseline from what an untouched Confirm would apply; an owner ruling that accepts this finding withdraws
+      point 4's stated reason, so both go to the owner together (O18). The code comment above the swap says not to
+      "reconcile" the two sites without reading point 4. Not driven.

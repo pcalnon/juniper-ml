@@ -16,8 +16,9 @@ Usage: canopy_extract.py <dest_root> <rev> <path> [<path> ...]
 import os
 import subprocess
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-C = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+C = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 
 
 def main():

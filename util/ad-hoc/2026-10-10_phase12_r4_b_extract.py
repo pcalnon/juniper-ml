@@ -12,8 +12,9 @@
 import os
 import subprocess
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-CANOPY = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+CANOPY = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 OUT = "/tmp/tmp.ejIeInSlRr"
 REVS = {"c25": "25c5c887", "c4f": "4f69524b", "v081": "v0.8.1", "v080": "v0.8.0", "v070": "v0.7.0"}
 PATHS = [

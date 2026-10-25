@@ -136,10 +136,15 @@ Lane A (E2E):
    (canopy's Patch Weights sentence for the 1-D targets).
    On 2026-10-21 (on turing) item 34 was done in canopy#762 (the 1-D parse takes spaces, as the manual says) and
    the ledger's item 20 in canopy#763 (F-CANOPY-065: the WS leg's partition reaches the apply toast, verified live);
-   Phase 16, recording both, is owed.
-   Current Lane A handoff:
-   `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`. The status as of 2026-10-08
-   follows, for context.
+   recording both is Phase 17 (the owner, 2026-10-23), not Phase 16 as first planned.
+   Phase 16 (2026-10-23, on the Linux host) records the live checks made on canopy#731's merge `25c5c887` on
+   2026-10-10, whose ten-round local review had never landed: F-CANOPY-055, -058 and -068 verified on the merge, the
+   pacer's cost measured and filed as F-CANOPY-070, F-CANOPY-025's allow arm driven where the old lane fails,
+   F-CANOPY-071 to -073 filed, F-CANOPY-016 and -019 counted (triage 86/64/1/2/19, 0 open P0, 5 open P1, 14 open P2);
+   new items 35 to 37 and O18.
+   Current Lane A handoffs: `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (the Linux host) and
+   `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md` (turing; its "Phase 16" is Phase 17).
+   The status as of 2026-10-08 follows, for context.
 
    **DONE IN CODE 2026-10-08: canopy#731** (branch `fix/f055-f058-f068-request-ack-pacer`, head `65ead946`).
    - It went through three independent review rounds: `reports/e2e-canopy-2026-09-02/consensus/2026-10-08_validator_reports_canopy731_pacer_rounds1-3.md`.
@@ -455,7 +460,7 @@ a waiver trailer must be in a COMMIT body.
 - Trap: an ignored path can still be committed (the A-N2 report's 92 `**/logs/` files were force-added) — compare with main before calling
   anything "ignored".
 
-### Owner batch (one message) — O1–O17
+### Owner batch (one message) — O1–O18
 
 O1 merge approval for this session (none carried). O2 A6 provenance refs (urgent before any cleanup). O3 ledger item 17. O4 the account's
 later actions (A6). O5 the ratings (A6). O6 ledger items 3, 4, 9 (M-DATASET), 10. O7 Y2: continue after the lapsed claim? who runs it? sweeper
@@ -475,7 +480,12 @@ check is done**: F-CANOPY-012, -013 and -018 are P1 by the manual without a ruli
 longer promises F-CANOPY-057's stream (the V7 roadmap's §28.1 and the 2026-05-05 roadmap audit's §5.2 carry the same correction,
 and the roadmap's CAN-015 row and the audit's three restatements point at it), so the first limb decides F-CANOPY-065 alone among
 the findings Phase 11 named: 9/11 or 8/12 open P1/P2 (the ledger's two recorded dissents, F-CANOPY-028 and F-CANOPY-067, would
-move it one either way).
+move it one either way). O18 (added 2026-10-23, ledger Phase 16) asks about F-CANOPY-070, the failure hold canopy
+0.9.0 shipped: ACCEPT it as the design's price (the entry then reads ACCEPTED), or ask canopy for a faster recovery
+from a failed request; and, through item 3, whether F-CANOPY-004's during-run steady-state row reaches idle pages, or
+a lag carried past a run's end (either makes its bar harm P2). It also asks F-CANOPY-019's disposition (item 37): a
+canopy fix, or a ruling that accepts the restart dialog's behaviour, which withdraws §5.6.1 point 4's stated reason in
+`notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`.
 
 ---
 

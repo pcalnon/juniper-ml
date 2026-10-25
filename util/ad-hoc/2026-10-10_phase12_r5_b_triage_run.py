@@ -13,8 +13,9 @@
 import os
 import subprocess
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 S = os.path.dirname(os.path.abspath(__file__))
 tool = os.path.join(S, "e2e_finding_triage.py")
 with open(tool, "wb") as fh:

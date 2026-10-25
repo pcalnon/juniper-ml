@@ -11,7 +11,8 @@
 """For each canopy release tag: does dashboard_manager.py carry the running= guard, the strand watchdog, and the
 Live Dataset Switch output inside the status-bar feeder on fast-update-interval? Read-only (git show)."""
 import subprocess, re
-REPO = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+REPO = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 tags = ["v0.5.0", "v0.6.0", "v0.7.0", "v0.8.0", "v0.8.1", "4f69524b", "25c5c887"]
 for t in tags:
     r = subprocess.run(["git", "-C", REPO, "show", f"{t}:src/frontend/dashboard_manager.py"], capture_output=True, text=True)

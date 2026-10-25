@@ -10,7 +10,8 @@
 # ---------------------------------------------------------------------------
 """Mirror tracked files under given path prefixes at a revision into tree_<rev>/ (read-only use of git)."""
 import subprocess, sys, os
-WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 S = os.path.dirname(os.path.abspath(__file__))
 rev = sys.argv[1]
 prefixes = sys.argv[2:]

@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 S = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R4A.B86lgL")
-W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
 OUT = S / "at5996"
 env = dict(os.environ, TMPDIR=str(S), PYTHONDONTWRITEBYTECODE="1")
 paths = [p.strip() for p in Path(sys.argv[1]).read_text().splitlines() if p.strip()]

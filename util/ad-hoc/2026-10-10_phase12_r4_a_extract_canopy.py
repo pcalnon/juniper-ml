@@ -16,7 +16,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-C = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
+C = str(Path.home() / "Development/python/Juniper/juniper-canopy")
 
 dest, rev, *paths = sys.argv[1:]
 for p in paths:
