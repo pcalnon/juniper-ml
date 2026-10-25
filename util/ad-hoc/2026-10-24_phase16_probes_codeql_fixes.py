@@ -23,10 +23,11 @@ rule instead of by a hand-written edit per file. What each probe computes and pr
   - ``open(A).write(B)`` becomes ``_p16_write(B, A)``, which evaluates B before it truncates A (the original
     truncated first), so it is wrong only where B reads A;
   - an ``open(A)`` that is iterated (the iterable of a ``for``, of a comprehension, or the first argument of
-    ``enumerate``) becomes ``_p16_lines(A)``, the file's lines as a list, which reads the whole file before the
-    first line is used;
+    ``enumerate``), with no attribute or subscript on the call, becomes ``_p16_lines(A)``, the file's lines as a
+    list, which reads the whole file before the first line is used;
   - any other form is refused (round 2 of Phase 16's review, Lane 16P-R2A, found the first version turning every
-    other single-line ``open(A)`` into ``_p16_lines(A)`` unchecked).
+    other single-line ``open(A)`` into ``_p16_lines(A)`` unchecked, and round 3, Lane 16P-R3A, found the second
+    still turning ``for x in open(A).readlines():`` into a crash; no archived probe has that form).
 - **``unused-import``.** The named module leaves its ``import`` line; a line left empty is deleted. A module imported
   for its side effects would lose them; none of these probes imports one so.
 - **``unused-global``.** The never-read module-level name is renamed with a leading underscore at its binding, as
@@ -36,12 +37,14 @@ rule instead of by a hand-written edit per file. What each probe computes and pr
   first to need it.
 
 The helpers a file needs are defined after its last top-level import, under a comment naming this script. The
-archive header gains one line saying what changed, naming each dropped import and renamed global, so the file's
-text before the fixes can be rebuilt from the freeze. Nothing is written unless every touched file compiles and the
-prescreen then reports nothing on it. A file that already defines a helper's name, or a flagged form outside these,
-is refused.
+archive header gains one line saying what changed, naming each dropped import with the line it was dropped from
+(from round 3; rounds 1 and 2 named the module alone) and each renamed name, so the file's text before the fixes can
+be rebuilt from the freeze. Nothing is written unless every touched file compiles and the prescreen then reports
+nothing on it. A file that already defines a helper's name, or a flagged form outside these, is refused.
+``--self-test`` runs known answers for the ``open()`` rule: the forms it fixes and the forms it refuses.
 
     python3 util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round r1 [--check]
+    python3 util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --self-test
 """
 import argparse
 import re
@@ -118,7 +121,7 @@ def fix_open_line(line, used):
         elif before.endswith("json.load(") and after.startswith(")"):
             used.add("_p16_read")
             line = before[: -len("json.load(")] + f"json.loads(_p16_read({args}))" + after[1:]
-        elif before.rstrip().endswith(" in") or before.endswith("enumerate("):
+        elif (before.rstrip().endswith(" in") or before.endswith("enumerate(")) and not after.lstrip().startswith((".", "[")):
             used.add("_p16_lines")
             line = before + f"_p16_lines({args})" + after
         else:
@@ -148,13 +151,14 @@ def fix_file(path, alerts):
             names = [x.strip() for x in m.group(2).split(",")]
             if mod not in names:
                 raise ValueError(f"line {n}: {mod} not on the line")
+            original = lines[i].strip()
             names.remove(mod)
             if names:
                 lines[i] = f"{m.group(1)}import {', '.join(names)}"
             else:
                 lines[i] = None
             notes.append("import")
-            dropped.append(mod)
+            dropped.append(f"{mod} (from `{original}`)")
         elif rule == "unused-global":
             name = re.search(r"module-level (\w+) never read", msg).group(1)
             new = re.sub(rf"^(\s*){name}(\s*=)", rf"\1_{name}\2", lines[i], count=1)
@@ -198,12 +202,61 @@ def fix_file(path, alerts):
     return "\n".join(lines)
 
 
+def self_test():
+    """Known answers for fix_open_line: the forms it fixes, and the forms it must refuse."""
+    fixed = [
+        ("x = open(p).read()", "x = _p16_read(p)"),
+        ("d = json.load(open(p))", "d = json.loads(_p16_read(p))"),
+        ('open(p, "w").write(s)', '_p16_write(s, p, "w")'),
+        ("for line in open(p):", "for line in _p16_lines(p):"),
+        ('n = [ln for ln in open(p, encoding="utf-8")]', 'n = [ln for ln in _p16_lines(p, encoding="utf-8")]'),
+        ("for i, ln in enumerate(open(p)):", "for i, ln in enumerate(_p16_lines(p)):"),
+        ("for i, ln in enumerate(open(p), 1):", "for i, ln in enumerate(_p16_lines(p), 1):"),
+    ]
+    refused = [
+        "f = open(p)",
+        "x = open(p).readline()",
+        "x = open(p).readlines()",
+        "x = next(open(p))",
+        "d = json.load(open(p), object_hook=dict)",
+        'json.dump({}, open(p, "w"))',
+        "for x in open(p).readlines():",
+        "for x in open(p).read(5):",
+        "for x in open(p)[1:]:",
+    ]
+    bad = []
+    for src, want in fixed:
+        try:
+            got = fix_open_line(src, set())
+        except ValueError as e:
+            got = f"REFUSED: {e}"
+        if got != want:
+            bad.append((src, want, got))
+    for src in refused:
+        try:
+            got = fix_open_line(src, set())
+        except ValueError:
+            continue  # refused, as it must be
+        bad.append((src, "REFUSED", got))
+    for b in bad:
+        print("FAIL", b)
+    total = len(fixed) + len(refused)
+    print("self-test:", "PASS" if not bad else "FAIL", f"({total - len(bad)} of {total})")
+    return 0 if not bad else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--round", required=True, help="r1, r2, ...")
+    ap.add_argument("--round", help="r1, r2, ...")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
-    files = sorted(HERE.glob(f"2026-10-24_phase16_{args.round}_*.py"))
+    if args.self_test:
+        return self_test()
+    if not args.round:
+        ap.error("--round is required unless --self-test")
+    # Any 2026-10-2x date prefix: round 1's probes, and round 2's, were archived as 2026-10-24_, round 3's on its own day.
+    files = sorted(HERE.glob(f"2026-10-2[0-9]_phase16_{args.round}_*.py"))
     alerts = prescreen(files)
     by_file = {}
     for a in alerts:

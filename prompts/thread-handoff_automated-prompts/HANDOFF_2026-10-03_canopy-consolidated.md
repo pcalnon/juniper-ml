@@ -295,6 +295,9 @@ worktree `…fix--f055-status-bar-running-guard--20260923-1425--ce78e0de` (prove
 | juniper-ml | local `docs/canopy-e2e-phase9` (worktree `graceful-sprouting-panda`, tip `808b74df`) | `f6861234`, `5a0e4ea9`, the ten frozen Phase 9 commits `e624c281`…`b0eb4ac1` |
 | juniper-ml | `worktree-squishy-dancing-moth` (tip `b54e3b3f`) | `b54e3b3f`, `800c20bb` |
 | juniper-ml | `worktree-partitioned-twirling-stream` (Phase 8's own session worktree) | `ada8e50c` |
+| juniper-ml | local `docs/canopy-e2e-phase16` (worktree `distributed-giggling-clarke`, the Linux host; added 2026-10-25) | Phase 16's freezes `3050eaec`, `486e05ba`, `5b6fdb57` and each later round's |
+| juniper-ml | local `provenance/canopy-e2e-phase12-local-2026-10-10` and `docs/canopy-e2e-phase12`, both at `1c38266a` (the Linux host; added 2026-10-25) | the 2026-10-10 review's 13 local commits, `9d514232` (its round-1 freeze) to `1c38266a`, among them `a0c731e2` (round 10's pass) and the handoff commit `cb8f792c` |
+| juniper-ml | turing: the branch of worktree `sequential-coalescing-boot` (added 2026-10-25 from the 2026-10-21 handoff; not verified from the Linux host) | Phase 15's freezes `6f933d07`, `f65541a5`, `71417d33` |
 
 [VERIFIED 2026-10-03: canopy refs and reflog files read directly; juniper-ml `git branch -a --contains` from this worktree; none is on any
 origin branch.] **The threat is cleanup, not `gc`**: gc config is default; removing a worktree deletes its HEAD reflog and `branch -d/-D`
@@ -462,7 +465,7 @@ a waiver trailer must be in a COMMIT body.
 
 ### Owner batch (one message) — O1–O18
 
-O1 merge approval for this session (none carried). O2 A6 provenance refs (urgent before any cleanup). O3 ledger item 17. O4 the account's
+O1 merge approval for this session (none carried). O2 A6 provenance refs, Phases 9, 15 and 16 and the 2026-10-10 review (urgent before any cleanup). O3 ledger item 17. O4 the account's
 later actions (A6). O5 the ratings (A6). O6 ledger items 3, 4, 9 (M-DATASET), 10. O7 Y2: continue after the lapsed claim? who runs it? sweeper
 vs merge order (exclude the four PRs / fix-forward / preflight-warns). O8 wave 3 gating: capability test (§8 item 3 and §11.4 step 3 of `notes/JUNIPER_2026-09-16_JUNIPER-RECURRENCE_MODEL-PERSISTENCE-DESIGN.md`) vs third
 branch (item 4 of `HANDOFF_2026-09-22_canopy-selection-four-decisions-shipped-residue-is-owner-scoped.md` § B); record the choice in that persistence design. O9 Y7 (C2). O10 token rotation: `HF_TOKEN` and `JUNIPER_ML_PYPI` /
@@ -483,9 +486,10 @@ the findings Phase 11 named: 9/11 or 8/12 open P1/P2 (the ledger's two recorded 
 move it one either way). O18 (added 2026-10-23, ledger Phase 16) asks about F-CANOPY-070, the failure hold canopy
 0.9.0 shipped: first, through item 3, whether F-CANOPY-004's during-run steady-state row reaches idle pages, or a lag
 carried past a run's end (either makes its bar harm P2); then whether to ACCEPT it as the design's price (the entry
-then reads ACCEPTED), or ask canopy for a faster recovery from a failed request. It also asks F-CANOPY-019's disposition (item 37): a
-canopy fix, or a ruling that accepts the restart dialog's behaviour, which withdraws §5.6.1 point 4's stated reason in
-`notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`.
+then reads ACCEPTED), or ask canopy for a faster recovery from a failed request. It also asks F-CANOPY-019's
+disposition (item 37): a canopy fix, which leaves §5.6.1 point 4's ruling standing, or a ruling that accepts the
+restart dialog's behaviour, which withdraws point 4's stated reason and re-opens its question, "does
+model-primary-by-clearing bind this site too?" (`notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`).
 
 ---
 

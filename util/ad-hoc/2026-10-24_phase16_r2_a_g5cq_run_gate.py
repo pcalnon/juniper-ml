@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Archived 2026-10-24: Phase 16 review, round 2, Lane 16P-R2A (replay and re-derivation of round 1's pass) (lane 'a').
+# Archived 2026-10-25 (under round 1's date prefix): Phase 16 review, round 2, Lane 16P-R2A (replay and re-derivation of round 1's pass) (lane 'a').
 # Its own probe, copied from the lane's tmpfs scratch path 'g5cq/run_gate.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
 """Lane 16P-R2A (fork g5cq): run util/home_path_literal_check.py (486e05ba's copy) over the freeze's scope.

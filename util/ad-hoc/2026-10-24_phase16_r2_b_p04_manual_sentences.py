@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Archived 2026-10-24: Phase 16 review, round 2, Lane 16P-R2B (adversarial on round 1's changes, the handoff chain and the landing) (lane 'b').
+# Archived 2026-10-25 (under round 1's date prefix): Phase 16 review, round 2, Lane 16P-R2B (adversarial on round 1's changes, the handoff chain and the landing) (lane 'b').
 # Its own probe, copied from the lane's tmpfs scratch path 'p04_manual_sentences.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
 """Lane 16P-R2B probe 04: which of F-CANOPY-071's / item 36's manual sentences exist in each canopy release.

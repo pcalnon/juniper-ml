@@ -9,7 +9,8 @@ directory holds what Phase 16 used to re-derive that text's claims against canop
 |---|---|---|
 | `port_source_2026-10-10_text.md` | The 2026-10-10 text the port started from. It is lines 1–631 (Summary to Instruments) and 1286–1453 (Matrix effect and counts, Still owed) of that session's Phase 12 section at its round-10 freeze `a0c731e2`, followed by the lines its passes added before Phase 12 (the headers and Status bullets of F-CANOPY-016, -019, -055, -058 and -068, and F-CANOPY-067's cadence note). | Extracted from `git show a0c731e2:notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` (the commit is local to the Linux host, on branch `provenance/canopy-e2e-phase12-local-2026-10-10`). |
 | `canopy_diff_U0_25c5c887_afed03f0.txt` | canopy's zero-context diff from the merge to `main` at the port, over `src`, `docs` and `CHANGELOG.md`. | `git -C <canopy> diff -U0 25c5c887 afed03f0 -- src docs CHANGELOG.md` |
-| `relocation_25c5c887_to_afed03f0.jsonl` | One line per canopy line reference or bare service port in the port source: its old range, its status (MOVED, UNCHANGED, SKIPPED, NOFILE, or PORT) and its range at `afed03f0`. The tally is 43 MOVED, 61 UNCHANGED, 20 SKIPPED, 12 NOFILE and 15 PORT, and 0 TOUCHED. The first version wrote no row for a NOFILE reference (round 1, Lane 16P-A), and the second none for three references a double-backticked span hid (round 2, Lane 16P-R2A); it was re-run each time. | `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py --diff canopy_diff_U0_25c5c887_afed03f0.txt --text port_source_2026-10-10_text.md` |
+| `relocation_25c5c887_to_afed03f0.jsonl` | One line per canopy line reference or bare service port in the port source: its old range, its status (MOVED, UNCHANGED, SKIPPED, NOFILE, or PORT) and its range at `afed03f0`. The tally is 43 MOVED, 61 UNCHANGED, 20 SKIPPED, 12 NOFILE and 15 PORT, and 0 TOUCHED. The first version wrote no row for a NOFILE reference (round 1, Lane 16P-A), and neither the first nor the second wrote one for three references a double-backticked span hid (round 2, Lane 16P-R2A); it was re-run each time. |
+| `probe_archive_runs.md` | Each review round's lane-probe archive run: its lanes, blob listings, excludes and printed counts, and what the left-out files were (round 3, Lane 16P-R3A). | written from each run's command and output | `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py --diff canopy_diff_U0_25c5c887_afed03f0.txt --text port_source_2026-10-10_text.md` |
 | `census_totals_rerun.jsonl` | The five 2026-10-10 census transcripts' totals, re-read with the archived reader. They reproduce the 2026-10-10 figures. It was first run on 2026-10-23, and re-run for this file at 00:00 CDT on 2026-10-24 with the same output. Its last line, `TOTAL …`, is the reader's summary, not JSON. | from the repository root, `python3 util/ad-hoc/2026-10-10_pacer_census_totals.py` with the five files named in its rows, each as `reports/e2e-canopy-2026-09-02/pacer-merged-live/f058-census-….json` |
 
 ## Reading the relocation
@@ -28,10 +29,10 @@ directory holds what Phase 16 used to re-derive that text's claims against canop
   - one row whose `rev` reads `:966`, the qualifier pattern having read "called at `:966`" as a revision;
   - three NOFILE rows whose `rev` reads `25c5c887` for lines read at `4f69524b` (`:4762`) or in 0.8.1's manual
     (`:171-172`, `:276`), placed correctly in the NOFILE bullet below (round 2, Lane 16P-R2A).
-- **NOFILE rows** (12) are bare references with no `file:line` reference before them in their paragraph. By hand, seven are lines of the
-  merge (`dashboard_manager.py:588` and `:2893-2900`, both unchanged in content at `afed03f0`, the second moved +2; the
-  manual's `:175`, `:176`, `:321` twice and `:168`, unchanged), and five were read elsewhere (`:474`, `:2491` and
-  `:4762` at `4f69524b`; the 0.8.1 manual's `:171-172` and `:276`).
+- **NOFILE rows** (12) are bare references with no `file:line` reference before them in their paragraph. By hand,
+  seven are lines of the merge (`dashboard_manager.py:588` and `:2893-2900`, both unchanged in content at
+  `afed03f0`, the second moved +2; the manual's `:175`, `:176`, `:321` twice and `:168`, unchanged), and five were
+  read elsewhere (`:474`, `:2491` and `:4762` at `4f69524b`; the 0.8.1 manual's `:171-172` and `:276`).
 - **PORT rows** (15) are the legs' and the trio's ports, not line references.
 - **SKIPPED rows** were read at another revision (`4f69524b`, `v0.8.1`), or are the renderer's
   `dash_renderer.dev.js`, which is not canopy's.
@@ -50,9 +51,10 @@ directory holds what Phase 16 used to re-derive that text's claims against canop
 - **canopy's CHANGELOG**, at `afed03f0`: the `[0.9.0]` heading (`:90`), canopy#731's account of the model-switch path
   (`:314-316`), and the full-history expectation (`:332`).
 - **Read in round 1's pass**: the manual's `:235` at `afed03f0`; the dialog's swap, baseline and Confirm
-  (`dashboard_manager.py:6639-6643`, `:6864`, `:6881-6882` at `afed03f0`) and `src/main.py:3960`; the manual's
-  cadence, dot and latency sentences at `v0.5.0` to `v0.9.0`; the lock between the merge and `v0.9.0`; and
-  canopy#514's containing tags.
+  (`dashboard_manager.py:6639-6643`, `:6864`, `:6881-6882` at `afed03f0`); the manual's cadence, dot and latency
+  sentences at `v0.5.0` to `v0.9.0`; the lock between the merge and `v0.9.0`; and canopy#514's containing tags.
+- **Read in round 2's pass**: `src/main.py:3960` at `afed03f0` ("Start consumes the staged dataset"), and the
+  merge's `pyproject.toml` against `v0.9.0`.
 - **`canopy_constants.py:500-506`**, at `afed03f0`.
 - **The merge against `v0.9.0`** (`bd001153`): `src/` differs in two version strings, and `juniper_canopy/__init__.py`
   holds a third; `pyproject.toml` differs in its version, two floors and a ceiling, `conf/requirements_ci.txt` in test

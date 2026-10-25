@@ -23,11 +23,12 @@ every one is a plain assignment of a path constant. This script rewrites exactly
 ``<home>`` is the needle ``util/home_path_literal_check.py`` holds. On the host the probes ran on, ``Path.home()``
 is that directory, so every rewritten string has its original value exactly, a trailing ``/`` included, and every
 rewritten ``Path`` compares equal to its original. (The first version wrote ``str(Path.home() / "REST")``, which
-drops a trailing ``/``; round 2 of Phase 16's review, Lane 16P-R2A, found two constants changed that way, and they
-were restored and rewritten again.) A file that needs ``Path`` and does not import it gains
-``from pathlib import Path`` after its last top-level import, and every rewritten file gains one marker line after its
-first line saying so. A line holding the needle in any other form is refused, and the run stops before writing
-anything.
+drops a trailing ``/``; round 2 of Phase 16's review, Lane 16P-R2A, found two constants changed that way, and all 70
+probes were restored and rewritten again.) A file that needs ``Path`` and does not import it gains
+``from pathlib import Path`` after its last top-level import, and every rewritten file gains one marker line saying
+so, as its first line or, after a shebang, its second. The marker carries this script's date, 2026-10-24; the
+second version's rewrite ran on 2026-10-25. A line holding the needle in any other form is refused, and the run
+stops before writing anything.
 
 - **``--check``** lists what would change and exits 1 if anything would.
 - **``--apply``** rewrites in place.

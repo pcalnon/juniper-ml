@@ -24,7 +24,7 @@ A reference is a backticked ``<file>:<a>[-<b>]``, or a bare ``:<a>[-<b>]`` that 
 ``<file>:<a>`` reference in the same paragraph (a blank line or a new top-level bullet ends a paragraph). A reference followed, in the
 same parenthesis, by `` at `<rev>` `` with a revision other than ``--old-label`` is listed as SKIPPED: it was
 read at another commit and is not this tool's to move. A file the diff does not name is UNCHANGED between the
-two commits, so its lines stand.
+two commits within the paths the diff was made over, so its lines stand.
 
 For each reference it prints one JSON line: the file, the old range, the status (MOVED, UNCHANGED, TOUCHED,
 SKIPPED, UNKNOWN-FILE, NOFILE for a bare reference with no ``<file>:<a>`` reference before it in its paragraph,
