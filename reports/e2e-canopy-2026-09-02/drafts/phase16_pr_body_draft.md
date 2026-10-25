@@ -1,0 +1,53 @@
+## Summary
+
+**Phase 16 of the canopy E2E ledger** (`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`) and the Linux host's Lane A handoff that follows it, `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`.
+
+On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its merge `25c5c887`, against its first parent `4f69524b`. It recorded the checks as a local "Phase 12" and reviewed that text through ten consensus rounds, but never pushed it. `main` then got its own Phase 12 from turing (juniper-ml#2263, 2026-10-19), followed by Phases 13–15. On 2026-10-23 the owner ruled that the 2026-10-10 work be ported as **Phase 16**. turing's session records items 34 and 20 as Phase 17.
+
+- **F-CANOPY-055, -058 and -068 are verified on the merge, whose `src/` is canopy 0.9.0's apart from two version strings.**
+  - F-055's census: APPLIES on the merge (31 of 32), NEVER-APPLIES on the parent (0 of 118).
+  - F-058's census: 607 + 381 requests on the merge, none evicted; a same-morning parent control evicted 20, all by F-058's mechanism.
+  - F-068: no watchdog on the merge; 7 false fires on the parent.
+- **F-CANOPY-070, the pacer's disclosed cost, measured and filed.** One failed request held the merge's lane 30.1–37.1 s, where the parent retried a 500 in 1–4 s. P2 pending a live drive.
+- **F-CANOPY-025's allow arm, driven where the old lane fails.** Under 2.5 s of emulated latency: ALLOW LANDS on the merge, ALLOW NEVER on the parent. Phase 12's "a demo drive cannot discriminate" is corrected.
+- **New findings:**
+  - **F-CANOPY-071:** the manual's fixed cadences and run-state dot colours, against the owner's freshness contract. Drift, P2.
+  - **F-CANOPY-072 and -073:** model selections, read from the source. -073 overturns Phase 12's "one lost response". P2 pending drives.
+- **Two Phase 1 findings no count had included:** F-CANOPY-016 is counted FIXED (canopy#658, #670), and F-CANOPY-019 as an open P1 (by the source at canopy `afed03f0`; item 37). §5.6.1 point 4's premise turns out to be false in the code as well.
+- **Triage**: 86 findings, 64 fixed, 1 accepted, 2 withdrawn, 19 open: 0 P0, 5 P1, 14 P2. New items 35–37 and O18.
+- **Provenance (the parent's § Context A6, O2).** A6 now lists the holders of every freeze the ledger cites, from Phase 9 to this phase. Phases 10 and 11's eleven freezes had been reflog-only since their branches were rebased, which git's default gc would have pruned from 2026-11-03. Two local refs on the Linux host, `provenance/canopy-e2e-phase10-freezes` and `provenance/canopy-e2e-phase11-freezes`, have held them since 2026-10-25. canopy's four reflog-only commits are past the 30-day expiry and have no hold (O2).
+- **Consensus**: _ROUNDS_.
+
+## Files
+
+- `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`:
+  - Phase 16;
+  - the F-CANOPY-016 and -019 headers;
+  - a dated paragraph in F-CANOPY-025;
+  - Status 2026-10-23 bullets in F-CANOPY-055, -058 and -068;
+  - F-CANOPY-067's cadence;
+  - a note under Phase 12's heading.
+- Handoffs:
+  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round-4 handoff `HANDOFF_2026-10-25_canopy-phase16-round4-next.md` (new; SUPERSEDED by it);
+  - PORTED banners on the two 2026-10-10 handoffs;
+  - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
+  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, and in § Context A6 six provenance rows and its `gc` note;
+  - the P2 row of `HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md`.
+- `reports/e2e-canopy-2026-09-02/`:
+  - `pacer-merged-live/`: the 2026-10-10 evidence, 38 files;
+  - `phase16-port/`: the re-derivation records, among them each round's probe-archive run;
+  - the 2026-10-10 review's and Phase 16's briefs and verbatim reports, and this PR body's draft.
+- `util/ad-hoc/`:
+  - the 2026-10-10 instruments, passes and 182 lane probes;
+  - repairs to four census instruments (item 24's push-order comparison, and T-apply's clamp record);
+  - Phase 16's relocator, its G5 rewrite (70 probes, reversible), its probe archiver and CodeQL fixer, its round passes, and its rounds' archived probes.
+
+Landed from the Linux host through the API as GitHub-signed commits (`util/ad-hoc/2026-09-24_push_phase9_signed_groups.py`, with the ledger alone and last). The local freeze commits stay unsigned and local.
+
+## Requirements
+
+None tracked for the E2E validation ledger applies.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01Cm9N5hXyHe2k6sfy8Vh2fL

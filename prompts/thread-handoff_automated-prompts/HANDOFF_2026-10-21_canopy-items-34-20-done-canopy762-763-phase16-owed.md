@@ -117,9 +117,10 @@ F-CANOPY-065), with their own consensus rounds. Then items 18, 19 and 21 (canopy
 9. **Cleanup on turing**, after Phase 16 has cited them: the trees `~/.local/state/juniper/turing-e2/trees/juniper-canopy-item34`
    and `-f065` (copies; no `.git`), and the predecessor's `-f069` and `-f028`. Keep `-main-e30010c9` until item 27
    has run on it. The predecessor's worktree
-   `sequential-coalescing-boot` still holds three local unsigned freeze commits: never push its branch; remove it
-   through `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`. canopy deleted the fix branches on
-   merge.
+   `sequential-coalescing-boot` still holds three local unsigned freeze commits: never push its branch; remove the
+   worktree with `git worktree remove` alone, never through
+   `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`, whose Step 10 deletes the branch, and keep
+   the branch until O2 (the RENUMBERED note above). canopy deleted the fix branches on merge.
 10. Then the parent's items 5 and 7, and the owner batch O1–O17.
 
 **Traps learned (this session):**

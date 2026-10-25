@@ -31,8 +31,9 @@
 
 **Supersedes**: the four sources above, the combined draft, and predecessors A, B and C.
 
-**Documents of record**: the ledger `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` (its Phase 9 "Still owed after this
-phase", items 0–17, is authoritative for Lane A); the matrix `notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-CLICK-BY-CLICK-TEST-MATRIX.md`; the
+**Documents of record**: the ledger `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` (its latest phase's "Still owed after
+this phase" is authoritative for Lane A: on 2026-10-25 Phase 16's, items 0–37; Phase 9's items 0–17 when this file was
+written); the matrix `notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-CLICK-BY-CLICK-TEST-MATRIX.md`; the
 consensus procedure `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`; the selection design
 `notes/JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`; the persistence design
 `notes/JUNIPER_2026-09-16_JUNIPER-RECURRENCE_MODEL-PERSISTENCE-DESIGN.md` ("wave N" = its §11.4 step N); Y2's definition
@@ -44,7 +45,8 @@ consensus procedure `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGEN
 
 Continue the juniper-canopy work from `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md` (juniper-ml). Read it
 in full. Three lanes, separable across sessions: **A** the E2E validation arc (queue = ledger
-`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`, Phase 9 "Still owed", items 0–17); **B** Y2 wave 2 (four prepared,
+`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`, its latest phase's "Still owed": on 2026-10-25 Phase 16's,
+items 0–37); **B** Y2 wave 2 (four prepared,
 never-opened PRs: juniper-deploy 2b, juniper-recurrence 2a, juniper-ml 2c, and the addendum to the 09-08 selection handoff); **C** the
 canopy-selection arc's residue, which is owner calls only.
 
@@ -226,9 +228,11 @@ during and after a replay.
 
 **A2 (Phase 10).** File through the consensus procedure; re-derive each first; decline or withdraw with a reason.
 - Mechanics: ledger ~791 KB — push it in its OWN signed commit (`util/push_signed_commit.py`); a 499/502 can still land, re-read the ref
-  before retrying; rebase onto live `main` immediately before upload. **To create a branch without opening a PR** (F5):
-  `gh api -X POST repos/pcalnon/juniper-ml/git/refs -f ref=refs/heads/<b> -f sha=<main sha>`, then
-  `util/ad-hoc/2026-09-24_push_phase9_signed_groups.py --base <sha> --branch <b>` (pushes the ledger alone and last), then open the PR.
+  before retrying. Never rebase a branch whose freezes the ledger cites: Phases 10 and 11's became reflog-only so (A6; round 4 of
+  Phase 16's review, Lane 16P-R4B). **To create a branch without opening a PR** (F5), at the local branch's base:
+  `gh api -X POST repos/pcalnon/juniper-ml/git/refs -f ref=refs/heads/<b> -f sha=<the branch's base sha>`, then
+  `util/ad-hoc/2026-09-24_push_phase9_signed_groups.py --base <sha> --branch <b>` (pushes the ledger alone and last), then open the PR
+  and bring it up to date with `main` server-side (`gh api -X PUT repos/pcalnon/juniper-ml/pulls/<N>/update-branch`).
 - **(a) defect-register items, ids RESERVED:**
   - **F-CANOPY-060** (NIT/LOW, pre-existing): `_producer_detail_from_refusal` (`dashboard_manager.py:8404`; cut list `:8410`) cuts at
     `" To accept it,"` AND `" The resulting dataset"`, so juniper-data's "The resulting dataset will be permanently annotated as truncated."
@@ -296,12 +300,19 @@ worktree `…fix--f055-status-bar-running-guard--20260923-1425--ce78e0de` (prove
 | juniper-ml | `worktree-squishy-dancing-moth` (tip `b54e3b3f`) | `b54e3b3f`, `800c20bb` |
 | juniper-ml | `worktree-partitioned-twirling-stream` (Phase 8's own session worktree) | `ada8e50c` |
 | juniper-ml | local `docs/canopy-e2e-phase16` (worktree `distributed-giggling-clarke`, the Linux host; added 2026-10-25) | Phase 16's freezes `3050eaec`, `486e05ba`, `5b6fdb57` and each later round's |
-| juniper-ml | local `provenance/canopy-e2e-phase12-local-2026-10-10` and `docs/canopy-e2e-phase12`, both at `1c38266a` (the Linux host; added 2026-10-25) | the 2026-10-10 review's 13 local commits, `9d514232` (its round-1 freeze) to `1c38266a`, among them `a0c731e2` (round 10's pass) and the handoff commit `cb8f792c` |
+| juniper-ml | local `provenance/canopy-e2e-phase12-local-2026-10-10` and `docs/canopy-e2e-phase12`, both at `1c38266a` (the Linux host; added 2026-10-25); `docs/canopy-e2e-phase12` is a duplicate, which item 29 deletes | the 2026-10-10 review's 13 local commits, `9d514232` (its round-1 freeze) to `1c38266a`, among them `a0c731e2` (round 10's pass) and the handoff commits `cb8f792c` and `1c38266a` |
 | juniper-ml | turing: the branch of worktree `sequential-coalescing-boot` (added 2026-10-25 from the 2026-10-21 handoff; not verified from the Linux host) | Phase 15's freezes `6f933d07`, `f65541a5`, `71417d33` |
+| juniper-ml | local `provenance/canopy-e2e-phase10-freezes` at `b2375a51` (the Linux host; added 2026-10-25, round 4 of Phase 16's review). Before it, only reflogs held them: `docs/canopy-e2e-phase10`'s, rebased off them 2026-10-05 (tip `2ef8be61`), and worktree `clever-juggling-spring`'s HEAD | Phase 10's freezes `0737d573`, `2134ca2a`, `0d3c337b`, `b5cb675d`, `b2375a51` |
+| juniper-ml | local `provenance/canopy-e2e-phase11-freezes` at `da08f639` (the Linux host; added 2026-10-25, round 4). Before it, only reflogs held them: `docs/canopy-e2e-phase11`'s, rebased onto `d3971e10` 2026-10-08 (tip `786e8198`), and worktree `dreamy-fluttering-kite`'s HEAD | Phase 11's freezes `1b7cf44b`, `b3c54692`, `7af6a381`, `adcba49f`, `684d70bc`, `da08f639` |
+| juniper-ml | turing: worktrees `squishy-growing-breeze` (Phase 12) and `federated-stargazing-blanket` (Phase 13), and Phase 14's, which the ledger does not name (added 2026-10-25, round 4; not verified: none of these commits is on the Linux host) | Phase 12's `c626e847`, `190c896c`; Phase 13's `566cb72a`, `c741351c`, `10194b8c`, `369863cf`; Phase 14's `a77c1c54`, `68278cf9`, `f5ebf4e7` |
 
 [VERIFIED 2026-10-03: canopy refs and reflog files read directly; juniper-ml `git branch -a --contains` from this worktree; none is on any
-origin branch.] **The threat is cleanup, not `gc`**: gc config is default; removing a worktree deletes its HEAD reflog and `branch -d/-D`
-deletes the branch reflog. Options for the owner: push to a provenance ref per remote (e.g. `refs/provenance/canopy-e2e-phase9`, pointing at
+origin branch.] **The threat is cleanup, and `gc` for every reflog-only row** (corrected 2026-10-25, round 4 of Phase 16's review, Lane
+16P-R4B): gc config is default, so any `git gc`, `--auto` included, drops a reflog entry whose commit its ref's tip does not reach once
+the entry is 30 days old (`gc.reflogExpireUnreachable`), in every worktree, and can then prune the commit. canopy's four reflog-only
+commits above are past that (their last entries are of 2026-09-23/24) and have no hold; a hold is a local branch at each commit.
+Phases 10 and 11's, which it would have reached from 2026-11-03, are held by the two `provenance/` refs above. Removing a worktree
+deletes its HEAD reflog and `branch -d/-D` deletes the branch reflog. Options for the owner: push to a provenance ref per remote (e.g. `refs/provenance/canopy-e2e-phase9`, pointing at
 branch TIPS), keep a local ref, or accept loss. `util/ad-hoc/2026-09-24_ledger_cited_commit_reachability.py` (on main via #2096) reports
 BRANCH 29 / REFLOG-ONLY 4; its reflog upgrade is unvalidated. Also owner: the account's later actions (update-branches on ml#2066 and
 data#434 23:16–23:17Z; ml#2045 disarm/re-arm 23:48Z; cascor-worker#196 merge 01:21:37Z; #676's CI re-run 01:22:32Z; ml#2045 draft/ready
@@ -465,7 +476,8 @@ a waiver trailer must be in a COMMIT body.
 
 ### Owner batch (one message) — O1–O18
 
-O1 merge approval for this session (none carried). O2 A6 provenance refs, Phases 9, 15 and 16 and the 2026-10-10 review (urgent before any cleanup). O3 ledger item 17. O4 the account's
+O1 merge approval for this session (none carried). O2 A6 provenance refs, Phases 9 to 16 and the 2026-10-10 review (urgent
+before any cleanup or `gc`: canopy's reflog-only rows are past git's 30-day expiry). O3 ledger item 17. O4 the account's
 later actions (A6). O5 the ratings (A6). O6 ledger items 3, 4, 9 (M-DATASET), 10. O7 Y2: continue after the lapsed claim? who runs it? sweeper
 vs merge order (exclude the four PRs / fix-forward / preflight-warns). O8 wave 3 gating: capability test (§8 item 3 and §11.4 step 3 of `notes/JUNIPER_2026-09-16_JUNIPER-RECURRENCE_MODEL-PERSISTENCE-DESIGN.md`) vs third
 branch (item 4 of `HANDOFF_2026-09-22_canopy-selection-four-decisions-shipped-residue-is-owner-scoped.md` § B); record the choice in that persistence design. O9 Y7 (C2). O10 token rotation: `HF_TOKEN` and `JUNIPER_ML_PYPI` /

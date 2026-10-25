@@ -7,8 +7,9 @@ boundary, before landing its PR.
 the scope of every round from round 2 on.
 **Parent**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md`, authoritative for P2.
 Its items 5 and 7, and the owner batch O1–O18, carry over.
-**Supersedes**: `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`.
-Both now carry a PORTED banner.
+**Supersedes**: `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`,
+which both now carry a PORTED banner, and `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, the round-4 handoff
+this file's session wrote, which carries a SUPERSEDED banner.
 **Runs beside** turing's Lane A chain, which records items 34 and 20 as Phase 17:
 `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`, now carrying a RENUMBERED note.
 **Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-23) for this session's PR.
@@ -22,7 +23,8 @@ Continue P2 Lane A (the juniper-canopy E2E validation arc) on the Linux host fro
 commands first. Merge approval is not carried: ask before the first merge.
 
 1. If this session's Phase 16 PR has not merged, land it.
-2. Do item 29's housekeeping on this host.
+2. Do item 29's housekeeping on this host, except the two canopy verify worktrees and their four legs, which item 35
+   uses: remove those once its drives on them are done.
 3. Run item 35's drives on legs here, F-CANOPY-073's and F-CANOPY-070's harms first (F-CANOPY-070's "What is owed"
    puts the bar harm before item 36's manual correction, and item 36's model-selection correction waits on
    F-CANOPY-073's drive), then the rest of item 35's list. Fix each drive's measure and threshold before its run.
@@ -62,42 +64,54 @@ filing.
 
 1. **Land the PR** if it has not merged.
    - Find it with `gh pr list --repo pcalnon/juniper-ml --head docs/canopy-e2e-phase16 --state all`.
-   - **If no PR exists**, land it first. Commit or move every untracked file: the push refuses a dirty tree. Check
-     that `main`'s commits since `f694a450` touch none of this branch's paths
-     (`gh api repos/pcalnon/juniper-ml/compare/f694a450...main --jq '.files[].filename'` against
-     `git diff --name-only f694a450 HEAD`; on 2026-10-25, 5 commits and 31 paths, none shared). Then:
+   - **If no PR exists**, land it first. Commit or move every untracked file: the push refuses a dirty tree. Never
+     rebase or reset `docs/canopy-e2e-phase16`: its freezes are cited, and Phases 10 and 11's became reflog-only so
+     (the parent's § Context A2 and A6). Check that `main`'s commits since `f694a450` touch none of this branch's
+     paths (`gh api repos/pcalnon/juniper-ml/compare/f694a450...main --jq '.files[].filename'` against
+     `git diff --name-only f694a450 HEAD`; at 21:18Z on 2026-10-25, `main` at `f823b0b7`, 11 commits and 67 paths,
+     none shared; check again just before the push). Then:
      - create the remote branch at the base:
        `gh api -X POST repos/pcalnon/juniper-ml/git/refs -f ref=refs/heads/docs/canopy-e2e-phase16 -f sha=<full f694a450 sha>`;
      - push it as signed commits, the ledger alone and last:
        `python3 util/ad-hoc/2026-09-24_push_phase9_signed_groups.py --base <full f694a450 sha> --branch docs/canopy-e2e-phase16 --subject "docs(canopy-e2e): ledger Phase 16"`;
-     - open the PR, and bring it up to date with `main`:
+     - open the PR, with its body made from `reports/e2e-canopy-2026-09-02/drafts/phase16_pr_body_draft.md`, which
+       lands with the branch:
+       `gh pr create --repo pcalnon/juniper-ml --base main --head docs/canopy-e2e-phase16 --title "<title>" --body-file <body>`;
+     - message turing's Phase 17 session with the PR number, by SendMessage to the name `ListAgents` shows for it;
+     - bring the PR up to date with `main`:
        `gh api -X PUT repos/pcalnon/juniper-ml/pulls/N/update-branch -f expected_head_sha=<head>`.
    - Then run `python3 util/wait_for_checks.py --pr N`, query `reviewThreads(isResolved:false)` (a CodeQL thread
      blocks the merge), and check `auto_merge`.
    - Ask the owner, then run `python3 util/safe_merge.py --pr N --execute` and read its `MERGED` line.
-   - **Then message turing's Phase 17 session** (it asked for the open and the merge). Send the PR number, the merge
-     sha, the highest item (37), the triage line, this file's name, and O18.
+   - **Then message turing's Phase 17 session** again, the same way (it asked for the open and the merge). Send the
+     PR number, the merge sha, the highest item (37), the triage line, this file's name, and O18.
 2. **Item 29**, on this host, per `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`. Look before
    removing anything.
    - **canopy:** the verify worktrees `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887` and
-     `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`. Both are detached; their `logs/` is
-     gitignored.
+     `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`, once item 35's drives on their legs are done
+     (the legs serve from their `src/`). Both are detached; their `logs/` is gitignored.
    - **juniper-ml:** the worktree `agile-napping-popcorn`, once its staged copies are confirmed to be what #2196
      merged.
    - **Branch:** the local branch `docs/canopy-e2e-phase12`. Delete it with `git branch -D` once it is checked equal
      to `provenance/canopy-e2e-phase12-local-2026-10-10` (`1c38266a`), never through the procedure, whose Step 2
      would push it. Keep the provenance branch.
-   - **This worktree,** after the merge, with `git worktree remove` alone, run from the main checkout, not from inside
-     it. Keep its branch `docs/canopy-e2e-phase16`:
+   - **This worktree,** after the merge, with `git worktree remove` alone, run from the main checkout by a session
+     started there, or by the owner: a session isolated in this worktree cannot. Keep its branch
+     `docs/canopy-e2e-phase16`:
      its local freeze commits (`3050eaec`, `486e05ba` and each later round's) are on no remote, Phase 16's Consensus
      record cites them, and each round's pass replays from them. Do not run the procedure's Step 10 or
      `util/worktree_cleanup.bash` on it. Deleting it, or moving it under a `provenance/` ref, waits on O2: the
-     parent's § Context A6 lists it beside Phase 9's freezes.
-   - **Legs.** The four legs `:8052`, `:8053`, `:8058` and `:8059` were still up on 2026-10-23. Stop them unless item
-     35 runs next: `CANOPY_VERIFY_RUN_DIR=/tmp/juniper-e2e bash util/ad-hoc/2026-09-04_canopy_verify_instance.bash down <port>`.
+     parent's § Context A6 lists it beside the freezes of Phases 9 to 15.
+   - **Legs.** The four legs `:8052`, `:8053`, `:8058` and `:8059` were still up on 2026-10-25, but their pid files
+     are gone: `/tmp` is aged at 10 days (`/usr/lib/tmpfiles.d/tmp.conf`), and they were written on 2026-10-10. So the
+     launcher's `down <port>` prints "no pid file … nothing to stop" and exits 0 with the leg serving, and the
+     reaper's pid-file protection no longer covers them. Before item 35 uses them, write each listener's pid back to
+     `/tmp/juniper-e2e/canopy-<port>.pid`, after confirming its working directory is its verify worktree's `src/`.
+     Then stop a leg with `CANOPY_VERIFY_RUN_DIR=/tmp/juniper-e2e bash util/ad-hoc/2026-09-04_canopy_verify_instance.bash down <port>`,
+     which kills by that pid, never by port, and check `ss -ltnH` (round 4, Lane 16P-R4B).
    - **Never touch the trio** (`:8051`, `:8101`, `:8202`).
 3. **Item 35** (the ledger's Phase 16 has its full text).
-   - **Legs.** Run on legs serving canopy `main` (0.9.0 or later), every leg on dash 4.x.
+   - **Legs.** Run on legs serving the merge or canopy `main` (0.9.0 or later), every leg on dash 4.x.
    - **The two commits.** For a comparison, use the merge and its parent (the four 2026-10-10 legs), or `main` and a
      pre-#731 tree, every leg on dash 4.x: any tree before canopy#760 has a floor that admits dash 3.x, which is inert
      (F-CANOPY-069).
@@ -107,10 +121,11 @@ filing.
      - F-CANOPY-072's refill of the store and the traces;
      - a stale stream or full view, with the census;
      - a page above the stale bound;
-     - cascor training, on a cascor of its own, never the trio's `:8202`;
+     - cascor training, on a cascor of its own, never the trio's `:8202` (`util/isolated_stack.bash` defaults to the
+       trio's ports: use a wrapper that refuses its defaults, the parent's § Context A1);
      - F-CANOPY-071's cadence: the window view during training, and the manual's 5 s Slow Updates;
-     - dash 4.4.1, a second browser, and the 0.9.0 wheel itself installed with its lock, each in a venv of its own,
-       never `JuniperCanopy1`, which the four 2026-10-10 legs serve from.
+     - dash 4.4.1 and the 0.9.0 wheel itself installed with its lock, each in a venv of its own, never
+       `JuniperCanopy1`, which the four 2026-10-10 legs serve from; and a second browser.
 4. **Items 25 and 28.**
    - Item 25's triggers are fired from the page.
    - Item 28's leg-stop recipe: stop a leg 10 s with a page open, and time the first applied answer.
@@ -160,7 +175,9 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   for each round, never pushed. At landing it is pushed through the API as GitHub-signed commits to a remote branch
   of the same name created at its base, `f694a450`, and the PR is then brought up to date with `main` server-side.
 - **Local branches.** `provenance/canopy-e2e-phase12-local-2026-10-10` and `docs/canopy-e2e-phase12` (both at
-  `1c38266a`).
+  `1c38266a`), and, since 2026-10-25 (round 4), `provenance/canopy-e2e-phase10-freezes` (`b2375a51`) and
+  `provenance/canopy-e2e-phase11-freezes` (`da08f639`), which hold Phases 10 and 11's freezes (the parent's
+  § Context A6).
 - **juniper-canopy.** `main` is `afed03f0`. The two 2026-10-10 verify worktrees remain.
 
 ## Changed by this session
@@ -173,17 +190,19 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   - F-CANOPY-067's cadence parenthesis;
   - a dated note under Phase 12's heading.
 - **Handoffs in `prompts/thread-handoff_automated-prompts/`:**
-  - this file (new);
+  - this file (new), and `HANDOFF_2026-10-25_canopy-phase16-round4-next.md` (new; SUPERSEDED by this file);
   - PORTED banners on `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
     `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, both landing with this PR;
-  - the RENUMBERED note on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
+  - the RENUMBERED note and item 9 on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
   - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, the owner batch's header, the goal
-    statement's O1–O18, and three provenance rows in § Context A6;
+    statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, and in § Context A6 six
+    provenance rows and its `gc` note;
   - the P2 row of `HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md`.
 - **Under `reports/e2e-canopy-2026-09-02/`:**
   - `pacer-merged-live/` (38 files, with a dated banner on its README);
   - `phase16-port/` (new);
-  - drafts: the 2026-10-10 briefs (25, unchanged), the PR body draft (bannered), and the `lane16P*_…` briefs;
+  - drafts: the 2026-10-10 briefs (25, unchanged), the 2026-10-10 PR body draft (bannered), Phase 16's PR body
+    draft, and the `lane16P*_…` briefs;
   - consensus: the 2026-10-10 rounds' reports and Phase 16's.
 - **Under `util/ad-hoc/`:**
   - the 2026-10-10 instruments and run wrappers (13), passes (10), lane probes (182, 70 rewritten for G5) and review
@@ -194,4 +213,4 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
     `2026-10-24_archive_phase16_lane_probes.py`, `2026-10-24_phase16_probes_codeql_fixes.py`, Phase 16's round
     passes, and its rounds' archived probes.
 - **Outside the repo,** in auto-memory: `project_canopy_e2e_validation_arc_2026-08-08.md` and its `MEMORY.md` line,
-  updated after round 2's freeze and again at landing.
+  updated after each round's freeze from round 2 on, and again at landing.

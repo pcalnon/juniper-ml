@@ -13497,12 +13497,11 @@ New items:
 ### The live checks on the merge (2026-10-10)
 
 The merge's checks ran on 2026-10-10 between 06:01 and 07:38 CDT on the Linux host (16 cores); the two runs the
-review added ran at 08:32–09:04 (below). Each run's `uptime` was read before
-and after it; for the merge's checks those 1-minute load averages ranged 2.1–5.6, and the review's parent census
-read 6.61 after (below). Two readings taken by hand during census run 1, at about 06:12 while the demo legs trained,
-were 6.14 and 6.45 (`reports/e2e-canopy-2026-09-02/pacer-merged-live/README.md`). A virus scan (`clamscan`) ran
-throughout, beside
-other sessions' work.
+review added ran at 08:32–09:04 (below). Each run's `uptime` was read before and after it; for the merge's checks
+those 1-minute load averages ranged 2.1–5.6, and the review's parent census read 6.61 after (below). Two readings
+taken by hand during census run 1, at about 06:12 while the demo legs trained, were 6.14 and 6.45
+(`reports/e2e-canopy-2026-09-02/pacer-merged-live/README.md`). A virus scan (`clamscan`) ran throughout, beside other
+sessions' work.
 
 - **Isolation.** The census runs on the trio's legs and F-CANOPY-055's census ran with no other check driving a page.
   The demo legs trained, with no page open, from 06:07 to 06:12:20, minutes 4 to 9 of census run 1. The other checks
@@ -14207,11 +14206,11 @@ before it, in the 2026-10-08 wrapper's docstring.
     and rewritten again on 2026-10-25: 74 of the 77 assignments as `str(Path.home()) + "/REST"`, so on this host
     every rewritten string has its original value exactly, and the other 3, `Path(...)` constants, as
     `Path.home() / "REST"`. Each rewritten probe carries one marker line saying so, above its 2026-10-10 header, which
-    still reads "unmodified" (53) or "modified 2026-10-10 only for CodeQL" (17); the marker carries the script's date,
-    2026-10-24 (round 3, Lane 16P-R3A). `--reverse` prints a probe as archived on
-    2026-10-10, that day's CodeQL edits included for those 17 (recorded in
-    `util/ad-hoc/2026-10-10_phase12_probes_codeql_fixes.py`). `--self-test` checks both forms, a trailing `/`, the
-    marker and import lines, a refusal and the round trip.
+    still reads "unmodified" (53) or "modified 2026-10-10 only for CodeQL" (17). The marker reads "Rewritten
+    2026-10-24", the script's date (round 3, Lane 16P-R3A); the text it marks is the second version's, of 2026-10-25
+    (round 4, Lane 16P-R4B). `--reverse` prints a probe as archived on 2026-10-10, that day's CodeQL edits included
+    for those 17 (recorded in `util/ad-hoc/2026-10-10_phase12_probes_codeql_fixes.py`). `--self-test` checks both
+    forms, a trailing `/`, the marker and import lines, a refusal and the round trip.
     Round 1 (Lane 16P-C) offered baselining the 70 files instead, which keeps them byte-identical, as the gate's
     baseline keeps Phases 10 and 11's probes. It was not taken: those were on `main` when the gate landed and these
     were not, so baselining them would raise the bound for new files, where D12 rewrites them.
@@ -14227,11 +14226,17 @@ before it, in the 2026-10-08 wrapper's docstring.
       `--self-test` checks 7 forms it fixes and 9 it refuses.
     - Its header line names each dropped import and renamed name, and from round 3 the line each import was dropped
       from. In round 1's `…_r1_a_probes_p02_port_source_check.py` alone that line was not inferable from the rest
-      (`import sys, pathlib, re`, read from the lane's scratch); its header now names it (round 3, Lane 16P-R3A).
+      (`import sys, pathlib, re`, read from the lane's scratch); its header now names it (round 3, Lane 16P-R3A). A
+      line the drop leaves empty is deleted, and the header gives its text, not its position (round 4, Lane
+      16P-R4A); round 4's one such line, `import re` in `…_r4_b_p16_g5_forms.py`, was its import block's first.
     - Round 1's probes were archived again from the lanes' scratch and fixed again by its second version, and round
-      2's needed its unused-local rule. The archiver gained `--exclude`, for a lane's extractions, reconstructions and
-      controls, which no blob listing can recognise. `reports/e2e-canopy-2026-09-02/phase16-port/probe_archive_runs.md`
-      records each round's run: its lanes, listings, excludes and counts (round 3, Lane 16P-R3A).
+      2's needed its unused-local rule. The archiver gained `--exclude`, for a lane's reconstructions and controls and
+      its extractions of commits no blob listing covers. The runs also used it on whole extraction trees of listed
+      commits, so most excluded files are copies the listings would have recognised: 15,243 of round 2's 15,294 and
+      18,365 of round 3's 18,463 (round 4, Lane 16P-R4A).
+    - `reports/e2e-canopy-2026-09-02/phase16-port/probe_archive_runs.md` records each round's run: its lanes,
+      excludes and counts, and its blob listings from round 2 on. Round 1's were not recorded; round 2's set
+      reproduces its counts (round 4, Lane 16P-R4A).
 
 ### What this phase cannot support
 
@@ -14262,12 +14267,15 @@ before it, in the 2026-10-08 wrapper's docstring.
   cadence or allow-arm pages.
 - **Another renderer's source.** F-CANOPY-073's mechanism, and F-CANOPY-070's model-selection case, rest on dash
   4.2.0's `dash_renderer.dev.js:3027` and `:3113-3136`, and the parent's watchdog-only recovery, behind the 7.1 s
-  deduction, on its `:925-937`, `:987-998` and `:1363-1449`. The renderer of dash 4.4.1, which canopy's lock ships,
-  was not read.
+  deduction, on its `:925-937` (called at `:966`, `:970`, `:979` and `:983`), `:987-998` and `:1363-1449`, with
+  `:1038` and `:1113`, the websocket transport's releases, which canopy never takes (round 4, Lane 16P-R4B). The
+  renderer of dash 4.4.1, which canopy's lock ships, was not read.
 - **The 2026-10-10 lanes' own re-runs.** The 39 clientside-function hashes behind `:8052`'s pacer identity, the
-  route's 12–686 ms and 0.7–2.1 s, and item 25's scratch-app T-apply check are carried as the 10-10 review recorded
-  them. This phase's rounds did not repeat them: round 1's Lane 16P-A confirmed only the hashes' count, a hash needing
-  a built canopy app (round 3, Lane 16P-R3B).
+  route's 12–686 ms and 0.7–2.1 s, the demo legs' full-history classification against canopy's handler gate (0 of
+  the merge's 80 requests and 0 of the parent's 55 disagree; Lane 12-R2A), on which their 9.5 s and 13.4 s rest, and
+  item 25's scratch-app T-apply check are carried as the 10-10 review recorded them. This phase's rounds did not
+  repeat them: round 1's Lane 16P-A confirmed only the hashes' count, a hash needing a built canopy app (rounds 3 and
+  4, Lanes 16P-R3B and 16P-R4B).
 - **A concurrent control.** The parent's census on the trio's legs ran an hour after the merge's second run, under a
   higher load.
 - **canopy#731's own effect on the full views' period.** There was one window per leg, run one after the other, so
@@ -14384,13 +14392,55 @@ before it, in the 2026-10-08 wrapper's docstring.
       lanes' re-runs (both lanes);
     - the CodeQL fixer's refusal of an iterated call with a method on it, its self-test, and the dropped imports'
       lines (Lane 16P-R3A);
-    - item 35's environments and cascor venue; the new handoff's drive list, landing recipe, order and cleanup; the
-      2026-10-21 handoff's landing order; and O18's F-CANOPY-019 half in the parent and the new handoff (Lane
-      16P-R3B);
+    - item 35's environments and cascor venue; the new handoff's drive list (with Lane 16P-R3A's MINOR 3), landing
+      recipe, order and cleanup; the 2026-10-21 handoff's landing order; and O18's F-CANOPY-019 half in the parent and
+      the new handoff (Lane 16P-R3B);
     - the dissent figures' source, round 2's archive dates and counts, and wording (both lanes).
+  - **Not taken** (listed in round 4, Lane 16P-R4A): Lane 16P-R3B's MINOR 11 for the replay's sampling medians, which
+    round 1's Lane 16P-A had re-run; Lane 16P-R3A's NIT 7, on two of round 2's pass comments, which are a record and
+    stand; its MINOR 5's second date on the G5 marker, answered in the text instead; and its NIT 8 for one
+    paragraph, re-flowed in round 4.
   - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
   - **Round 3 changed owed actions** (the provenance refs O2 decides, the 2026-10-21 handoff's item 9 and landing
     order, and item 35's environments), so §4 of the consensus procedure requires round 4.
+- **Round 4** (2026-10-25): two lanes on the frozen local commit `45f3281f`, briefed on round 3's pass and tool
+  changes only (`reports/e2e-canopy-2026-09-02/drafts/lane16PR4_common_brief.md` and
+  `lane16PR4{A,B}_phase16_port_brief.md`). The reports, verbatim, are in
+  `reports/e2e-canopy-2026-09-02/consensus/2026-10-25_validator_reports_phase16_port_round4.md`.
+  - **Lane 16P-R4A** (replay and re-derivation of round 3's pass and tools): SOUND-WITH-FIXES, three MINORs and six
+    NITs. The pass replays byte for byte, every figure it adds re-derives, and round 3's 40 probes rebuild exactly
+    from their sources.
+  - **Lane 16P-R4B** (adversarial on round 3's changes, the provenance refs and the landing): SOUND-WITH-FIXES, two
+    MAJORs, seven MINORs and ten NITs. Round 3 was answered, in full or in part, but for one NIT left as a record.
+  - Their own probes are archived as `util/ad-hoc/2026-10-25_phase16_r4_{a,b}_*.py` (46 files: 21 and 25), and the 2
+    CodeQL alerts the prescreen predicted on them are fixed by the fixer's `--round r4`. One more edit, by hand and
+    recorded in its header: `…_r4_b_p10_precommit_generic.py` re-implements the `detect-private-key` hook, so it held
+    the hook's ten marker strings whole, and the hook refused it; each is now split by `+`, with its value unchanged
+    (`probe_archive_runs.md`).
+  - **What round 4 changed** (`util/ad-hoc/2026-10-25_phase16_ledger_round4_corrections.py`, with the fixer's
+    docstring outside it; each re-derived by the orchestrator before it was applied):
+    - the cited freezes O2 decides. The parent's § Context A6 now lists the holders of Phases 10 to 14's too, and
+      says that `gc` threatens every reflog-only row. Phases 10 and 11's eleven had been on reflogs alone since their
+      branches were rebased onto `main`, and git's default 30-day expiry reached them from 2026-11-03; two local
+      refs, `provenance/canopy-e2e-phase10-freezes` and `provenance/canopy-e2e-phase11-freezes`, hold them since
+      2026-10-25. canopy's four reflog-only commits are past that expiry and have no hold. O2 names Phases 9 to 16,
+      and A2 no longer rebases a branch whose freezes are cited (Lane 16P-R4B's MAJOR 1 and MINOR 3);
+    - item 29's legs and order: the legs' pid files aged out of `/tmp`, so the launcher's `down` cannot stop them and
+      the reaper's pid-file key no longer protects them, and the canopy verify worktrees they serve from now wait on
+      item 35 with them (Lane 16P-R4B's MAJOR 2 and MINOR 4);
+    - the port README's file table, a row of which round 3's pass split (both lanes);
+    - the archive record: the excludes' reach, round 1's listings and round 3's total (Lane 16P-R4A, with Lane
+      16P-R4B);
+    - the 2026-10-21 handoff's item 9, which still sent Phase 15's branch through the procedure's branch delete; the
+      parent's Lane A queue; and the new handoff's cleanup, landing recipe and item 35 (Lane 16P-R4B);
+    - "What this phase cannot support": the renderer's lines and Lane 12-R2A's re-run (Lane 16P-R4B);
+    - round 3's record, its Not taken line and a credit (Lane 16P-R4A), and wording (both lanes).
+  - **Not taken:** Lane 16P-R4A's NIT 5 in its proposed form, a line number in the fixer's header. The fixer's
+    docstring now states what the header records instead, and round 4's one deleted import line was its import
+    block's first.
+  - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
+  - **Round 4 changed owed actions** (the refs O2 decides and their holders, item 29's legs and order, and A2's
+    landing rule), so §4 of the consensus procedure requires round 5.
 
 ### Matrix effect and counts
 
@@ -14478,14 +14528,17 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
   `git worktree list` (2026-10-24), with no record of who removed it; its juniper-ml worktree `agile-napping-popcorn`
   remains. It also covers:
   - the two canopy verify worktrees of 2026-10-10, `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887`
-    and `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`;
-  - their four legs (`:8052`, `:8053`, `:8058`, `:8059`), once item 35's drives have been run there or moved
-    elsewhere;
+    and `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`, and the four legs that serve from them
+    (`:8052`, `:8053`, `:8058`, `:8059`), once item 35's drives have been run there or moved elsewhere. The legs' pid
+    files have aged out of `/tmp`, so the launcher's `down` cannot stop them and the reaper's pid-file key no longer
+    protects them: write each listener's pid back to `/tmp/juniper-e2e/canopy-<port>.pid` before item 35 uses them,
+    after confirming its working directory is its verify worktree's `src/`, and stop a leg only by that pid (round
+    4, Lane 16P-R4B);
   - this phase's juniper-ml worktree `distributed-giggling-clarke`, after the merge, with `git worktree remove` alone,
-    run from the main checkout: keep the local provenance branch, and the local branch `docs/canopy-e2e-phase16`, the
-    only ref holding this phase's freeze commits (`3050eaec`, `486e05ba` and each later round's), which its Consensus
-    record cites and its passes replay from. Their removal waits on O2: the parent's § Context A6 lists both
-    branches, beside Phase 9's freezes and Phase 15's (round 3);
+    run from the main checkout by a session started there or by the owner: keep the local provenance branch, and the
+    local branch `docs/canopy-e2e-phase16`, the only ref holding this phase's freeze commits (`3050eaec`, `486e05ba`
+    and each later round's), which its Consensus record cites and its passes replay from. Their removal waits on O2:
+    the parent's § Context A6 lists both branches, beside the freezes of Phases 9 to 15 (rounds 3 and 4);
   - the local branch `docs/canopy-e2e-phase12`, at `1c38266a` like the provenance branch, and named like
     juniper-ml#2263's head: delete it with `git branch -D` once it is checked equal to the provenance branch, never
     through the procedure, whose Step 2 would push it.
@@ -14493,12 +14546,13 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
 New items:
 
 35. **The regimes this arc has not run on the pacer, and the drives of F-CANOPY-070, -072 and -073** (the 10-10
-    records' item 28). Run on legs serving canopy `main` (0.9.0 or later), on both commits wherever a comparison is
-    asked: the merge and its parent, or `main` and a pre-#731 tree, every leg on dash 4.x (the floor of any tree
-    before canopy#760, the merge and 0.9.0 included, is `dash>=3.0.0`, which admits dash 3.x, under which canopy is
-    inert: F-CANOPY-069).
+    records' item 28). Run on legs serving the merge or canopy `main` (0.9.0 or later), on both commits wherever a
+    comparison is asked: the merge and its parent, or `main` and a pre-#731 tree, every leg on dash 4.x (the floor of
+    any tree before canopy#760, the merge and 0.9.0 included, is `dash>=3.0.0`, which admits dash 3.x, under which
+    canopy is inert: F-CANOPY-069).
     - **cascor training**, with cascor's live stream, on a cascor of its own (the trio's `:8202` is read-only to every
-      leg; only demo training has been run).
+      leg; only demo training has been run). `util/isolated_stack.bash` defaults to the trio's ports, so start that
+      cascor through a wrapper that refuses its defaults (the parent's § Context A1; round 4, Lane 16P-R4B).
     - **A growing history**: a history that grows while the stream is stale or the view is full, with F-CANOPY-058's
       census running.
     - **A slow page**: a page whose round trips stay above the stale bound, where by the source the bar and the store

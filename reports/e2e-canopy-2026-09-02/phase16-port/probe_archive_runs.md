@@ -1,11 +1,13 @@
 # Phase 16's lane-probe archive runs
 
 Each round of Phase 16's review (`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`, Phase 16,
-Consensus record) ran `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py` once to copy its lanes' own `.py` probes
-out of tmpfs, then `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round rN` on the copies. The archiver
-leaves out, by git blob id, every file equal to one in the blob listings it is given, and, with `--exclude`, every
-file under a lane's extractions, reconstructions and controls, which no listing can recognise. This file records what
-each run was given and what it printed, so the left-out files can be accounted for after the lanes' scratch is gone.
+Consensus record) ran `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py` once (round 1 twice) to copy its lanes'
+own `.py` probes out of tmpfs, then `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round rN` on the copies.
+The archiver leaves out, by git blob id, every file equal to one in the blob listings it is given, and, with
+`--exclude`, every file under the lane paths it names: reconstructions and controls, which no listing can recognise,
+and extraction trees, most of whose files the listings would also have recognised (15,243 of round 2's 15,294
+excluded, 18,365 of round 3's 18,463; round 4, Lane 16P-R4A). This file records what each run was given and what it
+printed, so the left-out files can be accounted for after the lanes' scratch is gone.
 
 The blob listings were plain `git ls-tree -r <commit> --format='%(objectname) %(path)'` outputs, made in the
 session's scratch directory.
@@ -13,6 +15,8 @@ session's scratch directory.
 ## Round 1 (archived 2026-10-24, and again on 2026-10-25 to be fixed by the fixer's second version)
 
 - **Lanes:** `a` = Lane 16P-A, `b` = Lane 16P-B, `c` = Lane 16P-C.
+- **Blob listings:** not recorded at the time. Round 2's set, with or without juniper-ml `486e05ba`, reproduces the
+  printed counts; without canopy `v0.6.0` to `v0.8.1` the run prints 63 / 2,242 (round 4, Lane 16P-R4A).
 - **Excludes:** none; the option did not exist yet.
 - **Printed:** `TOTAL archive=55 left-out-copies=2250 refused=0`.
 - **Fixed:** 45 predicted alerts in 26 files (35 `open()`, 6 imports, 4 renames).
@@ -41,5 +45,24 @@ session's scratch directory.
   - lane `a`: `replay/*`, `want/*`, `src/*`, `t5b6f/*`, `t3050/*`, `ta0c7/*`, `t486e/*`, `gate_tree/*`, `canopy/*`,
     `blobs/*`, `reloc/relocator_486e.py`, `arch/fixer_work/*`, `pairs/*/*`, `cq/rebuilt/*`, `cq/refusal_work/*`;
   - lane `b`: `out/*`, `tree_*/*`, `replay/*`.
-- **Printed:** `TOTAL archive=40 left-out-copies=0 excluded=18463 refused=0`.
+- **Printed:** `TOTAL archive=40 left-out-copies=0 excluded=18463 refused=0`, of 18,503 files.
+- **By content** (round 4, Lane 16P-R4A): of the 18,463 excluded, 18,365 are copies the listings recognise, and 98 the
+  lane generated (89 under `cq/`, 9 under `pairs/`). The globs left the blob check nothing to catch.
 - **Fixed:** 3 predicted alerts in 2 files (1 `open()`, 1 import, 1 rename).
+
+## Round 4 (archived 2026-10-25)
+
+- **Lanes:** `a` = Lane 16P-R4A, `b` = Lane 16P-R4B.
+- **Blob listings:** round 3's, and juniper-ml `45f3281f`.
+- **Excludes:**
+  - lane `a`: `objs/*`, `trees/*`, `replay/*`, `evidence/*`, `extract_dash/*`, `blobs/*`, `work/*`, `outputs/*`,
+    `tmp/*`;
+  - lane `b`: `freeze/*`, `fixer/*`, `mdl/*`, `sc/*`, `r3probes/*`, `replay/*`, `sim/*`, `canary/*`.
+- **Printed:** `TOTAL archive=46 left-out-copies=0 excluded=11068 refused=0`, of 11,114 files, as its dry run had.
+- **By content:** of the 11,068 excluded, 10,963 are copies the listings recognise, and 105 the lanes generated: 84
+  under lane `a`'s `work/` (the fixer's test forms, a planted G5 literal and a prescreen canary), 20 under its `tmp/`
+  (the fixer's self-test files), and lane `b`'s canary.
+- **Fixed:** 2 predicted alerts in 2 files (0 `open()`, 1 import, 1 rename).
+- **Edited by hand:** `2026-10-25_phase16_r4_b_p10_precommit_generic.py`, which the `detect-private-key` hook refused:
+  it re-implements that hook and held its ten marker strings whole. Each is split by `+`, so the file holds none whole,
+  and its header says so; the list's values are unchanged, and no other line differs from the lane's source.

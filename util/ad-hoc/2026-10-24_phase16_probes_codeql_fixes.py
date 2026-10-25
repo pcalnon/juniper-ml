@@ -37,10 +37,12 @@ rule instead of by a hand-written edit per file. What each probe computes and pr
   first to need it.
 
 The helpers a file needs are defined after its last top-level import, under a comment naming this script. The
-archive header gains one line saying what changed, naming each dropped import with the line it was dropped from
-(from round 3; rounds 1 and 2 named the module alone) and each renamed name, so the file's text before the fixes can
-be rebuilt from the freeze. Nothing is written unless every touched file compiles and the prescreen then reports
-nothing on it. A file that already defines a helper's name, or a flagged form outside these, is refused.
+archive header gains one line saying what changed, naming each dropped import with the text of the line it was
+dropped from (from round 3; rounds 1 and 2 named the module alone) and each renamed name. An import line the drop
+leaves empty is deleted, and the header gives its text but not its position, so the file's text before the fixes
+can be rebuilt from the freeze only where that position follows from the text, as in a sorted import block (round 4
+of Phase 16's review, Lane 16P-R4A). Nothing is written unless every touched file compiles and the prescreen then
+reports nothing on it. A file that already defines a helper's name, or a flagged form outside these, is refused.
 ``--self-test`` runs known answers for the ``open()`` rule: the forms it fixes and the forms it refuses.
 
     python3 util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round r1 [--check]
