@@ -1,3 +1,4 @@
+# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 4 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, /tmp/tmp.ejIeInSlRr/prescreen_lanes.py
@@ -17,7 +18,7 @@ from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrit
 
 S = "/tmp/tmp.ejIeInSlRr"
 SP = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
-WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 A = ["cadence_periods", "census_peek", "cmp_archive", "cmp_replay", "extract", "handler_gate", "inflight", "inj_dump", "inj_summary", "prescreen_all", "req_window", "shape"]
 B = ["extract_probes", "inj", "periods", "reverse_r2_edits"]
 lane_files = [os.path.join(SP, "lane12R3A.LICwzA", "bin", f + ".py") for f in A] + [os.path.join(SP, "tmp.ARbJPNm0rf", "bin", f + ".py") for f in B]

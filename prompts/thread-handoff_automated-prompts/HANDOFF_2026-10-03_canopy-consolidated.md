@@ -56,7 +56,7 @@ data#437); juniper-data 0.16.0 is on PyPI; the round-1 handoff, its `r1/` record
 2026-09-25** except dependabot merges; the primaries were pulled (C6).
 
 **Before anything else:** pick lanes per § Session layout (the verification block is split by checkout); then run § Verification commands
-for your lane; then put ONE owner message containing every owner-gated item below (O1–O17). **No merge approval is carried** — ask before the first merge.
+for your lane; then put ONE owner message containing every owner-gated item below (O1–O18). **No merge approval is carried** — ask before the first merge.
 
 **Remaining work, ordered.** (OG = owner-gated; AG = agent-doable.)
 
@@ -481,9 +481,9 @@ longer promises F-CANOPY-057's stream (the V7 roadmap's §28.1 and the 2026-05-0
 and the roadmap's CAN-015 row and the audit's three restatements point at it), so the first limb decides F-CANOPY-065 alone among
 the findings Phase 11 named: 9/11 or 8/12 open P1/P2 (the ledger's two recorded dissents, F-CANOPY-028 and F-CANOPY-067, would
 move it one either way). O18 (added 2026-10-23, ledger Phase 16) asks about F-CANOPY-070, the failure hold canopy
-0.9.0 shipped: ACCEPT it as the design's price (the entry then reads ACCEPTED), or ask canopy for a faster recovery
-from a failed request; and, through item 3, whether F-CANOPY-004's during-run steady-state row reaches idle pages, or
-a lag carried past a run's end (either makes its bar harm P2). It also asks F-CANOPY-019's disposition (item 37): a
+0.9.0 shipped: first, through item 3, whether F-CANOPY-004's during-run steady-state row reaches idle pages, or a lag
+carried past a run's end (either makes its bar harm P2); then whether to ACCEPT it as the design's price (the entry
+then reads ACCEPTED), or ask canopy for a faster recovery from a failed request. It also asks F-CANOPY-019's disposition (item 37): a
 canopy fix, or a ruling that accepts the restart dialog's behaviour, which withdraws §5.6.1 point 4's stated reason in
 `notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`.
 

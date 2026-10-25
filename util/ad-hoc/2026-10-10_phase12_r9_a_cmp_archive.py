@@ -1,3 +1,4 @@
+# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 9 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R9A.qrbWIB/bin/cmp_archive.py
@@ -17,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 rev, rebuilt = sys.argv[1], Path(sys.argv[2])
 ls = subprocess.run(["git", "-C", WT, "ls-tree", "--name-only", rev, "util/ad-hoc/"], capture_output=True, text=True, check=True).stdout.split()
 arch = sorted(Path(p).name for p in ls if Path(p).name.startswith("2026-10-10_phase12_r8_"))

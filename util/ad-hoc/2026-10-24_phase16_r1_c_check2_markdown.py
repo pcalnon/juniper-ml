@@ -2,7 +2,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-C (records, consistency, conventions and hygiene) (lane 'c').
 # Its own probe, copied from the lane's tmpfs scratch path 'check2_markdown.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 1 open() closed, 0 unused import(s), 1 unread global(s) renamed.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 1 open() closed; renamed: prev -> _prev.
 """Lane 16P-C item 2: markdown structure checks on the frozen ledger, compared with main's.
 
 For each file: every table (a run of lines starting with '|'): cell counts per row versus the header,

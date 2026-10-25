@@ -1,3 +1,4 @@
+# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 9 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R9A.qrbWIB/bin/canopy_extract.py
@@ -13,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-CANOPY = str(Path.home() / "Development/python/Juniper/juniper-canopy")
+CANOPY = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
 OUT = Path(__file__).resolve().parent.parent / "canopy"
 FILES = [
     "src/frontend/dashboard_manager.py",

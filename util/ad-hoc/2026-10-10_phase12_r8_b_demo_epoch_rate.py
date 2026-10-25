@@ -1,3 +1,4 @@
+# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 8 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R8B.h5n4yT/bin/demo_epoch_rate.py
@@ -18,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
-W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 P = "reports/e2e-canopy-2026-09-02/pacer-merged-live/2026-10-10_allow_arm_latency_drive.json"
 d = json.loads(subprocess.run(["git", "-C", W, "show", f"2df398ec:{P}"], check=True, capture_output=True).stdout)
 for i, leg in enumerate(d["legs"]):

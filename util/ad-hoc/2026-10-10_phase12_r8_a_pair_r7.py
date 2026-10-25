@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 8 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R8A.KEhEbh/bin/pair_r7.py
@@ -30,8 +31,8 @@ BASE = S + "/pairs"
 PY = sys.executable
 P = "2026-10-10_phase12_r7_"
 R7A = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R7A.5JjGiQ"
-OLD_T = str(Path.home() / ".claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/")
-NEW_T = str(Path.home() / ".claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/")
+OLD_T = str(Path.home()) + "/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/"
+NEW_T = str(Path.home()) + "/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/"
 L7 = S + "/L7.md"
 L6 = S + "/L6.md"
 R6 = S + "/at_edf/reports/e2e-canopy-2026-09-02/pacer-merged-live/README.md"

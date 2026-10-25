@@ -1,7 +1,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-A (replay and re-derivation) (lane 'a').
 # Its own probe, copied from the lane's tmpfs scratch path 'probes/p06_allow_arm.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 0 open() closed, 1 unused import(s), 0 unread global(s) renamed.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 0 open() closed; dropped import(s): statistics.
 """Lane 16P-A probe 06: re-derive the allow-arm drive's figures from 2026-10-10_allow_arm_latency_drive.json.
 
 Figures checked: 35.0 s first enabled; 54 of 84 samples; 10.5 s deny; BAR 3.3 s; 0 of 85 parent; status-bar round

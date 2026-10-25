@@ -1,3 +1,4 @@
+# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 4 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R4A.B86lgL/bin/r3b_copies.py
@@ -13,7 +14,7 @@ import hashlib
 import subprocess
 from pathlib import Path
 
-W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 B = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/tmp.ARbJPNm0rf/bin")
 M = {
     "codeql_fixes.py": "util/ad-hoc/2026-10-10_phase12_probes_codeql_fixes.py",

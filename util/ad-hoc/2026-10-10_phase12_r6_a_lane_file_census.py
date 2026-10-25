@@ -1,3 +1,4 @@
+# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 6 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R6A.EYWGbA/scripts/lane_file_census.py
@@ -18,8 +19,8 @@ import subprocess
 from pathlib import Path
 
 SCR = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad")
-WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
-CANOPY = str(Path.home() / "Development/python/Juniper/juniper-canopy")
+WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+CANOPY = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
 env = dict(os.environ, TMPDIR=str(SCR / "lane12R6A.EYWGbA"))
 ARCHIVED = {
     "lane12R5A.a1GyI5": {"bin/cadence.py", "bin/extract_canopy.py", "bin/extract_ml.py", "bin/pair_run.py", "bin/prescreen_changed.py"},

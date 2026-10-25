@@ -1,7 +1,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-A (replay and re-derivation) (lane 'a').
 # Its own probe, copied from the lane's tmpfs scratch path 'probes/p11_full_cadence.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 0 open() closed, 0 unused import(s), 1 unread global(s) renamed.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 0 open() closed; renamed: unit -> _unit.
 """Lane 16P-A probe 11: recompute the full-history table independently from the request records.
 
 For each leg: lane cycle median (gaps between consecutive request starts), predicted-fetch and predicted-skip

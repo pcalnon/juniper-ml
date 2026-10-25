@@ -11,26 +11,32 @@
 """Rewrite archived lane probes' home-directory path assignments to derive from ``Path.home()``, reversibly.
 
 The 2026-10-10 review of the Linux host's local Phase 12 archived its lanes' probes as
-``util/ad-hoc/2026-10-10_phase12_r*_*.py``. Phase 16 of
+``util/ad-hoc/2026-10-10_phase12_r[0-9]*_*.py``. Phase 16 of
 ``notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`` lands them. Since then the turing bring-up's
 gate G5 (decision D12, ``util/home_path_literal_check.py``, in pre-commit and in CI since 2026-10-20) refuses a new
 line holding the Linux home directory under ``util/``. Seventy of those probes hold one or two such lines, and
 every one is a plain assignment of a path constant. This script rewrites exactly those, and nothing else:
 
-    NAME = "<home>/REST"          ->  NAME = str(Path.home() / "REST")
+    NAME = "<home>/REST"          ->  NAME = str(Path.home()) + "/REST"
     NAME = Path("<home>/REST")    ->  NAME = Path.home() / "REST"
 
 ``<home>`` is the needle ``util/home_path_literal_check.py`` holds. On the host the probes ran on, ``Path.home()``
-is that directory, so every rewritten constant has its original value. A file that needs ``Path`` and does not
-import it gains ``from pathlib import Path`` after its last top-level import. A line holding the needle in any other
-form is refused, and the run stops before writing anything.
+is that directory, so every rewritten string has its original value exactly, a trailing ``/`` included, and every
+rewritten ``Path`` compares equal to its original. (The first version wrote ``str(Path.home() / "REST")``, which
+drops a trailing ``/``; round 2 of Phase 16's review, Lane 16P-R2A, found two constants changed that way, and they
+were restored and rewritten again.) A file that needs ``Path`` and does not import it gains
+``from pathlib import Path`` after its last top-level import, and every rewritten file gains one marker line after its
+first line saying so. A line holding the needle in any other form is refused, and the run stops before writing
+anything.
 
 - **``--check``** lists what would change and exits 1 if anything would.
 - **``--apply``** rewrites in place.
-- **``--reverse``** prints a rewritten file's original text on stdout, so the probe as the lane ran it is
-  recoverable: it undoes both forms and drops the import line this script added. The original's text is also in the
-  2026-10-10 freezes on the Linux host (branch ``provenance/canopy-e2e-phase12-local-2026-10-10``).
-- **``--self-test``** checks both forms, the import insertion, an f-string refusal and the round trip.
+- **``--reverse``** prints a rewritten file's text as archived on 2026-10-10 on stdout: it undoes both forms and drops
+  the marker and import lines this script added. For 17 of the 70 probes that text carries that day's CodeQL edits,
+  recorded in ``util/ad-hoc/2026-10-10_phase12_probes_codeql_fixes.py``. The archived text is also in the 2026-10-10
+  freezes on the Linux host (branch ``provenance/canopy-e2e-phase12-local-2026-10-10``).
+- **``--self-test``** checks both forms, a trailing ``/``, the import and marker insertions, an f-string refusal and
+  the round trip.
 
     python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py (--check|--apply) FILE [FILE ...]
     python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py --reverse FILE
@@ -43,9 +49,13 @@ from pathlib import Path
 
 NEEDLE = "/home/" + "pcalnon"
 ADDED = "from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py\n"
+MARKER = (
+    "# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py:"
+    " its home-directory path constants derive from Path.home(); --reverse restores the archived text.\n"
+)
 STR_FORM = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)"' + re.escape(NEEDLE) + r'/(?P<rest>[^"\\]*)"(?P<tail>\s*(?:#.*)?)$')
 PATH_FORM = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)Path\("' + re.escape(NEEDLE) + r'/(?P<rest>[^"\\]*)"\)(?P<tail>\s*(?:#.*)?)$')
-REV_STR = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)str\(Path\.home\(\) / "(?P<rest>[^"\\]*)"\)(?P<tail>\s*(?:#.*)?)$')
+REV_STR = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)str\(Path\.home\(\)\) \+ "/(?P<rest>[^"\\]*)"(?P<tail>\s*(?:#.*)?)$')
 REV_PATH = re.compile(r'^(?P<lead>\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*)Path\.home\(\) / "(?P<rest>[^"\\]*)"(?P<tail>\s*(?:#.*)?)$')
 IMPORT = re.compile(r"^(import |from \S+ import )")
 HAS_PATH = re.compile(r"^from pathlib import (?:.*\bPath\b)", re.M)
@@ -63,7 +73,7 @@ def rewrite(text):
             continue
         m = STR_FORM.match(body)
         if m:
-            new = f'{m["lead"]}str(Path.home() / "{m["rest"]}"){m["tail"]}'
+            new = f'{m["lead"]}str(Path.home()) + "/{m["rest"]}"{m["tail"]}'
         else:
             m = PATH_FORM.match(body)
             if not m:
@@ -85,13 +95,18 @@ def rewrite(text):
         top.insert(last_import + 1, ADDED)
         new_text = "".join(top)
         changes.append((last_import + 2, "", ADDED.strip()))
+    if needs_path:
+        top = new_text.splitlines(keepends=True)
+        top.insert(1 if top and top[0].startswith("#!") else 0, MARKER)
+        new_text = "".join(top)
+        changes.append((1, "", MARKER.strip()))
     return new_text, changes
 
 
 def reverse(text):
     out = []
     for line in text.splitlines(keepends=True):
-        if line == ADDED:
+        if line in (ADDED, MARKER):
             continue
         body = line.rstrip("\n")
         nl = line[len(body):]
@@ -109,12 +124,13 @@ def reverse(text):
 
 def self_test():
     bad = []
-    a = 'import json\nimport sys\n\nWT = "' + NEEDLE + '/Dev/x"  # the worktree\nprint(WT)\n'
+    a = '#!/usr/bin/env python\nimport json\nimport sys\n\nWT = "' + NEEDLE + '/Dev/x"  # the worktree\nprint(WT)\n'
     b = "from pathlib import Path\nC = Path(\"" + NEEDLE + "/Dev/canopy\")\n"
     c = 'import os\nT = f"' + NEEDLE + '/{x}"\n'
+    d = 'import os\nS = "' + NEEDLE + '/x/subagents/"\n'
     na, _changes = rewrite(a)
-    if 'WT = str(Path.home() / "Dev/x")  # the worktree' not in na or ADDED not in na:
-        bad.append(("str form + import", na))
+    if 'WT = str(Path.home()) + "/Dev/x"  # the worktree' not in na or ADDED not in na or na.splitlines(keepends=True)[1] != MARKER:
+        bad.append(("str form + import + marker after the shebang", na))
     if reverse(na) != a:
         bad.append(("round trip a", reverse(na)))
     nb, _ = rewrite(b)
@@ -129,9 +145,12 @@ def self_test():
         refused = True
     if not refused:
         bad.append(("f-string not refused", c))
+    nd, _changes = rewrite(d)
+    if 'S = str(Path.home()) + "/x/subagents/"' not in nd or reverse(nd) != d:
+        bad.append(("a trailing / kept, round trip d", nd))
     for b_ in bad:
         print("FAIL", b_)
-    print("self-test:", "PASS (5 of 5)" if not bad else f"FAIL ({5 - len(bad)} of 5)")
+    print("self-test:", "PASS (6 of 6)" if not bad else f"FAIL ({6 - len(bad)} of 6)")
     return 0 if not bad else 1
 
 

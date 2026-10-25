@@ -21,6 +21,9 @@ left out by content, not by a hand-kept list.
   ``git ls-tree -r <commit> --format='%(objectname) %(path)'``, of juniper-ml or of canopy, made beforehand. A lane's
   modified copy of a repository file is its own, and is copied.
 - **Only ``.py`` files are copied.** A shell helper would fall under this repository's shellcheck hook.
+- **``--exclude NAME=GLOB``** (repeatable) leaves out a lane's files whose path relative to its directory matches the
+  glob. It is for copies the blob listings cannot see: a lane's reconstruction of another file, or its extraction of
+  a commit no listing covers. Round 2 was the first to need it.
 - **Refusals.** A candidate holding a secret shape, or an e-mail address other than a ``noreply`` one, is refused,
   and the run stops before writing anything.
 - **No overwrites.** A target that already exists is refused.
@@ -32,6 +35,7 @@ Targets are ``util/ad-hoc/<date>_phase16_r<round>_<lane>_<path with / as _>``.
         --blobs <listing> [--blobs <listing> ...] [--date 2026-10-24] [--dry-run]
 """
 import argparse
+import fnmatch
 import hashlib
 import re
 import sys
@@ -80,12 +84,17 @@ def main():
     ap.add_argument("--round", type=int, required=True)
     ap.add_argument("--lane", action="append", required=True, help="NAME=DIR=LABEL")
     ap.add_argument("--blobs", action="append", required=True)
+    ap.add_argument("--exclude", action="append", default=[], help="NAME=GLOB, relative to the lane's directory")
     ap.add_argument("--date", default="2026-10-24")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     known = load_blobs(args.blobs)
-    plan, refused, copies = [], [], []
+    excludes = {}
+    for spec in args.exclude:
+        lane, _, glob = spec.partition("=")
+        excludes.setdefault(lane, []).append(glob)
+    plan, refused, copies, excluded = [], [], [], []
     for spec in args.lane:
         name, d, label = spec.split("=", 2)
         root = Path(d)
@@ -97,6 +106,9 @@ def main():
                 continue
             data = f.read_bytes()
             rel = f.relative_to(root).as_posix()
+            if any(fnmatch.fnmatch(rel, g) for g in excludes.get(name, [])):
+                excluded.append((name, rel))
+                continue
             if blob_id(data) in known:
                 copies.append((name, rel))
                 continue
@@ -117,11 +129,13 @@ def main():
 
     for name, rel in copies:
         print(f"COPY (left out)  {name}: {rel}")
+    for name, rel in excluded:
+        print(f"EXCLUDED         {name}: {rel}")
     for name, rel, why in refused:
         print(f"REFUSED          {name}: {rel}: {', '.join(why)}")
     for name, _label, rel, _text, target in plan:
         print(f"ARCHIVE          {name}: {rel} -> {target.name}")
-    print(f"TOTAL archive={len(plan)} left-out-copies={len(copies)} refused={len(refused)}")
+    print(f"TOTAL archive={len(plan)} left-out-copies={len(copies)} excluded={len(excluded)} refused={len(refused)}")
     if refused:
         print("Nothing written: resolve the refusals first.", file=sys.stderr)
         return 1

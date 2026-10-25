@@ -20,14 +20,24 @@ rule instead of by a hand-written edit per file. What each probe computes and pr
   helper that opens the file in a ``with`` block:
   - ``open(A).read()`` becomes ``_p16_read(A)``;
   - ``json.load(open(A))`` becomes ``json.loads(_p16_read(A))``;
-  - ``open(A).write(B)`` becomes ``_p16_write(B, A)``;
-  - any other ``open(A)``, which these probes only iterate, becomes ``_p16_lines(A)``, the file's lines as a list.
-- **``unused-import``.** The named module leaves its ``import`` line; a line left empty is deleted.
+  - ``open(A).write(B)`` becomes ``_p16_write(B, A)``, which evaluates B before it truncates A (the original
+    truncated first), so it is wrong only where B reads A;
+  - an ``open(A)`` that is iterated (the iterable of a ``for``, of a comprehension, or the first argument of
+    ``enumerate``) becomes ``_p16_lines(A)``, the file's lines as a list, which reads the whole file before the
+    first line is used;
+  - any other form is refused (round 2 of Phase 16's review, Lane 16P-R2A, found the first version turning every
+    other single-line ``open(A)`` into ``_p16_lines(A)`` unchecked).
+- **``unused-import``.** The named module leaves its ``import`` line; a line left empty is deleted. A module imported
+  for its side effects would lose them; none of these probes imports one so.
 - **``unused-global``.** The never-read module-level name is renamed with a leading underscore at its binding, as
   CodeQL reads such a name.
+- **``unused-local``.** The never-read name is renamed with a leading underscore in the assignment target of its
+  line, a tuple target included (``mode, typ, blob = …`` becomes ``mode, _typ, blob = …``). Round 2's probes were the
+  first to need it.
 
 The helpers a file needs are defined after its last top-level import, under a comment naming this script. The
-archive header gains one line saying what changed. Nothing is written unless every touched file compiles and the
+archive header gains one line saying what changed, naming each dropped import and renamed global, so the file's
+text before the fixes can be rebuilt from the freeze. Nothing is written unless every touched file compiles and the
 prescreen then reports nothing on it. A file that already defines a helper's name, or a flagged form outside these,
 is refused.
 
@@ -108,15 +118,17 @@ def fix_open_line(line, used):
         elif before.endswith("json.load(") and after.startswith(")"):
             used.add("_p16_read")
             line = before[: -len("json.load(")] + f"json.loads(_p16_read({args}))" + after[1:]
-        else:
+        elif before.rstrip().endswith(" in") or before.endswith("enumerate("):
             used.add("_p16_lines")
             line = before + f"_p16_lines({args})" + after
+        else:
+            raise ValueError(f"an open() that is neither read, written, json-loaded nor iterated: {line.strip()[:80]}")
 
 
 def fix_file(path, alerts):
     text = path.read_text(encoding="utf-8")
     lines = text.split("\n")
-    used, notes = set(), []
+    used, notes, dropped, renamed = set(), [], [], []
     for name in HELPERS:
         if re.search(rf"^def {name}\(", text, re.M):
             raise ValueError(f"already defines {name}")
@@ -142,6 +154,7 @@ def fix_file(path, alerts):
             else:
                 lines[i] = None
             notes.append("import")
+            dropped.append(mod)
         elif rule == "unused-global":
             name = re.search(r"module-level (\w+) never read", msg).group(1)
             new = re.sub(rf"^(\s*){name}(\s*=)", rf"\1_{name}\2", lines[i], count=1)
@@ -149,6 +162,18 @@ def fix_file(path, alerts):
                 raise ValueError(f"line {n}: binding of {name} not found")
             lines[i] = new
             notes.append("global")
+            renamed.append(name)
+        elif rule == "unused-local":
+            name = re.match(r"(\w+) bound in", msg).group(1)
+            target, eq, rest = lines[i].partition("=")
+            if not eq or rest.startswith("="):
+                raise ValueError(f"line {n}: no assignment for {name}")
+            new_target, k = re.subn(rf"\b{name}\b", f"_{name}", target, count=1)
+            if k != 1:
+                raise ValueError(f"line {n}: {name} not in the assignment target")
+            lines[i] = new_target + eq + rest
+            notes.append("local")
+            renamed.append(name)
         else:
             raise ValueError(f"line {n}: rule {rule} not handled")
     lines = [ln for ln in lines if ln is not None]
@@ -163,8 +188,12 @@ def fix_file(path, alerts):
     # Amend the archive header (its first comment block) with one line.
     for j, ln in enumerate(lines[:8]):
         if ln.startswith("# Paths and ports inside are the lane's own."):
-            counts = {k: notes.count(k) for k in ("open", "import", "global")}
-            lines.insert(j + 1, f"# CodeQL fixes by util/ad-hoc/{Path(__file__).name}: {counts['open']} open() closed, {counts['import']} unused import(s), {counts['global']} unread global(s) renamed.")
+            parts = [f"{notes.count('open')} open() closed"]
+            if dropped:
+                parts.append("dropped import(s): " + ", ".join(sorted(dropped)))
+            if renamed:
+                parts.append("renamed: " + ", ".join(f"{n} -> _{n}" for n in sorted(renamed)))
+            lines.insert(j + 1, f"# CodeQL fixes by util/ad-hoc/{Path(__file__).name}: " + "; ".join(parts) + ".")
             break
     return "\n".join(lines)
 
