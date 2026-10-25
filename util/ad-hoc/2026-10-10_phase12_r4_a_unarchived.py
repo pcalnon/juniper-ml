@@ -20,12 +20,17 @@ from pathlib import Path
 
 SP = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad")
 <<<<<<< HEAD
+<<<<<<< HEAD
 W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 C = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
 =======
 W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 C = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+C = str(Path.home() / "Development/python/Juniper/juniper-canopy")
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 ARCH = {
     "lane12R3A.LICwzA": {f"bin/{n}" for n in ["cadence_periods.py", "census_peek.py", "cmp_archive.py", "cmp_replay.py", "extract.py", "handler_gate.py", "inflight.py", "inj_dump.py", "inj_summary.py", "prescreen_all.py", "req_window.py", "shape.py"]},
     "tmp.ARbJPNm0rf": {f"bin/{n}" for n in ["extract_probes.py", "inj.py", "periods.py", "reverse_r2_edits.py"]},

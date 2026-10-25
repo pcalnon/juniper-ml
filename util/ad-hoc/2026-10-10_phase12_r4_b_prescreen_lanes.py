@@ -18,6 +18,7 @@ import os
 import subprocess
 import sys
 <<<<<<< HEAD
+<<<<<<< HEAD
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 S = "/tmp/tmp.ejIeInSlRr"
@@ -29,6 +30,13 @@ S = "/tmp/tmp.ejIeInSlRr"
 SP = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
 WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+
+S = "/tmp/tmp.ejIeInSlRr"
+SP = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 A = ["cadence_periods", "census_peek", "cmp_archive", "cmp_replay", "extract", "handler_gate", "inflight", "inj_dump", "inj_summary", "prescreen_all", "req_window", "shape"]
 B = ["extract_probes", "inj", "periods", "reverse_r2_edits"]
 lane_files = [os.path.join(SP, "lane12R3A.LICwzA", "bin", f + ".py") for f in A] + [os.path.join(SP, "tmp.ARbJPNm0rf", "bin", f + ".py") for f in B]

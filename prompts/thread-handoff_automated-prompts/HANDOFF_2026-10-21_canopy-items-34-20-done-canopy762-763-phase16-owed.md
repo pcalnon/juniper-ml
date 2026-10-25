@@ -1,6 +1,7 @@
 # HANDOFF 2026-10-21 — P2 canopy Lane A: items 34 and 20 are DONE in canopy (canopy#762: the 1-D Patch Weights parse takes spaces, as the manual says; canopy#763: F-CANOPY-065, the WS leg's partition reaches the apply toast, verified live). Phase 16, recording both, is owed. Next: Phase 16, then items 18, 19 and 21, item 27, the Linux host's 25, 28 and 29, the owner's 33 and 26
 
 > **RENUMBERED 2026-10-23.** The ledger's Phase 16 is the port of the Linux host's 2026-10-10 checks of canopy#731's
+<<<<<<< HEAD
 > merge (the owner's ruling, 2026-10-23; `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`). Read "Phase 16" in this file's title and below, and `phase16` in step 2's pass name, as **Phase 17**, except in the
 > triage figures. Below, "80 / 63 / 1 / 2 / 14 until Phase 16" and "80 / 64 / 1 / 2 / 13 with 3 open P1" are
 > pre-Phase-16; these replace them: after Phase 16 the triage prints 86 / 64 / 1 / 2 / 19 (open P1 5, open P2 14), and
@@ -15,6 +16,11 @@
 > `71417d33`), which Phase 15's Consensus record cites; their removal waits on O2 (the parent's § Context A6 lists
 > them since 2026-10-25). Land Phase 17 only after Phase 16 has merged, and build the ledger, the parent and the INDEX
 > from `origin/main` after that merge: both PRs change all three.
+=======
+> merge (the owner's ruling, 2026-10-23; `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`). Read "Phase 16" below as **Phase 17**. After Phase 16 the
+> triage prints 86 / 64 / 1 / 2 / 19 (open P1 5, open P2 14), and item 20 recorded FIXED makes it 86 / 65 / 1 / 2 / 18
+> (open P1 4). The owner batch gains O18. Phase 16 adds items 35 to 37, so a new item here is numbered from 38.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 **Written**: 2026-10-21 by the session in juniper-ml worktree `.claude/worktrees/serene-splashing-wozniak` on host
 turing (macOS; no trio; throwaway legs from copies of the E2 tree), at a phase boundary, as its PR was opened.

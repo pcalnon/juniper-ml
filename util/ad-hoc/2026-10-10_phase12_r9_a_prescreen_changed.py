@@ -22,10 +22,14 @@ import sys
 from pathlib import Path
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 =======
 WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 S = Path(__file__).resolve().parent.parent
 allp = (S / "changed_all.txt").read_text().split()
 live = set((S / "changed_2a69_2c7.txt").read_text().split())

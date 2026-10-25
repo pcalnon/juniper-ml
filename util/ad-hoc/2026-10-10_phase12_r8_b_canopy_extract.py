@@ -17,10 +17,14 @@ import subprocess
 from pathlib import Path
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 C = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
 =======
 C = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+C = str(Path.home() / "Development/python/Juniper/juniper-canopy")
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 S = Path(__file__).resolve().parent.parent / "canopy"
 FILES = [
     "src/frontend/dashboard_manager.py",

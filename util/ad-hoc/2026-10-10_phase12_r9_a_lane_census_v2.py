@@ -24,12 +24,17 @@ import sys
 from pathlib import Path
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 CANOPY = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
 =======
 WT = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 CANOPY = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+WT = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+CANOPY = str(Path.home() / "Development/python/Juniper/juniper-canopy")
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 SCR = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad")
 ML_REVS = ["2c7fdd57", "cb8f792c", "2df398ec", "edf8984a", "3e755469", "2a69b817"]
 CANOPY_REVS = ["25c5c887", "4f69524b", "ce78e0de", "a1a0f13c"]

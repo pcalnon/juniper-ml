@@ -22,6 +22,7 @@ import json
 import re
 import sys
 <<<<<<< HEAD
+<<<<<<< HEAD
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 T = str(Path.home()) + "/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/agent-{}.jsonl"
@@ -29,6 +30,11 @@ T = str(Path.home()) + "/.claude/projects/-home-pcalnon-Development-python-Junip
 
 T = "/home/pcalnon/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/agent-{}.jsonl"
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+
+T = str(Path.home() / ".claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/agent-{}.jsonl")
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 
 def main():

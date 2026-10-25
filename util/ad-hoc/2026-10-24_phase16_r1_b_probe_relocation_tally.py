@@ -1,7 +1,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-B (adversarial: what the port adds, and how it fits main) (lane 'b').
 # Its own probe, copied from the lane's tmpfs scratch path 'probe_relocation_tally.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 1 open() closed.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 1 open() closed, 0 unused import(s), 0 unread global(s) renamed.
 """Lane 16P-B probe: tally the Phase 16 relocator's JSONL by status and file, and list any row whose status
 or fields suggest a changed hunk (anything other than MOVED / UNCHANGED / SKIPPED)."""
 import collections

@@ -23,6 +23,7 @@ import hashlib
 import os
 import subprocess
 <<<<<<< HEAD
+<<<<<<< HEAD
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
@@ -30,6 +31,11 @@ W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees
 
 W = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+
+W = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 SP = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
 LANES = {"R6A": SP + "/lane12R6A.EYWGbA", "R6B": SP + "/lane12R6B.kagHIq"}
 EXT = (".py", ".bash", ".sh", ".js")

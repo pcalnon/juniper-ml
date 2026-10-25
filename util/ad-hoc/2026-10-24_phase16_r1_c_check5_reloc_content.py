@@ -2,7 +2,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-C (records, consistency, conventions and hygiene) (lane 'c').
 # Its own probe, copied from the lane's tmpfs scratch path 'check5_reloc_content.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 3 open() closed; dropped import(s): sys.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 3 open() closed, 1 unused import(s), 0 unread global(s) renamed.
 """For every MOVED/UNCHANGED dashboard_manager.py row in the relocation JSONL, compare the cited line
 range's content at 25c5c887 with the relocated range's content at afed03f0 (both files saved beforehand).
 Rows whose ledger context says the reference was read at another commit are still compared, and flagged."""

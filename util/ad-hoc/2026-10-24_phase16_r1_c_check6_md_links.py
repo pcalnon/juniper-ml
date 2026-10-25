@@ -2,7 +2,11 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-C (records, consistency, conventions and hygiene) (lane 'c').
 # Its own probe, copied from the lane's tmpfs scratch path 'check6_md_links.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
+<<<<<<< HEAD
 # CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 4 open() closed.
+=======
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 4 open() closed, 0 unused import(s), 0 unread global(s) renamed.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 """List markdown inline links [text](target) in the changed .md files, and check that each relative target
 resolves to a path in the 3050eaec tree (relative to the linking file's directory). External URLs and
 pure anchors are counted, not checked. Only the ledger's added lines are considered for the ledger."""

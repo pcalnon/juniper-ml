@@ -2,7 +2,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-C (records, consistency, conventions and hygiene) (lane 'c').
 # Its own probe, copied from the lane's tmpfs scratch path 'check2_headers.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 1 open() closed.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 1 open() closed, 0 unused import(s), 0 unread global(s) renamed.
 """Lane 16P-C item 2: parse the edited/new headers the way e2e_finding_triage.py does,
 and report each header's length, tail-170, the FIXED/ACCEPTED/WITHDRAWN tokens in the tail,
 the first severity token, and the remainder of the header's line after the closing **.

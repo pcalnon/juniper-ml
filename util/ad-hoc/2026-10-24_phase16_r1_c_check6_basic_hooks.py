@@ -2,7 +2,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-C (records, consistency, conventions and hygiene) (lane 'c').
 # Its own probe, copied from the lane's tmpfs scratch path 'check6_basic_hooks.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 2 open() closed.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 2 open() closed, 0 unused import(s), 0 unread global(s) renamed.
 """Approximate the generic pre-commit hooks that reach the changed files outside the global excludes
 (reports/ and prompts/ are excluded): end-of-file-fixer, trailing-whitespace, check-ast, debug-statements,
 check-added-large-files (500 KB default), detect-private-key, check-merge-conflict. Prints counts per rule."""

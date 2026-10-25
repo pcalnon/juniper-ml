@@ -552,6 +552,7 @@ later actions (A6). O5 the ratings (A6). O6 ledger items 3, 4, 9 (M-DATASET), 10
 vs merge order (exclude the four PRs / fix-forward / preflight-warns). O8 wave 3 gating: capability test (§8 item 3 and §11.4 step 3 of `notes/JUNIPER_2026-09-16_JUNIPER-RECURRENCE_MODEL-PERSISTENCE-DESIGN.md`) vs third
 branch (item 4 of `HANDOFF_2026-09-22_canopy-selection-four-decisions-shipped-residue-is-owner-scoped.md` § B); record the choice in that persistence design. O9 Y7 (C2). O10 token rotation: `HF_TOKEN` and `JUNIPER_ML_PYPI` /
 `JUNIPER_ML_TEST_PYPI` (leaked into agent transcripts; status unknown). O11 retain or retire the ad-hoc signed-commit driver copies (promoted in
+<<<<<<< HEAD
 juniper-ml#2036; `…queue-drained.md:36`). O12 make recurrence's `Settings` case-sensitive (`S/main/handoff_v4.md:54`). O13 who may stop
 or restart the trio, and who pulls primaries under the freeze. **Answered in part on 2026-10-30, after Phase 16's freeze `bc31fc3c`:**
 on the owner's directive, session `recurrence-equities-mnist-schema-probe-canopy-778-parent-agents-cascor-0-13-0` stopped the trio at
@@ -775,6 +776,27 @@ model-primary-by-clearing bind this site too?" (`notes/JUNIPER_2026-06-17_JUNIPE
 canopy#776 (2026-10-27) has since changed the swap on canopy `main`, so that an untouched Confirm after it re-stages the dataset shown,
 dropping the staged one with no word of it, as an edit does: re-derive both arms there before asking (item 37; rounds 13 and 14 of
 Phase 16's review).
+=======
+juniper-ml#2036; `…queue-drained.md:36`). O12 make recurrence's `Settings` case-sensitive (`S/main/handoff_v4.md:54`). O13 who may stop the
+trio and who pulls primaries under the freeze. O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
+consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
+archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
+limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,
+-018 and -012. Second: if it does, does that extend to a CHANGELOG's description of an internal mechanism? That decides F-CANOPY-068.
+Moving 065 and 068 alone, the counts are 7/16, 6/17 or 5/18 open P1/P2 (since Phase 12, 2026-10-19, F-CANOPY-068 is FIXED, so the second limb
+decides its rating of record only and moves no count; the first limb alone gives 4/16 or 3/17). Phase 11's item 26 checks every open finding against canopy's
+manual without waiting for the ruling, then sweeps the rest once the owner rules. **Since Phase 13 (2026-10-19) the manual
+check is done**: F-CANOPY-012, -013 and -018 are P1 by the manual without a ruling, and the corrected CAN-015g/h design note no
+longer promises F-CANOPY-057's stream (the V7 roadmap's §28.1 and the 2026-05-05 roadmap audit's §5.2 carry the same correction,
+and the roadmap's CAN-015 row and the audit's three restatements point at it), so the first limb decides F-CANOPY-065 alone among
+the findings Phase 11 named: 9/11 or 8/12 open P1/P2 (the ledger's two recorded dissents, F-CANOPY-028 and F-CANOPY-067, would
+move it one either way). O18 (added 2026-10-23, ledger Phase 16) asks about F-CANOPY-070, the failure hold canopy
+0.9.0 shipped: ACCEPT it as the design's price (the entry then reads ACCEPTED), or ask canopy for a faster recovery
+from a failed request; and, through item 3, whether F-CANOPY-004's during-run steady-state row reaches idle pages, or
+a lag carried past a run's end (either makes its bar harm P2). It also asks F-CANOPY-019's disposition (item 37): a
+canopy fix, or a ruling that accepts the restart dialog's behaviour, which withdraws §5.6.1 point 4's stated reason in
+`notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 ---
 

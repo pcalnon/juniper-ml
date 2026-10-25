@@ -1,7 +1,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-A (replay and re-derivation) (lane 'a').
 # Its own probe, copied from the lane's tmpfs scratch path 'probes/p02_port_source_check.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 0 open() closed; dropped import(s): re (from `import sys, pathlib, re`, recorded 2026-10-25 from the lane's scratch).
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 0 open() closed, 1 unused import(s), 0 unread global(s) renamed.
 """Lane 16P-A probe 02: verify the archived port source = Phase 12 lines 1-631 + 1286-1453 + pre-Phase-12 additions,
 and that the pre-Phase-12 additions are exactly the lines a0c731e2's passes added (vs 2a69b817)."""
 import sys, pathlib

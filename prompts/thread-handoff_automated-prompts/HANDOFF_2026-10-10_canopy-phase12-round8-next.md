@@ -4,6 +4,9 @@
 > 9 and 10 after it, frozen locally as `2c7fdd57`, `80b059b7` and `a0c731e2`; round 11 is briefed, not launched.
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 > **PORTED 2026-10-23.** Never landed as written. Its Phase 12 is Phase 16 of
 > `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` on `main` (the owner's ruling), and the
 > numbering moved: F-CANOPY-069 to -072 here are that ledger's F-CANOPY-070 to -073 (its F-CANOPY-069 is a different
@@ -11,8 +14,11 @@
 > this file: do not run round 11, land this Phase 12, or create `docs/canopy-e2e-phase12` (juniper-ml#2263's head,
 > merged 2026-10-19). Lane A continues from `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`.
 
+<<<<<<< HEAD
 =======
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 **Written**: 2026-10-10 by the session in juniper-ml worktree `.claude/worktrees/distributed-giggling-clarke`, at a
 phase boundary (round 7 frozen, round 8's briefs written), handing off ahead of compaction. **Not
 consensus-validated** (the ledger's Phase 12 is being validated; this file is not).

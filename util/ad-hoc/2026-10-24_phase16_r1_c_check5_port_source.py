@@ -2,7 +2,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-C (records, consistency, conventions and hygiene) (lane 'c').
 # Its own probe, copied from the lane's tmpfs scratch path 'check5_port_source.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 3 open() closed; renamed: n1 -> _n1.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 3 open() closed, 0 unused import(s), 1 unread global(s) renamed.
 """Lane 16P-C item 5: verify the README's description of port_source_2026-10-10_text.md.
 
 The README says: lines 1-631 (Summary to Instruments) and 1286-1453 (Matrix effect and counts, Still owed)

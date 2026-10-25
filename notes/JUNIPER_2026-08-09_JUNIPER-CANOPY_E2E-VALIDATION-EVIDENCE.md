@@ -332,11 +332,26 @@ A fresh dashboard ships S=1, T=1, R=1, so T+R=2≠S and the *first* Apply always
 
 **CLOSED (2026-08-24, canopy#514 `5f2e905`; run `20260825T041134Z`). Root cause was TWO defects.** (1) The gate callback could never win promotion: its `training-status-store` Input is an output the unified-status-bar feeder claims while in flight on every fast tick (the §12.6 claimed-Input race), and the gate is only *useful* during a run — exactly when the feeder's in-flight duty cycle saturates. Measured post-Stage-2: the gate fired at idle mount and **zero times across 80 s of training**; "registered, inputs live, never fires" was promotion starvation, not wiring. Fixed by computing the gate INSIDE `update_unified_status_bar` from the same `/api/status` payload (tuple 10 → 11; the flag rides as `State`, landing within one fast tick; suppressed on no-change). (2) **Every page load clobbered the server-side flag**: the mount reconciliation's *unchanged* toggle write fired the toggle handler — an unchanged write fires every consumer — which POSTed the mount-time value back to cascor, reverting operator changes made since that mount (observed live: a fresh page's echo reset `enabled:true` to `false` within seconds). Fixed with unchanged-write suppression in the reconcile plus an echo guard in the handler (`value == store` ⇒ programmatic write, no POST). **Verified live on the merged content** (tree `c2ec3998` == `5f2e905`): flag ON + run live + fresh mount → `disabled:false` at t+12 s (the arc's first-ever allow-arm observation), the button correctly re-disabling when the run completed; the flag now SURVIVES page attaches; and the enabled button's click opened the Live Switch modal (500×1044) with the full dataset summary — C2.7-10 and C2.10-02 re-scored PASS, W7's UI entry unblocked (C2.10-03, the confirm/swap arm, remains for a W7 drive). Operational note: the flag is cascor-process state — a cascor restart resets it to `false`; that is boot behavior, not the echo defect.
 
+<<<<<<< HEAD
 **Phase 16 (2026-10-23): the allow arm on canopy#731's pacer, where the old lane fails.**
 On 2026-10-10, on demo legs of canopy#731's merge `25c5c887` and its parent `4f69524b`, under 2,500 ms of emulated network latency (`util/ad-hoc/2026-10-10_pacer_allow_arm_latency_drive.py`, which imports the procedure and verdict rule of Phase 9's 2026-09-23 drive, `util/ad-hoc/2026-09-23_f055_f025_allow_arm_demo_drive.py`): the merge ALLOW LANDS (the switch enabled 35.0 s into the window and at 54 of its 84 samples, through the window's end), DENY RETURNS (disabled again 10.5 s after the stop) and BAR APPLIES; the parent ALLOW NEVER (disabled at all 85 samples while the run was live and the flag on) and BAR FROZEN.
 No status-bar round trip was under the old 1 s tick, which is why the parent cannot land there.
 So on a page that slow canopy 0.7.0 to 0.8.1, whose status-bar feeder is the parent's, leave the switch disabled (releases before 0.7.0 never enable it, by this entry's own gate defect), and 0.9.0, whose `dashboard_manager.py` is the merge's, does not, for round trips under the pacer's stale bound and under dash 4.x (F-CANOPY-069) (Phase 16, "F-CANOPY-055's census, and F-CANOPY-025's allow arm").
 The drive does not click the enabled switch, which Phase 15's extension of item 27 asks for.
+=======
+**Phase 16 (2026-10-23): the allow arm on canopy#731's pacer, where the old lane fails.** On 2026-10-10, on demo
+legs of canopy#731's merge `25c5c887` and its parent `4f69524b`, under 2,500 ms of emulated network latency
+(`util/ad-hoc/2026-10-10_pacer_allow_arm_latency_drive.py`, which imports the procedure and verdict rule of Phase 9's
+2026-09-23 drive, `util/ad-hoc/2026-09-23_f055_f025_allow_arm_demo_drive.py`): the merge ALLOW LANDS (the switch
+enabled 35.0 s into the window and at 54 of its 84 samples, through the window's end), DENY RETURNS (disabled again
+10.5 s after the stop) and BAR APPLIES; the parent ALLOW NEVER (disabled at all 85 samples while the run was live and
+the flag on) and BAR FROZEN. No status-bar round trip was under the old 1 s tick, which is why the parent cannot land
+there. So on a page that slow canopy 0.7.0 to 0.8.1, whose status-bar feeder is the parent's, leave the switch
+disabled (releases before 0.7.0 never enable it, by this entry's own gate defect), and 0.9.0, whose
+`dashboard_manager.py` is the merge's, does not, for round trips under the pacer's stale bound and under dash 4.x
+(F-CANOPY-069) (Phase 16, "F-CANOPY-055's census, and F-CANOPY-025's allow arm"). The drive does not click the
+enabled switch, which Phase 15's extension of item 27 asks for.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 **F-CANOPY-026 — phase duration is inflated by the host's UTC offset: cascor emits naive LOCAL time, canopy stamps it as UTC (P2, FIXED cascor#594 + canopy#534, verified live 2026-09-08 — closure block at the end of this entry; segment 15).**
 `metrics-panel-phase-duration` read **"Phase Duration: 300m 37s"** on a run that had been alive for 37 seconds. Mechanism, both halves proven in source and live: cascor writes `phase_started_at=datetime.now().isoformat()` — **naive, LOCAL** — at `juniper-cascor/src/api/lifecycle/manager.py:1781` (candidate phase) and `:2326` (output phase); canopy's `_update_phase_duration_handler` (`juniper-canopy/src/frontend/components/metrics_panel.py:1375-1376`) does `if started.tzinfo is None: started = started.replace(tzinfo=timezone.utc)` and then subtracts from `datetime.now(timezone.utc)`. Stamping a local timestamp as UTC shifts it by the host offset, so the displayed elapsed time is inflated by exactly that offset. Measured live: `phase_started_at = 2026-08-20T03:11:17.347900` with the box on CDT (`date +%z` → `-0500`); canopy's arithmetic yields 302m29s where the correct value is 2m29s — **delta exactly 18000 s = 5 h**. The counter ticks correctly at 1 s/s (300m37s → 301m18s across 41 s wall), so this is a pure constant offset, not a broken clock. **Invisible in any UTC-0 environment** (CI, most containers), which is why 14 segments on this dashboard never surfaced it. Matrix row M-METRICS-03 **FAIL**. Fix direction: emit tz-aware UTC from cascor (`datetime.now(timezone.utc).isoformat()`), which also makes canopy's naive branch unreachable; treating a naive value as local on the canopy side would be the compatible stopgap.
@@ -4631,10 +4646,21 @@ The first pass could not tell this apart from correct behavior at `max_index = 0
 of the picture, and the controls are simply dead.
 
 **F-CANOPY-016 — the in-metrics replay control cluster never dispatches (P1, canopy repo; found in Phase 1, segment 7; FIXED by canopy#658, merged as `9fbd697a`, the fix of F-CANOPY-048, and canopy#670, verified live in Phases 7 and 8; header made parseable in Phase 16).**
+<<<<<<< HEAD
 Filed with "(new, P1)" before its dash, this header escaped `e2e_finding_triage.py` until Phase 16, so every count before it left the finding out (Phase 16, "Two Phase 1 findings no count had included"); it is F-CANOPY-048's defect, filed first, so counting it is a re-count.
 F-CANOPY-048 met the same controls again on 2026-09-08, and Phase 7 located the mechanism, a two-callback cycle that holds `update_replay_ui` and the controls' callback in `requested`, which is this finding's zero requests; canopy#658 merged the two, and Phase 7's live check found every control reaching the wire and M-METRICS-11, -12, -14, -15, -16 and -18 passing.
 Play advanced only once canopy#670 fixed F-CANOPY-054, M-METRICS-13 passing in Phase 8. F-CANOPY-048 rated the same defect P2; this entry keeps the P1 it was filed with.
 The evidence is on
+=======
+Filed with "(new, P1)" before its dash, this header escaped `e2e_finding_triage.py` until Phase 16, so every count
+before it left the finding out (Phase 16, "Two Phase 1 findings no count had included"); it is F-CANOPY-048's defect,
+filed first, so counting it is a re-count. F-CANOPY-048 met the same controls again on 2026-09-08, and Phase 7 located
+the mechanism, a two-callback cycle that holds `update_replay_ui` and the controls' callback in `requested`, which is
+this finding's zero requests; canopy#658 merged the two, and Phase 7's live check found every control reaching the wire
+and M-METRICS-11, -12, -14, -15, -16 and -18 passing. Play advanced only once canopy#670 fixed F-CANOPY-054,
+M-METRICS-13 passing in Phase 8. F-CANOPY-048 rated the same defect P2; this entry keeps the P1 it was filed with. The
+evidence is on
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 the wire, not inferred:
 
 | probe                                                          | result                                                                                                                                            |
@@ -4843,11 +4869,20 @@ samples)."* But that is post-hoc, after the restart has run, and it auto-dismiss
 click warns that the staged change is about to be dropped. **Upgraded P2 → P1.**
 
 **F-CANOPY-019 — the restart confirmation dialog describes the sidebar's dataset while Confirm applies the staged one, and an edit to any of its dataset fields silently discards the staged dataset (P1, canopy repo; found in Phase 1, its open question settled in segment 9 and upgraded P2 → P1 in segment 10; given this header in Phase 16, having had none, so no count before it included it; OPEN).**
+<<<<<<< HEAD
 By the source at canopy `main` `afed03f0` both arms stand: the dialog still seeds its dataset fields and its Confirm-time baseline from the sidebar's fields (`src/frontend/dashboard_manager.py:6420-6428`, `:6599-6644`), and Confirm still re-stages only when a field differs from that baseline (`:6864`), the lines the 10-10 review read at `25c5c887` (`:6404-6412`, `:6590-6635`, `:6855`), moved and unchanged.
 Checked against canopy's manual as Phase 13 checked every open finding: Confirm "starts on the staged dataset" (`docs/USER_MANUAL.md:235` at `afed03f0`), which the second arm breaks, so the P1 stands on the manual.
 Not driven since segment 10.
 Its disposition is item 37 (Phase 16).
 Since canopy#776 (2026-10-27) canopy `main` re-stages the dialog's dataset after its swap; both arms are to be re-derived there before O18 goes to the owner (item 37; Phase 16's round 13, Lane 16P-R13B).
+=======
+By the source at canopy `main` `afed03f0` both arms stand: the dialog still seeds its dataset fields and its
+Confirm-time baseline from the sidebar's fields (`src/frontend/dashboard_manager.py:6420-6428`, `:6599-6644`), and
+Confirm still re-stages only when a field differs from that baseline (`:6864`), the lines the 10-10 review read at
+`25c5c887` (`:6404-6412`, `:6590-6635`, `:6855`), moved and unchanged. Checked against canopy's manual as Phase 13
+checked every open finding: Confirm "starts on the staged dataset" (`docs/USER_MANUAL.md:235` at `afed03f0`), which the
+second arm breaks, so the P1 stands on the manual. Not driven since segment 10. Its disposition is item 37 (Phase 16).
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 ### F-CANOPY-005's trigger is broader than the timeout race
 
@@ -8560,8 +8595,14 @@ v3 is frozen as the local commit `a967a5bd`. It is both lanes' minimal change pl
   for two version strings. The Live Dataset Switch's allow arm, the second half of this entry's verification rule,
   landed on the merge and never on the parent, on demo legs whose every round trip exceeded the old 1 s tick
   (F-CANOPY-025's Phase 16 paragraph); the modal's click-through is still owed (item 27). The fix's cost, filed as
+<<<<<<< HEAD
   F-CANOPY-070: a request that fails outside the feeder's `try` holds the bar for the page's stale bound, 36.9 s (an abort) and 37.1 s (a 500) to the next request on the merge's page, and 42.0 s and 41.8 s to the next tick, where the parent retried on its next tick.
   Verified on headless Chromium with dash 4.2.0, on the trio's idle legs and on demo legs, with no
+=======
+  F-CANOPY-070: a request that fails outside the feeder's `try` holds the bar for the page's stale bound, 36.9 s (an
+  abort) and 37.1 s (a 500) to the next request on the merge's page, and 42.0 s and 41.8 s to the next tick, where the
+  parent retried on its next tick. Verified on headless Chromium with dash 4.2.0, on the trio's idle legs and on demo legs, with no
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
   cascor training (item 35). A limit read from the source and not driven: the pacer's stale bound rises only with an
   answered request (`dashboard_manager.py:581-587`, the same at `afed03f0`), so a page whose round trips stay above
   it, above 30 s before a slower one is answered, past three times the longest answered, or above 120 s, re-requests
@@ -9480,12 +9521,22 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
   dash 4.4.1 and any browser but headless Chromium (item 35). A limit read from the source and not driven: the
   pacer's stale re-issue evicts, deliberately, a request older than its bound, so on a page whose round trips stay
   above the bound every request is evicted and none applies until they fall (item 35). A second, also from the
+<<<<<<< HEAD
   source and not driven, is no limit of the fix but, on a page whose round trips are under the parent's 1 s tick, a regression, F-CANOPY-073: on the pacer a successful model
+=======
+  source and not driven, is no limit of the fix but, on a page whose round trips are under the parent's 1 s tick, a
+  regression, F-CANOPY-073: on the pacer a successful model
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
   selection during a fetch rebuilds the tab container, whose feeder initial call evicts the request in flight and is
   then dropped while the pacer answers `no_update`, so the lane waits out the bound, with the Training Metrics view
   empty until then on a page without a live metrics stream, where canopy#731's account, shipped in 0.9.0's CHANGELOG,
   says the path costs at most one response. With nothing unacknowledged, a selection costs about one round trip on a
+<<<<<<< HEAD
   page without a live metrics stream, as canopy says; on a page with one, by the source, it drops the view's history whatever the pacer's state (F-CANOPY-072).
+=======
+  page without a live metrics stream, as canopy says; on a page with one, by the source, it drops the view's history
+  whatever the pacer's state (F-CANOPY-072).
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **Status 2026-10-19: FIXED by canopy#731 (Phase 12).** The guard is gone, and nothing is left for an evicted
   request's completion to release: the feeder's only Input is `metrics-store-request`, written by a clientside
   pacer once the ack has caught up or the request is past its stale bound, and the display mode is State of the
@@ -10594,8 +10645,13 @@ either: round 1 of this phase's validation found it (Consensus record, below).
       recurrence backend answers `[]` until an LMU fit lands (`src/backend/recurrence_backend.py:312-315`),
       and an empty fetch never replaces a non-empty store (`dashboard_manager.py:7910-7912`). A Full History
       page fetches once every ~27-37 s (`canopy_constants.py:476-491`; on the pacer, since canopy#731, every five
+<<<<<<< HEAD
       of the lane's cycles, medians of 24.0 s on the trio's idle legs and 9.5 s on a training demo leg, Phase 16), during a run as well, so its store can miss the run's last rows if W8 starts within that cycle.
       A page that took the fit's single point,
+=======
+      of the lane's cycles, medians of 24.0 s on the trio's idle legs and 9.5 s on a training demo leg, Phase 16),
+      during a run as well, so its store can miss the run's last rows if W8 starts within that cycle. A page that took the fit's single point,
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
       or whose store missed the run's last rows, is redrawn by its first fetch from cascor, usually after
       the burst, so there the zeros last until that fetch, up to about half a minute.
   - **Not bounded to a few seconds by source, mid-run in the Sliding Window view** (Lanes 10-R3A and 10-R3B). The
@@ -13364,7 +13420,11 @@ New items:
   its number, on 2026-10-23, so the phase `main`'s Lane A handoff owed as "Phase 16" (items 34 and 20) is Phase 17.
 - **canopy 0.9.0's source is what those legs served.** Between the merge and canopy's `v0.9.0` tag (`bd001153`),
   `src/` differs in two version strings only (`src/__init__.py`, `canopy_constants.py`'s fallback), and
+<<<<<<< HEAD
   `juniper_canopy/__init__.py` holds a third. `pyproject.toml` (its version, two floors and a ceiling),
+=======
+  `juniper_canopy/__init__.py` holds a third. `pyproject.toml` (its version and dependency floors),
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
   `conf/requirements_ci.txt` (test tooling) and `requirements.lock` differ too: the lock moves 12 server-side pins,
   among them fastapi, starlette, pydantic, juniper-service-core, juniper-observability and juniper-data-client, and
   keeps dash at 4.4.1. CI workflows, `AGENTS.md` and the CHANGELOG differ; no asset or packaged data does. So the
@@ -13396,6 +13456,7 @@ New items:
 - **Three more findings, all P2:**
   - **F-CANOPY-071:** canopy's manual gives fixed 1 s and 5 s update cadences and run-state colours for the status
     dot. It states none of the freshness contract the owner accepted with F-CANOPY-004. Rated as drift.
+<<<<<<< HEAD
   - **F-CANOPY-072:** a successful model selection on a page whose metrics stream is live drops the Training Metrics view's history.
   - P2 pending a drive.
   - **F-CANOPY-073:** on the pacer, a successful model selection made during a metrics fetch, on a page without a live stream, leaves that view empty for the rest of the stale bound.
@@ -13404,6 +13465,18 @@ New items:
   - F-CANOPY-072 and -073 are read from the source.
 - **Two Phase 1 findings no count had included.** F-CANOPY-016's header now parses, recorded FIXED by canopy#658 and canopy#670; it is F-CANOPY-048's defect, filed first, so the total's +1 is a re-count, not a new defect.
   F-CANOPY-019 had no header and gets one, as an open P1: by the source both arms stand at `afed03f0`, and neither has been driven since Phase 1's segment 10.
+=======
+  - **F-CANOPY-072:** a successful model selection on a page whose metrics stream is live drops the Training Metrics
+    view's history. P2 pending a drive.
+  - **F-CANOPY-073:** on the pacer, a successful model selection made during a metrics fetch, on a page without a live
+    stream, leaves that view empty for the rest of the stale bound. P2 pending a drive. It overturns Phase 12's reading
+    of that path as one lost response.
+  - F-CANOPY-072 and -073 are read from the source.
+- **Two Phase 1 findings no count had included.** F-CANOPY-016's header now parses, recorded FIXED by canopy#658 and
+  canopy#670; it is F-CANOPY-048's defect, filed first, so the total's +1 is a re-count, not a new defect.
+  F-CANOPY-019 had no header and gets one, as an open P1: by the source both arms stand at `afed03f0`, and neither has
+  been driven since Phase 1's segment 10.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **Phase 12's item 24 reader change was made** on 2026-10-10, not dropped. It lands with this phase.
 - **Counts** (`e2e_finding_triage.py`): 86 findings, **64 fixed**, 1 accepted, 2 withdrawn, **19 open**; no open P0,
   **5 open P1** and 14 open P2.
@@ -13427,6 +13500,7 @@ New items:
   - its two handoffs, `HANDOFF_2026-10-10_canopy-phase12-round8-next.md` and
     `HANDOFF_2026-10-10_canopy-phase12-round11-next.md`.
 
+<<<<<<< HEAD
   This phase's PR lands all of it unchanged, with two recorded exceptions: dated banners on the two handoffs, the evidence README and the PR body draft, naming the numbering they use; and the home-directory path constants of 70 of the archived probes, rewritten to derive from `Path.home()` for the turing bring-up's gate G5 (decision D12, in pre-commit and CI since 2026-10-20) by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`.
   It also adds a marker line to each of the 70 and `from pathlib import Path` to 48 of them, and its `--reverse` prints each probe as archived on 2026-10-10 (Instruments).
 - **What does not land.**
@@ -13441,6 +13515,22 @@ New items:
 - **The local names, mapped.**
 - The 2026-10-10 records keep their own numbering.
 - This phase uses the ledger's, and gives an old number only where it quotes or cites those records:
+=======
+  This phase's PR lands all of it unchanged, with two recorded exceptions: dated banners on the two handoffs, the
+  evidence README and the PR body draft, naming the numbering they use; and the home-directory path constants of 70
+  of the archived probes, rewritten to derive from `Path.home()` for the turing bring-up's gate G5 (decision D12, in
+  pre-commit and CI since 2026-10-20) by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`, whose
+  `--reverse` prints each probe as the lane ran it (Instruments).
+- **What does not land.** The freeze commits, `9d514232` (round 1) to `a0c731e2` (round 10), and the session's two
+  handoff commits, `cb8f792c` and `1c38266a`, exist only on the Linux host. The local branch
+  `provenance/canopy-e2e-phase12-local-2026-10-10` keeps them reachable; the records cite them, and nothing pushes
+  them (O2's provenance question stands). The passes replay against those freezes, not against `main`.
+- **Why it never landed.** The session handed off with round 11 briefed and not launched. The sessions that followed
+  ran on turing, which cannot reach the Linux host's worktrees. The session that read that handoff on 2026-10-23
+  found `main` at Phase 15.
+- **The local names, mapped.** The 2026-10-10 records keep their own numbering. This phase uses the ledger's, and
+  gives an old number only where it quotes or cites those records:
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 | in the 2026-10-10 records                                       | in this ledger                                                                    |
 |-----------------------------------------------------------------|-----------------------------------------------------------------------------------|
@@ -13458,6 +13548,7 @@ New items:
     (`2026-10-10_pacer_census_totals.py` on the five census transcripts), and they reproduce the 2026-10-10 figures.
   - **canopy source:** the canopy lines the 2026-10-10 text cites were mapped to `afed03f0` through the diff from
     `25c5c887` by `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py` (`reports/e2e-canopy-2026-09-02/phase16-port/`).
+<<<<<<< HEAD
     - The relocator emits 136 rows for canopy line references: 43 MOVED, 61 UNCHANGED, 20 SKIPPED (read at another
       revision, or the renderer's) and 12 NOFILE (a bare reference with no `file:line` reference before it in its
       paragraph); 15 more rows are the legs' and the trio's ports. Its first version wrote no row for a NOFILE
@@ -13467,6 +13558,15 @@ New items:
       (39 moved, 62 unchanged), 20 read at another commit or tag (among them F-CANOPY-067's
       `canopy_constants.py:476-491`, a Phase 10 citation made before canopy#731), and 15 in the renderer (rounds 1 and
       2, Lanes 16P-A and 16P-R2A), and none lies in a changed hunk.
+=======
+    - The relocator emits 133 rows for canopy line references: 41 MOVED, 60 UNCHANGED, 20 SKIPPED (read at another
+      revision, or the renderer's) and 12 NOFILE (a bare reference whose paragraph names no file before it); 15 more
+      rows are the legs' and the trio's ports. Its first version wrote no row for a NOFILE reference (round 1, Lane
+      16P-A).
+    - Its file attribution is heuristic, so the rows were read by hand. By that reading the 133 are 99 at the merge
+      (37 moved, 62 unchanged), 19 read at another commit or tag, and 15 in the renderer (round 1, Lane 16P-A), and
+      none lies in a changed hunk.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
     - `dashboard_manager.py`'s cited sites moved by +2 to +16 lines (canopy#760, #761), and the manual's by +4 past
       line 500 (canopy#761). canopy#731's CHANGELOG entry moved from `[Unreleased]` to `[0.9.0]`, +89 lines.
     - No other cited line moved. `canopy_constants.py` and `settings.py` changed only in one line each that the text
@@ -13490,11 +13590,17 @@ New items:
 ### The live checks on the merge (2026-10-10)
 
 The merge's checks ran on 2026-10-10 between 06:01 and 07:38 CDT on the Linux host (16 cores); the two runs the
+<<<<<<< HEAD
 review added ran at 08:32–09:04 (below). Each run's `uptime` was read before and after it; for the merge's checks
 those 1-minute load averages ranged 2.1–5.6, and the review's parent census read 6.61 after (below). Two readings
 taken by hand during census run 1, at about 06:12 while the demo legs trained, were 6.14 and 6.45
 (`reports/e2e-canopy-2026-09-02/pacer-merged-live/README.md`). A virus scan (`clamscan`) ran throughout, beside other
 sessions' work.
+=======
+review added ran at 08:32–09:04 (below). Each run's `uptime` was read before
+and after it, and those 1-minute load averages ranged 2.1–5.6. A virus scan (`clamscan`) ran throughout, beside
+other sessions' work.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 - **Isolation.** The census runs on the trio's legs and F-CANOPY-055's census ran with no other check driving a page.
   The demo legs trained, with no page open, from 06:07 to 06:12:20, minutes 4 to 9 of census run 1. The other checks
@@ -13851,10 +13957,15 @@ fetch by the handler's gate (the modulus on `seq`, or on `n_intervals` for the p
     recorded beside their fixes, and Phase 12 recorded this cost beside canopy#731 (its Summary), unmeasured. It is
     filed now that it is measured, because it is slower than the code it replaced on a non-OK reply, where those
     fixes replaced lanes that applied nothing on the pages they were measured on. Phase 12's "recovered from a network
+<<<<<<< HEAD
     failure by the watchdog's 30 s" for `main` was 7.1–40.5 s on the parent: run 2's three gaps (22.8, 37.5 and
     40.5 s) each ended 2.3–2.4 s after a recorded watchdog fire, and run 1's 7.1 s, whose fire went unrecorded, fits
     one; the two under 30 s (7.1 s and 22.8 s) fit a clock started before the failure (deduced, not recorded; The
     cost).
+=======
+    failure by the watchdog's 30 s" for `main` was 7.1–40.5 s on the parent, the watchdog's clock having started
+    before the failure (The cost).
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **Not part of this finding:** the pacer's other limit, a page whose round trips stay above its stale bound applying
   nothing.
   - **Not disclosed or measured.** canopy#731 does not disclose it, and nothing measured it.
@@ -13924,10 +14035,22 @@ fetch by the handler's gate (the modulus on `seq`, or on `n_intervals` for the p
 - **Not a regression of canopy#731:** the parent's bar never applied on these legs.
 - **Rating: P2.**
   - **The rule.** Plan §11 (`notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md`): "code is truth.
+<<<<<<< HEAD
     A control that behaves differently from the manual is a *documentation* finding unless the code behaviour is itself wrong", and drift is P2 unless it would mislead an operator into a destructive action, which a cadence or a dot's colour does not.
     The cadence is canopy#731's self-clocked design, which the owner's contract leaves without a freshness guarantee during a run, and the dot is coloured by latency by design, so neither code is wrong.
   - **The cadence.** The measured cadence is the page's own under the pacer, and the parent's bar gave none on these legs.
   - **The contrast.** F-CANOPY-070 is rated as a behaviour instead, pending a drive: a hold canopy#731 introduced, which the owner has not accepted.
+=======
+    A control that behaves differently from the manual is a *documentation* finding unless the code behaviour is
+    itself wrong", and drift is P2 unless it would mislead an operator into a destructive action, which a cadence or
+    a dot's colour does not. The cadence is canopy#731's self-clocked design, which the owner's contract leaves
+    without a freshness guarantee during a run, and the dot is coloured by latency by design, so neither code is
+    wrong.
+  - **The cadence.** The measured cadence is the page's own under the pacer, and the parent's bar gave none on these
+    legs.
+  - **The contrast.** F-CANOPY-070 is rated as a behaviour instead, pending a drive: a hold canopy#731 introduced,
+    which the owner has not accepted.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
   - **The rating's history.** The 10-10 review's round 4 rated this P1 on the manual read at its word, and its round
     5 gave it a P1 branch, both against §11; its round 6 corrected that.
 - **Fixed when** canopy's manual states the contract: its first three rows for any page and its steady-state row for
@@ -14100,9 +14223,14 @@ evidence, not of the arc's. A dated note under Phase 12's heading points here. I
   F-CANOPY-073, read from the source and pending item 35's drive. The second path, a pacer write during that call, is
   not re-examined.
 - **The cost** (Summary), recorded beside the fix and not filed, is filed as F-CANOPY-070 on its measurement. Its
+<<<<<<< HEAD
   "recovered from a network failure by the watchdog's 30 s" for `main` was 7.1–40.5 s on the parent, run 2's three
   gaps each ending 2.3–2.4 s after a recorded watchdog fire (run 1's went unrecorded); the two under 30 s fit a clock
   started before the failure (deduced, not recorded; The cost).
+=======
+  "recovered from a network failure by the watchdog's 30 s" for `main` was 7.1–40.5 s on the parent, the watchdog's
+  clock having started before the failure (The cost).
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **F-CANOPY-058 on the parent, the same day.** Phase 12's control for that mechanism is Phase 11's `main` census
   ("against 29 of 611 on `main` in Phase 11").
   This phase adds a same-day reproduction on the merge's first parent: 20 evictions, all by the mechanism, 4 of the 7
@@ -14183,6 +14311,7 @@ before it, in the 2026-10-08 wrapper's docstring.
 - **New in this phase:**
   - `util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py`, with ten known answers under `--self-test`: nine for its
     hunk arithmetic and one for its scan. Round 1 (Lane 16P-A) found the scan writing no row for a bare reference
+<<<<<<< HEAD
     with no `file:line` reference before it in its paragraph; such a row now reads NOFILE, and a bare service port
     PORT. Round 2 (Lane 16P-R2A) found a double-backticked span shifting the scan's span pairing and hiding three
     references; the scan now reads it as a single span, and the scan case tests it. Its output and the zero-context
@@ -14266,14 +14395,34 @@ before it, in the 2026-10-08 wrapper's docstring.
     - `reports/e2e-canopy-2026-09-02/phase16-port/probe_archive_runs.md` records each round's run: its lanes,
       excludes and counts, and its blob listings from round 2 on. Round 1's were not recorded; round 2's set
       reproduces its counts (round 4, Lane 16P-R4A).
+=======
+    whose paragraph names no file; such a row now reads NOFILE, and a bare service port PORT. Its output and the
+    zero-context diff it read are in `reports/e2e-canopy-2026-09-02/phase16-port/`.
+  - `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`, which rewrote the 77 home-directory path
+    assignments in 70 archived 2026-10-10 probes to derive from `Path.home()`, for gate G5 (decision D12;
+    `util/home_path_literal_check.py`). On this host every rewritten constant keeps its value, and `--reverse` prints
+    a probe as the lane ran it; `--self-test` checks both forms, the added import, a refusal and the round trip.
+    Round 1 (Lane 16P-C) offered baselining the 70 files instead, which keeps them byte-identical, as the gate's
+    baseline keeps Phases 10 and 11's probes. It was not taken: those were on `main` when the gate landed and these
+    were not, so baselining them would raise the bound for new files, where D12 rewrites them.
+  - `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py`, which copies a round's lane probes out of tmpfs, leaving
+    out by git blob id every copy of a juniper-ml or canopy file, and
+    `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py`, which fixes the CodeQL alerts the prescreen predicts on
+    them by rule (an `open()` closed through a `with` helper, an unused import dropped, an unread global renamed),
+    refusing to write unless every touched file compiles and the prescreen is then silent.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 ### What this phase cannot support
 
 - **A renderer, a browser or an install other than the legs'.** Every page was headless Chromium on dash 4.2.0.
   Nothing ran on dash 4.4.1, which canopy's lock ships, and no other browser was used. The canopy 0.9.0 wheel was not
   run: the legs served its source from `JuniperCanopy1`, whose stale editable install reported `version` `0.6.0`. The
+<<<<<<< HEAD
   trio's canopy `:8051` was not restarted on 0.9.0 before the owner had the trio stopped on 2026-10-30 (O13; round 20,
   Lane 16P-R20B's NIT 6).
+=======
+  trio's canopy `:8051` has not been restarted on 0.9.0 (O13).
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **cascor training.** Only demo training ran.
 - **A trigger fired and scored mid-request on a live leg** (item 25). T-apply tested no mid-request release.
 - **A history that grows while the stream is stale or the view is full**, the only state in which F-CANOPY-058's loss
@@ -14282,6 +14431,7 @@ before it, in the 2026-10-08 wrapper's docstring.
 - **A model selection.** No check made one. F-CANOPY-072 and -073 are read from the source.
 - **F-CANOPY-070's two harms.** Both are from the source. The measured hold came on legs where the parent's bar
   applied nothing.
+<<<<<<< HEAD
 - **The first applied answer after a failure.** The failures were routed in the browser, and no leg was stopped. In
   a re-run by the 10-10 review the route held each request 12–686 ms, and a failure reached the page 0.7–2.1 s after
   the route acted. The answer is bracketed between the stale re-issue (30.1–37.1 s) and the next tick (34.9–42.0 s),
@@ -14306,6 +14456,11 @@ before it, in the 2026-10-08 wrapper's docstring.
   item 25's scratch-app T-apply check are carried as the 10-10 review recorded them. This phase's rounds did not
   repeat them: round 1's Lane 16P-A confirmed only the hashes' count, a hash needing a built canopy app (rounds 3 and
   4, Lanes 16P-R3B and 16P-R4B).
+=======
+- **The first applied answer after a failure.** The failures were routed in the browser, and no leg was stopped. The
+  route adds 12–686 ms to each request it holds, and the answer is bracketed between the stale re-issue (30.1–37.1 s)
+  and the next tick (34.9–42.0 s), not measured.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **A concurrent control.** The parent's census on the trio's legs ran an hour after the merge's second run, under a
   higher load.
 - **canopy#731's own effect on the full views' period.** There was one window per leg, run one after the other, so
@@ -14369,6 +14524,7 @@ before it, in the 2026-10-08 wrapper's docstring.
       of the ratings, which its own analysis leaves as written.
   - **Round 1 changed owed actions** (the handoff chain, item 37, items 27–29 and 35–36), so §4 of the consensus
     procedure requires round 2.
+<<<<<<< HEAD
 - **Round 2** (2026-10-25): two lanes on the frozen local commit `486e05ba`, briefed on round 1's pass and additions
   only (`reports/e2e-canopy-2026-09-02/drafts/lane16PR2_common_brief.md` and `lane16PR2{A,B}_phase16_port_brief.md`).
   The reports, verbatim, are in `reports/e2e-canopy-2026-09-02/consensus/2026-10-25_validator_reports_phase16_port_round2.md`.
@@ -19268,6 +19424,8 @@ before it, in the 2026-10-08 wrapper's docstring.
     the probe-archive record's Round 36 section; h1025's landing figures and margin, Git state and Changed list; the
     PR body draft's Files), and round 36's record already requires round 37 (§4 of the consensus procedure): its lanes
     review this pass's freeze.
+=======
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 ### Matrix effect and counts
 
@@ -19317,7 +19475,8 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
     selection starts with no failure, wherever the parent's lane would have refilled the view in time
     (F-CANOPY-073).
   - **The docs.** The contract was to be stated in user-facing docs and is in none of canopy's (F-CANOPY-071; item
-    36). O18 asks this with F-CANOPY-070's ACCEPT.
+    36). O18, added to the owner batch in `HANDOFF_2026-10-03_canopy-consolidated.md`, asks this with
+    F-CANOPY-070's ACCEPT.
 - **Item 4** (`FULL_HISTORY_POLL_TICK_MODULUS` → 1, the owner's) has its first measurements on the pacer: a full view
   refetched every 24.0 s on the trio's idle legs and every 9.5 s on a training demo leg (medians), against 26.8 s and
   13.4 s on the parent (Full-history refetches).
@@ -19347,14 +19506,20 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
     bracket it between the stale re-issue (30.1–37.1 s) and the next tick (34.9–42.0 s).
   - **Still owed:** the leg-stop recipe (stop the leg for 10 s with a page open, against the stale bound), which a
     failure of every request tests and a routed one does not, with the first applied answer timed. Item 28's venue,
+<<<<<<< HEAD
     "any leg serving the merged tree", is met, so its other venue, the trio's canopy once restarted on 0.9.0 (O13), is
     no longer owed by it. A run under dash 4.4.1 adds a renderer, and a run of the 0.9.0 wheel itself an install; item
     35 owes both.
+=======
+    "any leg serving the merged tree", is met; a run on the trio's canopy once restarted on 0.9.0 (O13), or under dash
+    4.4.1, adds a renderer, which item 35 owes.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **Item 29**, on the Linux host. Its canopy worktree
   `juniper-canopy--fix--f055-f058-f068-request-ack-pacer--20261008-1713--3029d07d` is already gone from disk and from
   `git worktree list` (2026-10-24), with no record of who removed it; its juniper-ml worktree `agile-napping-popcorn`
   remains. It also covers:
   - the two canopy verify worktrees of 2026-10-10, `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887`
+<<<<<<< HEAD
     and `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`, and the four legs that serve from them
     (`:8052`, `:8053`, `:8058`, `:8059`), once item 35's drives have been run there or moved elsewhere, and the legs
     are stopped. First copy each worktree's ignored `logs/` to a non-temporary directory (where and how: the parent's
@@ -19560,10 +19725,20 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
   - the local branch `docs/canopy-e2e-phase12`, at `1c38266a` like `provenance/canopy-e2e-phase12-local-2026-10-10`,
     and named like juniper-ml#2263's head: delete it with `git branch -D` once it is checked equal to that ref, never
     through the procedure, whose Step 2 would push it.
+=======
+    and `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`;
+  - their four legs (`:8052`, `:8053`, `:8058`, `:8059`), once item 35's drives have been run there or moved
+    elsewhere;
+  - this phase's juniper-ml worktree `distributed-giggling-clarke`, after the merge, keeping the local provenance
+    branch;
+  - the local branch `docs/canopy-e2e-phase12`, at `1c38266a` like the provenance branch, and named like juniper-ml#2263's
+    head.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 New items:
 
 35. **The regimes this arc has not run on the pacer, and the drives of F-CANOPY-070, -072 and -073** (the 10-10
+<<<<<<< HEAD
     records' item 28). Run on legs serving the merge or canopy `main` (0.9.0 or later), on both commits wherever a
     comparison is asked: the merge and its parent, or `main` and a pre-#731 tree, every leg on dash 4.x (the floor of
     any tree before canopy#760, the merge and 0.9.0 included, is `dash>=3.0.0`, which admits dash 3.x, under which
@@ -19589,6 +19764,12 @@ New items:
       experiment root, or run a venv's python there by its absolute path, so that its command line names the root the
       reaper protects (the reaper's `:113-117`); one started as a bare `python` is no reaper candidate at all (`:161`)
       (rounds 4, 8, 9 and 10, Lanes 16P-R4B, 16P-R8A, 16P-R8B, 16P-R9B and 16P-R10A).
+=======
+    records' item 28). Run on legs serving canopy `main` (0.9.0 or later), on both commits wherever a comparison is
+    asked: the merge and its parent, or `main` and a pre-#731 tree, every leg on dash 4.x (a pre-#731 tree's floor,
+    `dash>=3.0.0`, admits dash 3.x, under which canopy is inert: F-CANOPY-069).
+    - **cascor training**, with cascor's live stream (only demo training has been run).
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
     - **A growing history**: a history that grows while the stream is stale or the view is full, with F-CANOPY-058's
       census running.
     - **A slow page**: a page whose round trips stay above the stale bound, where by the source the bar and the store
@@ -19610,6 +19791,7 @@ New items:
       stream extends clientside (`metrics_panel.py:1003-1143`), and the manual's 5 s Slow Updates.
     - **A second browser**, other than headless Chromium.
     - **dash 4.4.1**, which canopy's lock ships. Every page in this arc's pacer checks ran 4.2.0.
+<<<<<<< HEAD
     - **A restarted leg.** A leg restarted from its worktree (item 29) serves the same tree if the worktree is still
       clean and detached at its commit, but it is not the 2026-10-10 process: it loads `JuniperCanopy1` as installed at
       the restart (those pages ran dash 4.2.0), starts its in-process state afresh, and re-stamps its build date (the
@@ -19656,6 +19838,8 @@ New items:
       writes a created dataset into its store under its run directory (`util/isolated_stack.bash:378`), a write the
       parent's § Context A4 forbids a leg (rounds 7 and 8, Lanes 16P-R7B, 16P-R8A and 16P-R8B; round 20, Lane
       16P-R20B's MAJOR 3).
+=======
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 36. **canopy's text owed by the pacer's measurements** (the 10-10 records' item 29). canopy#731's texts shipped in
     canopy 0.9.0, so their corrections belong in the next release, its CHANGELOG correcting the `[0.9.0]` entry; the
     manual's sentences are older (every release since at least 0.5.0). Phase 9's item 13 owes a neighbouring correction
@@ -19691,6 +19875,7 @@ New items:
       4 (owner ruling, 2026-09-22) kept the dialog's swap of a stranded dataset because "Confirm re-stages exactly what
       the modal displays". That is the property this finding breaks, and by the source at `afed03f0` it fails for the
       swap too: the Confirm-time baseline is copied after the swap (`dashboard_manager.py:6639-6643`), so an untouched
+<<<<<<< HEAD
       Confirm re-stages nothing (`:6864`) and the restart starts the staged dataset (`:6881-6882`; `src/main.py:3960`,
       "Start consumes the staged dataset"). A fix must take that baseline from the staged dataset, which an untouched
       Confirm restarts; it leaves point 4's ruling standing. An owner ruling that accepts this finding withdraws point
@@ -19725,3 +19910,9 @@ New items:
       pre-launch pass's reads; round 36, Lane 16P-R36B's MINOR 7)), which a restart under O13 would load (round 17,
       Lanes 16P-R17A and 16P-R17B; round 20, Lane 16P-R20B's MINOR 2): re-derive both arms on canopy `main` before O18
       goes to the owner (round 13, Lane 16P-R13B).
+=======
+      Confirm re-stages nothing (`:6864`) and the restart starts the staged dataset (`:6881-6882`). A fix must take
+      that baseline from what an untouched Confirm would apply; an owner ruling that accepts this finding withdraws
+      point 4's stated reason, so both go to the owner together (O18). The code comment above the swap says not to
+      "reconcile" the two sites without reading point 4. Not driven.
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))

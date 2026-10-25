@@ -1,7 +1,7 @@
 # Archived 2026-10-24: Phase 16 review, round 1, Lane 16P-B (adversarial: what the port adds, and how it fits main) (lane 'b').
 # Its own probe, copied from the lane's tmpfs scratch path 'probe_landing_census.py'; content unchanged below this header.
 # Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
-# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 1 open() closed.
+# CodeQL fixes by util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py: 1 open() closed, 0 unused import(s), 0 unread global(s) renamed.
 """Lane 16P-B probe: classify the paths the freeze 3050eaec adds/modifies against f694a450, to check
 "289 files restored unchanged from the Linux host's 2026-10-10 work, plus phase16-port/ and the relocator",
 and the Phase 16 inventory (13 instruments, 25 briefs, 10 reports, 10 passes, 182 probes, 4 review tools,

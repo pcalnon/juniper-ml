@@ -20,6 +20,7 @@ import hashlib
 import os
 import subprocess
 <<<<<<< HEAD
+<<<<<<< HEAD
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 BASE = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
@@ -31,6 +32,13 @@ BASE = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afd
 ML = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 CAN = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
 >>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+=======
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+
+BASE = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
+ML = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
+CAN = str(Path.home() / "Development/python/Juniper/juniper-canopy")
+>>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 LANES = ["lane12R7A.5JjGiQ", "lane12R7B.YMiD9P"]
 
 
