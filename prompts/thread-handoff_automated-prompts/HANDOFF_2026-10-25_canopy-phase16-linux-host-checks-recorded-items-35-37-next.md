@@ -62,29 +62,45 @@ filing.
 
 **Remaining, in order:**
 
-1. **Land the PR** if it has not merged.
+1. **Land the PR** if it has not merged, once the last round in Phase 16's Consensus record changed no number,
+   disposition or owed action (§4 of the consensus procedure); until then run the next round as
+   `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`'s items 1 to 3 describe.
    - Find it with `gh pr list --repo pcalnon/juniper-ml --head docs/canopy-e2e-phase16 --state all`.
    - **If no PR exists**, land it first. Commit or move every untracked file: the push refuses a dirty tree. Never
      rebase or reset `docs/canopy-e2e-phase16`: its freezes are cited, and Phases 10 and 11's became reflog-only so
      (the parent's § Context A2 and A6). Check that `main`'s commits since `f694a450` touch none of this branch's
      paths (`gh api repos/pcalnon/juniper-ml/compare/f694a450...main --jq '.files[].filename'` against
      `git diff --name-only f694a450 HEAD`; at 21:18Z on 2026-10-25, `main` at `f823b0b7`, 11 commits and 67 paths,
-     none shared; check again just before the push). Then:
+     none shared; check again just before the push). If a path is shared, as when Phase 17 lands first, stop:
+     rebuild each shared file from `origin/main` by replaying Phase 16's edits, as
+     `util/ad-hoc/2026-10-20_phase15_rebuild_shared_files_for_landing.py` did, never by a rebase. Then:
      - create the remote branch at the base:
        `gh api -X POST repos/pcalnon/juniper-ml/git/refs -f ref=refs/heads/docs/canopy-e2e-phase16 -f sha=<full f694a450 sha>`;
      - push it as signed commits, the ledger alone and last:
        `python3 util/ad-hoc/2026-09-24_push_phase9_signed_groups.py --base <full f694a450 sha> --branch docs/canopy-e2e-phase16 --subject "docs(canopy-e2e): ledger Phase 16"`;
-     - open the PR, with its body made from `reports/e2e-canopy-2026-09-02/drafts/phase16_pr_body_draft.md`, which
-       lands with the branch:
-       `gh pr create --repo pcalnon/juniper-ml --base main --head docs/canopy-e2e-phase16 --title "<title>" --body-file <body>`;
-     - message turing's Phase 17 session with the PR number, by SendMessage to the name `ListAgents` shows for it;
+       if it says to rebase, its `--base` is wrong: pass `f694a450`'s full sha, and never rebase;
+     - open the PR with a copy of `reports/e2e-canopy-2026-09-02/drafts/phase16_pr_body_draft.md` as its body (the
+       draft itself lands with the branch), its `**Consensus**` line filled from Phase 16's Consensus record, its
+       counts re-checked against the triage and `git diff --name-only f694a450 HEAD`, and its attribution lines the
+       landing session's:
+       `gh pr create --repo pcalnon/juniper-ml --base main --head docs/canopy-e2e-phase16 --title "<title>" --body-file <that copy>`;
+     - message turing's Phase 17 session with the PR number, by SendMessage to the name `ListAgents` shows for it,
+       and with what `main`'s copies do not yet say: Phase 17 lands only after this PR merges, its ledger, parent and
+       INDEX built from `origin/main` after that merge (h1021's RENUMBERED note); h1021's item 9 now removes
+       `sequential-coalescing-boot` with `git worktree remove` alone and keeps its branch until O2; and the parent's
+       A2 now forbids rebasing a branch whose freezes the ledger cites. Ask for an acknowledgement: an unanswered
+       send is not agreement;
      - bring the PR up to date with `main`:
        `gh api -X PUT repos/pcalnon/juniper-ml/pulls/N/update-branch -f expected_head_sha=<head>`.
-   - Then run `python3 util/wait_for_checks.py --pr N`, query `reviewThreads(isResolved:false)` (a CodeQL thread
-     blocks the merge), and check `auto_merge`.
+   - Then run `python3 util/wait_for_checks.py --pr N`; list the unresolved review threads, since a CodeQL thread
+     blocks the merge
+     (`gh api graphql -f query='query{repository(owner:"pcalnon",name:"juniper-ml"){pullRequest(number:N){reviewThreads(first:100){nodes{isResolved path}}}}}' --jq '[.data.repository.pullRequest.reviewThreads.nodes[]|select(.isResolved|not)]'`);
+     and check `auto_merge`.
    - Ask the owner, then run `python3 util/safe_merge.py --pr N --execute` and read its `MERGED` line.
    - **Then message turing's Phase 17 session** again, the same way (it asked for the open and the merge). Send the
-     PR number, the merge sha, the highest item (37), the triage line, this file's name, and O18.
+     PR number, the merge sha, the highest item (37), the triage line, this file's name, O18, and that h1021's
+     RENUMBERED note and item 9 and the parent's A2 are now on `main`. Then update the auto-memory arc entry and its
+     `MEMORY.md` line.
 2. **Item 29**, on this host, per `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`. Look before
    removing anything.
    - **canopy:** the verify worktrees `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887` and
@@ -94,7 +110,7 @@ filing.
      merged.
    - **Branch:** the local branch `docs/canopy-e2e-phase12`. Delete it with `git branch -D` once it is checked equal
      to `provenance/canopy-e2e-phase12-local-2026-10-10` (`1c38266a`), never through the procedure, whose Step 2
-     would push it. Keep the provenance branch.
+     would push it. Keep every `provenance/*` ref (A6 lists three on this host).
    - **This worktree,** after the merge, with `git worktree remove` alone, run from the main checkout by a session
      started there, or by the owner: a session isolated in this worktree cannot. Keep its branch
      `docs/canopy-e2e-phase16`:
@@ -105,11 +121,22 @@ filing.
    - **Legs.** The four legs `:8052`, `:8053`, `:8058` and `:8059` were still up on 2026-10-25, but their pid files
      are gone: `/tmp` is aged at 10 days (`/usr/lib/tmpfiles.d/tmp.conf`), and they were written on 2026-10-10. So the
      launcher's `down <port>` prints "no pid file … nothing to stop" and exits 0 with the leg serving, and the
-     reaper's pid-file protection no longer covers them. Before item 35 uses them, write each listener's pid back to
-     `/tmp/juniper-e2e/canopy-<port>.pid`, after confirming its working directory is its verify worktree's `src/`.
-     Then stop a leg with `CANOPY_VERIFY_RUN_DIR=/tmp/juniper-e2e bash util/ad-hoc/2026-09-04_canopy_verify_instance.bash down <port>`,
-     which kills by that pid, never by port, and check `ss -ltnH` (round 4, Lane 16P-R4B).
+     reaper's pid-file protection no longer covers them. Before item 35 uses them, or before stopping them, write
+     each listener's pid back to `/tmp/juniper-e2e/canopy-<port>.pid`: take it from `ss -ltnpH 'sport = :<port>'`, and
+     write it only if `readlink /proc/<pid>/cwd` is the leg's verify worktree's `src/` (`:8052` and `:8058` the
+     merge's, `…verify--pacer-731-merged--20261010-0600--25c5c887`; `:8053` and `:8059` the parent's,
+     `…control--pre-731-main--20261010-0600--4f69524b`). `/tmp` ages those files at 10 days too, so write them within
+     ten days of their use. Once item 35's drives on a leg are done, stop it with
+     `CANOPY_VERIFY_RUN_DIR=/tmp/juniper-e2e bash util/ad-hoc/2026-09-04_canopy_verify_instance.bash down <port>`,
+     which kills by that pid, never by port, and check `ss -ltnH` (rounds 4 and 5, Lanes 16P-R4B, 16P-R5A and
+     16P-R5B).
    - **Never touch the trio** (`:8051`, `:8101`, `:8202`).
+   - **The trio's pid files are gone too.** `util/isolated_stack.bash` wrote
+     `/tmp/juniper-e2e/juniper-{data,cascor,canopy}.pid` (`:380`, `:412`, `:522`) when it launched the trio on
+     2026-09-22, and `/tmp`'s age removed them with the legs'. Its cascor (`:8202`), started as `uvicorn` in
+     `JuniperCascor1` and reparented to `systemd --user`, matches `util/reap_pytest_orphans.bash`'s candidate filter
+     (`:161`) and holds neither protection key, so a run of the reaper would kill it. Run the reaper only with
+     `--dry-run` until the owner (O13) has those pid files restored or rules on the trio (round 5, Lane 16P-R5B).
 3. **Item 35** (the ledger's Phase 16 has its full text).
    - **Legs.** Run on legs serving the merge or canopy `main` (0.9.0 or later), every leg on dash 4.x.
    - **The two commits.** For a comparison, use the merge and its parent (the four 2026-10-10 legs), or `main` and a

@@ -61,8 +61,21 @@ session's scratch directory.
 - **Printed:** `TOTAL archive=46 left-out-copies=0 excluded=11068 refused=0`, of 11,114 files, as its dry run had.
 - **By content:** of the 11,068 excluded, 10,963 are copies the listings recognise, and 105 the lanes generated: 84
   under lane `a`'s `work/` (the fixer's test forms, a planted G5 literal and a prescreen canary), 20 under its `tmp/`
-  (the fixer's self-test files), and lane `b`'s canary.
+  (the fixer's staged copies of those test forms, from the check it runs before writing; `--self-test` writes no
+  file: round 5, Lane 16P-R5A), and lane `b`'s canary.
 - **Fixed:** 2 predicted alerts in 2 files (0 `open()`, 1 import, 1 rename).
 - **Edited by hand:** `2026-10-25_phase16_r4_b_p10_precommit_generic.py`, which the `detect-private-key` hook refused:
   it re-implements that hook and held its ten marker strings whole. Each is split by `+`, so the file holds none whole,
   and its header says so; the list's values are unchanged, and no other line differs from the lane's source.
+
+## Round 5 (archived 2026-10-25)
+
+- **Lanes:** `a` = Lane 16P-R5A, `b` = Lane 16P-R5B.
+- **Blob listings:** round 4's, and juniper-ml `11966d19`.
+- **Excludes:**
+  - lane `a`: `after/*`, `replay/*`, `pass_r4.py`, `t1196/*`, `fixrun/*`, `out/*`, `mylistings/*`, `triage/*`;
+  - lane `b`: `ext/*`, `ext45/*`, `replay/*`, `sim/*`.
+- **Printed:** `TOTAL archive=21 left-out-copies=0 excluded=2249 refused=0`, of 2,270 files, as its dry run had.
+- **By content:** of the 2,249 excluded, 2,247 are copies the listings recognise, and 2 are lane `a`'s extractions of
+  canopy's `dashboard_manager.py` at commits no listing covers (`v0.5.0`, `fbf01dff`).
+- **Fixed:** none; the prescreen predicted no alert.

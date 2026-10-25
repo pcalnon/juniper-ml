@@ -14421,9 +14421,10 @@ before it, in the 2026-10-08 wrapper's docstring.
     docstring outside it; each re-derived by the orchestrator before it was applied):
     - the cited freezes O2 decides. The parent's § Context A6 now lists the holders of Phases 10 to 14's too, and
       says that `gc` threatens every reflog-only row. Phases 10 and 11's eleven had been on reflogs alone since their
-      branches were rebased onto `main`, and git's default 30-day expiry reached them from 2026-11-03; two local
-      refs, `provenance/canopy-e2e-phase10-freezes` and `provenance/canopy-e2e-phase11-freezes`, hold them since
-      2026-10-25. canopy's four reflog-only commits are past that expiry and have no hold. O2 names Phases 9 to 16,
+      branches were rebased onto `main`, and git's default 30-day expiry would have reached them from 2026-11-03 (the
+      last on 2026-11-07); two local refs, `provenance/canopy-e2e-phase10-freezes` and
+      `provenance/canopy-e2e-phase11-freezes`, hold them since 2026-10-25. The four reflog-only canopy commits A6 then
+      listed are past that expiry and have no hold (five, with one A6 missed: round 5). O2 names Phases 9 to 16,
       and A2 no longer rebases a branch whose freezes are cited (Lane 16P-R4B's MAJOR 1 and MINOR 3);
     - item 29's legs and order: the legs' pid files aged out of `/tmp`, so the launcher's `down` cannot stop them and
       the reaper's pid-file key no longer protects them, and the canopy verify worktrees they serve from now wait on
@@ -14434,13 +14435,60 @@ before it, in the 2026-10-08 wrapper's docstring.
     - the 2026-10-21 handoff's item 9, which still sent Phase 15's branch through the procedure's branch delete; the
       parent's Lane A queue; and the new handoff's cleanup, landing recipe and item 35 (Lane 16P-R4B);
     - "What this phase cannot support": the renderer's lines and Lane 12-R2A's re-run (Lane 16P-R4B);
-    - round 3's record, its Not taken line and a credit (Lane 16P-R4A), and wording (both lanes).
+    - round 3's record, its Not taken line and a credit (Lane 16P-R4A), and wording (both lanes);
+    - outside the pass, which its docstring does not list (round 5, Lanes 16P-R5A and 16P-R5B): the round-4 handoff,
+      `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, lands in the tree with a SUPERSEDED banner, and the new
+      handoff's Supersedes line names it; the round-4 briefs and Phase 16's PR body draft land too. The pass's comment
+      on the Supersedes substitution names round 3's handoff, not a lane.
   - **Not taken:** Lane 16P-R4A's NIT 5 in its proposed form, a line number in the fixer's header. The fixer's
     docstring now states what the header records instead, and round 4's one deleted import line was its import
     block's first.
   - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
   - **Round 4 changed owed actions** (the refs O2 decides and their holders, item 29's legs and order, and A2's
     landing rule), so §4 of the consensus procedure requires round 5.
+- **Round 5** (2026-10-25): two lanes on the frozen local commit `11966d19`, briefed on round 4's pass and what came
+  with it only (`reports/e2e-canopy-2026-09-02/drafts/lane16PR5_common_brief.md` and
+  `lane16PR5{A,B}_phase16_port_brief.md`). The reports, verbatim, are in
+  `reports/e2e-canopy-2026-09-02/consensus/2026-10-25_validator_reports_phase16_port_round5.md`.
+  - **Lane 16P-R5A** (replay and re-derivation of round 4's pass, records and probes): SOUND-WITH-FIXES, three MINORs
+    and six NITs. The pass replays byte for byte, every figure it adds re-derives, and round 4's 46 probes rebuild
+    from their sources but for the three recorded edits.
+  - **Lane 16P-R5B** (adversarial on round 4's changes, the provenance refs and the landing): SOUND-WITH-FIXES, three
+    MAJORs, three MINORs and nine NITs. Every round-4 finding was taken, three of them in another form or in part.
+  - Their own probes are archived as `util/ad-hoc/2026-10-25_phase16_r5_{a,b}_*.py` (21 files: 14 and 7); the
+    prescreen predicted no CodeQL alert on them.
+  - **What round 5 changed** (`util/ad-hoc/2026-10-25_phase16_ledger_round5_corrections.py`, with the fixer's
+    docstring outside it; each re-derived by the orchestrator before it was applied):
+    - the trio's pid files: `/tmp`'s age removed them with the legs', and the trio's cascor (`:8202`, running since
+      2026-09-22 and reparented to `systemd --user`) matches the reaper's candidate filter with neither protection
+      key, so a reaper run without `--dry-run` would kill it. Nothing schedules the reaper on this host. O13 now asks
+      for those files (Lane 16P-R5B's MAJOR 1);
+    - three local-only canopy commits the ledger cites, now in A6: `eab7cf43` (Phase 6), on reflogs alone and past
+      git's expiry since 2026-10-10, and `85415f3c` and `a967a5bd` (Phase 8's v2 and v3 freezes), which only
+      `fix/f054-replay-block-clientside` holds. canopy's unheld reflog-only commits are five, and O2 names Phases 6 to
+      16 (Lane 16P-R5B's MAJOR 2);
+    - the messages to turing that superseding the round-4 handoff had dropped, with an acknowledgement asked, and the
+      landing's stop if Phase 17 lands first (Lane 16P-R5B's MAJOR 3). turing's session had acknowledged item 9's and
+      A2's changes on 2026-10-25, by its reply, which the Linux host cannot verify;
+    - the new handoff's landing: the rounds' stop condition, the PR body's filling, the push tool's rebase hint, the
+      review-thread query and the memory update (Lane 16P-R5B's MINOR 1 and NITs 3 and 4);
+    - the legs: a leg-to-worktree map, the pid-file restore before any stop, the stop only after item 35's drives,
+      and the restored files' own ten-day age (Lane 16P-R5B's MINOR 2, Lane 16P-R5A's MINOR 1);
+    - A9's hold on `partitioned-twirling-stream`, the only holder of `ada8e50c` (Lane 16P-R5B's MINOR 3);
+    - the archive record's 20 staged copies (Lane 16P-R5A's MINOR 2); round 4's record (both lanes); the round-4
+      handoff's banner, the PR body draft's Files list, every `provenance/*` ref kept, the `gc` note's `--auto` and
+      the parent's stale triage comment (both lanes); and wording.
+  - **Not taken:**
+    - Lane 16P-R5A's NIT 3: the `MEMORY.md` line was updated after round 4's freeze, before the lanes launched; the
+      lane read an earlier snapshot.
+    - Its NIT 5: a table row over 512 characters in a directory no gate reads, beside two rows already over.
+    - Its NIT 6: a split row at the ledger's `:3584`, on `main` before this branch and outside this phase.
+    - Lane 16P-R5B's NIT 9: the comma inside the fixer's header list.
+    - Lane 16P-R5A's MINOR 3 as a docstring edit: round 4's pass is a record, so round 4's record names what it
+      omits instead.
+  - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
+  - **Round 5 changed owed actions** (O13's trio pid files, the refs O2 decides, the messages to turing and the
+    landing's steps), so §4 of the consensus procedure requires round 6.
 
 ### Matrix effect and counts
 
@@ -14531,14 +14579,18 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
     and `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`, and the four legs that serve from them
     (`:8052`, `:8053`, `:8058`, `:8059`), once item 35's drives have been run there or moved elsewhere. The legs' pid
     files have aged out of `/tmp`, so the launcher's `down` cannot stop them and the reaper's pid-file key no longer
-    protects them: write each listener's pid back to `/tmp/juniper-e2e/canopy-<port>.pid` before item 35 uses them,
-    after confirming its working directory is its verify worktree's `src/`, and stop a leg only by that pid (round
-    4, Lane 16P-R4B);
+    protects them. Before item 35 uses them, or before stopping them, write each listener's pid back to
+    `/tmp/juniper-e2e/canopy-<port>.pid`, only after confirming its working directory is its verify worktree's `src/`
+    (`:8052` and `:8058` the merge's, `:8053` and `:8059` the parent's), and within ten days of its use, since `/tmp`
+    ages it too; stop a leg only by that pid (rounds 4 and 5, Lanes 16P-R4B, 16P-R5A and 16P-R5B). The trio's pid
+    files aged out with them, and its cascor (`:8202`) now matches the reaper's candidate filter with neither
+    protection key: run the reaper only with `--dry-run` until the owner rules (O13; round 5, Lane 16P-R5B);
   - this phase's juniper-ml worktree `distributed-giggling-clarke`, after the merge, with `git worktree remove` alone,
-    run from the main checkout by a session started there or by the owner: keep the local provenance branch, and the
-    local branch `docs/canopy-e2e-phase16`, the only ref holding this phase's freeze commits (`3050eaec`, `486e05ba`
-    and each later round's), which its Consensus record cites and its passes replay from. Their removal waits on O2:
-    the parent's § Context A6 lists both branches, beside the freezes of Phases 9 to 15 (rounds 3 and 4);
+    run from the main checkout by a session started there or by the owner: keep every local `provenance/*` ref (A6
+    lists three on the Linux host), and the local branch `docs/canopy-e2e-phase16`, the only ref holding this phase's
+    freeze commits (`3050eaec`, `486e05ba` and each later round's), which its Consensus record cites and its passes
+    replay from. Their removal waits on O2: the parent's § Context A6 lists them, beside the local-only commits of
+    Phases 6 to 15 (rounds 3 to 5);
   - the local branch `docs/canopy-e2e-phase12`, at `1c38266a` like the provenance branch, and named like
     juniper-ml#2263's head: delete it with `git branch -D` once it is checked equal to the provenance branch, never
     through the procedure, whose Step 2 would push it.

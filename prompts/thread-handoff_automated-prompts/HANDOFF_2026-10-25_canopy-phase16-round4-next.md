@@ -1,9 +1,10 @@
 # HANDOFF 2026-10-25 — P2 canopy Lane A (the Linux host): Phase 16's consensus rounds 1–3 done and frozen; next, round 4, then land the PR
 
-> **SUPERSEDED 2026-10-25** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`
-> (h1025), whose Supersedes line names this file. A later session ran round 4 from this file on 2026-10-25, and the
-> rounds after it (Phase 16's Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`).
-> The landing and the work after it are h1025's.
+> **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
+> lands with Phase 16's PR and, as this file's Scope line says, supersedes it once that PR merges; h1025's Supersedes
+> line names this file. A later session ran Phase 16's rounds from round 4 on, from this file (Phase 16's Consensus
+> record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). The landing and the work after it
+> are h1025's.
 
 **Written**: 2026-10-25 by the session in juniper-ml worktree `.claude/worktrees/distributed-giggling-clarke` on the
 Linux host, at a phase boundary (round 3's pass applied and frozen), to avoid a second context compaction.
