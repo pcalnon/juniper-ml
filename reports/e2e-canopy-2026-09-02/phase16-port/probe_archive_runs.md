@@ -109,3 +109,26 @@ session's scratch directory.
 - **Fixed:** 9 predicted alerts in 6 files (8 `open()`, 1 import, 0 rename).
 - **Markers:** no probe holds a whole `detect-private-key` marker; `2026-10-26_phase16_r7_a_p08_markers.py` builds each
   from parts.
+
+## Round 8 (archived 2026-10-26)
+
+- **Lanes:** `a` = Lane 16P-R8A, `b` = Lane 16P-R8B.
+- **Scratch:** from this round the lanes' scratch is the worktree's gitignored `tmp/phase16-round8/`, not a session
+  scratchpad under `/tmp` (the owner's directive, 2026-10-26). The archiver's header says "scratch path" where it
+  said "tmpfs scratch path"; rounds 1 to 7's headers are unchanged (Lane 16P-R8A's MINOR 1).
+- **Blob listings:** round 7's, and juniper-ml `33d3605e`.
+- **Excludes:**
+  - lane `a`: `replay/*`, `after/*`, `before/*`, `ext_f694/*`, `ext_33d/*`, `frozen_probes/*`, `frozen_r7/*`,
+    `rebuild_stage/*`, `triage/*`, `pass_r7.py`, and `p04_turing_named_msgs.py` (the lane's own request: re-run, it
+    prints transcript entries the brief did not allow, one holding an email address; `p04b_…` replaced it);
+  - lane `b`: `control_gctest/*`, `ext33/*`, `ext9c/*`, `ext_tar/*`, `replay/*`, `gl/*`, and its copied tools
+    `codeql_prescreen.py`, `e2e_finding_triage.py`, `list_runs.py`, `push_tool.py`, `safe_merge.py`,
+    `soak_run_probe.py` and `wait_for_checks.py`.
+- **Printed:** `TOTAL archive=28 left-out-copies=0 excluded=291 refused=0`, of 319 files, as its dry run had.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 291 excluded, 284 are
+  copies the listings recognise, 6 are lane `a`'s reconstructions (`rebuild_stage/`) of round 7's six fixer-edited
+  probes as they were before the fixer, and 1 is lane `a`'s `p04`.
+- **Not archived:** lane `b`'s bash control, `p01_worktree_remove_gc_control.bash` (the archiver takes `.py` only); its
+  result is in the lane's report.
+- **Fixed:** 1 predicted alert in 1 file (0 `open()`, 0 import, 1 rename).
+- **Markers:** no probe holds a whole `detect-private-key` marker.

@@ -74,7 +74,9 @@ def emails(text):
 def header(date, round_no, lane, label, rel):
     return (
         f"# Archived {date}: Phase 16 review, round {round_no}, {label} (lane '{lane}').\n"
-        f"# Its own probe, copied from the lane's tmpfs scratch path '{rel}'; content unchanged below this header.\n"
+        # Rounds 1 to 7's lanes worked in a tmpfs scratchpad; from round 8 they work in the worktree's gitignored tmp/
+        # (the owner's 2026-10-26 directive), so the word is kept only where it was true and old headers still rebuild.
+        f"# Its own probe, copied from the lane's {'tmpfs ' if int(str(round_no).lstrip('r')) <= 7 else ''}scratch path '{rel}'; content unchanged below this header.\n"
         f"# Paths and ports inside are the lane's own. Archived by util/ad-hoc/{Path(__file__).name}.\n"
     )
 

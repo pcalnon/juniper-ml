@@ -16,7 +16,8 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - **Two Phase 1 findings no count had included:** F-CANOPY-016 is counted FIXED (canopy#658, #670), and F-CANOPY-019 as an open P1 (by the source at canopy `afed03f0`; item 37). §5.6.1 point 4's premise turns out to be false in the code as well.
 - **Triage**: 86 findings, 64 fixed, 1 accepted, 2 withdrawn, 19 open: 0 P0, 5 P1, 14 P2. New items 35–37 and O18.
 - **Provenance (the parent's § Context A6, O2).** A6 now lists the holders of every local-only commit the ledger cites, from Phase 6 to this phase. Phases 10 and 11's eleven freezes had been reflog-only since their branches were rebased; git's default gc would have expired their reflog entries from 2026-11-03 to 2026-11-07, and then pruned them. Two local refs on the Linux host, `provenance/canopy-e2e-phase10-freezes` and `provenance/canopy-e2e-phase11-freezes`, have held them since 2026-10-25. canopy's five reflog-only commits are past the 30-day expiry and have no hold (O2).
-- **The trio's files under `/tmp`** aged out with the verify legs': its pid files, so its cascor is reapable like the four legs, and its data service's venv. Until the cascor and each leg is stopped or guarded by a pid file under the experiment root (the cascor's guard is the owner's, O13), the reaper runs only with `--dry-run`; nothing that kills by pattern runs while the trio or a leg is up.
+- **The trio's files under `/tmp`** aged out with the verify legs': its pid files, so its cascor was reapable like the four legs, and its data service's venv. Since 2026-10-26 19:26:55Z, after the freeze, a guard pid file under the experiment root holds each of the trio's and the legs' listeners; the reaper, or a caller, runs only once each guard matches its listener and its `--dry-run` shows the cascor and the four legs protected.
+- **The trio and the legs still write under `/tmp`** (their logs), which the owner's directive of 2026-10-26 forbids: a leg's restart outside `/tmp`, or its stop, is owed, and the trio's stop or restart is the owner's (O13). Nothing that kills by pattern or by port runs while the trio or a leg is up.
 - **Consensus**: _ROUNDS_.
 
 ## Files
@@ -29,10 +30,10 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
   - F-CANOPY-067's cadence;
   - a note under Phase 12's heading.
 - Handoffs:
-  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md` and `HANDOFF_2026-10-25_canopy-phase16-round6-next.md` (new; each SUPERSEDED by it);
+  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md` and `HANDOFF_2026-10-26_canopy-phase16-round8-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
-  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, O13, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, A9's holds, the verification block's triage comment, the f054 row of its Dispositioned / closed items table, and in § Context A6 seven provenance rows, an amended one, a note of turing's holders and its `gc` note;
+  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, O13, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, A9's holds, the verification block's triage comment, the f054 row of its Dispositioned / closed items table, and in § Context A6 seven provenance rows, an amended one, a note of turing's holders, the `[VERIFIED]` tag after its table, and its `gc` note;
   - the P2 row of `HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md`.
 - `reports/e2e-canopy-2026-09-02/`:
   - `pacer-merged-live/`: the 2026-10-10 evidence, 38 files;

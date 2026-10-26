@@ -227,7 +227,7 @@ check Start and Apply afterwards; read `/api/status`'s `fsm_status` and the Netw
 during and after a replay.
 
 **A2 (Phase 10).** File through the consensus procedure; re-derive each first; decline or withdraw with a reason.
-- Mechanics: ledger ~791 KB — push it in its OWN signed commit (`util/push_signed_commit.py`); a 499/502 can still land, re-read the ref
+- Mechanics: ledger ~1.3 MB (2026-10-26; ~791 KB when this was written) — push it in its OWN signed commit (`util/push_signed_commit.py`); a 499/502 can still land, re-read the ref
   before retrying. Never rebase a branch whose freezes the ledger cites: Phases 10 and 11's became reflog-only so (A6; round 4 of
   Phase 16's review, Lane 16P-R4B). **To create a branch without opening a PR** (F5), at the local branch's base:
   `gh api -X POST repos/pcalnon/juniper-ml/git/refs -f ref=refs/heads/<b> -f sha=<the branch's base sha>`, then
@@ -350,9 +350,12 @@ before `2026-09-23_idle_cuts_live_check.py` reruns; 14 standing rule: a census m
 never strip hooks; `util/ad-hoc/2026-09-12_memory_index_linkset.py snapshot <f>` then `compare <f>`; compare link SETS, not counts; re-read
 before each write. The canopy E2E entry is this path's (F22: there are no "ACTIVE" lines in MEMORY.md).
 
-**A9 (cleanup, gated on A6).** Each repo's `notes/WORKTREE_CLEANUP_PROCEDURE_V2.md` (juniper-ml:
-`notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`). Eligible now: canopy `…control--main--20260923-1423--3a6dea95`
-(detached). Hold until A6 is answered: `…fix--f035-metrics-store-running-guard--20260910-0459--8cfb29ac` (its HEAD reflog and its branch's
+**A9 (cleanup, gated on A6).** juniper-ml worktrees per `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`;
+canopy worktrees by `git -C "$HOME/Development/python/Juniper/juniper-canopy" worktree remove <path>` alone, never through canopy's
+`notes/WORKTREE_CLEANUP_PROCEDURE_V2.md`, whose Step 2 pushes the branch, Step 3 fetches (a fetch can start `git gc --auto` while
+canopy's five reflog-only commits have no hold, O2), Step 4 adds a canopy worktree and branch, and Step 8b pulls a non-`main` parent
+into the canopy primary, the trio canopy's source (O13) (round 8 of Phase 16's review, Lane 16P-R8B). Eligible now: canopy
+`…control--main--20260923-1423--3a6dea95` (detached; its HEAD reflog is one entry, `3a6dea95`, on canopy's `main`). Hold until A6 is answered: `…fix--f035-metrics-store-running-guard--20260910-0459--8cfb29ac` (its HEAD reflog and its branch's
 hold `eab7cf43`; round 6 of Phase 16's review), `…fix--idle-cuts-round3-wording--20260923-2238--e9053227`, `…perf--idle-dispatch-cuts-v2--20260923-1418--3a6dea95`,
 `…perf--idle-dispatch-cuts--20260923-0830--723ee812`, `…fix--f054-replay-block-clientside--20260923-0036--2f973ca2`; juniper-ml
 `graceful-sprouting-panda`, `squishy-dancing-moth` (owner-run, C1). Also hold until A6 is answered: `bubbly-meandering-pie` (the combined session; its draft is
@@ -497,17 +500,21 @@ later actions (A6). O5 the ratings (A6). O6 ledger items 3, 4, 9 (M-DATASET), 10
 vs merge order (exclude the four PRs / fix-forward / preflight-warns). O8 wave 3 gating: capability test (§8 item 3 and §11.4 step 3 of `notes/JUNIPER_2026-09-16_JUNIPER-RECURRENCE_MODEL-PERSISTENCE-DESIGN.md`) vs third
 branch (item 4 of `HANDOFF_2026-09-22_canopy-selection-four-decisions-shipped-residue-is-owner-scoped.md` § B); record the choice in that persistence design. O9 Y7 (C2). O10 token rotation: `HF_TOKEN` and `JUNIPER_ML_PYPI` /
 `JUNIPER_ML_TEST_PYPI` (leaked into agent transcripts; status unknown). O11 retain or retire the ad-hoc signed-commit driver copies (promoted in
-juniper-ml#2036; `…queue-drained.md:36`). O12 make recurrence's `Settings` case-sensitive (`S/main/handoff_v4.md:54`). O13 who may stop the
-trio and who pulls primaries under the freeze, and what to do about its files under `/tmp/juniper-e2e`, which `/tmp`'s 10-day age keeps
-removing. Its pid files are gone, so its cascor is reapable, like the four 2026-10-10 legs. Its data service's venv holds no file, so a
-third-party module the service has not yet imported cannot load, nor can anything that re-runs its interpreter; only restarting the data
-service refills it. A guard pid file under the experiment root (`~/.local/state/juniper-experiments/<dir>/`,
-`util/reap_pytest_orphans.bash:88`), as `util/soak_run_probe.py` writes for its probes, protects the cascor from every reaper run, never
-ages, and needs no root and no restart. A file restored to `/tmp/juniper-e2e` protects only a run whose run directory resolves there
-(`:89`), and ages out ten days after it was last read or written unless an `x /tmp/juniper-e2e` line in `/etc/tmpfiles.d/` excludes the
-directory. A trio restarted outside `/tmp` is guarded only if its run directory is under the experiment root. Until the cascor and each
-leg is stopped or so guarded, run the reaper only with `--dry-run`, and nothing that reaps; while the trio or a leg is up, run nothing
-that kills by pattern (`util/kill_all_pythons.bash`, `util/juniper_worker_kill.bash`) (rounds 5 to 7 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
+juniper-ml#2036; `…queue-drained.md:36`). O12 make recurrence's `Settings` case-sensitive (`S/main/handoff_v4.md:54`). O13 who may stop or restart the
+trio, and who pulls primaries under the freeze. Its files under `/tmp/juniper-e2e` aged out at `/tmp`'s 10 days: its pid files, and its
+data service's venv, which holds no file, so a third-party module the service has not yet imported cannot load, nor can anything that
+re-runs its interpreter, and only a restart gives it a venv again. It still writes there (its data service runs in that directory, and its
+cascor's and canopy's logs grow in `logs/`, the cascor's past 505 MB on 2026-10-26), as the four legs do (`canopy-<port>.log`); the
+owner's directive of 2026-10-26 forbids any file under `/tmp`, so neither a pid file restored there nor an `x /tmp/juniper-e2e` line is an
+option, and only a stop, or a restart with its run directory outside `/tmp`, ends those writes. Since 2026-10-26 19:26:55Z (after Phase
+16's freeze) guard pid files under the experiment root, `~/.local/state/juniper-experiments/e2e-trio-2026-09-22/juniper-{data,cascor,canopy}.pid`,
+protect the cascor from every reaper run whose `JUNIPER_EXP_RUN_ROOT` is unset or names that root (`util/reap_pytest_orphans.bash:88`);
+the four legs have theirs under `…/e2e-legs-2026-10-10/`. A guard holds only while its pid is the listener's: a trio restarted outside
+`/tmp` is guarded only if its run directory is a fixed one under the experiment root or its new pids are written there. Run the reaper, or
+a caller, only once each guard matches its listener (`ss -ltnpH`) and its `--dry-run` shows the cascor and the four legs protected; while
+the trio or a leg is up, run nothing that kills by pattern or by port (`util/kill_all_pythons.bash`, `util/juniper_worker_kill.bash`,
+`util/isolated_stack.bash --down` on its default ports, `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`) (rounds 5 to 8 of Phase 16's
+review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
 consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
 archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
 limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,
