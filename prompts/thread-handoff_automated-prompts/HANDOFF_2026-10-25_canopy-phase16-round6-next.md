@@ -5,7 +5,8 @@
 > line names this file. A later session ran rounds 6 and 7 from this file on 2026-10-26 (Phase 16's Consensus record, in
 > `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Each later round follows this file's steps
 > 1 to 3 as h1025's Remaining step 1 says; the landing and the work after it are h1025's.
-> Its owner questions are overtaken: the parent's O2 and O13 ask them, and guard pid files were written on 2026-10-26.
+> Its owner questions are overtaken: the parent's O2 asks the first; the second is moot, since guard pid files were
+> written on 2026-10-26 and O13 rules out a pid file under `/tmp`.
 
 **Written**: 2026-10-25 by the session in juniper-ml worktree `.claude/worktrees/distributed-giggling-clarke` on the
 Linux host (it started in `structured-baking-clarke` and switched with EnterWorktree). It wrote this at a phase

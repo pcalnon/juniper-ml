@@ -6,6 +6,8 @@
 > 16's Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`), after the owner's
 > directive that no file be written under `/tmp`: its lanes' scratch went to this worktree's gitignored
 > `tmp/phase16-round8/`, not a session scratchpad. Each later round follows h1025's Remaining step 1.
+> Its owner questions are overtaken: the parent's O2 asks the first; guard pid files were written on 2026-10-26, and the
+> owner's directive rules out an `x` line or a pid file under `/tmp`.
 
 **Written**: 2026-10-26 by session `1bb096b9-4c2f-4b8b-b51c-06c3dad5e03f` in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It started in `glimmering-swinging-sonnet` and

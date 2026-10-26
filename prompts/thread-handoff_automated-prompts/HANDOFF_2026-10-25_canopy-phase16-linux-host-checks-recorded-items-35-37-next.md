@@ -57,7 +57,8 @@ filing.
   - **Triage:** 86 / 64 / 1 / 2 / 19, with 0 open P0, 5 open P1 and 14 open P2.
   - **The 10-10 work lands with it:** 38 evidence files, 13 instruments and run wrappers, and the ten rounds'
     records and probes.
-- **Gate G5, decision D12.** It refused 70 archived probes, which are now rewritten to `Path.home()` by
+- **Gate G5, decision D12.** It refused 70 archived probes, and six of round 8's and seven of round 9's, which are
+  now rewritten to `Path.home()` (one of round 9's by hand) by
   `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`. The rewrite is reversible and recorded.
 - **Round probes.** Each round's lane probes are archived by `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py`.
   Their CodeQL alerts are fixed by `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round rN`.
@@ -66,17 +67,35 @@ filing.
 
 1. **Land the PR** if it has not merged, once the last round in Phase 16's Consensus record changed no number,
    disposition or owed action (§4 of the consensus procedure); until then run each next round as
-   `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`'s steps 1 to 3 describe, with that round's number, the latest
+   `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`'s steps 1 to 3 describe (blob listings: the archive record's
+   latest round's, plus the latest freeze), with that round's number, the latest
    freeze and new `lane16PR<N>*` briefs written from the previous round's. Put every scratch file (the lanes', the
    blob listings, the archive runs') under this worktree's gitignored `tmp/phase16-round<N>/`, never in a session
    scratchpad under `/tmp` (the owner's directive, 2026-10-26); run the CodeQL fixer with `TMPDIR` set to that
    `tmp/`, since it stages its check in `mktemp -d` (`util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py:278`);
    and run the gates with the archived `util/ad-hoc/2026-10-26_phase16_orchestrator_*.py` helpers, not re-created
-   ones (round 8, Lanes 16P-R8A and 16P-R8B). Its banner and Supersedes edits are owed again only by a round that
+   ones (round 8, Lanes 16P-R8A and 16P-R8B). Run pre-commit with `SKIP=juniper-check-doc-links`, and the link
+   checker separately with the hook's arguments (`.pre-commit-config.yaml:264-284`) and `--exclude tmp`: the hook
+   walks the directory tree, not the paths it is given (`juniper-doc-tools/juniper_doc_tools/check_doc_links.py:191`),
+   so the lanes' scratch under `tmp/` fails it (round 9, Lanes 16P-R9A and 16P-R9B). Its banner and Supersedes edits
+   are owed again only by a round that
    writes its own round handoff (rounds 4 and 5 ran from `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, rounds 6
    and 7 from `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`, and round 8 from
    `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`).
    - Find it with `gh pr list --repo pcalnon/juniper-ml --head docs/canopy-e2e-phase16 --state all`.
+   - **Gate G-TMP.** juniper-ml#2360 (open on 2026-10-26) adds `util/tmp_path_literal_check.py` to pre-commit and to
+     the required Pre-commit and Regression Tests jobs: a tracked `.py`, `.bash` or `.yml` file under `util/`,
+     `scripts/`, `tests/`, `conf/` or `.claude/` that `conf/tmp_path_literal_baseline.json` does not list may hold no
+     line with a system temp-directory path. Its baseline lists none of this branch's files, which at `76d5f2c7` hold
+     222 such lines in 84 files under `util/ad-hoc/`, 123 of them inside the round passes' substitution strings, and
+     each round's probes add more. Before the push, read its state (`gh pr view 2360 --repo pcalnon/juniper-ml --json
+     state,mergedAt`). If it has not merged, land first, and tell the owner that #2360 must then regenerate its
+     baseline (`python3 util/tmp_path_literal_check.py --update-baseline`), or its whole-scope step and baseline test
+     fail on these files. If it has merged, this PR's checks fail after `update-branch`: never append the allow pragma
+     inside a pass's strings (the pass would no longer replay, and the ledger would carry the comment); ask the owner
+     whether to list these files in the baseline in this PR (a file #2360 adds, so rebuild it from `origin/main` as for
+     any shared file, then rerun `--update-baseline`) or to rewrite their literals reversibly as G5's were, and record
+     the choice in Phase 16's Consensus record (round 9, Lane 16P-R9B).
    - **If no PR exists**, land it first. Commit or move every untracked file: the push refuses a dirty tree. Never
      rebase or reset `docs/canopy-e2e-phase16`: its freezes are cited, and Phases 10 and 11's became reflog-only so
      (the parent's § Context A2 and A6). Check that `main`'s commits since `f694a450` touch none of this branch's
@@ -116,7 +135,7 @@ filing.
      PR number, the merge sha, the highest item (37), the triage line, this file's name, O18, and that h1021's
      RENUMBERED note and item 9 and the parent's A2 are now on `main`. Then update the auto-memory arc entry and its
      `MEMORY.md` line.
-2. **Item 29**, on this host, per `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`. Look before
+2. **Item 29**, on this host, by the commands below, never through a cleanup procedure (the parent's A9). Look before
    removing anything.
    - **canopy:** the verify worktrees `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887` and
      `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`, once item 35's drives on their legs are done
@@ -144,21 +163,27 @@ filing.
    - **Legs.** The four legs `:8052`, `:8053`, `:8058` and `:8059` were still up on 2026-10-26, but their pid files
      are gone: `/tmp` is aged at 10 days (`/usr/lib/tmpfiles.d/tmp.conf`), and they were written on 2026-10-10. So the
      launcher's default `down <port>` prints "no pid file … nothing to stop" and exits 0 with the leg serving. Since
-     2026-10-26 19:26:55Z, after Phase 16's freeze, each listener's pid is in a guard file under the experiment root,
-     `~/.local/state/juniper-experiments/e2e-legs-2026-10-10/canopy-<port>.pid` (`:8052` 2902773, `:8053` 2913427,
-     `:8058` 2913613, `:8059` 2913899), written only after `readlink /proc/<pid>/cwd` was the leg's verify worktree's
-     `src/` (`:8052` and `:8058` the merge's, `…verify--pacer-731-merged--20261010-0600--25c5c887`; `:8053` and `:8059`
-     the parent's, `…control--pre-731-main--20261010-0600--4f69524b`) and its interpreter the launch's. Before item 35
-     uses a leg, and again before stopping it, check that `ss -ltnpH 'sport = :<port>'` still shows the file's pid. A
-     file there never ages, and every reaper run whose `JUNIPER_EXP_RUN_ROOT` is unset or names that root reads it;
-     one under `/tmp/juniper-e2e` aged out, was read only by a run whose run directory resolved there, and is deleted
-     by the trio's own `down` (`util/isolated_stack.bash:608`). The legs still log to
-     `/tmp/juniper-e2e/canopy-<port>.log` (the launcher's `:64`), which the owner's directive of 2026-10-26 forbids:
-     restart a leg from its worktree with `CANOPY_VERIFY_RUN_DIR` under the experiment root before item 35 uses it,
-     or stop it once its drives are done. Stop a leg with
+     2026-10-26 19:26:55Z, after round 7's freeze (`33d3605e`), each listener's pid is in a guard file under the
+     experiment root, `~/.local/state/juniper-experiments/e2e-legs-2026-10-10/canopy-<port>.pid` (`:8052` 2902773,
+     `:8053` 2913427, `:8058` 2913613, `:8059` 2913899), written only after `readlink /proc/<pid>/cwd` was the leg's
+     verify worktree's `src/` (`:8052` and `:8058` the merge's, `…verify--pacer-731-merged--20261010-0600--25c5c887`;
+     `:8053` and `:8059` the parent's, `…control--pre-731-main--20261010-0600--4f69524b`) and its interpreter the
+     launch's. Before item 35 uses a leg, and again before stopping or restarting it, check that
+     `ss -ltnpH 'sport = :<port>'` still shows the file's pid. A file there never ages, and every reaper run whose
+     `JUNIPER_EXP_RUN_ROOT` names that root, or is unset with `HOME` set, reads it; one under `/tmp/juniper-e2e` aged
+     out, was read only by a run whose run directory resolved there, and is deleted by the trio's own `down`
+     (`util/isolated_stack.bash:608`). The legs still log to `/tmp/juniper-e2e/canopy-<port>.log` (the launcher's
+     `:64`), which the owner's directive of 2026-10-26 forbids. Restart a leg before item 35 uses it, from its
+     worktree: first its `down` with
      `CANOPY_VERIFY_RUN_DIR=$HOME/.local/state/juniper-experiments/e2e-legs-2026-10-10 bash util/ad-hoc/2026-09-04_canopy_verify_instance.bash down <port>`,
-     which kills by that pid, never by port, and check `ss -ltnH` (rounds 4 to 8, Lanes 16P-R4B, 16P-R5A, 16P-R5B,
-     16P-R7B, 16P-R8A and 16P-R8B).
+     which kills by that pid, never by port (an `up` exits 0 as "already up" while the guard's pid lives, `:67-70`,
+     and an `up` elsewhere takes the old leg's health answer for its own, `:122-127`); then its `up` in that directory
+     with the environment it was launched with, which the launcher otherwise fills with the trio's backends (`:77-78`,
+     `:97`): for `:8058` and `:8059`, `CANOPY_VERIFY_DEMO_MODE=1` and both service URLs at `http://127.0.0.1:9`
+     (`reports/e2e-canopy-2026-09-02/pacer-merged-live/README.md:25-26`). A restarted leg is a new process (item 35).
+     Stopping a leg only once its drives are done keeps its log under `/tmp` while they run, which needs the owner's
+     leave. After a stop, check `ss -ltnH` (rounds 4 to 9, Lanes 16P-R4B, 16P-R5A, 16P-R5B, 16P-R7B, 16P-R8A, 16P-R8B,
+     16P-R9A and 16P-R9B).
    - **Never touch the trio** (`:8051`, `:8101`, `:8202`).
    - **The trio's pid files are gone too.** `util/isolated_stack.bash` wrote
      `/tmp/juniper-e2e/juniper-{data,cascor,canopy}.pid` (`:380`, `:412`, `:522` at `f694a450`) when it launched the trio
@@ -172,20 +197,28 @@ filing.
      reapable on the same terms as the trio's cascor: each runs `JuniperCanopy1`'s python (the launcher's `:113`),
      which the filter matches, under `systemd --user` with no pid file of its own. A guard is a pid file under the
      experiment root, `~/.local/state/juniper-experiments/<dir>/` (the reaper's `:88`), as `util/soak_run_probe.py`
-     writes for its probes: every reaper run whose `JUNIPER_EXP_RUN_ROOT` is unset or names that root reads it, and
-     nothing ages it. A file under `/tmp/juniper-e2e` protects only a run whose run directory resolves there (`:89`),
-     and only until ten days after it was last read or written, and the owner's directive of 2026-10-26 forbids
-     writing one. Since 2026-10-26 19:26:55Z the cascor and each leg is guarded (the two bullets above), which meets
-     the rule's end. Before any run of the reaper or of its callers, check each guard against `ss -ltnpH`, and that
-     `--dry-run` prints PROTECT for the cascor and each leg: a listener restarted since has a pid no guard names. Its
-     callers are the service-smoke and ui-test-author skills' teardowns
-     (`.claude/skills/service-smoke/SKILL.md:155-158`, `.claude/skills/ui-test-author/SKILL.md:100`) and
-     `util/ad-hoc/2026-08-10_ea_finish_cells.bash:52`. While the trio or a leg is up, run nothing that kills by pattern
-     or by port, which no guard stops: `util/kill_all_pythons.bash` (the two skills' last resort),
-     `util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` on its default ports (`:599-602`) and
-     `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down` (`fuser -k` on `:8052` by default, `:27`, `:84`). Guard every
-     process item 35 starts the same way before any reaper run; the trio's stop or restart is the owner's (O13)
-     (rounds 5 to 8, Lanes 16P-R5B, 16P-R6A, 16P-R6B, 16P-R7A, 16P-R7B, 16P-R8A and 16P-R8B).
+     writes for its probes: every reaper run whose `JUNIPER_EXP_RUN_ROOT` names that root, or is unset with `HOME`
+     set, reads it, and nothing ages it. A file under `/tmp/juniper-e2e` protects, at `f694a450`, only a run whose run
+     directory resolves there (`:89`; juniper-ml#2360, open, makes every run read it), and only until ten days after it
+     was last read or written, and the owner's directive of 2026-10-26 forbids writing one. Since 2026-10-26 19:26:55Z
+     the cascor and each leg is guarded (the two bullets above), which meets the rule's end. Before any run of the
+     reaper or of its callers, check, in the environment the run will have (its roots come from `JUNIPER_EXP_RUN_ROOT`,
+     `HOME`, `JUNIPER_E2E_RUN_DIR` and `TMPDIR`, `:88-89`, and its dry run prints none), each guard against
+     `ss -ltnpH`, and that `--dry-run` prints PROTECT for every Juniper server then up whose command line the filter
+     matches (`:161`), the trio's cascor, each leg and each process item 35 has started, and WOULD REAP for none of
+     them; repeat it before each pass of a caller that reaps more than once
+     (`util/ad-hoc/2026-08-10_ea_finish_cells.bash:50-52`). Its callers are the service-smoke and ui-test-author
+     skills' teardowns (`.claude/skills/service-smoke/SKILL.md:155-158`, `.claude/skills/ui-test-author/SKILL.md:100`)
+     and `util/ad-hoc/2026-08-10_ea_finish_cells.bash:52`. While the trio or a leg is up, run nothing that kills by
+     pattern or by port, which no guard stops: `util/kill_all_pythons.bash` (the two skills' last resort),
+     `util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` on its default ports (`:599-602`),
+     `util/isolated_stack.bash --up` on its default ports (it pre-checks only `:8211`, and a failed bring-up runs
+     `--down`, `:557-576`), `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down` (`fuser -k` on `:8052` by default, `:27`,
+     `:84`) and `util/ad-hoc/e2e_canopy_leg_restart.bash` (it stops the `:8051` listener by default, `:36`, `:50-70`);
+     and point no stack tool's run directory at a guard directory, where `util/ad-hoc/2026-09-08_cascor_leg_swap.bash`
+     and `util/ad-hoc/e2e_f039_relaunch_canopy.bash` kill the pid they find. Guard every process item 35 starts the same
+     way before any reaper run; the trio's stop or restart is the owner's (O13) (rounds 5 to 9, Lanes 16P-R5B, 16P-R6A,
+     16P-R6B, 16P-R7A, 16P-R7B, 16P-R8A, 16P-R8B and 16P-R9B).
    - **The trio's data service has aged out too.** It runs from `/tmp/juniper-e2e/.venv-data`
      (`util/isolated_stack.bash:116`, `:361-380`), which on 2026-10-26 held no file, its `bin/` gone with the rest,
      and `logs/juniper-data.log` was gone; the stack's comment (`:355-360`) records an earlier venv emptied the same
@@ -198,7 +231,8 @@ filing.
      says what a drive does about it (rounds 6 to 8, Lanes 16P-R6B, 16P-R7B and 16P-R8A).
 3. **Item 35** (the ledger's Phase 16 has its full text).
    - **Legs.** Run on legs serving the merge or canopy `main` (0.9.0 or later), every leg on dash 4.x.
-   - **The two commits.** For a comparison, use the merge and its parent (the four 2026-10-10 legs), or `main` and a
+   - **The two commits.** For a comparison, use the merge and its parent (the four 2026-10-10 legs' worktrees; a restarted leg is a new process, item 29),
+     or `main` and a
      pre-#731 tree, every leg on dash 4.x: any tree before canopy#760 has a floor that admits dash 3.x, which is inert
      (F-CANOPY-069). The service-mode legs `:8052` and `:8053` read the trio's data service, whose venv has aged out
      (item 29): fix before each run whether the drive needs juniper-data. If it does, run it on legs started for it
@@ -207,7 +241,7 @@ filing.
      dataset: a request that answers proves only the modules it loaded, and a created dataset is written into the
      trio's store under `/tmp/juniper-e2e/data` (`util/isolated_stack.bash:378`, `:604-607`), a write the parent's
      § Context A4 forbids a leg. Start every new leg or service with its run directory under the experiment root,
-     never under `/tmp` (the owner's directive, 2026-10-26) (rounds 7 and 8, Lanes 16P-R7B and 16P-R8B).
+     never under `/tmp` (the owner's directive, 2026-10-26) (rounds 7 and 8, Lanes 16P-R7B, 16P-R8A and 16P-R8B).
    - **What to drive:**
      - F-CANOPY-073: at least 5 selections per commit, on a page under the old 1 s tick and on a slower one;
      - F-CANOPY-070's bar and interaction harms;
@@ -216,8 +250,10 @@ filing.
      - a page above the stale bound;
      - cascor training, on a cascor of its own, never the trio's `:8202` (`util/isolated_stack.bash` defaults to the
        trio's ports: use a wrapper that refuses its defaults, the parent's § Context A1, and sets `JUNIPER_E2E_RUN_DIR`
-       to a fixed directory under the experiment root, where its pid files guard it from the reaper; A1's example,
-       `util/ad-hoc/2026-09-23_a_n2_stack.bash`, runs under a `/tmp` scratchpad, `:42`, `:49`, so not as it stands);
+       to a fixed directory of its own under the experiment root, where its pid files guard it from the reaper, never
+       `e2e-trio-2026-09-22` or `e2e-legs-2026-10-10`, whose pid files its `--down` would delete (`:608`), with ports
+       clear of the trio's and the legs'; it also starts its own data service and canopy; A1's example,
+       `util/ad-hoc/2026-09-23_a_n2_stack.bash`, runs under a `/tmp` scratchpad, `:42`, `:49-50`, so not as it stands);
      - F-CANOPY-071's cadence: the window view during training, and the manual's 5 s Slow Updates;
      - dash 4.4.1 and the 0.9.0 wheel itself installed with its lock, each in a venv of its own, never
        `JuniperCanopy1`, which the four 2026-10-10 legs serve from; and a second browser.
@@ -244,6 +280,7 @@ filing.
   `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/<session>/subagents/`.
 - **Gate G5.** `util/home_path_literal_check.py` runs in pre-commit and in CI. An archived probe that hard-codes the
   home directory fails it. Rewrite it with the rewrite script; do not raise the baseline.
+- **Gate G-TMP** (juniper-ml#2360, open on 2026-10-26): see Remaining step 1.
 - **Archived probes draw CodeQL threads.** Run `util/ad-hoc/2026-10-05_codeql_python_prescreen.py` on every `.py` in
   the PR, and fix with the Phase 16 fixer.
 - **Two Lane A chains.** Agree phase numbers, item numbers and finding ids before filing (turing files from
@@ -260,8 +297,8 @@ gh pr list --repo pcalnon/juniper-ml --head docs/canopy-e2e-phase16 --state all 
 python3 -B util/ad-hoc/e2e_finding_triage.py | tail -7    # 86 / 64 / 1 / 2 / 19, open P1 5, open P2 14; after Phase 17 records item 20, 86 / 65 / 1 / 2 / 18, open P1 4, open P2 14
 grep -c '^## Phase 1[67]' notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md   # 1 until Phase 17 lands
 git branch --list 'provenance/*' 'docs/canopy-e2e-phase1*'
-ss -ltnH | grep -E ':(8051|8052|8053|8058|8059|8101|8202) '
-head -qn1 ~/.local/state/juniper-experiments/e2e-trio-2026-09-22/*.pid ~/.local/state/juniper-experiments/e2e-legs-2026-10-10/*.pid   # 7 pids, each its port's listener (ss -ltnpH)
+ss -ltnpH | grep -E ':(8051|8052|8053|8058|8059|8101|8202) '   # each listener's pid
+grep -H . ~/.local/state/juniper-experiments/e2e-trio-2026-09-22/*.pid ~/.local/state/juniper-experiments/e2e-legs-2026-10-10/*.pid   # 7 guards, each its port's listener
 git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | grep -E 'pacer-731-merged|pre-731-main'
 ```
 
@@ -312,7 +349,7 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
     `2026-10-05_f058_watchdog_alias_replay.py`;
   - new: `2026-10-23_phase16_canopy_line_relocator.py`, `2026-10-24_phase16_home_path_literal_rewrite.py`,
     `2026-10-24_archive_phase16_lane_probes.py`, `2026-10-24_phase16_probes_codeql_fixes.py`, Phase 16's round
-    passes, its rounds' archived probes, and the orchestrator's four gate helpers
-    (`2026-10-26_phase16_orchestrator_*.py`).
+    passes, its rounds' archived probes, and the orchestrator's five gate helpers
+    (`2026-10-26_phase16_orchestrator_*.py`; the fifth, `…_precommit_files.py`, from round 8).
 - **Outside the repo,** in auto-memory: `project_canopy_e2e_validation_arc_2026-08-08.md` and its `MEMORY.md` line,
   updated after each round's freeze from round 2 on, and again at landing.

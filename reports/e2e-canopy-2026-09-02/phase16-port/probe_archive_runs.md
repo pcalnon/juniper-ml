@@ -2,7 +2,7 @@
 
 Each round of Phase 16's review (`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`, Phase 16,
 Consensus record) ran `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py` once (round 1 twice) to copy its lanes'
-own `.py` probes out of tmpfs, then `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round rN` on the copies.
+own `.py` probes out of the lanes' scratch (tmpfs to round 7), then `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round rN` on the copies.
 The archiver leaves out, by git blob id, every file equal to one in the blob listings it is given, and, with
 `--exclude`, every file under the lane paths it names: reconstructions and controls, which no listing can recognise,
 and extraction trees, most of whose files the listings would also have recognised (15,243 of round 2's 15,294
@@ -10,7 +10,7 @@ excluded, 18,365 of round 3's 18,463; round 4, Lane 16P-R4A). This file records 
 printed, so the left-out files can be accounted for after the lanes' scratch is gone.
 
 The blob listings were plain `git ls-tree -r <commit> --format='%(objectname) %(path)'` outputs, made in the
-session's scratch directory.
+session's scratch directory, and from round 8 in the worktree's gitignored `tmp/`.
 
 ## Round 1 (archived 2026-10-24, and again on 2026-10-25 to be fixed by the fixer's second version)
 
@@ -131,4 +131,27 @@ session's scratch directory.
 - **Not archived:** lane `b`'s bash control, `p01_worktree_remove_gc_control.bash` (the archiver takes `.py` only); its
   result is in the lane's report.
 - **Fixed:** 1 predicted alert in 1 file (0 `open()`, 0 import, 1 rename).
+- **Rewritten for G5:** six of lane `b`'s probes (`p02`, `p03`, `p04`, `p05`, `p06`, `p09`), whose scratch path, now
+  under the home directory, failed gate G5: 7 assignments, by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`;
+  each carries the marker line, and `--reverse` restores it as archived (recorded in round 9).
+- **Markers:** no probe holds a whole `detect-private-key` marker.
+
+## Round 9 (archived 2026-10-26)
+
+- **Lanes:** `a` = Lane 16P-R9A, `b` = Lane 16P-R9B.
+- **Blob listings:** round 8's, and juniper-ml `76d5f2c7`.
+- **Excludes:**
+  - lane `a`: `replay/*`, `frozen/*`, `before33/*`, `frozen_probes/*`, `tools/*`, `arch33/*`, `arch76/*`, `ext76/*`,
+    `extf694/*`, `ext_tar/*`, `mylistings/*`, `rebuild_stage_r8/*`, `triage/*`, `pass_r8.py`;
+  - lane `b`: `ext76/*`, `ext76_all/*`, `ext_f694/*`, `replay/*`, `dl_pr2360/*` (juniper-ml#2360's checker, baseline
+    and test, downloaded and not run), `pass_r8.py`, `archiver_76d.py`.
+- **Printed:** `TOTAL archive=21 left-out-copies=0 excluded=2203 refused=0`, of 2,224 files, as its dry run had.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 2,203 excluded, 2,202
+  are copies the listings recognise, and 1 is lane `a`'s reconstruction of round 8's fixer-edited `p08` as it was
+  before the fixer (`rebuild_stage_r8/`).
+- **Fixed:** 2 predicted alerts in 2 files (0 `open()`, 0 import, 2 rename).
+- **Rewritten for G5:** seven of lane `b`'s probes carried their scratch path's home-directory literal: six (`p01`,
+  `p02`, `p05`, `p06`, `p07`, `p08`) by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`, 6 assignments,
+  each with its marker line; and `p04`, whose literal is in a chained call the tool refuses, by hand, with a marker
+  line that gives the archived text.
 - **Markers:** no probe holds a whole `detect-private-key` marker.

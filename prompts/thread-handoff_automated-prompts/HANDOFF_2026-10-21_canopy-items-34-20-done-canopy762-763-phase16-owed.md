@@ -5,7 +5,7 @@
 > triage figures. Below, "80 / 63 / 1 / 2 / 14 until Phase 16" and "80 / 64 / 1 / 2 / 13 with 3 open P1" are
 > pre-Phase-16; these replace them: after Phase 16 the triage prints 86 / 64 / 1 / 2 / 19 (open P1 5, open P2 14), and
 > item 20 recorded FIXED makes it 86 / 65 / 1 / 2 / 18 (open P1 4, the fourth being F-CANOPY-019). The owner batch
-> gains O18. Phase 16 adds items 35 to 37, so a new item here is numbered from 38. Phase 13 states no rule that files
+> gains O18. Phase 16 adds items 35 to 37, so a new item here is numbered from 38, and a new finding id from F-CANOPY-074. Phase 13 states no rule that files
 > a finding only if it ships unfixed (Phase 16, F-CANOPY-071, "Phase 13's reading"); record item 34 on Phase 15's own
 > condition, "If it ships unfixed, file it". canopy#761's sentence never shipped. Item 5's trio venue for item 28 is
 > no longer owed: Phase 16's item 28 found its other venue met. Item 9: remove `sequential-coalescing-boot` with

@@ -8,11 +8,12 @@
 # Created     : 2026-10-24
 # Status      : ad-hoc — provenance copy of Phase 16's review lanes' probes; RETAINED as provenance (owner policy 2026-08-25)
 # ---------------------------------------------------------------------------
-"""Copy Phase 16's review lanes' own Python probes out of tmpfs into ``util/ad-hoc/``, one round at a time.
+"""Copy Phase 16's review lanes' own Python probes out of their scratch into ``util/ad-hoc/``, one round at a time.
 
 Phase 16 of ``notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`` rests in part on what its review
-lanes executed. Their scratch directories are tmpfs, which a reboot deletes, so each lane's own ``.py`` files are
-copied here with a provenance header, their content otherwise unchanged. This is
+lanes executed. To round 7 their scratch directories were tmpfs, which a reboot deletes; from round 8 they are the
+worktree's gitignored ``tmp/`` (the owner's 2026-10-26 directive), which ``git worktree remove`` deletes. So each
+lane's own ``.py`` files are copied here with a provenance header, their content otherwise unchanged. This is
 ``2026-10-10_archive_phase12_lane_probes.py``'s procedure with one change: the lanes' copies of repository files are
 left out by content, not by a hand-kept list.
 

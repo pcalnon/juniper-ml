@@ -17,9 +17,14 @@ directive that no file be written under ``/tmp``), and this archived form takes 
     TMPDIR=<repo>/tmp python3 util/ad-hoc/2026-10-26_phase16_orchestrator_precommit_files.py \\
         --paths <file of paths, one per line> --out <full output file> [--pre-commit /opt/miniforge3/bin/pre-commit]
 
-The path list is ``git diff --cached --name-only f694a450`` after ``git add -A``: pre-commit's ``--files`` skips
-untracked files. A hook's fix lands in the working tree, not the index, so re-add and re-run after one. Exit status is
-pre-commit's.
+The path list is ``git diff --cached --name-only f694a450`` after ``git add -A``, because that ``diff`` lists no
+untracked file (``--files`` itself checks paths as given; only ``--all-files`` reads ``git ls-files``). A hook's fix
+lands in the working tree, not the index, so re-add and re-run after one. Exit status is pre-commit's.
+
+Set ``SKIP=juniper-check-doc-links`` and run the link checker separately with the hook's arguments
+(``.pre-commit-config.yaml:264-284``) and ``--exclude tmp``: the hook walks the directory tree, not the paths it is
+given (``juniper-doc-tools/juniper_doc_tools/check_doc_links.py:191``), so the lanes' scratch under ``tmp/`` fails it.
+Round 8's run did so (round 9, Lanes 16P-R9A and 16P-R9B).
 """
 
 import argparse
