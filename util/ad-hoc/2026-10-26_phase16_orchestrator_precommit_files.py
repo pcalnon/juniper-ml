@@ -18,13 +18,15 @@ directive that no file be written under ``/tmp``), and this archived form takes 
         --paths <file of paths, one per line> --out <full output file> [--pre-commit /opt/miniforge3/bin/pre-commit]
 
 The path list is ``git diff --cached --name-only f694a450`` after ``git add -A``, because that ``diff`` lists no
-untracked file (``--files`` itself checks paths as given; only ``--all-files`` reads ``git ls-files``). A hook's fix
+untracked file (``--files`` itself checks paths as given; only ``--all-files`` reads ``git ls-files``), and because the
+gitleaks hook scans only the staged diff (``.pre-commit-config.yaml:312-326``; round 10, Lane 16P-R10B). A hook's fix
 lands in the working tree, not the index, so re-add and re-run after one. Exit status is pre-commit's.
 
 Set ``SKIP=juniper-check-doc-links`` and run the link checker separately with the hook's arguments
-(``.pre-commit-config.yaml:264-284``) and ``--exclude tmp``: the hook walks the directory tree, not the paths it is
-given (``juniper-doc-tools/juniper_doc_tools/check_doc_links.py:191``), so the lanes' scratch under ``tmp/`` fails it.
-Round 8's run did so (round 9, Lanes 16P-R9A and 16P-R9B).
+(``.pre-commit-config.yaml:264-284``) and ``--exclude tmp``: the hook is given no paths and walks the whole tree
+(``pass_filenames: false``, ``:285``; ``juniper-doc-tools/juniper_doc_tools/check_doc_links.py:191``, ``:437-438``), so
+the lanes' scratch under ``tmp/`` fails it. Round 8's run did so (round 9, Lanes 16P-R9A and 16P-R9B; round 10, Lane
+16P-R10A).
 """
 
 import argparse

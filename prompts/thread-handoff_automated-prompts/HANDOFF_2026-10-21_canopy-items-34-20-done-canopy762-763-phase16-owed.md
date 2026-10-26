@@ -9,7 +9,8 @@
 > a finding only if it ships unfixed (Phase 16, F-CANOPY-071, "Phase 13's reading"); record item 34 on Phase 15's own
 > condition, "If it ships unfixed, file it". canopy#761's sentence never shipped. Item 5's trio venue for item 28 is
 > no longer owed: Phase 16's item 28 found its other venue met. Item 9: remove `sequential-coalescing-boot` with
-> `git worktree remove` alone, and keep its branch, which, with turing's local `provenance/canopy-e2e-phase15-freezes`
+> `git worktree remove` alone, after copying any work-arc file in its ignored `tmp/` or `logs/` to a non-temporary directory
+> (the owner's ruling of 2026-10-26; Phase 16's round 10), and keep its branch, which, with turing's local `provenance/canopy-e2e-phase15-freezes`
 > (added 2026-10-25, by turing's reply; the parent's § Context A6), holds Phase 15's freezes (`6f933d07`, `f65541a5`,
 > `71417d33`), which Phase 15's Consensus record cites; their removal waits on O2 (the parent's § Context A6 lists
 > them since 2026-10-25). Land Phase 17 only after Phase 16 has merged, and build the ledger, the parent and the INDEX
@@ -119,7 +120,8 @@ F-CANOPY-065), with their own consensus rounds. Then items 18, 19 and 21 (canopy
    and `-f065` (copies; no `.git`), and the predecessor's `-f069` and `-f028`. Keep `-main-e30010c9` until item 27
    has run on it. The predecessor's worktree
    `sequential-coalescing-boot` still holds three local unsigned freeze commits: never push its branch; remove the
-   worktree with `git worktree remove` alone, never through
+   worktree with `git worktree remove` alone, after copying any work-arc file in its ignored `tmp/` or `logs/` to a
+   non-temporary directory (the owner's ruling of 2026-10-26; Phase 16's round 10), never through
    `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`, whose Step 10 deletes the branch, and keep
    the branch until O2 (the RENUMBERED note above). canopy deleted the fix branches on merge.
 10. Then the parent's items 5 and 7, and the owner batch O1–O17.

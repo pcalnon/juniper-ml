@@ -224,7 +224,9 @@ sessions' PRs. Name every referenced or changed document by filename.
 **A1 (F-CANOPY-059) traps.** `util/isolated_stack.bash` defaults to the trio's ports, so a bare `--down` kills the trio; use a wrapper that
 refuses defaults (`util/ad-hoc/2026-09-23_a_n2_stack.bash` refuses them, but hard-sets its run and project directories under a `/tmp`
 scratchpad, `:42`, `:49-50`, which the owner's 2026-10-26 directive forbids and the reaper never reads: copy it with both under
-`~/.local/state/juniper-experiments/<dir>`). End each replay (sidebar Reset Training, or cascor `/replay/control` stop);
+`~/.local/state/juniper-experiments/<dir>`, a directory of its own, never `e2e-trio-2026-09-22` or `e2e-legs-2026-10-10`, with 8052,
+8053, 8058 and 8059 added to its `FORBIDDEN_PORTS` (`:63`), and run it with `TMPDIR` an existing directory outside `/tmp` and `/var/tmp` of
+at most 75 characters (round 10 of Phase 16's review)). End each replay (sidebar Reset Training, or cascor `/replay/control` stop);
 check Start and Apply afterwards; read `/api/status`'s `fsm_status` and the Network Editor badge, because the status bar reads Stopped both
 during and after a replay.
 
@@ -508,21 +510,28 @@ data service's venv, which holds no file, so a third-party module the service ha
 re-runs its interpreter, and only a restart gives it a venv again. It still writes there (its data service runs in that directory, and its
 cascor's and canopy's logs grow in `logs/`, the cascor's past 505 MB on 2026-10-26), as the four legs do (`canopy-<port>.log`); the
 owner's directive of 2026-10-26 forbids any file under `/tmp`, so neither a pid file restored there nor an `x /tmp/juniper-e2e` line is an
-option. Only a stop, or a restart whose run directory is a fixed one under the experiment root and whose `TMPDIR` is outside `/tmp` and
-under 80 characters (else cascor's forkserver sockets fall back to `/tmp`), ends those writes: truncating or deleting a log ends nothing,
+option. Only a stop, or a restart whose run directory is a fixed one under the experiment root and whose `TMPDIR` names an existing directory
+it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters (Python skips a `TMPDIR` it cannot write and uses `/tmp`; cascor's
+forkserver socket is `len(TMPDIR) + 32` long and binds only up to 107, so from 76 characters the forkserver cannot start and from 80
+Python moves it to `/tmp`), ends those writes: truncating or deleting a log ends nothing,
 since each server writes through the descriptor its launch opened (the data service's `logs/juniper-data.log` is gone while it still
-serves). The choices: stop the trio; restart it so (a stop or a restart loses the cascor's in-memory network, "2/68/2" by the Lane A traps,
-which are unverified, and a resumed snapshot restores it without its metrics history); or let it write under `/tmp` until a named date or
-item. Stopping it also ends the cascor primary's freeze (P6, also unverified). Since 2026-10-26 19:26:55Z (after round 7's freeze,
+serves). The choices: stop the trio; restart it so; or let it write under `/tmp` until a named date or item. A stop or a restart loses the cascor's
+in-memory network ("2/68/2" by the Lane A traps, which are unverified and also say a resumed snapshot has no metrics history) and the
+service legs' backends (`:8052` and `:8053` read its `:8202` and `:8101`): after a stop they have none, after a restart a fresh cascor, so
+their drives no longer compare with 2026-10-10. A restart also loads the cascor, canopy and data checkouts as they are then
+(`util/isolated_stack.bash:86-88`, `:368`) and keeps the cascor primary's freeze; a stop ends it (P6, also unverified). The same question
+asks leave for the four legs to keep logging under `/tmp` until item 35's drives on them end, instead of their restart (item 29). Since 2026-10-26 19:26:55Z (after round 7's freeze,
 `33d3605e`) guard pid files under the experiment root, `~/.local/state/juniper-experiments/e2e-trio-2026-09-22/juniper-{data,cascor,canopy}.pid`,
 protect the cascor from every reaper run whose `JUNIPER_EXP_RUN_ROOT` names that root, or is unset with `HOME` set
 (`util/reap_pytest_orphans.bash:88`); the four legs have theirs under `…/e2e-legs-2026-10-10/`. A guard holds only while its pid is the
 listener's: a trio restarted outside `/tmp` is guarded only if its run directory is a fixed one under the experiment root or its new pids
 are written there. Run the reaper, or a caller, only once each guard matches its listener (`ss -ltnpH`) and its `--dry-run`, made in the
-run's own environment, protects every matching Juniper server, item 35's included, and reaps none, repeated before each pass of a caller
-that reaps more than once; while the trio or a leg is up, run nothing that kills by pattern or by port (`util/kill_all_pythons.bash`,
+run's own environment, prints PROTECT for every Juniper server its filter matches (the trio's cascor, the legs and item 35's own; one
+started as a bare `python` prints nothing) and WOULD REAP for none of them, repeated before each pass of a caller that reaps more than
+once, which runs one pass per invocation; while the trio or a leg is up, run nothing that kills by pattern or by port, except the owner's
+own stop or restart of the trio under this question (`util/kill_all_pythons.bash`,
 `util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` or `--up` on its default ports,
-`util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`) (rounds 5 to 9 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
+`util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`) (rounds 5 to 10 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
 consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
 archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
 limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,

@@ -131,9 +131,10 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
 - **Not archived:** lane `b`'s bash control, `p01_worktree_remove_gc_control.bash` (the archiver takes `.py` only); its
   result is in the lane's report.
 - **Fixed:** 1 predicted alert in 1 file (0 `open()`, 0 import, 1 rename).
-- **Rewritten for G5:** six of lane `b`'s probes (`p02`, `p03`, `p04`, `p05`, `p06`, `p09`), whose scratch path, now
-  under the home directory, failed gate G5: 7 assignments, by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`;
-  each carries the marker line, and `--reverse` restores it as archived (recorded in round 9).
+- **Rewritten for G5:** six of lane `b`'s probes (`p02`, `p03`, `p04`, `p05`, `p06`, `p09`), which failed gate G5,
+  five for their scratch path, now under the home directory, and `p03` for the turing transcript's path (`p06` also
+  for pre-commit's gitleaks binary): 7 assignments, by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`;
+  each carries the marker line, and `--reverse` restores it as archived (recorded in round 9; corrected in round 10).
 - **Markers:** no probe holds a whole `detect-private-key` marker.
 
 ## Round 9 (archived 2026-10-26)
@@ -150,8 +151,31 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   are copies the listings recognise, and 1 is lane `a`'s reconstruction of round 8's fixer-edited `p08` as it was
   before the fixer (`rebuild_stage_r8/`).
 - **Fixed:** 2 predicted alerts in 2 files (0 `open()`, 0 import, 2 rename).
-- **Rewritten for G5:** seven of lane `b`'s probes carried their scratch path's home-directory literal: six (`p01`,
-  `p02`, `p05`, `p06`, `p07`, `p08`) by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`, 6 assignments,
-  each with its marker line; and `p04`, whose literal is in a chained call the tool refuses, by hand, with a marker
-  line that gives the archived text.
+- **Rewritten for G5:** seven of lane `b`'s probes carried a home-directory literal, five their scratch path, `p01`
+  this worktree's root and `p04` the parent `Juniper/AGENTS.md`: six (`p01`, `p02`, `p05`, `p06`, `p07`, `p08`) by
+  `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`, 6 assignments, each with its marker line; and `p04`,
+  whose literal is in a chained call the tool refuses, by hand, with a marker line that gives the archived text
+  (corrected in round 10).
+- **Markers:** no probe holds a whole `detect-private-key` marker.
+
+## Round 10 (archived 2026-10-26)
+
+- **Lanes:** `a` = Lane 16P-R10A, `b` = Lane 16P-R10B.
+- **Blob listings:** round 9's, and juniper-ml `0f552d03`.
+- **Excludes:**
+  - lane `a`: `replay/*`, `frozen0f/*`, `src_f694/*`, `tree76/*`, `tree0f/*`, `arch0f/*`, `arch_all/*`, `full0f/*`,
+    `dl_pr2360/*` (juniper-ml#2360's files, downloaded), `archiver_0f.py`, `fixer_0f.py`, `g5check_0f.py`, `pass8.py`,
+    `pass9.py`, `precommit_helper_0f.py`, `prescreen_0f.py`, `rewrite_0f.py`, `triage_0f.py`;
+  - lane `b`: `f/*`, `dl_pr2360/*`, `replay/*`, `want/*`, `sockt/*`, `replay_pass_r9.py`, `cascor_constants_main.py`,
+    `cascor_constants_model_main.py`, `data_settings_main.py` (the last three downloaded from cascor's and
+    juniper-data's `main`).
+- **Printed:** `TOTAL archive=21 left-out-copies=0 excluded=8658 refused=0`, of 8,679 files, as its dry run had.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 8,658 excluded, 8,651
+  are copies the listings recognise, and 7 are downloads no listing holds: lane `a`'s four juniper-ml#2360 files
+  (`dl_pr2360/`) and lane `b`'s three from cascor's and juniper-data's `main`.
+- **Names:** lane `b`'s probes sit under its `probes/`, so they are archived as `2026-10-26_phase16_r10_b_probes_*.py`.
+- **Fixed:** 11 predicted alerts in 8 files (10 `open()`, 0 import, 1 rename). The twelfth, an `except` that only
+  passes (`empty-except`) in lane `b`'s `p09`, has no rule in the fixer, which refused the batch: its `pass` gained a
+  comment by hand, with a header line that says so, and the fixer then ran on the rest.
+- **G5:** no probe holds a home-directory literal (0 lines in 21 files).
 - **Markers:** no probe holds a whole `detect-private-key` marker.

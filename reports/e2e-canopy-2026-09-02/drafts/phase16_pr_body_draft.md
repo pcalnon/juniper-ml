@@ -16,8 +16,9 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - **Two Phase 1 findings no count had included:** F-CANOPY-016 is counted FIXED (canopy#658, #670), and F-CANOPY-019 as an open P1 (by the source at canopy `afed03f0`; item 37). §5.6.1 point 4's premise turns out to be false in the code as well.
 - **Triage**: 86 findings, 64 fixed, 1 accepted, 2 withdrawn, 19 open: 0 P0, 5 P1, 14 P2. New items 35–37 and O18.
 - **Provenance (the parent's § Context A6, O2).** A6 now lists the holders of every local-only commit the ledger cites, from Phase 6 to this phase. Phases 10 and 11's eleven freezes had been reflog-only since their branches were rebased; git's default gc would have expired their reflog entries from 2026-11-03 to 2026-11-07, and then pruned them. Two local refs on the Linux host, `provenance/canopy-e2e-phase10-freezes` and `provenance/canopy-e2e-phase11-freezes`, have held them since 2026-10-25. canopy's five reflog-only commits are past the 30-day expiry and have no hold (O2).
-- **The trio's files under `/tmp`** aged out with the verify legs': its pid files, so its cascor was reapable like the four legs, and its data service's venv. Since 2026-10-26 19:26:55Z, during the review's round 8, a guard pid file under the experiment root holds each of the trio's and the legs' listeners; the reaper, or a caller, runs only once each guard matches its listener and its `--dry-run`, in the run's own environment, protects every matching Juniper server, item 35's included, and reaps none.
-- **The trio and the legs still write under `/tmp`** (their logs), which the owner's directive of 2026-10-26 forbids. Only a stop, or a restart under the experiment root with a `TMPDIR` outside `/tmp` and under 80 characters, ends that: a leg's restart, with its own launch settings, is owed before item 35 uses it, and the trio's stop or restart is the owner's (O13). Nothing that kills by pattern or by port runs while the trio or a leg is up.
+- **The trio's files under `/tmp`** aged out with the verify legs': its pid files, so its cascor was reapable like the four legs, and its data service's venv. Since 2026-10-26 19:26:55Z, during the review's round 8, a guard pid file under the experiment root holds each of the trio's and the legs' listeners;
+  the reaper, or a caller, runs only once each guard matches its listener and its `--dry-run`, in the run's own environment, prints PROTECT for every Juniper server its filter matches, item 35's included, and WOULD REAP for none of them, repeated before each pass of a caller that reaps more than once.
+- **The trio and the legs still write under `/tmp`** (their logs), which the owner's directive of 2026-10-26 forbids. Only a stop, or a restart under the experiment root with an existing `TMPDIR` outside `/tmp` and `/var/tmp` of at most 75 characters, ends that: a leg's restart, with its recorded launch settings, is owed before item 35 uses it, and the trio's stop or restart is the owner's (O13). Nothing that kills by pattern or by port runs while the trio or a leg is up.
 - **Consensus**: _ROUNDS_.
 
 ## Files
@@ -30,7 +31,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
   - F-CANOPY-067's cadence;
   - a note under Phase 12's heading.
 - Handoffs:
-  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md` and `HANDOFF_2026-10-26_canopy-phase16-round8-next.md` (new; each SUPERSEDED by it);
+  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round8-next.md` and `HANDOFF_2026-10-26_canopy-phase16-round10-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
   - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, O13, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, A9's holds, the verification block's triage comment, the f054 row of its Dispositioned / closed items table, and in § Context A6 seven provenance rows, an amended one, a note of turing's holders, the `[VERIFIED]` tag after its table, and its `gc` note;
@@ -42,7 +43,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - `util/ad-hoc/`:
   - the 2026-10-10 instruments and run wrappers, passes, 182 lane probes and four review tools;
   - repairs to four census instruments (item 24's push-order comparison, T-apply's clamp record, and the shim's docstring);
-  - Phase 16's relocator, its G5 rewrite (83 probes: 70 of 2026-10-10 and 13 of rounds 8 and 9, one by hand; reversible), its probe archiver and CodeQL fixer, its round passes, its rounds' archived probes, and the orchestrator's five gate helpers.
+  - Phase 16's relocator, its G5 rewrite (83 probes: 70 of 2026-10-10 and 13 of rounds 8 and 9; the tool's 82 reversible by its `--reverse`, the one by hand by its marker line), its probe archiver and CodeQL fixer, its round passes, its rounds' archived probes, and the orchestrator's five gate helpers.
 
 Landed from the Linux host through the API as GitHub-signed commits (`util/ad-hoc/2026-09-24_push_phase9_signed_groups.py`, with the ledger alone and last). The local freeze commits stay unsigned and local.
 
