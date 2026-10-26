@@ -79,3 +79,17 @@ session's scratch directory.
 - **By content:** of the 2,249 excluded, 2,247 are copies the listings recognise, and 2 are lane `a`'s extractions of
   canopy's `dashboard_manager.py` at commits no listing covers (`v0.5.0`, `fbf01dff`).
 - **Fixed:** none; the prescreen predicted no alert.
+
+## Round 6 (archived 2026-10-26)
+
+- **Lanes:** `a` = Lane 16P-R6A, `b` = Lane 16P-R6B.
+- **Blob listings:** round 5's, and juniper-ml `78e5fd8f`, regenerated in the round-6 session's scratchpad; the
+  sixteen round 5 also used are byte-identical to its copies.
+- **Excludes:**
+  - lane `a`: `replay/*`, `after/*`, `before/*`, `ext/*`, `mylistings/*`, `triage/*`, `pass_r5.py`, `archiver.py`,
+    `fixer_78e5fd8f.py`, `reachability_tool.py`;
+  - lane `b`: `ext/*`, `out/*`, `sim/*`, `r5probes/*`.
+- **Printed:** `TOTAL archive=25 left-out-copies=0 excluded=2235 refused=0`, of 2,260 files, as its dry run had.
+- **By content:** all 2,235 excluded are copies the listings recognise.
+- **Fixed:** 2 predicted alerts in 2 files (0 `open()`, 1 import, 1 rename).
+- **Markers:** no probe holds a whole `detect-private-key` marker.

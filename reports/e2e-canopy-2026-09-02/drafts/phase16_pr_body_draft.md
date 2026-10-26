@@ -16,7 +16,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - **Two Phase 1 findings no count had included:** F-CANOPY-016 is counted FIXED (canopy#658, #670), and F-CANOPY-019 as an open P1 (by the source at canopy `afed03f0`; item 37). §5.6.1 point 4's premise turns out to be false in the code as well.
 - **Triage**: 86 findings, 64 fixed, 1 accepted, 2 withdrawn, 19 open: 0 P0, 5 P1, 14 P2. New items 35–37 and O18.
 - **Provenance (the parent's § Context A6, O2).** A6 now lists the holders of every local-only commit the ledger cites, from Phase 6 to this phase. Phases 10 and 11's eleven freezes had been reflog-only since their branches were rebased; git's default gc would have expired their reflog entries from 2026-11-03 to 2026-11-07, and then pruned them. Two local refs on the Linux host, `provenance/canopy-e2e-phase10-freezes` and `provenance/canopy-e2e-phase11-freezes`, have held them since 2026-10-25. canopy's five reflog-only commits are past the 30-day expiry and have no hold (O2).
-- **The trio's pid files** aged out of `/tmp` with the verify legs', so the trio's cascor is reapable until the owner rules (O13).
+- **The trio's files under `/tmp`** aged out with the verify legs': its pid files, so its cascor is reapable like the four legs, and its data service's venv. Until the owner rules (O13) and the legs are stopped, nothing may reap; the reaper runs only with `--dry-run`.
 - **Consensus**: _ROUNDS_.
 
 ## Files
@@ -29,14 +29,14 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
   - F-CANOPY-067's cadence;
   - a note under Phase 12's heading.
 - Handoffs:
-  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round-4 handoff `HANDOFF_2026-10-25_canopy-phase16-round4-next.md` (new; SUPERSEDED by it);
+  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md` and `HANDOFF_2026-10-25_canopy-phase16-round6-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
-  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, and in § Context A6 six provenance rows and its `gc` note;
+  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, O13, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, A9's holds, the verification block's triage comment, a row of its cleanup table, and in § Context A6 seven provenance rows, an amended one, a note of turing's holders and its `gc` note;
   - the P2 row of `HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md`.
 - `reports/e2e-canopy-2026-09-02/`:
   - `pacer-merged-live/`: the 2026-10-10 evidence, 38 files;
-  - `phase16-port/`: the re-derivation records, among them each round's probe-archive run;
+  - `phase16-port/`: the re-derivation records, among them each round's probe-archive run, and turing's 2026-10-25 freeze-check exchange;
   - the 2026-10-10 review's and Phase 16's briefs and verbatim reports, the 2026-10-10 review's PR body draft (`phase12_pr_body_draft.md`, bannered), and this PR body's draft.
 - `util/ad-hoc/`:
   - the 2026-10-10 instruments and run wrappers, passes, 182 lane probes and four review tools;

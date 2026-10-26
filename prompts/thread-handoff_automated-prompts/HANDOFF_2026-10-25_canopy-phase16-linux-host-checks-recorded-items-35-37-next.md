@@ -8,8 +8,8 @@ the scope of every round from round 2 on.
 **Parent**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md`, authoritative for P2.
 Its items 5 and 7, and the owner batch O1–O18, carry over.
 **Supersedes**: `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`,
-which both now carry a PORTED banner, and `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, the round-4 handoff
-this file's session wrote, which carries a SUPERSEDED banner.
+which both now carry a PORTED banner, and the two round handoffs, `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`
+and `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`, which each carry a SUPERSEDED banner.
 **Runs beside** turing's Lane A chain, which records items 34 and 20 as Phase 17:
 `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`, now carrying a RENUMBERED note.
 **Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-23) for this session's PR.
@@ -22,7 +22,8 @@ Continue P2 Lane A (the juniper-canopy E2E validation arc) on the Linux host fro
 (juniper-ml). Read it in full, then the parent `HANDOFF_2026-10-03_canopy-consolidated.md`. Run the verification
 commands first. Merge approval is not carried: ask before the first merge.
 
-1. If this session's Phase 16 PR has not merged, land it.
+1. If this session's Phase 16 PR has not merged, finish Phase 16's consensus rounds, then land it (Remaining,
+   step 1).
 2. Do item 29's housekeeping on this host, except the two canopy verify worktrees and their four legs, which item 35
    uses: remove those once its drives on them are done.
 3. Run item 35's drives on legs here, F-CANOPY-073's and F-CANOPY-070's harms first (F-CANOPY-070's "What is owed"
@@ -63,14 +64,17 @@ filing.
 **Remaining, in order:**
 
 1. **Land the PR** if it has not merged, once the last round in Phase 16's Consensus record changed no number,
-   disposition or owed action (§4 of the consensus procedure); until then run the next round as
-   `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`'s items 1 to 3 describe.
+   disposition or owed action (§4 of the consensus procedure); until then run each next round as
+   `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`'s steps 1 to 3 describe, with that round's number, the latest
+   freeze and new `lane16PR<N>*` briefs written from the previous round's, leaving out its one-time banner and
+   Supersedes edits (round 4 ran from `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`).
    - Find it with `gh pr list --repo pcalnon/juniper-ml --head docs/canopy-e2e-phase16 --state all`.
    - **If no PR exists**, land it first. Commit or move every untracked file: the push refuses a dirty tree. Never
      rebase or reset `docs/canopy-e2e-phase16`: its freezes are cited, and Phases 10 and 11's became reflog-only so
      (the parent's § Context A2 and A6). Check that `main`'s commits since `f694a450` touch none of this branch's
      paths (`gh api repos/pcalnon/juniper-ml/compare/f694a450...main --jq '.files[].filename'` against
-     `git diff --name-only f694a450 HEAD`; at 21:18Z on 2026-10-25, `main` at `f823b0b7`, 11 commits and 67 paths,
+     `git diff --name-only f694a450 HEAD`; the compare API lists at most 300 files, so past that fetch and compare
+     `git diff --name-only f694a450 origin/main`; at 21:18Z on 2026-10-25, `main` at `f823b0b7`, 11 commits and 67 paths,
      none shared; check again just before the push). If a path is shared, as when Phase 17 lands first, stop:
      rebuild each shared file from `origin/main` by replaying Phase 16's edits, as
      `util/ad-hoc/2026-10-20_phase15_rebuild_shared_files_for_landing.py` did, never by a rebase. Then:
@@ -87,9 +91,11 @@ filing.
      - message turing's Phase 17 session with the PR number, by SendMessage to the name `ListAgents` shows for it,
        and with what `main`'s copies do not yet say: Phase 17 lands only after this PR merges, its ledger, parent and
        INDEX built from `origin/main` after that merge (h1021's RENUMBERED note); h1021's item 9 now removes
-       `sequential-coalescing-boot` with `git worktree remove` alone and keeps its branch until O2; and the parent's
-       A2 now forbids rebasing a branch whose freezes the ledger cites. Ask for an acknowledgement: an unanswered
-       send is not agreement;
+       `sequential-coalescing-boot` with `git worktree remove` alone and keeps its branch until O2; the parent's
+       A2 now forbids rebasing a branch whose freezes the ledger cites; and A6 now records the branches and the four
+       turing-side refs, `provenance/canopy-e2e-phase12-freezes` to `-phase15-freezes`, that turing reported holding
+       Phases 12 to 15's freezes: ask it to keep them until O2. Ask for an acknowledgement: an unanswered send is not
+       agreement;
      - bring the PR up to date with `main`:
        `gh api -X PUT repos/pcalnon/juniper-ml/pulls/N/update-branch -f expected_head_sha=<head>`.
    - Then run `python3 util/wait_for_checks.py --pr N`; list the unresolved review threads, since a CodeQL thread
@@ -117,7 +123,7 @@ filing.
      its local freeze commits (`3050eaec`, `486e05ba` and each later round's) are on no remote, Phase 16's Consensus
      record cites them, and each round's pass replays from them. Do not run the procedure's Step 10 or
      `util/worktree_cleanup.bash` on it. Deleting it, or moving it under a `provenance/` ref, waits on O2: the
-     parent's § Context A6 lists it beside the freezes of Phases 9 to 15.
+     parent's § Context A6 lists it beside the local-only commits of Phases 6 to 15.
    - **Legs.** The four legs `:8052`, `:8053`, `:8058` and `:8059` were still up on 2026-10-25, but their pid files
      are gone: `/tmp` is aged at 10 days (`/usr/lib/tmpfiles.d/tmp.conf`), and they were written on 2026-10-10. So the
      launcher's `down <port>` prints "no pid file … nothing to stop" and exits 0 with the leg serving, and the
@@ -132,11 +138,23 @@ filing.
      16P-R5B).
    - **Never touch the trio** (`:8051`, `:8101`, `:8202`).
    - **The trio's pid files are gone too.** `util/isolated_stack.bash` wrote
-     `/tmp/juniper-e2e/juniper-{data,cascor,canopy}.pid` (`:380`, `:412`, `:522`) when it launched the trio on
-     2026-09-22, and `/tmp`'s age removed them with the legs'. Its cascor (`:8202`), started as `uvicorn` in
+     `/tmp/juniper-e2e/juniper-{data,cascor,canopy}.pid` (today's `:380`, `:412`, `:522`) when it launched the trio
+     on 2026-09-22, and `/tmp`'s age removed them with the legs'. Its cascor (`:8202`), started as `uvicorn` in
      `JuniperCascor1` and reparented to `systemd --user`, matches `util/reap_pytest_orphans.bash`'s candidate filter
-     (`:161`) and holds neither protection key, so a run of the reaper would kill it. Run the reaper only with
-     `--dry-run` until the owner (O13) has those pid files restored or rules on the trio (round 5, Lane 16P-R5B).
+     (`:161`) and holds neither protection key, so a run of the reaper would kill it (round 5, Lane 16P-R5B).
+   - **Nothing may reap while the trio or a leg is up.** The four legs are reapable on the same terms: each runs
+     `JuniperCanopy1`'s python (the launcher's `:113`), which the filter matches, under `systemd --user` with no pid
+     file. Until the owner rules on the trio (O13) and the legs are stopped, run the reaper only with `--dry-run`, and
+     run nothing that reaps: the service-smoke skill's teardown (`.claude/skills/service-smoke/SKILL.md:155-158`) and
+     `util/ad-hoc/2026-08-10_ea_finish_cells.bash:52` both do. A restored pid file does not end this: `/tmp` ages it
+     again after ten days, and the reaper reads `${JUNIPER_E2E_RUN_DIR:-${TMPDIR:-/tmp}/juniper-e2e}` (`:89`), so a
+     run with `TMPDIR` set elsewhere never sees it (rounds 5 and 6, Lanes 16P-R5B, 16P-R6A and 16P-R6B).
+   - **The trio's data service has aged out too.** It runs from `/tmp/juniper-e2e/.venv-data`
+     (`util/isolated_stack.bash:116`, `:361-380`). On 2026-10-26 that venv held no file and `logs/juniper-data.log` was
+     gone, the state the stack's own comment (`:355-360`) records for 2026-09-22. A dependency it has not yet imported
+     cannot load, and the stack's next `up` on its default run directory deletes the venv (`:361-363`). The
+     service-mode legs `:8052` and `:8053` read it (the demo legs `:8058` and `:8059` read `:9`): treat a data error on
+     either as possibly this (round 6, Lane 16P-R6B).
 3. **Item 35** (the ledger's Phase 16 has its full text).
    - **Legs.** Run on legs serving the merge or canopy `main` (0.9.0 or later), every leg on dash 4.x.
    - **The two commits.** For a comparison, use the merge and its parent (the four 2026-10-10 legs), or `main` and a
@@ -205,7 +223,8 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   `1c38266a`), and, since 2026-10-25 (round 4), `provenance/canopy-e2e-phase10-freezes` (`b2375a51`) and
   `provenance/canopy-e2e-phase11-freezes` (`da08f639`), which hold Phases 10 and 11's freezes (the parent's
   § Context A6).
-- **juniper-canopy.** `main` is `afed03f0`. The two 2026-10-10 verify worktrees remain.
+- **juniper-canopy.** `main` was `afed03f0` at the port, and is `da08414f` (canopy#764, gitleaks only) since
+  2026-10-25 22:35Z. The two 2026-10-10 verify worktrees remain.
 
 ## Changed by this session
 
@@ -217,13 +236,15 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   - F-CANOPY-067's cadence parenthesis;
   - a dated note under Phase 12's heading.
 - **Handoffs in `prompts/thread-handoff_automated-prompts/`:**
-  - this file (new), and `HANDOFF_2026-10-25_canopy-phase16-round4-next.md` (new; SUPERSEDED by this file);
+  - this file (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md` and
+    `HANDOFF_2026-10-25_canopy-phase16-round6-next.md` (new; each SUPERSEDED by this file);
   - PORTED banners on `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
     `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, both landing with this PR;
   - the RENUMBERED note and item 9 on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
-  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, the owner batch's header, the goal
-    statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, and in § Context A6 six
-    provenance rows and its `gc` note;
+  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, O13, the owner batch's header, the
+    goal statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, A9's holds, the verification
+    block's triage comment, a row of its cleanup table, and in § Context A6 seven provenance rows, an amended one, a
+    note of turing's holders and its `gc` note;
   - the P2 row of `HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md`.
 - **Under `reports/e2e-canopy-2026-09-02/`:**
   - `pacer-merged-live/` (38 files, with a dated banner on its README);

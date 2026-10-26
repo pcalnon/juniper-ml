@@ -307,17 +307,27 @@ worktree `…fix--f055-status-bar-running-guard--20260923-1425--ce78e0de` (prove
 | juniper-ml | local `provenance/canopy-e2e-phase11-freezes` at `da08f639` (the Linux host; added 2026-10-25, round 4). Before it, only reflogs held them: `docs/canopy-e2e-phase11`'s, rebased onto `d3971e10` 2026-10-08 (tip `786e8198`), and worktree `dreamy-fluttering-kite`'s HEAD | Phase 11's freezes `1b7cf44b`, `b3c54692`, `7af6a381`, `adcba49f`, `684d70bc`, `da08f639` |
 | juniper-ml | turing: worktrees `squishy-growing-breeze` (Phase 12) and `federated-stargazing-blanket` (Phase 13), and Phase 14's, which the ledger does not name (added 2026-10-25, round 4; not verified: none of these commits is on the Linux host) | Phase 12's `c626e847`, `190c896c`; Phase 13's `566cb72a`, `c741351c`, `10194b8c`, `369863cf`; Phase 14's `a77c1c54`, `68278cf9`, `f5ebf4e7` |
 
+**turing's holders** (its reply of 2026-10-25, `reports/e2e-canopy-2026-09-02/phase16-port/turing_messages_2026-10-25.md`;
+added in round 6 of Phase 16's review, not verified from the Linux host): branches hold all twelve of Phases 12 to 15's
+freezes above — turing's `docs/canopy-e2e-phase12` (#2263's head, not the Linux host's branch of that name), `docs/canopy-e2e-phase13`,
+`worktree-serialized-noodling-cray` (Phase 14's worktree is `serialized-noodling-cray`) and `worktree-sequential-coalescing-boot` — and
+so do turing's local refs `provenance/canopy-e2e-phase12-freezes` to `provenance/canopy-e2e-phase15-freezes`, each at its branch's tip.
+
 [VERIFIED 2026-10-03: canopy refs and reflog files read directly; juniper-ml `git branch -a --contains` from this worktree; none is on any
 origin branch.] **The threat is cleanup, and `gc` for every reflog-only row** (corrected 2026-10-25, round 4 of Phase 16's review, Lane
-16P-R4B): gc config is default, so any `git gc` that runs, including one `--auto` starts once `gc.auto`'s 6,700 loose objects or
+16P-R4B): gc config is default, so any `git gc` that runs, including one that `git gc --auto` starts once `gc.auto`'s 6,700 loose objects or
 `gc.autoPackLimit`'s 50 packs are exceeded, drops a reflog entry whose commit its ref's tip does not reach once the entry is 30 days
 old (`gc.reflogExpireUnreachable`), in every worktree, and can then prune the commit (round 5, Lane 16P-R5A). canopy's five
 reflog-only commits above are past that (their last entries are of 2026-09-10 and 2026-09-23/24) and have no hold; a hold is a local
-branch at each commit. Phases 10 and 11's, which it would have reached from 2026-11-03 to 2026-11-07, are held by the two
+branch at each commit (in juniper-canopy, `git branch provenance/canopy-e2e-<sha8> <sha>` for
+`eab7cf43c7e1b1ce85d48e55ac77e2c4b5118b18`, `78c057e23b09149add0b23ebfc4c0f852fe8f602`, `26bf27b3c0e191d43002f2efaf332fa5d1a72b8e`,
+`96e7b1050cfb2b21e4724cc96fc4a54383ece6ea` and `b07943d63bef8d9cb68a9e714e11efcc4dacb130`; round 6). Phases 10 and 11's, whose reflog
+entries it would have dropped from 2026-11-03, the last reaching them (the two rebases') on 2026-11-04 and 2026-11-07, are held by the two
 `provenance/` refs above. Removing a worktree
 deletes its HEAD reflog and `branch -d/-D` deletes the branch reflog. Options for the owner: push to a provenance ref per remote (e.g. `refs/provenance/canopy-e2e-phase9`, pointing at
 branch TIPS), keep a local ref, or accept loss. `util/ad-hoc/2026-09-24_ledger_cited_commit_reachability.py` (on main via #2096) reports
-BRANCH 29 / REFLOG-ONLY 4; its reflog upgrade is unvalidated. Also owner: the account's later actions (update-branches on ml#2066 and
+BRANCH 29 / REFLOG-ONLY 4 for its fixed list of 33 commits, which holds none of `eab7cf43`, `85415f3c` and `a967a5bd`
+(round 6); its reflog upgrade is unvalidated. Also owner: the account's later actions (update-branches on ml#2066 and
 data#434 23:16–23:17Z; ml#2045 disarm/re-arm 23:48Z; cascor-worker#196 merge 01:21:37Z; #676's CI re-run 01:22:32Z; ml#2045 draft/ready
 03:04–03:05Z, all 09-23/24) and the ratings on plan §6.3 (`notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md:357-360`):
 F-056/057 P1, F-059 P0, against F-014's P1 precedent.
@@ -342,7 +352,8 @@ before each write. The canopy E2E entry is this path's (F22: there are no "ACTIV
 
 **A9 (cleanup, gated on A6).** Each repo's `notes/WORKTREE_CLEANUP_PROCEDURE_V2.md` (juniper-ml:
 `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`). Eligible now: canopy `…control--main--20260923-1423--3a6dea95`
-(detached). Hold until A6 is answered: `…fix--idle-cuts-round3-wording--20260923-2238--e9053227`, `…perf--idle-dispatch-cuts-v2--20260923-1418--3a6dea95`,
+(detached). Hold until A6 is answered: `…fix--f035-metrics-store-running-guard--20260910-0459--8cfb29ac` (its HEAD reflog and its branch's
+hold `eab7cf43`; round 6 of Phase 16's review), `…fix--idle-cuts-round3-wording--20260923-2238--e9053227`, `…perf--idle-dispatch-cuts-v2--20260923-1418--3a6dea95`,
 `…perf--idle-dispatch-cuts--20260923-0830--723ee812`, `…fix--f054-replay-block-clientside--20260923-0036--2f973ca2`; juniper-ml
 `graceful-sprouting-panda`, `squishy-dancing-moth` (owner-run, C1). Also hold until A6 is answered: `bubbly-meandering-pie` (the combined session; its draft is
 superseded by this file), and `lively-humming-pixel` and `partitioned-twirling-stream` (earlier Phase 7/8 sessions; the latter's branch is
@@ -487,8 +498,12 @@ vs merge order (exclude the four PRs / fix-forward / preflight-warns). O8 wave 3
 branch (item 4 of `HANDOFF_2026-09-22_canopy-selection-four-decisions-shipped-residue-is-owner-scoped.md` § B); record the choice in that persistence design. O9 Y7 (C2). O10 token rotation: `HF_TOKEN` and `JUNIPER_ML_PYPI` /
 `JUNIPER_ML_TEST_PYPI` (leaked into agent transcripts; status unknown). O11 retain or retire the ad-hoc signed-commit driver copies (promoted in
 juniper-ml#2036; `…queue-drained.md:36`). O12 make recurrence's `Settings` case-sensitive (`S/main/handoff_v4.md:54`). O13 who may stop the
-trio and who pulls primaries under the freeze, and whether to restore the trio's pid files, which `/tmp` aged out (its cascor is
-reapable until then; round 5 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
+trio and who pulls primaries under the freeze, and what to do about its files under `/tmp/juniper-e2e`, which `/tmp`'s 10-day age keeps
+removing: its pid files are gone, so its cascor is reapable, like the four 2026-10-10 legs, and its data service's venv holds no file,
+so a dependency it has not yet imported cannot load. A restored file ages out again unless that directory is excluded from aging (an
+`x /tmp/juniper-e2e` line in `/etc/tmpfiles.d/`) or the trio is restarted outside `/tmp`, and it protects only a reaper run whose run
+directory resolves to `/tmp/juniper-e2e` (`util/reap_pytest_orphans.bash:89`). Until then run the reaper only with `--dry-run`, and
+nothing that reaps (rounds 5 and 6 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
 consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
 archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
 limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,
