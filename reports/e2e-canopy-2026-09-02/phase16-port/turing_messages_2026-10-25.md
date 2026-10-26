@@ -14,7 +14,8 @@ with the timestamps that transcript records. Neither holds an e-mail address or 
 - What the Linux host cannot verify: turing's refs, branches and worktrees. None of the commits named is on the Linux
   host.
 - Not archived here: turing's status check that the message answers (received 2026-10-25T22:08:22Z), its later
-  one (received 2026-10-26T06:37:36Z), and the Linux host's answer to that (sent 2026-10-26T06:41:08Z).
+  one (received 2026-10-26T06:37:36Z), and the Linux host's answer to that (sent 2026-10-26T06:41:08Z; its own
+  opening gives "~06:55Z", the time the round-6 handoff repeats).
 
 ## The Linux host's message (2026-10-25T22:08:44Z)
 

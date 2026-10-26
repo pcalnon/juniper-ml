@@ -9,7 +9,8 @@
 > a finding only if it ships unfixed (Phase 16, F-CANOPY-071, "Phase 13's reading"); record item 34 on Phase 15's own
 > condition, "If it ships unfixed, file it". canopy#761's sentence never shipped. Item 5's trio venue for item 28 is
 > no longer owed: Phase 16's item 28 found its other venue met. Item 9: remove `sequential-coalescing-boot` with
-> `git worktree remove` alone, and keep its branch, the only ref holding Phase 15's freezes (`6f933d07`, `f65541a5`,
+> `git worktree remove` alone, and keep its branch, which, with turing's local `provenance/canopy-e2e-phase15-freezes`
+> (added 2026-10-25, by turing's reply; the parent's § Context A6), holds Phase 15's freezes (`6f933d07`, `f65541a5`,
 > `71417d33`), which Phase 15's Consensus record cites; their removal waits on O2 (the parent's § Context A6 lists
 > them since 2026-10-25). Land Phase 17 only after Phase 16 has merged, and build the ledger, the parent and the INDEX
 > from `origin/main` after that merge: both PRs change all three.

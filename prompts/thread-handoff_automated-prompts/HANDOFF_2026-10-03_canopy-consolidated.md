@@ -309,11 +309,11 @@ worktree `…fix--f055-status-bar-running-guard--20260923-1425--ce78e0de` (prove
 
 **turing's holders** (its reply of 2026-10-25, `reports/e2e-canopy-2026-09-02/phase16-port/turing_messages_2026-10-25.md`;
 added in round 6 of Phase 16's review, not verified from the Linux host): branches hold all twelve of Phases 12 to 15's
-freezes above — turing's `docs/canopy-e2e-phase12` (#2263's head, not the Linux host's branch of that name), `docs/canopy-e2e-phase13`,
+freezes above — turing's local `docs/canopy-e2e-phase12` (named like #2263's head, whose commits hold neither freeze; not the Linux host's branch of that name), `docs/canopy-e2e-phase13`,
 `worktree-serialized-noodling-cray` (Phase 14's worktree is `serialized-noodling-cray`) and `worktree-sequential-coalescing-boot` — and
 so do turing's local refs `provenance/canopy-e2e-phase12-freezes` to `provenance/canopy-e2e-phase15-freezes`, each at its branch's tip.
 
-[VERIFIED 2026-10-03: canopy refs and reflog files read directly; juniper-ml `git branch -a --contains` from this worktree; none is on any
+[VERIFIED 2026-10-03, for the table's rows of that date: canopy refs and reflog files read directly; juniper-ml `git branch -a --contains` from this worktree; none is on any
 origin branch.] **The threat is cleanup, and `gc` for every reflog-only row** (corrected 2026-10-25, round 4 of Phase 16's review, Lane
 16P-R4B): gc config is default, so any `git gc` that runs, including one that `git gc --auto` starts once `gc.auto`'s 6,700 loose objects or
 `gc.autoPackLimit`'s 50 packs are exceeded, drops a reflog entry whose commit its ref's tip does not reach once the entry is 30 days
@@ -499,11 +499,15 @@ branch (item 4 of `HANDOFF_2026-09-22_canopy-selection-four-decisions-shipped-re
 `JUNIPER_ML_TEST_PYPI` (leaked into agent transcripts; status unknown). O11 retain or retire the ad-hoc signed-commit driver copies (promoted in
 juniper-ml#2036; `…queue-drained.md:36`). O12 make recurrence's `Settings` case-sensitive (`S/main/handoff_v4.md:54`). O13 who may stop the
 trio and who pulls primaries under the freeze, and what to do about its files under `/tmp/juniper-e2e`, which `/tmp`'s 10-day age keeps
-removing: its pid files are gone, so its cascor is reapable, like the four 2026-10-10 legs, and its data service's venv holds no file,
-so a dependency it has not yet imported cannot load. A restored file ages out again unless that directory is excluded from aging (an
-`x /tmp/juniper-e2e` line in `/etc/tmpfiles.d/`) or the trio is restarted outside `/tmp`, and it protects only a reaper run whose run
-directory resolves to `/tmp/juniper-e2e` (`util/reap_pytest_orphans.bash:89`). Until then run the reaper only with `--dry-run`, and
-nothing that reaps (rounds 5 and 6 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
+removing. Its pid files are gone, so its cascor is reapable, like the four 2026-10-10 legs. Its data service's venv holds no file, so a
+third-party module the service has not yet imported cannot load, nor can anything that re-runs its interpreter; only restarting the data
+service refills it. A guard pid file under the experiment root (`~/.local/state/juniper-experiments/<dir>/`,
+`util/reap_pytest_orphans.bash:88`), as `util/soak_run_probe.py` writes for its probes, protects the cascor from every reaper run, never
+ages, and needs no root and no restart. A file restored to `/tmp/juniper-e2e` protects only a run whose run directory resolves there
+(`:89`), and ages out ten days after it was last read or written unless an `x /tmp/juniper-e2e` line in `/etc/tmpfiles.d/` excludes the
+directory. A trio restarted outside `/tmp` is guarded only if its run directory is under the experiment root. Until the cascor and each
+leg is stopped or so guarded, run the reaper only with `--dry-run`, and nothing that reaps; while the trio or a leg is up, run nothing
+that kills by pattern (`util/kill_all_pythons.bash`, `util/juniper_worker_kill.bash`) (rounds 5 to 7 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
 consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
 archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
 limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,

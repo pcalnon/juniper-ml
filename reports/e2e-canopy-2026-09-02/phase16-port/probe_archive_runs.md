@@ -93,3 +93,19 @@ session's scratch directory.
 - **By content:** all 2,235 excluded are copies the listings recognise.
 - **Fixed:** 2 predicted alerts in 2 files (0 `open()`, 1 import, 1 rename).
 - **Markers:** no probe holds a whole `detect-private-key` marker.
+
+## Round 7 (archived 2026-10-26)
+
+- **Lanes:** `a` = Lane 16P-R7A, `b` = Lane 16P-R7B.
+- **Blob listings:** round 6's, and juniper-ml `9c285e55`.
+- **Excludes:**
+  - lane `a`: `replay/*`, `before/*`, `after/*`, `ext/*`, `frozen_probes/*`, `rebuild_prefix/*`, `triage/*`,
+    `pass_r6.py`;
+  - lane `b`: `out/*`, `mdlint/*`, `gl/*`.
+- **Printed:** `TOTAL archive=20 left-out-copies=0 excluded=256 refused=0`, of 276 files, as its dry run had.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 256 excluded, 254 are
+  copies the listings recognise, and 2 are lane `a`'s reconstructions (`rebuild_prefix/`) of round 6's two
+  fixer-edited probes as they were before the fixer.
+- **Fixed:** 9 predicted alerts in 6 files (8 `open()`, 1 import, 0 rename).
+- **Markers:** no probe holds a whole `detect-private-key` marker; `2026-10-26_phase16_r7_a_p08_markers.py` builds each
+  from parts.

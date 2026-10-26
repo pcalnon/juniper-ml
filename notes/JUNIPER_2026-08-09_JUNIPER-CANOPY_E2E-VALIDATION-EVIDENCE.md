@@ -14488,8 +14488,9 @@ before it, in the 2026-10-08 wrapper's docstring.
       lane read an earlier snapshot.
     - Its NIT 5: a table row over 512 characters in a directory no gate reads, beside two rows already over.
     - Its NIT 6: a split row at the ledger's `:3584`, on `main` before this branch and outside this phase.
-    - Lane 16P-R5B's NIT 9: the comma inside the fixer's header list, which people read and no tool parses; changing
-      it now would give the archived probes' headers two forms (reason added in round 6).
+    - Lane 16P-R5B's NIT 9: the comma inside the fixer's header list, which no review tool parses (only lanes' probes
+      have, and Lane 16P-R4A's miscounted it); changing it now would give the archived probes' headers two forms
+      (reason added in round 6, corrected in round 7).
     - Lane 16P-R5B's MAJOR 2's interim holds in canopy: no canopy write is made without the owner's yes, so they wait
       on O2 (recorded in round 6, which gives the five commits' full ids in the `gc` note). Its NIT 2 was taken for
       the last date only (round 6 gives the rest).
@@ -14503,8 +14504,8 @@ before it, in the 2026-10-08 wrapper's docstring.
   `lane16PR6{A,B}_phase16_port_brief.md`). The reports, verbatim, are in
   `reports/e2e-canopy-2026-09-02/consensus/2026-10-26_validator_reports_phase16_port_round6.md`.
   - **Lane 16P-R6A** (replay and re-derivation of round 5's pass, records and probes): SOUND-WITH-FIXES, one MAJOR,
-    seven MINORs and seven NITs. The pass replays byte for byte, its figures re-derive, and round 5's 21 probes
-    rebuild from their sources.
+    seven MINORs and seven NITs. The pass replays byte for byte, almost every figure it adds re-derives, and
+    round 5's 21 probes rebuild from their sources.
   - **Lane 16P-R6B** (adversarial on round 5's changes, the provenance refs, the trio and the landing):
     SOUND-WITH-FIXES, two MAJORs, seven MINORs and nine NITs. Round 5's findings were answered, and A6 is complete on
     the Linux host's evidence.
@@ -14531,7 +14532,9 @@ before it, in the 2026-10-08 wrapper's docstring.
       reason and two partial takes (both lanes);
     - the new handoff: its goal statement's stop condition, the next round's recipe, the compare API's 300-file cap,
       O2's range, the trio's pid-file lines dated, canopy `main`'s move to `da08414f`, its Changed list and the PR
-      body draft's Files list, and the round-6 handoff in its Supersedes line (both lanes); and wording.
+      body draft's Files list, and the round-6 handoff in its Supersedes line (both lanes); and wording;
+    - a record Lane 16P-R6A's NIT 3 asked for: round 5's substitution for the cleanup row (Lane 16P-R5B's MAJOR 2) sits
+      under the comment of the one before it (moved here from Not taken in round 7, Lane 16P-R7B's NIT 1).
   - **Not taken:**
     - Lane 16P-R6A's NIT 6: a line over 512 characters in the PR body draft, which no gate reads; a PR body has no
       line limit.
@@ -14540,12 +14543,56 @@ before it, in the 2026-10-08 wrapper's docstring.
       records.
     - Lane 16P-R6B's NIT 1 in `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, which is superseded; the ledger's
       two are fixed.
-    - Lane 16P-R6A's NITs 3 and 4 as edits, since round 5's pass is a record: its substitution for the cleanup row
-      (Lane 16P-R5B's MAJOR 2) sits under the comment of the one before it, and its docstring's "the empty run
-      directory" means empty of pid files.
+    - Lane 16P-R6A's NIT 4 as an edit, since round 5's pass is a record: its docstring's "the empty run directory"
+      means empty of pid files.
   - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
   - **Round 6 changed owed actions** (the reaper rule, O13 and A9's holds), so §4 of the consensus procedure requires
     round 7.
+- **Round 7** (2026-10-26): two lanes on the frozen local commit `9c285e55`, briefed on round 6's pass and what came
+  with it only (`reports/e2e-canopy-2026-09-02/drafts/lane16PR7_common_brief.md` and
+  `lane16PR7{A,B}_phase16_port_brief.md`). The reports, verbatim, are in
+  `reports/e2e-canopy-2026-09-02/consensus/2026-10-26_validator_reports_phase16_port_round7.md`.
+  - **Lane 16P-R7A** (replay and re-derivation of round 6's pass, records and probes): SOUND-WITH-FIXES, one MAJOR,
+    seven MINORs and six NITs. The pass replays byte for byte, the turing record matches its transcript character for
+    character, and round 6's 25 probes rebuild from their sources.
+  - **Lane 16P-R7B** (adversarial on round 6's changes: the reaper rule, the trio, the holders and the landing):
+    SOUND-WITH-FIXES, two MAJORs, five MINORs and eight NITs. Round 6 answered all of round 6's findings, and A9 holds
+    every canopy worktree A6 names as a holder.
+  - Their own probes are archived as `util/ad-hoc/2026-10-26_phase16_r7_{a,b}_*.py` (20 files: 13 and 7); the 9 CodeQL
+    alerts the prescreen predicted on them are fixed (8 `open()`, 1 import).
+  - **What round 7 changed** (`util/ad-hoc/2026-10-26_phase16_ledger_round7_corrections.py`, with the orchestrator's
+    four gate helpers archived outside it; each re-derived by the orchestrator before it was applied):
+    - the reaper rule now ends on protection, not on a ruling: for the trio's cascor (the owner's, O13) and each leg, a
+      stop or a guard pid file under the experiment root, which every reaper run reads, whatever `TMPDIR` is, and
+      `/tmp` never ages. Its callers wait on it, the ui-test-author skill's teardown among them, and what kills by
+      pattern (`util/kill_all_pythons.bash`, `util/juniper_worker_kill.bash`) waits while the trio or a leg is up. The
+      parent's O13, which ended the rule on the owner's answer alone, now agrees (Lane 16P-R7A's MAJOR 1 and MINORs 1
+      and 2, Lane 16P-R7B's MAJOR 1 and MINOR 1);
+    - item 29: the canopy verify worktrees go by `git worktree remove` alone, since the cleanup procedure's fetch and
+      Phase 7 pull reach the canopy primary the trio's canopy runs from (Lane 16P-R7B's MAJOR 2), and the legs' guard
+      files go under the experiment root, out of reach of `/tmp`'s age and the trio's `down` (Lane 16P-R7B's MINOR 4);
+    - the data venv: what can still load, and item 35's check before a drive that needs juniper-data (Lane 16P-R7B's
+      MINOR 2, Lane 16P-R7A's NIT 2);
+    - h1021's RENUMBERED note, which turing's provenance ref made false (Lane 16P-R7B's MINOR 3); the round handoffs'
+      banners and the next-round recipe, with the rounds each handoff ran (Lane 16P-R7A's MINOR 6, Lane 16P-R7B's NIT
+      7);
+    - the orchestrator's gate helpers, archived under `util/ad-hoc/` (Lane 16P-R7B's MINOR 5);
+    - round 5's and 6's records (Lane 16P-R7A's MINOR 4 and NIT 1, Lane 16P-R7B's NIT 1); the port README's table (Lane
+      16P-R7A's MINOR 5); A6's paragraph of turing's holders and the tag above it (Lane 16P-R7A's MINOR 7, Lane
+      16P-R7B's NITs 4 and 5); turing's address and the second message's two times (Lane 16P-R7B's NITs 6 and 8, Lane
+      16P-R7A's NIT 5); the closed-items table's name (Lane 16P-R7B's NIT 2); and wording (Lane 16P-R7A's NITs 3 and
+      4).
+  - **Not taken:**
+    - Lane 16P-R7A's MINOR 3 and Lane 16P-R7B's NIT 3: `/usr/lib/tmpfiles.d/tmp.conf` reads `q /tmp 1777 root root
+      10d`, lowercase, by its bytes on 2026-10-26; the `Q` both lanes quote is the stack's comment's (`:356`).
+    - Lane 16P-R7A's NIT 6 as edits, since round 6's pass is a record: its Supersedes comment names the round-6
+      handoff's step 3, not a lane; its PR body draft's turing-exchange line sits under a comment naming lanes that did
+      not raise it; and its record took Lane 16P-R6B's NIT 7 in Lane 16P-R6A's NIT 2's form without saying so.
+    - Lane 16P-R7B's NIT 4 in its proposed form: the paragraph stays beside the table it annotates, and the tag after
+      it now names the rows it verified.
+  - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
+  - **Round 7 changed owed actions** (the reaper rule's end, O13's options and item 29's canopy removal), so §4 of the
+    consensus procedure requires round 8.
 
 ### Matrix effect and counts
 
@@ -14634,18 +14681,24 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
   remains. It also covers:
   - the two canopy verify worktrees of 2026-10-10, `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887`
     and `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`, and the four legs that serve from them
-    (`:8052`, `:8053`, `:8058`, `:8059`), once item 35's drives have been run there or moved elsewhere. The legs' pid
-    files have aged out of `/tmp`, so the launcher's `down` cannot stop them and the reaper's pid-file key no longer
-    protects them. Before item 35 uses them, or before stopping them, write each listener's pid back to
-    `/tmp/juniper-e2e/canopy-<port>.pid`, only after confirming its working directory is its verify worktree's `src/`
-    (`:8052` and `:8058` the merge's, `:8053` and `:8059` the parent's), and within ten days of its use, since `/tmp`
-    ages it too; stop a leg only by that pid (rounds 4 and 5, Lanes 16P-R4B, 16P-R5A and 16P-R5B). The trio's pid
-    files aged out with them, so its cascor (`:8202`), like the four legs, matches the reaper's candidate filter with
-    neither protection key, and its data service's venv under `/tmp/juniper-e2e` holds no file. Until the owner rules
-    on the trio (O13) and the legs are stopped, run the reaper only with `--dry-run` and run nothing that reaps (the
-    service-smoke skill's teardown does). A restored pid file protects only a reaper run whose run directory is
-    `/tmp/juniper-e2e` (the reaper's `:89`), and only for ten days (rounds 5 and 6, Lanes 16P-R5B, 16P-R6A and
-    16P-R6B);
+    (`:8052`, `:8053`, `:8058`, `:8059`), once item 35's drives have been run there or moved elsewhere. Remove each
+    worktree with `git worktree remove` alone, run in juniper-canopy, never through the cleanup procedure, whose fetch
+    and Phase 7 pull reach the canopy primary the trio's canopy runs from (O13's to pull) and can start `git gc --auto`
+    while canopy's five reflog-only commits have no hold (O2; round 7, Lane 16P-R7B). The legs' pid files have aged
+    out of `/tmp`, so the launcher's `down` cannot stop them and the reaper's pid-file key no longer protects them.
+    Before item 35 uses them, or before stopping them, write each listener's pid to a guard file under the experiment
+    root, `~/.local/state/juniper-experiments/e2e-legs-2026-10-10/canopy-<port>.pid`, only after confirming its working
+    directory is its verify worktree's `src/` (`:8052` and `:8058` the merge's, `:8053` and `:8059` the parent's), and
+    stop a leg only by that pid, with the launcher's `down` and `CANOPY_VERIFY_RUN_DIR` set to that directory. A file
+    there never ages and every reaper run reads it; one under `/tmp/juniper-e2e` ages out, is read only by a run whose
+    run directory resolves there (the reaper's `:89`), and is deleted by the trio's own `down`
+    (`util/isolated_stack.bash:608`) (rounds 4 to 7, Lanes 16P-R4B, 16P-R5A, 16P-R5B and 16P-R7B). The trio's pid files
+    aged out with them, so its cascor (`:8202`), like the legs, matches the reaper's candidate filter with neither
+    protection key, and its data service's venv under `/tmp/juniper-e2e` holds no file. Until the cascor and each leg
+    is stopped or guarded (the cascor's guard is the owner's, O13), run the reaper only with `--dry-run`, and none of
+    its callers (the service-smoke and ui-test-author skills' teardowns, `util/ad-hoc/2026-08-10_ea_finish_cells.bash`);
+    while the trio or a leg is up, run nothing that kills by pattern (`util/kill_all_pythons.bash`,
+    `util/juniper_worker_kill.bash`) (rounds 5 to 7, Lanes 16P-R5B, 16P-R6A, 16P-R6B, 16P-R7A and 16P-R7B);
   - this phase's juniper-ml worktree `distributed-giggling-clarke`, after the merge, with `git worktree remove` alone,
     run from the main checkout by a session started there or by the owner: keep every local `provenance/*` ref (A6
     lists three on the Linux host), and the local branch `docs/canopy-e2e-phase16`, the only ref holding this phase's
@@ -14690,7 +14743,10 @@ New items:
     - **The 0.9.0 wheel itself**, installed with its lock on a demo leg: a wheel can differ from its tree
       (canopy#631), and no check has run one.
     - **Environments.** Install dash 4.4.1, or the wheel with its lock, into a venv of its own, never
-      `JuniperCanopy1`, which the four 2026-10-10 legs serve from; Phase 14 kept each dash in a venv of its own.
+      `JuniperCanopy1`, which the four 2026-10-10 legs serve from; Phase 14 kept each dash in a venv of its own. The
+      service-mode legs `:8052` and `:8053` read the trio's data service, whose venv has aged out (item 29): fix before
+      each run whether the drive needs juniper-data, and if it does, check that a dataset request answers, or point the
+      leg at a data service of its own (round 7, Lane 16P-R7B).
 36. **canopy's text owed by the pacer's measurements** (the 10-10 records' item 29). canopy#731's texts shipped in
     canopy 0.9.0, so their corrections belong in the next release, its CHANGELOG correcting the `[0.9.0]` entry; the
     manual's sentences are older (every release since at least 0.5.0). Phase 9's item 13 owes a neighbouring correction

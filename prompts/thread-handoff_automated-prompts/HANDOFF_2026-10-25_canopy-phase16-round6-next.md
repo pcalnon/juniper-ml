@@ -2,7 +2,7 @@
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and, as this file's Scope line says, supersedes it once that PR merges; h1025's Supersedes
-> line names this file. A later session ran round 6 from this file on 2026-10-26 (Phase 16's Consensus record, in
+> line names this file. A later session ran rounds 6 and 7 from this file on 2026-10-26 (Phase 16's Consensus record, in
 > `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Each later round follows this file's steps
 > 1 to 3 as h1025's Remaining step 1 says; the landing and the work after it are h1025's.
 
