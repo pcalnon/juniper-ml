@@ -117,7 +117,9 @@ F-CANOPY-065), with their own consensus rounds. Then items 18, 19 and 21 (canopy
    (item 34) and #763 (F-CANOPY-065). Item 34 no longer holds it. PyPI's canopy 0.9.0 (2026-10-17) has none of them.
    Check with `gh release list --repo pcalnon/juniper-canopy --limit 2`.
 9. **Cleanup on turing**, after Phase 16 has cited them: the trees `~/.local/state/juniper/turing-e2/trees/juniper-canopy-item34`
-   and `-f065` (copies; no `.git`), and the predecessor's `-f069` and `-f028`. Keep `-main-e30010c9` until item 27
+   and `-f065` (copies; no `.git`), and the predecessor's `-f069` and `-f028`, each after its `logs/` (a canopy leg's
+   logs; canopy's tracked `src/logs` links to `../logs`) is copied to a non-temporary directory, unless Phase 17's evidence
+   already holds what it needs (Phase 16's ledger, its `:2638-2639`; round 11). Keep `-main-e30010c9` until item 27
    has run on it. The predecessor's worktree
    `sequential-coalescing-boot` still holds three local unsigned freeze commits: never push its branch; remove the
    worktree with `git worktree remove` alone, after copying any work-arc file in its ignored `tmp/` or `logs/` to a

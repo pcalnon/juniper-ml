@@ -225,8 +225,8 @@ sessions' PRs. Name every referenced or changed document by filename.
 refuses defaults (`util/ad-hoc/2026-09-23_a_n2_stack.bash` refuses them, but hard-sets its run and project directories under a `/tmp`
 scratchpad, `:42`, `:49-50`, which the owner's 2026-10-26 directive forbids and the reaper never reads: copy it with both under
 `~/.local/state/juniper-experiments/<dir>`, a directory of its own, never `e2e-trio-2026-09-22` or `e2e-legs-2026-10-10`, with 8052,
-8053, 8058 and 8059 added to its `FORBIDDEN_PORTS` (`:63`), and run it with `TMPDIR` an existing directory outside `/tmp` and `/var/tmp` of
-at most 75 characters (round 10 of Phase 16's review)). End each replay (sidebar Reset Training, or cascor `/replay/control` stop);
+8053, 8058 and 8059 added to its `FORBIDDEN_PORTS` (`:63`), and run it with `TMPDIR` an existing directory it can write, outside `/tmp` and
+`/var/tmp`, of at most 75 characters on the Linux host (rounds 10 and 11 of Phase 16's review)). End each replay (sidebar Reset Training, or cascor `/replay/control` stop);
 check Start and Apply afterwards; read `/api/status`'s `fsm_status` and the Network Editor badge, because the status bar reads Stopped both
 during and after a replay.
 
@@ -354,7 +354,10 @@ before `2026-09-23_idle_cuts_live_check.py` reruns; 14 standing rule: a census m
 never strip hooks; `util/ad-hoc/2026-09-12_memory_index_linkset.py snapshot <f>` then `compare <f>`; compare link SETS, not counts; re-read
 before each write. The canopy E2E entry is this path's (F22: there are no "ACTIVE" lines in MEMORY.md).
 
-**A9 (cleanup, gated on A6).** juniper-ml worktrees per `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`;
+**A9 (cleanup, gated on A6).** First copy each worktree's ignored `logs/` and every work-arc file in its ignored `tmp/` to a
+non-temporary directory: `git worktree remove` deletes ignored files (the ledger's `:2638-2639`; the owner's ruling of 2026-10-26), a canopy
+leg served from a worktree's `src/` logs into its `logs/` (canopy's tracked `src/logs` links to `../logs`), and juniper-ml's procedure
+harvests nothing (its Phase 4) (round 11 of Phase 16's review). Then juniper-ml worktrees per `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`;
 canopy worktrees by `git -C "$HOME/Development/python/Juniper/juniper-canopy" worktree remove <path>` alone, never through canopy's
 `notes/WORKTREE_CLEANUP_PROCEDURE_V2.md`, whose Step 2 pushes the branch, Step 3 fetches (a fetch can start `git gc --auto` while
 canopy's five reflog-only commits have no hold, O2), Step 4 adds a canopy worktree and branch, and Step 8b pulls a non-`main` parent
@@ -511,7 +514,7 @@ re-runs its interpreter, and only a restart gives it a venv again. It still writ
 cascor's and canopy's logs grow in `logs/`, the cascor's past 505 MB on 2026-10-26), as the four legs do (`canopy-<port>.log`); the
 owner's directive of 2026-10-26 forbids any file under `/tmp`, so neither a pid file restored there nor an `x /tmp/juniper-e2e` line is an
 option. Only a stop, or a restart whose run directory is a fixed one under the experiment root and whose `TMPDIR` names an existing directory
-it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters (Python skips a `TMPDIR` it cannot write and uses `/tmp`; cascor's
+it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters (Python skips a `TMPDIR` it cannot write, then tries `TEMP` and `TMP`, then `/tmp`; cascor's
 forkserver socket is `len(TMPDIR) + 32` long and binds only up to 107, so from 76 characters the forkserver cannot start and from 80
 Python moves it to `/tmp`), ends those writes: truncating or deleting a log ends nothing,
 since each server writes through the descriptor its launch opened (the data service's `logs/juniper-data.log` is gone while it still
@@ -528,10 +531,13 @@ listener's: a trio restarted outside `/tmp` is guarded only if its run directory
 are written there. Run the reaper, or a caller, only once each guard matches its listener (`ss -ltnpH`) and its `--dry-run`, made in the
 run's own environment, prints PROTECT for every Juniper server its filter matches (the trio's cascor, the legs and item 35's own; one
 started as a bare `python` prints nothing) and WOULD REAP for none of them, repeated before each pass of a caller that reaps more than
-once, which runs one pass per invocation; while the trio or a leg is up, run nothing that kills by pattern or by port, except the owner's
-own stop or restart of the trio under this question (`util/kill_all_pythons.bash`,
+once, which runs one pass per invocation; while the trio or a leg is up, run nothing that kills by pattern or by port
+(`util/kill_all_pythons.bash`,
 `util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` or `--up` on its default ports,
-`util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`) (rounds 5 to 10 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
+`util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`), except the owner's own stop or restart of
+the trio under this question by the stack's `--down` and `--up` on its default ports alone, which kill only on the trio's ports
+(`util/isolated_stack.bash:599-602`), with a run directory of its own under the experiment root, never `e2e-legs-2026-10-10` (rounds 5
+to 11 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
 consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
 archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
 limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,

@@ -24,9 +24,9 @@ lands in the working tree, not the index, so re-add and re-run after one. Exit s
 
 Set ``SKIP=juniper-check-doc-links`` and run the link checker separately with the hook's arguments
 (``.pre-commit-config.yaml:264-284``) and ``--exclude tmp``: the hook is given no paths and walks the whole tree
-(``pass_filenames: false``, ``:285``; ``juniper-doc-tools/juniper_doc_tools/check_doc_links.py:191``, ``:437-438``), so
-the lanes' scratch under ``tmp/`` fails it. Round 8's run did so (round 9, Lanes 16P-R9A and 16P-R9B; round 10, Lane
-16P-R10A).
+(``pass_filenames: false``, ``:285``; ``juniper-doc-tools/juniper_doc_tools/cli.py:91``, ``:95``;
+``check_doc_links.py:191``), so the lanes' scratch under ``tmp/`` fails it. Round 8's run did so (round 9, Lanes
+16P-R9A and 16P-R9B; rounds 10 and 11, Lanes 16P-R10A and 16P-R11A).
 """
 
 import argparse

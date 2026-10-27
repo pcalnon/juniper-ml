@@ -7,9 +7,12 @@
 > in this worktree's gitignored `tmp/phase16-round10/`. Each later round follows h1025's Remaining step 1. Of its owner
 > questions, the owner answered one in that session: merge approval, for Phase 16's PR and for the eleven `/tmp` PRs
 > once each is green, #2360 after Phase 16 lands and its baseline is regenerated. That session also recorded the
-> owner's rulings on `tmp/` (the doc-link checker and local Docker builds ignore it, pytest and grep/find counts do
-> not, full-tree and log copies may live there, and a work arc's files there are kept until no arc or record needs
-> them and they are archived as needed). The others stand.
+> owner's rulings on `tmp/` (the doc-link checker and local Docker builds ignore it, pytest does not, full-tree and
+> log copies may live there, and a work arc's files there are kept until no arc or record needs them and they are
+> archived as needed), and the owner's later revision that a counting script deliberately searches the repo with
+> `tmp/` excluded, or `tmp/` alone, both only for a stated edge case, which replaced "grep/find counts include
+> `tmp/`". The others stand, except its O13 question and its worktree-removal condition, which the parent's O13 and
+> the ledger's item 29 supersede (round 11, Lanes 16P-R11A and 16P-R11B).
 
 **Written**: 2026-10-26 by session `ed80dc09-fc97-4932-be11-a4369b2c58e2` in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It started in `wondrous-sauteeing-horizon` and

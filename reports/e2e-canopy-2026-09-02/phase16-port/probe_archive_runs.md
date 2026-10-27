@@ -179,3 +179,30 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   comment by hand, with a header line that says so, and the fixer then ran on the rest.
 - **G5:** no probe holds a home-directory literal (0 lines in 21 files).
 - **Markers:** no probe holds a whole `detect-private-key` marker.
+
+## Round 11 (archived 2026-10-26)
+
+- **Lanes:** `a` = Lane 16P-R11A, `b` = Lane 16P-R11B.
+- **Blob listings:** round 10's, and juniper-ml `6a098df8`.
+- **Excludes:**
+  - lane `a`: `replay/*`, `want/*`, `mut/*`, `mutA/*`, `mutB/*`, `mutC/*`, `tars/*`, `full6a/*`, `arch_p16/*`,
+    `rebuild_r10/*`, `tools/*`, `dl2360/*`, and its copies `pass_r10.py`, `triage_6a.py`, `precommit_helper_6a.py`,
+    `check_doc_links_6a.py`, `doc_tools_cli_6a.py`, `restart_leg_preserving_env_6a.py`, `g5_rewrite_6a.py`,
+    `archiver_6a.py`, `fixer_6a.py`, `prescreen_6a.py`;
+  - lane `b`: `f/*`, `dl2360/*`.
+- **Printed:** `TOTAL archive=21 left-out-copies=0 excluded=3164 refused=0`, of 3,185 files, as its dry run had.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 3,164 excluded, 3,155
+  are copies the listings recognise, and 9 are lane `a`'s reconstructions (`rebuild_r10/`) of round 10's nine edited
+  probes as they were before their edits.
+- **Fixed:** no predicted alert.
+- **Rewritten for G5:** two of lane `a`'s probes: `p06`, whose scratch base is a home-directory path, by
+  `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py` (1 assignment, with its marker line); and `p13`, whose
+  literal is a `TMPDIR` value in a dict the tool refuses, by hand, with a marker line that gives the archived text.
+- **Markers:** no probe holds a whole `detect-private-key` marker.
+- **Round 10's orchestrator scripts**, archived in round 11 (Lane 16P-R11B's MINOR 1) by the same wrapper, as round
+  10's lane `o`, with its outputs kept in round 11's scratch (`r10_archive_{dryrun,run}.txt`): `gtmp_exposure.py`,
+  `gtmp_whole_scope_vs_baseline.py` and `af_unix_bound.py` from `tmp/phase16-round10/orch/`, excluding `dl2360/*`
+  (#2360's files, downloaded), as `util/ad-hoc/2026-10-26_phase16_r10_o_*.py`. It printed `TOTAL archive=3
+  left-out-copies=0 excluded=2 refused=0`. Their two unused imports are fixed, one by the fixer and one, in
+  `af_unix_bound.py`, by hand (a form the fixer refuses), with a header line that also notes that its docstring's "76
+  characters" should read 80.
