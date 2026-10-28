@@ -32,8 +32,10 @@ so, as its first line or, after a shebang, its second. The marker carries this s
 second version's rewrite ran on 2026-10-25. A line holding the needle in any other form is refused, and the run
 stops before writing anything. Since round 13 (Lane 16P-R13A) three more shapes are refused, each of which compiled
 and round-tripped but raised ``NameError`` when run: a needle line inside a multi-line string, ``Path`` imported
-only under another name, and a module-level use of ``Path`` before the module's last top-level import, after which
-the added import would go.
+only under another name, and a mention of the name ``Path`` anywhere in a top-level statement that starts by the
+module's last top-level import, after which the added import would go. Since round 14 (Lane 16P-R14A) a fourth is: a
+module-level use of ``Path`` before the module's own ``from pathlib import Path``. The checks are wider than the
+failures they guard, so a few shapes that run are refused too; a refusal writes nothing.
 
 - **``--check``** lists what would change and exits 1 if anything would.
 - **``--apply``** rewrites in place.
@@ -83,7 +85,7 @@ def rewrite(text):
             continue
         inside = next(((lo, hi) for lo, hi in spans if lo < i <= hi), None)
         if inside:
-            raise ValueError(f"line {i}: the needle inside a string literal (lines {inside[0]}-{inside[1]}), which the added import cannot reach")
+            raise ValueError(f"line {i}: the needle inside a string literal (lines {inside[0]}-{inside[1]}), which the added import may not reach")
         m = STR_FORM.match(body)
         if m:
             new = f'{m["lead"]}str(Path.home()) + "/{m["rest"]}"{m["tail"]}'
@@ -103,6 +105,13 @@ def rewrite(text):
     # 16P-R13A).
     path_names = [a for n in body_nodes if isinstance(n, ast.ImportFrom) and n.module == "pathlib" for a in n.names if a.name == "Path"]
     has_path = any(a.asname in (None, "Path") for a in path_names)
+    if needs_path and has_path:
+        # A module-level use of ``Path`` before the module's own ``from pathlib import Path`` runs before that import
+        # binds it (round 14, Lane 16P-R14A).
+        bind = next(n for n in body_nodes if isinstance(n, ast.ImportFrom) and n.module == "pathlib" and any(a.name == "Path" and a.asname in (None, "Path") for a in n.names))
+        early = [n.lineno for n in body_nodes if n.lineno < bind.lineno and any(isinstance(x, ast.Name) and x.id == "Path" for x in ast.walk(n))]
+        if early:
+            raise ValueError(f"line {early[0]}: Path used before the module's own 'from pathlib import Path'")
     if needs_path and not has_path:
         if path_names:
             raise ValueError("'from pathlib import Path as ...' present: the rewritten lines need the name Path itself")
@@ -185,9 +194,11 @@ def self_test():
     if kinds[:3] != ["Import", "ImportFrom", "Assign"]:
         bad.append(("Path imported at module level before its first use", kinds))
     # Round 13 (Lane 16P-R13A): three shapes that would leave the module, or the program a string holds, raising
-    # NameError are refused, as are three with no top-level import to place one after; two other shapes work.
+    # NameError are refused, as are three with no top-level import to place one after; two other shapes work. Round 14
+    # (Lane 16P-R14A) refuses a fourth such shape.
     for label, src in [
         ("a use of Path before the module's last import", 'import sys\nB = "' + NEEDLE + '/x"\nimport os\n'),
+        ("a use of Path before the module's own Path import", 'import sys\nB = "' + NEEDLE + '/x"\nfrom pathlib import Path\n'),
         ("a needle line inside a string", 'import sys\nCHILD = """\nB = "' + NEEDLE + '/x"\n"""\n'),
         ("Path imported under another name", 'from pathlib import Path as P\nB = "' + NEEDLE + '/x"\n'),
         ("a module with only a docstring", '"""doc"""\nB = "' + NEEDLE + '/x"\n'),
@@ -206,7 +217,7 @@ def self_test():
         new, _changes = rewrite(src)
         if new.splitlines(keepends=True)[1:3] != [first, ADDED] or reverse(new) != src:
             bad.append(("the import placed " + label + ", round trip", new))
-    total = 17
+    total = 18
     for b_ in bad:
         print("FAIL", b_)
     print("self-test:", f"PASS ({total} of {total})" if not bad else f"FAIL ({total - len(bad)} of {total})")

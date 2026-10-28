@@ -541,8 +541,9 @@ once, which runs one pass per invocation; while the trio or a leg is up, run not
 (`util/kill_all_pythons.bash`,
 `util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` or `--up` on its default ports,
 `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`), except the owner's own stop or restart of
-the trio under this question by the stack's `--down` and `--up` on its default ports alone, which kill only on the stack's four ports,
-the trio's and `:8211` (`util/isolated_stack.bash:596-602`), where `--down` signals only a pid `ss -ltnpH` shows, one of the owner's
+the trio under this question by the stack's `--down` and `--up` on its default ports alone, the recurrence port aside, which kill only
+on the stack's four ports, the trio's and the recurrence port, `:8211` unless set otherwise (`util/isolated_stack.bash:596-602`), where
+`--down` signals only a pid `ss -ltnpH` shows, one of the owner's
 own, and leaves a root-owned listener such as juniper-deploy's docker-proxy (`:213-224`, `:531-542`): check `ss -ltnpH` for `:8211`
 first, and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to a free port (`:105`) on both commands; run from the juniper-ml
 primary checkout with `TMPDIR` an existing directory it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters, and with
@@ -552,9 +553,12 @@ never exported (`util/ad-hoc/2026-09-08_cascor_leg_swap.bash:41`, `:43`, `:54-60
 the data store and venv there, `:607-608`, and the canopy primary's `src/snapshots/snapshot_*.h5`, `:623`, and its `--up` writes the
 new pids under their names, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's ports free (`--down` does not
 wait, `:538`; if one stays held, stop that listener's pid from `ss -ltnpH`, never by pattern); before the `--down`, copy the data
-service's log, deleted from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it the trio's logs from
-`/tmp/juniper-e2e/logs/` into that directory under dated names, never into its `logs/`, whose files each `--up` truncates, checking each
-with `cmp -s` (rounds 5 to 13 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
+service's log, deleted from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the three old pids and cascor's
+two children (its multiprocessing resource tracker and forkserver, which hold `juniper-cascor.log` open and listen on no port) have
+exited, which `--down` does not wait for, and no `/proc/*/fd` link names either log, the trio's logs from `/tmp/juniper-e2e/logs/` into
+that directory under dated names, never into its `logs/`, whose files each `--up` truncates, checking each with `cmp -s`; a copy made
+while any of them lives can miss its shutdown output and still pass `cmp -s` (rounds 5 to 14 of Phase 16's review). O14 X8 release
+(C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
 consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
 archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
 limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,
@@ -573,8 +577,9 @@ then reads ACCEPTED), or ask canopy for a faster recovery from a failed request.
 disposition (item 37): a canopy fix, which leaves §5.6.1 point 4's ruling standing, or a ruling that accepts the
 restart dialog's behaviour, which withdraws point 4's stated reason and re-opens its question, "does
 model-primary-by-clearing bind this site too?" (`notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`).
-canopy#776 (2026-10-27) has since changed the swap on canopy `main`, so that an untouched Confirm after it re-stages the dataset shown:
-re-derive both arms there before asking (item 37; round 13 of Phase 16's review).
+canopy#776 (2026-10-27) has since changed the swap on canopy `main`, so that an untouched Confirm after it re-stages the dataset shown,
+dropping the staged one with no word of it, as an edit does: re-derive both arms there before asking (item 37; rounds 13 and 14 of
+Phase 16's review).
 
 ---
 

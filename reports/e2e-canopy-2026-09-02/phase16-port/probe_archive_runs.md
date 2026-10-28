@@ -282,7 +282,46 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   archived as round 12's lane `o`, from `tmp/phase16-round13/o12/`: `TOTAL archive=1 left-out-copies=0 excluded=2
   refused=0`, leaving out the checker copy and `memory_update_r12.py`.
 - **The G5 tool**, changed in round 13 (Lane 16P-R13A's MINOR 7): it refuses a needle line inside a multi-line
-  string, `Path` imported only under another name, and a module-level use of `Path` before the module's last
-  top-level import, each of which had compiled and round-tripped but raised `NameError` when run
+  string, `Path` imported only under another name, and, where it adds the import, a module-level use of `Path` before
+  the module's last top-level import, each of which had compiled and round-tripped but raised `NameError` when run
   (`g5_shapes_probe.py`); its self-test passes 17 of 17, and all 83 files carrying its marker still rebuild exactly,
-  by round 12's check.
+  by round 12's check. Where a module imports `Path` itself, a use before that import still passed until round 14
+  (Lane 16P-R14A's MINOR 2).
+
+## Round 14 (archived 2026-10-28)
+
+- **Lanes:** `a` = Lane 16P-R14A, `b` = Lane 16P-R14B.
+- **Blob listings:** round 13's, and juniper-ml `c5bb0300`.
+- **Excludes:**
+  - lane `a`: `ext/*`, `fixtest/*` (a deliberate control: its tested fix of the G5 tool), `gitobj/*`, `gtmpcheck/*`,
+    `p15_mags_66s/*`, `rebuild/*`, `replay/*`, and its copy `pass_r13.py`;
+  - lane `b`: `__pycache__/*`, `c5/*`, `canopy/*`, `freeze/*`, `mt/*` and `tools/*`.
+- **Printed:** `TOTAL archive=28 left-out-copies=0 excluded=9497 refused=0`, as its dry run had.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 9,497 excluded, 9,318
+  are copies the listings recognise, and 179 are not. By blob id
+  (`util/ad-hoc/2026-10-28_phase16_r14_o_r14_unrecognised_by_blob.py`), 151 of those are exact copies of files at
+  `c77b7be5` and 6 of files at #2360's head `96c54b9f` (lane `a`'s `ext/`, lane `b`'s `tools/`), 21 are copies of
+  lane `a`'s own probes (`gtmpcheck/`), and one is no copy: lane `a`'s `fixtest/g5_tool_fixed.py`, the control.
+- **Fixed:** 4 predicted alerts in 3 files, each an unused local renamed: lane `a`'s `p12` (`n`), and lane `b`'s
+  `p01` (`out_m`, `rc_m`) and `p04` (`typ`); the prescreen is then silent on all 28.
+- **G5:** no probe holds a home-directory literal (0 lines in the 28 files and the G5 tool).
+- **G-TMP:** 6 lines in 2 of the 28 files, by #2360's checker at its head `96c54b9f` with that head's baseline, run
+  with `--root` set to this worktree (the copy's default root is its own file's grandparent, under which it reads no
+  file and reports "0 files"): lane `a`'s `p10` (`:5`, `:34`, `:44`) and lane `b`'s `p05` (`:5`, `:8`, `:54`),
+  search strings and docstrings that name the E2E run directory, as each lane declared; 0 in the G5 tool. They are
+  among the lines #2360's baseline, regenerated once this PR is on `main`, is to list.
+- **Markers:** no probe holds a whole `detect-private-key` marker, and the email and secret scan finds nothing in
+  the 28.
+- **The orchestrator's own scripts:** its five `.py` scripts in `tmp/phase16-round14/orch/`, archived by the same
+  wrapper as round 14's lane `o`, as `util/ad-hoc/2026-10-28_phase16_r14_o_*.py`, from a scratch directory of their
+  own, `tmp/phase16-round14/o/` (its `blobs` a link to round 14's): `TOTAL archive=5 left-out-copies=0 excluded=1
+  refused=0`, leaving out `dm_c7846b4e.py`, canopy's `dashboard_manager.py` at `c7846b4e`. A first run under a label
+  naming the E2E run directory put a G-TMP line in each archived header; those five files, never frozen, were
+  deleted and archived again under the label they now carry (that run's outputs are kept as
+  `o/r14_archive_{dryrun,run}_first_label.txt`). The fixer predicts no alert in them, G5 finds no line, and G-TMP
+  finds 2 lines in one, the census's own docstring and search string.
+- **The G5 tool**, changed in round 14 (Lane 16P-R14A's MINOR 2 and NIT 2): it also refuses a module-level use of
+  `Path` before the module's own `from pathlib import Path`, by lane `a`'s tested patch, and its docstring and one
+  message say its checks are wider than the failures they guard; its self-test passes 18 of 18, all 83 files
+  carrying its marker still rebuild exactly, by round 12's check, and its `--check` finds nothing to rewrite or
+  refuse in the 656 archived probes.
