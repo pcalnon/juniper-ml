@@ -8,7 +8,8 @@
 > in that session: (a) juniper-ml#2376 had merged before the session began (2026-10-28 01:21:06Z), and the owner
 > approved juniper-cascor-worker#219's merge, which the session made (01:27:55Z), after which worker#217 auto-merged
 > (01:32:00Z); (b) leave #2360's auto-merge armed. Its "Since the launch" facts are history: all ten sibling `/tmp` PRs
-> have merged, `main` is green again from `efab1e08`, and #2360 is BEHIND (round 12's record; h1025's G-TMP step).
+> have merged, `main` is green again from `efab1e08`, and #2360 was BEHIND from #2376's merge until juniper-ml#2381's
+> (2026-10-28 03:23:15Z), and is DIRTY since (round 13's record; h1025's G-TMP step).
 > The questions carried from its predecessor stand.
 
 **Written**: 2026-10-27 by session `7606dc65-6ffd-410e-a4e5-b79165e12042`, in juniper-ml worktree

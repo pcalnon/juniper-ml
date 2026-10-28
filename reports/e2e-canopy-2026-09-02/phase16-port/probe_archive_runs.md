@@ -242,8 +242,47 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   temp directory's path, gave each of the three a G-TMP line in its header; the three were deleted and archived again
   under the label they carry.
 - **Not archived:** `tmp/phase16-round11/make_r12_common_brief.py` (Lane 16P-R12B's NIT 8): it wrote round 12's
-  common brief, which lands itself and was edited by hand at launch, so no record rests on the script.
+  common brief, which lands itself and was edited by hand at launch, so no record rests on the script. Nor is
+  `tmp/phase16-round12/orch/memory_update_r12.py`, which, like `memory_index_update.py`, edits the auto-memory outside
+  the repository and measures nothing (recorded in round 13, Lane 16P-R13A).
 - **Round 11's `p06`**, fixed by hand in round 12 (Lane 16P-R12A's MAJOR 1): its `from pathlib import Path`, which
   the G5 tool had put inside its `CHILD` string (`:44`), now stands after `import sys` (`:21`), and `--reverse` still
   gives the archived text. The tool now finds its insertion point with `ast`, and all 83 files carrying its marker
-  rebuild exactly (`rewrite(reverse(f)) == f`, by `tmp/phase16-round12/orch/g5_ast_rebuild_check.py`).
+  rebuild exactly (`rewrite(reverse(f)) == f`, by `tmp/phase16-round12/orch/g5_ast_rebuild_check.py`, archived in
+  round 13 as `util/ad-hoc/2026-10-28_phase16_r12_o_g5_ast_rebuild_check.py`: Lane 16P-R13A's MINOR 6).
+
+## Round 13 (archived 2026-10-28)
+
+- **Lanes:** `a` = Lane 16P-R13A, `b` = Lane 16P-R13B.
+- **Blob listings:** round 12's, and juniper-ml `cc2bd0ba`.
+- **Excludes:**
+  - lane `a`: `arch30/*`, `arch_p12/*`, `arch_r1_11/*`, `canary/*` (a deliberate prescreen control), `full4d/*`,
+    `fullcc2/*`, `p16tools/*`, `tools/*`, `replay/*`, `want/*`, and its copies `canopy_main_*.py`,
+    `canopy_security_*.py`, `p06_4d.py`, `p06_cc2.py` and `pass_r12.py`;
+  - lane `b`: `canopy/*`, `tools/*`, `freeze/*`, `gh/*`, `mt/*`, and its copy `r12_pass.py`.
+- **Printed:** `TOTAL archive=29 left-out-copies=0 excluded=6287 refused=0`, as its dry run had.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 6,287 excluded, 6,283
+  are copies the listings recognise, and 4 are not: lane `a`'s canary, `canary/canary_prescreen.py`, and three exact
+  copies, by blob id, of files no listing covers: #2360's checker at `96c54b9f` (lane `a`'s `tools/gtmp_96c5.py` and
+  lane `b`'s `tools/tmp_path_literal_check_96c54b9f.py`) and canopy's `src/frontend/dashboard_manager.py` at
+  `3f0fb949` (lane `b`'s `canopy/dm_3f0f.py`).
+- **Fixed:** 4 predicted alerts in 3 files: lane `b`'s `p02` (an unused local, `typ` renamed `_typ`), and the
+  orchestrator's `line_map.py` (2) and `main_commits_vs_2360.py` (1), each an `open()` outside a `with`; the
+  prescreen is then silent on all 33 new files.
+- **G5:** no probe holds a home-directory literal (0 lines in the 33 files and the G5 tool).
+- **G-TMP:** 0 lines in the 33 files and the G5 tool, by #2360's checker at its head `96c54b9f`, with that head's
+  baseline.
+- **Markers:** no probe holds a whole `detect-private-key` marker, and the email and secret scan finds nothing in
+  the 33.
+- **The orchestrator's own scripts:** its three `.py` scripts in `tmp/phase16-round13/orch/`, `g5_shapes_probe.py`,
+  `line_map.py` and `main_commits_vs_2360.py`, archived by the same wrapper as round 13's lane `o`, as
+  `util/ad-hoc/2026-10-28_phase16_r13_o_*.py`, from a scratch directory of their own, `tmp/phase16-round13/o/` (its
+  `blobs` a link to round 13's): `TOTAL archive=3 left-out-copies=0 excluded=1 refused=0`, leaving out
+  `canopy_dm_3f0fb949.py`, canopy's `dashboard_manager.py` at `3f0fb949`. Round 12's `g5_ast_rebuild_check.py` is
+  archived as round 12's lane `o`, from `tmp/phase16-round13/o12/`: `TOTAL archive=1 left-out-copies=0 excluded=2
+  refused=0`, leaving out the checker copy and `memory_update_r12.py`.
+- **The G5 tool**, changed in round 13 (Lane 16P-R13A's MINOR 7): it refuses a needle line inside a multi-line
+  string, `Path` imported only under another name, and a module-level use of `Path` before the module's last
+  top-level import, each of which had compiled and round-tripped but raised `NameError` when run
+  (`g5_shapes_probe.py`); its self-test passes 17 of 17, and all 83 files carrying its marker still rebuild exactly,
+  by round 12's check.

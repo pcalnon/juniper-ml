@@ -2,9 +2,10 @@
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and, as this file's Scope line says, supersedes it once that PR merges; h1025's Supersedes
-> line names this file. Session `8f251e5a-b99a-4166-a0bc-57ef62ceceed` ran round 10 from this file on 2026-10-26 (Phase
-> 16's Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); its lanes' scratch is
-> in this worktree's gitignored `tmp/phase16-round10/`. Each later round follows h1025's Remaining step 1. Of its owner
+> line names this file. Session `8f251e5a-b99a-4166-a0bc-57ef62ceceed` ran rounds 10 and 11 from this file on 2026-10-26
+> (Phase 16's Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); their lanes'
+> scratch is in this worktree's gitignored `tmp/phase16-round10/` and `tmp/phase16-round11/` (round 13, Lane
+> 16P-R13A). Each later round follows h1025's Remaining step 1. Of its owner
 > questions, the owner answered one in that session: merge approval, for Phase 16's PR and for the eleven `/tmp` PRs
 > once each is green, #2360 after Phase 16 lands and its baseline is regenerated. That session also recorded the
 > owner's rulings on `tmp/` (the doc-link checker and local Docker builds ignore it, pytest does not, full-tree and

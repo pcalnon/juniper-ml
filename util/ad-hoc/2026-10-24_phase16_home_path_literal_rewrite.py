@@ -30,7 +30,10 @@ probes were restored and rewritten again.) A file that needs ``Path`` and does n
 ``p06``'s import inside its ``CHILD`` string, so that probe raised ``NameError``. Every rewritten file gains one marker line saying
 so, as its first line or, after a shebang, its second. The marker carries this script's date, 2026-10-24; the
 second version's rewrite ran on 2026-10-25. A line holding the needle in any other form is refused, and the run
-stops before writing anything.
+stops before writing anything. Since round 13 (Lane 16P-R13A) three more shapes are refused, each of which compiled
+and round-tripped but raised ``NameError`` when run: a needle line inside a multi-line string, ``Path`` imported
+only under another name, and a module-level use of ``Path`` before the module's last top-level import, after which
+the added import would go.
 
 - **``--check``** lists what would change and exits 1 if anything would.
 - **``--apply``** rewrites in place.
@@ -39,7 +42,9 @@ stops before writing anything.
   recorded in ``util/ad-hoc/2026-10-10_phase12_probes_codeql_fixes.py``. The archived text is also in the 2026-10-10
   freezes on the Linux host (branch ``provenance/canopy-e2e-phase12-local-2026-10-10``).
 - **``--self-test``** checks both forms, a trailing ``/``, the import and marker insertions, an f-string refusal,
-  the round trip, and an import line inside a string, which is not taken for the module's (round 12).
+  the round trip, and an import line inside a string, which is not taken for the module's (round 12); and, since
+  round 13, the three refusals above, three modules with no top-level import (a docstring only, no import, imports
+  only inside ``try``), and the import placed after a ``from __future__`` import and before a ``try`` (17 checks).
 
     python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py (--check|--apply) FILE [FILE ...]
     python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py --reverse FILE
@@ -67,12 +72,18 @@ def rewrite(text):
     """Return (new_text, changes) or raise ValueError on a needle in an unhandled form."""
     lines = text.splitlines(keepends=True)
     out, changes, needs_path = [], [], False
+    # Multi-line string literals, by ``ast``: a needle line inside one belongs to the program the string holds, which
+    # the import this script adds cannot reach (round 13, Lane 16P-R13A).
+    spans = [(n.lineno, n.end_lineno) for n in ast.walk(ast.parse(text)) if isinstance(n, (ast.Constant, ast.JoinedStr)) and n.end_lineno > n.lineno]
     for i, line in enumerate(lines, 1):
         body = line.rstrip("\n")
         nl = line[len(body):]
         if NEEDLE not in body:
             out.append(line)
             continue
+        inside = next(((lo, hi) for lo, hi in spans if lo < i <= hi), None)
+        if inside:
+            raise ValueError(f"line {i}: the needle inside a string literal (lines {inside[0]}-{inside[1]}), which the added import cannot reach")
         m = STR_FORM.match(body)
         if m:
             new = f'{m["lead"]}str(Path.home()) + "/{m["rest"]}"{m["tail"]}'
@@ -88,13 +99,23 @@ def rewrite(text):
     # The module's own top-level statements, by ``ast``, so an import line inside a string is not one (round 12, Lane
     # 16P-R12A: the line regex placed round 11's ``p06``'s import inside its ``CHILD`` string).
     body_nodes = ast.parse(new_text).body
-    has_path = any(isinstance(n, ast.ImportFrom) and n.module == "pathlib" and any(a.name == "Path" for a in n.names) for n in body_nodes)
+    # ``Path`` must be bound under that name: ``from pathlib import Path as P`` binds only ``P`` (round 13, Lane
+    # 16P-R13A).
+    path_names = [a for n in body_nodes if isinstance(n, ast.ImportFrom) and n.module == "pathlib" for a in n.names if a.name == "Path"]
+    has_path = any(a.asname in (None, "Path") for a in path_names)
     if needs_path and not has_path:
+        if path_names:
+            raise ValueError("'from pathlib import Path as ...' present: the rewritten lines need the name Path itself")
         if any(isinstance(n, ast.Import) and any(a.name == "pathlib" for a in n.names) for n in body_nodes):
             raise ValueError("'import pathlib' present: adding 'from pathlib import Path' would import it both ways")
         imports = [n for n in body_nodes if isinstance(n, (ast.Import, ast.ImportFrom))]
         if not imports:
             raise ValueError("no top-level import to place 'from pathlib import Path' after")
+        # A module-level statement up to the module's last top-level import runs before the import added after it, so
+        # one that uses ``Path`` there would raise ``NameError`` (round 13, Lane 16P-R13A).
+        early = [n.lineno for n in body_nodes if n.lineno <= imports[-1].end_lineno and any(isinstance(x, ast.Name) and x.id == "Path" for x in ast.walk(n))]
+        if early:
+            raise ValueError(f"line {early[0]}: Path used before the module's last top-level import, after which the added import would go")
         top = new_text.splitlines(keepends=True)
         top.insert(imports[-1].end_lineno, ADDED)
         new_text = "".join(top)
@@ -163,7 +184,29 @@ def self_test():
     kinds = [type(n).__name__ for n in ast.parse(ne).body]
     if kinds[:3] != ["Import", "ImportFrom", "Assign"]:
         bad.append(("Path imported at module level before its first use", kinds))
-    total = 9
+    # Round 13 (Lane 16P-R13A): three shapes that would leave the module, or the program a string holds, raising
+    # NameError are refused, as are three with no top-level import to place one after; two other shapes work.
+    for label, src in [
+        ("a use of Path before the module's last import", 'import sys\nB = "' + NEEDLE + '/x"\nimport os\n'),
+        ("a needle line inside a string", 'import sys\nCHILD = """\nB = "' + NEEDLE + '/x"\n"""\n'),
+        ("Path imported under another name", 'from pathlib import Path as P\nB = "' + NEEDLE + '/x"\n'),
+        ("a module with only a docstring", '"""doc"""\nB = "' + NEEDLE + '/x"\n'),
+        ("a module with no import", 'B = "' + NEEDLE + '/x"\n'),
+        ("imports only inside try", 'try:\n    import json\nexcept ImportError:\n    json = None\nB = "' + NEEDLE + '/x"\n'),
+    ]:
+        try:
+            rewrite(src)
+        except ValueError:
+            continue
+        bad.append((label + " not refused", src))
+    for label, src, first in [
+        ("after a from __future__ import", 'from __future__ import annotations\nB = "' + NEEDLE + '/x"\n', "from __future__ import annotations\n"),
+        ("after an import, before a try", 'import sys\ntry:\n    import json\nexcept ImportError:\n    json = None\nB = "' + NEEDLE + '/x"\n', "import sys\n"),
+    ]:
+        new, _changes = rewrite(src)
+        if new.splitlines(keepends=True)[1:3] != [first, ADDED] or reverse(new) != src:
+            bad.append(("the import placed " + label + ", round trip", new))
+    total = 17
     for b_ in bad:
         print("FAIL", b_)
     print("self-test:", f"PASS ({total} of {total})" if not bad else f"FAIL ({total - len(bad)} of {total})")
