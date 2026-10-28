@@ -10,9 +10,10 @@
 > owner's rulings on `tmp/` (the doc-link checker and local Docker builds ignore it, pytest does not, full-tree and
 > log copies may live there, and a work arc's files there are kept until no arc or record needs them and they are
 > archived as needed), and the owner's later revision that a counting script deliberately searches the repo with
-> `tmp/` excluded, or `tmp/` alone, both only for a stated edge case, which replaced "grep/find counts include
-> `tmp/`". The others stand, except its O13 question and its worktree-removal condition, which the parent's O13 and
-> the ledger's item 29 supersede (round 11, Lanes 16P-R11A and 16P-R11B).
+> `tmp/` excluded, or `tmp/` alone, or, only for a stated edge case that needs both, both, which replaced
+> "grep/find counts include `tmp/`". The others stand, except its O13 question and its worktree-removal condition,
+> which the parent's O13 and the ledger's item 29 supersede (rounds 11 and 12, Lanes 16P-R11A, 16P-R11B and
+> 16P-R12B).
 
 **Written**: 2026-10-26 by session `ed80dc09-fc97-4932-be11-a4369b2c58e2` in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It started in `wondrous-sauteeing-horizon` and

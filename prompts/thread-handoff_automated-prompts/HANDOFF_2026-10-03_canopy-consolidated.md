@@ -355,7 +355,9 @@ never strip hooks; `util/ad-hoc/2026-09-12_memory_index_linkset.py snapshot <f>`
 before each write. The canopy E2E entry is this path's (F22: there are no "ACTIVE" lines in MEMORY.md).
 
 **A9 (cleanup, gated on A6).** First copy each worktree's ignored `logs/` and every work-arc file in its ignored `tmp/` to a
-non-temporary directory: `git worktree remove` deletes ignored files (the ledger's `:2638-2639`; the owner's ruling of 2026-10-26), a canopy
+non-temporary directory, such as `~/Development/python/Juniper/backups/worktree-harvest-<YYYY-MM-DD>-<worktree>/`, as § Lane C's W5
+cleanup did, and check each copy before the removal (`diff -rq <source> <copy>` prints nothing) (round 12 of Phase 16's review):
+`git worktree remove` deletes ignored files (the ledger's `:2638-2639`; the owner's ruling of 2026-10-26), a canopy
 leg served from a worktree's `src/` logs into its `logs/` (canopy's tracked `src/logs` links to `../logs`), and juniper-ml's procedure
 harvests nothing (its Phase 4) (round 11 of Phase 16's review). Then juniper-ml worktrees per `notes/JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`;
 canopy worktrees by `git -C "$HOME/Development/python/Juniper/juniper-canopy" worktree remove <path>` alone, never through canopy's
@@ -483,8 +485,10 @@ a waiver trailer must be in a COMMIT body.
 - **C1 (OG, owner runs)**: remove juniper-ml worktrees `jazzy-soaring-minsky`, `bright-crunching-alpaca`, `tender-wibbling-flask` (verified
   superseded/on-main by C), and `enumerated-marinating-puddle` (#2087 merged; 0 untracked files at 09-24 — still run
   `util/ad-hoc/2026-09-24_same_repo_worktree_content_probe.py` first) [VERIFIED 2026-10-03: all four exist]. Re-run
-  `util/ad-hoc/2026-09-02_worktree_inuse_probe.py`; `--force` needed (dirty with untracked copies of merged content; also deletes caches and
-  jazzy's three near-empty `logs/*.log`). Commands in § Verification. A9's juniper-ml worktrees join after A6.
+  `util/ad-hoc/2026-09-02_worktree_inuse_probe.py`; `--force` needed (dirty with untracked copies of merged content); it also deletes every
+  ignored file, caches and jazzy's three near-empty `logs/*.log` among them, so first copy each worktree's ignored `logs/` and every
+  work-arc file in its ignored `tmp/` to a non-temporary directory, and check the copies, as A9 says (round 12 of Phase 16's review).
+  Commands in § Verification. A9's juniper-ml worktrees join after A6, under A9's copy-first step.
 - **C2 (OG)** Y7: pick one of the four options in the §4.3 note of `notes/JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md` (the fourth is accepting the gap).
 - **C3 (OG) `[ALSO P4]`** X8's release: next juniper-data release after 0.16.0 carries #437/#438. (Run `35977786108` for 0.16.0 failed its
   consumer-notify job after PyPI succeeded.)
@@ -535,9 +539,12 @@ once, which runs one pass per invocation; while the trio or a leg is up, run not
 (`util/kill_all_pythons.bash`,
 `util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` or `--up` on its default ports,
 `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`), except the owner's own stop or restart of
-the trio under this question by the stack's `--down` and `--up` on its default ports alone, which kill only on the trio's ports
-(`util/isolated_stack.bash:599-602`), with a run directory of its own under the experiment root, never `e2e-legs-2026-10-10` (rounds 5
-to 11 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
+the trio under this question by the stack's `--down` and `--up` on its default ports alone, which kill only on the stack's four ports,
+the trio's and `:8211` (`util/isolated_stack.bash:596-602`; check `ss -ltnpH` for `:8211` first), run from the juniper-ml primary
+checkout with `JUNIPER_E2E_RUN_DIR` the trio's guard directory `~/.local/state/juniper-experiments/e2e-trio-2026-09-22`, never
+`e2e-legs-2026-10-10` (its `--down` then retires the trio's three guards after its port kills, and its `--up` writes the new pids under
+their names, `:607-608`, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's ports free (`--down` does not wait,
+`:538`) (rounds 5 to 12 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
 consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
 archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
 limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,
@@ -576,7 +583,7 @@ df -i /tmp | tail -1
 wc -m /home/pcalnon/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/memory/MEMORY.md   # 24,929 on 2026-10-03
 gh api repos/pcalnon/juniper-recurrence/compare/ca9609f0...main --jq '[.files[].filename]'
 gh api repos/pcalnon/juniper-deploy/compare/d589dd95...main --jq '[.files[].filename]'
-# C1, owner-run only:
+# C1, owner-run only, after copying each worktree's ignored logs/ and every work-arc file in its ignored tmp/ out and checking the copies (A9):
 python3 util/ad-hoc/2026-09-02_worktree_inuse_probe.py /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/jazzy-soaring-minsky /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/bright-crunching-alpaca /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/tender-wibbling-flask /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/enumerated-marinating-puddle
 git -C /home/pcalnon/Development/python/Juniper/juniper-ml worktree remove --force /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/jazzy-soaring-minsky
 git -C /home/pcalnon/Development/python/Juniper/juniper-ml worktree remove --force /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/bright-crunching-alpaca

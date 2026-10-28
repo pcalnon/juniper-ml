@@ -4,6 +4,8 @@
 
 Two lanes reviewed the frozen local commit 6a098df8 (juniper-ml worktree distributed-giggling-clarke, branch docs/canopy-e2e-phase16), round 10's pass and what came with it: the 44 substitutions of util/ad-hoc/2026-10-26_phase16_ledger_round10_corrections.py, among them the removals under the owner's tmp/ retention ruling, the G-TMP step's figures and both merge orders, the TMPDIR bound of at most 75 characters, the leg restart's command, item 35's servers' TMPDIR, one reaper check everywhere and O13's costs; the pre-commit helper's docstring; round 10's 21 archived probes, eight edited by the CodeQL fixer and one by hand; the round-10 handoff, new with a SUPERSEDED banner; and what had happened since that freeze: the owner's tmp/ rulings carried out as signed commits on the eleven /tmp PRs, juniper-ml#2360 reported DIRTY, and the owner's merge approval. Both lanes stopped on a session limit and were resumed by a message that added one more fact: the owner's revised ruling that a counting script searches the repo with tmp/ excluded or tmp/ alone. Each report below is the lane's last text after that resumption. Briefs: reports/e2e-canopy-2026-09-02/drafts/lane16PR11_common_brief.md and lane16PR11{A,B}_phase16_port_brief.md.
 
+Each lane header's "(not resumed)" is the extractor's label for a transcript that holds no later round's brief (util/ad-hoc/2026-09-23_archive_consensus_reports_by_round.py:153), not a statement that the lane was never resumed (added in round 12, Lane 16P-R12A's NIT 5).
+
 ## Lane 16P-R11A — replay and re-derivation of round 10's pass, records, probes and docstring change
 
 *agent `af26cc152e945b352` · round 1 · last-assistant-text (not resumed) · 17522 chars*

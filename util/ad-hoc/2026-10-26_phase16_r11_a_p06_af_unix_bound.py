@@ -18,6 +18,7 @@ import shutil
 import socket
 import subprocess
 import sys
+from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 BASE = str(Path.home()) + "/Development/python/Juniper/juniper-ml/tmp/r11a"
 SYS_TMP = "/" + "tmp"
@@ -41,7 +42,6 @@ def bind_at(n):
 
 CHILD = r"""
 import multiprocessing as mp, os, sys
-from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 def f():
     return None
 if __name__ == "__main__":

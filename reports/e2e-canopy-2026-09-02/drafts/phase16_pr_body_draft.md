@@ -19,7 +19,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - **The trio's files under `/tmp`** aged out with the verify legs': its pid files, so its cascor was reapable like the four legs, and its data service's venv. Since 2026-10-26 19:26:55Z, during the review's round 8, a guard pid file under the experiment root holds each of the trio's and the legs' listeners;
   the reaper, or a caller, runs only once each guard matches its listener and its `--dry-run`, in the run's own environment, prints PROTECT for every Juniper server its filter matches, item 35's included, and WOULD REAP for none of them, repeated before each pass of a caller that reaps more than once, which runs one pass per invocation.
 - **The trio and the legs still write under `/tmp`** (their logs), which the owner's directive of 2026-10-26 forbids. Only a stop, or a restart under the experiment root with an existing `TMPDIR` it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters, ends that: a leg's restart, with its recorded launch settings, is owed before item 35 uses it, and the trio's stop or restart is the owner's (O13). Nothing that kills by pattern or by port runs while the trio or a leg is up,
-  except the owner's stop or restart of the trio through the stack's own `--down` and `--up` on its default ports, which reach only the trio's ports (O13).
+  except the owner's stop or restart of the trio through the stack's own `--down` and `--up` on its default ports, which reach only the stack's four ports, the trio's and `:8211`, run from the juniper-ml primary checkout with the trio's own guard directory as the run directory, never the legs', and `--up` only once the trio's ports are free (O13).
 - **Consensus**: _ROUNDS_.
 
 ## Files
@@ -32,7 +32,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
   - F-CANOPY-067's cadence;
   - a note under Phase 12's heading.
 - Handoffs:
-  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round8-next.md` and `HANDOFF_2026-10-26_canopy-phase16-round10-next.md` (new; each SUPERSEDED by it);
+  - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round10-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round12-next.md` and `HANDOFF_2026-10-27_canopy-phase16-round12-reports-in-pass-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
   - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, O13, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A2's landing line, A9's holds, the verification block's triage comment, the f054 row of its Dispositioned / closed items table, and in § Context A6 seven provenance rows, an amended one, a note of turing's holders, the `[VERIFIED]` tag after its table, and its `gc` note;
@@ -44,7 +44,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - `util/ad-hoc/`:
   - the 2026-10-10 instruments and run wrappers, passes, 182 lane probes and four review tools;
   - repairs to four census instruments (item 24's push-order comparison, T-apply's clamp record, and the shim's docstring);
-  - Phase 16's relocator, its G5 rewrite (83 probes: 70 of 2026-10-10 and 13 of rounds 8 and 9; the tool's 82 reversible by its `--reverse`, the one by hand by its marker line), its probe archiver and CodeQL fixer, its round passes, its rounds' archived probes, and the orchestrator's five gate helpers.
+  - Phase 16's relocator, its G5 rewrite (85 probes: 70 of 2026-10-10, 13 of rounds 8 and 9 and 2 of round 11; the tool's 83 reversible by its `--reverse`, the two by hand by their marker lines; since round 12 it places the import it adds by `ast`), its probe archiver and CodeQL fixer, its round passes, its rounds' archived probes, and the orchestrator's five gate helpers.
 
 Landed from the Linux host through the API as GitHub-signed commits (`util/ad-hoc/2026-09-24_push_phase9_signed_groups.py`, with the ledger alone and last). The local freeze commits stay unsigned and local.
 

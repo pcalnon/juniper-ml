@@ -196,7 +196,10 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   probes as they were before their edits.
 - **Fixed:** no predicted alert.
 - **Rewritten for G5:** two of lane `a`'s probes: `p06`, whose scratch base is a home-directory path, by
-  `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py` (1 assignment, with its marker line); and `p13`, whose
+  `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py` (1 assignment, with its marker line, and its
+  `from pathlib import Path`, which it placed inside the probe's `CHILD` string after that string's own import, so the
+  probe as archived raised `NameError` at its `:22`; round 12 moved that line to module level by hand, after `:20`,
+  and `--reverse` still restores the archived text: Lane 16P-R12A's MAJOR 1); and `p13`, whose
   literal is a `TMPDIR` value in a dict the tool refuses, by hand, with a marker line that gives the archived text.
 - **Markers:** no probe holds a whole `detect-private-key` marker.
 - **Round 10's orchestrator scripts**, archived in round 11 (Lane 16P-R11B's MINOR 1) by the same wrapper, as round
@@ -206,3 +209,41 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   left-out-copies=0 excluded=2 refused=0`. Their two unused imports are fixed, one by the fixer and one, in
   `af_unix_bound.py`, by hand (a form the fixer refuses), with a header line that also notes that its docstring's "76
   characters" should read 80.
+
+## Round 12 (archived 2026-10-27)
+
+- **Lanes:** `a` = Lane 16P-R12A, `b` = Lane 16P-R12B.
+- **Blob listings:** round 11's, and juniper-ml `4dcd0cd7`.
+- **Excludes:**
+  - lane `a`: `replay/*`, `want/*`, `orig6a/*`, `src/*`, `tars/*`, `full6a/*`, `full4d/*`, `arch_all/*`, `tools/*`,
+    `dl2360/*`, `canary/*` (a deliberate prescreen control), `fix/*`, its copy `pass_r11.py`, and its root `*.txt` and
+    `*.md`;
+  - lane `b`: `freeze/*`, `canopy/*`, `gh/*`, and its root `*.txt`.
+- **Printed:** `TOTAL archive=27 left-out-copies=0 excluded=5991 refused=0`, as its dry run had.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 5,991 excluded, 5,990
+  are copies the listings recognise, and 1 is lane `a`'s canary, `canary/canary_prescreen.py`, written to trip the
+  prescreen on purpose.
+- **Fixed:** no predicted alert.
+- **G5:** no probe holds a home-directory literal (0 lines in 30 files, the orchestrator's three below included).
+- **G-TMP:** 4 lines in 3 of the 30 files, by #2360's checker at its head `96c54b9f`: lane `b`'s `p06` (`:6`, its
+  docstring, and `:19`, its regex text) and the orchestrator's `open_siblings.py` and `watch_siblings.py` (`:4`, each
+  one's docstring).
+- **Markers:** no probe holds a whole `detect-private-key` marker, and the email and secret scan finds nothing in
+  the 30.
+- **The orchestrator's own scripts:** three of its four `.py` scripts in `tmp/phase16-round12/`, `open_siblings.py`,
+  `pytest92_exposure.py` and `watch_siblings.py`, archived by the same wrapper as round 12's lane `o`, as
+  `util/ad-hoc/2026-10-27_phase16_r12_o_*.py`, from a scratch directory of their own, `tmp/phase16-round12/o/` (its
+  `blobs` a link to round 12's), so that the lanes' `r12_archive_{dryrun,run}.txt` stand; its outputs are
+  `o/r12_archive_{dryrun,run}.txt`. It printed `TOTAL archive=3 left-out-copies=0 excluded=6032 refused=0`, leaving
+  out the lanes' directories, `dup_fix/*` and `worker_fix/*` (the sources of juniper-ml#2376 and
+  juniper-cascor-worker#219, both merged), `slacker1_head/*` (slacker#1's head, extracted to re-run its tests), `o/*`,
+  `orch/*`, `blobs/*` and `memory_index_update.py`. That fourth script is not archived: it edits the auto-memory
+  index outside the repository, measures nothing, and no record rests on it. A first run, under a label that held the
+  temp directory's path, gave each of the three a G-TMP line in its header; the three were deleted and archived again
+  under the label they carry.
+- **Not archived:** `tmp/phase16-round11/make_r12_common_brief.py` (Lane 16P-R12B's NIT 8): it wrote round 12's
+  common brief, which lands itself and was edited by hand at launch, so no record rests on the script.
+- **Round 11's `p06`**, fixed by hand in round 12 (Lane 16P-R12A's MAJOR 1): its `from pathlib import Path`, which
+  the G5 tool had put inside its `CHILD` string (`:44`), now stands after `import sys` (`:21`), and `--reverse` still
+  gives the archived text. The tool now finds its insertion point with `ast`, and all 83 files carrying its marker
+  rebuild exactly (`rewrite(reverse(f)) == f`, by `tmp/phase16-round12/orch/g5_ast_rebuild_check.py`).
