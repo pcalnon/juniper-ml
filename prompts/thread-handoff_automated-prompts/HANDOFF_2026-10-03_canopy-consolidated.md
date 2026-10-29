@@ -555,28 +555,28 @@ names, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's
 stays held, stop that listener's pid from `ss -ltnpH`, never by pattern); before the `--down`, copy the data service's log, deleted
 from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the three old pids and cascor's two children (its
 multiprocessing resource tracker and forkserver, which hold `juniper-cascor.log` open and listen on no port; note their pids before the
-`--down`) have exited, which `--down` does not wait for (stop one still alive a minute after it by its pid, never by pattern), and no
-`/proc/*/fd` link this user can read names either log, the trio's logs from `/tmp/juniper-e2e/logs/` into that directory under dated
-names, never into its `logs/`, whose files each `--up` truncates, checking each with `cmp -s`; a copy made while any of them lives can
-miss its shutdown output and still pass `cmp -s` (rounds 5 to 15 of Phase 16's review). A restart is also the "next relaunch" at which
-juniper-ml#2360's §10 and its follow-up 2 move the 14 undated canopy E2E drivers' defaults "to the fixed run dir" (the juniper-ml
-primary's `tmp/juniper-e2e`), which this restart's run directory is not: rule where they point after it (round 15 of Phase 16's
-review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own consensus round (the 09-24 request
-"the combined handoff should be validated by consensus" was never completed) and whether to open a PR archiving it with predecessors A
-and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two limbs. First: does a CHANGELOG
-or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057, -018 and -012. Second: if it
-does, does that extend to a CHANGELOG's description of an internal mechanism? That decides F-CANOPY-068. Moving 065 and 068 alone, the
-counts are 7/16, 6/17 or 5/18 open P1/P2 (since Phase 12, 2026-10-19, F-CANOPY-068 is FIXED, so the second limb
-decides its rating of record only and moves no count; the first limb alone gives 4/16 or 3/17). Phase 11's item 26 checks every open finding against canopy's
-manual without waiting for the ruling, then sweeps the rest once the owner rules. **Since Phase 13 (2026-10-19) the manual
-check is done**: F-CANOPY-012, -013 and -018 are P1 by the manual without a ruling, and the corrected CAN-015g/h design note no
-longer promises F-CANOPY-057's stream (the V7 roadmap's §28.1 and the 2026-05-05 roadmap audit's §5.2 carry the same correction,
-and the roadmap's CAN-015 row and the audit's three restatements point at it), so the first limb decides F-CANOPY-065 alone among
-the findings Phase 11 named: 9/11 or 8/12 open P1/P2 (the ledger's two recorded dissents, F-CANOPY-028 and F-CANOPY-067, would
-move it one either way). O18 (added 2026-10-23, ledger Phase 16) asks about F-CANOPY-070, the failure hold canopy
-0.9.0 shipped: first, through item 3, whether F-CANOPY-004's during-run steady-state row reaches idle pages, or a lag
-carried past a run's end (either makes its bar harm P2); then whether to ACCEPT it as the design's price (the entry
-then reads ACCEPTED), or ask canopy for a faster recovery from a failed request. It also asks F-CANOPY-019's
+`--down`) have exited, which `--down` does not wait for (stop one still alive a minute after it, a wait this text sets and the stack
+does not, by its noted pid, never by pattern; round 16 of Phase 16's review), and no `/proc/*/fd` link this user can read names either
+log, the trio's logs from `/tmp/juniper-e2e/logs/` into that directory under dated names, never into its `logs/`, whose files each
+`--up` truncates, checking each with `cmp -s`; a copy made while any of them lives can miss its shutdown output and still pass `cmp -s`
+(rounds 5 to 15 of Phase 16's review). A restart is also the "next relaunch" at which juniper-ml#2360's §10 and its follow-up 2 move
+the 14 undated canopy E2E drivers' defaults "to the fixed run dir" (the juniper-ml primary's `tmp/juniper-e2e`), which this restart's
+run directory is not: rule where they point after it (round 15 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether
+this consolidated handoff gets its own consensus round (the 09-24 request "the combined handoff should be validated by consensus" was
+never completed) and whether to open a PR archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix
+effect and counts) asks the §6.3 question in two limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That
+decides F-CANOPY-065, and may also reach F-CANOPY-057, -018 and -012. Second: if it does, does that extend to a CHANGELOG's description
+of an internal mechanism? That decides F-CANOPY-068. Moving 065 and 068 alone, the counts are 7/16, 6/17 or 5/18 open P1/P2 (since
+Phase 12, 2026-10-19, F-CANOPY-068 is FIXED, so the second limb decides its rating of record only and moves no count; the first limb
+alone gives 4/16 or 3/17). Phase 11's item 26 checks every open finding against canopy's manual without waiting for the ruling, then
+sweeps the rest once the owner rules. **Since Phase 13 (2026-10-19) the manual check is done**: F-CANOPY-012, -013 and -018 are P1 by
+the manual without a ruling, and the corrected CAN-015g/h design note no longer promises F-CANOPY-057's stream (the V7 roadmap's §28.1
+and the 2026-05-05 roadmap audit's §5.2 carry the same correction, and the roadmap's CAN-015 row and the audit's three restatements
+point at it), so the first limb decides F-CANOPY-065 alone among the findings Phase 11 named: 9/11 or 8/12 open P1/P2 (the ledger's two
+recorded dissents, F-CANOPY-028 and F-CANOPY-067, would move it one either way). O18 (added 2026-10-23, ledger Phase 16) asks about
+F-CANOPY-070, the failure hold canopy 0.9.0 shipped: first, through item 3, whether F-CANOPY-004's during-run steady-state row reaches
+idle pages, or a lag carried past a run's end (either makes its bar harm P2); then whether to ACCEPT it as the design's price (the
+entry then reads ACCEPTED), or ask canopy for a faster recovery from a failed request. It also asks F-CANOPY-019's
 disposition (item 37): a canopy fix, which leaves §5.6.1 point 4's ruling standing, or a ruling that accepts the
 restart dialog's behaviour, which withdraws point 4's stated reason and re-opens its question, "does
 model-primary-by-clearing bind this site too?" (`notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`).

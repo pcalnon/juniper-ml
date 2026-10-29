@@ -320,12 +320,13 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   deleted and archived again under the label they now carry (that run's outputs are kept as
   `o/r14_archive_{dryrun,run}_first_label.txt`). The fixer predicts no alert in them, G5 finds no line, and G-TMP
   finds 2 lines in one, the census's own docstring and search string.
-- **The G5 tool**, changed in round 14 (Lane 16P-R14A's MINOR 2 and NIT 2): it also refuses a module-level use of
-  `Path` before the module's own `from pathlib import Path`, by lane `a`'s tested patch, and its docstring and one
-  message say its checks are wider than the failures they guard; its self-test passes 18 of 18, all 83 files
-  carrying its marker still rebuild exactly, by round 12's check, and its `--check` finds nothing to rewrite or
-  refuse in the 630 archived probes, the 182 of 2026-10-10 and Phase 16's 448 of rounds 1 to 14 (656 until round 15,
-  Lane 16P-R15A's MAJOR 1).
+- **The G5 tool**, changed in round 14 (Lane 16P-R14A's MINOR 2 and NIT 2): it also refuses a mention of the name
+  `Path` in a top-level statement that starts before the module's own first `from pathlib import Path`, as its
+  docstring words it (corrected in round 16, Lane 16P-R16B), by lane `a`'s tested patch, and its docstring and one
+  message say its checks are wider than the failures they guard; its self-test passes 18 of 18, all 83 files carrying
+  its marker still rebuild exactly, by round 12's check, and its `--check` finds nothing to rewrite or refuse in the
+  630 archived probes, the 182 of 2026-10-10 and Phase 16's 448 of rounds 1 to 14 (656 until round 15, Lane 16P-R15A's
+  MAJOR 1).
 
 ## Round 15 (archived 2026-10-28)
 
@@ -354,22 +355,63 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   the 38.
 - **Round 14's three unarchived scripts:** `r14_pass_indent_check.py`, `r14_pass_reindent.py` and
   `r14_prescreen_pr_py.py`, archived as round 14's lane `o` from `tmp/phase16-round14/orch/`, with the archiver's
-  outputs in `tmp/phase16-round15/o14/` (its `blobs` a link to round 15's): `TOTAL archive=3 left-out-copies=0
-  excluded=6 refused=0`, leaving out the five scripts round 14 archived and `dm_c7846b4e.py`. The prescreen, G5 and
-  G-TMP find nothing in them.
+  outputs in `tmp/phase16-round15/o14/` (its `blobs` a link to round 15's):
+  `TOTAL archive=3 left-out-copies=0 excluded=6 refused=0`, leaving out the five scripts round 14 archived and
+  `dm_c7846b4e.py`. The prescreen, G5 and G-TMP find nothing in them.
 - **The orchestrator's own scripts:** its three `.py` scripts in `tmp/phase16-round15/orch/`, `show.py`,
-  `gen_pass_r15.py`, which generated this round's pass from `r15_spec.txt` and `pass_r15_template.py.txt` (both kept
-  there), and `word_diff.py`, which showed that the pass changed only the words it meant to, archived as round 15's
-  lane `o` from a scratch directory of their own, `tmp/phase16-round15/o/` (its `blobs` a link to round 15's):
+  `gen_pass_r15.py`, which generated this round's pass from `r15_spec.txt` and `pass_r15_template.py.txt` (both
+  kept there), and `word_diff.py`, which showed that the pass changed only the words it meant to, archived as
+  round 15's lane `o`, each equal byte for byte to its source in `tmp/phase16-round15/orch/`, with the archiver's
+  outputs in `tmp/phase16-round15/o/` (its `blobs` a link to round 15's; corrected in round 16, Lane 16P-R16A):
   `TOTAL archive=3 left-out-copies=0 excluded=0 refused=0`. The prescreen predicts no alert in them, and G5 and
   G-TMP find no line.
 - **The CodeQL fixer**, changed in round 15: its new `empty-except` rule comments a handler's lone `pass` as
-  deliberately ignored, on its own line or on the `except` line, and refuses any other body; its self-test passes 22
-  of 22, six cases more.
+  deliberately ignored, on its own line directly after a one-line `except` clause or on that line itself, and refuses
+  any other body or layout (a blank line before the `pass`, a clause over several lines, `pass;`; round 16, Lane
+  16P-R16A); its self-test passes 22 of 22, six cases more.
 - **The G5 tool**, its docstring changed in round 15 (Lane 16P-R15A's MINOR 1 and NIT 3): the self-test bullet counts
   18 checks, and the fourth refusal is described as wide as it checks; its self-test passes 18 of 18, all 83 files
-  carrying its marker still rebuild exactly, and its `--check` finds nothing in the 630 archived probes.
+  carrying its marker still rebuild exactly, and its `--check` finds nothing in the 630 archived probes, nor in the
+  674 after round 15's archive (round 16, Lane 16P-R16A).
 - **Archived headers naming `/tmp`** (Lane 16P-R15A's NIT 10): 24 in `216b4985`, each a G-TMP line: 19 of Phase 16's,
   every one of round 9's lane `b` (8) and round 10's lane `b` (11), whose labels name the `/tmp` writes, and 5 of the
   2026-10-10 round 4's lane `b`, whose headers give its tmpfs scratch directory. They are frozen and cited, so they
   stand; no label since round 14's second lane-`o` run names a `/tmp` path.
+
+## Round 16 (archived 2026-10-29)
+
+- **Lanes:** `a` = Lane 16P-R16A, `b` = Lane 16P-R16B.
+- **Blob listings:** round 15's, and juniper-ml `cb1186d2`.
+- **Excludes:**
+  - lane `a`: `frozen/*`, `gen/*`, `nearmiss/*` (its deliberate controls), `orig/*`, `replay/*`, `src/*`, `tools/*`,
+    `x_216/*`, `x_c77b/*`, `x_cb11/*`, `__pycache__/*`, and its copies `gen_frozen.py`, `pass_r15.py`,
+    `show_frozen.py` and `word_diff_frozen.py`;
+  - lane `b`: `x/*`.
+- **Printed:** `TOTAL archive=13 left-out-copies=0 excluded=6966 refused=0`, as its dry run had. The first run's
+  labels began "Phase 16 review, round 16,", which the archiver also prepends, so its 13 files, never frozen, were
+  deleted and archived again with labels beginning "Lane"; the first run's outputs are kept as
+  `tmp/phase16-round16/first_label/r16_archive_{dryrun,run}_first_label.txt`.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 6,966 excluded, 6,850
+  are copies the listings recognise, and 116 are not. By blob id
+  (`util/ad-hoc/2026-10-28_phase16_r14_o_r14_unrecognised_by_blob.py`, given round 16's lanes through two links in
+  `tmp/phase16-round16/orch/lanes_as_r14/` and the listings of `c77b7be5`, `c5350c98` and `96c54b9f`): 78 are exact
+  copies at `c77b7be5` (lane `a`'s `x_c77b/`), 1 is #2360's checker at `96c54b9f` (lane `a`'s
+  `src/tmp_path_literal_check.py`), and 37 are no copy: lane `a`'s near-miss controls for the fixer, in `nearmiss/`.
+- **Fixed:** 1 predicted alert in 1 file: lane `b`'s `p01`, an unused `import sys`, dropped; the prescreen is then
+  silent on all 13, and 12 of them equal their sources below the archiver's header.
+- **G5:** no probe holds a home-directory literal.
+- **G-TMP:** 4 lines in 3 of the 13, by #2360's checker at its head `96c54b9f` with that head's baseline, run with
+  `--root`: lane `a`'s `p02` (`:4`) and `p07` (`:4`, `:36`), and lane `b`'s `p02` (`:7`), docstrings and search
+  strings naming `/tmp`. They are among the lines #2360's baseline, regenerated once this PR is on `main`, is to
+  list.
+- **Markers:** no probe holds a whole `detect-private-key` marker, and the email and secret scan finds nothing in
+  the 13.
+- **The orchestrator's own scripts:** `r16_build_common_brief.py`, which assembled round 16's common brief from round
+  15's, `r16_build_template.py`, which assembled this round's pass template, `r16_archived_vs_source.py`, which
+  compared each archived probe with its source, and `r16_joined.py`, which printed the paragraphs the spec's windows
+  join, archived as round 16's lane `o` from `tmp/phase16-round16/o/` (its `blobs` a link to round 16's):
+  `TOTAL archive=4 left-out-copies=0 excluded=0 refused=0`. The prescreen predicts no alert in them, and G5
+  and G-TMP find no line. The pass was generated by round 15's archived generator
+  from `tmp/phase16-round16/orch/r16_spec.txt` and `pass_r16_template.py.txt`, both kept there.
+- **The CodeQL fixer**, its docstring changed in round 16 (Lane 16P-R16A's NIT 1): it names the layouts the
+  `empty-except` rule refuses; its self-test still passes 22 of 22.

@@ -4,14 +4,14 @@
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
 > `7125ba14-bd94-44fe-84ee-2812e311e1a3` ran round 15 from this file on 2026-10-28 (Phase 16's Consensus record, in
 > `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); its lanes' scratch is in this worktree's
-> gitignored `tmp/phase16-round15/`. Round 15 found four of its statements overtaken (round 15's record; h1025's
-> G-TMP step and item 29): its "656 probes", which are 630; its step 5's "ask the owner whether to re-arm", which
-> h1025 now asks once the regeneration has given the figures and before they, the **Last Updated** and the baseline
-> are pushed, with the new body given explicitly, since an arm given no body stores the commits' messages again, the
-> stale figure among them; its "add no driver default", which holds for #2360 now but not at the stack's next
-> relaunch, when #2360 owes the 14 undated drivers' move and the owner rules with O13 where they default; and its Git
-> state, since juniper-ml `main` is `c5350c98` (#2384, merged 2026-10-28 22:19:26Z, eight minutes after this file
-> was written).
+> gitignored `tmp/phase16-round15/`. Round 15 found four of its statements overtaken (round 15's record and h1025's
+> G-TMP step; corrected in round 16, Lane 16P-R16B): its "656 probes", which are 630; its step 5's "ask the owner
+> whether to re-arm", which h1025 now asks once the regeneration has given the figures and before they, the **Last
+> Updated** and the baseline are pushed, with the new body given explicitly, since an arm given no body stores the
+> commits' messages again, the stale figure among them; its "add no driver default", which holds for #2360 now but
+> not at the stack's next relaunch, when #2360 owes the 14 undated drivers' move and the owner rules with O13 where
+> they default; and its Git state, since juniper-ml `main` is `c5350c98` (#2384, merged 2026-10-28 22:19:26Z, eight
+> minutes after this file was written).
 
 **Written**: 2026-10-28 by session `96fb4662-cb47-47f9-8d54-c4e9237207f7`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `graceful-meandering-scroll`

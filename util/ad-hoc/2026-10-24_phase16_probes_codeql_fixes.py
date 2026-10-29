@@ -36,10 +36,11 @@ file. What each probe computes and prints is unchanged.
 - **``unused-local``.** The never-read name is renamed with a leading underscore in the assignment target of its
   line, a tuple target included (``mode, typ, blob = …`` becomes ``mode, _typ, blob = …``). Round 2's probes were the
   first to need it.
-- **``empty-except``.** A handler whose body is a lone ``pass``, on its own line after the ``except`` or on the
-  ``except`` line itself, gains the comment ``# deliberately ignored`` on that ``pass`` line: CodeQL reads a comment in
-  the handler as its reason for being empty, and what the probe does is unchanged. Any other body is refused. Round
-  15's probes were the first to need it.
+- **``empty-except``.** A handler whose body is a lone ``pass``, on its own line directly after a one-line ``except``
+  clause or on that line itself, gains the comment ``# deliberately ignored`` on that ``pass`` line: CodeQL reads a
+  comment in the handler as its reason for being empty, and what the probe does is unchanged. Any other body or layout
+  is refused: a blank line before the ``pass``, a clause over several lines or continued with ``\\``, and ``pass;``
+  among them (round 16, Lane 16P-R16A). Round 15's probes were the first to need it.
 
 The helpers a file needs are defined after its last top-level import, under a comment naming this script. The
 archive header gains one line saying what changed, naming each dropped import with the text of the line it was
