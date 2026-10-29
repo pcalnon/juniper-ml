@@ -34,8 +34,9 @@ stops before writing anything. Since round 13 (Lane 16P-R13A) three more shapes 
 and round-tripped but raised ``NameError`` when run: a needle line inside a multi-line string, ``Path`` imported
 only under another name, and a mention of the name ``Path`` anywhere in a top-level statement that starts by the
 module's last top-level import, after which the added import would go. Since round 14 (Lane 16P-R14A) a fourth is: a
-module-level use of ``Path`` before the module's own ``from pathlib import Path``. The checks are wider than the
-failures they guard, so a few shapes that run are refused too; a refusal writes nothing.
+mention of the name ``Path`` anywhere in a top-level statement that starts before the module's own first
+``from pathlib import Path``. The checks are wider than the failures they guard, so a few shapes that run are refused
+too; a refusal writes nothing.
 
 - **``--check``** lists what would change and exits 1 if anything would.
 - **``--apply``** rewrites in place.
@@ -44,9 +45,10 @@ failures they guard, so a few shapes that run are refused too; a refusal writes 
   recorded in ``util/ad-hoc/2026-10-10_phase12_probes_codeql_fixes.py``. The archived text is also in the 2026-10-10
   freezes on the Linux host (branch ``provenance/canopy-e2e-phase12-local-2026-10-10``).
 - **``--self-test``** checks both forms, a trailing ``/``, the import and marker insertions, an f-string refusal,
-  the round trip, and an import line inside a string, which is not taken for the module's (round 12); and, since
-  round 13, the three refusals above, three modules with no top-level import (a docstring only, no import, imports
-  only inside ``try``), and the import placed after a ``from __future__`` import and before a ``try`` (17 checks).
+  the round trip, and an import line inside a string, which is not taken for the module's (round 12); since round
+  13, the first three refusals above, three modules with no top-level import (a docstring only, no import, imports
+  only inside ``try``), and the import placed after a ``from __future__`` import and before a ``try``; and, since
+  round 14, the fourth refusal (18 checks).
 
     python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py (--check|--apply) FILE [FILE ...]
     python3 util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py --reverse FILE

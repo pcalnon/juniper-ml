@@ -543,27 +543,30 @@ once, which runs one pass per invocation; while the trio or a leg is up, run not
 `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`), except the owner's own stop or restart of
 the trio under this question by the stack's `--down` and `--up` on its default ports alone, the recurrence port aside, which kill only
 on the stack's four ports, the trio's and the recurrence port, `:8211` unless set otherwise (`util/isolated_stack.bash:596-602`), where
-`--down` signals only a pid `ss -ltnpH` shows, one of the owner's
-own, and leaves a root-owned listener such as juniper-deploy's docker-proxy (`:213-224`, `:531-542`): check `ss -ltnpH` for `:8211`
-first, and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to a free port (`:105`) on both commands; run from the juniper-ml
-primary checkout with `TMPDIR` an existing directory it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters, and with
-`JUNIPER_E2E_RUN_DIR` the trio's guard directory `~/.local/state/juniper-experiments/e2e-trio-2026-09-22`, set on each command and
-never exported (`util/ad-hoc/2026-09-08_cascor_leg_swap.bash:41`, `:43`, `:54-60` reads it and kills the pid in its
-`juniper-cascor.pid`), never `e2e-legs-2026-10-10` (its `--down` then retires the trio's three guards after its port kills and deletes
-the data store and venv there, `:607-608`, and the canopy primary's `src/snapshots/snapshot_*.h5`, `:623`, and its `--up` writes the
-new pids under their names, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's ports free (`--down` does not
-wait, `:538`; if one stays held, stop that listener's pid from `ss -ltnpH`, never by pattern); before the `--down`, copy the data
-service's log, deleted from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the three old pids and cascor's
-two children (its multiprocessing resource tracker and forkserver, which hold `juniper-cascor.log` open and listen on no port) have
-exited, which `--down` does not wait for, and no `/proc/*/fd` link names either log, the trio's logs from `/tmp/juniper-e2e/logs/` into
-that directory under dated names, never into its `logs/`, whose files each `--up` truncates, checking each with `cmp -s`; a copy made
-while any of them lives can miss its shutdown output and still pass `cmp -s` (rounds 5 to 14 of Phase 16's review). O14 X8 release
-(C3). O15 C1 removals. O16 whether this consolidated handoff gets its own
-consensus round (the 09-24 request "the combined handoff should be validated by consensus" was never completed) and whether to open a PR
-archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two
-limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057,
--018 and -012. Second: if it does, does that extend to a CHANGELOG's description of an internal mechanism? That decides F-CANOPY-068.
-Moving 065 and 068 alone, the counts are 7/16, 6/17 or 5/18 open P1/P2 (since Phase 12, 2026-10-19, F-CANOPY-068 is FIXED, so the second limb
+`--down` signals only a pid `ss -ltnpH` shows, one of the owner's own, and leaves a root-owned listener such as juniper-deploy's
+docker-proxy (`:213-224`, `:531-542`): check `ss -ltnpH` for `:8211` first, and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to
+a free port (`:105`) on both commands; run from the juniper-ml primary checkout with `TMPDIR` an existing directory it can write,
+outside `/tmp` and `/var/tmp`, of at most 75 characters, and with `JUNIPER_E2E_RUN_DIR` the trio's guard directory
+`~/.local/state/juniper-experiments/e2e-trio-2026-09-22`, set on each command and never exported
+(`util/ad-hoc/2026-09-08_cascor_leg_swap.bash:41`, `:43`, `:54-60` reads it and kills the pid in its `juniper-cascor.pid`), never
+`e2e-legs-2026-10-10` (its `--down` then retires the trio's three guards after its port kills and deletes the data store and venv
+there, `:607-608`, and the canopy primary's `src/snapshots/snapshot_*.h5`, `:623`, and its `--up` writes the new pids under their
+names, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's ports free (`--down` does not wait, `:538`; if one
+stays held, stop that listener's pid from `ss -ltnpH`, never by pattern); before the `--down`, copy the data service's log, deleted
+from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the three old pids and cascor's two children (its
+multiprocessing resource tracker and forkserver, which hold `juniper-cascor.log` open and listen on no port; note their pids before the
+`--down`) have exited, which `--down` does not wait for (stop one still alive a minute after it by its pid, never by pattern), and no
+`/proc/*/fd` link this user can read names either log, the trio's logs from `/tmp/juniper-e2e/logs/` into that directory under dated
+names, never into its `logs/`, whose files each `--up` truncates, checking each with `cmp -s`; a copy made while any of them lives can
+miss its shutdown output and still pass `cmp -s` (rounds 5 to 15 of Phase 16's review). A restart is also the "next relaunch" at which
+juniper-ml#2360's §10 and its follow-up 2 move the 14 undated canopy E2E drivers' defaults "to the fixed run dir" (the juniper-ml
+primary's `tmp/juniper-e2e`), which this restart's run directory is not: rule where they point after it (round 15 of Phase 16's
+review). O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own consensus round (the 09-24 request
+"the combined handoff should be validated by consensus" was never completed) and whether to open a PR archiving it with predecessors A
+and B. O17 (added 2026-10-08, ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two limbs. First: does a CHANGELOG
+or design-plan promise count as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057, -018 and -012. Second: if it
+does, does that extend to a CHANGELOG's description of an internal mechanism? That decides F-CANOPY-068. Moving 065 and 068 alone, the
+counts are 7/16, 6/17 or 5/18 open P1/P2 (since Phase 12, 2026-10-19, F-CANOPY-068 is FIXED, so the second limb
 decides its rating of record only and moves no count; the first limb alone gives 4/16 or 3/17). Phase 11's item 26 checks every open finding against canopy's
 manual without waiting for the ruling, then sweeps the rest once the owner rules. **Since Phase 13 (2026-10-19) the manual
 check is done**: F-CANOPY-012, -013 and -018 are P1 by the manual without a ruling, and the corrected CAN-015g/h design note no

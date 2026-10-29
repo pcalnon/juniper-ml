@@ -8,10 +8,11 @@
 > G-TMP step and item 29): its step 5's order, since #2360's armed auto-merge lands the first head whose required
 > checks pass, so the regenerated baseline goes last, after the figures and the **Last Updated** date; its "add the
 > two named stale defaults, or record them as owed", since #2360's convention doc §10 keeps the canopy E2E drivers'
-> defaults on purpose and nothing is owed for them; its "ten days after its last write", since `/tmp` ages a file
-> by its latest read, write or change; and its Git state, since juniper-ml `main` is `9b1f4db7` and canopy `main`
-> `86e831f8`. The three-commit path needs no owner action, but the commit that first lets #2360's checks pass lets
-> its armed auto-merge land it, so the merge approval covers that commit.
+> defaults on purpose and nothing is owed for them before the stack's next relaunch (round 15, Lane 16P-R15B); its
+> "ten days after its last write", since `/tmp` ages a file by its latest read, write or change; and its Git state,
+> since juniper-ml `main` was `9b1f4db7` at round 14's pass (round 15, Lane 16P-R15A) and canopy `main` `86e831f8`.
+> The three-commit path needs no owner action, but the commit that first lets #2360's checks pass lets its armed
+> auto-merge land it, so the merge approval covers that commit.
 
 **Written**: 2026-10-28 by session `25d41efc-8b6e-4db2-b15a-2a9f81de4be0`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `quirky-frolicking-aurora`

@@ -13501,9 +13501,8 @@ New items:
     `tmp/juniper-e2e`, the legacy `/tmp/juniper-e2e` and, when `TMPDIR` is set, `$TMPDIR/juniper-e2e` to its roots),
     `util/isolated_stack.bash` (`:79-81` → `:82-84` and `:82-88` → `:89-95`, four lines inserted between them;
     `:105` → `:112`; `:116` → `:130`; `:213-224` → `:227-238`; `:231-244` → `:245-258`; and every cited line from
-    `:361` on +16, among
-    them `:379` → `:395`, `:521` → `:537`, `:556-560` → `:572-576`, `:572-576` → `:588-592`, `:599-602` → `:615-618`
-    and `:608` → `:624`; `:115` and part of `:355-360` rewritten) and
+    `:361` on +16, among them `:379` → `:395`, `:521` → `:537`, `:556-560` → `:572-576`, `:572-576` → `:588-592`,
+    `:599-602` → `:615-618` and `:608` → `:624`; `:115` and part of `:355-360` rewritten) and
     `util/ad-hoc/2026-09-04_canopy_verify_instance.bash` (`:53` rewritten; every later line +12) (rounds 10, 11, 13
     and 14, Lanes 16P-R10B, 16P-R11A, 16P-R11B, 16P-R13A and 16P-R14A).
 
@@ -14966,7 +14965,7 @@ before it, in the 2026-10-08 wrapper's docstring.
   - Their own probes are archived as `util/ad-hoc/2026-10-28_phase16_r13_{a,b}_*.py` (29 files: 21 and 8), and the
     orchestrator's three scripts as `…_r13_o_*.py`, with 4 predicted CodeQL alerts in 3 files fixed, no home-directory
     literal and no G-TMP line; round 12's unarchived `g5_ast_rebuild_check.py` is archived too, as
-    `…_r12_o_g5_ast_rebuild_check.py`. Lane `a`'s canary, a deliberate prescreen control, is left out. Its
+    `…_r12_o_g5_ast_rebuild_check.py`. Lane `a`'s canary, a deliberate prescreen control, is left out. The round's
     pre-commit run, over the PR's 799 paths, skipped the link check (`SKIP=juniper-check-doc-links`), and the hook's
     checker with its arguments and `--exclude tmp` passed on 1,675 files (recorded in round 14, Lane 16P-R14A).
   - **Since the launch** (read by the orchestrator, 2026-10-28): juniper-ml#2381's `mergedAt` is 03:23:15Z (the
@@ -15032,11 +15031,12 @@ before it, in the 2026-10-08 wrapper's docstring.
     MINORs and six NITs. The three-commit path through #2360 holds against `main` at `9b1f4db7`: it keeps both
     sides' suites, `main`'s Dependabot pins and `AGENTS.md`'s 228.
   - Their own probes are archived as `util/ad-hoc/2026-10-28_phase16_r14_{a,b}_*.py` (28 files: 21 and 7), and the
-    orchestrator's five scripts as `…_r14_o_*.py`, with 4 predicted CodeQL alerts in 3 files fixed, no
-    home-directory literal, and 8 G-TMP lines in 3 files, each a search string or docstring naming the E2E run
-    directory. Lane `a`'s tested fix of the G5 tool, a deliberate control, is left out. Its pre-commit run, over the
-    PR's 838 paths, skipped the link check (`SKIP=juniper-check-doc-links`), and the hook's checker with its
-    arguments and `--exclude tmp` passed on 1,680 files.
+    orchestrator's five scripts as `…_r14_o_*.py`, with 4 predicted CodeQL alerts in 3 files fixed, no home-directory
+    literal, and 8 G-TMP lines in 3 files, each a docstring, search string or printed message naming `/tmp` or the E2E
+    run directory (corrected in round 15, Lane 16P-R15A). Lane `a`'s tested fix of the G5 tool, a deliberate control,
+    is left out. The round's pre-commit run, over the PR's 838 paths, skipped the link check
+    (`SKIP=juniper-check-doc-links`), and the hook's checker with its arguments and `--exclude tmp` passed on 1,680
+    files.
   - **Since the launch** (read by the orchestrator, 2026-10-28): canopy `main` had moved to `86e831f8` at 20:56:50Z
     (canopy#770, a CI floor), after the orchestrator read it and before the launch time the brief gives; and
     `main`'s CI/CD Pipeline passed on `9b1f4db7`.
@@ -15046,14 +15046,16 @@ before it, in the 2026-10-08 wrapper's docstring.
       baseline goes last, after its figures in the convention doc's §4.6, `docs/REFERENCE.md` and its CHANGELOG and
       its `AGENTS.md` **Last Updated**, and the owner is asked whether to re-arm it with the new figures (Lane
       16P-R14B's MAJOR 1); the canopy E2E drivers' defaults, which #2360 keeps on purpose (its §10 and PR body), owed
-      nowhere, and counted in full (Lane 16P-R14A's MAJOR 1, Lane 16P-R14B's MAJOR 2); a local merge commit unsigned
-      because signing needs the owner's key (Lane 16P-R14A's NIT 3);
+      nowhere (wrongly for the 14 undated drivers, whose move #2360 owes at the stack's next relaunch; corrected in
+      round 15, Lane 16P-R15B), and counted in full (Lane 16P-R14A's MAJOR 1, Lane 16P-R14B's MAJOR 2); a local merge
+      commit unsigned because signing needs the owner's key (Lane 16P-R14A's NIT 3);
     - the trio's logs copied only once the old pids and cascor's two children have exited, in item 29, h1025 and O13
       (Lane 16P-R14B's MAJOR 3); "the recurrence port aside" (its MINOR 2); the guard-directory rule's two exceptions
       (its MINOR 3);
     - the legs' logs: `/tmp`'s ageing by a file's latest read, write or change, which the copy's own read restarts
-      (its MINOR 5); a restarted leg's own log copied to a dated name of its own, or from `/proc/<pid>/fd/1` if gone
-      (its MINOR 6); the launcher's `.sha` beside each guard (its NIT 3); the primary checkout's `tmp/` (its NIT 4);
+      (its MINOR 5); a restarted leg's own log copied to a dated name of its own, and a 2026-10-10 leg's `/tmp` log
+      copied from `/proc/<pid>/fd/1` if it has aged out (its MINOR 6; corrected in round 15, Lane 16P-R15B); the
+      launcher's `.sha` beside each guard (its NIT 3); the primary checkout's `tmp/` (its NIT 4);
     - canopy#776 worded alike in h1025's step 6, item 37, O18 and the PR body draft (its MINOR 4); canopy `main`'s head
       in h1025 (Lane 16P-R14A's MINOR 4, Lane 16P-R14B's MINOR 7);
     - the line pin's `:105` and `:213-224` (Lane 16P-R14A's MINOR 1); round 13's record: its pre-commit run and link
@@ -15062,22 +15064,94 @@ before it, in the 2026-10-08 wrapper's docstring.
       (Lane 16P-R14A's MINOR 2); the round-14 handoff in h1025's Supersedes line, recipe and Changed list and in the
       PR body draft's Files;
     - outside the pass: the G5 tool also refuses a module-level use of `Path` before the module's own
-      `from pathlib import Path` (Lane 16P-R14A's MINOR 2, its tested patch), and its docstring and one message say
-      its checks are wider than the failures they guard (its NIT 2); its self-test passes 18 of 18, and all 83 files
-      carrying its marker still rebuild exactly; the round-14 handoff, bannered; round 14's probes and the
-      orchestrator's scripts archived.
+      `from pathlib import Path` (Lane 16P-R14A's MINOR 2, its tested patch, which the pass names in h1025's G5 bullet
+      and the PR body draft, as recorded in round 15, Lane 16P-R15A), and its docstring and one message say its checks
+      are wider than the failures they guard (its NIT 2); its self-test passes 18 of 18, and all 83 files carrying its
+      marker still rebuild exactly; the round-14 handoff, bannered; round 14's probes and the orchestrator's scripts
+      archived.
   - **Round 13's findings, as round 14 found them taken:** Lane 16P-R13B's MAJOR 1 in part (the third commit's
     baseline and the **Last Updated** date left out) and its MINOR 2 in part ("the recurrence port aside" left out)
     (Lane 16P-R14B's MINOR 1); its MINOR 7 wrongly, since #2360's §10 already keeps those defaults on purpose, and
     round 13 counted run-directory defaults only (Lane 16P-R14A's MAJOR 1, Lane 16P-R14B's MAJOR 2).
-  - **Recorded, not changed:** Lane 16P-R14B's NIT 1: the PR body draft's trio clause summarises, and item 29 and O13
-    carry the procedure in full. Its NITs 5 and 6 are on the round-14 handoff, which is SUPERSEDED: the commit that
-    first lets #2360's checks pass lets its armed auto-merge land it, so the merge approval covers that commit, and
-    `main` is `9b1f4db7`.
+  - **Recorded, not changed:** Lane 16P-R14B's NIT 1, in part: the PR body draft's trio clause, which round 14 gave
+    the recurrence port and the log holders, otherwise summarises, and item 29 and O13 carry the procedure in full
+    (corrected in round 15, Lane 16P-R15B). Its NITs 5 and 6 are on the round-14 handoff, which is SUPERSEDED: the
+    commit that first lets #2360's checks pass lets its armed auto-merge land it, so the merge approval covers that
+    commit, and `main` was `9b1f4db7` at round 14's pass (corrected in round 15, Lane 16P-R15A).
   - **Not taken:** none.
   - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
   - **Round 14 changed owed actions** (#2360's order of commits, the drivers' defaults and the trio's log copies), so
     §4 of the consensus procedure requires round 15.
+- **Round 15** (2026-10-28): two lanes on the frozen local commit `216b4985`, briefed on round 14's pass and what came
+  with it, and on what had happened since that freeze, as observed at launch (2026-10-29 02:04Z): juniper-ml#2360 still
+  DIRTY, conflicting with `main` in the same three files, its auto-merge armed; `main` at `c5350c98` after #2384,
+  sharing none of the branch's 838 paths; and canopy `main` still `86e831f8`
+  (`reports/e2e-canopy-2026-09-02/drafts/lane16PR15_common_brief.md` and `lane16PR15{A,B}_phase16_port_brief.md`).
+  Neither lane was resumed. The reports, verbatim, are in
+  `reports/e2e-canopy-2026-09-02/consensus/2026-10-28_validator_reports_phase16_port_round15.md`. The round ran from
+  `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-28_canopy-phase16-round14-frozen-round15-next.md`, now
+  SUPERSEDED by h1025.
+  - **Lane 16P-R15A** (replay and re-derivation of round 14's pass, records, probes, the G5 tool's fourth refusal and
+    the lane-`o` re-archive): SOUND-WITH-FIXES, one MAJOR, one MINOR and eleven NITs. Round 14's pass replays byte for
+    byte, its figures re-derive but the archive record's 656, all 83 files carrying the G5 tool's marker rebuild
+    exactly, and round 14's 33 archived files rebuild from their sources. It once ran round 14's pass from the
+    worktree root by mistake; the pass matched nothing there and wrote nothing.
+  - **Lane 16P-R15B** (adversarial on round 14's changes: #2360's baseline last under its armed auto-merge, the
+    drivers' defaults, the trio's log copy once every holder has exited, `/tmp`'s ageing, a restarted leg's log):
+    SOUND-WITH-FIXES, two MAJORs, four MINORs and six NITs. The three-commit path through #2360 holds against `main` at
+    `c5350c98`, every head before the regenerated baseline fails a required check once this PR is on `main`, and the
+    trio's logs are held by the five pids the text names. Against its brief, it ran `systemd-tmpfiles --version` once
+    (it printed only the version) and one read-only GraphQL introspection query, which `gh` sends as a POST.
+  - Their own probes are archived as `util/ad-hoc/2026-10-28_phase16_r15_{a,b}_*.py` (38 files: 26 and 12), with 6
+    predicted CodeQL alerts in 4 files fixed, 3 of them by the fixer's new `empty-except` rule, no home-directory
+    literal, and 6 G-TMP lines in 3 files, each a docstring or printed message naming `/tmp`. Round 14's three
+    unarchived orchestrator scripts are archived too, as
+    `…_r14_o_r14_{pass_indent_check,pass_reindent,prescreen_pr_py}.py`, and round 15's three as `…_r15_o_*.py`. The
+    round's pre-commit run, over the PR's 888 paths, skipped the link check (`SKIP=juniper-check-doc-links`), and the
+    hook's checker with its arguments and `--exclude tmp` passed on 1,685 files.
+  - **What round 15 changed** (`util/ad-hoc/2026-10-28_phase16_ledger_round15_corrections.py`, generated by
+    `util/ad-hoc/2026-10-28_phase16_r15_o_gen_pass_r15.py`, which copies each old text from its file and rewraps each
+    changed paragraph; each change re-derived by the orchestrator before it was applied):
+    - the G-TMP step: #2360's move of the 14 undated drivers' defaults, owed at the stack's next relaunch to the fixed
+      run dir, which O13's relaunch does not use, so the owner rules with O13 where they default after it, in h1025,
+      O13, round 14's record and the round-14 handoff's banner (Lane 16P-R15B's MAJOR 1); the re-arm question asked
+      once the regeneration has given the figures, before they, the **Last Updated** and the baseline are pushed, a
+      re-arm giving the new body explicitly (its MAJOR 2); the figures read from the regeneration, the CHANGELOG's
+      "(227 suites)" made 228, and the regeneration run again if `main` moves first (its MINOR 1 and NIT 4); each
+      driver's canopy log and outputs named on its command (its MINOR 2); the seven defaults that follow `TMPDIR` (its
+      NIT 5); the leg launcher, which #2360 rewrites, and the other 33 within its baseline (Lane 16P-R15A's NIT 4);
+    - the trio's logs: the children's pids noted before the `--down`, one still alive a minute after it stopped by its
+      pid, and only the `/proc/*/fd` links this user can read, in item 29, h1025 and O13 (Lane 16P-R15B's MINOR 3);
+    - the legs' logs: a restarted leg's own copy, beside the 2026-10-10 one and checked with `cmp -s`, from the guard
+      directory it logs in; the `/proc/<pid>/fd/1` copy for a 2026-10-10 leg only, checked before its `down` and
+      without its shutdown output (its MINOR 4); the launcher's `.sha`, named at `:110` and written at `:115` (its NIT
+      1, Lane 16P-R15A's NIT 2);
+    - round 14's record: the drivers' "owed nowhere", corrected (Lane 16P-R15B's MAJOR 1); its two leg-log copies told
+      apart (its NIT 2); its NIT 1, recorded in part (its NIT 3); `main` as it was at round 14's pass (Lane 16P-R15A's
+      NIT 11); the G-TMP lines' kinds (its NIT 7); the fourth refusal's naming in h1025 and the PR body draft (its NIT
+      8); "The round's pre-commit run", there and in round 13's record (its NIT 6);
+    - the archive record's 656 archived probes, which are 630 (Lane 16P-R15A's MAJOR 1); the short lines in the
+      paragraphs the pass rewraps (its NIT 1); the round-15 handoff in h1025's Supersedes line, recipe and Changed list
+      and in the PR body draft's Files;
+    - outside the pass: the G5 tool's docstring, which counts its 18 self-test checks and gives the fourth refusal's
+      real reach (Lane 16P-R15A's MINOR 1 and NIT 3), after which its self-test passes 18 of 18 and all 83 files
+      carrying its marker still rebuild exactly; the CodeQL fixer's `empty-except` rule, with six more self-test cases
+      (22 of 22); the round-15 handoff, bannered; round 15's probes and the orchestrator's scripts archived.
+  - **Round 14's findings, as round 15 found them taken:** every one, in some form; Lane 16P-R14A's MAJOR 1 and Lane
+    16P-R14B's MAJOR 2 wrongly in one respect, "owed nowhere" for the 14 undated drivers (Lane 16P-R15B's MAJOR 1).
+  - **Recorded, not changed:** Lane 16P-R15A's NIT 1, in part: the short lines in paragraphs the pass does not
+    otherwise rewrap (the ledger's `:15212`, `:15298` and `:15438` and h1025's `:127`, `:280` and `:440`, at
+    `216b4985`) need whole-paragraph reflows and say nothing wrong. Its NIT 5: round 14's frozen pass credits the
+    census with counts it does not print (it prints 35 files, `util/ad-hoc/README.md` among them; the 11 and 23 are
+    Lane 16P-R14A's `p10`'s), and a frozen pass is not edited. Its NIT 9: canopy's times are commit times, each a
+    second before its `mergedAt`, consistently. Its NIT 10: 24 archived headers name `/tmp`, now listed in the archive
+    record; they are frozen and cited. Lane 16P-R15B's MINOR 1 measured the figures at `216b4985` on `c5350c98` (432
+    files, 933 lines, 407 under `util/ad-hoc/`, 378 dated, 3,369 in the whole scope); they grow with each freeze, so
+    h1025 says how to read them rather than giving them. Its NIT 6 is on the round-15 handoff, whose banner says so.
+  - **Not taken:** none.
+  - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
+  - **Round 15 changed owed actions** (#2360's move of the drivers' defaults at the stack's next relaunch, the moment
+    and form of its re-arm, and the trio's log copy), so §4 of the consensus procedure requires round 16.
 
 ### Matrix effect and counts
 
@@ -15220,10 +15294,10 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
     exits 0 as "already up" (`:67-70`). Set neither `JUNIPER_CANOPY_GIT_SHA` nor `JUNIPER_CANOPY_BUILD_DATE`, which it
     stamps only when unset (`:108-109`), and never use `util/ad-hoc/restart_leg_preserving_env.py`, which replays the
     old environment, those two included, and writes no pid file. The `up`'s pid file is the leg's guard from then on
-    (`:114`); check it against `ss -ltnpH`. Beside it the `up` writes `canopy-<port>.sha` (`:110`), which the reaper
-    ignores, reading only `*.pid` (its `:103`) (round 14, Lane 16P-R14B). A demo leg starts its simulated training at
-    launch (`:92-96`): unless the
-    drive needs it, stop it with `curl -s --max-time 10 -X POST http://127.0.0.1:<port>/api/train/stop`, as the
+    (`:114`); check it against `ss -ltnpH`. Beside it the `up` writes `canopy-<port>.sha` (named at `:110`, written at
+    `:115`), which the reaper ignores, reading only `*.pid` (its `:103`) (round 14, Lane 16P-R14B; round 15, Lanes
+    16P-R15A and 16P-R15B). A demo leg starts its simulated training at launch (`:92-96`): unless the drive needs it,
+    stop it with `curl -s --max-time 10 -X POST http://127.0.0.1:<port>/api/train/stop`, as the
     2026-10-10 wrappers did (`util/ad-hoc/2026-10-10_pacer_demo_training_census_pair.bash:59`, `:65`; the README's
     `:111-113`) (round 11, Lane 16P-R11B); it answers `{"status": "stopped"}`, or 409 when the stop is refused
     (canopy's `src/main.py:3794-3812` at `25c5c887`), and, sent without `X-API-Key` as above, succeeds only while the
@@ -15236,12 +15310,14 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
     last write, even while a leg holds it open (`q /tmp 1777 root root 10d`, `/usr/lib/tmpfiles.d/tmp.conf`; the data
     service's log went so), so either may go from 2026-11-06, and the copy's own read restarts the ten days. A
     service leg's log, written continuously, is copied after its `down`, and a later `up` truncates a restarted leg's
-    own `canopy-<port>.log`, so copy that out first, after its `down`, to `canopy-<port>.<its start date>-stdout.log`,
-    never over the 2026-10-10 copy; if a leg's `/tmp` log is gone by its last stop, copy `/proc/<pid>/fd/1`, the
-    launcher's redirect (`:113`), before its `down`, as the data service's (round 13, Lane 16P-R13B; round 14, Lane
-    16P-R14B).
-    Before item 35 uses a leg, and before stopping or restarting one, check that its guard's first line is the pid
-    `ss -ltnpH` shows for its port. Before any run of the reaper or of its callers (the service-smoke and
+    own `canopy-<port>.log`, so copy that out first, after its `down`, to `canopy-<port>.<its start date>-stdout.log`
+    beside the 2026-10-10 copy, never over it, and check it with `cmp -s`; a restarted leg logs in its guard
+    directory, which nothing ages (the launcher's `:53`, `:64`). If a 2026-10-10 leg's `/tmp` log is gone by its last
+    stop, copy `/proc/<pid>/fd/1`, the launcher's redirect (`:113`), before its `down`, as the data service's, and
+    check it with `cmp -s /proc/<pid>/fd/1 <copy>` before the `down`, since the link goes with the process; that copy
+    cannot hold the leg's shutdown output (round 13, Lane 16P-R13B; round 14, Lane 16P-R14B; round 15, Lane
+    16P-R15B). Before item 35 uses a leg, and before stopping or restarting one, check that its guard's first line is
+    the pid `ss -ltnpH` shows for its port. Before any run of the reaper or of its callers (the service-smoke and
     ui-test-author skills' teardowns, `util/ad-hoc/2026-08-10_ea_finish_cells.bash`), check, in the environment the run
     will have (the reaper's roots come from `JUNIPER_EXP_RUN_ROOT`, `HOME`, `JUNIPER_E2E_RUN_DIR` and `TMPDIR`,
     `:88-89`, and its dry run prints none), that each guard's first line is the pid `ss -ltnpH` shows for its port, and
@@ -15283,13 +15359,14 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
     held after `--down`, stop that listener's pid from `ss -ltnpH`, never by pattern; before the `--down`, copy the
     data service's log, deleted from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the
     three old pids and cascor's two children (its multiprocessing resource tracker and forkserver, which hold
-    `juniper-cascor.log` open and listen on no port) have exited, which `--down` does not wait for (`:538`), and no
-    `/proc/*/fd` link names either log, the trio's own logs, `/tmp/juniper-e2e/logs/juniper-cascor.log` and
-    `juniper-canopy.log` (537 MB and 10.8 MB on 2026-10-28), which `--down` leaves for `/tmp` to age out
-    (`:604-608`), into the trio's guard directory under dated names such as `juniper-cascor.2026-09-22-stdout.log`,
-    never into its `logs/`, whose files each `--up` truncates (`:379`, `:411`, `:521`), checking each with `cmp -s`;
-    a copy made while any of them lives can miss its shutdown output and still pass `cmp -s` (round 13, Lane
-    16P-R13B; round 14, Lane 16P-R14B); never by
+    `juniper-cascor.log` open and listen on no port; note their pids before the `--down`, 2904570 and 2904571 on
+    2026-10-29) have exited, which `--down` does not wait for (`:538`; stop one still alive a minute after it by its
+    pid, never by pattern), and no `/proc/*/fd` link this user can read names either log (round 15, Lane 16P-R15B),
+    the trio's own logs, `/tmp/juniper-e2e/logs/juniper-cascor.log` and `juniper-canopy.log` (537 MB and 10.8 MB on
+    2026-10-28), which `--down` leaves for `/tmp` to age out (`:604-608`), into the trio's guard directory under dated
+    names such as `juniper-cascor.2026-09-22-stdout.log`, never into its `logs/`, whose files each `--up` truncates
+    (`:379`, `:411`, `:521`), checking each with `cmp -s`; a copy made while any of them lives can miss its shutdown
+    output and still pass `cmp -s` (round 13, Lane 16P-R13B; round 14, Lane 16P-R14B); never by
     `util/kill_all_pythons.bash` (`sudo kill -9` on every `python`, `:4`, the
     legs among them) or `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down` (it kills the `:8052` leg). Point no
     other stack tool's run directory at a guard directory (the owner's `--down` and `--up` of the trio above, and a

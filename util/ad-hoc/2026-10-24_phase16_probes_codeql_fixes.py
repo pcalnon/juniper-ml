@@ -36,6 +36,10 @@ file. What each probe computes and prints is unchanged.
 - **``unused-local``.** The never-read name is renamed with a leading underscore in the assignment target of its
   line, a tuple target included (``mode, typ, blob = …`` becomes ``mode, _typ, blob = …``). Round 2's probes were the
   first to need it.
+- **``empty-except``.** A handler whose body is a lone ``pass``, on its own line after the ``except`` or on the
+  ``except`` line itself, gains the comment ``# deliberately ignored`` on that ``pass`` line: CodeQL reads a comment in
+  the handler as its reason for being empty, and what the probe does is unchanged. Any other body is refused. Round
+  15's probes were the first to need it.
 
 The helpers a file needs are defined after its last top-level import, under a comment naming this script. The
 archive header gains one line saying what changed, naming each dropped import with the text of the line it was
@@ -44,7 +48,8 @@ leaves empty is deleted, and the header gives its text but not its position, so 
 can be rebuilt from the freeze only where that position follows from the text, as in a sorted import block (round 4
 of Phase 16's review, Lane 16P-R4A). Nothing is written unless every touched file compiles and the prescreen then
 reports nothing on it. A file that already defines a helper's name, or a flagged form outside these, is refused.
-``--self-test`` runs known answers for the ``open()`` rule: the forms it fixes and the forms it refuses.
+``--self-test`` runs known answers for the ``open()`` rule and, from round 15, the ``empty-except`` rule: the forms
+each fixes and the forms each refuses.
 
     python3 util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round r1 [--check]
     python3 util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --self-test
@@ -131,6 +136,17 @@ def fix_open_line(line, used):
             raise ValueError(f"an open() that is neither read, written, json-loaded nor iterated: {line.strip()[:80]}")
 
 
+def comment_lone_pass(lines, i):
+    """Comment the lone ``pass`` of the handler whose ``except`` is ``lines[i]``, in place; refuse any other body."""
+    if re.match(r"\s*except\b.*:\s*pass\s*$", lines[i]):
+        j = i
+    elif re.match(r"\s*except\b.*:\s*$", lines[i]) and i + 1 < len(lines) and re.fullmatch(r"\s*pass\s*", lines[i + 1]):
+        j = i + 1
+    else:
+        raise ValueError(f"line {i + 1}: no lone pass after the except to comment")
+    lines[j] = lines[j].rstrip() + "  # deliberately ignored"
+
+
 def fix_file(path, alerts):
     text = path.read_text(encoding="utf-8")
     lines = text.split("\n")
@@ -181,6 +197,9 @@ def fix_file(path, alerts):
             lines[i] = new_target + eq + rest
             notes.append("local")
             renamed.append(name)
+        elif rule == "empty-except":
+            comment_lone_pass(lines, i)
+            notes.append("except")
         else:
             raise ValueError(f"line {n}: rule {rule} not handled")
     lines = [ln for ln in lines if ln is not None]
@@ -196,6 +215,8 @@ def fix_file(path, alerts):
     for j, ln in enumerate(lines[:8]):
         if ln.startswith("# Paths and ports inside are the lane's own."):
             parts = [f"{notes.count('open')} open() closed"]
+            if "except" in notes:
+                parts.append(f"{notes.count('except')} empty except commented")
             if dropped:
                 parts.append("dropped import(s): " + ", ".join(sorted(dropped)))
             if renamed:
@@ -241,9 +262,35 @@ def self_test():
         except ValueError:
             continue  # refused, as it must be
         bad.append((src, "REFUSED", got))
+    # The empty-except rule (round 15): the except's line index is 0.
+    except_fixed = [
+        (["    except OSError:", "        pass"], ["    except OSError:", "        pass  # deliberately ignored"]),
+        (["    except OSError: pass"], ["    except OSError: pass  # deliberately ignored"]),
+        (["except (KeyError, ValueError) as e:", "    pass", "x = 1"], ["except (KeyError, ValueError) as e:", "    pass  # deliberately ignored", "x = 1"]),
+    ]
+    except_refused = [
+        ["    except OSError:", "        x = 1"],
+        ["    except OSError:", "        pass; x = 1"],
+        ["    x = 1", "    pass"],
+    ]
+    for src, want in except_fixed:
+        got = list(src)
+        try:
+            comment_lone_pass(got, 0)
+        except ValueError as e:
+            got = [f"REFUSED: {e}"]
+        if got != want:
+            bad.append((src, want, got))
+    for src in except_refused:
+        got = list(src)
+        try:
+            comment_lone_pass(got, 0)
+        except ValueError:
+            continue  # refused, as it must be
+        bad.append((src, "REFUSED", got))
     for b in bad:
         print("FAIL", b)
-    total = len(fixed) + len(refused)
+    total = len(fixed) + len(refused) + len(except_fixed) + len(except_refused)
     print("self-test:", "PASS" if not bad else "FAIL", f"({total - len(bad)} of {total})")
     return 0 if not bad else 1
 
