@@ -2,16 +2,18 @@
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
-> `ded2ac74-643d-466d-b8d2-e789d1d31150` ran round 17 from this file on 2026-10-29 (Phase 16's Consensus record, in
-> `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); its lanes' scratch is in this worktree's
-> gitignored `tmp/phase16-round17/`. Round 17 found three of its statements overtaken (round 17's record and h1025's
-> Git state): its "the primary is at `da08414f`", false when written, since a pull with no actor recorded had
-> fast-forwarded the canopy primary to `7fb3a159` at 2026-10-29 20:48:20Z, before round 16's freeze; its "canopy:
-> `main` is `7fb3a159`", which was `18a49c85` from 23:41:18Z (canopy#779 and canopy#780); and its juniper-ml `main`
-> `c5350c98`, which became `86e6d6d1` (#2385), `110d5e40` (#2386) and `56697c4d` (#2387), #2360's three conflicts
-> unchanged. Round 17 also changed owed actions it names (h1025's G-TMP step): the `f008` step is barred while the
-> trio or a leg is up, whichever canopy the driver drives. Its merge approval of 2026-10-29 was granted again in the
-> session that ran round 17.
+> `ded2ac74-643d-466d-b8d2-e789d1d31150` ran rounds 17 and 18 from this file on 2026-10-29 and 2026-10-30 (Phase 16's
+> Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); its lanes' scratch is
+> in this worktree's gitignored `tmp/phase16-round17/` and `tmp/phase16-round18/`. Round 17 found three of its
+> statements overtaken (round 17's record and h1025's Git state): its "the primary is at `da08414f`", false when
+> written, since a pull with no actor recorded had fast-forwarded the canopy primary to `7fb3a159` at 2026-10-29
+> 20:48:20Z, before round 16's freeze; its "canopy: `main` is `7fb3a159`", which was `d5b73321` from 23:19:11Z
+> (canopy#779) and `18a49c85` from 23:41:18Z (canopy#780); and its juniper-ml `main` `c5350c98`, which became
+> `86e6d6d1` (#2385), `110d5e40` (#2386) and `56697c4d` (#2387), #2360's three conflicts unchanged. Round 17 also
+> changed owed actions it names (h1025's G-TMP step): the `f008` step is barred while the trio or a leg is up,
+> whichever canopy the driver drives; its "four options" for the drivers' defaults (`:149`) are five; and the G-TMP
+> step its step 5 follows "as round 16 rewrote it" (`:114`) was rewritten again (round 18, Lane 16P-R18A). Its merge
+> approval of 2026-10-29 was granted again in the session that ran rounds 17 and 18.
 
 **Written**: 2026-10-29 by session `d29422db-de99-4ebc-8647-689298b7a27f`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `iridescent-sniffing-snail`
