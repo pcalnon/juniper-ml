@@ -10,8 +10,8 @@
 > Updated** and the baseline are pushed, with the new body given explicitly, since an arm given no body stores the
 > commits' messages again, the stale figure among them; its "add no driver default", which holds for #2360 now but
 > not at the stack's next relaunch, when #2360 owes the 14 undated drivers' move and the owner rules with O13 where
-> they default; and its Git state, since juniper-ml `main` is `c5350c98` (#2384, merged 2026-10-28 22:19:26Z, eight
-> minutes after this file was written).
+> they default; and its Git state, since juniper-ml `main` had moved to `c5350c98` (#2384, merged 2026-10-28
+> 22:19:26Z, eight minutes after this file was written).
 
 **Written**: 2026-10-28 by session `96fb4662-cb47-47f9-8d54-c4e9237207f7`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `graceful-meandering-scroll`

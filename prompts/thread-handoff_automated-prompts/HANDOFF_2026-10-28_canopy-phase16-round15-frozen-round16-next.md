@@ -8,9 +8,11 @@
 > G-TMP step): its step 5's re-arm "with an explicit body", which h1025 now gives as commands, with
 > `mergeMethod: SQUASH` by GraphQL, since that form defaults to a merge commit, and asks again if `main` moves after
 > a re-arm; its "the figures read from the regeneration", which come from the regeneration's `baseline: wrote` line
-> and the written baseline, never the check's `summary:` line; and its "canopy: `main` is `86e831f8`", which is
-> `7fb3a159` since 2026-10-29 19:41:23Z (canopy#766, workflows only). Its merge approval of 2026-10-28 was granted
-> again on 2026-10-29, in the session that ran round 16.
+> and the written baseline, never the check's `summary:` line; and its "canopy: `main` is `86e831f8`", which was
+> `7fb3a159` from 2026-10-29 19:41:23Z (canopy#766, workflows only). Its "the primary is at `da08414f`" was overtaken
+> before round 16's freeze: a pull with no actor recorded fast-forwarded the canopy primary to `7fb3a159` at
+> 2026-10-29 20:48:20Z (round 17, Lanes 16P-R17A and 16P-R17B). Its merge approval of 2026-10-28 was granted again on
+> 2026-10-29, in the session that ran round 16.
 
 **Written**: 2026-10-28 by session `7125ba14-bd94-44fe-84ee-2812e311e1a3`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `wiggly-moseying-whisper`

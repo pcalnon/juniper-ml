@@ -497,10 +497,11 @@ a waiver trailer must be in a COMMIT body.
 - **C4** O9/U-6, from A2(b).
 - **C5** [CHANGED SINCE HANDOFF: 2026-09-29T00:00Z has passed; the Y2 waves 2/3 and X10 claims lapsed; no PR or pushed branch carries them.]
 - **C6** [CHANGED SINCE HANDOFF: the primaries were fast-forwarded by the owner's account outside any session — canopy/cascor at 09-24
-  19:39Z, again at 09-25 04:20–04:23Z (data too), and at 10-02 23:31–23:32Z; canopy primary now `72b1a5f6` (one behind main `58b467ca`), cascor `b2921712` and
-  data `1c67f8d6` equal main. The trio's processes (started 09-22) still run older code, so the trio is mixed-version.] Remaining: decide who
-  may pull under the freeze and whether the trio is still wanted (O13). A clean holder scan is not proof (editable-finder imports leave no
-  `/proc` trace).
+  19:39Z, again at 09-25 04:20–04:23Z (data too), and at 10-02 23:31–23:32Z; canopy primary then `72b1a5f6` (one behind main `58b467ca`),
+  cascor `b2921712` and data `1c67f8d6` equal main. The trio's processes (started 09-22) still run older code, so the trio is
+  mixed-version.] Remaining: decide who may pull under the freeze and whether the trio is still wanted (O13). A clean holder scan is not
+  proof (editable-finder imports leave no `/proc` trace). Later pulls under the trio, to 2026-10-29: 13 of canopy's, 6 of cascor's and 6 of
+  data's, the last two at 2026-10-26 22:25Z and 2026-10-29 20:48–20:49Z (O13; round 17, Lane 16P-R17B).
 - **C7** A-N9: no action (no `ModelSpec` accepts `structured`; `arc_agi` stays unseeded).
 - Trap: an ignored path can still be committed (the A-N2 report's 92 `**/logs/` files were force-added) — compare with main before calling
   anything "ignored".
@@ -513,23 +514,29 @@ later actions (A6). O5 the ratings (A6). O6 ledger items 3, 4, 9 (M-DATASET), 10
 vs merge order (exclude the four PRs / fix-forward / preflight-warns). O8 wave 3 gating: capability test (§8 item 3 and §11.4 step 3 of `notes/JUNIPER_2026-09-16_JUNIPER-RECURRENCE_MODEL-PERSISTENCE-DESIGN.md`) vs third
 branch (item 4 of `HANDOFF_2026-09-22_canopy-selection-four-decisions-shipped-residue-is-owner-scoped.md` § B); record the choice in that persistence design. O9 Y7 (C2). O10 token rotation: `HF_TOKEN` and `JUNIPER_ML_PYPI` /
 `JUNIPER_ML_TEST_PYPI` (leaked into agent transcripts; status unknown). O11 retain or retire the ad-hoc signed-commit driver copies (promoted in
-juniper-ml#2036; `…queue-drained.md:36`). O12 make recurrence's `Settings` case-sensitive (`S/main/handoff_v4.md:54`). O13 who may stop or restart the
-trio, and who pulls primaries under the freeze. Its files under `/tmp/juniper-e2e` aged out at `/tmp`'s 10 days: its pid files, and its
-data service's venv, which holds no file, so a third-party module the service has not yet imported cannot load, nor can anything that
-re-runs its interpreter, and only a restart gives it a venv again. It still writes there (its data service runs in that directory, and its
-cascor's and canopy's logs grow in `logs/`, the cascor's past 505 MB on 2026-10-26), as the four legs do (`canopy-<port>.log`); the
-owner's directive of 2026-10-26 forbids any file under `/tmp`, so neither a pid file restored there nor an `x /tmp/juniper-e2e` line is an
-option. Only a stop, or a restart whose run directory is a fixed one under the experiment root and whose `TMPDIR` names an existing directory
-it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters (Python skips a `TMPDIR` it cannot write, then tries `TEMP` and `TMP`, then `/tmp`; cascor's
-forkserver socket is `len(TMPDIR) + 32` long and binds only up to 107, so from 76 characters the forkserver cannot start and from 80
-Python moves it to `/tmp`), ends those writes: truncating or deleting a log ends nothing,
-since each server writes through the descriptor its launch opened (the data service's `logs/juniper-data.log` is gone while it still
-serves). The choices: stop the trio; restart it so; or let it write under `/tmp` until a named date or item. A stop or a restart loses the cascor's
-in-memory network ("2/68/2" by the Lane A traps, which are unverified and also say a resumed snapshot has no metrics history) and the
-service legs' backends (`:8052` and `:8053` read its `:8202` and `:8101`): after a stop they have none, after a restart a fresh cascor, so
-their drives no longer compare with 2026-10-10. A restart also loads the cascor, canopy and data checkouts as they are then
-(`util/isolated_stack.bash:86-88`, `:368`) and keeps the cascor primary's freeze; a stop ends it (P6, also unverified). The same question
-asks leave for the four legs to keep logging under `/tmp` until item 35's drives on them end, instead of their restart (item 29). Since 2026-10-26 19:26:55Z (after round 7's freeze,
+juniper-ml#2036; `…queue-drained.md:36`). O12 make recurrence's `Settings` case-sensitive (`S/main/handoff_v4.md:54`). O13 who may stop
+or restart the trio, and who pulls primaries under the freeze. Twice during Phase 16's review the three primaries were pulled while the
+trio ran, each a `pull origin: Fast-forward` in its reflog with no actor recorded (juniper-ml#2386 records the cascor one and leaves to
+the owner whether it was intended): on 2026-10-26 at 22:25Z (canopy `da08414f`, cascor `5b7d10dc`, data `97c5aeb8`) and on 2026-10-29
+at 20:48–20:49Z (canopy `7fb3a159`, with canopy#776; cascor `e8e8bf4d`, with cascor#731; data `95ce8190`, with no `juniper_data/`
+change outside its tests); the trio's canopy and cascor still serve the modules they imported on 2026-09-22 (`9bffaba1`, `05c13d5`),
+and a restart loads the pulled code (round 17 of Phase 16's review). Its files under `/tmp/juniper-e2e` aged out at `/tmp`'s 10 days:
+its pid files, and its data service's venv, which holds no file, so a third-party module the service has not yet imported cannot load,
+nor can anything that re-runs its interpreter, and only a restart gives it a venv again. It still writes there (its data service runs
+in that directory, and its cascor's and canopy's logs grow in `logs/`, the cascor's past 505 MB on 2026-10-26), as the four legs do
+(`canopy-<port>.log`); the owner's directive of 2026-10-26 forbids any file under `/tmp`, so neither a pid file restored there nor an
+`x /tmp/juniper-e2e` line is an option. Only a stop, or a restart whose run directory is a fixed one under the experiment root and
+whose `TMPDIR` names an existing directory it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters (Python skips a
+`TMPDIR` it cannot write, then tries `TEMP` and `TMP`, then `/tmp`; cascor's forkserver socket is `len(TMPDIR) + 32` long and binds
+only up to 107, so from 76 characters the forkserver cannot start and from 80 Python moves it to `/tmp`), ends those writes: truncating
+or deleting a log ends nothing, since each server writes through the descriptor its launch opened (the data service's
+`logs/juniper-data.log` is gone while it still serves). The choices: stop the trio; restart it so; or let it write under `/tmp` until a
+named date or item. A stop or a restart loses the cascor's in-memory network ("2/68/2" by the Lane A traps, which are unverified and
+also say a resumed snapshot has no metrics history) and the service legs' backends (`:8052` and `:8053` read its `:8202` and `:8101`):
+after a stop they have none, after a restart a fresh cascor, so their drives no longer compare with 2026-10-10. A restart also loads
+the cascor, canopy and data checkouts as they are then (`util/isolated_stack.bash:86-88`, `:368`) and keeps the cascor primary's
+freeze; a stop ends it (P6, also unverified). The same question asks leave for the four legs to keep logging under `/tmp` until item
+35's drives on them end, instead of their restart (item 29). Since 2026-10-26 19:26:55Z (after round 7's freeze,
 `33d3605e`) guard pid files under the experiment root, `~/.local/state/juniper-experiments/e2e-trio-2026-09-22/juniper-{data,cascor,canopy}.pid`,
 protect the cascor from every reaper run whose `JUNIPER_EXP_RUN_ROOT` names that root, or is unset with `HOME` set
 (`util/reap_pytest_orphans.bash:88`); the four legs have theirs under `…/e2e-legs-2026-10-10/`. A guard holds only while its pid is the
@@ -538,45 +545,49 @@ are written there. Run the reaper, or a caller, only once each guard matches its
 run's own environment, prints PROTECT for every Juniper server its filter matches (the trio's cascor, the legs and item 35's own; one
 started as a bare `python` prints nothing) and WOULD REAP for none of them, repeated before each pass of a caller that reaps more than
 once, which runs one pass per invocation; while the trio or a leg is up, run nothing that kills by pattern or by port
-(`util/kill_all_pythons.bash`,
-`util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` or `--up` on its default ports,
-`util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`), except the owner's own stop or restart of
-the trio under this question by the stack's `--down` and `--up` on its default ports alone, the recurrence port aside, which kill only
-on the stack's four ports, the trio's and the recurrence port, `:8211` unless set otherwise (`util/isolated_stack.bash:596-602`), where
-`--down` signals only a pid `ss -ltnpH` shows, one of the owner's own, and leaves a root-owned listener such as juniper-deploy's
-docker-proxy (`:213-224`, `:531-542`): check `ss -ltnpH` for `:8211` first, and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to
-a free port (`:105`) on both commands; run from the juniper-ml primary checkout with `TMPDIR` an existing directory it can write,
-outside `/tmp` and `/var/tmp`, of at most 75 characters, and with `JUNIPER_E2E_RUN_DIR` the trio's guard directory
-`~/.local/state/juniper-experiments/e2e-trio-2026-09-22`, set on each command and never exported
-(`util/ad-hoc/2026-09-08_cascor_leg_swap.bash:41`, `:43`, `:54-60` reads it and kills the pid in its `juniper-cascor.pid`), never
-`e2e-legs-2026-10-10` (its `--down` then retires the trio's three guards after its port kills and deletes the data store and venv
-there, `:607-608`, and the canopy primary's `src/snapshots/snapshot_*.h5`, `:623`, and its `--up` writes the new pids under their
-names, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's ports free (`--down` does not wait, `:538`; if one
-stays held, stop that listener's pid from `ss -ltnpH`, never by pattern); before the `--down`, copy the data service's log, deleted
-from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the three old pids and cascor's two children (its
-multiprocessing resource tracker and forkserver, which hold `juniper-cascor.log` open and listen on no port; note their pids before the
-`--down`) have exited, which `--down` does not wait for (stop one still alive a minute after it, a wait this text sets and the stack
-does not, by its noted pid, never by pattern; round 16 of Phase 16's review), and no `/proc/*/fd` link this user can read names either
-log, the trio's logs from `/tmp/juniper-e2e/logs/` into that directory under dated names, never into its `logs/`, whose files each
-`--up` truncates, checking each with `cmp -s`; a copy made while any of them lives can miss its shutdown output and still pass `cmp -s`
+(`util/kill_all_pythons.bash`, `util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` or `--up` on its default ports,
+`util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`, which
+`util/ad-hoc/e2e_p1wave_redrive.py --step f008` runs), except the owner's own stop or restart of the trio under this question by the
+stack's `--down` and `--up` on its default ports, with the two pid stops below (a listener `ss -ltnpH` still shows on a held port
+after `--down`, and one of the three old pids or cascor's two noted children still alive a minute after it; round 17 of Phase 16's
+review), the recurrence port aside, which kill only on the stack's four ports, the trio's and the recurrence port, `:8211` unless
+set otherwise (`util/isolated_stack.bash:596-602`), where `--down` signals only a pid `ss -ltnpH` shows, one of the owner's own, and
+leaves a root-owned listener such as juniper-deploy's docker-proxy (`:213-224`, `:531-542`): check `ss -ltnpH` for `:8211` first,
+and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to a free port (`:105`) on both commands; run from the juniper-ml primary
+checkout with `TMPDIR` an existing directory it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters, and with
+`JUNIPER_E2E_RUN_DIR` the trio's guard directory `~/.local/state/juniper-experiments/e2e-trio-2026-09-22`, set on each command and
+never exported (`util/ad-hoc/2026-09-08_cascor_leg_swap.bash:41`, `:43`, `:54-60` reads it and kills the pid in its
+`juniper-cascor.pid`), never `e2e-legs-2026-10-10` (its `--down` then retires the trio's three guards after its port kills and
+deletes the data store and venv there, `:607-608`, and the canopy primary's `src/snapshots/snapshot_*.h5`, `:623`, and its `--up`
+writes the new pids under their names, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's ports free
+(`--down` does not wait, `:538`; if one stays held, stop that listener's pid from `ss -ltnpH`, never by pattern); before the
+`--down`, copy the data service's log, deleted from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the
+three old pids and cascor's two children (its multiprocessing resource tracker and forkserver, which hold `juniper-cascor.log` open
+and listen on no port; note their pids before the `--down`) have exited, which `--down` does not wait for (stop one still alive a
+minute after it, a wait this text sets and the stack does not, by its noted pid, never by pattern; round 16 of Phase 16's review),
+and no `/proc/*/fd` link this user can read names either log, the trio's logs from `/tmp/juniper-e2e/logs/` into that directory
+under dated names, never into its `logs/`, whose files each `--up` truncates, checking each with `cmp -s`; a copy made while any of
+them lives can miss its shutdown output and still pass `cmp -s`
 (rounds 5 to 15 of Phase 16's review). A restart is also the "next relaunch" at which juniper-ml#2360's §10 and its follow-up 2 move
 the 14 undated canopy E2E drivers' defaults "to the fixed run dir" (the juniper-ml primary's `tmp/juniper-e2e`), which this restart's
-run directory is not: rule where they point after it (round 15 of Phase 16's review). O14 X8 release (C3). O15 C1 removals. O16 whether
-this consolidated handoff gets its own consensus round (the 09-24 request "the combined handoff should be validated by consensus" was
-never completed) and whether to open a PR archiving it with predecessors A and B. O17 (added 2026-10-08, ledger Phase 11's Matrix
-effect and counts) asks the §6.3 question in two limbs. First: does a CHANGELOG or design-plan promise count as "documented"? That
-decides F-CANOPY-065, and may also reach F-CANOPY-057, -018 and -012. Second: if it does, does that extend to a CHANGELOG's description
-of an internal mechanism? That decides F-CANOPY-068. Moving 065 and 068 alone, the counts are 7/16, 6/17 or 5/18 open P1/P2 (since
-Phase 12, 2026-10-19, F-CANOPY-068 is FIXED, so the second limb decides its rating of record only and moves no count; the first limb
-alone gives 4/16 or 3/17). Phase 11's item 26 checks every open finding against canopy's manual without waiting for the ruling, then
-sweeps the rest once the owner rules. **Since Phase 13 (2026-10-19) the manual check is done**: F-CANOPY-012, -013 and -018 are P1 by
-the manual without a ruling, and the corrected CAN-015g/h design note no longer promises F-CANOPY-057's stream (the V7 roadmap's §28.1
-and the 2026-05-05 roadmap audit's §5.2 carry the same correction, and the roadmap's CAN-015 row and the audit's three restatements
-point at it), so the first limb decides F-CANOPY-065 alone among the findings Phase 11 named: 9/11 or 8/12 open P1/P2 (the ledger's two
-recorded dissents, F-CANOPY-028 and F-CANOPY-067, would move it one either way). O18 (added 2026-10-23, ledger Phase 16) asks about
-F-CANOPY-070, the failure hold canopy 0.9.0 shipped: first, through item 3, whether F-CANOPY-004's during-run steady-state row reaches
-idle pages, or a lag carried past a run's end (either makes its bar harm P2); then whether to ACCEPT it as the design's price (the
-entry then reads ACCEPTED), or ask canopy for a faster recovery from a failed request. It also asks F-CANOPY-019's
+run directory is not: rule where they point after it, from the options the G-TMP step of
+`HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` gives, the ruling recorded in juniper-ml#2360's
+follow-up 2 while it is open and in a follow-up issue once it has merged (rounds 15 and 17 of Phase 16's review). O14 X8 release (C3).
+O15 C1 removals. O16 whether this consolidated handoff gets its own consensus round (the 09-24 request "the combined handoff should be
+validated by consensus" was never completed) and whether to open a PR archiving it with predecessors A and B. O17 (added 2026-10-08,
+ledger Phase 11's Matrix effect and counts) asks the §6.3 question in two limbs. First: does a CHANGELOG or design-plan promise count
+as "documented"? That decides F-CANOPY-065, and may also reach F-CANOPY-057, -018 and -012. Second: if it does, does that extend to a
+CHANGELOG's description of an internal mechanism? That decides F-CANOPY-068. Moving 065 and 068 alone, the counts are 7/16, 6/17 or
+5/18 open P1/P2 (since Phase 12, 2026-10-19, F-CANOPY-068 is FIXED, so the second limb decides its rating of record only and moves no
+count; the first limb alone gives 4/16 or 3/17). Phase 11's item 26 checks every open finding against canopy's manual without waiting
+for the ruling, then sweeps the rest once the owner rules. **Since Phase 13 (2026-10-19) the manual check is done**: F-CANOPY-012, -013
+and -018 are P1 by the manual without a ruling, and the corrected CAN-015g/h design note no longer promises F-CANOPY-057's stream (the
+V7 roadmap's §28.1 and the 2026-05-05 roadmap audit's §5.2 carry the same correction, and the roadmap's CAN-015 row and the audit's
+three restatements point at it), so the first limb decides F-CANOPY-065 alone among the findings Phase 11 named: 9/11 or 8/12 open
+P1/P2 (the ledger's two recorded dissents, F-CANOPY-028 and F-CANOPY-067, would move it one either way). O18 (added 2026-10-23, ledger
+Phase 16) asks about F-CANOPY-070, the failure hold canopy 0.9.0 shipped: first, through item 3, whether F-CANOPY-004's during-run
+steady-state row reaches idle pages, or a lag carried past a run's end (either makes its bar harm P2); then whether to ACCEPT it as the
+design's price (the entry then reads ACCEPTED), or ask canopy for a faster recovery from a failed request. It also asks F-CANOPY-019's
 disposition (item 37): a canopy fix, which leaves §5.6.1 point 4's ruling standing, or a ruling that accepts the
 restart dialog's behaviour, which withdraws point 4's stated reason and re-opens its question, "does
 model-primary-by-clearing bind this site too?" (`notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`).

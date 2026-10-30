@@ -34,7 +34,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
   - a note under Phase 12's heading.
 - Handoffs:
   - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round10-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round12-next.md`, `HANDOFF_2026-10-27_canopy-phase16-round12-reports-in-pass-next.md`,
-    `HANDOFF_2026-10-27_canopy-phase16-round12-frozen-round13-next.md`, `HANDOFF_2026-10-28_canopy-phase16-round13-frozen-round14-next.md`, `HANDOFF_2026-10-28_canopy-phase16-round14-frozen-round15-next.md` and `HANDOFF_2026-10-28_canopy-phase16-round15-frozen-round16-next.md` (new; each SUPERSEDED by it);
+    `HANDOFF_2026-10-27_canopy-phase16-round12-frozen-round13-next.md`, `HANDOFF_2026-10-28_canopy-phase16-round13-frozen-round14-next.md`, `HANDOFF_2026-10-28_canopy-phase16-round14-frozen-round15-next.md`, `HANDOFF_2026-10-28_canopy-phase16-round15-frozen-round16-next.md` and `HANDOFF_2026-10-29_canopy-phase16-round16-frozen-round17-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
   - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, O18, O2, O13, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A1's note on `util/ad-hoc/2026-09-23_a_n2_stack.bash`, A2's landing lines, A9's copy-first step,

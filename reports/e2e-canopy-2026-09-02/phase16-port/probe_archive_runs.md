@@ -230,17 +230,17 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   one's docstring).
 - **Markers:** no probe holds a whole `detect-private-key` marker, and the email and secret scan finds nothing in
   the 30.
-- **The orchestrator's own scripts:** three of its four `.py` scripts in `tmp/phase16-round12/`, `open_siblings.py`,
-  `pytest92_exposure.py` and `watch_siblings.py`, archived by the same wrapper as round 12's lane `o`, as
-  `util/ad-hoc/2026-10-27_phase16_r12_o_*.py`, from a scratch directory of their own, `tmp/phase16-round12/o/` (its
-  `blobs` a link to round 12's), so that the lanes' `r12_archive_{dryrun,run}.txt` stand; its outputs are
-  `o/r12_archive_{dryrun,run}.txt`. It printed `TOTAL archive=3 left-out-copies=0 excluded=6032 refused=0`, leaving
-  out the lanes' directories, `dup_fix/*` and `worker_fix/*` (the sources of juniper-ml#2376 and
-  juniper-cascor-worker#219, both merged), `slacker1_head/*` (slacker#1's head, extracted to re-run its tests), `o/*`,
-  `orch/*`, `blobs/*` and `memory_index_update.py`. That fourth script is not archived: it edits the auto-memory
-  index outside the repository, measures nothing, and no record rests on it. A first run, under a label that held the
-  temp directory's path, gave each of the three a G-TMP line in its header; the three were deleted and archived again
-  under the label they carry.
+- **The orchestrator's own scripts:** three of its four `.py` scripts in `tmp/phase16-round12/`,
+  `open_siblings.py`, `pytest92_exposure.py` and `watch_siblings.py`, archived by the same wrapper as round 12's
+  lane `o`, as `util/ad-hoc/2026-10-27_phase16_r12_o_*.py`, with the archiver's outputs in a directory of their
+  own, `tmp/phase16-round12/o/` (its `blobs` a link to round 12's; corrected in round 17, Lane 16P-R17B), so that
+  the lanes' `r12_archive_{dryrun,run}.txt` stand; its outputs are `o/r12_archive_{dryrun,run}.txt`. It printed
+  `TOTAL archive=3 left-out-copies=0 excluded=6032 refused=0`, leaving out the lanes' directories, `dup_fix/*` and
+  `worker_fix/*` (the sources of juniper-ml#2376 and juniper-cascor-worker#219, both merged), `slacker1_head/*`
+  (slacker#1's head, extracted to re-run its tests), `o/*`, `orch/*`, `blobs/*` and `memory_index_update.py`. That
+  fourth script is not archived: it edits the auto-memory index outside the repository, measures nothing, and no
+  record rests on it. A first run, under a label that held the temp directory's path, gave each of the three a
+  G-TMP line in its header; the three were deleted and archived again under the label they carry.
 - **Not archived:** `tmp/phase16-round11/make_r12_common_brief.py` (Lane 16P-R12B's NIT 8): it wrote round 12's
   common brief, which lands itself and was edited by hand at launch, so no record rests on the script. Nor is
   `tmp/phase16-round12/orch/memory_update_r12.py`, which, like `memory_index_update.py`, edits the auto-memory outside
@@ -276,11 +276,12 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   the 33.
 - **The orchestrator's own scripts:** its three `.py` scripts in `tmp/phase16-round13/orch/`, `g5_shapes_probe.py`,
   `line_map.py` and `main_commits_vs_2360.py`, archived by the same wrapper as round 13's lane `o`, as
-  `util/ad-hoc/2026-10-28_phase16_r13_o_*.py`, from a scratch directory of their own, `tmp/phase16-round13/o/` (its
-  `blobs` a link to round 13's): `TOTAL archive=3 left-out-copies=0 excluded=1 refused=0`, leaving out
-  `canopy_dm_3f0fb949.py`, canopy's `dashboard_manager.py` at `3f0fb949`. Round 12's `g5_ast_rebuild_check.py` is
-  archived as round 12's lane `o`, from `tmp/phase16-round13/o12/`: `TOTAL archive=1 left-out-copies=0 excluded=2
-  refused=0`, leaving out the checker copy and `memory_update_r12.py`.
+  `util/ad-hoc/2026-10-28_phase16_r13_o_*.py`, with the archiver's outputs in a directory of their own,
+  `tmp/phase16-round13/o/` (its `blobs` a link to round 13's; corrected in round 17, Lane 16P-R17B): `TOTAL archive=3
+  left-out-copies=0 excluded=1 refused=0`, leaving out `canopy_dm_3f0fb949.py`, canopy's `dashboard_manager.py` at
+  `3f0fb949`. Round 12's `g5_ast_rebuild_check.py` is archived as round 12's lane `o`, from
+  `tmp/phase16-round13/o12/`: `TOTAL archive=1 left-out-copies=0 excluded=2 refused=0`, leaving out the checker copy
+  and `memory_update_r12.py`.
 - **The G5 tool**, changed in round 13 (Lane 16P-R13A's MINOR 7): it refuses a needle line inside a multi-line
   string, `Path` imported only under another name, and, where it adds the import, a module-level use of `Path` before
   the module's last top-level import, each of which had compiled and round-tripped but raised `NameError` when run
@@ -313,20 +314,20 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
 - **Markers:** no probe holds a whole `detect-private-key` marker, and the email and secret scan finds nothing in
   the 28.
 - **The orchestrator's own scripts:** its five `.py` scripts in `tmp/phase16-round14/orch/`, archived by the same
-  wrapper as round 14's lane `o`, as `util/ad-hoc/2026-10-28_phase16_r14_o_*.py`, from a scratch directory of their
-  own, `tmp/phase16-round14/o/` (its `blobs` a link to round 14's): `TOTAL archive=5 left-out-copies=0 excluded=1
-  refused=0`, leaving out `dm_c7846b4e.py`, canopy's `dashboard_manager.py` at `c7846b4e`. A first run under a label
-  naming the E2E run directory put a G-TMP line in each archived header; those five files, never frozen, were
-  deleted and archived again under the label they now carry (that run's outputs are kept as
-  `o/r14_archive_{dryrun,run}_first_label.txt`). The fixer predicts no alert in them, G5 finds no line, and G-TMP
-  finds 2 lines in one, the census's own docstring and search string.
+  wrapper as round 14's lane `o`, as `util/ad-hoc/2026-10-28_phase16_r14_o_*.py`, with the archiver's outputs in a
+  directory of their own, `tmp/phase16-round14/o/` (its `blobs` a link to round 14's; corrected in round 17, Lane
+  16P-R17B): `TOTAL archive=5 left-out-copies=0 excluded=1 refused=0`, leaving out `dm_c7846b4e.py`, canopy's
+  `dashboard_manager.py` at `c7846b4e`. A first run under a label naming the E2E run directory put a G-TMP line in
+  each archived header; those five files, never frozen, were deleted and archived again under the label they now carry
+  (that run's outputs are kept as `o/r14_archive_{dryrun,run}_first_label.txt`). The fixer predicts no alert in them,
+  G5 finds no line, and G-TMP finds 2 lines in one, the census's own docstring and search string.
 - **The G5 tool**, changed in round 14 (Lane 16P-R14A's MINOR 2 and NIT 2): it also refuses a mention of the name
-  `Path` in a top-level statement that starts before the module's own first `from pathlib import Path`, as its
-  docstring words it (corrected in round 16, Lane 16P-R16B), by lane `a`'s tested patch, and its docstring and one
-  message say its checks are wider than the failures they guard; its self-test passes 18 of 18, all 83 files carrying
-  its marker still rebuild exactly, by round 12's check, and its `--check` finds nothing to rewrite or refuse in the
-  630 archived probes, the 182 of 2026-10-10 and Phase 16's 448 of rounds 1 to 14 (656 until round 15, Lane 16P-R15A's
-  MAJOR 1).
+  `Path` anywhere in a top-level statement that starts before the module's own first `from pathlib import Path`, as
+  its docstring words it (corrected in rounds 16 and 17, Lanes 16P-R16B and 16P-R17A), by lane `a`'s tested patch, and
+  its docstring and one message say its checks are wider than the failures they guard; its self-test passes 18 of 18,
+  all 83 files carrying its marker still rebuild exactly, by round 12's check, and its `--check` finds nothing to
+  rewrite or refuse in the 630 archived probes, the 182 of 2026-10-10 and Phase 16's 448 of rounds 1 to 14 (656 until
+  round 15, Lane 16P-R15A's MAJOR 1).
 
 ## Round 15 (archived 2026-10-28)
 
@@ -367,8 +368,8 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   G-TMP find no line.
 - **The CodeQL fixer**, changed in round 15: its new `empty-except` rule comments a handler's lone `pass` as
   deliberately ignored, on its own line directly after a one-line `except` clause or on that line itself, and refuses
-  any other body or layout (a blank line before the `pass`, a clause over several lines, `pass;`; round 16, Lane
-  16P-R16A); its self-test passes 22 of 22, six cases more.
+  any other body or layout (a blank line before the `pass`, a clause over several lines or continued with `\`,
+  `pass;`; rounds 16 and 17, Lanes 16P-R16A and 16P-R17B); its self-test passes 22 of 22, six cases more.
 - **The G5 tool**, its docstring changed in round 15 (Lane 16P-R15A's MINOR 1 and NIT 3): the self-test bullet counts
   18 checks, and the fourth refusal is described as wide as it checks; its self-test passes 18 of 18, all 83 files
   carrying its marker still rebuild exactly, and its `--check` finds nothing in the 630 archived probes, nor in the
@@ -406,12 +407,59 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   list.
 - **Markers:** no probe holds a whole `detect-private-key` marker, and the email and secret scan finds nothing in
   the 13.
-- **The orchestrator's own scripts:** `r16_build_common_brief.py`, which assembled round 16's common brief from round
-  15's, `r16_build_template.py`, which assembled this round's pass template, `r16_archived_vs_source.py`, which
-  compared each archived probe with its source, and `r16_joined.py`, which printed the paragraphs the spec's windows
-  join, archived as round 16's lane `o` from `tmp/phase16-round16/o/` (its `blobs` a link to round 16's):
-  `TOTAL archive=4 left-out-copies=0 excluded=0 refused=0`. The prescreen predicts no alert in them, and G5
-  and G-TMP find no line. The pass was generated by round 15's archived generator
-  from `tmp/phase16-round16/orch/r16_spec.txt` and `pass_r16_template.py.txt`, both kept there.
+- **The orchestrator's own scripts:** `r16_build_common_brief.py`, which assembled round 16's common brief from
+  round 15's, `r16_build_template.py`, which assembled this round's pass template, `r16_archived_vs_source.py`,
+  which compared each archived probe with its source, and `r16_joined.py`, which printed the paragraphs the spec's
+  windows join, archived as round 16's lane `o` from `tmp/phase16-round16/o/` (its `blobs` a link to round 16's):
+  `TOTAL archive=4 left-out-copies=0 excluded=0 refused=0`. The prescreen predicts no alert in them, and G5 and
+  G-TMP find no line. The pass was generated by round 15's archived generator from
+  `tmp/phase16-round16/orch/r16_spec.txt` and `pass_r16_template.py.txt`, both kept there.
 - **The CodeQL fixer**, its docstring changed in round 16 (Lane 16P-R16A's NIT 1): it names the layouts the
   `empty-except` rule refuses; its self-test still passes 22 of 22.
+
+## Round 17 (archived 2026-10-29)
+
+- **Lanes:** `a` = Lane 16P-R17A, `b` = Lane 16P-R17B.
+- **Blob listings:** round 16's, and juniper-ml `a2c5572e`.
+- **Excludes:**
+  - lane `a`: `arch16/*`, `arch_all/*`, `base/*`, `frozen/*`, `gen/*`, `gen_inputs/*`, `gtmp_root/*`, `listings/*`,
+    `prefix16/*` (its deliberate pre-fix reconstructions), `probecheck/*`, `replay/*`, `replay2/*`, `tmpl/*`, and its
+    copies `archive_wrapper.py`, `archiver.py`, `build_template_r16.py`, `check_doc_links_a2c5.py`,
+    `e2e_finding_triage.py`, `excluded_by_content.py`, `fixer_a2c5.py`, `g5_check_a2c5.py`, `g5_tool_a2c5.py`,
+    `gen_r15.py`, `gtmp_check_96c54b9f.py`, `p1wave_c5350c98.py`, `pass_r16.py`, `precommit_files.py`,
+    `prescreen.py`, `show_r15.py`, `unrecognised_by_blob.py` and `word_diff_r15.py`;
+  - lane `b`: `a2c5/*`, `cb11/*`, `x_c535/*` and `checker_96c5.py`.
+- **Printed:** `TOTAL archive=28 left-out-copies=0 excluded=779 refused=0`, as its dry run had, run by
+  `r17_archive_lanes.py` through the orchestrator's wrapper. Each label begins "Lane", so each header reads "Phase 16
+  review, round 17, Lane …".
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 779 excluded, 750 are
+  copies the listings recognise, and 29 are not. By blob id
+  (`util/ad-hoc/2026-10-28_phase16_r14_o_r14_unrecognised_by_blob.py`, given round 17's lanes through two links in
+  `tmp/phase16-round17/orch/lanes_as_r14/` and the listings of `c77b7be5`, `c5350c98` and `96c54b9f`): 24 are copies
+  of lane `a`'s own probes (its `probecheck/`), 2 are #2360's checker at `96c54b9f` (lane `a`'s
+  `gtmp_check_96c54b9f.py`, lane `b`'s `checker_96c5.py`), and 3 are no copy those listings know: lane `b`'s
+  `x_c535/main_new1.py` and `main_new2.py`, byte for byte `main` `110d5e40`'s two new `util/ad-hoc/2026-10-29_*`
+  scripts, and lane `a`'s `prefix16/2026-10-29_phase16_r16_b_p01_ci_suite_count.py`, round 16's lane-`b` `p01`
+  before the fixer's edit.
+- **Fixed:** 9 predicted alerts in 7 files, by the CodeQL fixer (`--round r17`): 8 `open-not-closed`, in lane `a`'s
+  `p04`, `p04b`, `p06` (2), `p07`, `p09`, `p11` and `p17`, and 1 `unused-global`, in its `p07`; the prescreen is then
+  silent on all 28.
+- **G5:** no probe holds a home-directory literal.
+- **G-TMP:** 11 lines in 3 of the 28, by #2360's checker at its head `96c54b9f` with that head's baseline, run with
+  `--root`: lane `a`'s `p10` (`:9`, `:50`, `:52`), `p12` (`:4`, `:7`, `:36`, `:41`) and `p12b` (`:4`, `:10`, `:46`,
+  `:50`), docstrings, search strings and messages naming `/tmp`, as the lane declared. They are among the lines
+  #2360's baseline, regenerated once this PR is on `main`, is to list.
+- **Markers:** no probe holds a whole `detect-private-key` marker, and the email and secret scan finds nothing in the
+  28, the report archive or the three briefs.
+- **The orchestrator's own scripts:** `r17_build_common_brief.py`, which assembled round 17's common brief from
+  round 16's, `r17_archive_lanes.py`, which ran this round's lane archive with its excludes, `r17_reflog_moves.py`,
+  which counted the three primaries' reflog entries since the trio started, `r17_build_template.py`, which assembled
+  this round's pass template, and `r17_wrap_debug.py`, which showed why the G-TMP step's window first found no clean
+  width, archived as round 17's lane `o` from `tmp/phase16-round17/o/` (its `blobs` a link to round 17's), leaving
+  out the copies of round 16's three scripts there:
+  `TOTAL archive=5 left-out-copies=0 excluded=3 refused=0`. G5 refused `…_r17_o_r17_build_common_brief.py`, whose
+  line 23 holds the cascor primary's path inside a longer string, a form the rewrite tool refuses; it was edited by
+  hand, the string an f-string deriving the home directory from `Path.home()`, with a marker line that gives the
+  archived text, and it still reproduces round 17's common brief byte for byte. The prescreen then predicts no alert
+  in the five, and G5 and G-TMP find no line. The pass was generated by round 15's archived generator from
+  `tmp/phase16-round17/orch/r17_spec.txt` and `pass_r17_template.py.txt`, both kept there.
