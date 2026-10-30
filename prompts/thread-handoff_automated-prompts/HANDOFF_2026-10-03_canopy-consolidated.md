@@ -544,34 +544,37 @@ theirs under `…/e2e-legs-2026-10-10/`. A guard holds only while its pid is the
 only if its run directory is a fixed one under the experiment root or its new pids are written there. Run the reaper, or a caller, only
 once each guard matches its listener (`ss -ltnpH`) and its `--dry-run`, made in the run's own environment, prints PROTECT for every
 Juniper server its filter matches (the trio's cascor, the legs and item 35's own; one started as a bare `python` prints nothing) and
-WOULD REAP for none of them, repeated before each pass of a caller that reaps more than
-once, which runs one pass per invocation; while the trio or a leg is up, run nothing that kills by pattern or by port
-(`util/kill_all_pythons.bash`, `util/juniper_worker_kill.bash`, `util/isolated_stack.bash --down` or `--up` on its default ports,
-`util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`, `util/ad-hoc/e2e_canopy_leg_restart.bash`, which
-`util/ad-hoc/e2e_p1wave_redrive.py`'s `f008` step runs, alone or in a `--step` list), except the owner's own stop or restart of the
-trio under this question by the stack's `--down` and `--up` on its default ports, with the two pid stops below (a listener `ss -ltnpH`
-still shows on a held port after `--down`, and one of the three old pids or cascor's two noted children still alive a minute after it;
-round 17 of Phase 16's review), the recurrence port aside, the two commands killing only on the stack's four ports, the trio's and the
-recurrence port, `:8211` unless set otherwise (`util/isolated_stack.bash:596-602`), where `--down` signals only a pid `ss -ltnpH`
-shows, one of the owner's own, and leaves a root-owned listener such as juniper-deploy's docker-proxy (`:213-224`, `:531-542`): check
-`ss -ltnpH` for `:8211` first, and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to a free port (`:105`) on both commands; run
-from the juniper-ml primary checkout with `TMPDIR` an existing directory it can write, outside `/tmp` and `/var/tmp`, of at most 75
-characters, and with `JUNIPER_E2E_RUN_DIR` the trio's guard directory `~/.local/state/juniper-experiments/e2e-trio-2026-09-22`, set on
-each command and never exported (`util/ad-hoc/2026-09-08_cascor_leg_swap.bash:41`, `:43`, `:54-60` reads it and kills the pid in its
-`juniper-cascor.pid`), never `e2e-legs-2026-10-10` (its `--down` then retires the trio's three guards after its port kills and
-deletes the data store and venv there, `:607-608`, and the canopy primary's `src/snapshots/snapshot_*.h5`, `:623`, and its `--up`
-writes the new pids under their names, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's ports free
-(`--down` does not wait, `:538`; if one stays held, stop that listener's pid from `ss -ltnpH`, never by pattern); before the
-`--down`, copy the data service's log, deleted from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the
-three old pids and cascor's two children (its multiprocessing resource tracker and forkserver, which hold `juniper-cascor.log` open
-and listen on no port; note their pids before the `--down`) have exited, which `--down` does not wait for (stop one still alive a
-minute after it, a wait this text sets and the stack does not, by its noted pid, never by pattern; round 16 of Phase 16's review),
-and no `/proc/*/fd` link this user can read names either log, the trio's logs from `/tmp/juniper-e2e/logs/` into that directory
-under dated names, never into its `logs/`, whose files each `--up` truncates, checking each with `cmp -s`; a copy made while any of
-them lives can miss its shutdown output and still pass `cmp -s` (rounds 5 to 15 of Phase 16's review). A restart is also the "next
-relaunch" at which juniper-ml#2360's §10 and its follow-up 2 move the 14 undated canopy E2E drivers' defaults "to the fixed run dir"
-(the juniper-ml primary's `tmp/juniper-e2e`), which this restart's run directory is not: rule where they point after it, from the
-options the G-TMP step of `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` gives, the ruling recorded
+WOULD REAP for none of them, repeated before each pass of a caller that reaps more than once, which runs one pass per invocation; while
+the trio or a leg is up, run nothing that kills by pattern or by port (`util/kill_all_pythons.bash`, `util/juniper_worker_kill.bash`,
+`util/isolated_stack.bash --down` or `--up` on its default ports, `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`,
+`util/ad-hoc/e2e_canopy_leg_restart.bash`, which `util/ad-hoc/e2e_p1wave_redrive.py`'s `f008` step runs, alone or in a `--step` list),
+except the owner's own stop or restart of the trio under this question by the stack's `--down` and `--up` on its default ports, with
+the two pid stops below (a listener `ss -ltnpH` still shows on a held port after `--down`, and one of the three old pids or cascor's
+two noted children still alive a minute after it; round 17 of Phase 16's review), the recurrence port aside, the two commands killing
+only on the stack's four ports, the trio's and the recurrence port, `:8211` unless set otherwise (`util/isolated_stack.bash:596-602`),
+where `--down` signals only a pid `ss -ltnpH` shows, one of the owner's own, and leaves a root-owned listener such as juniper-deploy's
+docker-proxy (`:213-224`, `:531-542`): check `ss -ltnpH` for `:8211` first, and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to
+a free port (`:105`) on both commands; run from the juniper-ml primary checkout with `TMPDIR` an existing directory it can write,
+outside `/tmp` and `/var/tmp`, of at most 75 characters, and with `JUNIPER_E2E_RUN_DIR` the trio's guard directory
+`~/.local/state/juniper-experiments/e2e-trio-2026-09-22`, set on each command and never exported
+(`util/ad-hoc/2026-09-08_cascor_leg_swap.bash:41`, `:43`, `:54-60` reads it and kills the pid in its `juniper-cascor.pid`), never
+`e2e-legs-2026-10-10` (its `--down` then retires the trio's three guards after its port kills and deletes the data store and venv
+there, `:607-608`, and the canopy primary's `src/snapshots/snapshot_*.h5`, `:623`, and its `--up` writes the new pids under their
+names, `:380`, `:412`, `:522`), and `--up` only once `ss -ltnH` shows the trio's ports free (`--down` does not wait, `:538`; if one
+stays held, stop that listener's pid from `ss -ltnpH`, never by pattern); before the `--down`, copy the data service's log, deleted
+from `/tmp` while it serves, from its `/proc/<pid>/fd` link, and after it, once the three old pids and cascor's two children (its
+multiprocessing resource tracker and forkserver, which hold `juniper-cascor.log` open and listen on no port; note their pids before the
+`--down`) have exited, which `--down` does not wait for (stop one still alive a minute after it, a wait this text sets and the stack
+does not, by its noted pid, never by pattern; round 16 of Phase 16's review), and no `/proc/*/fd` link this user can read names either
+log, the trio's logs from `/tmp/juniper-e2e/logs/` into that directory under dated names, never into its `logs/`, whose files each
+`--up` truncates, checking each with `cmp -s`; a copy made while any of them lives can miss its shutdown output and still pass `cmp -s`
+(rounds 5 to 15 of Phase 16's review). While the trio or a leg is up, never run `util/ad-hoc/e2e_f039_relaunch_canopy.bash`: whatever
+`RUN_DIR` names, it starts a canopy from the trio canopy's own `src/` on the trio's ports unless others are named, and under its
+default it truncates `/tmp/juniper-e2e/logs/juniper-canopy.log`, so that copy would hold only what it left (round 19 of Phase 16's
+review). A restart is also the "next relaunch" at which juniper-ml#2360's §10 and its follow-up 2 move the 14 undated canopy E2E
+drivers' defaults "to the fixed run dir" (the juniper-ml primary's `tmp/juniper-e2e`), which this restart's run directory is not: rule
+where they point after it, from the options the G-TMP step of
+`HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` gives, the ruling recorded
 in juniper-ml#2360's follow-up 2 while it is open and in a follow-up issue once it has merged (rounds 15 and 17 of Phase 16's review).
 O14 X8 release (C3). O15 C1 removals. O16 whether this consolidated handoff gets its own consensus round (the 09-24 request "the
 combined handoff should be validated by consensus" was never completed) and whether to open a PR archiving it with predecessors A and

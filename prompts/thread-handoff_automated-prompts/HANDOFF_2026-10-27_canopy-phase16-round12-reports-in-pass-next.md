@@ -10,7 +10,9 @@
 > (01:32:00Z); (b) leave #2360's auto-merge armed. Its "Since the launch" facts are history: all ten sibling `/tmp` PRs
 > have merged, `main` is green again from `efab1e08`, and #2360 was BEHIND from #2376's merge until juniper-ml#2381's
 > (2026-10-28 03:23:15Z), and is DIRTY since (round 13's record; h1025's G-TMP step).
-> The questions carried from its predecessor stand.
+> The questions carried from its predecessor stand. Its goal statement's step 5 ("Read #2360 with
+> `autoMergeRequest` too") and its verification command read #2360's `autoMergeRequest` unfiltered, which prints the
+> stored request's email address: filter both as the later round handoffs do (round 19, Lane 16P-R19B).
 
 **Written**: 2026-10-27 by session `7606dc65-6ffd-410e-a4e5-b79165e12042`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `snazzy-discovering-riddle` and

@@ -8,7 +8,8 @@
 > G-TMP step): #2360 is DIRTY since juniper-ml#2381 merged (2026-10-28 03:23:15Z), not BEHIND, so its step 5 cannot
 > begin with `update-branch`, and its Key context's sweeper cannot move #2360 while it is DIRTY; its "two stale
 > `/tmp/juniper-e2e` defaults" are named in h1025's G-TMP step; and the G5 tool's self-test passes 17 of 17 since
-> round 13, not 9 of 9.
+> round 13, not 9 of 9. Its verification command reads #2360's `autoMergeRequest` unfiltered, which prints the
+> stored request's email address: filter it as the later round handoffs do (round 19, Lane 16P-R19B).
 
 **Written**: 2026-10-27 (local; 2026-10-28 UTC) by session `ae512971-46df-467b-aa2f-3f11e43bd973`, in juniper-ml
 worktree `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in

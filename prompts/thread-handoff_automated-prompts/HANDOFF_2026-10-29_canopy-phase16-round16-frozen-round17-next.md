@@ -11,9 +11,10 @@
 > (canopy#779) and `18a49c85` from 23:41:18Z (canopy#780); and its juniper-ml `main` `c5350c98`, which became
 > `86e6d6d1` (#2385), `110d5e40` (#2386) and `56697c4d` (#2387), #2360's three conflicts unchanged. Round 17 also
 > changed owed actions it names (h1025's G-TMP step): the `f008` step is barred while the trio or a leg is up,
-> whichever canopy the driver drives; its "four options" for the drivers' defaults (`:149`) are five; and the G-TMP
-> step its step 5 follows "as round 16 rewrote it" (`:114`) was rewritten again (round 18, Lane 16P-R18A). Its merge
-> approval of 2026-10-29 was granted again in the session that ran rounds 17 and 18.
+> whichever canopy the driver drives; its "four options" for the drivers' defaults (in its goal statement's step 1
+> and its § Owner questions still open) are five; and the G-TMP step its goal statement's step 5 follows "as round 16
+> rewrote it" was rewritten again (round 18, Lane 16P-R18A; the places named by section, round 19, Lane 16P-R19A).
+> Its merge approval of 2026-10-29 was granted again in the session that ran rounds 17 and 18.
 
 **Written**: 2026-10-29 by session `d29422db-de99-4ebc-8647-689298b7a27f`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `iridescent-sniffing-snail`

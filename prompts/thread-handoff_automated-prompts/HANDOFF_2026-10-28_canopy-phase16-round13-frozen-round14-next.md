@@ -12,7 +12,9 @@
 > "ten days after its last write", since `/tmp` ages a file by its latest read, write or change; and its Git state,
 > since juniper-ml `main` was `9b1f4db7` at round 14's pass (round 15, Lane 16P-R15A) and canopy `main` `86e831f8`.
 > The three-commit path needs no owner action, but the commit that first lets #2360's checks pass lets its armed
-> auto-merge land it, so the merge approval covers that commit.
+> auto-merge land it, so the merge approval covers that commit. Its verification command reads #2360's
+> `autoMergeRequest` unfiltered, which prints the stored request's email address: filter it as the later round
+> handoffs do (round 19, Lane 16P-R19B).
 
 **Written**: 2026-10-28 by session `25d41efc-8b6e-4db2-b15a-2a9f81de4be0`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `quirky-frolicking-aurora`
