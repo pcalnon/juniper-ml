@@ -8,10 +8,10 @@
 > paragraph, item 29 and O13): `e2e_f039_relaunch_canopy.bash` is barred while the trio or a leg is up, since
 > whatever `RUN_DIR` names it starts a canopy from the trio canopy's own working directory on the trio's ports;
 > `revert` is barred with `apply`; the census's screenshots need `JUNIPER_E2E_SHOTS_DIR`; #2360's state read and the
-> re-arm's read-back have exact filters that print no email address; and the menu's option 3 holds for every reaper
-> run only once #2360 has merged. Its step 1's "h1025's state read, an EXACT block wrapped by hand" is the G-TMP
-> step's state read, which round 19's pass rewrapped. Its merge approval of 2026-10-29 was granted again in the
-> session that ran round 19.
+>  re-arm's read-back have exact filters that print no email address; and the menu's option 3 holds, for every reaper
+> run that leaves `JUNIPER_E2E_RUN_DIR` unset, only once #2360 has merged (round 20, Lane 16P-R20B's MINOR 4). Its
+> step 1's "h1025's state read, an EXACT block wrapped by hand" is the G-TMP step's state read, which round 19's pass
+> rewrapped. Its merge approval of 2026-10-29 was granted again in the session that ran round 19.
 
 **Written**: 2026-10-30 01:20Z (2026-10-29 local) by session `ded2ac74-643d-466d-b8d2-e789d1d31150`, in juniper-ml
 worktree `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in

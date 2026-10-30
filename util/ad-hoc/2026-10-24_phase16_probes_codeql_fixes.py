@@ -13,7 +13,7 @@
 An unresolved CodeQL review thread blocks a merge while every check reads green: fix the code, never suppress it.
 ``util/ad-hoc/2026-10-05_codeql_python_prescreen.py`` predicts the alerts. This is
 ``2026-10-10_phase12_probes_codeql_fixes.py``'s procedure for Phase 16's probes
-(``util/ad-hoc/2026-10-2x_phase16_r<round>_*.py``: rounds 1 and 2 under ``2026-10-24_``, later rounds under their own
+(``util/ad-hoc/2026-1x-xx_phase16_r<round>_*.py``: rounds 1 and 2 under ``2026-10-24_``, later rounds under their own
 day; archived by ``2026-10-24_archive_phase16_lane_probes.py``), done by rule instead of by a hand-written edit per
 file. What each probe computes and prints is unchanged.
 
@@ -306,8 +306,9 @@ def main():
         return self_test()
     if not args.round:
         ap.error("--round is required unless --self-test")
-    # Any 2026-10-2x date prefix: round 1's probes, and round 2's, were archived as 2026-10-24_, round 3's on its own day.
-    files = sorted(HERE.glob(f"2026-10-2[0-9]_phase16_{args.round}_*.py"))
+    # Any 2026 date prefix from 2026-10-10 on: round 1's probes, and round 2's, were archived as 2026-10-24_, later
+    # rounds' on their own day, round 20's as 2026-10-30_, which the earlier 2026-10-2[0-9]_ pattern missed.
+    files = sorted(HERE.glob(f"2026-1[0-2]-[0-3][0-9]_phase16_{args.round}_*.py"))
     alerts = prescreen(files)
     by_file = {}
     for a in alerts:
