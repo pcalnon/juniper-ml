@@ -14,7 +14,12 @@
 > whichever canopy the driver drives; its "four options" for the drivers' defaults (in its goal statement's step 1
 > and its § Owner questions still open) are five; and the G-TMP step its goal statement's step 5 follows "as round 16
 > rewrote it" was rewritten again (round 18, Lane 16P-R18A; the places named by section, round 19, Lane 16P-R19A).
-> Its merge approval of 2026-10-29 was granted again in the session that ran rounds 17 and 18.
+> Its merge approval of 2026-10-29 was granted again in the session that ran rounds 17 and 18. Its step 5's "Add no
+> driver default before the stack's next relaunch" now waits on the owner's ruling on h1025's menu instead, which the
+> trio's stop of 2026-10-30 lets the owner give with no relaunch (round 22, Lanes 16P-R22A's and 16P-R22B's MAJOR 2,
+> from Lane 16P-R21B's MAJOR 2). Its "Owed by 2026-11-06" copy of the demo legs' logs was made on 2026-11-01 at
+> 18:10:24Z, and that read moved the sources' earliest removal to 2026-11-11 (round 21's record; the ledger's item
+> 29; round 22, Lane 16P-R22B's MINOR 4).
 
 **Written**: 2026-10-29 by session `d29422db-de99-4ebc-8647-689298b7a27f`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `iridescent-sniffing-snail`

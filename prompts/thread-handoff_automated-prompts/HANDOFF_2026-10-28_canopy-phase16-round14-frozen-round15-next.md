@@ -12,7 +12,9 @@
 > the owner rules where they default, which since the trio's stop of 2026-10-30 needs no relaunch (h1025's G-TMP
 > step; round 21, from Lane 16P-R21B's MAJOR 2), while #2360's follow-up 2 owes the 14 undated drivers' move at the
 > stack's next relaunch; and its Git state, since juniper-ml `main` had moved to `c5350c98` (#2384, merged 2026-10-28
-> 22:19:26Z, eight minutes after this file was written).
+> 22:19:26Z, eight minutes after this file was written). Its "Owed by 2026-11-06" copy of the demo legs' logs was
+> made on 2026-11-01 at 18:10:24Z, and that read moved the sources' earliest removal to 2026-11-11 (round 21's
+> record; the ledger's item 29; round 22, Lane 16P-R22B's MINOR 4).
 
 **Written**: 2026-10-28 by session `96fb4662-cb47-47f9-8d54-c4e9237207f7`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `graceful-meandering-scroll`

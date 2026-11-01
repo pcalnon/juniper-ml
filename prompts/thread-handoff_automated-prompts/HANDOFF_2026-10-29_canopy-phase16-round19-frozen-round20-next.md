@@ -11,7 +11,9 @@
 > answered its O13 in part (round 20's record; the parent's O13). Its merge approval of 2026-10-29 was granted again
 > on 2026-10-30. Its step 4's "Add no driver default before the stack's next relaunch" now waits on the owner's
 > ruling on h1025's menu instead, which the trio's stop of 2026-10-30 lets the owner give with no relaunch (round 21,
-> Lane 16P-R21B's MAJOR 2).
+> Lane 16P-R21B's MAJOR 2). Its "Owed by 2026-11-06" copy of the demo legs' logs was made on 2026-11-01 at 18:10:24Z,
+> and that read moved the sources' earliest removal to 2026-11-11 (round 21's record; the ledger's item 29; round 22,
+> Lane 16P-R22B's MINOR 4).
 
 **Written**: 2026-10-30 03:40Z (2026-10-29 local) by session `1c262b8f-f066-4a83-829e-9c6b72fdf015`, in juniper-ml
 worktree `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It ran round 19 from

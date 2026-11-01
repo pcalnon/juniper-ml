@@ -16,7 +16,9 @@
 > its armed auto-merge land it, so the merge approval covers that commit. Its verification command reads #2360's
 > `autoMergeRequest` unfiltered, which prints the stored request's email address: filter it, as later round handoffs
 > do, with `--jq '{state,mergeStateStatus,headRefOid,armed:(.autoMergeRequest!=null)}'` (round 19, Lane 16P-R19B; the
-> filter, round 20, Lane 16P-R20B's NIT 3).
+> filter, round 20, Lane 16P-R20B's NIT 3). Its "Owed by 2026-11-06" copy of the demo legs' logs was made on
+> 2026-11-01 at 18:10:24Z, and that read moved the sources' earliest removal to 2026-11-11 (round 21's record; the
+> ledger's item 29; round 22, Lane 16P-R22B's MINOR 4).
 
 **Written**: 2026-10-28 by session `25d41efc-8b6e-4db2-b15a-2a9f81de4be0`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `quirky-frolicking-aurora`
