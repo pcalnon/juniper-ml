@@ -8,8 +8,8 @@
 > G-TMP step): #2360 is DIRTY since juniper-ml#2381 merged (2026-10-28 03:23:15Z), not BEHIND, so its step 5 cannot
 > begin with `update-branch`, and its Key context's sweeper cannot move #2360 while it is DIRTY; its "two stale
 > `/tmp/juniper-e2e` defaults" are named in h1025's G-TMP step; and the G5 tool's self-test passes 17 of 17 since
->  round 13, not 9 of 9. Its verification command reads #2360's `autoMergeRequest` unfiltered, which prints the
-> stored request's email address: filter it, as later round handoffs do, with
+> round 13, not 9 of 9. Its verification command reads #2360's `autoMergeRequest` unfiltered, which prints the stored
+> request's email address: filter it, as later round handoffs do, with
 > `--jq '{state,mergeStateStatus,headRefOid,armed:(.autoMergeRequest!=null)}'` (round 19, Lane 16P-R19B; the filter,
 > round 20, Lane 16P-R20B's NIT 3). Its step 5 also lacks the re-arm question h1025's G-TMP step now asks (round 20,
 > Lane 16P-R20B's NIT 7).

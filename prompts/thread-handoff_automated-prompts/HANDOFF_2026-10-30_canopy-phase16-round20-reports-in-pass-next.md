@@ -2,13 +2,20 @@
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
-> `5242d4f8-a2f9-4032-ae71-7f7574e06a52` wrote and froze round 20's pass from this file on 2026-10-30
+> `916ad374-16e5-4bfe-9f20-2d68681d1e8a` wrote and froze round 20's pass from this file on 2026-10-30
 > (`util/ad-hoc/2026-10-30_phase16_ledger_round20_corrections.py`; round 20's record, in Phase 16's Consensus record
-> of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "Since launch" facts are history
-> (round 20's record): `main` moved on to `2e2a65cc` (juniper-ml#2391, 10:28:16Z), which replaced #2389, closed
-> unmerged at 10:16:14Z, so #2360 now conflicts with `main` in two files, not three; and the three primaries were
-> pulled again at 18:18:33–34Z. Its G5 account of 87 is 88, since round 20's lane `o` brief builder was edited by
-> hand too. Its merge approval was granted again in the session that wrote the pass.
+> of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); it began at 18:30:41Z as
+> `5242d4f8-a2f9-4032-ae71-7f7574e06a52` in `.claude/worktrees/mighty-stirring-acorn`, and records as `916ad374` from
+> 18:32:24Z, after its switch to this worktree (round 21, Lane 16P-R21A's MINOR 2). Its "Since launch" facts are
+> history (round 20's record): `main` moved on to `2e2a65cc` (juniper-ml#2391, 10:28:16Z), which replaced #2389,
+> closed unmerged at 10:16:14Z, so #2360 now conflicts with `main` in two files, not three; and the three primaries
+> were pulled again at 18:18:33–34Z. Its G5 account of 87 is 88, since round 20's lane `o` brief builder was edited
+> by hand too. Its merge approval was granted again in the session that wrote the pass. Its Key context's "nobody
+> will `--up` it" goes beyond what the stopping session said, that it would not `--up` the trio: whether and when it
+> is restarted stays open under the parent's O13. Its step 2's account of the reply is not that session's own, whose
+> handoff says the reply had arrived before the `--down` and was read after it. Its step 4's "Add no driver default
+> before the stack's next relaunch" now waits on the owner's ruling on h1025's menu instead, which the trio's stop of
+> 2026-10-30 lets the owner give with no relaunch (round 21, Lane 16P-R21B's MINOR 4 and MAJOR 2).
 
 **Written**: 2026-10-30 09:30Z by session `eec35eb6-c787-41e9-8d9d-aaa9d6d0d351`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `tingly-meandering-willow`

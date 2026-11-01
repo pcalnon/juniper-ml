@@ -9,7 +9,9 @@
 > comment's "56697c4d… at writing", since `main` was `d6b29bb5` from 03:34:18Z (juniper-ml#2388). Its "all seven
 > guarded servers alive" and its guard checks were overtaken by the owner's stop of the trio at 08:25:52Z, which also
 > answered its O13 in part (round 20's record; the parent's O13). Its merge approval of 2026-10-29 was granted again
-> on 2026-10-30.
+> on 2026-10-30. Its step 4's "Add no driver default before the stack's next relaunch" now waits on the owner's
+> ruling on h1025's menu instead, which the trio's stop of 2026-10-30 lets the owner give with no relaunch (round 21,
+> Lane 16P-R21B's MAJOR 2).
 
 **Written**: 2026-10-30 03:40Z (2026-10-29 local) by session `1c262b8f-f066-4a83-829e-9c6b72fdf015`, in juniper-ml
 worktree `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It ran round 19 from

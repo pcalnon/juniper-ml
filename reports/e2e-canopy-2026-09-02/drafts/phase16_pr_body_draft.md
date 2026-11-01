@@ -22,7 +22,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
   Only a stop, or a restart under the experiment root with an existing `TMPDIR` it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters, ends that: a leg's restart, with its recorded launch settings, is owed before item 35 uses it, and a restart of the trio is the owner's (O13). Nothing that kills by pattern or by port runs while the trio or a leg is up,
   except the owner's restart of the trio, or a later stop of it, through the stack's own `--down` and `--up` on its default ports, with two pid stops (a listener `ss -ltnpH` still shows on a held port after `--down`, and one of the three old pids or cascor's two noted children still alive a minute after it),
   the recurrence port aside, the two commands reaching only the stack's four ports, the trio's and the recurrence port (`:8211` unless set otherwise), run from the juniper-ml primary checkout with the trio's own guard directory as the run directory, set on each command and never exported, never the legs',
-  `--up` only once the trio's ports are free, as its stop was made on 2026-10-30 (O13).
+  `--up` only once the trio's ports are free; its stop of 2026-10-30 was made so (O13).
 - **Consensus**: _ROUNDS_.
 
 ## Files
@@ -37,10 +37,10 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - Handoffs:
   - `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (new), and the round handoffs `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round10-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round12-next.md`, `HANDOFF_2026-10-27_canopy-phase16-round12-reports-in-pass-next.md`,
     `HANDOFF_2026-10-27_canopy-phase16-round12-frozen-round13-next.md`, `HANDOFF_2026-10-28_canopy-phase16-round13-frozen-round14-next.md`, `HANDOFF_2026-10-28_canopy-phase16-round14-frozen-round15-next.md`, `HANDOFF_2026-10-28_canopy-phase16-round15-frozen-round16-next.md`, `HANDOFF_2026-10-29_canopy-phase16-round16-frozen-round17-next.md`, `HANDOFF_2026-10-29_canopy-phase16-round18-frozen-round19-next.md`,
-    `HANDOFF_2026-10-29_canopy-phase16-round19-frozen-round20-next.md` and `HANDOFF_2026-10-30_canopy-phase16-round20-reports-in-pass-next.md` (new; each SUPERSEDED by it);
+    `HANDOFF_2026-10-29_canopy-phase16-round19-frozen-round20-next.md`, `HANDOFF_2026-10-30_canopy-phase16-round20-reports-in-pass-next.md` and `HANDOFF_2026-10-30_canopy-phase16-round21-reports-in-pass-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
-  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, P6, A4's leg line, the Lane A traps' `auto_merge` check, O18, O2, O13, C6's Remaining and its later pulls, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A1's note on `util/ad-hoc/2026-09-23_a_n2_stack.bash`, A2's landing lines, A9's copy-first step,
+  - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, P6, A4's leg line, the Lane A traps' fixture line and `auto_merge` check, O18, O2, O13, C6's bracket, its Remaining and its later pulls, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A1's note on `util/ad-hoc/2026-09-23_a_n2_stack.bash`, A2's landing lines, A9's copy-first step,
     its canopy procedure's steps and its holds, C1's copy-first step, the verification block's triage comment, its trio comment and its C1 comment, the f054 row of its Dispositioned / closed items table, and in § Context A6 seven provenance rows, an amended one, a note of turing's holders, the `[VERIFIED]` tag after its table, and its `gc` note;
   - the P2 row of `HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md`.
 - `reports/e2e-canopy-2026-09-02/`:

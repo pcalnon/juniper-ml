@@ -12,7 +12,9 @@
 > `7fb3a159` from 2026-10-29 19:41:23Z (canopy#766, workflows only). Its "the primary is at `da08414f`" was overtaken
 > before round 16's freeze: a pull with no actor recorded fast-forwarded the canopy primary to `7fb3a159` at
 > 2026-10-29 20:48:20Z (round 17, Lanes 16P-R17A and 16P-R17B). Its merge approval of 2026-10-28 was granted again on
-> 2026-10-29, in the session that ran round 16.
+> 2026-10-29, in the session that ran round 16. Its step 5's "Add no driver default before the stack's next relaunch"
+> now waits on the owner's ruling on h1025's menu instead, which the trio's stop of 2026-10-30 lets the owner give
+> with no relaunch (round 21, from Lane 16P-R21B's MAJOR 2).
 
 **Written**: 2026-10-28 by session `7125ba14-bd94-44fe-84ee-2812e311e1a3`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `wiggly-moseying-whisper`

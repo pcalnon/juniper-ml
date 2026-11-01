@@ -6,12 +6,18 @@
 > Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); its lanes' scratch is
 > in this worktree's gitignored `tmp/phase16-round19/`. Round 19 changed owed actions (h1025's G-TMP step and kill
 > paragraph, item 29 and O13): `e2e_f039_relaunch_canopy.bash` is barred while the trio or a leg is up, since
-> whatever `RUN_DIR` names it starts a canopy from the trio canopy's own working directory on the trio's ports;
-> `revert` is barred with `apply`; the census's screenshots need `JUNIPER_E2E_SHOTS_DIR`; #2360's state read and the
->  re-arm's read-back have exact filters that print no email address; and the menu's option 3 holds, for every reaper
-> run that leaves `JUNIPER_E2E_RUN_DIR` unset, only once #2360 has merged (round 20, Lane 16P-R20B's MINOR 4). Its
-> step 1's "h1025's state read, an EXACT block wrapped by hand" is the G-TMP step's state read, which round 19's pass
-> rewrapped. Its merge approval of 2026-10-29 was granted again in the session that ran round 19.
+> whatever `RUN_DIR` names it starts a canopy from `CANOPY_SRC_DIR`, by default the canopy primary's `src/`, the trio
+> canopy's own working directory until its stop, on the trio's ports (round 20, Lane 16P-R20B's MINOR 1); `revert` is
+> barred with `apply`; the census's screenshots need `JUNIPER_E2E_SHOTS_DIR`; #2360's state read and the re-arm's
+> read-back have exact filters that print no email address; and the menu's option 3 holds, for every reaper run that
+> leaves `JUNIPER_E2E_RUN_DIR` unset, only once #2360 has merged (round 20, Lane 16P-R20B's MINOR 4). Its step 1's
+> "h1025's state read, an EXACT block wrapped by hand" is the G-TMP step's state read, which round 19's pass
+> rewrapped. Its merge approval of 2026-10-29 was granted again in the session that ran round 19. Its step 4's "Add
+> no driver default before the stack's next relaunch" now waits on the owner's ruling on h1025's menu instead, which
+> the trio's stop of 2026-10-30 lets the owner give with no relaunch (round 21, Lane 16P-R21B's MAJOR 2), and its Key
+> context's "The trio still serves its 2026-09-22 imports" and its O13 question on the 2026-10-29 pulls were
+> overtaken by the owner's stop of the trio on 2026-10-30 at 08:25:52Z, which answered O13 in part (the parent's O13;
+> round 21, Lane 16P-R21B's MINOR 4).
 
 **Written**: 2026-10-30 01:20Z (2026-10-29 local) by session `ded2ac74-643d-466d-b8d2-e789d1d31150`, in juniper-ml
 worktree `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in

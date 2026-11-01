@@ -306,7 +306,7 @@ def main():
         return self_test()
     if not args.round:
         ap.error("--round is required unless --self-test")
-    # Any 2026 date prefix from 2026-10-10 on: round 1's probes, and round 2's, were archived as 2026-10-24_, later
+    # Any date prefix from 2026-10 to 2026-12: round 1's probes, and round 2's, were archived as 2026-10-24_, later
     # rounds' on their own day, round 20's as 2026-10-30_, which the earlier 2026-10-2[0-9]_ pattern missed.
     files = sorted(HERE.glob(f"2026-1[0-2]-[0-3][0-9]_phase16_{args.round}_*.py"))
     alerts = prescreen(files)
