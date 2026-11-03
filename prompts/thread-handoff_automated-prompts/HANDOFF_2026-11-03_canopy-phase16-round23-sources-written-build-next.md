@@ -9,12 +9,14 @@
 > time, 14:32:45Z, and its line numbers are `7be65215`'s. Its facts since round 23's launch are history (round 23's
 > record): `main` became `ab5eda6d` at 14:42:02Z (juniper-ml#2402), sharing no path with the branch, and #2360 has
 > conflicted with it in `CHANGELOG.md` too since then; cascor `main` became `463a3d7c` (juniper-cascor#743,
-> 14:40:37Z) and canopy's `3729b0d6` (juniper-canopy#787, 14:48:10Z); and #2396 has five paths. The pass took the two
-> clauses its step 3 left open, the REST `PATCH` and, in part, "the same code" (the same file at `4f69524b`,
-> recording `63fe4b6d`'s half as not taken, with Lane 16P-R23B's MINOR 3's "out of the earlier dates' order"), and
-> changed h1025's G-TMP step for #2360's third conflict. Its EXACT block appending the archive record's Round 23
-> section matched nothing once the Round 22 window before it had grown to the file's end, so that window appends it,
-> as round 22's did. Its merge approval was granted again on 2026-11-03, in the session that finished the pass.
+> 14:40:37Z) and canopy's `3729b0d6` (juniper-canopy#787, 14:48:10Z); #2396 has five paths; and its open PRs' 69 and
+> 66 paths, the branch's 1,200 and `main`'s 291 paths in 78 commits are 71 and 67, 1,222 and 294 in 79 (round 24,
+> Lane 16P-R24A's NIT 3). The pass took the two clauses its step 3 left open, the REST `PATCH` and, in part, "the
+> same code" (the same file at `4f69524b`, recording `63fe4b6d`'s half as not taken, with Lane 16P-R23B's MINOR 3's
+> "out of the earlier dates' order"), and changed h1025's G-TMP step for #2360's third conflict. Its EXACT block
+> appending the archive record's Round 23 section matched nothing once the Round 22 window before it had grown to the
+> file's end, so that window appends it, as round 22's did. Its merge approval was granted again on 2026-11-03, in
+> the session that finished the pass.
 
 **Written**: 2026-11-03 at about 14:35Z by session `9adbbd54-a80e-40e9-a5ad-6c6099efbf49` (named
 `canopy-phase16-round15-frozen-round16-next` in `ListAgents`), in juniper-ml worktree

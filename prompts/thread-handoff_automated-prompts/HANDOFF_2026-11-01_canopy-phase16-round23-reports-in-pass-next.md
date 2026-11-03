@@ -11,7 +11,8 @@
 > is eighteen, that second round-23 handoff named too. Its `main`, `50d2b229` in its Git state and its verification
 > comment, became `ab5eda6d` at 2026-11-03 14:42:02Z (juniper-ml#2402), sharing no path with the branch, and #2360
 > has conflicted with it in `CHANGELOG.md` too since then (round 23's record). Its merge approval was granted again
-> on 2026-11-03, in both sessions that wrote the pass.
+> on 2026-11-03 in the session that finished the pass, and in the session that wrote its sources only by the stale
+> prompt it was started with (round 24, Lane 16P-R24A's NIT 4).
 
 **Written**: 2026-11-01 about 21:25Z by session `4aa6f553-1e7b-4d5d-b740-c45dc2894dd3`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It began at 19:52:35Z, after a `/clear` in the

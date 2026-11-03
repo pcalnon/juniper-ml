@@ -8,7 +8,7 @@ the scope of every round from round 2 on.
 **Parent**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md`, authoritative for P2.
 Its items 5 and 7, and the owner batch O1–O18, carry over.
 **Supersedes**: `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
-`HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, which both now carry a PORTED banner, and the eighteen round
+`HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, which both now carry a PORTED banner, and the nineteen round
 handoffs, `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`,
 `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round10-next.md`,
 `HANDOFF_2026-10-26_canopy-phase16-round12-next.md`,
@@ -23,8 +23,9 @@ handoffs, `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-2
 `HANDOFF_2026-10-30_canopy-phase16-round20-reports-in-pass-next.md`,
 `HANDOFF_2026-10-30_canopy-phase16-round21-reports-in-pass-next.md`,
 `HANDOFF_2026-11-01_canopy-phase16-round22-reports-in-pass-next.md`,
-`HANDOFF_2026-11-01_canopy-phase16-round23-reports-in-pass-next.md` and
-`HANDOFF_2026-11-03_canopy-phase16-round23-sources-written-build-next.md`, which each carry a SUPERSEDED banner.
+`HANDOFF_2026-11-01_canopy-phase16-round23-reports-in-pass-next.md`,
+`HANDOFF_2026-11-03_canopy-phase16-round23-sources-written-build-next.md` and
+`HANDOFF_2026-11-03_canopy-phase16-round24-reports-in-pass-next.md`, which each carry a SUPERSEDED banner.
 **Runs beside** turing's Lane A chain, which records items 34 and 20 as Phase 17:
 `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`, now carrying a RENUMBERED note.
 **Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-23) for this session's PR,
@@ -122,8 +123,9 @@ filing.
    `HANDOFF_2026-10-30_canopy-phase16-round21-reports-in-pass-next.md`, and round 22 from that file too, its pass from
    `HANDOFF_2026-11-01_canopy-phase16-round22-reports-in-pass-next.md`, and round 23 from that file too, its pass from
    `HANDOFF_2026-11-01_canopy-phase16-round23-reports-in-pass-next.md` and
-   `HANDOFF_2026-11-03_canopy-phase16-round23-sources-written-build-next.md`) (rounds 10 and 12, Lanes 16P-R10B and
-   16P-R12B).
+   `HANDOFF_2026-11-03_canopy-phase16-round23-sources-written-build-next.md`, and round 24 from that file too, its
+   pass from `HANDOFF_2026-11-03_canopy-phase16-round24-reports-in-pass-next.md`) (rounds 10 and 12, Lanes 16P-R10B
+   and 16P-R12B).
    - Find it with `gh pr list --repo pcalnon/juniper-ml --head docs/canopy-e2e-phase16 --state all`.
    - **Gate G-TMP.** juniper-ml#2360 (open on 2026-10-26) adds `util/tmp_path_literal_check.py` to pre-commit and to
      the required Pre-commit and Regression Tests jobs: a tracked `.bash`, `.sh`, `.py`, `.yml`, `.yaml`, `.toml`,
@@ -414,11 +416,13 @@ filing.
      launch's. Before item 35 uses a leg, and again before stopping or restarting it, check that
      `ss -ltnpH 'sport = :<port>'` still shows the file's pid. A file there never ages, and every reaper run whose
      `JUNIPER_EXP_RUN_ROOT` names that root, or is unset with `HOME` set, reads it; one under `/tmp/juniper-e2e` aged
-     out, was read only by a run whose run directory resolved there, and is deleted by a stack `--down` whose
-     run directory is `/tmp/juniper-e2e` (`util/isolated_stack.bash:608`; round 13, Lane 16P-R13B). The legs still
-     log to `/tmp/juniper-e2e/canopy-<port>.log` (the launcher's
-     `:64`), which the owner's directive of 2026-10-26 forbids. Restart a leg before item 35 uses it, serving its
-     worktree, with the commands below run from a juniper-ml checkout's root: first its `down` with
+     out, was read only by a run whose run directory resolved there, and is deleted by a stack `--down` whose run
+     directory is `/tmp/juniper-e2e` (`util/isolated_stack.bash:608`; round 13, Lane 16P-R13B). The legs still log to
+     `/tmp/juniper-e2e/canopy-<port>.log` (the launcher's `:64`), which the owner's directive of 2026-10-26 forbids.
+     Restart a leg before item 35 uses it, serving its worktree, with the commands below run from a juniper-ml
+     checkout's root: first `test -e /tmp/juniper-e2e/canopy-<port>.log`, and if it fails (the demo legs' logs can go
+     from 2026-11-11, below), the `/proc/<pid>/fd/1` copy below before anything else (round 24, Lane 16P-R24B's MINOR
+     3); then its `down` with
      `CANOPY_VERIFY_RUN_DIR=$HOME/.local/state/juniper-experiments/e2e-legs-2026-10-10 bash util/ad-hoc/2026-09-04_canopy_verify_instance.bash down <port>`,
      which kills by that pid, never by port, and deletes the guard file (`:136-154`; an `up` exits 0 as "already up"
      while the guard's pid lives, `:67-70`, and an `up` elsewhere takes the old leg's health answer for its own,
@@ -458,21 +462,26 @@ filing.
      write, even while a leg holds it open (`/usr/lib/tmpfiles.d/tmp.conf`), so either could have gone from
      2026-11-06, and the copy's own read restarted the ten days, to 2026-11-11; keep both copies, which lie outside
      any repository's `tmp/`, as the trio-stop copies are kept, their records being the ledger's item 29, its round-21
-     and round-22 records, this bullet and the banners of the six round handoffs that owed them, and keep every later
-     copy of a leg's log made into that directory likewise; the copy still owed at each demo leg's last stop, its
-     restart's included, goes to `canopy-<port>.2026-10-10-to-<its stop date>-stdout.log` beside the 2026-11-01 copy,
-     never over it (round 22, Lane 16P-R22B's NIT 3; round 23, Lane 16P-R23B's MAJOR 1); a service leg's log, written
+     to round-24 records, this bullet, this file's Changed list, the round handoffs from round 22's on and the banners
+     of the six round handoffs that owed them, and any later record that names them, besides Phase 16's verbatim
+     reports, briefs, passes and archived scripts (round 24, both lanes' MINOR 1), and keep every later copy of a
+     leg's log made into that directory likewise; the copy still owed at each demo leg's last stop, its restart's
+     included, goes to `canopy-<port>.2026-10-10-to-<its stop date>-stdout.log` beside the 2026-11-01 copy, never over
+     it (round 22, Lane 16P-R22B's NIT 3; round 23, Lane 16P-R23B's MAJOR 1); a service leg's log, written
      continuously, is copied after its `down`, and a later `up` truncates a restarted leg's own log, so copy that out
-     first, after its `down`, to `canopy-<port>.<its start date>-stdout.log` beside the 2026-10-10 copy, never over
-     it, and check it with `cmp -s`; a restarted leg logs in its guard directory, which nothing ages (the launcher's
-     `:53`, `:64`). If a 2026-10-10 leg's `/tmp` log is gone by its last stop, copy `/proc/<pid>/fd/1`, the
-     launcher's redirect (`:113`), before its `down`, as the data service's, to the name its log's copy would take
-     (for a demo leg, `canopy-<port>.2026-10-10-to-<its stop date>-stdout.log`; round 23, Lane 16P-R23B's MAJOR 1),
-     and check it with `cmp -s /proc/<pid>/fd/1 <copy>` before the `down`, since the link goes with the process; that
-     copy cannot hold the leg's shutdown output (round 13, Lane 16P-R13B; round 14, Lane 16P-R14B; round 15, Lane
-     16P-R15B). After a stop, check `ss -ltnH` (rounds 4 to 11, Lanes 16P-R4B, 16P-R5A, 16P-R5B, 16P-R7B, 16P-R8A,
-     16P-R8B, 16P-R9A, 16P-R9B, 16P-R10A, 16P-R10B, 16P-R11A and 16P-R11B).
-   - **Never touch the trio** (`:8051`, `:8101`, `:8202`).
+     first, after its `down`, to `canopy-<port>.<its start, as YYYY-MM-DDTHHMMZ>-stdout.log` beside the 2026-10-10
+     copy, never over it or another copy there (round 24, Lane 16P-R24B's MINOR 2), and check it with `cmp -s`; a
+     restarted leg logs in its guard directory, which nothing ages (the launcher's `:53`, `:64`). If a 2026-10-10
+     leg's `/tmp` log is gone by its last stop, copy `/proc/<pid>/fd/1`, the launcher's redirect (`:113`), before its
+     `down`, as the data service's, to the name its log's copy would take (for a demo leg,
+     `canopy-<port>.2026-10-10-to-<its stop date>-stdout.log`; round 23, Lane 16P-R23B's MAJOR 1), and check it with
+     `cmp -s /proc/<pid>/fd/1 <copy>` before the `down`, since the link goes with the process; that copy cannot hold
+     the leg's shutdown output (round 13, Lane 16P-R13B; round 14, Lane 16P-R14B; round 15, Lane 16P-R15B). After a
+     stop, check `ss -ltnH` (rounds 4 to 11, Lanes 16P-R4B, 16P-R5A, 16P-R5B, 16P-R7B, 16P-R8A, 16P-R8B, 16P-R9A,
+     16P-R9B, 16P-R10A, 16P-R10B, 16P-R11A and 16P-R11B).
+   - **Never touch the trio** (`:8051`, `:8101`, `:8202`), nor start a server on its ports:
+     `util/ad-hoc/e2e_cascor_leg_restart.bash` and `e2e_cascor_leg_supervise.bash` start a cascor on `:8202` by
+     default (`:22-25`, `:61-64`), where the service legs' cascor URL points (round 24, Lane 16P-R24B's NIT 9).
    - **The trio's pid files are gone too.** `util/isolated_stack.bash` wrote
      `/tmp/juniper-e2e/juniper-{data,cascor,canopy}.pid` (`:380`, `:412`, `:522` at `f694a450`) when it launched the trio
      on 2026-09-22, and `/tmp`'s age removed them with the legs'. Its cascor (`:8202`), started as `uvicorn` in
@@ -598,20 +607,24 @@ filing.
      (the launcher's `:90`): that stack's cascor admits only its own canopy's origin and the ones that variable names
      (`util/isolated_stack.bash:60-66`, `:128`), and refuses any other leg's control stream, retried at 1, 2, 5 and 10
      s and then every 30 s (F-E2E-008); such a leg's hot parameters then skip that stream and land through cascor's
-     REST `PATCH` instead, and its stream-health badge reads `degraded` (canopy's
+     REST `PATCH` instead, and, while its relay is up, its stream-health badge reads `degraded` (canopy's
      `src/backend/cascor_service_adapter.py:239`, `:1003-1033`, `:1365-1373` and `:1817-1820` at `25c5c887`, the same
      file at its parent `4f69524b`), so no drive listed here depends on it, though a real Apply takes the stream only
-     where it is admitted. A stack already started without a leg's origin, a relaunched trio among them, admits that
-     leg's stream only after a restart, or if the leg's `up` sets `JUNIPER_CANOPY_CASCOR_WS_ORIGIN` to that stack's
-     canopy origin, `http://127.0.0.1:<its canopy port>`, as the launcher's comment says (`:79-89`) (round 22, Lane
-     16P-R22B's MINOR 2; round 23, Lane 16P-R23B's MINOR 1). If the trio is relaunched, make on `:8052` or `:8053`
-     each request the drive will make first, and none that creates a dataset: a request that answers proves only the
-     modules it loaded, and a relaunched data service writes a created dataset into its store under its run directory
-     (`util/isolated_stack.bash:378`), a write the parent's § Context A4 forbids a leg (round 20, Lane 16P-R20B's
-     MAJOR 3). Start every new leg or service with its run directory under the experiment root, never under `/tmp`
-     (the owner's directive, 2026-10-26), and with `TMPDIR` an existing directory it can write, outside `/tmp` and
-     `/var/tmp`, of at most 75 characters (item 29; a cascor's forkserver and a data venv's builds follow it) (rounds
-     7, 8 and 10, Lanes 16P-R7B, 16P-R8A, 16P-R8B and 16P-R10B).
+     where it is admitted, and not while cascor blocks `127.0.0.1`, every leg's address, as it does for 300 s once it
+     has refused ten of that address's control handshakes within 60 s, which two refused legs' retries do in their
+     first minute (cascor's `src/api/websocket/control_stream.py:149-163`, `control_security.py:95` and `:140-143` and
+     `src/api/settings.py:641-643` at `d042de23`). A stack already started without a leg's origin, a relaunched trio
+     among them, admits that leg's stream only after a restart, or, for a leg started for item 35 (item 29's restart
+     takes no other setting), if its `up` sets `JUNIPER_CANOPY_CASCOR_WS_ORIGIN` to that stack's canopy origin,
+     `http://127.0.0.1:<its canopy port>`, as the launcher's comment says (`:79-89`) (round 22, Lane 16P-R22B's MINOR
+     2; round 23, Lane 16P-R23B's MINOR 1; round 24, Lane 16P-R24B's NITs 1 to 3). If the trio is relaunched, make on
+     `:8052` or `:8053` each request the drive will make first, and none that creates a dataset: a request that
+     answers proves only the modules it loaded, and a relaunched data service writes a created dataset into its store
+     under its run directory (`util/isolated_stack.bash:378`), a write the parent's § Context A4 forbids a leg (round
+     20, Lane 16P-R20B's MAJOR 3). Start every new leg or service with its run directory under the experiment root,
+     never under `/tmp` (the owner's directive, 2026-10-26), and with `TMPDIR` an existing directory it can write,
+     outside `/tmp` and `/var/tmp`, of at most 75 characters (item 29; a cascor's forkserver and a data venv's builds
+     follow it) (rounds 7, 8 and 10, Lanes 16P-R7B, 16P-R8A, 16P-R8B and 16P-R10B).
    - **What to drive:**
      - F-CANOPY-073: at least 5 selections per commit, on a page under the old 1 s tick and on a slower one;
      - F-CANOPY-070's bar and interaction harms;
@@ -736,8 +749,9 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
     `HANDOFF_2026-10-30_canopy-phase16-round20-reports-in-pass-next.md`,
     `HANDOFF_2026-10-30_canopy-phase16-round21-reports-in-pass-next.md`,
     `HANDOFF_2026-11-01_canopy-phase16-round22-reports-in-pass-next.md`,
-    `HANDOFF_2026-11-01_canopy-phase16-round23-reports-in-pass-next.md` and
-    `HANDOFF_2026-11-03_canopy-phase16-round23-sources-written-build-next.md` (new; each SUPERSEDED by this file);
+    `HANDOFF_2026-11-01_canopy-phase16-round23-reports-in-pass-next.md`,
+    `HANDOFF_2026-11-03_canopy-phase16-round23-sources-written-build-next.md` and
+    `HANDOFF_2026-11-03_canopy-phase16-round24-reports-in-pass-next.md` (new; each SUPERSEDED by this file);
   - PORTED banners on `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
     `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, both landing with this PR;
   - the RENUMBERED note and item 9 on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
