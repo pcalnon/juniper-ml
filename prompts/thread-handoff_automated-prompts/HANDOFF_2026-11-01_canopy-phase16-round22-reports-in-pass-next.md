@@ -12,7 +12,8 @@
 > data `main`'s move to `d83ca589` (juniper-data#503, 19:36:48Z), and give #739's commit time, 19:26:34Z, for its
 > merge, 19:26:35Z. Its G5 account of 90 is 91, 85 by the tool and six by hand: round 22's lane `o` brief builder,
 > whose literal is inside a longer string, was edited by hand (the archive record's Round 22 section). Its merge
-> approval was granted again on 2026-11-01, in the session that wrote the pass.
+> approval was granted again on 2026-11-01, in the session that wrote the pass. Its step 1's line numbers are
+> `1b79662c`'s (round 22's reports; round 23, Lane 16P-R23B's NIT 5).
 
 **Written**: 2026-11-01 about 19:55Z by session `23936b77-11f3-43ee-a559-284680447d4e`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It began at 17:52:07Z, after a `/clear` in the

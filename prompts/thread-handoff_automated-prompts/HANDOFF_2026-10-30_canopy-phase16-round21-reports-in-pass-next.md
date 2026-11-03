@@ -7,12 +7,13 @@
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); it began at 17:52:07Z, after a `/clear`
 > in the background job of `916ad374-16e5-4bfe-9f20-2d68681d1e8a`, the session that wrote this file. Its `main` is
 > history (round 21's record): `af17c984`, in its step 2, its Git state and its verification comment, became
-> `7b3e622e` at 2026-10-30 20:20:25Z (juniper-ml#2395) and `117d20d5` at 2026-11-01 18:17:52Z (juniper-ml#2397),
-> neither sharing a path with the branch (round 22, Lane 16P-R22A's MINOR 3). The four listings in `orch/listings/`
-> that its Completed section names are five, `bc31fc3c`'s among them. Its merge approval was granted again on
-> 2026-11-01, in the session that wrote the pass. Its Completed section's `detect-private-key` ran on its 26 probes
-> only: the configuration's top-level `exclude` drops the report archive and the three briefs before any hook runs
-> (round 22, Lane 16P-R22A's MINOR 1).
+> `7b3e622e` at 2026-10-30 20:20:25Z (juniper-ml#2395), `117d20d5` at 2026-11-01 18:17:52Z (juniper-ml#2397),
+> `50d2b229` at 19:50:44Z (juniper-ml#2398) and `ab5eda6d` at 2026-11-03 14:42:02Z (juniper-ml#2402), none sharing a
+> path with the branch (round 22, Lane 16P-R22A's MINOR 3; round 23, Lane 16P-R23B's MINOR 5). The four listings in
+> `orch/listings/` that its Completed section names are five, `bc31fc3c`'s among them. Its merge approval was granted
+> again on 2026-11-01, in the session that wrote the pass. Its Completed section's `detect-private-key` ran on its 26
+> probes only: the configuration's top-level `exclude` drops the report archive and the three briefs before any hook
+> runs (round 22, Lane 16P-R22A's MINOR 1).
 
 **Written**: 2026-10-30 20:15Z by session `916ad374-16e5-4bfe-9f20-2d68681d1e8a`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `mighty-stirring-acorn` and
