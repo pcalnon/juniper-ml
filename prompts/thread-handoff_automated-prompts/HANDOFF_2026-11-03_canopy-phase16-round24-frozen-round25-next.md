@@ -8,11 +8,17 @@
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 20:50Z" is its file's time,
 > 20:42:57Z, and its line numbers are `c356c26c`'s. Its `main`, `6201f94b` in its facts at the freeze, its
 > verification comment and its Git state, became `b22126a4` on 2026-11-04 (juniper-ml#2399 to #2401, 00:23:35Z to
-> 02:00:23Z) and has moved since, and #2360's head became `0b256139`, committed at 01:26:01Z (round 25's record). The
-> "who pulls primaries under any later freeze" of its Owner questions had been ruled on 2026-11-01 at 19:11:15Z,
-> before it was written, in an answer to session `ff40b833`'s AskUserQuestion: guarded session pulls (the parent's
-> O13; round 25, Lane 16P-R25B's MAJOR 1). Its merge approval was granted again on 2026-11-04, in both sessions that
-> ran round 25 and its pass.
+> 02:00:23Z) and has moved since, and #2360's head became `0b256139`, committed at 01:26:01Z (round 25's record). Its
+> canopy, cascor and data heads at the freeze, `3729b0d6`, `463a3d7c` and `d83ca589`, became `af650373`, `f3dfee8c`
+> and `28078558` on 2026-11-04, and its five open PRs were 41 at 14:27Z (round 25's record; round 26, Lane 16P-R26B's
+> NIT 4). The "who pulls primaries under any later freeze" of its Owner questions had been ruled in part on
+> 2026-11-01 at 19:11:15Z, before it was written, in an answer to session `ff40b833`'s AskUserQuestion: guarded
+> session pulls for the four primaries `JuniperCascor1`'s editable installs point at, who pulls the canopy primary
+> left open (the parent's O13; round 25, Lane 16P-R25B's MAJOR 1; round 26, Lane 16P-R26B's MINOR 3). Its "twenty"
+> for h1025's Supersedes line became twenty-one in round 25's pass, and its G5 account, which "stays 93 unless lane
+> `o` needs an edit", became 95 by two rewrites in round 25's lanes `a` and `b` (round 25's record; round 26, Lane
+> 16P-R26A's NIT 2). Its merge approval was granted again on 2026-11-04, in both sessions that ran round 25 and its
+> pass.
 
 **Written**: 2026-11-03 about 20:50Z by session `df17bdd3-5136-4645-be79-8e92e2e56dd6`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session began at 14:26:41Z in the juniper-ml

@@ -845,7 +845,8 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
 ## Round 25 (archived 2026-11-04)
 
 - **Lanes:** `a` = Lane 16P-R25A, `b` = Lane 16P-R25B.
-- **Blob listings:** round 24's ten, and juniper-ml `c356c26c`.
+- **Blob listings:** round 24's, and juniper-ml `c356c26c` (36, as the wrapper printed; round 26, Lane 16P-R26A's
+  MINOR 1 and Lane 16P-R26B's MINOR 1).
 - **Excludes:**
   - lane `a`: `replay/*`, `frozen_da8a/*`, `frozen_c356/*`, `build/*`, `tbuild/*`, `arch50/*`, `unfixed31/*`,
     `g5root/*`, `src_cascor/*`, `src_canopy/*`, `mut/*`, `pyc/*` and `__pycache__/*`, and the copies `pass_r24.py`,
@@ -871,7 +872,8 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   `with`), and fixed it; the pre-fix copy is in `tmp/phase16-round25/orch/pre_codeql/`. The prescreen is then silent
   on all 23, and all compile.
 - **G5:** it refused 2 of the 23, lane `a`'s `p05` and lane `b`'s `p03`, each a home-directory literal in
-  `ROOT = Path(…)` (`:13` and `:16` as the lanes wrote them, `:14` and `:17` below the tool's marker line), which
+  `ROOT = Path(…)` (`:10` and `:13` as the lanes wrote them, `:13` and `:16` as archived, `:14` and `:17` below the
+  tool's marker line; round 26, Lane 16P-R26A's MINOR 2 and Lane 16P-R26B's NIT 2), which
   `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py` rewrote to `Path.home()` (its self-test 18 of 18); its
   `--reverse` restores both exactly (`tmp/phase16-round25/r25_g5_reverse_*.txt` against `r25_g5_before_*.py.txt`), so
   the G5 account becomes 95: the tool's 88 and seven by hand.
@@ -906,4 +908,87 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   header that names a leg's `/tmp` log, recorded, not marked, among the lines #2360's baseline, regenerated once this
   PR is on `main`, is to list (`util/ad-hoc/2026-10-28_phase16_r14_o_r14_g5_gtmp_on_files.py`). The pass was generated
   by round 15's archived generator from `tmp/phase16-round25/orch/r25_spec.txt`, which `r25_spec_build.py` built from
-  `r25_spec_src.txt`, and from `pass_r25_template.py.txt`, all kept there.
+  `r25_spec_src.txt`, and from `pass_r25_template.py.txt`, all kept there. Its gate script,
+  `r25_rebuild_and_gate.bash`, which rebuilt and applied the pass, replayed it and ran the gates, a `.bash` the
+  archiver does not take (it copies `*.py` only) and written after this archive, was archived by hand in round 26 as
+  `2026-11-04_phase16_r25_o_r25_rebuild_and_gate.bash`; its marker scan read pre-commit-hooks v5.0.0's
+  `detect_private_key.py` (`ls … | head -1`), not that of v6.0.0, the pinned rev, whose ten markers are the same
+  (round 26, Lane 16P-R26A's MINOR 3).
+
+## Round 26 (archived 2026-11-04)
+
+- **Lanes:** `a` = Lane 16P-R26A, `b` = Lane 16P-R26B.
+- **Blob listings:** round 25's, and juniper-ml `1956d8d9` (37, as the wrapper printed).
+- **Excludes:**
+  - lane `a`: `replay/*`, `frozen_1956/*`, `build/*`, `tbuild/*`, `git_da8a/*`, `git_7be6/*`, `x1956/*`, `xc356/*`,
+    `mut/*`, `triage/*`, `g5tool/*`, `pyc/*` and `__pycache__/*`, and the copies `pass_r25.py`, `arch_*.py`,
+    `show.py`, `prescreen.py` and `block_words.py`;
+  - lane `b`: `x/*`, `replay/*`, `frozen1956/*`, `cnt/*`, `src_cascor/*`, `src_canopy/*` and `__pycache__/*`, and the
+    copies `replay_pass_r25.py` and `triage_copy.py`.
+- **Printed:** `TOTAL archive=31 left-out-copies=0 excluded=5894 refused=0`, by its dry run and its real run alike,
+  run by `r26_archive_lanes.py` through the orchestrator's wrapper; each run's printed summary went to
+  `o/r26_archive_{dryrun,run}_stdout.txt`, and the wrapper's full outputs,
+  `tmp/phase16-round26/r26_archive_{dryrun,run}.txt`, are byte-identical.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`): of the 5,894 excluded, 5,874
+  are copies the listings recognise, and 20 are not. By blob id
+  (`util/ad-hoc/2026-10-28_phase16_r14_o_r14_unrecognised_by_blob.py`, given round 26's lanes through two links in
+  `tmp/phase16-round26/orch/lanes_as_r14/` and the listings in `orch/listings/`, round 25's 11 and `1956d8d9`'s), none
+  of the 20 is a copy. 14 are byte copies of earlier rounds' scratch tools, checked with `cmp`
+  (`tmp/phase16-round26/r26_unrecognised_cmp.txt`): lane `a`'s `build/…/r19_wrap_{items,spans}.py` and
+  `tbuild/…/r2{2,4}_spec_build.py`, and ten unmutated companions in its `mut/`. The other 6 are its `mut/` builders
+  mutated as deliberate controls: `r22_raises` and `r22_stops_full`, of round 22's, and
+  `r25_{comment,func_doc,no_gt,width_off}`, of round 25's.
+- **Fixed:** the CodeQL fixer (`--round r26`, `TMPDIR` set) predicted 4 alerts in 3 files and fixed them: lane `a`'s
+  `g5_markers` (`key` to `_key`) and `win_check` (`body` and `comment` to `_body` and `_comment`), and lane `b`'s
+  `p11` (its unused `import json` dropped); the pre-fix copies of all 31 are in
+  `tmp/phase16-round26/orch/pre_codeql/`. The prescreen is then silent on all 31, and all compile.
+- **G5:** no literal line in the 31, so no rewrite, and the G5 account stays 95.
+- **G-TMP:** 6 lines in 2 of the 31, lane `b`'s `p01_leg_starts` and `p01b_leg_env` (`:10`, `:19` and `:63` of each),
+  which name `/tmp/juniper-e2e` for reads by `stat` only, by #2360's checker with its baseline as at `0b256139`, run
+  with `--root`; recorded, not marked, among the lines #2360's baseline, regenerated once this PR is on `main`, is to
+  list.
+- **Markers:** pre-commit's `detect-private-key` passed on the 31 probes. The round's four `reports/` files, the
+  report archive and the three briefs, which the configuration's top-level `exclude` hides from every hook, hold none
+  of the hook's ten markers whole (read from the pinned v6.0.0's copy); and the email and secret scan finds nothing in
+  the 35 new files.
+- **The orchestrator's own scripts:** of the reports and the probes, `r26_copy_tools.py`, which copied round 25's
+  tools with their paths and names repointed, `r26_build_common_brief.py`, which assembled round 26's common brief
+  from round 25's, `r26_agent_launches.py`, which printed round 25's lane launches so that round 26's were made the
+  same way, `r26_session_activity.py` and `r26_session_cmds.py`, which summarised a transcript's records and the
+  archive and scan commands it ran, `r26_approval_records.py`, which printed the transcripts' records that carry a
+  merge approval, by kind and never by text, `r26_ask_sweep.py` and `r26_ask_options.py`, which listed every session's
+  AskUserQuestion since 2026-10-25 with its answer and printed one question's options as asked, `r26_rewrap_item.py`,
+  which rewrapped list items of the briefs and their sources by the builder's rule, and `r26_archive_reports.py` and
+  `r26_archive_lanes.py`, which ran the report archive and the lane archive with its excludes; and of the pass,
+  `r26_head_reflogs.py`, which read the eleven primaries' HEAD and `origin/main` reflogs as files,
+  `r26_open_pr_paths.py` and `r26_2360_shared.py`, which listed the open PRs' paths by `gh api`, counted those among
+  the branch's and listed the PRs that share a path with #2360, `r26_count_2360_vs_main.py` and `r26_main_overlap.py`,
+  which re-derived #2360's conflicts and suite counts against `main` and the branch's overlap with it,
+  `r26_para_sweep.py`, which searched the living documents with their paragraphs joined, `r26_show_lines.py` and
+  `r26_grep_paths.py`, which displayed and searched cited lines, `r26_marker_scan.py`, round 25's marker scan
+  repointed, `r26_spec_build.py`, round 25's builder with its docstring's round words moved, `r26_test_builder.py`,
+  which tested it before use (T1 rebuilding round 25's spec byte for byte, its `max end` stop asserted in the
+  builder's own stdout; T2 round 24's; T3 and T4 the `>=0.6.0` cases, round 22's builder failing both, each for its
+  own reason, T3 printing the values observed; T5 the builder's code parsing to round 25's), `r26_block_words.py`,
+  which printed each built block's changed words, `r26_wrap_q.py` and `r26_replace_lines.py`, which wrapped the two
+  new handoffs' banners and this pass's docstring by the builder's rule and put the banners in place,
+  `r26_width_gate.py`, which ran the width and backtick gate, `r26_compile_check.py`, which compiled the archived
+  files with every `.pyc` under `tmp/phase16-round26/pyc/`, `r26_build_pass.py`, which filled the record's, this
+  section's and the docstring's figures before wrapping them, assembled the template and ran the generator, and
+  `r26_archive_bash.py`, which archived the two gate scripts by hand; archived on 2026-11-04 as round 26's lane `o`
+  from `tmp/phase16-round26/o/` (its `blobs` a link to round 26's):
+  `TOTAL archive=29 left-out-copies=0 excluded=0 refused=0`, its full outputs, `o/r26_archive_{dryrun,run}.txt`,
+  byte-identical. The CodeQL fixer then predicted 4 alerts in 4 of them, `r26_agent_launches.py`,
+  `r26_ask_options.py`, `r26_session_activity.py` and `r26_session_cmds.py`, each an `open()` outside a `with`, and
+  fixed them (the pre-fix copies in `tmp/phase16-round26/orch/pre_codeql_o/`), after which the prescreen is silent on
+  them, and all compile. G5 and G-TMP pass on them, neither finding a literal line
+  (`util/ad-hoc/2026-10-28_phase16_r14_o_r14_g5_gtmp_on_files.py`). Its two gate scripts, `r25_rebuild_and_gate.bash`
+  and `r26_rebuild_and_gate.bash`, `.bash` files the archiver does not take, were archived by hand by
+  `r26_archive_bash.py` as `2026-11-04_phase16_r25_o_r25_rebuild_and_gate.bash` and
+  `2026-11-04_phase16_r26_o_r26_rebuild_and_gate.bash`, each under the archiver's three header lines, the third naming
+  the hand copy, with a file-wide `# shellcheck disable=SC2046` as a fourth on round 25's, whose three unquoted
+  command substitutions pre-commit's shellcheck hook (v0.10.0.1, `--severity=warning`) would refuse; round 26's,
+  written with arrays, needs none, and reads the `detect_private_key.py` of the rev the configuration pins, v6.0.0, by
+  pre-commit's `db.db` (Lane 16P-R26A's MINOR 3). The pass was generated by round 15's archived generator from
+  `tmp/phase16-round26/orch/r26_spec.txt`, which `r26_spec_build.py` built from `r26_spec_src.txt`, and from
+  `pass_r26_template.py.txt`, all kept there.
