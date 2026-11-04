@@ -542,23 +542,31 @@ no longer needed, no work arc uses them, the arc that made them included, they a
 and, where they need archiving, they have been archived in an appropriate non-temporary directory (rounds 21 and 22 of Phase 16's
 review). They are cited by this question, the ledger's item 29 and its round-20 and round-23 records, h1025's kill paragraph, the PR
 body draft, the round-20 handoff and `HANDOFF_2026-11-03_canopy-phase16-round23-sources-written-build-next.md` (round 24 of Phase 16's
-review), besides Phase 16's verbatim reports, briefs, passes and archived scripts, and on `main` (at `50d2b229`) by the arc that made
-them, in `HANDOFF_2026-10-30_recurrence-equities-trio-stopped-notify-matrix-deploy-0-13-0-test-accuracy-filled.md`,
+review), and any other record that cites them (`git grep -l 2026-10-30-trio-stop` finds them; round 25 of Phase 16's review, Lane
+16P-R25B's NIT 3), besides Phase 16's verbatim reports, briefs, passes and archived scripts, and on `main` (at `50d2b229`) by the arc
+that made them, in `HANDOFF_2026-10-30_recurrence-equities-trio-stopped-notify-matrix-deploy-0-13-0-test-accuracy-filled.md`,
 `HANDOFF_2026-10-30_recurrence-equities-plans-v1-15-9-v1-7-24-owner-items-next.md`,
 `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`,
 `notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md` and that arc's two passes,
 `util/ad-hoc/2026-10-30_consolidated_plan_v1_15_9_deploy_pin_test_accuracy_trio_stopped.py` and
 `util/ad-hoc/2026-10-30_plan_v1_7_24_failed_stands_notify_matrix_trio_stopped.py` (round 23 of Phase 16's review); their own
 `README.md` names the ruling but gives one condition, until the canopy E2E arc no longer needs them for its record, which the ruling's
-four conditions replace. Still open: whether and when the trio is restarted; who made the pulls below, and the three of 2026-10-30 at
-18:18:33–34Z, after the stop (canopy `18a49c85`, cascor `d042de23`, data `95163c47`, which bring CI, documentation, test and tool
-changes only), each date's pulls within two minutes (by the HEAD reflogs of the eleven repositories directly under `Juniper/`, which
-record only a pull that moved a HEAD: on 2026-10-26 nine from 22:24:47Z to 22:26:17Z, juniper-ml's first, and juniper-ml's again at
-22:26:45Z, by `pull --tags origin main`; on 2026-10-29 nine from 20:47:57Z to 20:49:47Z, juniper-k8s's first and juniper-ml's next, at
-20:48:04Z; and on 2026-10-30 five, juniper-ml's at 18:16:50Z and the other four 103 and 104 s later, stamped 18:18:33–34Z, cascor's and
-data's in the first of those seconds and canopy's and deploy's in the second, as a reflog keeps whole seconds; rounds 21 to 24 of Phase
-16's review); who pulls primaries under any later freeze; and the four legs' leave below, which the stop left running (round 20 of
-Phase 16's review). Twice during Phase 16's review the three primaries were pulled while the trio ran, each a
+four conditions replace. **Answered in part again on 2026-11-01,** in the owner's answer to session
+`ff40b833-34bb-46d5-8cb1-54cb2783c64d` at 19:11:15Z, on who pulls the primary checkouts that `JuniperCascor1`'s editable installs point
+at (cascor, data, data-client and recurrence): guarded session pulls. A session may fast-forward one to `origin/main` only after `ss`,
+`/proc/<pid>/cwd` and the run directories' pid files show that no live stack imports it, and names the pull, its time and its from and
+to SHAs, in its summary; the two unattributed cascor-primary pulls, of 2026-10-29 and 2026-10-30, stand; and a trio `--up` still waits
+for P3-05 (§4 Wave 1 of `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`, whose v1.15.11, juniper-ml#2415,
+records the ruling among the owner's rulings of 2026-11-03; round 25 of Phase 16's review, Lane 16P-R25B's MAJOR 1). Still open:
+whether and when the trio is restarted, which waits for P3-05; who pulls the canopy primary, which that question did not name; who made
+the pulls below, and the three of 2026-10-30 at 18:18:33–34Z, after the stop (canopy `18a49c85`, cascor `d042de23`, data `95163c47`,
+which bring CI, documentation, test and tool changes only), each date's pulls within two minutes (by the HEAD reflogs of the eleven
+repositories directly under `Juniper/`, which record only a pull that moved a HEAD: on 2026-10-26 nine from 22:24:47Z to 22:26:17Z,
+juniper-ml's first, and juniper-ml's again at 22:26:45Z, by `pull --tags origin main`; on 2026-10-29 nine from 20:47:57Z to 20:49:47Z,
+juniper-k8s's first and juniper-ml's next, at 20:48:04Z; and on 2026-10-30 five, juniper-ml's at 18:16:50Z and the other four 103 and
+104 s later, stamped 18:18:33–34Z, cascor's and data's in the first of those seconds and canopy's and deploy's in the second, as a
+reflog keeps whole seconds; rounds 21 to 24 of Phase 16's review); and the four legs' leave below, which the stop left running (round
+20 of Phase 16's review). Twice during Phase 16's review the three primaries were pulled while the trio ran, each a
 `pull origin: Fast-forward` in its reflog with no actor recorded (juniper-ml#2386 records the 2026-10-29 cascor one and leaves to the
 owner whether it was intended): on 2026-10-26 at 22:25Z (canopy `da08414f`, cascor `5b7d10dc`, data `97c5aeb8`) and on 2026-10-29 at
 20:48–20:49Z (canopy `7fb3a159`, with canopy#776; cascor `e8e8bf4d`, with cascor#731; data `95ce8190`, with no `juniper_data/` change

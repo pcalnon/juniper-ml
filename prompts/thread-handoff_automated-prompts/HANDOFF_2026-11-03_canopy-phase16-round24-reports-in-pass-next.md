@@ -9,7 +9,12 @@
 > `feat/enhancements-to-claude-scripts` to `main` and was pulled to `6201f94b` at 19:59:52–53Z, by no recorded actor
 > (round 24's record). The pass took both lanes' MINOR 1 with the keep sentence naming "any later record that names
 > them" too, and Lane 16P-R24B's NIT 8 as recorded, not changed, O13's account being of the dates a trio primary was
-> pulled. Its merge approval was granted again on 2026-11-03, in the session that wrote the pass.
+> pulled. Its merge approval was granted again on 2026-11-03, in the session that wrote the pass. Its `main`,
+> `6201f94b` in its Key context, Git state and verification comment, became `e4f13205` at 2026-11-04 00:23:35Z
+> (juniper-ml#2399), `b8a1de04` at 01:32:21Z (juniper-ml#2400) and `b22126a4` at 02:00:23Z (juniper-ml#2401), none
+> sharing a path with the branch, and #2360's head became `0b256139`, committed at 01:26:01Z, DIRTY in the same three
+> files; and the "who pulls primaries under any later freeze" of its Owner questions had been ruled on 2026-11-01,
+> before it was written (round 25's record; Lane 16P-R25A's MINOR 1, Lane 16P-R25B's NIT 5 and MAJOR 1).
 
 **Written**: 2026-11-03 about 15:55Z by session `e58a9d38-6e8a-4742-b9f3-160456daa869`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It began at 14:34:12Z, after a `/clear`, 39 seconds
