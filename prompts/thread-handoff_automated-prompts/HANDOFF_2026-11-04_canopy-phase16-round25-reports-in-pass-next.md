@@ -8,10 +8,13 @@
 > 11:57:24Z, and its line numbers are `c356c26c`'s. Its "twenty" for h1025's Supersedes line counted one of the two
 > new handoffs; the line named twenty-one after round 25's pass (round 26's record). Its `main`, `2c4a24f0` in its
 > facts since the freeze, its verification comment and its Git state, became `0368c3a2` by 14:24:11Z
-> (juniper-ml#2405, #2423 and #2415, the last recording O13's ruling, which it dates 2026-11-03), and its 25 open PRs
-> were 41 at 14:27Z, 23 of them sharing a path with #2360 (round 25's record). Its Owner questions leave out two
-> parts of O13 that the parent keeps open, who pulls the canopy primary and who made the pulls (round 26, Lane
-> 16P-R26B's NIT 3). Its merge approval was granted again on 2026-11-04, in the session that wrote the pass.
+> (juniper-ml#2405, #2423 and #2415, the last recording O13's ruling, which it dates 2026-11-03, in wider words than
+> the owner's question; the parent's O13; round 27's record), and its 25 open PRs were 41 at 14:27Z, 23 of them
+> sharing a path with #2360 (round 25's record). Its Owner questions leave out two parts of O13 that the parent keeps
+> open, who pulls the canopy primary and who made the pulls (round 26, Lane 16P-R26B's NIT 3). The "ruled" of its
+> title was a ruling in part, on the four primaries `JuniperCascor1`'s editable installs point at, who pulls the
+> canopy primary left open (the parent's O13; round 27, Lane 16P-R27B's MINOR 2). Its merge approval was granted
+> again on 2026-11-04, in the session that wrote the pass.
 
 **Written**: 2026-11-04 about 12:05Z by session `6134092a-8ace-4e77-937f-2f0b23c982ca`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 10:40:04Z from

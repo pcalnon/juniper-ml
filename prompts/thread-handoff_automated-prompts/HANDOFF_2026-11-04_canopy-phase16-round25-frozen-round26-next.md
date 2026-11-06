@@ -15,8 +15,12 @@
 > questions give it, and the "two cascor ones" that its Owner questions say stand are the two that the owner's
 > question named, the cascor primary's pull of 2026-10-26 being unattributed too (round 26, Lane 16P-R26B's MINOR 3
 > and Lane 16P-R26A's NIT 4). The gate script that its Key context leaves in scratch, `r25_rebuild_and_gate.bash`,
-> was archived by hand in round 26 (Lane 16P-R26A's MINOR 3). Its merge approval was granted again on 2026-11-04, in
-> both sessions that ran round 26 and its pass.
+> was archived by hand in round 26 (Lane 16P-R26A's MINOR 3). After it was written, the canopy primary's
+> `origin/main` was fetched to `af650373` at 21:03:09Z, the juniper-ml primary's HEAD went to a new branch at
+> `b22126a4` at 22:55:02Z, moving no commit, and the data primary's `origin/main` was fetched to `28078558` at
+> 23:19:33Z, each by no recorded actor, so its "no HEAD moved after 09:29:39Z" holds at its writing (round 26's
+> record; round 27, Lane 16P-R27A's NIT 1). Its merge approval was granted again on 2026-11-04, in both sessions that
+> ran round 26 and its pass.
 
 **Written**: 2026-11-04 about 14:55Z by session `efa7ae40-de20-403d-994a-314f60fc42b2`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 14:18:10Z from

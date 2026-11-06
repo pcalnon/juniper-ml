@@ -40,7 +40,8 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
     `HANDOFF_2026-10-29_canopy-phase16-round19-frozen-round20-next.md`, `HANDOFF_2026-10-30_canopy-phase16-round20-reports-in-pass-next.md`, `HANDOFF_2026-10-30_canopy-phase16-round21-reports-in-pass-next.md`, `HANDOFF_2026-11-01_canopy-phase16-round22-reports-in-pass-next.md`, `HANDOFF_2026-11-01_canopy-phase16-round23-reports-in-pass-next.md`, `HANDOFF_2026-11-03_canopy-phase16-round23-sources-written-build-next.md`,
     `HANDOFF_2026-11-03_canopy-phase16-round24-reports-in-pass-next.md`,
     `HANDOFF_2026-11-03_canopy-phase16-round24-frozen-round25-next.md`, `HANDOFF_2026-11-04_canopy-phase16-round25-reports-in-pass-next.md`,
-    `HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md` and `HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md` (new; each SUPERSEDED by it);
+    `HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md`, `HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md` and
+    `HANDOFF_2026-11-04_canopy-phase16-round27-reports-in-pass-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
   - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, P6, A4's Apply trigger and leg line, the Lane A traps' fixture line and `auto_merge` check, O18, O2, O13, C6's bracket, its Remaining and its later pulls, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A1's note on `util/ad-hoc/2026-09-23_a_n2_stack.bash`, A2's landing lines, A9's copy-first step,
@@ -53,7 +54,7 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - `util/ad-hoc/`:
   - the 2026-10-10 instruments and run wrappers, passes, 182 lane probes and four review tools;
   - repairs to four census instruments (item 24's push-order comparison, T-apply's clamp record, and the shim's docstring);
-  - Phase 16's relocator, its G5 rewrite (95 probes: 70 of 2026-10-10, 13 of rounds 8 and 9, 2 of round 11, 1 of round 17's lane `o`, 2 of round 20's lanes `b` and `o`, 3 of round 22's lanes `b` and `o`, 2 of round 23's lane `a` and 2 of round 25's lanes `a` and `b`; the tool's 88 reversible by its `--reverse`, the seven by hand by their marker lines;
+  - Phase 16's relocator, its G5 rewrite (97 probes: 70 of 2026-10-10, 13 of rounds 8 and 9, 2 of round 11, 1 of round 17's lane `o`, 2 of round 20's lanes `b` and `o`, 3 of round 22's lanes `b` and `o`, 2 of round 23's lane `a`, 2 of round 25's lanes `a` and `b` and 2 of round 27's lanes `a` and `b`; the tool's 90 reversible by its `--reverse`, the seven by hand by their marker lines;
     since round 12 it places the import it adds by `ast`, and since round 13 it refuses three shapes, and since round 14 four, that would leave a probe raising `NameError`), its probe archiver and CodeQL fixer, its round passes, its rounds' archived probes, and the orchestrator's five gate helpers.
 
 Landed from the Linux host through the API as GitHub-signed commits (`util/ad-hoc/2026-09-24_push_phase9_signed_groups.py`, with the ledger alone and last). The local freeze commits stay unsigned and local.

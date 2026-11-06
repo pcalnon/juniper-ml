@@ -8,7 +8,7 @@ the scope of every round from round 2 on.
 **Parent**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md`, authoritative for P2.
 Its items 5 and 7, and the owner batch O1–O18, carry over.
 **Supersedes**: `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
-`HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, which both now carry a PORTED banner, and the twenty-three round
+`HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, which both now carry a PORTED banner, and the twenty-four round
 handoffs, `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`,
 `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round10-next.md`,
 `HANDOFF_2026-10-26_canopy-phase16-round12-next.md`,
@@ -28,8 +28,9 @@ handoffs, `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-2
 `HANDOFF_2026-11-03_canopy-phase16-round24-reports-in-pass-next.md`,
 `HANDOFF_2026-11-03_canopy-phase16-round24-frozen-round25-next.md`,
 `HANDOFF_2026-11-04_canopy-phase16-round25-reports-in-pass-next.md`,
-`HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md` and
-`HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md`, which each carry a SUPERSEDED banner.
+`HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md`,
+`HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md` and
+`HANDOFF_2026-11-04_canopy-phase16-round27-reports-in-pass-next.md`, which each carry a SUPERSEDED banner.
 **Runs beside** turing's Lane A chain, which records items 34 and 20 as Phase 17:
 `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`, now carrying a RENUMBERED note.
 **Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-23) for this session's PR,
@@ -79,17 +80,17 @@ filing.
   - **Triage:** 86 / 64 / 1 / 2 / 19, with 0 open P0, 5 open P1 and 14 open P2.
   - **The 10-10 work lands with it:** 38 evidence files, 13 instruments and run wrappers, and the ten rounds'
     records and probes.
-- **Gate G5, decision D12.** It refused 95 archived probes: 70 of 2026-10-10, six of round 8's, seven of round 9's,
+- **Gate G5, decision D12.** It refused 97 archived probes: 70 of 2026-10-10, six of round 8's, seven of round 9's,
   two of round 11's, one of round 17's lane `o`, two of round 20's, of its lanes `b` and `o`, three of round 22's, two
-  of its lane `b` and one of its lane `o`, two of round 23's lane `a`, and two of round 25's, of its lanes `a` and
-  `b`, which are now rewritten to `Path.home()` (one each of rounds 9, 11, 17, 22 and 23, round 22's in its lane `o`
-  and round 23's in its lane `a` (`p08`), and both of round 20's, by hand) by
-  `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`. The tool's rewrites are reversible by its
+  of its lane `b` and one of its lane `o`, two of round 23's lane `a`, two of round 25's, of its lanes `a` and `b`,
+  and two of round 27's, of its lanes `a` and `b`, which are now rewritten to `Path.home()` (one each of rounds 9, 11,
+  17, 22 and 23, round 22's in its lane `o` and round 23's in its lane `a` (`p08`), and both of round 20's, by hand)
+  by `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`. The tool's rewrites are reversible by its
   `--reverse`, and the seven hand edits by their marker lines; each is recorded (round 18, Lane 16P-R18A; rounds 20,
-  22, 23 and 25). Since round 12 the tool places the import it adds after the module's last top-level import as `ast`
-  finds it (round 12, Lane 16P-R12A's MAJOR 1; the totals, Lane 16P-R12B's MAJOR 4), and since round 13 it refuses
-  three shapes that would leave a probe raising `NameError` (round 13, Lane 16P-R13A), and since round 14 a fourth
-  (round 14, Lane 16P-R14A).
+  22, 23, 25 and 27). Since round 12 the tool places the import it adds after the module's last top-level import as
+  `ast` finds it (round 12, Lane 16P-R12A's MAJOR 1; the totals, Lane 16P-R12B's MAJOR 4), and since round 13 it
+  refuses three shapes that would leave a probe raising `NameError` (round 13, Lane 16P-R13A), and since round 14 a
+  fourth (round 14, Lane 16P-R14A).
 - **Round probes.** Each round's lane probes are archived by `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py`.
   Their CodeQL alerts are fixed by `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round rN`.
 
@@ -133,7 +134,8 @@ filing.
    `HANDOFF_2026-11-03_canopy-phase16-round24-frozen-round25-next.md`, its pass from
    `HANDOFF_2026-11-04_canopy-phase16-round25-reports-in-pass-next.md`, and round 26 from
    `HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md`, its pass from
-   `HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md`) (rounds 10 and 12, Lanes 16P-R10B and
+   `HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md`, and round 27 from that file too, its pass from
+   `HANDOFF_2026-11-04_canopy-phase16-round27-reports-in-pass-next.md`) (rounds 10 and 12, Lanes 16P-R10B and
    16P-R12B).
    - Find it with `gh pr list --repo pcalnon/juniper-ml --head docs/canopy-e2e-phase16 --state all`.
    - **Gate G-TMP.** juniper-ml#2360 (open on 2026-10-26) adds `util/tmp_path_literal_check.py` to pre-commit and to
@@ -159,33 +161,34 @@ filing.
      `ab5eda6d`), `CHANGELOG.md`, where both sides add entries at the same place
      (`git merge-tree --write-tree --name-only <its head> origin/main`, the head from
      `gh pr view 2360 --repo pcalnon/juniper-ml --json headRefOid`, both fetched first, by
-     `git fetch origin main pull/2360/head`, since this repository's `origin/main` moves only when a session fetches
-     and a head pushed from elsewhere is not held here; round 23; the same three at `0b256139` against `0368c3a2`,
-     round 25; the fetch, round 26, Lane 16P-R26B's MINOR 2), and did in `AGENTS.md` too until juniper-ml#2391 merged
-     (2026-10-30 10:28:16Z, `2e2a65cc`; it replaced juniper-ml#2389, closed unmerged at 10:16:14Z), after which that
-     file merges clean (round 20). While it is DIRTY nothing moves it: `update-branch`, from a session or the owner's
-     PR sweeper, cannot merge a conflicting branch, and the auto-merge waits; but the first resolution of its
-     conflicts, by anyone, lets the auto-merge land it once its checks pass. So resolve none of its conflicts and run
-     no `update-branch` on it before this PR has merged, and if #2360 merges first, follow "If it has merged" below
-     (rounds 12 and 13, Lanes 16P-R12A, 16P-R12B, 16P-R13A and 16P-R13B). Tell the owner that #2360 must regenerate
-     its baseline (`python3 util/tmp_path_literal_check.py --update-baseline`) on a fresh checkout of its head once
-     `main`, with these files, has been merged into it (by `update-branch` once it is clean; while it is DIRTY, never
-     by a local merge commit, which a session here can only make unsigned, since signing needs the owner's key (round
-     14, Lane 16P-R14A), but either by the owner's resolution in GitHub's conflict editor, which commits a merge
-     GitHub signs, as `96c54b9f` was at 2026-10-27 19:20:49Z, or by three GitHub-signed commits:
-     `createCommitOnBranch` putting the merge base `ff6cc37d`'s text back in the conflicted hunks, `update-branch`,
-     then clean, and `createCommitOnBranch` restoring #2360's lines beside `main`'s, each built from the branch's head
-     at its step, once both have been fetched and `git merge-tree` of that head and `origin/main` has been run again,
-     so that every file it then names is resolved (an open PR that shares a path with #2360 can add a conflicted file
-     by merging first, as 23 of the 41 open on 2026-11-04 at 14:27Z could; round 25, Lane 16P-R25A's MINOR 1 and Lane
-     16P-R25B's MINOR 3; round 26, Lane 16P-R26B's MINOR 2); either way `ci.yml` and `docs/REFERENCE.md` keep #2360's
-     two suites and `main`'s new ones, `CHANGELOG.md` keeps both sides' entries (round 23), and `AGENTS.md`'s suite
-     count adds #2360's two to `main`'s (228 at `c77b7be5`, 229 at `2e2a65cc`), set so even where `AGENTS.md` merges
-     clean: since juniper-ml#2391 `main`'s count is 227, the figure #2360's head already gives, so `AGENTS.md` no
-     longer conflicts and its clean merge keeps 227 where 229 is right, and no test reads the count (round 20, Lane
-     16P-R20B's MINOR 5); a head between those commits leaves two suites unwired, which
-     `tests/test_ci_test_wiring_drift.py` fails, so the armed auto-merge cannot land it) (round 13, Lane 16P-R13B),
-     never in a worktree still at an older head; else its whole-scope step and baseline test
+     `git fetch origin main pull/2360/head`, since this repository's `origin/main` moves only when something here
+     fetches or pulls (as the pulls of 2026-11-04 at 01:21:42Z and 09:16:01Z did) and a head pushed from elsewhere is
+     not held here; round 23; the same three at `0b256139` against `0368c3a2`, round 25; the fetch, round 26, Lane
+     16P-R26B's MINOR 2; the pulls, round 27, Lane 16P-R27A's NIT 7 and Lane 16P-R27B's NIT 2), and did in `AGENTS.md`
+     too until juniper-ml#2391 merged (2026-10-30 10:28:16Z, `2e2a65cc`; it replaced juniper-ml#2389, closed unmerged
+     at 10:16:14Z), after which that file merges clean (round 20). While it is DIRTY nothing moves it:
+     `update-branch`, from a session or the owner's PR sweeper, cannot merge a conflicting branch, and the auto-merge
+     waits; but the first resolution of its conflicts, by anyone, lets the auto-merge land it once its checks pass. So
+     resolve none of its conflicts and run no `update-branch` on it before this PR has merged, and if #2360 merges
+     first, follow "If it has merged" below (rounds 12 and 13, Lanes 16P-R12A, 16P-R12B, 16P-R13A and 16P-R13B). Tell
+     the owner that #2360 must regenerate its baseline (`python3 util/tmp_path_literal_check.py --update-baseline`) on
+     a fresh checkout of its head once `main`, with these files, has been merged into it (by `update-branch` once it
+     is clean; while it is DIRTY, never by a local merge commit, which a session here can only make unsigned, since
+     signing needs the owner's key (round 14, Lane 16P-R14A), but either by the owner's resolution in GitHub's
+     conflict editor, which commits a merge GitHub signs, as `96c54b9f` was at 2026-10-27 19:20:49Z, or by three
+     GitHub-signed commits: `createCommitOnBranch` putting the merge base `ff6cc37d`'s text back in the conflicted
+     hunks, `update-branch`, then clean, and `createCommitOnBranch` restoring #2360's lines beside `main`'s, each
+     built from the branch's head at its step, once both have been fetched and `git merge-tree` of that head and
+     `origin/main` has been run again, so that every file it then names is resolved (an open PR that shares a path
+     with #2360 can add a conflicted file by merging first, as 23 of the 41 open on 2026-11-04 at 14:27Z could; round
+     25, Lane 16P-R25A's MINOR 1 and Lane 16P-R25B's MINOR 3; round 26, Lane 16P-R26B's MINOR 2); either way `ci.yml`
+     and `docs/REFERENCE.md` keep #2360's two suites and `main`'s new ones, `CHANGELOG.md` keeps both sides' entries
+     (round 23), and `AGENTS.md`'s suite count adds #2360's two to `main`'s (228 at `c77b7be5`, 229 at `2e2a65cc`),
+     set so even where `AGENTS.md` merges clean: since juniper-ml#2391 `main`'s count is 227, the figure #2360's head
+     already gives, so `AGENTS.md` no longer conflicts and its clean merge keeps 227 where 229 is right, and no test
+     reads the count (round 20, Lane 16P-R20B's MINOR 5); a head between those commits leaves two suites unwired,
+     which `tests/test_ci_test_wiring_drift.py` fails, so the armed auto-merge cannot land it) (round 13, Lane
+     16P-R13B), never in a worktree still at an older head; else its whole-scope step and baseline test
      (`tests/test_tmp_path_literal_check.py:503-506`) fail on them. Push that baseline last, as a signed commit of its
      own, after everything else #2360 still owes: its figures in the convention doc's §4.6 ("314 files and 452 lines;
      289 … 260 …"), in `docs/REFERENCE.md`'s G-TMP entry (the same figures, `:3905` at `96c54b9f`) and in its
@@ -492,18 +495,19 @@ filing.
      leg's start before its `down`, from its `/v1/health` `build_date`, which the `up` stamps in UTC (`:109`), or,
      once it no longer answers, from the mtime of its `canopy-<port>.sha`, read in UTC
      (`date -u -r <file> +%Y-%m-%dT%H%M%SZ`; `ls` and `stat` print local time), which the `up` writes just after the
-     launch, up to a second after `build_date` (`:115`) and the `down` leaves (`:154`), since the guard goes with the
-     `down` and `ps -o lstart=` prints local time unless `TZ=UTC` is set, and a second before `build_date` for each
-     2026-10-10 leg; and copy its log out after its `down` and before the next `up`, to
-     `canopy-<port>.<that start, as YYYY-MM-DDTHHMMSSZ>-stdout.log` beside the 2026-10-10 copy, never over it or
-     another copy there (round 24, Lane 16P-R24B's MINOR 2; round 25, Lane 16P-R25B's MINOR 1; round 26, Lane
-     16P-R26B's NIT 5), and check it with `cmp -s`; a restarted leg logs in its guard directory, which nothing ages
-     (the launcher's `:53`, `:64`). If a 2026-10-10 leg's `/tmp` log is gone by its last stop, copy
-     `/proc/<pid>/fd/1`, the launcher's redirect (`:113`), before its `down`, as the data service's, to the name its
-     log's copy would take (for a demo leg, `canopy-<port>.2026-10-10-to-<its stop date>-stdout.log`; round 23, Lane
-     16P-R23B's MAJOR 1), and check it with `cmp -s /proc/<pid>/fd/1 <copy>` before the `down`, since the link goes
-     with the process; that copy cannot hold the leg's shutdown output (round 13, Lane 16P-R13B; round 14, Lane
-     16P-R14B; round 15, Lane 16P-R15B). After a stop, check `ss -ltnH` (rounds 4 to 11, Lanes 16P-R4B, 16P-R5A,
+     launch (`:115`), as a rule within a second after `build_date`, though the launcher bounds neither that gap nor
+     `build_date` itself, which `:109` keeps from an inherited `JUNIPER_CANOPY_BUILD_DATE`, and the `down` leaves
+     (`:154`), since the guard goes with the `down` and `ps -o lstart=` prints local time unless `TZ=UTC` is set, and
+     a second before `build_date` for each 2026-10-10 leg; and copy its log out after its `down` and before the next
+     `up`, to `canopy-<port>.<that start, as YYYY-MM-DDTHHMMSSZ>-stdout.log` beside the 2026-10-10 copy, never over it
+     or another copy there (round 24, Lane 16P-R24B's MINOR 2; round 25, Lane 16P-R25B's MINOR 1; round 26, Lane
+     16P-R26B's NIT 5; round 27, Lane 16P-R27B's NIT 1), and check it with `cmp -s`; a restarted leg logs in its guard
+     directory, which nothing ages (the launcher's `:53`, `:64`). If a 2026-10-10 leg's `/tmp` log is gone by its last
+     stop, copy `/proc/<pid>/fd/1`, the launcher's redirect (`:113`), before its `down`, as the data service's, to the
+     name its log's copy would take (for a demo leg, `canopy-<port>.2026-10-10-to-<its stop date>-stdout.log`; round
+     23, Lane 16P-R23B's MAJOR 1), and check it with `cmp -s /proc/<pid>/fd/1 <copy>` before the `down`, since the
+     link goes with the process; that copy cannot hold the leg's shutdown output (round 13, Lane 16P-R13B; round 14,
+     Lane 16P-R14B; round 15, Lane 16P-R15B). After a stop, check `ss -ltnH` (rounds 4 to 11, Lanes 16P-R4B, 16P-R5A,
      16P-R5B, 16P-R7B, 16P-R8A, 16P-R8B, 16P-R9A, 16P-R9B, 16P-R10A, 16P-R10B, 16P-R11A and 16P-R11B).
    - **Never touch the trio** (`:8051`, `:8101`, `:8202`), nor start a server on its ports, as any script that
      defaults a server to one of them would (`git grep -n -w -E '8051|8101|8202' -- util/` finds them among its
@@ -511,9 +515,10 @@ filing.
      `2026-09-08_cascor_leg_swap.bash up` start a cascor on `:8202` by default (`:22-25`, `:61-64`, `:71`), as
      `2026-09-08_relay_repair_sequence.bash` does through the last (`:53-54`), `e2e_canopy_leg_restart.bash` and
      `e2e_f039_relaunch_canopy.bash` a canopy on `:8051` (`:36`, `:39`), and `util/isolated_stack.bash --up` all three
-     (`:94-96`), as `e2e_p1wave_redrive.py`'s `f008` step does a canopy on `:8051` through
-     `e2e_canopy_leg_restart.bash` (`:647`); the service legs' cascor and data URLs point at the trio's `:8202` and
-     `:8101` (round 24, Lane 16P-R24B's NIT 9; round 25, Lane 16P-R25B's MINOR 2; round 26, Lane 16P-R26B's NIT 1).
+     (`:94-96`), as `e2e_p1wave_redrive.py`'s `f008` step (`:647`) does a canopy on `:8051` through
+     `e2e_canopy_leg_restart.bash`; the service legs' cascor and data URLs point at the trio's `:8202` and `:8101`
+     (round 24, Lane 16P-R24B's NIT 9; round 25, Lane 16P-R25B's MINOR 2; round 26, Lane 16P-R26B's NIT 1; the cite's
+     place, round 27, Lane 16P-R27A's NIT 2).
    - **The trio's pid files are gone too.** `util/isolated_stack.bash` wrote
      `/tmp/juniper-e2e/juniper-{data,cascor,canopy}.pid` (`:380`, `:412`, `:522` at `f694a450`) when it launched the trio
      on 2026-09-22, and `/tmp`'s age removed them with the legs'. Its cascor (`:8202`), started as `uvicorn` in
@@ -791,8 +796,9 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
     `HANDOFF_2026-11-03_canopy-phase16-round24-reports-in-pass-next.md`,
     `HANDOFF_2026-11-03_canopy-phase16-round24-frozen-round25-next.md`,
     `HANDOFF_2026-11-04_canopy-phase16-round25-reports-in-pass-next.md`,
-    `HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md` and
-    `HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md` (new; each SUPERSEDED by this file);
+    `HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md`,
+    `HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md` and
+    `HANDOFF_2026-11-04_canopy-phase16-round27-reports-in-pass-next.md` (new; each SUPERSEDED by this file);
   - PORTED banners on `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
     `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, both landing with this PR;
   - the RENUMBERED note and item 9 on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;

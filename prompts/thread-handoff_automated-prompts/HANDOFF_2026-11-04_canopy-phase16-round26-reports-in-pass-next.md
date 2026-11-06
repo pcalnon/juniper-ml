@@ -5,12 +5,18 @@
 > `0b8fa86a-0820-4715-b3e5-d91721b055be` wrote and froze round 26's pass from this file on 2026-11-04
 > (`util/ad-hoc/2026-11-04_phase16_ledger_round26_corrections.py`; round 26's record, in Phase 16's Consensus record
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 22:30Z" is its file's time,
-> 22:23:58Z, and its line numbers are `1956d8d9`'s. The pass took Lane 16P-R26A's NIT 6 with cascor-client's `main`
-> at round 24's freeze, `2b268e16`, which juniper-cascor-client#190 and #191 moved, where the lane gave the primary's
-> HEAD, `741c8fb9`, and four commits (round 26's record). After it was written, the juniper-ml primary's HEAD went to
-> a new branch at `b22126a4` at 22:55:02Z, moving no commit, and the data primary's `origin/main` was fetched to
-> `28078558` at 23:19:33Z, by no recorded actor (round 26's record). Its merge approval was granted again on
-> 2026-11-04, in the session that wrote the pass.
+> 22:23:58Z, and its line numbers are `1956d8d9`'s. The pass recorded Lane 16P-R26A's NIT 6, changing no file, with
+> cascor-client's `main` at round 24's freeze, `2b268e16`, which juniper-cascor-client#190 and #191 moved, where the
+> lane gave the primary's HEAD, `741c8fb9`, and four commits (round 26's record; round 27, Lane 16P-R27B's NIT 4).
+> After it was written, the juniper-ml primary's HEAD went to a new branch at `b22126a4` at 22:55:02Z, moving no
+> commit, and the data primary's `origin/main` was fetched to `28078558` at 23:19:33Z, by no recorded actor (round
+> 26's record). Its `main`, `8a6e2213` in its facts since the freeze, its verification comment and its Git state,
+> became `a5eac4e5` at 23:46:34Z (juniper-ml#2453), before the freeze, this repository's `origin/main` following at
+> 23:47:00Z, none sharing a path with the branch, and its 45 open PRs were 49 at 23:48Z, 28 of them sharing a path
+> with #2360 (round 26's record; round 27, Lane 16P-R27A's NIT 1 and Lane 16P-R27B's NIT 3). Its "9 of its 23
+> comments" that name the round-25 reports-in handoff's Owed are eight, the ninth that names no lane being the
+> record's own (round 27, Lane 16P-R27A's MINOR 1). Its merge approval was granted again on 2026-11-04, in the
+> session that wrote the pass.
 
 **Written**: 2026-11-04 about 22:30Z by session `e057d6d5-4bfd-46d6-a9e7-c2e68b8c08ed`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 21:04:23Z from
