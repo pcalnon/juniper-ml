@@ -7,9 +7,14 @@
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 01:10Z" is its writing's time,
 > its file's time, 2026-11-06 09:41:52Z, its update's, and its line numbers are `bec1f529`'s. The "111–116" it gives
 > from Lane 16P-R27B for the other header lines of lane `o`'s first archive were 106 to 118 (each file's second line)
-> and 111 (its third), as in the second archive (round 27's record). Its 55 open PRs were 63 at 2026-11-06 10:10Z, 39
-> of them sharing a path with #2360, and its other facts since the freeze still held then (round 27's record). Its
-> merge approval was granted again on 2026-11-06, in the session that wrote the pass.
+> and 111 (its third), as in the second archive (round 27's record). Its 55 open PRs (203 paths counted by PR, 83
+> distinct) were 63 at 2026-11-06 10:10Z (237 and 91), 39 of them sharing a path with #2360 (round 27's record); its
+> "no HEAD moved" held until 09:54:15Z that day, when the juniper-ml primary's HEAD went to a signed commit on its
+> branch, `3c6158a3`, back to `main` at 09:54:58Z and to `8d553b41` by `pull origin` at 09:55:01Z, each by no
+> recorded actor, and its other facts since the freeze still held at 10:10Z (round 28, Lane 16P-R28A's MINOR 1 and
+> Lane 16P-R28B's MINOR 1 and MINOR 2). The "wider words" of its title are other words than the owner's question, the
+> plan's A5 row naming the trio's primaries (the parent's O13; round 28, Lane 16P-R28B's NIT 3). Its merge approval
+> was granted again on 2026-11-06, in the session that wrote the pass.
 
 **Written**: 2026-11-05 about 01:10Z by session `0b8fa86a-0820-4715-b3e5-d91721b055be`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 2026-11-04 23:14:44Z

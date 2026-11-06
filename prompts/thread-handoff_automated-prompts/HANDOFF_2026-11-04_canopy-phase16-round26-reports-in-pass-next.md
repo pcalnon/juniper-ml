@@ -10,11 +10,14 @@
 > lane gave the primary's HEAD, `741c8fb9`, and four commits (round 26's record; round 27, Lane 16P-R27B's NIT 4).
 > After it was written, the juniper-ml primary's HEAD went to a new branch at `b22126a4` at 22:55:02Z, moving no
 > commit, and the data primary's `origin/main` was fetched to `28078558` at 23:19:33Z, by no recorded actor (round
-> 26's record). Its `main`, `8a6e2213` in its facts since the freeze, its verification comment and its Git state,
-> became `a5eac4e5` at 23:46:34Z (juniper-ml#2453), before the freeze, this repository's `origin/main` following at
-> 23:47:00Z, none sharing a path with the branch, and its 45 open PRs were 49 at 23:48Z, 28 of them sharing a path
-> with #2360 (round 26's record; round 27, Lane 16P-R27A's NIT 1 and Lane 16P-R27B's NIT 3). Its "9 of its 23
-> comments" that name the round-25 reports-in handoff's Owed are eight, the ninth that names no lane being the
+> 26's record); on 2026-11-06 the juniper-ml primary's HEAD went to a signed commit on its branch, `3c6158a3`, at
+> 09:54:15Z, back to `main` at 09:54:58Z and, by `pull origin`, to `8d553b41` at 09:55:01Z and to `87181fed` at
+> 13:20:47Z, and eight more primaries were pulled by 13:21:41Z, each by no recorded actor (round 28's record; round
+> 28, Lane 16P-R28B's NIT 5). Its `main`, `8a6e2213` in its facts since the freeze, its verification comment and its
+> Git state, became `a5eac4e5` at 23:46:34Z (juniper-ml#2453), before the freeze, this repository's `origin/main`
+> following at 23:47:00Z, none sharing a path with the branch, and its 45 open PRs were 49 at 23:48Z, 28 of them
+> sharing a path with #2360 (round 26's record; round 27, Lane 16P-R27A's NIT 1 and Lane 16P-R27B's NIT 3). Its "9 of
+> its 23 comments" that name the round-25 reports-in handoff's Owed are eight, the ninth that names no lane being the
 > record's own (round 27, Lane 16P-R27A's MINOR 1). Its merge approval was granted again on 2026-11-04, in the
 > session that wrote the pass.
 
