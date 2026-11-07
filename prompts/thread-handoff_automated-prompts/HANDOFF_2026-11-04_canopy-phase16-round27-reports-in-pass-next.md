@@ -13,8 +13,12 @@
 > branch, `3c6158a3`, back to `main` at 09:54:58Z and to `8d553b41` by `pull origin` at 09:55:01Z, each by no
 > recorded actor, and its other facts since the freeze still held at 10:10Z (round 28, Lane 16P-R28A's MINOR 1 and
 > Lane 16P-R28B's MINOR 1 and MINOR 2). The "wider words" of its title are other words than the owner's question, the
-> plan's A5 row naming the trio's primaries (the parent's O13; round 28, Lane 16P-R28B's NIT 3). Its merge approval
-> was granted again on 2026-11-06, in the session that wrote the pass.
+> plan's A5 row naming the trio's primaries (the parent's O13; round 28, the class of Lane 16P-R28B's NIT 3). Its
+> "the plan's next version narrows its wording" (`:97`) and "`main`'s plan is to narrow its wording" (`:187`), both
+> at `2c433c1b`, were overtaken: v1.15.12 (juniper-ml#2467, open from 09:56:09Z) merged at 12:54:35Z without the
+> narrowing, and, on the owner's ruling of 13:17:53Z, the plan's arc was told and carried it in v1.15.13,
+> juniper-ml#2498, merged at 14:34:19Z (the parent's O13; round 29, Lane 16P-R29B's NIT 2). Its merge approval was
+> granted again on 2026-11-06, in the session that wrote the pass.
 
 **Written**: 2026-11-05 about 01:10Z by session `0b8fa86a-0820-4715-b3e5-d91721b055be`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 2026-11-04 23:14:44Z

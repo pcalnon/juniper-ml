@@ -41,8 +41,9 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
     `HANDOFF_2026-11-03_canopy-phase16-round24-reports-in-pass-next.md`,
     `HANDOFF_2026-11-03_canopy-phase16-round24-frozen-round25-next.md`, `HANDOFF_2026-11-04_canopy-phase16-round25-reports-in-pass-next.md`,
     `HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md`, `HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md`,
-    `HANDOFF_2026-11-04_canopy-phase16-round27-reports-in-pass-next.md` and
-    `HANDOFF_2026-11-06_canopy-phase16-round28-reports-in-pass-next.md` (new; each SUPERSEDED by it);
+    `HANDOFF_2026-11-04_canopy-phase16-round27-reports-in-pass-next.md`,
+    `HANDOFF_2026-11-06_canopy-phase16-round28-reports-in-pass-next.md` and
+    `HANDOFF_2026-11-06_canopy-phase16-round29-reports-in-pass-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
   - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, P6, A4's Apply trigger and leg line, the Lane A traps' fixture line and `auto_merge` check, O18, O2, O13, C6's bracket, its Remaining and its later pulls, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A1's note on `util/ad-hoc/2026-09-23_a_n2_stack.bash`, A2's landing lines, A9's copy-first step,

@@ -4,17 +4,18 @@
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
 > `bd3be8de-efe9-44f3-91c8-e9ec09eb30c5` wrote and froze round 28's pass from this file on 2026-11-06
 > (`util/ad-hoc/2026-11-06_phase16_ledger_round28_corrections.py`; round 28's record, in Phase 16's Consensus record
-> of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 11:15Z" is its writing's time,
-> its file's time 11:09:32Z, and its line numbers are `c5e1a1bb`'s. The send it puts at "about 10:58Z" was at
-> 10:59:21Z, and the builder test it puts at "about 09:59Z" ran at 09:54:20Z (round 28's record). After it was
-> written, juniper-ml#2467, OPEN in its facts, merged at 12:54:35Z without the narrowing, and the owner answered at
-> 13:17:53Z the question it leaves open, whether the branch tells the plan's arc: the session that wrote the pass
-> told that arc at 13:18:10Z, and the arc acknowledged at 13:18:49Z that v1.15.13 narrows O13's wording (the parent's
-> O13). Its `main`, `8d553b41`, moved three times by the pass's final re-read, from 12:54:35Z (#2467) to 13:41:24Z,
-> none of the merges sharing a path with the branch; its "no HEAD moved after 09:55:01Z" held until 13:20:47Z, when
-> nine primaries, the canopy primary's among them, were pulled by 13:21:41Z, by no recorded actor; and its open PRs,
-> and those sharing a path with #2360, had grown by the pass's final re-read (round 28's record). Its merge approval
-> was granted again on 2026-11-06, in the session that wrote the pass.
+> of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 11:15Z" is its file's time,
+> 11:09:32Z (round 29, Lane 16P-R29A's MINOR 5 and Lane 16P-R29B's NIT 1), and its line numbers are `c5e1a1bb`'s. The
+> send it puts at "about 10:58Z" was at 10:59:21Z, and the builder test it puts at "about 09:59Z" ran at 09:54:20Z
+> (round 28's record). After it was written, juniper-ml#2467, OPEN in its facts, merged at 12:54:35Z without the
+> narrowing, and the owner answered at 13:17:53Z the question it leaves open, whether the branch tells the plan's
+> arc: the session that wrote the pass told that arc at 13:18:10Z, and the arc acknowledged at 13:18:49Z that
+> v1.15.13 would narrow O13's wording, and v1.15.13, juniper-ml#2498, merged with the narrowing at 14:34:19Z (the
+> parent's O13; round 29's record). Its `main`, `8d553b41`, moved three times by the pass's final re-read, from
+> 12:54:35Z (#2467) to 13:41:24Z, none of the merges sharing a path with the branch; its "no HEAD moved after
+> 09:55:01Z" held until 13:20:47Z, when nine primaries, the canopy primary's among them, were pulled by 13:21:41Z, by
+> no recorded actor; and its open PRs, and those sharing a path with #2360, had grown by the pass's final re-read
+> (round 28's record). Its merge approval was granted again on 2026-11-06, in the session that wrote the pass.
 
 **Written**: 2026-11-06 about 11:15Z by session `4b76a357-19bf-45d3-a1b8-e27d34a55c12`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 09:46:37Z (its

@@ -19,7 +19,7 @@
 > `origin/main` was fetched to `af650373` at 21:03:09Z, the juniper-ml primary's HEAD went to a new branch at
 > `b22126a4` at 22:55:02Z, moving no commit, and the data primary's `origin/main` was fetched to `28078558` at
 > 23:19:33Z, each by no recorded actor, so its "no HEAD moved after 09:29:39Z" holds at its writing (round 26's
-> record; round 27, Lane 16P-R27A's NIT 1). The shared `origin/main` that its `:87` gives at `0368c3a2` was fetched
+> record; round 27, Lane 16P-R27A's NIT 1). The shared `origin/main` that its `:93` gives at `0368c3a2` was fetched
 > on to `1c18106d` at 21:31:34Z, `8a6e2213` at 22:08:22Z and `a5eac4e5` at 23:47:00Z, each by no recorded actor, to
 > `8d553b41` at 2026-11-05 00:06:54Z by the session that ran round 27, and to `87181fed` at 2026-11-06 13:01:08Z,
 > `84569b4a` at 13:25:50Z and `957f0e94` at 13:41:35Z by session `61859b4a`; on 2026-11-06 the juniper-ml primary's
