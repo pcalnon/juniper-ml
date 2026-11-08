@@ -15,9 +15,10 @@
 > 12:54:35Z (#2467) to 13:41:24Z, none of the merges sharing a path with the branch; its "no HEAD moved after
 > 09:55:01Z" held until 13:20:47Z, when nine primaries, the canopy primary's among them, were pulled by 13:21:41Z, by
 > no recorded actor; and its open PRs, and those sharing a path with #2360, had grown by the pass's final re-read
-> (round 28's record). Its `:124` gives its T1/T2 specs as from 10:16:38Z, which its own `:209` command rewrote at
-> 13:05:31Z and 13:05:32Z (round 28's record; round 30, Lane 16P-R30B's NIT 6). Its merge approval was granted again
-> on 2026-11-06, in the session that wrote the pass.
+> (round 28's record). Its `:124` at `63129d40`, `:126` at `36f40700`, gives its T1/T2 specs as from 10:16:38Z, which
+> its own command at `:209` there, `:211` at `36f40700`, rewrote at 13:05:31Z and 13:05:32Z (round 28's record; round
+> 30, Lane 16P-R30B's NIT 6; the lines dated, round 31, Lane 16P-R31A's MINOR 1 and Lane 16P-R31B's MINOR 2). Its
+> merge approval was granted again on 2026-11-06, in the session that wrote the pass.
 
 **Written**: 2026-11-06 about 11:15Z by session `4b76a357-19bf-45d3-a1b8-e27d34a55c12`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 09:46:37Z (its

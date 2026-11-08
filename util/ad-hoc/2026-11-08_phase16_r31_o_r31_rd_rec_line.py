@@ -1,0 +1,31 @@
+# Archived 2026-11-08: Phase 16 review, round 31, The orchestrator of round 31 (its report and lane archives with their excludes, the excluded files' byte comparison, the primaries' reflogs and the sessions' activity in the windows of their moves, the open PRs' paths and #2360's conflicts with main, its tools moved one round on, its fork's re-derivation of round 31's findings, its citation sweep by phrase class, its building of the round-31 pass, and its hand archive of the gate script) (lane 'o').
+# Its own probe, copied from the lane's scratch path 'r31_rd_rec_line.py'; content unchanged below this header.
+# Paths and ports inside are the lane's own. Archived by util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py.
+"""Fork of round 31's pass (re-derivation): print, for a transcript and line numbers, each record's type, timestamp
+and the first 200 characters of its text content (a user prompt's text, or a tool_use's command), never a whole
+record.
+    python3 -B tmp/phase16-round31/orch/fork_rd/rec_line.py <transcript.jsonl> <line> [<line> ...]
+"""
+
+import json
+import sys
+
+path, want = sys.argv[1], {int(a) for a in sys.argv[2:]}
+with open(path, encoding="utf-8", errors="replace") as fh:
+    for n, line in enumerate(fh, 1):
+        if n not in want:
+            continue
+        rec = json.loads(line)
+        content = (rec.get("message") or {}).get("content")
+        text = ""
+        if isinstance(content, str):
+            text = content
+        elif isinstance(content, list):
+            for part in content:
+                if isinstance(part, dict) and part.get("type") == "text":
+                    text = part.get("text") or ""
+                    break
+                if isinstance(part, dict) and part.get("type") == "tool_use":
+                    text = "tool_use " + str((part.get("input") or {}).get("command", ""))
+                    break
+        print(n, rec.get("type"), rec.get("timestamp"), repr(text[:200]))

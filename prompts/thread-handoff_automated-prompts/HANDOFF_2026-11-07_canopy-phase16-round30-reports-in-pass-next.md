@@ -5,15 +5,17 @@
 > `38dad48f-61b8-4f27-9162-96235611cd8d` wrote and froze round 30's pass from this file on 2026-11-08
 > (`util/ad-hoc/2026-11-08_phase16_ledger_round30_corrections.py`; round 30's record, in Phase 16's Consensus record
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 23:50Z" is its file's time,
-> 23:47:07Z, and its line numbers are `63129d40`'s. The pass took its findings file's twelve items and, from the
-> citation sweep, the class of Lane 16P-R30B's NIT 7 in rounds 25 to 27's records. Its Key context's transcripts
-> moved: session `3e9964c1`'s, with its lanes', went to the primary's project directory at 2026-11-08 01:02:19Z. Its
-> `main`, `303ccc0b` at 23:45Z, moved four times, to `a1ab41af` by 2026-11-08 01:30:37Z (juniper-ml#2510, #2511,
-> #2516 and #2518), none sharing a path with the branch, and since #2516 #2360's merge with it conflicts in
-> `AGENTS.md` too; canopy's `main` moved to `63a2f3d7` and data's to `4f04fc8d`, by tests, CI and documentation; no
-> primary's HEAD moved after 2026-11-06 13:21:41Z; and its open PRs were 94 at the pass's final re-read (round 30's
-> record). The `r30_replace_lines.py` defect that its step 2 names is fixed in that tool (round 30, Lane 16P-R30A's
-> NIT 2). Its merge approval was granted again on 2026-11-08, in the session that wrote the pass.
+> 23:47:07Z, and its line numbers are `63129d40`'s. The pass took its findings file's twelve items; from the citation
+> sweep, the class of Lane 16P-R30B's NIT 7 in rounds 25 to 27's records; and, from the facts since the freeze,
+> h1025's G-TMP step on `AGENTS.md` and the count #2360 owes, and the round-25 frozen handoff's fetches to `a1ab41af`
+> (round 31, Lane 16P-R31A's NIT 7). Its Key context's transcripts moved: session `3e9964c1`'s, with its lanes', went
+> to the primary's project directory at 2026-11-08 01:02:19Z. Its `main`, `303ccc0b` at 23:45Z, moved four times, to
+> `a1ab41af` by 2026-11-08 01:30:38Z (juniper-ml#2510, #2511, #2516 and #2518), none sharing a path with the branch,
+> and since #2516 #2360's merge with it conflicts in `AGENTS.md` too; canopy's `main` moved to `63a2f3d7` and data's
+> to `4f04fc8d`, by tests, CI and documentation; no primary's HEAD moved after 2026-11-06 13:21:41Z until 2026-11-08
+> 08:30:54Z (round 31's record; round 31, Lane 16P-R31B's MINOR 1); and its open PRs were 94 at the pass's final
+> re-read (round 30's record). The `r30_replace_lines.py` defect that its step 2 names is fixed in that tool (round
+> 30, Lane 16P-R30A's NIT 2). Its merge approval was granted again on 2026-11-08, in the session that wrote the pass.
 
 **Written**: 2026-11-07 about 23:50Z by session `3e9964c1-a32e-46f5-8732-e28fde607664`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 22:38:29Z (its

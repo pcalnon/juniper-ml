@@ -8,16 +8,17 @@
 > `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 15:00Z" is its file's time,
 > 14:52:26Z, and its line numbers are `2c433c1b`'s. Its `main`, `2fa15d25` by 14:41Z, moved twice more, to `d5152008`
 > (juniper-ml#2497, 14:47:44Z) and `303ccc0b` (juniper-ml#2506, 15:01:04Z), neither sharing a path with the branch;
-> no primary's HEAD moved after 13:21:41Z; and its open PRs were 89 at the pass's final re-read (round 29's record).
-> The archive accounting and scans it owes ran in that session (the archive record's Round 29 section). Its `:85`
-> names round 28's one-off's copy `util/ad-hoc/2026-11-06_phase16_r28_o_r28_main_3_edits.py`, archived as
+> no primary's HEAD moved after 13:21:41Z until 2026-11-08 08:30:54Z (round 31's record; round 31, Lane 16P-R31B's
+> MINOR 1); and its open PRs were 89 at the pass's final re-read (round 29's record). The archive accounting and
+> scans it owes ran in that session (the archive record's Round 29 section). Its `:85` at `63129d40`, `:92` at
+> `36f40700`, names round 28's one-off's copy `util/ad-hoc/2026-11-06_phase16_r28_o_r28_main_3_edits.py`, archived as
 > `util/ad-hoc/2026-11-07_phase16_r28_o_r28_main_3_edits.py`, by its archive date (round 29's record; round 30, Lane
-> 16P-R30B's NIT 3). Its lanes' transcripts (`:133`) moved with session `bd3be8de`'s on 2026-11-07 at 09:16:15Z,
-> before the freeze, to the primary's project directory,
+> 16P-R30B's NIT 3). Its lanes' transcripts (`:133` at `63129d40`, `:140` at `36f40700`) moved with session
+> `bd3be8de`'s on 2026-11-07 at 09:16:15Z, before the freeze, to the primary's project directory,
 > `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/`, under
 > `bd3be8de-efe9-44f3-91c8-e9ec09eb30c5/subagents/` (that transcript's `relocated` record, line 3008; round 30, Lane
-> 16P-R30A's MINOR 3 and Lane 16P-R30B's NIT 3). Its merge approval was granted again on 2026-11-07, in the session
-> that wrote the pass.
+> 16P-R30A's MINOR 3 and Lane 16P-R30B's NIT 3; the lines dated, round 31, Lane 16P-R31A's MINOR 1 and Lane
+> 16P-R31B's MINOR 2). Its merge approval was granted again on 2026-11-07, in the session that wrote the pass.
 
 **Written**: 2026-11-06 about 15:00Z by session `bd3be8de-efe9-44f3-91c8-e9ec09eb30c5`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 13:04:36Z (its

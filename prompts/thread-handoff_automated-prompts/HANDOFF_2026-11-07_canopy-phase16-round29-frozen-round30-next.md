@@ -9,13 +9,19 @@
 > 09:57:29Z, and its line numbers are `63129d40`'s. Session `7eecef15`'s transcript, which its **Written** line puts
 > in the worktree's project directory, was moved to the primary's by 22:38:55Z, its last write, after the session
 > that ran round 30 took its task at 22:38:29Z; and its verification block's "1 untracked: this file" was four files
-> at round 30's launch, with that round's three briefs (round 30's record). After it was written, the owner answered
-> session `7ceca543` at 22:52:27Z, setting it to open six signed carrier PRs, and by round 30's pass juniper-ml
-> `main` had moved four times, by juniper-ml#2510, #2511, #2516 and #2518 to `a1ab41af`, none sharing a path with the
+> at round 30's launch, with that round's three briefs (the round-30 common brief and Lane 16P-R30B's notes on this
+> file, in the round-30 report archive; round 31, Lane 16P-R31A's NIT 6 and Lane 16P-R31B's NIT 7). After it was
+> written, the owner answered session `7ceca543` at 22:52:27Z, setting it to open six signed carrier PRs (the
+> round-30 common brief; round 30's pass's sweep,
+> `tmp/phase16-round30/orch/pass_facts/r30_ask_sweep_all_1107_final.txt`), and by round 30's pass juniper-ml `main`
+> had moved four times, by juniper-ml#2510, #2511, #2516 and #2518 to `a1ab41af`, none sharing a path with the
 > branch, and canopy's and data's `main` by tests, CI and documentation (round 30's record). Its review list does not
 > name the G5 account, which round 29's pass left at 97 in its three living places while round 29's record says 98
 > (round 30, Lane 16P-R30A's MAJOR 1 and Lane 16P-R30B's MAJOR 1). Its merge approval was granted again on 2026-11-07
-> and on 2026-11-08, in the sessions that ran round 30 and its pass.
+> and on 2026-11-08, in the sessions that ran round 30 and its pass. Its "no primary's HEAD moved after 2026-11-06
+> 13:21:41Z" (`:105-106` at `36f40700`) held until 2026-11-08 08:30:54Z, when four primaries were pulled by
+> 08:33:30Z, and its O13's "who made the pulls" names 2026-11-06's pulls only (round 31's record; the class of round
+> 31, Lane 16P-R31B's MINOR 1).
 
 **Written**: 2026-11-07 about 10:00Z by session `7eecef15-b23a-41a8-a4e1-5ad5d270154b`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 09:16:07Z (its
