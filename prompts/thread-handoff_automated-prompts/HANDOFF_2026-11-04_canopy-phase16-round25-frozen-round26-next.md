@@ -21,12 +21,15 @@
 > 23:19:33Z, each by no recorded actor, so its "no HEAD moved after 09:29:39Z" holds at its writing (round 26's
 > record; round 27, Lane 16P-R27A's NIT 1). The shared `origin/main` that its `:93` gives at `0368c3a2` was fetched
 > on to `1c18106d` at 21:31:34Z, `8a6e2213` at 22:08:22Z and `a5eac4e5` at 23:47:00Z, each by no recorded actor, to
-> `8d553b41` at 2026-11-05 00:06:54Z by the session that ran round 27, and to `87181fed` at 2026-11-06 13:01:08Z,
-> `84569b4a` at 13:25:50Z and `957f0e94` at 13:41:35Z by session `61859b4a`; on 2026-11-06 the juniper-ml primary's
-> HEAD went to a signed commit on its branch, `3c6158a3`, at 09:54:15Z, back to `main` at 09:54:58Z and, by
-> `pull origin`, to `8d553b41` at 09:55:01Z and to `87181fed` at 13:20:47Z, and eight more primaries were pulled by
-> 13:21:41Z, each by no recorded actor (round 28's record; round 28, Lane 16P-R28B's NIT 5). Its merge approval was
-> granted again on 2026-11-04, in both sessions that ran round 26 and its pass.
+> `8d553b41` at 2026-11-05 00:06:54Z by the session that ran round 27, to `87181fed` at 2026-11-06 13:01:08Z,
+> `84569b4a` at 13:25:50Z and `957f0e94` at 13:41:35Z by session `61859b4a`, to `fc533642`, `827199b6`, `2fa15d25`,
+> `d5152008` and `303ccc0b` from 14:03:41Z to 15:01:13Z, their actors not read (round 29's record; round 30, Lane
+> 16P-R30B's NIT 5), and to `58397dbb`, `147263ec` and `a1ab41af` from 2026-11-08 00:27:32Z to 01:30:52Z, their
+> actors not read (round 30's record); on 2026-11-06 the juniper-ml primary's HEAD went to a signed commit on its
+> branch, `3c6158a3`, at 09:54:15Z, back to `main` at 09:54:58Z and, by `pull origin`, to `8d553b41` at 09:55:01Z and
+> to `87181fed` at 13:20:47Z, and eight more primaries were pulled by 13:21:41Z, each by no recorded actor (round
+> 28's record; round 28, Lane 16P-R28B's NIT 5). Its merge approval was granted again on 2026-11-04, in both sessions
+> that ran round 26 and its pass.
 
 **Written**: 2026-11-04 about 14:55Z by session `efa7ae40-de20-403d-994a-314f60fc42b2`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 14:18:10Z from
