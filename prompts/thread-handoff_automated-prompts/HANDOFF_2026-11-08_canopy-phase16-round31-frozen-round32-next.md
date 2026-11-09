@@ -12,23 +12,26 @@
 > round 32 takes out of O13's list (round 32, Lane 16P-R32B's NIT 7 and MINOR 1); its call (g) has `r31_tools_run.py`
 > count the gate script from the command that archived it by hand, which that tool's pattern cannot match, where it
 > counted it from a `cmp` of 15:27:43Z, and the gate script first ran in the gate trial (round 32, Lane 16P-R32A's
-> MAJOR 1); its "larger than 1.53 MB" is 1,555,689 bytes (Lane 16P-R32B's NIT 7); and the inline-commands file it
-> points to, `tmp/phase16-round31/orch/r31_inline_heredocs_4f56.md`, lists five of that session's inline commands,
-> not its `python3 -` heredoc into `orch/r31_record_part2.txt` nor its `python3 -B -c` writes of the two banners
-> (round 32, the class of Lane 16P-R32A's NIT 11). Since then: juniper-ml `main`, `05f534b4` at 15:29Z, moved seven
-> times by round 32's pass's first re-read, at 2026-11-09 09:19:47Z, to `4bae7520` (juniper-ml#2522, merged at
-> 00:27:31Z, carrying the same `--exclude tmp` hunk of `.pre-commit-config.yaml` as #2360, so `git merge-tree` of
-> #2360 with `main` still names four files), none of the seven sharing a path with the branch and `AGENTS.md`'s count
-> staying 232, so #2360 still owes the 234 it gives; this repository's `origin/main` was fetched seven times, from
-> 15:39:04Z to 2026-11-09 00:27:42Z, their actors not read; no primary's HEAD moved until 2026-11-09 09:46:15Z, when
-> the juniper-ml primary, on `feat/article-draft_backup-fix-notes` at `c6bdfd16` as its final re-read found it, was
-> checked out to `main` and then pulled to `4bae7520` (09:46:20Z), no session's transcript recording a tool call that
-> made them (round 32's record); its 44 open PRs were 42 at round 32's launch and at the pass's first re-read, and 43
-> at its final re-read (round 32's record); session `4f56e8ee`'s transcript is in the primary's project directory
-> (moved at 23:33:48Z, the file's ctime; its last `relocated` record, line 1990 of 1992); its "1 untracked: this
-> file" was four at round 32's launch, with that round's three briefs; and its merge approval was granted again, on
-> 2026-11-08 at 23:33:41Z in the session that ran round 32 (its transcript's line 77) and on 2026-11-09 at 09:17:30Z
-> in the session that wrote the pass (its transcript's line 58).
+> MAJOR 1); and the inline-commands file it points to, `tmp/phase16-round31/orch/r31_inline_heredocs_4f56.md`, lists
+> six of that session's inline commands, in five entries, two of them timed later than the file's own last write,
+> 15:33:02Z (round 33, Lane 16P-R33B's NIT 9), not its `python3 -` heredoc into `orch/r31_record_part2.txt` nor its
+> `python3 -B -c` writes of the two banners (round 32, the class of Lane 16P-R32A's NIT 11). Its "larger than 1.53
+> MB" held but gave no size: the ledger was 1,555,689 bytes at `1067347f` and 1,532,555 at `36f40700` (round 32 took
+> it as wrong, Lane 16P-R32B's NIT 7; round 33, Lane 16P-R33A's MINOR 3 and Lane 16P-R33B's NIT 2). Since then:
+> juniper-ml `main`, `05f534b4` at 15:29Z, moved seven times by round 32's pass's first re-read, at 2026-11-09
+> 09:19:47Z, to `4bae7520` (juniper-ml#2522, merged at 00:27:31Z, carrying the same `--exclude tmp` hunk of
+> `.pre-commit-config.yaml` as #2360, so `git merge-tree` of #2360 with `main` still names four files), none of the
+> seven sharing a path with the branch and `AGENTS.md`'s count staying 232, so #2360 still owes the 234 it gives;
+> this repository's `origin/main` was fetched seven times, from 15:39:04Z to 2026-11-09 00:27:42Z, their actors not
+> read; no primary's HEAD moved until 2026-11-09 09:46:15Z, when the juniper-ml primary, on
+> `feat/article-draft_backup-fix-notes` at `c6bdfd16` as its final re-read found it, was checked out to `main` and
+> then pulled to `4bae7520` (09:46:20Z), no session's transcript recording a tool call that made them (round 32's
+> record); its 44 open PRs were 42 at round 32's launch and at the pass's first re-read, and 43 at its final re-read
+> (round 32's record); session `4f56e8ee`'s transcript is in the primary's project directory (moved at 23:33:48Z, the
+> file's ctime; its last `relocated` record, line 1990 of 1992); its "1 untracked: this file" was four at round 32's
+> launch, with that round's three briefs; and its merge approval was granted again, on 2026-11-08 at 23:33:41Z in the
+> session that ran round 32 (its transcript's line 77) and on 2026-11-09 at 09:17:30Z in the session that wrote the
+> pass (its transcript's line 58).
 
 **Written**: 2026-11-08 about 15:45Z by session `4f56e8ee-e610-42c5-a025-e22198059e08`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host (entered by `EnterWorktree` from

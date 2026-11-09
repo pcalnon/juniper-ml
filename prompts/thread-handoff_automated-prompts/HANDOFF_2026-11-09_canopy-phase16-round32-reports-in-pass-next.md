@@ -4,27 +4,42 @@
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
 > `6290230e-773d-4556-9e85-5789e2958b57` wrote and froze round 32's pass from this file on 2026-11-09
 > (`util/ad-hoc/2026-11-09_phase16_ledger_round32_corrections.py`; round 32's record, in Phase 16's Consensus record
-> of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 00:40Z" is its file's time,
-> 00:36:12Z, and its line numbers are `1067347f`'s. Its facts at 23:49:21Z were overtaken in one before its file's
-> time: juniper-ml#2522, which it gives as still open, merged at 00:27:31Z, taking `main` to `4bae7520`, to which
-> `origin/main` was fetched at 00:27:42Z, with `AGENTS.md`'s count unchanged at 232 and `git merge-tree` of #2360
-> with `main` still naming four files, since #2522 carries the same `--exclude tmp` hunk of `.pre-commit-config.yaml`
-> as #2360; its Git state's and verification block's `cef03a06` are dated 23:49Z. Its two disputes were settled at
-> source (round 32's record): of lane `o`'s 62 scripts and its gate script, 29 were invoked by name by 15:31:33Z, as
-> Lane 16P-R32B's NIT 6 counts, and the gate script, which `r31_tools_run.py` counted from a `cmp` of 15:27:43Z, as
-> Lane 16P-R32A's MAJOR 1 says, first ran in the gate trial at 15:33:08Z, eight ran only through another and
-> `r31_spec_build.py` directly in the fork's transcript as well, and `r31_fill_facts.py` was invoked by name at
-> 15:23:07Z and 15:26:32Z, so Lane 16P-R32A's lead on it does not hold; and the juniper-ml primary's 14:25Z
-> `pull --tags` of its own branch leaves O13's list, as Lane 16P-R32B's MINOR 1 asks, which its O13 line left to the
-> pass. Since its file's time: its "No primary's HEAD moved after 2026-11-08 14:25:47Z; the juniper-ml primary stands
-> on `feat/article-draft_backup-fix-notes` at `c6bdfd16`", of 23:49:21Z, held until 2026-11-09 09:46:15Z, when that
-> primary was checked out to `main` and then pulled to `4bae7520` (09:46:20Z), no session's transcript recording a
-> tool call that made them; its 42 open PRs were 43 at the pass's final re-read, juniper-ml#2530 opened at 09:54:57Z,
-> 38 of them sharing eight paths with #2360; and juniper-data `main` moved to `272ff615` (juniper-data#525,
-> 10:07:34Z), its primary not pulled (round 32's record). Its 83 untracked files joined the tree with round 32's
-> freeze. Session `07876821`'s transcript, with its lanes', is in the primary's project directory (moved at
-> 2026-11-09 09:17:57Z, the file's ctime; its last `relocated` record, line 1906 of 1908). Its merge approval was
-> granted again on 2026-11-09 at 09:17:30Z, in the session that wrote the pass (its transcript's line 58).
+> of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`), and ran round 33 from it the same day,
+> its lanes launched at 10:36Z on `36ef1019` with no frozen handoff between (round 33's record; the orchestrator's).
+> Its "about 00:40Z" is its file's time, 00:36:12Z, and its line numbers are `1067347f`'s. Its O13 line names, of the
+> pulls whose actor O13 asks, only those of 2026-11-06 and 2026-11-08, leaving out the 2026-10-26, 2026-10-29 and
+> 2026-10-30 pulls that O13 keeps open (round 33, Lane 16P-R33B's NIT 7), and the list of that session's inline
+> commands it names, `tmp/phase16-round32/orch/r32_inline_cmds_0787.md`, leaves out six kept files they made (round
+> 33, the class of Lane 16P-R33A's MINOR 1). Its facts at 23:49:21Z were overtaken in one before its file's time:
+> juniper-ml#2522, which it gives as still open, merged at 00:27:31Z, taking `main` to `4bae7520`, to which
+> `origin/main` was fetched at 00:27:42Z, and its 42 open PRs to 41, 37 of them sharing eight of #2360's paths (round
+> 33, Lane 16P-R33A's NIT 14 and Lane 16P-R33B's NIT 6), with `AGENTS.md`'s count unchanged at 232 and
+> `git merge-tree` of #2360 with `main` still naming four files, since #2522 carries the same `--exclude tmp` hunk of
+> `.pre-commit-config.yaml` as #2360; its Git state's and verification block's `cef03a06` are dated 23:49Z. Its two
+> disputes were settled at source (round 32's record): of lane `o`'s 62 scripts and its gate script, 29 were invoked
+> by name by 15:31:33Z, as Lane 16P-R32B's NIT 6 counts, and the gate script, which `r31_tools_run.py` counted from a
+> `cmp` of 15:27:43Z, as Lane 16P-R32A's MAJOR 1 says, first ran in the gate trial at 15:33:08Z, eight ran only
+> through another and `r31_spec_build.py` directly in the fork's transcript as well, and `r31_fill_facts.py` was
+> invoked by name at 15:23:07Z and 15:26:32Z, so Lane 16P-R32A's lead on it does not hold; and the juniper-ml
+> primary's 14:25Z `pull --tags` of its own branch leaves O13's list, as Lane 16P-R32B's MINOR 1 asks, which its O13
+> line left to the pass. Since its file's time: its "No primary's HEAD moved after 2026-11-08 14:25:47Z; the
+> juniper-ml primary stands on `feat/article-draft_backup-fix-notes` at `c6bdfd16`", of 23:49:21Z, held until
+> 2026-11-09 09:46:15Z, when that primary was checked out to `main` and then pulled to `4bae7520` (09:46:20Z), no
+> session's transcript recording a tool call that made them; its 42 open PRs, 41 from #2522's merge, were 42 at the
+> pass's first re-read, juniper-ml#2529 opened at 08:16:40Z, and 43 at its final re-read, juniper-ml#2530 opened at
+> 09:54:57Z, 38 of them sharing eight paths with #2360 (round 33, Lane 16P-R33B's NIT 6); and juniper-data `main`
+> moved to `272ff615` (juniper-data#525, 10:07:34Z), its primary not pulled by the final re-read (round 32's record),
+> and juniper-cascor's `main` to `7640d420` (juniper-cascor#748, 10:14:23Z) and juniper-canopy's to `b4b01904`
+> (juniper-canopy#806, 10:21:36Z) after it, before the freeze (round 33, Lane 16P-R33B's MINOR 5); and after the
+> freeze (10:22:41Z), the canopy primary was pulled to `b4b01904` at 10:37:12Z, and the recurrence, cascor and data
+> primaries to `857efbc5`, `7640d420` and `272ff615` from 10:44:06Z to 10:44:11Z, each its `CHANGELOG.md` and lock
+> files only, and the juniper-ml primary was checked out to a new branch,
+> `feat/wrote-quick-ad-hoc-pid-attribute-search`, at 10:40:25Z and given the signed commit `b9d74619` there at
+> 10:43:45Z, no session's transcript recording a tool call that made them (round 33's record; round 33, Lane
+> 16P-R33A's MAJOR 1 and Lane 16P-R33B's MAJOR 1). Its 83 untracked files joined the tree with round 32's freeze.
+> Session `07876821`'s transcript, with its lanes', is in the primary's project directory (moved at 2026-11-09
+> 09:17:57Z, the file's ctime; its last `relocated` record, line 1906 of 1908). Its merge approval was granted again
+> on 2026-11-09 at 09:17:30Z, in the session that wrote the pass (its transcript's line 58).
 
 **Written**: 2026-11-09 about 00:40Z by session `07876821-8668-4d69-8aaa-444ffd082500`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host (entered by `EnterWorktree` from

@@ -5,7 +5,9 @@
 > `38dad48f-61b8-4f27-9162-96235611cd8d` wrote and froze round 30's pass from this file on 2026-11-08
 > (`util/ad-hoc/2026-11-08_phase16_ledger_round30_corrections.py`; round 30's record, in Phase 16's Consensus record
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 23:50Z" is its file's time,
-> 23:47:07Z, and its line numbers are `63129d40`'s. The pass took its findings file's twelve items; from the citation
+> 23:47:07Z, and its line numbers are `63129d40`'s. Its O13 line names, of the pulls whose actor O13 asks, only those
+> of 2026-11-06, leaving out the 2026-10-26, 2026-10-29 and 2026-10-30 pulls that O13 keeps open (round 33, the class
+> of Lane 16P-R33B's NIT 7, the orchestrator's). The pass took its findings file's twelve items; from the citation
 > sweep, the class of Lane 16P-R30B's NIT 7 in rounds 25 to 27's records; and, from the facts since the freeze,
 > h1025's G-TMP step on `AGENTS.md` and the count #2360 owes, and the round-25 frozen handoff's fetches to `a1ab41af`
 > (round 31, Lane 16P-R31A's NIT 7). Its Key context's transcripts moved: session `3e9964c1`'s, with its lanes', went

@@ -48,8 +48,9 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
     `HANDOFF_2026-11-07_canopy-phase16-round30-reports-in-pass-next.md`,
     `HANDOFF_2026-11-08_canopy-phase16-round30-frozen-round31-next.md`,
     `HANDOFF_2026-11-08_canopy-phase16-round31-reports-in-pass-next.md`,
-    `HANDOFF_2026-11-08_canopy-phase16-round31-frozen-round32-next.md` and
-    `HANDOFF_2026-11-09_canopy-phase16-round32-reports-in-pass-next.md` (new; each SUPERSEDED by it);
+    `HANDOFF_2026-11-08_canopy-phase16-round31-frozen-round32-next.md`,
+    `HANDOFF_2026-11-09_canopy-phase16-round32-reports-in-pass-next.md` and
+    `HANDOFF_2026-11-09_canopy-phase16-round33-reports-in-pass-next.md` (new; each SUPERSEDED by it);
   - the two 2026-10-10 handoffs, new here, each with a PORTED banner;
   - a RENUMBERED note, and item 9, on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
   - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, P6, A4's Apply trigger and leg line, the Lane A traps' fixture line and `auto_merge` check, O18, O2, O13, C6's bracket, its Remaining and its later pulls, the owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A1's note on `util/ad-hoc/2026-09-23_a_n2_stack.bash`, A2's landing lines, A9's copy-first step,
@@ -62,8 +63,8 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
 - `util/ad-hoc/`:
   - the 2026-10-10 instruments and run wrappers, passes, 182 lane probes and four review tools;
   - repairs to four census instruments (item 24's push-order comparison, T-apply's clamp record, and the shim's docstring);
-  - Phase 16's relocator, its G5 rewrite (107 probes: 70 of 2026-10-10, 13 of rounds 8 and 9, 2 of round 11, 1 of round 17's lane `o`, 2 of round 20's lanes `b` and `o`, 3 of round 22's lanes `b` and `o`, 2 of round 23's lane `a`, 2 of round 25's lanes `a` and `b`, 2 of round 27's lanes `a` and `b`, 1 of round 29's lane `a`, 1 of round 31's lane `a` and 8 of round 32's lane `a`; the tool's 100 reversible by its `--reverse`, the seven by hand by their marker lines;
-    since round 12 it places the import it adds by `ast`, and since round 13 it refuses three shapes, and since round 14 four, that would leave a probe raising `NameError`), its probe archiver and CodeQL fixer, its round passes, its rounds' archived probes, and the orchestrator's five gate helpers.
+  - Phase 16's relocator, its G5 rewrite (123 probes: 70 of 2026-10-10, 13 of rounds 8 and 9, 2 of round 11, 1 of round 17's lane `o`, 2 of round 20's lanes `b` and `o`, 3 of round 22's lanes `b` and `o`, 2 of round 23's lane `a`, 2 of round 25's lanes `a` and `b`, 2 of round 27's lanes `a` and `b`, 1 of round 29's lane `a`, 1 of round 31's lane `a`, 8 of round 32's lane `a` and 16 of round 33's lanes `a` and `b`;
+    the tool's 115 reversible by its `--reverse`, the eight by hand by their marker lines; since round 12 it places the import it adds by `ast`, and since round 13 it refuses three shapes, and since round 14 four, that would leave a probe raising `NameError`), its probe archiver and CodeQL fixer, its round passes, its rounds' archived probes, each round's gate script from round 25 on, archived by hand (`…_rNN_o_rNN_rebuild_and_gate.bash`), and the orchestrator's five gate helpers.
 
 Landed from the Linux host through the API as GitHub-signed commits (`util/ad-hoc/2026-09-24_push_phase9_signed_groups.py`, with the ledger alone and last). The local freeze commits stay unsigned and local.
 

@@ -5,19 +5,21 @@
 > `4f56e8ee-e610-42c5-a025-e22198059e08` wrote and froze round 31's pass from this file on 2026-11-08
 > (`util/ad-hoc/2026-11-08_phase16_ledger_round31_corrections.py`; round 31's record, in Phase 16's Consensus record
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 10:20Z" is its file's time,
-> 10:18:24Z, and its line numbers are `36f40700`'s. Its facts at 09:23Z and its Git state held at its writing; after
-> it, juniper-ml `main`, `8d73d441` at 10:17Z, moved to `f1b5ddd2` (juniper-ml#2521, 11:34:19Z) and `05f534b4`
-> (juniper-ml#2520, 14:39:09Z) by the pass's re-read at 14:46:58Z, neither sharing a path with the branch and
-> `AGENTS.md`'s count staying 232, so #2360 still owed the 234 it gives; the juniper-ml primary, on
-> `feat/article-draft_backup-fix-notes` at `4827ef20`, took a commit at 14:25:43Z and a rebase pull from 14:25:46Z to
-> 14:25:47Z, to `c6bdfd16`, juniper-ml#2520's head, by no recorded actor (no session's transcript has a tool call
-> from 14:20Z to 14:30Z), which its O13 "who made the pulls" does not name; and its 44 open PRs were 42 at the pass's
-> first re-read and 44 at its final re-read (round 31's record; the 42,
-> `tmp/phase16-round31/orch/pass_facts/r31_open_pr_stdout_pass1.txt`; round 32, Lane 16P-R32A's NIT 1 and Lane
-> 16P-R32B's NIT 3). Its 61 untracked files joined the tree with round 31's freeze. Session `80aca1e5`'s transcript,
-> with its lanes', is in the primary's project directory (moved at 14:45:52Z, the file's ctime; its last `relocated`
-> record, line 1446 of 1448). Its merge approval was granted again on 2026-11-08 at 14:45:09Z, in the session that
-> wrote the pass (its transcript's line 52).
+> 10:18:24Z, and its line numbers are `36f40700`'s. Its O13 line names, of the pulls whose actor O13 asks, only those
+> of 2026-11-06 and 2026-11-08, leaving out the 2026-10-26, 2026-10-29 and 2026-10-30 pulls that O13 keeps open
+> (round 33, Lane 16P-R33B's NIT 7). Its facts at 09:23Z and its Git state held at its writing; after it, juniper-ml
+> `main`, `8d73d441` at 10:17Z, moved to `f1b5ddd2` (juniper-ml#2521, 11:34:19Z) and `05f534b4` (juniper-ml#2520,
+> 14:39:09Z) by the pass's re-read at 14:46:58Z, neither sharing a path with the branch and `AGENTS.md`'s count
+> staying 232, so #2360 still owed the 234 it gives; the juniper-ml primary, on `feat/article-draft_backup-fix-notes`
+> at `4827ef20`, took a commit at 14:25:43Z and a rebase pull from 14:25:46Z to 14:25:47Z, to `c6bdfd16`,
+> juniper-ml#2520's head, by no recorded actor (no session's transcript has a tool call from 14:20Z to 14:30Z), a
+> `pull --tags` of its own branch and so not one of O13's pulls (round 32, Lane 16P-R32B's MINOR 1; round 33, Lane
+> 16P-R33B's MINOR 6); and its 44 open PRs were 42 at the pass's first re-read and 44 at its final re-read (round
+> 31's record; the 42, `tmp/phase16-round31/orch/pass_facts/r31_open_pr_stdout_pass1.txt`; round 32, Lane 16P-R32A's
+> NIT 1 and Lane 16P-R32B's NIT 3). Its 61 untracked files joined the tree with round 31's freeze. Session
+> `80aca1e5`'s transcript, with its lanes', is in the primary's project directory (moved at 14:45:52Z, the file's
+> ctime; its last `relocated` record, line 1446 of 1448). Its merge approval was granted again on 2026-11-08 at
+> 14:45:09Z, in the session that wrote the pass (its transcript's line 52).
 
 **Written**: 2026-11-08 about 10:20Z by session `80aca1e5-01a1-4887-8295-a053da107ff1`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host (entered by `EnterWorktree` from
