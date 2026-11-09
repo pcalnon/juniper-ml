@@ -30,9 +30,9 @@
 > signed commit on its branch, `3c6158a3`, at 09:54:15Z, back to `main` at 09:54:58Z and, by `pull origin`, to
 > `8d553b41` at 09:55:01Z and to `87181fed` at 13:20:47Z, and eight more primaries were pulled by 13:21:41Z, each
 > by no recorded actor (round 28's record; round 28, Lane 16P-R28B's NIT 5); both lists run to round 30's freeze,
-> 2026-11-08 01:49:23Z, the later fetches and HEAD moves being in round 31's record (round 31, Lane 16P-R31B's NIT
-> 8 and Lane 16P-R31A's NIT 11). Its merge approval was granted again on 2026-11-04, in both sessions that ran
-> round 26 and its pass.
+> 2026-11-08 01:49:23Z, the later fetches and HEAD moves being in the later rounds' records (round 31, Lane
+> 16P-R31B's NIT 8 and Lane 16P-R31A's NIT 11; round 32, Lane 16P-R32A's NIT 7 and Lane 16P-R32B's NIT 2). Its merge
+> approval was granted again on 2026-11-04, in both sessions that ran round 26 and its pass.
 
 **Written**: 2026-11-04 about 14:55Z by session `efa7ae40-de20-403d-994a-314f60fc42b2`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session took its task at 14:18:10Z from

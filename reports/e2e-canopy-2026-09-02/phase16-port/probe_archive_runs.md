@@ -1369,8 +1369,10 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   `testroot_mut/tmp/phase16-round30/o/r30_spec_build.py`, is its deliberate control, the archived builder with one
   stop label mutated (`"full"` to `"fullX"`; `tmp/phase16-round31/r31_unrecognised_mut_diff.txt`).
 - **Fixed:** the prescreen predicted 3 alerts in 2 of the 55 (`tmp/phase16-round31/r31_prescreen_probes.txt`): lane
-  `a`'s `a_g5_classify` (`:20`, an `open()` outside a `with` statement) and `a_win_check` (`:144` and `:153`, two
-  unused locals, `rk` and `b`), which `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round r31` fixed
+  `a`'s `a_g5_classify` (`:20` in the pre-fix copy, `:17` as the lane wrote it and `:28` as archived, an `open()`
+  outside a `with` statement) and `a_win_check` (`:144` and `:153` in the pre-fix copy, `:141` and `:150` as the lane
+  wrote it and `:145` and `:154` as archived, two unused locals, `rk` and `b`; round 32, Lane 16P-R32A's NIT 2 and
+  Lane 16P-R32B's NIT 1), which `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round r31` fixed
   (`r31_codeql_fix.txt`, `r31_codeql_diff_{g5_classify,win_check}.txt`), after all 55 were copied to
   `tmp/phase16-round31/orch/pre_codeql/`; the prescreen is then silent on the 55 (`r31_prescreen_probes_after.txt`),
   and all compile (`r31_compile_probes.txt`).
@@ -1395,35 +1397,52 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   `r31_facts.py`, `r31_archive_lanes.py` (its excludes) and `r31_unrecognised_cmp.py`, ran the by-blob step (its 17
   listings read from `orch/r31_listings_args.txt`), an earlier form of the window count (rerun from
   `r31_window_activity.py`), a backtick-parity check of the briefs and the two memory edits, in the session that ran
-  round 31, and, in the session that wrote this pass, wrote `orch/template_mid_consts.txt`, inserted a missing space
-  in `orch/banner_r31rp_src.txt` and inserted a block into `orch/r31_src_rest.txt` (`orch/r31_inline_heredocs_4f56.md`
-  lists them). That session also ran Lane 16P-R30A's archived `util/ad-hoc/2026-11-07_phase16_r30_a_hand_breaks.py` on
-  round 31's three briefs (`orch/r31_briefs_hand_breaks.txt`), and its fork, which re-derived round 31's findings
-  (`orch/r31_findings_rederived.md`), wrote eleven probes in `orch/fork_rd/`, copied to `o/` as `r31_rd_*.py` to be
+  round 31; in the session that wrote this pass, `python3 -` heredocs wrote `orch/template_mid_consts.txt` and round
+  32's `tmp/phase16-round32/o/r32_copy_tools.py`, fixed two of the latter's docstring phrases, inserted a missing
+  space in `orch/banner_r31rp_src.txt`, a block into `orch/r31_src_rest.txt` and two clauses into
+  `orch/r31_record_part2.txt`, and split `r31_move_tools.py`'s long line, and `python3 -B -c` commands wrote the two
+  banners' `orch/banner_{r30f,r31rp}_{filled,repl}.txt` and ran `r31_fill_facts.py` with the final values at
+  15:32:52Z, besides five read-only checks (`orch/r31_inline_heredocs_4f56.md` lists five of these, giving the space
+  and the block about 15:35Z and 15:50Z, which the transcript puts at 15:25:53Z and 15:25:18Z; round 32, Lane
+  16P-R32A's NIT 11 and its class, the orchestrator's). That session also ran Lane 16P-R30A's archived
+  `util/ad-hoc/2026-11-07_phase16_r30_a_hand_breaks.py` on round 31's three briefs
+  (`orch/r31_briefs_hand_breaks.txt`), and its fork, which re-derived round 31's findings
+  (`orch/r31_findings_rederived.md`) and drafted the spec's three sources (`orch/r31_src_{h1025,ledger,rest}.txt`;
+  round 32, Lane 16P-R32A's MINOR 1), ran Lane 16P-R31B's `sweep_sets.py` from that lane's scratch, archived as
+  `util/ad-hoc/2026-11-08_phase16_r31_b_sweep_sets.py`, for `orch/fork_rd/sweep_sets_r25_r30.txt` at 14:57:37Z (round
+  32, Lane 16P-R32A's NIT 11), and wrote eleven probes in `orch/fork_rd/`, copied to `o/` as `r31_rd_*.py` to be
   archived with the orchestrator's own. `r31_move_tools.py`, rewritten for this pass, moved six of the copied tools
   one round on (30 replacements, each required to match once; its output in `orch/r31_move_tools_stdout.txt`, the
   pre-move copies in `orch/pre_move/`), among them the build tool's file set, grown to the ten its spec uses. After
-  it, by hand, `r31_archive_o.py`'s round argument, which the copy had kept at 30, and its docstring were moved
-  (`orch/r31_archive_o_hand_edit_diff.txt`), and `r31_move_tools.py`'s one line over 512 was split in two with an
-  explicit `+`, its replay on the pre-move copies (`orch/move_replay/`) then reproducing the other five tools byte for
-  byte. The orchestrator's `r31_sweep_classes.py` ran the citation sweep once per phrase class. Of lane `o`'s 62
-  scripts and its gate script, 30 were invoked by name in a Bash command in the two sessions' transcripts by
-  15:31:33Z, before the final build, the gate script counted by the command that archived it by hand (it first ran in
-  the final gate); nine only through another (`r31_head_reflogs.py`, `r31_main_overlap.py`,
-  `r31_count_2360_vs_main.py`, `r31_open_pr_paths.py` and `r31_2360_shared.py` through `r31_facts.py`;
-  `r31_spec_build.py` through `r31_build_pass.py` and `r31_test_builder.py`; `r31_para_sweep.py` through
-  `r31_sweep_classes.py`; `r31_width_gate.py` through the gate script, in the final gate; and `r31_rewrap_item.py`
-  through `r31_rewrap_briefs.py` and `r31_rewrap_common.py`); the fork's eleven `r31_rd_*.py` ran in the fork's
-  transcript, from `orch/fork_rd/` under their own names; and 13 never ran: `r31_agent_launches.py`,
-  `r31_approval_records.py`, `r31_archive_py_by_hand.py`, `r31_ask_options.py`, `r31_block_words.py`, `r31_ctx.py`,
-  `r31_grep_paths.py`, `r31_o13_told.py`, `r31_pass_checks.py`, `r31_session_activity.py`, `r31_show_lines.py`,
-  `r31_transcript_grep.py` and `r31_window_heads.py` (`r31_tools_run.py`, `orch/r31_r31_tools_run.txt`). Archived on
-  2026-11-08 as round 31's lane `o` from `tmp/phase16-round31/o/` (its `blobs` a link to round 31's), with a
-  441-character label, which printed `TOTAL archive=62 left-out-copies=0 excluded=0 refused=0`, its full outputs,
-  `o/r31_archive_{dryrun,run}.txt`, byte-identical. The CodeQL fixer then predicted 5 alerts in 5 of them,
-  `r31_agent_launches.py`, `r31_ask_options.py`, `r31_ctx.py`, `r31_session_activity.py` and `r31_session_cmds.py`,
-  each an `open()` outside a `with`, as round 30's five were, and fixed them (`orch/r31_o_codeql_fix.txt`; the pre-fix
-  copies in `tmp/phase16-round31/orch/pre_codeql_o/`), after which the prescreen is silent on them
+  it, by hand, `r31_archive_o.py`'s round argument, which the copy had kept at 30, and the rest of its docstring were
+  moved (`orch/r31_archive_o_hand_edit_diff.txt`; round 32, Lane 16P-R32A's NIT 10), and `r31_move_tools.py`'s one
+  line over 512 was split in two with an explicit `+`, its replay on the pre-move copies (`orch/move_replay/`) then
+  reproducing the other five tools byte for byte. The orchestrator's `r31_sweep_classes.py`, new in the session that
+  wrote this pass, written at 15:23:46Z and not among the 47 copied (round 32, Lane 16P-R32A's NIT 12), ran the
+  citation sweep once per phrase class. Of lane `o`'s 62 scripts and its gate script, 29 were invoked by name in a
+  Bash command in the two sessions' transcripts by 15:31:33Z, before the final build; `r31_tools_run.py` printed 30,
+  its pattern having no word boundary before `bash`, so that it counted the gate script from a `cmp` of 15:27:43Z that
+  named it after another `.bash` path, not from the command that archived it by hand, which the pattern cannot match,
+  and the gate script was first invoked in the gate trial, at 15:33:08Z (`orch/r31_gate_trial1.txt`, 15:33:34Z), and
+  again in the final gate, at 15:34:37Z (round 32, Lane 16P-R32A's MAJOR 1, and Lane 16P-R32B's NIT 6's count;
+  recounted with the boundary by `tmp/phase16-round32/orch/fork_rd/rd_tools_run_fixed.py`); eight ran only through
+  another (`r31_head_reflogs.py`, `r31_main_overlap.py`, `r31_count_2360_vs_main.py`, `r31_open_pr_paths.py` and
+  `r31_2360_shared.py` through `r31_facts.py`; `r31_para_sweep.py` through `r31_sweep_classes.py`; `r31_width_gate.py`
+  through the gate script, in the gate trial and the final gate; and `r31_rewrap_item.py` through
+  `r31_rewrap_briefs.py` and `r31_rewrap_common.py`); `r31_spec_build.py` ran through `r31_build_pass.py` and
+  `r31_test_builder.py`, was loaded by `r31_wrap_q.py`, `r31_rewrap_item.py` and `r31_rewrap_briefs.py`, and was
+  invoked by name three times in the fork's transcript, at 15:13:29Z, 15:15:44Z and 15:16:03Z
+  (`orch/fork_rd/spec_trial{,2,3}_stdout.txt`); the fork's eleven `r31_rd_*.py` ran in the fork's transcript, from
+  `orch/fork_rd/` under their own names; and 13 never ran: `r31_agent_launches.py`, `r31_approval_records.py`,
+  `r31_archive_py_by_hand.py`, `r31_ask_options.py`, `r31_block_words.py`, `r31_ctx.py`, `r31_grep_paths.py`,
+  `r31_o13_told.py`, `r31_pass_checks.py`, `r31_session_activity.py`, `r31_show_lines.py`, `r31_transcript_grep.py`
+  and `r31_window_heads.py` (`r31_tools_run.py`, `orch/r31_r31_tools_run.txt`). Archived on 2026-11-08 as round 31's
+  lane `o` from `tmp/phase16-round31/o/` (its `blobs` a link to round 31's), with a 441-character label, which printed
+  `TOTAL archive=62 left-out-copies=0 excluded=0 refused=0`, its full outputs, `o/r31_archive_{dryrun,run}.txt`,
+  byte-identical. The CodeQL fixer then predicted 5 alerts in 5 of them, `r31_agent_launches.py`,
+  `r31_ask_options.py`, `r31_ctx.py`, `r31_session_activity.py` and `r31_session_cmds.py`, each an `open()` outside a
+  `with`, as round 30's five were, and fixed them (`orch/r31_o_codeql_fix.txt`; the pre-fix copies in
+  `tmp/phase16-round31/orch/pre_codeql_o/`), after which the prescreen is silent on them
   (`orch/r31_o_prescreen_after.txt`), and all 62 compile (`orch/r31_o_compile.txt`). G5 and G-TMP pass on them,
   neither finding a literal line (`util/ad-hoc/2026-10-28_phase16_r14_o_r14_g5_gtmp_on_files.py`). Its gate script,
   `r31_rebuild_and_gate.bash`, a `.bash` file the archiver does not take, was archived by hand by
@@ -1431,3 +1450,129 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   lines, the third naming the hand copy and round 31. The pass was generated by round 15's archived generator from
   `tmp/phase16-round31/orch/r31_spec.txt`, which `r31_spec_build.py` built from `r31_spec_src.txt`, and from
   `pass_r31_template.py.txt`, all kept there.
+
+## Round 32 (archived 2026-11-09)
+
+- **Lanes:** `a` = Lane 16P-R32A, `b` = Lane 16P-R32B.
+- **Blob listings:** round 31's, and juniper-ml `1067347f` (43, as the wrapper printed).
+- **Excludes:**
+  - lane `a`: `replay/*`, `frozen/*`, `buildroot/*`, `moveroot/*`, `testroot/*`, `testroot_mut/*`, `fillroot/*`,
+    `rd/*`, `arch/*`, `builders/*`, `t6312/*`, `t2c43/*`, `triage/*`, `f_facts/t36/*`, `f_probes/ext/*`,
+    `f_probes/pyc/*`, `f_probes/sc/*`, `f_shape/new/*`, `f_shape/at36f4/*`, `f_shape/at6312/*`, `f_shape/hall/*`,
+    `f_windows/t36/*`, `f_windows/t1067/*`, `f_windows/t6312/*`, `f_windows/tools/*` and `__pycache__/*`, at its top
+    and in each of its four forks' directories, and the copies `pass_r31.py`, `g5c_1067.py`,
+    `f_facts/arch_pull_actor.py`, `f_facts/arch_window_activity.py`, `f_shape/arch_g5_classify.py`,
+    `f_shape/arch_hand_breaks.py`, `f_shape/arch_rebuild92.py`, `f_shape/arch_short_lines.py`,
+    `f_shape/arch_table_cells.py`, `f_shape/arch_win_check.py`, `f_shape/builder_copy.py`,
+    `f_shape/safe_merge_1067.py`, `f_shape/test_tmp_0b25.py` and `f_shape/tmp_check_0b25.py`;
+  - lane `b`: `ext/*`, `hx/*`, `hx36/*`, `hx63/*` and `__pycache__/*`.
+- **Printed:** `TOTAL archive=77 left-out-copies=1 excluded=6692 refused=0` (62 of lane `a`'s probes and 15 of lane
+  `b`'s), by its dry run and its real run alike, run by `r32_archive_lanes.py` through the orchestrator's wrapper;
+  each run's printed summary went to `o/r32_archive_{dryrun,run}_stdout.txt`, and the wrapper's full outputs,
+  `tmp/phase16-round32/r32_archive_{dryrun,run}.txt`, are byte-identical, as is the dry run's kept copy,
+  `r32_archive_dryrun_kept.txt`. The one left-out copy is lane `a`'s shape fork's `f_shape/pass_r30.py`, which its
+  Housekeeping does not name and the archiver recognised as a copy and left out itself.
+- **By content** (`util/ad-hoc/2026-10-26_phase16_orchestrator_excluded_by_content.py`,
+  `tmp/phase16-round32/r32_excluded_by_content.txt`): of the 6,692 excluded, 6,678 are copies the listings recognise,
+  and 14 are not. By blob id (`o/r32_by_blob.py`, new in round 32, which runs
+  `util/ad-hoc/2026-10-28_phase16_r14_o_r14_unrecognised_by_blob.py` with round 32's lanes through two links in
+  `tmp/phase16-round32/orch/lanes_as_r14/` and the 18 listings in `orch/listings/`, round 31's 17 and `1067347f`'s,
+  which it writes to `orch/r32_listings_args.txt`; `tmp/phase16-round32/r32_unrecognised_by_blob.txt`), two of the 14
+  are copies of files in the listing of `96c54b9f`, a commit on #2360's branch: lane `a`'s `f_shape/test_tmp_0b25.py`
+  and `f_shape/tmp_check_0b25.py`, #2360's `tests/test_tmp_path_literal_check.py` and
+  `util/tmp_path_literal_check.py`. The other 12 are not copies. Eleven of them are byte copies of scratch files,
+  checked by `r32_unrecognised_cmp.py` (`tmp/phase16-round32/r32_unrecognised_cmp.txt`): lane `a`'s `buildroot/`
+  copies of `r19_wrap_{items,spans}.py`; its `moveroot/` copies of five of round 31's tools, `r31_build_pass.py`,
+  `r31_fill_facts.py`, `r31_spec_build.py` and `r31_test_builder.py` as they are and `r31_archive_o.py` as round 31's
+  move replay left it (`tmp/phase16-round31/orch/move_replay/`); and its `testroot/` and `testroot_mut/` copies of
+  `r22_spec_build.py` and `r30_spec_build.py`. The twelfth, lane `a`'s
+  `testroot_mut/tmp/phase16-round31/o/r31_spec_build.py`, is its deliberate control, the archived builder with one
+  stop label mutated (`"full"` to `"fullX"`; `tmp/phase16-round32/r32_unrecognised_mut_diff.txt`).
+- **Fixed:** the prescreen predicted 6 alerts in 5 of the 77 (`tmp/phase16-round32/r32_prescreen_probes.txt`): lane
+  `a`'s `a_f_probes_never_ran_usage` (an `except: pass` with no comment), `a_f_shape_narrowed` (an unused local,
+  `i_old`, in its `main()`) and `a_f_shape_short_added2` (an unused `import re`), and lane `b`'s `b_lists_check` (an
+  `open()` outside a `with` statement) and `b_pack_sim` (two), which
+  `util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round r32` fixed (`r32_codeql_fix.txt`,
+  `r32_codeql_diff_{never_ran_usage,narrowed,short_added2,lists_check,pack_sim}.txt`), after all 77 were copied to
+  `tmp/phase16-round32/orch/pre_codeql/`; the prescreen is then silent on the 77 (`r32_prescreen_probes_after.txt`),
+  and all compile (`r32_compile_probes.txt`).
+- **G5:** eight literal lines in the 77, one in each of eight of lane `a`'s probes, `a_cmp_build`,
+  `a_f_facts_reflogs`, `a_f_windows_check_appends`, `a_fill_check`, `a_move_check`, `a_rd_check`, `a_setup_buildroot`
+  and `a_setup_testroot` (`tmp/phase16-round32/r32_g5_lanes.txt`), which the G5 tool rewrote (16 changes, two in each;
+  `tmp/phase16-round32/r32_g5_{selftest,check,apply}.txt`, its self-test 18 of 18; the before copies in
+  `tmp/phase16-round32/g5_before/`), each file's `--reverse` output equal to its before copy, 8 of 8
+  (`o/r32_g5_reverse_check.py`, new in round 32; `r32_g5_reverse.txt`); so the G5 account becomes 107 (100 by the
+  tool, seven by hand).
+- **G-TMP:** three lines in two of the 77, by #2360's checker with its baseline as at `0b256139`, run with `--root`
+  (`tmp/phase16-round32/r32_g5_gtmp_lanes{,_after}.txt`): lane `a`'s `a_fill_check`, two docstring lines naming paths
+  under `<fillroot>/tmp/phase16-round31/`, and its `a_move_check`, one naming `<moveroot>/tmp/phase16-round31/o/`,
+  repository-relative paths under placeholder roots that the checker reads as `/tmp` literals. They are left as
+  archived, for #2360's regeneration of its baseline after Phase 16 lands to count, as h1025's G-TMP step counts this
+  branch's other literal lines.
+- **Markers:** pre-commit's `detect-private-key` passed on the 77 probes, run by `/opt/miniforge3/bin/pre-commit`
+  (`tmp/phase16-round32/r32_detect_private_key{,_run}.txt`). The round's four `reports/` files, the report archive and
+  the three briefs, which the configuration's top-level `exclude` hides from every hook, hold none of the hook's ten
+  markers whole (read from the pinned v6.0.0's copy by `o/r32_marker_scan.py`; `r32_marker_scan_reports.txt`); and the
+  email and secret scan of the 82 new files finds no email shape and no secret shape
+  (`r32_email_secret_scan_archive.txt`).
+- **The orchestrator's own scripts:** the 51 tools that `r32_copy_tools.py` copied from round 31's, each with its
+  paths and names moved to round 32 (`o/r32_copy_tools_stdout.txt`), round 31's copy tool and the eleven `r31_rd_*.py`
+  of round 31's fork skipped; `r32_copy_tools.py` itself, written for round 32 by a `python3 -` heredoc of the session
+  that wrote round 31's pass (its transcript's line 763, 2026-11-08 14:59:24Z), its docstring fixed by two more (lines
+  767 and 979), and edited by hand before its first run, in the session that ran round 32, to skip those eleven (its
+  handed-over form `orch/r32_copy_tools_as_handed_over.py.txt`); the new ones the session that ran round 32 wrote,
+  `r32_phrase_records.py`, `r32_writer_version.py`, `r32_brief_checks.py`, `r32_by_blob.py` and
+  `r32_g5_reverse_check.py`, and those it rewrote whole, `r32_build_common_brief.py`, `r32_rewrap_{briefs,common}.py`
+  and `r32_archive_{reports,o,lanes}.py` (their copied forms in `orch/pre_hand/`); and, by hand in that session,
+  `r32_facts.py`'s docstring and its reflog dates (2026-11-09 added), `r32_build_common_brief.py`'s count of its
+  facts-suffix placeholder, after its first run refused, and `r32_writer_version.py`, made to take each tool call once
+  by its `id`, after its first run refused the round-31 reports-in handoff's repeated Edit. That session ran no
+  `python3 -` heredoc and no `python3 -c`; its shell one-liners that made or checked kept files (the blob listings,
+  the lane links, the writers' versions' diffs, the control's diff, the new-file lists, the copies before the fixers,
+  the CodeQL diffs, the pinned hook's path, the briefs' hashes and the launch time) are listed in
+  `orch/r32_inline_cmds_0787.md`. In the session that wrote this pass, `r32_move_tools.py`, rewritten whole (its
+  copied form `orch/pre_hand/r32_move_tools.py.txt`), moved five of the copied tools one round on (27 replacements,
+  each required to match once; its output in `orch/r32_move_tools_stdout.txt`, the pre-move copies in
+  `orch/pre_move/`), among them the build tool's file set, nine now, and the spec builder's docstring, corrected on
+  where a window stops growing (Lane 16P-R32A's NIT 13); `r32_sweep_classes.py` was rewritten whole with round 32's
+  seventeen phrase classes, those of the fork's `rd_sweep.py` (its copied form
+  `orch/pre_hand/r32_sweep_classes.py.txt`); `r32_tools_run.py`'s pattern was given a word boundary before the
+  interpreter, by hand (`orch/pre_hand/r32_tools_run.py.txt`; the cause of Lane 16P-R32A's MAJOR 1); and the new
+  `r32_banners.py` filled, wrapped and inserted the two new banners, so that no banner file was written by an inline
+  command. That session's fork, which re-derived round 32's findings and drafted the spec's three sources, the two
+  banners' sources and the record's two parts (`orch/r32_findings_rederived.md`), wrote sixteen probes in
+  `orch/fork_rd/`, copied to `o/` as `r32_rd_*.py` to be archived with the orchestrator's own, and ran one read-only
+  `python3 -` heredoc, a search of session `80aca1e5`'s transcript; a second, which would have edited
+  `orch/r32_src_h1025.txt`, the worktree guard refused, and an Edit replaced it. The session's own inline commands
+  that made or checked kept files, the fill of these figures by one `python3 -B -c` among them, are listed in
+  `orch/r32_inline_cmds_6290.md`. Of lane `o`'s 73 scripts and its gate script, 30 were invoked by name in a Bash
+  command in the two sessions' transcripts by 10:16:59Z, before the final build, as `r32_tools_run.py`, its pattern
+  given the word boundary, counts them (`orch/r32_r32_tools_run.txt`), the gate script among them, first in the gate
+  trial at 10:07:21Z; twelve ran only through another (`r32_head_reflogs.py`, `r32_main_overlap.py`,
+  `r32_count_2360_vs_main.py`, `r32_open_pr_paths.py` and `r32_2360_shared.py` through `r32_facts.py`;
+  `r32_para_sweep.py` through `r32_sweep_classes.py` and the fork's `rd_sweep.py`; `r32_build_pass.py`, and with it
+  `r32_wrap_q.py`, through the gate script, in the gate trial and the final gate; `r32_width_gate.py` through the gate
+  script; `r32_spec_build.py` through `r32_build_pass.py`, `r32_test_builder.py` and the fork's `rd_spec_trial.py`,
+  and loaded by `r32_wrap_q.py`, `r32_banners.py`, `r32_rewrap_item.py` and `r32_rewrap_briefs.py`;
+  `r32_rewrap_item.py` through `r32_rewrap_briefs.py` and `r32_rewrap_common.py`; and `r32_fill_facts.py` through the
+  inline `python3 -B -c` that passed it the figures, for the trial fill and the final one); the fork's sixteen
+  `r32_rd_*.py` ran in the fork's transcript, from `orch/fork_rd/` under their own names; and 16 never ran:
+  `r32_agent_launches.py`, `r32_approval_records.py`, `r32_archive_py_by_hand.py`, `r32_ask_options.py`,
+  `r32_block_words.py`, `r32_brief_widths.py`, `r32_ctx.py`, `r32_grep_paths.py`, `r32_o13_told.py`,
+  `r32_pass_checks.py`, `r32_replace_lines.py`, `r32_session_activity.py`, `r32_session_cmds.py`, `r32_show_lines.py`,
+  `r32_since_launch2_edits.py` and `r32_window_heads.py`. Archived on 2026-11-09 as round 32's lane `o` from
+  `tmp/phase16-round32/o/` (its `blobs` a link to round 32's), with a 448-character label, which printed
+  `TOTAL archive=73 left-out-copies=0 excluded=0 refused=0`, its full outputs, `o/r32_archive_{dryrun,run}.txt`,
+  byte-identical. The CodeQL fixer then predicted 10 alerts in 9 of them (`orch/r32_o_prescreen.txt`): an `open()`
+  outside a `with` in `r32_agent_launches.py`, `r32_ask_options.py`, `r32_ctx.py`, `r32_session_activity.py` and
+  `r32_session_cmds.py`, as in round 31's five, and in the fork's `r32_rd_joined.py`, `r32_rd_parity.py` and
+  `r32_rd_tools_run_cmp.py` (two there), and an `except: pass` with no comment in the fork's `r32_rd_relocated.py`,
+  and fixed them (`orch/r32_o_codeql_fix.txt`, the diffs `orch/r32_o_codeql_diff_<name>.txt`; the pre-fix copies in
+  `tmp/phase16-round32/orch/pre_codeql_o/`), after which the prescreen is silent on them
+  (`orch/r32_o_prescreen_after.txt`), and all 73 compile (`orch/r32_o_compile.txt`). G5 and G-TMP pass on them,
+  neither finding a literal line (`util/ad-hoc/2026-10-28_phase16_r14_o_r14_g5_gtmp_on_files.py`). Its gate script,
+  `r32_rebuild_and_gate.bash`, a `.bash` file the archiver does not take, was archived by hand by
+  `r32_archive_bash.py` as `2026-11-09_phase16_r32_o_r32_rebuild_and_gate.bash`, under the archiver's three header
+  lines, the third naming the hand copy and round 32. The pass was generated by round 15's archived generator from
+  `tmp/phase16-round32/orch/r32_spec.txt`, which `r32_spec_build.py` built from `r32_spec_src.txt`, and from
+  `pass_r32_template.py.txt`, all kept there.

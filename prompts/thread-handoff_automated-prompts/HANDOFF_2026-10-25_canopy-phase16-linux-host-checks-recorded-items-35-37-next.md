@@ -8,7 +8,7 @@ the scope of every round from round 2 on.
 **Parent**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md`, authoritative for P2.
 Its items 5 and 7, and the owner batch O1–O18, carry over.
 **Supersedes**: `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
-`HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, which both now carry a PORTED banner, and the thirty round
+`HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, which both now carry a PORTED banner, and the thirty-two round
 handoffs, `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`,
 `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`, `HANDOFF_2026-10-26_canopy-phase16-round10-next.md`,
 `HANDOFF_2026-10-26_canopy-phase16-round12-next.md`,
@@ -35,8 +35,10 @@ handoffs, `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-2
 `HANDOFF_2026-11-06_canopy-phase16-round29-reports-in-pass-next.md`,
 `HANDOFF_2026-11-07_canopy-phase16-round29-frozen-round30-next.md`,
 `HANDOFF_2026-11-07_canopy-phase16-round30-reports-in-pass-next.md`,
-`HANDOFF_2026-11-08_canopy-phase16-round30-frozen-round31-next.md` and
-`HANDOFF_2026-11-08_canopy-phase16-round31-reports-in-pass-next.md`, which each carry a SUPERSEDED banner.
+`HANDOFF_2026-11-08_canopy-phase16-round30-frozen-round31-next.md`,
+`HANDOFF_2026-11-08_canopy-phase16-round31-reports-in-pass-next.md`,
+`HANDOFF_2026-11-08_canopy-phase16-round31-frozen-round32-next.md` and
+`HANDOFF_2026-11-09_canopy-phase16-round32-reports-in-pass-next.md`, which each carry a SUPERSEDED banner.
 **Runs beside** turing's Lane A chain, which records items 34 and 20 as Phase 17:
 `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`, now carrying a RENUMBERED note.
 **Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-23) for this session's PR,
@@ -86,16 +88,16 @@ filing.
   - **Triage:** 86 / 64 / 1 / 2 / 19, with 0 open P0, 5 open P1 and 14 open P2.
   - **The 10-10 work lands with it:** 38 evidence files, 13 instruments and run wrappers, and the ten rounds'
     records and probes.
-- **Gate G5, decision D12.** It refused 99 archived probes: 70 of 2026-10-10, six of round 8's, seven of round 9's,
+- **Gate G5, decision D12.** It refused 107 archived probes: 70 of 2026-10-10, six of round 8's, seven of round 9's,
   two of round 11's, one of round 17's lane `o`, two of round 20's, of its lanes `b` and `o`, three of round 22's, two
   of its lane `b` and one of its lane `o`, two of round 23's lane `a`, two of round 25's, of its lanes `a` and `b`,
-  two of round 27's, of its lanes `a` and `b`, one of round 29's lane `a`, and one of round 31's lane `a`, which are
-  now rewritten to `Path.home()` (one each of rounds 9, 11, 17, 22 and 23, round 22's in its lane `o` and round 23's
-  in its lane `a` (`p08`), and both of round 20's, by hand) by
+  two of round 27's, of its lanes `a` and `b`, one of round 29's lane `a`, one of round 31's lane `a`, and eight of
+  round 32's lane `a`, which are now rewritten to `Path.home()` (one each of rounds 9, 11, 17, 22 and 23, round 22's
+  in its lane `o` and round 23's in its lane `a` (`p08`), and both of round 20's, by hand) by
   `util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py`. The tool's rewrites are reversible by its
   `--reverse`, and the seven hand edits by their marker lines; each is recorded (round 18, Lane 16P-R18A; rounds 20,
-  22, 23, 25, 27, 29 and 31; round 30, Lane 16P-R30A's MAJOR 1 and Lane 16P-R30B's MAJOR 1). Since round 12 the tool
-  places the import it adds after the module's last top-level import as `ast` finds it (round 12, Lane 16P-R12A's
+  22, 23, 25, 27, 29, 31 and 32; round 30, Lane 16P-R30A's MAJOR 1 and Lane 16P-R30B's MAJOR 1). Since round 12 the
+  tool places the import it adds after the module's last top-level import as `ast` finds it (round 12, Lane 16P-R12A's
   MAJOR 1; the totals, Lane 16P-R12B's MAJOR 4), and since round 13 it refuses three shapes that would leave a probe
   raising `NameError` (round 13, Lane 16P-R13A), and since round 14 a fourth (round 14, Lane 16P-R14A).
 - **Round probes.** Each round's lane probes are archived by `util/ad-hoc/2026-10-24_archive_phase16_lane_probes.py`.
@@ -148,7 +150,9 @@ filing.
    `HANDOFF_2026-11-07_canopy-phase16-round29-frozen-round30-next.md`, its pass from
    `HANDOFF_2026-11-07_canopy-phase16-round30-reports-in-pass-next.md`, and round 31 from
    `HANDOFF_2026-11-08_canopy-phase16-round30-frozen-round31-next.md`, its pass from
-   `HANDOFF_2026-11-08_canopy-phase16-round31-reports-in-pass-next.md`) (rounds 10 and 12, Lanes 16P-R10B and
+   `HANDOFF_2026-11-08_canopy-phase16-round31-reports-in-pass-next.md`, and round 32 from
+   `HANDOFF_2026-11-08_canopy-phase16-round31-frozen-round32-next.md`, its pass from
+   `HANDOFF_2026-11-09_canopy-phase16-round32-reports-in-pass-next.md`) (rounds 10 and 12, Lanes 16P-R10B and
    16P-R12B).
    - Find it with `gh pr list --repo pcalnon/juniper-ml --head docs/canopy-e2e-phase16 --state all`.
    - **Gate G-TMP.** juniper-ml#2360 (open on 2026-10-26) adds `util/tmp_path_literal_check.py` to pre-commit and to
@@ -200,62 +204,63 @@ filing.
      and `main`'s new ones, `CHANGELOG.md` keeps both sides' entries (round 23), and `AGENTS.md`'s suite count adds
      #2360's two to `main`'s (228 at `c77b7be5`, 229 at `2e2a65cc`, 230 at `147263ec`, 234 at `7bc9d3e2` and still at
      `05f534b4`; read `main`'s figure from its own `AGENTS.md`, "the full ordered list of N", after the last fetch,
-     never from `ci.yml`'s `python3 -m unittest` lines, which run two more, a `-k RealEngine` run and a templated
-     loop; round 31, Lane 16P-R31A's MAJOR 1 and Lane 16P-R31B's MAJOR 1), set so even where `AGENTS.md` merges clean:
-     from juniper-ml#2391 to juniper-ml#2516 `main`'s count was 227, the figure #2360's head already gives, so
-     `AGENTS.md` did not conflict and its clean merge kept 227 where 229 was right, and no test reads the count (round
-     20, Lane 16P-R20B's MINOR 5; `main`'s 228 at #2516's `147263ec`, round 30's record, and 232 at juniper-ml#2517's
-     `7bc9d3e2`, merged 2026-11-08 01:49:41Z, and still at `05f534b4`, round 31's record); a head between those
-     commits leaves two suites unwired, which `tests/test_ci_test_wiring_drift.py` fails, so the armed auto-merge
-     cannot land it) (round 13, Lane 16P-R13B), never in a worktree still at an older head; else its whole-scope step
-     and baseline test (`tests/test_tmp_path_literal_check.py:503-506`) fail on them. Push that baseline last, as a
-     signed commit of its own, after everything else #2360 still owes: its figures in the convention doc's §4.6 ("314
-     files and 452 lines; 289 … 260 …"), in `docs/REFERENCE.md`'s G-TMP entry (the same figures, `:3905` at
-     `96c54b9f`) and in its CHANGELOG entry ("314 files, 452 lines"), each read from that regeneration (its
-     `baseline: wrote … (N files, M literal lines, …)` line gives the files and lines, never the check's `summary:`
-     line, whose files are the whole scope's; the `util/ad-hoc/` and dated counts are the keys of the written
-     `conf/tmp_path_literal_baseline.json`'s `files` map under `util/ad-hoc/`, and those of them whose path begins
-     `util/ad-hoc/YYYY-MM-DD_`, files in dated subdirectories included, while a regeneration that changes nothing
-     prints `baseline: … is current` instead, `:201`; round 16, Lane 16P-R16B; round 17, Lanes 16P-R17A and 16P-R17B),
-     and the CHANGELOG's "(227 suites)" made `main`'s count plus #2360's two (228 while `main` ran 226, 229 while it
-     ran 227 from `2e2a65cc`, 230 while it ran 228 from `147263ec`, 234 while it runs 232, from `7bc9d3e2` and still
-     at `05f534b4`, the figure read as for `AGENTS.md` above; round 17, Lane 16P-R17B; round 20; round 30's record;
-     round 31, Lane 16P-R31A's MAJOR 1 and Lane 16P-R31B's MAJOR 1); and its `AGENTS.md` **Last Updated** set to that
-     day's UTC date (the AGENTS.md Date Check, not a required check, fails without it) (round 15, Lane 16P-R15B).
-     #2360's auto-merge (squash, armed since 2026-10-27 19:19:55Z) lands the first head whose required checks pass:
-     once this PR is on `main`, every head before the regenerated baseline fails G-TMP on this PR's files, and the
-     first one carrying it passes and merges at once, so nothing pushed after it reaches #2360. If `main` moves before
-     the baseline lands, bring #2360 up to date and run the regeneration again before pushing it, with the figures,
-     and the suite count in `AGENTS.md` and the CHANGELOG, again if they changed (round 15, Lane 16P-R15B; the suite
-     count, round 31, Lane 16P-R31B's MAJOR 1). Its squash message is the body stored when it was armed: the messages
-     of its six commits then (the repository squashes with `COMMIT_MESSAGES`), `edb1d0fe`'s "G-TMP whole scope PASS
-     (2656 files, 452 lines)" among them. Once the regeneration has given the new figures, and before pushing them,
-     the **Last Updated** and the baseline in quick succession, ask the owner whether to re-arm it with the new
-     figures; if so, disable it and enable it again with that body given explicitly
-     (`gh pr merge 2360 --disable-auto`, then `gh pr merge 2360` again with `--auto --squash --body-file <file>`, each
-     with `--repo pcalnon/juniper-ml`; by GraphQL, `enablePullRequestAutoMerge` needs the PR's node id as
-     `pullRequestId` (its `id`, read by `gh pr view 2360` with `--json id` and the same `--repo`) and
-     `mergeMethod: SQUASH`, since it defaults to MERGE, with `commitBody` and with no `commitHeadline`; an
-     `expectedHeadOid` is optional and is checked only when the arm is made, so the pushes after the re-arm cannot
-     drop it (`util/safe_merge.py:69-72`, `:707-716`); round 16, Lane 16P-R16B; round 18, Lanes 16P-R18A and 16P-R18B;
-     round 19, Lane 16P-R19B). The body is given explicitly because an arm given no body stores the commits' messages
-     again, `edb1d0fe`'s stale line among them, and once the baseline's head passes, the stored body is the one that
-     lands (rounds 14 and 15, Lanes 16P-R14B and 16P-R15B). Then read the request back without printing an email
-     address: its `mergeMethod` and `commitHeadline` (by `gh pr view 2360` with `--json autoMergeRequest`, the same
-     `--repo` and `--jq '.autoMergeRequest|{mergeMethod,commitHeadline}'`) for `SQUASH` and the PR's title with
-     `(#2360)`, and its `commitBody`, whose commit messages carry `Co-Authored-By` addresses, only into a file under
-     the juniper-ml primary checkout's `tmp/` (by the same command with `--jq '.autoMergeRequest.commitBody'`),
-     compared with the body file by a command that prints only whether the two match, trailing whitespace aside
-     (`diff -q -Z` is not one: on this host's GNU diffutils 3.12 it passes a missing final newline but counts two or
-     more trailing blanks (spaces, tabs or both) on a line of the first file named as a difference, though not a
-     single one, nor any on a line of the second; round 20, Lane 16P-R20B's NIT 4; round 21, Lane 16P-R21B's MINOR 2;
-     round 22, Lane 16P-R22B's NIT 4), since `gh pr merge --help` does not say that `--body-file` is stored with an
-     auto-merge (round 17, Lane 16P-R17B; the filter, round 18, Lanes 16P-R18A and 16P-R18B, and round 19, Lanes
-     16P-R19A and 16P-R19B). If `main` moves after a re-arm and the figures change, ask the owner again before the
-     baseline is pushed (round 16, Lane 16P-R16A; placed after the re-arm in round 17, Lane 16P-R17B). #2360 keeps the
-     canopy E2E drivers' `/tmp/juniper-e2e` defaults on purpose: its convention doc's §10 ("They operate the LIVE
-     stack … Move them with the next relaunch of the stack") and its PR body, which leaves their documented defaults
-     in `docs/REFERENCE.md` and the cheat sheet with them. So add none of them to #2360,
+     never from `ci.yml`'s `python3 -m unittest` lines, which number two more, a `-k RealEngine` run in the gitleaks
+     job and the macOS host-tooling loop, both re-running suites the list already counts; round 31, Lane 16P-R31A's
+     MAJOR 1 and Lane 16P-R31B's MAJOR 1; the two lines, round 32, Lane 16P-R32B's NIT 4), set so even where
+     `AGENTS.md` merges clean: from juniper-ml#2391 to juniper-ml#2516 `main`'s count was 227, the figure #2360's head
+     already gives, so `AGENTS.md` did not conflict and its clean merge kept 227 where 229 was right, and no test
+     reads the count (round 20, Lane 16P-R20B's MINOR 5; `main`'s 228 at #2516's `147263ec`, round 30's record, and
+     232 at juniper-ml#2517's `7bc9d3e2`, merged 2026-11-08 01:49:41Z, and still at `05f534b4`, round 31's record); a
+     head between those commits leaves two suites unwired, which `tests/test_ci_test_wiring_drift.py` fails, so the
+     armed auto-merge cannot land it) (round 13, Lane 16P-R13B), never in a worktree still at an older head; else its
+     whole-scope step and baseline test (`tests/test_tmp_path_literal_check.py:503-506`) fail on them. Push that
+     baseline last, as a signed commit of its own, after everything else #2360 still owes: its figures in the
+     convention doc's §4.6 ("314 files and 452 lines; 289 … 260 …"), in `docs/REFERENCE.md`'s G-TMP entry (the same
+     figures, `:3905` at `96c54b9f`) and in its CHANGELOG entry ("314 files, 452 lines"), each read from that
+     regeneration (its `baseline: wrote … (N files, M literal lines, …)` line gives the files and lines, never the
+     check's `summary:` line, whose files are the whole scope's; the `util/ad-hoc/` and dated counts are the keys of
+     the written `conf/tmp_path_literal_baseline.json`'s `files` map under `util/ad-hoc/`, and those of them whose
+     path begins `util/ad-hoc/YYYY-MM-DD_`, files in dated subdirectories included, while a regeneration that changes
+     nothing prints `baseline: … is current` instead, `:201`; round 16, Lane 16P-R16B; round 17, Lanes 16P-R17A and
+     16P-R17B), and the CHANGELOG's "(227 suites)" made `main`'s count plus #2360's two (228 while `main` ran 226, 229
+     while it ran 227 from `2e2a65cc`, 230 while it ran 228 from `147263ec`, 234 at `7bc9d3e2` and still at `05f534b4`
+     (`main`'s 232), the figure read as for `AGENTS.md` above; round 17, Lane 16P-R17B; round 20; round 30's record;
+     round 31, Lane 16P-R31A's MAJOR 1 and Lane 16P-R31B's MAJOR 1; the tense, round 32, Lane 16P-R32B's NIT 4); and
+     its `AGENTS.md` **Last Updated** set to that day's UTC date (the AGENTS.md Date Check, not a required check,
+     fails without it) (round 15, Lane 16P-R15B). #2360's auto-merge (squash, armed since 2026-10-27 19:19:55Z) lands
+     the first head whose required checks pass: once this PR is on `main`, every head before the regenerated baseline
+     fails G-TMP on this PR's files, and the first one carrying it passes and merges at once, so nothing pushed after
+     it reaches #2360. If `main` moves before the baseline lands, bring #2360 up to date and run the regeneration
+     again before pushing it, with the figures, and the suite count in `AGENTS.md` and the CHANGELOG, again if they
+     changed (round 15, Lane 16P-R15B; the suite count, round 31, Lane 16P-R31B's MAJOR 1). Its squash message is the
+     body stored when it was armed: the messages of its six commits then (the repository squashes with
+     `COMMIT_MESSAGES`), `edb1d0fe`'s "G-TMP whole scope PASS (2656 files, 452 lines)" among them. Once the
+     regeneration has given the new figures, and before pushing them, the **Last Updated** and the baseline in quick
+     succession, ask the owner whether to re-arm it with the new figures; if so, disable it and enable it again with
+     that body given explicitly (`gh pr merge 2360 --disable-auto`, then `gh pr merge 2360` again with
+     `--auto --squash --body-file <file>`, each with `--repo pcalnon/juniper-ml`; by GraphQL,
+     `enablePullRequestAutoMerge` needs the PR's node id as `pullRequestId` (its `id`, read by `gh pr view 2360` with
+     `--json id` and the same `--repo`) and `mergeMethod: SQUASH`, since it defaults to MERGE, with `commitBody` and
+     with no `commitHeadline`; an `expectedHeadOid` is optional and is checked only when the arm is made, so the
+     pushes after the re-arm cannot drop it (`util/safe_merge.py:69-72`, `:707-716`); round 16, Lane 16P-R16B; round
+     18, Lanes 16P-R18A and 16P-R18B; round 19, Lane 16P-R19B). The body is given explicitly because an arm given no
+     body stores the commits' messages again, `edb1d0fe`'s stale line among them, and once the baseline's head passes,
+     the stored body is the one that lands (rounds 14 and 15, Lanes 16P-R14B and 16P-R15B). Then read the request back
+     without printing an email address: its `mergeMethod` and `commitHeadline` (by `gh pr view 2360` with
+     `--json autoMergeRequest`, the same `--repo` and `--jq '.autoMergeRequest|{mergeMethod,commitHeadline}'`) for
+     `SQUASH` and the PR's title with `(#2360)`, and its `commitBody`, whose commit messages carry `Co-Authored-By`
+     addresses, only into a file under the juniper-ml primary checkout's `tmp/` (by the same command with
+     `--jq '.autoMergeRequest.commitBody'`), compared with the body file by a command that prints only whether the two
+     match, trailing whitespace aside (`diff -q -Z` is not one: on this host's GNU diffutils 3.12 it passes a missing
+     final newline but counts two or more trailing blanks (spaces, tabs or both) on a line of the first file named as
+     a difference, though not a single one, nor any on a line of the second; round 20, Lane 16P-R20B's NIT 4; round
+     21, Lane 16P-R21B's MINOR 2; round 22, Lane 16P-R22B's NIT 4), since `gh pr merge --help` does not say that
+     `--body-file` is stored with an auto-merge (round 17, Lane 16P-R17B; the filter, round 18, Lanes 16P-R18A and
+     16P-R18B, and round 19, Lanes 16P-R19A and 16P-R19B). If `main` moves after a re-arm and the figures change, ask
+     the owner again before the baseline is pushed (round 16, Lane 16P-R16A; placed after the re-arm in round 17, Lane
+     16P-R17B). #2360 keeps the canopy E2E drivers' `/tmp/juniper-e2e` defaults on purpose: its convention doc's §10
+     ("They operate the LIVE stack … Move them with the next relaunch of the stack") and its PR body, which leaves
+     their documented defaults in `docs/REFERENCE.md` and the cheat sheet with them. So add none of them to #2360,
      `util/ad-hoc/e2e_seg17_topology_driver.py:122` and `util/ad-hoc/e2e_w3_params_driver.py:45` among them, whose
      defaults `docs/REFERENCE.md` gives (`:2148`, `:2268-2269` at `9b1f4db7`), before the owner has ruled where they
      point, by the menu below, which since the trio's stop of 2026-10-30 the owner can answer with no relaunch, and
@@ -368,7 +373,18 @@ filing.
        `gh api -X POST repos/pcalnon/juniper-ml/git/refs -f ref=refs/heads/docs/canopy-e2e-phase16 -f sha=<full f694a450 sha>`;
      - push it as signed commits, the ledger alone and last:
        `python3 util/ad-hoc/2026-09-24_push_phase9_signed_groups.py --base <full f694a450 sha> --branch docs/canopy-e2e-phase16 --subject "docs(canopy-e2e): ledger Phase 16"`;
-       if it says to rebase, its `--base` is wrong: pass `f694a450`'s full sha, and never rebase;
+       if it says to rebase, its `--base` is wrong: pass `f694a450`'s full sha, and never rebase; the ledger's group
+       is one `createCommitOnBranch` call carrying the whole file base64-encoded, 1,555,689 bytes at `1067347f`
+       (2,074,252 encoded; `git cat-file -s` of the ledger at `HEAD` gives it), more than the ledger has been on
+       `main`, Phase 15's 1,126,985 bytes, which juniper-ml#2303 took in one call (`8bed2b44`), so only the call shows
+       whether it fits; if the script stops at that group after its five attempts (`:121`), never run it again, since
+       it refuses a branch not at `--base` (`:108-110`): read the branch's head
+       (`gh api repos/pcalnon/juniper-ml/branches/docs/canopy-e2e-phase16 --jq .commit.sha`), push the ledger alone by
+       `python3 util/push_signed_commit.py --repo juniper-ml --branch docs/canopy-e2e-phase16` with
+       `--expected-head <that full sha>`, one `--add` of this worktree's ledger to its own repository path, and
+       `--message "<subject>, signed upload N/N -- the ledger"`, re-reading the head before any retry, then compare
+       every path's blob on the branch with `HEAD`'s as the script's last step does (`:142-151`); if no call takes it,
+       ask the owner before any other route (round 32, Lane 16P-R32B's MINOR 3);
      - open the PR with a copy of `reports/e2e-canopy-2026-09-02/drafts/phase16_pr_body_draft.md` as its body (the
        draft itself lands with the branch), its `**Consensus**` line filled from Phase 16's Consensus record, its
        counts re-checked against the triage and `git diff --name-only f694a450 HEAD`, and its attribution lines the
@@ -600,11 +616,16 @@ filing.
      root-owned listener such as juniper-deploy's docker-proxy, whose pid `ss` does not show (`:213-224`, `:531-542`,
      `:596-602`): check `ss -ltnpH` for `:8211` first (`:556-557`), and if it shows a pid, set
      `JUNIPER_E2E_RECURRENCE_PORT` to a port `ss -ltnH` shows free (`:105`) on both commands. Run them from the
-     juniper-ml primary checkout, whatever branch it stands on, once its `util/isolated_stack.bash` is checked equal
-     to `f694a450`'s, whose lines this step cites (round 31, Lane 16P-R31B's MINOR 1), with `TMPDIR` an existing
-     directory it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters (O13; item 29's ledger text gives
-     why), and with `JUNIPER_E2E_RUN_DIR=$HOME/.local/state/juniper-experiments/e2e-trio-2026-09-22`, the trio's own
-     guard directory, never `e2e-legs-2026-10-10`, each set on the command itself and never exported, since
+     juniper-ml primary checkout, whatever branch it stands on, once the `util/isolated_stack.bash` that `bash` will
+     run there, its working file and not its HEAD's blob, is checked equal to `f694a450`'s, whose lines this step
+     cites (in that checkout `git diff --quiet f694a450 -- util/isolated_stack.bash`, exit 0; from a worktree-isolated
+     session, which may not run git there, `git show f694a450:util/isolated_stack.bash` into its own `tmp/` and
+     `cmp -s` of that copy with the checkout's file), and, if `--up` is given `--with-recurrence`, its
+     `util/recurrence_env_preflight.bash` the same way (`:112`, `:322-323`) (round 31, Lane 16P-R31B's MINOR 1; the
+     method, round 32, Lane 16P-R32B's MINOR 2), with `TMPDIR` an existing directory it can write, outside `/tmp` and
+     `/var/tmp`, of at most 75 characters (O13; item 29's ledger text gives why), and with
+     `JUNIPER_E2E_RUN_DIR=$HOME/.local/state/juniper-experiments/e2e-trio-2026-09-22`, the trio's own guard directory,
+     never `e2e-legs-2026-10-10`, each set on the command itself and never exported, since
      `util/ad-hoc/2026-09-08_cascor_leg_swap.bash` reads the same variable and kills the pid in its
      `juniper-cascor.pid` (`:41`, `:43`, `:54-60`) (round 13, Lanes 16P-R13A and 16P-R13B): `--down` kills by
      port first (`:599-602`), then deletes `data/`, the data
@@ -779,8 +800,9 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   same name created at its base, `f694a450`, and the PR is then brought up to date with `main` server-side. The
   juniper-ml primary checkout, from which step 2 runs the trio's `--down` and `--up`, stood at round 31's re-read
   (2026-11-08 14:46:58Z) on the branch `feat/article-draft_backup-fix-notes`, at `c6bdfd16`, the head of
-  juniper-ml#2520, merged at 14:39:09Z, its `util/isolated_stack.bash` `f694a450`'s by blob id (round 31's record;
-  round 31, Lane 16P-R31B's MINOR 1).
+  juniper-ml#2520, merged at 14:39:09Z, the commit it stood on holding `f694a450`'s `util/isolated_stack.bash` by blob
+  id, its working file not read (round 31's record; round 31, Lane 16P-R31B's MINOR 1; the working file, round 32,
+  Lane 16P-R32B's MINOR 2).
 - **Local branches.** `provenance/canopy-e2e-phase12-local-2026-10-10` and `docs/canopy-e2e-phase12` (both at
   `1c38266a`), and, since 2026-10-25 (round 4), `provenance/canopy-e2e-phase10-freezes` (`b2375a51`) and
   `provenance/canopy-e2e-phase11-freezes` (`da08f639`), which hold Phases 10 and 11's freezes (the parent's
@@ -851,8 +873,10 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
     `HANDOFF_2026-11-06_canopy-phase16-round29-reports-in-pass-next.md`,
     `HANDOFF_2026-11-07_canopy-phase16-round29-frozen-round30-next.md`,
     `HANDOFF_2026-11-07_canopy-phase16-round30-reports-in-pass-next.md`,
-    `HANDOFF_2026-11-08_canopy-phase16-round30-frozen-round31-next.md` and
-    `HANDOFF_2026-11-08_canopy-phase16-round31-reports-in-pass-next.md` (new; each SUPERSEDED by this file);
+    `HANDOFF_2026-11-08_canopy-phase16-round30-frozen-round31-next.md`,
+    `HANDOFF_2026-11-08_canopy-phase16-round31-reports-in-pass-next.md`,
+    `HANDOFF_2026-11-08_canopy-phase16-round31-frozen-round32-next.md` and
+    `HANDOFF_2026-11-09_canopy-phase16-round32-reports-in-pass-next.md` (new; each SUPERSEDED by this file);
   - PORTED banners on `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
     `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, both landing with this PR;
   - the RENUMBERED note and item 9 on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;

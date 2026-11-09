@@ -12,10 +12,12 @@
 > `feat/article-draft_backup-fix-notes` at `4827ef20`, took a commit at 14:25:43Z and a rebase pull from 14:25:46Z to
 > 14:25:47Z, to `c6bdfd16`, juniper-ml#2520's head, by no recorded actor (no session's transcript has a tool call
 > from 14:20Z to 14:30Z), which its O13 "who made the pulls" does not name; and its 44 open PRs were 42 at the pass's
-> first re-read and 44 at its final re-read (round 31's record). Its 61 untracked files joined the tree with round
-> 31's freeze. Session `80aca1e5`'s transcript, with its lanes', is in the primary's project directory (moved at
-> 14:45:52Z, the file's ctime; its last `relocated` record, line 1446 of 1448). Its merge approval was granted again
-> on 2026-11-08 at 14:45:09Z, in the session that wrote the pass (its transcript's line 52).
+> first re-read and 44 at its final re-read (round 31's record; the 42,
+> `tmp/phase16-round31/orch/pass_facts/r31_open_pr_stdout_pass1.txt`; round 32, Lane 16P-R32A's NIT 1 and Lane
+> 16P-R32B's NIT 3). Its 61 untracked files joined the tree with round 31's freeze. Session `80aca1e5`'s transcript,
+> with its lanes', is in the primary's project directory (moved at 14:45:52Z, the file's ctime; its last `relocated`
+> record, line 1446 of 1448). Its merge approval was granted again on 2026-11-08 at 14:45:09Z, in the session that
+> wrote the pass (its transcript's line 52).
 
 **Written**: 2026-11-08 about 10:20Z by session `80aca1e5-01a1-4887-8295-a053da107ff1`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host (entered by `EnterWorktree` from
