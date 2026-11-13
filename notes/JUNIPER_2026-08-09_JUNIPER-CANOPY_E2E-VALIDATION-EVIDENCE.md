@@ -13495,16 +13495,17 @@ New items:
       `src/backend/__init__.py` did not change.
     - The lines below are `25c5c887`'s unless stated; a finding's "At `afed03f0`" line gives its key sites there.
   - **canopy's manual and CHANGELOG** were read at `afed03f0`.
-  - **juniper-ml's own lines** are `f694a450`'s, which this branch leaves unchanged. juniper-ml#2360 (open on
-    2026-10-26) moves or rewrites each one cited in `util/reap_pytest_orphans.bash` (`:88` → `:110`, `:103` → `:130`,
-    `:113-117` → `:140-144` with `:113` rewritten, `:161` → `:196`; `:89` rewritten, adding the checkout's
-    `tmp/juniper-e2e`, the legacy `/tmp/juniper-e2e` and, when `TMPDIR` is set, `$TMPDIR/juniper-e2e` to its roots),
-    `util/isolated_stack.bash` (`:60-66` → `:63-69`; `:79-81` → `:82-84` and `:82-88` → `:89-95`, four lines inserted
-    between them; `:105` → `:112`; `:116` → `:130`; `:128` → `:142`; `:213-224` → `:227-238`; `:231-244` → `:245-258`;
-    and every cited line from `:361` on +16, among them `:379` → `:395`, `:521` → `:537`, `:556-560` → `:572-576`,
-    `:572-576` → `:588-592`, `:599-602` → `:615-618` and `:608` → `:624`; `:115` and part of `:355-360` rewritten) and
-    `util/ad-hoc/2026-09-04_canopy_verify_instance.bash` (`:53` rewritten; every later line +12) (rounds 10, 11, 13
-    and 14, Lanes 16P-R10B, 16P-R11A, 16P-R11B, 16P-R13A and 16P-R14A; round 23, Lane 16P-R23B's NIT 7).
+  - **juniper-ml's own lines** are `f694a450`'s, which this branch leaves unchanged. juniper-ml#2360, merged on
+    2026-11-12 as `187e3258` (round 34's pre-launch pass's record), moved or rewrote on `main` each one cited in
+    `util/reap_pytest_orphans.bash` (`:88` → `:110`, `:103` → `:130`, `:113-117` → `:140-144` with `:113` rewritten,
+    `:161` → `:196`; `:89` rewritten, adding the checkout's `tmp/juniper-e2e`, the legacy `/tmp/juniper-e2e` and, when
+    `TMPDIR` is set, `$TMPDIR/juniper-e2e` to its roots), `util/isolated_stack.bash` (`:60-66` → `:63-69`; `:79-81` →
+    `:82-84` and `:82-88` → `:89-95`, four lines inserted between them; `:105` → `:112`; `:116` → `:130`; `:128` →
+    `:142`; `:213-224` → `:227-238`; `:231-244` → `:245-258`; and every cited line from `:361` on +16, among them
+    `:379` → `:395`, `:521` → `:537`, `:556-560` → `:572-576`, `:572-576` → `:588-592`, `:599-602` → `:615-618` and
+    `:608` → `:624`; `:115` and part of `:355-360` rewritten) and `util/ad-hoc/2026-09-04_canopy_verify_instance.bash`
+    (`:53` rewritten; every later line +12) (rounds 10, 11, 13 and 14, Lanes 16P-R10B, 16P-R11A, 16P-R11B, 16P-R13A
+    and 16P-R14A; round 23, Lane 16P-R23B's NIT 7).
 
 ### The live checks on the merge (2026-10-10)
 
@@ -17616,6 +17617,232 @@ before it, in the 2026-10-08 wrapper's docstring.
     and Git state, and item 37; h1025's landing budget, resume and check, and its G-TMP wording; the G5 account at
     123; rounds 31's and 32's records; the probe-archive record; five banners, and a sixth new), so §4 of the
     consensus procedure requires round 34.
+- **Round 34's pre-launch pass (2026-11-13)**: a correction pass with no lane reports behind it, written and frozen on
+  round 33's freeze, `4963cb52`, before round 34's lanes are launched again, on the owner's instruction of 2026-11-12
+  (08:00:11Z: "continue as before, but update document reviewed in current round before evaluation to avoid a wasted
+  review"): it takes into the frozen text what was already known to make it false, so that the round does not spend
+  itself finding it. Round 34's two lanes review this pass's freeze, with briefs rebuilt on it, and its Lane B is
+  adversarial on round 33's changes and on this pass's. The pass was written in session
+  `07e7105d-dd51-48d8-b29f-17aee98863a8`, from the relaunch handoff,
+  `HANDOFF_2026-11-12_canopy-phase16-round33-frozen-round34-relaunch-next.md`, which is on `main` (in
+  `prompts/thread-handoff_automated-prompts/`, by juniper-ml#2543, `fd6102c3`) and not in this branch, so that `main`
+  and the branch share no path; h1025 supersedes it like the round handoffs before it, and its SUPERSEDED banner is on
+  `main` too, by juniper-ml#2553 (merged on 2026-11-13 at 00:15:31Z as `c85c960c`; the bannered file's blob is
+  `d24bde0e`). Its sources are the owner's rulings of 2026-11-12, juniper-ml#2360's merge, and the primaries' reflogs
+  and GitHub since the freeze, each re-derived at source by a fork of that session, which also drafted the spec's
+  three sources, the banner's source, the pass's docstring and this record
+  (`tmp/phase16-round34/orch/fork_pre/pre_findings.md`, ten findings and a re-read; `pre_checks.md` there gives each
+  block's finding and check, and `pre_line_cites.md` the line shifts).
+  - **Round 34's first launch, and its stop.** Round 34 was first launched on `4963cb52` on 2026-11-09, by the session
+    that had written and frozen round 33's pass, `4d06bd18-73ce-4aff-8a7b-01d7ba62b3a8`, with no frozen handoff
+    between: its three briefs were hashed at 15:45:08Z (`tmp/phase16-round34/orch/r34_briefs_sha256_launch.txt`) and
+    its two lanes launched at 15:46:05Z and 15:46:28Z, as `general-purpose` agents on `claude-opus-5-5`
+    (`a352c748a8f85a914` and `a608d4cd0cfe20ac9`; that session's transcript, lines 2220 and 2222). Both stopped at the
+    account's weekly limit, their transcripts last written at 16:14:14Z and 16:14:24Z, 876 and 746 lines, and neither
+    wrote a report. Their scratch, 837 and 66 files, is in `tmp/phase16-round34/launch1_ratelimited/lane16PR34{A,B}/`
+    since 2026-11-12 08:05:22Z, with the three briefs as sent beside it in `briefs/` (the sha256 of the launch); this
+    pass takes nothing from it. That session wrote the relaunch handoff, landed it on `main` by juniper-ml#2543
+    (created 2026-11-12 00:27:35Z, merged 00:39:19Z), and ended at 00:41:31Z; its transcript, with its four
+    subagents', is in the primary's project directory.
+  - **The owner's rulings of 2026-11-12**, each in the transcript of the session that wrote this pass: merge approval,
+    in its task prompt ("approval granted for merging and associated, git-related operations", line 57, 00:28:34Z);
+    three answers at 01:44:24Z (line 412) to its questions of 00:36:37Z (line 397): on #2360's order, "First; I fix it
+    (Recommended)", so that #2360 merges before Phase 16, the reverse of the order of 2026-10-26, 2026-10-27 and
+    2026-10-28; on O13's list, "Extend, then close", so that it takes the pulls since round 33's last read, their
+    actors probed, and then closes; and on round 34, "When ready, on Fable 5.2"; the instruction that makes this pass
+    (line 1083, 08:00:11Z); and, at 22:59:33Z (line 1247), to its question of 08:06:27Z (line 1245) on how Phase 16's
+    PR is to pass gate G-TMP, "List them in the baseline (Recommended)". That question stood unanswered for 14 hours
+    and 53 minutes: by the owner's word at 23:01:47Z (line 1274, "usage credit issue resolved. continue work") a
+    usage-credit issue held the account, and no session on this host made a tool call from 09:28:28Z to 23:02:00Z
+    (`tmp/phase16-round34/orch/pass_facts/r34_window_activity_1112_0900_to_2302_pre2.txt`).
+  - **juniper-ml#2360 merged first**, on 2026-11-12 at 02:18:03Z, as `187e3258`, the squash of fifteen commits, all
+    verified on GitHub, ten of them not merges, at its head `60f59c29`. After `0b256139`, where round 33 read it:
+    `b7ee2efc` (2026-11-10 10:49:25Z, a merge of `main`) and `3aa722c0` (11:49:00Z, "Fix G-TMP pre-commit
+    violations"), both authored by GitHub's Copilot; `684c9751` (2026-11-11 20:26:08Z, a merge of `main`), whose five
+    workflow runs, created at 20:26:14Z, sat queued with no job and still did when read on 2026-11-12 at 08:34:05Z;
+    `658d1aa1` (2026-11-12 01:07:11Z, a merge of `main`) and Copilot's `397a13bc` (01:15:11Z), each of Copilot's three
+    pushes followed within five seconds by the PR's auto-merge being disabled, the last after the owner's account had
+    armed it to squash again on 2026-11-11 at 23:36:17Z
+    (`tmp/phase16-round34/orch/pass_facts/r34_pre_2360_timeline_pre2.txt`); then, after the owner's answer, this
+    session's `update-branch` (`688b1e68`, 01:54:49Z), its one signed commit, `60f59c29` (02:04:46Z), and its arm, to
+    squash, at 02:05:07Z. On `684c9751` three end-to-end tests of the launcher failed, six failures in all
+    (`tests/test_claude_interactive.py`; `tmp/phase16-round34/orch/pr2360_probe/unittest_e2e_684c9751.txt`): their
+    fixture ran a copy of the launcher from a temporary directory that lacked the `util/juniper_repo_tmp.bash` the
+    launcher now sources and was no checkout, and `60f59c29` gives the fixture that helper and a `git init`,
+    regenerates the baseline (315 files and 453 lines, 291 of the files under `util/ad-hoc/`, 262 of them dated) and
+    puts that size in the convention doc's §4.6
+    (`notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md`), `docs/REFERENCE.md` and its
+    CHANGELOG entry, with that entry's "(234 suites)". The squash's message is the ten non-merge commits' messages,
+    `edb1d0fe`'s "G-TMP whole scope PASS (2656 files, 452 lines)" among them, that arm having stored no body, as h1025
+    foresaw. Its five checks passed on `60f59c29` (the CI/CD Pipeline at 02:17:25Z). On `main` since: `AGENTS.md`'s
+    "full ordered list of 234" and **Last Updated** 2026-11-12; the reaper, the stack script and the leg launcher as
+    they were at `96c54b9f` and `0b256139`, by blob (`45071e05`, `9bfb8996` and `ec77f7b7`), so the ledger's map of
+    their lines from `f694a450`'s stands; the fourteen undated `e2e_*` drivers unchanged, their defaults the old run
+    directory still; and that convention doc's §4.4, §4.6 and §10 where h1025 cites them. So nothing of #2360 is owed,
+    and h1025's order, armed auto-merge, merge routes, figures and re-arm are history
+    (`tmp/phase16-round34/orch/pass_facts/r34_pre_2360_{view,commits,runs}_pre1.txt`;
+    `tmp/phase16-round34/orch/fork_pre/main_187e3258_{stat,message}.txt`).
+  - **Since round 33's freeze**, as this pass found it (by `gh` GETs and the primaries' reflogs, read as files, on
+    2026-11-12 at 08:06:56Z and again from 23:05:32Z to 23:14:34Z, the HEAD reflogs at 23:11:06Z, and before the final
+    build on 2026-11-13 at 00:15:50Z): `main` had moved to `f85fbc8b` (juniper-ml#2534, 2026-11-09 15:13:37Z) between
+    round 33's final re-read and its freeze, and moved eleven times more by the second of those reads, to `15b5d9bb`,
+    by commit times: juniper-ml#2536, #2535 and #2537 (2026-11-09 19:26:24Z to 19:43:29Z, CI bumps), #2538 (2026-11-10
+    10:45:42Z), #2542 (21:34:49Z), #2543 (2026-11-12 00:39:18Z, the relaunch handoff), #2544 (01:04:23Z), #2545
+    (01:19:17Z), #2546 (01:36:12Z), #2360 (02:18:02Z) and #2547 (08:59:57Z, service-core closing a `/ws/training`
+    socket that a broadcast drops), 132 commits and 787 paths since `f694a450`, none of them the branch's, and the
+    gate's checker and baseline, `AGENTS.md` and `ci.yml` the same blobs at `15b5d9bb` as at `187e3258`
+    (`tmp/phase16-round34/orch/pass_facts/r34_main_overlap_pre2.txt` and `r34_pre_blobs_pre2.txt`); at the final read
+    `main` was `c85c960c`, four commits on, juniper-ml#2549 (2026-11-12 23:36:26Z, one new script under
+    `util/ad-hoc/`), #2551 (23:49:27Z, one new handoff), #2550 (2026-11-13 00:01:52Z, the consolidated plan's draft
+    re-plan, five files) and #2553 (00:15:30Z, the relaunch handoff's banner), 136 commits and 794 paths past
+    `f694a450`, still none of them the branch's. Canopy's `main` moved eleven times, from `d2cc7cd1` to `ee265fde`
+    (juniper-canopy#808, #805, #804, #810, #809, #803, #811, #813, #812, #814 and #815), cascor's nine times, from
+    `7640d420` to `b9167bdc` (juniper-cascor#753, #745, #746, #751, #750, #747, #752, #749 and #754), data's ten
+    times, from `272ff615` to `c68e6b4c` (juniper-data#529, #530, #526, #527, #533, #528, #532, #531, #534 and #535),
+    and cascor-client's twice, from `c4245a33` to `f429803e` (juniper-cascor-client#194 and #193). The primaries were
+    pulled in seven batches that hold a trio primary, on 2026-11-09 from 21:57:00Z, on 2026-11-10 from 11:56:02Z,
+    20:08:12Z and 20:43:35Z, and on 2026-11-12 from 02:00:21Z, 08:06:11Z and 11:28:40Z, with the juniper-ml primary's
+    pull of 2026-11-10 22:45:00Z and juniper-harcot's five of that day alone, as the parent's O13 now lists them:
+    canopy's, cascor's and data's six times each. By GitHub's compare of each span
+    (`tmp/phase16-round34/orch/pass_facts/r34_pre_trio_span_compare_pre2.txt`), canopy's pulls, `b4b01904` to
+    `ee265fde`, brought nothing under `src/` outside `src/tests/`, cascor's, `7640d420` to `b9167bdc`, five modules
+    there (juniper-cascor#753's two lifecycle modules and juniper-cascor#754's `src/api/observability.py` and two
+    websocket modules), and data's, `272ff615` to `c68e6b4c`, one under `juniper_data/` outside its tests
+    (juniper-data#534's `generators/_sequence.py`); and the juniper-ml primary's brought, twice, a change to
+    `juniper-service-core`'s two websocket modules (2026-11-09 21:57:12Z and 2026-11-12 11:28:40Z, juniper-ml#2534's
+    and #2547's). No session's transcript on this host records a tool call that made any pull, checkout or commit in a
+    primary in that time: both actor probes ran over each of 25 windows
+    (`tmp/phase16-round34/orch/pass_facts/r34_pre_pull_windows_pre{1,2}_stdout.txt`), no transcript holds a tool call
+    of any kind from 2026-11-09 16:15:08Z to 2026-11-12 00:19:14Z, and the flagged calls of the 2026-11-12 windows,
+    each read, are sessions' work in their own worktrees, read-only reads of a primary, and one session's
+    `fetch origin` in the cascor, canopy and data primaries at 00:43:33Z to 00:43:35Z, which moved no HEAD.
+    juniper-harcot was cloned under `Juniper/` on 2026-11-10 at 01:12:13Z, the twelfth repository there. The
+    juniper-ml primary's path is in h1025's Git state: it holds #2360's stack script, reaper and leg launcher at every
+    commit it has stood on since 2026-11-12 08:06:11Z. After the HEAD reflogs' read of 23:11:06Z, by the final one,
+    the juniper-ml primary had taken one more commit on its branch, `1fd192b5`, at 23:14:42Z, which juniper-ml#2549
+    merged at 23:36:27Z, and at 23:58:50Z had moved to another branch, at `85ed0bad`, GitHub's merge of `main` into
+    `feat/backup-phase-d-acceptance-probe-and-finish-tool` (that commit's message); and juniper-harcot had
+    fast-forwarded to its `origin/main` once more, at 23:30:54Z; no primary was pulled. The ask sweeps, run again on
+    2026-11-13 at 00:11:35Z, print the ten-keyword run unchanged and, unfiltered, three calls more, session
+    `f2b4e7c3`'s of 2026-11-12 from 23:24:23Z to 23:34:18Z, on other arcs' matters, each answered
+    (`tmp/phase16-round34/orch/pass_facts/r34_ask_sweep{,_all_1107}_final.txt`). The open PRs numbered 43 at the final
+    read (273 paths counted by PR, 89 distinct; 40 at 08:06:56Z, the 41 of the first launch less #2360, and 42 at
+    23:05:32Z, juniper-ml#2548 and #2549 new), none sharing a path with the branch; the four legs still listen, each
+    guard's pid its listener's, the trio's ports and guard directory stay empty, and `:8211` still has a listener with
+    no pid shown, which `main`'s `HANDOFF_2026-11-12_r-obs-sc-2-follow-ups-four-ruled-four-open.md` gives as the
+    recurrence container of a juniper-deploy Docker stack that "has run on this host for about two days" (its
+    statement of 2026-11-12, not checked here); the triage stands at 86 / 64 / 1 / 2 / 19, with 5 open P1 and 14 open
+    P2; and no PR or remote branch exists for Phase 16, nor one for Phase 17, `main`'s ledger ending at Phase 15.
+  - **The fork's own findings**, besides those the changes below answer. Round 33's record has it that a sweep "lists
+    no call still awaiting an answer": it can list one, and it can miss one. This session's call of 2026-11-12
+    08:06:27Z stood in its transcript, unanswered, until 22:59:33Z, and the sweep of 08:29:07Z lists it with no answer
+    (`tmp/phase16-round34/orch/pass_facts/r34_ask_sweep_gtmp_gate_pre1.txt`); session `a4e1e914`'s call of 2026-11-09
+    14:49:42Z, on another arc's matters, two of them O13's, was pending when the first launch's unfiltered sweeps were
+    written, at 15:27:18Z and 15:44:17Z, and is in neither (eighteen calls each,
+    `tmp/phase16-round34/orch/r34_ask_sweep_all_1107_launch{,2}.txt`), so the first launch's "none on the trio's
+    restart" was false in substance when written; it is in the sweeps of 2026-11-12, with no answer, the owner having
+    sent it back at 00:20:11Z by that arc's handoff on `main`. So a pending call can stand in its own session's
+    transcript, and a sweep still cannot show that none is pending in a session whose turn has not written it; round
+    33's record stands as that round's. The sweeps list 17 calls and 39 questions by the ten keywords since 2026-10-25
+    (14 and 31 at the first launch) and, unfiltered since 2026-11-07, 22 and 50 (18 and 38), at 08:17:24Z and the same
+    at 23:13Z but for the answer of 22:59:33Z: the four new are this session's two, `a4e1e914`'s, and session
+    `aee58c29`'s of 2026-11-09 15:59:06Z, on other arcs' matters, with no answer found
+    (`tmp/phase16-round34/orch/pass_facts/r34_ask_sweep{,_all_1107}_pre{1,2}.txt`). The relaunch handoff was wrong
+    when written in two matters, which its banner states: its "#2360 … its CI queued at 2026-11-12 00:20Z, so it may
+    merge before Phase 16" gives the time of a reading as if of the queueing, the five runs on `684c9751` having been
+    created on 2026-11-11 at 20:26:14Z and having sat queued with no job since, and that head could not merge on its
+    own, on the three failing tests above, as the pipeline had failed on `3aa722c0` in Regression Tests on 2026-11-10
+    at 20:16Z (`tmp/phase16-round34/orch/pass_facts/r34_pre_2360_runs_3aa722c0_pre2.txt`); and its list of the pulls
+    leaves out juniper-harcot's five alone of 2026-11-10 while it says that every pull of `main` on that date is
+    O13's. Three of the fork's first readings were corrected at its re-read: juniper-ml#2543's `mergedAt` is
+    00:39:19Z, 00:39:18Z being its commit's time; juniper-harcot's merges of `origin/main` on 2026-11-12 were three by
+    the close read, not two; and the landing's REST calls, 4,765 at `4963cb52`, are still under one hour's 5,000,
+    which round 34's files, not this pass's, are likely to pass.
+  - **What this pass changed** (`util/ad-hoc/2026-11-13_phase16_ledger_round34_prelaunch_corrections.py`, 22
+    substitutions in 4 files, generated by round 15's generator from EXACT blocks that the round's
+    `tmp/phase16-round34/o/r34_spec_build.py` built, round 33's builder unmoved; each change drafted and checked at
+    source by the orchestrator's fork before it was applied):
+    - h1025's G-TMP step: #2360 merged first, by the owner's ruling, so its order ("#2360 merges last"), its armed
+      auto-merge, its two routes to a signed merge, its figures and its re-arm give way to one paragraph that says
+      what happened, that nothing of #2360 is owed, and where the replaced procedure can still be read (h1025 at
+      `4963cb52`, `:170-265`, and the records of rounds 12 to 33); the branch's count by `main`'s checker at
+      `4963cb52`, 1,196 lines in 168 files; the drivers' defaults, kept on `main`, and their menu, its state words
+      moved; and this PR's own gate: the owner's ruling to list this branch's files in the baseline, by the method the
+      step already gave, the worktree dry run's eleven raised and five dropped entries where it said ten and three,
+      `main`'s dated statements of the baseline's size, and what the step does if `main` moves, or its baseline
+      changes, before the merge (the fork's findings 1 and 2; the last, and the two commits named before the session's
+      `update-branch`, the orchestrator's additions to the fork's draft);
+    - h1025's landing: why the relaunch handoff is the one round handoff kept out of the branch (finding 3); the REST
+      calls and the ledger's size on this pass's tree, 4,773 for 2,197 paths in 63 groups, with the two earlier
+      freezes', and what the step does once the run needs more than one hour's 5,000 (finding 10); and in its Git
+      state, the one more signed commit, the baseline;
+    - h1025's round recipe: a pass may precede a round's launch, by the owner's instruction; round 34's first launch,
+      its pre-launch pass and its relaunch among the handoffs the rounds ran from; and its Supersedes line, naming the
+      relaunch handoff as on `main` (finding 7);
+    - the parent's O13: the pulls of `main` from 2026-11-09 21:57:00Z to 2026-11-12 11:28:44Z, juniper-harcot's six of
+      2026-11-10 among them, with no session's transcript recording a tool call that made any; what stays out, the
+      juniper-ml primary's pulls of branches, juniper-harcot's pulls of 2026-11-11 and its merges of 2026-11-12; the
+      list's close at this pass's read of 2026-11-12 23:11:06Z, by the owner's ruling; eleven repositories until
+      juniper-harcot's clone, twelve since (findings 4 and 5); and, in "Still open", two questions another arc put to
+      the owner, by `main`'s R-OBS handoff's statement;
+    - the parent's C6, h1025's pull history and item 37: the canopy, cascor and data primaries' six pulls each, and
+      what a restart would now load (finding 4);
+    - h1025's Git state: the juniper-ml primary's path from round 33's final re-read to this pass's read, and that it
+      holds #2360's stack script, reaper and leg launcher since 2026-11-12 08:06:11Z (finding 6);
+    - the state words that #2360's merge moves: h1025's message to turing, its item 29 and the ledger's, its reaper
+      rule and its Key context's two lines, the ledger's lead to its map of juniper-ml's lines, and the parent's
+      sentence on the drivers' defaults (finding 1);
+    - the PR body draft: `main`'s baseline among its Files, its counts to fill at the landing (`_BASELINE_`), and its
+      landing line (finding 2);
+    - outside the pass: the relaunch handoff's banner, on `main` by juniper-ml#2553, stating what it got wrong at its
+      writing and what was overtaken since (finding 9), its untracked copy in this worktree moved to
+      `tmp/phase16-round34/orch/` before the freeze; the first launch's lane scratch moved aside, with its briefs; and
+      no script archived: the tools this pass used, `tmp/phase16-round34/o/r34_gtmp_branch_count.py`, the fork's
+      eleven `tmp/phase16-round34/o/r34_pre_*.py` (`addadd_probe`, `dryrun_classes`, `fill_old`, `fork_trial`,
+      `h1025_cites`, `join`, `pull_contents`, `pull_windows`, `sweep`, `sweep_paras` and `window_cmds`) and the
+      orchestrator's `r34_pre_banner.py`, `r34_pre_build_pass.py`, `r34_pre_test_builder.py` and
+      `r34_pre_rebuild_and_gate.bash` there, are left in `tmp/phase16-round34/o/`, which round 34's archive takes
+      whole.
+  - **The pass's gates.** The builder was checked before the first build, on 2026-11-12 at 23:06:55Z
+    (`tmp/phase16-round34/o/r34_pre_test_builder.py`, `tmp/phase16-round34/orch/r34_pre_test_builder_stdout.txt`): its
+    code is round 33's, and it rebuilt round 33's spec byte for byte from round 33's sources on `36ef1019`'s ten
+    files, with the 26 window stops that round 33's build printed. The gate script,
+    `tmp/phase16-round34/o/r34_pre_rebuild_and_gate.bash` (round 33's with its base, its pass and its builder
+    changed), ran three times, each restoring the four files from `4963cb52` and rebuilding: on trial values, on the
+    final ones but for the landing's five figures, and with those five measured on the second run's tree
+    (`tmp/phase16-round34/orch/r34_pre_gate_{trial1,trial2,final}.txt`). On the last, the pass applied and replayed on
+    `4963cb52`'s four files, 4 of 4 identical, and refused a second run; the four files' tables counted clean; no
+    added line was over its width and none held odd backticks; G5 passed on the whole scope; the CodeQL prescreen
+    predicted no alert in the PR's 1,927 Python files; the email and secret scan found the shapes round 33's found,
+    three and seven, and no other; and the marker scan found no whole marker in the three changed files under
+    `prompts/` and `reports/`. The pinned pre-commit hooks, the link check skipped, had passed on the pass's five
+    files alone after the first run. The pass's pre-commit run, over the PR's 2,197 paths through
+    `--from-ref f694a450` and a `--to-ref` commit of the index's tree, the freeze's, that no ref holds, skipped the
+    link check (`SKIP=juniper-check-doc-links`), and the hook's checker with its arguments and `--exclude tmp` passed
+    on 1,781 files.
+  - **Recorded, not changed:** round 33's record's sentence on what a sweep lists, as above, and its two echoes in
+    rounds 31's and 32's records, each that round's; the cites of h1025's lines in older records and in superseded
+    round handoffs, which this pass moves again, the G-TMP step being 64 lines shorter: none that is unpinned was true
+    at `4963cb52`, by the sweep that `tmp/phase16-round34/orch/fork_pre/pre_line_cites.md` records, with each block's
+    shift; #2360's five workflow runs of 2026-11-11 20:26:14Z, never started, their cause not read;
+    `tmp/phase16-round34/o/r34_2360_shared.py`, which no longer runs since #2360 is not open, and
+    `r34_count_2360_vs_main.py`, which compares a superseded head, each as copied; the first launch's three briefs, as
+    sent, in `tmp/phase16-round34/launch1_ratelimited/briefs/`; and the owner's menu for the drivers' defaults, which
+    stands open, its ruling now for a follow-up issue.
+  - **Not verified:** who made the pulls, the checkouts and the commits in the primaries: no transcript on this host
+    records one, juniper-harcot has no session directory under `~/.claude/projects/`, and the commits the juniper-ml
+    primary took are signed with a user key; `main`'s R-OBS handoff's two statements used here, the owner's sending
+    back of two questions and the Docker stack on `:8211`, read from its file; GitHub's `update-branch` on an
+    identical or a differing add/add, tried with `git merge-tree` (git 2.53.0) on real trees only; the size a listed
+    baseline will have, 483 files and 1,649 lines by addition at `4963cb52`, no regeneration having run on a merged
+    checkout; and h1025's driver-run rules against `main`'s scripts line by line, beyond the fourteen drivers' and the
+    three scripts' blobs.
+  - **Not taken:** nothing: no lane reported, and each of the fork's ten findings is answered above or recorded.
+  - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
+  - **This pass changed numbers, owed actions and records** (#2360's order and everything h1025 owed it; this PR's own
+    G-TMP step, by the owner's ruling; O13's pulls and its close; C6, h1025's pull history and Git state, and item 37;
+    h1025's landing figures and its recipe; the PR body draft's Files), and round 33's record already requires round
+    34 (§4 of the consensus procedure): its lanes review this pass's freeze.
 
 ### Matrix effect and counts
 
@@ -17887,16 +18114,17 @@ number (the owner, 2026-10-23), so they are Phase 17's to record. After this pha
     pass-diff and path-list outputs, and the orchestrator's own scratch, which the rounds' records, briefs and archived
     probes cite or read, the archiver copying `.py` probes only; and the `/tmp` directive's `ceiling-test/`,
     `tmp-rule-2360/` and `tmp-rulings-2026-10-26/`, which juniper-ml#2360 and its ten sibling PRs, open on 2026-10-26,
-    used: the ten merged by 2026-10-28 01:32Z, and #2360 still uses them; rounds 11 and 12, Lanes 16P-R11B and
-    16P-R12A) is no longer used by this or any other work arc and no longer needed for documentation or reference,
-    and has been archived in a non-temporary directory where needed (the owner's ruling of 2026-10-26 on a work arc's
-    `tmp/` files; `git worktree remove` deletes ignored files, this ledger's `:2638-2639`) (round 10, Lanes 16P-R10A
-    and 16P-R10B), with `git worktree remove` alone,
-    run from the main checkout by a session started there or by the owner: keep every local `provenance/*` ref (A6
-    lists three on the Linux host), and the local branch `docs/canopy-e2e-phase16`, the only ref holding this phase's
-    freeze commits (`3050eaec`, `486e05ba` and each later round's), which its Consensus record cites and its passes
-    replay from. Their removal waits on O2: the parent's § Context A6 lists them, beside the local-only commits of
-    Phases 6 to 15 (rounds 3 to 5);
+    used: the ten merged by 2026-10-28 01:32Z and #2360 on 2026-11-12, so none of the eleven is open, though `main`'s
+    convention doc still cites a `ceiling-test` measurement (its §4.7); rounds 11 and 12, Lanes 16P-R11B and 16P-R12A;
+    #2360's merge, round 34's pre-launch pass) is no longer used by this or any other work arc and no longer needed
+    for documentation or reference, and has been archived in a non-temporary directory where needed (the owner's
+    ruling of 2026-10-26 on a work arc's `tmp/` files; `git worktree remove` deletes ignored files, this ledger's
+    `:2638-2639`) (round 10, Lanes 16P-R10A and 16P-R10B), with `git worktree remove` alone, run from the main
+    checkout by a session started there or by the owner: keep every local `provenance/*` ref (A6 lists three on the
+    Linux host), and the local branch `docs/canopy-e2e-phase16`, the only ref holding this phase's freeze commits
+    (`3050eaec`, `486e05ba` and each later round's), which its Consensus record cites and its passes replay from.
+    Their removal waits on O2: the parent's § Context A6 lists them, beside the local-only commits of Phases 6 to 15
+    (rounds 3 to 5);
   - the local branch `docs/canopy-e2e-phase12`, at `1c38266a` like `provenance/canopy-e2e-phase12-local-2026-10-10`,
     and named like juniper-ml#2263's head: delete it with `git branch -D` once it is checked equal to that ref, never
     through the procedure, whose Step 2 would push it.
@@ -18054,6 +18282,8 @@ New items:
       round 31's re-read, 2026-11-08 14:46:58Z; round 31, Lane 16P-R31A's MINOR 3 and Lane 16P-R31B's MINOR 1; and at
       `b4b01904` from a pull on 2026-11-09 at 10:37:12Z, by no recorded actor, that changed nothing under `src/`,
       canopy#806's `CHANGELOG.md` and `requirements.lock` only, as read at round 33's final re-read, 15:08:53Z; round
-      33, Lane 16P-R33A's MAJOR 1 and Lane 16P-R33B's MAJOR 1), which a restart under O13 would load (round 17, Lanes
-      16P-R17A and 16P-R17B; round 20, Lane 16P-R20B's MINOR 2): re-derive both arms on canopy `main` before O18 goes
-      to the owner (round 13, Lane 16P-R13B).
+      33, Lane 16P-R33A's MAJOR 1 and Lane 16P-R33B's MAJOR 1; and at `ee265fde` from six pulls more, from 2026-11-09
+      at 21:57:01Z to 2026-11-12 at 11:28:41Z, by no recorded actor, twelve commits that changed nothing under `src/`
+      but thirteen files in `src/tests/`, as read at round 34's pre-launch pass's read of 2026-11-12 23:11:06Z), which
+      a restart under O13 would load (round 17, Lanes 16P-R17A and 16P-R17B; round 20, Lane 16P-R20B's MINOR 2):
+      re-derive both arms on canopy `main` before O18 goes to the owner (round 13, Lane 16P-R13B).

@@ -65,8 +65,9 @@ On 2026-10-10 the Linux host's Lane A session checked canopy#731 live on its mer
   - repairs to four census instruments (item 24's push-order comparison, T-apply's clamp record, and the shim's docstring);
   - Phase 16's relocator, its G5 rewrite (123 probes: 70 of 2026-10-10, 13 of rounds 8 and 9, 2 of round 11, 1 of round 17's lane `o`, 2 of round 20's lanes `b` and `o`, 3 of round 22's lanes `b` and `o`, 2 of round 23's lane `a`, 2 of round 25's lanes `a` and `b`, 2 of round 27's lanes `a` and `b`, 1 of round 29's lane `a`, 1 of round 31's lane `a`, 8 of round 32's lane `a` and 16 of round 33's lanes `a` and `b`;
     the tool's 115 reversible by its `--reverse`, the eight by hand by their marker lines; since round 12 it places the import it adds by `ast`, and since round 13 it refuses three shapes, and since round 14 four, that would leave a probe raising `NameError`), its probe archiver and CodeQL fixer, its round passes, its rounds' archived probes, each round's gate script from round 25 on, archived by hand (`…_rNN_o_rNN_rebuild_and_gate.bash`), and the orchestrator's five gate helpers.
+- `conf/tmp_path_literal_baseline.json`: this branch's files that hold a system temp-directory path, all under `util/ad-hoc/`, listed for gate G-TMP, which `main` has had since juniper-ml#2360 merged, as the owner ruled on 2026-11-12: _BASELINE_; regenerated on this PR's head once it was up to date with `main`, in a signed commit of its own.
 
-Landed from the Linux host through the API as GitHub-signed commits (`util/ad-hoc/2026-09-24_push_phase9_signed_groups.py`, with the ledger alone and last). The local freeze commits stay unsigned and local.
+Landed from the Linux host through the API as GitHub-signed commits (`util/ad-hoc/2026-09-24_push_phase9_signed_groups.py`, with the ledger alone and last), then brought up to date with `main`, and then the baseline's commit. The local freeze commits stay unsigned and local.
 
 ## Requirements
 
