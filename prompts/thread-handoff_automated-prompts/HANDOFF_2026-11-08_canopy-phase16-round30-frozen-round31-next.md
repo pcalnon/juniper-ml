@@ -22,13 +22,14 @@
 > 14:25:43Z to 14:25:47Z, to `c6bdfd16`, juniper-ml#2520's head, each by no recorded actor, so its O13 "who made the
 > pulls" names 2026-11-06's only, not the four of 2026-11-08 08:30:54Z to 08:33:30Z that came after it (the 14:25Z
 > `pull --tags` is not one of O13's, round 32, Lane 16P-R32B's MINOR 1; round 33, Lane 16P-R33B's MINOR 6), nor, as
-> when it was written, the 2026-10-26, 2026-10-29 and 2026-10-30 pulls that O13 keeps open (round 33, Lane 16P-R33B's
-> NIT 7); and its 94 open PRs at 01:42:04Z were 44 at round 31's launch, 42 at the pass's first re-read and 44 at its
-> final re-read (round 31's record; the 42, `tmp/phase16-round31/orch/pass_facts/r31_open_pr_stdout_pass1.txt`; round
-> 32, Lane 16P-R32A's NIT 1 and Lane 16P-R32B's NIT 3); and its call (a)'s "their runs' keys unknown" is answered:
-> the kept runs of rounds 25 to 27 select exactly what the sweep's ten default keywords select (round 31, Lane
-> 16P-R31B's NIT 4). Its merge approval was granted again on 2026-11-08, in the sessions that ran round 31
-> (09:09:10Z, its transcript's line 50) and its pass (14:45:09Z, its transcript's line 52).
+> when it was written, the 2026-10-26, 2026-10-29 and 2026-10-30 pulls that O13 keeps open (round 33, the class of
+> Lane 16P-R33B's NIT 7, the orchestrator's; round 34, Lane 16P-R34A's NIT 24); and its 94 open PRs at 01:42:04Z were
+> 44 at round 31's launch, 42 at the pass's first re-read and 44 at its final re-read (round 31's record; the 42,
+> `tmp/phase16-round31/orch/pass_facts/r31_open_pr_stdout_pass1.txt`; round 32, Lane 16P-R32A's NIT 1 and Lane
+> 16P-R32B's NIT 3); and its call (a)'s "their runs' keys unknown" is answered: the kept runs of rounds 25 to 27
+> select exactly what the sweep's ten default keywords select (round 31, Lane 16P-R31B's NIT 4). Its merge approval
+> was granted again on 2026-11-08, in the sessions that ran round 31 (09:09:10Z, its transcript's line 50) and its
+> pass (14:45:09Z, its transcript's line 52).
 
 **Written**: 2026-11-08 about 01:55Z by session `38dad48f-61b8-4f27-9162-96235611cd8d`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host (entered by `EnterWorktree` from

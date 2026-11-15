@@ -7,23 +7,28 @@
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Its "about 11:20Z" is its file's time,
 > 11:16:53Z, and its line numbers are `36ef1019`'s. It was wrong when written: its O13 line names, of the pulls whose
 > actor O13 asks, only those of 2026-11-06, 2026-11-08 and 2026-11-09, leaving out the 2026-10-26, 2026-10-29 and
-> 2026-10-30 pulls that O13 keeps open (round 33, the class of Lane 16P-R33B's NIT 7, the orchestrator's); and the
-> list of its session's inline commands it names, `tmp/phase16-round33/orch/r33_inline_cmds_6290.md`, last written at
-> 11:15:10Z, names neither that session's command of 11:17:05Z that wrote `r33_new_files_with_handoff.txt` and
-> `r33_marker_paths_handoff.txt` and scanned the 112 new files and this file, nor its memory append of 11:17:14Z
-> (round 33, the class of Lane 16P-R33A's MINOR 1, the orchestrator's). Since then: its one open call for the owner,
+> 2026-10-30 pulls that O13 keeps open (round 33, the class of Lane 16P-R33B's NIT 7, the orchestrator's). Since
+> then: the list of its session's inline commands it names, `tmp/phase16-round33/orch/r33_inline_cmds_6290.md`, last
+> written at 11:15:10Z, was overtaken by that session's own command of 11:17:05Z that wrote
+> `r33_new_files_with_handoff.txt` and `r33_marker_paths_handoff.txt` and scanned the 112 new files and this file,
+> and by its memory append of 11:17:14Z, both later than this file (round 33, the class of Lane 16P-R33A's MINOR 1,
+> the orchestrator's; not wrong when written, round 34, Lane 16P-R34A's MINOR 13); its one open call for the owner,
 > O13's list scope, was answered on 2026-11-09 at 14:13:29Z, in the session that wrote the pass, "Date rule, stated",
 > so O13 states that it lists the pulls of `main` into a primary on each date on which a trio primary was pulled,
 > 2026-11-09's join it, and the three pulls of `main` of 2026-11-03 and 2026-11-04 stay out (round 33's record);
 > juniper-ml `main`, `734aab58` at its file's time, moved to `7b3b91b7` (juniper-ml#2531, 11:22:25Z), `a03680c8`
-> (juniper-ml#2532, 11:49:49Z), `80dfcf40` (juniper-ml#2533, 14:45:37Z) and `1710ea90` (juniper-ml#2529, 14:58:55Z),
-> `origin/main` fetched at 11:38:04Z, 11:50:08Z and 14:59:18Z, their actors not read, none sharing a path with the
-> branch and `AGENTS.md`'s count staying 232, so #2360 still owes the 234 it gives; its account of the juniper-ml
+> (juniper-ml#2532, 11:49:49Z), `80dfcf40` (juniper-ml#2533, 14:45:37Z) and `1710ea90` (juniper-ml#2529, 14:58:55Z)
+> by the pass's final re-read, and after it, before the freeze (15:19:43Z), to `f85fbc8b` (juniper-ml#2534,
+> 15:13:37Z), `origin/main` fetched at 11:38:04Z, 11:50:08Z, 14:59:18Z and 15:14:32Z, their actors not read, none of
+> the five sharing a path with the branch and `AGENTS.md`'s count staying 232, so #2360 still owed the 234 it gave
+> (`main`'s fifth move, round 34, Lane 16P-R34A's MINOR 12; "owed", its NIT 31); its account of the juniper-ml
 > primary, on the new branch at `b9d74619`, and its O13 line's 2026-11-09 pulls were overtaken when that primary was
 > checked out from the branch back to `main` at 14:19:28Z and pulled to `a03680c8` at 14:19:32Z, a pull O13 now lists
 > by its date rule, no session's transcript recording a tool call that made them, and no primary's HEAD moved after
 > that by the pass's final re-read, at 15:08:53Z; and its 42 open PRs were 42 at that re-read, 38 of them sharing
-> eight paths with #2360 (round 33's record). Its 112 untracked files joined the tree with round 33's freeze. Session
+> eight paths with #2360 (round 33's record). Its 112 untracked files joined the tree with round 33's freeze, and
+> round 34's first launch, of 2026-11-09 at 15:46Z, ran from it too, in the session that froze round 33's pass, its
+> two lanes stopping at the account's weekly limit before either reported (round 34, Lane 16P-R34A's NIT 32). Session
 > `6290230e`'s transcript, with its lanes', is in the primary's project directory (moved at 14:04:44Z, the file's
 > ctime; its last `relocated` record, line 3187 of 3189). Its merge approval was granted again on 2026-11-09 at
 > 14:04:31Z, in the session that wrote the pass (its transcript's line 51).
