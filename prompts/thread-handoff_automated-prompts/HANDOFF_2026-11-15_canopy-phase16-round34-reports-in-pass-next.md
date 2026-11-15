@@ -13,10 +13,12 @@
 > `16f2512b` at its read, moved to `a949d504` (juniper-ml#2567, 00:40:11Z), and to `e8c97956` (juniper-ml#2569,
 > 2026-11-15 01:35:24Z) by the pass's final read, none of its paths the branch's, and canopy's, cascor's, data's and
 > cascor-client's `main` moved too, data's to `706f14a2` (juniper-data#539, 00:50:33Z, after juniper-data#538 at
-> 00:22:51Z); its 30 open PRs were 37 at the pass's final read, at 2026-11-15 01:54:04Z, none sharing a path with the
-> branch; its G5 account of 136 (126 by the tool, ten by hand) became 137, eleven by hand, when the pass's session
-> edited one of lane `o`'s archived scripts by hand; and no primary's HEAD had moved after 2026-11-14 09:52:35Z by
-> that read (round 34's record).
+> 00:22:51Z); its "30 open PRs" is `gh pr list`'s default limit of 30, not a count (session `0fe90bb3`'s command of
+> 00:02:56Z gave no `--limit`; 33 were open then, by GitHub's open and close times), the facts tool counting 33 at
+> the pass's first read and 37 at its final read, at 2026-11-15 01:54:04Z, none sharing a path with the branch (round
+> 35, Lane 16P-R35A's MINOR 4 and Lane 16P-R35B's MINOR 4); its G5 account of 136 (126 by the tool, ten by hand)
+> became 137, eleven by hand, when the pass's session edited one of lane `o`'s archived scripts by hand; and no
+> primary's HEAD had moved after 2026-11-14 09:52:35Z by that read (round 34's record).
 
 **Written**: 2026-11-15 about 00:10Z (2026-11-14 in America/Chicago) by session
 `0fe90bb3-5635-4b42-81fb-6ee70b9a9ea8`, in juniper-ml worktree `.claude/worktrees/distributed-giggling-clarke` on the
