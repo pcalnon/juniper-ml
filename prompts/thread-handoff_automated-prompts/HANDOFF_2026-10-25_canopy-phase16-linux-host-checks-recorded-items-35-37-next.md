@@ -406,28 +406,30 @@ filing.
        (`util/open_signed_pr.py:151-153`) (round 34, Lane 16P-R34A's MAJOR 1 and Lane 16P-R34B's MAJOR 2; `TMPDIR`,
        its NIT); read the REST budget first (`gh api rate_limit --jq '.resources.core|{remaining,reset}'`, 5,000 calls
        an hour for the account, shared by every session): the run makes one REST call to start, six for each group and
-       two for each path, which it reads back after its group and again in its last step (`:142-151`), 5,921 on the
-       tree round 35's pass froze (2,735 paths in 75 groups; 4,359 at `36ef1019`, 4,765 at `4963cb52`, 4,773 at
-       `1e5ac104`, 5,417 at `57ab577a`, for 2,498 paths in 70 groups, and 5,419 at `9645cbbc`, for 2,499 in 70), more
-       with each round's files (on the tree pushed, 1 + 6 × its groups, which the dry run's first lines count,
-       `:105-106`, + 2 × its paths, `git diff --name-only f694a450 HEAD | wc -l`; the dry run itself costs two a
-       group), and a refused call stops it (its `_out` raises, `:53`), so start just after a `reset`: every group then
-       lands within the first 1 + 6 × groups + paths calls, 3,186 on this pass's tree, and the stop falls in the last
-       step (round 35, Lane 16P-R35B's NIT 11), and once it needs more than 5,000, as it does from round 34's pass's
-       freeze on, it cannot finish within one window of that hourly limit, however long it runs ("one window", round
-       34, Lane 16P-R34B's NIT): expect it to stop at the limit and resume it as below after the `reset` (round 33,
-       Lane 16P-R33B's MINOR 3; the figures, round 34's pre-launch pass and pass, and round 35's pre-launch pass and
-       pass); the ledger's group is one `createCommitOnBranch` call carrying the whole file base64-encoded, 1,722,199
-       bytes on that tree (2,296,268 encoded; 1,581,537 at `36ef1019`, 1,609,839 at `4963cb52`, 1,634,659 at
-       `1e5ac104`, 1,671,862 at `57ab577a` and 1,685,504 at `9645cbbc`; it grows with each round's record, and
-       `git cat-file -s` of the ledger at `HEAD` gives it; round 33, Lane 16P-R33B's NIT 3), more than the ledger has
-       been on `main`, Phase 15's 1,126,985 bytes, which juniper-ml#2303 took in one call (`8bed2b44`), though one
-       signed commit has carried more in this repository: juniper-ml#2054's `cba09c0b` added one file of 1,872,592
-       bytes (2,496,792 encoded; 2026-09-23, its committer `web-flow`, its route inferred; its parent, `41e58f90`,
-       added one of 1,638,062, less than the ledger since `57ab577a`; round 34, Lane 16P-R34B's MINOR 14; round 35,
-       Lane 16P-R35B's MINOR 8); so the call still shows only whether this one comes back clean; if the script stops
-       at any group, after its five attempts there (`:121`) or at the rate limit, never run it again, since it refuses
-       a branch not at `--base` (`:108-110`): read the branch's head and its message by
+       two for each path, which it reads back after its group and again in its last step (`:142-151`), 5,923 on the
+       tree round 36's pre-launch pass froze (2,736 paths in 75 groups; 4,359 at `36ef1019`, 4,765 at `4963cb52`,
+       4,773 at `1e5ac104`, 5,417 at `57ab577a`, for 2,498 paths in 70 groups, 5,419 at `9645cbbc`, for 2,499 in 70,
+       and 5,921 at `f89a60a2`, for 2,735 in 75), more with each round's files (on the tree pushed, 1 + 6 × its
+       groups, which the dry run's first lines count, `:105-106`, + 2 × its paths,
+       `git diff --name-only f694a450 HEAD | wc -l`; the dry run itself costs two a group), and a refused call stops
+       it (its `_out` raises, `:53`), so start just after a `reset`: every group then lands within the first 1 + 6 ×
+       groups + paths calls, 3,187 on the tree round 36's pre-launch pass froze, and the stop falls in the last step
+       (round 35, Lane 16P-R35B's NIT 11), and once it needs more than 5,000, as it does from round 34's pass's freeze
+       on, it cannot finish within one window of that hourly limit, however long it runs ("one window", round 34, Lane
+       16P-R34B's NIT): expect it to stop at the limit and resume it as below after the `reset` (round 33, Lane
+       16P-R33B's MINOR 3; the figures, round 34's pre-launch pass and pass, round 35's pre-launch pass and pass, and
+       round 36's pre-launch pass); the ledger's group is one `createCommitOnBranch` call carrying the whole file
+       base64-encoded, 1,735,483 bytes on that tree (2,313,980 encoded; 1,581,537 at `36ef1019`, 1,609,839 at
+       `4963cb52`, 1,634,659 at `1e5ac104`, 1,671,862 at `57ab577a`, 1,685,504 at `9645cbbc` and 1,722,199 at
+       `f89a60a2`; it grows with each round's record, and `git cat-file -s` of the ledger at `HEAD` gives it; round
+       33, Lane 16P-R33B's NIT 3), more than the ledger has been on `main`, Phase 15's 1,126,985 bytes, which
+       juniper-ml#2303 took in one call (`8bed2b44`), though one signed commit has carried more in this repository:
+       juniper-ml#2054's `cba09c0b` added one file of 1,872,592 bytes (2,496,792 encoded; 2026-09-23, its committer
+       `web-flow`, its route inferred; its parent, `41e58f90`, added one of 1,638,062, less than the ledger since
+       `57ab577a`; round 34, Lane 16P-R34B's MINOR 14; round 35, Lane 16P-R35B's MINOR 8); so the call still shows
+       only whether this one comes back clean; if the script stops at any group, after its five attempts there
+       (`:121`) or at the rate limit, never run it again, since it refuses a branch not at `--base` (`:108-110`): read
+       the branch's head and its message by
        `gh api repos/pcalnon/juniper-ml/branches/docs/canopy-e2e-phase16 --jq '.commit.sha, .commit.commit.message'`
        (the message's first line is its subject): the subject, "signed upload k/N", names the last group that landed,
        groups 1 to k being on the branch (a stop in the last step, after the last group, needs only the tree
@@ -875,23 +877,24 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
 ## Git state
 
 - **juniper-ml.** Branch `docs/canopy-e2e-phase16`, cut from `main` `f694a450`, with local unsigned freeze commits for
-  each round and for round 34's and round 35's pre-launch passes, never pushed (round 35, Lane 16P-R35B's NIT 5). At
-  landing it is pushed through the API as GitHub-signed commits to a remote branch of the same name created at its
-  base, `f694a450`, and the PR is then brought up to date with `main` server-side and takes one more signed commit,
-  `main`'s G-TMP baseline with this branch's files listed (Remaining step 1). The juniper-ml primary checkout, from
-  which step 2 runs the trio's `--down` and `--up`, stood at round 31's re-read (2026-11-08 14:46:58Z) on the branch
-  `feat/article-draft_backup-fix-notes`, at `c6bdfd16`, the head of juniper-ml#2520, merged at 14:39:09Z (round 31's
-  record; round 31, Lane 16P-R31B's MINOR 1), then on `main` from 2026-11-09 09:46:15Z, pulled to `4bae7520` at
-  09:46:20Z (round 32's record), and from 10:40:25Z on the branch `feat/wrote-quick-ad-hoc-pid-attribute-search`, at
-  `b9d74619` from 10:43:45Z, a signed commit adding only `util/ad-hoc/get_process_pid_groups.bash`, where it stood at
-  round 33's first re-read, 14:06:32Z (round 33, Lane 16P-R33B's MINOR 4 and Lane 16P-R33A's NIT 17), and on `main`
-  again from 14:19:28Z, pulled to `a03680c8` at 14:19:32Z, where it stood at round 33's final re-read, 15:08:53Z
-  (round 33, the orchestrator's); each commit it stood on to there holds `f694a450`'s `util/isolated_stack.bash` by
-  blob id, `7b1496cb`, its working file not read (the working file, round 32, Lane 16P-R32B's MINOR 2). From there to
-  round 34's pre-launch pass's read of 2026-11-12 23:11:06Z, no session's transcript recording a tool call that moved
-  it: on `main`, pulled to `b47b07d1` (2026-11-09 21:57:12Z) and `068c2859` (2026-11-10 11:56:31Z); from 21:19:59Z to
-  21:27:50Z on the branch `fix/remove-unnecessary-icon-image-files`, taking there the commit `9cfa9ab0` at 21:20:17Z,
-  the head of juniper-ml#2542; on `main`, pulled to `68f9ebcd` (22:45:00Z); on 2026-11-11 from 23:43:51Z on the branch
+  each round and for round 34's, round 35's and round 36's pre-launch passes, never pushed (round 35, Lane 16P-R35B's
+  NIT 5; round 36's pre-launch pass). At landing it is pushed through the API as GitHub-signed commits to a remote
+  branch of the same name created at its base, `f694a450`, and the PR is then brought up to date with `main`
+  server-side and takes one more signed commit, `main`'s G-TMP baseline with this branch's files listed (Remaining
+  step 1). The juniper-ml primary checkout, from which step 2 runs the trio's `--down` and `--up`, stood at round 31's
+  re-read (2026-11-08 14:46:58Z) on the branch `feat/article-draft_backup-fix-notes`, at `c6bdfd16`, the head of
+  juniper-ml#2520, merged at 14:39:09Z (round 31's record; round 31, Lane 16P-R31B's MINOR 1), then on `main` from
+  2026-11-09 09:46:15Z, pulled to `4bae7520` at 09:46:20Z (round 32's record), and from 10:40:25Z on the branch
+  `feat/wrote-quick-ad-hoc-pid-attribute-search`, at `b9d74619` from 10:43:45Z, a signed commit adding only
+  `util/ad-hoc/get_process_pid_groups.bash`, where it stood at round 33's first re-read, 14:06:32Z (round 33, Lane
+  16P-R33B's MINOR 4 and Lane 16P-R33A's NIT 17), and on `main` again from 14:19:28Z, pulled to `a03680c8` at
+  14:19:32Z, where it stood at round 33's final re-read, 15:08:53Z (round 33, the orchestrator's); each commit it
+  stood on to there holds `f694a450`'s `util/isolated_stack.bash` by blob id, `7b1496cb`, its working file not read
+  (the working file, round 32, Lane 16P-R32B's MINOR 2). From there to round 34's pre-launch pass's read of 2026-11-12
+  23:11:06Z, no session's transcript recording a tool call that moved it: on `main`, pulled to `b47b07d1` (2026-11-09
+  21:57:12Z) and `068c2859` (2026-11-10 11:56:31Z); from 21:19:59Z to 21:27:50Z on the branch
+  `fix/remove-unnecessary-icon-image-files`, taking there the commit `9cfa9ab0` at 21:20:17Z, the head of
+  juniper-ml#2542; on `main`, pulled to `68f9ebcd` (22:45:00Z); on 2026-11-11 from 23:43:51Z on the branch
   `fix/gitignore-update`, but for 23:44:00Z to 23:44:25Z, on `main` (round 34, Lane 16P-R34A's NIT 8 and Lane
   16P-R34B), taking there the commit `cd112c04` at 23:44:45Z, and from 23:45:03Z on #2360's branch, pulled to
   `684c9751` (23:45:39Z), `658d1aa1` (2026-11-12 01:12:27Z) and `688b1e68` (01:59:44Z), but for 00:00:27Z to
@@ -1047,10 +1050,10 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
     `2026-10-05_f058_watchdog_alias_replay.py`;
   - new: `2026-10-23_phase16_canopy_line_relocator.py`, `2026-10-24_phase16_home_path_literal_rewrite.py`,
     `2026-10-24_archive_phase16_lane_probes.py`, `2026-10-24_phase16_probes_codeql_fixes.py`, Phase 16's round passes,
-    round 34's pre-launch pass (round 34, Lane 16P-R34B's NIT) and round 35's (its own record, the class of that NIT),
-    its rounds' archived probes, each round's gate script from round 25 on, archived by hand as
-    `…_rNN_o_rNN_rebuild_and_gate.bash` (round 33, Lane 16P-R33B's NIT 8) and, for the pre-launch passes of rounds 34
-    and 35, `…_r34_o_r34_pre_rebuild_and_gate.bash` (round 34, the orchestrator's) and
+    round 34's pre-launch pass (round 34, Lane 16P-R34B's NIT), round 35's (its own record, the class of that NIT) and
+    round 36's (its own record), its rounds' archived probes, each round's gate script from round 25 on, archived by
+    hand as `…_rNN_o_rNN_rebuild_and_gate.bash` (round 33, Lane 16P-R33B's NIT 8) and, for the pre-launch passes of
+    rounds 34 and 35, `…_r34_o_r34_pre_rebuild_and_gate.bash` (round 34, the orchestrator's) and
     `…_r35_o_r35_pre_rebuild_and_gate.bash` (round 35, the orchestrator's), and the orchestrator's five gate helpers
     (`2026-10-26_phase16_orchestrator_*.py`; the fifth, `…_precommit_files.py`, from round 8).
 - **At the landing,** `conf/tmp_path_literal_baseline.json`: `main`'s gate G-TMP baseline with this branch's files
