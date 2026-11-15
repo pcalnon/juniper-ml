@@ -383,22 +383,23 @@ filing.
        (`util/open_signed_pr.py:151-153`) (round 34, Lane 16P-R34A's MAJOR 1 and Lane 16P-R34B's MAJOR 2; `TMPDIR`,
        its NIT); read the REST budget first (`gh api rate_limit --jq '.resources.core|{remaining,reset}'`, 5,000 calls
        an hour for the account, shared by every session): the run makes one REST call to start, six for each group and
-       two for each path, which it reads back after its group and again in its last step (`:142-151`), 5,417 on the
-       tree round 34's pass froze (2,498 paths in 70 groups; 4,359 at `36ef1019`, 4,765 at `4963cb52` and 4,773 at
-       `1e5ac104`), more with each round's files, and a refused call stops it (its `_out` raises, `:53`), so start
-       with that many remaining, else after the `reset`, and once it needs more than 5,000, as it does from round 34's
-       pass's freeze on, it cannot finish within one window of that hourly limit, however long it runs ("one window",
-       round 34, Lane 16P-R34B's NIT): expect it to stop at the limit and resume it as below after the `reset` (round
-       33, Lane 16P-R33B's MINOR 3; the figures, round 34's pre-launch pass and pass); the ledger's group is one
-       `createCommitOnBranch` call carrying the whole file base64-encoded, 1,671,862 bytes on that tree (2,229,152
-       encoded; 1,581,537 at `36ef1019`, 1,609,839 at `4963cb52` and 1,634,659 at `1e5ac104`; it grows with each
-       round's record, and `git cat-file -s` of the ledger at `HEAD` gives it; round 33, Lane 16P-R33B's NIT 3), more
-       than the ledger has been on `main`, Phase 15's 1,126,985 bytes, which juniper-ml#2303 took in one call
-       (`8bed2b44`), though one signed commit has carried more in this repository: juniper-ml#2054's `41e58f90` and
-       `cba09c0b` each added one file, of 1,638,062 and 1,872,592 bytes (2026-09-23, their committer `web-flow`, their
-       route inferred; round 34, Lane 16P-R34B's MINOR 14); so the call still shows only whether this one comes back
-       clean; if the script stops at any group, after its five attempts there (`:121`) or at the rate limit, never run
-       it again, since it refuses a branch not at `--base` (`:108-110`): read the branch's head
+       two for each path, which it reads back after its group and again in its last step (`:142-151`), 5,419 on the
+       tree round 35's pre-launch pass froze (2,499 paths in 70 groups; 4,359 at `36ef1019`, 4,765 at `4963cb52`,
+       4,773 at `1e5ac104` and 5,417 at `57ab577a`, for 2,498 paths in 70 groups), more with each round's files, and a
+       refused call stops it (its `_out` raises, `:53`), so start with that many remaining, else after the `reset`,
+       and once it needs more than 5,000, as it does from round 34's pass's freeze on, it cannot finish within one
+       window of that hourly limit, however long it runs ("one window", round 34, Lane 16P-R34B's NIT): expect it to
+       stop at the limit and resume it as below after the `reset` (round 33, Lane 16P-R33B's MINOR 3; the figures,
+       round 34's pre-launch pass and pass, and round 35's pre-launch pass); the ledger's group is one
+       `createCommitOnBranch` call carrying the whole file base64-encoded, 1,685,504 bytes on that tree (2,247,340
+       encoded; 1,581,537 at `36ef1019`, 1,609,839 at `4963cb52`, 1,634,659 at `1e5ac104` and 1,671,862 at `57ab577a`;
+       it grows with each round's record, and `git cat-file -s` of the ledger at `HEAD` gives it; round 33, Lane
+       16P-R33B's NIT 3), more than the ledger has been on `main`, Phase 15's 1,126,985 bytes, which juniper-ml#2303
+       took in one call (`8bed2b44`), though one signed commit has carried more in this repository: juniper-ml#2054's
+       `41e58f90` and `cba09c0b` each added one file, of 1,638,062 and 1,872,592 bytes (2026-09-23, their committer
+       `web-flow`, their route inferred; round 34, Lane 16P-R34B's MINOR 14); so the call still shows only whether
+       this one comes back clean; if the script stops at any group, after its five attempts there (`:121`) or at the
+       rate limit, never run it again, since it refuses a branch not at `--base` (`:108-110`): read the branch's head
        (`gh api repos/pcalnon/juniper-ml/branches/docs/canopy-e2e-phase16 --jq .commit.sha`), whose subject, "signed
        upload k/N", names the last group that landed (a stop in the last step, after the last group, needs only the
        tree comparison below; round 34, Lane 16P-R34B's NIT), push that group and each later one, the ledger alone and
@@ -1003,12 +1004,12 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   - repairs to `2026-10-04_f058_census_v2_live.py`, `…_shim.py`, `2026-10-05_f058_census_v2_release_trace.py` and
     `2026-10-05_f058_watchdog_alias_replay.py`;
   - new: `2026-10-23_phase16_canopy_line_relocator.py`, `2026-10-24_phase16_home_path_literal_rewrite.py`,
-    `2026-10-24_archive_phase16_lane_probes.py`, `2026-10-24_phase16_probes_codeql_fixes.py`, Phase 16's round passes
-    and round 34's pre-launch pass (round 34, Lane 16P-R34B's NIT), its rounds' archived probes, each round's gate
-    script from round 25 on, archived by hand as `…_rNN_o_rNN_rebuild_and_gate.bash` (round 33, Lane 16P-R33B's NIT 8)
-    and, for round 34's pre-launch pass, `…_r34_o_r34_pre_rebuild_and_gate.bash` (round 34, the orchestrator's), and
-    the orchestrator's five gate helpers (`2026-10-26_phase16_orchestrator_*.py`; the fifth, `…_precommit_files.py`,
-    from round 8).
+    `2026-10-24_archive_phase16_lane_probes.py`, `2026-10-24_phase16_probes_codeql_fixes.py`, Phase 16's round passes,
+    round 34's pre-launch pass (round 34, Lane 16P-R34B's NIT) and round 35's (its own record, the class of that NIT),
+    its rounds' archived probes, each round's gate script from round 25 on, archived by hand as
+    `…_rNN_o_rNN_rebuild_and_gate.bash` (round 33, Lane 16P-R33B's NIT 8) and, for round 34's pre-launch pass,
+    `…_r34_o_r34_pre_rebuild_and_gate.bash` (round 34, the orchestrator's), and the orchestrator's five gate helpers
+    (`2026-10-26_phase16_orchestrator_*.py`; the fifth, `…_precommit_files.py`, from round 8).
 - **At the landing,** `conf/tmp_path_literal_baseline.json`: `main`'s gate G-TMP baseline with this branch's files
   listed, in a signed commit of its own after `update-branch` (Remaining step 1; round 34, Lane 16P-R34B's MINOR 20).
 - **Outside the repo,** in auto-memory: `project_canopy_e2e_validation_arc_2026-08-08.md` and its `MEMORY.md` line,
