@@ -18878,10 +18878,13 @@ before it, in the 2026-10-08 wrapper's docstring.
     the pre-launch pass's reads found them, canopy's `4f59aeb0`, cascor's `67588488`, data's `fefd1895` and
     cascor-client's `e8aa7361`, and had all moved by the final read, to canopy's `d50ab8b8` (09:02:08Z), cascor's
     `a011f21e` (09:20:06Z), data's `3904f581` (08:30:28Z) and cascor-client's `217e9a68` (08:31:24Z); no primary's
-    HEAD moved after 2026-11-15 11:54:34Z, the juniper-ml primary's standing at `eeb5c694`, and juniper-ml's
-    `origin/main` was fetched to `0961e1ab` at 2026-11-16 07:54:54Z, to `9d9ec797` at 09:02:30Z and to `445ebf4e` at
-    09:30:22Z, their actors not probed. The ask sweeps, run again from 2026-11-16 09:31:50Z and 09:31:52Z (written at
-    09:32:04Z and 09:32:05Z), add to the runs the briefs were built on
+    HEAD moved after 2026-11-15 11:54:34Z, the juniper-ml primary's standing at `eeb5c694`, and four primaries'
+    `origin/main` were fetched, juniper-ml's to `0961e1ab` at 2026-11-16 07:54:54Z, to `9d9ec797` at 09:02:30Z and to
+    `445ebf4e` at 09:30:22Z, canopy's to `01079b77` at 08:29:18Z, cascor's to `e9d2194f` at 09:03:08Z and to
+    `a011f21e` at 09:20:30Z, and juniper-harcot's to `a4881ec1` at 09:06:13Z
+    (`tmp/phase16-round36/orch/pass_facts/reflogs_origin_final.txt`; round 37's pre-launch pass, the orchestrator's),
+    their actors not probed. The ask sweeps, run again from 2026-11-16 09:31:50Z and 09:31:52Z (written at 09:32:04Z
+    and 09:32:05Z), add to the runs the briefs were built on
     (`tmp/phase16-round36/orch/pass_facts/r36_ask_sweep{,_all_1107}_launch.txt`) only other arcs' calls: in the
     ten-keyword run, 28 calls, two headers whose label moved with their sessions' transcripts to the primary's project
     directory, sessions `32c8575d`'s and `ad7a1b2c`'s, and one new call, session `2c62b536`'s of 2026-11-16 09:07:14Z
@@ -18946,11 +18949,12 @@ before it, in the 2026-10-08 wrapper's docstring.
     2026-11-16 08:33:08Z (`orch/r36_test_builder_stdout.txt`); `r36_banners.py` was rewritten whole for h1115g and
     h1115s and tried on scratch copies only; and the pass's template parts,
     `orch/template_{head,mid_consts,tail}.txt`, name the six file constants (that fork's commands in
-    `orch/fork_tools/ft_inline_cmds.md`). The orchestrator's `o/r36_repoint_paths.py` then moved 26 dead paths in 17
-    copied tools this round neither rewrote nor moved, 16 in docstrings and 10 on 9 code lines, each to the newest
-    earlier round at which every such path of its tool exists (`r36_tools_run.py`'s to round 32's
-    `orch/pre_hand/r32_tools_run.py.txt`; `r36_fb_cite_check.py`'s usage line, which named round 36's different
-    script, to round 35's), six left that this round makes true or its tools need as written
+    `orch/fork_tools/ft_inline_cmds.md`). The orchestrator's `o/r36_repoint_paths.py` then moved 25 dead paths and one
+    live one in 17 copied tools this round neither rewrote nor moved, 16 in docstrings and 10 on 9 code lines, each to
+    the newest earlier round at which every such path of its tool exists (`r36_tools_run.py`'s to round 32's
+    `orch/pre_hand/r32_tools_run.py.txt`; `r36_fb_cite_check.py`'s usage line, the live one, which named round 36's
+    different script, to round 35's; `orch/r36_repoint_apply.txt`, 25 `REPOINT DEAD` lines and one `REPOINT EXTRA`,
+    round 37's pre-launch pass), six left that this round makes true or its tools need as written
     (`orch/r36_dead_paths_after_repoint.txt`; Lane 16P-R36A's MINOR 5 and Lane 16P-R36B's NIT 9). The check fork found
     that rule wrong for two tools that never run, which it sent to a later round's files of the same names, and six
     live paths it had passed over, each naming a round-36 file of the same name (its MAJOR 1 and MINOR 1), so their
@@ -19041,25 +19045,27 @@ before it, in the 2026-10-08 wrapper's docstring.
     clean, on whose tree the landing's figures were first measured; on the first final values, before the check fork's
     check (`r36_gate_final1.txt`); on the final read's values, after it, its eight probes staged
     (`r36_gate_final2.txt`), which counted one G-TMP line in the pass itself, the archive section's quotation of the
-    string the check fork's probe looks for, reworded before the next run; again on those values
-    (`r36_gate_final3.txt`), on whose tree the landing's figures were measured again; and with the ledger's sizes and
-    the precedent's margin as measured on that tree (`r36_gate_final.txt`), which leaves the ledger as it was, the
-    sizes standing in h1025 alone. On the last, the pass's 41 substitutions applied and replayed on `b35c3e5e`'s six
-    files, 6 of 6 identical, and it refused a second run; the PR's paths numbered 2,933; the triage stood at 86 / 64 /
-    1 / 2 / 19; the 12 changed Markdown files' tables counted clean; of the added lines, 9 were over their width, five
-    of them the report archive's, as archived, and four as written, three of lane `o`'s `o_r36_fb_rebuild_lane_srcs`
-    (`:24`, `:27`, `:30`), as round 36's pre-launch fork rewrote that tool, and one of its `o_r36_rl_build_lanes`
-    (`:113`), as round 35's copy, none of them in a file a hook that limits widths reads (black, isort and flake8 take
-    only `scripts/` and `tests/`); two added lines held odd backticks, both h1115s's, one code span of its step 2
-    wrapped across a line break as it was written, which a banner leaves as it stands; G5 passed on the whole scope
-    (4,776 files, 651 literal lines); the CodeQL prescreen predicted no alert in the PR's 2,639 Python files; the
-    email and secret scan found the shapes round 33's found, three and seven, and no other; the marker scan found no
-    whole marker in the 11 changed files under `prompts/` and `reports/`; and gate G-TMP's count, by `main`'s checker
-    and baseline, was 1,356 lines in 182 of the branch's files (35 passes with 1,127, 118 review scripts with 188 and
-    29 others with 41). The pass's pre-commit run, over the PR's 2,933 paths through `--from-ref f694a450` and a
-    `--to-ref` commit of the index's tree, the freeze's, that no ref holds, passed, skipping the link check
-    (`SKIP=juniper-check-doc-links`), and the hook's checker with its arguments and `--exclude tmp` passed on 1,799
-    files.
+    string the check fork's probe looks for, reworded before the next run; on those values, `OEXTRA`'s quotation
+    reworded, this paragraph's account rewritten for six runs and this record's account of the check fork made to name
+    `OFIX` and `OEXTRA` (`r36_gate_final3.txt`; `r36_fill_values_final3{,b,c}.json`, one key each), on whose tree the
+    landing's figures were measured again; and with those figures and the precedent's margin as measured on that tree,
+    `NREST`, `NPATHS`, `NFIRST`, `LBYTES`, `LENC` and `LMARGIN` (`r36_gate_final.txt`), which leaves the ledger as it
+    was, all six standing in h1025 alone (round 37's pre-launch pass, the orchestrator's). On the last, the pass's 41
+    substitutions applied and replayed on `b35c3e5e`'s six files, 6 of 6 identical, and it refused a second run; the
+    PR's paths numbered 2,933; the triage stood at 86 / 64 / 1 / 2 / 19; the 12 changed Markdown files' tables counted
+    clean; of the added lines, 9 were over their width, five of them the report archive's, as archived, and four as
+    written, three of lane `o`'s `o_r36_fb_rebuild_lane_srcs` (`:24`, `:27`, `:30`), as round 36's pre-launch fork
+    rewrote that tool, and one of its `o_r36_rl_build_lanes` (`:113`), as round 35's copy, none of them in a file a
+    hook that limits widths reads (black, isort and flake8 take only `scripts/` and `tests/`); two added lines held
+    odd backticks, both h1115s's, one code span of its step 2 wrapped across a line break as it was written, which a
+    banner leaves as it stands; G5 passed on the whole scope (4,776 files, 651 literal lines); the CodeQL prescreen
+    predicted no alert in the PR's 2,639 Python files; the email and secret scan found the shapes round 33's found,
+    three and seven, and no other; the marker scan found no whole marker in the 11 changed files under `prompts/` and
+    `reports/`; and gate G-TMP's count, by `main`'s checker and baseline, was 1,356 lines in 182 of the branch's files
+    (35 passes with 1,127, 118 review scripts with 188 and 29 others with 41). The pass's pre-commit run, over the
+    PR's 2,933 paths through `--from-ref f694a450` and a `--to-ref` commit of the index's tree, the freeze's, that no
+    ref holds, passed, skipping the link check (`SKIP=juniper-check-doc-links`), and the hook's checker with its
+    arguments and `--exclude tmp` passed on 1,799 files.
   - **Recorded, not changed:** round 36's pre-launch pass's frozen docstring, which credits the gates clause to the
     session (`:18`; Lane 16P-R36A's MINOR 1 and Lane 16P-R36B's MINOR 1), places tools in `orch/fork_pre/` (`:40-41`;
     Lane 16P-R36A's NIT 5) and gives the facts tool's date list as the reads' (`:33`; its NIT 6), and its freeze
@@ -19093,6 +19099,201 @@ before it, in the 2026-10-08 wrapper's docstring.
     probe and its `:8211` rule in h1025, O13 and item 29; the pulls of 2026-11-15 in C6, h1025 and item 37; the G5
     account at 146; round 35's record and round 36's pre-launch record; the probe-archive record; one banner, and two
     new), so §4 of the consensus procedure requires round 37.
+- **Round 37's pre-launch pass (2026-11-16)**: a correction pass with no lane reports behind it, written and frozen on
+  round 36's pass's freeze, `31f33080` (committed at 09:42:47Z), before round 37's lanes are launched, by the owner's
+  standing instruction of 2026-11-15 (00:11:51Z, "Every round": "Before each launch, the orchestrator folds in what is
+  already known (e.g. its own slips found after a freeze) and freezes it first"; h1025's round recipe): it takes into
+  the frozen text what was known before the launch to make it false. Round 37's two lanes review this pass's freeze,
+  with briefs rebuilt on it. The pass ran in session `40d87071-af95-4393-af00-39b873370e8b`, which took its task on
+  2026-11-16 at 15:24:07Z (its transcript's line 57, whose prompt also granted merge approval, "merge approval
+  granted") from `HANDOFF_2026-11-16_canopy-phase16-round36-frozen-round37-next.md`, which session `5c37c94e` wrote
+  after round 36's freeze and which stays untracked in the worktree until round 37's freeze gives it its SUPERSEDED
+  banner. That session read what was known since the freeze (`tmp/phase16-round37/orch/r37_prelaunch_findings.md`) and
+  found nothing new that makes the freeze false, beside the one slip that handoff records and the class it puts to
+  this pass to look at again, what round 36's record lists as written after its check fork returned, which no fork
+  checked. Its drafting agent, `aebfcefd5de536314`, a `general-purpose` agent on Opus launched at 15:42:42Z (the
+  session's line 981, after the time file of 15:42:35Z) with a brief,
+  `tmp/phase16-round37/orch/r37_prelaunch_pass_brief.md` (sha256 `8dd0add7…`), re-derived that class at source and
+  drafted, built and gated this pass, which the session froze; a fresh agent, not a fork as in round 36, because the
+  session's context was already large when the pass was ready to start, and round 35's drafting fork, which inherited
+  a large context, was compacted mid-draft.
+  - **The slip in the freeze.** Round 36's record says that the orchestrator's `o/r36_repoint_paths.py` "moved 26 dead
+    paths in 17 copied tools", and the probe-archive record's Round 36 section
+    (`reports/e2e-canopy-2026-09-02/phase16-port/probe_archive_runs.md`) that it "moved 26 such paths", such paths
+    being those a tool names "that does not exist"; the tool moved 25 dead paths and one live one,
+    `r36_fb_cite_check.py`'s usage line (`:4`), which named round 36's different script,
+    `orch/fork_briefs/fb_cite_check.py`, written by round 36's pre-launch fork
+    (`tmp/phase16-round36/orch/r36_repoint_apply.txt`: 25 `REPOINT DEAD` lines, one `REPOINT EXTRA` and
+    `TOTAL repoint=26 unresolved=0 in 17 tools`), as the round-37 handoff records. The ledger's sentence names that
+    usage line in its parenthesis, and its count stays wrong. The split both sentences give, 16 in docstrings and 10
+    on 9 code lines, is of all 26 and stands: the live path is a docstring's, beside 15 dead ones
+    (`tmp/phase16-round37/orch/fork_pre/fp_repoint_split.txt`, read from the tools' pre-edit copies). This pass
+    corrects both counts.
+  - **What no fork checked in round 36, looked at again.** The round-37 handoff puts to this pass what round 36's
+    session wrote after its check fork returned, which round 36's record lists as no fork's check (its "look again",
+    the orchestrator's finding); the drafting agent re-derived each item at source, by `git`, read-only `gh` GETs,
+    round 36's kept outputs and values files, and the transcripts read as files (its commands in
+    `tmp/phase16-round37/orch/fork_pre/fp_inline_cmds.md`, its outputs beside them):
+    - the final read's account of `main` and the siblings, in round 36's record's "Since the freeze": true. `main`
+      went from `edea2eb1` to `6541b2cc` (juniper-ml#2592, 2026-11-15 23:36:06Z), `0961e1ab` (#2594, 2026-11-16
+      00:03:50Z), `9d9ec797` (#2593, 08:47:07Z) and `445ebf4e` (#2596, 09:30:09Z), the squash commits' times, GitHub's
+      merge times a second or two later; the first two changed the nine files it names and the last two twenty-one,
+      none of them the branch's; `AGENTS.md` counts 260 suites until #2593, which added
+      `tests/test_publish_one_artifact.py`, and 261 from it; and gate G-TMP's checker and baseline stay `13695754` and
+      `372c6ce1` (`tmp/phase16-round37/orch/fork_pre/fp_b_main.txt`). The siblings' heads and their commits' times
+      stand as it gives them at both reads, by `gh` GETs; no primary's HEAD moved after 2026-11-15 11:54:34Z, the
+      juniper-ml primary's last move being to `eeb5c694` at 2026-11-15 02:04:55Z;
+    - its account of the fetches: false by omission. It names juniper-ml's three, each as the reflog file it rests on
+      gives it, and leaves out four of three other primaries in that file and window: canopy's `origin/main` to
+      `01079b77` at 08:29:18Z, cascor's to `e9d2194f` at 09:03:08Z and to `a011f21e` at 09:20:30Z, and
+      juniper-harcot's to `a4881ec1` at 09:06:13Z (`tmp/phase16-round36/orch/pass_facts/reflogs_origin_final.txt`),
+      the final read having searched for juniper-ml's alone (`tmp/phase16-round36/orch/r36_inline_cmds_5c37_tail.md`).
+      This pass names all seven;
+    - `CHECKFORK`, the account of the check fork: true. Agent `aab589df44a05cbdf`, the session's third fork, ran from
+      09:11:28Z to 09:27:56Z by its transcript's records, on the first final values, and its report gives one MAJOR,
+      three MINORs and four NITs as the record describes them
+      (`tmp/phase16-round37/orch/fork_pre/fp_b_checkfork_transcript.txt`); of the 20 keys that moved after it
+      (`r36_fill_values_final1.json` against `r36_fill_values_final.json`), the list of what no fork checked names
+      each, the two G-TMP counts, 1,354 lines in 181 files moving to 1,356 in 182 when the check fork's eight probes
+      were archived, by its cite of the final values file only;
+    - `GATES`: its figures true, each in its run's output
+      (`tmp/phase16-round36/orch/r36_gate_{trial1,trial2,final1,final2,final3}.txt` and `r36_gate_final.txt`, with
+      `r36_width_round.txt` and `r36_precommit_status.txt`), and two of its accounts of the runs not: the fifth run's
+      values, beside the reworded quotation, rewrote `GATES` itself for six runs and `CHECKFORK` to name `OFIX` and
+      `OEXTRA` (`r36_fill_values_final{2,3,3b,3c}.json`, one key at a time), where it says "again on those values";
+      and the last run's values moved `NREST` from 6,331 to 6,347, `NPATHS` from 2,925 to 2,933 and `NFIRST` from
+      3,406 to 3,414 as well as the ledger's sizes and the margin, all six standing in h1025 alone, where it names the
+      sizes and the margin only. This pass corrects both;
+    - `OFIX`: true, each count, alert and file as its outputs give them; the fixer, refusing, wrote nothing, since it
+      returns before any write (`util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py`'s `main`);
+    - `OEXTRA`: true. Both gate scripts, the four tools edited by hand and the check fork's eight probes equal their
+      sources below their header lines, a gate script's below its shebang and three, and each output it cites says
+      what it says (`tmp/phase16-round37/orch/fork_pre/fp_b_oextra.txt`);
+    - `OTOOLSRAN`'s closing sentence: true. Eight tools ran by name after the count of 09:22:33Z, all among its 42,
+      `r36_archive_py_by_hand.py` in two commands at 09:31:20Z and 09:31:25Z, `r36_ask_sweep.py` at 09:31:50Z and
+      09:31:51Z and `r36_facts.py` at 09:31:53Z among them, and the final count's 42 are that count's
+      (`tmp/phase16-round37/orch/fork_pre/fp_b_toolsrun_after_0922.txt`);
+    - h1025's `LMARGIN` sentence: true, the 1,872,592 bytes of the file `cba09c0b` added less the ledger's 1,735,483
+      at `b35c3e5e` and 1,770,791 at `31f33080` (`git cat-file -s`);
+    - h1115s's banner's account of the PRs: true. Of the four open PRs its body names, juniper-ml#2594 merged at
+      00:03:51Z and #2593 at 08:47:08Z, and #2404 and #2406 were closed unmerged at 08:06:00Z and 08:06:03Z (`gh`
+      GETs), and 2 were open at round 36's final read, none sharing a path with the branch
+      (`tmp/phase16-round36/orch/r36_facts_final_stdout.txt`).
+  - **What was known since the freeze**, as the session found it
+    (`tmp/phase16-round37/orch/r37_prelaunch_findings.md`, read whole; its facts read,
+    `tmp/phase16-round37/orch/r37_facts_pre1_stdout.txt`, of 15:37:09Z, and its ask sweeps, written at 15:38:25Z and
+    15:38:38Z), with this pass's final read, 2026-11-16 at 16:07:25Z (`r37_facts_prefinal_stdout.txt`, suffix
+    `prefinal`, its sweeps run from 16:07:42Z and 16:09:08Z and written at 16:09:08Z and 16:09:44Z): juniper-ml `main`
+    moved from `445ebf4e`, where round 36's final read found it, to `5e499f9d` (juniper-ml#2597, another arc's
+    handoff, 09:46:32Z, merged at 09:46:33Z) and `dad9f1c6` (#2595, a CI lockfile refresh, 13:32:44Z, merged at
+    13:32:45Z), where both reads found it, the two changing three files, none of them the branch's, and `ci.yml`,
+    `AGENTS.md` (261 suites) and gate G-TMP's checker and baseline not at all; the four siblings' `main` the facts
+    tool reads stood where round 36's final read found them, canopy's `d50ab8b8`, data's `3904f581` and
+    cascor-client's `217e9a68`, but for cascor's, which moved from `a011f21e` to `cf5566e1` (15:46:33Z) between the
+    session's read and the final read; no primary's HEAD moved after 2026-11-15 11:54:34Z, and two primaries'
+    `origin/main` were fetched after round 36's final read, juniper-ml's to `dad9f1c6` at 15:22:33Z and cascor's to
+    `cf5566e1` at 15:49:35Z (`pass_facts/reflogs_origin_{pre1,prefinal}.txt`), their actors not probed, the freeze
+    stating no primary's `origin/main` after its read. The ask sweeps add to round 36's final runs only other arcs'
+    calls: the session's runs, 29 calls by the ten keywords and 54 unfiltered, add session `3a7c12fe`'s call of
+    08:07:04Z (Python 3.15's phase 3), answered at 15:20:41Z, and, unfiltered, session `85756bf1`'s of 15:32:57Z (the
+    one-artifact publish's recovery ladder), not answered
+    (`pass_facts/r37_ask_sweep{,_all_1107}_final36_vs_pre1.diff`); and the final read's runs, 30 and 55, one more call
+    in each, session `3a7c12fe`'s of 16:05:25Z (Python 3.15's phase 3 again), not answered
+    (`tmp/phase16-round37/orch/fork_pre/fp_ask_sweep{,_all_1107}_pre1_vs_prefinal.diff`); no question on Phase 16. The
+    open PRs numbered 1 at the session's read, juniper-ml#2598 (Dependabot's pip bump, opened at 14:08:14Z), and 2 at
+    the final read, it and #2599 (another arc's handoff, opened at 16:04:38Z), with 8 paths counted by PR, 8 distinct,
+    none of them the branch's, #2595 and #2597 having merged as above; the four legs still listen, each guard's pid
+    its listener's, `127.0.0.1:8211` listening with no pid shown, and the trio's ports and guard directory stay empty;
+    the triage stands at 86 / 64 / 1 / 2 / 19, with 5 open P1 and 14 open P2; and no PR or remote branch exists for
+    Phase 16. None of these makes the freeze false.
+  - **The scratch work before the pass**, the session's, none of it in the freeze (the findings' last section):
+    `tmp/phase16-round37/o/r37_copy_tools.py`, round 36's copy tool's form, copied 102 of round 36's 116 scripts,
+    skipping the copy tool itself, the drafting fork's seven `r36_rd_*`, the tools fork's four `r36_ft_*` and round
+    36's pre-launch fork's two `r36_fbpre_*`; `r37_dead_paths.py` and `r37_was_now.py`, round 36's moved one round on
+    by hand, found 68 dead paths in 103 tools, and 71 of the 175 moved paths that the copy's check had classed `WAS`
+    or `NEITHER` still dead; `r37_pre_banner.py:34`, round 34's pre-launch banner tool, which no round runs, its
+    builder path naming round 37's same-named builder, was repointed by hand to its home round's
+    `tmp/phase16-round34/o/r34_spec_build.py`; and `r37_repoint_paths.py`, rewritten whole with an explicit plan by
+    the home-round rule, moved 26 paths in 19 tools to round 36, where each exists, and left 42 by class, after which
+    38 are dead in 103 tools, the plan's left set less the copied repoint tool's own four
+    (`tmp/phase16-round37/orch/r37_repoint_{dryrun,apply}.txt`, `r37_dead_paths_after_repoint.txt`).
+  - **What this pass changed** (`util/ad-hoc/2026-11-16_phase16_ledger_round37_prelaunch_corrections.py`, 10
+    substitutions in 4 files, generated by round 15's generator from EXACT blocks that
+    `tmp/phase16-round37/o/r37_spec_build.py`, round 36's builder copied with its code unmoved, its usage line's name
+    moved by the copy tool, built after `tmp/phase16-round37/o/r37_pre_test_builder.py` checked it; drafted, built and
+    gated by the drafting agent, which no other agent checked):
+    - round 36's record: the repoint's count (the slip above); the final read's fetches, all seven; and its gates
+      paragraph's accounts of its fifth and last runs (above);
+    - the probe-archive record's Round 36 section: the repoint's count (the slip above);
+    - h1025's landing: the REST calls, the calls within which every group lands, the ledger's size and the precedent's
+      margin on this pass's tree, 6,349 for 2,934 paths in 80 groups, 3,415, 1,791,909 bytes (2,389,212 encoded) and
+      80,683 below the precedent, `31f33080`'s 6,347 for 2,933 paths in 80 groups and 1,770,791 bytes joining the
+      earlier freezes', and the margin beside the two that round 36 gave (the class of round 36's check fork's NIT 4);
+    - h1025's Git state: this pass's freeze among the pre-launch passes' local commits (the class of round 35, Lane
+      16P-R35B's NIT 5);
+    - h1025's Changed list and the PR body draft's Files: this pass beside rounds 34's to 36's pre-launch passes, the
+      class of Lane 16P-R34B's NIT on round 34's;
+    - this record, after round 36's;
+    - outside the pass: no script archived: the tools written or moved for it,
+      `tmp/phase16-round37/o/r37_pre_build_pass.py`, `r37_pre_test_builder.py` and `r37_pre_rebuild_and_gate.bash`
+      (round 36's pre-launch pass's, moved by hand; their copied forms in `tmp/phase16-round37/orch/pre_hand/`), and
+      the drafting agent's five probes, `tmp/phase16-round37/o/r37_fp_*.py` but the copied `r37_fp_extract_tree.py`,
+      with its reads, outputs and commands, no script, in `tmp/phase16-round37/orch/fork_pre/`, stay for round 37's
+      archive; and the round-37 handoff, its banner and its names in h1025's Supersedes line, recipe and Changed list
+      and in the PR body draft's Files wait for round 37's freeze, as round 36's did, and so does the archived name of
+      this pass's gate script, `…_r37_o_r37_pre_rebuild_and_gate.bash`, in h1025's Changed list and the PR body
+      draft's `util/ad-hoc/` entry.
+  - **The pass's gates.** The builder was checked before the first build, on 2026-11-16 at 15:57:00Z
+    (`tmp/phase16-round37/o/r37_pre_test_builder.py`, `tmp/phase16-round37/orch/r37_pre_test_builder_stdout.txt`): its
+    code is round 36's, and it rebuilt round 36's spec byte for byte from round 36's sources on `b35c3e5e`'s six
+    files, with the 34 window stops that round 36's last build printed. The gate script,
+    `tmp/phase16-round37/o/r37_pre_rebuild_and_gate.bash` (round 36's pre-launch pass's with its base and its pass
+    moved), ran five times, each restoring the four files from `31f33080` and rebuilding: on trial values
+    (`tmp/phase16-round37/orch/r37_pre_gate_trial1.txt`), after which h1025's Git-state window, which that run's
+    wording had reflowed from the two lines asked to eighteen, was reworded to name the pre-launch passes as a range,
+    which rewraps the two alone (a trial build outside the pass,
+    `tmp/phase16-round37/orch/fork_pre/fp_gitstate_trial_stdout.txt`), and this record took the final read's facts and
+    an account of three runs, two of its sentences being reworded too, the scratch work's count of still-dead paths
+    and the change list's margin; on the final values but for the ledger's two sizes and the margin, placeholders of
+    their widths, the landing's other figures being those measured on the first run's tree
+    (`tmp/phase16-round37/orch/pass_facts/r37_pre_pack_sim_trial1.txt`; `r37_pre_gate_trial2.txt`); with the ledger's
+    two sizes and the margin measured on the second run's tree (`pass_facts/r37_pre_pack_sim_trial2.txt`;
+    `r37_pre_gate_final_first.txt`), the fixed point holding and pre-commit passing on its tree
+    (`pass_facts/r37_pre_pack_sim_final_first.txt`, `r37_pre_precommit_status_first.txt`), after which this account,
+    found by the drafting agent to omit those two rewordings, was rewritten for five runs; on those values, the
+    ledger's sizes and the margin being the third run's (`r37_pre_gate_trial3.txt`); and with them measured on the
+    fourth run's tree (`pass_facts/r37_pre_pack_sim_trial3.txt`; `r37_pre_gate_final.txt`). On the last, the pass
+    applied and replayed on `31f33080`'s four files, 4 of 4 identical, and refused a second run; the PR's paths
+    numbered 2,934; the triage stood at 86 / 64 / 1 / 2 / 19; the four files' tables counted clean; no added line was
+    over its width and none held odd backticks; G5 passed on the whole scope (4,777 files, 651 literal lines), its
+    account staying at 146, this pass archiving no script; the CodeQL prescreen predicted no alert in the PR's 2,640
+    Python files; the email and secret scan found the shapes round 33's found, three and seven, and no other; the
+    marker scan found no whole marker in the three changed files under `prompts/` and `reports/`; and gate G-TMP's
+    count, by `main`'s checker and baseline, was 1,356 lines in 182 of the branch's files (35 passes with 1,127, 118
+    review scripts with 188 and 29 others with 41), the pass's own file holding none. The pass's pre-commit run, over
+    the PR's 2,934 paths through `--from-ref f694a450` and a `--to-ref` commit of the index's tree, the freeze's, that
+    no ref holds, passed, skipping the link check (`SKIP=juniper-check-doc-links`), and the hook's checker with its
+    arguments and `--exclude tmp` passed on 1,800 files, one of them untracked (the round-37 handoff).
+  - **Recorded, not changed:** round 36's frozen pass, `util/ad-hoc/2026-11-16_phase16_ledger_round36_corrections.py`,
+    carries the slip's two sentences (its `:221` and `:460`), the fetches' account (`:154`) and the gates paragraph's
+    two accounts of its runs (`:316` and `:318`), each as frozen. The round-37 handoff gives its writing time as
+    "about 09:50Z (03:50 in America/Chicago)", and it was last written at 09:45:03Z (`TZ=UTC stat`); not in the
+    freeze, it is left for the SUPERSEDED banner it takes at round 37's freeze. h1025's G-TMP step gives the count on
+    each freeze's tree up to `31f33080`'s; this pass's tree holds the same count (above), its file holding no literal
+    line, and is left for round 37's pass to add with its own, as round 36's pass added round 36's pre-launch tree's,
+    by a block that rewraps nothing: a window that rewraps there grows from `:222` to `:244`, past the line that names
+    the drivers' default run directory, and the pass would carry that literal twice (a trial build outside the pass,
+    `tmp/phase16-round37/orch/fork_pre/fp_gtmp_window_trial_stdout.txt`).
+  - **Not verified:** the actors of the fetches, juniper-ml's `origin/main` to `dad9f1c6` at 15:22:33Z, cascor's to
+    `cf5566e1` at 15:49:35Z and the four this pass adds to round 36's record, none of them probed, none moving a HEAD
+    or a statement of the freeze; `OFIX`'s "as in rounds 31's to 35's five", not re-derived; and who made the pulls of
+    2026-11-15 02:04Z, as round 35's pre-launch record gives it.
+  - **Not taken:** nothing: no lane reported.
+  - **Unresolved dissent.** Unchanged: F-CANOPY-067's (Phase 13, Lane 13-B), as round 2's record states it.
+  - **This pass changed records, figures and lists** (round 36's record's repoint count, fetches and gates paragraph;
+    the probe-archive record's Round 36 section; h1025's landing figures and margin, Git state and Changed list; the
+    PR body draft's Files), and round 36's record already requires round 37 (§4 of the consensus procedure): its lanes
+    review this pass's freeze.
 
 ### Matrix effect and counts
 

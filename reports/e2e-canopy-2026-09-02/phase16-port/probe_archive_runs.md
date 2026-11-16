@@ -2168,9 +2168,11 @@ session's scratch directory, and from round 8 in the worktree's gitignored `tmp/
   already holding a `r36_fb_cite_check.py`, round 35's tool as copied; the archive session's `r36_archive_reports.py`,
   `r36_archive_lanes.py`, `r36_archive_report_check.py`, `r36_by_blob.py` and `r36_none_diffs.py`, rewritten whole
   (each copied form in `orch/pre_hand/`), and `r36_dead_paths.py`, new, which lists every round-scratch path a tool
-  names that does not exist; `r36_repoint_paths.py`, new, which moved 26 such paths in 17 copied tools this round
-  neither rewrote nor moved, 16 in docstrings and 10 on 9 code lines, each tool's to the newest earlier round at which
-  all of them exist (`orch/r36_repoint_{dryrun,dryrun2,apply}.txt`; the pre-edit copies in `orch/pre_repoint/`; Lane
+  names that does not exist; `r36_repoint_paths.py`, new, which moved 25 such paths and one live one,
+  `r36_fb_cite_check.py`'s usage line, naming round 36's different script (`orch/r36_repoint_apply.txt`: 25
+  `REPOINT DEAD` lines and one `REPOINT EXTRA`; round 37's pre-launch pass), in 17 copied tools this round neither
+  rewrote nor moved, 16 in docstrings and 10 on 9 code lines, each tool's to the newest earlier round at which all of
+  them exist (`orch/r36_repoint_{dryrun,dryrun2,apply}.txt`; the pre-edit copies in `orch/pre_repoint/`; Lane
   16P-R36A's MINOR 5 and Lane 16P-R36B's NIT 9), after `r36_was_now.py`, new, had re-classed the copy check's moved
   paths (`orch/r36_was_now_first.txt`); fourteen paths of three of those tools were then repointed by hand to each
   tool's home round, in `o/` and in the archived copies alike, after the check fork found that rule wrong for two
