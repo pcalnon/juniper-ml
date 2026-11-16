@@ -12,23 +12,24 @@
 > and its one line number is line 51 of session `65eabfc3`'s transcript: it cites no line of a tracked file. It was
 > wrong when written in six matters, the first four recorded in round 35's pre-launch pass's record: its "Known now"
 > names `0578d2ec` alone of `main`'s three moves between round 34's final read and the freeze (`eeb5c694`,
-> juniper-ml#2572, 01:57:40Z; `7ce8d365`, #2568, 02:15:25Z; `0578d2ec`, #2571, 02:29:06Z), and not the ten primaries'
-> pulls of 02:04:55Z to 02:05:57Z; its Git state's juniper-ml primary "on `main` at `4a786c81`, its `origin/main`
-> fetched to `e8c97956` at 01:36:08Z" was false, the primary standing at `eeb5c694` from 02:04:55Z and its
-> `origin/main` fetched at 01:58:15Z, 02:15:45Z and 02:29:28Z, to `0578d2ec`; its "30 open PRs" is `gh pr list`'s
-> default limit of 30 (its command of 02:32:24Z gave no `--limit`, 37 being open then by GitHub's open and close
-> times; the facts tool counted 37 at 01:54:04Z and 36 at 03:35:59Z); it gives the freeze as 02:32:09Z, git's being
-> 02:32:08Z; its "about 02:40Z" is later than its file's time (round 35, Lane 16P-R35B's NIT 7); and its owner
-> questions give the trio's restart as waiting for P3-05 alone, where the owner's ruling of 2026-11-13 ("Probe per
-> environment") had added a probe record in each environment first (round 35, the orchestrator's, the class of Lane
-> 16P-R35B's MINOR 10). Since then: round 35's pre-launch pass took one slip of round 34's freeze into its own, so
-> the lanes were launched on `9645cbbc`, not on `57ab577a`; juniper-ml `main`, `0578d2ec` at its writing, moved to
-> `f181856f` (juniper-ml#2589, 11:56:01Z, its squash commit's time) by round 35's pass's first read, and to
-> `f32d562b` (juniper-ml#2590, 13:17:10Z) and `edea2eb1` (#2591, 13:33:42Z; the squash commits' times) by its final
-> read, none of its paths the branch's; the open PRs were 9 at the pass's final read, at 2026-11-15 13:41:18Z, none
-> sharing a path with the branch; its G5 account of 137 became 143 (130 by the tool, thirteen by hand) at round 35's
-> archive; and of the primaries only juniper-harcot's HEAD had moved after 02:05:57Z by that read, at 11:54:34Z, on
-> the owner's answer to session `ad7a1b2c`'s question (round 35's record).
+> juniper-ml#2572, 01:57:40Z; `7ce8d365`, #2568, 02:15:25Z; `0578d2ec`, #2571, 02:29:06Z; GitHub's merge times, each
+> a second after its squash commit's, round 36, Lane 16P-R36B's NIT 12), and not the ten primaries' pulls of
+> 02:04:55Z to 02:05:57Z; its Git state's juniper-ml primary "on `main` at `4a786c81`, its `origin/main` fetched to
+> `e8c97956` at 01:36:08Z" was false, the primary standing at `eeb5c694` from 02:04:55Z and its `origin/main` fetched
+> at 01:58:15Z, 02:15:45Z and 02:29:28Z, to `0578d2ec`; its "30 open PRs" is `gh pr list`'s default limit of 30 (its
+> command of 02:32:24Z gave no `--limit`, 37 being open then by GitHub's open and close times; the facts tool counted
+> 37 at 01:54:04Z and 36 at 03:35:59Z); it gives the freeze as 02:32:09Z, git's being 02:32:08Z; its "about 02:40Z"
+> is later than its file's time (round 35, Lane 16P-R35B's NIT 7); and its owner questions give the trio's restart as
+> waiting for P3-05 alone, where the owner's ruling of 2026-11-13 ("Probe per environment") had added a probe record
+> in each environment first (round 35, the orchestrator's, the class of Lane 16P-R35B's MINOR 10). Since then: round
+> 35's pre-launch pass took one slip of round 34's freeze into its own, so the lanes were launched on `9645cbbc`, not
+> on `57ab577a`; juniper-ml `main`, `0578d2ec` at its writing, moved to `f181856f` (juniper-ml#2589, 11:56:01Z, its
+> squash commit's time) by round 35's pass's first read, and to `f32d562b` (juniper-ml#2590, 13:17:10Z) and
+> `edea2eb1` (#2591, 13:33:42Z; the squash commits' times) by its final read, none of its paths the branch's; the
+> open PRs were 9 at the pass's final read, at 2026-11-15 13:41:18Z, none sharing a path with the branch; its G5
+> account of 137 became 143 (130 by the tool, thirteen by hand) at round 35's archive; and of the primaries only
+> juniper-harcot's HEAD had moved after 02:05:57Z by that read, at 11:54:34Z, on the owner's answer to session
+> `ad7a1b2c`'s question (round 35's record).
 
 **Written**: 2026-11-15 about 02:40Z (2026-11-14 in America/Chicago) by session
 `65eabfc3-50d8-4a10-a3b1-0b23e835308c`, in juniper-ml worktree `.claude/worktrees/distributed-giggling-clarke` on the

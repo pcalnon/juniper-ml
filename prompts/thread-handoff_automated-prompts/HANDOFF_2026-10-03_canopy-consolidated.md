@@ -535,7 +535,11 @@ a waiver trailer must be in a COMMIT body.
   `src/api/lifecycle/manager.py` and `src/api/security.py`, and to `juniper_data/api/security.py`, which a restart would load too
   (round 34 of Phase 16's review, the orchestrator's, as read at 2026-11-15 01:54:04Z), data-client's primary being pulled with them at
   09:50:13Z, `3cd855d1` to `b45aafbb` (juniper-data-client#260, nothing under `juniper_data_client/`; round 35 of Phase 16's review,
-  Lane 16P-R35B's NIT 14).
+  Lane 16P-R35B's NIT 14), and all four once more on 2026-11-15 from 02:05:18Z to 02:05:57Z, in a batch of ten primaries' pulls of
+  which no session's transcript records a tool call (round 35's pre-launch pass), canopy to `528efa3c`, with `src/__init__.py` and
+  `src/canopy_constants.py` its only files under `src/` outside `src/tests/`, data-client to `27b5f2f5`, nothing under
+  `juniper_data_client/`, data to `706f14a2` and cascor to `f97ea0c5`, nothing in `juniper_data/` or cascor's `src/` outside their
+  tests (round 36 of Phase 16's review, Lane 16P-R36B's MINOR 7).
 - **C7** A-N9: no action (no `ModelSpec` accepts `structured`; `arc_agi` stays unseeded).
 - Trap: an ignored path can still be committed (the A-N2 report's 92 `**/logs/` files were force-added) — compare with main before calling
   anything "ignored".
@@ -660,17 +664,21 @@ owner on 2026-11-09 at 14:49:42Z, and sent back on 2026-11-12 at 00:20:11Z by th
 `HANDOFF_2026-11-12_r-obs-sc-2-follow-ups-four-ruled-four-open.md`, juniper-ml#2546, `348777f4`), which the owner answered on
 2026-11-13 in session `218ff61e-cc0e-4537-8eb8-9bef4341c862`: on the restart's test gate besides P3-05, "Probe per environment"
 (02:40:52Z, its transcript's line 1777: after the owner upgrades the three environments, `JuniperData`, `JuniperCanopy1` and
-`JuniperCascor1`, a session re-runs the probe in each and records the result, and the restart proceeds on that record, on P3-05, with
-blank Sentry DSNs, F-S10's relays staying untested until the relay tests exist; the option's words, round 35 of Phase 16's review, Lane
-16P-R35B's NIT 14), and on who may move the juniper-ml primary, "Guarded session pulls (Recommended)" (10:10:51Z, line 1808: this
-question's rule extended to juniper-ml, a session fast-forwarding it to `origin/main` only when it is on `main` and clean, after
-checking that listening ports, process working directories and the run directories' pid files show no live stack imports it, and
-recording the pull, its time and its from and to commits; sessions never switch its branch, and the owner's own moves stay free) (round
-34 of Phase 16's review, the owner's rulings). Twice during Phase 16's review the three primaries were pulled while the trio ran, each
-a `pull origin: Fast-forward` in its reflog with no actor recorded (juniper-ml#2386 records the 2026-10-29 cascor one and leaves to the
-owner whether it was intended): on 2026-10-26 at 22:25Z (canopy `da08414f`, cascor `5b7d10dc`, data `97c5aeb8`) and on 2026-10-29 at
-20:48–20:49Z (canopy `7fb3a159`, with canopy#776; cascor `e8e8bf4d`, with cascor#731; data `95ce8190`, with no `juniper_data/` change
-outside its tests); the trio's canopy and cascor served the modules they imported on 2026-09-22 (`9bffaba1`, `05c13d5`) until the stop,
+`JuniperCascor1`, a session re-runs the probe in each and records the result (the question's "per-lock Sentry probe", which sends
+secrets in headers and cookies and checks what reaches Sentry, never exercising the relays; the upgrade is of juniper-observability and
+juniper-service-core; neither the ruling nor this file says where the record is kept, so the session that makes it names the place, its
+time and each environment's versions in its summary; round 36 of Phase 16's review, Lane 16P-R36B's MINOR 6), and the restart proceeds
+on that record, on P3-05, with blank Sentry DSNs, F-S10's relays staying untested until the relay tests exist; the option's words,
+round 35 of Phase 16's review, Lane 16P-R35B's NIT 14), and on who may move the juniper-ml primary, "Guarded session pulls
+(Recommended)" (10:10:51Z, line 1808: this question's rule extended to juniper-ml, a session fast-forwarding it to `origin/main` only
+when it is on `main` and clean, after checking that listening ports, process working directories and the run directories' pid files
+show no live stack imports it, and recording the pull, its time and its from and to commits; sessions never switch its branch, and the
+owner's own moves stay free) (round 34 of Phase 16's review, the owner's rulings). Twice during Phase 16's review the three primaries
+were pulled while the trio ran, each a `pull origin: Fast-forward` in its reflog with no actor recorded (juniper-ml#2386 records the
+2026-10-29 cascor one and leaves to the owner whether it was intended): on 2026-10-26 at 22:25Z (canopy `da08414f`, cascor `5b7d10dc`,
+data `97c5aeb8`) and on 2026-10-29 at 20:48–20:49Z (canopy `7fb3a159`, with canopy#776; cascor `e8e8bf4d`, with cascor#731; data
+`95ce8190`, with no `juniper_data/` change outside its tests); the trio's canopy and cascor served the modules they imported on
+2026-09-22 (`9bffaba1`, `05c13d5`) until the stop,
 and a restart would load the pulled code (round 17 of Phase 16's review). The trio's files under `/tmp/juniper-e2e` aged out at
 `/tmp`'s 10 days: its pid files, and its data service's venv, which held no file, so a third-party module the service had not yet
 imported could not load, nor could anything that re-ran its interpreter, and only a restart gives it a venv again. It wrote there until
@@ -711,10 +719,12 @@ is `:63-69` there, `:86-88` `:93-95`, `:105` `:112`, `:128` `:142`, `:213-224` `
 later, `:368` `:384`, `:531-542` `:547-558` and `:596-602` `:612-618` among them; the reaper's `:88` `:110`; and the leg launcher's
 `:77-78` `:89-90`; round 34 of Phase 16's review, Lane 16P-R34A's MINOR 1 and Lane 16P-R34B's MINOR 16), where `--down` signals only a
 pid `ss -ltnpH` shows, one of the owner's own, and leaves a root-owned listener such as juniper-deploy's docker-proxy (`:213-224`,
-`:531-542`): check `ss -ltnpH` for `:8211` first, and
-if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to a free port (`:105`) on both commands; run from the juniper-ml primary
-checkout, once its `util/isolated_stack.bash` and the `util/juniper_repo_tmp.bash` that script sources are checked equal to
-`187e3258`'s (blobs `9bfb8996` and `281df263`) as h1025's step 2 says (round 35 of Phase 16's review, Lane 16P-R35B's MINOR 11), with
+`:531-542`): check `ss -ltnpH` for `:8211` first, and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to a free port (`:105`) on
+both commands, and if it shows a listener with no pid, `--down` leaves it and an `--up` given `--with-recurrence` refuses at the
+stack's occupancy pre-check (`:425-431`, `:556-560`), so set it for that `--up` (round 36 of Phase 16's review, Lane 16P-R36B's NIT 8);
+run from the juniper-ml primary checkout, once its `util/isolated_stack.bash` and the `util/juniper_repo_tmp.bash` that script sources
+are checked equal to `187e3258`'s (blobs `9bfb8996` and `281df263`) as h1025's step 2 says (round 35 of Phase 16's review, Lane
+16P-R35B's MINOR 11), with
 `TMPDIR` an existing directory it can write, outside `/tmp` and `/var/tmp`, of at most 75 characters, and with `JUNIPER_E2E_RUN_DIR`
 the trio's guard directory `~/.local/state/juniper-experiments/e2e-trio-2026-09-22`, set on each command and never exported
 (`util/ad-hoc/2026-09-08_cascor_leg_swap.bash:41`, `:43`, `:54-60` reads it and kills the pid in its `juniper-cascor.pid`), never
