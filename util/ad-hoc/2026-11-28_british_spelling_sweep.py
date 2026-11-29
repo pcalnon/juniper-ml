@@ -143,8 +143,12 @@ HTML_RE = re.compile(r"</?[A-Za-z][^>]*>")
 QUOTED_RES = (re.compile(r'"[^"\n]*"'), re.compile("“[^”\n]*”"))
 WORD_RE = re.compile(r"[A-Za-z]+")
 IDENTIFIER_CHUNK_RE = re.compile(r"[_\\]|::|--|\.[A-Za-z0-9]{1,6}$|^--?[a-z]|[A-Za-z0-9]\.[A-Za-z_]|[A-Za-z][0-9]|[0-9][A-Za-z]")
-# A slash makes a chunk a PATH only in these shapes; "normalisation/validation" and "train/val/test" are prose.
-PATH_CHUNK_RE = re.compile(r"^(?:\.{0,2}/|~/)|/$|\.[A-Za-z0-9]{1,6}(?:$|[#/])|^(?:notes|docs|util|tests|reports|prompts|scripts|conf|src|papers|images|resources|tmp|juniper-[a-z-]+|\.github|\.claude)/")
+# A slash makes a chunk a PATH only in these shapes (path_like); "normalisation/validation" and "train/val/test" are
+# prose. Three separate patterns with no anchor inside an alternation: CodeQL flagged the combined form's `$` and `^`
+# as unmatchable on juniper-ml#2698.
+PATH_START_RE = re.compile(r"\.{0,2}/|~/")  # .match(): ./x, ../x, /x, ~/x
+PATH_EXT_RE = re.compile(r"\.[A-Za-z0-9]{1,6}(?=[#/]|\Z)")  # .search(): a file extension at the end or before # or /
+PATH_ROOT_RE = re.compile(r"(?:notes|docs|util|tests|reports|prompts|scripts|conf|src|papers|images|resources|tmp|juniper-[a-z-]+|\.github|\.claude)/")  # .match(): a top-level directory of this repository
 TREE_GLYPHS = ("├", "└", "│")  # the box-drawing characters of a repository-tree diagram
 LINK_TARGET_RE = re.compile(r"\]\(([^)#\s]*)#([^)\s]+)\)")
 SUSPECT_RE = re.compile(r"^[a-z]+(?:is(?:e|es|ed|ing|ation|ations|er|ers)|ys(?:e|es|ed|ing)|our(?:s|ed|ing|ite|ites)?|ogues?|ll(?:ed|ing|er|ers))$")
@@ -273,7 +277,11 @@ def identifier_like(chunk: str) -> bool:
     """A code-shaped chunk: snake_case, a dotted name, a file name, a flag, a path, letters joined to digits."""
     if IDENTIFIER_CHUNK_RE.search(chunk):
         return True
-    return "/" in chunk and bool(PATH_CHUNK_RE.search(chunk))
+    return "/" in chunk and path_like(chunk)
+
+
+def path_like(chunk: str) -> bool:
+    return bool(PATH_START_RE.match(chunk) or chunk.endswith("/") or PATH_EXT_RE.search(chunk) or PATH_ROOT_RE.match(chunk))
 
 
 def match_case(template: str, word: str) -> str:
