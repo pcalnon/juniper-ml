@@ -46,7 +46,7 @@ Both synthesists reached this independently, by the same three axes.
 
 ### Why not on the headline numbers
 
-The eager-context column cannot choose. Normalised to one denominator:
+The eager-context column cannot choose. Normalized to one denominator:
 
 |                     |      A |      B |      C |       D |
 |---------------------|-------:|-------:|-------:|--------:|
@@ -191,7 +191,7 @@ Target: **≤ 32,443 characters** (the corrected residue figure — the original
 `## Repository Structure` and `## CI/CD Pipelines` into `docs/REFERENCE.md`
 (C2 — no module docstrings), keeping:
 
-- the genre-A behavioural core,
+- the genre-A behavioral core,
 - a **resident hazard list** — the small set of directives whose non-application
   destroys work (the reaper's live-experiment protection, `KILL_WORKERS`, the
   `[skip ci]` orphan trap, the `max_epochs`/`output_epochs` divergence),
@@ -510,7 +510,7 @@ on-demand, it does not delete. Spot-verified two evicted topics.
 
 **The plan's estimate was optimistic — corrected.** §4 P0 claimed eviction
 "recovers 90–148% of the 4,612-byte headroom". That came from marker-regex byte
-counts, which include rows carrying **live** state. Judgement-based eviction of
+counts, which include rows carrying **live** state. Judgment-based eviction of
 the 17 genuinely-closed rows frees **2,374 bytes** — worth roughly **+9 days**,
 not the projected ~35. Five rows matching a closure marker were deliberately
 **kept** and are recorded in the tool.
@@ -586,11 +586,11 @@ before worktrees carry the trimmed file.
 **`AGENTS.md` 170,137 → 45,084 characters (−73.5%)**, ceiling ratcheted at each step.
 
 Relocation was performed **by script, byte-for-byte**, so G3 passes *by
-construction* rather than by the author's judgement — the failure this effort
+construction* rather than by the author's judgment — the failure this effort
 exists to prevent is a well-meaning author keeping the identifiers and dropping the
 prose.
 
-**G3 caught two real losses that human judgement had approved.** Repairing a
+**G3 caught two real losses that human judgment had approved.** Repairing a
 concurrent session's accidental revert, it stopped four lines of that session's new
 `safe_merge` documentation being destroyed. In P3.4 it refused a deletion of prose
 that a table "obviously" superseded — the table lacked four specifics.
@@ -664,7 +664,7 @@ that was always the load-bearing half.
 > lost — worst-case context, compaction, and `in_docs_scope` returning False for every
 > `.claude/` destination — are untouched by a failed pointer bet.
 >
-> And the harm #7 hedged against did not materialise: **40 of 42 answers correct**, both
+> And the harm #7 hedged against did not materialize: **40 of 42 answers correct**, both
 > failures on `P15`, a probe the ledger files under *"the discriminator is stricter than
 > the source rule"*. The failure mode is **source-recovery, not loss** — a different
 > problem from the one #7 reserved a carrier against.
@@ -681,7 +681,7 @@ The pointer-follow rate is the one load-bearing quantity nobody can measure in
 advance. The soak: **N ≥ 20 sessions** after P3, tracking whether agents retrieve
 relocated facts when relevant.
 
-Escalation ladder, fixed in advance so the result cannot be rationalised:
+Escalation ladder, fixed in advance so the result cannot be rationalized:
 
 1. Miss traced to discoverability → add an index row.
 2. Miss traced to a *hazard* → promote to a CI gate or hook.
