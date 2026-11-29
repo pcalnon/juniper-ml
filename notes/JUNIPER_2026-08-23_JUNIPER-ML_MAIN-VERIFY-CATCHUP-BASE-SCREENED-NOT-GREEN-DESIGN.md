@@ -163,8 +163,8 @@ tier 1 would have.
 ### 5d. Cost
 
 One extra API call in the common case: with the fix in place the immediately-preceding
-run has a verdict whatever its colour, so the walk stops on its first iteration. The walk
-goes deeper only across runs that were cancelled, skipped, or died before screening. The
+run has a verdict whatever its color, so the walk stops on its first iteration. The walk
+goes deeper only across runs that were canceled, skipped, or died before screening. The
 scan is bounded at 20 runs.
 
 ## 6. The drift hazard this introduces
@@ -175,7 +175,7 @@ and the original defect returns — with no error anywhere, because tier 2 is a 
 path.
 
 That is the **vacuous-pass** shape — machinery that breaks while reporting success — the
-same class catalogued in
+same class cataloged in
 [`JUNIPER_2026-08-20_JUNIPER-ML_POINTER-FOLLOW-SOAK-LEDGER.md`](JUNIPER_2026-08-20_JUNIPER-ML_POINTER-FOLLOW-SOAK-LEDGER.md)
 §12. It is closed by dedicated drift tests asserting the workflow actually contains a step
 by that name inside the `symbol-screen` job, and that the resolver's shell greps for the
@@ -214,7 +214,7 @@ five pre-existing tests keep their names and semantics and now exercise tier 2.
   has no verdict. It is now visible as a *failing coverage step*, which is a clearer
   signal than today's undifferentiated red, but it still needs a human.
 - **The bounded scan** means a streak of more than 20 consecutive un-screened runs would
-  fall through to tier 2. That is strictly better than today's behaviour and the bound is
+  fall through to tier 2. That is strictly better than today's behavior and the bound is
   far above any observed streak (longest: five).
 - **Tier 2 remains a silent fallback.** §6's drift test is what keeps it from becoming
   the permanent path.

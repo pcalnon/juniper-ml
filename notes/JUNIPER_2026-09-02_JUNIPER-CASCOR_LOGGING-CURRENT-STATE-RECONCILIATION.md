@@ -48,7 +48,7 @@ the "critical remediation". It took exactly the top two items of the revised pri
 | revised-order item | measured value | status at `70edfc4` |
 | --- | --- | --- |
 | 1 — stop formatting whole tensors into the INFO line | ~28 s / 33 % | **SHIPPED**. `CandidateUnit._tensor_brief` (`candidate_unit.py:701`) renders shape + scalar L2. Matched-callee `__format__` calls 3,626,636 → 2,912 (see the note below on which figure is which). |
-| 2 — make `_filter_by_level` cheap | 11.19 s / 13.2 % | **SHIPPED**, by memoisation rather than by resolve-once-at-config-time. `_resolve_level_number` + `_invalidate_level_cache` (`logger.py:474`, `:463`). 17.3 µs → 1.6 µs per call. |
+| 2 — make `_filter_by_level` cheap | 11.19 s / 13.2 % | **SHIPPED**, by memoization rather than by resolve-once-at-config-time. `_resolve_level_number` + `_invalidate_level_cache` (`logger.py:474`, `:463`). 17.3 µs → 1.6 µs per call. |
 | 3 — move `frame`/`tsp` inside `_log_at_level` | 0.87 s / 1.0 % | **NOT DONE**. All eight public methods still evaluate `frame=cls._frm(), tsp=cls._tsp()` as arguments (`logger.py:554-610`). |
 | 4 — call-site migration | small | **NOT DONE**, and correctly last. |
 
@@ -260,16 +260,16 @@ scope. **STALE** = was true, overtaken. **WRONG** = not true at the time of writ
 | F-2b | the `FileNotFoundError` retry is correct and load-bearing | **CONFIRMED** | `logger.py:527-543`; keep it |
 | F-3 | stdout is written unconditionally; no independently disableable console sink | **CONFIRMED, and under-stated** | `logger.py:523`. See N-1: under the juniper-ml launchers it is a **1.89×** write amplification on Path-A records, not only an ergonomics issue; it does not apply to the deployed service |
 | F-4a | two formatter closures built per record | **CONFIRMED but UNDER-COUNTED — seven, not two** | `_logging_message` ×2 (`logger.py:521,522`), plus a `_frame_info` and a `_date` closure inside **each** of `_console_dict` (`:302,303`) and `_file_dict` (`:320,321`), plus `_get_log_level`'s lambda (`:391`, built at `:516`). The two named are the two cheapest; the last is allocated **per call**, before the filter, so it is paid on the 91 % discarded |
-| F-4b | `_is_valid_level_name` is 2.66 % of worker self time | **BANKED** | #598's `_resolve_level_number` memoisation |
+| F-4b | `_is_valid_level_name` is 2.66 % of worker self time | **BANKED** | #598's `_resolve_level_number` memoization |
 | §4 D-1 | expose an `is_enabled_for(level)` predicate | **REFINED, not refuted** (a proposal has no truth value) | A predicate exists — `Logger.isEnabledFor`, since PR #116 (`logger.py:1027`) — already used at 8 sites in `candidate_unit.py`, so the *machinery* half is met. Unmet: it takes an **integer** where D-1 proposed a **symbolic** argument, and — decisively — it reads different state than the emit filter (N-3) |
 | §4 D-2 | "Candidate workers are **forked** from the parent"; strategy hinges on "opened lazily on first write **after fork**" | **WRONG** | the pool is **forkserver** by default (`cascade_correlation.py:1103-1109`). The in-source comment even records the correction: *"(Issue #569: an earlier comment here said the code used the 'fork' context — it never did on this path.)"* See N-2 |
-| §4 D-3 | precedence "…global env var (`CASCOR_LOG_LEVEL`, already honoured)…" | **STALE** | canonical is **`JUNIPER_CASCOR_LOG_LEVEL`**; `CASCOR_LOG_LEVEL` is deprecated with a `DeprecationWarning` and a split-config stderr warning (CFG-05, `constants.py:638-658`) |
+| §4 D-3 | precedence "…global env var (`CASCOR_LOG_LEVEL`, already honored)…" | **STALE** | canonical is **`JUNIPER_CASCOR_LOG_LEVEL`**; `CASCOR_LOG_LEVEL` is deprecated with a `DeprecationWarning` and a split-config stderr warning (CFG-05, `constants.py:638-658`) |
 | §4 D-4 | structured JSON is "the prerequisite… ship that as a sink option"; cascor "gains a hard dependency on `juniper-observability`" | **STALE** | cascor **already** imports `JuniperJsonFormatter` and already emits JSON on the API tier (`api/observability.py:36`, `:102`). The dependency exists today |
 | §7 dec. 6 | "through `juniper-observability`… no second implementation local to cascor" | **ALREADY VIOLATED, deliberately** | `api/observability.py:75-119` *is* a local fork of `configure_logging`, with a documented rationale at `:81-83`. The decision needs restating as "reconcile the existing fork", not "do not create one" |
 | §5 | payoff table and priority order | **SUPERSEDED** (already marked in-doc) | GATED-MEASUREMENTS §3 |
 | §6-a | "the `+`-prefix, the `[file.py: func:LINE] (timestamp) [LEVEL] message` shape, and the filename are depended on… A format change is a breaking change" | **PARTIALLY WRONG — right about the surface, wrong about one element** | Right that format is a compatibility surface, and that the `+`-prefix, timestamp and filename are depended on (N-4 rates all three BREAKING); its remedy is roadmap P5-G2. **Wrong only about `[file.py: func:LINE]`** — nothing parses it. **Narrow, do not delete** |
 | §6-b | "`log_config` is mirrored into `juniper-cascor-model`… edits must be mirrored or `test_drift` fails" | **WRONG for the file that matters** | it is **file-level**. `log_config/logger/logger.py` is on `_INTENTIONAL_DIVERGENCE` (`juniper-cascor-model/tests/test_drift.py:31`) and is **not** byte-gated; a reverse guard, `test_intentional_divergences_actually_differ` (`:104-117`), **fails if you do mirror it**. The other three `log_config` files *are* byte-gated. See N-5 |
-| §6-c | "Log rotation already happens… a rotating file sink must keep that behaviour predictable" | **CONFIRMED and EXPLAINED** | the rotator is **Path C**: `api/observability.py:110` names `log_dir / "juniper_cascor.log"` and `:111-115` wraps it in a `RotatingFileHandler` at 10 MB / 5 backups (`constants_logging.py:276-277`) — the same file Paths A and B write. `logs/` holding exactly `.1`…`.5` matches `backupCount=5`. See N-9 |
+| §6-c | "Log rotation already happens… a rotating file sink must keep that behavior predictable" | **CONFIRMED and EXPLAINED** | the rotator is **Path C**: `api/observability.py:110` names `log_dir / "juniper_cascor.log"` and `:111-115` wraps it in a `RotatingFileHandler` at 10 MB / 5 backups (`constants_logging.py:276-277`) — the same file Paths A and B write. `logs/` holding exactly `.1`…`.5` matches `backupCount=5`. See N-9 |
 | §7 dec. 2 | flush per record — *"a complete log for a crashed run outweighs the throughput; a truncated log is how several analyses in this arc went wrong"* | **CONFIRMED as a decision, rationale intact** | Path A already achieves it by closing the file every record. The rationale must travel with the decision: per-record flush is the obvious thing to trade away once an I/O cost is measured |
 | §7 dec. 3 | per-process file handle, opened lazily **on first write after fork**; provisional | **PREMISE REFUTED, DECISION SALVAGEABLE** | the premise is `fork`; the pool is `forkserver` (N-2). The decision's *shape* survives, but "after fork" must be re-read as "after forkserver start", and the `O_APPEND` requirement from the same section is what makes it safe at all. **Never formally re-issued against the corrected process model** |
 | §7 dec. 5 | call-site migration scope — *"Still Overtoad's call"* | **STILL OPEN, STILL THE OWNER'S** | the analysis it was deferred pending has been delivered and its recommendation overturned by measurement, so the decision is now *ripe* — but it has not been taken. It is **not** discharged by this roadmap; carried to roadmap §13 item 6 |
@@ -384,7 +384,7 @@ behind them are still discarded: the guards pay their branch and produce nothing
 **It is a performance defect, not an output defect.** Both `if _log_trace:` blocks
 (`candidate_unit.py:604`, `:767`) contain only `.trace()` calls, so nothing an operator sees changes
 — the process simply does the guarded work (argument evaluation, `.shape` calls, `_frm()`/`_tsp()`)
-for records the emit filter then throws away. **No user-visible behaviour change needs announcing**,
+for records the emit filter then throws away. **No user-visible behavior change needs announcing**,
 which is the opposite of what a naive reading of "the guards are wrong" implies.
 
 **This supersedes the simpler story.** The mis-numbered integers are real —
@@ -392,7 +392,7 @@ which is the opposite of what a naive reading of "the guards are wrong" implies.
 `candidate_unit.py:596-597`, `:764-766`, `:833-834`, `:1046` — **8 call sites**, not the 15
 `if _log_*:` *use* sites they feed. Two qualifications:
 
-- **`level=8` is wrong but behaviourally inert.** `8 >= L` and `5 >= L` differ only for
+- **`level=8` is wrong but behaviorally inert.** `8 >= L` and `5 >= L` differ only for
   `L ∈ {6,7,8}`, and `_level_numbers` contains none of those. It can never return a wrong answer;
   it is a readability defect.
 - **`cascade_correlation.py`'s 7 hoists are already correct** — they pass `logging.DEBUG` /
@@ -402,7 +402,7 @@ So only `level=5 # TRACE` is live-wrong, and only at one configured level. The i
 second-order defect; the first-order one is that the predicate cannot agree with the filter,
 whatever integer it is passed.
 
-This is the migration analysis's own hazard §5.4 (level-gated failures hide) realised against the
+This is the migration analysis's own hazard §5.4 (level-gated failures hide) realized against the
 idiom it recommends, one layer deeper than the analysis imagined.
 
 **Consequence for the roadmap: a guard idiom cannot be recommended until the two level states are
@@ -486,7 +486,7 @@ differ**. Verified: `diff -q` reports they differ today. G-5 as written would fa
 
 **N-6 — 472 of the call sites are in dead files.** `src/cascade_correlation/backups/` is tracked and
 imported by nothing: `cascade_correlation-ORIG.py` (430 logger calls) and `cascade_correlation_fix.py`
-(42). Deleting the directory removes ~24 % of the migration surface at zero behavioural risk, and it
+(42). Deleting the directory removes ~24 % of the migration surface at zero behavioral risk, and it
 corrects the "36 % in two files" arithmetic.
 
 **N-7 — `src/profiling/logging_utils.py` already implements the hot-path idioms, and is dead.** It
@@ -576,7 +576,7 @@ Two controls that make the §3 finding checkable, and that support N-3:
 
 - **Arithmetic confirmation**: the run log contains **1,131** emitted `Norm Output:` lines × 2 tensors
   = **2,262** attributed `__format__` calls — exactly the attributed count, not an inference.
-- **The log contains zero VERBOSE records**, so the neighbouring unguarded `logger.verbose` line
+- **The log contains zero VERBOSE records**, so the neighboring unguarded `logger.verbose` line
   contributed nothing. Note what this does **not** show: a record count measures the *emit* path, and
   N-3 establishes that the guard path reads separate state — so this says the emit threshold was INFO
   and says nothing about guard state. (N-3's "latent" claim rests on the guarded blocks containing
@@ -609,7 +609,7 @@ not be reached for.
 1. **The composition of the remaining 43.20 s of worker self time.** No post-#598 corpus exists.
 2. **The post-merge value itself.** #598's number is a pre-merge branch measurement.
 3. **Volume, per record and per run.** 4.8 MB/run typical, 27 MB observed, 637 MB at cap 64, 3.3 GB
-   resident — but bytes-per-record and the duplication factor are not characterised.
+   resident — but bytes-per-record and the duplication factor are not characterized.
 4. ~~**Which mechanism rotates `juniper_cascor.log`.**~~ **ANSWERED — N-9.** Path C's
    `RotatingFileHandler`, 10 MB / 5 backups, on the file all three paths share. What remains
    unmeasured is *why the rollover fires ~45 % late*, and how many Path-B records are lost to a
@@ -641,7 +641,7 @@ and the dead `backups/` tree (N-6) were found first-hand and not by either agent
 "Zero `.format()` in a log call ecosystem-wide" — from the inventory sweep; a single-line regex, so it
 would miss a call split across lines.
 
-**Lane B — three reviewers, three lenses** (factual over-generalisation; amputation; executability),
+**Lane B — three reviewers, three lenses** (factual over-generalization; amputation; executability),
 each briefed that "a finding that this is sound is worth nothing." Round 1 changed this document
 materially and the changes are recorded in place, not appended:
 
@@ -667,7 +667,7 @@ it was right about the premise**: the fix pass introduced new errors. The ones t
 | The GATED quote's `…` elided *"It is bounded small by the finding that the only expensive interpolation… is entirely in the emitted INFO line"* — turning a bounded caveat into an open one | sentence restored; the derived rule softened from "unknown" to "promise no number, but it is known to be small" |
 | The restored zero-VERBOSE control acquired a gloss claiming it evidences N-3's latency. A record count measures the **emit** path; N-3 is about the **guard** path | gloss replaced with what the control actually shows |
 | `1,943 / 870` mixed two denominators, in the very section that promises not to | corrected to `1,943 / 905` |
-| The "36 %" verdict still read **ARITHMETIC WRONG**; the arithmetic is right, the *population* is wrong | re-labelled **DENOMINATOR WRONG**; the two exclusions separated (46.2 % / 55.7 %) |
+| The "36 %" verdict still read **ARITHMETIC WRONG**; the arithmetic is right, the *population* is wrong | re-labeled **DENOMINATOR WRONG**; the two exclusions separated (46.2 % / 55.7 %) |
 | F-4a still said "two closures" while the roadmap cited it for "seven"; F-3 still said "2×" after N-1 was corrected to 1.89× | both verdict rows updated; the seventh closure re-classed as **per call**, not per emitted record — it is the most frequent of the seven |
 | 44 % and 1.89× were joined by "i.e."; they are ratios over different bases | separated |
 | Q4's Path-A/stdlib split was not propagated: 47 of the 517 `debug` sites are in `src/api/` and governed by a different mechanism | corrected to 470 Path-A / 872 suppressed |

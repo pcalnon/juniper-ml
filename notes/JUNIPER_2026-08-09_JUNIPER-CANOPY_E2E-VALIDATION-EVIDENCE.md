@@ -293,7 +293,7 @@ Minted in run `20260811T010700Z` (`statuses.tsv:88`, W3-08) but never entered th
 > "Edits are staged until you click **Apply** — the button enables only when a value differs from the last applied
 > set" (`docs/USER_MANUAL.md:267-268` at canopy `main` `571743db`). Segment 12 measured the opposite after a
 > successful apply: Apply stayed enabled and `params-status` read `⚠️ Unsaved changes` until a page reload, with
-> no value differing (the three-key latch above). That is a documented behaviour broken, P1 under plan §6.3. The
+> no value differing (the three-key latch above). That is a documented behavior broken, P1 under plan §6.3. The
 > toast this entry is named for the manual does not describe; canopy's 0.6.0 CHANGELOG does (`CHANGELOG.md:2360-2365`
 > at `571743db`), which is the Overtoad's first limb (O17) and is no longer needed for this rating. The fix is in
 > code: canopy#533 (`6b55399d`, merged 2026-08-28T05:09:29Z, an ancestor of v0.7.0). The entry stays OPEN until
@@ -319,7 +319,7 @@ Minted in run `20260811T010700Z` (`statuses.tsv:88`, W3-08) but never entered th
 canopy emits `value: "top_tier"` (`juniper-canopy/src/frontend/dashboard_manager.py:1471`); cascor accepts only `Literal["top","random","mixed"]` (`juniper-cascor/src/api/models/training.py:159`, `:327`). No translation exists — `_toggle_cn_selection_inputs_handler` (`dashboard_manager.py:6815-6821`) uses `top_tier` only for UI gating and the raw value enters the payload, so Apply returns a Pydantic `literal_error` surfaced as HTTP 502. Control: the sibling `random` arm matches cascor's literal and applies cleanly. cascor's `mixed` has no canopy option at all. Fix direction: map at the payload boundary, or change the option value.
 
 **F-CANOPY-023 — a successful apply is reported as a 502 failure (P1; FIXED juniper-canopy#494 `56ce45f`).**
-**CORRECTED after source review — this is a canopy-only defect; the original two-repo framing was wrong.** cascor's `epochs_max` behaviour is deliberate, documented and *not* a defect: C2b / Q1 outcome (c) made it a **derived read-only** value (`epochs_max = output_epochs + effective_iterations * (candidate_epochs + output_epochs)`, `juniper-cascor/src/api/lifecycle/manager.py:1618-1640`), and cascor "accepts [it] at the request boundary (so pre-N5 canopy full-form applies keep succeeding) and report[s it] as `skipped(not-updatable)` by the C2a accounting instead of being applied" (`manager.py:3583-3586`). It is therefore **not silent** — cascor names the key in its skipped partition. My original note called this a cascor defect on the strength of a raw `curl` that only inspected the `data` block; that was an error of method, not of observation.
+**CORRECTED after source review — this is a canopy-only defect; the original two-repo framing was wrong.** cascor's `epochs_max` behavior is deliberate, documented and *not* a defect: C2b / Q1 outcome (c) made it a **derived read-only** value (`epochs_max = output_epochs + effective_iterations * (candidate_epochs + output_epochs)`, `juniper-cascor/src/api/lifecycle/manager.py:1618-1640`), and cascor "accepts [it] at the request boundary (so pre-N5 canopy full-form applies keep succeeding) and report[s it] as `skipped(not-updatable)` by the C2a accounting instead of being applied" (`manager.py:3583-3586`). It is therefore **not silent** — cascor names the key in its skipped partition. My original note called this a cascor defect on the strength of a raw `curl` that only inspected the `data` block; that was an error of method, not of observation.
 
 The real defect is entirely canopy-side, and is an **ordering** bug: `apply_params` runs `_verify_apply_roundtrip(mapped)` at `cascor_service_adapter.py:1325` and returns `{"ok": False, "error": "verification_failed"}` on any divergence — *before* `_extract_cascor_partition(result_data)` at `:1339` parses the very partition that explains the divergence. canopy already knows the answer: that method's own docstring states "`epochs_max` is the standing `not-updatable` case post-C2b". So a key cascor explicitly declined is compared as though it should have changed, and one expected mismatch fails an apply in which every operator edit landed. Trigger is unchanged: only when the sidebar's seeded `nn_max_total_epochs` is stale against cascor's derived `epochs_max`, i.e. after a training run has moved the granular limits; a page reload re-seeds and the next apply succeeds. Fix direction: extract the C2a partition *first* and exclude cascor-declined keys from the verify (plus a static derived-read-only set for backends that do not report one).
 
@@ -330,7 +330,7 @@ A fresh dashboard ships S=1, T=1, R=1, so T+R=2≠S and the *first* Apply always
 `live-dataset-switch-button` ships `disabled=True` (`dashboard_manager.py:1279-1280`) and the sole writer of that prop is `gate_live_switch_button` (`:4894-4901`), whose handler returns `not (flags_ok and running)` (`:5732-5741`). The callback **is** registered — `GET /dashboard/_dash-dependencies` lists it among 182 callbacks with output `live-dataset-switch-button.disabled` and inputs `['experimental-flags-store', 'training-status-store']` — and **both inputs are provably correct on the wire**: `_dash-update-component` responses repeatedly carry `{"training-status-store": {"data": {"is_running": true, "phase": "candidate"}}}` and `{"experimental-flags-store": {"data": {"experimental_functions": true}}}`. Yet **zero** responses ever carry `live-dataset-switch-button`, across a 120 s watch (24 samples at 5 s), a full page reload with the response hook armed from before load, and a forced experimental OFF→ON transition. Registered, inputs live, never fires. **Root cause not isolated — fix-phase work** (same disposition as F-CANOPY-016). Blast radius: C2.7-10 FAIL, C2.10-02 / C2.10-03 BLOCKED, and workflow **W7's hot-swap cannot be entered from the UI at all**.
 **Why it hid for five segments:** the only prior record of this surface is `W7-step1 PASS` (`reports/e2e/20260810T002233Z/statuses.tsv:63`) — the **deny** arm, *"exp toggle OFF + training running → button disabled"*. A gate that never opens satisfies every should-be-disabled assertion, so the deny arm passing is not evidence the gate works; the **allow** arm had never been driven. Distinct from F-CANOPY-004's server-callback lag: the same page demonstrably updated other surfaces throughout (`network-info-panel` moved from 0 to 6 hidden units), and 120 s exceeds the documented lag while both stores were already correct.
 
-**CLOSED (2026-08-24, canopy#514 `5f2e905`; run `20260825T041134Z`). Root cause was TWO defects.** (1) The gate callback could never win promotion: its `training-status-store` Input is an output the unified-status-bar feeder claims while in flight on every fast tick (the §12.6 claimed-Input race), and the gate is only *useful* during a run — exactly when the feeder's in-flight duty cycle saturates. Measured post-Stage-2: the gate fired at idle mount and **zero times across 80 s of training**; "registered, inputs live, never fires" was promotion starvation, not wiring. Fixed by computing the gate INSIDE `update_unified_status_bar` from the same `/api/status` payload (tuple 10 → 11; the flag rides as `State`, landing within one fast tick; suppressed on no-change). (2) **Every page load clobbered the server-side flag**: the mount reconciliation's *unchanged* toggle write fired the toggle handler — an unchanged write fires every consumer — which POSTed the mount-time value back to cascor, reverting operator changes made since that mount (observed live: a fresh page's echo reset `enabled:true` to `false` within seconds). Fixed with unchanged-write suppression in the reconcile plus an echo guard in the handler (`value == store` ⇒ programmatic write, no POST). **Verified live on the merged content** (tree `c2ec3998` == `5f2e905`): flag ON + run live + fresh mount → `disabled:false` at t+12 s (the arc's first-ever allow-arm observation), the button correctly re-disabling when the run completed; the flag now SURVIVES page attaches; and the enabled button's click opened the Live Switch modal (500×1044) with the full dataset summary — C2.7-10 and C2.10-02 re-scored PASS, W7's UI entry unblocked (C2.10-03, the confirm/swap arm, remains for a W7 drive). Operational note: the flag is cascor-process state — a cascor restart resets it to `false`; that is boot behaviour, not the echo defect.
+**CLOSED (2026-08-24, canopy#514 `5f2e905`; run `20260825T041134Z`). Root cause was TWO defects.** (1) The gate callback could never win promotion: its `training-status-store` Input is an output the unified-status-bar feeder claims while in flight on every fast tick (the §12.6 claimed-Input race), and the gate is only *useful* during a run — exactly when the feeder's in-flight duty cycle saturates. Measured post-Stage-2: the gate fired at idle mount and **zero times across 80 s of training**; "registered, inputs live, never fires" was promotion starvation, not wiring. Fixed by computing the gate INSIDE `update_unified_status_bar` from the same `/api/status` payload (tuple 10 → 11; the flag rides as `State`, landing within one fast tick; suppressed on no-change). (2) **Every page load clobbered the server-side flag**: the mount reconciliation's *unchanged* toggle write fired the toggle handler — an unchanged write fires every consumer — which POSTed the mount-time value back to cascor, reverting operator changes made since that mount (observed live: a fresh page's echo reset `enabled:true` to `false` within seconds). Fixed with unchanged-write suppression in the reconcile plus an echo guard in the handler (`value == store` ⇒ programmatic write, no POST). **Verified live on the merged content** (tree `c2ec3998` == `5f2e905`): flag ON + run live + fresh mount → `disabled:false` at t+12 s (the arc's first-ever allow-arm observation), the button correctly re-disabling when the run completed; the flag now SURVIVES page attaches; and the enabled button's click opened the Live Switch modal (500×1044) with the full dataset summary — C2.7-10 and C2.10-02 re-scored PASS, W7's UI entry unblocked (C2.10-03, the confirm/swap arm, remains for a W7 drive). Operational note: the flag is cascor-process state — a cascor restart resets it to `false`; that is boot behavior, not the echo defect.
 
 **F-CANOPY-026 — phase duration is inflated by the host's UTC offset: cascor emits naive LOCAL time, canopy stamps it as UTC (P2, FIXED cascor#594 + canopy#534, verified live 2026-09-08 — closure block at the end of this entry; segment 15).**
 `metrics-panel-phase-duration` read **"Phase Duration: 300m 37s"** on a run that had been alive for 37 seconds. Mechanism, both halves proven in source and live: cascor writes `phase_started_at=datetime.now().isoformat()` — **naive, LOCAL** — at `juniper-cascor/src/api/lifecycle/manager.py:1781` (candidate phase) and `:2326` (output phase); canopy's `_update_phase_duration_handler` (`juniper-canopy/src/frontend/components/metrics_panel.py:1375-1376`) does `if started.tzinfo is None: started = started.replace(tzinfo=timezone.utc)` and then subtracts from `datetime.now(timezone.utc)`. Stamping a local timestamp as UTC shifts it by the host offset, so the displayed elapsed time is inflated by exactly that offset. Measured live: `phase_started_at = 2026-08-20T03:11:17.347900` with the box on CDT (`date +%z` → `-0500`); canopy's arithmetic yields 302m29s where the correct value is 2m29s — **delta exactly 18000 s = 5 h**. The counter ticks correctly at 1 s/s (300m37s → 301m18s across 41 s wall), so this is a pure constant offset, not a broken clock. **Invisible in any UTC-0 environment** (CI, most containers), which is why 14 segments on this dashboard never surfaced it. Matrix row M-METRICS-03 **FAIL**. Fix direction: emit tz-aware UTC from cascor (`datetime.now(timezone.utc).isoformat()`), which also makes canopy's naive branch unreachable; treating a naive value as local on the canopy side would be the compatible stopgap.
@@ -400,10 +400,10 @@ is present in `/dashboard/_dash-layout`. Also learned the hard way: this panel *
 filed defect for `dataset-plotter-split-selector`, which renders fine). Root cause still NOT isolated.
 
 
-**PHASE 2 INVESTIGATION (2026-08-22) — nine more mechanisms refuted, characterisation corrected, root cause STILL NOT isolated.**
+**PHASE 2 INVESTIGATION (2026-08-22) — nine more mechanisms refuted, characterization corrected, root cause STILL NOT isolated.**
 The symptom reproduces cleanly and is not a measurement artifact: with the Candidates tab active and a live run, the backend advanced `candidate_epoch` **1 → 101** at a steady `candidate_pool_size 40` while the panel held a **single** DOM state for 180 s (`badge:""`, `phase:"Idle"`, `pool:"0"`).
 
-**The old characterisation was wrong in two ways, and both matter for whoever fixes this:**
+**The old characterization was wrong in two ways, and both matter for whoever fixes this:**
 1. *"The consumers never fire."* They do. With a fetch hook installed via `add_init_script` — i.e. from the first byte, which every earlier probe was too late to see — `dataset-plotter-scatter-plot` dispatched at ~39.8 s carrying `changedPropIds='dataset-plotter-dataset-store.data,theme-state.data,…'`, and the candidate consumers dispatched once at mount in a run where their tab was inactive. **They are wired and they can fire; they fire at mount and then effectively stop.**
 2. *"They hang."* They do not. When they fire they **complete**: 0.6 s for the three candidate consumers, 2.6 s for `dataset-plotter-scatter-plot`, against 0.3–1.8 s for the working metrics consumers. Nothing sits in flight.
 
@@ -428,7 +428,7 @@ The symptom reproduces cleanly and is not a measurement artifact: with the Candi
 **Tooling.** Eleven reusable probes shipped under `util/ad-hoc/e2e_f027_*.py` — callback-registry audit, precise producer/consumer dep graph, layout-presence audit, `_dash-dependencies` comparison, duplicate-id walker, dispatch probe (reads each request's `output` field, which names the callback rather than its inputs), store-value delta, mount-order discriminator, from-first-byte mount-dispatch capture, in-flight/duration tracker, and a DOM watcher.
 
 
-**CLIENT-STATE INVESTIGATION (2026-08-23) — localised to the prop, still not root-caused.**
+**CLIENT-STATE INVESTIGATION (2026-08-23) — localized to the prop, still not root-caused.**
 Next-step (a) from the previous block was executed: reach Dash's client-side redux store through the React
 fiber on `#react-entry-point` and inspect `paths`, `layout` and the callback queues directly.
 
@@ -439,7 +439,7 @@ fiber on `#react-entry-point` and inspect `paths`, `layout` and the callback que
 carrying the store's new `data` and never applies it to the client's copy.** The consumers are then behaving
 correctly — from the client's point of view their Input has never changed from `{}`.
 
-That is a materially tighter localisation than "client-side propagation": the break is *between* receiving the
+That is a materially tighter localization than "client-side propagation": the break is *between* receiving the
 response and writing the prop.
 
 **And the obvious explanations for THAT are also refuted:**
@@ -463,7 +463,7 @@ both) and diff them — the working store's extra ~200 `Callbacks.Aggregate` act
 look for the branch that is being skipped.
 
 
-**A/B INJECTION RESULT (2026-08-23) — the defect is the client's runtime OBSERVER wiring, and the previous localisation was one layer off.**
+**A/B INJECTION RESULT (2026-08-23) — the defect is the client's runtime OBSERVER wiring, and the previous localization was one layer off.**
 
 *Correction first.* The previous block concluded "the break is between receiving the response and writing the
 prop." That is **wrong**, and the correction matters: writing the prop does not help either.
@@ -594,7 +594,7 @@ yes/no on a single panel, but note it answers "did this panel win a slot", not "
 Design of record: [`JUNIPER_2026-08-23_JUNIPER-CANOPY_CALLBACK-STARVATION-REMEDIATION-DESIGN.md`](JUNIPER_2026-08-23_JUNIPER-CANOPY_CALLBACK-STARVATION-REMEDIATION-DESIGN.md).
 Shipped as juniper-canopy#507 (gating) and #508 (completion + budget guard).
 
-**Behavioural close, verified on all three panels.** A/B injection through each component's own
+**Behavioral close, verified on all three panels.** A/B injection through each component's own
 Dash-supplied `setProps`, the same probe that measured **0** consumer dispatches across 220 before:
 
 | panel | consumer dispatches | DOM |
@@ -705,7 +705,7 @@ fails if anyone wires a consumer without restoring a writer.
 > the server side, where the value Dash actually delivers as `State` is visible.
 >
 > **So the INCONCLUSIVE / F-004-congestion attribution on this entry is superseded.** It was not an
-> instrument artefact and not congestion: the store really is empty, always, and the panel is
+> instrument artifact and not congestion: the store really is empty, always, and the panel is
 > rendering exactly what it is given. The remaining question is why the write never lands — see
 > F-CANOPY-038's measured block and F-CANOPY-039. **M-CANDIDATES-07 cannot pass until that is fixed**,
 > so the owed re-drive is blocked rather than merely outstanding.
@@ -828,7 +828,7 @@ demands: *"BEFORE concluding: discriminate by WRITER"*, naming `append_ws_metric
 (`allow_duplicate=True`, `dashboard_manager.py:3910`) as an ungated writer whose every write is
 "`no_update`-free by construction".
 
-- *Statically*, that characterisation is too strong in the direction that matters here.
+- *Statically*, that characterization is too strong in the direction that matters here.
   `_append_ws_metrics_store_handler` (`dashboard_manager.py:6732`) opens
   `if not ws_events: return dash.no_update`, and its only other return is
   `current + ws_events` bounded to the window. **It cannot write an empty value at all**, so it
@@ -845,7 +845,7 @@ The re-drive now records this as `ws_appender_fired: false` rather than leaving 
 **C. THE SERVER'S OWN VIEW NEVER ADVANCES EITHER — this is the sharp fact.** The topoprobe logs the
 guarded handler's `State`, which is the handler's own Output handed back on the next tick. Over
 **130 comparisons** (`--target metrics`), every one is `eq=False` at a **constant `cur_len=2`** — the
-serialised `[]` — against `new_len=164570` offered each time.
+serialized `[]` — against `new_len=164570` offered each time.
 
 > If the browser had applied any of those writes, the following tick's `State` would carry 500 rows.
 > It carried `[]` one hundred and thirty times.
@@ -992,9 +992,9 @@ whose *existence* is the finding, not a mechanism.
 - **A pre-registered rule protects against reinterpreting a number, not against a branch that encodes
   the expected answer.** The rule's `carrying and reached` branch returned `APPLIED-THEN-LOST` and
   asserted "something reverts it afterwards" — for the one run where nothing reverted it. The branch
-  assumed the revert instead of checking for one, and so mislabelled the single most important
+  assumed the revert instead of checking for one, and so mislabeled the single most important
   observation in the set. Split on the evidence: `APPLIED` when the value stays,
-  `APPLIED-THEN-LOST` only when a transition actually falls. Run 1 was **relabelled from its saved
+  `APPLIED-THEN-LOST` only when a transition actually falls. Run 1 was **relabeled from its saved
   data** — no re-run, the observation is untouched and only the label changed.
 
 **WHAT IS ESTABLISHED, AND WHAT IS STILL NOT.**
@@ -1003,7 +1003,7 @@ whose *existence* is the finding, not a mechanism.
   path is functional and the defect is a lost race (1 of 8, positive instance); neither reload nor
   server freshness is the discriminating condition (2×2, one cell each).
 - **NOT established**: *which* pre-reducer mechanism discards it. "No dispatch ever carries the
-  value" is consistent with renderer retirement — the arc's documented 12-slot behaviour, and the 69%
+  value" is consistent with renderer retirement — the arc's documented 12-slot behavior, and the 69%
   request overlap measured on 2026-09-05 — but it is equally consistent with any other discard on the
   path between response receipt and the aggregate action. **This measurement narrows the owner; it
   does not name the mechanism**, and the retirement hypothesis is still a hypothesis.
@@ -1065,7 +1065,7 @@ advances. The writer's lifecycle does not complete. That is a measurement and it
    `everSeen: {watched: 1, requested: 1, prioritized: 1}` — the high-water count of matching entries in
    any list is **one**. A successor coexisting with its victim is supersession's direct observable, and
    it never appeared. Mean residency in `watched` (~3.1 s) against a ~3.9 s inter-entry interval
-   describes a serialised fire → finish → pause → fire pattern, not an overlapping one.
+   describes a serialized fire → finish → pause → fire pattern, not an overlapping one.
 
 **AND A FIFTH MECHANISM IS UNELIMINATED, better correlated than supersession.** `Callback failed: the
 server did not respond` appeared in the console of **2 of the 4** failing probe runs and **none** of the
@@ -1203,7 +1203,7 @@ dispatch would have carried it. The conclusion rests on all three, not on the li
   the two external checks) but a future reader should not take it as evidence of anything.
 - **n = 2** replicates for the entry counts, 3 for "never terminal". The procedure's small-sample
   escalator applies to any further inference; it is enough to name a mechanism that three independent
-  instruments agree on, and not enough to characterise its distribution.
+  instruments agree on, and not enough to characterize its distribution.
 
 **A SIBLING INSTRUMENT ALREADY EXISTED, and the comparison is the useful part.**
 `util/ad-hoc/e2e_f039_renderer_apply.py` (2026-09-02) already wrapped `store.dispatch` for
@@ -1412,7 +1412,7 @@ exercise) — are blocked on their own causes, neither of which is this finding.
 regression**: the row's first half needs the raw-topology store still empty, and `topo` fills it
 permanently when M-TOPOLOGY-03 opens the Weight Matrix. Re-driven **alone against the same build minutes
 later** it scored **PASS** (`empty_in_node_graph=True`, filled in 6.6 s). The scorer reporting
-INDETERMINATE instead of FAIL is the behaviour working as intended; the hazard is now pinned in three
+INDETERMINATE instead of FAIL is the behavior working as intended; the hazard is now pinned in three
 places in the driver so the next reader does not mistake it for a defect.
 
 **WHAT THIS DRIVE DOES NOT ESTABLISH — and why this entry is NOT closed on it.**
@@ -1494,11 +1494,11 @@ not evidence.
 **RESIDUALS, stated rather than buried.**
 
 - **n = 2 growth events**, one session each. The procedure's own escalator for a sample below ~5
-  applies; this closes the *stated* gap, it does not make the path well-characterised.
+  applies; this closes the *stated* gap, it does not make the path well-characterized.
 - Run 1 did **not** poll the buffer — the trigger evidence rests on run 2 alone. Run 1 contributes
   the independent fact that the DOM tracked growth.
 - Growth arrived as a **4-unit jump** at the 5 s poll granularity, and run 2's single drained event
-  may therefore cover several adds. Per-add behaviour is not resolved.
+  may therefore cover several adds. Per-add behavior is not resolved.
 - The DOM lag (26 s / 53 s) is unmeasured against a budget; it is recorded, not scored.
 
 **THE SHARED FIXTURE HAS CHANGED, and this is the notice.** It was **2/40/2/944** and is now
@@ -1547,7 +1547,7 @@ unaffected) and was deliberately not bundled into a P0/P1 fix.
 `metrics_panel._hidden_unit_addition_markers` (`metrics_panel.py:1999-2003`) already uses the more robust
 whole-window scan — adopting it here, with dedupe so a dismissed pulse cannot re-arm, is the follow-up.
 
-**F-CANOPY-038 — the Stage 2 no-op-write suppression on the metrics-store feeder is present in the source but does not bite in the live lane; its unit test cannot observe the failure because it never round-trips through the browser (P2; found 2026-08-27 while fixing F-CANOPY-037; FIXED in behaviour by canopy#613, verified live on 9bffaba1 2026-09-22 — the test gap stands).**
+**F-CANOPY-038 — the Stage 2 no-op-write suppression on the metrics-store feeder is present in the source but does not bite in the live lane; its unit test cannot observe the failure because it never round-trips through the browser (P2; found 2026-08-27 while fixing F-CANOPY-037; FIXED in behavior by canopy#613, verified live on 9bffaba1 2026-09-22 — the test gap stands).**
 The lever exists. `_update_metrics_store_handler` (`dashboard_manager.py:6724-6725`) ends with
 `if isinstance(current_metrics, list) and metrics == current_metrics: return dash.no_update`, and
 `current_metrics` is wired as `State("metrics-panel-metrics-store", "data")` on the writing callback
@@ -1562,7 +1562,7 @@ replay UI, and — until `juniper-canopy#531` — the 8-output topology rebuild)
 way: `metrics` is fresh from `response.json()`, while `current_metrics` is the client's copy of the store,
 having been serialized by Dash, parsed by JS, re-serialized and re-parsed. The test cannot exercise any
 round-trip asymmetry, so it passes against a predicate that is dead on the wire. This is the
-**vacuous-pass / mock-seam class** in its round-trip flavour.
+**vacuous-pass / mock-seam class** in its round-trip flavor.
 
 **Root cause NOT yet determined — do not guess-patch.** Candidates, none confirmed: (i) a JSON round-trip
 asymmetry that makes `==` always false (a `NaN` on one side and `null` on the other is the classic — note
@@ -1628,7 +1628,7 @@ the congestion hypothesis (ii) depends on — so re-measuring **after** that mer
 > > F-CANOPY-035's corroboration is also weaker than stated: its `len 0` came from
 > > `e2e_p1wave_redrive.py --step storeprobe`, the client-side store read this arc has ruled unreliable
 > > (F-039's entry says outright "do not re-diagnose from `store` reads … its zeros are not evidence"),
-> > and this ledger attributed that reading to F-004 congestion / instrument artefact — **not** to a
+> > and this ledger attributed that reading to F-004 congestion / instrument artifact — **not** to a
 > > failed write, and not "for want of an explanation".
 > >
 > > **Net: F-035 / F-038 / F-039 may be one defect or three.** The probe below still decides it, but
@@ -1962,7 +1962,7 @@ The docstring even states the correct intent while the code names the wrong cont
 `_update_raw_topology_store_handler(..., view_mode="weight_matrix")` **directly**. The handler was always
 correct; only the wiring was wrong, and nothing asserted the wiring. **Unit coverage of a correct
 function cannot see a caller that never supplies the value.** The new tests pin the CALLBACK's
-dependencies, plus a class-level invariant that generalises past these two ids: *whatever control a gate
+dependencies, plus a class-level invariant that generalizes past these two ids: *whatever control a gate
 reads must be able to hold the value the gate tests for.* On the parent it reports that the gate tests
 for `weight_matrix` while reading only controls that can never hold it.
 
@@ -2029,7 +2029,7 @@ if text:            # edge traces have no per-point text -> falls through, no ou
 
 The figure is **1888 edge traces + 3 node traces** (`Input Units` curve 1888, `Hidden Units` 1889,
 `Output Units` 1890). Each edge is `go.Scatter(x=[x0, x1, None], …, mode="lines", hoverinfo="text")`
-(`network_visualizer.py:1098`) drawn *to a node centre*, so an edge vertex sits at distance **zero** from
+(`network_visualizer.py:1098`) drawn *to a node center*, so an edge vertex sits at distance **zero** from
 the marker a user aims at, and the click resolves to the edge rather than the node.
 
 **The tie-break RULE is not established, and an earlier draft of this entry over-claimed it.** It said
@@ -2137,7 +2137,7 @@ layer = layer_names[min(curve_number, 4)] if curve_number >= 2 else "Unknown"
 
 This is correct only if the node traces are curves **2, 3, 4** — i.e. if exactly two traces precede them.
 They are curves **1888, 1889, 1890**, and `min(1888, 4)`, `min(1889, 4)` and `min(1890, 4)` are all `4`,
-so *every* node — input, hidden and output alike — is labelled `Layer: Output`.
+so *every* node — input, hidden and output alike — is labeled `Layer: Output`.
 
 **This is the "a broken thing masks the next one" pattern again, and it is worth naming because the
 masking is total**: F-CANOPY-044 means the `if text:` guard never passes, so this line never executes and
@@ -2155,8 +2155,8 @@ Layer: Output
 (Click again or elsewhere to deselect)
 ```
 
-**`Input 0` is labelled `Layer: Output`.** So this is no longer an inference from the source — it is
-observed behaviour, and it appeared within seconds of the mask being lifted, exactly as written above.
+**`Input 0` is labeled `Layer: Output`.** So this is no longer an inference from the source — it is
+observed behavior, and it appeared within seconds of the mask being lifted, exactly as written above.
 The masking prediction and the defect were both confirmed by one experiment.
 
 The trace ordering that breaks it is not exotic — it is one trace per connection, which is how the
@@ -2168,7 +2168,7 @@ stopped satisfying as soon as edges became per-connection traces.
 **F-CANOPY-047 — canopy's own CSP blocks plotly's PNG export: the modebar camera button silently produces nothing, for every user in every browser (P2; found 2026-09-03 while building M-TOPOLOGY-14's scorer; FIXED canopy#565, merged 2026-09-03, squash `c72c0712`).**
 
 `canopy_constants.py` `DEFAULT_CSP_POLICY` serves **`img-src 'self' data:`**. plotly's PNG export
-rasterises the figure as **SVG → Blob → `<img>` → canvas → `toDataURL`**, and `blob:` is not in that
+rasterizes the figure as **SVG → Blob → `<img>` → canvas → `toDataURL`**, and `blob:` is not in that
 directive. The browser blocks the image load; plotly's promise rejects with a bare `[object Event]`; no
 `<a download>` is ever clicked; the user gets a console error and no file.
 
@@ -2182,7 +2182,7 @@ The comment above the constant says *"`data:` in img-src is needed for Bootstrap
 |---|---|
 | topology PNG, scale 2 | FAIL `[object Event]` (4.4 s) |
 | topology PNG, scale 1 | FAIL `[object Event]` — not scale-specific |
-| topology **SVG** export | **OK**, 1,211,031 bytes — serialisation is fine |
+| topology **SVG** export | **OK**, 1,211,031 bytes — serialization is fine |
 | 10×10 SVG via **`blob:`** | FAIL `img.onerror` |
 | 10×10 SVG via **`data:`** | **OK**, len 170 |
 
@@ -2198,8 +2198,8 @@ The camera button exists (9 modebar buttons) and its config is correct —
 declares is right; the header silently disables it.**
 
 **I NEARLY FILED THIS AS AN ENVIRONMENT LIMITATION, and the near-miss is the durable part.** The first
-control rasterised a hand-made 10×10 SVG through a **`blob:`** URL — *the same scheme under test* — so it
-reproduced the failure and "proved" that headless chromium cannot rasterise SVG. That conclusion was
+control rasterized a hand-made 10×10 SVG through a **`blob:`** URL — *the same scheme under test* — so it
+reproduced the failure and "proved" that headless chromium cannot rasterize SVG. That conclusion was
 written into the driver's docstring and the row scored BLOCKED. **A control that shares the mechanism
 under test is not a control.** Only varying the scheme — `data:` succeeds, `blob:` fails — exposed the
 CSP. Same family as the other instruments in this session that answered an adjacent question fluently.
@@ -2306,7 +2306,7 @@ rather than implementing a gesture. **M-TOPOLOGY-12 was restated in the same pas
 space, selection clears"* to *"a selection can be cleared"* — because scoring a deliberately withdrawn
 promise as a product FAIL forever would be measuring the matrix, not the app. The empty-space click is
 **kept and still counted**: it is the evidence for why the contract changed, and a future build that
-does wire a container-level listener should show up there as a behaviour change rather than as silence.
+does wire a container-level listener should show up there as a behavior change rather than as silence.
 A build with no control now scores **BLOCKED**, not FAIL — a product without the affordance cannot be
 asked whether its affordance works. Same three-state discipline as the `{ok, value, via}` readers.
 
@@ -2505,7 +2505,7 @@ and driven with `JUNIPER_E2E_CANOPY_URL`. It fails **identically**: `painted=Fal
 (Harness: `util/ad-hoc/e2e_f037_ab_premerge_leg.bash`.)
 
 > **ALL FOUR CANDIDATE EXPLANATIONS RULED OUT (2026-08-28, `util/ad-hoc/e2e_f039_dom_apply_probe.py` and
-> `e2e_f039_reset_target.py`). The failure is localised to dash-renderer applying the prop.**
+> `e2e_f039_reset_target.py`). The failure is localized to dash-renderer applying the prop.**
 >
 > The DOM probe joins "a rebuild response landed" to "did `gd.data` change?" on **one event**, rather than
 > two independent polls that can each be wrong, and reports the whole element state at that instant.
@@ -2515,10 +2515,10 @@ and driven with `JUNIPER_E2E_CANOPY_URL`. It fails **identically**: `painted=Fal
 > |---|---|---|
 > | duplicate / detached graph element | `n_elements_with_graph_id` = **1**, attached | ruled out (static check also 464 ids / 464 distinct) |
 > | hidden or unlaid-out pane | `hidden_by` = **None**, rect **1102x600** | ruled out |
-> | plotly never initialised | `_fullLayout` present, modebar present | ruled out |
+> | plotly never initialized | `_fullLayout` present, modebar present | ruled out |
 > | `RESET_COMPONENT_STATE` wiping it (F-CANOPY-033) | **0 of 40** resets at-or-above the graph's itempath | ruled out |
 >
-> So: a single, attached, visible, correctly-sized, fully-initialised plotly instance receives nine correct
+> So: a single, attached, visible, correctly-sized, fully-initialized plotly instance receives nine correct
 > 39 KB figures and holds `gd.data == []` throughout. **What remains is the renderer step between "response
 > received" and "prop applied"** — which is precisely where F-CANOPY-006 lived.
 >
@@ -2682,7 +2682,7 @@ and driven with `JUNIPER_E2E_CANOPY_URL`. It fails **identically**: `painted=Fal
 > discarded on one session, against an untraceable baseline, on a build that cannot be identified, for a
 > stated reason that its own cited artifact contradicts.
 >
-> **This is not licence to reinstate.** The implementation is gone, so any reinstatement is a rewrite; and
+> **This is not license to reinstate.** The implementation is gone, so any reinstatement is a rewrite; and
 > the newest instrumentation (see the OVERTURNED block) shows the rebuild receiving correct data and its
 > response never being applied, which supersession explains but does not uniquely explain — a pure
 > dash-renderer apply failure fits equally, and the one runtime manipulation that discriminates them
@@ -2716,7 +2716,7 @@ and driven with `JUNIPER_E2E_CANOPY_URL`. It fails **identically**: `painted=Fal
 > ```
 >
 > **CORRECTION (2026-08-29) — the paragraph below was wrong, and its error made the finding LOOK weaker
-> than it is.** It read the head of the probe log and generalised. Re-running the (now re-runnable)
+> than it is.** It read the head of the probe log and generalized. Re-running the (now re-runnable)
 > reporter over the WHOLE 35-line log gives:
 >
 > ```
@@ -3127,7 +3127,7 @@ investigations. Reproduce with `util/ad-hoc/e2e_f027_redux_actions.py`.
 > set lives in browser local storage, so it survives a reload" (`docs/USER_MANUAL.md:754-755` at canopy `main`
 > `571743db`). Segment 15 measured the set surviving the reload itself and being discarded by the first pin after
 > it, so the persistence the manual promises lasts until the user next uses the control it is described with: a
-> documented behaviour broken, P1 under plan §6.3. This is the narrowest of Phase 13's five re-ratings, and the
+> documented behavior broken, P1 under plan §6.3. This is the narrowest of Phase 13's five re-ratings, and the
 > counter-reading is recorded: the sentence promises survival of a reload, which the store did, and says nothing
 > of the next pin; by that reading the finding is P2. It is rated on what a user following the manual sees. The
 > fix is in code: canopy#533 (`6b55399d`, merged 2026-08-28T05:09:29Z, an ancestor of v0.7.0), which repaired the
@@ -3215,7 +3215,7 @@ investigations. Reproduce with `util/ad-hoc/e2e_f027_redux_actions.py`.
 > its stored order whatever its checkbox shows; a toggle the store already reflects → `no_update`. On the stale input
 > Phase 14 recorded (`early#2`'s third body: 22 boxes triggered, `learning_rate` checked and `max_iterations` not,
 > State `["max_iterations", "learning_rate"]`) the old handler returns `['learning_rate']`, the pin gone; the new one
-> writes nothing (the unit test pins a four-key analogue). One visible change: a new pin is appended, so the sidebar lists pins in the order
+> writes nothing (the unit test pins a four-key analog). One visible change: a new pin is appended, so the sidebar lists pins in the order
 > they were made (the old merge wrote render order, `max_iterations` before `learning_rate`). Pinned by
 > `test_p2_wave_batch_b.py` (`TestF028PinnedParamsPreserved`: the stale rebuild after a toggle leaves the store as the
 > toggle left it; the mount render writes nothing even with an empty store; the toggle cases re-stated) and
@@ -3306,7 +3306,7 @@ investigations. Reproduce with `util/ad-hoc/e2e_f027_redux_actions.py`.
 >
 > **Correction to this entry's evidence:** of its two test arms, the **control-WS-only outage** arm should
 > not have counted as a failure. With cascor's HTTP up, `list_workers()` succeeds and the route returns no
-> `error` key at all, so no alert is the correct behaviour there; "NO WORKERS" then simply means no workers
+> `error` key at all, so no alert is the correct behavior there; "NO WORKERS" then simply means no workers
 > are registered.
 
 > **RE-RATED P1 (2026-10-19, Phase 13, item 26's first step).** The manual's Workers Tab lists, second among its
@@ -3315,8 +3315,8 @@ investigations. Reproduce with `util/ad-hoc/e2e_f027_redux_actions.py`.
 > 60 s under each of two inductions, with canopy's own API carrying the error under the cascor-down one. The
 > correction above stands: the
 > control-WS-only arm should not have counted, and the cascor-down arm is an upstream failure by any reading; one
-> arm suffices. A documented behaviour broken, P1 under plan §6.3. Unlike Phase 13's other four re-ratings,
-> nothing in code claims to fix it: canopy#533 pinned the path with four contract tests and changed no behaviour,
+> arm suffices. A documented behavior broken, P1 under plan §6.3. Unlike Phase 13's other four re-ratings,
+> nothing in code claims to fix it: canopy#533 pinned the path with four contract tests and changed no behavior,
 > and Phase 4 found the source correct end to end and suspected F-CANOPY-027's filled-store / dead-render class,
 > since FIXED. So M-WORKERS-02's re-drive, the cascor-down arm first (item 30), either closes this entry or
 > re-diagnoses it; until it runs this is the one open P1 of Phase 13 with no fix in code.
@@ -3334,7 +3334,7 @@ investigations. Reproduce with `util/ad-hoc/e2e_f027_redux_actions.py`.
 > `JUNIPER_CASCOR_WS_CONTROL_ALLOWED_ORIGINS=http://bogus.invalid:1`; cascor's log records one `not in allowlist`
 > rejection per 30 s reconnect and canopy's log the supervisor's disconnects): `/api/stream_health` read `overall: "degraded"` with the
 > relay connected, the list route answered with no `error` key, and **no alert rendered** for 60 s, which the
-> 2026-08-27 correction above calls the right behaviour. So the path this entry said never fired fires, and the
+> 2026-08-27 correction above calls the right behavior. So the path this entry said never fired fires, and the
 > arm that should not fire does not. Nothing in canopy's worker code changed between the measurement and now
 > (canopy#533 pinned it); the render that did not happen in segment 16 is the filled-store / dead-render class
 > this entry itself allowed for, F-CANOPY-027, whose fix wave (canopy#507+#509+#511) landed before the first
@@ -3343,7 +3343,7 @@ investigations. Reproduce with `util/ad-hoc/e2e_f027_redux_actions.py`.
 ### Observations (non-finding)
 
 - **Badge render lag**: `ws-connection-indicator` trails the client state machine by ~1–2 s in both directions (client `closed/reconnecting` at +0.8 s rendered amber at +2.8 s; client re-`open` rendered green ~2 s later). No latency contract exists in the matrix; recorded as §7.3 context.
-- **Load sequence**: badge renders `WS: Offline` (red) during pre-first-connect hydration (observed +0.8 s → ~11 s on a cold reload) before settling `WS: Connected`; the server-rendered initial layout is `WS: --` grey `#6c757d` (verified from `/dashboard/_dash-layout` JSON — C2.4-01's authoritative source).
+- **Load sequence**: badge renders `WS: Offline` (red) during pre-first-connect hydration (observed +0.8 s → ~11 s on a cold reload) before settling `WS: Connected`; the server-rendered initial layout is `WS: --` gray `#6c757d` (verified from `/dashboard/_dash-layout` JSON — C2.4-01's authoritative source).
 - **Rejected induction, documented for console-log honesty**: a `context.setOffline(true)` probe does NOT drop established localhost WebSockets (Chromium blocks only new connections) — the badge rightly stayed green while every HTTP poll failed, spraying **187 fetch errors** into the console (`console-2026-08-10T00-27-03-702Z.log`, all within the offline window, cleared by the next reload). Those errors are excluded from CON assertions; the working induction for badge states 6/7 is a client-side `ws.close()` under a temporarily raised `baseReconnectDelay`.
 - Reconnect timing: a bare `ws.close()` on localhost recovers in ~121 ms (attempt 1) — too fast for the badge to repaint; the raised-delay induction is what makes states 6/7 renderable.
 - **Doc divergences for the truth-up batch (D-ledger additions)**: (i) `stream_health.overall` recovery value is `"healthy"`, not the matrix's claimed `"ok"` (W14 steps 3/9, `main.py:1279` route) **[matrix lines corrected 2026-08-26]**; (ii) the About panel renders **"App Version: 2.2.0"** while `/v1/health` serves `version: 0.4.0` — the About `self.version` source is stale/mis-wired (`about_panel.py:323-345` block) **[RESOLVED 2026-08-26, canopy#526 `27a4bb1d`: the root cause was a second, hardcoded `APP_VERSION = "2.2.0"` literal in `about_panel.py`; the version is now resolved once by `canopy_constants.resolve_app_version()` — installed metadata, `pyproject.toml` fallback — the same source `/v1/health` reports]**; (iii) depth-slider label read `"0 of 3"` while the slider had never been touched — the initial slider `value` seeds 0 rather than max, so the "user-picked value" semantics start from a filter that would draw zero cascade units (matrix M-TOPOLOGY-06/07 context; Phase-2 look).
@@ -3795,7 +3795,7 @@ running session is actively using.
 supervisor** instead of via `( … nohup … & )`. It targets the reaper's *orphan* predicate only — the
 uvicorn argv, the §6.1 env set, the port, the CWD, and the log destination stay byte-identical to
 `cascor_up` / `e2e_cascor_leg_restart.bash`, so nothing the E2E evidence observes about canopy↔cascor
-behaviour changes. The supervisor's own argv (`bash util/ad-hoc/e2e_cascor_leg_supervise.bash`) does not
+behavior changes. The supervisor's own argv (`bash util/ad-hoc/e2e_cascor_leg_supervise.bash`) does not
 match the `JuniperC[a-z0-9]+` candidate gate, so the supervisor is never itself a reap candidate and the
 child can never re-classify to orphan.
 
@@ -3930,7 +3930,7 @@ to prove the routes; M-NETWORK-EDITOR rows that assert the active surface. Fix i
 corrections (read `fsm_status`; fetch `/api/topology`) plus a test that pins the panel against a real
 `/api/status` payload rather than a hand-built one.
 
-**FIX MERGED (2026-08-26, canopy#522 `ef495cf3`, together with D-0; W5-09 (was FAIL), W5-10 (was PASS-as-expected-divergence), W5-12/13/14 through the UI, and the M-NETWORK-EDITOR active-surface rows re-drive owed).** Exactly the two contract corrections: `_is_investigating` and the badge read canopy's flat `fsm_status` first (the nested `state_machine.status` and top-level `status` shapes stay tolerated for cascor-shaped or partial payloads, so every existing pin holds; the docstring that asserted the wrong contract is corrected), and the active-state fetch targets `/api/topology`, whose `{input_units, output_units, hidden_units}` shape `render_topology` already consumed. `src/tests/unit/frontend/test_f011_d0_network_editor_contracts.py` (17 tests, 7 failing on the parent) pins the panel to the REAL contracts — the `StatusResult` TypedDict, the real `/api/status` payload through `main.app` with a demo backend installed, the flat-payload poll behaviour, the exact `[/api/status, /api/topology]` fetch sequence, and the real app answering `/api/network/topology` 404. D-0 closes with it.
+**FIX MERGED (2026-08-26, canopy#522 `ef495cf3`, together with D-0; W5-09 (was FAIL), W5-10 (was PASS-as-expected-divergence), W5-12/13/14 through the UI, and the M-NETWORK-EDITOR active-surface rows re-drive owed).** Exactly the two contract corrections: `_is_investigating` and the badge read canopy's flat `fsm_status` first (the nested `state_machine.status` and top-level `status` shapes stay tolerated for cascor-shaped or partial payloads, so every existing pin holds; the docstring that asserted the wrong contract is corrected), and the active-state fetch targets `/api/topology`, whose `{input_units, output_units, hidden_units}` shape `render_topology` already consumed. `src/tests/unit/frontend/test_f011_d0_network_editor_contracts.py` (17 tests, 7 failing on the parent) pins the panel to the REAL contracts — the `StatusResult` TypedDict, the real `/api/status` payload through `main.app` with a demo backend installed, the flat-payload poll behavior, the exact `[/api/status, /api/topology]` fetch sequence, and the real app answering `/api/network/topology` 404. D-0 closes with it.
 
 **VERIFIED LIVE (2026-08-26, run `20260826T174225Z`, `e2e_p1wave_redrive.py --step f011,f011check`).** After a UI restore (FSM → `INVESTIGATING`), the editor's active surface rendered with badge **`FSM: Investigating`** (the flat `fsm_status` read), the topology readout **`Inputs: 2 Outputs: 2 Hidden units: 9`** (the `/api/topology` fetch — was a permanent 404 → *"No topology loaded."*), and the remove dropdown **populated** (10 options; was empty under D-0); a UI **remove** operated live (10 → 9 hidden units; `/api/topology` = 2/9/2). The render lagged ~65 s under F-CANOPY-004 congestion during the restore+ops window (the `f011check` quiescent re-read is clean) — F-004, not an F-011 regression. W5-09/-10 → PASS. **FIXED.**
 
@@ -3939,10 +3939,10 @@ read back undecoded, so the Adam constructor raises and the optimizer is silentl
 repo, OPEN; root-caused and reproduced; FILED 2026-08-30 as
 [juniper-cascor#602](https://github.com/pcalnon/juniper-cascor/issues/602)).**
 
-> **Severity synchronised 2026-08-30, not re-judged.** This header read `P2` while the UPGRADE section
+> **Severity synchronized 2026-08-30, not re-judged.** This header read `P2` while the UPGRADE section
 > below — written in the same segment — argues `P2 -> P1` and gives the artifact evidence for it. The
 > header was simply never updated, so the triage script has been counting this finding one band low ever
-> since. Changing the header to `P1` makes it agree with its own body; no new judgement was made here.
+> since. Changing the header to `P1` makes it agree with its own body; no new judgment was made here.
 Save/load asymmetry in `src/snapshots/snapshot_serializer.py`. `:448` writes
 `write_str_attr(opt_group, "learning_rate", network.learning_rate)` — a **string** attribute. `:1037` reads
 it back with a raw `opt_group.attrs.get("learning_rate", …)` — **no decode** — while its sibling one line
@@ -3966,7 +3966,7 @@ this is not restore-specific — it is every snapshot load path that reaches
 
 > **2026-09-08 — sibling filed: F-CASCOR-003** (every scalar HDF5 attribute restored as a NumPy scalar;
 > `/resume` and `/retrain` died at the first candidate phase; FIXED by juniper-cascor#632) and
-> **F-CASCOR-004** (the broadcast that could not serialise those values dropped every WebSocket subscriber
+> **F-CASCOR-004** (the broadcast that could not serialize those values dropped every WebSocket subscriber
 > silently). Same load path, same save/load-asymmetry class as this entry. See Phase 5 — 2026-09-08.
 
 ### Observations (segment 6, non-finding)
@@ -3990,7 +3990,7 @@ this is not restore-specific — it is every snapshot load path that reaches
 
 **The load-bearing result of this segment.** Every Network Editor control is `present: true,
 disabled: false, visible: false` — enabled, in the DOM, inside the block F-CANOPY-011 keeps hidden.
-Driving them by raw JS (which Dash honours regardless of CSS visibility) exercised the full callback →
+Driving them by raw JS (which Dash honors regardless of CSS visibility) exercised the full callback →
 canopy route → adapter → cascor path **successfully**, including two real mutations that landed in cascor.
 
 **Therefore F-CANOPY-011 is a visibility/gating defect ONLY.** The editor's callbacks, canopy's three
@@ -4058,7 +4058,7 @@ Mitigating: the failure is loud, precise, and non-mutating. Fix options are a 2-
 nested `[[…],[…]]`) or a reshape using `(I+H, output_size)` once the topology is available — which makes
 this dependent on the D-0 route fix.
 
-> **RE-RATED P1 (2026-10-19, Phase 13, item 26's first step).** canopy's manual documents the behaviour this
+> **RE-RATED P1 (2026-10-19, Phase 13, item 26's first step).** canopy's manual documents the behavior this
 > finding breaks: `docs/USER_MANUAL.md` § Network Editor Tab lists `output_weights` first among the four groups
 > **Patch Weights** patches, with values "entered as comma-, semicolon-, or newline-separated floats" (`:493-501`
 > at canopy `main` `571743db`; the same words stood at canopy#535's parent `28da69f8^`, `:407-415`, Phase 11). On
@@ -4129,7 +4129,7 @@ both call sites together.
 > "Use the API response shown in the status alert to confirm the edit" (`docs/USER_MANUAL.md:510` at canopy
 > `main` `571743db`; `:424` at `28da69f8^`, Phase 11). The alert this entry measured reported a successful append
 > as `index None (now None hidden units)`, and segment 7 saw a successful remove reported the same way, so the
-> documented confirmation step gave a false reading on the success path: a documented behaviour broken, P1 under
+> documented confirmation step gave a false reading on the success path: a documented behavior broken, P1 under
 > plan §6.3, as Phase 11's round 5 lanes read it (that phase's Matrix effect). This entry's "cosmetic only" weighed
 > the unharmed state, not the manual. The fix is in code: canopy#532 (`359e1bf7`, merged 2026-08-28T04:16:14Z, an
 > ancestor of v0.7.0) unwraps cascor's envelope at both call sites (`_envelope_payload`,
@@ -4161,7 +4161,7 @@ expectation met.
 `snapshot_20260811T010849Z`, `#replay-player-panel-fsm-badge` = `REPLAYING`. All three halves met.
 
 **W5-18 FAIL (F-CANOPY-015).** `#replay-player-panel-weights-badge` renders **`V1 (metrics only)`** in the
-grey style. The snapshot is provably **V2 with weight history**: the artifact's own root attrs are
+gray style. The snapshot is provably **V2 with weight history**: the artifact's own root attrs are
 `format_version = b'2'`, `serializer_version = b'2.0.0'`, and `history/weights/` holds `output_weights`
 and `output_bias` (3 samples each) plus `hidden_units` and `sample_indices`; cascor's own replay-start
 response reports `session.weights_available = True` with
@@ -4191,7 +4191,7 @@ W5-20 is doubly blocked — the panel also believes the session is V1 (F-CANOPY-
 **F-CANOPY-014 — the replay player builds every control URL with an EMPTY base, so the entire replay
 control surface is dead: play / pause / seek / speed / range / stop all fail with `No scheme supplied`
 (P1; root-caused, backend exonerated; canopy#521 `07e9a061`; re-drive 2026-08-26 → play/pause/stop POST absolute URLs, no scheme errors; VERIFIED LIVE (buttons), FIXED).**
-`replay_player_panel.py:80` initialises `self._api_base_url = config.get("api_base_url", "")` — an
+`replay_player_panel.py:80` initializes `self._api_base_url = config.get("api_base_url", "")` — an
 **empty-string** fallback. The runtime config does not supply `api_base_url`, so the base is `""` and
 `:356` builds `f"{self._api_base_url}/api/v1/snapshots/{snapshot_id}/replay/control"` =
 `"/api/v1/snapshots/…/replay/control"`, a schemeless relative path. `requests` rejects it verbatim:
@@ -4483,7 +4483,7 @@ action-independence from play + stop. This segment drove all six controls:
 The error text carries its own diagnosis — `Perhaps you meant **https:///**/api/v1/…` — three slashes,
 the empty base URL concatenated straight onto the path. The sliders' readouts (`0 / 12`, `1×`, `[0, 12]`)
 correctly do **not** advance, because they re-render only from a *successful* control response; that is
-right behaviour downstream of a dead request, not a second defect.
+right behavior downstream of a dead request, not a second defect.
 
 The backend was exonerated once more en passant: a direct `POST {"action":"stop"}` to the same route
 returned `200` with `fsm_state: STOPPED`.
@@ -4497,7 +4497,7 @@ returned `200` with `fsm_state: STOPPED`.
 ```
 
 `weights_available` is **true** — this is provably a V2 snapshot — and the badge nonetheless renders
-**`V1 (metrics only)`** in grey. The two masked siblings behave exactly as the finding predicted: `speed`
+**`V1 (metrics only)`** in gray. The two masked siblings behave exactly as the finding predicted: `speed`
 `1.0` equals `SPEED_DEFAULT`, and `range` renders `[0, 12]` because the fallback `[start, end]` from
 `_session_window` coincides with the real window.
 
@@ -4620,7 +4620,7 @@ of history:
 - play, step-forward/back, and both jumps do nothing;
 - and the slider never moves.
 
-The first pass could not tell this apart from correct behaviour at `max_index = 0`. With a real window
+The first pass could not tell this apart from correct behavior at `max_index = 0`. With a real window
 (`max_index = 400`) the clamps, the coincident start/end, and the short-circuited slider math are all out
 of the picture, and the controls are simply dead.
 
@@ -4736,7 +4736,7 @@ with the welcomed key both set and cleared, in a fresh tab, and after a full can
 
 - **Playwright's post-click ack times out on this page, but the click lands.** `locator.click()` — even with
   `force: true` — exceeds the tool's budget after "done scrolling", while the element is provably stable
-  (identical rect across 6 samples), topmost at its centre, and `pointerEvents: auto`. `page.mouse.click(x, y)`
+  (identical rect across 6 samples), topmost at its center, and `pointerEvents: auto`. `page.mouse.click(x, y)`
   fired without awaiting completion **does** reach the app: the console recorded
   `[Phase D] WS command success: stop <uuid>` and the backend transitioned. **Verify clicks by effect, never
   by the tool's return.** Compute the target's coordinates and dispatch immediately — a layout shift between
@@ -4793,7 +4793,7 @@ convergence to the pool"** merged at `04:57:03` and **#516** at `15:37:23`, both
 `#511/#512/#513` only, and #514 touches the candidate-pool path by name. To settle it: restart the cascor leg
 onto `fadfe80` and repeat start → stop → observe. This is the same trap the segment-8 handoff flagged after it
 nearly cost a duplicate PR — a long-lived supervised leg silently pins its boot-time code, so `ps -o lstart`
-against `git log` is a precondition for attributing *any* observed behaviour.
+against `git log` is a precondition for attributing *any* observed behavior.
 
 ---
 
@@ -4870,7 +4870,7 @@ is loaded mid-run, merely slow (~20 s) when loaded at rest.**
 
 - **D-1 confirmed** (doc-only): there are THREE writers of `visualization-tabs.active_tab` —
   `dashboard_manager.py:3283`, `:3305`, and `hdf5_snapshots_panel.py:1230` — while `_visible_tabs`' docstring
-  at `:2264-2266` states the dashboard "keeps exactly two". Runtime behaviour is fine; the comment is stale.
+  at `:2264-2266` states the dashboard "keeps exactly two". Runtime behavior is fine; the comment is stale.
 - **D-5 confirmed** (doc-only): the comment at `:4128-4129` says "When the flag is off (default)…" while
   `settings.py:349` declares `enable_ws_control_buttons: bool = True`. Note the guard reads
   `getattr(..., False)` — that `False` is a missing-attribute fallback, not the product default, and is easy
@@ -4879,7 +4879,7 @@ is loaded mid-run, merely slow (~20 s) when loaded at rest.**
   the run header (startup log line at `:4149`)". That line does not exist in the canopy log: **zero**
   occurrences of `Phase D` across the whole 119 MB file, and zero for the else-branch equivalent, while other
   `frontend.dashboard_manager` INFO records are present. It is emitted during app construction, before logging
-  is configured. The transport had to be established behaviourally instead — WS frames plus zero
+  is configured. The transport had to be established behaviorally instead — WS frames plus zero
   `/api/train/*` requests.
 
 ### An anomaly parked rather than filed
@@ -4970,7 +4970,7 @@ makes this class of error impossible to reintroduce silently rather than merely 
   the token is expanded — see the slash-enumeration fix below.)
 - **A lane arm proves one lane.** `M-DATASET-04-L` / `-06-L` / `-08-L` are LIVE-arm drives of demo-only
   features (each asserting the documented non-demo `400`). They fold onto their base row — the row expectation
-  covers that behaviour — but render as `PASS (LIVE arm)`, never a bare `PASS`, because the demo arm was never
+  covers that behavior — but render as `PASS (LIVE arm)`, never a bare `PASS`, because the demo arm was never
   driven.
 - **A compressed range addresses real rows.** `M-TOPOLOGY-01..06,09..18 BLOCKED` (graph never renders in the
   live lane — F-CANOPY-006) is one record covering **fourteen** rows; taking the token literally dropped all
@@ -5035,7 +5035,7 @@ from the matrix itself instead of having to be reconstructed from run records.
 
 ### Two verdict ids that have no matrix row — on purpose
 
-`C2.5-TRANSPORT` (the FE-1 behavioural transport proof) and `C2.5-D5` (divergence D-5 + the unavailable
+`C2.5-TRANSPORT` (the FE-1 behavioral transport proof) and `C2.5-D5` (divergence D-5 + the unavailable
 transport oracle) were recorded as synthetic ids in segment 9/10 because neither is a matrix row. The filler
 reports them rather than dropping them silently; they live in this note, not in a status cell.
 
@@ -5046,7 +5046,7 @@ separate row-addressing forms the tool could not read (`..` ranges, `/` enumerat
 non-terminal value one step away from being recorded as an outcome — none of which a live-driving segment
 would have looked for.
 
-The generalisable part is the audit method, not any one fix: **two independent tools counting the same thing
+The generalizable part is the audit method, not any one fix: **two independent tools counting the same thing
 and disagreeing is a defect detector.** Every one of the row-addressing gaps above was found by taking a small
 unexplained delta between `e2e_matrix_fill.py` and `e2e_row_coverage.py` seriously instead of rounding it off.
 The last disagreement is left standing *because* it is now explained — a reconciled number that no longer
@@ -5151,7 +5151,7 @@ cannot fix it in place, because T and R both ship `disabled=True` behind `cn-mul
 
 ### `F-CANOPY-018` confirmed and sharpened
 
-Still open on `f90420e`, and the prior characterisation was a sampling artifact. The success toast **is**
+Still open on `f90420e`, and the prior characterization was a sampling artifact. The success toast **is**
 rendered: sampling `params-status` at 900 ms intervals caught `Parameters applied` at t=1800 ms, overwritten
 by `⚠️ Unsaved changes` at t=2700 ms and never returning. **The toast survives ~900 ms.** Earlier segments
 recorded "never the success toast, 3 independent runs" — they sampled too coarsely. All three documented §2.9
@@ -5227,7 +5227,7 @@ stack — and reverting the `F-CANOPY-024` default yields
 
 **A correction the fixes forced.** `F-CANOPY-023` was published as a two-repo defect. Reading cascor's
 source to write the fix showed the cascor half is deliberate, documented, and *announced* — see the
-CORRECTION block on the ledger entry. The lesson generalises past this arc: **a raw `curl` that inspects
+CORRECTION block on the ledger entry. The lesson generalizes past this arc: **a raw `curl` that inspects
 only the payload you expected can manufacture a defect out of a documented contract.** cascor was reporting
 `epochs_max` in its `skipped` partition the whole time; I never looked at that key of the response.
 
@@ -5262,7 +5262,7 @@ run under `JuniperCanopy1` with `LD_LIBRARY_PATH=` cleared.
 * **C2.10-01 / -04** — both modals open on demand (1500 ms / 1000 ms) with every declared child present.
   `restart-modal-baseline` is the one absentee and is *not* a missing surface: it is a `dcc.Store`
   (`:2045`), which Dash 3.x emits no DOM node for.
-* **`keyboard=False` proved behaviourally**, not by reading a prop: Escape left `restart-confirm-modal`
+* **`keyboard=False` proved behaviorally**, not by reading a prop: Escape left `restart-confirm-modal`
   open, while the same keypress closed the model picker — which is documented *without* that flag.
 * **C2.10-05 / -06** — the floating alerts stack exactly where the matrix says, read as computed style:
   `training-control-outcome-alert` 144px = **9rem**, `restart-outcome-alert` 208px = **13rem**,
@@ -5565,7 +5565,7 @@ solid on first pass:
 ### Why §3.1's replay block (M-METRICS-11..18) came out BLOCKED
 
 The controls revealed correctly at COMPLETED (`display:block`, h=95) and `metrics-panel-replay-position`
-shows its documented ship value `0 / 0` — but the replay **timeline never materialises**: position stays
+shows its documented ship value `0 / 0` — but the replay **timeline never materializes**: position stays
 `0 / 0` and the slider at 0 even though `metrics-panel-metrics-store` is filling 18×/30 s with real data,
 and the loss plot carries 3 traces but a single point. With `max_index` 0 every documented index
 transition clamps to 0, so none of them has an observable. **M-METRICS-13 is the discriminator to re-drive
@@ -5695,7 +5695,7 @@ object is canopy's own `CallbackContextAdapter`, not `dash.callback_context`; th
 correct in-file precedent, and the sweep confirmed the three other `.triggered_id` reads are on the genuine
 dash context and are fine.
 
-**The interesting part is why it shipped, and that generalises.** The two unit tests covering this callback
+**The interesting part is why it shipped, and that generalizes.** The two unit tests covering this callback
 patched `get_callback_context` with a bare `MagicMock()` and set `fake_ctx.triggered_id` — an attribute the
 adapter has never had. A bare MagicMock fabricates any attribute on demand, so the tests asserted against a
 shape production never had and stayed green while every real click returned HTTP 500. Fixed by spec'ing the
@@ -5886,7 +5886,7 @@ callback while any of its Inputs is claimed by a pending callback, and a ~1 Hz f
 slow-lane 5 s feeder with fast round-trips leaves promotion gaps, and its tile-render callback fired 6×/118 s
 (census in `dstats`), tiles populating 0/0/0/N-A → 800/2/2/Balanced at t+40 s of a fresh session, scatter
 900×800 with both class traces, histograms with both feature annotations. This is what the unmet §7.1
-saturation targets (pool full 61.4 %, backlog 23 > 12) mean behaviourally, and it adds a third lever to
+saturation targets (pool full 61.4 %, backlog 23 > 12) mean behaviorally, and it adds a third lever to
 Stage 2's scope: the boundaries chain specifically (slow its feeders, make them no-op-suppressing, or move
 the render clientside) — interval gating alone cannot fix a panel whose gated-open lane self-blocks.
 
@@ -6045,7 +6045,7 @@ unchanged-write suppression + an echo guard. Verified end-to-end on the merged c
 first-ever observation (`disabled:false` at t+12 s mid-run), the deny arm re-engaging at run end, the flag
 surviving page attaches, and the enabled button opening the Live Switch modal with its full dataset
 summary. Matrix: C2.7-10 and C2.10-02 → `PASS (re-validated @ 5f2e905)`; C2.10-03 (confirm/swap) remains
-for W7. Operational note: the flag is cascor-process state and resets on a cascor restart (boot behaviour).
+for W7. Operational note: the flag is cascor-process state and resets on a cascor restart (boot behavior).
 
 ### Instrument additions
 
@@ -6125,7 +6125,7 @@ evidence they are sound. From here on: update-branch → green on the new head �
 - **F-CANOPY-014 → canopy#521 `07e9a061`.** The replay panel adopts the sibling panels' port-based base-URL
   fallback; every control action posts to an absolute URL (7 of 8 tests fail on the parent).
 - **F-CANOPY-003 → canopy#523 `9c381604`.** `reportSuccess` in the Phase-D JS on WS success and REST 2xx
-  writes the ack and clears the button directly; the sweep handler honours a fresh success ack
+  writes the ack and clears the button directly; the sweep handler honors a fresh success ack
   (`success` + `command` + a `ts` not older than the click). 4 of 12 tests fail on the parent.
 - **F-CANOPY-035 → canopy#524 `f20602cb`.** The candidate loss plot consumes the shared
   `metrics-panel-metrics-store` (no new poller — the F-CANOPY-027 rule) through
@@ -6301,7 +6301,7 @@ are unblocked by the F-CANOPY-006/-027 closures and can run on this same bring-u
 - **Code (§7.5) → canopy#530** (open): **D-8** — `_try_create_recurrence_backend`'s docstring claimed a
   UI gate on an unconfigured recurrence model that does not exist; the probe reproduced
   `POST /api/model/select {"nn_model":"recurrence"}` → `200 {backend:demo, status:live, swapped:false}`
-  with no service URL, so the docstring now describes the real (ungated) behaviour and defers the gating
+  with no service URL, so the docstring now describes the real (ungated) behavior and defers the gating
   question to the ledger. **D-11** — both package `__version__` literals (`"0.5.0"` vs pyproject `0.6.0`)
   now resolve from `importlib.metadata`, the OBS-1 single source.
 
@@ -6481,7 +6481,7 @@ recurred four times in one session and it is the same pattern F-CANOPY-037 expos
 The operational lesson, consistent with `feedback_validate_handoff_prompts_independently`: **read the
 call site before implementing the finding's own recommended fix.** F-CANOPY-012's recommendation ("drop
 the Input" for F-037; here, the 2-D parse) and F-CANOPY-037's ("the rebuild does not use metrics data")
-were both wrong in ways that would have deleted working behaviour.
+were both wrong in ways that would have deleted working behavior.
 
 ### Deferred, with reasons
 
@@ -6660,7 +6660,7 @@ being verified live: `_load_config_to_network` restored all **thirteen runtime t
 `setattr` from attrs, after which `_execute_parallel_training`'s `(a, b)[process_count < 1]` raised
 `TypeError: tuple indices must be integers or slices, not numpy.bool` on **every** candidate phase
 (8 of 8 across the two growth runs; training silently fell back), and the `state` WebSocket frame carrying
-`learning_rate` / `max_epochs` could not be serialised by Starlette's stdlib `send_json` — which is where
+`learning_rate` / `max_epochs` could not be serialized by Starlette's stdlib `send_json` — which is where
 F-CASCOR-004 starts. The existing round-trip test compared by value and `np.int64(42) == 42`, so it passed
 for the whole life of the defect. Fix: a `read_scalar_attr` helper applied at every scalar read on the load
 path (random, config, multiprocessing, architecture, unit count); regression tests assert the **type** and
@@ -6669,7 +6669,7 @@ grew the network 40 → 48 on the fix tree. Sibling: F-CASCOR-002 (restore drops
 Evidence: `reports/e2e-canopy-2026-09-02/transcripts/2026-09-08_live_run_44_FAILED.json` (the failed run,
 `STARTED -> FAILED` at t=22.5 s) and `…_live_run_44b.json` / `…_live_run_48.json` (the two growth runs).
 
-**F-CASCOR-004 — cascor drops every training-stream subscriber the moment a broadcast cannot be serialised, silently and without closing the socket (P1, cascor repo; found 2026-09-08; FIXED by juniper-cascor#674 f9818b01 on 2026-09-22 — see Phase 7).**
+**F-CASCOR-004 — cascor drops every training-stream subscriber the moment a broadcast cannot be serialized, silently and without closing the socket (P1, cascor repo; found 2026-09-08; FIXED by juniper-cascor#674 f9818b01 on 2026-09-22 — see Phase 7).**
 `manager._send_json` catches every exception with `return False` and no log; `broadcast` then calls
 `disconnect()` on that client, which **removes it from the manager's sets and never closes the socket**.
 cascor's own log has the sequence: both canopy relays `promoted to active` at 07:25:36/39, then
@@ -6678,11 +6678,11 @@ milliseconds after `State transition: ResumeReady -> Started`** — and every pe
 `WS emission summary` for the rest of both growth runs reads **`0 active connections`**. The payload that
 failed was the state frame carrying the NumPy-typed tunables of F-CASCOR-003, so #632 removes *this*
 trigger; the swallow-and-forget stays. It is a P1 on its own because the failure is invisible from both
-sides: cascor's own log is silent for the failure that matters here — the serialisation branch swallows
+sides: cascor's own log is silent for the failure that matters here — the serialization branch swallows
 the exception with no log at all (the *timeout* branch does warn) — and canopy (F-CANOPY-049) reports the
 dead stream healthy. One counter does move, and it is the one to read: both branches increment
 `send_failures`, which `/v1/metrics/transport` serves alongside `active_connections`. Any
-future non-serialisable value in any broadcast reproduces it. Reproduction without training:
+future non-serializable value in any broadcast reproduces it. Reproduction without training:
 `util/ad-hoc/2026-09-08_cascor_ws_drop_probe.py` connects a raw client and triggers a state broadcast via
 `/resume` of the network the leg already holds.
 
@@ -6746,7 +6746,7 @@ fixture `COMPLETED` at 48 with 71 history rows, Candidate Metrics tab:
 > **stays** (no revert in 60 s). That is supersession's own prediction — the last call of a series lands
 > when no successor displaces it — observed end to end, with one `paths.strs` read per second and no other
 > instrument on the page. The mechanism named in the 09-07 handoff and then withdrawn to a hypothesis by
-> its Lane B review **now has a behavioural measurement behind it**, on a different fixture, a different
+> its Lane B review **now has a behavioral measurement behind it**, on a different fixture, a different
 > row count (71, not 500) and a different day. Replicate 2 is in the post-growth sequence below.
 
 **Replicate 2, same leg, eleven and a half hours later** (`read_at` 12:34:46Z then 00:17:25Z — the idle gap
@@ -6935,7 +6935,7 @@ Two things this settles. The ping in A **is not a sign of life**: cascor's ping 
 own task, which keeps running after `broadcast` has forgotten the socket, and the probe's first verdict
 rule read it as "indeterminate" for exactly that reason (the rule now reads `/v1/metrics/transport`'s
 `send_failures` / `active_connections` deltas, which is what the manager actually knows). And the state
-frame **does** serialise once the tunables are Python types — so #632's second commit removes the trigger
+frame **does** serialize once the tunables are Python types — so #632's second commit removes the trigger
 that dropped both relays at training start, and F-CASCOR-004 is left with exactly what it says: a failed
 send is swallowed and the client forgotten rather than closed. The canopy relays reconnected to the new
 process on their own (the restart resets TCP, so `recv()` finally raised — the one path F-CANOPY-049 can
@@ -7052,7 +7052,7 @@ never verified `page_c`'s tab (it discards `open_tab`'s return) and its four end
 **two** distinct images — `candidates_end` byte-identical to `metrics_end`, `glow_first_seen` to
 `topology_end`, all four showing the topology tab.
 
-**Whether it is a product defect is a judgement the arc should not make alone.** Cross-tab persistence of a
+**Whether it is a product defect is a judgment the arc should not make alone.** Cross-tab persistence of a
 layout preference is a defensible feature; *live* propagation into an open second page, mid-session, is
 the part that surprises. For the arc it is unambiguously a **harness hazard**, and it is recorded as one.
 Fix for the instruments: one browser context per page (`browser.new_context()`), or drive one tab at a
@@ -7071,7 +7071,7 @@ round 1**, and the failures are worth more than the passes:
 | F-CANOPY-050's proof of invocation | "its server side appends to the accumulator" | false at source; entry **withdrawn** |
 | F-CANOPY-035's mechanism | "supersession, MEASURED" | fast-lane contention; supersession vs promotion starvation **not separated** |
 | the store's growth in window 3 | "the WS append path lands" | writer **unattributed**; `metrics_live` false at 4 of 5 samples |
-| F-CANOPY-049's mechanism | "the socket never raised, so liveness never saw a dead peer" | the relay **synthesises** activity from cascor's pings every 30 s |
+| F-CANOPY-049's mechanism | "the socket never raised, so liveness never saw a dead peer" | the relay **synthesizes** activity from cascor's pings every 30 s |
 | F-CANOPY-048's mechanism | a 1 Hz value-rewrite loop | a **claimed-Input promotion block**; the store never wrote during the run |
 | the drop probe's verdict | `DROPPED-SILENT` | the artifact says `INDETERMINATE`; the counters came from cascor's log |
 | still-owed item 7 | "closed" | **open**: a dirty tree defeats the stamp, and no artifact names the cascor leg |
@@ -7102,7 +7102,7 @@ Still owed, in order: (1) the F-CANOPY-035 fix at the trigger — two named vict
 `2026-09-08_f035_supersession_test.py`'s baseline as the before/after; before that fix is designed, **one run that separates
 supersession from fast-lane promotion starvation**, since disabling the Interval removes all ten fast-lane callbacks at once.
 (2) F-CASCOR-004 (log the send failure, **close** the dropped client) and F-CANOPY-049 — whose fix is NOT "a rule that reads
-frame arrival", because the relay already has a 60 s stale rule and defeats it by synthesising activity from cascor's pings
+frame arrival", because the relay already has a 60 s stale rule and defeats it by synthesizing activity from cascor's pings
 every 30 s; the fix must distinguish a heartbeat from a payload without re-breaking the idle-stream case that call was added
 for. (3) A growth window driven **one tab at a time** (or one browser context per page), recording each page's own
 `active_tab`: that is what M-CANDIDATES-09/-10/-11 need, and what a re-filed F-050 would need. (4) F-CANOPY-048's promotion
@@ -7134,7 +7134,7 @@ Fixture unchanged: uuid `1cd15120…`, 2/52/2/1538, `COMPLETED`, **66 metrics ro
 ### The mechanism, read out of the shipped bundle rather than inferred
 
 `dash_renderer.dev.js` ships **unminified** in `JuniperCanopy1` (dash 4.2.0). Three sites, quoted because
-every prior attempt on this finding argued from behaviour alone:
+every prior attempt on this finding argued from behavior alone:
 
 | site | what it does |
 |---|---|
@@ -7310,7 +7310,7 @@ observations (corrected from 2 of 5 by round-1 validation — see the correction
 annotations** — not even the `create_empty_plot("No candidate data available")` placeholder. The wire
 census shows `update_loss_plot` firing **once in one rendering run and twice in the other**
 (`…_f052_downstream_consumer_wire.json` `loss_plot_responses: 1`; `…_f052_render_rate_run2.json`
-`loss_plot_responses: 2`) — the earlier "exactly once" generalised from a single artifact.
+`loss_plot_responses: 2`) — the earlier "exactly once" generalized from a single artifact.
 
 **A claim this session made about its own instrument, and which round-1 validation REFUTED.** The first
 downstream run scored `RENDER-STILL-DEAD` after forcing a second store change to `window_size: 40`, and
@@ -7392,7 +7392,7 @@ and the DISPOSITION of F-CANOPY-035/-052 was wrong. Read that block before this 
 | C5 | "fast lane still ticking at 1 Hz" | **0.507 Hz** measured on that very run — the exact error this phase's own trap warns against, in the document that warns against it |
 | C6 | "~7.3 s cadence … NOT period-bound, 250 ms moved it only to ~4.3 s" | one of **two** 1000 ms runs was cited; the other gives 5.5 s. The untreated spread (1.0 s) exceeds the treated-vs-untreated difference (0.7 s), n_treated = 1, and no artifact shows the 250 ms period was delivered |
 | C7 | "2 of 5" render rate | **six** comparable observations exist → **2 of 6**; the excluded one is a non-render, so the published rate was biased upward. The stated basis ("clean runs only, `run{1,2,3}`") is arithmetically impossible — those three are 1 of 3 |
-| C8 | "the consumer fired exactly once" | 1 in one rendering run, **2** in the other. Generalised from a single artifact |
+| C8 | "the consumer fired exactly once" | 1 in one rendering run, **2** in the other. Generalized from a single artifact |
 | C9 | "53 responses … none applied" | **52** pre-control; the 53rd began after the control fired and did land |
 | C10 | the corrected-boundary re-run | **also returned `SUPERSESSION-INSUFFICIENT`** (6 of 6 tick-free). This phase says so; the session handoff did not carry it forward, attributing the verdict solely to the superseded boundary |
 
@@ -7563,13 +7563,13 @@ not: one variable, and it is the variable the hypothesis names.
   correction block called it "the defect the empty store was masking" — the
   *"a broken thing masks the next one"* class — and that framing is what foreclosed the
   right reading.
-- **"canopy has zero open P1" was an artefact of that split.** Lane B checked the
+- **"canopy has zero open P1" was an artifact of that split.** Lane B checked the
   triage: the three open P1s were all cascor. A canopy dashboard panel was blank on two
   thirds of loads with no canopy P1 open against it.
 - **The still-owed split named a source-impossible branch.** "never fired vs fired and
   returned `no_update`" — `update_loss_plot` has two returns and neither is
   `no_update`. A five-line source read kills it; the phase read the renderer bundle
-  line by line and never read the six-line callback it was theorising about.
+  line by line and never read the six-line callback it was theorizing about.
 - **Still-owed item 1 would have sent a successor to rebuild a retired instrument.**
   It said a `store.subscribe` reader of `getState().callbacks` had never been built.
   `util/ad-hoc/2026-09-07_f035_callback_lifecycle_probe.py` is exactly that, 25 KB,
@@ -7697,7 +7697,7 @@ the record is at the end of this phase.
 
 ### The two renderer mechanisms, now told apart by their wire signature
 
-Everything this arc has called "the F-035 class" is one of two dash-renderer behaviours, and the wire
+Everything this arc has called "the F-035 class" is one of two dash-renderer behaviors, and the wire
 separates them:
 
 | | **(E) same-identity re-request EVICTION** | **(R) READINESS block** |
@@ -7967,7 +7967,7 @@ folded in below.**
     CLICK-DROPPED 3/3. The fix that shipped (canopy#670) folds the tick into ONE clientside callback, which
     has no in-flight window to evict.
 
-### F-CANOPY-038 — the suppression fires now: FIXED in behaviour
+### F-CANOPY-038 — the suppression fires now: FIXED in behavior
 
 The suppression code never changed; its input did. The Stage 2 rule `metrics == current_metrics` has sat
 in `_update_metrics_store_handler` since canopy#511 (`dashboard_manager.py:7618` @ `9bffaba1`). It
@@ -7985,7 +7985,7 @@ canopy#613 let the store fill, and the rule started to bite. Measured at idle on
 
 **Scope of the closure**:
 
-- behaviour only, and idle only;
+- behavior only, and idle only;
 - the finding's second clause stands: `test_metrics_identical_fetch_is_no_update` still compares
   in-process objects and no browser-level test pins this;
 - the canopy#613 attribution is from the `State` operand, not from a bisect;
@@ -7999,7 +7999,7 @@ canopy#613 let the store fill, and the rule started to bite. Measured at idle on
   `/resume` delivered (`…_cascor_ws_drop_probe_main.json`). cascor#632 removed the NumPy trigger, as
   predicted; the swallow-and-forget path it exposed was still on `main`.
 - **Fix: juniper-cascor#674.** It changes four things:
-  - an unserialisable message is refused once per broadcast, logged at ERROR and counted;
+  - an unserializable message is refused once per broadcast, logged at ERROR and counted;
   - no subscriber is dropped for it, and no seq is consumed;
   - `_send_json`'s generic branch logs;
   - a subscriber dropped for a send error or timeout is now **closed** with 1011.
@@ -8015,7 +8015,7 @@ canopy#613 let the store fill, and the rule started to bite. Measured at idle on
   - that on the **sans-I/O** stack Docker runs (uvicorn 0.53.0 / websockets 17.1, `ws="auto"`) a slow
     reader could see 1006 instead of 1011;
   - that the docstring's "server's close timeout" claim was false there;
-  - an undisclosed behaviour change for oversized messages.
+  - an undisclosed behavior change for oversized messages.
   The author's follow-up, `2bd1a972`, fixed all four and added three regression tests.
 - **Round 2, orchestrator only** (subagents were unavailable after the weekly limit):
   - 20/20 under `-W error`;
@@ -8531,7 +8531,7 @@ v3 is frozen as the local commit `a967a5bd`. It is both lanes' minimal change pl
     - a lost pause applies at the callback's next run to get a slot, and a later request can replace the
       replacer;
     - F1 is now named.
-  - Per §4 the review stops here: round 3 changed no number, disposition or behaviour.
+  - Per §4 the review stops here: round 3 changed no number, disposition or behavior.
 
 ### F-CANOPY-055 — the top status bar never applies: F-035's class on a fourth writer
 
@@ -8623,7 +8623,7 @@ on a leg whose training may be started.
   - `replay-player-panel-weight-drain`, 2 Hz, whose one clientside consumer returns `no_update` unless a
     replay session is streaming weights. It is on no tab gate.
 - **An in-page A/B came before any code change.** `util/ad-hoc/2026-09-23_canopy_timer_park_ab.py` parks
-  timers with `setProps({disabled: true})` in alternating windows and scores each against its neighbours.
+  timers with `setProps({disabled: true})` in alternating windows and scores each against its neighbors.
   The rule and predictions were fixed before the first run.
 
   | B window | run 1 (forward order, settle 25 s) | run 2 (reverse order, settle 60 s) |
@@ -8673,7 +8673,7 @@ and `…_round3.md`. Each round was archived by `2026-09-23_archive_consensus_re
   - Round 2 found D1–D3 (one click applied twice), which led to v3 (a trigger alone applies nothing).
     Both lanes found D1 independently, with the same fix.
   - Round 3 (B2) gave MERGE. It raised one minor finding (F1) and two wording fixes, and changed no
-    number, disposition or behaviour, so the review stopped (§4).
+    number, disposition or behavior, so the review stopped (§4).
 
 **The dash 4.2.0 priority finding:** A2 (a probe, 15/15) and B (a census, 680/680) found it
 independently, and the orchestrator confirmed it in the source (`filter`, `:1508`/`:1598`). Found in
@@ -8887,7 +8887,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
       time. Other sessions' test runs were also active.
   - **The two live checks are different build pairs.** Phase 8's served `668380ec` against `723ee812`, and
     `723ee812` is not an ancestor of `3a6dea95`. A first CHANGELOG wording pooled them ("three of four
-    windows"). On the PR's own pair, one cuts window of two beat both of its neighbours.
+    windows"). On the PR's own pair, one cuts window of two beat both of its neighbors.
   - **Rule provenance.**
     - Run 1's "rule fixed before the first run" is UNTRACEABLE (Lane A). The script and its JSON first entered
       git together in local `ada8e50c` at 16:26:49Z, about 2 h 52 min after the run, and reached `main` in
@@ -8924,7 +8924,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
     - the `@hash` readiness argument (`splitIdAndProp`, `getReadyCallbacks`; dash 4.2.0 renderer lines cited);
     - the dead timer was dead from the 2025-12-12 import;
     - the layout walk finds all 17 Intervals, including under `dbc.Tabs`, and flags an injected dead one.
-- **The corrections**, commit `2fa134f8` on #676. They change no behaviour: prose, plus one test-only change
+- **The corrections**, commit `2fa134f8` on #676. They change no behavior: prose, plus one test-only change
   (`key=str`):
   - the stop claim;
   - the dead weight stream, and what the gate would get wrong if that stream is ever wired;
@@ -8961,7 +8961,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
     all 8 PR files was clean.
 - **Review, round 3** (Lane B3, briefed only on the round-2 corrections): **MERGE-WITH-FIXES**. Its verdict
   named the squash message and the PR body, and it marked its code-file NITs no-action.
-  - The round-2 corrections broke no code, test or behaviour, and every corrected mechanism re-derives from
+  - The round-2 corrections broke no code, test or behavior, and every corrected mechanism re-derives from
     source. B3 ran 52 + 111 + 321 tests on the head extract, 7 of 9 failed on `0254a7ec`, and pinned
     pre-commit was clean on all 8 files.
   - **MINOR:** the squash body's "(two rounds; prose corrections only)" is false. It was three rounds, and
@@ -9146,7 +9146,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
   - `test_stage2_global_lane.py`'s fast-lane pin names one rider.
   - **Falsification.** On the parent `ce78e0de`, 19 of the three files' 94 tests fail and 75 pass. The
     metrics-store watchdog's node test passes on both sides; that is the evidence the per-lane refactor kept
-    its behaviour. Lane A's per-test junit files are archived in
+    its behavior. Lane A's per-test junit files are archived in
     `reports/e2e-canopy-2026-09-02/phase9-scratch/f055_r1_laneA/`.
   - **Suite.** 6823 passed, 4 skipped, 0 failed: the parent's 6806 plus exactly the 17 new tests. No lane ran
     it. The log (no SHA) is archived as `phase9-scratch/orchestrator/f055_full_suite.log`, and the +17
@@ -9287,7 +9287,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
       approximation, at the 37–44 fires an hour stated above, no fire in 210 s has a probability of 0.08–0.12.
       Lane B's own alias simulation gives fires more regular than Poisson, which lowers every figure here (Lane
       R3-A), so the conclusion below only strengthens. The census could see only
-      EVICTING fires, which Lane B modelled at 29–33 an hour; no evicting fire in 210 s then has a probability
+      EVICTING fires, which Lane B modeled at 29–33 an hour; no evicting fire in 210 s then has a probability
       of about 0.15–0.18 (the ledger validation's Lane A2). Lane B's own archived run at a similar per-request
       time, which records fires directly, saw none either: `phase9-scratch/f055_r1_laneB/run_watchdog.json`,
       R = 7–8 s with the gate's mount write and the watchdog on, 23 of 23 applied and no fire in about 200 s
@@ -9356,7 +9356,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
   This is F-CANOPY-013's envelope-nesting class on a third site, which canopy#532's sweep missed. It rests on
   source and a probe whose sessions were built by hand. It has not been driven live, and against cascor it
   cannot be until F-CANOPY-059 is fixed.
-- **Re-rated P1**, on plan §6.3's rule ("breaks a documented behaviour";
+- **Re-rated P1**, on plan §6.3's rule ("breaks a documented behavior";
   `JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md:357-360`). `docs/USER_MANUAL.md` documents
   the controls' readouts, and against cascor none of them reflects a control. The finding was P2 while it was
   scoped to Stop. It stays P1 while F-CANOPY-059 masks it, because fixing F-059 exposes it at once.
@@ -9430,7 +9430,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
   cascor#189, landed it.
 - **Severity: P1 until canopy#684** (status above), re-rated in round 2 of the ledger's validation (Lanes R2-F
   and R2-B). canopy `main` then promised the stream (`docs/USER_MANUAL.md:764`, `notes/development/REPLAY_V2_FAQ.md:253`), and plan §6.3's rule
-  (`JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md:357-360`) makes a documented behaviour that does
+  (`JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md:357-360`) makes a documented behavior that does
   not exist P1, the rule that made F-CANOPY-056 P1. It returns to P2 when the canopy follow-up that corrects both
   files merges (branch `fix/idle-cuts-round3-wording`, Still owed item 13); that re-rating is owed with the
   merge.
@@ -9556,7 +9556,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
   missing range into a `[lo, hi]` pair clamped to the snapshot window. The new
   `src/tests/unit/frontend/test_f059_replay_range_dict.py` runs the registered `render_session` on
   Phase 1's measured payload (segment 7). It raises `KeyError: 0` against the parent and renders the
-  active view with the fix. canopy#532's mislabelled "measured" fixture in `test_p2_wave_batch_a.py`
+  active view with the fix. canopy#532's mislabeled "measured" fixture in `test_p2_wave_batch_a.py`
   now uses cascor's shapes. The canopy frontend unit suite passed in full (2,545). Three items remain:
   - The live re-drive needs a writable cascor, not the trio (Still owed, item 16).
   - F-CANOPY-056 is now unmasked. Fixed in code the same day by canopy#696; see its own status bullet.
@@ -9600,7 +9600,7 @@ Phase 7's list, with items 1, 3 and 4 closed or converted:
 - **How it shipped.** Phase 1 predicted it when it measured this payload (segment 7): "Reading one level deeper
   without converting dict → list turns a silently-wrong readout into a `KeyError`. The obvious one-line fix
   crashes the panel." canopy#532 (`359e1bf7`, merged 2026-08-28T04:16:14Z) made that fix, and its test passes
-  because its fixture, labelled "The exact shape measured off the running service", types the range as
+  because its fixture, labeled "The exact shape measured off the running service", types the range as
   `[3, 37]` (`src/tests/unit/frontend/test_p2_wave_batch_a.py:179-190`); it also differs from the measured
   payload in five other fields (Lane R3-A). Phase 4 listed F-CANOPY-015 as fixed by #532 but kept it OPEN
   pending a live re-drive (its status correction), which never ran.
@@ -9702,7 +9702,7 @@ All are under `util/ad-hoc/`:
     changed a number and an action. The
     merge overtook it: #676 landed with those fixes unapplied (see "The merge, out of order").
   - Every round's corrections were prose, plus one test-only change in each of rounds 1 and 2 (`key=str`; the
-    dict-id refusal). No behaviour changed. No number that decides the change moved, except the X/C figures,
+    dict-id refusal). No behavior changed. No number that decides the change moved, except the X/C figures,
     which were withdrawn from the CHANGELOG.
   - Instruments: the live check, n = 5 windows per run and one run per build pair, alongside the test
     falsification. Lane A listed the live check's blind spots.
@@ -9951,7 +9951,7 @@ All are under `util/ad-hoc/`:
 - **What the evidence cannot support:**
   - that the cuts' latency gain holds on a loaded host (the rule scored run 2 INCONSISTENT);
   - that F-CANOPY-058 occurs on canopy itself (source plus synthetic repros only);
-  - any rate for F-CANOPY-058's false-fire trigger on a real page (modelled, not measured);
+  - any rate for F-CANOPY-058's false-fire trigger on a real page (modeled, not measured);
   - F-CANOPY-056's widened scope on a live page (a probe with constructed envelopes on sessions built by hand;
     never driven, and masked against cascor by F-CANOPY-059);
   - F-CANOPY-059 on a live page: it rests on executing the callback with the payload shape Phase 1 measured
@@ -10148,7 +10148,7 @@ Phase 8's list, renumbered from 0. The cuts merged as canopy#676 (`e9053227`).
     cites their ids.
   - F-CANOPY-063 (P2, OPEN): a canopy test quotes cascor's refusal as "verbatim", and it has not been since
     cascor#690.
-  - **F-CANOPY-064 (P1, OPEN):** the Training Metrics charts keep accuracy only on rows labelled `output` and
+  - **F-CANOPY-064 (P1, OPEN):** the Training Metrics charts keep accuracy only on rows labeled `output` and
     plot two numberings on one axis, and canopy's normalizing paths drop the key that tells them apart.
     Phase 1's own capture showed it on 2026-08-10, and that run's W1-09 PASS is corrected to FAIL.
   - **F-CANOPY-065 (P1, conditionally; OPEN):** `/api/set_params`'s `applied` list omits every key sent over `/ws/control`,
@@ -10167,7 +10167,7 @@ Phase 8's list, renumbered from 0. The cuts merged as canopy#676 (`e9053227`).
 
 | item | handed over by | source | disposition |
 |---|---|---|---|
-| F-CANOPY-060 | the defect-register arc, round 42 (id reserved) | that arc's §4.9 routes canopy behaviour to this ledger | filed, P2, OPEN |
+| F-CANOPY-060 | the defect-register arc, round 42 (id reserved) | that arc's §4.9 routes canopy behavior to this ledger | filed, P2, OPEN |
 | F-CANOPY-061 | the same (id reserved): the canopy#683 validation's LOW 3 | canopy#685's PR body, row 3 | filed, P2, FIXED by canopy#685 |
 | F-CANOPY-062 | the same (id reserved): that validation's LOW 4 | canopy#685's PR body, row 4 | filed, P2, FIXED by canopy#685 |
 | "Nothing was loaded" | the same, no id reserved | that arc's session `bc31e993` (`defect reg [042116]`) | filed as F-CANOPY-063, P2, OPEN; one half declined |
@@ -10192,7 +10192,7 @@ either: round 1 of this phase's validation found it (Consensus record, below).
     after the producer's text. So the first stop alone removes everything cascor adds.
   - The second stop can only fire inside juniper-data's text, and juniper-data's cap refusal ends with exactly
     that phrase (`InputTooLargeError`, `juniper_data/core/limits.py:149-168` at juniper-data `29be6d35`).
-- **A cap refusal reaches the prompt.** cascor recognises a producer refusal by juniper-data's remedy sentence,
+- **A cap refusal reaches the prompt.** cascor recognizes a producer refusal by juniper-data's remedy sentence,
   `Re-submit with allow_truncation=true` (`_PRODUCER_REFUSAL_REMEDY`, `manager.py:245`), on a 422, and its
   docstring says that both of juniper-data's refusals carry it. So a cap refusal gets the
   `[dataset_shortfall_refused]` token, and canopy opens its three-way prompt on it.
@@ -10249,7 +10249,7 @@ either: round 1 of this phase's validation found it (Consensus record, below).
 - **FIXED without a live re-drive** (round 1, Lane 10-B1). This ledger's usual rule keeps a merged fix OPEN
   until one (Phase 4's status correction). Neither F-CANOPY-061 nor F-CANOPY-062 is observable through the
   page, neither has a matrix row, and each is verified by canopy#685's diff and by tests that assert the
-  behaviour both ways: `src/tests/regression/test_outbound_secret_leaks_boot.py:420` and `:429` for this
+  behavior both ways: `src/tests/regression/test_outbound_secret_leaks_boot.py:420` and `:429` for this
   one, and `test_security.py:700` for F-CANOPY-062.
 
 **F-CANOPY-062 — the padded-key WARNING named `CANOPY_API_KEY` when the key came from the file `CANOPY_API_KEY_FILE` names, and the comment above it said a key file could not be padded, though a line break inside a key file survives the strip (P2, canopy repo; handed over 2026-09-24 by the defect-register arc, the canopy#683 validation's LOW 4; FIXED by canopy#685, merged 2026-09-24 as `dc5ea02e`).**
@@ -10304,7 +10304,7 @@ either: round 1 of this phase's validation found it (Consensus record, below).
   and `:339`, `test_start_fresh_refusal_and_modal_text.py:41`, and `test_dashboard_manager.py:612` and
   `:732` (round 1, Lanes 10-A1 and 10-B2).
 
-**F-CANOPY-064 — the Training Metrics charts keep accuracy only on rows labelled `output` and plot cascor's `epoch` field on one x-axis, though cascor labels the growth loop's rows `candidate`, writes two numberings into `epoch` and tells them apart with a `kind` key that canopy's normalizing paths drop: the Classification Metrics chart shows no accuracy line for a CasCor run that grows (one Accuracy point after the run in the A-N2 capture and one mostly hidden in Phase 1's, beside Accuracy tiles of 96.30% and 98.75%), and in service mode the Training Step tile's `kind` filter cannot work, so mid-pass it would show an inner output epoch (P1, canopy repo, with a cascor labelling question; present in Phase 1's own capture of 2026-08-10 and missed there; observed 2026-09-23 by the canopy selection arc's A-N2 run as its O2; widened 2026-10-04; OPEN).**
+**F-CANOPY-064 — the Training Metrics charts keep accuracy only on rows labeled `output` and plot cascor's `epoch` field on one x-axis, though cascor labels the growth loop's rows `candidate`, writes two numberings into `epoch` and tells them apart with a `kind` key that canopy's normalizing paths drop: the Classification Metrics chart shows no accuracy line for a CasCor run that grows (one Accuracy point after the run in the A-N2 capture and one mostly hidden in Phase 1's, beside Accuracy tiles of 96.30% and 98.75%), and in service mode the Training Step tile's `kind` filter cannot work, so mid-pass it would show an inner output epoch (P1, canopy repo, with a cascor labeling question; present in Phase 1's own capture of 2026-08-10 and missed there; observed 2026-09-23 by the canopy selection arc's A-N2 run as its O2; widened 2026-10-04; OPEN).**
 
 - **Two numberings in one field.** cascor's monitor writes both into `epoch` and says so
   (`src/api/lifecycle/monitor.py:282-298` at cascor `95cdc562`).
@@ -10330,13 +10330,13 @@ either: round 1 of this phase's validation found it (Consensus record, below).
     executed in node).
   - So no path delivers a row in the dashboard shape that carries `kind`, which is the shape N6's fixture
     builds.
-- **The Training Step tile.** N6 made the tile honour `kind`: rows without `kind` count as `training_step`
+- **The Training Step tile.** N6 made the tile honor `kind`: rows without `kind` count as `training_step`
   (`metrics_panel.py:1664`). With `kind` dropped, every row counts as a step, and the tile shows the newest
   row's `epoch`.
   - Executed (`util/ad-hoc/2026-10-04_phase10_o2_rederive.py`). Rows with cascor's keys and numbering, all
-    labelled `output` (three steps, then a pass cut at inner epoch 2501), went through canopy's two
+    labeled `output` (three steps, then a pass cut at inner epoch 2501), went through canopy's two
     normalizers and its real panel. The tile read `2501`; the same rows with `kind` kept read `3`. The chart
-    extents the script prints are artefacts of its all-`output` labelling (Lane 10-B2). Round 1 reproduced
+    extents the script prints are artifacts of its all-`output` labeling (Lane 10-B2). Round 1 reproduced
     the tile with rows from cascor's real `TrainingMonitor`: `441` and `1776` mid-pass against `5` and `2`
     with `kind` kept (Lane 10-A2), and `2501` (Lane 10-B2).
   - Not yet observed live. Every A-N2 capture was taken after its run completed, when the newest row is a
@@ -10346,7 +10346,7 @@ either: round 1 of this phase's validation found it (Consensus record, below).
 - **The archived evidence**, the A-N2 control run
   (`reports/2026-09-23_canopy-a-n2-generate-stage-train-render/01_spirals_control/`):
   - `13_render_api_metrics_history_limit_0.json`, which the run slimmed to the first 3 and last 20 of its
-    4,422 rows: `output` rows at x = 1, 26 and 51, rows labelled `candidate` at 9,551 to 10,000, and a final
+    4,422 rows: `output` rows at x = 1, 26 and 51, rows labeled `candidate` at 9,551 to 10,000, and a final
     `output` row at 11.
   - `dashboard_final.png`: the Classification Metrics chart on a 0–10k "Iteration" axis shows no accuracy
     line. The Accuracy tile beside it reads 96.30%, and the Training Step tile 11.
@@ -10362,8 +10362,8 @@ either: round 1 of this phase's validation found it (Consensus record, below).
   and ROC-AUC markers cover a mostly hidden Accuracy marker.
   - Accuracy is trace 0, drawn beneath the scalar series (`metrics_panel.py:2271-2290`; round 3, Lane
     10-R3B).
-  - No pixel in the cluster matches Accuracy's colour exactly, against 7 of Recall's and 7 of ROC-AUC's
-    (Lane 10-R2B; 11 and 8 within a colour tolerance, the orchestrator's count).
+  - No pixel in the cluster matches Accuracy's color exactly, against 7 of Recall's and 7 of ROC-AUC's
+    (Lane 10-R2B; 11 and 8 within a color tolerance, the orchestrator's count).
   - Two pixels where the ROC-AUC and Recall markers meet, `#5d9c64` and `#598c5b`, unmix to about 70%
     Accuracy green (round 3, Lane 10-R3A; the unmixing re-derived by the orchestrator). On that lane's
     reading of the axis they sit at about 98.6%, against the tile's 98.75%.
@@ -10372,7 +10372,7 @@ either: round 1 of this phase's validation found it (Consensus record, below).
     point, mostly hidden, does not accumulate, so W1-09 is FAIL on F-CANOPY-064 (Matrix effect, below). No later run re-scored it.
   - M-METRICS-30's PASS in the same run rests on a trace count ("accuracy plot 6 traces", `statuses.tsv:75`).
     That row tests zoom and pan, which this does not refute, so it stands.
-- **A cascor labelling question**, source-derived and reproduced in round 1 with cascor's real
+- **A cascor labeling question**, source-derived and reproduced in round 1 with cascor's real
   `TrainingMonitor` (Lanes 10-A2, 10-B1 and 10-B2). cascor labels each row with the monitor's phase.
   - The monitor enters `candidate` at the first grow iteration (`manager.py:2091-2092`) and returns to
     `output` only at the growth phase's exit (`:2144-2145`).
@@ -10389,7 +10389,7 @@ either: round 1 of this phase's validation found it (Consensus record, below).
     so they gain points during growth (round 2, Lane 10-R2B).
 - **The "Between Hidden Units" display mode** computes its `start_epoch` from the same mixed field
   (`metrics_panel.py:1610-1624`), so it cannot isolate a segment either. Source only.
-- **Severity: P1**, on plan §6.3's rule ("breaks a documented behaviour").
+- **Severity: P1**, on plan §6.3's rule ("breaks a documented behavior").
   - `docs/USER_MANUAL.md` § Training Metrics Tab promises "loss and accuracy curves" (`:266`) and a "Training
     & Validation Accuracy" plot (`:271`), to be read as "Accuracy increases steadily" (`:293`). For a CasCor
     run that grows, the chart shows no accuracy curve at all, whatever the budget.
@@ -10644,7 +10644,7 @@ out otherwise.
   address, into their own local tool output (`git show --stat`). Neither repeated or sent it, and the archived
   reports hold no e-mail-shaped string.
 - **What the evidence cannot support.** Nothing in this phase was driven live. F-CANOPY-064's tile,
-  F-CANOPY-065's toast and F-CANOPY-067 were executed in isolation. The cascor labelling rests on source plus
+  F-CANOPY-065's toast and F-CANOPY-067 were executed in isolation. The cascor labeling rests on source plus
   `TrainingMonitor` executions, with the event order read in source. Phase 1's capture is cropped below about
   90% of the chart.
 
@@ -10670,7 +10670,7 @@ out otherwise.
     "both lanes" until round 3). Its rating basis became the zeros' transience (Lane 10-R2B), which round 3
     found false in part;
   - F-CANOPY-064's accuracy count and header. Phase 1's marker cluster shows only the Recall and ROC-AUC
-    colours (round 3 found a mostly hidden Accuracy marker beneath them); retained runs add points, and the
+    colors (round 3 found a mostly hidden Accuracy marker beneath them); retained runs add points, and the
     scalar series are not phase-filtered (Lane 10-R2B);
   - M-METRICS-32's PASS scoped to its append callback (Lane 10-R2B);
   - F-CANOPY-060's page route, now `max_symbols` or a ceiling below 5, since the form never renders
@@ -10689,7 +10689,7 @@ out otherwise.
   - cascor's metrics retention on a plain Start;
   - M-METRICS-32's row;
   - the seed-only `symbols` comment;
-  - Phase 1's capture, by a pixel count of the series' colours in the cluster, within a colour tolerance: 0
+  - Phase 1's capture, by a pixel count of the series' colors in the cluster, within a color tolerance: 0
     Accuracy, 11 Recall and 8 ROC-AUC (exact matches give 0, 7 and 7; round 3).
 
   Not re-derived: the REST takeover after 5 s of quiet, which is Lane 10-R2B's source reading
@@ -10717,7 +10717,7 @@ out otherwise.
     with a mid-run burst (Lane 10-R3A). F-CANOPY-064's and F-CANOPY-067's fix directions now point at it;
   - F-CANOPY-064's reading of Phase 1's capture. The cluster covers a mostly hidden Accuracy marker (Lane
     10-R3A, by unmixing two pixels, re-derived by the orchestrator; Lane 10-R3B, by draw order, held that
-    the capture neither shows nor excludes it; corrected in round 4). The exact-colour counts, 0, 7 and 7, are Lane
+    the capture neither shows nor excludes it; corrected in round 4). The exact-color counts, 0, 7 and 7, are Lane
     10-R2B's, and the 11 and 8 were the orchestrator's (both lanes). W1-09 stays FAIL;
   - F-CANOPY-057's Severity bullet, no longer in the present tense (both lanes), and Phase 9's items 15 (Lane
     10-R3B) and 7 (the orchestrator), which still called it P1;
@@ -10738,7 +10738,7 @@ out otherwise.
   - the swap's no-op branch when `recurrence_service_url` is unset, at `src/main.py:4087-4090` (Lane 10-R3B
     cited `:4086-4089`), and its refusal while training;
   - the clicking page's tab-bar rebuild, with a fresh metrics panel in its default view;
-  - the two pixels' colours in Phase 1's capture, on the light plot background, and their unmixing to about
+  - the two pixels' colors in Phase 1's capture, on the light plot background, and their unmixing to about
     70% Accuracy green.
 
   Not re-derived: the y-axis reading that puts those pixels at about 98.6% (Lane 10-R3A). The orchestrator's
@@ -10861,7 +10861,7 @@ New items:
     A cascor restart will not do, because its burst is empty. Then carry `kind`, fix the axis, key accuracy
     on `kind`, correct N6's fixture, normalize or drop the `initial_metrics` burst, and align `extendTraces`
     with the relay's rows. Then drive it live: mid-pass, after a run, and the same three drives as
-    verification. Confirm from an unslimmed history that only a run's last step row is labelled `output`.
+    verification. Confirm from an unslimmed history that only a run's last step row is labeled `output`.
 19. **F-CANOPY-060 and F-CANOPY-063**, and item 16's fixture sweep. Do the sweep by comparing each fixture
     with the shape its live path delivers, not by a grep. It covers N6's fixture (item 18), N5's WS-ack fake
     (item 20), F-CANOPY-060's fixture and F-CANOPY-063's quote.
@@ -11094,7 +11094,7 @@ on each transcript; where two figures are given, they are the first run's and th
 - **Rating: P1 if a CHANGELOG's description of an internal mechanism counts as documented, else P2**, the
   second limb of the Overtoad's question: whether its first, Phase 10's question, which decides F-CANOPY-065, extends
   to such a description.
-  Plan §6.3's P1 is "breaks a documented behaviour", and canopy's shipped CHANGELOG describes the behaviour
+  Plan §6.3's P1 is "breaks a documented behavior", and canopy's shipped CHANGELOG describes the behavior
   these fires break (Its own contract, above). If such a description does not count, it is P2: on its own it
   delays the chart by a cycle at a time, which §6.3 puts under drift, and the harm a user would see comes
   through F-CANOPY-058, which is P1 already. The limbs differ: F-CANOPY-065's promise is of something a user
@@ -11118,7 +11118,7 @@ on each transcript; where two figures are given, they are the first run's and th
   With a live stream in the window view the feeder answers without fetching, so its requests are short and the
   lane is disabled for less of each cycle; in the full views it fetches on every fifth tick. Either should change
   the rate. The replay varies only the sampling period over the measured lane, so it says nothing about a longer
-  request, which would also lengthen the lane's disabled part; Phase 9 modelled 37–44 an hour at a 7 s request
+  request, which would also lengthen the lane's disabled part; Phase 9 modeled 37–44 an hour at a 7 s request
   time and judged that model probably too high there.
 - **Fix direction.** Item 0's design (Still owed). If a watchdog stays, base its predicate on progress, for
   example a reset on any change of the lane's `n_intervals` or of a request count, and test it on a healthy lane
@@ -11298,7 +11298,7 @@ on each transcript; where two figures are given, they are the first run's and th
     only, as drift; its brief did not show it the CHANGELOG entry (Lane 11-R2B);
   - F-CANOPY-058's horizon. The 8 evicting re-enables evicted 1.2–2.4 s after the re-enable, when the next
     request was made; 1.3–3.7 s is when the next request entered `watched`, the three longest at the census's
-    own T-tab activity. Round 1's pass had labelled the second range as the first (Lane 11-R2B);
+    own T-tab activity. Round 1's pass had labeled the second range as the first (Lane 11-R2B);
   - item 25's method: a trigger scheduled as its own task, not run inside the renderer's dispatch, timed in the
     page and validated on the synthetic check first; and the T-gate and T-mode lag no longer attributed to the
     renderer's queue (Lanes 11-R2A and 11-R2B);
@@ -11558,7 +11558,7 @@ New items:
     every open finding against canopy's manual, which §6.3 already counts, starting with F-CANOPY-012 and
     F-CANOPY-013 (Matrix effect and counts). Once the Overtoad rules, check each open finding not yet rated on a
     CHANGELOG or a design plan for a promise, or, if the ruling counts it, a description of an internal
-    mechanism, of the behaviour it breaks. Start with F-CANOPY-057, F-CANOPY-018, F-CANOPY-012 and F-CANOPY-013, and re-rate what the ruling
+    mechanism, of the behavior it breaks. Start with F-CANOPY-057, F-CANOPY-018, F-CANOPY-012 and F-CANOPY-013, and re-rate what the ruling
     reaches. Whatever the ruling, the CAN-015g/h design note's "every CAN-015g item has merged to `main`" needs a
     dated correction: g-3 never reached cascor `main` (F-CANOPY-057's History).
 
@@ -11675,7 +11675,7 @@ New items:
 Three rounds of independent adversarial review, 2026-10-08, recorded in
 `reports/e2e-canopy-2026-09-02/consensus/2026-10-08_validator_reports_canopy731_pacer_rounds1-3.md`. The six lane
 reports there are condensed in transcription, which the file says; the full texts are in that session's
-transcript. The review ended at round 3, which changed no behaviour-relevant conclusion.
+transcript. The review ended at round 3, which changed no behavior-relevant conclusion.
 
 - **Round 1** (commit 1, `7aed1f2b`; three lanes). Lane A, renderer mechanics, did not refute the core mechanism and
   found two of the PR's absolute claims false in letter (the initial-call re-request, and "nothing re-requests a
@@ -11916,7 +11916,7 @@ the predicate is gone, and the pacer's own rule runs under node.
     that only grows (Lane 12-B);
   - item 0 is "closed", with its allow-arm drive converted to item 27 and its scored triggers to item 25, and
     F-CANOPY-055's Status bullet says which half of the entry's own verification rule is still owed (Lane 12-B);
-  - the wiring comparison and the mutation check are labelled as the fix session's results, with what this phase
+  - the wiring comparison and the mutation check are labeled as the fix session's results, with what this phase
     could confirm from the capture alone (Lanes 12-A and 12-B);
   - the two residual re-request paths and the modulus change are each dispositioned, not filed, with the reason
     (Lane 12-B);
@@ -12066,13 +12066,13 @@ New items:
 
 - **The check.** Phase 11's item 26 asks first, without waiting for the Overtoad's §6.3 ruling (O17), that every open
   finding be checked against canopy's manual, which plan §6.3 already counts as documentation ("P1 (breaks a
-  documented behaviour)", `JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md:357-360`). This phase
+  documented behavior)", `JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md:357-360`). This phase
   does that for all 20 open findings against `docs/USER_MANUAL.md` at canopy `main` `571743db` (2026-10-17T23:01:09Z,
   the head after the v0.9.0 release), read through the GitHub API; the copy in this host's canopy checkout is
   byte-identical. The precedents applied are the ledger's own: F-CANOPY-056 was P1 because the manual promised a
-  behaviour that did not exist; F-CANOPY-057 was P1 while the manual promised its weight stream and P2 once
+  behavior that did not exist; F-CANOPY-057 was P1 while the manual promised its weight stream and P2 once
   canopy#684 corrected the manual; F-CANOPY-064's P1 rests on the manual's Training Metrics text.
-- **Five re-ratings, P2 to P1**, each on a sentence of the manual that states the behaviour the finding was
+- **Five re-ratings, P2 to P1**, each on a sentence of the manual that states the behavior the finding was
   measured to break: **F-CANOPY-012** (Patch Weights lists `output_weights`, entered as separated floats; no entry
   could pass), **F-CANOPY-013** (workflow step 6, "Use the API response shown in the status alert to confirm the
   edit"; the alert reported `index None (now None hidden units)` on a success), **F-CANOPY-018** (Apply "enables
@@ -12088,7 +12088,7 @@ New items:
   the four findings (its only `#532` mentions, three, are in the 0.9.0 entry for F-CANOPY-059). Their entries stay
   OPEN, as Phase 4 ruled, until each row is re-driven live; that re-drive was last listed in Phase 4's own prose,
   no Still-owed list from Phase 5's (2026-08-28) on carried it, and it is restored here as **item 30**. **F-CANOPY-032 is the exception**: canopy#533 pinned its path with contract
-  tests and changed no behaviour, Phase 4 found the source correct end to end, and the entry's one sound arm
+  tests and changed no behavior, Phase 4 found the source correct end to end, and the entry's one sound arm
   (cascor down) has not been re-driven; it is the one P1 this phase creates with no fix in code.
 - **The other fifteen open findings stand where they were.** Ten the manual does not reach (F-CANOPY-001, -033,
   -034, -049, -051, -060, -063, -066, F-ML-002, and F-CANOPY-057, whose Replay Tab text says "Today no weight
@@ -12142,7 +12142,7 @@ New items:
   `RESET_COMPONENT`, active tab, tab selection, pinned, cap. The instrument could have produced a different answer
   wherever a sentence was missed; the term scan is the guard against that, and a validator with the file can
   repeat both in minutes.
-- **"Reached"** means the manual states, as the product's behaviour, the thing the finding measured to be
+- **"Reached"** means the manual states, as the product's behavior, the thing the finding measured to be
   otherwise. A sentence that only names a surface the finding touches does not reach it: the manual names the
   Training Metrics store's one-second updates, and F-CANOPY-049's relay defect does not stop them. The manual also
   documents two surfaces fed by the fields F-CANOPY-049's measurement found frozen through a live candidate phase,
@@ -12151,7 +12151,7 @@ New items:
   state carrying the fields, the entry measured neither surface, and the fault that froze them, cascor forgetting
   a socket (F-CASCOR-004), is FIXED by cascor#674; F-CANOPY-049 is the relay's failure to notice, which no sentence
   addresses, so it is not reached. A reader who takes the other view would count 10 open P1 and 10 open P2 (round 1,
-  Lanes 13-A and 13-B). A finding fixed in code is rated on the behaviour it measured, as the ledger has always
+  Lanes 13-A and 13-B). A finding fixed in code is rated on the behavior it measured, as the ledger has always
   done; the disposition token changes on the live re-drive, the rating on the evidence.
 - **Sources read for the facts below**, all through `gh api` or `gh pr view`: canopy `main` `571743db`
   (`docs/USER_MANUAL.md`, 1,606 lines; `CHANGELOG.md`, 5,887 lines; `src/frontend/components/network_editor_panel.py`;
@@ -12236,7 +12236,7 @@ with the same reasoning in brief.
   error under the cascor-down one. Phase 4's correction to the entry stands: the control-WS-only arm should not have counted, since
   `list_workers()` succeeds there and no alert is right; the cascor-down arm is an upstream failure by any reading,
   and one arm suffices. P1. **Not in code:** canopy#533 added four contract tests on the path and changed no
-  behaviour; Phase 4 traced the path end to end, found it correct in source, and suspected F-CANOPY-027's
+  behavior; Phase 4 traced the path end to end, found it correct in source, and suspected F-CANOPY-027's
   filled-store / dead-render class, since FIXED. So M-WORKERS-02's re-drive decides this entry, and until it runs
   this is the one open P1 of this phase that no code claims to fix.
 
@@ -12435,7 +12435,7 @@ would find.
   - round 1's record: the three figures appeared in four places and the reach statement in eight, the INDEX and the
     parent's item 4 carrying the corrected-document list and counts only; its change list gains the hunks it
     omitted (the "Sources read" sentence, the FAQ re-read parenthetical, item 18's F-CANOPY-067 sentence, the
-    handoff's PR-contents sentence and roadmap grep); the F-CANOPY-056 bullet is labelled "Re-rated P1" (Lanes
+    handoff's PR-contents sentence and roadmap grep); the F-CANOPY-056 bullet is labeled "Re-rated P1" (Lanes
     13-R2A and 13-R2B);
   - the F-CANOPY-012 residue: the one-value rows are rejected wherever the network has more than one output; with
     one output they are the right shape (Lane 13-R2A, from executing the parsers);
@@ -12454,7 +12454,7 @@ would find.
   against a one-output shape; the manual's `:688`.
 - **Not applied.** Nothing. Lane 13-R2B's note that cascor's validator was not fetched: "rejects the shape" is the
   shape check that rejected the flat list in segment 7, applied by source to a body of another wrong shape, and the
-  residue is labelled by source.
+  residue is labeled by source.
 - **Unresolved dissent.** Unchanged: F-CANOPY-028 (one lane P2) and F-CANOPY-067 (one lane P1 by source).
 - **Slips.** None reported.
 - **Round 3**: two lanes on the frozen `10194b8c`, briefed on round 2's corrections only, from one brief,
@@ -12580,7 +12580,7 @@ Phase 12's list stands, items 0 to 29, with these changes:
 
 - **Item 26's first step is DONE**: every open finding has been checked against canopy's manual. Its second step
   stays: once the Overtoad rules, check each open finding not yet rated on canopy's CHANGELOG and the design plans
-  for a promise, or, if the ruling counts it, a description of an internal mechanism, of the behaviour it breaks.
+  for a promise, or, if the ruling counts it, a description of an internal mechanism, of the behavior it breaks.
   Of the findings Phase 11 named, F-CANOPY-065 is the one the ruling moves; the design note, the V7 roadmap's
   §28.1 and the 2026-05-05 audit's §5.2 carry the dated correction, and the roadmap's CAN-015 row and the audit's
   three restatements point at it, so F-CANOPY-057 is reached through none of them, and the step should say so for
@@ -12813,7 +12813,7 @@ linux-64; turing's E2 env was built from a re-specified copy of it for osx-64 th
 (`reports/2026-10-20_turing-e2-envs/JuniperCanopy1.export.yml:37`). A user there sees a styled, populated-looking page with every control dead and no
 message on screen (the errors go to the console; dev tools are off). **Rating:** P0, "blocks a mandate-named
 workflow": every workflow, in that environment. The counter-reading is recorded: by the pip path a fresh install
-resolves dash 4.4.1 and works, and the floor is a declaration, so P1 ("breaks a documented behaviour", the
+resolves dash 4.4.1 and works, and the floor is a declaration, so P1 ("breaks a documented behavior", the
 declared compatibility). It is rated on the repo's own conda file. **Not measured:** which member of each pair
 dash 4's graph runs on a click, and whether the other ever fires (the Live Switch accept and the restart confirm
 are not item 30 rows); that is the same pair of callbacks under the version that works, and it is the first thing
@@ -12824,7 +12824,7 @@ pin it with a test that computes the ids as `create_callback_id` does over `app.
 callbacks share one, which fails on this tree under every dash. Blast radius on dash 3.x: every row of the
 matrix; on dash 4.x: unknown for the two surfaces named.
 
-> **FIXED (2026-10-20, Phase 15, item 32; canopy#760, merged as `fbf01dff`).** The dash 4 behaviour was
+> **FIXED (2026-10-20, Phase 15, item 32; canopy#760, merged as `fbf01dff`).** The dash 4 behavior was
 > measured first, as the entry asked, on a dash 4.4.1 demo leg of `571743db` with
 > `util/ad-hoc/2026-10-20_f069_pair_members_probe.py`, which fires each pair's Input from the page with the
 > renderer's own `dash_clientside.set_props` (it reaches a button inside a closed modal, which a click cannot) and
@@ -12843,7 +12843,7 @@ matrix; on dash 4.x: unknown for the two surfaces named.
 > Nothing else closes it: the alert is not dismissable, and its only writers were the two members of the pair, so
 > it stays up until a later accept or a reload. The restart worker (1.25 s and 1.31 s on Lane 15-A's runs, 2.61 s
 > on this one) never outran its opener. So under dash 4 the defect was live on one surface: whenever the swap POST
-> came back before the opener's, the Live Switch spinner outlived the swap. That is the dash 4 behaviour Phase 14
+> came back before the opener's, the Live Switch spinner outlived the swap. That is the dash 4 behavior Phase 14
 > left unmeasured.
 >
 > **The fix.** `accept_live_switch` and `execute_restart` carry their progress alerts (and the live-swap in-flight
@@ -12903,7 +12903,7 @@ matrix; on dash 4.x: unknown for the two surfaces named.
 - **F-CANOPY-032 closes on a reading.** The alert renders now and did not in segment 16; nothing here names
   which of canopy#507, #509 or #511 repaired it, and the cascor-down arm here used a cascor stopped by `kill`,
   not the trio's.
-- **F-CANOPY-069's dash 4 behaviour is not measured.** The dashboard works under dash 4 for every row driven;
+- **F-CANOPY-069's dash 4 behavior is not measured.** The dashboard works under dash 4 for every row driven;
   the two surfaces whose callbacks collide were not driven.
 - **F-CANOPY-018's demo leg** does not exercise the three keys the fix removed from the comparison against a
   backend that applies them; the latch, which was the symptom, is gone.
@@ -12972,7 +12972,7 @@ matrix; on dash 4.x: unknown for the two surfaces named.
   produced a different answer only on the f028 race, which is timing-dependent by its nature.
 - **What the evidence cannot support** is "What this phase cannot support" above, as the rounds left it: one host,
   dash 4.4.1 not 4.2.0, no VIS half, this host's latencies, F-CANOPY-028's first loss unrecorded and its rate
-  unmeasured (item 31), F-CANOPY-032 closed on a reading, F-CANOPY-069's dash 4 behaviour unmeasured (item 32).
+  unmeasured (item 31), F-CANOPY-032 closed on a reading, F-CANOPY-069's dash 4 behavior unmeasured (item 32).
 - **Round 2**: Lanes 14-B and 14-C resumed on the frozen `68278cf9` (round 1's pass applied, the round-1 reports
   archived, the 20 screenshots withdrawn and the transcripts force-added), briefed on the corrections alone
   (`reports/e2e-canopy-2026-09-02/drafts/lane14R2_phase14_ledger_brief.md`); reports verbatim in
@@ -13176,7 +13176,7 @@ documented. Owed as item 34, before the release that ships canopy#761.
     the commit or the source before it was applied): the inversion recorded in F-CANOPY-069's FIXED blockquote and
     struck from "not measured" and "cannot support"; `websockets`, not `uvloop`; 18.3–23.6 s over the twelve drives;
     "the forced arm included", not "race", in F-CANOPY-028's header; the blob-check records landed and cited; item
-    27's leg must serve canopy `main`, not the E2 tree; the canopy apply script's `--check` recognises its CHANGELOG
+    27's leg must serve canopy `main`, not the E2 tree; the canopy apply script's `--check` recognizes its CHANGELOG
     block when a later change lands inside it (`util/ad-hoc/2026-10-20_f069_apply_fix.py`, verified `done` on every
     step against `fbf01dff` and `aeeaf29b`, and a fresh apply still reproduces the landed tree); the handoff renamed
     to its writing date and brought to the state at landing, the missing script listed and the banner's item mapping
@@ -13195,7 +13195,7 @@ documented. Owed as item 34, before the release that ships canopy#761.
     them; item 33's recipe would not upgrade dash; item 27's drive never opens the Live Switch modal, so F-CANOPY-069's
     gated click-through had no owner, and the recipe's leg would have stamped `571743db`.
   - MINOR: wordings in F-CANOPY-069's blockquote (the alert's add time; response times read as alert lives; two of
-    three new run dependencies; the floor's counter-position); F-CANOPY-028's stale-input example (a four-key analogue,
+    three new run dependencies; the floor's counter-position); F-CANOPY-028's stale-input example (a four-key analog,
     not `early#2`'s 22-box body) and its M-PARAMETERS-06 claim (that row runs only in the `settled` arm); the eviction
     residual the fix leaves; the provenance sentence; the round-1 record's wording; statements true only at landing;
     `--expected-head`'s owner; the screenshots; the driver's forced arm, whose timing changed between the passes;

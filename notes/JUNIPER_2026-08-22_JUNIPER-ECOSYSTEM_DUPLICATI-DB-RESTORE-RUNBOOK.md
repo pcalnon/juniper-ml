@@ -118,7 +118,7 @@ mv SJTCQIIZSJ.sqlite-wal  SJTCQIIZSJ.sqlite-wal.recreate-abandoned-20260822  2>/
 mv SJTCQIIZSJ.sqlite-shm  SJTCQIIZSJ.sqlite-shm.recreate-abandoned-20260822  2>/dev/null
 ```
 
-Renamed, not removed. ~20 GB, and it is the only artefact of 21 hours of work. Delete it once a backup
+Renamed, not removed. ~20 GB, and it is the only artifact of 21 hours of work. Delete it once a backup
 has succeeded, not before.
 
 ### Step 3 — put the Jul 12 database in place
@@ -273,7 +273,7 @@ a running rebuild. Its value is forensic.
 ### 7.1 Automating the database backups — yes, and here is the actual gap
 
 **Correction to an earlier claim of mine: Duplicati did *not* make `Duplicati-server_2026-08-21.sqlite`
-automatically. The Overtoad made it by hand.** I described it as automatic behaviour; that was wrong.
+automatically. The Overtoad made it by hand.** I described it as automatic behavior; that was wrong.
 
 What Duplicati *does* do automatically is narrower, and the file naming shows it. The auto-generated
 copies come in **server + job pairs** taken minutes apart:
@@ -321,7 +321,7 @@ Reconsideration is warranted, and the answer is probably **not** a single global
 | Keep the limit, exclude deliberately | If `juniper-data` really is regenerable, excluding it is defensible — but it should be an **explicit recorded decision**, not an inherited setting. |
 
 The distinction that matters is **regenerable vs irreplaceable**, not file size. A 50 MB threshold is a
-proxy for "probably a build artefact" that happens to be wrong for both of this system's most
+proxy for "probably a build artifact" that happens to be wrong for both of this system's most
 irreplaceable categories: model snapshots and database backups.
 
 ---

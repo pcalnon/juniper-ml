@@ -10,7 +10,7 @@
 ---
 
 
-> **STATUS 2026-05-05: COMPLETED — archived to `notes/legacy/`.** The METRICS-MON observability program closed 2026-05-03 (program-close note: `METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`, juniper-ml#192). All in-flight items this doc tracks are terminal (shipped, deferred-with-link, or formally cancelled). Residual follow-ups from program close are tracked in `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). This doc is preserved for historical reference; do not edit.
+> **STATUS 2026-05-05: COMPLETED — archived to `notes/legacy/`.** The METRICS-MON observability program closed 2026-05-03 (program-close note: `METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`, juniper-ml#192). All in-flight items this doc tracks are terminal (shipped, deferred-with-link, or formally canceled). Residual follow-ups from program close are tracked in `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). This doc is preserved for historical reference; do not edit.
 
 ---
 
@@ -45,7 +45,7 @@ grep -rn "find_spec..sentry"                   # zero matches
 
 What is actually in the code (verified by reading every sentry-touching test file in cascor, canopy, and data):
 
-| Test pattern | Behaviour without `sentry-sdk` installed |
+| Test pattern | Behavior without `sentry-sdk` installed |
 |---|---|
 | `with patch("sentry_sdk.init") as mock_init:` (in `test_api_observability.py`, `test_observability.py`, `test_r2_1_5_wire_compat.py`) | `unittest.mock.patch` resolves `sentry_sdk.init` at decoration time → **fails at collection with `ModuleNotFoundError: No module named 'sentry_sdk'`**. CI surfaces a loud regression signal. |
 | `monkeypatch.setitem(sys.modules, "sentry_sdk", _FakeSentry)` (in `test_phase1c_security.py`, `test_phase1d_security.py`) | Injects a fake `sentry_sdk` into `sys.modules` so `configure_sentry`'s lazy `import sentry_sdk` resolves to the fake. **Runs even without real `sentry-sdk` installed**, asserting the hook contract via the fake's recorded call. |

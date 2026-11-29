@@ -618,7 +618,7 @@ Yamaguchi lives, is not one of them.** systemd's own view is the proof:
 | mount | `FragmentPath` | `SourcePath` | meaning |
 |---|---|---|---|
 | `/mnt/Backups/Ubuntu` (sda1) | `/run/systemd/generator/mnt-Backups-Ubuntu.mount` | `/etc/fstab` | generated from fstab — **mounts at boot** |
-| `/media/pcalnon/temp_backups` (sdc4) | *(empty)* | `/proc/self/mountinfo` | systemd merely **observed** an existing mount and synthesised a passive unit — **nothing remounts it at boot** |
+| `/media/pcalnon/temp_backups` (sdc4) | *(empty)* | `/proc/self/mountinfo` | systemd merely **observed** an existing mount and synthesized a passive unit — **nothing remounts it at boot** |
 
 The mount options are `rw,relatime` with no `nosuid,nodev`, which is the signature of a
 plain root `mount`, not a udisks automount (compare the My Passport, which carries
@@ -652,7 +652,7 @@ may moot the choice of filesystem):
 - **(ii) migrate to sda1** (§8.11.2 option a) — resolves criterion 6 *and* criterion 5's
   mount risk in one move, because sda1 is already the only fstab-managed backup-class
   filesystem.
-- **(iii) a `--run-script-before` mount guard on the job** — defence in depth, and the only
+- **(iii) a `--run-script-before` mount guard on the job** — defense in depth, and the only
   remedy that also covers a destination that is *unmounted mid-life*; needs root deployment
   under `/usr/local/lib/duplicati/` exactly as option A in §8.6-4, plus a Paul-gated PUT.
 
@@ -838,7 +838,7 @@ migration with no net at all. So:
 - **Phase C (after the drill passes)** — Tier 2's old gpg fresh set +
   `DQRVQNDIFX.sqlite*`, and only then the sdc4 Yamaguchi copy.
 
-This is a sequencing judgement, not a change to Paul's decision: everything
+This is a sequencing judgment, not a change to Paul's decision: everything
 approved still goes, and nothing extra does.
 
 #### 8.12.2 Phase A executed — 77 GB reclaimed
@@ -958,7 +958,7 @@ recorded here rather than just fixed.
    retiring it would have broken the watcher silently at the moment it is most
    wanted — mid-run) and `DEST=` pointing at the pre-migration destination, so
    every "dest files" count it printed would have described the wrong directory
-   while looking entirely plausible. Both are now derived / parameterised.
+   while looking entirely plausible. Both are now derived / parameterized.
 
 2. **`yamaguchi_census.py`** — the more serious of the two, because it *is* the
    arc's primary invariant. Its `--dest` default and its `os.path.ismount` guard
@@ -1065,7 +1065,7 @@ if grep -qE '"verdict"[[:space:]]*:[[:space:]]*"(PASS|VERIFIED)"' "$rj"; then DR
 ```
 
 `results.json` is a JSON **list** of per-candidate objects, so a drill of 1 pass
-and 16 failures would have satisfied that grep — and authorised deleting the last
+and 16 failures would have satisfied that grep — and authorized deleting the last
 fallback on the strength of a failed drill. Caught while inspecting the real
 `results.json` to confirm the gate would fire, i.e. before it was ever relied on.
 The check is now **total**: parsed in python, requiring a non-empty list in which
@@ -1186,7 +1186,7 @@ rot, and it costs one argument. `yamaguchi_build_job.py` keeps defaults (it is a
 checker) but they now name the current destination, and it **refuses by default if a job of
 that name already exists** — the duplicate-job hazard was the real one there.
 
-#### 8.14.3 `ismount()` is not a durability check — measured, not theorised
+#### 8.14.3 `ismount()` is not a durability check — measured, not theorized
 
 Fixing the drill's hardcoded `ismount("/media/pcalnon/temp_backups")` meant deriving the mount
 guard instead. The obvious derivation — walk up to the containing mountpoint, refuse `/` — is
@@ -1772,7 +1772,7 @@ anywhere else under `/home/pcalnon/` would have put both passphrases into the ar
 >
 > **[SUPERSEDED 2026-08-31 — §8.24.1. The sheet is now in a synced password manager, so this
 > "no copy outside `sdc` + sda1" claim is FALSE. The single-disk exposure is closed; the printed
-> copy is still wanted, but as a different trust model rather than the last line of defence.]**
+> copy is still wanted, but as a different trust model rather than the last line of defense.]**
 
 #### 8.19.3 Server DB — tooling built, deployment gated on root
 
@@ -1781,7 +1781,7 @@ anywhere else under `/home/pcalnon/` would have put both passphrases into the ar
 
 Destination `/home/pcalnon/.local/state/duplicati-server-db/` was **verified against all 44
 filters** — the job has **zero include filters and 44 excludes**, so everything under
-`/home/pcalnon/` is captured except those 44 paths; the nearest neighbours are filter 36
+`/home/pcalnon/` is captured except those 44 paths; the nearest neighbors are filter 36
 (`.cache/`) and filter 37 (`.local/share/Steam/`), neither of which covers `.local/state/`.
 
 Three things worth keeping:
@@ -2022,7 +2022,7 @@ be able to rot:
 - **`--workdir` has no path default at all.** It was `/media/pcalnon/temp_backups/_fresh_dlist_check`;
   it is now a generated temp dir removed on exit, so nothing is left that *can* rot.
 
-Derived-gate behaviour, measured on the live system with no stubs:
+Derived-gate behavior, measured on the live system with no stubs:
 
 ```text
 /mnt/Backups/Ubuntu/Yamaguchi        -> mount /mnt/Backups/Ubuntu    (sda1 — accepted)
@@ -2061,7 +2061,7 @@ never had this hole: it already failed with `no dlist in destination`.
 §8.20.3 asked for this: the earlier sweep used `temp_backups/Yamaguchi` and structurally could not
 match files containing `temp_backups/`**`Ubuntu`**. Re-run as `grep -rln 'temp_backups' util/ scripts/ tests/`
 — the **mount**, not the job — which matches 24 files. The discriminator is *not* whether a path is
-hardcoded; it is **whether a hardcoded path gates an operation whose target is parameterised**:
+hardcoded; it is **whether a hardcoded path gates an operation whose target is parameterized**:
 
 | Class | n | Files |
 |---|---|---|
@@ -2259,7 +2259,7 @@ restart = 15:35:56 CDT      startup-delay = 30m      window expires 16:05:56
 VERDICT: RESUMED
 ```
 
-`startup-delay` works. The pause during the window is correct behaviour, the resume fires on
+`startup-delay` works. The pause during the window is correct behavior, the resume fires on
 expiry, and — per §8.22.2's own discriminator — the queue was **empty** throughout, so this pause
 was never of the faulting kind.
 
@@ -2332,7 +2332,7 @@ Scoped honestly, because this arc has twice overstated a finding of this shape:
 
 #### 8.24.2 sdc4 (`/media/pcalnon/temp_backups`) retirement — inventory and verdict
 
-The partition is to be removed and its space returned to a neighbouring partition. Full inventory,
+The partition is to be removed and its space returned to a neighboring partition. Full inventory,
 measured 2026-08-31:
 
 | Item | Size | What it actually is |
@@ -2653,7 +2653,7 @@ happened since; a *stable* census here is the correct reading, not a stale one).
    happened to be safe: the 09-07 run occupied 14:00:00.15Z → 14:14:26.24Z (09:00:00–09:14:26 CDT)
    and the reboot stops were at **15:10:38** and **23:10:59** CDT, so no run was interrupted. That is
    a fact established afterwards, not a gate that held.
-2. **The "without logging in graphically" instruction could not be honoured at `post` time** — the
+2. **The "without logging in graphically" instruction could not be honored at `post` time** — the
    graphical login had already happened at 23:15:26, ~7.7 h before. It does not matter here, because
    the journal ordering above proves the stronger claim directly and independently of when `post` ran.
 
@@ -2767,7 +2767,7 @@ partition created there ends the option.
 `errors_count` is persisted in the ext4 superblock, so zero is a claim about the filesystem's whole
 life, not this boot. That is real evidence and it is **not** drive health: a disk accumulating
 reallocated or pending sectors reports exactly this while it fails, because the kernel never surfaced
-an error to ext4. Note also that the WD40EZAZ is an **SMR** drive — relevant to rewrite behaviour, not
+an error to ext4. Note also that the WD40EZAZ is an **SMR** drive — relevant to rewrite behavior, not
 to this verdict.
 
 **SMART remains undone**, and cannot be done from this lane: `dmesg` returns *"read kernel buffer

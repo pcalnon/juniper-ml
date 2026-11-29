@@ -215,7 +215,7 @@ In every case `weights.shape == (input_size + len(hidden_units), 3)` and
 - **D-E made a real regression visible, not a new one.** Before cascor#551/#553 these
   loaded with an ERROR line and a `Successfully loaded network` after it — the network
   silently had the wrong `output_size` attribute while its tensors were right. Fail-closed
-  is the correct behaviour; the cohort simply moved from *silently wrong* to *loudly
+  is the correct behavior; the cohort simply moved from *silently wrong* to *loudly
   refused*.
 - **Two candidate fixes, and they are not alternatives:**
   - *Writer (root)*: keep `network.config` in sync on resize, or stop writing
@@ -240,7 +240,7 @@ In every case `weights.shape == (input_size + len(hidden_units), 3)` and
 > every one of them the tensors do agree, which is itself independent confirmation of the
 > root cause.
 >
-> Generalisable: before shipping a fix that reconciles source A against source B, ask what
+> Generalizable: before shipping a fix that reconciles source A against source B, ask what
 > error state existed *because* they could disagree, and whether the fix makes it
 > unreachable.
 
@@ -354,9 +354,9 @@ So the load fails on strict keyword matching. **The snapshot is fine; the loader
 express "this file predates a field I dropped".**
 
 > ⚠ A tempting wrong reading, checked and discarded: all 14 also carry
-> `activation_function_name = 'Tanh()'` — parenthesised, unlike the archive's usual
+> `activation_function_name = 'Tanh()'` — parenthesized, unlike the archive's usual
 > `'Tanh'` — which looks like an obvious stringification bug. It is not the cause. **126
-> files carry the parenthesised name and 112 of them load fine.** The correlation is real
+> files carry the parenthesized name and 112 of them load fine.** The correlation is real
 > and the causation is not; only running the loader and reading the exception separated
 > them.
 
@@ -381,7 +381,7 @@ Two details the implementation had to get right, neither obvious from this secti
   silently, which is worse than the `TypeError` it fixes. If `__init__` ever reports
   `**kwargs` (a decorator without `functools.wraps` is enough), every name is legal and the
   allowlist would be `{args, kwargs}` — stripping the entire config. That case now skips
-  filtering; an uninspectable constructor falls back to prior behaviour.
+  filtering; an uninspectable constructor falls back to prior behavior.
 
 ---
 
@@ -428,7 +428,7 @@ second defect the guard exposed — the helper's own debug log f-stringed `patie
 unconditionally, so an absent counter raised `AttributeError` and a perfectly good snapshot
 reported as `SNAPSHOT_CORRUPT`. Found by independent multi-agent review, not by #565's own
 suite, which exercised only the one field that helper already guarded. The second half is the
-generalisable one: a fabricated default is **indistinguishable from a real measurement**, so a
+generalizable one: a fabricated default is **indistinguishable from a real measurement**, so a
 reader cannot tell "training never improved" from "nobody wrote this down". That is exactly
 the reading that would have justified deleting 27,005 real models.
 
@@ -493,7 +493,7 @@ Vacuous-pass class; fix is to move the guard to the end of the file.
 1. **Two-axis reading of §2.4 — RATIFIED.** `CATEGORY_PRECEDENCE` stands as the encoding.
 2. **The §4 loader-side recovery SHIPS** — juniper-cascor#560, narrowed to require tensor
    corroboration (see the ⚠ in §4.4). 239/239 recovered.
-3. **The §6 fix was PRIORITISED** and shipped first — juniper-cascor#559. 14/14 recovered.
+3. **The §6 fix was PRIORITIZED** and shipped first — juniper-cascor#559. 14/14 recovered.
 4. **B's retention standing (§6.4) remains open.** Their loss is now established rather
    than suspected, which is the input that decision was waiting on.
 

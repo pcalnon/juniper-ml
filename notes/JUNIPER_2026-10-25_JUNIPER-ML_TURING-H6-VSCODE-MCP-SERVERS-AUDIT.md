@@ -17,7 +17,7 @@
 ## 1. Summary
 
 - **Recommendations** (the Overtoad decides, §8):
-  - `oraios/serena`: **REMOVE**, in favour of Claude Code's pinned, project-bound Serena (H4). Alternative: **PIN** to H4's commit with corrected arguments.
+  - `oraios/serena`: **REMOVE**, in favor of Claude Code's pinned, project-bound Serena (H4). Alternative: **PIN** to H4's commit with corrected arguments.
   - `microsoft/markitdown`: **REMOVE**. Alternative: **PIN** 0.0.1a8 together with its markitdown.
   - `upstash/context7`: **KEEP**, unchanged; use it only after K13.
   - `huggingface`: **KEEP only re-credentialed**: rotate the token now, then run token-less or with a read-only token behind a password input. Otherwise **REMOVE**.
@@ -200,7 +200,7 @@ The newest session's per-server logs (host-local time, UTC-5; size in bytes):
   - **REPL by default.** HEAD's template sets `agent_interface: REPL`: "operations are accessed programmatically via the serena_repl tool, which executes Python code ... the tool inclusion/exclusion settings do not apply" (:14-17, :22). The dataclass default is TOOLS (:958), but "The default for new users is defined in the template file" (:962), and a missing config is generated from the template (:1026-1065). turing has none: `~/.serena/` holds only `memories/global`.
   - **Arbitrary code.** The REPL runs submitted code with `exec(compile(...), namespace)` in a plain dict (repl.py:354-356), so builtins and imports work, and `ShellApi.execute_shell_command` ships alongside (shell_api.py:59-87). Serena's security page: "the submitted code can, in principle, do anything the Serena process can do ... Excluding shell execution, for example, does not prevent the code from achieving the same effect by other means."
   - **So the shell control is void.** The entry's only shell control is `--context ide-assistant`, which maps to `claude-code`, whose `excluded_tools` holds `execute_shell_command`. It has no force at HEAD, and VS Code passes no `--agent-interface`.
-  - **What stops it today, and why that will not last.** HEAD pins `cryptography==50.0.0` (pyproject :52), which has no Intel macOS wheel and does not build with turing's Rust 1.71 (E-H4-WHEEL, plan :986-988). uv's cache holds the 50.0.0 sdist from H4's attempt, and no wheel. E-H4-WHEEL's own Overtoad option builds the wheel once, and "A built wheel lives in uv's cache". The next unpinned resolve would then reuse it and start Serena 2.x (an inference; live behaviour is CNV).
+  - **What stops it today, and why that will not last.** HEAD pins `cryptography==50.0.0` (pyproject :52), which has no Intel macOS wheel and does not build with turing's Rust 1.71 (E-H4-WHEEL, plan :986-988). uv's cache holds the 50.0.0 sdist from H4's attempt, and no wheel. E-H4-WHEEL's own Overtoad option builds the wheel once, and "A built wheel lives in uv's cache". The next unpinned resolve would then reuse it and start Serena 2.x (an inference; live behavior is CNV).
 - **Evidence**: `gh api repos/oraios/serena/commits/main`; `gh api "repos/oraios/serena/releases?per_page=8"`; the jq-filtered contents GETs (§9). `find ~/.cache/uv/sdists-v9/pypi/cryptography/50.0.0 ~/.cache/uv/archive-v0 -maxdepth 3 ( -name "*.whl" -o -name "cryptography-50*" )` prints nothing.
 - **Fix**: remove the entry (§8.1), or pin it to H4's commit. 1.7.0 has no REPL: `grep -rln -i "agent_interface\|serena_repl" .../949a27ef/src/serena` prints nothing.
 
@@ -362,7 +362,7 @@ The newest session's per-server logs (host-local time, UTC-5; size in bytes):
 
 ### 7.2 Could not verify
 
-- **Live behaviour** (nothing ran): what each server exposes when started; whether Serena 2.x starts on turing once cryptography 50.0.0 is built; whether Context7 still accepts `CONTEXT7_API_KEY`; how HEAD's agent handles the stray positional.
+- **Live behavior** (nothing ran): what each server exposes when started; whether Serena 2.x starts on turing once cryptography 50.0.0 is built; whether Context7 still accepts `CONTEXT7_API_KEY`; how HEAD's agent handles the stray positional.
 - **VS Code state and secrets** (not read, by rule): saved tool approvals, trust decisions and stored input values; the Hugging Face token's value and scope.
 - **The 2026-03-26 launcher.** Something installed `markitdown-mcp` 0.0.1a4 and pyright during VS Code's newest session while every VS Code MCP log stayed empty. VS Code's autostart (H6-X4) and the Amp extension are the candidates.
 - **Which client built 0c915bd1** (SER-H1): Claude Code is the likeliest.

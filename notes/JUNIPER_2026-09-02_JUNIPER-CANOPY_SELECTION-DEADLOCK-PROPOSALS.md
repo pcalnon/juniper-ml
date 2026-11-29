@@ -13,7 +13,7 @@
 ## 1. The defect
 
 To load the equities dataset you must already have a 3-D model selected. To select the 3-D
-model you must already have the equities dataset selected. Each control greys the option that
+model you must already have the equities dataset selected. Each control grays the option that
 would let you satisfy the other.
 
 Concretely, from the seeded default `(cascor, spirals)`:
@@ -77,7 +77,7 @@ display `dataset_type`.
 
 ### 2.1 The class — the mutual-gate trap
 
-Lane P2's formalisation, which the evaluation adopts. Let `S = D × M`, with both transitions
+Lane P2's formalization, which the evaluation adopts. Let `S = D × M`, with both transitions
 **unilateral** (each control changes one coordinate) and **jointly guarded** (each control's
 `disabled` predicate reads the peer's *current* value). A compatible state *is an edge* of the
 bipartite compatibility graph `G` on `D ⊔ M`, and a unilateral move slides one endpoint along an
@@ -134,7 +134,7 @@ The chain, dated from git:
 `reports/2026-09-02_canopy-selection-deadlock/laneA3.md`.)
 
 So D4 was never "dropped": it was a proposal to change a **pre-existing** property that every
-later PR declared itself behaviour-preserving on. Nothing revisited #394's licence after #397
+later PR declared itself behavior-preserving on. Nothing revisited #394's license after #397
 falsified it.
 
 **Scope of the word "regression"** (round-2 refinement): `recurrence` was `coming_soon` at both
@@ -149,7 +149,7 @@ Two corrections to earlier readings, recorded because both were load-bearing:
   option is never incompatible" holds precisely *because* incompatible options are disabled. No
   conflict can arise, so D5's conflict-resolution policy never fires; and that same vacuity is
   what makes the far component unreachable.
-- **The shipped conflict policy is labelled backwards.** §5.6 of the design of record defines
+- **The shipped conflict policy is labeled backwards.** §5.6 of the design of record defines
   *dataset-primary* as "keep dataset, clear model" and *model-primary* as "keep model, clear
   dataset". The snap at `:2702-2706` keeps the model and moves the dataset — **model-primary** —
   while its docstring at `:2695` calls it "dataset-primary conflict policy, D5". The docstring is
@@ -487,7 +487,7 @@ Why this and not F2, given three of four authors preferred F2:
 |                                | F1 (✕)                                                                       | F2 (unary guard)                                                              |
 |--------------------------------|------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
 | Reaches the target pair        | yes (3 clicks) **where the dataset is available**; not in the container case | same availability limit, and creates invalid states besides                   |
-| Behaviour when `enabled == []` | user holds an explicit null — **incomplete**, nothing invalid entered        | **parks on a complete-but-invalid pair**, all options disabled, unrecoverable |
+| Behavior when `enabled == []` | user holds an explicit null — **incomplete**, nothing invalid entered        | **parks on a complete-but-invalid pair**, all options disabled, unrecoverable |
 | Failure mode                   | fails **closed**: 409, visible alert                                         | fails **open**: "Training started successfully", nothing rendered             |
 | Design decisions               | **implements** ratified D4/FR6 (in part — see below)                         | **amends** ratified D2/FR5 and settles deferred OQ-6 inside a bugfix          |
 | Existing test delta            | **0 assertions** changed                                                     | 3 minimum (8 on the broad reading) — and those three *are* D2/FR5             |
@@ -586,7 +586,7 @@ Stated explicitly per procedure §5.4.
 
 - ~~**No browser run.**~~ **CLOSED 2026-09-02 — both gates hold in a live DOM.** Executed against an
   isolated trio (juniper-data 8103 / juniper-cascor 8204 / juniper-canopy 8053) with trusted
-  CDP-dispatched clicks. The greyed `Equities (sequence)` option was clicked and the dropdown stayed
+  CDP-dispatched clicks. The grayed `Equities (sequence)` option was clicked and the dropdown stayed
   on `Spirals`; the disabled `Recurrence (LMU)` Select was clicked and the model stayed CasCor.
   Full record: `reports/2026-09-02_canopy-selection-deadlock/oqn5_browser_falsifier.md`.
   - **Correction to this section as first written**: the claim that canopy "accepts TCP on 8050 but

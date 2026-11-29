@@ -93,7 +93,7 @@ nine**:
 juniper-cascor-client. dependabot's 24 recorded suites are *all* bypasses — it has never once
 satisfied these rulesets without the entitlement.
 
-> **Generalise the lesson, not the row.** `~DEFAULT_BRANCH`-scoping is a sound argument for
+> **Generalize the lesson, not the row.** `~DEFAULT_BRANCH`-scoping is a sound argument for
 > retiring a bypass **only when the ruleset contains no `creation` rule**. That qualifier is
 > what retired cursor / claude / Amp / Copilot-code-review safely — those actors were being
 > compared against the same rulesets, so it is worth spot-checking whether any of them also

@@ -3,7 +3,7 @@
 - **Project**: Juniper — juniper-canopy
 - **Author**: Paul Calnon
 - **Date**: 2026-09-05
-- **Status**: Validation complete; design **upheld with corrections**. The deadlock fix and all of PR B are shipped (six PRs) and **accepted in a live browser** (§8.1, §8.1b). Remaining: PR C, the §12 generator programme, `⊥`-at-mount, and X10/X11 (§7).
+- **Status**: Validation complete; design **upheld with corrections**. The deadlock fix and all of PR B are shipped (six PRs) and **accepted in a live browser** (§8.1, §8.1b). Remaining: PR C, the §12 generator program, `⊥`-at-mount, and X10/X11 (§7).
 - **Validates**: [`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md`](JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-DESIGN.md)
   and its evaluation of record [`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-DEADLOCK-PROPOSALS.md`](JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-DEADLOCK-PROPOSALS.md)
 - **Procedure**: [`JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`](JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md)
@@ -133,7 +133,7 @@ is untouched by this. `⊥`-at-mount is deferred pending resolution of the contr
 | id | finding |
 |---|---|
 | **X4′** | The null-dataset defect is **destructive, not vacuous**. `{}` reaches cascor, which documents an empty body as *clearing any prior staging* — so Apply Dataset at `⊥` discarded a staged change while reporting success. The live swap's `{}` reaches `swap_dataset_live()`, which **stops the training future and discards in-flight candidates**. And `_restage_dataset`, which §4.2 names as *"the correct idiom"*, is itself unguarded. |
-| **X8** | **`task_type` diverges between registries, and "fixing" it deletes the reachability target.** canopy calls `equities_seq` `regression` (`model_registry.py:141`); juniper-data calls it `classification` (`generators.py:117`). `compatible()` tests `task_type in supported_task_types` and recurrence declares regression-only, so relabelling gives `compatible_models(equities_seq) → []` — the LMU loses its only dataset. Found independently twice. **The third possibility is the answer**: the generator is genuinely dual-target and the LMU reads `y_reg` preferentially; both labels are locally correct and neither vocabulary has "both". Inert on the wire today (`GeneratorInfo` omits `task_type`) and inert in `compatible()` (dropping the clause changes 0 of 12 verdicts) — it becomes load-bearing **exactly at §12's ten new seeds**, which nowhere state that upstream `task_type` is non-authoritative. |
+| **X8** | **`task_type` diverges between registries, and "fixing" it deletes the reachability target.** canopy calls `equities_seq` `regression` (`model_registry.py:141`); juniper-data calls it `classification` (`generators.py:117`). `compatible()` tests `task_type in supported_task_types` and recurrence declares regression-only, so relabeling gives `compatible_models(equities_seq) → []` — the LMU loses its only dataset. Found independently twice. **The third possibility is the answer**: the generator is genuinely dual-target and the LMU reads `y_reg` preferentially; both labels are locally correct and neither vocabulary has "both". Inert on the wire today (`GeneratorInfo` omits `task_type`) and inert in `compatible()` (dropping the clause changes 0 of 12 verdicts) — it becomes load-bearing **exactly at §12's ten new seeds**, which nowhere state that upstream `task_type` is non-authoritative. |
 | **X9** | **Clearing the model would ship an ungated Start.** `model_is_trainable(None) → True` by design (`model_registry.py:245`), so §4.11's affordance would reintroduce, on the model axis, the misattribution class PR 1 exists to close. Gated pre-emptively in #593. |
 | **X10** | `_selection_is_live` (and §4.4's `swapped` predicate equally) is blind to backend **health**: `RecurrenceBackend.initialize()` returns `True` unconditionally with no probe, so `main.py`'s 502 is unreachable and a dead recurrence service still reports `backend="recurrence"`. |
 | **X11** | A `DemoBackend` simulation renders as *"Active: CasCor"*. The provider partition cannot separate real from simulated cascor by construction, and `_initial_model_summary` passes no `backend`, so **first paint always reads "Active: CasCor"** whatever is running. This is Y3's class on the model axis. |
@@ -203,7 +203,7 @@ Remaining, in order:
      the mount pass and for availability changes, covered at handler level and **not** observed in
      a DOM (`browser_acceptance_prb.md` §4).
 
-   Also: §4.3's costing was wrong in canopy's favour. It budgeted a new Toast component tree on the
+   Also: §4.3's costing was wrong in canopy's favor. It budgeted a new Toast component tree on the
    grounds that canopy has zero; canopy has **28** `dbc.Alert(` uses including a fixed-position
    idiom, and since Y7 measured zero `aria-*` attributes in that file, a toast alone would have been
    an accessibility **regression** against rendering the notice inline.
@@ -227,7 +227,7 @@ Remaining, in order:
    the next start, which takes precedence over the one-shot body (that body carries only the
    registry's defaults and knows nothing of what the operator applied). Recorded in
    `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-08_canopy-selection-n5-shipped-staging-is-canopy-only.md`.
-3. **§12 generator programme** — decoupled, blocking nothing, and startable now. **Y5 auth first**;
+3. **§12 generator program** — decoupled, blocking nothing, and startable now. **Y5 auth first**;
    then the rank-2 seeds, which are already in cascor's `Literal` and reachable with no part of
    PR B or C. **X8 must be settled before any seed sources `task_type` upstream.**
 4. **`⊥`-at-mount** — only after §4.1-vs-§4.10's contradiction is resolved and the two-writer
@@ -256,7 +256,7 @@ session's stack were both verified untouched afterwards.
 ```
 
 The `<a class="dash-dropdown-clear">` element is present in the rendered DOM — under
-`clearable=False` it is not rendered at all — and carries an `aria-label`, so unlike the greyed
+`clearable=False` it is not rendered at all — and carries an `aria-label`, so unlike the grayed
 dataset *option* (Y7) this affordance is exposed to assistive technology. At `⊥` the model table's
 `Recurrence (LMU)` Select is **enabled**; on 2026-09-02 the same click was proven inert.
 
@@ -264,7 +264,7 @@ Two method findings worth carrying:
 
 - **A first-run "Welcome to Juniper Canopy" modal covers the sidebar**, and because
   `force: true` skips the hit-test, the first ✕ click silently landed on the modal instead and
-  looked like an inert control. Hit-test the target's own centre with `document.elementFromPoint`
+  looked like an inert control. Hit-test the target's own center with `document.elementFromPoint`
   before concluding a control does nothing.
 - **A single sample after a fixed sleep is not a settled reading.** The step-3 probe read the
   dataset as `""` at 4000 ms and was briefly written up as "the snap did not fire"; it had fired,
@@ -293,7 +293,7 @@ served source for `model-selection-clear` before driving anything. A checkout is
 **And the same instrument error three times.** Three probes sampled once after a fixed
 `waitForTimeout` and briefly reported the opposite of the truth (the dataset "did not snap"; Start
 "was not disabled"; the modal "did not open"). Canopy's callbacks are continuously in flight, so a
-fixed sleep is not a synchronisation primitive — poll for the expected value with a deadline.
+fixed sleep is not a synchronization primitive — poll for the expected value with a deadline.
 
 ### 8.2 Still not established
 
@@ -302,7 +302,7 @@ fixed sleep is not a synchronisation primitive — poll for the expected value w
 - **No training run was started**, so nothing here says whether the LMU can actually train on
   `equities_seq` end-to-end. §12.4's unvalidated-capability caveat stands.
 - No live service was contacted during the Lane A/B analysis itself, so §4.9's 502 and §4.2's wire
-  behaviour are traced through code and cascor's own route docstring, not observed.
+  behavior are traced through code and cascor's own route docstring, not observed.
 - **Availability scenarios remain injected, not read from a running container.** §9's "the LMU has
   zero available datasets in the container" additionally holds only while juniper-data is **up** and
   reporting `available:false`; two fail-open layers mean a *down* juniper-data reports

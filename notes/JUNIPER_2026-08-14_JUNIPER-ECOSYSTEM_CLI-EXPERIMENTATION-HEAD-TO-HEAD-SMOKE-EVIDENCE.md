@@ -17,7 +17,7 @@ F-P1-3 (juniper-cascor#517) was necessary but not sufficient — two further blo
 | --- | --- | --- |
 | The CLI hung after training under an interactive backend | no completed direct-CLI run existed to compare | cascor#517 (`--no-plots` + backend guard) |
 | The CLI ignored the configured output-epoch budget | the two arms could not be put on the same budget — L-1 | cascor#522 |
-| `n_rotations` defaulted differently per path (CLI 1, service 3.0) | the two arms were not on the same *dataset* | equalised here, explicitly |
+| `n_rotations` defaulted differently per path (CLI 1, service 3.0) | the two arms were not on the same *dataset* | equalized here, explicitly |
 
 The `n_rotations` split is the one that silently invalidated the historical numbers. The direct CLI's
 `_SPIRAL_PROBLEM_NUM_ROTATIONS = 1`, while the whole E-A / E-I service surface was measured at 3.0.
@@ -46,7 +46,7 @@ keys**: `dataset.params.n_rotations` (the variable under test) plus three labels
 
 ---
 
-## 3. Equalisation, proven rather than asserted
+## 3. Equalization, proven rather than asserted
 
 **Same data.** juniper-data dataset IDs are content-addressed. After all four runs the service held
 exactly **two** datasets:
@@ -110,7 +110,7 @@ withdrawal in the F-P1-3 note rested on "no gap was ever measured"; this run mea
 none.
 
 > **Scale qualifier added 2026-08-17.** "Not slower at all" is true *at this cap* and does not
-> generalise. The [wide-budget head-to-head](JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-WIDE-BUDGET-HEAD-TO-HEAD-EVIDENCE.md)
+> generalize. The [wide-budget head-to-head](JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-WIDE-BUDGET-HEAD-TO-HEAD-EVIDENCE.md)
 > measures **1.99 ± 0.21×** at caps 64/128, entirely in the candidate phase — a term that compounds
 > per growth iteration and is therefore near-absent at a 2-unit cap. F-P1-3b's specific claim
 > (structural, ~25×) stays refuted; "there is no wall-clock difference between the paths" was never
@@ -137,7 +137,7 @@ spiral. Same code, same budget, different data.
 
 - **Smoke scale, one cell per arm, one seed.** A 2-unit cap on a spiral is a deliberately small
   probe. It establishes the absence of a *gross* path gap; it does not bound a small one, and it says
-  nothing about behaviour at the 64–128-unit budgets where E-I found the interesting capacity curve.
+  nothing about behavior at the 64–128-unit budgets where E-I found the interesting capacity curve.
 - **The wall-clock columns are not a like-for-like benchmark.** The service figure is the driver's
   poll-based drive loop (plus dataset create / collect for the total); the CLI figure is whole-process
   wall including interpreter start and dataset fetch. They share no denominator. The defensible claim

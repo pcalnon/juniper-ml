@@ -71,7 +71,7 @@ surfaced from the pin alone:
   time while the host path was fine. Six months, unnoticed, because nothing asserted the suite was
   runnable — which is why the publish path now asserts exactly that (juniper-deploy#219).
 - **juniper-deploy's build context holds `secrets/` with eight live credential files, and there was
-  no `.dockerignore`.** Docker does not honour `.gitignore`. Nothing had leaked, but the context
+  no `.dockerignore`.** Docker does not honor `.gitignore`. Nothing had leaked, but the context
   was about to be published publicly. Fixed with an explicit COPY allowlist *and* a `.dockerignore`,
   with CI asserting no `secrets/` or `.git` reaches the image.
 
@@ -79,7 +79,7 @@ A sibling defect found while auditing the pin's consumers is fixed in juniper-de
 `k8s/helm/juniper/values.yaml` rendered its four Juniper images with **no registry** (`registry: ""`
 → `juniper-data:0.6.0`, which Kubernetes resolves against `docker.io/library`) and tags 3–8 minor
 versions stale. Fixed **per block**, not via `global.imageRegistry` — that key is a Bitnami
-convention the bundled redis subchart also honours, and setting it rewrites redis to
+convention the bundled redis subchart also honors, and setting it rewrites redis to
 `ghcr.io/pcalnon/bitnami/redis:...`, which does not exist and makes `helm template` fail outright.
 
 > **juniper-deploy's release notes are NOT in `notes/releases/`, deliberately.** They live on the
@@ -192,7 +192,7 @@ owning repo (publishing elsewhere would either misstate provenance or require ch
 and GHCR from the owning repo needs **no secret at all** — `GITHUB_TOKEN` with
 `packages: write`.
 
-**The rejected alternative's one real advantage** was centralising the *Docker Hub*
+**The rejected alternative's one real advantage** was centralizing the *Docker Hub*
 credential in a single repo instead of five. That is genuine but small: GHCR needs none,
 and five `gh secret set` calls are scriptable for rotation.
 
@@ -263,7 +263,7 @@ Workstation GPU work runs natively in conda envs.
 
 So multi-arch CPU images regress nothing. A `:X.Y.Z-cuda` variant is a **separate
 decision**: it doubles the build matrix for the two torch images and adds multi-GB CUDA
-layers, in exchange for a containerised GPU path that does not exist yet.
+layers, in exchange for a containerized GPU path that does not exist yet.
 
 ## 4. The workflow pattern
 
@@ -333,7 +333,7 @@ to discover that is on a Pi.
 > advisory.** juniper-deploy#226 (merged 08:34Z, `13ee87aa`) taught
 > `scripts/verify_published_images.py` to report currency. By default it prints a `::warning::`
 > and exits 0; `--fail-on-stale` makes a stale pin an error, and `--no-currency` restores the old
-> behaviour. It asks the registry's `tags/list` rather than `releases/latest`, which is stale for
+> behavior. It asks the registry's `tags/list` rather than `releases/latest`, which is stale for
 > some repos. It runs only inside juniper-deploy's CI (`ci.yml`, *Published Image Refs*), which
 > has no schedule and does not pass `--fail-on-stale`. So a stale pin surfaces as a warning, and
 > only on a juniper-deploy CI run. Run against deploy `main` on 2026-09-22, it flagged
@@ -444,7 +444,7 @@ under a shipping `COPY src/`.
 CI builds from a clean checkout, so only COMMITTED files can reach an image. Not the allowlist,
 and not `.dockerignore`. That distinction matters because the protection is narrower than it
 looks: a credential *committed* under a shipped directory would sail through, and a **local**
-`docker compose build` honours neither, so it would have baked all 766 into an image stamped with
+`docker compose build` honors neither, so it would have baked all 766 into an image stamped with
 the RELEASED tag (juniper-deploy deliberately pairs `build:` with the published `image:`).
 
 **Three traps for whoever hardens the next repo:**
@@ -613,7 +613,7 @@ released version (recurrence#178), never ran for 0.16.0. Two follow-ups:
   - This session's own PR for the same move, juniper-data#439, was **closed unmerged**.
     - Both PRs inserted at the same point, so merging `main` into #439 **conflicts**
       (`git merge-tree` and `git merge-file` both say so), and a server-side update-branch refuses it.
-    - A two-parent merge commit, `322135bd`, resolved that conflict in #439's favour and dropped
+    - A two-parent merge commit, `322135bd`, resolved that conflict in #439's favor and dropped
       #438's 71 added lines. It was committed by `web-flow` and authored by `pcalnon`, at 18:52:37Z,
       37 s after #438 merged.
     - #439's diff went from `CHANGELOG.md +26 −23` to **`+0 −71`**. A squash would have deleted
@@ -721,7 +721,7 @@ refuted in the first two.
   validation (lane R2) found in #233 and #234:
   - **Helm.** The tests judged one policy at a time, where Kubernetes gives a pod the **union** of
     every policy that selects it, whatever the policy's labels. These passed: a widened deny-all, a
-    second or unlabelled allow-all policy on data, a widened selector, a data policy that no longer
+    second or unlabeled allow-all policy on data, a widened selector, a data policy that no longer
     applied, a projected token, and a CiliumNetworkPolicy. The tests now compute each pod's
     effective egress from all rendered NetworkPolicies. 26/26 planted defects are caught
     (`util/ad-hoc/2026-09-24_helm_data_egress_mutation_check.py`).

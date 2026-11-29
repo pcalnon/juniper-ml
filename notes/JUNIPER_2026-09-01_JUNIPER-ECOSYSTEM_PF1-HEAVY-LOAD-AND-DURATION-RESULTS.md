@@ -82,7 +82,7 @@ explains it.
 And a dose-response gradient shows a causal **effect**, not a **mechanism**: the generator contends
 for cores, page cache and disk bandwidth at once, and §3 records that its character shifts I/O-bound
 → CPU-bound over the first minutes — so nothing here separates core contention from I/O contention,
-though the effect is labelled "core contention". Cell *position* is a known non-null covariate here
+though the effect is labeled "core contention". Cell *position* is a known non-null covariate here
 (the quiet run's outlier was also its last cell).
 
 What survives: removing the load produced a large, ordered reduction, so the load is causally
@@ -158,10 +158,10 @@ Two shapes are viable, and they compose:
 **With both, a threshold near 1% on the median of `drive` is defensible** — comfortably above (a)'s
 0.02% intrinsic noise, materially less exposed to (b), and never evaluated in (c)'s regime.
 
-> **CORRECTION 2026-09-01: ~1% does not follow from P1 §5's ratified rule, and is a judgement call.**
+> **CORRECTION 2026-09-01: ~1% does not follow from P1 §5's ratified rule, and is a judgment call.**
 > sd of the four clean 66 s cells is 0.01383 s = **0.0212%**, so the rule's ≥3×sd yields **0.064%**.
 > 1% is **16×** that (the withdrawn 0.5% was 8×). Neither figure is derived from the rule; both are
-> judgement wearing the vocabulary of a derivation.
+> judgment wearing the vocabulary of a derivation.
 >
 > Worse, 0.02% is the wrong noise quantity for this gate. It is a *within-run*, *single-run*,
 > outlier-excluded dispersion across cells sharing one warm cache, one service instance and one host

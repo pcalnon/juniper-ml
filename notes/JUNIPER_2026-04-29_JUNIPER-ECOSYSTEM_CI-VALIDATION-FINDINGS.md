@@ -22,7 +22,7 @@ Before a deferred finding stays deferred, the analyst should have:
    the finding (or a fresher run if available).
 2. Confirmed the failure mode reproduces on the **current** `main`,
    not on a stale snapshot.
-3. Categorised the root cause from {G-CONFIG, G-CODE, G-INFRA,
+3. Categorized the root cause from {G-CONFIG, G-CODE, G-INFRA,
    G-CONTRACT} — and only deferred if the cause is genuinely outside
    the alignment effort's reach (real product bugs, missing user-side
    secrets, deferred roadmap work).

@@ -18,7 +18,7 @@ snapshot family after D-A (fixed), D-B (designed), D-C (open).
 
 ## 1. The defect
 
-`load_network` runs **six** integrity checks. It honours **none** of them: each one logs and
+`load_network` runs **six** integrity checks. It honors **none** of them: each one logs and
 execution continues, and the loaded network is then installed on the live lifecycle by
 `_load_snapshot_to_network` (`manager.py:4590`) and reported to the operator as a successful
 restore.
@@ -70,7 +70,7 @@ the system knows is broken succeed and produce wrong numbers silently.
 ## 3. A fifth class, found in the real archive
 
 The four synthetic cases above were constructed. Sampling the actual archive turned up a class
-none of them modelled.
+none of them modeled.
 
 `cascor_snapshot_20260330_222615_88cc3a7e-….h5`:
 
@@ -94,7 +94,7 @@ params are allowed to describe different networks.
 
 Anything downstream that trusts `output_size` — the `active_output_dim` slicing in
 `train_output_layer`, canopy's rendering, a conformance check — is reading a contract the tensors
-do not honour.
+do not honor.
 
 ---
 
@@ -112,7 +112,7 @@ loading each through the production loader and re-running `_validate_shapes`:
 
 **0.60% of snapshots that load today would be newly refused** by a strict reject-at-load change —
 on the order of ~170 files. Small, but not zero, and the affected files are currently *loadable*,
-so a hard rejection is a real behaviour change for research use. (An earlier n=250 pass estimated
+so a hard rejection is a real behavior change for research use. (An earlier n=250 pass estimated
 0.40% off a single hit; n=1500 is the figure to quote.)
 
 **The `load_returned_none` row is a finding in its own right, and it belongs to D-B.** Roughly 130
@@ -135,7 +135,7 @@ of the archive.
 |---|---|---|
 | **A. Reject at load, no escape hatch** | Fail-closed; impossible to train on a known-broken network. | Makes ~110 currently-loadable archive files unloadable, including for forensics — exactly what the "never an aggressive sweep" instruction is about. |
 | **B. Reject by default + explicit opt-in override** | Fail-closed on the service path; a researcher can still load a known-broken snapshot deliberately, for inspection. | One more parameter on the load API. |
-| **C. Promote the logs to `ERROR` only** | Zero behaviour change. | The system *already* logs `ERROR` for checksum failures and proceeds. More logging does not stop case D from training on garbage. |
+| **C. Promote the logs to `ERROR` only** | Zero behavior change. | The system *already* logs `ERROR` for checksum failures and proceeds. More logging does not stop case D from training on garbage. |
 | **D. Attempt repair** | Could rescue the §3 class by adopting the params' width. | Guessing which of two disagreeing sources is authoritative. Out of scope until provenance (D-C) exists. |
 
 **Recommendation: B.** Reject by default; add an explicit opt-in (e.g.
@@ -156,7 +156,7 @@ fail-closed — it is unambiguous evidence of corruption.
    is the arm that proves the fix does anything. Assert rejection, *not* just that it raises later.
 3. **Checksum mismatch rejects** — flip a byte in a tensor, leave the checksum, assert refusal.
 4. **The opt-in override still loads** — a forensic load of a known-broken snapshot succeeds and
-   is clearly labelled.
+   is clearly labeled.
 5. **Negative control** — a valid snapshot still loads on all four verbs. Without it, a change
    that rejected everything would pass 1–4.
 6. **The real offender** — `cascor_snapshot_20260330_222615_88cc3a7e-….h5` is a genuine specimen.

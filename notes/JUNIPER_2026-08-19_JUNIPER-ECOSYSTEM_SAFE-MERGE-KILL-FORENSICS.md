@@ -113,7 +113,7 @@ leave signature B (§3.1) with no `TaskStop` call. Treat "session end" as **not 
 
 ---
 
-## 3. The kill population — the finding that generalises
+## 3. The kill population — the finding that generalizes
 
 ### 3.1 Two disjoint signatures
 
@@ -224,7 +224,7 @@ fallbacks **after** the cheap test.
 
 Run 2026-08-20 by `util/ad-hoc/2026-08-20_kill_daemon_crossref.py` (in-repo, re-runnable). It performs
 two independent extractions — the kill population from `~/.claude/projects/**/*.jsonl`, the event
-population from `daemon.log` — and joins them mechanically, reporting nearest-neighbour distances with
+population from `daemon.log` — and joins them mechanically, reporting nearest-neighbor distances with
 no threshold and no expected signature. daemon.log was snapshotted first to
 `~/.local/state/juniper-forensics-snapshots/` (sha256 `a0bc414a…`) because it rotates.
 
@@ -354,7 +354,7 @@ result was then presented as an independent fleet sweep.
 The strongest tell was available the whole time and was missed: the first draft's own §4 listed
 "a **229 s** task was killed while a **273 s** sibling in the same session completed" — those two tasks
 *are* the incident (`--pr 1175`) and its successor (`--pr 1178`). **The document cited the answer as an
-anonymous data point and did not recognise it.**
+anonymous data point and did not recognize it.**
 
 ### 5.1 A second, unrelated kill — kept separate deliberately
 

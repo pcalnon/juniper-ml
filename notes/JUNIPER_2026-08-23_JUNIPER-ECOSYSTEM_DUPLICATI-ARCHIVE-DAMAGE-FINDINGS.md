@@ -22,7 +22,7 @@ damage?"). It was damage.
 
 > **Volume integrity has since been verified** (`util/ad-hoc/duplicati_verify_volumes.py`,
 > 2026-08-23): all **5,366** present volumes match the size recorded in the archived database
-> exactly (0 mismatches), and a random sample of **30** volumes totalling 12.39 GiB match their
+> exactly (0 mismatches), and a random sample of **30** volumes totaling 12.39 GiB match their
 > recorded SHA-256 exactly (0 bad). So the surviving volumes are *intact*, not merely *present* —
 > which was a real gap in the original analysis, since it decided survival by filename alone.
 >
@@ -289,7 +289,7 @@ it is a different operation entirely, and is done `immutable=1`.
 The recurring failure shape in this arc is *a correct mechanism paired with a wrong consequence*.
 Three specific controls were applied because of it:
 
-- **`DuplicateBlock` is honoured.** Duplicati records additional copies of a block in
+- **`DuplicateBlock` is honored.** Duplicati records additional copies of a block in
   `DuplicateBlock` (7,007,336 rows here). A block whose primary `Block.VolumeID` is missing may still
   be readable from a surviving volume. Ignoring this over-reports damage. The first run of the
   analysis did ignore it and produced an **upper bound**; the figures in §4 are from the corrected
@@ -334,7 +334,7 @@ to a single block and would be 407. The value was preserved; only the IV was ref
   `Status: "Waiting"`; they act only on *running* tasks. The queue is in-memory and dies with the
   process. It is a **deferred** hazard, not an imminent one: while volumes are missing and
   `bb634e17…` sits in `Uploading`, every backup aborts during pre-flight `RemoteListAnalysis` before
-  reaching retention or compact. The risk materialises only if the Recreate ever completes, which
+  reaching retention or compact. The risk materializes only if the Recreate ever completes, which
   would rebuild a database consistent with the destination and let pre-flight pass.
 - **Auto-compact is on and retention is active.** Neither `--no-auto-compact` nor any override is
   present in the job's seven settings. Per the predecessor handoff §8.4, the first backup after

@@ -30,7 +30,7 @@ In scope:
 - Interaction between the new security controls and the replay / resume
   protocol (GAP-WS-13), the `server_instance_id` UUID, and the sequence
   number envelope
-- Threat modelling for browser → canopy, canopy adapter → cascor, and
+- Threat modeling for browser → canopy, canopy adapter → cascor, and
   browser → cascor (demo / direct-connect topologies)
 
 Out of scope (owned by other R0 agents):
@@ -339,14 +339,14 @@ WebSocket directly to cascor (bypassing canopy). In that case:
 - cascor cannot use canopy's cookie session, so it falls back to the
   existing `X-API-Key` pattern via subprotocol (see §4.2 for the "header
   in subprotocol" trick).
-- The CSRF first-frame pattern still applies for defence in depth.
+- The CSRF first-frame pattern still applies for defense in depth.
 
 ---
 
 ## 4. Recommended controls
 
 Each control maps to one or more M-SEC-NN identifiers from §2.9.2. Where
-this proposal adds a new control, it is labelled **M-SEC-10+** and flagged
+this proposal adds a new control, it is labeled **M-SEC-10+** and flagged
 for reviewer awareness.
 
 ### 4.1 Origin header validation
@@ -444,11 +444,11 @@ any control action is accepted. Two-layer model:
    HttpOnly; Secure; SameSite=Strict; Path=/
    ```
 
-   `SameSite=Strict` is the second-line defence against CSWSH (the
+   `SameSite=Strict` is the second-line defense against CSWSH (the
    first being Origin validation). Browsers refuse to send
    `SameSite=Strict` cookies on cross-origin WebSocket upgrades, so the
    CSWSH request loses its credentials and is rejected at the auth
-   layer even if Origin validation is misconfigured. Defence in depth.
+   layer even if Origin validation is misconfigured. Defense in depth.
 
 2. **CSRF first-frame check** (post-accept): within 5 seconds of accept
    (see M-SEC-04 auth-timeout), the client MUST send its first frame:
@@ -1511,7 +1511,7 @@ existing IDs.
 ## 10. Self-audit log
 
 First pass of the draft produced §1-9 and a planning notes section
-(previously labelled §10). This self-audit captures the planning
+(previously labeled §10). This self-audit captures the planning
 section's findings, applies them as Edits, and records what changed.
 
 ### 10.1 Coverage check — every M-SEC identifier

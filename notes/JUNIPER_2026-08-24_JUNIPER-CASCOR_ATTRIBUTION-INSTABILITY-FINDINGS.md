@@ -56,7 +56,7 @@ that swaps could not have been recorded either way. This is the same shape as th
 finding: the question is unanswerable from the archive, and the honest response is to say so
 rather than to read absence as a negative.
 
-Everything below is therefore **behavioural inference**, and is labelled as such.
+Everything below is therefore **behavioral inference**, and is labeled as such.
 
 ---
 
@@ -134,7 +134,7 @@ produce it either.
 
 **Attribution is not misbehaving here — it is correctly tracking a network whose training set
 changed.** Per §2 this cannot be confirmed from the files, so it is stated as the reading the
-behaviour supports, not as established provenance.
+behavior supports, not as established provenance.
 
 ### 3.4 `846587fb` — marginal, and the honest answer is "not settled"
 
@@ -165,8 +165,8 @@ the bar, and one snapshot is not enough to call it either way. **Recorded as unr
 `5af596ef` at 4 units scores **1.000 on gaussian and 1.000 on moon** — both structurally
 unattributable (cross-dataset floor 1.000) — and is attributed to **circles at 0.840**.
 
-The known behaviour was that gaussian "can never be an ANSWER". The failure mode is the
-neighbouring one: because an unattributable dataset can never win, **the attribution falls
+The known behavior was that gaussian "can never be an ANSWER". The failure mode is the
+neighboring one: because an unattributable dataset can never win, **the attribution falls
 through to a lower-scoring runner-up instead of to a refusal**. A network that scores a perfect
 1.000 on moon should not be recorded as circles on 0.840.
 
@@ -187,7 +187,7 @@ across three nulls).
 
 **Suggested guard, not implemented here**: when a snapshot's best raw score belongs to a dataset
 whose floor is ≥1.000, the honest verdict is `indeterminate` — "it behaves most like something I
-cannot test for" — rather than attribution to the runner-up. That is a behaviour change to
+cannot test for" — rather than attribution to the runner-up. That is a behavior change to
 `adjudicate` and wants its own change, its own regression test, and a decision about whether it
 should also apply when the unattributable dataset merely ties.
 

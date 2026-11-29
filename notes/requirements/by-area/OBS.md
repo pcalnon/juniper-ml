@@ -332,7 +332,7 @@ Recommend Option A: Email-via-Gmail SMTP for both (use existing SOPS-encrypted c
 **Sources**:
 - `juniper-cascor/notes/history/PRE-DEPLOYMENT_ROADMAP.md` (lines 715-743)
 
-### JR-DEP-OBS-005 — Define and catalogue 5 user-facing and 8 internal-supporting SLO/SLI targets for the Juniper observability stack.
+### JR-DEP-OBS-005 — Define and catalog 5 user-facing and 8 internal-supporting SLO/SLI targets for the Juniper observability stack.
 
 **Status**: shipped  **Priority**: P1  **Category**: OBS  **Owner**: dep
 

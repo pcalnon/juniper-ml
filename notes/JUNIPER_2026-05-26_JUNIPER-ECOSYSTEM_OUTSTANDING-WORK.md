@@ -114,7 +114,7 @@ This document captures **only what is still open or deferred** as of writing. It
 | `juniper-doc-tools` 0.1.1 patch + §5 drift-detection guard rails | [[juniper-doc-tools-pypi-plan]] | Bug or new requirement |
 | gitleaks Node24 override removal (7 repos) | [[gitleaks-node24-override-followup]] | Upstream releases v2.3.10+ on Node 24 |
 | `JUNIPER_2026-05-21_JUNIPER-ML_META-PACKAGE-EXTRAS-REQUIREMENTS.md` JR-ML-* ID assignment | (none) | Next snapshot refresh pass |
-| Async-route audit centralised deny-list | [[async-route-audit-complete]] | Optional, no urgency |
+| Async-route audit centralized deny-list | [[async-route-audit-complete]] | Optional, no urgency |
 
 ---
 

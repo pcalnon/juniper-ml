@@ -21,7 +21,7 @@ source, not by re-reading a report of it.** In the 2026-08-29/30 juniper-canopy 
 | "both signals ride as `State`"                                                    | a peer checking the callback SIGNATURE, not the prose about it | the prose had been read completely and carefully                          |
 | a PR watcher declaring a suite terminal mid-run                                   | comparing its verdict against the shared waiter                | it had shipped, reviewed, one PR earlier                                  |
 
-The common shape is **a correct local reading generalised past the evidence actually examined**.
+The common shape is **a correct local reading generalized past the evidence actually examined**.
 Review of the *writing* does not catch it, because the writing is internally consistent. Only
 re-derivation from the artifact catches it.
 
@@ -94,7 +94,7 @@ Pool size and iteration count scale with **uncertainty × criticality**. Both ax
 - the finding is **convenient** — it confirms what the author already believed.
 
 **De-escalator, and only this one:** the result has been independently reproduced end-to-end by a
-different instrument. Nothing else reduces required rigour — not confidence, not seniority, not how
+different instrument. Nothing else reduces required rigor — not confidence, not seniority, not how
 carefully the prose was written.
 
 ---
@@ -125,7 +125,7 @@ point is not evidence (§2 Lane A).
 The orchestrating agent does not average opinions. It:
 
 1. **Separates measurement disputes from interpretation disputes.** A disagreement about *what the
-   artifact says* is settled by opening the artifact. Only interpretation disputes need judgement.
+   artifact says* is settled by opening the artifact. Only interpretation disputes need judgment.
 2. **Re-derives anything load-bearing that only one agent reports.** A lone finding is a lead, not a
    fact. This is the step that catches a confidently wrong agent — and agents are confidently wrong
    often enough that the ecosystem has a standing note about it (`E2E finding mechanisms are
@@ -146,11 +146,11 @@ Recorded so that the process is not trusted more than it earns.
 - **Outsourced assertion.** Accepting a reviewer's correction without re-deriving it. Mitigation: §5.2.
 - **Confident wrongness.** An agent reports a mechanism that does not exist. Mitigation: §5.2, plus
   preferring findings that name a file, line, or command over findings that narrate.
-- **Review theatre.** Running the pool and then writing the conclusion you already had. Mitigation: a
+- **Review theater.** Running the pool and then writing the conclusion you already had. Mitigation: a
   round that changes nothing must be recorded as such — and if no round ever changes anything, the
   prompts are asking for confirmation, not refutation.
 - **Cost.** This is expensive and is meant to be. Do not apply the top-right cell to routine work; the
-  matrix exists to keep rigour proportionate.
+  matrix exists to keep rigor proportionate.
 
 ---
 

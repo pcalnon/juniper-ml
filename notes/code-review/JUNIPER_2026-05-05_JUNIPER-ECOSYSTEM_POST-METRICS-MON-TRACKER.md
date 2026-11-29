@@ -317,7 +317,7 @@ User direction (2026-05-06): **wire, do NOT remove**.
 1. Locate juniper-data's dataset cache layer. Most likely candidate: `juniper_data/data/cached_store.py` or a similar module behind the dataset-store abstraction. Verify by grep'ing for `cached_store`, `CachedStore`, `dataset.*cache`.
 2. At every cache mutation site (insert, evict, clear, batch update), call `set_datasets_cached(len(self._cache))` (or whatever the count-of-cached-datasets accessor is on the cache class).
 3. Add unit tests covering at least: insert advances the gauge, evict decreases it, post-clear the gauge reads 0.
-4. The metric is unlabelled (single series) per the helper signature `set_datasets_cached(n: int)`.
+4. The metric is unlabeled (single series) per the helper signature `set_datasets_cached(n: int)`.
 
 **Verification — closed when:** the cache mutation tests assert gauge values match `len(cache)` after each operation, and the closing PR cites the cache-layer files touched.
 
@@ -348,7 +348,7 @@ User direction (2026-05-06): **wire, do NOT remove**.
    - "Worker heartbeat freshness" → `juniper_cascor_worker_heartbeat_age_seconds{worker_id}` (timeseries by worker)
    - "Worker GPU utilization" → `juniper_cascor_worker_gpu_utilization_pct{worker_id}`
    - "Worker recent task duration p50/p95" → `juniper_cascor_worker_recent_task_duration_seconds_p{50,95}{worker_id}`
-   - "Pending tasks / queue depth" → `juniper_cascor_pending_tasks` (unlabelled)
+   - "Pending tasks / queue depth" → `juniper_cascor_pending_tasks` (unlabeled)
 3. Bump `version:` field on each touched dashboard from 3 → 4.
 4. `jq empty` validation on each touched JSON file.
 5. promtool-validate the new PromQL expressions via the synthetic-rules-file pattern established in juniper-deploy#46.

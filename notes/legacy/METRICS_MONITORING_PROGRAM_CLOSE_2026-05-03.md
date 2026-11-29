@@ -4,7 +4,7 @@
 
 **Project:** Juniper ML (cross-repo program)
 **File Name:** `notes/code-review/METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`
-**Description:** Final closure document for the METRICS-MON observability program. Summarises all five phases (R1–R5) at the program level, captures cross-cutting outcomes, records production posture, and carries forward residual follow-ups that survived program close.
+**Description:** Final closure document for the METRICS-MON observability program. Summarizes all five phases (R1–R5) at the program level, captures cross-cutting outcomes, records production posture, and carries forward residual follow-ups that survived program close.
 **Author:** Paul Calnon
 **Version:** v1.0.0
 **License:** MIT
@@ -16,7 +16,7 @@
 ---
 
 
-> **STATUS 2026-05-05: COMPLETED — archived to `notes/legacy/`.** The METRICS-MON observability program closed 2026-05-03 (program-close note: `METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`, juniper-ml#192). All in-flight items this doc tracks are terminal (shipped, deferred-with-link, or formally cancelled). Residual follow-ups from program close are tracked in `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). This doc is preserved for historical reference; do not edit.
+> **STATUS 2026-05-05: COMPLETED — archived to `notes/legacy/`.** The METRICS-MON observability program closed 2026-05-03 (program-close note: `METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`, juniper-ml#192). All in-flight items this doc tracks are terminal (shipped, deferred-with-link, or formally canceled). Residual follow-ups from program close are tracked in `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). This doc is preserved for historical reference; do not edit.
 
 ---
 
@@ -47,10 +47,10 @@ observability discipline. The program ran from the roadmap's authoring date
 - **Best-practice / ergonomic improvements** — histogram bucket rationales,
   data-client request-id propagation, worker training-loop heartbeat fields,
   POST cache-hit observability counter, structured-WARNING test for
-  unrecognised WS frames.
-- **SLO catalogue + dashboards + burn-rate alerts** — 5 user-facing primary
+  unrecognized WS frames.
+- **SLO catalog + dashboards + burn-rate alerts** — 5 user-facing primary
   SLIs + 8 internal-supporting SLIs, refreshed Grafana dashboards on each of
-  the 4 existing JSON files, MWMBR burn-rate alerts derived from the catalogue.
+  the 4 existing JSON files, MWMBR burn-rate alerts derived from the catalog.
 
 **Phase outcome at a glance:**
 
@@ -58,7 +58,7 @@ observability discipline. The program ran from the roadmap's authoring date
 - **R2** (cross-repo unification) — ✅ COMPLETE 2026-04-30
 - **R3** (test-coverage gap closure) — ✅ COMPLETE 2026-05-01
 - **R4** (best-practice / ergonomic) — ✅ COMPLETE 2026-05-02
-- **R5** (SLO catalogue + scrape + dashboards + alerts) — ✅ COMPLETE 2026-05-03
+- **R5** (SLO catalog + scrape + dashboards + alerts) — ✅ COMPLETE 2026-05-03
 
 **Final delta (counted from `gh pr list ... --search "metrics" --state merged`
 plus phase-explicit PRs not bearing the keyword):**
@@ -236,7 +236,7 @@ simultaneously) and from R3.4 collapsing into a doc-only audit closure.
 
 **Surprises during execution:** four of the seven sub-tracks (R3.1, R3.2,
 R3.6, R3.7) surfaced **new** observability gaps — R4.5 (POST cache-hit), R4.6
-(data-client request-id), R4.7 (worker unrecognised-frame log test), and the
+(data-client request-id), R4.7 (worker unrecognized-frame log test), and the
 Wave 0 fix-main-first scope. R3.7 also surfaced that the prior R3.3 agent
 **read a stale checkout** of juniper-canopy and incorrectly believed
 `_create_metrics_panel` was still in production code. The lesson:
@@ -290,7 +290,7 @@ that R3 surfaced (R4.5–R4.7).
   propagates `juniper_observability.request_id_var` as outbound `X-Request-ID`.
   Best-effort: ImportError + LookupError silently no-op. Caller-supplied
   headers always win. New `[observability]` extra for standalone users.
-- **R4.7 — cascor-worker unrecognised-frame log emission test**
+- **R4.7 — cascor-worker unrecognized-frame log emission test**
   (juniper-cascor-worker#42). Single test in
   `test_worker_agent.py::TestMessageLoopDispatch` covering the unknown-type
   branch of `_message_loop`. caplog-asserts the structured WARNING fires with
@@ -314,7 +314,7 @@ re-bucket flags were always going to land in R5.1b.
 
 ---
 
-### Phase R5 — SLO/SLI catalogue + scrape config + dashboards + alerting (✅ COMPLETE on 2026-05-03)
+### Phase R5 — SLO/SLI catalog + scrape config + dashboards + alerting (✅ COMPLETE on 2026-05-03)
 
 R5 was the production-observability deliverable. The phase closed with
 **3 Wave 1 PRs in parallel + 2 Wave 2 PRs serial + 3 fixup PRs + this
@@ -342,7 +342,7 @@ program-close**.
   training-loop fields panels; `juniper-data.json` gains the R4.5 POST
   cache-hit panel; `juniper-overview.json` gains an SLO burn-rate headline
   tile keyed off the R5.4 alert expressions.
-- **R5.1 — SLO catalogue** (juniper-deploy#48). New
+- **R5.1 — SLO catalog** (juniper-deploy#48). New
   `juniper-deploy/notes/SLO_CATALOG_2026-05-03.md`: 5 user-facing primary
   SLIs (canopy dashboard availability + render latency, cascor train-job
   success + train-step p95, juniper-data POST availability) + 8
@@ -365,7 +365,7 @@ alerts couldn't fire without the underlying counters existing).
 
 **Three Wave 2 fixup PRs after R5.1/R5.4 review** (juniper-deploy#49,
 juniper-deploy#51): SLI 3.4 rename to "train-epoch p95" (granularity
-acknowledgement), SLO catalog §3.3 label-set re-align (`outcome` →
+acknowledgment), SLO catalog §3.3 label-set re-align (`outcome` →
 `status` to match as-shipped), throttle-comment line-number correction,
 alertmanager `tickets` receiver added (with placeholder note).
 
@@ -407,12 +407,12 @@ note.
 | juniper-cascor | 7 | 4 | 2 | 13 |
 | juniper-canopy | 5 | 1 | 3 | 9 |
 | juniper-data | 5 | 1 | 1 | 7 |
-| juniper-cascor-worker | 1 (unrecognised-frame log gauge via heartbeat) | 0 | 3 (heartbeat fields) | 4 |
+| juniper-cascor-worker | 1 (unrecognized-frame log gauge via heartbeat) | 0 | 3 (heartbeat fields) | 4 |
 | juniper-data-client | 0 (hook-only; canopy emits) | 0 | 0 | 0 |
 | **TOTAL** | **18** | **6** | **9** | **33** |
 
 (Counts include the R4.5 POST cache-hit counter, the R5.4-pre training
-counters, the R2.2 unrecognised-frames counter, the R1.1 `_unmatched`
+counters, the R2.2 unrecognized-frames counter, the R1.1 `_unmatched`
 counter, and every R4.4 heartbeat field surfaced via cascor's `/v1/workers`.)
 
 ### 3.2 Cardinality discipline outcome
@@ -467,7 +467,7 @@ producer cannot drift from the schema without breaking its own startup.
 
 What an SRE / ops engineer should now know:
 
-### 4.1 SLO catalogue
+### 4.1 SLO catalog
 
 **Location:** `juniper-deploy/notes/SLO_CATALOG_2026-05-03.md` (juniper-deploy
 repo, juniper-deploy#48 + fixup #49 + #51).
@@ -480,12 +480,12 @@ repo, juniper-deploy#48 + fixup #49 + #51).
   - 3.3 — cascor train-job success ratio (`status ∈ {success, failure,
     cancelled}`)
   - 3.4 — cascor **train-epoch** p95 (renamed from train-step in fixup #49;
-    granularity acknowledgement; mini-batch follow-up tracked separately)
+    granularity acknowledgment; mini-batch follow-up tracked separately)
   - 5.x — juniper-data POST availability
 - **8 internal-supporting SLIs** (graphed only; route to log-only severity):
   worker heartbeat freshness, queue depth saturation, cascor broadcast
   fan-out, cascor command_handler latency, juniper-data POST cache-hit ratio,
-  juniper-canopy data-client error rate, juniper-cascor unrecognised-frames
+  juniper-canopy data-client error rate, juniper-cascor unrecognized-frames
   rate, juniper-data dataset access tally.
 
 **Targets:** all marked **"initial — to revisit after 30-day soak"**. Do
@@ -538,7 +538,7 @@ every R1–R5 metric across the 3 servers + cascor-worker `/v1/health` (added
 in #47).
 
 **ServiceMonitor CRDs:** `juniper-deploy/k8s/helm/<service>/templates/`
-(per-service). Covers the 3 servers; targets parameterised via the existing
+(per-service). Covers the 3 servers; targets parameterized via the existing
 helm chart values. (Worker scrape via cascor's `/v1/workers` aggregation — no
 direct scrape because workers are dynamic.)
 
@@ -579,7 +579,7 @@ the cascor training counters work:
    no inner `for batch in dataloader:` loop anywhere outside test code. The
    output-layer loop (`cascade_correlation.py:1638`) and the candidate-unit
    loop (`candidate_unit.py:564`) both run `for epoch in range(epochs):` with
-   one full-batch forward + backward + optimiser step per epoch.
+   one full-batch forward + backward + optimizer step per epoch.
 2. **The 25-epoch throttle.** The lifecycle callback fires only on
    `epoch % 25 == 0 or epoch == epochs - 1` (line 1655), so the R5.4-pre
    histogram observes per-25-epochs at worst, not per-epoch.
@@ -664,7 +664,7 @@ workflow scaling cleanly; see §5.5.
 
 ### 5.5 Worktree workflow validation
 
-The centralised `worktrees/` pattern + agent-spawned worktrees scaled
+The centralized `worktrees/` pattern + agent-spawned worktrees scaled
 cleanly **even when 3 sub-tracks ran in parallel against the same repo**
 (juniper-canopy during R4: #215 + #216 + #218 in flight simultaneously
 against three feature branches). No CWD-trap incidents post-V2 cleanup
@@ -672,7 +672,7 @@ procedure. No stale worktree accumulation — every closed sub-track cleaned
 up its worktree on merge.
 
 The only operational friction was when an agent's cwd reset between bash
-calls; that resolved once agent prompts standardised on absolute paths.
+calls; that resolved once agent prompts standardized on absolute paths.
 
 ---
 
@@ -740,7 +740,7 @@ to `experimental: false`.)
 - **juniper-cascor#143** / **juniper-canopy#178** / **juniper-data#49**
   (R1.1 cardinality bound). The 3-PR fan-out that established the
   cardinality-discipline pattern reused throughout.
-- **juniper-deploy#48** — SLO catalogue (R5.1). Single source of truth for
+- **juniper-deploy#48** — SLO catalog (R5.1). Single source of truth for
   every alert and dashboard panel that ships afterward.
 - **juniper-deploy#50** — burn-rate alerts (R5.4). Operationally
   load-bearing; on-call now reads alerts from this file.
@@ -755,7 +755,7 @@ to `experimental: false`.)
 
 ---
 
-## 8. Acknowledgements
+## 8. Acknowledgments
 
 The program ran as a single-author effort over 9 days with extensive
 agent-assisted execution. Two patterns earned the bulk of the productivity
@@ -768,7 +768,7 @@ win:
   compression.
 - **Wave-based parallel PR cadence.** Multiple PRs in flight against
   different repos (and occasionally against the same repo) was the standard
-  mode of execution. The centralised worktrees + V2 cleanup procedure made
+  mode of execution. The centralized worktrees + V2 cleanup procedure made
   this safe; no CWD-trap incidents and no stale worktree accumulation.
 
 What did not earn its keep: pre-flight estimates of engineer-days for

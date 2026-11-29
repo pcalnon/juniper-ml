@@ -93,7 +93,7 @@ nested `tmp/` package or fixture directory stays tracked; check the repo for one
 
 ### 4.2 `TMPDIR` for programs: the launcher and a SessionStart hook
 
-`tempfile`, `mktemp`, pytest's `tmp_path`, node and most other programs honour `TMPDIR`. Two layers set it:
+`tempfile`, `mktemp`, pytest's `tmp_path`, node and most other programs honor `TMPDIR`. Two layers set it:
 
 - **`scripts/wake_the_claude.bash`** (the juniper-ml launcher) exports `TMPDIR`, `TMP` and `TEMP` before it starts
   `claude`: the PRIMARY checkout's `tmp/` of the Juniper repo the session starts in, else juniper-ml's own. A repo
@@ -127,7 +127,7 @@ checkout's `tmp/`, or under `~/.local/state/`:
   older checkouts defaulted to (`/tmp/juniper-e2e` and `${TMPDIR}/juniper-e2e`): over-protection is its documented
   safe direction. It exits 1, reaping nothing, when it cannot resolve the default.
 - `util/experiment_stack.bash` keeps its lock root in `XDG_RUNTIME_DIR`, and without one falls back to juniper-ml's
-  primary `tmp/juniper-experiments`, which every worktree shares, so the locks still serialise launchers.
+  primary `tmp/juniper-experiments`, which every worktree shares, so the locks still serialize launchers.
 - `util/ad-hoc/2026-09-04_canopy_verify_instance.bash` defaults its run dir to the isolated stack's.
 - `util/host_state_probe.bash` and `util/headless_signing_preflight.bash` make their per-run scratch directory under
   `TMPDIR`, else the checkout's `tmp/`. They derive it from their own path because neither may run `git` for it.

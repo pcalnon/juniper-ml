@@ -55,7 +55,7 @@ point of this brief:
 
 ## 4. What the evidence shows that #7's framing predates
 
-**The harm #7 hedges against has largely not materialised.** #7 asks whether to try another
+**The harm #7 hedges against has largely not materialized.** #7 asks whether to try another
 carrier because facts might become unreachable. Measured on the 43-row corpus:
 
 | | |

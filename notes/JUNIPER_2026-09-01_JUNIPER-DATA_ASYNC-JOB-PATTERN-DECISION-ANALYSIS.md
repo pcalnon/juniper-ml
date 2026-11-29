@@ -8,7 +8,7 @@
 
 Supports the open defect-register row `APD-DATA-018` ("No async job pattern — generation runs
 inside the request"), primer anchor 3853. Written because the row's one-line summary understates
-both the problem and the remedies, and because the primer frames it as a **judgement call** rather
+both the problem and the remedies, and because the primer frames it as a **judgment call** rather
 than a defect with a known fix.
 
 Everything in §1 was verified in source or measured on 2026-09-01. Claims that are inferred rather
@@ -137,7 +137,7 @@ Three findings, and they do not point the same way:
 2. **Caching helps `equities` enormously and `mnist` barely.** equities warm is **44× faster**
    (12.03 → 0.27 s) because its cost is fetching. mnist warm is **1.3×** faster (26.98 → 20.54 s)
    because its cost is *decoding* 70 000 images, which no fetch cache avoids. Any remedy built
-   around warming must not be assumed to generalise across Class B.
+   around warming must not be assumed to generalize across Class B.
 3. **`mnist` is the dangerous middle case.** It fits the budget — at 68 % of it warm, 90 % cold.
    That is not headroom, it is a coin flip against network variance, and it will read as an
    intermittent failure rather than a capacity limit.
@@ -172,7 +172,7 @@ number was real; what it measured was not what it appeared to measure.
 
 **A caveat that matters for reading the `equities` default row.** The ~2017 s figure is *arithmetic*
 (4.01 s × 503), not observed: measuring the default would mean ~1000 SEC requests for a number that
-extrapolates from three, which the SEC fair-access policy the generator already honours
+extrapolates from three, which the SEC fair-access policy the generator already honors
 (`_SEC_UA`, `generators/equities/generator.py:70`) does not invite. The 60.4 s throttle floor,
 by contrast, is exact — it follows from a constant.
 
@@ -189,7 +189,7 @@ columns, cold (there is no fetch to warm, and a re-read would be served by the p
 Near-linear at **~0.023 ms/row**, crossing the 30 s budget at **~1.31 million rows (~225 MB)** —
 a large but entirely ordinary ML dataset, so the crossover is reachable rather than theoretical.
 Nothing caps it: `CsvImportParams` has no row or byte limit, the only settings-level control is
-`import_dir` (a traversal guard), and `_load_csv` materialises the whole file into a `list[dict]`
+`import_dir` (a traversal guard), and `_load_csv` materializes the whole file into a `list[dict]`
 before conversion — so **memory scales with file size too**, not just time.
 
 **It does not restore the case for Option 4, and the reason is a distinction worth keeping.**
@@ -299,7 +299,7 @@ the job reports a terminal state and yields the `dataset_id`.
     patterns worse than the synchronous one they replaced.
   - **Orphaned jobs.** A worker that dies mid-generation leaves a job `running` forever unless
     there is a lease/heartbeat.
-  - **Two ways to do the same thing.** If POST keeps its synchronous behaviour for Class A and
+  - **Two ways to do the same thing.** If POST keeps its synchronous behavior for Class A and
     gains a 202 for Class B, the API now has a mode switch that clients must branch on — exactly
     the "clients pay interest on a server-side decision" shape `APD-CCLIENT-008` was.
   - **Retention.** Job records outlive their datasets unless expired; nothing does that today.
@@ -318,7 +318,7 @@ the job reports a terminal state and yields the `dataset_id`.
 
 ### Option 4 — Hybrid: synchronous by default, `202` only when it is needed
 
-Keep the current behaviour, and return `202` only when the request is predicted to be slow — by
+Keep the current behavior, and return `202` only when the request is predicted to be slow — by
 generator class, by an explicit `prefer: respond-async` request header, or by both.
 
 - **Strengths.** Pays the cost only where the benefit exists. Class A keeps its one-round-trip
@@ -366,7 +366,7 @@ located the cost in a **default value**, not in the request/response shape.
   say, 8 symbols — under the crossover computed in §1.6. It also converts an unbounded default into
   a bounded one, which is the same discipline Class A already enforces through `le=` validation and
   which the primer treats as the baseline expectation.
-- **Weaknesses.** Changes behaviour for anyone relying on the current default, silently returning a
+- **Weaknesses.** Changes behavior for anyone relying on the current default, silently returning a
   smaller dataset unless the cap is loud. Does nothing for `mnist`, whose cost is decoding rather
   than breadth. (It also does nothing for `arc_agi`, but `arc_agi` no longer needs anything — see
   the correction in §1.6.)
@@ -398,7 +398,7 @@ cheap options no longer cover the whole problem.
   it is no longer a candidate remedy for the tail.
 - **Option 2 (warming) is stronger than drafted for `equities` and weaker for `mnist`** — 44× versus
   1.3×. It cannot be described as a Class B remedy; it is an *equities* remedy that happens to
-  generalise to fetch-dominated generators.
+  generalize to fetch-dominated generators.
 - **Option 6 (bound the default fan-out) did not exist before measuring** and is now the single
   highest value-per-unit-effort change, because §1.6 located the headline cost in a default value
   rather than in the request shape.

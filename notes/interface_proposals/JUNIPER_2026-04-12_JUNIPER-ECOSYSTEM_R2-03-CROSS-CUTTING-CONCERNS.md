@@ -556,7 +556,7 @@ A contract test verifies that two independent components agree on a wire-level o
 
 ### 8.1 Definition
 
-Runbooks, PR descriptions, changelog entries, threat-model acknowledgements, architecture diagrams, and post-mortem templates are deliverables. They are not "nice to haves." Every phase produces a fixed set of documentation artifacts. The inventory is enforced by PR template + CODEOWNERS + CI checks where applicable.
+Runbooks, PR descriptions, changelog entries, threat-model acknowledgments, architecture diagrams, and post-mortem templates are deliverables. They are not "nice to haves." Every phase produces a fixed set of documentation artifacts. The inventory is enforced by PR template + CODEOWNERS + CI checks where applicable.
 
 ### 8.2 R1 inputs
 
@@ -593,7 +593,7 @@ Runbooks, PR descriptions, changelog entries, threat-model acknowledgements, arc
 
 3. **PR description template** enforces:
    - **Related IDs**: GAP-WS-NN, M-SEC-NN, RISK-NN must appear
-   - **Threat-model acknowledgement**: one-line for security-touching files
+   - **Threat-model acknowledgment**: one-line for security-touching files
    - **Kill switch name**: if introducing one
    - **Observability addition**: list of new metrics
    - **Rollback instructions**: one line reference to the phase rollback runbook

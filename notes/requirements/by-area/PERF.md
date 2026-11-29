@@ -350,7 +350,7 @@ Use asyncio.sleep() or defer via callback scheduling instead.
 
 Replace serial fan-out in `WebSocketManager.broadcast()` with per-client pump tasks + bounded queues.
 Per-client `asyncio.Queue` bounded at 256 (configurable via `Settings.ws_per_client_queue_size`).
-Per-client `_pump_task` created on connect, cancelled on disconnect.
+Per-client `_pump_task` created on connect, canceled on disconnect.
 Policy dispatch: `drop_oldest_progress_only` (default) drops oldest progress events (metrics, candidate_progress);
 closes 1013 for state-bearing events (state, topology, cascade_add, connection_established).
 `block` (legacy): synchronously blocks broadcast until queue drains.

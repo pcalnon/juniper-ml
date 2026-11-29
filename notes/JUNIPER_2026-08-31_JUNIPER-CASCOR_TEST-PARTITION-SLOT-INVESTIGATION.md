@@ -68,7 +68,7 @@ result from the live metrics endpoint. Its own docstring confirms the intent: *"
 `_metrics_lock` so the forward pass does not extend that critical section (which `get_metrics` also
 takes)."*
 
-`grep` for a post-training finalisation hook (`_on_training_complete`, `_finalize`, …) returns only a
+`grep` for a post-training finalization hook (`_on_training_complete`, `_finalize`, …) returns only a
 WebSocket broadcast at `:1424`. **There is no compute-final-metrics step.**
 
 So the design's *"touched exactly once, after training completes"* has **no existing mechanism to
@@ -123,7 +123,7 @@ honest even before any contract work begins.
   did not attempt a design for the end-of-training step, nor determine where it should be triggered
   (training-thread completion, the lifecycle state machine, or the `training_complete` broadcast at
   `:1424`).
-- **Runtime behaviour.** No code was executed and no test was run. Every claim is read from source
+- **Runtime behavior.** No code was executed and no test was run. Every claim is read from source
   at `da262a76`.
 - **The CLI arm.** This traces the *service* tier only. `spiral_problem.py`'s CLI path has its own
   ingress and is out of scope here (design decision 5, plan Chunk 6).

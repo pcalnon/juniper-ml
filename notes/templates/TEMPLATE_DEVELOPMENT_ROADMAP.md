@@ -124,7 +124,7 @@ For detailed implementation plans, see:
 | In Progress | Currently being worked on                  |
 | Planned     | Scheduled for future implementation        |
 | Deferred    | Postponed to a later phase or version      |
-| Cancelled   | No longer planned                          |
+| Canceled   | No longer planned                          |
 
 ### Priority Legend
 

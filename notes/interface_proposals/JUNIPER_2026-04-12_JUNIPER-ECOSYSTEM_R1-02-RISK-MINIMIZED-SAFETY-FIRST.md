@@ -532,7 +532,7 @@ R0-04 §5.1 correctly defaults unknown keys to REST with a WARNING log. Safety-f
 
 **Kill switch**: none needed (test-only + doc phase).
 
-**Abandon trigger**: if the audit finds a consumer that relies on the nested format silently, the audit output is expanded to catalogue the consumer and defer removal. Never remove the format based on an incomplete audit.
+**Abandon trigger**: if the audit finds a consumer that relies on the nested format silently, the audit output is expanded to catalog the consumer and defer removal. Never remove the format based on an incomplete audit.
 
 ### 7.6 Phase I — Asset cache busting
 
@@ -746,7 +746,7 @@ R0-05 §10.4 lists load tests as "recommended but optional." Safety-first elevat
 
 R0-05 §7 lists per-M-SEC tests. Safety-first adds:
 
-- **Threat-model review gate**: any PR touching `juniper-cascor/src/api/websocket/*.py`, `juniper-canopy/src/main.py`, or `juniper-canopy/src/backend/ws_security.py` must include a one-line threat-model acknowledgement in the PR description. Enforced by a GitHub PR template rule or a CODEOWNERS rule.
+- **Threat-model review gate**: any PR touching `juniper-cascor/src/api/websocket/*.py`, `juniper-canopy/src/main.py`, or `juniper-canopy/src/backend/ws_security.py` must include a one-line threat-model acknowledgment in the PR description. Enforced by a GitHub PR template rule or a CODEOWNERS rule.
 
 - **Kill-switch verification tests** (new): for every kill switch in §8 above, a test that flips the switch, observes the expected metric move, flips it back, observes the reverse. Runs in `security` lane.
 
@@ -1010,7 +1010,7 @@ Every GAP-WS-NN mentioned in the source doc has a phase assignment: yes (inherit
 
 **Issue 3**: The initial draft's §5.6 Phase B acceptance gate had AC-21 through AC-28 but AC-29 (monotonic seq in store) was a late addition. Verified AC-29 is cheap (a `dash_duo` assertion), added it properly.
 
-**Issue 4**: §9.4 disaster recovery for Phase B-pre-b was initially lacking. Added the "kill switch is broken" scenario because it's the worst case and deserves explicit acknowledgement.
+**Issue 4**: §9.4 disaster recovery for Phase B-pre-b was initially lacking. Added the "kill switch is broken" scenario because it's the worst case and deserves explicit acknowledgment.
 
 **Issue 5**: The `WSSeqCurrentStalled` alert was mentioned only in §2.4 but not tied to a RISK. Added to RISK-14 (§11).
 

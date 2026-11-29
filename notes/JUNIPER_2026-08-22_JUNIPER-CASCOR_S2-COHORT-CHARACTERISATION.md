@@ -1,4 +1,4 @@
-# S-2 — characterising the March–April 2026 snapshot cohort
+# S-2 — characterizing the March–April 2026 snapshot cohort
 
 **Project**: Juniper — CLI test/validation/experimentation program
 **Sub-Project**: juniper-cascor / juniper-ml
@@ -8,7 +8,7 @@
 **Last Updated**: 2026-08-22
 
 **Status**: FINDINGS — **no retention policy is proposed here, and nothing was deleted.**
-S-2 asks *"is the March–April 2026 cohort of retained research value?"*. This characterises
+S-2 asks *"is the March–April 2026 cohort of retained research value?"*. This characterizes
 the cohort so that question can be answered; the answer, and any policy, is the Overtoad's
 under design §6.4.
 
@@ -95,7 +95,7 @@ join `run_id → <RUN_ROOT>/<run_id>/manifest.json → dataset_id` — but **tha
 halves**, and for this cohort neither exists: the files predate provenance, and the run
 dirs they would have joined to are gone.
 
-So the cohort's identity is not merely unrecorded, it is **unrecoverable**. Any judgement
+So the cohort's identity is not merely unrecorded, it is **unrecoverable**. Any judgment
 about it has to rest on intrinsic evidence alone.
 
 ---
@@ -133,7 +133,7 @@ register.
 - Its identity cannot be recovered — no provenance, no surviving run dirs.
 - Its architectures are uniformly small and 2-D, i.e. synthetic-generator work.
 
-**Not settled — and these are judgement calls, not measurements:**
+**Not settled — and these are judgment calls, not measurements:**
 
 - **Whether a never-grown snapshot has research value.** It is a real fitted output layer,
   but it records a run that produced no cascade. Whether that is a useful baseline or the
@@ -179,5 +179,5 @@ python util/snapshot_index.py --scan          # ~3m27s first time; append-only a
 python util/ad-hoc/2026-08-22_s2_cohort_characterisation.py
 ```
 
-Both are read-only. The characterisation reads the index, not the snapshots, so it runs in
+Both are read-only. The characterization reads the index, not the snapshots, so it runs in
 about a second.

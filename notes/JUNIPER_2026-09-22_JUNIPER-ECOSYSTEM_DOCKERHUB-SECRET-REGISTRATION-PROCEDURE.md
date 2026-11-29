@@ -180,7 +180,7 @@ workflow on every ref. Option B exposes it only to a job that names the environm
 a release tag. Both shapes keep that; they differ only in where the environment is named.
 
 **Do NOT simply reuse `pypi`.** Its `required_reviewers` + 5-minute `wait_timer` would gate every
-container publish behind manual approval — a behaviour change to a path that currently runs
+container publish behind manual approval — a behavior change to a path that currently runs
 unattended.
 
 ---
@@ -292,7 +292,7 @@ juniper-recurrence
 ```
 
 > **juniper-deploy is deliberately NOT in this list.** It publishes
-> `ghcr.io/pcalnon/juniper-deploy-test`, a containerised **test runner**, not a shipped service
+> `ghcr.io/pcalnon/juniper-deploy-test`, a containerized **test runner**, not a shipped service
 > image. Whether that belongs on Docker Hub is an open question, not an oversight — recorded in
 > §10.
 
@@ -506,7 +506,7 @@ wrong. A username stored as a variable is `vars.DOCKERHUB_USERNAME`, and
 because the token has not changed. What no check here can prove is that the value pasted into
 each of the five `DOCKERHUB_TOKEN` secrets is that token. GitHub never returns a secret's value,
 and a mis-paste passes every check in this section. It surfaces only at the first Wave 4 release.
-§5.2B step 3b's order (run the command, then copy the token) is the defence, or piping from a
+§5.2B step 3b's order (run the command, then copy the token) is the defense, or piping from a
 password-manager client, which bypasses the clipboard altogether.
 
 ---
@@ -529,7 +529,7 @@ one job to **each** of the five `publish-image.yml` files. The job:
    in the same `X.Y.Z` / `X.Y` / `latest` scheme (plan D-3).
 
 **Shape 2: Docker Hub added to the existing jobs**, with the environment named conditionally,
-once the empty-name behaviour is proven. Add to **each** file:
+once the empty-name behavior is proven. Add to **each** file:
 
 1. A second login in the **build** job (currently `Log in to GHCR`, `:131` in juniper-cascor).
 2. A second login in the **merge** job (`:287`) — **this is the one that gets forgotten.**

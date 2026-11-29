@@ -569,7 +569,7 @@ Post-backpressure, this needs to:
 6. Remove the per-client `_ClientState` entry.
 
 **Task cancellation ordering**: cancel the pump task BEFORE removing from the set. If
-we remove first, a racing `broadcast()` cannot enqueue into the soon-to-be-cancelled
+we remove first, a racing `broadcast()` cannot enqueue into the soon-to-be-canceled
 pump, but a send that was already in flight could still succeed. Not a correctness
 bug but awkward to reason about. Cancel first, cleanup second.
 
@@ -1022,7 +1022,7 @@ ship with the quick fix only. Phase E-server lands later with:
 
 - `_ClientState` dataclass.
 - Per-client `asyncio.Queue(maxsize=...)`.
-- Pump task per client, cancelled on disconnect.
+- Pump task per client, canceled on disconnect.
 - Policy matrix from §5.2 wired via `Settings.ws_backpressure_policy`.
 
 **Effort**: ~1 engineering day.
@@ -1499,7 +1499,7 @@ initial draft.
 I re-read the draft looking for:
 
 - Unclear data structures → resolved one ("pump task per client" was under-specified
-  re: lifecycle; added explicit "cancelled on disconnect" and "3-strike" semantics).
+  re: lifecycle; added explicit "canceled on disconnect" and "3-strike" semantics).
 - Missing failure modes → added §8.4 "Replay buffer overflow during a live reconnect"
   which I had not initially covered. This is a real correctness concern that deserved
   its own section.

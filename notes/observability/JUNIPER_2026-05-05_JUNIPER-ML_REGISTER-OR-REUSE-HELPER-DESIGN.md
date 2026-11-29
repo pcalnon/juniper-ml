@@ -52,7 +52,7 @@ Three production scenarios trigger the duplicate:
 2. **Module-level construction under `importlib.reload`.** Dev autoreload, live reloaders, and test harnesses that scrub `sys.modules` re-execute module body code. The second run hits a populated `REGISTRY`.
 3. **Cached lazy-init that lost its module-global cache.** Patterns like `if _foo is None: _foo = Counter(...)` work fine until a test fixture sets `_foo = None` to force re-init without unregistering from `REGISTRY` first.
 
-Production behaviour is identical: a service started once never trips this.
+Production behavior is identical: a service started once never trips this.
 The bug is exclusively a multi-construction artifact.
 
 ### 2.2 Symptom
@@ -158,7 +158,7 @@ Both implementations are correct for the failing tests they were written against
 C1. **Production-path zero-overhead.** First call must hit the same code path as `factory(name, ...)` directly — no extra branches, no lookup work, no log output.
 Services start once; the helper must not tax the happy path.
 
-C2. **Test-isolation honesty.** A test fixture that calls the helper twice with *different* args (e.g. different bucket boundaries) should produce predictable behaviour — either always-fresh or always-adopt, documented and testable.
+C2. **Test-isolation honesty.** A test fixture that calls the helper twice with *different* args (e.g. different bucket boundaries) should produce predictable behavior — either always-fresh or always-adopt, documented and testable.
 The current ambiguity ("cascor recreates, the others adopt") is itself a footgun.
 
 C3. **Optional-dependency-friendly.** `prometheus_client` is an optional runtime dep on the `[prometheus]` / `[observability]` extras.
@@ -305,7 +305,7 @@ Each PR:
   4. Verifies the consumer's full test suite is unchanged.
 
 cascor's existing `_register_or_reuse` shape (drop + recreate) maps to `register_fresh`; consumers will need to choose per call site whether they want adopt or fresh semantics.
-The default for migration is `register_or_reuse` (adopt) — that is the cheaper path and preserves samples; switch to `register_fresh` only where the call site actively relies on the discard-and-recreate behaviour.
+The default for migration is `register_or_reuse` (adopt) — that is the cheaper path and preserves samples; switch to `register_fresh` only where the call site actively relies on the discard-and-recreate behavior.
 
 **Phase 3 — Memory + close.**
 Update the four 2026-05-* memories (`project_cascor_*_2026-05-03.md`, etc.) to reference the helper as the canonical fix going forward.
@@ -332,7 +332,7 @@ Unit tests in `juniper-observability/tests/test_prometheus_helpers.py`:
    returns a fresh `Counter`; the collector is registered with REGISTRY.
 2. **Second-call adopt**: a second call with the same name returns the
    *same object* (assert by `id`), accumulated samples preserved.
-3. **Second-call args ignored**: documented behaviour — second call
+3. **Second-call args ignored**: documented behavior — second call
    with different `description` / `labels` / `buckets` returns the
    first collector unchanged. Test asserts the existing collector's
    description survives.

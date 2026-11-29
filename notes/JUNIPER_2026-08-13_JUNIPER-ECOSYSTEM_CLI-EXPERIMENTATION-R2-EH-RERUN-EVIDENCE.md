@@ -106,7 +106,7 @@ R-2 is closed: **the original E-H cascor evidence is confirmed, not superseded.*
 
 Remaining from the P4 §7 register: re-running **E-A** under R-3 (ml#1077) to obtain a
 non-degenerate cap surface — which is also the precondition **R-5** needs, since the
-service-vs-CLI comparison is meaningless until the unit budget is equalised
+service-vs-CLI comparison is meaningless until the unit budget is equalized
 (see the R-5 premise check in ml#1075). That campaign is materially heavier than E-H
 (12 cells, up to 32 units, ~4–6 GPU-hours) and should be scheduled when the card is not
 shared with a live stack.

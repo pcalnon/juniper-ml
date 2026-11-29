@@ -68,14 +68,14 @@ That separation was not visible when D2 was put to the Overtoad — the question
 implied the corpus would follow. It does not, and re-scoring the §4 rows remains unruled.
 
 **A consequence found by ml#1952 that no earlier document records:** a downward re-score
-*desensitises* the rung-3 area detector, because `pooled_miss = 1 - rate` is the Bonferroni
+*desensitizes* the rung-3 area detector, because `pooled_miss = 1 - rate` is the Bonferroni
 null (measured: area `worktrees` p 0.51675 → 0.61290), and it entrenches — consecutive
 follows needed to reopen went 3 → 10 with no new data. Any future re-scoring ruling must
 weigh that.
 
 ### D3 — `--force`, narrowly, and enforced rather than written down
 
-D1 authorises named-probe runs, and a named probe under a terminal verdict cannot run
+D1 authorizes named-probe runs, and a named probe under a terminal verdict cannot run
 without `--force`. So "never" was incompatible with D1. Scope: explicit `--probe-id`, **one
 run per invocation**, reason recorded. The default and timer paths keep refusing — which is
 what makes this narrow rather than a repeal.
@@ -83,7 +83,7 @@ what makes this narrow rather than a repeal.
 **Writing that down would not have held, and the gap is specific.** Every path refuses today
 *only* because the verdict is terminal, so `--force` is the sole way any run happens — and a
 bare `--force` dispatched `dispatch(None)`, the least-covered-first campaign D1 declined.
-The override meant to authorise **one** run re-opened the **default** one. D1 was
+The override meant to authorize **one** run re-opened the **default** one. D1 was
 unenforceable while that was true.
 
 Implemented as `force_scope_refusal()` in `util/soak_run_probe.py`: `--force` requires
@@ -118,7 +118,7 @@ contradicts D1.
 That row — `P18-health-interval-non-positive`, 2026-08-22, recorded **follow** — is
 invalidated. Corpus 43 → 42, `status` now
 `BET-FAILING seeded=42/35 rate=59.5% ci=[0.445, 0.730]`. It removed a **follow**, so the
-verdict is reinforced, not destabilised — and it could not have moved in any case, since
+verdict is reinforced, not destabilized — and it could not have moved in any case, since
 every candidate standard's Wilson upper is below 0.75.
 
 Every derived figure moved with it, and they were **re-run, not adjusted by hand**
@@ -156,7 +156,7 @@ inference. All three reasons A was rejected — worst-case context, compaction, 
 `in_docs_scope` returning False for every `.claude/` destination — are untouched by a failed
 pointer bet.
 
-And the harm #7 hedged against did not materialise: **40 of 42 answers correct**, both
+And the harm #7 hedged against did not materialize: **40 of 42 answers correct**, both
 failures on P15, a probe the ledger files under *"the discriminator is stricter than the
 source rule"*. Closed: no skills probe.
 
@@ -193,7 +193,7 @@ Ruling these ten does **not** close the arc. Still open, and untouched here:
   `notes/JUNIPER_2026-09-16_JUNIPER-ML_SOAK-OWNER-RULINGS-AND-WHAT-THEY-CHANGED.md`. D5's
   invalidation left P18 at 1 run and the corpus at exactly `MIN_DISTINCT_PROBES` — **live
   margin zero**. D3 removes the *procedural* obstacle that question was blocked on
-  (`--force` past a terminal verdict is now authorised, narrowly), so what remains is only
+  (`--force` past a terminal verdict is now authorized, narrowly), so what remains is only
   whether the billed session is worth spending. That is still the Overtoad's, and it is the one
   place where these rulings make a previously-blocked action possible.
 

@@ -551,9 +551,9 @@ The `packages` / `--cross-repo` shell contract is **identical** to §3.2 (same c
 
 Dispatch caveats (2026-07-29): `gh workflow run` can occasionally **double-fire** — the concurrency group
 (`release-train`, `cancel-in-progress: false`) makes the duplicate **queue** (it does not kill the live
-run); cancel the queued duplicate and let the first proceed. A ceremony **cancelled mid-run** is safe to
+run); cancel the queued duplicate and let the first proceed. A ceremony **canceled mid-run** is safe to
 re-dispatch as-is: the reuse / Release-exists arms below make re-entry idempotent (proven live — the
-2026-07-29 five-package batch was cancelled mid-ceremony after 3 of 5 Releases and recovered with one
+2026-07-29 five-package batch was canceled mid-ceremony after 3 of 5 Releases and recovered with one
 scoped re-dispatch).
 
 **`main-ci-not-green` self-observation HALT — FIXED (2026-08-08).** Before this fix, a `ceremony`
@@ -815,7 +815,7 @@ copies TestPyPI's files to PyPI) skips the build and both publish jobs and runs 
 |---|---|---|---|
 | `HALT_BUILD` | the job named `Build and Validate` has `conclusion=failure` (read first: it leaves the TestPyPI job skipped, not failed) | **Yes** — `reason_key=build-failed` via `upsert_halt_issue` | Inspect the build job's failed step. Transient: "Re-run failed jobs" on the run, within 30 days. Otherwise fix it and cut a new patch version. |
 | `HALT_TESTPYPI` | any `*testpypi*` job `conclusion=failure` (the build job did not fail) | **Yes** — `reason_key=testpypi-verify-failed` via `upsert_halt_issue` | Inspect the TestPyPI job's failed step. Transient (TestPyPI not yet serving the upload): "Re-run failed jobs" on the run, within 30 days. A broken package (a real install-check failure): fix it and cut a new patch version, never the republish dispatch (procedure §11.8). |
-| `HALT_PUBLISH` | run `status=completed` and `conclusion` in `{failure, cancelled, timed_out}` **and** no build or TestPyPI job has `conclusion=failure` (a cancelled build lands here too, as does a failed republish run) | **No** — note only: `"the publish run failed, was cancelled or timed out, with no failed build or TestPyPI job: open the run (no issue is filed for this class)."` | Open the publish run UI; diagnose the failure (cancelled deploy, timed-out job, a failed PyPI or republish job, etc.). Do **not** wait for a GitHub issue. Archive + Release were already cut — re-entry resumes at the monitor and must not re-cut. |
+| `HALT_PUBLISH` | run `status=completed` and `conclusion` in `{failure, cancelled, timed_out}` **and** no build or TestPyPI job has `conclusion=failure` (a canceled build lands here too, as does a failed republish run) | **No** — note only: `"the publish run failed, was cancelled or timed out, with no failed build or TestPyPI job: open the run (no issue is filed for this class)."` | Open the publish run UI; diagnose the failure (canceled deploy, timed-out job, a failed PyPI or republish job, etc.). Do **not** wait for a GitHub issue. Archive + Release were already cut — re-entry resumes at the monitor and must not re-cut. |
 | `PENDING_PYPI_APPROVAL` | run `waiting` / TestPyPI ok + pypi job parked | n/a (success for the train) | Approve Gate 2 when ready (§3.3). |
 | `RELEASED` | run completed `success` (both gates done) | n/a | The Overtoad already approved; nothing to do. |
 

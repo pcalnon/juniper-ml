@@ -90,7 +90,7 @@ sampling noise rather than above it. A re-run reported 156× payload against **0
 points the same way (time is flat in payload) while showing the ratio itself is not repeatable.
 
 What the series does support, robustly, is the qualitative claim: **there is no per-byte term worth
-modelling in the range that matters** — wall time tracks the number of *requests*, not their size.
+modeling in the range that matters** — wall time tracks the number of *requests*, not their size.
 The unit cost is:
 
 - **Yahoo chart**: ~0.34–0.58 s per request direct; **~1.85 s** through `yfinance`, which adds
@@ -154,7 +154,7 @@ means all 503 bundled S&P 500 constituents.
 
 **A parallelism note, not a recommendation.** The SEC throttle floor for the whole Russell 3000 is
 only **8.2 minutes** — nearly all the remaining time is serial Yahoo latency, and `generator.py`
-passes `threads=False` explicitly. Yahoo is the parallelisable part; SEC is already near its own
+passes `threads=False` explicitly. Yahoo is the parallelizable part; SEC is already near its own
 ceiling. That changes the shape of any future work but not today's decision: even perfectly
 parallel, no full index fits in a 30 s request.
 
@@ -228,7 +228,7 @@ All derivable from data already downloaded, at zero additional request cost: **t
 (volume × close), **gap** (open − prior close), **true range / ATR**, **relative volume** (volume ÷
 its own moving average), **shares-outstanding delta** (a buyback/dilution signal, from the SEC
 series already fetched), **days since last filing** (from `filed`), **sector** and **CIK** (both in
-the bundled constituents file, currently loaded but not featurised), and **index-membership flag**.
+the bundled constituents file, currently loaded but not featurized), and **index-membership flag**.
 
 ---
 
@@ -406,7 +406,7 @@ policy.
 
 - **The 3 rescuable tickers.** `us-gaap:CommonStockSharesIssued` would cover them, but *issued* is
   not *outstanding* — it includes treasury shares, so `market_cap` would silently mean something
-  different for those three than for the other 500. Not added; it is a judgement call.
+  different for those three than for the other 500. Not added; it is a judgment call.
 - **Whether a zero-filled `market_cap` should be an error rather than a warning.** 7.4% of the
   default universe is affected, and `fundamentals_fill` already offers `"nan"` and `"drop"` — the
   question is whether `"zero"` should remain the default when it fabricates an impossible value.

@@ -357,7 +357,7 @@ the matrix + ledger land with Phase 4).
 ### 6.3 Phase 2 — Defect triage & fix PRs
 
 **Entry**: Phase 1 complete; ledger triaged into P0 (blocks a mandate-named workflow) / P1 (breaks a
-documented behaviour) / P2 (cosmetic or drift).
+documented behavior) / P2 (cosmetic or drift).
 **Steps**: one PR per defect or per tight defect cluster, each carrying (a) the fix, (b) a regression test
 that fails on the parent commit, (c) a matrix-row reference. After each merge, re-run the affected matrix
 rows on a fresh live stack and update the row status to `PASS (re-validated @ <sha>)`.
@@ -369,12 +369,12 @@ budget 3–10 (juniper-canopy), sized after Phase 1.
 
 ### 6.4 Phase 3 — Automated UI test-suite implementation
 
-**Entry**: Phase 2 P0/P1 closed (so the suite encodes correct behaviour, not bugs).
+**Entry**: Phase 2 P0/P1 closed (so the suite encodes correct behavior, not bugs).
 **Steps**: implement §8 in four PRs — harness (env escape hatch + base-URL override + `ui_live` marker +
 `src/tests/ui_live/` sibling directory + `make test-ui-live` runner), per-tab smoke suite, workflow
 suites, fragile-area regression suites.
 **Exit**: `make test-ui` (demo) and `make test-ui-live` both green; `make test-ui` and default `pytest`
-byte-identical in behaviour to today (the live suite lives in the sibling `src/tests/ui_live/`, ignored
+byte-identical in behavior to today (the live suite lives in the sibling `src/tests/ui_live/`, ignored
 by the default addopts — §8.2); CI `ui-tests` job unchanged in scope and within its ≤5 min budget
 (`ci.yml:350-351`).
 **Deliverables**: `src/tests/ui_live/` suite + runner + docs. **PR count**: 4 (juniper-canopy).
@@ -417,7 +417,7 @@ subsection's Phase-1 execution).
 **Planned regression tests.** `test_live_topology_renders_and_grows` (`ui_live`);
 `test_topology_weight_matrix_populates` (`ui_live`); a non-browser unit pin that the weight-oriented branch
 surfaces an error state rather than `no_update` when the client is missing (if Phase 2 changes that
-behaviour).
+behavior).
 
 ### 7.2 Network topology graph — interactions
 
@@ -444,20 +444,20 @@ validated by asserting `-selection-info` becomes visible with the expected node 
 
 **Implementation.** One callback on the 1 s `fast-update-interval`
 (`dashboard_manager.py:3087-3104`) → `_update_unified_status_bar_handler` (`:5939-5969`), a single
-`GET /api/status` (`:5958`) whose measured latency colours `status-indicator` (`:714-721`) and fills
+`GET /api/status` (`:5958`) whose measured latency colors `status-indicator` (`:714-721`) and fills
 `latency-display` (`:812-819`). Segments: `top-status-display` (`:730-734`), `top-phase-display`
-(`:749-753`), `top-epoch-display` labelled **"Step"** (`:766-779`; the value is `current_epoch` with a
+(`:749-753`), `top-epoch-display` labeled **"Step"** (`:766-779`; the value is `current_epoch` with a
 `current_step` alias, `:6032-6037`), `top-hidden-units-display` inside `status-iteration-segment`
 (`:792-810`; `installed / max`, `:6039-6042`). Non-200 is classified into an actionable label rather than a
 bare "Error" (`:5963-5968`). The WS badge is separate (T-18).
 
-**Failure history.** Mislabelled counters ("Epoch: 10000 vs 12", "Iteration: 0 / 10000") were corrected by
-relabelling, with the true growth iteration moved to the Network Info panel (`:761-765`, `:784-791`,
+**Failure history.** Mislabeled counters ("Epoch: 10000 vs 12", "Iteration: 0 / 10000") were corrected by
+relabeling, with the true growth iteration moved to the Network Info panel (`:761-765`, `:784-791`,
 `:6044-6049`); the badge-vs-relay divergence drove the two-input badge.
 
 **Validation approach.** With training running: assert Status/Phase change from Stopped/Idle; assert Step
 is monotonic non-decreasing across ≥3 ticks; assert Hidden Units matches the topology node count; assert
-the latency dot recolours plausibly. Then a **degraded probe — executed as matrix workflow W14**
+the latency dot recolors plausibly. Then a **degraded probe — executed as matrix workflow W14**
 (upstream-degradation induction): stop cascor mid-run via the isolated stack's own helpers and assert the
 status label becomes the classified failure label and the WS badge downgrades from green
 (`WS: Upstream reconnecting` / `WS: Upstream degraded` — badge states 3/4), then restart cascor and
@@ -487,7 +487,7 @@ drained on a 500 ms `Interval` (`:129`), with a V2-weights vs V1-metrics-only ba
 **Traps.** Replay/resume/retrain 501 in demo (T-10); demo snapshots are fabricated + session-persistent
 (`main.py:1818-1828`, `:1892-1899`); the two swap-restore buttons are dead (T-12). Restoring puts the cascor
 FSM into `Investigating`, which unlocks the Network Editor — its panel polls `GET /api/status` on a 2 s
-`Interval` (`network_editor_panel.py:135`, gate `:400`, poll `:486-493`), a behaviour also documented at
+`Interval` (`network_editor_panel.py:135`, gate `:400`, poll `:486-493`), a behavior also documented at
 `docs/USER_MANUAL.md:354`.
 
 **Validation approach.** LIVE lane: train briefly → create snapshot (named + described) → assert it appears
@@ -563,7 +563,7 @@ and the default run ignores the directory — and any future CI selector built o
 The demo pins are hard-set in the conftests (§8.2 item 1). UI tests are `--ignore`d from the default run
 (`pyproject.toml:339-353`) and run via `make test-ui` (`Makefile:23-24`).
 
-### 8.2 Live-lane architecture (four additive changes, zero behaviour change to the existing lanes)
+### 8.2 Live-lane architecture (four additive changes, zero behavior change to the existing lanes)
 
 1. **Env escape hatch for the three demo pins.** There are **three** demo-pin sites, not two:
    `conftest.py:12` (root), `src/tests/conftest.py:23` (suite — which also pins
@@ -573,7 +573,7 @@ The demo pins are hard-set in the conftests (§8.2 item 1). UI tests are `--igno
    implicit dependency stated here explicitly). The two module-level pins move from unconditional
    assignment to an explicit opt-in guard, e.g.
    `if os.getenv("JUNIPER_CANOPY_TEST_LIVE") != "1": os.environ["JUNIPER_CANOPY_DEMO_MODE"] = "1"`.
-   Default behaviour (no env var) is byte-identical to today — this is the invariant the PR must prove.
+   Default behavior (no env var) is byte-identical to today — this is the invariant the PR must prove.
 2. **Base-URL override.** `canopy_url` grows a first branch: when `JUNIPER_E2E_CANOPY_URL` is set, **yield
    it and Popen nothing** (no subprocess, no teardown kill). `dashboard_page` is unchanged and simply
    targets the external stack. The live fixture additionally performs the §4.3 honest gate and **fails the
@@ -643,8 +643,8 @@ these terminal values during Phase 1):
 
 | Status | Meaning |
 |---|---|
-| `PASS` | Observed behaviour matches the expectation stated in the matrix row. |
-| `FAIL` | Divergence from code-derived expected behaviour → a ledger entry. A `DEAD-EXPECTED`-class row that produces a network request, DOM change, or console error is a `FAIL` (regression in the opposite direction). |
+| `PASS` | Observed behavior matches the expectation stated in the matrix row. |
+| `FAIL` | Divergence from code-derived expected behavior → a ledger entry. A `DEAD-EXPECTED`-class row that produces a network request, DOM change, or console error is a `FAIL` (regression in the opposite direction). |
 | `BLOCKED` | Could not be exercised because a prerequisite failed (record the blocker's finding id / divergence id). |
 | `N-A` | Not applicable in this lane/config (e.g. recurrence rows without a recurrence service; the 429 toast arm with the limiter off). |
 | `DEAD-CONFIRMED` | The terminal PASS-state of a `DEAD-EXPECTED` automation-class row (matrix §1.3): the click verifiably did nothing — no request, no DOM change, no console error. |
@@ -697,7 +697,7 @@ Sequence: PR-M1 (+M2) → PR-C1…Cn → PR-C-H → PR-C-S → PR-C-W → PR-C-F
 ## 11. Documentation-Drift Handling
 
 **Policy.** For validation purposes, **code is truth**. A control that behaves differently from the manual
-is a *documentation* finding unless the code behaviour is itself wrong. Drift is recorded in the ledger
+is a *documentation* finding unless the code behavior is itself wrong. Drift is recorded in the ledger
 (severity P2 unless it would mislead an operator into a destructive action) and repaired in the single
 Phase-4 docs-truth-up PR — never silently edited inside a code PR.
 
@@ -725,7 +725,7 @@ Any additional drift found in Phase 1 is appended to this table before the Phase
 | A live run silently degrades to demo (T-2) and produces meaningless PASSes | Whole session invalid | §4.3 honest gate enforced at bring-up **and** as a session-scoped fixture assertion in the live suite (§8.2 item 2) |
 | Last-known-good `no_update` masking (T-5) turns a broken panel into a "stale but plausible" one | False PASS on the top fragile area | Every fragile-area assertion requires an **observed change** (node count grows, epoch advances), never a static snapshot |
 | Long live workflows exceed the 120 s WS idle timeout (T-17) | Spurious badge FAILs | Bounded waits sized under 120 s; badge transitions across an idle boundary are expected, not FAIL |
-| Live tests become flaky and erode trust | Suite gets disabled | Live lane is local-only (never gating CI), uses explicit `wait_for_function` gates modelled on `conftest.py:110-125`, and any test that flakes twice is quarantined with a ledger entry rather than retried blindly |
+| Live tests become flaky and erode trust | Suite gets disabled | Live lane is local-only (never gating CI), uses explicit `wait_for_function` gates modeled on `conftest.py:110-125`, and any test that flakes twice is quarantined with a ledger entry rather than retried blindly |
 | Phase-2 defect count is unknown until Phase 1 completes | Schedule uncertainty | Phases 2/3 are budget-ranged, not fixed; the Overtoad re-approves scope if P0 count exceeds ~5 |
 | Cross-repo defect surfaces (cascor/data) | Arc scope creep | Filed as `F-CASCOR-` / `F-DATA-` issues in their own repos; this arc only records the UI-visible symptom |
 | Concurrent sessions collide on the same worktree/branch space | Lost work / duplicate PRs | `gh pr list` dup-guard before opening any PR; per-agent scratchpad subdirectories; one agent owns the arc's branch namespace |
@@ -738,7 +738,7 @@ Any additional drift found in Phase 1 is appended to this table before the Phase
 | # | The Overtoad requirement | Measurable criterion |
 |---|---|---|
 | **A-1** | (a) All top-tab-menu pages open and display contents as expected | All 15 tabs in §3.2 have a `PASS` row in both the tab-open and content-render matrix columns on the LIVE lane, plus the cascade-suppression variant for a one-shot model; zero rows left at the initial `—`. |
-| **A-2** | (b) All documented functionality works from the front end | Every behavioural claim in the enumerated claim set — the §11 drift table (D-1…D-8) plus any USER_MANUAL / REFERENCE claim found and appended during Phase 1 — has a matrix row (or ledger entry) with a terminal status; each divergence is either a `FIXED-IN <PR>` ledger entry or a §11 drift row. (The matrix is code-derived; §11 is the doc-claim denominator, kept current as Phase 1 finds more.) |
+| **A-2** | (b) All documented functionality works from the front end | Every behavioral claim in the enumerated claim set — the §11 drift table (D-1…D-8) plus any USER_MANUAL / REFERENCE claim found and appended during Phase 1 — has a matrix row (or ledger entry) with a terminal status; each divergence is either a `FIXED-IN <PR>` ledger entry or a §11 drift row. (The matrix is code-derived; §11 is the doc-claim denominator, kept current as Phase 1 finds more.) |
 | **A-3** | (c) All primary workflows function end-to-end | W1 … W14 each end `PASS` on the LIVE lane (W8 per the §4.5 recurrence decision, else its rows are `N-A`; W9's three demo-only controls on the DEMO lane with its live-lane 400-mirror step on LIVE; W14's stop/restart-cascor induction steps are MANUAL stack manipulations, honestly recorded as such). |
 | **A-4** | (d) The five fragile areas | Each §7 subsection's validation approach executed and `PASS`, **and** its named regression tests merged and green (≥18 new `ui_live` tests — the eighteen named in §7). |
 | **A-5** | Click-by-click coverage | 100 % of the companion matrix's §2/§3 rows carry a terminal `status`-column value (keyed by row id `C<section>-NN` / `M-<TAB>-NN`); every interactive `id=` reachable from the 15 tabs + sidebar + status bar appears in the matrix or is listed with a documented exclusion reason. |

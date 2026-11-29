@@ -270,7 +270,7 @@ SDK code changes:
   Behavior: generates `command_id = str(uuid.uuid4())` if absent, sends `{"type": "command", "command": "set_params", "command_id": ..., "params": ...}`, awaits the matching `command_response` via a background `_recv_task` + per-connection correlation map, returns the response dict. Raises `JuniperCascorTimeoutError` on timeout, `JuniperCascorConnectionError` on disconnect, `JuniperCascorError` on server-side error response.
 - [ ] Correlation map: `_pending: Dict[str, asyncio.Future]` keyed by `command_id`.
 - [ ] Background `_recv_task` started on first `set_params` call (or on connect — implementation detail); cancels cleanly on `close()` and sets exceptions on all pending futures.
-- [ ] **Caller cancellation safety**: if the caller's `await set_params(...)` is cancelled, the correlation map entry is removed in `finally`. No memory leak.
+- [ ] **Caller cancellation safety**: if the caller's `await set_params(...)` is canceled, the correlation map entry is removed in `finally`. No memory leak.
 - [ ] `_client_latency_ms` private field on the returned dict captures the round-trip (leading underscore = SDK-private, not wire contract).
 - [ ] No retries. On timeout or error, raise — caller decides.
 - [ ] Pydantic schema: `SetParamsResponse` wire model (additive, `extra="allow"` so unknown server fields don't break old SDKs).
@@ -880,7 +880,7 @@ Replace serial fan-out in `WebSocketManager.broadcast()` with per-client pump ta
 Cascor side:
 
 - [ ] Per-client `asyncio.Queue` bounded at 256 messages (configurable via `Settings.ws_per_client_queue_size`).
-- [ ] Per-client `_pump_task` created on connect, cancelled on disconnect.
+- [ ] Per-client `_pump_task` created on connect, canceled on disconnect.
 - [ ] Policy dispatch:
   - `drop_oldest_progress_only` (default): drop oldest progress events (metrics, candidate_progress); close 1013 for state-bearing events (state, topology, cascade_add, connection_established).
   - `block`: synchronously block broadcast until queue drains (old behavior).

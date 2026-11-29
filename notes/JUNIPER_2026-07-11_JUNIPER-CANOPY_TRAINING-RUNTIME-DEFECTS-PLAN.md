@@ -233,7 +233,7 @@ Status code for "generator unavailable": 503 invites retries/health-tooling misr
 
 **Chosen design (both, staged).** juniper-data D1 first: catch capability errors at the generation seam and return 501/422 with the install hint; expose `available: bool` per generator in the registry/schema responses.
 juniper-data D2: add `datasets` behind a `[mnist]` extra; install in the Docker image and the `JuniperData` env; document the HF cache/offline posture; add a real-generation test (cache-seeded or skip-marked offline).
-Canopy N7: consume the availability flag to grey out unavailable dataset types with the reason — compat posture: flag-absent (older juniper-data) defaults to available, and the deploy-level juniper-data version floor is bumped when N7 lands (canopy reads `/v1/generators` via direct httpx, `main.py:1555-1567` — no client-library release needed).
+Canopy N7: consume the availability flag to gray out unavailable dataset types with the reason — compat posture: flag-absent (older juniper-data) defaults to available, and the deploy-level juniper-data version floor is bumped when N7 lands (canopy reads `/v1/generators` via direct httpx, `main.py:1555-1567` — no client-library release needed).
 Cascor: no change on this path (its 409 already carries the upstream text).
 **The Overtoad decision (Q2)**: MNIST availability is a near-term research goal — infrastructure for the multi-dataset continual-training experiment (repeatedly training a single cascor model on diverse dataset types).
 D2 is promoted into wave 1 as a fast-follow to D1, and a successful isolated-stack MNIST E2E run becomes a wave-1 exit criterion.
