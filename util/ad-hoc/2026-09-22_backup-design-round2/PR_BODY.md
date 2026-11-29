@@ -53,7 +53,7 @@ exact areas round 1 had just corrected. The five that would have cost the most:
    operator to read as "the second key-free recovery source is found". Preflight added.
 
 Round 2 also corrected a claim in §7.3.3 that had it backwards: 2.4.0.0 **warns and continues** on an
-unrecognised option, so a `.env` typo is a silent misconfiguration rather than a start failure. **AC-14** now
+unrecognized option, so a `.env` typo is a silent misconfiguration rather than a start failure. **AC-14** now
 pins the journal grep, because nothing else can catch that class.
 
 ## What round 3 caught

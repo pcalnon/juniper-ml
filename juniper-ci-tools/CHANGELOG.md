@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     lanes) and `job_lanes()` (data-client's jobs by id; recurrence's and juniper-ml's by workflow,
     with `workflow_stem()`). `job_lanes(keep=...)` runs a named step that runs no test, such as
     ci-observability.yml's sentry-sdk 3.x check.
-  - Behaviour beyond the copies: a lane's directory may be declared (`directory="juniper-{name}"`);
+  - Behavior beyond the copies: a lane's directory may be declared (`directory="juniper-{name}"`);
     its test-file scan skips hidden, build and install directories; a bare test-file name two places
     share is refused until it is given by its path; `--changed` also picks the commands that run a
     changed file; a workflow whose `jobs:` is not a mapping is skipped instead of crashing the
@@ -55,7 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   outer fence can quote a shorter one; an unclosed fence runs to the end of the file. `Hunk` gains
   `old_start` / `new_start` from the hunk header, and `classify_file()` gains optional
   `base_fenced` / `head_fenced` maps. A hand-built `Hunk` without positions keeps the old
-  pattern-only behaviour. Two consequences:
+  pattern-only behavior. Two consequences:
   - A fenced `# ...` line added in the same hunk no longer passes for a retitle, so replacing a
     heading with a code block still FAILs.
   - The deletion-run rule is unchanged: a removed code block of five or more lines still FAILs.

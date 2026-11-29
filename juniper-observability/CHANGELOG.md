@@ -39,7 +39,7 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
     and redis arguments (never), queue job arguments, GenAI and MCP inputs and outputs, GraphQL
     documents and variables (only with `send_pii`). 3.x sends no request bodies until R-OBS-SC-3
     decides them, and `attach_stacktrace` is off, as on 2.x. A sentry-sdk major other than 2 or 3,
-    or a `VERSION` that does not start with ASCII digits, initialises nothing. A stand-in module
+    or a `VERSION` that does not start with ASCII digits, initializes nothing. A stand-in module
     without a string `VERSION` (juniper-data's and juniper-cascor's tests use one; a `MagicMock` is
     one too) gets 0.4.2's options.
   - 3.x streams spans in place of transactions, and the server span carries each request header as
@@ -120,7 +120,7 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
   were `in_app: True`), so a backstop that skipped library frames stayed green. Yet a frame in an
   installed package is library code. juniper-data's image installs juniper-data itself
   (`pip install --no-deps .`), so its own `validate` frame is library code there, and an installed
-  juniper-service-core's `validate` serialises as `in_app: False`. (The frame of the
+  juniper-service-core's `validate` serializes as `in_app: False`. (The frame of the
   juniper-canopy#683 leak was canopy's own, which runs from source as application code.) The test
   frames are now marked `in_app: False`, a unit test mixes library, application and unmarked
   frames, and a wire test sends a library frame (via `in_app_exclude`) through the real SDK with
@@ -192,7 +192,7 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
   denylist; `candidate` is not. No name list can be complete, so no locals are captured at all, and
   there is deliberately no parameter to turn them back on. The Overtoad ruling "Fix everywhere now"
   (2026-09-24).
-- **The `before_send` hook also deletes frame `vars`**, as defence in depth. It covers every
+- **The `before_send` hook also deletes frame `vars`**, as defense in depth. It covers every
   `exception.values[*].stacktrace`, every `threads.values[*].stacktrace` and the top-level
   `stacktrace`. The option covers the SDK's own capture paths but not the opt-in
   `PureEvalIntegration`, whose event processor writes frame `vars` without consulting it
@@ -235,7 +235,7 @@ provenance labels should pin ``juniper-observability>=0.4.0``.
   ``except ValueError`` branch was silent (``pass``) — operators saw
   only a 403 with no signal to distinguish "legitimately blocked
   scraper" from "ingress / sidecar is putting a hostname into
-  ``scope["client"][0]``". The new behaviour emits a
+  ``scope["client"][0]``". The new behavior emits a
   ``logging.warning`` on the
   ``juniper_observability.middleware.metrics_auth`` logger with the
   offending ``client_ip`` repr so the misconfiguration is visible at
@@ -246,7 +246,7 @@ provenance labels should pin ``juniper-observability>=0.4.0``.
   [#313](https://github.com/pcalnon/juniper-cascor/pull/313) merge,
   which had been logging the same warning since promotion of the
   inline copy. Consumers migrating from those inline copies to the
-  shared wrapper now see identical observability behaviour. The
+  shared wrapper now see identical observability behavior. The
   deny outcome (403, no fall-through to the wrapped app) is
   unchanged.
 
@@ -324,7 +324,7 @@ provenance labels should pin ``juniper-observability>=0.4.0``.
 - ``PrometheusMiddleware.__init__`` and ``set_build_info`` now use the
   canonical ``register_or_reuse`` / ``register_info_or_update`` helpers
   introduced in ``0.2.0`` instead of inlining the try/except + REGISTRY-
-  lookup pattern. Pure internal refactor — production behaviour and the
+  lookup pattern. Pure internal refactor — production behavior and the
   collectors' wire format are unchanged. Phase 1 of the migration plan
   in ``notes/observability/JUNIPER_2026-05-05_JUNIPER-ML_REGISTER-OR-REUSE-HELPER-DESIGN.md``.
 

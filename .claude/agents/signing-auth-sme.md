@@ -57,7 +57,7 @@ Plans of record:
 2. **Signing configuration, from the repo's non-credential checkers.**
    - `python3 util/configure_commit_signing.py --check --json` reads the Overtoad's signing include.
    - `bash util/headless_signing_preflight.bash --repo .` checks the signing key's pin, the pinentry
-     flavour, the agent socket and the external cache. It never signs and never talks to a card.
+     flavor, the agent socket and the external cache. It never signs and never talks to a card.
    - For a branch's commits, `git log -5 --format='%h %G? %GK'`. `N` is unsigned, `E` is a key
      missing from the local keyring, and `G` is good.
 3. **The gates, for the summary.** Run

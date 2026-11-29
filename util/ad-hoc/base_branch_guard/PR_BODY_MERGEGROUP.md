@@ -34,7 +34,7 @@ The audit flagged that six trigger types let a busy PR accumulate several same-n
 
 1. **Duplicates are benign.** GitHub counts the newest run — measured on recurrence#120, where a stale `failure` and a newer `success` sat on the same head and `gh pr checks` reported **pass**.
 2. **The obvious fix is worse.** `cancel-in-progress: true` produces `cancelled` conclusions, and `cancelled` is a **non-success** conclusion on a required context. Whether a *superseded* `cancelled` run is ignored the way a superseded `failure` is has **not** been measured — and a required-context gate is the wrong place to find out.
-3. **Concurrency without cancellation doesn't solve it.** It serialises runs; it doesn't reduce their number.
+3. **Concurrency without cancellation doesn't solve it.** It serializes runs; it doesn't reduce their number.
 
 The real fix was in the **consumer** and already shipped: `wait_for_checks.py` kept the *first* run per context name and so reported FAILURE for a context GitHub considered passing. It now selects by timestamp.
 

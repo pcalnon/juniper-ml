@@ -50,7 +50,7 @@ server_url = env_with_legacy_alias(
 )
 ```
 
-Behaviour:
+Behavior:
 
 | env state                               | returns                                | warning?    |
 |-----------------------------------------|----------------------------------------|-------------|

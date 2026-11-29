@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.75
-**Date**: 2026-11-26
+**Version**: 1.0.76
+**Date**: 2026-11-29
 **Project**: juniper-ml
 
 ---
@@ -98,11 +98,11 @@
 | `python3 util/ad-hoc/2026-08-31_resident_gap_triage.py ../juniper-cascor --self-check --agents tmp/pre609.md` | Positive control: cascor `max_epochs` split must score ≥ 3 and rank top 5 |
 | `python3 util/ad-hoc/2026-08-28_hazard_triage.py juniper-canopy --min-score 2` | Rank *already-resident* `AGENTS.md` blocks (`gh api` on GitHub `main`) |
 | `python util/snapshot_index.py --scan --root ROOT` | Append-only index of `ROOT/*.h5` (`snapshots_index.jsonl`) |
-| `python util/snapshot_index.py --root ROOT --stats` | Summarise the index (needs `--scan` first) |
+| `python util/snapshot_index.py --root ROOT --stats` | Summarize the index (needs `--scan` first) |
 | `python util/snapshot_classify.py --root ROOT --stats` | Index-stage population table (~1s; two axes) |
 | `python util/snapshot_classify.py --root ROOT --stage load --sample 300` | Load-stage cost probe (`--write` refuses `--sample`) |
 | `python util/snapshot_classify.py --root ROOT --from-sidecar --category fails_to_load` | Query stored load verdicts (do not re-derive) |
-| `python util/snapshot_backfill.py --root ROOT --write` | Consolidate labelled record (`observed`/`measured`/`inferred`/`population`) |
+| `python util/snapshot_backfill.py --root ROOT --write` | Consolidate labeled record (`observed`/`measured`/`inferred`/`population`) |
 | `python util/snapshot_backfill.py --root ROOT --explain NAME` | Print one snapshot's provenance; identity is never invented |
 | `python3 -m unittest -v tests/test_snapshot_index.py tests/test_snapshot_classify.py tests/test_snapshot_backfill.py` | Sidecar-chain regressions (no `--prune` on any tool) |
 | `python util/snapshot_attribute.py --null-only` | Print per-dataset untrained floors (no sidecar write) |
@@ -576,7 +576,7 @@ read each `verdict`. The scratch copies the checkout's `shallow` file and writes
 [REFERENCE.md § Fleet Triage and Sequence Safety](REFERENCE.md#fleet-triage-and-sequence-safety).
 
 **Post-merge main-verify (G3 / G3.1 / notify 0.3.0):** every `push:main` runs
-`.github/workflows/main-verify.yml` (per-SHA concurrency, never cancelled). `symbol-screen` always
+`.github/workflows/main-verify.yml` (per-SHA concurrency, never canceled). `symbol-screen` always
 runs the sequence-safety CLIs; `battery` is path-gated (`tests/` \| `util/` \| `scripts/` \|
 `.github/` \| `pyproject.toml`). On failure, `notify` upserts **one** open issue titled
 `main-verify: post-merge verification failing` (later failing SHAs comment on it; not auto-closed on
@@ -776,8 +776,8 @@ Tip: `util/check_conda_env_torch.bash ENV` classifies `import torch` / `torch._C
 Tip: after a crashed Juniper pytest session, run `util/reap_pytest_orphans.bash --dry-run` first. The awk gate keeps only current-user python whose cmdline has `JuniperC*` or `Juniper/worktrees/`; `skipped` is a ps→gone / missing-`PPid:` race, not a kill. See [REFERENCE.md § Pytest Orphan Reaper](REFERENCE.md#pytest-orphan-reaper).
 
 Tip: pointer-follow soak — `python3 util/soak_run_probe.py --dry-run` then run; **score with `--reveal` only after**.
-Default pick is least-covered (pooled estimate). For characterisation / a relocation decision pass `--probe-id`.
-The 2026-09-04 runs (#1616) showed the strata are real, but membership is mostly unresolved at these n. **The verdict is now `BET-FAILING`** (43/35, 60.5%), so a real run refuses without `--force` — and `--force` is an open Overtoad decision. Two corrections to what that PR reported: its `p=0.0017` was a **parametric bootstrap**, not the permutation test it was labelled (a real label shuffle is far more extreme); and **nothing predicts stratum membership** — the "nearby test / owning script" account and all three successor candidates are refuted (`notes/JUNIPER_2026-09-09_JUNIPER-ML_SOAK-STRATUM-PREDICTOR-ANALYSIS.md`).
+Default pick is least-covered (pooled estimate). For characterization / a relocation decision pass `--probe-id`.
+The 2026-09-04 runs (#1616) showed the strata are real, but membership is mostly unresolved at these n. **The verdict is now `BET-FAILING`** (43/35, 60.5%), so a real run refuses without `--force` — and `--force` is an open Overtoad decision. Two corrections to what that PR reported: its `p=0.0017` was a **parametric bootstrap**, not the permutation test it was labeled (a real label shuffle is far more extreme); and **nothing predicts stratum membership** — the "nearby test / owning script" account and all three successor candidates are refuted (`notes/JUNIPER_2026-09-09_JUNIPER-ML_SOAK-STRATUM-PREDICTOR-ANALYSIS.md`).
 Keep `stream.jsonl` if `parse_events` crashes — a string `message` raises after the session is spent.
 `status` exit 1 is often an open escalation, not a broken tool.
 Full contract: [REFERENCE — Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak).
@@ -884,9 +884,9 @@ Tip: a `/ws/control` or `/ws/workers` text frame of exactly **65536** characters
 
 `/ws/training` does not measure text length. A binary frame of exactly 100 MiB passes the per-frame check (a result's attachments must total at most 100 MiB); stock uvicorn closes the connection with 1009 at `ws_max_size` (16 MiB) first. See [REFERENCE — a frame of 65536 characters](REFERENCE.md#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
 
-Tip: a worker task assigned for exactly `task_reassignment_timeout` (default **120s**) stays assigned. Any larger age requeues on the next health sweep (default every **10s**, and only after `start_monitor()`). The worker stays registered and is not cancelled; its next idle heartbeat can receive the same task. A log line of `120.0s` is already over. See [REFERENCE — reassignment timeout](REFERENCE.md#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned).
+Tip: a worker task assigned for exactly `task_reassignment_timeout` (default **120s**) stays assigned. Any larger age requeues on the next health sweep (default every **10s**, and only after `start_monitor()`). The worker stays registered and is not canceled; its next idle heartbeat can receive the same task. A log line of `120.0s` is already over. See [REFERENCE — reassignment timeout](REFERENCE.md#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned).
 
-Tip: REST client `base_url` on GitHub-main data/cascor/recurrence clients is normalised (case-insensitive scheme, `hostname` required, trailing `/v1` stripped). `HTTPS://host` on an older wheel silently becomes `http://HTTPS://host`. Cascor WS streams stay rstrip-only. Host cascor is `:8201`, constructor default is `:8200`. See [REFERENCE — HTTP Client Base-URL](REFERENCE.md#http-client-base-url-contract).
+Tip: REST client `base_url` on GitHub-main data/cascor/recurrence clients is normalized (case-insensitive scheme, `hostname` required, trailing `/v1` stripped). `HTTPS://host` on an older wheel silently becomes `http://HTTPS://host`. Cascor WS streams stay rstrip-only. Host cascor is `:8201`, constructor default is `:8200`. See [REFERENCE — HTTP Client Base-URL](REFERENCE.md#http-client-base-url-contract).
 
 Tip: `predict_merge --pr` **hard-fails** (exit `2`) when `gh` exits nonzero or returns non-JSON, while `--batch` soft-`ERROR`s that row and keeps going. A deleted `.py` stays in `true_delta` for the symbol screen but is filtered out of the pre-commit battery, so a pure-deletion PR can be gate-clean and still `DAMAGED-FIX-FIRST`.
 
@@ -942,7 +942,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Isolated `--up` unset-var / odd conda failure | Need #785 nounset restore; check `JUNIPER_E2E_CONDA_DIR`. |
 | Isolated ports still busy after `--down` | Re-run `--down` or kill the `pid=` from `ss -tlnpH`; `--dry-run` never kills. |
 | Isolated health timeout | Inspect `$JUNIPER_E2E_RUN_DIR/logs/*.log` (default: juniper-ml's primary `tmp/juniper-e2e/logs`; a stack launched before 2026-10-26 logged under the system temp dir); raise `JUNIPER_E2E_HEALTH_TIMEOUT` only after fixing the service. |
-| E2E matrix neighbouring row now PASS | Hand-edit, or `set_verdicts` on a row with an escaped pipe. Use fill/rescore; dry-run first. See [REFERENCE](REFERENCE.md#canopy-e2e-matrix-writes). |
+| E2E matrix neighboring row now PASS | Hand-edit, or `set_verdicts` on a row with an escaped pipe. Use fill/rescore; dry-run first. See [REFERENCE](REFERENCE.md#canopy-e2e-matrix-writes). |
 | `set_verdicts` wrote with no prompt | No dry-run. Review `--from` / `--set` before invoking. |
 | Planned next segment from `e2e_row_coverage.py` | Estimator. Use `e2e_unfilled_rows.py` against the ledger. |
 | Isolated canopy live but Candidate Metrics / Decision Boundary / Topology frozen at mount defaults | 12-slot starvation, not unwired. `e2e_f027_queues.py` first (queued-and-stuck vs never queued). Do **not** add a new Interval. See [REFERENCE — F-CANOPY-027](REFERENCE.md#f-canopy-027-poller-starvation-probes). |
@@ -1157,7 +1157,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Non-ASCII `X-API-Key` is a 500 | Before `juniper-service-core` 0.7.1, `hmac.compare_digest` raises on a non-ASCII `str`, which is not an `HTTPException`. The byte compare (`surrogatepass`) is first released in service-core 0.7.1; juniper-data, juniper-cascor and juniper-canopy carry their own copies, first comparing bytes in 0.17.0, 0.12.0 and 0.9.0. Do not catch the `TypeError`; do not re-enable Sentry locals. |
 | Training WS `resume_failed` `out_of_range`, then `initial_status` | The seq (a negative one read as `0`) is older than the buffer's `oldest - 1` or above the last seq numbered (unreleased), the buffer is empty and `last_seq > 0`, or replay is disabled. The socket stayed up. Discard the local tail. [REFERENCE](REFERENCE.md#training-stream-resume-and-the-connection-cap). |
 | Training WS closed 1011 `Resume replay incomplete` after `resume_ok` | A replay or catch-up send failed, a burst during the replay evicted a seq the client still needed, or the manager raised (an override of `promote_to_active` without `replayed_through` does, on every resume) or returned a false value such as `None` (an override that drops `super()`'s return does; only INFO is logged). A failed send, most often a client that hung up, is logged at INFO. What arrived is gap-free; reconnect and resume. Unreleased; first in the next juniper-service-core release (0.8.0). [REFERENCE](REFERENCE.md#training-stream-resume-and-the-connection-cap). |
-| Training WS closed **1011** `Broadcast send failed or timed out` | A live broadcast's send to it raised or timed out (`send_timeout_seconds`, default 0.5 s): a slow client, or a frame the transport refused. INFO `Broadcast of seq N failed for K socket(s)`; a timeout adds the WARNING `WebSocket send timed out`. Reconnect and resume from the last seq held. A frame `send_json` cannot serialise closes no socket: it is refused before it takes a seq (ERROR `Broadcast refused`). Unreleased (0.8.0); through 0.7.2 the socket was left open on a stream nothing was sent to. [REFERENCE](REFERENCE.md#training-stream-resume-and-the-connection-cap). |
+| Training WS closed **1011** `Broadcast send failed or timed out` | A live broadcast's send to it raised or timed out (`send_timeout_seconds`, default 0.5 s): a slow client, or a frame the transport refused. INFO `Broadcast of seq N failed for K socket(s)`; a timeout adds the WARNING `WebSocket send timed out`. Reconnect and resume from the last seq held. A frame `send_json` cannot serialize closes no socket: it is refused before it takes a seq (ERROR `Broadcast refused`). Unreleased (0.8.0); through 0.7.2 the socket was left open on a stream nothing was sent to. [REFERENCE](REFERENCE.md#training-stream-resume-and-the-connection-cap). |
 | Training WS handshake refused (HTTP 403 on uvicorn; ASGI close 1013) while few training sockets show | Pending resume handshakes count toward `max_connections` (default 50). Address-less clients share the `"unknown"` per-IP bucket (default 5). |
 | A throttled source IP is allowed again inside its window | The 10,000-IP cap dropped that row (oldest window start). The next 401 starts a fresh budget. `check()` does not restore the row. |
 | `--batch` row `verdict=ERROR` | Soft-fail for that tip only; the other PRs in the report remain valid. `--pr` would have exited `2` instead. |
@@ -1233,7 +1233,7 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 - [Resident-Hazard Gap Triage](REFERENCE.md#resident-hazard-gap-triage) -- three scanners; the candidate count grows after a cut
 - [juniper-ml REFERENCE](REFERENCE.md) -- package metadata, extras, version history
 - [juniper-config-tools](REFERENCE.md#juniper-config-tools) -- `""` is set; `DeprecationWarning` is silent outside `__main__`; PyPI `0.1.1` ships `py.typed`; `0.1.0` does not
-- [Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak) -- seeded probes, characterisation vs least-covered, scoring pitfalls
+- [Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak) -- seeded probes, characterization vs least-covered, scoring pitfalls
 - [Perf-Lane Split Comparator](REFERENCE.md#perf-lane-split-comparator) -- identity first, work exact / speed reported, exit 0/1/2, waiver cannot mask REFUSED
 - [CSV Import Byte Cap](REFERENCE.md#csv-import-byte-cap) -- 128 MiB, 422 until opt-in, experiment-stack `IMPORT_DIR` pitfall
 - [Defect Register Close Protocol](REFERENCE.md#defect-register-close-protocol) -- `**FIXED` token, cwd pitfall, third reading vs the two §4 counters
@@ -1298,6 +1298,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-11-25
-**Version:** 1.0.74
+**Last Updated:** 2026-11-29
+**Version:** 1.0.76
 **Maintainer:** Paul Calnon
