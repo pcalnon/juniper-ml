@@ -465,7 +465,7 @@ RD-016 (DATA-019). Deferred. PyTorch no longer a dependency. CUDA not in CI.
 
 **Notes**:
 
-D-001 through D-050 catalogued. 5 CRITICAL issues (version, security, line length, directory, middleware).
+D-001 through D-050 cataloged. 5 CRITICAL issues (version, security, line length, directory, middleware).
 
 ### JR-DAT-TEST-012 — Pre-commit hooks should include pyupgrade for syntax modernization.
 

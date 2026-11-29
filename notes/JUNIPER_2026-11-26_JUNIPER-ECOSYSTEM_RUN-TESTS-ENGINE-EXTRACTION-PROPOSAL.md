@@ -159,7 +159,7 @@ Planning or Running again.
   - `unittest_lane()`: every `python3 -m unittest` step of a pull-request workflow (all three copies).
   - `step_lane(workflow, job, step)`: one named step's commands as a lane (juniper-ml's `regression` and `bash`
     lanes).
-- **New behaviour lands in the engine once**, behind a spec field, when a repo first needs it:
+- **New behavior lands in the engine once**, behind a spec field, when a repo first needs it:
   - an exit rule of the 134-with-JUnit kind (canopy);
   - variables a lane must unset (cascor);
   - a preflight port check (deploy).
@@ -221,7 +221,7 @@ if __name__ == "__main__":
   any repo. Under copying, a fix is ten PRs.
 - **Releases gate rollout steps 3 and 5.** Each needs the Overtoad's approval. Batching engine features per release
   keeps that to a few.
-- **The extraction can silently change behaviour.** Step 4 compares each repo's `--list` and `--dry-run` before and
+- **The extraction can silently change behavior.** Step 4 compares each repo's `--list` and `--dry-run` before and
   after. data-client's mutation check (`util/ad-hoc/2026-11-26_run_tests_data_client_mutation_check.py`: 16 of 16
   mutants killed) moves with the engine suite and is re-run there.
 - **Rule B is a choice the extraction must confirm.** In data-client's copy, a lane runs only its job's test and

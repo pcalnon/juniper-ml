@@ -100,7 +100,7 @@ a data poller, and is not in scope at all.
 The infrastructure is **already built and already load-bearing**. N8 made the metrics store
 WS-primary: the REST poll returns `no_update` while `ws-liveness-store.metrics_live` is fresh, and
 re-engages within `WS_LIVENESS_WINDOW_MS` when the stream goes quiet. **That is the pattern this
-plan generalises — it is not a new idea, it is an existing, tested, live one.**
+plan generalizes — it is not a new idea, it is an existing, tested, live one.**
 
 ---
 

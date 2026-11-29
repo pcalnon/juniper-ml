@@ -146,7 +146,7 @@ to the thread — it *fixes* the thread on the way past.
 burst. That is the discriminator §5.1 left unnamed: **the burst is the absence of a re-pin, not
 the presence of a special wide path.**
 
-**Do not generalise this to "matmul re-pins".** The one-shot 512² matmul does not; the sustained
+**Do not generalize this to "matmul re-pins".** The one-shot 512² matmul does not; the sustained
 1500² one does. The re-pin is op-shape dependent and neither arm licenses a claim about the
 other.
 
@@ -185,7 +185,7 @@ runs. Pool creation, task generation, the stale-result drain and the shared-memo
 leave the width alone. The attribution note's *"candidate-pool creation is the obvious suspect"*
 is now tested and refuted.
 
-### 3.5 The re-pin is localised to one call
+### 3.5 The re-pin is localized to one call
 
 `_collect_training_results` is a `result_queue.get()` / `_validate_training_result` loop. Wrapping
 the validator interleaves a checkpoint immediately after each `get()` (`growth-bisect.json`):
@@ -278,7 +278,7 @@ python3 util/ad-hoc/2026-09-11_icv_trace_align.py --json <dir>/growth.json
 Evidence from this session is retained at
 `~/.local/state/juniper-experiments/suites/pf8-icv-checkpoint-20260911/` — four files:
 `getter-side-effect.json`, `icv-map.json`, `growth.json` (3 iterations),
-`growth-bisect.json` (2 iterations, the §3.5 localisation).
+`growth-bisect.json` (2 iterations, the §3.5 localization).
 
 **Stop condition.** If the `icv-map` control arm (`none`) reports `repinned: true`, the
 instrument is perturbing the measurement and no arm in that run is interpretable — fix the
@@ -288,7 +288,7 @@ checkpoint before quoting anything from it.
 
 ## 7. Residuals
 
-1. **The exact rebuild path inside the worker payload that re-pins** (§3.5). Localised to
+1. **The exact rebuild path inside the worker payload that re-pins** (§3.5). Localized to
    `result_queue.get()`; a plain small-tensor `pickle.loads` does not reproduce it. Naming it
    needs either a larger / shared-memory-backed payload arm, or an interposer on
    `omp_set_num_threads`.
@@ -296,7 +296,7 @@ checkpoint before quoting anything from it.
    does. Untested whether the discriminator is size, duration, or repetition.
 3. **The listener has not been re-measured with this instrument.** Every reading here is
    single-process. The listener's shape was established in the attribution note's §1 and is not
-   in doubt, but the stage-level localisation of §3.5 has only been shown in-process.
+   in doubt, but the stage-level localization of §3.5 has only been shown in-process.
    `ptrace_scope` is 1 on this host, and the `/proc/<pid>/task/` census needs no ptrace — but the
    ICV read does need to run *inside* the listener, which this probe does not do.
 4. Magnitudes were taken at high ambient load (§5, last bullet).

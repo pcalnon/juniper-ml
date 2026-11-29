@@ -21,7 +21,7 @@ Two previously unknown defects were found during the re-run, both of which corru
 | 2 | **GPU leak** — candidate forkserver children survive teardown holding CUDA contexts | card fills across a campaign; candidates die at instantiation; run reports `succeeded` / `no_candidate` / 1 unit | RAISED — juniper-cascor#509; worked around by reaping before every cell |
 | 3 | **Stall window** — `run_suite` could not pass `--stall-seconds`, and no epoch progress is reported during candidate training | healthy large-pool cells killed at 120 s and recorded as `stalled` / 0 units | FIXED — juniper-ml#1069 (`execution.stall_seconds`) |
 
-Because defects 2 and 3 present as plausible results rather than as errors, every number in this document was collected with an explicit `oom == 0` filter and a reap before each cell. §6 records what that screening does and does not license as a claim about *prior* evidence: the original P4 E-B/E-C accuracies were read directly and **agree with this arc's clean re-run**, though the original's 1-unit characterisation of moon/gaussian is superseded (§6.1).
+Because defects 2 and 3 present as plausible results rather than as errors, every number in this document was collected with an explicit `oom == 0` filter and a reap before each cell. §6 records what that screening does and does not license as a claim about *prior* evidence: the original P4 E-B/E-C accuracies were read directly and **agree with this arc's clean re-run**, though the original's 1-unit characterization of moon/gaussian is superseded (§6.1).
 
 ---
 
@@ -112,7 +112,7 @@ That identity doubles as a reproducibility check on the whole harness. **Any fut
 
 **F-4 — pool size does not translate into accuracy.** Validation accuracy spans 0.545-0.670 with no systematic ordering by pool: the largest pool is best in the cap-4 row and worst in the cap-8 row. With one seed per cell the within-row spread (0.03-0.065) is not distinguishable from seed noise. **A better candidate is not the same as a better network.**
 
-**F-5 — spiral remains hard at this budget.** The best cell reaches 0.670 validation accuracy, far above the 0.500 the broken runs sat at but far below the ≈0.995 the direct CLI reaches on a radius-10 spiral. Whether this is a budget ceiling (12 units), a scale/parameterisation difference between the service and CLI paths, or a genuine service-path limitation is **open** and is the natural successor question to F-P4-1.
+**F-5 — spiral remains hard at this budget.** The best cell reaches 0.670 validation accuracy, far above the 0.500 the broken runs sat at but far below the ≈0.995 the direct CLI reaches on a radius-10 spiral. Whether this is a budget ceiling (12 units), a scale/parameterization difference between the service and CLI paths, or a genuine service-path limitation is **open** and is the natural successor question to F-P4-1.
 
 **F-6 — at smoke budget, spiral is beyond budget, alongside checkerboard.** With a 2-unit cap, spiral (0.350) and checkerboard (0.475) are both at or below chance while moon/gaussian/circles/xor all clear 0.96. E-C's spiral rows are therefore **not** a usable noise-robustness measurement: the curve is flat because the unit cap binds, not because spiral is noise-robust. A meaningful spiral noise curve needs a budget nearer E-A's.
 
@@ -156,7 +156,7 @@ records four of six E-B rows at **1** unit; every row here recruits **2**:
 | checkerboard | 0.5000 / 1u | 0.475 / 2u  | **−0.025**, extra unit   |
 | spiral       | degenerate  | 0.350 / 2u  | was F-P4-1-degenerate    |
 
-So the original's characterisation of moon/gaussian as *1-unit* problems is superseded, and accuracy moves
+So the original's characterization of moon/gaussian as *1-unit* problems is superseded, and accuracy moves
 in **both** directions — down for gaussian and checkerboard. These are budget-boundary differences at a
 2-unit cap, not evidence of contamination in either direction, and no mechanism here explains them.
 
