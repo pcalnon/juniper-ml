@@ -6,9 +6,11 @@ Project: juniper-ml
 Sub-Project: ad-hoc tooling
 Author: Paul Calnon
 Created: 2026-11-28
-Status: ad-hoc — migration (`scan` is read-only; `apply` rewrites only the in-scope files it lists)
+Status: ad-hoc — migration (`scan` is read-only; `apply` rewrites the in-scope files it lists, and a link to a moved
+        anchor in any other tracked Markdown file outside notes/releases/ and papers/)
 Retire when: RETAINED — ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
-Related: juniper-ml#2692 (the three-document conversion this sweep extends to the whole repository)
+Related: juniper-ml#2692 (the three-document conversion this sweep extends to the whole repository); juniper-ml#2698
+         (part 1 of 4, which added this tool); the holes closed on 2026-11-29 (listed at the end of this docstring)
 
 The Overtoad's rulings for this sweep (2026-11-29, answering the request of 2026-11-28):
   * scope: every document written in this repository EXCEPT notes/releases/ (published release notes, which the
@@ -21,43 +23,67 @@ Scope is chosen explicitly, as the Overtoad's 2026-10-26 ruling on counting scri
 TRACKED Markdown files that `git ls-files` lists, so the gitignored tmp/ directory is excluded by construction, and
 any path under tmp/ is refused by name as well. Tracked SYMLINKS are skipped (CLAUDE.md is a link to AGENTS.md, and
 nine notes/legacy/ links dangle), so no text is counted twice and no link target is rewritten through a link.
-Untracked files and sibling worktrees are never read or written.
+Untracked files and sibling worktrees are never written; a --sibling-root checkout is only read.
 
 The British-to-American word list is codespell's `en-GB_to_en-US` dictionary, read at run time from an installed
 codespell (`--gb-dict`), plus EXTRA_WORDS: the forms that dictionary lacks and this repository uses, each one read in
-context on 2026-11-28. Words are matched whole and case-insensitively, splitting on every non-letter, so
-"re-synchronised" yields "synchronised" (codespell itself reads the hyphenated compound as one unknown word).
-Replacements keep the original's case (behaviour/Behaviour/BEHAVIOUR -> behavior/Behavior/BEHAVIOR).
+context. Words are matched whole and case-insensitively, splitting on every non-letter, so "re-synchronised" yields
+"synchronised" (codespell itself reads the hyphenated compound as one unknown word). Replacements keep the original's
+case (behaviour/Behaviour/BEHAVIOUR -> behavior/Behavior/BEHAVIOR).
 
-Every hit is classified by where it sits, because a blind substitution corrupts code, links and quotations:
+Each file is first laid out the way CommonMark reads it (layout_of): YAML front matter (a first line of `---`, YAML,
+then `---` or `...`; anything else is a thematic break), fenced code at any indentation (so inside list items) and
+inside blockquotes (a closing fence carries no info string), indented code blocks, HTML comments and <pre> blocks that
+span lines, ATX and setext headings, and the paragraph-like blocks over which code spans, quotations and printed
+phrases are found, so that one wrapping a line is still seen. Every hit is then classified by where it sits, because
+a blind substitution corrupts code, links and quotations:
 
-  fence, frontmatter, code, url, html, identifier  -- EXCLUDED: never converted (code blocks and spans, link targets,
-                                                      tags, YAML front matter, paths and identifiers)
-  quoted                                            -- inside "..." on the line: converted unless it is a literal or
-                                                      a verbatim quotation (decided per hit; see --decisions)
-  heading                                           -- converted; its anchor moves, so links to it are rewritten
-  word-review                                       -- a REVIEW_WORDS word: converted only by its rule
-  prose                                             -- converted
+  fence, indented, frontmatter, code, url,  -- EXCLUDED: never converted (fenced and indented code, code spans and
+  html, identifier, name                       <code>/<pre> content, link targets, tags and HTML comments, YAML front
+                                               matter, paths, identifiers, slugs and code literals, proper names)
+  quoted       -- inside "...", “...”, '...' or ‘...’: KEPT until decided. A quotation whose text a source holds
+                  verbatim (juniper-ml's tracked non-Markdown files, notes/releases/, papers/ and every --sibling-root
+                  checkout, none of their util/ad-hoc/ scripts) is kept and names that source; any other is UNDECIDED
+                  until a --decisions row keeps or converts it
+  heading      -- converted; its anchor moves, so links to it are rewritten
+  word-review  -- a REVIEW_WORDS word, or a NAME_PRONE word capitalized mid-sentence: converted only by its rule;
+                  a hit no rule decides is UNDECIDED
+  prose        -- converted
 
 Usage:
-    python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py scan  --gb-dict PATH --out DIR [--include P ...]
-                                                                    [--sibling-root DIR ...]
-    python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py apply --gb-dict PATH --out DIR --include P [...]
-                                                                    [--decisions TSV] [--dry-run]
+    python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py scan   --gb-dict PATH --out DIR [--include P ...]
+                                             [--decisions TSV] [--sibling-root DIR ...]
+    python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py apply  --gb-dict PATH --out DIR --include P [...]
+                                             [--decisions TSV] [--sibling-root DIR ...] [--dry-run] [--require-decided]
+    python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py verify --gb-dict PATH [--base REF]
+    python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py decide --review DIR/review.tsv --picks TSV --decisions TSV
 
 `--include` takes path prefixes (`docs/`, `notes/`, `README.md`); a file is in scope when its path equals or starts
 with one, and never when it is under ALWAYS_EXCLUDED. `apply` writes DIR/changes.tsv (every conversion),
-DIR/review.tsv (every quoted and word-review hit with the decision taken and why), DIR/anchors.tsv (moved anchors and
-the links rewritten), and DIR/manifest.tsv (sha256 of each changed file before and after). A --decisions TSV
+DIR/review.tsv (every hit a reader must check: quoted, word-review, ALL-CAPS, names, slugs, indented code and HTML
+comments, with the decision taken, why, and the quotation or note), DIR/anchors.tsv (moved anchors, and every link to
+one with what was done to it), and DIR/manifest.tsv (sha256 of each changed file before and after). A --decisions TSV
 (columns: path, line_key, word, occurrence, decision, reason; decision `convert` or `keep`) overrides the rule-based
 decision for one hit. line_key hashes the line with every mapped word in its American form, and occurrence counts
 both spellings, so a decision survives the line moving AND the sweep converting its other words (see decision_key);
 scan's hits.tsv prints both for every hit. The decisions this sweep took are kept in
 util/ad-hoc/2026-11-28_british_spelling_sweep_decisions.tsv. `verify` proves the working tree's diff against a base
 holds nothing but mapped respellings.
-Exit 0 on success; 1 when `apply` finds a link to a moved anchor in a file outside the scope (left unrewritten) or a
---decisions row that matches no hit (a stale keep would otherwise fall back to converting), or when `verify` finds an
+Exit 0 on success; 1 when `apply` finds a link to a moved anchor it may not rewrite (in notes/releases/ or papers/, or
+in a tracked non-Markdown file), a --decisions row for an in-scope file that matches no hit (a stale keep would
+otherwise fall back to its default), or, with --require-decided, an UNDECIDED hit; or when `verify` finds an
 unexplained change; 2 on a usage error.
+
+Holes closed on 2026-11-29, found by part 1's second reviewer (each one's real instances are listed in
+prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_american-spelling-sweep-part-1-landed-tool-holes-and-parts-2-4-next.md):
+code spans and quotations that wrap a line (block_spans); a quotation converting by default, and single-quoted
+literals not seen at all (Corpus, the quoted rule); ALL-CAPS code literals (KNOWN_CODE_WORDS); fences inside list
+items and blockquotes, a closing fence carrying an info string, indented code blocks, and HTML comments and <pre>
+read as prose (layout_of); reference definitions, titled links, <a href> and absolute GitHub links to a moved anchor
+(LINK_REF_RES); setext headings, and slug() on a heading with a link, HTML or emphasis (heading_text); front matter
+that is unclosed or a thematic break (front_matter_end); lowercase slugs (slug_note); literal_cancel keeping prose
+that merely sits near a status word; analyses_role reading one line and across a sentence end. Also: PROPER_NAMES,
+NAME_PRONE, and the -isable, -tre, -bre, -ant and -ence endings of the suspects pass (counterpart_suspects).
 """
 
 from __future__ import annotations
@@ -115,7 +141,7 @@ EXTRA_WORDS = {
     "dependant": "dependent", "dependants": "dependents",
 }
 
-# Words converted only by a rule (see review_decision); a hit with no rule is kept and listed.
+# Words converted only by a rule (see rule_decision); a hit with no rule is kept and listed as UNDECIDED.
 REVIEW_WORDS = {
     "dialogue": "American English uses both dialogue (conversation) and dialog (a UI box)",
     "dialogues": "American English uses both dialogue (conversation) and dialog (a UI box)",
@@ -132,15 +158,45 @@ REVIEW_WORDS = {
 REVIEW_MAPPING = {"analyses": "analyzes", "canceller": "canceler"}
 CANCEL_WORDS = {"cancelled", "cancelling", "uncancelled", "canceller"}
 
-EXCLUDED = ("fence", "frontmatter", "code", "url", "html", "identifier")
-REVIEW = ("quoted", "heading", "word-review")
+# A British spelling inside a proper name stays as the name is spelled (codespell would turn MITRE into MITER).
+PROPER_NAMES = ("MITRE", "Security Centre", "Ministry of Defence")
+# Words a British proper name often carries (the surname Grey, a Centre, Defence, Labour, an Organisation, a
+# Programme, a Theatre): capitalized mid-sentence they are kept as UNDECIDED; anywhere else they convert.
+NAME_PRONE = {
+    "centre", "centres", "defence", "defences", "grey", "greys", "mitre", "mitres", "labour", "organisation",
+    "organisations", "programme", "programmes", "theatre", "theatres",
+}
+# ALL-CAPS British words that code uses verbatim as a value, so a document naming the value keeps them:
+#   EQUALISE  a bucket name in util/ad-hoc/2026-08-16_h2h_wide_nrot3.yaml
+KNOWN_CODE_WORDS = {"EQUALISE"}
 
-FENCE_RE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
-HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
-CODE_SPAN_RE = re.compile(r"(`+)(.+?)\1")
-URL_RES = (re.compile(r"\]\([^)]*\)"), re.compile(r"<https?://[^>]+>"), re.compile(r"https?://[^\s)>\]]+"))
-HTML_RE = re.compile(r"</?[A-Za-z][^>]*>")
-QUOTED_RES = (re.compile(r'"[^"\n]*"'), re.compile("“[^”\n]*”"))
+EXCLUDED = ("fence", "indented", "frontmatter", "code", "url", "html", "identifier", "name")
+REVIEW = ("quoted", "heading", "word-review")
+UNDECIDED = "UNDECIDED"
+
+BQ_PREFIX_RE = re.compile(r"^(?:[ ]{0,3}>[ ]?)+")
+FENCE_RE = re.compile(r"^(\s*)(`{3,}|~{3,})(.*)")  # an opening fence, at any indentation (a list item indents one)
+FENCE_CLOSE_RE = re.compile(r"^\s*(`{3,}|~{3,})\s*$")  # a closing fence carries no info string
+HEADING_RE = re.compile(r"^\s{0,3}#{1,6}(?!\S)")
+SETEXT_RE = re.compile(r"^\s{0,3}(?:=+|-+)\s*$")
+THEMATIC_RE = re.compile(r"^\s{0,3}(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$")
+LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+]|\d{1,9}[.)])(?!\S)")
+LIST_MARKER_ONLY_RE = re.compile(r"(?:[-*+]|\d{1,9}[.)])")  # .fullmatch(): a list marker and nothing else
+TABLE_ROW_RE = re.compile(r"^\s*\|")
+YAML_KEY_RE = re.compile(r"""[A-Za-z0-9_"'][^:]*:(?!\S)""")  # .match(): a `key:` line
+YAML_LINE_RE = re.compile(r"""\s+\S|-\s|[A-Za-z0-9_"'][^:]*:(?!\S)""")  # .match(): a key, a list item, a continuation
+BACKTICK_RUN_RE = re.compile(r"`+")
+CODE_TAG_RE = re.compile(r"<(code|kbd|samp|tt)\b[^>]*>.*?</\1\s*>", re.I | re.S)
+HTML_OPEN_RE = re.compile(r"<!--|<pre(?=[\s>])", re.I)
+PRE_CLOSE_RE = re.compile(r"</pre\s*>", re.I)
+# Link targets, autolinks, bare URLs and reference definitions; none may cross a line end.
+URL_RES = (re.compile(r"\]\([^)\n]*\)"), re.compile(r"<https?://[^>\n]+>"), re.compile(r"https?://[^\s)>\]]+"), re.compile(r"^[ ]{0,3}\[[^\]\n]+\]:[ \t]*\S+", re.M))
+HTML_RE = re.compile(r"</?[A-Za-z][^>\n]*>")
+QUOTED_RES = (re.compile(r'"[^"]*"'), re.compile("“[^”]*”"))  # found over a whole block, so a quotation may wrap
+SINGLE_QUOTED_RES = (
+    re.compile(r"(?<![\w'’])'(?=[^\s'])[^'\n]*?(?<=[^\s'])'(?![\w'’])"),  # 'colour', but neither don't nor users'
+    re.compile(r"(?<![\w’])‘[^’\n]*’(?![\w])"),
+)
 WORD_RE = re.compile(r"[A-Za-z]+")
 IDENTIFIER_CHUNK_RE = re.compile(r"[_\\]|::|--|\.[A-Za-z0-9]{1,6}$|^--?[a-z]|[A-Za-z0-9]\.[A-Za-z_]|[A-Za-z][0-9]|[0-9][A-Za-z]")
 # A slash makes a chunk a PATH only in these shapes (path_like); "normalisation/validation" and "train/val/test" are
@@ -150,8 +206,24 @@ PATH_START_RE = re.compile(r"\.{0,2}/|~/")  # .match(): ./x, ../x, /x, ~/x
 PATH_EXT_RE = re.compile(r"\.[A-Za-z0-9]{1,6}(?=[#/]|\Z)")  # .search(): a file extension at the end or before # or /
 PATH_ROOT_RE = re.compile(r"(?:notes|docs|util|tests|reports|prompts|scripts|conf|src|papers|images|resources|tmp|juniper-[a-z-]+|\.github|\.claude)/")  # .match(): a top-level directory of this repository
 TREE_GLYPHS = ("├", "└", "│")  # the box-drawing characters of a repository-tree diagram
-LINK_TARGET_RE = re.compile(r"\]\(([^)#\s]*)#([^)\s]+)\)")
-SUSPECT_RE = re.compile(r"^[a-z]+(?:is(?:e|es|ed|ing|ation|ations|er|ers)|ys(?:e|es|ed|ing)|our(?:s|ed|ing|ite|ites)?|ogues?|ll(?:ed|ing|er|ers))$")
+CHAIN_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+){2,}")  # .fullmatch(): three or more lowercase words joined by hyphens
+# A link that names an anchor: the target is group 1 and the anchor group 2.
+LINK_TARGET_RE = re.compile(r"\]\(\s*<?([^)#\s>]*)#([^)\s>\"']+)")  # an inline link ](t#a), titled or <>-wrapped too
+GITHUB_FILE_RE = re.compile(r"https?://github\.com/pcalnon/juniper-ml/(?:blob|tree)/([^/\s]+)/([^#\s)>\]\"']+)")
+LINK_REF_RES = (
+    LINK_TARGET_RE,
+    re.compile(r"^[ ]{0,3}\[[^\]\n]+\]:[ \t]*<?([^\s#>]*)#([^\s>\"']+)", re.M),  # a reference definition [x]: t#a
+    re.compile(r"""\bhref\s*=\s*["']([^"'#\s]*)#([^"'\s]+)""", re.I),  # <a href="t#a">
+    re.compile(r"(?<![(<\"'=])(https?://github\.com/pcalnon/juniper-ml/(?:blob|tree)/[^/\s]+/[^#\s)>\]\"']+)#([A-Za-z0-9_-]+)"),  # a bare URL
+)
+# The text GitHub renders for a heading (heading_text), from which it derives the anchor.
+IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+INLINE_LINK_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+REF_LINK_RE = re.compile(r"\[([^\]]*)\]\[[^\]]*\]")
+AUTOLINK_RE = re.compile(r"<((?:https?|mailto):[^>]+)>")
+UNDERSCORE_EMPHASIS_RE = re.compile(r"(?<![A-Za-z0-9_])(_+)(?=\S)(.+?)(?<=\S)\1(?![A-Za-z0-9_])")
+ESCAPE_RE = re.compile(r"\\([!-/:-@\[-`{-~])")
+SUSPECT_RE = re.compile(r"^[a-z]+(?:is(?:e|es|ed|ing|ation|ations|er|ers|able|ably|ability)|ys(?:e|es|ed|ing)|our(?:s|ed|ing|ite|ites)?|ogues?|ll(?:ed|ing|er|ers)|tres?|bres?)$")
 SUSPECT_ALLOW = set(
     """otherwise promise promises promised rise rises raise raises raised raising arise arises arising wise precise
     imprecise concise exercise exercises exercised exercising unexercised expertise premise premises surprise surprises
@@ -172,11 +244,38 @@ SUSPECT_ALLOW = set(
     excelling rebelled repelled fulfilled distilled instilled recalled recalling falling faller seller sellers telling
     teller tellers yelled dwelling swelling smelling shelling selling walled paywalled eyeballed eyeballing trolled
     stroller milled miller grilled nulled analyse paralyse catalyse rogue rogues vogue league plague vague tongue
-    intrigue fatigue epilogue unmarshaller goller folling executionpromise""".split()
+    intrigue fatigue epilogue unmarshaller goller folling executionpromise
+    advisable inadvisable revisable exercisable comprisable improvisable macabre timbre""".split()
 )
+# -ant and -ence words are listed as suspects only beside their American counterpart (dependant/dependent).
+COUNTERPART_ENDINGS = (("ant", "ent"), ("ants", "ents"), ("ence", "ense"), ("ences", "enses"))
 # "analyses" is the verb (-> analyzes) only before an object and after a word that is not a determiner or adjective.
 ANALYSES_OBJECT = {"it", "them", "the", "a", "an", "each", "every", "this", "that", "these", "those", "its", "their", "whether", "how", "what", "why", "which", "all", "both", "any", "one"}
 ANALYSES_NOUN_PREV = {"the", "these", "those", "two", "three", "four", "five", "six", "several", "prior", "both", "all", "many", "some", "such", "our", "his", "her", "their", "its", "of", "and", "or", "other", "earlier", "previous", "independent", "separate", "follow-up", "root-cause", "cause", "dogfooding", "emphasized", "comprehensive", "remediation", "roadmap", "following", "own", "further", "detailed", "in-depth", "these", "no", "any", "more", "fewer", "those", "your", "my", "per", "four", "parallel"}
+# GitHub Actions' run and job conclusion values: "cancelled" in a list of these is the literal (literal_cancel).
+CONCLUSION_VALUES = "success|failure|cancelled|canceled|timed_out|startup_failure|skipped|neutral|action_required|stale|in_progress|queued|completed|waiting|pending|requested"
+_VALUE_WRAP = "[`'\"*_]*"
+_VALUE_SEP = r"(?:,|/|\||\bor\b|\band\b|\bnor\b)"
+_VALUE_COUNT = r"(?:\d[\d,]*\s+)?"  # a tally: "16 success / 5 neutral / 3 cancelled / 1 failure"
+CANCEL_AFTER_VALUE_RE = re.compile(r"\b(?:" + CONCLUSION_VALUES + ")" + _VALUE_WRAP + r"\s*(?:" + _VALUE_SEP + r"\s*)+" + _VALUE_WRAP + _VALUE_COUNT + _VALUE_WRAP + r"\Z", re.I)
+CANCEL_BEFORE_VALUE_RE = re.compile(r"\A" + _VALUE_WRAP + r"\s*(?:" + _VALUE_SEP + r"\s*)+" + _VALUE_WRAP + _VALUE_COUNT + _VALUE_WRAP + r"(?:" + CONCLUSION_VALUES + r")\b", re.I)
+CANCEL_FIELD_RE = re.compile(r"(conclusion|status|state|result|outcome)\s*(=|:|==|is|in|∈)?\s*[`'\"{(\[]?\s*$")
+
+# Where a quotation's source text may sit (Corpus): text files only, a bounded size, no VCS, dependency or temp trees.
+SOURCE_SUFFIXES = frozenset(".py .pyi .bash .sh .zsh .yaml .yml .toml .json .txt .md .markdown .rst .cfg .ini .conf .js .mjs .ts .tsx .jsx .html .css .sql .j2 .jinja .tpl .service .timer .example".split())
+SOURCE_NAMES = frozenset({"Makefile", "Dockerfile", "Justfile"})
+# util/ad-hoc/ is skipped as a source too: its scripts are mostly the ones that WROTE these documents, so they hold
+# the documents' own text (a quotation of a juniper-ml note found there is not a quotation of code).
+SKIP_DIRS = frozenset({".git", "node_modules", "tmp", "worktrees", ".venv", "venv", "__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache", ".tox", "site-packages", "htmlcov", "dist", "build", "logs", "ad-hoc"})
+MAX_SOURCE_BYTES = 2_000_000
+SOURCE_DROP_RE = re.compile(r"[*`]+")
+WHITESPACE_RE = re.compile(r"\s+")
+COMMENT_MARKER_RE = re.compile(r"^[ \t]*(?:#+|//+)[ \t]?", re.M)
+
+# One mapped word: line index and column, the word and its American form, its context, a detail (a quotation's text,
+# or why it is excluded), its block and its offset there, and (quoted only) the block text before and after the
+# quotation, which tells a source from a copy of the document (Corpus.find).
+Hit = collections.namedtuple("Hit", "idx start word american ctx detail para para_start around")
 
 
 def area_of(path: str) -> str:
@@ -298,11 +397,15 @@ CAPS_LABEL_RE = re.compile(r"[A-Z0-9]+(?:[-_][A-Z0-9]+)+")
 #   "NEW BEHAVIOUR"     util/ad-hoc/2026-09-10_screen_test_mutation_check.py:108
 # Every other ALL-CAPS hit is emphasis: converted, and listed in review.tsv with whether code also uses the word.
 KNOWN_CODE_PHRASES = ("BEHAVIOUR CHANGE", "NEW BEHAVIOUR")
+# Matched over a block, with any whitespace between the words, so a phrase that wraps a line is still seen.
+PHRASE_RES = tuple(re.compile(r"\s+".join(re.escape(w) for w in p.split())) for p in KNOWN_CODE_PHRASES)
+NAME_RES = tuple(re.compile(r"(?<![A-Za-z])" + r"\s+".join(re.escape(w) for w in p.split()) + r"(?![A-Za-z])") for p in PROPER_NAMES)
 
 
 def in_code_phrase(line: str, start: int, end: int) -> bool:
-    for phrase in KNOWN_CODE_PHRASES:
-        for m in re.finditer(re.escape(phrase), line):
+    """True when [start, end) sits inside a KNOWN_CODE_PHRASES phrase; `line` may be a whole block."""
+    for rx in PHRASE_RES:
+        for m in rx.finditer(line):
             if m.start() <= start and end <= m.end():
                 return True
     return False
@@ -334,93 +437,546 @@ def code_literals(repo: Path, candidates: set[str]) -> frozenset[str]:
     return frozenset(m.group(0) for m in re.finditer(alternation, proc.stdout))
 
 
-def classify_lines(lines: list[str], mapping: dict[str, str]):
-    """Yield (idx, start, word, american, context) for every mapped word.
+def code_spans(text: str) -> list[tuple[int, int]]:
+    """CommonMark code spans: a backtick run opens one and the next run of the SAME length closes it, across line
+    ends inside the block; a run with no partner is literal. A backslash before a run escapes its first backtick."""
+    runs = [(m.start(), m.end()) for m in BACKTICK_RUN_RE.finditer(text)]
+    found = []
+    i = 0
+    while i < len(runs):
+        a, b = runs[i]
+        slashes = 0
+        while a - slashes - 1 >= 0 and text[a - slashes - 1] == "\\":
+            slashes += 1
+        if slashes % 2:
+            a += 1
+        width = b - a
+        partner = next((k for k in range(i + 1, len(runs)) if runs[k][1] - runs[k][0] == width), None) if width else None
+        if partner is None:
+            i += 1
+            continue
+        found.append((a, runs[partner][1]))
+        i = partner + 1
+    return found
+
+
+def front_matter_end(lines: list[str]) -> int | None:
+    """The index of the line closing a YAML front-matter block, or None when the file has none: a first line of
+    exactly `---`, YAML after it (a `key:` first, then keys, list items, continuations and comments) and a closing
+    `---` or `...`. Anything else is a thematic break, and the lines after it are read as prose."""
+    if not lines or lines[0].strip() != "---":
+        return None
+    for i in range(1, len(lines)):
+        if lines[i].strip() in ("---", "..."):
+            body = [ln for ln in lines[1:i] if ln.strip() and not ln.lstrip().startswith("#")]
+            return i if body and YAML_KEY_RE.match(body[0]) and all(YAML_LINE_RE.match(ln) for ln in body) else None
+    return None
+
+
+def html_scan(line: str, state: str | None, out: list[tuple[int, int, str]], closes=None) -> str | None:
+    """Append the spans of `line` inside an HTML comment ('html') or a <pre> block ('code') to `out`, starting in
+    `state` (None, 'comment' or 'pre'), and return the state left open for the next line.
+
+    An opener inside a code span is text, not HTML; so is `<pre` anywhere but a line's start (a <pre> block opens a
+    line), and so is any opener `closes(column, state)` says nothing later in the file closes: a prose mention of
+    "<!--" must not swallow the rest of the file."""
+    pos = 0
+    code = None
+    while pos <= len(line):
+        if state == "comment":
+            k = line.find("-->", pos)
+            end = len(line) if k == -1 else k + 3
+            out.append((pos, end, "html"))
+            if k == -1:
+                return state
+            state, pos = None, end
+        elif state == "pre":
+            m = PRE_CLOSE_RE.search(line, pos)
+            end = len(line) if m is None else m.end()
+            out.append((pos, end, "code"))
+            if m is None:
+                return state
+            state, pos = None, end
+        else:
+            if code is None:
+                code = code_spans(line)
+            opener = None
+            for m in HTML_OPEN_RE.finditer(line, pos):
+                kind = "comment" if m.group(0) == "<!--" else "pre"
+                if inside(m.start(), code) or (kind == "pre" and line[:m.start()].strip(" >")):
+                    continue
+                if closes is None or closes(m.start(), kind):
+                    opener = (m.start(), kind)
+                    break
+            if opener is None:
+                return None
+            pos, state = opener
+    return state
+
+
+class Layout:
+    """What layout_of found: whole-line contexts, HTML spans, list membership, inline blocks and headings."""
+
+    def __init__(self, n: int) -> None:
+        self.ctx: list[str | None] = [None] * n  # "frontmatter", "fence" or "indented" for a whole line
+        self.partial: dict[int, list[tuple[int, int, str]]] = collections.defaultdict(list)  # HTML comments, <pre>
+        self.tree_from: dict[int, int] = {}  # inside a fence: where a tree diagram's "# comment" prose starts
+        self.in_list: list[bool] = [False] * n
+        self.blocks: list[list[int]] = []  # runs of lines a span may cross: a paragraph, one table row, one heading
+        self.headings: list[tuple[int, str]] = []  # (first line, raw heading text), ATX and setext, in order
+        self.heading_lines: set[int] = set()
+
+
+def split_quote_prefix(line: str) -> tuple[int, str]:
+    """(blockquote depth, the line after its `>` markers)."""
+    m = BQ_PREFIX_RE.match(line)
+    return (m.group(0).count(">"), line[m.end():]) if m else (0, line)
+
+
+def indent_width(content: str) -> int:
+    expanded = content.expandtabs(4)
+    return len(expanded) - len(expanded.lstrip(" "))
+
+
+def fully_covered(parts, line: str) -> bool:
+    """True when the (start, end, kind) spans cover every non-space character of `line`."""
+    if not parts:
+        return False
+    covered = [False] * len(line)
+    for a, b, _kind in parts:
+        for k in range(a, min(b, len(line))):
+            covered[k] = True
+    return all(covered[k] or line[k].isspace() for k in range(len(line)))
+
+
+def layout_of(lines: list[str]) -> Layout:
+    """Lay a Markdown file out the way CommonMark reads it: close enough for this sweep, and where it is unsure
+    (a fence at any indentation), on the side of calling text code."""
+    lay = Layout(len(lines))
+    first = 0
+    fm_end = front_matter_end(lines)
+    if fm_end is not None:
+        for i in range(fm_end + 1):
+            lay.ctx[i] = "frontmatter"
+        first = fm_end + 1
+    fence = None  # (character, length, blockquote depth) of the open fence
+    html_state = None  # an HTML comment or <pre> block an earlier line left open
+    list_active = indented = False
+    prev = "start"
+    full = "\n".join(lines)
+    line_offsets = [0]
+    for ln in lines[:-1]:
+        line_offsets.append(line_offsets[-1] + len(ln) + 1)
+
+    def closes(i: int):
+        def closed_later(col: int, kind: str) -> bool:
+            at = line_offsets[i] + col
+            return full.find("-->", at + 4) != -1 if kind == "comment" else PRE_CLOSE_RE.search(full, at) is not None
+        return closed_later
+
+    for i in range(first, len(lines)):
+        line = lines[i]
+        depth, content = split_quote_prefix(line)
+        if fence is not None and fence[2] and depth < fence[2]:
+            fence = None  # the blockquote that held the fence ended, and the fence with it
+        if fence is not None:
+            lay.ctx[i] = "fence"
+            close = FENCE_CLOSE_RE.match(content)
+            if close and close.group(1)[0] == fence[0] and len(close.group(1)) >= fence[1]:
+                fence = None
+            elif any(g in line for g in TREE_GLYPHS) and " # " in line:
+                lay.tree_from[i] = line.index(" # ") + 3
+            prev = "fence"
+            continue
+        carried = html_state is not None
+        if carried:
+            html_state = html_scan(line, html_state, lay.partial[i], closes(i))
+            if html_state is not None:
+                prev = "other"
+                continue
+        if not content.strip():
+            prev = "blank"
+            continue
+        width = indent_width(content)
+        if indented and width >= 4:
+            lay.ctx[i] = "indented"
+            continue
+        indented = False
+        if width >= 4 and not list_active and not carried and prev in ("start", "blank", "heading", "fence"):
+            indented = True  # an indented code block: it cannot interrupt a paragraph, and a list item's is its text
+            lay.ctx[i] = "indented"
+            continue
+        opener = FENCE_RE.match(content)
+        if opener and not (opener.group(2)[0] == "`" and "`" in opener.group(3)):
+            fence = (opener.group(2)[0], len(opener.group(2)), depth)
+            lay.ctx[i] = "fence"
+            prev = "fence"
+            continue
+        if not carried:
+            html_state = html_scan(line, None, lay.partial[i], closes(i))
+        is_heading = bool(HEADING_RE.match(content))
+        if LIST_MARKER_RE.match(content) and not THEMATIC_RE.match(content):
+            list_active = True
+        elif is_heading or THEMATIC_RE.match(content) or (prev == "blank" and width < 2):
+            list_active = False
+        lay.in_list[i] = list_active
+        prev = "heading" if is_heading else "para"
+
+    block: list[int] = []
+    kind, block_depth = "", 0
+    for i, line in enumerate(lines):
+        depth, content = split_quote_prefix(line)
+        if lay.ctx[i] is not None or not content.strip() or fully_covered(lay.partial.get(i), line):
+            if block:
+                lay.blocks.append(block)
+            block = []
+            continue
+        if SETEXT_RE.match(content) or THEMATIC_RE.match(content):
+            setext = (SETEXT_RE.match(content) and block and kind == "para" and block_depth == depth
+                      and not lay.in_list[block[0]] and not LIST_MARKER_RE.match(split_quote_prefix(lines[block[0]])[1]))
+            if setext:
+                lay.headings.append((block[0], "\n".join(split_quote_prefix(lines[j])[1].strip() for j in block)))
+                lay.heading_lines.update(block)
+            if block:
+                lay.blocks.append(block)
+            block = []  # the underline, or a thematic break, holds no words
+            continue
+        atx = bool(HEADING_RE.match(content))
+        row = bool(TABLE_ROW_RE.match(content))
+        if not block or atx or row or LIST_MARKER_RE.match(content) or kind in ("atx", "row") or depth != block_depth:
+            if block:
+                lay.blocks.append(block)
+            block = []
+            kind = "atx" if atx else ("row" if row else "para")
+            block_depth = depth
+        block.append(i)
+        if atx:
+            lay.headings.append((i, content))
+            lay.heading_lines.add(i)
+    if block:
+        lay.blocks.append(block)
+    lay.headings.sort()
+    return lay
+
+
+def block_spans(lines: list[str], lay: Layout):
+    """Spans found over whole blocks, then mapped back to lines, so one that wraps a line is still seen.
+
+    Returns ({line: [(start, end, kind, detail)]}, {line: (block text, the line's offset in it)}). Kinds: code (code
+    spans, <code>/<kbd>/<samp>/<tt>, <pre>), url, html (tags, comments), phrase (KNOWN_CODE_PHRASES), name
+    (PROPER_NAMES) and quoted, whose detail is the quotation's text. Quotations are found with code, link targets
+    and tags masked, so a quote mark inside them pairs with nothing."""
+    per_line: dict[int, list[tuple[int, int, str, str]]] = collections.defaultdict(list)
+    para_of: dict[int, tuple[str, int]] = {}
+    for i, parts in lay.partial.items():
+        per_line[i].extend((a, b, kind, "HTML comment" if kind == "html" else "<pre>", ("", "")) for a, b, kind in parts)
+    for block in lay.blocks:
+        offsets, pos = [], 0
+        for i in block:
+            offsets.append(pos)
+            pos += len(lines[i]) + 1
+        text = "\n".join(lines[i] for i in block)
+        for i, off in zip(block, offsets):
+            para_of[i] = (text, off)
+        masked = list(text)
+
+        def mask(a: int, b: int, _masked=masked) -> None:
+            for k in range(a, b):
+                if _masked[k] != "\n":
+                    _masked[k] = " "
+
+        for i, off in zip(block, offsets):
+            for a, b, _kind in lay.partial.get(i, ()):
+                mask(off + a, off + b)
+        found = []
+        current = "".join(masked)
+        for a, b in code_spans(current) + spans(current, (CODE_TAG_RE,)):
+            found.append((a, b, "code", ""))
+            mask(a, b)
+        current = "".join(masked)
+        for a, b in spans(current, URL_RES):
+            found.append((a, b, "url", ""))
+            mask(a, b)
+        current = "".join(masked)
+        for a, b in spans(current, (HTML_RE,)):
+            found.append((a, b, "html", "tag"))
+            mask(a, b)
+        current = "".join(masked)
+        for kind, regexes in (("phrase", PHRASE_RES), ("name", NAME_RES)):
+            for rx in regexes:
+                found.extend((m.start(), m.end(), kind, m.group(0)) for m in rx.finditer(text))
+        for rx in QUOTED_RES + SINGLE_QUOTED_RES:
+            for m in rx.finditer(current):
+                around = (text[max(0, m.start() - 60):m.start()], text[m.end():m.end() + 60])
+                found.append((m.start(), m.end(), "quoted", text[m.start() + 1:m.end() - 1], around))
+        for a, b, kind, detail, *around in found:
+            for i, off in zip(block, offsets):
+                end = off + len(lines[i])
+                if a < end and b > off:
+                    per_line[i].append((max(a, off) - off, min(b, end) - off, kind, detail, around[0] if around else ("", "")))
+    return per_line, para_of
+
+
+def span_at(line_spans, kind: str, pos: int):
+    """The first (start, end, kind, detail) span of that kind covering pos, or None."""
+    return next((s for s in line_spans if s[2] == kind and s[0] <= pos < s[1]), None)
+
+
+def sentence_initial(para: str, start: int) -> bool:
+    """True when the word at `start` opens a sentence, a block, a list item, a table cell or a heading."""
+    before = para[:start].rstrip(" \t\n*_\"'“‘([")
+    if not before or before[-1] in ".!?:;|#>":
+        return True
+    return bool(LIST_MARKER_ONLY_RE.fullmatch(before.rsplit("\n", 1)[-1].strip()))
+
+
+def normalize_source(text: str, code: bool = False) -> str:
+    """Emphasis and backtick markers dropped, whitespace runs collapsed: a document and its source compare alike. In
+    code, each line's leading comment marker (# or //) goes too, so a comment that wraps reads as one sentence."""
+    if code:
+        text = COMMENT_MARKER_RE.sub("", text)
+    return WHITESPACE_RE.sub(" ", SOURCE_DROP_RE.sub("", text))
+
+
+def read_source(p: Path) -> str | None:
+    """A text file's content, or None for a link, a non-file, a file over MAX_SOURCE_BYTES or a binary file."""
+    try:
+        if p.is_symlink() or not p.is_file() or p.stat().st_size > MAX_SOURCE_BYTES:
+            return None
+        data = p.read_bytes()
+    except OSError:
+        return None
+    if b"\0" in data[:8192]:
+        return None
+    return data.decode("utf-8", errors="replace")
+
+
+def source_files_under(root: Path):
+    """Text files under a sibling checkout, read-only, skipping VCS, worktree, dependency and temp trees."""
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for name in filenames:
+            p = Path(dirpath) / name
+            if p.suffix in SOURCE_SUFFIXES or name in SOURCE_NAMES:
+                yield p
+
+
+class Corpus:
+    """Text a document may quote verbatim, normalized (normalize_source): juniper-ml's tracked non-Markdown files and
+    its protected Markdown (notes/releases/, papers/), and every --sibling-root checkout. The documents under
+    conversion are not a source: a quotation of one converts with it. Nor is any util/ad-hoc/ directory (SKIP_DIRS),
+    whose scripts mostly wrote those documents; a quotation of one of them is UNDECIDED, for a reader."""
+
+    def __init__(self, repo: Path, sibling_roots=()) -> None:
+        self.code: list[tuple[str, str]] = []
+        self.prose: list[tuple[str, str]] = []
+        self._tokens: dict[tuple[str, bool], str | None] = {}
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=repo, check=True, capture_output=True).stdout
+        for path in out.decode("utf-8").split("\0"):
+            if not path or "tmp" in path.split("/")[:-1] or "ad-hoc" in path.split("/")[:-1]:
+                continue
+            markdown = path.endswith((".md", ".markdown"))
+            if markdown and not path.startswith(ALWAYS_EXCLUDED):
+                continue
+            text = read_source(repo / path)
+            if text is not None:
+                (self.prose if markdown else self.code).append((f"juniper-ml:{path}", normalize_source(text, code=not markdown)))
+        for root in sibling_roots:
+            for p in source_files_under(root):
+                text = read_source(p)
+                if text is not None:
+                    markdown = p.suffix in (".md", ".markdown")
+                    (self.prose if markdown else self.code).append((f"{root.name}:{p.relative_to(root)}", normalize_source(text, code=not markdown)))
+        self.code_blob = "\n".join(t for _, t in self.code)
+        self.all_blob = self.code_blob + "\n" + "\n".join(t for _, t in self.prose)
+
+    def stats(self) -> str:
+        return f"{len(self.code)} code files ({len(self.code_blob) / 1e6:.1f} MB), {len(self.prose)} Markdown sources"
+
+    def label_of(self, needle: str, code_only: bool = False) -> str:
+        for label, text in self.code if code_only else self.code + self.prose:
+            if needle in text:
+                return label
+        return "?"
+
+    def find(self, quotation: str, before: str = "", after: str = "") -> tuple[str | None, str]:
+        """(source, hint) for a quotation. The source is the CODE file (non-Markdown) holding it verbatim, which
+        makes the hit a kept literal; four or more words (and 20 characters) must match. Anything weaker is only a
+        hint for the reader of an UNDECIDED hit: the quotation sits verbatim in Markdown alone (a release note, a
+        sibling's document: it may have been copied there from a juniper-ml note that converts), or it is a word or
+        two that code holds as a string literal ("labelled" is a value in some JSON by chance).
+
+        A file that also holds the document's own text around the quotation (`before`, `after`: what precedes and
+        follows it in its block) is a COPY of the document, not its source (a script that wrote the passage), and is
+        passed over."""
+        q = normalize_source(quotation).strip()
+        if not q:
+            return None, ""
+        head, tail = normalize_source(before).strip()[-30:], normalize_source(after).strip()[:30]
+
+        def independent(text: str) -> bool:
+            return not ((len(head) >= 15 and head in text) or (len(tail) >= 15 and tail in text))
+
+        if len(WORD_RE.findall(q)) >= 4 and len(q) >= 20:
+            if q not in self.all_blob:
+                return None, ""
+            code = next((label for label, text in self.code if q in text and independent(text)), None)
+            if code:
+                return code, ""
+            prose = next((label for label, text in self.prose if q in text and independent(text)), None)
+            return None, (f"verbatim in Markdown only: {prose}" if prose else "")
+        for literal in (f'"{q}"', f"'{q}'"):
+            if literal in self.code_blob:
+                label = next((label for label, text in self.code if literal in text and independent(text)), None)
+                if label:
+                    return None, f"code holds it as a string literal: {label}"
+        return None, ""
+
+    def find_token(self, form: str, snake: bool = False) -> str | None:
+        """The code file holding `form` as a whole token (a snake_case form may sit inside a longer name), or None."""
+        key = (form, snake)
+        if key not in self._tokens:
+            joined = re.compile(r"[A-Za-z0-9]" if snake else r"[A-Za-z0-9_-]")
+            blob, found = self.code_blob, None
+            k = blob.find(form)
+            while k != -1 and found is None:
+                before = blob[k - 1] if k else " "
+                after = blob[k + len(form)] if k + len(form) < len(blob) else " "
+                if not joined.match(before) and not joined.match(after):
+                    found = self.label_of(form, code_only=True)
+                k = blob.find(form, k + 1)
+            self._tokens[key] = found
+        return self._tokens[key]
+
+
+def quote_source(corpus: Corpus, cache: dict, hit) -> tuple[str | None, str]:
+    """(source, hint) for a quoted hit (Corpus.find), memoized per quotation and its surroundings."""
+    if hit.ctx != "quoted":
+        return None, ""
+    key = (hit.detail, *hit.around)
+    if key not in cache:
+        cache[key] = corpus.find(hit.detail, *hit.around)
+    return cache[key]
+
+
+def slug_note(chunk: str, corpus: Corpus | None) -> str | None:
+    """Why a lowercase hyphen-joined chunk of three or more words is an identifier, or None when it reads as prose:
+    code holds its snake_case form as a name (no-parametrised-route-shadows-a-later-literal is juniper-data's
+    test_no_parametrised_route_shadows_a_later_literal), or holds the chunk itself as a quoted string (a pytest id, a
+    key). Length proves nothing ("create-then-initialise-then-swap-then-shutdown" is prose), and nor does the bare
+    hyphenated form in a file (a script that wrote the document holds "character-class-sanitised" as prose)."""
+    if corpus is None or not CHAIN_RE.fullmatch(chunk):
+        return None
+    source = corpus.find_token(chunk.replace("-", "_"), snake=True)
+    if source:
+        return f"slug: code holds its snake_case form ({source})"
+    for literal in (f'"{chunk}"', f"'{chunk}'"):
+        if literal in corpus.code_blob:
+            return f"slug: code holds it as a string literal ({corpus.label_of(literal, code_only=True)})"
+    return None
+
+
+def classify_lines(lines: list[str], mapping: dict[str, str], corpus: Corpus | None = None):
+    """Yield a Hit for every mapped word: its line and column, its American form, its context, a detail (a quotation's
+    text, or why a hit is excluded) and its block with the word's offset in it (para, para_start), which the
+    cancelled and analyses rules read across line ends.
 
     An ALL-CAPS word is an `identifier` when it is part of a joined label (CAUGHT-BY-BEHAVIOUR, which
-    util/ad-hoc/2026-09-23_f054_mutation_check.py prints) or of a phrase a tool prints (KNOWN_CODE_PHRASES)."""
-    in_fence = None
-    in_front = bool(lines) and lines[0].strip() == "---"
+    util/ad-hoc/2026-09-23_f054_mutation_check.py prints), of a phrase a tool prints (KNOWN_CODE_PHRASES), or a value
+    code uses (KNOWN_CODE_WORDS)."""
+    lay = layout_of(lines)
+    by_line, para_of = block_spans(lines, lay)
     for idx, line in enumerate(lines):
-        context_all = None
-        if in_front:
-            if idx > 0 and line.strip() == "---":
-                in_front = False
-            context_all = "frontmatter"
-        fence = FENCE_RE.match(line)
-        if context_all is None and in_fence is not None:
-            context_all = "fence"
-            if fence and fence.group(1)[0] == in_fence[0] and len(fence.group(1)) >= len(in_fence):
-                in_fence = None
-        elif context_all is None and fence:
-            in_fence = fence.group(1)
-            context_all = "fence"
-        # A repository-tree diagram inside a fence: the text after its "# " is a prose comment, not code.
-        tree_comment_from = None
-        if context_all == "fence" and any(g in line for g in TREE_GLYPHS) and " # " in line:
-            tree_comment_from = line.index(" # ") + 3
-        code = spans(line, (CODE_SPAN_RE,))
-        urls = spans(line, URL_RES)
-        html = spans(line, (HTML_RE,))
-        quoted = spans(line, QUOTED_RES)
-        heading = bool(HEADING_RE.match(line))
+        whole = lay.ctx[idx]
+        tree_from = lay.tree_from.get(idx)
+        para, off = para_of.get(idx, (line, 0))
+        line_spans = by_line.get(idx, [])
         for m in WORD_RE.finditer(line):
             word = m.group(0)
             american = mapping.get(word.lower())
             if american is None:
                 continue
-            if context_all and not (tree_comment_from is not None and m.start() >= tree_comment_from):
-                ctx = context_all
-            elif inside(m.start(), code):
-                ctx = "code"
-            elif inside(m.start(), urls):
+            start = m.start()
+            chunk = chunk_at(line, start, m.end())
+            caps = len(word) > 1 and word.isupper()
+            detail, around = "", ("", "")
+            if whole and not (tree_from is not None and start >= tree_from):
+                ctx = whole
+            elif span_at(line_spans, "code", start):
+                ctx, detail = "code", span_at(line_spans, "code", start)[3]
+            elif span_at(line_spans, "url", start):
                 ctx = "url"
-            elif inside(m.start(), html):
-                ctx = "html"
-            elif identifier_like(chunk_at(line, m.start(), m.end())):
+            elif span_at(line_spans, "html", start):
+                ctx, detail = "html", span_at(line_spans, "html", start)[3]
+            elif identifier_like(chunk):
                 ctx = "identifier"
-            elif tree_comment_from is not None:
+            elif (note := slug_note(chunk, corpus)) is not None:
+                ctx, detail = "identifier", note
+            elif tree_from is not None:
                 ctx = "tree-comment"
-            elif len(word) > 1 and word.isupper() and (CAPS_LABEL_RE.fullmatch(chunk_at(line, m.start(), m.end())) or in_code_phrase(line, m.start(), m.end())):
-                ctx = "identifier"
-            elif inside(m.start(), quoted):
-                ctx = "quoted"
-            elif heading:
+            elif caps and CAPS_LABEL_RE.fullmatch(chunk):
+                ctx, detail = "identifier", f"a joined label: {chunk}"
+            elif caps and in_code_phrase(para, off + start, off + m.end()):
+                ctx, detail = "identifier", "a phrase a tool prints (KNOWN_CODE_PHRASES)"
+            elif caps and word in KNOWN_CODE_WORDS:
+                ctx, detail = "identifier", "a value code uses (KNOWN_CODE_WORDS)"
+            elif span_at(line_spans, "name", start):
+                ctx, detail = "name", span_at(line_spans, "name", start)[3]
+            elif span_at(line_spans, "quoted", start):
+                ctx, detail, around = "quoted", span_at(line_spans, "quoted", start)[3], span_at(line_spans, "quoted", start)[4]
+            elif word.lower() in NAME_PRONE and word[:1].isupper() and word[1:].islower() and not sentence_initial(para, off + start):
+                ctx, detail = "word-review", "capitalized mid-sentence"
+            elif idx in lay.heading_lines:
                 ctx = "heading"
             elif word.lower() in REVIEW_WORDS:
                 ctx = "word-review"
             else:
                 ctx = "prose"
-            yield idx, m.start(), word, match_case(word, american), ctx
+                if CHAIN_RE.fullmatch(chunk) and chunk.count("-") >= 3:
+                    detail = f"a hyphen chain of {chunk.count('-') + 1} words that code does not hold: prose"
+            yield Hit(idx, start, word, match_case(word, american), ctx, detail, para, off + start, around)
 
 
 def literal_cancel(line: str, start: int, word: str) -> bool:
-    """A 'cancelled' that names GitHub's status value rather than describing an event."""
+    """A 'cancelled' that names GitHub's status value rather than describing an event: ALL-CAPS; right after a status
+    field ("conclusion: cancelled"); in a list of conclusion values ("a failure, cancelled, timed_out or
+    startup_failure run", "success/failure/cancelled"); in a value set {success, failure, cancelled}; or alone, and
+    lowercase, in a table cell. A word merely NEAR a status value ("diagnose the failure (cancelled deploy, ...") is
+    prose. `line` may be a whole block, so a list or a set that wraps is read whole."""
     if word.isupper() and len(word) > 1:
         return True
-    before = line[max(0, start - 24):start].lower()
-    if re.search(r"(conclusion|status|state|result|outcome)\s*(=|:|==|is|in|∈)?\s*[`'\"{(\[]?\s*$", before):
+    before = line[max(0, start - 64):start]
+    after = line[start + len(word):start + len(word) + 64]
+    if CANCEL_FIELD_RE.search(before.lower()):
         return True
-    near = line[max(0, start - 48):start + len(word) + 48].lower()
-    if re.search(r"\b(failure|success|timed_out|startup_failure|skipped|neutral|action_required|stale)\b", near):
-        return True  # listed beside other GitHub conclusion values: "a failure, cancelled, timed_out ... run"
+    if CANCEL_AFTER_VALUE_RE.search(before) or CANCEL_BEFORE_VALUE_RE.search(after):
+        return True  # listed beside another conclusion value
     left_brace, right_brace = line.rfind("{", 0, start), line.find("}", start)
-    if left_brace != -1 and right_brace != -1 and "}" not in line[left_brace:start]:
+    if left_brace != -1 and right_brace != -1 and "}" not in line[left_brace:start] and "{" not in line[start:right_brace] and right_brace - left_brace < 160:
         return True  # a member of a value set such as {success, failure, cancelled}
-    if line.lstrip().startswith("|"):
-        cell_start = line.rfind("|", 0, start)
-        cell_end = line.find("|", start)
-        if cell_start != -1 and cell_end != -1 and line[cell_start + 1:cell_end].strip().strip("*`").lower() == word.lower():
-            return True  # a table cell that holds the status value alone
+    row_start = line.rfind("\n", 0, start) + 1
+    row_end = line.find("\n", start)
+    row = line[row_start:row_end if row_end != -1 else len(line)]
+    if row.lstrip().startswith("|"):
+        pos = start - row_start
+        cell_start, cell_end = row.rfind("|", 0, pos), row.find("|", pos)
+        if cell_start != -1 and cell_end != -1 and row[cell_start + 1:cell_end].strip().strip("*`") == word.lower():
+            return True  # a table cell holding GitHub's lowercase value alone (a "Cancelled" legend entry is prose)
     return False
 
 
 def analyses_role(line: str, start: int, end: int) -> str:
-    """'verb', 'noun' or 'unsure' for one "analyses"; 'unsure' is kept and listed for a reader."""
-    prev = re.findall(r"[A-Za-z-]+", line[:start])
+    """'verb', 'noun' or 'unsure' for one "analyses"; 'unsure' is kept and listed for a reader. `line` may be a whole
+    block, so the words on either side are read across line ends; a clause that ends right after the word ("Phase 4
+    analyses. All four") leaves it a noun, as does a number before it."""
+    prev = re.findall(r"[A-Za-z0-9-]+", line[:start])
     nxt = re.findall(r"[A-Za-z]+", line[end:])
     p = prev[-1].lower() if prev else ""
     n = nxt[0].lower() if nxt else ""
+    if not nxt or re.match(r"\s*[.!?;:)\]]", line[end:]):
+        return "noun"  # nothing follows it in the block, or its clause ends: no object
+    if p[:1].isdigit():
+        return "noun"  # "Phase 4 analyses", "the 2 analyses"
     if p in ("and", "or"):
         return "unsure"  # "produces, modifies or analyses repository content" is a verb; "notes and analyses" a noun
     if n in ANALYSES_OBJECT and p not in ANALYSES_NOUN_PREV:
@@ -428,30 +984,36 @@ def analyses_role(line: str, start: int, end: int) -> str:
     return "noun"
 
 
-def rule_decision(ctx: str, word: str, line: str, start: int) -> tuple[str, str]:
-    """('convert' | 'keep', reason) from the rules, before any --decisions override."""
+def rule_decision(ctx: str, word: str, line: str, start: int, para: str | None = None, para_start: int | None = None, source: str | None = None, hint: str = "") -> tuple[str, str]:
+    """('convert' | 'keep', reason) from the rules, before any --decisions override. `para` and `para_start` are the
+    word's block and its offset there (by default the line itself); `source` names the code file a quoted hit's text
+    sits in verbatim, and `hint` what weaker evidence was found (Corpus.find). A reason that starts with UNDECIDED is
+    a keep no rule settled."""
     w = word.lower()
+    text, pos = (line, start) if para is None else (para, para_start)
     if ctx in EXCLUDED:
         return "keep", f"excluded: {ctx}"
+    if ctx == "quoted":
+        if source:
+            return "keep", f"verbatim quotation of {source}"
+        return "keep", f"{UNDECIDED}: inside quotation marks; keep a verbatim quotation, convert any other (--decisions){'; ' + hint if hint else ''}"
     if w in CANCEL_WORDS:
-        if ctx == "quoted":
-            return "keep", "cancel word inside quotation marks: treated as a literal unless decided otherwise"
-        if literal_cancel(line, start, word):
+        if literal_cancel(text, pos, word):
             return "keep", "literal status value (the Overtoad's ruling: keep literals)"
         return "convert", "prose (the Overtoad's ruling: convert prose)"
     if w == "analyses":
-        role = analyses_role(line, start, start + len(word))
+        role = analyses_role(text, pos, pos + len(word))
         if role == "verb":
             return "convert", "verb before an object"
         if role == "unsure":
-            return "keep", "UNSURE: after and/or; read it and decide (--decisions)"
+            return "keep", f"{UNDECIDED}: after and/or; read it and decide (--decisions)"
         return "keep", "plural noun (American too)"
     if w in ("analogue", "analogues"):
         return "convert", "analog is the American spelling"
     if w in REVIEW_WORDS:
-        return "keep", f"review word without a rule: {REVIEW_WORDS[w]}"
-    if ctx == "quoted":
-        return "convert", "inside quotation marks, not a literal (override with --decisions to keep a verbatim quotation)"
+        return "keep", f"{UNDECIDED}: review word without a rule: {REVIEW_WORDS[w]}"
+    if ctx == "word-review":
+        return "keep", f"{UNDECIDED}: {word} capitalized mid-sentence may be part of a proper name (--decisions)"
     return "convert", ctx
 
 
@@ -475,32 +1037,98 @@ def decision_key(path: str, line: str, start: int, word: str, mapping: dict[str,
 
 
 def heading_anchors(lines: list[str]) -> list[tuple[int, str]]:
-    """(line index, GitHub anchor) for each heading outside fences, with GitHub's -1, -2 suffixes for repeats."""
+    """(first line index, GitHub anchor) for every ATX and setext heading outside code, with GitHub's -1, -2 suffixes
+    for repeats."""
     seen: collections.Counter = collections.Counter()
     out = []
-    in_fence = None
-    for idx, line in enumerate(lines):
-        fence = FENCE_RE.match(line)
-        if in_fence is not None:
-            if fence and fence.group(1)[0] == in_fence[0] and len(fence.group(1)) >= len(in_fence):
-                in_fence = None
-            continue
-        if fence:
-            in_fence = fence.group(1)
-            continue
-        if HEADING_RE.match(line):
-            base = slug(line)
-            n = seen[base]
-            seen[base] += 1
-            out.append((idx, base if n == 0 else f"{base}-{n}"))
+    for idx, text in layout_of(lines).headings:
+        base = slug(text)
+        n = seen[base]
+        seen[base] += 1
+        out.append((idx, base if n == 0 else f"{base}-{n}"))
     return out
 
 
+def render_inline(text: str) -> str:
+    """The rendered text of inline Markdown outside code spans: a link keeps its text, an image and a tag drop out,
+    emphasis markers and backslash escapes go. A literal `*` would be dropped by the anchor rule anyway."""
+    text = IMAGE_RE.sub("", text)
+    text = INLINE_LINK_RE.sub(r"\1", text)
+    text = REF_LINK_RE.sub(r"\1", text)
+    text = AUTOLINK_RE.sub(r"\1", text)
+    text = HTML_RE.sub("", text)
+    text = text.replace("\\_", "\0").replace("*", "")
+    previous = None
+    while previous != text:
+        previous, text = text, UNDERSCORE_EMPHASIS_RE.sub(r"\2", text)
+    return ESCAPE_RE.sub(r"\1", text.replace("\0", "_"))
+
+
+def heading_text(raw: str) -> str:
+    """The text GitHub renders for a heading: the ATX markers and closing sequence dropped, code spans' content kept
+    as is (one padding space each side trimmed), everything else through render_inline."""
+    text = re.sub(r"^\s{0,3}#{1,6}(?!\S)", "", raw).strip()
+    trail = len(text) - len(text.rstrip("#"))
+    if trail and (trail == len(text) or text[-trail - 1] in " \t"):
+        text = text[:-trail].rstrip()
+    parts, pos = [], 0
+    for a, b in code_spans(text):
+        run = len(text[a:b]) - len(text[a:b].lstrip("`"))
+        inner = text[a + run:b - run]
+        if inner.startswith(" ") and inner.endswith(" ") and inner.strip():
+            inner = inner[1:-1]
+        parts += [render_inline(text[pos:a]), inner]
+        pos = b
+    parts.append(render_inline(text[pos:]))
+    return "".join(parts).strip()
+
+
 def slug(heading_line: str) -> str:
-    """GitHub's heading anchor: lowercase, drop punctuation except hyphens and underscores, spaces to hyphens."""
-    text = re.sub(r"^\s{0,3}#{1,6}\s+", "", heading_line).strip().lower()
+    """GitHub's heading anchor: the rendered text (heading_text) lowercased, every character but a letter, digit,
+    underscore, hyphen or space dropped, then each space a hyphen."""
+    text = heading_text(heading_line).lower()
     text = re.sub(r"[^\w\- ]", "", text)
     return text.replace(" ", "-")
+
+
+def resolve_link(path: str, target: str) -> tuple[str | None, str]:
+    """(repository path, status) for a link target written in `path`. Status is 'local', 'pinned:<ref>' (an absolute
+    link to a fixed commit, whose anchor names the heading as it was then, so it must not move) or 'external'."""
+    if target.startswith(("http://", "https://")):
+        m = GITHUB_FILE_RE.match(target)
+        if m is None:
+            return None, "external"
+        return os.path.normpath(m.group(2)), ("local" if m.group(1) == "main" else f"pinned:{m.group(1)}")
+    if not target:
+        return path, "local"
+    if target.startswith("/"):
+        return os.path.normpath(target.lstrip("/")), "local"
+    return os.path.normpath(os.path.join(os.path.dirname(path), target)), "local"
+
+
+def link_anchor_refs(text: str, path: str):
+    """Every link in `text` (from `path`) that names an anchor: (anchor start, anchor end, resolved path, anchor,
+    status), in text order. Inline links (titled or <>-wrapped too), reference definitions, <a href> and bare
+    absolute GitHub URLs."""
+    found = {}
+    for rx in LINK_REF_RES:
+        for m in rx.finditer(text):
+            if m.start(2) in found:
+                continue
+            resolved, status = resolve_link(path, m.group(1))
+            if resolved is not None:
+                found[m.start(2)] = (m.start(2), m.end(2), resolved, m.group(2), status)
+    return [found[k] for k in sorted(found)]
+
+
+def sibling_target(target: str) -> str | None:
+    """The juniper-ml path a sibling checkout's link target names (../juniper-ml/x.md or a GitHub URL), or None."""
+    m = GITHUB_FILE_RE.match(target)
+    if m is not None:
+        return os.path.normpath(m.group(2)) if m.group(1) == "main" else None
+    if "juniper-ml/" in target:
+        return os.path.normpath(target.split("juniper-ml/", 1)[1])
+    return None
 
 
 def load_decisions(path: Path | None) -> dict[tuple[str, str, str, int], tuple[str, str]]:
@@ -518,7 +1146,52 @@ def load_decisions(path: Path | None) -> dict[tuple[str, str, str, int], tuple[s
     return decisions
 
 
-def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_path: Path | None, dry_run: bool) -> int:
+def decide(review_path: Path, picks_path: Path, decisions_path: Path) -> int:
+    """Append a decisions row for each pick (path, line, word, occurrence, decision, reason; tab-separated), taking
+    its line_key from the one review.tsv or hits.tsv row the pick names. A pick naming no row, or several, fails, as
+    does one that contradicts an existing decision; one that repeats an existing decision is skipped."""
+    rows: dict[tuple[str, int, str, int], set] = collections.defaultdict(set)
+    with review_path.open(encoding="utf-8") as fh:
+        header = fh.readline().rstrip("\n").split("\t")
+        col = {name: i for i, name in enumerate(header)}
+        key_col = col["line_sha"] if "line_sha" in col else col["line_key"]
+        for raw in fh:
+            c = raw.rstrip("\n").split("\t")
+            rows[(c[col["path"]], int(c[col["line"]]), c[col["word"]], int(c[col["occurrence"]]))].add(c[key_col])
+    existing = load_decisions(decisions_path) if decisions_path.exists() else {}
+    out, bad = [], []
+    with picks_path.open(encoding="utf-8") as fh:
+        for n, raw in enumerate(fh, 1):
+            if not raw.strip() or raw.startswith("#"):
+                continue
+            c = raw.rstrip("\n").split("\t")
+            if len(c) != 6 or c[4] not in ("convert", "keep") or not c[1].isdigit() or not c[3].isdigit():
+                bad.append(f"picks line {n}: want path, line, word, occurrence, convert|keep, reason")
+                continue
+            path, line, word, occurrence, decision, reason = c[0], int(c[1]), c[2], int(c[3]), c[4], c[5]
+            keys = rows.get((path, line, word, occurrence), set())
+            if len(keys) != 1:
+                bad.append(f"picks line {n}: {path}:{line} {word} #{occurrence} names {len(keys)} rows of {review_path.name}")
+                continue
+            key = (path, next(iter(keys)), word.lower(), occurrence)
+            if key in existing:
+                if existing[key][0] != decision:
+                    bad.append(f"picks line {n}: {path}:{line} {word} is already decided {existing[key][0]}")
+                continue
+            existing[key] = (decision, reason)
+            out.append("\t".join((path, key[1], key[2], str(occurrence), decision, reason)))
+    for msg in bad:
+        print(f"ERROR: {msg}", file=sys.stderr)
+    if bad:
+        return 1
+    with decisions_path.open("a", encoding="utf-8") as fh:
+        for row in out:
+            fh.write(row + "\n")
+    print(f"appended {len(out)} decision(s) to {decisions_path}")
+    return 0
+
+
+def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_path: Path | None, dry_run: bool, sibling_roots=(), require_decided: bool = False) -> int:
     mapping = load_mapping(gb_dict)
     decisions = load_decisions(decisions_path)
     used = set()
@@ -528,26 +1201,34 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
     for path in scope:
         with (repo / path).open(encoding="utf-8", newline="") as fh:
             originals[path] = fh.read()
+    corpus = Corpus(repo, sibling_roots)
     literals = code_literals(repo, caps_candidates(originals.values(), mapping))
     changes, reviews, manifest, moved = [], [], [], {}
+    undecided = []
+    sources: dict = {}
     new_texts: dict[str, str] = {}
     for path in scope:
         text = originals[path]
         lines = text.split("\n")
         new_lines = list(lines)
         per_line: dict[int, list] = collections.defaultdict(list)
-        for idx, start, word, american, ctx in classify_lines(lines, mapping):
+        for hit in classify_lines(lines, mapping, corpus):
+            idx, start, word, american, ctx = hit.idx, hit.start, hit.word, hit.american, hit.ctx
             key = decision_key(path, lines[idx], start, word, mapping)
-            key_line = key[1]
-            decision, reason = rule_decision(ctx, word, lines[idx], start)
+            source, hint = quote_source(corpus, sources, hit)
+            decision, reason = rule_decision(ctx, word, lines[idx], start, hit.para, hit.para_start, source, hint)
             if key in decisions:
                 decision, reason = decisions[key][0], f"decided: {decisions[key][1]}"
                 used.add(key)
+            elif reason.startswith(UNDECIDED):
+                undecided.append((path, idx + 1, word))
             caps = len(word) > 1 and word.isupper() and ctx not in EXCLUDED
             if caps and decision == "convert":
                 reason = f"{reason}; ALL-CAPS ({'code also uses ' + word if word in literals else 'not in code'})"
-            if caps or ctx in ("quoted", "word-review") or (word.lower() in REVIEW_WORDS and ctx not in EXCLUDED):
-                reviews.append((path, idx + 1, key_line, word, key[3], american, ctx, decision, reason, lines[idx].strip()[:240]))
+            listed = (caps or ctx in ("quoted", "word-review", "indented", "name") or (word.lower() in REVIEW_WORDS and ctx not in EXCLUDED)
+                      or (ctx == "html" and hit.detail == "HTML comment") or (ctx in ("identifier", "prose") and hit.detail))
+            if listed:
+                reviews.append((path, idx + 1, key[1], word, key[3], american, ctx, decision, reason, lines[idx].strip()[:240], hit.detail[:300].replace("\n", " ").replace("\t", " ")))
             if decision == "convert":
                 per_line[idx].append((start, word, american, ctx))
         for idx, hits in per_line.items():
@@ -558,37 +1239,43 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
                 changes.append((path, idx + 1, start + 1, word, american, ctx))
             new_lines[idx] = line
         if per_line:
-            old_anchors = heading_anchors(lines)
-            new_anchors = heading_anchors(new_lines)
-            for (i_old, a_old), (i_new, a_new) in zip(old_anchors, new_anchors):
+            for (_i_old, a_old), (_i_new, a_new) in zip(heading_anchors(lines), heading_anchors(new_lines)):
                 if a_old != a_new:
                     moved[(path, a_old)] = a_new
             new_texts[path] = "\n".join(new_lines)
             manifest.append((path, sha(text), sha(new_texts[path]), len([c for c in changes if c[0] == path])))
 
-    # Rewrite links that name a moved anchor: same-file (#a) and cross-file (path.md#a), in every in-scope file.
-    link_rows, outside = [], []
+    # Rewrite every link that names a moved anchor, in any tracked Markdown file but the protected ones: inline,
+    # titled, reference-definition, <a href> and absolute blob/main links. A pinned absolute link, or one in code,
+    # is left as it is; one in notes/releases/ or papers/, or in a non-Markdown file, cannot be rewritten and fails.
+    link_rows, refused = [], []
     if moved:
         for path in files:
             src = new_texts.get(path)
             if src is None:
                 with (repo / path).open(encoding="utf-8", newline="") as fh:
                     src = fh.read()
-
-            def fix(m, _path=path):
-                target, anchor = m.group(1), m.group(2)
-                resolved = _path if target == "" else os.path.normpath(os.path.join(os.path.dirname(_path), target))
-                new = moved.get((resolved, anchor))
-                if new is None:
-                    return m.group(0)
-                link_rows.append((_path, resolved, anchor, new, "rewritten" if in_scope(_path, includes) else "OUTSIDE SCOPE: left as is"))
-                if not in_scope(_path, includes):
-                    outside.append(_path)
-                    return m.group(0)
-                return f"]({target}#{new})"
-
-            fixed = LINK_TARGET_RE.sub(fix, src)
-            if fixed != src:
+            refs = [r for r in link_anchor_refs(src, path) if (r[2], r[3]) in moved]
+            if not refs:
+                continue
+            src_layout = layout_of(src.split("\n"))
+            parts, pos = [], 0
+            for a, b, resolved, anchor, status in refs:
+                new = moved[(resolved, anchor)]
+                where = src_layout.ctx[src.count("\n", 0, a)]
+                if path.startswith(ALWAYS_EXCLUDED):
+                    link_rows.append((path, resolved, anchor, new, "PROTECTED: may not be edited; not rewritten"))
+                    refused.append(path)
+                elif status != "local":
+                    link_rows.append((path, resolved, anchor, new, f"{status}: left as is"))
+                elif where is not None:
+                    link_rows.append((path, resolved, anchor, new, f"in {where}: left as is"))
+                else:
+                    parts += [src[pos:a], new]
+                    pos = b
+                    link_rows.append((path, resolved, anchor, new, "rewritten" if in_scope(path, includes) else "rewritten (outside the scope: the link only)"))
+            if parts:
+                fixed = "".join(parts) + src[pos:]
                 if path not in new_texts:
                     with (repo / path).open(encoding="utf-8", newline="") as fh:
                         before = fh.read()
@@ -596,6 +1283,16 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
                 else:
                     manifest = [(p, b, sha(fixed) if p == path else a, n) for p, b, a, n in manifest]
                 new_texts[path] = fixed
+        for (target, old), new in sorted(moved.items()):
+            needle = f"{os.path.basename(target)}#{old}"
+            for label, text in corpus.code + corpus.prose:
+                if needle not in text or label.startswith("juniper-ml:notes/releases/") or label.startswith("juniper-ml:papers/"):
+                    continue  # the protected Markdown was read link by link above
+                if label.startswith("juniper-ml:"):
+                    link_rows.append((label, target, old, new, "NON-MARKDOWN: not rewritten"))
+                    refused.append(label)
+                else:
+                    link_rows.append((label, target, old, new, "SIBLING CHECKOUT: not rewritten here"))
 
     out.mkdir(parents=True, exist_ok=True)
     with (out / "changes.tsv").open("w", encoding="utf-8") as fh:
@@ -603,7 +1300,7 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
         for row in changes:
             fh.write("\t".join(str(c) for c in row) + "\n")
     with (out / "review.tsv").open("w", encoding="utf-8") as fh:
-        fh.write("path\tline\tline_sha\tword\toccurrence\tamerican\tcontext\tdecision\treason\ttext\n")
+        fh.write("path\tline\tline_sha\tword\toccurrence\tamerican\tcontext\tdecision\treason\ttext\tdetail\n")
         for row in reviews:
             fh.write("\t".join(str(c) for c in row) + "\n")
     with (out / "anchors.tsv").open("w", encoding="utf-8") as fh:
@@ -617,7 +1314,8 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
         fh.write("path\tsha256_before\tsha256_after\tconversions\n")
         for row in sorted(manifest):
             fh.write("\t".join(str(c) for c in row) + "\n")
-    unused = [k for k in decisions if k not in used]
+    # A decision for a file outside this run's scope is another part's business, not a stale row.
+    unused = [k for k in decisions if k not in used and in_scope(k[0], includes)]
     if not dry_run:
         for path, text in new_texts.items():
             with (repo / path).open("w", encoding="utf-8", newline="") as fh:
@@ -625,34 +1323,57 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
     by_ctx = collections.Counter(c[5] for c in changes)
     kept = collections.Counter(r[6] for r in reviews if r[7] == "keep")
     print(f"{'DRY RUN: ' if dry_run else ''}in-scope files {len(scope)}; files changed {len(new_texts)}; conversions {len(changes)} {dict(by_ctx)}")
+    print(f"sources for quotations: {corpus.stats()}")
     print(f"review hits {len(reviews)}: converted {sum(1 for r in reviews if r[7] == 'convert')}, kept {sum(1 for r in reviews if r[7] == 'keep')} {dict(kept)}")
-    print(f"anchors moved {len(moved)}; links rewritten {sum(1 for r in link_rows if r[4] == 'rewritten')}; links outside the scope {len(outside)}")
-    print(f"ALL-CAPS words that code also uses (kept only inside a joined label or KNOWN_CODE_PHRASES): {sorted(literals) or 'none'}")
+    print(f"anchors moved {len(moved)}; links rewritten {sum(1 for r in link_rows if r[4].startswith('rewritten'))}; links refused {len(refused)}; links left as is {sum(1 for r in link_rows if 'left as is' in r[4] or 'SIBLING' in r[4])}")
+    print(f"ALL-CAPS words that code also uses (kept only inside a joined label, KNOWN_CODE_PHRASES or KNOWN_CODE_WORDS): {sorted(literals) or 'none'}")
+    print(f"UNDECIDED hits (kept until a --decisions row settles them): {len(undecided)}")
     if unused:
-        # A keep decision that no longer matches would silently fall back to its default (convert), so this fails.
-        print(f"ERROR: {len(unused)} --decisions row(s) matched no hit (stale or mistyped): {unused[:5]}", file=sys.stderr)
-    return 1 if outside or unused else 0
+        # A keep decision that no longer matches would silently fall back to its default, so this fails.
+        print(f"ERROR: {len(unused)} --decisions row(s) for in-scope files matched no hit (stale or mistyped): {unused[:5]}", file=sys.stderr)
+    if refused:
+        print(f"ERROR: {len(refused)} link(s) to a moved anchor cannot be rewritten (anchors.tsv): {sorted(set(refused))[:5]}", file=sys.stderr)
+    if require_decided and undecided:
+        print(f"ERROR: --require-decided: {len(undecided)} UNDECIDED hit(s), first {undecided[:5]}", file=sys.stderr)
+    return 1 if refused or unused or (require_decided and undecided) else 0
 
 
-def suspects_in(text: str, mapping: dict[str, str]) -> collections.Counter:
-    """British-looking words outside fences, code spans and URLs that neither the mapping nor SUSPECT_ALLOW covers."""
+def suspects_in(text: str, mapping: dict[str, str], words: collections.Counter | None = None) -> collections.Counter:
+    """British-looking words in prose (outside code, front matter, link targets, tags and HTML comments) that neither
+    the mapping nor SUSPECT_ALLOW covers. `words`, when given, also counts every prose word (counterpart_suspects)."""
     found: collections.Counter = collections.Counter()
-    in_fence = False
-    for line in text.split("\n"):
-        if FENCE_RE.match(line):
-            in_fence = not in_fence
+    lines = text.split("\n")
+    lay = layout_of(lines)
+    by_line, _para_of = block_spans(lines, lay)
+    for idx, line in enumerate(lines):
+        if lay.ctx[idx] is not None:
             continue
-        if in_fence:
-            continue
-        clean = CODE_SPAN_RE.sub(" ", line)
-        for rx in URL_RES:
-            clean = rx.sub(" ", clean)
-        for m in WORD_RE.finditer(clean):
+        chars = list(line)
+        for a, b, kind, _detail, _around in by_line.get(idx, ()):
+            if kind in ("code", "url", "html"):
+                chars[a:b] = " " * (b - a)
+        for m in WORD_RE.finditer("".join(chars)):
             w = m.group(0).lower()
+            if words is not None:
+                words[w] += 1
             if w in mapping or w in SUSPECT_ALLOW or len(w) < 5:
                 continue
             if SUSPECT_RE.match(w):
                 found[w] += 1
+    return found
+
+
+def counterpart_suspects(words: collections.Counter, mapping: dict[str, str]) -> collections.Counter:
+    """-ant and -ence words whose American counterpart (-ent, -ense) also appears in the scanned prose: dependant
+    beside dependent, defence beside defense. Both forms can be right; each is listed for a reader to judge."""
+    found: collections.Counter = collections.Counter()
+    for w, count in words.items():
+        if w in mapping or w in SUSPECT_ALLOW or len(w) < 5:
+            continue
+        for gb, us in COUNTERPART_ENDINGS:
+            if w.endswith(gb) and w[: -len(gb)] + us in words:
+                found[w] += count
+                break
     return found
 
 
@@ -679,10 +1400,13 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
     files, links = tracked_markdown(repo)
     if includes:
         files = [p for p in files if in_scope(p, includes)]
+    corpus = Corpus(repo, sibling_roots)
     texts: dict[str, str] = {}
     rows = []
     suspects: collections.Counter = collections.Counter()
     suspect_files: dict[str, set] = collections.defaultdict(set)
+    words: collections.Counter = collections.Counter()
+    sources: dict = {}
     for path in files:
         try:
             with (repo / path).open(encoding="utf-8") as fh:
@@ -691,19 +1415,30 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
             print(f"WARN unreadable {path}: {exc}", file=sys.stderr)
     for path, text in texts.items():
         lines = text.split("\n")
-        for idx, start, word, american, ctx in classify_lines(lines, mapping):
-            key = decision_key(path, lines[idx], start, word, mapping)
-            decision = decisions[key][0] if key in decisions else rule_decision(ctx, word, lines[idx], start)[0]
-            rows.append((path, idx + 1, start + 1, word, american, ctx, decision, lines[idx], key[1], key[3]))
-        s = suspects_in(text, mapping)
+        for hit in classify_lines(lines, mapping, corpus):
+            key = decision_key(path, lines[hit.idx], hit.start, hit.word, mapping)
+            source, hint = quote_source(corpus, sources, hit)
+            decision, reason = rule_decision(hit.ctx, hit.word, lines[hit.idx], hit.start, hit.para, hit.para_start, source, hint)
+            if key in decisions:
+                decision, reason = decisions[key][0], f"decided: {decisions[key][1]}"
+            rows.append((path, hit.idx + 1, hit.start + 1, hit.word, hit.american, hit.ctx, decision, lines[hit.idx], key[1], key[3], reason, hit.detail))
+        file_words: collections.Counter = collections.Counter()
+        s = suspects_in(text, mapping, file_words)
         suspects.update(s)
         for w in s:
             suspect_files[w].add(path)
+        words.update(file_words)
+        for w in file_words:
+            if w.endswith(tuple(gb for gb, _us in COUNTERPART_ENDINGS)):
+                suspect_files[w].add(path)
+    for w, count in counterpart_suspects(words, mapping).items():
+        suspects[w] += count
 
     anchors = {}
     for path, text in texts.items():
         lines = text.split("\n")
-        conv = [re.sub(r"[A-Za-z]+", lambda m: match_case(m.group(0), mapping[m.group(0).lower()]) if m.group(0).lower() in mapping else m.group(0), ln) if HEADING_RE.match(ln) else ln for ln in lines]
+        lay = layout_of(lines)
+        conv = [americanized(ln, mapping) if i in lay.heading_lines else ln for i, ln in enumerate(lines)]
         for (i, a_old), (_j, a_new) in zip(heading_anchors(lines), heading_anchors(conv)):
             if a_old != a_new:
                 anchors[(path, a_old)] = (a_new, i + 1)
@@ -716,30 +1451,27 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
                     text = fh.read()
             except (OSError, UnicodeDecodeError):
                 continue
-            for m in LINK_TARGET_RE.finditer(text):
-                target, anchor = m.group(1), m.group(2)
-                resolved = path if target == "" else os.path.normpath(os.path.join(os.path.dirname(path), target))
+            for _a, _b, resolved, anchor, _status in link_anchor_refs(text, path):
                 if (resolved, anchor) in anchors:
                     inbound[(resolved, anchor)].append(f"juniper-ml:{path}")
         for root in sibling_roots:
             for p, text in markdown_texts_under(root):
-                for m in LINK_TARGET_RE.finditer(text):
-                    target, anchor = m.group(1), m.group(2)
-                    if "juniper-ml" not in target:
-                        continue
-                    tail = target.split("juniper-ml/", 1)[-1].split("/blob/main/", 1)[-1]
-                    if (tail, anchor) in anchors:
-                        inbound[(tail, anchor)].append(f"{root.name}:{p.relative_to(root)}")
+                for rx in LINK_REF_RES:
+                    for m in rx.finditer(text):
+                        tail = sibling_target(m.group(1))
+                        if tail is not None and (tail, m.group(2)) in anchors:
+                            inbound[(tail, m.group(2))].append(f"{root.name}:{p.relative_to(root)}")
 
     out.mkdir(parents=True, exist_ok=True)
     with (out / "hits.tsv").open("w", encoding="utf-8") as fh:
-        fh.write("path\tline\tcol\tword\tamerican\tcontext\tdecision\tcategory\tline_key\toccurrence\ttext\n")
-        for path, n, col, word, american, ctx, decision, line, line_key, occurrence in rows:
-            fh.write(f"{path}\t{n}\t{col}\t{word}\t{american}\t{ctx}\t{decision}\t{category_of(path)}\t{line_key}\t{occurrence}\t{line.strip()[:300]}\n")
+        fh.write("path\tline\tcol\tword\tamerican\tcontext\tdecision\tcategory\tline_key\toccurrence\ttext\treason\tdetail\n")
+        for path, n, col, word, american, ctx, decision, line, line_key, occurrence, reason, detail in rows:
+            clean_detail = detail[:300].replace("\n", " ").replace("\t", " ")
+            fh.write(f"{path}\t{n}\t{col}\t{word}\t{american}\t{ctx}\t{decision}\t{category_of(path)}\t{line_key}\t{occurrence}\t{line.strip()[:300]}\t{reason}\t{clean_detail}\n")
     with (out / "suspects.tsv").open("w", encoding="utf-8") as fh:
         fh.write("word\tcount\tfiles\texample_file\n")
         for w, c in suspects.most_common():
-            fh.write(f"{w}\t{c}\t{len(suspect_files[w])}\t{sorted(suspect_files[w])[0]}\n")
+            fh.write(f"{w}\t{c}\t{len(suspect_files[w])}\t{sorted(suspect_files[w])[0] if suspect_files[w] else '?'}\n")
     with (out / "anchors.tsv").open("w", encoding="utf-8") as fh:
         fh.write("path\tline\told_anchor\tnew_anchor\tlinks\tlinked_from\n")
         for (path, a_old), (a_new, n) in sorted(anchors.items()):
@@ -757,6 +1489,7 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
         by_cat[category_of(r[0])][kind(r[5])] += 1
         files_by_cat[category_of(r[0])].add(r[0])
     by_decision = collections.Counter(r[6] for r in rows)
+    undecided = sum(1 for r in rows if r[10].startswith(UNDECIDED))
     review_words = collections.Counter(r[3].lower() for r in rows if r[5] == "word-review")
     by_word = collections.Counter(r[3].lower() for r in rows if r[5] not in EXCLUDED)
     linked = {k: v for k, v in inbound.items() if v}
@@ -766,7 +1499,8 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
         "# British-spelling inventory",
         "",
         f"Tracked Markdown files scanned: {len(files)} (tracked symlinks skipped: {len(links)}); files with at least one hit: {len({r[0] for r in rows})}; hits: {len(rows)}.",
-        f"Rule-based decisions: {dict(by_decision)}.",
+        f"Decisions (rules, then --decisions): {dict(by_decision)}; UNDECIDED: {undecided}.",
+        f"Sources for quotations: {corpus.stats()}.",
         "",
         "## Hits by context",
         "",
@@ -854,6 +1588,10 @@ def main(argv: list[str] | None = None) -> int:
     p_verify.add_argument("--gb-dict", type=Path, required=True, help="codespell's dictionary_en-GB_to_en-US.txt")
     p_verify.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2], help="checkout to check")
     p_verify.add_argument("--base", default="HEAD", help="what the diff is taken against (default: HEAD)")
+    p_decide = sub.add_parser("decide", help="append decisions for picked review rows")
+    p_decide.add_argument("--review", type=Path, required=True, help="a review.tsv (apply) or hits.tsv (scan)")
+    p_decide.add_argument("--picks", type=Path, required=True, help="TSV: path, line, word, occurrence, convert|keep, reason")
+    p_decide.add_argument("--decisions", type=Path, required=True, help="the decisions TSV to append to")
     for name in ("scan", "apply"):
         p = sub.add_parser(name)
         p.add_argument("--gb-dict", type=Path, required=True, help="codespell's dictionary_en-GB_to_en-US.txt")
@@ -861,22 +1599,25 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2], help="checkout to work on")
         p.add_argument("--include", action="append", default=[], help="path prefix in scope (repeatable)")
         p.add_argument("--decisions", type=Path, help="TSV of per-hit overrides (path, line_key, word, occurrence, decision, reason)")
-        if name == "scan":
-            p.add_argument("--sibling-root", type=Path, action="append", default=[], help="another checkout to search, read-only, for links to moved anchors")
-        else:
+        p.add_argument("--sibling-root", type=Path, action="append", default=[], help="another checkout to read, never write: a source a quotation may copy, and (scan) a home of links to moved anchors")
+        if name == "apply":
             p.add_argument("--dry-run", action="store_true", help="write the reports, change no document")
+            p.add_argument("--require-decided", action="store_true", help="fail when any hit is UNDECIDED (a quotation or review word no rule or --decisions row settles)")
     args = parser.parse_args(argv)
+    if args.verb == "decide":
+        return decide(args.review, args.picks, args.decisions)
     if not args.gb_dict.is_file():
         print(f"ERROR: no dictionary at {args.gb_dict}", file=sys.stderr)
         return 2
     if args.verb == "verify":
         return verify(args.repo.resolve(), args.gb_dict, args.base)
+    roots = [p.resolve() for p in args.sibling_root]
     if args.verb == "scan":
-        return scan(args.repo.resolve(), args.gb_dict, args.out, args.include, [p.resolve() for p in args.sibling_root], args.decisions)
+        return scan(args.repo.resolve(), args.gb_dict, args.out, args.include, roots, args.decisions)
     if not args.include:
         print("ERROR: apply needs at least one --include", file=sys.stderr)
         return 2
-    return apply(args.repo.resolve(), args.gb_dict, args.out, args.include, args.decisions, args.dry_run)
+    return apply(args.repo.resolve(), args.gb_dict, args.out, args.include, args.decisions, args.dry_run, roots, args.require_decided)
 
 
 if __name__ == "__main__":
