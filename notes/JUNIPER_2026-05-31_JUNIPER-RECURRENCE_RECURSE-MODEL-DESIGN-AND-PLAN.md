@@ -326,7 +326,7 @@ The `GrowableModel` / `TrainableModel` interfaces themselves are defined in the 
   - **Answer-1:** Confirmed.  **recurrent** is the intended meaning, as it is the relevant special case of recursive NNs.
 
 - **[OQ-2]** Does "prioritize problem-solving ability over simplicity" (R5) override the platform's first-principles transparency commitment (C1) where they conflict (e.g., would a `torch.nn.LSTM` fast-path be acceptable for capability, or must everything be hand-rolled)? This is the single biggest value tension in the model choice. *(Provisional: No — C1 binds; document exceptions.)*
-  - **Answer-2:** These two principles, as presented, _are_ in tension and, arguably, should be--as an explicit acknowledgement of the actual tension experienced during the associated design process.
+  - **Answer-2:** These two principles, as presented, _are_ in tension and, arguably, should be--as an explicit acknowledgment of the actual tension experienced during the associated design process.
     - The (R5) principle places the focus on problem sovling capacity--preferencing the more powerfull, even if more complex, approach rather than favoring a simpler, more accessible design.
     Admitedly, many problem classes can often be approached more readily, and more conveniently, using carefully chosen and potentially justified simplifications.
     While this is certainly a viable, and in some cases even a necessary, approach, this is explicitly _not_ the desired design path for the Juniper Project.

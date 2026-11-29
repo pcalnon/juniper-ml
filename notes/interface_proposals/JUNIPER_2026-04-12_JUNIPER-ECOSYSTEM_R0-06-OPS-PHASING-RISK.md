@@ -484,7 +484,7 @@ The architecture doc's §5.6 sketches the instrumentation. Operationalization:
 8. **SLO verification**: the §5.1 / §5.4 latency budget tables transition from "aspirations" to **SLOs** once the histogram has ≥ 1 week of data. Target: validate the budgets against real data by end-of-Phase-B.
 9. **User-research option**: §5.7 proposes a 5-subject think-aloud study. Decision gate §9 Q7: run or skip.
 
-Tracked as GAP-WS-24 (P2). Without this data, Phase C's feature-flag flip is a judgement call; with this data, it is evidence-based.
+Tracked as GAP-WS-24 (P2). Without this data, Phase C's feature-flag flip is a judgment call; with this data, it is evidence-based.
 
 ---
 
@@ -653,7 +653,7 @@ The architecture doc's §11 lists 7 remaining open questions. Each is converted 
 
 ### Q7 — User-research validation for latency thresholds
 
-- **Default**: skip; use engineering judgement + §5.6 histogram.
+- **Default**: skip; use engineering judgment + §5.6 histogram.
 - **Decider**: Paul.
 - **Deadline**: **before Phase C scoping freeze** (adds 1-2 weeks calendar if chosen).
 - **Proposed resolution**: skip for the initial migration — Phase C ships behind a feature flag anyway, and the §5.6 histogram gives us data. If subjective UX complaints surface post-rollout, run the study as a follow-up.
