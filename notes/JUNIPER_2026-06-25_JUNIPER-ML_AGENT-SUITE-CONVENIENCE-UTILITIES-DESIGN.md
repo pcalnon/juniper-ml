@@ -38,7 +38,7 @@ validate the existing components.
    so building it exercises that component's real contract.
 2. **House idioms.** Path-invoked `util/` script — Python **stdlib-only** or bash — never a new package
    (`util/` is not importable; the house pattern is `sys.path.insert` or invoke-by-path, see
-   `util/prompt_discovery/cli.py:4-7` and `tests/test_prompt_discovery.py:30-39`). Behavioural coverage
+   `util/prompt_discovery/cli.py:4-7` and `tests/test_prompt_discovery.py:30-39`). Behavioral coverage
    via a `tests/test_*.py` unittest **wired into `ci.yml`** (since `util/` is not pre-commit-lint-gated).
    PyYAML is the only allowed third-party dependency (already used by every suite test).
 3. **No new heavy dependencies.** PyYAML only.
@@ -47,7 +47,7 @@ validate the existing components.
    (`tests/test_install_agents.py:32-53`); the data layer is the source of truth for conventions
    (`prompts/templates/data/conventions.yaml`, resolved via `util/template_data_resolver.py:46`).
 
-**Non-goals.** No change to any agent/Skill/template/RUBRIC/probe behaviour; no new agent or template
+**Non-goals.** No change to any agent/Skill/template/RUBRIC/probe behavior; no new agent or template
 (the *scaffold-a-template* idea is proposed but de-prioritized); no MCP/Serena dependency (the
 discovery layer is deliberately MCP-free at the `util/` tier, `util/prompt_discovery/symbol_probe.py:4-9`);
 no CI-topology change beyond adding `python3 -m unittest …` lines next to the existing block.
@@ -147,7 +147,7 @@ keyword (e.g. "the test suite is failing" → `failing-tests`, keyword from `man
 the pick; feed a no-keyword string → `generic`; assert it never crashes on the real manifest (drives the
 same file the Skill uses). Use the real manifest, not a fixture, so the test also guards selection
 drift. **Effort: S.** **Risk/note:** the scoring must be documented as a *preview heuristic*, not a
-claim to reproduce the Skill's LLM judgement byte-for-byte — the Skill may additionally ask the Overtoad on
+claim to reproduce the Skill's LLM judgment byte-for-byte — the Skill may additionally ask the Overtoad on
 a thin margin (`SKILL.md:42`); state this in `--help` so the preview is not mistaken for ground truth.
 
 ---

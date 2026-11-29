@@ -53,7 +53,7 @@ nonetheless fully recoverable, by two disjoint mechanisms:
 
 | row kind | key | binding |
 |---|---|---|
-| hand-labelled (35 valid) | each transcript's sidecar `agent-<id>.meta.json` carries a `description` **beginning with the probe id** (`"P02 assert release tag"`), and mtime orders repeat runs | nearest transcript at or before the row's `ts` |
+| hand-labeled (35 valid) | each transcript's sidecar `agent-<id>.meta.json` carries a `description` **beginning with the probe id** (`"P02 assert release tag"`), and mtime orders repeat runs | nearest transcript at or before the row's `ts` |
 | UUID session (8 valid) | `<uuid>.jsonl` at the top level of a project directory — the automated runs were dispatched from the `nifty-tinkering-wave` worktree, so they are not under the pilot's `subagents/` dir | exact, by filename |
 
 **All 43 valid rows bind.** Ordinal position alone does *not* work: P02 carries two
@@ -77,8 +77,8 @@ path in different roles, and classifying a result by its first occurrence report
 whichever happened to sort first.
 
 **Limits.** The rater is still one (`claude-opus-5` on all 49 rows), so this replaces
-prose judgement with mechanical classification but not with a second rater — the
-classification *rules* remain a judgement. Counting a single `grep -rn` line as
+prose judgment with mechanical classification but not with a second rater — the
+classification *rules* remain a judgment. Counting a single `grep -rn` line as
 retrieval is the reading §4's language most naturally supports and is what the existing
 screen already does, but it is a reading. The `nearest` binding for the four rows in §4
 was additionally confirmed by hand against each transcript's `description` and mtime.
@@ -199,7 +199,7 @@ robust than the 09-04 review could establish, and the direction is opposite to w
 handoff anticipated: recovering this evidence does not put the bet back in play.
 
 `p̂` and the CI are unchanged for the input-only floor, so §4.7's warning stands: 95.3%
-retention remains a one-way artefact and none of the three rows above rehabilitates it.
+retention remains a one-way artifact and none of the three rows above rehabilitates it.
 
 ## 7. What is still the Overtoad's call
 
@@ -219,7 +219,7 @@ Unchanged, and this document deliberately decides none of them:
    run of the same shape — see §1.2 of
    [`JUNIPER_2026-09-16_JUNIPER-ML_SOAK-OWNER-RULINGS-AND-WHAT-THEY-CHANGED.md`](JUNIPER_2026-09-16_JUNIPER-ML_SOAK-OWNER-RULINGS-AND-WHAT-THEY-CHANGED.md).
 3. Whether the ledger leak (§5) invalidates its 8 runs, as the pilot's 8 registry-leak
-   runs were once discarded. This is Overtoad decision §7.1's neighbourhood.
+   runs were once discarded. This is Overtoad decision §7.1's neighborhood.
 
 ## 8. Reproduce
 
@@ -237,7 +237,7 @@ python3 -m unittest tests.test_soak_probe_evidence
   mechanism-classifying re-audit.
 - `util/ad-hoc/2026-08-21_soak_probe_evidence.py` — `SUBAGENT_DIRS` now names the
   primary project directory first; the stale worktree-suffixed entry is kept as a
-  fallback. No behaviour change beyond resolving transcripts that previously resolved
+  fallback. No behavior change beyond resolving transcripts that previously resolved
   to nothing; `tests/test_soak_probe_evidence.py` passes unchanged (14 tests).
 - `notes/JUNIPER_2026-09-08_JUNIPER-ML_SOAK-RETRIEVAL-STANDARD-EVIDENCE-RECOVERY.md` —
   this document.
@@ -257,7 +257,7 @@ same tool input. Four measured reasons it was withdrawn:
    **inside the soak ledger's own JSON**"*. In `grep -n "docs/REFERENCE.md" <ledger>` the match is
    inside a **shell command**, so that occurrence is §3's **`filename`** class — the row this
    document's §7 and the 09-09 handoff's §6 item 7 both list as **the Overtoad's call**. The guard
-   took a `filename` shape, relabelled it `ledger` on the strength of what the *other* token in
+   took a `filename` shape, relabeled it `ledger` on the strength of what the *other* token in
    the command was, and shipped the `filename` answer.
 2. **The selector was one hard-coded path, not a principle.** Measured: the identical shape aimed
    at `README.md` or `docs/QUICK_START.md` still scored `follow`; only the literal ledger path was
@@ -338,7 +338,7 @@ The three false-positive mechanisms in §3 are defects in
 `util/ad-hoc/2026-08-21_soak_probe_evidence.py`'s `scan()` and in
 `util/soak_run_probe.py`'s `retrieval_channel` (the line number this cited went stale within
 the day — address it by symbol). Hardening them changes screen
-behaviour and needs its pinned tests updated, so it belongs in its own PR. The screen is
+behavior and needs its pinned tests updated, so it belongs in its own PR. The screen is
 **unwired** (item F), so the blind spots cost nothing live today — but
 `util/soak_run_probe.py` is not unwired, and its substring test is the one that scored
 the three P24 rows.

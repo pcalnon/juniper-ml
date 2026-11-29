@@ -73,7 +73,7 @@ Corrections:
   bytes"). The file is **10,818 chars** — 198 fewer, from 100 non-ASCII characters. The
   earlier text reused the byte numeral under a "chars" label. The plan's §5 row 8 figure of
   "11,016 additive bytes" is correct *as bytes*; what this note reproduced was that byte
-  figure, then mislabelled it.
+  figure, then mislabeled it.
 - **The ×9 multiplier is a ledger sum, not a cost anyone pays.** An earlier draft multiplied
   the file by the repo count to get "~99,144 chars of aggregate resident exposure" and
   compared that against the ~74,018 chars the P5 cut removed. That comparison is rhetorical:
@@ -191,7 +191,7 @@ nobody-looked.
 rather than a governance one.** There is no history, no diff, no blame, and no recovery if it
 is corrupted or deleted — for a file that shapes every session in the ecosystem, and which
 this session confirmed is 94% unique content. That argument for version control stands on its
-own and does not depend on any size figure. It is also the one the backup arc would recognise.
+own and does not depend on any size figure. It is also the one the backup arc would recognize.
 
 **Independent of all of the above:** the file is 3.5 months stale, has never been reviewed for
 currency, and its own text says "all 8 active repositories" while nine repos inherit it. A
@@ -250,7 +250,7 @@ legacy overlay
 ```
 
 The copy is **deliberately skipped** because the worktree already resolves settings to the
-canonical repo root. A controlled experiment confirmed the behaviour: in a Claude-Code-native
+canonical repo root. A controlled experiment confirmed the behavior: in a Claude-Code-native
 worktree with no local `settings.local.json`, a mutating command allowed only by the
 *primary's* rules **succeeded**; with that rule removed from the primary, the same command in
 the same worktree was **denied**. Flipping only the ancestor's rule flipped the outcome.
@@ -262,7 +262,7 @@ neither of which plain git creates.
 **What survives:** the file is absent (measured). **What does not:** that sessions therefore
 run unprovisioned (assumed, and false here). This is precisely the failure the
 [consensus procedure](JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md) §1
-names — *a correct local reading generalised past the evidence actually examined*.
+names — *a correct local reading generalized past the evidence actually examined*.
 
 **Caveat, unresolved:** worktrees created by the *older* documented procedure
 (`git worktree add`, per the worktree-setup note) are **not** Claude-Code-native and would
@@ -298,7 +298,7 @@ hashes — they will not match on another machine, or on this one after a cache 
 tested only for `'pcalnon'` and `'/home/'`. It could not see `~/`, `/opt/`, or `/usr/` — the
 three most common machine-specific forms. An instrument for "is this portable?" that cannot
 detect the ordinary shapes of non-portability returns a clean result on a dirty input, and the
-clean result was believed. Same class as everything else this note catalogues.
+clean result was believed. Same class as everything else this note catalogs.
 
 ### 2.4 The decision this actually is
 
@@ -326,11 +326,11 @@ rest, and found two gaps that matter more than the one this section was built ar
 | File | Primary | This worktree | Why it matters |
 |---|---|---|---|
 | `.mcp.json` | 1,154 B | **absent** | `.gitignore:169` comments it *"contains API tokens"*. `settings.local.json`'s `enabledMcpjsonServers` names 5 servers **defined in this file** — so those servers are undefined here regardless of how the settings question is resolved |
-| `.env` | 1,024 B | **absent** | Can change script and test behaviour silently, rather than merely prompting |
+| `.env` | 1,024 B | **absent** | Can change script and test behavior silently, rather than merely prompting |
 
 Both verified by direct `ls`. Two things were checked and **ruled out**, which is worth
 recording so nobody re-checks them: the live settings file has **no `hooks` key** (a lost hook
-would be strictly worse — silent wrong behaviour rather than a prompt), and `core.hooksPath`
+would be strictly worse — silent wrong behavior rather than a prompt), and `core.hooksPath`
 resolves identically in both trees.
 
 The `.mcp.json` gap is the more consequential finding: it is a capability gap involving API
@@ -353,7 +353,7 @@ options A–D solve a problem that may not exist here. **The live question is no
 
 **Before anything is decided**, the cheap confirmation named by review: re-run the canary
 against the *real* primary/worktree pair (add a throwaway rule to the primary, test in the
-worktree, remove it). One test settles whether §2.2's retraction generalises.
+worktree, remove it). One test settles whether §2.2's retraction generalizes.
 
 **Regardless of choice:** delete or relocate the five `-ORIG_*` files and `-WORKING`. They are
 tracked, they reach every worktree, **the binary contains zero references to them**, and their
@@ -364,7 +364,7 @@ because of them.
 
 ## 3. What this note does not establish
 
-- **Whether §2.2's retraction generalises.** The refutation was demonstrated on a synthetic
+- **Whether §2.2's retraction generalizes.** The refutation was demonstrated on a synthetic
   repo whose worktrees carry byte-identical `CLAUDE_BASE` / `locked` markers to this one, not
   on the real primary/worktree pair — deliberately, since mutating the production
   `settings.local.json` for a causal test would be reckless. One canary run settles it.

@@ -332,7 +332,7 @@ Publish to TestPyPI: completed/success   <- tag admitted, full publish + verify
 Publish to PyPI:     waiting             <- reviewer gate, as designed
 ```
 
-The release path is intact. The run was cancelled at the PyPI reviewer gate rather than approved
+The release path is intact. The run was canceled at the PyPI reviewer gate rather than approved
 (deploy approvals are the Overtoad's). Together the two controls prove the policy discriminates on
 ref, not on trigger.
 
@@ -344,7 +344,7 @@ wait-timer rules on the `pypi` environments. Verified empirically on a throwaway
 `scratch-policy-test` environment (created with reviewers + wait timer, then PUT with the
 branch-policy payload alone): the rules **survived** —
 `rules: [required_reviewers, wait_timer, branch_policy]`. The scratch environment was deleted.
-**Do not generalise this** to payloads that do carry `reviewers` / `wait_timer`.
+**Do not generalize this** to payloads that do carry `reviewers` / `wait_timer`.
 
 ### 12.4 Tag-coverage audit
 
