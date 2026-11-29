@@ -36,7 +36,7 @@ description phrase is UPPER-KEBAB-CASE (`[A-Z0-9-]`); no other underscores, spac
 - **`ECOSYSTEM`** — cross-repo or platform-wide subjects (ecosystem audits, cross-repo CI/roadmap/release docs, the canopy↔cascor interface program, stack-wide regression/security work, shared procedures such as PyPI publishing or conda-env rebuilds).
 - **Sub-packages hosted in this repo** (`juniper-model-core`, `juniper-service-core`, `juniper-observability`, `juniper-ci-tools`, `juniper-doc-tools`, `juniper-config-tools`) and juniper-ml's own tooling (launcher scripts, custom-agent suite, worktree/handoff procedures) → **`ML`**.
 - **The recurrence family** (`juniper-recurrence`, `juniper-recurrence-model`, `juniper-recurrence-client`, and the pre-rename `juniper-recurse` working notes) → **`RECURRENCE`**.
-- **`HARCOT`** (added 2026-11-10) — `juniper-harcot`, the private equities-analysis repository built on juniper-recurrence. Its notes live in its own `notes/` and use this convention. General juniper-recurrence behaviour stays under `RECURRENCE`.
+- **`HARCOT`** (added 2026-11-10) — `juniper-harcot`, the private equities-analysis repository built on juniper-recurrence. Its notes live in its own `notes/` and use this convention. General juniper-recurrence behavior stays under `RECURRENCE`.
 - Otherwise: the single repo the document most concerns.
 
 ## 3. Scope and exemptions

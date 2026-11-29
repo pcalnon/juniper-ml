@@ -39,7 +39,7 @@ file loaded through the production loader:
 | shape INVALID | 0.60% of those that load | **~170 files** |
 | `load_network` returned `None` | 0.47% of those sampled | **~130 files** |
 
-**Roughly 300 files that nothing in the system can currently characterise.** Once D-E enforces,
+**Roughly 300 files that nothing in the system can currently characterize.** Once D-E enforces,
 they become exactly the set an operator can only open deliberately — and there is no supported way
 to do so.
 
@@ -98,7 +98,7 @@ Each requirement below traces to something this arc actually hit, not to a hypot
    is the ~130.
 
 4. **Sweep and bucket across the archive**, reporting populations rather than one file at a time.
-   This is what would finally characterise the ~300, and it is the input the retention question
+   This is what would finally characterize the ~300, and it is the input the retention question
    (S-2) is still waiting on.
 
 5. **Read-only, with no delete path.** Non-negotiable under the standing instruction that

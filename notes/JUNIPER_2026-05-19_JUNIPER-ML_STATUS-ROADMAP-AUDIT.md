@@ -77,7 +77,7 @@ The tension here was: the audit called both BUG-CC-12 and BUG-JD-10 "confirmed s
 
 **Conclusion**: the 2026-05-05 roadmap-audit was stale on these two bugs at the time it was written — both fixes had already landed (PR #228 and PR #90 both pre-date 2026-05-05). The audit's §B.1 "CONFIRMED" line readings appear to have been against an out-of-date checkout. `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_ROADMAP-AUDIT.md` §9.2 has been updated with the verification notes in the same PR that ships this status doc.
 
-**Side observation (not a bug, just noted)**: BUG-JD-10's fix only touched `batch_update_tags`. Other `async def` routes in `juniper-data/.../datasets.py` (lines 66, 220, 239, 300, 339, 455, 542, 557, 581, 604) still make synchronous `store.*` calls that may also block the event loop under load. These were never named by the original BUG-JD-10 scope and are *not* a regression. If pattern-wide enforcement becomes desirable, the FOLLOWUP_ASYNC_ROUTE_AUDIT Item 2 (centralised deny-list) is the right mechanism — but it's still correctly dormant.
+**Side observation (not a bug, just noted)**: BUG-JD-10's fix only touched `batch_update_tags`. Other `async def` routes in `juniper-data/.../datasets.py` (lines 66, 220, 239, 300, 339, 455, 542, 557, 581, 604) still make synchronous `store.*` calls that may also block the event loop under load. These were never named by the original BUG-JD-10 scope and are *not* a regression. If pattern-wide enforcement becomes desirable, the FOLLOWUP_ASYNC_ROUTE_AUDIT Item 2 (centralized deny-list) is the right mechanism — but it's still correctly dormant.
 
 ## 6. Top-3 recommended picks (sub-agent's call, retained verbatim)
 

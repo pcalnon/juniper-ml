@@ -11,7 +11,7 @@
 | Item | Original plan | Current reality | Recommended action |
 |------|----------------|------------------|---------------------|
 | **#1 — Promote async-route lane to required check** | Add to each repo's existing required-checks list (~30 min) | **No repo has *any* required-checks configured.** Lane runs + passes on every PR, but doesn't gate merges. The "add to existing list" plan doesn't apply. | **Escalate.** This is now a broader ecosystem-wide branch-protection policy decision, not a one-line followup. See §3 for options. |
-| **#2 — Optional centralised deny-list (`util/check_async_routes.py`)** | Build only if a real BUG-JD-10-class regression occurs | No matching incident commits since 2026-05-06. ruff coverage still appears sufficient. | **Continue to defer.** No new evidence; item stays dormant as designed. |
+| **#2 — Optional centralized deny-list (`util/check_async_routes.py`)** | Build only if a real BUG-JD-10-class regression occurs | No matching incident commits since 2026-05-06. ruff coverage still appears sufficient. | **Continue to defer.** No new evidence; item stays dormant as designed. |
 
 ---
 

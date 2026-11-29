@@ -57,7 +57,7 @@ That path **does not exist**. Prometheus mounts the real one:
 `DEPLOY_DIR="${JUNIPER_EXP_DEPLOY_DIR:-${PROJECT_DIR}/juniper-deploy}"`
 (`util/experiment_stack.bash:113`) derives from `PROJECT_DIR`, and juniper-ml keeps its session
 worktrees *inside itself*, so `PROJECT_DIR` lands on `.claude/worktrees/`. This is the same
-`ECOSYSTEM_ROOT = REPO_ROOT.parent` class already catalogued in the 2026-09-04 handoff's trap list.
+`ECOSYSTEM_ROOT = REPO_ROOT.parent` class already cataloged in the 2026-09-04 handoff's trap list.
 
 **Why it matters here specifically: it fails silently and inverts the result.** The bridge would
 write a target file into a directory Prometheus does not mount, every other step would succeed, and

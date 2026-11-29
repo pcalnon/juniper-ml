@@ -55,7 +55,7 @@ the owner token). That prompted a full diagnosis of the signing setup on 2026-07
 - `git config --global user.signingkey '93E8591643C507FF!'` — repointed to the ed448 yubikey-3 key,
   **exact-pinned** with the `!` suffix (kills the §3.2 ambiguity class). `commit.gpgsign` remains `true`.
 - Verified the ed448 key signs (interactive PIN entry; headless signing works only while the PIN is
-  cached in gpg-agent — a later probe commit popped pinentry on the desktop and was cancelled, which is
+  cached in gpg-agent — a later probe commit popped pinentry on the desktop and was canceled, which is
   the expected behavior for a card key without a cached PIN).
 - Established the **operational rule for automation** (agents / headless sessions): always commit with
   `git -c commit.gpgsign=false commit …`. A card-resident key cannot sign without a human; attempting

@@ -94,5 +94,5 @@ Statuses reflect as-built reality at proposal time (most items shipped before th
 
 - IDs above were reserved by this proposal and became **official at the v5 refresh (2026-08-21)**; PR descriptions should now cite `JR-REC-…` without the *(proposed)* qualifier.
 - Interim PR descriptions during Waves 4–5 used descriptive placeholders (e.g. `JR-RECURRENCE-BENCH-001`); the refresh should map those to `JR-REC-TEST-001`/`JR-REC-TEST-003` rather than minting the long-form spellings.
-- `by-repo/rec.md` and `id_assignments.yaml` entries are generated artifacts of the refresh — this proposal deliberately edits neither, and v5 honoured that: both were produced by `util/requirements_consolidate.py`.
+- `by-repo/rec.md` and `id_assignments.yaml` entries are generated artifacts of the refresh — this proposal deliberately edits neither, and v5 honored that: both were produced by `util/requirements_consolidate.py`.
 - **Corrected at ratification**: JR-REC-TRAIN-001's Detail read `cuDocumentation Links / Build Pt RMSE ≥ 25%` — CI job names spliced into the sentence. Repaired to `cut RMSE ≥ 25%`, matching the cited source (`EVALUATION-DESIGN.md:97`, *"target **≥25% lower RMSE**"*).

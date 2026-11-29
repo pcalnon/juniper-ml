@@ -12,7 +12,7 @@
 
 The sequence-safety check on the eight sibling repos was renamed from
 `Sequence Safety (Advisory)` to `Sequence Safety`. It became a **required** status check on
-2026-08-18; a required gate labelled "advisory" is actively misleading. juniper-ml was already
+2026-08-18; a required gate labeled "advisory" is actively misleading. juniper-ml was already
 plain `Sequence Safety` and was not touched.
 
 Both occurrences per workflow were renamed: the workflow-level `name:` (the Actions-UI label)

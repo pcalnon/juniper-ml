@@ -3,7 +3,7 @@
 **Purpose**: Consolidated archive of completed plans, designs, audits, roadmaps,
 and procedure notes from across the juniper-ml lifecycle. Documents land here
 once their tracked work is closed (shipped, deferred-with-link, or formally
-cancelled). This directory replaces the prior split between `notes/backups/`
+canceled). This directory replaces the prior split between `notes/backups/`
 and `notes/history/` (consolidated 2026-05-05) and additionally absorbs the
 post-METRICS-MON observability program close-out (2026-05-05).
 

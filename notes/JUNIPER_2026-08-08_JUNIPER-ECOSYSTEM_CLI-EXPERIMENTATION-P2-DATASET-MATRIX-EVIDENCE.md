@@ -80,7 +80,7 @@ The Overtoad decisions still open: F-P1-2 (native Grafana v13 squatting :3000), 
 > - "the §12 performance lane (**owns F-P1-3b**)" — the perf lane no longer owns it. The lane itself
 >   remains open; its F-P1-3b premise does not.
 > - "The Overtoad decisions still open: … **F-P1-3b profiling priority**" — withdrawn as a decision. There is
->   nothing to prioritise profiling *for* on this finding.
+>   nothing to prioritize profiling *for* on this finding.
 >
 > F-P1-3b claimed structural direct-CLI compute overhead. It was **withdrawn** for lack of evidence
 > ([F-P1-3 root cause §3](JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-F-P1-3-ROOT-CAUSE.md))
