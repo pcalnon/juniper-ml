@@ -81,7 +81,7 @@ Fast-burn (5m/1h @ 14.4×) and mid-burn (30m/6h @ 6×) page on-call.
 Slow-burn (2h/24h @ 3×) and long-burn (6h/72h @ 1×) create tickets only.
 Internal-supporting SLIs (§4) emit log-only-severity alerts with same MWMBR shape.
 
-### JR-DEP-OBS-005 — Define and catalogue 5 user-facing and 8 internal-supporting SLO/SLI targets for the Juniper observability stack.
+### JR-DEP-OBS-005 — Define and catalog 5 user-facing and 8 internal-supporting SLO/SLI targets for the Juniper observability stack.
 
 **Status**: shipped  **Priority**: P1  **Category**: OBS  **Owner**: dep
 

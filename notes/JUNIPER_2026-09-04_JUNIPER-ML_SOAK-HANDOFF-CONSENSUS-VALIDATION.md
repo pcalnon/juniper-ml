@@ -158,7 +158,7 @@ required:
 - **pre-intervention: 24/35 = 68.6%, `[0.520, 0.814]` — NOT terminal**
 - post-intervention: 2/8 = 25.0%, far below `TARGET_PROBE_RUNS = 35`
 
-`analyse()` has no era filter, so the instrument structurally cannot honour §15.4 and emitted the
+`analyse()` has no era filter, so the instrument structurally cannot honor §15.4 and emitted the
 forbidden statistic on request.
 
 §15.4 carries a **second** rule that is also breached: *"The four probes are the only ones this
@@ -166,7 +166,7 @@ intervention touches."* The 8 post-intervention runs are P02, P21×2, P14, P23, 
 **4 of 8 are on probes rung 1 never touched**. So the post-intervention sample is not a clean
 measurement of the intervention either; neither corpus is a clean read.
 
-### 4.7 Retention moved 20.9 points by relabelling — MAJOR
+### 4.7 Retention moved 20.9 points by relabeling — MAJOR
 
 `RESCORE_OUTCOMES = ("source-recovered",)` — the rescore verb is **one-way** and can only move a
 row in the retention-raising direction.
@@ -266,7 +266,7 @@ checked, so an unreadable ledger yields `verdict=""` and the spend control passe
 Recorded rather than dropped, per procedure §5.3. Round 2 resolved three of these, **two against
 the reconciler.**
 
-- **"n=10 is worse than n=8"** (Lane B1). **RESOLVED IN THE VALIDATOR'S FAVOUR.** Round 1's
+- **"n=10 is worse than n=8"** (Lane B1). **RESOLVED IN THE VALIDATOR'S FAVOR.** Round 1's
   reconciler tested the wrong quantity — the interval at the observed rate, where n=10 is
   strictly tighter — and recorded the claim Open. At the level the claim was actually about,
   **power over the sampling distribution**, it is true at every rate in range, because the
@@ -319,7 +319,7 @@ the reconciler.**
   counter has never had an input that could make it non-zero.
 
 Separately: `p = 0.0017` reproduces as a **parametric bootstrap**, not the permutation test it is
-labelled; a true label-shuffle gives p ≈ 0.0002–0.0006. The conclusion (p ≪ 0.05) survives; the
+labeled; a true label-shuffle gives p ≈ 0.0002–0.0006. The conclusion (p ≪ 0.05) survives; the
 label does not.
 
 ## 8. Open Overtoad decisions — NOT decided here

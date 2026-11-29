@@ -89,7 +89,7 @@ A 3-rotation spiral demands roughly three times the boundary alternations of a 1
 spiral along a radial cut. That is a large difficulty difference, and it was the *only*
 dataset difference between the two quoted numbers.
 
-### 1.4 Correction: the ml#1075 premise check modelled a dead code path
+### 1.4 Correction: the ml#1075 premise check modeled a dead code path
 
 `util/ad-hoc/2026-08-13_spiral_service_vs_cli_compare.py` reimplemented cascor's
 `SpiralProblem._make_coords` / `generate_n_spiral_dataset` legacy family — and its own header
@@ -241,7 +241,7 @@ Two operational notes for anyone repeating this:
 
 ## 4. Why R-5 closes
 
-R-5 asked whether the shortfall was a budget ceiling, a dataset/parameterisation difference, or
+R-5 asked whether the shortfall was a budget ceiling, a dataset/parameterization difference, or
 a genuine service-path limitation. All three legs now have answers, and none of them is the
 service tier:
 
@@ -259,9 +259,9 @@ harder problem — three spiral rotations instead of one — under a cap that st
 and being scored against a number produced by neither path on a dataset produced by neither
 path.
 
-The corrected framing R-3 asked for — *same dataset on both paths, equalised budget, compared
+The corrected framing R-3 asked for — *same dataset on both paths, equalized budget, compared
 against 0.735 rather than 0.670* — is satisfied in the only form the code permits: the same
-dataset (both paths fetch it from juniper-data), an equalised budget (cap 8 / pool 8 on both
+dataset (both paths fetch it from juniper-data), an equalized budget (cap 8 / pool 8 on both
 sides of the S1/c004 pair), and no reliance on the superseded 0.670.
 
 ---
@@ -272,8 +272,8 @@ sides of the S1/c004 pair), and no reliance on the superseded 0.670.
   knob (§2.1), so a budget-comparable CLI run is not reachable today. This is F-P1-3, still
   open, and it is now the *only* thing standing between this analysis and a direct
   head-to-head. It is a CLI-ergonomics gap, not a correctness one.
-- **No `algorithm: legacy_cascor` arm.** The R-3 note suggested equalising by setting the
-  service to the legacy family. That equalisation is unnecessary: §1.2 shows the CLI already
+- **No `algorithm: legacy_cascor` arm.** The R-3 note suggested equalizing by setting the
+  service to the legacy family. That equalization is unnecessary: §1.2 shows the CLI already
   requests `modern`, so switching the service to `legacy_cascor` would have *introduced* a
   difference rather than removed one.
 
