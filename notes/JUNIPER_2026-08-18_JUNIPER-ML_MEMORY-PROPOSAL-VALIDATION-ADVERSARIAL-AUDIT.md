@@ -298,14 +298,14 @@ A's `## See also` footer mitigation is adequate.
 
 **Credit to C**: §5.3 item 3 promotes this from three narrative retellings to a stated rule, and
 notes the file "narrates this incident three times and states the rule zero times". That is a
-genuine improvement produced *by* pruning, and it is the best single argument in C's favour.
+genuine improvement produced *by* pruning, and it is the best single argument in C's favor.
 
 ### AV-D5 — The 33-pointer observation: evidence about authors, and it is still decisive — verdict
 
 C §7.3 reports that all 33 `Operator surface` pointers in `AGENTS.md` coexist with a full
 restatement, and asks whether that is fatal to pointer designs.
 
-**Judgement: not fatal, but it correctly predicts the failure mode, and it makes C's shape gate
+**Judgment: not fatal, but it correctly predicts the failure mode, and it makes C's shape gate
 load-bearing rather than cosmetic.** Three reasons:
 
 1. It is evidence about *authors*, and the authors here were largely agents operating under the
@@ -318,7 +318,7 @@ load-bearing rather than cosmetic.** Three reasons:
 3. But the observation does predict what happens next: the *next* session will restate rather
    than trust. That is why C's `tests/test_agents_md_shape.py` forbidding `Operator surface:`
    trailers in the core is not a style rule — it is the mechanism that stops the observed
-   behaviour from re-running. Any hybrid that adopts pointers **must** adopt that assertion.
+   behavior from re-running. Any hybrid that adopts pointers **must** adopt that assertion.
 
 ---
 
@@ -416,7 +416,7 @@ once.
 **Fix.** Either (a) evaluate the rate against a **window snapshot pinned at the PR's merge base**,
 so a PR's verdict is a function of its own delta and does not move under it; or (b) keep the rate
 axis **advisory forever** and make only the level axis blocking — the level axis is deterministic
-per-commit and has none of this behaviour. D's own §6.2 already soaks the rate axis advisory at
+per-commit and has none of this behavior. D's own §6.2 already soaks the rate axis advisory at
 the terminal value; (b) is a small step from there.
 
 ### AV-N4 — Proposal D: the weekly curation PR trips the required docs screen every week and trains the wildcard waiver — SERIOUS
@@ -492,7 +492,7 @@ earlier — and that class returns in full for the relocated corpus, permanently
 23-worktree fleet.
 
 **B additionally states the opposite as a benefit** (§7.5): *"Sequence-safety screens get
-quieter… After the split, a rewrite of one 400-line rule file is a smaller, better-localised
+quieter… After the split, a rewrite of one 400-line rule file is a smaller, better-localized
 diff."* The rule file is not screened at all. "Quieter" is "silent".
 
 **Confirmed also**: `Documentation Links` (a required context) *does* cover `.claude/**/*.md`
@@ -796,12 +796,12 @@ routing-table heading is ever renamed.
 
 ### AV-W1 — D's `Allow-Budget-Overrun:` loan has no identifiable next author — SERIOUS
 
-Fully argued under AV-N3. Summarised: with 23 session worktrees and `strict` up-to-date branch
+Fully argued under AV-N3. Summarized: with 23 session worktrees and `strict` up-to-date branch
 policy, an overrun bills every in-flight PR simultaneously; none of them created it; none can
 repay it; each clears with another waiver; and >1 waiver freezes the ratchet. The loan's
 economics assume a serial write path the repo does not have.
 
-D names two thirds of this itself — *"the loan penalises the wrong person … That is intentional
+D names two thirds of this itself — *"the loan penalizes the wrong person … That is intentional
 … and it is also unjust, and both are true at once"* — which is honest, but it stops one step
 short of the interaction with the ratchet interlock that makes it self-defeating.
 
@@ -826,7 +826,7 @@ that path is.
 
 | Proposal | Gate refuses the append. Cheapest green path is… | Where the bytes end up |
 |----------|--------------------------------------------------|------------------------|
-| A | append to `docs/REFERENCE.md` (162,231 chars, uncapped) or a skill body under its 16,000 ceiling | uncapped reference, or trading inside a capped corpus (requires judgement) |
+| A | append to `docs/REFERENCE.md` (162,231 chars, uncapped) or a skill body under its 16,000 ceiling | uncapped reference, or trading inside a capped corpus (requires judgment) |
 | B | append to the rule file (20,000 cap, no reviewer habit, no size signal — B's own words) | a capped file with no cultural gate |
 | C | append to `docs/REFERENCE.md` — C's E6 weakness (i) concedes "a hard ceiling cannot make the destination attractive" | uncapped reference |
 | D | paste `Allow-Budget-Overrun: <file> — <reason>` (one line, **printed in the failure message**) | nowhere; the debt moves |
@@ -912,7 +912,7 @@ because three of the four proposals route content on the assumption it is false.
 | **MANAGEABLE** | 6 | AV-C2, AV-D4, AV-G3, AV-G5, AV-G8, AV-V5 |
 | **SURVIVES** | 4 | AV-C3 (C, compaction), AV-C4 (D, compaction), AV-G7 (all four, the existing `AGENTS.md` gates), AV-V1 (D, vacuous-pass) |
 
-Two entries are judgements rather than defects and are not counted: **AV-D5** (the 33-pointer
+Two entries are judgments rather than defects and are not counted: **AV-D5** (the 33-pointer
 question) and **AV-O3** (independent confirmation of C's defect #6). **AV-O2a–f** are per-proposal
 omission sub-items under AV-O1's surface and are likewise not separately counted.
 
@@ -1007,7 +1007,7 @@ The argument:
 
 ## Complementary versus compounding
 
-The final plan will likely be a hybrid, so this is the load-bearing judgement.
+The final plan will likely be a hybrid, so this is the load-bearing judgment.
 
 ### Complementary — combine these
 
@@ -1024,7 +1024,7 @@ The final plan will likely be a hybrid, so this is the load-bearing judgement.
 - **B's two-sided ledger (clause (d) of `test_rules_paths_resolve.py`) is the best anti-vacuous
   design among the cutting proposals** and should be lifted into any hybrid, applied to the
   *destination inventory* rather than to `paths:` globs — every relocated subject must have a
-  named destination or an explicit `UNCOVERED` entry with a reason. Modelled on
+  named destination or an explicit `UNCOVERED` entry with a reason. Modeled on
   `tests/test_service_fork_drift.py`, exactly as B says.
 - **C's residency rule (§5, Q1/Q2/Q3) and A's Tier-1/2/3 triage are the same idea**, and C's is
   strictly better because Q2 demands a *wired* gate. Adopt C's rule and A's tier vocabulary.
