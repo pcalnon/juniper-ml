@@ -1,4 +1,4 @@
-# CLI Experimentation — seeded-run reproducibility, characterised at N=20
+# CLI Experimentation — seeded-run reproducibility, characterized at N=20
 
 **Project**: juniper-ml (ecosystem) · **Author**: Paul Calnon · **Created**: 2026-08-20
 **Defect**: [juniper-cascor#532](https://github.com/pcalnon/juniper-cascor/issues/532)
@@ -80,7 +80,7 @@ says anything sound about a stochastic effect, so the cap is chosen to buy trial
 
 The service arm is 20 cells of
 [`util/experiments/suites/p4/e-l-determinism-cap4.yaml`](../util/experiments/suites/p4/e-l-determinism-cap4.yaml);
-the direct-CLI arm is 20 runs of the cell that suite materialises, through
+the direct-CLI arm is 20 runs of the cell that suite materializes, through
 [`util/ad-hoc/2026-08-17_h2h_thread_probe.bash`](../util/ad-hoc/2026-08-17_h2h_thread_probe.bash).
 
 [`2026-08-20_determinism_campaign.bash`](../util/ad-hoc/2026-08-20_determinism_campaign.bash)
@@ -140,14 +140,14 @@ Over the eight available post-#533 cap-4 runs (28 pairs):
 |---|---:|
 | pairs where the pool completed in a **different order** on a round whose sorted correlations are equal | **28 / 28** |
 | pairs that are byte-identical downstream **anyway** | 15 |
-| divergent pairs localising to **candidate math** | 13 |
-| divergent pairs localising to **selection given equal correlations** | **0** |
+| divergent pairs localizing to **candidate math** | 13 |
+| divergent pairs localizing to **selection given equal correlations** | **0** |
 
 The pool genuinely reorders in every single pair. In 15 of them the outcome is byte-identical
 regardless. The stable-sort tie-break is therefore being exercised continuously and is not what
 separates the divergent pairs from the identical ones.
 
-> **A correction to this document's own instrument.** The first version of the localiser tracked
+> **A correction to this document's own instrument.** The first version of the localizer tracked
 > arrival order as the sequence of candidate **UUIDs**. `CandidateUnit` mints a fresh
 > `uuid.uuid4()` per instantiation (`candidate_unit.py:1154`), so two runs never share a UUID
 > sequence: the check reported "arrival order differs" for 100% of pairs *including bit-identical
@@ -181,7 +181,7 @@ is a live limitation rather than a pedantic one:
 
 That pattern is consistent with a **sub-1e-6 difference flipping a near-tie at round 0**, installing
 a different hidden unit, and every later round then seeing a different candidate input. The
-localiser would classify such a pair as "candidate math", because round 1 is where it first sees a
+localizer would classify such a pair as "candidate math", because round 1 is where it first sees a
 difference, even though the operative event was a selection flip one round earlier.
 
 Settling it needs the installed candidate's identity, and **no current log carries it**:
@@ -280,7 +280,7 @@ self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="cascor-tr
 ```
 
 The direct CLI calls it inline, on the **main** thread (`main.py`, `sp.evaluate(...)`). Everything
-else matches: same commit, same materialised cell, same content-addressed dataset, same 7-process
+else matches: same commit, same materialized cell, same content-addressed dataset, same 7-process
 candidate pool, same (unset) BLAS environment.
 
 This is a plausible cause rather than a coincidence. OpenMP's `nthreads-var` is a **per-thread**
@@ -351,7 +351,7 @@ Two things make this stronger than the count alone:
    a fresh fit — on a grow pass the output parameter space changes every call, so the adopt branch
    never fires.
 
-**And it is the cleanest available refutation of the tie-break lead.** Localising the service arm
+**And it is the cleanest available refutation of the tie-break lead.** Localizing the service arm
 returns `190 / 190 pairs agree` — alongside `pool reordered, same corrs: 190`. In other words the
 candidate pool completed in a **different order in every single pair** of an arm that is
 *perfectly* reproducible. Arrival order varies constantly and changes nothing; a defect that
@@ -361,7 +361,7 @@ tracked it would have shown up here first.
 agreeing runs and correctly withdrawn as unsupported against a ~50%-of-pairs effect. At 190 pairs on
 two independent fingerprints it is now supported — for this cell, this cap, this seed, this host.
 It also discharges the open caveat on **#533**'s safety check, which rested on the same two runs:
-the service tier's behaviour is unchanged and stable at N=20.
+the service tier's behavior is unchanged and stable at N=20.
 
 ### 4.2 Direct-CLI arm — nondeterministic, 120 / 190 pairs
 
@@ -398,14 +398,14 @@ structural, not luck: at round 0 the candidates see only the raw 2-D input, and 
 input carries the installed hidden activations and grows with the network. Whatever the mechanism
 is, it does not engage at the smallest input width.
 
-### 4.2b Localisation at N=20 reproduces the historical finding
+### 4.2b Localization at N=20 reproduces the historical finding
 
 | observation | pairs |
 | --- | ---: |
 | pool completed in a **different order** on a round whose sorted correlations are equal | **189 / 190** |
 | pairs that agree completely | 44 |
-| divergent pairs localising to **candidate math** | **146** |
-| divergent pairs localising to **selection given equal correlations** | **0** |
+| divergent pairs localizing to **candidate math** | **146** |
+| divergent pairs localizing to **selection given equal correlations** | **0** |
 
 Identical in shape to the 8-run historical set (§3.2), now at 190 pairs. The §3.4 precision limit
 still applies to the "candidate math" attribution.
@@ -422,7 +422,7 @@ successor arc, which compares the arms:
 | round-0 candidate correlations | `.032619 .032643 .032975 .033128` `.090884 .090908 .090983 .091058` | `.032521 .033113 .033281` `.091006 .091072 .091138 .091184 .091185` |
 | candidate epochs (modal) | 11,360 | 10,510 |
 
-Both arms ran the **same materialised cell**, resolved the **same content-addressed dataset**
+Both arms ran the **same materialized cell**, resolved the **same content-addressed dataset**
 (`spiral-1.0.0-cc74e49e366cfc9f`), on the **same cascor SHA**, and both default their network seed
 to 42 (`_CASCOR_RANDOM_SEED` and `_CASCADE_CORRELATION_NETWORK_RANDOM_SEED` both resolve to
 `_PROJECT_RANDOM_SEED = 42`). They nevertheless produce different candidates from round 0 — note
@@ -431,7 +431,7 @@ numerical offset.
 
 The cause is **not identified here** and is out of scope for a reproducibility campaign. Recording
 it because a wall-clock comparison between two arms that begin from different states is measuring
-something other than the path difference, and the wide-budget campaign's equalisation doctrine
+something other than the path difference, and the wide-budget campaign's equalization doctrine
 (which checked every key the config file can express) would not have caught it — the same blind
 spot that hid the BLAS entry-point asymmetry in #531.
 
@@ -516,7 +516,7 @@ attributable rather than mysterious.
 
 The concern was real before the data arrived: if the mechanism were scheduling variability under
 an oversubscribed thread pool, the *rate* would be a function of host load, and a campaign run on a
-busy machine would not generalise.
+busy machine would not generalize.
 
 The campaign happens to contain the control. The two arms ran at **opposite** ends of the
 contention range, and each contradicts the load explanation in the direction that matters:
@@ -618,7 +618,7 @@ listeners at any moment, matching the one live cell.
 
 ## 8. Disposition
 
-**§3.7 outcome: (b) characterised — with the cause identified and a mitigation measured, but not
+**§3.7 outcome: (b) characterized — with the cause identified and a mitigation measured, but not
 removed.** Stating that precisely, because it sits between the handoff's two branches:
 
 | the handoff's exit condition | met? |

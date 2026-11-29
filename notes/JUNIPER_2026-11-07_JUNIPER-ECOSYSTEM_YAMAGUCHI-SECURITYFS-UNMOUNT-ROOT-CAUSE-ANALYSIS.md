@@ -143,7 +143,7 @@ This is the state before the remount. §14.2 gives each row's state after it.
 | AppArmor userspace | `apparmor_parser` cannot load or replace profiles, and `aa-status` cannot read them. A package upgrade that ships a profile cannot load it. | follows from L4 |
 | bpffs, pstore | `/sys/fs/bpf` and `/sys/fs/pstore` are absent. Cilium (the primer's CNI) mounts its own bpffs if needed. pstore records are unreadable until remounted. | probe §3 |
 | Desktop session | `/run/user/1000/doc` (document portal) and `/run/user/1000/gvfs` are not mounted. | probe §9 |
-| ExpressVPN | The recovery plan lists "ExpressVPN's cgroup" among the unmounted. No cgroup v1 mount exists now. Unverified whether split tunnelling depends on it. | probe §3, `findmnt -t cgroup` |
+| ExpressVPN | The recovery plan lists "ExpressVPN's cgroup" among the unmounted. No cgroup v1 mount exists now. Unverified whether split tunneling depends on it. | probe §3, `findmnt -t cgroup` |
 | Journal | At its 4 GB cap; ~8-day horizon; filled by the kubelet loop. | probe §10 |
 
 Not affected:
@@ -258,7 +258,7 @@ Pis and turing's VM. yamaguchi is the workstation, and carries the held 1.36.5 d
    same day, not at the next container start.
 4. **Desktop, printing and VPN residue:** see runbook §4. Restarting `xdg-document-portal` and
    `gvfs-daemon` (user units) remounts the two FUSE mounts. `sudo snap restart cups` restarts the
-   snap's CUPS, if it is used. Check ExpressVPN split tunnelling if it is used.
+   snap's CUPS, if it is used. Check ExpressVPN split tunneling if it is used.
 5. **Ejecting drives:** keep to the backup arc's rule: desktop Eject or `udisksctl unmount -b /dev/sdX1`,
    never `umount -a`.
 

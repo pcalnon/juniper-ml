@@ -17,7 +17,7 @@ audit findings across 8 repos.
 >
 > **Per-section status:**
 >
-> - §3 Seed residuals (3.1 SLO calibration / 3.2 alertmanager tickets / 3.3 TRAIN-ARCH-01) — all still OPEN. 3.2 partially analysed in `notes/observability/JUNIPER_2026-05-03_JUNIPER-ECOSYSTEM_A9-AND-3-2-STATE-ANALYSIS.md`; awaiting OBS-ROUTE-01 sub-track. 3.1 awaiting 2026-06-02 soak review. 3.3 user-deferred.
+> - §3 Seed residuals (3.1 SLO calibration / 3.2 alertmanager tickets / 3.3 TRAIN-ARCH-01) — all still OPEN. 3.2 partially analyzed in `notes/observability/JUNIPER_2026-05-03_JUNIPER-ECOSYSTEM_A9-AND-3-2-STATE-ANALYSIS.md`; awaiting OBS-ROUTE-01 sub-track. 3.1 awaiting 2026-06-02 soak review. 3.3 user-deferred.
 > - §4 Audit findings (Dim A–E, 27 items) — partially closed by OBS-WIRE-01 (juniper-cascor#204) which addressed A.1–A.6. Remaining items still OPEN; tracked in the new tracker.
 > - §5 Consolidated action items — OPEN list, now mirrored in the new tracker.
 >

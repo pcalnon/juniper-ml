@@ -693,7 +693,7 @@ Use warnings.warn() to alert users of upcoming removal.
 
 **Notes**:
 
-D-001 through D-050 catalogued. 5 CRITICAL issues (version, security, line length, directory, middleware).
+D-001 through D-050 cataloged. 5 CRITICAL issues (version, security, line length, directory, middleware).
 
 ### JR-CAN-DOC-009 — Codecov build count assumption must be documented.
 
