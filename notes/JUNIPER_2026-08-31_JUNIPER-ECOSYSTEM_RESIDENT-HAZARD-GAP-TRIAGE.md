@@ -135,7 +135,7 @@ headroom is at or below the **1,982-char fleet fan-out floor** — the size of t
 
 | Repo | Source | Hazard | Headroom | Est. cost | After |
 |---|---|---|---|---:|---:|
-| cascor-client | `constants.py:49` | APD-CCLIENT-001: urllib3 replays **inside the adapter, where the caller never learns**; no idempotency key anywhere (APD-ECO-001). A retried POST `save_snapshot` writes a duplicate row; a retried DELETE destroys a network another actor recreated. The training POSTs are only *accidentally* safe via cascor's FSM 409 — **any new mutating endpoint inherits the raw behaviour** | 1,815 | ~600 | 1,215 |
+| cascor-client | `constants.py:49` | APD-CCLIENT-001: urllib3 replays **inside the adapter, where the caller never learns**; no idempotency key anywhere (APD-ECO-001). A retried POST `save_snapshot` writes a duplicate row; a retried DELETE destroys a network another actor recreated. The training POSTs are only *accidentally* safe via cascor's FSM 409 — **any new mutating endpoint inherits the raw behavior** | 1,815 | ~600 | 1,215 |
 | canopy | `components/metrics_panel.py:68` | Python trace names MUST match the JS `findTraceIndex` lookups; a mismatch **silently mis-appends WS points to the wrong trace** | 2,414 | ~450 | 1,964 |
 | canopy | `dashboard_manager.py:4166` | F-CANOPY-018/028: a wholesale pin-store replace asserts "not pinned" for every key whose checkbox is not in the DOM, **silently discarding pins made before a reload** | (as above) | ~550 | 1,414 |
 | data | `generators/_sequence.py:17` | Windowing one entity at a time, split by **target time not row index**, is what makes Frankenstein-sequence and train-reaches-past-test-cut leakage structurally impossible. A future vectorized rewrite can **silently reintroduce both** | 1,233 | ~500 | 733 |
@@ -185,7 +185,7 @@ next pass.
 | Repo | Source | Score | Why not |
 |---|---|---:|---|
 | recurrence | `bench/plots.py:267` | **4** | Highest score in the fleet and a **false positive**. A matplotlib axis decision — clip `r2` to an interpretable band, name the worst offender so clipping never hides a result. Scores on "destroys the shared axis", "hides", "worse", "never". Presentational; nothing is destroyed |
-| cascor-client | `constants.py:178` | 3 | Real incident (2026-07-10: control WS silently killed after 40s, half-open for 12h+) but the text is a **contract description**, not a directive, and the safe behaviour is already the default (`auto_pong=True`). The directive worth having is narrower — *do not set `auto_pong=False` without handling pings yourself* |
+| cascor-client | `constants.py:178` | 3 | Real incident (2026-07-10: control WS silently killed after 40s, half-open for 12h+) but the text is a **contract description**, not a directive, and the safe behavior is already the default (`auto_pong=True`). The directive worth having is narrower — *do not set `auto_pong=False` without handling pings yourself* |
 | cascor-client | `ws_client.py:342` | 3 | ERR-14 "do not silently swallow disconnects" is an implementation rule for this module, enforced by the code itself; nothing downstream breaks silently if a reader is unaware |
 | cascor | `snapshot_serializer.py:1490` | 3 | "Degrade to V1 rather than fail the whole load" is a deliberate design choice, already implemented and logged at WARNING |
 | cascor | `control_stream.py:317` | 3 | C3 liveness tolerance is correct-by-construction and pinned; a reader who never learns it cannot break it |
@@ -246,7 +246,7 @@ Two details in that one are worth the residency, and neither is recoverable from
 | cascor | `api/models/training.py:53` | `extra="forbid"` genuinely prevents silently-dropped params — the class that bit canopy's `init_output_weights`. Rejected on the **residency test, not severity**: the `ConfigDict` and the docstring explaining it are adjacent in the same class, so reading the code recovers the fact. The real risk is a *new* request model omitting it, which is a lint's job, not a resident bullet's |
 | data-client | `testing/fake_client.py:227` | The fake's `_GENERATOR_FUNCTIONS` must match the server `GENERATOR_REGISTRY`. Checked the drift **direction**: the fake carries 4 generators against the server's many, so it *rejects* what the service accepts — tests fail conservatively. The dangerous direction (fake accepting what the server rejects) is not the current state, and data-client has the fleet's tightest headroom (486) |
 | cascor | `api/observability.py:53`, `lifecycle/manager.py:391` + `:1818`, `log_config/logger/logger.py:208`, `snapshots/snapshot_serializer.py:1694`, `cascade_correlation.py:4139`, `tests/golden_support.py:151` | correct-by-construction or module-local: the code enforces what the comment describes, and a reader who never learns the fact cannot break it from elsewhere |
-| recurrence | `settings.py:249` | describes the *desired* loud-failure behaviour (a bad CIDR raises rather than never-matching), not a directive that can be violated |
+| recurrence | `settings.py:249` | describes the *desired* loud-failure behavior (a bad CIDR raises rather than never-matching), not a directive that can be violated |
 | cascor-client | `constants.py:190`, `ws_client.py:385` + `:400` | the `:385`/`:400` pair are the previously-rejected `:327`/`:342` blocks, shifted by [#151](https://github.com/pcalnon/juniper-cascor-client/pull/151); line numbers move, so match on content |
 
 **Net for the whole arc: 7 hazard entries promoted across 6 PRs** — cascor
@@ -257,7 +257,7 @@ Two details in that one are worth the residency, and neither is recoverable from
 [#152](https://github.com/pcalnon/juniper-cascor-client/pull/152); canopy
 [#554](https://github.com/pcalnon/juniper-canopy/pull/554), which carries two —
 **against 14 recorded rejections, and 0 candidates left unexamined at score ≥ 2.** What remains is
-the score-1 tail characterised in §7.
+the score-1 tail characterized in §7.
 
 ## 7b. Closing pass — the residual is triaged; the arc is complete (2026-09-04)
 
@@ -268,7 +268,7 @@ GREW — distributed 229 / 87 / 6 / 1 across scores 1–4.
 **Nothing new appeared at the actionable end.** All 7 rows at score ≥ 3 are the same set
 adjudicated in §6 and §7a; line numbers moved, the findings did not. `dashboard_manager.py:4166`
 (the canopy pin-store hazard) has **dropped out** of the candidate set entirely, which is the
-expected behaviour — a promoted directive is no longer "resident nowhere" — and is a useful
+expected behavior — a promoted directive is no longer "resident nowhere" — and is a useful
 self-check that the promotions actually took.
 
 ### Score 2 at the Hazards bar — 23 rows, no promotions
@@ -286,7 +286,7 @@ rejected on the RESIDENCY test, not on severity** — the same ground as cascor'
 ### Score 1 — 229 rows, sampled not read
 
 A 12-row random sample (seed 11) was read in full. **12 of 12** matched the noise classes in
-§7: single-signal lexical hits describing *correct* behaviour, module-local implementation
+§7: single-signal lexical hits describing *correct* behavior, module-local implementation
 notes, and several that are bare fragments (`"silently fall through."`, `"Never used as
 identity."`). None is a hazard candidate.
 

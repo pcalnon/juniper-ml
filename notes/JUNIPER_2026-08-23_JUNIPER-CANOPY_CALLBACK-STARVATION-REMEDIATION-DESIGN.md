@@ -135,7 +135,7 @@ needed. That is the headroom.
    comments explaining that the panel must populate on mount rather than after the first tick.
 5. **No new always-on poller may be added** by the fix.
 6. **The idiom already exists in-tree.** `metrics-panel-replay-interval` ships `disabled=True`
-   (`metrics_panel.py:565-568`) and is enabled only while replaying. The design generalises an established
+   (`metrics_panel.py:565-568`) and is enabled only while replaying. The design generalizes an established
    pattern rather than introducing one.
 
 ---
@@ -241,7 +241,7 @@ This is the durable part. Without it, the next panel added to the dashboard sile
 | `prioritized` backlog, max | 36 | **< 12** |
 | completions / 60 s | 224 | **> 500** |
 
-### 7.2 Behavioural proof
+### 7.2 Behavioral proof
 
 Re-drive the rows F-CANOPY-027 owns and re-score per plan §6.3:
 `M-CANDIDATES-07/-09/-10/-11`, `M-BOUNDARIES-01/-02/-03/-04`, `M-DATASET-13/-15/-16`,
@@ -336,7 +336,7 @@ works from what implementation actually found rather than from what was predicte
 
 ### 12.1 Result
 
-**The behavioural goal is met.** All three panels F-CANOPY-027 froze are alive, verified by A/B injection
+**The behavioral goal is met.** All three panels F-CANOPY-027 froze are alive, verified by A/B injection
 through each component's own `setProps` — the same probe that measured **0** consumer dispatches across
 220 before the change:
 
@@ -405,7 +405,7 @@ guard uses the built-app census for this reason.
 - **F-CANOPY-027 and F-CANOPY-004 should not be marked `fixed`** until Stage 2 lands and the rows are
   re-driven.
 
-### 12.6 Re-drive correction (2026-08-24): §12.1's behavioural claim was attach-scoped
+### 12.6 Re-drive correction (2026-08-24): §12.1's behavioral claim was attach-scoped
 
 The live matrix re-drive (evidence note, *Phase 2 — re-drive (2026-08-24)*; run `20260824T080426Z`)
 re-validated the Candidate Metrics and Dataset View lanes end-to-end under live training, and **refuted
