@@ -97,7 +97,7 @@ Every remaining task of the R-OBS-SC-2 follow-ups arc, including its one-artifac
     `send_pii`;
   - `before_send_span`;
   - the logging integration, with `attach_stacktrace=False`.
-  The hooks apply 2.x's `EventScrubber` denylist, which 3.0.0 deleted. Another major initialises nothing.
+  The hooks apply 2.x's `EventScrubber` denylist, which 3.0.0 deleted. Another major initializes nothing.
   - Two independent round-1 reviews found two blockers, both measured on the wire, and their fixes are merged: the
     unset `data_collection` defaults (a SQL bind parameter and a redis value under `send_pii=False`), and the deleted
     scrubber.
@@ -176,7 +176,7 @@ Every remaining task of the R-OBS-SC-2 follow-ups arc, including its one-artifac
   - `ceremony.py --execute --target-sha b9442e3c… --release-date 2026-11-26 --monitor-timeout 30`. The tag is a
     commit ref on `b9442e3c`. The Release is not a draft or a prerelease, and `releases/latest` stays `v0.11.5`
     (`--latest=false`).
-  - The body the ceremony rendered equalled the body reviewed before the cut, byte for byte, in the Release and in
+  - The body the ceremony rendered equaled the body reviewed before the cut, byte for byte, in the Release and in
     the archive branch's file. Then the Known Issues went into both: signed commit `3cb84a0e` on
     `release-notes/juniper-observability-v0.4.3` (atop the ceremony's `76855285`), and `gh release edit`. Both read
     back equal to the filled text.
@@ -225,9 +225,9 @@ Every remaining task of the R-OBS-SC-2 follow-ups arc, including its one-artifac
   - 0.4.2's `configure_sentry` passes the four options 3.0.0 removed, so an image built from any of these locks raises
     `TypeError` at startup once a DSN is set. cascor's bootstrap `sentry_sdk.init` (`src/main.py:231-249`) does too.
     No deployment sets a DSN (XC-SENTRY (b)), so nothing fails today.
-- **The consumers' sentry-sdk floors (`>=2.0.0`) admit releases 0.4.3 cannot initialise.**
+- **The consumers' sentry-sdk floors (`>=2.0.0`) admit releases 0.4.3 cannot initialize.**
   - On sentry-sdk 2.0.0 and 2.34.1, 0.4.3's `configure_sentry` raises `TypeError: Unknown option 'enable_logs'`; on
-    2.35.0, its own `[sentry]` floor, it initialises (`tmp/post043/sdk_floor_probe.bash`). 0.4.2 passes the same
+    2.35.0, its own `[sentry]` floor, it initializes (`tmp/post043/sdk_floor_probe.bash`). 0.4.2 passes the same
     option.
   - So R15's floor PRs set `>=2.35.0,<4`, the library's supported range, where the ruling of 2026-11-24 named the
     `<4` cap.
