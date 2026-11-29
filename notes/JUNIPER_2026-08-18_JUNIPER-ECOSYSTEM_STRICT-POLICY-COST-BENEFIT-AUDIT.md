@@ -300,7 +300,7 @@ merges/week off and 1.15 at 55 merges/week on. **[ESTIMATE — confounded]**: th
 during which the Overtoad was already refreshing stale branches voluntarily
 (`…FLOOD-REMEDIATION-ANALYSIS.md:41`: "With strict=false, each of the 125 cursor PRs was manually
 true-merged; stale branches were refreshed via GitHub-web **Update branch**"). So the strict=false
-baseline at high volume is *elevated by behaviour*, and the true marginal effect could be larger than
+baseline at high volume is *elevated by behavior*, and the true marginal effect could be larger than
 +0.20. It cannot be smaller than ~0 and the matched pair bounds it well below the gross 0.65.
 
 **Consequence for the decision**: relaxing `strict` would recover materially less than the gross 281
@@ -403,7 +403,7 @@ prev->cur:  ('GREEN','GREEN') 184 | ('RED','GREEN') 34 | ('RED','RED') 33 | ('GR
 GREEN->RED: 21  (GENUINE 9, GATE-ONLY 12)
 ```
 
-"GATE-ONLY" = the only failing context is `Quality Gate` while its `needs:` were **cancelled** — an artifact
+"GATE-ONLY" = the only failing context is `Quality Gate` while its `needs:` were **canceled** — an artifact
 of the *next* push superseding the run (concurrency cancel), i.e. a symptom of the thrash, not a detection.
 Verified case by case (`scratchpad/classify_red.py`), e.g. juniper-ml#1134 `1774ee2337`:
 `fail=['Quality Gate'] cancelled=['Regression Tests (Python 3.12/3.13/3.14)']`.
@@ -544,7 +544,7 @@ have gone red?* `strict` changes only *when* the merge result is tested, not *wh
 
 ### V-1 — `blocker` — For all 10 incident merges, `main`'s own CI was GREEN on the tree containing the damage
 
-**Evidence** (`scratchpad/incident_main_after.py`; the next **completed, non-cancelled** `CI/CD Pipeline`
+**Evidence** (`scratchpad/incident_main_after.py`; the next **completed, non-canceled** `CI/CD Pipeline`
 push run on `main` at or after each merge):
 
 ```
@@ -746,7 +746,7 @@ Whether that is a good trade turns on the cost of one `main` breakage. It is hig
 - `juniper-ml` median PR lifetime is 2.6 h (p90 47.1 h), so a breakage that persists an hour touches most of
   the open set.
 
-One prevented breakage plausibly saves more wall-clock than a week of re-syncs. The trade is favourable.
+One prevented breakage plausibly saves more wall-clock than a week of re-syncs. The trade is favorable.
 
 ### 9.2 Decision: **keep `strict=true` on all 9 repos**, unchanged, plus five cheap mitigations
 
