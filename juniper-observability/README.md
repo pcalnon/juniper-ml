@@ -11,7 +11,7 @@ middleware, and crash-safe Prometheus collector registration.**
 wiring, so each service doesn't re-implement it: Pydantic health-response models for the
 `/v1/health/ready` endpoint, structured-JSON logging with `request_id` propagation, the Starlette
 `RequestIdMiddleware` and `PrometheusMiddleware`, **idempotent `prometheus_client` collector helpers**,
-the matching pytest reset fixture, and Sentry initialisation.
+the matching pytest reset fixture, and Sentry initialization.
 
 The collector helpers are the headline. Registering a `Counter` / `Gauge` / `Histogram` / … twice —
 across a module reload or a pytest-fixture reset — normally raises
@@ -108,7 +108,7 @@ and a ceiling, so each `0.x` is a compatibility boundary and a breaking change i
 absorbed by a ceiling raise the consumer performs deliberately. That holds while the
 consumer set is a known, enumerable handful of first-party repositories.
 
-**What would change this:** a third-party dependant, or 1.0 — at which point the
+**What would change this:** a third-party dependent, or 1.0 — at which point the
 consumer set stops being enumerable and a census stops being a sufficient substitute
 for a deprecation cycle. When that happens, reuse the implementations this ecosystem
 already has rather than writing a third:

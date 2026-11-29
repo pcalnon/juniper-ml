@@ -115,7 +115,7 @@ from juniper_cascor_client import JuniperCascorClient
 from juniper_cascor_worker import CandidateTrainingWorker
 ```
 
-REST `base_url` is normalised at construction on GitHub-main of the three HTTP clients (whitespace, case-insensitive `http(s)://`, host required, trailing `/v1` stripped). A hostless value raises `Juniper*ConfigurationError` rather than failing inside `requests` on the first call. `pip install juniper-ml[clients]` does **not** yet require those tips — see [HTTP Client Base-URL Contract](REFERENCE.md#http-client-base-url-contract).
+REST `base_url` is normalized at construction on GitHub-main of the three HTTP clients (whitespace, case-insensitive `http(s)://`, host required, trailing `/v1` stripped). A hostless value raises `Juniper*ConfigurationError` rather than failing inside `requests` on the first call. `pip install juniper-ml[clients]` does **not** yet require those tips — see [HTTP Client Base-URL Contract](REFERENCE.md#http-client-base-url-contract).
 
 ---
 
@@ -165,7 +165,7 @@ REST `base_url` is normalised at construction on GitHub-main of the three HTTP c
 - [CSV Import Byte Cap](REFERENCE.md#csv-import-byte-cap) -- csv_import 128 MiB bound (422 until opt-in); experiment-stack `IMPORT_DIR` pitfall; equities is capped in symbols instead ([Equities Symbol Cap](REFERENCE.md#equities-symbol-cap))
 - [F-CANOPY-037 Render Census](REFERENCE.md#f-canopy-037-render-census) -- 11-session topology-graph paint tally; exit 0 is not a paint PASS
 - [Defect Register Close Protocol](REFERENCE.md#defect-register-close-protocol) -- `**FIXED` token, cwd pitfall, third reading vs the two §4 counters
-- [Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak) -- unprimed probe loop, characterisation vs least-covered, `--force` on terminal verdicts
+- [Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak) -- unprimed probe loop, characterization vs least-covered, `--force` on terminal verdicts
 - [Canopy E2E Topology Driver](REFERENCE.md#canopy-e2e-topology-driver) -- Playwright scorer for Topology-tab rows; `STEPS` is the authority; M-06/M-07/M-12 can PASS the easier half
 - [Snapshot Sidecar Chain](REFERENCE.md#snapshot-sidecar-chain) -- index / classify / backfill the cascor archive (`--root`, not `JUNIPER_CASCOR_SNAPSHOTS_DIR`)
 - [Recurrence Work Is Not Countable](REFERENCE.md#recurrence-work-is-not-countable) -- PF-5/6/7 report-only; `read_run_metrics.py --json`; `make_baseline` / `compare_baseline` refuse a recurrence suite

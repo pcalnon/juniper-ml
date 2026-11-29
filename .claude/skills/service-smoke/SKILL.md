@@ -128,7 +128,7 @@ process** — before terminating.
 Teardown runs in a `finally`-style path so a mid-smoke failure still reaps. **If a UI smoke opened a
 browser, close it first** with `mcp__playwright__browser_close` (a left-open headless browser is an
 orphan too), then reap uvicorn. Two server gotchas, observed first-hand in the Stage-0 spike, **must**
-be honoured:
+be honored:
 
 1. **SIGTERM is graceful, not instant — a TOCTOU trap.** A liveness `curl` fired *immediately* after
    `kill <pid>` (SIGTERM) still returned **200**, because uvicorn finishes in-flight requests before
@@ -166,7 +166,7 @@ that appear so a UI smoke never pollutes a commit.
 
 The live boot needs conda + the real service (and the UI smoke a real browser MCP), which ubuntu CI
 does not have, so CI runs only the structural lint (`tests/test_service_smoke_skill_lint.py`).
-Correctness of the live behaviour is verified by this **manual** procedure the Overtoad runs locally:
+Correctness of the live behavior is verified by this **manual** procedure the Overtoad runs locally:
 
 1. **Real-canopy HTTP boot** (the Stage-1 acceptance test). Invoke against a healthy canopy in demo
    mode (no `--ui`). Expect: boots within the bounded wait, `/v1/health` + `/v1/health/live` return

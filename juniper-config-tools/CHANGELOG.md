@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.1] -- 2026-11-04
 
-A packaging patch. The API and behaviour are unchanged.
+A packaging patch. The API and behavior are unchanged.
 
 ### Fixed
 

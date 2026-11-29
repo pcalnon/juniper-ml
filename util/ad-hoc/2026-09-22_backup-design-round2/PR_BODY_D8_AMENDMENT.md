@@ -150,7 +150,7 @@ One narrow lane on the round-8 delta (the SOP applies because the Overtoad's swe
 3. **The Overtoad's words** — the STOP block's Held and Two-limits bullets and note 10.1g quote the ruling as both handoffs carry it; the Released bullet and the front-matter bullet paraphrase, and each marks the design's narrower reading as a reading. CONFIRMED. The lane found the record's **round-7 disposition preamble** still naming `"only reads"` and `"this arc's validation reports"` as the ruling's phrases — REFUTED, record-only; corrected in the header before landing (the round-8 paragraph had it right, so the two had contradicted each other).
 4. **The round-8 disposition table** — every row's disposition re-found in the design as rebuilt; no round-8 finding without a row; the three round-7 rows round 8 called false (A6, B13, B18) say so. One row REFUTED on wording: B1's disposition claimed a "count by value from a 0600 file" method that the design's note sink-c does not give (it says the method is follow-up) — corrected in the header before landing. The table's intro also now says the three out-of-scope items are follow-up, not applied.
 
-Both corrections are in `ROUND4_RECORD_HEADER.md.in`; the record was regenerated from it and the pins re-taken. The lane also noted that the consolidated handoff's "two narrow readings" bullets still quote the pre-round-8 phrases — that file is UNVERIFIED-labelled there and is corrected separately.
+Both corrections are in `ROUND4_RECORD_HEADER.md.in`; the record was regenerated from it and the pins re-taken. The lane also noted that the consolidated handoff's "two narrow readings" bullets still quote the pre-round-8 phrases — that file is UNVERIFIED-labeled there and is corrected separately.
 
 ## Requirements
 

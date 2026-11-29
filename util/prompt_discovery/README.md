@@ -39,5 +39,5 @@ Every probe degrades gracefully: a missing tool or path sets that slice's `statu
 ## Tests
 
 `tests/test_prompt_discovery.py` (wired into `.github/workflows/ci.yml`) carries the
-behavioural coverage — bundle schema, the provenance envelope, and the cold/empty
+behavioral coverage — bundle schema, the provenance envelope, and the cold/empty
 `test_status` distinction.

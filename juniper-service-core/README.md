@@ -133,7 +133,7 @@ breaking"* were both cleared by **censusing the consumers** and verifying zero w
 affected, which a deprecation cycle would only have made slower.
 
 **What would change this.** A deprecation cycle is the right tool the moment the
-consumer set stops being enumerable — a third-party dependant, or 1.0. At that point
+consumer set stops being enumerable — a third-party dependent, or 1.0. At that point
 do **not** invent machinery: two implementations already exist in this ecosystem and
 should be reused rather than re-derived, since re-derivation is precisely how the
 env-var lookup drifted across three services before it was consolidated.

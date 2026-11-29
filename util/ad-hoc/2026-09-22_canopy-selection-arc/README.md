@@ -6,7 +6,7 @@
 These are the scripts the session and its four sub-agents wrote while working the arc defined by
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-22_canopy-selection-four-decisions-shipped-residue-is-owner-scoped.md`.
 They were authored in the session scratchpad under `/tmp/`, which the script-placement rule
-forbids for anything that produces, modifies or analyses repository content. They were copied
+forbids for anything that produces, modifies or analyzes repository content. They were copied
 here **unmodified**, because they are the evidence behind the PRs below and editing them would
 make them something else. **The one exception is CodeQL hygiene**, applied because five unresolved
 CodeQL threads blocked this retention PR from merging. Three `open()` calls moved into `with`
@@ -53,7 +53,7 @@ scripts measured.
 |---|---|
 | `ws_repeat_plugin.py` | pytest plugin: repeats selected tests N times and logs every WebSocket `receive_json()`, to catch a `state` frame read before `initial_status` |
 | `run_repeat.py` | runs canopy pytest from a worktree's `src/` with that plugin loaded |
-| `analyze_seq.py` | summarises a plugin log: per-test outcomes, and per session whether `state` preceded `initial_status` (the CI failure shape) |
+| `analyze_seq.py` | summarizes a plugin log: per-test outcomes, and per session whether `state` preceded `initial_status` (the CI failure shape) |
 | `cpu_burn.py` | CPU-contention generator: N busy processes for T seconds |
 | `scan_sleep_count.py` | AST scanner: every fixed `sleep(<number>)` followed by a call/await-count lower-bound assertion. Its wider-scan list of instances #664 left for a follow-up is in #664's body |
 | `wait_for_text.py` | blocks until a file contains a marker string, or times out |

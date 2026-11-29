@@ -167,7 +167,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The ruling names the defect, not a mechanism; the refusal is this change's choice, and the
   Overtoad's ruling of 2026-11-12 accepts it (that record's next update adds it to its §8). A stop is
   seen at `fit`'s next event, and a `fit` that emits no events runs until it returns.
-  `start_training` cleared the stop, so a start sent before then cancelled it: the stopped run's
+  `start_training` cleared the stop, so a start sent before then canceled it: the stopped run's
   `fit` ran on beside the new run, on the same model, and its events went through the shared sink
   into the new run (a `phase_change` set its phase, an `epoch_end` landed in its history, a
   `training_end` set `monitor.status` `ended`). The ownership guard of juniper-ml#2531 fenced only
@@ -187,7 +187,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   entry on a snapshot load or an attach after a stop, in this section). A run that settled itself
   (`COMPLETED` or `FAILED`) holds no start back while its thread exits, and a thread that ended
   without settling holds none back either. `LifecycleStateMachine` and the routes are unchanged,
-  and the ownership guard of juniper-ml#2531 stays, as a second line of defence.
+  and the ownership guard of juniper-ml#2531 stays, as a second line of defense.
 
   **What it costs.** The refusal lasts as long as the stopped `fit` does. A `fit` that does not
   end at its next event (it emits none, it hangs, or the model catches the interrupt and carries
@@ -251,7 +251,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     Every load now ends any replay session once the snapshot has loaded (a load that fails before
     that, such as an unknown id, leaves it), so a session exists only while the machine reads
     `REPLAYING`, where no run can start; `replay_control` after a `restore`, `resume` or `retrain`
-    raises `No replay session is active` (HTTP 409). `stop_replay()` also set `monitor.status` `stopped` whatever the machine read, relabelling
+    raises `No replay session is active` (HTTP 409). `stop_replay()` also set `monitor.status` `stopped` whatever the machine read, relabeling
     a running run, an inspection or a finished run; it now resets the machine and relabels the
     monitor only from `REPLAYING`. `attach_model` keeps the session: it does not move the machine
     out of `REPLAYING`, where a start is refused.
@@ -396,7 +396,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     held, with its socket, until the socket is disconnected after its peer has gone. `close_all()`
     neither awaits nor cancels it, and the handler's drain has no time bound of its own, so it waits
     as long. The three other limits this entry recorded (the slots released at the drop, an
-    unserialisable broadcast closing every socket, and `/ws/control`'s `receive_text()` after its
+    unserializable broadcast closing every socket, and `/ws/control`'s `receive_text()` after its
     heartbeat's close) are fixed in this release by the entry "The three WebSocket gaps beside the
     broadcast drop-and-close are fixed".
   - **Pinned by** `tests/test_websocket_broadcast_drop_close.py`: 20 tests driving the real manager
@@ -416,7 +416,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a dropped socket keeps its connection and per-IP slots until its handler returns** ("WebSocket gaps
   beside N-4"; ruling 23 in §8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`).
   The entry "A socket a broadcast drops is closed 1011" recorded all three as known limits.
-  - **An unsendable broadcast.** A message the transport cannot serialise -- a `datetime` or another
+  - **An unsendable broadcast.** A message the transport cannot serialize -- a `datetime` or another
     value `json` rejects (`TypeError`), a lone surrogate (`UnicodeEncodeError`, when the ASGI server
     encodes the text), a circular reference (`ValueError`) -- took a seq and a replay slot and then
     failed on every socket, so every active socket was dropped and closed **1011** `Broadcast send
@@ -473,7 +473,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     one that has stopped reading it lasts as long as the ASGI server keeps the connection, since the
     handler's drain has no time bound of its own (the 29.5 s above; under `websockets-sansio` and
     `wsproto`, until the client's connection goes).
-    Each frame a broadcast sends is serialised once more, for the check.
+    Each frame a broadcast sends is serialized once more, for the check.
   - **Unchanged.** `send_personal_message` (it still returns `False` on such a message and counts a
     send failure; juniper-cascor's copy refuses it too), every close code and reason, and `training_stream.py`.
   - **`close_all()`** forgets a dropped socket with the rest and does not close it again, and it now
@@ -506,8 +506,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   forces `compare_digest` to answer "no", then "yes", and checks that `validate` follows it. That
   catches a bytes `==` that can decide the result, `compare_digest(...) or presented ==
   candidate` or an `==` that decides while `compare_digest` is called and ignored; both passed
-  every test until then. An `==` that runs and never decides is beyond any behavioural test. **Correction to the 0.7.1
-  entry**: it says of APD-CASCOR-005's walk that "No behavioural test pins this, and none can". A
+  every test until then. An `==` that runs and never decides is beyond any behavioral test. **Correction to the 0.7.1
+  entry**: it says of APD-CASCOR-005's walk that "No behavioral test pins this, and none can". A
   test of `validate`'s result cannot, but these count and steer the compare's calls.
 - **The encoding matrix holds the surrogate pair, and five more probes** (round-42 finding F5, and
   P3-07's own validation, 2026-11-08). Its comment claimed that only a total and injective
@@ -547,14 +547,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   not. Now mirrors juniper-data's reference implementation
   (`juniper_data/api/security.py`), which has never short-circuited.
 
-  **Scope, stated honestly:** this is defence-in-depth and a convergence of four near-identical
+  **Scope, stated honestly:** this is defense-in-depth and a convergence of four near-identical
   copies, not the repair of a live vulnerability. What `any()` leaked is the *position* of the
   matching key within the iteration, not the key; and `self._api_keys` is a `set` here, whose
   iteration order is hash-derived rather than configuration order. The reason to do it is that
   divergence between forked copies of security code is the shape that has produced five separate
   register findings (register §2.3, "Copy drift").
 
-  **No behavioural test pins this, and none can:** the two forms return the same value for every
+  **No behavioral test pins this, and none can:** the two forms return the same value for every
   input. The guard is therefore a source marker in juniper-ml's
   `tests/test_service_fork_drift.py` (`nonshortcircuit-key-compare`), which was verified to FAIL
   against the unported forks before being committed.
@@ -595,7 +595,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or valid-key traffic nothing ever calls that, so the table grew without bound: one entry per
   distinct client, never removed. That is the memory denial of service the class's own cleanup
   exists to prevent. `_failures` is now a plain `dict`, and both reads use `.get(client_ip, (0, 0.0))`;
-  behaviour is otherwise unchanged. Found by the 2026-10-08 Cursor flood-3 evaluation
+  behavior is otherwise unchanged. Found by the 2026-10-08 Cursor flood-3 evaluation
   (`notes/JUNIPER_2026-10-08_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-3-DISPOSITION.md` §4). The juniper-data
   and juniper-cascor forks carry the same fix in their own repos, each pinned by its own test.
   Pinned here by `test_failed_auth_throttle_check_does_not_track_unseen_ips`: 1,000 unseen
@@ -611,7 +611,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `free_worker` so an abort on a still-connected worker also marks it idle. `WorkerCoordinator` is
   exported from `juniper_service_core` (`__init__.py:193`, lazy map `:276`), so this is **new public
   API surface**, which is what makes the release carrying it a minor rather than a patch under
-  SemVer §7. Filed here rather than under `Fixed` deliberately: the behaviour change below is what
+  SemVer §7. Filed here rather than under `Fixed` deliberately: the behavior change below is what
   the work was *for*, but the new method is what consumers can now call, and the release-train
   detector derives its bump proposal from these headings.
 
@@ -637,7 +637,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`AttributeError` for a consumer) or resolvable but invisible to type checkers, and neither
   surfaces until someone hits it. The lists are read from source with `ast`, because
   `TYPE_CHECKING` is `False` at run time and its block is one of the three things under test.
-  A behavioural arm additionally resolves every exported name, which is what catches a typo'd
+  A behavioral arm additionally resolves every exported name, which is what catches a typo'd
   module path in the lazy map — that passes every list comparison.
 
 - **`JuniperServiceCoreError`** — a package base exception, exported eagerly from the package
@@ -672,7 +672,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   by default** (10 failures per 60 s per source IP), returning 429 with `Retry-After` past the
   budget.
   Defaulting to enabled is safe because budget is spent only on failure: a caller presenting a
-  valid key is never counted, so well-behaved traffic sees no behaviour change whatsoever. A 429
+  valid key is never counted, so well-behaved traffic sees no behavior change whatsoever. A 429
   from the quota limiter is deliberately *not* counted either — it is a quota outcome, not a
   credential guess, and counting it would let an authenticated caller throttle itself out of the
   auth path by exceeding its own quota. Opt out with
@@ -683,7 +683,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   multiplies by the replica count, and exact fleet-wide enforcement needs a shared store.
 
 - **`JsonTaskProtocol`** — the package default `WorkerTaskProtocol`, a JSON-only worker with no
-  binary frames (`APD-SVCCORE-015`). The `LifecycleCommandExecutor` analogue for the worker seam:
+  binary frames (`APD-SVCCORE-015`). The `LifecycleCommandExecutor` analog for the worker seam:
   publishing the Protocol *and* a working default means a consumer implements the three methods
   only when it actually carries a model-specific wire schema. Structural, not inherited — a
   consumer may use it, wrap it, or ignore it.
@@ -718,7 +718,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   across cascor, data, canopy, recurrence and cascor-worker.
 
 - **An over-limit `/ws/control` frame now closes the connection (1009) instead of continuing**
-  (`APD-SVCCORE-005`). The size check necessarily runs after `receive_text()` has materialised the
+  (`APD-SVCCORE-005`). The size check necessarily runs after `receive_text()` has materialized the
   frame — that is a transport property, and the real ceiling is uvicorn's `ws_max_size` (16 MiB by
   default) — but the `continue` returned before `_handle_command_message`, the only place a
   rate-limit token is spent, so every oversize frame was free and one connection could repeat the
@@ -743,7 +743,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the code, not the class name"). The docstring now states which algorithm this is, why the name
   stays, and the consequence a caller must not get wrong: **sizing `capacity` as though output were
   smoothed to `refill_rate` will admit `capacity` commands in one instant.** Documentation only: no
-  behaviour change, and the burst is now pinned by a test.
+  behavior change, and the burst is now pinned by a test.
 
 - **The `/ws/control` handshake gates are documented as deliberately pre-accept, and the ordering is
   pinned** (`APD-SVCCORE-016`). The four distinct close codes (`1013`, `4029`, `4003`, `4001`) do
@@ -754,7 +754,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   kill switch, the cooldown or the Origin allowlist has already refused — a weaker posture.
   Recorded at `_check_handshake_gates` so the ordering is not "fixed" into that regression, and a
   new test asserts every rejection path leaves the socket un-accepted. Documentation and test only:
-  no behaviour change.
+  no behavior change.
 
 - **The worker attachment list is now bounded by count and by total bytes** (`APD-SVCCORE-001`).
   `_handle_task_result` received one binary frame per declared attachment and checked only
@@ -778,7 +778,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `requests_per_minute` had no way to learn that four replicas admit four times the configured
   budget. `FailedAuthThrottle`, the sibling control in the same module, already documented this
   properly; the two now agree, and a test pins that they keep agreeing. Documentation only: no
-  behaviour change.
+  behavior change.
 
 - **`Retry-After` no longer tells a rate-limited caller to retry immediately**
   (`APD-SVCCORE-004`). `reset_in` was `int(window - elapsed)`, which truncates toward zero, so any
@@ -840,7 +840,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   them exempt looks like "behind the key" and is in fact "open to everyone". A secured deployment
   stays self-describing to *authenticated* callers instead of silently schema-less.
   **Consumer action required**: pass `explorers_enabled=not settings.api_keys` to `create_app`.
-  The default preserves the previous behaviour for deployments that run without auth.
+  The default preserves the previous behavior for deployments that run without auth.
   Pinned by `tests/test_security_middleware_exempt_paths.py`, which asserts the paths' **absence**
   — the regression is additive, so presence-only tests cannot catch it.
 
@@ -996,7 +996,7 @@ stay cascor-side per the OUT-11 design audit (OQ-11).
   `prometheus_client` bridge; configurable `metric_prefix`, pending-tasks via an injected callable).
 - **`WorkerCoordinator`** — generic task dispatch / collect / timeout / retry with a worker-liveness
   early-exit and a background health monitor, over an injectable `WorkerTaskProtocol` seam
-  (`build_assignment` + `parse_result` + `result_attachments`; the `CommandExecutor` analogue). Result
+  (`build_assignment` + `parse_result` + `result_attachments`; the `CommandExecutor` analog). Result
   reduction stays consumer-side (`collect_results` returns the raw list).
 - **`/ws/workers` stream** (`worker_stream_handler`) — the machine-to-machine worker channel
   (origin-reject, `X-API-Key` auth, per-source rate-limit, registration handshake with a

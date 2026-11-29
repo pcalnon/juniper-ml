@@ -12,7 +12,7 @@ own docstring with arguments.
 |---|---|
 | `slow_consumer_probe.py` | a REAL slow reader over TCP loopback. On the PR head `7cfad9fc`: the false `ERROR … exception in shielded future` on Python 3.14, and on the sans-I/O stack a 1006 instead of 1011 |
 | `flow_diag2.py` | how much unread backlog it takes to trip the 0.5 s send timeout (~9 MB of incompressible payload) |
-| `oversize_parity.py` | the undisclosed behaviour change: on `main`, an oversized message holding a NumPy scalar was delivered in chunks, coerced by `default=str`; the PR refuses it |
+| `oversize_parity.py` | the undisclosed behavior change: on `main`, an oversized message holding a NumPy scalar was delivered in chunks, coerced by `default=str`; the PR refuses it |
 
 Run them under the stack you mean to test. `PYTHONPATH` selects uvicorn/websockets. The pinned container
 stack is uvicorn 0.53.0 + websockets 17.1 (`requirements-cpu.lock`); `JuniperCascor1` has 0.46 + 16.0.

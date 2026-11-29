@@ -68,7 +68,7 @@ steps 3–7 fails or raises, you still tear down the browser AND the booted app 
 6. **Author.** Compose a `src/tests/ui/`-shaped test: `@pytest.mark.ui`, a function taking
    `dashboard_page` (and `canopy_url` when it reads back `/api/state`), driving the observed control and
    asserting the observed outcome with a **bounded** wait. Model the docstring + structure on the
-   exemplar; keep it to one focused behaviour.
+   exemplar; keep it to one focused behavior.
 7. **Write for review (never merge).** Write the file to the target repo's
    `src/tests/ui/test_<name>.py` **uncommitted**; refuse to overwrite an existing file (pick a fresh
    name and report). Present the test, state that it is uncommitted, and remind the Overtoad to review, run
