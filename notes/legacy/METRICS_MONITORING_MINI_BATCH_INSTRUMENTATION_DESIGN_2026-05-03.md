@@ -16,7 +16,7 @@
 ---
 
 
-> **STATUS 2026-05-05: COMPLETED — archived to `notes/legacy/`.** The METRICS-MON observability program closed 2026-05-03 (program-close note: `METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`, juniper-ml#192). All in-flight items this doc tracks are terminal (shipped, deferred-with-link, or formally cancelled). Residual follow-ups from program close are tracked in `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). This doc is preserved for historical reference; do not edit.
+> **STATUS 2026-05-05: COMPLETED — archived to `notes/legacy/`.** The METRICS-MON observability program closed 2026-05-03 (program-close note: `METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`, juniper-ml#192). All in-flight items this doc tracks are terminal (shipped, deferred-with-link, or formally canceled). Residual follow-ups from program close are tracked in `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). This doc is preserved for historical reference; do not edit.
 
 ---
 
@@ -186,7 +186,7 @@ Unit test (extending the existing api-lifecycle test suite) asserts:
 - The new per-step metric and the existing per-epoch metric **both** observe
   during the same `fit()` (regression test for backward compatibility — §3.5).
 - The `phase` label takes values from the closed set
-  `{input, candidate, output}` — never an unlabelled or empty value.
+  `{input, candidate, output}` — never an unlabeled or empty value.
 
 ### 3.4 Backward compatibility
 

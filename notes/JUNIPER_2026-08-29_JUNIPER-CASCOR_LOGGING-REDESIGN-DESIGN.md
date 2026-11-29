@@ -43,7 +43,7 @@ formatting driven by f-strings in log messages. `Tensor.__format__` is called **
 per corpus, and *identically on both arms* (`1813318/1813318` pre- and post-#563), so #563 changed
 the `inspect` storm and nothing about the formatting workload.
 
-This is not a micro-optimisation argument. §2 shows the level filter does not work — the cost is
+This is not a micro-optimization argument. §2 shows the level filter does not work — the cost is
 paid for records that are then discarded.
 
 ## 2. The findings the design must answer
@@ -122,7 +122,7 @@ known at import; resolving them to integers once and comparing integers is the s
 ## 3. Scope as the Overtoad raised it (#573)
 
 1. A clean stream to stdout/stderr.
-2. Richer sinks — formatted, colourised file output.
+2. Richer sinks — formatted, colorized file output.
 3. **Per-logger** levels, settable via config file *and* environment variable.
 4. Possibly streaming to an ELK/Kibana backend.
 
@@ -174,12 +174,12 @@ A sink abstraction with, at minimum, a console sink and a rotating file sink:
 
 - The file sink holds an **open handle** for the process lifetime, **flushing per record**
   (Overtoad decision 2), instead of opening per record. Create-on-demand from F-2 moves into sink
-  initialisation, preserving the `JUNIPER_CASCOR_LOG_DIR` and fresh-worktree cases.
+  initialization, preserving the `JUNIPER_CASCOR_LOG_DIR` and fresh-worktree cases.
 - The console sink is **independently configurable and independently disableable**, and **stays on
   stdout** (Overtoad decision 4). It gains a disable switch, which the current unconditional `print()`
   lacks; the swallowed-pytest problem is handled separately (§7.1), not by moving the stream.
-- Colourisation belongs to the console sink only, gated on a TTY check, never applied to the file
-  sink (colour escapes in `juniper_cascor.log` would break every existing grep-based analysis and
+- Colorization belongs to the console sink only, gated on a TTY check, never applied to the file
+  sink (color escapes in `juniper_cascor.log` would break every existing grep-based analysis and
   every log-parsing tool in `util/ad-hoc/`).
 
 **Forked-worker constraint — this is the part most likely to go wrong.** Candidate workers are
@@ -209,7 +209,7 @@ Two things must be **verified rather than assumed** before this is considered se
    makes each write seek-to-end atomically, which is what makes concurrent appenders survivable at
    all; a handle opened *before* the fork and written by both parent and child without `O_APPEND`
    will corrupt. "Opened lazily on first write after fork" is what avoids this — the laziness is
-   load-bearing, not an optimisation.
+   load-bearing, not an optimization.
 2. **Atomicity has a size limit.** Appends larger than the platform's atomic-write guarantee can
    still tear under concurrency. cascor log records embed formatted tensors and can be long. The
    §5 measurement run must be checked for torn or interleaved records in the worker log.
@@ -217,9 +217,9 @@ Two things must be **verified rather than assumed** before this is considered se
 ### D-3 — per-logger levels from config and environment (scope 3)
 
 Precedence, most specific wins: per-logger env var → global env var (`CASCOR_LOG_LEVEL`, already
-honoured) → per-logger config entry → global config → default. Resolve names to integers **once**
+honored) → per-logger config entry → global config → default. Resolve names to integers **once**
 at configuration time and store the integer on the logger, which retires the per-record
-`_is_valid_level_name` cost in F-4 as a side effect rather than as a separate optimisation.
+`_is_valid_level_name` cost in F-4 as a side effect rather than as a separate optimization.
 
 > **CORRECTION 2026-09-02 — two things.** (1) The canonical variable is
 > **`JUNIPER_CASCOR_LOG_LEVEL`**; `CASCOR_LOG_LEVEL` is deprecated, raises a `DeprecationWarning`, and
@@ -325,7 +325,7 @@ and it should precede the implementation rather than justify it retroactively.
   justifies the other; keep that separation.
 - **Log rotation already happens** (`juniper_cascor.log.1` exists in service runs) and any analysis
   that reads only `juniper_cascor.log` silently misses records — a rotating file sink must keep that
-  behaviour predictable and documented, since it has already caused one truncated analysis.
+  behavior predictable and documented, since it has already caused one truncated analysis.
 
   > **CORRECTION 2026-09-02 — the mechanism, and it is worse than "predictable".** The rotator is
   > **Path C**: `api/observability.py:110-115` attaches a `RotatingFileHandler` (10 MB, 5 backups) to

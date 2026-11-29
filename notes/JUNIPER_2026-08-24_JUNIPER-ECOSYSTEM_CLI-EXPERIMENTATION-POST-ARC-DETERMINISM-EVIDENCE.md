@@ -38,7 +38,7 @@ Re-derived 2026-08-24 from the stored logs (`determinism-n20-postarc` + suite `e
 - 20/20 runs usable in both arms; no exclusions.
 - The correlation fingerprint extracted `rounds=[4], values/run=[32]` in both arms, and the 32 values are non-degenerate and arm-distinct (CLI 0.009213–0.105662, service 0.032598–0.121684). The zero is a comparison of 32 real values per run over 190 pairs.
 - The two arms carry different fingerprints, so the CLI arm did not silently run the service path.
-- **Not evidence, and not offered as such**: the analyser's exit code (its stale-anchor `exit 2` does not guard the correlation marker — a dead `RE_CORR` still prints `0/190` and exits 0, betrayed only by `values/run=[0]`), and `length_mismatch_pairs=0` (entailed by the zero, not independent).
+- **Not evidence, and not offered as such**: the analyzer's exit code (its stale-anchor `exit 2` does not guard the correlation marker — a dead `RE_CORR` still prints `0/190` and exits 0, betrayed only by `values/run=[0]`), and `length_mismatch_pairs=0` (entailed by the zero, not independent).
 
 ### 1.1 Timing upper bound (not a noise floor)
 
@@ -47,7 +47,7 @@ Re-derived 2026-08-24 from the stored logs (`determinism-n20-postarc` + suite `e
 | CLI | 15.4 ± 0.5 s (cv 3.3%) | 11.0 ± 0.7 s | 3.9 ± 0.3 s | 11,310 ± 0 | 0.00097 ± 0.00006 |
 | service | 17.4 ± 0.9 s (cv 5.1%) | 12.7 ± 1.0 s | 3.9 ± 0.3 s | 13,140 ± 0 | 0.00096 ± 0.00008 |
 
-Read as an **upper bound**, for three verified reasons: (1) log timestamps have 1-second resolution — the CLI span takes exactly two values (15 s ×12, 16 s ×8) and its sd equals `sqrt(20/19 × 0.4 × 0.6)` to 16 digits, i.e. pure quantisation of a near-constant span, so the CLI's "cv 3.3%" measures the clock; (2) the arms ran as blocks, not interleaved, so the cross-arm span delta is not load-controlled — only the within-arm dispersions are; (3) detectability ≠ cv — at n=20 the cross-arm span difference resolves to ≈0.6 s at 80% power, but per (1) the underlying sd is an artefact. Sizing a cap-4 CLI comparison needs sub-second timestamps this instrument does not emit.
+Read as an **upper bound**, for three verified reasons: (1) log timestamps have 1-second resolution — the CLI span takes exactly two values (15 s ×12, 16 s ×8) and its sd equals `sqrt(20/19 × 0.4 × 0.6)` to 16 digits, i.e. pure quantization of a near-constant span, so the CLI's "cv 3.3%" measures the clock; (2) the arms ran as blocks, not interleaved, so the cross-arm span delta is not load-controlled — only the within-arm dispersions are; (3) detectability ≠ cv — at n=20 the cross-arm span difference resolves to ≈0.6 s at 80% power, but per (1) the underlying sd is an artifact. Sizing a cap-4 CLI comparison needs sub-second timestamps this instrument does not emit.
 
 ---
 
@@ -57,7 +57,7 @@ Because §3 makes the pre-arc 0.768 load-bearing (it is the "before" of the clos
 
 - `determinism-n20/provenance.json` is intact: single line, `cascor_sha 4bec1beff89b...` (#539), a **dedicated** worktree as `cascor_src` (not the shared checkout), same content-addressed cell `c000-7749f335` as every later campaign.
 - `cli-01/logs/` holds a single un-rotated trainer log — no §3.2-style two-builds-merged contamination.
-- The analyser over the stored root reproduces: trace **0.632**, correlations **146/190 = 0.768** [0.553, 0.847], **7 distinct outcomes of 20**, candidate epochs **10,734 ± 276 (cv 2.6%)**, span 280.8 ± 14.7 s.
+- The analyzer over the stored root reproduces: trace **0.632**, correlations **146/190 = 0.768** [0.553, 0.847], **7 distinct outcomes of 20**, candidate epochs **10,734 ± 276 (cv 2.6%)**, span 280.8 ± 14.7 s.
 
 Note what the pre-arc data itself says: the divergence was not cosmetic — seven outcome classes, and the **work itself varied** run to run (±276 epochs), i.e. early stopping fired at different points on identical configuration.
 
@@ -74,7 +74,7 @@ The pre-arc comparator (`4bec1be`, #539) and the campaign (`234c203`, #567) are 
 - Of its nine un-dropped keys, **seven are absent from the cell YAML** and resolve to the same constants on both sides of #556.
 - `early_stopping: true` equals `fit()`'s own pre-#556 default (`cascade_correlation.py`, `def fit(..., early_stopping: bool = True)` at `4bec1be`).
 - `max_iterations: 128` never binds: a cap-4 run executes ~4 growth iterations, and the pre-#556 fallback (`_PROJECT_MODEL_MAX_ITERATIONS = 1000000`, or the config default) is equally non-binding. Inside `grow_network` the value reaches only a display callback and `ValidateTrainingInputs` bookkeeping.
-- Independent of that: honouring config keys changes the *effective configuration*, which is constant across runs either way — a config-value shift cannot create or remove **run-to-run** variance on identical input. (It can and does matter for the **cross-arm** comparison, §4.)
+- Independent of that: honoring config keys changes the *effective configuration*, which is constant across runs either way — a config-value shift cannot create or remove **run-to-run** variance on identical input. (It can and does matter for the **cross-arm** comparison, §4.)
 
 **#567 is inert without its env var**: unset `JUNIPER_CASCOR_WORKER_PROFILE` costs one `os.environ.get` and a direct call to the extracted impl. No campaign run sets it.
 
@@ -90,7 +90,7 @@ That leaves #566 isolable by a single experiment at its direct parent.
 | #563 | `6a3d1a87` | `diag/seed-instability-at-563` | `worktrees/juniper-cascor--diag--seed-instability-at-563--20260824-0540--6a3d1a87` |
 | #562 | `acf953b3` | `diag/seed-instability-at-562` | `worktrees/juniper-cascor--diag--seed-instability-at-562--20260824-0540--acf953b3` |
 
-Runner: `util/ad-hoc/2026-08-20_determinism_arm.bash` (N=20, `threads=default`, the same materialised cell as the post-arc campaign, one juniper-data stack, `setsid nohup`, strictly sequential arms — the per-run teardown pkills by cell path, so overlapping arms would kill each other). Analysis: `util/ad-hoc/2026-08-24_seedvar_analysis.py` (seed-level; carries named vacuity guards) plus the standard `2026-08-20_determinism_nrun.py` (both fingerprints). Chain driver for the bisection pair: `util/ad-hoc/2026-08-24_seedvar_probe_driver.bash`.
+Runner: `util/ad-hoc/2026-08-20_determinism_arm.bash` (N=20, `threads=default`, the same materialized cell as the post-arc campaign, one juniper-data stack, `setsid nohup`, strictly sequential arms — the per-run teardown pkills by cell path, so overlapping arms would kill each other). Analysis: `util/ad-hoc/2026-08-24_seedvar_analysis.py` (seed-level; carries named vacuity guards) plus the standard `2026-08-20_determinism_nrun.py` (both fingerprints). Chain driver for the bisection pair: `util/ad-hoc/2026-08-24_seedvar_probe_driver.bash`.
 
 ### 3.3 The decisive result: the CLI is already deterministic at #565
 
@@ -100,7 +100,7 @@ N=20 at `e4e5b990` (#565, direct parent of #566), load1 10.2–12.7, 20/20 clean
 - **Installed-candidate fingerprints (index + exact correlation per iteration): 1 distinct of 20.**
 - Standard instrument: trace **0/190**, correlations **0/190** (`rounds=[4], values/run=[32]`), single outcome `6e385c505c20` × 20, candidate epochs **11,900 ± 0**.
 
-Vacuity guards, all named and passing: every run carried DIAG lines (the instrument was verified live on run-01 before the arm was trusted); rounds/run `{4: 20}`; pool sizes `[8]`; the analyser's values are non-degenerate and build-distinct (the #565 outcome fingerprint differs from both `234c203` arms', as expected across #566's golden reset).
+Vacuity guards, all named and passing: every run carried DIAG lines (the instrument was verified live on run-01 before the arm was trusted); rounds/run `{4: 20}`; pool sizes `[8]`; the analyzer's values are non-degenerate and build-distinct (the #565 outcome fingerprint differs from both `234c203` arms', as expected across #566's golden reset).
 
 **Consequences:**
 
@@ -112,7 +112,7 @@ Vacuity guards, all named and passing: every run carried DIAG lines (the instrum
 
 Commits `4bec1be..e4e5b99` net of docs/CI: snapshot-path fixes (#542, #548, #551, #553, #554, #558–#561, #565 — save/load bookkeeping, no RNG or threading), settings cleanup (#549, orphaned constants), CORS (#540, service-only), W-11 parity (#556, inert per §3.1 for run-to-run variance), config-resize sync (#562, deterministic bookkeeping), `CandidateUnit.__repr__` (#564, representation only), and **#563 — `perf(logger): resolve the caller from f_back instead of walking the whole stack (~9x faster training)`**.
 
-No commit in the window touches RNG derivation or thread policy. #563 is the only one that materially changes the training hot path's runtime behaviour — and the pre-arc mechanism was already known to be timing-linked (moving `fit()` to a pool thread cut divergence 0.768 → 0.337; BLAS `threads=1` did **not** fix it; the arrival-order tie-break was ruled out on 28/28 pairs). Hence the bisection pair: probe #563 (fast build, ~27 s/run) and its parent #562 (pre-#563 logging, ~280 s/run).
+No commit in the window touches RNG derivation or thread policy. #563 is the only one that materially changes the training hot path's runtime behavior — and the pre-arc mechanism was already known to be timing-linked (moving `fit()` to a pool thread cut divergence 0.768 → 0.337; BLAS `threads=1` did **not** fix it; the arrival-order tie-break was ruled out on 28/28 pairs). Hence the bisection pair: probe #563 (fast build, ~27 s/run) and its parent #562 (pre-#563 logging, ~280 s/run).
 
 ### 3.5 Bisection probes at #563 and #562: the closure is #563, bracketed to one commit
 
@@ -141,7 +141,7 @@ Both probes N=20, 20/20 clean exits, 20/20 instrumented, same cell / stack / hos
 
 ## 4. The arms still disagree with each other (cross-arm, not run-to-run)
 
-Each arm is internally reproducible on `234c203`; they produce different results from each other: **11,310 vs 13,140 candidate epochs**, train accuracy 0.6075 vs 0.6462. (Per the analyser's own cross-arm caveat, no `val` comparison is quoted — the CLI's figure is a post-fit test-set accuracy, the service's an in-loop validation accuracy.) Two structural causes are now located in code:
+Each arm is internally reproducible on `234c203`; they produce different results from each other: **11,310 vs 13,140 candidate epochs**, train accuracy 0.6075 vs 0.6462. (Per the analyzer's own cross-arm caveat, no `val` comparison is quoted — the CLI's figure is a post-fit test-set accuracy, the service's an in-loop validation accuracy.) Two structural causes are now located in code:
 
 1. **The tiers give the dataset's test split different roles.** The service maps the NPZ's `X_test`/`y_test` into **validation tensors** (`src/api/lifecycle/manager.py:3391`, `new_val_x = torch.tensor(arrays["X_test"], ...)`) that feed patience and early stopping in-loop; the direct CLI passes no val tensors at all — every in-loop record reads `validate_training: Iteration N (no val data)` (verified in the stored campaign logs). Different stopping signals ⇒ different candidate-epoch totals, sufficient on its own.
 2. **The arms differ from iteration 0** — CLI loss 0.239217 / acc 0.5787 vs service 0.240292 / 0.6088 (verified in stored logs) — i.e. before any candidate round, implicating construction-time state. Post-#566 the *candidate* seeds are path-independent, but network-level init still is not: `_seed_random_generator` draws its roll counts from the stdlib global stream (three construction-time consumers), and `SpiralProblem` (CLI-only) consumes extra values first — the same class of offset #566's comment measured for candidate seeds. That is exactly **cascor#572** (numpy's stream position is not a function of the seed), plus **cascor#530** (the service's seed is pinned at 42 with no `TrainingParams` field).
@@ -163,7 +163,7 @@ The handoff carried "three unreconciled values for one quantity". Reconciliation
 | **1.308×** | candidate **phase** (wall-clock) — **not a work value** | cli/svc | 16 | post-#563, pre-#566 | fix design: `1.308 = 1.230 (work) × 1.065 (rate)` |
 | **1.162×** | candidate **work** | **svc/cli** | 4 | post-#566 (`234c203`) | §1 campaign (13,140 / 11,310) |
 
-So: the handoff's "predecessor: 1.308" entry mislabelled a phase ratio as a work ratio (the fix design itself decomposes it); and §1.2's 1.162 is the **reciprocal convention** — as cli/svc it is **0.861**, whose true comparator is the pre-#563 cap-4 value **0.945**, not the cap-16 1.230. The cap-4 work ratio moving 0.945 → 0.861 across the window is consistent with #566's deliberate golden reset (different seeds ⇒ different candidates ⇒ different work) and with the val-split asymmetry (§4.1); it is a **cross-arm** phenomenon and stays open under the G1/G2 successor items, not as a determinism defect.
+So: the handoff's "predecessor: 1.308" entry mislabeled a phase ratio as a work ratio (the fix design itself decomposes it); and §1.2's 1.162 is the **reciprocal convention** — as cli/svc it is **0.861**, whose true comparator is the pre-#563 cap-4 value **0.945**, not the cap-16 1.230. The cap-4 work ratio moving 0.945 → 0.861 across the window is consistent with #566's deliberate golden reset (different seeds ⇒ different candidates ⇒ different work) and with the val-split asymmetry (§4.1); it is a **cross-arm** phenomenon and stays open under the G1/G2 successor items, not as a determinism defect.
 
 The perf-lane register's G2 row ("The work term (1.230) is G1/G1a and untouched") should be annotated: 1.230 is the cap-16, post-#563/pre-#566 value; the term is cap-dependent and direction-flipping (0.945 / 1.206 / 1.454 at caps 4/16/64 pre-#563), and its open successor is the cross-arm disagreement (§4), not run-to-run nondeterminism (closed).
 
