@@ -1,0 +1,474 @@
+RUN-TESTS ENGINE GAP SURVEY -- juniper-ci-tools 0.10.0 vs juniper-data, juniper-harcot, juniper-cascor, juniper-canopy, juniper-deploy (+ juniper-cascor-worker, gap 2)
+2026-11-29. Read-only: no PR, no commit, no push, no repo file edited. No test or lane was run anywhere.
+
+Engine citations are juniper-ci-tools 0.10.0 juniper_ci_tools/run_tests.py, installed from PyPI into the survey venv. Its sha256 is
+007a78b030879337dc769061c01d8bf26c8d98f49016b7bf66a318f28c92a3c5, byte-identical to juniper-ml's juniper-ci-tools/juniper_ci_tools/run_tests.py
+at 33e95a1aa, so ":NNN" means that file. Workflow citations are each repo's origin/main at the survey:
+- cascor 5e3d9801; canopy 477e973b; deploy b4fc8b41; harcot dd3b0bd3; worker f9122a8a;
+- juniper-data: the reused worktree, at origin/main a0bb1558 plus its one uncommitted pyproject.toml edit.
+
+How the preflight was exercised without running a test: --dry-run runs preflight() before the plan (_main :2714-2715; the dry-run returns at :2747-2759).
+- The preflight is one `python -c` probe (_PROBE :1667-1714) in the --python interpreter, with the lane's PYTHONPATH and env.
+- The probe reads distribution metadata, and calls importlib.util.find_spec on top-level names, which locates them without importing.
+- Nothing from a checkout executes. --dry-run creates no TMPDIR (:2706) and no run directory (:2711).
+- I pointed --python at each repo's conda env, read-only: JuniperData, JuniperHarcot, JuniperCascor1 and JuniperCanopy1; JuniperCascor1 for deploy and the worker.
+- juniper-data's real lane outcomes come from the previous agent's run, not from a re-run:
+  - 0.10.0 refuses both gating lanes, UNAVAILABLE: "unit is not importable", "integration is not importable".
+  - Its patched engine passes them: unit-tests 2665 passed, integration-tests 74 passed.
+  - Both are in agent-a5fbf8ef4fbc39ad8 tmp/run-tests-seven/juniper-data/.
+
+Mapping to the brief's numbering: 1(a)=G1, 1(b)=G2, 1(c)=G16 (root tests/), G17 (src symlink) and G11 (self-referencing extra), 2=G5.
+
+
+=====================================================================================================================================
+1. GAP TABLE   (repo | gap | engine file:line | workflow file:line | bug or feature | proposed fix | spec-only workaround?)
+=====================================================================================================================================
+
+G1 | juniper-data | exit_rule refuses the "init, capture, report, re-raise" idiom (rc=0; CMD || rc=$?; if [ "${rc}" -eq 5 ]; then <echo>; fi; exit "${rc}"); discover raises, so EVERY --list / --dry-run / run of every lane exits 2
+   | :676-705 (the capture must be text[1] == "rc=$?" at :691; raise :705); engine suite test_run_tests.py:1018 deliberately refuses the UNinitialised `pytest || rc=$?`
+   | juniper-data .github/workflows/ci.yml:1144-1149 (slow-tests > Run Slow Tests; juniper_data/tests/unit/test_slow_tests_step.py pins that shell)
+   | BUG (0.10.1)
+   | Also read VAR=0 / CMD || VAR=$? / any number of `if [ "$VAR" -eq N ]; then` blocks that only report (their echo lines are already dropped) or `exit 0` (an accepted code) / exit "$VAR". This is CMD with the codes whose block exits 0, none for juniper-data. Keep the uninitialised form refused, as :1018 pins. The previous agent's patch (2026-11-29_run_tests_juniper_data_patched_engine_trial.py, GAP1_PATCH) is this fix, and it ran the gating lanes green.
+   | PARTIAL: job_lanes(jobs=(unit-tests, integration-tests, security, slow-or-integration-tests)) drops the job (measured: discovery then succeeds), and loses the slow-tests lane. A hand-built Lane could restore it.
+
+G2 | juniper-data, juniper-cascor, juniper-canopy | the lane's test directory is registered as a TOP-LEVEL package although its parent is not on the lane's import path, so the preflight REFUSES the lane ("X is not importable -- the lane would test other code")
+   | :917-919 (lane_from_job); the refusal is :1776-1781 (preflight's origin check)
+   | data ci.yml:233 unit-tests (juniper_data/tests/unit -> "unit") and :527 integration-tests (-> "integration"); cascor conformance.yml:71 conformance (src/tests/conformance -> "conformance"; a GATING lane in `all`) and scheduled-tests.yml:268 performance-smoke (src/tests/performance -> "performance"); canopy ci.yml:387 integration-tests (src/tests/integration -> "integration") and :453 ui-tests (src/tests/ui -> "ui")
+   | BUG (0.10.1)
+   | Use pytest's prepend rule: walk up from the lane directory while the parent has __init__.py. Register that top-most package only if (a) it is not already in Lane.packages and (b) its base directory is the checkout or a Lane.pythonpath entry. Otherwise pytest inserts the base itself, and there is nothing to check. data -> juniper_data (already a package, nothing added); cascor -> conformance/performance (base src/tests, not on the path, so skipped); canopy -> src (already a package). A root-level lane package is unchanged: the engine suite's recurrence fixture has bench/__init__.py at the checkout root (test_run_tests.py:641-642). The previous agent's narrower patch (register only when parent == checkout or parent in pythonpath) also fixes all three repos.
+   | YES: a wrapper strategy that deletes those Lane.packages entries after job_lanes().discover(). Measured: the cascor, data and canopy WORKAROUND dry runs show no REFUSED. Without it: cascor "REFUSED conformance", "REFUSED performance-smoke"; canopy "REFUSED integration-tests: integration is not importable", "REFUSED ui-tests: ui is not importable".
+
+G3 | juniper-canopy | the unit-tests step (canopy's required gate) has three shapes the engine cannot read: `CMD 2>&1 | tee FILE`, a `PYTEST_EXIT=${PIPESTATUS[0]}` capture (no `$?`, so exit_rule never engages), and the conditional rule "134 passes only if the JUnit report shows failures=0 and errors=0"; discover raises, so every canopy invocation exits 2
+   | shell_need :333-342, raised at :908-910 (first by the operator '>&', then by `${PIPESTATUS[0]}`); exit_rule's no-`$?` early return :688-689; Step.tolerated :723 is unconditional (Engine.run_step :2215-2216)
+   | canopy ci.yml:246 (Run Unit Tests with Coverage Gate): tee :287, PIPESTATUS :288, the 134 block :292-297, exit $PYTEST_EXIT :299
+   | FEATURE (0.11.0)
+   | (i) Drop a trailing `2>&1 | tee FILE` (the engine already logs every step), and read `VAR=${PIPESTATUS[0]}` as the capture. (ii) A new rule kind: exit N passes only when the step's JUnit report (already moved to the run directory, :1871-1877) has failures="0" and errors="0". Add it as a Step field, e.g. Step.tolerated_if_junit_clean=(134,); the summary records which rule fired. Ship (i) with (ii): (i) alone unblocks nothing.
+   | NO faithful one. Only by dropping unit-tests (job_lanes(jobs=...): measured, `all` = integration-tests alone), or a hand-built Lane with tolerated=(134,), which accepts 134 even with failures: weaker than CI.
+
+G4 | juniper-harcot | a job that checks its own repo out under `path: juniper-harcot` and juniper-ml beside it (`repository: pcalnon/juniper-ml`, `path: juniper-ml`): the engine reads working-directory relative to the checkout root, so the install of '.[test]' names <checkout>/juniper-harcot; discover raises, so every harcot invocation exits 2
+   | _step_cwd :598-600; the raise is :861-862 (installs: "names .../juniper-harcot, which has no pyproject.toml")
+   | harcot ci.yml:246 contract-tests; checkouts :255 (path: juniper-harcot), :262/:264 (repository pcalnon/juniper-ml, path: juniper-ml); Install dependencies :275-276 (working-directory: juniper-harcot); Run Contract Tests :284-287 (working-directory juniper-harcot, env HARCOT_REQUIRE_CONTRACT: "1")
+   | BUG (0.10.1) for the own-checkout mapping; FEATURE (0.11.0) for the sibling declaration
+   | 0.10.1: read the job's actions/checkout steps. The one with no `repository:` (or naming this repo) and a `path: P` maps every working-directory under P to the checkout root. That alone unblocks harcot: its tests find juniper-ml themselves (tests/test_runner_contract.py:69 looks in REPO_ROOT.parent and REPO_ROOT.parent.parent). 0.11.0: RepoSpec.siblings (repository -> candidate directories), with a preflight refusal "needs juniper-ml beside the checkout".
+   | YES: job_lanes(jobs=("unit-tests",)) plus a hand-built contract lane from the public Lane/Job/Step. Measured: --list shows `contract-tests ... $ HARCOT_REQUIRE_CONTRACT=1 python -m pytest tests/ -m contract --verbose --timeout=120 --no-cov -rs (in .)`, and the preflight gives "ok contract-tests: juniper_harcot from this checkout; 5 of 5". step_lane() is NOT a workaround (see G20): it drops the step's env, makes the job a `command` job and keeps the nonexistent cwd.
+
+G5 | juniper-cascor-worker | a requirement pinned through a shell-computed variable. The lane carries torch==${TORCH_VERSION} and torch==${TORCH_VERSION}+cpu, and the preflight passes it VACUOUSLY: a Requirement it cannot parse is checked by bare name. Measured: "13 of 13 requirements satisfied" with JuniperCascor1's torch 2.11.0, while the Dockerfile pins 2.14.0. With the value substituted: "unsatisfied: torch==2.14.0 (have 2.11.0)". The install hint (torch absent) would print the raw ${TORCH_VERSION}.
+   | expand :390-429 knows only env: blocks; installs adds it verbatim :858; _PROBE swallows the parse error :1680-1683, falls back to the name :1690-1692 and compares nothing :1698; the install hint :1790-1791
+   | worker ci.yml:303 (TORCH_VERSION="$(sed -n 's/^ARG TORCH_VERSION=//p' Dockerfile)"), :311 and :313 (pip install "torch==${TORCH_VERSION}" / "...+cpu"); unit-tests job :227
+   | BUG (0.10.1) for the vacuous pass and the hint; FEATURE (0.11.0) for supplying the value
+   | 0.10.1: a requirement still holding `$` or `${{` is "unchecked" (WARN, naming the variable), never "ok", and is left out of the install command. 0.11.0: RepoSpec.variables (name -> value or callable(checkout)), used by expand(). The worker's spec reads ARG TORCH_VERSION the way ci.yml:303 does.
+   | YES: a wrapper strategy that substitutes the Dockerfile ARG into Lane.requirements. Measured: it turns the vacuous ok into the true "unsatisfied: torch==2.14.0 (have 2.11.0)". Control (quick check 5), same interpreter: _PROBE gives torch==${TORCH_VERSION} "ok" and torch==999.0 "unsatisfied".
+
+G6 | juniper-cascor | no way to UNSET a variable for a lane: 6 unit tests fail whenever JUNIPER_CASCOR_LOG_DIR is set (they assert the unset fallback), and the engine passes it through
+   | build_base_env :1631-1660 removes only ALWAYS_REMOVED :190 and, with --clean-env, CLEAN_ENV_PREFIXES :191; RepoSpec :1155-1183 has no such field; EnvFlag :1141-1152 can only set
+   | cascor ci.yml:238 unit-tests (CI never has the variable); the tests are src/tests/unit/api/test_q6_log_dir_override.py::TestServiceTierOverride (4) and test_service_launcher.py::TestResolveLogDir (2)
+   | FEATURE (0.11.0)
+   | RepoSpec.unset_env=("JUNIPER_CASCOR_LOG_DIR",): removed from every child, and shown in the header's "removed" list and in summary.json.
+   | YES (not run-verified: no cascor test may run): the thin script does os.environ.pop("JUNIPER_CASCOR_LOG_DIR", None) before rt.main. build_base_env copies os.environ at run time (:1633), but the removal is not shown in the header. Or pass --clean-env, which removes every JUNIPER_* variable. The variable was not set in this session.
+
+G7 | juniper-cascor | a gate step that reads the lane's JUnit report cannot be kept. Report paths move to the run directory and a kept step's arguments do not, so `keep=` would point the check at a file that never exists. The step is left out (listed), so locally a lane whose every test skipped passes where CI's check fails it.
+   | pytest_argv moves --junitxml :1871-1877; gate_argv rewrites only --coverage-json :1892-1906; plan_job calls it only for coverage_gate steps :1942-1947
+   | cascor scheduled-tests.yml:183-184, :252-253, :327-328 ("Check the lane executed its tests": python util/check_junit_executed.py reports/junit/junit-*.xml --lane ...)
+   | FEATURE (0.11.0)
+   | Rewrite any argument of a kept or gate step that equals a report path the lane's pytest step writes (the --junitxml target, --cov-report files) to its run-directory path. Then keep=("Check the lane executed its tests",) works. This shares G3's JUnit plumbing.
+   | NO (the run directory is chosen at run time). Only optional lanes are affected (all three are scheduled).
+
+G8 | juniper-deploy | the naive spec DISCOVERS cleanly, and that is the hazard: its `tests` lane (pytest tests/) is in `all`, and tests/conftest.py's require_* fixtures skip only when nothing answers. So on a host with a stack up, `python3 util/run_tests.py` drives it: test_canopy_recurrence_equities_smoke.py POSTs /api/model/select, /api/stage_dataset and /api/train/start to :8050. --clean-env makes it worse, because it strips any JUNIPER_TEST_*_URL override the user set. No per-lane env, no variant lane, no port preflight.
+   | job_lanes :1123-1138 (runs CI's command as-is); preflight :1748-1795 checks only requirements and package origins; RepoSpec :1155-1183 has no per-lane env, args or check field; CLEAN_ENV_PREFIXES :191
+   | deploy ci.yml:416 tests, :474 (pytest tests/ -v --tb=short); the live modules are publish-image.yml:87-92 env.LIVE_MODULES (5 modules; tests/test_live_suite_wiring.py keeps the list equal to Dockerfile.test's CMD); URLs tests/conftest.py:53-55, fixtures :217-235, defaults tests/constants.py:26-28, overrides :34-36 (JUNIPER_TEST_{DATA,CASCOR,CANOPY}_URL)
+   | FEATURE (0.11.0)
+   | (a) Per-lane env overrides, applied after --clean-env: RepoSpec.lane_env={"tests": {JUNIPER_TEST_*_URL: "http://127.0.0.1:9"}}. This reproduces CI's no-service condition, so the live modules skip as in CI. (b) Variant lanes: the same job, optional, with other env/args, e.g. tests-live = pytest ${LIVE_MODULES}. (c) Per-lane preflight checks: refuse or warn when a port answers, and check Playwright browsers for canopy's ui-tests. Probe ports with a socket connect: a missing `ss` reads every port free.
+   | YES for (a)+(b); NO for (c). The wrapper strategy HermeticTestsLane sets the three URLs in Lane.env (applied after --clean-env, :1739-1745) and adds an optional tests-live clone. Measured plan: `[tests] ... JUNIPER_TEST_DATA_URL=http://127.0.0.1:9 JUNIPER_TEST_CASCOR_URL=... JUNIPER_TEST_CANOPY_URL=... pytest tests/ -v --tb=short`; tests-live keeps the defaults.
+
+G9 | juniper-deploy | `pip install -r FILE` is never read, so the preflight checks none of deploy's test requirements: the `tests` lane has "1 of 1" (only the ci-tools pin) and the `gitleaks` lane has 0 (requirements-test.txt: numpy, pytest, pyyaml, requests)
+   | parse_pip_install :441-462 skips -r and its value (_PIP_VALUE_OPTIONS :213; skipped at :455-456)
+   | deploy ci.yml:465 (tests > Install test dependencies) and :319 (gitleaks)
+   | BUG (patch-eligible, 0.10.1); defer to 0.11.0 if review wants the parser surface (nested -r, -c, --hash, markers) designed
+   | Read the file relative to the step's cwd: requirement lines only, follow a nested -r, ignore options.
+   | no practical one (a wrapper could parse the file itself)
+
+G10 | juniper-deploy (measured), juniper-canopy (once G3 lands), latent everywhere | PIN TRAP in the engine itself: a lane whose installs pin juniper-ci-tools below 0.10.0 WARNs forever, and the preflight's install command DOWNGRADES the engine. Running it removes run_tests, and the next run exits 3.
+   | installs counts the pip installs of Install-titled and left-out steps :886-887; UnittestLane merges the Install steps of every unittest job :1007-1008, :1014-1019; the install hint :1790-1791 and a step's hint (planned at :1938-1939) know nothing of the engine's own distribution
+   | deploy ci.yml:520 (tests > Install juniper-ci-tools (agents-md header-schema lint) "juniper-ci-tools>=0.9.0,<0.10.0"), a requirement of BOTH the unittest and tests lanes; canopy ci.yml:237 (unit-tests > Preflight - Environment Floor-Drift Check), a left-out step whose install counts
+   | BUG (0.10.1)
+   | When a requirement names juniper-ci-tools and excludes the running ENGINE_VERSION: leave it out of the install command and say "the workflow pins juniper-ci-tools <range>, which has no run_tests engine (this is <ver>): move the pin to >=0.10.0,<0.11.0". Do the same for Step.hints.
+   | no in the spec; the repo-side fix is to move every lane job's pin in the conversion PR (section 3). Measured on deploy with the engine's interpreter: "unsatisfied: juniper-ci-tools>=0.9.0,<0.10.0 (have 0.10.0)" + "install: .../venv/bin/python -m pip install 'juniper-ci-tools>=0.9.0,<0.10.0'", on both lanes.
+
+G11 | juniper-data, juniper-cascor | a self-referencing extra is not expanded (all = ["juniper-data[...,test]"]), so the preflight never checks the [test] extra. pytest, pytest-cov and pytest-timeout (which --timeout=60 needs) go unchecked: a missing plugin then FAILs ("unrecognized arguments") instead of being reported.
+   | project_requirements :491-503 reads only the named extras; :921 drops the self-reference (in_repo)
+   | data ci.yml unit-tests/integration-tests/security (pip install ".[all]"), pyproject.toml optional-dependencies.all; cascor ci.yml:238/:426/:486, conformance.yml, golden-regression.yml, scheduled-tests.yml (".[all]" -> juniper-cascor[ml,api,observability,test,debug,juniper-data])
+   | BUG (0.10.1)
+   | Expand name[extras] self-references recursively (cycle-safe) in project_requirements. Measured: cascor unit-tests checks 9 requirements (its base dependencies, torch and data-client), none from [test]; juniper-data "5 of 5".
+   | no practical one
+
+G12 | juniper-data | a job whose `if:` limits it to non-gating events (schedule || workflow_dispatch) stays a GATING lane in `all`. Once G1 lands, slow-tests (its MNIST test downloads from the Hugging Face Hub) runs on every `all`.
+   | other_event_only :572-578 with LOCAL_EVENTS :153 (workflow_dispatch counts as local), so the job is kept; the workflow-level optional rule :1081 has no job-level analogue. quick check 1: other_event_only(...) -> ''
+   | data ci.yml:1114 (slow-tests if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+   | BUG (0.10.1)
+   | A job whose `if:` names only events outside GATING_EVENTS is optional, why "CI runs it only on schedule, workflow_dispatch". Checked: data-client's and cascor-client's ci.yml have no such job, juniper-ml has one only in publish workflows, which hold no lanes, and the worker's census found none. So those repos' `all` does not change. juniper-recurrence's workflows were NOT checked: its conversion's --list before/after comparison would show any change.
+   | YES: opt_in={"slow-tests": ...} (once G1 lands)
+
+G13 | juniper-cascor | the default job_lanes() also reads the package workflows, whose two `test` jobs collide ("the lane name 'test' collides"). The spec must list workflows explicitly; there is no exclusion glob.
+   | JobLanes.discover :1075 via Discovery.matching :970-973 (include globs only); the collision raise :1215-1216 (quick check 2)
+   | cascor ci-cascor-model.yml:98 and ci-protocol.yml:41 (job `test`)
+   | FEATURE (minor, 0.11.0)
+   | Exclusion globs (workflows=("*.yml", "!ci-*.yml")), and refuse a job that two strategies both claim.
+   | YES: workflows=("ci.yml", "conformance.yml", "golden-regression.yml", "scheduled-tests.yml") beside the package strategy (measured: 13 lanes, exit 0)
+
+G14 | juniper-cascor | lanes that share a directory: a file selector narrows the FIRST lane holding the file, whatever its markers. The golden file src/tests/integration/test_golden_trajectory.py narrows quick-integration-tests (-m 'integration and not slow', no --golden --slow), so its tests would not run. Wrong lane, silently; the verdict would then read "NO TESTS RAN (-k matched nothing)" (G18).
+   | lane_files :1269-1276 (setdefault :1275); resolve_selector path -> package lane :1394-1406
+   | cascor golden-regression.yml:75 vs ci.yml:426 (quick-integration-tests); both are src/tests/integration, as are integration-tests and slow-integration-tests
+   | FEATURE (0.11.0)
+   | A "<lane>:<path>" selector, or let the spec assign shared-directory ownership by marker.
+   | YES: name the lane plus -k (golden-regression -k trajectory)
+
+G15 | juniper-cascor (latent) | the engine never reads timeout-minutes, so its 900 s default per step can kill lanes CI gives 30 minutes or more: performance-smoke's step has timeout-minutes: 30, and long-running-tests (--timeout=600 per test) has GitHub's 360-minute default
+   | DEFAULT_TIMEOUT :164; Engine.run_step's timer :2170-2185; Step has no timeout field
+   | cascor scheduled-tests.yml:301 (and long-running-tests, :198)
+   | FEATURE (0.11.0)
+   | A step's (else its job's) timeout-minutes becomes that step's timeout when larger than the default, unless --timeout is given.
+   | YES: --timeout 0 on the command line (optional lanes only)
+
+G16 | juniper-data, juniper-cascor, juniper-canopy (minor; brief 1(c)) | root tests/ assumptions. Measured: the dotted juniper_data.tests.unit.test_api_app is an "unknown selector". A file under no gating lane gets the generic error without the unwired hint (juniper_data/tests/performance/test_generator_benchmarks.py). --changed's helper rule and the log names assume tests/.
+   | dotted selectors :1363-1377; the unwired hint :1407-1409; --changed's helper rule :1492 (moot here: a package directory already claims the change); _slug :1818-1822
+   | data juniper_data/tests/, cascor src/tests/, canopy src/tests/
+   | BUG (cosmetic, 0.10.1)
+   | Derive the test roots from the lanes' package_dirs instead of the literal "tests/".
+   | YES: paths and stems work ("api_app" narrows unit-tests: measured)
+
+G17 | juniper-data (minor; brief 1(c)) | the src -> juniper_data symlink is registered as a second package. The preflight passes (both resolve to one directory) but reports "juniper_data, src from this checkout", and touches_lane gains src/.
+   | import_packages :514 (is_dir() follows the symlink)
+   | juniper-data's root `src` symlink
+   | BUG (cosmetic, 0.10.1)
+   | Skip a child that is a symlink to a directory already registered.
+   | YES (the G2 wrapper also drops it)
+
+G18 | all (minor) | the verdict "NO TESTS RAN (-k matched nothing)" for a path narrowing with no -k (quick check 3)
+   | exit_code :2617-2618
+   | -
+   | BUG (cosmetic, 0.10.1)
+   | Word it by cause ("no test matched the selection").
+   | n/a
+
+G19 | juniper-canopy (latent) | expand() will not substitute a value holding < > ! ~ even inside double quotes, so `pip install "${CI_TOOLS_PIN}"` with CI_TOOLS_PIN="juniper-ci-tools>=0.9.0,<0.10.0" stays unexpanded (quick check 4). No test job uses that shape today.
+   | _SAFE_VALUE :207; known() :398-400
+   | canopy main-verify.yml:97/:129 and sequence-safety.yml:96/:127 (not lanes)
+   | BUG (latent, 0.10.1)
+   | Inside double quotes, substitute any value free of " \ $ and `.
+   | n/a today
+
+G20 | all (latent; met in juniper-harcot) | step_lane() drops the step's env: block and does no ${{ env.X }} / $X expansion (unittest_jobs does no expansion either). quick check 6: harcot's contract step gives env {}, a `command` job and a nonexistent cwd.
+   | StepLane.discover :1039-1057 -> command_jobs :791-813; unittest_jobs :766-788
+   | harcot ci.yml:284-287 (only if someone used step_lane)
+   | BUG (latent, 0.10.1)
+   | Apply the workflow, job and step env: blocks, and expand(), as lane_from_job does (:841, :878-880, :891).
+   | n/a
+
+G21 | API (every workaround above) | custom lane strategies are the sanctioned workaround, but they need Discovery (found.checkout, found.counter, found.workflow()), which is not public, and Lane's 14-field constructor
+   | Discovery :955-973; __all__ :125-146
+   | -
+   | FEATURE (0.11.0)
+   | Export Discovery and document the strategy protocol. Otherwise every workaround in this table is SemVer-unprotected.
+   | n/a
+
+G22 | design (juniper-data, juniper-harcot, juniper-canopy) | discovery is all-or-nothing: one unreadable job disables every lane, --list included
+   | discover :1207-1225; _main calls it first :2647
+   | data ci.yml:1144; harcot ci.yml:275; canopy ci.yml:287
+   | FEATURE (optional, 0.11.0)
+   | Record an unreadable job as an UNREADABLE lane (listed, refused when selected) while the repo's real-workflow test still fails on it. The current choice is deliberate (a workflow the runner cannot read fails that repo's own PR), so this is optional.
+   | n/a
+
+Not engine gaps (repo-side, for the conversion PRs):
+- juniper-deploy's pyproject.toml has no [project] table, so its spec needs pyproject=False.
+- juniper-canopy's util/run_tests.bash is already dead: it runs /opt/miniforge3/envs/JuniperCanopy/bin/python (that env no longer exists; only JuniperCanopy-DEPRECATED does), and its SRC_DIR is util/src. Only 6 notes/ files mention it. Retire it, or make it exec python3 util/run_tests.py "$@".
+- Conda env drift the preflight reported correctly (nothing was changed):
+  - JuniperCascor1: juniper-observability 0.4.1 and juniper-service-core 0.7.1, below cascor's floors of 0.4.2 and 0.7.2; columnar is missing (cascor-model).
+  - JuniperCanopy1: pytest 8.4.2 (< 9.0), coverage 7.13.5, anyio 4.14.2 and packaging 26.2, all below floors.
+- None of the four conda envs has juniper-ci-tools 0.10.0: JuniperData none, JuniperHarcot none, JuniperCanopy1 0.6.0, JuniperCascor1 0.9.1.
+
+
+=====================================================================================================================================
+2. PER REPO: the candidate spec's `--list all optional` (as far as the engine gets), and what the spec must declare
+=====================================================================================================================================
+Candidate specs: tmp/run-tests-gap-survey/specs/<repo>_run_tests.py. Each defines SPEC (what the repo would declare on a fixed engine) and WORKAROUND (the best on 0.10.0); canopy also defines NO_UNIT. All outputs: tmp/run-tests-gap-survey/out/<repo>/<ATTR>_<probe>.out.
+--help exits 0 for every spec: argparse handles it before discovery.
+
+--- juniper-data (worktree juniper-data--feat--run-tests-thin-spec--20261129-0517--a0bb1558, kept) ---
+SPEC on 0.10.0: --list, --list all optional and --dry-run all exit 2:
+  run_tests.py: .github/workflows/ci.yml > slow-tests > Run Slow Tests: captures an exit code in a shape juniper_ci_tools.run_tests cannot read (...)
+WORKAROUND on 0.10.0 (job_lanes(jobs=...) without slow-tests, plus the G2/G17 wrapper), --list all optional, exit 0:
+  unit-tests  1 job  (.github/workflows/ci.yml > unit-tests)
+    $ python -m pytest -m 'unit and not slow' juniper_data/tests/unit --verbose --timeout=60 --maxfail=5 --junitxml=reports/junit-unit.xml --cov=juniper_data --cov-report=term-missing --cov-report=xml:reports/coverage.xml --cov-report=html:reports/htmlcov --cov-report=json:reports/coverage.json   (in .)
+    $ python -m coverage report --fail-under=80   (in .)
+    $ juniper-coverage-gap-map --coverage-json reports/coverage.json --enforce   (in .)
+  integration-tests  1 job  (.github/workflows/ci.yml > integration-tests)
+    $ python -m pytest -m 'integration and not slow' juniper_data/tests/integration --verbose --timeout=120 --maxfail=3 --junitxml=reports/junit-integration.xml   (in .)
+  security  1 job  (.github/workflows/ci.yml > security)  optional: runs only when named (needs the gitleaks binary on PATH (or GITLEAKS_BIN): GITLEAKS_PARITY_REQUIRED makes its skip a failure)
+    $ GITLEAKS_PARITY_REQUIRED=1 python -m pytest juniper_data/tests/unit/test_gitleaks_config.py -v   (in .)
+    left out, running no test: Run Gitleaks over the pull request (Secrets Detection); Run Bandit (SAST); Run pip-audit (Dependency Vulnerabilities)
+  slow-or-integration-tests  1 job  (.github/workflows/scheduled-tests.yml > slow-or-integration-tests)  optional: runs only when named (scheduled-tests.yml: CI runs it on schedule, workflow_dispatch, never on a pull request)
+    $ python -m pytest -m 'slow or integration or performance' --tb=short --maxfail=10 --junitxml=reports/junit/junit-slow.xml   (in .)
+  groups: all = unit-tests integration-tests; optional = security slow-or-integration-tests
+  Preflight (JuniperData): ok unit-tests: juniper_data from this checkout; 5 of 5 requirements satisfied (same for integration-tests). "5 of 5" is the G11 under-count.
+Jobs that run pytest or unittest, and what the engine makes of them:
+- ci.yml unit-tests and integration-tests: read; preflight-refused (G2).
+- ci.yml security: read.
+- ci.yml slow-tests: REFUSED (G1); once read it would be gating (G12).
+- scheduled-tests.yml slow-or-integration-tests: read, optional.
+- No unittest suites.
+The spec must declare (on 0.10.1):
+  lanes=(rt.unittest_lane(), rt.job_lanes()); strip_suffix="-tests"; docs="docs/REFERENCE.md, 'Running Tests Locally'"; description/epilog
+  opt_in: "security" (gitleaks binary). "slow-tests" too until G12 lands: it is CI's schedule/dispatch-only lane, and its MNIST test downloads from the HF Hub.
+  No groups, no flags. The ENGINE_REQUIREMENT in [test] (the worktree's uncommitted edit) plus the pins in section 3.
+
+--- juniper-harcot (private; env JuniperHarcot) ---
+SPEC on 0.10.0: --list, --list all optional and --dry-run all exit 2:
+  run_tests.py: .github/workflows/ci.yml > contract-tests > Install dependencies: the install of '.[test]' names <checkout>/juniper-harcot, which has no pyproject.toml
+WORKAROUND on 0.10.0 (job_lanes(jobs=("unit-tests",)) plus the hand-built ContractLane), --list all optional, exit 0:
+  unit-tests  1 job  (.github/workflows/ci.yml > unit-tests)
+    $ python -m pytest tests/ -m 'not integration' --verbose --timeout=60 --maxfail=5 --junitxml=reports/junit/junit-unit.xml --cov=juniper_harcot --cov-branch --cov-report=term-missing --cov-report=xml:reports/coverage.xml   (in .)
+    $ python -m coverage report --fail-under=90   (in .)
+  contract-tests  1 job  (.github/workflows/ci.yml > contract-tests (hand-built))  optional: runs only when named (needs a juniper-ml checkout beside this one (...); HARCOT_REQUIRE_CONTRACT=1 makes a missing one a failure. CI takes juniper-ml's main; a local run takes whatever that checkout holds)
+    $ HARCOT_REQUIRE_CONTRACT=1 python -m pytest tests/ -m contract --verbose --timeout=120 --no-cov -rs   (in .)
+    left out, running no test: Record the juniper-ml commit under test
+  groups: all = unit-tests; optional = contract-tests
+  Preflight (JuniperHarcot): ok unit-tests: juniper_harcot from this checkout; 5 of 5. ok contract-tests: juniper_harcot from this checkout; 5 of 5.
+Jobs: ci.yml unit-tests is read; ci.yml contract-tests is REFUSED (G4). No unittest suites.
+The spec must declare (on 0.10.1 with G4's own-checkout mapping):
+  lanes=(rt.unittest_lane(), rt.job_lanes()); strip_suffix="-tests"; docs wherever harcot documents it (README.md or docs/).
+  opt_in "contract-tests": needs the sibling juniper-ml checkout, and runs whatever that checkout holds, not CI's juniper-ml main. Drop it once 0.11.0's siblings preflight can refuse a missing checkout.
+  Add juniper-ci-tools>=0.10.0,<0.11.0 to [test]: harcot's pyproject has no ci-tools at all, and JuniperHarcot has none.
+  Private repo: Actions minutes are metered, so a runner-suite CI job (like recurrence's ci-tooling.yml) has a cost; ci.yml's header calls the pipeline "Deliberately lean".
+
+--- juniper-cascor (env JuniperCascor1) ---
+SPEC on 0.10.0 discovers 13 lanes; --list all optional, exit 0:
+  unit-tests  1 job  (.github/workflows/ci.yml > unit-tests)
+    $ python -m pytest -m 'unit and not slow' src/tests/unit --verbose --timeout=60 --maxfail=5 --junitxml=reports/junit/junit-unit.xml --cov=src --cov-report=term-missing --cov-report=xml:reports/coverage.xml --cov-report=html:reports/htmlcov   (in .)
+    $ python -m coverage report --fail-under=80   (in .)
+  quick-integration-tests  1 job  (.github/workflows/ci.yml > quick-integration-tests)
+    $ python -m pytest --integration -m 'integration and not slow' src/tests/integration --timeout=60 --maxfail=2 -q --junitxml=reports/junit/junit-quick-integration.xml   (in .)
+  integration-tests  1 job  (.github/workflows/ci.yml > integration-tests)
+    $ python -m pytest --integration -m 'integration and not slow' src/tests/integration --verbose --timeout=120 --maxfail=3 --junitxml=reports/junit/junit-integration.xml   (in .)
+  security  1 job  (.github/workflows/ci.yml > security)  optional: runs only when named (needs the gitleaks binary on PATH (or GITLEAKS_BIN): GITLEAKS_PARITY_REQUIRED makes its skip a failure)
+    $ GITLEAKS_PARITY_REQUIRED=1 python -m pytest src/tests/unit/test_gitleaks_pr_scan.py --noconftest -v -v --timeout=120   (in .)
+    left out, running no test: Run Gitleaks over the pull request (Secrets Detection); Run Bandit (SAST) -> SARIF; Run pip-audit (Dependency Vulnerabilities)
+  conformance  1 job  (.github/workflows/conformance.yml > conformance)
+    $ python -m pytest -m conformance --conformance --slow --integration src/tests/conformance --verbose --timeout=300 --junitxml=reports/junit/junit-conformance.xml   (in .)
+  golden-regression  1 job  (.github/workflows/golden-regression.yml > golden-regression)
+    $ python -m pytest -m golden --golden --slow --integration src/tests/integration --verbose --timeout=300 --junitxml=reports/junit/junit-golden.xml   (in .)
+  slow-unit-tests  1 job  (.github/workflows/scheduled-tests.yml > slow-unit-tests)  optional: runs only when named (scheduled-tests.yml: CI runs it on schedule, workflow_dispatch, never on a pull request)
+    $ python -m pytest -m 'unit and slow' src/tests/unit --slow --verbose --timeout=300 --maxfail=5 --junitxml=reports/junit/junit-slow-unit.xml   (in .)
+  slow-integration-tests  1 job  (.github/workflows/scheduled-tests.yml > slow-integration-tests)  optional: (same reason)
+    $ python -m pytest -m 'integration and slow' src/tests/integration --slow --integration --verbose --timeout=300 --maxfail=3 --junitxml=reports/junit/junit-slow-integration.xml   (in .)
+    left out, running no test: Check the lane executed its tests
+  long-running-tests  1 job  (.github/workflows/scheduled-tests.yml > long-running-tests)  optional: (same reason)
+    $ python -m pytest -m long src/tests --run-long --slow --integration --verbose --timeout=600 --maxfail=2 --junitxml=reports/junit/junit-long.xml   (in .)
+    left out, running no test: Check the lane executed its tests
+  performance-smoke  1 job  (.github/workflows/scheduled-tests.yml > performance-smoke)  optional: (same reason)
+    $ python -m pytest src/tests/performance --run-performance --benchmark-disable --verbose --timeout=300 --maxfail=5 --junitxml=reports/junit/junit-performance-smoke.xml   (in .)
+    left out, running no test: Check the lane executed its tests
+  cascor-model  1 job  (.github/workflows/ci-cascor-model.yml > test)
+    $ python -m pytest -v --cov=juniper_cascor_model --cov=candidate_unit --cov=utils --cov=log_config --cov=cascor_constants --cov-report=term-missing --cov-report=json:coverage.json   (in juniper-cascor-model)
+    $ juniper-coverage-gap-map --coverage-json coverage.json --enforce   (in juniper-cascor-model)
+  protocol  1 job  (.github/workflows/ci-protocol.yml > test)
+    $ python -m pytest --cov=juniper_cascor_protocol --cov-report=term-missing --cov-report=json:coverage.json --cov-fail-under=95   (in juniper-cascor-protocol)
+    $ juniper-coverage-gap-map --coverage-json coverage.json --enforce   (in juniper-cascor-protocol)
+  groups: all = unit-tests quick-integration-tests integration-tests conformance golden-regression cascor-model protocol; packages = cascor-model protocol; optional = security slow-unit-tests slow-integration-tests long-running-tests performance-smoke
+Preflight (--dry-run all, JuniperCascor1):
+- REFUSED conformance (G2).
+- WARN on unit-tests, quick-integration-tests, integration-tests and golden-regression: juniper-observability 0.4.1 and juniper-service-core 0.7.1 are below the floors (env drift).
+- WARN cascor-model: columnar missing.
+- ok protocol.
+- --dry-run performance-smoke: REFUSED (G2).
+- The WORKAROUND spec (the G2 wrapper) leaves no REFUSED lane; conformance then checks torch==2.11.0 (have 2.11.0, satisfied).
+Jobs: 12 pytest jobs read, 0 refusals. No unittest suite (the unittest lane is empty; selecting it exits 2: "the unittest lane is empty").
+The spec must declare:
+  lanes=(rt.unittest_lane(),
+         rt.job_lanes(workflows=("ci.yml", "conformance.yml", "golden-regression.yml", "scheduled-tests.yml")),
+         rt.job_lanes(workflows=("ci-cascor-model.yml", "ci-protocol.yml"), jobs=("test",), name=rt.workflow_stem("ci-"), groups=("packages",)))
+    The explicit workflow list is required (G13).
+  opt_in "security" (gitleaks). conformance and golden-regression gate PRs, so they stay in `all` unless their wall time argues otherwise (not measured: no cascor test may run).
+  strip_suffix="-tests"; group "packages".
+  JUNIPER_CASCOR_LOG_DIR: popped in the thin script until RepoSpec.unset_env (G6).
+  The long and performance lanes need --timeout 0 (G15).
+  ENGINE_REQUIREMENT in [test] (cascor's pyproject has no ci-tools today).
+  Name a golden test by lane + -k, not by path (G14).
+
+--- juniper-canopy (env JuniperCanopy1) ---
+SPEC on 0.10.0: --list, --list all optional and --dry-run all exit 2:
+  run_tests.py: .github/workflows/ci.yml > unit-tests > Run Unit Tests with Coverage Gate: 'python -m pytest ... --cov-fail-under=80 2>&1 | tee reports/junit/pytest-unit.log' needs a shell (the shell operator '>&'). (...)
+WORKAROUND on 0.10.0 (job_lanes(jobs=...) WITHOUT unit-tests, plus the G2 wrapper), --list all optional, exit 0:
+  integration-tests  1 job  (.github/workflows/ci.yml > integration-tests)
+    $ CASCOR_BACKEND_AVAILABLE=0 RUN_SERVER_TESTS=0 ENABLE_SLOW_TESTS=0 python -m pytest -m 'integration and not requires_cascor and not requires_server and not slow' src/tests/integration --verbose --timeout=120 --maxfail=3 --junitxml=reports/junit/junit-integration.xml   (in .)
+  ui-tests  1 job  (.github/workflows/ci.yml > ui-tests)  optional: runs only when named (the Playwright UI sub-suite: needs the [ui-test] extra and `playwright install chromium` (a browser the preflight does not check))
+    $ JUNIPER_CANOPY_DEMO_MODE=1 python -m pytest -m 'ui and not slow' src/tests/ui --verbose --timeout=120 --maxfail=3 --junitxml=reports/junit/junit-ui.xml   (in .)
+  security  1 job  (.github/workflows/ci.yml > security)  optional: runs only when named (needs the gitleaks binary ...)
+    $ GITLEAKS_PARITY_REQUIRED=1 python -m pytest --noconftest -p no:cacheprovider -o addopts= -W ignore::pytest.PytestConfigWarning src/tests/regression/test_gitleaks_config.py src/tests/regression/test_gitleaks_pr_scan.py -v   (in .)
+    left out, running no test: Run Gitleaks over the pull request (Secrets Detection); Run Bandit (SAST) -> SARIF; Run pip-audit (Dependency Vulnerabilities)
+  slow-or-integration-tests  1 job  (.github/workflows/scheduled-tests.yml > slow-or-integration-tests)  optional: runs only when named (scheduled-tests.yml: CI runs it on schedule, workflow_dispatch, never on a pull request)
+    $ python -m pytest -m 'slow or integration' --tb=short --maxfail=10 --junitxml=reports/junit/junit-slow.xml   (in .)
+  groups: all = integration-tests; optional = ui-tests security slow-or-integration-tests
+Without the wrapper (NO_UNIT): REFUSED integration-tests ("integration is not importable") and REFUSED ui-tests ("ui is not importable").
+Jobs:
+- ci.yml unit-tests: REFUSED (G3).
+- ci.yml integration-tests and ui-tests: read; preflight-refused (G2).
+- ci.yml security: read.
+- scheduled-tests.yml slow-or-integration-tests: read, optional.
+- No unittest suites.
+The spec must declare (on 0.11.0):
+  lanes=(rt.unittest_lane(), rt.job_lanes()); strip_suffix="-tests".
+  opt_in: "ui-tests" (Playwright: the [ui-test] extra plus a chromium install the preflight cannot check until 0.11.0's per-lane checks) and "security" (gitleaks).
+  all = unit-tests, integration-tests.
+  Reconcile util/run_tests.bash. ENGINE_REQUIREMENT in [test]. The pins in section 3 (ci.yml:237 and :319).
+
+--- juniper-deploy (no conda env; dry runs used JuniperCascor1 and the engine's venv) ---
+SPEC on 0.10.0 discovers cleanly; --list all optional, exit 0:
+  unittest  1 job  (.github/workflows/ci.yml > tests)
+    util/test_workflow_script_paths.py   (.github/workflows/ci.yml > tests > Lint .github/workflows/ script paths)
+  gitleaks  1 job  (.github/workflows/ci.yml > gitleaks)  optional: runs only when named (needs the gitleaks binary on PATH (or GITLEAKS_BIN): GITLEAKS_PARITY_REQUIRED makes its skip a failure)
+    $ GITLEAKS_PARITY_REQUIRED=1 pytest tests/test_gitleaks_config.py -v --tb=short   (in .)
+    $ GITLEAKS_PARITY_REQUIRED=1 pytest tests/test_gitleaks_pr_scan.py -v --tb=short   (in .)
+    left out, running no test: Run Gitleaks over the pull request (Secrets Detection)
+  tests  1 job  (.github/workflows/ci.yml > tests)
+    $ pytest tests/ -v --tb=short   (in .)
+    left out, running no test: Lint AGENTS.md header schema
+  groups: all = unittest tests; optional = gitleaks
+  The `tests` lane in `all` is the G8 hazard.
+  Preflight: with JuniperCascor1 (ci-tools 0.9.1) "ok unittest: 1 of 1" and "ok tests: 1 of 1". With the engine's own interpreter (ci-tools 0.10.0), both WARN "unsatisfied: juniper-ci-tools>=0.9.0,<0.10.0 (have 0.10.0)" with the engine-downgrading install command (G10).
+WORKAROUND (the HermeticTestsLane wrapper) plans:
+  [tests] PYTHON_VERSION=3.12 JUNIPER_TEST_DATA_URL=http://127.0.0.1:9 JUNIPER_TEST_CASCOR_URL=http://127.0.0.1:9 JUNIPER_TEST_CANOPY_URL=http://127.0.0.1:9 ... -m pytest tests/ -v --tb=short
+  [tests-live] (optional) the same command with the localhost defaults.
+Jobs:
+- ci.yml gitleaks: 2 pytest steps, read.
+- ci.yml tests: pytest read, plus its unittest step (the unittest lane, 1 suite).
+- publish-image.yml build/merge: no lane, correctly. They run `pytest ${LIVE_MODULES} --collect-only` inside $(...) to count tests, and `docker run` the image.
+The spec must declare:
+  project="juniper-deploy", pyproject=False (no [project] table).
+  lanes=(rt.unittest_lane(), <hermetic job_lanes>). On 0.11.0: lane_env for `tests`, plus a variant tests-live from publish-image.yml's env.LIVE_MODULES with a port preflight.
+  opt_in "gitleaks". strip_suffix is not needed (its lanes are named tests, gitleaks, unittest).
+  The ENGINE_REQUIREMENT goes in requirements-test.txt (there is no pyproject [project]), plus the pins in section 3 (ci.yml:520).
+
+--- juniper-cascor-worker (gap 2 only; its PR is open) ---
+SPEC on 0.10.0 discovers 5 lanes (unit-tests, integration-tests [exit 5 passes]; security, slow-or-integration-tests optional; unittest empty), exit 0.
+- The census flags: "requirements keep unexpanded text: ['torch==${TORCH_VERSION}', 'torch==${TORCH_VERSION}+cpu']".
+- Preflight (JuniperCascor1): "ok unit-tests: ... 13 of 13 requirements satisfied", a vacuous pass (G5).
+- WORKAROUND (the DockerfileTorch wrapper): "WARN unit-tests: 11 of 12 ... unsatisfied: torch==2.14.0 (have 2.11.0)".
+
+
+=====================================================================================================================================
+3. PIN CENSUS (every juniper-ci-tools range in workflows and pyproject.toml) AND THE TRAPS
+=====================================================================================================================================
+Script: util/ad-hoc/2026-11-29_run_tests_engine_gap_survey_pin_census.py; full output: tmp/run-tests-gap-survey/out/pin_census.txt.
+Every workflow range found is juniper-ci-tools>=0.9.0,<0.10.0, which EXCLUDES 0.10.0. The only 0.10 range anywhere is juniper-data's uncommitted [test] edit.
+
+juniper-data:
+- ci.yml:162 docs > Install juniper-ci-tools (workflow-path + agents-md lints)
+- ci.yml:348 unit-tests > Enforce per-file coverage gate (blocking): a lane step's hint
+- ci.yml:503 dependency-docs > Install juniper-ci-tools
+- main-verify.yml:124 symbol-screen
+- sequence-safety.yml:119 sequence-safety
+- pyproject.toml:144 [optional-dependencies.test] juniper-ci-tools>=0.10.0,<0.11.0: the worktree's UNCOMMITTED edit; not on origin/main
+juniper-harcot:
+- ci.yml:110 docs > Install juniper-ci-tools
+- pyproject.toml: NO juniper-ci-tools requirement
+juniper-cascor:
+- ci-cascor-model.yml:157 test > Enforce per-file coverage gate (blocking): a lane step's hint
+- ci-protocol.yml:90 test > Enforce per-file coverage gate (blocking): a lane step's hint
+- ci.yml:164 docs; ci.yml:630 dependency-docs; main-verify.yml:125; sequence-safety.yml:113
+- pyproject.toml (root, juniper-cascor-model/ and juniper-cascor-protocol/): none
+juniper-canopy:
+- ci.yml:237 unit-tests > Preflight - Environment Floor-Drift Check: a LANE REQUIREMENT, because a left-out step's install counts (:886-887)
+- ci.yml:319 unit-tests > Enforce per-file coverage gate (blocking): a lane step's hint
+- ci.yml:890 dependency-docs; ci.yml:1027 docs
+- main-verify.yml:97 and sequence-safety.yml:96: the workflow env CI_TOOLS_PIN, installed at :129/:127 as pip install "${CI_TOOLS_PIN}" (G19)
+- pyproject.toml: none
+juniper-deploy:
+- ci.yml:520 tests > Install juniper-ci-tools (agents-md header-schema lint): a LANE REQUIREMENT of both the unittest and tests lanes
+- main-verify.yml:138; sequence-safety.yml:126
+- pyproject.toml: none (no [project] table)
+juniper-cascor-worker:
+- ci.yml:156 docs; ci.yml:617 dependency-docs; main-verify.yml:133; sequence-safety.yml:123
+- ci.yml:367 unit-tests > Enforce per-file coverage gate (blocking): a lane step's hint
+- pyproject.toml: none on origin/main (its open PR adds the engine)
+
+TRAP 1 (a re-install must use the extra's range), FOUND in juniper-data. The worktree's [test] extra pulls >=0.10.0,<0.11.0 through .[all]'s self-reference, and two steps install >=0.9.0,<0.10.0 again: ci.yml:348 (unit-tests, after pytest) and ci.yml:503 (dependency-docs).
+- In CI the later install downgrades the engine to 0.9.1. It is harmless where it runs after the tests, but it is a mismatch the repo's own test must catch, as data-client's tests/test_run_tests.py does.
+- Locally, the gate step's hint names <0.10.0 (G10).
+- Today the engine's preflight does not even see the [test] range (G11). Once G11 lands it will, beside the <0.10.0 hint.
+- The conversion PR moves :348 and :503 with pyproject.toml; :162 and the two screen workflows for consistency.
+TRAP 1b (a left-out step's install is a lane requirement), FOUND in juniper-canopy: ci.yml:237 (floor-drift) puts >=0.9.0,<0.10.0 into the unit-tests lane's requirements once G3 lets the lane be read. Move :237 and :319 in the conversion PR.
+TRAP 2 (the unittest lane merges every unittest job's Install steps), FOUND in juniper-deploy: ci.yml:520 is in the `tests` job, which runs python3 -m unittest -v util/test_workflow_script_paths.py (:496).
+- The unittest lane, and the tests lane too, require <0.10.0.
+- Measured with the engine's interpreter: "unsatisfied: juniper-ci-tools>=0.9.0,<0.10.0 (have 0.10.0)", with an install command that downgrades the engine.
+- Move :520 in the conversion PR.
+Hints only, not lane requirements (shown only if juniper-coverage-gap-map is missing, but they too name <0.10.0): data :348, cascor-model :157, protocol :90, canopy :319, worker :367.
+G10's engine fix covers every case above. Until it lands, every conversion PR must move every pin in a job the runner reads.
+Engines in the conda envs: none has 0.10.0 (JuniperData none, JuniperHarcot none, JuniperCanopy1 0.6.0, JuniperCascor1 0.9.1), so each repo's first local run needs `pip install 'juniper-ci-tools>=0.10.0,<0.11.0'` into its env. Not done: env changes were out of scope.
+
+
+=====================================================================================================================================
+4. RECOMMENDED RELEASE PLAN
+=====================================================================================================================================
+0.10.1 (PATCH: bug fixes only, no new RepoSpec field).
+It reaches every juniper-ci-tools>=0.10.0,<0.11.0 pin on `pip install -U`, so there is no PR in a converted repo. All fixes ship in this one release.
+  - G1: the rc=0 / CMD || rc=$? / report-only-if / exit "$rc" reader. Keep test_run_tests.py:1018's uninitialised refusal.
+  - G2: lane-directory package registration (pytest's prepend rule). Add a case beside the bench fixture at test_run_tests.py:642.
+  - G4 (own checkout): a working-directory under the job's own `path:` checkout is read from the checkout root.
+  - G5a: an unparseable or unexpanded requirement is "unchecked" (WARN), never "ok", and is kept out of install commands.
+  - G10: never print an install command or hint that excludes the running engine; name the workflow pin to move instead.
+  - G11: expand self-referencing extras.
+  - G12: a job whose `if:` names only non-gating events is optional. Add a case beside test_events_and_steps_for_other_events (:1066-1072).
+  - G9: read pip install -r FILE (patch-eligible; may defer to 0.11.0).
+  - G16, G17, G18, G19, G20: the minor and latent fixes.
+  It unblocks:
+  - juniper-data, every lane with no wrapper: slow-tests becomes optional on its own; security is opt_in.
+  - juniper-cascor, with no wrapper: the conformance gating lane and performance-smoke. JUNIPER_CASCOR_LOG_DIR is handled by the thin script's pop.
+  - juniper-harcot, with no hand-built lane: contract-tests is opt_in.
+  - It also makes the worker's preflight (G5) and deploy's (G10) honest.
+  Each conversion PR still shows --list and --dry-run before and after (section 4.3 step 4 of the proposal).
+0.11.0 (MINOR: new RepoSpec fields or behaviors; a public-API review).
+  - G3: canopy's tee / PIPESTATUS reader, and the JUnit-conditioned tolerance.
+  - G7: report-path rewriting for kept and gate steps, which shares G3's JUnit plumbing.
+  - G8: RepoSpec.lane_env, variant lanes, and per-lane preflight checks (a socket-connect port check; Playwright browsers).
+  - G4 (siblings): RepoSpec.siblings, with a preflight existence check.
+  - G6: RepoSpec.unset_env. G5b: RepoSpec.variables.
+  - G15: timeout-minutes. G14: the <lane>:<path> selector. G13: exclusion globs.
+  - G21: public Discovery. G22 (optional): UNREADABLE lanes.
+  It unblocks:
+  - juniper-canopy: required, there is no faithful workaround.
+  - juniper-deploy, safely: on 0.10.x only through the HermeticTestsLane wrapper, and there is no port check until 0.11.0.
+  - It also retires the cascor and worker thin-script workarounds.
+  Repos that adopt 0.11.0 pin >=0.11.0,<0.12.0. Converted repos that need none of it may stay <0.11.0.
+Alternative: one release only (everything as 0.11.0). Every repo, the five converted included, then needs a pin-bump PR just to receive the fixes. 0.10.1 + 0.11.0 costs one more release approval but zero PRs for the fixes. Recommended: 0.10.1 first, then 0.11.0.
+Rollout order with these:
+- On 0.10.1: juniper-data, juniper-cascor and juniper-harcot.
+- On 0.11.0: juniper-canopy and juniper-deploy. Deploy can also go earlier on 0.10.x with the hermetic wrapper if wanted.
+- The proposal's section 4.3 step-5 order (data, harcot, cascor, canopy, deploy) still holds.
+
+
+=====================================================================================================================================
+5. PATHS
+=====================================================================================================================================
+Scripts (uncommitted, in this worktree's util/ad-hoc/, with the standard ad-hoc header):
+  /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/vivid-giggling-locket/util/ad-hoc/2026-11-29_run_tests_engine_gap_survey_probe.py
+      (census: per-job walk with the raising engine line; probe: --help/--list/--dry-run per candidate spec)
+  /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/vivid-giggling-locket/util/ad-hoc/2026-11-29_run_tests_engine_gap_survey_pin_census.py
+  /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/vivid-giggling-locket/util/ad-hoc/2026-11-29_run_tests_engine_gap_survey_quick_checks.py
+Scratch (kept under the retention rule; nothing under /tmp):
+  /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/vivid-giggling-locket/tmp/run-tests-gap-survey/
+    - findings.txt: this file
+    - venv/: juniper-ci-tools 0.10.0 from PyPI, PyYAML 6.0.4, packaging 26.4
+    - specs/: juniper-{data,harcot,cascor,canopy,deploy,cascor-worker}_run_tests.py, the candidate thin specs (SPEC / WORKAROUND / NO_UNIT)
+    - out/census_<repo>.txt, out/probe_<repo>.txt, out/<repo>/<ATTR>_<probe>.out, out/pin_census.txt, out/quick_checks.txt
+    - juniper-data_pyproject_origin-main.toml, juniper-cascor-worker_ci_origin-main.yml
+Reused, not modified:
+- the previous agent's scripts and scratch (worktree agent-a5fbf8ef4fbc39ad8: util/ad-hoc/2026-11-29_run_tests_juniper_data_engine_probe.py, ..._patched_engine_trial.py, tmp/run-tests-seven/juniper-data/);
+- the juniper-data worktree /home/pcalnon/Development/python/Juniper/worktrees/juniper-data--feat--run-tests-thin-spec--20261129-0517--a0bb1558 (kept: its uncommitted pyproject.toml edit is untouched).
+Worktrees created and removed: one per repo, cut from origin/main, each with an empty tmp/ (none existed) and a clean git status:
+- juniper-cascor--survey--run-tests-engine-gaps--20261129-1446--5e3d9801
+- juniper-canopy--...--20261129-1447--477e973b
+- juniper-deploy--...--20261129-1447--b4fc8b41
+- juniper-harcot--...--20261129-1447--dd3b0bd3
+- juniper-cascor-worker--...--20261129-1457--f9122a8a
+The helper deleted each local survey/run-tests-engine-gaps branch and pruned. Nothing was pushed.
+Slip: at the start I ran `echo "TMPDIR=$TMPDIR"`, which printed one environment variable's value (a repo path, not a credential). No other variable value, token or credential file was printed. Nothing was sent externally except the PyPI install (no credentials).
