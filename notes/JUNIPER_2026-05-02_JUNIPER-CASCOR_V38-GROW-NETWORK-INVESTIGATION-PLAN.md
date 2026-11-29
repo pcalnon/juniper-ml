@@ -274,7 +274,7 @@ could come back empty.
 ⇒ **RC-4 is plausible** for tests where `_calculate_optimal_process_count`
 returns >1. But for the 8-sample / 32-sample synthetic inputs in the
 unit tests, the optimizer should select sequential (process_count=1).
-The fixtures don't set `CASCOR_NUM_PROCESSES`. The default behaviour
+The fixtures don't set `CASCOR_NUM_PROCESSES`. The default behavior
 on a 2-core CI runner with `_PROJECT_*_OPTIMAL_PROCESS_COUNT` heuristics
 is the open question. Worth instrumenting.
 
@@ -516,7 +516,7 @@ unit-tier signal as pure isolation coverage.
    be *config drift* or a *stale fixture* — never a real product
    issue. The V38d guard (`SharedMemory(track=False)` py3.13+) was
    the only fix in the whole tail to genuinely change production
-   behaviour. The base-rate prior is therefore that V38a/c is also
+   behavior. The base-rate prior is therefore that V38a/c is also
    a config-drift / parameter-budget issue rather than a real
    product break, and the fastest way to confirm-or-deny that is
    targeted instrumentation against the real path.
@@ -529,7 +529,7 @@ unit-tier signal as pure isolation coverage.
    — *somebody* will trip on the new minimum eventually, and a
    silent loosening (Option B) just hides the cliff.
 
-3. **Option E is the safe-harbour landing.** If the investigation
+3. **Option E is the safe-harbor landing.** If the investigation
    turns out to need a multi-PR fix or a deeper redesign, moving
    the four tests to the integration tier preserves their
    end-to-end value without blocking the unit-tier gate. Option E
@@ -596,7 +596,7 @@ Trigger the fallback if:
 - Two CI cycles of instrumentation produce inconclusive logs, OR
 - The fix touches `>1` file in `src/cascade_correlation/` and is not
   obvious-with-a-traceback, OR
-- The behaviour reproduces under very different parameter budgets
+- The behavior reproduces under very different parameter budgets
   (suggesting the regression is fundamental, not parameter-sensitive).
 
 ---
@@ -770,7 +770,7 @@ Per the planning doc's decision criteria for Option E fallback:
 
 > Trigger the fallback if [...] the fix touches >1 file in
 > `src/cascade_correlation/` and is not obvious-with-a-traceback,
-> OR the behaviour reproduces under very different parameter
+> OR the behavior reproduces under very different parameter
 > budgets (suggesting the regression is fundamental, not
 > parameter-sensitive).
 

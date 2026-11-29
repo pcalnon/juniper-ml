@@ -13,7 +13,7 @@
 ---
 
 
-> **STATUS 2026-05-05: COMPLETED — archived to `notes/legacy/`.** The METRICS-MON observability program closed 2026-05-03 (program-close note: `METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`, juniper-ml#192). All in-flight items this doc tracks are terminal (shipped, deferred-with-link, or formally cancelled). Residual follow-ups from program close are tracked in `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). This doc is preserved for historical reference; do not edit.
+> **STATUS 2026-05-05: COMPLETED — archived to `notes/legacy/`.** The METRICS-MON observability program closed 2026-05-03 (program-close note: `METRICS_MONITORING_PROGRAM_CLOSE_2026-05-03.md`, juniper-ml#192). All in-flight items this doc tracks are terminal (shipped, deferred-with-link, or formally canceled). Residual follow-ups from program close are tracked in `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). This doc is preserved for historical reference; do not edit.
 
 ---
 
@@ -356,7 +356,7 @@ Each populated cell references the asserting test as `path/to/file.py:LINE` (lin
 
 ### GAP rationales
 
-¹ **`/metrics` scrape format valid (cascor, canopy)** — only the data-side analogue ships a HELP+TYPE assertion (R3.1's `test_metrics_body_exposes_help_and_type_lines`). The cascor- and canopy-side `test_api_observability.py::test_returns_asgi_app` and equivalent assert the ASGI mount + counter registration but not the wire-format exposition. Authoring schema-identical HELP+TYPE smoke tests for cascor and canopy is straightforward but does not protect any active SLO today. Re-evaluate during R5.1 when the SLO catalog assigns alerts to specific metric names — at that point a missing HELP+TYPE line would silently break alerting and the test becomes load-bearing.
+¹ **`/metrics` scrape format valid (cascor, canopy)** — only the data-side analog ships a HELP+TYPE assertion (R3.1's `test_metrics_body_exposes_help_and_type_lines`). The cascor- and canopy-side `test_api_observability.py::test_returns_asgi_app` and equivalent assert the ASGI mount + counter registration but not the wire-format exposition. Authoring schema-identical HELP+TYPE smoke tests for cascor and canopy is straightforward but does not protect any active SLO today. Re-evaluate during R5.1 when the SLO catalog assigns alerts to specific metric names — at that point a missing HELP+TYPE line would silently break alerting and the test becomes load-bearing.
 
 ² **Liveness probe checks actual code path (canopy)** — canopy's `/v1/health/live` returns hardcoded `{"status": "alive"}` because canopy is a Dash-frontend that proxies to cascor + data; it has no in-process work to liveness-check (no training loop, no dataset generator). The existing `test_health.py:103::test_liveness` asserts 200 + JSON shape but the implementation has nothing to probe. Closing this requires R4.2 (async-safe health probes, seed-10) work to decide whether canopy should liveness-check the Dash event-loop responsiveness or accept that the readiness probe (which already exercises upstream reachability) is sufficient signal. Accept-gap pending R4.2 design.
 
