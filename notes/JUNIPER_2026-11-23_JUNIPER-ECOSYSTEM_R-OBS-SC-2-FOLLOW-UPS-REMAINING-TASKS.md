@@ -6,8 +6,8 @@
 `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`, which the one-artifact line owns. It does
 not replace the plan.
 **Date**: 2026-11-23
-**Updated**: 2026-11-29, by session 84ce0aa9 ("Checked and changed, 2026-11-26 to 2026-11-29" below); before that
-2026-11-26, by session cf970cdc, and 2026-11-24, by session 031e862f
+**Updated**: 2026-11-29, by session c20c0ce5 ("Checked and changed, 2026-11-29" below); before that 2026-11-29, by
+session 84ce0aa9, 2026-11-26, by session cf970cdc, and 2026-11-24, by session 031e862f
 
 ---
 
@@ -293,6 +293,51 @@ Every remaining task of the R-OBS-SC-2 follow-ups arc, including its one-artifac
   - The `[0.3.0]` repair, the Quality Gate job and the handoff-name PR.
   - R53 still waits for the session that prepares service-core 0.8.0.
 
+## Checked and changed, 2026-11-29 (session c20c0ce5, from 11:05Z)
+
+- **Re-read at the start** (11:05Z), against GitHub and PyPI rather than the handoff's own table:
+  - PyPI serves juniper-observability 0.4.3, its latest, and canopy#847 is MERGED (`477e973b`).
+  - `JuniperData` and `JuniperCanopy1` import 0.4.3, the latter with sentry-sdk 2.62.0.
+  - data's and canopy's `main` locks still pinned observability 0.4.2, beside sentry-sdk 3.0.0 and 3.0.1, and neither
+    repo had an open PR.
+- **Merge approval for this work arc**: the Overtoad's answer "Yes, whole arc" to an AskUserQuestion asked at
+  11:22Z and answered at about 20:55Z. It covers R15's two PRs and the arc's later PRs on the same terms: the
+  juniper-ml docs and inventory PRs, and the 0.4.4 code PR. The release gates stay the Overtoad's.
+- **R15, data: juniper-data#554, MERGED 2026-11-29 20:56:16Z (`f3f4a58d`)**, from a snapshot of `a0bb1558`.
+  - `juniper-observability>=0.4.3` (was `>=0.4.1`), and the `observability` extra's `sentry-sdk[fastapi]>=2.35.0,<4`
+    (was `>=2.0.0`).
+  - The lock was regenerated with `lockfile-update.yml`'s command (uv 0.11.8, Python 3.14, `--upgrade`):
+    observability 0.4.3, sentry-sdk 3.0.1, and seven drifted pins.
+  - `juniper_data/tests/unit/test_sentry_real_init.py` starts the app (`create_app` and its lifespan) with a DSN set,
+    with `send_pii` off and on, in a child interpreter.
+  - `AGENTS.md`'s table row carries the range alone. data's `conf/memory_budget.json` caps the file at 26,965
+    characters, and `main` held 26,954, so the predecessor's parenthetical (+49) would have failed the required
+    Memory Budget job. It is now 26,958.
+- **R15, canopy: juniper-canopy#848, MERGED 20:56:30Z (`c3c05af8`)**, from a snapshot of `477e973b`.
+  - `juniper-observability>=0.4.3,<0.5.0` and `sentry-sdk>=2.35.0,<4`.
+  - The lock moved observability to 0.4.3, and dash, httpx (0.28.1 -> 0.29.0) and uvicorn drifted. sentry-sdk stays
+    3.0.1.
+  - `src/tests/unit/test_sentry_real_init.py` makes the lifespan's `configure_sentry` call, in a child interpreter
+    started in `src/`.
+- **Measured before the floors moved**, in venvs layered on each environment that shadow only the two packages
+  (`tmp/r15/` in worktree `velvety-pondering-avalanche`):
+  - each new test fails on 0.4.2 with the lock's 3.x (`send_default_pii`) and on 0.4.3 with 2.34.1 (`enable_logs`);
+  - it passes on 0.4.3 with 3.0.1 and with each environment's 2.x;
+  - data's CI unit lane passed under 0.4.3 + 3.0.1.
+- **CI on both**: 28 checks passed on each. The lockfile workflow regenerated the same lock and pushed nothing, and
+  each new test ran in its unit lane. Both `main` locks now pin observability 0.4.3 beside sentry-sdk 3.0.1.
+- **Noted, unchanged**:
+  - sentry-sdk 3.x has no `fastapi` extra, so uv and pip warn about data's `sentry-sdk[fastapi]`. This is harmless:
+    `api` already requires FastAPI.
+  - canopy's `conf/requirements_ci.txt:222` still reads `sentry-sdk>=2.0.0`. It is `juniper-generate-dep-docs`
+    output, which CI does not install.
+- **Open, in this order of urgency:**
+  - The 0.4.4 profiling release, then cascor's R15 port. cascor's `requirements.lock` and `requirements-cpu.lock`
+    still pin sentry-sdk 3.0.0 beside observability 0.4.2 (read 2026-11-29), so no cascor release, and no image
+    built from its `main`, should precede the port.
+  - The `[0.3.0]` repair, the Quality Gate job and the handoff-name PR.
+  - R53 still waits for the session that prepares service-core 0.8.0.
+
 ## Sources (aliases used in the tables; each alias is the tail of the filename)
 
 | Alias | File |
@@ -354,7 +399,7 @@ re-probed here. Counts at compilation: **A 19, B 8, C 17, D 13, E 8** (65 rows);
 | R12 | WebSocket control `retry_after` and `HandshakeCooldown.get_block_remaining` round to one decimal, so a wait under 50 ms reads `0.0` | `…DEVELOPMENT-PLAN.md:1149-1150`; `…guard-cuts-plan-next.md:265-267` | Overtoad decision | open; P6: cascor `src/api/websocket/control_security.py:81`, `:154`; service-core `juniper_service_core/websocket/control_security.py:112`, `:185` | flood-4's answer of 2026-11-12 23:34:04Z chose "WebSocket gaps beside N-4", which names other gaps (`…DEVELOPMENT-PLAN.md:1150`) | Ask (the plan's "Next: the Overtoad") |
 | R13 | `tests/test_release_train_registry.py` walks the checkout for `pyproject.toml` without skipping `tmp/`, so 3 tests fail locally when `tmp/` holds one | `…DEVELOPMENT-PLAN.md:1151` | Overtoad decision | open; P6: `ml_root.rglob("pyproject.toml")` at `:180` (docstring `:176`) | — | Ask, or have the Overtoad confirm the 2026-10-26 scope ruling already covers it (Gaps 14) |
 | R14 | sentry-sdk 3.0.0 removed `send_default_pii`: release ml#2608's `<3` cap in a juniper-observability patch, choose its number (0.4.3 is reserved for R-OBS-SC-3), and say whether R-OBS-SC-3 ports `sentry.py` to 3.x | `…recurrence-deploy-next.md:86`; `…seven-worktrees-archived.md:56-60`, `:73`; `juniper-observability/CHANGELOG.md:9-17`; `…DEVELOPMENT-PLAN.md:1036`, `:1501` | Overtoad decision | **done** 2026-11-27: PyPI serves 0.4.3 (21:34:02Z), the files TestPyPI took; gate 2 was approved 21:33:47Z. Was: **ruled** 2026-11-24 (21:29Z, 22:26Z): 0.4.3 supports sentry-sdk 2.x and 3.x (`>=2.35.0,<4`); R-OBS-SC-3 moves to 0.4.4; the port is ml#2647. Was: open. ml#2608 MERGED 20:50:42Z (`b2aa9026`, P1); PyPI observability newest 0.4.2, no 0.4.3 (P2); sentry-sdk 3.0.0 on PyPI since 09:30:33Z (P2); `juniper_observability/sentry.py:182` passes `send_default_pii` (P6) | — | None |
-| R15 | Cap `sentry-sdk` below 3 in juniper-cascor, juniper-data and juniper-canopy, whose floors are uncapped; cascor's own `sentry_sdk.init` passes `send_default_pii` | `…recurrence-deploy-next.md:87-88` | Overtoad decision | **in progress**: canopy's test half is done (canopy#847, MERGED 2026-11-26 23:31:03Z), and 0.4.3 is on PyPI. data's and canopy's floor PRs are next: `juniper-observability>=0.4.3`, sentry-sdk `>=2.35.0,<4`, the lock, and a smoke test that runs the real `init`. cascor follows the 0.4.4 profiling release (ruling of 2026-11-29). Was: **ruled** 2026-11-24 (22:26Z): port the consumers to 3.x (cascor's bootstrap init; `juniper-observability>=0.4.3`; a `<4` cap on each sentry-sdk floor), after 0.4.3 is on PyPI. Was: open; P6: cascor `pyproject.toml:151` and canopy `:251` `sentry-sdk>=2.0.0`, data `:142` `sentry-sdk[fastapi]>=2.0.0`, cascor `src/main.py:236` `send_default_pii=False` | — | Open data's and canopy's floor PRs (`tmp/post043/r15/apply_r15_floors.py` in worktree `proud-soaring-hartmanis`); no release or image from `main` before them |
+| R15 | Cap `sentry-sdk` below 3 in juniper-cascor, juniper-data and juniper-canopy, whose floors are uncapped; cascor's own `sentry_sdk.init` passes `send_default_pii` | `…recurrence-deploy-next.md:87-88` | Overtoad decision | **in progress**: data and canopy are **done**: juniper-data#554 (MERGED 2026-11-29 20:56:16Z, `f3f4a58d`) and juniper-canopy#848 (20:56:30Z, `c3c05af8`) floor `juniper-observability>=0.4.3` and sentry-sdk `>=2.35.0,<4`, regenerate the lock (observability 0.4.3, sentry-sdk 3.0.1) and add a smoke test that runs the real `init`. cascor follows the 0.4.4 profiling release (ruling of 2026-11-29). Was: **in progress**: canopy's test half is done (canopy#847, MERGED 2026-11-26 23:31:03Z), and 0.4.3 is on PyPI. Was: **ruled** 2026-11-24 (22:26Z): port the consumers to 3.x (cascor's bootstrap init; `juniper-observability>=0.4.3`; a `<4` cap on each sentry-sdk floor), after 0.4.3 is on PyPI. Was: open; P6: cascor `pyproject.toml:151` and canopy `:251` `sentry-sdk>=2.0.0`, data `:142` `sentry-sdk[fastapi]>=2.0.0`, cascor `src/main.py:236` `send_default_pii=False` | — | The 0.4.4 profiling release, then cascor's port: its bootstrap init through `configure_sentry`, its floors, its two locks and `test_main_sentry_no_local_variables.py`; no cascor release or image from `main` before it |
 | R16 | Remove `giggly-foraging-sunbeam` (its `tmp/` 6.3 GB), `sparkling-percolating-meadow` and `agent-a54a0a279acc3a863`, eligible since ml#2610 landed their scripts | `…seven-worktrees-archived.md:65-67`; `…DEVELOPMENT-PLAN.md:1172`; `…landed-ports-plan-v1-15-17-next.md:86` | Overtoad decision | open; all three present (P9) | — | The Overtoad's word per worktree; then a session archives each `tmp/` (flagged as possibly substituted) and removes the tree |
 | R17 | Remove `juniper-ml/tmp/retry-after-guard-ssq1mano` (the fork-drift guard's scratch: `M1`–`M3`, `R1`–`R2` per repository) | `…guard-pr-plan-v1-15-16-next.md:75`; `…DEVELOPMENT-PLAN.md:1172` | Overtoad decision | open; present, 21 MB, 69 entries (P9). Absent from the archive README and from `…seven-worktrees-archived.md:29-38` (Gaps 4) | — | The Overtoad's word; then archive or delete under the retention rule |
 | R18 | Retention of `juniper-ml/tmp/worktree-archive-2026-11-23/` (946 MB): "keep until the Overtoad rules this R-OBS-SC-2 evidence no longer needed" | archive README (its Retention line); `…seven-worktrees-archived.md:37-38` | Overtoad decision | open; as documented | — | Rule once plan v1.15.18 (R39) has recorded what the archive backs |
