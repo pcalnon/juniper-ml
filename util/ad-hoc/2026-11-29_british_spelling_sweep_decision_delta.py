@@ -17,8 +17,10 @@ contexts, never on fewer words) is listed too. Every changed hit is a reader's t
 false conversion the fixes prevent or a new miss; old keep -> new convert is a miss now caught or a new false
 conversion.
 
-The old tool's API is the 2026-11-28 one (classify_lines yields 5-tuples; rule_decision takes the line); the new one
-yields Hit tuples and reads the block and the quotation's source (Corpus, with --sibling-root checkouts).
+Either version may have either API, told apart by whether the module defines `Hit`: the 2026-11-28 one
+(classify_lines yields 5-tuples; rule_decision takes the line), or the 2026-11-29 one (classify_lines yields Hit
+tuples, and rule_decision reads the block and the quotation's source: Corpus, with --sibling-root checkouts). Both
+versions read the same Corpus, so a changed decision is the rules' and the layout's, never the sources'.
 
 Usage:
     python3 util/ad-hoc/2026-11-29_british_spelling_sweep_decision_delta.py --old OLD.py --new NEW.py \
@@ -62,6 +64,13 @@ def new_decisions(tool, mapping, corpus, sources: dict, path: str, lines: list[s
     return out
 
 
+def decisions_of(tool, mapping, corpus, sources: dict, path: str, lines: list[str]) -> dict:
+    """The tool's rule decision for every hit, through whichever API it has (see the module docstring)."""
+    if hasattr(tool, "Hit"):
+        return new_decisions(tool, mapping, corpus, sources, path, lines)
+    return old_decisions(tool, mapping, path, lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0].strip())
     parser.add_argument("--old", type=Path, required=True, help="the earlier tool version (a copy of the file)")
@@ -85,8 +94,8 @@ def main(argv: list[str] | None = None) -> int:
     for path in scope:
         with (REPO / path).open(encoding="utf-8", newline="") as fh:
             lines = fh.read().split("\n")
-        a = old_decisions(old, mapping, path, lines)
-        b = new_decisions(new, mapping, corpus, sources, path, lines)
+        a = decisions_of(old, mapping, corpus, sources, path, lines)
+        b = decisions_of(new, mapping, corpus, sources, path, lines)
         for key in sorted(set(a) | set(b), key=lambda k: (k[1], k[2])):
             before, after = a.get(key, ("-", "absent", "")), b.get(key, ("-", "absent", ""))
             if before[1] != after[1]:
