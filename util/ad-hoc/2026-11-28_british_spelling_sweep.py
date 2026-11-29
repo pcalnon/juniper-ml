@@ -139,7 +139,17 @@ EXTRA_WORDS = {
     # Found by the first area's independent review (2026-11-29): -isable forms and the British noun "dependant".
     "serialisable": "serializable", "unserialisable": "unserializable", "deserialisable": "deserializable",
     "dependant": "dependent", "dependants": "dependents",
+    # Found by the suspects pass's -isable and -tre endings over notes/, reports/ and prompts/ (2026-11-29).
+    "generalisable": "generalizable", "synthesisable": "synthesizable", "parallelisable": "parallelizable",
+    "initialisable": "initializable", "theatre": "theater", "theatres": "theaters", "datacentre": "datacenter",
+    # Found by part 2's independent review (2026-11-29): a dictionary cross-check of every prose word in notes/.
+    "catalogued": "cataloged", "cataloguing": "cataloging", "uncatalogued": "uncataloged", "greying": "graying",
+    "behaviourally": "behaviorally", "neighbourhood": "neighborhood", "favourably": "favorably",
+    "centrepiece": "centerpiece", "scepticism": "skepticism", "misspelt": "misspelled", "maths": "math",
+    "randomisation": "randomization", "cancellable": "cancelable", "uncancellable": "uncancelable",
 }
+# Entries of codespell's dictionary that are wrong, applied over it (EXTRA_WORDS only fills gaps).
+MAPPING_OVERRIDES = {"practises": "practices"}  # codespell 2.4.1 maps it to "practiced"
 
 # Words converted only by a rule (see rule_decision); a hit with no rule is kept and listed as UNDECIDED.
 REVIEW_WORDS = {
@@ -245,7 +255,8 @@ SUSPECT_ALLOW = set(
     teller tellers yelled dwelling swelling smelling shelling selling walled paywalled eyeballed eyeballing trolled
     stroller milled miller grilled nulled analyse paralyse catalyse rogue rogues vogue league plague vague tongue
     intrigue fatigue epilogue unmarshaller goller folling executionpromise
-    advisable inadvisable revisable exercisable comprisable improvisable macabre timbre""".split()
+    advisable inadvisable revisable exercisable comprisable improvisable macabre timbre
+    disable raisable extant documants""".split()  # documants: a typo for documents, not a British form
 )
 # -ant and -ence words are listed as suspects only beside their American counterpart (dependant/dependent).
 COUNTERPART_ENDINGS = (("ant", "ent"), ("ants", "ents"), ("ence", "ense"), ("ences", "enses"))
@@ -323,6 +334,7 @@ def load_mapping(gb_dict: Path) -> dict[str, str]:
             mapping[british.strip().lower()] = american.split(",")[0].strip()
     for british, american in {**EXTRA_WORDS, **REVIEW_MAPPING}.items():
         mapping.setdefault(british, american)
+    mapping.update(MAPPING_OVERRIDES)
     return mapping
 
 
@@ -778,6 +790,8 @@ class Corpus:
             markdown = path.endswith((".md", ".markdown"))
             if markdown and not path.startswith(ALWAYS_EXCLUDED):
                 continue
+            if not markdown and path.startswith("notes/"):
+                continue  # notes/ data (the requirements ledger) copies juniper-ml prose that converts in its views
             text = read_source(repo / path)
             if text is not None:
                 (self.prose if markdown else self.code).append((f"juniper-ml:{path}", normalize_source(text, code=not markdown)))
