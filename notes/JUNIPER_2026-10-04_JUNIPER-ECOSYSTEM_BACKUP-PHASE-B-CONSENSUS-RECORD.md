@@ -57,7 +57,7 @@ plus one lane on each executor PR that landed separately (ml#2114 for B6, ml#211
 
 | Lens | Brief |
 | --- | --- |
-| A — option names, product behaviour, unit directives | re-probe every option and directive in the 2.4.0.0 source, the installed assemblies and this host's systemd |
+| A — option names, product behavior, unit directives | re-probe every option and directive in the 2.4.0.0 source, the installed assemblies and this host's systemd |
 | B — consequence | grant the facts; walk the §6.4 checklist with the artifacts in hand and find the step that damages the sole copy, re-locks the database, or leaves the server unreachable |
 | C — run the things | dry-run the installer, the re-key script and the password-init helper against scratch trees, with mutations, and re-run the design's reproduction |
 | PR lanes — ml#2114, ml#2115 | each executor PR against its own claims |
@@ -97,7 +97,7 @@ findings, 30 are fixed, 7 only in part, and 1 fixed but wrong (see "What round 3
 Two lanes ran on the fix-forward's first draft (local commit `663443e8`), launched together:
 
 - **F1 — product fidelity.** Re-derived the export flow from the 2.4.0.0 tag and drove the real CLI against a
-  model server. 0 BLOCKER, 2 DEFECT, 6 NIT; the client's wire behaviour was not refuted.
+  model server. 0 BLOCKER, 2 DEFECT, 6 NIT; the client's wire behavior was not refuted.
 - **F2 — consequences.** Callers, exit codes, host facts, its own mutations, and the concurrent fleet PRs.
   0 BLOCKER, 3 DEFECT, 8 NIT; the code was not refuted.
 
@@ -243,7 +243,7 @@ A's D-1 and C's DEFECT-1 are the same defect.
 
 All folded in on 2026-10-08 by the same three lanes, resumed. The highlights:
 
-- wrapper 2.4.0 honours an empty mount override, and both of its lists are pinned against a vendored copy of the
+- wrapper 2.4.0 honors an empty mount override, and both of its lists are pinned against a vendored copy of the
   product's option table;
 - step 10 ends with a restart, so the queue is rebuilt from the edited job (verified in the source), then an
   `export` read-back;
@@ -379,13 +379,13 @@ Cite D by section heading and the line number of this tree's copy. Do not quote 
 
 ---
 
-## Round 2, lane A — option names, product behaviour, unit directives
+## Round 2, lane A — option names, product behavior, unit directives
 
 Archived verbatim (40,006 characters, sha256 `50d29d05e08b2ac1`), lifted from the report file the lane wrote itself, in session 652c1204's scratch directory, on 2026-10-03.
 
 <!-- markdownlint-disable -->
 
-# Lane A — option names, product behaviour, systemd directives (re-probed against the installed product, the 2.4.0.0 source and this host's systemd)
+# Lane A — option names, product behavior, systemd directives (re-probed against the installed product, the 2.4.0.0 source and this host's systemd)
 
 Working tree: `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/cached-swinging-summit` (HEAD `6a1514e4`, based on `b7840a14`; `origin/main` is at `c01c837e`, a docs commit on D — not an ancestor of HEAD).
 Source snapshot: `<scratch>/val/B/src` = 26 files of tag `v2.4.0.0_stable_2026-09-03` (`b3e9268c`), plus `attag/` history copies. Where a file is absent from the snapshot I say so and use the installed DLLs' literals instead.
@@ -506,7 +506,7 @@ Server/Program.cs
 986:            if (... SETTINGS_ENCRYPTION_KEY ... && string.IsNullOrWhiteSpace(commandlineOptions.GetValueOrDefault(SETTINGS_ENCRYPTION_KEY_OPTION)))
 ```
 
-`SupportedCommands` includes `disable-update-check` (`:1588`), `allow-insecure-datafolder` (`:1591`), `disable-db-encryption` (`:1592`), `require-db-encryption-key` (`:1594`), `settings-encryption-key` (`:1595`). `DataFolderManager.cs:71-72` documents `DUPLICATI__ALLOW_INSECURE_DATAFOLDER` separately. The lower-case form the unit's comment cites (`/usr/lib/duplicati/run-script-example.sh:76-80`, `Library/Modules/Builtin/RunScript.cs:361` `"DUPLICATI__" + kv.Key.Replace('-', '_')`) is the mapping the product **exports to run-scripts**, the opposite direction. Mutation `m4j` (`wrap/run_m4.bash`): `DUPLICATI__ALLOW_INSECURE_DATAFOLDER=true` in the env file → wrapper exit 0, exported to the child (stub shows it). The installer keeps the env file out of the blessed set on purpose (`util/install_duplicati_service.bash:58-59`), and `--disable-db-encryption` is not on argv, so `DUPLICATI__DISABLE_DB_ENCRYPTION=true` there is honoured at `:982`, satisfies `--require-db-encryption-key` (`:1249`), decrypts every field at the next start (`Connection.cs:131-153`), writes no "Unknown option supplied" line (AC-14 blind) and trips no drift gate (D-6 blind). `DUPLICATI__SETTINGS_ENCRYPTION_KEY=` set there wins over the `LoadCredential=` key, because `:973-983` runs before `:986` (fail-closed: `SettingsEncryptionKeyMismatchException`, `EncryptedFieldHelper.cs:138-139`). The file is `0640 root:duplicati`, so the actor is root — the same trust as `/etc/default/duplicati`, which D does guard.
+`SupportedCommands` includes `disable-update-check` (`:1588`), `allow-insecure-datafolder` (`:1591`), `disable-db-encryption` (`:1592`), `require-db-encryption-key` (`:1594`), `settings-encryption-key` (`:1595`). `DataFolderManager.cs:71-72` documents `DUPLICATI__ALLOW_INSECURE_DATAFOLDER` separately. The lower-case form the unit's comment cites (`/usr/lib/duplicati/run-script-example.sh:76-80`, `Library/Modules/Builtin/RunScript.cs:361` `"DUPLICATI__" + kv.Key.Replace('-', '_')`) is the mapping the product **exports to run-scripts**, the opposite direction. Mutation `m4j` (`wrap/run_m4.bash`): `DUPLICATI__ALLOW_INSECURE_DATAFOLDER=true` in the env file → wrapper exit 0, exported to the child (stub shows it). The installer keeps the env file out of the blessed set on purpose (`util/install_duplicati_service.bash:58-59`), and `--disable-db-encryption` is not on argv, so `DUPLICATI__DISABLE_DB_ENCRYPTION=true` there is honored at `:982`, satisfies `--require-db-encryption-key` (`:1249`), decrypts every field at the next start (`Connection.cs:131-153`), writes no "Unknown option supplied" line (AC-14 blind) and trips no drift gate (D-6 blind). `DUPLICATI__SETTINGS_ENCRYPTION_KEY=` set there wins over the `LoadCredential=` key, because `:973-983` runs before `:986` (fail-closed: `SettingsEncryptionKeyMismatchException`, `EncryptedFieldHelper.cs:138-139`). The file is `0640 root:duplicati`, so the actor is root — the same trust as `/etc/default/duplicati`, which D does guard.
 
 **Correction.** Drop the `DUPLICATI__[A-Z0-9_]+` wildcard from `ENV_EXPORT_ALLOW` (nothing in the set uses it), or deny-list `DUPLICATI__DISABLE_DB_ENCRYPTION`, `DUPLICATI__ALLOW_INSECURE_DATAFOLDER`, `DUPLICATI__SETTINGS_ENCRYPTION_KEY`, `DUPLICATI__REQUIRE_DB_ENCRYPTION_KEY`, `DUPLICATI__WEBSERVICE_PASSWORD*`; state the channel in the contract. Fix the unit comment (`duplicati.service:109-117`): the server **does** read `DUPLICATI__DISABLE_UPDATE_CHECK` (upper-case, composed at runtime); `DUPLICATI__USAGE_REPORTER_LEVEL` indeed does not exist (no such server option). The `Environment=` lines and the option in `DAEMON_OPTS` are correct as they stand.
 
@@ -566,7 +566,7 @@ The regex requires the word immediately before `=`; `password-init=` and `tokens
 
 ### NIT-5 (pre-existing) — D:2293 cites `RestConnection.cs`
 
-No such file in the snapshot or the DLLs (`literal_scan`: NOT FOUND); `ResolveDbPath`/`GetRelativeDbPath` are in `Library/RestAPI/Database/Connection.cs:766-790` (`Duplicati.Library.RestAPI.dll`). Behaviour as described: rooted paths returned unchanged (`:768-769`), stored relative when under the data folder (`:779-790`, used at `:801` and `:868`).
+No such file in the snapshot or the DLLs (`literal_scan`: NOT FOUND); `ResolveDbPath`/`GetRelativeDbPath` are in `Library/RestAPI/Database/Connection.cs:766-790` (`Duplicati.Library.RestAPI.dll`). Behavior as described: rooted paths returned unchanged (`:768-769`), stored relative when under the data folder (`:779-790`, used at `:801` and `:868`).
 
 ### NIT-6 — snapshot unit: a `mode=ro` open of a WAL-mode source needs `-shm` to exist
 
@@ -617,7 +617,7 @@ Every `--option` used or asserted (the installer's `--dry-run`/`--update-backup-
 - **systemd directives.** `systemd-analyze verify --man=no` on the three copies in `units/`: snapshot `.service` and `.timer` exit 0 with no output; `duplicati.service` prints only `Command /usr/local/lib/duplicati/duplicati-wrapper.bash is not executable: No such file or directory` — the installed wrapper path is absent on this box (`ls /usr/local/lib/duplicati/` → no such directory; the installer has not run), expected; a probe copy with `ExecStart=/bin/true $DAEMON_OPTS` (`units/probe/`) verifies clean, exit 0. All 50 directives used appear in this host's `systemd.exec(5)`/`systemd.service(5)`/`systemd.unit(5)`/`systemd.timer(5)`/`systemd.resource-control(5)` (`units/check_directives.py`; `Group=` and `StartLimitBurst=` are documented on shared lines `systemd.exec:622`, `systemd.unit:983`).
 - **`ProtectSystem=strict` leaves `/home/duplicati/.config/Duplicati/Duplicati-server.sqlite` readable and `ReadWritePaths=` punches the write path; `ReadWritePaths=` nests inside `ProtectHome=read-only`.** `systemd.exec(5)` `:1337-1352` ("entire file system hierarchy is mounted read-only… ReadWritePaths= may be used to exclude specific directories"), `:1364-1377` (`read-only` "is mostly equivalent to ReadOnlyPaths="), `:1619-1626` ("Nest ReadWritePaths= inside of ReadOnlyPaths= in order to provide writable subdirectories within read-only directories") — the sentence `duplicati.service:37-39` quotes. The snapshot unit runs as root, so DAC on the 0700 folder is not in play. See NIT-6 for the WAL caveat.
 - **`InaccessiblePaths=-/path` tolerates a missing path.** `systemd.exec(5):1650-1652` ("may be prefixed with "-", in which case they will be ignored when they do not exist"); verify confirms the 15-entry line parses.
-- **`Persistent=true` re-fires after a reboot; `disable --now` is the right verb.** `systemd.timer(5):334-345`: "When the timer is activated, the service unit is triggered immediately if it would have been triggered at least once during the time when the timer was inactive." A stopped-but-enabled timer is re-activated by `timers.target` at boot and catches up; `disable --now` prevents the activation. Corollary the set already honours: `enable --now` at step 13 fires the snapshot immediately.
+- **`Persistent=true` re-fires after a reboot; `disable --now` is the right verb.** `systemd.timer(5):334-345`: "When the timer is activated, the service unit is triggered immediately if it would have been triggered at least once during the time when the timer was inactive." A stopped-but-enabled timer is re-activated by `timers.target` at boot and catches up; `disable --now` prevents the activation. Corollary the set already honors: `enable --now` at step 13 fires the snapshot immediately.
 - **Vendor unit `Restart=always`.** `/usr/lib/systemd/system/duplicati.service:17` (dpkg-owned; the file was hand-edited on Sep 21 for its ExecStart, lines 13-15, but `Restart=always` is the vendor line).
 - **`LoadCredential=` places the file at `$CREDENTIALS_DIRECTORY/<ID>`; the wrapper reads that id.** `systemd.exec(5):3665-3690`; unit `:26` id `settings-key`; wrapper `:43` `CRED_NAME="settings-key"`, `:122-127`. M5a: a dummy credential overrides the env-file value and is logged as a char count only; M5b: an empty credential → exit 78.
 - **Unbraced `$DAEMON_OPTS` splits at whitespace.** `systemd.service(5):1291-1299` ("$FOO as a separate word … split at whitespace … quotes are respected when splitting into words, and afterwards removed"), as `duplicati.default:2-3` says.
@@ -690,7 +690,7 @@ Tree: `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/cac
 
 - **Where**: D L1882-1884 ("The API clients read one 0600 credential (`~/.config/duplicati-backup/web-credential`), carry `serverstate`/`pause`/`resume`, and require `--backup-id` (the assessment's B2)"); D L12 ("everything it held is now runnable"); D L6 status "EXECUTABLE".
 - **Evidence**: `python3 util/ad-hoc/yamaguchi_server_api.py --help` in this tree lists `{status,export,abort,delete,import,run,progress,log,task}` — no `serverstate`, `pause`, `resume`; `CRED_FILE = "/home/pcalnon/Development/python/Juniper/juniper-ml/.env"` (`:41`). `git show origin/main:util/ad-hoc/yamaguchi_server_api.py` is the same. B2 exists only as commit `34b0ae6c` on `origin/fix/backup-b2-web-credential-serverstate-backup-id`, which is an ancestor of neither HEAD nor `origin/main` (`git merge-base --is-ancestor`). A §9 L384 itself says "B2 and B6 in their own [PR]".
-- **Consequence**: `2026-10-03_rekey_settings_key.bash:110` dies in pre-flight ("has no serverstate/pause/resume verbs yet") — correct behaviour, but it means P0.5b cannot be executed as written; D step 9/10 (`pause`/`resume` "through `util/ad-hoc/yamaguchi_server_api.py` (extended with `pause`/`resume`)", L2303-2305) and A §6.4 step 11 ("`python3 util/ad-hoc/yamaguchi_server_api.py serverstate` works", L279) cannot be followed. The STOP's item 3 is reported fixed in prose while the file that fixes it is unmerged — exactly the "claims fixed, not in the file" class.
+- **Consequence**: `2026-10-03_rekey_settings_key.bash:110` dies in pre-flight ("has no serverstate/pause/resume verbs yet") — correct behavior, but it means P0.5b cannot be executed as written; D step 9/10 (`pause`/`resume` "through `util/ad-hoc/yamaguchi_server_api.py` (extended with `pause`/`resume`)", L2303-2305) and A §6.4 step 11 ("`python3 util/ad-hoc/yamaguchi_server_api.py serverstate` works", L279) cannot be followed. The STOP's item 3 is reported fixed in prose while the file that fixes it is unmerged — exactly the "claims fixed, not in the file" class.
 - **Correction**: merge B2 first (or into this PR) and make item 3 and the status line say the dependency explicitly; keep the pre-flight.
 
 ### DEFECT-1 — the password-init hand start does **not** encrypt the database; the verification the operator is told to run (`encrypted-fields=True`) will read False
@@ -961,7 +961,7 @@ Correction: D's clearing block item 3 and note 8a should say "lands with ml#2115
 - **(b)** restricted to the five destinations absent on this host or identical to it → `exit=0`, zero DRIFT/BEHAVIOUR lines (the repo==blessed half of the claim holds; the installed==blessed half is Unverifiable).
 - **Installer syntax gates**: F12/F13 (`if [[ 1 ]]; then` appended to wrapper/guard) → `bash -n` error, `exit=2`; F14 (`def broken(:` in the snapshot script) → `SyntaxError`, `exit=1`; F16 (contract removed) → `missing source: …`, `exit=2`; F0 pristine scratch tree → `exit=0`.
 - **Password-init dry run** (`05_…`): `exit=0`; prints `--parameters-file=<file>`, `expecting exit 102 … 103 means … Procedure A0`, names the two files by PATH; `grep -c dummy-` on all output = 0; data folder left empty. Gates: pw 0640 → `exit=1 FATAL: secret file must be mode 0600, never readable by the group: … is 640`; key 0640 → same; folder 0750 → `exit=1 FATAL: data folder must be pcalnon-owned mode 0700 …: pcalnon:750`; empty file → `exit=1 … missing or empty`; port 60173 bound by a scratch python listener → `exit=1 FATAL: port 60173 is in use`; unknown flag → usage, `exit=2`; non-root real run → `exit=1 FATAL: run with sudo` before the trap is installed.
-- **Trap proof** (`06_…`; scratch COPY edited at exactly two lines — `:85` root check neutralised, `:128` `sudo -u "${RUN_AS}" --` → `env --`; `DUPLICATI_SERVER` = a scratch script that records and exits): for fake exits 103 / 102 / 1 the server saw a parameters file that `exists=yes mode=600 owner=pcalnon lines=2`, option names `--settings-encryption-key --webservice-password-init`, `in data folder: yes`; after the script exited the file was gone (`parameters file shredded` logged) in all three cases; exit 103 → script `exit=1` with the "Procedure A0 case" message; 102 → `exit=0`; 1 → `exit=1 unexpected exit`; a two-line key file → python `FATAL: each secret file must hold exactly one non-empty line`, no file created, server never invoked. No `dummy-` string in any output. `SERVER=` is assigned once (`:47`, from `DUPLICATI_SERVER`), no fallback path anywhere else.
+- **Trap proof** (`06_…`; scratch COPY edited at exactly two lines — `:85` root check neutralized, `:128` `sudo -u "${RUN_AS}" --` → `env --`; `DUPLICATI_SERVER` = a scratch script that records and exits): for fake exits 103 / 102 / 1 the server saw a parameters file that `exists=yes mode=600 owner=pcalnon lines=2`, option names `--settings-encryption-key --webservice-password-init`, `in data folder: yes`; after the script exited the file was gone (`parameters file shredded` logged) in all three cases; exit 103 → script `exit=1` with the "Procedure A0 case" message; 102 → `exit=0`; 1 → `exit=1 unexpected exit`; a two-line key file → python `FATAL: each secret file must hold exactly one non-empty line`, no file created, server never invoked. No `dummy-` string in any output. `SERVER=` is assigned once (`:47`, from `DUPLICATI_SERVER`), no fallback path anywhere else.
 - **Re-key dry run** (`07_…`): `exit=0`; the 25 lines name every step in the required order — pause (4-6) → stop (7) → drop-in `… $DAEMON_OPTS --disable-db-encryption` (8) → daemon-reload → start (10) → wait (11) → stop (13) → `mv …key …key.old (0600) ; mv …key.new …key` (14) → revert (15) → start (17) → wait → stop (19) → copy + `encrypted-fields=True, every enc-v1 blob …, no drop-in` (20) → `PRAGMA wal_checkpoint(TRUNCATE); VACUUM;` (21) → start (22) → resume (24) → serverstate/shred (25). Nothing executed (`would:` only; no `sudo`, no `systemctl`). `--bogus` → usage `exit=2`; non-root → `FATAL: run with sudo (or --dry-run)` `exit=1`. Pre-flights exercised in dry-run: credential files (only if visible — here "not visible", by design), the installed unit's `ExecStart=` (absent here → fallback, N-6). Skipped (root-only or gated by `DRY_RUN == 0`): root (`:99`), unit active (`:107`), timer disabled (`:108`), stale drop-in (`:109`), API verbs (`:110`, C-7), DB present (`:111`).
 - **Gate in isolation** (`08_…`; the 17-line heredoc extracted verbatim — occurs exactly once in the script — run against scratch SQLite with blobs built as `"enc-v1:" + sha256hex(ct) + sha256hex(key) + ct`): G1 all under K1, flag True, key K1 → PASS (`blobs=5 under-new-key=5`); G2 same DB, K2 → FAIL (`under-another-key=5`); G3 one blob under K2 → FAIL; G4 `Backup.TargetURL` under K2 → FAIL; G5 flag `False` → FAIL; G6 flag absent → FAIL; G7 flag True, zero blobs → FAIL; G8 truncated blob → FAIL; G9 flag `true` lowercase → PASS; G10 blob keyed with a trailing newline vs a cred file without → FAIL (the `rstrip("\n")` at `:175` is load-bearing and consistent with the wrapper's `$(<file)`).
 - **Document of record reproduced** (`09_…`, tree `val/PB/C/repro/`: `git show HEAD:…D` as `notes/…` (sha256 prefix `5d875ed9…` == `origin/main`'s), the four scripts and the 14 STAGE files at their relative paths): `--from-repo` → `5 block(s) rewritten from the repository, 9 already identical, 1 marker(s) retagged`; clearing script → `applied 26, already-present 0; 9 line(s) wrapped; fenced blocks unchanged: 20; … now 2956 lines`; second run → `no change (26 edit(s) already applied) -- idempotent`; `cmp repro/D worktree/D` → `exit=0`, both `f80230470baaf3a0…` (the manifest's hash); `--check` → `0 staged, 14 already current, 0 skipped`; pinned `markdownlint --config .markdownlint.yaml` → exit 0, no output; `awk 'length($0) > 512'` → 0 lines (HEAD's D also 0).
@@ -1056,7 +1056,7 @@ Not the PR's code, but the PR implements the `/` form the design pairs with the 
 
 ### NIT-3 — A hand `--dry-run` THROUGH the scheduler writes `last-success.*` stamps and `result=OK` without building anything, and the PR's suite pins that as correct
 
-`scheduled.bash:83-88` stamps on the runner's rc 0; the runner exits 0 after a dry-run preview. `probe3.out` 3d: after `juniper-backup-scheduled.bash --dry-run …` with one stick, stamps=`[last-success.EBC5-F0A3]`, `result=OK`, archives on stick `[]`; the next unplugged run is `SKIPPED` — the "FAILED until first success" alert is silenced by a preview. Pre-existing scheduler behaviour (tagged block), but `test_due_run_reaches_the_installed_runner_under_the_same_root` (`tests/test_juniper_backup_tier2_lane.py:509-510`) asserts exactly this. Document "never run the scheduler with --dry-run by hand" or have the test assert on the runner's output rather than the OK stamp.
+`scheduled.bash:83-88` stamps on the runner's rc 0; the runner exits 0 after a dry-run preview. `probe3.out` 3d: after `juniper-backup-scheduled.bash --dry-run …` with one stick, stamps=`[last-success.EBC5-F0A3]`, `result=OK`, archives on stick `[]`; the next unplugged run is `SKIPPED` — the "FAILED until first success" alert is silenced by a preview. Pre-existing scheduler behavior (tagged block), but `test_due_run_reaches_the_installed_runner_under_the_same_root` (`tests/test_juniper_backup_tier2_lane.py:509-510`) asserts exactly this. Document "never run the scheduler with --dry-run by hand" or have the test assert on the runner's output rather than the OK stamp.
 
 ### NIT-4 — The installer's `--dry-run` never prints the "Do the OK run FIRST" warning
 
@@ -1071,13 +1071,13 @@ It exits at `install_juniper_backup_timer.bash:198-201`, before `:204-212`. The 
 
 ## Not refuted
 
-**Check 1 — write target vs the system disk.** Default behaviour is safe: `MEDIA_ROOT=/run/media/pcalnon`, `MEDIA_NAMES=(EBC5-F0A3 DFF3-2782)`, `BACKUP_DIR=Juniper-8.0.0.python` (`:144-146`); `mount_root_for` (`:339-346`) is the single resolver used by both the guard (`:379`) and `target_dir_for` (`:350-354`). Validation (`:236-245`) rejects a relative name with a slash, `.`/`..`, a relative root, a bad `BACKUP_DIR`, and an empty list, exit 2 before any probe (test `test_malformed_settings_exit_2_before_any_probe`, 5 sub-cases). Globbing: no `set -f`, but every expansion of a device-derived variable is double-quoted (`probe1.out` 1b/1c); `read -r -a` never globs — `*` → exit 2 by the regex, `/*` → treated as the literal path, `SKIP /*: /* is not a mount point` (`probe2.out` 2f). Quotes are not special to `read` (`"a b"` → `"a` and `b"` → rejected by the regex); leading/trailing spaces and tabs are stripped/split correctly. `${USER:-$(id -un)}` under `systemd --user`: systemd 259 `systemd.exec(5)` "$USER is set unconditionally … for user services … inherited from the user manager", so runner and scheduler compute the same root. `--dry-run` writes nothing: `:514-546` only echoes and `exit 0`s before the build loop; `probe2.out` 2c/2e show a 0-entry change on the target listing; the PR test `test_dry_run_writes_nothing_and_never_encrypts` snapshots three trees and asserts gpg saw only `--list-keys`. The exposure that remains is DEFECT-1.
+**Check 1 — write target vs the system disk.** Default behavior is safe: `MEDIA_ROOT=/run/media/pcalnon`, `MEDIA_NAMES=(EBC5-F0A3 DFF3-2782)`, `BACKUP_DIR=Juniper-8.0.0.python` (`:144-146`); `mount_root_for` (`:339-346`) is the single resolver used by both the guard (`:379`) and `target_dir_for` (`:350-354`). Validation (`:236-245`) rejects a relative name with a slash, `.`/`..`, a relative root, a bad `BACKUP_DIR`, and an empty list, exit 2 before any probe (test `test_malformed_settings_exit_2_before_any_probe`, 5 sub-cases). Globbing: no `set -f`, but every expansion of a device-derived variable is double-quoted (`probe1.out` 1b/1c); `read -r -a` never globs — `*` → exit 2 by the regex, `/*` → treated as the literal path, `SKIP /*: /* is not a mount point` (`probe2.out` 2f). Quotes are not special to `read` (`"a b"` → `"a` and `b"` → rejected by the regex); leading/trailing spaces and tabs are stripped/split correctly. `${USER:-$(id -un)}` under `systemd --user`: systemd 259 `systemd.exec(5)` "$USER is set unconditionally … for user services … inherited from the user manager", so runner and scheduler compute the same root. `--dry-run` writes nothing: `:514-546` only echoes and `exit 0`s before the build loop; `probe2.out` 2c/2e show a 0-entry change on the target listing; the PR test `test_dry_run_writes_nothing_and_never_encrypts` snapshots three trees and asserts gpg saw only `--list-keys`. The exposure that remains is DEFECT-1.
 
 **Check 2 — scheduler/runner agreement.** Scheduler `:22` `MEDIA_ROOT="${JUNIPER_BACKUP_MEDIA_ROOT:-/run/media/${USER}}"`, `:23` `BACKUP_DIR="${JUNIPER_BACKUP_DIR:-Juniper-8.0.0.python}"`, `:26` `read -r -a DEVICES <<< "${JUNIPER_BACKUP_DEVICES:-EBC5-F0A3 DFF3-2782}"`; runner `:144` `MEDIA_ROOT="${JUNIPER_BACKUP_MEDIA_ROOT:-/run/media/${USER:-$(id -un)}}"`, `:145` `read -r -a MEDIA_NAMES <<< "${JUNIPER_BACKUP_DEVICES:-EBC5-F0A3 DFF3-2782}"`, `:146` `BACKUP_DIR="${JUNIPER_BACKUP_DIR:-Juniper-8.0.0.python}"`. Names and defaults identical (the test `test_device_list_and_backup_dir_defaults_match_the_scheduler` extracts and compares them). The scheduler does NOT accept the `/` form: `:68` `root="${MEDIA_ROOT}/${dev}"` unconditionally (DEFECT-2 for what follows). `.path` watches the literal `/run/media/pcalnon` (`juniper-backup.path:8`) = the runner's default with `USER=pcalnon`. End to end through the installed copies: `probe3.out` 3a and the PR test `test_due_run_reaches_the_installed_runner_under_the_same_root`.
 
-**Check 3 — failure unit.** `juniper-backup.service:3` carries `OnFailure=juniper-backup-failure.service` (unchanged, as the PR says). Reporter honours `DUPLICATI_STATE_DIR` (`duplicati_backup_failure.bash:28`), appends `${STATE_DIR}/failures.log` (`:49`), reads `${STATE_DIR}/last-run.status` (`:30,39-44`), tails `journalctl --user -u "$1" -n 40` (`:46`), exits 0 (`:62`). "Never succeeded → FAILED": `newest_success_age_days` returns `100000` when no `last-success.*` exists (`scheduled.bash:36-45`), `skip_or_fail` compares `age > STALE_DAYS` (21) → `write_status FAILED …; exit 1` (`:47-54`). Reproduced: `probe3.out` 3b (`stale 100000d`), PR test `test_unplugged_run_is_failed_until_the_first_success_then_skipped`. Installed name `duplicati-backup-failure.bash` (hyphen) from `duplicati_backup_failure.bash` (underscore): deliberate (`install_juniper_backup_timer.bash:81-85`) and identical to the Duplicati installer (`install_duplicati_timer.bash:51-52`) and both units' `ExecStart=`; the host's existing copy is byte-identical ("unchanged" in the dry run). Except DEFECT-3.
+**Check 3 — failure unit.** `juniper-backup.service:3` carries `OnFailure=juniper-backup-failure.service` (unchanged, as the PR says). Reporter honors `DUPLICATI_STATE_DIR` (`duplicati_backup_failure.bash:28`), appends `${STATE_DIR}/failures.log` (`:49`), reads `${STATE_DIR}/last-run.status` (`:30,39-44`), tails `journalctl --user -u "$1" -n 40` (`:46`), exits 0 (`:62`). "Never succeeded → FAILED": `newest_success_age_days` returns `100000` when no `last-success.*` exists (`scheduled.bash:36-45`), `skip_or_fail` compares `age > STALE_DAYS` (21) → `write_status FAILED …; exit 1` (`:47-54`). Reproduced: `probe3.out` 3b (`stale 100000d`), PR test `test_unplugged_run_is_failed_until_the_first_success_then_skipped`. Installed name `duplicati-backup-failure.bash` (hyphen) from `duplicati_backup_failure.bash` (underscore): deliberate (`install_juniper_backup_timer.bash:81-85`) and identical to the Duplicati installer (`install_duplicati_timer.bash:51-52`) and both units' `ExecStart=`; the host's existing copy is byte-identical ("unchanged" in the dry run). Except DEFECT-3.
 
-**Check 4 — installer.** Read in full (`:1-212`). Copies (never symlinks; `test_installer_never_symlinks`) three scripts with `install -m 0755` into `~/.local/bin` (`:174-180`) and four units with `install -m 0644` into `~/.config/systemd/user` (`:184-190`); `install -d -m 0755` only for an absent dir (`:127-134`). Unit state: `systemctl --user daemon-reload` then `systemctl --user enable --now juniper-backup.timer juniper-backup.path` (`:193,196`) — both units are enabled AND started; `juniper-backup.service` and the failure unit are not enabled (no `[Install]`; correct). Refuses root (`:145-148`), missing sources (`:151-156`), missing systemctl (`:159`), `Linger != yes` (`:162-166`), all before any write. `--dry-run` prints `%q`-quoted commands via `act` (`:101-109`). An existing destination is overwritten by `install` (no backup copy); `copy_state` only reports new/changed/unchanged/replaces-a-symlink (`:112-123`). Ran `bash util/install_juniper_backup_timer.bash --dry-run` against the real HOME: rc 0, 9 `would run` lines, `juniper-backup.bash (new)`, scheduler `(new)`, reporter `(unchanged)`, all four units `(new)`, `ok  Linger=yes for pcalnon`, no systemctl call, nothing written; host listing confirms no tier-2 artefact installed yet and no `~/.local/state/juniper-backup/`. The "Do the OK run FIRST" message is printed by the real run (`:204-206`) only (NIT-4).
+**Check 4 — installer.** Read in full (`:1-212`). Copies (never symlinks; `test_installer_never_symlinks`) three scripts with `install -m 0755` into `~/.local/bin` (`:174-180`) and four units with `install -m 0644` into `~/.config/systemd/user` (`:184-190`); `install -d -m 0755` only for an absent dir (`:127-134`). Unit state: `systemctl --user daemon-reload` then `systemctl --user enable --now juniper-backup.timer juniper-backup.path` (`:193,196`) — both units are enabled AND started; `juniper-backup.service` and the failure unit are not enabled (no `[Install]`; correct). Refuses root (`:145-148`), missing sources (`:151-156`), missing systemctl (`:159`), `Linger != yes` (`:162-166`), all before any write. `--dry-run` prints `%q`-quoted commands via `act` (`:101-109`). An existing destination is overwritten by `install` (no backup copy); `copy_state` only reports new/changed/unchanged/replaces-a-symlink (`:112-123`). Ran `bash util/install_juniper_backup_timer.bash --dry-run` against the real HOME: rc 0, 9 `would run` lines, `juniper-backup.bash (new)`, scheduler `(new)`, reporter `(unchanged)`, all four units `(new)`, `ok  Linger=yes for pcalnon`, no systemctl call, nothing written; host listing confirms no tier-2 artifact installed yet and no `~/.local/state/juniper-backup/`. The "Do the OK run FIRST" message is printed by the real run (`:204-206`) only (NIT-4).
 
 **Check 5 — tests and mutations.** `python3 -m unittest -v tests/test_juniper_backup_tier2_lane.py` from the PR worktree: `Ran 34 tests in 2.797s OK`. Hermetic: `PATH = <stubs>:/usr/bin:/bin` with `mountpoint`, `gpg`, `uuidgen`, `bc`, `systemctl`, `loginctl`, `journalctl`, `notify-send` stubbed; `HOME`/`USER` scratch (`USER=b6-tier2-user`); `/run/media/…` appears only in expected-output strings; the mountpoint stub answers from a list and stats nothing, and `-d`/`-w` run only after the stub says mounted (scratch paths). The PR's checker: `CONTROL GREEN` under uutils AND under GNU coreutils (`/usr/bin/gnuinstall` present), `23 mutation(s); 0 problem(s)`, M00 (base runner at `79dc36d5`, which has `MOUNT_NAME="media"`/`USER_NAME="pcalnon"` at `:122-123`) `FAILED (failures=21)` — reproduced (`mutation_check.out`). Hand mutations in scratch copies (`probe5.out`): (a) `mount_root_for` ignores the leading slash → killed by `test_absolute_entry_ignores_the_default_root`, `test_absolute_entry_is_its_own_mount_root`, `test_absolute_entry_is_still_mount_checked` (= checker M04); (b) validation block dropped → killed by `test_malformed_settings_exit_2_before_any_probe` ×5 (= M06); (c) `target_dir_for` pointed at a hard-coded root → killed by 7 tests (`test_env_override_moves_the_root`, `test_backup_dir_override`, `test_due_run_reaches_the_installed_runner_under_the_same_root`, …). For (c) I used the literal `/media-retired/pcalnon/` instead of `/media/pcalnon/` so no subprocess stats under `/media/`; structurally identical (write path decoupled from `mount_root_for`). The checker has no exact guard/write-drift mutation of that shape — M01 moves the DEFAULT root to `/media/pcalnon` (guard and write together) and M00 is the whole base file — but the suite kills the drift form anyway. Also green: `tests/test_ci_test_wiring_drift.py` (14 OK), `util/ad-hoc/2026-09-10_agents_md_test_list_drift.py` (169/169/169, three empty diffs), `shellcheck -S style` 0.11.0 clean on the runner and the installer.
 
@@ -1096,7 +1096,7 @@ It exits at `install_juniper_backup_timer.bash:198-201`, before `:204-212`. The 
 
 - **That the Overtoad's sticks mount as `/run/media/pcalnon/EBC5-F0A3` and `/run/media/pcalnon/DFF3-2782` and already hold `Juniper-8.0.0.python`.** Neither is mounted now and `/run/media/` is off-limits. Supporting evidence: udisks names unlabeled volumes by UUID (the live NTFS mount `/run/media/pcalnon/848099D78099CFD2`), and the names worked under `/media/pcalnon/` in August.
 - **That `enable --now` on `juniper-backup.timer` (`Persistent=true`, never run) does not fire immediately.** From systemd `timer.c` as I recall it: a persistent timer with no stamp file creates one at start and schedules from the activation time, so the first elapse is Sunday 03:00 (+≤15 min). Cannot start a unit to confirm. `PathChanged=` not triggering at activation is settled by the design's own path.c reading.
-- **Real `install(1)` behaviour on the Overtoad's installed symlink-free files** — tested only in scratch (uutils and GNU controls both green).
+- **Real `install(1)` behavior on the Overtoad's installed symlink-free files** — tested only in scratch (uutils and GNU controls both green).
 - **A real (non-dry) run of the PR runner against a mounted drive** — forbidden; the archive pipeline is unchanged by the diff (`tar | gpg`, verify, copy loop) and was exercised only with a gpg stub (probe 6).
 
 ## Slips
@@ -1166,11 +1166,11 @@ Each item names the instrument that failed to refute it.
 9. **Deploy script** (`deploy_probe.py`, PATH restricted to stub `systemctl/loginctl/install/mv/chmod/python3` that record and refuse; HOME nonexistent): `--help` rc=0, no args rc=2, `--backup-id 0|07|2x|abc` rc=2, bare `--backup-id` rc=2, `--bogus` rc=2 — **zero host tools called** in every case. By reading: the argument loop (`:36-69`) precedes `PRIMARY`/`UNIT_DIR` assignment; order is validate → primary-exists (`:77`) → stale-unit grep (`:86`) → linger (`:90`) → `install` units (`:96`) → drop-in written whole and `mv`'d (`:98-101`) → `daemon-reload` → `enable --now` timer → `systemctl --user start` for the first check (`:106`, so the id comes from the drop-in) → prints `Environment` from `systemctl show`. The stale-primary refusal is the literal grep for `--backup-id ${YAMAGUCHI_BACKUP_ID}` in the primary's unit file. Not executed past argument validation.
 10. **Unit.** `ExecStart=… --backup-id ${YAMAGUCHI_BACKUP_ID}`; systemd.service(5) on this host: `${FOO}` "always resulting in exactly a single argument", and "variables whose value is not known at expansion time are treated as empty strings" — so no drop-in → one empty argument → the `JOB_MISSING` record proven in item 5. `systemd-analyze --user verify` not re-run (the PR reports it clean).
 11. **CodeQL.** Dismissed on this PR: alerts 1006 (`tests/test_duplicati_web_credential.py:162`), 1007 (`:266`), 1008 (`tests/test_yamaguchi_server_api.py:305`), 1009 (`tests/test_yamaguchi_watchdog.py:244`), all `py/overly-permissive-file`, reason "used in tests". Each is `os.chmod(<fixture>, 0o640)` inside a 0700 `TemporaryDirectory`, holding `FIXTURE_MARKER`, in a test asserting the reader **refuses** the file — genuinely test-only. No open alerts on the PR.
-12. **Diff hygiene.** Files: the 5 B2 sources, 4 test files, the mutation script, plus `ci.yml`/`docs/REFERENCE.md` test wiring (required by `test_ci_test_wiring_drift`). Added lines contain no `#NNNN` references, no e-mail addresses, no hex/base64 tokens, no secret-shaped assignments (the three markers are labelled fixtures). The PR body's `I-12/I-16/I-39` exist in the plan (`…RECOVERY-PLAN.md:156,160,183`) and B2 is `:220`; alerts 1006-1009 exist. `Allow-Symbol-Loss: func:_password func:main const:PW_FILE` is in the last paragraph of **both** commit bodies; `juniper-symbol-loss-check --base c01c837e --head d941f186` → `fail_count 0`, `WAIVED func:_password, func:main`, `LOST const:PW_FILE` (WARN), `RELOCATED import:re` (WARN) — the waiver names exactly the symbols that need it. Repo squash policy is `COMMIT_MESSAGES`, so the trailer reaches `main`. 21 checks pass, 7 skipped, `mergeStateStatus CLEAN`, no auto-merge armed.
+12. **Diff hygiene.** Files: the 5 B2 sources, 4 test files, the mutation script, plus `ci.yml`/`docs/REFERENCE.md` test wiring (required by `test_ci_test_wiring_drift`). Added lines contain no `#NNNN` references, no e-mail addresses, no hex/base64 tokens, no secret-shaped assignments (the three markers are labeled fixtures). The PR body's `I-12/I-16/I-39` exist in the plan (`…RECOVERY-PLAN.md:156,160,183`) and B2 is `:220`; alerts 1006-1009 exist. `Allow-Symbol-Loss: func:_password func:main const:PW_FILE` is in the last paragraph of **both** commit bodies; `juniper-symbol-loss-check --base c01c837e --head d941f186` → `fail_count 0`, `WAIVED func:_password, func:main`, `LOST const:PW_FILE` (WARN), `RELOCATED import:re` (WARN) — the waiver names exactly the symbols that need it. Repo squash policy is `COMMIT_MESSAGES`, so the trailer reaches `main`. 21 checks pass, 7 skipped, `mergeStateStatus CLEAN`, no auto-merge armed.
 
 ## Unverifiable
 
-- Live behaviour of `pause`/`resume`/`serverstate`/`export` on `127.0.0.1:8300` (prohibited). B-1 and item 3 rest on the release-tag source, the installed DLL literals, the shipped UI and the repo's own recorded 400 — three independent sources agree, but the live 400/401 was not re-observed.
+- Live behavior of `pause`/`resume`/`serverstate`/`export` on `127.0.0.1:8300` (prohibited). B-1 and item 3 rest on the release-tag source, the installed DLL literals, the shipped UI and the repo's own recorded 400 — three independent sources agree, but the live 400/401 was not re-observed.
 - That this host's systemd expands an unset `${YAMAGUCHI_BACKUP_ID}` to one empty argument: documented in the local man page; no unit was started to observe it.
 - The deploy script's host-touching tail (`install`/`daemon-reload`/`enable --now`/`start`/`show`) was never executed.
 - `runuser -u pcalnon` HOME semantics for `yamaguchi_narrow_bind.bash` (root) — irrelevant to safety because the script fails closed on an empty status.
@@ -1230,7 +1230,7 @@ The lane's finding is confirmed in the merged code:
 - The watchdog DEFECT, reproduced from main's copies in scratch (no network reached; the id check precedes login): `python3 yamaguchi_watchdog.py --no-notify --base http://127.0.0.1:1` → `error: the following arguments are required: --backup-id`, **rc=2, no record written**; with `--backup-id ""` → `ALERT JOB_MISSING backup=INVALID`, rc=1, three state files written. Main's `argparse` has `--backup-id` `required=True` (L296). The pre-#2115 unit in this worktree (`util/systemd/yamaguchi-watchdog.service:13`, unmodified since `b7840a14`) is `ExecStart=/usr/bin/python3 /home/pcalnon/…/juniper-ml/util/ad-hoc/yamaguchi_watchdog.py` — no `--backup-id`, and it runs the PRIMARY checkout's script. So once the primary syncs past `77ef6692`, the installed unit exits 2 with no durable record, exactly as the handoff says — but this is now a main defect, not a PR defect.
 - No follow-up exists: `gh pr list --state all --search "issuetoken in:title,body"` and `gh issue list --search "issuetoken OR \"single-operation token\""` → empty. The B2 worktree (`agent-ac10a004bba79b35d`) still sits at `d941f186` on the now-merged branch `fix/backup-b2-web-credential-serverstate-backup-id`.
 
-Correction: replace "Fix in the B2 branch … Resume the B2 agent … re-validate narrowly, then merge" with a fix-forward item: "ml#2115 merged with the `export` BLOCKER and the watchdog DEFECT. Open a fix-forward PR from current main (new branch; the B2 branch is merged): (a) `export` issues `POST /api/v1/auth/issuetoken/export` and passes `&token=`, or is backed by the Bearer-authorised `GET /api/v1/backup/{id}` that `yamaguchi_config_record.py:50` / `yamaguchi_census.py:83` use (both verified on main); fix `tests/duplicati_api_stub.py` + `tests/test_yamaguchi_server_api.py:216,323`; (b) `--backup-id` `default=""` so a missing id takes the `JOB_MISSING` path; say 'deploy the unit immediately after the sync'. One narrow lane on the delta, then merge. Until it lands, P0 step 10's guard dry-run must assert a non-empty URL." Keep "Record B2's six job-id-defaulting scripts as residue" — the six are listed in the #2115 body's "Residue for the Overtoad" (`yamaguchi_census.py:78`, `yamaguchi_edit_setting.py:184`, `yamaguchi_edit_sources.py:104`, `yamaguchi_edit_target.py:139`, `yamaguchi_config_record.py:45`, `duplicati_build_fresh_job.py:118`).
+Correction: replace "Fix in the B2 branch … Resume the B2 agent … re-validate narrowly, then merge" with a fix-forward item: "ml#2115 merged with the `export` BLOCKER and the watchdog DEFECT. Open a fix-forward PR from current main (new branch; the B2 branch is merged): (a) `export` issues `POST /api/v1/auth/issuetoken/export` and passes `&token=`, or is backed by the Bearer-authorized `GET /api/v1/backup/{id}` that `yamaguchi_config_record.py:50` / `yamaguchi_census.py:83` use (both verified on main); fix `tests/duplicati_api_stub.py` + `tests/test_yamaguchi_server_api.py:216,323`; (b) `--backup-id` `default=""` so a missing id takes the `JOB_MISSING` path; say 'deploy the unit immediately after the sync'. One narrow lane on the delta, then merge. Until it lands, P0 step 10's guard dry-run must assert a non-empty URL." Keep "Record B2's six job-id-defaulting scripts as residue" — the six are listed in the #2115 body's "Residue for the Overtoad" (`yamaguchi_census.py:78`, `yamaguchi_edit_setting.py:184`, `yamaguchi_edit_sources.py:104`, `yamaguchi_edit_target.py:139`, `yamaguchi_config_record.py:45`, `duplicati_build_fresh_job.py:118`).
 
 ### DEFECT-1 — git state is miscounted and mis-classified
 
@@ -1248,7 +1248,7 @@ Correction: define once at the top — "D = `notes/JUNIPER_2026-09-21_JUNIPER-EC
 
 ### DEFECT-3 — item 3 lists as owed an assessment edit that is already applied (and names the wrong step)
 
-`git diff origin/main -- <assessment>` shows exactly one content change already in the tree: §6.4 step **4** now reads "the `.blessed.sha256` will list **seven** paths (… snapshot timer — B3 added the timer after this line first said six)". The handoff's '§6.4 step 9 "six" → seven' is (a) done and (b) mislabelled — the phrase "after step 9" sits inside step 4 (A:269); step 9 (A:275) is P0 step 8's placement and never said "six". Correction: delete the item, or re-state it as "done in tree".
+`git diff origin/main -- <assessment>` shows exactly one content change already in the tree: §6.4 step **4** now reads "the `.blessed.sha256` will list **seven** paths (… snapshot timer — B3 added the timer after this line first said six)". The handoff's '§6.4 step 9 "six" → seven' is (a) done and (b) mislabeled — the phrase "after step 9" sits inside step 4 (A:269); step 9 (A:275) is P0 step 8's placement and never said "six". Correction: delete the item, or re-state it as "done in tree".
 
 The other item-3 edits ARE still owed in the worktree: note 6a still says `systemctl revert` (A:233); B4/B10/B11 still carry `2026-10-0X_` names (A:222, 228, 229).
 
@@ -1293,7 +1293,7 @@ Each re-derived from the tree or `gh`:
 - **Hand start 1.1.0**: L9; "the 102 run sets the password only … `encrypted-fields` still False" (L26–33, 62, 177); `ss -ltn` captured, `ss` required (L111–112); edge whitespace refused (L157); exit 200 named (L35, 179); `DUPLICATI_RUN_AS` same-user path (L74, 118–121).
 - **Wrapper 2.2.0**: L7; `ENV_EXPORT_ALLOW='^(SETTINGS_ENCRYPTION_KEY|TMPDIR|TZ|LANG|LC_ALL)$'` (L63, no `DUPLICATI__`); `ENV_OPTION_DENY` (L66, applied L129); `REDACT_NAME` (L69, L200); case-insensitive via `${name,,}` (L95).
 - **Installer 1.2.0**: L8; `DUPLICATI_INSTALL_PREFIX` (L55); `SECRET_ASSIGN` (L131); `HAZARD_OPTION` (L132); `.drifted-<UTC>` copy-aside (L214); no `.pyc` (L121); dry-run `systemd-analyze verify` on temp copies (L202–203); `env DUPLICATI__REMOTEURL=` hint (L271).
-- **Unit/timer**: `duplicati.service:112` comment says `DUPLICATI__DISABLE_UPDATE_CHECK` is honoured whenever not on argv; timer `Documentation=file:///usr/local/lib/duplicati/yamaguchi_server_db_snapshot.py` (main's points at the checkout).
+- **Unit/timer**: `duplicati.service:112` comment says `DUPLICATI__DISABLE_UPDATE_CHECK` is honored whenever not on argv; timer `Documentation=file:///usr/local/lib/duplicati/yamaguchi_server_db_snapshot.py` (main's points at the checkout).
 - **Clearing script still stale** (item 2 is correctly owed): `systemctl revert` at L365; "one `mv`" at L25, 199, 365. **Worktree design still stale**: `systemctl\n revert` at L1877–1878 (CLEARED block item 2), L2374; `97 directories` at L2342 (P0.5a item 1); `rekey_gate` 0 mentions; `ml#2115` 0 mentions; §12 note still cites wrapper 2.1.0 / installer 1.1.0 (L2861); AC-6 "unprovable until P2" (L2351, 2427); note 12c at L2858.
 - **#2114 amendment on main**: `util/duplicati_backup_failure.bash` is `1.1.0` with `"Backup FAILED: ${UNIT}"` (L64); `util/juniper-backup.bash` requires mount roots strictly under `/mnt`, `/media`, `/run/media` with exit 2 (L115), refuses a newline in `JUNIPER_BACKUP_DEVICES` (L56), one stick = exit 4 PARTIAL → FAILED (L65); `tests/test_juniper_backup_tier2_lane.py` has 43 `def test_`; the mutation script defines 30 mutants.
 - **B2 cross-references**: `yamaguchi_config_record.py:50` and `yamaguchi_census.py:83` on main both call `api.req("GET", f"/api/v1/backup/{args.backup_id}", tok)`.
@@ -1331,7 +1331,7 @@ Archived verbatim (13,754 characters, sha256 `6b821a6b0a94e961`), lifted from th
 
 # Validation lane F1 -- product fidelity (ml#2115 fix-forward, 663443e8)
 
-**Verdict: REFUTED in part.** The client's wire behaviour matches Duplicati 2.4.0.0 and was not
+**Verdict: REFUTED in part.** The client's wire behavior matches Duplicati 2.4.0.0 and was not
 refuted. The stub's "never-issued token → 401" is false: the product answers 500. There is no BLOCKER.
 
 Source is the tag `v2.4.0.0_stable_2026-09-03` (commit `b3e9268c`), fetched read-only. Scratch dir:
@@ -1382,7 +1382,7 @@ It returns 401 only for a validly signed single-operation token minted for a *di
     - a valid `bugreport` token: 401/401.
   - Mutation (`tree_mut/`): I set the stub's unissued-token reply to the product's 500. The suite then
     fails with `FAIL: test_the_stub_refuses_an_export_the_product_refuses … line 245 … 500 != 401`.
-- **Impact:** no client behaviour depends on it, because any non-200 exits 1. But the fixture encodes a
+- **Impact:** no client behavior depends on it, because any non-200 exits 1. But the fixture encodes a
   product status that a live 500 contradicts. The test that claims to pin fidelity also blocks anyone
   from correcting it.
 - **Remedy:**
@@ -1429,7 +1429,7 @@ rationale does not prevent that.**
   - The token is an HS256 JWT valid for 1 minute plus 5 s skew (`JWTProvider.cs:41,60-65,196`).
   - It is reusable until it expires: the provider is transient and stateless
     (`ServiceCollectionsExtensions.cs:62`) and validation keeps no record of use.
-  - While valid it authorises any job's export, including with `export-passwords=true`
+  - While valid it authorizes any job's export, including with `export-passwords=true`
     (`BackupGet.cs:68-75`).
   - Say "single-operation" or "short-lived" instead. The client uses it once, at once, so there is no
     functional issue.
@@ -1438,7 +1438,7 @@ rationale does not prevent that.**
 - **N-3.** Stub response bodies do not match the product's.
   - The stub's token-less 400 body (`:137`) is the RequestDelegateFactory *log* text. The product's
     body is empty in Production, and nothing in the repo sets `ASPNETCORE_ENVIRONMENT`.
-  - For an unauthorised issuetoken the product sends an empty 401 plus `WWW-Authenticate: Bearer`;
+  - For an unauthorized issuetoken the product sends an empty 401 plus `WWW-Authenticate: Bearer`;
     the stub sends `{"Error": "Unauthorized"}`.
 - **N-4.** Further status mismatches, none exercised by this client. Format is stub/product.
   - The stub answers what the product refuses:
@@ -1465,7 +1465,7 @@ rationale does not prevent that.**
    `[FromServices]` and `[FromRoute]` (`Auth.cs:123`). The rest of the contract:
    - Bearer is required (`.RequireAuthorization()`, `:137`).
    - Allowed operations are `export|bugreport|websocket`; anything else is 400 (`:125-133`).
-   - The response is `SingleOperationTokenOutputDto(Token)` (`:135-136`), serialised PascalCase as
+   - The response is `SingleOperationTokenOutputDto(Token)` (`:135-136`), serialized PascalCase as
      **`"Token"`** (`DuplicatiWebserver.cs:201-206`).
    - Corroborated by the vendor CLI (`ServerUtil/Connection.cs:640-646` reads `"Token"`) and the
      shipped UI (`ngax/…/AppService.js:229-233`, `resp.data.Token`).
@@ -1532,7 +1532,7 @@ rationale does not prevent that.**
 
 ## Unverifiable
 
-- Live behaviour on `:8300`, which was prohibited. Every status above comes from the source and my
+- Live behavior on `:8300`, which was prohibited. Every status above comes from the source and my
   model, corroborated by the vendor CLI, the shipped UI and the recorded live 400. That the installed
   DLL matches the tag rests on an earlier lane's literal scan, which I did not re-run.
 - The 400 for a missing token assumes Production (`ThrowOnBadRequest = IsDevelopment()`). Under
@@ -1667,7 +1667,7 @@ this change makes false.**
   - M3: the issuetoken check accepts *any* Bearer (`duplicati_api_stub.py:132`);
   - M5: the export-path rule narrowed to job 7 only (`:48`).
   - The CHANGELOG's "A test pins that the stub keeps doing so" claims more than the test checks.
-- **N-8. Coupling and a behaviour change for manual runs.**
+- **N-8. Coupling and a behavior change for manual runs.**
   - `api._Parser` is a private name from a sibling module. A rename would crash `main()` before any
     record is written, though the suite would catch it.
   - A bare manual `yamaguchi_watchdog.py` run now overwrites the live `server-watchdog.status`,
@@ -1727,7 +1727,7 @@ this change makes false.**
 
 ## Unverifiable
 
-- Live behaviour of issuetoken and export on :8300 (prohibited).
+- Live behavior of issuetoken and export on :8300 (prohibited).
 - `Auth.cs` itself was not in the surviving source copy. The `Token` field rests on the global naming
   policy, the earlier lane's report and #2129's body.
 - Whether the operation token is single-use. The help text at `:107` says "one-shot"; the vendor
@@ -1901,7 +1901,7 @@ None.
 - **Same gap elsewhere.** The installer's `HAZARD_OPTION` (install:132) and the test (test:163-171)
   also omit it.
 - **Also not refused:**
-  - `webservice-enable-forever-token` (honoured at `:658-659`);
+  - `webservice-enable-forever-token` (honored at `:658-659`);
   - `webservice-cors-origins` (`:1580`);
   - the alias `webservice-allowedhostnames`. It is inert only while DAEMON_OPTS sets the main name,
     because `:690-692` is an if/else-if.
@@ -2544,7 +2544,7 @@ harness, and the attacks). Round 2's C N-5 was closed by deleting the docstring'
   empty URL each gives REFUSE, the guard does not run, and the output is `guard exit=1`. A null URL becomes
   `None`, and the guard then fails.
 - **Suites:** 137 tests, OK.
-- **Installer:** the dry runs (first install, drift, behaviour change, kept env) and a non-dry-run with stubs on a
+- **Installer:** the dry runs (first install, drift, behavior change, kept env) and a non-dry-run with stubs on a
   scratch prefix all behaved as claimed. The drift copy-aside keeps the bytes (sha16 `e166161c` on both sides).
   No systemctl call was made in any dry run.
 - **Re-key:**
@@ -2569,7 +2569,7 @@ harness, and the attacks). Round 2's C N-5 was closed by deleting the docstring'
 ## Unverifiable
 
 - Whether the Yamaguchi database has `ConnectionString` rows (D-2's reach): reading the database is forbidden.
-- Real systemd and Duplicati behaviour in the two starts: that needs root or the binary.
+- Real systemd and Duplicati behavior in the two starts: that needs root or the binary.
 - A true read-only mount for N-8 and §7.7: user namespaces are refused here (`uid_map: Operation not permitted`),
   so I simulated it with file permissions instead.
 - N-13 on a fresh host: that needs starting a unit.
@@ -3606,7 +3606,7 @@ None.
     README lists.
   - The pinned shellcheck 0.10.0 (`--severity=warning`) is clean on all 10 harness bash files and on
     reassemble. The originals fail SC2010 and SC2046.
-  - The `read -r -a` change does not alter behaviour: the frozen `DAEMON_OPTS` is one line with no glob
+  - The `read -r -a` change does not alter behavior: the frozen `DAEMON_OPTS` is one line with no glob
     characters.
 - **The bundle.**
   - `git bundle verify` passes.
@@ -3817,7 +3817,7 @@ All lane C1 work items are done. One mutant survives, and it is equivalent (expl
 - **Deny list, `scripts/duplicati-wrapper.bash` (now 2.3.0) `ENV_OPTION_DENY`:** gains `parameters-file` and its alias `parameterfile` (Program.cs 49-51, 230-237, 1680), `webservice-enable-forever-token`, `webservice-cors-origins` and the alias `webservice-allowedhostnames`.
   - Forever tokens are written into the database permanently (`EnableForeverTokens()` at :658-659), so one env-file line would change the database for good.
   - CORS origins is a direct exposure setting.
-  - The alias is honoured whenever the main name is absent (:690-692).
+  - The alias is honored whenever the main name is absent (:690-692).
 - **Decision: I adopted R3A D-1's allow-list as well.** `ENV_OPTION_ALLOW` admits only these tunables: `webservice-port`, `webservice-token-duration`, `webservice-timezone`, `log-level`, `log-retention`, `ping-pong-keepalive`, `disable-update-check`, `suppress-welcome-page`. Reasons:
   - Version 2.4.0.0 has about 47 server options. Many are security-posture changes that no deny list named: `register-remote-control`, `webservice-webroot`, `webservice-spa-paths`, `webservice-api-only`, the HTTPS and certificate options, `log-file` (could overwrite the database), `tempdir`, `allowed-*-modules`, `disable-default-secret-provider` and the secret-provider options.
   - The deny list has now missed a channel in two consecutive rounds (`DUPLICATI__*`, then `parameters-file`).
@@ -3870,7 +3870,7 @@ Version references: the wrapper's "2.2.0" mention in `util/systemd/duplicati.ser
   - no start, stop, enable or disable is ever issued.
 - Pre-install copy-aside (N-7).
 - Drift: refused with the prefix tree unchanged; then the copy-aside holds the drifted bytes; a re-run is clean.
-- Behaviour change: refused untouched, then installed with no copy-aside.
+- Behavior change: refused untouched, then installed with no copy-aside.
 - An existing env file is kept byte for byte.
 - An existing env file the new wrapper refuses stops the install.
 - A refused contract installs nothing.
@@ -3891,7 +3891,7 @@ Version references: the wrapper's "2.2.0" mention in `util/systemd/duplicati.ser
   - the commented-shape regex is widened.
 - `InstallerDriftGate`: the secret-gate test adds the N-5 shapes, the five N-6 lines, a non-tunable, and every deny entry in lower and mixed case. A new allowed case shows `--Webservice-Token-Duration` passes.
 
-**Fail-before:** I ran the new and changed tests against the frozen code from commit `c3d0e890`. They fail there: 66 failures across 11 tests. That covers the deny-list, allow-list, key-shape, secret-gate, pre-install, refused-env/contract, guard-hint, snapshot WAL and NOTE tests. The real-path tests for existing behaviour (drift, behaviour change, env kept, data-folder and credential checks) pass on frozen; they are pins, and the mutation run shows what they catch.
+**Fail-before:** I ran the new and changed tests against the frozen code from commit `c3d0e890`. They fail there: 66 failures across 11 tests. That covers the deny-list, allow-list, key-shape, secret-gate, pre-install, refused-env/contract, guard-hint, snapshot WAL and NOTE tests. The real-path tests for existing behavior (drift, behavior change, env kept, data-folder and credential checks) pass on frozen; they are pins, and the mutation run shows what they catch.
 
 **Mutation kill counts** (instrument: `util/ad-hoc/2026-10-08_backup-phase-b-fold-in/c1_mutations.py`):
 
@@ -3916,7 +3916,7 @@ Version references: the wrapper's "2.2.0" mention in `util/systemd/duplicati.ser
 > The installer's never-blessed first install runs to the end (I-36), drift is refused and kept as evidence, an existing contract is never overwritten, and `--dry-run` needs no root and writes no `.pyc`.
 
 Replace with:
-> The installer's `--dry-run` paths are rehearsed against a scratch prefix: the never-blessed first install runs to the end (I-36), drift and behaviour change are refused, an existing contract is not overwritten, and the dry run needs no root and writes no `.pyc`; its contract gate refuses every secret shape (commented, behind any run of `#`) and, by running the wrapper itself, every option the wrapper refuses. That a drifted or never-blessed file is really kept is pinned by `tests/test_duplicati_installer_real_path.py`, not here.
+> The installer's `--dry-run` paths are rehearsed against a scratch prefix: the never-blessed first install runs to the end (I-36), drift and behavior change are refused, an existing contract is not overwritten, and the dry run needs no root and writes no `.pyc`; its contract gate refuses every secret shape (commented, behind any run of `#`) and, by running the wrapper itself, every option the wrapper refuses. That a drifted or never-blessed file is really kept is pinned by `tests/test_duplicati_installer_real_path.py`, not here.
 
 Also on that line, replace "`DUPLICATI__*` names and security options are refused from the env file in any case" with:
 > `DUPLICATI__*` names are refused from the env file, and an `--option` line there must be one of the wrapper's allow-listed tunables -- the 17 named security options, `--parameters-file` among them, each get their own refusal, in any case
@@ -4285,7 +4285,7 @@ claims to verify, not facts.
   - no `git stash`; log greps are count-only; no interactive shells (`bash -i` writes `~/.bash_history`);
   - no session performs host actions: those are the Overtoad's.
 - Public Duplicati source at tag `v2.4.0.0_stable_2026-09-03` may be fetched read-only from GitHub to verify
-  product behaviour; cite file:line.
+  product behavior; cite file:line.
 
 ## Severity
 
@@ -4383,7 +4383,7 @@ None.
 ### NIT
 
 - **N-1. R3B N-1 is only PARTIAL. VERIFIED by equivalence.** The installer's printed guard hint (install:341-345) has exactly the form `c3d0e890`'s D fence had (Dold:2446-2450). It lacks D step 10's `unset url id`, `id=<id>` and numeric check (D:2623-2625), which is the R3B N-7 shape R3B reproduced: a stale `url` reaches the guard when `<id>` is pasted unsubstituted. So C1's "shows design step 10's form" and A §8's "the installer's hint is step 10's export-based guard check" both overstate it. **Remedy:** print D's five-line block verbatim.
-- **N-2. "Three blessed files" should be four.** D:2606 and A:296 say round 3 changed "the snapshot script, the snapshot unit, a comment in `duplicati.service`". The wrapper is also blessed (install:99) and also changed (2.2.0 → 2.3.0); `cmp` against `c3d0e890` confirms it. A BEHAVIOUR CHANGE run would list the wrapper too, and it is the one real behaviour change in the set.
+- **N-2. "Three blessed files" should be four.** D:2606 and A:296 say round 3 changed "the snapshot script, the snapshot unit, a comment in `duplicati.service`". The wrapper is also blessed (install:99) and also changed (2.2.0 → 2.3.0); `cmp` against `c3d0e890` confirms it. A BEHAVIOUR CHANGE run would list the wrapper too, and it is the one real behavior change in the set.
 - **N-3. D:2152 attributes the allow-list to 2.2.0.** It reads "the wrapper (2.2.0) … accepts only allow-listed tunables there". The allow-list is 2.3.0.
 - **N-4. The retention window differs between D and A.**
   - D:2637 says the first pass keeps four "between late October 2026 and the end of January 2027".
@@ -4429,7 +4429,7 @@ None.
 ## Unverifiable
 
 - Whether the suites fail on a GitHub runner (D-1). The branch is local only; the conclusion is a simulation.
-- R3B N-7's interactive-shell behaviour for the installer hint (N-1). `bash -i` is forbidden; I rely on R3B's reproduction of the identical shape.
+- R3B N-7's interactive-shell behavior for the installer hint (N-1). `bash -i` is forbidden; I rely on R3B's reproduction of the identical shape.
 - Whether the accepted 2026-09-18 key has edge whitespace. If it does, the new `check_key_shape` would refuse it on Procedure A, but reading it is forbidden.
 - The wrapper header's "0700 gate (Program.cs 200) … before Main's try". At the tag, `PrepareSecureDataFolder` is reached through `GetDatabaseConnection` inside the try at :258-260. Whether `new ApplicationSettings()` at :200 also gates was not traced, and the header already marks this "Unverified".
 - The ConnectionString UI remedy, and the database's actual rows. Both are recorded as residue in A §8.
@@ -4879,7 +4879,7 @@ Every round-4 item assigned to me is done, and the four Phase B suites now pass 
   - the key NOTE form;
   - the drift aside's mode, mtime and printed path.
 
-**Fail-before:** run against `a0ff619c`'s code, the new tests give **19 failures across 12 tests** (`FAILED (failures=19)`, 45 run). The X10/X11 test passes there; it pins existing behaviour and is what kills those mutants.
+**Fail-before:** run against `a0ff619c`'s code, the new tests give **19 failures across 12 tests** (`FAILED (failures=19)`, 45 run). The X10/X11 test passes there; it pins existing behavior and is what kills those mutants.
 
 **Mutation kill counts:**
 
@@ -4966,7 +4966,7 @@ Archived verbatim (8,630 characters, sha256 `bd9e19be12cfda6f`), lifted from the
 All three of your items in my files are fixed. The pre-flight now refuses orphaned `Option` and `Source` blobs (R4C DEFECT-2), and R4C's four surviving mutants are now killed. The mount-check defect (R4A D-1 / R4C DEFECT-1) does not reach my tests.
 
 Mutation results on the current code:
-- **`c2_rekey_mutations.py` after-set:** 43 of 43 killed. One defined mutant (G02) was skipped because the code it targets was rewritten; G06 covers the same behaviour.
+- **`c2_rekey_mutations.py` after-set:** 43 of 43 killed. One defined mutant (G02) was skipped because the code it targets was rewritten; G06 covers the same behavior.
 - **R4C's re-key and gate mutants (`r4c_mutants.py`):** 8 of 8 killed, including X24, X25, X26 and X40. X38 was skipped for the same reason as G02; G06 and G08 cover it.
 
 Files referenced: R4A, R4B and R4C are `util/ad-hoc/2026-10-08_backup-phase-b-round4/R4{A,B,C}.md`. D is `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`. A is `notes/JUNIPER_2026-10-03_JUNIPER-ECOSYSTEM_BACKUP-SYSTEM-STATE-ASSESSMENT-AND-RECOVERY-PLAN.md`.
@@ -5008,7 +5008,7 @@ Files referenced: R4A, R4B and R4C are `util/ad-hoc/2026-10-08_backup-phase-b-ro
 **R4C NIT-6 (NUL in a key file), Python side: FIXED.** `read_key` in the gate and `write_params` in the hand start both refuse `\0`.
 
 **R4C NIT-8: FIXED.**
-- New `REKEY_CREDSTORE_DIR` hook in the re-key. It is honoured under `--dry-run` only; a real run with it set exits 2, because the unit's `LoadCredential=` reads `/etc/credstore` regardless.
+- New `REKEY_CREDSTORE_DIR` hook in the re-key. It is honored under `--dry-run` only; a real run with it set exits 2, because the unit's `LoadCredential=` reads `/etc/credstore` regardless.
 - Both dry-run tests now set it, and assert that `/etc/credstore` never appears in the output. The real-path suite's docstring claim ("nothing touches `/etc`") is now true.
 
 **R4A N-6 / R4C NIT-9: CORRECTED.** My round-3 report said 20 real-path tests; there were 19. The suite now has 24: 19 plus 5 new.
@@ -5017,7 +5017,7 @@ Files referenced: R4A, R4B and R4C are `util/ad-hoc/2026-10-08_backup-phase-b-ro
 
 ## 2. Tests: fail before, pass after
 
-Evidence from `c2_rekey_mutations.py fail-before` on an `a0ff619c` extraction. The re-key there got only a test-anchor change: its two `CRED` assignments rewritten into the `CRED_DIR` form, same paths, no behaviour change.
+Evidence from `c2_rekey_mutations.py fail-before` on an `a0ff619c` extraction. The re-key there got only a test-anchor change: its two `CRED` assignments rewritten into the `CRED_DIR` form, same paths, no behavior change.
 
 - **Fail on `a0ff619c`:**
   - `test_refuses_an_orphaned_option_or_source_blob` (both subtests). It also shows that without the refusal, the gate fails after the swap.
@@ -5025,7 +5025,7 @@ Evidence from `c2_rekey_mutations.py fail-before` on an `a0ff619c` extraction. T
   - The hand start's NUL case inside `test_password_init_dry_run_runs_the_secret_format_gate`.
   - Both `DryRunHermetic` tests.
   - The updated dry-run sequence and attached-rows tests.
-- **Pass on `a0ff619c`, as expected:** the X24/X25/X26/X40 tests. They pin behaviour that was already there but untested; the mutation kills above are their evidence.
+- **Pass on `a0ff619c`, as expected:** the X24/X25/X26/X40 tests. They pin behavior that was already there but untested; the mutation kills above are their evidence.
 
 ## 3. Check results
 
@@ -5303,7 +5303,7 @@ None.
   - **F22 / F23:** removing the A0 scripts' new `-wal`/`-journal` copy, or copying it under the wrong name, survives. No suite exercises either A0 script.
 - **NIT-5. Survivors of little consequence:**
   - **F14:** `Source` rows at -1/-2 counted as attached. Such rows are unrealistic.
-  - **F21:** `REKEY_CREDSTORE_DIR=""` honoured (`+x`). A real run then exits 2 anyway, so it fails safe.
+  - **F21:** `REKEY_CREDSTORE_DIR=""` honored (`+x`). A real run then exits 2 anyway, so it fails safe.
 - **NIT-6. The evidence scripts copied into `util/ad-hoc/` fail flake8 at 512:**
   - `r4b-bin/offschedule.py` (E401, E702 ×2);
   - `r4c-bin/envfile_attacks.py` (F401);
@@ -5331,7 +5331,7 @@ None.
 ## Unverifiable
 
 - **CI itself.** The branch is local, so the ci-sim run is a simulation by changing the default path.
-- **Behaviour under root.** I could not run the installer's real path or the re-key as root.
+- **Behavior under root.** I could not run the installer's real path or the re-key as root.
 - **Whether the Yamaguchi database holds orphaned rows.** Reading it is forbidden.
 
 ## Slips
@@ -5395,12 +5395,12 @@ None.
 **DEFECT-1 — `export <id>` cannot show "the server's default options", so the check that no `retention-policy` / `keep-time` / `keep-versions` remains there checks nothing. Mechanism VERIFIED from source; impact PLAUSIBLE (what the defaults hold is unknown).**
 
 - **What D says.** D:2733 says to read the edits back with `export <id>`, with "no `retention-policy`, `keep-time` or `keep-versions`, in the job or in the server's default options". A:320 and A:331 remove the three options from the job only.
-- **What export returns.** `GET /backup/{id}/export` serialises `PrepareBackupForExport` (`Connection.cs:204-216`): `Backup`, `Schedule` and `DisplayNames` only.
+- **What export returns.** `GET /backup/{id}/export` serializes `PrepareBackupForExport` (`Connection.cs:204-216`): `Backup`, `Schedule` and `DisplayNames` only.
 - **What a run uses.** The defaults are the `BackupID=-1` rows (`Connection.Settings` → `GetSettings(ANY_BACKUP_ID)`, `Connection.cs:1098-1101`). They join every run through `ApplyOptions(…, GetCommonOptions(…))` (`Runner.cs:818`, `:1584-1590`).
 - **Why it matters.** If the restored root-era database (A0) carries any of the three in its defaults, the first backup's retention pass still runs. It can delete the drill target, and the operator's read-back reports clean. R4B left these defaults "Unverifiable" for the same reason.
 - **Remedy (either):**
   - In step 8, while no server runs, use the same `sqlite3`: `SELECT "Name","Value" FROM "Option" WHERE "BackupID" = -1 AND ltrim("Name",'-') IN ('retention-policy','keep-time','keep-versions');`. Delete any row it finds, keeping a copy.
-  - Or read the effective options with `GET /api/v1/backup/<id>/export-cmdline`. It is Bearer-authorised and built from `GetCommonOptions` (`BackupGet.cs:277-283`, `Runner.cs:640-646`). The API client has no verb for it.
+  - Or read the effective options with `GET /api/v1/backup/<id>/export-cmdline`. It is Bearer-authorized and built from `GetCommonOptions` (`BackupGet.cs:277-283`, `Runner.cs:640-646`). The API client has no verb for it.
 
   In both cases, drop "in the server's default options" from the `export` sentence, and add the defaults to A §6.4 step 11.
 
@@ -5483,7 +5483,7 @@ None.
   - The queued stale task never started, because `StartNextTask` returns while `_isPaused` (`:119`).
   - The schedule's `Time`/`LastRun` are written only in `OnCompletedAsync` (`Scheduler.cs:218-232`), so the job is still overdue after the restart and is queued again.
 - **`paused-until=0` survives:**
-  - `Init` with Ticks 0 → Paused, with the startup-delay timer cancelled (`LiveControls.cs:191-200`).
+  - `Init` with Ticks 0 → Paused, with the startup-delay timer canceled (`LiveControls.cs:191-200`).
   - Line 311 → `LiveControl_StateChanged` → `PausedUntil = EstimatedPauseEnd` = Ticks 0 → saved as `"0"` (`Program.cs:1308`; `ServerSettings.cs:231-240`).
   - The API `pause` with no duration also stores 0 (`ServerState.cs` `ExecutePause` → `Pause(bool)`).
   - `SetAndSaveSetting` has no equality check (`ServerSettings.cs:980-985`), so `SignalSettingsChanged` (`Connection.cs:434-441`) → `Reschedule`.
@@ -5545,7 +5545,7 @@ All five round-5 items are done. The four Phase B suites pass on a simulated hos
 - A symlink is caught before `stat` runs and refused with the word "symlink" in the message.
 - Every message names both forms through one variable, `ENV_MODES_ACCEPTED`: "root:duplicati 0640 or duplicati:duplicati 0600 (O-12 is open; either form is accepted)".
 - The code comment cites O-12 and says the installer does not settle it.
-- One judgement call: I took the modes as exact, so variants such as `root:duplicati 0440` or `duplicati:duplicati 0400` are also refused. Widening is a one-line change if the Overtoad prefers it.
+- One judgment call: I took the modes as exact, so variants such as `root:duplicati 0440` or `duplicati:duplicati 0400` are also refused. Widening is a one-line change if the Overtoad prefers it.
 
 **R5A NIT-2 (Procedure A's second key): FIXED.** The key NOTE now says: "on Procedure A, place the accepted 09-18 key here instead, and a random one at `<cred>.new`, which P0.5b swaps in -- the same command with .new". This matches D step 8 at `9ce2f602`.
 
@@ -5663,7 +5663,7 @@ I did not edit any script. In particular the two A0 scripts (`util/ad-hoc/2026-0
 **F19 (R5A NIT-4): FIXED, test only.** The hand start reads two files, the settings key and the UI password, and its check (`if "\0" in key or "\0" in pw`) already covered both. Only the test was one-sided. `test_password_init_dry_run_runs_the_secret_format_gate` now applies all four bad inputs (edge whitespace, CR, NUL, two lines) to each file in turn.
 
 **F22 and F23 (R5A NIT-4): FIXED.** The new suite stubs `duplicati-cli` and was cheap. It never runs a Duplicati binary, never touches `/usr/lib/duplicati` or `/mnt/Backups`, and needs no `sqlite3` stub because the scripts never call it. For each A0 script it checks:
-- **The F22/F23 behaviour:** `duplicati-cli` sees the main copy and, byte-identical, each `-wal`/`-journal` sibling, beside `--dbpath` under the copy's own name. It sees nothing when the index has none.
+- **The F22/F23 behavior:** `duplicati-cli` sees the main copy and, byte-identical, each `-wal`/`-journal` sibling, beside `--dbpath` under the copy's own name. It sees nothing when the index has none.
 - **Clean-up:** every temporary file is gone afterwards, and the frozen index is never written.
 - **Passphrase:** a value containing `$ & @ # ^` is parsed verbatim, reaches the stub through the environment only, and never appears in argv or the output.
 - **Copy, not original:** `duplicati-cli` gets the copy, never the frozen index. With no index at all, the script exits 2 and `duplicati-cli` does not run.
@@ -5943,7 +5943,7 @@ D's B text (D:2746-2747) and A §6.4 say: queue Repair "with `--dry-run`", "read
 - **A regressed refusal writes into the real home.** If the refusal ever regresses, this test creates a directory in the Overtoad's home and never cleans it up.
 
 **Remedy:**
-- In the script, use `realpath -m` (canonicalise even when components are missing), and refuse if that fails.
+- In the script, use `realpath -m` (canonicalize even when components are missing), and refuse if that fails.
 - In the test, assert a nested nonexistent path (for example `/home/pcalnon/x/y`). With `realpath -m` it then passes on CI too.
 
 **DEFECT-3. Restoring the server-wide defaults "with" the new policy voids D's five/four prediction. Mechanism VERIFIED; exposure PLAUSIBLE (the contents of the `-1` rows are unknown).**
@@ -6079,7 +6079,7 @@ Files referenced: R6 is `util/ad-hoc/2026-10-08_backup-phase-b-round4/R6.md`. D 
 
 ## 1. Finding: R6 DEFECT-2, FIXED
 
-**What I chose: `realpath -m`**, on both the restore path and the Source root. It canonicalises a path whether or not it exists, and resolves every symlink on the part that does exist. `readlink -f` printed nothing when two or more trailing levels were missing, and an empty answer never matched.
+**What I chose: `realpath -m`**, on both the restore path and the Source root. It canonicalizes a path whether or not it exists, and resolves every symlink on the part that does exist. `readlink -f` printed nothing when two or more trailing levels were missing, and an empty answer never matched.
 
 The refusal now reads, in the restore script:
 ```bash
@@ -6392,7 +6392,7 @@ Q01 and Q02 are killed. **The A0 suite now has 17 tests, all passing.** I also k
 
 **Checks**: 17 tests OK; flake8 at 512 and the CodeQL prescreen are both clean.
 
-**Needed elsewhere**: no new CI wiring. In `docs/REFERENCE.md`, the A0 suite bullet can add: "the production default root `/home/pcalnon` is pinned, and a root given through a symlink is canonicalised".
+**Needed elsewhere**: no new CI wiring. In `docs/REFERENCE.md`, the A0 suite bullet can add: "the production default root `/home/pcalnon` is pinned, and a root given through a symlink is canonicalized".
 
 <!-- markdownlint-enable -->
 
@@ -6421,7 +6421,7 @@ Round 7 is folded into D and A, D is regenerated, and every check passes.
 - NIT-2 to NIT-5: fixed by P.
 - NIT-6 and NIT-7: fixed by you.
 - It states that no eighth round ran because round 7 found no DEFECT.
-- I re-labelled the earlier A0 test counts, which read as current, as point-in-time: Round 5's "Suite counts now" now says "at round 5" with "(17 since round 7)" beside the 11, and Round 6's 15 now reads "15 tests then; 17 since round 7".
+- I re-labeled the earlier A0 test counts, which read as current, as point-in-time: Round 5's "Suite counts now" now says "at round 5" with "(17 since round 7)" beside the 11, and Round 6's 15 now reads "15 tests then; 17 since round 7".
 
 **Checks**
 - **Clearing script:** applied 79; a second run says "no change"; `--check` gives "0 staged, 14 already current".
