@@ -32,11 +32,14 @@ context. Words are matched whole and case-insensitively, splitting on every non-
 case (behaviour/Behaviour/BEHAVIOUR -> behavior/Behavior/BEHAVIOR).
 
 Each file is first laid out the way CommonMark reads it (layout_of): YAML front matter (a first line of `---`, YAML,
-then `---` or `...`; anything else is a thematic break), fenced code at any indentation (so inside list items) and
-inside blockquotes (a closing fence carries no info string), indented code blocks, HTML comments and <pre> blocks that
-span lines, ATX and setext headings, and the paragraph-like blocks over which code spans, quotations and printed
-phrases are found, so that one wrapping a line is still seen. Every hit is then classified by where it sits, because
-a blind substitution corrupts code, links and quotations:
+then `---` or `...`; anything else is a thematic break), blockquotes, list items (each tracked by its content
+indent), fenced code inside either (a closing fence carries no info string and sits at most 3 spaces in from its
+container), indented code blocks (inside list items too), HTML comments (one opened inside a paragraph must close in
+it) and <pre> blocks that span lines, ATX and setext headings (inside list items too), and the paragraph-like blocks
+over which code spans, quotations and printed phrases are found, so that one wrapping a line is still seen.
+util/ad-hoc/2026-11-29_british_spelling_sweep_layout_oracle.py compares that layout with markdown-it-py's, line by
+line. Every hit is then classified by where it sits, because a blind substitution corrupts code, links and
+quotations:
 
   fence, indented, frontmatter, code, url,  -- EXCLUDED: never converted (fenced and indented code, code spans and
   html, identifier, name                       <code>/<pre> content, link targets, tags and HTML comments, YAML front
@@ -60,8 +63,9 @@ Usage:
 
 `--include` takes path prefixes (`docs/`, `notes/`, `README.md`); a file is in scope when its path equals or starts
 with one, and never when it is under ALWAYS_EXCLUDED. `apply` writes DIR/changes.tsv (every conversion),
-DIR/review.tsv (every hit a reader must check: quoted, word-review, ALL-CAPS, names, slugs, indented code and HTML
-comments, with the decision taken, why, and the quotation or note), DIR/anchors.tsv (moved anchors, and every link to
+DIR/review.tsv (every hit a reader must check: quoted, word-review, ALL-CAPS, names, slugs, indented code, HTML
+comments, and fenced lines whose fence names no language or a prose one, with the decision taken, why, and the
+quotation or note), DIR/anchors.tsv (moved anchors, and every link to
 one with what was done to it), and DIR/manifest.tsv (sha256 of each changed file before and after). A --decisions TSV
 (columns: path, line_key, word, occurrence, decision, reason; decision `convert` or `keep`) overrides the rule-based
 decision for one hit. line_key hashes the line with every mapped word in its American form, and occurrence counts
@@ -84,6 +88,20 @@ read as prose (layout_of); reference definitions, titled links, <a href> and abs
 that is unclosed or a thematic break (front_matter_end); lowercase slugs (slug_note); literal_cancel keeping prose
 that merely sits near a status word; analyses_role reading one line and across a sentence end. Also: PROPER_NAMES,
 NAME_PRONE, and the -isable, -tre, -bre, -ant and -ence endings of the suspects pass (counterpart_suspects).
+
+Holes closed later on 2026-11-29, found by part 2's misses review (listed in
+prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_american-spelling-sweep-part-2-landed-parts-3-4-next.md),
+each pinned by util/ad-hoc/2026-11-29_british_spelling_sweep_hole_checks.py: indented code inside list items read as
+prose; a fence opened on a list-marker line missed, its closer opening a phantom fence; a closing fence 4 or more
+spaces in from its container closing the fence; a mid-line `<!--` closed by any later `-->` in the file (a mermaid
+arrow); footnote definitions read as link definitions (URL_RES, LINK_REF_RES); headings inside list items, and a
+setext heading after a list, never anchored; scan predicting an anchor move from a code span that apply leaves; fence
+hits listed nowhere (prose_fence). Replacing the list heuristic with list items' content indents also fixed: a fence
+opener 4 or more spaces in from its item during a paragraph (continuation text, so an inline code span), a line
+outdented from its item (it ends the item's fence), a `> ```` line inside an unquoted fence (fence text), and
+indented code after an HTML block. Still open: weak identifier signals (a typed `--` dash, L2-regularised,
+here.Behaviour) keep prose, with no instance in any area on 2026-11-29; and notes/requirements/id_assignments.yaml
+keeps "catalogue" and "catalogued" where its Markdown views now read "catalog" and "cataloged" (data; an owner's call).
 """
 
 from __future__ import annotations
@@ -183,8 +201,13 @@ KNOWN_CODE_WORDS = {"EQUALISE"}
 EXCLUDED = ("fence", "indented", "frontmatter", "code", "url", "html", "identifier", "name")
 REVIEW = ("quoted", "heading", "word-review")
 UNDECIDED = "UNDECIDED"
+# A fence whose info string names no language, or names prose, may hold juniper-ml's own writing (a handoff's
+# paste-ready goal, replacement text a review proposed, an annotation): its hits stay excluded, but review.tsv lists
+# them so a reader decides each one (a --decisions row converts it), as part 2 did for four such blocks in notes/.
+PROSE_FENCE_INFOS = frozenset({"", "text", "txt", "plain", "plaintext", "markdown", "md", "none"})
 
 BQ_PREFIX_RE = re.compile(r"^(?:[ ]{0,3}>[ ]?)+")
+BQ_ONE_RE = re.compile(r"[ ]{0,3}>[ ]?")  # .match(): one blockquote marker
 FENCE_RE = re.compile(r"^(\s*)(`{3,}|~{3,})(.*)")  # an opening fence, at any indentation (a list item indents one)
 FENCE_CLOSE_RE = re.compile(r"^\s*(`{3,}|~{3,})\s*$")  # a closing fence carries no info string
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}(?!\S)")
@@ -192,15 +215,22 @@ SETEXT_RE = re.compile(r"^\s{0,3}(?:=+|-+)\s*$")
 THEMATIC_RE = re.compile(r"^\s{0,3}(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$")
 LIST_MARKER_RE = re.compile(r"^\s*(?:[-*+]|\d{1,9}[.)])(?!\S)")
 LIST_MARKER_ONLY_RE = re.compile(r"(?:[-*+]|\d{1,9}[.)])")  # .fullmatch(): a list marker and nothing else
+# Matched on a line's block text: what follows its container's indentation (layout_of, block_start).
+LIST_ITEM_RE = re.compile(r"([-*+]|\d{1,9}[.)])(?=[ \t]|\Z)")  # .match(): a list marker
+FENCE_OPEN_RE = re.compile(r"(`{3,}|~{3,})(.*)")  # .match(): an opening fence (FENCE_RE allows any indentation)
+HTML_BLOCK_RE = re.compile(r"<!--|<pre(?=[\s>]|\Z)", re.I)  # .match(): an HTML comment or <pre> block
 TABLE_ROW_RE = re.compile(r"^\s*\|")
+# A line that ends the paragraph above it, which an inline HTML comment must close inside (layout_of).
+PARAGRAPH_STOP_RES = (FENCE_RE, HEADING_RE, THEMATIC_RE, SETEXT_RE, LIST_MARKER_RE, TABLE_ROW_RE)
 YAML_KEY_RE = re.compile(r"""[A-Za-z0-9_"'][^:]*:(?!\S)""")  # .match(): a `key:` line
 YAML_LINE_RE = re.compile(r"""\s+\S|-\s|[A-Za-z0-9_"'][^:]*:(?!\S)""")  # .match(): a key, a list item, a continuation
 BACKTICK_RUN_RE = re.compile(r"`+")
 CODE_TAG_RE = re.compile(r"<(code|kbd|samp|tt)\b[^>]*>.*?</\1\s*>", re.I | re.S)
 HTML_OPEN_RE = re.compile(r"<!--|<pre(?=[\s>])", re.I)
 PRE_CLOSE_RE = re.compile(r"</pre\s*>", re.I)
-# Link targets, autolinks, bare URLs and reference definitions; none may cross a line end.
-URL_RES = (re.compile(r"\]\([^)\n]*\)"), re.compile(r"<https?://[^>\n]+>"), re.compile(r"https?://[^\s)>\]]+"), re.compile(r"^[ ]{0,3}\[[^\]\n]+\]:[ \t]*\S+", re.M))
+# Link targets, autolinks, bare URLs and reference definitions; none may cross a line end. A label opening with `^`
+# is a GFM footnote definition, whose text is prose, not a link destination.
+URL_RES = (re.compile(r"\]\([^)\n]*\)"), re.compile(r"<https?://[^>\n]+>"), re.compile(r"https?://[^\s)>\]]+"), re.compile(r"^[ ]{0,3}\[(?!\^)[^\]\n]+\]:[ \t]*\S+", re.M))
 HTML_RE = re.compile(r"</?[A-Za-z][^>\n]*>")
 QUOTED_RES = (re.compile(r'"[^"]*"'), re.compile("“[^”]*”"))  # found over a whole block, so a quotation may wrap
 SINGLE_QUOTED_RES = (
@@ -222,7 +252,7 @@ LINK_TARGET_RE = re.compile(r"\]\(\s*<?([^)#\s>]*)#([^)\s>\"']+)")  # an inline 
 GITHUB_FILE_RE = re.compile(r"https?://github\.com/pcalnon/juniper-ml/(?:blob|tree)/([^/\s]+)/([^#\s)>\]\"']+)")
 LINK_REF_RES = (
     LINK_TARGET_RE,
-    re.compile(r"^[ ]{0,3}\[[^\]\n]+\]:[ \t]*<?([^\s#>]*)#([^\s>\"']+)", re.M),  # a reference definition [x]: t#a
+    re.compile(r"^[ ]{0,3}\[(?!\^)[^\]\n]+\]:[ \t]*<?([^\s#>]*)#([^\s>\"']+)", re.M),  # a reference definition [x]: t#a (not a footnote)
     re.compile(r"""\bhref\s*=\s*["']([^"'#\s]*)#([^"'\s]+)""", re.I),  # <a href="t#a">
     re.compile(r"(?<![(<\"'=])(https?://github\.com/pcalnon/juniper-ml/(?:blob|tree)/[^/\s]+/[^#\s)>\]\"']+)#([A-Za-z0-9_-]+)"),  # a bare URL
 )
@@ -391,6 +421,12 @@ def identifier_like(chunk: str) -> bool:
     return "/" in chunk and path_like(chunk)
 
 
+def prose_fence(detail: str) -> bool:
+    """True for a fence hit whose detail (```info) names no language, or a prose one (PROSE_FENCE_INFOS)."""
+    words = detail[3:].split()
+    return (words[0].lower() if words else "") in PROSE_FENCE_INFOS
+
+
 def path_like(chunk: str) -> bool:
     return bool(PATH_START_RE.match(chunk) or chunk.endswith("/") or PATH_EXT_RE.search(chunk) or PATH_ROOT_RE.match(chunk))
 
@@ -533,7 +569,12 @@ class Layout:
         self.ctx: list[str | None] = [None] * n  # "frontmatter", "fence" or "indented" for a whole line
         self.partial: dict[int, list[tuple[int, int, str]]] = collections.defaultdict(list)  # HTML comments, <pre>
         self.tree_from: dict[int, int] = {}  # inside a fence: where a tree diagram's "# comment" prose starts
-        self.in_list: list[bool] = [False] * n
+        self.fence_info: dict[int, str] = {}  # a fenced line (opener and closer too): its fence's info string
+        self.in_list: list[bool] = [False] * n  # the line sits inside a list item (it opens or continues one)
+        self.item_text: dict[int, str] = {}  # a line that opens a list item: its text after the marker(s)
+        self.atx: dict[int, str] = {}  # an ATX heading line, in or out of a list item: its text from the first #
+        self.underlines: set[int] = set()  # a setext underline: the paragraph above it, in its container, is a heading
+        self.breaks: set[int] = set()  # a thematic break
         self.blocks: list[list[int]] = []  # runs of lines a span may cross: a paragraph, one table row, one heading
         self.headings: list[tuple[int, str]] = []  # (first line, raw heading text), ATX and setext, in order
         self.heading_lines: set[int] = set()
@@ -561,9 +602,67 @@ def fully_covered(parts, line: str) -> bool:
     return all(covered[k] or line[k].isspace() for k in range(len(line)))
 
 
+def strip_quotes(line: str, n: int) -> str:
+    """`line` with its first n blockquote markers removed (each with up to 3 spaces before it and 1 after): a fence
+    opened inside a blockquote reads its lines inside that blockquote only, so a `>` deeper in is the fence's text."""
+    for _ in range(n):
+        m = BQ_ONE_RE.match(line)
+        if m is None:
+            break
+        line = line[m.end():]
+    return line
+
+
+def list_item_at(text: str, col: int) -> tuple[int, str, bool, str] | None:
+    """The list item a line opens when its block text `text`, starting at column `col` (tabs expanded), begins with
+    a list marker: (the item's content indent, its first line's text, whether that text is indented code, the
+    marker), or None. Text five or more spaces past the marker is indented code, and the content indent is then one
+    space past the marker, as it is for an empty item (CommonMark's list-item rules)."""
+    m = LIST_ITEM_RE.match(text)
+    if m is None or THEMATIC_RE.match(text):
+        return None
+    after = text[m.end():]
+    body = after.lstrip(" ")
+    spaces = len(after) - len(body)
+    end = col + m.end()
+    if not body:
+        return end + 1, "", False, m.group(1)
+    if spaces >= 5:
+        return end + 1, after[1:], True, m.group(1)
+    return end + spaces, body, False, m.group(1)
+
+
+def block_start(text: str, para_open: bool, same_container: bool) -> str | None:
+    """The block a line's text opens, read after its container's indentation (so only when that leaves at most 3
+    spaces): fence, underline, break, heading, item or html; None is paragraph text. With a paragraph open in the
+    same container, a setext underline makes it a heading, and a list item interrupts it only as a bullet or a list
+    starting at 1, and only when not empty. A line its paragraph's container does not reach is lazy paragraph text
+    unless it opens one of these."""
+    opener = FENCE_OPEN_RE.match(text)
+    if opener and not (opener.group(1)[0] == "`" and "`" in opener.group(2)):
+        return "fence"
+    interrupting = para_open and same_container
+    if interrupting and SETEXT_RE.match(text):
+        return "underline"
+    if THEMATIC_RE.match(text):
+        return "break"
+    if HEADING_RE.match(text):
+        return "heading"
+    item = list_item_at(text, 0)
+    if item is not None and (not interrupting or (item[1] and (item[3] in ("-", "*", "+") or int(item[3][:-1]) == 1))):
+        return "item"
+    if HTML_BLOCK_RE.match(text):
+        return "html"
+    return None
+
+
 def layout_of(lines: list[str]) -> Layout:
-    """Lay a Markdown file out the way CommonMark reads it: close enough for this sweep, and where it is unsure
-    (a fence at any indentation), on the side of calling text code."""
+    """Lay a Markdown file out the way CommonMark reads it, close enough for this sweep: YAML front matter;
+    blockquotes; list items, each tracked by its content indent, so that a fence, indented code or a heading inside
+    one is read relative to it; fenced code (closed at most 3 spaces in from its container, by a fence with no info
+    string) and indented code; HTML comments and <pre> blocks (a comment opened inside a paragraph must close in it);
+    ATX and setext headings; thematic breaks; and the paragraph-like blocks over which a span may cross a line end.
+    util/ad-hoc/2026-11-29_british_spelling_sweep_layout_oracle.py compares the result with markdown-it-py's."""
     lay = Layout(len(lines))
     first = 0
     fm_end = front_matter_end(lines)
@@ -571,68 +670,138 @@ def layout_of(lines: list[str]) -> Layout:
         for i in range(fm_end + 1):
             lay.ctx[i] = "frontmatter"
         first = fm_end + 1
-    fence = None  # (character, length, blockquote depth) of the open fence
-    html_state = None  # an HTML comment or <pre> block an earlier line left open
-    list_active = indented = False
-    prev = "start"
     full = "\n".join(lines)
     line_offsets = [0]
     for ln in lines[:-1]:
         line_offsets.append(line_offsets[-1] + len(ln) + 1)
+    items: dict[int, list[int]] = collections.defaultdict(list)  # per blockquote depth: each open item's content indent
+    fence = None  # (character, length, blockquote depth, its container's indent, info string) of the open fence
+    html_state = None  # an HTML comment or <pre> block an earlier line left open
+    html_block = False  # that comment opened a block (a line's text starts with it), not inside a paragraph
+    indented = None  # the indent of the container an open indented code block sits in
+    prev = "start"  # "para" while a paragraph is open; otherwise what the last block was
+    prev_depth = 0
 
-    def closes(i: int):
+    def paragraph_end(i: int) -> int:
+        """Where the paragraph holding line i ends, as an offset in `full`: before the next line that is blank,
+        changes blockquote depth, or opens a fence, a heading, a break, a list item or a table row. A heading line
+        or a table row holds its own inline text."""
+        depth, content = split_quote_prefix(lines[i])
+        j = i + 1
+        if not (TABLE_ROW_RE.match(content) or HEADING_RE.match(content)):
+            while j < len(lines):
+                d, c = split_quote_prefix(lines[j])
+                if d != depth or not c.strip() or any(rx.match(c) for rx in PARAGRAPH_STOP_RES):
+                    break
+                j += 1
+        return line_offsets[j - 1] + len(lines[j - 1])
+
+    def closes(i: int, block_col: int | None):
+        """html_scan's test of an opener on line i: whether anything closes it. A comment that opens a block (at
+        `block_col`) is an HTML block, which ends at the first later `-->` whatever lies between; any other is inline
+        and must close inside its paragraph, so a mermaid arrow further on cannot close it."""
         def closed_later(col: int, kind: str) -> bool:
             at = line_offsets[i] + col
-            return full.find("-->", at + 4) != -1 if kind == "comment" else PRE_CLOSE_RE.search(full, at) is not None
+            if kind != "comment":
+                return PRE_CLOSE_RE.search(full, at) is not None
+            if col == block_col:
+                return full.find("-->", at + 4) != -1
+            return full.find("-->", at + 4, paragraph_end(i)) != -1
         return closed_later
+
+    def read(i: int, line: str, depth: int, content: str, stack: list[int]) -> None:
+        nonlocal fence, html_state, html_block, indented, prev
+        if fence is not None:
+            inner = strip_quotes(line, fence[2])
+            if fence[2] and depth < fence[2]:
+                fence = None  # the blockquote that held the fence ended, and the fence with it
+            elif inner.strip() and indent_width(inner) < fence[3]:
+                fence = None  # a line indented less than its list item's content ends the item, and the fence
+            else:
+                lay.ctx[i] = "fence"
+                lay.fence_info[i] = fence[4]
+                close = FENCE_CLOSE_RE.match(inner)
+                if close and close.group(1)[0] == fence[0] and len(close.group(1)) >= fence[1] and indent_width(inner) - fence[3] <= 3:
+                    fence = None
+                elif any(g in line for g in TREE_GLYPHS) and " # " in line:
+                    lay.tree_from[i] = line.index(" # ") + 3
+                prev = "fence"
+                return
+        if html_state is not None:
+            html_state = html_scan(line, html_state, lay.partial[i], closes(i, None))
+            prev = "html" if html_block else "para"  # an HTML block holds no paragraph; an inline comment's does
+            return
+        if not content.strip():
+            prev = "blank"
+            return
+        width = indent_width(content)
+        if indented is not None and width >= indented + 4:
+            lay.ctx[i] = "indented"
+            prev = "indented"
+            return
+        indented = None
+        k = len(stack)
+        while k and width < stack[k - 1]:
+            k -= 1
+        base = stack[k - 1] if k else 0
+        text = content.expandtabs(4)[base:].lstrip(" ")
+        rel = width - base
+        start = block_start(text, prev == "para", k == len(stack)) if rel <= 3 else None
+        if prev == "para" and start is None:
+            # Paragraph continuation text (lazy when it reaches fewer items than are open): every item stays open.
+            html_state = html_scan(line, None, lay.partial[i], closes(i, None))
+            html_block = False
+            return
+        del stack[k:]  # the line closes the list items its indentation does not reach
+        if rel >= 4:
+            indented = base  # indented code: it cannot interrupt a paragraph, so that is continuation text above
+            lay.ctx[i] = "indented"
+            prev = "indented"
+            return
+        col, code_first = width, False
+        while start == "item":
+            offset, text, code_first, _marker = list_item_at(text, col)
+            stack.append(offset)
+            col = offset
+            lay.item_text[i] = text
+            start = None if code_first or not text else block_start(text, False, True)
+        if code_first:
+            indented = stack[-1]  # the item opens with indented code
+            lay.ctx[i] = "indented"
+            prev = "indented"
+            return
+        if i in lay.item_text and not text:
+            prev = "start"  # an empty list item: nothing is open in it yet
+            return
+        if start == "fence":
+            m = FENCE_OPEN_RE.match(text)
+            fence = (m.group(1)[0], len(m.group(1)), depth, stack[-1] if stack else 0, m.group(2).strip())
+            lay.ctx[i] = "fence"
+            lay.fence_info[i] = fence[4]
+            prev = "fence"
+            return
+        if start in ("underline", "break"):
+            (lay.underlines if start == "underline" else lay.breaks).add(i)
+            prev = "heading"
+            return
+        block_col = line.find("<", len(line) - len(content)) if start == "html" else None
+        html_state = html_scan(line, None, lay.partial[i], closes(i, block_col))
+        html_block = start == "html"
+        if start == "heading":
+            lay.atx[i] = text
+        prev = start if start in ("html", "heading") else "para"
 
     for i in range(first, len(lines)):
         line = lines[i]
         depth, content = split_quote_prefix(line)
-        if fence is not None and fence[2] and depth < fence[2]:
-            fence = None  # the blockquote that held the fence ended, and the fence with it
-        if fence is not None:
-            lay.ctx[i] = "fence"
-            close = FENCE_CLOSE_RE.match(content)
-            if close and close.group(1)[0] == fence[0] and len(close.group(1)) >= fence[1]:
-                fence = None
-            elif any(g in line for g in TREE_GLYPHS) and " # " in line:
-                lay.tree_from[i] = line.index(" # ") + 3
-            prev = "fence"
-            continue
-        carried = html_state is not None
-        if carried:
-            html_state = html_scan(line, html_state, lay.partial[i], closes(i))
-            if html_state is not None:
-                prev = "other"
-                continue
-        if not content.strip():
-            prev = "blank"
-            continue
-        width = indent_width(content)
-        if indented and width >= 4:
-            lay.ctx[i] = "indented"
-            continue
-        indented = False
-        if width >= 4 and not list_active and not carried and prev in ("start", "blank", "heading", "fence"):
-            indented = True  # an indented code block: it cannot interrupt a paragraph, and a list item's is its text
-            lay.ctx[i] = "indented"
-            continue
-        opener = FENCE_RE.match(content)
-        if opener and not (opener.group(2)[0] == "`" and "`" in opener.group(3)):
-            fence = (opener.group(2)[0], len(opener.group(2)), depth)
-            lay.ctx[i] = "fence"
-            prev = "fence"
-            continue
-        if not carried:
-            html_state = html_scan(line, None, lay.partial[i], closes(i))
-        is_heading = bool(HEADING_RE.match(content))
-        if LIST_MARKER_RE.match(content) and not THEMATIC_RE.match(content):
-            list_active = True
-        elif is_heading or THEMATIC_RE.match(content) or (prev == "blank" and width < 2):
-            list_active = False
-        lay.in_list[i] = list_active
-        prev = "heading" if is_heading else "para"
+        if depth < prev_depth:
+            for d in [d for d in items if d > depth]:
+                del items[d]  # a blockquote that ended took its list items with it
+        elif depth > prev_depth and fence is None and html_state is None:
+            prev = "start"  # a blockquote opened: nothing is open inside it yet
+        prev_depth = depth
+        read(i, line, depth, content, items[depth])
+        lay.in_list[i] = bool(items[depth])
 
     block: list[int] = []
     kind, block_depth = "", 0
@@ -643,19 +812,17 @@ def layout_of(lines: list[str]) -> Layout:
                 lay.blocks.append(block)
             block = []
             continue
-        if SETEXT_RE.match(content) or THEMATIC_RE.match(content):
-            setext = (SETEXT_RE.match(content) and block and kind == "para" and block_depth == depth
-                      and not lay.in_list[block[0]] and not LIST_MARKER_RE.match(split_quote_prefix(lines[block[0]])[1]))
-            if setext:
-                lay.headings.append((block[0], "\n".join(split_quote_prefix(lines[j])[1].strip() for j in block)))
+        if i in lay.underlines or i in lay.breaks:
+            if i in lay.underlines and block and kind == "para" and block_depth == depth:
+                lay.headings.append((block[0], "\n".join(lay.item_text.get(j, split_quote_prefix(lines[j])[1]).strip() for j in block)))
                 lay.heading_lines.update(block)
             if block:
                 lay.blocks.append(block)
             block = []  # the underline, or a thematic break, holds no words
             continue
-        atx = bool(HEADING_RE.match(content))
+        atx = i in lay.atx
         row = bool(TABLE_ROW_RE.match(content))
-        if not block or atx or row or LIST_MARKER_RE.match(content) or kind in ("atx", "row") or depth != block_depth:
+        if not block or atx or row or i in lay.item_text or kind in ("atx", "row") or depth != block_depth:
             if block:
                 lay.blocks.append(block)
             block = []
@@ -663,7 +830,7 @@ def layout_of(lines: list[str]) -> Layout:
             block_depth = depth
         block.append(i)
         if atx:
-            lay.headings.append((i, content))
+            lay.headings.append((i, lay.atx[i]))
             lay.heading_lines.add(i)
     if block:
         lay.blocks.append(block)
@@ -916,6 +1083,8 @@ def classify_lines(lines: list[str], mapping: dict[str, str], corpus: Corpus | N
             detail, around = "", ("", "")
             if whole and not (tree_from is not None and start >= tree_from):
                 ctx = whole
+                if whole == "fence":
+                    detail = "```" + lay.fence_info.get(idx, "")
             elif span_at(line_spans, "code", start):
                 ctx, detail = "code", span_at(line_spans, "code", start)[3]
             elif span_at(line_spans, "url", start):
@@ -1240,7 +1409,8 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
             if caps and decision == "convert":
                 reason = f"{reason}; ALL-CAPS ({'code also uses ' + word if word in literals else 'not in code'})"
             listed = (caps or ctx in ("quoted", "word-review", "indented", "name") or (word.lower() in REVIEW_WORDS and ctx not in EXCLUDED)
-                      or (ctx == "html" and hit.detail == "HTML comment") or (ctx in ("identifier", "prose") and hit.detail))
+                      or (ctx == "html" and hit.detail == "HTML comment") or (ctx in ("identifier", "prose") and hit.detail)
+                      or (ctx == "fence" and prose_fence(hit.detail)))
             if listed:
                 reviews.append((path, idx + 1, key[1], word, key[3], american, ctx, decision, reason, lines[idx].strip()[:240], hit.detail[:300].replace("\n", " ").replace("\t", " ")))
             if decision == "convert":
@@ -1421,6 +1591,7 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
     suspect_files: dict[str, set] = collections.defaultdict(set)
     words: collections.Counter = collections.Counter()
     sources: dict = {}
+    converts: dict[str, dict[int, list]] = collections.defaultdict(lambda: collections.defaultdict(list))
     for path in files:
         try:
             with (repo / path).open(encoding="utf-8") as fh:
@@ -1436,6 +1607,8 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
             if key in decisions:
                 decision, reason = decisions[key][0], f"decided: {decisions[key][1]}"
             rows.append((path, hit.idx + 1, hit.start + 1, hit.word, hit.american, hit.ctx, decision, lines[hit.idx], key[1], key[3], reason, hit.detail))
+            if decision == "convert":
+                converts[path][hit.idx].append((hit.start, hit.word, hit.american))
         file_words: collections.Counter = collections.Counter()
         s = suspects_in(text, mapping, file_words)
         suspects.update(s)
@@ -1451,8 +1624,10 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
     anchors = {}
     for path, text in texts.items():
         lines = text.split("\n")
-        lay = layout_of(lines)
-        conv = [americanized(ln, mapping) if i in lay.heading_lines else ln for i, ln in enumerate(lines)]
+        conv = list(lines)  # the file as apply would write it: only the hits it converts (no code span in a heading)
+        for i, found in converts[path].items():
+            for start, word, american in sorted(found, reverse=True):
+                conv[i] = conv[i][:start] + american + conv[i][start + len(word):]
         for (i, a_old), (_j, a_new) in zip(heading_anchors(lines), heading_anchors(conv)):
             if a_old != a_new:
                 anchors[(path, a_old)] = (a_new, i + 1)

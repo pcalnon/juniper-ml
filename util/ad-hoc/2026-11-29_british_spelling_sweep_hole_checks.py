@@ -10,13 +10,16 @@ Status: ad-hoc — investigation (a read-only check: imports the sweep tool, cha
 Retire when: RETAINED — ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: the sweep tool's docstring (the holes it lists); the part-1 handoff,
          prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_american-spelling-sweep-part-1-landed-tool-holes-and-parts-2-4-next.md,
-         § "The tool's open holes", which names each hole's real instances
+         § "The tool's open holes", which names each hole's real instances; the part-2 handoff,
+         prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_american-spelling-sweep-part-2-landed-parts-3-4-next.md,
+         whose holes A to E (part 2's misses review) the cases named "A" to "E" pin
 
 Each check is a synthetic Markdown snippet shaped like one hole's real instance, because the real lines change as
 the sweep converts them. A check names a word, its occurrence in the snippet, and the context and decision the tool
-must give it (classify_lines, then rule_decision); a few check a helper directly (slug, link_anchor_refs,
-front_matter_end, the suspects pass). The verbatim-quotation check reads tests/test_service_fork_drift.py through
-the tool's Corpus, so it runs against this checkout.
+must give it (classify_lines, then rule_decision); a few check a helper directly (slug, heading_anchors,
+link_anchor_refs, front_matter_end, prose_fence, the suspects pass). The verbatim-quotation check reads
+tests/test_service_fork_drift.py through the tool's Corpus, so it runs against this checkout. Every check added for
+part 2's holes fails against the tool as it stood at juniper-ml 709369cc, or pins behavior the fix had to keep.
 
 Usage:
     python3 util/ad-hoc/2026-11-29_british_spelling_sweep_hole_checks.py --gb-dict PATH
@@ -91,6 +94,34 @@ CASES = [
     ("names Grey mid-sentence is undecided", "as Jane Grey wrote in the review\n", "Grey", 1, "word-review", "keep"),
     ("names Grey opening a sentence converts", "Grey cells mean no data.\n", "Grey", 1, "prose", "convert"),
     ("headings setext heading", "The Behaviour Section\n---------------------\n\ntext\n", "Behaviour", 1, "heading", "convert"),
+    # Part 2's misses review (2026-11-29): holes A to E and the layout cases found while closing them.
+    ("A indented code in a list item", "- **The checker is FINAL**\n\n      run --the-behaviour flag\n\n  Prose behaviour.\n", "behaviour", 1, "indented", "keep"),
+    ("A the item's text after its code is prose", "- **The checker is FINAL**\n\n      run --the-behaviour flag\n\n  Prose behaviour.\n", "behaviour", 2, "prose", "convert"),
+    ("A an item's over-indented continuation is prose", "- the item\n      and the behaviour continues it\n", "behaviour", 1, "prose", "convert"),
+    ("A an item that opens with indented code", "-     the behaviour in code\n  Prose behaviour.\n", "behaviour", 1, "indented", "keep"),
+    ("A an item that opens with indented code: its text", "-     the behaviour in code\n  Prose behaviour.\n", "behaviour", 2, "prose", "convert"),
+    ("A indented code in a nested item", "- outer\n  - inner\n\n        the behaviour in code\n", "behaviour", 1, "indented", "keep"),
+    ("A indented code under an empty item", "-\n      the behaviour in code\n", "behaviour", 1, "indented", "keep"),
+    ("B a fence opened on a list-marker line", "- ```bash\n  echo the behaviour\n  ```\n\nThe behaviour after the list.\n\nMore prose behaviour.\n", "behaviour", 1, "fence", "keep"),
+    ("B its closer opens no phantom fence", "- ```bash\n  echo the behaviour\n  ```\n\nThe behaviour after the list.\n\nMore prose behaviour.\n", "behaviour", 2, "prose", "convert"),
+    ("B the prose after that", "- ```bash\n  echo the behaviour\n  ```\n\nThe behaviour after the list.\n\nMore prose behaviour.\n", "behaviour", 3, "prose", "convert"),
+    ("C a closer 4 spaces in is fence text", "```text\ncode\n    ```\ncode behaviour\n```\n\nProse behaviour after.\n\nMore prose behaviour.\n", "behaviour", 1, "fence", "keep"),
+    ("C the real closer ends the fence", "```text\ncode\n    ```\ncode behaviour\n```\n\nProse behaviour after.\n\nMore prose behaviour.\n", "behaviour", 2, "prose", "convert"),
+    ("C a closer is measured from its list item", "- x\n\n  ```text\n  code\n      ```\n  the behaviour\n  ```\n\nafter, the behaviour\n", "behaviour", 1, "fence", "keep"),
+    ("C ... and the item's own closer ends it", "- x\n\n  ```text\n  code\n      ```\n  the behaviour\n  ```\n\nafter, the behaviour\n", "behaviour", 2, "prose", "convert"),
+    ("C' a fence 4 past its item during a paragraph is a code span", "1. Step one:\n       ```bash\n       echo the behaviour\n       ```\n   The behaviour after.\n", "behaviour", 1, "code", "keep"),
+    ("C' ... and the text after it is prose", "1. Step one:\n       ```bash\n       echo the behaviour\n       ```\n   The behaviour after.\n", "behaviour", 2, "prose", "convert"),
+    ("C' a line outdented from its item ends the item's fence", "1. Run:\n   ```bash\nthe behaviour\n   ```\n", "behaviour", 1, "prose", "convert"),
+    ("C' a quoted closer inside a fence is fence text", "```markdown\n> ```bash\n> the behaviour\n> ```\n```\n\nthe behaviour after\n", "behaviour", 1, "fence", "keep"),
+    ("C' ... and the real closer ends the fence", "```markdown\n> ```bash\n> the behaviour\n> ```\n```\n\nthe behaviour after\n", "behaviour", 2, "prose", "convert"),
+    ("D a mid-line <!-- closed only past its paragraph is text", "Use a marker like <!-- to hide text.\n\nThe behaviour of this paragraph.\n\n```mermaid\nA --> B\n```\n", "behaviour", 1, "prose", "convert"),
+    ("D an inline comment that wraps inside its paragraph", "text <!-- the behaviour\nof it --> and more\n", "behaviour", 1, "html", "keep"),
+    ("D an HTML block comment spans a blank line", "<!-- the behaviour\n\nstill the behaviour -->\n\nprose behaviour\n", "behaviour", 2, "html", "keep"),
+    ("D ... and the prose after it converts", "<!-- the behaviour\n\nstill the behaviour -->\n\nprose behaviour\n", "behaviour", 3, "prose", "convert"),
+    ("D indented code may follow an HTML block", "<!-- c -->\n    the behaviour in code\n", "behaviour", 1, "indented", "keep"),
+    ("E a footnote definition's text is prose", "[^1]: Behaviour is defined in the spec.\n", "Behaviour", 1, "prose", "convert"),
+    ("E a reference definition's destination is a url", "[ref]: https://example.com/behaviour\n", "behaviour", 1, "url", "keep"),
+    ("headings ATX inside a list item", "- ## The Behaviour Section\n", "Behaviour", 1, "heading", "convert"),
 ]
 
 
@@ -162,6 +193,25 @@ def main(argv: list[str] | None = None) -> int:
     check("hole 10 setext + ATX repeat", anchors == [(0, "the-behaviour-section"), (3, "the-behaviour-section-1")], str(anchors))
     s = tool.slug("## See [the behaviour](foo.md) and <b>more</b> _now_ with `max_epochs` ##")
     check("hole 10 slug of a heading with a link, HTML, emphasis and code", s == "see-the-behaviour-and-more-now-with-max_epochs", s)
+
+    # Headings inside list items (part 2's misses review, D8): GitHub anchors them, so their moves must be seen; an
+    # underline outdented from the item is a thematic break after the list, not a heading.
+    for lines, want in (
+        (["- ## The Behaviour Section"], [(0, "the-behaviour-section")]),
+        (["1. ### Colour Rules"], [(0, "colour-rules")]),
+        (["- The Behaviour", "  ---"], [(0, "the-behaviour")]),
+        (["- The Behaviour", "---"], []),
+        (["- a list", "", "  #19 resolve the output", "  ------"], [(2, "19-resolve-the-output")]),
+    ):
+        anchors = tool.heading_anchors(lines)
+        check(f"headings in list items {lines!r}", anchors == want, str(anchors))
+
+    # Fence hits carry their fence's info string, and those of a fence naming no language or a prose one are listed
+    # for a reader (part 2's misses review, D2: four such blocks held juniper-ml prose that ruling 4 converts).
+    lines = ["```text", "the behaviour proposed", "```", "", "```bash", "echo the behaviour", "```", "", "```", "the behaviour", "```"]
+    got = [(h.ctx, h.detail, tool.prose_fence(h.detail)) for h in tool.classify_lines(lines, mapping)]
+    want = [("fence", "```text", True), ("fence", "```bash", False), ("fence", "```", True)]
+    check("fence hits name their info string; text and bare fences are prose fences", got == want, str(got))
 
     # Hole 11: front matter needs YAML and a close.
     check("hole 11 unclosed front matter", tool.front_matter_end(["---", "title: x", "no close"]) is None, "front_matter_end")
