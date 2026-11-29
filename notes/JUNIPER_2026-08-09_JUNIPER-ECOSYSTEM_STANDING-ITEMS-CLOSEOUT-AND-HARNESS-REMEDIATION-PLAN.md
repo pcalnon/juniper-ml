@@ -15,7 +15,7 @@ This is a **plan only**. The authoring session executed nothing: no ruleset was 
 config file was modified, no `activate_project` call was made. Every command in this document is written for
 the Overtoad (or a later, explicitly-approved session) to run.
 
-Three evidence classes are used, and they are labelled inline:
+Three evidence classes are used, and they are labeled inline:
 
 | Label | Meaning |
 |---|---|
@@ -134,7 +134,7 @@ matching the returned `id`. **[live 2026-08-09]** a ~190-slug sweep resolved:
 | 1143301 | `copilot-swe-agent` | **Copilot SWE Agent** | identified |
 | 1210556 | `cursor` | Cursor | identified |
 | 1236702 | `claude` | Claude | identified |
-| 4362741 | *(private/unlisted; `/apps/juniper-release-train` → 404)* | the Overtoad's release-train App | identified by behaviour: `juniper-release-train[bot]` is a PR author and commit author on juniper-ml **[live 2026-08-09]**, and the ID equals `vars.RELEASE_TRAIN_APP_ID` used at `.github/workflows/release-train.yml:399-402` [audit / research §1] |
+| 4362741 | *(private/unlisted; `/apps/juniper-release-train` → 404)* | the Overtoad's release-train App | identified by behavior: `juniper-release-train[bot]` is a PR author and commit author on juniper-ml **[live 2026-08-09]**, and the ID equals `vars.RELEASE_TRAIN_APP_ID` used at `.github/workflows/release-train.yml:399-402` [audit / research §1] |
 | **1276151** | — | — | **UNIDENTIFIED** |
 | **946600** | — | — | **UNIDENTIFIED — not previously recorded anywhere** |
 
@@ -512,7 +512,7 @@ gh api repos/pcalnon/juniper-ml/rulesets/13805432 --jq '.rules[]|select(.type=="
 
 Expect the §3.1 rule list (or the A3 result if A3 already landed) and `13` contexts (or `14` after A5).
 
-Behavioural check: open (or observe) one `cursor/*` PR and confirm the merge box now shows the required checks
+Behavioral check: open (or observe) one `cursor/*` PR and confirm the merge box now shows the required checks
 as gating rather than "bypassed".
 
 ### A2.6 Rollback
@@ -542,7 +542,7 @@ ceremony opens and auto-merges hands-free — would wait forever on a check that
 
 | Option | Description | Trade-off |
 |---|---|---|
-| **Oa** | Attach a code-quality reporting tool so the rule can be satisfied. | The "correct" fix if the feature is available; but GitHub Code Quality is preview-stage (§3.6 signal 3), availability on a personal public repo is unverified, and it introduces a new blocking gate whose false-positive behaviour on this codebase is unknown. |
+| **Oa** | Attach a code-quality reporting tool so the rule can be satisfied. | The "correct" fix if the feature is available; but GitHub Code Quality is preview-stage (§3.6 signal 3), availability on a personal public repo is unverified, and it introduces a new blocking gate whose false-positive behavior on this codebase is unknown. |
 | **Ob** | **Drop the `code_quality` rule** from the ruleset. | One filtered rule, derived from the GET, instantly reversible. Removes a permanent deadlock. Security value lost today is zero — nothing evaluates it. CodeQL coverage is unaffected (separate `code_scanning` rule + the required `Analyze (python)` context). |
 | Oc | Keep the rule and keep accreting per-App `pull_request` bypasses. | The status quo. Every future automation that needs auto-merge needs its own bypass row — the accretion mechanism that produced today's bypass list. |
 
@@ -654,7 +654,7 @@ fallback. Do not attempt an API-only workaround for a feature the UI says is not
 `https://github.com/pcalnon/juniper-ml/settings/rules` → **juniper-ml-rules** → **Add rule**. Look for
 **"Require merge queue"** in the rule list.
 
-- If it is **absent or disabled/greyed with an upgrade prompt** → unavailable. Record and stop.
+- If it is **absent or disabled/grayed with an upgrade prompt** → unavailable. Record and stop.
 - If it is **present** → tick it, leave the defaults GitHub proposes, **Save**. If saving returns `422`, that is
   the reported plan-gate manifesting; record the exact message and stop.
 
@@ -689,13 +689,13 @@ to be confirmed by the Step-2 read-back before being relied on:
 
 Parameter rationale for this repo: `merge_method: SQUASH` matches the house squash convention (and
 `ceremony.py:783` enables auto-merge with `--squash` [repo]); `min_entries_to_merge: 1` with a short wait keeps
-single-PR latency low; `ALLGREEN` is the conservative grouping (a failing entry does not drag its neighbours in);
+single-PR latency low; `ALLGREEN` is the conservative grouping (a failing entry does not drag its neighbors in);
 `check_response_timeout_minutes: 60` comfortably exceeds the observed `ci.yml` wall time. All seven fields are
 non-null in the schema, so all seven must be supplied.
 
 **Step 4 — order with A2.** Add the queue rule **and** remove the two App bypasses in the same session, queue
 first, bypasses second, verifying between. If the queue turns out to misbehave, removing it restores the
-pre-change behaviour even with the bypasses already gone (fleet PRs then simply face the normal required checks).
+pre-change behavior even with the bypasses already gone (fleet PRs then simply face the normal required checks).
 
 ### A4.5 Verification probe
 
@@ -703,7 +703,7 @@ pre-change behaviour even with the bypasses already gone (fleet PRs then simply 
 gh api repos/pcalnon/juniper-ml/rulesets/13805432 --jq '[.rules[].type]|join(",")'
 ```
 
-Then a **live behavioural** check, which matters more than the JSON: take one small, low-risk PR (a docs slice
+Then a **live behavioral** check, which matters more than the JSON: take one small, low-risk PR (a docs slice
 from Part D is ideal), press **Merge when ready**, and confirm:
 
 1. the PR enters the queue rather than merging immediately;
@@ -849,7 +849,7 @@ gh api repos/pcalnon/juniper-ml/rulesets/13805432 --jq '.rules[]|select(.type=="
 gh api repos/pcalnon/juniper-recurrence/branches/main/protection/required_status_checks --jq '{strict:.strict, contexts:.contexts}'
 ```
 
-Then behavioural, per repo: open (or re-run) one PR and confirm the sequence-safety check appears in the
+Then behavioral, per repo: open (or re-run) one PR and confirm the sequence-safety check appears in the
 **Required** section of the merge box, and that a clean PR still merges.
 
 ### A5.7 Rollback
@@ -1132,7 +1132,7 @@ verbatim in structure, adapted for a locally-run script:
 - **Authorship-bound match**, mirroring `main-verify.yml:421`: query
   `repos/<REPO>/issues?state=open&creator=<LOGIN>&per_page=100` (with `LOGIN` from `gh api /user --jq .login`) and
   select `.pull_request == null` **and** exact title. The `#928` lesson stated in `main-verify.yml:413-420` is that
-  on a public repo a title alone is forgeable and must never be the trust boundary; the local analogue of
+  on a public repo a title alone is forgeable and must never be the trust boundary; the local analog of
   `github-actions[bot]` is the running `gh` identity, so the creator binding is preserved rather than dropped.
 - Existing open issue → `gh issue comment` with the new timestamp, failed check, and card serial
   (`main-verify.yml:422-435` shape). No existing issue → `gh label create headless-signing … 2>/dev/null || true`
@@ -1143,7 +1143,7 @@ verbatim in structure, adapted for a locally-run script:
 - **Never auto-close on recovery.** Same convention as `main-verify.yml:460-461`: the Overtoad closes after
   adjudication. A subsequent green run does not touch the issue.
 
-**Post-restore behaviour.** The script is idempotent and read-only, so after the Overtoad re-inserts the card and/or
+**Post-restore behavior.** The script is idempotent and read-only, so after the Overtoad re-inserts the card and/or
 warms the PIN, re-running it returns `0` and the blocked flow proceeds with **no** manual intervention beyond that
 re-run. Callers should therefore invoke it at flow start, not cache a result.
 
@@ -1239,7 +1239,7 @@ point of binding to the audit rather than enumerating here.
 
 ### 5.9 Hermetic tests — `tests/test_headless_signing_preflight.py`
 
-Modelled on `tests/test_kill_helpers.py` (PATH-stub bin dir + `RedactedEnv` + `write_executable`, `:29-95` [repo])
+Modeled on `tests/test_kill_helpers.py` (PATH-stub bin dir + `RedactedEnv` + `write_executable`, `:29-95` [repo])
 and `tests/test_check_conda_env_torch.py` (argv-switching stub binary + `SCRIPT_TIMEOUT_SECONDS`, `:25-95` [repo]).
 No real `gpg`, no real card, no network, no live PIDs.
 
@@ -1326,7 +1326,7 @@ Two more facts that shape the design:
   instruction-level source of the silence [audit `A2-F3`, `G6`].
 - `util/prompt_discovery/symbol_overlay.py:50` [repo] sets `slice_["overlay"] = "serena"` **unconditionally**, so a
   bundle whose every symbol came from grep is indistinguishable from a Serena-enriched one — and
-  `tests/test_symbol_overlay.py:90-93` [repo] *pins* that behaviour [audit `A2-F5`, `G3`, `G4`].
+  `tests/test_symbol_overlay.py:90-93` [repo] *pins* that behavior [audit `A2-F5`, `G3`, `G4`].
 - `util/agent_suite_doctor.py:219-224` [repo] registers seven checks; **none** touches MCP or Serena [audit
   `A2-F6`, `G1`].
 
@@ -1492,7 +1492,7 @@ Status matrix:
 
 | Condition | Status | Reason contains |
 |---|---|---|
-| `.serena/project.yml` absent | `OK` | `no serena project config (repo does not use serena)` — a repo that opts out must not be penalised; the doctor has no `SKIP`, and `check_discovery`'s precedent is omission, not a synthetic row |
+| `.serena/project.yml` absent | `OK` | `no serena project config (repo does not use serena)` — a repo that opts out must not be penalized; the doctor has no `SKIP`, and `check_discovery`'s precedent is omission, not a synthetic row |
 | `project.yml` present but unparseable / no `project_name` | **`FAIL`** | `project.yml` + the parse error |
 | serena MCP entry exists and its argv `--project` names a path that **does not exist**, or a path under `.claude/worktrees/` / `worktrees/` | **`FAIL`** | `binds a stale/worktree project path` — a *wrong* binding silently grounds against another tree and is worse than none |
 | `project.yml` present, repo path **absent** from the registry `projects:` | `WARN` | the exact `- <abs path>` line to add |
@@ -1504,7 +1504,7 @@ Status matrix:
 
 `--strict` promotes those WARNs to exit 1, consistent with the existing semantics
 (`agent_suite_doctor.py:273-274` [repo]). No new CLI flag: the check spawns nothing, so there is no `--no-serena`
-analogue to `--no-discovery`.
+analog to `--no-discovery`.
 
 Add the matrix to `docs/REFERENCE.md` § Agent Suite Doctor as a sibling of the existing *Discovery check* table
 (`:546-560`) and extend the Troubleshooting table at `:562-571`.
@@ -1539,11 +1539,11 @@ can never populate honestly would be its own small lie.
 
 Also out of scope, recorded as follow-up: teaching `prompt-validator`'s R3.4b (`.claude/agents/prompt-validator.md:96`
 [audit `G11`]) to *reject* a grep-only bundle when the task demanded symbol-level precision. That is a validator
-behaviour change and deserves its own design.
+behavior change and deserves its own design.
 
 ### (c) Hermetic tests
 
-**`tests/test_agent_suite_doctor.py`** — a new `DoctorSerenaWiringTest` modelled on the existing
+**`tests/test_agent_suite_doctor.py`** — a new `DoctorSerenaWiringTest` modeled on the existing
 `DoctorDiscoveryCheckTest` (`:109-176` [repo]): synthetic `--repo-root` trees plus env-pointed fake
 `serena_config.yml` / `.mcp.json` / `.claude.json`, one arm per status-matrix row. Plus the **no-spawn** arm: put a
 stub `uvx` on `PATH` that writes a marker file, run the doctor, assert the marker does not exist.
@@ -1640,7 +1640,7 @@ happens here.
 
 | Slice | May merge headlessly? |
 |---|---|
-| **S0** | **Yes**, once S1's preflight is green on this host *or* the Overtoad merges it manually. S0 is docs-only and is the natural first candidate for the A4 behavioural test (§A4.5). |
+| **S0** | **Yes**, once S1's preflight is green on this host *or* the Overtoad merges it manually. S0 is docs-only and is the natural first candidate for the A4 behavioral test (§A4.5). |
 | **S1** | Chicken-and-egg by construction. Resolve it explicitly: run the preflight **from the branch, before merge** (`bash util/headless_signing_preflight.bash --json` in the PR checkout). Green ⇒ the gate is satisfied by the very artifact being merged, and S1 may merge headlessly on the Overtoad's approval. Red ⇒ **Overtoad merges manually** after fixing the host; do not merge a preflight that cannot pass on the host it is written for. |
 | **S2, S3** | **Yes**, once S1 is merged and the preflight is green in the session doing the merging. |
 | **S5 helper** | **Yes**, same condition as S2/S3. |
@@ -1667,7 +1667,7 @@ In all cases D-3 stands: green preflight makes a PR *eligible*; the Overtoad's e
 
 ### 7.5 Verification matrix
 
-| Slice | Structural | Behavioural | Live |
+| Slice | Structural | Behavioral | Live |
 |---|---|---|---|
 | S0 | `juniper-check-doc-links` (the `docs` CI job); markdownlint | — | link check in the weekly `docs-full-check.yml` |
 | S1 | `bash -n`; shellcheck (`--severity=warning`); the 14 hermetic arms; `tests/test_workflow_script_paths.py` proves the new workflow path resolves | full battery in `ci.yml` + `main-verify.yml` | **run the preflight on the host**: expect exit 0, `card_serial: 24955114`, `SIG_CREATED` naming `B5619F58…831A`; then unplug the card and confirm exit 1 + banner + (with `--file-issue`) exactly one tracking issue |
@@ -1683,7 +1683,7 @@ In all cases D-3 stands: green preflight makes a PR *eligible*; the Overtoad's e
 | Slice | Rollback | Cost |
 |---|---|---|
 | S0 | `git revert` | trivial |
-| S1 | `git revert`; the guard in `worktree_cleanup.bash` is behind a condition and defaults off for the `main`-parent path, so a revert restores exact prior behaviour | minutes |
+| S1 | `git revert`; the guard in `worktree_cleanup.bash` is behind a condition and defaults off for the `main`-parent path, so a revert restores exact prior behavior | minutes |
 | S2 | `git revert` | trivial |
 | S3 | `git revert`; the doctor loses one check, the overlay returns to the unconditional marker | minutes |
 | S4 | restore the three `.bak-*` files; restart the session | minutes |
@@ -1721,7 +1721,7 @@ Three tiers, matching house practice:
    lints for the touched agent-suite surfaces; `tests/test_workflow_script_paths.py` for the workflow wiring.
    `util/` Python is **not** flake8-gated (`.pre-commit-config.yaml:136`), so its unit test *is* the gate — the
    standing convention this plan follows for both new/changed `util/` modules.
-2. **Hermetic behavioural.** `tests/test_headless_signing_preflight.py` (14 arms, PATH-stubbed `gpg2`/`git`/`gh`,
+2. **Hermetic behavioral.** `tests/test_headless_signing_preflight.py` (14 arms, PATH-stubbed `gpg2`/`git`/`gh`,
    no real card, no network) and the two extended suites for the doctor and the overlay. Every one runs in both
    `ci.yml` and the `main-verify.yml` battery.
 3. **Live smoke, once.** The card-present/card-absent preflight pair; the Serena activation + `find_symbol run_fix`
