@@ -86,6 +86,3 @@ ss -ltnp | grep -E ':(805[0-9]|8100|820[0-9]|821[01])\b'
 - **juniper-ml#2681**: `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, `CHANGELOG.md`.
 - **This handoff**, on its own pull request.
 - **Uncommitted**: `tmp/flood4/session17/` (STATE_S17.txt, land/r49/, helpers_pr/, rec/, handoff/).
-
-
-merge approval granted for this work arc.
