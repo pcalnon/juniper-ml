@@ -56,7 +56,7 @@ short list of imports from B and A.** Concretely:
 | The CI topology: standalone job, `pull_request` + `merge_group`, `merge_group` short-circuits green before checkout, **absent from the Quality Gate `needs:`**, promoted only in the branch ruleset | **D** | Verified: `required-checks` `needs:` is `[pre-commit, tests, build, docs, security, claude-yaml-audit, dependency-docs, sops-validation]` (`ci.yml:1305`) and the `sequence-safety` job documents exactly why a PR-only job must stay out of it (`ci.yml:787-794`). A/B/C all wire shared-budget gates into `Regression Tests`, which is required **and** push-triggered — a shared budget there reddens main for a state each PR was green on. |
 | The vacuous-pass negative-control discipline, one control per gate, including ground-truth measurement the checker did not compute | **D** | The repo has a documented vacuous-pass class with three instances in one day. D's §5.3 is the only complete treatment in the four documents. |
 | `MEMORY.md` triage: eviction pass, per-entry discipline, offline checker, canary entry | **D** | The only genuinely urgent item (§2). |
-| The two-sided ledger pattern (`ENFORCED` / `KNOWN_GAP`, modelled on [`tests/test_service_fork_drift.py`](../tests/test_service_fork_drift.py)) applied to the **destination inventory** | **B** | B's best single anti-vacuous idea: with an empty input the gate fails loudly instead of passing. Applied here to "every relocated block has a named destination, or an explicit exception with a reason". |
+| The two-sided ledger pattern (`ENFORCED` / `KNOWN_GAP`, modeled on [`tests/test_service_fork_drift.py`](../tests/test_service_fork_drift.py)) applied to the **destination inventory** | **B** | B's best single anti-vacuous idea: with an empty input the gate fails loudly instead of passing. Applied here to "every relocated block has a named destination, or an explicit exception with a reason". |
 | The MECH §8c worktree canary and merge-then-`pull --ff-only` sequencing | **B** | B is the only proposal that found it; the arithmetic audit rates it a shared Phase-0 for whichever plan wins. |
 | The gate-minimal-tree reading (23-line minimum including one nested `agent_templates/` node) | **A** | A is the only proposal that read all four assertions in [`tests/test_agents_md_tree_drift.py`](../tests/test_agents_md_tree_drift.py); B's and C's trees fail `:114-116` (finding 7). |
 
@@ -108,7 +108,7 @@ worktrees, the act required to merge — update your branch — pulls other peop
 30-day rolling window and can break the required check the author cannot repair. The overrun
 "loan" then bills every in-flight PR at once, and >1 waiver freezes the ratchet through D's own
 step-down interlock. The **level** axis is deterministic per-commit and has none of this
-behaviour; it becomes the blocking one.
+behavior; it becomes the blocking one.
 
 **Proposal D's inbox (D5) is deferred, not adopted.** `notes/memory-inbox/` is inside the docs
 screen's scope, so every weekly curation PR deletes files under a required check and needs a
@@ -380,7 +380,7 @@ Ships:
   `merge_group`, `merge_group` short-circuits to a green notice before any checkout,
   `permissions: contents: read`, never path-filtered (a required context that never reports is
   never satisfied), and **absent from the Quality Gate `needs:`**.
-- `tests/test_memory_budget_workflow.py`, modelled on the existing
+- `tests/test_memory_budget_workflow.py`, modeled on the existing
   `tests/test_archive_guard_workflow.py`.
 - `docs/REFERENCE.md` § Memory Budget Governance — the operator surface and the routing table.
 - The rate axis: **report-only, permanently** (§1.2). Reported side by side with
@@ -525,7 +525,7 @@ Two properties that hold across the set:
   five pre-commit Python hooks, so the unittest **is** the gate — the same reason
   `tests/test_template_library_drift.py` had to be wired explicitly.
 
-### 6.1 The behavioural soak — the only honest test of §1.3
+### 6.1 The behavioral soak — the only honest test of §1.3
 
 Mechanical gates prove the bytes moved. They cannot prove an agent still finds them.
 
@@ -630,7 +630,7 @@ unmeasured — which this repo's own recent history argues against.
    compression targets, not measurements. If the core lands at 24,000 instead, the ceiling
    absorbs it and nothing breaks — but the "200-line guideline" framing does.
 2. **That the canary's `CANARY-ABSENT` is conclusive.** The positive control rules out a broken
-   probe; it does not rule out a fourth mechanism nobody has hypothesised. Treat H-b as
+   probe; it does not rule out a fourth mechanism nobody has hypothesized. Treat H-b as
    "no evidence of the hazard", not "the hazard is impossible", and keep the ordering anyway.
 3. **The 4-chars-per-token divisor.** MECH §8 lists `eR()` returning 4 or 3 as unverified. At 3,
    today's always-on load is 34% of a 200k window rather than 25%, and the post-plan figure is

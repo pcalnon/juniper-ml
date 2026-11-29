@@ -277,7 +277,7 @@ this fleet are documented but not provisioned.
 **Problem**: Every one of the eight target repos filters its main CI workflow to PRs targeting
 `main`/`develop`. A PR whose base is a feature branch therefore produces **zero** of that repo's required
 contexts. Per GitHub's documentation those checks stay Pending and block the merge. So even with F-01 and
-F-02 fixed, a `stacked-pr`-labelled PR with a green `Guard PR base branch` still cannot merge — the other
+F-02 fixed, a `stacked-pr`-labeled PR with a green `Guard PR base branch` still cannot merge — the other
 10–22 required contexts never report.
 
 **Evidence** — `on.pull_request.branches` per repo (local checkouts; origin state re-verified via
@@ -505,7 +505,7 @@ is **not** stated verbatim on the re-run page. Marked accordingly.
 ### F-09 — MAJOR — Queued-run stale-base race (no `concurrency` group)
 
 **Problem**: The workflow declares no `concurrency:` key (verified: `grep -n "concurrency" ` on the file
-returns nothing). Nothing serialises runs. A `synchronize` run queued before a retarget carries
+returns nothing). Nothing serializes runs. A `synchronize` run queued before a retarget carries
 `base_ref: main` in its frozen payload and can complete *after* the retarget's `edited` run, writing a
 newer `SUCCESS` on top of the correct `FAILURE`.
 
@@ -534,7 +534,7 @@ so `stacked-pr-wip` does **not** match — that half of the concern is unfounded
 ### F-11 — MAJOR — Duplicate same-name check runs coexist on one SHA; the resolution rule is UNVERIFIED
 
 **Problem**: Because `edited` fires on title/body edits as well, the guard commonly produces **two or more
-check runs with the identical name** on a single head SHA. Which one branch protection honours decides
+check runs with the identical name** on a single head SHA. Which one branch protection honors decides
 whether F-08 and F-09 are bypasses or non-issues — and decides whether a retarget *back* to `main` clears
 the earlier failure or leaves the PR wedged.
 
@@ -613,7 +613,7 @@ exist, F-02). The workflow header asked for precisely this test and it was never
 
 > `#    Confirm the fail path once with a throwaway PR against a non-default base.`
 
-This is the **vacuous-pass class** already catalogued for this fleet: machinery that runs, reports
+This is the **vacuous-pass class** already cataloged for this fleet: machinery that runs, reports
 `success`, and has never been shown capable of reporting anything else. It is currently a *required*
 context on juniper-recurrence in that state.
 

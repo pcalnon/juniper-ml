@@ -355,7 +355,7 @@ gh api /repos/pcalnon/juniper-deploy/rulesets/rule-suites/3618801259
 >   {"rule_type":"deletion","result":"pass","details":null}]}
 > ```
 
-Three distinct behaviours in one evaluation: a categorically-unsatisfiable rule (`update`), a
+Three distinct behaviors in one evaluation: a categorically-unsatisfiable rule (`update`), a
 waiting-on-an-absent-tool rule (`code_scanning`), and an inert rule (`code_quality`).
 
 ---
@@ -497,7 +497,7 @@ gh api /repos/pcalnon/juniper-ml/rulesets/rule-suites/3617375022
 
 Everything green except `update`.
 
-### 6.4 The behavioural timeline corroborates it
+### 6.4 The behavioral timeline corroborates it
 
 Every release-train archive PR on juniper-ml, arm time vs merge time:
 
@@ -595,7 +595,7 @@ Open-PR census, all 9 repos, 2026-08-18 (`mergeable` warmed with a first GraphQL
 
 **Important control**: `mergeStateStatus` is *not* discounted by the viewer's bypass. The Overtoad holds
 `always` bypass yet still sees `#1147` as `BLOCKED`. So `#1168`'s `CLEAN` is a genuine "all rules
-satisfied" signal, not a bypass artefact.
+satisfied" signal, not a bypass artifact.
 
 **Zero open PRs anywhere have auto-merge armed** — so there is no "armed but never fired" case in
 existence right now:
@@ -670,7 +670,7 @@ first attempt after `update` was removed fleet-wide on 2026-08-10, with `code_qu
 **Fix**: Record `update` as the root cause. Consequence: the recorded justification for the
 `Integration 4362741 : pull_request` bypass row ("a workaround for that mis-wired rule",
 `BYPASS-ACTOR-RESEARCH.md:26,32`) is **void** — the row worked because `update` requires bypass. This
-does **not** by itself mean the row should be removed; re-derive its necessity from current behaviour
+does **not** by itself mean the row should be removed; re-derive its necessity from current behavior
 (§12) before acting.
 
 ### CQ-4 — "no reporting tool" is a category error — **minor**
@@ -884,6 +884,6 @@ gh api /repos/github/docs/contents/data/reusables/gated-features/code-quality-av
 | <https://docs.github.com/en/rest/repos/rules> | Documented rule-type enum (23 values; no `code_quality`) |
 | <https://docs.github.com/en/rest/repos/rule-suites> | `time_period` default `day`, max `month`; `rule_suite_result` filter |
 | <https://github.blog/changelog/2026-08-07-github-code-quality-no-longer-adds-copilot-as-a-reviewer/> | Code Quality GA date (2026-07-20); auto-created Copilot-review ruleset; its reversal |
-| `github/docs` `content/code-security/concepts/code-quality/code-quality.md` | What Code Quality is; per-seat licence |
+| `github/docs` `content/code-security/concepts/code-quality/code-quality.md` | What Code Quality is; per-seat license |
 | `github/docs` `data/reusables/gated-features/code-quality-availability.md` | Team / GHEC gating |
 | `github/docs` `content/code-security/how-tos/maintain-quality-code/enable-code-quality.md` | Explicit enablement + enterprise-owner prerequisite |
