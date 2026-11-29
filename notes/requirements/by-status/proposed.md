@@ -3646,7 +3646,7 @@ connection count and reject new clients when limit reached.
 
 Background task: loop while not shutdown.is_set(): connect → wait_closed() → backoff [1, 2, 5, 10, 30] seconds.
 Launched alongside _metrics_relay_task in start_metrics_relay().
-Cancelled in stop_metrics_relay().
+Canceled in stop_metrics_relay().
 self._control_stream = None when not connected (used by _apply_params_hot gate).
 Latency instrumentation: read envelope["_client_latency_ms"] from set_params ack, observe SET_PARAMS_LATENCY_MS.labels(transport="websocket").
 
@@ -13365,7 +13365,7 @@ Settled position C-28 from R3-03 table; cross-round consensus consolidation
 
 Replace serial fan-out in `WebSocketManager.broadcast()` with per-client pump tasks + bounded queues.
 Per-client `asyncio.Queue` bounded at 256 (configurable via `Settings.ws_per_client_queue_size`).
-Per-client `_pump_task` created on connect, cancelled on disconnect.
+Per-client `_pump_task` created on connect, canceled on disconnect.
 Policy dispatch: `drop_oldest_progress_only` (default) drops oldest progress events (metrics, candidate_progress);
 closes 1013 for state-bearing events (state, topology, cascade_add, connection_established).
 `block` (legacy): synchronously blocks broadcast until queue drains.
@@ -16250,7 +16250,7 @@ Use warnings.warn() to alert users of upcoming removal.
 
 **Notes**:
 
-D-001 through D-050 catalogued. 5 CRITICAL issues (version, security, line length, directory, middleware).
+D-001 through D-050 cataloged. 5 CRITICAL issues (version, security, line length, directory, middleware).
 
 ### JR-CAN-OBS-016 — All print() statements must be replaced with logger.
 

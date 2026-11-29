@@ -49,7 +49,7 @@ Independent convergence is the signal that a finding is real.
 
 ## 3. The decisive finding — from the adversarial lens alone
 
-L3 found what L1 and L2 did not, and it inverts the proposal rather than merely disfavouring it.
+L3 found what L1 and L2 did not, and it inverts the proposal rather than merely disfavoring it.
 
 > "There are several ways to refer to train/validation/test splits. Validation splits are sometimes
 > called "dev", and test splits may be referred to as "eval". These other split names are also
@@ -85,7 +85,7 @@ it — the literature lens established `eval` was *absent*, the API lens establi
 The adversary was asked to break "there is one accepted convention". It largely succeeded, and this
 tempers how strongly the project should assert *any* naming:
 
-- **Clinical prediction modelling reverses the terms.** *"In the field of machine learning, the
+- **Clinical prediction modeling reverses the terms.** *"In the field of machine learning, the
   derivation (further divided into training and tuning) and validation datasets may be called the
   'training' (further divided into 'training' and 'validation') and 'test' datasets, respectively."*
   (<https://pmc.ncbi.nlm.nih.gov/articles/PMC10760493/>)
@@ -126,7 +126,7 @@ but several items would be if quoted carelessly.
 
 **Methodological weaknesses the agents flagged themselves:**
 
-- **Negative claims rest on fetch summarisation, not literal grep.** "No 'validation' on this page",
+- **Negative claims rest on fetch summarization, not literal grep.** "No 'validation' on this page",
   "no `validation_dataset` parameter" — these were reported over extracted page text, not a
   character-level search. These are the weakest claims in the record.
 - **`holdout` was never directly searched for.** Reported as "not surveyed", not "disproven".
@@ -136,13 +136,13 @@ but several items would be if quoted carelessly.
   were taken from a mirror PDF and cross-verified against the official HTML with whitespace removed.
   One genuine edition difference surfaced and was disclosed.
 - **sklearn's "no three-way splitter"** is partly inference: the API listing contains none, but the
-  assertion sentence in the fetch result was the summariser's, not the page's.
+  assertion sentence in the fetch result was the summarizer's, not the page's.
 - **`X_val` is not established as a *documented* convention.** L1 found 0 occurrences in the sklearn
   docs against 11 each for `X_train`/`X_test`. Its support is practical (HF alias list, Keras
   docstring `(x_val, y_val)`, torchvision `split='val'`, Lightning `val_dataloader`, and cascor's
   own existing signatures) — not a style guide. **No style guide for this appears to exist.**
 
-**Suspicions explicitly excluded from the decision** (L3 labelled these unsourced and they are
+**Suspicions explicitly excluded from the decision** (L3 labeled these unsourced and they are
 recorded only so nobody re-derives them as findings): that ISO/IEC 22989 defines the three-way
 split; that pre-1990 statistics used "validation" for final assessment; that `X_eval` would be
 misread as LLM eval-harness input in a 2026 codebase; that HF's `datasets` *library* (not just the
@@ -157,7 +157,7 @@ HF's own Trainer. It is the one candidate token that is actively ambiguous *betw
 partitions this design exists to separate*.
 
 **`X_val` / `y_val` adopted for contract keys, `validation` for split and config vocabulary.** It is
-an explicit HF alias for the validation split, it matches the contract's existing capitalisation,
+an explicit HF alias for the validation split, it matches the contract's existing capitalization,
 and — decisively — cascor's two `fit` signatures already use `x_val` / `X_val`, so the contract comes
 to agree with code that already exists rather than introducing a third spelling.
 

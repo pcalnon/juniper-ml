@@ -16,7 +16,7 @@ established by a dedicated research agent against official documentation and the
 shipped Claude Code **2.1.235** binary on this host.
 
 **Every proposal must ground its mechanism claims here.** Where a fact is
-unverified it is labelled as such — do not upgrade an inference into a fact.
+unverified it is labeled as such — do not upgrade an inference into a fact.
 
 Source tiers: **T1** = official docs (`code.claude.com/docs`); **T1-BIN** = the
 installed 2.1.235 binary; **T2** = Anthropic engineering blog; **T3** =
@@ -56,7 +56,7 @@ Four consequences that matter here:
    170,137-char `AGENTS.md` trips it alone, at 4.25× the floor. The ~204,890-char
    aggregate is never measured — so *splitting one file into several sub-40K files
    would silence the warning while saving exactly zero tokens.* Any proposal must
-   optimise for tokens, not for the warning.
+   optimize for tokens, not for the warning.
 2. **Nothing truncates, drops, or elides.** The warning is pushed onto a status
    array beside "MCP servers" and "Setting sources".
 3. It covers types User / Project / Local / Managed — our user-global,
@@ -357,7 +357,7 @@ Carried forward verbatim so no proposal treats these as settled:
    assertions; the context-rot evidence concerns long contexts generally.
 7. Issue #2766's maintainer replies could not be loaded; **no official
    recommendation may be attributed to that thread.**
-8. agents.md nesting behaviour in Claude Code was not runtime-tested.
+8. agents.md nesting behavior in Claude Code was not runtime-tested.
 
 ---
 
@@ -445,7 +445,7 @@ accumulated project knowledge available at a cost of 20 KB.
 `iir({…conditionalRule:false})`, which keeps only files **without** globs. A
 separate path `Bci(filePath, rulesDir, …)` calls `iir({…conditionalRule:true})`
 and returns only rules whose globs match the file being touched. Code-proven;
-runtime behaviour not observed.
+runtime behavior not observed.
 
 ### Imports: eager, confirmed from the recursion itself
 
@@ -471,7 +471,7 @@ session start. Cycle-guarded; depth root + 4.
 2. **Settings differ between the main checkout and a worktree.**
    *(Corrected 2026-08-18 by the grounding validator; the original claim here —
    "this repo has no active settings" — was measured in the **worktree** and
-   wrongly generalised to the repo.)* Verified:
+   wrongly generalized to the repo.)* Verified:
 
    | Location | File | Read by Claude Code? |
    |----------|------|----------------------|
@@ -507,7 +507,7 @@ session start. Cycle-guarded; depth root + 4.
   limit (N chars) · /memory to free up context`), suggesting two surfaces. Not
   material to any design decision.
 
-### 8c-RESOLVED. Worktree ancestor behaviour — TESTED 2026-08-19: it is content dedup
+### 8c-RESOLVED. Worktree ancestor behavior — TESTED 2026-08-19: it is content dedup
 
 **The hypothesis below was resolved empirically. H-a (content dedup) is
 CONFIRMED; H-b (worktree-aware root detection) is REFUTED.** The original
@@ -689,7 +689,7 @@ screen into files under none.** Proposal B presents this as a benefit ("the scre
 get quieter"). It is not quiet; it is silent. Whatever protection the content has
 today against a careless future deletion, it loses on arrival.
 
-**This is the sharpest discriminator between the four proposals**, and it favours
+**This is the sharpest discriminator between the four proposals**, and it favors
 destinations inside `docs/` and `notes/` — i.e. C's and D's — over `.claude/` ones.
 Any proposal keeping a `.claude/` destination must either extend the screen's scope
 (`--scope` is repeatable and already used by `ci.yml` for the symbol screen) or
@@ -699,7 +699,7 @@ accept the exposure explicitly.
 
 ## 9. Bottom line for proposal authors
 
-1. **Nothing is truncated.** The cost is tokens and attention. Optimise for
+1. **Nothing is truncated.** The cost is tokens and attention. Optimize for
    tokens, never for silencing the per-file warning.
 2. **`@`-imports save nothing.** Reject any design resting on them.
 3. **Real levers, in descending documented effect:** Skills (lazy body) →

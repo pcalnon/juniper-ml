@@ -12,7 +12,7 @@
 
 The Overtoad decision **D6** of
 [`JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-SIX-OWNER-DECISIONS-RULED.md`](JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-SIX-OWNER-DECISIONS-RULED.md)
-ruled: *do not gate `epochs_completed` on exact match yet — characterise the spread under
+ruled: *do not gate `epochs_completed` on exact match yet — characterize the spread under
 controlled conditions first*, because round 1 had observed requested-100 → **52** and round 2
 → **68**, and *"a gate whose reference moves with ambient load is a flaky gate."*
 
@@ -79,7 +79,7 @@ Together these are why three separate searches agreed the work did not exist. Ag
 sweeps that share a blind spot is not evidence of absence.
 
 **ACTION FOR THE OWNER**: those two files should be committed from
-`optimized-giggling-koala`, or deliberately retired in favour of this document's instrument.
+`optimized-giggling-koala`, or deliberately retired in favor of this document's instrument.
 This session did not take them — they are another session's uncommitted work in a locked
 worktree, and moving them is that session's call, not this one's.
 
@@ -187,7 +187,7 @@ Three qualifications the Overtoad should have before deciding to build it:
 
 1. **Only 2 of the 4 cells would be real assertions.** At budgets 10 and 50 the count *equals the
    request* — those cells are budget-bound and a gate on them asserts a tautology. The emergent
-   behaviour appears only at 100 and 200, where both land on 68. A four-cell gate is two tests
+   behavior appears only at 100 and 200, where both land on 68. A four-cell gate is two tests
    and two decorations.
 2. **The gate's reference is tree-sensitive by construction.** The count is invariant to the
    runtime environment but *not* to cascor's numerics — that is the whole reason it is emergent.

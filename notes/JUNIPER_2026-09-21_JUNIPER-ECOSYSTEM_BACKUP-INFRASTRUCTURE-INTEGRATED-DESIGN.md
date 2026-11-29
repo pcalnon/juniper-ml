@@ -33,10 +33,10 @@ Three steps, each carried out by independent agents with **different entry point
 | Step | Entry point | Agent lens |
 | --- | --- | --- |
 | 1a. Evaluate the documented design | the seven `notes/` documents of record | documented design, certification status, contradictions, rules to carry forward |
-| 1b. Reconstruct the as-built design | the thirteen session handoffs + every script and unit in `util/`, `util/systemd/`, `util/ad-hoc/`, `scripts/` | mechanism inventory, chronology, guards catalogue, tar-lane analysis |
+| 1b. Reconstruct the as-built design | the thirteen session handoffs + every script and unit in `util/`, `util/systemd/`, `util/ad-hoc/`, `scripts/` | mechanism inventory, chronology, guards catalog, tar-lane analysis |
 | 2a. Determine the live state | the host only: systemd, journal, processes, filesystems, databases (copies), Dropbox | observations vs inferences, timeline from inode timestamps |
-| 2b. Static and behavioural analysis of the new wrapper lane | the repository, GitHub, shellcheck, synthetic inputs | defects with severity and evidence |
-| 2c. Product behaviour | Duplicati source, docs, releases; systemd man pages; sandboxed `help` runs | verified option names, data-folder rules, schema versions |
+| 2b. Static and behavioral analysis of the new wrapper lane | the repository, GitHub, shellcheck, synthetic inputs | defects with severity and evidence |
+| 2c. Product behavior | Duplicati source, docs, releases; systemd man pages; sandboxed `help` runs | verified option names, data-folder rules, schema versions |
 | 3. This design | all of the above plus the orchestrator's own forensics (§5, Appendix A) | reconciliation, design, remediation |
 
 Instruments written for step 2/3 and kept as provenance: `util/ad-hoc/2026-09-21_duplicati_server_db_forensics.py` (read-only inspection of **copies** of every candidate server database), `util/ad-hoc/2026-09-21_env_file_shape.py` (shape of a secret file without printing a value), `util/ad-hoc/2026-09-21_lint_design_snippets.py` (extracts every tagged code block of this document, then runs the real linter on each — extraction completes before any lint so a unit whose
@@ -57,7 +57,7 @@ from scratch at 2026-09-20 18:19:43 CDT that holds **zero** backup definitions.
 - **Leg A — wrong source.** The configuration copied into `/home/duplicati/.config/Duplicati/` came from `/home/pcalnon/.config/Duplicati/`, which has been **orphaned since 2026-08-25**. The production job was rebuilt that day on the root system server in **portable mode**, whose data folder is `/usr/lib/duplicati/data/`. The pcalnon profile never held the `Yamaguchi` job; its own `Schedule` table was empty and its last real content (`Duplicati-server.backup`, 2026-08-25
   02:19:47) lists only the retired `Ubuntu` and `Ubuntu-fresh` jobs.
 - **Leg B — the copied file is not a server database.** `Duplicati-server.sqlite` in the pcalnon profile is a 4 KB, one-page file whose entire content lives in a 112 MB write-ahead log; replayed, it is a **per-job (local) database schema, version 19, containing a single aborted `Recreate` operation started 2026-08-25 02:19:48** and nothing else. Duplicati 2.3.0.4 refused it ("version 19 but the largest supported version is 11"), 2.4.0.0 refused it ("… is 12"). The operator
-  moved the WAL aside at 18:19:26 on 09-20; the server started 16 s later on the empty 4 KB file and initialised a fresh, empty schema (version 12). Four attempts to import a backup through the web UI then failed (two JSON parse errors on a file beginning with `S` — a SQLite file, not an export — and two AES wrong-password errors).
+  moved the WAL aside at 18:19:26 on 09-20; the server started 16 s later on the empty 4 KB file and initialized a fresh, empty schema (version 12). Four attempts to import a backup through the web UI then failed (two JSON parse errors on a file beginning with `S` — a SQLite file, not an export — and two AES wrong-password errors).
 - **Leg C — the real database was locked away by a key mix-up.** On 2026-09-18 at 21:03:27 the root data folder's server database was, for the first time, opened **with** a `SETTINGS_ENCRYPTION_KEY`, which encrypted its sensitive fields under that key. Every later start supplied a different key or none: `SettingsEncryptionKeyMismatchException` (21:08), `SettingsEncryptionKeyMissingException` (21:15 onwards, after systemd rejected the `Environment=` line because the key
   contains `%` — "Failed to resolve specifiers … Invalid slot"). The operator then abandoned that data folder without recovering it.
 
@@ -321,13 +321,13 @@ Refutation test: a server started on a copy of `/usr/lib/duplicati/data/` with t
 Mechanism (sharpened by Lane B1 from the 2.4.0.0 source; neither 02:19:47 file is a "save"):
 
 - `Duplicati-server.backup` is the **original profile-database inode**, born 2023-05-17 00:43:03 and *renamed* at 02:19:47.788. The producer is `RepairHandler.cs` 87–104: when `LocalRepairDatabase.CreateRepairDatabaseAsync` finds `knownRemotes <= 0` it does `baseName = Path.ChangeExtension(m_options.Dbpath, "backup"); File.Move(m_options.Dbpath, baseName)` and then runs a local repair. `RecreateDatabaseHandler` writes the stub in its place (same instant, 02:19:47.788)
-  and its WAL at 02:19:48.142, `Operation='Recreate'`. So a **Recreate wrote a new local database into the server-database path**, and was cancelled; the main file was left at one page with every write in the WAL.
+  and its WAL at 02:19:48.142, `Operation='Recreate'`. So a **Recreate wrote a new local database into the server-database path**, and was canceled; the main file was left at one page with every write in the WAL.
 - `backups/backup Duplicati-server 20260825021947.sqlite` (02:19:47.693) is the **local-DB upgrader's** pre-upgrade copy — `DatabaseUpgrader.cs` 266–280, `BackupFilenamePrefix + " " + name + " " + yyyyMMddHHmmss + ".sqlite"` — which fires only when `Version < MAX`, i.e. only when the server file was opened *as a job database*. (`duplicati-database-tool`'s own backups are named `<name>-<ts>.bak`, so it is not that tool.)
 - **The actor is unidentified.** The earlier reading — "consistent with the 2026-08-22 handoff's finding that the `Ubuntu` job's `DBPath` had been silently changed to the server DB path" — does not hold: the `.backup` this document itself reads shows `Ubuntu` already pointing at `SJTCQIIZSJ.sqlite` with no `dbpath` among its 7 job options, so the server's own job could not have supplied the server path. Something ran a Repair with an explicit `--dbpath` naming the server
   file; `~/.bash_history` holds 0 such lines and the user-lane logs name only `DQRVQNDIFX.sqlite`. Whether the pcalnon server was even running at 02:19:47 is doubtful — a WAL inode born at 02:19:48.142 means none existed, i.e. the old database had been cleanly closed. Root's shell history around 2026-08-25 02:19 is the one place left to look, and only without printing a line — a Repair command there may carry `--passphrase`,
   and §6's row for the file says never print; no §8 step lists that search or a way to run it without printing, and once
   P0 step 3 has tested the file, the release's first limit no longer keeps it (note 10.1g).
-- The cancelled `Repair`/`Verify` that frame it are at **02:17:50, 02:18:37 and 02:19:24** (`Failed while executing Repair`; nine such failures in the `.backup` ErrorLog that morning, 02:05:17 → 02:19:24) and `Verify` at 02:13:07 and 02:19:46. Nothing happened at "02:19:19", which an earlier revision of this section asserted.
+- The canceled `Repair`/`Verify` that frame it are at **02:17:50, 02:18:37 and 02:19:24** (`Failed while executing Repair`; nine such failures in the `.backup` ErrorLog that morning, 02:05:17 → 02:19:24) and `Verify` at 02:13:07 and 02:19:46. Nothing happened at "02:19:19", which an earlier revision of this section asserted.
 
 From that moment the pcalnon profile had no server database at all; the production job was recreated on the root server the same morning (YAM §3).
 
@@ -410,7 +410,7 @@ same database out of the 09-17 or 09-18 fileset.
   marker in the install folder). The migration chmod'ed the folder to 0777 *after* the 18:19 start — the loosening is datable by ctime: three files at 18:25:47.326 and the directory at 18:33:45.057, so it was not a recursive chmod (`.env`, `backups/`, `installation.txt` are untouched). The 18:19:42 start therefore passed the gate, and the next start **will** refuse the folder — not "may". This is what collapses §4.3 item 9 and §1 from "on 8200, or not at all" to
   "not at all": the gate is checked before argv is parsed, so the verdict does not depend on the argv bug. §7.3.2 sets 0700.
 
-  **Two gate behaviours that decide whether a recovery step works**, measured on the installed 2.4.0.0 and
+  **Two gate behaviors that decide whether a recovery step works**, measured on the installed 2.4.0.0 and
   recorded here because both fail in a misleading direction. (1) `duplicati-server-util` applies the gate and
   its refusal is **completely silent** — exit 1, zero bytes on stdout *and* stderr, before even the
   "Connecting to…" line. If a probe copy's directory is not 0700 owned by the invoking user or root, the
@@ -1760,7 +1760,7 @@ read-only model, and must be run once against the existing tree: it chowns the 8
 Two facts to know before running it on a synced tree: `chmod 0660` strips an executable bit Dropbox has
 already synced from **1,784** files — every regular file under `…/Dropbox/Backups` carries one — so it
 produces 1,784 metadata updates (bandwidth, not correctness); run it only when `dropbox status` reads up to
-date. And ext4's behaviour for
+date. And ext4's behavior for
 default-ACL creation modes has **not** been verified here: Lane B2's scratch test ran on tmpfs and
 showed anomalous setuid/sticky bits on a new subdirectory, so test the `d:g:duplicati:rwX` default
 on a scratch directory **on `sda1`** before P2 runs this over the real tree.
@@ -1832,7 +1832,7 @@ Rules for a destination that is also a Dropbox-synced folder:
 6. **Write access to `Yamaguchi/` is a backup denial-of-service, not only a correctness risk.** Anyone who can write there — the Dropbox account, any linked device, any `pcalnon` process under the current group model — drops one file and the guard exits 5: no backup runs until a human removes it, and nothing notices for up to 26 h (the watchdog's staleness rule). D-14's read-only model removes the `pcalnon`/Dropbox half of that. Note also that the guard's stray-file check
    *duplicates* a check Duplicati already performs — a foreign file aborts the operation either way, and a file named `duplicati-*.dblock.zip.aes` passes the guard and is caught by Duplicati instead. The guard's real value is the **mount** and **`TargetURL`** checks, which Duplicati does not make.
 7. **Cloud→local is a threat direction this design otherwise ignores.** Dropbox version history and Rewind are the *only* recovery from a mass delete of T1 and T1c together, which makes them a design item, not a footnote — and their corollary is that deleted ciphertext stays server-side restorable for the retention window (30 days on Basic/Plus/Family, 180 on Professional), so a "new set under a new passphrase" (D-2) must also **delete-forever** the old one. Retention and
-   2FA state are Overtoad observations (D-13's neighbours); this design records that Rewind was **not** evaluated and that Lane B3 dissents from leaving it that way (§11).
+   2FA state are Overtoad observations (D-13's neighbors); this design records that Rewind was **not** evaluated and that Lane B3 dissents from leaving it that way (§11).
 
 ```bash
 # file: usr/local/lib/duplicati/yamaguchi-pre-backup-guard.bash
@@ -1926,7 +1926,7 @@ stray is reported, not traversed. The stray file's *name* reaches the job log th
 deliberately named file could otherwise inject newlines into that log. Both the stray-file **name** and the
 job's **`TargetURL`** are attacker-influenced strings, and a non-`file://` `TargetURL` can carry an
 `auth-password` in the URL itself — so the guard prints a scheme, a length and a sha256 prefix for the URL,
-and a character-class-sanitised basename for the stray. Open item O-13 (does `SendStdOutToLogs` store stderr
+and a character-class-sanitized basename for the stray. Open item O-13 (does `SendStdOutToLogs` store stderr
 verbatim, and does the option-override parser see it?) stays open, but the guard no longer depends on its
 answer.
 
@@ -2005,7 +2005,7 @@ every login with a drive attached.
 `PathChanged=` is the fix, and the man page is **not** where that is settled: its
 "does not apply to `PathChanged=`/`PathModified=`" sentence (lines 96–97) is about *immediate activation when
 the path already exists at unit activation*, a different paragraph — conflating the two is how an earlier
-reading got this wrong in both directions. The behaviour on *termination* lives in systemd's `path.c`, and at
+reading got this wrong in both directions. The behavior on *termination* lives in systemd's `path.c`, and at
 v259 it reads `good = !initial && !from_trigger_notify && b != s->previous_exists` for `PATH_CHANGED` and
 `PATH_MODIFIED`, with `path_trigger_notify_impl` re-checking under `from_trigger_notify=true`. So
 `PathChanged=` does **not** re-trigger on termination: the fix below is sound at v259, and a udev
@@ -2194,7 +2194,7 @@ Retention on the drives (every run mints a new UUID set; nothing prunes; ~135 Gi
 
 The Overtoad's sentence for this tier ends at "the additional backup should". Proposed default until D-5 rules:
 
-- **Content**: the ten repos **plus** `juniper-legacy` (18 GB, no `.git`, in no tier today) **plus** the parent-level `notes prompts util backups` directories — all children of the Juniper parent, so `util/juniper-backup.bash --repos "…"` archives them without code changes — labelled `full`.
+- **Content**: the ten repos **plus** `juniper-legacy` (18 GB, no `.git`, in no tier today) **plus** the parent-level `notes prompts util backups` directories — all children of the Juniper parent, so `util/juniper-backup.bash --repos "…"` archives them without code changes — labeled `full`.
 - **Cadence**: monthly, when the drive is attached; the same scheduler with `JUNIPER_BACKUP_MEDIA_ROOT=/mnt` and `JUNIPER_BACKUP_DEVICES=JuniperArchive` — the relative (leaf) form, which the scheduler and the runner resolve to the same path — `JUNIPER_BACKUP_PERIOD_DAYS=30` and a second timer/path pair (`juniper-backup-full.*`).
 - **Mounting**: the drive gets an fstab line keyed by UUID with `noauto,nofail,x-systemd.automount,x-systemd.device-timeout=10s` under `/mnt/JuniperArchive`, so it is fstab-managed (rule 2) and appears the same way whether or not a desktop session exists. *(As built 2026-10-03, ml#2114.)* `util/juniper-backup.bash` takes an entry beginning with `/` as an absolute mount root, accepted only strictly under `/mnt`, `/media` or `/run/media`. That form is **runner-only**: the
   scheduler prefixes `${MEDIA_ROOT}` to every entry, so it never finds such a drive and the lane never runs on it — which is why the cadence above uses the relative form. Both now default to `/run/media/$USER`; the runner used to force `/media/pcalnon/`, a path udisks stopped using on 2026-09-07 (§4.5), so the change was
@@ -2962,7 +2962,7 @@ the item that closes S-1 and S-2, so it is not deferrable to P1 — but it is al
 | AC-11 | T3: first `full` set written; one archive restored and diffed against the live tree | manual |
 | AC-12 | `systemd-analyze security duplicati.service` reports an exposure **at or below 2.0** and no ✗ row outside the accepted set in note AC-12a; the server completes AC-3 under every confinement directive the unit sets — one it cannot run under is removed **and recorded**, never silently | `systemd-analyze security`; journal of the first start; a `systemd-run` trial against the **P0 step 1 data-folder freeze** first |
 | AC-13 | The job's `--run-script-before-required` equals `/usr/local/lib/duplicati/yamaguchi-pre-backup-guard.bash` and nothing else; no other run-script option is set (note AC-13a) | `python3 util/ad-hoc/yamaguchi_server_api.py export <id>`; diff against the design's path |
-| AC-14 | After any `.env` or `DAEMON_OPTS` change, `journalctl -u duplicati.service --since <ts>` contains **zero** `Unknown option supplied` lines — 2.4.0.0 logs an unrecognised option as a warning and **continues** (§7.3.3), so a typo is otherwise silent (note AC-14a) | `journalctl -u duplicati.service --since <ts> \| grep -c 'Unknown option supplied'` = 0 |
+| AC-14 | After any `.env` or `DAEMON_OPTS` change, `journalctl -u duplicati.service --since <ts>` contains **zero** `Unknown option supplied` lines — 2.4.0.0 logs an unrecognized option as a warning and **continues** (§7.3.3), so a typo is otherwise silent (note AC-14a) | `journalctl -u duplicati.service --since <ts> \| grep -c 'Unknown option supplied'` = 0 |
 
 Notes on the criteria above:
 
@@ -3052,7 +3052,7 @@ and what the STOP block at the top of §8 holds (note 10.1g).
   model as D-1's settings key, and a **distinct value** from it.
 - **(10.1d)** **D-14b.** The Dropbox root keeps `2770` while everything beneath `Backups/` moves to
   `duplicati:duplicati 2750`. The sync daemon runs as `pcalnon` and must write its own root; narrowing
-  that would break synchronisation rather than harden anything. The protection comes from the
+  that would break synchronization rather than harden anything. The protection comes from the
   destination tree below it, where only `duplicati` holds write on the directories — which is what an
   unlink requires.
 - **(10.1e)** **D-8 amended 2026-09-24: the one scrub runs before P0, not after P1.** The 2026-09-22 ruling
@@ -3264,7 +3264,7 @@ design was drafted from in `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-S
 - **Instruments and whether each could have produced a different answer**: §5.6 for the three root-cause legs (Lane A1 re-ran the database forensics twice, 13:40 and 13:49 CDT, byte-identical copies, and confirmed both adequacy arguments: the WAL replay that produced the 19-table local schema would have shown a server schema the same way, and a torn copy would have shown a broken frame chain or a `quick_check` error). Lane B2 notes that no adequacy statement exists for the §4.1 observations the plan acts
   on — an open item.
 - **Sample sizes**: system journal 2026-09-17 → 2026-09-21 (complete, re-read by two lanes); five server-database copies (four re-inspected by Lane A1, two by Lane B1 with an offline key-hash test); 877 destination files (re-counted); `/var/log/syslog*` back to 09-12 (Lane B1, counts only); 13 handoffs and 7 documents of record (Lane A2); Duplicati source at tag `v2.4.0.0_stable_2026-09-03` (Lanes A3 and B1); systemd 259.5 man pages.
-- **Agents per lane and entry points**: drafting — five step agents (1a documents of record; 1b handoffs + tooling; 2a live host; 2b repository + synthetic wrapper tests; 2c product sources). Validation — six agents, launched together, none seeing another's output: Lane A ×3 (A1 live host only; A2 repository and documents only; A3 product behaviour and code execution — the design's own tagged blocks run against synthetic inputs); Lane B ×3 (B1 refute the root cause and the recovery; B2 amputation and
+- **Agents per lane and entry points**: drafting — five step agents (1a documents of record; 1b handoffs + tooling; 2a live host; 2b repository + synthetic wrapper tests; 2c product sources). Validation — six agents, launched together, none seeing another's output: Lane A ×3 (A1 live host only; A2 repository and documents only; A3 product behavior and code execution — the design's own tagged blocks run against synthetic inputs); Lane B ×3 (B1 refute the root cause and the recovery; B2 amputation and
   actionability; B3 security). All six were killed mid-run by a session usage limit and resumed in place with context intact.
 - **Iterations and what each one changed**: **eight rounds** — two full rounds, a single-agent confirmation pass (round 3), and rounds 4–8 on 2026-09-24.
   **Round 1** (six agents, launched together, none seeing another's output) produced Lane A1's 13
@@ -3286,7 +3286,7 @@ design was drafted from in `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-S
   discards a correct key); that same probe put the candidate key on `systemd-run`'s argv, **regressing** a
   round-1 fix; `sqlite3` is not installed, so the probe's containment queries returned empty and its refusal
   misreported a query failure as "the copy is cleartext"; §7.3.3 asserted that 2.4.0.0 **exits** on an
-  unrecognised option when it warns and continues; Procedures A0 and A2 never placed their product; and the
+  unrecognized option when it warns and continues; Procedures A0 and A2 never placed their product; and the
   header claimed "fully reconciled" while this section still said four lanes were not applied. All are fixed
   above, and `util/ad-hoc/2026-09-22_apply_round2_corrections.py` carries the edit set.
   **Round 3** (one agent, briefed on round 2's corrections, reading a **frozen** document) confirmed 13 of

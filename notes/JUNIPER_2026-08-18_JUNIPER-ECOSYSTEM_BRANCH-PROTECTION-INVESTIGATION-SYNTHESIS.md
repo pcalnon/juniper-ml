@@ -177,5 +177,5 @@ claim from the project's own internal documents** — the `code_quality` diagnos
 analysis's prevention table. Both refutations required going to the live API and re-running the real
 screens over historical merges rather than reading the notes.
 
-The recurring lesson, now demonstrated twice in one day: **configuration is not behaviour, and an
+The recurring lesson, now demonstrated twice in one day: **configuration is not behavior, and an
 internal document asserting a mechanism is not evidence that the mechanism fired.**

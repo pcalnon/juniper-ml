@@ -132,7 +132,7 @@ Rolled-up totals after v7.0.1:
 | Section | v7.0.0 | v7.0.1 | Δ |
 |---|---|---|---|
 | §5 (Active Bugs) — open | 78 | ~69 | −9 (silently fixed) |
-| Recently shipped (§28) | n/a | 18 PRs catalogued | +18 |
+| Recently shipped (§28) | n/a | 18 PRs cataloged | +18 |
 | Observability audit items | 0 tracked | 27 (6 P1) | +27 |
 | Hotfix archaeology (P-1..P-9) | 0 | 6 entries | +6 |
 
@@ -177,12 +177,12 @@ Rolled-up totals after this status pass (with the 2026-05-25 audit-and-batch-shi
 |---|---|---|---|
 | §20 (Configuration/Deps) — open | 13 | 0 confirmed TODO + 0 ambiguous + 1 partial (CFG-07) | −12 (6 silently shipped + 5 explicitly shipped via CFG-06 / CFG-01 / CFG-02 / CFG-09 / CFG-08 + 1 partial via CFG-07) |
 | §21 (API/Protocol) — open | 10 | 1 confirmed TODO (API-05) + 0 ambiguous | −9 (4 silently shipped + 1 explicitly shipped via API-06 + 2 de-facto shipped via API-03 / API-04 + 1 reclassified ambiguous → confirmed TODO via API-05) |
-| Newly catalogued shipped | n/a | 15 items (CFG-12, CFG-13, CFG-14, CFG-16, API-01, API-02, API-08, **CFG-06**, **CFG-01**, **CFG-02**, **CFG-09**, **CFG-08**, **API-06**, **API-03**†, **API-04**†) | +15 |
+| Newly cataloged shipped | n/a | 15 items (CFG-12, CFG-13, CFG-14, CFG-16, API-01, API-02, API-08, **CFG-06**, **CFG-01**, **CFG-02**, **CFG-09**, **CFG-08**, **API-06**, **API-03**†, **API-04**†) | +15 |
 | Items needing deeper investigation | n/a | 0 (all 5 resolved: API-03 / API-04 → de-facto shipped, CFG-08 → shipped, CFG-07 → partial, API-05 → confirmed TODO) | −5 (audit closed) |
 
 † = shipped *de-facto* under a different tag (XREPO-05 / Phase 4D for API-04; default-parameter dispatch + unconditional RESET → STOPPED in the canopy state machine for API-03) — no explicit per-ID commit, no further PR needed.
 
-**Pattern observation**: the v7 roadmap's CFG-XX / API-XX entries fall into three classes that were not previously distinguished — (a) shipped under their own ID and never marked, (b) shipped under a different tag (XREPO-* / CC-* / unrelated PR) so the original ID was orphaned, (c) genuinely outstanding. The audit hit-rate (~67% already-done at the start of the pass, ~95% closed by the end of the 2026-05-25 batch) suggests the next CFG/API item should always be re-verified against current code before any worktree is created — formalised as a rule in `juniper-ml/CLAUDE.md` already (roadmap staleness, ~50% stale).
+**Pattern observation**: the v7 roadmap's CFG-XX / API-XX entries fall into three classes that were not previously distinguished — (a) shipped under their own ID and never marked, (b) shipped under a different tag (XREPO-* / CC-* / unrelated PR) so the original ID was orphaned, (c) genuinely outstanding. The audit hit-rate (~67% already-done at the start of the pass, ~95% closed by the end of the 2026-05-25 batch) suggests the next CFG/API item should always be re-verified against current code before any worktree is created — formalized as a rule in `juniper-ml/CLAUDE.md` already (roadmap staleness, ~50% stale).
 
 All ambiguous items from the original audit are now resolved. The two remaining work items in §20 + §21 are:
 
@@ -10199,7 +10199,7 @@ S
 
 **Recommended**: Approach A because resource leaks accumulate in long-running processes.
 
-✅ **Implemented 2026-04-26 (Phase 4E)** — juniper-data-client PR #36. `download_artifact_npz` now wraps `np.load` in a `with` block and materialises arrays via `np.asarray` while the NpzFile is still open. New `test_npzfile_resource_lifecycle.py` asserts no `ResourceWarning`, a complete array dict, and no fd-count growth across 50 calls; also a source-level guard against future regressions reintroducing an uncontext-managed `np.load`.
+✅ **Implemented 2026-04-26 (Phase 4E)** — juniper-data-client PR #36. `download_artifact_npz` now wraps `np.load` in a `with` block and materializes arrays via `np.asarray` while the NpzFile is still open. New `test_npzfile_resource_lifecycle.py` asserts no `ResourceWarning`, a complete array dict, and no fd-count growth across 50 calls; also a source-level guard against future regressions reintroducing an uncontext-managed `np.load`.
 
 ##### Implementation
 
@@ -10856,7 +10856,7 @@ S
 
 **Recommended**: Approach A for clean architecture; Approach B as interim solution.
 
-✅ **Implemented 2026-04-26 (Phase 4E, Approach B — interim)** — juniper-cascor-worker PR #34. The dynamic CandidateUnit import is now centralised behind `task_executor._get_candidate_unit_class()` with a clear `ImportError` pointing at `--cascor-path` and the canonical Approach A. Approach A (publishing `juniper-cascor-core` as a PyPI package with shared types) remains the canonical long-term fix and is tracked as **CW-05-FOLLOWUP** below.
+✅ **Implemented 2026-04-26 (Phase 4E, Approach B — interim)** — juniper-cascor-worker PR #34. The dynamic CandidateUnit import is now centralized behind `task_executor._get_candidate_unit_class()` with a clear `ImportError` pointing at `--cascor-path` and the canonical Approach A. Approach A (publishing `juniper-cascor-core` as a PyPI package with shared types) remains the canonical long-term fix and is tracked as **CW-05-FOLLOWUP** below.
 
 ##### Severity
 
@@ -11019,7 +11019,7 @@ S
 
 **Status**: **🟡 Open follow-up** to CW-05 (Phase 4E shipped Approach B as the interim).
 
-**Current Code**: `juniper_cascor_worker.task_executor._get_candidate_unit_class()` resolves `CandidateUnit` via a `sys.path`-driven runtime import. The seam is now centralised but still depends on the cascor source tree being on `PYTHONPATH` at install time (typically via `--cascor-path` on the worker CLI).
+**Current Code**: `juniper_cascor_worker.task_executor._get_candidate_unit_class()` resolves `CandidateUnit` via a `sys.path`-driven runtime import. The seam is now centralized but still depends on the cascor source tree being on `PYTHONPATH` at install time (typically via `--cascor-path` on the worker CLI).
 
 **Why this matters**: The runtime `sys.path` import:
 
@@ -11036,16 +11036,16 @@ S
 - *Cascor change*: Either depend on `juniper-cascor-core` and import the shared types from there, or re-export them so existing cascor imports keep working during migration.
 - *CI*: Add a cross-version compatibility matrix (worker × cascor-core × cascor) to catch contract drift early.
 - *Strengths*: clean dependency management; pinned versioning; no `sys.path`; deployable to PyPI without a cascor checkout; IDE/type-checker friendly; testable in isolation.
-- *Weaknesses*: requires extracting and stabilising a small public surface from cascor; needs a release/tagging cadence for `juniper-cascor-core`; one additional package to maintain.
+- *Weaknesses*: requires extracting and stabilizing a small public surface from cascor; needs a release/tagging cadence for `juniper-cascor-core`; one additional package to maintain.
 - *Risks*: extracting types may surface hidden coupling inside cascor (e.g. `CandidateUnit` reaching into `CascadeCorrelationNetwork` constants that are not yet stable). A spike to map the closure of imports starting at `CandidateUnit` is the natural first step.
 - *Guardrails*: lock the `juniper-cascor-core` API surface to a small, documented set of exports (start with `CandidateUnit`, `ActivationWithDerivative`, the constants modules, and `Logger`). Use `__all__` to lock public exports. Tag the first release `0.1.0` and require both worker and cascor to declare compatible version ranges in their pyproject metadata.
 
 **Approach B (interim — already shipped Phase 4E)**:
 
-- Centralised the dynamic import behind `_get_candidate_unit_class()` with a clear `ImportError` message pointing at `--cascor-path`. Documented the limitation in `task_executor.py`'s module docstring.
+- Centralized the dynamic import behind `_get_candidate_unit_class()` with a clear `ImportError` message pointing at `--cascor-path`. Documented the limitation in `task_executor.py`'s module docstring.
 - This is intentionally a one-line migration target: replacing the `from candidate_unit.candidate_unit import CandidateUnit` line inside `_get_candidate_unit_class()` with the real package import is the only worker-side change required to graduate to Approach A.
 
-**Recommended**: Schedule CW-05-FOLLOWUP as a Phase 5 / Phase 6 item alongside the broader cross-repo packaging work (Track 4 follow-up or Track 5 infrastructure). Approach A is the right long-term fix; the interim landed in Phase 4E to remove the worst smell (an uncentralised dynamic import scattered across the executor) without destabilising the in-flight track.
+**Recommended**: Schedule CW-05-FOLLOWUP as a Phase 5 / Phase 6 item alongside the broader cross-repo packaging work (Track 4 follow-up or Track 5 infrastructure). Approach A is the right long-term fix; the interim landed in Phase 4E to remove the worst smell (an uncentralized dynamic import scattered across the executor) without destabilizing the in-flight track.
 
 ##### Severity
 
@@ -11914,7 +11914,7 @@ S (< 1 hour)
 
 #### CONC-08: `is_running` Reads/Writes Inconsistently Locked
 
-**Status**: ✅ Implemented (Phase 3C, 2026-04-26) — juniper-canopy branch `concurrency/phase-3c-canopy-thread-safety`. `DemoMode` now exposes a thread-safe `running` property and `_set_running` helper, both serializing through the existing `self._lock`. The previously unprotected sites — `start()` (`if self.is_running and not reset`), `stop()`/`pause()`/`resume()` (`if not self.is_running`), `reset()` (`if was_running := self.is_running`), `regenerate_dataset()` (`if self.is_running`), and the training-thread completion writes (`self.is_running = False` after stop) — now use these helpers. Sites already inside `with self._lock:` blocks (init, completion-under-lock, get_current_state) keep direct attribute access since they're already protected. Verified by `src/tests/unit/test_demo_mode_running_property.py` (5 source-level checks that always run + 5 behavioural tests that `importorskip("torch")`).
+**Status**: ✅ Implemented (Phase 3C, 2026-04-26) — juniper-canopy branch `concurrency/phase-3c-canopy-thread-safety`. `DemoMode` now exposes a thread-safe `running` property and `_set_running` helper, both serializing through the existing `self._lock`. The previously unprotected sites — `start()` (`if self.is_running and not reset`), `stop()`/`pause()`/`resume()` (`if not self.is_running`), `reset()` (`if was_running := self.is_running`), `regenerate_dataset()` (`if self.is_running`), and the training-thread completion writes (`self.is_running = False` after stop) — now use these helpers. Sites already inside `with self._lock:` blocks (init, completion-under-lock, get_current_state) keep direct attribute access since they're already protected. Verified by `src/tests/unit/test_demo_mode_running_property.py` (5 source-level checks that always run + 5 behavioral tests that `importorskip("torch")`).
 
 **Current Code**: `demo_mode.py:1151,1293,1398,1478` — `self.is_running` checked outside lock in some paths, set inside lock in others.
 **Root Cause**: Boolean check-then-act on `is_running` is not atomic; race between check and subsequent action.
@@ -11980,7 +11980,7 @@ M (1-4 hours)
 
 #### CONC-09: Fire-and-Forget `asyncio.create_task` Without Stored Reference
 
-**Status**: ✅ Implemented (Phase 3C, 2026-04-26) — juniper-cascor branch `concurrency/phase-3c-conc-09-startup-task-references`. `lifespan()` now stores both auto-start tasks on `app.state.startup_tasks` (a list[asyncio.Task]) and attaches the new `_log_startup_task_exception` done-callback that logs any non-cancellation exception with `exc_info=` so failures surface at error level instead of being swallowed by the loop. Each task is also given a `name=` for debuggability. The shutdown phase cancels any in-flight startup task and awaits them with `asyncio.gather(..., return_exceptions=True)` so cancellation errors don't escape the lifespan boundary. Verified by `src/tests/unit/api/test_app_startup_tasks.py` (4 source-level checks that always run + 4 behavioural tests that `importorskip("torch")`).
+**Status**: ✅ Implemented (Phase 3C, 2026-04-26) — juniper-cascor branch `concurrency/phase-3c-conc-09-startup-task-references`. `lifespan()` now stores both auto-start tasks on `app.state.startup_tasks` (a list[asyncio.Task]) and attaches the new `_log_startup_task_exception` done-callback that logs any non-cancellation exception with `exc_info=` so failures surface at error level instead of being swallowed by the loop. Each task is also given a `name=` for debuggability. The shutdown phase cancels any in-flight startup task and awaits them with `asyncio.gather(..., return_exceptions=True)` so cancellation errors don't escape the lifespan boundary. Verified by `src/tests/unit/api/test_app_startup_tasks.py` (4 source-level checks that always run + 4 behavioral tests that `importorskip("torch")`).
 
 **Current Code**: `app.py:137,142` — `asyncio.create_task(_auto_start_training(...))` and `asyncio.create_task(_auto_start_canopy(...))` — task references not stored.
 **Root Cause**: Without stored references, task exceptions are silently swallowed and tasks can be garbage-collected.
@@ -12057,7 +12057,7 @@ S (< 1 hour)
 
 #### CONC-10: Health Monitor Deregister/Assign Race Window
 
-**Status**: ✅ Implemented (Phase 3D, 2026-04-27) — juniper-cascor branch `concurrency/phase-3d-conc-10-health-monitor-race`. `WorkerCoordinator._check_stale_workers` now holds `self._lock` across the entire per-worker sequence: re-check liveness via `self._registry.get(...)`, requeue any active task on `self._unassigned_tasks`, AND call `self._registry.deregister(...)`. Pre-fix the deregister was outside the lock, leaving a window in which `get_next_assignment(worker_id)` (which holds `self._lock` for its entire critical section) could land a task on the worker between the active-task handling and the deregister — incurring up to a 120s `_task_reassignment_timeout` delay before recovery. The send-callback unregister stays outside the lock per the lock-order rule. Verified by `src/tests/unit/api/test_coordinator_health_monitor_race.py::TestCheckStaleWorkersSourceLevel` (AST-based source checks that always run + behavioural test that races assignment vs deregister) — source check fails on the pre-fix code and passes after.
+**Status**: ✅ Implemented (Phase 3D, 2026-04-27) — juniper-cascor branch `concurrency/phase-3d-conc-10-health-monitor-race`. `WorkerCoordinator._check_stale_workers` now holds `self._lock` across the entire per-worker sequence: re-check liveness via `self._registry.get(...)`, requeue any active task on `self._unassigned_tasks`, AND call `self._registry.deregister(...)`. Pre-fix the deregister was outside the lock, leaving a window in which `get_next_assignment(worker_id)` (which holds `self._lock` for its entire critical section) could land a task on the worker between the active-task handling and the deregister — incurring up to a 120s `_task_reassignment_timeout` delay before recovery. The send-callback unregister stays outside the lock per the lock-order rule. Verified by `src/tests/unit/api/test_coordinator_health_monitor_race.py::TestCheckStaleWorkersSourceLevel` (AST-based source checks that always run + behavioral test that races assignment vs deregister) — source check fails on the pre-fix code and passes after.
 
 **Current Code**: `coordinator.py:379-408` — task can be assigned to a worker that is about to be deregistered, creating a 120s delay before task reassignment.
 **Root Cause**: No atomic check-and-assign for worker availability during task assignment.
@@ -15274,4 +15274,4 @@ These would have caught the v7.0.0 → v7.0.1 drift before it grew to ~654 commi
 
 ---
 
-*End of outstanding development items document (v7.0.1 — complete implementation roadmap with verified code solutions, severity/priority/scope classification, 6 parallel development tracks, 4-phase execution schedule across 12 weeks for ~300 items in 8 repositories, plus the new [§28 Recently Shipped](#28-recently-shipped-post-2026-04-23-v701-delta) cataloguing the post-2026-04-23 work folded in by the v7.0.1 hotfix update).*
+*End of outstanding development items document (v7.0.1 — complete implementation roadmap with verified code solutions, severity/priority/scope classification, 6 parallel development tracks, 4-phase execution schedule across 12 weeks for ~300 items in 8 repositories, plus the new [§28 Recently Shipped](#28-recently-shipped-post-2026-04-23-v701-delta) cataloging the post-2026-04-23 work folded in by the v7.0.1 hotfix update).*

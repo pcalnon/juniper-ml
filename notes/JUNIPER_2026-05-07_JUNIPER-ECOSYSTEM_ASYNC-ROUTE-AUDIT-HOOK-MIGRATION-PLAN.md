@@ -39,7 +39,7 @@
 
 **Open follow-ups** (deferred, not blocking) — tracked in [`JUNIPER_2026-05-07_JUNIPER-ECOSYSTEM_FOLLOWUP-ASYNC-ROUTE-AUDIT.md`](./JUNIPER_2026-05-07_JUNIPER-ECOSYSTEM_FOLLOWUP-ASYNC-ROUTE-AUDIT.md):
 - Item 1: branch-protection rule additions — each repo's "Require status checks" list still needs the new `Async-route audit (BUG-JD-10 class)` lane added (GitHub UI-only, no code change).
-- Item 2: centralised deny-list (§5.2 / Q3) — the `juniper-ml/util/check_async_routes.py` script for project-internal blocking calls (`store.get_meta`, etc.) has not been written. Phase 0 found that ruff's stdlib coverage caught all 27 sites without it; revisit if a future BUG-JD-10-class slips through.
+- Item 2: centralized deny-list (§5.2 / Q3) — the `juniper-ml/util/check_async_routes.py` script for project-internal blocking calls (`store.get_meta`, etc.) has not been written. Phase 0 found that ruff's stdlib coverage caught all 27 sites without it; revisit if a future BUG-JD-10-class slips through.
 - Doc-link hygiene: this plan is now referenced from inline comments in 4 repos' `ci.yml` and `.pre-commit-config.yaml`; if it ever moves, update those comments.
 
 The rest of this document remains as written for the audit trail.
@@ -60,7 +60,7 @@ async def batch_update_tags(...) -> ...:
         store.update_meta(dataset_id, meta_update)     # ← blocks event loop
 ```
 
-The fix pattern (already applied in BUG-JD-10's neighbour, `generate_dataset` at line 142, and now in `batch_update_tags` itself via PR juniper-data #90):
+The fix pattern (already applied in BUG-JD-10's neighbor, `generate_dataset` at line 142, and now in `batch_update_tags` itself via PR juniper-data #90):
 
 ```python
 meta = await asyncio.to_thread(store.get_meta, dataset_id)
@@ -228,7 +228,7 @@ Two-stage activation lets us land the hook (Phase 1) without enforcing it (run o
 
 ### 5.2 Project-specific deny-list
 
-For project-internal blocking calls that ruff's ASYNC rules don't recognise, we use a complementary AST check. Initial deny-list:
+For project-internal blocking calls that ruff's ASYNC rules don't recognize, we use a complementary AST check. Initial deny-list:
 
 | Pattern | Why it blocks |
 |---|---|
@@ -279,7 +279,7 @@ Per repo:
 | Phase 3 (cleanup) | varies — 1 hr to 1 day depending on Phase 0 count | Repo owner |
 | Phase 4 (enforce) | 30 min | One PR per repo |
 
-**Total ecosystem effort** (4 in-scope repos × phases 0–2 + 4 cleanup tracks + 4 enforce PRs): roughly 1–3 person-days, spread over 2–3 weeks if work is parallelised across repos. The dominant variable is Phase 3 cleanup volume, which Phase 0 quantifies before any commitment is made.
+**Total ecosystem effort** (4 in-scope repos × phases 0–2 + 4 cleanup tracks + 4 enforce PRs): roughly 1–3 person-days, spread over 2–3 weeks if work is parallelized across repos. The dominant variable is Phase 3 cleanup volume, which Phase 0 quantifies before any commitment is made.
 
 ---
 
@@ -308,20 +308,20 @@ Per repo:
 
    **Answer (2026-05-06)**: enumeration runs now. **Done** — see [`JUNIPER_2026-05-06_JUNIPER-ECOSYSTEM_ASYNC-ROUTE-VIOLATIONS.md`](./JUNIPER_2026-05-06_JUNIPER-ECOSYSTEM_ASYNC-ROUTE-VIOLATIONS.md). Headline: 27 total violations across 4 in-scope repos (15 production, 12 test); Phase 3 effort revised down to **~2.5 hours total** of code work. Worker is already clean.
 
-2. **Phase 4 enforcement order**: the proposed order (data → cascor → canopy → worker) optimises for blast radius. Alternative: enforce on the smallest first (worker → canopy → data → cascor) for confidence-building. Pick one.
+2. **Phase 4 enforcement order**: the proposed order (data → cascor → canopy → worker) optimizes for blast radius. Alternative: enforce on the smallest first (worker → canopy → data → cascor) for confidence-building. Pick one.
 
    **Answer (2026-05-06)**: **proposed order** (data → cascor → canopy → worker). The Phase-0 enumeration confirms the proposed order is also the ascending-cleanup-effort order (data: 30 min → cascor: 15 min → canopy: 1.5 hrs → worker: 0), so blast-radius ordering doesn't conflict with confidence-building.
 
-3. **Custom deny-list home**: live in `juniper-ml/util/` (centralised) or copy per-repo (autonomous)? Centralising means one update point but cross-repo dependency at lint time; per-repo means duplication but no coupling. Default to centralised unless that creates CI bootstrapping pain.
+3. **Custom deny-list home**: live in `juniper-ml/util/` (centralized) or copy per-repo (autonomous)? Centralizing means one update point but cross-repo dependency at lint time; per-repo means duplication but no coupling. Default to centralized unless that creates CI bootstrapping pain.
 
-   **Answer (2026-05-06)**: **centralised** in `juniper-ml/util/`. Revisit if it causes problems. The CI-bootstrapping concern is mitigable via `pip install juniper-ml` in each repo's CI bootstrap (already a dependency in some contexts via the `juniper-ml[all]` meta-package); per-repo copies can always be added later if cross-repo coupling becomes painful.
+   **Answer (2026-05-06)**: **centralized** in `juniper-ml/util/`. Revisit if it causes problems. The CI-bootstrapping concern is mitigable via `pip install juniper-ml` in each repo's CI bootstrap (already a dependency in some contexts via the `juniper-ml[all]` meta-package); per-repo copies can always be added later if cross-repo coupling becomes painful.
 
 ### 10.1 Resolved-question impact on the plan
 
 | Original plan section | Update from answers |
 |---|---|
 | §4 Phase 3 effort ("varies — 1 hr to 1 day") | **Revised to ~2.5 hours total** based on Phase 0 enumeration |
-| §5.2 deny-list home | **Centralised** in `juniper-ml/util/check_async_routes.py` |
+| §5.2 deny-list home | **Centralized** in `juniper-ml/util/check_async_routes.py` |
 | §7 effort estimate (1–3 person-days) | **Revised to ~1 person-day** ecosystem-wide |
 | §4 Phase 4 enforcement order | **Confirmed**: data → cascor → canopy → worker |
 

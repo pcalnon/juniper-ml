@@ -327,7 +327,7 @@ skip-if-secret-unset; release-train.yml:325-366). Kills 0 directly; attacks root
 `required_signatures` or the `pypi` environment gates.
 
 **Unverified / flagged for Overtoad:** merge-queue availability on a User-owned public repo (verify UI);
-merge_group required-context behaviour after wiring (smoke-test a scratch queued PR); Integration 1276151
+merge_group required-context behavior after wiring (smoke-test a scratch queued PR); Integration 1276151
 identity; DeployKey-to-main usage; the "no setting disables the Update-branch button" fact (load-bearing,
 minor UI-visibility rules not exhaustively verified); the M1 re-scoring's conditional (those deletions
 authored in the manual merge, not independently re-diffed per-incident); incident counts (134/133/125/

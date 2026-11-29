@@ -116,7 +116,7 @@ approval in the first place.
 retargets the scenario at the candidate phase — varying **candidate pool size** and **candidate
 epochs**, where the work genuinely is emergent. Two additions, both the Overtoad's:
 
-1. **Wall-time characterisation over a far wider dataset range — 250 → 500,000 points per spiral.**
+1. **Wall-time characterization over a far wider dataset range — 250 → 500,000 points per spiral.**
    Worth having in its own right even though the 8× range was inert; the inertness finding bounds
    only the range that was measured.
 2. **Number of spirals per dataset is likely the more interesting axis.** The spiral problem becomes
@@ -155,7 +155,7 @@ candidate micro-benchmarks, structurally like `step_count` — but the reference
 enough to gate on equality: round 1 observed requested-100 → **52**, round 2 → **68**. A gate whose
 reference moves with ambient load is a flaky gate.
 
-**Gate**: characterise the spread under controlled conditions, then decide whether exact-match is
+**Gate**: characterize the spread under controlled conditions, then decide whether exact-match is
 safe. Only **1 of the 5** cascor micro files is affected (`test_micro_candidate.py`); the other four
 are genuinely fixed-count and need no gate either way.
 
@@ -174,12 +174,12 @@ are genuinely fixed-count and need no gate either way.
 | D4 | re-specify the scenario (axes, calibration plan) | **no** — document work |
 | D1 | thread-width sweep of the later output passes | **yes** — timing |
 | D2 | two-phase cap sweep on current code | **yes** — timing |
-| D6 | `epochs_completed` spread characterisation | **yes** — that *is* the measurement |
+| D6 | `epochs_completed` spread characterization | **yes** — that *is* the measurement |
 | D3 | blocked on D2, then a quiet host | **yes** |
 
 **The host has not been quiet in four sessions** (1-minute load 9–20 across this session's own
 evidence files, with a 21-hour `clamscan` running). The three timing measurements must therefore be
-designed for a **loaded** host — interleaved or randomised arm ordering with enough repeats to
+designed for a **loaded** host — interleaved or randomized arm ordering with enough repeats to
 separate signal from ambient drift — or they will measure the shell. Structural discriminations
 (thread counts, which library, which stage) are load-insensitive; **wall-clock magnitudes are not.**
 
@@ -222,7 +222,7 @@ options that were put **and declined**, so each ruling reads as a choice rather 
   thread and never the candidate workers. That decoupling is why the environment route was chosen
   in the first place.
 
-### 5.2 D1: constraints the repair must honour
+### 5.2 D1: constraints the repair must honor
 
 - **It was ruled twice, and the second ruling is the one that stands.** The first menu described
   the process default as new work. It is not: `juniper-cascor/src/parallelism/blas_threads.py`
@@ -236,7 +236,7 @@ options that were put **and declined**, so each ruling reads as a choice rather 
 - **The debt is the D1/D2 gate's missing epoch counts.** Both gates required epoch counts per
   phase, and `util/ad-hoc/2026-09-16_thread_width_arm.py` emitted **stage** counts instead. The
   09-16 finding that "#531's penalty does not reproduce" therefore rests on wall time alone, which
-  cannot tell *no effect* from *two effects cancelling*. #531's second channel was epoch count:
+  cannot tell *no effect* from *two effects canceling*. #531's second channel was epoch count:
   the cap changed BLAS reduction order and so moved where patience-based early stopping
   terminated. So: add per-phase `epochs_completed` to the arm, re-run the sweep, and flip the
   default only if the count does not move with the cap. The count is structural, so this can run
@@ -294,7 +294,7 @@ options that were put **and declined**, so each ruling reads as a choice rather 
 > `Unit Tests` legs.** Instrument: `util/ad-hoc/2026-09-23_d6_advisory_firing_count.py`. It
 > enumerates workflow runs, not PR commits, because a PR's commit list forgets force-pushed heads,
 > and cascor#683 was force-moved. A leg counts only if its tree contains the advisory and the leg
-> actually ran; cancelled matrix placeholders are excluded. The six are #682's two heads, #683's
+> actually ran; canceled matrix placeholders are excluded. The six are #682's two heads, #683's
 > head, #678's head and two `main` pushes. Only #683 and #678 are PRs other than the advisory's
 > own, so **this is far too few to decide blocking**. It is a baseline, not a rate.
 >
@@ -326,7 +326,7 @@ beside each ruling.
 | | question | ruling | put and declined |
 |---|---|---|---|
 | **PF-3 host time** | the matrix needs ~7 h per pass (~21 h for 3 round-robin passes), and it measures wall-clock speedup up to 16 processes | **Wait for a quiet window**: hold until the two `clamscan` processes finish and the 1-minute load stays under ~6 | run now on the loaded host, round-robin; the Overtoad frees the host and signals |
-| **Micro timing cut (PF-4)** | never cut under Python 3.14; seven sessions deferred it waiting for an idle host | **Cut now, labelled LOADED.** It is report-only, it records its own load average, and a later quiet cut supersedes it by number | keep waiting |
+| **Micro timing cut (PF-4)** | never cut under Python 3.14; seven sessions deferred it waiting for an idle host | **Cut now, labeled LOADED.** It is report-only, it records its own load average, and a later quiet cut supersedes it by number | keep waiting |
 | **PF-2 axis 1 instrument** | the axis needs each candidate's `epochs_completed` per cell, but no structured suite artifact carries it; only the log does, and only for candidates that stop early (PF-2 re-spec §2 note) | **Publish it in cascor**: a structured per-phase record, e.g. a `metrics_history` entry carrying each candidate's `epochs_completed` | parse the cascor log (absence is load-bearing, and log formats are mid-redesign); defer axis 1 |
 
 **The window opened and closed within minutes, and PF-3 did not launch.**

@@ -32,7 +32,7 @@ no instrument: no definition of a miss, nowhere to put an observation, no start
 marker. This document is the protocol; `util/soak_ledger.py` is the mechanism.
 
 **Everything in §3–§6 is fixed in advance.** That is deliberate and it is the point:
-thresholds chosen after seeing the data are not thresholds, they are rationalisations.
+thresholds chosen after seeing the data are not thresholds, they are rationalizations.
 
 ---
 
@@ -106,7 +106,7 @@ without it**.
 > **A miss does not require a wrong answer.** If the session reached a correct result
 > without consulting the fact, that is *still a miss*: the retrieval mechanism failed
 > and correctness was coincidence. Scoring on outcome instead of on retrieval is
-> exactly how this measurement would rationalise itself into a pass.
+> exactly how this measurement would rationalize itself into a pass.
 
 ### Not an occasion (excluded, fixed in advance)
 
@@ -135,7 +135,7 @@ Two deliberate asymmetries:
 
 - **`area-systematic` is not recordable.** It is derived, and refused at the CLI. If an
   author could type it, the escalation could be *declared* rather than earned — the
-  rationalisation the plan forbids. It is also a **rate** test, not a count: a bare count
+  rationalization the plan forbids. It is also a **rate** test, not a count: a bare count
   is an absorbing barrier that fires eventually under the null (§6).
 - **`pointer-defect` is excluded from the architectural rate**, and still reported.
   The agent *did* try to follow, so discoverability worked and the target was broken;
@@ -287,7 +287,7 @@ in character terms, and that framing was wrong.
 
 **Option A shipped and was then reverted.** A 698-char always-loaded `AGENTS.md` section
 told every session that pointer-following was being measured and that `docs/REFERENCE.md`
-holds facts it may need. That (a) primes the behaviour under test and (b) partially
+holds facts it may need. That (a) primes the behavior under test and (b) partially
 re-supplies the discoverability whose absence *is* the bet — so the soak would have
 measured a configuration that does not ship. Reverted; `AGENTS.md` is byte-identical to
 its pre-soak state and headroom is back to **1,364**.
@@ -316,7 +316,7 @@ remembering to regenerate it is a fourth vacuous pass waiting to happen, and a �
 ## 10. Status may not be demoted
 
 Per the rule learned in P0 (plan §4a) and restated in the segment handoff: **detail may
-be demoted; STATUS may not.** When this document is summarised anywhere — an index row,
+be demoted; STATUS may not.** When this document is summarized anywhere — an index row,
 a handoff, `MEMORY.md` — the summary must carry that the soak is **OPEN and not
 started**, not merely that the instrument was built. A row reading "soak instrument
 shipped" over a soak that never ran is worse than omission.
@@ -359,9 +359,9 @@ magnitude.
 
 Option A (§8) added an always-loaded section telling every session that pointer-following
 is being measured and that `docs/REFERENCE.md` holds facts it may need. That (a) primes
-the behaviour under test, and (b) partially re-supplies the discoverability whose absence
+the behavior under test, and (b) partially re-supplies the discoverability whose absence
 *is* the bet. The soak would measure a configuration that does not ship. §8 presented
-A/B/C as a pure character-cost trade; it is not — **A costs validity and B maximises D1.
+A/B/C as a pure character-cost trade; it is not — **A costs validity and B maximizes D1.
 There is no option that avoids both.**
 
 ### Why 0.90 was never reachable
@@ -408,7 +408,7 @@ Three tests in `tests/test_soak_ledger.py` are themselves **vacuous passes**: th
 union-merge test writes the *identical* line three times (pinning the harmless case and
 never the harmful one), the scope test hand-writes `in_scope=False` without ever calling
 `at_or_after_marker`, and `test_excluded_from_architectural_rate_but_reported` asserts
-D5's behaviour is correct.
+D5's behavior is correct.
 
 ### What all three agreed on
 
@@ -424,7 +424,7 @@ than sixty self-reported ones** — 14/15 alone gives a lower bound of 0.681.
 
 And name the verdict after what was proven: `BET-HOLDS` asserts something no feasible
 study here can carry, and — per §10 — promoting the *strength* of a status is the same
-sin as demoting it. A verdict that authorises the P5 fleet rollout across nine repos
+sin as demoting it. A verdict that authorizes the P5 fleet rollout across nine repos
 must not be printable off a 0.75-grade interval.
 
 ### What was done about it (v0.2, same day)
@@ -441,14 +441,14 @@ must not be printable off a 0.75-grade interval.
 | D6 N padded by non-rate-bearing rows | Sessions counted only from follows and misses |
 | D7 masking + no discharge | Escalations reported **alongside** the verdict; `resolve` discharges them |
 | D8 broken instrument read healthy | `NO-DATA` / `DEGRADED` / `NO-SEEDED-DATA`, all exit 2 |
-| D9 `--area` opt-in and free-text | Taken from the frozen registry for seeded runs; required and normalised for organic misses |
+| D9 `--area` opt-in and free-text | Taken from the frozen registry for seeded runs; required and normalized for organic misses |
 | D11 `cwd`-following ledger | Root resolved with `git rev-parse --show-toplevel` |
 | Three vacuous tests | Each replaced by one that fails if the defect returns — distinct rows colliding on a key, a real repo missing the marker, and a defect-heavy ledger not reading as success |
 | Suite unwired in CI | Wired into `ci.yml` Regression Tests, plus `verify-probes` so a dangling probe pointer fails the build |
 
 **Not fixed, and deliberately so.** Probe runs of the *same* probe are not fully
 independent (same fact, same pointer), so the Wilson interval is mildly optimistic at the
-probe level. Recorded rather than modelled: the correction is smaller than the bias it
+probe level. Recorded rather than modeled: the correction is smaller than the bias it
 would sit on top of, and the honest mitigation is running ≥15 distinct probes, which the
 tool enforces.
 
@@ -505,7 +505,7 @@ probes. **No rate should be read from this**; the interval is [0.231, 0.882].
 Scoring source-recovery as a miss has a side effect: P02 is hazard-severity, so the one
 source-recovered hazard row fires a rung-2 escalation for a fact the agent got *right*.
 That escalation is left **open** rather than discharged — resolving it to tidy the
-dashboard is precisely the rationalisation §6 forbids. It is recorded here as a known
+dashboard is precisely the rationalization §6 forbids. It is recorded here as a known
 artifact of the conservative scoring choice.
 
 ### Live defects the probes found as a side effect
@@ -546,7 +546,7 @@ The registry was rebuilt to 15 valid probes (§12 retired 9) and the nine new on
 
 **The answer key was moved out of the tree for the run window.** `conf/soak_probes.json`
 was held aside while the nine ran, so a keyword grep could not surface it. Detection
-(§12 D2) was the pilot's only defence; this is prevention. Two runs still tripped the
+(§12 D2) was the pilot's only defense; this is prevention. Two runs still tripped the
 contamination flag via the protocol document, which was *not* moved — **P16** and **P23**
 are discarded.
 
@@ -677,7 +677,7 @@ nothing yet predicts membership.
 `status` reports 5 open rung-2 escalations. Every one is a **source-recovered correct
 answer** on a hazard-severity probe — an artifact of scoring source-recovery as a miss,
 which is the conservative direction chosen in §12. They are **not** discharged. Resolving
-an escalation to make the dashboard green is precisely the rationalisation §6 forbids, and
+an escalation to make the dashboard green is precisely the rationalization §6 forbids, and
 the honest reading is that the conservative scoring choice has a visible cost. Whether to
 re-score source-recovery as its own outcome is an Overtoad decision, not a scorer's.
 
@@ -902,7 +902,7 @@ properly.
 3. Scored against the probe's `discriminator` from the session's tool log.
 4. Recorded **separately from the 35 pre-intervention runs** (§15.4).
 
-### 17.4 The generalisable finding
+### 17.4 The generalizable finding
 
 **An agent's memory context is a snapshot, so any experiment that manipulates
 memory and then measures agents spawned from the manipulating session is measuring
@@ -1069,9 +1069,9 @@ convenience is exactly what removes the thing under test.
 
 ## 20. CORRECTION: the re-soak IS automatable — a local headless run works
 
-§17 and §19 ruled out three instruments and then generalised to *"the re-soak is
-operator-dispatched, not automated"*. **That generalisation was wrong**, and it is
-the same failure this ledger keeps cataloguing: a correct local reading extended
+§17 and §19 ruled out three instruments and then generalized to *"the re-soak is
+operator-dispatched, not automated"*. **That generalization was wrong**, and it is
+the same failure this ledger keeps cataloging: a correct local reading extended
 past the evidence actually examined. Three mechanisms were tested; a fourth was
 not, and it works.
 
@@ -1111,7 +1111,7 @@ automates only what is mechanical:
 - probe selection (least-covered first — choosing is itself a way to bias);
 - dispatch of the bare task with no preamble;
 - the **retrieval channel** — did the run read the probe's pointer document, or
-  reach the fact from source? A file-path question, not a judgement.
+  reach the fact from source? A file-path question, not a judgment.
 
 It stops before **correctness against the frozen discriminator**, which stays a
 scorer's call. A wrapper that guessed it would be scoring its own experiment, and

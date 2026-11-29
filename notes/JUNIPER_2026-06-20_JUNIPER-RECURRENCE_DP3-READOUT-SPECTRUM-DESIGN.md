@@ -47,7 +47,7 @@ invariant are preserved; D-WS4-2 (`target_dt` as a readout feature) is preserved
   `F=10, d=16 → 160` memory columns; for the synthetic single-channel case `F=1`.
 - **Readout (trained).** `LMURegressor._features` builds the design matrix `[ M | target_dt? | 1 ]`
   (162 cols for equities), then `ridge==0.0` (default) → `np.linalg.lstsq`; `ridge>0.0` → ridge normal
-  equations (bias never penalised). A `ridge` parameter **already exists**.
+  equations (bias never penalized). A `ridge` parameter **already exists**.
 - **Public surface that is load-bearing today** (verified against tests): the constructor
   `LMURegressor(d, theta, *, ridge, time_unit, random_seed)`; `model._coef` (read by `LMUSerializer`
   and asserted in `tests/test_lmu_model.py`); `model._uses_target_dt`; `describe_topology()["meta"]`

@@ -4,7 +4,7 @@
 - **Author**: Paul Calnon
 - **Date**: 2026-09-03 (revised 2026-09-04)
 - **Status**: **Revision 4** — root cause settled; §§5-8 restructured onto **four exhaustive mechanism slices**, of which **1a closes X7 alone**. Ready to implement 1b then 1a; 1c/1d follow.
-- **Defect**: X7, first labelled in [`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-DEADLOCK-PROPOSALS.md`](JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-DEADLOCK-PROPOSALS.md) §6.1
+- **Defect**: X7, first labeled in [`JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-DEADLOCK-PROPOSALS.md`](JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-DEADLOCK-PROPOSALS.md) §6.1
 - **Evidence**: `reports/2026-09-02_canopy-selection-deadlock/` (X7 lanes: `x7_laneA{1,2,3}.md`, `x7_fix_F{1,2,3,4}.md`, `x7_laneB{1,2}.md`)
 - **Operator surface**: [`docs/REFERENCE.md` § X7 Off-Loop Census](../docs/REFERENCE.md#x7-off-loop-census). The canopy slice-1a gate is authority **for `main.py` only** — four of the sites live outside it. The count is **58**, shipped as juniper-canopy#567; §5.2 below carries the full history (40 → 39 → 37 → 52 → 58).
 
@@ -18,7 +18,7 @@ honesty chain, which is a separate defect discovered during this arc and sequenc
 
 **This is the fourth design.** Three predecessors were refuted, every one by **measurement** and none
 by reasoning: the first in full (§4), the second on ten counts, the third on nine — the last being
-that its single PR was *the partial fix it forbids*. §§5-8 are now organised by **mechanism**, which
+that its single PR was *the partial fix it forbids*. §§5-8 are now organized by **mechanism**, which
 is what finally makes the work both small and complete. §4 is retained because each of the first
 plan's four steps is the change a competent engineer reaches for, and three are actively harmful —
 without that record, the next reader re-derives all four.
@@ -45,7 +45,7 @@ measured at the client (123.13 s) and confirmed end-to-end (123.12 s) — three 
 number.
 
 **Direct evidence of loop blocking**: one `/v1/health` (3.008 s) stalled the pure-async
-`/v1/health/live` for **2.603 s** — its exact remainder; 8 concurrent → 24.05 s serialised. The
+`/v1/health/live` for **2.603 s** — its exact remainder; 8 concurrent → 24.05 s serialized. The
 loop thread's kernel `wchan` read `hrtimer_nanosleep` throughout the outage and flipped to
 `ep_poll` the instant it ended.
 
@@ -91,7 +91,7 @@ Derived from measurement, not preference. A design that misses any of these is r
 | **C2** | Upstream call rate must be independent of browser-tab count and poller count | ρ scales with tabs otherwise (§4.2) |
 | **C3** | Handler latency must fit the dashboard's own budget: **1.0 s** fast lane, **2.0 s** normal (`canopy_constants.py:373-374`) | otherwise every panel renders an error div even when "fixed" |
 | **C4** | Concurrent outbound cascor calls must be **bounded**, and the bound must be < the 20-slot executor (`min(32, cpu+4)`, verified) | unbounded offload measured **3 → 42** upstream requests and peaked 20/20 |
-| **C5** | ~~The shared `requests.Session` must not be used concurrently from multiple threads~~ **REFUTED (§5.2)** — the client mutates session state only in `__init__`; the shared object is a thread-safe urllib3 pool. Restated: **the client must not mutate session state per request**, pinned by T-A4 | premise was correct (the loop did serialise at concurrency 1); the documented hazard does not apply to this client's usage |
+| **C5** | ~~The shared `requests.Session` must not be used concurrently from multiple threads~~ **REFUTED (§5.2)** — the client mutates session state only in `__init__`; the shared object is a thread-safe urllib3 pool. Restated: **the client must not mutate session state per request**, pinned by T-A4 | premise was correct (the loop did serialize at concurrency 1); the documented hazard does not apply to this client's usage |
 | **C6** | An unknown/stale backend status must never be presented as a *fresh negative* fact | the adapter returns `{"is_training": False, "error": …}` rather than raising (§5.1); a cache that stamps that `FRESH` fabricates "not training" |
 | **C7** | Health must **surface staleness**, and must **stay 200/degraded** on an upstream outage | ratified: `values.yaml:222-226` — "upstream … outages remain 200/degraded so the dashboard stays useful with cached state" — and guarded by `test_canopy_never_returns_503_on_upstream_down` (`src/tests/unit/test_health.py:300-315`) |
 | **C8** | Retries must not be applied to non-idempotent verbs | `POST /v1/training/start` measured reaching the server **4×** |
@@ -110,7 +110,7 @@ Recorded because each step is the obvious move, and three are harmful.
 was to pass explicit values — but **`timeout=30, retries=3` ARE the defaults** (verified). The
 first plan proposed applying the settings under which the defect was measured.
 
-Choosing *different* values also fails. Lane B1 computed utilisation and confirmed each row
+Choosing *different* values also fails. Lane B1 computed utilization and confirmed each row
 empirically (λ ≈ 1.47/s per tab; c = 20 offloaded):
 
 | setting           | per-call cost | ρ, 1 tab | 2 tabs   | 4 tabs |
@@ -132,8 +132,8 @@ erroring. **No `(timeout, retries)` pair satisfies C2 and C3 together.**
   outage — and stopping training is precisely what an operator does during an X7 event.
 - **Deletes the only back-pressure.** Measured at canopy's real cadence: inline → 3 upstream
   requests; `to_thread` → **42** (14×), executor peak **20/20**, mean occupancy 16.2. `to_thread`
-  is **uncancellable**, so a client abandoning at 1-2 s does not free the slot. Violates C4.
-- **Introduces a thread-safety bug.** Violates C5: the blocked loop is currently serialising a
+  is **uncancelable**, so a client abandoning at 1-2 s does not free the slot. Violates C4.
+- **Introduces a thread-safety bug.** Violates C5: the blocked loop is currently serializing a
   non-thread-safe `Session` at concurrency 1; offloading puts 20 threads on it with
   `pool_maxsize=10`. The defect is accidentally protecting itself.
 
@@ -236,7 +236,7 @@ uses `asyncio.to_thread` 30 times. This slice makes that convention **total**.
   (`to_thread(backend.f)` — never a `Call` node) and **8 named closures**, so it would emit 8 false
   positives on the exemplar code while missing 13 correct offloads.
 - **Session safety (C5) — REFUTED on inspection; no client change ships.** The premise stands: the
-  pre-fix serialisation was accidental, the blocked loop held concurrency at 1, and 1a removes that.
+  pre-fix serialization was accidental, the blocked loop held concurrency at 1, and 1a removes that.
   The remedy does not. `JuniperCascorClient` mutates session state **only in `__init__`** — two
   `mount()` calls and one API-key header (`client.py:142-183`) — and `_request` passes method, url,
   json, params and timeout as *arguments*, touching nothing on the session (`client.py:530-545`).
@@ -291,7 +291,7 @@ renders from the class. `for_status()` continues to serve last-OK plus `stale` a
 
 ### 5.4 Slice 1d — admission control
 
-`asyncio.to_thread` is uncancellable, so abandonment cannot be implemented by cancelling. Measured:
+`asyncio.to_thread` is uncancelable, so abandonment cannot be implemented by canceling. Measured:
 30 POSTs abandoned by their caller at 1.25 s still produced **all 30** upstream calls over 45 s
 behind `Semaphore(4)`. The achievable remedy is **admission control**: each offloaded job carries a
 deadline derived from **its own caller's budget** (§5.5), and the worker checks it *before* issuing
@@ -367,7 +367,7 @@ defect. That is a property the previous single-PR plan did not have.
 ## 6. Test plan
 
 Designed against the **five** vacuous checks this arc has measured: the ruff hook, the latency
-percentile, the completion count, the pair that cancelled, and a route choice that voided its own
+percentile, the completion count, the pair that canceled, and a route choice that voided its own
 guard.
 
 **Per slice**, so each is independently acceptable:
@@ -391,7 +391,7 @@ outrun, so T-A2 passed while its own guard was violated. The guard must pin the 
 counts.
 
 **Harness constraint**: `asyncio.to_thread` exposes no shutdown seam, and a hung thread blocked
-`asyncio.run` finalisation past 40 s under pytest. Stubs are **bounded**; the discriminating quantity
+`asyncio.run` finalization past 40 s under pytest. Stubs are **bounded**; the discriminating quantity
 is **latency**, which is why T-A2 asserts a deadline rather than completion.
 
 **Placement**: the coverage gate reads only `src/tests/unit/` and `src/tests/regression/` with
@@ -404,7 +404,7 @@ is **latency**, which is why T-A2 asserts a deadline rather than completion.
 | PR | repo | slice | why here |
 | --- | --- | --- | --- |
 | **1b** | canopy | client plumbing | precedes 1a; bare offload without it is the 3 → 42 amplification |
-| **1a** | canopy | **off-loop discipline** | **closes X7**; acceptance is an AST scan, not a judgement |
+| **1a** | canopy | **off-loop discipline** | **closes X7**; acceptance is an AST scan, not a judgment |
 | **1c** | canopy | cache + classifier + status-bar class | load reduction and honesty; **droppable without reopening X7** |
 | **1d** | canopy | admission control | removes wasted upstream work |
 | **2** | canopy | demo-mode honesty | must precede any probe tightening |
@@ -455,14 +455,14 @@ the hang and never the fallback; they are mutually exclusive by timing.
 - **Design review round 1 (1 agent, measurement-first)** — validated D1's mechanical core; refuted
   its safety layer on ten counts.
 - **Design review round 2 (1 agent, briefed on the corrections only)** — **nine blocking findings**,
-  including a *restored-and-reclosed* instance: corrections 5 and 6 cancelled, producing a test that
+  including a *restored-and-reclosed* instance: corrections 5 and 6 canceled, producing a test that
   passes on the defect while its own vacuity guard fails. Also found that the revision would have
   deleted the product's only working outage indicator (PR #340), that the shared breaker poisons the
   cache, that no probe reads the body, and that a constraint was added with no design satisfying it.
 - **Reconciler re-derivations**: the 123 s cost (client and end-to-end), executor size (20), client
   defaults and retry-verb list, the dashboard's own 1.0 s/2.0 s budgets, the ruff gate's green
   result, the dead `workers: 4` config, the `:1012-1031` cache anti-pattern, the adapter's
-  return-not-raise behaviour, the `values.yaml` negation, the PR #340 indicator, and the shared `_cb`.
+  return-not-raise behavior, the `values.yaml` negation, the PR #340 indicator, and the shared `_cb`.
 
 **Status of this revision**: §§5-10 are a **rewrite**, not a patch, and have **not** been reviewed.
 Four successive plans in this arc were refuted — every one by measurement, none by reasoning. The

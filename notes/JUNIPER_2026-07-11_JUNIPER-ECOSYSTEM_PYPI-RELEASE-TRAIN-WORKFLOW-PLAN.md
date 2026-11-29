@@ -20,7 +20,7 @@ It builds directly on the companion audit
 [`JUNIPER_2026-07-11_JUNIPER-ECOSYSTEM_PYPI-RELEASE-SURFACE-AUDIT.md`](JUNIPER_2026-07-11_JUNIPER-ECOSYSTEM_PYPI-RELEASE-SURFACE-AUDIT.md)
 (hereafter **the audit**), which inventoried all **18 publishable packages** across 8 repos, classified
 each (**7 UNRELEASED_CHANGES, 11 UP_TO_DATE, 0 BUMPED_NOT_RELEASED, 0 NEVER_RELEASED**), verified the
-`pypi`/`testpypi` environment gates as uniform, and catalogued six drift findings (F-1..F-6). This plan
+`pypi`/`testpypi` environment gates as uniform, and cataloged six drift findings (F-1..F-6). This plan
 does **not** redo that inventory; it consumes the audit's §7 detection pipeline as its specification.
 
 The central design idea is a **two-gate, three-mode** machine that removes manual toil *between* the
@@ -342,7 +342,7 @@ the base and **passes only if all** hold:
 If the guard **passes** and required checks are green, the train enables merge via
 `gh pr merge --auto --squash`. If the guard **fails**, the PR is untouched and **falls back to the
 standard Overtoad gate** — it never auto-merges. The guard is added to the target repo's **required status
-checks** so `--auto` cannot complete until it passes (auto-merge honours required checks).
+checks** so `--auto` cannot complete until it passes (auto-merge honors required checks).
 
 ### 7.3 Auto-merge preconditions (Overtoad config, called out honestly)
 
@@ -414,7 +414,7 @@ run the same driver, but Actions is preferred as the *primary* because (a) it is
 reproducible with pinned action SHAs (the fleet convention — see `publish.yml:48` pinned checkout), (b) it
 already holds the OIDC + environment plumbing, (c) it needs no always-on host, and (d) the Overtoad's
 "verify-before-first-cron" discipline (memory) applies cleanly to a `workflow_dispatch`. A Claude Code
-routine remains a viable **fallback operator** for ad-hoc re-runs and for the judgement-heavy proposal-PR
+routine remains a viable **fallback operator** for ad-hoc re-runs and for the judgment-heavy proposal-PR
 *authoring* (release-notes prose), invoked manually — but the scheduled backbone is Actions.
 
 ### 9.2 Cross-repo write identity (PAT vs GitHub App)
@@ -490,7 +490,7 @@ file** (`gh release create --notes-file …`, procedure §11.4, lines 522-528).
 ### 10.2 Archival location — central is canonical (resolving F-3)
 
 **Recommendation: the central `juniper-ml/notes/releases/` archive is the canonical, single source of
-truth for every package** (honouring procedure §11.3, lines 497-509), with the `_v` separator
+truth for every package** (honoring procedure §11.3, lines 497-509), with the `_v` separator
 (`RELEASE_NOTES_<pkg>_v<ver>.md`). Rationale: it is the ratified convention, it gives one fleet-wide
 auditable record, the orchestrator lives in juniper-ml so it writes there natively, and the structural
 guard then only ever reasons about one repo's layout. Consequences:

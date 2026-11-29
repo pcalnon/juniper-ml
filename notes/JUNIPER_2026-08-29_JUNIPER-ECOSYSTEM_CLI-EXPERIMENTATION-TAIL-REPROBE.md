@@ -6,7 +6,7 @@ re-probed against the tree at `origin/main` = `d1f949e9`.
 
 **Why**: the handoff itself warns that its own T7 line numbers went stale between drafts
 ("a first pass of this handoff had four of the five crossed, so re-check rather than trusting
-them"). That warning generalises. A tail that is copied forward at every hop accumulates items
+them"). That warning generalizes. A tail that is copied forward at every hop accumulates items
 that were closed elsewhere by other owners, and nothing in the chain re-checks them — the
 handoff records what the *previous* session believed, and belief is not a probe.
 
@@ -94,7 +94,7 @@ record — **this section overrides them where they disagree.**
    (dropping `/docs` and `/openapi.json`), and recurrence's `test_app_smoke.py` asserted the old,
    defective contract. It stayed hidden because that lane is **path-filtered** — `main`'s newest
    *green* app run was for an OLDER sha than `main` itself. Fixed in juniper-recurrence#141
-   (assert the real contract both ways; floor raised to `>=0.6.0` so a security behaviour stops
+   (assert the real contract both ways; floor raised to `>=0.6.0` so a security behavior stops
    being resolution-dependent). Fanned out to juniper-cascor#599 and juniper-canopy#539, which
    carried the same *coupling* though — unlike recurrence — no live exposure, because both
    un-mount docs whenever auth is on. juniper-data was already correct (APD-DATA-024).
@@ -371,7 +371,7 @@ Three things follow.
    counted above — it survives as its own item.
 
 3. **A repair pass is not self-validating.** 354 `v3 brief repaired` markers exist; 163 of the
-   entries carrying one still have a broken title. Before any further repair is authorised it
+   entries carrying one still have a broken title. Before any further repair is authorized it
    should be paired with this scan as an acceptance gate (`--check` exits 1 while artifacts
    remain), or the next pass will bank the same result.
 

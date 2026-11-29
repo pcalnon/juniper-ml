@@ -1,6 +1,6 @@
 # Turing H5: risk analysis of the restored MCP-server trees
 
-- **Project**: Juniper ML Research Platform, juniper-ml, turing host bring-up. The analysed trees sit outside every repository, in `~/.claude/mcp-servers/`.
+- **Project**: Juniper ML Research Platform, juniper-ml, turing host bring-up. The analyzed trees sit outside every repository, in `~/.claude/mcp-servers/`.
 - **Author**: Paul Calnon (analysis via Claude Code on turing, the "mac dev" session)
 - **Date**: 2026-10-21
 - **Version**: 1.0.0
@@ -307,7 +307,7 @@ After B, the restore check's provenance FAILs by design. The renamed files show 
 - It added RR-13 (IDE agents) and RR-14 (searches), and widened RR-10 to every registration path.
 - It corrected RR-6's pull reasoning; split RR-2 between the `.dxt` files and the `.zip`; re-calibrated RR-11 and RR-12; and made B.1 and B.2 safe, renaming in place rather than moving.
 - It added B.5, O-8 (backups) and O-9 (version binding), and set the agi pin per the audit's §8.3.
-- **V2-01's suggested experiment was not run.** It proposed a scratch-repository `git pull` after `clone --revision`, and the session's guard refuses git outside its worktree. RR-6 therefore states the pull behaviour as git's documented default, untested, and B.5 is the control that holds either way.
+- **V2-01's suggested experiment was not run.** It proposed a scratch-repository `git pull` after `clone --revision`, and the session's guard refuses git outside its worktree. RR-6 therefore states the pull behavior as git's documented default, untested, and B.5 is the control that holds either way.
 
 **V3, restoration reproducibility.**
 - It derived parity by its own walk: 270 of 270 lockfile pairs, and 174 of 174 installed in 175 directories.

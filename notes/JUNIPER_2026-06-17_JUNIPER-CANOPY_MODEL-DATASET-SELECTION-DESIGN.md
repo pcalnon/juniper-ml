@@ -49,13 +49,13 @@ A0 (registry + de-dup) is independent of all UX choices and proceeds first (§10
 | # | Decision |
 |---|---|
 | D1 | Compatibility is a **multi-axis capability/requirement predicate** (§4), not `ndim` alone. The fine discriminator is temporal structure; `task_type` is carried but currently inert across the seeded models. |
-| D2 | **Reason at the locus, via label suffix.** Incompatible options are **disabled (greyed)** to prevent selection; the *reason* is rendered **on the option itself** — a label suffix in the dataset dropdown ("Spirals — needs 2-D model") and a reason cell in the model table. No reverse-mapped selected-side tooltip as the sole channel. |
+| D2 | **Reason at the locus, via label suffix.** Incompatible options are **disabled (grayed)** to prevent selection; the *reason* is rendered **on the option itself** — a label suffix in the dataset dropdown ("Spirals — needs 2-D model") and a reason cell in the model table. No reverse-mapped selected-side tooltip as the sole channel. |
 | D3 | **Compatibility grid is a secondary, informational view** behind a "compatibility / help" affordance — not the primary selector. |
 | D4 | **Clear/reset = conventional inline ✕** on each control (clearing one auto-widens the other via the gate). The original cross-placement is retained as a **spike alternative** (OQ-2), not the default. |
-| D5 | **Conflict rule is a swappable policy** (§5.6). Correctness comes from the predicate + backend (applied symmetrically); greying/labelling is a best-effort affordance, **not** the correctness guarantee. ~~The default policy (dataset-primary vs model-primary) is chosen after the A1 spike / first real use.~~ **Default RATIFIED 2026-09-22 as `model-primary`, resolved by clearing — see §5.6 and OQ-6.** |
+| D5 | **Conflict rule is a swappable policy** (§5.6). Correctness comes from the predicate + backend (applied symmetrically); graying/labeling is a best-effort affordance, **not** the correctness guarantee. ~~The default policy (dataset-primary vs model-primary) is chosen after the A1 spike / first real use.~~ **Default RATIFIED 2026-09-22 as `model-primary`, resolved by clearing — see §5.6 and OQ-6.** |
 | D6 | **Scale is first-class** (§6): near-term dozens-to-hundreds of model variants → categorization + faceting + search, backed by a registry carrying `category`/`family`/`variant`/`version`. |
 | D7 | **Model selection lives on a dedicated full-width surface** (a Models tab or modal — §9 OQ-1) with a **searchable, facet-filtered table**. The **sidebar keeps the dataset dropdown + a compact "Model: X ▸ change" summary** that opens the surface. The dropdown is *not* the scale vehicle. |
-| D8 | **Lifecycle status drives presentation** (§5.7). `status ∈ {live, coming_soon, experimental, deprecated, broken}`; non-`live` models are shown but Train-disabled with a distinct reason — separate from incompatibility greying. |
+| D8 | **Lifecycle status drives presentation** (§5.7). `status ∈ {live, coming_soon, experimental, deprecated, broken}`; non-`live` models are shown but Train-disabled with a distinct reason — separate from incompatibility graying. |
 
 ---
 
@@ -101,7 +101,7 @@ compatible(dataset, model) :=
   clause; existing entries default it to "don't care".
 - **Pure + browser-free.** The predicate and resolvers `compatible_models(dataset)` /
   `compatible_datasets(model)` are unit-tested with no browser (the roadmap "B0" gate).
-  They — not the UI greying — are the correctness guarantee (D5).
+  They — not the UI graying — are the correctness guarantee (D5).
 - **`ndim` sufficiency is temporary.** For the two *seeded* models (`cascor` 2-D,
   `recurrence` 3-D) the predicate happens to reduce to `ndim`. It becomes insufficient
   the instant a second 3-D model lands (the §1 trigger) — which is why the predicate is
@@ -118,7 +118,7 @@ summary) and a **dedicated full-width model-selection surface** (D7).
 ### 5.1 Surfaces
 
 - **Sidebar** keeps: the **Dataset Type** dropdown (with inline ✕, D4, and reason-suffix
-  greying, D2) and a **compact model summary** — "Model: `LMU-growth-v3` ▸ change" — a
+  graying, D2) and a **compact model summary** — "Model: `LMU-growth-v3` ▸ change" — a
   button opening the surface. Fits the width-pinned rail; no scale pressure there.
 - **Model-selection surface** (a new *Models* tab or a modal — OQ-1): a **searchable,
   facet-filtered table** of model variants. This is the browse-and-compare control the
@@ -130,15 +130,15 @@ summary) and a **dedicated full-width model-selection surface** (D7).
   (with reason when incompatible)** / (benchmark id, last-result — later).
 - Facets: `category`, ndim-fit, task fit, `status`, `tags`. Search matches
   `label` + `family` + `category` + `tags` (not label-only — §8).
-- Compatible rows are selectable; incompatible rows are greyed with the reason in the
+- Compatible rows are selectable; incompatible rows are grayed with the reason in the
   compatibility cell (D2). `status≠live` rows are Train-disabled with a status reason
   (D8), independent of compatibility.
 
 ### 5.3 Bidirectional gate across the two surfaces (FR2)
 
-- Selecting a **dataset** (sidebar) marks/greys incompatible **models** in the table and
+- Selecting a **dataset** (sidebar) marks/grays incompatible **models** in the table and
   annotates the sidebar summary ("3-D models only"); the table is pre-filtered on open.
-- Selecting a **model** (surface) greys incompatible **datasets** in the sidebar dropdown
+- Selecting a **model** (surface) grays incompatible **datasets** in the sidebar dropdown
   (reason suffix). Recomputed on change and on surface-open.
 
 ### 5.4 Reason placement (D2 / Fork 2)
@@ -158,7 +158,7 @@ OQ-2 spike alternative, not the default.
 
 ### 5.6 Conflict resolution (D5 / Fork 3)
 
-A newly *selected* option is never incompatible (greyed). A conflict can only arise by
+A newly *selected* option is never incompatible (grayed). A conflict can only arise by
 **changing** an already-set value so the other side is stranded. Resolution is a **single
 swappable policy** in the resolver:
 
@@ -167,8 +167,8 @@ swappable policy** in the resolver:
   benchmarking trajectory.)
 
 ~~Default chosen post-spike.~~ The predicate + backend (§5.9) enforce correctness regardless
-of which policy/UI affordance is active — greying is best-effort, **not** the guarantee
-(so a coarse-greying gap cannot push an invalid pair through).
+of which policy/UI affordance is active — graying is best-effort, **not** the guarantee
+(so a coarse-graying gap cannot push an invalid pair through).
 
 #### 5.6.1 RATIFIED 2026-09-22 — `model-primary`, resolved by clearing (OQ-6 closed)
 
@@ -186,15 +186,15 @@ records this: that design did not choose a default, it made OQ-6 *answerable* by
 axes clearable. So "decide post-spike" was not deferral for want of evidence; the decision
 had no expressible outcome until §4 shipped.
 
-**2. What shipped in the interim was a third thing, mislabelled as the first.**
+**2. What shipped in the interim was a third thing, mislabeled as the first.**
 `_gate_dataset_options_handler` snapped the dataset to the first compatible entry
 (`enabled[0]`) under the comment *"(dataset-primary conflict policy, D5)"*. That keeps the
 **model** and changes the dataset — model-primary's direction, not dataset-primary's — and
 it *replaces* rather than clears, which is neither policy in this section. A reader checking
 the code against this document would have found a policy name that appears here and a
-behaviour that does not.
+behavior that does not.
 
-**3. The ratified behaviour differs from the snap in a way that matters.** Clearing lands on
+**3. The ratified behavior differs from the snap in a way that matters.** Clearing lands on
 `⊥`, where Apply and Start are already disabled, so the operator chooses deliberately from
 the gated list instead of inheriting a dataset the gate picked. The consequence to watch:
 the empty-set branch (§5.8) *also* returns a cleared value, so the two states are now
@@ -233,7 +233,7 @@ first rather than "fixing" either to match the other.
 `status` drives presentation, distinct from compatibility: `coming_soon` (e.g. the
 `recurrence` service, stranded off main — roadmap §8.4) and `experimental` models are
 **shown, selectable for inspection, but Train-disabled** with a status reason (FR8b);
-`deprecated`/`broken` are de-emphasised or filtered by default. The flagship second
+`deprecated`/`broken` are de-emphasized or filtered by default. The flagship second
 model (LMU) is `coming_soon` on day one, so this state is exercised immediately.
 
 ### 5.8 Degenerate & default states
@@ -241,7 +241,7 @@ model (LMU) is `coming_soon` on day one, so this state is exercised immediately.
 - **Empty compatible set** (e.g. a 3-D dataset when the only 3-D model is `coming_soon`):
   show a clear message + recovery ("no trainable model for this dataset yet — clear the
   dataset, or see *coming soon* models").
-- **Default / reload (FR15):** initialise from current backend state, re-validate against
+- **Default / reload (FR15):** initialize from current backend state, re-validate against
   the registry, fall back to the first compatible pair with a notice if stale.
 - **Registry/table load failure:** the sidebar summary shows the last-known model; the
   surface shows a retry; training is not blocked by a picker load error.
@@ -249,7 +249,7 @@ model (LMU) is `coming_soon` on day one, so this state is exercised immediately.
 ### 5.9 Backend validation (FR9)
 
 canopy threads `nn_model` to the backend; the **target model service validates the input
-shape it receives and fails closed** on mismatch (defence in depth — a UI desync cannot
+shape it receives and fails closed** on mismatch (defense in depth — a UI desync cannot
 train an invalid pair). canopy's registry is the *UX-side* predicate; a shared
 capability source across services is a possible later unification (noted, not required).
 
@@ -377,7 +377,7 @@ conflated *shape/temporal structure* (now `ndim` + `temporal`/`requires_dt`) wit
   snapshot + shape + **key-uniqueness** tests. No surface/gate/mirror yet.
 - **A1 (early Wave 2):** the predicate + resolvers (B0-tested); the dedicated surface +
   table (starts small, scales); the sidebar dataset gate + compact model summary;
-  reason-suffix greying (D2); inline ✕ (D4); the swappable conflict policy (D5); lifecycle
+  reason-suffix graying (D2); inline ✕ (D4); the swappable conflict policy (D5); lifecycle
   states (D8); the `nn_model` backend mirror (FR9); L1/L2 enrollment. *Likely splits*:
   A1a (sidebar dataset-gate + compact summary + minimal picker) → A1b (full facet table).
 - **Later:** compatibility-grid help view (D3); two-stage variant selection (OQ-3) and
@@ -391,14 +391,14 @@ These selector alternatives were generated and judged in this round (the predece
 committed to a single in-sidebar dropdown; they did not enumerate these). The chosen
 design is **E** below.
 
-- **A — symmetric dual dropdowns in the sidebar, bidirectional greying.** The starting
+- **A — symmetric dual dropdowns in the sidebar, bidirectional graying.** The starting
   point; rejected as the *scale* vehicle (a sidebar dropdown can't browse 100+ benchmark
   variants) but its bidirectional-gate + clear concepts survive in E's sidebar half.
 - **B — ordered lead-axis (model-first / dataset-first).** A legitimate *model-primary
   workflow*; folded into D5's swappable policy rather than a user-visible lead toggle.
 - **C — compatibility matrix as primary selector.** Maximal transparency, no
   conflict-state, but doesn't scale as primary; retained as the secondary help view (D3).
-- **D — indicator-only (no greying).** Lightest and fully accessible; rejected as the
+- **D — indicator-only (no graying).** Lightest and fully accessible; rejected as the
   *sole* prevention mechanism, but its "reason as visible text" idea is exactly what D2
   adopts (label suffix) and FR9 backstops.
 - **E — dedicated full-width searchable surface + compact sidebar summary (CHOSEN, D7).**

@@ -294,13 +294,13 @@ adopted the fleet naming. **Fix the CI structure first** (§5), then require the
    `unit-tests` declares `needs: [pre-commit]`. On juniper-data#253 the rollup carries
    **both** an un-interpolated `Unit Tests + Coverage (Python ${{ matrix.python-version }}
    on ${{ matrix.os }})` with `conclusion: CANCELLED` **and** all four properly expanded
-   names with `conclusion: SUCCESS`. Two runs: an earlier one cancelled by
+   names with `conclusion: SUCCESS`. Two runs: an earlier one canceled by
    `concurrency: {group: ci-${{ github.ref }}, cancel-in-progress: true}`
    (`ci.yml:48-50`) when a second push landed, plus the run that actually completed.
-   **A matrix job cancelled before expansion is reported by GitHub under its literal name
+   **A matrix job canceled before expansion is reported by GitHub under its literal name
    template.** Routine for any repo combining a matrix with `cancel-in-progress`.
    *Consequence:* never add the literal `${{ … }}` string as a required context — it
-   appears only on cancelled runs. The auditor already classifies it path-gated `[1/8]`
+   appears only on canceled runs. The auditor already classifies it path-gated `[1/8]`
    and excludes it from Tier 1, which is the correct handling.
 5. ~~**juniper-cascor-worker still carries the `update` rule**~~ **FIXED 2026-08-12** —
    now the fleet-standard 8 rules.
@@ -435,7 +435,7 @@ files_screened=5 findings=132 fail=1 by_reason={'heading-deletion': 1, 'small-de
 `### Validation record` became `**Validation record**:` — the section survived verbatim, only its
 markup changed. `deleted: 1, added: 1` is the tell: a *retitle-shaped* edit, not a content loss.
 
-What generalises from §4e, and what does not:
+What generalizes from §4e, and what does not:
 
 | Property | §4e (symbol screen) | §4f (docs screen) |
 |---|---|---|
@@ -467,7 +467,7 @@ open while looking closed.
 (**Admin**) a bypass of mode `always`. An `always` bypass skips `required_status_checks` exactly as
 it skips the PR requirement — so a check promoted from advisory to required is still never
 consulted on an admin push. **#1011 does not close this path; juniper-ml#1012 (bypass-actor
-removal) is the item that does.** Until then the only reliable mitigations are behavioural: route
+removal) is the item that does.** Until then the only reliable mitigations are behavioral: route
 the change through a PR even when you *can* bypass, or know to carry the trailer in the pushed
 commit itself.
 

@@ -25,7 +25,7 @@
 > - Generators emit `train` / `val` / `test` directly, each partitioned correctly for its own data
 >   type, plus a **`partition_provenance` block inside the NPZ** and one ingestion gate — decision 12
 >   (§9.6.3), adopted for auditability, not for the per-run class membership it originally answered.
-> - The normaliser is fit on **`train` only** — decision 7, unaffected throughout.
+> - The normalizer is fit on **`train` only** — decision 7, unaffected throughout.
 >
 > **§§9.3 and 9.4 are now HISTORY.** Their measurements retain their evidential value, but the
 > questions they investigated — prefix stability, per-run class membership, which guard to use — are
@@ -67,7 +67,7 @@ table; **§10 settles the naming, and it is not `eval`** — see there before wr
 ## 2. What was measured
 
 One cell (`e-n-profile-cap4`, `seed_policy: fixed`, seed 42, cap 4), both arms at cascor
-`67d7ea35`, the CLI leg handed the exact cell the service leg materialised
+`67d7ea35`, the CLI leg handed the exact cell the service leg materialized
 (`config_sha256 a4fc5746…`). A probe at `fit()` — the single entry point both arms reach — hashed
 its four tensor arguments before the initial output pass.
 
@@ -120,7 +120,7 @@ split — a second, worse leak. This is an unfinished design, not a deliberate c
 ## 4. Why this matters
 
 **A. The reported service metrics are optimistically biased.** Early stopping selects the epoch
-that minimises loss on exactly the rows later reported as the score. The magnitude is unmeasured
+that minimizes loss on exactly the rows later reported as the score. The magnitude is unmeasured
 (§8 proposes measuring it), but the direction is not in doubt.
 
 **B. The two tiers are not comparable, and #578 cannot be answered while that holds.** A P3
@@ -129,7 +129,7 @@ early-stops is comparing different quantities. The CLI's own log says as much:
 `validate_training: Iteration 0 (no val data)`.
 
 **C. The CLI has no early stopping at all.** It trains to budget. That is not a leak but it is not
-a baseline either — the two arms differ in *regularisation*, not just in reporting.
+a baseline either — the two arms differ in *regularization*, not just in reporting.
 
 **D. Any corpus carrying these metrics inherits the bias** — snapshot metadata, aggregate CSVs, and
 any downstream analysis that read `f1`/`roc_auc` as held-out performance.
@@ -166,10 +166,10 @@ Both arms consume the same three partitions, so the tiers become comparable by c
 > compensates rather than refusing — see §6.2.
 >
 > The sizing model is **not** either option's "carve up the existing N". See §6.3: the requested
-> training count is honoured literally and the other partitions are generated as *additional*
+> training count is honored literally and the other partitions are generated as *additional*
 > points. That materially changes §7, because `train` no longer shrinks.
 
-The three options as originally analysed:
+The three options as originally analyzed:
 
 ### O-1 — juniper-data emits the third partition (recommended)
 
@@ -222,7 +222,7 @@ Where a legacy artifact lacks `X_val` **and** its metadata carries sufficient pr
 set-construction detail, juniper-data repairs it rather than the consumer coping. Two mechanisms,
 in preference order:
 
-1. **Generate the shortfall.** Use the recorded generator and its specs to synthesise the additional
+1. **Generate the shortfall.** Use the recorded generator and its specs to synthesize the additional
    `eval` and/or `test` points needed to satisfy the configured partition breakdown. Preferred,
    because it leaves the existing `train` rows untouched — no existing training baseline moves.
 2. **Re-partition.** Combine the available partitions and re-split by the configured percentages.
@@ -233,7 +233,7 @@ Both require the metadata to actually identify the generator and its parameters.
 no generator, no generator specs, or a dataset type not amenable to synthesis (real-world data,
 notably the `e-h-real-data` suites) — neither mechanism applies and §6.4's gate is the only path.
 
-### 6.3 Sizing model — honour the requested train count, generate the rest
+### 6.3 Sizing model — honor the requested train count, generate the rest
 
 The default is **not** to carve `eval`/`test` out of the requested N:
 
@@ -243,7 +243,7 @@ The default is **not** to carve `eval`/`test` out of the requested N:
 - Percentages are therefore expressed **relative to train**, which starts at 100 %. A default
   breakdown of `train/eval/test = 100/40/30` at N=1000 yields **1000 / 400 / 300**.
 
-Normalised percentages, if a consumer needs them summing to 100, are derived rather than configured:
+Normalized percentages, if a consumer needs them summing to 100, are derived rather than configured:
 with 1000 + 400 + 300 = 1700 total, `train = 1000/1700 = 58.8 %`, `eval = 23.5 %`,
 `test = 17.6 %` — rounded to **59 / 23 / 18**.
 
@@ -254,7 +254,7 @@ generation.
 
 **Why this matters more than it looks.** Carving 1000 into 600/200/200 would shrink every training
 set in the corpus and invalidate every existing baseline by construction. Generating additional
-points keeps `train` identical to what it is today, so the only behavioural change is that early
+points keeps `train` identical to what it is today, so the only behavioral change is that early
 stopping now has a partition to consult. That converts §7's "existing baselines shift" from a
 certainty into a much narrower question.
 
@@ -278,7 +278,7 @@ Measured across all six cascor-relevant generators with `seed=42` held fixed
 1. Nine of sixteen generators call `shuffle_and_split(X, y, …)` over the **full** generated set
    before splitting, so a permutation over 1,700 rows shares nothing with one over 1,000.
 2. `X_full` differs too — so it is not only the shuffle. The raw generation itself is not
-   prefix-stable: a larger N consumes the RNG stream differently (vectorised draws are sized to N),
+   prefix-stable: a larger N consumes the RNG stream differently (vectorized draws are sized to N),
    so even the pre-split data changes.
 
 **The precise consequence — keep these two apart:**
@@ -292,7 +292,7 @@ So §6.3's stated advantage over a 600/200/200 carve-up — that it avoids inval
 required either way. The choice between them must now be made on other grounds (dataset economy,
 whether a 1,000-row training set is wanted at all), not on baseline preservation.
 
-This does **not** overturn decision 2 — honouring the requested training count is still a defensible
+This does **not** overturn decision 2 — honoring the requested training count is still a defensible
 default, and is still what a caller asking for 1,000 points expects. It removes the *reason* that
 was given for it, and it re-prices decision 4 (re-measure pre-change results) from "narrow" back to
 "required".
@@ -321,13 +321,13 @@ situation went unnoticed.
 
 ## 7. Consequences to plan for
 
-- **Ratio: SETTLED (§6.3).** `train` does **not** shrink — the requested training count is honoured
+- **Ratio: SETTLED (§6.3).** `train` does **not** shrink — the requested training count is honored
   literally and `eval`/`test` are generated as additional points. This removes the largest source of
   baseline invalidation before it happens.
 - **Existing baselines still shift, but for one reason instead of two.** `train` is preserved
   in COUNT but **not in content** (V-1, measured 2026-08-30 — see §6.3), so the rows move under
   either sizing model and a re-baseline is required regardless. Beyond that the change is
-  behavioural: the service already early-stopped and
+  behavioral: the service already early-stopped and
   will now do so against a partition it does not report, and the CLI gains early stopping it never
   had (§9 decision 5). The T6 re-baseline, the P3 thresholds and the attribution corpora were all
   measured under the old semantics and none of them are wrong — they answer a different question.
@@ -342,8 +342,8 @@ situation went unnoticed.
   future reader can tell a selected-on number from a held-out one without reading this document.
 - **The CLI gains early stopping** (Overtoad decision 5), which changes CLI results — a CLI run that
   previously trained to budget may now stop earlier. This is the intended fix for the tier
-  asymmetry, but it *is* a behavioural change to the arm that was previously unbiased-but-
-  unregularised, and it should be measured, not assumed benign.
+  asymmetry, but it *is* a behavioral change to the arm that was previously unbiased-but-
+  unregularized, and it should be measured, not assumed benign.
 
 ## 8. Proposed measurement before the change — **DONE 2026-08-29, and it did not find a resolvable effect**
 
@@ -365,7 +365,7 @@ unquantified motivation, and §7's "existing baselines shift" has no size attach
 | # | question | **decision** |
 | --- | --- | --- |
 | 1 | Who owns the split? | **juniper-data (O-1).** cascor consumes; it may fall back to `X_test` only behind an explicit switch (§6.1). Legacy gaps are repaired by juniper-data via generation or re-partitioning (§6.2), **not** by cascor sub-splitting. |
-| 2 | Split ratio; does `train` shrink? | **`train` does not shrink.** The requested training count is honoured literally; `eval`/`test` are generated as *additional* points. Percentages are relative to train-at-100 % (default `100/40/30` → 1000/400/300). Normalised form is derived, not configured (59/23/18). Adjustable by switch/env/config, or forced when no generator/specs exist or the data is not synthesisable (§6.3). |
+| 2 | Split ratio; does `train` shrink? | **`train` does not shrink.** The requested training count is honored literally; `eval`/`test` are generated as *additional* points. Percentages are relative to train-at-100 % (default `100/40/30` → 1000/400/300). Normalized form is derived, not configured (59/23/18). Adjustable by switch/env/config, or forced when no generator/specs exist or the data is not synthesizable (§6.3). |
 | 3 | Legacy artifacts without the eval partition | **Gated choice, never a silent default** (§6.4): fill synthetically / continue with recorded warning / back to dataset config / cancel. **Headless default is refuse-and-shut-down**, overridable only by an explicit run-with-warnings or add-synthetic-data switch. |
 | 4 | Pre-change results | **Re-measure preferentially, retain the originals annotated.** Not retired, not merely annotated — the annotation records which semantics produced them so nothing is silently compared across the boundary. |
 | 5 | Should the CLI early-stop? | **Yes.** There should be no fundamental structural or methodological difference between the CLI and canopy arms. The CLI gains `eval` and early stopping. |
@@ -384,7 +384,7 @@ unquantified motivation, and §7's "existing baselines shift" has no size attach
 - **V-2 — measure the leak before removing it** (§8). Still the right first step, and now doubly so:
   it is the only way to size what decision 4's re-measurement will change.
 - **V-3 — CLI early stopping changes CLI results.** Decision 5 is correct for parity but is a
-  behavioural change to the arm that was previously unregularised. Measure it rather than assuming
+  behavioral change to the arm that was previously unregularized. Measure it rather than assuming
   it is benign.
 
 ### 9.2 The Overtoad decisions — SETTLED 2026-08-31 (plan §3's D-1 and D-2)
@@ -401,12 +401,12 @@ cross-field validators reject only `train_ratio + test_ratio > 1.0`.
 | # | question | **decision** |
 | --- | --- | --- |
 | 6 | **D-1** — what does `X_full` mean under three partitions? | ~~**`X_full` is ASSEMBLED, not split.**~~ **RETIRED 2026-09-02 by decision 11.** `X_full` is removed from the contract, so the question it answered no longer exists. Recorded rather than deleted because §9.3's prefix-stability analysis was reasoning *from* it. The ruling's surviving content is the ordering it implied: partitions are produced directly, not carved from a pre-existing whole. |
-| 7 | **Normalisation fit scope** | **STANDS: fit on `train` only; apply those statistics unchanged to `val` and `test`.** No quantity derived from the reported partition may reach the training data — the same invariant §5 states for the reported score, applied to the scaler. ~~Consequence: `X_full` is deliberately NOT uniformly normalised.~~ **That consequence is moot under decision 11** — with no `X_full` there is no mixed-scale array to warn about. The fit-scope ruling itself is unaffected, and juniper-data#314 / data#323 **shipped** the three-generator leak fix. |
-| 8 | **D-2** — how is additive sizing implemented? | **Dataset-level row counts.** The ratios denote absolute rows of the realised dataset, identically for every generator regardless of its native size knob (`n_points_per_spiral`, `n_points_per_quadrant`, `n_samples_per_class`, `n_samples`). `n_points_per_spiral=500, n_spirals=2` with `100/40/30` means `n_train=1000, n_val=400, n_test=300` — 1700 rows total. This resolves the plan's open question *"what '40 % of train' means for a per-spiral knob"*: it means rows, never per-spiral units. |
+| 7 | **Normalization fit scope** | **STANDS: fit on `train` only; apply those statistics unchanged to `val` and `test`.** No quantity derived from the reported partition may reach the training data — the same invariant §5 states for the reported score, applied to the scaler. ~~Consequence: `X_full` is deliberately NOT uniformly normalized.~~ **That consequence is moot under decision 11** — with no `X_full` there is no mixed-scale array to warn about. The fit-scope ruling itself is unaffected, and juniper-data#314 / data#323 **shipped** the three-generator leak fix. |
+| 8 | **D-2** — how is additive sizing implemented? | **Dataset-level row counts.** The ratios denote absolute rows of the realized dataset, identically for every generator regardless of its native size knob (`n_points_per_spiral`, `n_points_per_quadrant`, `n_samples_per_class`, `n_samples`). `n_points_per_spiral=500, n_spirals=2` with `100/40/30` means `n_train=1000, n_val=400, n_test=300` — 1700 rows total. This resolves the plan's open question *"what '40 % of train' means for a per-spiral knob"*: it means rows, never per-spiral units. |
 | 9 | **P-1** — how is cross-snapshot comparability obtained? | ~~P-1b: name-keyed seed substreams~~ **REVERSED 2026-09-03. BOTH P-1a AND P-1b ARE ABANDONED.** The current approach stands: partitions are produced by `shuffle_and_split` (tabular) / `temporal_split_index` (sequence), which are **index-disjoint by construction**. Neither prefix stability nor per-partition substreams is pursued. The §9.4 review established that P-1b was never shipped, buys nothing measurable for i.i.d. generators, and is worse for lattice ones; abandoning it removes a hazard rather than leaving one to guard. See §9.6. |
 | 10 | **Which P-1b guard closes the duplicate-row leak?** | ~~G-a — de-duplicate at assembly~~ **COLLAPSED 2026-09-03 — the question no longer exists.** G-a, G-b and G-c all guarded a leak introduced by P-1b; with decision 9 reversed there is no such leak. Disjointness is achieved by construction, not by a guard. **A different and narrower check survives** as required-fix 2 of §9.6: a post-hoc degeneracy assertion on the produced partitions — see §9.6.4 for the caveat that makes it not simply G-a under another name. |
 | 11 | **Does the contract keep `X_full`?** | **NO — `X_full` is DROPPED, and with it the whole `*_full` family.** Ruled 2026-09-02. Generators emit `train` / `val` / `test` directly, each partitioned in the way correct for its own data type, plus queryable metadata. Evidence: no consumer requires `X_full` to be a particular roll-up — every use is "give me the whole dataset" (canopy `demo_mode.py:821-837,965,1858,1958`; cascor `spiral_problem.py:1325-1356` plotting; the data-client preview; ml `snapshot_attribute.py:318`) — and nothing indexes it with partition-derived indices. In the equities artifact all five `*_full` arrays (`X_full`, `y_full`, `date_full`, `ticker_code_full`, `y_reg_full`) **already have `_train`/`_test` siblings**, so the family is provably redundant there. See §9.5. |
-| 12 | **Does the artifact declare how it was partitioned?** | **YES — a `partition_provenance` block inside the NPZ** (not `DatasetMeta`), adapted from §9.4.1's Proposal B. It declares strategy, seed value, the generator configuration values required to reproduce the run, per-partition counts and digests, and normaliser fit scope. **One ingestion gate re-derives everything derivable and enforces a legality table on the rest.** Ruled 2026-09-03. Its original motivation — resolving per-run class membership — is gone with decision 9; it is adopted for the separate and surviving benefit of making an artifact self-describing and its partitioning auditable after the fact. See §9.6.3. |
+| 12 | **Does the artifact declare how it was partitioned?** | **YES — a `partition_provenance` block inside the NPZ** (not `DatasetMeta`), adapted from §9.4.1's Proposal B. It declares strategy, seed value, the generator configuration values required to reproduce the run, per-partition counts and digests, and normalizer fit scope. **One ingestion gate re-derives everything derivable and enforces a legality table on the rest.** Ruled 2026-09-03. Its original motivation — resolving per-run class membership — is gone with decision 9; it is adopted for the separate and surviving benefit of making an artifact self-describing and its partitioning auditable after the fact. See §9.6.3. |
 
 ### 9.3 Derived requirement — PREFIX STABILITY (new, opened 2026-08-31)
 
@@ -435,7 +435,7 @@ Two ways to close it:
 #### 9.3.1 P-1a is BLOCKED — measured 2026-09-01
 
 V-1 established *that* the generators are not prefix-stable. It did not establish *why*, and §6.3's
-stated mechanism — *"vectorised draws are sized to N, so a larger N consumes the RNG stream
+stated mechanism — *"vectorized draws are sized to N, so a larger N consumes the RNG stream
 differently"* — turns out to be **not quite right**, in a way that changes the ruling.
 
 Instrument: `util/ad-hoc/2026-09-01_prefix_stability_mechanism.py` (seven probes, each falsifiable
@@ -518,7 +518,7 @@ are the natural way to seed that:
 
 1. derive `seed_train` / `seed_val` / `seed_test` by name;
 2. generate each partition at its own size (decision 8: dataset-level row counts);
-3. fit the normaliser on `train` only, apply to all three (decision 7);
+3. fit the normalizer on `train` only, apply to all three (decision 7);
 4. `X_full = concat(train, val, test)`.
 
 **THE HAZARD P-1b INTRODUCES — and P-1a did not have.** Independently generating partitions at
@@ -557,16 +557,16 @@ of which guard is chosen — it is the check that would have caught this.
 other known mechanism-A generator and was not measured. Generators whose points are purely
 RNG-drawn should not collide at all under name-keyed streams, but that was not verified.
 
-#### 9.3.3 SCOPE LIMIT — P-1b applies only to the SYNTHESISED class
+#### 9.3.3 SCOPE LIMIT — P-1b applies only to the SYNTHESIZED class
 
-Everything in §9.3.2 assumes a generator that **synthesises** points, so that asking for a
+Everything in §9.3.2 assumes a generator that **synthesizes** points, so that asking for a
 partition of size *n* produces *n* fresh points. **Five of the sixteen generators do not.** For those,
 "generate each partition independently from its own substream" is not merely suboptimal — it is
 wrong, and for one class it is *worse* than the defect this arc is removing.
 
 | class | generators | what P-1b means |
 | --- | --- | --- |
-| **1 — synthesised** | `spiral`, `moon`, `gaussian`, `xor`, `checkerboard`, `circles`, `ar_p`, `delay_product`, `irregular_sine`, `mackey_glass`, `multi_sine` | §9.3.2 as written. Mechanism-A grid caveat applies to `spiral` and `moon`. |
+| **1 — synthesized** | `spiral`, `moon`, `gaussian`, `xor`, `checkerboard`, `circles`, `ar_p`, `delay_product`, `irregular_sine`, `mackey_glass`, `multi_sine` | §9.3.2 as written. Mechanism-A grid caveat applies to `spiral` and `moon`. |
 | **2 — finite pool, exchangeable** | `mnist`, `arc_agi`, `csv_import` | **Partition the pool ONCE, disjointly.** Independent per-partition sampling draws from the *same* pool three times and overlaps by construction. |
 | **3 — finite pool, ORDERED** | `equities`, `equities_seq` | **Chronological carve-up, already implemented.** Independent sampling would also destroy the time ordering. |
 
@@ -593,7 +593,7 @@ that no duplicate-row guard would detect, because the rows are genuinely distinc
   would "fix" class 2 by silently distorting the sample, and would not see class 3's failure at all.
 - **Decision 8's additive sizing cannot apply to classes 2 and 3** — you cannot generate additional
   MNIST digits or additional trading days. §6.3 already anticipates this: additive sizing is
-  overridden *"when no generator or generator specs exist, or the data is not synthesisable."*
+  overridden *"when no generator or generator specs exist, or the data is not synthesizable."*
   **Classes 2 and 3 are exactly that carve-up path**, and this is the first place the design names
   which generators it covers.
 - **Prefix stability is achievable for classes 2 and 3** — partitioning a fixed, ordered pool at
@@ -624,7 +624,7 @@ class-1 generators, no skips.**
 | `ar_p`, `delay_product`, `irregular_sine`, `multi_sine` | 0 | 0 | clean |
 
 **G-b is unsound; G-a is required — and G-a was RULED 2026-09-02 as decision 10.** `mackey_glass`
-leaks **100 %** and is *not* linspace-parameterised, so a per-partition grid offset — which addresses
+leaks **100 %** and is *not* linspace-parameterized, so a per-partition grid offset — which addresses
 mechanism A only — would leave the worst case entirely untouched. **G-a (de-duplicate at assembly) is
 the only candidate that covers the measured leak set**, and the only generator-independent one. G-c
 is insufficient for the same reason. The census did not so much inform the choice as remove it.
@@ -641,7 +641,7 @@ separate `mackey_glass`'s partitions**, because the seed is inert. P-1b is not m
 it is *inapplicable*.
 
 **The taxonomy needs a second axis.** §9.3.3 split generators by *where the data comes from*
-(synthesised vs finite pool). `mackey_glass` shows that is not sufficient: it is fully synthesised
+(synthesized vs finite pool). `mackey_glass` shows that is not sufficient: it is fully synthesized
 and still cannot use P-1b. The operative question is **whether the output is seed-dependent at the
 configured parameters**:
 
@@ -676,12 +676,12 @@ or reject; nothing here is settled.
 
 **Proposal A — Seed-Sensitivity Contract (producer side).** Each generator gains an optional
 `partition_capability(params) -> PartitionStrategy` computed from *resolved params*; a
-seed-perturbation probe verifies the declaration before `INDEPENDENT_SUBSTREAM` is honoured; the
-fail-closed default for an undeclared generator is "generate one realisation, carve it disjointly".
+seed-perturbation probe verifies the declaration before `INDEPENDENT_SUBSTREAM` is honored; the
+fail-closed default for an undeclared generator is "generate one realization, carve it disjointly".
 
 **Proposal B — Partition Provenance Block (contract side).** A `partition_provenance` blob **inside
 the NPZ** (not `DatasetMeta`) declaring strategy, seed-sensitivity, per-partition counts and digests,
-normaliser fit scope and assembly order; one ingestion gate re-derives what is derivable and enforces
+normalizer fit scope and assembly order; one ingestion gate re-derives what is derivable and enforces
 a legality table on what is not.
 
 They are complementary rather than competing — A decides, B transmits. Both were briefed with
@@ -689,13 +689,13 @@ deliberately non-overlapping entry points and neither saw the other's work.
 
 ### 9.4.2 The finding that reframes everything
 
-**P-1b is not shipped behaviour.** Every one of the 16 generators already produces one realisation
+**P-1b is not shipped behavior.** Every one of the 16 generators already produces one realization
 and carves it — the 9 tabular ones via `shuffle_and_split` (`spiral/generator.py:44-46` and
 siblings), the 7 sequence ones via `temporal_split_index` (`core/split.py:116`). A fleet-wide search
 for `SeedSequence` / `spawn_key` / per-partition seeds in `juniper_data/` returns **nothing**.
 
 Under `shuffle_and_split` the partitions are **index-disjoint by construction**, so the duplicate
-leak §9.3.2 and §9.3.4 characterise **cannot occur today**. It is introduced by decision 9.
+leak §9.3.2 and §9.3.4 characterize **cannot occur today**. It is introduced by decision 9.
 
 So both proposals are machinery to make safe a hazard that only exists if P-1b is adopted first.
 
@@ -706,7 +706,7 @@ So both proposals are machinery to make safe a hazard that only exists if P-1b i
   statistically indistinguishable.
 - **For lattice generators: it is worse than nothing.** Two "independent" `spiral` pools at the
   **default** `noise=0.1` remain aligned on the deterministic `np.linspace` radius lattice
-  (`spiral/generator.py:138`). Cross-pool nearest-neighbour distance is a fraction of the within-pool
+  (`spiral/generator.py:138`). Cross-pool nearest-neighbor distance is a fraction of the within-pool
   spacing, against ~1.0 for an i.i.d. control.
 
 **This exposes an inadequacy in §9.3.4's own instrument.** The class-1 census measured *exact byte
@@ -775,7 +775,7 @@ motivated it. It needs re-deciding on different grounds, or withdrawing.
   passes unconditionally. **Vacuous-pass class; needs its own ticket.**
 - **Nine generators default `seed=None`** and are therefore non-reproducible at their documented
   defaults. `spiral` is the only 2-D generator with a concrete default seed.
-- **Normaliser fit scope**: `equities`, `equities_seq` and `csv_import` fit on the full set including
+- **Normalizer fit scope**: `equities`, `equities_seq` and `csv_import` fit on the full set including
   chronologically-later rows — filed as juniper-data#314, contradicts decision 7.
 - **Postgres `SCHEMA_SQL` declares `n_classes NOT NULL`** while `core/models.py` made it nullable, so
   wiring the (currently dead) Postgres store would hard-fail on the first regression dataset.
@@ -873,7 +873,7 @@ the array the partitions were cut from"*:
 
 | repo | site | use |
 | --- | --- | --- |
-| canopy | `src/demo_mode.py:821-837`, `:965`, `:1858`, `:1958` | validation ladder; dataset import for demo / visualisation |
+| canopy | `src/demo_mode.py:821-837`, `:965`, `:1858`, `:1958` | validation ladder; dataset import for demo / visualization |
 | cascor | `src/spiral_problem/spiral_problem.py:1325-1356` | **plotting only** |
 | cascor | `src/spiral_problem/data_provider.py:193,203` | key-presence and shape checks |
 | data-client | preview path | first *n* rows |
@@ -896,7 +896,7 @@ Dropping `X_full` **collapses** parts of §9 rather than changing them:
   partitions. With no `X_full`, the question does not arise — and neither does the
   `full == train + test` length identity that generated it, nor the plan's options (a)–(d).
 - **Decision 7's consequence is moot.** The fit-on-`train` ruling stands; the warning that *"`X_full`
-  is deliberately not uniformly normalised"* has no referent. (juniper-data#314 / data#323 **shipped**
+  is deliberately not uniformly normalized"* has no referent. (juniper-data#314 / data#323 **shipped**
   the three-generator leak fix against decision 7 itself.)
 - **§9.4.4's ordering defect dissolves.** Lane B2's objection — that the proposal probes `X_full` to
   choose the strategy that *produces* `X_full` — cannot arise when nothing produces `X_full`.
@@ -991,7 +991,7 @@ only `dataset_id` and download the NPZ (`api/lifecycle/manager.py:3698-3700`, `a
 sites in cascor. A metadata-only declaration is invisible to the primary trainer.
 
 It declares: strategy; seed value; the generator configuration values required to reproduce the run;
-per-partition counts and digests; and normaliser fit scope. **One ingestion gate re-derives
+per-partition counts and digests; and normalizer fit scope. **One ingestion gate re-derives
 everything derivable** — counts against array shapes, digests against contents — **and enforces a
 legality table on the rest.**
 
@@ -1015,7 +1015,7 @@ legality table on the rest.**
 | 0 | Abandon generation and use of `X_full` entirely | **decision 11 (§9.5)**; implementation scoped in §9.5.4 |
 | 1 | Fix `arc_agi`'s silent-empty fallback | filed **juniper-data#317** |
 | 2 | Make `seed` required or defaulted for **all** generators — default captured in constants, exposed in config file **and** environment variable. `mackey_glass`'s `init_noise_std` gets the same treatment (§9.6.5). ~~plus a post-hoc degeneracy assertion rejecting verbatim train/val/test row reuse~~ — **that half DROPPED 2026-09-03, see below** | filed **juniper-data#319** |
-| 3 | Audit generators for correct partition use — `equities`, `equities_seq`, `csv_import` currently fit the normaliser on the full, unpartitioned set | filed **juniper-data#314** |
+| 3 | Audit generators for correct partition use — `equities`, `equities_seq`, `csv_import` currently fit the normalizer on the full, unpartitioned set | filed **juniper-data#314** |
 | 4 | Bring the Postgres store online with a correct schema, ideally derived dynamically from the models as a single source of truth | filed **juniper-data#320** |
 
 #### The row-reuse gate is DROPPED — ruled 2026-09-03
@@ -1060,7 +1060,7 @@ seed 1 and seed 999999 give `max|Δ| == 0.0`.
 partition overlap measured in §9.3.4 was an artifact of simulating P-1b, not a property of the
 shipped generator.
 
-**`init_noise_std` should be initialisable in the same manner as the generators' seed values** —
+**`init_noise_std` should be initializable in the same manner as the generators' seed values** —
 i.e. it falls under required-fix 2's constants / config-file / environment-variable treatment.
 
 One consequence survives and is worth keeping visible: at default configuration the `seed` parameter
@@ -1125,7 +1125,7 @@ standalone "eval" in Google's full ML Glossary text, and **0** occurrences of `X
 ### What survived the adversarial attack
 
 The adversary was briefed to break "there is one accepted convention" and largely succeeded — the
-term is genuinely contested across disciplines (clinical prediction modelling uses `validation` for
+term is genuinely contested across disciplines (clinical prediction modeling uses `validation` for
 what ML calls `test`; NLP uses `dev`; TFDS declares any string a valid split name; sklearn's default
 splitter yields only two partitions). But three things held under attack:
 
@@ -1142,7 +1142,7 @@ So the correct conclusion is the *opposite* of the framing this document started
 
 | layer | name | why |
 | --- | --- | --- |
-| NPZ contract keys | **`X_val`, `y_val`** | `val` is an explicit HF alias for validation; matches the contract's existing sklearn-style capitalisation (`X_train`, `X_test`) |
+| NPZ contract keys | **`X_val`, `y_val`** | `val` is an explicit HF alias for validation; matches the contract's existing sklearn-style capitalization (`X_train`, `X_test`) |
 | split/config vocabulary | **`validation`** | matches `datasets.Split.VALIDATION` and `tfds.Split.VALIDATION`; unambiguous in prose |
 | cascor call signatures | **`x_val` / `y_val`** (already present) | no change required — see below |
 
@@ -1156,7 +1156,7 @@ the contract agree with code that already exists; adopting `X_eval` would introd
 spelling for a concept that already has two.
 
 **Residual inconsistency to fix while here (not caused by this design):** the two `fit` signatures
-disagree on capitalisation — `x_val` in the core network, `X_val` in the service wrapper. The
+disagree on capitalization — `x_val` in the core network, `X_val` in the service wrapper. The
 contract keys use capital `X` (matrix) and lowercase `y` (vector), the sklearn convention. Worth
 aligning the wrapper and the network on one spelling as part of the same change, rather than
 leaving a third variant to accumulate.

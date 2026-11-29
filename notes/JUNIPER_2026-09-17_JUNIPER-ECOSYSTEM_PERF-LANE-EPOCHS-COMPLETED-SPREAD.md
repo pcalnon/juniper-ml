@@ -52,7 +52,7 @@ The measurement gating Overtoad decision **D6** of
 [`JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-SIX-OWNER-DECISIONS-RULED.md`](JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-SIX-OWNER-DECISIONS-RULED.md).
 
 D6 asks whether a work-style **exact-match** gate on `epochs_completed` is safe for the candidate
-micro-benchmarks — the micro analogue of the run tier's split gate. The Overtoad ruled **"re-measure
+micro-benchmarks — the micro analog of the run tier's split gate. The Overtoad ruled **"re-measure
 first"**, because the reference looked unstable: the 2026-09-07 validation observed requested-100
 completing **52** in one round and **68** in another, and a gate whose reference moves with ambient
 conditions is a flaky gate.

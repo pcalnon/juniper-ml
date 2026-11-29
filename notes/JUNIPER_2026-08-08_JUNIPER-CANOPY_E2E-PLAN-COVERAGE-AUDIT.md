@@ -302,7 +302,7 @@ script to be derived from.
 of `src/frontend/**` including the JS assets find **zero** callers of any `/api/remote/` route. The section's
 closing sentence is honest about the method ("All enumerated from the `@app.<verb>("/api/...")` decorators in
 `src/main.py`") — i.e. it enumerated *registered routes*, not *UI-reachable* ones — but the heading makes a
-coverage claim the matrix does not and cannot honour (no §2/§3 row, no workflow step).
+coverage claim the matrix does not and cannot honor (no §2/§3 row, no workflow step).
 
 **Evidence**:
 
@@ -319,10 +319,10 @@ Five registered routes are affected: `/api/remote/{status,connect,disconnect,sta
 
 **Location**: plan §13 A-2.
 
-**Problem**: A-2 reads "Every behavioural claim in `docs/USER_MANUAL.md` + `docs/REFERENCE.md` that maps to a
+**Problem**: A-2 reads "Every behavioral claim in `docs/USER_MANUAL.md` + `docs/REFERENCE.md` that maps to a
 UI control has a matrix row with a terminal status". The matrix is **code-derived** (its §0: "Every component
 id, callback, endpoint and `file:line` in this document was read out of the repository"), never doc-derived,
-and neither document contains an enumeration of USER_MANUAL / REFERENCE behavioural claims. The plan's §11
+and neither document contains an enumeration of USER_MANUAL / REFERENCE behavioral claims. The plan's §11
 drift table lists 8 known divergences but is explicitly a *findings* list, not a claim inventory. As written
 A-2 is unmeasurable: there is no denominator.
 
@@ -376,10 +376,10 @@ planned automated regression, and does the **matrix** give executable click path
 | Requirement | Verdict |
 |---|---|
 | Plan | **PASS** — §7.5 separates cold (stage → banner → restart-confirm → restart) from hot (experimental gate → two-step modal → swap → history) and Dataset-View import (demo-only), names 5 regressions, and surfaces F-CANDIDATE (recurrence selection succeeds while the backend stays cascor). |
-| Matrix | **PASS on the happy paths** — §2.7 (10 rows), §2.9 (16 rows), §3.6 (29 rows), §3.9/§3.10 swap surfaces; W6 (20 steps, incl. the cancel path and the G-6-analogue input-width oracle) + W7 (17 steps, incl. the deny arm, the fallback arm and the cancel arm) + W9 (13 steps, demo lane + a live 400-mirror step). This is a strong pair. |
+| Matrix | **PASS on the happy paths** — §2.7 (10 rows), §2.9 (16 rows), §3.6 (29 rows), §3.9/§3.10 swap surfaces; W6 (20 steps, incl. the cancel path and the G-6-analog input-width oracle) + W7 (17 steps, incl. the deny arm, the fallback arm and the cancel arm) + W9 (13 steps, demo lane + a live 400-mirror step). This is a strong pair. |
 | **Gap 1** | The **granular MODIFY** half of cold migration is un-rowed (**CG-4**) and, for its 10 numeric fields, un-drivable (**FE-5**). W6 step 14 exercises exactly one field — a dropdown — and the doc never states that the other ten cannot be exercised. |
 | **Gap 2** | `dataset-stage-outcome-alert` — the surface that exists specifically so a staging failure is not silent (`dashboard_manager.py:4663-4685`) — has no failure-arm step in W6 (**CG-5**). |
-| **Gap 3** | W6 step 19 ("input-width sanity, G-6 analogue") asserts `#network-visualizer-input-count` — a **cascade-only tab**. Correct for cascor; silently unavailable if the arc ever runs W6 after a one-shot model swap. Not a defect today, worth a precondition line. |
+| **Gap 3** | W6 step 19 ("input-width sanity, G-6 analog") asserts `#network-visualizer-input-count` — a **cascade-only tab**. Correct for cascor; silently unavailable if the arc ever runs W6 after a one-shot model swap. Not a defect today, worth a precondition line. |
 
 ---
 
@@ -790,7 +790,7 @@ a known coverage limit (or adopt the `dash_duo` path — see FE-9).
 
 Step 10 records that `#network-editor-panel-topology-readout` reads **"No topology loaded."** and the
 remove-unit dropdown is empty (DIVERGENCE D-0 — independently confirmed: `network_editor_panel.py:516` fetches
-`/api/network/topology`, which is not among main.py's routes; the registered neighbours are
+`/api/network/topology`, which is not among main.py's routes; the registered neighbors are
 `/api/network/stats`, `/api/topology`, `/api/topology/raw`).
 
 Step 11 then says to "fill `#network-editor-panel-patch-values` with a correctly shaped row-major list", and
@@ -816,7 +816,7 @@ dashboard and wait for the init tick" between steps 8 and 9.
 
 (Additionally uncertain, flagged rather than asserted: whether `/api/set_params` will even persist an
 out-of-range value, since the clamp lives client-side in `_apply_params_via_backend` and cascor validates
-independently. The step should record the observed behaviour either way.)
+independently. The step should record the observed behavior either way.)
 
 ---
 
@@ -877,7 +877,7 @@ legitimately absent from today's source. The exception is IV-1.
 
 ### IV-3 — "27 fields" attributed to the Apply POST — **major**
 
-Covered in full as **CN-4**. Restated here because it is a claim about behaviour, not a citation slip: the
+Covered in full as **CN-4**. Restated here because it is a claim about behavior, not a citation slip: the
 matrix asserts the Apply button POSTs 27 fields; the shipped code posts 25 and its comments name the three
 deliberate exclusions. Listed as an invention because 27 is the count of a *different* list
 (`comparisons`, `dashboard_manager.py:6883-6909`) and does not describe the surface it is attached to.
@@ -1001,7 +1001,7 @@ document.
 16. **CG-6** — Add a pin/unpin gesture to W3 (or W13) so the Parameters-tab pin feature has a click path.
 17. **CG-8 / IV-2** — Change plan §3.4's heading to "Canopy `/api/*` route surface (registered)" and mark
     `/api/remote/*` as "registered; no frontend caller — out of scope".
-18. **CG-9** — Either enumerate the USER_MANUAL / REFERENCE behavioural claims (a numbered list in plan §11) or
+18. **CG-9** — Either enumerate the USER_MANUAL / REFERENCE behavioral claims (a numbered list in plan §11) or
     restate A-2 as "every claim in the §11 drift table plus any found in Phase 1".
 19. **CN-5 / IV-4** — "24 tooltips … 23 parameter inputs" → "23 tooltips … 22 parameter controls +
     `apply-params-button`".
@@ -1034,12 +1034,12 @@ document.
 
 | Item | Why |
 |---|---|
-| Whether the matrix's 287 rows are *behaviourally* correct (i.e. whether each "expected result" matches runtime) | Requires a running isolated stack, which plan T-1 establishes cannot start today. This audit verified structure, existence, consistency and drivability only. |
+| Whether the matrix's 287 rows are *behaviorally* correct (i.e. whether each "expected result" matches runtime) | Requires a running isolated stack, which plan T-1 establishes cannot start today. This audit verified structure, existence, consistency and drivability only. |
 | Whether `POST /api/set_params` accepts the dashboard's 25-key body (i.e. whether `SetParamsRequest` has required fields the body omits) | Would require running canopy; the field is `body: SetParamsRequest` (`main.py:3641`) and the model was not fully expanded. Recorded as uncertain, not asserted. Relevant only to CN-4's severity, not its truth. |
 | Whether the JS snapshot context menu (matrix §3.9 "right-click … **MANUAL** (native menu)") is Playwright-drivable | Static reading of `assets/snapshot_context_menu.js` suggests it is a JS-rendered menu (therefore drivable), but confirming needs a browser. The matrix's MANUAL classification is conservative and safe. |
 | Line-number accuracy of the ~700 `file:line` citations | Explicitly out of scope — owned by the parallel grounding audit. Spot-checks in §6's verification table were all correct. |
 | Whether the plan's Phase-2 PR budget (3-10 canopy fixes) is realistic | Depends on Phase-1 outcomes that do not exist yet. The plan itself scopes it as budget-ranged. |
-| juniper-canopy CI behaviour of the proposed `ui_live` marker exclusion | Requires a CI run; the workflow text was read (`ci.yml:402`) and the change is coherent, but FE-2 shows the Makefile half was missed, so a dry run before PR-C-H merges is advisable. |
+| juniper-canopy CI behavior of the proposed `ui_live` marker exclusion | Requires a CI run; the workflow text was read (`ci.yml:402`) and the change is coherent, but FE-2 shows the Makefile half was missed, so a dry run before PR-C-H merges is advisable. |
 
 ---
 
@@ -1183,8 +1183,8 @@ swap-restore-pre-btn, swap-restore-post-btn}` (`:922/:937-952/:709/:720`),
 `candidate-metrics-panel-history-pool-{header, collapse}` (`:679/:694`).
 
 **Status-bar element inventory (`dashboard_manager.py:711-842`):** `status-indicator` (:716),
-`top-status-display` (:731), `top-phase-display` (:750), `top-epoch-display` (:773) — labelled **"Step: "**
-(:769), `top-hidden-units-display` (:799) inside `status-iteration-segment` (:808) — labelled
+`top-status-display` (:731), `top-phase-display` (:750), `top-epoch-display` (:773) — labeled **"Step: "**
+(:769), `top-hidden-units-display` (:799) inside `status-iteration-segment` (:808) — labeled
 **"Hidden Units: "** (:795), `latency-display` (:813), `ws-connection-indicator`
 (`connection_indicator.py:34`), `connection-status` (:842, `display:none` sink), `train-gate-notice` (:857).
 

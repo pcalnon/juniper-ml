@@ -39,7 +39,7 @@ small-file reads, the shape a virus scanner produces — deliberately an **upper
 as roughly one process, this ran four of sixteen cores, and load average reached 8.8. A 20-second
 `drive` phase is effectively immune to it.
 
-**So the 6.8% figure does not generalise to short scenarios.** It was measured on a **552-second**
+**So the 6.8% figure does not generalize to short scenarios.** It was measured on a **552-second**
 cell; these are **20-second** ones. Both can be true — a long run cannot avoid overlapping sustained
 contention, a short one can finish between bursts. What is now established is that the floor is a
 function of run duration, and PF-1-class scenarios sit far below it.
@@ -68,7 +68,7 @@ achievable sensitivity**.
 **Recommended candidate: a 0.5% regression threshold on `timings.drive` for PF-1-class scenarios**
 (≈4× the 3-sigma figure, ≈10× the observed contention excursion). Deliberately looser than the
 0.125% floor demands: 5 repeats is a small sample, and a threshold that sits only just above
-3-sigma will fire on ordinary tail behaviour. 0.5% still detects a regression 10× smaller than the
+3-sigma will fire on ordinary tail behavior. 0.5% still detects a regression 10× smaller than the
 6.8% figure would have allowed.
 
 **Do not apply this to long-running scenarios** (E-A/E-C class, hundreds of seconds) without

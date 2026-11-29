@@ -49,7 +49,7 @@ ever uploaded, so `--version=0` is unambiguous.
 |---|---|---|
 | files in the on-disk manifest (fs2) | **296,963** | filelist.json (parsed twice) |
 | entries in fs2 / the deleted twin | 362,172 each | fresh DB `FilesetEntry` |
-| entries run 2's fs3 had already catalogued | 446,233 | fresh DB `FilesetEntry` |
+| entries run 2's fs3 had already cataloged | 446,233 | fresh DB `FilesetEntry` |
 | enumeration high-water, same scope, same evening | **≥ 538,168** | run-2 log (self-verified) |
 | logical bytes the manifest claims | 110.20 GiB (stored 50.79 GiB, ≈2.17:1) | manifest + destination |
 

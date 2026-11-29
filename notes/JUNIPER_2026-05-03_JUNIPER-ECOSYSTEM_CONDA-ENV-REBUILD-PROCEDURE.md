@@ -168,7 +168,7 @@ ImportError: /home/pcalnon/Development/rust/rust_mudgeon/juniper/libs/libtorch/l
              undefined symbol: _PyObject_NextNotImplemented
 ```
 
-— a leaked `LD_LIBRARY_PATH` or rust-mudgeon-build artefact pulling
+— a leaked `LD_LIBRARY_PATH` or rust-mudgeon-build artifact pulling
 in the wrong `libtorch_python.so`. Out of scope for P-5; track
 separately if the canopy rebuild needs it.
 

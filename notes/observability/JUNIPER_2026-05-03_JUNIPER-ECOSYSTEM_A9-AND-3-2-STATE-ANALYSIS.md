@@ -26,7 +26,7 @@ left open, and proposes concrete next sub-tracks.
 >
 > **Forward pointer:** Live tracking via the new post-program tracker `notes/JUNIPER_2026-05-05_JUNIPER-ECOSYSTEM_POST-METRICS-MON-TRACKER.md` (parallel PR). Closing this doc requires OBS-WIRE-02 entry plan + PR (A.9) and OBS-ROUTE-01 entry plan + PR (3.2) to merge — at which point this analysis becomes purely historical and moves to `notes/legacy/`.
 >
-> **Path to COMPLETED:** Both sub-tracks shipped or formally cancelled.
+> **Path to COMPLETED:** Both sub-tracks shipped or formally canceled.
 
 ---
 
@@ -280,7 +280,7 @@ So no dashboard / alert deletions are needed if any of these are pruned.
   consuming side (canopy) when `received.seq != last_seen.seq + 1`. The
   server emits monotonically and has no read-back signal that would let
   it observe its own gaps.
-- A self-test could synthesise a gap detection by re-walking the replay
+- A self-test could synthesize a gap detection by re-walking the replay
   buffer, but that monitors the buffer's invariants, not actual on-the-wire
   gaps that would be caused by client-side packet reordering or socket-level
   drops.

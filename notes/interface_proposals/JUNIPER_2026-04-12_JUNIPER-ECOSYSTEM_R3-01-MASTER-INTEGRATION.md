@@ -1158,7 +1158,7 @@ CI tests for each flag.
 
 **CCC-05**: `test_adapter_synthetic_hmac_auth_frame_shape` contract test.
 
-**CCC-06**: PR cites M-SEC-01, M-SEC-01b, M-SEC-02, M-SEC-04, M-SEC-05, M-SEC-06, M-SEC-07, M-SEC-10, M-SEC-11, RISK-15. Threat-model acknowledgement in PR description. Runbook `juniper-canopy/notes/runbooks/ws-auth-lockout.md` + `ws-cswsh-detection.md` published.
+**CCC-06**: PR cites M-SEC-01, M-SEC-01b, M-SEC-02, M-SEC-04, M-SEC-05, M-SEC-06, M-SEC-07, M-SEC-10, M-SEC-11, RISK-15. Threat-model acknowledgment in PR description. Runbook `juniper-canopy/notes/runbooks/ws-auth-lockout.md` + `ws-cswsh-detection.md` published.
 
 **CCC-07**: 6 new canopy settings (`ws_security_enabled`, `ws_allowed_origins`, `ws_rate_limit_enabled`, `ws_rate_limit_cps`, `ws_idle_timeout_seconds`, `disable_ws_control_endpoint`) in canonical table.
 

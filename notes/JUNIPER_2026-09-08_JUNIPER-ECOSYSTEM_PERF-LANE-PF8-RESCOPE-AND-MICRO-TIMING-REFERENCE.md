@@ -45,7 +45,7 @@ has not already produced at strength, and speed is structurally ungated (decisio
 sweep note, re-confirmed by item 2.5). Whatever PF-8 measures is **advisory**: it informs whether
 two runs may share the host without invalidating each other's *speed report*, and nothing else.
 
-**The speed half is characterised but not located.** The sweep gives the response curve in
+**The speed half is characterized but not located.** The sweep gives the response curve in
 *synthetic-worker* units — ≤ 6 workers not separable from the 20.5% quiet band, 8 and 10 on a
 plateau at +86%, 12 at +182% — and §9 of the same note says why that is not a free-core figure:
 ambient occupancy was neither zero nor constant. What is missing is **where one Juniper run sits
@@ -116,7 +116,7 @@ Two things the pair does not settle by itself (consensus finding, 2026-09-09). E
 brings up its **own** juniper-data instance as well as its own cascor — `experiment_stack.bash
 --up` launches data → cascor per cell — so the parallel arm is two data services too; probably
 immaterial to what is measured, but unexamined. And start-time alignment is plausible (the
-executor submits both cells back-to-back; the only serialisation point is the port lock's `mkdir`)
+executor submits both cells back-to-back; the only serialization point is the port lock's `mkdir`)
 and unmeasured until a pair actually runs.
 
 > **Measured 2026-09-10 — both steps ran.** Step 1: one PF-1-shape run consumes **4.52 cores**
@@ -318,7 +318,7 @@ lane keeps finding. To exercise dataset scaling the range has to reach where a s
 data-dominated rather than overhead-dominated — orders of magnitude more points, or a scenario
 aimed at the candidate phase, whose correlation computation is what actually grows with n. That
 is a change to a §12.3 scenario definition, i.e. an **Overtoad call**; the suite file is left as it
-is, and item 2.1 is re-labelled accordingly in the P2 plan.
+is, and item 2.1 is re-labeled accordingly in the P2 plan.
 
 **5. An observation, with its caveat.** `final_epoch` in the manifests reads 8, 9 or 10 across
 cells whose `step_count` is identical. The driver samples `current_epoch` every 5 s and records the

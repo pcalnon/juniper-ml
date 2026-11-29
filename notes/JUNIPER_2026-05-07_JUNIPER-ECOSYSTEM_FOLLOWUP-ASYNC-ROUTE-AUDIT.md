@@ -71,9 +71,9 @@ done
 
 ---
 
-## Item 2 — Optional centralised deny-list (`util/check_async_routes.py`)
+## Item 2 — Optional centralized deny-list (`util/check_async_routes.py`)
 
-**What**: §5.2 of the migration plan proposed a 100-line companion AST script in `juniper-ml/util/check_async_routes.py` that walks `async def` bodies in each repo's API code and flags calls to project-internal blocking primitives that ruff's stdlib-focused ASYNC* rules don't recognise (e.g. `*Store.get_meta`, `*Store.update_meta`, anything decorated with `@blocking`). Q3 in §10 confirmed the centralised location.
+**What**: §5.2 of the migration plan proposed a 100-line companion AST script in `juniper-ml/util/check_async_routes.py` that walks `async def` bodies in each repo's API code and flags calls to project-internal blocking primitives that ruff's stdlib-focused ASYNC* rules don't recognize (e.g. `*Store.get_meta`, `*Store.update_meta`, anything decorated with `@blocking`). Q3 in §10 confirmed the centralized location.
 
 **Why deferred**: Phase 0 enumeration found that ruff's stdlib coverage caught all 27 violation sites without the custom script. Writing it now would mean writing infrastructure for a problem we don't have. The trigger for actually building it is a future regression that ruff misses.
 
@@ -88,7 +88,7 @@ done
 - Walk each repo's `*/api/routes/*.py` and `*/api/main.py` (configurable via a small JSON manifest).
 - For each `async def`, AST-walk the body for `Call` nodes whose `func` matches a deny-list pattern.
 - Skip calls wrapped in `await asyncio.to_thread(...)` (the standard escape hatch).
-- Honour `# noqa: BLOCKING` line-level escape with mandatory `# why:` comment.
+- Honor `# noqa: BLOCKING` line-level escape with mandatory `# why:` comment.
 - Wire as a pre-commit `local` hook in each consumer repo + a CI job (mirror the ruff lane added in Phase 4).
 
 **Initial deny-list** (from the migration plan, §5.2):

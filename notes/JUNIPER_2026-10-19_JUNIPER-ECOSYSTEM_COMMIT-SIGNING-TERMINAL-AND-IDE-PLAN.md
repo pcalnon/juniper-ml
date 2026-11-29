@@ -180,7 +180,7 @@ The S1–S12 numbers avoid colliding with the bring-up plan's D-numbers. Each de
 
 - It is yamaguchi's exact value (R9) and B4's own acceptance.
 - A fingerprint cannot collide the way a 16-hex ID can, and the `!` forces that subkey (gpg(1); R-B7a).
-- The grammar is B7's: an optional `0x`, 16, 40 or 64 hex digits, then `!`. It is normalised to upper case without `0x`.
+- The grammar is B7's: an optional `0x`, 16, 40 or 64 hex digits, then `!`. It is normalized to upper case without `0x`.
 - B4's text gives the long ID for the same subkey; that is erratum E-B4-KEY.
 - If B3 finds a card with a *different* sign subkey, `--signing-key` sets it. B6 records each card by serial and its 3a/3c name.
 
@@ -251,7 +251,7 @@ The S1–S12 numbers avoid colliding with the bring-up plan's D-numbers. Each de
 
      It is **not** sufficient. Five of `--check`'s 17 probes still get through (R-S14):
      - a `-c alias.*` with an abbreviated `--no-gpg`;
-     - a misspelt subcommand that `help.autocorrect` runs as `commit`;
+     - a misspelled subcommand that `help.autocorrect` runs as `commit`;
      - writes to `gpg.<format>.program`, `core.hooksPath` or `core.fsmonitor`.
 
      ```json
@@ -458,7 +458,7 @@ The conventions follow bring-up plan §8: exit 0 / 1 / 2, `--help`, `--dry-run` 
   - a rule that matches the empty string becomes a never-match, except `.*` and the bare anchors (round 2, N3);
   - matching is case-sensitive unless the regex carries `i`.
 
-  The line also **names any catch-all allow rule**: one that approves unrelated commands such as `rm -rf`, `curl` and `git push --force`. A regex Python cannot read (flags `d`, `u`, `v` or `y`, or failed syntax) reports **cannot evaluate**; it never yields a guessed verdict. The built-in default rules are not modelled. They allow only read-only git commands, so leaving them out can only over-report.
+  The line also **names any catch-all allow rule**: one that approves unrelated commands such as `rm -rf`, `curl` and `git push --force`. A regex Python cannot read (flags `d`, `u`, `v` or `y`, or failed syntax) reports **cannot evaluate**; it never yields a guessed verdict. The built-in default rules are not modeled. They allow only read-only git commands, so leaving them out can only over-report.
 - **Amp's** `amp.permissions` is first-match, and the line names any unconditional `Bash allow`. A command no rule matches reports "Amp's bundled defaults decide".
 
 **JSON** carries `{schema, mode, root, include_file, global_config, expected, writes[], rollback[], checks[], ok, exit_code, summary}`.
@@ -501,7 +501,7 @@ The conventions follow bring-up plan §8: exit 0 / 1 / 2, `--help`, `--dry-run` 
 
 | ID | Pins |
 |---|---|
-| R-S1 | an unpinned or malformed key spec exits 2 with nothing written; an unpinned key in the include fails; normalisation |
+| R-S1 | an unpinned or malformed key spec exits 2 with nothing written; an unpinned key in the include fails; normalization |
 | R-S2 | a relative, missing, non-executable or group-writable `--gpg-program` exits 2 with nothing written; those values in the config fail; a later `gpg.openpgp.program` decides and is judged |
 | R-S3 | a repo-local `commit.gpgsign=false` fails that repo, naming its scope; a later global `false` fails every repo, even when an Overtoad section with the same pattern exists |
 | R-S4 | D11 keeps a plain agent commit and tag from calling gpg, and `--check` still judges the Overtoad-effective values. **The boundary:** `-S`, `-c include.path=` and `--config-env` under D11 *do* call gpg; that gap is K12's |
@@ -723,7 +723,7 @@ The trust gate needs three values to agree: the Overtoad's reading from the inde
   - landing via the retry pusher; the `:75` count; the `main-verify.yml` mirror;
   - I-SIGN with Commit Empty, Dock launches, T7 under the root, and agent prompt rows;
   - K12's command forms; the K6 verification and gated trust; the PIN-lockout guard; the yamaguchi ruling; S8 recovery;
-  - R4 scoped; S4's tag behaviour pinned; the `fixed` wording; the gpg default-key wording; the D5 line erratum.
+  - R4 scoped; S4's tag behavior pinned; the `fixed` wording; the gpg default-key wording; the D5 line erratum.
 
 **Declined, with reasons:**
 
@@ -753,7 +753,7 @@ The trust gate needs three values to agree: the Overtoad's reading from the inde
 |---|---|---|---|
 | N1 | MAJOR | any `gpg --card-status` makes gpg-agent `LEARN` the card, which writes the stubs. So signing goes live at K6, not K7, and §9 gave K6 and K8 no guard dependency | §1's rule: no card goes into turing until C8 is installed, K12 is merged and re-installed, and K13 is done. K6 and K8 depend on C8, K12 and K13, and K7 no longer claims to make signing live. S7, S11, §7.2, §10.3 and §12 are reworded. K8 reads the card with ykman, which writes no stub |
 | N2 | MINOR | "covers every bypass spelling" held only for §8's list. An abbreviated option, `help.autocorrect`, `-c alias.*`, and writes to `gpg.<format>.program`, `core.hooksPath` and `core.fsmonitor` all passed the pair | six probes added, 17 in all, each measured. K13 is accepted only once `/.*/`, `xargs` and the fragment keys are gone; the pair is a dated interim. `--check` names any catch-all allow rule in VS Code and any unconditional `Bash allow` in Amp |
-| N3 | MINOR | VS Code turns a rule that matches the empty string into a never-match. The tool did not, so a stray `\|` in a deny rule under-reported | modelled (`.*` and the bare anchors excepted), with an R-S14 case |
+| N3 | MINOR | VS Code turns a rule that matches the empty string into a never-match. The tool did not, so a stray `\|` in a deny rule under-reported | modeled (`.*` and the bare anchors excepted), with an R-S14 case |
 | N4 | MINOR | any `…/Cellar/gnupg/<v>/bin/gpg` counted as a known install, even under `/tmp` | only Homebrew's own Cellar directories count; `COMMIT_SIGNING_GNUPG_CELLARS` replaces them, for the tests (S3, R-S18) |
 | N5 | MINOR | `--remove` for one root deleted an include another root still used, which then failed open | the file is kept while any global include still resolves to it (§8, `--remove` step 3) |
 | N6 | MINOR | `--apply` wrote through a pre-existing symlinked include into the link's target | an unsafe include or directory stops `--apply` with exit 2 before any write, and R-S9 snapshots the temp `HOME` (§8, R-S17) |

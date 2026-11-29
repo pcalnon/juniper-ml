@@ -217,7 +217,7 @@ Counts are exact enumerations of the finding IDs in §4/§5/§7 (PC-4 ≡ CI-2 c
 | CI-5 | CI never tests the shipped wheel (editable-only; `build` stops at `twine check`) — MANIFEST/package-data risk | `ci-recurrence-app.yml:78,105` | `ci-model-core.yml:98-105` clean-venv wheel import | add wheel-install smoke to each `build` |
 | CI-6 | app `docker` job has no `needs:` — runs even when lint/test fail; green `docker` can mask red tests | `ci-recurrence-app.yml:107` (no `needs:`) | `juniper-canopy/ci.yml:756` gated | add `needs:[lint,test]` |
 | CI-7 | no docs-link validation (`juniper-check-doc-links`) — relevant given the stale-doc CRITs | no such step | `juniper-ml/ci.yml:273` | add a `docs` job (`--cross-repo skip`) |
-| CI-8 | no `concurrency:` groups — superseded runs not cancelled | `grep concurrency .github/` → none | `juniper-ml/ci.yml:41` | add concurrency to CI (not publish) |
+| CI-8 | no `concurrency:` groups — superseded runs not canceled | `grep concurrency .github/` → none | `juniper-ml/ci.yml:41` | add concurrency to CI (not publish) |
 | CI-9 | model coverage gate (90) < ml model-core analog (95); no coverage artifact | `ci-recurrence-model.yml:62` vs `ci-model-core.yml:71` | — | consider raising to 95; emit artifact |
 
 ### [LOW] CI-10/CI-11

@@ -25,7 +25,7 @@
 | # | from | what |
 | --- | --- | --- |
 | 1 | #573 scope 1 | A console sink that can be turned off independently of the file sink. **The Overtoad decision 4 stands: the stream stays stdout** (provisional). This item is about *disableability*, not relocation |
-| 2 | #573 scope 2 | Richer sinks — a sink abstraction, formatted and optionally colourised console output, explicit rotation with a single owner |
+| 2 | #573 scope 2 | Richer sinks — a sink abstraction, formatted and optionally colorized console output, explicit rotation with a single owner |
 | 3 | #573 scope 3 | Per-logger levels, from config file **and** environment variable |
 | 4 | #573 scope 4 | Structured export — JSON as a second sink; the ELK shipper itself stays deferred |
 | 5 | RECON N-3 / N-3a / N-3b | **The level system**: the guard predicate and the emit filter read disjoint state; `is_valid_level` returns `True` for everything; one contradicting level table |
@@ -88,7 +88,7 @@
 
 | may run in parallel | condition |
 | --- | --- |
-| **P0 ∥ P1** | P0 measures, P1 edits — but see trap 2 for P1's internal serialisation |
+| **P0 ∥ P1** | P0 measures, P1 edits — but see trap 2 for P1's internal serialization |
 | **P0.1 ∥ P0.3** | **only under distinct `JUNIPER_CASCOR_LOG_DIR` and distinct run dirs.** Otherwise they destroy each other's evidence — see trap 1 |
 | **P5.1 ∥ everything except P3.1 and P3.3** | it gates both. It can *start* on day one; P3 cannot start until it closes |
 | **P4.1–P4.3 ∥ P3** | P4.4 is **not** — it needs P3.4 |
@@ -105,7 +105,7 @@
 2. **The byte-gate covers four directories, not one file.**
    `juniper-cascor-model/tests/test_drift.py:27`: `_EXTRACTED_DIRS = ("candidate_unit", "utils",
    "log_config", "cascor_constants")`, with `_NORMALIZED_DIVERGENCE` now **empty**. P1.1, P1.2 and
-   P4.3 all edit files inside it. **Serialise all work in those four trees.** The single exception is
+   P4.3 all edit files inside it. **Serialize all work in those four trees.** The single exception is
    `log_config/logger/logger.py`, on `_INTENTIONAL_DIVERGENCE` — it must **not** be mirrored, and a
    reverse guard fails if it becomes identical (RECON N-5).
 3. **P6.3's lint rule fails on P6.2's intermediate commits.** G-6 mandates one PR per file, so P6.2 is
@@ -119,7 +119,7 @@
    (`(self.package_root / d).rglob("*.py")`), so a file that exists only in `src/` is never compared.
    P3.1 adds `src/log_config/sinks.py`; drift stays green while the package ships a logging tree
    missing the module. And because `logger.py` is allowlisted, the package's logger will not even
-   `ImportError` — it silently keeps the old behaviour. **Adding a module to `log_config/` requires
+   `ImportError` — it silently keeps the old behavior. **Adding a module to `log_config/` requires
    adding it to the package tree in the same PR.**
 
 ### 2.3 Critical path and the free work
@@ -128,7 +128,7 @@ Critical path: `P0.4 → P2 → P3 → P5.2`.
 
 **Free on day one**: P5.1 (an adjudication, no code) and P0.5 (a code read). **P1 is not free** — its
 real content is a level-state reconciliation that did not exist in the first draft, and its edits are
-serialised behind trap 2. Do not schedule P1 as the cheap early win; schedule P0.4 and P5.1.
+serialized behind trap 2. Do not schedule P1 as the cheap early win; schedule P0.4 and P5.1.
 
 ---
 
@@ -146,7 +146,7 @@ merge, and no corpus postdates it.
 | **P0.2** Decompose the remainder | (a) re-run `juniper-ml/util/ad-hoc/2026-08-29_format_caller_attribution.py`; (b) attribute `logger.py`, `_io.open`, `strftime`, `print`; (c) report the **emitted** share and the **discard count** — see the acceptance caveat | P0.1 | no |
 | **P0.3** Volume census | (a) bytes per record for **Path A** vs **{Path B ∪ Path C}** — B and C are byte-identical on disk (RECON §3), so a per-path split needs instrumentation or must be reported as a union; (b) the 1.89× duplication factor re-measured; (c) per-run totals at cap 4 and cap 16, **extrapolated** to cap 64 rather than run there; (d) how many Path-B/C records are lost to a descriptor held across Path C's rename | — | **yes** |
 | **P0.4** Envelope + marker harness *(the guardrail every later phase uses)* | see §3.1 | — | once, to capture |
-| **P0.5** Characterise the stubbed emit path | `conftest.py:870-927` replaces `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the §7.1 swallowed-pytest mechanism | — | no |
+| **P0.5** Characterize the stubbed emit path | `conftest.py:870-927` replaces `Logger._log_at_level` with a no-op, autouse, session scope. State **per phase** which acceptance criteria that invalidates, and whether it is also the §7.1 swallowed-pytest mechanism | — | no |
 | **P0.6** Settle the mirror policy | Decide now whether `juniper-cascor-model`'s logger copy is backported (as `test_drift.py`'s docstring promises for Wave 2) or frozen. Every P1/P4 edit to a byte-gated tree carries a mirror **and a package-release** obligation to `juniper-cascor-worker`; deciding this in P5 is five phases too late | — | no |
 | **P0.7** Restore the written record | Comment on #573 with #598, the measurement, this roadmap and the deferral | P0.2, P0.3 | no |
 
@@ -277,10 +277,10 @@ the latter assigned once in the class body (`:164`) and **never written again an
 
 | | |
 | --- | --- |
-| **Strengths** | Fixes a defect that silently defeats the guard idiom the whole call-site strategy rests on. P1.5 is the test that would have caught it, and it generalises into P6's G-2 |
+| **Strengths** | Fixes a defect that silently defeats the guard idiom the whole call-site strategy rests on. P1.5 is the test that would have caught it, and it generalizes into P6's G-2 |
 | **Weaknesses** | Entirely invisible in output (see Threats), so it will read as churn to anyone who has not run the probe. The commit message must carry the evidence |
 | **Opportunities** | Makes P4 possible at all, and turns the guard idiom from a hazard into a recommendation |
-| **Threats** | **The first draft claimed a user-visible behaviour change here. There is none.** Both `if _log_trace:` blocks (`candidate_unit.py:604`, `:767`) contain only `.trace()` calls, so a mis-firing guard costs work and emits nothing. The real threat is the opposite: because nothing observable changes, a regression in P1.1 is **undetectable by inspection of the logs** |
+| **Threats** | **The first draft claimed a user-visible behavior change here. There is none.** Both `if _log_trace:` blocks (`candidate_unit.py:604`, `:767`) contain only `.trace()` calls, so a mis-firing guard costs work and emits nothing. The real threat is the opposite: because nothing observable changes, a regression in P1.1 is **undetectable by inspection of the logs** |
 | **Risks** | Trap 2 — P1.1/P1.2 touch `log_config/` and `cascor_constants/`, P1.3 touches `candidate_unit/`; all four trees are byte-gated except `logger.py`, which must not be mirrored |
 
 ### Guardrails
@@ -405,7 +405,7 @@ volume win and most of the design risk.
 | step | tasks | depends on |
 | --- | --- | --- |
 | **P3.1** Sink abstraction | (a) a minimal sink protocol; (b) a registry on `Logger` — **first fix the shadowed binding** at `logger.py:136`/`:155` (see below); (c) route `_log_at_level`'s tail through it, **each sink with its own byte contract**; (d) add the new module to the package tree in the same PR (trap 5) | P0.4, P2, **P5.1** |
-| **P3.2** Independently disableable console sink | (a) an **explicit switch** (env + config) defaulted per §13 decision 2. Do **not** condition on "stdout is redirected" — the only runtime signal is `isatty()`, false for a redirect *and* a pipe *and* systemd, i.e. false always for the service; (b) TTY-gated colourisation, console sink only, **never** the file sink | P3.1 |
+| **P3.2** Independently disableable console sink | (a) an **explicit switch** (env + config) defaulted per §13 decision 2. Do **not** condition on "stdout is redirected" — the only runtime signal is `isatty()`, false for a redirect *and* a pipe *and* systemd, i.e. false always for the service; (b) TTY-gated colorization, console sink only, **never** the file sink | P3.1 |
 | **P3.3** Rotation with a single owner *(before P3.4)* | (a) **give the file one owner.** Path C's `RotatingFileHandler` (`api/observability.py:110-115`, 10 MB / 5 backups) rotates the same file Path A appends to per record and Path B holds open. Either the sink owns rotation for all three paths, or the paths get distinct files; (b) document rotation as a property of the file sink; (c) confirm the `.N` glob ~17 juniper-ml consumers use still holds | P0.3, P3.1, P5.1 |
 | **P3.4** Persistent file handle | (a) hold one handle for the process lifetime; (b) flush per record (Overtoad decision 2); (c) **open in append mode (`O_APPEND`)**; (d) **open lazily, relative to forkserver start** (RECON N-2); (e) preserve create-on-demand and the `FileNotFoundError` retry (F-2b); (f) survive P3.3's rollover. Constraints (b), (c), (d) and (f) explained below | **P3.3** |
 
@@ -441,7 +441,7 @@ green; per-run bytes down by the factor P0.3 measured.
 | **Weaknesses** | The largest phase, with the most surface, in a class the codebase itself describes as *"TODO: Need to clean-up this steaming pile"* (`logger.py:613`) |
 | **Opportunities** | Once a sink protocol exists, P5.2's JSON sink is an implementation of it rather than a second write path. The abstraction pays for itself in P5 or it was not worth building |
 | **Threats** | **The forkserver-inherited handle** (N-2) and **the rename-stranded descriptor** (N-9, trap 4) — two independent ways for P3.4 to lose records with no error. Secondary: **atomicity has a size limit** — `PIPE_BUF` is the threshold below which a concurrent append is atomic; cascor records embed formatted tensors and can exceed it |
-| **Risks** | P3.2 changes behaviour for anyone reading stdout. The runner convention of redirecting stdout wholesale and reading the log file must keep working — verify, do not assume |
+| **Risks** | P3.2 changes behavior for anyone reading stdout. The runner convention of redirecting stdout wholesale and reading the log file must keep working — verify, do not assume |
 
 ### Guardrails
 
@@ -457,7 +457,7 @@ green; per-run bytes down by the factor P0.3 measured.
   depend on) and a parent writer thread (cleanest, most machinery, itself a fork-safety hazard).
   The Overtoad decision 3 is explicitly provisional, **and its premise — `fork` — is refuted**; it has never
   been re-issued against the forkserver model. P3.4 is where it is confirmed or replaced.
-- **P3-G5 — colour never reaches the file sink.**
+- **P3-G5 — color never reaches the file sink.**
 - **P3-G6 — no reduction in what is logged, checked on the RIGHT stream.** A file-sink record count is
   invariant under P3.2 by construction, so counting it proves nothing. P3.2 removes records from the
   **redirected-stdout** file, which has real consumers —
@@ -597,7 +597,7 @@ call; P0.4's marker inventory still green.
 
 | | |
 | --- | --- |
-| **Strengths** | P6.1 is subtraction at zero behavioural risk. P6.3 is the only item in the roadmap that prevents recurrence |
+| **Strengths** | P6.1 is subtraction at zero behavioral risk. P6.3 is the only item in the roadmap that prevents recurrence |
 | **Weaknesses** | P6.2 and P6.4 have the worst value-to-risk ratio here. They are **hygiene**, and should be argued that way |
 | **Opportunities** | P6.1 makes every later grep honest. Concentration in the two hot files is 46 % of live code, or **56 %** of live Path-A code — the migration analysis's claim was *understated*, not overstated |
 | **Threats** | The three `%`-conversion hazards are unchanged and are listed in full below the table |
@@ -633,7 +633,7 @@ call; P0.4's marker inventory still green.
 - **P6-G4 — re-measure, and say which population.** The pre-migration `Tensor.__format__` anchor is
   **1,813,318** for that callee alone; **3,626,636** is the matched-callee set including the delegation
   edge. Quoting the wrong one makes the guardrail unfalsifiable.
-- **P6-G5 — "hot" is behavioural, not file-based.** The design's definition: *anything inside candidate
+- **P6-G5 — "hot" is behavioral, not file-based.** The design's definition: *anything inside candidate
   training, the per-epoch output loop, or a per-record path.* The file-based proxy is exactly what N-6
   showed to be unreliable.
 
@@ -645,7 +645,7 @@ Neither had a home in the first draft.
 
 - **Rollback.** P1.3, P3.2, P3.4 and P5.1 all change a shared on-disk artifact consumed by ~17 external
   scripts. A revert after a corpus has been generated leaves a **mixed corpus with no marker**. Each
-  needs a named revert trigger **and a way to tell, from a log file alone, which behaviour produced
+  needs a named revert trigger **and a way to tell, from a log file alone, which behavior produced
   it** — a version token in the first record is the cheapest form.
 - **Release.** `juniper-cascor-model` publishes independently (`publish-cascor-model.yml`, Release-
   triggered) and `juniper-cascor-worker` depends on it. Every edit to a byte-gated tree therefore
@@ -691,7 +691,7 @@ allocates a closure per call **even when suppressed**, a new per-call cost at ~8
 
 | # | decision | why it cannot be defaulted |
 | --- | --- | --- |
-| 1 | **Does P2 run at all?** | `_filter_by_level` is already at 2.8 %; P0.2 sizes the rest. Pre-authorising "drop P2 if the logging share is below X %" would let P0 close cleanly |
+| 1 | **Does P2 run at all?** | `_filter_by_level` is already at 2.8 %; P0.2 sizes the rest. Pre-authorizing "drop P2 if the logging share is below X %" would let P0 close cleanly |
 | 2 | **P3.2's default** — console sink on or off? | Off is the volume win; on preserves every current stdout consumer. Recommend **on by default, off in the harness profile**. Note this is a *policy* switch, not a runtime detection |
 | 3 | **P5.1** — upstream, keep, or narrow the `configure_logging` fork? | (a) moves a fleet-wide pin **and deletes the only rotator**; (c) recommended, leaves a documented divergence |
 | 4 | **P0.6 / mirror** — is `juniper-cascor-model`'s logger backported in Wave 2, or frozen? | `test_drift.py`'s docstring promises Wave 2. Until decided, every logger change has an undefined obligation to a second tree **and to a published package** |
@@ -706,7 +706,7 @@ Ruled by the Overtoad **2026-09-09** unless noted. This subsection is the canoni
 1. **RESOLVED 2026-09-22 — measured 16.70 %, so P2 RUNS.** P0.1 and P0.2 are done: 32 profiles at
    cascor `8065ca0f`, i.e. after every Phase 1 merge. Worker self time **37.00 s**; attributable
    logging self time **6.18 s** over 4,938,286 calls; share **16.70 %**, which is at or above the
-   pre-authorised threshold. Evidence archived at
+   pre-authorized threshold. Evidence archived at
    [`reports/p01-logging-corpus-2026-09-22/`](../reports/p01-logging-corpus-2026-09-22/README.md);
    instruments `util/ad-hoc/2026-09-22_p01_logging_corpus_run.bash` and
    `util/ad-hoc/2026-09-22_p02_logging_share_decompose.py`; cell
@@ -717,7 +717,7 @@ Ruled by the Overtoad **2026-09-09** unless noted. This subsection is the canoni
    - **CORRECTION 2026-09-23 — the instrument also undercounts what it CAN attribute, and "lower
      bound" is not established in the other direction either.** Re-derived independently
      (`util/ad-hoc/2026-09-23_p02_matcher_adequacy_check.py`, and validation Lane A3): three of
-     `LOGGING_FUNCS`' five entries never match a pstats label (`(strftime)` is labelled
+     `LOGGING_FUNCS`' five entries never match a pstats label (`(strftime)` is labeled
      `~:0(<method 'strftime' …>)`; `log_config.py:` and `constants_logging.py:` match no file), and
      the per-record builtins `_log_at_level` calls are absent — `datetime.now` (the eager `_tsp()`,
      0.571 s over 611,870 calls, as large as eager `currentframe`), `strftime` 0.994 s, `open` +
@@ -735,15 +735,15 @@ Ruled by the Overtoad **2026-09-09** unless noted. This subsection is the canoni
      §3; it is now **0.13 s over 2,912 calls**, after cascor#598's `_tensor_brief` and P1.4 (#670).
      **The cost has moved out of call-site message construction and into the logger internals** —
      `_log_at_level` 1.02 s, `_filter_by_level` 0.69 s, eager `currentframe` 0.51 s over 611,870
-     calls. P2 and P3 are where it now lives, which is what the 16.70 % is authorising.
+     calls. P2 and P3 are where it now lives, which is what the 16.70 % is authorizing.
    - **The August cell cannot run any more**, and P0.1 could not be a like-for-like repeat: it
      predates the val split, so juniper-data refuses `0.8 + 0.1 + 0.2 = 1.1`; and `val_ratio: 0.0`
      gets past juniper-data but is then refused by cascor at `cascade_correlation.py:1671` as an
      **empty** `x_val`. The CLI tolerates a *missing* val, not an *empty* one. Split used:
      0.8 / 0.1 / 0.1, train held at August's value.
 
-   *(Original pre-authorisation, for the record:)* **Pre-authorised, threshold 10 %.** If P0.2 puts the total logging share of worker self time
-   below **10 %**, P2 is **cancelled** and recorded as cancelled; at or above, it runs. P0 closes
+   *(Original pre-authorization, for the record:)* **Pre-authorized, threshold 10 %.** If P0.2 puts the total logging share of worker self time
+   below **10 %**, P2 is **canceled** and recorded as canceled; at or above, it runs. P0 closes
    without a second ask either way. Note the standing caveat (§3.1): P0.2 may report the *emitted*
    share and the discard *count*, and **must not** promise the construction cost of discarded
    records — so the 10 % is measured on what the instrument can attribute.
@@ -790,14 +790,14 @@ Ruled by the Overtoad **2026-09-09** unless noted. This subsection is the canoni
    FASTER per call** than the status quo. Every one-name-dispatches-on-receiver mechanism measured
    3–6× the status quo (+190 to +438 ns on a 646,016-call path).
 6. **UPDATE 2026-09-22 (transcribed here 2026-09-23 — the ruling had reached only cascor#675's commit
-   body): P6.4 RULED, hot files ONLY.** The Overtoad authorised `%`-args conversion in
+   body): P6.4 RULED, hot files ONLY.** The Overtoad authorized `%`-args conversion in
    `candidate_unit.py` and `cascade_correlation.py`; shipped as
    [cascor#675](https://github.com/pcalnon/juniper-cascor/pull/675), 220 sites. Residue at `e052ef8`:
    51 mechanical hot-file sites refused (40 by the hazard-5 0-dim-tensor screen, 11 for implicit
    concatenation, `!r` or an `if`/`and` field) and **236** outside the hot files — **widening needs a
-   fresh ruling.** P6.1 remains authorised and undone: `src/cascade_correlation/backups/` is still
+   fresh ruling.** P6.1 remains authorized and undone: `src/cascade_correlation/backups/` is still
    tracked. *(Original text follows.)*
-   **P6.1 + P6.2 + P6.3 authorised; P6.4 open.** P6.4 is held pending the Overtoad's review of the
+   **P6.1 + P6.2 + P6.3 authorized; P6.4 open.** P6.4 is held pending the Overtoad's review of the
    affected lines, supplied 2026-09-09 from
    `juniper-ml/util/ad-hoc/2026-09-09_p64_fstring_classify.py`: **775** live Path-A f-string sites —
    **507 (65.4 %)** mechanical `{name}`, **215 (27.7 %)** expression args (evaluated eagerly either
@@ -860,12 +860,12 @@ Ruled by the Overtoad **2026-09-09** unless noted. This subsection is the canoni
     - **Superseded framing, kept for the record**, and superseded on its numbers as well as its
       conclusion — the ladder below was taken *before* decision 11's fix:
 
-11. **RULED and SHIPPED 2026-09-21 — memoise the guard.** `isEnabledFor` now resolves through
+11. **RULED and SHIPPED 2026-09-21 — memoize the guard.** `isEnabledFor` now resolves through
     `_resolve_level_number`, the same memo `_filter_by_level` uses
-    ([cascor#667](https://github.com/pcalnon/juniper-cascor/pull/667)). cascor#598 memoised the emit
+    ([cascor#667](https://github.com/pcalnon/juniper-cascor/pull/667)). cascor#598 memoized the emit
     path and left the guard behind, so the guard had become **more expensive than the f-string
     interpolation it exists to prevent**. Measured **1,270 → 341 ns, 3.73×**, with all **132 cells**
-    of the (configured level × probe level) behaviour table identical across an unfixed and a fixed
+    of the (configured level × probe level) behavior table identical across an unfixed and a fixed
     checkout driven in separate subprocesses
     (`util/ad-hoc/2026-09-21_p14_isenabledfor_memo_verify.py`). Three regression tests pin the
     **mechanism**, not a wall-clock time; the mutation check fails exactly those two and nothing
@@ -881,7 +881,7 @@ Ruled by the Overtoad **2026-09-09** unless noted. This subsection is the canoni
     taken 2026-09-21 (`util/ad-hoc/2026-09-21_p14_guard_idiom_bench.py`, independently re-created as
     `util/ad-hoc/2026-09-21_p14_independent_remeasure.py`), and it **reframes the question**: the
     per-call closure cost §11 warned about is real but small (~80–240 ns), while `isEnabledFor`
-    itself costs ~1,000–1,300 ns because it is **not memoised** — `logger.py:1098` re-derives
+    itself costs ~1,000–1,300 ns because it is **not memoized** — `logger.py:1098` re-derives
     `"INFO" → 20` on every call, while the `_level_number_cache` at `logger.py:235` serves only the
     emit filter. Per suppressed call at the candidate loop: today's unguarded f-string
     ~2,300–2,700 ns; `%`-args ~1,353 ns; Option D ~1,200–1,400 ns; a **hoisted guard ~10–60 ns**.
@@ -901,7 +901,7 @@ convenient finding) → Lane A ≥ 2 distinct entry points, Lane B ≥ 2 opposin
 **Lane A** — two agents, distinct entry points (the code tree; git/GitHub/disk history). Recorded in
 RECON §8.
 
-**Lane B round 1** — three agents, three lenses: factual over-generalisation, amputation,
+**Lane B round 1** — three agents, three lenses: factual over-generalization, amputation,
 executability. Each briefed that a finding of soundness is worth nothing. It changed this document
 structurally, not cosmetically:
 

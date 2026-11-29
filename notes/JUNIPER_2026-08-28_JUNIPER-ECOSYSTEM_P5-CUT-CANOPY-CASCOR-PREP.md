@@ -275,7 +275,7 @@ what it costs to learn each the hard way:
 > and *wrong*: moving it to `State` … left the panel exactly as dead. Reverted."** F-CANOPY-027's
 > actual root cause was dash-renderer's hard-coded 12-slot pool.
 >
-> What survives is enough on its own: the comment is real, its author labelled it `CRITICAL`, the
+> What survives is enough on its own: the comment is real, its author labeled it `CRITICAL`, the
 > Dash execution-model property it describes is genuine, violating it is **silent**, and it is
 > absent from `AGENTS.md`. Promote it on the CRITICAL-label + silent-failure basis. **Do not carry
 > any "already cost a P0/P1" wording.** Noted here because promoting on an unre-measured rationale
@@ -290,13 +290,13 @@ what it costs to learn each the hard way:
 > empty for ~22 s and then converges.
 >
 > **The mistake was not the measurement. It was reading the head of an instrument's output and
-> writing the generalisation into four documents before reading the tail.**
+> writing the generalization into four documents before reading the tail.**
 >
-> What caught it is the counter-practice worth copying: the session had just generalised that
+> What caught it is the counter-practice worth copying: the session had just generalized that
 > one-off probe into a **re-runnable tool** — motivated by an earlier amputation finding, so the
 > instrument would not be lost — and the first thing it did was replay it over its own archived
 > evidence. The tool refuted its author on first use. It has since been changed to print the
-> distinct values unconditionally, so that specific generalisation cannot recur silently.
+> distinct values unconditionally, so that specific generalization cannot recur silently.
 >
 > *(The underlying finding got stronger, not weaker: over the same window the rebuild renders empty,
 > which it can only do via its `input_units == 0` fast path — so the store's writer sees 7,059 bytes
@@ -316,7 +316,7 @@ buffer reaches the same store anyway, through a **second callback with different
 | `update_metrics_store` (guarded REST poll) | `:3877` | `Output("metrics-panel-metrics-store", "data")` | yes — but its falsy-copy branches `return dash.no_update if current_metrics else []`, i.e. **`[]`, not `no_update`** |
 | `append_ws_metrics_store` | `:3909` | same store, **`allow_duplicate=True`**, `Input("ws-metrics-buffer", "data")` | **none** — handler ends `return merged[-window_size:] …`, so every write it makes is `no_update`-free by construction |
 
-So one store id has two writers with asymmetric identity behaviour — and the two facts are **cause
+So one store id has two writers with asymmetric identity behavior — and the two facts are **cause
 and consequence, not a coincidence**. The comment's own prescribed remedy for the chaining hazard is
 *"a separate `allow_duplicate` append callback triggered ONLY by ws-metrics-buffer"* — which **is**
 `append_ws_metrics_store`, the unguarded second writer. **The fix for the first hazard is what
@@ -377,7 +377,7 @@ the premise it was being used to prove, and could not discriminate between hypot
 candidate explanations, not one.
 
 **Bullet 1 is the finding that justifies the whole prerequisite, and no scan of `AGENTS.md` could
-have produced it.** It lives at `src/frontend/dashboard_manager.py:3869`, labelled `CRITICAL` by its
+have produced it.** It lives at `src/frontend/dashboard_manager.py:3869`, labeled `CRITICAL` by its
 own author; `grep -icE "no_update|execution model|starv" AGENTS.md` → **0**. A cut that only decides
 where existing text goes will never surface it — it has to be *written*, not relocated. That is why
 [`util/ad-hoc/2026-08-28_resident_gap_scan.py`](../util/ad-hoc/2026-08-28_resident_gap_scan.py)
@@ -400,7 +400,7 @@ destroy work while you are editing code*. Mixing in process directives dilutes i
 
 Running the gated sweeper over canopy's 11 worktrees returned **0 removable, 11 blocked** — and for
 the six the owning session believed were sweepable, the blocker was **not** PR state but `logs/` and
-`snapshots/`. Asking rather than generalising surfaced a **real evidence loss**: the session checked,
+`snapshots/`. Asking rather than generalizing surfaced a **real evidence loss**: the session checked,
 found the worktree logs boring, and discovered that F-CANOPY-039's root cause — 35 `TOPOPROBE` lines
 showing the client's topology store pinned at the 75-byte empty default while the server returned
 7,059 bytes every tick — existed only in `/tmp/juniper-e2e/juniper-canopy-ab.log`, which is reaped
@@ -442,7 +442,7 @@ destination, and G3 has no way to notice lines that were never removed. The head
 from §6a passes too, on the headings that did move. The only symptom would be *"the cut removed less
 than expected"*, which nothing measures.
 
-> **Generalises beyond this tool: a completeness check that verifies what moved cannot see what
+> **Generalizes beyond this tool: a completeness check that verifies what moved cannot see what
 > failed to move.**
 
 **Fixed** with a CommonMark fence mask (a fence closes only on ≥ the opening run with no info
@@ -580,6 +580,6 @@ conclusion "cascor is the least urgent repo in the fleet", which the 30-day wind
 | `2026-08-28_p5_cut_overlap_probe.py` | `AGENTS.md` vs its own `docs/REFERENCE.md`, per section |
 | `2026-08-28_p5_docs_tree_overlap.py` | `AGENTS.md` vs the whole `docs/` tree, with best-matching document |
 | `2026-08-28_p5_cut.py` | The cut driver, six modes — `prepare`, `ship`, `waive`, `bump-date`, `raise-ceiling`, `status` (read-only): worktree + dup-guard, verbatim relocation, TOC, date bump, ceiling with re-measured slack, controls, signed PR |
-| `2026-08-28_p5_worktree_cleanup.py` | Gated arc cleanup: PR MERGED read live, unoccupied via `/proc/<pid>/cwd`, clean, no unrecognised ignored payload (size + newest mtime printed per entry) |
+| `2026-08-28_p5_worktree_cleanup.py` | Gated arc cleanup: PR MERGED read live, unoccupied via `/proc/<pid>/cwd`, clean, no unrecognized ignored payload (size + newest mtime printed per entry) |
 | `2026-08-28_hazard_triage.py` | Ranks `AGENTS.md` directives that must stay resident; positive-controlled against juniper-ml's own Hazards block |
 | `2026-08-28_resident_gap_scan.py` | The complementary pass — hazard-shaped directives in SOURCE that are resident nowhere |

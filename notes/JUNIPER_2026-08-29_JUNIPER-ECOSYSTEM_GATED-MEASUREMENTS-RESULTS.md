@@ -182,7 +182,7 @@ if self._candidate_display_progress(epoch):
 `norm_output` and `norm_error` are declared `torch.Tensor`. Arithmetic confirmation, not inference:
 the run log contains **1,131** emitted `Norm Output:` lines × 2 tensors = **2,262**
 `Tensor.__format__` calls — exactly the attributed count. The log contains **zero** VERBOSE records,
-so the neighbouring unguarded `logger.verbose` line contributed nothing.
+so the neighboring unguarded `logger.verbose` line contributed nothing.
 
 **So the dominant formatting cost is at an ENABLED level.** It is not a discarded record. No amount
 of call-site guarding, lazy `%`-args or lazy callables recovers it, because the record is emitted.

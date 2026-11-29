@@ -302,7 +302,7 @@ siblings). Prefer update-branch over a local rebase; do not treat either as self
 > required check does not constrain the Overtoad's own merges. ml#1011 was never the fix for that
 > failure mode. `util/safe_merge.py` is the discipline that covers it.
 
-### 8.2 Batch merges into quiet windows (free, behavioural)
+### 8.2 Batch merges into quiet windows (free, behavioral)
 
 The tax is `O(concurrent merges)`. Landing a group of PRs back-to-back in one window, rather than
 interleaved with other sessions' merges all day, collapses most of the re-sync churn. This is a
@@ -334,7 +334,7 @@ all carry **bare repo names** with no owner prefix, and need no change.
 
 This item existed in four other notes documents but **not here**, in the one document that *is* the
 migration plan — so the migration was scoped without it. It is not a rot-and-relink item like the
-504 `pcalnon/` strings; it is a behavioural change that fires on day one.
+504 `pcalnon/` strings; it is a behavioral change that fires on day one.
 
 `code_quality` is **already configured at `severity: errors` on all 9 repos**. It is inert *only*
 because GitHub Code Quality is unavailable on **User** accounts — the very same constraint that makes
@@ -345,7 +345,7 @@ what an *unavailable* checker reports, not a passing one.
 
 Consequences to plan for:
 
-- Do **not** treat "0 fail today" as a prediction of post-migration behaviour. It is the null result
+- Do **not** treat "0 fail today" as a prediction of post-migration behavior. It is the null result
   of a checker that never ran.
 - **Enable on one repo first and watch** — the audit's explicit recommendation. Not all nine at once,
   and not as a side effect of the transfer completing.

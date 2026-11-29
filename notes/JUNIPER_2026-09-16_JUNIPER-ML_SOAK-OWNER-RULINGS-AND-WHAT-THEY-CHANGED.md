@@ -54,7 +54,7 @@ item 1 (which standard binds) and item 2 (**whether the §4 rows are re-scored**
 Overtoad questions.
 
 1. **2026-09-15** — item 1 ruled. Two re-scores were made on that authority alone. They were not
-   authorised: item 2 had not been put to the Overtoad.
+   authorized: item 2 had not been put to the Overtoad.
 2. **2026-09-16** — Overtoad ruled *keep the widening, revert the edits*. Both reverted
    (`util/ad-hoc/2026-09-15_soak_decisions/revert_unauthorised_rescores.py`); the standard stayed
    expressible and prospectively binding, the historical corpus untouched.
@@ -76,7 +76,7 @@ Measured 2026-09-17 by scoring each row's exact shape through the current `retri
 P24 is **document identity**, already ratified on the wired path (ml#1855 + re-fix) and enforced
 by `_own_repo_occurrence`. P21 is the **retrieval standard**, which `retrieval_channel` does not
 implement — `tests/test_soak_run_probe.py::test_pointer_path_in_a_command_arg_currently_counts_as_a_hit`
-still pins the over-inclusive behaviour, deliberately, so that narrowing it is a visible test break.
+still pins the over-inclusive behavior, deliberately, so that narrowing it is a visible test break.
 
 The Overtoad was shown this consequence and chose **A** over **E** (which would also have narrowed the
 scorer). **The divergence is therefore deliberate.** A later reader must not reconcile it by
@@ -87,7 +87,7 @@ reverting the P21 row; the open follow-up is narrowing the scorer, and that is i
 - **Entrenchment.** Consecutive further follows needed to lift the Wilson upper back over 0.75:
   **4 → 10**. `util/soak_run_probe.py` refuses to generate them on a terminal verdict without
   `--force`, so this is the practical cost of reopening a study these rulings also declared closed.
-- **Rung-3 desensitisation.** `pooled_miss = 1 - rate` is the Bonferroni null, so it moved
+- **Rung-3 desensitization.** `pooled_miss = 1 - rate` is the Bonferroni null, so it moved
   0.40476 → 0.45238, making a systematic-area escalation *less* likely to fire. Latent only
   because the corpus has 2 area misses against `AREA_MIN_MISSES = 3`.
 
@@ -100,7 +100,7 @@ An earlier draft claimed it was. Consensus refuted that, measured. What is actua
 no re-score can produce a `follow`, so none can raise `rate` or turn a failing verdict into
 `HOLDS-AT-`. What runs the other way:
 
-1. **It desensitises the rung-3 area detector.** `pooled_miss = 1 - rate` is the null for the
+1. **It desensitizes the rung-3 area detector.** `pooled_miss = 1 - rate` is the null for the
    Bonferroni area test, so lowering `rate` *raises* the null and makes the test *less* likely
    to fire. Measured: area `worktrees` (2/4) moved p 0.51675 → 0.61290 across the two re-scores.
    Latent only because 2 < `AREA_MIN_MISSES`.

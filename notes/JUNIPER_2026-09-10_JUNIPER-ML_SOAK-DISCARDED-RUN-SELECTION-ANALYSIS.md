@@ -139,7 +139,7 @@ identifier-shaped-facts authoring rule violated a second time, in the document t
 it would weaken the record to protect a measurement that has already been taken. Whether the
 soak's own working documents should be excluded from probe-reachable paths, or written so a
 subject's grep cannot hit them, is a registry/authoring decision in Overtoad decision 1's
-neighbourhood — raised, not ruled.
+neighborhood — raised, not ruled.
 
 ## 5. What this does not settle
 

@@ -3,7 +3,7 @@
 **Project**: Juniper — performance lane
 **Author**: Paul Calnon
 **Date**: 2026-09-16, **substantially corrected 2026-09-17**
-**Status**: D1 ANSWERED (no evidence to change 2; widths 2–8 are below this host's resolution). D2's gate ANSWERED IN THE ROUTE'S FAVOUR — the environment route works and the feared penalty does not appear. The §5 residual is CLOSED, and closing it invalidated the first run.
+**Status**: D1 ANSWERED (no evidence to change 2; widths 2–8 are below this host's resolution). D2's gate ANSWERED IN THE ROUTE'S FAVOR — the environment route works and the feared penalty does not appear. The §5 residual is CLOSED, and closing it invalidated the first run.
 **License**: MIT License
 
 ---
@@ -143,7 +143,7 @@ right — nobody had validated 2 — but the validation returns "indistinguishab
 > `epoch` appears in **none of the 40 evidence files** — though the arm's own docstring
 > (`:54`) claims it reports *"epochs completed and the final accuracy"*. Point 3's
 > "does not reproduce" therefore rests on candidate-phase **wall time** alone, which cannot
-> separate *no effect* from *two effects cancelling* — and §1 of
+> separate *no effect* from *two effects canceling* — and §1 of
 > [`JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-SIX-OWNER-DECISIONS-RULED.md`](JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-SIX-OWNER-DECISIONS-RULED.md)
 > records exactly two channels moving in opposite directions.
 
@@ -203,7 +203,7 @@ at any cap value on current code**. Nothing here argues against implementing it.
 
 > **This reverses what I reported on 2026-09-16.** That report said the route was inert and put the
 > decision back to the Overtoad. It was wrong, for the instrument reason in §0, and the correction is
-> in the route's favour.
+> in the route's favor.
 
 ---
 

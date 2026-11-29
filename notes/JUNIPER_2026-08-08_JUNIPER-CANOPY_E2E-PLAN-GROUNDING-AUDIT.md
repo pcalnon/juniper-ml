@@ -32,7 +32,7 @@
 - **Negative verification.** The "no callback anywhere" / "not a registered route" / "no `hoverData`" /
   "appears nowhere" claims were re-grepped repo-wide, including for `include_router` / `add_api_route` /
   `app.mount` before ruling on D-0.
-- **Value verification.** Interval milliseconds, HTTP status codes, colour hex, defaults, and every count
+- **Value verification.** Interval milliseconds, HTTP status codes, color hex, defaults, and every count
   claim (tabs, tooltips, fields, tests, writers) were read out of the source or computed.
 
 Tolerance per the audit brief: within ±3 lines of truth = VERIFIED-DRIFT; beyond = WRONG.
@@ -69,9 +69,9 @@ with line numbers) and counted once.
 | **Totals** | **890** | **874** | **9** | **7** | **0** |
 
 MATRIX breakdown: 45 route→line (§1.6) · 370 component-id→line (§2, §3, §5.1) · 71 handler/symbol/URL→line ·
-210 callback-region ranges · 17 in-depth behavioural/value claims.
+210 callback-region ranges · 17 in-depth behavioral/value claims.
 PLAN breakdown: ~120 `file:line` claims (§2–§5, §7, §8, §11, §15) · ~30 cross-repo claims (isolated-stack,
-checklist, recurrence, Skills, live conda env) · ~26 behavioural/value/count claims.
+checklist, recurrence, Skills, live conda env) · ~26 behavioral/value/count claims.
 
 Zero UNVERIFIABLE **claims**; three forward-looking *design assumptions* that cannot be statically resolved
 are listed in §4 so they are not mistaken for verified facts.
@@ -298,7 +298,7 @@ present fact; they are listed so they are not later mistaken for verified findin
 | # | Item | Why it cannot be settled statically | Suggested disposition |
 |---|---|---|---|
 | U-1 | PLAN §4.2's runtime consequence chain — that canopy actually binds 8050, fails the 8051 health gate, and `do_up` tears the trio down | Every *code* link is verified (§5a), but the stack was **not** brought up during this audit; runtime confirmation requires `util/isolated_stack.bash --up` | Confirm in Phase-0 step 4's bring-up rehearsal; do not treat as executed |
-| U-2 | PLAN §4.5 **fallback** option: point `JUNIPER_CANOPY_RECURRENCE_SERVICE_URL` at canopy's own port "so the routing predicate is satisfied without a real fit" | The predicate half **is** verified — `_selection_targets_recurrence` only tests `bool(settings.recurrence_service_url)` (`main.py:3510`), so any non-empty URL satisfies it. Whether the resulting `RecurrenceServiceAdapter` pointed at canopy yields *usable* UI behaviour (rather than 404 storms) is runtime-only | Rehearse before adopting the fallback, or prefer the `--with-recurrence` default |
+| U-2 | PLAN §4.5 **fallback** option: point `JUNIPER_CANOPY_RECURRENCE_SERVICE_URL` at canopy's own port "so the routing predicate is satisfied without a real fit" | The predicate half **is** verified — `_selection_targets_recurrence` only tests `bool(settings.recurrence_service_url)` (`main.py:3510`), so any non-empty URL satisfies it. Whether the resulting `RecurrenceServiceAdapter` pointed at canopy yields *usable* UI behavior (rather than 404 storms) is runtime-only | Rehearse before adopting the fallback, or prefer the `--with-recurrence` default |
 | U-3 | The DEAD-EXPECTED contract's runtime half — "clicking MUST do nothing: no network request, no DOM change, **no console error**" | The static half is fully verified (no callback exists for any of the four pattern ids; no `hoverData` Input anywhere) — see §5e/§5f. The console-error half is observable only in a live browser | Keep as a Phase-1 observation, which is what MATRIX §7 already specifies |
 | U-4 | PLAN §4.5's choice of host port **8211** for the optional recurrence leg | Not a factual error, but note the in-code comment `juniper-recurrence/juniper_recurrence/settings.py:152`: `port: int = 8210  # container port; deploy maps host 8211 -> ctr 8210`. 8211 is precisely the port a running juniper-deploy stack publishes, so an on-host `--with-recurrence` leg on 8211 can collide with a live compose stack | Add a pre-`--up` 8211 occupancy check to PR-M2, mirroring PLAN §12's 8050/8051 mitigation |
 
@@ -337,7 +337,7 @@ change in the same PR or `:609` will assert against a variable the stub no longe
 ### (b) `GET /api/network/topology` is not a registered route while `network_editor_panel.py:517` fetches it — **VERIFIED**
 
 - Full route enumeration of `src/main.py` (`grep -n '^@app\.\(get\|post\|put\|delete\|patch\|websocket\)'`)
-  yields **70 routes**; `/api/network/topology` is **not** among them. The near neighbours are
+  yields **70 routes**; `/api/network/topology` is **not** among them. The near neighbors are
   `/api/network/stats` `:1322`, `/api/topology` `:1373`, `/api/topology/raw` `:1388` — exactly as the
   MATRIX states.
 - **Ruled out before concluding** (as the brief requires): there is **no** `include_router`, no
@@ -380,7 +380,7 @@ change in the same PR or `:609` will assert against a variable the stub no longe
   With the URL unset this is `False`, and `_swap_backend`'s guard `:3544`
   `if _selection_targets_recurrence(nn_model) == (backend.backend_type == "recurrence"):` matches, so
   `:3547` `return _model_state_response(nn_model, swapped=False)` — **no error, no re-create**.
-- The "silent" characterisation is confirmed at the UI layer: `_select_model_handler`
+- The "silent" characterization is confirmed at the UI layer: `_select_model_handler`
   (`dashboard_manager.py:2696-2717`) reads **only** `nn_model`, `execution` and the summary from the
   response (`:2713`) — it never inspects `swapped` or `backend` — and `_model_summary_text` (`:2751-2758`)
   renders `Active: Recurrence (LMU)` with no lifecycle note because `status == "live"`.
@@ -563,7 +563,7 @@ Ordered by severity. Nothing here was applied by this audit.
 | `SIDEBAR_SECTION_IDS` = 14 ids `:267-282` | 1 | exact | |
 | `TAB_SIDEBAR_WIDTH` lists all 15; wide=3/narrow=2/grid=12 | 4 | exact | `ui_standards.py:27,31,32,37-56`; `notes/UI_STANDARDS.md:27-31` enumerates all 15 |
 | Interval values (1000/500/2000/5000/10000 ms) | 6 | **all** | incl. D-3's `base_interval = 1000` at `metrics_panel.py:1034` |
-| WS-badge 7 states, texts, hex colours | 7 | **all** | `connection_indicator.py:36,80-83,86-89,91-92,94-98,99-100` |
+| WS-badge 7 states, texts, hex colors | 7 | **all** | `connection_indicator.py:36,80-83,86-89,91-92,94-98,99-100` |
 | Doc-drift rows D-1…D-8 + T-14/T-15 | 12 | **all** | incl. the *negative* T-15 checks (USER_MANUAL has no "C++"/"JuniperPython"/Redis-Cassandra-"Planned") |
 | File sizes quoted in PLAN §3.2 | 4 | **all** | metrics 2288 / visualizer 1770 / plotter 1355 / snapshots 1410 |
 | Live-environment claim (§4.3) | 1 | exact | `/opt/miniforge3/envs/JuniperCanopy1/lib/python3.13/site-packages/juniper_cascor_client-0.7.0.dist-info` present; floor `pyproject.toml:162` |

@@ -426,7 +426,7 @@ env YAMAGUCHI_ENV_FILE=/home/pcalnon/.config/duplicati-backup/env YAMAGUCHI_JOB_
 `sudo -u duplicati` carries no `TMPDIR`. So SQLite's temporary copy of the database goes to `/var/tmp` once it outgrows
 the page cache, about 2 MB (lane B, under strace and inotify). The server database was 240 KiB on 09-21, so today the copy
 stays in the cache and the pragma is a guard. This host's SQLite is 3.46.1 through `/usr/bin/python3`, built with
-`TEMP_STORE=1`, so the pragma is honoured; lane B measured 0 temporary files in 18 runs with it. The re-key's own copies
+`TEMP_STORE=1`, so the pragma is honored; lane B measured 0 temporary files in 18 runs with it. The re-key's own copies
 already go to `/root/.cache/duplicati-rekey` (root's home on `/`).
 
 ## 3. Departures from the documents, for the Overtoad to approve

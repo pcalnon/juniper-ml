@@ -19,7 +19,7 @@
 > [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-CURRENT-STATE-RECONCILIATION.md) §5;
 > plan of record: [`…LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md).
 > **What survives strongest is §5's hazard list and §7's guardrails** — §5.4 in particular, which has
-> since been realised against the *guard* idiom this document recommends rather than the
+> since been realized against the *guard* idiom this document recommends rather than the
 > `%`-conversion it warned about.
 
 ---
@@ -191,7 +191,7 @@ level-name validation) and the `frame`/`tsp` eager evaluation, which are real.
 **Weaknesses**: leaves the tensor-formatting half — the larger, more surprising half — entirely on
 the table, and leaves F-1's central finding unaddressed. The 1.8 M `__format__` calls remain.
 
-**Risks**: none technically. The risk is organisational: "we did the logging work" becomes true
+**Risks**: none technically. The risk is organizational: "we did the logging work" becomes true
 while the headline finding is untouched, and the measurement in §5 of the design doc then has no
 follow-through.
 

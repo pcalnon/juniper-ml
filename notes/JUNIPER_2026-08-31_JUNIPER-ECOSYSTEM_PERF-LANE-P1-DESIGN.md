@@ -73,7 +73,7 @@ sentence would otherwise be inherited by P2 as though the instrument were ready.
 | tier | instrument | baseline | regression means | gate? |
 |---|---|---|---|---|
 | **Micro** | cascor `src/tests/performance/` (10 modules), `--run-performance` + `CASCOR_BENCHMARK_MODE=1` | `baselines/baseline_20260526.json` | **memory**: RSS over baseline by >50%, or absolute >2000 MB. **timing**: undefined — no baseline data exists (§1) | memory yes (already); timing no |
-| **Run** | `util/experiments/run_suite.py` + the PF suites | a *set of run manifests* under a named tag, in the Q-8 directory (§4) | a statistically meaningful slowdown of the **same YAML, same hardware, same thread budget** | **no** — report-only until variance is characterised (§5) |
+| **Run** | `util/experiments/run_suite.py` + the PF suites | a *set of run manifests* under a named tag, in the Q-8 directory (§4) | a statistically meaningful slowdown of the **same YAML, same hardware, same thread budget** | **no** — report-only until variance is characterized (§5) |
 | **Cross-app** | the `juniper-experiments` Grafana dashboard | none | not a regression surface; a comparison surface | never |
 
 **The run tier never compares across differing `runtime:` blocks.** That is why H-11 records the
@@ -178,10 +178,10 @@ P1's job is to specify how a defensible number is obtained. Inventing one here w
 figure with no measurement behind it to ratify.
 
 **The blocking prerequisite is host variance, and it is unmeasured.** Plan §12.4 already forbids a
-CI gate *"until variance is characterised on this host (a shared workstation, not a quiesced
+CI gate *"until variance is characterized on this host (a shared workstation, not a quiesced
 runner)"*. What exists today is a single contention datapoint, n=1: a budget-equivalent spiral cell
 took **552.0 s** with a 13-hour `clamscan` running against **516.9 s** without — **+6.8%**. One
-observation of one interference source is not a variance characterisation.
+observation of one interference source is not a variance characterization.
 
 **PF-1 is therefore promoted from scenario to prerequisite.** Its five repeats of an unchanged
 config measure exactly the quantity a threshold must exceed: run-to-run spread with no change under

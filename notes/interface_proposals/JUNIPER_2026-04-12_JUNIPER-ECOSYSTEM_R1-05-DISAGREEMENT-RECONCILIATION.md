@@ -1234,7 +1234,7 @@ I re-read the draft and made the following corrections:
   - §4.35 Phase B-pre split (cleaner ordering with zero code cost).
 - **Medium confidence**:
   - §4.3 rAF disabled (R0-01's argument is correct but overrides source doc's implication).
-  - §4.36 Phase E default (overrides source doc on debatable operational judgement).
+  - §4.36 Phase E default (overrides source doc on debatable operational judgment).
   - §4.43 HMAC adapter auth (both options work; picked the one with fewer branches).
   - §4.45 Two flags for browser bridge (novel combination neither R0 proposed).
 - **Lower confidence**:

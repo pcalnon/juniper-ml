@@ -38,7 +38,7 @@ BASE reports `AGENTS.md` as **170,137 chars**. That figure is `wc -c` — **byte
 
 This document does its section arithmetic in **characters**, because the mechanism MECH §1
 documents measures a JavaScript `content.length` — UTF-16 code units, i.e. characters, not bytes.
-Where a BASE byte figure is quoted it is labelled. The two never disagree by more than 1.1%, and
+Where a BASE byte figure is quoted it is labeled. The two never disagree by more than 1.1%, and
 no conclusion here turns on the difference.
 
 ---
@@ -51,7 +51,7 @@ The file is not one thing. Measured at the granularity that matters for placemen
 |-------|-------|-------|-------------|
 | Component contract lore (`### Utilities` + `### Tests` + per-workflow prose + `## Publishing`) | 104,488 | 62% | loaded **when working on that component** |
 | Directory orientation (tree subtrees, the "Run all tests" block, per-directory conventions) | 48,412 | 29% | loaded **when working in that directory** |
-| Agent behaviour (conventions, script placement, worktrees, handoff, PR conventions) | 13,836 | 8% | **always on** |
+| Agent behavior (conventions, script placement, worktrees, handoff, PR conventions) | 13,836 | 8% | **always on** |
 
 Only the third genre needs to be eager. The mechanisms MECH §4b and §4c document let the first two
 be lazy — genuinely lazy, unlike `@`-imports (MECH §3), which relocate bytes and save nothing.
@@ -80,7 +80,7 @@ conditional.
 |---|------|--------|
 | M1 | "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy **above** the working directory are loaded in full at launch. Files in **subdirectories load on demand** when Claude reads files in those directories." | MECH §4c (T1) |
 | M2 | Rules **without** `paths:` load at launch. Rules **with** `paths:` trigger "when Claude reads files matching the pattern, not on every tool use." Budget: 1,000 expanded patterns / 4 MiB per rule's `paths` list. | MECH §4b (T1) |
-| M3 | Nothing truncates. The 40,000 figure is a **per-file** CLI performance warning with a `max()` floor, never an aggregate and never a data loss. Optimise for tokens, never for silencing the warning. | MECH §1 |
+| M3 | Nothing truncates. The 40,000 figure is a **per-file** CLI performance warning with a `max()` floor, never an aggregate and never a data loss. Optimize for tokens, never for silencing the warning. | MECH §1 |
 | M4 | `@path` imports are expanded at launch and save zero context. Any design resting on them is void. | MECH §3 |
 | M5 | All discovered memory files are **concatenated**, not overridden. The parent `Juniper/CLAUDE.md` (11,016 B) is fully additive. | MECH §7 |
 | M6 | `claudeMdExcludes` (glob/path, merges across settings layers) suppresses specific ancestor files. | MECH §4d |
@@ -106,7 +106,7 @@ does not list it among the explicit unknowns.
 
 I therefore treat **post-compaction persistence of lazily-loaded memory as UNVERIFIED**, and I
 design for the worse branch — see §7.2. Concretely: if lazy content is dropped at compaction,
-Proposal B's behaviour degrades exactly as §7.2 describes and the guardrails in §7.2 are load-bearing.
+Proposal B's behavior degrades exactly as §7.2 describes and the guardrails in §7.2 are load-bearing.
 If it is retained, those guardrails are merely redundant. Nothing in the placement map changes
 either way, because nothing safety-critical is placed lazily by construction (§7.4).
 
@@ -114,7 +114,7 @@ either way, because nothing safety-critical is placed lazily by construction (§
 
 | # | Assumption | Status | If it goes the other way |
 |---|-----------|--------|--------------------------|
-| **U1** | Nested `AGENTS.md` symlinked as nested `CLAUDE.md` triggers M1 identically to a plain nested `CLAUDE.md`. | UNVERIFIED. MECH §7 confirms the symlink bridge *at the repo root* ("Claude Code reads `CLAUDE.md`, not `AGENTS.md`; our symlink is the officially documented bridge") and MECH §8 item 8 records that "agents.md nesting behaviour in Claude Code was not runtime-tested." | If symlinks are not followed for nested files, write nested files as **plain `CLAUDE.md`** with no `AGENTS.md` twin. This costs only the loss of naming symmetry with the root pair. §9 Phase 1 verifies it before anything else ships. |
+| **U1** | Nested `AGENTS.md` symlinked as nested `CLAUDE.md` triggers M1 identically to a plain nested `CLAUDE.md`. | UNVERIFIED. MECH §7 confirms the symlink bridge *at the repo root* ("Claude Code reads `CLAUDE.md`, not `AGENTS.md`; our symlink is the officially documented bridge") and MECH §8 item 8 records that "agents.md nesting behavior in Claude Code was not runtime-tested." | If symlinks are not followed for nested files, write nested files as **plain `CLAUDE.md`** with no `AGENTS.md` twin. This costs only the loss of naming symmetry with the root pair. §9 Phase 1 verifies it before anything else ships. |
 | **U2** | From a worktree launch directory, the *main checkout's* `juniper-ml/CLAUDE.md` — a genuine ancestor — is not loaded. | UNVERIFIED, but see the direct observation in §7.3. | If ancestors *are* walked, a worktree session pays the main checkout's file **on top of** its own during the migration window. §7.3 gives the sequencing that makes this a non-event and the two-minute probe that settles it. |
 
 Nothing else in this document rests on an unverified fact.
@@ -193,7 +193,7 @@ BASE §2 reports ≈1.3 merges/day into this one file since June. Measured direc
 commits touched `AGENTS.md` since 2026-06-01**; **23 session worktrees exist under
 `.claude/worktrees/` right now**.
 
-Pairwise, every one of the 40,470 commit pairs contends for the same file today. Modelling the
+Pairwise, every one of the 40,470 commit pairs contends for the same file today. Modeling the
 split three ways:
 
 | Split model | Pairs still sharing a file | Reduction |
@@ -571,7 +571,7 @@ A second, sharper one:
 
 | Risk | Guardrail | Precedent in this repo |
 |------|-----------|------------------------|
-| Directory file drifts from its directory's contents | **New** `tests/test_nested_memory_drift.py`: every directory listed in the root routing table has a `CLAUDE.md`; every nested `CLAUDE.md` is in the routing table; each is ≤ 60 lines; each carries the `<!-- juniper-memory: tier1 -->` marker. Self-locating, droppable into any Juniper repo. | Modelled on `tests/test_agents_md_tree_drift.py` and `tests/test_template_library_drift.py` (which exists precisely because `prompts/**` is pre-commit-excluded) |
+| Directory file drifts from its directory's contents | **New** `tests/test_nested_memory_drift.py`: every directory listed in the root routing table has a `CLAUDE.md`; every nested `CLAUDE.md` is in the routing table; each is ≤ 60 lines; each carries the `<!-- juniper-memory: tier1 -->` marker. Self-locating, droppable into any Juniper repo. | Modeled on `tests/test_agents_md_tree_drift.py` and `tests/test_template_library_drift.py` (which exists precisely because `prompts/**` is pre-commit-excluded) |
 | A nested file re-accretes | The 60-line cap in the same test, failing loudly with the offending file and line count. | Same pattern as the 500-line Skill guidance |
 | Tree drift after the split | `tests/test_agents_md_tree_drift.py` already enforces the top-level nodes. **Extend** it to assert each top-level directory's *sub-tree* lives in that directory's `CLAUDE.md`. | Direct extension of `tree_block()` at `tests/test_agents_md_tree_drift.py:44-50` |
 | Genre-B leaks back into the root | **New** lint: no `- \`util/…\`` or `- \`tests/…\`` per-file bullet in root `AGENTS.md`. Trivially checkable, and it is the exact accretion signature BASE §4 identified. | Same shape as `tests/test_agent_suite_path_drift.py`'s substring scan |
@@ -605,7 +605,7 @@ A second, sharper one:
   fires again. This is the classic *vacuous-pass* class the Overtoad has flagged repeatedly — a check
   whose machinery breaks and reports success.
 - **Read-triggered, exactly like E1** — same discovery gap, same `Write`-without-`Read` hole.
-- **Component boundaries are a judgement call and will be wrong at the margins.** Is
+- **Component boundaries are a judgment call and will be wrong at the margins.** Is
   `util/assert_release_tag.bash` release-train or publish-path? (I put it in publish-path. A
   reasonable person disagrees.) Content on a boundary either gets duplicated into two rules or falls
   between them.
@@ -825,7 +825,7 @@ help because the pidfile now holds the wrong pid.
 | Risk | Guardrail |
 |------|-----------|
 | A safety-critical convention is placed lazily by a later PR | `tests/test_agents_md_size_budget.py` gets a companion assertion: a curated list of **directive marker strings** (e.g. `/tmp/` is prohibited, `handoff`, `worktree`, `never merge directly to main`) must be present in the **root** file. If someone moves one down the tree, CI fails and names it. Two-sided, like `test_service_fork_drift.py`. |
-| Post-compaction behaviour is unknown | Settle it. §13.5 gives a probe. Until it is settled, treat the pessimistic branch as true. |
+| Post-compaction behavior is unknown | Settle it. §13.5 gives a probe. Until it is settled, treat the pessimistic branch as true. |
 | Prose is doing a hook's job | Inventory the ~6 truly must-hold directives and route each to a `PreToolUse` hook or an existing CI gate (§8). This is worth doing **whichever proposal wins**. |
 
 ### 7.3 The worktree launch directory — load-bearing, and partly unverified
@@ -864,7 +864,7 @@ practice.
 |------------|---------------------|
 | **H-a: content dedup.** The ancestor *is* walked; the main checkout and the worktree were byte-identical (both at `e209b74`, clean), so one copy was suppressed. | **Real migration hazard.** During Phase 1 the worktree's trimmed `AGENTS.md` differs from main's fat one, dedup fails, and a worktree session loads **13,836 + 168,317 = 182,153** — worse than today. Transient, but it would look like the proposal backfiring. |
 | **H-b: the walk stops at a boundary** (git worktree root, or a `.claude/` segment). | No hazard. The proposal works as designed from day one. |
-| **H-c: `Rzr(r.path)` / `claudeMdExcludes` suppresses it** (MECH §8 item 3 lists this predicate as unconfirmed). | No hazard, but the behaviour could change with a settings edit no one associates with memory. |
+| **H-c: `Rzr(r.path)` / `claudeMdExcludes` suppresses it** (MECH §8 item 3 lists this predicate as unconfirmed). | No hazard, but the behavior could change with a settings edit no one associates with memory. |
 
 **Discriminating probe (2 minutes, §13.5).** Insert a unique canary line into the **main checkout's**
 `AGENTS.md` (uncommitted), then start a session from an existing worktree and ask it to report the
@@ -894,7 +894,7 @@ session starts, so H-a costs at most 13,836 extra chars for the duration of a si
 ### 7.4 Discovery — which directives may never be path-conditional
 
 **The gap, precisely.** M1 and M2 both trigger on **read**. In this harness the `Edit` tool requires
-a prior `Read` of the target (an observed harness behaviour, not a documented memory-mechanism fact),
+a prior `Read` of the target (an observed harness behavior, not a documented memory-mechanism fact),
 so *editing* an existing file effectively triggers its directory and rules. **Creating** a file with
 `Write` does not. So the failure is sharpest exactly where the placement rules matter most: the
 moment a new file is born.
@@ -970,11 +970,11 @@ Two second-order wins the table understates:
   `.github/workflows/main-verify.yml:194-196`). Today every `AGENTS.md` edit is screened against a
   single 1,115-line file where a section reflow reads as a large deletion run — the recurring
   false-positive class. After the split, a rewrite of one 400-line rule file is a smaller,
-  better-localised diff.
+  better-localized diff.
 
 **What stops each new file from re-accreting? Honestly: partly nothing.**
 
-Splitting reduces *contention*; it does not change the behaviour that causes growth. BASE §4
+Splitting reduces *contention*; it does not change the behavior that causes growth. BASE §4
 identified the mechanism — successive sessions append per-incident detail as nested sub-bullets
 (44,350 chars, 26% of the file). Nothing about being in `experiments.md` instead of `AGENTS.md`
 discourages that. Indeed **it gets easier**: `experiments.md` has no CI gate, no reviewer habit, and
@@ -1002,7 +1002,7 @@ has ~100 unittest modules wired into `.github/workflows/ci.yml`; adding six is i
 
 ### 8.1 New tests
 
-| Test | Asserts | Modelled on |
+| Test | Asserts | Modeled on |
 |------|---------|-------------|
 | `tests/test_rules_paths_resolve.py` | **(a)** every `paths:` glob matches ≥1 tracked file (the vacuous-pass killer); **(b)** every rule declares a non-empty `paths:` (a rule without one loads eagerly, M2); **(c)** no rule exceeds 20,000 chars; **(d)** every tracked path under `util/`, `tests/`, `.github/workflows/` is matched by ≥1 rule or is in an `UNCOVERED` allowlist with a reason; **(e)** a synthetic negative proves the checker bites | `tests/test_workflow_script_paths.py`; two-sided ledger from `tests/test_service_fork_drift.py` |
 | `tests/test_nested_memory_drift.py` | Root routing table ↔ nested `CLAUDE.md` set is bidirectional; each ≤60 lines; each carries the tier marker; none carries a 6-field header (§7.5); `git check-ignore` returns non-zero for each | `tests/test_template_library_drift.py` |
@@ -1034,7 +1034,7 @@ Three of the §7.4 directives are cheaply enforceable and should be, **whichever
 | Directive | Hook |
 |-----------|------|
 | `/tmp/` is prohibited for script source | `PreToolUse` on `Write`: refuse a `.py`/`.bash` target under `/tmp/`. Converts the incident class from advisory to impossible. |
-| `notes/` naming convention | `PreToolUse` on `Write`: refuse a `notes/*.md` target not matching `JUNIPER_<date>_JUNIPER-<REPO>_<PHRASE>.md`, honouring the `templates/`, `releases/`, `requirements/`, `legacy/` exemptions ([`JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md`](JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md)). |
+| `notes/` naming convention | `PreToolUse` on `Write`: refuse a `notes/*.md` target not matching `JUNIPER_<date>_JUNIPER-<REPO>_<PHRASE>.md`, honoring the `templates/`, `releases/`, `requirements/`, `legacy/` exemptions ([`JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md`](JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md)). |
 | Never commit an unencrypted `.env` | **Already enforced** by the `no-unencrypted-env` pre-commit hook (`.pre-commit-config.yaml:281-285`). |
 
 Each hook that lands lets its prose shrink to one line — a small, real, and *permanent* reduction in
@@ -1143,7 +1143,7 @@ Stated plainly, without softening.
    pruning — other proposals' theses.
 3. **It does not help the widest sessions.** Full fan-out is −0.9% (§5.3 scenario 5). ~9% of PRs
    land in the weak region (−29% to −51%).
-4. **It does not prevent re-accretion; it caps and redirects it** (§7.5). The behaviour that grew
+4. **It does not prevent re-accretion; it caps and redirects it** (§7.5). The behavior that grew
    the file 20× in six months is untouched.
 5. **It does not touch the parent (11,016 B) or user-global (3,349 B) files.** After migration they
    are **51%** of the eager budget. Locality has no lever against an ancestor; §4.4 argues
@@ -1196,7 +1196,7 @@ What actually helps, none of which is Proposal B:
    `<slug>_archive.md` topic file referenced by a single index line.
 4. **Exploit the HTML-comment strip (MECH §2).** Maintainer prose in block-level HTML comments does
    not count against the limit — free structure for section dividers and provenance.
-5. **Add a measurement gate.** A tiny `util/` script (a `memory_index_budget.py` in the mould of
+5. **Add a measurement gate.** A tiny `util/` script (a `memory_index_budget.py` in the mold of
    `util/requirements_drift_check.py`) reporting lines/bytes against 200/25,600 and exiting 1 above
    90%. It cannot run in CI — the file is outside the repo — but it can run from
    `util/agent_suite_doctor.py`, which is already the read-only health check.

@@ -151,7 +151,7 @@ instead of set membership, C4 compares heading TEXTS so a loss and a gain no lon
 vacuous run exits 2, and an ADDED file is checked absolutely rather than skipped.
 
 **C3 had the identical set-membership defect as C2 and was not in the documented list at all.** It
-was found by reading the neighbour while fixing C2 — see §6.4.
+was found by reading the neighbor while fixing C2 — see §6.4.
 
 New suite `tests/test_md_structure_check.py` (15 tests) is wired into `.github/workflows/ci.yml`
 and named in `docs/REFERENCE.md`; all three lists agree at 166.
@@ -297,7 +297,7 @@ second happened to include.
 
 ## 8. What this record cannot support
 
-- That the §5.3 backtest generalises. 33 files over 40 commits is a small, recent, and
+- That the §5.3 backtest generalizes. 33 files over 40 commits is a small, recent, and
   self-selected sample — it is the evidence for a **soak**, not for promotion.
 - That the structure count will stay at zero. It is a moving floor; it moved six times in ten days.
 - That §6.4 is the complete list of incomplete-set errors in this arc. It is the list of the ones

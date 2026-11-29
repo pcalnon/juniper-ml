@@ -80,7 +80,7 @@ Before inventing new fixtures, the proposal inventories what already exists and 
 **Covered API surface** (verified against source 2026-04-11):
 
 - `__init__(scenario, base_url, api_key)` with scenarios: `idle`, `two_spiral_training`, `xor_converged`, `empty`, `error_prone`.
-- REST-shaped methods mirroring the real `JuniperCascorClient`: `get_training_status()`, `get_metrics()`, `get_metrics_history(count)`, `get_network_topology()`, `get_dataset()`, `start_training()`, `stop_training()`, `pause_training()`, `resume_training()`, `reset()`, `create_network()`, `update_params(params)` (REST PATCH analogue).
+- REST-shaped methods mirroring the real `JuniperCascorClient`: `get_training_status()`, `get_metrics()`, `get_metrics_history(count)`, `get_network_topology()`, `get_dataset()`, `start_training()`, `stop_training()`, `pause_training()`, `resume_training()`, `reset()`, `create_network()`, `update_params(params)` (REST PATCH analog).
 - Test helpers: `advance_epoch(n)`, `set_state(state)`, `error_prone` exception injection.
 - Thread safety: module-level `threading.Lock`.
 - Context manager protocol (`with FakeCascorClient(...) as client:`).

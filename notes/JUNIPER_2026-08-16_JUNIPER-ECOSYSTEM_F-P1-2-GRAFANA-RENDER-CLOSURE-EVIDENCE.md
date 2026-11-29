@@ -57,7 +57,7 @@ host change was required to close this finding, and none was made.**
 against an assumption about the compose file that was never checked against the compose file. A
 port probe tells you something is listening; it does not tell you what. This is the same class as
 this program's earlier retraction and the E-I "different spirals" error: **a claim about a
-component must be read from that component, not inferred from its neighbourhood.**
+component must be read from that component, not inferred from its neighborhood.**
 
 ---
 
@@ -238,11 +238,11 @@ container mounts **`secrets.example/grafana_admin_password.txt`** (the repo-comm
 placeholder) at `/run/secrets/grafana_admin_password`, because juniper-deploy has no `.env` setting
 `GRAFANA_ADMIN_PASSWORD_FILE` and the compose default is the example path. The password Grafana
 actually accepts is the 32-char value in **`secrets/grafana_admin_password.txt`** — the volume was
-initialised from it.
+initialized from it.
 
 This is latent, not currently exploitable: Grafana reads `GF_SECURITY_ADMIN_PASSWORD` **at volume
 init only** (the known read-once class), so today the mismatch is invisible. The hazard is that
-**any volume re-initialisation silently sets the admin password to a value committed in a public
+**any volume re-initialization silently sets the admin password to a value committed in a public
 repository.** The fix is a one-line `.env` entry pointing `GRAFANA_ADMIN_PASSWORD_FILE` at
 `./secrets/grafana_admin_password.txt`, so the declared secret and the live secret agree. Filed for
 juniper-deploy; not changed here, since it is outside this program's scope and touches a running

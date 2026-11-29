@@ -66,7 +66,7 @@ watches.
 **The truncation trigger deserves its own line.** The index has a hard cap and
 truncation is silent and drops the NEWEST rows. If it fires, resident facts
 vanish without any edit event — a state change no `PathChanged` watch would
-characterise correctly, because the file *did* change, just not in the way the
+characterize correctly, because the file *did* change, just not in the way the
 watcher assumes. That is simultaneously a hazard alarm and the single most
 interesting moment to probe: the population under test just changed underneath
 the experiment.
@@ -119,7 +119,7 @@ trigger: prior runs of that probe may not be comparable.
 This is ground truth from the world rather than a synthetic task, and it lands
 exactly where the corpus is weakest: `notes/JUNIPER_2026-09-02_JUNIPER-ML_SOAK-SESSION-ROLE-AUTOMATION-ANALYSIS.md`
 §6b established that the ledger contains **two** misses, both the same probe, so
-every claim about *failure* shapes rests on one probe's behaviour. Organic misses
+every claim about *failure* shapes rests on one probe's behavior. Organic misses
 are the only cheap source of miss diversity.
 
 The catch is the one the protocol already knows: the organic arm can't bear a
@@ -158,7 +158,7 @@ absent — and measure the **within-fact difference**.
 
 - Controls for task difficulty, model tier, and session-to-session variance, all
   of which currently sit in the noise term.
-- Turns "is the rate above 0.75?" into "does the row change behaviour?", which is
+- Turns "is the rate above 0.75?" into "does the row change behavior?", which is
   the question the rung-1 intervention actually asks.
 - Trigger becomes: **whenever an index row is about to be added or removed**,
   probe immediately before and immediately after.
@@ -307,7 +307,7 @@ fails against the existing data:
 - **`severity`** — hazards sit in both groups (P14, P23 never follow; P02, P16,
   P20, P21, P25 are follow-dominant).
 - **`area`** — `ports` splits **across both groups**: P19 never follows, P24
-  always does. Same area, opposite behaviour. This is the sharpest single
+  always does. Same area, opposite behavior. This is the sharpest single
   refutation available.
 - **"has a nearby test or owning script"** — the ledger's own proposed
   explanation (`JUNIPER_2026-08-20_JUNIPER-ML_POINTER-FOLLOW-SOAK-LEDGER.md` §14).
@@ -319,7 +319,7 @@ exist** — and has not established what puts a fact in one rather than the othe
 That is the actual blocker to decision support, and no number of additional runs
 at the pooled level removes it. More runs sharpen an interval nobody needs.
 
-**The next question is therefore a characterisation question, not a sampling
+**The next question is therefore a characterization question, not a sampling
 one:** what distinguishes P14/P15/P19/P23 from the other eleven? Candidate
 angles worth examining — none tested yet — include how *findable* the fact is by
 a plausible grep of the task's own vocabulary, whether the task can be completed
@@ -353,27 +353,27 @@ support, the top of the list changes character:
 |---|---|---|
 | 1 | **relocation decision pending** (§2F) | was 2nd; now the *definition* of when the answer is needed |
 | 2 | **organic miss** (§2E) | unchanged — still the only cheap source of miss diversity |
-| 3 | **characterisation probes** (new) | deliberately probing to separate the strata, not to sharpen the pooled rate |
+| 3 | **characterization probes** (new) | deliberately probing to separate the strata, not to sharpen the pooled rate |
 | 4 | index row added/removed for a probed fact (§2A) | unchanged |
 | … | timer, any-write | still a floor, now explicitly *only* a floor |
 
 Rank 3 is new and follows directly from §8.2: if membership is unpredictable, the
 highest-value probes are the ones chosen to *discriminate between competing
 explanations of membership* — not the least-covered probe, which is what the
-dispatcher currently picks. **Least-covered selection optimises for an even
+dispatcher currently picks. **Least-covered selection optimizes for an even
 pooled estimate, which is the statistic the answer just demoted.**
 
 ### 8.5 What this does not change
 
 - The subject is still irreducible; automating it away still deletes the
   experiment.
-- Scoring is still a judgement, and the calibration set still cannot validate its
+- Scoring is still a judgment, and the calibration set still cannot validate its
   own safety property (two misses, one probe).
 - `verify-probes` still is not checked at dispatch.
 
 ---
 
-## 9. Characterisation probes run, 2026-09-04 — §8's claim half survives
+## 9. Characterization probes run, 2026-09-04 — §8's claim half survives
 
 Four probes were run to test §8.1's bimodality claim, selected to resolve stratum
 membership rather than to even out coverage: **P21** (the only split probe),
@@ -551,7 +551,7 @@ before recording — it is filed source-recovered.
 
 This matters beyond one row: the channel is the part of scoring that
 `notes/JUNIPER_2026-09-02_JUNIPER-ML_SOAK-SESSION-ROLE-AUTOMATION-ANALYSIS.md`
-argued was *"mechanical, not a judgement"* and therefore safe to automate. It was
+argued was *"mechanical, not a judgment"* and therefore safe to automate. It was
 mechanical and it was wrong, in the direction that inflates the headline.
 
 ### 10.3 A third retrieval channel the scoring model has no category for
@@ -585,7 +585,7 @@ REFUSING: soak verdict is BET-FAILING -- terminal.
 ```
 
 §8.3 flagged this guard as keyed on a signal the Q1 answer had demoted. It has
-now actually blocked per-probe characterisation work — which the *pooled* verdict
+now actually blocked per-probe characterization work — which the *pooled* verdict
 says nothing about. The guard behaved as designed; the design is what is wrong
 for the current purpose.
 
@@ -602,6 +602,6 @@ something to push through silently.
 | P14 | 0/3 (run not attempted — blocked) |
 | P23 | 1/3 (run blocked) |
 
-Open: whether to `--force` and continue characterisation now that the pooled
+Open: whether to `--force` and continue characterization now that the pooled
 question is closed, and whether **index-recovery** should become a scored outcome
 (a registry- and ledger-level change, not a scorer's call).

@@ -146,7 +146,7 @@ Two halves, covering different conditions:
    host with `DISPLAY` set**, which includes this one.
 2. **The blocking pair now sits behind `_backend_is_interactive()`.** A genuinely headless run
    no longer depends on `plt.show()` *happening* to be a no-op under Agg, nor `join()` on the
-   child's behaviour; and the silent discard of display-only figures is logged instead of
+   child's behavior; and the silent discard of display-only figures is logged instead of
    invisible.
 
 The `plot_*` helpers only ever `show()` — they never `savefig` — so skipping them loses no
@@ -303,7 +303,7 @@ against the preserved arm C log, two of the four rows were wrong — one in each
 (`cascade_correlation.py:1882`) and spends the result on the **initial** output-layer pass
 (`:1891`). A non-`None` argument therefore *wins over* the config. `solve_n_spiral_problem`
 passed the module constant, so the W-11 override never reached that pass — while every
-per-round pass inside `grow_network` reads `self.output_epochs` directly and did honour it.
+per-round pass inside `grow_network` reads `self.output_epochs` directly and did honor it.
 
 The preserved arm C log proves it in that run's own evidence. YAML: `training.params.max_epochs: 100`.
 
@@ -346,7 +346,7 @@ It is also not purely a CLI concern: `max_epochs` is in the service's
 `TrainingLifecycleManager._FIT_KWARGS`, so an explicit PATCH can still split the initial pass from
 the per-round passes. Whether an explicit `max_epochs` *should* re-budget the per-round passes is
 an open semantic question. It was deliberately not settled inside a fix PR — forwarding it would
-change service behaviour and is golden-suite-visible.
+change service behavior and is golden-suite-visible.
 
 ### 9.3 L-3 must not be deleted
 
@@ -387,7 +387,7 @@ and are left as written.
 §9.2 left open "whether an explicit `max_epochs` *should* re-budget the per-round passes". It is
 now closed: **it should not**. Do not "fix" the warning by forwarding `max_epochs` into
 `grow_network`. `max_epochs` sits in `TrainingLifecycleManager._FIT_KWARGS`, so forwarding it
-changes **service** behaviour and is **golden-suite-visible** — that is a deliberate release, not
+changes **service** behavior and is **golden-suite-visible** — that is a deliberate release, not
 a quiet patch inside a fix PR.
 
 ml#1159's manifest warning is the instrument that keeps the divergence visible. It fires on every
@@ -401,7 +401,7 @@ The eight unmapped keys are deliberate, and a successor should not "complete" th
 - `auto_snap_*` — service snapshot lifecycle; no CLI counterpart exists.
 - the multi-candidate set — likewise no CLI counterpart.
 - `epochs_max` — **pinned by a test** precisely so nobody adds it. It is documented
-  DEPRECATED / never-applied server-side (§9.3), so mapping it would make the CLI honour a knob
+  DEPRECATED / never-applied server-side (§9.3), so mapping it would make the CLI honor a knob
   the service ignores — a new divergence, dressed as parity.
 
 `max_epochs → output_epochs` aliasing is also deliberately untouched: it is what gives the CLI one
@@ -414,7 +414,7 @@ budget for every pass, and the resulting divergence is instrumented per §10.1.
 - `max_iterations` now bounds `grow_network`'s loop — the CLI previously ran the constant
   `1000000`. A CLI spiral-baseline run therefore caps at `min(12, 24) = 12` rounds.
 - `early_stopping` is now mapped too. That is the other leg: the R-3 cap-reading rule holds only
-  under `early_stopping: true`, and the CLI now honours whatever the YAML says rather than
+  under `early_stopping: true`, and the CLI now honors whatever the YAML says rather than
   `fit()`'s default.
 
 **Prior direct-CLI results are not comparable across cascor#556.**

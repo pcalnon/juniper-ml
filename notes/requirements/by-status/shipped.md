@@ -783,7 +783,7 @@ Implement CascorServiceAdapter for two-mode activation (demo/service); remove le
 
 [v2 ARCH→TRAIN re-bucket]
 
-### JR-DEP-OBS-005 — Define and catalogue 5 user-facing and 8 internal-supporting SLO/SLI targets for the Juniper observability stack.
+### JR-DEP-OBS-005 — Define and catalog 5 user-facing and 8 internal-supporting SLO/SLI targets for the Juniper observability stack.
 
 **Status**: shipped  **Priority**: P1  **Category**: OBS  **Owner**: dep
 

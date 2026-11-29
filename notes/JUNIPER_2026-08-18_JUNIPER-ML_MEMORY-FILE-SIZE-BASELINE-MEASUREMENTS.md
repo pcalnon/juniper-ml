@@ -179,7 +179,7 @@ is deliberately written to be self-locating and droppable into any Juniper repo'
 ## 8. Two genres are conflated in one file
 
 Lines carrying mandatory language are attached overwhelmingly **not** to agent
-behaviour but to the internal contracts of specific utilities:
+behavior but to the internal contracts of specific utilities:
 
 > **Predicate corrected 2026-08-18** (grounding validator). This section first
 > reported "164 lines … (`MUST` / `MANDATORY` / `NEVER` / `PROHIBITED`)". The
@@ -208,7 +208,7 @@ The file therefore mixes two genres with very different loading requirements:
 
 | Genre | Example | Needs to be… |
 |-------|---------|--------------|
-| **A — Agent behaviour** | use worktrees; handoff instead of compaction; scripts go in `util/`, never `/tmp`; PR conventions | always on |
+| **A — Agent behavior** | use worktrees; handoff instead of compaction; scripts go in `util/`, never `/tmp`; PR conventions | always on |
 | **B — Component contract / regression lore** | how `predict_merge` classifies a verdict; what `SHIP_UNCERTAIN` means; the `ref=` requirement on the archive lane | on hand *when working on that component* |
 
 Genre B dominates by volume and is the entirety of the three largest sections.
@@ -240,7 +240,7 @@ sections, and it is the natural order of magnitude for a target budget.
 Two facts are load-bearing for any proposal and were not derivable from the repo:
 
 1. **The limit.** Whether Claude Code documents a specific character/token
-   threshold for memory files, and whether the behaviour at that threshold is
+   threshold for memory files, and whether the behavior at that threshold is
    hard truncation or a soft warning. A hard truncation means content is being
    *silently lost today*; a soft warning means the cost is attention and tokens.
    These imply materially different urgencies.

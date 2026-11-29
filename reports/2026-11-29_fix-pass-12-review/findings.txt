@@ -1,0 +1,273 @@
+Fix pass 12 (plan v1.15.19): independent adversarial review
+Reviewer: one fresh Opus agent, briefed by reports/2026-11-29_fix-pass-12-review/brief.md. Read 2026-11-29 02:20Z to 03:00Z UTC.
+Bytes reviewed (sha256 prefix, unchanged from first read to last, tmp/v1_15_19/review/final_hashes.out): plan e0130d2d, checker
+859a20c7, probes 9f7e4add, check_pr_head.bash 9261db5e, verify_all_mains.bash 497862f4, proof 63b09a49, writer f918815b,
+handoff a07aae71, brief cb99a4a6. The tmp/v1_15_19/orig/ copies equal 26915cbb's and HEAD's (8c65939b) blobs.
+Format: ID | SEVERITY | where | claim | evidence | proposed fix. Text fixes are in tmp/v1_15_19/review/fixes.json (53 entries, each
+`old` checked to occur exactly once; the writer and plan entries replay byte for byte, see M2 and m7).
+
+Counts: BLOCKER 1, MAJOR 2, MINOR 8, NIT 9.
+
+-----------------------------------------------------------------------------------------------------------------------
+B1 | BLOCKER | HANDOFF_2026-11-29_...-overtoad-items-next.md:1, :7, :51-52, :53-54 (and, as v1.15.18 text that v1.15.19 does
+not annotate, the plan's "What remains" at line 1402: see m7)
+| claim: under "With the Overtoad (ask; do not act)": "juniper-observability 0.4.3's `pypi` gate (another lane's; run
+45739959764; day 30 is 2026-12-26, day 35 2026-12-31)"; under "Unowned session work": "once 0.4.3's gate is approved: re-read
+PyPI's and TestPyPI's JSON for 0.4.3 and compare sha256 (gap 16)"; line 7: "That handoff's remaining work stands"; the title's
+"four unowned session items".
+| evidence: the gate was approved and 0.4.3 published 29 hours before the handoff was written (02:14:55Z on 2026-11-29):
+  gh api repos/pcalnon/juniper-ml/actions/runs/45739959764 -> "completed success 2026-11-27T21:34:07Z"; its job "Publish to
+  PyPI completed success 2026-11-27T21:34:07Z".
+  curl https://pypi.org/pypi/juniper-observability/0.4.3/json -> 200; wheel uploaded 2026-11-27T21:34:02.894883Z sha256
+  4817790d1cf00a3d..., sdist 14c6c7db679910b1...; TestPyPI's JSON lists the same two sha256 (tmp/v1_15_19/review/pypi/; "equal True").
+  main moved after this worktree's base: b7940c02 (ml#2695, 2026-11-29T02:20:58Z) adds to
+  notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md "PyPI serves 0.4.3: the wheel (sha256
+  `4817790d…`) and the sdist (`14c6c7db…`), TestPyPI's files" (so gap 16's 0.4.3 half is done, by another session), and
+  the Overtoad's 2026-11-29 ruling that R-OBS-SC-3 is now 0.4.5 (tmp/v1_15_19/review/show_2695.py).
+  The next session would ask the Overtoad about a gate that no longer exists and wait on a check another session did.
+| fix: fixes.json B1 (4 entries): title "four" -> "three"; line 7 "stands" qualified; the gate item replaced by "no longer
+open: PyPI has served 0.4.3 since 2026-11-27T21:34:02Z"; the gap-16 item replaced by a note that its 0.4.3 half is done
+(ml#2695, named by file). Re-probe every "remaining" item against main (b7940c02 or later) before landing.
+
+-----------------------------------------------------------------------------------------------------------------------
+M1 | MAJOR | util/ad-hoc/2026-11-29_checker_fix_pass_12_equivalence.py:68 (EXPECTED[PROBES]) and :104 (pair_diff's "replaced")
+| claim: "each file's statement diff is exactly the expected one" (plan line 1395; handoff :25-27; PR body) and "It is not
+vacuous" (plan line 1397).
+| evidence: the probes' expected diff is a (place, kind) pair, ("/suite/For/For", "replaced Assign with Expr"), not the
+statement. It matches ANY Assign turned into an Expr in either inner loop of suite(); the extra test only asks that some Expr
+in suite() equal the old call and that every read of `text` sit in a loop that binds it. Reviewer's mutant R1 (built by
+tmp/v1_15_19/review/my_mutants.py) keeps `text = saved.setdefault(...)` and turns `current = path.read_text(encoding="utf-8")`
+into the bare call:
+  equivalence check --new-dir tmp/v1_15_19/review/mut/R1-probes-wrong-statement -> exit 0, "RESULT: PASS (statement diff as
+  expected; 13 of 13 cases equal)"
+  suite() of that copy (tmp/v1_15_19/review/suite_harness.py, which stubs pytest and swaps _edits as round 4's `edits` does)
+  -> "raised NameError: name 'current' is not defined (in suite, at: if current.count(old) < 1:)".
+Part 2 never runs suite(), so nothing else would catch it. The session's five mutants all fail on Part 1, none on this hole.
+(The ACTUAL change is behaviour-neutral: the same harness run on the landed and the new probes prints and leaves identical
+output, tmp/v1_15_19/review/harness_old.out == harness_new.out, across a tuple edit, two edits of one file, a callable edit,
+a missing anchor and a no-change edit.)
+| fix: fixes.json M1 (2 entries): pair_diff's "replaced" text carries both statements (as "inserted" already carries its
+own), and EXPECTED[PROBES] names the exact pair. Tested on a copy (tmp/v1_15_19/review/test_proposed_fixes.out): the working
+tree still PASSes, M0 passes, M1-M5 fail, and R1, R2, R3 now fail ("as expected: 10 of 10"). Better still, add the harness's
+differential run of suite() to Part 2, and add R1-R3 to the mutation driver; then restate the plan's "six copies ... five
+mutants" counts.
+
+-----------------------------------------------------------------------------------------------------------------------
+M2 | MAJOR | plan lines 1391 and 1393 (writer :99-106); handoff :18-19 ("The Overtoad's ruling"); PR body
+tmp/v1_15_19/land/pr_body.md:15-18 ("Why this is fix pass 12 and has no review round"); the brief's "What happened"
+| claim: "The Overtoad's choice ...: "let's go with option 1", that is, fix both in one PR, proved to change no behaviour, with
+the pins moved and this note" and "Like fix pass 11 it answers no BLOCKER or MAJOR, so the stopping rule asks no round after it".
+| evidence: the option the Overtoad chose said the opposite of settled (tmp/v1_15_19/review/read_transcript.py 3540 3600, the
+session's message of 2026-11-27T00:40:52Z, option 1): "**It needs your ruling** on whether a one-line, behaviour-neutral change
+counts as the "new pass" that needs a review round." The only user message after it (transcript_user_msgs.py 3500) is line
+3598, 2026-11-29T01:57:01.944Z, "let's go with option 1". No ruling on the review round was given; the record and the PR body
+present the session's own reading of the stopping rule as settled and drop the question from their paraphrase of option 1.
+(The words and the time are right; the reading itself is defensible: dispositions.md's rule gates ports, and fix pass 11's
+MINOR/NIT fixes took no round. It is the Overtoad's to accept, as the session said.)
+| fix: fixes.json M2: the plan (and writer) gain a sub-bullet "Option 1 also said it needed the Overtoad's ruling ...; the
+reply chose the option and did not rule on that ...", and "so the stopping rule asks no round" becomes "so this session reads
+the stopping rule as asking no round ... (the Overtoad has not ruled on it, above)"; the handoff's "ruling" becomes "choice"
+with "Ask it with the merge approval"; the PR body says the same. Put the question to the Overtoad with the merge request.
+
+-----------------------------------------------------------------------------------------------------------------------
+m1 | MINOR | equivalence.py:95-97 (docstring pairs) and :236 (`old.decode()`, `new.decode()`)
+| claim: the statement diff shows "that nothing else changed".
+| evidence: docstring text is never compared, and the AST is built from a UTF-8 decode, so two things the interpreter reads
+outside that AST pass: R2 (the checker's first docstring line, which `argparse.ArgumentParser(description=__doc__.splitlines()[0])`
+prints as --help) -> check exit 0 "RESULT: PASS", while `--help` differs (help_new.out vs help_r2.out: line 6 changed); R3 (a
+`# -*- coding: latin-1 -*-` line 2 in the probes) -> exit 0 "RESULT: PASS", while at run time `_edits()`'s H2e anchor reads
+'TestPyPI index lag â\x80\x94 retrying...' and TEMPLATE_LOOP differs (compare_edits_r3.out). The real diff has neither
+(old and new --help are identical for both files: help_old.out == help_new.out, probes_help_*.out), so this is a blind spot,
+not a defect in the change.
+| fix: fixes.json m1 (3 entries): flag a docstring whose first line changed, and parse the BYTES (ast.parse honours a coding
+cookie, as the import does). Tested together with M1 (10 of 10 as expected).
+
+-----------------------------------------------------------------------------------------------------------------------
+m2 | MINOR | writer docstring :24-25; handoff :7-8
+| claim: "v1.15.18's writer is superseded: its Date and Version edits no longer match, so its `--check` now refuses those two"
+(handoff: "now refuses its Date and Version edits").
+| evidence: python3 -I util/ad-hoc/2026-11-26_consolidated_plan_v1_15_18_template_sweep.py --check -> exit 1; "REFUSED: 2
+anchor(s)" (Date, Version) AND three edits "pending": "- Planning only: this plan changes no code,", "**R-DC-PATCH's branch.**"
+and "- **Modified outside the repository**:" (45 already applied; tmp/v1_15_19/review/writer18_check.out). v1.15.19 inserts
+INSIDE three of v1.15.18's insertions (its status bullets, the §5 note, the outside-repository list), so their texts are no
+longer contiguous. Nothing is written (refusal precedes the write), but a reader of the 11-27 handoff's Verification sees five
+failures where this handoff explains two. (Line-level, v1.15.19 replaces only the Date and Version lines and adds 31: replay
+on HEAD's plan reproduces the working tree's plan byte for byte, e0130d2d; tmp/v1_15_19/review/replay_writer.out.)
+| fix: fixes.json m2 (2 entries).
+
+-----------------------------------------------------------------------------------------------------------------------
+m3 | MINOR | plan line 52 ("and no check had predicted them: ") and line 1386 (writer :72, :88, docstring :17); handoff :12,
+:15, :35 ("main's CodeQL analysis opened #1145", "Why no check caught them"); PR body :3 ("No check had predicted either"), :20
+| claim: no check had predicted / caught the alerts; main's analysis of the merge opened them.
+| evidence: the PR's own CodeQL analyses raised both, 14 minutes before the merge (00:17:32Z):
+  gh api .../code-scanning/alerts/1144 -> created 2026-11-27T00:03:10Z; .../1145 -> created 2026-11-27T00:03:26Z; each
+  alert's instances: refs/pull/2685/merge commit b27bef48 "fixed", refs/heads/main "open".
+  The first two merge-ref analyses (00:03:10Z results=1, 00:03:26Z results=2) analysed batch 4's and batch 8's heads
+  (tmp/v1_15_19/review/merge_ref_parents.out). main's analysis of 26915cbb (00:23:10Z, 326 -> 328) made them open on main.
+  The record's own "seven of the first eight reported 1 or 2 results" are these alerts: gh api ".../code-scanning/alerts?
+  ref=refs/pull/2685/merge&state={open,fixed,dismissed}" lists exactly two, "1145 fixed py/uninitialized-local-variable ...
+  2026-11-27T00:03:26Z" and "1144 fixed py/unused-local-variable ... 2026-11-27T00:03:10Z".
+  (Re-derived and TRUE: 14 analyses, one per head, 14 distinct PR heads = 13 batches + the BEHIND merge d7a2b134; "seven of the
+  first eight ... the last six 0" holds by creation time AND by push order (push order: batches 1-6 and 8 non-zero, 7 and 9-14
+  zero); 326 -> 328; no review comment or review on #2685 (pulls/2685/comments and /reviews: 0 and 0).)
+| fix: fixes.json m3 (9 entries): "no check had flagged them when it merged (the PR's own analyses raised both, then read 0)";
+the §5 note gives the two creation times; the handoff says main's analysis "found" them and heads the paragraph "Why nobody saw
+them".
+
+-----------------------------------------------------------------------------------------------------------------------
+m4 | MINOR | handoff :73-84 (Verification)
+| claim: the Verification proves the landing ("`fixed` twice").
+| evidence: it checks that the two alerts read fixed, not the failure this PR is about, which the same handoff's first trap
+names: a merge can open alerts while its PR reads clean. Nothing in the Verification would see a NEW alert from the two new .py
+files. main now reads 328 (gh api ".../analyses?ref=refs/heads/main": b7940c02 2026-11-29T02:28:20Z results=328).
+| fix: fixes.json m4 (2 entries): add `gh api "repos/pcalnon/juniper-ml/code-scanning/analyses?ref=refs/heads/main&per_page=3" --jq
+'.[] | [.created_at, .commit_sha[0:8], .results_count] | @tsv'`, expected 326 for the merge commit (328 - 2; more means a new
+alert).
+
+-----------------------------------------------------------------------------------------------------------------------
+m5 | MINOR | tmp/v1_15_19/run_gates.bash:34 -> tmp/v1_15_19/gates.out ("helpers check"), the source GATES_RESULT will be filled
+from
+| claim: the gate run checks the four .py files with util/ad-hoc/2026-11-26_flood4_s16_helpers_check.py.
+| evidence: it was called `--list "${pys[@]}"`; `--list` takes "a file naming one path per line", so the checker's source lines
+were read as paths: gates.out "failed += bool(bad): read: [Errno 2] No such file or directory" ... "checked 1794 file(s): 1791
+with problems". The checker itself was not checked. Run correctly (`python3 -I util/ad-hoc/2026-11-26_flood4_s16_helpers_check.py
+<the 4 .py>`): "checked 4 file(s): 0 with problems", exit 0. (Also re-run here: prescreen 0 in 4 files; flake8 F,E9,B exit 0 on
+the 4 and on the originals; bash -n and shellcheck 0.11.0 clean on both bash files; G-TMP PASS on the named files.)
+| fix: no text fix in the PR: re-run the helpers check with positional files (and every gate, after the fixes) before writing
+GATES_RESULT, and do not cite this gates.out line.
+
+-----------------------------------------------------------------------------------------------------------------------
+m6 | MINOR | handoff :10, :28-29, :32, :35, :41, :44, :101 (Name every document a summary REFERENCES, mandatory)
+| claim: every document it cites is named by file.
+| evidence: two or more documents are cited, so every reference must carry a filename; these do not: "the record is the plan"
+(:10, the FIRST reference to the plan; its filename appears only at :98), "its §5 note" (:29), "The plan's §5 note ... and
+§6's mid-wave sitting" (:41), "the arc's record leaves to the plan" (:44), "the done-check" (:32), "the CodeQL prescreen" (:35),
+"the plan;" (:101).
+| fix: fixes.json m6 (5 entries; :35 is in m3's entry).
+
+-----------------------------------------------------------------------------------------------------------------------
+m7 | MINOR | plan line 1402 ("What remains"), v1.15.18 text that v1.15.19, dated 2026-11-29, leaves unannotated; also lines 48
+and 1384
+| claim: "once the Overtoad approves juniper-observability 0.4.3's `pypi` gate (by 2026-12-26), a re-read that PyPI serves
+TestPyPI's files (gap 16, above) ... No session holds either"; the handoff calls this section "the authority".
+| evidence: as B1 (published 2026-11-27T21:34:02Z; PyPI == TestPyPI; ml#2695 records it). Line 48 ("whose PyPI job waits at its
+`pypi` gate") and line 1384 ("once 0.4.3 is on PyPI"; R-OBS-SC-3 "ruled 0.4.4", now 0.4.5 by the 2026-11-29 ruling ml#2695
+records) are stale the same way.
+| fix: fixes.json m7 (4 entries, apply together): an 11th writer edit (_GAP16_OLD/_GAP16_NEW and its PLAN_EDITS line), the same
+line in the plan, and the handoff's "(10 anchored edits)" -> 11. Tested: the fixed writer replayed on HEAD's plan gives the
+fixed plan byte for byte (0c0f6ece), and its --check exits 0 with 11 already applied; plan lines over 512 stay 28
+(tmp/v1_15_19/review/test_writer_fixes.out). Lines 48 and 1384 can take the same kind of v1.15.19 note.
+
+-----------------------------------------------------------------------------------------------------------------------
+m8 | MINOR | plan line 1562 (writer :124-125); handoff :48-50
+| claim: this worktree's tmp/ is listed for archiving before removal: "`tmp/v1_15_18/`, `tmp/v1_15_19/`,
+`tmp/fix-pass-12-equivalence/` and `tmp/publish-port-*/`".
+| evidence: (a) `tmp/plan-pr/` (tracked.txt, 468,930 bytes, 2026-11-26T23:43:20Z, v1.15.18's landing gate input) is in this
+worktree's tmp/ and in neither list (`ls -la tmp/`). (b) every run of the proof leaves, in its cases/, a FIFO, a socket and a
+mode-000 file, kept by design ("nothing is deleted"): `find tmp/fix-pass-12-equivalence -type p|-type s|-perm 0000` -> 24, 24, 24
+(24 run directories: 10 of the session's, 14 of the reviewer's). An archive step that reads every file blocks on a FIFO with no writer and is
+refused the mode-000 file; git worktree remove deletes them either way. Neither text warns.
+| fix: fixes.json m8 (3 entries): name `tmp/plan-pr/` and the special files (copy with `cp -a`).
+
+-----------------------------------------------------------------------------------------------------------------------
+n1 | NIT | util/ad-hoc/2026-11-23_publish_port_template_identity.py:788 (read_regular's new docstring paragraph)
+| claim: "the one path that skips the read is refused by the kind test below it".
+| evidence: two non-raising paths skip the read: lstat finding no regular file (skips the whole `if`), and fstat finding none
+(`raw = ... else b""`, inside the `with`); both are refused. The one path that skips the BINDING (the alert's) is the first.
+The plan (:1387) and handoff (:16) say it right ("skips that block", "skips the `raw` assignment").
+| fix: none proposed in fixes.json: any edit changes the checker's sha256 (859a20c7...), which the pin in check_pr_head.bash, four
+plan passages, the handoff and the done-check and PR-head evidence all name. Fold "skips the `if` block" in only if the checker
+changes again (fix pass 13).
+
+n2 | NIT | util/ad-hoc/2026-11-26_publish_port_check_pr_head.bash:2, :17; util/ad-hoc/2026-11-26_publish_port_verify_all_mains.bash:2
+| claim: ":17 The behaviour is the original's, the refusal of any checker but sha256 a452db3d... included"; ":2 the FINAL checker".
+| evidence: present tense, now false (`want=` is 859a20c7..., :49); "FINAL" is the record's name for a452db3d
+(dispositions.md:2142-2143), not fix pass 12's. The new paragraph at :22-24 corrects :17, two paragraphs later. No other current
+pin of a452db3d or bc697f2b exists: git grep finds them only in historical records (the reports/ archive, the 11-25 and 11-27
+handoffs, v1.15.18's writer and plan text) and in v1.15.19's own texts; nothing in tests/, .github/ or another script pins either.
+| fix: fixes.json n2 (3 entries; these files are not pinned).
+
+n3 | NIT | plan line 2704 (writer :147)
+| claim: "supersedes `…landed-overtoad-decisions-and-worktree-archive-next.md` (ml#2687 ...)".
+| evidence: a short form the plan's short-form table (lines 88-143) does not list; v1.15.18 added rows for its handoffs.
+| fix: fixes.json n3 (2 entries): the full `HO/HANDOFF_2026-11-27_...` name.
+
+n4 | NIT | plan line 2718 (writer :158-159), "Created outside the repository"
+| claim: the session's tmp/ outputs are recorded.
+| evidence: `tmp/publish-port-verify-all-mains/20261127T001810Z/` (the 2026-11-27 00:18Z done-check after #2685 merged, by this
+session; the 11-27 handoff cites its result, not its directory) and `tmp/plan-pr/` are recorded by neither v1.15.18 nor v1.15.19.
+| fix: fixes.json n4 (2 entries).
+
+n5 | NIT | reports/2026-11-29_fix-pass-12-review/brief.md:26, :35
+| claim: (Markdown)
+| evidence: pinned markdownlint v0.42.0, no --fix, on a copy: "MD032/blanks-around-lists" at 26 and 35. reports/ is excluded
+from pre-commit (.pre-commit-config.yaml global exclude), so no gate fails. The plan and handoff add no markdownlint finding
+(plan 24 MD013 before and after; handoff clean; md_lint_compare.out).
+| fix: none needed (archived brief); a blank line after "Modified:" and "New:" if it is edited.
+
+n6 | NIT | /home/pcalnon/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/memory/reference_codeql_unused_global_cascor.md:459
+| claim: "(`check_pr_head.bash` refuses any checker but `a452db3d...`)".
+| evidence: false once this PR lands (want= 859a20c7...). The memory times the plan states are right: stat -> 2026-11-27
+00:40:33.99Z (this file) and 00:01:58.26Z (reference_commit_pr_mechanics_hub.md); the transcript's Edit calls at 00:40:33.926Z
+and 00:01:58.184Z add one paragraph and four bullets; MEMORY.md's 2026-11-29 02:12:23Z change is not this session's (no tool
+call of d769e173 writes it).
+| fix: fixes.json n6 (outside the repository; after the merge).
+
+n7 | NIT | plan line 1393 (writer :104)
+| claim: "The record's FINAL note says ..."
+| evidence: a role reference to `SW/dispositions.md` (§ "Fix pass 11") inside a passage that names several documents.
+| fix: fixes.json n7 (2 entries).
+
+n8 | NIT | plan line 1397 (writer :113-114)
+| claim: "five mutants failed (... `raw` bound to another value)".
+| evidence: M5 (`raw = b"x"`) changes no behaviour: the value is dead on every path (Part 2: "13 of 13 cases equal" in
+tmp/v1_15_19/mut/M5-raw-value/check.out). Its failure shows the statement diff's strictness, not that it sees behaviour.
+| fix: fixes.json n8 (2 entries).
+
+n9 | NIT | plan lines 53 and 1386 ("nothing either file does changed"); the checker's and the probes' headers
+| claim: nothing either file returns, raises, prints or does changed.
+| evidence: true of what each returns, raises, writes and prints in normal use (both --help outputs identical; done-check 18/18
+with each checker, equal but the clock's and the checker's, done_check_old.out vs done_check_new.out; read_regular 13/13; suite()
+harness identical). Two observables did change: `__doc__` (a Changed: line; read_regular's docstring), and the line number of
+every frame after line 10 in a traceback, should either script ever print one.
+| fix: none needed; add "but line numbers and docstrings" if the claim is restated.
+
+-----------------------------------------------------------------------------------------------------------------------
+Verified, no finding (each re-derived from its source):
+- Behaviour (A): read_regular() on every path (lstat raising, lstat non-regular, os.open raising, fdopen/fstat/read raising inside
+  the `with`, fstat non-regular, over and within the bound): `raw = b""` is dead or overwritten before any read on every path,
+  and no `with` here suppresses an exception (a file object's __exit__ returns None). suite(): `text` was read only through the
+  restore loop's own binding; the call and its argument evaluation are unchanged; round 4's probes reuse suite() the same way.
+- CodeQL (B), by reasoning from the queries, not by running CodeQL: both sites clear (raw is bound on every path to `len(raw)`;
+  the binding is gone). The new `raw = b""` should not draw py/multiple-definition: it reaches `len(raw)` on the CFG path CodeQL
+  kept when it raised #1145, and the query exempts an empty string literal. The bare `saved.setdefault(...)` is a call, which
+  py/ineffectual-statement does not flag. No new or changed file holds an
+  unused import, variable or global, a name read before it is bound, a file not always closed, `except BaseException`, `import x`
+  with `from x import`, implicit concatenation in a list/tuple/set, or a generator's unguarded next() (prescreen 0 in 4 files;
+  tmp/v1_15_19/review/codeql_extra.py 0; helpers check 0; flake8 F,E9,B 0). The suite is security-and-quality (codeql.yml:55),
+  with no paths-ignore.
+- The proof (C): the fstat swap simulation reaches the same branch read_regular() takes on a real swap (fstat says FIFO, raw =
+  b"", FileRefused "it is a FIFO"); importing the checker runs no I/O (module level: constants, regexes, UniqueKeyLoader's own
+  resolver dict, the main guard) and writes only a __pycache__ beside the imported copy; run here: "RESULT: PASS (statement diff
+  as expected; 13 of 13 cases equal)", exit 0; the mutation driver's six results re-read: M0 PASS, M1-M5 FAIL.
+- Pins (D): want= in check_pr_head.bash equals sha256sum of the working-tree checker; no test, CI file or other script pins
+  either old hash; the reports/ archive and the earlier handoffs are untouched (git status).
+- Facts (E): alert numbers, rules, severities ("error", "note"), lines (793, 491), states (open on main, fixed on the PR ref);
+  14 analyses (one per head) and their counts; 326 -> 328; PR #2685 commits 14 (13 signed batches + merge); the Overtoad's words
+  and time (line 3598, 2026-11-29T01:57:01.944Z, first timestamped entry); the FINAL note and stopping rule as quoted
+  (dispositions.md:1795-1796, :1813-1817, :2142-2143); done-check 18/18 both checkers at 02:07:12Z and 02:07:31Z on juniper-ml
+  8c65939b (main until b7940c02 at 02:20:58Z); check_pr_head 1 of 1 on juniper-cascor-client#207's head faaf6538; line counts 1923
+  -> 1929 and 562 -> 563; every run directory named in "Created outside the repository" exists; the 91 moved copies equal
+  8c65939b's blobs (90 #2685 files + the 11-27 handoff); the reflog shows b91cecbc -> 8c65939b at 02:01:09Z; the arc's worktrees
+  were only read after ml#2687.
+- Writer (F): the 10 anchors each occur once; first run on HEAD's plan applies 10, a second run and --check report 10 already
+  applied, exit 0; the long-line guard reads 28 before and after (the one changed long line, Date, was already long, 1588
+  characters); the result equals the working tree's plan byte for byte; list nesting matches the neighbours; no MD032.
+- Handoff (G): 963 words; complete against the plan's "What remains" and §6's sitting (R16, R17, R18, R26, R41 still open on
+  main's inventory at b7940c02), except as B1; its Verification commands are runnable and their expected outputs right (archive
+  --check: 70 PASS, exit 0), except as m4.
+
+Reviewer's own writes (all under this worktree's tmp/): tmp/v1_15_19/review/ (scripts, outputs, copies, mut/, fixed/,
+writer-fixes/, replay/, harness/, md/, gh/, pypi/), four proof runs under tmp/fix-pass-12-equivalence/ (20261129T022055Z-*, and
+three at 20261129T022252Z-* for R1-R3, plus the fixed copy's ten runs), and tmp/v1_15_19/orig/__pycache__/ (importing the
+landed probes copy). Nothing tracked was edited; no git write; GitHub GETs only.

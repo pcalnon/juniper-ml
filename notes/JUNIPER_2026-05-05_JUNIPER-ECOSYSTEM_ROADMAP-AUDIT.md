@@ -38,7 +38,7 @@ Five independent investigation passes were run in parallel, each scoped to one d
 | 4 | Cross-repo API contracts               | Cascor pydantic models vs. canopy/client callers; WebSocket envelopes; route paths                          |
 | 5 | New coding/architectural issues        | Targeted greps for bare excepts, silent skips, dead code, numpy-JSON, threading smells, half-finished impls |
 
-This is a **sampling-based** audit: not every one of the ~300 catalogued items was re-validated. The methodology trades off exhaustiveness for time-boxing, which is reasonable given the prior audit's documented thoroughness — re-validating every entry would itself take longer than the source audit took.
+This is a **sampling-based** audit: not every one of the ~300 cataloged items was re-validated. The methodology trades off exhaustiveness for time-boxing, which is reasonable given the prior audit's documented thoroughness — re-validating every entry would itself take longer than the source audit took.
 
 ---
 
@@ -98,7 +98,7 @@ This is the section with the largest impact on user planning, so it warrants the
 | BUG-JD-03 | `juniper-data/juniper_data/storage/local_fs.py:262-291`           | Temp-file-then-replace atomicity                                                 |
 | BUG-JD-07 | `juniper-data/juniper_data/api/routes/datasets.py:144, 154`       | `record_dataset_generation()` on both error and success paths                    |
 
-**Verdict**: Section 5 is **accurately catalogued but heavily stale**. 82% of the sampled bugs have been fixed since the roadmap was written, with no roadmap update reflecting that. This is the single largest source of "wasted-planning" risk in the document — a developer reading the roadmap today and picking up an "active bug" has an ~80% chance of finding it already fixed.
+**Verdict**: Section 5 is **accurately cataloged but heavily stale**. 82% of the sampled bugs have been fixed since the roadmap was written, with no roadmap update reflecting that. This is the single largest source of "wasted-planning" risk in the document — a developer reading the roadmap today and picking up an "active bug" has an ~80% chance of finding it already fixed.
 
 ---
 
@@ -171,7 +171,7 @@ A separate hardening pass added 5 follow-up PRs after that:
 
 - **Observability audit phase** (juniper-ml #194/#195 and follow-ups): 27 new items, 6 P1. Idempotency fixes for `set_build_info`, `PrometheusMiddleware`, control-stream `Counter`, REGISTRY isolation in pytest. **Unmapped**.
 - **CVE-2026-3219 mitigation**: 6 repos coordinated `pip-audit --ignore-vuln` workaround between 2026-04-24 and 2026-05-02. **Zero roadmap mentions**.
-- **METRICS-MON R4.x and obs-wire-01/02 and obs-route-01**: shipping across deploy/canopy/cascor/data; live but uncatalogued.
+- **METRICS-MON R4.x and obs-wire-01/02 and obs-route-01**: shipping across deploy/canopy/cascor/data; live but uncataloged.
 - **Hotfixes** (P-1 through P-9 markers in commit messages): validation-loss gauge index bug (cascor #206), parallelism RC-4 race (cascor #203), replay set_range overwrite leak (cascor #195), WS Counter idempotency (cascor #216), Prometheus REGISTRY isolation (data #88, canopy V34). All flagged with `P-N` audit markers in commit messages but not back-ported into the roadmap.
 
 ---
@@ -283,7 +283,7 @@ The audit checked but did **not** find active issues in:
 
 To set expectations honestly:
 
-- The audit did **not** re-validate every one of the ~300 catalogued items. The verification was sampling-based.
+- The audit did **not** re-validate every one of the ~300 cataloged items. The verification was sampling-based.
 - The audit did **not** examine deploy / Helm chart / Docker Compose / Grafana dashboard correctness in detail — only the source code and route layer.
 - The audit did **not** evaluate the security posture of any newly-introduced dependencies in the 12-day window (it noted the CVE-2026-3219 mitigation but did not assess whether other CVEs slipped in alongside).
 - The audit did **not** validate test coverage numbers cited in the roadmap. A separate coverage-snapshot pass would be needed.
@@ -310,7 +310,7 @@ The five investigation agents ran in parallel without cross-checking each other;
 | ID                                | Validation                                                                  | Re-verdict                                                                                                                 |
 |-----------------------------------|-----------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
 | **N-1** (silent stat failures)    | Read `canopy/src/backend/statistics.py:85-94`                               | **CONFIRMED**, but **severity downgraded from HIGH to MED**. The path is a UI-display stats function, not a                |
-|                                   |                                                                             | security or correctness boundary; a silent 0.0 in a histogram is misleading but not load-bearing on training behaviour.    |
+|                                   |                                                                             | security or correctness boundary; a silent 0.0 in a histogram is misleading but not load-bearing on training behavior.    |
 | **N-2** (silent CSV missing-data) | Read `juniper-data/juniper_data/generators/csv_import/generator.py:149-156` | **CONFIRMED** at MED. Lines 153-156 unconditionally substitute `0.0` for any non-coercible value with no warning surfaced. |
 |                                   |                                                                             | Agent's description is accurate.                                                                                           |
 | **N-3, N-4, N-5, N-6**            | Not re-validated in this pass                                               | Agent 5's description is internally consistent. These are LOW-severity quality findings; spot-checking them                |
@@ -350,7 +350,7 @@ I'm comfortable with agent 4's verdict but note that the **absence of the regres
 
 - **N-1 severity HIGH → MED**: not load-bearing on correctness.
 - **BUG-CN-09 trustworthiness boosted to "explicit code comment confirms fix"**: the §5 silent-fix recommendation now has high-confidence basis for at least this entry; the user can flip it confidently rather than re-validating.
-- **Section 9.1 strengthened**: the §11.4 quoted text confirms the "v7.0.1 hotfix" recommendation isn't a judgement call — the roadmap is verifiably wrong about CAN-015g/h's status, with a verbatim quote to point at.
+- **Section 9.1 strengthened**: the §11.4 quoted text confirms the "v7.0.1 hotfix" recommendation isn't a judgment call — the roadmap is verifiably wrong about CAN-015g/h's status, with a verbatim quote to point at.
 
 ### 11.7 Validation summary
 

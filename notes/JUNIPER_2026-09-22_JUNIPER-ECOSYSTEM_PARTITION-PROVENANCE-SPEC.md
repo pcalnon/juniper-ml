@@ -36,7 +36,7 @@
 
 The ruling fixed *what* the block declares and *that* one gate checks it. This document fixes everything else.
 
-1. **Encoding** (§4). Key `partition_provenance`, holding a **0-d fixed-width unicode array** built with `np.array(text, dtype=np.str_)`. The text is canonical JSON, in exactly the `json.dumps(…, sort_keys=True, separators=(",", ":"))` form that `generate_dataset_id` already hashes, and the gate **enforces** that form: no duplicate keys, and the text must equal its own re-serialisation. It survives every consumer's `allow_pickle=False` load, verified on numpy 1.26.4 through 2.5.3.
+1. **Encoding** (§4). Key `partition_provenance`, holding a **0-d fixed-width unicode array** built with `np.array(text, dtype=np.str_)`. The text is canonical JSON, in exactly the `json.dumps(…, sort_keys=True, separators=(",", ":"))` form that `generate_dataset_id` already hashes, and the gate **enforces** that form: no duplicate keys, and the text must equal its own re-serialization. It survives every consumer's `allow_pickle=False` load, verified on numpy 1.26.4 through 2.5.3.
 2. **Schema** (§5), `schema_version` 1. Fourteen required top-level fields in two layers:
    - an **integrity core** that no later schema may change: `generator`, `generator_version`, `dataset_id`, `params`, `id_nonce`, `partitions`, `unpartitioned`, `digest`;
    - a **legality layer**, versioned: `resolved_inputs`, `seed`, `strategy` (with a new `pre_carve_order`), `normaliser`;
@@ -53,7 +53,7 @@ The ruling fixed *what* the block declares and *that* one gate checks it. This d
 8. **Rollout: gate first** (§11). The client ships the gate as 0.7.0, after two `<0.7.0` caps are widened (§11.2; 0.6.0 was taken by P12's W1.13). Consumers wire it in while it is still a no-op. The producer ships last, and its CI runs every generator's artifact through the published gate. The table that lets the gate refuse a stripped block is filled in **after** the producer's release, from what it actually shipped (W11).
 9. **Two defects found while grounding v1** (§3.2), both now fixed on `main` and not yet released:
    - F-1: no consumer could load an `arc_agi` artifact. Fixed by juniper-data#430, which also bumps arc_agi to `4.0.0`.
-   - F-2: both external stores normalised before they carved. Fixed by juniper-data#422 (`ce436819`).
+   - F-2: both external stores normalized before they carved. Fixed by juniper-data#422 (`ce436819`).
 
 ## 2. Scope and non-goals
 
@@ -73,9 +73,9 @@ The ruling fixed *what* the block declares and *that* one gate checks it. This d
 
 ### 3.1 How the 16 generators and the 2 stores partition today
 
-The route computes `dataset_id` before generation, from `params.model_dump()` after `bind_deployment_defaults` (`juniper_data/api/routes/datasets.py:146-154`). It then pops the reserved non-array channels `scaling`, `truncation` and `data_quality`, so that "the stored arrays stay array-only" (`:287-298`). Finally it checksums (`:300`) and persists (`:355`); the stores write `np.savez_compressed` (`storage/local_fs.py:211`). The 16 generators are registered in `GENERATOR_REGISTRY` (`api/routes/generators.py:45`). There are six distinct behaviours to describe:
+The route computes `dataset_id` before generation, from `params.model_dump()` after `bind_deployment_defaults` (`juniper_data/api/routes/datasets.py:146-154`). It then pops the reserved non-array channels `scaling`, `truncation` and `data_quality`, so that "the stored arrays stay array-only" (`:287-298`). Finally it checksums (`:300`) and persists (`:355`); the stores write `np.savez_compressed` (`storage/local_fs.py:211`). The 16 generators are registered in `GENERATOR_REGISTRY` (`api/routes/generators.py:45`). There are six distinct behaviors to describe:
 
-| class | members | how rows reach the carve, and how it is made | seed | normaliser as implemented |
+| class | members | how rows reach the carve, and how it is made | seed | normalizer as implemented |
 | --- | --- | --- | --- | --- |
 | `synthetic_tabular` | spiral, xor, gaussian, circles, moon, checkerboard | Generated, then `resolve_counts_for_params` and `partition_and_assemble` (e.g. `spiral/generator.py:45-52`): one permutation when `params.shuffle` (`core/split.py:43`), then a contiguous cut (`split_three_way`, `:211`). The sizing mode is `PartitionParams.sizing_mode` (`core/partition_params.py:81`) | int or null; default `DEFAULT_GENERATOR_SEED` (`core/constants.py:92`), read from `JUNIPER_DATA_DEFAULT_GENERATOR_SEED` at import | none |
 | `real_carve` | mnist, csv_import, arc_agi | The same helpers over a fixed corpus (`mnist/generator.py:94-96`, `csv_import/generator.py:63-64`, `arc_agi/generator.py:106-124`). `CarveOnlyPartitionParams` rejects `additive` (`core/partition_params.py:110-111`). **mnist and arc_agi can reorder rows BEFORE the carve** (note 1) | int or null | mnist: `/ 255.0` (`:124`). csv_import: min-max fitted on train, falling back to val and test (`csv_import/generator.py:95`). arc_agi: none |
@@ -88,11 +88,11 @@ Notes on the table:
 
 1. **Reordering before the carve.** mnist shuffles the Hub dataset whenever a seed is set, before subsetting: `ds = ds.shuffle(seed=params.seed)` (`mnist/generator.py:115-116`). arc_agi draws its task subset in random order when **both** a seed and `n_tasks` are set, `rng.choice(...)` inside `if params.n_tasks is not None:` (`arc_agi/generator.py:183-189` for the Hub, `:215-221` for local files). At its default `n_tasks=None` (`arc_agi/params.py:46`) it keeps read order. In both cases a `shuffle=False` artifact is **not** in source order. csv_import never reorders before its carve.
 2. **`temporal_windows` plumbing.** These generators reach the windower through `build_sequence_arrays` (`_synthetic.py:90`, which calls `window_regular_series` at `:100`) or through `window_timed_series` (`irregular_sine/generator.py:57`, `delay_product/generator.py:71`). A train-fitted *advisory* scaling descriptor goes to `DatasetMeta`, not to the arrays (`_synthetic.py:111-130`). mackey_glass's inert seed is recorded in `…TRAIN-EVAL-TEST-PARTITION-DESIGN.md` §9.6.5.
-3. **`external_store`, on `main` since juniper-data#422 (`ce436819`), not yet released.** juniper-data 0.15.0's stores still cut two ways and normalise before the carve.
+3. **`external_store`, on `main` since juniper-data#422 (`ce436819`), not yet released.** juniper-data 0.15.0's stores still cut two ways and normalize before the carve.
    - **Pre-shuffle.** HF `ds = ds.shuffle(seed=seed)` (`hf_store.py:133`); Kaggle `random.seed(seed); random.shuffle(data)` (`kaggle_store.py:195-199`).
    - **Ratios.** Checked before any download by `validate_carve_ratios` (`external_partition.py:45`), after conversion to plain `float`.
-   - **Normaliser.** HF tabular: `scale = float(x_train.max()) if x_train.size else 0.0`, applied to all three partitions only when `scale > 1.0` (`hf_store.py:157`), so a normalise request can still leave the arrays untransformed. Kaggle: min-max fitted on `X_train` only when it is non-empty (`kaggle_store.py:245`). Neither falls back to other rows.
-4. **equities_seq counts windows, but fits on rows.** Its normaliser fits on each ticker's train **frame rows**, while `partitions.train.rows` counts **windows**. A ticker whose train cut is shorter than `lookback + 1` rows contributes to the fit and to no train window. A train fit with zero train windows is therefore a correct artifact, which is why §8 has no rule tying `fit_scope: train` to a non-empty train partition (§10.2 check B1.g).
+   - **Normalizer.** HF tabular: `scale = float(x_train.max()) if x_train.size else 0.0`, applied to all three partitions only when `scale > 1.0` (`hf_store.py:157`), so a normalize request can still leave the arrays untransformed. Kaggle: min-max fitted on `X_train` only when it is non-empty (`kaggle_store.py:245`). Neither falls back to other rows.
+4. **equities_seq counts windows, but fits on rows.** Its normalizer fits on each ticker's train **frame rows**, while `partitions.train.rows` counts **windows**. A ticker whose train cut is shorter than `lookback + 1` rows contributes to the fit and to no train window. A train fit with zero train windows is therefore a correct artifact, which is why §8 has no rule tying `fit_scope: train` to a non-empty train partition (§10.2 check B1.g).
 
 ### 3.2 Findings made while grounding
 
@@ -102,13 +102,13 @@ Notes on the table:
   - **Silent cache loss.** juniper-data's cached store hit the same error inside `contextlib.suppress(Exception)`, so it never cached these artifacts and said nothing.
   - **The fix.** `task_ids` is now a `<U` array, like `ticker_vocab` (`arc_agi/generator.py:272`, `:285`); arc_agi's `VERSION` is `4.0.0` (`:25`), so a cached unloadable artifact cannot answer a new request (§7.3); the cached store logs a failed population (`storage/cached.py:150`); and a new fleet test round-trips every generator's artifact through an `allow_pickle=False` load (`tests/unit/test_artifacts_load_without_pickle.py`). The same bump closes juniper-data#427, where #402 had changed arc_agi's metadata without one.
   - **Why it matters here.** It proved the hazard in §4.2 live, and `task_ids` could not have been digested (§6) until it was a `<U` array.
-- **F-2: Both external stores fit their normaliser before carving. FIXED on `main` by juniper-data#422 (`ce436819`), not yet released.**
+- **F-2: Both external stores fit their normalizer before carving. FIXED on `main` by juniper-data#422 (`ce436819`), not yet released.**
   - **Where it was.** At `33dffb8e`, HF tabular `X / X.max()` (`normalize=True` by default) and Kaggle min-max (off by default) ran before the carve. Both now fit on `X_train` after it (§3.1 note 3).
   - **Why it mattered.** This was the decision-7 leak that juniper-data#314 removed from `csv_import`. A truthful block would have had to declare it as `all_rows`, which §8 makes illegal.
   - **Exposure.** Neither store has a route or a service caller, so no served artifact was affected. OQ-4 is answered by the fix.
 - **F-3: `DatasetMeta.checksum` is not a hash of the served artifact.**
   - **What it hashes.** `np.savez` over sorted keys (`core/artifacts.py:44-45`, `:62-63`). The stores serve `np.savez_compressed` instead.
-  - **Why the block cannot rely on it.** It can be checked only by re-serialising, which reproduces it under a single numpy version (check C1); it lives where cascor never reads it (`…TRAIN-EVAL-TEST-PARTITION-DESIGN.md` §9.6.3); and one hash cannot say *which* partition changed.
+  - **Why the block cannot rely on it.** It can be checked only by re-serializing, which reproduces it under a single numpy version (check C1); it lives where cascor never reads it (`…TRAIN-EVAL-TEST-PARTITION-DESIGN.md` §9.6.3); and one hash cannot say *which* partition changed.
   - **Consequence.** The block carries its own digest for every array.
 - **F-4: One `dataset_id` can name different equities content on different days.** This is documented (`equities/params.py:137`). The block makes it visible by recording the resolved `end_date` (§5.1).
 
@@ -117,7 +117,7 @@ Notes on the table:
 ### 4.1 The rule
 
 - **Key and value.** The key is **`partition_provenance`**. The value is `np.array(text, dtype=np.str_)`: a **0-d** array whose dtype is `<U{len(text)}`.
-- **Serialisation.** `text` is `json.dumps(block, sort_keys=True, separators=(",", ":"))`, with the `json` module's other defaults left alone (`ensure_ascii=True`, `allow_nan=True`). This is the same call `generate_dataset_id` makes (`core/dataset_id.py:57`).
+- **Serialization.** `text` is `json.dumps(block, sort_keys=True, separators=(",", ":"))`, with the `json` module's other defaults left alone (`ensure_ascii=True`, `allow_nan=True`). This is the same call `generate_dataset_id` makes (`core/dataset_id.py:57`).
   - `ensure_ascii` keeps the payload ASCII.
   - `allow_nan` is required, because a legal `params` can hold `inf`. Check J1 shows `Infinity` round-trips. Strict JSON parsers outside Python would reject that token; every consumer is Python.
 - **Decoding is strict** (the gate's G0, §9.3). The value MUST be 0-d with `dtype.kind == "U"`. The text MUST parse as a JSON object **with no duplicate key at any depth**, checked through `object_pairs_hook`: `json.loads` otherwise keeps the last duplicate, so two readers could see two different blocks. The text MUST equal `json.dumps(json.loads(text), sort_keys=True, separators=(",", ":"))`. Anything else is a malformed block.
@@ -196,7 +196,7 @@ Rules for `partitions`:
 | `shuffled_carve` | One permutation of the rows as they reached the carve, then a contiguous train, val, test cut. Surplus rows at the shuffled tail are dropped | `partition_and_assemble(shuffle=True)` (`core/split.py:584`) |
 | `ordered_carve` | The same contiguous cut, with no permutation at the carve | `partition_and_assemble(shuffle=False)`; the stores' `carve_three_way`, always |
 | `temporal_rows_per_entity` | Each entity's date-sorted rows are cut earliest-first, and the partitions are concatenated split-major in `ticker_vocab` order | equities (`equities/generator.py:346-372`) |
-| `temporal_windows` | One series is windowed, and the windows are cut by index. Test takes the remainder. Neighbouring partitions share lookback input steps | `_sequence.py:277`, `:376` |
+| `temporal_windows` | One series is windowed, and the windows are cut by index. Test takes the remainder. Neighboring partitions share lookback input steps | `_sequence.py:277`, `:376` |
 | `temporal_windows_per_entity` | For each entity, windows are assigned by target date against that entity's row cuts. No embargo | equities_seq (`equities_seq/generator.py:224-234`) |
 
 **`pre_carve_order`** (new in v2) says whether the rows were reordered **before** the carve.
@@ -206,7 +206,7 @@ Rules for `partitions`:
 | `as_produced` | The rows reached the carve in the order the generator produced them or the source delivered them | every generator not listed below; mnist without a seed; arc_agi without both a seed and `n_tasks`; a store without a seed |
 | `seeded_shuffle` | A seeded shuffle or seeded sample reordered the rows before the carve | mnist with a seed (`mnist/generator.py:115-116`); arc_agi with a seed and `n_tasks` (`arc_agi/generator.py:183-189`, `:215-221`); a store with a seed (`hf_store.py:133`, `kaggle_store.py:199`) |
 
-The two together are what a consumer needs: whether partition membership was random, and whether the rows inside a partition keep source order. v1 folded both into `method`, which mislabelled a seeded, unshuffled mnist or arc_agi artifact as `ordered_carve` in source order, and labelled the stores' seeded case `shuffled_carve` although their carve never permutes.
+The two together are what a consumer needs: whether partition membership was random, and whether the rows inside a partition keep source order. v1 folded both into `method`, which mislabeled a seeded, unshuffled mnist or arc_agi artifact as `ordered_carve` in source order, and labeled the stores' seeded case `shuffled_carve` although their carve never permutes.
 
 **`sizing_mode`** is `params.sizing_mode` where the params model has one (`core/partition_params.py:81`), `"carve"` for the stores, and null for the temporal classes.
 
@@ -214,7 +214,7 @@ The two together are what a consumer needs: whether partition membership was ran
 
 | value | meaning | where it occurs today |
 | --- | --- | --- |
-| `none` | No transform on any emitted array | The 2-D synthetics; the sequence synthetics, whose advisory scaling lives in `DatasetMeta` (`_synthetic.py:66`); any run with its normalise flag off; an HF tabular run whose train maximum is at most 1 or whose train partition is empty (`hf_store.py:157`); a Kaggle run with an empty train partition (`kaggle_store.py:245`); a csv_import run whose three partitions are all empty |
+| `none` | No transform on any emitted array | The 2-D synthetics; the sequence synthetics, whose advisory scaling lives in `DatasetMeta` (`_synthetic.py:66`); any run with its normalize flag off; an HF tabular run whose train maximum is at most 1 or whose train partition is empty (`hf_store.py:157`); a Kaggle run with an empty train partition (`kaggle_store.py:245`); a csv_import run whose three partitions are all empty |
 | `constant` | A data-independent transform | mnist `/ 255.0` (`mnist/generator.py:124`); HF images (`hf_store.py:282`) |
 | `train` | Statistics fitted on the train partition only, as decision 7 requires | csv_import (`csv_import/generator.py:95`), equities (`:395`), equities_seq (`:194-206`) whenever train is non-empty; HF tabular and Kaggle min-max, since juniper-data#422 |
 | `non_train_fallback` | Train was empty, so the fit used other rows | The first three generators' fallback branch; pinned by `test_normaliser_fit_scope.py:172` |
@@ -262,7 +262,7 @@ data   = every element in C (row-major) order, little-endian IEEE-754 or two's c
 digest = lowercase hex SHA-256(header || data)
 ```
 
-- **Allowed dtypes, exactly**: `<f4`, `<f8`, `<i4`, `<i8`, `|u1`, `|b1`, and `<U{n}` for n ≥ 1, after canonicalisation (so a big-endian input is admitted and digested as its little-endian form). Everything else is outside the scheme: `longdouble`, `float16`, complex, `datetime64` and `timedelta64`, every other integer width, bytes (`S`), object, structured and sub-array dtypes. A producer MUST NOT emit them, and the gate reports one as an integrity finding (G3). This replaces v1's list of dtype **kinds**, whose `f` admitted `longdouble`: on x86-64 that is `<f16`, an 80-bit value padded to 16 bytes whose padding the digest would hash, so equal values need not digest equally even on one host.
+- **Allowed dtypes, exactly**: `<f4`, `<f8`, `<i4`, `<i8`, `|u1`, `|b1`, and `<U{n}` for n ≥ 1, after canonicalization (so a big-endian input is admitted and digested as its little-endian form). Everything else is outside the scheme: `longdouble`, `float16`, complex, `datetime64` and `timedelta64`, every other integer width, bytes (`S`), object, structured and sub-array dtypes. A producer MUST NOT emit them, and the gate reports one as an integrity finding (G3). This replaces v1's list of dtype **kinds**, whose `f` admitted `longdouble`: on x86-64 that is `<f16`, an 80-bit value padded to 16 bytes whose padding the digest would hash, so equal values need not digest equally even on one host.
 - **What is emitted today**, measured by `util/ad-hoc/2026-09-23_partition_provenance_dtype_inventory.py` over every generator's artifact: **four** dtypes. `<f4` (138 keys), `<i4` (24: the equities pair's dates, report dates and ticker codes), `|u1` (18: every `observed_mask_*`) and `<U{n}` (3: `ticker_vocab` twice, and arc_agi's `task_ids` since F-1's fix). `<f8`, `<i8` and `|b1` are admitted for the golden vectors and for parity with the stores' code, and no generator emits them. No generator emits a 0-d array.
 - **`|b1` is hashed by value.** numpy stores a bool in one byte but does not force that byte to 0 or 1: `np.frombuffer(bytes([2]), dtype=bool)` is `True`. The scheme hashes `0x01` for every true element, so two value-equal bool arrays digest equally (§10.2 check V3).
 - **Invariant** under memory layout (Fortran order, strided views), byte order, and an NPZ round trip, compressed or not.
@@ -586,7 +586,7 @@ W7–W9 and W12 can merge before W6, because they are no-ops until blocks exist.
 - **Recommendation**: yes for `csv_import`, as the SHA-256 of the bytes read. Defer the HF, Yahoo and SEC sources.
 - **Evidence**: identical `CsvImportParams` produce different data under a different `JUNIPER_DATA_IMPORT_DIR` (`…TRAIN-EVAL-TEST-PARTITION-DESIGN.md` §9.4.4 item 6).
 
-**OQ-4. The external stores normalised before they carved (F-2). Fix them first, or let them emit `all_rows` and be refused?** **Answered by the fix: the stores were fixed first.**
+**OQ-4. The external stores normalized before they carved (F-2). Fix them first, or let them emit `all_rows` and be refused?** **Answered by the fix: the stores were fixed first.**
 
 - **Resolution**: juniper-data#422 (`ce436819`) fits the stores' statistics on `X_train` after the carve, under the Overtoad's 2026-09-22 ruling to conform the stores. No ruling is needed.
 
@@ -631,12 +631,12 @@ v1 left its body as reviewed and recorded the findings here, following the prece
 
 | id | severity | finding | disposition in v2 |
 | --- | --- | --- | --- |
-| B-1 | BLOCKER | The legality layer refused correct store artifacts, and L6 mislabelled mnist and arc_agi | §5.3 lists the stores under `train`. §5.2 redefines `method` as the carve's own permutation and adds `pre_carve_order`; §8.2 derives it from `params` for mnist, arc_agi and the stores, so it is checked, not trusted (B1.a–B1.g) |
+| B-1 | BLOCKER | The legality layer refused correct store artifacts, and L6 mislabeled mnist and arc_agi | §5.3 lists the stores under `train`. §5.2 redefines `method` as the carve's own permutation and adds `pre_carve_order`; §8.2 derives it from `params` for mnist, arc_agi and the stores, so it is checked, not trusted (B1.a–B1.g) |
 | B-2 | BLOCKER | Tolerating an unknown `schema_version` turned refusals into passes | §7.1: an integrity core keyed on `digest.scheme`, a legality layer keyed on the new `min_reader_version`, strict int checks in G0, and `integrity_only` as a status. An unknown enum at a readable version is illegal (B2.a–B2.h) |
 | B-3 | BLOCKER | The id binding was skipped for every unseeded generator artifact | §7.2: the nonce is recorded as `id_nonce`, G4 is unconditional, and `external_dataset_id` returns the dict it hashed (I1–I3, B3.a–B3.e) |
 | B-4 | MAJOR | An absent block was tolerated where the id proves one must exist | §9.4: refused at or above a generator's first emitting version. **Resolved differently from the proposal**: the table is filled after the producer ships (W11), not planned in advance, because a planned table would refuse legitimate artifacts if a generator moved to its planned version for another reason (§11.1) (B4.a–B4.g) |
 | B-5 | MAJOR | The digest's dtype kinds admitted `longdouble` | §6: an exact allowlist, measured against every generator's output, nine refusal vectors, and `|b1` hashed by value (V1–V3, B5.a) |
-| B-6 | MAJOR | Canonical JSON was declared, not enforced | §4.1 and G0: duplicate keys refused through `object_pairs_hook`, the text must equal its re-serialisation, and integers are checked with `type(x) is int` (B6.a–B6.e) |
+| B-6 | MAJOR | Canonical JSON was declared, not enforced | §4.1 and G0: duplicate keys refused through `object_pairs_hook`, the text must equal its re-serialization, and integers are checked with `type(x) is int` (B6.a–B6.e) |
 | B-7 | MAJOR | Four robustness gaps in the gate | (a) G2 checks rank first; (b) §9.5 requires the mapping exactly as loaded; (c) G4 requires exact equality with a per-store prefix rule; (d) §9.5 declares `load_sequence_npz` an ungated reader with no production caller, instead of adding a client dependency to juniper-recurrence-model (B7.a–B7.c) |
 | R-1 | BLOCKER | §9.5's consumer census was incomplete | Re-run with the wider sweep. It found both juniper-ml plot loaders (now W12) and **one v1 error**: canopy's second site returns 3-D artifacts before `_validate_npz_arrays`, so the gate goes right after the download. `bench/datasets.py` and `snapshot_attribute.py` are declared non-consumers |
 | R-2 | MAJOR | OQ-2 was open, but §8.3 and §9.4 presumed its answer | §8.3 and §9.4 are written for both answers |
@@ -678,20 +678,20 @@ Consensus review round 2 ran on 2026-09-23 against v2 as committed (juniper-ml#2
 | --- | --- | --- | --- |
 | **R2-1** versioning | G0 checks the core fields' types and `digest.algorithm` **before** the scheme check, so a core change under a new `digest.scheme`, the one path §7.1 sanctions, is refused rather than reported `unverifiable`. At an unknown scheme, the requested-id compare is skipped too | S2-F1, S4-D1 | Split G0: first decoding, the version fields, a string `digest.scheme` and `dataset_id` against the requested id; the core types and the algorithm after the scheme. Freeze where `digest.scheme` lives, and add the missing vector |
 | **R2-2** versioning | v1's §7.1 rules for when `schema_version` increments and what a gate must judge were dropped with no replacement. The two version fields are in neither layer, and the gate's own B2.c bumps the version for an added field, the opposite of v1's rule | S4-D2 | Restore an increment rule and the obligation to judge every schema up to the gate's own, and freeze the version fields |
-| **R2-3** legality | Class rows are keyed on generator **name**, not version. A generator that gains a legal behaviour at a new version is refused (mnist with a train fit; csv_import with a seeded sample). L6 and L7 apply to unknown generators, contradicting §8 | S2-F3 | Key class rows on generator and known version range, restrict L6 and L7 to known generators, widen the `min_reader_version` trigger, and run producer CI against the oldest supported gate |
+| **R2-3** legality | Class rows are keyed on generator **name**, not version. A generator that gains a legal behavior at a new version is refused (mnist with a train fit; csv_import with a seeded sample). L6 and L7 apply to unknown generators, contradicting §8 | S2-F3 | Key class rows on generator and known version range, restrict L6 and L7 to known generators, widen the `min_reader_version` trigger, and run producer CI against the oldest supported gate |
 | **R2-4** identity | The exact store-prefix rule is a two-entry table, so a third store built through the real `external_dataset_id` gets a non-overridable G4 refusal, contradicting §8. The rule is not in the frozen core either | S2-F2 | Carry the prefix in the core, check it exactly only for known stores, and freeze the prefix rules and the `"unshuffled"` marker |
 | **R2-5** decision | The body decides OQ-1 while the header says it decides nothing: `FIRST_EMITTING_VERSION`, W11 and the §11.2 versions are written unconditionally. W11's premise, that every artifact at or above the listed version carries a block, is asserted rather than produced, and an intermediate `main` or a missed bump would make its refusal permanent | S4-D3, S3-F3 (and S2-F6) | Make W11 and the table conditional on OQ-1, write the "no" branch, bump each generator's VERSION in the same PR as its emission, and fill W11 from W6's own verified list |
 | **R2-6** release | juniper-data **0.16.0 is already taken**: #433 merged five minutes before `8c9d65f` and ships without a block. A `>=0.16.0` floor would admit a producer that emits none | S1-F1, S4-D13 | The block ships in 0.17.0, and every floor and sentence that names 0.16.0 moves |
 | **R2-7** release | W10 makes `juniper-ml[all]` unresolvable. The only published juniper-recurrence (0.5.0) requires `juniper-data-client<0.6.0`, and `publish.yml` checks only `[clients]` and `[tools]` | S1-F2, S3-F1 | Make a recurrence release carrying W4's widened cap a precondition of W10, and add an `[all]` dry-run resolve |
 | **R2-8** release | juniper-data's CI installs the client from git `main`, not the published release, so a gate fix merged but unreleased passes the producer while consumers still refuse | S3-F2 | A W6 CI job that tests against the published client |
-| **R2-9** release | "0.6.1 is a PATCH" conflicts with the Overtoad rule of juniper-cascor-client#155: W11 turns a tolerated `absent` into a non-overridable refusal, a behaviour change | S3-F4 | Drop the caps argument, and either release 0.7.0 or put the question in §16 |
+| **R2-9** release | "0.6.1 is a PATCH" conflicts with the Overtoad rule of juniper-cascor-client#155: W11 turns a tolerated `absent` into a non-overridable refusal, a behavior change | S3-F4 | Drop the caps argument, and either release 0.7.0 or put the question in §16 |
 | **R2-10** consumers | The status and override surfaces are unnamed. The caveat W7 is told to copy (`_validation_warning`) is written but never read in cascor | S3-F5 | For each consumer and both OQ-2 answers, name the status field, the setting and a caveat slot that something reads, and add a canopy line to §16 |
 
 **MINOR findings, recorded here and folded in v3:**
 - **Integrity.** `fit_scope` is derivable for 16 of 18 sources but is trusted, so §13 item 2 is false (S2-F5). Legality can be switched off by editing two integers (S2-F4). Two decode failures escape G0 as the wrong exception type (S2-F7). Unknown nested keys are unspecified, and the gate treats them inconsistently (S2-F8).
 - **Figures and citations.** §4.2's sizes are v1's block, not v2's (S1-F4). §7.3's 511 s is a defective run (S1-F5). §5.3 overstates what `test_normaliser_fit_scope.py:172` pins (S1-F6). The stores emit `<f4` only, so "parity with the stores" does not justify `<f8`, `<i8` and `|b1` (S4-D5, S1-F7). recurrence's `[bench]` caps `juniper-data<0.16.0` (S1-F3).
 - **Consumers.** The fake depends on uuid ids in more places than `:417` (S3-F6). Wiring the gate into cascor breaks about 20 tests (S3-F7). The nonce and store-id interfaces are loose (S3-F8). Floors conflict with `==0.5.0` lock pins, and nothing adopts 0.6.1 (S3-F9). Two of the Overtoad's possible answers have no plan (S3-F10). The document omits AGENTS/README edits, CHANGELOGs, image tags and operator notes (S3-F11).
-- **Fold record.** §14 leaves two departures from round 1's proposals unlabelled (S4-D4, S1-F11). The census re-run has no recorded method (S4-D6). §9.1 went stale when W12 was added (S4-D7), and §4.3's reader list is incomplete (S4-D8). The vector coverage is overstated (S4-D9). §9.3 omits the stripped-block refusal (S4-D10). OQ-6 argues against the kind of switch W11 adds (S4-D11). §5.3 contradicts §3.1 note 4 (S4-D12). v1's pins were amputated (S4-D14).
+- **Fold record.** §14 leaves two departures from round 1's proposals unlabeled (S4-D4, S1-F11). The census re-run has no recorded method (S4-D6). §9.1 went stale when W12 was added (S4-D7), and §4.3's reader list is incomplete (S4-D8). The vector coverage is overstated (S4-D9). §9.3 omits the stripped-block refusal (S4-D10). OQ-6 argues against the kind of switch W11 adds (S4-D11). §5.3 contradicts §3.1 note 4 (S4-D12). v1's pins were amputated (S4-D14).
 
 **NITs** (S1-F7 to F13, S2-F9 to F11, S3-F12, S4-D15) are listed in the reports and folded with the rest.
 

@@ -10,7 +10,7 @@
 
 ## §0 What this document is
 
-The disposition record for the **second** Cursor-fleet PR flood. The first is analysed in
+The disposition record for the **second** Cursor-fleet PR flood. The first is analyzed in
 [`JUNIPER_2026-07-28_JUNIPER-ML_CURSOR-PR-FLOOD-REMEDIATION-ANALYSIS.md`](JUNIPER_2026-07-28_JUNIPER-ML_CURSOR-PR-FLOOD-REMEDIATION-ANALYSIS.md);
 that arc built the machinery this one used. Read that first for the incident taxonomy and the
 Overtoad decision list; read this one for what round 2 actually found, and — most importantly — for
@@ -51,13 +51,13 @@ Three independent Lane A passes (per
 [`JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`](JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md))
 plus two opposing Lane B briefs.
 
-- **Tests are behavioural, not decoration.** A 34-mutation battery across 7 PRs killed **30
+- **Tests are behavioral, not decoration.** A 34-mutation battery across 7 PRs killed **30
   (88%)**. Stratified 22-PR sample: 15 SOLID / 6 WEAK / 1 BROKEN. Consistent blind spot:
   `startswith` → substring mutations survive (no negative case supplied).
 - **Docs are well-grounded but decay fast.** 313 assertions checked across 28 docs PRs:
   **10.2% false**, and **every false claim was a stale snapshot** — true when the branch was cut,
   false by the time it was read. Nothing was fabricated. 11 of 28 sampled PRs had zero refutations.
-- **~24 of 49 `test(...)` PRs also rewrite production code** (behaviour-preserving extract-method
+- **~24 of 49 `test(...)` PRs also rewrite production code** (behavior-preserving extract-method
   to create a testable seam). They are not test-only PRs and must not be reviewed as such.
 - **CI never ran most of these suites.** The bot's files are not black-formatted → `Pre-commit`
   fails → `ci.yml`'s `tests: needs: [pre-commit]` → `Regression Tests` reports *skipping*. So
@@ -135,7 +135,7 @@ could not fully see.
 coarser than the thing's identity cannot see damage to it."* Round 2 gives its sibling: **a sweep
 whose pattern is drawn from the instances already found terminates early and reports success.**
 Both are the vacuous-pass class — a correct predicate over an incomplete enumeration — and both
-are invisible from inside the check. The only defences that worked were changing the *question*
+are invisible from inside the check. The only defenses that worked were changing the *question*
 (grep the concept, not the strings), changing the *unit* (collapse whitespace so a wrapped claim is
 one string), and getting the denominator from a **different source** (`git show <carrier> | grep -c`
 over the commit that introduced the class).
@@ -214,7 +214,7 @@ the *merge path*, not the content. That is what makes harvest-then-close safe.
 
 ## §7 Tooling added
 
-All under `util/ad-hoc/` per the script-placement rule (they analyse or modify repo content, so
+All under `util/ad-hoc/` per the script-placement rule (they analyze or modify repo content, so
 `/tmp/` is prohibited):
 
 - `2026-09-04_fleet_flood2_census.py` — contention histogram + docs/code split
@@ -266,7 +266,7 @@ All under `util/ad-hoc/` per the script-placement rule (they analyse or modify r
   `main` because the module they pin has not landed. Not closeable — the test is the evidence the
   fix is wanted — and not mergeable until the fix arrives.
 - **juniper-data #339** — documents #336's `csv_import` truncation fix. #336 is still OPEN and its
-  behaviour is not on `main`; carrying the docs would ship a contract the code does not honour.
+  behavior is not on `main`; carrying the docs would ship a contract the code does not honor.
 - **Close as superseded once carriers merge:** juniper-data #329 (by #338 in #370), #349 (by #356
   in #370), **#340 (by the already-merged #365 — and #340 must NOT be merged: it drops the
   `ndim >= 2` guard, so a 1-D empty array reports `n_features=0` instead of 2)**;

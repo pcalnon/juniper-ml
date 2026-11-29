@@ -21,7 +21,7 @@ the count. The ruling is recorded in §5 and §5.2 of
 **The debt.** The D1 and D2 gates both demanded **epoch counts per phase**. The 09-16 width sweep
 ([`JUNIPER_2026-09-16_JUNIPER-ECOSYSTEM_PERF-LANE-THREAD-WIDTH-SWEEP.md`](JUNIPER_2026-09-16_JUNIPER-ECOSYSTEM_PERF-LANE-THREAD-WIDTH-SWEEP.md))
 emitted **stage** counts, so "cascor#531's penalty does not reproduce" rested on wall time alone.
-Wall time cannot tell *no effect* from *two effects cancelling*. #531's second channel was the
+Wall time cannot tell *no effect* from *two effects canceling*. #531's second channel was the
 **count**: a cap changes BLAS reduction order, which changes floating-point results, which moves
 where a patience-based loop stops.
 
@@ -127,7 +127,7 @@ Wall time is in every record and is **not** a result here. `fit_seconds` ranged 
   pool 4, 25 units, `candidate_epochs` 2000. A second, independent datum points the same way.
   PF-1's `step_count` is **1770** unpinned (baseline `pf1-2026-09-04b`, cascor at its 09-03 tree)
   and **1770** capped at 2 (`pf1-2026-09-23-blas2`, cascor `0d2d826`). A workload whose FIRST
-  output pass is large enough to parallelise could still differ between `none` and `env2`, and
+  output pass is large enough to parallelize could still differ between `none` and `env2`, and
   the flip would then change its numerics, in the direction of fewer threads. §5 records a same-day
   probe at a ~60× larger first pass that found identical arithmetic. It does not rule out every
   shape.
@@ -139,7 +139,7 @@ Wall time is in every record and is **not** a result here. `fit_seconds` ranged 
 
 - **The flip lands in juniper-cascor.** `configure_blas_threads()` now defaults to 2. It only
   sets variables that are unset, and `JUNIPER_CASCOR_BLAS_THREADS=0` / `off` / `none` opts out
-  to the old behaviour. The PR is juniper-cascor#683 (`perf/d1-blas-default-two`, opened 2026-09-23).
+  to the old behavior. The PR is juniper-cascor#683 (`perf/d1-blas-default-two`, opened 2026-09-23).
 - **D2's gate asked for the same thing and is paid by the same data**, for the environment route
   it ruled for. Its item 4 was "epoch counts per phase". At widths 2 and 16 the environment route
   leaves every count, and every bit, where the default puts it.

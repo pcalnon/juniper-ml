@@ -194,7 +194,7 @@ for the missing `probe-before.txt`.
 | Validator E5 | snap-confine works | `aa_is_enabled() failed unexpectedly` | helm prints v4.3.1 |
 | Validator regression diff | The k8s install, containerd and dockerd are untouched | unchanged (negative-control run) | only `snap_service.*` and `mount.*` change, against the 02:15Z fingerprint |
 | juniper-deploy `pytest tests/` | No regression; helm works | 17 failed (helm snap), 392 passed | **409 passed, 0 failed** |
-| `tests/test_apparmor_preflight.py` / `tests/test_host_api_filesystems_check.py` | The new checks' behaviour | 18 / 25 pass (hermetic) | 25 pass; the deploy suite's 409 include the 18 |
+| `tests/test_apparmor_preflight.py` / `tests/test_host_api_filesystems_check.py` | The new checks' behavior | 18 / 25 pass (hermetic) | 25 pass; the deploy suite's 409 include the 18 |
 | The two mutation checks | The suites catch seeded defects | 14 of 14, 11 of 11 killed | not re-run: the suites and the code they test are unchanged |
 | `util/ad-hoc/2026-11-08_remount_validate_baseline_gate_check.py` | The validator refuses a baseline that is not a fingerprint | (gate added after the run) | 14 of 14 cases pass; 10 of 10 seeded defects caught |
 
@@ -204,7 +204,7 @@ for the missing `probe-before.txt`.
   `systemctl --user restart xdg-document-portal.service gvfs-daemon.service` (user units, no root)
   remounts them. Snapped apps' file dialogs use the first.
 - **ExpressVPN's cgroup.** Listed as unmounted in the recovery plan's finding 17, and not present
-  now. If you use split tunnelling, check it. Restarting the VPN daemon drops the tunnel briefly, so
+  now. If you use split tunneling, check it. Restarting the VPN daemon drops the tunnel briefly, so
   do it when nothing depends on it.
 - **The snap's CUPS.** `snap.cups.cupsd` and `snap.cups.cups-browsed` hit systemd's start limit on
   2026-11-04 at 02:25:52 CST, after five snap-confine failures. A unit stopped at its start limit does

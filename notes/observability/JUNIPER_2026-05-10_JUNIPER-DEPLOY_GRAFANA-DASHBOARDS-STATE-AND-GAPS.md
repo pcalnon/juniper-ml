@@ -99,7 +99,7 @@ Configured in `juniper-deploy/prometheus/prometheus.yml`. Globals: `scrape_inter
 
 - **Recording rules** (`juniper-deploy/prometheus/alert_rules.yml` lines 1–63) precompute request rates, error ratios, p50/p95/p99 latency, and epoch rates so dashboards don't pay raw-histogram cost on every refresh.
 - **Alert rules** span 8 base groups (`juniper_service_health`, `juniper_error_rates`, `juniper_latency`, `juniper_training`, `juniper_data_operations`, `juniper_infrastructure`), 5 `juniper_slo_*` groups (multi-window multi-burn-rate per R5.4), and 4 `juniper_threshold_*` groups.
-- **SLO catalogue**: single source of truth at `juniper-deploy/notes/SLO_CATALOG_2026-05-03.md` — 5 user-facing primary SLIs + 8 internal-supporting SLIs.
+- **SLO catalog**: single source of truth at `juniper-deploy/notes/SLO_CATALOG_2026-05-03.md` — 5 user-facing primary SLIs + 8 internal-supporting SLIs.
 
 ### 1.4 Alertmanager
 
@@ -169,7 +169,7 @@ Still dead (per §3.1–§3.12): `cascor_ws_seq_current`, `cascor_ws_replay_buff
 
 **Source**: `JUNIPER_2026-05-03_JUNIPER-ECOSYSTEM_OBSERVABILITY-AUDIT-AND-OUTSTANDING-ISSUES.md` §4.1.6, finding A.6.
 
-The SLO catalogue PromQL filters `phase=~"input|candidate|output"`, but the metric is hard-coded to `phase="output"` at `manager.py:1328`. Either drop the (effectively constant) `phase` label or add input/candidate emission sites.
+The SLO catalog PromQL filters `phase=~"input|candidate|output"`, but the metric is hard-coded to `phase="output"` at `manager.py:1328`. Either drop the (effectively constant) `phase` label or add input/candidate emission sites.
 
 ### G7. WS-handler histogram bucket tightness
 
@@ -223,7 +223,7 @@ For each gap above, this section enumerates 2–4 options, weighs them, and reco
 |---|--------|--------|-----------|------------|-------|------------|
 | A | Wire emission at every cache mutation site in juniper-data (user-directed, in flight). | S | Honors user direction; gives a real cache-utilization signal for `juniper-data.json`. | One more mutation hook to keep in sync with cache implementation. | Drift between Gauge and actual cache size. | Add a unit test that asserts `Gauge.value == len(cache)` after each operation; cover `set`/`delete`/`evict`. |
 | B | Remove the metric and its dashboard panel. | XS | Eliminates dead-metric debt. | Contradicts user direction; loses observability into POST cache health. | Users lose insight at exactly the time R4.5 added cache-hit visibility. | None — declined. |
-| C | Replace Gauge with a `Counter` of mutations and let dashboards compute derivative. | S | Simpler emit semantics (no `len(cache)` reads on hot path). | Loses absolute size; harder to reason about leaks. | Cardinality if labelled per-cache. | Keep cache name as a single label; cap dimensions. |
+| C | Replace Gauge with a `Counter` of mutations and let dashboards compute derivative. | S | Simpler emit semantics (no `len(cache)` reads on hot path). | Loses absolute size; harder to reason about leaks. | Cardinality if labeled per-cache. | Keep cache name as a single label; cap dimensions. |
 
 **Recommendation: A.** It matches user direction, the work is already started, and the test guardrail makes drift visible immediately.
 
@@ -249,7 +249,7 @@ For each gap above, this section enumerates 2–4 options, weighs them, and reco
 |   | -- `PrometheusMiddleware` rather than          |        |                      | -- parsing logic.     |                                 | -- into `juniper-observability`. |
 |   | -- via ContextVar.                             |        |                      | -- parsing logic.     |                                 |                                  |
 | C | Defer; document the limitation                 | XS     | No code change.      | Metrics keep          | Incident triage harder.         | None.                            |
-|   | -- in the SLO catalogue.                       |        |                      | -- mis-labelling      |                                 |                                  |
+|   | -- in the SLO catalog.                       |        |                      | -- mis-labeling      |                                 |                                  |
 
 **Recommendation: A.** Trivial fix; matches the other services; the test prevents future regression.
 
@@ -261,7 +261,7 @@ For each gap above, this section enumerates 2–4 options, weighs them, and reco
 | B | Add `phase="input"` and `phase="candidate"` emission sites at the corresponding training stages. | M | Honors original SLO design; richer attribution. | Real code surface in `manager.py`; needs test coverage. | Mis-classifying steps inflates one phase. | Add unit tests asserting expected `phase` per training stage. |
 | C | Defer; carry the discrepancy as known. | XS | No code change. | SLO PromQL silently mis-targets. | Burn-rate alerts fire wrong. | None. |
 
-**Recommendation: B.** The SLO design intent was three phases; dropping the label silently de-scopes a published SLI. B is more work but it's the only option that keeps the catalogue honest. If schedule pressure dictates A, do A in the *same PR* that updates `SLO_CATALOG_2026-05-03.md` so the catalogue and metric are never out of sync.
+**Recommendation: B.** The SLO design intent was three phases; dropping the label silently de-scopes a published SLI. B is more work but it's the only option that keeps the catalog honest. If schedule pressure dictates A, do A in the *same PR* that updates `SLO_CATALOG_2026-05-03.md` so the catalog and metric are never out of sync.
 
 ### G7. WS-handler histogram buckets — Options
 
@@ -284,7 +284,7 @@ For each gap above, this section enumerates 2–4 options, weighs them, and reco
 These apply regardless of which per-gap option you pick.
 
 1. **Add a dashboard/alert lint lane to `juniper-deploy` CI.** Run `promtool check rules` on `alert_rules.yml` + `recording_rules.yml`, JSON-schema-validate each dashboard, and (cheap) extract every PromQL expression and `promtool query instant` it against a synthetic Prometheus that has the recording-rule-defined series. This single guardrail closes G1 permanently and catches future metric renames at PR time instead of operator triage time.
-2. **Single-source the SLO catalogue → dashboard tile mapping.** Add a small generator script in `juniper-deploy` that reads `SLO_CATALOG_2026-05-03.md`'s machine-readable section and emits the headline tiles in `juniper-overview.json`. Today these are hand-synced; G6's "drop a label" risk drops out of view if generated.
+2. **Single-source the SLO catalog → dashboard tile mapping.** Add a small generator script in `juniper-deploy` that reads `SLO_CATALOG_2026-05-03.md`'s machine-readable section and emits the headline tiles in `juniper-overview.json`. Today these are hand-synced; G6's "drop a label" risk drops out of view if generated.
 3. **Adopt a `register_or_reuse` pattern for any new metric** (already canonical via `juniper-observability`; see Memory). Apply when wiring G3 and G4-A so duplicate registration during reload doesn't blow up the collector.
 4. **Document the 4-dashboard inventory in `docs/REFERENCE.md`** in this repo with screenshots and the SLO each panel ladders to. Today the dashboards are documented only inside `juniper-deploy/notes/`; they are invisible to anyone consuming the public `juniper-ml` docs.
 

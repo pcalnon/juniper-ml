@@ -81,7 +81,7 @@ The rule fixed in advance:
 | 3 × sd | 3 × 0.0065 s = 0.0195 s → **0.10%** |
 | largest observed contention excursion | **+6.8%** (a 13-hour `clamscan` against a budget-equivalent spiral cell: 552.0 s vs 516.9 s) |
 
-**The contention floor binds, and it binds by a factor of 68.** A threshold that honours the rule
+**The contention floor binds, and it binds by a factor of 68.** A threshold that honors the rule
 sits at 6.8% while the workload's own 3-sigma is 0.10%. A gate at 6.8% detects only catastrophic
 regressions; anything tighter fires when someone runs a virus scan.
 

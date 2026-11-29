@@ -386,7 +386,7 @@ stage_5_pruning_merging.py:89:        DELETE r
 - **Problem**
   - **Method names**: the stdio loop dispatches `initialize`, `asr_got.query`, `listTools`, `callTool` and `shutdown` (`:312-331`); anything else gets "Method not found" (`:333-337`). The MCP specification names the methods `tools/list` and `tools/call`.
   - **Unsolicited output**: the loop also writes an unsolicited `server/ready` message to stdout before the handshake (`:203-207`).
-  - **Effect**: read statically, Claude Code would list no tools from this server. The one AGoT path that might do real work cannot be reached through MCP. The server was not run, by design (CNV for live behaviour).
+  - **Effect**: read statically, Claude Code would list no tools from this server. The one AGoT path that might do real work cannot be reached through MCP. The server was not run, by design (CNV for live behavior).
 - **Evidence**: `server_factory.py:321` `elif method == "listTools":` and `:325` `elif method == "callTool":`. WebFetch of <https://modelcontextprotocol.io/specification/2025-06-18/server/tools>: "To discover available tools, clients send a `tools/list` request." and "To invoke a tool, clients send a `tools/call` request".
 - **Fix**: removal. Upstream would have to adopt the MCP SDK's stdio server.
 
@@ -668,7 +668,7 @@ $ gh api "search/issues?q=repo:QuixiAI/agi-mcp-server&per_page=50" --jq '.total_
   - **stdout logging**: with `NODE_ENV=development`, which the templates set (`example-config.json:15`, `.env.example:6`), the Drizzle logger prints every query and its parameters, truncated to 100 characters, through `console.log` (`connection.js:22-51`). stdout is the stdio MCP channel. dotenv 16.6.1 itself defaults to quiet (`node_modules/dotenv/lib/main.js:215`).
   - **`sudo` recipe**: the README's troubleshooting section suggests `sudo ln -sf` of `node`, `npm` and `npx` into `/usr/local/bin` (`README.md:132-134`).
 - **Evidence**: as cited; values not quoted.
-- **Fix**: removal. An enable would set the password as `${VAR}`, `NODE_ENV=production` and `DOTENV_CONFIG_PATH` (honoured at `node_modules/dotenv/lib/env-options.js:8-9`), as §8.3 shows.
+- **Fix**: removal. An enable would set the password as `${VAR}`, `NODE_ENV=production` and `DOTENV_CONFIG_PATH` (honored at `node_modules/dotenv/lib/env-options.js:8-9`), as §8.3 shows.
 
 #### AGI-A4: the tools assume what a Claude Code agent cannot supply
 
@@ -786,7 +786,7 @@ node_modules/esbuild/bin/esbuild: Mach-O 64-bit executable x86_64
 
 ### 7.2 Could not verify
 
-- **Live behaviour of any server** (not run, by design):
+- **Live behavior of any server** (not run, by design):
   - whether the AGoT pipeline loads its stages (AGOT-A7);
   - what a standard client sees from the Python stdio server (AGOT-A6);
   - whether the 2026-03-01 import of `mcp.server` succeeded (AGOT-H1);

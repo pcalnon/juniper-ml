@@ -7,15 +7,15 @@
 **Document Type**: Record (evidence; decides nothing)
 **Date**: 2026-09-23
 **Status**: RECORD — the five read-only inventories that grounded `JUNIPER_2026-09-22_JUNIPER-ML_DYNAMIC-WORKFLOW-HARNESS-DESIGN.md` §2, archived verbatim so the design's citations of them resolve on disk (Lane B2 found the design citing an "arc table" that existed only in a transcript)
-**Measured at**: juniper-ml `25b78f55`; inventories ran 2026-09-23 01:37–01:54Z (harness, worktree, design-path) and 01:38–01:47Z (documented behaviour), before the design was written
+**Measured at**: juniper-ml `25b78f55`; inventories ran 2026-09-23 01:37–01:54Z (harness, worktree, design-path) and 01:38–01:47Z (documented behavior), before the design was written
 
 ---
 
 ## Why this file exists
 
-The design's §0 names five instruments and cites their findings by section (the harness inventory's gaps list, the worktree inventory's removal-criteria synthesis, the design-path inventory's arc table and status census, the two documented-behaviour probes). Those reports were delivered as subagent final messages, which live only in `~/.claude/projects/<slug>/<session>/subagents/agent-<id>.jsonl` and are swept after `cleanupPeriodDays`. The sections headed `## Report …` below were copied from the transcripts by `util/ad-hoc/2026-09-23_archive_subagent_reports.py`, not retyped. They are the agents' words as of that instant; counts in them (worktrees, branches, session files) had already moved by the time the round-1 validators re-counted, which is why the design states every count with its instant.
+The design's §0 names five instruments and cites their findings by section (the harness inventory's gaps list, the worktree inventory's removal-criteria synthesis, the design-path inventory's arc table and status census, the two documented-behavior probes). Those reports were delivered as subagent final messages, which live only in `~/.claude/projects/<slug>/<session>/subagents/agent-<id>.jsonl` and are swept after `cleanupPeriodDays`. The sections headed `## Report …` below were copied from the transcripts by `util/ad-hoc/2026-09-23_archive_subagent_reports.py`, not retyped. They are the agents' words as of that instant; counts in them (worktrees, branches, session files) had already moved by the time the round-1 validators re-counted, which is why the design states every count with its instant.
 
-The two documented-behaviour reports were produced by the `claude-code-guide` agent type and summarise official pages; Lane A2 of the round-1 record later re-derived every claim the design took from them against the raw pages and corrected four "NOT DOCUMENTED" verdicts (see the round-1 record's Report A2 and the design's Appendix D).
+The two documented-behavior reports were produced by the `claude-code-guide` agent type and summarize official pages; Lane A2 of the round-1 record later re-derived every claim the design took from them against the raw pages and corrected four "NOT DOCUMENTED" verdicts (see the round-1 record's Report A2 and the design's Appendix D).
 
 
 ---
@@ -483,7 +483,7 @@ All of these run in CI (line numbers are in `W/.github/workflows/ci.yml`) unless
 **`remove_stale_worktrees.bash`**
 - Today it would select **170 of 171** registered worktrees, everything except the primary.
 - Git would still refuse the 18 locked ones and any dirty ones. Every other tree goes, including ignored secrets and the caller's own working directory.
-- `REFERENCE.md:3691` says "DO NOT RUN". CI enforces the destructive behaviour: `tests/test_cleanup_open_remove_stale_worktrees.py:76-100` asserts that removal succeeds.
+- `REFERENCE.md:3691` says "DO NOT RUN". CI enforces the destructive behavior: `tests/test_cleanup_open_remove_stale_worktrees.py:76-100` asserts that removal succeeds.
 
 **`prune_git_branches_without_working_dirs.bash`**
 - The exclusion regex `^(\*\+)\ .*$` (:39, :51) is a basic regex with literal parentheses, so it matches nothing. The current branch and branches open in other worktrees survive only because git refuses to delete them; the tests at :144-189 rely on git's "used by worktree" refusal.
@@ -686,7 +686,7 @@ Documented at `REFERENCE.md:3313-3316`.
 
 - There are no tests for `worktree_new.bash`, the liveness probe, the converge precheck, verify-content-shipped, or `worktree_live_cwd_check.py`.
 - The merge tools are covered by `test_safe_merge.py`, `test_wait_for_checks.py` and `test_open_signed_pr.py` (`ci.yml:725/714/703`).
-- Two V3 fixes would require changing tests that currently enforce the destructive behaviour: fixing the cleaner's branch handling (step 3) and retiring `remove_stale` (step 7).
+- Two V3 fixes would require changing tests that currently enforce the destructive behavior: fixing the cleaner's branch handling (step 3) and retiring `remove_stale` (step 7).
 
 ---
 
@@ -797,7 +797,7 @@ I've covered all six areas. Everything below was read at worktree HEAD `25b78f55
 
 | Template | Purpose | Status field |
 |---|---|---|
-| `TEMPLATE_DEVELOPMENT_ROADMAP.md` | "roadmaps and implementation plans" (:3). This is the de-facto plan template. | :15 `[DRAFT\|IN_REVIEW\|APPROVED\|ACTIVE\|ARCHIVED]`; header also has Last Updated / Version / Owner (:13-16). Sections include a Milestones table with Status (:67-69), a status legend Done / In Progress / Planned / Deferred / Cancelled (:119-121), Dependencies with a mermaid graph (:156), and a Change Log (:246). Its naming line (:7) predates the convention. |
+| `TEMPLATE_DEVELOPMENT_ROADMAP.md` | "roadmaps and implementation plans" (:3). This is the de-facto plan template. | :15 `[DRAFT\|IN_REVIEW\|APPROVED\|ACTIVE\|ARCHIVED]`; header also has Last Updated / Version / Owner (:13-16). Sections include a Milestones table with Status (:67-69), a status legend Done / In Progress / Planned / Deferred / Canceled (:119-121), Dependencies with a mermaid graph (:156), and a Change Log (:246). Its naming line (:7) predates the convention. |
 | `TEMPLATE_ISSUE_TRACKING.md` | Bug/issue reports; old naming at :7 | :16 `[OPEN\|IN_PROGRESS\|IN_REVIEW\|RESOLVED\|CLOSED]` |
 | `TEMPLATE_PULL_REQUEST_DESCRIPTION.md` | Long-form PR body, opt-in per `AGENTS.md:317-319`. :3 says "JuniperCanopy", a copy-paste leftover. The default PR template is `$R/.github/pull_request_template.md`. | :14 `[DRAFT\|IN_REVIEW\|READY_FOR_MERGE]` |
 | `TEMPLATE_RELEASE_NOTES.md` | Release notes, `RELEASE_NOTES_v<ver>.md` in `notes/releases/` (:7) | :32 `[ALPHA\|BETA\|STABLE]` |
@@ -896,10 +896,10 @@ Decision IDs are local to each document: D1, D-1, #1, "Decision A", "Decision 11
 
 **Example ledgers and how they move from open to ruled:**
 1. **Logging roadmap** (`$R/notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`). §13 at :602-612 is a table `| # | decision | why it cannot be defaulted |`. §13.1 at :614-616 says "Ruled by the Overtoad 2026-09-09 unless noted. This subsection is the canonical record." Transitions:
-   - :618 "RESOLVED 2026-09-22 — measured 16.70 %, so P2 RUNS", with the original pre-authorisation kept at :642.
+   - :618 "RESOLVED 2026-09-22 — measured 16.70 %, so P2 RUNS", with the original pre-authorization kept at :642.
    - :665 "RULED 2026-09-10 — A2-bind".
    - :677 superseded framing kept for the record.
-   - :689 "P6.1 + P6.2 + P6.3 authorised; P6.4 open."
+   - :689 "P6.1 + P6.2 + P6.3 authorized; P6.4 open."
 2. **Shared-session-memory plan** §5 (`...SHARED-SESSION-MEMORY-PLAN.md:644-656`), table `| # | Decision | Recommendation |`. Row 7 at :654 reads "CLOSED 2026-09-17". The note at :658-674 links a separate brief (`...SOAK-OWNER-DECISION-7-BRIEF.md`, status "DECISION BRIEF — ... decides nothing") and the ruling document.
 3. **Model persistence** (`$R/notes/JUNIPER_2026-09-16_JUNIPER-RECURRENCE_MODEL-PERSISTENCE-DESIGN.md`):
    - §10 "The Overtoad rulings needed" (:229-235): `| § | Question | Recommendation |`.
@@ -1128,7 +1128,7 @@ Items marked **[gated]** fail CI; the rest are convention only.
 
 ---
 
-## Report I4 — documented behaviour probe 1 (usage limits, Workflow tool, subagents, headless, hooks, sessions, worktrees)
+## Report I4 — documented behavior probe 1 (usage limits, Workflow tool, subagents, headless, hooks, sessions, worktrees)
 
 *Verbatim final message of agent `ae320700a4d09c7fc`, delivered 2026-09-23T01:40:42.937Z; transcript `subagents/agent-ae320700a4d09c7fc.jsonl`.*
 
@@ -1475,7 +1475,7 @@ Based on my fetch of the Claude Code documentation, here is a precision analysis
 
 ---
 
-## Report I5 — documented behaviour probe 2 (goals, agent view, scheduled tasks, /batch, routines, usage-limit errors)
+## Report I5 — documented behavior probe 2 (goals, agent view, scheduled tasks, /batch, routines, usage-limit errors)
 
 *Verbatim final message of agent `a98d451fd7b80c135`, delivered 2026-09-23T01:47:02.567Z; transcript `subagents/agent-a98d451fd7b80c135.jsonl`.*
 
