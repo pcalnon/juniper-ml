@@ -226,7 +226,7 @@ This is enforced by the message builder functions in `juniper-cascor/src/api/web
 
 **Critical gap (P1, MISSING)**: neither class exposes a dedicated `send_set_params(params)` / `set_params(params)` / `update_params_ws(params)` method. The `CascorTrainingStream.send_command()` method is generic and could in principle be used to issue a `set_params` message, but:
 1. It is undocumented for that purpose.
-2. There is no mechanism to await an acknowledgement (it is fire-and-forget).
+2. There is no mechanism to await an acknowledgment (it is fire-and-forget).
 3. The `CascorControlStream.command()` method does support request/response but is designed for control verbs (`start`, `stop`, etc.) and has no per-command schema validation for `set_params`.
 
 The natural place to add the missing functionality is `CascorControlStream.set_params(params, timeout=5.0)` returning the parsed `command_response` payload, plus an asynchronous variant.
