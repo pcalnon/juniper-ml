@@ -151,7 +151,7 @@ For Phase 3 extraction agents, the following are all treated as candidate requir
 | Numbered design-decision rationale                                        | "**Decision**: use IP-allowlist on /metrics"                               | requirement | `shipped` if cited PR is merged          |
 | TODO items in a roadmap or plan                                           | "TODO: wire OBS-WIRE-02"                                                   | requirement | `proposed`                               |
 | Performance / latency / throughput targets                                | "p95 < 50 ms", "must support 100 RPS"                                      | requirement | `proposed` unless tied to a shipped SLO  |
-| SLO / SLI definitions                                                     | "Availability SLI: 99.5%"                                                  | requirement | `shipped` if catalogued                  |
+| SLO / SLI definitions                                                     | "Availability SLI: 99.5%"                                                  | requirement | `shipped` if cataloged                  |
 | Naming/format conventions stated as expectations                          | "All Helm charts: version and appVersion must match"                       | requirement | `shipped` if practiced                   |
 | Architectural constraints                                                 | "Worker must not import pydantic at runtime"                               | requirement | `shipped` if test exists                 |
 | Trigger conditions in deferred-design docs                                | The Option C triggers in JUNIPER_2026-05-10_JUNIPER-CANOPY_DASHBOARD-SELF-CALL-REFACTOR.md | requirement | `deferred`                               |
@@ -347,7 +347,7 @@ IDs are assigned in Phase 4 (after dedup), recorded in `id_assignments.yaml`, an
 
 - Pick N=20 requirements at random. One Explore agent re-verifies each against its cited source doc, confirming:
   - The requirement is actually stated in the source (not invented)
-  - The `Brief` faithfully summarises the source
+  - The `Brief` faithfully summarizes the source
   - The `Status` matches what the source/PR state says
 - Coverage check: pick 5 notes files that should have produced requirements but appear in few/no `Sources`. Re-extract just those with a fresh agent. Surface anything missed.
 - Findings → either iterate Phase 3-4 partial re-runs, or accept and ship.
