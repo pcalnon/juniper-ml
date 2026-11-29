@@ -7,6 +7,7 @@ Author: Paul Calnon
 Created: 2026-11-23
 Status: ad-hoc -- one-off (the one-artifact template sweep: rulings 1 and 2 of 2026-11-16, PUBLISH_TAG_PREFIX, items 23 and 25; the owner's rulings of 2026-11-24, "Pin exact scripts" and "Pin template SHAs")
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (policy of 2026-08-25)
+Changed: 2026-11-29, fix pass 12 (CodeQL alert 1145): read_regular() binds raw before its first test, and nothing it returns or raises changed. Every port was checked with fix pass 11's bytes, sha256 a452db3d..., at juniper-ml 26915cbb
 Related: util/ad-hoc/2026-11-24_publish_port_install_pins.json (the pinned install scripts, read from beside this file);
          util/ad-hoc/2026-11-15_publish_port_template_identity.py (the checker this copies: provenance of record for the
          15/15 result of 2026-11-16, never edited); util/ad-hoc/2026-11-23_cascor_one_artifact_sweep_edits.py (the
@@ -781,8 +782,13 @@ def read_regular(path: Path, limit: int, bound: str) -> bytes:
     refused too. No more than LIMIT and one byte is read. A symlink is refused even when it names a regular file: git
     holds a link's target path at that path, not the file it names, so the bytes read through a link are not the bytes
     the tree holds there (round 12's C12-1 passed through one). A FIFO, a socket or a device could hold the read up for
-    good, or never end it (round 12's N12-1 to N12-3: links to /dev/stdin and /dev/zero)."""
+    good, or never end it (round 12's N12-1 to N12-3: links to /dev/stdin and /dev/zero).
+
+    Fix pass 12 (CodeQL alert 1145, ``py/uninitialized-local-variable``): ``raw`` is bound before the first test, so no
+    path reads it unbound. Nothing returned or raised changed: the one path that skips the read is refused by the kind
+    test below it, before ``raw`` is read."""
     kind = file_kind(os.lstat(path).st_mode)
+    raw = b""
     if kind == "a regular file":
         descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0))
         with os.fdopen(descriptor, "rb") as handle:

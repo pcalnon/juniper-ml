@@ -7,6 +7,7 @@ Author: Paul Calnon
 Created: 2026-11-23
 Status: ad-hoc -- one-off (round-2 review of the sweep's fix pass, diff sha256 0056f312...)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (policy of 2026-08-25)
+Changed: 2026-11-29, one statement in suite() (CodeQL alert 1144): an unused binding of saved.setdefault()'s result dropped, nothing it does changed. The bytes the sweep's record lists (tmp/arc/sweep_scripts.sha256) and juniper-ml 26915cbb landed are sha256 bc697f2b...
 Related: tmp/sweep/cascor-r2/juniper-cascor (the frozen round-2 tree: never edited, only copied);
          util/ad-hoc/2026-11-23_publish_port_template_identity.py (the cross-repo checker whose rules the ports must
          satisfy); tmp/sweep/REVIEW_DISPOSITIONS.md (the fix list)
@@ -488,7 +489,7 @@ def suite(base: Path, work: Path, python: str, only: "list[str] | None" = None) 
         ok = True
         for rel, how in changes:
             path = work / rel
-            text = saved.setdefault(rel, path.read_text(encoding="utf-8"))
+            saved.setdefault(rel, path.read_text(encoding="utf-8"))  # REL's first text, restored below; the call's result was never read (CodeQL alert 1144)
             current = path.read_text(encoding="utf-8")
             if callable(how):
                 new = how(current)

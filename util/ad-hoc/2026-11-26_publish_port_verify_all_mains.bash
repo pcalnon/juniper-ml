@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The one-artifact template sweep's done check: every port's publishers on each repo's main, judged by the FINAL checker.
+# The one-artifact template sweep's done check: every port's publishers on each repo's main, judged by the landed checker.
 #
 # Project:    juniper-ml
 # Sub-Project: ad-hoc tooling (publish artifact identity)
@@ -7,7 +7,8 @@
 # Created:    2026-11-26
 # Status:     ad-hoc -- one-off (the sweep's done check, which read "18 of 18 pass" once every port had landed)
 # Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
-# Related:    util/ad-hoc/2026-11-23_publish_port_template_identity.py (the checker, fix pass 11, sha256 a452db3d...);
+# Related:    util/ad-hoc/2026-11-23_publish_port_template_identity.py (the checker, fix pass 12, sha256 859a20c7...;
+#             until plan v1.15.19, fix pass 11's a452db3d..., which every port was checked with);
 #             util/ad-hoc/2026-11-24_publish_port_install_pins.json (the canonical pins); util/ad-hoc/2026-11-15_fetch_pr_files.py
 #             (the fetch); reports/2026-11-23_one-artifact-template-sweep-reviews/dispositions.md (the arc's record: § "Fix
 #             pass 11", "How to run the checker on a port", and "Landed: juniper-ml#2673", the run that read 18 of 18);

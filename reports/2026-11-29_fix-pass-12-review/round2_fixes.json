@@ -1,0 +1,303 @@
+[
+ {
+  "id": "R2-M1",
+  "severity": "MAJOR",
+  "file": "util/ad-hoc/2026-11-29_checker_fix_pass_12_equivalence.py",
+  "old": "keeps the copies of both checker versions that are imported. Nothing is deleted but the run's FIFO and socket, removed\nonce its cases have run, when its unreadable file is made readable again (mode 0600), so the run directory copies with\nany tool. ``--new-dir DIR`` reads the new bytes\nfrom DIR/<file name> instead, so a mutated copy can show that the check fails.\n",
+  "new": "keeps the copies of both checker versions that are imported. Once its cases have run, or its build has stopped part\nway, the run's FIFO and socket are removed and its unreadable file is made readable again (mode 0600); nothing else\nis deleted. The run directory then copies with ``cp -a``, but not with a copy that follows links (``cp -rL``,\n``rsync -L``, ``shutil.copytree``'s defaults): ``cases/dangling-link`` names nothing. ``--new-dir DIR`` reads the new\nbytes from DIR/<file name> instead, so a mutated copy can show that the check fails.\n"
+ },
+ {
+  "id": "R2-M1",
+  "severity": "MAJOR",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py",
+  "old": "    \"probes. So the version that lands names the exact statement pair, flags a changed first docstring line and parses bytes; and it removes each run's \"\n    \"FIFO and socket afterwards, so its directories copy with any tool.\\n\"",
+  "new": "    \"probes. So the version that lands names the exact statement pair, flags a changed first docstring line and parses bytes.\\n\"\n    \"    - After each run it removes the run's FIFO and socket and makes its unreadable file 0600 again, so a run directory copies with `cp -a`; one dangling \"\n    \"symlink stays in each (`cases/dangling-link`), which a copy that follows links refuses (`cp -rL`, `rsync -aL`, `shutil.copytree`'s defaults). The 24 \"\n    \"earlier runs' 72 special files (a FIFO, a socket and a mode-000 file each) were cleaned the same way.\\n\""
+ },
+ {
+  "id": "R2-M1",
+  "severity": "MAJOR",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "probes. So the version that lands names the exact statement pair, flags a changed first docstring line and parses bytes; and it removes each run's FIFO and socket afterwards, so its directories copy with any tool.\n",
+  "new": "probes. So the version that lands names the exact statement pair, flags a changed first docstring line and parses bytes.\n    - After each run it removes the run's FIFO and socket and makes its unreadable file 0600 again, so a run directory copies with `cp -a`; one dangling symlink stays in each (`cases/dangling-link`), which a copy that follows links refuses (`cp -rL`, `rsync -aL`, `shutil.copytree`'s defaults). The 24 earlier runs' 72 special files (a FIFO, a socket and a mode-000 file each) were cleaned the same way.\n"
+ },
+ {
+  "id": "R2-m1",
+  "severity": "MINOR",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "  - five mutants fail it, and the unchanged control passes.",
+  "new": "  - eight mutants fail it, round 1's three among them (each passed the check's first version), and the unchanged control passes."
+ },
+ {
+  "id": "R2-m1",
+  "severity": "MINOR",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "- [x] Its mutation driver: 6 of 6 as expected (the control exits 0, five mutants exit 1).",
+  "new": "- [x] Its mutation driver: 9 of 9 as expected (the control exits 0, eight mutants exit 1, round 1's three among them)."
+ },
+ {
+  "id": "R2-m2",
+  "severity": "MINOR",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py",
+  "old": "the \"Modified outside the repository\" list), because this revision inserts inside each; it writes nothing while an edit\nis refused.",
+  "new": "the end of the \"Created outside the repository\" list, which it anchors on the \"Modified outside the repository\"\nheading), because this revision inserts inside each; it writes nothing while an edit is refused."
+ },
+ {
+  "id": "R2-m3",
+  "severity": "MINOR",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "  - the review: `reports/2026-11-29_fix-pass-12-review/` (brief, findings, fixes), and this handoff. One fresh agent\n    found 1 BLOCKER (this handoff still listed 0.4.3's `pypi` gate as open), 2 MAJOR, 8 MINOR and 9 NIT. Each was\n    re-checked at its source and applied, except n1, deferred to fix pass 13 (the checker's new docstring says \"the\n    one path that skips the read\", where two paths do; changing it would move the pin again), and n5 (the brief stays\n    as the reviewer read it). A second agent checked the corrections (the plan's Validation record).",
+  "new": "  - the review: `reports/2026-11-29_fix-pass-12-review/` (both rounds' briefs, findings and fixes), and this handoff.\n    One fresh agent found 1 BLOCKER (this handoff still listed 0.4.3's `pypi` gate as open), 2 MAJOR, 8 MINOR and 9\n    NIT. Each was re-checked at its source and applied, except n1, deferred to fix pass 13 (the checker's new docstring\n    says \"the one path that skips the read\", where two paths do; changing it would move the pin again); n5 (round 1's\n    `brief.md` stays as the reviewer read it); and n6, the \"refuses any checker but `a452db3d...`\" of the auto-memory\n    file `reference_codeql_unused_global_cascor.md`, due once this PR is on `main` (Remaining work, 3). A second agent\n    checked the corrections (the Validation record of `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`)."
+ },
+ {
+  "id": "R2-m3",
+  "severity": "MINOR",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py",
+  "old": "    \"  - The next change to the checker, SWEEP items 28 and 29's among them, is fix pass 13.\\n\"",
+  "new": "    \"  - The next change to the checker, SWEEP items 28 and 29's among them, is fix pass 13. It also takes round 1's n1 (\" + _REVIEW + \"): \"\n    \"`read_regular()`'s new docstring says the one path that skips the read is refused, where two paths skip it.\\n\""
+ },
+ {
+  "id": "R2-m3",
+  "severity": "MINOR",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "  - The next change to the checker, SWEEP items 28 and 29's among them, is fix pass 13.\n",
+  "new": "  - The next change to the checker, SWEEP items 28 and 29's among them, is fix pass 13. It also takes round 1's n1 (`reports/2026-11-29_fix-pass-12-review/`): `read_regular()`'s new docstring says the one path that skips the read is refused, where two paths skip it.\n"
+ },
+ {
+  "id": "R2-m4",
+  "severity": "MINOR",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "what is left is the Overtoad's and three unowned session items",
+  "new": "what is left is the Overtoad's and four unowned session items"
+ },
+ {
+  "id": "R2-m4",
+  "severity": "MINOR",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "  - the header's pointer to the news `notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md`\n    records on 2026-11-29 (ml#2695): 0.4.3 on PyPI, and R-OBS-SC-3 moved to 0.4.5. v1.15.19 does not carry it into the\n    plan's other passages; that is the R-OBS-SC-2 lane's.",
+  "new": "  - the plan header's pointer to the news `notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md`\n    records on 2026-11-29 (ml#2695): 0.4.3 on PyPI, and R-OBS-SC-3 moved to 0.4.5. v1.15.19 does not carry it into the\n    other passages of `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`, and no session holds that:\n    ml#2697's handoff, the R-OBS-SC-2 lane's newest, does not name the plan (Remaining work, 2)."
+ },
+ {
+  "id": "R2-m4",
+  "severity": "MINOR",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "   - the first Release through a swept publisher: the same sha256 check.\n",
+  "new": "   - the first Release through a swept publisher: the same sha256 check;\n   - the passages of `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md` that still say\n     0.4.3 waits at its `pypi` gate (its header's v1.15.18 bullet, §5's first-Release note) or that R-OBS-SC-3 is 0.4.4:\n     mark them from the 2026-11-29 entries of `notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md`\n     (ml#2695).\n3. **After the merge** (this session's, if it has not done it): n6, the line of the auto-memory file\n   `reference_codeql_unused_global_cascor.md` that says `check_pr_head.bash` \"refuses any checker but `a452db3d...`\"\n   (`grep -n 'refuses any checker' ~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/memory/reference_codeql_unused_global_cascor.md`\n   then prints nothing).\n"
+ },
+ {
+  "id": "R2-m5",
+  "severity": "MINOR",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py",
+  "old": "one independent agent read it (the Validation \"",
+  "new": "one independent agent read it, and a second its corrections (the Validation \""
+ },
+ {
+  "id": "R2-m5",
+  "severity": "MINOR",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "one independent agent read it (the Validation record's v1.15.19 entry).",
+  "new": "one independent agent read it, and a second its corrections (the Validation record's v1.15.19 entry)."
+ },
+ {
+  "id": "R2-m5",
+  "severity": "MINOR",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py",
+  "old": "\" It is archived, \"\n    \"brief, findings and fixes, in \" + _REVIEW + \".\\n\"",
+  "new": "\" A second read the \"\n    \"corrections. Both rounds are archived, briefs, findings and fixes, in \" + _REVIEW + \".\\n\""
+ },
+ {
+  "id": "R2-m5",
+  "severity": "MINOR",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "REVIEW_RESULT It is archived, brief, findings and fixes, in `reports/2026-11-29_fix-pass-12-review/`.",
+  "new": "REVIEW_RESULT A second read the corrections. Both rounds are archived, briefs, findings and fixes, in `reports/2026-11-29_fix-pass-12-review/`."
+ },
+ {
+  "id": "R2-m5",
+  "severity": "MINOR",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py",
+  "old": "+ _REVIEW + \" (brief, findings and fixes);\\n\"",
+  "new": "+ _REVIEW + \" (both rounds' briefs, findings and fixes);\\n\""
+ },
+ {
+  "id": "R2-m5",
+  "severity": "MINOR",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "`reports/2026-11-29_fix-pass-12-review/` (brief, findings and fixes);",
+  "new": "`reports/2026-11-29_fix-pass-12-review/` (both rounds' briefs, findings and fixes);"
+ },
+ {
+  "id": "R2-m5",
+  "severity": "MINOR",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "One independent agent reviewed it: REVIEW_LINE",
+  "new": "Two independent agents reviewed it, the second the corrections: REVIEW_LINE"
+ },
+ {
+  "id": "R2-m5",
+  "severity": "MINOR",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "  - `reports/2026-11-29_fix-pass-12-review/` (`brief.md`, `findings.txt`, `fixes.json`)",
+  "new": "  - `reports/2026-11-29_fix-pass-12-review/` (round 1's `brief.md`, `findings.txt` and `fixes.json`; round 2's `round2_brief.md`, findings and fixes)"
+ },
+ {
+  "id": "R2-m6",
+  "severity": "MINOR",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "## Why this is fix pass 12 and has no review round",
+  "new": "## Why this is fix pass 12, and the open question of a review round"
+ },
+ {
+  "id": "R2-m6",
+  "severity": "MINOR",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "review round; the reply did not give it. **Ask it with the merge approval**: the record's \"no round\" is this session's\n  reading of the stopping rule.",
+  "new": "review round; the reply did not give it. **Ask it with the merge approval**: the \"no round\" of\n  `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md` is this session's reading of the stopping\n  rule. A merge approved without that ruling leaves the question open: carry it to the next handoff."
+ },
+ {
+  "id": "R2-m7",
+  "severity": "MINOR",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "  - plan v1.15.19, written by `util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py` (11 anchored edits):\n    its §5 note \"Fix pass 12, 2026-11-29\", a header bullet, a §6 line for this worktree, a Validation record entry\n    and \"Changed by this plan\".",
+  "new": "  - plan v1.15.19 (`notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`), written by\n    `util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py` (11 anchored edits): its §5 note \"Fix pass 12,\n    2026-11-29\" and a line under gap 16 in \"What remains\", a header bullet and its pointer to ml#2695's news, a §6 line\n    for this worktree, a Validation record entry and \"Changed by this plan\"."
+ },
+ {
+  "id": "R2-m7",
+  "severity": "MINOR",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "- The CodeQL prescreen has no rule",
+  "new": "- The CodeQL prescreen (`util/ad-hoc/2026-10-05_codeql_python_prescreen.py`) has no rule"
+ },
+ {
+  "id": "R2-m7",
+  "severity": "MINOR",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "- **The done-check** prints",
+  "new": "- **The done-check** (`util/ad-hoc/2026-11-26_publish_port_verify_all_mains.bash`) prints"
+ },
+ {
+  "id": "R2-m8",
+  "severity": "MINOR",
+  "file": "util/ad-hoc/2026-11-29_checker_fix_pass_12_equivalence.py",
+  "old": "    except Exception as exc:  # every outcome is compared, an exception's type and words among them\n",
+  "new": "    except (Exception, SystemExit) as exc:  # every outcome is compared, an exception's type and words among them; a\n        # SystemExit too, which would otherwise end this check with the checker's status and no RESULT line\n"
+ },
+ {
+  "id": "R2-m8",
+  "severity": "MINOR",
+  "file": "util/ad-hoc/2026-11-29_checker_fix_pass_12_equivalence.py",
+  "old": "    old_module, new_module = load(old_copy, \"fix_pass_11_checker\"), load(new_copy, \"fix_pass_12_checker\")\n",
+  "new": "    try:\n        old_module, new_module = load(old_copy, \"fix_pass_11_checker\"), load(new_copy, \"fix_pass_12_checker\")\n    except (Exception, SystemExit) as exc:  # a version that cannot be imported, or exits on import, fails the check\n        print(f\"RESULT: FAIL (a checker version did not import: {type(exc).__name__}: {exc})\")\n        return 1\n"
+ },
+ {
+  "id": "R2-n1",
+  "severity": "NIT",
+  "file": "util/ad-hoc/2026-11-29_checker_fix_pass_12_equivalence.py",
+  "old": "    cases =[(name, work / name, False)",
+  "new": "    cases = [(name, work / name, False)"
+ },
+ {
+  "id": "R2-n2",
+  "severity": "NIT",
+  "file": "util/ad-hoc/2026-11-29_checker_fix_pass_12_equivalence.py",
+  "old": "    \"\"\"The cases, built under WORK: (label, path, whether fstat is to report a FIFO). If building fails part way, what\n    was built is cleaned (``clean_cases()``) before the error goes on.\"\"\"\n",
+  "new": "    \"\"\"The cases, built under WORK: (label, path, whether fstat is to report a FIFO). If building stops part way, on an\n    error or a Ctrl-C, what was built is cleaned (``clean_cases()``) before the exception goes on.\"\"\"\n"
+ },
+ {
+  "id": "R2-n2",
+  "severity": "NIT",
+  "file": "util/ad-hoc/2026-11-29_checker_fix_pass_12_equivalence.py",
+  "old": "    except Exception:\n        clean_cases(work)\n        raise\n",
+  "new": "    except (Exception, KeyboardInterrupt):  # a Ctrl-C part way too, or the FIFO and the mode-000 file stay behind\n        clean_cases(work)\n        raise\n"
+ },
+ {
+  "id": "R2-n3",
+  "severity": "NIT",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "analyses?ref=refs/heads/main&per_page=3\" --jq",
+  "new": "analyses?ref=refs/heads/main&per_page=10\" --jq"
+ },
+ {
+  "id": "R2-n3",
+  "severity": "NIT",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "analyses?ref=refs/heads/main&per_page=3\"`).",
+  "new": "analyses?ref=refs/heads/main&per_page=10\"`)."
+ },
+ {
+  "id": "R2-n4",
+  "severity": "NIT",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py",
+  "old": "so gap 16's 0.4.3 half is done; the check of the first Release through a swept publisher is not.",
+  "new": "so the 0.4.3 re-read filed under gap 16 is done; gap 16 itself, which `…REMAINING-TASKS.md` §4 states as the check of the first Release through a swept publisher, is not (that file records the 0.4.3 equality under R14)."
+ },
+ {
+  "id": "R2-n4",
+  "severity": "NIT",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "so gap 16's 0.4.3 half is done; the check of the first Release through a swept publisher is not.",
+  "new": "so the 0.4.3 re-read filed under gap 16 is done; gap 16 itself, which `…REMAINING-TASKS.md` §4 states as the check of the first Release through a swept publisher, is not (that file records the 0.4.3 equality under R14)."
+ },
+ {
+  "id": "R2-n4",
+  "severity": "NIT",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "2. **Unowned session work** (no session holds any of it). Gap 16's 0.4.3 half is done: PyPI serves TestPyPI's files\n   (wheel `4817790d…`, sdist `14c6c7db…`), as ml#2695 records in",
+  "new": "2. **Unowned session work** (no session holds any of it). The 0.4.3 re-read filed under gap 16 is done: PyPI serves\n   TestPyPI's files (wheel `4817790d…`, sdist `14c6c7db…`), as ml#2695 records (R14's row) in"
+ },
+ {
+  "id": "R2-n5",
+  "severity": "NIT",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py",
+  "old": "Only \" + _TNOTE + \"'s \\\"What remains\\\" \"",
+  "new": "Only the \\\"What remains\\\" list of \" + _TNOTE + \", \""
+ },
+ {
+  "id": "R2-n5",
+  "severity": "NIT",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "Only §5, the note on the template sweep's \"What remains\" is marked.",
+  "new": "Only the \"What remains\" list of §5, the note on the template sweep, is marked."
+ },
+ {
+  "id": "R2-n5",
+  "severity": "NIT",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "- **Behaviour**: the done-check (`util/ad-hoc/2026-11-26_publish_port_verify_all_mains.bash`) printed `18 of 18 pass` with each checker at 02:07Z on 2026-11-29 (juniper-ml `main`\n  `8c65939b`), every line equal but the clock's and the checker's. `check_pr_head.bash` passed juniper-cascor-client#207's\n  head with the new pin.",
+  "new": "- **Behaviour**: the done-check (`util/ad-hoc/2026-11-26_publish_port_verify_all_mains.bash`) printed `18 of 18 pass`\n  with each checker at 02:07Z on 2026-11-29 (juniper-ml `main` `8c65939b`), every line equal but the clock's and the\n  checker's. `check_pr_head.bash` passed juniper-cascor-client#207's head with the new pin."
+ },
+ {
+  "id": "R2-n5",
+  "severity": "NIT",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "- **Why nobody saw them**: the CodeQL prescreen (`util/ad-hoc/2026-10-05_codeql_python_prescreen.py`) has no rule for a name read before it is bound, and its\n  unused-local rule judges names, not bindings.",
+  "new": "- **Why nobody saw them**: the CodeQL prescreen (`util/ad-hoc/2026-10-05_codeql_python_prescreen.py`) has no rule\n  for a name read before it is bound, and its unused-local rule judges names, not bindings."
+ },
+ {
+  "id": "R2-n5",
+  "severity": "NIT",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "  uncommitted: the PR is built through the signed-commit API. Its gitignored `tmp/` holds the evidence listed above; keep it until archived.",
+  "new": "  uncommitted: the PR is built through the signed-commit API. Its gitignored `tmp/` holds the evidence listed above;\n  keep it until archived."
+ },
+ {
+  "id": "R2-n5",
+  "severity": "NIT",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md",
+  "old": "- **Changed by juniper-ml#NNNN**: the plan (`notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`); `util/ad-hoc/2026-11-23_publish_port_template_identity.py`,\n",
+  "new": "- **Changed by juniper-ml#NNNN**: the plan (`notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`);\n  `util/ad-hoc/2026-11-23_publish_port_template_identity.py`,\n"
+ },
+ {
+  "id": "R2-n6",
+  "severity": "NIT",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "- **Nothing either file does changed.**",
+  "new": "- **Nothing either file returns, raises, writes or prints changed.**"
+ },
+ {
+  "id": "R2-n6",
+  "severity": "NIT",
+  "file": "tmp/v1_15_19/land/pr_body.md",
+  "old": "- [ ] After the merge: `main`'s analysis reads alerts #1145 and #1144 `fixed`.",
+  "new": "- [ ] After the merge: `main`'s analysis reads alerts #1145 and #1144 `fixed`, and its results two fewer than the merge's first parent's (a smaller drop, or a rise, means a new alert)."
+ }
+]

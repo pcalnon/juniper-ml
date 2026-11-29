@@ -1,0 +1,251 @@
+Fix pass 12 (plan v1.15.19), round 2: independent adversarial review of the CORRECTIONS
+Reviewer: one fresh Opus agent, briefed by reports/2026-11-29_fix-pass-12-review/round2_brief.md. Read 2026-11-29 03:03Z to 03:35Z UTC.
+Scope: the diff between tmp/v1_15_19/as_reviewed/ and the current files (tmp/v1_15_19/review2/*.diff), judged against round 1's
+tmp/v1_15_19/review/findings.txt and the round-2 brief's dispositions. Every new fact was re-derived from its source.
+Bytes reviewed (sha256 prefix, the same at 03:03:43Z and 03:32:27Z): plan 42637306, writer 12922e84, proof 7f5f8fd6, handoff 7463661b,
+check_pr_head.bash 704ccb65, verify_all_mains.bash 823f4d83, PR body dd664856; checker 859a20c7 and probes 9f7e4add (unchanged since
+round 1). The as-reviewed copies equal round 1's recorded hashes (plan e0130d2d, writer f918815b, proof 63b09a49, handoff a07aae71,
+check_pr_head 9261db5e, verify_all_mains 497862f4).
+Format: ID | SEVERITY | where | claim | evidence | proposed fix. Text fixes: tmp/v1_15_19/review2/fixes.json (43 entries). Each `old` occurs
+exactly once in its file as it stands, and the entries of one file apply in order. Tested on copies in tmp/v1_15_19/review2/fixed/
+(tmp/v1_15_19/review2/gen_fixes.out): the fixed writer replayed on HEAD's plan equals the current plan with the plan entries applied,
+byte for byte, its --check exits 0, and lines over 512 stay 28.
+Severity follows round 1's brief and round 1's own calibration: MAJOR = a false fact in the plan, the record, that a reader would act on.
+
+Counts: BLOCKER 0, MAJOR 1, MINOR 8, NIT 6.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-M1 | MAJOR | plan line 1400 (writer :124-127, §5 "Fix pass 12", the bullet "The review's three"); proof docstring :37-40
+| claim: plan: "and it removes each run's FIFO and socket afterwards, so its directories copy with any tool". Proof: "so the run
+directory copies with any tool". This is the m8 disposition, which replaced round 1's "copy with `cp -a`" warning.
+| evidence: clean_cases() removes only `fifo` and `socket`. Every run directory keeps `cases/dangling-link -> nowhere`:
+  find tmp -xtype l -> 34 links, one in each of the 34 run directories at 03:04Z.
+  Copying a cleaned run (tmp/fix-pass-12-equivalence/20261129T030130Z-vk4po_6y; tmp/v1_15_19/review2/copy_test.py, copy_test.out):
+  - cp -a: exit 0;
+  - cp -rL: exit 1, "cp: cannot stat '.../cases/dangling-link': No such file or directory";
+  - rsync -aL: exit 23, "symlink has no referent: .../cases/dangling-link";
+  - shutil.copytree, its defaults: shutil.Error on that one file.
+  No tool was tried before "any tool" was written. The rest of the disposition re-derives: tmp/ holds 0 FIFOs, 0 sockets and 0
+  mode-000 files; all 34 no-permissions files are 0600; no run directory was deleted (24 earlier + the session's 10 = 34).
+| fix: fixes.json R2-M1 (3 entries). The plan (through the writer) says `cp -a` works, a copy that follows links refuses the dangling
+link, and the 24 earlier runs' 72 special files were cleaned the same way (an action on tmp/ evidence no text recorded). The proof's
+docstring says the same, and its garbled sentence is rewritten (R2-n5). Alternative: also unlink `dangling-link` in clean_cases() and
+from the existing runs; then "any tool" holds.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-m1 | MINOR | tmp/v1_15_19/land/pr_body.md:9 and :52
+| claim: ":9 five mutants fail it, and the unchanged control passes"; ":52 [x] Its mutation driver: 6 of 6 as expected (the control
+exits 0, five mutants exit 1)".
+| evidence: M1's restated counts reached the plan (line 1399, "of nine copies run through it, ... eight mutants failed") and the
+handoff (:32-33, "Eight mutants fail it, the review's three among them"), but not the PR body; pr_body.diff touches only :3, :18
+and :20. The driver now lists nine (tmp/v1_15_19/mutate_equivalence.py MUTANTS), and its output reads "mutants as expected: 9 of 9"
+(tmp/v1_15_19/mutate_final.out:35). Reproduced into tmp/v1_15_19/review2/mut/ (mutate_r2.out), leaving the session's mut/ alone. The PR
+body becomes the squash commit's message.
+| fix: fixes.json R2-m1 (2 entries).
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-m2 | MINOR | writer docstring :25-28 (round 1's m2 text, applied verbatim)
+| claim: v1.15.18's --check "also reports three of its insertions pending (the header's status bullets, section 5's template-sweep
+note and the "Modified outside the repository" list)".
+| evidence: the third pending edit is v1.15.18's _OUTSIDE_ANCHOR = "- **Modified outside the repository**:\n", whose _OUTSIDE_NEW is
+its items followed by that heading (util/ad-hoc/2026-11-26_consolidated_plan_v1_15_18_template_sweep.py:671-683).
+  - It inserted the END of the "Created outside the repository" list: plan 2718-2719, under the heading at 2710.
+  - v1.15.19's _OUTSIDE edit inserts 2720-2723, between those items and the heading at 2724.
+  - The check prints the anchor, hence the label; the list is the other one.
+  - v1.15.19's memory edit, at 2754, follows a v1.15.16 item and breaks no insertion.
+  - v1.15.18's --check on a copy of the current plan (tmp/v1_15_19/review2/writer_replay.out): exit 1; 2 REFUSED (Date, Version);
+    3 pending ("- Planning only", "**R-DC-PATCH's branch.**", "- **Modified outside the repository**:"); the copy unchanged.
+  So the count of three, in the docstring and in the handoff, is right.
+| fix: fixes.json R2-m2.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-m3 | MINOR | handoff :37-41 (Done) and Remaining work; plan line 1402 (writer :130)
+| claim: the handoff: "Each was re-checked at its source and applied, except n1, deferred to fix pass 13 (...), and n5".
+| evidence:
+  - n6 is not applied. The memory file still reads "(`check_pr_head.bash` refuses any checker but `a452db3d...`)" (line 459, mtime
+    2026-11-27 00:40:33Z), and the brief says it is applied after the merge. Nothing that lands says so: the handoff's exceptions
+    omit it, and neither its Remaining work nor its "Changed outside the repository" carries it.
+  - n1's deferral is only in the handoff's Done list. The plan, which the handoff calls the authority, says "The next change to the
+    checker, SWEEP items 28 and 29's among them, is fix pass 13." and nothing of n1. The handoff's Remaining work, under SWEEP items
+    28 and 29, does not mention it either.
+| fix: fixes.json R2-m3 (3 entries).
+  - The handoff names n6 among the exceptions, and the fix-pass-13 line of the plan (and the writer) takes n1.
+  - The handoff's new "3. After the merge" item, with a grep that proves n6 done, is in R2-m4's third entry, which replaces the same line.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-m4 | MINOR | handoff :42-44 (new text), its title, its Remaining work
+| claim: "v1.15.19 does not carry it into the plan's other passages; that is the R-OBS-SC-2 lane's".
+| evidence: nothing assigns that work to the lane.
+  - ml#2697 (28758711, 02:43:49Z) is the lane's newest handoff
+    (HANDOFF_2026-11-29_r-obs-sc-2-0-4-3-on-pypi-canopy-847-r21-r22-done-floor-prs-and-0-4-4-profiling-next.md, 129 lines). It never
+    names the plan: grep -i plan finds 0 lines.
+  - origin/main's notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md cites `…DEVELOPMENT-PLAN.md` on
+    68 lines, but none of its tasks is to update the plan: no line matches "update the plan", "next revision" or "mark ... plan".
+  - Precedent points the other way: v1.15.18, this arc's revision, marked the passages that gave 0.4.3 to R-OBS-SC-3 (plan line 49).
+  - Still stale on the plan: line 48 ("whose PyPI job waits at its `pypi` gate") and 1367 ("PyPI has no 0.4.3"). 14 lines name
+    0.4.4, most of them "R-OBS-SC-3 is now juniper-observability 0.4.4"; it is 0.4.5 by the ruling of 2026-11-29 (that note's :274-277).
+  - No handoff carries this work.
+| fix: fixes.json R2-m4 (3 entries): the handoff says no session holds it and lists it under Unowned session work, so the title says
+"four"; the third entry also adds R2-m3's "After the merge" item.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-m5 | MINOR | plan 1395, 2590, 2707 (writer :113, :153-154, :163); PR body :18, :46; handoff :37, :41
+| claim: plan: "one independent agent read it (the Validation record's v1.15.19 entry)", "One independent Opus agent ... It is archived,
+brief, findings and fixes", "its review, ... (brief, findings and fixes)". PR body: "One independent agent reviewed it: REVIEW_LINE",
+"(`brief.md`, `findings.txt`, `fixes.json`)". Handoff: "A second agent checked the corrections (the plan's Validation record)".
+| evidence: reports/2026-11-29_fix-pass-12-review/round2_brief.md exists (6,404 bytes, 03:03Z) and lands in that directory, with this
+round's findings and fixes. The plan's fixed text around REVIEW_RESULT names one agent and one brief. So the handoff cites the
+Validation record for a second agent whose own text does not name it. REVIEW_RESULT and REVIEW_LINE can carry round 2's result, but
+the fixed words beside them contradict it.
+| fix: fixes.json R2-m5 (8 entries); the placeholders stay.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-m6 | MINOR | PR body :15 (heading); handoff :21-25
+| claim: the heading "## Why this is fix pass 12 and has no review round".
+| evidence: M2 made the body under it say the session "reads the stopping rule as asking no round" and that "the Overtoad is asked to
+rule with the merge approval"; the heading still states the conclusion. The answer also has nowhere to land:
+  - the plan says the reading "is put to the Overtoad with the merge approval", and the handoff says "Ask it with the merge approval";
+  - both land with the PR, before any answer, so a merge approved without that ruling leaves the question recorded nowhere.
+| fix: fixes.json R2-m6 (2 entries): the heading names the question as open, and the handoff says to carry it forward if the merge comes
+without a ruling. Put the Overtoad's answer in the PR body before the merge.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-m7 | MINOR | handoff :24, :34-35, :40-44; PR body :10, :22 (Name every document a summary REFERENCES, mandatory)
+| claim: m6 applied.
+| evidence:
+  - Round 1's m6 listed ":29 its §5 note" but gave it no fixes.json entry, and it is still bare: "plan v1.15.19, written by ...
+    (11 anchored edits): its §5 note" (:34-35).
+  - The corrections' own new text adds role references with no filename: "the record's "no round"" (:24), "the brief stays"
+    (:40), "the plan's Validation record" (:41), "the header's pointer" (:42) and "the plan's other passages" (:43-44).
+  - The PR body, under the same rule, still names "The CodeQL prescreen" (:22) and "**The done-check**" (:10) without their files;
+    the handoff now names both.
+| fix: fixes.json R2-m7 (3 entries). The other instances are inside other entries: :24 in R2-m6's, :40-41 in R2-m3's, :42-44 in R2-m4's.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-m8 | MINOR (pre-existing; not introduced by the corrections) | proof :196 (outcome()'s `except Exception`), :262 (load())
+| claim: "Exit status: 0 when both checks pass" (proof); "It is not vacuous" (plan line 1399).
+| evidence: a checker version that raises SystemExit(0) ends the proof with status 0 and no RESULT line, after Part 1 printed
+"statement diff NOT as expected" (tmp/v1_15_19/review2/mutate_r2.py, mutate_r2.out):
+  - X1, `raise SystemExit(0)` first in read_regular(): "exit 0 (want 1) WRONG: (no RESULT line)";
+  - X2, the same at module level: likewise.
+  - A bare sys.exit() would do the same.
+  - The first version has the same hole: outcome() and load() are unchanged. The new try/finally does not mask it, and still cleans:
+    X1's run directory holds no FIFO or socket, and its file is 0600.
+  - Not reachable with the landed bytes: the working tree prints "RESULT: PASS", exit 0. The driver compares exit status with its
+    `want` and would flag such a mutant; a reader of $? alone would not.
+| fix: fixes.json R2-m8 (2 entries): outcome() also catches SystemExit (as a compared outcome), and load() is guarded and prints
+"RESULT: FAIL". Tested on a copy (gen_fixes.out):
+  - the working tree and the control PASS; R1-R3 FAIL;
+  - X1 FAILs ("0 of 13 cases equal"), X2 FAILs ("a checker version did not import: SystemExit: 0"), and X4 (a later docstring line) PASSes;
+  - flake8 F,E9,B,E2 finds 0; the AST pattern scan, the prescreen and the helpers check also find 0.
+  os._exit cannot be caught; only running each version in a subprocess would close that.
+
+-----------------------------------------------------------------------------------------------------------------------
+R2-n1 | NIT | proof :225
+| claim: (style) `cases =[(name, work / name, False) ...`.
+| evidence: introduced when build_cases() was re-indented. flake8 7.3.0 reports "E225 missing whitespace around operator" (225:12); the
+as-reviewed copy has none. util/ is outside every pre-commit Python hook (black, isort and flake8 scope to scripts/ and tests/), so no
+gate fails.
+| fix: fixes.json R2-n1.
+
+R2-n2 | NIT | proof :202-203, :222 (build_cases()'s `except Exception:`)
+| claim: "If building fails part way, what was built is cleaned (``clean_cases()``) before the error goes on."
+| evidence: the in-process harness tmp/v1_15_19/review2/clean_test.py (clean_test.out) breaks the build three ways:
+  - A, the socket's bind raises OSError: cleaned, cwd restored;
+  - B, it raises KeyboardInterrupt, which is not an Exception: `fifo(fifo,0o664)` and `no-permissions(file,0o0)` stay (cleaned by
+    hand afterwards);
+  - C, outcome() raises on the fifth case: cleaned by main()'s finally, which also covers a Ctrl-C in the loop.
+| fix: fixes.json R2-n2 (2 entries): `except (Exception, KeyboardInterrupt):`, plus a matching docstring. It is not BaseException, so
+py/catch-base-exception does not apply. Tested: nothing special is left (gen_fixes.out).
+
+R2-n3 | NIT | handoff :96 (Verification) and :81 (trap)
+| claim: `.../code-scanning/analyses?ref=refs/heads/main&per_page=3` shows the merge commit's analysis and its first parent's.
+| evidence: main gets one analysis per commit (tmp/v1_15_19/review2/main_analyses.out: 12 commits, 12 analyses, all
+/language:python), and two commits landed on 2026-11-29 before 03:00Z (b7940c02, 28758711). Once two more land after the merge, the
+first parent falls off a 3-row page. The API ignores a `sha` filter: both sha queries returned the same 30 rows. So a larger page
+is the remedy. (It shows 7e485e9a at 326 and 26915cbb at 328, as the plan says.)
+| fix: fixes.json R2-n3 (2 entries): per_page=10.
+
+R2-n4 | NIT | plan 1406 (writer :136); handoff :68-69
+| claim: "so gap 16's 0.4.3 half is done" / "Gap 16's 0.4.3 half is done: PyPI serves TestPyPI's files (...), as ml#2695 records".
+| evidence: the facts are true (tmp/v1_15_19/review2/pypi_043.out; GET of run 45739959764):
+  - PyPI's wheel 4817790d... was uploaded 2026-11-27T21:34:02.894883Z, and its sdist 14c6c7db... at 21:34:04.101831Z;
+  - TestPyPI serves the same two sha256;
+  - run 45739959764 completed success, its "Publish to PyPI" at 21:34:07Z.
+  But the "half" is the plan's own framing:
+  - …REMAINING-TASKS.md §4 gap 16 (origin/main :575-577) is only "the first Release through the swept workflows";
+  - 0.4.3 ran the unswept publisher (plan :1366);
+  - ml#2695 records the 0.4.3 equality in R14's row and leaves gap 16 unchanged, so a reader sent to gap 16 finds nothing on 0.4.3.
+| fix: fixes.json R2-n4 (3 entries).
+
+R2-n5 | NIT | proof docstring :37-40; plan 54 (writer :80); handoff :45, :48, :112, :122
+| claim: (wording)
+| evidence:
+  - The proof's new sentence ("Nothing is deleted but the run's FIFO and socket, removed once its cases have run, when its unreadable
+    file is made readable again ...") does not parse, and the re-wrap leaves "``--new-dir DIR`` reads the new bytes" alone on a line.
+    R2-M1's proof entry rewrites it.
+  - The plan's "Only §5, the note on the template sweep's "What remains" is marked" reads as "only §5".
+  - The inline insertions left four prose lines in the handoff of 178, 157, 140 and 183 characters (:45, :48, :112, :122). The file is
+    otherwise wrapped near 120; its other long lines mostly hold a path, a URL or a command.
+  - They also left writer docstring lines of 156 and 129 characters (:17, :22); this is cosmetic, and those lines are left as they are.
+| fix: fixes.json R2-n5 (6 entries).
+
+R2-n6 | NIT | PR body :6, :57
+| claim: "- **Nothing either file does changed.**"; "- [ ] After the merge: `main`'s analysis reads alerts #1145 and #1144 `fixed`."
+| evidence: n9 made the plan say "returns, raises, writes or prints", and m4 added the results-count check to the handoff's
+Verification; the PR body carries neither.
+| fix: fixes.json R2-n6 (2 entries).
+
+-----------------------------------------------------------------------------------------------------------------------
+Verified, no finding (each re-derived from its source):
+- The brief's list holds all 20 of round 1's findings: B1, M1, M2, m1-m8 and n1-n9.
+- B1: the title, the line on the 11-27 handoff, the gate item and the gap-16 item are applied.
+  - The title's "three" matches the Unowned list: SWEEP items 28 and 29, the residuals' wording, and the first swept Release.
+  - The 11-27 handoff's other remaining items still stand: R16, R17, R18 and R41 are open on origin/main's inventory.
+  - The 11th writer edit and the header pointer are in. Their facts re-derive: ml#2695 (b7940c02) records "PyPI serves 0.4.3: the wheel
+    (sha256 `4817790d…`) and the sdist (`14c6c7db…`), TestPyPI's files" and "The profiling release: "0.4.4 now; R-OBS-SC-3 to 0.4.5
+    (Recommended)"" (tmp/v1_15_19/review2/show_2695.out).
+  - Lines 48 and 1367 stay stale by design, under the pointer.
+- M1: EXPECTED[PROBES] names the exact pair, and R1-R3 are in the driver.
+  - I reproduced "9 of 9" in tmp/v1_15_19/review2/mut/.
+  - R1, R2 and R3 each pass the proof's first version, as the plan says: exit 0, "RESULT: PASS"; the as-reviewed copy, run in-process
+    with its ROOT set (first_version_on_r123.out).
+  - The [:80] truncation cannot hide a change to either expected statement: they are 62 and 55 characters, one line each.
+  - My own mutants: X3 (the call bound to `_`) fails; X6 (a function docstring's first line) fails, stricter than it need be.
+- m1: both files read only `__doc__.splitlines()[0]` (checker :1878, probes :521), which is exactly what same_first compares.
+  - Parsing bytes honours a coding cookie: R3 fails.
+  - A latin-1 cookie on the checker passes (X5). Its only non-ASCII bytes are in non-first docstring lines, so nothing observable changes.
+  - A later module docstring line passes (X4).
+- m2: v1.15.18's --check, as in R2-m2, matches the handoff's "exits 1 ... three of its insertions pending".
+- m3: alerts 1144 and 1145 were created at 00:03:10Z and 00:03:26Z, read fixed on refs/pull/2685/merge (b27bef48) and open on main
+  (tmp/v1_15_19/review2/alerts.out); main's analysis of 26915cbb ran at 00:23:10Z, 326 (7e485e9a) -> 328.
+- m4: the expectation is sound, apart from R2-n3.
+- m5: the helpers check, given the four .py files as arguments: "checked 4 file(s): 0 with problems". `--list` takes "a file naming one
+  path per line" (--help), as the new trap says; 1,791 is round 1's count (gates.out).
+- m6, m7, m8, n2, n3, n4, n7, n8 and n9 are applied as stated, except as R2-M1 and R2-m7 say.
+  - n3's full handoff name exists.
+  - n4's two directories exist: tmp/plan-pr/tracked.txt (468,930 bytes), and tmp/publish-port-verify-all-mains/20261127T001810Z/,
+    after the 00:17:32Z merge.
+  - n9's "only docstrings, a comment and line numbers moved" matches git diff 26915cbb: two Changed: lines, read_regular()'s new
+    paragraph, and the probes' one comment.
+- The writer: replayed on HEAD's plan it gives the working tree's plan byte for byte (42637306). A second run and --check report all 11
+  edits already applied, exit 0. Lines over 512 stay 28; the longest changed line is 502.
+- markdownlint v0.42.0 counts are unchanged: plan 24 MD013, handoff 0, PR body MD034 and MD041. List nesting matches the neighbours.
+- The proof's new code:
+  - clean_cases() runs on a build error (A), an error in the loop (C) and a SystemExit in the loop (X1), and touches only its three names;
+  - the try/finally changes no result;
+  - no CodeQL default-suite pattern: an AST scan with a positive control (codeql_patterns.py) finds 0 implicit concatenations in a
+    display, 0 except BaseException, 0 unused or rebound locals; the prescreen and the helpers check find 0; flake8 F,E9,B finds only
+    R2-n1's E225 and the pre-existing C419;
+  - the working tree: "RESULT: PASS (statement diff as expected; 13 of 13 cases equal)", exit 0.
+- n2: bash -n and shellcheck 0.11.0 are clean on both bash files, and want= equals the checker's sha256 (859a20c7...).
+- n1's deferral and n5's decline are sound: any checker edit moves the pin, and reports/ is outside every pre-commit hook. Where they
+  are recorded: R2-m3.
+
+Reviewer's own writes, all under this worktree's tmp/:
+- tmp/v1_15_19/review2/: scripts, outputs, mut/, fixed/, replay/, md/, cleantest/ and copytest/;
+- 37 run directories in tmp/fix-pass-12-equivalence/, from 20261129T031514Z on. The first version's four, and clean_test's
+  interrupted build, were cleaned by hand; tmp/ holds 0 FIFOs, 0 sockets and 0 mode-000 files at the end;
+- bytecode caches tmp/v1_15_19/__pycache__/ and tmp/v1_15_19/as_reviewed/__pycache__/, from importing the session's driver and the
+  first-version proof.
+Nothing tracked was edited, and there was no git write. Network use was GitHub GETs only, plus PyPI's and TestPyPI's JSON (GET).
