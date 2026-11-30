@@ -33,10 +33,12 @@ The Overtoad ruled on part 3's reviews later on 2026-11-29:
    - fix `notes/requirements/id_assignments.yaml` (`catalogue`, `catalogued`) in the closing rescan;
    - do the rescan after part 4.
 
-**Two clarifications were asked on 2026-11-29 and are unanswered.** Part 3 applied the defaults below. If the Overtoad answers otherwise, make the change in the closing rescan PR.
+**The Overtoad answered the two clarifications on 2026-11-30:**
 
-- **The 21 pinned `.txt` copies.** The Overtoad wrote "convert the 21 because question 1, option a was chosen". The 21 are pinned `.txt` archive copies under `reports/`, and option a keeps pinned files, so part 3 kept them.
-- **Comments and docstrings inside fenced code.** Whether ruling 4 reaches them is open. Part 3 converted two such comments (`reports/2026-09-02_canopy-selection-deadlock/laneB1.md:790`, `reports/2026-10-05_recurrence-equities-cv-consensus/laneB2.md:266`).
+- **The 21 pinned `.txt` copies** under `reports/2026-11-23_one-artifact-template-sweep-reviews/`: "the 21 files should be converted and their recorded sha256 values updated". This applies option (b), convert and re-pin, to these 21 only. The 46 pinned Markdown reports and the 3 pinned handoffs stay byte-identical under option (a). Done in part 3's follow-up PR (`docs: American spelling, part 3 follow-up -- ...`): see Completed.
+- **Comments inside fenced code**: "comments inside fenced code blocks in md files should be converted". Part 3 already did (`reports/2026-09-02_canopy-selection-deadlock/laneB1.md:790`, `reports/2026-10-05_recurrence-equities-cv-consensus/laneB2.md:266`); part 4 and the closing rescan do the same.
+
+**RFC 9205 counts as a paper** (the Overtoad, 2026-11-30: "the quote from rfc 9205 should be treated as a quote from a paper and not converted"). The repository holds no copy. `notes/JUNIPER_2026-08-13_JUNIPER-ECOSYSTEM_API-DESIGN-AND-IMPLEMENTATION-PRIMER.md` links it (line 188) and quotes its section 4.6 at line 3738, which keeps `recognise` (row 16 of the decisions file).
 
 ## Completed
 
@@ -61,6 +63,11 @@ The Overtoad ruled on part 3's reviews later on 2026-11-29:
   - `util/ad-hoc/2026-11-30_signed_upload_snapshot.py`;
   - `util/ad-hoc/2026-11-30_pre_push_gate_payload.py`;
   - `util/ad-hoc/2026-11-30_gate_new_token_kinds.py`;
+- **Part 3's follow-up PR** (`docs: American spelling, part 3 follow-up -- ...`), on the first answer above:
+  - **Converted**: the 21 one-artifact `.txt` copies, 43 words, every one read.
+  - **Re-pinned**: each copy's sha256 in `util/ad-hoc/2026-11-26_archive_one_artifact_sweep_reviews.py`. Its new `SOURCE_SHA256_BEFORE_SPELLING` keeps the old values, and the archive's `README.md` is re-rendered with a note. `--check` passes 139 of 139.
+  - **The pinned list** drops to 49 entries.
+  - **The tool** gained `apply --repin` and `converted_already`: a convert row whose conversion the file already holds is done, not stale, so a re-run over a converted area is clean (all of `reports/`: 0 changes, 0 UNDECIDED). 112 hole checks.
   - `util/ad-hoc/2026-11-30_verify_blobs_against_ref.py`.
 
 ## Remaining work
@@ -74,14 +81,14 @@ The Overtoad ruled on part 3's reviews later on 2026-11-29:
    - **24 fence hits for a reader**: 16 in prose fences and 8 in code fences. Read each:
      - juniper-ml prose inside a fence converts, as part 3's did;
      - quoted tool output keeps;
-     - in code, only comments and docstrings convert (ruling 4, and the second clarification above).
+     - in code, only comments and docstrings convert (ruling 4, and the Overtoad's answer on comments in fenced code).
    - **ALL-CAPS words kept only inside a joined label**: `BEHAVIOUR`, `CANCELLED`, `CHARACTERISATION`, `EQUALISE`, `JUDGEMENT`, `MITRE`. Read each.
    - **3 pinned handoffs** withhold 8 hits. Before the part, re-run `util/ad-hoc/2026-11-30_british_spelling_sweep_build_pinned.py GB_DICT OUT prompts` on the UNCONVERTED tree, and add any new entries to the list. On 2026-11-30 it found the same 3. `apply` refuses an unlisted pinned file anyway.
 2. **Closing rescan PR** (every area):
    - residue in documents written after their part landed;
-   - parts 1 and 2's kept quotations, re-read under ruling 4: comments, docstrings and other repositories' documents (such as the juniper-k8s primer) now convert. Whether RFC 9205 counts as a "paper" is open: ask the Overtoad;
+   - parts 1 and 2's kept quotations, re-read under ruling 4: comments, docstrings and other repositories' documents (such as the juniper-k8s primer) now convert. Row 18 of the decisions file, for example, keeps a `behaviour` quoted from a juniper-cascor-client docstring. RFC 9205's quotation keeps (above);
+   - comments in fenced code in parts 1 and 2's areas, such as the API primer's code at lines 2773, 8480 and 8488;
    - `notes/requirements/id_assignments.yaml`: `catalogue` (about line 2550) and `catalogued` (about line 21343). Check `tests/test_requirements_consolidate.py` first;
-   - the two clarifications above, if answered;
    - the five shapes the tool's docstring records as still open. None changed a decision on 2026-11-29; re-check with `util/ad-hoc/2026-11-30_british_spelling_sweep_open_shapes_census.py`.
 
 ## Per-part procedure (what part 3 did)

@@ -97,7 +97,7 @@ R6  NIT  commit 0e042e85, its body
     - juniper-ci-tools 0.9.1 documents the form `Allow-Symbol-Loss: <qualified.symbol>[, ...]`
       (juniper_ci_tools/symbol_loss_check.py:40).
     - CI's screen printed "findings=2 fail=0 by_verdict={'WAIVED': 2}" (Sequence Safety job 139647775821).
-    - main-verify, which honours only the trailer, will see the same text in a squash body (the repo's
+    - main-verify, which honors only the trailer, will see the same text in a squash body (the repo's
       squash_merge_commit_message is COMMIT_MESSAGES).
   Fix: none needed here. Use one line per symbol in the later ports.
 
@@ -178,7 +178,7 @@ TEMPLATE FIDELITY
   - Item 12, the rc*/hf* note: both environments' tag policies do admit rc* and hf* (read with a GET).
   - Item 2: not applicable to a single-package publisher.
   - The witness, env and permissions comments are cascor's.
-- Kept behaviour:
+- Kept behavior:
   - the build commands and setup-python 3.12;
   - the triggers: release published, and workflow_dispatch with its one boolean input; still no push: tags;
   - both environments.
@@ -212,7 +212,7 @@ TESTS (JuniperCascor1, Python 3.14.7, on the fetched head, with ci.yml's --timeo
   - "Re-run all jobs" with a failed attempt 2 is refused;
   - artifact present gives run-id;
   - artifact expired gives the warning and an empty run-id.
-  Beyond those: a cancelled upload, an unfinished install check, a skipped build, either listing order, two pages, an
+  Beyond those: a canceled upload, an unfinished install check, a skipped build, either listing order, two pages, an
   older run behind a newer failed one, no testpypi job, and an API failure at each of the three requests.
 - C's rehearsal runs both ways.
 - Removed tests:
@@ -245,7 +245,7 @@ X8 | A | the install job `needs: build` (it runs beside the TestPyPI upload, bef
 X9 | E | the TestPyPI upload's `repository-url` points at PyPI's upload URL | TestWiring::test_the_testpypi_job_checks_the_dist_uploads_then_checks_testpypi_before_the_install_check | - | FAIL
 X10 | E | `Verify TestPyPI still serves exactly these files` moved AFTER `Publish to PyPI` | TestWiring::test_the_pypi_job_rechecks_testpypi_before_its_upload_and_pypi_after | - | FAIL
 X11 | E | the TestPyPI job's `Verify TestPyPI serves exactly these files` dropped | TestWiring::test_the_testpypi_job_checks_the_dist_uploads_then_checks_testpypi_before_the_install_check | - | FAIL
-X12 | B | find step: a TestPyPI job counts unless it FAILED (`!= "success"` -> `== "failure"`: cancelled, skipped, unfinished pass) | TestTemplate::test_every_template_block_is_juniper_cascors_byte_for_byte | TestFindReleaseRun::test_a_release_run_whose_testpypi_jobs_did_not_both_pass_is_refused[the-upload-was-cancelled] | FAIL
+X12 | B | find step: a TestPyPI job counts unless it FAILED (`!= "success"` -> `== "failure"`: canceled, skipped, unfinished pass) | TestTemplate::test_every_template_block_is_juniper_cascors_byte_for_byte | TestFindReleaseRun::test_a_release_run_whose_testpypi_jobs_did_not_both_pass_is_refused[the-upload-was-cancelled] | FAIL
 X13 | B | find step: the jobs listing stops after page 1 | TestTemplate::test_every_template_block_is_juniper_cascors_byte_for_byte | TestFindReleaseRun::test_the_latest_attempt_is_read_across_every_page_of_the_listing | FAIL
 X14 | A/R4-5 | package check passes on any spec (`0 if origin` -> `0 if spec`: a bare namespace directory passes) | TestInstallCheckJob::test_the_install_step_runs_exactly_its_commands | TestInstallCheckScript::test_the_package_check_fails_for_a_wheel_without_the_package_even_optimized[bare-directory-plain] | FAIL
 X15 | E | upload-artifact `if-no-files-found: error` -> `warn` | TestWiring::test_one_artifact_carries_the_dist_and_sha256sums_and_outlives_the_pypi_gate | - | FAIL
