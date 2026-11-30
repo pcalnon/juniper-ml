@@ -341,10 +341,26 @@ class WorkerCoordinator:
         whatever the injected :class:`WorkerTaskProtocol` knows how to encode (cascor packs the
         candidate config + a reference to the shared round tensors).
 
+        A new round drops every task of the previous one, finished or not, so none of them can be
+        dispatched again or have a result accepted in this round: a late copy of a previous round's
+        result is then ``Result for unknown task``. Each worker still holding an unfinished task of
+        the previous round is named before the drop and released after it, with
+        ``complete_task(..., success=False)`` (the task was abandoned at the round boundary, not
+        completed), so the registry does not keep it busy for a task nothing tracks any more. This is
+        juniper-cascor's round-boundary clear (its 0.8.0).
+
         Returns:
             The list of generated ``task_id`` strings, in submission order.
         """
         with self._lock:
+            # Capture the workers holding an unfinished task of the previous round BEFORE the maps are
+            # dropped; afterwards nothing would name them.
+            busy_worker_ids = [task.assigned_worker_id for task in self._pending_tasks.values() if task.assigned_worker_id is not None and not task.completed]
+            self._pending_tasks.clear()
+            self._unassigned_tasks.clear()
+            for stale_worker_id in busy_worker_ids:
+                self._registry.complete_task(stale_worker_id, success=False)
+
             self._current_round_id = round_id
             self._current_round_task_count = len(payloads)
             self._results_ready.clear()
@@ -414,6 +430,18 @@ class WorkerCoordinator:
             task = self._pending_tasks.get(task_id)
             if task is None:
                 logger.warning("Result for unknown task %s from worker %s -- rejected", task_id, worker_id)
+                return False
+
+            # Stale-round defense: a task of another round never counts toward this one, even if its
+            # entry lingered in ``_pending_tasks``. Complements the clear in ``submit_tasks``.
+            if self._current_round_id is not None and task.round_id != self._current_round_id:
+                logger.warning(
+                    "Result for stale-round task %s (task round %s, current %s) from worker %s -- rejected",
+                    task_id,
+                    task.round_id,
+                    self._current_round_id,
+                    worker_id,
+                )
                 return False
 
             # Ownership: only the assigned worker may submit a result. Reject before parse so a
@@ -527,10 +555,12 @@ class WorkerCoordinator:
             return len(self._unassigned_tasks) > 0
 
     def pending_tasks_count(self) -> int:
-        """The current number of pending (in-flight) tasks.
+        """The number of tasks the coordinator tracks for the current round.
 
-        Counts every task in :attr:`_pending_tasks` regardless of round / status / assignment
-        (unassigned + dispatched-but-not-yet-completed). Wired into step-3a's
+        Counts every task in :attr:`_pending_tasks`: the current round's unassigned, dispatched and
+        completed tasks alike, since a completed task stays tracked until the next
+        :meth:`submit_tasks` or :meth:`cancel_round`. A new round drops the previous round's tasks,
+        so the count does not grow from round to round. Wired into step-3a's
         :class:`~juniper_service_core.workers.metrics.WorkerRegistryCollector` via its
         ``pending_tasks_source`` callable so the pending-tasks gauge updates on every scrape.
         """
