@@ -99,7 +99,7 @@ Verbatim final reports of the lanes that reviewed juniper-canopy branch fix/idle
 - Finding 1 live: I did not drive a browser, so the rebuild path is established from source and the layout probe only.
 - CI on the eventual signed commit. `89dc8be0` is unsigned (`%G?`=N).
 - How GitHub will reformat the squash trailer. The screens read the trailer by regex, so a split is expected to be harmless.
-- Dash 4.4.1, the locked version, for the id-less behaviour.
+- Dash 4.4.1, the locked version, for the id-less behavior.
 - Whether node is present on CI runners.
 
 **SECRETS/PII:** No environment variables, tokens or credentials printed or sent. The commit's author email appeared in local git output only.
@@ -139,7 +139,7 @@ No repo was changed. Scratch work is in `…/scratchpad/laneC_r3fix.JuqKSY/`.
 3. **MINOR: a survivor in `docs/USER_MANUAL.md:669-670`.**
    - Quote: "Weight norms — per-unit weight-norm traces, revealed only while a snapshot replay streams weight samples".
    - It is the same claim as the corrected `:764`, reworded, so the "streamed during playback" grep misses it.
-   - It matters because the ledger rates F-CANOPY-057 P2 "because the canopy follow-up corrects the docs that promised the stream … Until that merges, the manual documents a behaviour that does not exist" (`:8933-8935`).
+   - It matters because the ledger rates F-CANOPY-057 P2 "because the canopy follow-up corrects the docs that promised the stream … Until that merges, the manual documents a behavior that does not exist" (`:8933-8935`).
    - **Fix:** append "; none do today (see Replay Tab)".
    - **Changes a disposition:** possibly, the ledger's P2 rationale. Number: no. Action: a one-line edit.
 
@@ -196,7 +196,7 @@ No repo was changed. Scratch work is in `…/scratchpad/laneC_r3fix.JuqKSY/`.
 - **The model-select path (round 1's #1).**
   - A successful select always writes `model-class-store` (`dashboard_manager.py:3482`).
   - The renderer re-triggers on every write, with no equality check (`dash_renderer.dev.js:2502-2505`).
-  - `suppress_cascade_tabs` (`:2735-2742`) rebuilds through `_all_visualization_tabs` (`:2604`). That re-creates the session Store (`data=None`, serialised as explicit null), the buffer (`[]`) and the drain (`disabled=True`) at `replay_player_panel.py:124`, `:141` and `:146`.
+  - `suppress_cascade_tabs` (`:2735-2742`) rebuilds through `_all_visualization_tabs` (`:2604`). That re-creates the session Store (`data=None`, serialized as explicit null), the buffer (`[]`) and the drain (`disabled=True`) at `replay_player_panel.py:124`, `:141` and `:146`.
   - `Store.react.js` adopts an explicit null whether React re-mounts or reuses the instance.
   - A new chunk re-runs the gate (`prevent_initial_call=False`, `:598`; `dash_renderer.dev.js:6966-6978`).
 - **No other path clears the session or resets the drain.**
@@ -240,7 +240,7 @@ No repo was changed. Scratch work is in `…/scratchpad/laneC_r3fix.JuqKSY/`.
 
 *agent `a06614151069df962` · round 1 · last-assistant-text (not resumed) · 8077 chars*
 
-**VERDICT: MERGE-WITH-FIXES.** The code and tests hold up: 13 passed, 8 of 8 mutants caught, and the head test file gives 7 failed / 6 passed against the parent. The problems are in the text. The correction pass added one false mechanism and one false location to the squash body and the FAQ. It also generalised a test claim past what the test pins, and left round 2's finding 1 unanswered. Line numbers are at `2f2bc203`.
+**VERDICT: MERGE-WITH-FIXES.** The code and tests hold up: 13 passed, 8 of 8 mutants caught, and the head test file gives 7 failed / 6 passed against the parent. The problems are in the text. The correction pass added one false mechanism and one false location to the squash body and the FAQ. It also generalized a test claim past what the test pins, and left round 2's finding 1 unanswered. Line numbers are at `2f2bc203`.
 
 **FINDINGS**
 
@@ -641,7 +641,7 @@ WHAT YOU COULD NOT CHECK
 
 - `tests/ui/test_ws_silent_poll_liveness.py` is forbidden to run, so "350 passed" matches by count only.
 - "Pinned pre-commit clean": not run, because my extract is not a git repo and the worktree is read-only.
-- There was no live cascor, so the Reset behaviour and the network swap come from reading source, not from a run.
+- There was no live cascor, so the Reset behavior and the network swap come from reading source, not from a run.
 - The census was run at the merge parent 05f2dfc2, not at #676's original base.
 
 SECRETS/PII: I printed no environment variables, tokens or credential files. I requested no email field from GitHub, and used no `git cat-file commit` and no `%GS`, `%ae` or `%ce` formats. The `%B` bodies I was told to read, and the `git interpret-trailers --parse` output, show only the `Co-Authored-By` bot address `noreply@anthropic.com`, not the owner's. No slip. No repo file was changed; all scratch work stayed in `mktemp -d` extracts under the session scratchpad.
