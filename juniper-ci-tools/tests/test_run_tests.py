@@ -865,6 +865,17 @@ def needs_git() -> None:
         pytest.skip("git is not installed")
 
 
+def engine_minor_range() -> str:
+    """The running engine's minor range: where a juniper-ci-tools pin without the engine is told to move."""
+    major, minor = rt.ENGINE_VERSION.split(".")[:2]
+    return f"juniper-ci-tools>={major}.{minor}.0,<{major}.{int(minor) + 1}.0"
+
+
+def no_engine_note() -> str:
+    """What the engine says of a juniper-ci-tools pin below 0.10.0 (no release in it has run_tests)."""
+    return f"the workflow pins a range with no run_tests engine (this engine is {rt.ENGINE_VERSION}): move the pin to {engine_minor_range()}"
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # The public API
 # ---------------------------------------------------------------------------------------------------------------
@@ -950,6 +961,18 @@ def test_expand_substitutes_what_the_workflow_sets() -> None:
         assert rt.expand(line, env) == line, line
 
 
+def test_expand_inside_double_quotes_takes_any_value_bash_reads_literally() -> None:
+    env = {"PIN": "juniper-ci-tools>=0.9.0,<0.11.0", "SPACED": "a b", "QUOTE": 'say "hi"', "DOLLAR": "a$b", "TICK": "a`b`", "SLASH": "a\\b", "LINES": "a\nb", "FLOOR": "80"}
+    assert rt.expand('pip install "${PIN}"', env) == 'pip install "juniper-ci-tools>=0.9.0,<0.11.0"', "canopy's CI_TOOLS_PIN shape"
+    assert rt.expand('pip install "$PIN" x', env) == 'pip install "juniper-ci-tools>=0.9.0,<0.11.0" x'
+    assert rt.expand('x "${{ env.PIN }}" "$SPACED"', env) == 'x "juniper-ci-tools>=0.9.0,<0.11.0" "a b"'
+    assert rt.split_command(rt.expand('pip install "$PIN"', env), "t") == ["pip", "install", "juniper-ci-tools>=0.9.0,<0.11.0"]
+    for line in ('x "$QUOTE"', 'x "$DOLLAR"', 'x "$TICK"', 'x "$SLASH"', 'x "$LINES"', "x $PIN", "x '$PIN'", "x ${{ env.PIN }}"):
+        assert rt.expand(line, env) == line, line
+    assert rt.expand("x '${{ env.FLOOR }}'", env) == "x '80'", "CI substitutes an expression inside single quotes too"
+    assert rt.expand("x \\${{ env.FLOOR }}", env) == "x \\80", "and after a backslash, which then escapes the value"
+
+
 def test_env_blocks_layer_and_hide_what_only_ci_knows() -> None:
     block = rt.env_block({"A": "1", "B": "${{ env.A }}-x", "C": "${{ secrets.T }}", "D": True, "E": 80, "F": "${{ env.UNSET }}", "G": None}, {"A": "0"})
     assert block == {"A": "1", "B": "0-x", "C": None, "D": "true", "E": "80", "F": "", "G": ""}
@@ -967,6 +990,38 @@ def test_pip_install_arguments_and_fallbacks() -> None:
     assert len(rt.install_parts(rt.split_command('pip install -U pip && pip install -e ".[test]"', "t"))) == 2
     assert rt.requirement_name("Juniper_CI.Tools>=0.9") == "juniper-ci-tools"
     assert rt.requirement_name(">=1") == ">=1"
+
+
+def test_a_requirements_file_is_read_as_pip_reads_it(scratch: Path) -> None:
+    (scratch / "nested").mkdir()
+    (scratch / "reqs.txt").write_text(
+        textwrap.dedent(
+            """\
+            # a comment line
+            numpy>=2.0  # a trailing comment
+            pytest>=8.0 \\
+                --hash=sha256:0123abcd
+            -r nested/more.txt
+            --requirement=nested/more.txt
+            -c constraints.txt
+            -e ./local
+            --index-url https://example.invalid/simple
+
+            requests>=2.0; python_version >= "3.8"
+            \\
+            # a comment after a continuation: no requirement
+            """
+        )
+    )
+    (scratch / "nested" / "more.txt").write_text("pyyaml>=6.0\n-r ../reqs.txt\n-rgone.txt\n")
+    assert rt._requirements_file(scratch / "reqs.txt") == ["numpy>=2.0", "pytest>=8.0", "pyyaml>=6.0", 'requests>=2.0; python_version >= "3.8"'], "each file once, nested ones relative to the file, options ignored"
+    assert rt._requirements_file(scratch / "missing.txt") == [], "CI may write the file in an earlier step"
+    (scratch / "binary.txt").write_bytes(b"\xff\xfe\x00")
+    assert rt._requirements_file(scratch / "binary.txt") == []
+    for args in (["-r", "reqs.txt"], ["--requirement", "reqs.txt"], ["--requirement=reqs.txt"], ["-rreqs.txt"]):
+        assert rt.parse_pip_install([*args, "wheel"], scratch)[0] == ["numpy>=2.0", "pytest>=8.0", "pyyaml>=6.0", 'requests>=2.0; python_version >= "3.8"', "wheel"], args
+        assert rt.parse_pip_install([*args, "wheel"])[0] == ["wheel"], "without the step's directory the file is skipped, as before"
+    assert rt.parse_pip_install(["-r"], scratch) == ([], [])
 
 
 def test_local_paths_are_not_requirements() -> None:
@@ -995,6 +1050,100 @@ def test_editable_targets_projects_and_packages(scratch: Path) -> None:
     assert rt.import_packages(scratch / "missing") == {}
 
 
+def test_an_extra_that_names_the_package_pulls_in_its_extras(scratch: Path) -> None:
+    (scratch / "pyproject.toml").write_text(
+        textwrap.dedent(
+            """\
+            [project]
+            name = "Juniper_Demo"
+            dependencies = ["a"]
+            [project.optional-dependencies]
+            test = ["b"]
+            api = ["c"]
+            all = ["juniper-demo[api,test]"]
+            Dev = ["JUNIPER.DEMO[all]", "d"]
+            loop = ["juniper-demo[loop,test]"]
+            plain = ["juniper-demo", "e"]
+            """
+        )
+    )
+    assert rt.project_requirements(scratch, ["all"]) == ("Juniper_Demo", ["a", "c", "b"]), "juniper-data's all = ['juniper-data[...,test]']"
+    assert rt.project_requirements(scratch, ["dev"]) == ("Juniper_Demo", ["a", "d", "c", "b"]), "recursively, by normalized name and extra"
+    assert rt.project_requirements(scratch, ["Dev"]) == rt.project_requirements(scratch, ["dev"]), "an install's extra is normalized as pip normalizes it"
+    assert rt.project_requirements(scratch, ["loop", "test"]) == ("Juniper_Demo", ["a", "b"]), "each extra once: a cycle ends"
+    assert rt.project_requirements(scratch, ["plain"]) == ("Juniper_Demo", ["a", "juniper-demo", "e"]), "a self-reference without extras is the package itself"
+
+
+def test_a_symlink_to_a_package_already_found_is_not_a_second_package(scratch: Path) -> None:
+    root = scratch / "root"
+    for name in ("juniper_data", "zpkg"):
+        (root / name).mkdir(parents=True)
+        (root / name / "__init__.py").write_text("")
+    outside = scratch / "elsewhere" / "extpkg"
+    outside.mkdir(parents=True)
+    (outside / "__init__.py").write_text("")
+    try:
+        (root / "src").symlink_to("juniper_data")  # juniper-data's src -> juniper_data
+        (root / "a_link").symlink_to("zpkg")  # sorts before the package it points at
+        (root / "ext").symlink_to(outside)
+        (root / "ext2").symlink_to(outside)
+    except OSError:
+        pytest.skip("no symlinks on this filesystem")
+    assert rt.import_packages(root) == {"ext": root / "ext", "juniper_data": root / "juniper_data", "zpkg": root / "zpkg"}, "a link to a package found is skipped; a link to another package counts once"
+
+
+def test_a_requirement_the_engine_neither_checks_nor_offers(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert rt._withheld("torch==${TORCH_VERSION}") == ("unchecked", "it names ${TORCH_VERSION}, a value only CI knows"), "the worker's pin: never a vacuous ok"
+    assert rt._withheld("torch==$V+cpu") == ("unchecked", "it names $V, a value only CI knows")
+    assert rt._withheld("pkg==${{ matrix.v }}.${A}") == ("unchecked", "it names ${{ matrix.v }}, ${A}, values only CI knows")
+    assert rt._withheld("pkg==1.$") == ("unchecked", "it names $, a value only CI knows")
+    assert rt._withheld("numpy>=2") is None
+    monkeypatch.setattr(rt, "ENGINE_VERSION", "0.10.0")
+    no_engine = "the workflow pins a range with no run_tests engine (this engine is 0.10.0): move the pin to juniper-ci-tools>=0.10.0,<0.11.0"
+    for requirement in ("juniper-ci-tools>=0.9.0,<0.10.0", "juniper_ci_tools<0.10", "juniper-ci-tools==0.9.1", "juniper-ci-tools~=0.9.0", "juniper-ci-tools==0.9.*", "juniper-ci-tools<=0.9.9", "Juniper-CI-Tools[x] >=0.9.0, <0.10.0", "juniper-ci-tools>=0.9.0,<0.10.0; python_version >= '3.11'"):
+        assert rt._engine_pin_note(requirement) == no_engine, requirement
+        assert rt._withheld(requirement) == ("pinned", no_engine), requirement
+    for requirement in ("juniper-ci-tools>=0.11.0", "juniper-ci-tools>0.10.0", "juniper-ci-tools==0.10.1", "juniper-ci-tools~=0.10.1", "juniper-ci-tools==0.11.*", "juniper-ci-tools>=0.10.0,!=0.10.0"):
+        assert rt._engine_pin_note(requirement) == "" and rt._withheld(requirement) is None, f"{requirement}: newer releases only, so installing it upgrades the engine"
+    either = "the workflow pins a range that excludes this engine (0.10.0) and admits older and newer releases, so pip may install an older one: install a newer release it admits"
+    for requirement in ("juniper-ci-tools!=0.10.0", "juniper-ci-tools!=0.10.*"):
+        assert rt._withheld(requirement) == ("pinned", either), f"{requirement}: pip takes the newest release the index holds, which may be older"
+    for requirement in ("juniper-ci-tools", "juniper-ci-tools>=0.10.0,<0.11.0", "juniper-ci-tools>=0.9.0,<0.11.0", "juniper-ci-tools~=0.10", "juniper-ci-tools==0.10.*", "juniper-ci-tools (>=0.9,<0.11)", "juniper-ci-tools===0.9.0", "juniper-ci-tools>=0.10.0rc1", "juniper-ci-tools~=1", "juniper-ci-tools @ https://example.invalid/x.whl", "other-tools<0.10.0", "juniper-ci-tools-extra<0.10.0"):
+        assert rt._engine_pin_note(requirement) == "", requirement
+    monkeypatch.setattr(rt, "ENGINE_VERSION", "0.10.1")
+    assert rt._engine_pin_note("juniper-ci-tools<0.10.1") == "the workflow pins a range that excludes this engine (0.10.1): move the pin to juniper-ci-tools>=0.10.0,<0.11.0", "0.10.0 has run_tests: excluded, not engine-less"
+    older = "the workflow pins a range that excludes this engine (0.10.1): move the pin to juniper-ci-tools>=0.10.0,<0.11.0"
+    for requirement in ("juniper-ci-tools>=0.10.0,<0.10.1", "juniper-ci-tools==0.10.0", "juniper-ci-tools<=0.10.1,!=0.10.1"):
+        assert rt._engine_pin_note(requirement) == older, f"{requirement}: older releases only, so installing it downgrades the engine"
+    for requirement in ("juniper-ci-tools>=0.9.0,<0.10.0", "juniper-ci-tools>=0.11,<0.10"):
+        assert rt._engine_pin_note(requirement) == "the workflow pins a range with no run_tests engine (this engine is 0.10.1): move the pin to juniper-ci-tools>=0.10.0,<0.11.0", f"{requirement}: nothing at or above the engine"
+    for requirement in ("juniper-ci-tools>=0.11.0,<0.12.0", "juniper-ci-tools==0.11.2", "juniper-ci-tools>0.10.1", "juniper-ci-tools>=0.10.1,!=0.10.1", "juniper-ci-tools~=0.10.2", "juniper-ci-tools==0.10.1.1"):
+        assert rt._engine_pin_note(requirement) == "", f"{requirement}: newer releases only, so installing it upgrades the engine"
+    either = "the workflow pins a range that excludes this engine (0.10.1) and admits older and newer releases, so pip may install an older one: install a newer release it admits"
+    for requirement in ("juniper-ci-tools>=0.10.0,!=0.10.1,<0.11.0", "juniper-ci-tools!=0.10.1", "juniper-ci-tools!=0.10.*", "juniper-ci-tools>0.10.0.99,!=0.10.1"):
+        assert rt._engine_pin_note(requirement) == either, f"{requirement}: a hole around the engine is not moved, and not offered"
+    monkeypatch.setattr(rt, "ENGINE_VERSION", "0.11.2")
+    assert rt._engine_pin_note("juniper-ci-tools>=0.10.0,<0.11.0").endswith(": move the pin to juniper-ci-tools>=0.11.0,<0.12.0"), "the running engine's own minor range"
+    for version in ("unknown", "0.10.1.dev0", "0.10.0+local"):
+        monkeypatch.setattr(rt, "ENGINE_VERSION", version)
+        assert rt._engine_pin_note("juniper-ci-tools>=0.9.0,<0.10.0") == "", f"an engine version the check cannot read ({version}) judges nothing"
+
+
+def test_a_job_that_checks_this_repo_out_under_a_path() -> None:
+    checkout = Path("/checkout")
+    assert rt._own_checkout_path({"steps": [{"uses": "actions/checkout@v4", "with": {"path": "./juniper-harcot/"}}]}) == "juniper-harcot"
+    sibling_first = {"steps": ["not a step", {"uses": "actions/setup-python@v5"}, {"uses": "actions/checkout@v4", "with": {"repository": "pcalnon/juniper-ml", "path": "juniper-ml"}}, {"uses": "actions/checkout@v4", "with": {"path": "here"}}]}
+    assert rt._own_checkout_path(sibling_first, "juniper-harcot") == "here", "the sibling's checkout is not this repo's"
+    assert rt._own_checkout_path({"steps": [{"uses": "actions/checkout@v4", "with": {"repository": "${{  github.repository }}", "path": "p"}}]}) == "p"
+    assert rt._own_checkout_path({"steps": [{"uses": "actions/checkout@v4", "with": {"repository": "pcalnon/Juniper_Harcot", "path": "h"}}]}, "juniper-harcot") == "h", "a repository: naming this repo is this repo"
+    for job in ({"steps": [{"uses": "actions/checkout@v4"}]}, {"steps": [{"uses": "actions/checkout@v4", "with": "not a mapping"}]}, {"steps": [{"uses": "actions/checkout@v4", "with": {"repository": "pcalnon/juniper-ml", "path": "juniper-ml"}}]}, {}, "not a job"):
+        assert rt._own_checkout_path(job, "juniper-harcot") == "", job
+    assert rt._work_dir(checkout, "juniper-harcot", "juniper-harcot") == checkout
+    assert rt._work_dir(checkout, "./juniper-harcot/sub", "juniper-harcot") == checkout / "sub"
+    assert rt._work_dir(checkout, "juniper-harcot-other", "juniper-harcot") == checkout / "juniper-harcot-other", "a path boundary, not a prefix"
+    assert rt._work_dir(checkout, "", "juniper-harcot") == checkout and rt._work_dir(checkout, "sub", "") == checkout / "sub"
+
+
 def test_load_workflow_refuses_what_is_no_workflow(scratch: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     path = scratch / "w.yml"
     path.write_text("- a list\n")
@@ -1017,6 +1166,28 @@ def test_the_rc_capture_rule() -> None:
     assert rt.exit_rule(["python -m pytest"], "t") == (["python -m pytest"], ())
     for lines in (["pytest", "rc=$?", "exit $rc"], ["pytest", "status=$?", 'if [ "$rc" = "5" ]; then', "exit 0", "fi", 'exit "$rc"'], ["pytest", *tail, "echo after"], ["pytest || rc=$?", 'exit "$rc"'], ["rc=$?"]):
         with pytest.raises(rt.UsageError, match="captures an exit code"):
+            rt.exit_rule(lines, "t")
+
+
+def test_the_initialised_rc_capture_rule() -> None:
+    """juniper-data's slow-tests shape: rc=0; CMD || rc=$?; blocks that report or exit 0; exit "${rc}"."""
+    data = ["rc=0", 'python -m pytest -m "slow" --verbose --timeout=600 || rc=$?', 'if [ "${rc}" -eq 5 ]; then', "fi", 'exit "${rc}"']
+    assert rt.exit_rule(data, "t") == (['python -m pytest -m "slow" --verbose --timeout=600'], ()), "a block that only reports accepts nothing: exit 5 fails, as in CI"
+    mixed = ["rc=0", "pytest -q || rc=$?", 'if [ "$rc" -eq 5 ]; then', "exit 0", "fi", "if [[ $rc == 2 ]]; then", "fi", "exit $rc"]
+    assert rt.exit_rule(mixed, "t") == (["pytest -q"], (5,))
+    assert rt.exit_rule(["rc=0", "pytest -q || rc=$?", 'exit "$rc"'], "t") == (["pytest -q"], ())
+    assert rt.exit_rule(["status=0", 'pytest -k "a  b"   ||   status=$?', 'exit "${status}"'], "t") == (['pytest -k "a  b"'], ()), "the command is the line as written, before the capture"
+    for lines in (
+        ["pytest", "rc=$?", 'if [ "$rc" -eq 5 ]; then', "fi", 'exit "$rc"'],  # the uninitialised shape reads exit-0 blocks only
+        ["pytest", "rc=$?", 'if [ "$rc" -eq 2 ]; then', "fi", 'if [ "$rc" -eq 5 ]; then', "exit 0", "fi", 'exit "$rc"'],
+        ["rc=0", "pytest || status=$?", 'exit "$status"'],  # captured into another variable than the one set
+        ["rc=0", "pytest || rc=$?", 'if [ "$other" -eq 5 ]; then', "fi", 'exit "$rc"'],
+        ["rc=0", "pytest || rc=$?", 'exit "$rc"', "echo after"],
+        ["rc=0", "pytest", "rc=$?", 'exit "$rc"'],
+        ["rc=1", "pytest || rc=$?", 'exit "$rc"'],
+        ["rc=0", "pytest || rc=$?", 'if [ "$rc" -eq 5 ]; then', 'exit "$rc"'],
+    ):
+        with pytest.raises(rt.UsageError, match="or: rc=0; the command"):
             rt.exit_rule(lines, "t")
 
 
@@ -1071,6 +1242,15 @@ def test_events_and_steps_for_other_events() -> None:
     assert rt.other_event_only({"if": "github.event_name == 'repository_dispatch'"}) == "repository_dispatch"
     for condition in ("github.event_name == 'pull_request' || github.event_name == 'merge_group'", "github.event_name != 'repository_dispatch'", "always() && matrix.experimental == true", ""):
         assert rt.other_event_only({"if": condition}) == "", condition
+
+
+def test_a_job_only_a_schedule_or_a_dispatch_runs_is_off_the_gate() -> None:
+    data = {"if": "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'"}
+    assert rt._off_gate_events(data) == "schedule, workflow_dispatch" and rt.other_event_only(data) == "", "juniper-data's slow-tests: kept, but off the gate"
+    assert rt._off_gate_events({"if": "github.event_name == 'workflow_dispatch' && inputs.long == 'true'"}) == "workflow_dispatch"
+    assert rt._off_gate_events(data, gating=rt.LOCAL_EVENTS) == "", "a lane that takes dispatch runs as its own keeps the job"
+    for condition in ("github.event_name == 'schedule' || github.event_name == 'push'", "github.event_name == 'pull_request'", "github.event_name != 'schedule'", "always()", ""):
+        assert rt._off_gate_events({"if": condition}) == "", condition
 
 
 def test_the_changes_job_path_filter() -> None:
@@ -1132,10 +1312,32 @@ def test_ml_two_named_steps_and_a_lane_per_package_workflow(ml: Repo) -> None:
     assert [step.label for step in demo.jobs[0].steps] == ["python", "pytest", "coverage-gate"], "the kept step runs first, as in CI"
     assert demo.package_dir == ml.root / "juniper-demo" and demo.pythonpath == [ml.root / "juniper-demo"]
     assert demo.packages == {"juniper_demo": ml.root / "juniper-demo" / "juniper_demo"} and demo.left_out == []
-    assert demo.jobs[0].steps[2].hints == ["juniper-ci-tools>=0.9.0,<0.10.0"]
+    gate = demo.jobs[0].steps[2]
+    assert gate.hints == [] and gate.hints.withheld == [f"juniper-ci-tools>=0.9.0,<0.10.0 -- {no_engine_note()}"], "the gate step's ci-tools pin has no engine: it is never an install hint, and says why"
     other = lanes["other"]
     assert other.package_dir == ml.root / "juniper-other", "the spec's directory, not the tests/ directory pytest names"
     assert other.pythonpath == [ml.root / "juniper-other"] and [step.cwd for step in other.jobs[0].steps] == [ml.root, ml.root]
+
+
+def test_a_step_lane_runs_with_its_env_blocks_and_expands_its_commands(ml: Repo) -> None:
+    ml.edit(".github/workflows/ci.yml", "on: [push, pull_request]\n", 'on: [push, pull_request]\nenv:\n  RUN_LEVEL: "ci"\n')
+    ml.edit(".github/workflows/ci.yml", "  tests:\n    runs-on: ubuntu-latest\n", '  tests:\n    runs-on: ubuntu-latest\n    env:\n      JOB_KNOB: "${{ env.RUN_LEVEL }}-1"\n')
+    ml.edit(".github/workflows/ci.yml", "      - name: Run Python regression tests\n        run: |\n", '      - name: Run Python regression tests\n        env:\n          FAKE_DRIFT: "from-step"\n        run: |\n')
+    ml.edit(".github/workflows/ci.yml", "python3 util/check.py verify", "python3 util/check.py ${{ env.RUN_LEVEL }} $JOB_KNOB")
+    ml.edit(".github/workflows/ci.yml", 'pip install "pyyaml>=6.0"', 'pip install "pyyaml>=6.0" "fake-tool==${{ env.RUN_LEVEL }}"')
+    lanes = ml.lanes()
+    unittest_lane = lanes["unittest"]
+    assert unittest_lane.env == {"RUN_LEVEL": "ci", "JOB_KNOB": "ci-1"} and lanes["bash"].env == unittest_lane.env, "the workflow's and the job's env: blocks, as for a job lane"
+    assert unittest_lane.jobs[-1].id == "util/check.py ci ci-1", "${{ env.X }} and $X expand as CI's bash would"
+    assert unittest_lane.requirements == ["pyyaml>=6.0", "fake-tool==ci"], "the deps step expands too"
+    assert {tuple(job.steps[0].env.items()) for job in unittest_lane.jobs} == {(("FAKE_DRIFT", "from-step"),)} and lanes["bash"].jobs[0].steps[0].env == {}
+    ran = ml.run("gamma")
+    assert ran.code == 0, ran
+    assert ml.read_state("gamma-env.json")["FAKE_DRIFT"] == "from-step", "a step lane's suite ran without its step's env: block"
+    assert "RUN_LEVEL=ci JOB_KNOB=ci-1 FAKE_DRIFT=from-step" in ml.run("--dry-run", "alpha").out
+    ml.edit(".github/workflows/ci.yml", 'FAKE_DRIFT: "from-step"', "FAKE_DRIFT: ${{ secrets.DRIFT }}")
+    with pytest.raises(rt.UsageError, match="sets FAKE_DRIFT from a GitHub expression only CI can evaluate"):
+        ml.lanes()
 
 
 def test_dc_every_job_that_runs_pytest_is_a_lane(dc: Repo) -> None:
@@ -1257,6 +1459,149 @@ def test_a_unittest_step_with_another_command_is_refused_by_name(dc: Repo, ml: R
         assert ran.code == 2 and needle in ran.err, ran.err
 
 
+# juniper-data's ci.yml slow-tests job (G1, G12): a gating workflow, a job its if: runs only on a schedule or by hand,
+# and the initialised rc-capture whose only block reports.
+SLOW_YML = """\
+name: Slow
+on: [push, pull_request, schedule, workflow_dispatch]
+jobs:
+  slow-tests:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Install dependencies
+        run: pip install -e ".[test]"
+      - name: Run Slow Tests
+        run: |
+          echo "banner"
+          rc=0
+          python -m pytest -m "slow" tests/ --verbose || rc=$?
+          if [ "${rc}" -eq 5 ]; then
+            echo "::error title=Slow Tests::pytest selected no test marked slow (exit 5)."
+          fi
+          exit "${rc}"
+  dispatch-suites:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: A suite only a dispatch runs
+        run: python3 -m unittest -v tests/test_dispatch_only.py
+"""
+
+
+def test_a_job_only_a_schedule_or_a_dispatch_runs_is_an_optional_lane(dc: Repo) -> None:
+    dc.write(".github/workflows/slow.yml", SLOW_YML)
+    lanes = dc.lanes()
+    slow = lanes["slow-tests"]
+    assert slow.optional and slow.why == "CI runs it only on schedule, workflow_dispatch", "a job off the gate ran in `all`"
+    assert [step.argv for step in slow.jobs[0].steps] == [["python", "-m", "pytest", "-m", "slow", "tests/", "--verbose"]] and slow.jobs[0].steps[0].tolerated == (), "the initialised rc-capture: the command alone, no code accepted"
+    assert "slow-tests" not in dc.pick("all") and "slow-tests" in dc.pick("optional")
+    assert "tests/test_dispatch_only.py" not in [job.id for job in lanes["unittest"].jobs], "a suite only a dispatch runs is not in the gating unittest lane"
+    local = rt.discover(dc.root, dc_spec(dc.root, lanes=(rt.unittest_lane(events=rt.LOCAL_EVENTS), rt.job_lanes())))
+    assert "tests/test_dispatch_only.py" in [job.id for job in local["unittest"].jobs]
+    listed = dc.run("--list", "slow")
+    assert listed.code == 0 and "optional: runs only when named (CI runs it only on schedule, workflow_dispatch)" in listed.out and "passes" not in listed.out
+    ran = dc.run("slow", FAKE_PYTEST_RC="5")
+    job = dc.jobs()["slow-tests"]
+    assert ran.code == 1 and job["status"] == "FAIL" and job["steps"][0]["rc"] == 5, "exit 5 fails the lane: the workflow's block only reports it"
+    assert dc.run("slow").code == 0
+
+
+def test_a_lane_directory_inside_a_package_is_imported_through_its_top_package(dc: Repo) -> None:
+    """pytest's prepend import mode: a test directory inside packages is imported through the top-most one, from that
+    package's parent. Register that package only when its parent is on the lane's path (the checkout or an install)."""
+    for rel in ("pkg/__init__.py", "pkg/tests/__init__.py", "pkg/tests/unit/__init__.py", "side/__init__.py", "side/tests/conformance/__init__.py", "suite/__init__.py", "suite/tests/__init__.py", "suite/tests/unit/__init__.py"):
+        dc.write(rel, "")
+    dc.write("pkg/tests/unit/test_x.py", "def test_x():\n    assert True\n")
+    dc.write("side/tests/conformance/test_c.py", "def test_c():\n    assert True\n")
+    dc.write("suite/tests/unit/test_s.py", "def test_s():\n    assert True\n")
+    dc.write("sub/pyproject.toml", '[project]\nname = "sub"\nversion = "0.0.1"\n')
+    dc.write("sub/pkg/__init__.py", "")
+    dc.write(
+        ".github/workflows/packages.yml",
+        "on: [push, pull_request]\njobs:\n"
+        "  in-package:\n    runs-on: x\n    steps:\n      - name: Install dependencies\n        run: pip install -e .\n      - name: Run\n        run: python -m pytest pkg/tests/unit -q\n"
+        "  beside-package:\n    runs-on: x\n    steps:\n      - name: Run\n        run: python -m pytest side/tests/conformance -q\n"
+        "  not-installed:\n    runs-on: x\n    steps:\n      - name: Run\n        run: python -m pytest suite/tests/unit -q\n"
+        "  shadowed:\n    runs-on: x\n    steps:\n      - name: Install dependencies\n        run: pip install -e ./sub\n      - name: Run\n        run: python -m pytest pkg/tests/unit -q\n",
+    )
+    lanes = dc.lanes()
+    assert lanes["in-package"].packages == {name: dc.root / name for name in ("fake_client", "pkg", "side", "suite")}, "juniper-data's shape: unit is no top-level package; pkg is already installed"
+    assert lanes["beside-package"].packages == {}, "juniper-cascor's shape: side/tests is no package, so pytest puts it on the path itself"
+    assert lanes["not-installed"].packages == {"suite": dc.root / "suite"}, "a package at the checkout root is imported from there"
+    assert lanes["shadowed"].packages == {"pkg": dc.root / "sub" / "pkg"}, "a package the job installs is never replaced by a lane directory's"
+    assert rt.discover(dc.root, dc_spec(dc.root))["unit-tests"].packages == {"fake_client": dc.root / "fake_client", "pkg": dc.root / "pkg", "side": dc.root / "side", "suite": dc.root / "suite"}
+    ran = dc.run("--dry-run", "in-package", "beside-package", "not-installed")
+    assert ran.code == 0 and "REFUSED" not in ran.out, ran.out
+    assert "ok       in-package: fake_client, pkg, side, suite from this checkout" in ran.out and "ok       not-installed: suite from this checkout" in ran.out
+
+
+# juniper-harcot's contract-tests job (G4): this repo checked out under a path, juniper-ml beside it.
+CONTRACT_YML = """\
+on: [pull_request]
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this repo
+        uses: actions/checkout@v4
+        with:
+          path: fake-data-client
+      - name: Checkout juniper-ml beside it
+        uses: actions/checkout@v4
+        with:
+          repository: pcalnon/juniper-ml
+          path: juniper-ml
+      - name: Install dependencies
+        working-directory: fake-data-client
+        run: pip install -e ".[test]"
+      - name: Record the sibling's commit
+        run: git -C juniper-ml log -1
+      - name: Run Contract Tests
+        working-directory: fake-data-client
+        env:
+          FAKE_REQUIRE_LIVE: "1"
+        run: python -m pytest tests/ -m contract -rs
+  suites:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fake-data-client
+      - name: Run the suites
+        working-directory: fake-data-client
+        run: python3 -m unittest -v tests/test_alpha.py
+"""
+
+
+def test_a_job_that_checks_this_repo_out_under_a_path_runs_from_the_checkout(dc: Repo) -> None:
+    dc.write(".github/workflows/contract.yml", CONTRACT_YML)
+    lanes = dc.lanes()
+    lane = lanes["contract-tests"]
+    assert [step.cwd for step in lane.jobs[0].steps] == [dc.root] and lane.pythonpath == [dc.root] and lane.package_dir == dc.root / "tests"
+    alpha = lanes["unittest"].jobs[0]
+    assert (alpha.id, alpha.origin, alpha.steps[0].cwd) == ("tests/test_alpha.py", ".github/workflows/contract.yml > suites > Run the suites", dc.root), "the unittest lane reads the job's own checkout path too"
+    assert lane.packages == {"fake_client": dc.root / "fake_client"} and lane.left_out == ["Record the sibling's commit"]
+    ran = dc.run("contract-tests")
+    assert ran.code == 0, ran
+    record = dc.read_state("pytest.json")
+    assert record["cwd"] == str(dc.root) and record["env"]["FAKE_REQUIRE_LIVE"] == "1" and record["argv"][:3] == ["tests/", "-m", "contract"]
+    for checkout in ("        with:\n          repository: ${{ github.repository }}\n          path: fake-data-client\n", "        with:\n          repository: someone/Fake_Data_Client\n          path: fake-data-client\n"):
+        (dc.workflows / "contract.yml").write_text(CONTRACT_YML.replace("        with:\n          path: fake-data-client\n", checkout))
+        assert dc.lanes()["contract-tests"].pythonpath == [dc.root], checkout
+    (dc.workflows / "contract.yml").write_text(CONTRACT_YML.replace("          path: fake-data-client\n", "          path: .\n", 1))
+    with pytest.raises(rt.UsageError, match="names .*fake-data-client, which has no pyproject.toml"):
+        dc.lanes()  # no path: the working directory is a directory of this checkout, as before
+
+
+def test_a_requirements_file_and_a_self_referencing_extra_are_a_lanes_requirements(dc: Repo) -> None:
+    dc.write("requirements-test.txt", "# CI's test dependencies\nnumpy>=2.0\n-r more.txt\n")
+    dc.write("more.txt", "requests>=2.0  # nested\n")
+    dc.edit("pyproject.toml", 'dev = ["black>=23.0.0"]', 'dev = ["black>=23.0.0"]\nall = ["fake-data-client[test,dev]"]')
+    dc.write(".github/workflows/reqs.yml", 'on: [pull_request]\njobs:\n  from-file:\n    runs-on: x\n    steps:\n      - name: Install test dependencies\n        run: |\n          pip install -r requirements-test.txt\n          pip install -e ".[all]"\n      - name: Run\n        run: python -m pytest tests/ -q\n')
+    assert dc.lanes()["from-file"].requirements == ["numpy>=2.0", "requests>=2.0", "black>=23.0.0"], "the file's requirements (and the one it names), then [all]'s [dev] through its self-reference"
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Selection
 # ---------------------------------------------------------------------------------------------------------------
@@ -1367,6 +1712,47 @@ def test_an_empty_lane_is_named(dc: Repo) -> None:
         dc.pick("unittest")
     with pytest.raises(rt.UsageError, match="tests/test_gone.py is not a suite any workflow runs, or a test file"):
         dc.pick("tests.test_gone")
+
+
+NESTED_YML = "on: [push, pull_request]\njobs:\n  nested:\n    runs-on: x\n    steps:\n      - name: Install dependencies\n        run: pip install -e .\n      - name: Run\n        run: python -m pytest pkg/tests/unit -q\n"
+PERF_YML = "on:\n  schedule:\n    - cron: '0 3 * * 1'\njobs:\n  perf:\n    runs-on: x\n    steps:\n      - name: Run\n        run: python -m pytest pkg/tests/perf -q\n"
+
+
+def test_the_test_roots_come_from_the_lanes_directories(dc: Repo) -> None:
+    """juniper-data's tests live in juniper_data/tests, not tests/: its dotted names, unwired files and helpers too."""
+    for rel in ("pkg/__init__.py", "pkg/tests/__init__.py", "pkg/tests/unit/__init__.py", "pkg/tests/perf/__init__.py"):
+        dc.write(rel, "")
+    target = dc.write("pkg/tests/unit/test_x.py", "def test_x():\n    assert True\n")
+    dc.write("pkg/tests/perf/test_bench.py", "def test_bench():\n    assert True\n")
+    dc.write(".github/workflows/nested.yml", NESTED_YML)
+    lanes = dc.lanes()
+    assert rt._test_roots(lanes, dc.root) == ["tests", "pkg/tests"]
+    outside = rt.Lane("outside", "s", dc.root, [rt.Job("outside", "outside", "pytest", [], 0)], package_dir=dc.root.parent / "elsewhere" / "tests")
+    assert rt._test_roots({"outside": outside}, dc.root) == ["tests"], "a lane directory outside the checkout adds no root"
+    assert dc.pick("pkg.tests.unit.test_x") == {"nested": [str(target)]}, "juniper_data.tests.unit.test_api_app's shape"
+    assert dc.pick("pkg.tests.unit.test_x.TestX.test_y") == {"nested": [f"{target}::TestX::test_y"]}
+    hinted = dc_spec(dc.root, unwired_hint="wire it into a lane")
+    with pytest.raises(rt.UsageError, match=r"pkg/tests/perf/test_bench.py is not a suite any lane runs \(wire it into a lane\)"):
+        rt.resolve_selector("pkg/tests/perf/test_bench.py", lanes, dc.root, dc.root, rt.Picker(lanes), hinted)
+    dc.write(".github/workflows/perf.yml", PERF_YML)
+    lanes = dc.lanes()
+    with pytest.raises(rt.UsageError, match="not a suite a lane runs, a command of one, or a path under a gating lane's directory"):
+        rt.resolve_selector("pkg/tests/perf/test_bench.py", lanes, dc.root, dc.root, rt.Picker(lanes), hinted)  # an optional lane runs it
+
+
+def test_changed_reads_a_helper_under_any_test_root(dc: Repo) -> None:
+    needs_git()
+    for rel in ("pkg/__init__.py", "pkg/tests/__init__.py", "pkg/tests/unit/__init__.py"):
+        dc.write(rel, "")
+    dc.write("pkg/tests/unit/test_x.py", "def test_x():\n    assert True\n")
+    dc.write("pkg/tests/helper_n.py", "VALUE = 1\n")
+    dc.write(".github/workflows/nested.yml", NESTED_YML)
+    dc.write("tests/test_beta.py", textwrap.dedent(SUITES["tests/test_beta.py"]) + "# the suite reads helper_n's VALUE\n")
+    dc.git("init", "-q", "-b", "main")
+    dc.commit("base")
+    dc.write("pkg/tests/helper_n.py", "VALUE = 2\n")
+    out = dc.run("--changed", "--base", "main", "--list").out
+    assert "tests/test_beta.py  (mentions pkg/tests/helper_n.py)" in out, "a helper module under pkg/tests is named by its stem, as under tests/"
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1734,6 +2120,123 @@ def test_the_preflight_refuses_a_lane_that_would_test_other_code(ml: Repo, scrat
     assert ran.code == 3 and ml.jobs()["demo"]["status"] == "UNAVAILABLE"
 
 
+PINS_YML = """\
+on: [pull_request]
+jobs:
+  pinned:
+    runs-on: x
+    steps:
+      - name: Install dependencies
+        run: |
+          TORCH_VERSION="$(sed -n 's/^ARG TORCH_VERSION=//p' Dockerfile)"
+          pip install "torch==${TORCH_VERSION}+cpu" --index-url https://download.pytorch.org/whl/cpu
+          pip install "juniper-ci-tools>=0.9.0,<0.10.0" "fake-missing-dist>=1"
+          pip install -e ".[test]"
+      - name: Run
+        run: python -m pytest tests/ -q
+  pin-only:
+    runs-on: x
+    steps:
+      - name: Install juniper-ci-tools (a lint)
+        run: pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+      - name: Run
+        run: python -m pytest tests/ -q
+"""
+
+
+def test_the_preflight_never_offers_a_placeholder_or_an_install_that_removes_the_engine(dc: Repo) -> None:
+    """The worker's torch==${TORCH_VERSION} (G5a) and deploy's juniper-ci-tools<0.10.0 (G10): neither is asked of the
+    interpreter or put in the install command, and each says why."""
+    dc.write(".github/workflows/pins.yml", PINS_YML)
+    dc.edit(".github/workflows/tooling.yml", 'pip install "pyyaml>=6.0.1" ./local-tool', 'pip install "pyyaml>=6.0.1" ./local-tool "juniper-ci-tools>=0.9.0,<0.10.0"')
+    lanes = dc.lanes()
+    assert lanes["pinned"].requirements == ["torch==${TORCH_VERSION}+cpu", "juniper-ci-tools>=0.9.0,<0.10.0", "fake-missing-dist>=1"], "the lane still records what the workflow installs"
+    ran = dc.run("--dry-run", "pinned", "pin-only", "alpha")
+    assert ran.code == 0, ran
+    assert "WARN     pinned: fake_client from this checkout; 0 of 1 requirements satisfied; 2 not checked" in ran.out, ran.out
+    assert "unchecked: torch==${TORCH_VERSION}+cpu -- it names ${TORCH_VERSION}, a value only CI knows" in ran.out
+    assert ran.out.count(f"pinned: juniper-ci-tools>=0.9.0,<0.10.0 -- {no_engine_note()}") == 3, "the job lanes', and the unittest lane's, which merges every suite job's installs"
+    assert "WARN     pin-only: 1 not checked" in ran.out
+    installs = [line for line in ran.out.splitlines() if "install: " in line]
+    assert installs and all("juniper-ci-tools" not in line and "TORCH_VERSION" not in line for line in installs), installs
+    assert any("'fake-missing-dist>=1'" in line for line in installs)
+
+
+def test_an_install_hint_never_names_a_placeholder_or_a_range_without_the_engine(ml: Repo) -> None:
+    ml.edit(".github/workflows/ci-demo.yml", 'pip install "juniper-ci-tools>=0.9.0,<0.10.0"\n          python ../gate.py', 'pip install "juniper-ci-tools>=0.9.0,<0.10.0" "tool==${TOOL_VERSION}" "juniper-tool-x>=1"\n          juniper-no-such-tool')
+    gate = ml.lanes()["demo"].jobs[0].steps[2]
+    assert gate.hints == ["juniper-tool-x>=1"] and len(gate.hints.withheld) == 2
+    line = next(text for text in ml.run("--dry-run", "demo").out.splitlines() if "UNAVAILABLE: juniper-no-such-tool" in text)
+    assert "(the workflow installs it with: pip install 'juniper-tool-x>=1'; not offered: juniper-ci-tools>=0.9.0,<0.10.0 -- " in line, line
+    assert f"not offered: juniper-ci-tools>=0.9.0,<0.10.0 -- {no_engine_note()}" in line and "not offered: tool==${TOOL_VERSION} -- it names ${TOOL_VERSION}, a value only CI knows)" in line
+    ml.edit(".github/workflows/ci-demo.yml", ' "tool==${TOOL_VERSION}" "juniper-tool-x>=1"', "")
+    line = next(text for text in ml.run("--dry-run", "demo").out.splitlines() if "UNAVAILABLE: juniper-no-such-tool" in text)
+    assert line.endswith(f"(not offered: juniper-ci-tools>=0.9.0,<0.10.0 -- {no_engine_note()})") and "pip install" not in line, line
+    ml.edit(".github/workflows/ci-demo.yml", '"juniper-ci-tools>=0.9.0,<0.10.0"\n', f'"{engine_minor_range()}"\n')
+    gate = ml.lanes()["demo"].jobs[0].steps[2]
+    assert gate.hints == [engine_minor_range()] and gate.hints.withheld == [], "a pin that admits the engine is an install hint, as before"
+
+
+# Two ranges above a 0.10.1 engine, and two below it: one with no run_tests release, one with an older engine.
+ABOVE_AND_BELOW = '"juniper-ci-tools>=0.11.0,<0.12.0" "juniper-ci-tools==0.11.2" "juniper-ci-tools>=0.9.0,<0.10.0" "juniper-ci-tools>=0.10.0,<0.10.1"'
+NO_ENGINE_AT_0_10_1 = "the workflow pins a range with no run_tests engine (this engine is 0.10.1): move the pin to juniper-ci-tools>=0.10.0,<0.11.0"
+OLDER_ENGINE_AT_0_10_1 = "the workflow pins a range that excludes this engine (0.10.1): move the pin to juniper-ci-tools>=0.10.0,<0.11.0"
+
+UPGRADE_YML = f"""\
+on: [pull_request]
+jobs:
+  upgrade:
+    runs-on: x
+    steps:
+      - name: Install dependencies
+        run: |
+          pip install {ABOVE_AND_BELOW}
+          pip install -e ".[test]"
+      - name: Run
+        run: python -m pytest tests/ -q
+"""
+
+
+def test_the_preflight_offers_a_range_above_the_engine_and_withholds_one_below_it(dc: Repo, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Installing a juniper-ci-tools range of newer releases upgrades the engine, so the preflight checks it and offers
+    it, as any requirement; a range of older releases, or of none with run_tests, would downgrade or remove the engine,
+    so it is withheld with the advice to move the pin."""
+    monkeypatch.setattr(rt, "ENGINE_VERSION", "0.10.1")
+    dc.write(".github/workflows/upgrade.yml", UPGRADE_YML)
+    # The installed engine, first on the probe's path (the lane's PYTHONPATH is the checkout), whatever else is installed.
+    dc.write("juniper_ci_tools-0.10.1.dist-info/METADATA", "Metadata-Version: 2.1\nName: juniper-ci-tools\nVersion: 0.10.1\n")
+    ran = dc.run("--dry-run", "upgrade")
+    assert ran.code == 0, ran
+    assert "WARN     upgrade: fake_client from this checkout; 0 of 2 requirements satisfied; 2 not checked" in ran.out, ran.out
+    assert "unsatisfied: juniper-ci-tools>=0.11.0,<0.12.0 (have 0.10.1)" in ran.out and "unsatisfied: juniper-ci-tools==0.11.2 (have 0.10.1)" in ran.out
+    assert f"pinned: juniper-ci-tools>=0.9.0,<0.10.0 -- {NO_ENGINE_AT_0_10_1}" in ran.out and f"pinned: juniper-ci-tools>=0.10.0,<0.10.1 -- {OLDER_ENGINE_AT_0_10_1}" in ran.out
+    installs = [line.strip() for line in ran.out.splitlines() if "install: " in line]
+    assert len(installs) == 1 and installs[0].endswith(" -m pip install 'juniper-ci-tools>=0.11.0,<0.12.0' juniper-ci-tools==0.11.2"), installs
+
+
+def test_an_install_hint_names_a_range_above_the_engine(ml: Repo, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(rt, "ENGINE_VERSION", "0.10.1")
+    ml.edit(".github/workflows/ci-demo.yml", 'pip install "juniper-ci-tools>=0.9.0,<0.10.0"\n          python ../gate.py', f"pip install {ABOVE_AND_BELOW}\n          juniper-no-such-tool")
+    gate = ml.lanes()["demo"].jobs[0].steps[2]
+    assert gate.hints == ["juniper-ci-tools>=0.11.0,<0.12.0", "juniper-ci-tools==0.11.2"], "installing either upgrades the engine"
+    assert gate.hints.withheld == [f"juniper-ci-tools>=0.9.0,<0.10.0 -- {NO_ENGINE_AT_0_10_1}", f"juniper-ci-tools>=0.10.0,<0.10.1 -- {OLDER_ENGINE_AT_0_10_1}"]
+    line = next(text for text in ml.run("--dry-run", "demo").out.splitlines() if "UNAVAILABLE: juniper-no-such-tool" in text)
+    told = f"(the workflow installs it with: pip install 'juniper-ci-tools>=0.11.0,<0.12.0' juniper-ci-tools==0.11.2; not offered: juniper-ci-tools>=0.9.0,<0.10.0 -- {NO_ENGINE_AT_0_10_1}; not offered: juniper-ci-tools>=0.10.0,<0.10.1 -- {OLDER_ENGINE_AT_0_10_1})"
+    assert line.endswith(told), line
+
+
+def test_two_step_hints_are_equal_only_with_the_same_withheld_notes() -> None:
+    """Step is a dataclass, so its == compares hints: two steps that withhold different pins are not the same step."""
+    hints = rt._Hints(["pkg>=1"], ["juniper-ci-tools<0.10.0 -- why"])
+    assert hints == rt._Hints(["pkg>=1"], ["juniper-ci-tools<0.10.0 -- why"])
+    assert hints != rt._Hints(["pkg>=1"], [])
+    assert hints != rt._Hints(["pkg>=2"], ["juniper-ci-tools<0.10.0 -- why"])
+    assert hints == ["pkg>=1"] and ["pkg>=1"] == hints, "a plain list holds no notes: only the hints are compared"
+    assert hints != ["pkg>=2"]
+    cwd = Path(".")
+    assert rt.Step("x", ["x"], cwd, hints=hints) != rt.Step("x", ["x"], cwd, hints=rt._Hints(["pkg>=1"]))
+
+
 def test_the_interpreter_is_checked_before_anything_runs(ml: Repo, scratch: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     junk = scratch / "junk-python"
     junk.write_text("#!/bin/sh\necho junk\n")
@@ -1910,6 +2413,16 @@ def test_exit_codes_and_verdicts() -> None:
     assert rt.exit_code(results(rt.PASSED), False) == (0, "PASSED")
     narrowed = rt.Result(rt.Job("lane", "id", "pytest", [], 0, targets=["t"], select=["a", "b"]), rt.PASSED, "", 0.0, [{"log": "x", "status": rt.PASSED}, {"log": None, "status": rt.SKIPPED}])
     assert narrowed.name == "a, b" and narrowed.logs() == ["x"]
+
+
+def test_a_run_that_ran_nothing_names_its_cause(dc: Repo) -> None:
+    nothing = [rt.Result(rt.Job("lane", "id", "pytest", [], 0), rt.NO_TESTS, "", 0.0, [])]
+    assert rt.exit_code(nothing, False, keywords=False) == (5, "NO TESTS RAN (no test matched the selection)")
+    assert rt.exit_code(nothing, False, keywords=True) == (5, "NO TESTS RAN (-k matched nothing)")
+    ran = dc.run("demo", FAKE_PYTEST_RC="5")
+    assert ran.code == 5 and "NO TESTS RAN (no test matched the selection)" in ran.out and "-k matched" not in ran.out, "a path narrowing with no -k"
+    ran = dc.run("unit", "-k", "nothing", FAKE_PYTEST_RC="5")
+    assert ran.code == 5 and "NO TESTS RAN (-k matched nothing)" in ran.out
 
 
 # ---------------------------------------------------------------------------------------------------------------

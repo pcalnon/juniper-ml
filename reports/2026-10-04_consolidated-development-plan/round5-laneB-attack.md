@@ -24,7 +24,7 @@
 | R5B-05 | MAJOR | §1.3 L204–205; L448; §7.1 L735 | Three subagents of any kind, account-wide; a 3+ round runs alone; meanwhile each session caps its own at three | Not the same rule: 7–8 sessions (L203) × 3 is 21–24. The owner ask covers rounds only, yet P12 runs Phase 1 through task-executors, data and deploy in parallel (`…equities-p0-executed-go-verdict-p1-next.md` L36). L735 assumes rounds run alone | While a round runs, no other session launches subagents; say how P12's fan-out fits |
 | R5B-06 | MINOR | L428, L430–446, L463 | S0.9, S0.10 and S0.12 come before the sitting | S0.10 feeds A8 and S0.9's A9 menu feeds A9, both at step 8, after the host steps; step 1 also holds non-host rulings (A1, A6, A7). So Phase C and Tier 2 wait on prep they do not use. S0.9 ("before the sitting … then the consensus review") can also hold the sitting for §7.1 item 11 | Host-gating rulings and steps 2–7 first; other prep only before step 8 |
 | R5B-07 | MINOR | L165 | 4 known credential-leak paths | The Overview lists five: round 42's Sentry capture (L71), the recurrence, cascor and canopy relays (L79–81), and F-S10's chain into Sentry (L82, R4B-03). The row's "Sentry capture" is XC-SENTRY's (its source column), and R4B-03's disposition left the row alone | Count 5, or say the chain is counted with the relays |
-| R5B-08 | MINOR | S0.11 L467 | `from None` (or a sanitized cause); a test walks `__cause__` and `__context__`, failing on the key | Inside `except`, `from None` keeps `__context__`: `python3 -c` → `cause: None`, `suppress_context: True`, `context: ValueError('carries FAKEKEY')`. The prescribed fix fails the prescribed test; Sentry stops at `__suppress_context__` (`round4-reconciliation.md` L17) | Raise outside the handler or clear `__context__`; or let the test honour `__suppress_context__` |
+| R5B-08 | MINOR | S0.11 L467 | `from None` (or a sanitized cause); a test walks `__cause__` and `__context__`, failing on the key | Inside `except`, `from None` keeps `__context__`: `python3 -c` → `cause: None`, `suppress_context: True`, `context: ValueError('carries FAKEKEY')`. The prescribed fix fails the prescribed test; Sentry stops at `__suppress_context__` (`round4-reconciliation.md` L17) | Raise outside the handler or clear `__context__`; or let the test honor `__suppress_context__` |
 | R5B-09 | MINOR | L1231–1232 | Created: `round5-laneA-reprobe.md`, `round5-laneB-attack.md`, `round5-reconciliation.md` | None existed at v1.4.0's freeze (`ls` of this directory, before 12:35Z), and Lane A's file name is assumed. Same class as R4B-16 (a round recorded before it ran) | Mark them planned, or add them once written |
 | R5B-10 | MINOR | Exit L525–533; §6 L624–646 | Wave 1 gains an "F-S10 delivery" block (L480–486) | The exit needs the fixes only "merged and validated": no patch cut, vehicle cut, R-CASCOR or environment upgrade. No §6 sitting holds the owner's upgrade and restart. Waves 0–1 can close with every F-S10 path live, against L165's target of 0 | Add the cuts and the running-service step to the exit; give the upgrade an owner slot |
 | R5B-11 | MINOR | L480–486; §5 L594, L603; §9 L811 | Patch, then lock PRs, then the recurrence release and R-CASCOR, then the upgrade | Independent routes in series. The trio runs from conda environments (L74–75), so it needs the patch on PyPI and a restart, not R-CASCOR, which waits on P3-05 and P3-08 (L591). Recurrence's vehicle needs only step 1. "Pick up both" (L603) holds only if the patch beats R-OBS-SC's lock PRs | Split into trio, image and recurrence routes |
@@ -61,7 +61,7 @@ There are no BLOCKER findings: the table holds 0 BLOCKER, 5 MAJOR, 10 MINOR and 
 ## Could not check
 
 - **gitleaks-action's source at `e0c47f4f`** (`src/gitleaks.js` L96, `src/summary.js` L30), because of the command-hygiene rule. The `-v` flag was corroborated from a public job log instead.
-- **Version behaviour**: whether gitleaks 8.24.3's and v8.30.1's default rules differ on these histories (R5B-13), and whether 8.24.3 honours the `[[rules.allowlists]]` block that the step-3 configs would copy from the tool. If it does not, CI would flag placeholder lines.
+- **Version behavior**: whether gitleaks 8.24.3's and v8.30.1's default rules differ on these histories (R5B-13), and whether 8.24.3 honors the `[[rules.allowlists]]` block that the step-3 configs would copy from the tool. If it does not, CI would flag placeholder lines.
 - **Canopy's and deploy's current gitleaks triggers.** Their workflow files were not fetched, because of the command-hygiene rule.
 - **Host state**:
   - the key condition;
@@ -70,11 +70,11 @@ There are no BLOCKER findings: the table holds 0 BLOCKER, 5 MAJOR, 10 MINOR and 
   - whether any recurrence service is running.
 - **Canopy's own data-client calls** as a further relay. Code search shows canopy reads `JUNIPER_DATA_API_KEY` in `src/settings.py`, `src/secrets_util.py` and others; not traced.
 - **Tracked root `.env.*` files** in canopy (`.env.dev`, `.env.prod`) and deploy (`.env.demo`, `.env.observability`, `.env.local.poc-backup`), seen only by name in a contents listing and not opened. XC-LEAKS step 1 would cover them.
-- **Facts left to Lane A**: the scan tool's behaviour (it was not run here), the canopy and cascor line citations, and the `--skip-env-preflight` sites.
+- **Facts left to Lane A**: the scan tool's behavior (it was not run here), the canopy and cascor line citations, and the `--skip-env-preflight` sites.
 
 ## What this report cannot support
 
-- **Severities are judgement.**
+- **Severities are judgment.**
   - R5B-01 reads the procedure's escalators as applying to the S rounds' base cell, as `round4-reconciliation.md` L20 does.
   - R5B-05's weight depends on how sessions launch their work.
 - **The evidence behind some findings.**

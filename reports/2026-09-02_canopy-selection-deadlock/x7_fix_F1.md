@@ -48,7 +48,7 @@ Ruff's `ASYNC` rules flag *known* blocking primitives (`requests.get`, `open`, `
 cannot see that `backend.is_training_active()` — an ordinary method call — transitively reaches
 `requests`. That is exactly why the Phase-0 audit found "4 ASYNC230/240 sites for snapshot-history
 file I/O" and **missed all 42 `backend.*` sites**. A vacuous pass. Consequence for §6: the durable
-regression gate must be behavioural or a bespoke AST check — *not* a ruff rule.
+regression gate must be behavioral or a bespoke AST check — *not* a ruff rule.
 
 **N3 — Every caller already gives up long before 30 s.** canopy's own dashboard client timeouts
 (`src/canopy_constants.py:373-435`, used in `src/frontend/dashboard_manager.py`):
@@ -224,7 +224,7 @@ urllib3's first retry has zero backoff, so the entire 3.0 s was sleep. Eight con
 checks: 24.05 s → ~16 ms. The outage, as reproduced, is gone.
 
 Regression surface is essentially nil: the 30 s per-attempt budget is untouched, so no
-slow-but-working cascor call changes behaviour; one retry is retained, so transient 5xx and
+slow-but-working cascor call changes behavior; one retry is retained, so transient 5xx and
 restart blips still recover. This is the highest correctness-per-line change available.
 
 ### No — for the black-holed case. And no ≤ 5-line fix exists for it.
@@ -290,7 +290,7 @@ until the socket actually times out (123 s), while the next 1 Hz tick starts ano
 - Bounds the a2wsgi thread-parking window (N4/anchor 12) by the same factor, for free.
 - Makes B and D *safe*: it caps how long any thread can hold one of the 20 executor slots, which is
   the precondition for U3 not biting.
-- Zero new code paths, zero new modules, zero schema change, zero behavioural change while cascor
+- Zero new code paths, zero new modules, zero schema change, zero behavioral change while cascor
   is healthy.
 
 *Regressions introduced (the honest side):*

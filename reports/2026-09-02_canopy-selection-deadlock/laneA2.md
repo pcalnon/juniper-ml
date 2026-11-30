@@ -181,7 +181,7 @@ The two closest things to a reachability proof, and why neither is one:
 
 | Test | What it does | Why it is not a reachability proof |
 |---|---|---|
-| `test_oneshot_start_body.py:205-216` (`TestOneshotBodyReachesAdapterEndToEnd`) — labelled *"end-to-end tie-through"* | Calls `_resolve_oneshot_start_body_handler("one_shot", "equities_seq")` and round-trips it through `POST /api/train/start` to the recurrence adapter | The pair is a **literal argument**. It proves the pair *works once you hold it*; it never asks whether the UI can produce it. This is the canonical vacuous-pass shape: the strongest-sounding test in the file is the one that assumes away the defect. |
+| `test_oneshot_start_body.py:205-216` (`TestOneshotBodyReachesAdapterEndToEnd`) — labeled *"end-to-end tie-through"* | Calls `_resolve_oneshot_start_body_handler("one_shot", "equities_seq")` and round-trips it through `POST /api/train/start` to the recurrence adapter | The pair is a **literal argument**. It proves the pair *works once you hold it*; it never asks whether the UI can produce it. This is the canonical vacuous-pass shape: the strongest-sounding test in the file is the one that assumes away the defect. |
 | `test_model_picker.py:56` | `manager._select_model_handler("recurrence")` → store becomes `"recurrence"` | Invokes the handler body directly, bypassing the disabled Select button that is the actual gate. |
 | `test_d8_d11_phase4_truth_up.py:74-82` | `POST /api/model/select {"nn_model": "recurrence"}` → 200 | An HTTP route, not the UI. It even asserts `body["backend"] != "recurrence"` in the unconfigured case — i.e. it pins that a *successful selection can leave the wrong backend live*. Adjacent defect, not a refutation. |
 
@@ -254,14 +254,14 @@ Exactly **three** assertions break:
 | 2 | `src/tests/regression/test_model_table.py:144` | `assert _button_for(table, "cascor").disabled is True` |
 | 3 | `src/tests/regression/test_model_table.py:201` | `assert _button_for(children, "cascor").disabled is True  # 2-D model vs the 3-D dataset` |
 
-(#2 and #3 break because any un-greying rule is symmetric across the two components.)
+(#2 and #3 break because any un-graying rule is symmetric across the two components.)
 
 Enclosing tests: `test_table_greys_incompatible_models_against_2d_dataset` (:131),
 `test_table_greys_incompatible_models_against_3d_dataset` (:140),
 `test_toggle_opens_and_builds_table_against_current_dataset` (:196).
 
 **Conditionally affected** (break only if the fix redefines "compatible" for the degenerate-set count
-at `dashboard_manager.py:3034`, i.e. if un-greying also makes `compatible_count` non-zero):
+at `dashboard_manager.py:3034`, i.e. if un-graying also makes `compatible_count` non-zero):
 
 | # | file:line | assertion text |
 |---|---|---|

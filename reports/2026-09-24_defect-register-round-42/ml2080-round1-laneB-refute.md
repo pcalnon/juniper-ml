@@ -146,7 +146,7 @@ These were checked and held:
 
 ## What this evidence cannot support
 
-- H2's CI behaviour is derived from three things: the workflow YAML, a local synthetic-root run, and a static link classification. I dispatched no CI run and forced no clone to fail.
+- H2's CI behavior is derived from three things: the workflow YAML, a local synthetic-root run, and a static link classification. I dispatched no CI run and forced no clone to fail.
 - I did not re-measure `APD-DATA-057`'s race counts or `APD-ECO-011`'s 200s. `APD-ECO-012` rests on code reading only.
 - The toy ran on JuniperCanopy1 (CPython 3.13.13, FastAPI 0.137.0, Starlette 1.3.1) and JuniperData (3.14.2), not the exact Appendix D.2 pins. **/tmp is at 100% inode use** (`df -i`), so a pinned venv could not be built.
 - I did not replay `util/ad-hoc/2026-09-24_register_round42_fixforward.py`, and I did not check the archived reports against transcripts.

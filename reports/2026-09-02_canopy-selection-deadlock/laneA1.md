@@ -78,7 +78,7 @@ harness-adequacy control (§5).
 | `None` (control) | enabled | enabled |
 
 Asserted inside the probe: the enabled set does **not** depend on `selected_model` (only the button
-label/colour does) — so there is no "you can always re-pick your current model" escape.
+label/color does) — so there is no "you can always re-pick your current model" escape.
 
 ## 4. Directed transition graph and reachability — executed
 

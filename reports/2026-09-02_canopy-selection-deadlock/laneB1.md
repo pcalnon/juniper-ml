@@ -7,7 +7,7 @@
 (`probe.py`, `probe2.py`, `probe3.py`, `probe4.py` in this scratchpad, run under
 `conda run -n JuniperCanopy1`). Docstrings are marked as CLAIMS where that is all that exists.
 
-> **Script-placement note.** The four probes analyse repository content and by
+> **Script-placement note.** The four probes analyze repository content and by
 > `juniper-ml/CLAUDE.md` § Script placement they belong in `util/ad-hoc/`. This review was
 > commissioned read-only ("DO NOT EDIT" both repos), so they were written to the session
 > scratchpad instead and **will be lost when the session is reaped**. If any of the executed
@@ -26,7 +26,7 @@
 | R3 | The snap **substitutes** where §5.6 says **clear**; the code calls it "dataset-primary" and it is not | strong | `:2695` |
 | R4 | `clearable=False` **predates the design by 5 weeks** — D4 was never rejected, it was skipped | strong | `git log -L` |
 | R5 | The snap **destroys the user's dataset choice and their staged generator params** on a round trip | strong | executed |
-| R6 | Start is **never gated on the dataset**, so canopy has no last line of defence | strong | executed |
+| R6 | Start is **never gated on the dataset**, so canopy has no last line of defense | strong | executed |
 | R7 | The unary fix's parked state emits a generator name **juniper-data does not have** | moderate | executed |
 | R8 | FR9's fail-closed **never reaches the operator** — canopy reports "Training started successfully" for a run that never started, so the fix's safety net is invisible exactly where it is needed | **amplifies R1 to fatal** | `recurrence_backend.py:156`, `dashboard_manager.py:6308-6324` |
 | R9 | `clearable=False` makes **either** §5.6 policy unimplementable — substitution is not a choice, it is the only option left | strong | `:1334` vs design `:165-166` |
@@ -146,7 +146,7 @@ return ControlResult(ok=True, is_training=True, message="recurrence fit started"
   `_completion_reason_label` (`:6308-6324`) does not map, so **nothing renders**.
 
 **The ✕ fails closed and says so; the unary predicate fails open and says the opposite.** That
-inverts the FR9 defence-in-depth argument onto the fix that invokes it.
+inverts the FR9 defense-in-depth argument onto the fix that invokes it.
 
 ---
 
@@ -240,7 +240,7 @@ So the recommended fix's own goal defeats itself:
 > It "resolves OQ-6 as model-primary" — and model-primary is defined at `:166` as *"keep model,
 > **clear** dataset + notice"*. The fix keeps `clearable=False`, which makes clearing the
 > dataset impossible, so it must substitute instead. **It settles OQ-6 in the direction the
-> design prefers while permanently foreclosing the behaviour that direction specifies.**
+> design prefers while permanently foreclosing the behavior that direction specifies.**
 
 D4's ✕ is a **prerequisite** for D5, not an alternative to it. Ship `clearable=True` and
 §5.6 model-primary becomes implementable exactly as written for the first time; the snap at
@@ -262,7 +262,7 @@ And the code's own label for it is inverted:
 The code **keeps the model** — that is the *model-primary* half of §5.6, not
 dataset-primary. So the fix's "resolves OQ-6 as model-primary" would ratify a policy whose
 only in-repo documentation calls it by the opposite name. Fixing OQ-6 inside a bugfix, on
-top of a mislabelled implementation, in a design whose §9 lists OQ-6 as "decide post-spike"
+top of a mislabeled implementation, in a design whose §9 lists OQ-6 as "decide post-spike"
 — that is three separable decisions in one patch.
 
 The "+ notice" that §5.6 attaches to **both** policies is also absent: nothing renders
@@ -288,7 +288,7 @@ runtime (`conda run -n JuniperCanopy1`, dash **4.2.0**), `dcc.Dropdown.__doc__`:
 > `clearable (boolean; default True)`: Whether or not the dropdown is "clearable", that is,
 > whether or not a small "x" appears on the right of the dropdown that removes the selected value.
 
-D4's "conventional inline ✕" is literally `dcc.Dropdown`'s out-of-the-box behaviour. Somebody
+D4's "conventional inline ✕" is literally `dcc.Dropdown`'s out-of-the-box behavior. Somebody
 had to type `clearable=False` to remove it, five weeks before anyone decided it should be there.
 (`clearable=True` accepted and set cleanly on 4.2.0 — verified.)
 
@@ -310,7 +310,7 @@ of which the unary predicate contradicts:
 
 - D4 line 54 / FR6 line 73 / §5.5 line 152 — the ✕ **implements** these.
 - D2 line 52 / FR5 line 72 / §5.2 line 127 ("Compatible rows are selectable; incompatible rows are
-  greyed") — the unary predicate **amends** these.
+  grayed") — the unary predicate **amends** these.
 - The `:3005-3010` docstring is explicit that `:3050` implements a ratified choice:
   *"Per ratified option (a) a non-live model stays selectable here — ONLY *incompatible*
   models are disabled."*
@@ -494,7 +494,7 @@ I am obliged to make this as strong as I can.
    me:** §5.5's own wording is *"clear model / **show all**"*, which reads as a table-filter
    reset, not a null model — and clearing `model-search-input` already does exactly that
    (`_toggle_model_modal_handler:2912` rebuilds unfiltered on an empty search). So D4's second
-   half is mostly a convenience button over behaviour that already exists, and none of it is a
+   half is mostly a convenience button over behavior that already exists, and none of it is a
    prerequisite for the reachability fix.
 5. **The unary predicate has a defensible reading of FR5.** FR5 says incompatible options stay
    disabled; one could argue that with the dataset unpinned, the model's *own* axis is the only
@@ -571,7 +571,7 @@ and activates a branch (`:3018`, `:3033`) that is already written and already co
 On "tested" (census in §10): the snap at `:2706` *is* covered
 (`test_model_picker.py:91-97`) — but only on a singleton `enabled`; **R1's empty-`enabled`
 branch has zero coverage and is not even injectable**, and the `enabled[0]` registry-order
-choice is untested. Meanwhile the ✕ behaviour is pinned by a **passing** regression test whose
+choice is untested. Meanwhile the ✕ behavior is pinned by a **passing** regression test whose
 comment says *"No dataset selected (e.g. cleared)"* (`test_model_table.py:170-173`). The claim's
 own phrase fits the fix it was written to displace.
 
@@ -581,7 +581,7 @@ own phrase fits the fix it was written to displace.
 independently across juniper-recurrence, juniper-canopy and juniper-cascor.
 
 The *outcome* half survives: an invalid pair does not train. Everything else in the sentence
-is wrong, and the part that matters for this decision is wrong in the fix's disfavour.
+is wrong, and the part that matters for this decision is wrong in the fix's disfavor.
 
 **(a) The premise is false.** §5.9 of the design says *"the target model service validates the
 input shape **it receives** and fails closed"*. Canopy never sends arrays. It sends a dataset
@@ -598,7 +598,7 @@ three ingress points pass `sequence.X`, already guaranteed 3-D by the **loader**
 `juniper_recurrence_model/data.py:69-70`. That loader line — not `model.py:162` — is the gate
 that fires. And had `:162` fired, `routers/training.py:91` wraps `lifecycle.run` in **no
 try/except** and the app registers no `ValueError` handler, so it would be an uncaught **500**,
-not a 422. (The 422-on-shape behaviour cited actually lives on `/v1/predict`,
+not a 422. (The 422-on-shape behavior cited actually lives on `/v1/predict`,
 `routers/predict.py:66-71` — a different route.)
 
 One layer deeper, `units/lmu_varstep.py:204-208` **silently expands 2-D → 3-D**
@@ -678,7 +678,7 @@ file). No E2E, `ui/`, `ui_contract/`, contract, snapshot or performance test is 
 
 Three reasons the number does not support the fix:
 
-1. **Those three assertions ARE D2/FR5.** `:135` and `:144` are the bidirectional-greying tests;
+1. **Those three assertions ARE D2/FR5.** `:135` and `:144` are the bidirectional-graying tests;
    `:201` is the §5.3 "table reflects the current dataset on open" test. The fix's entire test
    delta is *removing the enforcement of a ratified decision*. A small delta here measures how
    thinly D2 is pinned, not how safe the change is.
@@ -687,7 +687,7 @@ Three reasons the number does not support the fix:
    ("needs 3-D data" beside an enabled Select), and the §5.8 alert renders above an all-enabled
    table. Making `is_compatible` unary instead breaks `:256-258` and deletes the §5.8 state.
    Either way the true delta is larger than 3.
-3. **Zero of the three cover the behaviour the fix creates.** R1's park-on-invalid-pair state
+3. **Zero of the three cover the behavior the fix creates.** R1's park-on-invalid-pair state
    has no test, in this file or anywhere (§10(d)), and cannot easily get one —
    `_gate_dataset_options_handler` has no `generators=` injection point.
 
@@ -730,7 +730,7 @@ Everything else survives: `:158` (non-live-but-compatible stays `False`), `:163-
 not None`). No E2E or `ui/` test reaches the model modal.
 
 **(b) The three that break are precisely the three that encode D2/FR5.** `:135` and `:144` are
-the bidirectional-greying tests; `:201` is the "table reflects the current dataset on open"
+the bidirectional-graying tests; `:201` is the "table reflects the current dataset on open"
 test (§5.3). So "only 3 assertions" is not reassurance — it is a measurement of how thinly the
 ratified decision is pinned, and the patch's whole test delta is *deleting the enforcement of
 D2*.
@@ -782,12 +782,12 @@ Note the shape of this: the covering tests exercise the snap in its two benign f
 exactly short of the malignant one. That is the vacuous-pass pattern — the branch reads
 "covered" in any coverage report while its dangerous arm is untouched.
 
-**(e) THE HEADLINE — the ✕ behaviour is already pinned by a passing regression test.**
+**(e) THE HEADLINE — the ✕ behavior is already pinned by a passing regression test.**
 
 ```python
 # src/tests/regression/test_model_table.py:170-173
 def test_table_without_a_dataset_treats_all_models_as_compatible():
-    # No dataset selected (e.g. cleared) -> no model is greyed (compatibility is best-effort).
+    # No dataset selected (e.g. cleared) -> no model is grayed (compatibility is best-effort).
     table = DashboardManager._build_model_selection_table(None, "cascor")
     assert all(button.disabled is False for button in _select_buttons(table))
 ```
@@ -822,7 +822,7 @@ exist for either fix today.
 *(This table corrects a first pass of mine that marked `_open_live_switch_modal_handler`,
 `_open_restart_confirm_modal_handler` and `_resolve_oneshot_start_body_handler` as
 NOT-COVERED; an independent census found the three tests. Recorded because the correction runs
-in my brief's favour and should be visible as such.)*
+in my brief's favor and should be visible as such.)*
 
 **(g) Q4 — does any test reach `(recurrence, equities_seq)` through the UI?** **NO ARTIFACT**,
 and the reason is itself a finding.
@@ -871,7 +871,7 @@ Reasons, in order:
 If the extra click in §8.1 is judged unacceptable, the correct increment is the recommended
 fix's *label* ("Select — switches dataset to X") applied to the **✕-enabled** surface, plus
 the §5.6 "+ notice" — i.e. take the fix's UX ideas and drop its predicate change. That
-composite ships D4, honours D2, leaves OQ-6 open for its spike, and avoids R1 entirely.
+composite ships D4, honors D2, leaves OQ-6 open for its spike, and avoids R1 entirely.
 
 ### The concrete diff I am recommending
 
@@ -919,7 +919,7 @@ and two lines of product code** — against the recommended fix's three deleted 
 | B1-d | `:7187-7207` | Start is gated on model `status` only, never on dataset compatibility. |
 | B1-e | `:2845` | `nn_dataset_type: None` is POSTed unguarded; `exclude_none=True` at `main.py:3993` turns it into a vacuous 200 + a false pending-change banner. |
 | B1-f | `:2668-2685` | One-shot start ignores the user's `nn-gen-param` inputs entirely; only registry `default_params` are forwarded. |
-| B1-g | `:5422` | `restart-ds-type` is seeded `gated_dataset_options(DEFAULT_MODEL_KEY)` and **nothing ever writes its `options`** (only `:5268` writes `value`). The restart modal is permanently gated to **cascor**. Latent today; **either** fix un-masks it — on recurrence it would show `equities_seq` greyed "needs a 2-D model" and the five 2-D types selectable, exactly inverted. Shared prerequisite, not a discriminator. (Practical reachability is limited: the modal opens from the cascor pending-dataset banner.) |
+| B1-g | `:5422` | `restart-ds-type` is seeded `gated_dataset_options(DEFAULT_MODEL_KEY)` and **nothing ever writes its `options`** (only `:5268` writes `value`). The restart modal is permanently gated to **cascor**. Latent today; **either** fix un-masks it — on recurrence it would show `equities_seq` grayed "needs a 2-D model" and the five 2-D types selectable, exactly inverted. Shared prerequisite, not a discriminator. (Practical reachability is limited: the modal opens from the cascor pending-dataset banner.) |
 | B1-h | recurrence | `RecurrenceBackend.start_training` returns `ok=True` synchronously (`recurrence_backend.py:156`) while the real 422 lands async on a daemon thread (`:158-173`), and `dashboard_manager.py:6308-6324` maps only cascor reasons → **no failure ever renders**. Canopy says "Training started successfully" for a run that never started. |
 | B1-i | cascor | `api/app.py:522-543` `_auto_start_training` bypasses `_artifact_to_tensors` — **no ndim check** — mis-reads `x_train.shape[1]` (lookback) as `input_size` at `:536`, and the eventual failure is swallowed by `logger.exception` at `:546-547`. Env-var reachable (`settings.py:546`). |
 
@@ -947,6 +947,6 @@ Second — and this is the reframe that matters — **the ✕ is what legitimate
 snap at `:2706`.** Under D4 the snap runs from a state the user *deliberately emptied*: it
 **fills a hole the user opened**, which is what §5.6's "keep model, clear dataset" contemplates.
 Under the unary fix the same line runs from a state the user *chose*: it **overwrites a
-selection**, which §5.6 never authorises. Same line of code; opposite relationship to user
+selection**, which §5.6 never authorizes. Same line of code; opposite relationship to user
 intent. Claim 2's "resurrects existing tested code" is therefore not merely inverted on volume
 (§9) — it is inverted on *legitimacy* too.

@@ -31,21 +31,21 @@ W5.2's acceptance criterion (“no eval row precedes a train row”) is also too
 
 ## MAJOR
 
-### M-A — F-SCI1 attributes the failure to unnormalised RFF inputs despite mandatory train-fold RFF standardisation
+### M-A — F-SCI1 attributes the failure to unnormalized RFF inputs despite mandatory train-fold RFF standardization
 
 **Claim attacked**: “`normalize_features` is unset ... raw price-level features drift out of the RFF kernel's training support,” with the observed pattern “consistent with regime shifts rather than a code fault.”
 
-**Evidence**: `juniper-recurrence-model/juniper_recurrence_model/readouts.py:226-259` makes per-column standardisation of the LMU memory mandatory and train-fold-only; RFF fits and persists those statistics. `model.py:186-211` materialises a fresh readout on every fit. The plan discusses producer normalisation as though raw price levels enter the RFF kernel directly. They do not. Producer normalisation may still alter LMU dynamics, but that is a different mechanism.
+**Evidence**: `juniper-recurrence-model/juniper_recurrence_model/readouts.py:226-259` makes per-column standardization of the LMU memory mandatory and train-fold-only; RFF fits and persists those statistics. `model.py:186-211` materializes a fresh readout on every fit. The plan discusses producer normalization as though raw price levels enter the RFF kernel directly. They do not. Producer normalization may still alter LMU dynamics, but that is a different mechanism.
 
 The raw artifact shows predictions large enough for RMSE 3.27 against return-scale targets (`24-c-crossval-shadow.txt`), which deserves direct prediction/design diagnostics before “regime shift.”
 
 **Severity**: MAJOR — the leading mechanism is mis-stated and can send R4 toward a producer toggle that does not diagnose the actual extrapolating component.
 
-**Smallest correction**: State that RFF standardises **memory states**, not raw X. Add matrix cells/diagnostics for memory-state train/eval z-score range, RFF design range, target variance, prediction range, `target_dt`, theta, coefficient norm, and ridge conditioning. Remove the regime-shift inference until measured.
+**Smallest correction**: State that RFF standardizes **memory states**, not raw X. Add matrix cells/diagnostics for memory-state train/eval z-score range, RFF design range, target variance, prediction range, `target_dt`, theta, coefficient norm, and ridge conditioning. Remove the regime-shift inference until measured.
 
 ### M-B — the plan omits a direct code-level SCI hypothesis: service-default theta bypasses fold-local resolution
 
-**Claim attacked**: W5.1's matrix is sufficient to distinguish normalisation/readout/ridge causes.
+**Claim attacked**: W5.1's matrix is sufficient to distinguish normalization/readout/ridge causes.
 
 **Evidence**: `LMURegressor.fit` resolves data-driven theta only when `self.theta is None`, then mutates `self.theta` (`model.py:172-179`). Fresh models prevent cross-fold state carry-over, so that attack failed. But the service computes `theta = req.theta if supplied else settings.default_theta` and closes over that value for every fold (`routers/crossval.py:78-110`). If `default_theta` is non-null, every fold bypasses fold-local resolution.
 
@@ -91,7 +91,7 @@ There is no restore-on-boot implementation in the app; restore is an explicit PO
 
 **Claim attacked**: ENV/driver/params/contract/SCI are the useful root partition.
 
-**Evidence**: Compose pins data 0.16.0, recurrence 0.5.0, canopy 0.8.1 (`docker-compose.yml:164,598,662`) and has its own secrets/wiring. That is release/deployment compatibility, not host ENV. Separately, recurrence serialises training and CV with independent locks, while canopy and CLI can target the same service; status/model state is process-global.
+**Evidence**: Compose pins data 0.16.0, recurrence 0.5.0, canopy 0.8.1 (`docker-compose.yml:164,598,662`) and has its own secrets/wiring. That is release/deployment compatibility, not host ENV. Separately, recurrence serializes training and CV with independent locks, while canopy and CLI can target the same service; status/model state is process-global.
 
 The plan handles a train 409 and crossval 409 individually but never establishes cross-operation exclusion or ownership. A canopy fit and CLI CV/snapshot/predict can therefore contend for or observe one shared model without run identity.
 
@@ -107,7 +107,7 @@ The plan handles a train 409 and crossval 409 individually but never establishes
 
 **Severity**: MAJOR — P0 can go green while the supported artifact family and chronology metadata remain unproved.
 
-**Smallest correction**: Parameterise real-validator route tests over single/multi-ticker artifacts, missing/malformed ticker/date metadata, and old tolerated `_full` artifacts; assert derived row order, not only count; update the stale route contract.
+**Smallest correction**: Parameterize real-validator route tests over single/multi-ticker artifacts, missing/malformed ticker/date metadata, and old tolerated `_full` artifacts; assert derived row order, not only count; update the stale route contract.
 
 ## MINOR
 
@@ -126,7 +126,7 @@ The plan handles a train 409 and crossval 409 individually but never establishes
 
 ## Attacks that failed
 
-1. **State carry-over between folds** — failed. `cross_validate` requests a fresh model per fold (`executor.py:129-154`), and each model materialises a fresh readout (`model.py:186-206`).
+1. **State carry-over between folds** — failed. `cross_validate` requests a fresh model per fold (`executor.py:129-154`), and each model materializes a fresh readout (`model.py:186-206`).
 2. **Full-view scaler leakage** — failed. RFF statistics are fit inside each model/readout from the training memory block (`readouts.py:226-259`); leakage would tend to improve rather than explain the catastrophe.
 3. **Embargo off-by-one for the audited single ticker** — failed. `train_end = eval_start - embargo` and eval begins at `eval_start` (`splits.py:117-133`), producing exactly the requested row gap. The configured embargo may be scientifically too small, but it is not off by one.
 4. **No-staging canopy path accidentally sends generic `nn_dataset_elements=1000`** — failed. `_resolve_oneshot_start_body_handler` uses only registry defaults (`dashboard_manager.py:2921-2946`). Generic typed fields enter only the staged path, where the real defect exists (`recurrence_backend.py:100-131`).
@@ -135,6 +135,6 @@ The plan handles a train 409 and crossval 409 individually but never establishes
 
 ## Verdict
 
-The plan correctly isolates the observed stale-wheel 422 and several operator-reporting defects, but it is not implementation-safe as written. W5.2 duplicates an existing model-core capability in the wrong package and changes embargo units; W0.3 can relabel scientific failure as degradation; and the SCI hypothesis overlooks mandatory RFF memory-state standardisation and a theta-resolution branch.
+The plan correctly isolates the observed stale-wheel 422 and several operator-reporting defects, but it is not implementation-safe as written. W5.2 duplicates an existing model-core capability in the wrong package and changes embargo units; W0.3 can relabel scientific failure as degradation; and the SCI hypothesis overlooks mandatory RFF memory-state standardization and a theta-resolution branch.
 
 Compose snapshot persistence and shared-service concurrency remain outside the five-root-class story. Evidence is one host/day and one AAPL artifact, so broad timing and causal language must remain provisional.

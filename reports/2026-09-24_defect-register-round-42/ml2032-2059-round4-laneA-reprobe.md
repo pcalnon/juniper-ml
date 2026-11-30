@@ -23,7 +23,7 @@
 | 6 | juniper-ml sites read this checkout, and the always-on test needs no sibling | #2059 body | `_site_path` `:294-300`. The default run fails on S1/S2/S3. The CI log for `f5222f9d` shows the test ran ok while the 3 cross-repo tests skipped ("ecosystem root not found"). `ci.yml` has no path filter | REPRODUCED |
 | 7 | Site paths and markers exist at `origin/main` and point at the named construct | test `:183-217` | canopy `src/security.py:82` (filter), `:112`/`:116` (loop); service-core `security.py:45`, `:73`/`:77`. Each marker occurs exactly once per file | REPRODUCED |
 | 8 | Service-core's copy "was watched by nothing" | #2059 body; test `:187-188` | Service-core's own `test_security.py:63` catches filter removal, strip removal and enabled-from-raw. It does not catch `any()` or `break` | REFUTED for the filter, REPRODUCED for the compare |
-| 9 | "No behavioural test can tell the `matched` loop from `any(...)`" | #2059 body; test `:205-209`; `…DEFECT-REGISTER.md:1580` | A spy on `compare_digest` counts 3 calls vs 1. Canopy #660's own `test_validate_compares_every_key_even_when_the_first_matches` fails on both `any()` and `break` | REFUTED |
+| 9 | "No behavioral test can tell the `matched` loop from `any(...)`" | #2059 body; test `:205-209`; `…DEFECT-REGISTER.md:1580` | A spy on `compare_digest` counts 3 calls vs 1. Canopy #660's own `test_validate_compares_every_key_even_when_the_first_matches` fails on both `any()` and `break` | REFUTED |
 | 10 | Canopy configures exactly one key | test `:212-214` | `[api_key] if api_key else None` | REPRODUCED |
 | 11 | pre-commit passes | #2059 body | PR checks: Pre-commit 3.12/3.13/3.14 pass (not re-run locally) | REPRODUCED via CI |
 | 12 | Register on `main` equals `b8b24b41` | brief | Blob `45d34c6e` at `b8b24b41`, `6c60f154`, `f10fd681`, `8541f4fe` and `main` | REPRODUCED |
@@ -69,9 +69,9 @@
   - Canopy's own suite catches all three. Service-core's suite misses both compare variants, so for the canonical copy nothing catches them.
 - **Fix:** port canopy's spy test into `juniper-service-core/tests/test_security.py` (and into data and cascor), or make the gate check the syntax tree.
 
-**3. LOW (T1 and T2): the claim that no behavioural test can distinguish the loop from `any()` is false.**
+**3. LOW (T1 and T2): the claim that no behavioral test can distinguish the loop from `any()` is false.**
 - **Where:** test `:205-209`, the #2059 PR body, and `…DEFECT-REGISTER.md:1580`.
-- **Why it matters:** #660 — the very PR line 1580 now cites — ships a behavioural test that distinguishes them. This premise is what justified choosing a source marker as the instrument.
+- **Why it matters:** #660 — the very PR line 1580 now cites — ships a behavioral test that distinguishes them. This premise is what justified choosing a source marker as the instrument.
 - **Fix:** correct the text and add the spy test.
 
 **4. LOW (T1): "Unwatched until then" is wrong for the blank-key filter.**
@@ -133,9 +133,9 @@
 ### What this evidence cannot support
 - That the cross-repo gate passes in CI (it has not run there), or that the PyPI build of doc-tools behaves like the in-repo 0.1.2 I used.
 - Anything about the owner's words or the options put to the owner: rows 25, 32 and 34 have no artifact.
-- Deployed canopy behaviour: a checkout is not a deployment.
+- Deployed canopy behavior: a checkout is not a deployment.
 - Route totals under a different counting convention (I excluded HEAD and counted only HTTP routes).
-- The h11 / httptools header-stripping behaviour, which I did not re-measure. It underlies the unchanged "Over HTTP" reading.
+- The h11 / httptools header-stripping behavior, which I did not re-measure. It underlies the unchanged "Over HTTP" reading.
 
 ### Slips and hygiene
 - No environment variables or credentials were printed, and nothing was sent externally.

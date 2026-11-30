@@ -29,7 +29,7 @@ ATTACK THESE CONCLUSIONS, each separately:
 (e) The census-based claim that only three documents were stale (juniper-ml REFERENCE.md, predict_merge.py, canopy AGENTS.md) — is that a universal claim the instrument cannot support?
 (f) "Not owner-gated" for the author's own PRs, and "startable and belongs to the tip" for item 1 — defensible? Is anything the banner calls owner-gated actually doable without the owner, or vice versa?
 (g) deploy#227: is pinning data 0.15.0 safe for the deployed stack (juniper-cascor 0.11.0, juniper-canopy 0.8.1, demo-seed) given data 0.15.0's CHANGELOG (fetch `gh api repos/pcalnon/juniper-data/contents/CHANGELOG.md`)? Attack its claims "the one changed combination is unreachable on the shipped stack" and "demo-seed requests spiral only, so neither change reaches it". Is adding a retroactive CHANGELOG entry for deploy#226 and editing the canopy entry's last sentence appropriate?
-(h) Self-serving framing: does the banner present the author's own work more favourably than the evidence supports anywhere?
+(h) Self-serving framing: does the banner present the author's own work more favorably than the evidence supports anywhere?
 
 OUTPUT (final message only is returned): numbered findings — the conclusion attacked, verdict (SURVIVES / PARTIALLY REFUTED / REFUTED), severity (CRITICAL/MAJOR/MINOR), evidence with commands/quotes, and the minimal correction you propose. Then an overall verdict. Terse, no preamble.
 
@@ -131,7 +131,7 @@ Verdict: **PARTIALLY REFUTED**. Severity: **MINOR**.
 - Wave 4 is narrowed to "register the token":
   - Procedure §7 exists "so the registration is not mistaken for completion".
   - Where Wave 4 names the environment is still undecided (§10).
-  - The empty-environment-name behaviour is "Unverified … Test it in a throwaway repository first". That test is startable now without the owner.
+  - The empty-environment-name behavior is "Unverified … Test it in a throwaway repository first". That test is startable now without the owner.
   - The tip also says "Wave 4 is not only two secrets" (authenticated Pi pulls, plan §6 OQ-1). The banner omits all of this.
 - Item 1: the re-scope is the banner's own, not the tip's.
   - The tip's text is stale. `cascor/publish-image.yml:210-238` now runs `check_image_no_secrets.py` and an import on the publish path.

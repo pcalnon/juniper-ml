@@ -389,7 +389,7 @@ That is a first-party, dated, in-repo corroboration of this lane's independent f
 Commit-message search across all ml refs since 2026-09-02 for `clearable`, `catch-22`,
 `I-cover`, `OQ-N` → **empty**. Matches for `deadlock` → **empty**. Matches for `reachab` and
 `selection` are all X7 design revisions, F-CANOPY-035/037/042/046 E2E docs, and unrelated
-soak/handoff work. The only code produced in the neighbourhood is
+soak/handoff work. The only code produced in the neighborhood is
 `util/ad-hoc/2026-09-04_x7_offload_census{,_v2}.py` (`fd6ac4bd`), which measures X7's off-loop
 sites — not this arc.
 
@@ -412,7 +412,7 @@ message:
    +13) and to a change hidden inside an unrelated commit's diff.
 3. **Whole-`src/` diffstat.** All 46 changed files were enumerated;
    `src/model_registry.py` and `src/backend/recurrence_backend.py` are absent from it, so no
-   change to them can exist regardless of how it was labelled.
+   change to them can exist regardless of how it was labeled.
 4. **Unmerged and off-`main` surfaces.** `gh pr list --state open` (0), all 8 closed-unmerged
    PRs since 09-01 (inspected: all Cursor docs/tests), `git branch -a` (133 lines, local +
    remote), the centralized worktree directory (23 canopy entries, every one inspected by name;

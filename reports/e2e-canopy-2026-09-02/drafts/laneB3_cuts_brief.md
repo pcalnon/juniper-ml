@@ -3,7 +3,7 @@ You are the ROUND-3 adversarial reviewer (Lane B3) of juniper-canopy#676 under t
 READ-ONLY: no edits, commits, pushes or PR comments. Do not start or stop any canopy/cascor/data process; never touch ports :8051, :8101, :8202 or any :805x leg. Scratch work in `mktemp -d`. Python: `conda run -n JuniperCanopy1 python ...`.
 
 FROZEN ARTIFACT (git objects in /home/pcalnon/Development/python/Juniper/juniper-canopy):
-- the round-2 corrections, exactly: `git -C <that path> diff c360fb53 040dc5c1` (local commits; 4 files: CHANGELOG.md, src/frontend/assets/ws_dash_bridge.js, src/frontend/components/replay_player_panel.py, src/tests/unit/frontend/test_idle_dispatch_cuts.py). No behaviour change is intended except one test assertion (dict Interval ids now fail explicitly).
+- the round-2 corrections, exactly: `git -C <that path> diff c360fb53 040dc5c1` (local commits; 4 files: CHANGELOG.md, src/frontend/assets/ws_dash_bridge.js, src/frontend/components/replay_player_panel.py, src/tests/unit/frontend/test_idle_dispatch_cuts.py). No behavior change is intended except one test assertion (dict Interval ids now fail explicitly).
 - the PR head `4b4cfb16` (one signed commit on canopy main `0254a7ec`); its tree is claimed identical to `040dc5c1`. Its commit message is the squash body that will land on main: `git -C <path> log -1 --format=%B 4b4cfb16`.
 - the PR description: `gh pr view 676 --repo pcalnon/juniper-canopy --json body,title --jq .` (read-only). It may lag the corrections; report what it still gets wrong.
 

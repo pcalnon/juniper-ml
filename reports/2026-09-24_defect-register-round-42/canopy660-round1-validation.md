@@ -4,7 +4,7 @@
 
 **Head re-checked:** `13eccae04c59bde762af6435ade8813e413072ce`. It has not moved since I started, so every read below is against the current head.
 
-**D1 (Medium): the behaviour-change section understates what opens, and nothing new is logged.**
+**D1 (Medium): the behavior-change section understates what opens, and nothing new is logged.**
 - **Claim.** The PR #660 body says "HTTP refused every keyed request" before the fix, and after it "every path is open. That is what the posture check's WARNING already said". The canopy `CHANGELOG.md` entry says "It now disables auth, which is what that log line said."
 - **Why it's incomplete:**
   - Before the fix, a whitespace-only env key left `APIKeyAuth` enabled. `require_browser_control_auth` (`src/security.py:372-403`) therefore took step 3: keyless `/api/train/*` requests had to pass the Origin allowlist and a CSRF token.
@@ -45,7 +45,7 @@
 - **Fix.** Apply one rule, `key if key and key.strip() else None`, to all readers. Or make `get_secret` strip env values the way it strips file values; that is a separate decision because it changes `" k "` keys.
 
 **D4 (Low): "already fixed" is true only of juniper-service-core's source, not its release.**
-- **Claim.** "the only copy still carrying the two defects the other three had already fixed"; "the behaviour all three siblings already have."
+- **Claim.** "the only copy still carrying the two defects the other three had already fixed"; "the behavior all three siblings already have."
 - **Evidence.** The published juniper-service-core 0.7.0 wheel (latest on PyPI, and canopy's `requirements.lock:81` pin) still ships `return any(hmac.compare_digest(api_key, k) for k in self._api_keys)`. Only juniper-ml `main` (#1974) has the flag loop.
 - **Fix.** Say "on main; unreleased in juniper-service-core".
 

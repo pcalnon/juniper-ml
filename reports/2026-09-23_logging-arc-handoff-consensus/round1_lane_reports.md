@@ -119,7 +119,7 @@ Exactly the eight lines the claim cites (`:612-668`), and `:620` (the `verbose` 
 
 **Verdict: CONFIRMED — citations exact, reasoning sound**
 
-`src/tests/unit/test_logger_frame_resolution.py` (0d2d826), all line numbers verified exact: `_legacy_frame_info` at **53-55**; `_probe`'s comparison line at **79** (`return _read(_legacy_frame_info(frame)), _read(Logger._frame_info(frame=frame))`); `test_matches_legacy_at_several_depths` loops `for depth in (0, 1, 5, 12)` (**82**); `test_reports_the_caller_not_the_logger`'s wrapped call at **98** (`return Logger._frame_info(frame=currentframe())` inside `stands_in_for_logger_info`); docstring **90-96**, containing the exact quoted phrase "rather than calling `_frame_info` directly" (line 92) and "right behaviour and a wrong test" (line 96).
+`src/tests/unit/test_logger_frame_resolution.py` (0d2d826), all line numbers verified exact: `_legacy_frame_info` at **53-55**; `_probe`'s comparison line at **79** (`return _read(_legacy_frame_info(frame)), _read(Logger._frame_info(frame=frame))`); `test_matches_legacy_at_several_depths` loops `for depth in (0, 1, 5, 12)` (**82**); `test_reports_the_caller_not_the_logger`'s wrapped call at **98** (`return Logger._frame_info(frame=currentframe())` inside `stands_in_for_logger_info`); docstring **90-96**, containing the exact quoted phrase "rather than calling `_frame_info` directly" (line 92) and "right behavior and a wrong test" (line 96).
 
 Traced the call stack concretely: `_frame_info` (logger.py:296-327) does `target = frame.f_back`. Today, `cls._frm()` executes textually inside each emit method (e.g. `info`), so `currentframe()` returns `info`'s frame; `_frame_info`'s one `.f_back` reaches the real application caller. If `cls._frm()` moves inside `_log_at_level` (P2.1) without compensation, `currentframe()` would instead return `_log_at_level`'s own frame — one level deeper — and `_frame_info`'s existing one-hop logic would land on `info`, not the real caller, breaking both test classes. Passing `cls._frm().f_back` from `_log_at_level` (taking the extra hop explicitly at the new call site, before handing the frame onward) reproduces exactly the frame shape `_frame_info` always received, so `_frame_info` needs no change and both tests keep passing unmodified. The prescription is correct.
 
@@ -374,7 +374,7 @@ Ran both scripts at `8065ca0f5b511121bfb0b4f14107b8dfe41ba82b`, `010d0359b4907d1
 
 ### Item 6 (optional) — cascor#667 isEnabledFor memo
 
-`util/ad-hoc/2026-09-21_p14_isenabledfor_memo_verify.py` (stdlib-only) run with `--old` = `juniper-cascor--wip--logging-p14--20260921-0340--1b918e61` (HEAD confirmed `1b918e61`, unmemoised) and `--new` = `juniper-cascor--p01--logging-corpus--20260922-0630--8065ca0f` (HEAD confirmed `8065ca0f`, memoised). Both worktrees confirmed `git status --short` clean after the run (untouched).
+`util/ad-hoc/2026-09-21_p14_isenabledfor_memo_verify.py` (stdlib-only) run with `--old` = `juniper-cascor--wip--logging-p14--20260921-0340--1b918e61` (HEAD confirmed `1b918e61`, unmemoized) and `--new` = `juniper-cascor--p01--logging-corpus--20260922-0630--8065ca0f` (HEAD confirmed `8065ca0f`, memoized). Both worktrees confirmed `git status --short` clean after the run (untouched).
 
 - Behavior: **132 cells compared (11×12), IDENTICAL in every cell** — matches "132/132" exactly.
 - Timing: my run got **1,891.6 → 452.4 ns, 4.18×**, vs. the document's **1,270 → 341 ns, 3.73×**. Same order of magnitude and direction (~4× speedup, old in low-microsecond range, new in mid-hundreds-of-ns range); both sides of my measurement scaled up proportionally (~1.3–1.5×) versus the document's, consistent with ordinary system-load variance across different points in time, not a mechanism difference.
@@ -918,7 +918,7 @@ RECON N-4 lists five breaking surfaces. The fifth, filename plus rotation, is ab
 
 **What the handoff should say instead:** "16.70 % is the profiled, attributable share. Its bias against the unprofiled cost is two-sided. Report P2's addressable ceiling, and measure P2's delta as an unprofiled wall-clock A/B (V0 against V1 on the P0.1 cell)."
 
-## Attack 4 — prioritisation: WEAKENED
+## Attack 4 — prioritization: WEAKENED
 
 1. **P0.5 should come first.** The roadmap §2.3 calls it "free on day one". It determines whether a cascor-side P0.4 can run at all. The escape pattern already exists, and the stub's stated rationale (removing `getouterframes` overhead) is obsolete since #563.
 2. **P2.1 doesn't need P0.4.** With its own caller-identity test it is better protected than roadmap guardrail P2-G1's gate. It is low severity: nothing parses the field, and unprofiled it halves the discarded-call cost (2,371 → 1,162 ns per call on this host).
@@ -1134,7 +1134,7 @@ print(logging.Formatter(fc["format"], fc.get("datefmt")).format(rec))  # (26-09-
 | Re-derivation trap: untracked `src/backups/check.py`; `grep -r` gives ~1,144 | DROPPED | | partly in roadmap P6.1 |
 | First wiring site must sit outside the byte-gated trees | CARRIED | the #573 comment says it; moot after decision 10 | |
 | Decision 5 A2-bind: "nothing lands until P1.1, which is now shipped" | **DROPPED** from §0.4 "Ruled but unstarted" | P4.1–P4.3 are now unblocked. The §0.2 note "P2.4 belongs to P4.2" is kept while P4 itself is not listed | roadmap §7 and decision 5 |
-| Decision 6: P6.1–P6.3 authorised | DROPPED | P6.1 is visibly not done: `src/cascade_correlation/backups/` still holds 5 tracked files at `0d2d826` | roadmap decision 6 |
+| Decision 6: P6.1–P6.3 authorized | DROPPED | P6.1 is visibly not done: `src/cascade_correlation/backups/` still holds 5 tracked files at `0d2d826` | roadmap decision 6 |
 | Trap 5.1 (env broken) | CARRIED as obsolete | | |
 | Trap 5.2: the byte-gate mirrors the caller, not the callee; `logger.py` is on `_INTENTIONAL_DIVERGENCE` | DROPPED | directly relevant to P2 (edits `logger.py`) versus decision 4's convergence | roadmap traps 2 and 5; memory `reference_cascor_model_verbatim_extraction_drift` |
 | Trap 5.3: lint with the pinned tools | DROPPED, **still live** | local `black` is 26.5.1, cascor pins 25.1.0; `/tmp/claude-1000/lintenv` still exists | memory ✓ |
@@ -1220,7 +1220,7 @@ print(logging.Formatter(fc["format"], fc.get("datefmt")).format(rec))  # (26-09-
 | §7 defect 3 "§7.1 now names its file" | the roadmap has no §7.1; it is `…LOGGING-REDESIGN-DESIGN.md` line 363 | ✗ the fix introduced a wrong pointer |
 | §7 ✅ "§1 block runs as written" | `bash -n` syntax error | ✗ |
 | §7 ✅ `:620`/`:575`, `:1671`, byte-gate, memo, env | re-checked | ✓ |
-| §4.5 and §4.6 script behaviours | scripts read | ✓ |
+| §4.5 and §4.6 script behaviors | scripts read | ✓ |
 
 ## Top findings, ranked by consequence
 

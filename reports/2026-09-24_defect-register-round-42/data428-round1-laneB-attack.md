@@ -26,10 +26,10 @@
 - **Quoted:**
   - `juniper_data/api/http_cache.py:18-21`: "strong for everything this route does … storage work (APD-DATA-019's territory)".
   - The PR body: "`APD-DATA-019` storage work".
-- **The premise:** the ruling followed `…API-DESIGN-AND-IMPLEMENTATION-PRIMER.md` :3647 and :4227-4232, which say `checksum` is "a SHA-256 over the serialised NPZ bytes", calling it "the textbook strong-validator case". The PR measured `sha256(served) != checksum`.
+- **The premise:** the ruling followed `…API-DESIGN-AND-IMPLEMENTATION-PRIMER.md` :3647 and :4227-4232, which say `checksum` is "a SHA-256 over the serialized NPZ bytes", calling it "the textbook strong-validator case". The PR measured `sha256(served) != checksum`.
 - **Why it is a problem:**
   - RFC 9110 §8.8.1 defines "strong" without a "for what this route does" qualifier.
-  - The same primer's judgement call (:4285) is "Prefer an honest `W/` to a dishonest strong tag."
+  - The same primer's judgment call (:4285) is "Prefer an honest `W/` to a dishonest strong tag."
   - A false premise found after a ruling goes back to the owner. `…DEFECT-REGISTER.md` §2.4 requires rulings to be taken "against evidence re-derived that day".
 - **Wrong row:** `APD-DATA-019` (`…DEFECT-REGISTER.md` :784) is the `/filter` full-population pushdown row (D-F), not an artifact digest. D-F will close it without doing this, so the residual becomes untracked.
 - **Runtime exposure is low:** the service only wires LocalFS (`api/app.py:42`), whose artifact files are written once.
@@ -72,7 +72,7 @@
 - **Artifact-304 access recording is unpinned:** I removed the `record_access` call (`routes/datasets.py:1023`) and all 23 tests stayed green.
 - **"A revalidation costs no artifact I/O" is only half-pinned:** reading the whole artifact via `get_artifact_bytes` before the 304 also stayed green. The test only counts `open_artifact_stream`.
 - **The embed test can go empty silently:** `test_no_representation_that_embeds_metadata_carries_a_counter` never asserts that `listed` or `versions` is non-empty. D-D is about to rework exactly those list routes; today each holds one row.
-- **One test pins the mechanism, not the behaviour:** `test_etag_is_strong_and_is_the_hash_of_the_exact_body` asserts `etag == sha256(body)`. A stored-digest design, the natural one for If-Match compare-and-swap, would fail it while behaving correctly.
+- **One test pins the mechanism, not the behavior:** `test_etag_is_strong_and_is_the_hash_of_the_exact_body` asserts `etag == sha256(body)`. A stored-digest design, the natural one for If-Match compare-and-swap, would fail it while behaving correctly.
 - **The harness:** its PASS reproduced (12/12 caught, controls green, files restored per sha256). But it mutates the checkout in place with no clean-tree precondition. Right now a harness run (pid 929882) is live in the shared PR worktree, alongside uncommitted edits to `http_cache.py`, `routes/datasets.py`, `storage/base.py` and the test file. Consequences:
   - any lane reading that worktree may be reading mutated source;
   - any edit saved to a file while it is mutated gets reverted by `restore()`, which "verifies" only against its own snapshot.

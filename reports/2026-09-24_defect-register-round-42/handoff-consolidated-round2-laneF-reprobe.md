@@ -160,7 +160,7 @@ None.
 | L62: #689, #440, #690 merges; `81154187` (parents `78e99414`, `b9484fef`); armed 01:57:06Z | GraphQL; `pulls/690/commits` | CONFIRMED |
 | L62, L413: validated before merge | merged heads = `97341680` and `0bee089e` | CONFIRMED |
 | L62: data post-merge green | runs on `26491531` | CONFIRMED |
-| L62: "cascor still running at 02:07Z" | `b9484fef` CI/CD cancelled 02:06:57Z | REFUTED (N-5) |
+| L62: "cascor still running at 02:07Z" | `b9484fef` CI/CD canceled 02:06:57Z | REFUTED (N-5) |
 | L59: post-merge CI green on all | `0fbb447a` green 02:16:38Z | MOVED (MV1) |
 | L66: heads; not armed | GraphQL | CONFIRMED |
 | L66, L154, L156: BLOCKED | `mergeStateStatus` BEHIND | REFUTED (L-2) |

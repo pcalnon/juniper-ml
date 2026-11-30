@@ -550,7 +550,7 @@ Even with all of that solved: a blocked loop in worker 1 still black-holes every
 to worker 1. You would trade a **total, reproducible, loud** outage for an **intermittent 1-in-N**
 stall. That is strictly worse for diagnosis — it converts a defect you can reproduce on demand
 into a flake, and it does nothing whatsoever for the blocked request itself. The blocking call is
-still blocking; you have only bought neighbours who are not blocked yet.
+still blocking; you have only bought neighbors who are not blocked yet.
 
 ### 5.4 Verdict
 
@@ -598,7 +598,7 @@ and add a guard so neither reopens.** Everything above is the end state the defe
    — a handler that `await`s anything else cannot take it — but where it applies it is the
    smallest possible change.
 2. **Close the breaker hole on the hot paths.** The breaker covers 5 of 45 cascor invocations,
-   and §1.5 enumerates exactly which Dash-reachable routes are unguarded. Prioritise
+   and §1.5 enumerates exactly which Dash-reachable routes are unguarded. Prioritize
    `/api/stream_health`, `/api/v1/workers/{list,stats}` (which bypass the adapter wrapper
    entirely via `backend._adapter._client`), and the four health routes (§3.4). With
    `failure_threshold=5` / `recovery_timeout=60.0` already configured, this is what collapses the

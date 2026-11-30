@@ -34,7 +34,7 @@ Nothing was edited. The document's hash is unchanged (`ffd111ef…`), and `hvE/`
 
 **4. MEDIUM: cap raises are ordered after the Release, against the memory L110 cites.**
 - **Text:** L112-116 put the caps in step 4, after the Releases.
-- **Evidence:** `feedback_semver_beats_consumer_cap_2026-09-05.md` says "widen the consumer's ceiling … *before* the Release, or the consumer cannot install the artefact", and "raise the … floor only *after* the wheel is on PyPI".
+- **Evidence:** `feedback_semver_beats_consumer_cap_2026-09-05.md` says "widen the consumer's ceiling … *before* the Release, or the consumer cannot install the artifact", and "raise the … floor only *after* the wheel is on PyPI".
 - **Replacement:** "If a bump crosses a cap, the cap PRs land before the Release. Lock and floor PRs follow it."
 
 **5. LOW: F9 is missing from the juniper-ml PR.**
@@ -44,7 +44,7 @@ Nothing was edited. The document's hash is unchanged (`ffd111ef…`), and `hvE/`
 
 **6. LOW: F8's false gate comment is unrouted.**
 - **Text:** L82 "F8 … is killed by F3."
-- **Evidence:** `tests/test_service_fork_drift.py:205-209` says "no behavioural test can tell them apart", which validation `:78-82` refutes. The file is the register lane's (L133).
+- **Evidence:** `tests/test_service_fork_drift.py:205-209` says "no behavioral test can tell them apart", which validation `:78-82` refutes. The file is the register lane's (L133).
 - **Replacement:** "Ask the register lane to correct `:205-209` alongside the `surrogatepass` marker."
 
 **7. LOW: there is no executable rule for which handoff governs.**

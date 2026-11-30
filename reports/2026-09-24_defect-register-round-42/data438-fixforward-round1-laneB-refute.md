@@ -162,7 +162,7 @@ Instrument: `my_mutants.py`, first against seven related test files, then (`14_m
 - **Caught:** MX2 (a per-process `hash()` picks the stripe; `test_meta_cross_process_lock.py` catches it) and MX17.
 
 Fix:
-- Add a two-process create test modelled on `test_meta_cross_process_lock.py`.
+- Add a two-process create test modeled on `test_meta_cross_process_lock.py`.
 - Add a late-create test for a named dataset, and one where the content differs.
 - Plant a symlink with a live target, before the store opens.
 

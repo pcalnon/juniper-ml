@@ -43,7 +43,7 @@ into the bare call:
   suite() of that copy (tmp/v1_15_19/review/suite_harness.py, which stubs pytest and swaps _edits as round 4's `edits` does)
   -> "raised NameError: name 'current' is not defined (in suite, at: if current.count(old) < 1:)".
 Part 2 never runs suite(), so nothing else would catch it. The session's five mutants all fail on Part 1, none on this hole.
-(The ACTUAL change is behaviour-neutral: the same harness run on the landed and the new probes prints and leaves identical
+(The ACTUAL change is behavior-neutral: the same harness run on the landed and the new probes prints and leaves identical
 output, tmp/v1_15_19/review/harness_old.out == harness_new.out, across a tuple edit, two edits of one file, a callable edit,
 a missing anchor and a no-change edit.)
 | fix: fixes.json M1 (2 entries): pair_diff's "replaced" text carries both statements (as "inserted" already carries its
@@ -55,10 +55,10 @@ mutants" counts.
 -----------------------------------------------------------------------------------------------------------------------
 M2 | MAJOR | plan lines 1391 and 1393 (writer :99-106); handoff :18-19 ("The Overtoad's ruling"); PR body
 tmp/v1_15_19/land/pr_body.md:15-18 ("Why this is fix pass 12 and has no review round"); the brief's "What happened"
-| claim: "The Overtoad's choice ...: "let's go with option 1", that is, fix both in one PR, proved to change no behaviour, with
+| claim: "The Overtoad's choice ...: "let's go with option 1", that is, fix both in one PR, proved to change no behavior, with
 the pins moved and this note" and "Like fix pass 11 it answers no BLOCKER or MAJOR, so the stopping rule asks no round after it".
 | evidence: the option the Overtoad chose said the opposite of settled (tmp/v1_15_19/review/read_transcript.py 3540 3600, the
-session's message of 2026-11-27T00:40:52Z, option 1): "**It needs your ruling** on whether a one-line, behaviour-neutral change
+session's message of 2026-11-27T00:40:52Z, option 1): "**It needs your ruling** on whether a one-line, behavior-neutral change
 counts as the "new pass" that needs a review round." The only user message after it (transcript_user_msgs.py 3500) is line
 3598, 2026-11-29T01:57:01.944Z, "let's go with option 1". No ruling on the review round was given; the record and the PR body
 present the session's own reading of the stopping rule as settled and drop the question from their paraphrase of option 1.
@@ -79,7 +79,7 @@ prints as --help) -> check exit 0 "RESULT: PASS", while `--help` differs (help_n
 'TestPyPI index lag â\x80\x94 retrying...' and TEMPLATE_LOOP differs (compare_edits_r3.out). The real diff has neither
 (old and new --help are identical for both files: help_old.out == help_new.out, probes_help_*.out), so this is a blind spot,
 not a defect in the change.
-| fix: fixes.json m1 (3 entries): flag a docstring whose first line changed, and parse the BYTES (ast.parse honours a coding
+| fix: fixes.json m1 (3 entries): flag a docstring whose first line changed, and parse the BYTES (ast.parse honors a coding
 cookie, as the import does). Tested together with M1 (10 of 10 as expected).
 
 -----------------------------------------------------------------------------------------------------------------------
@@ -102,7 +102,7 @@ m3 | MINOR | plan line 52 ("and no check had predicted them: ") and line 1386 (w
 | evidence: the PR's own CodeQL analyses raised both, 14 minutes before the merge (00:17:32Z):
   gh api .../code-scanning/alerts/1144 -> created 2026-11-27T00:03:10Z; .../1145 -> created 2026-11-27T00:03:26Z; each
   alert's instances: refs/pull/2685/merge commit b27bef48 "fixed", refs/heads/main "open".
-  The first two merge-ref analyses (00:03:10Z results=1, 00:03:26Z results=2) analysed batch 4's and batch 8's heads
+  The first two merge-ref analyses (00:03:10Z results=1, 00:03:26Z results=2) analyzed batch 4's and batch 8's heads
   (tmp/v1_15_19/review/merge_ref_parents.out). main's analysis of 26915cbb (00:23:10Z, 326 -> 328) made them open on main.
   The record's own "seven of the first eight reported 1 or 2 results" are these alerts: gh api ".../code-scanning/alerts?
   ref=refs/pull/2685/merge&state={open,fixed,dismissed}" lists exactly two, "1145 fixed py/uninitialized-local-variable ...
@@ -180,7 +180,7 @@ plan passages, the handoff and the done-check and PR-head evidence all name. Fol
 changes again (fix pass 13).
 
 n2 | NIT | util/ad-hoc/2026-11-26_publish_port_check_pr_head.bash:2, :17; util/ad-hoc/2026-11-26_publish_port_verify_all_mains.bash:2
-| claim: ":17 The behaviour is the original's, the refusal of any checker but sha256 a452db3d... included"; ":2 the FINAL checker".
+| claim: ":17 The behavior is the original's, the refusal of any checker but sha256 a452db3d... included"; ":2 the FINAL checker".
 | evidence: present tense, now false (`want=` is 859a20c7..., :49); "FINAL" is the record's name for a452db3d
 (dispositions.md:2142-2143), not fix pass 12's. The new paragraph at :22-24 corrects :17, two paragraphs later. No other current
 pin of a452db3d or bc697f2b exists: git grep finds them only in historical records (the reports/ archive, the 11-25 and 11-27
@@ -220,8 +220,8 @@ n7 | NIT | plan line 1393 (writer :104)
 
 n8 | NIT | plan line 1397 (writer :113-114)
 | claim: "five mutants failed (... `raw` bound to another value)".
-| evidence: M5 (`raw = b"x"`) changes no behaviour: the value is dead on every path (Part 2: "13 of 13 cases equal" in
-tmp/v1_15_19/mut/M5-raw-value/check.out). Its failure shows the statement diff's strictness, not that it sees behaviour.
+| evidence: M5 (`raw = b"x"`) changes no behavior: the value is dead on every path (Part 2: "13 of 13 cases equal" in
+tmp/v1_15_19/mut/M5-raw-value/check.out). Its failure shows the statement diff's strictness, not that it sees behavior.
 | fix: fixes.json n8 (2 entries).
 
 n9 | NIT | plan lines 53 and 1386 ("nothing either file does changed"); the checker's and the probes' headers
@@ -234,7 +234,7 @@ every frame after line 10 in a traceback, should either script ever print one.
 
 -----------------------------------------------------------------------------------------------------------------------
 Verified, no finding (each re-derived from its source):
-- Behaviour (A): read_regular() on every path (lstat raising, lstat non-regular, os.open raising, fdopen/fstat/read raising inside
+- Behavior (A): read_regular() on every path (lstat raising, lstat non-regular, os.open raising, fdopen/fstat/read raising inside
   the `with`, fstat non-regular, over and within the bound): `raw = b""` is dead or overwritten before any read on every path,
   and no `with` here suppresses an exception (a file object's __exit__ returns None). suite(): `text` was read only through the
   restore loop's own binding; the call and its argument evaluation are unchanged; round 4's probes reuse suite() the same way.
@@ -262,7 +262,7 @@ Verified, no finding (each re-derived from its source):
   were only read after ml#2687.
 - Writer (F): the 10 anchors each occur once; first run on HEAD's plan applies 10, a second run and --check report 10 already
   applied, exit 0; the long-line guard reads 28 before and after (the one changed long line, Date, was already long, 1588
-  characters); the result equals the working tree's plan byte for byte; list nesting matches the neighbours; no MD032.
+  characters); the result equals the working tree's plan byte for byte; list nesting matches the neighbors; no MD032.
 - Handoff (G): 963 words; complete against the plan's "What remains" and §6's sitting (R16, R17, R18, R26, R41 still open on
   main's inventory at b7940c02), except as B1; its Verification commands are runnable and their expected outputs right (archive
   --check: 70 PASS, exit 0), except as m4.

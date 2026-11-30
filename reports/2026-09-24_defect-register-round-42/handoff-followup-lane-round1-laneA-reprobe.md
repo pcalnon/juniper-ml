@@ -54,7 +54,7 @@ I found two HIGH findings. The document's F5 fix is wrong, and canopy#685 has me
 
 **8. LOW: "edited by Copilot Autofix" is unproven.**
 - The commit is `095a21085a`, authored "Paul Calnon", message "refactor(mutation_check): improve file handling with context managers". It has no Autofix trailer, and I found no CodeQL alert on the file.
-- Behaviour is unchanged, as claimed: `originals[path]` is recorded before `text` is reassigned, and a `continue` follows.
+- Behavior is unchanged, as claimed: `originals[path]` is recorded before `text` is reassigned, and a `continue` follows.
 
 **9. NIT: Git status.** `origin/main` has moved to `7e8c7ff9` (#2081), so this worktree's HEAD `c061a99f` is one commit behind. #2081 does not overlap the 18 untracked files.
 
@@ -68,7 +68,7 @@ I found two HIGH findings. The document's F5 fix is wrong, and canopy#685 has me
 
 - **PRs:**
   - **#690:** head `78e99414`, branch `fix/shortfall-688-validation`, 2 commits (`c4e002d2`, `78e99414`), open, not armed.
-  - **#689** (`97341680`) and **data#440** (`0bee089e`): branch `fix/bytes-compare-no-500`, open, not armed. The register lane's acknowledgement names these same validated heads.
+  - **#689** (`97341680`) and **data#440** (`0bee089e`): branch `fix/bytes-compare-no-500`, open, not armed. The register lane's acknowledgment names these same validated heads.
   - **#688:** merged as `7f4a7213`. Its body states the supersession, "keep while fetched splits stay", the seven findings, #686's fixup and the conflict resolution.
   - **#686:** CLOSED at 18:45Z.
   - **#687:** merged as `ec8b5bdb`. It really conflicted on two lines: a `merge-tree` run gives two one-line conflicts in `manager.py`, the `_reload_dataset(...)` call and its signature.
@@ -87,7 +87,7 @@ I found two HIGH findings. The document's F5 fix is wrong, and canopy#685 has me
   - `cascor688-validation.md`: 2 MEDIUM, 3 LOW, 2 NIT.
   - `cascor690-fixup-implementation-report.md`: "f"/"n" were read as true.
   - bytes-compare validation: 9 files sent 25 envelopes (24 errors plus 1 log batch), 0 failures over U+0000–U+10FFFF, 0 responses of 500, and a timing profile that follows only the configured key's length.
-  - `canopy685-implementation-report.md`: judgement calls (a)–(c) and the frame-local key capture.
+  - `canopy685-implementation-report.md`: judgment calls (a)–(c) and the frame-local key capture.
 - **Commands:**
   - Command 1 printed the document's four heads when I first ran it.
   - Command 2 printed "Ran 11 tests … OK (skipped=3)"; the 3 skips name `JUNIPER_DRIFT_TEST_FORCE_LOCAL`.

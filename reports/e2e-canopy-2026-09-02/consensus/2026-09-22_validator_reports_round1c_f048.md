@@ -61,7 +61,7 @@ So the lock needs the cycle plus any callback that is pending at every pass. A m
 - The "server-side census" is really a browser wire census (`2026-09-08_replay_block_redrive.py:146-163`). It saw 0 replay-state responses in all three runs.
 - Lane A agrees: 0/559 and 0/602 requests naming replay-state, a positive control answering in 1-2 s, and B requested for about 162 s, never prioritized.
 
-**Part 4(c): parking the poll. SURVIVES, and is more discriminating than the claim realises.**
+**Part 4(c): parking the poll. SURVIVES, and is more discriminating than the claim realizes.**
 - With the poll parked, and the WS append inert, only B can hold A's Inputs. The primary writers are B alone (`:961`) and `update_metrics_store` alone (`dashboard_manager.py:4485`). So A's block requires the cycle.
 - Caveat: the parked run and the census were separate runs. The parked run shows A never applied, not where A sat in the queue. One run combining the parked poll, the census and a click would close this.
 

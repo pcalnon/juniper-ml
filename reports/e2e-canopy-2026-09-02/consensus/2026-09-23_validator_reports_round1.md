@@ -239,7 +239,7 @@ The replay code under review is `REPLAY_CONTROLS_JS`, byte-identical at c0530279
 
 **3. SHOULD-FIX: the evidence is below the bar in `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md` §3.** Closing a finding with n=3, one session, new instruments and absolute claims puts this in the top-right cell.
 - **Live runs.** Only 4 clicks were made during playback, all pauses at 1x (`2026-09-23_f054_live_pause_8055_fix.json` plus one in the redrive). Every speed, step, start, end and slider step in `2026-09-23_f054_replay_block_redrive_8055_settle16.json` was driven while **paused**, so none was exposed to eviction.
-- **The PR's clean room** (`util/ad-hoc/2026-09-23_f054_replay_tick_cleanroom.py`) had one server callback, so the pool was never contended. Its `cs_all` row, labelled "this PR", ran a hand-written port (`M_JS`, lines 126-170), not the registered JS.
+- **The PR's clean room** (`util/ad-hoc/2026-09-23_f054_replay_tick_cleanroom.py`) had one server callback, so the pool was never contended. Its `cs_all` row, labeled "this PR", ran a hand-written port (`M_JS`, lines 126-170), not the registered JS.
 - **The missed latency prediction** (1.4–2.4 s) was put down to main-thread saturation (ledger L8032-8034). The `prioritized` queue was never instrumented, although `e2e_f027_slots.py` exists for exactly that.
 - **Tick counting was never exercised live.** Every live step was +1.
 

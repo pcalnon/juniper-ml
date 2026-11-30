@@ -19,7 +19,7 @@ was **measured live on 2026-07-02** and filed as UX finding **F-D** and **F-F** 
 trigger list. The first warning is **2026-04-04** ("can make the dashboard unresponsive").
 
 X7 as stated — *total* unresponsiveness gated on **cascor being unreachable** — is the untreated tail
-of that class with a new amplifier the prior art never modelled: an unreachable upstream turns a
+of that class with a new amplifier the prior art never modeled: an unreachable upstream turns a
 bounded self-contention cost into a ~123 s-per-request event-loop stall.
 
 **Note**: the identifier `X7` appears **nowhere** in `juniper-canopy/`, `juniper-ml/notes/`, or
@@ -63,7 +63,7 @@ frontend `requests.*` calls were not touched.
 
 - **`JR-CAN-PERF-003`** — *"API timeout must be reduced for fast-interval callbacks."*
   `juniper-ml/notes/requirements/by-status/proposed.md:8424-8436`. Status **proposed**, P2, owner `can`.
-  This is literally HIGH-005's remediation #1 from A2, formalised and never shipped.
+  This is literally HIGH-005's remediation #1 from A2, formalized and never shipped.
 - **`JR-CAN-PERF-004`** — *"Dashboard HTTP polling ignores WebSocket relay."*
   `…/proposed.md:10019-10028`. Status **proposed**, P2. A plan exists (A6); no code.
 - Adjacent: **`JR-CAN-OBS-011`** — *"Dashboard must not hardcode localhost:8050 URLs"* (`…/proposed.md:10030`).
@@ -126,7 +126,7 @@ rows were re-scored BLOCKED instead.
 |---|---|---|---|
 | `M-DATASET-17..26` | **10** | **Provisioning, explicitly "not a defect"**: `equities`/`equities_seq` report `available:false` because the optional `juniper-data[equities]` extra was absent. Evidence `:4009-4011`, `:4846-4856`: *"Install `juniper-data[equities]` and both generators become available. **Nothing in canopy or cascor changes.**"* | **NO** |
 | `M-TOPOLOGY-09..16, -18` | **9** | Re-attributed twice: F-CANOPY-006 → F-CANOPY-037 (callback starvation) → **F-CANOPY-039** (duplicate store instance). Matrix `:473-490`. | **PARTIAL** — congestion family, but the *client-side* 12-slot variant, not the cascor-down variant |
-| `M-METRICS-11..16, -18, -27` | **8** | Replay timeline never materialises; `max_index` stays 0 so every index transition clamps. Evidence `:3908-3916`: *"**Whether that is a third face of F-CANOPY-027 or its own defect is not established**, and is deliberately not claimed here."* | **CANDIDATE — unresolved** |
+| `M-METRICS-11..16, -18, -27` | **8** | Replay timeline never materializes; `max_index` stays 0 so every index transition clamps. Evidence `:3908-3916`: *"**Whether that is a third face of F-CANOPY-027 or its own defect is not established**, and is deliberately not claimed here."* | **CANDIDATE — unresolved** |
 | `M-CANDIDATES-10/11`, `M-SNAPSHOTS-20/21` | **4** | `DEAD-EXPECTED` — **no callback exists anywhere in the repo** (static proof; matrix §5.1 register). | **NO** |
 | `M-EVOLUTION-07`, `M-BOUNDARIES-07`, `M-DATASET-03`, `C2.10-03`, `C2.5-08` | **4 + 1 INCONCLUSIVE** | Mixed: F-CANOPY-025, MANUAL replay-driven, AUTO-API demo gate, debounce arm. | **UNRESOLVED** |
 

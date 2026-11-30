@@ -25,7 +25,7 @@ DO:
 3. Fresh-session role-play: given only this document, what would you do next, and would any instruction lead you to a wrong or unsafe action (merging without approval, approving a deploy, removing worktrees, trusting a wrong check, re-doing closed work, pasting the stale goal)? Is the path to the current work unambiguous?
 4. Markdown hygiene: line lengths (MD013 = 512, table rows included), table integrity, unbalanced backticks, headings.
 
-OUTPUT (final message only is returned): the ledger summarised (counts per verdict), then every REFUTED / STALE-UNMARKED / UNTRACEABLE item with evidence and a minimal fix, then the verification-block results, then the role-play verdict. Overall: PASS / PASS WITH FINDINGS / FAIL. Terse, no preamble.
+OUTPUT (final message only is returned): the ledger summarized (counts per verdict), then every REFUTED / STALE-UNMARKED / UNTRACEABLE item with evidence and a minimal fix, then the verification-block results, then the role-play verdict. Overall: PASS / PASS WITH FINDINGS / FAIL. Terse, no preamble.
 
 ## Final report
 

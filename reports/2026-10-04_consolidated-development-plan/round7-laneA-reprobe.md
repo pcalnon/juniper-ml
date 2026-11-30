@@ -35,7 +35,7 @@
 | R7A-11 | NIT | L295, L1301 | "40 real backup documents" | Round 6's sample (round 6's scratch, `FP40`; `EX/round6-laneA1-gate.md` L103) is 13 notes, 7 handoffs, 12 ad-hoc tools and 8 scripts and units. 7 of the 12 files with findings are code | "40 real backup files" |
 | R7A-12 | NIT | L473 | P1-25 "is hygiene in Wave 2's P1 lane" | Appendix A places P1-25 at T2 (L1033), and §1.1 reserves "Hygiene" for T6; `EX/extraction-P1-backup.md` L52 tags it HYGIENE | Place it at T6, or drop "is hygiene" |
 | R7A-13 | NIT | `EX/round6-reconciliation.md` L14, L117 | Window "14:10Z–21:45Z"; it cannot support "any state after 2026-10-05T21:45Z" | The file was last written at 21:40:07Z (mtime 16:40:07 CDT), and the plan at 21:40:13Z, five minutes before the stated end | State the time the window closed |
-| R7A-14 | NIT | `EX/round6-reconciliation.md` L56 | R6A1-02: "a CLI-flag rule takes `=` or a space" | `juniper-b9-cli-flag` (gate L136) takes `[ \t]+` only; the `=` form is caught by `juniper-b9-assignment` (gate L135). The behaviour holds: the regression's `settings-flag-plus`, `settings-flag-slash` and `settings-flag-space` exit 2 | "the `=` form is an assignment; the space-separated form has its own rule" |
+| R7A-14 | NIT | `EX/round6-reconciliation.md` L56 | R6A1-02: "a CLI-flag rule takes `=` or a space" | `juniper-b9-cli-flag` (gate L136) takes `[ \t]+` only; the `=` form is caught by `juniper-b9-assignment` (gate L135). The behavior holds: the regression's `settings-flag-plus`, `settings-flag-slash` and `settings-flag-space` exit 2 | "the `=` form is an assignment; the space-separated form has its own rule" |
 
 Totals: 1 BLOCKER, 0 MAJOR, 7 MINOR, 6 NIT (14 findings).
 
@@ -72,7 +72,7 @@ Totals: 1 BLOCKER, 0 MAJOR, 7 MINOR, 6 NIT (14 findings).
 - Host state: whether the live `:8202` listener runs the `python3.14` tree or the leftover `python3.13` one (both map to the primary checkouts); where the data-client primary checkout's HEAD is now, before or past W1.4; whether the trio's DSNs are set.
 - The local failure of `tests/test_thread_handoff_archive.py` (`EX/round6-reconciliation.md` L33): not run.
 - Lane A1's U01–U04: their directory modes have been restored (now 755 and 775), so U04 no longer tests a refusal. The regression's `mode000-dir` and `mode0311-dir` cases do, and pass.
-- CI's 8.24.3, history scans, and any scanner behaviour beyond v8.30.1 on Linux x86-64.
+- CI's 8.24.3, history scans, and any scanner behavior beyond v8.30.1 on Linux x86-64.
 - Sentry's server side, and whether any ERROR event or log record from the trio has actually been sent.
 - The reports of round 7's Lane B, which I did not read.
 
@@ -80,7 +80,7 @@ Totals: 1 BLOCKER, 0 MAJOR, 7 MINOR, 6 NIT (14 findings).
 
 - That v4 has no further miss. I replayed Lane A1's corpus and 13 new cases, not every shape; R7A-01 to R7A-04 show four gaps, and others may exist.
 - That the 37 real-file findings hold no credential: shape is not content.
-- The severities, which are judgement. R7A-01 is a BLOCKER because a value written in that layout passes, with exit 0, the only pre-push gate the plan makes Hard (L860).
+- The severities, which are judgment. R7A-01 is a BLOCKER because a value written in that layout passes, with exit 0, the only pre-push gate the plan makes Hard (L860).
 - Any state after 22:29:39Z on 2026-10-05, or anything a Lane B finds.
 
 **Changed**: this file only, `reports/2026-10-04_consolidated-development-plan/round7-laneA-reprobe.md`. Also written, by accident: the gitignored bytecode cache named under Instrument. Scratch inputs and outputs stayed in the session scratchpad's `round7/a/`.

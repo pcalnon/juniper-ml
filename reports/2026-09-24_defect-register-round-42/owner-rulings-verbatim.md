@@ -18,7 +18,7 @@ Question(s) and options, as sent:
     "options": [
       {
         "label": "Keep while fetched splits stay (Recommended)",
-        "description": "The fetch's annotation (and current_dataset) stays for as long as any of its partitions is still loaded. It clears only once train, val and test have all been replaced. This extends your 'follows the loaded data' ruling to each partition, with no API shape change and no change to training behaviour."
+        "description": "The fetch's annotation (and current_dataset) stays for as long as any of its partitions is still loaded. It clears only once train, val and test have all been replaced. This extends your 'follows the loaded data' ruling to each partition, with no API shape change and no change to training behavior."
       },
       {
         "label": "Drop fetched val/test on new X",
@@ -128,7 +128,7 @@ Question(s) and options, as sent:
       },
       {
         "label": "Drop retained val/test",
-        "description": "A new inline X without val/test discards the kept val/test, so the run has no val/test from the fetch. This changes training behaviour: no early-stopping split for such a run."
+        "description": "A new inline X without val/test discards the kept val/test, so the run has no val/test from the fetch. This changes training behavior: no early-stopping split for such a run."
       },
       {
         "label": "Annotate per partition",

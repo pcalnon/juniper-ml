@@ -30,13 +30,13 @@ This is one Lane B agent, one iteration, starting from the target plan and indep
 
 **Smallest correction.** Move W5.5 to P0/P1 before canopy E2E acceptance; make M1 explicitly require published 0.17.0 and its floor. If checkout-only operation is intended, rename M1 and its success metric accordingly.
 
-### B2-F2 — Scientific triage is wrongly last; the plan spends five phases operationalising an unvalidated path
+### B2-F2 — Scientific triage is wrongly last; the plan spends five phases operationalizing an unvalidated path
 
 **Claim attacked.** “Truthful before capable” justifies P0–P4 before W5.1 (`:259-266`).
 
 **Evidence.** The plan measured aggregate CV r² = −18,081 (F-SCI1, `:220`), no honest held-out metric (F-SCI3, `:222`), and no acceptance band (F-SCI4, `:223`). W5.1 decides whether this is conditioning or a model defect, but is deferred until after M1 (`:470`). P0 instead includes deep readiness and a route fixture, while P1 adds new API and UI surface.
 
-The source design's R-6 does say equities rows are informational (`JUNIPER_2026-07-29_JUNIPER-ECOSYSTEM_CASCOR-RECURRENCE-CLI-TEST-VALIDATION-EXPERIMENTATION-PLAN.md:1241`); that historical risk posture is not evidence that a −18,081 path deserves productisation.
+The source design's R-6 does say equities rows are informational (`JUNIPER_2026-07-29_JUNIPER-ECOSYSTEM_CASCOR-RECURRENCE-CLI-TEST-VALIDATION-EXPERIMENTATION-PLAN.md:1241`); that historical risk posture is not evidence that a −18,081 path deserves productization.
 
 **Severity: FATAL.** If W5.1 identifies a model/target defect, the first month builds launch, preview, timeout, observability, CI, and docs around the wrong path.
 
@@ -102,7 +102,7 @@ The source design's R-6 does say equities rows are informational (`JUNIPER_2026-
 
 **Severity: MAJOR.** The implementer cannot know the deliverable or done condition, and S–M is unsupported.
 
-**Smallest correction.** Recommend one option. If preset: specify precedence, unknown preset errors, explicit-param override rules, schema exposure, dataset-id canonicalisation, version bump, and size M/L. If docs-only: delete W1.2 as code and replace its acceptance.
+**Smallest correction.** Recommend one option. If preset: specify precedence, unknown preset errors, explicit-param override rules, schema exposure, dataset-id canonicalization, version bump, and size M/L. If docs-only: delete W1.2 as code and replace its acceptance.
 
 ### B2-M6 — W1.3 leaves the effective-parameter policy and preview UI unspecified
 
@@ -172,7 +172,7 @@ Missing rulings include whether `degraded` exits non-zero for informational equi
 
 ### B2-M12 — Success metrics and acceptance tests do not establish the stated goals
 
-**Claim attacked.** The metric table operationalises G1–G6.
+**Claim attacked.** The metric table operationalizes G1–G6.
 
 **Evidence.** `/v1/crossval` 200 proves transport, not chronological/scientific correctness. “Metrics present” proves extraction, not validity. Six route tests do not prove all listed malformed-artifact paths because the list names only five train cases plus crossval. “Unlogged non-2xx = 0” has no enumerated source-of-truth census and W2.5 spans shared middleware.
 
@@ -180,7 +180,7 @@ G2's canopy and CLI real fits have no P1 end-to-end acceptance. G5 requires chro
 
 **Severity: MAJOR.** Green acceptance can coexist with the failures the goals claim to close.
 
-**Smallest correction.** Add exact invariants and E2E cases: published-package canopy fit, CLI fit from params, all train times < eval cutoff per entity with embargo, held-out metrics labelled by split, and a checked inventory of non-2xx branches.
+**Smallest correction.** Add exact invariants and E2E cases: published-package canopy fit, CLI fit from params, all train times < eval cutoff per entity with embargo, held-out metrics labeled by split, and a checked inventory of non-2xx branches.
 
 ### B2-M13 — Template conformance is cosmetic rather than operational
 

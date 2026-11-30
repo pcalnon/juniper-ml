@@ -56,7 +56,7 @@ The corrections introduced a failing check and several new errors, so all three 
 
 7. **[Low, not yet triggered] `first-pass` defects that would all lower a measured max.** None affect today's 270 heads: in the offline replay, only canopy#627 differs, by 1 s. But NON-OWNER 2 makes this the tool for future re-measures.
    - **Statuses fallback** (reprobe:352-354) adds one "execution" per status record, while its comment promises one per context. In `r2b_status_fallback_demo.py`, a pending-then-success status reads as unhealthy "=pending", with a 600 s span instead of the true 1200 s.
-   - **Earliest vs newest.** It keeps the earliest-started run of each check; the waiter keeps the newest (`wait_for_checks.classify` `_recency`). A first run cancelled by concurrency and replaced by a success therefore gets its head dropped.
+   - **Earliest vs newest.** It keeps the earliest-started run of each check; the waiter keeps the newest (`wait_for_checks.classify` `_recency`). A first run canceled by concurrency and replaced by a success therefore gets its head dropped.
    - **No coverage guard.** A head missing required contexts is scored on a shorter span, and there is no minimum sample size. A2 checks both.
    - **`started_at=None`** runs are skipped, which promotes a later run to "first".
 

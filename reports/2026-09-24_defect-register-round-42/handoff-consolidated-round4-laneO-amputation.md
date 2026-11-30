@@ -120,7 +120,7 @@ None.
 | 45 | 47 | message first; the three questions; let it open the PR; forward messages; start no item | verbatim, plus `notify_when_idle` (N7) |
 | 46 | 48 | silent case; close only to ship; subagent check, same glob, 15 minutes; closing kills subagents | `find … -mmin -15`; all carried |
 | 51-53 | 53-55 | the three PRs; 45 alerts / 3 high; land early; #2089 blocked | verbatim, plus lane tags |
-| 62 | 64; H 527-529 | #689 `b9484fef` 01:56:52Z; #440 `26491531` 01:57:38Z; validated before merge; #690 `0fbb447a` 02:06:36Z UNVALIDATED; `81154187`; armed 01:57Z; CI green on data and on cascor at 02:16:38Z (contains `b9484fef`); `b9484fef`'s run cancelled | L64 has the PRs, SHAs and status; L527-L529 have the times, merge, arming and CI; also A L205 and D L401 and L423 |
+| 62 | 64; H 527-529 | #689 `b9484fef` 01:56:52Z; #440 `26491531` 01:57:38Z; validated before merge; #690 `0fbb447a` 02:06:36Z UNVALIDATED; `81154187`; armed 01:57Z; CI green on data and on cascor at 02:16:38Z (contains `b9484fef`); `b9484fef`'s run canceled | L64 has the PRs, SHAs and status; L527-L529 have the times, merge, arming and CI; also A L205 and D L401 and L423 |
 | 66 | 68 | #2089 head at 02:39Z; #2097 `2e4917c2`; CodeQL failing; unarmed; BEHIND | head now `669b2c75` (live-verified); `a64d72fe` moved to B L285 |
 | 70 | 72 | nothing in flight once shipped; lanes archived first; executor finished 01:49Z | verbatim |
 | 71 | 72; C 314, 315, 320 | one signed commit; full SHA; parent `d1c66a11`; `verified: true`; 01:46:46Z; no PR; first push `d1c66a11` at 20:45Z | L72; L314 (full SHA, no PR); L315 (20:45Z); L320 (parent, verified, 01:46:46Z) |
