@@ -203,7 +203,7 @@ Proofs:
 4. THE REVIEWS' ARCHIVE (IN GIT) -- DONE
 -----------------------------------------
 New: 749e7a8f1121b71429a2bd868282d52150960a3871779e68efdd579b81f3a15f  util/ad-hoc/2026-11-26_archive_one_artifact_sweep_reviews.py
-  The archiver is modelled on the 2026-11-15 one:
+  The archiver is modeled on the 2026-11-15 one:
   - Copies are verbatim, as bytes, plus one final newline only if a source lacks one. None of the 56 lacked one.
   - All 56 sources' sha256s are pinned in FILES, each source named relative to the primary checkout, which is found
     from the git common directory.

@@ -12,7 +12,7 @@ WHAT WAS NOT DONE  (independent review of juniper-data#553, head 62e0854a6fe608b
 - I did not re-run the PR body's 51-mutation table. I ran 14 mutations of my own instead (table below).
 - Two things were not verified against GitHub:
   - the template's claim that "Re-run failed jobs" gives each carried-over job a copied record in the new attempt
-    (cascor's text; the find step is right under either behaviour, and a rehearsal covers each);
+    (cascor's text; the find step is right under either behavior, and a rehearsal covers each);
   - why mergeStateStatus reads BLOCKED. No check is failing or pending (see CI).
 - The real-wheel probe's wheel is a local build, not the release's own wheel:
   - built from the head with JuniperData's setuptools 82, using --no-isolation and --skip-dependency-check, because
@@ -125,7 +125,7 @@ Not findings (checked, and noted for the orchestrator):
   refers to #543.
 
 =====================================================================================================================
-JUDGEMENTS ASKED FOR
+JUDGMENTS ASKED FOR
 =====================================================================================================================
 1. The install pin ($WT/tmp/ports/juniper-data/pins.proposed.json, sha256 c67ad8c6448519492e414478d2e0b63662ae7228641f29772afa26e4c51d1d55)
    - Only juniper-data's entry differs from $W's file (sha256 19d6acd3...); its other 17 pins are equal (checked
@@ -223,7 +223,7 @@ JUDGEMENTS ASKED FOR
    - PUBLISH_TAG_PREFIX v agrees with the guard's startsWith(..., 'v').
    - SWEEP items 1 and 12: present. Item 2: n/a here (single-package; the top permissions comment is cascor's
      single-package text).
-   - Kept behaviour: the build steps (pip install build twine, python -m build, twine check dist/*) and
+   - Kept behavior: the build steps (pip install build twine, python -m build, twine check dist/*) and
      notify-consumers are unchanged.
    - The writer replays (writer_replay.py; writer sha256 f789b8818c36...): on a fresh base export it exits 0 and
      reproduces the head (0 of 480 files differ). A second run refuses (exit 1) and changes nothing.
@@ -283,7 +283,7 @@ CI, Ubuntu 3.12 unit leg (job 139693350474): 125 + 2 + 6 + 27 passed, none skipp
   14 skipped.
 B and C rehearsals (SWEEP item E): all present. They cover:
   - no release run;
-  - a failed upload, and a cancelled one;
+  - a failed upload, and a canceled one;
   - a failed install check, and one still running;
   - a job carried over without a record of attempt 2;
   - GitHub's copied records, re-run passed and re-run failed;

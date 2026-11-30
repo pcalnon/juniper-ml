@@ -153,7 +153,7 @@ N1  Merge-order note (not counted: not a defect in this diff)
   - `PUBLISH_TAG_PREFIX: v` agrees with `startsWith(github.event.release.tag_name, 'v')`.
   - The comment corrections are present: item 1 (the republish banner, cascor's text), item 2 (n/a to a single-package
     publisher; the top comment "Each job states what it needs" is cascor's) and item 12 (the rc*/hf* note on the guard).
-  - The kept behaviour is unchanged: the build steps, the triggers, `--no-deps` from TestPyPI's index alone with the
+  - The kept behavior is unchanged: the build steps, the triggers, `--no-deps` from TestPyPI's index alone with the
     version from pyproject.toml, and verbose/attestations.
   - actionlint 1.7.12: exit 0 on head (and on base).
 - The sparse checkout works: in cone mode, `pyproject.toml` checks out the 13 root files, pyproject.toml included, and no

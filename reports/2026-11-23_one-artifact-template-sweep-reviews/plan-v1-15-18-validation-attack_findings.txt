@@ -30,7 +30,7 @@ Draft text (unmarked, live):
   L170, L173 (Overview), L1089 (§5 R-OBS-SC-2 note), L1161 ("The 0.4.3 design's start prompt"), L1189 ("launching the 0.4.3
   design session"), L1498 ("when R-OBS-SC-3 (0.4.3) is designed"), L1499 ("launching the 0.4.3 design session"),
   L1602 (§7.1 item 19 "R-OBS-SC-3's 0.4.3 design").
-  The only acknowledgement is a parenthesis in L1353: "gap 5 was resolved on 2026-11-24 (0.4.3 is the sentry-sdk 3.x release,
+  The only acknowledgment is a parenthesis in L1353: "gap 5 was resolved on 2026-11-24 (0.4.3 is the sentry-sdk 3.x release,
   and R-OBS-SC-3 moves to 0.4.4)". Meanwhile L1342 records "The first Release through a one-artifact publisher is
   juniper-observability-v0.4.3 ... `Publish to PyPI` waited at the `pypi` gate, the Overtoad's."
 Source:

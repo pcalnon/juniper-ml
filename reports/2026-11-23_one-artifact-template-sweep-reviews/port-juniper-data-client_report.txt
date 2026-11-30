@@ -196,7 +196,7 @@ origin required, failing through SystemExit, which PYTHONOPTIMIZE keeps), and th
 juniper-data-client#264's step and updated (why the cd, the security note, the lag loop, why the check does not import),
 which the checker compares too". The full diff is in the PR body; pins.proposed.json is the file to adopt.
 
-JUDGEMENT CALLS
+JUDGMENT CALLS
 1. Isolation: my own worktree and fresh clones instead of $WT's (above); same template bytes, same helpers by sha256.
 2. Kept the install step's comments (the security note, why the cd, the lag loop, why no import). The checker compares
    comments, so the proposed pin carries them; the alternative, a comment-free script equal to the seed + R4-5, drops the
@@ -216,7 +216,7 @@ JUDGEMENT CALLS
    new exact-step and if: checks are folded into TestExactly's two tests (steps as (name, action); if: via _allowed_if),
    cascor's other new cases added under its names. No duplicate of a data-client test.
 8. NOT ported: cascor's relaxation of TestUnchanged's `"concurrency" not in wf` to `not _cancels(...)`. It would weaken an
-   existing assertion; the new key-set test admits a non-cancelling group as the template does, and TestUnchanged still
+   existing assertion; the new key-set test admits a non-canceling group as the template does, and TestUnchanged still
    pins that this workflow sets none.
 9. Item G is a deliberate, ruled relaxation of the raw digest (an action's @ref no longer moves it), compensated by the
    new one-ref-per-action case and the cross-repository check's exact SHAs; H1 (a full bump passes) and G1 (a partial bump
@@ -229,7 +229,7 @@ JUDGEMENT CALLS
     template.
 13. TestInstallCheckScript's python stub runs the real interpreter for the version read (so the read of
     ${GITHUB_WORKSPACE}/pyproject.toml is exercised, with a decoy in $RUNNER_TEMP), and the post-install check runs for
-    real (python -S -E, a stand-in site directory first on sys.path), so R4-5 is a behaviour, not only a text pin.
+    real (python -S -E, a stand-in site directory first on sys.path), so R4-5 is a behavior, not only a text pin.
 
 COULD NOT DO
 - Write in $WT (harness isolation): the deliverables are in MY, listed above, for the orchestrator to copy.

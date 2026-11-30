@@ -66,7 +66,7 @@ F2  MINOR  juniper-recurrence/tests/test_publish_one_artifact.py:866-885 (TestTe
     You asked whether this module guards the template blocks as well as the other ports' tests do. It pins the three
     copies equal to one another and carries no digest pin: each template step's `run:` text is compared, and the
     republish job as parsed YAML, with action refs dropped.
-    - Behaviour is well guarded: all 14 of my non-probe mutations were caught.
+    - Behavior is well guarded: all 14 of my non-probe mutations were caught.
     - Template text is guarded less well than by the other ports' normalized digest pins (data, cascor-client,
       data-client, worker, ml; SWEEP item G). Two gaps follow.
     (a) An edit made the same way in all three copies of a template `run:` script passes the suite, and so CI.
@@ -80,7 +80,7 @@ F2  MINOR  juniper-recurrence/tests/test_publish_one_artifact.py:866-885 (TestTe
         YAML. Both of these pass both guards (suite 204 passed; checker 3 of 3 pass):
         - P3: SWEEP item 1 reverted in one publisher's republish banner.
         - P4: SWEEP item 2 reverted in one publisher's top comment.
-        So the PR body's division of labour ("the checker pins them to juniper-cascor's text", its H1 and H2 controls)
+        So the PR body's division of labor ("the checker pins them to juniper-cascor's text", its H1 and H2 controls)
         holds for `run:` scripts only.
   Why this does not block the merge:
     - The PR's comments are right today. review/blocks.py compares the raw text, comments included. Every template step

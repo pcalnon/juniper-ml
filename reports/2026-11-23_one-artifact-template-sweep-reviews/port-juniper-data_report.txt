@@ -100,7 +100,7 @@ cascor's neutral form: print('TestPyPI install', m.version('juniper-data'), 'pac
 if origin else 'the installed wheel holds no juniper_data package'). The other 17 pins equal the canonical file's
 (checked). Diff: <scratch>/pins.proposed.diff.txt. Generator: <scratch>/make_pins.py.
 
-== Judgement calls
+== Judgment calls
 - Digest pins (item G): data's test pinned the PARSED step (json.dumps, sort_keys), not raw text as SWEEP_BRIEF item G
   assumed. Kept that form, normalized (uses: value reduced to the action name), at TEMPLATE_COMMIT f5ed30177766 (the
   snapshot case renamed, as its own assertion requires). Mutation E13 then showed a YAML comment edit inside a template

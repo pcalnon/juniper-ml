@@ -125,7 +125,7 @@ Every seed command is kept in order; the seed's last line, the metadata-only `py
 other additions are comment lines. The new `python -c` is juniper-cascor publish-protocol.yml's neutral form with this
 package's names (no "OK" before the verdict; SystemExit, never assert). Against juniper-cascor-client's applied pin
 (also 31 lines) it differs, names aside, only at lines 26-27: each repository's own --no-deps note, which names its
-runtime dependencies and was kept from its base step. Judgement: the change is what the step needs and does what it
+runtime dependencies and was kept from its base step. Judgment: the change is what the step needs and does what it
 claims; apply it after the merge (N-1, if taken, changes line 3 and the sha256).
 Independent rehearsal (pkgcheck.py; my own stubs and a REAL wheel built from the head, 0.6.1, with
 juniper_cascor_worker/ at its top level), 26 of 26 as expected:
