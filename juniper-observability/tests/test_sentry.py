@@ -114,6 +114,8 @@ class TestConfigureSentry:
             ({"profile_session_sample_rate": 1.0}, {"profile_session_sample_rate": 1.0}),
             ({"profile_lifecycle": "trace"}, {"profile_lifecycle": "trace"}),
             ({"profile_session_sample_rate": 0.0, "profile_lifecycle": "manual"}, {"profile_session_sample_rate": 0.0, "profile_lifecycle": "manual"}),
+            # Neither 0 nor 1, so a rate passed through ``int`` or ``bool`` fails the identity check.
+            ({"profile_session_sample_rate": 0.25, "profile_lifecycle": "trace"}, {"profile_session_sample_rate": 0.25, "profile_lifecycle": "trace"}),
             (_PROFILING, _PROFILING),
         ],
     )
@@ -126,7 +128,8 @@ class TestConfigureSentry:
         """
         kwargs = _init_kwargs(major, _DSN, "juniper-test", "1.0.0", **profiling)
         assert set(kwargs) == base | set(passed)
-        assert {name: kwargs[name] for name in passed} == passed
+        # The objects given, not equal ones: ``True == 1.0`` and ``0 == 0.0``.
+        assert all(kwargs[name] is value for name, value in passed.items()), {name: kwargs[name] for name in passed}
 
     def test_the_profiling_parameters_are_keyword_only_and_default_to_none(self):
         """A consumer names them (juniper-cascor's port will); ``None`` means "not given", the default."""

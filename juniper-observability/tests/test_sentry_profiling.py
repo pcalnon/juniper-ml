@@ -7,8 +7,9 @@ client), while 2.38.0 and later, 3.x included, replace it on every init. In one 
 first test to initialise the SDK would decide every later test's profiling on the older releases.
 
 A profile chunk passes through none of ``configure_sentry``'s hooks, so what it may carry is pinned
-here: code locations and thread names, never a frame's locals. The option tests (which keywords
-reach ``sentry_sdk.init`` on each major) are in ``test_sentry.py``.
+here: code locations and thread names, never a frame's locals. The secret checks therefore pin what
+the SDK puts in a chunk, not the hooks, which ``test_sentry.py`` tests, beside the option tests
+(which keywords reach ``sentry_sdk.init`` on each major).
 """
 
 import json
@@ -98,6 +99,10 @@ _CHILD = textwrap.dedent(
 
 
     TestClient(app).get("/busy", headers={"X-API-Key": secret, "Authorization": "Bearer " + secret})
+    # A "manual" profiler sends its chunk only when it stops (or after 60 s), so stop it: a profiler
+    # that something started by hand must show up below too. A no-op for "trace", and for an
+    # unsampled session.
+    sentry_sdk.profiler.stop_profiler()
     sentry_sdk.flush()
 
 
