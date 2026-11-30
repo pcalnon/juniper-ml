@@ -123,7 +123,7 @@ pin sha256 8281a039a1f702d7d6140181dc2e0d698bd45ec402372b46d31fe4d7aca9608a (see
   Every seed command kept, in order (the writer asserts it). The pin's lag rule (one loop header, one lag error)
   still holds. Source field rewritten to name the writer and what changed.
 
-== Judgement calls
+== Judgment calls
 1. No checkout in the install job. The structural target ($W/tmp/sweep/checker-r12/port-sim/faithful/...) has
    setup-python then a sparse checkout of pyproject.toml; the simulation added it mechanically whenever the old
    TestPyPI job had a checkout ($W/util/ad-hoc/2026-11-23_publish_sweep_r2_review_probes.py port_sim, the
@@ -176,6 +176,6 @@ pin sha256 8281a039a1f702d7d6140181dc2e0d698bd45ec402372b46d31fe4d7aca9608a (see
   gate line does not mention the one accepted (unchanged-line) finding, recorded above.
 
 == Contradictions with the brief
-- None blocking. The structural target's install-job checkout is not carried (judgement 1). The 11-15 brief's
+- None blocking. The structural target's install-job checkout is not carried (judgment 1). The 11-15 brief's
   "install check unchanged in substance" vs the seed pin's retry loop: followed the pin (the checker refuses a pin
   without the template's loop and lag error).

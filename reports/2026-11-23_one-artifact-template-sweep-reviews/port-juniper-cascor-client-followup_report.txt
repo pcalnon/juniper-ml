@@ -4,7 +4,7 @@ Written 2026-11-26, after 05:49Z (date -u).
 $WT      = /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/moonlit-percolating-sun
 scratch  = $WT/tmp/ports/juniper-cascor-client-followup
 Brief followed: $WT/tmp/ports/SWEEP_PORT_BRIEF.md (its mechanics and hard rules). Also read: #206's review,
-$WT/tmp/ports/juniper-cascor-client/review/REVIEW.txt (R2 and R3 neighbour this paragraph).
+$WT/tmp/ports/juniper-cascor-client/review/REVIEW.txt (R2 and R3 neighbor this paragraph).
 
 == The PR (as printed)
 - PR #207: https://github.com/pcalnon/juniper-cascor-client/pull/207
@@ -34,7 +34,7 @@ $WT/tmp/ports/juniper-cascor-client/review/REVIEW.txt (R2 and R3 neighbour this 
 == Base and writer
 - Fresh clone, made by 2026-11-15_publish_port_clone.py: scratch/juniper-cascor-client.
   - HEAD beb6b349689273b07d3df8240cd89f6ae9dda3fb, #206's merge.
-  - It equalled GitHub main at the clone, at the dry run and at 05:47:43Z, right before the upload.
+  - It equaled GitHub main at the clone, at the dry run and at 05:47:43Z, right before the upload.
 - Writer: $WT/util/ad-hoc/2026-11-26_juniper-cascor-client_pypi_check_two_causes.py
   - sha256 e7a8dd3bbe1df60cf12c9a6df3250e0334f8fc34c8f5b62be5bb62a3eafc0a4a; source copy in scratch/drafts-source/.
   - Usage: --tree <fresh clone> [--date YYYY-MM-DD]. Every edit is an anchor that must match exactly once.
@@ -174,7 +174,7 @@ index af4fc37..091a4a3 100644
 - The mismatch bullet keeps the old sentence's text. The paragraph keeps its place, after and outside the "When rung 1
   refuses, or the release run failed before PyPI:" list.
 
-== Judgement calls
+== Judgment calls
 1. I used two bullets rather than two sentences, as the worker and data-client ports do, with the mismatch first (the
    old text) and the timeout second.
 2. I left out canopy's and cascor's "5-minute timer". This repo's pypi environment does have wait_timer 5, but

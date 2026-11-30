@@ -21,7 +21,7 @@ Written 2026-11-26 from 04:10Z (date -u). The review is $WT/tmp/ports/juniper-da
     824c50d909da821a90bf2ff7d748066370b7e9f97170a176c9080dc0e4df17d4, 18 pins.
   - The first proposal is kept as pins.proposed.r1.json (sha256
     cb387ade7a6eae192314a7312a3aa9f94cf6717265a164eddea25d0d92f56678).
-  - The arc's seed MOVED (see "Judgement calls" below): the new proposal is the CURRENT seed with data-client's entry
+  - The arc's seed MOVED (see "Judgment calls" below): the new proposal is the CURRENT seed with data-client's entry
     alone replaced.
 
 == Stop conditions, checked ==
@@ -105,7 +105,7 @@ N1: the PR body now has a section "Merge order with #273 (the review's N1)". It 
 | checker control: the current seed (1dd592c2) | 0 of 1, exit 1, first at line 1 |
 | F3 on a real wheel (fixup/measure_r2.py) | 20 of 20 as expected (details below) |
 | mutation proof at commit 2 (fixup/mutate_r2.py) | 38 of 38 caught, 3 of 3 controls pass; the same table as round 1 |
-| behaviour pass (mutate_behavior_r2.py) | 12 of 12 caught, the control passes |
+| behavior pass (mutate_behavior_r2.py) | 12 of 12 caught, the control passes |
 | F3 set | 4 of 4 caught, the control passes (details below) |
 | screens over the two-commit range (fixup/probe_screens_dc3.py: base, commit 1 with its GitHub message, commit 2 with its message) | symbol-loss exit 0 (files_screened=2, findings=2, both WAIVED by commit 1's trailer); docs-additions exit 0 (8 small-deletion warnings, none failing) |
 | pre-push gate (2026-11-15_pre_push_gate_run.bash) | PASS (details below) |
@@ -147,7 +147,7 @@ Pre-push gate, over the 4 files commit 2 uploads (against commit 1's tree), the 
   success, success and skipped.
 - The final CI state is in the closing note at the end of this report.
 
-== Judgement calls ==
+== Judgment calls ==
 1. The arc's seed pins file moved after round 1. $W/util/ad-hoc/2026-11-24_publish_port_install_pins.json is now
    1dd592c224adeec82910328d5d2a9127e1a3bc6d7b3d5c9ded11ed971b7bacc7 (mtime 03:11:55Z); it was d539f05f...
    - fixup/seed_delta.py proves the only change: rebuilt from pins.proposed.r1.json with data-client's seed entry, the

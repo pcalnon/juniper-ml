@@ -155,7 +155,7 @@ in the TestPyPI job, the template's lag line, and each step's own note on its im
 client and model: their by-name runtime installs). Full diff: <S>/pins.proposed.diff.txt. If $W's file moves again
 before it is applied, re-run: python3 -I make_pins.py <clone> <$W pins file> <out>.
 
-== Judgement calls
+== Judgment calls
 1. No R4-5 find_spec check: each check already imports its package (app: juniper_recurrence/__init__.py imports only
    _version; client: imports its client module, after requests/urllib3 install; model: imports numpy/model-core
    modules, after its by-name install). Confirmed in the source tree.

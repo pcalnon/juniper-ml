@@ -100,7 +100,7 @@ Full diff: <scratch>/clone.diff
      check dropped | E1 retention 30 | E2 skip_existing | E3 attestations false (PyPI) | E4 continue-on-error on a check
      step | E5 job continue-on-error | E6 if: always() on PyPI | E7 workflow renamed | E8 extra step into dist/ | E9 reuse
      condition traded for push | E10 one download-artifact copy re-pinned | E11 rebuild in the PyPI job | E12 self-hosted
-     TestPyPI job | E13 cancelling concurrency group | E14 timeout-minutes on republish | E15 workflow PIP_INDEX_URL |
+     TestPyPI job | E13 canceling concurrency group | E14 timeout-minutes on republish | E15 workflow PIP_INDEX_URL |
      E16 if-no-files-found warn | E17 TestPyPI attestations dropped | E18 smoke test without the reuse condition | E19
      JSON attempts 20->25 in every copy (docs-bounds catches it) | E20 first wait 30->20: all caught.
    Canopy's own 2026-11-15 negative control, run on the port (<scratch>/negctl-1115-on-port.log): baseline exit 0, 82 of
@@ -150,7 +150,7 @@ make_pins.py assert it); 5 comment lines added, no content change:
   + before the import: "The import runs the installed wheel's juniper_canopy/__init__.py, so a wheel without the
     package fails here."
 
-== Judgement calls
+== Judgment calls
 1. Install job = setup-python (3.14, as the TestPyPI job had it), then a sparse checkout of pyproject.toml with
    persist-credentials: false, then the step: the structural target's order and shape
    ($W/tmp/sweep/checker-r12/port-sim/faithful/juniper-canopy/workflows/publish.yml). The version is read from

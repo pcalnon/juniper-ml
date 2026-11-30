@@ -21,7 +21,7 @@ WHAT WAS NOT DONE
   (-shellcheck= -pyflakes=) is clean on all nine changed workflows. With shellcheck and pyflakes on, the seven
   publishers and main-verify.yml are clean, but ci.yml did not finish within its 300 s timeout (exit 124; a first,
   untimed attempt hung at 0% CPU and was stopped). So ci.yml has the structural lint only.
-- No live publish could be run: a publisher runs only on a Release or a tag dispatch. Runtime behaviour was judged by
+- No live publish could be run: a publisher runs only on a Release or a tag dispatch. Runtime behavior was judged by
   the repo's rehearsals, my mutations, and a real-wheel harness for R4-5 (below).
 - As instructed, I did not read the porting session's REPORT.txt or its other files, apart from pins.proposed.json.
   The writer (util/ad-hoc/2026-11-26_juniper-ml_one_artifact_sweep_port.py) is not in the PR and was not reviewed.
@@ -201,7 +201,7 @@ TEMPLATE FIDELITY AND WIRING
   dispatch branch (M4) gains startsWith(github.ref_name, '<prefix>').
 - Item 2: the six sub-package top comments say job permissions replace the block. Item 12: publish.yml's rc*/hf*
   note. Item 1: the republish banner (template).
-- Kept behaviour is unchanged: the build steps and commands, the tag assertion, setup-python 3.12 for the meta
+- Kept behavior is unchanged: the build steps and commands, the tag assertion, setup-python 3.12 for the meta
   check, environment URLs, verbose uploads, attestations: true on the meta uploads, concurrency groups and triggers.
 - publish.yml F2: `pip download … && { FETCHED=1; break; }`; `ls -la "${DOWNLOAD_DIR}"` without `|| true`; lag
   error `juniper-ml ${VERSION} is not installable from TestPyPI after 10 tries (index lag?): Re-run failed jobs; a real

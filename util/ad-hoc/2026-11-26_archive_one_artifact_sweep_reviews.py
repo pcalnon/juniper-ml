@@ -28,6 +28,12 @@ directory, and its sha256 is pinned below. A copy is the source's bytes, plus on
 lacks one (none did on 2026-11-26). A run refuses to write when a source no longer hashes to its pin: the live record
 in particular may still grow, and a moved source is re-pinned on purpose, never followed silently.
 
+Re-pinned on 2026-11-30: the repository-wide British-to-American spelling sweep respelled the 21 ``.txt`` copies named
+in SOURCE_SHA256_BEFORE_SPELLING, as the Overtoad ruled that day ("the 21 files should be converted and their recorded
+sha256 values updated"; the sweep's ``--repin``). Their FILES pins are now the converted copies', and the table keeps
+each source's own sha256. Such a copy is never rewritten from its source; its source, were it back, must match the old
+sha256.
+
 Usage
 -----
     python3 util/ad-hoc/2026-11-26_archive_one_artifact_sweep_reviews.py [--check]
@@ -88,43 +94,71 @@ FILES = {
     "plan_v1_15_18_inputs.md": (f"{W}/tmp/arc/plan_v1_15_18_inputs.md", "68a98f982ec998097bdd218fff6b072333137fff656bee5cdf0fda2fec385b1a", "Inputs for plan v1.15.18, collected by session ffffd3"),
     "sweep-port_brief.md": (f"{WT}/tmp/ports/SWEEP_PORT_BRIEF.md", "7f957d3a1acf94c7297f95c22ac77863d8dfb169c5147c71cf420c3c7d760b42", "The port brief: port juniper-cascor's swept template (#777) to one repository, its addenda included"),
     "sweep-port-review_brief.md": (f"{WT}/tmp/ports/SWEEP_PORT_REVIEW_BRIEF.md", "81948cf301c30d16e75ef80f650511e92066246ad4db7b7aedba02b5659d31b2", "The port review brief: an independent review of one port's pull request"),
-    "port-juniper-canopy_review.txt": (f"{WT}/tmp/ports/juniper-canopy/review/REVIEW.txt", "280c5b45d334c55655b491fa714d564807e7c10fad652ae5f47b6a9296671550", "The independent review of juniper-canopy#844"),
-    "port-juniper-cascor-client_review.txt": (f"{WT}/tmp/ports/juniper-cascor-client/review/REVIEW.txt", "7bf33cc1b8981f8f6563be1a4d24b1ca7a805b34663a0ecdb5050f83c395c25a", "The independent review of juniper-cascor-client#206"),
-    "port-juniper-cascor-worker_review.txt": (f"{WT}/tmp/ports/juniper-cascor-worker/review/REVIEW.txt", "b2ab618aec9c082ca95424824b2add614cab28eeb3c527b54a7f9650ad1af1c6", "The independent review of juniper-cascor-worker#238"),
-    "port-juniper-data-client_review.txt": (f"{WT}/tmp/ports/juniper-data-client/review/REVIEW.txt", "0580d958593f7e44bcba482c2cd0b480068d3eb95a4cb0008351c01f84a53608", "The independent review of juniper-data-client#274"),
-    "port-juniper-data_review.txt": (f"{WT}/tmp/ports/juniper-data/review/REVIEW.txt", "f1ed10ed87b85d8c77748a841c0d5a1161a0d7519671614abb91bdcd77ffe488", "The independent review of juniper-data#553"),
-    "port-juniper-ml_review.txt": (f"{WT}/tmp/ports/juniper-ml/review/REVIEW.txt", "8594470fdc5c2d0bddaa1c57c2dafd7e69568a2c082e58ef674475d6d054e80e", "The independent review of juniper-ml#2673"),
-    "port-juniper-recurrence_review.txt": (f"{WT}/tmp/ports/juniper-recurrence/review/REVIEW.txt", "29bb699de04b319af287e3ebc1f6aaa5c5918b48dd9965dab5e796c43c2fbdcf", "The independent review of juniper-recurrence#241"),
-    "port-juniper-canopy_report.txt": (f"{WT}/tmp/ports/juniper-canopy/REPORT.txt", "57412d98f039329a80b2101f7600fb3d7753d377209be2d1d64724e79b76f7f6", "The executor's report: the juniper-canopy port (#844)"),
-    "port-juniper-canopy_report-fixup.txt": (f"{WT}/tmp/ports/juniper-canopy/REPORT_FIXUP.txt", "d7e2c57d8dd9058ee8d43f84bccf0ed0f8e77059a108235acb75329e005a443d", "The executor's report on #844's second commit: the three gaps the first report named"),
-    "port-juniper-canopy_report-fixup2.txt": (f"{WT}/tmp/ports/juniper-canopy/REPORT_FIXUP2.txt", "c1e4ee978ce6d074e131a3a6bb54aa6a18b2e834d886a3bc19338c6e7af34141", "The executor's report on #844's third commit: its review's M1 and N1 in files, M2 and N3 in the body"),
-    "port-juniper-cascor-client_report.txt": (f"{WT}/tmp/ports/juniper-cascor-client/REPORT.txt", "459aa340bb30f2ce348da4d899a9a358f9824f13b62a74b3289c4d806a3ad490", "The executor's report: the juniper-cascor-client port (#206)"),
+    "port-juniper-canopy_review.txt": (f"{WT}/tmp/ports/juniper-canopy/review/REVIEW.txt", "243cc4e1752258a3e617c0b20b26c151cf13e266db7892455a8d4262baac68e4", "The independent review of juniper-canopy#844"),
+    "port-juniper-cascor-client_review.txt": (f"{WT}/tmp/ports/juniper-cascor-client/review/REVIEW.txt", "7d9afca6fef600e65780d0f333c749038daa9639ea46b775f32d58fe79e7f385", "The independent review of juniper-cascor-client#206"),
+    "port-juniper-cascor-worker_review.txt": (f"{WT}/tmp/ports/juniper-cascor-worker/review/REVIEW.txt", "0301c28c1bef943c6648ac7b179e0f58d3b9655a0f470ae5230f54bcacfe5446", "The independent review of juniper-cascor-worker#238"),
+    "port-juniper-data-client_review.txt": (f"{WT}/tmp/ports/juniper-data-client/review/REVIEW.txt", "49717974ad6fb0f689904f75479f99f99363aa8bfb9799b496b3a124e705afe8", "The independent review of juniper-data-client#274"),
+    "port-juniper-data_review.txt": (f"{WT}/tmp/ports/juniper-data/review/REVIEW.txt", "af3a200198bb55b53f3e98abc485c58d25b8692e22d8679e6a0e259d56851f14", "The independent review of juniper-data#553"),
+    "port-juniper-ml_review.txt": (f"{WT}/tmp/ports/juniper-ml/review/REVIEW.txt", "ea16d67485e161a27cf6b2fb4ee22c9c6caa845dac974b968d07eee11dc95960", "The independent review of juniper-ml#2673"),
+    "port-juniper-recurrence_review.txt": (f"{WT}/tmp/ports/juniper-recurrence/review/REVIEW.txt", "676ce3c7f46bd8c30f571470454b23f29952ae9a643122cc3391dddd099706eb", "The independent review of juniper-recurrence#241"),
+    "port-juniper-canopy_report.txt": (f"{WT}/tmp/ports/juniper-canopy/REPORT.txt", "8181f1cb4d6a21516ef48c01d0975e4beb0f791e8f725a9bd22f06b254044532", "The executor's report: the juniper-canopy port (#844)"),
+    "port-juniper-canopy_report-fixup.txt": (f"{WT}/tmp/ports/juniper-canopy/REPORT_FIXUP.txt", "93557a554c7ba25b0e6d383c5efc67d8b3ad33e852697c4c06363c1c3501b32a", "The executor's report on #844's second commit: the three gaps the first report named"),
+    "port-juniper-canopy_report-fixup2.txt": (f"{WT}/tmp/ports/juniper-canopy/REPORT_FIXUP2.txt", "16d69d8d1c13d43439ff4d489049cbfadc747945e149ac34b38db0ca34ea79f3", "The executor's report on #844's third commit: its review's M1 and N1 in files, M2 and N3 in the body"),
+    "port-juniper-cascor-client_report.txt": (f"{WT}/tmp/ports/juniper-cascor-client/REPORT.txt", "8de1648d4dfe88098383b3db3b2131a5f4e60f3045776f11fa4d0a479d85281b", "The executor's report: the juniper-cascor-client port (#206)"),
     "port-juniper-cascor-client_report-fixup.txt": (f"{WT}/tmp/ports/juniper-cascor-client/REPORT_FIXUP.txt", "f9327bb767acccce39d3482a863b14fee5273b94eb9d115751b46a355091cb94", "The executor's report on #206's fix-up for its review (R1-R7)"),
-    "port-juniper-cascor-client-followup_report.txt": (f"{WT}/tmp/ports/juniper-cascor-client-followup/REPORT.txt", "e4ce49d4d7cc111c3454c384d974b3c9a864823de78af8fa64c8b53612ea1c96", "The executor's report on #206's follow-up, juniper-cascor-client#207: both causes of a failed PyPI files check"),
-    "port-juniper-cascor-worker_report.txt": (f"{WT}/tmp/ports/juniper-cascor-worker/REPORT.txt", "513628aeb3b2ae26baab8df78585118d6e589d6b5da0fb6f9f3fe3213b47100f", "The executor's report: the juniper-cascor-worker port (#238)"),
+    "port-juniper-cascor-client-followup_report.txt": (f"{WT}/tmp/ports/juniper-cascor-client-followup/REPORT.txt", "1980865daea41050a4fd3dc366901bdca9481fee5c42d001e6339076d01c0347", "The executor's report on #206's follow-up, juniper-cascor-client#207: both causes of a failed PyPI files check"),
+    "port-juniper-cascor-worker_report.txt": (f"{WT}/tmp/ports/juniper-cascor-worker/REPORT.txt", "59e3b39669b1bc18c3548a3e133090eeaf359679701a43836b756c177b0da68e", "The executor's report: the juniper-cascor-worker port (#238)"),
     "port-juniper-cascor-worker_report-fixup.txt": (f"{WT}/tmp/ports/juniper-cascor-worker/REPORT_FIXUP.txt", "adf6720d6b228638683b1ae4f3516f9ada26cdc67976978df9a57725dede8197", "The executor's report on #238's fix-up for its review's R-1"),
-    "port-juniper-data-client_report.txt": (f"{WT}/tmp/ports/juniper-data-client/REPORT.txt", "20b34fc01ecf16bdbd5f6308954f987b1f9683fb752a56512c0aab3bf5f91fdc", "The executor's report: the juniper-data-client port (#274)"),
-    "port-juniper-data-client_report-fixup.txt": (f"{WT}/tmp/ports/juniper-data-client/REPORT_FIXUP.txt", "4efe9ccb6fc61b859421f6d3dbc6446f122a5e9fc64e602b60254106445f2286", "The executor's report on #274's fix-up for its review"),
-    "port-juniper-data_report.txt": (f"{WT}/tmp/ports/juniper-data/REPORT.txt", "5026924f407393b41293e76ad56f550d5e9747831b02d9c5c30fe27ca9c72935", "The executor's report: the juniper-data port (#553)"),
+    "port-juniper-data-client_report.txt": (f"{WT}/tmp/ports/juniper-data-client/REPORT.txt", "a81b1aadb5726d0efbbee5cf07fc6b89e9b4c4774b2484fcbd7431ebcfff9222", "The executor's report: the juniper-data-client port (#274)"),
+    "port-juniper-data-client_report-fixup.txt": (f"{WT}/tmp/ports/juniper-data-client/REPORT_FIXUP.txt", "b1323266cc2933886b85fc95a2e67c1a39af9dcca09b518f7f57f637a6077edd", "The executor's report on #274's fix-up for its review"),
+    "port-juniper-data_report.txt": (f"{WT}/tmp/ports/juniper-data/REPORT.txt", "cf6c0ab652576c2df0d2b3a8939ceb5a41f1c92a0f12562d98cd49607f26fb13", "The executor's report: the juniper-data port (#553)"),
     "port-juniper-data_report-fixup.txt": (f"{WT}/tmp/ports/juniper-data/REPORT_FIXUP.txt", "cf29f40096fb8cbe72952a987dd1151ae0087a494fd22244d7155eb4c8e9b691", "The executor's report on #553's fix-up for its review (R-1, R-2, R-3, R-6)"),
-    "port-juniper-ml_report.txt": (f"{WT}/tmp/ports/juniper-ml/REPORT.txt", "bdccfea6be770f104cc683429a66ba8dd1b17de90c74bd4046f9b889a82cea15", "The executor's report: the juniper-ml port (#2673), all seven publishers"),
+    "port-juniper-ml_report.txt": (f"{WT}/tmp/ports/juniper-ml/REPORT.txt", "54d90b95cbe0ff76984e945d90e5d19853931c84721bcb5bc77d9a0ae3147f2e", "The executor's report: the juniper-ml port (#2673), all seven publishers"),
     "port-juniper-ml_report-fixup.txt": (f"{WT}/tmp/ports/juniper-ml/REPORT_FIXUP.txt", "d14eec367449a71ad272ebe4340a815c8d69031dcfd11a6d7ae8fc67aa3f72f8", "The executor's report on #2673's fix-up for its review (F1-F3, N1-N5): stopped before the push when the head moved, then its outcome"),
     "port-juniper-ml_report-fixup-part2.txt": (f"{WT}/tmp/ports/juniper-ml/REPORT_FIXUP_part2.txt", "820ff9d0aab91da46acdb99633562df3999619006f80e94a23f0d3b40cf58176", "The outcome of #2673's fix-up, written on its own: pushed after the re-pin"),
-    "port-juniper-recurrence_report.txt": (f"{WT}/tmp/ports/juniper-recurrence/REPORT.txt", "4ebfdc559c622794f43a719ab9567564b8d88beea0ff085562b210696fbf5242", "The executor's report: the juniper-recurrence port (#241), all three publishers"),
+    "port-juniper-recurrence_report.txt": (f"{WT}/tmp/ports/juniper-recurrence/REPORT.txt", "a070613308c5ac4d5cd9e1bb88d3e7bf06d2941ca87eb251a8c1247b3c9e0bbd", "The executor's report: the juniper-recurrence port (#241), all three publishers"),
     "port-juniper-recurrence_report-fixup.txt": (f"{WT}/tmp/ports/juniper-recurrence/REPORT_FIXUP.txt", "40fbc5eda87135136cc247698d9b48dd3ba363ac05fa448c6e8707102a09b87d", "The executor's report on #241's fix-up, pushed"),
     "plan-v1-15-18-landing-prep_brief.md": (f"{ME}/tmp/v1_15_18/landing/LANDING_PREP_BRIEF.md", "05f3bbfbf1d0744f5084a6ba3e4e86778047bb5527dbbf41b497f88dff6b1c77", "Plan v1.15.18's landing-prep brief: the copies, the juniper-ml writer's CodeQL fix and its replay, the three promoted tools, this archive and the proof tools' archive"),
-    "plan-v1-15-18-landing-prep_report.txt": (f"{ME}/tmp/v1_15_18/landing/REPORT.txt", "3deed96975ab34021250e1fd4891b7d3461f4b113b7409ab1375a9c46de21141", "The landing-prep agent's report: every file it created with its sha256, each proof's command and result, and its deviations"),
+    "plan-v1-15-18-landing-prep_report.txt": (f"{ME}/tmp/v1_15_18/landing/REPORT.txt", "cb8b0c5bc316b826516cf370afc8d969772295b6d74ec6ee15a593335df52f22", "The landing-prep agent's report: every file it created with its sha256, each proof's command and result, and its deviations"),
     "plan-v1-15-18-host-probe.txt": (f"{ME}/tmp/v1_15_18/probe_state.out", "61a783faa8d03b942fc504ded0905aa609c3fc1dcdfb559e54cdbbbda39a824d", "Plan v1.15.18's read-only host probe (2026-11-26 21:54:57Z): the primary's HEAD, the parent backups' sha256, running containers, listening ports, worktrees"),
     "plan-v1-15-18-validation_common-brief.md": (f"{ME}/tmp/v1_15_18/val/VALIDATION_BRIEF_COMMON.md", "3340e2e93d0e3385d6879219d8e95bb4a51c7962736bd4f1c4edeaf18f255fbc", "Plan v1.15.18's validation, round 1: the part of the brief both lenses shared (sources, rules, severities, output)"),
     "plan-v1-15-18-validation-facts_brief.md": (f"{ME}/tmp/v1_15_18/val/facts/BRIEF.md", "ac888519104d333f752b429acd97e3efc224f79f80748e3a0e9bd7c9c2028271", "Round 1, lens A's brief: the fact re-probe of draft 1"),
     "plan-v1-15-18-validation-facts_findings.txt": (f"{ME}/tmp/v1_15_18/val/facts/findings.txt", "96d758930c5c63424062083770da6b8946f90166c593163fd84392a137b9ad1b", "Round 1, lens A's findings on draft 1 (0 BLOCKER, 3 MAJOR, 11 MINOR, 10 NIT), as its agent wrote them"),
     "plan-v1-15-18-validation-facts_fixes.json": (f"{ME}/tmp/v1_15_18/val/facts/fixes.json", "6a9fc44e183a63f87f8abc496e3786e8f742c99c2ddd6faa2ea772c29b5eec12", "Round 1, lens A's proposed edits to draft 1"),
     "plan-v1-15-18-validation-attack_brief.md": (f"{ME}/tmp/v1_15_18/val/attack/BRIEF.md", "f0b6b883dcdb9d1aa578bfcfdcca502674d4c2143eb7f87e41add74b46c8da8c", "Round 1, lens B's brief: the completeness and consequence attack on draft 1"),
-    "plan-v1-15-18-validation-attack_findings.txt": (f"{ME}/tmp/v1_15_18/val/attack/findings.txt", "4326942b7a76b20bc04a4a2d451cba6fc84dcd2ee89fe9993785f7f45d4c2f79", "Round 1, lens B's findings on draft 1 (1 BLOCKER, 8 MAJOR, 18 MINOR, 11 NIT), as its agent wrote them"),
+    "plan-v1-15-18-validation-attack_findings.txt": (f"{ME}/tmp/v1_15_18/val/attack/findings.txt", "39b70026d2f5d4d0418e9a0022f6c2b370f46695acde40d408f094d8621cb741", "Round 1, lens B's findings on draft 1 (1 BLOCKER, 8 MAJOR, 18 MINOR, 11 NIT), as its agent wrote them"),
     "plan-v1-15-18-validation-attack_fixes.json": (f"{ME}/tmp/v1_15_18/val/attack/fixes.json", "77b6bc84b837d3716099ee7c39c59d520b34b2a5fa47315fef3f393d13871e3a", "Round 1, lens B's proposed edits to draft 1"),
     "plan-v1-15-18-validation-round2_brief.md": (f"{ME}/tmp/v1_15_18/val/round2/BRIEF.md", "25d3829e53f4f445d88c4e3ed8ae1d2a2f62a7e2f73b684b5747c6e335612626", "Round 2's brief: the corrections in draft 2, adversarially"),
-    "plan-v1-15-18-validation-round2_findings.txt": (f"{ME}/tmp/v1_15_18/val/round2/findings.txt", "bb7be254bde72bea2d948a63eaba92342c75a27ec9a8b48c3adb985857f11ccb", "Round 2's findings on draft 2 (0 BLOCKER, 1 MAJOR, 8 MINOR, 14 NIT), as its agent wrote them"),
+    "plan-v1-15-18-validation-round2_findings.txt": (f"{ME}/tmp/v1_15_18/val/round2/findings.txt", "90f07337352e59f7e36d14ef85a75e9e053c1874a2e6c557726e8af50da6e5b9", "Round 2's findings on draft 2 (0 BLOCKER, 1 MAJOR, 8 MINOR, 14 NIT), as its agent wrote them"),
     "plan-v1-15-18-validation-round2_fixes.json": (f"{ME}/tmp/v1_15_18/val/round2/fixes.json", "3047be121e9fedf4827efa77447e200bc64584ef1ab907bbc0b5be1b6a89e8fb", "Round 2's proposed edits to draft 2"),
+}
+
+#: The 21 `.txt` copies the repository-wide British-to-American spelling sweep converted on 2026-11-30 (the Overtoad's
+#: ruling of 2026-11-30: "the 21 files should be converted and their recorded sha256 values updated"). FILES pins each
+#: converted copy; this keeps the sha256 its source had, which the unconverted copy matched (and which the source
+#: would still have to match, were it ever back). All 69 sources were gone when the copies were converted.
+SOURCE_SHA256_BEFORE_SPELLING = {
+    "plan-v1-15-18-landing-prep_report.txt": "3deed96975ab34021250e1fd4891b7d3461f4b113b7409ab1375a9c46de21141",
+    "plan-v1-15-18-validation-attack_findings.txt": "4326942b7a76b20bc04a4a2d451cba6fc84dcd2ee89fe9993785f7f45d4c2f79",
+    "plan-v1-15-18-validation-round2_findings.txt": "bb7be254bde72bea2d948a63eaba92342c75a27ec9a8b48c3adb985857f11ccb",
+    "port-juniper-canopy_report-fixup.txt": "d7e2c57d8dd9058ee8d43f84bccf0ed0f8e77059a108235acb75329e005a443d",
+    "port-juniper-canopy_report-fixup2.txt": "c1e4ee978ce6d074e131a3a6bb54aa6a18b2e834d886a3bc19338c6e7af34141",
+    "port-juniper-canopy_report.txt": "57412d98f039329a80b2101f7600fb3d7753d377209be2d1d64724e79b76f7f6",
+    "port-juniper-canopy_review.txt": "280c5b45d334c55655b491fa714d564807e7c10fad652ae5f47b6a9296671550",
+    "port-juniper-cascor-client-followup_report.txt": "e4ce49d4d7cc111c3454c384d974b3c9a864823de78af8fa64c8b53612ea1c96",
+    "port-juniper-cascor-client_report.txt": "459aa340bb30f2ce348da4d899a9a358f9824f13b62a74b3289c4d806a3ad490",
+    "port-juniper-cascor-client_review.txt": "7bf33cc1b8981f8f6563be1a4d24b1ca7a805b34663a0ecdb5050f83c395c25a",
+    "port-juniper-cascor-worker_report.txt": "513628aeb3b2ae26baab8df78585118d6e589d6b5da0fb6f9f3fe3213b47100f",
+    "port-juniper-cascor-worker_review.txt": "b2ab618aec9c082ca95424824b2add614cab28eeb3c527b54a7f9650ad1af1c6",
+    "port-juniper-data-client_report-fixup.txt": "4efe9ccb6fc61b859421f6d3dbc6446f122a5e9fc64e602b60254106445f2286",
+    "port-juniper-data-client_report.txt": "20b34fc01ecf16bdbd5f6308954f987b1f9683fb752a56512c0aab3bf5f91fdc",
+    "port-juniper-data-client_review.txt": "0580d958593f7e44bcba482c2cd0b480068d3eb95a4cb0008351c01f84a53608",
+    "port-juniper-data_report.txt": "5026924f407393b41293e76ad56f550d5e9747831b02d9c5c30fe27ca9c72935",
+    "port-juniper-data_review.txt": "f1ed10ed87b85d8c77748a841c0d5a1161a0d7519671614abb91bdcd77ffe488",
+    "port-juniper-ml_report.txt": "bdccfea6be770f104cc683429a66ba8dd1b17de90c74bd4046f9b889a82cea15",
+    "port-juniper-ml_review.txt": "8594470fdc5c2d0bddaa1c57c2dafd7e69568a2c082e58ef674475d6d054e80e",
+    "port-juniper-recurrence_report.txt": "4ebfdc559c622794f43a719ab9567564b8d88beea0ff085562b210696fbf5242",
+    "port-juniper-recurrence_review.txt": "29bb699de04b319af287e3ebc1f6aaa5c5918b48dd9965dab5e796c43c2fbdcf",
 }
 
 
@@ -166,6 +200,16 @@ def render_readme() -> str:
         f"`$W` is `{W}` and `$WT` is `{WT}` in the juniper-ml primary checkout.",
         "",
     ]
+    if SOURCE_SHA256_BEFORE_SPELLING:
+        lines += [
+            f"The exception: on 2026-11-30 the repository-wide British-to-American spelling sweep respelled the "
+            f"{len(SOURCE_SHA256_BEFORE_SPELLING)} `.txt` copies",
+            "named below, as the Overtoad ruled that day; only their spelling changed. Their sha256 values were updated to",
+            "match: the table gives each converted copy's, and the archiver keeps the sha256 each source had, which the",
+            "unconverted copy matched (`SOURCE_SHA256_BEFORE_SPELLING`). The respelled copies:",
+            ", ".join(f"`{name}`" for name in sorted(SOURCE_SHA256_BEFORE_SPELLING)) + ".",
+            "",
+        ]
     renamed = sorted(name for name in FILES if name.endswith(".md.txt"))
     if renamed:
         lines += [
@@ -211,9 +255,19 @@ def main() -> int:
                 failures.append(name)
             continue
         data = source.read_bytes()
-        if sha(data) != pin:
+        source_pin = SOURCE_SHA256_BEFORE_SPELLING.get(name, pin)
+        if sha(data) != source_pin:
             failures.append(name)
-            print(f"FAIL {name}: the source hashes to {sha(data)}, not its pin {pin}")
+            print(f"FAIL {name}: the source hashes to {sha(data)}, not its pin {source_pin}")
+            continue
+        if name in SOURCE_SHA256_BEFORE_SPELLING:
+            # A copy respelled on 2026-11-30 is never rewritten from its source: it must match its own (updated) pin.
+            ok = archived.is_file() and matches_pin(archived.read_bytes(), pin)
+            print(f"{'PASS' if ok else 'FAIL'} {name}: respelled 2026-11-30; archived copy {'matches' if ok else 'does not match'} its pin")
+            if ok:
+                want[name] = archived.read_bytes()
+            else:
+                failures.append(name)
             continue
         want[name] = copy_of(data)
     extra = sorted(p.name for p in out_dir.iterdir() if p.name not in want and p.name not in FILES) if out_dir.is_dir() else []

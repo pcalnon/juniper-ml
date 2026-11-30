@@ -136,6 +136,12 @@ cancelled jobs ..." keeps), "status" or "conclusion" used as an English noun bef
 "| claim:" line reads as a table row (six hits sit on such lines in part 3's findings files, each the noun or a path
 "analyses", kept either way); and agent-written .json and .txt files under reports/ count as code sources, so a hint
 may say "verbatim in code" of one.
+
+After part 3 merged (2026-11-30): the Overtoad ruled that the 21 pinned one-artifact .txt copies convert and their
+recorded sha256 values are updated, and that comments inside fenced code blocks in Markdown convert (part 3 had).
+apply --repin PATH converts a pinned file despite its pins and names each holder in pinned.tsv (REPIN rows); a --repin
+path the run does not change, finds no pin of, or --pinned also names fails the run. A convert row whose conversion
+the file already holds (converted_already) is done, not stale, so a re-run over a converted area is clean.
 """
 
 from __future__ import annotations
@@ -1296,6 +1302,23 @@ def americanized(line: str, mapping: dict[str, str]) -> str:
     return WORD_RE.sub(lambda m: match_case(m.group(0), mapping[m.group(0).lower()]) if m.group(0).lower() in mapping else m.group(0), line)
 
 
+def converted_already(text: str, key: tuple[str, str, str, int], decision: str, mapping: dict[str, str]) -> bool:
+    """Whether a convert row's conversion is already in `text`: a line whose line_key matches holds the American form
+    at the row's occurrence. Its British hit is gone, so the row matches no hit, yet it is done, not stale (a later run
+    over an area an earlier part converted; the 21 one-artifact .txt copies re-run on 2026-11-30)."""
+    _path, line_key, word, occurrence = key
+    american = mapping.get(word, "").lower()
+    if decision != "convert" or not american:
+        return False
+    for line in text.split("\n"):
+        if sha(americanized(line, mapping)) != line_key:
+            continue
+        seen = [m.group(0).lower() for m in WORD_RE.finditer(line) if m.group(0).lower() in (word, american)]
+        if len(seen) >= occurrence and seen[occurrence - 1] == american:
+            return True
+    return False
+
+
 def decision_key(path: str, line: str, start: int, word: str, mapping: dict[str, str]) -> tuple[str, str, str, int]:
     """(path, line_key, word, occurrence) that identifies one hit before AND after the sweep converts its line.
 
@@ -1541,7 +1564,7 @@ def decide(review_path: Path, picks_path: Path, decisions_path: Path) -> int:
     return 0
 
 
-def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_path: Path | None, dry_run: bool, sibling_roots=(), require_decided: bool = False, pinned_path: Path | None = None, plain_texts=()) -> int:
+def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_path: Path | None, dry_run: bool, sibling_roots=(), require_decided: bool = False, pinned_path: Path | None = None, plain_texts=(), repin=()) -> int:
     mapping = load_mapping(gb_dict)
     decisions = load_decisions(decisions_path)
     pinned = load_pinned(pinned_path)
@@ -1681,16 +1704,24 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
     # A file apply would change whose bytes another tracked file pins, and that --pinned does not name, fails the run:
     # converting it would break the record silently.
     unlisted = hash_pins(repo, befores)
+    # --repin names a pinned file the Overtoad ruled convert-and-re-pin (the 21 one-artifact .txt copies, 2026-11-30):
+    # it converts, and pinned.tsv names each holder whose recorded sha256 the same change must update. A --repin file
+    # this run neither changes nor finds pinned, or one --pinned also names, fails the run: a typo would pin nothing.
+    repinned = {p: names for p, names in unlisted.items() if p in set(repin)}
+    unlisted = {p: names for p, names in unlisted.items() if p not in set(repin)}
+    repin_bad = sorted((set(repin) - set(repinned)) | (set(repin) & set(pinned)))
     with (out / "pinned.tsv").open("w", encoding="utf-8") as fh:
         fh.write("path\twould_convert\tpinned_by\n")
         for row in sorted(withheld):
             fh.write("\t".join(str(c) for c in row) + "\n")
         for path, names in sorted(unlisted.items()):
             fh.write(f"{path}\tUNLISTED\t{' '.join(names)}\n")
+        for path, names in sorted(repinned.items()):
+            fh.write(f"{path}\tREPIN\t{' '.join(names)}\n")
     # A decision for a file outside this run's scope is another part's business, not a stale row; nor is one for a
-    # pinned file, which is left as it is.
-    unused = [k for k in decisions if k not in used and in_scope(k[0], includes) and k[0] not in pinned]
-    failing = bool(refused or unused or unlisted or stale_pins or (require_decided and undecided))
+    # pinned file, which is left as it is, nor a convert row whose conversion the file already holds.
+    unused = [k for k in decisions if k not in used and in_scope(k[0], includes) and k[0] not in pinned and not (k[0] in originals and converted_already(originals[k[0]], k, decisions[k][0], mapping))]
+    failing = bool(refused or unused or unlisted or stale_pins or repin_bad or (require_decided and undecided))
     if not dry_run and not failing:
         for path, text in new_texts.items():
             with (repo / path).open("w", encoding="utf-8", newline="") as fh:
@@ -1708,6 +1739,11 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
         print(f"ERROR: {len(unlisted)} file(s) this run would change are pinned by another tracked file but not named by --pinned (pinned.tsv): {sorted(unlisted)[:5]}", file=sys.stderr)
     if stale_pins:
         print(f"ERROR: {len(stale_pins)} --pinned row(s) name no tracked file (stale or mistyped): {stale_pins[:5]}", file=sys.stderr)
+    if repinned:
+        holders = sorted({name for names in repinned.values() for name in names})
+        print(f"re-pinned (--repin): {len(repinned)} pinned file(s) convert; update the sha256 each of these records: {holders}")
+    if repin_bad:
+        print(f"ERROR: {len(repin_bad)} --repin path(s) this run does not change, finds no pin of, or --pinned also names: {repin_bad[:5]}", file=sys.stderr)
     if unused:
         # A keep decision that no longer matches would silently fall back to its default, so this fails.
         print(f"ERROR: {len(unused)} --decisions row(s) for in-scope files matched no hit (stale or mistyped): {unused[:5]}", file=sys.stderr)
@@ -2002,6 +2038,7 @@ def main(argv: list[str] | None = None) -> int:
         if name == "apply":
             p.add_argument("--dry-run", action="store_true", help="write the reports, change no document")
             p.add_argument("--require-decided", action="store_true", help="fail when any hit is UNDECIDED (a quotation or review word no rule or --decisions row settles)")
+            p.add_argument("--repin", action="append", default=[], help="a pinned document the Overtoad ruled convert-and-re-pin: converted although another tracked file records its sha256; pinned.tsv names each holder to update (repeatable)")
     args = parser.parse_args(argv)
     if args.verb == "decide":
         return decide(args.review, args.picks, args.decisions)
@@ -2016,7 +2053,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.include:
         print("ERROR: apply needs at least one --include", file=sys.stderr)
         return 2
-    return apply(args.repo.resolve(), args.gb_dict, args.out, args.include, args.decisions, args.dry_run, roots, args.require_decided, args.pinned, args.plain_text)
+    return apply(args.repo.resolve(), args.gb_dict, args.out, args.include, args.decisions, args.dry_run, roots, args.require_decided, args.pinned, args.plain_text, args.repin)
 
 
 if __name__ == "__main__":

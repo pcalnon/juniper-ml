@@ -269,6 +269,19 @@ def main(argv: list[str] | None = None) -> int:
     pairs = tool.counterpart_suspects(collections.Counter({"pendant": 1, "pendent": 2}), mapping)
     check("suspects -ant beside -ent", "pendant" in pairs, str(dict(pairs)))
 
+    # A convert row whose conversion the file already holds is done, not stale (2026-11-30: a re-run over an area an
+    # earlier part converted reported every such row as matching no hit). A keep row, a line still British, or another
+    # occurrence is not.
+    british = "the behaviour and the behaviour again"
+    key = tool.decision_key("x.md", british, british.index("behaviour"), "behaviour", mapping)
+    key2 = tool.decision_key("x.md", british, british.rindex("behaviour"), "behaviour", mapping)
+    half = "the behavior and the behaviour again"
+    check("converted_already a converted line", tool.converted_already("intro\nthe behavior and the behavior again\n", key, "convert", mapping), str(key))
+    check("converted_already a line still British", not tool.converted_already(british, key, "convert", mapping), str(key))
+    check("converted_already a keep row", not tool.converted_already("the behavior and the behavior again", key, "keep", mapping), str(key))
+    check("converted_already the other occurrence", tool.converted_already(half, key, "convert", mapping) and not tool.converted_already(half, key2, "convert", mapping), str(key2))
+    check("converted_already an edited line", not tool.converted_already("the behavior and the behavior once more", key, "convert", mapping), str(key))
+
     print(f"{'OK' if not failures else 'FAILED'}: {failures} failure(s)")
     return 1 if failures else 0
 
