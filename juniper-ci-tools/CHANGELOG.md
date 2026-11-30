@@ -9,6 +9,93 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+`juniper_ci_tools.run_tests`: the bug-class gaps of juniper-ml
+`reports/2026-11-29_run-tests-engine-gap-survey/findings.txt` (§ 1, the 0.10.1 list of § 4). No
+`RepoSpec` field, public name or `__all__` entry is added; the new helpers are private.
+
+- **G1: `exit_rule()` reads the initialised rc-capture**: `rc=0`; `CMD || rc=$?`; any number of
+  `if [ "${rc}" -eq N ]; then ... fi` blocks; `exit "${rc}"`. It is CMD, accepting each N whose block
+  exits 0; a block that only reports (its echo lines are dropped already) accepts nothing.
+  juniper-data's `slow-tests` step is this shape, and 0.10.0 refused it, so every juniper-data
+  `--list` and `--dry-run` exited 2. `CMD || rc=$?` with `rc` never set first stays refused, as
+  does an `rc` set to anything but 0; the `CMD; rc=$?` shape is read as before.
+- **G2: a lane directory inside a package is imported through its top-most package**, by pytest's
+  prepend rule: walk up while the parent has an `__init__.py`, and register that package only when it
+  is not registered already and its parent is the checkout or a directory the job installs. 0.10.0
+  registered the directory itself (`juniper_data/tests/unit` as `unit`), so the preflight refused
+  juniper-data's two gating lanes, juniper-cascor's `conformance` and `performance-smoke`, and
+  juniper-canopy's `integration-tests` and `ui-tests`. A package at the checkout root
+  (juniper-recurrence's `bench/`) is registered as before.
+- **G4: a job that checks this repo out under a `path:`** (its `actions/checkout` step names no other
+  `repository:`) has the working directories under that path read from the checkout root.
+  juniper-harcot's `contract-tests` job checks itself out as `juniper-harcot/` beside `juniper-ml/`, and
+  0.10.0 refused its install of `.[test]`, so every harcot invocation exited 2. The sibling checkout
+  stays 0.11.0's (`RepoSpec.siblings`).
+- **G5a: a requirement that still names a variable is `unchecked`, never `ok`.** juniper-cascor-worker's
+  `torch==${TORCH_VERSION}` (its step reads the Dockerfile) was checked by name alone, so any torch
+  passed, and the install command printed the placeholder. The preflight now lists it as `unchecked`,
+  naming the variable, the lane WARNs, and it is in no install command and no install hint. Supplying
+  the value stays 0.11.0's (`RepoSpec.variables`).
+- **G9: `pip install -r FILE` is read**, relative to the step's directory: its requirement lines, a
+  nested `-r` (relative to the file naming it, each file once); every other option (`-c`, `-e`,
+  `--index-url`, a line's `--hash`) is ignored. A file that is not there gives nothing: CI may write it
+  in an earlier step. juniper-deploy's lanes now check `requirements-test.txt`, none of which 0.10.0
+  checked.
+- **G10: the engine never offers an install that would downgrade or remove it.** A requirement or an
+  install hint naming juniper-ci-tools in a range of older releases only (or of none) is left out of the
+  install command and of `Step.hints`. The preflight lists it as `pinned` and says the workflow pins a
+  range with no run_tests engine (or one that excludes this engine) and to move the pin to the engine's
+  minor range (`>=0.10.0,<0.11.0` for 0.10.x); a step whose program is missing says the same. 0.10.0
+  offered juniper-deploy `pip install 'juniper-ci-tools>=0.9.0,<0.10.0'`, which removes the engine. A
+  range above the engine (`>=0.11.0,<0.12.0` or `==0.11.2` under a 0.10.1 engine) is offered like any
+  requirement, in the install command and the hints: installing it upgrades the engine. A range that
+  admits older and newer releases but not the engine (a `!=` hole around it) is `pinned` too, since pip
+  installs an older release when the index holds no newer one; its note says to install a newer release
+  the range admits, not to move a pin that leaves this release out on purpose. The range check is the
+  engine's own, exact on plain releases: a range or an engine version it cannot read is treated as
+  before.
+- **G11: an extra that names the package itself is expanded**, recursively and each extra once, with
+  extra names normalized as pip does (`all = ["juniper-data[api,...,test]"]`). juniper-data's and
+  juniper-cascor's `.[all]` lanes now check their `[test]` extras: 0.10.0 checked 5 and 9 of their
+  requirements.
+- **G12: a job whose `if:` runs it only on events no pull request has is optional**, with the reason
+  "CI runs it only on <events>", and the unittest lane leaves its suites out, as it leaves out a
+  scheduled workflow's. juniper-data's `slow-tests` (`schedule || workflow_dispatch`; its MNIST test
+  downloads from the Hugging Face Hub) was in `all`.
+- **G16: the test roots come from the lanes' directories**, not the literal `tests/`: a dotted
+  selector (`juniper_data.tests.unit.test_api_app`), the refusal of a test file no lane runs, and
+  `--changed`'s helper-module rule read `juniper_data/tests` as they read `tests/`. A file only an
+  optional lane's directory holds gets the generic refusal, not "is not a suite any lane runs".
+- **G17: a symlink to a package already registered is not a second package** (juniper-data's
+  `src -> juniper_data`), so the preflight no longer reports `juniper_data, src` and `--changed` no
+  longer reads `src/` as the lane's.
+- **G18: a run that ran nothing names its cause**: `NO TESTS RAN (-k matched nothing)` with `-k`, and
+  `NO TESTS RAN (no test matched the selection)` for a path or node narrowing without it. The exit code
+  is 5 either way.
+- **G19: inside double quotes, `$NAME` and `${{ env.NAME }}` take any value bash reads literally** (no
+  `"`, `\`, `$`, backtick or newline), so `pip install "${CI_TOOLS_PIN}"` with
+  `CI_TOOLS_PIN=juniper-ci-tools>=0.9.0,<0.10.0` is read. Outside quotes the plain-word rule stands.
+- **G20: `step_lane()` reads its step as `job_lanes()` does**: the workflow's and the job's `env:`
+  blocks are the lane's environment and the step's own block each command's, `${{ env.X }}` and `$X`
+  are expanded (in its `deps` step too), and a step variable only CI can evaluate is refused by name.
+  juniper-ml's `unittest` and `bash` lanes now run with ci.yml's `PYTHON_TEST_VERSION`, as in CI.
+- **Deferred.** G16's log-file names: `_slug()` still strips only a `tests/` prefix, since no repo runs
+  a unittest suite from another root and the change would rename log files without correcting a result.
+  `unittest_lane()` still gives its suites no `env:` blocks: a suite the lane merges from several jobs
+  would take one job's, and no repo's suites need one. G3, G6 to G8, G13 to G15, G21, G22, G4's siblings
+  and G5b are the survey's 0.11.0 list.
+- Its suite, `tests/test_run_tests.py`, has 114 tests (21 new; one assertion now expects the fixture's
+  `<0.10.0` gate pin withheld from the step's hints) and passes on Python 3.11 and 3.14; `run_tests.py`
+  measures 98.9% statement coverage (98.8% in 0.10.0). In the five converted repos (juniper-ml,
+  juniper-recurrence, juniper-data-client, juniper-cascor-client, juniper-cascor-worker) every `--list`
+  and `--help` case is unchanged, and the `--dry-run` cases change only by G20 (juniper-ml), G11
+  (juniper-recurrence's `[test]` extra names its own `[observability]`) and G5a
+  (juniper-cascor-worker): juniper-ml `util/ad-hoc/2026-11-29_run_tests_engine_0_10_1_equivalence_explain.py`
+  assigns every differing line to its fix. `util/ad-hoc/2026-11-29_run_tests_engine_0_10_1_mutation_check.py`
+  reverts each fix, and a few half-fixes, and the suite kills every mutant.
+
 ## [0.10.0] - 2026-11-26
 
 ### Added
