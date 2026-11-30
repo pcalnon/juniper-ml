@@ -63,7 +63,7 @@ All runs used `env LIBTORCH= LD_LIBRARY_PATH=` with the JuniperCanopy1 python; t
 ## Left undone and judgment calls
 - **Sentry still captures frame locals in the shipped release.** juniper-ml#2086 fixes it, but PyPI's latest juniper-observability is still 0.4.0, which canopy's lock pins. I measured that until a release lands, *any* unhandled exception during a keyed request records the caller's key. It travels in the ASGI `scope` headers held as a frame local, which Sentry's name-based scrubber does not reach. Follow-up: release juniper-observability and bump canopy's lock.
 - **Upstream answers still pass through.** An error that carries an HTTP status keeps its text, so cascor's own messages still reach the UI. Switching to type-only everywhere is a one-line change in `outbound_errors.py`; it's your call.
-- **Behaviour change:** a blank `*_API_KEY_FILE` that shadows a real env var now sends no key.
+- **Behavior change:** a blank `*_API_KEY_FILE` that shadows a real env var now sends no key.
 - **Stricter than the clients:** the rule also refuses a space or tab inside a key, which the clients would send.
 - **Anonymous rate-limiter 500 needs rate limiting on:** it's reachable only with `rate_limit_enabled`, which defaults to off.
 - **Comment left as-is:** a pre-existing comment in `test_cascor_service_adapter_gate_coverage.py` still says CI installs only the stub cascor client; CI installs the real one.
