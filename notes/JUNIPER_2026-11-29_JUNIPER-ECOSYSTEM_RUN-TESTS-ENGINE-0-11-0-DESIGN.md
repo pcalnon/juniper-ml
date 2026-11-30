@@ -4,7 +4,7 @@
 **Repository**: pcalnon/juniper-ml (the engine and this document). The consumers are every repo's thin `util/run_tests.py`
 **Author**: Paul Calnon (authored via Claude Code)
 **Document Type**: Design (nothing in it is built)
-**Status**: Proposal -- awaiting the Overtoad's ruling (the pin question, § 9; the open questions, § 10)
+**Status**: Proposal -- the pin question RULED B by the Overtoad on 2026-11-30 (§ 9.4); the open questions (§ 10) await the Overtoad's ruling when 0.11.0 work starts
 **Date**: 2026-11-29
 **Measured at**:
 - the engine: juniper-ci-tools 0.10.0 `run_tests.py`, sha256 `007a78b0…`, identical to juniper-ml `main` at `8e27da33`;
@@ -24,7 +24,7 @@ Engine line numbers (`:NNN`) are 0.10.0's. 0.10.1 will shift them, so every engi
 
 ### 1.1 The decisions this document asks for
 
-1. **The pin question** (§ 9). This is the decision the document exists to frame. It is time-sensitive: juniper-data,
+1. **The pin question** (§ 9; **ruled B on 2026-11-30**). This is the decision the document exists to frame. It is time-sensitive: juniper-data,
    juniper-harcot and juniper-cascor convert on 0.10.1 next, and each of their conversion PRs writes a pin.
 2. **The scope** (§ 1.3). It includes two items the survey did not list: G23, a gap found while writing this design
    (§ 3.10), and the "named only" lane state that § 6's safety argument needs.
@@ -1412,6 +1412,11 @@ C saves PRs today, but pays for them three ways:
 - **B.** Widen every ceiling to `<0.12.0` now, and raise floors when a repo first uses a 0.11.0 field: 4 PRs, plus
   `<0.12.0` in the three 0.10.1 conversions. Recommended.
 - **C.** Leave the 0.10.x repos alone until they need 0.11.0: 0 PRs now, and two engine lines.
+
+**Ruled 2026-11-30: B** (the Overtoad, in an AskUserQuestion answered by 09:44:19Z). The three 0.10.1
+conversions write `>=0.10.1,<0.12.0`. The four converted siblings widen their ceilings to `<0.12.0`, one PR each,
+before 0.11.0's Release. A floor rises to 0.11.0 only in the PR whose spec first uses a 0.11.0 field. The same
+dialog merged this document as a proposal; the open questions in § 10 remain open.
 
 ---
 
