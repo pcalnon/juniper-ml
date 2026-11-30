@@ -6,6 +6,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **An anchor into another markdown file is checked.** A link such as `other.md#some-heading` was checked for the
+  file only, so an anchor that named no heading passed. A census of the nine Juniper repositories on 2026-11-29
+  (juniper-ml's `util/ad-hoc/2026-11-29_flood4_s19_cross_file_anchor_census.py`) found 1,146 such links, 4 of
+  them broken; juniper-ml#2709, juniper-canopy#849 and juniper-data-client#276 fixed them. The target's headings
+  come from the function that checks same-file anchors, read once per target file per run. A sibling
+  repository's file is checked under `--cross-repo check` only. An anchor into a file that is not markdown (a
+  GitHub line anchor such as `script.py#L10`), into a directory or into an ecosystem-root file is not checked.
+  A link that passed 0.1.2 can therefore fail this version: a repository whose docs carry a broken cross-file
+  anchor fails its doc-links lane once that lane runs it. juniper-ml's Cursor flood-4 ruling 51 (2026-11-30;
+  section 8 of juniper-ml's `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`).
+  - **Tests**: `tests/test_cross_file_anchors.py` (14 cases). Against 0.1.2's checker 5 of them fail; the
+    other 9 pin what does not change (a present heading, non-markdown targets, a missing file, same-file
+    anchors, the verbose OK line, and the `skip` and `warn` modes, which read no sibling).
+
 ## [0.1.2] - 2026-08-30
 
 ### Fixed

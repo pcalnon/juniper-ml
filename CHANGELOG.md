@@ -430,6 +430,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `util/ad-hoc/2026-11-24_flood4_s11_{dependabot_scan_read,apply_fixes}.py`,
     `util/ad-hoc/2026-11-24_flood4_s11_val_claims_{dialogs,prs,timecheck,fixcheck}.py` and
     `util/ad-hoc/2026-11-24_flood4_s11_val_doc_{checks,fixcheck}.py`.
+- **`juniper-doc-tools`: an anchor into another markdown file is checked** (ruling 51 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Links, then the checker"). `juniper-check-doc-links`
+  checked a link such as `other.md#some-heading` for the file only, so 4 of the 1,146 such links in the nine
+  Juniper repositories named no heading (fixed by juniper-ml#2709, juniper-canopy#849 and juniper-data-client#276).
+  The target's headings now come from the function that checks same-file anchors; a sibling repository's file is
+  checked under `--cross-repo check` only, and an anchor into a non-markdown or ecosystem-root file is not checked.
+  Pinned by `juniper-doc-tools/tests/test_cross_file_anchors.py` (14 cases, 5 failing without this change).
+  Unreleased: the doc-links lanes install `juniper-doc-tools>=0.1.0,<0.2.0` from PyPI, so the change reaches a lane
+  only through a release, which, with each repository's move to it, is the Overtoad's (ruling 51).
 
 ### Fixed
 

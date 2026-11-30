@@ -57,6 +57,7 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 |---|---|---|
 | Relative file links | `[text](path/to/file.md)` | target exists on disk |
 | Same-file anchors | `[text](#some-heading)` | heading exists in the file |
+| Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line anchor (`script.py#L10`), or into an ecosystem-root file is not checked |
 | Cross-repo links | `../juniper-<repo>/path.md` | per the `--cross-repo {skip,warn,check}` policy |
 | Ecosystem-root links | `../../notes/…` | per `--cross-repo` (unless `--strict-repo-boundary`) |
 
