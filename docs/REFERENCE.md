@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.90
+**Version:** 0.6.91
 **Status:** Active
 **Last Updated:** 2026-11-30
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -3560,12 +3560,13 @@ A selector that names nothing is a usage error (exit 2) that suggests the closes
   - `DBUS_SESSION_BUS_ADDRESS` names a socket that does not exist, so no test can raise a desktop notification: the juniper-ml#2559 class, a fixture that reached the real `notify-send`.
   - `DISPLAY`, `WAYLAND_DISPLAY`, `PYTHONPATH` and `PYTHONHOME` are removed.
   - `PYTHONUNBUFFERED=1` keeps each log in the order its lines were written.
+  - Every lane gets the variables its workflow's and job's `env:` blocks set, and each step its own block's, as on the runner: ci.yml's `PYTHON_TEST_VERSION` for the `unittest` and `bash` lanes.
   - `TMPDIR` is the inherited one when it is a directory outside the system temp directory, else the primary checkout's `tmp/`. `--tmpdir` overrides it. It goes first in `GIT_CEILING_DIRECTORIES`.
   - Nothing is ever written under the system temp directory (Overtoad directive, 2026-10-26).
 - **A package lane tests this checkout.** `PYTHONPATH` is set to the directories the workflow's install step installs editable (`pip install -e`), and the preflight refuses the lane (`UNAVAILABLE`) when a package would still import from anywhere else.
   - Measured on the Linux workstation on 2026-11-23, in `JuniperCascor1`: without it, four of the six packages imported from releases in site-packages and two from the **primary** checkout's editable installs. A plain `python -m pytest` in a worktree tested other code.
   - The coverage data and the JSON report go to the run directory, because `coverage.json` is not gitignored.
-- **It installs nothing.** The preflight checks each lane's requirements against the interpreter and prints the `pip install` command for what is missing. For the `unittest` lane they are ci.yml's `Install test dependencies`; for a package lane, its `pyproject.toml` dependencies plus the extras its workflow installs. A missing requirement is a warning, not a refusal: a suite that needs it fails or skips, and the summary counts the skips.
+- **It installs nothing.** The preflight checks each lane's requirements against the interpreter and prints the `pip install` command for what is missing. For the `unittest` lane they are ci.yml's `Install test dependencies`; for a package lane, its `pyproject.toml` dependencies plus the extras its workflow installs (an extra that names the package itself pulls in the extras it names). A `pip install -r FILE` adds the file's requirement lines. A missing requirement is a warning, not a refusal: a suite that needs it fails or skips, and the summary counts the skips. Two kinds are never asked of the interpreter nor put in the install command, and each is a warning too: one that still names a variable only CI knows (`unchecked`), and a juniper-ci-tools range that could downgrade or remove the running engine (`pinned`). The line says where to move the workflow's pin, or, for a `!=` hole around the engine, to install a newer release the range admits. A juniper-ci-tools range above the engine is checked and offered like any other requirement, since installing it upgrades the engine.
 - **Past failures.** CI's step runs under `bash -e` and stops at the first failing suite; here every selected job runs and every failure is reported. `-x` restores stop-at-first-failure.
 - **Parallel runs re-run failures alone.** With `-j` above 1, each job that failed or timed out is run again, alone, once the others are done. One that passes then is `RERUN-PASS`: listed in the summary, and the run still exits 0. It means interference from a concurrent job, or a flaky test, and CI runs one suite at a time.
 
@@ -3581,7 +3582,7 @@ A selector that names nothing is a usage error (exit 2) that suggests the closes
 | `RERUN-PASS` | Failed alongside other jobs, passed alone. |
 | `NOT-RUN` | Not started (after a failure under `-x`, or interrupted), or a step after a failed step. |
 
-Exit **0** every selected job passed (`RERUN-PASS` included) / **1** a failure or timeout / **2** usage or configuration: an unknown selector, a workflow line it cannot run without a shell / **3** nothing failed, but a job was `UNAVAILABLE` / **5** no test ran: `-k` matched nothing anywhere / **130** interrupted.
+Exit **0** every selected job passed (`RERUN-PASS` included) / **1** a failure or timeout / **2** usage or configuration: an unknown selector, a workflow line it cannot run without a shell / **3** nothing failed, but a job was `UNAVAILABLE` / **5** no test ran: `-k`, or a narrowed selection, matched nothing anywhere (the verdict says which) / **130** interrupted.
 
 A workflow command that needs a shell (an operator such as `&&` or `|`, a `$VARIABLE` the workflow does not set, `cd`, `FOO=1 cmd`) is refused by name with exit 2. The engine runs CI's commands without a shell, so such a change has to be written in a shape it reads, or teach `juniper-ci-tools/juniper_ci_tools/run_tests.py` the new shape in the same PR (other repos then need the next juniper-ci-tools release). `tests/test_run_tests.py` fails in the PR that makes it.
 
@@ -10009,6 +10010,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.88  | 2026-11-27 | Two [Test Suite Reference](#test-suite-reference) sentences regain the links juniper-ml#2517 dropped while their sections existed only in the Cursor flood-4 docs carrier, the last follow-up that carrier left (section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). `tests/test_run_suite.py`'s, from #2432, on when `aggregate` falls back to the recorded `metrics`, links [An empty stats.json is not a missing file](#an-empty-statsjson-is-not-a-missing-file), which #2519 carried. `tests/test_host_state_check.py`'s, from #2424, on the state-2 `--getglobalstate` line, links [The firewall gate reads getblockall](#the-firewall-gate-reads-getblockall), #2426's section: #2424's own was not carried. |
 | 0.6.89  | 2026-11-29 | American spelling (the Overtoad's ruling of 2026-11-29; the first area of the repository-wide sweep that `util/ad-hoc/2026-11-28_british_spelling_sweep.py` performs): 160 British spellings become American, in prose, in headings and in the comments of the [Repository Structure Reference](#repository-structure-reference) tree. Three headings' anchors move: [Least-covered vs characterization](#least-covered-vs-characterization), [Eval scalars: the final evaluation, labeled (juniper-ml#2064)](#eval-scalars-the-final-evaluation-labeled-juniper-ml2064) and [Behavioral tests (landed in canopy#567)](#behavioral-tests-landed-in-canopy567); the five links to the second follow. Code spans, identifiers and literal values keep their spelling: GitHub's `cancelled` status, and the `unlabelled` caption that `util/experiments/stats_summary.py` prints for a `/1` block. |
 | 0.6.90  | 2026-11-30 | The local-main guard (the 2026-11-29 divergence: `notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md`): § Utility Script Reference gains `util/local_main_sync.py` (`status`, `repair`, `guard`) and its hooks in `util/git_hooks/`; the Test Suite Reference gains `tests/test_local_main_sync.py`, and [Running every suite](#running-every-suite) counts 265; Phase 7 of the worktree cleanup says what a refused `git pull --ff-only` on the primary means and how to recover. |
+| 0.6.91  | 2026-11-30 | The local test runner on the engine's 0.10.1 fixes (the 0.10.1 list of `reports/2026-11-29_run-tests-engine-gap-survey/findings.txt`; `juniper-ci-tools/CHANGELOG.md` [Unreleased]). [Running tests locally](#running-tests-locally) says the `unittest` and `bash` lanes run with ci.yml's `env:` blocks (`PYTHON_TEST_VERSION`), that the preflight reads `pip install -r FILE` and an extra that names its own package, that it never offers a requirement holding a variable (`unchecked`) or a juniper-ci-tools range that could downgrade or remove the running engine (`pinned`; a range above it is offered, since installing it upgrades the engine), and that exit 5's verdict names its cause. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10592,5 +10594,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-11-30
-**Version:** 0.6.90
+**Version:** 0.6.91
 **Maintainer:** Paul Calnon
