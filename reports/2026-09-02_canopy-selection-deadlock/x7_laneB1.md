@@ -19,7 +19,7 @@
 | **B-3** | **No proposed setting gives ρ<1, and where ρ<1 is reachable the outage still is not removed.** Arithmetic + empirical below. The dashboard's own client timeouts (1.0 s / 2.0 s) are a hard ceiling that every ρ<1 setting exceeds. | **BLOCKS** |
 | B-4 | The guard test is vacuous, and I proved it two independent ways. | Must be redesigned |
 | B-5 | The TTL cache lands on a **safety interlock**, not a display field, and has no single-flight. | Must be re-scoped |
-| B-6 | The offload removes the event loop's accidental serialisation of a **non-thread-safe shared `requests.Session`**. | New defect introduced |
+| B-6 | The offload removes the event loop's accidental serialization of a **non-thread-safe shared `requests.Session`**. | New defect introduced |
 | B-7 | The deferral the plan proposes has a **written un-defer trigger that X7 satisfies verbatim**. | Deferral indefensible |
 
 Brief-by-brief: **#1 survives (strengthened)**, **#3 survives (decisively)**, **#4 survives (proven)**, **#5 survives (worse than posed)**. **#2 does not survive** as posed — I found the counter-evidence against it and report it honestly in §6.
@@ -204,7 +204,7 @@ started=20 finished=0 -> backlog=20
 
 ### Mechanism 2 — the fully-broken case yields an **empty sample set**
 
-`repro2.py` in `loop` mode (today's behaviour): `/live` returned **0 samples in 40 s** — every probe was still outstanding. A test that asserts on a latency statistic over collected samples reads `0/0` and passes. This is the vacuous-pass class exactly: the machinery breaks, the report reads green.
+`repro2.py` in `loop` mode (today's behavior): `/live` returned **0 samples in 40 s** — every probe was still outstanding. A test that asserts on a latency statistic over collected samples reads `0/0` and passes. This is the vacuous-pass class exactly: the machinery breaks, the report reads green.
 
 ### What would make it non-vacuous
 
@@ -274,9 +274,9 @@ Mitigating, and I report it: after the offload `/api/status` *completes* (after 
 
 ### B-6 — the offload introduces a genuine new defect
 
-`requests.Session` is documented **not thread-safe**. `cascor_service_adapter.py:507` builds one `JuniperCascorClient`, hence one `self.session`, shared by every call site. Today the event loop **serialises every one of the 5 hot handlers** — I measured `peak concurrent upstream calls = 1` in loop mode over 40 s. **The event loop is currently acting as a giant lock over a non-thread-safe object.** `asyncio.to_thread` removes that lock and puts up to **20 threads** on the shared Session (measured: `peak concurrent = 20`), with `pool_maxsize=10` so half of them churn connections outside the pool. The plan must add a per-thread client, a lock, or a documented thread-safety argument.
+`requests.Session` is documented **not thread-safe**. `cascor_service_adapter.py:507` builds one `JuniperCascorClient`, hence one `self.session`, shared by every call site. Today the event loop **serializes every one of the 5 hot handlers** — I measured `peak concurrent upstream calls = 1` in loop mode over 40 s. **The event loop is currently acting as a giant lock over a non-thread-safe object.** `asyncio.to_thread` removes that lock and puts up to **20 threads** on the shared Session (measured: `peak concurrent = 20`), with `pool_maxsize=10` so half of them churn connections outside the pool. The plan must add a per-thread client, a lock, or a documented thread-safety argument.
 
-Related: `asyncio.to_thread` futures are **uncancellable once running**, and `ThreadPoolExecutor` threads are non-daemon with an `atexit` join. My first harness run **hung on interpreter exit** for exactly this reason — the pool had to drain 123 s jobs. That is a live graceful-shutdown hazard (compare the known `uvicorn SIGTERM re-raise skips atexit` behaviour).
+Related: `asyncio.to_thread` futures are **uncancelable once running**, and `ThreadPoolExecutor` threads are non-daemon with an `atexit` join. My first harness run **hung on interpreter exit** for exactly this reason — the pool had to drain 123 s jobs. That is a live graceful-shutdown hazard (compare the known `uvicorn SIGTERM re-raise skips atexit` behavior).
 
 ---
 
@@ -292,7 +292,7 @@ X7 satisfies **both conjuncts exactly**: a 123.12 s event-loop stall from `backe
 
 The 2026-05-19 status doc (`JUNIPER_2026-05-19_JUNIPER-ECOSYSTEM_STATUS-FOLLOWUP-ASYNC-ROUTE-AUDIT.md`) chose "**Continue to defer**" on the reasoning "ruff coverage still appears sufficient". **That premise is now measurably false.** Deferring again requires overturning the project's own written criterion, on evidence that contradicts the stated reason.
 
-**The self-attack the brief asked for — and its outcome.** The counter is that a stalled multi-PR arc leaves a ratchet plus a bilingual `main.py`. **That harm is already realised**: `main.py:3553` and `main.py:3615` *already* use `asyncio.to_thread(backend.is_training_active)`, with a comment citing "plan §8 stop→start race". An earlier session offloaded 2 of 35 sites for one specific race and the class survived — the eighth-deferral pattern in miniature, already on disk. So "a narrow fix risks leaving main.py bilingual" cannot defend PR 1(b): it *is* bilingual, PR 1(b) makes it more so, and B-2 proves that partial offloading is not merely untidy but **non-compositional** — a mixed `main.py` is not a slower path to the fix, it is a service that still fails completely.
+**The self-attack the brief asked for — and its outcome.** The counter is that a stalled multi-PR arc leaves a ratchet plus a bilingual `main.py`. **That harm is already realized**: `main.py:3553` and `main.py:3615` *already* use `asyncio.to_thread(backend.is_training_active)`, with a comment citing "plan §8 stop→start race". An earlier session offloaded 2 of 35 sites for one specific race and the class survived — the eighth-deferral pattern in miniature, already on disk. So "a narrow fix risks leaving main.py bilingual" cannot defend PR 1(b): it *is* bilingual, PR 1(b) makes it more so, and B-2 proves that partial offloading is not merely untidy but **non-compositional** — a mixed `main.py` is not a slower path to the fix, it is a service that still fails completely.
 
 The systemic reframing the brief proposes ("collapse the checker to: is the parent an `ast.Await`?") is sound in shape but I must flag: it is **not sufficient as stated**. `probe_dependency` (`health.py:60`) is correctly `async`/httpx and awaited; `get_stream_health` is sync but pure in-memory and correctly *not* awaited. A bare await-parent rule flags the latter as a false positive. The rule needs the reachability set — which is cheap: `census3.py` computes it in one AST pass (45 network-reaching adapter methods, 25 backend delegates).
 

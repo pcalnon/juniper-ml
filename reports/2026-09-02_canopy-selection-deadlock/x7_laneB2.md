@@ -179,7 +179,7 @@ the numbers. Summary of the per-item questions:
   at 20. `/api/status` alone arrives at **1.2/s per browser tab** (1 Hz fast lane via
   `update_unified_status_bar` → `_update_unified_status_bar_handler` → `dashboard_manager.py:6294`,
   plus 0.2 Hz via `update_system_panels` → `dashboard_manager.py:6543`). Client-side give-up at 1-2 s
-  does **not** release the executor slot — `asyncio.to_thread` is uncancellable — so occupancy is set by
+  does **not** release the executor slot — `asyncio.to_thread` is uncancelable — so occupancy is set by
   the arrival rate, not the completion rate. That is the saturation mechanism.
 - **The 5 s lane really does make three sequential self-calls per tick**: `/api/status`
   (`dashboard_manager.py:6543`), then `_update_network_info_details_handler` → `/api/network/stats`
@@ -301,7 +301,7 @@ Gather them.
 ## 6. Attack item 6 — hot-swap × offload concurrency
 
 **Transport race: REFUTED by measurement.** `swap_race.py` closes the `JuniperCascorClient` session
-1 s into a 4 s in-flight request (modelling `await old_backend.shutdown()` →
+1 s into a 4 s in-flight request (modeling `await old_backend.shutdown()` →
 `CascorServiceAdapter.shutdown()` at `:2484-2490` → `Session.close()`): the in-flight call **completed
 normally** (wall 4.00 s) and a subsequent call on the closed session **also completed**.
 `requests.Session.close()` only clears idle pooled connections. So offloading does not introduce a

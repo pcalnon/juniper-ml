@@ -26,13 +26,13 @@ AFTER  bind: explicit_false set = ['allow_truncation','max_symbols']   distingui
 The route binds at `api/routes/datasets.py:146-148`, **before** `generate` at `:186`. So a presence
 guard at any of the three OR sites (`generator.py:471`, `:501`, `:552`) is a constant-`True` guard.
 The construction site (`datasets.py:131`) preserves the distinction — the binder two lines later
-destroys it. §4's "a one-line presence guard before binding would honour a caller's refusal" is true
+destroys it. §4's "a one-line presence guard before binding would honor a caller's refusal" is true
 only *inside the route above line 148*, i.e. not the portable remedy claimed.
 
 Worse, the precedent §4 cites says the opposite. `csv_import/generator.py:136-140`, verbatim:
 
 > The subtler half is why ``model_fields_set`` alone cannot carry this: **a generated client that
-> serialises schema defaults sends ``max_bytes=134217728`` on every request**, which marks the field
+> serializes schema defaults sends ``max_bytes=134217728`` on every request**, which marks the field
 > as explicitly set…
 
 That read (`:151`) is safe only because it is **clamped** at `:152`. A boolean has no clamp. And the
@@ -44,7 +44,7 @@ read canopy's untouched default as a deliberate refusal.
 ## Attack 2 — "one line" / "fires at Start" — **PARTIALLY SUCCEEDED**
 
 *"Already polls at 1 Hz"* — **failed to refute.** `status_cache.py:102` `REFRESH_INTERVAL_SECONDS = 1.0`;
-`:288-297` an ungated `while True` started in the lifespan (`main.py:443`), normalised through the
+`:288-297` an ungated `while True` started in the lifespan (`main.py:443`), normalized through the
 whitelist at issue (`main.py:183`). Not run-gated, not browser-gated. Round 37 was wrong.
 
 *"the prompt fires at Start"* — **failed to refute.** The modal's sole opening Input is
@@ -177,7 +177,7 @@ runs?head_sha=aecd0bb8… → total_count: 7   (all seven contexts, 2026-09-09T0
 runs?head_sha=5179bca2… → total_count: 12  (7 pull_request runs, all success, 00:35:49Z)
 ```
 
-The force-update fired **all seven**; four were cancelled by concurrency 21 seconds later.
+The force-update fired **all seven**; four were canceled by concurrency 21 seconds later.
 
 **And §2's account of the branch is stale.** `gh pr view 633 --json commits` shows **nine** commits,
 final head `0c1a0f84`, including two ordinary **`Merge branch 'main'`** commits — i.e. the DIRTY
@@ -223,7 +223,7 @@ wrote about itself.
 
 **`APD-CASCOR-012` additionally rests on a claim the round-38 document has just retracted** — its own
 §4 grades that bullet *"Literally false"*. Authorization drawn from a sentence the same document
-declares false. **Circular; -012's licence should not stand on this.**
+declares false. **Circular; -012's license should not stand on this.**
 
 **`APD-DATA-039` — NOT listed as remaining work at all. The weakest of the four.** Round 37 §0.9 is a
 hazard description with three consequence bullets; it proposes no fix, asks for no work, assigns no

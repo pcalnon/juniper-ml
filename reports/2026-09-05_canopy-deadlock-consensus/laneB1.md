@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | **Instrument** | Direct execution of canopy's shipped registry and handler code under `conda run -n JuniperCanopy1 python` (dash 4.2.0, dbc 2.0.4, py 3.13.13), with `dashboard_manager.requests` replaced by a recording stub so commit paths are observed without a network call. Plus extraction of the **original TypeScript** for `dcc.Dropdown` from dash's shipped source map `async-dropdown.js.map`. |
-| **Could it produce a different answer?** | Yes, and it did — three times. My first availability probe marked the wrong upstream generator (`equities` instead of `equities_seq`) and produced a false "the availability gate can never grey equities_seq" result, which I then refuted against `juniper-data/juniper_data/api/routes/generators.py:113`. My hypothesis that `equities_seq` was not a juniper-data generator at all was **REFUTED** the same way. The four-scenario availability probe produces four *different* verdicts, so it is not a constant function. |
+| **Could it produce a different answer?** | Yes, and it did — three times. My first availability probe marked the wrong upstream generator (`equities` instead of `equities_seq`) and produced a false "the availability gate can never gray equities_seq" result, which I then refuted against `juniper-data/juniper_data/api/routes/generators.py:113`. My hypothesis that `equities_seq` was not a juniper-data generator at all was **REFUTED** the same way. The four-scenario availability probe produces four *different* verdicts, so it is not a constant function. |
 | **Sample size** | Handler-level: the full 6-dataset × 2-model grid (12 pairs), 4 availability scenarios, 2 null encodings (`None`, `''`), 9 dropdown consumers, 3 backend types. |
 | **What was NOT done** | No browser DOM run (the operator's stack on :8050 was not disturbed, per constraint). No live service call. No `equities_seq` artifact was generated (needs `yfinance` + network). No PR-592 branch checkout. |
 | **Scratch probes** | `p1_snap.py`, `p3_nulls.py`, `p4_avail.py`, `p5_counterfactual.py`, `p6_consumers.py` under the session scratchpad. Their material outputs are inlined below so the findings stand without them. |
@@ -42,7 +42,7 @@ return options, enabled[0]
 ### D. everything available                        cascor gate(bottom) -> 'spirals'
 ```
 
-**No change in the specified set preserves `⊥` here.** §4.7 changes only the `not enabled` arm. §4.1 states the opposite behaviour as *correct*: "the snap behaves identically whether the current value is `None` or `'spirals'`". §4.1 and §4.10 are therefore mutually contradictory: §4.1 relies on the snap moving `None`, §4.10 requires it not to.
+**No change in the specified set preserves `⊥` here.** §4.7 changes only the `not enabled` arm. §4.1 states the opposite behavior as *correct*: "the snap behaves identically whether the current value is `None` or `'spirals'`". §4.1 and §4.10 are therefore mutually contradictory: §4.1 relies on the snap moving `None`, §4.10 requires it not to.
 
 **Second-order, and worse.** §4.10's hydration must write `Output("nn-dataset-type-dropdown", "value")` — an Output **solely owned** by `gate_dataset_options` at `:2606` with no `allow_duplicate`. A second writer requires `allow_duplicate=True`, and the natural mount trigger for hydration is the same `params-init-interval`: two writers on one Output fired by one Input, resolution order undefined. §4.10 says "ordering is not negotiable" about PR sequencing and says nothing about this ordering.
 
@@ -209,7 +209,7 @@ Two further measurements that bound the finding:
 
 ### S6 — §4.3's Y9 fix collides with a shipped test, because `⊥` and "unknown value" are the same state today
 
-`_build_model_selection_table` (`:3018`) does `dataset = get_dataset_spec(dataset_value) if dataset_value else None`, and `get_dataset_spec('does-not-exist')` also returns `None`. Two shipped tests pin both collapses to the same behaviour:
+`_build_model_selection_table` (`:3018`) does `dataset = get_dataset_spec(dataset_value) if dataset_value else None`, and `get_dataset_spec('does-not-exist')` also returns `None`. Two shipped tests pin both collapses to the same behavior:
 
 - `test_table_without_a_dataset_treats_all_models_as_compatible` — `src/tests/regression/test_model_table.py:169-173` (the test §4.1 cites; the cite is accurate)
 - `test_table_unknown_dataset_value_treats_all_models_as_compatible` — `:175-179`
@@ -253,7 +253,7 @@ and, for the keyboard/deselect route, `updateSelection` single-select empty → 
 
 **N-E. The Start gate is enforceable where §4.8 puts it.** `Output("start-button", "disabled")` has exactly one writer (`:4473`, and the comment at `:4489-4492` says so deliberately — "no racy second writer"), and **both** Start transports key off `Input("start-button", "n_clicks")` (clientside `:4394`, server-side `:4419`), which a native disabled `dbc.Button` cannot emit. Adding the dataset to `_update_button_appearance_handler` is a sound place to gate — on the **dataset** axis. See F2 for the model axis.
 
-**N-F. `equities_seq` is a real juniper-data generator.** I hypothesised that canopy's `generator_name_for_type('equities_seq') → 'equities_seq'` pointed at a non-existent upstream name (§12.1 lists `equities` among the unseeded ten), which would have made the whole reachability target a dead pair. **REFUTED** at `juniper_data/api/routes/generators.py:113` — `equities` and `equities_seq` are two distinct registered generators. Recorded because it is exactly the confident-wrongness the procedure's §5.2 exists to catch, and it was caught by re-deriving rather than by reasoning.
+**N-F. `equities_seq` is a real juniper-data generator.** I hypothesized that canopy's `generator_name_for_type('equities_seq') → 'equities_seq'` pointed at a non-existent upstream name (§12.1 lists `equities` among the unseeded ten), which would have made the whole reachability target a dead pair. **REFUTED** at `juniper_data/api/routes/generators.py:113` — `equities` and `equities_seq` are two distinct registered generators. Recorded because it is exactly the confident-wrongness the procedure's §5.2 exists to catch, and it was caught by re-deriving rather than by reasoning.
 
 **N-G. §4.9's staging analysis is correct.** cascor's `StageDatasetRequest.dataset_type` is `Literal["spirals","xor","mnist","circles","moons","equities","gaussian","checkerboard"]` (`juniper-cascor/src/api/models/training.py:234`) — **no `equities_seq`**, so Apply Dataset at `(recurrence, equities_seq)` against a cascor backend does fail as the design says.
 
@@ -265,4 +265,4 @@ and, for the keyboard/deselect route, `updateSelection` single-select empty → 
 
 **But the specified change set, taken as written, does not ship correctly.** Three defects are fatal to the specification rather than to the mechanism: it cannot deliver the accepted `⊥`-at-mount decision (F1); the new model-side null it introduces in §4.11 ships an ungated Start and reintroduces the misattribution class PR 1 exists to close (F2); and the null-dataset guard covers one of three commit paths while naming as "the correct idiom" a function that is itself one of the unguarded two (F3). PR #592's departure from §4.4 is defensible on its logic and undemonstrated by its evidence (S1–S3).
 
-**What this evidence cannot support.** No DOM was driven, so `⊥` has still never been observed in a browser — OQ-N5's re-run remains the only thing that can confirm the Radix dropdown renders and clears as the source says it does. No `equities_seq` artifact was generated, so "the LMU trains on it end-to-end" is INFERRED from the code path (S5), not measured. And the deployed container's actual `available` flag for `equities_seq` was not read — S4's four scenarios bound the behaviour, they do not tell you which one is live.
+**What this evidence cannot support.** No DOM was driven, so `⊥` has still never been observed in a browser — OQ-N5's re-run remains the only thing that can confirm the Radix dropdown renders and clears as the source says it does. No `equities_seq` artifact was generated, so "the LMU trains on it end-to-end" is INFERRED from the code path (S5), not measured. And the deployed container's actual `available` flag for `equities_seq` was not read — S4's four scenarios bound the behavior, they do not tell you which one is live.

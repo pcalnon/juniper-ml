@@ -42,7 +42,7 @@ Read with `laneA3/show_lines.py e3186919 <path>` and `git grep`:
 - **Tests**: `python3 -m unittest -v tests/test_wait_for_checks.py tests/test_safe_merge.py` ran 124 tests, OK, exit 0, no skips.
 - **Mutation check**: `2026-09-22_wait_budget_mutation_check.py` exits 0. The control is green and all 5 mutants are killed by real assertion failures. It mutates temp copies only.
 - **Code read** (`resolve_timeout` and `main()`):
-  - An explicit `--timeout` wins; it tests `is not None`, so 0 is honoured.
+  - An explicit `--timeout` wins; it tests `is not None`, so 0 is honored.
   - Omitted, it `exec_module`s `safe_merge.py` and calls `timeout_for`. `safe_merge.py` has only constants at module level, so loading it has no side effects.
   - Any exception gives `FALLBACK 1800s -- …`.
   - The `wait budget:` stderr line prints only when `--timeout` is omitted.

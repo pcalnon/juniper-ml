@@ -9,7 +9,7 @@
 
 ---
 
-**Lane B1 review, round 1 (lens: omission, completeness, executability).** The re-evaluation cannot be run as written. It also repeats the failure it diagnoses: a PR that is still open is summarised as having closed items.
+**Lane B1 review, round 1 (lens: omission, completeness, executability).** The re-evaluation cannot be run as written. It also repeats the failure it diagnoses: a PR that is still open is summarized as having closed items.
 
 Short names used below: HANDOFF is the frozen `…/round1/HANDOFF_frozen_round1.md`. WALKTHROUGH is `notes/JUNIPER_2026-09-17_JUNIPER-ML_CI-BUDGET-ARC-DECISIONS-WALKTHROUGH.md`.
 
@@ -79,7 +79,7 @@ Short names used below: HANDOFF is the frozen `…/round1/HANDOFF_frozen_round1.
   - There are now 140 worktree directories and 161 registered.
 - **Also missing:** the "Do not remove worktrees" hazard (551 `.h5` files lost before). PREFLIGHT has no anchor like the original's `6ccf80fa..origin/main`; e3186919 appears only in the foot section.
 
-### 9. MAJOR — MERGING is labelled "re-verified 2026-09-22", but only one setting was checked
+### 9. MAJOR — MERGING is labeled "re-verified 2026-09-22", but only one setting was checked
 - **What was checked:** the `settings` probe reads `allow_update_branch` only (False on all nine; I confirmed it).
 - **What the section leaves out:**
   - Paul's per-PR merge approval, which a handoff cannot carry forward (`feedback_headless_merge_approval_policy.md`).

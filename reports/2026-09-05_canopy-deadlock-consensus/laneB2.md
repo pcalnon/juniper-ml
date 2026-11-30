@@ -23,7 +23,7 @@ and PR 2 is declared a prerequisite of a change (`⊥`-at-mount) that **no PR in
 The reachability defect the owner reported needs **one line** plus a small guard set, all of which
 fit in one PR. The safety argument that justifies putting §4.4 first is real but is satisfied by
 *co-shipping*, not by *pre-shipping* — and §4.4 as specified does not actually discharge it,
-because it changes a label and gates nothing. Iteration 2 (§12) is a separate programme whose own
+because it changes a label and gates nothing. Iteration 2 (§12) is a separate program whose own
 "hard blocker" is a cross-service auth defect unrelated to selection.
 
 ---
@@ -117,7 +117,7 @@ active**, with the reason."* It blocks nothing. Traced end to end:
   (`_update_button_appearance_handler`, `:7250`, gate at `:7269`), which reads the registry
   `status` — hardcoded `"live"` for recurrence (`src/model_registry.py:186`) — and never the backend.
 
-**After PR 1 + PR 3 a user can still produce a cascor run labelled "Active: Recurrence (LMU)".**
+**After PR 1 + PR 3 a user can still produce a cascor run labeled "Active: Recurrence (LMU)".**
 The change that would discharge N5 is a **Start gate** on `swapped is False` / backend-provider
 mismatch. It is in no PR, and §4.4's wording does not imply it.
 
@@ -133,7 +133,7 @@ Measured census (`grep -n 'nn-dataset-type-dropdown' src/`): **nine** `Input`/`S
 The "zero JS consumers" half holds (no hit in any `src/frontend/assets/*.js`, none in the 29 inline
 `clientside_callback` blocks). Of the nine, **three** are unsafe at `⊥`, and only one is in the design:
 
-| site | handler | behaviour at `⊥` | in design? |
+| site | handler | behavior at `⊥` | in design? |
 |------|---------|------------------|-----------|
 | `:4935` | `_apply_dataset_handler` (`:2831`) | POSTs `{"nn_dataset_type": None}` → vacuous 200 + false pending banner | yes (§4.2) |
 | `:5223` | `_accept_live_switch_handler` (`:6046`) | `payload = {k: v for k, v in payload.items() if v is not None}` → **POSTs `/api/live_dataset_swap` with no dataset type at all** | **no** |
@@ -257,7 +257,7 @@ relaxed, and the only new committed state is `(m, ⊥)`, which is incomplete rat
   *nothing* is both compatible and available — which §9 says is the container's normal LMU state.
   It neither gates reachability nor is worsened by `clearable=True`.
 - **§4.3** toast + persistent alert + `aria-describedby`. Accessibility/UX; a worthy separate
-  programme (Y7 records zero `aria-*` in the whole of `dashboard_manager.py` — re-derived: `grep -c
+  program (Y7 records zero `aria-*` in the whole of `dashboard_manager.py` — re-derived: `grep -c
   'aria-'` → 0, `'aria_'` → 0).
 - **§4.9** staging. Not a canopy-only change: `RecurrenceBackend` has no `stage_dataset` and neither
   does juniper-recurrence (A3), **and** cascor's `Literal`
@@ -268,7 +268,7 @@ relaxed, and the only new committed state is `(m, ⊥)`, which is incomplete rat
   `{"backend", "execution", **status}` with no dataset field), but per F-1 it is reload fidelity,
   not a prerequisite of anything scheduled.
 - **§4.12** demo-mode degraded banner. A separate defect, unrelated to selection.
-- **§5's five injectable resolvers** — test infrastructure for G1c/G1d, not behaviour. (The count
+- **§5's five injectable resolvers** — test infrastructure for G1c/G1d, not behavior. (The count
   **is** right: `model_registry.py:200, 209, 264, 276, 408` all lack an injectable parameter.
   NOT A DEFECT.)
 - **§12** entirely — see §4 below.
@@ -299,8 +299,8 @@ to the deadlock fix helps or delays. The evidence says it delays, and that decou
 4. **§12.5 concedes several will be `available=false`** until a juniper-data packaging change lands,
    which §7 already carries as a separate parallel workstream.
 
-**Verdict: iteration 2 is a separate programme wearing the same jacket.** Nothing about it needs to
-be cancelled — it needs to be *unblocked from* the deadlock fix rather than queued behind it.
+**Verdict: iteration 2 is a separate program wearing the same jacket.** Nothing about it needs to
+be canceled — it needs to be *unblocked from* the deadlock fix rather than queued behind it.
 
 ---
 
@@ -419,7 +419,7 @@ implementation, §5's remaining four resolvers, all of §12.
   canopy change: `RecurrenceBackend.stage_dataset` (juniper-recurrence) and `equities_seq` in
   `training.py:235`'s `Literal` (juniper-cascor). Do not leave them inside a canopy PR's scope.
 
-### Decoupled, starting immediately and in parallel — the generator programme (§12)
+### Decoupled, starting immediately and in parallel — the generator program (§12)
 
 Not a PR in this arc. Its own sequence, and **none of it blocks A/B/C**:
 
