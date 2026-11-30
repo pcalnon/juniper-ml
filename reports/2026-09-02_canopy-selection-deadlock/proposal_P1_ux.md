@@ -86,7 +86,7 @@ The gate is not merely blocking; it is **actively instructional, and the instruc
 A first-time user who wants the LMU model does one of two walks. Both terminate in a contradiction:
 
 - **Dataset-first.** Opens the dataset dropdown. Sees `Equities (sequence) — needs a 3-D model`
-  (greyed). Reads that as *"go get a 3-D model."* Opens the model surface. Sees
+  (grayed). Reads that as *"go get a 3-D model."* Opens the model surface. Sees
   `Recurrence (LMU) · needs 3-D data` with a dead **Select**. The UI has just told them, in order,
   to fetch A to get B and to fetch B to get A.
 - **Model-first.** Clicks **▸ change**. Sees the LMU row, a green `LIVE` badge
@@ -152,7 +152,7 @@ stated reasoning. (SC 4.1.2 *Name, Role, Value*.)
 `compat_cell` (`:3037-3040`) is a sibling `<td>`. It has **no `id`**, and the Select button has **no
 `aria-describedby`**. The relationship is purely spatial. A screen-reader user navigating by form
 control — the standard efficient mode — hears *"Select, button, unavailable"* and nothing else; to
-get the reason they must recognise they are in a table, switch to table-navigation mode, and read
+get the reason they must recognize they are in a table, switch to table-navigation mode, and read
 the sibling cell. (SC 1.3.1 *Info and Relationships*.)
 
 ### A11Y-3 — the dropdown does not expose the disabled state at all (dash 4.2.0)
@@ -167,7 +167,7 @@ async-dropdown.js  ->  aria-label(2) aria-labelledby(1) aria-hidden(1) aria-hasp
 **There is no `aria-disabled` in the bundle.** A `disabled` dataset option's *state* is therefore
 not programmatically exposed; it is simply inert. The **only** channel that survives is the option's
 text — which is exactly what D2's reason-suffix uses. **D2 is, by accident of implementation, the
-one accessible thing in this feature.** That is the generalisable lesson for every proposal below:
+one accessible thing in this feature.** That is the generalizable lesson for every proposal below:
 *put the reason in the accessible NAME of a control the user can actually reach.*
 
 ### A11Y-4 — silent state mutation with no status message
@@ -186,7 +186,7 @@ dark surface — comfortable. So it *passes*. The interesting part is that **WCA
 inactive/disabled UI components from contrast requirements at all** — and the drafters granted that
 exemption on the assumption that *disabled controls do not carry information the user needs to act
 on*. Here they carry the only information the user needs to act on. The exemption is a signal that
-this information is in the wrong place, not a licence to leave it there.
+this information is in the wrong place, not a license to leave it there.
 
 ---
 
@@ -246,7 +246,7 @@ the dead control with a resolution affordance.
   to clear one. This is error *recovery* offered without error *explanation*.
 - **Two-step, and the intermediate step is worse at scale.** Clearing the dataset when there are
   100+ models destroys the only filter that makes the table navigable (§6 of the design is explicit
-  that organisation, not gating, is the long pole). "Show all models" is a *de-filtering* action
+  that organization, not gating, is the long pole). "Show all models" is a *de-filtering* action
   presented as the remedy for a *filtering* problem.
 - Adds a null to a value that ~5 call sites currently assume is a non-empty string.
 
@@ -313,7 +313,7 @@ OQ-6 but is not *an* answer. Amends nothing.
 - **The machine already knows the answer.** `compatible_datasets(recurrence)` has exactly one
   element. Making the human solve a constraint-satisfaction puzzle the resolver can solve in O(n) is
   the core design error, and this addresses it head-on.
-- **Smallest behavioural diff to shipped code**: the snap already exists at `:2703-2705`; this
+- **Smallest behavioral diff to shipped code**: the snap already exists at `:2703-2705`; this
   proposal mostly *unblocks* it.
 - One click from the default state to the target pair — best-in-class for the daily user.
 - **Resolves OQ-6** explicitly (model-primary), which the design left open and which §5.6 notes
@@ -426,7 +426,7 @@ implicit.
   in. That is the difference between error prevention and error *education*.
 - **Satisfies FR4 without amendment** — the user chooses within the compatible set. P1-B reaches the
   same end state by choosing for them; C is the version that does not need FR4 rewritten.
-- **Best behaviour at 3+ components** — each row displays its own component. Where P1-B's "first
+- **Best behavior at 3+ components** — each row displays its own component. Where P1-B's "first
   compatible" becomes arbitrary and P1-D's dialog must grow into a list, C already *is* the list.
   (Analytically: **C is the limit of D as the partition grows** — D's resolution dialog, done at the
   locus and inlined.)
@@ -494,7 +494,7 @@ Upholds D1, D3 (delivers it), D5, D7, D8, FR2, FR4, FR5-intent, FR7, FR9. **Amen
 still sits at the locus, but the locus becomes an *enabled* control's accessible name rather than a
 disabled item's label. **Amends FR5** — "visible but disabled" becomes "visible and actionable, with
 the reason in the control's name"; the prevention guarantee moves entirely to FR9/D5 where the design
-already says it belongs (*"greying is best-effort, NOT the correctness guarantee"*). **Resolves OQ-6**
+already says it belongs (*"graying is best-effort, NOT the correctness guarantee"*). **Resolves OQ-6**
 in a form the design did not enumerate: the conflict policy becomes **explicit-at-the-locus** rather
 than a global default — which is strictly more informative than either candidate and should be written
 back as a third policy option.
@@ -503,7 +503,7 @@ back as a third policy option.
 
 ### P1-D — "Never disable; the dead control becomes a resolution dialog"
 
-> **Mechanism**: revive alternative **D** from design §11 (*indicator-only, no greying*), which was
+> **Mechanism**: revive alternative **D** from design §11 (*indicator-only, no graying*), which was
 > rejected as the *sole prevention* mechanism — but FR9 says prevention was never the UI's job. Nothing
 > is disabled anywhere. Activating an incompatible option opens a small `role="alertdialog"` that
 > names the conflict and offers only *resolving* actions.
@@ -532,7 +532,7 @@ back as a third policy option.
   focusable element, and the resolution is an `alertdialog` — a role AT handle well and announce
   automatically.
 - **Resolves OQ-6 by not resolving it**: the policy becomes a user decision at the moment of conflict,
-  which is the most honest reading of D5's *"greying is best-effort, NOT the correctness guarantee."*
+  which is the most honest reading of D5's *"graying is best-effort, NOT the correctness guarantee."*
 - **Lowest DOM weight at scale** — one dialog, no per-row widgets. Better than C at 100+ rows.
 - Error *recovery* replaces error *prevention*, appropriate when the "error" is cheap and reversible
   (a backend swap that FR9 backstops) and the prevention creates a trap.
@@ -632,7 +632,7 @@ all beyond the existing owner.
 
 The pinning tests are not wrong. `test_model_table.py:134-135` and `:143-144` correctly assert what a
 *single render* does. **The defect does not exist in any single render.** It exists in the closure over
-renders — which no test in the repo takes. That is the transferable lesson, and it generalises well
+renders — which no test in the repo takes. That is the transferable lesson, and it generalizes well
 beyond this feature: *when two controls gate each other, per-control tests are structurally incapable
 of finding a deadlock.*
 
@@ -692,7 +692,7 @@ Consequences, all currently **masked by the deadlock this document is about**:
   displaying a value it simultaneously declares invalid. There is no way to change it and no way to
   clear it.
 - It never receives the `apply_availability_gate` composition either, so an unavailable generator is
-  offered here while being correctly greyed in the sidebar.
+  offered here while being correctly grayed in the sidebar.
 
 **This is the "a broken thing masks the next one" pattern: fixing the deadlock EXPOSES D-1.** Whichever
 proposal ships must fix or explicitly quarantine `restart-ds-type` in the same PR, or the first user to
@@ -706,7 +706,7 @@ authoritative selection lives in the process-global `current_nn_model` (`main.py
 `:3707` and `:3723`). So after a model swap, **a browser reload shows "Active: CasCor" while the
 backend is running recurrence** — and worse, the mount-time `gate_dataset_options` pass then re-gates
 against `cascor` and **silently snaps the dataset**. Two browser tabs desync the same way. FR15
-explicitly requires *"initialise from current backend state, re-validate against the registry, fall
+explicitly requires *"initialize from current backend state, re-validate against the registry, fall
 back to the first compatible pair with a notice if stale"* — none of which exists.
 
 ### D-3 — `title=` at `:3051` is a dead accessibility channel that reads as a live one
