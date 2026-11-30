@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`util/local_main_sync.py` keeps a checkout's local `main` a mirror of `origin/main`.** On 2026-11-29 the
+  primary's `main` held two commits, and `git push` was refused (GH013, pull requests only). Both would have
+  deleted work since landed on `main`: a revert of the change #2701 merged, and the deletion of the handoff #2705
+  added. `pull.rebase=true` had replayed them onto every new `origin/main`, and the rebase had dropped each
+  original as already upstream while keeping its undo. Root causes and timeline:
+  `notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md`.
+  - `status` (read-only, the default) says whether local `main` is level, behind or diverged. It lists each
+    local-only commit and shows what landing them would do to `origin/main`'s files, naming the upstream commit
+    each change would undo. That comes from a `git merge-tree` of the two, so upstream-only changes drop out.
+  - `repair --apply` keeps local-only commits on `backup/main-<UTC time>`, then levels `main` with
+    `git reset --keep origin/main` (or a fast-forward), keeping untracked files and unrelated edits. It refuses,
+    changing nothing, when an edit is in the way or an operation is in progress.
+  - `guard --apply` installs `util/git_hooks/prepare-commit-msg` and `util/git_hooks/pre-rebase` and sets
+    `branch.main.rebase=false` and `branch.main.mergeoptions=--ff-only`. The hooks refuse commit (with
+    `--no-verify` too), amend, revert, cherry-pick and a merge commit on `main`, and a rebase of a `main` holding
+    local commits; a plain `git pull` on a diverged `main` then fails instead of replaying. It is the Overtoad's
+    step, never an agent's, and `--remove` takes out only what it installed.
+  - `tests/test_local_main_sync.py` replays both halves of the incident on throwaway repositories and pins all
+    three subcommands and each hook (CI suite 265).
+
 - **`juniper_ci_tools.run_tests`, the shared engine, and `util/run_tests.py` as a thin spec over it.** The Overtoad
   ruled option A of `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_RUN-TESTS-ENGINE-EXTRACTION-PROPOSAL.md` on
   2026-11-26: the engine moves into juniper-ci-tools (`juniper-ci-tools/CHANGELOG.md`, Unreleased), and each repo

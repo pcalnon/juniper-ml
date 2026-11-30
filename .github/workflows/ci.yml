@@ -1730,6 +1730,14 @@ jobs:
           # and process-group kills, the parallel re-run, -k, --failed, --changed, the child environment, the
           # coverage-path rewrite and the exit codes. docs/REFERENCE.md must document every option. PyYAML only.
           python3 -m unittest -v tests/test_run_tests.py
+          # tests/test_local_main_sync.py: util/local_main_sync.py and the two hooks it installs (util/git_hooks/),
+          # which keep a checkout's local main a mirror of origin/main (the 2026-11-29 divergence, whose two local
+          # commits would have undone #2701 and #2705). Replays both halves of it on throwaway repositories, then pins
+          # status (level / behind / diverged, the upstream commit each file change would undo), repair (backup
+          # branch, reset --keep, refusals that change nothing) and guard (install, refuse foreign hooks, remove only
+          # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
+          # rebase of a diverged main. Stdlib only; git and sh.
+          python3 -m unittest -v tests/test_local_main_sync.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
