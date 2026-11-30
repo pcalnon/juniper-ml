@@ -26,7 +26,7 @@ C8's acceptance (plan §6 :418), checked in this session on 2026-10-27:
 | a Bash command naming `~/.claude/hooks` (about 00:18Z) | denied by the hook: `SELF-PROTECT-BASH` |
 
 - `MCP-REGISTER-BASH` is a C9 rule, new in guard 1.2.0, so the installed copy carries C9's rules and the signing plan's K12 rules: guard 1.2.0, `util/claude_agent_guard.py:176`.
-- The agent did not read the installed file or the user settings, so the version comes from behaviour alone.
+- The agent did not read the installed file or the user settings, so the version comes from behavior alone.
 
 ## The task prompts
 

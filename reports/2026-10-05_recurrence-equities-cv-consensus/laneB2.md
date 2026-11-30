@@ -20,35 +20,35 @@ Quote (§3.2 item 1, note:195): *"Options, in order of preference: (i) change `S
 Evidence:
 - The note's own row (§2.2, note:118; `21-matrix-cells.json` cell 4): **linear / gcv / off = −246.9** (folds −217.6 / −2.66 / −2.04 / −36.6 / −975.5). "Shrinks instead of exploding" is false on the raw artifact — the artifact the W1.1 bundle (`normalize_features: false`, note:203) and canopy's seed (`model_registry.py:332-336`, no `normalize_features`) both produce.
 - The plan's W5.8 acceptance (plan:480): *"a bare `/v1/crossval` on the E-H artifact aggregates above −1"*. Option (i) yields −247 on exactly that artifact.
-- Mechanism (code): `LinearReadout.fit` hands `_gcv_select` the **unscaled** `[M | target_dt]` (`readouts.py:186-187`); `_gcv_select` centres but never scales (`readouts.py:131-134`). With last-step feature stds from 3.8e-4 to 7.9e11 (`20-matrix-datasets.json` `X_last_step_full_per_feature_std`), a single λ cannot be "large" for `market_cap`'s directions and "small" for `cost_basis`'s at once.
+- Mechanism (code): `LinearReadout.fit` hands `_gcv_select` the **unscaled** `[M | target_dt]` (`readouts.py:186-187`); `_gcv_select` centers but never scales (`readouts.py:131-134`). With last-step feature stds from 3.8e-4 to 7.9e11 (`20-matrix-datasets.json` `X_last_step_full_per_feature_std`), a single λ cannot be "large" for `market_cap`'s directions and "small" for `cost_basis`'s at once.
 - **Extending the grid does not rescue it** (my computation, Appendix A, "GCV curve beyond the 1000 ceiling: linear/raw"): with λ ∈ logspace(−6, 12) the argmin moves to 1.6e4 / 2.5e5 / 4.0e5 / 4.0e7 / 1e12 and the eval r² at the GCV-optimal λ is **−45.6 / −0.29 / −0.34 / −18.4 / −111.1 (mean ≈ −35)**. In all five folds GCV(λ→∞, null model) = 3.02e-4 … 3.55e-4 is *below* GCV at every finite grid point (min/null − 1 = +18 %, +7 %, +3 %, +4 %, +2 %): GCV's global optimum on unscaled features is the null model, unreachable by any grid short of λ ≫ σ_max² ≈ 1e23.
 
 Change: (i) cannot be listed as a stand-alone option, let alone the preferred one. See F2 for what the measurement supports.
 
 ### F2 — FATAL — W5.8 option (ii) is unmeasured by the note, and when measured it also fails; the §2.3(d) attribution it rests on is wrong
 
-Quotes: §3.2 item 1 (note:195): *"(ii) give the linear rung the per-fold standardisation the RFF rung already has, so a float ridge means the same thing on both rungs"*; §2.3(d) (note:150-152): *"The only rung that standardises per fold is the one that works. … Standardisation is part of the remedy, not the defect."*
+Quotes: §3.2 item 1 (note:195): *"(ii) give the linear rung the per-fold standardization the RFF rung already has, so a float ridge means the same thing on both rungs"*; §2.3(d) (note:150-152): *"The only rung that standardizes per fold is the one that works. … Standardization is part of the remedy, not the defect."*
 
-Evidence: no cell in the matrix has a standardised linear rung; the closest proxy, producer-normalised linear/1.0, is −4.52 with fold 4 at −22.0 (cell 14). I measured option (ii) as written — `_standardize_fit` on the train-fold memory block, applied to eval, then the rung's own solvers (Appendix A, "W5.8 option (ii)"):
+Evidence: no cell in the matrix has a standardized linear rung; the closest proxy, producer-normalized linear/1.0, is −4.52 with fold 4 at −22.0 (cell 14). I measured option (ii) as written — `_standardize_fit` on the train-fold memory block, applied to eval, then the rung's own solvers (Appendix A, "W5.8 option (ii)"):
 
-| standardised linear rung | eval r² per fold | agg | train r² | λ |
+| standardized linear rung | eval r² per fold | agg | train r² | λ |
 | --- | --- | --- | --- | --- |
 | ridge 0 (min-norm) | −4.4e13 / −1.0e7 / −23.9 / −250 / −19,159 | **−8.8e12** | 0.93 → 0.24 | 0 |
 | ridge 1.0 | −33.9 / −11.7 / −3.9 / −60.9 / −849 | **−191.9** | 0.40 → 0.18 | 1 |
 | gcv, grid capped at 1000 | −0.24 / −0.20 / −0.06 / −0.20 / −0.28 | **−0.195** | 0.10 → 0.08 | 1000 ×5 (all at ceiling) |
 | gcv, grid to 1e12 | −0.05 / −0.01 / −0.00 / −0.01 / −0.02 | **−0.019** | 0.00 / 0.00 / 0.00 / 0.004 / 0.038 | 1e12 / 1e12 / 1e12 / 1.3e5 / 6.3e3 |
 
-So "a float ridge means the same thing on both rungs" is not what standardisation buys: the RFF rung is sane at ridge 1.0 because `cos(·)` **bounds** its features to ±√(2/256) (`readouts.py:298-303`), not because it standardises. The linear rung with the identical standardisation and the identical penalty is −192. The §2.3(d) inference from "the rung that standardises works" to "standardisation is the remedy" is a correlation across two rungs that differ in three things (scaling, boundedness, random projection), and the note did not separate them although its instrument could.
+So "a float ridge means the same thing on both rungs" is not what standardization buys: the RFF rung is sane at ridge 1.0 because `cos(·)` **bounds** its features to ±√(2/256) (`readouts.py:298-303`), not because it standardizes. The linear rung with the identical standardization and the identical penalty is −192. The §2.3(d) inference from "the rung that standardizes works" to "standardization is the remedy" is a correlation across two rungs that differ in three things (scaling, boundedness, random projection), and the note did not separate them although its instrument could.
 
 Consequences for W5.8: (i) alone −247, (ii) alone −192, **only (i)+(ii) together passes the plan's "> −1" acceptance — at −0.195 with λ pinned to the ceiling in all five folds, or −0.019 as the null model once the grid is extended.** The "and/or" in plan:480 must become "and", and the owner must be told that the only safe *linear* default the measurement supports is one that (nearly) abstains. The configuration that passes *and retains fit* is rff/1.0 (train r² 0.12–0.18) — i.e. the evidence supports changing the default **readout**, which the note never lists.
 
-Change: rewrite §3.2(1) as — "(A) default readout `rff` with ridge 1.0 (measured −0.115, retains fit), or (B) `default_ridge="gcv"` **and** per-fold standardisation on the linear rung (measured −0.195 capped / −0.019 extended, a null-model default), with the selected λ and an at-ceiling/null-model flag returned in the response before either ships (see M7). (i) and (ii) alone are measured failures." Correct §2.3(d) to "not separable from boundedness on this matrix".
+Change: rewrite §3.2(1) as — "(A) default readout `rff` with ridge 1.0 (measured −0.115, retains fit), or (B) `default_ridge="gcv"` **and** per-fold standardization on the linear rung (measured −0.195 capped / −0.019 extended, a null-model default), with the selected λ and an at-ceiling/null-model flag returned in the response before either ships (see M7). (i) and (ii) alone are measured failures." Correct §2.3(d) to "not separable from boundedness on this matrix".
 
 ### F3 — MAJOR — the `train_r2 ≤ 0.9` report band can never fire on the key it names
 
-Quote (§3.4, note:213): *"Train r² ≥ 0.9 marked every interpolating fold-0 fit (ridge 0, RFF: 0.959; linear normalised: 0.907) — a cheap overfit tell worth flagging, not failing."*
+Quote (§3.4, note:213): *"Train r² ≥ 0.9 marked every interpolating fold-0 fit (ridge 0, RFF: 0.959; linear normalized: 0.907) — a cheap overfit tell worth flagging, not failing."*
 
-Evidence: the band keys on the W0.4 headline `train_r2`, which is `final_metrics.r2` of the **train phase** on the 1,346-window train partition (plan:358; `scenario-a-rerun/registry.jsonl`: `train_r2 0.1163, n_windows 1346`). The 0.959 / 0.907 are **fold-0 CV train fits at n = 281 against 242 design columns** — interpolation that exists only because n ≈ p. At the train phase's size, the matrix's nearest proxy is fold 4 (n = 1,413): over the seven defective configurations the train r² is 0.135 / 0.168 / 0.088 / 0.221 / 0.212 / 0.085 / 0.229 (`folds[4].train_metrics.r2`, cells 0/2/4/6/12/14/18) — **max 0.229**. Sensitivity on the headline key: 0 of 7. Even on fold 0 it is 3 of 7 (rff/0.0 ×2, linear/0.0/on) and misses the headline defect itself (linear/0.0/off: 0.453). The lower bound 0.0 is equally inert: the minimum train r² over all 120 fold-fits is 0.00075 (an unpenalised intercept makes a negative train r² essentially unreachable).
+Evidence: the band keys on the W0.4 headline `train_r2`, which is `final_metrics.r2` of the **train phase** on the 1,346-window train partition (plan:358; `scenario-a-rerun/registry.jsonl`: `train_r2 0.1163, n_windows 1346`). The 0.959 / 0.907 are **fold-0 CV train fits at n = 281 against 242 design columns** — interpolation that exists only because n ≈ p. At the train phase's size, the matrix's nearest proxy is fold 4 (n = 1,413): over the seven defective configurations the train r² is 0.135 / 0.168 / 0.088 / 0.221 / 0.212 / 0.085 / 0.229 (`folds[4].train_metrics.r2`, cells 0/2/4/6/12/14/18) — **max 0.229**. Sensitivity on the headline key: 0 of 7. Even on fold 0 it is 3 of 7 (rff/0.0 ×2, linear/0.0/on) and misses the headline defect itself (linear/0.0/off: 0.453). The lower bound 0.0 is equally inert: the minimum train r² over all 120 fold-fits is 0.00075 (an unpenalized intercept makes a negative train r² essentially unreachable).
 
 Change: drop the `train_r2` band. If an overfit tell is wanted, it has to key on a per-fold CV quantity W0.4 does not surface (`cv_train_r2_max`) and would still be a 43 % detector; not worth carrying.
 
@@ -82,7 +82,7 @@ Quote (§3.4, note:215): *"`gate` is recommended … despite the earlier R-6 "eq
 Evidence:
 - R6 (plan:753) draws its line between *"a phase that was asked for did not run — that is a suite defect, not a science result"* and `flagged` (report). A `cv_r2` of −20,345 is a number the suite produced correctly; in R6's own taxonomy it is a science result. R6's last clause — *"`gate` mode is the row's explicit opt-in to fail"* — grants permission, it does not recommend. The note cites permission as if it were reasoning.
 - "Encodes no scientific claim" is false: "a configuration whose CV r² is below −1 is numerically unsound" is a claim about the model on the data. It is a *weak* claim, well supported here, and that is the honest way to say it.
-- The original R-6 (experimentation plan:1241) made equities rows informational because *"Equities experiments fail or throttle on network/API limits"* — a data-availability risk. That risk is already outside the band's reach: a cell that produces no manifest is `failed` (`run_suite.py:745`, `:773-782`) and the suite exits 1 on any failed / degraded / not-run cell (`run_suite.py:29`). "Informational, never gating" has not described the exit code since W0.3 merged. The note does not say this, and it is the strongest fact in favour of its own recommendation.
+- The original R-6 (experimentation plan:1241) made equities rows informational because *"Equities experiments fail or throttle on network/API limits"* — a data-availability risk. That risk is already outside the band's reach: a cell that produces no manifest is `failed` (`run_suite.py:745`, `:773-782`) and the suite exits 1 on any failed / degraded / not-run cell (`run_suite.py:29`). "Informational, never gating" has not described the exit code since W0.3 merged. The note does not say this, and it is the strongest fact in favor of its own recommendation.
 - The defensible case for gate is the structural one in §0 above: the E-H configuration's predictions are bounded (pred std ≤ 0.51× target in every fold; `_phi` is a cosine), its aggregate sits 12 fold-stds above −1.0 (`(agg+1)/eval_std.r2` = 12.0), and the only way the row can breach −1 is a configuration or code change. False-fail risk from data restatement under this configuration: negligible by that bound (UNTESTED on other windows). W5.2's multi-ticker row is correctly deferred (note:216).
 
 Change: replace the R6 paragraph with the structural argument and the run_suite exit-code fact; state the claim the band does encode.
@@ -109,7 +109,7 @@ Change: W5.9 becomes "detect and report a null-model / edge selection" — a WAR
 
 Quote (§3.3, note:204): *"`readout: rff`, `ridge: 1.0` (or `gcv` once W5.9 lands), `rff_features: 256`, `rff_gamma: median`."* (same text in plan:407.)
 
-Evidence: M3 — `gcv` on this rung selects the null model in three folds regardless of the ceiling (train r² 0.0000; `rff/gcv` cells: train r² 0.001–0.015, agg −0.014). "Once W5.9 lands" implies W5.9 changes the answer; it cannot. The matrix's best aggregate is rff/gcv (−0.014) and the note picks rff/1.0 (−0.115) without saying why. The defensible reason is in the data: rff/1.0 is the only in-band configuration that **retains any fit** (train r² 0.124–0.184; `folds[].train_metrics.r2`, cells 8/20) — sane by modelling rather than by abstention. "Sane" is not a selection criterion between sane cells; "sane and non-null" is, and it is what the note silently used.
+Evidence: M3 — `gcv` on this rung selects the null model in three folds regardless of the ceiling (train r² 0.0000; `rff/gcv` cells: train r² 0.001–0.015, agg −0.014). "Once W5.9 lands" implies W5.9 changes the answer; it cannot. The matrix's best aggregate is rff/gcv (−0.014) and the note picks rff/1.0 (−0.115) without saying why. The defensible reason is in the data: rff/1.0 is the only in-band configuration that **retains any fit** (train r² 0.124–0.184; `folds[].train_metrics.r2`, cells 8/20) — sane by modeling rather than by abstention. "Sane" is not a selection criterion between sane cells; "sane and non-null" is, and it is what the note silently used.
 
 Change: delete the parenthetical; add the sentence "`1.0` rather than `gcv` because GCV selects the null model on this rung (§2.3, M3) and 1.0 retains a fit (train r² 0.12–0.18)".
 
@@ -129,7 +129,7 @@ Evidence (code):
 - `default_ridge` reaches only the linear rung (`_readout.py:101-103`); the RFF rung already defaults to `"gcv"` (`_readout.py:40, :105`).
 - **Canopy forwards only `d`, `theta`, `ridge`** (`src/main.py:932`) — it has no `readout` field, so canopy's recurrence path can never select RFF; its `equities_seq` seed sends neither `ridge` nor `normalize_features` (`model_registry.py:332-336`; target `return`, five tickers). Under (i) it moves from the −20,345 class to the −247 class on the one-ticker proxy; five tickers UNTESTED. The "use rff/1.0" remedy is unavailable to canopy's users; the note should say the default is their *only* fix and that (i) alone does not fix it.
 - The recurrence CLI `train` without `--ridge` (`main.py:56`) is affected; the suite's `save_model` rerun is not (it passes `--ridge`/`--readout`, `run_experiment.py:1872-1896`).
-- The bench is **not** affected by `Settings.default_ridge` (it constructs `LMURegressor` directly, `run_benchmark.py:83, :100`), but option (ii) changes `LinearReadout` itself, and the bench's *ratified* primary bands are the model's `ridge=0` *"juniper-model-core conformance setting ("overfit-tiny exactly")"* that are *"deliberately left untouched"* (`run_benchmark.py:37-41`). A standardised min-norm solve is a different solution (my measurement: −8.8e12 vs −20,345 raw) — so (ii) alters the conformance baseline unless it is gated to ridge > 0 or behind a flag. The plan's W5.8 owner line "recurrence + model" does not name this.
+- The bench is **not** affected by `Settings.default_ridge` (it constructs `LMURegressor` directly, `run_benchmark.py:83, :100`), but option (ii) changes `LinearReadout` itself, and the bench's *ratified* primary bands are the model's `ridge=0` *"juniper-model-core conformance setting ("overfit-tiny exactly")"* that are *"deliberately left untouched"* (`run_benchmark.py:37-41`). A standardized min-norm solve is a different solution (my measurement: −8.8e12 vs −20,345 raw) — so (ii) alters the conformance baseline unless it is gated to ridge > 0 or behind a flag. The plan's W5.8 owner line "recurrence + model" does not name this.
 - The reference YAML's `service.default_ridge: 0.0` (`irregular-sine-rff.yaml:20`) is the **E-H suite's `base_config`** (`e-h-recurrence-real-data.yaml:9`). "Unaffected" is true of the reference experiment (its `train:` block pins `ridge: 1.0`, `readout: rff`, YAML:40-41) and false of the stacks launched from it: every experiment-stack service inherits the explicit 0.0, so a bare request to such a service bypasses W5.8 unless the YAML is changed in the same PR.
 
 Change: add the four consumers and the two non-consumers by name; add "update `conf/experiments/irregular-sine-rff.yaml` `service.default_ridge`" to W5.8; state that (ii) must not change the ridge=0 path (conformance kit) and must be measured against the bench before merge.
@@ -154,7 +154,7 @@ Change: name it: extend W2.4 (or add W5.10) with "crossval response carries per-
 
 Quote (§3.4, note:212): *"An aggregate above +0.5 on next-day log returns would indicate leakage or a scoring error, not skill, so the upper bound is a defect detector too."*
 
-Evidence: max aggregate anywhere −0.0134; max fold r² +0.0003. The one leak the matrix contains — producer normalisation fitted on the pooled train partition (R4 note; the `on` cells) — **lowered** the sane aggregate (−0.115 → −0.142). The data say nothing about +0.5; a target-into-features leak would read ≈ 1.0 and be caught, a milder look-ahead would not. Keep it, label it a prior.
+Evidence: max aggregate anywhere −0.0134; max fold r² +0.0003. The one leak the matrix contains — producer normalization fitted on the pooled train partition (R4 note; the `on` cells) — **lowered** the sane aggregate (−0.115 → −0.142). The data say nothing about +0.5; a target-into-features leak would read ≈ 1.0 and be caught, a milder look-ahead would not. Keep it, label it a prior.
 
 ### m2 — MINOR — W5.4 as specified carries one band per row; the note proposes two, and the control row is unaddressed
 
@@ -164,13 +164,13 @@ Evidence: plan:476/495 — *"per-row schema `acceptance: {metric, min, max, mode
 
 Quote (note:199): *"juniper-data may hash the arrays instead, or document the field."* No owner question, no work item, and changing `checksum` semantics affects every consumer that stores and compares it — which consumers: UNTESTED. Make it a ruling (R9) or a doc-only item.
 
-### m4 — MINOR — one ticker generalised to a class
+### m4 — MINOR — one ticker generalized to a class
 
 Quote (§3.2 item 1, note:194): *"must not be used for equities, or for any non-stationary real-data input."* The mechanism (near-constant single-ticker columns, price-level Legendre memory, §2.4) makes the class claim *expected*; the measurement establishes it for one ticker, one window. Multi-ticker: UNTESTED (and F-P7's non-chronological folds make it a different question). State it as expected, not established. Same for §3.5 "F-SCI1: cause resolved" — resolved for the audited number; fine as written if the ticker scope is restated there.
 
 ### m5 — MINOR — "W5.1 a tuning-and-documentation task" under-sells what the note itself proposes
 
-Quote (§3.1, note:190). The measurement shows *every* linear-rung default is either catastrophic or the null model — a default-selection defect at the model's edge (W5.8 is a behaviour change with a CHANGELOG "Changed" entry, note:196). "Tuning" is the wrong label for a recommendation to change what a bare request does.
+Quote (§3.1, note:190). The measurement shows *every* linear-rung default is either catastrophic or the null model — a default-selection defect at the model's edge (W5.8 is a behavior change with a CHANGELOG "Changed" entry, note:196). "Tuning" is the wrong label for a recommendation to change what a bare request does.
 
 ### m6 — MINOR — the skill baseline is an oracle
 
@@ -183,15 +183,15 @@ Quote (§3.1, note:190). The measurement shows *every* linear-rung default is ei
 | Bold on the rff/1.0 rows only (note:120, :126, :137) — the configuration the author's suite already uses — while rff/gcv and linear/gcv/on have aggregates nearer zero | Partly: rff/1.0 is the only in-band cell that retains fit (M4), but the note never says so; as printed it reads as "the candidate we had was right" |
 | "sane" (note:180 defines it as "not a defect") | Earned as defined; misapplied in §3.4 ("four sane cells", one aggregate) — M1 |
 | "defect class … three or more orders of magnitude" | Not earned — M1 |
-| "the honest … answer" for GCV's collapse (note:153) | Earned as a statement about GCV; unearned as a service behaviour — M7 |
+| "the honest … answer" for GCV's collapse (note:153) | Earned as a statement about GCV; unearned as a service behavior — M7 |
 | "confirmed as the cause of the audited number" (note:147) | Earned |
-| "(d) … not implicated. The only rung that standardises per fold is the one that works." (note:150) | Not earned — F2; this is the load-bearing step for option (ii) |
+| "(d) … not implicated. The only rung that standardizes per fold is the one that works." (note:150) | Not earned — F2; this is the load-bearing step for option (ii) |
 | "the GCV-optimal penalty is unknown" (note:153, :232) | Not earned — M3; it keeps W5.9 alive as a grid extension |
 | "a scientific result to report, not a success to celebrate"; "no demonstrated skill" (note:180, :231) | Earned, and against interest — credit |
 | "R6's reasoning … applies" (note:215) | Not earned — M2 |
 | §3.5 "F-SCI1: cause resolved"; "W1.1(a): … the bundle gains its model-side half" | Resolved for the audited number (fine); the model-side half carries M4/M5 |
 
-The note confirms the plan's candidate (a), which its author proposed. The confirmation itself is sound (every ridge-0 cell is catastrophic; the mechanism is measured). The steering is in what is built on it: each of the three code recommendations (W5.8(i), W5.8(ii), W5.9) is favourable to the narrative "we know the fix" and each is contradicted by a computation the note's instrument could have run.
+The note confirms the plan's candidate (a), which its author proposed. The confirmation itself is sound (every ridge-0 cell is catastrophic; the mechanism is measured). The steering is in what is built on it: each of the three code recommendations (W5.8(i), W5.8(ii), W5.9) is favorable to the narrative "we know the fix" and each is contradicted by a computation the note's instrument could have run.
 
 ### Actionability (item 8 of the brief)
 
@@ -205,16 +205,16 @@ The note confirms the plan's candidate (a), which its author proposed. The confi
 
 ## 2. (a) The case that the recommendations must not go to the owner unchanged
 
-Accepting every raw measurement, the two code changes the note proposes are refuted by its own table and by one computation on its own frozen artifact: `default_ridge="gcv"` alone gives −247 on the raw single-ticker artifact (the note's row 118) and ≈ −35 with the grid extended, so it fails the acceptance the plan wrote for it; per-fold standardisation alone gives −192, because the RFF rung is sane for its bounded cosine features and not for its standardisation, which is the step §2.3(d) gets wrong and option (ii) is built on; only the two together pass, by producing a model that predicts the mean with λ pinned to the ceiling in every fold — and the route cannot tell the caller that happened. W5.9's acceptance ("re-run off the ceiling") cannot be met, because GCV's optimum for the RFF rung is λ = ∞ in three of five folds; the "unknown" optimum is a closed form the instrument already computes. The `train_r2 ≤ 0.9` band keys on the train-phase r² at n = 1,346, where no measured defect exceeds 0.229 — it can never fire. The `cv_r2` band's stated separation of "three or more orders of magnitude" is 0.66 orders for the nearest defect, and a single-fold blow-up to −4.6 passes it, a window the existing `cv_r2_std` key closes at ≤ 0.5. The bundle tells the reader `fundamentals_fill: drop` when every number was measured at `nan`, and promises `gcv` "once W5.9 lands" when `gcv` is the null model regardless. An owner ruling R5 and accepting W5.8/W5.9 from this text would approve one vacuous gate, one unsatisfiable acceptance, and a default change whose preferred form does not do what the sentence says.
+Accepting every raw measurement, the two code changes the note proposes are refuted by its own table and by one computation on its own frozen artifact: `default_ridge="gcv"` alone gives −247 on the raw single-ticker artifact (the note's row 118) and ≈ −35 with the grid extended, so it fails the acceptance the plan wrote for it; per-fold standardization alone gives −192, because the RFF rung is sane for its bounded cosine features and not for its standardization, which is the step §2.3(d) gets wrong and option (ii) is built on; only the two together pass, by producing a model that predicts the mean with λ pinned to the ceiling in every fold — and the route cannot tell the caller that happened. W5.9's acceptance ("re-run off the ceiling") cannot be met, because GCV's optimum for the RFF rung is λ = ∞ in three of five folds; the "unknown" optimum is a closed form the instrument already computes. The `train_r2 ≤ 0.9` band keys on the train-phase r² at n = 1,346, where no measured defect exceeds 0.229 — it can never fire. The `cv_r2` band's stated separation of "three or more orders of magnitude" is 0.66 orders for the nearest defect, and a single-fold blow-up to −4.6 passes it, a window the existing `cv_r2_std` key closes at ≤ 0.5. The bundle tells the reader `fundamentals_fill: drop` when every number was measured at `nan`, and promises `gcv` "once W5.9 lands" when `gcv` is the null model regardless. An owner ruling R5 and accepting W5.8/W5.9 from this text would approve one vacuous gate, one unsatisfiable acceptance, and a default change whose preferred form does not do what the sentence says.
 
 ## 3. (b) Verdict
 
 - **GO: stands.** (a) confirmed, (c) refuted, (b) refuted as the lever — all survive. The structural bound on the RFF rung makes the GO robust beyond the five folds measured.
 - **R5: accept `cv_r2 ∈ [−1.0, +0.5]`, `mode: gate`, with amendments** — replace the R6 argument with the structural one and the run_suite exit-code fact (M2); add `cv_r2_std ≤ 0.5` (M1); drop the `train_r2` band (F3); label +0.5 a prior (m1); row-scope it and settle the control row (m2).
-- **W5.8: return to the author.** Rewrite as "(A) default readout rff/1.0, or (B) `gcv` **and** standardisation, both with λ / null-model reported in the response first"; name canopy's readout gap, the CLI, the YAML service block, and the conformance-kit constraint on the ridge=0 path (F1, F2, M6, M7).
+- **W5.8: return to the author.** Rewrite as "(A) default readout rff/1.0, or (B) `gcv` **and** standardization, both with λ / null-model reported in the response first"; name canopy's readout gap, the CLI, the YAML service block, and the conformance-kit constraint on the ridge=0 path (F1, F2, M6, M7).
 - **W5.9: return to the author.** Null-model / edge *reporting*, not a grid extension; acceptance rewritten (M3).
 - **W1.1(a): return to the author.** Delete "(or `gcv` once W5.9 lands)"; state the `fundamentals_fill` mismatch; add the CV/seed parameters; say why 1.0 (M4, M5).
-- **§2.3(d) and §3.2 item 3**: correct the standardisation attribution; name the response-side work item (F2, M8).
+- **§2.3(d) and §3.2 item 3**: correct the standardization attribution; name the response-side work item (F2, M8).
 - Recommend a v1.1.0 of the note before R5 is ruled; the plan's v1.3.0 rows W5.8, W5.9, the W1.1 details and the §3.9 "resolved" paragraph inherit the same corrections.
 
 ## 4. (c) Tallies
@@ -222,7 +222,7 @@ Accepting every raw measurement, the two code changes the note proposes are refu
 - **FATAL 2** (F1, F2 — both W5.8 as written), **MAJOR 9** (F3, M1–M8), **MINOR 6** (m1–m6).
 - By target: R5 band — F3, M1, M2, m1, m2; W5.8 — F1, F2, M6, M7, m4, m5; W5.9 — M3; W1.1(a) — M4, M5; §3.2 item 3 — M8; F-P8 — m3; framing — m6.
 - Survives unchanged: GO; the (a)/(b)/(c) verdicts and the (d) *conclusion* (not its argument); the −1.0 lower bound; `gate` (with a different justification); F-P8 as a finding; W0.1/W0.3/W0.4 acceptance-in-passing; §2.4 conditioning; §2.5's against-interest framing.
-- UNTESTED: five-ticker behaviour of any default; `drop` vs `nan` row equivalence; other windows/seeds; `checksum` consumers; whether W5.4's eventual schema can carry two bands.
+- UNTESTED: five-ticker behavior of any default; `drop` vs `nan` row equivalence; other windows/seeds; `checksum` consumers; whether W5.4's eventual schema can carry two bands.
 
 ## Appendix A — reproduction (run in `/opt/miniforge3/envs/JuniperCascor1/bin/python`, read-only; outputs quoted above verbatim)
 
@@ -263,7 +263,7 @@ for i, c in cache.items():                         # (5) GCV past the ceiling, l
     for name, F, Fe in (("linear", np.c_[c["Mtr"], c["str"]], np.c_[c["Mev"], c["sev"]]), ("rff", np.c_[c["ptr"], c["str"]], np.c_[c["pev"], c["sev"]])):
         g, null, s = gcv_curve(F, c["ytr"], ext); j = int(np.argmin(g)); coef = gcv_fit(F, c["ytr"], float(ext[j]))
         print(name, i, "argmin", ext[j], "edge", j == len(ext)-1, "min/null-1", g[j]/null-1, "eval r2", _regression_metrics(c["yev"], np.c_[Fe, np.ones(len(Fe))] @ coef)["r2"])
-for mode in ("ridge0", "ridge1", "gcv_capped", "gcv_ext"):   # W5.8 option (ii): standardised linear rung
+for mode in ("ridge0", "ridge1", "gcv_capped", "gcv_ext"):   # W5.8 option (ii): standardized linear rung
     ev = []
     for i, c in cache.items():
         mu, sd = _standardize_fit(c["Mtr"]); F = np.c_[(c["Mtr"]-mu)/sd, c["str"]]; Fe = np.c_[(c["Mev"]-mu)/sd, c["sev"]]
