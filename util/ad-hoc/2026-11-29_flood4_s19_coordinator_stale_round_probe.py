@@ -109,7 +109,7 @@ def route_leftover_queue() -> None:
     coord, registry = fresh(())
     tasks_a = coord.submit_tasks("round-A", [{"n": "A1"}, {"n": "A2"}])
     gave_up = coord.collect_results(timeout=0.5)
-    [task_b] = coord.submit_tasks("round-B", [{"n": "B1"}])
+    coord.submit_tasks("round-B", [{"n": "B1"}])
     registry.register("w1", {})
     msg, _ = coord.get_next_assignment("w1")
     first = msg["task_id"]
@@ -118,7 +118,6 @@ def route_leftover_queue() -> None:
     accepted = coord.submit_result("w1", {"task_id": first, "result": "A1-value"}, {})
     observe("round A's result completes round B", first in tasks_a and accepted and coord.collect_results(timeout=0.2) == ["A1-value"], coord.collect_results(timeout=0.2))
     observe("pending_tasks_count() counts round A's tasks during round B", coord.pending_tasks_count() == 3, coord.pending_tasks_count())
-    del task_b
 
 
 def route_growth() -> None:

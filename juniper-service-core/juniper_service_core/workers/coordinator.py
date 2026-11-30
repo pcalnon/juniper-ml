@@ -437,7 +437,7 @@ class WorkerCoordinator:
             if self._current_round_id is not None and task.round_id != self._current_round_id:
                 logger.warning(
                     "Result for stale-round task %s (task round %s, current %s) from worker %s -- rejected",
-                    task_id,
+                    task.task_id,  # the matched record's own id, not the worker-supplied value (CodeQL py/log-injection)
                     task.round_id,
                     self._current_round_id,
                     worker_id,
