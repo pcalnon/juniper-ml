@@ -899,6 +899,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Details are in `juniper-service-core/CHANGELOG.md`; unreleased, first in the next juniper-service-core release,
     0.8.0.
 
+- **`juniper-service-core`: a task of one round no longer counts toward the next** (ruling 50 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Port cascor's fix now"). `WorkerCoordinator`
+  kept every task across rounds, finished, still running or undispatched, and `submit_result` checked neither
+  `completed` nor `round_id`. Unless `cancel_round()` ran between two rounds, the result of a task still running when
+  the next round began was accepted into that round and could complete it; a late copy of a finished task's result
+  was accepted too, could complete the next round with the old value, and cleared its worker's in-flight task of the
+  new round in the registry; an abandoned round's undispatched tasks went out first in the next round and counted
+  toward it; and
+  `pending_tasks_count()` grew by every round's tasks. A new round now drops the previous round's tasks and releases
+  each worker that still held an unfinished one (`complete_task(..., success=False)`), and a stale-round task is refused,
+  as juniper-cascor's own coordinator has done since its 0.8.0 (released 2026-08-10). Every service-core release from
+  0.2.0 to 0.7.2 has the defect; no Juniper consumer imports `juniper_service_core.workers`.
+  - Not changed: `cancel_round()` still drops the round without releasing the workers that held its tasks (juniper-cascor
+    0.8.0 releases them there too). Not ported: `get_next_assignment` still ignores the registry's busy refusal, which
+    juniper-cascor has honored since its 0.6.0, so a worker released at a round boundary while still computing can be
+    handed two tasks of the new round.
+  - Pinned by `juniper-service-core/tests/test_coordinator_round_boundary.py` (10 tests): 7 fail without this change, 3
+    are controls. `util/ad-hoc/2026-11-30_flood4_s19_r50_mutants.py` runs 6 mutants, one per fixed site, each killed;
+    `util/ad-hoc/2026-11-29_flood4_s19_coordinator_stale_round_probe.py` reproduces the defect on a tree without the fix.
+  - The same change corrects `control_stream._check_handshake_gates`'s docstring (ruling 52): below `--log-level trace`
+    uvicorn logs a pre-accept close only as `"WebSocket <path>" 403` (its two `websockets` implementations add
+    `connection rejected (403 Forbidden)`), so the close codes "survive in uvicorn's own logging" only at trace, where
+    its `MessageLoggerMiddleware` logs the `websocket.close` message with its code and reason.
+  - `docs/REFERENCE.md` (0.6.92) and `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` (1.0.77) state what is now true. Details
+    are in `juniper-service-core/CHANGELOG.md`; unreleased, first in the next juniper-service-core release, 0.8.0.
+
 ## [0.11.5] - 2026-11-13
 
 ### Security
