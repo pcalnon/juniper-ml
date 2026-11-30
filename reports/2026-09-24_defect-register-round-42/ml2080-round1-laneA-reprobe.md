@@ -160,7 +160,7 @@ Fix, same line with no move: L5838 → `assert first.headers["etag"] == second.h
 
 ## What this evidence cannot support
 
-- **Live HTTP behaviour.** Canopy (`APD-ECO-011`'s 200s, `APD-ECO-012`'s 401 preflight) was checked from code and the gate matcher only. No request was sent.
+- **Live HTTP behavior.** Canopy (`APD-ECO-011`'s 200s, `APD-ECO-012`'s 401 preflight) was checked from code and the gate matcher only. No request was sent.
 - **Rates.** `APD-DATA-057`/`-055`'s 6/12, 28/144 and 1/240 come from timing races. My forced interleavings prove each interleaving can happen, not how often.
 - **Other stores.** I measured served bytes against the checksum on LocalFS, InMemory and Cached only. Round 1's "7 of 7" (Redis, Postgres, HF, Kaggle) was not re-measured.
 - **Other RFC quotes.** I checked only the RFC 9110 text #2075 introduced or touched. The primer's other RFC quotes were not audited; a whole-document pass is dominated by other RFCs.

@@ -67,7 +67,7 @@ I re-derived all 12 items you listed, and every one holds against primary source
 6. **Signing:** `24103c23` is signed with the Yubikey key; `5bd5eec5` and `4caf9389` are unsigned. The three HEAD trees equal `97341680`, `0bee089e` and `4a8af2a0`.
 7. **`095a2108`:**
    - It is the fifth of #2077's six branch commits (pcalnon, 19:39:42Z), before the squash at 19:52:49Z, and it is not an ancestor of `main`.
-   - `main`'s blob `b4a6164b` equals its blob, and its behaviour is unchanged.
+   - `main`'s blob `b4a6164b` equals its blob, and its behavior is unchanged.
    - canopy#685's two added commits are also pcalnon's.
 8. **Message times:**
    - 19:06:26Z, to the register lane: the `:8410` item, LOW3 and LOW4.

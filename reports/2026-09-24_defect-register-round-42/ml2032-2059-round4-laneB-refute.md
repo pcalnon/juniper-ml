@@ -7,7 +7,7 @@ Everything was run against `origin/main` `4ab6da58`, with siblings from `git arc
 ## Verdicts
 - **T1 (#2059): REFUTED.** The wiring works. What fails is the guarantee and the reasoning behind it:
   - The gate stays green on 7 of 7 regressions that keep the marker text, including the exact pre-#660 constructor.
-  - The PR says "no behavioural test can tell the `matched` loop from `any(...)`". canopy#660's own test does exactly that.
+  - The PR says "no behavioral test can tell the `matched` loop from `any(...)`". canopy#660's own test does exactly that.
   - The canopy sites have never run in CI.
 - **T2 (#2032): REFUTED.** The round-3 fix added three new false statements. The register also merged already stale: cascor#678 and canopy#678 merged before #2032 did.
 
@@ -23,18 +23,18 @@ Everything was run against `origin/main` `4ab6da58`, with siblings from `git arc
   - M5 the loop commented out and `any()` returned
   - M6 `set(api_keys) if api_keys else set()` with the markers moved into a docstring
   - M7 `any()` returned, with the loop left below as dead code
-- **Result:** the gate was GREEN on all 7, for service-core (`SharedPackageGuardTest`) and for canopy (`ServiceForkDriftTest`, FORCE_LOCAL). A behavioural check caught all 7 on service-core. It reported either "compare SHORT-CIRCUITS (compared 1 of 3 keys)" or "blank+real keys ACCEPT an empty X-API-Key".
+- **Result:** the gate was GREEN on all 7, for service-core (`SharedPackageGuardTest`) and for canopy (`ServiceForkDriftTest`, FORCE_LOCAL). A behavioral check caught all 7 on service-core. It reported either "compare SHORT-CIRCUITS (compared 1 of 3 keys)" or "blank+real keys ACCEPT an empty X-API-Key".
 - **Why the PR's own check missed this:** all three of its mutations delete a marker string (`util/ad-hoc/2026-09-23_verify_shared_package_guard_sites_are_not_vacuous.py:32-36`). That only shows the markers are needed, not that they are enough.
 - **Fix:**
   - Scope the markers with `ast`: in `APIKeyAuth.validate`, a `for` loop with no `break`/`return` in it followed by `return matched`; `k.strip()` inside the comprehension's `if` clause.
-  - Or add behavioural arms (next item).
+  - Or add behavioral arms (next item).
   - Add mutations that keep the marker text to the non-vacuity script.
 
-**T1-2, MEDIUM. The premise "no behavioural test can tell them apart" is false.**
+**T1-2, MEDIUM. The premise "no behavioral test can tell them apart" is false.**
 - **Where it appears:**
-  - #2059's body: "no behavioural test can tell the `matched` loop from `any(...)`"
+  - #2059's body: "no behavioral test can tell the `matched` loop from `any(...)`"
   - `tests/test_service_fork_drift.py:205-209`: "it is the ONLY possible one"
-  - the register §5.1 APD-CASCOR-005 row: "No behavioural test pins this, and none can"
+  - the register §5.1 APD-CASCOR-005 row: "No behavioral test pins this, and none can"
   - the register ECO-008 entry at `:1540`
 - **Evidence:**
   - canopy `src/tests/unit/test_security.py`, `test_validate_compares_every_key_even_when_the_first_matches`, merged with canopy#660. It counts `compare_digest` calls over 3 keys and asserts all 3 are compared.
@@ -123,7 +123,7 @@ Everything was run against `origin/main` `4ab6da58`, with siblings from `git arc
 - **Where:** `:1459-1462`: "set when data is bound (… inline data sets null), kept … by `reset()`".
 - **Evidence:** the only record of the options (#2032's body) says "Follow the loaded data … a run on retained partial data says so" versus "null because nothing was fetched". It is about Stop → Start and does not mention `reset()`.
 - The X-A entry marks its own reading as "this entry's reading, not the owner's words"; this entry has no such marker.
-- cascor#678's comment on `reset()` cites "owner ruling 2026-09-23" for this behaviour.
+- cascor#678's comment on `reset()` cites "owner ruling 2026-09-23" for this behavior.
 - **Fix:** add the reading marker, or confirm with the owner.
 
 **T2-8, LOW. The route count names no commit.**
@@ -176,7 +176,7 @@ Everything was run against `origin/main` `4ab6da58`, with siblings from `git arc
   - Round 3 added no intra-document `:NNN` citations.
 
 ## What this evidence cannot support
-- **Canopy mutations:** the behavioural check ran on service-core only, because canopy's module imports `secrets_util`. For canopy I show only that the gate stays green, not that canopy's own suite would catch each mutation.
+- **Canopy mutations:** the behavioral check ran on service-core only, because canopy's module imports `secrets_util`. For canopy I show only that the gate stays green, not that canopy's own suite would catch each mutation.
 - **Not verified:** ECO-008's "(3) cross-site `text/plain` POST … 200" claim. It needs a live canopy.
 - **The owner's option wording** for X-B and ECO-008 is not in any artifact I found, so T2-7 is a provenance gap, not proof of an unauthorized ruling.
 - **Docs Full Check was not dispatched** (read-only), so the canopy sites are still unobserved in CI. The local equivalent passes.
