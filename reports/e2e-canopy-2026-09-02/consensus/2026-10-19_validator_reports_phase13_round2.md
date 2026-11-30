@@ -35,7 +35,7 @@ Round 2 of the consensus review of the canopy E2E ledger's Phase 13 (notes/JUNIP
 | Matrix :807 M-WORKERS-02 FAIL, no id; :822-824 PASS / PASS (name arm; value pending an Apply) / PASS; C2.9-05 whole-row FAIL (F-018); NE-09/-13/-17 PASS/FAIL halves | sed | MATCH | matrix :350, :807, :822-824, :895-903 |
 | Phase 5's Still owed names F-039, F-037, F-038, F-036, F-026 only; no Still-owed list from Phase 5's on carries the wave; Phase 4's prose does | ledger 6385-6391; scan of all 12 `### Still owed*` sections | MATCH (last listing 6279-6280; Phases 11/12 name F-012/-013 for item 26 only) | still_owed_scan.py |
 | Phase 11 "three open P2s are already known to be within reach"; F-013 unsettled | sed | MATCH | 11286-11287, 11301, 11176 |
-| F-CASCOR-004 FIXED by cascor#674; F-056 "re-rated P1, on plan §6.3's rule", "has not been driven live" | sed | MATCH (the F-056 bullet is labelled "Re-rated P1", not "Severity") | 6455; 9142, 9140 |
+| F-CASCOR-004 FIXED by cascor#674; F-056 "re-rated P1, on plan §6.3's rule", "has not been driven live" | sed | MATCH (the F-056 bullet is labeled "Re-rated P1", not "Severity") | 6455; 9142, 9140 |
 | Handoff verification commands @c741351c | all run read-only | MATCH: pr list `[]`; tail -7 = 79/56/1/2/20, 9, 11; `grep -c '^OPEN   P1 '` 9; "P1 since" 5; Phase 13 at :11843; design note 2; roadmap 1; compare `behind`; :510; lsof 0 | outputs |
 | CHANGELOG `#532` at :534/:535/:541 only, in the [0.9.0] F-059 entry; :1436-1437 under [0.8.0] | fetched | MATCH | headings :12, :1295 |
 | `[0.5.0]`'s tab-persistence entry at :2909 | fetched | FALLS: :2909 is under `## [0.6.0] - 2026-07-28` (:2171-2918); `## [0.5.0]` starts :2919 (F2) | grep `^## ` |

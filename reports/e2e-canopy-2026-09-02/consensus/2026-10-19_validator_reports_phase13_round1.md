@@ -65,7 +65,7 @@ My P1 set equals the ledger's nine. Term scan: no hit bearing on an open finding
 | Phase 11: 057/018/012 in reach, 013 unsettled; Phase 12 names four; item 26 "stays, unchanged" | main :11198-11221, :11699-11700, :11728 | MATCH | ledger |
 | no numbered Still-owed since Phase 9 carries the rows | no row id after main :6214; Phase 5 already omitted them | holds (NIT F4) | grep |
 | F-064 cites :266/:271/:293, moved not changed | main :10092-10093 vs :311/:316/:338 | MATCH | ledger |
-| plan §6.3 :357-360 | "P1 (breaks a documented behaviour)" at :359-360 | MATCH | plan |
+| plan §6.3 :357-360 | "P1 (breaks a documented behavior)" at :359-360 | MATCH | plan |
 | design-note correction's facts | match rows above | MATCH | `git diff` |
 
 **FINDINGS**
@@ -121,11 +121,11 @@ I have everything needed; no further checks required. Composing the report now.
 
 3. **MINOR** — F-012 blockquote / "The five re-ratings": "A note, not a finding: the manual's Patch Weights text does not describe the row idiom #535 added; every form it names still parses." Evidence: `_parse_float_rows` (`network_editor_panel.py:437-456` at 571743db) makes newlines and semicolons row separators, so the manual's "semicolon- or newline-separated floats" for `output_weights` — 24 values — becomes 24 rows of width 1 (`:490-494` accepts equal widths) and is sent as `(24, 1)`; only the comma form reaches the reshape. Two of the three documented forms now mis-shape on the wire. Fix: say so in the note; add a semicolon-separated flat list to item 30's F-012 arms; the manual sentence needs the row idiom. Changes…? **yes** (item 30's drive; a manual correction owed).
 
-4. **MINOR** — F-049 row: sections read were Status Indicators, Update Intervals, Troubleshooting 1/5, WebSocket; "None describes the canopy-to-cascor relay or `/api/state`'s freshness". Evidence: the entry's own measured consequences are `/api/state` holding `candidate_pool_status: Inactive` and `phase_started_at: ""` "through a live candidate phase"; the manual documents both: `:328` "**Phase Duration** — Shows elapsed time from `phase_started_at` during active phases" and `:686` "**Pool Status Badge**, **Phase** (`Idle` until a pool is active)". The instrument's definition is about behaviour, not component; the sweep should name these sentences and say why they do not reach (the drop that triggered it, F-CASCOR-004, is FIXED; a close frame is noticed). Fix: add that line to the row. Changes…? **no** (I accept P2 on the trigger's being fixed).
+4. **MINOR** — F-049 row: sections read were Status Indicators, Update Intervals, Troubleshooting 1/5, WebSocket; "None describes the canopy-to-cascor relay or `/api/state`'s freshness". Evidence: the entry's own measured consequences are `/api/state` holding `candidate_pool_status: Inactive` and `phase_started_at: ""` "through a live candidate phase"; the manual documents both: `:328` "**Phase Duration** — Shows elapsed time from `phase_started_at` during active phases" and `:686` "**Pool Status Badge**, **Phase** (`Idle` until a pool is active)". The instrument's definition is about behavior, not component; the sweep should name these sentences and say why they do not reach (the drop that triggered it, F-CASCOR-004, is FIXED; a close frame is noticed). Fix: add that line to the row. Changes…? **no** (I accept P2 on the trigger's being fixed).
 
 5. **NIT** — F-032 blockquote: "absent for 60 s under each of two inductions while canopy's own API reported the error" — the next sentence says the control-WS arm's route returned no `error` key. Fix: "under the cascor-down induction, while …". Changes…? no.
 
-6. **NIT** — F-018 / item 30: C2.9-05's matrix expectation (`:350`) is the toast text; "Apply disabled and `params-status` clean" is a new arm. Fix: record it as an added expectation so the row's result and the P1 behaviour are scored separately. Changes…? no.
+6. **NIT** — F-018 / item 30: C2.9-05's matrix expectation (`:350`) is the toast text; "Apply disabled and `params-status` clean" is a new arm. Fix: record it as an added expectation so the row's result and the P1 behavior are scored separately. Changes…? no.
 
 7. **NIT** — item 30 / F-018 blockquote: "the manual says they work in both modes". Manual `:285` sits under Configuration Parameters (sidebar controls), not the Parameters tab's pin checkboxes; for F-028 the demo-leg expectation is source-based. Fix: "for the Apply controls; the pins by source". Changes…? no.
 

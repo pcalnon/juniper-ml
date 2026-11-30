@@ -59,7 +59,7 @@ The server reported `is_running: false`, phase `output`, epoch 76, 68 hidden uni
 - `test_poll_gating.py`: the lane joins the independently stated registry. Every strand-watchdog test now runs against both guarded lanes (`TestStatusBarStrandWatchdog` subclasses `TestStrandWatchdog`), and a new test executes the registered watchdog JavaScript under node with a controlled clock. A further test pins the two watchdogs' separate clocks.
 - `test_stage2_global_lane.py`: the fast-lane shape pin names one rider.
 
-**Falsified against the parent `ce78e0de`:** 19 of the three files' 94 tests fail and 75 pass. The failures are every lane, guard, registry and status-bar-watchdog test. The two premise pins pass on both. So does the metrics-store watchdog's node test, which is the evidence that turning the watchdog into a per-lane loop kept its behaviour.
+**Falsified against the parent `ce78e0de`:** 19 of the three files' 94 tests fail and 75 pass. The failures are every lane, guard, registry and status-bar-watchdog test. The two premise pins pass on both. So does the metrics-store watchdog's node test, which is the evidence that turning the watchdog into a per-lane loop kept its behavior.
 
 **A defect in my own first draft of these tests**, caught by the falsification run: the watchdog subclass read its constant at class-definition time. On the parent that turned `test_poll_gating.py` into a collection error in which none of its assertions ran, the F-CANOPY-029 trap this module's registry import exists to avoid. The constant is now looked up per test.
 
