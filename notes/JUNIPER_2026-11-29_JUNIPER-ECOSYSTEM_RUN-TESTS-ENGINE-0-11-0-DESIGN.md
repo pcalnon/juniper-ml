@@ -4,16 +4,21 @@
 **Repository**: pcalnon/juniper-ml (the engine and this document). The consumers are every repo's thin `util/run_tests.py`
 **Author**: Paul Calnon (authored via Claude Code)
 **Document Type**: Design (nothing in it is built)
-**Status**: Proposal, revised after round 1 of its independent review (§ 13). The pin question was RULED B by the Overtoad on 2026-11-30 (§ 9.4). All 13 of § 10's recommended answers were ACCEPTED the same day, on the condition that § 11's two-lane review runs before any code (§ 10). Round 2 of that review is planned.
-**Date**: 2026-11-29; revised 2026-11-30 (round 1)
+**Status**: Proposal, revised after rounds 1 and 2 of its independent review (§ 13). The pin question was RULED B by the Overtoad on 2026-11-30 (§ 9.4). All 13 of § 10's recommended answers were ACCEPTED the same day, on the condition that § 11's two-lane review runs before any code (§ 10). Round 3 of that review is planned. § 13.13 lists what awaits the Overtoad.
+**Date**: 2026-11-29; revised 2026-11-30 (rounds 1 and 2)
 **Measured at**:
 - the engine: juniper-ci-tools 0.10.0 `run_tests.py`, sha256 `007a78b0…`, identical to juniper-ml `main` at `8e27da33`;
 - each sibling's `origin/main`, fetched 2026-11-30 about 00:20Z: canopy `c3c05af8`, deploy `b4fc8b41`, cascor `5e3d9801`, harcot `dd3b0bd3`, cascor-worker `c10169a0`, recurrence `1c80acf6`, data-client `ab58d6b7`, cascor-client `b947e9e5`, data `f3f4a58d`;
 - round 1's corrections (2026-11-30): the engine at 0.10.1 (`run_tests.py` sha256 `bf46d58c…`, juniper-ml `main` at `7765643b` and `5d8db105`), and each sibling's `main` at 12:21Z: canopy `16cba617`, deploy `74a80119`, cascor `2519ffb4`, harcot `dd3b0bd3`, cascor-worker `caca0615`, recurrence `f8536a1f`, data-client `65da1d52`, cascor-client `a6a182ff`, data `f3f4a58d`, plus juniper-data#555 at `10376691` and juniper-harcot#29 at `721acef8`.
 
 Engine line numbers (`:NNN`) are 0.10.0's. 0.10.1 shifts them, so every engine reference names the function first.
-Round 1's corrections cite 0.10.1's lines, written `0.10.1 :NNNN`; a sibling line they cite names its sha when it is
-not the header's first set.
+- Round 1's and round 2's corrections cite 0.10.1's lines as `0.10.1 :NNNN`. The label also covers the bare lines
+  that follow it inside the same parenthesis or table cell (`0.10.1 :2548, :2579`), and nothing beyond that.
+- A line of `juniper-ci-tools/tests/test_run_tests.py` is 0.10.0's unless marked "on `main`".
+- A sibling line they cite names its sha when it is not the header's first set.
+
+Before round 2 some corrections left a 0.10.1 line bare after a labeled one, which the first rule above reads as
+0.10.0's (Lane A-1 #4).
 
 **Related**:
 - the design-of-record this extends: `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_RUN-TESTS-ENGINE-EXTRACTION-PROPOSAL.md` (the proposal: § 4 the engine, `RepoSpec`, versions and rollout; § 5 the Overtoad's rulings);
@@ -30,7 +35,9 @@ not the header's first set.
 1. **The pin question** (§ 9; **ruled B on 2026-11-30**). This is the decision the document exists to frame. It was
    time-sensitive because juniper-data, juniper-harcot and juniper-cascor convert on 0.10.1, and each conversion PR
    writes a pin. As of 2026-11-30, juniper-data#555 and juniper-harcot#29 are open and each writes
-   `juniper-ci-tools>=0.10.1,<0.12.0`. juniper-cascor's conversion is built but not yet opened.
+   `juniper-ci-tools>=0.10.1,<0.12.0`. juniper-cascor's conversion is built but not yet opened or pushed. It sits in
+   a local worktree (`worktrees/juniper-cascor--feat--run-tests-thin-spec--20261130-0444--2519ffb4`), whose
+   `util/run_tests.py:74` writes the same range (round 2, Lane A-1 #7).
 2. **The scope** (§ 1.3). It includes two items the survey did not list: G23, a gap found while writing this design
    (§ 3.10), and the "named only" lane state that § 6's safety argument needs.
 3. **The release shape**: one release, 0.11.0 (§ 8.1).
@@ -93,7 +100,8 @@ whose `run_tests.py` equals `main`'s), TestPyPI has served it since 09:45:29Z, a
 (46393421667) was still waiting at the `pypi` gate, so PyPI's latest was 0.10.0.
 
 - `exit_rule()` reads G1's init idiom: `rc=0`, `CMD || rc=$?`, report-only `if` blocks, `exit "${rc}"`. The
-  uninitialized `CMD || rc=$?` stays refused, as `juniper-ci-tools/tests/test_run_tests.py:1018` pins.
+  uninitialized `CMD || rc=$?` stays refused, as `juniper-ci-tools/tests/test_run_tests.py:1018` pins (`:1167` on
+  `main`).
 - `lane_from_job()` registers a lane directory as a package only by pytest's prepend rule (G2).
 - `lane_from_job()` walks the job's `actions/checkout` steps and maps the job's own `path:` to the checkout root (G4,
   the own-checkout half).
@@ -114,22 +122,37 @@ on G4's checkout walk, § 3.6 on G5a, and deploy (§ 4.5) on G9 and G10.
 - **R1, identity for 0.10.x specs.** A spec that declares none of 0.11.0's fields, on workflows that 0.10.1 reads,
   selects, plans and runs the same commands with the same environment, statuses and exit codes. Its `--help`,
   `--list` and `--dry-run` output is byte-identical. § 7 says how that is proven.
-  - **Three deliberate exceptions** (round 1). Each is a shape that 0.10.x reads differently from CI, where 0.10.x
-    can pass a step that CI fails. A census of every rc-capturing step in a lane job of a 0.10.x-spec repo, and in
-    juniper-data#555, juniper-harcot#29, juniper-cascor and juniper-canopy, finds none of them, so no workflow a
-    0.10.x spec reads today is read differently (§ 3.1):
-    1. a `VAR=$?` capture with no `set +e` before its command is refused (B2);
+  - **Three deliberate exceptions** (round 1, amended in round 2). Each is a shape that 0.10.x reads differently from
+    CI, where 0.10.x can pass a step that CI fails.
+    1. a `VAR=$?` capture whose command runs with errexit on is refused (B2). Errexit is on when the step's shell
+       starts with it and no `set +e` (or `set +o errexit`, or a `+` flag group holding `e`) comes before the command
+       (§ 3.1; amended in round 2, R2B-3);
     2. a capture that is not the line right after its command is refused (B7);
     3. a child killed by signal N meets every exit-code rule as 128+N, as bash reports it (B1). No 0.10.x step
-       tolerates a code of 128 or more.
-- **R2, no new command-line option and no new built-in group.** Three converted repos' runner suites pin both, and
-  they would fail the moment their environment held 0.11.0 (juniper-recurrence's pins the first only, `:242`):
+       tolerates a code of 128 or more. A death that no rule accepts keeps 0.10.x's FAIL detail, `exit -N` (round 2,
+       R2B-5).
+  - **The census behind them.** Round 1's census, which round 2 rebuilt from the raw workflow trees with two other
+    instruments, covered every rc-capturing step that a 0.10.x spec's lanes read, and those of juniper-data#555,
+    juniper-harcot#29, juniper-cascor and juniper-canopy. It finds none of the three shapes, so no workflow a 0.10.x
+    spec reads today is read differently (§ 3.1).
+  - "A step a lane reads" is the census's scope, not "a step in a job that runs tests". juniper-ml's
+    `docs-full-check.yml` job `full-validation` runs `python3 -m unittest` (`:139`, `:247`, `:264`, `:383`) and holds
+    two `rc=$?` captures with no `set +e` (`:201`, `:319`), but no lane of any spec reads that workflow (Lane A-2;
+    § 13.12 records what those captures do in CI).
+  - The Overtoad has not yet ratified the exceptions, which postdate ruling B (§ 13.13).
+- **R2, no new command-line option and no new built-in group.** Runner suites pin both, and they would fail the moment
+  their environment held 0.11.0:
   - `test_every_option_is_documented` requires every option `build_parser()` lists to appear in the repo's docs section
-    (juniper-data-client `tests/test_run_tests.py:256`; juniper-cascor-worker `:274`; juniper-cascor-client `:284`);
+    (juniper-data-client `tests/test_run_tests.py:256`; juniper-cascor-worker `:274`; juniper-cascor-client `:284`;
+    juniper-recurrence `:242`; juniper-ml's own `tests/test_run_tests.py:144`);
   - `test_every_lane_and_group_is_documented_in_the_reference_and_the_help` does the same for every group in
     `SPEC.groups` (data-client `:261`; worker `:279`; cascor-client `:289`).
+  - The two open conversions pin both, too: juniper-data#555 (`juniper_data/tests/unit/test_run_tests.py:373`,
+    `:378`) and juniper-harcot#29 (`tests/test_run_tests.py:315`, and `:320`, whose test names the README).
 
-  The lines are the same at the header's shas and at round 1's.
+  So five suites pin the option test and three on `main` pin both, plus the two open conversions. Before round 2 this
+  rule named three suites, leaving out juniper-ml's own and the open conversions that R1's census includes (Lane A-2,
+  Lane A-1 X10). The lines are the same at the header's shas and at round 1's.
 
   So `<lane>:<path>` is a selector, not an option. Named-only lanes are a lane state, not a group. `--timeout`'s help
   text does not change.
@@ -189,8 +212,11 @@ Under 0.10.0 this step cannot be read:
 - so `lane_from_job()` hands every line to its command loop, and `shell_need()` (`:333-342`) refuses the pytest line
   on `>&` (`:908-910`);
 - `discover()` therefore raises, and every canopy invocation but `--help` exits 2 (survey § 1, G3). `--help` exits 0,
-  because `main()` parses the arguments (0.10.1 `:3016-3017`) before `_main()` calls `discover()` (`:3035`). On 0.10.1
-  this step is the only blocker: with just its tee and PIPESTATUS tail removed, round 1 measured `--list` exiting 0.
+  because `main()` parses the arguments (0.10.1 `:3016-3017`) before `_main()` calls `discover()` (0.10.1 `:3035`).
+  On 0.10.1 this step is the only blocker. With its whole tail removed, from the tee through `exit $PYTEST_EXIT`
+  (`:287-299`), `--list` exits 0. With only the tee and PIPESTATUS lines removed it still exits 2, because the nested
+  block's `$PYTEST_EXIT` then needs a shell (`shell_need()` reads "shell expansion in '$PYTEST_EXIT'"). Before round 2
+  this said the tee and PIPESTATUS lines alone (Lane A-1 #31).
 
 Even a hand-built lane falls short. `Step.tolerated` (`:723`) is unconditional (`Engine.run_step()`, `:2215-2216`),
 so `tolerated=(134,)` would pass a 134 that has failures, which CI does not. Nor would it see a real abort's 134. The
@@ -217,10 +243,11 @@ class Step:
   existing message (0.10.1's wording: "Write it in one of those shapes, or teach the engine this one."):
 
   ```
-  step     := [VAR=0] [set +e] command [capture] block* final
-  command  := CMD                                  0.10.0: needs `set +e` and the $? capture (round 1, B2)
+  step     := [VAR=0] [errexit-off] command [capture] block* final
+  errexit-off := set +e | set +o errexit | set +FLAGS (FLAGS holding e)    a logical line of its own (round 2)
+  command  := CMD                                  0.10.0: needs errexit off and the $? capture (round 1, B2)
             | CMD || VAR=$?                        0.10.1 (G1: with VAR=0 first): needs neither
-            | CMD [2>&1] | tee [-a] FILE           0.11.0: needs `set +e` and the PIPESTATUS capture
+            | CMD [2>&1] | tee [-a] FILE           0.11.0: needs errexit off, bash, and the PIPESTATUS capture
   capture  := VAR=$?                               0.10.0: refused after a tee, where it is tee's status
             | VAR=${PIPESTATUS[0]}                 0.11.0: the status of the pipeline's first command
                                                    either capture is the command's next line (round 1, B7)
@@ -236,30 +263,48 @@ class Step:
 
   Quiet lines (`echo`, `printf`, `true`, `:`, a `mkdir` of a report directory, and any `set` the two rules below do
   not name) may stand anywhere except between the command and its capture.
-- **`set +e` before a captured command (round 1, B2).** A step that captures with `VAR=$?` or `VAR=${PIPESTATUS[0]}`
-  must run `set +e` before its command. The `set +e` must sit at the step's top level, outside any `if`, loop or
-  function. No `set` that turns errexit back on (`-e`, `-o errexit`, or a flag group holding `e`) may come between it
-  and the capture. The `CMD || VAR=$?` form needs none, because `||` exempts `CMD` from errexit.
-  - Without `set +e`, CI's own shell decides whether the capture runs at all. A `run:` step with no `shell:` runs under
-    `bash -e {0}`, and `shell: bash` under `bash --noprofile --norc -eo pipefail {0}` (GitHub's workflow syntax, the
-    `shell` table, read 2026-11-30).
-  - Round 1 measured both shells, with a stand-in command that exits with a set code. Under `bash -e`, a `CMD` that
-    exits 5 ends the step at 5 before `rc=$?` runs, where 0.10.x applies the workflow's tolerated 5. Under
-    `-eo pipefail`, a `CMD 2>&1 | tee FILE` whose command exits 134 ends the step at 134 before the PIPESTATUS capture
-    runs. With `set +e`, both shells reach the capture.
+- **Errexit off at a captured command (round 1, B2; amended in round 2).** A step that captures with `VAR=$?` or
+  `VAR=${PIPESTATUS[0]}` must have errexit off when its command runs. The `CMD || VAR=$?` form needs nothing, because
+  `||` exempts `CMD` from errexit.
+  - **Why.** Without it, CI's own shell decides whether the capture runs at all. Round 1 measured both of GitHub's
+    bash commands with a stand-in command that exits with a set code. Under `bash -e`, a `CMD` that exits 5 ends the
+    step at 5 before `rc=$?` runs, where 0.10.x applies the workflow's tolerated 5. Under `-eo pipefail`, a
+    `CMD 2>&1 | tee FILE` whose command exits 134 ends the step at 134 before the PIPESTATUS capture runs.
+  - **The starting state comes from the step's shell.** `lane_from_job()` reads the step's effective `shell:`: the
+    step's own, else the job's `defaults.run.shell`, else the workflow's. 0.10.1 reads none of them.
+    - A shell that is unspecified, `bash` or `sh` starts with errexit on. GitHub's workflow syntax runs them as
+      `bash -e {0}`, `bash --noprofile --norc -eo pipefail {0}` and `sh -e {0}` (the `shell` table, read 2026-11-30).
+    - A custom shell (`bash -l {0}`, `bash {0}`) starts with errexit on only if its own flags hold `-e`.
+  - **Turning it off.** The command must be preceded by a logical line of its own whose words, after any trailing
+    comment, are `set` and flag words only.
+    - The words may be `set +e`, `set +o errexit`, or a `+` flag group holding `e` (`set +eu`).
+    - No later `set` may turn errexit back on before the capture: `-e`, `-o errexit`, or a `-` flag group holding `e`.
+    - A `set +e` that is one segment of a longer line does not count. `( set +e )` changes only its subshell, and
+      `echo x || set +e` never runs it. 0.10.1's `_quiet_line()` reads both as a quiet line with a `set +e` segment,
+      so the check works on logical lines, not segments (round 2, R2B-4).
+    - The grammar already admits no `if`, loop or function line before the command, so "top level" needs no rule of
+      its own.
+  - **PIPESTATUS needs bash.** Under `sh`, a `${PIPESTATUS[0]}` capture is refused, because POSIX `sh` has no
+    PIPESTATUS. Round 2 measured dash, this host's `/bin/sh` as Ubuntu's, rejecting it as a bad substitution.
+  - **What round 2 changed.** Before round 2 the rule demanded a literal `set +e`. That refused three shapes that CI
+    and 0.10.1 read the same way, which round 2 measured under bash: a shell without `-e` (`bash -l`), `set +o errexit`,
+    and `set +eu`. Each reaches the capture (R2B-3). Round 2 also found the real `set +e # comment` shape in
+    recurrence's `sequence-safety.yml:150` at `f8536a1f`, a step no lane reads today, which is why a trailing comment
+    is allowed (Lane A-2).
 - **The capture is the command's next line (round 1, B7).** Apart from blank lines and comments, which run nothing,
   no line may stand between them. bash resets `$?` and `PIPESTATUS` after every command. Round 1 put an `echo`
   between a command that exited 3 and its `rc=$?`, and the step captured 0.
 - **Where these two rules are checked.** `lane_from_job()` drops quiet lines, `set` among them, before it calls
   `exit_rule()` (`_IGNORED_COMMANDS`, 0.10.1 `:207`; the call, `:1210`). So `lane_from_job()` checks both rules on the
-  step's raw lines first. `exit_rule()` keeps its 0.10.x input, the lines with the quiet ones dropped, and its unit
-  tests, which pass it lines without `set +e`, keep passing.
+  step's raw logical lines first, with the step's effective shell. `exit_rule()` keeps its 0.10.x input, the lines
+  with the quiet ones dropped, and its unit tests, which pass it lines without `set +e`, keep passing.
 - **What engages the reader.** A capture line in any of its three forms engages it. A step with none of them keeps
   0.10.x's early return, so it is read exactly as 0.10.x read it.
 - **Why a tee needs the PIPESTATUS capture.** A `| tee` with any other capture, or with none, stays refused. Without
-  `pipefail`, a step's exit status is tee's, so `CMD | tee log` passes in CI when `CMD` fails. The engine would have to
-  model the step's `shell:` to know CI's verdict. `${PIPESTATUS[0]}` is unambiguous; `$?` after a tee is not. It is
-  unambiguous only once the capture line runs, and `set +e` guarantees that under both of GitHub's bash commands.
+  `pipefail`, a step's exit status is tee's, so `CMD | tee log` passes in CI when `CMD` fails. The engine reads the
+  step's `shell:` only for errexit (above) and does not model `pipefail`. `${PIPESTATUS[0]}` is unambiguous; `$?`
+  after a tee is not. It is unambiguous only once the capture line runs, and errexit off guarantees that under both of
+  GitHub's bash commands.
 - **Where the tee output goes.** The dropped tee target is recorded as the step's tee report. The engine already
   writes every step's output to its own log (`Engine.run_step()`, `:2155-2162`), and G7's report map (§ 3.2) maps the
   tee target to that log.
@@ -273,10 +318,16 @@ class Step:
     N) is matched as 128+N, so a SIGABRT death meets the workflow's 134. This comes after the interrupt and TIMEOUT
     checks (0.10.1 `:2593-2596`), so a step that the timer killed stays TIMEOUT. The step's record keeps the raw `rc`
     (R6). It applies to `tolerated` too; no 0.10.x step tolerates a code of 128 or more (R1).
+    - 128+N is used only to match a rule (round 2, R2B-5). A death that no rule accepts keeps 0.10.x's FAIL detail,
+      `exit -N` (0.10.1 `:2604`), so a 0.10.x spec's details and summary.json are unchanged (R6), and § 7.5 compares
+      them as IDENTICAL.
+    - A death that a rule accepts, by `tolerated` or by the JUnit rule below, says "killed by SIG<NAME> (128+N in
+      bash)" where a plain exit says "exit 128+N".
+    - Before round 2 the detail of an unaccepted signal death was unspecified (R2B-5, Lane A-1 X8, Lane A-2 O5).
   - **One new branch,** after `rc in planned.tolerated` (`:2215`) and before FAIL. The JUnit report it reads is the
     one this attempt wrote: before a step with `tolerated_if_junit_clean` starts, the engine deletes its run-directory
-    report. A re-run (`plan_job(..., suffix=".rerun")`, 0.10.1 `:3218`) renames only the log (`:2311`), and pytest
-    writes the report to the same path (`pytest_argv()`, `:2254-2260`). Without the delete, a re-run that dies before
+    report. A re-run (`plan_job(..., suffix=".rerun")`, 0.10.1 `:3218`) renames only the log (0.10.1 `:2311`), and
+    pytest writes the report to the same path (`pytest_argv()`, 0.10.1 `:2254-2260`). Without the delete, a re-run that dies before
     pytest writes its report would be judged on the first attempt's (round 1, B10). The branch's outcomes:
     - every `testsuite` element in the report has `failures="0"` and `errors="0"`: PASS, with the detail "exit 134,
       which the workflow accepts when the JUnit report shows no failure or error (0 failures, 0 errors in N tests)". A
@@ -335,6 +386,7 @@ class Step:
   | SIGABRT, no report | FAIL |
   | SIGABRT, a clean report that counts 0 tests, under `-k nomatch` | NO-TESTS (exit 5) |
   | rc 1 with a clean report, then a re-run that dies by SIGABRT before it writes a report | FAIL |
+  | SIGABRT, in the `dc` shape's integration step, which tolerates 5 only | FAIL, detail `exit -6`, as 0.10.1 (round 2, R2B-5) |
   | rc 1 | FAIL |
   | rc 0 | PASS, with no `rule` |
 
@@ -342,15 +394,21 @@ class Step:
 - Workflow-level refusals, read through `lane_from_job()`, where B2's and B7's rules are checked. Each is canopy's
   step with one change, and each exits 2:
   - its `set +e` removed;
-  - its `set +e` inside an `if`;
+  - its `set +e` replaced by `( set +e )`, and by `echo x || set +e` (round 2, R2B-4);
   - a `set -e` added after it;
-  - an `echo` between the pytest pipeline and `PYTEST_EXIT=${PIPESTATUS[0]}`.
-- `util/ad-hoc/2026-11-26_run_tests_engine_mutation_check.py` gains six mutants:
+  - an `echo` between the pytest pipeline and `PYTEST_EXIT=${PIPESTATUS[0]}`;
+  - `shell: sh` added to the step (PIPESTATUS needs bash).
+- Workflow-level acceptances (round 2, R2B-3). Each is canopy's step with one change, read as the unchanged step is:
+  - its `set +e` replaced by `set +o errexit`, by `set +eu`, and by `set +e # a comment`;
+  - its `set +e` removed and `shell: bash -l {0}` added, a shell that starts with errexit off.
+- `util/ad-hoc/2026-11-26_run_tests_engine_mutation_check.py` gains eight mutants:
   - accept 134 unconditionally;
   - ignore `errors=`;
   - accept a block that names another file;
   - match the raw `rc`, with no 128+N reading;
-  - accept a capture with no `set +e`;
+  - accept a capture with no errexit off;
+  - accept a `set +e` segment of any quiet line (round 2, R2B-4);
+  - ignore the step's `shell:` (round 2);
   - keep the first attempt's report across a re-run.
 
 **Compatibility.** Every shape added here was refused by 0.10.x: `shell_need()` refuses `|` and `>&`, and
@@ -358,15 +416,17 @@ class Step:
 engages only on a line 0.10.x refused.
 
 The two rules round 1 added (B2, B7) and the 128+N reading (B1) also reach 0.10.x's own shapes: they are R1's three
-exceptions (§ 2). Round 1's census of every rc-capturing step in a lane job at round 1's shas, the open conversions
-included, found nothing they change:
+exceptions (§ 2). Round 1's census of every rc-capturing step that a lane reads at round 1's shas, the open
+conversions included, found nothing they change. Round 2 rebuilt it from the raw trees, with two other instruments,
+and found the same:
 - each runs `set +e` first: data-client's and cascor-client's integration and scheduled steps, the worker's
   integration step, and canopy's unit step;
 - or each uses the `||` form: juniper-data's slow-tests;
 - no step has a line between its command and its capture;
 - the only tolerated code of 128 or more is canopy's 134.
 
-Every `run:` step involved has no `shell:`, so it runs under `bash -e {0}`.
+Every `run:` step involved has no `shell:` at step, job or workflow level, so it runs under `bash -e {0}`, and
+reading `shell:` changes nothing for it (round 2's census of all 61 lane jobs found no `shell:` in any).
 
 ### 3.2 G7: report paths for kept and gate steps (the report map)
 
@@ -495,11 +555,22 @@ def playwright_browser(browser: str = "chromium"): ...                          
 The field is named `lane_settings`, not the survey's `lane_env`, for two reasons: the engine already has an internal
 function `lane_env()` (`:1739`), and one record carries the env, the checks and the timeout together.
 
-**Keys (round 1, B3).** A `lane_settings` key is a lane name or an `fnmatch` glob.
-- A discovered lane takes the settings of its own name's key if there is one. Otherwise it takes those of the first
-  glob, in the mapping's order, that matches it.
+**Keys (round 1, B3; merged field by field since round 2, R2B-2).** A `lane_settings` key is a lane name or an
+`fnmatch` glob.
+- **A discovered lane merges every key that matches it, field by field.** The order is: the strategy's own
+  `Lane.settings` first, then every matching glob in the mapping's order, then the lane's own name's key.
+  - `env` is the union, and a later key wins for a variable two keys set;
+  - `checks` are concatenated, an equal check kept once;
+  - `timeout` is the last one set.
+- **So a name key added for one field keeps everything a glob gave the lane.** Before round 2 a name key replaced the
+  glob's settings. A later `{"*": HERMETIC, "tests": LaneSettings(timeout=1800)}` would then have stripped `tests` of
+  its hermetic env and its check, and R4 refused neither key (R2B-2).
+  - Only a key that re-points one of the variables can take a lane's hermetic value away, and § 6.4's pin catches
+    that.
+  - Because every matching glob contributes, no glob is ever silently shadowed by an earlier one (R2B-10).
 - A variant never takes `lane_settings`; it has its own (b).
-- R4 applies: a key that names or matches no lane is a usage error.
+- R4 applies. A key is a usage error if it names or matches no lane, or if it names a variant ("set the variant's
+  own `settings`"; R2B-10).
 - The glob lets a spec deny by default. deploy gives every discovered lane the hermetic settings with `"*"` (§ 4.5),
   so a lane that a later workflow adds is hermetic from its first run. A key naming `tests` alone would leave such a
   lane out (§ 6.2).
@@ -510,6 +581,8 @@ function `lane_env()` (`:1739`), and one record carries the env, the checks and 
     `ALWAYS_REMOVED` always removes, `:190`), `COVERAGE_FILE`, `TMPDIR`, `GIT_CEILING_DIRECTORIES`,
     `DBUS_SESSION_BUS_ADDRESS`, `PYTHONUNBUFFERED`, `PATH`. Naming one is a `ValueError`. (Before round 1 the list
     left out `DISPLAY` and `WAYLAND_DISPLAY`; Lane A #81.)
+  - Nor may it name a variable that one of the spec's `EnvFlag`s sets (0.10.1 `:2016-2018`). The settings env would
+    silently override the option's value; naming one is a `ValueError` too (round 2, Lane A-2 O6).
   - Its values are printed (R7).
 - **(b) A `Variant` copies a discovered lane.** The base lane, `of`, must be a pytest lane with exactly one pytest
   step.
@@ -519,10 +592,15 @@ function `lane_env()` (`:1739`), and one record carries the env, the checks and 
     and the passthrough arguments (`:1889`). pytest reads a path wherever it stands, as narrowing's end-of-argv targets
     already rely on. (Before round 1 this said the paths go "in place of the first one", as narrowing does; narrowing
     does not; Lane A #82.)
-  - A variant keeps the base step's coverage options, where a narrowed run turns coverage off (`plan_job()`, 0.10.1
-    `:2304`). So the drop skips the separate value of each option that `pytest_argv()` rewrites: `--cov`,
-    `--cov-report`, `--cov-fail-under`, `--cov-config`, `--cov-context`, `--junitxml` and `--junit-xml`. Without
-    that, `--cov src` would lose its `src`.
+  - **A variant runs with coverage off, as a narrowed run does** (`plan_job()`, 0.10.1 `:2304`; round 2, R2B-8). Its
+    coverage options are dropped with their values, and its coverage floor and gate are SKIPPED with the coverage
+    gates' reason.
+    - Running a lane's floor and gate on a subset of its tests fails on coverage, not on tests. In data-client, the
+      unit lane's `--cov=juniper_data_client` (ci.yml `:269`) feeds `coverage report --fail-under` (`:283`) and
+      `juniper-coverage-gap-map --enforce` (`:302`).
+    - It also removes a hazard of appended paths (R2B-7). pytest-cov's `--cov` takes an optional value (`nargs='?'`),
+      so a base step ending in a bare `--cov` would make it swallow the variant's first path as its source.
+    - Round 1 had a variant keep coverage and skip the coverage options' values instead.
   - Another option that takes a path as a separate word (`--rootdir tests`) would lose its value, as it does under
     narrowing today. deploy's step, `pytest tests/ -v --tb=short`, has none.
   - Each of `paths` must exist; one that does not is a usage error, so a rename in `tests/` or in the workflow value
@@ -533,14 +611,18 @@ function `lane_env()` (`:1739`), and one record carries the env, the checks and 
   - It is not built from `Job.targets`, because selecting a lane by name clears its targets (`Picker.whole()`,
     `:1301-1304`).
 - **(c) Checks**, run by the preflight for each selected lane:
-  - **Where they run (round 1, Lane A #77).** `preflight()`'s per-lane `check()` returns early on three paths at
-    0.10.1:
-    - a lane of commands only, after its PATH check (`:2133`);
-    - a lane with nothing to ask the interpreter (`:2141`);
-    - a probe that cannot run (`:2149`).
+  - **Where they run (round 1, Lane A #77; corrected in round 2).** `preflight()`'s per-lane `check()` has five
+    exits at 0.10.1:
+    - a lane of commands only, after its PATH check (0.10.1 `:2133`);
+    - a lane with nothing to ask the interpreter (0.10.1 `:2141`);
+    - a probe that cannot run (0.10.1 `:2149`);
+    - a probe that ran but printed no JSON, such as an interpreter whose startup writes to stdout (0.10.1 `:2155`).
+      0.10.1 then reports the lane `ok` with the note "preflight could not run (…); nothing was checked";
+    - the end of the function (0.10.1 `:2175`).
 
-    So the declared checks run after the existing verdict on every path out of `check()`. A lane's kind never skips
-    them.
+    So the declared checks run after the existing verdict on every one of these exits. A lane's kind never skips
+    them, and neither does a noisy interpreter. Before round 2 this named three early returns and missed `:2155`, so
+    deploy's `port_closed(9)` would have been skipped under an `ok` (R2B-6, both Lane A lanes).
   - `port_open` and `port_closed` connect with a socket (`socket.create_connection`, one-second timeout), never with
     `ss`, because a missing `ss` reads every port free (survey § 1, G8; the observation rests on the survey and on
     session memory). The mechanism is the idiom's: `ss -ltn | grep -q :PORT` exits 1 when `ss` is absent, exactly as
@@ -580,14 +662,17 @@ function `lane_env()` (`:1739`), and one record carries the env, the checks and 
 **Tests.** A `dp` shape: deploy's `tests` and `gitleaks` jobs, and a `publish-image.yml` with an `env:` value naming
 two test files.
 
-- Validation: an unknown `lane_settings` name, and a glob that matches no lane; a variant `of` an unknown lane, or of a
-  non-pytest lane; a variant path that does not exist; a name collision; an engine-owned env name, `DISPLAY` included.
-- Keys: a lane matched by its name and by a glob takes the name's settings; a variant takes no `lane_settings`; a
-  variant of a step that holds `--cov src` keeps `src`.
+- Validation: an unknown `lane_settings` name, a glob that matches no lane, and a key that names a variant; a variant
+  `of` an unknown lane, or of a non-pytest lane; a variant path that does not exist; a name collision; an engine-owned
+  env name, `DISPLAY` included; a settings env name that one of the spec's `EnvFlag`s sets.
+- Keys (round 2): a name key with only a timeout keeps the `"*"` glob's env and checks; two matching globs both
+  contribute; for a variable both set, the later key wins; a variant takes no `lane_settings`.
+- Variants (round 2): a variant of a coverage-gated lane runs with coverage off, its floor and gate SKIPPED with the
+  coverage gates' reason, and a base step ending in a bare `--cov` still collects every one of the variant's paths.
 - Checks: `port_open` and `port_closed` against an ephemeral listening socket and an ephemeral closed one;
   `playwright_browser` with a fake interpreter, in the style of `test_the_preflight_refuses_a_lane_that_would_test_other_code`
-  (`:1715-1734`), reporting a path that exists and one that does not. A check declared on a command lane, and on a
-  lane with no requirements, still runs.
+  (`:1715-1734`), reporting a path that exists and one that does not. A declared check still runs on a command lane,
+  on a lane with no requirements, and under an interpreter whose probe prints something other than JSON (round 2).
 - The safety tests, § 6.3.
 
 **Compatibility.** Nothing here applies unless a spec declares it. `group_lanes()`'s new exclusion affects only
@@ -763,6 +848,8 @@ worker declares the variable.
 **Engine change.**
 
 - `lane_from_job()` reads the step's `timeout-minutes`, else the job's. Only a number counts; an expression is ignored.
+  Only `job_lanes()` builds lanes through `lane_from_job()` (its one caller, 0.10.1 `:1429`), so a `step_lane()` or
+  `unittest_lane()` lane keeps the default whatever its job sets (round 2, Lane A-2 O4).
 - `plan_job()` sets each `Planned.timeout`, in this order of precedence:
   1. `--timeout`, when given (0 means none);
   2. else `LaneSettings.timeout`;
@@ -924,7 +1011,7 @@ juniper-canopy (G3), and each time the cure was an engine release.
 `Lane.unreadable` set to the error text. The lane holds one placeholder job, which `plan_job()` plans UNAVAILABLE.
 A lane with no job would break both guarantees below (round 1, B17). `group_lanes()` keeps a lane in `all` only when
 it has jobs (0.10.1 `:1578`), so `all` would drop it and exit 0, and `resolve_selector()` refuses a jobless lane by
-name ("the … lane is empty", `:1712-1713`).
+name ("the … lane is empty", 0.10.1 `:1712-1713`).
 
 - `--list` shows it as `UNREADABLE: <reason>`.
 - It keeps its group membership: a gating job's lane stays in `all`.
@@ -1085,8 +1172,10 @@ and is not affected.
 - **The runner suite** goes in `src/tests/unit/test_run_tests.py`, collected by `unit-tests`. That lane's selector is
   negative, so an unmarked test is selected (canopy's own comment, ci.yml `:271-273`). It holds canopy's real-workflow
   and docs tests, as data-client's does, including "no job that installs the `[test]` extra installs another engine".
-  canopy's version matches the `test` extra among others (`.[test,`), because every canopy install names several
-  extras. data-client's matches the literal `.[test]` (its `tests/test_run_tests.py:224`), so a verbatim port would
+  canopy's version matches the `test` extra among others (`.[test,`), because every canopy install of the `[test]`
+  extra names several extras (ci.yml `:210`, `:415`, `:482`, `:879`). Only `security-scan.yml:27` installs a single
+  extra, `.[dev]`; before round 2 this sentence said every canopy install names several (Lane A-1 #91).
+  data-client's matches the literal `.[test]` (its `tests/test_run_tests.py:224`), so a verbatim port would
   check no canopy job (B15).
 - **The docs.** `docs/REFERENCE.md` has no "Running Tests Locally" section yet (it has "Testing Reference", `:185`), so
   the PR adds one.
@@ -1144,7 +1233,14 @@ SPEC = rt.RepoSpec(
 )
 ```
 
-`LIVE_MODULES` is publish-image.yml's workflow `env:` value (`:82-92`), the five modules that talk to live services.
+`LIVE_MODULES` is publish-image.yml's workflow `env:` value (`:82-92`), the five modules of the published live suite.
+Four of them dial a service URL. The fifth, `tests/test_availability.py`, dials only `http://localhost:1` (`:38`), and
+its own comment says it always passes, "regardless of whether Docker services are running" (`:20`). Before round 2
+this sentence called all five modules that talk to live services, against § 6.5 (Lane A-2).
+
+**S13a's opt-in (round 2, R2B-1).** Once Q12's PR lands (S13a, § 8.2), the live modules run only with its opt-in set.
+So `tests-live`'s `settings` also set that variable in `env`, and the `"*"` settings do not, which leaves every other
+lane skipping them, as CI's `tests` job does. The variable's name is S13a's to choose.
 deploy's `tests/test_live_suite_wiring.py` keeps that list equal to `Dockerfile.test`'s CMD (publish-image.yml
 `:84-86`). So `tests-live` runs the tests the published test-runner image runs, `pytest <the five> -v --tb=short`
 (`Dockerfile.test:93-99`). The engine puts the five after `-v --tb=short` (§ 3.3, b), and pytest reads both orders
@@ -1208,9 +1304,30 @@ without it; S4 turns that advice into a rule (B13, § 4.5).
 
   The conversion PR retargets each line. One meant to drive a stack (AGENTS.md's block, the marker filters, and the
   quick start's URL and key examples) becomes `python3 util/run_tests.py tests-live`, with a marker filter after `--`.
-  The rest become `python3 util/run_tests.py`. `tests/test_run_tests.py` then pins that no fenced command line in
-  deploy's Markdown, outside the runner's own section, runs `pytest tests/` bare. Prose that describes what CI runs,
-  such as `docs/REFERENCE.md:989` and the quick start's `:47`, stays. Q12's PR closes the route itself (§ 8.2, S13a).
+  The rest become `python3 util/run_tests.py`.
+
+  **The pin (its predicate and scope specified in round 2, R2B-12).** `tests/test_run_tests.py` then pins that no
+  command line in deploy's documentation runs a bare `pytest tests/`. A command line is a line inside a fenced code
+  block, outside the runner's own section. Three choices make the pin pass on exactly the lines above:
+  - **The predicate.** Split the line with `shlex`, skip its leading `NAME=value` words, and match `pytest` or
+    `python -m pytest` whose positional argument is exactly `tests` or `tests/`.
+    - Skipping the assignments catches the quick start's `:82`, `:88` and `:94`, which begin with `NAME=value`. A
+      literal `pytest tests/` match misses them.
+    - Matching the positional argument exactly leaves the gitleaks lane's own commands alone (`docs/REFERENCE.md:994`,
+      `:995`, each naming a single test file).
+  - **The scope.** Markdown files outside `notes/` and `CHANGELOG.md`, with symlinks not followed, so `CLAUDE.md` is
+    not read a second time as `AGENTS.md`.
+    - Two dated records under `notes/` hold three more fenced lines: `notes/HARDCODED_VALUES_REFACTOR_PLAN.md:87`,
+      and `notes/THREAD_HANDOFF_PROCEDURE.md:143` and `:187` (inside handoff templates).
+    - They stay as history, as § 4.3 leaves canopy's dated notes.
+    - Before round 2 the scope was all of deploy's Markdown, so the pin would have failed at the conversion PR on
+      lines its list did not name (Lane A-2 C4, Lane A-1 #81 and X3).
+  - Prose that describes what CI runs, such as `docs/REFERENCE.md:989` and the quick start's `:47`, is not fenced
+    and stays.
+
+  The order (round 2, R2B-1): Q12's PR, S13a, lands first and closes the route (§ 8.2). In the same change it makes
+  these same commands set its opt-in, so none of them passes with every live test skipped before S14. S14 then
+  replaces them with the runner, as above.
 
 ---
 
@@ -1295,9 +1412,14 @@ HTTP 401, and authentication was all that stopped a training run (session memory
 
 ### 6.2 How the design rules it out: four properties
 
-1. **Every lane is hermetic unless it is named live, as on CI's runner (round 1, B3).**
+1. **Every lane is hermetic unless it is named live, as CI's `tests` job is (round 1, B3).**
    - deploy's spec keys the hermetic settings `"*"` (§ 4.5), so every discovered lane runs with the three service
      URLs at `http://127.0.0.1:9`. Only a variant has other settings, and the only variant is `tests-live`.
+   - Hermetic is what CI's `tests` job is, not what every CI job must be (round 2, R2B-11). A later CI job that
+     brings a stack up before its pytest would run locally against 127.0.0.1:9, so every live test would skip and
+     the lane would pass having tested nothing, which § 3.2 calls a vacuous pass.
+     - Round 2's census finds no such job today: none of deploy's jobs that run pytest starts a stack.
+     - § 6.4's new pin makes the PR that adds one decide, by naming the lane or by making it a variant.
    - Today `tests` is the only lane in deploy's `all` that runs `tests/`, but the property no longer rests on that.
      Round 1 ran the 0.10.1 engine on deploy's real workflows, with two jobs a later PR could add. A gating job that
      runs `pytest tests/` (`tests-py315`) landed in `all`, and a scheduled job that runs two live modules landed in
@@ -1322,7 +1444,9 @@ So by default, which here means deploy's shipped spec on 0.11.0:
 
 - no selection that names no live lane can reach :8050;
 - no environment variable can re-point one that does;
-- a lane that a later workflow adds is hermetic unless the spec gives it other settings by name;
+- a lane that a later workflow adds is hermetic unless the spec re-points one of the three variables by name. Keys
+  merge field by field (§ 3.3), so a name key added for a timeout, a check or another variable keeps the lane
+  hermetic (round 2, R2B-2);
 - a 0.10.x engine cannot run the spec at all, because the version guard exits 3 (§ 4.1).
 
 ### 6.3 The engine's tests that prove it (`dp` shape)
@@ -1350,7 +1474,9 @@ The fake pytest stub (`FAKE_DIAL`, a new opt-in key) does what the conftest fixt
 - the settings env applied before the user's environment;
 - `--failed` re-selecting a named-only lane;
 - `port_closed` reading a timeout as closed;
-- `lane_settings` applied by exact name only, its globs ignored.
+- `lane_settings` applied by exact name only, its globs ignored;
+- a name key replacing the glob's settings instead of merging with them (round 2, R2B-2);
+- the declared checks skipped when the probe prints no JSON (round 2, R2B-6).
 
 ### 6.4 deploy's own tests (`tests/test_run_tests.py`)
 
@@ -1364,16 +1490,31 @@ These pin the spec:
 - `tests-live` is named only, and its paths are publish-image.yml's `LIVE_MODULES`.
 - no module under `tests/` other than `constants.py` names a `localhost`, `127.0.0.1` or `[::1]` URL on port 8100,
   8201 or 8050 (round 1, B12).
+  - The host and port must be written together (`localhost:8050`, `127.0.0.1:8201`, `[::1]:8100`), with or without a
+    scheme.
+  - A looser reading, both on one line, would fail today on `test_compose_bind_posture_attestation.py:128`. That is a
+    docstring quoting `${BIND_HOST:-127.0.0.1}:8201:8200` (round 2, Lane A-2).
   - At `74a80119` only `constants.py:26-28` match.
   - A broader pin, on any `:8050`, would fail today on `test_compose_ws_origin_env_wired.py:85`. That test compares
     a compose hostname, `http://juniper-canopy:8050`, with a configuration default.
+- a discovered lane whose job starts a stack must be named, either by an exact-name `lane_settings` key or by being a
+  variant's base (round 2, R2B-11). A job starts a stack when a left-out step runs `docker compose up`, `make up` or
+  `scripts/wait_for_services.sh`.
+  - Such a lane passes locally having tested nothing under the hermetic settings, so the PR that adds the job decides
+    what it should do.
+  - At `74a80119` no job matches, so the pin passes today.
 
 ### 6.5 What this does not cover
 
 - **A bare `pytest tests/`** bypasses the runner and still drives a live stack. Making deploy's live modules opt-in in
-  `tests/conftest.py` itself closes that route. That is a separate deploy PR (Q12, accepted on 2026-11-30), now
-  scheduled as S13a, before deploy's conversion (§ 8.2). Until it lands, deploy's own documentation prescribes the
-  route, so the conversion PR retargets it (§ 4.7; round 1, B4).
+  `tests/conftest.py` itself closes that route. That is a separate deploy PR (Q12, accepted on 2026-11-30), scheduled
+  as S13a (§ 8.2).
+  - S13a lands before deploy's conversion, S14.
+  - In the same change it makes deploy's documented integration commands set its opt-in, so none of them passes with
+    every live test skipped in the time before S14.
+  - S14 then retargets those commands to the runner (§ 4.7; round 1, B4).
+  - Before round 2 this item said the conversion PR retargets the documentation "until it lands", which inverted the
+    order of the two PRs (R2B-1, Lane A-1 X9).
 - **A test that reaches a service by some route other than the three URLs.** The hermetic settings re-point only
   those three variables, and green CI does not rule such a test out. A test that contacts a service and skips when it
   is unreachable passes on CI's stack-less runner; that is exactly the `require_*` fixtures' pattern
@@ -1458,9 +1599,9 @@ it.
 
 § 7.2 compares what the engine lists and plans, and it cannot see what the engine does when it runs.
 - `--dry-run` returns before an `Engine` exists (0.10.1 `:3148`), so no step runs and no status is computed.
-- The export is not a git checkout, so `--changed` refuses (`changed_files()`, `:1813-1814`).
+- The export is not a git checkout, so `--changed` refuses (`changed_files()`, 0.10.1 `:1813-1814`).
 - `--failed` has no earlier run to read.
-- No summary.json is written (`write_summary()`, `:3260`).
+- No summary.json is written (`write_summary()`, 0.10.1 `:3260`).
 
 The 0.11.0 changes that act only there are these:
 - G3's `run_step()` branch and B1's 128+N reading;
@@ -1473,16 +1614,28 @@ A regression in any of them would pass § 7.2 and § 7.4 alike, and under ruling
 publish. So the leg runs, per repo R and per engine (0.10.1, and the candidate), into scratch directories under the
 session's `tmp/`:
 
-1. **Statuses and summary.json.** Every lane of R runs with `--python STUB --log-dir <scratch>/<engine>/runs`
-   (`--python`, 0.10.1 `:2829`; `--log-dir`, `:2841`).
+1. **Statuses and summary.json.** Every lane of R runs with `--python STUB --no-coverage --log-dir
+   <scratch>/<engine>/runs` (`--python`, 0.10.1 `:2829`; `--log-dir`, `:2841`).
    - STUB is an executable that answers `-m pytest` and `-m unittest` from a script, writing the output and the
      JUnit report a real run would. It never runs a test.
    - It hands every other invocation, the preflight's probe included, to the real interpreter.
+   - **Why `--no-coverage` (round 2, R2B-9).** A coverage floor written `python -m coverage report` also runs under
+     STUB, because the engine runs every `python` command with the selected interpreter (`resolve_program()`, 0.10.1
+     `:2215-2216`).
+     - STUB hands it to the real interpreter, which has no coverage data, so the floor would FAIL under both engines
+       and no coverage-gated job could PASS.
+     - With `--no-coverage` the gates are SKIPPED with the coverage gates' reason, and a job can reach PASS.
+     - The gates' own argv stay compared by § 7.2's `--dry-run <lane>` cases.
    - The scripted outcomes: exit 0; exit 1 with a failing report; exit 5; a code the workflow tolerates; a death by
      SIGABRT after a clean report; and a sleep past `--timeout 2`.
+   - **The SIGABRT case (round 2, R2B-5).** For a 0.10.x spec no rule accepts a signal death, because no 0.10.x step
+     tolerates 128 or more. So both engines report FAIL with 0.10.x's detail, `exit -6` (§ 3.1), and the case compares
+     IDENTICAL. Before round 2 that detail was unspecified, and a 0.11.0 that printed `exit 134` would have failed
+     its own leg on every repo.
    - The cases: `all`, `all optional`, each lane alone, one narrowed path, and one `-k nomatch`.
-   - Compared: the exit code, the result lines, and summary.json, with timings, stamps, run-directory paths and
-     `engine.version` masked.
+   - Compared: the exit code, the result lines, and summary.json. These are masked: timings, stamps, run-directory
+     paths, `engine.version`, and the `--log-dir` value in summary.json's recorded argv, which differs per engine by
+     design (round 2, R2B-9).
 2. **`--changed`.** R's export becomes a scratch git repository: one commit of the export, then one commit that
    touches one file under each lane's test paths. `--dry-run --changed --base <the first commit>` must print the same
    plan under both engines.
@@ -1519,7 +1672,7 @@ Each step is one work unit with its own verification.
 
 | Step | What | Verified by | Needs |
 |---|---|---|---|
-| S0 | 0.10.1 released, and juniper-data, juniper-harcot and juniper-cascor converted on it. In flight on 2026-11-30: the Release is cut and waits at its `pypi` gate (§ 1.5); juniper-data#555 and juniper-harcot#29 are open; cascor's conversion is built but not yet opened | its own proof | the Overtoad (in flight) |
+| S0 | 0.10.1 released, and juniper-data, juniper-harcot and juniper-cascor converted on it. In flight on 2026-11-30: the Release is cut and waits at its `pypi` gate (§ 1.5); juniper-data#555 and juniper-harcot#29 are open; cascor's conversion is built in a local worktree but not yet opened (§ 1.1) | its own proof | the Overtoad (in flight) |
 | S1 | API scaffolding (G21): `KW_ONLY` markers, public `Discovery` and `LaneStrategy`, `ENGINE_VERSION` in `__all__`, the exact-`__all__` test; § 7.5's run leg, built here so every later engine PR carries it | engine suite; equivalence and the run leg (no behavior change at all) | merge approval |
 | S2 | Environment and values: `unset_env` (G6); `variables`, `dockerfile_arg`, `workflow_env`, local labels (G5b) | suite (`wk`); equivalence | merge approval |
 | S3 | Exit rules and the report map: G3, G7 | suite (`cp`, `cs`); equivalence; canopy dry-run trial | merge approval |
@@ -1533,7 +1686,7 @@ Each step is one work unit with its own verification.
 | S11 | The Release; TestPyPI; § 7.4; the `pypi` gate; the published-wheel check | `publish-ci-tools.yml`; a 0.11.0 copy of `util/ad-hoc/2026-11-28_verify_ci_tools_0_10_0_published_wheel.py` | the Overtoad: the Release cut and the `pypi` gate |
 | S12 | The pin PRs, per § 9's ruling (under option B they can land before S11). Done on 2026-11-30 for the four converted siblings: juniper-recurrence#244, juniper-data-client#277, juniper-cascor-client#209 and juniper-cascor-worker#243 merged | each repo's CI | merge approvals (given) |
 | S13 | canopy's conversion (§ 4.1-4.4), pinned `>=0.11.0,<0.12.0` | its CI; its runner suite; a local `all` | merge approval |
-| S13a | Q12 (round 1, B4): deploy's live modules opt-in in `tests/conftest.py`, a separate deploy PR. It needs no engine release, so it can land any time, and it lands before S14. If it gates the live modules on a variable, `tests-live`'s settings (§ 4.5) and `Dockerfile.test`'s CMD set it | deploy's CI; a bare `pytest tests/` skips the live modules | merge approval |
+| S13a | Q12 (round 1, B4; revised in round 2, R2B-1): deploy's live modules opt-in in `tests/conftest.py`, a separate deploy PR. It needs no engine release and lands before S14. In the same change, every documented command that drives a stack sets the opt-in: `AGENTS.md:67-70`, `docs/REFERENCE.md:1017-1026` and `docs/testing/TESTING_QUICK_START.md:63-94`. Without that, each would pass with every live test skipped until S14 retargets it. The opt-in is set where a command that replaces the image's CMD still inherits it: `Dockerfile.test`'s `ENV`, or the compose `test-runner` service's `environment:` (`docker-compose.yml:1124`, whose `:1142-1144` already set the URLs). It is never set in the CMD alone, because the W1.11 smoke's step 5 replaces the CMD (`scripts/test_canopy_recurrence_smoke.sh:586`) and judges by pytest's exit status alone (`:587-590`). `tests-live`'s settings (§ 4.5) set it too | deploy's CI; a bare `pytest tests/` skips the live modules; each documented command, and the smoke's step 5, still runs them against a stack | merge approval |
 | S14 | deploy's conversion (§ 4.5-4.7), its documentation retargeted to the runner (§ 4.7) | its CI; § 6.4's tests | merge approval |
 | S15 | Later, each when its maintainers want it: cascor (`unset_env`, the kept JUnit check, the exclusion glob, `workflow_timeouts=True` with its long-running lane's settings timeout, `<lane>:<path>` in its epilog), the worker (`variables`), harcot (`siblings`); each raises its floor to 0.11.0 in that PR | each repo's CI | merge approvals |
 
@@ -1547,6 +1700,9 @@ S1-S7 can be grouped into four PRs: S1+S2, S3, S4+S5 and S6+S7 (Q1). Each engine
 0.10.1 on `main` until S9 bumps it.
 - So S3's canopy trial, S4's deploy trial and S8 copy the candidate spec into the session's `tmp/` with its floor
   lowered to `>=0.10.1`, and never commit that copy.
+- S3's canopy copy also drops § 4.1's `lane_settings` line (round 2, Lane A-1 X6). `rt.LaneSettings` and
+  `rt.playwright_browser` arrive with S4, so at S3 that line would fail at import. The ui-tests browser check is
+  then tried at S4 and S8. deploy's spec needs `rt.workflow_env` from S2, which lands before S4.
 - A dev version on `main` is not a way round the guard. `0.11.0.dev0` is outside juniper-ml's own `<0.11.0` pins under
   PEP 440 (round 1 checked with `packaging`). `test_ml_own_workflow_pins_admit_current` requires those pins to admit
   the current version (`tests/test_env_drift_check_drift.py:144`, `:157`).
@@ -1575,9 +1731,13 @@ The 11-27 handoff records 0.10.0's sequence, and 0.11.0 repeats it:
 
    It fires `publish-ci-tools.yml` (`release: published`, tag prefix `juniper-ci-tools-v`: `:68`, `:78`): build,
    TestPyPI, an install check, then the `pypi` environment gate, which the Overtoad approves. A waiting gate can expire
-   at day 30, so a handover states both dates. The day-30 limit rests on session memory
-   (`project_pypi_publish_workflow_dual_gate.md`). GitHub's documentation, read in round 1, states no limit on a
-   reviewer's approval; its 30-day figure is the wait timer's maximum.
+   at day 30, so a handover states both dates.
+   - GitHub's Actions limits page lists "Gate approval time | 30 days | A workflow may wait for up to 30 days on
+     environment approvals" (https://docs.github.com/en/actions/reference/limits, read 2026-11-30).
+   - On the same page, "Workflow run time" is 35 days per run, a period that includes the time spent waiting for
+     approval.
+   - Round 1 read only the deployment-environments page, whose 30 days is the wait timer's maximum. On that basis it
+     wrongly marked this fact as resting on session memory (round 2, Lane A-1 #106 and #107).
 5. **Then verify the published wheel, not a checkout.**
 
 The meta-package needs no co-change: its `[tools]` extra pins `juniper-ci-tools>=0.1.0` with no ceiling
@@ -1646,11 +1806,20 @@ All four merged on 2026-11-30, and round 1 read the widened lines at `f8536a1f`,
 `10376691`; `:59` at `721acef8`). juniper-cascor's conversion is built but not yet opened.
 
 The other `<0.10.0` pins in these repos are not engine pins, and stay as they are under every option.
-- They sit in docs jobs and screens, and in the coverage-gate steps of four of recurrence's package test jobs:
-  `ci-recurrence-app.yml:171`, `ci-recurrence-client.yml:157`, and `ci-recurrence-model.yml:164` and `:271`. Before
-  round 1 this list named only docs jobs and screens (Lane A #238).
-- Those four sit in lane jobs. There the 0.10.1 preflight treats a range that would downgrade the engine as `pinned`
-  and keeps it out of install commands (`_withheld()`, 0.10.1 `:643`), and 0.11.x keeps that rule.
+- They sit in docs jobs and screens, and in the coverage-gate steps of package test jobs.
+  - Four of recurrence's: `ci-recurrence-app.yml:171`, `ci-recurrence-client.yml:157`, and `ci-recurrence-model.yml:164`
+    and `:271`.
+  - Two of cascor's: `ci-cascor-model.yml:157` and `ci-protocol.yml:90` at `2519ffb4`. cascor's built conversion reads
+    both `test` jobs as lanes (its `util/run_tests.py:106`, `:210`, in the local worktree of § 1.1).
+  - Before round 1 this list named only docs jobs and screens (Lane A #238). Before round 2 it missed cascor's two
+    (Lane A-1 #114).
+- **How the engine meets them** (corrected in round 2, Lane A-1 #115). A `pip install` line inside a step that runs a
+  lane command is that step's install hint, not a lane requirement (`lane_from_job()`, 0.10.1 `:1216-1226`).
+  - `_withheld()` marks a range that would downgrade the engine as not offered (0.10.1 `:643`, applied at `:1221`).
+  - So neither the preflight nor any install command names these pins. The plan shows them only when the gate's own
+    program is missing, as an UNAVAILABLE hint ("not offered: …").
+  - Before round 2 this said the preflight reports them as `pinned`, which it does only for an Install step's pins.
+  - 0.11.x keeps both rules.
 - All of them already exclude 0.10.x, so whatever they do with a 0.10.x engine, they do with a 0.11.x one.
 
 ### 9.3 The options
@@ -1699,12 +1868,14 @@ only when the consumer needs the feature, and only after the wheel is on PyPI.
 B is also consistent with that ruling's substance. 0.11.0 is numbered for what it changes, and a widened 0.10.x spec
 claims only what § 7's proof establishes.
 - § 7.2 shows that 0.11.x lists and plans the spec byte for byte as 0.10.1 does.
-- § 7.5's run leg, with a stub interpreter, shows that it runs the spec the same way: the same statuses, exit codes,
-  `--changed` and `--failed` selections, and summary.json.
+- § 7.5's run leg, once S1 builds it, will show with a stub interpreter that 0.11.x runs the spec the same way: the
+  same statuses, exit codes, `--changed` and `--failed` selections, and summary.json. It does so with the coverage
+  gates SKIPPED, whose argv § 7.2 compares instead.
 - Neither runs a real test under 0.11.x; § 7.4's runner suites are the nearest check.
 
 Before round 1 this sentence said the proof shows that the spec "runs unchanged on 0.11.x", which § 7 as then written
-could not show (B6).
+could not show (B6). Before round 2 it said the run leg "shows" this, though the leg is specified, not built (Lane
+A-1 X7; § 13.8).
 
 B's one real cost is exposure. At publish, every widened repo's CI starts running 0.11.0's engine, but only inside its
 runner suite (fact 8). § 7.4 and § 7.5 exist to catch that before the gate.
@@ -1728,12 +1899,17 @@ conversions write `>=0.10.1,<0.12.0`. The four converted siblings widen their ce
 before 0.11.0's Release. A floor rises to 0.11.0 only in the PR whose spec first uses a 0.11.0 field. The same
 dialog merged this document as a proposal. § 10's questions were answered later the same day (§ 10).
 
-The ruling's record is that dialog, which lives in the asking session and in no repository. Round 1 could not read
-it; the PRs that followed are consistent with it (Lane A #239).
+The ruling's record is that dialog, which lives in no repository but in this host's Claude Code session transcript.
+- The file is `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/5a2fc6aa-b9a9-4103-8f06-c492985bd7c7.jsonl`.
+- Its record 3433, stamped 2026-11-30T09:44:04.761Z, answers the pin question "B: widen now (Recommended)".
+- The same answer merges this document "as a proposal".
+- Round 2 opened it (Lane A-1 #116). Round 1 had called the record unreadable (Lane A #239).
+
+The PRs that followed are consistent with it:
 - The four widenings merged on 2026-11-30: juniper-recurrence#244, juniper-data-client#277,
   juniper-cascor-client#209 and juniper-cascor-worker#243 (§ 9.2).
 - juniper-data#555 and juniper-harcot#29 are open, and each writes `>=0.10.1,<0.12.0`.
-- juniper-cascor's conversion is built but not yet opened.
+- juniper-cascor's conversion is built in a local worktree but not yet opened (§ 1.1).
 
 ---
 
@@ -1741,12 +1917,17 @@ it; the PRs that followed are consistent with it (Lane A #239).
 
 **Ruled 2026-11-30: all 13 recommended answers ACCEPTED** (the Overtoad, in an AskUserQuestion answered by
 10:07:30Z). The acceptance holds on one condition: § 11's two-lane review runs before any code.
-- The record is that dialog, which lives in the asking session and in no repository. This document records it from
-  the brief of the session that revised it.
+- The record is that dialog, in this host's Claude Code session transcript, not in a repository.
+  - The file is `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-twinkly-bubbling-gem/9d035f2c-a8ab-4087-9021-ab0e9801d325.jsonl`.
+  - Its record 467, stamped 2026-11-30T10:07:24.611Z, answers "Accept all 13 (Recommended)".
+  - That option reads "Build 0.11.0 on the design's recommended answers, after the § 11 two-lane review" (round 2,
+    Lane A-1 #118).
 - Round 1 of the review ran the same day (§ 13), and its corrections change no answer below. Q7's count of `security`
   lanes is corrected. Q12's PR is now scheduled, as its answer asks (S13a, § 8.2). Q6's predicate now names the
   `testsuite` element exactly (§ 3.1).
-- Round 2 is planned (§ 13).
+- Round 2 changes no answer either. Q12's PR, S13a, now also carries deploy's documented integration commands
+  (§ 8.2), and Q9's and Q10's behaviors are unchanged.
+- Round 3 is planned (§ 13).
 
 | # | Question | Recommended answer |
 |---|---|---|
@@ -1773,19 +1954,19 @@ it; the PRs that followed are consistent with it (Lane A #239).
 | The rc-capture grammar grows a reader per shape, and each one is new surface | Exact-shape recognition, refusal of everything else, a test per production, and mutants (§ 3.1) |
 | 0.10.1 lands with different internals than § 1.5 assumes | Every reference names the function; § 3.1, § 3.4 and § 3.6 are revised before their PRs if needed |
 | Under option B, a 0.11.0 regression reddens the widened repos' CI at publish | § 7.4 runs their runner suites against the TestPyPI wheel before the gate, with § 7.5's run leg; fact 8 bounds the impact to that one suite |
-| R1's three exceptions (§ 2) change how 0.10.x's own shapes are read | Each fixes a shape 0.10.x reads differently from CI, and round 1's census finds none in any workflow a 0.10.x spec reads. § 7.2 and § 7.5 compare every 0.10.x repo on each engine PR and before the gate, so a repo where one bites shows as a difference, never as a silent change |
+| R1's three exceptions (§ 2) change how 0.10.x's own shapes are read | Each fixes a shape 0.10.x reads differently from CI, and rounds 1 and 2 find none in any step a 0.10.x spec's lanes read. Round 2 narrowed exception 1 to errexit as the step's shell and `set` lines leave it, so it no longer refuses shapes CI and 0.10.1 agree on (R2B-3). § 7.2 and § 7.5 compare every 0.10.x repo on each engine PR and before the gate, so a repo where one bites shows as a difference for a reviewer to judge. The exceptions await the Overtoad's ratification (§ 13.13) |
 | The Playwright check probes the wrong executable: recent Playwright headless runs may use a separate headless shell | S8's trial checks it against canopy's pinned `playwright>=1.45` (`pyproject.toml:266`); the check WARNs rather than refuses on any probe error |
 | A port check misreads the port: a firewall that drops packets, or `localhost` resolving to IPv6 first | `create_connection` tries every address the name resolves to; a timeout reads as unknown (WARN), never as closed |
 | The public API grows by 10 names | The exact-`__all__` test; keyword-only fields; built-in checks only (Q7) |
 | deploy's safety rests on its spec | deploy's own tests pin the spec (§ 6.4); the engine's tests pin the mechanism (§ 6.3); every lane but a variant is hermetic by default, so a job a later workflow adds cannot drive a stack (`"*"`, § 4.5); bare pytest is named as uncovered and closed by Q12's PR (§ 6.5, S13a) |
-| Round 1's corrections are themselves wrong: the procedure (§ 4) calls the fix pass the least trustworthy part of a document | Round 2, briefed on those corrections alone (§ 13.4) |
+| A round's corrections are themselves wrong: the procedure (§ 4) calls the fix pass the least trustworthy part of a document | Each next round is briefed on the previous round's corrections alone. Round 2 found errors in round 1's (§ 13.9-13.10); round 3 is briefed on round 2's (§ 13.4) |
 
 **Cross-validation.** This is a high-stakes design, because it touches one other repo's safety and every repo's pins.
 Before it is treated as ratified, an independent two-lane review should check it, per
 `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`. The review should cover
 § 3.1's grammar, § 6's properties and § 9's facts. The Overtoad's acceptance of § 10's answers is conditioned on it
-running before any code. Round 1 ran on 2026-11-30, and its corrections are in this revision (§ 13). Round 2,
-briefed on those corrections, is planned.
+running before any code. Rounds 1 and 2 ran on 2026-11-30, and their corrections are in this revision (§ 13). Round
+3, briefed on round 2's corrections alone, is planned.
 
 ---
 
@@ -1816,7 +1997,10 @@ briefed on those corrections, is planned.
 
 This is the minimum record that § 7 of
 `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md` (the procedure) asks for,
-after round 1 of § 11's two-lane review, which ran on 2026-11-30.
+after rounds 1 and 2 of § 11's two-lane review, both run on 2026-11-30.
+- § 13.1-13.8 record round 1, corrected in place where round 2 found them wrong, each correction marked.
+- § 13.9-13.12 record round 2.
+- § 13.13 lists, in one place, what awaits the Overtoad.
 
 ### 13.1 Lanes, entry points and agents
 
@@ -1826,17 +2010,19 @@ after round 1 of § 11's two-lane review, which ran on 2026-11-30.
 | B, adversarial analysis of § 3.1, § 6 and § 7 | 1 | the design's text, then the 0.10.1 engine source it modifies, then execution | `lane_b/findings.txt`: 17 findings |
 | Reconciler (procedure § 5) | 1, the session that revised this document | each finding re-derived by a command or a `repo@sha path:line` read, never from the finding's own words | this revision and this section |
 
-The juniper-ml primary's gitignored `tmp/run-tests-conversions--twinkly-bubbling-gem/review-0-11-0/` holds the
-round's files: both lanes' outputs with their scripts (`lane_a/`, `lane_b/`), the reconciler's scripts and outputs
-(`reconciler_round1/`), and round 2's brief (`round2_brief.txt`).
+The juniper-ml primary's gitignored `tmp/run-tests-conversions--twinkly-bubbling-gem/review-0-11-0/` holds both
+rounds' files:
+- round 1: the lanes' outputs with their scripts (`lane_a/`, `lane_b/`), the reconciler's (`reconciler_round1/`) and
+  round 2's brief (`round2_brief.txt`);
+- round 2: the three agents' outputs (`round2_a1/`, `round2_a2/`, `round2_b/`), the reconciler's
+  (`reconciler_round2/`) and round 3's brief (`round3_brief.txt`).
 
 **Pool size.** Procedure § 3 puts this work in its high-criticality column: a document of record that gates a release,
 every repo's pins and one repo's safety.
 - Its uncertainty is medium at least, because the conclusions derive from measurement and several rest on one
   session.
 - That cell asks for 2 Lane A agents and 1-2 Lane B. Round 1 ran 1 agent per lane, which is below it.
-- Round 2 is planned. It should add a second Lane A entry point (git and PR history, or the raw evidence trees) as
-  well as the procedure § 4 brief on the corrections.
+- Round 2 met it, with two Lane A entry points and one Lane B (§ 13.9).
 
 ### 13.2 Instruments, and whether each could have produced a different answer
 
@@ -1855,7 +2041,8 @@ every repo's pins and one repo's safety.
   - Its experiments show both outcomes, for example a step with and without `set +e`.
 - **The reconciler** used these instruments:
   - B1: a child that calls `os.abort()`, under `subprocess.Popen` (`-6`) and under bash (`$?` and `PIPESTATUS[0]`,
-    134). The orchestrating session measured the same independently.
+    134). The orchestrating session's brief reported measuring the same independently. That is a process claim with
+    no artifact, which round 2 could not trace (Lane A-1 #136).
   - B2 and B7: a stand-in command with a scripted exit code, under `bash -e` and under
     `bash --noprofile --norc -eo pipefail`, each with a flip (with and without `set +e`). Also engine reads (0.10.1
     `:207`, `:1210`) and GitHub's `shell` table.
@@ -1863,8 +2050,9 @@ every repo's pins and one repo's safety.
     the reconciler's own builder and spec. The unmodified checkout is the flip (`all = unittest tests`).
   - B4: line reads of deploy's five documents at `74a80119`, and its tree (`CLAUDE.md` is mode `120000`).
   - B5 and Lane A #123: a census of `timeout-minutes` over every repo's workflows at round 1's shas, the open
-    conversions included. The orchestrating session read cascor's `:301` independently.
-  - B6: reads of the equivalence script, and of 0.10.1 `:1813-1814`, `:2829`, `:2841`, `:3148` and `:3260`.
+    conversions included. The orchestrating session's brief reported reading cascor's `:301` independently.
+  - B6: reads of the equivalence script, and of the engine (0.10.1 `:1813-1814`, `:2829`, `:2841`, `:3148` and
+    `:3260`).
   - Lane A #77 and #82: 0.10.0 and 0.10.1 source reads. #82 also needed `plan_job()`'s coverage rule.
   - The MINORs: source reads (B8 in pytest 9.0.3's own `junitxml.py`), censuses (B12, B15) and a `packaging` check
     (B14).
@@ -1875,25 +2063,37 @@ every repo's pins and one repo's safety.
   two `rc=$?` captures with no `set +e` (in juniper-ml's `docs-full-check.yml`, a workflow no lane reads), and
   canopy's 134.
 - **GitHub's documentation** (workflow syntax, read 2026-11-30) was fetched by a sub-agent and quoted verbatim, for
-  the `shell` table, the 360-minute job default, and the absence of a stated limit on a reviewer's approval.
+  the `shell` table and the 360-minute job default.
+  - It also supplied, wrongly, "the absence of a stated limit on a reviewer's approval". The sub-agent read only the
+    environment pages.
+  - Round 2 found the limit on GitHub's Actions limits page, "Gate approval time | 30 days" (§ 8.3; Lane A-1 #131).
+    The reconciler fetched that page itself.
 
 ### 13.3 Sample sizes
 
 - Lane A: 247 claims, of which 226 HOLDS, 1 MOVED, 11 DIFFERS, 4 NO ARTIFACT, 2 UNTRACEABLE and 3 STALE-BY-DESIGN.
 - Lane B: 17 findings, of which 0 BLOCKER, 6 MAJOR (B1-B6) and 11 MINOR (B7-B17).
 - The reconciler checked all 17 of Lane B's findings and all 21 of Lane A's non-HOLDS claims. It re-derived each one
-  except three, which no artifact it could open settles: #99 needs a cascor test run, GitHub's documentation does not
-  state #221, and #239's dialog is in no repository. B1 and B5 were also re-derived by the orchestrating session.
+  except three that it judged no artifact could settle: #99, #221 and #239. #99 needs a cascor test run.
+  - Round 2 settled the other two from artifacts round 1 had not opened (Lane A-1 #106, #116, #132).
+  - GitHub's Actions limits page states #221.
+  - #239's dialog is in this host's session transcript.
+- The orchestrating session's brief reported re-deriving B1 and B5 as well.
 - The censuses read the workflows of 10 repos at round 1's shas and of 2 PR heads: 130 workflow files fetched, plus
   juniper-ml's own. B12 read the 44 Python files in deploy's `tests/` (40 `test_*.py` modules).
 - Each experiment ran once, on one host.
 
 ### 13.4 Iterations
 
-There has been one round. It produced 44 corrections, all of which `round2_brief.txt` lists, each with its section.
-Each MAJOR changed a mechanism the design specifies, so procedure § 4 requires a second round. The brief puts it as
-"these 44 changes were made in response to round 1; find what they broke", and round 2 should run on this revision
-before any 0.11.0 code.
+There have been two rounds (iterations = 2).
+- **Round 1** produced 44 corrections, all of which `round2_brief.txt` lists, each with its section. Its brief puts
+  procedure § 4's charge as "These 44 changes were made in response to round 1. Find what they broke." Before round 2
+  this paragraph quoted it in a lower-case paraphrase (Lane A-1 #135).
+- **Round 2** ran on those corrections (§ 13.9) and produced 36 more. It found real defects in them, two of them
+  MAJOR: R2B-1 and R2B-2.
+- **Round 3** is required, because round 2 changed mechanisms the design specifies, among them the `lane_settings`
+  merge, B2's errexit model, a variant's coverage and S13a's scope. `round3_brief.txt` lists round 2's corrections
+  only, and round 3 should run on this revision before any 0.11.0 code.
 
 ### 13.5 Dispositions
 
@@ -1921,9 +2121,9 @@ before any 0.11.0 code.
 | #5 | STALE-BY-DESIGN | `gh`: juniper-data#555 and juniper-harcot#29 open | FIXED (§ 1.1) |
 | #22 | DIFFERS | the four runner suites, at the header's shas and at `main` | FIXED (§ 2 R2) |
 | #42 | DIFFERS | 0.10.1 `:3016-3017`, `:3035` | FIXED (§ 3.1) |
-| #77 | DIFFERS (mechanism) | 0.10.0 `:1754-1761`; 0.10.1 `:2128-2149` | FIXED (§ 3.3 Problem and (c), engine table, tests): the new checks run on every path out of `check()`, not "after the requirement probe" |
+| #77 | DIFFERS (mechanism) | 0.10.0 `:1754-1761`; 0.10.1 `:2128-2175` (round 2: round 1 stopped at `:2149` and missed the exit at `:2155`) | FIXED (§ 3.3 Problem and (c), engine table, tests): the new checks run on every path out of `check()`, not "after the requirement probe" |
 | #81 | DIFFERS | 0.10.0 `:190`; 0.10.1 `:195` | FIXED (§ 3.3 a) |
-| #82 | DIFFERS (mechanism) | 0.10.0 `:1884-1889`; 0.10.1 `:2269-2274`, `:2304` | FIXED (§ 3.3 b; § 4.5; § 4.6): paths are appended, and the drop skips the coverage options' values, a case narrowing never meets |
+| #82 | DIFFERS (mechanism) | 0.10.0 `:1884-1889`; 0.10.1 `:2267-2268` (the drop), `:2272` (the return), `:2304` (round 2 corrected round 1's `:2269-2274`; Lane A-1 #134) | FIXED (§ 3.3 b; § 4.5; § 4.6): paths are appended. Round 1 had the drop skip the coverage options' values; round 2 replaced that with a variant run coverage-off (R2B-8) |
 | #85 | UNTRACEABLE | the idiom, with a stand-in for an absent `ss` | FIXED (§ 3.3 c): marked as resting on the survey and session memory; the mechanism is shown |
 | #99 | UNTRACEABLE | not re-derived: it needs a cascor test run | FIXED (§ 3.5): the count marked as resting on session memory |
 | #121 | NO ARTIFACT | GitHub's workflow syntax, `jobs.<job_id>.timeout-minutes` | FIXED (§ 3.7): re-cited |
@@ -1932,11 +2132,11 @@ before any 0.11.0 code.
 | #174 | MOVED | deploy@`b4fc8b41` `pyproject.toml`: 28 lines, one table | FIXED (§ 4.5) |
 | #190 | DIFFERS | deploy@`b4fc8b41` `docs/REFERENCE.md` headings | FIXED (§ 4.7) |
 | #203 | NO ARTIFACT | with B12 | FIXED (§ 6.5) |
-| #221 | NO ARTIFACT | GitHub's documentation states no limit on a reviewer's approval | FIXED (§ 8.3): marked as resting on session memory |
+| #221 | NO ARTIFACT | round 1: GitHub's environment pages state no limit on a reviewer's approval. Round 2: the Actions limits page does, a "Gate approval time" of 30 days | FIXED (§ 8.3): round 1 marked it as resting on session memory, wrongly; round 2 re-cited it to GitHub (Lane A-1 #106) |
 | #229 | DIFFERS | cascor-client's tree at `b947e9e5` and `a6a182ff`: no lock file | FIXED (§ 9.1) |
 | #237 | STALE-BY-DESIGN | `gh` PR states; `util/run_tests.py` at both PR heads | FIXED (§ 9.2) |
 | #238 | DIFFERS | recurrence@`1c80acf6`'s four coverage-gate lines | FIXED (§ 9.2) |
-| #239 | NO ARTIFACT | the dialog is in no repository | FIXED (§ 9.4): marked as resting on the asking session's dialog; the consistent PRs are listed |
+| #239 | NO ARTIFACT | round 1: the dialog is in no repository. Round 2: it is in this host's session transcript `5a2fc6aa-….jsonl`, record 3433 | FIXED (§ 9.4): round 1 marked it as resting on the dialog; round 2 cited the transcript (Lane A-1 #116) |
 | #240 | STALE-BY-DESIGN | `gh`: the four PRs merged on 2026-11-30 | FIXED (§ 9.4; § 8.2 S12) |
 | #242 | DIFFERS | census: six `security` jobs, and deploy's `gitleaks` job | FIXED (§ 10 Q7) |
 
@@ -1948,8 +2148,9 @@ Lane A's notes on claims it graded HOLDS were applied as well:
 
 Nothing is UNCONFIRMED, REJECTED or OPEN.
 - Each of Lane B's findings re-derived.
-- Of Lane A's 21, three could not be re-derived from an artifact: #99, #221 and #239. Their text is now marked as
-  resting on memory or on a dialog.
+- Of Lane A's 21, round 1 could not re-derive three from an artifact: #99, #221 and #239.
+  - Round 2 re-derived #221 and #239 from artifacts round 1 had not opened (§ 13.10).
+  - #99 still rests on memory.
 - #85's mechanism was shown, and its observation marked.
 
 ### 13.6 Measurement disputes and interpretation disputes
@@ -1968,10 +2169,8 @@ Nothing is UNCONFIRMED, REJECTED or OPEN.
   the canopy and deploy citations and on § 6.2's property 4.
 - **Departures from a lane's proposed fix:** three, all recorded in § 13.5. B2's check sits in `lane_from_job()`,
   B12's pin is narrower, and B14 rejects the dev version. None disputes a measurement.
-- **One judgment for the Overtoad to see.** R1 now carries three deliberate exceptions (§ 2).
-  - They fix shapes that 0.10.x reads differently from CI.
-  - Round 1 finds none in any workflow a 0.10.x spec reads, so ruling B's premise holds for every repo today.
-  - The alternative applies B1 and B2 to 0.11.0's new shapes alone, and leaves 0.10.x's mismatches in place.
+- **One judgment for the Overtoad to see:** R1's three deliberate exceptions. Round 2 debated them, and § 13.13 now
+  carries the decision with round 2's amendment.
 
 ### 13.8 What the evidence cannot support
 
@@ -1986,8 +2185,181 @@ Nothing is UNCONFIRMED, REJECTED or OPEN.
 - Lane A did no real test run, so cascor's six tests (§ 3.5), canopy's exit 134 and any live-service effect are
   unmeasured. The reconciler ran no test either.
 - Every measurement ran once, on one Linux host.
-- The rulings of 2026-11-30 (§ 9.4, § 10) are recorded from dialogs that live in the asking sessions, not from an
-  artifact a reviewer can open.
+- The rulings of 2026-11-30 (§ 9.4, § 10) live in this host's Claude Code session transcripts. A reviewer on this
+  host can open them, as round 2 did, but they are in no repository and on no other machine. Before round 2 this
+  line said no reviewer could open them (Lane A-1 #133).
 - § 7.5's run leg is specified, not built. Until S1 builds it, § 7 proves only what § 7.2 proves.
-- Round 1's own corrections are unreviewed. Procedure § 4 calls the fix pass the least trustworthy part of a document,
-  and round 2 exists for it.
+- Round 1's corrections were reviewed by round 2 (§ 13.9-13.11). Round 2's own corrections are not yet reviewed, and
+  round 3 exists for them.
+
+### 13.9 Round 2: lanes, entry points, instruments and sample sizes
+
+Round 2 ran on 2026-11-30 against juniper-ml#2737's head `9b1be5e8`, round 1's revision. Following procedure § 4, it
+was briefed on round 1's 44 corrections alone (`round2_brief.txt`). It used three agents, one per entry point, and the
+reconciler.
+
+| Lane | Agents | Entry point | Output and counts |
+|---|---|---|---|
+| A, entry point 1 | 1 | the corrections' new citations, each traced to its artifact | `round2_a1/findings.txt`: 136 checked, of which 120 HOLDS, 2 MOVED, 13 DIFFERS and 1 UNTRACEABLE; and 11 contradictions (X1-X11) |
+| A, entry point 2 | 1 | the raw workflow trees, the engine source, and git and PR history, not the design's text. Its four censuses were written before the brief or the design was opened | `round2_a2/findings.txt`: 53 graded, of which 45 HOLDS, 5 DIFFERS, 1 NO ARTIFACT and 2 UNTRACEABLE; and 6 observations (O1-O6) |
+| B, adversarial | 1 | the corrections' diff, then the 0.10.1 engine, then execution. It attacked the mechanism corrections C1-C7, C21, C23 and C38, with an opposing brief for C38 | `round2_b/findings.txt`: 12 findings, of which 0 BLOCKER, 2 MAJOR (R2B-1, R2B-2) and 10 MINOR (R2B-3 to R2B-12); and the C38 debate |
+| Reconciler (procedure § 5) | 1, the session that revised this document | every single-lane finding re-derived by a command or a read before any action | this revision; `reconciler_round2/` |
+
+**Instruments, and whether each could have produced a different answer:**
+- **Lane A-1**:
+  - line reads at each cited sha;
+  - bash probes, each with a flip (with and without `set +e`, with and without an `echo` between command and capture);
+  - a fake canopy on 0.10.1, with three variants of its unit step;
+  - this host's two session transcripts, and GitHub's Actions limits page.
+- **Lane A-2**:
+  - four censuses: rc captures, `timeout-minutes`, deploy's live reach, and the engine's return-code and environment
+    sites;
+  - each cross-checked by a second instrument and by planted cases, all of which it found: 20 of 20, 2 of 2, 3 of 3,
+    and 9 of 9 (5 environment and 4 return-code shapes);
+  - the 0.10.1 engine's own `discover()` on deploy's real workflows, with a canopy control that raises.
+- **Lane B**:
+  - the real 0.10.1 engine on fake checkouts, and on data-client's real spec, with stub interpreters;
+  - GNU bash 5.3.9, and pytest 9.0.3 with pytest-cov 7.1.0;
+  - a model of § 3.3's text for R2B-2 and R2B-10, since 0.11.0 is unbuilt.
+- **The reconciler**:
+  - line reads of the engine and of the fetched sibling files at round 1's shas and the PR heads;
+  - bash, and the 0.10.1 engine's own `_quiet_line()`, `_parts()` and `shell_need()`;
+  - this host's `/bin/sh`, and pytest-cov's `--cov` definition;
+  - GitHub's Actions limits page, which it fetched;
+  - the two transcripts, read only for their answer records;
+  - the local cascor conversion, read-only.
+- Each census could report a finding, and each did: `check()`'s fourth early exit; fenced `pytest tests/` lines in
+  seven files, five of them outside `notes/`; and two dead captures in juniper-ml's own CI (§ 13.12).
+
+**Sample sizes.**
+- Lane B read 154 workflow files and Lane A-2 138, each at round 1's shas plus the two PR heads.
+- Lane A-2 counted 61 lane jobs and read deploy's 44 test files.
+- The engine is the 3,263-line 0.10.1 file.
+- Each experiment ran once, on one Linux host.
+
+**Iterations:** 2 (§ 13.4).
+
+### 13.10 Round 2: dispositions
+
+Three findings were reported by two or three lanes independently, and count as confirmed: `check()`'s missing exit,
+S13a's ordering, and the unspecified FAIL detail of a signal death. The reconciler re-derived every single-lane finding
+before acting on it. "Re-derived by" names how. A section name means FIXED there.
+
+| Finding | Lanes | Kind | Re-derived by | Disposition |
+|---|---|---|---|---|
+| R2B-1 | B; A-1 X9 on the order | MAJOR | deploy@`74a80119`: `scripts/test_canopy_recurrence_smoke.sh:585-590` (step 5 replaces the CMD and judges by exit status); `docker-compose.yml:1124`, `:1142-1144`; `Dockerfile.test:93` (a CMD, no `ENV`) | FIXED (§ 8.2 S13a; § 6.5; § 4.7; § 10): S13a carries the documented commands and sets its opt-in where a command that replaces the CMD inherits it |
+| R2B-2 | B | MAJOR | § 3.3's round-1 text: a lane "takes the settings of its own name's key" | FIXED (§ 3.3 Keys and tests; § 6.2; § 6.3): keys merge field by field |
+| R2B-3 | B; A-2 O2 | MINOR | bash: `bash -l`, `set +o errexit` and `set +eu` each reach the capture | FIXED (§ 3.1; § 2 R1): B2 models errexit from the step's shell and its `set` lines |
+| R2B-4 | B | MINOR | 0.10.1 `_quiet_line()` and `_parts()` on a subshell `( set +e )` and on an or-list that ends in `set +e`; bash | FIXED (§ 3.1, a logical-line rule; tests; mutant) |
+| R2B-5 | B; A-1 X8; A-2 O5 | MINOR | 0.10.1 `:2604` (`exit {rc}`) | FIXED (§ 3.1 Running and tests; § 2 R1; § 7.5): an unaccepted death keeps `exit -N` |
+| R2B-6 | B; A-1 #56, X4; A-2 C21 | MINOR | 0.10.1 `check()` exits at `:2133`, `:2141`, `:2149`, `:2155`, `:2175` | FIXED (§ 3.3 c and tests; § 6.3; § 13.5 #77) |
+| R2B-7 | B | MINOR | pytest-cov's `--cov` takes an optional value (`nargs='?'`) | FIXED by R2B-8's fix (§ 3.3 b): a variant drops `--cov` |
+| R2B-8 | B | MINOR | data-client@`65da1d52` ci.yml `:269`, `:283`, `:302`; 0.10.1 `:2304` | FIXED (§ 3.3 b and tests): a variant runs coverage-off |
+| R2B-9 | B | MINOR | 0.10.1 `resolve_program()` `:2215-2216` | FIXED (§ 7.5; § 9.4): `--no-coverage` in the leg; `--log-dir` masked |
+| R2B-10 | B | MINOR | § 3.3's round-1 text | FIXED (§ 3.3 Keys and tests): every matching key merges; a key naming a variant is refused; a strategy's own settings come first |
+| R2B-11 | B; the census also A-2's | MINOR | deploy@`74a80119` workflows: no step starts a stack | FIXED (§ 6.2; § 6.4): a stack-starting lane must be named |
+| R2B-12 | B; A-1 #81, X3; A-2 C4 | MINOR | deploy@`74a80119` `notes/HARDCODED_VALUES_REFACTOR_PLAN.md:87`, `notes/THREAD_HANDOFF_PROCEDURE.md:143`, `:187` | FIXED (§ 4.7): the pin's predicate and scope |
+| C38 debate | B | judgment | the R1 census, rebuilt by A-2 | FIXED (amendment a: § 3.1, § 2); OPEN for the Overtoad (amendment b: § 13.13) |
+| C38 wording | A-2 | DIFFERS | juniper-ml `docs-full-check.yml:139`, `:247`, `:264`, `:383` (unittest) and `:201`, `:319` | FIXED (§ 2 R1): the census's scope is a step a lane reads |
+| § 4.5 vs § 6.5 | A-2 | DIFFERS | deploy `tests/test_availability.py:20`, `:38` | FIXED (§ 4.5) |
+| R2 completeness | A-2; A-1 X10 | DIFFERS | juniper-ml `tests/test_run_tests.py:144`; data#555 `:373`, `:378`; harcot#29 `:315`, `:320` | FIXED (§ 2 R2) |
+| C40 | A-2 NO ARTIFACT; A-1 #118 found it | NO ARTIFACT | transcript `9d035f2c-….jsonl`, record 467 | FIXED (§ 10): cited |
+| C18 | A-2 UNTRACEABLE; A-1 #7 found it | UNTRACEABLE | the local cascor worktree's `util/run_tests.py:74` | FIXED (§ 1.1; § 8.2 S0; § 9.4): cited |
+| C25 | A-2 | UNTRACEABLE | not re-derived: it needs a cascor test run | No change: § 3.5 already marks it as resting on memory |
+| pin adjacency | A-2 | caveat | deploy `tests/test_compose_bind_posture_attestation.py:128` | FIXED (§ 6.4) |
+| O1 | A-2 | observation | juniper-ml `docs-full-check.yml:153-155`, `:200-201`, `:283-285`, `:318-319`; bash | OUT OF SCOPE (§ 13.12) |
+| O3 | A-2 | observation | recurrence@`f8536a1f` `sequence-safety.yml:150` | FIXED (§ 3.1): a trailing comment is allowed |
+| O4 | A-2 | observation | 0.10.1 `:1429`, `lane_from_job()`'s only caller | FIXED (§ 3.7) |
+| O6 | A-2 | observation | 0.10.1 `:2016-2018` and § 3.3's text | FIXED (§ 3.3 a and tests) |
+| #4, X11 | A-1 | DIFFERS | the corrections' bare 0.10.1 lines | FIXED (header; § 1.5; § 3.1; § 3.3 c; § 3.11; § 7.5; § 13.2) |
+| #31 | A-1 | DIFFERS | 0.10.1 `shell_need()` on the nested block's line | FIXED (§ 3.1) |
+| #91 | A-1 | DIFFERS | canopy@`16cba617` `security-scan.yml:27` | FIXED (§ 4.4) |
+| #101 | A-1 | MOVED | `main`'s test file, `:1167` | FIXED (§ 1.5) |
+| #106, #107, #131, X1 | A-1 | DIFFERS | GitHub's Actions limits page | FIXED (§ 8.3; § 13.2; § 13.3; § 13.5) |
+| #114, #115, X5 | A-1 | DIFFERS | cascor@`2519ffb4` `ci-cascor-model.yml:157`, `ci-protocol.yml:90`; 0.10.1 `:1216-1226` | FIXED (§ 9.2) |
+| #116, #132, #133, X2 | A-1 | DIFFERS | transcript `5a2fc6aa-….jsonl`, record 3433 | FIXED (§ 9.4; § 13.3; § 13.5; § 13.8) |
+| #134 | A-1 | MOVED | 0.10.1 `:2267-2268`, `:2272` | FIXED (§ 13.5) |
+| #135 | A-1 | DIFFERS | `round2_brief.txt:15` | FIXED (§ 13.4) |
+| #136 | A-1 | UNTRACEABLE | a process claim | FIXED (§ 13.2; § 13.3): attributed to the orchestrator's brief |
+| X6 | A-1 | contradiction | § 4.1's spec against § 8.2's steps | FIXED (§ 8.2) |
+| X7 | A-1 | contradiction | § 9.4 against § 13.8 | FIXED (§ 9.4) |
+
+Nothing is UNCONFIRMED or REJECTED. One item is OPEN for the Overtoad: the ratification (§ 13.13).
+
+### 13.11 Round 2: dissent, choices, and what the evidence cannot support
+
+**The C38 debate (Lane B, both sides argued on one census).**
+- *Against the exceptions:*
+  - they buy nothing measurable today;
+  - they cost R1 its mechanical criterion, under which any 0.10.1-to-0.11.0 difference is a bug;
+  - exception 1 over-refused (R2B-3);
+  - they postdate rulings made on an absolute R1.
+- *For them:*
+  - each closes a measured mismatch with CI, in the direction the runner exists to prevent;
+  - restricting them to 0.11.0's own shapes would make one hazard two rules;
+  - B1 cannot be restricted at all;
+  - their cost today is nil.
+- *Verdict*, Lane B's and adopted: keep them, with two amendments. (a) B2 models errexit (§ 3.1). (b) The Overtoad
+  ratifies the exceptions (§ 13.13).
+- The case against stays recorded here, as unresolved, until that ratification.
+
+**Choices the reconciler made among a finding's options:**
+- **R2B-1**: S13a carries the documented commands. Its other option, landing S13a together with S14, would leave
+  the bare route open until 0.11.0 is on PyPI, and Q12's accepted answer makes S13a a separate PR. § 13.13 lists it.
+- **R2B-2 and R2B-10**: every matching key merges, rather than "the first glob, then the name". So no glob is ever
+  shadowed, and R4 needs no dead-key rule.
+- **R2B-3**: errexit is modeled, rather than keeping the over-refusal and saying so.
+- **R2B-7 and R2B-8**: a variant runs coverage-off (R2B-8's fix), which also removes R2B-7's case. Putting the paths
+  first is then unnecessary.
+- **R2B-9**: the leg runs with `--no-coverage`, rather than with a STUB that writes coverage data.
+- **R2B-11**: a § 6.4 pin forces a decision, rather than a change to `"*"`.
+- **R2B-12**: `notes/` is out of the pin's scope, rather than retargeting dated records.
+
+**Between the lanes.** There was no contradiction about a measurement. Lane A-2 graded C40 NO ARTIFACT and C18
+UNTRACEABLE; Lane A-1 found both artifacts, and the reconciler opened them.
+
+**What round 2's evidence cannot support:**
+- Nothing of 0.11.0 is built. R2B-2 and R2B-10 rest on a model of § 3.3's text, and every round-2 correction is argued
+  against 0.10.1's code.
+- § 7.5's `--changed` leg was not exercised; no lane made scratch commits.
+- S13a's opt-in is not chosen yet. Its interplay with the smoke script and the test image is argued from the files,
+  not run.
+- No deploy or canopy test ran, and there was no macOS runner, Playwright probe or real Python 3.12 abort.
+- The dialogs' record lives only in this host's transcripts.
+- Each measurement ran once, on one host.
+- Round 2's corrections are unreviewed; round 3 exists for them.
+
+### 13.12 Out of scope: a juniper-ml CI defect round 2 found
+
+This is not this design's to fix. It is noted here for a separate juniper-ml fix.
+- **The defect.** juniper-ml's `.github/workflows/docs-full-check.yml` job `full-validation` captures exit codes with
+  `rc=$?` at `:201` and `:319`, with no `set +e`. The steps run under the default `bash -e {0}`, and their
+  `set -uo pipefail` (`:155`, `:285`) leaves errexit on.
+- **The consequence.** The first failing consumer subshell (`:200`, and the one closing at `:318`) ends the step
+  before its `rc=$?` runs. So the thresholds `DOWNSTREAM_FAIL_THRESHOLD` (`:153`, checked at `:219`) and
+  `DOWNSTREAM_CI_TOOLS_FAIL_THRESHOLD` (`:283`, checked at `:337`) never apply, and one failing consumer fails the
+  job.
+- **The evidence.** Lane A-2 reproduced this with a planted script. The reconciler reproduced the mechanism in bash:
+  under `bash -e` with `set -uo pipefail`, a failing subshell ends the step with 1 before the capture.
+- **Its relation to this design.** It is B2's mechanism in a real workflow. No lane reads the workflow, so the
+  engine never meets it, and R1's census scope excludes it (§ 2).
+
+### 13.13 For the Overtoad
+
+These are the decisions this design now awaits, in one place:
+1. **Ratify R1's three exceptions, as amended** (§ 2; the debate in § 13.11).
+   - B1's 128+N reading, with an unaccepted death's detail kept as `exit -N`.
+   - B2's errexit rule, which now reads the step's shell and accepts `set +o errexit` and `+` flag groups.
+   - B7's next-line rule.
+   - They postdate ruling B. Rounds 1 and 2 find none of them in any step a 0.10.x spec's lanes read today.
+   - The alternative applies B1 and B2 to 0.11.0's new shapes alone, and keeps 0.10.x's mismatches with CI.
+2. **Two public-API additions.**
+   - `RepoSpec.workflow_timeouts` (§ 3.7).
+   - Glob keys in `lane_settings` (§ 3.3). Round 2 made keys merge field by field: every matching glob, then the
+     lane's own name, a later key winning per variable.
+3. **New from round 2: S13a's scope.** Q12's deploy PR now also changes deploy's documented integration commands, and
+   its test image or compose file (§ 8.2). That lets it land before S14 without those commands passing with every live
+   test skipped. The alternative is to land S13a together with S14, which leaves the bare `pytest tests/` route open
+   until 0.11.0 is on PyPI.
+4. **New from round 2: a separate juniper-ml fix**, for `docs-full-check.yml`'s dead captures (§ 13.12): whether, and
+   when, to schedule it.
