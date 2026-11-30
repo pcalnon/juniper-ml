@@ -490,6 +490,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     (24 restoring one fixed site, 3 of the drop-and-close entry's re-expressed on the new code), and
     each is killed by a test it names, on Python 3.12 and 3.13.
 
+- **A task of one round no longer counts toward the next** (ruling 50 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Port cascor's fix now",
+  2026-11-30; a validator of the flood-4 juniper-ml docs carrier had reported it on 2026-11-07, and no
+  ruling covered it until then). `WorkerCoordinator.submit_tasks` cleared `_results` and
+  `_completed_task_ids` at a round's start but neither `_pending_tasks` nor `_unassigned_tasks`, and
+  `submit_result` checked neither a task's `completed` flag nor its `round_id`. Unless `cancel_round()`
+  ran between two rounds:
+  - the result of a task still running when the next round began, sent by the worker that held it, was
+    accepted into the new round and could complete it with the previous round's value;
+  - a late copy of a finished task's result, sent by its worker after the next round began, was accepted
+    into the new round. It could complete that round with the old value, and its `complete_task` cleared
+    the worker's in-flight task of the new round in the registry;
+  - a round abandoned with tasks still undispatched (`collect_results` stops waiting at once when no
+    worker is connected) left them on the queue, so they went out first in the next round and their
+    results counted toward it;
+  - `pending_tasks_count()`, the pending-tasks gauge's source, counted every task of every round.
+
+  Every release that ships the coordinator has it, 0.2.0 through 0.7.2. Now `submit_tasks` drops the
+  previous round's tasks, finished or not, and releases each worker that still held an unfinished one
+  with `complete_task(..., success=False)` (the task was abandoned at the boundary, not completed), and `submit_result` refuses a task whose `round_id` is not the current round's (`Result
+  for stale-round task`), as juniper-cascor's own coordinator has since its 0.8.0. A late copy is then
+  `Result for unknown task`. `pending_tasks_count()` counts the current round's tasks, completed ones
+  included, and its docstring now says so; so do the pending-tasks gauge's HELP text, `workers/metrics.py`'s
+  module docstring and `WorkerRegistryCollector`'s, which said "in-flight".
+  - **Unchanged.** `cancel_round()` still drops the round without releasing the workers that held its
+    tasks; juniper-cascor's copy releases them (also its 0.8.0). The duplicate check, the ownership
+    checks and their order are as before, with the round check between the task lookup and ownership,
+    where juniper-cascor has it.
+  - **Not ported.** juniper-cascor's `get_next_assignment` refuses a busy worker (its 0.6.0); this one still
+    ignores `assign_task`'s `False`. A worker released at a round boundary while still computing can therefore be
+    handed two tasks of the new round: one on its next heartbeat, and one by the dispatch that follows its late,
+    refused result.
+  - **Tests**: `tests/test_coordinator_round_boundary.py` (10 tests). Five follow juniper-cascor's own
+    (the prior-round clear, the release, idle workers left alone, the stale-result refusal and the
+    lingering-task defense), four are the routes of juniper-ml's
+    `util/ad-hoc/2026-11-29_flood4_s19_coordinator_stale_round_probe.py`, which reproduced the defect on
+    `main`, and one is a control of the duplicate check. Against the previous `coordinator.py` 7 of
+    them fail; the other 3 are controls: idle workers and finished tasks are not released,
+    `cancel_round()` between rounds still refuses a late copy, and a duplicate within the round is
+    still refused.
+
+- **`control_stream._check_handshake_gates`'s docstring says when the pre-accept close codes reach
+  uvicorn's log** (ruling 52 in section 8 of the same record). It said they "survive in uvicorn's own
+  logging", with no condition. Below `--log-level trace` uvicorn logs a pre-accept close only as
+  `"WebSocket <path>" 403`, in each of its three WebSocket implementations (the two `websockets` ones
+  add the library's `connection rejected (403 Forbidden)`), with neither the code nor the reason; at
+  trace, its `MessageLoggerMiddleware` logs every ASGI message on `uvicorn.asgi`, the `websocket.close`
+  with its code and reason among them (read in uvicorn 0.49.0 and 0.46.0). The third of the docstring's
+  "Three reasons this stays as it is" is now the posture's cost, stated with that condition, not a
+  reason for it. No code changed.
+
 ## [0.7.2] - 2026-11-08
 
 ### Fixed
