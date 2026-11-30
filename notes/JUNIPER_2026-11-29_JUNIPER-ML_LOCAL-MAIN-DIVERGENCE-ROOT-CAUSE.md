@@ -3,7 +3,7 @@
 **Project**: juniper-ml
 **Date**: 2026-11-29 (the events; times below are CST, UTC-6)
 **Author**: Paul Calnon (analysis authored via Claude Code)
-**Status**: tool, hooks and tests landed; the three steps in [section 6](#6-the-overtoads-steps) are the Overtoad's to run
+**Status**: tool, hooks and tests landed (juniper-ml#2717); the Overtoad ran the steps in [section 6](#6-the-overtoads-steps) in juniper-ml and juniper-harcot on 2026-11-30, and the rollout to every checkout is that section's last paragraph
 
 ---
 
@@ -96,7 +96,7 @@ Which hooks git 2.53.0 runs, measured on throwaway repositories:
 
 ## 5. Fixes
 
-All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (47 tests) replays both halves of the incident.
+All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) replays both halves of the incident.
 
 - **`util/local_main_sync.py status`** (read-only, the default) fetches origin's `main` and reports a diverged
   `main`. It lists each local-only commit: `+` for a change `origin/main` lacks, `=` for one a pull request already
@@ -138,9 +138,15 @@ from any checkout of current `main`, with `--repo` naming the primary.
 3. `python3 util/local_main_sync.py guard --apply`: installs the hooks and the two settings.
 
 The tool takes any repository with an `origin/main` (`--repo`), so the same guard fits the other Juniper checkouts.
-It matters most in juniper-harcot, where no server-side rule refuses a direct push to `main` (section 2). There the
-local guard would be the only one. Whether to install it there is the Overtoad's call, since a direct push to
-harcot's `main` is not refused today.
+It matters most in juniper-harcot, where no server-side rule refuses a direct push to `main` (section 2), so the
+local guard is the only one.
+
+On 2026-11-30 the Overtoad ran steps 2 and 3 in juniper-ml and installed the guard in juniper-harcot, and asked for it
+in every repository. A read-only survey of all ten checkouts found nothing in the way: no hook or setting the guard
+would refuse, and no diverged `main`. The hooks' refusals then still named `python3 util/local_main_sync.py`, a
+path only juniper-ml has. Each hook now names the tool in place there, and juniper-ml's copy with `--repo .`
+anywhere else. Installing in every checkout is one `guard --apply` per checkout, with `--repo` naming it, run by
+the Overtoad.
 
 ## 7. Left as it is
 
