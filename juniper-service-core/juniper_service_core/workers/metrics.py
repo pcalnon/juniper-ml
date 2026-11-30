@@ -10,7 +10,8 @@ The de-cascored core of cascor's ``api/workers/metrics.py``. :class:`WorkerRegis
 - ``<prefix>_worker_recent_task_duration_seconds_p50{worker_id}`` / ``_p95{worker_id}`` -- percentiles
   over the registration's sliding window.
 - ``<prefix>_worker_heartbeat_age_seconds{worker_id}`` -- ``now - last_heartbeat``.
-- ``<prefix>_pending_tasks`` -- in-flight tasks, emitted only when a ``pending_tasks_source`` is wired.
+- ``<prefix>_pending_tasks`` -- the tasks the coordinator tracks for the current round (unassigned, dispatched and
+  completed), emitted only when a ``pending_tasks_source`` is wired.
 
 The cascor copy hard-coded the ``juniper_cascor_worker_`` metric prefix and read the pending count off
 its ``WorkerCoordinator``; this generic version takes a configurable ``metric_prefix`` (default
@@ -49,7 +50,8 @@ class WorkerRegistryCollector:
     Args:
         registry: The :class:`WorkerRegistry` to snapshot. The collector keeps a reference and
             re-reads it on every scrape; it does NOT copy on construction.
-        pending_tasks_source: Optional zero-arg callable returning the in-flight task count. When
+        pending_tasks_source: Optional zero-arg callable returning the tracked task count (``WorkerCoordinator.pending_tasks_count``
+            counts every task of the current round, completed ones included). When
             provided, the collector additionally emits ``<prefix>_pending_tasks`` on each scrape
             (cascor wires its coordinator's ``pending_tasks_count``); when ``None`` the gauge is
             silently skipped (so a missing series reads as "no data", not a misleading zero).
@@ -135,7 +137,7 @@ class WorkerRegistryCollector:
         # (gauge omitted) rather than zero-emit, so an "absent" alert guard keeps working in test
         # fixtures + lightweight harnesses that don't wire a coordinator.
         if self._pending_tasks_source is not None:
-            pending_tasks = GaugeMetricFamily(self._m_pending_tasks, "Number of in-flight tasks tracked by the worker coordinator.")
+            pending_tasks = GaugeMetricFamily(self._m_pending_tasks, "Number of tasks the worker coordinator tracks for the current round, completed ones included.")
             try:
                 pending_tasks.add_metric([], float(self._pending_tasks_source()))
                 yield pending_tasks

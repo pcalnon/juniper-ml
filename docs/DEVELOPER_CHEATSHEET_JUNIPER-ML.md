@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.76
-**Date**: 2026-11-29
+**Version**: 1.0.77
+**Date**: 2026-11-30
 **Project**: juniper-ml
 
 ---
@@ -1149,7 +1149,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Large GET or DELETE accepted | Only POST, PUT, and PATCH are stream-capped. Other methods 413 only when `Content-Length` is an integer greater than the cap. |
 | Control-WS reject log spans multiple lines | `_sanitize_for_log` regression — never interpolate raw Origin/command into logger format strings. |
 | `/ws/control` takes a burst, then `rate_limited` | Token bucket. Idle time does not bank more than `ws_control_rate_limit_per_sec` tokens. A denial does not spend one. [REFERENCE](REFERENCE.md#control-channel-burst-origin-match-and-cooldown-edges). |
-| `/ws/control` is HTTP 403 | Pre-accept close; no log carries the code. uvicorn logs `"WebSocket /ws/control" 403`; the handler logs WARNING `blocked (cooldown)` for 4029 and INFO `not in allowlist` / `no Origin header` for 4003 (visible only with an INFO handler); the kill switch (1013) logs nothing, and a failed key (4001) logs nothing except on the rejection that starts the cooldown (WARNING `blocked for 300s (cooldown triggered)`, still a 4001). |
+| `/ws/control` is HTTP 403 | Pre-accept close; below `--log-level trace` no log carries the code (at trace, `uvicorn.asgi` logs the `websocket.close` message with it). uvicorn logs `"WebSocket /ws/control" 403`; the handler logs WARNING `blocked (cooldown)` for 4029 and INFO `not in allowlist` / `no Origin header` for 4003 (visible only with an INFO handler); the kill switch (1013) logs nothing, and a failed key (4001) logs nothing except on the rejection that starts the cooldown (WARNING `blocked for 300s (cooldown triggered)`, still a 4001). |
 | Control IP blocked on the 10th bad handshake | Default `>= 10` inside 60 s, then 300 s. A rejection aged exactly 60 s does not count. The block lifts at `blocked_until`. |
 | Worker WS closes 4001 / 4008 | 4001 = API-key auth enabled (send `X-API-Key`); 4008 = registration shape (string `worker_id` + dict `capabilities`). |
 | GPU stays hot after the worker went idle | A heartbeat field omitted or sent as JSON `null` keeps the old reading. A reported `0` replaces it. [REFERENCE](REFERENCE.md#a-measured-zero-heartbeat-overwrites). |
@@ -1298,6 +1298,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-11-29
-**Version:** 1.0.76
+**Last Updated:** 2026-11-30
+**Version:** 1.0.77
 **Maintainer:** Paul Calnon
