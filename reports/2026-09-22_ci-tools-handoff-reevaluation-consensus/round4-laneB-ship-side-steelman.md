@@ -116,7 +116,7 @@ Conventions: bare `L` numbers refer to `prompts/thread-handoff_automated-prompts
 **5. The procedure's only de-escalator was met in round 3, and the record does not use it. PROCESS-DEBT, MAJOR.**
 - **Passage:** L419–424, "The census is a new instrument, and it was wrong in round 1 … That is the top-right cell."
 - **Evidence:**
-  - §3 of `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md` (L96–98) lowers the required rigour when a result is "independently reproduced end-to-end by a different instrument".
+  - §3 of `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md` (L96–98) lowers the required rigor when a result is "independently reproduced end-to-end by a different instrument".
   - `round3-laneA-census-adequacy.md`'s independent instrument "misses 0 lines and misjudges 0 lines", and it reproduced the post-merge prediction exactly.
   - R3-A and R3-C each rebuilt the five-run X7 list from 312 canopy runs with their own scripts.
   - I reproduced the census's post-merge result a third time.

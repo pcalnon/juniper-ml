@@ -23,7 +23,7 @@ ml#2017 merged while round 3 was still running, and the soak re-read's figures a
 
 1. **PARTIAL (soak re-read).**
    - **How I bounded it:** `ci.yml` pull_request runs created from 2026-09-18T00:37:10Z (ml#1955's merge) to 2026-09-23T00:50:00Z. I counted every attempt's soak check-run and matched only expanded log values. Five runs created after 00:50 were excluded, and no attempt started after the cutoff.
-   - **As of 00:50:** 214 check-runs across 212 workflow runs, 13 logs unreadable (all cancelled, HTTP 404), 19 with no markdown changes, and 182 that examined 434 files on 65 PRs (58 merged, 6 open, #1971 closed). 33 runs had findings; 10 distinct findings.
+   - **As of 00:50:** 214 check-runs across 212 workflow runs, 13 logs unreadable (all canceled, HTTP 404), 19 with no markdown changes, and 182 that examined 434 files on 65 PRs (58 merged, 6 open, #1971 closed). 33 runs had findings; 10 distinct findings.
    - **The claimed 210 / 178 / 429 / 62 (56/5/1) match exactly with a 00:33:00 cutoff.** The gap is four clean runs: #2027 at 00:33:18, #2028 at 00:34:12 and 00:41:19, #2029 at 00:41:36. The findings counts do not change.
    - **Could it read differently:** yes, and it did. A 21:22 cutoff reproduces round 1's census exactly (191 / 12 / 17 / 162 / 367 / 57 PRs, 30 flagged, 9 distinct), so round 2's "57, not 56" correction stands.
 2. **CONFIRMED (#2024).**
@@ -57,7 +57,7 @@ ml#2017 merged while round 3 was still running, and the soak re-read's figures a
 - `HANDOFF…slack-deficit.md` on main is now false in two places. Lines 53–55 say ml#2017 "lands only once § Validation record … records every consensus round as complete". Lines 945–946 say round 3 is "in progress; this subsection is completed before merge".
 - **Fix:** a follow-up PR against main that completes the Round 3 subsection, adds 6f17aea5 to "Between rounds 2 and 3" (lines 939–943), and carries findings 2 and 3.
 
-**MAJOR 2 (number) — the soak re-read is labelled 00:50 but holds the 00:33 figures.**
+**MAJOR 2 (number) — the soak re-read is labeled 00:50 but holds the 00:33 figures.**
 - Affected: `HANDOFF…slack-deficit.md` lines 115–117, 674–680 and 954 ("62 PRs"), and `ci.yml` lines 1627–1630.
 - **Fix:** relabel these "2026-09-23 00:33 UTC", or restate them as 214 / 13 / 19 / 182 examined 434 files on 65 PRs (58/6/1) / 33 / 10, with "8 wrong blocks in 65 PRs".
 - Line 28 of the handoff and `…WALKTHROUGH.md` lines 285–286 are true at 00:50 as written. The promote/don't-promote verdict does not change.

@@ -52,7 +52,7 @@ I count 21 current stale ci-tools ranges at main; v2 lists 18 of them as stale.
 - **Missed entirely:**
   - ml `tests/test_coverage_gap_mapper_drift.py:53` (classed FIXTURE).
   - ml `docs/QUICK_START.md:92`, `juniper-ci-tools 0.4.x` (not seen at all).
-- **Judgement calls:** deploy `ci.yml:243` is a dated "Pin healed 2026-08-08" note (AMBIGUOUS). data-client `main-verify.yml:127` and `sequence-safety.yml:126` say "the >=0.8.0 floor is…" directly above a `>=0.9.0` pin; floor-only statements are outside the script's declared scope.
+- **Judgment calls:** deploy `ci.yml:243` is a dated "Pin healed 2026-08-08" note (AMBIGUOUS). data-client `main-verify.yml:127` and `sequence-safety.yml:126` say "the >=0.8.0 floor is…" directly above a `>=0.9.0` pin; floor-only statements are outside the script's declared scope.
 - **Other checks:**
   - My live-pin count is also 54.
   - The files v2 skips (by suffix, or because they never name the package) hold no ci-tools range.
