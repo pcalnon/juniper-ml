@@ -1,0 +1,7 @@
+run directory: scratch/run-20261130T015214Z-c4 (/dev/sdb3 ext4)
+  setfacl -R -m g:4243:rX -m d:g:4243:rX: ok
+  dir: drwxr-s--- 2750 | user::rwx | group::r-x | group:4243:r-x | mask::r-x | other::--- | default:user::rwx | default:group::r-x | default:group:4243:r-x | default:mask::r-x | default:other::---
+  vol_umask017_mode666: -rw-r----- 0640 | user::rw- | group::r-x #effective:r-- | group:4243:r-x #effective:r-- | mask::r-- | other::---
+  vol_umask027_mode666: -rw-r----- 0640 | user::rw- | group::r-x #effective:r-- | group:4243:r-x #effective:r-- | mask::r-- | other::---
+cleanup: setfacl -R -b ok
+objects still carrying an extended ACL: none

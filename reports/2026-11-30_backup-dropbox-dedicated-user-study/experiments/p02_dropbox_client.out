@@ -1,0 +1,73 @@
+## dropbox version
+Dropbox daemon version: 278.4.4020
+Dropbox command-line interface version: 2026.05.06
+## dropbox status
+Up to date
+## dropbox processes (pid, user, group, supplementary groups, start, elapsed, comm)
+    PID    PPID USER     GROUP    SUPGRP                                                    STARTED     ELAPSED COMMAND
+  18775    8690 pcalnon  pcalnon  adm,cdrom,sudo,dip,plugdev,users,lpadmin Tue Nov 17 15:21:47 2026 12-03:11:04 dropbox
+## pid 18775: exe, parent comm, Uid/Gid/Groups/NoNewPrivs/CapEff from /proc status (no environment)
+/home/pcalnon/.dropbox-dist/dropbox-lnx.x86_64-278.4.4020/dropbox
+parent 8690: systemd
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+Groups:	4 24 27 30 46 100 114 128 139 984 993 1000 1003 
+CapEff:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+## how the pcalnon client starts: autostart entries and user units naming dropbox
+-rw-rw-r-- 1 pcalnon pcalnon 309 Nov 17 15:21 dropbox.desktop
+app-gnome-dropbox-18589.scope                                                             transient -
+app-dropbox@autostart.service                                                             generated -
+## stat of the client's state and distribution directories (metadata only; no listing, no content)
+drwx------ pcalnon:pcalnon /home/pcalnon/.dropbox
+drwxrwxr-x pcalnon:duplicati /home/pcalnon/.dropbox-dist
+socket srw------- pcalnon:pcalnon /home/pcalnon/.dropbox/command_socket
+socket srw------- pcalnon:pcalnon /home/pcalnon/.dropbox/iface_socket
+## stat of the destination's directories and the second client copy (stat only under /mnt/Backups/Ubuntu/)
+drwxrwx--- 770 pcalnon:duplicati 2023-05-16 09:33:12.000000000 -0500|2026-09-15 03:51:39.591310857 -0500|2026-09-18 20:36:53.038611372 -0500 /mnt/Backups
+drwxrwx--- 770 pcalnon:duplicati 2026-09-15 03:51:19.066268527 -0500|2026-11-14 23:42:14.390707957 -0600|2026-11-14 23:42:14.390707957 -0600 /mnt/Backups/Ubuntu
+drwxrwx--- 770 pcalnon:duplicati 2026-09-15 15:38:06.193535752 -0500|2026-11-17 15:22:00.867784406 -0600|2026-11-17 15:23:21.921205415 -0600 /mnt/Backups/Ubuntu/Dropbox
+drwxrwx--- 770 pcalnon:duplicati 2026-09-15 15:38:06.320536404 -0500|2026-09-20 12:55:54.098061792 -0500|2026-11-17 15:23:21.921205415 -0600 /mnt/Backups/Ubuntu/Dropbox/Backups
+drwxrws--- 2770 pcalnon:duplicati 2026-08-26 16:14:42.814638076 -0500|2026-11-29 09:59:44.880054415 -0600|2026-11-29 09:59:44.880054415 -0600 /mnt/Backups/Ubuntu/Dropbox/Backups/Yamaguchi
+drwxrwxr-x 775 duplicati:duplicati 2026-09-15 15:26:22.039963688 -0500|2026-09-14 20:49:31.000000000 -0500|2026-09-18 20:30:49.987214439 -0500 /mnt/Backups/Ubuntu/.dropbox-dist
+stat: cannot statx '/mnt/Backups/Ubuntu/.dropbox': No such file or directory
+-rw-r--r-- 644 pcalnon:pcalnon /mnt/Backups/Ubuntu/Dropbox/.dropbox
+drwxr-xr-x 755 pcalnon:pcalnon /mnt/Backups/Ubuntu/Dropbox/.dropbox.cache
+## the CLI: what /usr/bin/dropbox is, how it finds the socket, which commands it has
+#!/usr/bin/env python3
+#
+# Copyright (c) Dropbox, Inc.
+73:PARENT_DIR = os.path.expanduser("~")
+144:    pidfile = os.path.expanduser("~/.dropbox/dropbox.pid")
+270:            a = subprocess.Popen([DROPBOXD_PATH, "/testrun", "0"], preexec_fn=os.setsid, cwd=os.path.expanduser("~"),
+656:            self.s.connect(os.path.expanduser('~/.dropbox/command_socket'))
+787:        subprocess.Popen([DROPBOXD_PATH], preexec_fn=os.setsid, cwd=os.path.expanduser("~"),
+1477:    return ".config" in os.listdir(os.path.expanduser('~'))
+1480:    home_dir = os.path.expanduser('~')
+878:@command
+879:def update(args):
+888:@command
+891:def filestatus(args):
+1057:@command
+1059:def ls(args):
+1067:@command
+1069:def sharelink(args):
+1094:@command
+1096:def proxy(args):
+1149:@command
+1151:def throttle(args):
+1214:@command
+1216:def status(args):
+1247:@command
+1256:@command
+1258:def stop(args):
+1295:@command
+1327:@command
+1329:def exclude(args):
+1429:@command
+1497:@command
+1525:@command
+1543:@command
+## polkit actions naming dropbox (none expected)
+(none)
