@@ -9,7 +9,7 @@
 # File Path:     Juniper/juniper/conf/
 #
 # Date:          2025-12-06
-# Last Modified: 2026-11-23
+# Last Modified: 2026-11-30
 #
 # License:       MIT License
 # Copyright:     Copyright (c) 2024-2026 Paul Calnon
@@ -42,7 +42,7 @@
 # COMPLETED:
 #
 #####################################################################################################################################################################################################
-juniper-ci-tools==0.9.1
-packaging==26.3
+juniper-ci-tools==0.10.0
+packaging==26.4
 pip==26.3
 PyYAML==6.0.4
