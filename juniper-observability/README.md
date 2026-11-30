@@ -71,6 +71,9 @@ It also turns off what 2.x did not collect under the same `send_pii` (SQL parame
 Spans replace transactions there, and carry each request header as an attribute, which `before_send_span` scrubs.
 3.x installs no logging integration by default, so `configure_sentry` passes one with `event_level=logging.ERROR`, and an ERROR record is still an error event.
 
+**Profiling (0.4.4).** `configure_sentry(dsn, service, version, profile_session_sample_rate=1.0, profile_lifecycle="trace")` profiles each sampled trace, on either major. Both arguments default to `None`, which passes nothing to the SDK, so nothing is profiled. A profile chunk carries code locations (path, module, function, line) and thread names, never frame locals, and no hook sees it.
+The SDK keeps one profiler per process: from sentry-sdk 2.38.0 (3.x included) each `sentry_sdk.init` replaces it, so a later call without these arguments turns profiling off, while 2.35.0 to 2.37.1 keep the first init's. Pass the same profiling arguments to every `configure_sentry` call in a process.
+
 Operator notes: [juniper-ml REFERENCE](../docs/REFERENCE.md#non-ascii-api-keys-and-sentry-frame-locals).
 
 **Per-service metrics stay in each repo.** This package exposes only *cross-cutting* infrastructure;

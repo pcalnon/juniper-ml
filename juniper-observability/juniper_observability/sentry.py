@@ -68,11 +68,26 @@ which options are passed (:func:`_sentry_sdk_major`):
   event and INFO and above still become Sentry Logs and breadcrumbs, as on 2.x
   with ``enable_logs=True``.
 
+Profiling (from 0.4.4) is off unless the caller asks for it.
+``profile_session_sample_rate`` and ``profile_lifecycle`` are passed to
+``sentry_sdk.init`` only when given, under the same names on both majors
+(2.35.0, 2.77.0 and 3.0.1 take both). A profile chunk carries each sampled
+frame's ``abs_path``, ``module``, ``filename``, ``function``, ``lineno`` and
+``in_app``, the threads' names, and the release and environment: no frame
+locals, no request data, no source context. The SDK sends it through none of
+the hooks above, so nothing in this module scrubs it (measured on the wire on
+all three SDKs). The SDK keeps one profiler per process: from sentry-sdk
+2.38.0 (3.x included) each ``sentry_sdk.init`` replaces it, so a later call
+without these options turns profiling off, while 2.35.0 to 2.37.1 keep the
+first init's profiler for the life of the process. A consumer that
+initialises twice passes the same options both times.
+
 ``configure_sentry`` is a no-op when ``dsn`` is ``None`` or the empty
 string, so consumers can call it unconditionally during startup.
 """
 
 import logging as _logging
+from typing import Literal
 
 DEFAULT_SENTRY_TRACES_SAMPLE_RATE = 0.1
 
@@ -434,6 +449,8 @@ def configure_sentry(
     *,
     send_pii: bool = False,
     traces_sample_rate: float = DEFAULT_SENTRY_TRACES_SAMPLE_RATE,
+    profile_session_sample_rate: float | None = None,
+    profile_lifecycle: Literal["manual", "trace"] | None = None,
 ) -> None:
     """Initialize Sentry. No-op when ``dsn`` is None or empty.
 
@@ -442,7 +459,8 @@ def configure_sentry(
     worth a secret in any frame's locals reaching a third-party service.
 
     Works with sentry-sdk 2.x and 3.x; the installed major decides which
-    options are passed (see the module docstring).
+    options are passed (see the module docstring). The two profiling options
+    are the exception: both majors take them under the same names.
 
     Args:
         dsn: Sentry DSN URL. Pass ``None`` or empty string to skip
@@ -458,6 +476,19 @@ def configure_sentry(
             ``before_send_span`` for spans) still scrub sensitive headers
             and cookies regardless of this flag.
         traces_sample_rate: Fraction of transactions (on 3.x, traces) to send (0.0–1.0).
+        profile_session_sample_rate: Fraction of profiling sessions to
+            sample (0.0–1.0). The SDK draws once, when ``sentry_sdk.init``
+            sets up its profiler, so a process is profiled for its whole
+            life or not at all, unless a later init replaces the profiler
+            (see the module docstring). ``None`` (the default) passes
+            nothing, and nothing is profiled. New in 0.4.4.
+        profile_lifecycle: ``"trace"`` profiles while a sampled trace runs
+            (on 2.x a transaction, on 3.x a root span), so it profiles only
+            what ``traces_sample_rate`` samples. ``"manual"``, the SDK's
+            default, profiles only between
+            ``sentry_sdk.profiler.start_profiler()`` and ``stop_profiler()``.
+            ``None`` (the default) passes nothing, and the SDK's default
+            applies. New in 0.4.4.
     """
     if not dsn:
         return
@@ -477,6 +508,13 @@ def configure_sentry(
         "release": f"{service_name}@{version}",
         "before_send": _strip_sensitive_headers,
     }
+    # Each only when given, so a call without them passes exactly 0.4.3's options. ``None`` is
+    # not "the SDK's default": an explicit ``profile_lifecycle=None`` matches neither lifecycle,
+    # and the SDK would never start the profiler, not even by hand.
+    if profile_session_sample_rate is not None:
+        options["profile_session_sample_rate"] = profile_session_sample_rate
+    if profile_lifecycle is not None:
+        options["profile_lifecycle"] = profile_lifecycle
     if major == 3:
         from sentry_sdk.integrations.logging import LoggingIntegration
 

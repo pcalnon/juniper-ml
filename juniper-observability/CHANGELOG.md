@@ -8,6 +8,32 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 ## [Unreleased]
 
+### Added
+
+- **`configure_sentry` takes `profile_session_sample_rate` and `profile_lifecycle`** (keyword-only, default
+  `None`), and passes each to `sentry_sdk.init` only when it is given, on sentry-sdk 2.x and 3.x alike: both
+  majors take both options under these names (measured on 2.35.0, 2.77.0 and 3.0.1). A call without them passes
+  exactly 0.4.3's options, so nothing is profiled. juniper-cascor's bootstrap `sentry_sdk.init` profiles
+  (`profile_session_sample_rate=1.0`, `profile_lifecycle="trace"`), and its port to `configure_sentry` needs both
+  (the Overtoad's ruling of 2026-11-29: a patch, 0.4.4; R-OBS-SC-3's scrubbing work moves to 0.4.5).
+  - `None` means "not given". An explicit `profile_lifecycle=None` would reach the SDK as a lifecycle that matches
+    neither `"trace"` nor `"manual"`, and it would never start the profiler, not even through
+    `sentry_sdk.profiler.start_profiler()`.
+  - With `"trace"`, the SDK profiles while a sampled trace runs (a transaction on 2.x, a root span on 3.x) and
+    sends a `profile_chunk` when it ends. `"manual"`, the SDK's default, profiles only between
+    `sentry_sdk.profiler.start_profiler()` and `stop_profiler()`. The session rate is drawn once, when
+    `sentry_sdk.init` sets up the profiler.
+  - **What a chunk carries**, measured on the wire on 2.35.0, 2.77.0 and 3.0.1: each sampled frame's `abs_path`,
+    `module`, `filename`, `function`, `lineno` and `in_app`, the threads' names, and the release and environment. It
+    carries no frame locals, request data or source context. It passes through none of `configure_sentry`'s hooks.
+    `tests/test_sentry_profiling.py` pins the frame keys and checks that a secret held in the sampled handler's
+    locals and sent in its headers reaches no byte of the wire.
+  - **One profiler per process.** From sentry-sdk 2.38.0 (3.x included) each `sentry_sdk.init` replaces it, so a
+    later `configure_sentry` call without these options turns profiling off. 2.35.0 to 2.37.1 keep the first init's
+    profiler for the life of the process, and it keeps sending through the first client's transport (bisected and
+    measured on 2.35.0, 2.37.1, 2.38.0, 2.77.0 and 3.0.1). A consumer that initialises twice passes the same options
+    both times. The new tests run each case in a fresh child interpreter for that reason.
+
 ## [0.4.3] - 2026-11-26
 
 ### Fixed
