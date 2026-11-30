@@ -68,11 +68,24 @@ which options are passed (:func:`_sentry_sdk_major`):
   event and INFO and above still become Sentry Logs and breadcrumbs, as on 2.x
   with ``enable_logs=True``.
 
+Profiling (from 0.4.4) is off unless the caller asks for it.
+``profile_session_sample_rate`` and ``profile_lifecycle`` are passed to
+``sentry_sdk.init`` only when given, under the same names on both majors.
+A profile chunk carries no frame locals, request data or source context: its
+frames are code locations, and it names the process's threads (measured on
+2.35.0, 2.77.0 and 3.0.1). The SDK sends it through none of the hooks above,
+so nothing in this module scrubs it. The SDK keeps one continuous profiler
+per process, and a later ``sentry_sdk.init`` (a consumer's own included) can
+turn profiling off or leave an earlier init's profiler running, depending on
+the sentry-sdk release and that init's options. A consumer that initialises
+more than once must pass the same profiling options each time.
+
 ``configure_sentry`` is a no-op when ``dsn`` is ``None`` or the empty
 string, so consumers can call it unconditionally during startup.
 """
 
 import logging as _logging
+from typing import Literal
 
 DEFAULT_SENTRY_TRACES_SAMPLE_RATE = 0.1
 
@@ -434,6 +447,8 @@ def configure_sentry(
     *,
     send_pii: bool = False,
     traces_sample_rate: float = DEFAULT_SENTRY_TRACES_SAMPLE_RATE,
+    profile_session_sample_rate: float | None = None,
+    profile_lifecycle: Literal["manual", "trace"] | None = None,
 ) -> None:
     """Initialize Sentry. No-op when ``dsn`` is None or empty.
 
@@ -442,7 +457,8 @@ def configure_sentry(
     worth a secret in any frame's locals reaching a third-party service.
 
     Works with sentry-sdk 2.x and 3.x; the installed major decides which
-    options are passed (see the module docstring).
+    options are passed (see the module docstring). Both majors take the two
+    profiling options under the same names.
 
     Args:
         dsn: Sentry DSN URL. Pass ``None`` or empty string to skip
@@ -458,6 +474,22 @@ def configure_sentry(
             ``before_send_span`` for spans) still scrub sensitive headers
             and cookies regardless of this flag.
         traces_sample_rate: Fraction of transactions (on 3.x, traces) to send (0.0–1.0).
+        profile_session_sample_rate: Fraction of profiling sessions to
+            sample (0.0–1.0). The SDK draws once, when ``sentry_sdk.init``
+            sets up its profiler. ``None`` (the default) passes nothing.
+            New in 0.4.4.
+        profile_lifecycle: ``"trace"``, in a session that
+            ``profile_session_sample_rate`` sampled, profiles every thread while
+            a sampled trace runs (on 2.x a transaction, on 3.x a root span),
+            including one that a caller's ``sentry-trace`` header marks sampled,
+            even at a ``traces_sample_rate`` of 0.0.
+            ``"manual"``, the SDK's default, profiles only between
+            ``sentry_sdk.profiler.start_profiler()`` and ``stop_profiler()``.
+            ``None`` (the default) passes nothing, and the SDK's default
+            applies. New in 0.4.4.
+
+    Neither profiling value is validated: for a lifecycle other than
+    ``"trace"`` or ``"manual"`` the SDK profiles nothing, without an error.
     """
     if not dsn:
         return
@@ -477,6 +509,13 @@ def configure_sentry(
         "release": f"{service_name}@{version}",
         "before_send": _strip_sensitive_headers,
     }
+    # Each only when given, so a call without them passes exactly 0.4.3's options. ``None`` is
+    # not "the SDK's default": an explicit ``profile_lifecycle=None`` matches neither lifecycle,
+    # and the SDK would never start the profiler, not even by hand.
+    if profile_session_sample_rate is not None:
+        options["profile_session_sample_rate"] = profile_session_sample_rate
+    if profile_lifecycle is not None:
+        options["profile_lifecycle"] = profile_lifecycle
     if major == 3:
         from sentry_sdk.integrations.logging import LoggingIntegration
 
