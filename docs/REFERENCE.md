@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.92
+**Version:** 0.6.93
 **Status:** Active
 **Last Updated:** 2026-11-30
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -10014,6 +10014,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.90  | 2026-11-30 | The local-main guard (the 2026-11-29 divergence: `notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md`): § Utility Script Reference gains `util/local_main_sync.py` (`status`, `repair`, `guard`) and its hooks in `util/git_hooks/`; the Test Suite Reference gains `tests/test_local_main_sync.py`, and [Running every suite](#running-every-suite) counts 265; Phase 7 of the worktree cleanup says what a refused `git pull --ff-only` on the primary means and how to recover. |
 | 0.6.91  | 2026-11-30 | The local test runner on the engine's 0.10.1 fixes (the 0.10.1 list of `reports/2026-11-29_run-tests-engine-gap-survey/findings.txt`; `juniper-ci-tools/CHANGELOG.md` [Unreleased]). [Running tests locally](#running-tests-locally) says the `unittest` and `bash` lanes run with ci.yml's `env:` blocks (`PYTHON_TEST_VERSION`), that the preflight reads `pip install -r FILE` and an extra that names its own package, that it never offers a requirement holding a variable (`unchecked`) or a juniper-ci-tools range that could downgrade or remove the running engine (`pinned`; a range above it is offered, since installing it upgrades the engine), and that exit 5's verdict names its cause. |
 | 0.6.92  | 2026-11-30 | A task of one round no longer counts toward the next in juniper-service-core's `WorkerCoordinator` (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 50 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): a new round's `submit_tasks` drops the previous round's pending and undispatched tasks and releases each worker that still held an unfinished one, and `submit_result` refuses a stale-round task, as juniper-cascor's own coordinator has since its 0.8.0. The timeout section's late-copy paragraph says so, and its gate line names `test_coordinator_round_boundary.py`; the troubleshooting row for a timeout warning rewrites one sentence; § Shared Service-Core Contracts' `/ws/workers` bullet gains the stale-round refusal and the round-boundary clear, and the `/ws/workers` contracts' Result ownership sentence gains the stale-round refusal. A released worker can still be handed two tasks of the new round, since `get_next_assignment` ignores the registry's busy refusal (juniper-cascor has honored it since its 0.6.0); the late-copy paragraph and the troubleshooting row for two `task_assign` frames say so. The control channel's "What the browser sees", its edges table's HTTP 403 row and its HTTP 403 troubleshooting row say that uvicorn logs the close code only at `--log-level trace`. |
+| 0.6.93  | 2026-11-30 | `AnomalyDetector` refuses a `duplicate_window` of 1 or 2 with `ValueError` (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): such a window could never flag duplicate scores. The duplicate-window paragraph of the anomaly section says so. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10565,7 +10566,7 @@ The message formats the score to six decimals, so a value just over the perfect 
 
 ### Duplicate window
 
-History is per `worker_id`, in memory, and trimmed to the last `duplicate_window` records after each append; a window of 0 disables trimming (`history[-0:]` is the whole list). The flag can fire only with a window of 0 or of at least 3: with 1 or 2 the history never holds the three scores the flag needs, and with 0 it compares every result recorded for the worker. `get_worker_stats(worker_id)["total_results"]` is the history's length: how many results it has recorded, capped at `duplicate_window` (no cap at 0). An unknown worker returns `{"total_results": 0}`. `clear_worker` drops the row. Two workers do not share a window.
+History is per `worker_id`, in memory, and trimmed to the last `duplicate_window` records after each append; a window of 0 disables trimming (`history[-0:]` is the whole list). The constructor refuses a window of 1 or 2 with `ValueError`: the history could never hold the three scores the flag needs, so such a window could never flag (accepted silently before; ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). With 0 the flag compares every result recorded for the worker, and with 3 or more the last that many. A negative window is still accepted and never flags either: the trim empties the history after every result, so `total_results` stays 0 (the ruling covers 1 and 2 only). `get_worker_stats(worker_id)["total_results"]` is the history's length: how many results it has recorded, capped at `duplicate_window` (no cap at 0). An unknown worker returns `{"total_results": 0}`. `clear_worker` drops the row. Two workers do not share a window.
 
 The duplicate flag needs every score still in the window to format as the same `f"{score:.6f}"` string, and at least three of them.
 
@@ -10597,5 +10598,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-11-30
-**Version:** 0.6.92
+**Version:** 0.6.93
 **Maintainer:** Paul Calnon

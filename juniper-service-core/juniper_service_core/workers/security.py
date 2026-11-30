@@ -197,6 +197,10 @@ class AnomalyDetector:
 
     The default thresholds assume a ``[0, 1]`` score; a service whose score has a different range
     configures them at construction.
+
+    ``duplicate_window`` of 1 or 2 raises :class:`ValueError`: the duplicate-score check needs three
+    scores in its window, so such a window could never flag. A window of 0 keeps every result the worker
+    has sent, and one of 3 or more keeps that many.
     """
 
     def __init__(
@@ -206,6 +210,8 @@ class AnomalyDetector:
         stale_score_threshold: float = _ANOMALY_STALE_SCORE_THRESHOLD,
         duplicate_window: int = _ANOMALY_DUPLICATE_WINDOW,
     ) -> None:
+        if duplicate_window in (1, 2):
+            raise ValueError(f"duplicate_window={duplicate_window!r} could never flag duplicate scores: the check needs three scores in the window; use 0 (no trimming) or 3 or more")
         self._min_training_time = min_training_time
         self._perfect_threshold = perfect_score_threshold
         self._stale_threshold = stale_score_threshold

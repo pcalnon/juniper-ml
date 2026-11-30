@@ -541,6 +541,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "Three reasons this stays as it is" is now the posture's cost, stated with that condition, not a
   reason for it. No code changed.
 
+- **`AnomalyDetector` refuses a `duplicate_window` of 1 or 2** (ruling 52 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Refuse window 1 or 2"). The
+  duplicate-score check fires only when the worker's history holds three or more scores, all equal, and the history is
+  trimmed to the last `duplicate_window` records after each append, so a window of 1 or 2 could never flag; the
+  constructor accepted one silently. It now raises `ValueError` naming the window. A window of 0 (no trimming) and one
+  of 3 or more behave as before, and so does a negative window, which never flags either and which the ruling does not
+  cover. No Juniper consumer imports `juniper_service_core.workers` (juniper-cascor has its own detector), so no caller
+  is affected.
+  - **Tests**: `tests/test_anomaly_detector_window_refusal.py` (8 cases). Against the previous `security.py` the two
+    refusal cases fail; the other six pass: four controls (windows 0, 3 and 10, and the default), and two that pin why
+    the refusal exists (built past the guard, a window of 1 or 2 never flags).
+
 ## [0.7.2] - 2026-11-08
 
 ### Fixed
