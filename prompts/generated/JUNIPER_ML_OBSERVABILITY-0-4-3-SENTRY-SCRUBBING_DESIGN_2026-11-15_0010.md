@@ -118,6 +118,27 @@ The rulings are recorded in `notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC
     `True-Client-IP` and `X-Cluster-Client-IP`;
   - Sentry Logs carry logging extras raw on both majors.
 
+**Addendum, 2026-11-30: this design is now 0.4.5, and 0.4.4 adds profiling.** The Overtoad's ruling 1 of
+2026-11-29 was "0.4.4 now; R-OBS-SC-3 to 0.4.5":
+
+- juniper-observability **0.4.4** is a patch. `configure_sentry` gains `profile_session_sample_rate` and
+  `profile_lifecycle`: keyword-only, default `None`, and passed to `sentry_sdk.init` only when given, on both majors
+  (juniper-ml#2711). juniper-cascor's R15 port waits for it.
+- R-OBS-SC-3, this design, becomes **0.4.5**. This file keeps its name.
+- **A profile chunk is a channel that no hook sees.** The SDK sends `profile_chunk` items past every `before_send*`
+  hook. A chunk carries no frame locals, request data or source context: its frames are code locations, and it names
+  every thread the `threading` module knows (measured on 2.35.0, 2.77.0 and 3.0.1). Without profiling, a thread's
+  name reaches Sentry only from the threads that run a span or emit a Sentry Log; with it, every thread's. A ruling
+  on code paths or thread names covers this channel too.
+- **There is one continuous profiler per process.** A later `sentry_sdk.init` can turn profiling off or leave an
+  earlier init's profiler running, depending on the sentry-sdk release (2.38.0 changed it) and that init's options.
+  A design that initializes the SDK more than once says whose options hold. juniper-cascor has two init sites, in
+  two programs: `src/main.py`'s bootstrap (the CLI) and the service lifespan's `configure_sentry`.
+- **A pre-existing finding of 0.4.4's review**, not about profiling: `sys.argv` reaches the wire on both majors,
+  whether profiling is on or off. The default `ArgvIntegration` puts it in every error event's `extra` on both
+  majors, and in a 2.x transaction's; 3.x also puts it on a span as `process.command_args`. The module docstring's
+  list of open channels does not name it.
+
 Then the release plan. Patch or minor, judged by what the change does to the public API and to what consumers see.
 After the release comes the third lock round in each consumer, and the floors in each consumer's next release
 PR: round 1's ruling 1 of 2026-11-09, "In release PRs", records that each consumer raises the floors in its

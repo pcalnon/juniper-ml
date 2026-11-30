@@ -71,6 +71,9 @@ It also turns off what 2.x did not collect under the same `send_pii` (SQL parame
 Spans replace transactions there, and carry each request header as an attribute, which `before_send_span` scrubs.
 3.x installs no logging integration by default, so `configure_sentry` passes one with `event_level=logging.ERROR`, and an ERROR record is still an error event.
 
+**Profiling (0.4.4).** `configure_sentry(dsn, service, version, profile_session_sample_rate=1.0, profile_lifecycle="trace")` profiles every thread while a sampled trace runs, on either major; a caller's `sentry-trace` header can mark a trace sampled even at a `traces_sample_rate` of 0.0. Both arguments default to `None`, which passes nothing to the SDK. A profile chunk carries no frame locals: its frames are code locations, and it names the process's threads. No hook sees it.
+The SDK keeps one continuous profiler per process, and a later `sentry_sdk.init`, a consumer's own included, can turn profiling off or leave an earlier init's profiler running, depending on the sentry-sdk release and that init's options. A consumer that initializes more than once must pass the same profiling options each time.
+
 Operator notes: [juniper-ml REFERENCE](../docs/REFERENCE.md#non-ascii-api-keys-and-sentry-frame-locals).
 
 **Per-service metrics stay in each repo.** This package exposes only *cross-cutting* infrastructure;
@@ -93,7 +96,8 @@ and collector helpers (pin `>=0.2.0`). The client libraries
 current version is shown by the badge above; see [`CHANGELOG.md`](./CHANGELOG.md). Consumers should
 pin `juniper-observability>=0.4.3`, the first release whose `configure_sentry` runs on sentry-sdk 3.x:
 0.4.2's `sentry` extra admits 3.x, and on 3.x its `configure_sentry` raises `TypeError` at startup
-whenever a DSN is set. 0.4.2 was the security patch in which `configure_sentry` also scrubs Sentry
+whenever a DSN is set. A consumer that passes `configure_sentry`'s profiling arguments pins `>=0.4.4`,
+the first release that takes them. 0.4.2 was the security patch in which `configure_sentry` also scrubs Sentry
 transactions, parsed cookies and four more credential headers; 0.4.1 stopped it sending frame-local
 variables.
 

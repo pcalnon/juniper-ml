@@ -169,7 +169,7 @@ async def _check_handshake_gates(websocket: WebSocket, client_ip: str) -> bool:
     So ``1013`` "Control endpoint disabled", ``4029`` "Too many rejected handshakes", ``4003``
     "Origin not allowed" and ``manager.py``'s ``4001`` are all indistinguishable to the caller.
 
-    Three reasons this stays as it is:
+    Two reasons this stays as it is, and what it costs:
 
     * **It is what the RFC recommends.** A handshake failure is still HTTP, and RFC 6455 §10.2
       recommends ``403 Forbidden`` for an unacceptable Origin. Collapsing to 403 is conformant
@@ -179,8 +179,14 @@ async def _check_handshake_gates(websocket: WebSocket, client_ip: str) -> bool:
       "harder for the client to distinguish from a network failure" -- and it would also mean
       completing a handshake for a caller the kill switch, the cooldown or the Origin allowlist has
       already refused. Rejecting before accept is the stronger posture and must be preserved.
-    * **The codes are not wasted.** They are the honest ASGI-level reason and survive in
-      ``uvicorn``'s own logging; only the wire representation collapses.
+    * **The cost: below uvicorn's ``trace`` level no log carries the code either.** uvicorn logs a
+      pre-accept close as ``"WebSocket <path>" 403`` in each of its three WebSocket implementations
+      (``websockets``, ``wsproto`` and the sans-io one; the two ``websockets`` ones add the library's
+      ``connection rejected (403 Forbidden)``), with neither the code nor the reason. Only at
+      ``--log-level trace`` does uvicorn wrap the app in its ``MessageLoggerMiddleware``, which logs every
+      ASGI message on ``uvicorn.asgi``, this ``websocket.close`` with its ``code`` and ``reason`` among
+      them. Below that, what is left is service-core's own log lines, which ``docs/REFERENCE.md`` lists for
+      ``/ws/control`` under "What the browser sees"; for some refusals service-core logs nothing.
 
     The register's first wording for this row claimed these gates closed *after* accepting, which was
     a false positive -- corrected 2026-08-28. The ordering asserted here (all four rejections
