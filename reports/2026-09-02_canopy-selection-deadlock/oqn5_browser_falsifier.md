@@ -35,7 +35,7 @@ Measured on the rendered elements:
 | `aria-disabled` | **`null`** | `null` (native `disabled` conveys it) |
 | `pointer-events` | `auto` | `none` |
 | `cursor` | **`not-allowed`** | — |
-| colour | `rgba(0, 21, 89, 0.6)` (dimmed) | — |
+| color | `rgba(0, 21, 89, 0.6)` (dimmed) | — |
 | class vs enabled peers | **identical** | — |
 | `title` | — | `needs 3-D data` |
 

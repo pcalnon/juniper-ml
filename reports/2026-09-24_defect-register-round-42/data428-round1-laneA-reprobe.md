@@ -62,7 +62,7 @@ Hand mutations, run in a scratch copy:
    - The `/access` example timestamp `".114Z"` (`JUNIPER_DATA_API.md:919`) is not something pydantic emits; it writes `.114000Z`.
 
 10. **NIT – test gaps.**
-    - No test covers recording an access on an artifact 304. The behaviour works; I checked it by hand. The PR script's M10 covers only the metadata route.
+    - No test covers recording an access on an artifact 304. The behavior works; I checked it by hand. The PR script's M10 covers only the metadata route.
     - `test_etag_is_strong_and_is_the_hash_of_the_exact_body` stays green when the sent bytes are re-rendered through `JSONResponse` after hashing, because the spiral fixture renders the same under both encoders. `test_bytes_match_fastapi_rendering_of_the_public_model` does catch it.
 
 Outside this PR's scope:

@@ -57,7 +57,7 @@ You are an independent ADVERSARIAL REVIEWER of an uncommitted record revision of
 ## Rules
 - Read-only. Do not edit, stage or commit. Do not push, comment, merge or approve. Do not message any session.
 - Scratch only under the worktree's `tmp/review-b/`. Never write under `/tmp`.
-- Use `command grep`, because `grep` is ugrep and honours .gitignore.
+- Use `command grep`, because `grep` is ugrep and honors .gitignore.
 - Use plain git commands from the worktree: an isolation guard refuses `git -C` and `$(git …)`.
 
 ## Final message

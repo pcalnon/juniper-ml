@@ -26,7 +26,7 @@ Lane C report on `HANDOFF_2026-09-24_round-42-follow-up-lane-four-prs-await-vali
 - **Text:** "Release juniper-observability and juniper-service-core, then raise the consumers' locks and floors." It is filed under "Owner steps: not agent work".
 - **Failure:**
   - If the successor surfaces "release now", the release ships F2 (every sampled transaction carries the raw `x-api-key`) and F10's false CHANGELOG sentence, and a second release is needed.
-  - Because the lock and floor PRs are labelled "not agent work", nobody opens them, and the frame-locals fix never reaches a running service.
+  - Because the lock and floor PRs are labeled "not agent work", nobody opens them, and the frame-locals fix never reaches a running service.
 - **Evidence:**
   - `juniper-observability` is `0.4.0` on both main and PyPI, and service-core is `0.7.0` on both, so each release first needs a version bump and notes.
   - The pins are as stated: data `:88`, cascor `:63`, canopy `:79`, and canopy's `pyproject` caps at `<0.5.0`.
@@ -79,7 +79,7 @@ Lane C report on `HANDOFF_2026-09-24_round-42-follow-up-lane-four-prs-await-vali
 - **Failure:**
   - `feedback_multi_agent_adversarial_validation_sop.md` requires several independent lanes with different lenses.
   - Fixups pushed onto #689/#440 would reach the sweeper unvalidated.
-  - "If a validated merge matters" leaves the F2 and F4 security fixes to the agent's judgement.
+  - "If a validated merge matters" leaves the F2 and F4 security fixes to the agent's judgment.
 - **Replacement:** "At least two independent lanes (re-probe, refute) per PR and per fixup. For F2 and F4, validate the pushed branch before opening the PR."
 
 **M7. Residue loss.**

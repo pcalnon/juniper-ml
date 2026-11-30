@@ -90,7 +90,7 @@ FINDINGS
 WHAT YOU COULD NOT CHECK
 - The YubiKey's touch policy. I did not query the hardware.
 - Who performed any of the arms, readies or pushes. Transcripts cover only Claude Code on this host, not the web UI, other hosts or automations.
-- Runtime behaviour. The REPLAYING lock-in is derived from source only; no canopy or cascor was started.
+- Runtime behavior. The REPLAYING lock-in is derived from source only; no canopy or cascor was started.
 - The chain from cascor's error envelope to canopy's Start-failure alert. I read it; I did not execute it.
 - R3-A's five other fixture fields.
 - The converge driver's `--timeout` semantics. The arithmetic gives a latest end of about 17:19:51Z.
@@ -269,7 +269,7 @@ Paths: `…EVIDENCE.md` is `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATI
 
 - **Nothing live.** No canopy, cascor or browser was run. The Reset escape and the Start alert are read from source only.
 - **Who acted.** I could not identify the actor for any arm. Nothing off this host is visible to me.
-- **Items labelled not re-derived.** I did not check these: the 00:00:39Z force-push, the converge timeouts, the fixture's five fields, and "merged ahead of validation" for #660 and #678.
+- **Items labeled not re-derived.** I did not check these: the 00:00:39Z force-push, the converge timeouts, the fixture's five fields, and "merged ahead of validation" for #660 and #678.
 - **Unreadable files.** Lane C4's full report is not archived, and the `run_rows_clean.bash` contents are in another session's scratchpad. So "two experiment runs" is unverified.
 - **The push tool was not run.** Its dry run needs a remote branch that does not exist yet.
 

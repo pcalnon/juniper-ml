@@ -58,7 +58,7 @@
 
 ## What this report cannot support
 
-- **Severities** are judgement. R2B-01 assumes, as round 1 did, that row a's B9 matches are real values.
+- **Severities** are judgment. R2B-01 assumes, as round 1 did, that row a's B9 matches are real values.
 - **Drift.** R2B-07 and R2B-10 rest on drift. They refute the "probes to 22:00Z" claim and the net-zero rule, not the author's diligence.
 - **Coverage.** I read sources only where a correction touched them.
 

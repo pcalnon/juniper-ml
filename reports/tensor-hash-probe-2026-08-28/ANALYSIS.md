@@ -4,7 +4,7 @@
 `diag/tensor-hash-probe-572`, NOT for merge) · **suite**: `e-n-profile-cap4` (1 cell, `seed_policy:
 fixed`, seed 42, cap 4) · **cell**: `c000-07fb425b`, `config_sha256
 a4fc57469df7435be5337f1c34d011ffe2297ff27f57c9d10ed6f2facf8089fb` — byte-identical across arms
-because the CLI leg was handed the exact cell the service leg materialised.
+because the CLI leg was handed the exact cell the service leg materialized.
 
 Probe: `fit()` is the single entry point both arms reach. The hash sits after validation and
 **before the initial output pass**, so it observes pure construction. `raw` = tensor bytes in
@@ -49,7 +49,7 @@ installed, and after the output layer has been retrained. It is not a pre-traini
 | Initial Train Loss | 0.246147 | **0.246147** |
 | Initial Train Accuracy | 0.5138 | **0.5138** |
 
-Identical to every printed digit. Same data, same network initialisation, same initial output
+Identical to every printed digit. Same data, same network initialization, same initial output
 pass. The arms do not diverge at construction and do not diverge at the first output pass.
 
 ## Where they actually diverge
@@ -68,7 +68,7 @@ Same winning index out of 8 candidates, correlation differing at the **4th signi
 
 **Settled — construction of the DATA is exonerated.** Dataset provenance and any data-level
 ordering difference are ruled out by `raw` equality on both training tensors. Network
-initialisation is ruled out by the identical initial output pass. Nothing needs to be built to
+initialization is ruled out by the identical initial output pass. Nothing needs to be built to
 pin the dataset or re-derive its seeding.
 
 **Settled — #582 is real and observed directly**, not inferred: `x_val is None` on the CLI while
@@ -86,7 +86,7 @@ forked workers". This probe cannot, and should not be read as having done so.
 
 **Caveat**: one pair, one cell, cap 4. The identity results (`raw` equality, identical initial
 pass) are robust to that — they are exact equalities, not statistics. The correlation-difference
-magnitude is a single observation and should not be treated as a characterised effect size.
+magnitude is a single observation and should not be treated as a characterized effect size.
 
 ## Follow-up probe, 2026-08-29 — #572 CONFIRMED, and it is not float noise
 
@@ -117,7 +117,7 @@ Aggregate over the complete record — 8 candidates × 4 rounds × 4 sites = **1
 matching the raw log count exactly (no truncation):
 
 - **All 63 distinct `manual_seed` (seed, roll) pairs are identical across arms** (`diff` exit 0).
-- `seed`-labelled pairs: 38 shared, 26 service-only, 25 CLI-only — consistent with `random.seed`
+- `seed`-labeled pairs: 38 shared, 26 service-only, 25 CLI-only — consistent with `random.seed`
   (32 (cand, seed) combinations) always matching, plus a few coincidental collisions in the 0–100
   roll range, and `np.random.seed` otherwise differing.
 - **The derived candidate seeds are identical across arms in every case** — seed derivation is not
@@ -136,10 +136,10 @@ seed does not pin numpy).
 
 **Fix direction**: `_seed_random_generator` should draw the roll count from the `generator` it was
 handed, never from a hard-coded `random.randint`, so the count is always a function of the seed just
-set. That moves every numpy-drawn candidate initialisation, so it is a behaviour change and should
+set. That moves every numpy-drawn candidate initialization, so it is a behavior change and should
 be sequenced with the partition/tier decision rather than landed alone.
 
-**Probe-design note for the next reader**: labelling the sites by `seeder.__name__` collapsed two
+**Probe-design note for the next reader**: labeling the sites by `seeder.__name__` collapsed two
 pairs — `np.random.seed` and `random.seed` are both `seed`, and both torch seeders are
 `manual_seed`. The aggregate `seed`-site counts above are muddied by that; the per-candidate ordered
 reading and the unambiguous `manual_seed` result are what carry the conclusion. A future probe

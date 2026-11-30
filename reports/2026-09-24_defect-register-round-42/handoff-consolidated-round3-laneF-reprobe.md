@@ -173,7 +173,7 @@ Added lines with no r2 predecessor: L126, L128, L188, L192, L193, L471, L472, L5
 | L45: document 2's Step 0 messages [24f8d8] first | document 2 L23 | CONFIRMED |
 | L46: glob resolves to one directory; `ls -lt … \| head -4`; closing kills subagents | glob; directory listing; memory note | CONFIRMED |
 | L62: data `26491531` green | runs API | CONFIRMED |
-| L62: cascor `0fbb447a` 5/5 green, CI/CD 02:16:38Z, contains `b9484fef`; that commit's CI/CD cancelled 02:06:57Z | runs API; `merge-base` | CONFIRMED |
+| L62: cascor `0fbb447a` 5/5 green, CI/CD 02:16:38Z, contains `b9484fef`; that commit's CI/CD canceled 02:06:57Z | runs API; `merge-base` | CONFIRMED |
 | L66: #2089 at `a64d72fe`, 02:39Z | commits API (02:39:33Z) | CONFIRMED |
 | L66, L157, L159: BEHIND, CodeQL fail, unarmed, both PRs | `gh pr view` / `checks` at 02:45Z, 02:56Z, 03:00Z | CONFIRMED |
 | L67, L161-162: `94ce8b1f`, no PR | ref API; `pr list` | CONFIRMED |
@@ -212,7 +212,7 @@ Added lines with no r2 predecessor: L126, L128, L188, L192, L193, L471, L472, L5
 | — : 73 new probes free of credential shapes and the email | archiver patterns: 0; email: 0 | CONFIRMED |
 | L290: "every data release fails the same way…" | #2100 file L79-81 | CONFIRMED |
 | L291: D-B definition | document 1 L278 | CONFIRMED |
-| L366: `S` pin; runner not kept; runner behaviour | `common.py:16`, `:44`; tmpfs original | CONFIRMED (incomplete: L-1) |
+| L366: `S` pin; runner not kept; runner behavior | `common.py:16`, `:44`; tmpfs original | CONFIRMED (incomplete: L-1) |
 | L444: recurrence caps in optional extras | `pyproject.toml` sections | CONFIRMED |
 | L457: canopy `:134-137` | `dc5ea02e` | CONFIRMED |
 | L462: "survives every suite today" | document 1 L368 | CONFIRMED |

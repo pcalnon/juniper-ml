@@ -38,14 +38,14 @@ Nothing shared was written. All probes are under `…/scratchpad/v428r2/probes/`
 
 **4. LOW — `datasets.py:1035`: the `download_artifact` docstring says "carries a strong ETag".** It is published as the OpenAPI operation description; I confirmed that with `app.openapi()`. It contradicts the weak ruling and the route's own 200-header description. The same stale wording is in the test class docstring at `test_conditional_requests.py:231`.
 
-**5. LOW — a PATCH whose `If-None-Match` is a tag naming the current representation is untested.** Only `*` is tested (`:395`). My mutation N3, which honours only `*`, passes all 1821 tests. The real behaviour is correct: my matrix gives 412 with nothing written.
+**5. LOW — a PATCH whose `If-None-Match` is a tag naming the current representation is untested.** Only `*` is tested (`:395`). My mutation N3, which honors only `*`, passes all 1821 tests. The real behavior is correct: my matrix gives 412 with nothing written.
 
 **6. LOW — an orphaned artifact ignores a failing `If-Match` (`datasets.py:1077`).**
 - On the local-filesystem store, with the metadata deleted and the NPZ still present, `If-Match: "definitely-not-current"` returns 200 and the body.
 - RFC 9110 §13.1.1 says an origin server "MUST NOT perform the requested method if a received If-Match condition evaluates to false". The PR documents the orphan case for `*`, but not for a failing `If-Match`.
 - **Fix:** when preconditions are present and `exists()` is false but the stream opens, evaluate them with `etag=None`.
 
-**7. LOW (follow-up, out of stated scope) — `DELETE /v1/datasets/{id}` (`:1157`) and `/batch-tags` ignore `If-Match`.** A DELETE with a stale `If-Match` returns 204 and the dataset is gone, on the very resource that now carries a strong ETag. Either record this or document that `PATCH .../tags` is the only write that honours preconditions.
+**7. LOW (follow-up, out of stated scope) — `DELETE /v1/datasets/{id}` (`:1157`) and `/batch-tags` ignore `If-Match`.** A DELETE with a stale `If-Match` returns 204 and the dataset is gone, on the very resource that now carries a strong ETag. Either record this or document that `PATCH .../tags` is the only write that honors preconditions.
 
 **8. LOW — `docs/api/JUNIPER_DATA_API.md:73-74`: the deprecation policy is not scoped to 1.0.** It still says features are "announced at least 2 minor versions in advance". Items 3 and 5 were amended for 0.x, but this release removes fields with no notice period. Scope item 4 the same way.
 
@@ -53,7 +53,7 @@ Nothing shared was written. All probes are under `…/scratchpad/v428r2/probes/`
 
 **10. NIT — a malformed `If-None-Match` on PATCH is ignored and the write goes ahead (`http_cache.py:140/:173`).** The module's reason for failing a malformed `If-Match` — that proceeding is "the unsafe direction" (`:147`) — applies equally to a write's `If-None-Match`.
 
-**11. NIT — two behaviours are unasserted:**
+**11. NIT — two behaviors are unasserted:**
 - the `Cache-Control` header on the artifact 304 (my mutant N4 survives);
 - "a 412 on the artifact route is not an access" (N6 survives).
 

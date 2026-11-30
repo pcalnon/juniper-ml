@@ -142,7 +142,7 @@ No method takes `**kwargs`, so the transport's `setdefault` at `:265` is unreach
 public calls — including `predict`, the other long-running one. The `APD-RCLIENT-002` close is
 honest about this (*the other public calls stay on the client-wide scalar*); the handoff dropped
 the qualifier. Related and uncorrected at the time: the `APD-ECO-003` ruling text in the register
-still said *"The transport already honours it … so only the public signatures are missing"*, which
+still said *"The transport already honors it … so only the public signatures are missing"*, which
 is false for juniper-cascor-client (`client.py:530` takes no `**kwargs`, passes `timeout=self.timeout`
 literally at `:544`).
 

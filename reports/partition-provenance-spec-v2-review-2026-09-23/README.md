@@ -1,6 +1,6 @@
 # Decision 12 spec v2 — review round 2, lane reports
 
-Consensus review round 2 of `notes/JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_PARTITION-PROVENANCE-SPEC.md`, run on 2026-09-23 against v2 frozen at juniper-ml `8c9d65f` (juniper-ml#2060). That document's §15 consolidates these reports. The files here are each lane's **final report, verbatim**: they have not been edited, summarised or corrected. A claim in them is the lane's own, and §15 records which claims were checked and how each one is disposed of.
+Consensus review round 2 of `notes/JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_PARTITION-PROVENANCE-SPEC.md`, run on 2026-09-23 against v2 frozen at juniper-ml `8c9d65f` (juniper-ml#2060). That document's §15 consolidates these reports. The files here are each lane's **final report, verbatim**: they have not been edited, summarized or corrected. A claim in them is the lane's own, and §15 records which claims were checked and how each one is disposed of.
 
 | file | lane | lens | verdict |
 | --- | --- | --- | --- |

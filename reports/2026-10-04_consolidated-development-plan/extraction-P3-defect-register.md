@@ -245,4 +245,4 @@ Abbreviations: "consolidated" = `prompts/thread-handoff_automated-prompts/HANDOF
   - the notes renderer's "breaking: NO".
 - **Other sessions:** `ListAgents` is unavailable here. "No session is working P3" rests only on no file changes since 10-01 in the data, cascor and canopy worktrees.
 - **Not probed:** live Sentry, the CodeQL lesser-alert count, the data branch's trial merge, the real-service 422 measurements, dirty-worktree contents, local cascor branches, and the JuniperData conda environment's fastapi/starlette versions.
-- **Judgement, not measurement:** the Effort and Criticality columns.
+- **Judgment, not measurement:** the Effort and Criticality columns.

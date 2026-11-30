@@ -62,7 +62,7 @@ It is the arm-time body. It lists 5 of the 8 commits and leaves out `281bc524`, 
 4. **Body 13**, "reset() clears it": it keeps it (`:2897-2902`). The later e02020d bullet in the same body says the opposite.
 5. **Body 14-15**, "a staged fetch refused after its annotation was written restores the previous one": no restore exists; `281bc524` removed it.
 6. **Body 15-17**, "Stop -> Start on retained data now reports null": it keeps the annotation (probe: `ds-1` retained).
-7. **Body 29**, `Allow-Symbol-Loss:` is not a parseable trailer (`%(trailers)` shows only `Co-authored-by`). main-verify honoured it anyway: "waived … OK: no unwaived symbol-loss findings".
+7. **Body 29**, `Allow-Symbol-Loss:` is not a parseable trailer (`%(trailers)` shows only `Co-authored-by`). main-verify honored it anyway: "waived … OK: no unwaived symbol-loss findings".
 
 ## Tests and CI
 - **The four named files:** 121 passed (29/34/14/44).
@@ -76,7 +76,7 @@ It is the arm-time body. It lists 5 of the 8 commits and leaves out `281bc524`, 
 ## Mutations (25)
 22 were killed by the named files.
 - **Mutations you asked for:**
-  - memoise a failed read: 4 tests catch it;
+  - memoize a failed read: 4 tests catch it;
   - set the annotation before the tensors: 2;
   - set it between conversion and the validation split: 1;
   - send the opt-in when membership is unknown: 5;

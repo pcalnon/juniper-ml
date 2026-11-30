@@ -199,7 +199,7 @@ Aliases: **HO** is `HANDOFF_2026-10-03_partition-arc-decision-12-consolidated.md
 - No script, test or gate was run. The 52-PASS result rests on an archived lane report, and nothing re-proved the citation pins.
 - Worktree dirty state was not probed with git; I only grepped file contents.
 - I did not read S1, S2 and S4 in full. P5-02 relies on SPEC §15's own count of their findings.
-- Lane D's findings exist only as H-0924 summarises them.
+- Lane D's findings exist only as H-0924 summarizes them.
 - The quiet-window reading is from 21:00Z only.
 - EQ was skimmed for overlap; its own items belong to another extractor.
 - A PyPI version shows what is published, not what the wheel contains.

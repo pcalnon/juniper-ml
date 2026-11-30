@@ -22,7 +22,7 @@
 
 ## Findings
 
-| ID | Severity | Location (tool "tool Lnn", or plan "Lnnn") | Claim or behaviour | Measured (input → exit code, findings) | Proposed correction |
+| ID | Severity | Location (tool "tool Lnn", or plan "Lnnn") | Claim or behavior | Measured (input → exit code, findings) | Proposed correction |
 | --- | --- | --- | --- | --- | --- |
 | R6A1-01 | BLOCKER | tool L140, L124–127; plan L280–282 | `\s*` after `[:=]` crosses lines and matches never overlap: an empty B9-named key swallows the next line, and the path allowlist (on the whole match) drops it | 11 layouts exit 0, canary 11/11 (tests 3–7, 9, 12, 13, 15, 16), e.g. empty `PASSPHRASE_FILE=` then `PASSPHRASE=<random>` (note 1) | `[ \t]*` for `\s*`/`\s+` at L140, L145, L150; anchor the allowlist to the key; add the layouts to the canary |
 | R6A1-02 | BLOCKER | tool L133–134, L145; plan L280–281 | `--settings-encryption-key=<key>`, the ecosystem's form (8 repo lines; 1 uses a space), matches no B9-class rule; only the default `generic-api-key` can | Caught of 150 keys per generator: base64-48 143, base64-32 142, urlsafe 145, hex 150 (test 35); word keys missed in 3 of 4 formats; B9 misses it too (note 2) | Separator-agnostic `_NAMES` (`settings[-_]encryption[-_]key`, …); plant a `+`-leading key in the canary |
@@ -132,7 +132,7 @@ Test 36 in detail:
 
 - CI's gitleaks 8.24.3, history scans (XC-LEAKS step 1) and `--config` probe mode beyond the canary.
 - Whether the real-file findings hold a real value: classified by shape only, by design; no matched value was read.
-- Exact RE2 behaviour in my shape classifier (Python `re`, used only to describe findings the gate reported).
+- Exact RE2 behavior in my shape classifier (Python `re`, used only to describe findings the gate reported).
 - Platforms other than Linux x86-64; very large or memory-exhausting inputs; how often sessions run gates concurrently with a shared `--workdir`.
 - Lane A2's and Lane A3's reports, which exist in the same directory and were not read.
 
@@ -141,4 +141,4 @@ Test 36 in detail:
 - That shapes outside the 75 formats and 15 empty-key layouts are caught.
 - That the 38 real-file findings hold no credential; the judgment rests on shape, not content.
 - That fixing these findings makes the gate correct; each fix needs its own re-test, and R6A1-01's fix changes which two-line forms match at all.
-- Host state, repository history, CI behaviour, or anything after 2026-10-05T14:10:35Z.
+- Host state, repository history, CI behavior, or anything after 2026-10-05T14:10:35Z.

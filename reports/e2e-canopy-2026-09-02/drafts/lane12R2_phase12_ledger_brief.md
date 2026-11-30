@@ -38,7 +38,7 @@ what the orchestrator re-derived, and what it did not apply.
    bound from runs 1–2's maximum in-flight times (16,363 and 17,308 ms × 3); `25c5c887`'s one parent and its check
    runs (`gh api repos/pcalnon/juniper-canopy/commits/25c5c887` and `…/check-runs?per_page=100`); the gate's
    `not (flags_ok and running)`, the pacer's `reason = changed ? 'extra' : (acked ? 'tick' : 'stale')`, the pacer's
-   behaviour with no request yet, and `n=seq` in `src/frontend/dashboard_manager.py` at `25c5c887`
+   behavior with no request yet, and `n=seq` in `src/frontend/dashboard_manager.py` at `25c5c887`
    (`gh api repos/pcalnon/juniper-canopy/contents/src/frontend/dashboard_manager.py?ref=25c5c887 -H "Accept: application/vnd.github.raw"`);
    Phase 9's allow-arm table and Matrix ruling on F-CANOPY-025 (`grep -n "allow arm, driven on demo legs"` and
    `grep -n "stays counted \*\*FIXED\*\*"` in the ledger); and that

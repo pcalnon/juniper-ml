@@ -233,7 +233,7 @@ Documents referenced:
 - **The precedent is misdescribed.** `…VALIDATION-EVIDENCE.md` :6992 heads F-052 "NOT a separate defect — this is F-CANOPY-035's mechanism on the next callback". :646 says F-052 was "first mis-filed as the separate finding". canopy#613's title (b7922569) is F-053's exact mechanism: "the metrics-store poll re-requested over itself, so no response ever applied (F-CANOPY-035)". The precedent supports P1, but it also says this is not a separate finding. The draft can't claim both from it.
 - **The draft omits three prior entries.**
   - F-027 (`…VALIDATION-EVIDENCE.md` :345, P0/P1): "three panels stay frozen at mount defaults through a whole live run". It was fixed and re-driven live on 2026-08-24, on this panel and these five rows.
-  - F-050 (:6713): the same symptom, filed at **P2** on 2026-09-08 "as the third instance of the F-CANOPY-035 class", then withdrawn for tab bleed. Its re-filing condition is met by A1 (`active_tab_per_sample: {"Candidate Metrics": 32}`), A2 (`active_tab_inputs: {"candidates": 27}`) and A3. That point favours the draft, but it must be cited.
+  - F-050 (:6713): the same symptom, filed at **P2** on 2026-09-08 "as the third instance of the F-CANOPY-035 class", then withdrawn for tab bleed. Its re-filing condition is met by A1 (`active_tab_per_sample: {"Candidate Metrics": 32}`), A2 (`active_tab_inputs: {"candidates": 27}`) and A3. That point favors the draft, but it must be cited.
   - F-048 (:6525, still OPEN at **P2**) is described at :6540 as "Same family as F-035, same fix at the trigger". The draft needs to reconcile P1 with it, or re-grade F-048.
 - **The contract citation leaves out the row that applies.** F-004's contract (:183–188) has a fourth row: "during-run steady-state polling surfaces — best-effort; **no freshness guarantee**". The panel's refresh during a run falls under that row. The real ground for filing is the scope limit at :190–193 ("does not cover a surface that never renders at all"), the same absent-not-late ground F-035, F-052 and F-037 were filed on.
 - **"Permanent" is not established.** What is established: on 9bffaba1, 0 periodic applies in every observed 1000 ms window. The longest is about 3 minutes continuous per A3 run (tab switch at 20.7/25.5/24.1 s, first 10000 ms phase at 204.1/214.6/208.2 s). Every other window is 60–107 s. The result depends on page lag exceeding the tick gap, and that lag responds to load (next section).
@@ -261,7 +261,7 @@ Documents referenced:
 ## Disposition 3 (M-CANDIDATES-01/-02/-03/-04/-06 → FAIL): justification REFUTED, conclusion WEAKENED
 
 - **The rows assert content, not liveness** (`…TEST-MATRIX.md` :457–462):
-  - -01: "Pool status + colour"
+  - -01: "Pool status + color"
   - -02: "Pool phase; default `"Idle"`"
   - -03: "Pool size; default `"0"`"
   - -04: "Hidden unless `candidate_epoch` **and** `candidate_total_epochs` are present; then … shows `e/T`"
@@ -312,7 +312,7 @@ The f9defb4 PASS was scored on liveness (ledger Phase 2, 2026-08-24). So F-053 l
 
 I found a regression in Disposition 4, the proposed fix. The mechanism claim holds for the writer, but its wording needs to change. I changed no files.
 
-**Method.** I read the dash 4.2.0 renderer (`dash_renderer.dev.js` in JuniperCanopy1), the `dcc.Interval` source from the shipped `dash_core_components.js.map` (`Interval.react.js`), canopy `origin/main` 9bffaba1, and the diffs of canopy#613 and #614. I re-analysed `2026-09-22_laneA3_candidate_tick_period_run{1,2,3_nolifecycle}.json` with `json.load`. The cadence and cascade figures below come from a Monte Carlo over A3's own distributions:
+**Method.** I read the dash 4.2.0 renderer (`dash_renderer.dev.js` in JuniperCanopy1), the `dcc.Interval` source from the shipped `dash_core_components.js.map` (`Interval.react.js`), canopy `origin/main` 9bffaba1, and the diffs of canopy#613 and #614. I re-analyzed `2026-09-22_laneA3_candidate_tick_period_run{1,2,3_nolifecycle}.json` with `json.load`. The cadence and cascade figures below come from a Monte Carlo over A3's own distributions:
 - **L** (request to page-side body parse): n=518, p50 5.09 s, p90 6.74 s, max 11.58 s.
 - **τ** (tick gaps in the 1000 ms phases): n=253, p50 1.98 s.
 
@@ -355,7 +355,7 @@ That Monte Carlo is a model on an idle `Completed` fixture, not a measurement.
 
 **1d. Cadence and contract. SURVIVES, with a corrected citation.**
 - The 10 s arm did not lower L: median 7.73 / 4.41 s, against 5.81 / 4.53 s in the 1000 ms phases (run2 / run3). Guarding this writer will not shorten L.
-- Modelled guarded write cadence: p50 7.1 s, p90 8.9 s, p99 10.9 s.
+- Modeled guarded write cadence: p50 7.1 s, p90 8.9 s, p99 10.9 s.
 - The three consumers are serverside, so the badge's data is about 10.3 s old when it paints (p90 12.7 s). About 11% of consumer renders would be evicted by the next store write.
 - The F-CANOPY-004 row that governs refresh is "during-run steady-state polling surfaces: best-effort; no freshness guarantee" (`JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md:188`). A 6–10 s refresh is inside the contract.
 - Disposition 1 cites the ≤16 s and ≤40 s rows instead. Those govern first paint. The correct basis for filing is the scope-limit clause at :190-193.
@@ -376,7 +376,7 @@ That Monte Carlo is a model on an idle `Completed` fixture, not a measurement.
   - Every poller with a period shorter than L stays broken; Disposition 5's status bar and latency-display are two already. The shared fast lane cannot be guarded one rider at a time (#613's own note).
   - `running=` also adds 6 dispatches per request (:795-803).
 - **Case for it.** It is the only change measured to turn never-apply into apply (#613: 0 → 66 rows on matched legs). The panel currently shows *wrong* values (pool size 0 against 8). The systemic work is larger and already scheduled.
-- **Net.** Ship a per-writer bridge that does not write `disabled`, plus cheap cuts to the dispatch rate, and prioritise the structural work.
+- **Net.** Ship a per-writer bridge that does not write `disabled`, plus cheap cuts to the dispatch rate, and prioritize the structural work.
 - **Churn leads found in source** (costs not measured):
   - `metrics-panel-update-interval` (`metrics_panel.py:555`) ticks at 1 Hz and nothing in `src/` consumes it.
   - `replay-player-panel-weight-drain` (`replay_player_panel.py:137`) ticks at 500 ms and is not gated. Its comment at :133-136 says it rides the fast lane; the code gives it its own interval.
@@ -443,7 +443,7 @@ I worked from two fresh detached worktrees: PR head `7cfad9fc` and `main` at `05
 ## 2. CI unit selection on the head
 I ran it exactly as `ci.yml` does, from the repo root, which is not AGENTS.md's `cd src` form.
 - `collected 5138 items / 15 deselected / 5123 selected`, then **`5123 passed, 15 deselected, 10 warnings in 204.98s`**.
-- Coverage **96.48%**, and the 80% gate passed. `manager.py` is at **96.60%**; its only uncovered new branch is the cancelled-close case at line 878.
+- Coverage **96.48%**, and the 80% gate passed. `manager.py` is at **96.60%**; its only uncovered new branch is the canceled-close case at line 878.
 - Main selects 5106, so the PR adds exactly the 17 new tests, and all of them are picked up by the CI marker filter.
 - The author's "21 subtests passed" only prints without `--verbose`, which CI uses. The same three test files show it without the flag and omit it with the flag.
 - Quick integration tier: **172 passed, 26 deselected** (from the junit file; CI's extra `-q` hides the summary line).
@@ -467,10 +467,10 @@ It binds `127.0.0.1:0`, and the OS picks ports from 32768–60999, so 8201/8202 
 
 ## 5. Mutation check (my head worktree only)
 I made each change, ran the module, then restored the file and confirmed it matched the commit. At the end the tree was identical to `7cfad9fc` and the module was back to 17 passed.
-- **Removed the pre-broadcast serialisation check** (`manager.py:823-824`): 6 failed. `test_numpy_broadcast_drops_and_closes_nobody` went red at line 183 with `assert set() == {…}`.
+- **Removed the pre-broadcast serialization check** (`manager.py:823-824`): 6 failed. `test_numpy_broadcast_drops_and_closes_nobody` went red at line 183 with `assert set() == {…}`.
 - **Removed the `close()` step** (`manager.py:836-837`): 7 failed. `test_send_error_drops_and_closes_only_that_subscriber` went red at line 382 with `assert [] == [1011]`, and both handler tests timed out on the half-open socket.
 - Extra checks on the author's "each part is load-bearing" claims, one failure each, all as the author described:
-  - Unshielding the close fails `test_close_wait_is_bounded…` (the close gets cancelled).
+  - Unshielding the close fails `test_close_wait_is_bounded…` (the close gets canceled).
   - Putting back main's `training_stream.py` fails `test_frame_in_flight…` with `RuntimeError: WebSocket is not connected. Need to call "accept" first.`
   - Closing each subscriber before the others are forgotten fails `test_every_failed_subscriber_is_forgotten_before_any_close`.
   - Dropping the UTF-8 encode step fails `test_undecodable_text_is_refused_the_same_way`.
@@ -526,7 +526,7 @@ I've opened PR #674 for F-CASCOR-004; it is not merged. All 24 required checks p
 ## Assumptions that were false or incomplete
 - **`disconnect()` idempotency:** it already held on `main` (the first call pops the connection record), so that test is a pin, not a fix.
 - **The receive loop was not safe after the new close.** Once the server has closed a socket, Starlette raises `RuntimeError` from `receive_text()`, not `WebSocketDisconnect`. A frame from the peer still in flight would have crashed the handler with an unhandled exception. The `training_stream.py` change fixes this, and a test fails without it.
-- **Bounding the close with a plain timeout doesn't work.** uvicorn's `websockets` implementation swallows a cancelled `close()` once the close frame is written, and its docs discourage cancelling it. So the broadcast waits at most the send timeout, and the close finishes in the background instead of being cancelled. A test fails with the plain-timeout version.
+- **Bounding the close with a plain timeout doesn't work.** uvicorn's `websockets` implementation swallows a canceled `close()` once the close frame is written, and its docs discourage canceling it. So the broadcast waits at most the send timeout, and the close finishes in the background instead of being canceled. A test fails with the plain-timeout version.
 - **`send_failures` no longer counts serialization failures.** The finding named it as the counter to watch; for this fault, `unserializable_messages_total` replaces it.
 
 ## Choices and things not done
@@ -534,7 +534,7 @@ I've opened PR #674 for F-CASCOR-004; it is not merged. All 24 required checks p
 - **CHANGELOG placement:** open PR #672 also inserts at the top of the same `### Fixed` list. I put my entry at the end of that list; a 3-way merge of the two versions shows 0 conflicts.
 - **ERROR log not rate-limited:** a per-epoch producer bug would log once per epoch. I left it unthrottled so the defect stays visible; the counter carries the volume.
 - **No check when nobody is subscribed:** a broadcast with no subscribers still returns early before the check, so nothing is logged when nobody could be dropped.
-- **Not touched:** the juniper-ml metrics catalogue `notes/JUNIPER_2026-05-08_JUNIPER-ECOSYSTEM_METRICS-DOCUMENTATION.md`, which doesn't list the new metric. Also left alone: the ledger's F-CASCOR-004 status, and canopy's separate F-CANOPY-049.
+- **Not touched:** the juniper-ml metrics catalog `notes/JUNIPER_2026-05-08_JUNIPER-ECOSYSTEM_METRICS-DOCUMENTATION.md`, which doesn't list the new metric. Also left alone: the ledger's F-CASCOR-004 status, and canopy's separate F-CANOPY-049.
 - **PR body attribution order:** the body ends with the 🤖 line as you asked, with the session URL on the line before it.
 
 The ledger cited is juniper-ml `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` (entry F-CASCOR-004). The only PR numbers cited, #632 and #672, were checked with `gh`. No juniper-ml documents were changed.

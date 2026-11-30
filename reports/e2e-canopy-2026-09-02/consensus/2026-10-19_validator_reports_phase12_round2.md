@@ -48,7 +48,7 @@ Nothing else: the squash, CI, signatures, dates, the gate and pacer code, the st
 
 **WHAT YOU COULD NOT CHECK**
 
-- Anything live: no service, no trio, no built canopy app; the wiring comparison's symmetric difference and the mutation check (labelled as the session's, as the pass says).
+- Anything live: no service, no trio, no built canopy app; the wiring comparison's symmetric difference and the mutation check (labeled as the session's, as the pass says).
 - That `main`'s mode store was an Input of the feeder "and the fetch went out at once" (Phase 11's reading of `main`; not re-fetched here).
 - Whether the `:8052` leg hot-reloads (the run-3 provenance assumption, stated in the text); the README's run windows (17:43–18:47, 19:02–19:33, 19:33–20:04 CDT) are consistent with the three build dates.
 - The load readings (32.7 at 18:17, 9.9 / 5.9) — README assertions only.

@@ -10,7 +10,7 @@ THE ARTIFACT: juniper-canopy local commit `b07943d6` (worktree `/home/pcalnon/De
 ROUND 4'S FINDINGS (what the corrections claim to answer):
 1. MINOR: the message said "Its finding 2, #676's PR description, is refreshed on the PR itself", but the PR body had not been edited.
 2. MINOR: `CHANGELOG.md` said "The player also keeps its session view." That is false against cascor, where the player never shows a session (F-CANOPY-059: `render_session` raises `KeyError: 0` on cascor's dict `range`). It asked for an F-CANOPY-059 bullet in the FAQ's status note, and listed several sentences as incomplete.
-3. NIT: the FAQ note's scope sentence mislabelled the related-work notes. Only the g-3 and g-7 notes are stale.
+3. NIT: the FAQ note's scope sentence mislabeled the related-work notes. Only the g-3 and g-7 notes are stale.
 4. NIT: "loosening what counts as a consumer" and "by exact id" claim more than the tests pin. An `endswith` mutant survives.
 5. NIT: the message and the CHANGELOG list three errors in #676's squash body; the ledger lists five.
 6. NIT: "3.0 of the 6.6 ticks" dropped "steady-state"; the census leaves out the one-shot `params-init-interval`.

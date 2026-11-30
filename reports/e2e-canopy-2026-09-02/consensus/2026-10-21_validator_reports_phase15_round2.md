@@ -292,7 +292,7 @@ The FIXED disposition is unaffected by this defect.
 - **What breaks.**
   - The new sentence documents an input the panel refuses: spaces for `output_bias`, `hidden_unit_weights` and `hidden_unit_bias`.
   - It drops the semicolon and newline forms those targets accept (`_parse_float_list`, `network_editor_panel.py:418-434`).
-  - By Phase 13's manual rule, this is a documented behaviour broken.
+  - By Phase 13's manual rule, this is a documented behavior broken.
 - **Ledger `:13103-13105`.**
   - Current: "The sentence now states the row idiom and the flat-list reshape; the parser is unchanged, the smaller of the two changes the entry offered."
   - Replace with: "The sentence now states the row idiom and the flat-list reshape for `output_weights`; the parser is unchanged. Its first clause, 'Values are floats separated by commas or spaces' (`aeeaf29b` `docs/USER_MANUAL.md:500`), is wrong for the other three targets: `_parse_float_list` (`network_editor_panel.py:418-434`) splits on commas, semicolons and newlines only, so `0.1 0.2` for `output_bias` is refused (`could not convert string to float`), and the forms those targets do accept are no longer documented. Owed as item 34, before the release that ships canopy#761."
@@ -364,7 +364,7 @@ The FIXED disposition is unaffected by this defect.
 2. **Ledger `:12859-12860`.** Current: "(restart 1.0–1.2 s, Live Switch 0.3–0.7 s)". Replace with: "(the responses at +1.0–1.2 s for the restart and +0.3–0.7 s for the Live Switch)". The alert lives are 1.05–1.35 s and 0.58–0.75 s.
 3. **Ledger `:3215-3217`.**
    - Current: "On the stale input Phase 14 recorded (`values=[True, False, False, False]` over `learning_rate, max_iterations, patience, output_epochs`, store `["learning_rate", "max_iterations"]`)".
-   - Replace with: "On the stale input Phase 14 recorded (`early#2`'s third body: 22 boxes triggered, `learning_rate` checked and `max_iterations` not, State `["max_iterations", "learning_rate"]`; the unit test pins a four-key analogue)".
+   - Replace with: "On the stale input Phase 14 recorded (`early#2`'s third body: 22 boxes triggered, `learning_rate` checked and `max_iterations` not, State `["max_iterations", "learning_rate"]`; the unit test pins a four-key analog)".
    - `patience` and `output_epochs` are not Parameters-table keys.
 4. **Ledger `:3251-3252`.**
    - Current: "M-PARAMETERS-04, -05 and -06 pass on their own expectations in every drive."

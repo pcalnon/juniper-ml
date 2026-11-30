@@ -59,7 +59,7 @@ Abbreviations below stand for these files (all paths from the juniper-ml root):
 | P10-07 | Decide R4-B's proposal: add a §6 failure mode to CPROC for "a target that moves faster than a round" | H0911 `:541-544` | [VERIFIED 2026-10-04: no such text in CPROC] | OWNER-DECISION | — | juniper-ml | S | HYGIENE |
 | P10-08 | Decide R4-B's proposal: graduate `ci_tools_pin_census_remote.py` into `util/`, with its self-test in CI | H0911 `:545-546` | [VERIFIED 2026-10-04: still under `util/ad-hoc/`; no `.github/` or `tests/` reference] | OWNER-DECISION | — | juniper-ml | M | HYGIENE |
 | P10-09 | Decide whether H0911's termination deviation stands: round 5 changed a disposition and three numbers, and was confirmed by self-check, not a round 6 | H0911 `:443-447` ("The owner may judge that differently") | [NOT RE-PROBED — text only; unchanged on main] | OWNER-DECISION | — | juniper-ml | S | HYGIENE |
-| P10-10 | Create the throwaway repository that tests empty-environment-name behaviour, only if Wave 4 takes the conditional shape | H0911 `:303-305`; DOCKERHUB procedure `:175` | [VERIFIED 2026-10-04: P10C files it under "MOVED TO P4", but P4's file has 0 hits for "throwaway" or "conditional"] | OWNER-ACTION (creates a repo); BLOCKED-ON P4's Wave-4 shape choice | P4 | new repo | S | UNBLOCKER |
+| P10-10 | Create the throwaway repository that tests empty-environment-name behavior, only if Wave 4 takes the conditional shape | H0911 `:303-305`; DOCKERHUB procedure `:175` | [VERIFIED 2026-10-04: P10C files it under "MOVED TO P4", but P4's file has 0 hits for "throwaway" or "conditional"] | OWNER-ACTION (creates a repo); BLOCKED-ON P4's Wave-4 shape choice | P4 | new repo | S | UNBLOCKER |
 
 ## 2. Owner decisions pending
 

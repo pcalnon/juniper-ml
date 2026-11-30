@@ -35,7 +35,7 @@
 | R2A-10 Two bench caps; they bind only at 0.17.0 | MINOR | Accepted | Wave 1 data step 3; §5 R-DATA; §9 |
 | R2A-11 L2277 vs L2278 | NIT | Accepted | Wave 0 owner step 3; §10 P1 |
 | R2A-12 Row details; cascor's two locks | NIT | Accepted | XC-PRESERVE rows i, m, n; Wave 1 security step 4; §5 R-CASCOR |
-| R2B-01 Not a screen | BLOCKER | Accepted (re-derived) | XC-PRESERVE method; §9 "Every public push" row; the tripwire is labelled as one |
+| R2B-01 Not a screen | BLOCKER | Accepted (re-derived) | XC-PRESERVE method; §9 "Every public push" row; the tripwire is labeled as one |
 | R2B-02 The no-push rule blocks P1-09/P1-10 | MAJOR | Accepted | XC-PRESERVE method |
 | R2B-03 §3/§9 contradiction | MAJOR | Accepted | Pushes are gated on a local scan, not on XC-LEAKS landing (§3, §9) |
 | R2B-04 S0.8 deletion path | MAJOR | Accepted | S0.8 also sets `JUNIPER_E2E_PROJECT_DIR`, checks the dry run's `rm` path, and rebases on ml#2139; H-15 |
