@@ -25,7 +25,7 @@ Route: GraphQL PRs by head branch plus force-push events, the REST run list for 
 ### 2. Soak census: confirmed, except the PR count
 Route: PR-first. GraphQL took 70 PRs → 212 commits (including force-pushed ones) → Actions check suites → the soak job; logs came from REST. It found all 199 CI runs the REST list shows since 00:37:10Z, so the enumeration is complete.
 - **At the census point** (between 20:45Z and 21:22Z):
-  - runs, logs and files: 191 runs; 12 unreadable, all cancelled, each followed within 10 min by a newer run on the same PR; 17 with no markdown changed; 162 examined 367 files. ✓
+  - runs, logs and files: 191 runs; 12 unreadable, all canceled, each followed within 10 min by a newer run on the same PR; 17 with no markdown changed; 162 examined 367 files. ✓
   - findings: 30 runs flagged, 9 distinct findings, exactly the claimed 2 true and 7 false. ✓
   - flagged at the final head: exactly #1969, #1973, #1976, #1980, #1983, #1992, #2007, #2009. ✓
 - **57 PRs, not 56.** #1971 was closed without merging and had 2 examined runs. `commits/c76098b9…/pulls` and `commits/f53aba46…/pulls` both return `[]`, so the reprobe's way of finding PRs cannot see it.

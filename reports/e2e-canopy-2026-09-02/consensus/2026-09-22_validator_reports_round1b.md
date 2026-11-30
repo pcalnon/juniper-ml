@@ -23,9 +23,9 @@ Every run was against canopy `9bffaba1` on `:8051`, before and after. That check
 - **Branch attribution:** every `no_update` request carried `ws_live=False`, window mode, and a `State` equal (Python `==`) to the handler's own fetch. That leaves only the Stage 2 branch (`dashboard_manager.py:7618`). The canopy log has zero fetch-error warnings, and other `frontend.*` log lines do reach it, so the error branches were not taken.
 - **Source:** the condition is `isinstance(current_metrics, list) and metrics == current_metrics`, compared against `State("metrics-panel-metrics-store","data")`. That block is unchanged since canopy#511. What changed is its `State` operand: it was `[]` in the 08-29 probe and is now the full 95-row list. canopy#613 is an ancestor of `9bffaba1`; I did not bisect.
 - **Positive control, and whether the opposite answer was possible:** it was. Changing the window size from 500 to 10 produced a second carried write (10 rows), then 5 `no_update` on the new value. The client copy moved `[]` → 95 → 10 rows, and a second instrument (the renderer's own redux store) agreed with the request `State` at all four snapshots. A dead suppression would have shown every poll carried with `State []`.
-- **Wording I would accept:** "FIXED (behaviour), attributed to canopy#613, verified live on canopy 9bffaba1 at idle, two runs: 1 carried + 10 `no_update` per 90 s, every `no_update` in the Stage 2 branch; no change to the suppression itself."
+- **Wording I would accept:** "FIXED (behavior), attributed to canopy#613, verified live on canopy 9bffaba1 at idle, two runs: 1 carried + 10 `no_update` per 90 s, every `no_update` in the Stage 2 branch; no change to the suppression itself."
 - **Two caveats for that wording:**
-  - The title's second clause is still true. `test_metrics_identical_fetch_is_no_update` still compares in-process objects, and no browser-level test pins this behaviour. Carry it as a test-gap follow-up.
+  - The title's second clause is still true. `test_metrics_identical_fetch_is_no_update` still compares in-process objects, and no browser-level test pins this behavior. Carry it as a test-gap follow-up.
   - Only idle was measured.
 
 ### Claim 2: M-METRICS-18 — REPRODUCED; FAIL is the honest verdict
@@ -74,7 +74,7 @@ Files are in `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktr
 
 I finished the review of juniper-cascor PR #674 (head `7cfad9fc`). My recommendation is **merge after a change**. The fix does what the ledger asks, but the background close logs a false ERROR on Python 3.14, and two claims in the PR body are not true on the stack Docker actually runs.
 
-**Which stack I tested on.** The Dockerfile installs `requirements-cpu.lock`: uvicorn 0.53.0, websockets 17.1, starlette 1.6.0, fastapi 0.141.1, on `python:3.14-slim`. There `ws="auto"` selects uvicorn's newer sansio websocket implementation. The local `JuniperCascor1` env (uvicorn 0.46, websockets 16) selects the older legacy implementation. The PR's probe, and its reasoning about how a close behaves when cancelled, cover only the legacy one. I ran everything on both.
+**Which stack I tested on.** The Dockerfile installs `requirements-cpu.lock`: uvicorn 0.53.0, websockets 17.1, starlette 1.6.0, fastapi 0.141.1, on `python:3.14-slim`. There `ws="auto"` selects uvicorn's newer sansio websocket implementation. The local `JuniperCascor1` env (uvicorn 0.46, websockets 16) selects the older legacy implementation. The PR's probe, and its reasoning about how a close behaves when canceled, cover only the legacy one. I ran everything on both.
 
 The PR's own probe passes on both stacks. I also built a real slow client that stops reading, and ran it on both stacks. On one extracted copy of the PR tree I tested one candidate fix, and on a second copy a candidate fix plus a `training_stream.py` change.
 
@@ -100,11 +100,11 @@ The PR's own probe passes on both stacks. I also built a real slow client that s
 - **Fix:** replace it with `done, _ = await asyncio.wait({closing}, timeout=...)`, which neither cancels nor shields the close. With that change the PR's 17 tests all pass under `-W error`, and the ERROR count drops to 0 in all runs.
 - Secondary point: on the sansio stack a close to a peer that never reads waits indefinitely in `await self.writable.wait()` (`websockets_sansio_impl.py:433`). uvicorn's 10 s close timer only starts once the frame is written (`:520`). So the docstring's "finishes in the background under the server's own close timeout" (`manager.py:850-852`) is false there. I observed the task still pending at 47 s; the legacy stack gave up after about 30 s. This is not a regression, since `main` held such a peer forever.
 
-**3. Serialisation check — cost and equivalence CLEAR; one undisclosed behaviour change (RISK).**
-- Cost: one extra serialisation per broadcast, which is +20% with two subscribers. Measured: 14.6 µs for a 543 B metrics frame and 1.17 ms for a 42 KB topology, the same cost as each existing `json.dumps`.
-- It uses the same serialiser as Starlette's `send_json` (`json.dumps` with `separators=(",",":"), ensure_ascii=False`, `websockets.py:174`, byte-identical in 1.0.0 and 1.6.0). It also does the UTF-8 encode that both uvicorn implementations do.
+**3. Serialization check — cost and equivalence CLEAR; one undisclosed behavior change (RISK).**
+- Cost: one extra serialization per broadcast, which is +20% with two subscribers. Measured: 14.6 µs for a 543 B metrics frame and 1.17 ms for a 42 KB topology, the same cost as each existing `json.dumps`.
+- It uses the same serializer as Starlette's `send_json` (`json.dumps` with `separators=(",",":"), ensure_ascii=False`, `websockets.py:174`, byte-identical in 1.0.0 and 1.6.0). It also does the UTF-8 encode that both uvicorn implementations do.
 - No race with the training thread: the message builders deep-copy through pydantic `model_dump` (verified), and the interpreter is a standard GIL build.
-- The behaviour change: the check (`:823`) runs before chunking. On `main`, a message over 60,000 bytes containing a NumPy scalar or a lone surrogate was still delivered, because the chunker coerces with `json.dumps(default=str)` (`:760`). On a real server, `main` delivered 4 chunks for each such message and the PR refuses both.
+- The behavior change: the check (`:823`) runs before chunking. On `main`, a message over 60,000 bytes containing a NumPy scalar or a lone surrogate was still delivered, because the chunker coerces with `json.dumps(default=str)` (`:760`). On a real server, `main` delivered 4 chunks for each such message and the PR refuses both.
 - No current producer is affected: `get_topology` emits native types (`lifecycle/manager.py:4700-4715`). But the PR body's "refuses nothing Starlette accepts" should note this.
 
 **4. `send_personal_message` returning False — CLEAR.**
@@ -121,7 +121,7 @@ The PR's own probe passes on both stacks. I also built a real slow client that s
 **6. Metric naming and registration — CLEAR.**
 - `observability.py:569-574` registers the counter through `juniper_observability.register_or_reuse`, which adopts the existing collector on a "Duplicated timeseries" (`prometheus_helpers.py:94-110`). Registration happens under `_ws_metrics_lock`, so a double import cannot raise.
 - The helper at `:685-693` mirrors `ws_inc_broadcast_timeout`, and the call site is wrapped defensively (`manager.py:730-735`).
-- Already disclosed in the PR: the juniper-ml metrics catalogue does not list the new metric.
+- Already disclosed in the PR: the juniper-ml metrics catalog does not list the new metric.
 
 **7. Thread safety — CLEAR.**
 - The new counter is updated under `_seq_lock` (`:716-717`) and read under it (`:1105-1110`). `_pending_closes` is only touched on the event loop.

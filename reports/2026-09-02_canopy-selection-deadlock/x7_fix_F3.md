@@ -1,4 +1,4 @@
-# X7 fix design — F3 lens: operational semantics and failure behaviour
+# X7 fix design — F3 lens: operational semantics and failure behavior
 
 **Author lens**: what the system *should do* when a dependency is unreachable — what health
 means, what an orchestrator does with it, what an operator sees, and whether the degraded
@@ -68,8 +68,8 @@ saturated but under the probe timeout".
 **C-2 — the pod kill needs the black-hole case *or* queue saturation, not the 3.0 s case
 alone.** Helm `timeoutSeconds: 10` (`values.yaml:232`) exceeds a single 3.0 s block, so
 connection-refused does not trip liveness per-call. It trips it by **queueing**: canopy's
-dashboard polls at ~1 Hz across many callbacks; with a 3.0 s serialised service time the
-loop's utilisation is ρ ≈ 3, the queue grows without bound, and observed latency crosses
+dashboard polls at ~1 Hz across many callbacks; with a 3.0 s serialized service time the
+loop's utilization is ρ ≈ 3, the queue grows without bound, and observed latency crosses
 10 s within tens of seconds. So the kill is reachable in both cases, but by different
 mechanisms — and the fix must therefore address **concurrency**, not only per-call latency.
 (Reasoned from the measured 3.0 s and the poll cadence; not separately instrumented.)
@@ -187,7 +187,7 @@ upstream from a health endpoint at all" (my choice).
   seed already says `"live"`.
 - That seed is then **overwritten on the first fast tick** by the clientside peek
   (`dashboard_manager.py:3691-3701`).
-- `src/frontend/assets/ws_dash_bridge.js:51` initialises
+- `src/frontend/assets/ws_dash_bridge.js:51` initializes
   `_connectionStatus: {..., mode: "live"}` and `peekConnectionStatus()` at `:138-149`
   returns `mode: status.mode || "live"`.
 - `src/frontend/assets/websocket_client.js:372-379` sets `mode: "live"` as a **hardcoded
@@ -202,7 +202,7 @@ gauge — *"reading `settings.demo_mode` directly would lie about the live state
 it there (`set_demo_mode_active(backend.backend_type == "demo")`). The same reasoning was
 never applied to the UI store.
 
-**N-10 — the fabrication reaches persisted artifacts, partially labelled.**
+**N-10 — the fabrication reaches persisted artifacts, partially labeled.**
 `POST /api/v1/snapshots` in demo mode (`main.py:2282-2322`) returns **HTTP 201** with a
 **fabricated `size_bytes`** (`:2283`, `1 MB + timestamp % 512 KB`), a **`path` to a file that
 does not exist** (`:2290`), and real-looking `meta_params` / `dataset_name` /
@@ -213,7 +213,7 @@ description erases it.** `_log_snapshot_activity` (`main.py:2215-2248`) then app
 `JUNIPER_CANOPY_SNAPSHOT_DIR=/app/cascor-snapshots` is bind-mounted **read-write** onto the
 real cascor snapshot archive. So phantom rows land in the archive of record.
 **Honest mitigation**: that jsonl row *does* carry `"mode": "demo"` in `details` (`:2314`),
-so the persisted provenance row is self-labelling. The **API response and the UI are not.**
+so the persisted provenance row is self-labeling. The **API response and the UI are not.**
 
 **N-11 — the one telemetry signal that knows the truth is used only to silence another
 alert.** `juniper_canopy_demo_mode_active` is set correctly from `backend.backend_type`
@@ -350,8 +350,8 @@ self-diagnosing.** A single boolean cannot tell an operator whether the simulato
 > **Fabricated data cannot be mistaken for real, because in the unrequested case it is never
 > produced.**
 
-Not "labelled". Not "warned about". **Not produced.** Every mechanism below H1 is
-defence-in-depth for the case where H1 is later weakened.
+Not "labeled". Not "warned about". **Not produced.** Every mechanism below H1 is
+defense-in-depth for the case where H1 is later weakened.
 
 ### H1 — Delete the implicit runtime demo fallback (structural; the actual fix)
 
@@ -379,17 +379,17 @@ fabricating data is wrong.**
 A real `BackendProtocol` implementation, so nothing in `main.py` needs a null check:
 
 - `backend_type == "unavailable"`; `is_training_active() → False` **with zero I/O**;
-- every data getter returns empty/`None` — **never a synthesised value**;
+- every data getter returns empty/`None` — **never a synthesized value**;
 - every control route → **503** `{"error":"cascor unreachable","backend_state":"unavailable",
   "last_error":"...","last_attempt_age_seconds":N}`;
 - holds the `cascor_available` verdict + last error, refreshed by the §3.3 prober;
 - **self-heals**: when the prober sees cascor healthy, promote to `ServiceBackend` through
   the **existing `_swap_backend` machinery** (`main.py:3688-3700`), which already does
-  create-then-initialise-then-swap-then-shutdown and already refuses to swap mid-training.
+  create-then-initialize-then-swap-then-shutdown and already refuses to swap mid-training.
   Reuse it; do not write a second swap path.
 
 This is what makes "fail fast with a clear error" cheap: one class, and every route inherits
-the behaviour.
+the behavior.
 
 ### H3 — Bounded, non-blocking upstream reads (fixes X7-A properly)
 
@@ -409,7 +409,7 @@ the behaviour.
 
 ### H3.1 — The status cache (the thing `values.yaml:225` already promised)
 
-One background task, started in lifespan, cancelled on shutdown:
+One background task, started in lifespan, canceled on shutdown:
 
 - every **5 s** (matching the existing `CASSANDRA_STATUS_CACHE_TTL_SECONDS = 5`,
   `canopy_constants.py:667`), refresh: cascor reachability, juniper-data reachability,
@@ -574,7 +574,7 @@ preference**:
 | PR | Repo | Contents | Gate |
 |---|---|---|---|
 | **A** | juniper-canopy | H1, H2, H3, H3.1; liveness tick; readiness codes + `X-Juniper-Readiness` + `gather` (N-4); breaker on both bypasses (N-5); status-client timeout budget (N-6); fix `juniper_data_available` staleness (N-3); `demo_mode_requested` gauge; fallback log → ERROR | none |
-| **B** | juniper-canopy | H4: `data_provenance`, server-sourced UI mode, banner, snapshot labelling/refusal | after A (needs `backend_state` on the wire) |
+| **B** | juniper-canopy | H4: `data_provenance`, server-sourced UI mode, banner, snapshot labeling/refusal | after A (needs `backend_state` on the wire) |
 | **C** | juniper-deploy | Compose target + timeout, Helm retune + startupProbe, `values.yaml` comment correction (C-5), Prometheus alert, `canopy.image.tag` bump | **after A, and the tag bump must be in this same PR** |
 
 **Why C must not lead.** Shipping C's tighter liveness against a canopy image without H1
@@ -588,7 +588,7 @@ PR C**, so the retune cannot be applied to an image that has not got the fix.
 
 ## 5. Severity and sequencing
 
-**Does the integrity chain justify prioritising this above other work? Yes — and the reason
+**Does the integrity chain justify prioritizing this above other work? Yes — and the reason
 is C-4, not the Helm chart.**
 
 **Evidence for P1:**
@@ -600,7 +600,7 @@ is C-4, not the Helm chart.**
 2. **It is not latent (C-4).** Only the pod-restart step needs Helm. Fabrication needs only a
    cold start with cascor down: a local dev run, or a Docker daemon restart of the canopy
    container under `restart: unless-stopped`.
-3. **The fabricated output is durable and semi-labelled (N-10).** Demo snapshot creation
+3. **The fabricated output is durable and semi-labeled (N-10).** Demo snapshot creation
    returns 201 with an invented size and a non-existent path, and writes a row into the
    `snapshot_history.jsonl` that lives in the real cascor snapshot archive. That row *is*
    tagged `mode: "demo"`; the API response and the UI are not. This repo has spent multiple
@@ -629,7 +629,7 @@ worst case is a bounded stall. On its own it is a solid P2.
    and data.
 4. **Then PR C** — the orchestration retune, with the chart tag bump.
 5. **Then H4** — provenance on the wire and the banner. Last because after H1 there is no
-   fabricated data left to label in the unrequested case; H4 is defence-in-depth and it makes
+   fabricated data left to label in the unrequested case; H4 is defense-in-depth and it makes
    *requested* demo honest.
 
 **The anti-pattern to name explicitly in the PR:** "just make the health endpoint fast" is
@@ -740,7 +740,7 @@ reverted.**
 
 Three secondary weaknesses I would want challenged:
 
-1. **The liveness tick may be theatre in the case that matters.** I said so plainly in §2.1,
+1. **The liveness tick may be theater in the case that matters.** I said so plainly in §2.1,
    but I want to be blunt: on a fully blocked loop the tick never runs, so its 503 is
    unreachable and the probe fails by timeout — the same outcome as the no-op it replaces.
    It buys diagnosis and partial-saturation detection. If someone argues that is not worth

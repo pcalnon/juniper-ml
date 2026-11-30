@@ -162,7 +162,7 @@ At current `main`, with no `--ref`, it exits 1 with 23 STALE lines, 54 live pins
   - `round2-laneA-census-adequacy.md` finding 2 named both the `util/ad-hoc` and OWN-EXTRA survivors. Both still survive.
   - The author's "latest-lag guard neutered" mutation mutates the helper the self-test calls directly, so it proves the helper, not its wiring into `main()`.
 - **Fix:**
-  - Add a `main()`-level self-test with monkeypatched `load_remote` and `published_versions`, asserting exit codes for: stale, clean, latest 0.10.0, zero live pins, one empty repo, and a misspelt `--ref`.
+  - Add a `main()`-level self-test with monkeypatched `load_remote` and `published_versions`, asserting exit codes for: stale, clean, latest 0.10.0, zero live pins, one empty repo, and a misspelled `--ref`.
   - Call `candidate_set()` in the verdict cases.
   - Add classification cases for the HISTORICAL segments, OWN-EXTRA and ADJUDICATED keying.
   - Add M1, M2, M4, M5, M7 and M13 to `2026-09-22_ci_tools_pin_census_mutation_check.py`.
@@ -184,7 +184,7 @@ At current `main`, with no `--ref`, it exits 1 with 23 STALE lines, 54 live pins
 **4. Table attribution — FALSE-NEGATIVE, MAJOR (one v3 regression).**
 - **Regression (T2):** the header `| package | pin in juniper-ml |` with the row `| juniper-ci-tools | >=0.8.0,<0.9.0 |` gave DOC and failed in v2. In v3 it gives `[]`, because a header naming a repo returns "other" and overrides the row's own ci-tools cell.
 - **Also silent:**
-  - `| repo | ci-tools pin |` with the row `| juniper-cascor | >=0.8.0,<0.9.0 |`. The header check is `NAME_RE` only, so the short form is not recognised, and the row then falls to the repo token.
+  - `| repo | ci-tools pin |` with the row `| juniper-cascor | >=0.8.0,<0.9.0 |`. The header check is `NAME_RE` only, so the short form is not recognized, and the row then falls to the repo token.
   - a header of `CI tools pin`;
   - a generic-header table under a ci-tools-only heading.
 - **Why it matters:** these are the natural shapes for a per-repo fan-out table.
@@ -282,7 +282,7 @@ Statements are from `HANDOFF_2026-09-11_ci-tools-0-9-0-shipped-and-every-no-owne
   - `CI pins juniper-ci-tools>=0.9.0,<0.9.2` passes. The candidate set lacks 0.9.2, so the sample cannot tell `<0.9.2` from `<0.10.0`. v2 failed it.
   - `juniper-ci-tools<1.0,>=0.8.0` is truncated to `>=0.8.0`, classed REQUIREMENT, and passes. The reverse clause order is judged.
 - **Fix:**
-  - Compare normalised bounds, not a sample.
+  - Compare normalized bounds, not a sample.
   - Let `SPEC_RE` start at any clause.
 
 **12. Prose floors are exempt — FALSE-NEGATIVE by design, MINOR.**

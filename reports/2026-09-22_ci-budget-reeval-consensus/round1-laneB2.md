@@ -49,12 +49,12 @@ The same split over each repo's full 30-head window (raw → with queue-only sec
 
 - **13 are `Guard PR base branch` success→success, 7-142 s apart.** The guard fires on six event types, including `edited`/`labeled`/`unlabeled`, and has no concurrency group by design. `pr-base-branch-guard.yml:64-72` calls the duplicates "BENIGN".
 - **Only 4 are failure-driven re-runs:** canopy #653/#651/#636 and cascor #647.
-- **recurrence #175 involves no failure:** a cancelled run, a success 56 s later, then a later trigger on an already-green head.
+- **recurrence #175 involves no failure:** a canceled run, a success 56 s later, then a later trigger on an already-green head.
 - So the stated justification ("safe_merge reports a failure when it happens") covers 4 of 18.
 - **The recorded `n` values are wrong.** data, data-client, deploy, cascor-worker and cascor-client are all 30/30 clean.
 - **cascor's recorded p90 is wrong.** Its window reads 2221, 1743, 1735 (#656, a guard head), 1717. The author's p90 is 1615; setting aside only #647 gives 1717.
 - **No verdict flips in this sample.** The largest guard head (1735) is below every max.
-- **The bias carries forward.** `docs/REFERENCE.md` and the v2 docstring now say "size budgets from rerun-split", which will drop every PR edited or labelled mid-pass.
+- **The bias carries forward.** `docs/REFERENCE.md` and the v2 docstring now say "size budgets from rerun-split", which will drop every PR edited or labeled mid-pass.
 
 **Action:** only set a head aside when the earlier run ended non-success; fix the `n` values and cascor's p90; stop calling these heads "re-runs".
 

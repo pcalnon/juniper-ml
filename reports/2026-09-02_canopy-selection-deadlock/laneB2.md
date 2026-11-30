@@ -224,7 +224,7 @@ returns `"message": "Snapshot created successfully"` and logs `_log_snapshot_act
 
 Restore (`main.py:2589-2660`) reads them back, calls `training_state.update_state(**restored_attrs)`
 and `backend.apply_params(**meta_params)`. `RecurrenceBackend.apply_params`
-(`recurrence_backend.py:285-299`) recognises only `d`/`theta`/`ridge` and **silently ignores the rest**,
+(`recurrence_backend.py:285-299`) recognizes only `d`/`theta`/`ridge` and **silently ignores the rest**,
 returning `{"ok": True, "data": {}}` — which the route never inspects. It returns
 `{"status": "success", "mode": "real"}` and broadcasts a `snapshot_restored` WebSocket event.
 
@@ -314,7 +314,7 @@ three carefully-written explanations are discarded and the user gets
 (`dashboard_manager.py:5422`) — cascor's gating, in which `equities_seq` is
 `{"disabled": True, "label": "Equities (sequence) — needs a 3-D model"}`. `open_restart_confirm_modal`
 (`:5260-5294`) writes `restart-ds-type.value` from the sidebar dropdown, i.e. `"equities_seq"`. The
-operator sees a dropdown whose current value is a greyed option whose reason contradicts the active
+operator sees a dropdown whose current value is a grayed option whose reason contradicts the active
 model, and can only re-select a 2-D dataset. `RESTART_MODAL_DATASET_FIELDS` (`:488-494`) also carries
 spiral-only `rotations` / `n_spirals`, and the confirm path routes through `/api/stage_dataset` (B2-6).
 

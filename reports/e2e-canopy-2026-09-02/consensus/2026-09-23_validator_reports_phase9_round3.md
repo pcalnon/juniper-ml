@@ -8,7 +8,7 @@ Verbatim final report of the round-3 lane (a fresh agent, briefed only on the ro
 
 *agent `a43a64bd6e6752f9c` · round 1 · last-assistant-text (not resumed) · 9886 chars*
 
-**VERDICT: MERGE-WITH-FIXES.** Only text needs fixing: the squash commit message and the PR description. The round-2 corrections broke no code, test or behaviour. The code diff is comments and the docstring plus the one intended test assertion, and every corrected mechanism sentence re-derives from source.
+**VERDICT: MERGE-WITH-FIXES.** Only text needs fixing: the squash commit message and the PR description. The round-2 corrections broke no code, test or behavior. The code diff is comments and the docstring plus the one intended test assertion, and every corrected mechanism sentence re-derives from source.
 
 All canopy paths are at `4b4cfb16` (tree `cbe19d67`, the same as `040dc5c1`). Cascor paths are at local `origin/main` `0e016a7c`, not fetched. "The ledger" is juniper-ml `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` at `origin/main` `8d187b5f`. "§4" is §4 of `JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`.
 
@@ -31,7 +31,7 @@ All canopy paths are at `4b4cfb16` (tree `cbe19d67`, the same as `040dc5c1`). Ca
 - "CI's path scope" omits `src/tests/contract/` and `src/tests/performance/` (`ci.yml:235-237`), and the 6806 count predates the rebase and both correction rounds.
 - "all seven files": the PR now touches eight, because round 2 added `ws_dash_bridge.js`.
 - "the third cut the census listed": the census named two (`…E2E-VALIDATION-EVIDENCE.md:8318`). The third was on the ledger's list (`:7842-7845`), and `CHANGELOG.md:176` correctly says "ledger".
-- Provenance still describes two commits (`f4d864df`/`2fa134f8`) and "No behaviour changes". There is now one commit, `4b4cfb16`, GitHub-verified with reason `valid`.
+- Provenance still describes two commits (`f4d864df`/`2fa134f8`) and "No behavior changes". There is now one commit, `4b4cfb16`, GitHub-verified with reason `valid`.
 - "Round 2 … running at the time of writing" is stale.
 - It keeps the X/C figures (0.76/0.79/0.88) and the host-load prose that round 2 dropped from the CHANGELOG. The arithmetic is correct (I recomputed it from the transcripts), so keep or drop them deliberately.
 - **Changes a number:** yes, in the body only (7→8 files, parent SHA, 2→1 commits). **Action:** yes, refresh the body, which the brief anticipates. **Disposition:** no.

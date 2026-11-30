@@ -4,7 +4,7 @@ None of it is mine. My first possible import of `ceremony.py` was after 03:05:54
 
 # Lane A2 (claims re-derivation): juniper-data#428, round 3, validated at `3a76a4c`
 
-**Verdict:** The code, tests and scripts on `3a76a4c` do what the fix report says: every count reproduced exactly, and 79 of 79 behavioural doc checks pass. But the report's CHANGELOG diagnosis and its proposed fix are both refuted by how releases are actually cut (**HIGH**). The published "cannot lose the race" guarantee is refuted against two routes that write without the lock (**MEDIUM**). And a `*` wrapped in NBSP or NEL gets past the documented fail-closed rule (**LOW**).
+**Verdict:** The code, tests and scripts on `3a76a4c` do what the fix report says: every count reproduced exactly, and 79 of 79 behavioral doc checks pass. But the report's CHANGELOG diagnosis and its proposed fix are both refuted by how releases are actually cut (**HIGH**). The published "cannot lose the race" guarantee is refuted against two routes that write without the lock (**MEDIUM**). And a `*` wrapped in NBSP or NEL gets past the documented fail-closed rule (**LOW**).
 
 **How I ran it.** I extracted `3a76a4c`, `af7831b`, `bd29376`, `3ecb106`, `583c807` and `7125e16` with `git archive` into my scratch dir and ran everything in the `JuniperData` env (Python 3.14.2 free-threaded). The brief's juniper-data worktree was **removed by another actor during this round**. Per the coordinator's correction, I switched to the main checkout for read-only git only.
 
@@ -110,8 +110,8 @@ The "Where" column refers to `reports/2026-09-24_round-42-post-merge/10-data428-
 - **Evidence.** `race_probe.py`, on LocalFS, one process, through the real routes (`ev-race_probe.out`):
   - A conditional PATCH with `If-Match: E0` returned **200** after batch-tags committed an edit between the PATCH's check and its write. batch-tags had also returned 200, and its edit was lost.
   - A conditional PATCH returned **200 with a new ETag** for a dataset a concurrent DELETE (204) had removed. Nothing was persisted.
-  - The control, a second PATCH that takes the lock, serialised correctly and kept both tags.
-- **Fix.** Either qualify the four texts to "against writers that take the store lock", or make the routes honour the lock:
+  - The control, a second PATCH that takes the lock, serialized correctly and kept both tags.
+- **Fix.** Either qualify the four texts to "against writers that take the store lock", or make the routes honor the lock:
   - batch-tags calls `store.update_tags` per id;
   - DELETE takes `_version_lock` plus `_meta_write_lock`;
   - `update_tags` returns `None` when `update_meta` returns `False`.
@@ -132,7 +132,7 @@ The "Where" column refers to `reports/2026-09-24_round-42-post-merge/10-data428-
 
 **F5 — NIT — `CHANGELOG.md:54-55` defines "malformed" as "not a well-formed entity-tag list" and omits `*`.** Every other text says "not `*` or a well-formed list". Taken literally, it calls `*` malformed.
 
-**F6 — NIT — the harness docstring overclaims** (`2026-09-22_…not_vacuous.py:15-17`). It says "every behaviour the PR claims is reverted", but 7 of the 56 tests are named by no mutation. For example, "a 412 on a read is not an access" has no arm.
+**F6 — NIT — the harness docstring overclaims** (`2026-09-22_…not_vacuous.py:15-17`). It says "every behavior the PR claims is reverted", but 7 of the 56 tests are named by no mutation. For example, "a 412 on a read is not an access" has no arm.
 
 ## Instrument adequacy
 
@@ -174,7 +174,7 @@ One caveat. Outside a tree, `import juniper_data` resolves to the **editable mai
 
 - It does not validate PR #435. It only confirms #435's premise against `ceremony.py` as it stands in this juniper-ml worktree. If v0.16.0 is cut by hand with `--target 7125e16`, F1's conclusion changes.
 - The race probe forces an interleaving the code permits. It says nothing about how often the race happens under real load.
-- Redis, Postgres and cross-process `flock` behaviour are from code reading only.
+- Redis, Postgres and cross-process `flock` behavior are from code reading only.
 - The NBSP result is from uvicorn with h11 only; httptools and proxies were not tested.
 - Absolute timings depend on this machine and its load.
 - There are no surviving artifacts for:

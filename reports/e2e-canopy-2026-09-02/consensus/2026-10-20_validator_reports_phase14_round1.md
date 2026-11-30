@@ -79,7 +79,7 @@ Every measurement the phase rests a disposition on re-creates on this host from 
 
 - **The phase's F-CANOPY-028 discard itself** (2 of 8): a race I did not hit in 4 arms; see item 2 for how close my early arms came. A larger `--f028-repeat` on the early arm is the way to measure its rate.
 - **The dash 3.0.4, 3.2.0 and 3.4.0 rows** of the matrix: the brief scoped me to 3.3.0 and 4.4.1; the other three venvs exist (`JuniperCanopy1-dash304/-dash32/-dash34`) and were not launched.
-- **The `f032_degraded` induction arm, `m03`, and the dash-4 behaviour of the two colliding surfaces** (which member of each pair fires on the Live Switch accept / restart confirm): outside the brief; the last is the phase's own declared gap (item 32).
+- **The `f032_degraded` induction arm, `m03`, and the dash-4 behavior of the two colliding surfaces** (which member of each pair fires on the Live Switch accept / restart confirm): outside the brief; the last is the phase's own declared gap (item 32).
 - **The VIS halves of every row**: the CDN stylesheet is aborted in the browser on this host, as in the phase; all my verdicts are DOM / store / request / cascor state, as the phase's are.
 - **Trio-host figures**: not on this host.
 

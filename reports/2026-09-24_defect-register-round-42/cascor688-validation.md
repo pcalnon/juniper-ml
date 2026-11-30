@@ -2,7 +2,7 @@
 
 PR #688 merged while I was validating it. It still carries two MEDIUM issues, a refusal check that misfires on real juniper-data errors and a test gap in the #687 interaction, both now follow-ups. #688's own handling of #687's refusal is correct in every ordering I tried.
 
-**Merge.** It merged at 2026-09-24T18:56:25Z as `7f4a721325721f70ee79a01e851f227db14587cd`, whose parent is `ec8b5bd`. The squash tree `6851243d` is identical to the tree of head `521ebed`. On `7f4a721`, every CI job that had finished was green, including "Symbol & Docs Screen", so the `Allow-Symbol-Loss` line was recognised. A second round of unit-test jobs was still running.
+**Merge.** It merged at 2026-09-24T18:56:25Z as `7f4a721325721f70ee79a01e851f227db14587cd`, whose parent is `ec8b5bd`. The squash tree `6851243d` is identical to the tree of head `521ebed`. On `7f4a721`, every CI job that had finished was green, including "Symbol & Docs Screen", so the `Allow-Symbol-Loss` line was recognized. A second round of unit-test jobs was still running.
 
 **Runs at 521ebed** (JuniperCascor1, with the three env vars unset):
 - The four shortfall files: 181 passed (43 / 37 / 37 / 64).
@@ -28,7 +28,7 @@ PR #688 merged while I was validating it. It still carries two MEDIUM issues, a 
   - The CSV in the blank-string case is within its cap, yet it is reported as partial and canopy opens its partial-data prompt.
   - The new comment at `manager.py:218-221` calls a blank string a deferral; juniper-data rejects it instead.
   - With the flag off, a mistyped `incomplete_rows` is told to set `JUNIPER_CASCOR_ALLOW_TRUNCATED_DATASETS`, which cannot fix it.
-  - Main gives the same outcomes, so the misclassification itself is not new. But the new docs say "Only a 422 that names…" and "recognised by its remedy", and the CHANGELOG's example, `n_spirals=1` as a 422, is really a 400 that main already reported plainly. Item 4 changes no outcome against the real producer.
+  - Main gives the same outcomes, so the misclassification itself is not new. But the new docs say "Only a 422 that names…" and "recognized by its remedy", and the CHANGELOG's example, `n_spirals=1` as a 422, is really a 400 that main already reported plainly. Item 4 changes no outcome against the real producer.
   - My mutant NV4, which drops the `incomplete_rows` part of the check, survives all 2506 tests. That part is untested and never needed: both real refusal texts contain `Re-submit with allow_truncation=true`.
 - **Fix:** `looks_like_shortfall = "Re-submit with allow_truncation=true" in detail` (the wording at juniper-data `limits.py:168` and `:189`), optionally also requiring `getattr(exc, "status_code", None) == 422`. Stop describing a blank string as a deferral, and correct the `n_spirals` example.
 

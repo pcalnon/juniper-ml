@@ -255,10 +255,10 @@ is outside `compatible` (measured: strict-invalid = 2 in T2/T3/T4, 3 in T6/T7). 
 prose but §5 never states as a test requirement. An implementer who writes G1b literally will
 land PR 2 red and mistake it for a real violation.
 
-### M-6 | DESIGN §4.3 second bullet — the "labelled backwards" correction is never carried
+### M-6 | DESIGN §4.3 second bullet — the "labeled backwards" correction is never carried
 
 EVAL §2.2 records, as one of *"two corrections to earlier readings … because both were
-load-bearing"*: *"The shipped conflict policy is labelled backwards … the snap at `:2702-2706`
+load-bearing"*: *"The shipped conflict policy is labeled backwards … the snap at `:2702-2706`
 keeps the model and moves the dataset — **model-primary** — while its docstring at `:2695` calls
 it 'dataset-primary conflict policy, D5'."*
 
@@ -341,12 +341,12 @@ missing is a *fix*, not a determination.
 'recurrence'   cur='spirals'  enabled=['equities_seq'] -> value='equities_seq'
 ```
 
-Identical behaviour. The real discriminator is the `or not enabled` branch: F2 lands there on a
+Identical behavior. The real discriminator is the `or not enabled` branch: F2 lands there on a
 *wrong pair*, F1 lands there on `⊥`. An implementer reasoning from the stated rationale will
 build the wrong safeguard. (The second half of the sentence — the `State`-not-`Input` point at
 `:2609` — is **correct** and verified.)
 
-### S-2 | EVAL §7 table, row "Behaviour when `enabled == []`" — "unrecoverable" is asymmetric
+### S-2 | EVAL §7 table, row "Behavior when `enabled == []`" — "unrecoverable" is asymmetric
 
 F2's cell reads *"parks on an invalid pair, all options disabled, **unrecoverable**"*; F1's reads
 *"user holds an explicit null; nothing invalid is entered"*. Measured
@@ -402,7 +402,7 @@ bugfix**"*. DESIGN N7 answers *"OQ-6 remains open. This design does not choose a
 default."* But §4.3 orders the D5 notice rendered on the snap, and the snap **is** model-primary
 (EVAL §2.2). Shipping the user-visible notice for one policy entrenches it. The row is therefore
 not discriminating in the way the flip relies on. Either N7 should acknowledge that §4.3
-operationalises model-primary, or §4.3 should be deferred with OQ-6.
+operationalizes model-primary, or §4.3 should be deferred with OQ-6.
 
 ### S-6 | EVAL §5.4 — "fails on a name, not a shape" is contingent on a bug the same arc removes
 
@@ -417,7 +417,7 @@ presents it as a standing property.)
 `dashboard_manager.py:3018` is `dataset = get_dataset_spec(dataset_value) if dataset_value else
 None` — the **same** branch serves `⊥` and an unknown/stale value. Both are pinned by
 adjacent tests with the same shape (`test_model_table.py:170-173` "e.g. cleared" and `:176-179`
-"An unknown/stale dataset value … never grey every model"). Today that branch is a *desync
+"An unknown/stale dataset value … never gray every model"). Today that branch is a *desync
 fallback*; F1 promotes it to a *user-facing state* without separating them, so a genuine
 `FR15`-class desync now renders as a deliberate clear. Worth one predicate and one test.
 

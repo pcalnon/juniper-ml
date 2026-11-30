@@ -83,14 +83,14 @@ Totals: 0 BLOCKER, 2 MAJOR, 11 MINOR, 7 NIT (20 findings).
 - **Canopy's own data-client.** `JuniperCanopy1` holds a regular, non-editable `juniper_data_client` 0.5.0 that F-S10's trio route does not touch. Whether canopy's own data-client calls relay the key was not checked (Lane B1's ground).
 - **N-2's exact content.** `pr2114.md` and `pr2115.md` live in another worktree and were not read. N-1 and N-2 were judged from `EX/extraction-P1-backup.md` and from the deploy script on `origin/main`.
 - **P3-04's deadline.** Whether §7.1's queue puts it ("before about 10-23", L571) at risk depends on when the safety rounds become ready, and that cannot be computed from the plan. P3-04 depends on P3-01, calendar item 7.
-- **§7.1's rate** of one to two rounds a day is a judgement, and was not measured.
+- **§7.1's rate** of one to two rounds a day is a judgment, and was not measured.
 - **Live state after the 10:25Z snapshot** was spot-checked for six PRs only.
 
 ## What this report cannot support
 
 - That no other schedule or structure error exists. The sample above is what was checked.
-- The severities, which are judgements.
-- Any claim about the gate's behaviour, which belongs to Lane A and Lane B1, or about the safety of the host steps themselves.
+- The severities, which are judgments.
+- Any claim about the gate's behavior, which belongs to Lane A and Lane B1, or about the safety of the host steps themselves.
 - Whether the owner intends a single second sitting. The findings read PLAN as written.
 - Any state after 2026-10-05T22:22Z.
 

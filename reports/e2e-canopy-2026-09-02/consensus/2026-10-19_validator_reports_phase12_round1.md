@@ -80,7 +80,7 @@ Nothing refutes FIXED for F-CANOPY-055, -058 or -068, or the 79/56/1/2/20 counts
 **Lane 12-B** (adversarial on the dispositions, round 1)
 **VERDICT: SOUND-WITH-FIXES**
 
-The three FIXED dispositions stand; the counts (79 / 56 / 1 / 2 / 20; 4 P1 = F-CANOPY-064, -065, F-CASCOR-001, -002; 16 P2) reproduce from `python3 -B util/ad-hoc/e2e_finding_triage.py`. The fixes below are to numbers inside the phase text, provenance labelling, one undisclosed user-visible change, and wording. No count, disposition or owner action changes.
+The three FIXED dispositions stand; the counts (79 / 56 / 1 / 2 / 20; 4 P1 = F-CANOPY-064, -065, F-CASCOR-001, -002; 16 P2) reproduce from `python3 -B util/ad-hoc/e2e_finding_triage.py`. The fixes below are to numbers inside the phase text, provenance labeling, one undisclosed user-visible change, and wording. No count, disposition or owner action changes.
 
 **FINDINGS**
 
@@ -146,7 +146,7 @@ Anything live (no service, no trio); the built-app wiring comparison and the mut
 | Parent handoff item 4 / O17 / items 5, 7 / O13 | consistent | O13 = who may stop the trio (line 450) ↔ item 28; item 7 cleanup ↔ item 29; O17 note's 4/16 or 3/17 ↔ Phase 12 Matrix |
 | INDEX P2 row | consistent | Phase 11 = ml#2183 (verified), six rounds (ledger Phase 11 has round 6) |
 | SUPERSEDED banner | consistent | 10-08 handoff items 1-3 = #731 merge, ml PR, Phase 12; items 4-6 = 25, 26, parent 5/7/O-batch — carried as handoff items 2, 3, 7 |
-| Dates/tenses | consistent | UTC `Z` for merges/release, CDT for runs, both labelled; CHANGELOG 10-10 vs Release 10-17 stated side by side in Phase 12 Summary and item 4 |
+| Dates/tenses | consistent | UTC `Z` for merges/release, CDT for runs, both labeled; CHANGELOG 10-10 vs Release 10-17 stated side by side in Phase 12 Summary and item 4 |
 | Lint | no blocking issue | see Finding 6 |
 
 **FINDINGS**
@@ -172,7 +172,7 @@ Anything live (no service, no trio); the built-app wiring comparison and the mut
 **WHAT YOU COULD NOT CHECK**
 
 - The 2026-10-08 session's transcript-only claims Phase 12 repeats (6,819 unit tests, 25 CI checks on `2689a207`, the "condensed in transcription" lane reports, the `uptime` readings).
-- The Traps' host claims: the 2026-10-19 network probe (5 GHz, SNR 41 dB), "two of this phase's three headers first failed" the 170-char rule, the worktree-guard behaviour list.
+- The Traps' host claims: the 2026-10-19 network probe (5 GHz, SNR 41 dB), "two of this phase's three headers first failed" the 170-char rule, the worktree-guard behavior list.
 - Auto-memory files outside the repo; the Linux host's two worktrees (item 29); whether `agile-napping-popcorn`'s staged copies equal what ml#2196 merged.
 - `pre-commit run` (would rewrite files; the markdown hook excludes these paths anyway); commit signature status of the five #731 commits (not re-probed).
 - Anything live: no service, no trio, no browser on this host.

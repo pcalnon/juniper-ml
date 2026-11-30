@@ -42,13 +42,13 @@ Nothing was changed in any repo. I ran `git fetch` in juniper-ml, -canopy, -data
 5. **Medium (successor, X-A).**
    - When the opt-in is withheld, `_describe_dataset_fetch_failure` (`manager.py:3735-3743`) goes by what went on the wire. It will tell the operator to set `JUNIPER_CASCOR_ALLOW_TRUNCATED_DATASETS=true`, which is already on, and it emits the refusal token canopy keys on. "logs that it did so" does not cover this message.
    - "sends **no** truncation opt-in" should say it withholds only cascor's own default. A value the caller supplied must still pass through ("A DEFAULT, NEVER AN OVERRIDE", `manager.py:3895-3906`, `app.py:539-542`).
-   - `_resolve_truncation_stance` is a `@staticmethod`, so the memoised list needs shared state and a data client that neither caller passes in.
+   - `_resolve_truncation_stance` is a `@staticmethod`, so the memoized list needs shared state and a data client that neither caller passes in.
 6. **Low-medium.** The count correction is incomplete:
    - The new row (REG:270) and the blank-key row both list canopy nowhere as missing the guard, although APD-ECO-008 is open.
    - REG:242 "All of this group is now closed" still stands.
    - REG:1559 still says "all six copy-drift guards … every row in §2.3's table" (the table now has 7), and REG:1104 still says "six guards".
 7. **Low.** REG:270 lists juniper-service-core as fixed in a row marked ENFORCED, but service-core is not a site of `nonshortcircuit-key-compare` (the test lists only data and cascor, `:172-173`). A regression in service-core's copy would not be caught.
-8. **Low.** Beyond the X-A additions in row a, the ECO-008 behaviour change (auth on but unusable over HTTP → fully open) was not in the chosen option's description, and the register doesn't say whether the owner was shown it.
+8. **Low.** Beyond the X-A additions in row a, the ECO-008 behavior change (auth on but unusable over HTTP → fully open) was not in the chosen option's description, and the register doesn't say whether the owner was shown it.
 9. **Low.** REG:1278 says "the other three carry `{k … k.strip()}`". juniper-data actually uses `list(dict.fromkeys(...))` (`security.py:73`), deliberately a list.
 10. **Low.** REG:1437 quotes the round-41 handoff inexactly and doesn't name the file.
 11. **Info.** Canopy's `:74` short-circuit has no effect in production, because only one key is ever configured (`security.py:265-267`); the fix is for gate uniformity. The register also doesn't name the exact marker strings canopy's fix must contain, though canopy#660 does contain them.

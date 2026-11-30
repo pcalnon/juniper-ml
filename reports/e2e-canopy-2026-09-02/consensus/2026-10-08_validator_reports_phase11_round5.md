@@ -10,7 +10,7 @@ Round 5 of the consensus review of the canopy E2E ledger's Phase 11 (notes/JUNIP
 
 Lane 11-R5A (measurement re-creation, artifact-first, on round 4's corrections)
 
-**VERDICT: SOUND-WITH-FIXES.** Round 4's pass replays byte for byte on all three files, with no hand edit. My own reader of the two transcripts gives every trigger-lag number the pass added or changed. The triage counts hold, and under each of the three rulings every statement gives the same ratings and counts. The CodeQL pass's second run changes nothing a probe computes, and the prescreen reports nothing on the branch's 110 added or changed Python files. One MINOR finding changes an action: the canopy manual check that round 4 added covers F-CANOPY-012 only, but the manual section it cites also documents the behaviour F-CANOPY-013 breaks. Three NITs change nothing.
+**VERDICT: SOUND-WITH-FIXES.** Round 4's pass replays byte for byte on all three files, with no hand edit. My own reader of the two transcripts gives every trigger-lag number the pass added or changed. The triage counts hold, and under each of the three rulings every statement gives the same ratings and counts. The CodeQL pass's second run changes nothing a probe computes, and the prescreen reports nothing on the branch's 110 added or changed Python files. One MINOR finding changes an action: the canopy manual check that round 4 added covers F-CANOPY-012 only, but the manual section it cites also documents the behavior F-CANOPY-013 breaks. Three NITs change nothing.
 
 L-numbers refer to `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` at `684d70bc`. Where two values are given, they are run 1 ; run 2. $S is my `mktemp -d` directory, `…/scratchpad/lane11R5A.LBVRcz`.
 
@@ -42,7 +42,7 @@ L-numbers refer to `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDE
 
 **FINDINGS**
 
-1. **MINOR: the manual check that round 4 added covers F-CANOPY-012 only, though the manual section it cites also documents the behaviour F-CANOPY-013 breaks. The Matrix and item 26 also disagree on whether a manual sweep is owed.**
+1. **MINOR: the manual check that round 4 added covers F-CANOPY-012 only, though the manual section it cites also documents the behavior F-CANOPY-013 breaks. The Matrix and item 26 also disagree on whether a manual sweep is owed.**
    - **Quoted:**
      - L11097-11098: "No open finding has been swept against canopy's CHANGELOG, the design plans or canopy's manual".
      - L11114: "F-CANOPY-013, the editor's success messages, is unsettled: the note promises no message text (Lane 11-R3A)."

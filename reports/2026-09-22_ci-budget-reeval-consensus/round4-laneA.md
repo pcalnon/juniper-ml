@@ -35,7 +35,7 @@ Round 4, Lane A is finished. Two findings change an action, and no number or dis
 7. **PARTIAL.** See MINOR 4. The pinned (910, 2005) and the 00:33 window #1991–#2026 at (680, 1061), max #2003, reproduce exactly.
 8. **CONFIRMED.**
    - Provenance: the live run list matches the cache (the two extra runs have zero jobs), five job records match live, and the probe's own soak4.json is stamped 00:33:18Z.
-   - Before 00:33:18Z: 210 soak check-runs, 13 unreadable (all cancelled), 19 with no markdown, 178 examined 429 files on 62 PRs (56 merged, 1 closed, 5 open), 10 findings.
+   - Before 00:33:18Z: 210 soak check-runs, 13 unreadable (all canceled), 19 with no markdown, 178 examined 429 files on 62 PRs (56 merged, 1 closed, 5 open), 10 findings.
    - By 00:50: 214 check-runs, 182 examined, 434 files, 65 PRs, still 10 findings. The four new runs are four distinct heads (#2027; #2028 twice, 8e8391bc and 5f6f735b; #2029), all clean.
    - A cutoff of "at or before 00:33:18" instead of "before" would admit #2027's run, created at exactly that second.
 9. See the table.

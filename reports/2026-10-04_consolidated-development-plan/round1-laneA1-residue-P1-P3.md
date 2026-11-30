@@ -57,7 +57,7 @@ Abbreviations: "Plan" is `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATE
 
 ## What this report cannot support
 
-- Severities and deadlines are judgement. The 30-day pruning is inferred from defaults and directory dates.
+- Severities and deadlines are judgment. The 30-day pruning is inferred from defaults and directory dates.
 - P4–P12 were not validated.
 - I read the ledger and the register only in their open-item sections, so residue buried in older phases may remain.
 - I ran no repository script or test.

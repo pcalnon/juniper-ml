@@ -33,7 +33,7 @@ Abbreviations:
 | 11 | F-CANOPY-063: a claim-text grep "finds only the first" | 11 lines, including `test_start_fresh_refusal_and_modal_text.py:41`. None of the other three fixtures appears (`test_dataset_shortfall_prompt.py:37`, `test_n6…:51`, `test_n5…:309`) | MATCH | `git grep` at `1b2dd438` |
 | 12 | F-CANOPY-064: one Accuracy point in the A-N2 capture; tiles read 96.30% and 98.75% | The A-N2 cluster has 4 exact `#28a745` pixels at y=1158 plus blends. The tile text reads 96.30% | MATCH | Pillow |
 | 13 | Phase 1's cluster "is the Recall and ROC-AUC series, not Accuracy"; header "Phase 1's only scalar-series markers" | An Accuracy marker sits under the cluster, mostly covered | MISMATCH | Finding 2 |
-| 14 | Pixel counts 0 / 11 / 8, attributed to Lane 10-R2B | Exact colour match gives 0/7/7, which is R2B's own count. A nearest-colour tolerance of 20 gives 0/11/8 | MATCH as numbers; attribution wrong | Finding 2 |
+| 14 | Pixel counts 0 / 11 / 8, attributed to Lane 10-R2B | Exact color match gives 0/7/7, which is R2B's own count. A nearest-color tolerance of 20 gives 0/11/8 | MATCH as numbers; attribution wrong | Finding 2 |
 | 15 | `manager.py:2931`: a plain Start retains the history | `_retain_metrics_next_run = not resuming and not start_fresh` | MATCH | read |
 | 16 | The burst can add zero-valued points | Monitor rows are flat, with top-level `phase` (`monitor.py:300-312`), so `:2260`/`:2264` plot accuracy 0 for `output` rows | MATCH | read |
 | 17 | `metrics_panel.py:2032-2072`: the scalar series are not phase-filtered | No filter there, and the caller passes unfiltered rows (`:2289-2290`) | MATCH | read |
@@ -70,12 +70,12 @@ Abbreviations:
    - **Evidence, draw order:** Accuracy is trace 0 (`metrics_panel.py:2271-2285`), so the Recall and ROC-AUC markers are drawn over it.
    - **Evidence, the pixels:**
      - Two pixels where the ROC-AUC and Recall markers meet, (463,1217) `#5d9c64` and (468,1217) `#598c5b`, each unmix to about 70% Accuracy `#28a745` plus ROC-AUC, with fit residual under 1.
-     - No mix of the other series' colours reaches R≈90 with B≈100.
+     - No mix of the other series' colors reaches R≈90 with B≈100.
      - They sit at about 98.6%, using 2.1 px per 1% from the "80%" label. That matches the 98.75% tile and falls between ROC-AUC (≈99.5%) and Recall (≈97%).
    - **Evidence, controls:** A-N2's Accuracy marker is partly exposed in the same arrangement (positive control). A-N2's marker line below its cluster gives 0 Accuracy-weighted pixels (negative control).
    - **Evidence, the lane's own caveat:** R2B listed exactly this under what it could not check.
    - **Evidence, the counts:** R2B's exact count was 7/7, not 11/8.
-   - **Fix:** "…the Recall and ROC-AUC markers over a mostly hidden Accuracy marker. No pixel matches Accuracy's colour exactly (7 Recall, 7 ROC-AUC exactly; 11 and 8 within a colour distance of 20), but two at their junction are about 70% Accuracy green, at about 98.75%." Header: "one Accuracy point after the run in both archived captures (mostly hidden in Phase 1's)". Drop "not Accuracy" from the Consensus record. W1-09 stays FAIL, because one point is not "accumulate points".
+   - **Fix:** "…the Recall and ROC-AUC markers over a mostly hidden Accuracy marker. No pixel matches Accuracy's color exactly (7 Recall, 7 ROC-AUC exactly; 11 and 8 within a color distance of 20), but two at their junction are about 70% Accuracy green, at about 98.75%." Header: "one Accuracy point after the run in both archived captures (mostly hidden in Phase 1's)". Drop "not Accuracy" from the Consensus record. W1-09 stays FAIL, because one point is not "accumulate points".
    - **Changes a number, disposition or action?** No.
 
 3. **MINOR: the round-2 record credits both lanes with a conclusion one of them rejected.**
@@ -177,16 +177,16 @@ Abbreviations:
    - **Fix:** in the bullet and in item 18, add "with the recurrence leg up (`--with-recurrence`), else both selects are no-ops and no burst is sent". Change "every time" to "every time the swap is real".
    - **Changes a number/disposition/action?** Yes (action).
 
-4. **MINOR — F-CANOPY-064's reading of Phase 1's capture claims more than a colour count can show, and contradicts its own new count.**
-   - **Ledger text:** "a marker cluster that is the Recall and ROC-AUC series, not Accuracy. The cluster holds no pixel of Accuracy's colour against 11 of Recall's and 8 of ROC-AUC's (round 2, Lane 10-R2B, reproduced by the orchestrator)" (:10020-10022). The header has "in Phase 1's only scalar-series markers" (:9966); the Consensus record repeats the reading (:10282-10283).
+4. **MINOR — F-CANOPY-064's reading of Phase 1's capture claims more than a color count can show, and contradicts its own new count.**
+   - **Ledger text:** "a marker cluster that is the Recall and ROC-AUC series, not Accuracy. The cluster holds no pixel of Accuracy's color against 11 of Recall's and 8 of ROC-AUC's (round 2, Lane 10-R2B, reproduced by the orchestrator)" (:10020-10022). The header has "in Phase 1's only scalar-series markers" (:9966); the Consensus record repeats the reading (:10282-10283).
    - **Evidence:**
      - Accuracy is trace 0, drawn beneath F1, Precision, Recall and ROC-AUC (`metrics_panel.py:2274-2290`). The order is the same at `67bf9c82`, canopy `main` when Phase 1 ran, and the y-axis is fixed at [0, 1].
      - In the Phase 1 capture, ROC-AUC fills rows 1214-1217 and Recall rows 1218-1222 (columns 463-468). An Accuracy point at the tile's 98.75% would sit about 2.6 px below the top, inside that band, and be fully hidden.
      - F1's trace exists (it is in the legend) and rides the same rows, yet it also shows 0 pixels in the cluster. Occlusion is visibly at work.
      - The A-N2 capture has the same cluster, offset +65 px. Its Accuracy point (96.30%, below Recall) shows only as a 4-pixel sliver under Recall's marker (`dashboard_final.png`, row 1158, x 571-574).
      - The entry's own new count, "one after it, at any budget", predicts exactly that hidden point.
-     - Lane 10-R2B reported 7 and 7 (exact colour match). The ledger's 11 and 8 need a tolerance of about ±15; they are the orchestrator's figures, not R2B's.
-   - **Fix:** describe the cluster as one where only Recall's and ROC-AUC's colours show. Say that an Accuracy point at 98.75% would be hidden between their markers, so the capture neither shows nor excludes it. Give the exact-colour counts 0 / 7 / 7 (Lane 10-R2B). In the header, write "none visible in Phase 1's".
+     - Lane 10-R2B reported 7 and 7 (exact color match). The ledger's 11 and 8 need a tolerance of about ±15; they are the orchestrator's figures, not R2B's.
+   - **Fix:** describe the cluster as one where only Recall's and ROC-AUC's colors show. Say that an Accuracy point at 98.75% would be hidden between their markers, so the capture neither shows nor excludes it. Give the exact-color counts 0 / 7 / 7 (Lane 10-R2B). In the header, write "none visible in Phase 1's".
    - **Changes a number/disposition/action?** No. W1-09 stays FAIL, since at most one point is not "accumulating".
 
 5. **MINOR — F-CANOPY-057 is still called P1 as current state in two places.**
@@ -215,7 +215,7 @@ Abbreviations:
 - Nothing was driven live, by rule. The Full History persistence, the view reset on the W8 re-mount, how long zeros last during a run, and the W8 timing are all read from source.
 - I did not replay the round-2 script; that is R3A's check.
 - Phase 1's plot height is taken from the A-N2 capture, which uses the same layout code. The hidden marker's position is computed, not observed.
-- I did not check whether Phase 1's cascor (v0.6.0) labelled rows the way `95cdc562` does.
+- I did not check whether Phase 1's cascor (v0.6.0) labeled rows the way `95cdc562` does.
 - I did not read any deployed overrides of the burst size or the handshake timeout.
 
 **SECRETS/PII:** Nothing was printed or sent. Git use was limited to `show <rev>:<path>`, `diff`, `diff --stat`, `rev-list --parents`, `merge-base`, `cat-file -t`, `ls-tree`, `grep`, and `log` with `%h %cs %s` / `%s %cI` only, so no author fields. `gh pr view 684` returned only `mergedAt`, `headRefName`, `state` and `title`. Scratch work stayed in `/tmp/tmp.GavgXsxy0c`. No service, port or tracked file was touched. No slips.

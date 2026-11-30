@@ -11,7 +11,7 @@ of each round follows its reports.
 - Round 2 reviewed `b344ff97` (commit 2).
 - Round 3 reviewed `957176de` (commit 3), scoped to its diff.
 
-The review ended on round 3, which changed no behaviour-relevant conclusion.
+The review ended on round 3, which changed no behavior-relevant conclusion.
 
 ---
 
@@ -24,7 +24,7 @@ The review ended on round 3, which changed no behaviour-relevant conclusion.
 > The three key renderer sites match between dash 4.2.0 (`JuniperCanopy1`) and 4.4.1 (wheel unpacked in scratch): `getUniqueIdentifier`, `getReadyCallbacks` reading only `getInputs` and the stale-result check. Line numbers below are 4.2.0.
 >
 > 1. **MINOR: "Nothing re-requests a feeder while its request is in flight" is false. A model-class switch evicts one response, then heals.** The renderer re-runs, as an initial call, any callback that writes into a newly rendered piece of layout and does not set `prevent_initial_call` (`dash_renderer.dev.js:6965-6977`, `handleOneId`). `update_metrics_store` sets `prevent_initial_call=False`; its output lives inside the metrics panel, inside `visualization-tabs`, whose children `suppress_cascade_tabs` rebuilds on every live/one_shot change. A second variant: the layout's initial call is in flight, and the next tick's pacer sees "acked" and writes N+1, which evicts that initial call. The impact is bounded: one lost response, no stall, no chain.
-> 2. **MINOR (regression): recovery after a canopy-side failure goes from about 1 s to about 30-31 s.** On a non-OK HTTP reply, `handleServerside` calls `completeJob()` and rejects (`:978-984`), and no ack lands. The `try/except` in each feeder covers only the handler. These still give a 500 outside it: Dash output serialisation, a middleware 401/403, `ws_liveness.get(...)` before the `try`, and a non-iterable status-bar result. On `main` the status bar rode the 1 s tick and retried at the next one, and the metrics guard re-enabled in `completeJob()`. Network-level failures are unchanged for the metrics store (watchdog ~30-35 s vs pacer ~30-31 s). The status bar now waits 30 s too.
+> 2. **MINOR (regression): recovery after a canopy-side failure goes from about 1 s to about 30-31 s.** On a non-OK HTTP reply, `handleServerside` calls `completeJob()` and rejects (`:978-984`), and no ack lands. The `try/except` in each feeder covers only the handler. These still give a 500 outside it: Dash output serialization, a middleware 401/403, `ws_liveness.get(...)` before the `try`, and a non-iterable status-bar result. On `main` the status bar rode the 1 s tick and retried at the next one, and the metrics guard re-enabled in `completeJob()`. Network-level failures are unchanged for the metrics store (watchdog ~30-35 s vs pacer ~30-31 s). The status bar now waits 30 s too.
 > 3. **NIT: a display-mode change can be absorbed as a "tick", so the full-history fetch waits up to 4 cycles.** This happens when the seq-0 request has no `extra_key`, or when a stale re-issue folds the new mode into `stale`.
 > 4. **NIT: the stale timer uses the wall clock.**
 >
@@ -119,7 +119,7 @@ Three mutations each failed their new test (`util/ad-hoc/2026-10-08_pacer_round2
 
 ### Lane R3: commit-3 diff, mechanics and claims
 
-> **Verdict: no BLOCKER or MAJOR.** The three code changes in commit 3 work as claimed, and nothing here changes a behaviour-relevant conclusion.
+> **Verdict: no BLOCKER or MAJOR.** The three code changes in commit 3 work as claimed, and nothing here changes a behavior-relevant conclusion.
 >
 > - **MINOR 1:** no test guarded against `extra` sticking forever. Mutation M1, which drops the `!acked &&` guard, survived, and it would make every request bypass the full-history modulus.
 > - **MINOR 2:** "post-run load averages 13.8-32.7": the 13.8 has no archived source.
@@ -140,7 +140,7 @@ The instrument now logs each request's `stale` flag and derives acks and stale r
 
 The 13.8 reading is recorded in `../pacer-live/README.md`, from this session's `uptime` output after run 2.
 
-Round 3 changed no behaviour-relevant conclusion, so the review ends here. Commit 5 (`65ead946`) answers a CodeQL "unused global" thread on `_PACED_POLLS` by wiring the pacers' lanes from it. Its callback graph is identical to the final leg's capture. `util/ad-hoc/2026-10-05_codeql_python_prescreen.py` did not predict that alert, which is a gap in the prescreen.
+Round 3 changed no behavior-relevant conclusion, so the review ends here. Commit 5 (`65ead946`) answers a CodeQL "unused global" thread on `_PACED_POLLS` by wiring the pacers' lanes from it. Its callback graph is identical to the final leg's capture. `util/ad-hoc/2026-10-05_codeql_python_prescreen.py` did not predict that alert, which is a gap in the prescreen.
 
 ## What the review cannot support
 

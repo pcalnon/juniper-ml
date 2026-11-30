@@ -53,10 +53,10 @@ dcc.Dropdown(id="nn-dataset-type-dropdown", options=[...5 inline 2-D types...],
 The design of record (`juniper-ml/notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`
 line 54, D4; FR6 line 73; §5.5 line 154) is dated **2026-06-17**. So D4 was not *dropped during
 implementation*; it was a **proposal to change a property an existing control already had**, and every
-later PR on that control declared itself behaviour-preserving. The A0 commit (`9d1274b`) says so in
+later PR on that control declared itself behavior-preserving. The A0 commit (`9d1274b`) says so in
 `model_registry.py`'s header: *"Behavior-preserving: dataset_type_options() reproduces the previously
 inlined dropdown options exactly … DEFAULT_DATASET_TYPE preserves the prior value='spirals' default."*
-The behaviour-preservation discipline that protected the refactor is the mechanism that carried
+The behavior-preservation discipline that protected the refactor is the mechanism that carried
 `clearable=False` forward unexamined. That is a different — and more useful — root cause.
 
 ### 1b. The deadlock was CREATED by canopy PR #397, and it did not exist before it
@@ -130,10 +130,10 @@ that string knew "clear the dataset" was not available and routed around it. So 
 a decision quietly lost between design and code — is not what happened; the gap was seen at the copy
 level and absorbed. That is a review-process finding, and it is the opposite of flattering.
 
-Related, and also unshipped: §5.8 FR15 — *"Default / reload: initialise from current backend state,
+Related, and also unshipped: §5.8 FR15 — *"Default / reload: initialize from current backend state,
 re-validate against the registry."* `model-selection-store` is hardcoded `data=DEFAULT_MODEL_KEY`
 (`:1842`) and `main.py` boots `create_backend(service_url=…)` with no `nn_model` (`main.py:304`), so the
-store never initialises from, or re-syncs with, the backend. This is the same root as §3c.
+store never initializes from, or re-syncs with, the backend. This is the same root as §3c.
 
 Note also §5.7: *"`coming_soon` and `experimental` models are **shown, selectable for inspection**, but
 Train-disabled."* The design's own text says the model control is **selectable** and the *Train* control
@@ -171,8 +171,8 @@ Plus the module docstring at lines 14 and 27-29, which states the contract in pr
 Counted precisely: **4 assertion inversions**, **3 tests rendered vacuous** (rows 4, 5, and 6 — row 6
 would pass for *any* dataset argument once the button is always enabled, so it needs re-anchoring on the
 `"needs 2-D data"` cell text or it stops testing the thing its name claims), **1 test whose premise no
-longer exists** (row 3 — it exists solely to distinguish compat-greying from lifecycle-greying; with a
-unary Select there is no compat-greying left to distinguish), and **4 signature/arity breaks** (§2b).
+longer exists** (row 3 — it exists solely to distinguish compat-graying from lifecycle-graying; with a
+unary Select there is no compat-graying left to distinguish), and **4 signature/arity breaks** (§2b).
 That is **11 test sites across 2 files before a single new test is written** — against an estimate of
 "2-3 test assertions".
 
@@ -184,7 +184,7 @@ seen and left (cf. §1e-bis).
 
 The recommended notice needs a third Output on `gate_dataset_options`. Three tests in
 `src/tests/regression/test_model_picker.py` unpack the handler as a 2-tuple and break on the signature,
-not the behaviour:
+not the behavior:
 - `:91` `test_gate_dataset_options_handler_greys_and_snaps_for_recurrence`
 - `:99` `test_gate_dataset_options_handler_keeps_compatible_value`
 - `:104` `test_gate_dataset_options_handler_noop_without_model` (`== (dash.no_update, dash.no_update)`)
@@ -236,7 +236,7 @@ src/backend/recurrence_backend.py   93.62 %    141 stmts,  9 missing
 **Correction to my own argument:** the *per-file* 90 % floor is **not** the binding constraint.
 `dashboard_manager.py` at 96.13 % could absorb ~**119** entirely-uncovered new statements before
 breaching 90 %. My §2c framing over-weighted it, and a Lane B pass that buried a disconfirming
-measurement would be exactly the review theatre §6 of the procedure warns about.
+measurement would be exactly the review theater §6 of the procedure warns about.
 
 **Sharpened finding — the binding constraint is the POOLED sub-module bar, and it is tight:**
 
@@ -272,7 +272,7 @@ Quality Gate (`ci.yml:1005-1009`). This is where a real reachability assertion b
 estimate does not budget for it at all.
 
 *(Snapshot tests are a non-issue and I record that as a finding against my own suspicion:
-`src/tests/regression/test_panel_layout_snapshots.py` parametrises only `metrics_panel` and
+`src/tests/regression/test_panel_layout_snapshots.py` parametrizes only `metrics_panel` and
 `dataset_plotter`; `snapshots/` holds exactly those two `.txt` baselines. The sidebar is not snapshotted.
 `src/tests/ui_contract/control_manifest.py` contains no reference to `nn-dataset-type-dropdown`,
 `model-select-btn` or `restart-ds-type`. `test_ui_standards_doc_in_sync.py` covers sidebar widths only.)*
@@ -335,7 +335,7 @@ restart modal needs its own PR is the tell — it already knew the estimate did 
 
 ---
 
-## 3. THE THREE "BLOCKERS" — one CONFIRMED-but-mischaracterised, one CONFIRMED-for-the-opposite-reason, one REFUTED
+## 3. THE THREE "BLOCKERS" — one CONFIRMED-but-mischaracterized, one CONFIRMED-for-the-opposite-reason, one REFUTED
 
 The round presents these as three defects stacked **behind** the deadlock, revealed in sequence by fixing
 it. That is wrong in structure. Two of them are **mutually exclusive deployment branches** and the third is
@@ -460,7 +460,7 @@ does not always repair.
 returns 6 hits: `:490` (a field map), `:5268` **Output(…, "value")**, `:5315` Input, `:5366` State, `:5421`
 Label, `:5422` construction. **`Output("restart-ds-type","options")` appears nowhere** — the options are
 never re-gated. After the fix, with recurrence active, the restart modal offers the five 2-D types as the
-only enabled choices and `equities_seq` greyed. And `:5268` **does** drive its value there:
+only enabled choices and `equities_seq` grayed. And `:5268` **does** drive its value there:
 `open_restart_confirm_modal` (`:5283-5294`) seeds `Output("restart-ds-type","value")` from
 `State("nn-dataset-type-dropdown","value")`, so on the recurrence path the modal opens showing
 `equities_seq` **as a selected option that is marked disabled in its own option list** — and if the user
@@ -483,8 +483,8 @@ All confirmed.
 1. **Canopy hides 10, not 5.** The other five are `gaussian`, `checkerboard`, `csv_import`, `equities`,
    `arc_agi`. Quoting 5 is a correct sub-count of a specific class, but "6 of 16" and "hides 5" invite the
    reader to subtract wrongly.
-2. **"5× larger than the deadlock" compares different units.** One side is *unreachable pairs among modelled
-   ones* (1 of 6); the other is *generators not modelled at all* (5, or 10). There is no ratio between them.
+2. **"5× larger than the deadlock" compares different units.** One side is *unreachable pairs among modeled
+   ones* (1 of 6); the other is *generators not modeled at all* (5, or 10). There is no ratio between them.
    As a **pair** count it is 5 new `(recurrence, X)` pairs vs 1 recovered — a defensible "5×" only if every
    one of the five works end-to-end, which is unmeasured. Call it "five additional candidate pairs,
    unvalidated", not "5× larger".
@@ -515,7 +515,7 @@ Strongest form, on evidence:
 - The bidirectional gate has **no acyclicity invariant**. Nothing in code or tests asserts every compatible
   pair is reachable. `compatible_models` / `compatible_datasets` exist (`:322`, `:330`) and are *never used
   to check reachability*. Add a third model and the same class of trap returns.
-- The conflict policy is **mislabelled in the code**. `:2703` says *"snap to the first enabled option
+- The conflict policy is **mislabeled in the code**. `:2703` says *"snap to the first enabled option
   (dataset-primary conflict policy, D5)"*. The design's D5 §5.6 (line 165-166,
   `JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`) defines *dataset-primary: keep
   dataset, clear model + notice* and *model-primary: keep model, clear dataset + notice*. The code **keeps
@@ -535,7 +535,7 @@ Strongest form, on evidence:
 - **It is a regression, not a design gap.** #397 removed a working path (§1b). Restoring reachability is
   reverting a defect, not designing a feature. Reverts do not need the redesign they preceded.
 - The design **already ratified** the posture the fix needs: D5 (line 55) — *"Correctness comes from the
-  predicate + backend (applied symmetrically); greying/labelling is a best-effort affordance, **not** the
+  predicate + backend (applied symmetrically); graying/labeling is a best-effort affordance, **not** the
   correctness guarantee."* A unary Select button is the design's own position; the current binary gate is
   the deviation.
 - The repair machinery **exists and is covered** — `_gate_dataset_options_handler`'s snap, `model_reason`
@@ -549,7 +549,7 @@ Strongest form, on evidence:
 
 **SHIP the fix — but at the size in §2f, not the size in the round's estimate, and with §3c inside it.**
 
-The HOLD case's best evidence (mislabelled conflict policy, no acyclicity invariant, split state) argues for
+The HOLD case's best evidence (mislabeled conflict policy, no acyclicity invariant, split state) argues for
 *additional* work, not for *withholding* the reachability repair; none of it is made worse by restoring a
 path that existed at `f464272`. The SHIP case's decisive fact is that this is a **regression with a known
 culprit commit**, and the design's own D5 already licenses the unary gate.
@@ -598,7 +598,7 @@ sized as the cheapest — is itself the mis-sizing signature.
   `dcc.Dropdown.__doc__`: *"An array of options {label, value}, an optional `disabled` field can be used
   for each option."* I did **not** exercise it in a browser. If Dash ignored the flag at runtime the
   dataset half of the deadlock would not exist and the whole finding would collapse to a one-sided gate,
-  so this is the single cheapest falsifier left: one browser click on the greyed `equities_seq` option.
+  so this is the single cheapest falsifier left: one browser click on the grayed `equities_seq` option.
   (Note also that this env is Dash **4.2.0**, not the Dash 3 recorded in ecosystem memory.)
 - The five hidden rank-3 generators are **unvalidated end-to-end**. No artifact shows any of them run
   through canopy + recurrence.
@@ -626,7 +626,7 @@ sized as the cheapest — is itself the mis-sizing signature.
 | 4b | *my own* "coverage gate is a major cost driver" | **SELF-REFUTED, corrected** | measured: file floor has ~119 stmts headroom; binding bar is `src/frontend` pooled 95 % at **27** |
 | 5 | "let the existing snap repair" | **REFUTED** | `:2702-2706` returns `no_update` when `enabled == []`; `equities_seq.is_available()` |
 | 6 | `RecurrenceBackend` missing `stage_dataset` is a blocker | **OVERSTATED** | one-shot Start bypasses staging (`:2668`, `main.py:751-768`) |
-| 7 | cascor `Literal` blocker | **CONFIRMED, mischaracterised** | fires on the **unswapped** branch (`main.py:3660-3672`; `test_d8_d11…:64-82`) |
+| 7 | cascor `Literal` blocker | **CONFIRMED, mischaracterized** | fires on the **unswapped** branch (`main.py:3660-3672`; `test_d8_d11…:64-82`) |
 | 8 | `task_type` disagreement is a blocker behind the deadlock | **REFUTED** | `task_type` absent from `GeneratorInfo` (`core/models.py:109-128`); naive fix deletes the pair |
 | 9 | canopy hardcodes 6 of 16; 5 rank-3 regression generators hidden | **CONFIRMED** | `generators.py` registry; `ls juniper_data/generators/` |
 | 10 | "a loss 5× larger than the deadlock" | **OVERSTATED (rhetoric)** | different units; 10 hidden, not 5; five legs unvalidated |

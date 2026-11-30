@@ -106,8 +106,8 @@ Totals: 1 MAJOR, 12 MINOR, 9 NIT (22 findings), 0 BLOCKER.
 ## What this lane cannot support
 
 - That no other schedule, order or structure error exists. The sample above is what was checked.
-- The severities, which are judgements. R11B2-01 is MAJOR by `EX/round9-laneB1-safety.md` R9B1-05's precedent, though the gate's refusal rules would stop a pushed copy; R11B2-03 is MINOR by R9B2-07's, though it reverts round 9's fix.
-- Any claim about the gate's or the line read's behaviour (neither was run), the host, or Sentry's server side.
+- The severities, which are judgments. R11B2-01 is MAJOR by `EX/round9-laneB1-safety.md` R9B1-05's precedent, though the gate's refusal rules would stop a pushed copy; R11B2-03 is MINOR by R9B2-07's, though it reverts round 9's fix.
+- Any claim about the gate's or the line read's behavior (neither was run), the host, or Sentry's server side.
 - Which text each path's session will follow, and what the owner will rule.
 - Any state after 2026-10-08T16:07:24Z (the last census).
 

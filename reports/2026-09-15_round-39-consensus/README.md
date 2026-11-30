@@ -67,7 +67,7 @@ that the fix for *that*, as first written, had a worse failure than the defect i
 
 - `APD-DATA-047` — the siting figures corrected, and the real shape of the owner's choice stated.
 - `APD-DATA-049` — "485 payloads" → 486.
-- The `APD-ECO-003` ruling — its evidence sentence generalised one client's transport to three.
+- The `APD-ECO-003` ruling — its evidence sentence generalized one client's transport to three.
   juniper-data-client is ready; juniper-cascor-client's `_request` takes no `**kwargs`;
   juniper-recurrence-client is 2 of 9.
 - §4.9's preamble — an earlier draft claimed the `val_ratio` / `INFRASTRUCTURE_FIELDS` item "belongs

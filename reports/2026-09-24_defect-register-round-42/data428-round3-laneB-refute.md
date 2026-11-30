@@ -30,7 +30,7 @@ Separately, the CHANGELOG at `3a76a4c` would publish 0.16.0 notes that hold only
 | 9 NIT mutation count | CLOSED | `REFERENCE.md:1371` and `CHANGELOG.md:107` say thirty-four. The harness prints `PASS: 34 mutations ...`, rc=0. |
 | 10 NIT malformed If-None-Match on PATCH | CLOSED | `http_cache.py:179-189`. Live, a malformed or over-cap PATCH If-None-Match gives 412 and writes nothing. The census found no consumer that sends any conditional header. |
 | 11 NIT N4 / N6 | CLOSED | N4 is caught by `test_an_artifact_304_carries_its_caching_fields`, N6 by `test_a_412_on_the_artifact_is_not_an_access`. |
-| 12 NIT phantom-regression bullet | CLOSED | The bullet is gone. `CHANGELOG.md:61-62` now describes behaviour (see NIT 4). |
+| 12 NIT phantom-regression bullet | CLOSED | The bullet is gone. `CHANGELOG.md:61-62` now describes behavior (see NIT 4). |
 | 13 NIT per-host scope | PARTIALLY CLOSED | Redis and Postgres are qualified; `CachedDatasetStore` is named only in `REFERENCE.md`. The claim is still false inside one process on LocalFS: new finding 1. |
 
 ## New findings
@@ -65,7 +65,7 @@ Separately, the CHANGELOG at `3a76a4c` would publish 0.16.0 notes that hold only
 **4. NIT: the containment check raises `InvalidDatasetIdError` for a storage fault** (`local_fs.py:111`). The class docstring (`base.py:95-105`) says "never a storage fault".
 - **Evidence** (`symlink_meta_probe.py`): a valid dataset whose `.meta.json` is a symlink outside the storage root. `GET .../artifact` returns 200 at `v0.15.0` and at `3ecb106`, but **400** at `3a76a4c`.
 - This makes `CHANGELOG.md:61` ("When the metadata cannot be read, the artifact is served without a validator") false for that case.
-- Mutant I2 (the traversal site raising a plain `ValueError`) passes the whole suite, so nothing pins this behaviour.
+- Mutant I2 (the traversal site raising a plain `ValueError`) passes the whole suite, so nothing pins this behavior.
 - **Fix:** raise a separate storage error at that check, or document the 400. Correct the docstring either way.
 
 **5. NIT: an empty `If-Match:` returns 412 on GET, the artifact route and PATCH (live), and no test pins it.** Mutants C3 (PATCH decides "conditional" by truthiness) and C4 (`bool(if_match)`) both pass the whole suite. **Fix:** add a test for the empty header.
@@ -128,7 +128,7 @@ The function stops at the first `## [0.16.0]` match (`ceremony.py:443-455`). The
 - Past the cap, the regex alone grows faster than linear on comma-heavy shapes: 16x the length (8k → 128k) cost 25–45x the time, measured on a loaded box. The cap makes those lengths unreachable.
 - Redis, Postgres, Cached, HF and Kaggle were assessed from the code only.
 - Out of scope: #435 (per your note), security (Lane A) and CodeQL.
-- `record_access` and `update_tags` create a `.meta.json.lock` file for any valid id, including a PATCH that returns 404. That behaviour dates from before #428 and I did not assess it.
+- `record_access` and `update_tags` create a `.meta.json.lock` file for any valid id, including a PATCH that returns 404. That behavior dates from before #428 and I did not assess it.
 - **Hygiene:** no repository was written. I used only a scratch API key and made read-only queries to PyPI and GitHub. I stopped only my own server, pid 3902276.
 
 **Documents changed:** none in any repository. Everything is in the scratch dir `/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/8f86dec2-21ea-43f2-911a-bb2314a822ec/scratchpad/r42/data428-laneB/`:

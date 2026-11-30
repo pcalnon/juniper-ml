@@ -50,12 +50,12 @@ All 13 findings are fixed and pushed as four signed commits, but main now files 
 8. **Deprecation policy.** Item 4 of `docs/api/JUNIPER_DATA_API.md` is now scoped to 1.0, the same way items 3 and 5 are. There is no `Deprecation` header anywhere in the code, so scoping the whole item promises nothing it did not.
 9. **Mutation count.** `docs/REFERENCE.md` said "twenty" while the harness had 22. `docs/REFERENCE.md` and `CHANGELOG.md` now both say thirty-four.
 10. **Fail closed.** New `if_none_match_fails_write`: a malformed or over-cap `If-None-Match` on a write returns 412. An empty field is a valid empty list, so the write proceeds (tested as a control). Reads are unchanged. The module docstring and the OpenAPI `_R_412_WRITE` description are updated.
-11. **Unasserted behaviours and harness arms.**
+11. **Unasserted behaviors and harness arms.**
     - New tests for `Cache-Control` on the artifact 304, and for an artifact 412 not being recorded as an access.
-    - Requested arms: old regex restored (M20), N1 (M22), N2 (M23), If-None-Match honouring only `*` (M24), malformed If-None-Match on PATCH proceeding (M25), 304 Cache-Control (M26), 412 recorded as an access (M27), fallback logging `exc_info` (M28), orphan If-Match ignored (M30).
+    - Requested arms: old regex restored (M20), N1 (M22), N2 (M23), If-None-Match honoring only `*` (M24), malformed If-None-Match on PATCH proceeding (M25), 304 Cache-Control (M26), 412 recorded as an access (M27), fallback logging `exc_info` (M28), orphan If-Match ignored (M30).
     - Extra arms I added: cap removed (M21), malformed id taking the fallback (M29), orphan stream left open (M31).
     - M3 now covers reads only, because writes have their own helper. M8a and M15 were updated to follow the changed code.
-12. **CHANGELOG entry for an unshipped regression.** The bullet was actually under `### Added`, phrased as a fix, not under Fixed. I removed it and folded the fact into the ETag entry as behaviour.
+12. **CHANGELOG entry for an unshipped regression.** The bullet was actually under `### Added`, phrased as a fix, not under Fixed. I removed it and folded the fact into the ETag entry as behavior.
     - Diffing against `origin/main`: the only lines of main's missing from mine are the duplicate `### Changed` heading and two blank lines. Those come from the `[0.15.0]` heading merge this PR already made, which I re-applied; nothing else of main's was lost.
 13. **Per-host guarantee.** Qualified in `docs/REFERENCE.md`, `docs/api/JUNIPER_DATA_API.md` and `CHANGELOG.md`. Beyond the brief, `docs/REFERENCE.md` also names `CachedDatasetStore`: it inherits the no-op lock whatever its primary store, so a cached store over LocalFS loses the file lock too.
 
@@ -80,7 +80,7 @@ All 13 findings are fixed and pushed as four signed commits, but main now files 
 - **Symbol-loss screen** (`7125e16` to `bd29376`): `files_screened=8 findings=1 fail=0 by_verdict={'WAIVED': 1}`, the waived `class:DatasetMeta` only.
 - **Docs-additions screen** (same range): `files_screened=4 findings=13 fail=0 by_reason={'small-deletion': 13}`, all WARN.
 
-## Every numeric or behavioural claim changed
+## Every numeric or behavioral claim changed
 
 Line numbers are at `bd29376`. The docs lines are identical on main; main's `CHANGELOG.md` is offset by the duplicated heading.
 
@@ -93,15 +93,15 @@ Line numbers are at `bd29376`. The docs lines are identical on main; main's `CHA
   - on a read, If-None-Match names nothing;
   - If-Match fails, read or write;
   - on a write, If-None-Match fails closed;
-  - the grammar is linear-time, and the cap is defence in depth.
-- 1298–1311: orphan behaviour:
+  - the grammar is linear-time, and the cap is defense in depth.
+- 1298–1311: orphan behavior:
   - `If-Match: *` holds, `If-None-Match: *` gives 304, any other If-Match gives 412;
   - an unsent stream is closed;
   - a dataset with neither metadata nor artifact is a 404 under every precondition;
   - the warning names the exception type only;
   - `InvalidDatasetIdError` takes the normal 400.
   - Removed: "an orphaned artifact with no metadata is served unconditionally".
-- 1318–1331: `TestConditionalWriteIsAtomic` pins both halves; PATCH is the only write honouring preconditions (DELETE's If-Match is not evaluated; batch-tags and all other writes ignore both headers). The atomicity is per host: file lock on LocalFS; Redis, Postgres and `CachedDatasetStore` hold it within one process only; the service wires LocalFS only.
+- 1318–1331: `TestConditionalWriteIsAtomic` pins both halves; PATCH is the only write honoring preconditions (DELETE's If-Match is not evaluated; batch-tags and all other writes ignore both headers). The atomicity is per host: file lock on LocalFS; Redis, Postgres and `CachedDatasetStore` hold it within one process only; the service wires LocalFS only.
 - 1360–1365: new What-not-to-do bullet on the backtracking grammar ("`", " * 22 + "x"` took about 1.8 s, doubling per element").
 - 1371–1373: "twenty" becomes "thirty-four" mutations, plus a pointer to the equivalence script.
 - 1547: the streaming bullet adds the orphan evaluation after the open, with the stream closed on 412 or 304.
@@ -112,8 +112,8 @@ Line numbers are at `bd29376`. The docs lines are identical on main; main's `CHA
 - 909–910: on `GET /{id}`, a malformed or longer-than-8192 If-None-Match names nothing, and the full body is served.
 - 912–913: a malformed or over-long If-Match fails with 412.
 - 973–981: artifact route: evaluated before the open when `exists()` confirms the target; the orphan rules as above; absent gives 404 whatever the headers say; a malformed id gives 400.
-- 1025–1028: DELETE's If-Match is not evaluated; only PATCH honours preconditions.
-- 1060–1070: PATCH atomicity is per host (LocalFS lock per host; Redis and Postgres have no cross-process lock; LocalFS is what runs today). An unreadable header, or one over 8192 characters, gives 412 for either header. PATCH is the only write that honours preconditions.
+- 1025–1028: DELETE's If-Match is not evaluated; only PATCH honors preconditions.
+- 1060–1070: PATCH atomicity is per host (LocalFS lock per host; Redis and Postgres have no cross-process lock; LocalFS is what runs today). An unreadable header, or one over 8192 characters, gives 412 for either header. PATCH is the only write that honors preconditions.
 
 **`CHANGELOG.md`**
 - 19–26 (ETag entry):

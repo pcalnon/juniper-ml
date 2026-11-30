@@ -47,7 +47,7 @@ than reading them.
 ### 2(a) Ship the D4 inline ✕ (`clearable=True` at `:1334`) — **IT ACTUALLY WORKS.**
 
 The specific trap you flagged — "does clearing the dataset really re-enable the model Select buttons,
-given `dataset is None`?" — resolves in our favour, and there is already a test pinning it.
+given `dataset is None`?" — resolves in our favor, and there is already a test pinning it.
 
 Step-by-step, click by click (probe output verbatim in the appendix):
 
@@ -65,7 +65,7 @@ Probe result: `reached pair = (recurrence, equities_seq)`, and
 — i.e. the pair is not just *reachable*, it is *trainable*: the one-shot Start body is correct.
 
 Three clicks. Zero new code paths. The existing auto-snap at `:2702-2706` does the last step for you.
-The `dataset is None` behaviour is already pinned by
+The `dataset is None` behavior is already pinned by
 `src/tests/regression/test_model_table.py:170-173`
 (`test_table_without_a_dataset_treats_all_models_as_compatible`) — the mechanism was built, tested,
 and then locked behind `clearable=False`.
@@ -83,7 +83,7 @@ and then locked behind `clearable=False`.
 
 So the honest cost of 2(a) is **1 line + a ~4-line guard in `_apply_dataset_handler`**.
 
-### 2(b) Generalise the auto-snap at `:2702-2706` to the model side — **NO. It cannot fire.**
+### 2(b) Generalize the auto-snap at `:2702-2706` to the model side — **NO. It cannot fire.**
 
 This is the fix that looks right and is not.
 
@@ -113,7 +113,7 @@ D5 correctness gate — materially larger than any proposal below, for the same 
   2 clicks via the already-tested snap. Residual: a model with **zero** compatible datasets in the
   registry becomes selectable, and `_gate_dataset_options_handler` then hits its
   `not enabled → return options, dash.no_update` branch (`:2704-2705`) — leaving the UI parked on a
-  silently invalid pair with every dataset option greyed and no snap. **This is the "plausible
+  silently invalid pair with every dataset option grayed and no snap. **This is the "plausible
   one-liner that quietly leaves a broken state" case.** Today it is unreachable (both seeded models
   have a compatible dataset), which is exactly why it would ship green and detonate on the third
   model.
@@ -124,7 +124,7 @@ The cheapest **sound** fix is one-liner Y with its predicate tightened by one ca
 
 ## 3. Proposals (ordered by increasing blast radius)
 
-Blast radius here = *how many existing behaviours change for a user who does nothing new*, then lines.
+Blast radius here = *how many existing behaviors change for a user who does nothing new*, then lines.
 
 ---
 
@@ -296,7 +296,7 @@ appears after a successful stage. (R3) mount race with `params-init-interval` (b
   `clearable=False` regression or a future model whose only route in is the clear path.
 
 **What it does NOT fix** — everything Proposal 1 leaves (`:5422`, no snap notice) **plus**: the
-discoverability problem (a user must guess that clearing is the escape); the greyed `equities_seq`
+discoverability problem (a user must guess that clearing is the escape); the grayed `equities_seq`
 option still reads as "you cannot have this" until the model is changed.
 
 **Design-of-record impact** — *Upholds* D2, D5, FR5 unchanged. *Ships* D4/§5.5 as written, including
@@ -310,7 +310,7 @@ which is currently unimplemented on the dataset side.
 
 **Mechanism:** add one switch to the model modal that rebuilds the table with `dataset_value=None`,
 reusing the already-tested all-compatible path — without introducing a `None` dataset anywhere else
-in the app, and without changing any default behaviour.
+in the app, and without changing any default behavior.
 
 **How it works**
 
@@ -346,7 +346,7 @@ Call sites to change (raw-callback arity — Dash passes Inputs before States po
 `show_all` is added last with a default** — the arity break is confined to the two raw-callback
 call sites above, which invoke the registered closure rather than the handler.
 
-**Strengths** — changes **zero** existing behaviour; no new value domain outside the modal; explicit
+**Strengths** — changes **zero** existing behavior; no new value domain outside the modal; explicit
 and discoverable ("Show models for other datasets" says exactly what it does); leaves both D2/FR5 and
 OQ-6 untouched; the L1 control-graph lint (`util/ui_control_graph.py`) is satisfied because the new
 switch is a callback `Input`.
@@ -380,7 +380,7 @@ against D4.
 
 ### Proposal 4 — **Ratify OQ-6 and encode reachability as a registry invariant**
 
-**Mechanism:** adopt Proposal 1's behaviour as the *named, tested* D5 default; move the conflict
+**Mechanism:** adopt Proposal 1's behavior as the *named, tested* D5 default; move the conflict
 resolution out of an `if` inside a dashboard handler and into `model_registry`, add the **notice**
 D5's model-primary policy actually specifies, and add a registry-level invariant that no future
 seed can create an unreachable pair.
@@ -500,7 +500,7 @@ I verified both by execution, not inspection.
 - `:3050` `disabled=False` is the **unsound** one-liner. It works today for both seeded models and it
   will ship green, because the state it breaks — a model with no compatible dataset — does not exist
   yet. When it does, `_gate_dataset_options_handler` takes its `not enabled` branch (`:2704-2705`),
-  returns `dash.no_update`, and parks the UI on an invalid pair with every dataset greyed and no way
+  returns `dash.no_update`, and parks the UI on an invalid pair with every dataset grayed and no way
   out except re-opening the modal. That is the worst outcome available here, and it is one character
   away from the fix I am recommending. The recommended form —
   `disabled=not compatible_datasets(model)` — is the same one line with the predicate tightened, and
@@ -527,7 +527,7 @@ only Outputs on that id are `.value` (`:5268`) — **`options` is never re-emitt
    `State` (`:5285`), so with the sidebar on `equities_seq` the control's selected value is an option
    flagged `disabled=True`.
 3. **It never composes `apply_availability_gate`.** The sidebar does (`:2702`); this does not. A
-   generator whose optional data extra is missing is greyed in one control and selectable in the
+   generator whose optional data extra is missing is grayed in one control and selectable in the
    other — two controls writing the same backend field disagree.
 
 Reachability today is narrow (the pending-dataset banner that opens this modal is driven by cascor's

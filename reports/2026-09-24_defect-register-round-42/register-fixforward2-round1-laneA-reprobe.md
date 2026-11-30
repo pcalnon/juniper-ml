@@ -153,7 +153,7 @@ Fix: name the writers at a pinned commit, or record N1 as rejected, with a reaso
   - the drift test, run on minimal roots holding each sibling's registry-named files at main (data `0f0f7e0e`, cascor `7f4a7213`, canopy `7ab994e5`).
 - **Live HTTP.** The toy ran in-process through httpx's `ASGITransport` with `raise_app_exceptions=False`. I ran no uvicorn server.
 - **Memory.** I tried no `n_samples` value that would actually allocate memory. A moderate value (for example 10^10) may exhaust memory; I did not test it.
-- **juniper-data behaviour.** The DATA-055 and DATA-057 claims were checked from source at pinned commits through GitHub's contents API; I re-ran no race. "(1 of 1)" is the source report's count. The worktree-isolation hook refused git against the sibling repos, so every sibling source came from GitHub read-only.
+- **juniper-data behavior.** The DATA-055 and DATA-057 claims were checked from source at pinned commits through GitHub's contents API; I re-ran no race. "(1 of 1)" is the source report's count. The worktree-isolation hook refused git against the sibling repos, so every sibling source came from GitHub read-only.
 - **Reading.** I cannot verify the author's "each read". I read all 82 citations myself.
 - **Transcripts.** The transcript check covers the 30 reports that carry an agent header. The 5 unheaded files are not transcript-backed.
 - **Other documents.** For documents other than the register, I checked only for citations of the 21 rewritten lines. None exist outside the primer and ad-hoc tools, and no line moved, so no anchor shifted.

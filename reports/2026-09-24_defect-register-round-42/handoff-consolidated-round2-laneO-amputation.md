@@ -140,7 +140,7 @@ None.
 - **N17.** R3-P H1's "ask it … to forward what the peer … sends" is not in L45. A document-2 successor messages [24f8d8] first (D2 L23).
 
 ### Moved since 02:10Z
-- **MV1.** Post-merge CI on cascor `0fbb447a` finished green at 02:16:38Z (C2 L62: "cascor still running at 02:07Z"). The CI/CD run on #689's own merge, `b9484fef`, was *cancelled* at 02:06:57Z, superseded by #690's push. Its other four checks passed, and `0fbb447a`'s run covers #689.
+- **MV1.** Post-merge CI on cascor `0fbb447a` finished green at 02:16:38Z (C2 L62: "cascor still running at 02:07Z"). The CI/CD run on #689's own merge, `b9484fef`, was *canceled* at 02:06:57Z, superseded by #690's push. Its other four checks passed, and `0fbb447a`'s run covers #689.
 - **MV2.** At 02:12Z `mergeStateStatus` was **BEHIND** for both #2097 and #2089, not BLOCKED (C2 L66, L154, L156). `main` moved at 01:47:47Z and 02:02:03Z, so this may already have been stale at writing. CodeQL still fails on both, both are still unarmed, and landing them now also needs update-branch.
 
 ## The merge of R1-O M4 (open early) and R1-P M6 (Work 8/9 first; one register PR)

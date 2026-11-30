@@ -30,7 +30,7 @@ Two lanes on round 1's corrections to the canopy E2E ledger's Phase 10, frozen a
 | 3b | State sync "at boot and on a model swap" (`state_sync.py:150`) | Its only caller is `service_backend.py:456`, inside `initialize()`. `initialize()` runs at startup (`main.py:452`/`:457`) and from `_swap_backend` (`main.py:4101`). | MATCH | `grep -rn "CascorStateSync(" src` (tests excluded) → one hit |
 | 3c | `extendTraces` at `metrics_panel.py:1015` and `:1032-1037` | Reads `e.loss \|\| e.error \|\| e.current_error` and pushes a missing accuracy as 0. The output of `_to_dashboard_metric` (`:1968-1991`) has none of those top-level keys. | MATCH | read |
 | 3d | Only a growth run's last step row, drained at `:2150`, carries `output` | Phase goes to candidate at `:2091-2092` and back to output at `:2144-2145`. Of the drains at `:2078`, `:2115`, `:2150` and `:3029`, only `:2150` and `:3029` run after the return to output. The initial pass's history append (`cascade_correlation.py:1962`) is followed by `grow_network` with no event in between. | MATCH (source only) | read |
-| 3e | 401 rows per pass; 4,422 = 11 × 401 + 11 | Archived `count` 4422. Within-pass epochs run 1, 26 … 9976, 10000, which is 401 rows; the final step row is epoch 11, labelled `output`, accuracy 0.963. | MATCH | `c3_hist2.py` on `13_render_api_metrics_history_limit_0.json` |
+| 3e | 401 rows per pass; 4,422 = 11 × 401 + 11 | Archived `count` 4422. Within-pass epochs run 1, 26 … 9976, 10000, which is 401 rows; the final step row is epoch 11, labeled `output`, accuracy 0.963. | MATCH | `c3_hist2.py` on `13_render_api_metrics_history_limit_0.json` |
 | 3f | Default Sliding Window of 500 | `canopy_constants.py:511`, used by `metrics_panel.py:642`. The last 500 rows hold only step rows 10 and 11. | MATCH | read |
 | 3g | canopy's default of 25 epochs per pass (`canopy_constants.py:75`) | `DEFAULT_OUTPUT_EPOCHS: Final[int] = 25`; the control run's `03_set_params_caps.json` returned 502 | MATCH | read |
 | 3h | Archived tiles read "11, 13, 22 and 2" (side check) | 11, 13, 22, 22, 2 | MATCH | `tiles.py` over the `dashboard*_text.txt` captures |
@@ -167,7 +167,7 @@ Abbreviations: **L** = `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-E
      - Apply F-057's owed re-rating to P2: 6 open P1, 16 open P2. Mark item 13's follow-up as merged.
    - **Changes:** yes. Open P1 goes 7→6, open P2 15→16, F-057 becomes P2, and F-065's P1 becomes conditional.
 
-3. **MINOR — F-CANOPY-064's accuracy count and its header overgeneralise.**
+3. **MINOR — F-CANOPY-064's accuracy count and its header overgeneralize.**
    - **Ledger text:** "So the accuracy chart shows no point during growth and at most one after a run, at any budget" (L:10026-10027). The header adds "one point after the run, in both archived captures" (L:9955). The body says "Whatever accuracy reaches the chart sits at x ≤ N" (L:9965).
    - **Evidence, (a) retained runs:**
      - A plain Start keeps cascor's history (`manager.py:2931`), and canopy's Start is plain (`cascor_service_adapter.py:1109-1112`).
@@ -175,7 +175,7 @@ Abbreviations: **L** = `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-E
      - Each retained growth run keeps its own last `output` step row. Full History therefore shows one Accuracy point per run, and so does the 500-row window when passes are short: at canopy's default of 25 epochs per pass there are about 3 rows per step.
    - **Evidence, (b) the other series:**
      - The chart's F1, Precision, Recall and ROC-AUC series have no phase filter (`metrics_panel.py:2032-2072`), and cascor puts those scalars on every drained step row (`manager.py:2380-2394`). So the chart does gain points during growth.
-     - Phase 1's marker cluster is ROC-AUC and Recall. A pixel count over (440,1200)-(500,1252) of that capture finds 0 pixels of the Accuracy colour #28a745, against 7 ROC-AUC and 7 Recall pixels. The same image's legend swatch has 44.
+     - Phase 1's marker cluster is ROC-AUC and Recall. A pixel count over (440,1200)-(500,1252) of that capture finds 0 pixels of the Accuracy color #28a745, against 7 ROC-AUC and 7 Recall pixels. The same image's legend swatch has 44.
    - **Evidence, (c) the burst:** F-067's burst rows that carry `output` plot accuracy 0 at inner-epoch x (`metrics_panel.py:2260`, `:2264`). The entry's own extendTraces bullet adds zeros during growth (L:9975-9978).
    - **Narrowest replacement:** "From the store, one growth run's Accuracy trace has no point during growth and one after it, at any budget. Earlier runs that a plain Start retains each add one point, and F-CANOPY-067's burst can add zero-valued points. The scalar series are not phase-filtered." Header: "one Accuracy point in the A-N2 capture; in Phase 1's, scalar-series markers and no visible Accuracy point".
    - **Changes:** no.

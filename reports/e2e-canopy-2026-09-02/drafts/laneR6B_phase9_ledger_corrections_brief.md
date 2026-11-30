@@ -12,7 +12,7 @@ THE FROZEN ARTIFACT: juniper-ml worktree `/home/pcalnon/Development/python/Junip
 - round 5's reports and briefs;
 - the canopy follow-up's review file, now with round 8.
 
-READ `reports/e2e-canopy-2026-09-02/consensus/2026-09-24_validator_reports_phase9_ledger_round5.md` FIRST: it is what the corrections claim to address. The centre of the pass is Lane R5-B's finding 1: the owner answered the owner question in session `bc31e993` at 07:32:48Z, after round 5's freeze. Transcript: `/home/pcalnon/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-happy-skipping-hollerith/bc31e993-97b0-4a01-ae04-cb39593eb647.jsonl`, lines 4227 and 4260.
+READ `reports/e2e-canopy-2026-09-02/consensus/2026-09-24_validator_reports_phase9_ledger_round5.md` FIRST: it is what the corrections claim to address. The center of the pass is Lane R5-B's finding 1: the owner answered the owner question in session `bc31e993` at 07:32:48Z, after round 5's freeze. Transcript: `/home/pcalnon/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-happy-skipping-hollerith/bc31e993-97b0-4a01-ae04-cb39593eb647.jsonl`, lines 4227 and 4260.
 
 Sources to attack the corrections with: canopy git objects at `/home/pcalnon/Development/python/Juniper/juniper-canopy` (`origin/main` = `e9053227`), cascor at `/home/pcalnon/Development/python/Juniper/juniper-cascor` (`origin/main` = `0e016a7c`), GitHub via `gh` (squash arms are `auto_squash_enabled` / `AutoSquashEnabledEvent`), and `python3 -B util/ad-hoc/e2e_finding_triage.py` run from the worktree.
 
