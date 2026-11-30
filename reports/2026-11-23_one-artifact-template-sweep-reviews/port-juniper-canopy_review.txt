@@ -41,7 +41,7 @@ M1  MINOR  docs/ci_cd/CICD_REFERENCE.md:565 (with :558)
     it stays within "pins only what the docs state".
 
 M2  MINOR  .github/workflows/publish.yml:594-598 and :426-428; src/tests/unit/test_publish_one_artifact.py:843-856;
-           PR body § "This repository's own changes, and the judgement calls" ("No digest pins" bullet)
+           PR body § "This repository's own changes, and the judgment calls" ("No digest pins" bullet)
   What: The template's YAML comments outside `run:` scripts are guarded by neither canopy's suite nor the FINAL checker.
     That includes the two comments the sweep corrected: SWEEP item 1's republish-job comment and #777's PyPI-job witness
     comment. The checker compares "as parsed YAML" (its docstring), so a comment outside a run script is invisible to it.
@@ -106,7 +106,7 @@ THE PIN (juniper-canopy, publish.yml, step "Verify TestPyPI install"; package ju
   unchanged and in the same order (unified diff of the lines).
 - The file holds no non-ASCII byte (the em dash stays escaped), and `format` and `about` are unchanged. Against
   1dd592c2, the only other entry that differs is juniper-cascor-client's (see the merger notes).
-- Behaviour under `bash -e` (pin_e2e.py): the pin's own text, run with a real venv and the real python; only pip
+- Behavior under `bash -e` (pin_e2e.py): the pin's own text, run with a real venv and the real python; only pip
   (redirected to a local wheel) and sleep are stubbed.
   - S1, a good wheel after 2 lagging tries: exit 0, "TestPyPI OK: v9.9.9", sleeps [30, 10, 10].
   - S2, a wheel without juniper_canopy/: exit 1, ModuleNotFoundError.
@@ -266,7 +266,7 @@ publish modules run under --noconftest; mutate.py, mutations.log and mutations-R
   R19  B           a comment inside the single-copy find step's script:
                    SURVIVED the suite; checker FAIL "republish-job differs from the template"
   Totals:
-  - Every behaviour mutation of the workflow (R1-R13, R16: 14) is caught by the suite, as is the docs mutation R14.
+  - Every behavior mutation of the workflow (R1-R13, R16: 14) is caught by the suite, as is the docs mutation R14.
   - R19 is caught by the checker.
   - R15, R17 and R18 are caught by neither (M1, M2).
   - Also run: canopy's own 2026-11-15 negative control on the head (negctl-1115.log). Baseline: pytest exit 0. "82 of 86

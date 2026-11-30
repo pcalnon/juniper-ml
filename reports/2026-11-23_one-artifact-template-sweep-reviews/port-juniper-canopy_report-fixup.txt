@@ -18,7 +18,7 @@ dcc58bb5510874227dd04206b0b77a3f7df2916e (the first commit), the PR now holds th
   both symbols (below). The repo squashes with squash_merge_commit_message=COMMIT_MESSAGES, so a squash keeps both.
 PR body: updated with gh api --method PATCH repos/pcalnon/juniper-canopy/pulls/844 --input fixup/pr_body2.json at
   03:55:47Z (updated_at 03:55:48Z). Read back, it equals fixup/pr_body2.md byte for byte (sha256 56237d58...) and still
-  ends with the two required lines (fixup/patch_body.log). Before the PATCH, the body GitHub held equalled the first
+  ends with the two required lines (fixup/patch_body.log). Before the PATCH, the body GitHub held equaled the first
   commit's pr_body.md byte for byte, so the edits started from what the PR carried.
 CI on the new head (read-only, not waited on, not re-run), 03:56:01Z: 7 success, 5 neutral, 7 not yet concluded, none
   failing; mergeStateStatus BLOCKED while they run (it was CLEAN on dcc58bb5 at 03:52:19Z).
@@ -146,7 +146,7 @@ The only open pull request on juniper-canopy each time was #844, so no other PR 
    three ignored, flake8 reports 4 E203 (black's slice spacing) in the writer, first commit's version included. E203 is
    in the ignore lists of juniper-ml's arguments and of canopy's .flake8. The PR body's item 4 now says so.
 
-== Judgement calls
+== Judgment calls
 - The bullet's line break (change 1): forced by MD013; same words.
 - The CHANGELOG bullet is rewrapped from its fifth line on, at the entry's width. Its first four lines and the last two
   are unchanged.

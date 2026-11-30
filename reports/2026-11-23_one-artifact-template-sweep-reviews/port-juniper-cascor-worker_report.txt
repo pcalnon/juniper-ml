@@ -153,7 +153,7 @@ pin sha256 231b1999dd3220fd87f919180bd446b7c1b9d0d6b93256be25a764569123871f (see
 - the neutral line `print('TestPyPI install', m.version('juniper-cascor-worker'), 'package at', origin)`: SATISFIED
   (no "OK" before the check has passed; pinned by the test, the rehearsal asserts "OK" not in a failing check's log).
 
-== Judgement calls
+== Judgment calls
 1. No checkout in the install job (as the pilot and the brief's addendum): the structural target's sparse checkout of
    pyproject.toml was the simulation's mechanical carry-over; the version comes from the tag; the checker admits either.
 2. The R2 fix took the form merged #206 uses after its fix-up: "When rung 1 refuses, or the release run failed before
@@ -195,7 +195,7 @@ pin sha256 231b1999dd3220fd87f919180bd446b7c1b9d0d6b93256be25a764569123871f (see
 - $W's pins file no longer hashes to the brief's d539f05f...: it changed at 03:11:55Z to 1dd592c2..., byte-identical to
   the cascor-client fix-up's pins.proposed.json (#206's reviewed pin). This repo's pin in it is still the seed. I never
   wrote under $W; my proposal is derived from the current file and differs from it in this repo's pin alone.
-- The structural target's install-job checkout is not carried (judgement 1), as the addenda direct.
+- The structural target's install-job checkout is not carried (judgment 1), as the addenda direct.
 
 == Documents referenced (by filename) and changed
 Referenced: $WT/tmp/ports/SWEEP_PORT_BRIEF.md; $W/tmp/ports/SWEEP_BRIEF.md, $W/tmp/ports/BRIEF.md,

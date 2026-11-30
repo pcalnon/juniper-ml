@@ -117,7 +117,7 @@ sha256." Written 2026-11-23, before #777, its "swept" means the one-artifact wor
 publishing repos at 23:12:32Z: juniper-observability-v0.4.3 is the only Release since 2026-11-15). Round 1's A06 fix for "What
 remains" named both checks: "after the Overtoad approves juniper-observability 0.4.3's `pypi` gate (by day 30, 2026-12-26): a re-read
 of both indexes' sha256, for which no session is named (gap 16); and the first Release through a swept publisher ...". Draft 2 kept
-only the second and relabelled it gap 16.
+only the second and relabeled it gap 16.
 Proposed (fixes.json R2-05-L1381): "  - once the Overtoad approves juniper-observability 0.4.3's `pypi` gate (by 2026-12-26), a re-read
 that PyPI serves TestPyPI's files (gap 16, above); and the same check of the first Release through a swept publisher, whose install
 job and republish gate no Release has run. No session holds either;"
