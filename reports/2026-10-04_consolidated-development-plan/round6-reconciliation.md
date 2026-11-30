@@ -71,7 +71,7 @@ Gitleaks v8.30.1; all inputs synthetic except the last two rows.
 | R6A2-06 Four of A2's rulings gate no Wave 0 host step | MINOR | Accepted (re-derived) | Sitting item 1 holds O-10, N-1, N-2 and A5's O13; O-2, O-7, O-8 and O-12 move to item 8; A2's row says which item takes which |
 | R6A2-07 No base row was stated | MINOR | Accepted (re-derived) | §7.1 "Size": Medium × High, one escalator for all 11 items, and a second for items 1–6 |
 | R6A2-08 The de-escalator example was the instrument itself | MINOR | Accepted | §7.1 "Totals": the example is dropped; no item has a different instrument, and XC-LEAKS stays in the top cell |
-| R6A2-09 The timeframe outran its own arithmetic | MINOR | Accepted | Scope & Timeframe and §7.1: the rounds set an 11–22-day floor; "What fills the rest" names the serial work, and the range is a judgement |
+| R6A2-09 The timeframe outran its own arithmetic | MINOR | Accepted | Scope & Timeframe and §7.1: the rounds set an 11–22-day floor; "What fills the rest" names the serial work, and the range is a judgment |
 | R6A2-10 The scanner reads, not skips, a long line | NIT | Accepted | XC-PRESERVE method |
 | R6A2-11 The 8.24.3 run's purpose | NIT | Accepted | XC-LEAKS note 1 |
 | R6A3-01 Which release carries the `[recurrence]` caps | MAJOR | Accepted | R-ML-a carries them: XC-P12 action 2, §5's vehicle and R-ML-a rows, Appendix B row 6. A1 names only W1.13 as vehicle (b)'s wait |
