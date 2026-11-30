@@ -8,6 +8,8 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-11-30
+
 ### Added
 
 - **`configure_sentry` takes `profile_session_sample_rate` and `profile_lifecycle`** (keyword-only, default
