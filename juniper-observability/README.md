@@ -96,7 +96,8 @@ and collector helpers (pin `>=0.2.0`). The client libraries
 current version is shown by the badge above; see [`CHANGELOG.md`](./CHANGELOG.md). Consumers should
 pin `juniper-observability>=0.4.3`, the first release whose `configure_sentry` runs on sentry-sdk 3.x:
 0.4.2's `sentry` extra admits 3.x, and on 3.x its `configure_sentry` raises `TypeError` at startup
-whenever a DSN is set. 0.4.2 was the security patch in which `configure_sentry` also scrubs Sentry
+whenever a DSN is set. A consumer that passes `configure_sentry`'s profiling arguments pins `>=0.4.4`,
+the first release that takes them. 0.4.2 was the security patch in which `configure_sentry` also scrubs Sentry
 transactions, parsed cookies and four more credential headers; 0.4.1 stopped it sending frame-local
 variables.
 
