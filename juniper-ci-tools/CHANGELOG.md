@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-11-30
+
 ### Fixed
 
 `juniper_ci_tools.run_tests`: the bug-class gaps of juniper-ml
