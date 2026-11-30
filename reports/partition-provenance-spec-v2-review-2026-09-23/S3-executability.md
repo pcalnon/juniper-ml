@@ -47,7 +47,7 @@ I reviewed `JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_PARTITION-PROVENANCE-SPEC.md` a
   - Test through a real POST→GET and through the store loaders with downloads mocked.
   - Have W6 output a generator → version → `verified` list as W11's input.
 
-**F4 MAJOR (§11.2, W11): the PATCH claim conflicts with the cited owner rule.** The spec says 0.6.1 is a PATCH and "the `<0.7.0` caps admit it". The owner rule (juniper-cascor-client#155) is: set the version from the change, never from a consumer cap. W11 changes an exported constant and turns a tolerated `absent` into a non-overridable exception. That is a behaviour change, so MINOR before 1.0, and a consumer pinned `~=0.6.0` would get a new refusal in a patch.
+**F4 MAJOR (§11.2, W11): the PATCH claim conflicts with the cited owner rule.** The spec says 0.6.1 is a PATCH and "the `<0.7.0` caps admit it". The owner rule (juniper-cascor-client#155) is: set the version from the change, never from a consumer cap. W11 changes an exported constant and turns a tolerated `absent` into a non-overridable exception. That is a behavior change, so MINOR before 1.0, and a consumer pinned `~=0.6.0` would get a new refusal in a patch.
 - *Fix*: drop the caps clause. Either release 0.7.0 after widening the caps to `<0.8.0`, or ask the owner to rule on it in §16.
 
 **F5 MAJOR (W7, W8, W9, W12): the status and override surfaces are unnamed.** Two of the spec's MUSTs have nowhere concrete to live: record the status beside the run (§9.4), and a per-consumer setting plus a caveat on the reported metrics (§8.3).
@@ -61,7 +61,7 @@ I reviewed `JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_PARTITION-PROVENANCE-SPEC.md` a
 **F6 MINOR (W5): the fake depends on uuid ids beyond `:417`.**
 - Repeated identical seeded creates now share one id and overwrite each other at `:471`. Name, tags and `dataset_version` are lost, `list_versions` and `batch_create` diverge, and one delete removes both. The real service returns the cached record, and the fake should too.
 - The fake's own tests assert a UUID length of 36 (`test_fake_client.py:189-194`) and exact key sets (`:334,371,430,550,570,578,586`; `test_fake_client_batch.py:296`).
-- The caller's params must now be JSON-serialisable.
+- The caller's params must now be JSON-serializable.
 - The spec doesn't say which legality facts or version the fake declares.
 
 **F7 MINOR (W7): wiring the gate into cascor breaks about 20 tests.** cascor treats the client as optional (`manager.py:4147-4150`). `TestReloadDataset` injects a stub module exposing only `JuniperDataClient` (`test_lifecycle_manager_swap.py:150-167`, used through `:373`), and `test_api_app_coverage_deep.py:208` injects a mock module. Importing the gate breaks those tests. The local JuniperCascor1 env still has client 0.5.0, so a cascor that imports the gate would report the client as "not installed". "No-ops until blocks exist" is true only at runtime.
