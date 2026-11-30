@@ -37,8 +37,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
-from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TOOL = REPO_ROOT / "util" / "local_main_sync.py"
@@ -322,7 +322,7 @@ class RepairTests(GitWorld):
     def test_a_backup_name_already_taken_gets_a_numbered_one(self) -> None:
         tool = load_tool()
         moment = dt.datetime(2026, 11, 30, 1, 2, 3, tzinfo=dt.UTC)
-        with mock.patch.dict(os.environ, self.env, clear=True):
+        with unittest.mock.patch.dict(os.environ, self.env, clear=True):
             git = tool.Git(self.work)
             self.assertEqual(tool.backup_branch(git, moment), "backup/main-20261130T010203Z")
             self.git(self.work, "branch", "backup/main-20261130T010203Z")
