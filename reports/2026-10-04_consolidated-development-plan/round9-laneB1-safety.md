@@ -73,13 +73,13 @@
 
 ## Unverifiable
 
-- Whether `paused-until` = `0` pauses Duplicati's first start (DEFECT-2's fix, H-23): product behaviour, and no Duplicati binary may run.
+- Whether `paused-until` = `0` pauses Duplicati's first start (DEFECT-2's fix, H-23): product behavior, and no Duplicati binary may run.
 - Whether cascor's relay paths log under the non-propagating `juniper` logger during a test run, and whether canopy's `src/audit_log.py` (a code-search hit for `propagate = False`) is on a relay path: neither source was read.
 - Whether canopy relays cascor's raw body text (four backslashes, R9B1-07) or its decoded `detail` (two): canopy's source was not read.
 - Whether GitHub's secret scanning, once XC-LEAKS step 4 turns non-provider patterns on, reads PR, issue and comment text for the passphrase class.
 - An NBSP between an empty `_FILE` assignment and the next one: the file tool wrote an ASCII space, so that input became a control.
 - The pprint layout of an aescrypt argv list (R9B1-02): reasoned, not run.
-- gitleaks 8.24.3's behaviour on any input here.
+- gitleaks 8.24.3's behavior on any input here.
 
 ## What this lane cannot support
 

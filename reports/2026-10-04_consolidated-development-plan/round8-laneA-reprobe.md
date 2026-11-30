@@ -98,7 +98,7 @@ Totals: 1 BLOCKER, 2 MAJOR, 3 MINOR, 8 NIT (14 findings).
 
 - That gate v5 has no further miss. I replayed Lane A1's corpus and wrote 8 layouts, and R8A-01 is one gap; others may exist.
 - That the 43 real-file findings, or R8A-02's 5, hold no credential.
-- The severities, which are judgement. R8A-01 is a BLOCKER for R7A-01's reason: a value in an ordinary layout of this ecosystem's own names passes, with exit 0, the only pre-push gate the plan makes Hard.
+- The severities, which are judgment. R8A-01 is a BLOCKER for R7A-01's reason: a value in an ordinary layout of this ecosystem's own names passes, with exit 0, the only pre-push gate the plan makes Hard.
 - Any state after 2026-10-08T11:05:08Z.
 
 **Changed**: this file only, `reports/2026-10-04_consolidated-development-plan/round8-laneA-reprobe.md`. Scratch inputs and outputs stayed in the session scratchpad's `round8/a/`.
