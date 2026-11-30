@@ -33,7 +33,7 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
     sent in its headers reaches no byte of the wire.
   - **One continuous profiler per process.** A later `sentry_sdk.init` in the same process, a consumer's own
     included, can turn profiling off or leave an earlier init's profiler running, depending on the sentry-sdk release
-    (2.38.0 changed it) and that init's options. A consumer that initialises more than once must pass the same
+    (2.38.0 changed it) and that init's options. A consumer that initializes more than once must pass the same
     profiling options each time. `tests/test_sentry_profiling.py` runs each case in a fresh child interpreter for that
     reason.
 
