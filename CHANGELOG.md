@@ -413,6 +413,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Two `notes/` links into another file's heading reach a heading again** (the Overtoad's ruling 51 of 2026-11-30,
+  "Links, then the checker (Recommended)", in the Cursor flood-4 arc; its record is
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` §8). `juniper-check-doc-links` checks a link into
+  another file for the file's existence only, so neither was caught.
+  - `notes/JUNIPER_2026-05-01_JUNIPER-ECOSYSTEM_PHASE-6E-SPRINT-B-DESIGN.md` linked the Phase 6E design's
+    `#sprint-b--snapshot-replay-loop`, a heading that design no longer has: its Sprint B grew from one replay-loop PR
+    into a snapshot-operations table under `## PR plan`. The link now reaches `#pr-plan`, which holds the B-1 row it
+    names.
+  - `notes/JUNIPER_2026-05-11_JUNIPER-ECOSYSTEM_REQUIREMENTS-IDENTIFICATION-PLAN.md` linked a truncated
+    `#5-author-side-jr-id-tagging-in-notes`; the heading's anchor is `#5-author-side-jr-id-tagging-in-notes-source-docs`.
+  - `util/ad-hoc/2026-11-29_flood4_s19_cross_file_anchor_census.py` found them. It counts links into another
+    file's heading with the checker's own heading-to-anchor function and checks each anchor. On 2026-11-29 it found
+    1,146 such links across the nine Juniper repositories, 4 of them broken: these two, and one each in juniper-canopy
+    (juniper-canopy#849) and juniper-data-client (juniper-data-client#276). The ruling's juniper-doc-tools change, which
+    makes the checker test such anchors, follows these.
+
 - **Two Test Suite Reference sentences in `docs/REFERENCE.md` (0.6.88) regain the links juniper-ml#2517 dropped**,
   the last follow-up of the Cursor flood-4 carriers. #2517 (0.11.5, below) carried #2424's and #2432's sentences
   "each without its link to a section only the docs carrier adds", and no later change restored them.

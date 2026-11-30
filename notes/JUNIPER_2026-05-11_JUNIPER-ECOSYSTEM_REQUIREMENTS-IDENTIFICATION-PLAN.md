@@ -401,7 +401,7 @@ Per Q3 (snapshot first) and Q4 (notes/ only for v1), the following are explicitl
 
 ### 10.1 Living-document refresh
 
-**v4 status**: Decomposed into 4 separate initiatives in `JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md`: [§4 PR refs](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#4-jr-id-references-in-prs), [§5 author-side tagging](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#5-author-side-jr-id-tagging-in-notes), [§7 drift detection](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#7-stale--drift-detection), [§8 refresh procedure](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#8-periodic-refresh-procedure). All retained as opt-in / wait-for-signal initiatives.
+**v4 status**: Decomposed into 4 separate initiatives in `JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md`: [§4 PR refs](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#4-jr-id-references-in-prs), [§5 author-side tagging](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#5-author-side-jr-id-tagging-in-notes-source-docs), [§7 drift detection](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#7-stale--drift-detection), [§8 refresh procedure](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#8-periodic-refresh-procedure). All retained as opt-in / wait-for-signal initiatives.
 
 **What** (v1-era framing, retained for context): Convert this from a periodic snapshot into a continuously-maintained artifact that stays in sync with notes/ as new requirements are written or status changes.
 
