@@ -8,35 +8,44 @@ Author: Paul Calnon
 Created: 2026-11-30
 Status: ad-hoc -- investigation (is a concurrent session already working this session's tasks?)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
-Related: prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_run-tests-rollout-cascor-client-and-worker-landed-engine-0-10-1-next.md
+Related: juniper-ml#2713 (added it);
+         prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_run-tests-rollout-cascor-client-and-worker-landed-engine-0-10-1-next.md
 
 Why a script: on 2026-11-30 a session was started on a handoff two generations stale while the arc's owner was
-live, and the Overtoad asked it to ensure no concurrent session was working its tasks. Answering took a dozen
+live, and the Overtoad asked it to ensure no concurrent session was working its tasks. Answering took about ten
 manual steps, and the command guard refuses an inline heredoc that reads files outside the worktree.
 
 Sources, all under ``~/.claude``:
 
 * ``sessions/<pid>.json``: one per live session, with ``name`` (the name ListAgents shows), ``sessionId``,
-  ``cwd`` and ``status`` (``busy`` or ``idle``).
+  ``cwd`` and ``status``. Statuses seen on 2026-11-30: ``busy``, ``waiting`` (on a dialog), ``shell`` and
+  ``idle``.
 * ``projects/*/<sessionId>.jsonl``: the transcript. Its first user prompt that is not a harness block is
   usually the handoff the session was started on.
 * ``projects/*/<sessionId>/subagents/agent-*.meta.json``, beside each agent's ``.jsonl``: the session's
   subagents, with ``agentType`` and ``description``. A ``busy`` session whose own transcript has gone quiet
   may be waiting on these; a recent write to an agent's ``.jsonl`` means that agent is still working.
 
+Which sessions: by default every session whose process is running, whatever its status. A ``waiting`` session
+is blocked on a dialog and still holds its arc, and an ``idle`` one has only ended its turn: either can own the
+tasks you are about to take. ``--active`` leaves out the ``idle`` ones; ``--all`` adds records whose process is
+gone.
+
 For each session it prints the first prompt (and the next one when the first is a short greeting such as
-"Hello World, Claude!"), the last ``--texts`` assistant texts and ``--tools`` tool calls
-(UTC), the subagents written to within ``--agent-minutes``, and, for each ``--grep PATTERN`` (repeatable), how
-many transcript lines match and the newest match's time. The session running the scan is marked; it is found
-from ``CLAUDE_CODE_SESSION_ID``, else from the parent-process chain (Linux ``/proc``).
+"Hello World, Claude!"), the last ``--texts`` assistant texts and ``--tools`` tool calls (UTC), the subagents
+written to within ``--agent-minutes``, and, for each ``--grep PATTERN`` (repeatable), how many records of the
+session's transcript, and of its subagents' transcripts, match, with the newest match's time. ``--grep``
+searches what was said and done (message text, tool inputs, tool results), not a record's metadata, so a PR
+number cannot match a token count or a signature. The session running the scan is marked; it is found from
+``CLAUDE_CODE_SESSION_ID``, else from the parent-process chain (Linux ``/proc``).
 
 For one transcript in depth (its last texts and any open AskUserQuestion), use
 ``util/ad-hoc/2026-10-30_transcript_last_assistant_texts.py``.
 
 Usage::
 
-    python3 util/ad-hoc/2026-11-30_peer_session_task_scan.py
-    python3 util/ad-hoc/2026-11-30_peer_session_task_scan.py --grep 'run_tests|ci-tools-v0\\.10' --only squid
+    python3 util/ad-hoc/2026-11-30_peer_session_task_scan.py --active
+    python3 util/ad-hoc/2026-11-30_peer_session_task_scan.py --grep '#2713\\b|peer-session-task-scan' --texts 0 --tools 0
 
 Read-only: writes nothing. Exit 0 always, unless the arguments are bad.
 """
@@ -143,6 +152,57 @@ def tool_summary(block):
     return ""
 
 
+def record_content(rec):
+    """What a transcript record said or did: message text, tool inputs and tool results, not usage, ids or signatures."""
+    parts = []
+    msg = rec.get("message")
+    content = msg.get("content") if isinstance(msg, dict) else None
+    if isinstance(content, str):
+        parts.append(content)
+    for block in content if isinstance(content, list) else []:
+        if not isinstance(block, dict):
+            continue
+        kind = block.get("type")
+        if kind == "text":
+            parts.append(str(block.get("text", "")))
+        elif kind == "tool_use":
+            parts.append(json.dumps(block.get("input") or {}, ensure_ascii=False))
+        elif kind == "tool_result":
+            result = block.get("content")
+            if isinstance(result, str):
+                parts.append(result)
+            elif isinstance(result, list):
+                parts.extend(str(b.get("text", "")) for b in result if isinstance(b, dict))
+    if isinstance(rec.get("content"), str):  # queue-operation records carry their text at the top level
+        parts.append(rec["content"])
+    return "\n".join(parts)
+
+
+def read_records(path):
+    """Each JSON object in a JSONL transcript, in order; unparseable lines are skipped."""
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(rec, dict):
+                yield rec
+
+
+def tally(rec, compiled, hits):
+    """Count ``rec`` under each pattern its content matches: ``hits[pattern] = [count, newest timestamp]``."""
+    if not compiled:
+        return
+    content = record_content(rec)
+    for pattern, rx in compiled:
+        if rx.search(content):
+            hits[pattern][0] += 1
+            when = rec.get("timestamp")
+            if isinstance(when, str) and when > (hits[pattern][1] or ""):
+                hits[pattern][1] = when
+
+
 def scan(transcript, texts_n, tools_n, patterns):
     """(prompts, texts, tools, hits): prompts = the first task prompt, plus the next when the first is a greeting."""
     prompts = []
@@ -150,35 +210,24 @@ def scan(transcript, texts_n, tools_n, patterns):
     tools = []
     compiled = [(p, re.compile(p)) for p in patterns]
     hits = {p: [0, None] for p in patterns}
-    with open(transcript, encoding="utf-8", errors="replace") as fh:
-        for line in fh:
-            try:
-                rec = json.loads(line)
-            except ValueError:
-                rec = None
-            if not isinstance(rec, dict):
-                rec = None
-            for p, rx in compiled:
-                if rx.search(line):
-                    hits[p][0] += 1
-                    if rec is not None and rec.get("timestamp"):
-                        hits[p][1] = rec["timestamp"]
-            if rec is None:
-                continue
-            msg = rec.get("message") or {}
-            when = rec.get("timestamp", "")
-            if rec.get("type") == "user" and not rec.get("isMeta") and (not prompts or (len(prompts) == 1 and len(prompts[0][1]) < GREETING_CHARS)):
-                text = " ".join(block_texts(msg.get("content"))).strip()
-                if is_task_prompt(text):
-                    prompts.append((when, text[:PROMPT_CHARS]))
-            elif rec.get("type") == "assistant":
-                for block in msg.get("content") or []:
-                    if not isinstance(block, dict):
-                        continue
-                    if block.get("type") == "text" and block.get("text", "").strip():
-                        texts.append((when, block["text"].replace("\n", " | ")[:TEXT_CHARS]))
-                    elif block.get("type") == "tool_use":
-                        tools.append((when, block.get("name"), tool_summary(block)))
+    for rec in read_records(transcript):
+        tally(rec, compiled, hits)
+        msg = rec.get("message")
+        if not isinstance(msg, dict):
+            continue
+        when = rec.get("timestamp", "")
+        if rec.get("type") == "user" and not rec.get("isMeta") and (not prompts or (len(prompts) == 1 and len(prompts[0][1]) < GREETING_CHARS)):
+            text = " ".join(block_texts(msg.get("content"))).strip()
+            if is_task_prompt(text):
+                prompts.append((when, text[:PROMPT_CHARS]))
+        elif rec.get("type") == "assistant":
+            for block in msg.get("content") or []:
+                if not isinstance(block, dict):
+                    continue
+                if block.get("type") == "text" and block.get("text", "").strip():
+                    texts.append((when, block["text"].replace("\n", " | ")[:TEXT_CHARS]))
+                elif block.get("type") == "tool_use":
+                    tools.append((when, block.get("name"), tool_summary(block)))
     return prompts, texts[-texts_n:] if texts_n else [], tools[-tools_n:] if tools_n else [], hits
 
 
@@ -197,6 +246,16 @@ def subagents(transcript, minutes, now):
     return sorted(recent), older
 
 
+def subagent_hits(transcript, patterns):
+    """``hits`` as in ``scan``, over every subagent transcript of the session (recent or not)."""
+    compiled = [(p, re.compile(p)) for p in patterns]
+    hits = {p: [0, None] for p in patterns}
+    for path in glob.glob(os.path.join(transcript[: -len(".jsonl")], "subagents", "agent-*.jsonl")):
+        for rec in read_records(path):
+            tally(rec, compiled, hits)
+    return hits
+
+
 def matches(rec, wanted):
     hay = " ".join(str(rec.get(k, "")) for k in ("name", "sessionId", "cwd"))
     return any(w in hay for w in wanted)
@@ -207,9 +266,10 @@ def main():
     parser.add_argument("--texts", type=int, default=2, help="assistant texts to show per session (default 2)")
     parser.add_argument("--tools", type=int, default=5, help="tool calls to show per session (default 5)")
     parser.add_argument("--agent-minutes", type=int, default=60, help="show subagents written to within this many minutes (default 60)")
-    parser.add_argument("--grep", action="append", default=[], help="regex to count per transcript (repeatable)")
+    parser.add_argument("--grep", action="append", default=[], help="regex to count in each transcript's content (repeatable)")
     parser.add_argument("--only", action="append", default=[], help="substring of the name, session id or cwd to include (repeatable)")
-    parser.add_argument("--all", action="store_true", help="include idle sessions too")
+    parser.add_argument("--active", action="store_true", help="leave out idle sessions")
+    parser.add_argument("--all", action="store_true", help="also show session records whose process is not running")
     args = parser.parse_args()
     for pattern in args.grep:
         try:
@@ -226,14 +286,17 @@ def main():
     for rec in records:
         if args.only and not matches(rec, args.only):
             continue
-        if not args.all and rec.get("status") != "busy":
+        running = pid_running(rec.get("pid"))
+        if not running and not args.all:
+            continue
+        if args.active and rec.get("status") == "idle":
             continue
         shown += 1
         sid = rec["sessionId"]
         marks = []
         if sid == own_id or rec.get("pid") in own_pids:
             marks.append("(this session)")
-        if not pid_running(rec.get("pid")):
+        if not running:
             marks.append("(pid not running)")
         print("=" * 110)
         print("%s  [%s]  status=%s  pid=%s %s" % (rec.get("name", "?"), sid, rec.get("status"), rec.get("pid"), " ".join(marks)))
@@ -258,10 +321,12 @@ def main():
             print("  AGENT last written %s: %s -- %s" % (stamp(written, now), kind, description))
         if older:
             print("  (%d older subagent(s), not written to within %d min)" % (older, args.agent_minutes))
+        agent_hits = subagent_hits(transcript, args.grep) if args.grep else {}
         for pattern, (count, last) in hits.items():
-            print("  GREP %r: %d line(s), newest %s" % (pattern, count, last or "-"))
+            in_agents, agents_last = agent_hits.get(pattern, (0, None))
+            print("  GREP %r: %d record(s), newest %s; in its subagents: %d, newest %s" % (pattern, count, last or "-", in_agents, agents_last or "-"))
     if not shown:
-        print("no %ssession matched" % ("" if args.all else "busy "))
+        print("no session matched")
     return 0
 
 
