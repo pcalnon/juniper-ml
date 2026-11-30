@@ -1,15 +1,15 @@
 """End-to-end tests for ``configure_sentry``'s profiling options (0.4.4), on the installed sentry-sdk.
 
 Each test runs the REAL SDK in a fresh child interpreter. The SDK keeps one profiler per process, and
-its re-init behaviour depends on the release: sentry-sdk 2.35.0 to 2.37.1 keep the profiler the
-first ``sentry_sdk.init`` set up for the life of the process (and it keeps sending through that first
-client), while 2.38.0 and later, 3.x included, replace it on every init. In one interpreter, the
-first test to initialise the SDK would decide every later test's profiling on the older releases.
+whether a later ``sentry_sdk.init`` replaces it depends on the release: 2.35.0 to 2.37.1 keep the first
+init's, while 2.38.0 and later, 3.x included, replace it on the inits these tests make. In one
+interpreter, the first test to initialise the SDK would decide every later test's profiling on the
+older releases.
 
-A profile chunk passes through none of ``configure_sentry``'s hooks, so what it may carry is pinned
-here: code locations and thread names, never a frame's locals. The secret checks therefore pin what
-the SDK puts in a chunk, not the hooks, which ``test_sentry.py`` tests, beside the option tests
-(which keywords reach ``sentry_sdk.init`` on each major).
+A profile chunk passes through none of ``configure_sentry``'s hooks, so what its frames may carry is
+pinned here: code locations, never a frame's locals. The secret checks cover the whole wire, so they
+do not isolate the hooks; ``test_sentry.py`` tests those, beside the option tests (which keywords
+reach ``sentry_sdk.init`` on each major).
 """
 
 import json
@@ -179,8 +179,10 @@ def test_a_profiled_request_sends_a_chunk_of_code_locations_only():
         # No session rate: the session is never sampled.
         {"profile_lifecycle": "trace"},
         {"profile_session_sample_rate": 0.0, "profile_lifecycle": "trace"},
+        # "manual" given explicitly, with a sampled session: still nothing until started by hand.
+        {"profile_session_sample_rate": 1.0, "profile_lifecycle": "manual"},
     ],
-    ids=["default", "rate-only", "lifecycle-only", "zero-rate"],
+    ids=["default", "rate-only", "lifecycle-only", "zero-rate", "manual"],
 )
 def test_no_chunk_unless_both_options_ask_for_one(profiling):
     report = _run(profiling, wait=1.0)
@@ -195,11 +197,10 @@ def test_no_chunk_unless_both_options_ask_for_one(profiling):
 def test_a_later_call_decides_from_2_38_0_and_the_first_one_before(first, second):
     """Two ``configure_sentry`` calls in one process: which one's profiling options hold.
 
-    From sentry-sdk 2.38.0 (3.x included) each ``sentry_sdk.init`` replaces the profiler, so the
-    later call decides, and a later call without the options turns profiling off. On 2.35.0 to
-    2.37.1 the first call's profiler stays for the life of the process, and sends through the first
-    client's transport. A consumer that calls ``configure_sentry`` twice must pass the same
-    profiling options both times.
+    From sentry-sdk 2.38.0 (3.x included) each of these calls replaces the profiler, so the later
+    call decides, and a later call without the options turns profiling off. On 2.35.0 to 2.37.1 the
+    first call's profiler stays, and sends through the first client. A consumer that calls
+    ``configure_sentry`` more than once must pass the same profiling options each time.
     """
     report = _run(first, second, wait=2.0)
 

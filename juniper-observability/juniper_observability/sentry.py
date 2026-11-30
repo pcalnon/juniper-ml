@@ -71,22 +71,14 @@ which options are passed (:func:`_sentry_sdk_major`):
 Profiling (from 0.4.4) is off unless the caller asks for it.
 ``profile_session_sample_rate`` and ``profile_lifecycle`` are passed to
 ``sentry_sdk.init`` only when given, under the same names on both majors.
-The SDK sends a profile chunk through none of the hooks above, so nothing in
-this module scrubs it. Measured on 2.35.0, 2.77.0 and 3.0.1, a chunk carries
-code locations (each sampled frame's ``abs_path``, ``module``, ``filename``,
-``function``, ``lineno`` and ``in_app``), sample timestamps, ids, the SDK's
-name and version, the release, environment and dist, and the name of every
-live thread, verbatim. It carries no frame locals, request data or source
-context. While a sampled trace runs, every thread is sampled, not only the
-trace's.
-
-The SDK keeps one profiler per process. From sentry-sdk 2.38.0 (3.x
-included) each ``sentry_sdk.init``, a consumer's own included, replaces it,
-so a later init without these options turns profiling off. 2.35.0 to 2.37.1
-keep the first init's profiler, with that init's options, release and
-transport, for the life of the process. A consumer that profiles and
-initialises more than once needs 2.38.0 or later, and must pass the same
-options each time.
+A profile chunk carries no frame locals, request data or source context: its
+frames are code locations, and it names the process's threads (measured on
+2.35.0, 2.77.0 and 3.0.1). The SDK sends it through none of the hooks above,
+so nothing in this module scrubs it. The SDK keeps one profiler per process,
+and a later ``sentry_sdk.init`` (a consumer's own included) can turn
+profiling off or leave an earlier init's profiler running, depending on the
+sentry-sdk release and that init's options. A consumer that initialises more
+than once must pass the same profiling options each time.
 
 ``configure_sentry`` is a no-op when ``dsn`` is ``None`` or the empty
 string, so consumers can call it unconditionally during startup.
@@ -484,21 +476,19 @@ def configure_sentry(
         traces_sample_rate: Fraction of transactions (on 3.x, traces) to send (0.0–1.0).
         profile_session_sample_rate: Fraction of profiling sessions to
             sample (0.0–1.0). The SDK draws once, when ``sentry_sdk.init``
-            sets up its profiler, so a process's session is sampled for its
-            whole life or not at all, unless a later init replaces the
-            profiler (see the module docstring). ``None`` (the default)
-            passes nothing. New in 0.4.4.
+            sets up its profiler. ``None`` (the default) passes nothing.
+            New in 0.4.4.
         profile_lifecycle: ``"trace"`` profiles every thread while a sampled
-            trace runs (on 2.x a transaction, on 3.x a root span): one that
-            ``traces_sample_rate`` samples, or one that a caller's
-            ``sentry-trace`` header marks sampled, whatever the rate.
+            trace runs (on 2.x a transaction, on 3.x a root span), including
+            one that a caller's ``sentry-trace`` header marks sampled,
+            whatever ``traces_sample_rate`` says.
             ``"manual"``, the SDK's default, profiles only between
             ``sentry_sdk.profiler.start_profiler()`` and ``stop_profiler()``.
             ``None`` (the default) passes nothing, and the SDK's default
             applies. New in 0.4.4.
 
-    Both profiling values reach the SDK unchanged. For a lifecycle other than
-    ``"trace"`` or ``"manual"`` it profiles nothing, without an error.
+    Neither profiling value is validated: for a lifecycle other than
+    ``"trace"`` or ``"manual"`` the SDK profiles nothing, without an error.
     """
     if not dsn:
         return
