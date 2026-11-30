@@ -36,7 +36,7 @@ Suggested correction: state that `_find_ecosystem_root` needs every `_FORK_REPOS
 - resolve the root per repo, skipping only the sites whose repo is missing; or
 - fail on a missing root when running under `GITHUB_ACTIONS`.
 
-**2. [Medium-High] The behaviour-change paragraph overstates today's state and understates the risk. The canopy PR that implements the fix contradicts it.**
+**2. [Medium-High] The behavior-change paragraph overstates today's state and understates the risk. The canopy PR that implements the fix contradicts it.**
 
 Quoted (`DEFECT-REGISTER.md` `APD-ECO-008` bullet, L1438-1446):
 - *"today enables `APIKeyAuth` with a key no client can present, so every request is refused"*
@@ -74,7 +74,7 @@ Quoted (`APD-DATA-047` bullet, L1376-1377): *"With this ruling **no row in this 
 
 - The `APD-ML-002`…`-006` bullet says *"These five need an owner decision before code is written"*.
 - This PR removes two items (`APD-ECO-008`, and X-A's open question) from exactly the set this sentence describes, and leaves it standing.
-- Read as written, it gives a session licence to act on five rows the rest of the register parks.
+- Read as written, it gives a session license to act on five rows the rest of the register parks.
 - The register's §1 ("The limit of the sweep") says to re-read any sentence that counts or ranks something.
 
 Suggested correction: append a dated correction naming `APD-ML-002`…`-006` as still awaiting a decision.

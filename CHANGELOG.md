@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`util/local_main_sync.py` keeps a checkout's local `main` a mirror of `origin/main`.** On 2026-11-29 the
+  primary's `main` held two commits, and `git push` was refused (GH013, pull requests only). Both would have
+  deleted work since landed on `main`: a revert of the change #2701 merged, and the deletion of the handoff #2705
+  added. `pull.rebase=true` had replayed them onto every new `origin/main`, and the rebase had dropped each
+  original as already upstream while keeping its undo. Root causes and timeline:
+  `notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md`.
+  - `status` (read-only, the default) says whether local `main` is level, behind or diverged. It lists each
+    local-only commit and shows what landing them would do to `origin/main`'s files, naming the upstream commit
+    each change would undo. That comes from a `git merge-tree` of the two, so upstream-only changes drop out.
+  - `repair --apply` keeps local-only commits on `backup/main-<UTC time>`, then levels `main` with
+    `git reset --keep origin/main` (or a fast-forward), keeping untracked files and unrelated edits. It refuses,
+    changing nothing, when an edit is in the way or an operation is in progress.
+  - `guard --apply` installs `util/git_hooks/prepare-commit-msg` and `util/git_hooks/pre-rebase` and sets
+    `branch.main.rebase=false` and `branch.main.mergeoptions=--ff-only`. The hooks refuse commit (with
+    `--no-verify` too), amend, revert, cherry-pick and a merge commit on `main`, and a rebase of a `main` holding
+    local commits; a plain `git pull` on a diverged `main` then fails instead of replaying. It is the Overtoad's
+    step, never an agent's, and `--remove` takes out only what it installed.
+  - `tests/test_local_main_sync.py` replays both halves of the incident on throwaway repositories and pins all
+    three subcommands and each hook (CI suite 265).
+
 - **`juniper_ci_tools.run_tests`, the shared engine, and `util/run_tests.py` as a thin spec over it.** The Overtoad
   ruled option A of `notes/JUNIPER_2026-11-26_JUNIPER-ECOSYSTEM_RUN-TESTS-ENGINE-EXTRACTION-PROPOSAL.md` on
   2026-11-26: the engine moves into juniper-ci-tools (`juniper-ci-tools/CHANGELOG.md`, Unreleased), and each repo
@@ -3916,6 +3936,7 @@ See [`notes/releases/RELEASE_NOTES_v0.4.0.md`](notes/releases/RELEASE_NOTES_v0.4
 - `AGENTS.md` updated to v0.4.0 with comprehensive structure documentation, CI/CD pipeline details, and worktree/handoff procedures
 - Dependabot CI action version bumps: `anthropics/claude-code-action` (1.0.62 -> 1.0.89), `actions/cache` (4.2.3 -> 5.0.4), `actions/upload-artifact` (6.0.0 -> 7.0.0), `actions/download-artifact` (8.0.0 -> 8.0.1)
 - Moved worktree management and documentation utilities from `scripts/` to `util/`
+- `notes/JUNIPER_2026-03-15_JUNIPER-ML_CONDA-DEPENDENCY-FILE-HEADER.md` — Renamed back from `.yaml` to `.md` (matching all other repos' naming convention)
 
 ### Fixed
 
@@ -3948,7 +3969,7 @@ See [`notes/releases/RELEASE_NOTES_v0.4.0.md`](notes/releases/RELEASE_NOTES_v0.4
 
 - `scripts/wake_the_claude.bash` — Uncommented `EFFORT_VALUE` and `MODEL_VALUE` assignments; refactored nohup logging to handle missing log files; changed debug output to standard echo; consolidated exit status checks
 - `.github/workflows/ci.yml` — Standardized comment spacing for action version tags (dependabot version bumps)
-- `notes/JUNIPER_2026-03-15_JUNIPER-ML_CONDA-DEPENDENCY-FILE-HEADER.md` — Renamed back from `.yaml` to `.md` (matching all other repos' naming convention)
+- `notes/CONDA_DEPENDENCY_FILE_HEADER.yaml` — Renamed from `.md` to `.yaml` (correct file extension for YAML content)
 - `CHANGELOG.md` — Added version identifiers to section headers for released versions
 - Documentation formatting pass across `notes/` planning documents — standardized Markdown table alignment, added `bash` language tags to code blocks, converted URLs to Markdown link syntax
 

@@ -30,7 +30,7 @@ I tested this resolution on a scratch copy: 201 passed (the named files plus #68
 - **NM1:** killed by `test_a_promoted_val_split_is_the_fetchs_own`.
 - **NM11:** killed by `test_inline_train_beside_a_staged_fetch_is_replaced_by_the_fetch`.
 - **NM19 and NM20:** killed by `test_a_start_fresh_keeps_the_record_and_what_it_stands_on[retained|inline-train]`.
-- **NM4 needs a caveat.** As the validator wrote it, NM4 now edits a path that never sees an annotation, so it "fails" only with a `NameError`, which proves nothing. I re-expressed its behaviour on the new code (adopt the caller's annotation but keep the old test split). That version is killed by two tests: the manager-level one, and a new one that runs the real auto-start twice.
+- **NM4 needs a caveat.** As the validator wrote it, NM4 now edits a path that never sees an annotation, so it "fails" only with a `NameError`, which proves nothing. I re-expressed its behavior on the new code (adopt the caller's annotation but keep the old test split). That version is killed by two tests: the manager-level one, and a new one that runs the real auto-start twice.
 - **All 35 first-round mutants** were re-anchored onto the refactor and re-run; all are killed.
 - **Reverting to `8f28272`** fails 7 of the new tests.
 - **One survivor on the first pass:** `I1f` (a caller-named inline dataset, like the in-process spiral, loses its name). I added a test for it and it is now killed.

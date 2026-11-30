@@ -40,7 +40,7 @@ Gitleaks v8.30.1. Cases 2–14 are Lane A's own directories in the session scrat
 | 12 | A 30 MB file, planted at line 400,001 | Reported at that line | `big.log:400001`, exit 2 |
 | 13 | A `.gitleaks.toml` beside a planted file | Reported | Reported, exit 2 |
 | 14 | Every case of the allow marker (exact, upper, mixed) | All reported | 4 of 4, exit 2 |
-| 15 | Lane A's `.gitleaksignore` baseline PR (XC-LEAKS note 2's shape) | Clean | 0 findings, exit 0. The file is scanned as text and never honoured |
+| 15 | Lane A's `.gitleaksignore` baseline PR (XC-LEAKS note 2's shape) | Clean | 0 findings, exit 0. The file is scanned as text and never honored |
 | 16 | A mode-000 file beside a clean one | Exit 3 | `PermissionError`, exit 3 |
 | 17 | `--workdir` naming a file | Exit 3 | Exit 3 (round 5's tool: exit 1) |
 | 18 | `--config X --scan-dir ''` | Exit 3 | Usage error, exit 3 (round 5's tool: exit 0) |
@@ -59,7 +59,7 @@ Gitleaks v8.30.1. Cases 2–14 are Lane A's own directories in the session scrat
 | R5A-04 The placeholder allowlist matched prefixes | MINOR | Accepted (fixed) | Tool: every shape is anchored at both ends, `$VAR` is matched as all-upper or all-lower only, and only `${VAR:-}` (empty default) is skipped. The canary plants a mixed-case `$` value. Plan: XC-PRESERVE method |
 | R5A-05 The default global allowlist reaches the B9 rule | MINOR | Accepted (fixed) | Tool: two scans, the B9-class rules without `[extend]`; the canary plants a "true…" value. Plan: XC-PRESERVE; XC-LEAKS note 3 records the gap CI keeps |
 | R5A-06 The scanner's read chunks cut long lines | MINOR | Accepted (fixed) | Tool: parts under 60,000 bytes (case 11). Plan: XC-PRESERVE; XC-LEAKS note 3 for CI |
-| R5A-07 The `.gitleaksignore` option cannot pass | MINOR | Accepted (with R5B-03) | Tool: no refusal; a `.gitleaksignore` is scanned as text and never honoured (case 15). Plan: XC-LEAKS note 2 recommends the baseline and states what the fingerprints publish |
+| R5A-07 The `.gitleaksignore` option cannot pass | MINOR | Accepted (with R5B-03) | Tool: no refusal; a `.gitleaksignore` is scanned as text and never honored (case 15). Plan: XC-LEAKS note 2 recommends the baseline and states what the fingerprints publish |
 | R5A-08 The test fails its own fix | MINOR | Accepted (with R5B-08) | S0.11: each test walks the chain as sentry-sdk and `traceback` do |
 | R5A-09 Sentry also receives the key as log records | MINOR | Accepted (with R5B-07) | Overview 2; H-22; the metric counts 5 paths; XC-SENTRY (a) must cover Sentry Logs |
 | R5A-10 Recurrence's image gets the fix at its Release | MINOR | Accepted (with R5B-11) | §5 vehicle row; Wave 1's recurrence route names juniper-deploy's pin and a restart |

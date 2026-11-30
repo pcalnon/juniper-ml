@@ -176,7 +176,7 @@ Artifact reviewed: `r1/DRAFT_r1.md`, sha256 `8c2fa29042da0c6f0168ad551a7d2009217
   - canopy#368 is still open, so R15C M2 is not overtaken.
   - All the A6 table commits are local-only (GitHub 422), so they have no remote or `refs/pull` holder.
   - "Delete none" errs only toward keeping things, which costs nothing.
-- **Prioritisation:** no harmful ordering. The lanes run in separate sessions, and the 09-29 lapse only lets others start work; it destroys nothing.
+- **Prioritization:** no harmful ordering. The lanes run in separate sessions, and the 09-29 lapse only lets others start work; it destroys nothing.
 
 ## Could not check
 - Tools not on my safe list: `e2e_finding_triage.py` counts, `cascor_freeze_tell.py` exit code, `secret_shape_check.py`, the census, `check_open_pinned_pr`. Test suites were not allowed.

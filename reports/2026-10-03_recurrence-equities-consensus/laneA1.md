@@ -251,7 +251,7 @@ Neither `21-recurrence-shadow.log` nor `30-recurrence-plain.log` contains `Reque
 1. `00-baseline.txt` is internally inconsistent about plain `juniper-service-core`: `pip check` says 0.5.0 while the explicit import/version probe says 0.4.0. The plan presents 0.5.0 as settled.
 2. The supposedly flat-equities 422 capture first hit a real concurrency race: `26-e-flat-equities.txt` is a 409. Only retry file 28 proves the 422. This is material evidence for the plan's lock/concurrency discussion.
 3. Both suite cells, not only equities, are registered `outcome: succeeded` with `exit_code: 1`, `metrics: {}`, and failed acceptance. The defect is therefore not equities-specific in this suite run.
-4. Both scenario manifests record package versions substantially older than several current repository versions (`juniper-data 0.14.0`, `juniper-ml 0.6.0`, `juniper-canopy 0.5.0`). That provenance should accompany any generalisation from the scenario.
+4. Both scenario manifests record package versions substantially older than several current repository versions (`juniper-data 0.14.0`, `juniper-ml 0.6.0`, `juniper-canopy 0.5.0`). That provenance should accompany any generalization from the scenario.
 5. The F-SCI1 configuration mismatch is easy to miss because the response contains metrics but no echoed hyperparameters; only the matching service log exposes `readout=linear`.
 
 ## Final tally

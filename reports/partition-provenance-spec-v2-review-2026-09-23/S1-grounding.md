@@ -87,8 +87,8 @@
   - cascor-client#155 and canopy#584 both merged 2026-09-05.
   - juniper-ml#2043 merged as `8b8d5d94`. Its §14 holds B-1..B-7, R-1..R-7 and C-1..C-4 with the same severities (4 BLOCKER, 8 MAJOR, 2 MINOR = 14 findings).
   - recurrence#185 = `ca9609f0` changed one file, `.github/workflows/ci-recurrence-bench.yml`.
-  - `8fa3f95` added arc_agi with `dtype=object`, and `33dffb8e` normalised before carving.
-- **Published 0.15.0 wheel:** both stores cut `X[:n_train]` / `X[n_train:]`, emit `X_full`, and normalise before the cut.
+  - `8fa3f95` added arc_agi with `dtype=object`, and `33dffb8e` normalized before carving.
+- **Published 0.15.0 wheel:** both stores cut `X[:n_train]` / `X[n_train:]`, emit `X_full`, and normalize before the cut.
 - **Version numbers:** 13 generators at `3.0.0`, arc_agi `4.0.0`, the equities pair `5.0.0`, `EXTERNAL_STORE_VERSION` `3.0.0`. PyPI has juniper-data 0.15.0 and juniper-data-client 0.5.0. Every cap and floor §11.2 quotes matches its line.
 - **Counts:**
   - Dtype inventory: `<f4` 138 keys, `<i4` 24, `|u1` 18, `<U{n}` 3, across 16 generators, with no 0-d arrays.

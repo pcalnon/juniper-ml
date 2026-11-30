@@ -54,7 +54,7 @@ There is also a mild tilt toward HOLD: SHIP's paragraph contains a concession ("
 
 **m4: The measurement trap at handoff lines 243–245** says a probe's `measured_at` is "the moment it enumerated". The reprobe sets `measured_at` once, when the script starts. Under the PREFLIGHT's `all`, the soak probe runs after spans, first-pass and alarm, minutes later, so its stamp is early. **Fix:** stamp each probe separately, or say the stamp is exact only when one probe runs.
 
-**m5: Soak probe when every run is in flight** (`r4b_soak_all_in_flight.py`). It still refuses with exit 2, which is correct, but the message "no soak check-runs found" is false: the line above it prints "in flight: N". A head with no soak check-run yet is counted nowhere. No quoted count moves: the 00:33 run had 210 check-runs, 13 unreadable (all cancelled) and exited 0, so nothing was in flight. **Fix:** say "no COMPLETED soak check-runs (N in flight)".
+**m5: Soak probe when every run is in flight** (`r4b_soak_all_in_flight.py`). It still refuses with exit 2, which is correct, but the message "no soak check-runs found" is false: the line above it prints "in flight: N". A head with no soak check-run yet is counted nowhere. No quoted count moves: the 00:33 run had 210 check-runs, 13 unreadable (all canceled) and exited 0, so nothing was in flight. **Fix:** say "no COMPLETED soak check-runs (N in flight)".
 
 **m6: The two round-3 checks.**
 - `check_soak_in_flight.py` passes, and its control fails for the right reason (the lost-log refusal), though it only checks that the message starts with "UNMEASURABLE".

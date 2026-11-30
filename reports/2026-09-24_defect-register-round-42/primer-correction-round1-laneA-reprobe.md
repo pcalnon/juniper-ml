@@ -67,7 +67,7 @@ The technical substance of `PRIMER.md` Appendix E is correct. But the correction
 ## What this evidence cannot support
 
 - Redis and Postgres ran in-process with fake clients (`redis` and `psycopg2` are absent from the env; no server).
-- Only the `spiral` generator was exercised, with auth off, on the JuniperData env's FastAPI, Starlette and uvicorn versions. No container image, proxy or shared-cache behaviour was tested.
+- Only the `spiral` generator was exercised, with auth off, on the JuniperData env's FastAPI, Starlette and uvicorn versions. No container image, proxy or shared-cache behavior was tested.
 - The `equities` wall-clock regeneration and the delete → re-create → different-bytes path were checked from source only.
 - The 2026-09-23 owner ruling is corroborated by the #428 PR body, the CHANGELOG, `http_cache.py`'s docstring and the new register row, not by a primary record.
 - Whether #428 actually ships in 0.16.0 depends on a Release that hasn't been cut.

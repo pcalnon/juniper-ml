@@ -590,7 +590,7 @@ Side note on the availability channel: canopy's proxy `GET /api/dataset/generato
 (`src/main.py:1838-1876`) falls back to a hardcoded 4-entry list (`:1866-1874`:
 spiral, xor, circles, moon) when juniper-data is unreachable. That list omits `mnist` and `equities_seq`,
 but `availability_map` defaults an absent name to available (`src/dataset_schema.py:244`, `:259`), so the
-fallback greys nothing. This confirms the fail-open assumption used in the Q2 BFS.
+fallback grays nothing. This confirms the fail-open assumption used in the Q2 BFS.
 
 *Could my method have produced a different answer?* `GENERATOR_REGISTRY` is a module-level literal dict
 built from static imports (`generators.py:44`), so executing it here yields the same 16 a running service

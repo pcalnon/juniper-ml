@@ -20,12 +20,12 @@ For every generator's code at the pin, the class rows are true, and no truthful 
 - §8 says an unknown generator "gets only the class-independent rules; being unknown is never, on its own, a reason to refuse".
 - D1: a third store built through the real `external_dataset_id("openml-61", "openml", …)` gets a non-overridable G4 refusal, because the prefix rule is a two-entry table inside the gate.
 - v1's "ends with" check accepted this. v2's fix for round-1 B-7(c) introduced the regression and kept §8's sentence word for word.
-- The prefix rules are also missing from §7.1's list of frozen core fields, and they are fragile. `storage/local_fs.py:40` (`_VALID_DATASET_ID`) already rejects ids containing `/`, so `hf-ylecun/mnist-…` cannot be cached on disk today. The natural producer fix (sanitising the name) would make every deployed gate refuse every HF artifact.
+- The prefix rules are also missing from §7.1's list of frozen core fields, and they are fragile. `storage/local_fs.py:40` (`_VALID_DATASET_ID`) already rejects ids containing `/`, so `hf-ylecun/mnist-…` cannot be cached on disk today. The natural producer fix (sanitizing the name) would make every deployed gate refuse every HF artifact.
 - **Fix:** carry `id_prefix` as a core field. Check the prefix exactly for the two known stores; for unknown generators, check only the hash part. List the prefix rules and the `"unshuffled"` marker in the frozen core.
 
 **3. MAJOR — versioning and legality: class rows are keyed on generator name, not version.**
-- §7.1 requires raising `min_reader_version` only when a producer "changes the meaning of a legality field, or adds an enum value". A generator that gains new behaviour at a new version does neither.
-- C1: mnist `3.2.0` with a train-fitted standardiser is refused ("fit_scope 'train' is not legal for mnist").
+- §7.1 requires raising `min_reader_version` only when a producer "changes the meaning of a legality field, or adds an enum value". A generator that gains new behavior at a new version does neither.
+- C1: mnist `3.2.0` with a train-fitted standardizer is refused ("fit_scope 'train' is not legal for mnist").
 - C2: csv_import `3.2.0` with a seeded row sample is refused on `pre_carve_order`.
 - K1: L6 is class-independent but keyed on the parameter name `shuffle`. An unknown generator whose `shuffle` means a pre-carve shuffle (the stores' semantics) is refused by L6, which again contradicts §8.
 - W6's fleet test runs against the newest published gate, so it cannot catch any of this. Nothing in the spec says a newer gate judges an older block by that block's `schema_version`.
@@ -84,7 +84,7 @@ For every generator's code at the pin, the class rows are true, and no truthful 
   - the stores shuffle only when a seed is given;
   - csv_import and equities never reorder: equities' ticker list is sorted and its seed is unused.
 - **L6 holds at the pin:** all nine generators with a `shuffle` param pass it straight to the carve, which permutes only when it is true.
-- **L3 cannot be violated:** both equities normaliser fallbacks are global, so a fallback always means zero train rows or windows. The other boundary cases also match §5.3: csv_import with every partition empty is `none`, HF with a train maximum of at most 1 is `none`, and arc_agi has no normalise parameter at all.
+- **L3 cannot be violated:** both equities normalizer fallbacks are global, so a fallback always means zero train rows or windows. The other boundary cases also match §5.3: csv_import with every partition empty is `none`, HF with a train maximum of at most 1 is `none`, and arc_agi has no normalize parameter at all.
 - **§9.4's "at or above the first emitting version means a block is present" holds on the producer side:** the only artifact writers are the create route (`datasets.py:355`) and the two store loaders, the cached store re-saves every key, and no storage backend filters keys.
 - **Digest:** the header is unambiguous, bools are hashed by value, and trailing NULs, big-endian input and 0-d shape are all handled.
 - **Encoding:** the duplicate-key, canonical-form and strict-int rules are implemented as written.

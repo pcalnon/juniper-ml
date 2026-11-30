@@ -37,7 +37,7 @@ Facts that moved after the draft was written (use them; flag any plan text they 
 ## Rules
 - Read-only. Do not edit, stage or commit any file. Do not push, comment on GitHub, merge or approve anything. Do not message any session.
 - Scratch only under the worktree's `tmp/review-a/` (gitignored). Never write under `/tmp` or `/var/tmp`.
-- `grep` is ugrep and honours .gitignore: use `command grep`.
+- `grep` is ugrep and honors .gitignore: use `command grep`.
 - An isolation guard refuses git commands it cannot verify. Use plain `git` commands from the worktree: no `git -C`, no `$(git …)`. It also misreads `.github/` paths and the word "Gitleaks" in a command, so put such arguments in a file.
 
 ## Report (your final message)

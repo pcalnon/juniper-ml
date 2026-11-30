@@ -115,9 +115,9 @@ measured_at: 2026-10-04T20:54Z–21:13Z (all probes below ran in this window; re
 | P12-04 (W0.4) | `_headline_metrics` reads nested `train_r2` / `cv_r2` / `cv_r2_std` / `n_windows`; four fixtures | L349,367 | [VERIFIED: Q10 → :585-600 still top-level]; in flight (Q12) | OWNER-DECISION (register rule) | APD-ML menu | ml | S | DATA-INTEGRITY | **DUPLICATE APD-ML-002** (P6 item 4, `[ALSO P3]`) |
 | P12-05 (W0.5) | Canopy parses the 422 `detail` (≤300 chars) into the error, the WARNING log and the UI | L350 | [VERIFIED: Q8 → body dropped; `outbound_error_text` (canopy#685) passes `str(exc)` when a status is present]; in flight (Q12) | OWNER-DECISION (#685 call a) | P3 item 3 | canopy | M | USER-FACING | P3 items 3 and 10 (APD-ECO-014) |
 | P12-06 (W0.6) | CLI `train --params` / `--params-file`; an `equities_seq` example in `--help`; an offline E2E | L351,368 | [VERIFIED: Q4 → absent]; in flight (Q12) | STARTABLE | — | recurrence | S | UNBLOCKER | — |
-| P12-07 (W0.7) | `TrainResponse.metrics_scope:"in_sample"`; canopy panel title "in-sample" | L352 | [VERIFIED: Q4 → absent]; in flight (Q12) | STARTABLE | — | recurrence, canopy | S | USER-FACING | analogue of ml#2064 (P5 item 3) |
+| P12-07 (W0.7) | `TrainResponse.metrics_scope:"in_sample"`; canopy panel title "in-sample" | L352 | [VERIFIED: Q4 → absent]; in flight (Q12) | STARTABLE | — | recurrence, canopy | S | USER-FACING | analog of ml#2064 (P5 item 3) |
 | P12-08 (W0.8) | Replay the E-H crossval (RFF, ridge 1.0, 256 features, median gamma) on the frozen id; record theta, ridge, gamma and per-fold ranges as §1 of the W5.1 note | L353,369 | [VERIFIED: Q13 → the artifact exists only in git-excluded scratch]; not run | STARTABLE (shadowed) | P12-01 for an as-served run | ml (ad-hoc), recurrence | S | RESEARCH | P6 item 2 (PF-3 window) |
-| P12-09 (W0.9) | Run the {readout × ridge × normalise × theta} matrix; record the P5 go/no-go as §2 of the W5.1 note; consensus review; closes M0 | L354,371 | [NOT RE-PROBED — not started (Q3, Q10)] | BLOCKED-ON P12-01, P12-06, P12-08 | — | ml, recurrence | M | RESEARCH | P6 item 2 |
+| P12-09 (W0.9) | Run the {readout × ridge × normalize × theta} matrix; record the P5 go/no-go as §2 of the W5.1 note; consensus review; closes M0 | L354,371 | [NOT RE-PROBED — not started (Q3, Q10)] | BLOCKED-ON P12-01, P12-06, P12-08 | — | ml, recurrence | M | RESEARCH | P6 item 2 |
 | P12-10 (W1.1a) | Document the recurrence-ready explicit bundle; merge only after the W0.9 verdict | L379,395 | [VERIFIED: Q6 → defaults unchanged; #409 unanswered] | BLOCKED-ON P12-09, plus OWNER-DECISION (#409) | #409 | data | S | USER-FACING | P4 item 7 (#409) |
 | P12-11 (W1.1b) | Optional `preset:"lmu"` hashed into `dataset_id` | L379 | [NOT RE-PROBED — an option] | OWNER-DECISION (R1) | R1 | data | S–M | USER-FACING | P4 item 7 |
 | P12-12 (W1.2) | Forward only params in the schema; no `n_samples` / `noise` translation; R7 precedence; preview of the effective request | L380,396 | [VERIFIED: Q8 → backend unchanged since 09-24, before the audit] | OWNER-DECISION (R7) | R7; a complete `dataset_schema` | canopy | M | USER-FACING | — |
@@ -266,7 +266,7 @@ These items appear in the plan's references, but the plan does not carry them:
 - P5 item 6 (the KeyError escape).
 - P4-Q6 (the 400 vs 502 question).
 - Raising ml's `[recurrence]` extra, which needs an ml release.
-- ml#2064, the cascor in-loop vs held-out labelling.
+- ml#2064, the cascor in-loop vs held-out labeling.
 - The CLI plan's R-6 and H-9 rows, which need updating once R5, R6 and W5.6 land.
 - No item preserves the frozen artifact or the evidence.
 - No item corrects or annotates the false `succeeded` row already in the shared run index (`20261003T091414Z-4ba6`); W0.3 fixes only future rows.
@@ -294,7 +294,7 @@ These items appear in the plan's references, but the plan does not carry them:
 
 - **The in-flight session.** It cannot say who is executing P0, what those worktrees contain, or whether that session holds any ruling. Git there is refused and nothing is pushed.
 - **The audit-time env state.** It cannot say what py3.14 held at audit time, only what it holds today.
-- **Live behaviour.** No service was run, so it cannot speak to the E-H RFF result. It did not check whether canopy's tests pass under `conda run`, or whether the frozen artifact is intact beyond the file existing.
+- **Live behavior.** No service was run, so it cannot speak to the E-H RFF result. It did not check whether canopy's tests pass under `conda run`, or whether the frozen artifact is intact beyond the file existing.
 - **`detect.py` counts.** Not run.
 - **Line-level verification.** Every citation was not re-checked line by line. The citations carry because recurrence main is the audit SHA, data main is the audit SHA plus 2 CI bumps, and canopy's recurrence files are unchanged.
 - **Rulings made only in other sessions' chats.** These are invisible to this report.

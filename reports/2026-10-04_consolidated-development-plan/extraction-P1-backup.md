@@ -179,8 +179,8 @@ Aliases, each a filename suffix: `…fold-in-pending.md` = `prompts/thread-hando
 - The Phase B worktree's `git status`. The shim refused git there, so that state comes from `ls` and manifest hashes only.
 - Line-level state of the worktree's prose beyond the greps cited.
 - Whether `C.md`/`pr2114.md` were restored to the lane originals.
-- Duplicati's token behaviour, which comes from the lanes' reading of the 2.4.0.0 source and was not re-read.
+- Duplicati's token behavior, which comes from the lanes' reading of the 2.4.0.0 source and was not re-read.
 - The TestPyPI token's status.
-- The effort estimates, which are judgement.
+- The effort estimates, which are judgment.
 
 **Changed**: this file only (`reports/2026-10-04_consolidated-development-plan/extraction-P1-backup.md`).

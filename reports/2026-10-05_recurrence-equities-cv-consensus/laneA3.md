@@ -3,7 +3,7 @@
 - **Procedure**: `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md` §2 Lane A (measurement re-creation).
 - **Artifact under review**: `notes/JUNIPER_2026-10-04_JUNIPER-RECURRENCE_EQUITIES-CV-BLOWUP-INVESTIGATION.md` v1.0.0 (the W5.1 note; P5 go/no-go GO; R5 band recommendation) for the plan `notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md` v1.3.0.
 - **Entry point of this lane**: a fresh per-run stack brought up from this checkout (juniper-ml `main` `a0a120d5`), the note's two instruments re-run against it, then numpy-only checks that share no code with the instruments, plus the audit's archived artifact under `juniper-ml/.amp/in/artifacts/recurrence-equities-audit/`. The predecessor's evidence under `reports/2026-10-04_recurrence-equities-cv-matrix/` was opened only for the comparison step.
-- **Evidence**: `reports/2026-10-05_recurrence-equities-cv-consensus/laneA3-rerun/` (index in §12). Own script: `util/ad-hoc/2026-10-05_recurrence_equities_laneA3_checks.py` (subcommands `checks` = numpy only; `compare` = digit-level comparison; `fold-threads` = thread/process probes, which **use** the model code and are labelled so).
+- **Evidence**: `reports/2026-10-05_recurrence-equities-cv-consensus/laneA3-rerun/` (index in §12). Own script: `util/ad-hoc/2026-10-05_recurrence_equities_laneA3_checks.py` (subcommands `checks` = numpy only; `compare` = digit-level comparison; `fold-threads` = thread/process probes, which **use** the model code and are labeled so).
 - **Iterations**: one. **Reviewers in this lane**: one (A3). No dissent to record within the lane.
 - **Headline**: every number the note prints for W0.8 (§1) and W0.9 (§2.2–2.4) reproduces on the fresh stack — the HTTP replays, all 24 matrix cells, and the 10 conditioning rows are **bitwise identical** to the 2026-10-04 JSON. The dataset-level facts of §0.1 reproduce under numpy alone. Three things do **not** survive: the F-P8 mechanism in §1.1 (the checksum hashes the arrays, not the container), the "same arrays" premise of §1.3 (the audited −18,081 was computed on a different mint, whose arrays are not archived), and the §2.4 claim that the ridge-0 digits are "reproducible only to their order of magnitude" (they are bitwise reproducible run-to-run; thread count moves them in the 4th significant figure; the 12 % audited gap is ~300× larger than anything rounding produced here). The GO verdict's inputs are not touched by any of these; the attribution of the 2026-10-03 digits is.
 
@@ -56,7 +56,7 @@ Note the last column: the audit's **in-sample** train r² also differs from 2026
 
 ## 3. Matrix (W0.9) — 24 cells
 
-Both artifacts resolved as expected: raw **`equities_seq-6.0.0-15505731cba5b86d`**, normalised sibling **`equities_seq-6.0.0-fa3aae11ac374c94`** (`20-matrix-datasets.json`). 24 cells, 0 errors, 957 s total (note: ≈13 min). Theta resolved to **91.0 in every fold of every cell**; every `configured` row is bitwise identical to its `fold-resolved` twin, as the note states. Columns: the note's printed aggregate (§2.2; "= twin" where the note shows only the fold-resolved row), my aggregate, whether it reproduces, and the note's printed per-fold eval r² against mine rounded the same way. "EXACT" = every per-fold eval r², train r², theta, gamma, resolved ridge, memory max-|z|, prediction std/max and the aggregate are bitwise equal to the 2026-10-04 `21-matrix-cells.json` (`40-compare.json`).
+Both artifacts resolved as expected: raw **`equities_seq-6.0.0-15505731cba5b86d`**, normalized sibling **`equities_seq-6.0.0-fa3aae11ac374c94`** (`20-matrix-datasets.json`). 24 cells, 0 errors, 957 s total (note: ≈13 min). Theta resolved to **91.0 in every fold of every cell**; every `configured` row is bitwise identical to its `fold-resolved` twin, as the note states. Columns: the note's printed aggregate (§2.2; "= twin" where the note shows only the fold-resolved row), my aggregate, whether it reproduces, and the note's printed per-fold eval r² against mine rounded the same way. "EXACT" = every per-fold eval r², train r², theta, gamma, resolved ridge, memory max-|z|, prediction std/max and the aggregate are bitwise equal to the 2026-10-04 `21-matrix-cells.json` (`40-compare.json`).
 
 | # | cell (readout / ridge / normalize / theta) | note agg | mine agg | reproduces? | note per-fold eval r² → mine |
 | --- | --- | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Both artifacts resolved as expected: raw **`equities_seq-6.0.0-15505731cba5b86d`
 | 23 | rff / gcv / on / fold-resolved | −0.013 | −0.01341546392631976 | EXACT; λ 1000 / 1000 / 495 / 1000 / 1000 | −0.05 / −0.01 / −0.01 / −0.01 / +0.00 → identical |
 | 24 | rff / gcv / on / configured | = twin | −0.01341546392631976 | EXACT, = twin | identical |
 
-Other §2.2 / §2.3 figures: train r² f0 → f4 per row (0.453→0.135, 0.425→0.168, 0.317→0.088, 0.959→0.221, 0.184→0.124, 0.002→0.001, 0.907→0.212, 0.140→0.085, 0.002→0.003, 0.956→0.229, 0.186→0.119, 0.002→0.001) — identical; eval-memory max |z| per fold 24 / 23 / 8 / 199 / 44 (raw) and 24 / 23 / 11 / 337 / 50 (normalised) — identical; prediction-scale table (e.g. linear/0.0/off pred std 3.458 / 0.2104 / 0.0296 / 0.239 / 0.4254, max |pred| 9.81; linear/0.0/on 2.80e4 / 22.0 / 0.083 / 0.398 / 0.858, max 1.37e5; rff/1.0/off 0.00426 / 0.00399 / 0.00427 / 0.00618 / 0.00762, max 0.0213; rff/gcv/off 1.9e-4 … 3.6e-4, max 0.0036) — identical to the printed digits and bitwise to the JSON. **GCV at the grid ceiling λ = 1000.0: 15 of 20 fold-resolved folds** (linear/off 3, rff/off 3, linear/on 5, rff/on 4; 30/40 counting the configured twins) — the note's "15 of 20" **CONFIRMED**; `_GCV_GRID` is `logspace(-6, 3, 60)`, last point 1000.0 (read from `readouts.py`).
+Other §2.2 / §2.3 figures: train r² f0 → f4 per row (0.453→0.135, 0.425→0.168, 0.317→0.088, 0.959→0.221, 0.184→0.124, 0.002→0.001, 0.907→0.212, 0.140→0.085, 0.002→0.003, 0.956→0.229, 0.186→0.119, 0.002→0.001) — identical; eval-memory max |z| per fold 24 / 23 / 8 / 199 / 44 (raw) and 24 / 23 / 11 / 337 / 50 (normalized) — identical; prediction-scale table (e.g. linear/0.0/off pred std 3.458 / 0.2104 / 0.0296 / 0.239 / 0.4254, max |pred| 9.81; linear/0.0/on 2.80e4 / 22.0 / 0.083 / 0.398 / 0.858, max 1.37e5; rff/1.0/off 0.00426 / 0.00399 / 0.00427 / 0.00618 / 0.00762, max 0.0213; rff/gcv/off 1.9e-4 … 3.6e-4, max 0.0036) — identical to the printed digits and bitwise to the JSON. **GCV at the grid ceiling λ = 1000.0: 15 of 20 fold-resolved folds** (linear/off 3, rff/off 3, linear/on 5, rff/on 4; 30/40 counting the configured twins) — the note's "15 of 20" **CONFIRMED**; `_GCV_GRID` is `logspace(-6, 3, 60)`, last point 1000.0 (read from `readouts.py`).
 
 **The §2.4 prediction, cell by cell** ("ridge-0 digits move between runs while RFF ridge-1 digits are stable"): across runs — my 2026-10-05 cells vs the 2026-10-04 cells — the maximum relative difference of the aggregate eval r² is **0.0 in all six readout/ridge groups** (`linear/0.0`, `linear/1.0`, `linear/gcv`, `rff/0.0`, `rff/1.0`, `rff/gcv`, n = 4 cells each): the ridge-0 digits did **not** move between runs. The prediction as stated for run-to-run variation is **REFUTED** (n = 2 runs, one day apart, same host and env). What *does* move them is in §8.
 
@@ -100,11 +100,11 @@ All ten rows **EXACT** in every field (rank, σmax, σmin, cond, ‖coef‖, wea
 | raw | 2 | 847 | 159 | 2.52e31 | 0.0622 | 0.0556 → 0.872 (1.79) | 159 / 2.5e31 / 0.062 / 0.056 → 0.87 ✓ |
 | raw | 3 | 1,130 | 160 | 1.31e31 | 0.0472 | 6.42e-14 → 454 (876) | 160 / 1.3e31 / 0.047 / 6e-14 → 454 ✓ |
 | raw | 4 | 1,413 | 161 | 1.54e22 | 0.0263 | 2.14e-5 → 0.00279 (0.00962) | 161 / 1.5e22 / 0.026 / 2e-5 → 0.0028 ✓ |
-| normalised | 0 | 281 | 210 | 1.75e24 | 6.56e6 | 5.6e-7 → 0.0989 (0.152) | 210 / 1.7e24 / 6.6e6 / 6e-7 → 0.099 ✓ |
-| normalised | 1 | 564 | 210 | 3.37e22 | 5.9e3 | 3.85e-5 → 0.0218 (0.0263) | (not printed in the note) |
-| normalised | 2 | 847 | 210 | 2.15e21 | 55.5 | 1.38e-4 → 7.96e-4 (1.16e-3) | (not printed) |
-| normalised | 3 | 1,130 | 210 | 1.22e21 | 44.0 | 1.8e-4 → 4.53e13 (8.64e13) | 210 / 1.2e21 / 44 / 1.8e-4 → 4.5e13 ✓ |
-| normalised | 4 | 1,413 | 226 | 1.11e20 | 20.6 | 7.2e-4 → 0.109 (0.199) | 226 / 1.1e20 / 20.6 / 7e-4 → 0.11 ✓ |
+| normalized | 0 | 281 | 210 | 1.75e24 | 6.56e6 | 5.6e-7 → 0.0989 (0.152) | 210 / 1.7e24 / 6.6e6 / 6e-7 → 0.099 ✓ |
+| normalized | 1 | 564 | 210 | 3.37e22 | 5.9e3 | 3.85e-5 → 0.0218 (0.0263) | (not printed in the note) |
+| normalized | 2 | 847 | 210 | 2.15e21 | 55.5 | 1.38e-4 → 7.96e-4 (1.16e-3) | (not printed) |
+| normalized | 3 | 1,130 | 210 | 1.22e21 | 44.0 | 1.8e-4 → 4.53e13 (8.64e13) | 210 / 1.2e21 / 44 / 1.8e-4 → 4.5e13 ✓ |
+| normalized | 4 | 1,413 | 226 | 1.11e20 | 20.6 | 7.2e-4 → 0.109 (0.199) | 226 / 1.1e20 / 20.6 / 7e-4 → 0.11 ✓ |
 
 The design is 242 columns (`[memory 15×16 | target_dt | 1]`) as the note says. **CONFIRMED.** (Instrument caveat: this is the note's own script re-run, so it establishes reproducibility of the instrument, not its correctness; the SVD of a 242-column design is not something the numpy checks re-derive independently.)
 
@@ -127,7 +127,7 @@ Loaded with `np.load` from the run's storage dir (`<run>/data/equities_seq-6.0.0
 | constant column over all steps | "near-constant columns — `cost_basis`, `total_shares`" (§2.4) | exactly **one** feature column (col 9) has zero variance over **all 64 steps of all 1,698 windows** (value 27.3325); every other column varies | CONFIRMED and sharpened — one column is exactly, not nearly, constant |
 | chronological order of the `full` view | — | `window_end_date` non-decreasing, 20150406 → 20211229; no `*_full` keys in the file (decision-11 artifact) | (not claimed; recorded — the fold cut by row index is a chronological cut) |
 | archive comparison | "all 28 keys byte-identical" to `scenario-a-runs/20261003T091414Z-4ba6/data/` | 28/28 `np.array_equal`, 28/28 `tobytes()` equal, same key set; the **NPZ files themselves** are byte-identical: sha256 `cff84fe5cd9c1c0ad71fce3bf5db61c313fdab257f5fff4adeaa7bbaec79c550`, 133,161 bytes, for the 2026-10-03 archive, the predecessor's 2026-10-04 run dir and my 2026-10-05 mint | CONFIRMED (and stronger: the container is identical too) |
-| meta `checksum` of the two mints | `037baab7…` (2026-10-03) vs `c02004e1…` (2026-10-04) | archive `…4ba6/data/*.meta.json` (created 2026-10-03T09:14:24Z): **`c02004e1708e489a…`**; predecessor's (created 2026-10-04T21:06:08Z): `c02004e1…`; mine (2026-10-05T13:30:38Z): `c02004e1…`; normalised sibling `97e778900093da01…` on both 10-04 and 10-05 | REFUTED as stated — see §7 |
+| meta `checksum` of the two mints | `037baab7…` (2026-10-03) vs `c02004e1…` (2026-10-04) | archive `…4ba6/data/*.meta.json` (created 2026-10-03T09:14:24Z): **`c02004e1708e489a…`**; predecessor's (created 2026-10-04T21:06:08Z): `c02004e1…`; mine (2026-10-05T13:30:38Z): `c02004e1…`; normalized sibling `97e778900093da01…` on both 10-04 and 10-05 | REFUTED as stated — see §7 |
 
 ## 6. What the comparison step found beyond the note's claims
 
@@ -159,7 +159,7 @@ Measured with `fold-threads` on the same NPZ (`50-*`, `51-*`, `53-*`, `54-*`, `5
 | 6, 8, 10, 12, 14, 15, 16 | −93606.2310410387 | −20344.635437913923 | −0.11526091596856643 |
 | input alignment (offsets 1, 3 elements), heap perturbation, fresh contiguous copies, pre-fit reductions, second cell in-process | −93606.2310410387 (all six variants) | — | — |
 
-So: thread count moves the ridge-0 fold-0 number by up to **rel 3.8e-4** (4 threads) — the 4th significant figure — and the aggregate by 3.5e-4, while the RFF ridge-1 aggregate moves by **4e-16** (3 ulps). *That* half of §2.4 holds: on this design the min-norm solve is sensitive to reduction order in a way the regularised, standardised rung is not. But the sensitivity is three to four orders of magnitude below "reproducible only to its order of magnitude", and nothing I varied reaches the audited gap: fold 0 **−83,452 (2026-10-03) vs −93,606** is rel **0.11–0.12**, ~300× the largest rounding effect produced here. No thread count from 1 to 16 reproduces the service's −93606.2421 either (`54-thread-sweep-fold0.json`).
+So: thread count moves the ridge-0 fold-0 number by up to **rel 3.8e-4** (4 threads) — the 4th significant figure — and the aggregate by 3.5e-4, while the RFF ridge-1 aggregate moves by **4e-16** (3 ulps). *That* half of §2.4 holds: on this design the min-norm solve is sensitive to reduction order in a way the regularized, standardized rung is not. But the sensitivity is three to four orders of magnitude below "reproducible only to its order of magnitude", and nothing I varied reaches the audited gap: fold 0 **−83,452 (2026-10-03) vs −93,606** is rel **0.11–0.12**, ~300× the largest rounding effect produced here. No thread count from 1 to 16 reproduces the service's −93606.2421 either (`54-thread-sweep-fold0.json`).
 
 ## 7. The two checksums (§1.1, F-P8) and what the audit's crossval consumed
 
@@ -174,14 +174,14 @@ So: thread count moves the ridge-0 fold-0 number by up to **rel 3.8e-4** (4 thre
 | --- | --- | --- | --- | --- |
 | 1 | Stack as served (§0.1) | CONFIRMED | checkouts, dists, modules, numpy, generator all as listed; 1 fresh stack | yes — read from the live env and health routes |
 | 2 | Resolved id `…15505731cba5b86d` (§1.1) | CONFIRMED | `MATCH`, 1 mint | yes — the id is the service's answer |
-| 3 | Normalised sibling `…fa3aae11ac374c94` (§2.1) | CONFIRMED | 1 mint; NPZ sha256 `5ec4b4d0…` equal to the predecessor's | yes |
+| 3 | Normalized sibling `…fa3aae11ac374c94` (§2.1) | CONFIRMED | 1 mint; NPZ sha256 `5ec4b4d0…` equal to the predecessor's | yes |
 | 4 | 28 keys byte-identical to the audit's `4ba6` archive (§1.1) | CONFIRMED | 28/28 arrays, 28/28 bytes, whole file identical; numpy only | yes — any byte difference would show |
 | 5 | Checksum differs because the container carries timestamps (§1.1, F-P8) | **REFUTED** | source, zip dates all 1980-01-01, recomputation `c02004e1…` ×2, three metas equal | yes |
 | 6 | "Same arrays" behind the 12 % fold-0 move (§1.3) | **REFUTED** (premise) | audited crossval consumed the `037baab7` mint; NO ARTIFACT for its arrays | partly — the archive proves which mint was used, not what its arrays were |
 | 7 | E-H replay numbers (§1.2) | CONFIRMED | bitwise, 26 scalars, 1 run | yes |
 | 8 | Service-defaults 2026-10-04 numbers (§1.3) | CONFIRMED | bitwise, 26 scalars, 1 run + 1 in-process repeat | yes |
 | 9 | Audited class reproduces (§1.3) | CONFIRMED | −20,345 vs −18,081 same class; every ridge-0 cell catastrophic | yes |
-| 10 | Audited digits "not expected to reproduce … rounding artefacts of an ill-posed solve" (§2.4, §4) | **PARTIAL → the attribution is REFUTED** | run-to-run bitwise (n = 2 days × 2–3 processes); thread count ≤ 3.8e-4; audited gap 0.11 on a different mint | yes — a bitwise comparison can only agree or not |
+| 10 | Audited digits "not expected to reproduce … rounding artifacts of an ill-posed solve" (§2.4, §4) | **PARTIAL → the attribution is REFUTED** | run-to-run bitwise (n = 2 days × 2–3 processes); thread count ≤ 3.8e-4; audited gap 0.11 on a different mint | yes — a bitwise comparison can only agree or not |
 | 11 | W0.1 acceptance: 200 without `PYTHONPATH` (§1.3) | CONFIRMED | 3 HTTP 200s | yes |
 | 12 | In-process = HTTP "to every printed digit" (§0.2, §2.5) | PARTIAL | equal at table precision; fold 0 −93,606.24 (HTTP) vs −93,606.23 (in-process); E-H agg rel 4.6e-7 | yes — visible in the predecessor's own JSON |
 | 13 | 24-cell aggregates and per-fold values (§2.2) | CONFIRMED | bitwise, 24/24 cells × 5 folds | yes |
@@ -189,12 +189,12 @@ So: thread count moves the ridge-0 fold-0 number by up to **rel 3.8e-4** (4 thre
 | 15 | GCV 15 of 20 at λ = 1000 (§2.3, §3.2.2) | CONFIRMED | 15/20 fold-resolved (30/40 with twins) | yes |
 | 16 | Train r² overfit tells 0.959 / 0.907 (§3.4) | CONFIRMED | bitwise | yes |
 | 17 | Prediction-scale table (§2.2) | CONFIRMED | pred std / max |pred| bitwise, 24 cells | yes |
-| 18 | Eval memory max |z| 8–199 raw, 11–337 normalised (§2.3d) | CONFIRMED | bitwise | yes |
+| 18 | Eval memory max |z| 8–199 raw, 11–337 normalized (§2.3d) | CONFIRMED | bitwise | yes |
 | 19 | Conditioning table (§2.4) | CONFIRMED | 10/10 rows bitwise | reproducibility only (same instrument) |
 | 20 | Last-step std "3.8e-4 to 7.9e11" (§2.3a) | PARTIAL | max 7.936e11 ✓; min is a float32 artifact of an exactly constant column | yes — float64 vs float32 reductions disagree |
 | 21 | Target std per fold (§1.2, §2.2) | PARTIAL (one rounding slip) | fold 1 = 0.01347 | yes |
 | 22 | `sum(dt)` 88–97, mean 91.3, std 1.7; target 0.00101 / 0.01835; partitions; fold sizes (§0.1) | CONFIRMED | numpy only | yes |
-| 23 | Only the RFF rung standardises; linear solves the raw design (§2.3a/d) | CONFIRMED (source) | `readouts.py:182–193` vs `:298` | n/a (source read) |
+| 23 | Only the RFF rung standardizes; linear solves the raw design (§2.3a/d) | CONFIRMED (source) | `readouts.py:182–193` vs `:298` | n/a (source read) |
 | 24 | Wall times (11.2 s / 10.9 s / ≈13 min) | PARTIAL | 15.4 s / 17.9 s / 957 s — same class, slower | yes |
 | 25 | Scenario A suite re-run (§1.4) | COULD NOT RUN — not attempted; outside this lane's brief | — | — |
 | 26 | What the `037baab7` arrays were | NO ARTIFACT | `scenario-a-manual/data/` empty | — |

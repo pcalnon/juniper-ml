@@ -24,7 +24,7 @@ One known item for context, not to re-report unless the notes contradict it: can
 ## Constraints
 - Never write under `/tmp`; if you need scratch space use `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/buzzing-growing-whale/tmp/s2/review/` (create it).
 - Read-only on every repository; no `git` writes, no `gh` writes.
-- The host's `grep` is ugrep honouring .gitignore; use `command grep` for searches that must see ignored paths.
+- The host's `grep` is ugrep honoring .gitignore; use `command grep` for searches that must see ignored paths.
 - A claim you make must cite its evidence (file:line, a commit sha, a URL you fetched). Re-check at the source; do not guess.
 
 ## Final message format

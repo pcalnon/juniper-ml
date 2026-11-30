@@ -54,7 +54,7 @@ Repo root: `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktree
 - **D (confirmed): "would have failed 7 PRs" is correct, and understated.** All 7 false-positive PRs were flagged at their final head, and every squash commit reproduces the finding, so a required check would have blocked the merge itself. No waiver exists: neither the checker nor `util/markdown_structure_delta.py` reads any `Allow-` trailer. About 48 PRs that touched markdown merged in the window, so roughly 15% would have been blocked falsely. #1999 was red only at intermediate heads; its final head `be82d281` was clean.
 - **The denominators hold.**
   - 184 soak check-runs across 184 heads, fetched with `filter=all`, so it really is once per head.
-  - All 11 unreadable logs are runs cancelled by concurrency, on heads that were then superseded.
+  - All 11 unreadable logs are runs canceled by concurrency, on heads that were then superseded.
   - The 30 warnings are per run, which here is also per file.
   - The replay reproduces exactly the 8 PRs flagged at their final head and nothing else.
   - One probe defect: its list of PRs examined (13) undercounts about fourfold, because merged-PR runs carry an empty `pull_requests` field.
@@ -63,7 +63,7 @@ Repo root: `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktree
   - differences between CommonMark fence parsing and the soak's toggle: 0;
   - broken cross-file anchors: 0 (sibling repos and the memory directory also have no links to any renamed anchor).
 
-  Command-looking lines not on the soak's allowlist were all prose (`for`, `while`, `set`, `source`, `kill`), apart from #1969's script. So widening the allowlist would add false positives; C2 needs a rule that recognises wrapped paragraph lines instead. I did not replay intermediate heads or list-indented fences.
+  Command-looking lines not on the soak's allowlist were all prose (`for`, `while`, `set`, `source`, `kill`), apart from #1969's script. So widening the allowlist would add false positives; C2 needs a rule that recognizes wrapped paragraph lines instead. I did not replay intermediate heads or list-indented fences.
 - **G (minor): the walkthrough's backtest is not contradicted; it could not have seen this.** Replaying the 40 commits before ml#1944: C4 lost 0 headings, C2 flagged 0 lines, and C3 fired once, which is the backtest's one true positive. It never exercised C2 or C4, and it scored merged commits while the soak scores every pushed head. The handoff's "did not predict" should read "could not have predicted".
 
 ## My adjudication of the 10 listed findings

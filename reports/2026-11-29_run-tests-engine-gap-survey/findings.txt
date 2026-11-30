@@ -25,10 +25,10 @@ Mapping to the brief's numbering: 1(a)=G1, 1(b)=G2, 1(c)=G16 (root tests/), G17 
 =====================================================================================================================================
 
 G1 | juniper-data | exit_rule refuses the "init, capture, report, re-raise" idiom (rc=0; CMD || rc=$?; if [ "${rc}" -eq 5 ]; then <echo>; fi; exit "${rc}"); discover raises, so EVERY --list / --dry-run / run of every lane exits 2
-   | :676-705 (the capture must be text[1] == "rc=$?" at :691; raise :705); engine suite test_run_tests.py:1018 deliberately refuses the UNinitialised `pytest || rc=$?`
+   | :676-705 (the capture must be text[1] == "rc=$?" at :691; raise :705); engine suite test_run_tests.py:1018 deliberately refuses the UNinitialized `pytest || rc=$?`
    | juniper-data .github/workflows/ci.yml:1144-1149 (slow-tests > Run Slow Tests; juniper_data/tests/unit/test_slow_tests_step.py pins that shell)
    | BUG (0.10.1)
-   | Also read VAR=0 / CMD || VAR=$? / any number of `if [ "$VAR" -eq N ]; then` blocks that only report (their echo lines are already dropped) or `exit 0` (an accepted code) / exit "$VAR". This is CMD with the codes whose block exits 0, none for juniper-data. Keep the uninitialised form refused, as :1018 pins. The previous agent's patch (2026-11-29_run_tests_juniper_data_patched_engine_trial.py, GAP1_PATCH) is this fix, and it ran the gating lanes green.
+   | Also read VAR=0 / CMD || VAR=$? / any number of `if [ "$VAR" -eq N ]; then` blocks that only report (their echo lines are already dropped) or `exit 0` (an accepted code) / exit "$VAR". This is CMD with the codes whose block exits 0, none for juniper-data. Keep the uninitialized form refused, as :1018 pins. The previous agent's patch (2026-11-29_run_tests_juniper_data_patched_engine_trial.py, GAP1_PATCH) is this fix, and it ran the gating lanes green.
    | PARTIAL: job_lanes(jobs=(unit-tests, integration-tests, security, slow-or-integration-tests)) drops the job (measured: discovery then succeeds), and loses the slow-tests lane. A hand-built Lane could restore it.
 
 G2 | juniper-data, juniper-cascor, juniper-canopy | the lane's test directory is registered as a TOP-LEVEL package although its parent is not on the lane's import path, so the preflight REFUSES the lane ("X is not importable -- the lane would test other code")
@@ -102,7 +102,7 @@ G11 | juniper-data, juniper-cascor | a self-referencing extra is not expanded (a
    | no practical one
 
 G12 | juniper-data | a job whose `if:` limits it to non-gating events (schedule || workflow_dispatch) stays a GATING lane in `all`. Once G1 lands, slow-tests (its MNIST test downloads from the Hugging Face Hub) runs on every `all`.
-   | other_event_only :572-578 with LOCAL_EVENTS :153 (workflow_dispatch counts as local), so the job is kept; the workflow-level optional rule :1081 has no job-level analogue. quick check 1: other_event_only(...) -> ''
+   | other_event_only :572-578 with LOCAL_EVENTS :153 (workflow_dispatch counts as local), so the job is kept; the workflow-level optional rule :1081 has no job-level analog. quick check 1: other_event_only(...) -> ''
    | data ci.yml:1114 (slow-tests if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
    | BUG (0.10.1)
    | A job whose `if:` names only events outside GATING_EVENTS is optional, why "CI runs it only on schedule, workflow_dispatch". Checked: data-client's and cascor-client's ci.yml have no such job, juniper-ml has one only in publish workflows, which hold no lanes, and the worker's census found none. So those repos' `all` does not change. juniper-recurrence's workflows were NOT checked: its conversion's --list before/after comparison would show any change.
@@ -411,7 +411,7 @@ Engines in the conda envs: none has 0.10.0 (JuniperData none, JuniperHarcot none
 =====================================================================================================================================
 0.10.1 (PATCH: bug fixes only, no new RepoSpec field).
 It reaches every juniper-ci-tools>=0.10.0,<0.11.0 pin on `pip install -U`, so there is no PR in a converted repo. All fixes ship in this one release.
-  - G1: the rc=0 / CMD || rc=$? / report-only-if / exit "$rc" reader. Keep test_run_tests.py:1018's uninitialised refusal.
+  - G1: the rc=0 / CMD || rc=$? / report-only-if / exit "$rc" reader. Keep test_run_tests.py:1018's uninitialized refusal.
   - G2: lane-directory package registration (pytest's prepend rule). Add a case beside the bench fixture at test_run_tests.py:642.
   - G4 (own checkout): a working-directory under the job's own `path:` checkout is read from the checkout root.
   - G5a: an unparseable or unexpanded requirement is "unchecked" (WARN), never "ok", and is kept out of install commands.

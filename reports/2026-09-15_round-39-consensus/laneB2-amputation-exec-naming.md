@@ -22,7 +22,7 @@ Source key: **P38** = the predecessor handoff
 | 3 | **The sandbox refuses shell STRUCTURE.** Loops, `&&`+heredoc, `${PIPESTATUS}`, a `git -C` whose target is computed at runtime. Confirmed live: §1's `git -C ../../../../juniper-data fetch origin` was refused. | P38 §5.1 | **LOST** |
 | 4 | **The `val_ratio` / `INFRASTRUCTURE_FIELDS` finding is in no ledger.** `grep -rn "INFRASTRUCTURE_FIELDS\|val_ratio"` across `juniper-canopy/notes/` returns nothing, so the register's claim that it "belongs to the canopy ledger" is unsupported. P38's point was that the *direction* was a real choice: excluding it removes the only sidebar control over the in-loop selection split. | P38 §0.6 | **LOST** |
 | 5 | **`equities_seq` has no `data_quality` consumer in the recurrence tier.** Still true: `grep -rn data_quality --include='*.py'` in juniper-recurrence → zero hits. The target dropped the item from every §0 unit and every checkbox. | P38 §0.7 | **LOST** |
-| 6 | **Merge verification doctrine** — verify with `gh pr view … --json state,mergedAt,mergeCommit` **and** that the content is on `main`; a MERGED badge is not ancestry. **The cost was realised in this very document**, which asserted #404 MERGED while `gh pr view 404` returned `state: OPEN`. | P38 §2 + §5.9 | **LOST** |
+| 6 | **Merge verification doctrine** — verify with `gh pr view … --json state,mergedAt,mergeCommit` **and** that the content is on `main`; a MERGED badge is not ancestry. **The cost was realized in this very document**, which asserted #404 MERGED while `gh pr view 404` returned `state: OPEN`. | P38 §2 + §5.9 | **LOST** |
 | 7 | **The consensus-procedure document name**, `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md` — the target told the successor to run the protocol without naming it. | P38 §7 | **LOST** |
 | 8 | **Why `tests/test_thread_handoff_archive.py` is in the §1 block** — the register cites the handoff by filename and the test requires it to exist in `prompts/thread-handoff_automated-prompts/`, which is why they must land in one PR. | P38 §1 | **LOST** |
 | 9 | **The owner's partial-data spec exists verbatim only in memory** `project_partial_data_contract_arc_2026-09-05`. Directly load-bearing for D-A, whose whole content is option 3's wire form. | P38 §5.9 | **LOST** |
@@ -70,7 +70,7 @@ Per-unit start check:
 | D-E | Partly | **TTL, key-store backend, and the enumeration of "every mutating route" all unspecified**; its order relative to D-B/D-F unstated |
 | D-F | Yes | Collision with D-B correctly named and ordered |
 | D-G | Partly | `APD-DATA-049`'s source/target cache paths only in §6; the instruments named in §5.11/§2 **do not exist in the juniper-data checkout** (unmerged branch only) |
-| C-A | Yes | The `APD-ECO-003` ruling in the register still carries the over-generalised claim §0.2 corrects — a successor told "the register is the record" reads the wrong thing |
+| C-A | Yes | The `APD-ECO-003` ruling in the register still carries the over-generalized claim §0.2 corrects — a successor told "the register is the record" reads the wrong thing |
 | C-B | Yes | No file list for the 43 returns; no census instrument named |
 | C-C | Yes | The register carries an AST census and an `inspect.signature` parity pin, neither in the handoff; the register also records an owner **deferral** of 2026-08-26 on that row |
 | X-A | Partly | **The `juniper-cascor-model` byte-mirror obligation** (PART 1 #2); and no fallback stated for juniper-data unreachable at startup |

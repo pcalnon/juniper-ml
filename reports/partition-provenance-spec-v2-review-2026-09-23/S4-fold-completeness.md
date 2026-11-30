@@ -26,7 +26,7 @@ To check the folds I:
 | B-4 | FOLDED DIFFERENTLY | The table is filled after the release (W11). The reason (§11.1) is valid, and §14 labels it. |
 | B-5 | PARTIAL | The exact allowlist and the nine refusal vectors are in. The stores' dtypes are never stated (D5). |
 | B-6 | FOLDED | §4.1, §5.1, L5. |
-| B-7 | FOLDED, except (d) DIFFERENTLY | (a), (b) and (c) are in. For (d), v2 took neither proposed option. Its reason holds: at recurrence `9b240253` only tests call `load_sequence_npz`. The departure is unlabelled (D4). |
+| B-7 | FOLDED, except (d) DIFFERENTLY | (a), (b) and (c) are in. For (d), v2 took neither proposed option. Its reason holds: at recurrence `9b240253` only tests call `load_sequence_npz`. The departure is unlabeled (D4). |
 | R-1 | FOLDED, except (iii) PARTIAL | W12 is added and `bench/datasets.py` is declared. The claimed census re-run has no recorded evidence (D6). |
 | R-2 | FOLDED, for OQ-2 only | The same defect is still open for OQ-1 (D3). |
 | R-3 | FOLDED | W7–W9. The new W12 brings the gap back (D7). |

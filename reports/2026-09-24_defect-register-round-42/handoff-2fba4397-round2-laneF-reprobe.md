@@ -23,7 +23,7 @@ The rewrite's facts mostly re-derive: every PR state, head, merge SHA and time; 
 | L23: #2088 merged at 23:41:16Z as `5af9d722` | `gh pr view 2088`: MERGED, merge `5af9d7229505…`, commits `e2f87aae`, `990ef3f9`, `2439d049`, `1f116c38` | REPRODUCED |
 | L26: harness 62/62, probe 27/27, 136 / 100 / 36, AGREE | Harness with the primer venv on `origin/main`'s primer: "62 passed". Probe: "all 27". Register tools rerun | REPRODUCED (mutation check not rerun) |
 | L27: "On `main`, the probe differs in 25 cases" | Probe on current `main`'s primer: 0 differ. On the pre-merge `c061a99f` primer: "25 of 27" | PARTLY (N1) |
-| L28: main verification and CodeQL passed; the waiver is honoured | Every action run on `5af9d722` succeeded. `juniper-symbol-loss-check` over `c061a99f..5af9d722` and over `5af9d722^..5af9d722` prints `waived (Allow-Symbol-Loss): const:SESSIONS` | REPRODUCED |
+| L28: main verification and CodeQL passed; the waiver is honored | Every action run on `5af9d722` succeeded. `juniper-symbol-loss-check` over `c061a99f..5af9d722` and over `5af9d722^..5af9d722` prints `waived (Allow-Symbol-Loss): const:SESSIONS` | REPRODUCED |
 | L29–L30: #2089 OPEN, head `a2fa3ad8`, not armed; 129 probes; README carries the peer's four rows | `pulls/2089`: 132 files (129 probes, the copier, the opener, the README), `auto_merge` null. Commits `d8a495f7` and `a2fa3ad8`. README rows 39–42 at `a2fa3ad8` | REPRODUCED |
 | L31: "CodeQL may flag the probes" | CodeQL check-run on `a2fa3ad8` completed with **failure** at 00:27:51Z: "33 new alerts including 4 high severity security vulnerabilities" | REFUTED by timing (M1) |
 | L32–L33: branch at `d1c66a11…`, parent `0f0f7e0e`; #438 merged 18:52Z | `commits/d1c66a11`: verified, parent `0f0f7e0e`. #438 merged 18:52:00Z | REPRODUCED |
@@ -148,7 +148,7 @@ The rewrite's facts mostly re-derive: every PR state, head, merge SHA and time; 
   - The register's "all seven guards are `ENFORCED`" statement is at L252. L1751 reads "**all six** … *(Seven since …)*", and L1106 reads "its six guards *(seven since ml#1974 …)*".
   - Replacement: "The guard count is stated in `docs/REFERENCE.md` (about L2977) and the register (about L252, L1106, L1751). Update all four."
 - **L3.** L167–L171 list recurrence as a frame-locals consumer.
-  - Recurrence initialises no Sentry: no `sentry` outside its locks and docs at `origin/main`, and `bytes-compare-…-validation.md:113` says "recurrence has no Sentry". What recurrence needs is the service-core release.
+  - Recurrence initializes no Sentry: no `sentry` outside its locks and docs at `origin/main`, and `bytes-compare-…-validation.md:113` says "recurrence has no Sentry". What recurrence needs is the service-core release.
   - Replacement: delete "recurrence `:70`" from the frame-locals list. Change the service-core bullet to "…reaches recurrence only after a service-core release and a move of `juniper-recurrence/requirements.lock:74` (`==0.7.0`); its cap `<0.8.0` (`juniper-recurrence/pyproject.toml:51`) blocks a 0.8.0."
 - **L4.** L58: "This session had begun the consolidation."
   - No draft exists (statuses at 23:41:03Z and 00:29:24Z).

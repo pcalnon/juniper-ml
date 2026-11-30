@@ -64,7 +64,7 @@ The design of record anticipated this and closed it, in `JUNIPER_2026-06-17_JUNI
   via the gate)"; **FR6** — "Clear/reset each selection … → restores the full active set on the
   other side"; **§5.5** — the ✕ on the dataset dropdown *and* "a 'clear model / show all' reset on
   the surface."
-- **§5.6 (D5)** reasons: *"A newly selected option is never incompatible (greyed). A conflict can
+- **§5.6 (D5)** reasons: *"A newly selected option is never incompatible (grayed). A conflict can
   only arise by **changing** an already-set value so the other side is stranded."*
 
 That §5.6 sentence is only true **if a clear exists.** The clear introduces a universal hub node
@@ -121,7 +121,7 @@ assumed. `NOT FOUND` means an explicit grep across the repo returned nothing.
 | **input rank / ndim** | **NO** | **ONLY POST-GENERATION** — `derive_sequence_meta()` (`core/meta.py:102-124`) reads `X_train.ndim == 3` and stamps `DatasetMeta.sequence` / `lookback`; that runs inside `POST /v1/datasets`, i.e. *after* generating the artifact. Pre-generation, rank is inferable only by the unstated convention "the params class has a `lookback` field". |
 | output shape (`n_features`, `n_classes`, `lookback`) | **NO** on the generator list; **YES** on `DatasetMeta` post-generation (`core/models.py:19-83`, returned by `POST /v1/datasets` and `GET /v1/datasets/{id}`) | yes, post-generation |
 | a generator category / family taxonomy | **NOT FOUND** — no Enum, no Literal, no field | family exists only as Python class inheritance (`SyntheticSequenceParams`, `EquitiesSeqParams(EquitiesParams)`) |
-| user-uploaded datasets | **NOT FOUND** — zero hits for `upload`; no dynamic generator registration (`GENERATOR_REGISTRY` is a static module-level dict) | the nearest analogue is the `csv_import` generator reading a server-side path under `Settings.import_dir` |
+| user-uploaded datasets | **NOT FOUND** — zero hits for `upload`; no dynamic generator registration (`GENERATOR_REGISTRY` is a static module-level dict) | the nearest analog is the `csv_import` generator reading a server-side path under `Settings.import_dir` |
 
 **The number that matters most in this whole document:** juniper-data registers **16** generators.
 canopy's `DATASET_TYPES` (`model_registry.py:132-150`) exposes **6**. juniper-data serves **six 3-D
@@ -288,7 +288,7 @@ declaration at the seam that would have caught it.
 
 ### 3.2 Where the compatibility facts SHOULD live
 
-The organising principle, and it is not "put it all in one place":
+The organizing principle, and it is not "put it all in one place":
 
 > **Properties belong to the producer. Requirements belong to the consumer. The predicate belongs to
 > the presenter. The vocabulary belongs to a shared package. The instances never do.**
@@ -338,7 +338,7 @@ separate proposals.
 ## 4. Proposals
 
 Four proposals, distinct in *where the knowledge lives*. P4-A ships without touching another service.
-P4-B and P4-C are cross-service and labelled with their dependency. P4-D is a complement, not a
+P4-B and P4-C are cross-service and labeled with their dependency. P4-D is a complement, not a
 replacement.
 
 ---
@@ -376,7 +376,7 @@ adding a null state.
 model or dataset: still a canopy PR — unchanged, and still wrong at scale. That is the honest cost,
 and it is why P4-A is a *fix*, not an *architecture*.
 
-**Behaviour at scale.** The mechanism is O(1) per selection and independent of N — the snap target is
+**Behavior at scale.** The mechanism is O(1) per selection and independent of N — the snap target is
 `compatible_datasets(model)[0]`, one list comprehension over `DATASET_TYPES`. At 100+ variants it
 still guarantees reachability of every valid pair (proof: the graph becomes connected because *every*
 model is now reachable from *every* state, and each model arrival lands on a compatible dataset).
@@ -447,7 +447,7 @@ variant, implements it alongside). **Resolves OQ-6 → model-primary.** Leaves D
 **Migration path + phasing.** Ships first: fix Defect 2 and Defect 4 (§5) — those are prerequisites,
 not follow-ups. Then G1+G2 (they go red, proving the bug). Then the secondary Select action + notice
 (they go green). Deferred: everything about ownership. **Fully reversible** — one callback Output and
-one button; revert restores today's behaviour exactly.
+one button; revert restores today's behavior exactly.
 
 ---
 
@@ -455,7 +455,7 @@ one button; revert restores today's behaviour exactly.
 
 **CROSS-SERVICE. Dependency: juniper-data must add three fields (or one nested object) to each
 `GET /v1/generators` entry. No canopy release is blocked on it — the composition degrades to today's
-behaviour when the fields are absent.**
+behavior when the fields are absent.**
 
 **One-line mechanism.** Extend the generator payload canopy *already fetches* with the dataset's
 capability contract, and compose it over the local seeds exactly the way
@@ -497,7 +497,7 @@ whoever adds the generator, in the same PR that adds it. Presentation and the pr
 canopy seeds survive as a **named fallback**, not as truth. Model requirements: still canopy's
 `MODELS` — untouched by this proposal (that is P4-C).
 
-**Behaviour at scale.** Adding a dataset becomes a juniper-data-only change; canopy learns about it
+**Behavior at scale.** Adding a dataset becomes a juniper-data-only change; canopy learns about it
 on the next 30 s cache expiry. User-imported datasets are *not* covered by this proposal (they never
 pass through juniper-data) — see P4-D. At 100+ models nothing changes; this proposal is entirely
 about the dataset axis.
@@ -506,14 +506,14 @@ about the dataset axis.
 (`:2731-2735`) and the availability helpers already read that as all-available. For *compatibility*
 the correct degrade is different and better: **fall back to the local seed, not to all-compatible.**
 Canopy therefore never loses a gate it previously had, and never invents one it never had. For a
-generator with no seed and no contract, degrade **fail-open + labelled**: the option is enabled and
+generator with no seed and no contract, degrade **fail-open + labeled**: the option is enabled and
 suffixed "compatibility unverified — dataset service unreachable".
 
 Is fail-open right, and does it contradict anything? **It is right, and it contradicts nothing**:
 `…MODEL-DATASET-SELECTION-DESIGN.md` §5.9/FR9 already ratifies that the UI gate is best-effort and
 "the target model service validates the input shape it receives and **fails closed**"; D5 says
-greying "is a best-effort affordance, **not** the correctness guarantee". Fail-*closed* in the UI is
-the strictly worse option: a down juniper-data would grey every dataset and reproduce the deadlock
+graying "is a best-effort affordance, **not** the correctness guarantee". Fail-*closed* in the UI is
+the strictly worse option: a down juniper-data would gray every dataset and reproduce the deadlock
 platform-wide. The one refinement I would insist on: **fail-open silently is wrong.** Today the
 availability degrade is invisible (`self.logger.debug`, `:2733`). Label the degraded state in the UI,
 because an FR9 fail-closed after a blocking one-shot fit costs the user minutes, not milliseconds.
@@ -565,7 +565,7 @@ duplicate does not fully disappear; it becomes a *declared, tested* duplicate.
   service's actual contract" on the dataset axis.
 - **G6 — offline-parity test.** Assert `gated_dataset_options(m, contracts={})` is byte-identical to
   today's output for every model, so the degrade path is pinned and can never quietly change
-  behaviour when the service is down.
+  behavior when the service is down.
 - **G3** from P4-A still applies and is now *more* valuable: the cascor Literal becomes the third
   party to reconcile.
 - **G1** (reachability) still applies, and must now run against *service-sourced* contracts too — a
@@ -642,7 +642,7 @@ their own repo. FR14 becomes true across repos** — which is the requirement th
 wrote down (`…MODEL-DATASET-SELECTION-DESIGN.md` FR14: "Adding a model/variant for benchmarking is
 registry-only") and which is *false today* the moment the model is served by another service.
 
-**Behaviour at scale.** This is the only proposal that survives the §6 trajectory. At 100+ variants
+**Behavior at scale.** This is the only proposal that survives the §6 trajectory. At 100+ variants
 across several serving services canopy is never edited to learn about a model; a family that ships 30
 benchmark variants ships them in its own repo. The `/v1/capabilities` payload at 200 models is a few
 tens of KB — cache it, ETag it, and page it if it ever matters. It is also the only proposal that
@@ -651,7 +651,7 @@ and discovers its own input width): the service answers from what it actually lo
 
 **When the feed is unavailable.** Layered, and this is where the design needs care:
 `live capabilities → last-known-good cache → local seed → "unverified, all-enabled"`. Only the last
-tier is truly fail-open, and it must be **labelled and time-stamped** ("model list from cache,
+tier is truly fail-open, and it must be **labeled and time-stamped** ("model list from cache,
 2026-09-02 14:11"). Fail-open is consistent with §5.9/FR9 as argued in P4-B, but the stakes are
 higher on the model axis: enabling a model whose service is *down* leads to a training failure, and
 `model_is_trainable()` (`model_registry.py:232-247`) already returns `True` for an unknown key
@@ -689,7 +689,7 @@ worse lie than canopy's honest local copy, because it is now authoritative. Miti
   deliberately non-conforming input for each declared axis and asserts the service rejects it with
   the documented status. Without G8 the endpoint is decoration.
 - **G9 — schema version pin.** `juniper-model-core` version in the capability payload; canopy refuses
-  (and falls back to seed, labelled) on a major mismatch, rather than mis-parsing.
+  (and falls back to seed, labeled) on a major mismatch, rather than mis-parsing.
 - **G1** (reachability) runs against the *live merged* capability set in the stack CI leg — so a new
   model that fragments the graph fails CI before it reaches a user.
 
@@ -701,7 +701,7 @@ recommended end-state, with the sharpening that the shared thing is the schema.
 
 **Migration path + phasing.** Strictly after P4-A and P4-B. Phase 1: `juniper-model-core.capability`
 types + predicate, published, consumed by canopy *only as the type of its existing seeds* (zero
-behaviour change, pure refactor, immediately reversible). Phase 2: recurrence exposes
+behavior change, pure refactor, immediately reversible). Phase 2: recurrence exposes
 `/v1/capabilities` + G8. Phase 3: canopy merges live over seed for recurrence-provided models only;
 cascor stays seeded. Phase 4: cascor. Phase 5: retire the seeds to a genuine fallback. **Every phase
 is independently valuable and independently revertible**; the seeds are never deleted.
@@ -710,7 +710,7 @@ is independently valuable and independently revertible**; the seeds are never de
 
 ### P4-D — Measure, don't declare: derive the contract from the artifact for datasets that have no metadata
 
-**Partly canopy-only (the already-materialised case ships today); the pre-materialisation case is
+**Partly canopy-only (the already-materialized case ships today); the pre-materialization case is
 CROSS-SERVICE. Dependency for the full version: a cheap juniper-data "describe" that returns shapes
 without generating the full artifact.**
 
@@ -740,18 +740,18 @@ fetch, an unregistered generator — compute rank / Δt-presence / task from the
 
 **Where compatibility knowledge lives afterwards.** **Nowhere durable — it is derived.** Owner:
 nobody, which is the point: a measured fact cannot drift from itself. The declared contracts (P4-B)
-remain for the pre-materialisation case; the measured contract is authoritative once the artifact
+remain for the pre-materialization case; the measured contract is authoritative once the artifact
 exists, and a **disagreement between them is a first-class alert** (see G10) — that is the sharpest
 drift detector in this whole document, because it compares a claim to a measurement rather than one
 claim to another claim.
 
-**Behaviour at scale.** This is the only proposal that is *correct* for user-imported datasets of
+**Behavior at scale.** This is the only proposal that is *correct* for user-imported datasets of
 unknown rank, and it is the only one whose correctness is independent of the number of models,
 datasets and services. Cost is O(1) per install and canopy already pays it.
 
 **When the feed is unavailable.** Mostly not applicable — measurement is local. For the
-pre-materialisation `describe` call: fall back to the declared contract, then to the seed, then to
-optimistic-and-labelled. Never fail closed.
+pre-materialization `describe` call: fall back to the declared contract, then to the seed, then to
+optimistic-and-labeled. Never fail closed.
 
 **Strengths.** Kills fact-location 6's redundancy by making it the *authority* instead of an orphan.
 Turns the imported-dataset fail-open path from a blind spot into a measured answer. Provides the
@@ -762,7 +762,7 @@ claim-vs-measurement check nothing else can.
 sample is a heuristic, not a proof.
 
 **Risks.** A measured contract that disagrees with a declared one will, sooner or later, be *right*
-while the UI has already greyed the option — so the alert (G10) must be an alert, not a silent
+while the UI has already grayed the option — so the alert (G10) must be an alert, not a silent
 override.
 
 **Guardrails.**
@@ -779,7 +779,7 @@ provides for: "A new distinguishing property is one field on both specs + one cl
 Does not resolve OQ-6.
 
 **Migration path + phasing.** Phase 1 (canopy-only, ships now): extract `derive_dataset_contract`
-from `demo_mode.py:1936-2030` and use it for the *imported* dataset path only — no behaviour change
+from `demo_mode.py:1936-2030` and use it for the *imported* dataset path only — no behavior change
 for registered generators, fully reversible. Phase 2: G10 as a warning. Phase 3 (cross-service):
 `describe`. **I would not schedule Phase 3 until P4-B has shipped**, because a declared contract is
 the cheaper source for a registered generator.
@@ -801,13 +801,13 @@ dcc.Dropdown(id="restart-ds-type", options=gated_dataset_options(DEFAULT_MODEL_K
 Assessment, as requested:
 
 1. **The options are frozen at import time against `cascor`.** `restart-ds-type` appears as an
-   `Output` exactly once — `:5268`, for **`value`** — and never for `options`. There is no analogue
+   `Output` exactly once — `:5268`, for **`value`** — and never for `options`. There is no analog
    of `gate_dataset_options` (`:2603-2613`) for this control. So for any non-cascor model the restart
-   modal's greying is *wrong*, not merely stale.
+   modal's graying is *wrong*, not merely stale.
 2. **It has no availability gate at all.** The sidebar composes
    `apply_availability_gate(gated_dataset_options(...), self._fetch_generators())` (`:2702`); the
    restart modal composes nothing. A generator juniper-data cannot serve is selectable here and
-   greyed there — two controls for the same fact giving opposite answers in the same page.
+   grayed there — two controls for the same fact giving opposite answers in the same page.
 3. **It can be populated with a value that its own options disable.** `open_restart_confirm_modal`
    (`:5284-5294`) seeds `restart-ds-type.value` from `nn-dataset-type-dropdown.value`. Once
    `(equities_seq, recurrence)` is reachable, the restart modal opens showing a value that its own
@@ -873,7 +873,7 @@ the default preconditions those two steps are mutually impossible, and nobody no
 marked `N-A (no recurrence service)` and has never been executed. Meanwhile
 `src/tests/regression/test_model_picker.py:88-96` asserts the dataset snap for `model_key="recurrence"`
 and passes — while testing a transition the UI cannot produce. **Both are vacuous-pass instances**:
-green machinery, no covered behaviour. Guardrails G1 and G2 close them.
+green machinery, no covered behavior. Guardrails G1 and G2 close them.
 
 ### Defect 6 — canopy and juniper-data disagree about what `equities_seq` *is*, and canopy's answer is the one that keeps the feature alive
 
@@ -974,5 +974,5 @@ names the consequence* — `Select — switches dataset to Equities (sequence)` 
 notice §5.6 requires and neither surface renders today. That converts the system's inference into the
 user's informed intent, which is what D4 was actually protecting. If the reviewer still prefers the
 ✕, the honest resolution is to ship both: the secondary action for reachability now, and D4's clear
-as a follow-up once a null-dataset state is properly modelled — and to say so in the decision record
+as a follow-up once a null-dataset state is properly modeled — and to say so in the decision record
 rather than letting D4 remain ratified-but-unimplemented for a third release.

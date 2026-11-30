@@ -18,9 +18,18 @@ The Overtoad's rulings for this sweep (2026-11-29, answering the request of 2026
   * "cancelled": converted in prose, kept wherever it is a literal value (GitHub Actions' status is "cancelled");
   * headings: converted, and every link to a moved anchor rewritten in the same change;
   * delivery: several PRs by area, each regenerated from current main just before upload.
+Later the same day, answering part 3's reviews:
+  * pinned documents, whose exact bytes another record pins (a SHA256SUMS file, an archive script's pin table, a
+    sha256 a report quotes as what it read), stay byte-identical (--pinned names them:
+    util/ad-hoc/2026-11-29_british_spelling_sweep_pinned.tsv; apply refuses to change a hash-pinned file it omits);
+  * agent findings saved as .txt are documents too (--plain-text names each);
+  * verbatim archives of agents' messages convert, as any document written in this repository does;
+  * quotations: keep only a verbatim quotation of code (never its comments or docstrings), of a paper, or of a
+    GitHub title; convert every other one, another repository's documents included.
 
 Scope is chosen explicitly, as the Overtoad's 2026-10-26 ruling on counting scripts requires: the files are the
-TRACKED Markdown files that `git ls-files` lists, so the gitignored tmp/ directory is excluded by construction, and
+TRACKED Markdown files that `git ls-files` lists (and each tracked .txt document --plain-text names), so the
+gitignored tmp/ directory is excluded by construction, and
 any path under tmp/ is refused by name as well. Tracked SYMLINKS are skipped (CLAUDE.md is a link to AGENTS.md, and
 nine notes/legacy/ links dangle), so no text is counted twice and no link target is rewritten through a link.
 Untracked files and sibling worktrees are never written; a --sibling-root checkout is only read.
@@ -44,10 +53,11 @@ quotations:
   fence, indented, frontmatter, code, url,  -- EXCLUDED: never converted (fenced and indented code, code spans and
   html, identifier, name                       <code>/<pre> content, link targets, tags and HTML comments, YAML front
                                                matter, paths, identifiers, slugs and code literals, proper names)
-  quoted       -- inside "...", “...”, '...' or ‘...’: KEPT until decided. A quotation whose text a source holds
-                  verbatim (juniper-ml's tracked non-Markdown files, notes/releases/, papers/ and every --sibling-root
-                  checkout, none of their util/ad-hoc/ scripts) is kept and names that source; any other is UNDECIDED
-                  until a --decisions row keeps or converts it
+  quoted       -- inside "...", “...”, '...' or ‘...’: KEPT until decided, and every one is UNDECIDED until a
+                  --decisions row keeps or converts it. A quotation whose text a code file holds verbatim
+                  (juniper-ml's tracked non-Markdown files and every --sibling-root checkout, none of their util/ad-hoc/
+                  scripts) names that file; weaker evidence (verbatim only in Markdown, or a string literal) is a hint.
+                  Only code itself keeps, never a comment or docstring, so only a reader can settle it
   heading      -- converted; its anchor moves, so links to it are rewritten
   word-review  -- a REVIEW_WORDS word, or a NAME_PRONE word capitalized mid-sentence: converted only by its rule;
                   a hit no rule decides is UNDECIDED
@@ -55,17 +65,20 @@ quotations:
 
 Usage:
     python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py scan   --gb-dict PATH --out DIR [--include P ...]
-                                             [--decisions TSV] [--sibling-root DIR ...]
+                                             [--decisions TSV] [--sibling-root DIR ...] [--pinned TSV]
+                                             [--plain-text PATH ...]
     python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py apply  --gb-dict PATH --out DIR --include P [...]
-                                             [--decisions TSV] [--sibling-root DIR ...] [--dry-run] [--require-decided]
+                                             [--decisions TSV] [--sibling-root DIR ...] [--pinned TSV]
+                                             [--plain-text PATH ...] [--dry-run] [--require-decided]
     python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py verify --gb-dict PATH [--base REF]
     python3 util/ad-hoc/2026-11-28_british_spelling_sweep.py decide --review DIR/review.tsv --picks TSV --decisions TSV
 
 `--include` takes path prefixes (`docs/`, `notes/`, `README.md`); a file is in scope when its path equals or starts
 with one, and never when it is under ALWAYS_EXCLUDED. `apply` writes DIR/changes.tsv (every conversion),
-DIR/review.tsv (every hit a reader must check: quoted, word-review, ALL-CAPS, names, slugs, indented code, HTML
-comments, and fenced lines whose fence names no language or a prose one, with the decision taken, why, and the
-quotation or note), DIR/anchors.tsv (moved anchors, and every link to
+DIR/review.tsv (every hit a reader must check: quoted, word-review, ALL-CAPS, names, slugs, indented and fenced code
+(a fence's comments and docstrings are prose, and a prose fence may hold juniper-ml prose), HTML comments, with the
+decision taken, why, and the quotation or note), DIR/pinned.tsv (each pinned document, left as it is),
+DIR/anchors.tsv (moved anchors, and every link to
 one with what was done to it), and DIR/manifest.tsv (sha256 of each changed file before and after). A --decisions TSV
 (columns: path, line_key, word, occurrence, decision, reason; decision `convert` or `keep`) overrides the rule-based
 decision for one hit. line_key hashes the line with every mapped word in its American form, and occurrence counts
@@ -73,10 +86,11 @@ both spellings, so a decision survives the line moving AND the sweep converting 
 scan's hits.tsv prints both for every hit. The decisions this sweep took are kept in
 util/ad-hoc/2026-11-28_british_spelling_sweep_decisions.tsv. `verify` proves the working tree's diff against a base
 holds nothing but mapped respellings.
-Exit 0 on success; 1 when `apply` finds a link to a moved anchor it may not rewrite (in notes/releases/ or papers/, or
-in a tracked non-Markdown file), a --decisions row for an in-scope file that matches no hit (a stale keep would
-otherwise fall back to its default), or, with --require-decided, an UNDECIDED hit; or when `verify` finds an
-unexplained change; 2 on a usage error.
+Exit 0 on success; 1 when `apply` finds a link to a moved anchor it may not rewrite (in notes/releases/, papers/ or a
+pinned document, or in a tracked non-Markdown file), a --decisions row for an in-scope file that matches no hit (a
+stale keep would otherwise fall back to its default), a file it would change whose sha256 another tracked file
+records and --pinned does not name, or, with --require-decided, an UNDECIDED hit (and then it writes nothing); or
+when `verify` finds an unexplained change; 2 on a usage error.
 
 Holes closed on 2026-11-29, found by part 1's second reviewer (each one's real instances are listed in
 prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_american-spelling-sweep-part-1-landed-tool-holes-and-parts-2-4-next.md):
@@ -101,7 +115,27 @@ opener 4 or more spaces in from its item during a paragraph (continuation text, 
 outdented from its item (it ends the item's fence), a `> ```` line inside an unquoted fence (fence text), and
 indented code after an HTML block. Still open: weak identifier signals (a typed `--` dash, L2-regularised,
 here.Behaviour) keep prose, with no instance in any area on 2026-11-29; and notes/requirements/id_assignments.yaml
-keeps "catalogue" and "catalogued" where its Markdown views now read "catalog" and "cataloged" (data; an owner's call).
+keeps "catalogue" and "catalogued" where its Markdown views now read "catalog" and "cataloged" (data; the Overtoad ruled
+on 2026-11-29 that it be fixed, which the sweep's closing rescan does).
+
+Closed after part 3's two reviews (2026-11-29), with the rulings above: pinned documents left byte-identical, and a
+hash-pinned one --pinned omits refused (load_pinned, hash_pins); .txt documents (--plain-text); a code file's copy of
+a quotation no longer keeps it, since only code itself keeps and a comment or docstring converts; literal_cancel
+reading a whole list (value_list), so a list with a member that is no conclusion value ("cancelled, skipped, or
+died", the Overtoad's own example of prose), a plain list of English state words, or a field word used as English
+("as a result") is prose; every fence hit listed for a reader, JSON fences marked as holding prose; and apply writing
+nothing when the run fails. After part 3's third review: hash_pins reads a pin of 8 or more hex digits in either case
+("brief cb99a4a6") and four digest forms (pin_digests: an archiver may pin read_text()[:-1]), which found two pinned
+reports and two pinned handoffs the 12-digit search missed; a --pinned row naming no tracked file fails the run, and
+verify --pinned fails when a pinned file changed; an ALL-CAPS CANCELLED is a reader's (GitHub's GraphQL state, or
+emphasis in prose); match_case carries a mixed case letter by letter (UNinitialised -> UNinitialized). Still open from
+that review, and changing no decision in any area on 2026-11-29 (a census of each shape's candidates found every one
+read right): a list walk that crosses into a neighboring clause holding success, failure or neutral ("After a failure,
+cancelled jobs ..." keeps), "status" or "conclusion" used as an English noun before the word, and tallies written
+"cancelled: 3", "cancelled=3" or "cancelled (3)", which convert; a --plain-text document is laid out as Markdown, so a
+"| claim:" line reads as a table row (six hits sit on such lines in part 3's findings files, each the noun or a path
+"analyses", kept either way); and agent-written .json and .txt files under reports/ count as code sources, so a hint
+may say "verbatim in code" of one.
 """
 
 from __future__ import annotations
@@ -203,8 +237,9 @@ REVIEW = ("quoted", "heading", "word-review")
 UNDECIDED = "UNDECIDED"
 # A fence whose info string names no language, or names prose, may hold juniper-ml's own writing (a handoff's
 # paste-ready goal, replacement text a review proposed, an annotation): its hits stay excluded, but review.tsv lists
-# them so a reader decides each one (a --decisions row converts it), as part 2 did for four such blocks in notes/.
-PROSE_FENCE_INFOS = frozenset({"", "text", "txt", "plain", "plaintext", "markdown", "md", "none"})
+# them so a reader decides each one (a --decisions row converts it), as part 2 did for four such blocks in notes/. A
+# JSON fence counts too: an agent's verdict, archived as JSON, is prose in its string values (part 3's review).
+PROSE_FENCE_INFOS = frozenset({"", "text", "txt", "plain", "plaintext", "markdown", "md", "none", "json", "jsonc"})
 
 BQ_PREFIX_RE = re.compile(r"^(?:[ ]{0,3}>[ ]?)+")
 BQ_ONE_RE = re.compile(r"[ ]{0,3}>[ ]?")  # .match(): one blockquote marker
@@ -296,11 +331,18 @@ ANALYSES_NOUN_PREV = {"the", "these", "those", "two", "three", "four", "five", "
 # GitHub Actions' run and job conclusion values: "cancelled" in a list of these is the literal (literal_cancel).
 CONCLUSION_VALUES = "success|failure|cancelled|canceled|timed_out|startup_failure|skipped|neutral|action_required|stale|in_progress|queued|completed|waiting|pending|requested"
 _VALUE_WRAP = "[`'\"*_]*"
-_VALUE_SEP = r"(?:,|/|\||\bor\b|\band\b|\bnor\b)"
-_VALUE_COUNT = r"(?:\d[\d,]*\s+)?"  # a tally: "16 success / 5 neutral / 3 cancelled / 1 failure"
-CANCEL_AFTER_VALUE_RE = re.compile(r"\b(?:" + CONCLUSION_VALUES + ")" + _VALUE_WRAP + r"\s*(?:" + _VALUE_SEP + r"\s*)+" + _VALUE_WRAP + _VALUE_COUNT + _VALUE_WRAP + r"\Z", re.I)
-CANCEL_BEFORE_VALUE_RE = re.compile(r"\A" + _VALUE_WRAP + r"\s*(?:" + _VALUE_SEP + r"\s*)+" + _VALUE_WRAP + _VALUE_COUNT + _VALUE_WRAP + r"(?:" + CONCLUSION_VALUES + r")\b", re.I)
-CANCEL_FIELD_RE = re.compile(r"(conclusion|status|state|result|outcome)\s*(=|:|==|is|in|∈)?\s*[`'\"{(\[]?\s*$")
+CONCLUSION_WORDS = frozenset(CONCLUSION_VALUES.split("|"))
+# A plain list ("a pending, cancelled or stale review") is English, not GitHub's values: it reads as values only with
+# a slash or pipe, a count, a quoted or snake_case member, or one of these, which prose rarely lists beside cancelled.
+STRONG_CONCLUSION_WORDS = frozenset({"success", "failure", "neutral", "timed_out", "startup_failure", "action_required", "in_progress"})
+# One step of a list, walked out from the word (value_list): the separators, a count, and the next member.
+_LIST_SEPS = r"(?:\s*(?:,|/|\||\bor\b|\band\b|\bnor\b)\s*)+"
+_TABLE_LIST_SEPS = r"(?:\s*(?:,|/|\bor\b|\band\b|\bnor\b)\s*)+"  # in a table row a pipe bounds a cell, not a list
+LIST_NEXT_RES = tuple(re.compile("(" + _VALUE_WRAP + seps + _VALUE_WRAP + r")(\d[\d,]*\s+)?" + _VALUE_WRAP + r"([A-Za-z_]+)" + _VALUE_WRAP) for seps in (_LIST_SEPS, _TABLE_LIST_SEPS))  # .match()
+LIST_PREV_RES = tuple(re.compile(_VALUE_WRAP + r"([A-Za-z_]+)" + _VALUE_WRAP + "(" + seps + _VALUE_WRAP + r")(\d[\d,]*\s+)?" + _VALUE_WRAP + r"\Z") for seps in (_LIST_SEPS, _TABLE_LIST_SEPS))  # .search()
+# A status field just before the word. "conclusion" and "status" are field names alone; "state", "result" and
+# "outcome" are ordinary English words, so they count only with an operator ("as a result cancelled runs" is prose).
+CANCEL_FIELD_RE = re.compile(r"(?:\b(?:conclusion|status)\s*(?:=|:|==|is|in|∈)?|\b(?:state|result|outcome)\s*(?:=|:|==|is|in|∈))\s*[`'\"{(\[]?\s*$")
 
 # Where a quotation's source text may sit (Corpus): text files only, a bounded size, no VCS, dependency or temp trees.
 SOURCE_SUFFIXES = frozenset(".py .pyi .bash .sh .zsh .yaml .yml .toml .json .txt .md .markdown .rst .cfg .ini .conf .js .mjs .ts .tsx .jsx .html .css .sql .j2 .jinja .tpl .service .timer .example".split())
@@ -312,6 +354,10 @@ MAX_SOURCE_BYTES = 2_000_000
 SOURCE_DROP_RE = re.compile(r"[*`]+")
 WHITESPACE_RE = re.compile(r"\s+")
 COMMENT_MARKER_RE = re.compile(r"^[ \t]*(?:#+|//+)[ \t]?", re.M)
+# A whole run of 8 to 64 hex digits, either case, that may be (a prefix of) a sha256 a record pins a document by
+# (hash_pins): reports quote prefixes as short as 8 digits ("brief cb99a4a6").
+HEX_RUN_RE = re.compile(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{8,64}(?![0-9A-Fa-f])")
+PIN_HOLDER_MAX_BYTES = 20_000_000
 
 # One mapped word: line index and column, the word and its American form, its context, a detail (a quotation's text,
 # or why it is excluded), its block and its offset there, and (quoted only) the block text before and after the
@@ -432,11 +478,13 @@ def path_like(chunk: str) -> bool:
 
 
 def match_case(template: str, word: str) -> str:
+    """`word` in the case of `template`: ALL-CAPS, Capitalized or lowercase, and a mixed case carried across letter by
+    letter (UNinitialised -> UNinitialized), since a respelling changes only the word's end."""
     if template.isupper() and len(template) > 1:
         return word.upper()
-    if template[:1].isupper():
-        return word[:1].upper() + word[1:]
-    return word
+    if template[1:].islower() or len(template) < 2:
+        return word[:1].upper() + word[1:] if template[:1].isupper() else word
+    return "".join(c.upper() if i < len(template) and template[i].isupper() else c for i, c in enumerate(word))
 
 
 CAPS_LABEL_RE = re.compile(r"[A-Z0-9]+(?:[-_][A-Z0-9]+)+")
@@ -1120,20 +1168,57 @@ def classify_lines(lines: list[str], mapping: dict[str, str], corpus: Corpus | N
             yield Hit(idx, start, word, match_case(word, american), ctx, detail, para, off + start, around)
 
 
+def value_list(line: str, start: int, end: int, table: bool = False) -> tuple[list[str], bool]:
+    """The list the word at [start, end) sits in, walked out over separators (comma, slash, pipe, or, and, nor) both
+    ways: (the other members, whether the list is marked as notation: a slash or pipe, a count, or a quoted member).
+    A list keeps one kind of separator, slashes and pipes or words and commas, so a change of kind ends it: in
+    "**16 success / 1 failure**, the rest" the comma starts the sentence again. In a table row a pipe bounds the
+    cell, so it ends the list there."""
+    nxt, prev = LIST_NEXT_RES[table], LIST_PREV_RES[table]
+    members, marked, kind = [], False, None
+
+    def step_kind(sep: str) -> str:
+        return "slash" if ("/" in sep or "|" in sep) else "word"
+
+    pos = end
+    while len(members) < 12 and (m := nxt.match(line, pos)) is not None:
+        if kind is not None and step_kind(m.group(1)) != kind:
+            break
+        kind = step_kind(m.group(1))
+        members.append(m.group(3))
+        marked = marked or bool(m.group(2)) or any(c in m.group(0) for c in "/|`'\"")
+        pos = m.end()
+    pos = start
+    while len(members) < 24:
+        window = line[max(0, pos - 96):pos]
+        m = prev.search(window)
+        if m is None or (kind is not None and step_kind(m.group(2)) != kind):
+            break
+        kind = step_kind(m.group(2))
+        members.append(m.group(1))
+        marked = marked or bool(m.group(3)) or any(c in m.group(0) for c in "/|`'\"")
+        pos = pos - len(window) + m.start(1)
+    return members, marked
+
+
 def literal_cancel(line: str, start: int, word: str) -> bool:
-    """A 'cancelled' that names GitHub's status value rather than describing an event: ALL-CAPS; right after a status
-    field ("conclusion: cancelled"); in a list of conclusion values ("a failure, cancelled, timed_out or
-    startup_failure run", "success/failure/cancelled"); in a value set {success, failure, cancelled}; or alone, and
-    lowercase, in a table cell. A word merely NEAR a status value ("diagnose the failure (cancelled deploy, ...") is
-    prose. `line` may be a whole block, so a list or a set that wraps is read whole."""
-    if word.isupper() and len(word) > 1:
-        return True
+    """A lowercase 'cancelled' that names GitHub's status value rather than describing an event (an ALL-CAPS one is a
+    reader's to judge: rule_decision): right after a status field ("conclusion: cancelled"); in a list of conclusion
+    values marked as notation ("a failure, cancelled,
+    timed_out or startup_failure run", "success/failure/cancelled", "46 success / 1 cancelled"); in a value set
+    {success, failure, cancelled}; or alone, and lowercase, in a table cell. A word merely NEAR a status value
+    ("diagnose the failure (cancelled deploy, ..."), or in a list with a member that is no conclusion value ("runs
+    that were cancelled, skipped, or died", the Overtoad's own example of prose) or with no mark of notation ("a
+    pending, cancelled or stale review"), is prose. `line` may be a whole block, so a list or a set that wraps is
+    read whole."""
     before = line[max(0, start - 64):start]
-    after = line[start + len(word):start + len(word) + 64]
     if CANCEL_FIELD_RE.search(before.lower()):
         return True
-    if CANCEL_AFTER_VALUE_RE.search(before) or CANCEL_BEFORE_VALUE_RE.search(after):
-        return True  # listed beside another conclusion value
+    row_start = line.rfind("\n", 0, start) + 1
+    members, marked = value_list(line, start, start + len(word), table=line[row_start:].lstrip().startswith("|"))
+    if members and all(m.lower() in CONCLUSION_WORDS for m in members):
+        if marked or any("_" in m.strip("_") or m.lower() in STRONG_CONCLUSION_WORDS for m in members):
+            return True  # listed among conclusion values, as notation
     left_brace, right_brace = line.rfind("{", 0, start), line.find("}", start)
     if left_brace != -1 and right_brace != -1 and "}" not in line[left_brace:start] and "{" not in line[start:right_brace] and right_brace - left_brace < 160:
         return True  # a member of a value set such as {success, failure, cancelled}
@@ -1171,16 +1256,19 @@ def rule_decision(ctx: str, word: str, line: str, start: int, para: str | None =
     """('convert' | 'keep', reason) from the rules, before any --decisions override. `para` and `para_start` are the
     word's block and its offset there (by default the line itself); `source` names the code file a quoted hit's text
     sits in verbatim, and `hint` what weaker evidence was found (Corpus.find). A reason that starts with UNDECIDED is
-    a keep no rule settled."""
+    a keep no rule settled. No quotation is kept by a rule: only a verbatim quotation of code (never its comments or
+    docstrings), of a paper or of a GitHub title keeps, and only a reader can tell code from a comment."""
     w = word.lower()
     text, pos = (line, start) if para is None else (para, para_start)
     if ctx in EXCLUDED:
         return "keep", f"excluded: {ctx}"
     if ctx == "quoted":
         if source:
-            return "keep", f"verbatim quotation of {source}"
-        return "keep", f"{UNDECIDED}: inside quotation marks; keep a verbatim quotation, convert any other (--decisions){'; ' + hint if hint else ''}"
+            return "keep", f"{UNDECIDED}: verbatim in code ({source}); keep it only if it quotes code itself, never a comment or docstring (--decisions)"
+        return "keep", f"{UNDECIDED}: inside quotation marks; keep a verbatim quotation of code, a paper or a GitHub title, convert any other (--decisions){'; ' + hint if hint else ''}"
     if w in CANCEL_WORDS:
+        if word.isupper() and len(word) > 1:
+            return "keep", f"{UNDECIDED}: ALL-CAPS {word}: GitHub's GraphQL state (CANCELLED), or emphasis in prose? Read it (--decisions)"
         if literal_cancel(text, pos, word):
             return "keep", "literal status value (the Overtoad's ruling: keep literals)"
         return "convert", "prose (the Overtoad's ruling: convert prose)"
@@ -1314,6 +1402,85 @@ def sibling_target(target: str) -> str | None:
     return None
 
 
+def load_pinned(path: Path | None) -> dict[str, str]:
+    """{path: what pins its bytes} from a --pinned TSV (columns: path, pinned_by). A pinned document stays
+    byte-identical (the Overtoad's ruling of 2026-11-29): its exact bytes are recorded elsewhere, and converting it
+    would break the record."""
+    if path is None:
+        return {}
+    pinned = {}
+    with path.open(encoding="utf-8") as fh:
+        for raw in fh:
+            if not raw.strip() or raw.startswith("#") or raw.startswith("path\t"):
+                continue
+            cols = raw.rstrip("\n").split("\t")
+            if len(cols) < 2 or not cols[1].strip():
+                raise SystemExit(f"ERROR: bad pinned row: {raw!r}")
+            pinned[cols[0]] = cols[1]
+    return pinned
+
+
+def pin_digests(text: str) -> set[str]:
+    """The sha256 digests a record may pin a document by: its text as it stands; without its final newline, or
+    without every trailing newline (an archiver that pins `read_text()[:-1]`); and its body after a first-line HTML
+    comment (an archive header), bare and stripped of trailing newlines."""
+    forms = {text, text[:-1] if text.endswith("\n") else text, text.rstrip("\n")}
+    first, _, rest = text.partition("\n")
+    if first.startswith("<!--") and first.rstrip().endswith("-->"):
+        body = rest.lstrip("\n")
+        forms |= {body, body.rstrip("\n")}
+    return {sha(form) for form in forms}
+
+
+def hash_pins(repo: Path, texts: dict[str, str]) -> dict[str, list[str]]:
+    """{path: the tracked files that record a sha256 of its text (pin_digests), in full or as a prefix of 8 or more
+    hex digits in either case}, for the paths of `texts` some other file pins: a SHA256SUMS line, an archive script's
+    pin table, a hash a report quotes as what it read ("brief cb99a4a6"). Every tracked text file up to
+    PIN_HOLDER_MAX_BYTES is read, except those under a tmp/ directory."""
+    by_prefix: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
+    for path, text in texts.items():
+        for digest in pin_digests(text):
+            by_prefix[digest[:8]].append((path, digest))
+    holders: dict[str, set] = collections.defaultdict(set)
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=repo, check=True, capture_output=True).stdout
+    for name in out.decode("utf-8").split("\0"):
+        p = repo / name
+        if not name or "tmp" in name.split("/")[:-1] or p.is_symlink() or not p.is_file():
+            continue
+        try:
+            if p.stat().st_size > PIN_HOLDER_MAX_BYTES:
+                continue
+            data = p.read_bytes()
+        except OSError:
+            continue
+        if b"\0" in data[:8192]:
+            continue
+        for m in HEX_RUN_RE.finditer(data.decode("utf-8", errors="replace")):
+            run = m.group(0).lower()
+            for path, digest in by_prefix.get(run[:8], ()):
+                if path != name and digest.startswith(run):
+                    holders[path].add(name)
+    return {path: sorted(names) for path, names in holders.items()}
+
+
+def tracked_plain_texts(repo: Path, names) -> list[str]:
+    """The named tracked plain-text documents (--plain-text), checked: each must be a tracked regular file outside
+    any tmp/ directory. The sweep reads Markdown only unless a document is named here (an agent's findings saved as
+    .txt because the harness refuses a subagent's .md write)."""
+    if not names:
+        return []
+    out = subprocess.run(["git", "ls-files", "-s", "-z", "--", *names], cwd=repo, check=True, capture_output=True).stdout
+    found = {}
+    for entry in out.decode("utf-8").split("\0"):
+        if entry:
+            meta, path = entry.split("\t", 1)
+            found[path] = meta.split(" ")[0]
+    for name in names:
+        if found.get(name) not in ("100644", "100755") or "tmp" in name.split("/")[:-1]:
+            raise SystemExit(f"ERROR: --plain-text {name}: not a tracked regular file outside tmp/")
+    return list(names)
+
+
 def load_decisions(path: Path | None) -> dict[tuple[str, str, str, int], tuple[str, str]]:
     if path is None:
         return {}
@@ -1374,12 +1541,16 @@ def decide(review_path: Path, picks_path: Path, decisions_path: Path) -> int:
     return 0
 
 
-def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_path: Path | None, dry_run: bool, sibling_roots=(), require_decided: bool = False) -> int:
+def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_path: Path | None, dry_run: bool, sibling_roots=(), require_decided: bool = False, pinned_path: Path | None = None, plain_texts=()) -> int:
     mapping = load_mapping(gb_dict)
     decisions = load_decisions(decisions_path)
+    pinned = load_pinned(pinned_path)
     used = set()
     files, _links = tracked_markdown(repo)
-    scope = [p for p in files if in_scope(p, includes)]
+    documents = files + [p for p in tracked_plain_texts(repo, plain_texts) if p not in files]
+    scope = [p for p in documents if in_scope(p, includes)]
+    tracked_all = set(subprocess.run(["git", "ls-files", "-z"], cwd=repo, check=True, capture_output=True).stdout.decode("utf-8").split("\0"))
+    stale_pins = sorted(p for p in pinned if p not in tracked_all)  # a mistyped row would silently pin nothing
     originals: dict[str, str] = {}
     for path in scope:
         with (repo / path).open(encoding="utf-8", newline="") as fh:
@@ -1390,9 +1561,15 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
     undecided = []
     sources: dict = {}
     new_texts: dict[str, str] = {}
+    befores: dict[str, str] = {}  # each file apply would change, as it stands (hash_pins reads them)
+    withheld = []  # (pinned path, hits the rules would convert, what pins it)
     for path in scope:
         text = originals[path]
         lines = text.split("\n")
+        if path in pinned:
+            would = sum(1 for h in classify_lines(lines, mapping) if rule_decision(h.ctx, h.word, lines[h.idx], h.start, h.para, h.para_start)[0] == "convert")
+            withheld.append((path, would, pinned[path]))
+            continue  # byte-identical: neither converted nor reviewed, and none of its hits is UNDECIDED
         new_lines = list(lines)
         per_line: dict[int, list] = collections.defaultdict(list)
         for hit in classify_lines(lines, mapping, corpus):
@@ -1408,9 +1585,10 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
             caps = len(word) > 1 and word.isupper() and ctx not in EXCLUDED
             if caps and decision == "convert":
                 reason = f"{reason}; ALL-CAPS ({'code also uses ' + word if word in literals else 'not in code'})"
-            listed = (caps or ctx in ("quoted", "word-review", "indented", "name") or (word.lower() in REVIEW_WORDS and ctx not in EXCLUDED)
-                      or (ctx == "html" and hit.detail == "HTML comment") or (ctx in ("identifier", "prose") and hit.detail)
-                      or (ctx == "fence" and prose_fence(hit.detail)))
+            listed = (caps or ctx in ("quoted", "word-review", "indented", "name", "fence") or (word.lower() in REVIEW_WORDS and ctx not in EXCLUDED)
+                      or (ctx == "html" and hit.detail == "HTML comment") or (ctx in ("identifier", "prose") and hit.detail))
+            if ctx == "fence" and key not in decisions:
+                reason = f"{reason} ({'a prose fence: it may hold juniper-ml prose' if prose_fence(hit.detail) else 'code: only its comments and docstrings are prose'})"
             if listed:
                 reviews.append((path, idx + 1, key[1], word, key[3], american, ctx, decision, reason, lines[idx].strip()[:240], hit.detail[:300].replace("\n", " ").replace("\t", " ")))
             if decision == "convert":
@@ -1427,6 +1605,7 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
                 if a_old != a_new:
                     moved[(path, a_old)] = a_new
             new_texts[path] = "\n".join(new_lines)
+            befores[path] = text
             manifest.append((path, sha(text), sha(new_texts[path]), len([c for c in changes if c[0] == path])))
 
     # Rewrite every link that names a moved anchor, in any tracked Markdown file but the protected ones: inline,
@@ -1447,8 +1626,8 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
             for a, b, resolved, anchor, status in refs:
                 new = moved[(resolved, anchor)]
                 where = src_layout.ctx[src.count("\n", 0, a)]
-                if path.startswith(ALWAYS_EXCLUDED):
-                    link_rows.append((path, resolved, anchor, new, "PROTECTED: may not be edited; not rewritten"))
+                if path.startswith(ALWAYS_EXCLUDED) or path in pinned:
+                    link_rows.append((path, resolved, anchor, new, f"{'PINNED' if path in pinned else 'PROTECTED'}: may not be edited; not rewritten"))
                     refused.append(path)
                 elif status != "local":
                     link_rows.append((path, resolved, anchor, new, f"{status}: left as is"))
@@ -1463,6 +1642,7 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
                 if path not in new_texts:
                     with (repo / path).open(encoding="utf-8", newline="") as fh:
                         before = fh.read()
+                    befores[path] = before
                     manifest.append((path, sha(before), sha(fixed), 0))
                 else:
                     manifest = [(p, b, sha(fixed) if p == path else a, n) for p, b, a, n in manifest]
@@ -1498,9 +1678,20 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
         fh.write("path\tsha256_before\tsha256_after\tconversions\n")
         for row in sorted(manifest):
             fh.write("\t".join(str(c) for c in row) + "\n")
-    # A decision for a file outside this run's scope is another part's business, not a stale row.
-    unused = [k for k in decisions if k not in used and in_scope(k[0], includes)]
-    if not dry_run:
+    # A file apply would change whose bytes another tracked file pins, and that --pinned does not name, fails the run:
+    # converting it would break the record silently.
+    unlisted = hash_pins(repo, befores)
+    with (out / "pinned.tsv").open("w", encoding="utf-8") as fh:
+        fh.write("path\twould_convert\tpinned_by\n")
+        for row in sorted(withheld):
+            fh.write("\t".join(str(c) for c in row) + "\n")
+        for path, names in sorted(unlisted.items()):
+            fh.write(f"{path}\tUNLISTED\t{' '.join(names)}\n")
+    # A decision for a file outside this run's scope is another part's business, not a stale row; nor is one for a
+    # pinned file, which is left as it is.
+    unused = [k for k in decisions if k not in used and in_scope(k[0], includes) and k[0] not in pinned]
+    failing = bool(refused or unused or unlisted or stale_pins or (require_decided and undecided))
+    if not dry_run and not failing:
         for path, text in new_texts.items():
             with (repo / path).open("w", encoding="utf-8", newline="") as fh:
                 fh.write(text)
@@ -1512,6 +1703,11 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
     print(f"anchors moved {len(moved)}; links rewritten {sum(1 for r in link_rows if r[4].startswith('rewritten'))}; links refused {len(refused)}; links left as is {sum(1 for r in link_rows if 'left as is' in r[4] or 'SIBLING' in r[4])}")
     print(f"ALL-CAPS words that code also uses (kept only inside a joined label, KNOWN_CODE_PHRASES or KNOWN_CODE_WORDS): {sorted(literals) or 'none'}")
     print(f"UNDECIDED hits (kept until a --decisions row settles them): {len(undecided)}")
+    print(f"pinned files left byte-identical (--pinned): {len(withheld)} ({sum(r[1] for r in withheld)} hits the rules would convert)")
+    if unlisted:
+        print(f"ERROR: {len(unlisted)} file(s) this run would change are pinned by another tracked file but not named by --pinned (pinned.tsv): {sorted(unlisted)[:5]}", file=sys.stderr)
+    if stale_pins:
+        print(f"ERROR: {len(stale_pins)} --pinned row(s) name no tracked file (stale or mistyped): {stale_pins[:5]}", file=sys.stderr)
     if unused:
         # A keep decision that no longer matches would silently fall back to its default, so this fails.
         print(f"ERROR: {len(unused)} --decisions row(s) for in-scope files matched no hit (stale or mistyped): {unused[:5]}", file=sys.stderr)
@@ -1519,7 +1715,9 @@ def apply(repo: Path, gb_dict: Path, out: Path, includes: list[str], decisions_p
         print(f"ERROR: {len(refused)} link(s) to a moved anchor cannot be rewritten (anchors.tsv): {sorted(set(refused))[:5]}", file=sys.stderr)
     if require_decided and undecided:
         print(f"ERROR: --require-decided: {len(undecided)} UNDECIDED hit(s), first {undecided[:5]}", file=sys.stderr)
-    return 1 if refused or unused or (require_decided and undecided) else 0
+    if failing and not dry_run:
+        print("ERROR: nothing written: the run failed before its write", file=sys.stderr)
+    return 1 if failing else 0
 
 
 def suspects_in(text: str, mapping: dict[str, str], words: collections.Counter | None = None) -> collections.Counter:
@@ -1578,10 +1776,12 @@ def markdown_texts_under(root: Path):
                     continue
 
 
-def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_roots: list[Path], decisions_path: Path | None = None) -> int:
+def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_roots: list[Path], decisions_path: Path | None = None, pinned_path: Path | None = None, plain_texts=()) -> int:
     mapping = load_mapping(gb_dict)
     decisions = load_decisions(decisions_path)
+    pinned = load_pinned(pinned_path)
     files, links = tracked_markdown(repo)
+    files = files + [p for p in tracked_plain_texts(repo, plain_texts) if p not in files]
     if includes:
         files = [p for p in files if in_scope(p, includes)]
     corpus = Corpus(repo, sibling_roots)
@@ -1606,6 +1806,8 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
             decision, reason = rule_decision(hit.ctx, hit.word, lines[hit.idx], hit.start, hit.para, hit.para_start, source, hint)
             if key in decisions:
                 decision, reason = decisions[key][0], f"decided: {decisions[key][1]}"
+            if path in pinned:
+                decision, reason = "keep", f"pinned (left byte-identical): {pinned[path]}"
             rows.append((path, hit.idx + 1, hit.start + 1, hit.word, hit.american, hit.ctx, decision, lines[hit.idx], key[1], key[3], reason, hit.detail))
             if decision == "convert":
                 converts[path][hit.idx].append((hit.start, hit.word, hit.american))
@@ -1714,15 +1916,16 @@ def scan(repo: Path, gb_dict: Path, out: Path, includes: list[str], sibling_root
     return 0
 
 
-def verify(repo: Path, gb_dict: Path, base: str) -> int:
-    """Prove the working tree's diff against BASE is nothing but mapped respellings (anchors included).
+def verify(repo: Path, gb_dict: Path, base: str, pinned_path: Path | None = None) -> int:
+    """Prove the working tree's diff against BASE is nothing but mapped respellings (anchors included), in every
+    Markdown file and every .txt file (a --plain-text document's).
 
     Reads `git diff --word-diff=porcelain` and pairs each removed run with the added run that follows it. Both runs
     are split into words; they must have the same words in the same order except where a British word became its
     mapped American form with the same case. Anything else (a deleted word, an unmapped change, a changed number) is
     printed and fails the check."""
     mapping = load_mapping(gb_dict)
-    proc = subprocess.run(["git", "diff", "--word-diff=porcelain", "--word-diff-regex=[A-Za-z0-9_#-]+", base, "--", "*.md", "*.markdown"], cwd=repo, capture_output=True, text=True, check=True)
+    proc = subprocess.run(["git", "diff", "--word-diff=porcelain", "--word-diff-regex=[A-Za-z0-9_#-]+", base, "--", "*.md", "*.markdown", "*.txt"], cwd=repo, capture_output=True, text=True, check=True)
     pairs: collections.Counter = collections.Counter()
     bad = []
     removed: list[str] = []
@@ -1763,8 +1966,12 @@ def verify(repo: Path, gb_dict: Path, base: str) -> int:
         else:
             flush()
     flush()
+    pinned = sorted(load_pinned(pinned_path))
+    touched = subprocess.run(["git", "diff", "--name-only", base, "--", *pinned], cwd=repo, capture_output=True, text=True, check=True).stdout.split() if pinned else []
+    for name in touched:
+        bad.append((name, "a pinned file changed", "(--pinned: it must stay byte-identical)"))
     total = sum(pairs.values())
-    print(f"mapped respellings in the diff: {total} ({len(pairs)} distinct pairs); unexplained changes: {len(bad)}")
+    print(f"mapped respellings in the diff: {total} ({len(pairs)} distinct pairs); unexplained changes: {len(bad)}{f'; pinned files checked unchanged: {len(pinned) - len(touched)} of {len(pinned)}' if pinned else ''}")
     for p, r, a in bad[:40]:
         print(f"  UNEXPLAINED {p}: -[{r[:120]}] +[{a[:120]}]")
     return 1 if bad else 0
@@ -1777,6 +1984,7 @@ def main(argv: list[str] | None = None) -> int:
     p_verify.add_argument("--gb-dict", type=Path, required=True, help="codespell's dictionary_en-GB_to_en-US.txt")
     p_verify.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2], help="checkout to check")
     p_verify.add_argument("--base", default="HEAD", help="what the diff is taken against (default: HEAD)")
+    p_verify.add_argument("--pinned", type=Path, help="TSV of documents that must be unchanged against the base (path, pinned_by)")
     p_decide = sub.add_parser("decide", help="append decisions for picked review rows")
     p_decide.add_argument("--review", type=Path, required=True, help="a review.tsv (apply) or hits.tsv (scan)")
     p_decide.add_argument("--picks", type=Path, required=True, help="TSV: path, line, word, occurrence, convert|keep, reason")
@@ -1789,6 +1997,8 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--include", action="append", default=[], help="path prefix in scope (repeatable)")
         p.add_argument("--decisions", type=Path, help="TSV of per-hit overrides (path, line_key, word, occurrence, decision, reason)")
         p.add_argument("--sibling-root", type=Path, action="append", default=[], help="another checkout to read, never write: a source a quotation may copy, and (scan) a home of links to moved anchors")
+        p.add_argument("--pinned", type=Path, help="TSV of documents to leave byte-identical (path, pinned_by): their exact bytes are pinned elsewhere")
+        p.add_argument("--plain-text", action="append", default=[], help="a tracked plain-text document (.txt) to read as a document too (repeatable)")
         if name == "apply":
             p.add_argument("--dry-run", action="store_true", help="write the reports, change no document")
             p.add_argument("--require-decided", action="store_true", help="fail when any hit is UNDECIDED (a quotation or review word no rule or --decisions row settles)")
@@ -1799,14 +2009,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: no dictionary at {args.gb_dict}", file=sys.stderr)
         return 2
     if args.verb == "verify":
-        return verify(args.repo.resolve(), args.gb_dict, args.base)
+        return verify(args.repo.resolve(), args.gb_dict, args.base, args.pinned)
     roots = [p.resolve() for p in args.sibling_root]
     if args.verb == "scan":
-        return scan(args.repo.resolve(), args.gb_dict, args.out, args.include, roots, args.decisions)
+        return scan(args.repo.resolve(), args.gb_dict, args.out, args.include, roots, args.decisions, args.pinned, args.plain_text)
     if not args.include:
         print("ERROR: apply needs at least one --include", file=sys.stderr)
         return 2
-    return apply(args.repo.resolve(), args.gb_dict, args.out, args.include, args.decisions, args.dry_run, roots, args.require_decided)
+    return apply(args.repo.resolve(), args.gb_dict, args.out, args.include, args.decisions, args.dry_run, roots, args.require_decided, args.pinned, args.plain_text)
 
 
 if __name__ == "__main__":

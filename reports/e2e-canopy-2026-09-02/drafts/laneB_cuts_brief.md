@@ -11,7 +11,7 @@ WHAT THE CHANGE CLAIMS (claims, not evidence):
 1. `replay-player-panel-weight-drain` (a 500 ms dcc.Interval whose clientside callback drains the CAN-015g replay-weight ring buffer into the `replay-weight-buffer` Store) now ships `disabled=True`, and a new clientside callback `WEIGHT_DRAIN_GATE_JS` — "the ONLY writer of its disabled" — enables it exactly while `replay-player-session.data` holds a truthy `snapshot_id`.
 2. "Nothing a user sees changes": weights reach the JS ring buffer only while a replay session streams them; the snapshots panel writes the session on POST /replay and stop clears `snapshot_id`; the Decision Boundary consumer ignores replay weights without a session; Network Evolution renders whatever the buffer store holds; the JS ring buffer is capped at 100 entries (`ws_dash_bridge.js` MAX_REPLAY_WEIGHTS) so a paused drain cannot grow it.
 3. "No pending callback can hold the gate": every writer of `replay-player-session.data` is an `allow_duplicate` Output.
-4. `metrics-panel-update-interval` (1 Hz) had NO consumer, in the built app or ever; removing it changes no behaviour. Its `update_interval` / JUNIPER_CANOPY_METRICS_UPDATE_INTERVAL_MS setting still parses and drives nothing.
+4. `metrics-panel-update-interval` (1 Hz) had NO consumer, in the built app or ever; removing it changes no behavior. Its `update_interval` / JUNIPER_CANOPY_METRICS_UPDATE_INTERVAL_MS setting still parses and drives nothing.
 5. The new test file fails CI on any dcc.Interval without a consumer (a callback with its `n_intervals` as an Input).
 
 ATTACK THESE, at minimum (and anything else you find):

@@ -333,9 +333,9 @@ The document **closes the parenthesis where the original has a semicolon**, sile
 Two fragments spliced with no ellipsis, dropping the `so` that makes the second clause consequential.
 Exact-match count: **0**; each fragment individually: 1. **MISQUOTE.**
 
-### 4.3 #394's second quote — CORRECT (case-normalised)
+### 4.3 #394's second quote — CORRECT (case-normalized)
 
-*"deferred … happy to add a literal ✕ if wanted"* — real text has `Happy` capitalised (two separate
+*"deferred … happy to add a literal ✕ if wanted"* — real text has `Happy` capitalized (two separate
 sentences, ellipsis correctly marked). **CORRECT.**
 
 ---
@@ -458,18 +458,18 @@ PROPOSALS §2.2 is **CORRECT**.
 
 | ref | line in design of record | verdict |
 | --- | --- | --- |
-| D2 | `:52` — "disabled (greyed) … reason on the option itself … No reverse-mapped selected-side tooltip as the sole channel" | **CORRECT** |
+| D2 | `:52` — "disabled (grayed) … reason on the option itself … No reverse-mapped selected-side tooltip as the sole channel" | **CORRECT** |
 | D4 | `:54` — "Clear/reset = conventional inline ✕ on each control" | **CORRECT** |
 | D5 | `:55` — swappable policy, default chosen after the A1 spike | **CORRECT** |
 | D7 | `:57` — dedicated full-width surface; sidebar keeps the dataset dropdown | **CORRECT** |
 | D8 | `:58` — lifecycle status drives presentation | **CORRECT** |
 | §5.5 | `:152` — "Conventional inline ✕ … and a 'clear model / show all' reset" | **CORRECT** |
-| §5.6 | `:159` — "A newly *selected* option is never incompatible (greyed)" `:161` | **CORRECT** |
+| §5.6 | `:159` — "A newly *selected* option is never incompatible (grayed)" `:161` | **CORRECT** |
 | §5.6 policies | `:165-167` (brief said `:166-168` — off by one, but the document itself cites no line numbers here) | **CORRECT** |
 | §5.8 | `:181-185` — "clear the dataset" recovery copy | **CORRECT** |
 | §5.9 / FR9 | `:191-196`, `:77` — "fails closed on shape mismatch" | **CORRECT** |
 | §6 | `:200-220` + FR12 `:80` — "dozens-to-hundreds" | **CORRECT** |
-| §8 rules out `title=` | `:272-274` ("no per-option `title`/tooltip") and `:285-288` ("disabled elements don't fire hover/focus") | **CORRECT** — though §8 addresses dropdown options and disabled elements, not `title=` generally; the Y7 button *is* disabled when incompatible, so the generalisation holds |
+| §8 rules out `title=` | `:272-274` ("no per-option `title`/tooltip") and `:285-288` ("disabled elements don't fire hover/focus") | **CORRECT** — though §8 addresses dropdown options and disabled elements, not `title=` generally; the Y7 button *is* disabled when incompatible, so the generalization holds |
 | FR5 | `:72` | **CORRECT** |
 | FR6 | `:73` | **CORRECT** |
 | FR15 | `:83` | **CORRECT** |

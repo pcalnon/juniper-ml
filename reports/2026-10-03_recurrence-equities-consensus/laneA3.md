@@ -4,7 +4,7 @@
 - **Target:** `JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md`
 - **Entry point:** experiment run state, installed metadata, package declarations, git history, GitHub issues, PyPI, parent inventory, and launcher text
 - **Date:** 2026-10-03
-- **Brief:** Read-only re-derivation independent of the target's cited behavioural source files and `.amp/in/artifacts`.
+- **Brief:** Read-only re-derivation independent of the target's cited behavioral source files and `.amp/in/artifacts`.
 
 ## 0. Instruments
 
@@ -12,7 +12,7 @@
 |---|---|---:|---|
 | JSONL index plus pointed-to manifests/meta | Yes: new runs append rows and manifests expose different versions/outcomes | 477 index rows; 2 equities-sequence manifests inspected deeply | No service started; no evidence directory opened |
 | Environment-local `python -m pip show/check` and import | Yes: each environment has independent mutable installed state | 3 environments; 10 requested distributions; 1 import | No install, upgrade, or environment mutation |
-| `rg` over package metadata/version/launcher/parent files | Yes: declarations and line numbers can drift | 3 recurrence versions, 3 pyprojects, 2 launchers, 1 parent guide | No behavioural source cited by the target was read |
+| `rg` over package metadata/version/launcher/parent files | Yes: declarations and line numbers can drift | 3 recurrence versions, 3 pyprojects, 2 launchers, 1 parent guide | No behavioral source cited by the target was read |
 | Git log/status/tag | Yes: repositories and worktrees can advance or become dirty | 5 repositories; 30 recent commits requested per repo; 1 tag | No checkout, fetch, commit, or modification |
 | Authenticated `gh issue view` | Yes: title, state, and body can change | 11 requested issues/PRs | No issue/comment created or changed |
 | PyPI JSON API | Yes: releases can appear | 2 projects | No package download or installation |
@@ -121,7 +121,7 @@ The requested recent logs were available. The decisive juniper-data sequence is:
 
 Thus v0.16.0 is tagged at `39d1cab`, before #437's `1afc348`; 0.16.0 does not contain X8.
 
-## 5. GitHub issues and characterisations — **CONTRADICTED**
+## 5. GitHub issues and characterizations — **CONTRADICTED**
 
 `gh` was authenticated. Requested title/state census:
 
@@ -147,9 +147,9 @@ Thus v0.16.0 is tagged at `39d1cab`, before #437's `1afc348`; 0.16.0 does not co
 >
 > ml#2062 OPEN — `juniper-ml[servers] installs canopy and cascor without the clients they talk through...`
 
-The characterisations of data#409, data#437, canopy#631, and ml#2062 match their bodies. recurrence#184 explicitly says YAML outranks environment. recurrence#183 is instead the CWD-relative default problem. Most importantly, recurrence#178 is not “dispatch PAT cannot reach recurrence repo”; it tracks a path-scoped bench lane blind to dependency changes. Its later fix commits mention dispatch, but the issue's title/body do not have the plan's characterisation.
+The characterizations of data#409, data#437, canopy#631, and ml#2062 match their bodies. recurrence#184 explicitly says YAML outranks environment. recurrence#183 is instead the CWD-relative default problem. Most importantly, recurrence#178 is not “dispatch PAT cannot reach recurrence repo”; it tracks a path-scoped bench lane blind to dependency changes. Its later fix commits mention dispatch, but the issue's title/body do not have the plan's characterization.
 
-**Correction:** characterise recurrence#178 as the open path-filter/bench-trigger gap; reserve “YAML beats env” for recurrence#184, while #183 concerns anchoring the default away from process CWD.
+**Correction:** characterize recurrence#178 as the open path-filter/bench-trigger gap; reserve “YAML beats env” for recurrence#184, while #183 concerns anchoring the default away from process CWD.
 
 ## 6. PyPI — **CONTRADICTED**
 
@@ -201,5 +201,5 @@ The defaults themselves are verified, but one claimed isolated-stack line range 
 
 ## Verdict
 
-The plan is directionally well grounded on installed-state drift, dependency pins, git/tag ordering, parent inventory omissions, and launcher defaults, but it is not current enough to serve as an exact audit record. Run state now contains a 2026-10-03 recurrence × equities replay whose index says succeeded while acceptance failed on `X_full`; recurrence#178 is mischaracterised; PyPI has no recurrence-model 0.3.2; and the isolated-stack line citations are slightly stale.
-The instruments cannot establish uninspected source behaviour, causal claims beyond issue/run records, or what an unpublished future release will contain.
+The plan is directionally well grounded on installed-state drift, dependency pins, git/tag ordering, parent inventory omissions, and launcher defaults, but it is not current enough to serve as an exact audit record. Run state now contains a 2026-10-03 recurrence × equities replay whose index says succeeded while acceptance failed on `X_full`; recurrence#178 is mischaracterized; PyPI has no recurrence-model 0.3.2; and the isolated-stack line citations are slightly stale.
+The instruments cannot establish uninspected source behavior, causal claims beyond issue/run records, or what an unpublished future release will contain.

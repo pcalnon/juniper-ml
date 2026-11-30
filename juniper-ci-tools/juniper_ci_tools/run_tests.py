@@ -57,14 +57,16 @@ A spec lists lane strategies; each finds lanes in the workflows, in order:
 
 A step's commands are read as CI's bash would run them: ``${{ env.NAME }}`` and ``$NAME`` / ``${NAME}`` become the
 value the workflow, the job or the step sets, the step runs with the variables those three ``env:`` blocks set, and
-the rc-capture idiom (``set +e``; the command; ``rc=$?``; ``if [ "$rc" = "5" ]; then exit 0; fi``; ``exit "$rc"``)
-runs the command alone and accepts the exit codes it names. A command that still needs a shell is a usage error
-that names it: write it in a shape the engine reads, or teach the engine the shape.
+the rc-capture idiom (``set +e``; the command; ``rc=$?``; ``if [ "$rc" = "5" ]; then exit 0; fi``; ``exit "$rc"``,
+or ``rc=0``; the command ``|| rc=$?``; blocks that exit 0 or only report; ``exit "$rc"``) runs the command alone and
+accepts the exit codes it names. A command that still needs a shell is a usage error that names it: write it in a
+shape the engine reads, or teach the engine the shape. A job that checks this repo out under a ``path:`` has the
+working directories under that path read from the checkout root.
 
 ``all`` is every lane outside ``optional``. A lane is optional when the spec's ``opt_in`` names it (with why), when
-its workflow is one no pull request runs (a schedule), or when its strategy makes it one. Every optional lane runs
-when named, or with ``optional``. Steps CI runs only on another event, and steps whose name starts with "Report"
-(the informational Python 3.15 summary), are left out.
+its workflow is one no pull request runs (a schedule), when its job's ``if:`` runs it only on such events, or when
+its strategy makes it one. Every optional lane runs when named, or with ``optional``. Steps CI runs only on another
+event, and steps whose name starts with "Report" (the informational Python 3.15 summary), are left out.
 
 How it runs a command
 ---------------------
@@ -83,7 +85,10 @@ How it runs a command
   the lane (UNAVAILABLE) when the package would still import from somewhere else. Coverage data, every
   ``--cov-report`` file and the ``--junitxml`` report go to the run directory, never into the checkout.
 - The workflows' ``pip install`` commands are never run: this script installs nothing. The preflight names what
-  is missing and the command that installs it.
+  is missing and the command that installs it (``pip install -r FILE`` included). It never offers to install a
+  requirement whose version names a variable only CI knows (``torch==${TORCH_VERSION}``: unchecked), nor a
+  juniper-ci-tools range that could downgrade or remove this engine (pinned): it says to move that pin, or to
+  install a newer release, instead. A range of newer releases only is offered: installing it upgrades the engine.
 - CI stops at the first failing command; this script runs every selected job and reports every failure. ``-x``
   restores stop-at-first-failure. With ``-j`` above 1, a job that fails is re-run alone once the others are done,
   and a job that passes then is reported as RERUN-PASSED (``--no-rerun`` turns this off).
@@ -205,6 +210,8 @@ _PREP_COMMANDS = frozenset({"mkdir"})
 _GATE_LABELS = ("coverage-floor", "coverage-gate")
 # A value substituted for $NAME before shlex reads the line, with no character that would change how bash splits it.
 _SAFE_VALUE = re.compile(r"[A-Za-z0-9._,:/@%+=-]*")
+# Inside double quotes bash reads every character literally but these (and a newline would split the line we show).
+_DOUBLE_QUOTE_UNSAFE = frozenset('"\\$`\n')
 _GH_ENV_EXPR = re.compile(r"\$\{\{\s*env\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
 _SHELL_VAR = re.compile(r"\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))")
 _PIP_INSTALL_TEXT = re.compile(r"\bpip3?\s+install\b")
@@ -242,6 +249,22 @@ _PIP_VALUE_OPTIONS = frozenset(
     }
 )
 _REQ_NAME = re.compile(r"\s*([A-Za-z0-9][A-Za-z0-9._-]*)")
+# A requirements file (pip install -r): a comment starts with # at the start of a line or after whitespace, a nested
+# file is -r / --requirement, and a requirement's own options (--hash) follow it after whitespace.
+_REQ_FILE_COMMENT = re.compile(r"(?:^|\s)#")
+_REQ_FILE_NESTED = re.compile(r"(?:-r|--requirement)\s+(\S+)|--requirement=(\S+)|-r(\S+)")
+_REQ_FILE_OPTION = re.compile(r"\s+-")
+# A requirement that still names a variable once the env: blocks are applied: only CI knows its value.
+_UNEXPANDED = re.compile(r"\$\{\{.*?\}\}|\$\{[A-Za-z_][A-Za-z0-9_]*\}|\$[A-Za-z_][A-Za-z0-9_]*")
+# A requirement's name and extras, before its specifier (``juniper-ci-tools[x] >=0.10.0``).
+_REQ_HEAD = re.compile(r"^\s*[A-Za-z0-9][A-Za-z0-9._-]*\s*(?:\[[^\]]*\])?")
+# A version specifier clause on a plain release (``>=0.10.0``, ``==0.9.*``): what the engine-pin check reads.
+_SPEC_CLAUSE = re.compile(r"\s*(~=|==|!=|<=|>=|<|>)\s*([0-9]+(?:\.[0-9]+)*)(\.\*)?\s*")
+# An extra's item that may name the package itself, with extras: ``juniper-data[api,test]``.
+_SELF_EXTRAS = re.compile(r"\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*\[([^\]]*)\]")
+# This engine's own distribution, and the first release of it that has run_tests.
+_ENGINE_DISTRIBUTION = "juniper-ci-tools"
+_FIRST_ENGINE_RELEASE = (0, 10, 0)
 
 
 def _engine_version() -> str:
@@ -391,25 +414,36 @@ def expand(line: str, env: dict[str, str | None]) -> str:
     """A command line as CI hands it to bash and bash expands it.
 
     ``${{ env.NAME }}`` (CI substitutes it) and ``$NAME`` / ``${NAME}`` outside single quotes (bash does) become the value
-    the workflow sets, when this script can know it and it holds no character that would change how the line splits.
-    Anything else is left as written, so shell_need() names what still needs a shell.
+    the workflow sets, when this script can know it and it holds no character that would change how the line splits:
+    outside quotes, only the characters of a plain word; inside double quotes, anything but ``"``, ``\\``, ``$``, a
+    backtick and a newline (``"${PIN}"`` with ``PIN=pkg>=1,<2``). Anything else is left as written, so shell_need()
+    names what still needs a shell.
     """
 
-    def known(name: str | None) -> str | None:
+    def known(name: str | None, quote: str) -> str | None:
         value = env.get(name or "")
-        return value if value is not None and _SAFE_VALUE.fullmatch(value) else None
+        if value is None:
+            return None
+        if quote == '"':
+            return None if any(char in value for char in _DOUBLE_QUOTE_UNSAFE) else value
+        return value if _SAFE_VALUE.fullmatch(value) else None
 
-    def substitute(match: re.Match) -> str:
-        value = known(match.group(1))
-        return match.group(0) if value is None else value
-
-    line = _GH_ENV_EXPR.sub(substitute, line)
     out: list[str] = []
     quote = ""
     index = 0
     while index < len(line):
         char = line[index]
+        github = _GH_ENV_EXPR.match(line, index) if char == "$" else None
+        if github is not None:  # CI substitutes it before bash reads the line, inside single quotes too
+            value = known(github.group(1), quote)
+            out.append(github.group(0) if value is None else value)
+            index = github.end()
+            continue
         if char == "\\" and quote != "'":
+            if _GH_ENV_EXPR.match(line, index + 1):  # CI substitutes after a backslash too: bash escapes the value
+                out.append(char)
+                index += 1
+                continue
             out.append(line[index : index + 2])
             index += 2
             continue
@@ -419,7 +453,7 @@ def expand(line: str, env: dict[str, str | None]) -> str:
             quote = "" if quote == '"' else '"'
         elif char == "$" and quote != "'":
             match = _SHELL_VAR.match(line, index)
-            value = known(match.group(1) or match.group(2)) if match else None
+            value = known(match.group(1) or match.group(2), quote) if match else None
             if match and value is not None:
                 out.append(value)
                 index = match.end()
@@ -438,8 +472,12 @@ def pip_install_args(tokens: list[str]) -> list[str] | None:
     return None
 
 
-def parse_pip_install(args: list[str]) -> tuple[list[str], list[str]]:
-    """(requirements, editable specs) named by ``pip install`` arguments."""
+def parse_pip_install(args: list[str], cwd: Path | None = None) -> tuple[list[str], list[str]]:
+    """(requirements, editable specs) named by ``pip install`` arguments.
+
+    With ``cwd`` (the step's directory), a ``-r FILE`` / ``--requirement FILE`` adds the file's requirement lines
+    (_requirements_file()); without it, the file is skipped, as every other option's value is.
+    """
     requirements: list[str] = []
     editables: list[str] = []
     index = 0
@@ -452,6 +490,11 @@ def parse_pip_install(args: list[str]) -> tuple[list[str], list[str]]:
         elif token.startswith("--editable="):
             editables.append(token.split("=", 1)[1])
             index += 1
+        elif cwd is not None and (token in ("-r", "--requirement") or token.startswith("--requirement=") or (token.startswith("-r") and not token.startswith("--"))):
+            name = (args[index + 1] if index + 1 < len(args) else "") if token in ("-r", "--requirement") else (token.split("=", 1)[1] if token.startswith("--") else token[2:])
+            if name:
+                requirements.extend(_requirements_file(cwd / name))
+            index += 2 if token in ("-r", "--requirement") else 1
         elif token in _PIP_VALUE_OPTIONS:
             index += 2
         elif token.startswith("-"):
@@ -462,6 +505,35 @@ def parse_pip_install(args: list[str]) -> tuple[list[str], list[str]]:
     return requirements, editables
 
 
+def _requirements_file(path: Path, seen: set[Path] | None = None) -> list[str]:
+    """The requirements a pip requirements file names (``pip install -r FILE``), as pip reads them.
+
+    Comment and blank lines are dropped and backslash continuations joined. A nested ``-r`` is read relative to the
+    file that names it, each file once; every other option (``-c``, ``-e``, ``--index-url``, a requirement's own
+    ``--hash``) is ignored. A file that cannot be read gives nothing: CI may write it in an earlier step.
+    """
+    seen = set() if seen is None else seen
+    key = Path(os.path.normpath(path.absolute()))
+    if key in seen:
+        return []
+    seen.add(key)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    found: list[str] = []
+    for raw in logical_lines(text):
+        line = _REQ_FILE_COMMENT.split(raw, maxsplit=1)[0].strip()
+        if not line:
+            continue
+        nested = _REQ_FILE_NESTED.fullmatch(line)
+        if nested:
+            found.extend(_requirements_file(path.parent / next(group for group in nested.groups() if group), seen))
+        elif not line.startswith("-"):
+            found.append(_REQ_FILE_OPTION.split(line, maxsplit=1)[0].strip())
+    return found
+
+
 def normalize(name: str) -> str:
     """PEP 503 name normalisation."""
     return re.sub(r"[-_.]+", "-", name).lower()
@@ -470,6 +542,116 @@ def normalize(name: str) -> str:
 def requirement_name(text: str) -> str:
     match = _REQ_NAME.match(text)
     return normalize(match.group(1) if match else text)
+
+
+def _release(text: str) -> tuple[int, ...] | None:
+    """A plain release version (``0.10.0``) as numbers; None for anything else (``0.10.1.dev0``, ``unknown``)."""
+    return tuple(int(part) for part in text.split(".")) if re.fullmatch(r"[0-9]+(?:\.[0-9]+)*", text.strip()) else None
+
+
+def _padded(left: tuple[int, ...], right: tuple[int, ...]) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    size = max(len(left), len(right))
+    return left + (0,) * (size - len(left)), right + (0,) * (size - len(right))
+
+
+def _spec_clauses(specifier: str) -> list[tuple[str, tuple[int, ...], bool]] | None:
+    """A specifier's clauses as (operator, release, wildcard); None when one is not on a plain release (``===``,
+    a pre-release, a local version): the engine-pin check then does not judge it."""
+    text = specifier.strip().strip("()")
+    if not text:
+        return []
+    clauses: list[tuple[str, tuple[int, ...], bool]] = []
+    for part in text.split(","):
+        match = _SPEC_CLAUSE.fullmatch(part)
+        if match is None or (match.group(3) and match.group(1) not in ("==", "!=")) or (match.group(1) == "~=" and "." not in match.group(2)):
+            return None
+        clauses.append((match.group(1), tuple(int(number) for number in match.group(2).split(".")), bool(match.group(3))))
+    return clauses
+
+
+def _clause_admits(operator: str, release: tuple[int, ...], wildcard: bool, version: tuple[int, ...]) -> bool:
+    """Does one clause admit a plain release version (PEP 440, for releases without pre, post or local parts)?"""
+    if wildcard:
+        same = _padded(version, release)[0][: len(release)] == release
+        return same if operator == "==" else not same
+    left, right = _padded(version, release)
+    if operator == "~=":
+        return left >= right and _padded(version, release[:-1])[0][: len(release) - 1] == release[:-1]
+    return {"==": left == right, "!=": left != right, "<=": left <= right, ">=": left >= right, "<": left < right, ">": left > right}[operator]
+
+
+def _has_no_engine(clauses: list[tuple[str, tuple[int, ...], bool]]) -> bool:
+    """Does a range stop below the first release with run_tests (an upper bound under 0.10.0)?"""
+    first = _FIRST_ENGINE_RELEASE
+    for operator, release, wildcard in clauses:
+        left, right = _padded(release, first)
+        if (operator == "<" and left <= right) or (operator == "<=" and left < right) or (operator == "==" and not wildcard and left < right):
+            return True
+        prefix = release if operator == "==" and wildcard else (release[:-1] if operator == "~=" else None)
+        if prefix is not None and prefix < _padded(first, prefix)[0][: len(prefix)]:
+            return True
+    return False
+
+
+def _older_and_newer(clauses: list[tuple[str, tuple[int, ...], bool]], engine: tuple[int, ...]) -> tuple[bool, bool]:
+    """Does a range admit a release older than ``engine``, and one newer? Exact on plain releases: what a clause admits
+    changes only at its own release and, for a prefix (``==0.10.*``, ``~=0.10.1``), at the next prefix up, so testing
+    each such point (and 0, and the engine) and a release just above each one tests every stretch between them."""
+    points = {(0,), engine}
+    for operator, release, wildcard in clauses:
+        points.add(release)
+        prefix = release if wildcard else (release[:-1] if operator == "~=" else ())
+        if prefix:
+            points.add(prefix[:-1] + (prefix[-1] + 1,))
+    size = max(len(point) for point in points) + 1
+    ordered = {point + (0,) * (size - len(point)) for point in points}
+    near = ordered | {point[:-1] + (1,) for point in ordered}  # padded one past the longest: its last 0 made 1 is just above it
+    admitted = [version for version in near if all(_clause_admits(*clause, version) for clause in clauses)]
+    at = engine + (0,) * (size - len(engine))
+    return any(version < at for version in admitted), any(version > at for version in admitted)
+
+
+def _engine_pin_note(requirement: str) -> str:
+    """Why the engine never offers to install ``requirement``, which pins juniper-ci-tools (this engine's own
+    distribution) to a range without the running engine; '' when it may be offered. By the releases the range admits:
+
+    - newer ones only: '' -- installing it upgrades the engine, so it is checked and offered as any requirement is;
+    - none newer (older ones, or none at all): installing it would downgrade or remove the engine, so the note says to
+      move the workflow's pin to the engine's minor range;
+    - older and newer ones (a ``!=`` hole around the engine): pip takes the newest release the index holds, so it
+      could go either way; the note says to install a newer release the range admits, not to move a pin that leaves
+      this release out on purpose.
+
+    '' too for a range the engine is in, and for a range or an engine version the check does not read."""
+    if requirement_name(requirement) != _ENGINE_DISTRIBUTION:
+        return ""
+    engine = _release(ENGINE_VERSION)
+    head = requirement.split(";", 1)[0]  # a marker does not change the range the install would take
+    clauses = _spec_clauses(_REQ_HEAD.sub("", head, count=1))
+    if engine is None or clauses is None or all(_clause_admits(*clause, engine) for clause in clauses):
+        return ""
+    older, newer = _older_and_newer(clauses, engine)
+    if newer and not older:
+        return ""  # every release it admits is newer: installing it upgrades the engine
+    if newer:
+        return f"the workflow pins a range that excludes this engine ({ENGINE_VERSION}) and admits older and newer releases, so pip may install an older one: install a newer release it admits"
+    major, minor = engine[0], (engine[1] if len(engine) > 1 else 0)
+    what = f"a range with no run_tests engine (this engine is {ENGINE_VERSION})" if _has_no_engine(clauses) else f"a range that excludes this engine ({ENGINE_VERSION})"
+    return f"the workflow pins {what}: move the pin to {_ENGINE_DISTRIBUTION}>={major}.{minor}.0,<{major}.{minor + 1}.0"
+
+
+def _withheld(requirement: str) -> tuple[str, str] | None:
+    """(status, why) for a requirement the engine neither checks nor offers to install, else None:
+
+    - ``unchecked``: it still names a variable once the env: blocks are applied (``torch==${TORCH_VERSION}``, which
+      the step computes), so checking its name alone would pass whatever version is installed;
+    - ``pinned``: it pins juniper-ci-tools to a range that could downgrade or remove this engine (_engine_pin_note()).
+    """
+    if "$" in requirement:
+        names = _dedupe(match.group(0) for match in _UNEXPANDED.finditer(requirement)) or ["$"]
+        return "unchecked", f"it names {', '.join(names)}, {'a value' if len(names) == 1 else 'values'} only CI knows"
+    note = _engine_pin_note(requirement)
+    return ("pinned", note) if note else None
 
 
 def is_local_path(spec: str) -> bool:
@@ -489,31 +671,60 @@ def editable_target(spec: str, base: Path) -> tuple[Path, list[str]]:
 
 
 def project_requirements(package_dir: Path, extras: list[str]) -> tuple[str | None, list[str]]:
-    """A package's project name and the requirements an install with ``extras`` pulls in, from its pyproject.toml."""
+    """A package's project name and the requirements an install with ``extras`` pulls in, from its pyproject.toml.
+
+    An extra that names the package itself (``all = ["juniper-data[api,test]"]``) pulls in those extras, as pip
+    resolves it: recursively, each extra once.
+    """
     pyproject = package_dir / "pyproject.toml"
     try:
         data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError) as exc:
         raise UsageError(f"{pyproject}: {exc}") from None
     project = data.get("project") or {}
+    own = normalize(str(project.get("name") or ""))
     requirements = [str(item) for item in project.get("dependencies") or []]
-    optional = project.get("optional-dependencies") or {}
-    for extra in extras:
-        requirements.extend(str(item) for item in optional.get(extra) or [])
+    optional = {normalize(str(key)): value for key, value in (project.get("optional-dependencies") or {}).items()}
+    pending = [normalize(extra) for extra in extras]
+    done: set[str] = set()
+    while pending:
+        extra = pending.pop(0)
+        if extra in done:
+            continue
+        done.add(extra)
+        for item in optional.get(extra) or []:
+            nested = _SELF_EXTRAS.match(str(item))
+            if own and nested and normalize(nested.group(1)) == own:
+                pending.extend(normalize(part.strip()) for part in nested.group(2).split(",") if part.strip())
+            else:
+                requirements.append(str(item))
     return project.get("name"), requirements
 
 
 def import_packages(package_dir: Path) -> dict[str, Path]:
-    """The importable top-level packages a source directory provides (``tests`` excluded)."""
+    """The importable top-level packages a source directory provides (``tests`` excluded).
+
+    A child that is a symlink to a package already found is that package again (juniper-data's ``src`` ->
+    ``juniper_data``), so it is skipped.
+    """
     found: dict[str, Path] = {}
     try:
         children = sorted(package_dir.iterdir())
     except OSError:
         return found
+    links: list[Path] = []
     for child in children:
         if child.is_dir() and child.name.isidentifier() and child.name not in ("tests", "test") and (child / "__init__.py").is_file():
+            if child.is_symlink():
+                links.append(child)
+            else:
+                found[child.name] = child
+    targets = {path.resolve() for path in found.values()}
+    for child in links:
+        if child.resolve() not in targets:
             found[child.name] = child
-    return found
+            targets.add(child.resolve())
+    return dict(sorted(found.items()))
 
 
 def _dedupe(items: Iterable[str]) -> list[str]:
@@ -569,13 +780,27 @@ def workflow_events(workflow: dict) -> set[str]:
     return set()
 
 
-def other_event_only(item: dict) -> str:
-    """The event a step's or job's ``if:`` limits it to, when a pull request's run never has it; else ''."""
+def _if_events(item: dict) -> set[str]:
+    """The events a step's or job's ``if:`` limits it to (each ``github.event_name == '...'`` it tests); empty when it
+    tests none, or tests one with ``!=``."""
     condition = str(item.get("if") or "")
     events = set(_EVENT_TEST.findall(condition))
-    if events and not events & LOCAL_EVENTS and "!=" not in condition:
+    return events if "!=" not in condition else set()
+
+
+def other_event_only(item: dict) -> str:
+    """The event a step's or job's ``if:`` limits it to, when a pull request's run never has it; else ''."""
+    events = _if_events(item)
+    if events and not events & LOCAL_EVENTS:
         return sorted(events)[0]
     return ""
+
+
+def _off_gate_events(item: dict, gating: Iterable[str] = GATING_EVENTS) -> str:
+    """The events a job's ``if:`` limits it to when none of them gates a pull request (``schedule``,
+    ``workflow_dispatch``), as one comma-joined string; else ''."""
+    events = _if_events(item)
+    return ", ".join(sorted(events)) if events and not events & set(gating) else ""
 
 
 def changes_filter(job: Any) -> str:
@@ -595,9 +820,34 @@ def changes_filter(job: Any) -> str:
     return ""
 
 
-def _step_cwd(checkout: Path, job: dict, step: dict) -> Path:
+def _own_checkout_path(job: Any, project: str = "") -> str:
+    """Where a job checks this repo out, relative to the workspace: the ``path:`` of its first ``actions/checkout``
+    step that takes no other ``repository:`` (none, ``${{ github.repository }}``, or one named ``project``); '' when
+    that is the workspace itself, as in a job that checks only this repo out."""
+    for step in (job.get("steps") if isinstance(job, dict) else None) or []:
+        if not isinstance(step, dict) or not str(step.get("uses") or "").startswith("actions/checkout"):
+            continue
+        options = step.get("with") if isinstance(step.get("with"), dict) else {}
+        repository = " ".join(str(options.get("repository") or "").split())
+        if repository and repository != "${{ github.repository }}" and not (project and normalize(repository.rsplit("/", 1)[-1]) == normalize(project)):
+            continue  # another repo, beside this one (0.11.0's siblings)
+        path = os.path.normpath(str(options.get("path") or "."))
+        return "" if path == "." else path
+    return ""
+
+
+def _work_dir(checkout: Path, directory: str, own: str = "") -> Path:
+    """A ``working-directory`` in this checkout: one under the job's own checkout ``path:`` (``own``) is read from the
+    checkout root, since this checkout is that path."""
+    text = os.path.normpath(directory or ".")
+    if own and (text == own or text.startswith(own + "/")):
+        text = os.path.relpath(text, own)
+    return Path(os.path.normpath(checkout / text))
+
+
+def _step_cwd(checkout: Path, job: dict, step: dict, own: str = "") -> Path:
     default = ((job.get("defaults") or {}).get("run") or {}).get("working-directory") or ""
-    return Path(os.path.normpath(checkout / str(step.get("working-directory") or default)))
+    return _work_dir(checkout, str(step.get("working-directory") or default), own)
 
 
 def _is_unittest(tokens: list[str]) -> bool:
@@ -644,6 +894,7 @@ def _is_lane_command(tokens: list[str]) -> bool:
 
 _TEST_TEXT = re.compile(r"(?:^|[\s;&|(])(?:pytest|coverage\s+report)(?=$|[\s;&|)])|--coverage-json\b")
 _RC_CAPTURE = re.compile(r"([A-Za-z_]\w*)=\$\?")
+_RC_INIT = re.compile(r"([A-Za-z_]\w*)=0")
 
 
 def _parts(line: str) -> list[list[str]] | None:
@@ -674,7 +925,8 @@ def _runs_unittest(line: str) -> bool:
 
 
 def exit_rule(lines: list[str], where: str) -> tuple[list[str], tuple[int, ...]]:
-    """A step's commands, and the exit codes other than 0 its workflow accepts (CI's rc-capture idiom)::
+    """A step's commands, and the exit codes other than 0 its workflow accepts (CI's rc-capture idiom), in either of
+    two shapes::
 
         python -m pytest ...           the command, run under ``set +e``
         rc=$?                          its exit code
@@ -683,26 +935,46 @@ def exit_rule(lines: list[str], where: str) -> tuple[list[str], tuple[int, ...]]
         fi
         exit "$rc"                     and any other code is the step's own
 
-    ``lines`` holds the step's lines without banners and ``set``. Capturing ``$?`` in any other shape is a usage error.
+        rc=0                           initialised first,
+        python -m pytest ... || rc=$?  the command's exit code
+        if [ "${rc}" -eq 5 ]; then     any number of blocks: one that exits 0 accepts its code,
+          echo "::error::..."          and one that only reports (its echo lines are gone already)
+        fi                             leaves the code the step's own
+        exit "${rc}"
+
+    ``lines`` holds the step's lines without banners and ``set``. Capturing ``$?`` in any other shape is a usage error;
+    so is ``cmd || rc=$?`` with ``rc`` never set first, since an ``rc`` set elsewhere would decide the step.
     """
     if not any("$?" in line for line in lines):
         return lines, ()
     text = [" ".join(line.split()) for line in lines]
+    command, var, initialised = None, "", False
     capture = _RC_CAPTURE.fullmatch(text[1]) if len(text) > 1 else None
     if capture is not None:
-        var = re.escape(capture.group(1))
-        test = re.compile(rf'if \[\[? "?\$\{{?{var}\}}?"? (?:==?|-eq) "?(\d+)"? \]\]?; then')
+        command, var = lines[0], capture.group(1)
+    elif len(text) > 1 and _RC_INIT.fullmatch(text[0]):
+        var, initialised = _RC_INIT.fullmatch(text[0]).group(1), True
+        ran = re.fullmatch(rf"(.*\S)\s*\|\|\s*{re.escape(var)}=\$\?", lines[1].strip())
+        command = ran.group(1) if ran else None
+    if command is not None:
+        name = re.escape(var)
+        test = re.compile(rf'if \[\[? "?\$\{{?{name}\}}?"? (?:==?|-eq) "?(\d+)"? \]\]?; then')
         codes: list[int] = []
         index = 2
-        while index + 2 < len(text) and text[index + 1] == "exit 0" and text[index + 2] == "fi":
+        while index + 1 < len(text):
             match = test.fullmatch(text[index])
             if match is None:
                 break
-            codes.append(int(match.group(1)))
-            index += 3
-        if codes and index == len(text) - 1 and re.fullmatch(rf'exit "?\$\{{?{var}\}}?"?', text[index]):
-            return [lines[0]], tuple(codes)
-    raise UsageError(f'{where}: captures an exit code in a shape {ENGINE_MODULE} cannot read (it reads: the command; rc=$?; `if [ "$rc" = "N" ]; then exit 0; fi` for each accepted code; `exit "$rc"`). Write it in that shape, or teach the engine this one.')
+            if index + 2 < len(text) and text[index + 1] == "exit 0" and text[index + 2] == "fi":
+                codes.append(int(match.group(1)))
+                index += 3
+            elif initialised and text[index + 1] == "fi":
+                index += 2  # a block that only reports: the command's code stands
+            else:
+                break
+        if (codes or initialised) and index == len(text) - 1 and re.fullmatch(rf'exit "?\$\{{?{name}\}}?"?', text[index]):
+            return [command], tuple(codes)
+    raise UsageError(f'{where}: captures an exit code in a shape {ENGINE_MODULE} cannot read (it reads: the command; rc=$?; `if [ "$rc" = "N" ]; then exit 0; fi` for each accepted code; `exit "$rc"`; or: rc=0; the command || rc=$?; blocks that exit 0 or only report; `exit "$rc"`). Write it in one of those shapes, or teach the engine this one.')
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -718,9 +990,31 @@ class Step:
     argv: list[str]
     cwd: Path
     coverage_gate: bool = False
-    hints: list[str] = dataclasses.field(default_factory=list)  # what the workflow pip-installs for this step
+    hints: list[str] = dataclasses.field(default_factory=list)  # what the workflow pip-installs for this step (an install the engine may offer)
     env: dict[str, str] = dataclasses.field(default_factory=dict)  # the step's own env: block
     tolerated: tuple[int, ...] = ()  # exit codes other than 0 the step's rc-capture rule accepts
+
+
+class _Hints(list):
+    """``Step.hints`` as discovery builds it: the requirements an install hint may name, and in ``withheld`` the ones
+    it must not, each with why (_withheld()). A plain list works as well: it withholds nothing."""
+
+    def __init__(self, items: Iterable[str] = (), withheld: Iterable[str] = ()) -> None:
+        super().__init__(items)
+        self.withheld = list(withheld)
+
+    def __eq__(self, other: object) -> bool:
+        """Equal hints, and, when both sides are ``_Hints``, equal ``withheld`` notes. Against a plain list only the
+        hints are compared, since a plain list holds no notes to compare. Defining this leaves the class unhashable,
+        as a list is."""
+        if isinstance(other, _Hints) and self.withheld != other.withheld:
+            return False
+        return list.__eq__(self, other)
+
+    def __ne__(self, other: object) -> bool:
+        # list defines its own __ne__, which would compare the hints alone; keep != the negation of ==.
+        equal = self.__eq__(other)
+        return equal if equal is NotImplemented else not equal
 
 
 @dataclasses.dataclass
@@ -788,11 +1082,16 @@ def unittest_jobs(script: str, cwd: Path, source: str, counter: Iterable[int], l
     return jobs
 
 
-def command_jobs(lane: str, script: str, cwd: Path, source: str, counter: Iterable[int]) -> list[Job]:
-    """One job per command of a step (a step lane); one per suite of a ``python3 -m unittest`` command."""
+def command_jobs(lane: str, script: str, cwd: Path, source: str, counter: Iterable[int], env: dict[str, str | None] | None = None, own: Mapping[str, str] | None = None) -> list[Job]:
+    """One job per command of a step (a step lane); one per suite of a ``python3 -m unittest`` command.
+
+    ``env`` is what the workflow's, the job's and the step's ``env:`` blocks set, which each line is expanded with
+    (expand()); ``own`` is the step's own block, which each job's step runs with.
+    """
     numbers = iter(counter)
     jobs: list[Job] = []
     for line in logical_lines(script):
+        line = expand(line, env) if env is not None else line
         tokens = split_command(line, source)
         if not tokens or tokens[0] in _IGNORED_COMMANDS:
             continue
@@ -804,20 +1103,32 @@ def command_jobs(lane: str, script: str, cwd: Path, source: str, counter: Iterab
             if not targets:
                 raise UsageError(f"{source}: {line!r} names no test suite")
             for target in targets:
-                step = Step("unittest", [*tokens[:3], *options, target], cwd)
+                step = Step("unittest", [*tokens[:3], *options, target], cwd, env=dict(own or {}))
                 jobs.append(Job(lane, target, "unittest", [step], next(numbers), unittest_options=options, select=[target]))
             continue
         program = tokens[0]
         ident = " ".join(tokens[1:] if (_PYTHON_NAME.fullmatch(program) or program in ("bash", "sh")) and len(tokens) > 1 else tokens)
-        jobs.append(Job(lane, ident, "command", [Step(Path(program).name, tokens, cwd)], next(numbers), select=[ident]))
+        jobs.append(Job(lane, ident, "command", [Step(Path(program).name, tokens, cwd, env=dict(own or {}))], next(numbers), select=[ident]))
     return jobs
 
 
-def _lane_dir(checkout: Path, job: dict, steps: list[Step]) -> Path | None:
+def _top_package(directory: Path, checkout: Path) -> Path | None:
+    """The package pytest imports a lane directory through (its prepend import mode): the directory when it is a
+    package, else None, walked up through each parent that is a package too, never above the checkout. pytest puts
+    that package's parent on sys.path, so the package is what the lane imports from there."""
+    if not (directory / "__init__.py").is_file():
+        return None
+    top = directory
+    while top.parent not in (checkout, top) and (top.parent / "__init__.py").is_file():
+        top = top.parent
+    return top
+
+
+def _lane_dir(checkout: Path, job: dict, steps: list[Step], own: str = "") -> Path | None:
     """A lane's test directory: its job's working directory, else the first directory its pytest command names (tests/)."""
     default = ((job.get("defaults") or {}).get("run") or {}).get("working-directory")
     if default:
-        return Path(os.path.normpath(checkout / str(default)))
+        return _work_dir(checkout, str(default), own)
     for step in steps:
         if _is_pytest(step.argv):
             for token in step.argv[3:] if step.argv[0] != "pytest" else step.argv[1:]:
@@ -826,7 +1137,7 @@ def _lane_dir(checkout: Path, job: dict, steps: list[Step]) -> Path | None:
     return None
 
 
-def lane_from_job(name: str, workflow_path: Path, job_id: str, job: dict, checkout: Path, counter: Iterable[int], workflow_env: dict[str, str | None], optional: bool = False, why: str = "", path_filter: str = "", keep: tuple[str, ...] = (), directory: str = "", kept: set[str] | None = None, groups: tuple[str, ...] = ()) -> Lane | None:
+def lane_from_job(name: str, workflow_path: Path, job_id: str, job: dict, checkout: Path, counter: Iterable[int], workflow_env: dict[str, str | None], optional: bool = False, why: str = "", path_filter: str = "", keep: tuple[str, ...] = (), directory: str = "", kept: set[str] | None = None, groups: tuple[str, ...] = (), project: str = "") -> Lane | None:
     """A workflow job that runs pytest, as a lane; None for a job that runs none (pre-commit, build, the gates).
 
     Its pip installs say what is tested. Its test steps -- pytest, ``coverage report`` and the per-file gate -- are the
@@ -834,11 +1145,13 @@ def lane_from_job(name: str, workflow_path: Path, job_id: str, job: dict, checko
     other step is left out and named in ``Lane.left_out``. A left-out step's pip installs still count: CI makes them
     before the tests run. A step that runs a test and cannot be read is a usage error. ``kept`` collects the ``keep``
     globs that matched a step. The lane's directory is ``directory`` (``{name}`` is the lane's name) when given, else
-    its job's working directory, else the first directory its pytest command names.
+    its job's working directory, else the first directory its pytest command names. A job that checks this repo
+    (``project``) out under a ``path:`` has its working directories under that path read from the checkout root.
     """
     numbers = iter(counter)
     source = f"{workflow_path.relative_to(checkout).as_posix()} > {job_id}"
     job_env = env_block(job.get("env"), workflow_env)
+    here = _own_checkout_path(job, project)
     pythonpath: list[Path] = []
     packages: dict[str, Path] = {}
     requirements: list[str] = []
@@ -854,7 +1167,7 @@ def lane_from_job(name: str, workflow_path: Path, job_id: str, job: dict, checko
                 args = pip_install_args(part)
                 if args is None:
                     continue
-                reqs, editables = parse_pip_install(args)
+                reqs, editables = parse_pip_install(args, cwd)
                 requirements.extend(req for req in reqs if not is_local_path(req))
                 for spec in [*editables, *(req for req in reqs if is_local_path(req))]:
                     target, extras = editable_target(spec, cwd)
@@ -876,7 +1189,7 @@ def lane_from_job(name: str, workflow_path: Path, job_id: str, job: dict, checko
             continue
         where = f"{source} > {title or '(unnamed step)'}"
         env = env_block(step.get("env"), job_env)
-        cwd = _step_cwd(checkout, job, step)
+        cwd = _step_cwd(checkout, job, step, here)
         lines = [expand(line, env) for line in logical_lines(str(step.get("run") or ""))]
         if any(_runs_unittest(line) for line in lines):
             continue  # the unittest lane's
@@ -896,6 +1209,7 @@ def lane_from_job(name: str, workflow_path: Path, job_id: str, job: dict, checko
             raise UsageError(f"{where}: uses a GitHub expression, which only CI can evaluate")
         commands, tolerated = exit_rule([line for line in lines if not _quiet_line(line)], where)
         hints: list[str] = []
+        withheld: list[str] = []
         for line in commands:
             tokens = split_command(line, where)
             parts = segments(tokens)
@@ -903,7 +1217,12 @@ def lane_from_job(name: str, workflow_path: Path, job_id: str, job: dict, checko
                 for part in parts:
                     args = pip_install_args(part)
                     if args is not None:
-                        hints.extend(parse_pip_install(args)[0])
+                        for requirement in parse_pip_install(args, cwd)[0]:
+                            reason = _withheld(requirement)
+                            if reason is None:
+                                hints.append(requirement)
+                            else:
+                                withheld.append(f"{requirement} -- {reason[1]}")
                 continue
             need = shell_need(tokens)
             if need:
@@ -911,12 +1230,13 @@ def lane_from_job(name: str, workflow_path: Path, job_id: str, job: dict, checko
             if not keeps and not _is_lane_command(tokens):
                 raise UsageError(f"{where}: {line!r} shares a step with a test command and is not one. {ENGINE_MODULE} runs a test step's commands alone: move the line to a step of its own, or teach the engine this shape.")
             label = "pytest" if _is_pytest(tokens) else ("coverage-floor" if _is_coverage_report(tokens) else ("coverage-gate" if _is_gap_gate(tokens) else Path(tokens[0]).name))
-            steps.append(Step(label, tokens, cwd, coverage_gate=label in _GATE_LABELS, hints=list(hints), env={key: str(value) for key, value in own.items()}, tolerated=tolerated))
+            steps.append(Step(label, tokens, cwd, coverage_gate=label in _GATE_LABELS, hints=_Hints(hints, withheld), env={key: str(value) for key, value in own.items()}, tolerated=tolerated))
     if not any(step.label == "pytest" for step in steps):
         return None
-    package_dir = Path(os.path.normpath(checkout / directory.format(name=name))) if directory else _lane_dir(checkout, job, steps)
-    if package_dir is not None and package_dir not in pythonpath and package_dir.name.isidentifier() and package_dir.name not in ("tests", "test") and (package_dir / "__init__.py").is_file():
-        packages[package_dir.name] = package_dir  # a lane directory that is itself a package, imported from the root
+    package_dir = Path(os.path.normpath(checkout / directory.format(name=name))) if directory else _lane_dir(checkout, job, steps, here)
+    top = _top_package(package_dir, checkout) if package_dir is not None else None
+    if top is not None and top not in pythonpath and top.name.isidentifier() and top.name not in ("tests", "test") and top.name not in packages and (top.parent == checkout or top.parent in pythonpath):
+        packages[top.name] = top  # pytest imports the lane directory through this package, from the checkout or an install
     lane_job = Job(name, name, "pytest", steps, next(numbers), select=[name])
     wanted = _dedupe(req for req in requirements if requirement_name(req) not in in_repo)
     env_set = {key: value for key, value in job_env.items() if value is not None}
@@ -954,13 +1274,14 @@ def workflow_stem(prefix: str = "ci-", primary: str = "test", strip: str = "test
 
 @dataclasses.dataclass
 class Discovery:
-    """What a lane strategy reads: the checkout, its workflows (each parsed once, when a strategy first asks for it)
-    and the job counter that keeps every job in discovery order."""
+    """What a lane strategy reads: the checkout, its workflows (each parsed once, when a strategy first asks for it),
+    the job counter that keeps every job in discovery order, and the spec's project (which repo is "this" one)."""
 
     checkout: Path
     counter: Iterator[int]
     paths: list[Path]
     parsed: dict[Path, dict] = dataclasses.field(default_factory=dict)
+    project: str = ""
 
     def workflow(self, path: Path) -> dict:
         if path not in self.parsed:
@@ -994,29 +1315,32 @@ class UnittestLane:
             jobs_map = workflow.get("jobs") or {}
             if not isinstance(jobs_map, dict):
                 continue
+            workflow_env = env_block(workflow.get("env"), {})
             for job_id, job in jobs_map.items():
-                if not isinstance(job, dict) or other_event_only(job):
-                    continue
+                if not isinstance(job, dict) or other_event_only(job) or _off_gate_events(job, self.events):
+                    continue  # a job CI runs only on another event, or only on events outside the lane's
+                here = _own_checkout_path(job, found.project)
+                job_env = env_block(job.get("env"), workflow_env)
                 jobs: list[Job] = []
-                installs: list[tuple[str, str]] = []
+                installs: list[tuple[str, str, dict[str, str | None], Path]] = []
                 for step in job.get("steps") or []:
                     if not isinstance(step, dict) or "run" not in step or other_event_only(step):
                         continue
                     title = str(step.get("name") or "")
                     where = f"{rel} > {job_id} > {title or '(unnamed step)'}"
                     if title.startswith("Install"):
-                        installs.append((str(step.get("run") or ""), where))
+                        installs.append((str(step.get("run") or ""), where, env_block(step.get("env"), job_env), _step_cwd(found.checkout, job, step, here)))
                         continue
-                    jobs.extend(unittest_jobs(str(step.get("run") or ""), _step_cwd(found.checkout, job, step), where, found.counter, self.name))
+                    jobs.extend(unittest_jobs(str(step.get("run") or ""), _step_cwd(found.checkout, job, step, here), where, found.counter, self.name))
                 if not jobs:
                     continue
                 sources.append(f"{rel} > {job_id}")
-                for script, where in installs:
+                for script, where, env, cwd in installs:
                     for line in logical_lines(script):
-                        for part in segments(split_command(line, where)):
+                        for part in segments(split_command(expand(line, env), where)):
                             args = pip_install_args(part)
                             if args is not None:
-                                requirements.extend(req for req in parse_pip_install(args)[0] if requirement_name(req) != "pip" and not is_local_path(req))
+                                requirements.extend(req for req in parse_pip_install(args, cwd)[0] if requirement_name(req) != "pip" and not is_local_path(req))
                 for job_ in jobs:
                     if job_.id not in seen:  # a suite two workflows run is one job, from the first
                         seen.add(job_.id)
@@ -1040,21 +1364,33 @@ class StepLane:
         path = found.checkout / WORKFLOWS / self.workflow
         if not path.is_file():
             raise UsageError(f"{path}: no such workflow (renamed?); the spec in util/run_tests.py must be updated with it")
-        job = _workflow_job(found.workflow(path), self.job, path)
+        workflow = found.workflow(path)
+        job = _workflow_job(workflow, self.job, path)
         rel = (WORKFLOWS / self.workflow).as_posix()
+        here = _own_checkout_path(job, found.project)
+        job_env = env_block(job.get("env"), env_block(workflow.get("env"), {}))
         requirements: list[str] = []
         if self.deps:
-            for line in logical_lines(_step_named(job, self.deps, path).get("run") or ""):
-                for part in segments(split_command(line, f"{rel} > {self.job} > {self.deps}")):
+            deps = _step_named(job, self.deps, path)
+            deps_env = env_block(deps.get("env"), job_env)
+            deps_cwd = _step_cwd(found.checkout, job, deps, here)
+            for line in logical_lines(deps.get("run") or ""):
+                for part in segments(split_command(expand(line, deps_env), f"{rel} > {self.job} > {self.deps}")):
                     args = pip_install_args(part)
                     if args is not None:
-                        requirements.extend(req for req in parse_pip_install(args)[0] if requirement_name(req) != "pip")
+                        requirements.extend(req for req in parse_pip_install(args, deps_cwd)[0] if requirement_name(req) != "pip")
         step = _step_named(job, self.step, path)
         source = f"{rel} > {self.job} > {self.step}"
-        jobs = command_jobs(self.name, str(step.get("run") or ""), _step_cwd(found.checkout, job, step), source, found.counter)
+        env = env_block(step.get("env"), job_env)
+        own = {str(key): env[str(key)] for key in (step.get("env") or {})}
+        unknown = sorted(key for key, value in own.items() if value is None)
+        if unknown:
+            raise UsageError(f"{source}: sets {', '.join(unknown)} from a GitHub expression only CI can evaluate, and its commands run with it")
+        jobs = command_jobs(self.name, str(step.get("run") or ""), _step_cwd(found.checkout, job, step, here), source, found.counter, env, {key: str(value) for key, value in own.items()})
         if not jobs:
             raise UsageError(f"{source}: found no command (emptied or reshaped?)")
-        return [Lane(self.name, source, path, jobs, _dedupe(requirements), groups=self.groups)]
+        env_set = {key: value for key, value in job_env.items() if value is not None}  # the workflow's and the job's env: blocks, as for a job lane
+        return [Lane(self.name, source, path, jobs, _dedupe(requirements), env=env_set, groups=self.groups)]
 
 
 @dataclasses.dataclass(frozen=True)
@@ -1088,8 +1424,9 @@ class JobLanes:
                 if not isinstance(job, dict) or other_event_only(job):
                     continue
                 name = self.name(path, job_name)
-                why = scheduled or next((text.format(workflow=path.name, job=job_name) for glob, text in self.optional.items() if fnmatch.fnmatchcase(job_name, glob)), "")
-                lane = lane_from_job(name, path, job_name, job, found.checkout, found.counter, workflow_env, bool(why), why, path_filter, self.keep, self.directory, kept, self.groups)
+                off_gate = _off_gate_events(job)  # a job whose if: runs it only on schedule / workflow_dispatch
+                why = scheduled or (f"CI runs it only on {off_gate}" if off_gate else "") or next((text.format(workflow=path.name, job=job_name) for glob, text in self.optional.items() if fnmatch.fnmatchcase(job_name, glob)), "")
+                lane = lane_from_job(name, path, job_name, job, found.checkout, found.counter, workflow_env, bool(why), why, path_filter, self.keep, self.directory, kept, self.groups, found.project)
                 if lane is not None:
                     lanes.append(lane)
                 elif self.jobs is not None and job_name in self.jobs:
@@ -1105,7 +1442,8 @@ def unittest_lane(name: str = LANE_UNITTEST, events: Iterable[str] = GATING_EVEN
 
     The lane's requirements are what those jobs' "Install..." steps pip-install. A suite two workflows run is one
     job. The lane exists, empty, when no workflow runs one (selecting it then says so). ``events`` defaults to the
-    gating events (``pull_request``, ``push``): a suite only a schedule or a dispatch runs is not in it.
+    gating events (``pull_request``, ``push``): a suite only a schedule or a dispatch runs is not in it, whether its
+    workflow's ``on:`` or its job's ``if:`` says so.
     """
     return UnittestLane(name, frozenset(events), tuple(groups))
 
@@ -1115,7 +1453,9 @@ def step_lane(name: str, workflow: str, job: str, step: str, deps: str = "", gro
 
     Each ``python3 -m unittest`` suite is a job, and so is each other command (``python3 util/check.py verify``,
     ``bash scripts/test_x.bash``). ``deps`` names the job's step whose pip installs are the lane's requirements. A
-    workflow, job or step that is missing, or a step that runs nothing, is a usage error: the spec names them.
+    workflow, job or step that is missing, or a step that runs nothing, is a usage error: the spec names them. As for
+    a job lane, the commands run with the variables the workflow's, the job's and the step's ``env:`` blocks set, and
+    ``${{ env.NAME }}`` / ``$NAME`` in them become those values.
     """
     return StepLane(name, workflow, job, step, deps, tuple(groups))
 
@@ -1133,7 +1473,8 @@ def job_lanes(workflows: Iterable[str] = ("*.yml", "*.yaml"), jobs: Iterable[str
       on). A glob that names no step is a usage error.
     - ``groups``: the spec's groups its lanes are in.
 
-    A lane of a workflow that no pull request or push starts is optional: CI runs it on a schedule or by hand.
+    A lane of a workflow that no pull request or push starts is optional: CI runs it on a schedule or by hand. So is
+    a job whose ``if:`` runs it only on such events (``github.event_name == 'schedule' || ... 'workflow_dispatch'``).
     """
     return JobLanes(tuple(workflows), None if jobs is None else tuple(jobs), name, dict(optional or {}), directory, tuple(keep), tuple(groups))
 
@@ -1207,7 +1548,7 @@ class RepoSpec:
 def discover(checkout: Path, spec: RepoSpec) -> dict[str, Lane]:
     """Every lane the spec's strategies find, in their order, with the spec's opt-in table applied."""
     wf_dir = checkout / WORKFLOWS
-    found = Discovery(checkout, itertools.count(), sorted([*wf_dir.glob("*.yml"), *wf_dir.glob("*.yaml")]))
+    found = Discovery(checkout, itertools.count(), sorted([*wf_dir.glob("*.yml"), *wf_dir.glob("*.yaml")]), project=spec.project)
     groups = spec.groups
     lanes: dict[str, Lane] = {}
     for strategy in spec.lanes:
@@ -1274,6 +1615,26 @@ def lane_files(lanes: dict[str, Lane]) -> list[tuple[Lane, Path]]:
             for path in _test_files(lane.package_dir):
                 found.setdefault(path, lane)
     return [(lane, path) for path, lane in found.items()]
+
+
+def _test_roots(lanes: dict[str, Lane], checkout: Path) -> list[str]:
+    """The checkout-relative directories test modules live under: ``tests``, and each gating lane directory's nearest
+    ``tests`` or ``test`` directory (``juniper_data/tests`` for ``juniper_data/tests/unit``). A lane directory with
+    none in its path (``juniper-doc-tools``) adds nothing: its files are the lane's own."""
+    roots = ["tests"]
+    for lane in package_lanes(lanes):
+        rel = _display_path(lane.package_dir, checkout) if lane.package_dir is not None else "."
+        if rel == "." or rel.startswith("/"):
+            continue  # no directory, or one outside the checkout
+        parts = rel.split("/")
+        cut = max((index for index, part in enumerate(parts) if part in ("tests", "test")), default=None)
+        if cut is not None:
+            roots.append("/".join(parts[: cut + 1]))
+    return _dedupe(roots)
+
+
+def _under(name: str, roots: Iterable[str]) -> bool:
+    return any(name.startswith(root + "/") for root in roots)
 
 
 def _suites(lanes: dict[str, Lane]) -> list[Job]:
@@ -1359,20 +1720,25 @@ def resolve_selector(token: str, lanes: dict[str, Lane], checkout: Path, cwd: Pa
         by_id.setdefault(job.id, job)
     commands = _commands(lanes)
     files = lane_files(lanes)
+    roots = _test_roots(lanes, checkout)
     path_part, separator, node = token.partition("::")
-    if not separator and re.fullmatch(r"tests(?:\.[A-Za-z_]\w*)+", token):
-        parts = token.split(".")
-        rel = f"tests/{parts[1]}.py"
+    parts = token.split(".")
+    # A dotted name under a test root (tests.test_x.Class, juniper_data.tests.unit.test_x): the longest prefix that is
+    # a file is the module, the rest its node. Under tests/, a name that is no file still names tests/<part>.py.
+    size = next((size for size in range(len(parts), 1, -1) if (checkout / Path(*parts[:size])).with_suffix(".py").is_file()), None) if len(parts) > 1 and parts[0] in {root.split("/")[0] for root in roots} else None
+    if not separator and re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+", token) and (size is not None or parts[0] == "tests"):
+        size = size or 2
+        rel, rest = "/".join(parts[:size]) + ".py", parts[size:]
         job = by_id.get(rel)
         holder = next((lane for lane, path in files if path == checkout / rel), None)
         if job is None and holder is None:
             raise UsageError(f"{token}: {rel} is not a suite any workflow runs, or a test file under a lane's directory")
-        if job is not None and len(parts) == 2:
+        if job is not None and not rest:
             picker.whole(job)
         elif job is not None:
-            picker.narrow(job, token, f"{rel}::" + "::".join(parts[2:]))
+            picker.narrow(job, token, f"{rel}::" + "::".join(rest))
         elif holder is not None:
-            suffix = "::" + "::".join(parts[2:]) if len(parts) > 2 else ""
+            suffix = "::" + "::".join(rest) if rest else ""
             picker.narrow(holder.jobs[0], str(checkout / rel) + suffix, rel + suffix)
         return
     # A bare file name (test_run_tests.py) is a path only when it exists here; otherwise it is a suite name.
@@ -1404,7 +1770,8 @@ def resolve_selector(token: str, lanes: dict[str, Lane], checkout: Path, cwd: Pa
             else:
                 picker.narrow(package.jobs[0], str(target) + (f"::{node}" if node else ""), canonical)
             return
-        if rel.startswith("tests/") and rel.endswith(".py"):
+        held = [lane for lane in package_lanes(lanes, optional=True) if lane.package_dir is not None and _under(rel, [_display_path(lane.package_dir, checkout)])]
+        if rel.endswith(".py") and _under(rel, roots) and not held:
             hint = f" ({spec.unwired_hint})" if spec.unwired_hint else ""
             raise UsageError(f"{token}: {rel} is not a suite any lane runs{hint}")
         raise UsageError(f"{token}: not a suite a lane runs, a command of one, or a path under a gating lane's directory")
@@ -1476,6 +1843,7 @@ def jobs_for_changes(names: list[str], lanes: dict[str, Lane], checkout: Path) -
     suites = _suites(lanes)
     commands = _commands(lanes)
     files = lane_files(lanes)
+    roots = _test_roots(lanes, checkout)
     texts: dict[Path, str] = {}
 
     def text(path: Path) -> str:
@@ -1489,7 +1857,7 @@ def jobs_for_changes(names: list[str], lanes: dict[str, Lane], checkout: Path) -
     for name in names:
         base = Path(name).name
         needles = {name} | ({base} if base not in ("__init__.py", "conftest.py") else set())
-        if name.startswith("tests/") and name.endswith(".py") and not base.startswith("test_"):
+        if _under(name, roots) and name.endswith(".py") and not base.startswith("test_"):
             needles.add(Path(name).stem)  # a helper module: suites import it by name
         for job in suites:
             if job.id == name:
@@ -1747,7 +2115,13 @@ def lane_env(lane: Lane, base_env: _Env) -> tuple[_Env, dict[str, str]]:
 
 def preflight(lanes: list[Lane], python: str, base_env: _Env, docs: str = "") -> dict[str, LaneCheck]:
     """Ask the interpreter what each lane needs: its requirements, and where its packages import from. A lane of
-    commands only (a bash step) needs its programs on PATH."""
+    commands only (a bash step) needs its programs on PATH.
+
+    A requirement that still names a variable only CI knows is ``unchecked``, and one that pins juniper-ci-tools to a
+    range that could downgrade or remove this engine is ``pinned`` (_withheld()): both are problems (the lane WARNs),
+    neither is asked of the interpreter, and neither is in the install command, which would otherwise install a
+    placeholder or downgrade the engine. A range of newer releases only is checked and offered as any requirement is:
+    installing it upgrades the engine."""
 
     def check(lane: Lane) -> LaneCheck:
         verdict = LaneCheck(lane.name)
@@ -1757,11 +2131,17 @@ def preflight(lanes: list[Lane], python: str, base_env: _Env, docs: str = "") ->
             if missing:
                 verdict.refused = f"{', '.join(missing)} {'is' if len(missing) == 1 else 'are'} not on PATH"
             return verdict
-        if not lane.requirements and not lane.packages:
+        reasons = [(text, _withheld(text)) for text in lane.requirements]
+        withheld = [{"requirement": text, "status": reason[0], "have": None, "why": reason[1]} for text, reason in reasons if reason is not None]
+        checkable = [text for text, reason in reasons if reason is None]
+        verdict.problems = list(withheld)
+        if not checkable and not lane.packages:
+            if withheld:
+                verdict.notes.append(f"{len(withheld)} not checked")
             return verdict
         env, _ = lane_env(lane, base_env)
         cwd = next((step.cwd for step in lane.jobs[0].steps if _is_pytest(step.argv)), lane.jobs[0].steps[0].cwd)
-        payload = json.dumps({"requirements": lane.requirements, "packages": sorted(lane.packages)})
+        payload = json.dumps({"requirements": checkable, "packages": sorted(lane.packages)})
         try:
             proc = subprocess.run([python, "-c", _PROBE], input=payload, capture_output=True, text=True, env=env, cwd=cwd, check=False, timeout=120)
         except (OSError, subprocess.TimeoutExpired) as exc:
@@ -1781,14 +2161,17 @@ def preflight(lanes: list[Lane], python: str, base_env: _Env, docs: str = "") ->
                 break
         if lane.packages and not verdict.refused:
             verdict.notes.append(", ".join(sorted(lane.packages)) + " from this checkout")
-        verdict.problems = [item for item in report["requirements"] if item["status"] in ("missing", "unsatisfied")]
+        found = [item for item in report["requirements"] if item["status"] in ("missing", "unsatisfied")]
+        verdict.problems = found + withheld
         checked = [item for item in report["requirements"] if item["status"] != "not-applicable"]
         if checked:
-            verdict.notes.append(f"{len(checked) - len(verdict.problems)} of {len(checked)} requirements satisfied")
+            verdict.notes.append(f"{len(checked) - len(found)} of {len(checked)} requirements satisfied")
+        if withheld:
+            verdict.notes.append(f"{len(withheld)} not checked")
         if not report.get("packaging"):
             verdict.notes.append("versions not compared: packaging is not installed in this interpreter")
-        if verdict.problems:
-            verdict.install = shlex.join([python, "-m", "pip", "install", *(item["requirement"] for item in verdict.problems)])
+        if found:
+            verdict.install = shlex.join([python, "-m", "pip", "install", *(item["requirement"] for item in found)])
         return verdict
 
     with ThreadPoolExecutor(max_workers=max(1, min(8, len(lanes)))) as pool:
@@ -1926,17 +2309,20 @@ def plan_job(job: Job, lane: Lane, base_env: _Env, opts: Options, suffix: str = 
     for number, step in enumerate(job.steps, 1):
         name = f"{number}-{_slug(step.label)}" if job.kind == "pytest" else _slug(job.id)
         log = lane_dir / f"{name}{suffix}.log"
-        if job.kind == "unittest":
-            keyword_args = [part for keyword in opts.keywords for part in ("-k", keyword)]
-            argv = [opts.python, "-m", "unittest", *job.unittest_options, *keyword_args, *opts.passthrough, *(job.targets or [job.id])]
-            planned.append(Planned(step.label, argv, step.cwd, env, delta, log))
-            continue
         own = {key: value for key, value in step.env.items() if key not in ("PYTHONPATH", "COVERAGE_FILE")}  # the runner's own win
         step_env = _Env({**env, **own}) if own else env
         step_delta = {**delta, **own}
+        if job.kind == "unittest":
+            keyword_args = [part for keyword in opts.keywords for part in ("-k", keyword)]
+            argv = [opts.python, "-m", "unittest", *job.unittest_options, *keyword_args, *opts.passthrough, *(job.targets or [job.id])]
+            planned.append(Planned(step.label, argv, step.cwd, step_env, step_delta, log))
+            continue
         argv, missing = resolve_program(step.argv, opts.python, step_env)
-        if missing and step.hints:
-            missing += " (the workflow installs it with: pip install " + " ".join(shlex.quote(hint) for hint in step.hints) + ")"
+        withheld = getattr(step.hints, "withheld", [])
+        if missing and (step.hints or withheld):
+            told = ["the workflow installs it with: pip install " + " ".join(shlex.quote(hint) for hint in step.hints)] if step.hints else []
+            told += [f"not offered: {note}" for note in withheld]  # an unexpanded variable, or a range that could downgrade this engine
+            missing += " (" + "; ".join(told) + ")"
         if job.kind == "pytest" and _is_pytest(step.argv):
             argv = pytest_argv(argv, step, job, coverage, lane_dir, opts.keywords, opts.passthrough)
         elif step.coverage_gate:
@@ -2605,7 +2991,9 @@ def summary_lines(results: list[Result], lanes: dict[str, Lane], paint: Callable
     return lines
 
 
-def exit_code(results: list[Result], interrupted: bool) -> tuple[int, str]:
+def exit_code(results: list[Result], interrupted: bool, keywords: bool = True) -> tuple[int, str]:
+    """The exit code and the verdict. ``keywords``: whether -k was given, which a run that ran nothing names as the
+    cause; without it, the selection (a path or node id) matched no test."""
     statuses = Counter(result.status for result in results)
     if interrupted:
         return EXIT_INTERRUPTED, "INTERRUPTED"
@@ -2615,7 +3003,7 @@ def exit_code(results: list[Result], interrupted: bool) -> tuple[int, str]:
     if statuses[UNAVAILABLE]:
         return EXIT_UNAVAILABLE, f"INCOMPLETE ({statuses[UNAVAILABLE]} unavailable)"
     if results and statuses[NO_TESTS] == len(results):
-        return EXIT_NOTHING_RAN, "NO TESTS RAN (-k matched nothing)"
+        return EXIT_NOTHING_RAN, "NO TESTS RAN (-k matched nothing)" if keywords else "NO TESTS RAN (no test matched the selection)"
     if statuses[RERUN_PASSED]:
         return EXIT_OK, f"PASSED ({statuses[RERUN_PASSED]} only on a re-run alone)"
     return EXIT_OK, "PASSED"
@@ -2739,7 +3127,8 @@ def _main(args: argparse.Namespace, passthrough: list[str], out: Output, spec: R
         out.line(f"  {word}  {lane.name}" + (": " + "; ".join(check.notes) if check.notes else ""))
         for item in check.problems:
             have = f" (have {item['have']})" if item.get("have") else ""
-            out.line(f"           {item['status']}: {item['requirement']}{have}")
+            why = f" -- {item['why']}" if item.get("why") else ""
+            out.line(f"           {item['status']}: {item['requirement']}{have}{why}")
         if check.install:
             out.line(out.paint(f"           install: {check.install}", "dim"))
 
@@ -2842,7 +3231,7 @@ def _main(args: argparse.Namespace, passthrough: list[str], out: Output, spec: R
         results.setdefault((job.lane, job.id), Result(job, NOT_RUN, "interrupted" if interrupted else "not started", 0.0, []))
     ordered = [results[(job.lane, job.id)] for job in jobs]
     wall = time.monotonic() - started
-    code, verdict = exit_code(ordered, interrupted)
+    code, verdict = exit_code(ordered, interrupted, bool(args.keywords))
     plain = summary_lines(ordered, lanes, lambda text, style: text, verdict, wall, workers, run_dir, args.changed)
     painted = summary_lines(ordered, lanes, out.paint, out.paint(verdict, PASSED if code == EXIT_OK else FAIL), wall, workers, run_dir, args.changed)
     for text in painted:

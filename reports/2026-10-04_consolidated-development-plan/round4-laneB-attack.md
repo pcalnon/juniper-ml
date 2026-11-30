@@ -66,7 +66,7 @@ There are no findings at any other severity: the table holds 1 BLOCKER, 5 MAJOR,
   - whether `JUNIPER_DATA_API_KEY`'s environment value has leading whitespace or a line break;
   - whether the running cascor and canopy have a Sentry DSN;
   - whether the running cascor has loaded the installed data-client 0.5.0.
-- **gitleaks' behaviour on a missing or empty `--scan-dir`.** The brief allows only the planted mode. R4B-01 rests on the tool's code, which passes whatever gitleaks does short of writing findings.
+- **gitleaks' behavior on a missing or empty `--scan-dir`.** The brief allows only the planted mode. R4B-01 rests on the tool's code, which passes whatever gitleaks does short of writing findings.
 - **gitleaks-action's source at `e0c47f4f`**, because of the command-hygiene rule. Its arguments come from the public job log. That a scan with hits fails the job is inferred from `--exit-code=2`.
 - **Canopy's auth configuration.** Whether canopy's start-route result reaches an anonymous caller under the deployed settings; R4B-02 relies on `src/outbound_errors.py`'s own docstring (L25).
 - **`pr2115.md`**, which is in another worktree.
@@ -74,7 +74,7 @@ There are no findings at any other severity: the table holds 1 BLOCKER, 5 MAJOR,
 
 ## What this report cannot support
 
-- **Severities are judgement.**
+- **Severities are judgment.**
   - R4B-01 rests on a code path, not on an observed bad push.
   - R4B-02 and R4B-03 both need the key condition, and R4B-03's Sentry path also needs a DSN.
 - **State after 2026-10-05T11:43Z.**

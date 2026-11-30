@@ -31,13 +31,13 @@ opposite, so treat it as the top-right cell of §3 of the procedure and attack i
 Argue against the ledger. In particular:
 
 1. **Each re-rating on its own.** For F-CANOPY-012, -013, -018, -028 and -032: does the quoted manual sentence
-   state the behaviour the finding measured to be otherwise, or only name a surface? Is the measurement the entry
+   state the behavior the finding measured to be otherwise, or only name a surface? Is the measurement the entry
    records the one the blockquote sets against the sentence? Is the F-CANOPY-056 / F-CANOPY-057 precedent applied
    the way those entries applied it (read their Severity bullets)? Which of the five would you rate P2, and why?
    F-CANOPY-028's counter-reading is written into the phase; is the phase's resolution of it defensible, and is it
    the only re-rating with a counter-reading? For F-CANOPY-032, is it sound to re-rate P1 a finding whose mechanism
    does not reproduce from source and whose one sound arm has not been re-driven since segment 16, or should the
-   re-drive come first? For the four fixed in code, is rating "on the behaviour it measured" the ledger's practice
+   re-drive come first? For the four fixed in code, is rating "on the behavior it measured" the ledger's practice
    (find a precedent either way), and does the header wording ("code change canopy#NNN … its live re-drive owed")
    keep the triage honest?
 2. **"Reached" and "not reached".** Is the definition under "The instrument" applied evenly? Take the ten

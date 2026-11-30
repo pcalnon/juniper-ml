@@ -213,7 +213,7 @@ Verified, no finding (each re-derived from its source):
   - The [:80] truncation cannot hide a change to either expected statement: they are 62 and 55 characters, one line each.
   - My own mutants: X3 (the call bound to `_`) fails; X6 (a function docstring's first line) fails, stricter than it need be.
 - m1: both files read only `__doc__.splitlines()[0]` (checker :1878, probes :521), which is exactly what same_first compares.
-  - Parsing bytes honours a coding cookie: R3 fails.
+  - Parsing bytes honors a coding cookie: R3 fails.
   - A latin-1 cookie on the checker passes (X5). Its only non-ASCII bytes are in non-first docstring lines, so nothing observable changes.
   - A later module docstring line passes (X4).
 - m2: v1.15.18's --check, as in R2-m2, matches the handoff's "exits 1 ... three of its insertions pending".
@@ -230,7 +230,7 @@ Verified, no finding (each re-derived from its source):
     paragraph, and the probes' one comment.
 - The writer: replayed on HEAD's plan it gives the working tree's plan byte for byte (42637306). A second run and --check report all 11
   edits already applied, exit 0. Lines over 512 stay 28; the longest changed line is 502.
-- markdownlint v0.42.0 counts are unchanged: plan 24 MD013, handoff 0, PR body MD034 and MD041. List nesting matches the neighbours.
+- markdownlint v0.42.0 counts are unchanged: plan 24 MD013, handoff 0, PR body MD034 and MD041. List nesting matches the neighbors.
 - The proof's new code:
   - clean_cases() runs on a build error (A), an error in the loop (C) and a SystemExit in the loop (X1), and touches only its three names;
   - the try/finally changes no result;

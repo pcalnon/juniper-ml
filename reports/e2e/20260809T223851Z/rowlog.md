@@ -71,7 +71,7 @@ Statuses: PASS / FAIL / BLOCKED / N-A / DEAD-CONFIRMED (plan §9).
 | C2.4-06 | PASS | socket close under setOffline → "WS: Reconnecting" amber rgb(255,193,7) |
 | C2.4-07 | N-A (annotated) | "WS: Offline" unreachable via socket loss: GAP-WS-31 retry-forever client collapses closed→reconnecting in one status update; MutationObserver over a fresh close saw zero intermediate states. Renderer branch is defensive-only. Matrix-annotation candidate. |
 | C2.4-04/05 | pending W14 | upstream reconnecting/degraded induction |
-| C2.4-02 | pending demo lane | WS: Demo grey |
+| C2.4-02 | pending demo lane | WS: Demo gray |
 | C2.2-04 | PASS | per-tab section swaps observed (metrics NN-only, candidates CN, evolution none, dataset config) |
 | C2.2-05 | PASS (annotated) | evolution: all 14 SIDEBAR_SECTION_IDS hidden ✓; row text "only Training Controls remains" imprecise — always-on Experimental Functions card also remains (not config-managed; verified dashboard_manager.py:267-282) |
 | C2.2-06 | PASS | col-3/col-9 ⇄ col-2/col-10, always sums 12 |

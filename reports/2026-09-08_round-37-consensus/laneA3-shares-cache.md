@@ -27,7 +27,7 @@ Frozen tree `03b7548f` (clean); cache root `~/.cache/juniper_data/equities` (env
 
 **N3. Six cached payloads yield silent placeholder counts on a warm cache** — TAP `0,0,0` (median 0 → the `median > 0` guard at `:933` *disables* the filter → market_cap 0 from 2009-11-05); DDOG `78M,0,0` → 0 from 2019-11-13; CVNA `0,0`; FOX/FOXA one point `val=1`; **PSKY `[1000, 1000, 1,071,666,977]` → the whole-history median (1000) drops the real count and keeps the placeholders**; BRK.B ≈1M 2009–2011. Not NaN, so `:726`, `fundamentals_fill="nan"` and `data_quality` are all silent. None in the default 14.
 
-**N4. The cache-hit path erases provenance.** `:876-877` fix quality/origin before the branch and `:906-909` cache only `data`, so a rung-3/4 payload re-read warm is labelled `point_in_time`/`companyconcept`. `degraded` (`:281-282`) fires on the cold day and vanishes the next — and `end_date=None` mints a new `dataset_id` daily. ABNB is rung-3 and in the default 14 (instance inferred; no ABNB payload cached).
+**N4. The cache-hit path erases provenance.** `:876-877` fix quality/origin before the branch and `:906-909` cache only `data`, so a rung-3/4 payload re-read warm is labeled `point_in_time`/`companyconcept`. `degraded` (`:281-282`) fires on the cold day and vanishes the next — and `end_date=None` mints a new `dataset_id` daily. ABNB is rung-3 and in the default 14 (instance inferred; no ABNB payload cached).
 
 **N5.** §0.9's "0 of 485 empty … latent" is true, but three payloads (TAP, DDOG, CVNA) are all-zero — functionally worse than empty.
 

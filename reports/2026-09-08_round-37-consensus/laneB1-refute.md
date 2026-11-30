@@ -53,4 +53,4 @@ WS half survives: `training_stream.py:96` is the only `get_status()` reach; cano
 
 ## What the evidence cannot support
 
-That Yahoo restates rows for *future* splits (a past split is adjusted in the cached frame; the dividend ratio is non-causal by construction; the harm magnitude on a next-day target is unmeasured). §0.7's KO figures and §4's 43.1% / 100× — outside brief. Whether option 3 should be a caller right — owner's question. Finding 2's UI behaviour end to end — inferred from the callback wiring.
+That Yahoo restates rows for *future* splits (a past split is adjusted in the cached frame; the dividend ratio is non-causal by construction; the harm magnitude on a next-day target is unmeasured). §0.7's KO figures and §4's 43.1% / 100× — outside brief. Whether option 3 should be a caller right — owner's question. Finding 2's UI behavior end to end — inferred from the callback wiring.
