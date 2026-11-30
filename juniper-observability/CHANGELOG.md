@@ -12,24 +12,28 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 - **`configure_sentry` takes `profile_session_sample_rate` and `profile_lifecycle`** (keyword-only, default
   `None`), and passes each to `sentry_sdk.init` only when it is given, under the same names on sentry-sdk 2.x and
-  3.x: every published release from 2.35.0 to 3.0.1 takes both. A call without them passes exactly 0.4.3's options.
-  juniper-cascor's bootstrap `sentry_sdk.init` passes `profile_session_sample_rate=1.0` and
+  3.x: every release from 2.35.0 to 3.0.1 published by 2026-11-30 takes both. A call without them passes exactly
+  0.4.3's options. juniper-cascor's bootstrap `sentry_sdk.init` passes `profile_session_sample_rate=1.0` and
   `profile_lifecycle="trace"`, and its port to `configure_sentry` needs both (the Overtoad's ruling of 2026-11-29: a
   patch, 0.4.4; R-OBS-SC-3's scrubbing work moves to 0.4.5).
-  - `None` means "not given". An explicit `profile_lifecycle=None` would match neither lifecycle, and the SDK would
-    never start the profiler, not even through `sentry_sdk.profiler.start_profiler()`. Neither value is validated:
-    for a lifecycle other than `"trace"` or `"manual"` the SDK profiles nothing, without an error.
-  - With `"trace"`, the SDK profiles every thread while a sampled trace runs, including a trace that a caller's
-    `sentry-trace` header marks sampled, whatever `traces_sample_rate` says. `"manual"`, the SDK's default, profiles
-    only between `sentry_sdk.profiler.start_profiler()` and `stop_profiler()`.
+  - `None` means "not given": `configure_sentry` passes nothing, and the SDK's default applies. Passed to
+    `sentry_sdk.init` itself, `profile_lifecycle=None` would match neither lifecycle, and the SDK would never start
+    the profiler, not even through `sentry_sdk.profiler.start_profiler()`. Neither value is validated: for a
+    lifecycle other than `"trace"` or `"manual"` the SDK profiles nothing, without an error.
+  - With `"trace"`, in a session that `profile_session_sample_rate` sampled (1.0 always does), the SDK profiles every
+    thread while a sampled trace runs, including a trace that a caller's `sentry-trace` header marks sampled, even at
+    a `traces_sample_rate` of 0.0. `"manual"`, the SDK's default, profiles only between
+    `sentry_sdk.profiler.start_profiler()` and `stop_profiler()`.
   - A profile chunk carries no frame locals, request data or source context: its frames are code locations, and it
     names the process's threads (measured on the wire on 2.35.0, 2.77.0 and 3.0.1). It passes through none of
-    `configure_sentry`'s hooks. `tests/test_sentry_profiling.py` pins the frame keys, and checks that a secret held in
-    the sampled handler's locals and sent in its headers reaches no byte of the wire.
-  - **One profiler per process.** A later `sentry_sdk.init` in the same process, a consumer's own included, can turn
-    profiling off or leave an earlier init's profiler running, depending on the sentry-sdk release (2.38.0 changed
-    it) and that init's options. A consumer that initialises more than once must pass the same profiling options
-    each time. The new tests run each case in a fresh child interpreter for that reason.
+    `configure_sentry`'s hooks. `tests/test_sentry_profiling.py` checks that no frame carries a key but `abs_path`,
+    `module`, `filename`, `function`, `lineno` and `in_app`, and that a secret held in the sampled handler's locals and
+    sent in its headers reaches no byte of the wire.
+  - **One continuous profiler per process.** A later `sentry_sdk.init` in the same process, a consumer's own
+    included, can turn profiling off or leave an earlier init's profiler running, depending on the sentry-sdk release
+    (2.38.0 changed it) and that init's options. A consumer that initialises more than once must pass the same
+    profiling options each time. `tests/test_sentry_profiling.py` runs each case in a fresh child interpreter for that
+    reason.
 
 ## [0.4.3] - 2026-11-26
 

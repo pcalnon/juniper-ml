@@ -74,11 +74,11 @@ Profiling (from 0.4.4) is off unless the caller asks for it.
 A profile chunk carries no frame locals, request data or source context: its
 frames are code locations, and it names the process's threads (measured on
 2.35.0, 2.77.0 and 3.0.1). The SDK sends it through none of the hooks above,
-so nothing in this module scrubs it. The SDK keeps one profiler per process,
-and a later ``sentry_sdk.init`` (a consumer's own included) can turn
-profiling off or leave an earlier init's profiler running, depending on the
-sentry-sdk release and that init's options. A consumer that initialises more
-than once must pass the same profiling options each time.
+so nothing in this module scrubs it. The SDK keeps one continuous profiler
+per process, and a later ``sentry_sdk.init`` (a consumer's own included) can
+turn profiling off or leave an earlier init's profiler running, depending on
+the sentry-sdk release and that init's options. A consumer that initialises
+more than once must pass the same profiling options each time.
 
 ``configure_sentry`` is a no-op when ``dsn`` is ``None`` or the empty
 string, so consumers can call it unconditionally during startup.
@@ -478,10 +478,11 @@ def configure_sentry(
             sample (0.0–1.0). The SDK draws once, when ``sentry_sdk.init``
             sets up its profiler. ``None`` (the default) passes nothing.
             New in 0.4.4.
-        profile_lifecycle: ``"trace"`` profiles every thread while a sampled
-            trace runs (on 2.x a transaction, on 3.x a root span), including
-            one that a caller's ``sentry-trace`` header marks sampled,
-            whatever ``traces_sample_rate`` says.
+        profile_lifecycle: ``"trace"``, in a session that
+            ``profile_session_sample_rate`` sampled, profiles every thread while
+            a sampled trace runs (on 2.x a transaction, on 3.x a root span),
+            including one that a caller's ``sentry-trace`` header marks sampled,
+            even at a ``traces_sample_rate`` of 0.0.
             ``"manual"``, the SDK's default, profiles only between
             ``sentry_sdk.profiler.start_profiler()`` and ``stop_profiler()``.
             ``None`` (the default) passes nothing, and the SDK's default
