@@ -1,0 +1,183 @@
+Review round 3 (narrow) of plan v1.15.20 (session 30dd287a), independent adversarial reviewer, 2026-11-30 UTC.
+Worktree: juniper-ml/.claude/worktrees/quiet-inventing-penguin at f63ccdf2 plus the uncommitted change set. The reviewed files were
+unchanged from my first `date -u` (01:34:46Z) to my last stat (02:01:12Z); their mtimes run from 01:23:33Z to 01:28:07Z.
+Files reviewed:
+- notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md (the plan);
+- util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py (the writer);
+- util/ad-hoc/2026-11-29_swept_release_sha256_check.py (the check);
+- prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md (the handoff);
+- juniper-ml/tmp/worktree-archive-2026-11-30/ (the archive): README.md (the README), archive_uncommitted.py and its log,
+  explain_unexplained.out, each <name>/uncommitted.tsv, uncommitted.MANIFEST.sha256 and uncommitted/, verify_archived.py,
+  remove_worktrees.bash (version 2) and remove_worktrees.v1.bash.
+Line numbers are those of the files as they stand. Scratch: tmp/s30dd287a/review3/scratch/ only (scripts r3_*.py, outputs r3_*.out).
+fixes.json beside this file holds 31 mechanical fixes. scratch/r3_build_fixes.py validated them (r3_build_fixes.out):
+- each `old` occurs once in its file at its turn, and all apply in sequence;
+- the fixed writer, replayed on origin/main's plan, equals the fixed plan, its --check exits 0 there, and the plan keeps 28 lines over 512 characters;
+- the fixed files pass py_compile, bash -n, flake8 (F, E9, E2, B) and shellcheck -S warning;
+- the fixed verify_archived.py refuses the post-archive edit that the landed one passes (r3_verify_fix_check.out).
+
+VERDICTS
+R2-01: CLOSED. The check accepts the install step's three names and juniper-data's "Notify consumer repos / " jobs (printed, not judged), and still fails what it should:
+  - offline, the current file passes all 18 publishers and fails all 17 mutations (r3_check_harness.out);
+  - live, the same file (sha256 1a4f0a67…, loaded unchanged by r3_live_check.py) reads RESULT: PASS on juniper-ci-tools-v0.10.0 (run 20261130T014042Z) and FAIL (4) on the 0.4.3 control (20261130T014103Z).
+R2-02: CLOSED. Plan §6 :1615-1618 and the handoff :52-56 and :64-69 give the removals' real state:
+  - the dry run's five dirty worktrees, the archive of all 7,911 of their uncommitted files, and version 2's gated --force path;
+  - my fresh dry runs match: plain (01:37:09Z to 01:37:13Z) and with --force-archived (01:37:19Z to 01:37:22Z), five "verified", purring-hugging-hippo plain;
+  - one clause, :1614, still describes version 1 (R3-03), and the gate under the --force path is defective (R3-01, a new MAJOR, not R2-02's).
+R2-03: CLOSED. The plan's status bullet :59, its Validation record :2662 (which quotes the question) and the handoff :45-47 carry both conditions. One report without the condition survives outside the record, in the writer's docstring :27-28 (R3-06).
+
+Re-derived and CONFIRMED (no finding):
+- The whole classification, not a sample (r3_reclassify.py over all 7,911 rows):
+  - every archived copy hashes as recorded, every live file still equals its copy, and each worktree's HEAD is the logged one;
+  - the 80 on-main rows equal origin/main f63ccdf2's blob, and the 30 on-main-history rows equal a blob of that path in origin/main's history (a `-z` parse);
+  - every one of the 7,749 rename-only and 33 link-copy rows aligns: split at each masked token, the text between is byte-equal and strict UTF-8;
+  - of 66,724 token pairs, 46,414 read "owner" in git and "Overtoad" on disk and 20,310 are unchanged; none is of another kind (reverse, case-only, article-only);
+  - 30 of the 33 link copies hold no token at all: they are byte-identical copies of their targets.
+- The 19 residuals (r3_residuals.out, r3_glued.out):
+  - 12 align exactly with a version of main's history;
+  - the 6 glued-article rows align exactly with HEAD or a main version once the article glued inside an identifier is dropped (2 in each test_release_train_ceremony.py, 1 in each e2e_f039_reset_target.py);
+  - moonlit's writer differs from main's 218bf962 only by main's four-line landing note and exactly five tuple targets: package in install_job(); package, prod_id and step_name in install_step_old(); step_name in workflow_edit();
+  - its sha256, 6d79b6d1…, is the one the review pinned (reports/2026-11-23_one-artifact-template-sweep-reviews/port-juniper-ml_report-fixup.txt:68; plan-v1-15-18-landing-prep_report.txt:46, "as copied").
+  - So "no uncommitted work was found" is defensible on this re-derivation (R3-07 says why not on the classifier alone).
+- The README's and plan's counts (39, 9, 0, 2,653, 2,663 and 2,547 entries, and every class count) match the TSVs and archive_uncommitted.log. The five manifests pass `sha256sum -c` (7,911 lines, 7,911 copies, no links).
+- What a removal deletes besides the files:
+  - no gitlink on origin/main or in any of the six HEADs;
+  - each private git dir holds HEAD, index, logs, ORIG_HEAD, CLAUDE_BASE, FETCH_HEAD (four of them) and an empty refs/, and every reflog commit and ORIG_HEAD is on origin/main (r3_private_gitdirs.out);
+  - cache directories hold 55 .pyc files and nothing else, and there is no symlinked directory or special file outside tmp/;
+  - no ignored entry outside caches appears in my two dry runs or in the Overtoad's.
+- The Overtoad's dry run happened as plan :1615 and the README say: transcript line 1957, `<bash-input>` at 2026-11-30T01:05:32.847Z, version 1 then still named remove_worktrees.bash; its output lists five dirty, purring clean, and no ignored entry.
+- verify_archived.py refuses a new untracked file, a staged change and a deleted tracked file (r3_verify_harness.out). A TSV path with a tab or newline would crash it, which remove_worktrees.bash reads as NOT REMOVED (fail closed).
+- The writer:
+  - regenerates the plan exactly from origin/main's copy (r3_writer_replay.py), and its --check exits 0 (42 edits applied; 28 long lines before and after);
+  - flake8 (F, E9, E2, B) reads 0 on it and on the check; bash -n and shellcheck are clean on remove_worktrees.bash.
+- The review archive: reports/2026-11-29_plan-v1-15-20-review/'s six files equal tmp/s30dd287a/review1/ and review2/ byte for byte.
+- Plan :1446's relocation rule holds for the 16 cited paths I sampled.
+- The only placeholders are PRNUM, ROUND3_OUTCOME, REMOVAL_STATE, MEMORY_CHANGES, _ROUND3_ and the empty _GATES.
+
+ID: R3-01
+SEVERITY: MAJOR
+WHERE:
+  - juniper-ml/tmp/worktree-archive-2026-11-30/verify_archived.py:40-46 (its checks), :6-10 (docstring) and :50 ("verified: ... archived, unchanged");
+  - remove_worktrees.bash:12-14 (header); README.md:79-80 ("proves its dirty set unchanged since the archive and every archived copy intact");
+  - plan :1618 ("So a `--force` removal loses nothing ... after `verify_archived.py` proves the dirty set unchanged and every copy intact"); writer :84-85;
+  - handoff :67-69.
+CLAIM: --execute --force-archived removes a dirty worktree only once verify_archived.py proves nothing in it changed since the archive, so a forced removal loses nothing.
+EVIDENCE: verify_archived.py compares the SET of dirty paths with the TSV and hashes the ARCHIVED copies against it. It never reads the worktree's files.
+  - So a file that was dirty at archive time and is edited again stays in the set, and its archived copy still hashes as recorded.
+  - It passes, and `git worktree remove --force` then deletes the new content.
+  - scratch/r3_verify_harness.py runs a byte-identical copy on a throwaway repository: one modified tracked file and one untracked file are archived, then both are edited again.
+    - It prints "[both dirty files edited after the archive] exit 0: verified: all 2 uncommitted path(s) are archived, unchanged" (r3_verify_harness.out).
+  - That is the brief's "file dirtied after the archive", for a file already dirty, the likelier kind: 7,911 dirty paths, in trees that a repo-wide blind substitution has already rewritten once (the README's caution; plan §5, gap 7).
+  - Nothing is lost today: r3_reclassify.out finds every live file equal to its copy. The defect is that the gate the plan, the README and the handoff cite for an irreversible command does not test what they say it tests.
+FIX: Apply fixes.json R3-01a to R3-01g.
+  - R3-01b hashes each recorded path's live entry against the TSV's sha256 and refuses on a mismatch: a link's target text, else the file's bytes. archive_uncommitted.py took that sha256 from the source (it checked copy == source).
+  - The fixed copy prints "NOT VERIFIED: changed since the archive, its new content archived nowhere: tracked.txt; ... untracked.txt" on the same harness (r3_verify_fix_check.out). It would pass all five worktrees today.
+  - R3-01a and R3-01c to R3-01g align the docstring, the README, the plan, the writer, the handoff and the script's header.
+  - Then re-copy verify_archived.py and remove_worktrees.bash into tmp/s30dd287a/housekeeping/ (now byte-identical copies) and re-run both dry runs.
+
+ID: R3-02
+SEVERITY: MINOR
+WHERE: remove_worktrees.bash:43-50 (the ignored refusal sits inside `if [[ -n "$dirty" ]]`) and :14-15; README.md:80-81 ("it never forces a removal while ignored files outside caches exist")
+CLAIM: The script never removes a worktree whose unarchived ignored files removal would delete.
+EVIDENCE: For a clean worktree it prints the ignored entries ("which removal deletes") and then runs a plain `git worktree remove`, which deletes them.
+  - scratch/r3_clean_remove_harness.py on a throwaway worktree: dirty probe '', ignored probe ['!! results.log'], "git worktree remove (no --force): exit 0", "ignored file survives: False".
+  - Version 1's header said as much ("which `git worktree remove` deletes without asking").
+  - Nothing is at risk today: no dry run lists an ignored entry outside caches, and purring-hugging-hippo's TSV is empty.
+FIX: Apply R3-02a, which refuses any worktree with such entries before the dirty branch. R3-01c and R3-01g carry the README and header wording.
+
+ID: R3-03
+SEVERITY: MINOR
+WHERE: plan :1614 ("the archive's `remove_worktrees.bash` (a dry run first; it never passes `--force` and keeps the branches)"); writer :75-76
+CLAIM: The archive's remove_worktrees.bash never passes --force.
+EVIDENCE: That was version 1, now remove_worktrees.v1.bash. The file of that name is version 2 (mtime 01:26:05Z).
+  - Version 2 passes --force with --force-archived: r3_dry_run_force.out prints "DRY RUN: would run git worktree remove --force ..." for five worktrees.
+  - Plan :1618, two bullets later, says so, and the handoff :66-67 tells the Overtoad to use it. :1614 contradicts both.
+FIX: Apply R3-03a and R3-03b. The fixed line is 508 characters, so the 28-line count holds.
+
+ID: R3-04
+SEVERITY: MINOR
+WHERE: plan :1391 ("The landed version, hardened by review round 1 ..., read `RESULT: PASS` at 00:38:52Z on 2026-11-30 (run `20261130T003852Z`)"); writer :189-191; handoff :20-21 ("reads `RESULT: PASS` (its run `20261130T003852Z`)")
+CLAIM: The landed check read PASS in run 20261130T003852Z.
+EVIDENCE: The check last changed at 01:23:33Z (stat), with round 2's R2-01 and R2-06. Its runs in tmp/swept-release-check/ are 20261130T003852Z and 20261130T003900Z, both earlier.
+  - Round 2's FIX for R2-01 asked for both re-runs, and neither was made.
+  - So the record credits a PASS to a file other than the one landing.
+  - The landed file does pass: my runs of it read RESULT: PASS (20261130T014042Z) and FAIL (4) on 0.4.3 (20261130T014103Z).
+FIX: Apply R3-04a to R3-04e, which cite both versions' runs. Or re-run both in the session's checkout and cite those stamps; the handoff's own Verification command 2 makes the first.
+
+ID: R3-05
+SEVERITY: MINOR
+WHERE: plan :1617 ("... 11 links replaced by copies, the rest equal, masked, to versions `main` held): no uncommitted work."); writer :82-83
+CLAIM: Every R16 entry outside rename-only and the link copies equals, masked, a version main held.
+EVIDENCE: Six do not: the two glued-article rows per tree (tests/test_release_train_ceremony.py, util/ad-hoc/e2e_f039_reset_target.py).
+  - Masked, they differ from every version: explain_unexplained.out lines 10-11, 15-16 and 18-19 ("closest ... 4 differing line(s)", "2 differing line(s)").
+  - They equal a version git holds only once the article the substitution glued inside an identifier is dropped (r3_glued.out).
+  - The README's table lists them apart, and the plan folds them in.
+FIX: Apply R3-05a and R3-05b.
+
+ID: R3-06
+SEVERITY: MINOR
+WHERE: writer :26-28 (docstring)
+CLAIM: "It records the Overtoad's four rulings ...: ...; the tmp/ of six worktrees and one scratch directory archived and the worktrees removed (R41, R16, R17); and the PR merged when green."
+EVIDENCE: The merge question set two conditions, "once its required checks pass on the current head and its independent review leaves no BLOCKER or MAJOR open" (plan :2662). No worktree has been removed (both dry runs).
+  - This is the last report of the merge ruling without its condition (R2-03's residue), and it lands with the PR.
+FIX: Apply R3-06a.
+
+ID: R3-07
+SEVERITY: MINOR
+WHERE:
+  - archive_uncommitted.py:35-37, :53-54, :154 and :159 (the mask and its two uses);
+  - explain_unexplained.py:15 and :22-23 (the same mask; tmp/s30dd287a/housekeeping/);
+  - README.md:62-63 ("So no uncommitted work was found").
+CLAIM: A row classed rename-only or rename-only-link-copy differs from git only by the rename's substitution.
+EVIDENCE: The mask cannot see four kinds of real edit, shown with the classifier's own masked() (scratch/r3_mask_holes.out):
+  - bytes that are not UTF-8 decode, under "replace", to one U+FFFD each, so two binary files that differ only in such bytes mask equal ("classifier would call it rename-only: True");
+  - an article-only edit ("ask the owner first" / "ask owner first"), a case-only one ("OWNER_TOKEN" / "owner_TOKEN") and a reverse one ("the Overtoad rules" / "the owner rules") each mask equal.
+  - The conclusion holds in fact: every rename-only and link-copy row is strict UTF-8 and byte-equal between tokens, and changed only owner -> Overtoad (CONFIRMED above). It rests on that re-derivation, not on the classifier.
+FIX: Apply R3-07a, which records the re-derivation in the README.
+  - For any reuse of the classifier: decode strictly (a row that does not decode is elsewhere-none), and require every differing token pair to read "owner" in git and "Overtoad" on disk, as r3_reclassify.py does.
+  - Leave the archived copy as it is: it is the script that ran.
+
+ID: R3-08
+SEVERITY: MINOR
+WHERE: plan :2799 (Changed by this plan); writer :393-394; handoff :136-137 (Changed outside the repository)
+CLAIM: The plan's inventory lists the archive as "its `README.md`, `MANIFEST.sha256`, `LINKS.txt`, `SOURCES.tsv` and `archive_run.log`, with copies of `archive_tmp.py`, `holders.py` and `remove_worktrees.bash`", holding the moved `tmp/` trees. The handoff names only the moves.
+EVIDENCE: Since round 2 the archive also holds (archive listing; mtimes 01:19:18Z to 01:26:45Z):
+  - the 7,911 copied uncommitted files (`<name>/uncommitted/`), six uncommitted.tsv and six uncommitted.MANIFEST.sha256;
+  - archive_uncommitted.py and its log, explain_unexplained.out, verify_archived.py and remove_worktrees.v1.bash;
+  - and its remove_worktrees.bash is version 2.
+  - Neither list names any of them, and the 2026-10-26 retention rule depends on knowing what is there.
+FIX: Apply R3-08a to R3-08c.
+
+ID: R3-09
+SEVERITY: NIT
+WHERE: README.md:58 ("11 links replaced by substituted copies of their targets"), :63-65 ("The first two runs of the classifier, superseded ..."), :74 ("# dry run, verifying the dirty five")
+CLAIM: (details of the README's new section)
+EVIDENCE:
+  - 10 of the 11 link copies in each R16 tree hold no masked word: they are byte-identical copies. Only CLAUDE.md's is substituted (r3_reclassify.out).
+  - Three superseded runs are kept, not two: housekeeping/first-run/, second-run/ and third-run/. Each differs from the final in at least one worktree's TSV; third-run left 88, 83 and 76 M rows elsewhere-none in the R16 trees.
+  - explain_unexplained.out sits in the archive without its producer and input (explain_unexplained.py and unexplained.tsv are only in housekeeping/), unlike archive_uncommitted.py.
+  - The TSV labels those 19 rows elsewhere-none ("may exist only here"), and the log ends "entries whose content may exist only in the archive: 19". Nothing in the README ties either to the residual comparison.
+  - The plain dry run verifies the dirty five too (r3_dry_run.out: five "verified" lines).
+FIX: Apply R3-09a to R3-09c. Copying explain_unexplained.py and unexplained.tsv beside their output is better still.
+
+ID: R3-10
+SEVERITY: NIT
+WHERE: handoff :123 ("fast-forwarded to `main` `8e27da33` before the PR was built"), :57-59 ("all applied", twice), :65-66 ("the dry run, which lists what each removal would delete"); plan :2654 (main's moves stop at fbf8f621); writer :359-360
+CLAIM: (stale state)
+EVIDENCE:
+  - `git reflog` reads "f63ccdf2f HEAD@{2026-11-29T19:25:25-06:00}: merge origin/main: Fast-forward". ml#2712 merged 2026-11-30T01:19:57Z as f63ccdf2, one file, CHANGELOG.md (`gh pr view 2712`): neither the plan nor …REMAINING-TASKS.md.
+  - Round 2's R2-06 FIX asked the handoff to qualify round 1's "all applied" (R1-16 was completed in round 2); it still reads "all applied".
+  - Round 2's R2-02a, R2-02b and R2-02e were superseded by new work, not applied (r3_fixes_applied.py), and R2-01's re-runs were not made (R3-04).
+  - Version 2's dry run prints a count and the first ten dirty entries per worktree (of up to 2,663), not what each removal would delete.
+FIX: Apply R3-10a to R3-10e, and re-read origin/main when the PR is built.
+
+ID: R3-11
+SEVERITY: NIT
+WHERE: remove_worktrees.bash:39 (`git -C "$w" status --porcelain`) and :42
+CLAIM: The dry run's "untracked or modified: <n> entries".
+EVIDENCE: r3_dry_run.out gives two counts for one set: 2644 then "verified: all 2653" for giggly-foraging-sunbeam (sparkling 2654 / 2663, agent 2538 / 2547, ethereal 30 / 39).
+  - The probe collapses an untracked directory to one entry; verify_archived.py lists with --untracked-files=all.
+  - The Overtoad decides from this output.
+FIX: Apply R3-11a.
+
+TOTAL: 0 BLOCKER, 1 MAJOR, 7 MINOR, 3 NIT

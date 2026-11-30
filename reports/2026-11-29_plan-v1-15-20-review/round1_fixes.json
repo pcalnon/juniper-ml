@@ -1,0 +1,177 @@
+[
+ {
+  "id": "R1-01a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "but not query strings, Sentry Logs or exception values (0.4.3; v1.15.15; v1.15.18: 0.4.4).\n",
+  "new": "but not query strings, Sentry Logs or exception values (0.4.3; v1.15.15; v1.15.18: 0.4.4).\n       - v1.15.20: that release, R-OBS-SC-3, is now 0.4.5 (the Overtoad's ruling of 2026-11-29), 0.4.4 being a profiling patch (§5, the note on the template sweep).\n",
+  "why": "Overview item 2 still names 0.4.4 as R-OBS-SC-3's release; the line is 500 characters, so the mark goes on a sub-bullet, as v1.15.18's did at L184."
+ },
+ {
+  "id": "R1-01b",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "its second pass, to 0.4.3, and R22's probe follow 0.4.3 on PyPI. At 21:54:57Z on 2026-11-26 the primary is on `main` at `557490fb`, whose observability is 0.4.3's code (§5, the note on the template sweep).\n",
+  "new": "its second pass, to 0.4.3, and R22's probe follow 0.4.3 on PyPI. At 21:54:57Z on 2026-11-26 the primary is on `main` at `557490fb`, whose observability is 0.4.3's code (§5, the note on the template sweep).\n  - v1.15.20: both done on 2026-11-29: R21's second pass took `JuniperData` and `JuniperCanopy1` to observability 0.4.3 at 02:00Z (sentry-sdk still below 3), and R22 passed in all three environments at 02:01Z (§5, the note on the template sweep).\n",
+  "why": "XC-SENTRY's v1.15.18 line still puts R21's second pass and R22 ahead."
+ },
+ {
+  "id": "R1-01c",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "its second pass, to 0.4.3, and R22's probe wait for 0.4.3 on PyPI, and the primary's `main` carries 0.4.3's code (§5, the note on the template sweep).\n",
+  "new": "its second pass, to 0.4.3, and R22's probe wait for 0.4.3 on PyPI, and the primary's `main` carries 0.4.3's code (§5, the note on the template sweep).\n       - v1.15.20: both done on 2026-11-29: the second pass took both to observability 0.4.3 at 02:00Z, and R22 passed in all three environments at 02:01Z (§5, the note on the template sweep).\n",
+  "why": "§4 Wave 1, Security step 5's v1.15.18 line still says the second pass and R22 wait for 0.4.3 on PyPI."
+ },
+ {
+  "id": "R1-01d",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(a second pass follows 0.4.3 on PyPI), and the primary's `main` carries 0.4.3's code (§5, the note on the template sweep).\n",
+  "new": "(a second pass follows 0.4.3 on PyPI), and the primary's `main` carries 0.4.3's code (§5, the note on the template sweep).\n    - v1.15.20: the second pass took both to observability 0.4.3 on 2026-11-29 at 02:00Z, and R22 passed in all three environments at 02:01Z (§5, the note on the template sweep).\n",
+  "why": "§5's note on R-OBS-SC-2 ('The trio') still says a second pass follows 0.4.3 on PyPI."
+ },
+ {
+  "id": "R1-01e",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "0.4.4 since the Overtoad's ruling of 2026-11-24 (v1.15.18) (ruling 4 of 2026-11-13)",
+  "new": "0.4.4 since the Overtoad's ruling of 2026-11-24 (v1.15.18) and 0.4.5 since that of 2026-11-29 (v1.15.20) (ruling 4 of 2026-11-13)",
+  "why": "§7.1 item 19 still schedules R-OBS-SC-3's design as 0.4.4's, the number the profiling patch now takes."
+ },
+ {
+  "id": "R1-01f",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(0.4.3 until the Overtoad's ruling of 2026-11-24, 0.4.4 since; v1.15.18)",
+  "new": "(0.4.3 until the Overtoad's ruling of 2026-11-24, 0.4.4 until that of 2026-11-29, 0.4.5 since; v1.15.18; v1.15.20)",
+  "why": "§12's risk row still gives R-OBS-SC-3 0.4.4."
+ },
+ {
+  "id": "R1-02a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "No record of the template's review holds a digest.\n",
+  "new": "No review record cites a digest, but one review's saved log holds it:\n      - the canopy port's review kept 0.4.3's TestPyPI job log (`moonlit-percolating-sun/tmp/ports/juniper-canopy/review/ml_obs_043_testpypi_job.log`, line 223, written 2026-11-26 04:33:43Z), whose pull reads `sha256:411241df…`.\n",
+  "why": "False negative: the canopy port review's scratch holds the digest (GNU grep over the arc's worktrees and archives)."
+ },
+ {
+  "id": "R1-02b",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "    - v1.15.20: no record of that review holds a digest. The first Release",
+  "new": "    - v1.15.20: no record of that review cites a digest, though the canopy port's review kept 0.4.3's TestPyPI job log, whose pull reads `sha256:411241df…` (§5, the note on the template sweep). The first Release",
+  "why": "The same false negative in the Overtoad packet, where M11-E is decided."
+ },
+ {
+  "id": "R1-03",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "after the `pypi` gate: the environment's five-minute wait timer, then `pcalnon`'s approval.\n",
+  "new": "after the `pypi` gate: `pcalnon`'s approval and the five-minute wait timer, whose end released the job (deployment `waiting` 01:56:44Z, `queued` 02:01:44Z).\n",
+  "why": "The deployment queued exactly five minutes after it began waiting, so the timer, not the approval, came last; the approvals API lists them newest first (0.4.3's run lists pcalnon first)."
+ },
+ {
+  "id": "R1-04a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "gap 16's check is done. No Release has run the republish job.\n",
+  "new": "gap 16's check is done. Nothing has run the republish job yet: it runs only on a dispatch, and no swept publisher has had one.\n",
+  "why": "The republish job's if: is workflow_dispatch only; 'no Release has run it' is true of every Release forever."
+ },
+ {
+  "id": "R1-04b",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "was skipped, as on any release event, so no Release has yet run the republish job.\n",
+  "new": "was skipped, as on any release event: it runs only on a dispatch, and every run of the 18 publishers since 2026-11-24 belongs to this Release or to 0.4.3's, so nothing has exercised it yet.\n",
+  "why": "As R1-04a; the census of the 18 publishers' runs since 2026-11-24 found only the two Releases' 14 runs."
+ },
+ {
+  "id": "R1-04c",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(the first Release through a swept publisher, above). No Release has run the republish job.\n",
+  "new": "(the first Release through a swept publisher, above). Nothing has run the republish job yet, which only a dispatch runs.\n",
+  "why": "As R1-04a."
+ },
+ {
+  "id": "R1-05a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "is the first to start).",
+  "new": "is the first to start; v1.15.20: published 2026-11-27).",
+  "why": "The one-artifact note's 'no Release has run them yet' stands unmarked though 0.4.3's run finished (and 0.10.0 ran a swept one); the line is 472 characters, so the mark is short."
+ },
+ {
+  "id": "R1-05b",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "with no install job: no Release has yet run a swept one.\n",
+  "new": "with no install job: no Release has yet run a swept one (v1.15.20: juniper-ci-tools-v0.10.0 did on 2026-11-29, below).\n",
+  "why": "Three lines above the new bullet, unmarked."
+ },
+ {
+  "id": "R1-06a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(`tmp/swept-release-check/`, `tmp/publish-port-verify-all-mains/20261129T232455Z/`) and its scratch (`tmp/s30dd287a/`), to archive before it is removed.\n",
+  "new": "(`tmp/swept-release-check/`, `tmp/publish-port-verify-all-mains/20261129T232455Z/`, `tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/`) and its scratch (`tmp/s30dd287a/`), to archive before it is removed.\n",
+  "why": "The equivalence proof's re-run wrote tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/ in this worktree; the retention list omits it."
+ },
+ {
+  "id": "R1-06b",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(the word diff, the job logs and scratch).\n",
+  "new": "(the word-diff script, the job logs and scratch).\n    - and `tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/`, the equivalence proof's re-run (2026-11-29 23:24:08Z), whose `RESULT` line no file keeps.\n",
+  "why": "Same omission in 'Created outside the repository'; and tmp/s30dd287a/ holds the word diff's script, not its output."
+ },
+ {
+  "id": "R1-07",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "the wheel `4608a2e5…` and the sdist `6f6a193a…` (`RESULT: PASS`). So gap 16's check is done.\n",
+  "new": "the wheel `4608a2e5…` and the sdist `6f6a193a…` (`RESULT: PASS`, runs 20261129T233744Z and 20261129T233803Z; the first ran before the digest regex was fixed, so its digest lines also list the artifact's zip digest, `sha256:36c4ca22…`). So gap 16's check is done.\n",
+  "why": "tmp/swept-release-check/juniper-ci-tools-v0.10.0/20261129T233744Z/result.txt lists sha256:36c4ca22… as a pulled digest, which the landed script cannot print; the record should say which run is evidence."
+ },
+ {
+  "id": "R1-08",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(British to American), and nothing else in the note differs.\n",
+  "new": "(British to American), and nothing else in the note differs. On v1.15.20 it also refuses its Date, Version and Validation-record anchors, which this revision supersedes, and writes nothing; run v1.15.20's writer instead.\n",
+  "why": "Run on the revised plan, v1.15.19's --check prints REFUSED: 3 anchor(s) and 3 pending, which the #2703 explanation does not cover (v1.15.19 recorded the same for v1.15.18's writer)."
+ },
+ {
+  "id": "R1-09",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "both `main` locks pin 0.4.3 beside sentry-sdk 3.0.1. cascor's port follows 0.4.4.\n",
+  "new": "both `main` locks pin 0.4.3 beside sentry-sdk 3.0.1. cascor's port follows 0.4.4; until it lands, cascor's two locks pin sentry-sdk 3.0.0 beside observability 0.4.2 (read 2026-11-29), so no cascor release and no image built from cascor's `main` should precede it (`…REMAINING-TASKS.md` § \"Checked and changed, 2026-11-29\").\n",
+  "why": "Part of the 2026-11-29 news the revision says it carries; R-CASCOR's row has no such gate. Both cascor locks on main read observability 0.4.2 and sentry-sdk 3.0.0."
+ },
+ {
+  "id": "R1-10a",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "_UPLOAD_JOBS = (\"Publish to TestPyPI\", \"Publish to PyPI\")\n# docker pull's own lines",
+  "new": "_UPLOAD_JOBS = (\"Publish to TestPyPI\", \"Publish to PyPI\")\n# The steps that do the checking: a job can succeed with one of them skipped, so each is judged too.\nREQUIRED_STEPS = {\n    \"Publish to TestPyPI\": (\"Verify the dist against SHA256SUMS\", \"Publish to TestPyPI\", \"Verify TestPyPI serves exactly these files\"),\n    \"Verify the TestPyPI install\": (\"Verify install from TestPyPI\",),\n    \"Publish to PyPI\": (\"Verify the dist against SHA256SUMS\", \"Verify TestPyPI still serves exactly these files\", \"Publish to PyPI\", \"Verify PyPI serves exactly these files\"),\n}\n# docker pull's own lines",
+  "why": "Job conclusions alone pass a run whose verification or install step was skipped."
+ },
+ {
+  "id": "R1-10b",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "    report.judge(compare[\"status\"] in (\"ahead\", \"identical\"), f\"tag commit {sha[:12]} contains the port merge {args.port_merge} ({compare['status']}, ahead by {compare['ahead_by']})\")\n",
+  "new": "    report.judge(compare[\"status\"] in (\"ahead\", \"identical\"), f\"tag commit {sha[:12]} contains the port merge {args.port_merge} ({compare['status']}, ahead by {compare['ahead_by']})\")\n    # Containment is not enough: the merge must have changed this workflow, and nothing since may have.\n    wf_path = f\".github/workflows/{args.workflow}\"\n    merge = gh_json(f\"repos/{args.repo}/commits/{args.port_merge}\")\n    blob_at = {ref: gh_json(f\"repos/{args.repo}/contents/{wf_path}?ref={ref}\")[\"sha\"] for ref in (merge[\"sha\"], merge[\"parents\"][0][\"sha\"], sha)}\n    report.judge(blob_at[merge[\"sha\"]] != blob_at[merge[\"parents\"][0][\"sha\"]], f\"the port merge changed {wf_path}\")\n    report.judge(blob_at[sha] == blob_at[merge[\"sha\"]], f\"{wf_path} at the tag is the port merge's ({blob_at[sha][:12]})\")\n",
+  "why": "--port-merge is caller-supplied: any ancestor passes check 1, and a later edit of the workflow goes unseen."
+ },
+ {
+  "id": "R1-10c",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "    by_name = {job[\"name\"]: job for job in jobs}\n    for name, want in EXPECTED_JOBS.items():\n        job = by_name.get(name)\n        got = job[\"conclusion\"] if job else \"absent\"\n        report.judge(got == want, f\"job '{name}': {got} (expected {want})\")\n        for step in job[\"steps\"] if job else []:\n            report.say(f\"       step {step['number']:>2} {step['conclusion']}: {step['name']}\")\n",
+  "new": "    by_name = {job[\"name\"]: job for job in jobs}\n    report.judge(len(by_name) == len(jobs), f\"{len(jobs)} job(s), {len(by_name)} distinct name(s)\")\n    for name, want in EXPECTED_JOBS.items():\n        job = by_name.get(name)\n        got = job[\"conclusion\"] if job else \"absent\"\n        report.judge(got == want, f\"job '{name}': {got} (expected {want})\")\n        for step in job[\"steps\"] if job else []:\n            report.say(f\"       step {step['number']:>2} {step['conclusion']}: {step['name']}\")\n        steps = {step[\"name\"]: step[\"conclusion\"] for step in (job[\"steps\"] if job else [])}\n        for step_name in REQUIRED_STEPS.get(name, ()):\n            report.judge(steps.get(step_name) == \"success\", f\"job '{name}' step '{step_name}': {steps.get(step_name, 'absent')}\")\n",
+  "why": "A repeated job name collapses in by_name, hiding a failed twin; and the checking steps are judged (R1-10a)."
+ },
+ {
+  "id": "R1-11",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "into the plan's passages (§5, the note on the template sweep). Like v1.15.0, no round checks it.\n",
+  "new": "into the plan's passages (Overview; XC-SENTRY; §4 Wave 1; §5; §6; §7.1; §12). Like v1.15.0, no round checks it.\n",
+  "why": "The marks are spread over seven parts of the plan once R1-01 is applied, not only §5's template-sweep note."
+ },
+ {
+  "id": "R1-12",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "and PyPI serves TestPyPI's files; so do both indexes for juniper-ci-tools-v0.10.0 (2026-11-29 01:55:33Z), now the newest Release",
+  "new": "and PyPI serves TestPyPI's files; for juniper-ci-tools-v0.10.0 (2026-11-29 01:55:33Z), now the newest Release, PyPI too serves TestPyPI's files",
+  "why": "'so do both indexes' has no verb it can copy: both indexes do not 'serve TestPyPI's files' to each other."
+ },
+ {
+  "id": "R1-13",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "juniper-observability-v0.4.3 (the unswept publisher)",
+  "new": "juniper-observability-v0.4.3 (whose run predates its publisher's port)",
+  "why": "publish-observability.yml is swept since e2e463ea; it is 0.4.3's run that is not."
+ }
+]

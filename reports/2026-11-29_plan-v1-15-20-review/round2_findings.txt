@@ -1,0 +1,243 @@
+Review round 2 of plan v1.15.20 (session 30dd287a), independent adversarial reviewer, 2026-11-30 UTC.
+Worktree: juniper-ml/.claude/worktrees/quiet-inventing-penguin at 8e27da33 plus the uncommitted change set. The files reviewed were
+unchanged from 00:50:31Z to my last stat at 01:19:14Z.
+Files reviewed:
+- notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md (the plan, v1.15.20);
+- util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py (the writer);
+- util/ad-hoc/2026-11-29_swept_release_sha256_check.py (the check);
+- prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md (the handoff);
+- juniper-ml/tmp/worktree-archive-2026-11-30/ (the archive).
+Sources:
+- notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md (the R-OBS-SC-2 note);
+- the predecessor handoff, HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md;
+- this session's transcript (…quiet-inventing-penguin/30dd287a-cf29-48ef-9c64-9a8e3fc7b5b9.jsonl);
+- gh api, PyPI and the 18 publishers on each repository's main.
+Line numbers are those of the files as they stand.
+Every mechanical fix is in fixes.json beside this file (48 entries), and tmp/s30dd287a/review2/scratch/r2_build_fixes.py validates them:
+- each `old` occurs exactly once, and all 48 apply in sequence;
+- the plan keeps 28 lines over 512 characters;
+- the fixed writer, replayed in memory on origin/main's plan, equals the fixed plan except the session's own pending memory line;
+- the fixed check passes all 18 publishers in the offline harness;
+- the fixed scripts pass flake8 (F, E9, E2, B), the CodeQL prescreen (0 predicted) and `bash -n`.
+Scratch: tmp/s30dd287a/review2/scratch/ only.
+
+Re-derived and CONFIRMED (no finding):
+- the Overtoad's dialog: asked 2026-11-29T23:46:54.783Z, answered 2026-11-30T00:33:05.094Z (transcript lines 986 and 1126); all four labels are verbatim, M11-C's and M11-E's meaning is faithful, and "(each branch is merged)" is true: all six branch heads are ancestors of origin/main (`git merge-base --is-ancestor`, exit 0 each);
+- Release juniper-ci-tools-v0.10.0, published 01:55:33Z on tag commit 7e485e9a; ml#2673 MERGED 2026-11-26T13:08:46Z as e2e463ea; ahead by 11, and the workflow blob 7f2d70284fc8 is the same at both;
+- run 46213391196's job times: Build 01:55:37Z-01:55:59Z, TestPyPI 01:56:04Z-01:56:27Z, install 01:56:30Z-01:56:42Z, PyPI 02:01:45Z-02:02:03Z; the deployment statuses (waiting 01:56:44Z, queued 02:01:44Z);
+- the four result.txt files; the GHCR read at 23:31:58Z (transcript) and at 00:39:40Z (evidence/ghcr_manifest_head.txt);
+- "every run of the 18 publishers since 2026-11-24 belongs to this Release or to 0.4.3's" and "nothing has run the republish job": my census (r2_runs_census.out, 01:00:03Z) finds 14 runs since 2026-11-24, all release runs of those two tags, and 9 workflow_dispatch runs in all, the newest 2026-10-17, none with a republish job;
+- "now the newest Release" (Release census at 01:00:39Z);
+- ml#2708 MERGED 23:48:33Z; ml#2700 MERGED 11:12:45Z (d8224b66); analyses d8224b66 = 326, parent 33e95a1a = 328; alerts 1145 and 1144 fixed 11:19:28Z;
+- the done-check logs sum to 18 PASS; v1.15.19's writer --check REFUSES its Date, Version and Validation anchors as the header says;
+- the R-OBS-SC-2 note's 2026-11-26-to-29 and 2026-11-29 entries (R21 02:00Z, R22 02:01Z PASS, the ruling asked 2026-11-26 23:15:03Z and answered 2026-11-29 01:59:11Z, gate 2 at 21:33:47Z), data#554 at 20:56:16Z and canopy#848 at 20:56:30Z;
+- the four main locks (cascor's two: observability 0.4.2 and sentry-sdk 3.0.0; data's and canopy's: 0.4.3 and 3.0.1); the start prompt has no 0.4.5 note;
+- ml#2693 landed the verifier, and ml#2708's handoff reads "14 of 14";
+- SOURCES.tsv: seven rows PROVED, summing to 1,015,394 files, 13,858 links, 32 other and 20,605,933,826 bytes;
+- MANIFEST.sha256 has 1,015,394 lines and LINKS.txt 14,090 lines with 13,858 ` -> ` entries; the canopy log passes `sha256sum -c`, its line 223 holds the digest, and its mtime is 2026-11-26 04:33:43Z;
+- the wrapper directories' mtimes run from 00:37:52Z to 00:46:38Z, and the archive's script copies are byte-identical to housekeeping/;
+- the R16 caution is scoped right: only giggly (first reflog 2026-11-15), agent-a54 (2026-11-15) and sparkling (2026-11-16) existed during 2026-11-20 to 22; ethereal dates from 2026-11-23, moonlit and purring from 2026-11-26;
+- the memory line the writer will add: only those two memory files were edited by this session (transcript lines 1838 and 1848);
+- round 1's BLOCKER is fully closed: my sweep (r2_stale_sweep.py) finds no unmarked passage giving 0.4.3 its gate, R-OBS-SC-3 0.4.4, R21 or R22 still to come, or R15 owed.
+
+ID: R2-01
+SEVERITY: MAJOR
+WHERE: util/ad-hoc/2026-11-29_swept_release_sha256_check.py:77-82 (REQUIRED_STEPS and its comment), :219-220 (any extra job FAILs), :26-28 (docstring item 2), :8 ("reusable for each later one"); plan :2654 ("The check's step names were widened ..."); writer :330-331; handoff :85-86 (the Trap "Judge either.") and :72 ("Each later Release through a swept publisher: run the check on it.")
+CLAIM: The check is reusable for each later Release through a swept publisher, judging the install step by its two names: "Verify TestPyPI install" (cascor's template) and "Verify install from TestPyPI" (juniper-ml's publishers).
+EVIDENCE: Given a good run, the check FAILs good Releases of 3 of the 18 publishers.
+  - Every publisher on main, fetched with `gh api repos/pcalnon/<repo>/contents/.github/workflows/<file>?ref=main` (scratch/r2_publisher_names.py, output r2_publisher_names.out; files in scratch/publishers/).
+    - The install job's step names come in three forms:
+      - "Verify TestPyPI install": cascor publish.yml, canopy, data, data-client, cascor-client, cascor-worker, and juniper-ml's own publish.yml;
+      - "Verify install from TestPyPI": cascor publish-protocol.yml, recurrence's three, and juniper-ml's ci-tools, config-tools, doc-tools, observability and service-core;
+      - "Verify install from TestPyPI (no-deps, version-only import)": juniper-cascor publish-cascor-model.yml and juniper-ml publish-model-core.yml.
+    - juniper-data publish.yml keeps `notify-consumers: {name: Notify consumer repos, needs: pypi, uses: ./.github/workflows/notify-consumers.yml}`, with no `if:`.
+    - `gh api repos/pcalnon/juniper-data/actions/runs/38084468369/jobs` (v0.17.1) lists "Notify consumer repos / Dispatch juniper-data-published (juniper-recurrence)	success". Lines 219-220 judge any job outside EXPECTED_JOBS a FAIL. The port checker, by contrast, allows this one extra job (plan: "refuses every extra job but juniper-data's notify-consumers").
+    - Upload-job step names and the `${{ env.PUBLISH_PACKAGE }}-dist` artifact name match the check in all 18.
+  - scratch/r2_check_harness_all18.py drives the check's own run_checks() offline.
+    - Every judged fact is synthesized GOOD. Only the job and step names vary, taken from each publisher's main YAML, plus data's notify job as its v0.17.1 run lists it.
+    - Result:
+      r2_check_harness: 15 of 18 pass; fail: ['juniper-cascor__publish-cascor-model.yml', 'juniper-data__publish.yml', 'juniper-ml__publish-model-core.yml']
+      r2_check_harness_fixed: 18 of 18 pass; fail: []
+    - The failing lines are "FAIL job 'Verify the TestPyPI install' step 'Verify TestPyPI install | Verify install from TestPyPI': 0 step(s) so named" and "FAIL job 'Notify consumer repos / Dispatch juniper-data-published (juniper-recurrence)' is not one of the template's".
+  - Why MAJOR: the handoff tells the next session to run this check on every later Release, and its Trap teaches the two-name rule. R-DATA-2 (data 0.18.0) is a named next Release.
+    - A false FAIL there would be read as the publisher failing the one-artifact contract.
+    - The check cannot PASS wrongly in any case I could construct: tag ancestry, blob identity, step conclusions, SHA256SUMS against both indexes and yanked are all judged fail-closed.
+FIX: Apply fixes.json R2-01a to R2-01h.
+  - R2-01a adds the third name.
+  - R2-01b rewrites the comment to list the three forms.
+  - R2-01c adds `_NOTIFY = (("pcalnon/juniper-data", "publish.yml"), "Notify consumer repos / ")` with its reason.
+  - R2-01d prints those jobs instead of judging them.
+  - R2-01e documents the extra-job rule.
+  - R2-01f, R2-01g and R2-01h correct the plan's Validation line, the writer's copy and the handoff's Trap.
+  - Then re-run the check on juniper-ci-tools-v0.10.0 (expect PASS) and on juniper-observability-v0.4.3 (expect FAIL (4)).
+
+ID: R2-02
+SEVERITY: MAJOR
+WHERE: plan :1614 ("The six `git worktree remove`s are the Overtoad's to run, ... the archive's `remove_worktrees.bash` (a dry run first; it never passes `--force` and keeps the branches)."), :59 ("six worktrees' `tmp/` and one scratch directory are archived and the worktrees go"); writer :72-77 (_HOUSEKEEPING_DONE), :102-103; handoff :56-59 ("First the dry run, which lists what each removal would delete ...; then the same with `--execute`."); archive README.md § "The worktrees themselves"
+CLAIM: With every tmp/ archived, the six removals are ready for the Overtoad to run: a dry run, then `--execute`.
+EVIDENCE: The brief allows the dry run, and I ran it: `bash .../tmp/worktree-archive-2026-11-30/remove_worktrees.bash` at 2026-11-30 00:54:45Z (output scratch/remove_dry_run.out).
+  - It REFUSES none, but prints "untracked or modified (git will refuse; resolve by hand):" for five of the six.
+  - Only purring-hugging-hippo is clean. The script never passes --force, so `--execute` would remove one worktree and fail on five.
+  - I counted each worktree in full: `git -C <w> status --porcelain --untracked-files=all`, comparing each untracked file's blob with `origin/main:<path>` (scratch/r2_dirty_census.py at 00:55:45Z, output r2_dirty_census.out).
+    - ethereal-munching-peacock: 39 untracked, 30 of them DIFFER from main's copy (e.g. util/ad-hoc/2026-11-15_build_gate_payload.py 445529db27 vs d0ff23cecb);
+    - moonlit-percolating-sun: 9 untracked, 1 differs (util/ad-hoc/2026-11-26_juniper-ml_one_artifact_sweep_port.py);
+    - giggly-foraging-sunbeam: 2,653 entries (2,613 M, 11 T, 29 ??, 4 differing from main);
+    - sparkling-percolating-meadow: 2,663 entries (2,625 M, 11 T, 27 ??, 2 differing);
+    - agent-a54a0a279acc3a863: 2,547 entries (2,522 M, 11 T, 14 ??, 1 differing);
+    - purring-hugging-hippo: 0.
+  - I sampled the R16 trees' modifications (`git diff` of AGENTS.md and test_sentry.py). They are the rename's substitution, uncommitted there: "ask the owner" -> "ask the Overtoad", "Owner rulings" -> "The Overtoad rulings". The shortstats are 2,624, 2,636 and 2,533 files changed.
+  - None of this content is in the 2026-11-30 archive, which took tmp/ alone (archive_tmp.py SOURCES).
+  - The ruling's question disclosed none of it. Transcript line 986: "Each worktree's whole tmp/ would first be moved ... only then is the worktree removed (each branch is merged)."
+  - The session never ran the dry run: its only cross-worktree git call was `git -C .../sparkling-percolating-meadow status --porcelain --ignored` at 00:34:46Z, which its guard refuses.
+  - A plain `--execute` is safe, since git refuses. The defect is that the record and the handoff present the second half of R41 and R16 as one owner command away.
+    - The only way to finish it, `--force`, would delete 31 untracked drafts that differ from main and about 7,800 substituted tracked-file edits. The ruling covered neither.
+FIX: Apply fixes.json R2-02a to R2-02e.
+  - R2-02a and R2-02b add two sub-bullets under plan :1614, and the same lines to the writer's _HOUSEKEEPING_DONE: the dry run's result, the counts above, and "removing the five needs their untracked files archived and the Overtoad's ruling on `--force`".
+  - R2-02c and R2-02d reword :59: "the worktrees are to go, though git refuses five of the six ...".
+  - R2-02e tells the Overtoad, before REMOVAL_STATE, that `--execute` removes only purring-hugging-hippo.
+  - Recommended besides:
+    - archive the five worktrees' untracked files (or prove each equal to main) before asking;
+    - add one line to the archive README's "The worktrees themselves": "git refuses a worktree with untracked or modified files; on 2026-11-30 five of the six held some";
+    - fill REMOVAL_STATE from the Overtoad's actual run, not from this expectation.
+
+ID: R2-03
+SEVERITY: MAJOR
+WHERE: plan :59 ("... and this record's PR merges when green.", under "The rulings (§6, mid-wave sitting)"), :2655 ("Merge approval: the Overtoad's **"Yes, merge when green (Recommended)"** (...)."); writer :103, :333; handoff :45 ("Merge: **"Yes, merge when green (Recommended)"**, for this session's PR.")
+CLAIM: The Overtoad approved merging this record's PR when it is green.
+EVIDENCE: The answer was to a conditional question. Transcript line 986, header "Merge":
+  - "May I merge this session's juniper-ml PR with util/safe_merge.py once its required checks pass on the current head and its independent review leaves no BLOCKER or MAJOR open?"
+  - Answer (line 1126): "Yes, merge when green (Recommended)".
+  - The plan and the handoff record the label only. The header's "merges when green" drops the review condition, and the brief asks for the meaning as well as the label.
+    - This round has MAJORs open, so the dropped condition is the one that decides whether the PR may merge now.
+  - "(§6, mid-wave sitting)" in :59 also points at a section that does not hold this ruling. The only record is the Validation entry at :2655.
+FIX: Apply fixes.json R2-03a to R2-03e.
+  - :59 becomes "... merges when green, once its independent review leaves no BLOCKER or MAJOR open (the Validation record)".
+  - :2655 quotes the question.
+  - The handoff's :45 names both conditions and util/safe_merge.py.
+  - The writer gets the same text.
+
+ID: R2-04
+SEVERITY: MINOR
+WHERE: plan :1416 ("Gap 4 is R17's (`tmp/retry-after-guard-ssq1mano` is still there)"), :1609 (§6's R16/R17 bullet, unmarked), :1445-1450 ("may go only once all of their `tmp/` is archived (R41), which is not done"; "Not archived, in `moonlit-percolating-sun`: all of `tmp/` but what `SW/` copies"), :1611 and :2785 ("to archive before ... it is removed"); and the path citations into the moved trees at :1250, :1265, :1286, :1290, :2757 and :2783
+CLAIM: v1.15.20 records the archive.
+EVIDENCE: The archive made these passages stale, and none is marked:
+  - `ls -d .../juniper-ml/tmp/retry-after-guard-ssq1mano` -> "No such file or directory".
+  - The "Not archived" lines sit directly under :1446's "v1.15.20: archived on 2026-11-30 ..." and contradict it.
+  - Each cited path now resolves under the archive, not at the cited place. For example, :1290's `tmp/ports/SWEEP_BRIEF.md` in `.claude/worktrees/ethereal-munching-peacock` and :1250's `audit_run3.txt` in `.claude/worktrees/agent-a54a0a279acc3a863/tmp/cascor-publish-artifact/`.
+    - Only the canopy log (:1397) is given its new path.
+  - `python3 -I util/ad-hoc/2026-11-26_archive_one_artifact_sweep_reviews.py --check` still exits 0, but it now prints 69 "PASS <name>: source gone; archived copy matches its pin" lines beside the 70 PASS lines. Its sources sat in the moved trees.
+    - Nothing records that the "70 PASS" of the Validation record (:2649) was measured before the move.
+FIX: Apply fixes.json R2-04a to R2-04f.
+  - :1446 states that all of both worktrees' tmp/, the "not archived" parts included, moved, and gives the relocation rule `juniper-ml/tmp/worktree-archive-2026-11-30/<worktree>/tmp/<the same path>`.
+  - :1416 and :1609 get v1.15.20 marks. The writer gets the matching edits and two new PLAN_EDITS entries.
+  - Optionally add to the Validation record: "the review archive's --check, re-run after the move, reads 70 PASS with 69 sources gone".
+
+ID: R2-05
+SEVERITY: MINOR
+WHERE: plan :1392 ("fails on four counts: a tag before the port, a workflow at the tag other than the port's, and no install job, so no install step."); writer :175-176
+CLAIM: 0.4.3's run had no install step.
+EVIDENCE: tmp/swept-release-check/juniper-observability-v0.4.3/20261130T003900Z/result.txt, job 'Publish to TestPyPI':
+  - "step  7 success: Verify install from TestPyPI".
+  - The run did test the install, inside the upload job, which can mint. The fourth FAIL is "job 'Verify the TestPyPI install' step ...: 0 step(s) so named", meaning no install step in an install job.
+  - The plan's own :1383 says it right ("with no install job").
+FIX: Apply fixes.json R2-05a and R2-05b: "... and no install job, so no install step in one (its `Verify install from TestPyPI` ran inside `Publish to TestPyPI`, a job that can mint)."
+
+ID: R2-06
+SEVERITY: MINOR
+WHERE: util/ad-hoc/2026-11-29_swept_release_sha256_check.py:47-48 ("2 when it cannot start or stops on an error (a failed ``gh`` call, an unreadable SHA256SUMS, an HTTP error other than 404), which it records in ``result.txt``"), :274; handoff :50 ("round 1 ... all applied")
+CLAIM: Errors stop the check with exit 2 and a result.txt (R1-16, applied).
+EVIDENCE: scratch/r2_check_missing_sums.py runs the check's main() with every call synthesized and an artifact that has no SHA256SUMS (output r2_check_missing_sums.out).
+  - The run prints "main() RAISED FileNotFoundError: [Errno 2] No such file or directory: '.../artifact/SHA256SUMS' (python exits 1 with a traceback)" and "result.txt files written: 0".
+  - :274 catches CalledProcessError, ValueError, KeyError and URLError only. FileNotFoundError, TimeoutError (a read timeout in json.load), IndexError and TypeError escape.
+    - They exit 1, the judged-FAIL status, with no record, though the docstring names "an unreadable SHA256SUMS" as a case it records.
+  - With R2-06a, the same run prints "RESULT: ERROR ..." and "main() returned 2", with one result.txt (r2_check_missing_sums_fixed.out).
+FIX: Apply fixes.json R2-06a (`except (subprocess.CalledProcessError, ValueError, KeyError, IndexError, TypeError, OSError)`; URLError, HTTPError and timeouts are OSErrors).
+  - Change handoff :50's "all applied" to "applied (R1-16's error handling completed in round 2)", or state which were partial.
+
+ID: R2-07
+SEVERITY: MINOR
+WHERE: juniper-ml/tmp/worktree-archive-2026-11-30/remove_worktrees.bash:31-32 (and its identical copy tmp/s30dd287a/housekeeping/remove_worktrees.bash)
+CLAIM: The dry run lists what blocks each removal and what `git worktree remove` would delete.
+EVIDENCE: Both listings end in `| head -40` with no count or truncation notice.
+  - In my dry run, giggly-foraging-sunbeam, sparkling-percolating-meadow and agent-a54a0a279acc3a863 each show exactly 40 lines, of 2,653, 2,663 and 2,547 entries, with no sign that more exist.
+  - `git status --porcelain --ignored` also collapses an ignored directory to one entry, so "ignored files" is a list of entries.
+  - The owner decides from this output.
+FIX: Apply fixes.json R2-07a and R2-07b: print "<n> entries ...; the first 40:" for both lists, and "(a directory counts once)" for the ignored one. `bash -n` passes.
+  - Apply the same edit to the housekeeping copy, or re-copy it.
+
+ID: R2-08
+SEVERITY: NIT
+WHERE: writer :78-79 (`_ROUND2 = ""`, `_GATES = ""`), :359-364 (_MEMORY edit); plan (no line yet)
+CLAIM: (unfinished text, not one of the four handoff placeholders)
+EVIDENCE: The writer still carries pending and empty parts.
+  - `python3 -I util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py --check` exits 1 with "~ plan: the prescreen's two blind spots and the PR analyses that read 0); it did... pending".
+    - The writer was modified at 00:50:31Z, after the plan at 00:47:54Z.
+  - _ROUND2 and _GATES are empty, so the Validation record has no round-2 outcome and no gates line (R1-15).
+  - gates.out ran at 00:46:17Z, before the writer's last change.
+  - The handoff's Verification expects `--check` exit 0.
+FIX: After this round:
+  - fill _ROUND2 and _GATES;
+  - re-run the writer on the plan (or from origin/main's copy);
+  - confirm `--check` exits 0;
+  - re-run the gates on the final files.
+
+ID: R2-09
+SEVERITY: NIT
+WHERE: plan :2647, :2650, :2651, :2790, :1612, :2792; handoff :108
+CLAIM: The Validation record's dates, commits and inventory.
+EVIDENCE: Five details are off:
+  - "Its facts were read on 2026-11-29". The landed check's run (00:38:52Z), the GHCR read (00:39:40Z), the archive and the rulings are of 2026-11-30.
+  - `git reflog` gives "8e27da33c HEAD@{2026-11-30T00:36:44Z} merge origin/main: Fast-forward". evidence/equivalence_proof.out reads "cases in tmp/fix-pass-12-equivalence/20261130T003923Z-nsuset05/cases".
+    - So the kept proof output is a re-run on 8e27da33 at 00:39:23Z, not the 98d41b97 run :2649 describes.
+    - Its directory is in neither inventory (:1612, :2790).
+  - origin/main is now fbf8f621. ml#2709 MERGED 2026-11-30T00:49:25Z, changedFiles 4, none of them the plan or the R-OBS-SC-2 note. :2650 stops at 8e27da33, and handoff :108 says the branch was "fast-forwarded to main 8e27da33 before the PR was built".
+  - :2792 lists the archive as "its README.md, MANIFEST.sha256, LINKS.txt and SOURCES.tsv". It also holds archive_tmp.py, holders.py, remove_worktrees.bash and archive_run.log.
+FIX: Apply fixes.json R2-09a to R2-09l (R2-09k and R2-09l are :2792's file list).
+  - Re-read origin/main when the PR is built.
+
+ID: R2-10
+SEVERITY: NIT
+WHERE: plan :1396 ("GHCR served that digest for the tag at 23:31:58Z on 2026-11-29 and 00:39:40Z on 2026-11-30")
+CLAIM: Both GHCR reads are kept.
+EVIDENCE: The two reads are kept in different places.
+  - evidence/ghcr_manifest_head.txt holds only the 00:39:40Z read.
+  - The 23:31:58Z read is in the transcript alone: a tool_result with "docker-content-digest: sha256:411241df…\r\n2026-11-29T23:31:58Z".
+  - R1-14's fix (save it, or cite the transcript) was half applied.
+FIX: Apply fixes.json R2-10a and R2-10b, which name each read's source.
+
+ID: R2-11
+SEVERITY: NIT
+WHERE: plan :58 ("while no cascor release may precede cascor's port"); plan :1391 ("it also judges each checking step")
+CLAIM: (wording)
+EVIDENCE: Two phrases say more than their sources:
+  - The R-OBS-SC-2 note's § "Checked and changed, 2026-11-29" says "no cascor release, and no image built from its `main`, should precede the port". §5 :1414 keeps "should". "may" turns that advice into a prohibition on an owner-gated release.
+  - The check judges the upload and install jobs' steps (REQUIRED_STEPS), not the build job's "Validate distribution metadata" or "Assert release tag matches built version".
+FIX: Apply fixes.json R2-11a to R2-11d.
+
+ID: R2-12
+SEVERITY: NIT
+WHERE: handoff :68-69 ("fix pass 12's n1 (`reports/2026-11-23_one-artifact-template-sweep-reviews/dispositions.md`, the FINAL note and the stopping rule)")
+CLAIM: n1's source is dispositions.md.
+EVIDENCE: The plan's §5 cites n1 as "round 1's n1 (`reports/2026-11-29_fix-pass-12-review/`)", and the predecessor handoff :42-43 agrees.
+FIX: Apply fixes.json R2-12a.
+
+TOTAL: 0 BLOCKER, 3 MAJOR, 4 MINOR, 5 NIT
+
+Residue loss: I read the predecessor handoff's remaining work item by item against the plan, the archive, gh and the transcript.
+- The Overtoad's items:
+  - M11-C and M11-E are ruled and recorded.
+  - R18 and the 2026-11-26 archive's retention are carried. The handoff also adds the 2026-11-30 archive, which the plan's "What remains" omits.
+  - R16 and R17 are ruled, and R17 is done.
+  - The trusted-publisher check is carried.
+- The session items:
+  - SWEEP 28 and 29 are now fix pass 13, with M11-C's pins and fix pass 12's n1.
+  - The residuals' wording is carried.
+  - The first swept Release's check is done.
+  - The stale-passage marking is complete (my sweep finds none left).
+  - n6 is done: the grep prints nothing, and the file's front matter reads "modified: 2026-11-29T11:13:40.216Z".
+- The plan's "What remains" is all in the handoff.
+- Nothing is dropped, but three items are new and unrecorded:
+  - (1) the five dirty worktrees' untracked and modified files outside tmp/ (R2-02): 31 untracked files that differ from main, plus the R16 trees' substituted edits, held in no archive and named in no list. The handoff's removal step cannot complete as written.
+  - (2) the review-archive script's 69 sources, which moved with the trees (R2-04).
+  - (3) the check's false FAILs on juniper-data, cascor-model and model-core (R2-01), which make the handoff's "run the check on each later Release" mislead for 3 of the 18 publishers.
+- A fresh session could act on the handoff alone once R2-01 to R2-03 are applied.

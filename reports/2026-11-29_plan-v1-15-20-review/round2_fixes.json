@@ -1,0 +1,338 @@
+[
+ {
+  "id": "R2-01a",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "    \"Verify the TestPyPI install\": ((\"Verify TestPyPI install\", \"Verify install from TestPyPI\"),),",
+  "new": "    \"Verify the TestPyPI install\": ((\"Verify TestPyPI install\", \"Verify install from TestPyPI\", \"Verify install from TestPyPI (no-deps, version-only import)\"),),",
+  "why": "juniper-cascor's publish-cascor-model.yml and juniper-ml's publish-model-core.yml name their install step 'Verify install from TestPyPI (no-deps, version-only import)'; without it the check fails their next good Release."
+ },
+ {
+  "id": "R2-01b",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "# Each entry is the names one step goes by; the install step's name is a port's own (cascor's template: \"Verify\n# TestPyPI install\"; juniper-ml's publishers: \"Verify install from TestPyPI\"), and exactly one must be there.",
+  "new": "# Each entry is the names one step goes by, and exactly one must be there. The install step's name is a port's own; on\n# main on 2026-11-30 it is \"Verify TestPyPI install\" (cascor's publish.yml, canopy, data, data-client, cascor-client,\n# cascor-worker and juniper-ml's publish.yml), \"Verify install from TestPyPI\" (cascor's protocol, recurrence's three and\n# juniper-ml's ci-tools, config-tools, doc-tools, observability and service-core) or \"Verify install from TestPyPI\n# (no-deps, version-only import)\" (cascor's model and juniper-ml's model-core).",
+  "why": "The comment named two of the three install-step names on main."
+ },
+ {
+  "id": "R2-01c",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "_UPLOAD_JOBS = (\"Publish to TestPyPI\", \"Publish to PyPI\")\n",
+  "new": "_UPLOAD_JOBS = (\"Publish to TestPyPI\", \"Publish to PyPI\")\n# The one extra job the port checker allows: juniper-data's publish.yml calls notify-consumers.yml after the PyPI job\n# (the checker pins that file by sha256), and a run lists a called workflow's jobs as \"<caller job> / <called job>\",\n# e.g. \"Notify consumer repos / Dispatch juniper-data-published (juniper-recurrence)\". Printed, not judged.\n_NOTIFY = ((\"pcalnon/juniper-data\", \"publish.yml\"), \"Notify consumer repos / \")\n",
+  "why": "juniper-data's v0.17.1 run lists 'Notify consumer repos / Dispatch juniper-data-published (juniper-recurrence)'; its swept publish.yml keeps that job (needs: pypi, no if:), which the port checker allows alone."
+ },
+ {
+  "id": "R2-01d",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "    for name in sorted(set(by_name) - set(EXPECTED_JOBS)):\n        report.judge(False, f\"job '{name}' is not one of the template's\")",
+  "new": "    for name in sorted(set(by_name) - set(EXPECTED_JOBS)):\n        if (args.repo, args.workflow) == _NOTIFY[0] and name.startswith(_NOTIFY[1]):\n            report.say(f\"       job '{name}': {by_name[name]['conclusion']} (juniper-data's notify-consumers, allowed)\")\n            continue\n        report.judge(False, f\"job '{name}' is not one of the template's\")",
+  "why": "Without it the check fails juniper-data's next good Release on its notify-consumers jobs."
+ },
+ {
+  "id": "R2-01e",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "   (``REQUIRED_STEPS``) succeeded, since a job can succeed with a step skipped. Each job's steps are printed.",
+  "new": "   (``REQUIRED_STEPS``) succeeded, since a job can succeed with a step skipped. Any other job fails the check, but\n   juniper-data's notify-consumers jobs (``_NOTIFY``), the one extra job the port checker allows, which are printed.\n   Each job's steps are printed.",
+  "why": "The docstring did not say that an extra job fails the check."
+ },
+ {
+  "id": "R2-01f",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "The check's step names were widened past the round's fix, since cascor's template names its install step \"Verify TestPyPI install\" and juniper-ml's \"Verify install from TestPyPI\".",
+  "new": "The check's step names were widened past the round's fix to the install step's three names on `main` (\"Verify TestPyPI install\", \"Verify install from TestPyPI\" and \"Verify install from TestPyPI (no-deps, version-only import)\"), and it allows juniper-data's notify-consumers jobs, the one extra job the port checker allows (review round 2).",
+  "why": "Two names were stated where main has three, and juniper-data's extra job went unmentioned (apply only with R2-01a to R2-01d)."
+ },
+ {
+  "id": "R2-01g",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "    \"      - Each was re-checked at its source and applied. The check's step names were widened past the round's fix, since cascor's template names \"\n    \"its install step \\\"Verify TestPyPI install\\\" and juniper-ml's \\\"Verify install from TestPyPI\\\".\\n\"",
+  "new": "    \"      - Each was re-checked at its source and applied. The check's step names were widened past the round's fix to the install step's three \"\n    \"names on `main` (\\\"Verify TestPyPI install\\\", \\\"Verify install from TestPyPI\\\" and \\\"Verify install from TestPyPI (no-deps, version-only \"\n    \"import)\\\"), and it allows juniper-data's notify-consumers jobs, the one extra job the port checker allows (review round 2).\\n\"",
+  "why": "The writer's copy of R2-01f, so --check stays at exit 0."
+ },
+ {
+  "id": "R2-01h",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "- **The install step's name differs by port**: \"Verify TestPyPI install\" in cascor's template, \"Verify install from\n  TestPyPI\" in juniper-ml's publishers. Judge either.",
+  "new": "- **The install step's name differs by port**, three ways on `main` (2026-11-30): \"Verify TestPyPI install\" (cascor's\n  `publish.yml`, canopy, data, data-client, cascor-client, cascor-worker and juniper-ml's `publish.yml`), \"Verify install\n  from TestPyPI\" (cascor's protocol, recurrence's three and juniper-ml's other sub-packages but model-core) and \"Verify\n  install from TestPyPI (no-deps, version-only import)\" (cascor's model and juniper-ml's model-core). And juniper-data's\n  run lists `Notify consumer repos / ...` jobs, the one extra job the port checker allows. Judge all of them, or the\n  check fails a good Release.",
+  "why": "The trap taught two names; a session following it fails good Releases of three publishers."
+ },
+ {
+  "id": "R2-02a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "the archive's `remove_worktrees.bash` (a dry run first; it never passes `--force` and keeps the branches).\n",
+  "new": "the archive's `remove_worktrees.bash` (a dry run first; it never passes `--force` and keeps the branches).\n        - Its dry run (review round 2, 2026-11-30 00:54:45Z) refuses none, but git will refuse five of the six removals, since the script never passes `--force`: each of the five holds untracked or modified files outside `tmp/`, which the archive does not hold. Only `purring-hugging-hippo` is clean. The ruling's question named only `tmp/`, so removing the five needs their untracked files archived and the Overtoad's ruling on `--force`.\n        - `ethereal-munching-peacock` holds 39 untracked files (30 differ from `main`'s copies) and `moonlit-percolating-sun` 9 (1 differs). The three R16 trees hold 2,547 to 2,663 entries each: 2,522 to 2,625 modified tracked files (sampled: the 2026-11-20 to 2026-11-22 rename's substitution, uncommitted there), 11 type changes and 14 to 29 untracked files, 1 to 4 of them differing from `main`.\n",
+  "why": "The plan presents six removals as ready; git refuses five, over files the archive does not hold."
+ },
+ {
+  "id": "R2-02b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "    \"never passes `--force` and keeps the branches).\\n\"\n)",
+  "new": "    \"never passes `--force` and keeps the branches).\\n\"\n    \"        - Its dry run (review round 2, 2026-11-30 00:54:45Z) refuses none, but git will refuse five of the six removals, since the script never \"\n    \"passes `--force`: each of the five holds untracked or modified files outside `tmp/`, which the archive does not hold. Only \"\n    \"`purring-hugging-hippo` is clean. The ruling's question named only `tmp/`, so removing the five needs their untracked files archived and the \"\n    \"Overtoad's ruling on `--force`.\\n\"\n    \"        - `ethereal-munching-peacock` holds 39 untracked files (30 differ from `main`'s copies) and `moonlit-percolating-sun` 9 (1 differs). The \"\n    \"three R16 trees hold 2,547 to 2,663 entries each: 2,522 to 2,625 modified tracked files (sampled: the 2026-11-20 to 2026-11-22 rename's \"\n    \"substitution, uncommitted there), 11 type changes and 14 to 29 untracked files, 1 to 4 of them differing from `main`.\\n\"\n)",
+  "why": "The writer's copy of R2-02a."
+ },
+ {
+  "id": "R2-02c",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "are archived and the worktrees go (R41, R16, R17);",
+  "new": "are archived, and the worktrees are to go, though git refuses five of the six until their untracked or modified files outside `tmp/` are dealt with (R41, R16, R17);",
+  "why": "'the worktrees go' is not what will happen: five of six are refused."
+ },
+ {
+  "id": "R2-02d",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "are archived and the worktrees go (R41, R16, R17);",
+  "new": "are archived, and the worktrees are to go, though git refuses five of the six until their untracked or modified files outside `tmp/` are dealt with (R41, R16, R17);",
+  "why": "The writer's copy of R2-02c."
+ },
+ {
+  "id": "R2-02e",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "     then the same with `--execute`. REMOVAL_STATE",
+  "new": "     then the same with `--execute`, which removes only `purring-hugging-hippo`: git refuses the other five, which hold\n     untracked or modified files outside `tmp/` that the archive does not hold (review round 2's dry run; the plan's §6).\n     Removing those needs their untracked files archived and the Overtoad's ruling on `--force`. REMOVAL_STATE",
+  "why": "The handoff tells the Overtoad to run --execute as if six removals will go through."
+ },
+ {
+  "id": "R2-03a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "and this record's PR merges when green.\n",
+  "new": "and this record's PR merges when green, once its independent review leaves no BLOCKER or MAJOR open (the Validation record).\n",
+  "why": "The question made the approval conditional on the review; the header drops that, and points at §6, which does not hold this ruling."
+ },
+ {
+  "id": "R2-03b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "and this record's PR merges when green.\\n\"",
+  "new": "and this record's PR merges when green, once its independent review leaves no BLOCKER or MAJOR open (the Validation record).\\n\"",
+  "why": "The writer's copy of R2-03a."
+ },
+ {
+  "id": "R2-03c",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "    - Merge approval: the Overtoad's **\"Yes, merge when green (Recommended)\"** (AskUserQuestion asked 2026-11-29 23:46:54Z, answered 2026-11-30 00:33:05Z; this record's session).",
+  "new": "    - Merge approval: the Overtoad's **\"Yes, merge when green (Recommended)\"** (AskUserQuestion asked 2026-11-29 23:46:54Z, answered 2026-11-30 00:33:05Z; this record's session), to \"May I merge this session's juniper-ml PR with util/safe_merge.py once its required checks pass on the current head and its independent review leaves no BLOCKER or MAJOR open?\".",
+  "why": "Label without meaning: the condition is the question's."
+ },
+ {
+  "id": "R2-03d",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "    + \"    - Merge approval: the Overtoad's **\\\"Yes, merge when green (Recommended)\\\"** (\" + _DIALOG + \").\\n\"",
+  "new": "    + \"    - Merge approval: the Overtoad's **\\\"Yes, merge when green (Recommended)\\\"** (\" + _DIALOG + \"), to \\\"May I merge this session's juniper-ml \"\n    \"PR with util/safe_merge.py once its required checks pass on the current head and its independent review leaves no BLOCKER or MAJOR open?\\\".\\n\"",
+  "why": "The writer's copy of R2-03c."
+ },
+ {
+  "id": "R2-03e",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "  - Merge: **\"Yes, merge when green (Recommended)\"**, for this session's PR.",
+  "new": "  - Merge: **\"Yes, merge when green (Recommended)\"**, for this session's PR, to a question with two conditions: its\n    required checks pass on the current head, and its independent review leaves no BLOCKER or MAJOR open\n    (`util/safe_merge.py`).",
+  "why": "The handoff gives the label only."
+ },
+ {
+  "id": "R2-04a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "    - v1.15.20: archived on 2026-11-30 in `juniper-ml/tmp/worktree-archive-2026-11-30/`, by the Overtoad's ruling (§6).",
+  "new": "    - v1.15.20: all of both worktrees' `tmp/`, the parts listed below as not archived included, moved on 2026-11-30 into `juniper-ml/tmp/worktree-archive-2026-11-30/`, by the Overtoad's ruling (§6). Each path this plan cites under one of the six worktrees' `tmp/` is now at `juniper-ml/tmp/worktree-archive-2026-11-30/<worktree>/tmp/<the same path>`, and R17's directory at `…/juniper-ml-tmp/retry-after-guard-ssq1mano/`.",
+  "why": "The 'Not archived' lines below it now contradict it, and a dozen paths the plan cites into the six trees moved."
+ },
+ {
+  "id": "R2-04b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "_ARC_WT_NEW = _ARC_WT_OLD + \"    - v1.15.20: archived on 2026-11-30 in \" + _ARCHIVE + \", by the Overtoad's ruling (§6).\\n\"",
+  "new": "_ARC_WT_NEW = _ARC_WT_OLD + (\n    \"    - v1.15.20: all of both worktrees' `tmp/`, the parts listed below as not archived included, moved on 2026-11-30 into \" + _ARCHIVE + \", by the \"\n    \"Overtoad's ruling (§6). Each path this plan cites under one of the six worktrees' `tmp/` is now at \"\n    \"`juniper-ml/tmp/worktree-archive-2026-11-30/<worktree>/tmp/<the same path>`, and R17's directory at \"\n    \"`…/juniper-ml-tmp/retry-after-guard-ssq1mano/`.\\n\"\n)",
+  "why": "The writer's copy of R2-04a."
+ },
+ {
+  "id": "R2-04c",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "  - Gap 4 is R17's (`tmp/retry-after-guard-ssq1mano` is still there);",
+  "new": "  - Gap 4 is R17's (`tmp/retry-after-guard-ssq1mano` is still there; v1.15.20: moved on 2026-11-30 into `juniper-ml/tmp/worktree-archive-2026-11-30/juniper-ml-tmp/`, §6);",
+  "why": "The directory is gone from juniper-ml/tmp/ (ls: No such file or directory)."
+ },
+ {
+  "id": "R2-04d",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "; and R17, `juniper-ml/tmp/retry-after-guard-ssq1mano`;\n",
+  "new": "; and R17, `juniper-ml/tmp/retry-after-guard-ssq1mano` (v1.15.20: both ruled 2026-11-30, below; R17's directory is archived, and R16's removals wait on the Overtoad);\n",
+  "why": "§6's R16/R17 bullet carries no mark, though both were ruled and R17 is done."
+ },
+ {
+  "id": "R2-04e",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "_NO_SWEPT_NEW = \"with no install job: no Release has yet run a swept one (v1.15.20: juniper-ci-tools-v0.10.0 did on 2026-11-29, below).\\n\"\n",
+  "new": "_NO_SWEPT_NEW = \"with no install job: no Release has yet run a swept one (v1.15.20: juniper-ci-tools-v0.10.0 did on 2026-11-29, below).\\n\"\n\n_GAP4_OLD = \"  - Gap 4 is R17's (`tmp/retry-after-guard-ssq1mano` is still there);\"\n_GAP4_NEW = (\n    \"  - Gap 4 is R17's (`tmp/retry-after-guard-ssq1mano` is still there; v1.15.20: moved on 2026-11-30 into \"\n    \"`juniper-ml/tmp/worktree-archive-2026-11-30/juniper-ml-tmp/`, §6);\"\n)\n\n_R1617_OLD = \"; and R17, `juniper-ml/tmp/retry-after-guard-ssq1mano`;\\n\"\n_R1617_NEW = (\n    \"; and R17, `juniper-ml/tmp/retry-after-guard-ssq1mano` (v1.15.20: both ruled 2026-11-30, below; R17's directory is archived, and R16's \"\n    \"removals wait on the Overtoad);\\n\"\n)\n",
+  "why": "The writer's definitions for R2-04c and R2-04d."
+ },
+ {
+  "id": "R2-04f",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "    (_NO_SWEPT_OLD, _NO_SWEPT_NEW),\n",
+  "new": "    (_NO_SWEPT_OLD, _NO_SWEPT_NEW),\n    (_GAP4_OLD, _GAP4_NEW),\n    (_R1617_OLD, _R1617_NEW),\n",
+  "why": "The writer's PLAN_EDITS entries for R2-04c and R2-04d."
+ },
+ {
+  "id": "R2-05a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "and no install job, so no install step. Its files too are the same on both indexes.",
+  "new": "and no install job, so no install step in one (its `Verify install from TestPyPI` ran inside `Publish to TestPyPI`, a job that can mint). Its files too are the same on both indexes.",
+  "why": "0.4.3's run did run an install step, step 7 of its TestPyPI job (result.txt of run 20261130T003900Z)."
+ },
+ {
+  "id": "R2-05b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\"before the port, a workflow at the tag other than the port's, and no install job, so no install step. Its files too are the same on both indexes.\\n\"",
+  "new": "\"before the port, a workflow at the tag other than the port's, and no install job, so no install step in one (its `Verify install from TestPyPI` ran \"\n    \"inside `Publish to TestPyPI`, a job that can mint). Its files too are the same on both indexes.\\n\"",
+  "why": "The writer's copy of R2-05a."
+ },
+ {
+  "id": "R2-06a",
+  "file": "util/ad-hoc/2026-11-29_swept_release_sha256_check.py",
+  "old": "    except (subprocess.CalledProcessError, ValueError, KeyError, urllib.error.URLError) as error:",
+  "new": "    except (subprocess.CalledProcessError, ValueError, KeyError, IndexError, TypeError, OSError) as error:  # OSError: URLError, timeouts, a missing file",
+  "why": "A missing SHA256SUMS raises FileNotFoundError, which escaped: exit 1 (a judged FAIL's status) with a traceback and no result.txt."
+ },
+ {
+  "id": "R2-07a",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/remove_worktrees.bash",
+  "old": "  if [[ -n \"$dirty\" ]]; then echo \"   untracked or modified (git will refuse; resolve by hand):\"; echo \"$dirty\" | sed 's/^/      /' | head -40; fi",
+  "new": "  if [[ -n \"$dirty\" ]]; then echo \"   untracked or modified: $(printf '%s\\n' \"$dirty\" | wc -l) entries (git will refuse; resolve by hand); the first 40:\"; echo \"$dirty\" | sed 's/^/      /' | head -40; fi",
+  "why": "The dry run showed 40 of giggly-foraging-sunbeam's entries and no sign of the rest."
+ },
+ {
+  "id": "R2-07b",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/remove_worktrees.bash",
+  "old": "  if [[ -n \"$ignored\" ]]; then echo \"   ignored files outside caches, which removal deletes:\"; echo \"$ignored\" | sed 's/^/      /' | head -40; fi",
+  "new": "  if [[ -n \"$ignored\" ]]; then echo \"   ignored entries outside caches, which removal deletes: $(printf '%s\\n' \"$ignored\" | wc -l) (a directory counts once); the first 40:\"; echo \"$ignored\" | sed 's/^/      /' | head -40; fi",
+  "why": "The same truncation, on the list of what git worktree remove deletes without asking."
+ },
+ {
+  "id": "R2-09a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "Its facts were read on 2026-11-29: the Release,",
+  "new": "Its facts were read on 2026-11-29 and 2026-11-30: the Release,",
+  "why": "The landed check's run (00:38:52Z), the GHCR read (00:39:40Z), the archive and the rulings are of 2026-11-30."
+ },
+ {
+  "id": "R2-09b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "Its facts were read on 2026-11-29: the Release,",
+  "new": "Its facts were read on 2026-11-29 and 2026-11-30: the Release,",
+  "why": "The writer's copy of R2-09a."
+ },
+ {
+  "id": "R2-09c",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(ml#2706, no files; ml#2708, ten new files), which touch neither",
+  "new": "(ml#2706, no files; ml#2708, ten new files) and `fbf8f621` (ml#2709, merged 2026-11-30 00:49:25Z, four files), which touch neither",
+  "why": "main moved again; ml#2709 touches neither file, so the anchors hold."
+ },
+ {
+  "id": "R2-09d",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\"ml#2708, ten new files), which touch neither the plan nor",
+  "new": "\"ml#2708, ten new files) and `fbf8f621` (ml#2709, merged 2026-11-30 00:49:25Z, four files), which touch neither the plan nor",
+  "why": "The writer's copy of R2-09c."
+ },
+ {
+  "id": "R2-09e",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "the proof's (`RESULT: PASS (statement diff as expected; 13 of 13 cases equal)`),",
+  "new": "the proof's (`RESULT: PASS (statement diff as expected; 13 of 13 cases equal)`, from its re-run of 00:39:23Z on `8e27da33`, cases in `tmp/fix-pass-12-equivalence/20261130T003923Z-nsuset05/`),",
+  "why": "The kept output is not the 98d41b97 run's: the worktree fast-forwarded at 00:36:44Z and the proof re-ran at 00:39:23Z."
+ },
+ {
+  "id": "R2-09f",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\"cases equal)`), the word diff's,",
+  "new": "\"cases equal)`, from its re-run of 00:39:23Z on `8e27da33`, cases in `tmp/fix-pass-12-equivalence/20261130T003923Z-nsuset05/`), the word diff's,",
+  "why": "The writer's copy of R2-09e."
+ },
+ {
+  "id": "R2-09g",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(the done-check) and `tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/` (the proof's re-run);",
+  "new": "(the done-check), `tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/` (the proof's re-run on `98d41b97`) and `…/20261130T003923Z-nsuset05/` (its re-run on `8e27da33`, whose output `evidence/` keeps);",
+  "why": "The second proof directory is not inventoried."
+ },
+ {
+  "id": "R2-09h",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "done-check) and `tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/` (the proof's re-run);\\n\"",
+  "new": "done-check), `tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/` (the proof's re-run on `98d41b97`) and `…/20261130T003923Z-nsuset05/` (its re-run on `8e27da33`, whose output `evidence/` keeps);\\n\"",
+  "why": "The writer's copy of R2-09g."
+ },
+ {
+  "id": "R2-09i",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "`tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/`) and its scratch",
+  "new": "`tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/` and `…/20261130T003923Z-nsuset05/`) and its scratch",
+  "why": "§6's inventory of this worktree misses the same directory."
+ },
+ {
+  "id": "R2-09j",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "`tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/`) and its scratch",
+  "new": "`tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/` and `…/20261130T003923Z-nsuset05/`) and its scratch",
+  "why": "The writer's copy of R2-09i."
+ },
+ {
+  "id": "R2-09k",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(new; its `README.md`, `MANIFEST.sha256`, `LINKS.txt` and `SOURCES.tsv`): the",
+  "new": "(new; its `README.md`, `MANIFEST.sha256`, `LINKS.txt`, `SOURCES.tsv` and `archive_run.log`, with copies of `archive_tmp.py`, `holders.py` and `remove_worktrees.bash`): the",
+  "why": "The archive also holds the log and three script copies, one of which the handoff tells the Overtoad to run."
+ },
+ {
+  "id": "R2-09l",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\" (new; its `README.md`, `MANIFEST.sha256`, `LINKS.txt` and \"\n    \"`SOURCES.tsv`): the",
+  "new": "\" (new; its `README.md`, `MANIFEST.sha256`, `LINKS.txt`, `SOURCES.tsv` and \"\n    \"`archive_run.log`, with copies of `archive_tmp.py`, `holders.py` and `remove_worktrees.bash`): the",
+  "why": "The writer's copy of R2-09k."
+ },
+ {
+  "id": "R2-10a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "and GHCR served that digest for the tag at 23:31:58Z on 2026-11-29 and 00:39:40Z on 2026-11-30.",
+  "new": "and GHCR served that digest for the tag at 23:31:58Z on 2026-11-29 (this record's session's transcript) and 00:39:40Z on 2026-11-30 (`tmp/s30dd287a/evidence/ghcr_manifest_head.txt`).",
+  "why": "R1-14 half applied: only the second read is kept in a file."
+ },
+ {
+  "id": "R2-10b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "and GHCR served that digest for the tag at 23:31:58Z on 2026-11-29 and 00:39:40Z on 2026-11-30.\\n\"",
+  "new": "and GHCR served that digest for the tag at 23:31:58Z on 2026-11-29 (this record's session's \"\n    \"transcript) and 00:39:40Z on 2026-11-30 (`tmp/s30dd287a/evidence/ghcr_manifest_head.txt`).\\n\"",
+  "why": "The writer's copy of R2-10a."
+ },
+ {
+  "id": "R2-11a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "while no cascor release may precede cascor's port.",
+  "new": "while no cascor release should precede cascor's port.",
+  "why": "The source says 'should precede'; 'may' turns its advice into a prohibition the plan imposes on an owner-gated release."
+ },
+ {
+  "id": "R2-11b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "while no cascor release may precede ",
+  "new": "while no cascor release should precede ",
+  "why": "The writer's copy of R2-11a."
+ },
+ {
+  "id": "R2-11c",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "(it also judges each checking step, the job names and the workflow's blob)",
+  "new": "(it also judges the upload and install jobs' checking steps, the job names and the workflow's blob)",
+  "why": "The build job's checks (Validate distribution metadata, Assert release tag matches built version) are not judged."
+ },
+ {
+  "id": "R2-11d",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "(it also judges each checking step, the job names and the workflow's blob)",
+  "new": "(it also judges the upload and install jobs' checking steps, the job names and the workflow's blob)",
+  "why": "The writer's copy of R2-11c."
+ },
+ {
+  "id": "R2-12a",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "     that also takes fix pass 12's n1 (`reports/2026-11-23_one-artifact-template-sweep-reviews/dispositions.md`, the\n     FINAL note and the stopping rule). The plan's §5, the note on the template sweep, \"What remains\", is the authority.",
+  "new": "     that also takes fix pass 12's n1 (`reports/2026-11-29_fix-pass-12-review/`), under the FINAL note and the stopping\n     rule of `reports/2026-11-23_one-artifact-template-sweep-reviews/dispositions.md`. The plan's §5, the note on the\n     template sweep, \"What remains\", is the authority.",
+  "why": "n1 is round 1's of reports/2026-11-29_fix-pass-12-review/ (the plan's §5), not a dispositions.md item."
+ }
+]
