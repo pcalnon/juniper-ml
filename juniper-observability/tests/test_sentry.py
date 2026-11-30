@@ -39,6 +39,10 @@ _DSN = "https://key@sentry.io/0"
 _SDK2_OPTIONS = {"dsn", "traces_sample_rate", "release", "before_send", "send_default_pii", "include_local_variables", "enable_logs", "before_send_transaction"}
 _SDK3_OPTIONS = {"dsn", "traces_sample_rate", "release", "before_send", "data_collection", "before_send_span", "integrations", "attach_stacktrace"}
 
+#: 0.4.4's profiling options, as juniper-cascor's bootstrap ``sentry_sdk.init`` passes them. Both
+#: majors take both under these names, and ``configure_sentry`` passes each only when given.
+_PROFILING = {"profile_session_sample_rate": 1.0, "profile_lifecycle": "trace"}
+
 #: As the ASGI integration records them: lower-case. Spelled out rather than read from the
 #: module, so that dropping a name from the hook's set fails here instead of shrinking the test.
 _SENSITIVE_HEADER_NAMES = ("x-api-key", "authorization", "cookie", "proxy-authorization", "sec-websocket-protocol", "x-csrf-token", "x-xsrf-token")
@@ -92,13 +96,48 @@ class TestConfigureSentry:
         """3.0.0 raises on a 2.x-only option; 2.76.0 would switch to its 3.x behaviour on ``data_collection``."""
         assert set(_init_kwargs(major, _DSN, "juniper-test", "1.0.0", send_pii=send_pii)) == expected
 
-    def test_every_option_is_one_the_installed_sdk_accepts(self):
-        """The options for the installed major are all parameters of the installed ``sentry_sdk.init``."""
+    @pytest.mark.parametrize("profiling", [{}, _PROFILING], ids=["default", "profiling"])
+    def test_every_option_is_one_the_installed_sdk_accepts(self, profiling):
+        """The options for the installed major are all parameters of the installed ``sentry_sdk.init``, the profiling ones included."""
         from sentry_sdk.consts import ClientConstructor
 
         accepted = set(inspect.signature(ClientConstructor.__init__).parameters)
-        options = set(_init_kwargs(_SDK_MAJOR, _DSN, "juniper-test", "1.0.0"))
+        options = set(_init_kwargs(_SDK_MAJOR, _DSN, "juniper-test", "1.0.0", **profiling))
         assert options <= accepted, sorted(options - accepted)
+
+    @pytest.mark.parametrize(("major", "base"), [(2, _SDK2_OPTIONS), (3, _SDK3_OPTIONS)])
+    @pytest.mark.parametrize(
+        ("profiling", "passed"),
+        [
+            ({}, {}),
+            ({"profile_session_sample_rate": None, "profile_lifecycle": None}, {}),
+            ({"profile_session_sample_rate": 1.0}, {"profile_session_sample_rate": 1.0}),
+            ({"profile_lifecycle": "trace"}, {"profile_lifecycle": "trace"}),
+            ({"profile_session_sample_rate": 0.0, "profile_lifecycle": "manual"}, {"profile_session_sample_rate": 0.0, "profile_lifecycle": "manual"}),
+            # Besides 0.0 and 1.0, where an equality check would pass a rate sent through ``int`` or ``bool``.
+            ({"profile_session_sample_rate": 0.25, "profile_lifecycle": "trace"}, {"profile_session_sample_rate": 0.25, "profile_lifecycle": "trace"}),
+            (_PROFILING, _PROFILING),
+        ],
+    )
+    def test_the_profiling_options_are_passed_only_when_given(self, major, base, profiling, passed):
+        """On either major, each under its own name with the value given; ``0.0`` is given, not absent.
+
+        Without them the keywords are exactly 0.4.3's, so nothing is profiled. ``None`` is never
+        passed: an explicit ``profile_lifecycle=None`` matches neither lifecycle, and the SDK would
+        not start the profiler even by hand (measured on 2.35.0, 2.77.0 and 3.0.1).
+        """
+        kwargs = _init_kwargs(major, _DSN, "juniper-test", "1.0.0", **profiling)
+        assert set(kwargs) == base | set(passed)
+        assert {name: kwargs[name] for name in passed} == passed
+        # The objects given, not equal ones: ``True == 1.0`` and ``0 == 0.0``.
+        assert all(kwargs[name] is profiling[name] for name in passed), {name: kwargs[name] for name in passed}
+
+    def test_the_profiling_parameters_are_keyword_only_and_default_to_none(self):
+        """A consumer names them (juniper-cascor's port will); ``None`` means "not given", the default."""
+        parameters = inspect.signature(configure_sentry).parameters
+        for name in ("profile_session_sample_rate", "profile_lifecycle"):
+            assert parameters[name].kind is inspect.Parameter.KEYWORD_ONLY
+            assert parameters[name].default is None
 
     def test_the_installed_major_is_the_one_used(self):
         """Unpatched, ``configure_sentry`` takes the installed SDK's options."""
