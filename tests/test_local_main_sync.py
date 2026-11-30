@@ -522,6 +522,20 @@ class GuardedRepositoryTests(GitWorld):
         self.assert_refused(self.git(self.work, "commit", "-q", "--no-verify", "-m", "x", check=False), "refusing to commit on 'main'")
         self.assertEqual(self.git(self.work, "status", "--porcelain").stdout, "A  x.txt\n", "the staged change must survive")
 
+    def test_outside_juniper_ml_a_refusal_points_at_juniper_mls_copy_of_the_tool(self) -> None:
+        self.write(self.work, "x.txt", "x\n")
+        self.git(self.work, "add", "x.txt")
+        proc = self.git(self.work, "commit", "-q", "-m", "x", check=False)
+        self.assertIn("Check local main:  python3 ~/Development/python/Juniper/juniper-ml/util/local_main_sync.py --repo . status\n", proc.stderr)
+
+    def test_inside_juniper_ml_a_refusal_points_at_the_tool_in_place(self) -> None:
+        self.write(self.work, "util/local_main_sync.py", "# stands in for juniper-ml's tool\n")
+        self.write(self.work, "x.txt", "x\n")
+        self.git(self.work, "add", "x.txt")
+        proc = self.git(self.work, "commit", "-q", "-m", "x", check=False)
+        self.assertIn("Check local main:  python3 util/local_main_sync.py status\n", proc.stderr)
+        self.assertNotIn("--repo .", proc.stderr)
+
     def test_amend_on_main_is_refused(self) -> None:
         self.assert_refused(self.git(self.work, "commit", "--amend", "-q", "-m", "reworded", check=False), "refusing to commit on 'main'")
 
@@ -587,10 +601,14 @@ class GuardedRepositoryTests(GitWorld):
         proc = self.git(self.work, "pull", "--rebase", "origin", check=False)
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("refusing to rebase 'main': it holds 1 commit(s)", proc.stderr)
+        self.assertIn("See what they are:       python3 ~/Development/python/Juniper/juniper-ml/util/local_main_sync.py --repo . status\n", proc.stderr)
+        self.assertIn("Keep them, reset main:   python3 ~/Development/python/Juniper/juniper-ml/util/local_main_sync.py --repo . repair --apply\n", proc.stderr)
         self.assertEqual(self.sha(self.work, "main"), local)
         self.assertFalse((self.work / ".git" / "rebase-merge").exists())
+        self.write(self.work, "util/local_main_sync.py", "# stands in for juniper-ml's tool\n")
         proc = self.git(self.work, "rebase", "origin/main", check=False)
         self.assertIn("refusing to rebase 'main'", proc.stderr)
+        self.assertIn("See what they are:       python3 util/local_main_sync.py status\n", proc.stderr)
         self.assertEqual(self.sha(self.work, "main"), local)
 
     def test_rebasing_a_main_that_is_only_behind_is_let_through(self) -> None:
