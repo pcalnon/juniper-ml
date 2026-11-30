@@ -101,7 +101,7 @@ The handoff has two HIGH problems. Its F5 fix would do nothing, and canopy#685 h
 
 ## Items confirmed as carried
 
-- **Validations owed:** #690 on both commits (20:42:33Z, "my successor's first task") and #685. The judgement calls (a)–(c) match `canopy685-implementation-report.md:64-67`.
+- **Validations owed:** #690 on both commits (20:42:33Z, "my successor's first task") and #685. The judgment calls (a)–(c) match `canopy685-implementation-report.md:64-67`.
 - **Fix-forward items:** F1→#685, F2, F3 plus F8, F4 as APD-CASCOR-014, F6, F7, F9 and F10 all match the bytes-compare validation.
 - **Owner steps:** the lock lines (data `:88`, cascor `:63`, canopy `:79`, canopy's `<0.5.0` cap) and the possibly polluted live Sentry project.
 - **CASCOR-008/-013:** held until #690 merges and validates (19:25:30Z, 20:25:20Z).
