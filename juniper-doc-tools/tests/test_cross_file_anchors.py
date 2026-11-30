@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pytest
 
-from juniper_doc_tools.check_doc_links import validate_directory, validate_file
+import juniper_doc_tools.check_doc_links as cdl
 
 
 def _write(path: Path, text: str) -> Path:
@@ -33,7 +33,7 @@ def test_a_missing_heading_in_another_file_is_reported(make_repo: Callable[..., 
     _write(repo / "docs" / "target.md", "# Target\n\n## Present heading\n")
     md = _write(repo / "docs" / "source.md", "# Source\n\n[gone](target.md#renamed-heading)\n")
 
-    errors, _ = validate_file(md, repo)
+    errors, _ = cdl.validate_file(md, repo)
 
     assert len(errors) == 1
     assert "source.md:3: broken anchor [gone](target.md#renamed-heading)" in errors[0]
@@ -112,7 +112,7 @@ def test_control_the_verbose_ok_line_is_unchanged_for_a_valid_anchor(make_repo: 
     _write(repo / "target.md", "# Target\n")
     md = _write(repo / "source.md", "[ok](target.md#target)\n")
 
-    validate_file(md, repo, verbose=True)
+    cdl.validate_file(md, repo, verbose=True)
 
     assert "OK (file):" in capsys.readouterr().out
 
@@ -129,7 +129,7 @@ def test_a_missing_heading_in_a_sibling_repository_is_reported_in_check_mode(tmp
     eco, repo = _ecosystem(tmp_path)
     md = _write(repo / "README.md", "[ok](../juniper-data/docs/api.md#endpoints) [bad](../juniper-data/docs/api.md#routes)\n")
 
-    errors, skipped = validate_file(md, repo, cross_repo_mode="check", ecosystem_root=eco)
+    errors, skipped = cdl.validate_file(md, repo, cross_repo_mode="check", ecosystem_root=eco)
 
     assert skipped == 0
     assert len(errors) == 1
@@ -141,7 +141,7 @@ def test_control_skip_and_warn_modes_do_not_read_a_sibling(tmp_path: Path, mode:
     eco, repo = _ecosystem(tmp_path)
     md = _write(repo / "README.md", "[bad](../juniper-data/docs/api.md#routes)\n")
 
-    errors, skipped = validate_file(md, repo, cross_repo_mode=mode, ecosystem_root=eco)
+    errors, skipped = cdl.validate_file(md, repo, cross_repo_mode=mode, ecosystem_root=eco)
 
     assert errors == []
     assert skipped == 1
@@ -149,8 +149,6 @@ def test_control_skip_and_warn_modes_do_not_read_a_sibling(tmp_path: Path, mode:
 
 def test_validate_directory_reads_each_target_once(make_repo: Callable[..., Path], monkeypatch: pytest.MonkeyPatch) -> None:
     """One run reads a target's headings once, however many files link to it."""
-    import juniper_doc_tools.check_doc_links as cdl
-
     repo = make_repo()
     _write(repo / "target.md", "# Target\n\n## A\n")
     for n in range(5):
@@ -163,7 +161,7 @@ def test_validate_directory_reads_each_target_once(make_repo: Callable[..., Path
         return real(content)
 
     monkeypatch.setattr(cdl, "_extract_headings", counting)
-    result = validate_directory(repo, cross_repo_mode="skip")
+    result = cdl.validate_directory(repo, cross_repo_mode="skip")
 
     assert result.files_with_errors == 0
     # Each of the 6 files is read once for its own headings, and target.md once more as a link target.
