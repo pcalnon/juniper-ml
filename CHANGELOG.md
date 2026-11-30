@@ -433,6 +433,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The local-main guard's refusals name a tool that exists in every repository.** The two hooks that
+  `util/local_main_sync.py guard` installs told the reader to run `python3 util/local_main_sync.py status` (and
+  `repair --apply`), a path only juniper-ml has. Installed in juniper-harcot, or any other Juniper repository, the
+  advice failed exactly when it was needed. Each hook now names the tool in place when the checkout has
+  `util/local_main_sync.py`, and otherwise juniper-ml's copy aimed back with `--repo .`. They also no longer claim
+  that GitHub refuses every direct push to `main`: juniper-harcot, private on the free plan, has no such rule. A
+  `guard --apply` updates an installed older copy in place. `tests/test_local_main_sync.py` pins both forms for
+  both hooks.
+
 - **Two `notes/` links into another file's heading reach a heading again** (the Overtoad's ruling 51 of 2026-11-30,
   "Links, then the checker (Recommended)", in the Cursor flood-4 arc; its record is
   `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` §8). `juniper-check-doc-links` checks a link into
