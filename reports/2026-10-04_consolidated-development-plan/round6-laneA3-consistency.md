@@ -88,13 +88,13 @@ The table holds 0 BLOCKER, 1 MAJOR, 16 MINOR and 10 NIT.
 
 - **Live state**: GitHub and PyPI, including whether ml#2122 is still mergeable or armable; the host; and the trio's launch mode. No REST call was made.
 - **The scan tool**: whether case 22's "this plan's own PR passes with 0 findings" still holds. It was measured on 36 files before v1.5 and `round5-reconciliation.md` existed. That is Lane A1's remit.
-- **Recurrence and Sentry**: whether recurrence initialises Sentry through juniper-observability. If it does, vehicle (a), cut from the v0.5.0 tag, ships pre-R-OBS-SC locks in its image, and §9 L820 omits recurrence.
+- **Recurrence and Sentry**: whether recurrence initializes Sentry through juniper-observability. If it does, vehicle (a), cut from the v0.5.0 tag, ships pre-R-OBS-SC locks in its image, and §9 L820 omits recurrence.
 - **Juniper-slacker**: whether it is public. It is in Tier 2's ten, but not in the plan's "nine".
 - **External documents**: the content of their sections beyond those opened above.
 
 ## What this report cannot support
 
-- **Severities are judgement.** R6A3-01 rests on the plan's own cap-first rule and on round 1's correction. It cannot say which release the owner intends.
+- **Severities are judgment.** R6A3-01 rests on the plan's own cap-first rule and on round 1's correction. It cannot say which release the owner intends.
 - **This is consistency, not correctness.** Facts were re-derived only where a disagreement needed a source; Lane A2 re-derives round 5's claims.
 - **Both ID instruments are blind to some IDs.** They see `P<n>-<NN>` and `P<n>-R<NN>` only, so `P2-R8` and `P5-01a..j` were checked by eye.
 - **No state after the end of the window.**

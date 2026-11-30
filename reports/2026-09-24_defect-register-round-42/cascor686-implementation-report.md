@@ -6,8 +6,8 @@ I opened **PR #686**, read back with `gh pr view`: https://github.com/pcalnon/ju
 
 **Main moved.** #684 (CI-only, plus a CHANGELOG entry under `### Added`) landed after `0e016a7`, so I rebased before opening; no release was cut. A fetch just before opening showed main still at `33c965b`. Open PR #685 (auto-merge armed) also touches `manager.py` and `CHANGELOG.md`. It test-merges cleanly with mine and has no semantic overlap, but whichever lands second will need an update-branch.
 
-**The predecessor's work-in-progress.** It failed exactly 7 existing tests, all intended behaviour changes. I kept most of it, with two fixes:
-- I restructured `_rebind_dataset_record_locked` without changing its behaviour.
+**The predecessor's work-in-progress.** It failed exactly 7 existing tests, all intended behavior changes. I kept most of it, with two fixes:
+- I restructured `_rebind_dataset_record_locked` without changing its behavior.
 - `_reload_dataset(fetch_path=...)` now defaults to `None`. The old default would have told a direct call that its dataset was still staged.
 
 All tests, docs and the CHANGELOG entry were missing, and I wrote them.

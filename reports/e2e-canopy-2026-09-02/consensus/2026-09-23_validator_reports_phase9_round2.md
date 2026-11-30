@@ -8,7 +8,7 @@ Verbatim final report of the round-2 lane (a fresh agent, briefed only on the ro
 
 *agent `a47f080dd2d65e271` · round 1 · last-assistant-text (not resumed) · 11301 chars*
 
-**VERDICT: MERGE-WITH-FIXES.** The corrections change no behaviour, the tests still pass, and the body of each corrected claim holds up. What fails is the record: one MAJOR and six MINOR findings, all about text.
+**VERDICT: MERGE-WITH-FIXES.** The corrections change no behavior, the tests still pass, and the body of each corrected claim holds up. What fails is the record: one MAJOR and six MINOR findings, all about text.
 
 Two things moved during the review, and the findings account for both:
 - **PR body:** it was rewritten at 20:09:51Z (GraphQL `userContentEdits`), after my first read. Everything below is against the current body (9,784 chars). That rewrite already fixed "stop clears it", the Network Evolution clause, the "three of four" pooling, "single commit" and "`src/` tree is `ce78e0de`'s".
@@ -100,7 +100,7 @@ Two things moved during the review, and the findings account for both:
   - The bridge buffers weights only from `metrics` frames (`ws_dash_bridge.js:217-237`).
   - Demo mode has no replay (`main.py:2968`) and sends no `weights`.
   - This holds whichever cascor is deployed.
-- **The Stop behaviour.** `_merge_session` clears only on an empty body, and cascor's stop echoes the id (`manager.py:6085`). The session Store is memory-scoped (`:120`) with two writers, so "until the page reloads" and "keeps its session view" both hold.
+- **The Stop behavior.** `_merge_session` clears only on an empty body, and cascor's stop echoes the id (`manager.py:6085`). The session Store is memory-scoped (`:120`) with two writers, so "until the page reloads" and "keeps its session view" both hold.
 - **The broadcast and the buffer.** The broadcast reaches every connection when no channel is given (`websocket_manager.py:706-712`). The bridge caps at 100 entries, dropping the oldest (`:229-232`). The drain has no session filter (`:545-557`). Decision Boundary ignores the buffer without a session (`:243`).
 - **All the numbers reproduce:** +1.48% / +2.66% (the "1.5–2.7%"), 0.7893, 0.7602, 0.8790, X1 at −45.01% / −26.69% (beat both), INCONSISTENT under the rule, the A/B's −41.9% / −32.3%, and about 0.6 Hz delivered.
 - **Provenance.** "The same change" holds: the `src`+`docs` diffs match outside hunk headers and the regenerated snapshot. `f4d864df` is `ce78e0de` plus three CHANGELOG sentences. Both commits are GitHub-verified.
@@ -113,7 +113,7 @@ Two things moved during the review, and the findings account for both:
 
 **WHAT I COULD NOT CHECK**
 - The host-load readings (7.89 / 13.10) and "C1 started 40 s after the test suite": no artifact exists for either.
-- The running cascor on `:8202` and any live browser behaviour: off-limits. The weights claims are verified from source only.
+- The running cascor on `:8202` and any live browser behavior: off-limits. The weights claims are verified from source only.
 - CI on `2fa134f8`: 15 pass, 4 pending, 5 skipping. The PR is a draft and behind `main`.
 - An uncommitted Phase 9 anywhere other than the on-disk ledger copies.
 

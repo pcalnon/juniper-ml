@@ -19,8 +19,8 @@ used anywhere in this report; every assertion below is a quote from a committed 
 |---|---|---|
 | **C1** — D4/§5.5 specified an inline ✕ on the dataset dropdown whose side-effect was "the model table re-activates fully via the gate" | **CONFIRMED, verbatim** | design doc `:54` (D4) and `:152-157` (§5.5) |
 | **C2** — the escape hatch was NOT implemented; dataset dropdown `clearable=False` (`:1334`) and restart-modal one likewise (`:5422`) | **CONFIRMED**, and *explicitly recorded as deferred* in the shipping PR | `dashboard_manager.py:1334`, `:5422`; `git log -S"clearable=True"` returns **zero commits on any branch, ever**; PR #394 body states "**Inline ✕ (D4) deferred**" |
-| **C3** — §5.6's premise is FALSE as shipped; both sides hold a value and each hard-disables the far side, so the far-side option is permanently greyed | **CONFIRMED IN SUBSTANCE, REFUTED IN WORDING** | The consequence is exactly right and statically provable. But the premise sentence is not *false* — it is **vacuously true and therefore inert**. See §3. |
-| **C4** — OQ-6 never resolved; no model-side conflict *policy*, only a hard block; dataset side auto-snaps (`:2687`) vs model side hard-blocks (`:3050`) | **CONFIRMED**, plus a **bonus defect**: the shipped snap is labelled with the *wrong* policy name | design doc `:305` (OQ-6 open); `_gate_dataset_options_handler:2687` docstring says "dataset-primary conflict policy, D5" but the behaviour it describes is the design's **model-primary** |
+| **C3** — §5.6's premise is FALSE as shipped; both sides hold a value and each hard-disables the far side, so the far-side option is permanently grayed | **CONFIRMED IN SUBSTANCE, REFUTED IN WORDING** | The consequence is exactly right and statically provable. But the premise sentence is not *false* — it is **vacuously true and therefore inert**. See §3. |
+| **C4** — OQ-6 never resolved; no model-side conflict *policy*, only a hard block; dataset side auto-snaps (`:2687`) vs model side hard-blocks (`:3050`) | **CONFIRMED**, plus a **bonus defect**: the shipped snap is labeled with the *wrong* policy name | design doc `:305` (OQ-6 open); `_gate_dataset_options_handler:2687` docstring says "dataset-primary conflict policy, D5" but the behavior it describes is the design's **model-primary** |
 | **C5** — `restart-ds-type` (`:5422`) is gated statically against `DEFAULT_MODEL_KEY` and never re-gated on model change | **CONFIRMED** (with one wording correction: *disabled with a reason suffix*, not *hidden*) | the **only** `Output` on `restart-ds-type` anywhere is `:5268` on `"value"`; there is **no** `Output` on `restart-ds-type.options` in the repo |
 
 **Previously recorded anywhere?** **No.** See §6. The nearest thing is a *pre-registered
@@ -108,7 +108,7 @@ for five weeks, and the A1 work that touched the two lines above it left `:1334`
 Design doc §5.6, `:161-162`:
 
 ```
-A newly *selected* option is never incompatible (greyed). A conflict can only arise by
+A newly *selected* option is never incompatible (grayed). A conflict can only arise by
 **changing** an already-set value so the other side is stranded.
 ```
 
@@ -188,7 +188,7 @@ current model**. With `model_key == "cascor"`, `equities_seq` is never in `enabl
 `{"type": "model-select-btn", "index": ALL}.n_clicks` — i.e. the table buttons, which are
 `disabled` for incompatible models.
 
-There is **no** FR15 re-hydration writer: nothing initialises `model-selection-store` or the
+There is **no** FR15 re-hydration writer: nothing initializes `model-selection-store` or the
 dataset dropdown from backend state. (Design doc `:83` FR15 — "Selection initializes from
 current backend state, is **re-validated against the registry** on load" — is a separate
 unshipped requirement; `model-class-store` is hydrated from `GET /api/train/status`, but
@@ -199,7 +199,7 @@ unshipped requirement; `model-class-store` is hydrated from `GET /api/train/stat
 **unreachable through the UI**. C3's consequence is confirmed by static callback-graph
 analysis, with no runtime observation required.
 
-### 3c. The tests pin the deadlock as expected behaviour
+### 3c. The tests pin the deadlock as expected behavior
 
 `juniper-canopy/src/tests/regression/test_model_table.py:132-144`:
 
@@ -249,7 +249,7 @@ namespace from the design doc's** — do not conflate them when citing.
 Confirmed exactly as claimed. There is no model-side policy at all — no clear, no notice, no
 swap; the far-side row is simply un-clickable.
 
-### 4c. Bonus defect — the shipped snap is labelled with the wrong policy name
+### 4c. Bonus defect — the shipped snap is labeled with the wrong policy name
 
 `_gate_dataset_options_handler` docstring, `:2695`:
 
@@ -317,7 +317,7 @@ Blame: `:5422` is `281d6f3e`, 2026-07-20, "fix(training): N3b — restart modal 
 | when | commit / PR | what | did it acknowledge the deadlock? |
 |---|---|---|---|
 | 2026-05-10 | `13a5856d` | sidebar dataset dropdown created with `clearable=False` | n/a (predates the design) |
-| 2026-06-17 | — | design doc ratified: D2 (grey both sides), **D4 (✕ escape)**, D5/§5.6 (swappable policy), OQ-6 open | n/a |
+| 2026-06-17 | — | design doc ratified: D2 (gray both sides), **D4 (✕ escape)**, D5/§5.6 (swappable policy), OQ-6 open | n/a |
 | 2026-06-18 | `9d1274b` (#372) | A0: registry becomes single source for dataset options | no |
 | 2026-06-24 17:41 | `c6ad56d` (#393) | A1-iv-3a: sidebar `nn-model-dropdown` added with `options=model_options()` — **no compatibility gating whatsoever** on the model side | no |
 | 2026-06-24 17:41 | **`2122a7d` (#394)** | A1-iv-3b: **forward gate ships** (`gated_dataset_options`) + the `equities_seq` 3-D seed. **D4 explicitly deferred.** | **the deferral is recorded; the deadlock is not — and at this moment there was none** |
@@ -362,7 +362,7 @@ it now participates in is new. #397 replaced an **unconditioned** input with a
 **dataset-conditioned** one and reported it as a pure relocation.
 
 Neither #397's PR body, its commit message, nor its CHANGELOG entry (`juniper-canopy/CHANGELOG.md:616-636`)
-mentions that "the model is selected first" — #394's stated licence for deferring D4 — had
+mentions that "the model is selected first" — #394's stated license for deferring D4 — had
 just stopped being true.
 
 ### 6.3 Was the deadlock ever recorded? **NO ARTIFACT.**
@@ -417,16 +417,16 @@ gating *observed*, traversal never attempted), C2.10-07 `restart-ds-type` "selec
 **The strongest case that the code correctly implements the design:**
 
 1. **D2 mandates exactly what shipped, on both surfaces.** Design doc `:52`: "Incompatible
-   options are **disabled (greyed) to prevent selection**". §5.2 `:135-136`: "Compatible rows
-   are selectable; **incompatible rows are greyed** with the reason in the compatibility
-   cell (D2)." §5.3 `:141-142`: "Selecting a **model** … greys incompatible **datasets** in
-   the sidebar dropdown." The design asks for symmetric hard greying in three separate
+   options are **disabled (grayed) to prevent selection**". §5.2 `:135-136`: "Compatible rows
+   are selectable; **incompatible rows are grayed** with the reason in the compatibility
+   cell (D2)." §5.3 `:141-142`: "Selecting a **model** … grays incompatible **datasets** in
+   the sidebar dropdown." The design asks for symmetric hard graying in three separate
    places. `:3050` and `gated_dataset_options:423` are a faithful, literal implementation.
 2. **§5.6 is not violated.** Its premise holds as shipped (§3a). No conflict ever arises, so
    no conflict is ever mis-resolved. A reader could say the shipped build *satisfies* §5.6
    maximally: it makes the conflict class empty.
-3. **D5's correctness guarantee is honoured, and it is the guarantee the design names.**
-   `:169-171`: "The predicate + backend (§5.9) enforce correctness regardless … greying is
+3. **D5's correctness guarantee is honored, and it is the guarantee the design names.**
+   `:169-171`: "The predicate + backend (§5.9) enforce correctness regardless … graying is
    best-effort, **not** the guarantee." The pure predicate is implemented, browser-free and
    unit-tested (the "B0 gate", `:103-104`). Nothing invalid can be trained.
 4. **D4 was deferred with a stated, engineering-grade rationale, in public, in the PR body**
@@ -451,19 +451,19 @@ It fails at exactly one join, and the failure is documented in the artifacts the
   design. Fourteen hours later `442673e` **falsified it** by making the model side
   dataset-conditioned, and no artifact re-examines the deferral against the new flow. A
   justification whose premise has been deleted is not a justification.
-- Reading D2's symmetric greying as *sufficient* requires ignoring the sentence in §5.5 that
+- Reading D2's symmetric graying as *sufficient* requires ignoring the sentence in §5.5 that
   states the escape's mechanism — "the model table re-activates fully via the gate as a
-  side-effect". That clause is not decoration; it is the design saying **how the greying is
+  side-effect". That clause is not decoration; it is the design saying **how the graying is
   meant to be escaped**. §5.5 and §5.6 only cohere with D4 present: ✕ the dataset → the table
-  un-greys → select `recurrence` → the dropdown re-gates → `equities_seq` becomes enabled.
+  un-grays → select `recurrence` → the dropdown re-gates → `equities_seq` becomes enabled.
   That is the single traversal edge the design provides, and it is the one that did not ship.
 - The re-decision reading (#6) has **no artifact**. OQ-1 and OQ-4 were re-decided *on the
   record* ("A1b design ratified 2026-06-25 (OQ-1 / OQ-4 spike)", #397 body). D4 has no such
   ratification — only #394's "**deferred** … Happy to add a literal ✕ if wanted", which is
   the opposite of a decision to drop it, and which no later artifact answers.
-- The "correctness is the predicate, not the greying" plank (#3) is true and irrelevant here.
-  D5's disclaimer protects against greying being **too coarse** (letting an invalid pair
-  through). This failure is greying being **too complete** — a class D5 explicitly does not
+- The "correctness is the predicate, not the graying" plank (#3) is true and irrelevant here.
+  D5's disclaimer protects against graying being **too coarse** (letting an invalid pair
+  through). This failure is graying being **too complete** — a class D5 explicitly does not
   cover.
 - The vacuity reading (#2) proves too much. If "no conflict can arise" were the intent, then
   §5.6's swappable policy, its two named resolutions, and OQ-6's "decide post-spike" are all
@@ -490,7 +490,7 @@ day by a PR that did not revisit it.**
 ## 8. Scope notes / what I did NOT verify
 
 - **No runtime observation.** Whether `dcc.Dropdown`'s per-option `disabled` and
-  `dbc.Button`'s `disabled` are actually honoured by the installed Dash/dbc is asserted by
+  `dbc.Button`'s `disabled` are actually honored by the installed Dash/dbc is asserted by
   the design doc §8 (`:271-274`, "verified vs installed `JuniperCanopy1`: dash 4.1.0 / dbc
   2.0.4") and by `test_model_table.py`, not by me. My entry point is specification + history.
   If either attribute were inert at runtime the deadlock would not manifest — but the shipped

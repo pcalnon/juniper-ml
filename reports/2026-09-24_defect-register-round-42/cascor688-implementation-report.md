@@ -36,7 +36,7 @@ I opened **PR #688**, read back with `gh pr view`: https://github.com/pcalnon/ju
 - **NM1** is killed by `test_a_promoted_val_split_is_the_fetchs_own`.
 - **NM11** is killed by `test_inline_train_beside_a_staged_fetch_is_replaced_by_the_fetch`.
 - **NM19** fails 2 tests and **NM20** fails 3, starting with `test_a_start_fresh_keeps_the_record_and_what_it_stands_on[retained|inline-train]`.
-- **NM4:** the literal version fails only through a `NameError`, so that verdict doesn't count. Its behaviour, ported to the new code, is killed by the manager-level test and by the real auto-start test.
+- **NM4:** the literal version fails only through a `NameError`, so that verdict doesn't count. Its behavior, ported to the new code, is killed by the manager-level test and by the real auto-start test.
 - **Two new mutants pin the resolution itself.** Dropping `refuse_wider_than` from the call is killed by 5 of #687's tests. Dropping `fetch_path` is killed by `test_a_staged_start_is_told_to_start_again`.
 - **Base check:** swapping in main's own `manager.py`/`app.py` fails 23 tests and errors 2.
 

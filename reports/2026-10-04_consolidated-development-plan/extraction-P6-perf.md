@@ -63,7 +63,7 @@ measured_at: 2026-10-04T20:53:43Z – 21:02:47Z (all probes). juniper-ml `origin
 | P6-25 | E-C noise rows 0.10 / 0.20 at cap 128 (untested). | tail re-probe §4 | Open, minor | OWNER-DECISION | host time | juniper-ml | S | RESEARCH |
 | P6-26 | W-12 `csv_import` corpus (un-parked by Q-7; scope widened). | phasing note §2 row C | Open; Q-7 itself is closed (§5 item 5) | OWNER-DECISION | — | cascor / recurrence | M | RESEARCH |
 | P6-27 | G-16 refusal half: add a fixture that withholds an optional dependency. | tail re-probe §0.1 | Untestable in JuniperData [NOT RE-PROBED] | STARTABLE | — | juniper-data | S | HYGIENE |
-| P6-28 | Record whether the owner's rider on the withdrawn 0.5% threshold is honoured or retired. | 09-07 handoff §8 | Recorded nowhere | OWNER-DECISION | — | juniper-ml | S | HYGIENE |
+| P6-28 | Record whether the owner's rider on the withdrawn 0.5% threshold is honored or retired. | 09-07 handoff §8 | Recorded nowhere | OWNER-DECISION | — | juniper-ml | S | HYGIENE |
 | P6-29 | Optional: test why `thread16` first diverges at candidate phase 20. | D1 debt note §4 | Hypothesis untested | STARTABLE (structural) | — | juniper-ml | M | RESEARCH |
 | P6-30 | Remove the converged worktrees `reflective-mixing-pearl` and `idempotent-wibbling-dongarra`, plus `lively-marinating-truffle` and `gentle-kindling-pascal`, after a cleanliness check. | item 7; Git state | [VERIFIED: all 4 registered; HEADs `f8e04b11`, `514b6c24`, `d721fc78` and `d594a9d3` are ancestors of `cf711cf4`; cleanliness not probed] | OWNER-ACTION | — | juniper-ml | S | HYGIENE |
 | P6-31 | Ship the BLAS-2 default with its deployment note in the next cascor release. | consolidated handoff, P4 dependency | [VERIFIED: cascor CHANGELOG `[Unreleased]` already carries the entry and a "Deployment note"; latest release v0.11.0 (GitHub 09-09, PyPI 09-10); deploy `docker-compose.yml` and `.env.example` set 0 BLAS vars] | OWNER-ACTION (release cut) | P4 item 5 | juniper-cascor | S | USER-FACING |
@@ -83,13 +83,13 @@ measured_at: 2026-10-04T20:53:43Z – 21:02:47Z (all probes). juniper-ml `origin
 | ID | Question | Options, and the source's recommendation | Blocks | Source |
 |---|---|---|---|---|
 | OD-1 | D6: keep the gate advisory, or make it blocking? | Keep advisory or block. The source says to present counts and **not recommend**. On 10-03: 0 / 36 / 168, control 4/4. Most SHAs are dependabot, and no PR has changed candidate numerics, so tree-sensitivity is untested. | Gate policy only | rulings note §5.4; consolidated handoff item 3 |
-| OD-2 | Authorise APD-ML-002..006, and in what order? | Source: start at APD-ML-003; ship 002 with its first column tests; repair both surfaces for 003; never delete 006's fallback. | P6-07..P6-11 | structure-screen handoff §1, §8; register §4.9 |
+| OD-2 | Authorize APD-ML-002..006, and in what order? | Source: start at APD-ML-003; ship 002 with its first column tests; repair both surfaces for 003; never delete 006's fallback. | P6-07..P6-11 | structure-screen handoff §1, §8; register §4.9 |
 | OD-3 | Which metrics and split should `aggregate.csv` carry? *(Raised here; not in the sources.)* Only `cascor.final.val_accuracy`, the selected-on val split, exists of the six names. ml#2064 (P5) would surface the test-split `eval_metrics.final`. | No recommendation in the sources | P6-08 | register APD-ML-002; P5 item 3 |
 | OD-4 | PF-2 axis-3 gate design | About 5 dataset seeds per cell, compared paired; roc_auc, raw f1 or chance-adjusted f1. Source: do not decide. | Gating axis 3 | consolidated handoff item 5; re-spec §4.3 |
 | OD-5 | PF threshold ratification | None proposed. "The lane cannot finish its verification phase without it." | Gating any PF suite | phasing note §5 |
 | OD-6 | A committed PF-8 suite? / experiment-scoped alerts? | Both "optional". | P6-19, P6-20 | P2 plan :481, :375 |
 | OD-7 | The title-artifact extraction rule | It must be chosen before any repair, and repair gated on the scan. | P6-21 | tail re-probe §5 |
-| OD-8 | The 0.5% rider: honoured or retired? | "Arguably moot". Decide and record. | P6-28 | 09-07 handoff §8 |
+| OD-8 | The 0.5% rider: honored or retired? | "Arguably moot". Decide and record. | P6-28 | 09-07 handoff §8 |
 | OD-9 | A mechanism for ICV residual 3 | A new mechanism, or relax the no-modify rule. | P6-16 | ICV note §7 |
 | OD-10 | APD-ML-006: whether a disk re-render tool may exist | No recommendation. | P6-11 | structure-screen handoff §8.5 |
 | OD-11 | Whether to pursue W-12, F-P4-7, E-C 0.10/0.20 and JR-ML-OBS-003, and their scope | No entry point given. | P6-22, P6-24..P6-26 | tail re-probe §4 |

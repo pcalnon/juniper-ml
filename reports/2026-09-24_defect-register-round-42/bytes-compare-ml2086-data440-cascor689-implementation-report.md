@@ -39,7 +39,7 @@ All three PRs are open, none is merged or armed, and each has green required che
 - **PR:** #689, https://github.com/pcalnon/juniper-cascor/pull/689. OPEN.
 - **Head:** `97341680fc7d794f9e2a00a22615126c12cb0358`, on base `7f4a7213`. I rebased because #688, the supersession of #686, merged and touched `CHANGELOG.md`. Signed. Checks: 28 success, 1 skipped, 5 neutral, CLEAN.
 - **Changed:** `src/api/security.py`, `src/tests/unit/api/test_api_security.py` (+62 tests: HTTP 401, the throttle reached, and `/ws/training` closing 4001) and `CHANGELOG.md` (+41/-0).
-- **Judgement call, drop it if you disagree:** `src/main.py` gets `include_local_variables=False` in the CLI's own bootstrap `sentry_sdk.init`. That is cascor's only direct Sentry config. It is pinned by the new `src/tests/unit/test_main_sentry_no_local_variables.py`, an AST check with 4 tests. `app.py` and `manager.py` are untouched.
+- **Judgment call, drop it if you disagree:** `src/main.py` gets `include_local_variables=False` in the CLI's own bootstrap `sentry_sdk.init`. That is cascor's only direct Sentry config. It is pinned by the new `src/tests/unit/test_main_sentry_no_local_variables.py`, an AST check with 4 tests. `app.py` and `manager.py` are untouched.
 - **Counts:** `tests/unit/api` 2506 → **2568**; the unit CI lane 5378 → **5444**. Reverting fails 61 of 62; the HTTP tests fail with `assert 500 == 401` and the handshake with `TypeError`. Both `main.py` mutations are caught.
 
 ## Deviations, undone items and observations

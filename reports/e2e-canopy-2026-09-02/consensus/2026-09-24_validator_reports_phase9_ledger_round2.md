@@ -66,7 +66,7 @@ Canopy line numbers are at `e9053227` and cascor line numbers at `0e016a7c` unle
 | 8559–61 | band 0.60–0.85; CONSISTENT predicted; X2 +1.48% vs C2, +2.66% vs C3; not repeated | both predictions in the docstring; +1.478%, +2.660%; only two live-check JSONs exist | MATCH | docstring |
 | 8562–65 | C1 outlier (Lane A); 32–40 s; ~32 s command, first read at 40 s; suite 19:22:18Z–19:30:05Z; without C1, 0.88 | log mtime 19:30:05.5Z; command 19:30:37.9Z (+32.4 s); read_at 19:30:45Z (+40 s); earlier health read 19:30:39Z; 0.87901 | MATCH (N22, N23, N26) | T259; log; JSON |
 | 8566–70 | no load field; Lane A NO ARTIFACT; 7.89 at 19:30:31Z; 13.10 ten minutes in; clamscan 84.2/80.8 (lifetime); other sessions' tests | uptime read 19:30:31.055Z; 13.10 at 19:40:52Z; pcpu 84.2 (etimes 117230 s) / 80.8 (30831 s); two pytest processes 7–9 s old | MATCH | T259; r1:61 |
-| 8571–73 | Phase 8 pair `668380ec`/`723ee812`; not an ancestor of 3a6dea95; "three of four windows"; one X of two beat both neighbours | run-1 JSON C=723ee812, X=668380ec; merge-base exit 1; 78c057e2 reads "three of four alternating windows across two live checks" | MATCH (N25) | `TR/2026-09-23_idle_cuts_live_check.json` |
+| 8571–73 | Phase 8 pair `668380ec`/`723ee812`; not an ancestor of 3a6dea95; "three of four windows"; one X of two beat both neighbors | run-1 JSON C=723ee812, X=668380ec; merge-base exit 1; 78c057e2 reads "three of four alternating windows across two live checks" | MATCH (N25) | `TR/2026-09-23_idle_cuts_live_check.json` |
 | 8575–79 | run 1 UNTRACEABLE (Lane A); `ada8e50c` 16:26:49Z, ~2 h 52 min after; `51993b37` 17:07:01Z, ~3.5 h; run 2 traceable | ada8e50c adds both files, is 422 on GitHub and sits only on local branch `worktree-partitioned-twirling-stream`; C1 read 13:34:45Z; +3 h 32 m; A1 G6 and A2 R1.i | MATCH | git; r1:65; lr1:36, :79 |
 
 ### #676 review rounds (8580–8659)
@@ -233,13 +233,13 @@ Canopy line numbers are at `e9053227` and cascor line numbers at `0e016a7c` unle
      - Canopy's `confirm_snapshot_op` stores that data block as the session (hdf5_snapshots_panel.py:1313-1323).
      - `render_session` then reads `summary.get("range") or [start, end]` (replay_player_panel.py:505-506) and formats `range_value[0]` at `:532`. Nothing in canopy converts the dict to a list (git grep).
      - `summary.get("range")` arrived with canopy#532 (359e1bf7, F-015's fix). This is the exact trap the ledger predicted at 4210-4214: "The obvious one-line fix crashes the panel".
-     - F-015's test fixture, labelled "The exact shape measured off the running service", uses `"range": [3, 37]` (test_p2_wave_batch_a.py:179-190).
+     - F-015's test fixture, labeled "The exact shape measured off the running service", uses `"range": [3, 37]` (test_p2_wave_batch_a.py:179-190).
      - Lane B's probe used a flat session. The probe here reproduced the KeyError; nothing was driven live.
    - Fix: qualify F-056's view claims. Triage the KeyError as a new finding or an F-015 regression; F-015 is still OPEN pending its live re-drive (ledger 6135-6147). Add "sessions built by hand" to line 9064.
    - Changes a number / disposition / action? Disposition: yes. Action: yes.
 
 3. **MINOR: the 0.15–0.18 probability has the wrong basis and the wrong attribution.**
-   - Quoted: "(at that rate, no fire in 210 s has a probability of about 0.15–0.18)", inside a paragraph labelled "the orchestrator's reading".
+   - Quoted: "(at that rate, no fire in 210 s has a probability of about 0.15–0.18)", inside a paragraph labeled "the orchestrator's reading".
    - Evidence: at the only stated rate (37–44/h), the probability is 0.077–0.116. 0.15–0.18 comes from 29–33 **evicting** fires an hour (r1:298), and was computed by the ledger validation's Lane A2 (lr1:118, R5.b).
    - Fix: restate the basis and credit A2.
    - Changes a number / disposition / action? The number's basis: yes.
@@ -479,7 +479,7 @@ Paths used below:
 - **Changes an action:** minor (the replay path). **Number/disposition:** no.
 
 **5. MINOR: the census probability is attached to the wrong rate.**
-- **Quoted:** LEDGER:8862-8863, "Lane B's modelled false-fire rate (at that rate, no fire in 210 s has a probability of about 0.15–0.18)", and LEDGER:9038, "could have seen a watchdog false fire".
+- **Quoted:** LEDGER:8862-8863, "Lane B's modeled false-fire rate (at that rate, no fire in 210 s has a probability of about 0.15–0.18)", and LEDGER:9038, "could have seen a watchdog false fire".
 - **Evidence:**
   - 0.15–0.18 is the rate for Lane B's *evicting* fires, 29–33 an hour (`2026-09-23_validator_reports_phase9_round1.md:298`). The ledger states only 37–44 an hour (LEDGER:8840), which gives **0.08–0.12**. The census could only see evicting fires.
   - A2's finding 10 was neither applied nor declined. It is Lane B's R = 7–8 s run, 0 fires with 23 of 23 applied, archived as `phase9-scratch/f055_r1_laneB/run_watchdog.json`.
@@ -535,7 +535,7 @@ Paths used below:
   - cascor's `snapshots.py:455-503` returns `success_response({snapshot_id, operation, action, result})`.
   - `_merge_session` (`:839-875`) overlays that envelope. `render_session` reads none of the envelope's top-level keys.
   - Only two writers of `replay-player-session` exist.
-  - The plan's §6.3 defines P1 as "breaks a documented behaviour" (plan :359-360). The manual documents the readouts at `USER_MANUAL.md:757-758`.
+  - The plan's §6.3 defines P1 as "breaks a documented behavior" (plan :359-360). The manual documents the readouts at `USER_MANUAL.md:757-758`.
   - The model-select path holds: DM:3462-3483, 2735-2742 and 2604.
 - **F-057 PR facts:** #187, #189 and #190 timings, and `d85c9ddd` / `dbc25277`. `compare main...dbc25277` shows 3 ahead and 512 behind, and #190 adds `metrics["weights"]` in `_emit_frame`.
 - **F-058 source:**
@@ -554,7 +554,7 @@ Paths used below:
 - Whether any background task without a completion notice was still alive at 22:28Z.
 - Who the actor was, and where `4c496443` came from.
 - F-056 and the second-Input trigger on a live page.
-- Dash 4.4.1's behaviour at runtime (I compared source only).
+- Dash 4.4.1's behavior at runtime (I compared source only).
 - **Process note:** during this round, another session wrote three untracked files into the frozen worktree: `2026-09-24_validator_reports_phase9_canopy_followup.md`, `laneC3_canopy_followup_brief.md` and `2026-09-24_idle_cuts_check_mutants.py`. HEAD and the ledger are unchanged.
 
 ## SECRETS/PII

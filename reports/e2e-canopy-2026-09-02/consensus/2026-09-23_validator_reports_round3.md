@@ -23,7 +23,7 @@ I read only git objects: `a967a5bd` and `85415f3c` via `git show`, plus the corr
 | D2: step applied from its count, then its own trigger | index 22 (two steps) | index 21 (one step) |
 | D3: lost seek to row 1 of 3, then its own trigger | row 0 (drift) | row 1 |
 
-v2's four intended behaviours are unchanged on v3: a lost pause applies, merged steps apply twice, one click applies once, and a user seek applies.
+v2's four intended behaviors are unchanged on v3: a lost pause applies, merged steps apply twice, one click applies once, and a user seek applies.
 
 **Browser, paired** (`util/ad-hoc/2026-09-23_f054_r3_laneB2_double_apply_v2_v3.py`, arm `k13_d60`, arms alternating v3/v2/v3/v2, 10 trials each):
 

@@ -290,7 +290,7 @@ loop-blocking request at 6.035 s).
 | 2 | **Event-loop blocking** | **CONFIRMED** | One `/v1/health` stalls an unrelated pure-async endpoint for its exact remaining duration (3.008 s blocker → 2.603 s control). N blockers serialize to N × 3.0 s (8 → 24.05 s), which is the signature of loop execution, not concurrent I/O. Kernel `wchan` on the loop thread reads `hrtimer_nanosleep` for the whole outage load and flips to `ep_poll` the instant it ends (§5.4). Code path pinned to `main.py:1076 → cascor_service_adapter.py:1091` (§5.5), and the 3.0 s cost equals the urllib3 backoff schedule exactly (§5.1). |
 | 3 | **Rate limiting** | **EXCLUDED** | Zero 429s observed in any experiment — every response in every run was 200 (or the expected 404 on disabled `/metrics`). 40 rapid requests from 127.0.0.1 returned 40 × 200. Health paths are `_is_exempt` in `SecurityMiddleware` (`src/middleware.py:115`) and skip the limiter entirely. A rate limit would also produce a fast 429, not a first-byte stall. |
 | 4 | **Connection / socket exhaustion** | **EXCLUDED** | `time_connect` = 0.0002 s in **every** probe of every experiment, including the ones that timed out at 8 s — the TCP handshake always completes instantly. Listen backlog 2048 with `Recv-Q 0`. During a stall: exactly **1** ESTAB connection on 8055. **Zero** sockets to the dead cascor port (refused connections retain none) — no CLOSE_WAIT/TIME_WAIT accumulation. uvicorn `limit_concurrency` unset. |
-| 5 | **Something else** | **NOT NEEDED** | Mechanism 2 accounts for every observation quantitatively: the 3.0 s quantum, the N × 3.0 s serialization, the N ≥ 3 threshold for exceeding an 8 s budget, the endpoint split, the self-recovery without restart, and the kernel wait-channel flip. No residual unexplained behaviour. |
+| 5 | **Something else** | **NOT NEEDED** | Mechanism 2 accounts for every observation quantitatively: the 3.0 s quantum, the N × 3.0 s serialization, the N ≥ 3 threshold for exceeding an 8 s budget, the endpoint split, the self-recovery without restart, and the kernel wait-channel flip. No residual unexplained behavior. |
 
 ---
 
@@ -342,7 +342,7 @@ session worktree `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/wo
 
 - `2026-09-02_x7_probe_matrix.bash` — endpoint matrix with connect / first-byte / status split
 - `2026-09-02_x7_concurrency_discriminator.bash` — N blockers + pure-async control
-- `2026-09-02_x7_blocker_path_control.bash` — same, blocker path parameterised (the §5.3 control)
+- `2026-09-02_x7_blocker_path_control.bash` — same, blocker path parameterized (the §5.3 control)
 - `2026-09-02_x7_breaker_asymmetry.bash` — protected vs unprotected path
 - `2026-09-02_x7_minimum_concurrency.bash` — N ≥ 3 threshold at an 8 s budget
 - `2026-09-02_x7_cascor_restart.bash` — restart only the cascor leg

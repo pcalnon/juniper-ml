@@ -53,7 +53,7 @@
 
 ## What this report cannot support
 
-- **Severities** are judgement.
+- **Severities** are judgment.
 - **Unchecked facts**: facts I did not re-check rest on the extraction reports.
 - **No measurement**: no script, test or host probe was run, and the two-week critique (B1-13) is reasoning, not measurement.
 - **Likely-but-unverified inferences**: R-CANOPY-A's version and B1-01's live DSN exposure.

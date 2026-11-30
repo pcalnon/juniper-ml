@@ -2,7 +2,7 @@
 
 ## Validation of juniper-canopy#678 (merged as `05f2dfc2`)
 
-**Verdict:** #678's claims hold. Every figure and header behaviour reproduces from my own probes, and the `get_secret` refactor changes nothing for any caller. #678 introduces no security regression. There is one real test gap (MEDIUM), two LOW wording/behaviour mismatches, two NITs, and one MEDIUM adjacent issue that was already there before #678. **Changed:** nothing in any repo or worktree; all work is in `…/scratchpad/v678c/`.
+**Verdict:** #678's claims hold. Every figure and header behavior reproduces from my own probes, and the `get_secret` refactor changes nothing for any caller. #678 introduces no security regression. There is one real test gap (MEDIUM), two LOW wording/behavior mismatches, two NITs, and one MEDIUM adjacent issue that was already there before #678. **Changed:** nothing in any repo or worktree; all work is in `…/scratchpad/v678c/`.
 
 ### Findings
 
@@ -46,11 +46,11 @@
 ### Attacks that did not land
 
 - **Route counts (my own sweep):** real lifespan, keyless TestClient requests, and each tree's own `_is_exempt`/`_is_key_exempt` for classification.
-  - `48074653` with a whitespace key: 56 key-gated pairs, of which 27 change state, 26 are parameterless GETs and 3 are parameterised GETs. All 56 were refused with 401 "Missing API key".
+  - `48074653` with a whitespace key: 56 key-gated pairs, of which 27 change state, 26 are parameterless GETs and 3 are parameterized GETs. All 56 were refused with 401 "Missing API key".
   - `3a6dea95` and `05f2dfc2`: 0 of 56 refused, and all 26 GETs return 200.
   - `26e0546f`: 55/27/25; the difference is `GET /api/selection`.
   - Every named state-changing route is among the 27. There are six `/api/train/*` POSTs.
-- **Header behaviour** (raw sockets, real uvicorn, h11 0.16.0 and httptools 0.8.0):
+- **Header behavior** (raw sockets, real uvicorn, h11 0.16.0 and httptools 0.8.0):
   - Spaces and tabs arrive empty on both parsers.
   - `A0` and `85` pass both parsers, then `compare_digest` raises `TypeError`.
   - `1C`–`1F` pass h11 and get 400 on httptools.
@@ -83,7 +83,7 @@
 - **juniper-ml drift gate:** run from a copy of the worktree file against a synthetic ecosystem root: 11 of 11 pass on `05f2dfc2`, with markers at `security.py:82,112,116`. `security.py` on `origin/main` is identical. A negative control on `48074653` fails exactly the two canopy guards.
 - **Suites on `05f2dfc2`** (CI lane selector): unit 6021 passed, regression 838 passed, contract 3, performance 4 plus 1 skipped. Total 6866 passed, 1 skipped, 4 deselected.
 - **`gh run list` for `05f2dfc2`:**
-  - The push CI/CD run 35928615435 was **cancelled**. Its unit and integration jobs were cancelled, so Quality Gate shows failure.
+  - The push CI/CD run 35928615435 was **canceled**. Its unit and integration jobs were canceled, so Quality Gate shows failure.
   - A repository_dispatch CI/CD run on the same SHA, 35929217209, passed every job.
   - Post-Merge Main Verification and CodeQL both succeeded.
   - All of the PR's checks were green before it merged.

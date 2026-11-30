@@ -8,7 +8,7 @@ The only dynamic work is a standalone `requests`/`urllib3` timing probe against 
 loopback port and a black-holed TEST-NET address (§5.4) — that exercises the HTTP client
 library only and contacts no Juniper service.
 
-**Commit analysed**: `9fbf4b8cdb9f0aee788369bc669568029b698129`
+**Commit analyzed**: `9fbf4b8cdb9f0aee788369bc669568029b698129`
 (canopy#562, 2026-09-02 19:43:33 -0500, "fix(F-CANOPY-040 residual, F-CANOPY-043)…").
 Primary checkout HEAD was **not** changed; the historical comparison in §8 uses
 `git diff b78bbbb 9fbf4b8`.

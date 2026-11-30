@@ -262,7 +262,7 @@ Round 3 of the consensus validation of the canopy E2E evidence ledger's Phase 9 
 
 ### 14. NIT — two merge dates are local, not UTC
 
-- **Evidence:** cascor#178 merged at 2026-05-03T00:55:26Z and canopy#532 at 2026-08-28T04:16:14Z. LEDGER:9085 and LEDGER:9099 give the local dates, while the neighbouring F-057 history uses UTC.
+- **Evidence:** cascor#178 merged at 2026-05-03T00:55:26Z and canopy#532 at 2026-08-28T04:16:14Z. LEDGER:9085 and LEDGER:9099 give the local dates, while the neighboring F-057 history uses UTC.
 - **Changes a number / disposition / action:** no.
 
 ### 15. NIT — "nothing in this pass is applied by hand" (corrections script `:16`) and LEDGER:9221 "with no hand edit"

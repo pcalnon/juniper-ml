@@ -25,21 +25,21 @@ PR #683 is open, and all six items are fixed and tested. The CI lane, integratio
      - `test_blank_key_warns_when_require_auth_refuses_the_boot[env|file]` (new).
      - `test_lifespan_reports_right_after_the_posture_check`, updated: it now checks the code structure instead of text positions.
      - Unit test `test_a_refused_boot_gets_the_refused_wording`.
-   - **Kills:** 6 arms, including #678's own behaviour (`refused-boot-unreported`), a swallowed refusal, and a report placed before the check.
+   - **Kills:** 6 arms, including #678's own behavior (`refused-boot-unreported`), a swallowed refusal, and a report placed before the check.
    - **WIP bug fixed:** the new import line broke `test_lifespan_wires_auth_posture_check`'s text match. I widened it to a regex and kept the name.
 3. **"Exactly as with no key" was false (LOW).**
    - **Fix:** `_docs_enabled` and `internal_api` now apply the blank rule.
-   - **Behaviour change, disclosed in the changelog:** with a whitespace-only env key, `/docs`, `/docs/oauth2-redirect`, `/openapi.json` and `/redoc` now return 200 to anyone who can reach the port.
+   - **Behavior change, disclosed in the changelog:** with a whitespace-only env key, `/docs`, `/docs/oauth2-redirect`, `/openapi.json` and `/redoc` now return 200 to anyone who can reach the port.
    - **Pinned by:**
      - Two fresh-process tests: docs routes return 200, and a self-call sends no key.
      - Two unit tests over 11 blank shapes. One takes away `requests`' own refusal, which would otherwise hide a missing blank rule.
    - **Kills:** 3 arms.
-4. **Wording (NIT).** `security.py` and `CHANGELOG.md` now carry the phrase you specified, plus the measured behaviour. I re-ran #678's `header-probe` today on the installed uvicorn 0.49.0 and it matched. It is comment and changelog text, so no test pins it.
+4. **Wording (NIT).** `security.py` and `CHANGELOG.md` now carry the phrase you specified, plus the measured behavior. I re-ran #678's `header-probe` today on the installed uvicorn 0.49.0 and it matched. It is comment and changelog text, so no test pins it.
 5. **`get_secret` test (NIT).** It now asserts literal values per case, and a padded env case was added. It kills V2, V3 and V5. V7 is outside this test's reach and is still killed by `test_custom_file_env_var`.
 6. **Padded key leaks into logs (MEDIUM).**
    - **Deviation from the brief:** instead of editing the 54 logging sites, `internal_api` now leaves off any key `requests` refuses to send. It asks `requests` itself through its public API, so no self-call can raise the `InvalidHeader` that quotes the key.
      - The census found 64 self-call sites. 54 log or return the text: 33 at WARNING, 4 at ERROR, 9 at DEBUG, 8 return-only.
-     - The only header that can carry the key is the one this helper builds, so a per-site fix would leave the next new site open. If you still want type-only logging at each site as extra defence, that is a follow-up.
+     - The only header that can carry the key is the one this helper builds, so a per-site fix would leave the next new site open. If you still want type-only logging at each site as extra defense, that is a follow-up.
    - **Boot WARNs once** about a padded key (leading or trailing whitespace, or a line break; not stripped, boot not refused) and about a `CANOPY_API_KEY_FILE` that names no file. Both warnings carry variable names only.
    - **Pinned by:**
      - `test_a_padded_key_never_reaches_a_log_record`: fresh process, every log record from any logger, 8 real handlers × 5 padded keys, and a check that every handler actually self-called.

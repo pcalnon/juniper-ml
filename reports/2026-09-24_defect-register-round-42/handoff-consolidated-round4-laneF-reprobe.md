@@ -111,7 +111,7 @@ Totals: 31 findings. 26 APPLIED (2 of them incomplete), 1 in another form, 2 wit
   - Merges: #689 `b9484fef` at 01:56:52Z, #440 `26491531` at 01:57:38Z, and #690 `0fbb447a` at 02:06:36Z.
   - `81154187` is `pcalnon`'s merge of `main` (`b9484fef`) into `78e99414`, at 01:57:10Z. Auto-merge was enabled by `pcalnon` at 01:57:06Z (SQUASH).
   - Data `26491531`: 3 of 3 runs green.
-  - Cascor `0fbb447a`: CI/CD green at 02:16:38Z; its parent is `b9484fef`. `b9484fef`'s own CI/CD was cancelled at 02:06:57Z.
+  - Cascor `0fbb447a`: CI/CD green at 02:16:38Z; its parent is `b9484fef`. `b9484fef`'s own CI/CD was canceled at 02:06:57Z.
 - **Appendix C (L314-320), carried by L72:**
   - Executor `a46e715a6801b98ca` pushed `d1c66a11` (command at 20:44:56Z; commit 20:44:58Z, parent `0f0f7e0e`, verified).
   - It pushed `94ce8b1f` (command at 01:46:42Z; commit 01:46:46Z, parent `d1c66a11`, verified).

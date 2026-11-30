@@ -41,11 +41,11 @@ out. All clicks were `page.locator(sel).click({force: true})` — trusted CDP in
 **One obstacle not in the prior record**: a first-run **"Welcome to Juniper Canopy"** modal covers
 the sidebar. `force: true` skips the hit-test, so the first ✕ click silently landed on the modal's
 `<ol>` instead and appeared to do nothing. Diagnosed with `document.elementFromPoint` on the ✕'s own
-centre, which returned `OL` inside `.modal-body`. Dismissed via `#welcome-modal-close`, after which
+center, which returned `OL` inside `.modal-body`. Dismissed via `#welcome-modal-close`, after which
 `elementFromPoint` resolved inside `.dash-dropdown-clear`.
 
 **Carry this forward: a `force: true` click that "does nothing" is not evidence the control is
-inert — hit-test the target's centre first.** This is the same shape as the 09-02 finding that the
+inert — hit-test the target's center first.** This is the same shape as the 09-02 finding that the
 environmental blocker (X7) was itself a defect.
 
 ## 3. Observations
@@ -57,7 +57,7 @@ environmental blocker (X7) was itself a defect.
 ```
 
 Under `clearable=False` this element is not rendered at all. Its presence is the shipped fix,
-observed rather than inferred. It also carries `aria-label`, so unlike the greyed dataset *option*
+observed rather than inferred. It also carries `aria-label`, so unlike the grayed dataset *option*
 (Y7: no `aria-disabled`) this affordance is exposed to assistive technology.
 
 ### 3.2 The traversal
@@ -77,7 +77,7 @@ CasCor (Cascade-Correlation) | feedforward    | live | ✓ compatible | Selected
 Recurrence (LMU)             | ts established | live | ✓ compatible | Select   (ENABLED)
 ```
 
-On 2026-09-02 the same click was proven inert — the button was `disabled` and clicking the greyed
+On 2026-09-02 the same click was proven inert — the button was `disabled` and clicking the grayed
 dataset option changed nothing. **That is the deadlock, and it is gone.**
 
 ### 3.3 Both new gates fire in the real UI

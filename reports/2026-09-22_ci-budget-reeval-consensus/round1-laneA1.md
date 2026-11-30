@@ -96,7 +96,7 @@ What each PR actually contains, from `git show <sha> -- <file>` and `git log -S`
 - **data#405 (2589 s), data-client#206 (2565 s), deploy#211 (965 s): CONFIRMED** as clean single passes. Every required context ran once and passed.
 - **canopy#653: CONFIRMED.** 33,299 s, with the Quality Gate failing at 10:08:23Z and the Playwright job re-run at 19:01:43Z.
 - **recurrence#175: CONFIRMED** at 9,886 s.
-- **Mechanism caveat:** under `filter=latest` recurrence#175 keeps 59 of its 60 runs, including the first attempt's cancelled required contexts. Both spans are identical under `filter=all`.
+- **Mechanism caveat:** under `filter=latest` recurrence#175 keeps 59 of its 60 runs, including the first attempt's canceled required contexts. Both spans are identical under `filter=all`.
 
 ## Defects, ranked
 
@@ -119,7 +119,7 @@ What each PR actually contains, from `git show <sha> -- <file>` and `git log -S`
 5. #1806's "closing flipped" is not separable from the reopen at 1-second resolution.
 6. "Closed by ml#2017" is premature. The PR is **OPEN**, and the handoff itself is not in its file list.
 7. ml#1955's comment named `make` or `cd`, not `git`, so "the exact risk" fits #2007 only.
-8. recurrence#175's tail is a separate later run, not a replaced attempt. Its "~743 s pass" also contained 4 failed and 5 cancelled required contexts.
+8. recurrence#175's tail is a separate later run, not a replaced attempt. Its "~743 s pass" also contained 4 failed and 5 canceled required contexts.
 9. #1983's heading edit is not a status rename.
 10. The backtest is dated 2026-09-16 in `ci.yml` but 2026-09-17 in the document.
 11. Item 7 omits its history: ml#1880 removed the stale figure, ml#1881 restored it, and ml#1886 removed it again.

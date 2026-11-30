@@ -18,7 +18,7 @@ extracted to the session scratchpad; their logs were not retained.
 
 **Scope.** canopy `origin/main` was at `2f973ca2` when I started and at `7950bf9e` when I finished. **#665 merged at 2026-09-23T06:17:13Z (`7950bf9e`) while I was working.** It was on your list of open PRs and it closes G11, so I count it as shipped and flag it. The files I cite for §4.x (`src/frontend/dashboard_manager.py`, `src/main.py`, `src/demo_mode.py`, `src/backend/recurrence_backend.py`, `src/frontend/components/connection_indicator.py`) are identical at both tips, and line numbers are as of `7950bf9e`. Merge times are UTC, from `gh`.
 
-**How I tested "would it fail".** I ran the tests on `git archive` copies extracted to the scratchpad, using JuniperCanopy1. There was no checkout, and the canopy tree was not touched. The unmodified baseline passed 189 test items in 4 modules at `2f973ca2`, and 303 in 5 modules at `7950bf9e`. I then made 16 mutants (M1–M20; M2, M8, M12, M13 and M15 were planned and not run), each breaking one behaviour on a fresh copy. A "catch" means the suite went red.
+**How I tested "would it fail".** I ran the tests on `git archive` copies extracted to the scratchpad, using JuniperCanopy1. There was no checkout, and the canopy tree was not touched. The unmodified baseline passed 189 test items in 4 modules at `2f973ca2`, and 303 in 5 modules at `7950bf9e`. I then made 16 mutants (M1–M20; M2, M8, M12, M13 and M15 were planned and not run), each breaking one behavior on a fresh copy. A "catch" means the suite went red.
 
 ## 1. Ship map
 
@@ -28,7 +28,7 @@ Sections are those of `JUNIPER_2026-09-02_JUNIPER-CANOPY_SELECTION-REACHABILITY-
 |---|---|---|---|---|
 | §4.1 dataset ✕ | SHIPPED | #593 (09-06, `aa611561`) | `dashboard_manager.py:1408` `clearable=True` | #652 (09-22, `32e7feea`) changed the traversal's third step: the gate clears the dataset and the operator picks. #656 (09-22, `886147b5`) made a re-fire at ⊥ silent. |
 | §4.2 null guard | SHIPPED | #593 | `_apply_dataset_handler` :3319; Apply disabled at :5219/:8409; `_restage_dataset` :6418 | Also guards the live-swap path. `TestCommitPathsAreGuarded` exists, not mutation-checked. |
-| §4.3 naming/channels | **PARTIAL** | #594 (09-06, `7bc53cca`) Y9; #595 (09-06, `0096f567`) notices; #652 docstring | `_build_model_selection_table` :3682-3687; `dataset-gate-notice` with `role="status"`/`aria-live` at :1418; `_empty_dataset_set_notice` (persistent); `_dataset_cleared_notice` (`duration=8000`) | **Not shipped: the Y7 bullet.** No `describedby` anywhere in canopy `src/`, and the Select still uses `title=reason` (:3699). Open #671 claims it. There is no Toast component; the "toast" is an auto-dismissing inline `dbc.Alert`. The mislabelled docstring was fixed last (#652), not first. |
+| §4.3 naming/channels | **PARTIAL** | #594 (09-06, `7bc53cca`) Y9; #595 (09-06, `0096f567`) notices; #652 docstring | `_build_model_selection_table` :3682-3687; `dataset-gate-notice` with `role="status"`/`aria-live` at :1418; `_empty_dataset_set_notice` (persistent); `_dataset_cleared_notice` (`duration=8000`) | **Not shipped: the Y7 bullet.** No `describedby` anywhere in canopy `src/`, and the Select still uses `title=reason` (:3699). Open #671 claims it. There is no Toast component; the "toast" is an auto-dismissing inline `dbc.Alert`. The mislabeled docstring was fixed last (#652), not first. |
 | §4.4 model-state truth | SHIPPED, with a deliberate departure | #592 (09-06, `b5ad897b`); extended by #601 (09-09, `5d7dd6aa`), #607, #662 | `_selection_is_live` :3511; `_model_summary_text` :3540; `_select_model_handler` returns the whole payload (:3403) | The predicate is "does the backend serve this model", **not** `swapped is False`, which would be a false positive when re-selecting the live model. |
 | §4.5 restart modal | SHIPPED | #593 | `open_restart_confirm_modal` Output `restart-ds-type.options` :6035, State :6059; handler :6254 | **No test covers it:** M6 (regate against the default model instead of the selected one) passed every test. Keeps the `enabled[0]` fallback by owner ruling. |
 | §4.6 alias | SHIPPED | #599 (09-07, `de253e93`) | `_resolve_oneshot_start_body_handler` :2916 | M7 caught, but only by `TestX3OneShotBodyUsesTheResolvedName`. |
@@ -116,7 +116,7 @@ I changed no files in any repository. Five untracked `util/ad-hoc/` entries appe
   and armed, carrying the model-table half of Y7 (`aria-describedby` on every Select).
 - The mutants M1–M20 were run by the agent and are **not independently reproduced**. Treat each "caught" or
   "not caught" as one agent's measurement, not a verified property. M6, "§4.5 has no test", is the one
-  worth confirming first, since it names an untested shipped behaviour.
+  worth confirming first, since it names an untested shipped behavior.
 
 **Archivist's notes, second set (2026-09-23, after the reconciliation).**
 

@@ -21,7 +21,7 @@ The round-2 fix broke one probe and left a blind spot in the C2 rule, a wrong so
 - In `util/ad-hoc/2026-09-22_ci_budget_handoff_reprobe.py`, `probe_soak` has `lost = [c for c in unread if c["conclusion"] != "cancelled"]`. A queued or in-progress soak job has no conclusion yet and its log returns HTTP 404, so it lands in `lost`.
 - I ran `soak --since 2026-09-23T01:15:00Z`. It exited 2 with "soak: 2 completed run(s) whose log could not be read after retries: [107006935320, 107006932739]". I confirmed 107006935320 had `status=queued`.
 - Four ci.yml runs were queued at that moment. So the PREFLIGHT `all` will often exit 2 on this repo, and the message implies lost evidence when nothing is lost.
-- **Fix:** skip check-runs whose status is not `completed` and print them as "in flight, not scored". Count as lost only runs that are completed, not cancelled, and unreadable.
+- **Fix:** skip check-runs whose status is not `completed` and print them as "in flight, not scored". Count as lost only runs that are completed, not canceled, and unreadable.
 
 **M2 (action): NON-OWNER 1's C2 rule cannot see the damage it exists for when a fence sits directly under a prose line.** My simulation is in `r3b_c2_rule_sim.py`.
 - These pass: the multiplicity test still counts 2, #1969's true finding still counts 1 (the line above it is a `# …` comment, which markdown reads as a heading), and the false findings on #1980 and #2007 clear.

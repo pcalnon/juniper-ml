@@ -159,7 +159,7 @@ The snapshot's facts hold up: every merge, SHA, timestamp, count, line anchor an
   - This session's six lanes left **195** scripts under `scratchpad/r42b`, `r42b2` and `r42d`.
   - The executor's evidence (`scratchpad/r4/*.out`) is also only there. I re-read it: 1901 passed, 97.76%, 118 passed, "PASS: 70 mutations" and 3,495,583 checked / 0 mismatches all reproduce.
   - juniper-ml#2081 set the precedent of preserving probe scripts off tmpfs, but `util/ad-hoc/2026-09-24_copy_round42_probe_scripts.py` is hard-coded to session `8f86dec2`.
-- **Replacement:** "The probe scripts are only in this session's tmpfs scratchpad (`r42b`, `r42b2`, `r42d`: 195 scripts). Copy them into `util/ad-hoc/2026-09-24_round42_probes/` the way #2081 did, with a copier modelled on `util/ad-hoc/2026-09-24_copy_round42_probe_scripts.py`, and ship them in the next juniper-ml PR."
+- **Replacement:** "The probe scripts are only in this session's tmpfs scratchpad (`r42b`, `r42b2`, `r42d`: 195 scripts). Copy them into `util/ad-hoc/2026-09-24_round42_probes/` the way #2081 did, with a copier modeled on `util/ad-hoc/2026-09-24_copy_round42_probe_scripts.py`, and ship them in the next juniper-ml PR."
 
 **M8. Documents owned by other sessions are cited without a path.**
 - **Quote:** "canopy combined's handoff" (L24), "Source: `bytes-compare-ml2086-data440-cascor689-validation.md`" (L112) and "F-CANOPY-060, -061 and -062 are reserved" (L24), all in `handoff_session_r1_frozen.md`.

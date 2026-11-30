@@ -78,6 +78,6 @@
 - State after 22:27Z.
 - That any repository's history is leak-free; no real repository was scanned.
 - Rulings or grants given in other sessions' chats.
-- The severities, which are judgement.
+- The severities, which are judgment.
 
 **Changed**: this file only (`reports/2026-10-04_consolidated-development-plan/round2-laneA-reprobe-corrections.md`). The scratch scripts live in the session scratchpad.

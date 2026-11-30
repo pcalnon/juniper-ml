@@ -149,11 +149,11 @@ There is no BLOCKER.
 - **Sentry server-side**: whether its scrubbing rules apply to Sentry Logs (XC-SENTRY (a)).
 - **The deployed stack's keys file.** It hands each consumer the data service's keys file (`docker-compose.yml` L274, L614, L714). The loaders strip a file value, so leading whitespace cannot survive. An interior line break, such as two keys one per line, would. The file's format was not read.
 - **Frame locals.** Observability 0.4.0 leaves `include_local_variables` at its default. Whether any frame on cascor's 502 path holds the key text was not traced.
-- **The scan tool's behaviour**, which is Lane A1's remit. Its source was read only for two file names.
+- **The scan tool's behavior**, which is Lane A1's remit. Its source was read only for two file names.
 
 ## What this report cannot support
 
-- **Severities are judgement.**
+- **Severities are judgment.**
 - **Coverage of time.** Code was read on `main` between 13:11Z and 13:37Z. Images, PyPI wheels and running services were not read.
 - **Other errors.** That round 5's corrections introduced none outside the 78 claims sampled.
 - **The other lanes' findings.** This lane ran without them.

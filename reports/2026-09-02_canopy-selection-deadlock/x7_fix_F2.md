@@ -219,7 +219,7 @@ Two notes that make this more than a knob-twiddle:
 
 - Per §1.3(c), dropping `retries` 3 → 1 halves the worst-case duplicate delivery of
   `start_training` / `stop_training` POSTs from 4 to 2. That deserves its own regression test
-  asserting the retry count reaches the client, because it is a behavioural change that a future
+  asserting the retry count reaches the client, because it is a behavioral change that a future
   "let's be more resilient" PR will silently revert.
 - A **second, faster client** for liveness use (`timeout=2.0, retries=0`) is worth having, wired
   only into the health path of §3.3. Probes and operations should not share a deadline.
@@ -358,7 +358,7 @@ Three predicates, all syntactically local, all decidable:
 `len(routes) >= 70 and len(backend_calls) >= 30` before evaluating R1-R3. Without it, renaming
 the `app` global, moving routes out of `main.py`, or changing the decorator form makes the
 checker scan zero functions and report success. That is the single most likely way this
-enforcement decays into theatre, and it is a known local failure class
+enforcement decays into theater, and it is a known local failure class
 (`reference_vacuous_pass_check_class`). R1-R3 must also **fail loudly** if a route is found
 outside `src/main.py` rather than silently skipping it.
 
@@ -409,7 +409,7 @@ This is the only gate in the design that asserts *"the event loop does not stall
 syntactic proxy for it. It would have caught X7 with no knowledge of `backend`, `to_thread`, or
 any naming convention — and it is the check that will still be true after someone introduces
 `redis_client` into a route. **If only one enforcement can be built, build this one.**
-D1 is still worth more in aggregate because it fails at the *edit* rather than the *behaviour*,
+D1 is still worth more in aggregate because it fails at the *edit* rather than the *behavior*,
 and scales to 40 sites and to authors who never run the integration lane locally.
 
 ### D3 — wiring

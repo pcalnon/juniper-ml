@@ -30,7 +30,7 @@ PR #660 is already merged (squash `3a6dea95`, 2026-09-23T19:16:49Z), so every fi
 
 **The problem.** The squash message on `3a6dea95` is the auto-merge body stored when auto-merge was armed at 13:17:53Z. That was 3m22s before the correction was committed (13:21:15Z), and it was never re-armed. So main's history:
 - keeps "the WebSocket ?api_key= query parameter, never trimmed, could still present it", which the correction retracted;
-- says "One real behaviour change" and never mentions the Origin/CSRF loss, the `ws_auth_enabled` change, or the new WARNING (code on main that its commit never describes);
+- says "One real behavior change" and never mentions the Origin/CSRF loss, the `ws_auth_enabled` change, or the new WARNING (code on main that its commit never describes);
 - keeps the unqualified "as juniper-service-core and juniper-cascor already do", although service-core 0.7.0 still ships `any()`.
 
 **Evidence.** `autoMergeRequest.enabledAt` and `commitBody` from `gh pr view 660`, compared with `git show 3a6dea95` and the commit dates.
@@ -63,7 +63,7 @@ PR #660 is already merged (squash `3a6dea95`, 2026-09-23T19:16:49Z), so every fi
 
 - **"Exactly one WARNING" is only checked for a single call.** A mutant that logs on every call passes 4/4.
 - **The "no whitespace in the message" check is weak.** A mutant that logs `%r` of the value passes 4/4, because `repr` escapes the tab and U+2003. In the `[file]` case the check can never fail, because the value is already `""`.
-- Runtime behaviour is correct, and the branch can only ever hold whitespace, so nothing secret can leak. **Fix:** call `get_api_key_auth()` twice and assert exactly one record, and assert the exact message text.
+- Runtime behavior is correct, and the branch can only ever hold whitespace, so nothing secret can leak. **Fix:** call `get_api_key_auth()` twice and assert exactly one record, and assert the exact message text.
 
 ### LOW: "a key no HTTP header can carry" is only true for ASCII spaces and tabs
 
@@ -80,7 +80,7 @@ PR #660 is already merged (squash `3a6dea95`, 2026-09-23T19:16:49Z), so every fi
 
 The uncommitted juniper-ml gate change, `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/happy-skipping-hollerith/tests/test_service_fork_drift.py`, describes `blank-api-key-filter` as "a whitespace-only env key enables auth that canopy's untrimmed WebSocket ?api_key= fallback then accepts (canopy) -- strictly worse than auth being off".
 
-That contradicts #660's correction and the register draft beside it. For canopy, the old key left HTTP more closed than auth-off, and WebSocket behaviour was identical.
+That contradicts #660's correction and the register draft beside it. For canopy, the old key left HTTP more closed than auth-off, and WebSocket behavior was identical.
 
 ## Attacks that did not land
 

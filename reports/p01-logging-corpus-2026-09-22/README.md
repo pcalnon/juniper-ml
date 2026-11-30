@@ -6,7 +6,7 @@
 
 ## The gate
 
-Decision 1 pre-authorised a **10 %** threshold: below it P2 is cancelled and recorded as cancelled;
+Decision 1 pre-authorized a **10 %** threshold: below it P2 is canceled and recorded as canceled;
 at or above, it runs.
 
 > **Measured: 16.70 % → P2 RUNS.**

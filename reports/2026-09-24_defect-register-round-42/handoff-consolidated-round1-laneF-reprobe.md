@@ -156,7 +156,7 @@ None.
 | L106, L264: primer 4742-4743 stale since data#281 | primer text; data#281 "own the 422 contract" | CONFIRMED |
 | L108: #2080 body L65 and L69; N6 | body; `ml2080-round1-laneA-reprobe.md:156` | CONFIRMED |
 | L109: "Extended beyond the lanes"; N11 at `:120`; "which no lane named" | #2088 body L47; report L120; `2439d049` body line 14 | CONFIRMED |
-| L118-L122: `push_signed_commit.py` behaviour | script `:31-33`, `:56`, `:65`, `:212-217`, `:269-270` | CONFIRMED |
+| L118-L122: `push_signed_commit.py` behavior | script `:31-33`, `:56`, `:65`, `:212-217`, `:269-270` | CONFIRMED |
 | L127-L130: gh flags; update-branch; #435's duplicate heading | `gh pr merge --help` (gh 2.46.0); data#435 body line 3 | CONFIRMED |
 | L133: §2 status line about L176 | register L176-177; crosscheck docstring | CONFIRMED |
 | L135-L138: editor refusals; census 69/82; harness 62; mutation-check arguments; venv pins | `…_round2.py:9,40,275,286`; census run; "62 passed"; `pyvenv.cfg` and dist-info | CONFIRMED |
@@ -195,7 +195,7 @@ None.
 | L332-L355: brief summary; anchors at `d1c66a11`; `[0.16.0]` is 261 lines | 23:48:49Z brief; `git show`; section hash `f376fdc1` identical at the tag, `d1c66a11` and `0bee089e` | CONFIRMED |
 | L336: the stall probe is the executor's; staged save | Write at 00:33:25Z in its transcript; docstring | CONFIRMED |
 | L375-L388: #2097's evidence | 95 files; 63 probes (21 + 10 + 19 + 13); 5 harnesses; 4 scripts; `make_nv1_tree.py:7-8`; `fix_probe_pairs.py:2-3,29` | CONFIRMED |
-| L394-L400: harness mapping; import by path; serve-script behaviour | `…as_bool_stance_mutation_check.py:39,80`; the script itself | CONFIRMED (N3) |
+| L394-L400: harness mapping; import by path; serve-script behavior | `…as_bool_stance_mutation_check.py:39,80`; the script itself | CONFIRMED (N3) |
 | L406, L409: canopy compare lines; the #685 worktree lacks the two probe commits | `7ab994e5` against `dc5ea02e`; `4a8af2a0..e70b54dc` touches one probe script | CONFIRMED |
 | L411-L414: #689 and #440 open and validated | validation report `:96`, `:102`, `:104`; both have since merged | MOVED (MV2) |
 | L416-L427: F-table anchors | service-core `:101`; data#440 `:34`, `:37`, `:205-206`; data `ci.yml:287`; cascor `conftest.py:37`; #689 `:31` and `:33-35`; canopy `:172`; service-core `CHANGELOG.md:57-58`; observability `CHANGELOG.md:64`; `test_sentry.py:122`; no `before_send_transaction`; no "4001" in #440 | CONFIRMED |

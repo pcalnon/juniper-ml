@@ -68,4 +68,4 @@ Aliases, each a filename: `…RECOVERY-PLAN.md` = `notes/JUNIPER_2026-10-03_JUNI
 - Appendix A, §7, §8, §11 and §12 were checked only where they bear on in-scope sections.
 - GitHub was read at about 21:30Z, after the plan's snapshot. #701 is now `behind`, for example.
 - No script or test was run, so every count is static.
-- The severities are my judgement. A5-01 and A5-02 are MAJOR because following the cited row or step changes the action taken.
+- The severities are my judgment. A5-01 and A5-02 are MAJOR because following the cited row or step changes the action taken.

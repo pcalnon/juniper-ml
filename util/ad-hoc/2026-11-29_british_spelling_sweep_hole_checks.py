@@ -122,6 +122,15 @@ CASES = [
     ("E a footnote definition's text is prose", "[^1]: Behaviour is defined in the spec.\n", "Behaviour", 1, "prose", "convert"),
     ("E a reference definition's destination is a url", "[ref]: https://example.com/behaviour\n", "behaviour", 1, "url", "keep"),
     ("headings ATX inside a list item", "- ## The Behaviour Section\n", "Behaviour", 1, "heading", "convert"),
+    # Part 3's review and the Overtoad's rulings of 2026-11-29 (later): a list holding a member that is no conclusion
+    # value, or a plain list with no mark of notation, is prose; so is a field word used as English.
+    ("13 the ruling's own prose example", "Count the runs that were cancelled, skipped, or died before the gate.\n", "cancelled", 1, "word-review", "convert"),
+    ("13 a plain list of English state words", "A pending, cancelled or stale review blocks nothing.\n", "cancelled", 1, "word-review", "convert"),
+    ("13 'as a result' is not a status field", "As a result cancelled runs are retried.\n", "cancelled", 1, "word-review", "convert"),
+    ("13 'the end state' is not a status field", "The end state cancelled every queued request.\n", "cancelled", 1, "word-review", "convert"),
+    ("13 a conclusion field without an operator", "every run with conclusion cancelled was dropped\n", "cancelled", 1, "word-review", "keep"),
+    ("13 a backticked member marks a list", "the jobs ended `skipped`, cancelled or stale\n", "cancelled", 1, "word-review", "keep"),
+    ("13 a table row's pipe bounds a cell, not a list", "| Run | Note |\n|---|---|\n| 41 | cancelled, then retried |\n", "cancelled", 1, "word-review", "convert"),
 ]
 
 
@@ -168,6 +177,38 @@ def main(argv: list[str] | None = None) -> int:
     check("hole 3 a one-word quotation is never kept by a code match", source is None, f"{source} / {hint}")
     source, hint = corpus.find("no behavioural test can tell them apart", before="the comment at :205 says ", after=", which the F3 spy refutes")
     check("hole 3 the document's framing does not stop a code source", bool(source), f"{source} / {hint}")
+    # The Overtoad's ruling of 2026-11-29 (later): only code itself keeps, never its comments or docstrings, and only
+    # a reader can tell which a code file holds, so a code source leaves the quotation UNDECIDED, the source a hint.
+    decision, reason = tool.rule_decision("quoted", "behavioural", "a \"no behavioural test can tell them apart\" claim", 3, source=source)
+    check("rule 4 a code source leaves a quotation undecided", decision == "keep" and reason.startswith(tool.UNDECIDED) and str(source) in reason, reason)
+
+    # Pinned documents: hash_pins finds a file whose sha256 another tracked file records (SHA256SUMS here), and not a
+    # file whose bytes differ from what was recorded.
+    pinned_doc = "reports/2026-09-24_canopy-combined-handoff-consensus/r1/DRAFT_r1.md"
+    with (REPO / pinned_doc).open(encoding="utf-8", newline="") as fh:
+        pinned_text = fh.read()
+    pins = tool.hash_pins(REPO, {pinned_doc: pinned_text, "x.md": pinned_text.replace("e", "E", 1)})  # one letter changed
+    check("pinned a SHA256SUMS line pins its document", any(n.endswith("r1/SHA256SUMS") for n in pins.get(pinned_doc, ())), str(pins.get(pinned_doc)))
+    check("pinned changed bytes are no longer pinned", "x.md" not in pins, str(sorted(pins)))
+    # Part 3's third review: a report quoting an 8-digit prefix ("brief cb99a4a6") pins the brief it read, and an
+    # archiver pinning read_text()[:-1] pins its report; the 12-digit, raw-text-only search saw neither.
+    for doc, holder in (("reports/2026-11-29_fix-pass-12-review/brief.md", "reports/2026-11-29_fix-pass-12-review/findings.txt"),
+                        ("reports/2026-11-15_r-obs-sc-2-follow-ups-reviews/guard-round-1_report.md", "util/ad-hoc/2026-11-15_archive_r_obs_sc_2_reviews.py")):
+        with (REPO / doc).open(encoding="utf-8", newline="") as fh:
+            got = tool.hash_pins(REPO, {doc: fh.read()}).get(doc, [])
+        check(f"pinned {doc.rsplit('/', 1)[1]} is pinned by {holder.rsplit('/', 1)[1]}", holder in got, str(got[:3]))
+    lines = ["The runs were CANCELLED after ~20 min, then FAILED.", ""]
+    hit = next(h for h in tool.classify_lines(lines, mapping) if h.word == "CANCELLED")
+    decision, reason = tool.rule_decision(hit.ctx, hit.word, lines[hit.idx], hit.start, hit.para, hit.para_start)
+    check("13 an ALL-CAPS CANCELLED is a reader's to judge", decision == "keep" and reason.startswith(tool.UNDECIDED), reason)
+    plain = tool.tracked_plain_texts(REPO, ["reports/2026-11-29_fix-pass-12-review/findings.txt"])
+    check("plain-text a tracked .txt document is accepted", plain == ["reports/2026-11-29_fix-pass-12-review/findings.txt"], str(plain))
+    try:
+        tool.tracked_plain_texts(REPO, ["reports/no-such-findings.txt"])
+        refused = False
+    except SystemExit:
+        refused = True
+    check("plain-text an untracked name is refused", refused, "tracked_plain_texts")
 
     # Hole 12: a lowercase slug whose snake_case form code holds is an identifier (juniper-data's test name, here as
     # a stand-in code file, so the check needs no sibling checkout).
@@ -205,6 +246,10 @@ def main(argv: list[str] | None = None) -> int:
     ):
         anchors = tool.heading_anchors(lines)
         check(f"headings in list items {lines!r}", anchors == want, str(anchors))
+
+    # Case: a mixed-case word keeps its capitals letter by letter (part 3: "UNinitialised", an emphasized prefix).
+    got = [tool.match_case(w, a) for w, a in (("UNinitialised", "uninitialized"), ("Behaviour", "behavior"), ("BEHAVIOUR", "behavior"), ("colour", "color"))]
+    check("case a mixed-case word keeps its capitals", got == ["UNinitialized", "Behavior", "BEHAVIOR", "color"], str(got))
 
     # Fence hits carry their fence's info string, and those of a fence naming no language or a prose one are listed
     # for a reader (part 2's misses review, D2: four such blocks held juniper-ml prose that ruling 4 converts).

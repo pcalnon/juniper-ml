@@ -7,7 +7,7 @@
 
 **Opened:** `24-c-crossval-shadow.txt:2-5`; `21-recurrence-shadow.log:14,16`; recurrence `settings.py:180-183`; `juniper-recurrence/conf/experiments/irregular-sine-rff.yaml`; `util/experiments/suites/p4/e-h-recurrence-real-data.yaml`; `run_experiment.py:1969-1973,1999-2009`.
 
-The captured request body contains only the dataset selector plus `n_folds=5`, `scheme="expanding"`, and `embargo=2`; it carries no `d`, `theta`, `readout`, `ridge`, `rff_features`, or `rff_gamma`. The service log records `d=16 theta=None readout=linear`; `settings.py:183` sets `default_ridge = 0.0`. Thus the artifact supports service-default linear/unregularised operation and a null/data-driven theta request, not the E-H RFF configuration.
+The captured request body contains only the dataset selector plus `n_folds=5`, `scheme="expanding"`, and `embargo=2`; it carries no `d`, `theta`, `readout`, `ridge`, `rff_features`, or `rff_gamma`. The service log records `d=16 theta=None readout=linear`; `settings.py:183` sets `default_ridge = 0.0`. Thus the artifact supports service-default linear/unregularized operation and a null/data-driven theta request, not the E-H RFF configuration.
 
 Exact train-fold r2 values: `0.45295797869944143`, `0.3223292113086098`, `0.24814986248864412`, `0.18370343780160026`, `0.13759590416847334`. Exact eval-fold r2 values: `-83451.6101647795`, `-814.6647303831381`, `-3.7198060564183617`, `-78.49243017276824`, `-6059.228738766733`. Aggregate eval r2: `-18081.54317403171`.
 

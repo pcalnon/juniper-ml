@@ -45,7 +45,7 @@ THE FIX PASS. `dac2538f` against `f68380dd`. It answers the two round-4 reports,
 
 REQUIRED:
 - **Re-run the instruments.** Run `--self-test` (claims 99 passed) and the mutation check (claims 34 of 34). Then the post-merge simulation: `python3 util/ad-hoc/2026-09-22_ci_tools_pin_census_remote.py --local juniper-ml=/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/jolly-wibbling-pearl --ref juniper-cascor=a824829b`. It claims exit 0, no STALE line, and two passing AMBIGUOUS lines. Also run it at `main` with no flags; that claims exit 1 on 13 lines.
-- **Re-derive R4-A's crafted scenarios** against the new code: the unpinned-only repo, the variable-pin-only repo, `--local` misspelt, repeated `--ref`, and `--ref` plus `--local` for one repo. Write at least three new mutations of the round-4 code that are not among the 34, and report which survive.
+- **Re-derive R4-A's crafted scenarios** against the new code: the unpinned-only repo, the variable-pin-only repo, `--local` misspelled, repeated `--ref`, and `--ref` plus `--local` for one repo. Write at least three new mutations of the round-4 code that are not among the 34, and report which survive.
 - **Re-derive every new number and ID in the banner** from primary sources:
   - the merge SHAs and states of juniper-canopy#655, juniper-cascor-client#170, juniper-data-client#210, juniper-deploy#228 and juniper-deploy#227;
   - that juniper-deploy#229 and juniper-cascor#673 are open;
@@ -194,7 +194,7 @@ Conventions:
 - **R4-A's crafted cases** all behave as intended now:
   - an unpinned-only repo exits 1 with an UNRESOLVED line;
   - a variable-pin-only repo exits 2, as the docstring says;
-  - a misspelt `--local` key, a repeated `--ref`, and `--ref` plus `--local` for one repo each exit 2.
+  - a misspelled `--local` key, a repeated `--ref`, and `--ref` plus `--local` for one repo each exit 2.
 - **Merge SHAs:** canopy#655 `26e0546f`, cascor-client#170 `346d11b8`, data-client#210 `9bc8870a`, deploy#228 `fc21de93`, deploy#227 `a725f69b`.
 - **Mid-round merges:** all five landed byte-identical to their reviewed heads (same blobs, same patch), between 01:02:51Z and 01:12:14Z, merged by `pcalnon`. The orchestrator's transcript holds no merge or arm command in the window.
 - **Open PRs:** deploy#229 (opened 01:31:14Z; compose, Helm values and CHANGELOG) and cascor#673 are both open.
@@ -222,7 +222,7 @@ Conventions:
 | R4-A | 1, 2, 8, 10, 11, 16, 18 | applied correctly |
 | R4-A | 3 | applied in code; the contract text is stale (#5) |
 | R4-A | 4 | partial: text, `--local`, no-install and CLI cases added; the listed lines are not asserted (#6); the stub decline is recorded, but "documented" over-claims (#7) |
-| R4-A | 5 | partial: M16 killed and the header fixed; the new L69 over-generalises (#7) |
+| R4-A | 5 | partial: M16 killed and the header fixed; the new L69 over-generalizes (#7) |
 | R4-A | 6 | applied: disarmed twice, draft; the curated squash is promised in #2020's 01:44:12Z comment |
 | R4-A | 7 | partial (#12) |
 | R4-A | 9 | applied, with an inaccuracy (#8) |

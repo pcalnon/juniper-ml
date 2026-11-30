@@ -27,7 +27,7 @@ against the real registry.
 | `:3000` `_build_model_selection_table` | ✔ exact |
 | `:3050` `disabled=not is_compatible`, no auto-snap on the model side | ✔ exact |
 | `:5422` `restart-ds-type` statically gated | ✔ exact — `options=gated_dataset_options(DEFAULT_MODEL_KEY)`, built once at layout time |
-| `src/tests/regression/test_model_table.py:134-135, :143-144` pin current behaviour | ✔ exact |
+| `src/tests/regression/test_model_table.py:134-135, :143-144` pin current behavior | ✔ exact |
 
 Two additions the brief did not name, both load-bearing:
 
@@ -65,7 +65,7 @@ unreachable.
 
 ---
 
-## 1. Formalisation
+## 1. Formalization
 
 ### 1.1 State space
 
@@ -218,7 +218,7 @@ destination*. That relocation is the entire content of proposals P2-1, P2-3 and 
 
 ### 1.6 §5.6's premise, tested as shipped
 
-> §5.6: *"A newly **selected** option is never incompatible (greyed). A conflict can only
+> §5.6: *"A newly **selected** option is never incompatible (grayed). A conflict can only
 > arise by **changing** an already-set value so the other side is stranded."*
 
 The premise **holds — and holds too well.** Both controls disable incompatible options, so
@@ -235,7 +235,7 @@ Two consequences worth stating plainly:
 
 - **D5's swappable conflict policy has no reachable conflict to switch on.** OQ-6
   ("dataset-primary vs model-primary, decide post-spike") is not merely open — it is
-  currently *unobservable*, because both policies produce identical behaviour on an empty
+  currently *unobservable*, because both policies produce identical behavior on an empty
   conflict set. Any proposal that fixes reachability necessarily forces OQ-6, because it
   necessarily creates the first reachable conflict.
 - **`test_model_picker.py:91` is a vacuous pass in the integration sense.**
@@ -374,7 +374,7 @@ plus:
   notice children exactly when `σ(m', d) ≠ d`.
 - `test_restart_ds_type_options_track_the_selected_model` — F-1's regression pin.
 
-#### Behaviour at ≥3 components, and at the §5.8 degenerate state
+#### Behavior at ≥3 components, and at the §5.8 degenerate state
 
 - **≥3 components:** fully correct with no change. Every model is one click from every
   state, and every model lands in its own component. `Reach = S_compat` for any `G`.
@@ -395,7 +395,7 @@ plus:
   left open. §5.6's dataset-primary/model-primary framing survives verbatim; only the
   default is filled in.
 - **Amends §5.6's premise.** The sentence *"A newly selected option is never incompatible
-  (greyed)"* becomes false by design on the model axis and must be rewritten, together with
+  (grayed)"* becomes false by design on the model axis and must be rewritten, together with
   a new clause stating the coverage obligation. Proposed replacement text:
   *"A newly selected **model** may be incompatible with the current dataset; the dataset is
   then repaired to the model's first compatible dataset with a notice (model-primary, OQ-6
@@ -468,7 +468,7 @@ only proposal whose connectivity argument does not depend on the shape of `G` at
 - **Half of it already exists and is already tested** (items 2 and 3 above). The table's
   `dataset=None` branch and the gate handler's `not model_key` branch are both live code
   today, reachable only from tests.
-- **Most robust degenerate behaviour of the four** (see below).
+- **Most robust degenerate behavior of the four** (see below).
 - **Never silently mutates a user's choice** — the user does the clearing. FR4 is satisfied
   trivially. No notice needed for correctness.
 - **Composes with every other proposal** — `⊥` is orthogonal to how transitions are guarded.
@@ -507,11 +507,11 @@ only proposal whose connectivity argument does not depend on the shape of `G` at
 - `test_clearing_the_dataset_does_not_snap_back` — call
   `_gate_dataset_options_handler("cascor", None)` and assert the returned value is
   `dash.no_update`. **This is R1's tripwire and it is one line.**
-- `test_start_is_disabled_on_an_incomplete_selection` — parametrised over
+- `test_start_is_disabled_on_an_incomplete_selection` — parametrized over
   `(⊥, m), (d, ⊥), (⊥, ⊥)`.
 - `test_selection_stores_are_memory_scoped` — pin `storage_type="memory"` on both stores.
 
-#### Behaviour at ≥3 components, and at the §5.8 degenerate state
+#### Behavior at ≥3 components, and at the §5.8 degenerate state
 
 - **≥3 components:** correct, unconditionally, and this is P2-2's structural distinction.
   `⊥` is adjacent to every vertex, so the graph is connected however many islands the
@@ -548,7 +548,7 @@ the §5.6 machine the design describes.
 
 #### How it works
 
-1. **`:3050`** `disabled=not is_compatible` → `disabled=False` (lifecycle greying via D8
+1. **`:3050`** `disabled=not is_compatible` → `disabled=False` (lifecycle graying via D8
    still applies elsewhere). **`gated_dataset_options`** stops emitting `disabled: True` for
    the model-compat axis and emits a `⚠` reason suffix instead; `apply_availability_gate`'s
    deployment-availability disabling is **retained** (it is a genuinely unary property of
@@ -581,7 +581,7 @@ I-cover  ESTABLISHED:  Reach(s0) = S  (the FULL product space; S_compat ⊆ S tr
 This is a **replacement**, not a weakening, and it is the honest one: it relocates safety
 from "where can the user be" to "what can the user do", which is where the backend already
 puts it. FR9 already says the target service fails closed on shape mismatch; §5.9 already
-says "a UI desync cannot train an invalid pair"; D5 already says "greying is best-effort,
+says "a UI desync cannot train an invalid pair"; D5 already says "graying is best-effort,
 **not** the correctness guarantee". P2-3 is the only proposal that takes D5 completely at
 its word. Under P2-3, `I-safe` was never the correctness guarantee — and D5 says so in
 writing.
@@ -592,10 +592,10 @@ not assumed.
 #### Strengths
 
 - **Most faithful to the design of record.** D5 states the predicate + backend are the
-  guarantee and greying is best-effort. P2-3 is that sentence, implemented.
+  guarantee and graying is best-effort. P2-3 is that sentence, implemented.
 - **`Reach = S`.** No component argument needed at all — the relation is total. This is the
   only proposal for which the Confinement Lemma is simply inapplicable.
-- **Generalises to non-binary constraints.** The moment compatibility acquires a *warning*
+- **Generalizes to non-binary constraints.** The moment compatibility acquires a *warning*
   tier (a model that *works* on a dataset but poorly — inevitable across 100+ benchmark
   variants, §6), disable-based gating has nowhere to put it. A conflict/notice state does.
 - **Resolves OQ-6 by making it a runtime choice**, per conflict, which is strictly more
@@ -639,14 +639,14 @@ not assumed.
   `(d, m) ∈ S \ S_compat`, assert the conflict store is non-`None` and that at least one
   offered resolution leads to a state in `S_compat`. **This is `I-escape` and it is the test
   that keeps P2-3 from becoming a new trap.**
-- `test_start_is_disabled_in_every_incompatible_state` — parametrised over `S \ S_compat`.
+- `test_start_is_disabled_in_every_incompatible_state` — parametrized over `S \ S_compat`.
 - `test_conflict_store_has_exactly_one_writer` — a callback-graph lint; note this repo
   already has `src/tests/unit/test_control_graph_lint.py`, so the harness exists.
 
-#### Behaviour at ≥3 components, and at the §5.8 degenerate state
+#### Behavior at ≥3 components, and at the §5.8 degenerate state
 
 - **≥3 components:** irrelevant by construction — the relation is total. P2-3 is the only
-  proposal where the number of components has *no bearing whatsoever* on behaviour.
+  proposal where the number of components has *no bearing whatsoever* on behavior.
 - **A model or dataset with no compatible peer:** selecting it produces a permanent conflict
   state. `I-escape` still holds — the escape is to change the *other* coordinate back —
   and the banner should say so explicitly: *"No dataset in this deployment can train
@@ -656,7 +656,7 @@ not assumed.
 
 #### Design-of-record impact
 
-- **Upholds** D5 completely (it is the first implementation that honours "greying is
+- **Upholds** D5 completely (it is the first implementation that honors "graying is
   best-effort, not the correctness guarantee"), D2, D7, D8, FR9, §5.9.
 - **Overturns FR5** — *"Incompatible options stay visible but **disabled**"*. Under P2-3
   they stay visible and **enabled**, with the reason attached. This is a genuine overturn
@@ -771,7 +771,7 @@ invariants, that is the strongest thing on this page.
   dataset set equals `compatible_datasets(m)`. Pins `I-cover` at the control level.
 - `test_dataset_dropdown_has_exactly_one_writer` (the `allow_duplicate` guard).
 
-#### Behaviour at ≥3 components, and at the §5.8 degenerate state
+#### Behavior at ≥3 components, and at the §5.8 degenerate state
 
 - **≥3 components:** fully correct, unconditionally — every row offers its own component's
   datasets, so every component is one click away. Like P2-3, component count is irrelevant.
@@ -987,7 +987,7 @@ def test_every_model_and_dataset_has_a_compatible_peer():
         assert compatible_models(d), f"{d.value} has no compatible model (section 5.8)"
 ```
 
-And the test that proves the fix generalises rather than merely unsticking this pair —
+And the test that proves the fix generalizes rather than merely unsticking this pair —
 **the most important one after the headline**:
 
 ```python
@@ -1030,7 +1030,7 @@ and never re-gated. Two consequences, and the second is the dangerous one:
 (i) the availability gate (`apply_availability_gate`) is **never applied here at all**,
 unlike the sidebar — an unavailable generator is offered as selectable in the restart modal;
 (ii) it is permanently gated against **cascor**, so the instant the main trap is fixed and
-`(equities_seq, recurrence)` becomes reachable, this dropdown greys the *only* valid dataset
+`(equities_seq, recurrence)` becomes reachable, this dropdown grays the *only* valid dataset
 and enables *five invalid ones*, and `execute_restart` (`:5381-5385`) forwards the chosen
 `dataset_type` into the restart orchestration. That is a live `REACHABLE-BUT-INCOMPATIBLE`
 path **created by the fix**.
@@ -1085,7 +1085,7 @@ and it makes the module uniformly injectable.
 **F-6 — §5.8's recovery advice is not verified against the gate that would have to admit
 it.** `_build_model_selection_table`'s empty-compatible-set alert (`:3062-3072`) says
 *"switch the dataset in the sidebar"* — but the sidebar dropdown is joint-gated against the
-**current model**, so if that model has no compatible dataset every option is greyed and the
+**current model**, so if that model has no compatible dataset every option is grayed and the
 advice is unactionable. Same defect class as the headline one, one level down: **a recovery
 path was written without checking that the recovery action is reachable.** Any recovery copy
 that names a control should be accompanied by an assertion that the named control offers at
@@ -1110,8 +1110,8 @@ string-formatting helper, and my lens says that is the wrong dependency directio
 |---|---|---|---|---|
 | **1** | **P2-1** unary model guard + peer repair | `I-cover` at **zero cost to `I-safe`**; `I-unary` | smallest | **Ship now** |
 | 2 | **P2-4** atomic pair commit | `I-atomic` — strongest and cheapest to check | medium-high | **Ship next**, once the model population passes ~10 |
-| 3 | **P2-2** `⊥` / clear | `I-cover` unconditionally; best degenerate behaviour | medium, wide | Ship **alongside** P2-1 as FR6/D4 debt |
-| 4 | **P2-3** explicit conflict state | most faithful to D5; generalises to warning tiers | highest | Defer until compatibility acquires a non-binary tier |
+| 3 | **P2-2** `⊥` / clear | `I-cover` unconditionally; best degenerate behavior | medium, wide | Ship **alongside** P2-1 as FR6/D4 debt |
+| 4 | **P2-3** explicit conflict state | most faithful to D5; generalizes to warning tiers | highest | Defer until compatibility acquires a non-binary tier |
 
 **What I would ship: P2-1, with a mandatory confirm-on-pair-change, plus the §3 property
 test landed *first* (red), plus F-1 in the same PR.**
@@ -1133,7 +1133,7 @@ Reasons, in order of weight:
    "fits the model-centric benchmarking trajectory"; D6/D7/§6: model browsing is the load-
    bearing problem). Closing a ratified-but-open decision is worth more than deferring it
    again.
-5. **The unary-guard rule generalises past this instance.** `I-unary` is a property of one
+5. **The unary-guard rule generalizes past this instance.** `I-unary` is a property of one
    function of one argument. It is checkable without simulation, it states *why* the fix is
    right rather than *that* it works, and it is the sentence to paste into the design doc so
    the next person building a gated selector does not rebuild the trap.
@@ -1149,13 +1149,13 @@ third is the one that would change my mind:
 
 1. **FR4 violation.** *"When >1 option remains compatible, the user chooses within the set
    (no silent auto-pick)."* When a model has several compatible datasets, σ auto-picks. The
-   notice reports it; it does not make it a choice. P2-1 does not satisfy FR4, it apologises
+   notice reports it; it does not make it a choice. P2-1 does not satisfy FR4, it apologizes
    for not satisfying it.
 2. **Silent loss of staged work.** The sidebar carries schema-driven generator params
    (`:2793-2800`) and an "Apply Dataset" staging flow. A user who clicks a model row *to
    read its description* loses that configuration with no undo.
 3. **The repaired value is unaudited and order-dependent.** It changes when someone reorders
-   `DATASET_TYPES` — a change nobody would think of as behavioural. In a product whose stated
+   `DATASET_TYPES` — a change nobody would think of as behavioral. In a product whose stated
    purpose (§6, FR13) is *benchmarking*, a silently order-dependent dataset choice is a
    reproducibility hazard, not just a UX wrinkle. At 6 datasets this is invisible. At 30 it
    is a defect.
@@ -1163,7 +1163,7 @@ third is the one that would change my mind:
 This objection is strong enough that I would not ship bare P2-1. **My shipped form borrows
 P2-4's confirm step**: when `σ(m', d) ≠ d`, the Select click opens a small confirm —
 *"Switching to Recurrence (LMU) also changes the dataset to Equities (sequence). [Switch]
-[Cancel]"* — which converts the silent auto-pick into an explicit, auditable, cancellable
+[Cancel]"* — which converts the silent auto-pick into an explicit, auditable, cancelable
 pair transition and closes objections 1 and 2 outright. It leaves objection 3 standing
 (the *offered* value is still `[0]`), which is precisely the residue P2-4 exists to remove
 by letting the user choose from the menu.

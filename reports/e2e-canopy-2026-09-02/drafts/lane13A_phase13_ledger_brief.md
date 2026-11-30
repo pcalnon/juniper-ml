@@ -19,7 +19,7 @@ The ledger `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md` 
 edits two other handoffs and the INDEX, and adds the apply script `util/ad-hoc/2026-10-19_phase13_manual_sweep_apply.py`.
 
 Phase 13 is item 26's first step (Phase 11's "Still owed"): every open finding checked against canopy's manual under
-plan §6.3's rule ("P1 (breaks a documented behaviour)", `notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md:357-360`).
+plan §6.3's rule ("P1 (breaks a documented behavior)", `notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md:357-360`).
 It was written on a host with no live service: every claim in it is a reading of files, source and the GitHub API.
 
 ## Your job
@@ -29,7 +29,7 @@ It was written on a host with no live service: every claim in it is a reading of
 Get the 20 open findings with `python3 -B util/ad-hoc/e2e_finding_triage.py --open-only` on the frozen ledger (their
 ids are the same before and after the phase), read each entry's header and the measurement it records
 (`grep -n '^\*\*F-CANOPY-0NN '`), and decide for each, from the manual alone, whether the manual states as the
-product's behaviour the thing the finding measured to be otherwise. Write your 20 answers down with the manual's line
+product's behavior the thing the finding measured to be otherwise. Write your 20 answers down with the manual's line
 numbers before step 2.
 
 **Step 2.** Read Phase 13 (its table "The sweep, finding by finding", "The five re-ratings", "Matrix effect and

@@ -8,7 +8,7 @@
 - **Entry point**: the design's prose. Every falsifiable sentence was traced to a declaration
   (a signature, a decorator's Input/Output/State list, a `Literal`, a registry dict, a config
   block) and, where a handler could be run, executed.
-- **Constraints honoured**: read-only on all three repos; no service started, stopped or
+- **Constraints honored**: read-only on all three repos; no service started, stopped or
   contacted; **zero network calls** (every probe stubs `requests` / `_fetch_generators`);
   no branch, commit or PR. The operator stack on 8050 was not touched.
 
@@ -160,7 +160,7 @@ Repo-wide search (`grep -rn "nn-dataset-type-dropdown"`, all file types, excludi
 | `:5298` | `State(...,"value")` → `_open_restart_confirm_modal_handler` | **read 9** |
 
 Nine readers. The count reaches ten only by including the `Output(..., "value")` **writer** at
-`:2606` — which is not a consumer, and which is the very callback §4.1 is analysing as the thing
+`:2606` — which is not a consumer, and which is the very callback §4.1 is analyzing as the thing
 that *sets* the value.
 
 The set was byte-identical at the design's own commit (`9fbf4b8`), so this is an authoring
@@ -425,7 +425,7 @@ third control takes `⊥` straight to a live swap. Mitigation on the record: the
 `disabled=True` (`dashboard_manager.py:1367`) and is gated by the `experimental-flags-store` +
 `training-status-store` combination (layout comment `:1352-1360`; the gate now lives inside
 `update_unified_status_bar`, `:3285-3313`), so it is not on the default path — but N9 ("a control
-that cannot be honoured is disabled at the control") applies to it identically.
+that cannot be honored is disabled at the control") applies to it identically.
 
 ### 5.3 `⊥` propagates into a `clearable=False` dropdown in the restart modal
 
@@ -502,7 +502,7 @@ Required by §2 Lane A: *could this instrument have produced a different answer?
 - Nothing here was observed in a browser. Every `⊥` result is a handler-level execution. The design's
   own OQ-N5 says the same ("the traversal in §4.1 is so far established only by executing handlers,
   never in a DOM") and schedules a PR-3 re-run; this pass does not discharge that.
-- No claim about runtime behaviour of a live cascor, juniper-data or juniper-recurrence service was
+- No claim about runtime behavior of a live cascor, juniper-data or juniper-recurrence service was
   tested — no network calls were made. The 502 (§4.9) and the vacuous 200 (§4.2) are traced through
   code paths, not observed.
 - The availability scenarios are **injected**, not read from a deployment. "The container's LMU has

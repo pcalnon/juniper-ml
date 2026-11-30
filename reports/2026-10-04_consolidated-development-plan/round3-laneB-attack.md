@@ -48,7 +48,7 @@
 
 ## What this report cannot support
 
-- **Severities** are judgement. R3B-01 inherits R2B-01's assumption that the matches could be real.
+- **Severities** are judgment. R3B-01 inherits R2B-01's assumption that the matches could be real.
 - **Later state**: nothing after 2026-10-05T10:51Z.
 - **Unchanged text**, beyond where the diff touches it.
 

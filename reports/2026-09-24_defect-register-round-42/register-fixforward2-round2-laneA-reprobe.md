@@ -5,7 +5,7 @@
 Almost everything the correction `990ef3f9` claims reproduces from primary sources:
 - Replaying the editor gives the head byte for byte, and every tool reproduces its stated output.
 - Every new register fact checks out against source: the ECO-008 filing, the four links in two notes, `record_access`'s scope, the cascor writers, #688 and #690, #438, and the unit counts.
-- Every clause of the new toy sentences matches the toy's behaviour, and the new cost clause matches RFC 9110 §8.8.1.
+- Every clause of the new toy sentences matches the toy's behavior, and the new cost clause matches RFC 9110 §8.8.1.
 
 What does not hold:
 - **LOW:** Appendix E now counts "a fourth line corrected in place", but the same commit rewrote a fifth line in place (4199) and it is named nowhere.

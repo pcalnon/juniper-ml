@@ -22,7 +22,7 @@ Seven files in the worktree `/home/pcalnon/Development/python/Juniper/juniper-ml
 
 ## Constraints
 - Read-only everywhere. Never write under `/tmp`; scratch, if you need any, goes in `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/buzzing-growing-whale/tmp/s2/review-eco016/` (create it).
-- The host's `grep` is ugrep honouring .gitignore: use `command grep` where ignored paths matter.
+- The host's `grep` is ugrep honoring .gitignore: use `command grep` where ignored paths matter.
 - Blank the six Sentry DSN variables for every test run (the wrapper above does it).
 - Cite evidence for every finding (file:line, a sha, a command's output). Re-check at the source; do not guess.
 

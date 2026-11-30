@@ -15,7 +15,7 @@
   - `flake8 --select=C901 --max-complexity=15` on the four trees gives 14 / 15 / 15 / **16**.
   - `gh pr checks 686`: Pre-commit fails on 3.12, 3.13 and 3.14, each with `manager.py:2542:5: C901 … (16)`. Quality Gate fails.
   - Unit Tests, Quick and Full Integration, Build, Docker and Security Scans are all skipped. All of these are required.
-  - 653bc3f's own pipeline was cancelled by the merge push, so CI has never run the test suites on this PR.
+  - 653bc3f's own pipeline was canceled by the merge push, so CI has never run the test suites on this PR.
   - Golden, CodeQL, Sequence Safety, Docs Links, Lockfile, Memory Budget, Conformance and the base-branch guard pass.
 - **Fix:** move branches out of `start_training` rather than adding `# noqa`. Two options:
   - fold the `if dataset_shortfall is not None:` log call into `_rebind_dataset_record_locked`;
@@ -29,7 +29,7 @@
 - **Evidence** (`probe_s9_log.py`, 8f28272):
   - The log says `DATASET SHORTFALL: this run is training on a partial dataset…` and `DATASET IS PARTIAL: 14 of 503…`.
   - Status reports `dataset_shortfall: None` and `current_dataset: {'dataset_type':'equities','tickers':['AAPL']}` (the earlier clean fetch), with described partitions `['test']`.
-  - Mutant NM4, which adopts the caller's annotation instead, survives 2472/2472. Neither behaviour is pinned.
+  - Mutant NM4, which adopts the caller's annotation instead, survives 2472/2472. Neither behavior is pinned.
 - **Reach:** small. It needs data loaded before the boot-time auto-start binds, plus an artifact with no test split.
 - **Fix:** auto-start is a fetch, so bind it wholesale the way `_reload_dataset` does. Clear partitions it doesn't supply (the cascor#582 rule), describe the ones it filled, and add a test.
 
@@ -63,14 +63,14 @@
 
 **6. NIT (canopy side, predates this PR):** canopy's second cut point, `" The resulting dataset"` (`dashboard_manager.py:8362` at 5907713b), also removes juniper-data's own last sentence from the cap refusal (`limits.py:168`). It does this on every branch, at base too. Fix in canopy: cut only at `" To accept it,"`.
 
-**7. NIT:** in the armed squash body, `Allow-Symbol-Loss:` sits in a paragraph before the last one, so git won't parse it as a trailer. The #678 validation saw main-verify honour the same shape.
+**7. NIT:** in the armed squash body, `Allow-Symbol-Loss:` sits in a paragraph before the last one, so git won't parse it as a trailer. The #678 validation saw main-verify honor the same shape.
 
 ## Attacks that did not land
 - **All eight earlier findings are resolved at both SHAs.**
   - `probe_mixed`: ds-1 is kept and `current_dataset` names equities.
   - Canopy's parser, copied verbatim, returns the producer's own text on all 10 refusal branches.
   - A null stance, flag on or off, names no knob.
-  - A partial listing is not memoised (`gen_calls=2`).
+  - A partial listing is not memoized (`gen_calls=2`).
   - The listing client's kwargs are pinned.
   - Auto-start's refusal names only its own retry.
   - A refused artifact leaves nothing in the log.
