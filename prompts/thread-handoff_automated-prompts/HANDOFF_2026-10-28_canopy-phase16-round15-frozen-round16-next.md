@@ -13,7 +13,7 @@
 > before round 16's freeze: a pull with no actor recorded fast-forwarded the canopy primary to `7fb3a159` at
 > 2026-10-29 20:48:20Z (round 17, Lanes 16P-R17A and 16P-R17B). Its merge approval of 2026-10-28 was granted again on
 > 2026-10-29, in the session that ran round 16. Its step 5's "Add no driver default before the stack's next relaunch"
-> now waits on the owner's ruling on h1025's menu instead, which the trio's stop of 2026-10-30 lets the owner give
+> now waits on the Overtoad's ruling on h1025's menu instead, which the trio's stop of 2026-10-30 lets the Overtoad give
 > with no relaunch (round 21, from Lane 16P-R21B's MAJOR 2). Its "Owed by 2026-11-06" copy of the demo legs' logs was
 > made on 2026-11-01 at 18:10:24Z, and that read moved the sources' earliest removal to 2026-11-11 (round 21's
 > record; the ledger's item 29; round 22, Lane 16P-R22B's MINOR 4).
@@ -25,8 +25,8 @@ yet briefed.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Predecessor**: `HANDOFF_2026-10-28_canopy-phase16-round14-frozen-round15-next.md`, now in the tree with a
 SUPERSEDED banner.
-**Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-28), for Phase 16's PR
-and #2360. Approval does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session ("merge approval granted", 2026-10-28), for Phase 16's PR
+and #2360. Approval does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -61,7 +61,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
    - round 14's three scripts archived in round 15.
 
    Lane B is adversarial on round 15's changes:
-   - the drivers' defaults owed by #2360 at the stack's next relaunch, and the owner's menu with O13;
+   - the drivers' defaults owed by #2360 at the stack's next relaunch, and the Overtoad's menu with O13;
    - the re-arm with an explicit body (`gh pr merge --auto --squash --body`, or GraphQL `enablePullRequestAutoMerge`
      with `commitBody`; disarm, then re-arm);
    - "its summary line gives the files and lines; the `util/ad-hoc/` and dated counts come from its JSON";
@@ -125,7 +125,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
 5. **#2360, last,** by h1025's G-TMP step as round 15 rewrote it:
    1. the three GitHub-signed commits;
    2. regenerate on a fresh checkout of the new head, and read the figures from that run;
-   3. ask the owner whether to re-arm with an explicit body;
+   3. ask the Overtoad whether to re-arm with an explicit body;
    4. push the figures (three sites, plus the CHANGELOG's 228) and the **Last Updated**, then the baseline last;
    5. if `main` moves first, update and regenerate again.
 
@@ -163,9 +163,9 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
   - compound git;
   - git inside process substitution.
 - **#2360's checker copy** needs `--root`.
-- **MEMORY.md** is 20.9 KB, over the owner's 20 KB target. Retire stale entries; never strip hooks.
+- **MEMORY.md** is 20.9 KB, over the Overtoad's 20 KB target. Retire stale entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - O13;
 - the legs' leave to log under `/tmp`;

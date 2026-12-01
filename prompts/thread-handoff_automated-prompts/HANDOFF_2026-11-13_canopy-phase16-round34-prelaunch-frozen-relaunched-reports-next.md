@@ -1,4 +1,4 @@
-# HANDOFF 2026-11-13 — P2 canopy Lane A (the Linux host): juniper-ml#2360 merged FIRST (2026-11-12, `187e3258`, the owner's ruling); round 34's pre-launch pass frozen as `1e5ac104` (the owner's instruction: update the reviewed text before the round); round 34 relaunched on it on 2026-11-13 at 01:21Z, two lanes on Fable 5.2, stopped once by usage credits and resumed at 01:47Z, BOTH REPORTED by 02:33Z (SOUND-WITH-FIXES twice; five MAJORs, four distinct); next: the archive, round 34's pass, more rounds while one changes a number, disposition or owed action, then land Phase 16
+# HANDOFF 2026-11-13 — P2 canopy Lane A (the Linux host): juniper-ml#2360 merged FIRST (2026-11-12, `187e3258`, the Overtoad's ruling); round 34's pre-launch pass frozen as `1e5ac104` (the Overtoad's instruction: update the reviewed text before the round); round 34 relaunched on it on 2026-11-13 at 01:21Z, two lanes on Fable 5.2, stopped once by usage credits and resumed at 01:47Z, BOTH REPORTED by 02:33Z (SOUND-WITH-FIXES twice; five MAJORs, four distinct); next: the archive, round 34's pass, more rounds while one changes a number, disposition or owed action, then land Phase 16
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
@@ -11,7 +11,7 @@
 > line numbers are line 1265 of session `07e7105d`'s transcript and `o/r34_pre_build_pass.py:53`, a line of a scratch
 > tool as that file then stood (`:60`, its `return` line, since round 34's pass's session edited it): it cites no
 > line of a tracked file (round 34, the orchestrator's, the class of Lane 16P-R34A's MINOR 8). It was wrong when
-> written in one matter: its owner questions list as open the restart's test gate, which the owner had ruled at
+> written in one matter: its Overtoad questions list as open the restart's test gate, which the Overtoad had ruled at
 > 02:40:52Z in session `218ff61e-cc0e-4537-8eb8-9bef4341c862` ("Probe per environment", that transcript's line 1777;
 > round 34, the orchestrator's). Since then: the other question it lists as another arc's, who may move the
 > juniper-ml primary, was ruled at 10:10:51Z in that session ("Guarded session pulls (Recommended)", line 1808), and
@@ -32,7 +32,7 @@ task at 00:28:34Z from `HANDOFF_2026-11-12_canopy-phase16-round33-frozen-round34
 (juniper-ml#2543) with a SUPERSEDED banner (juniper-ml#2553) and not in this branch. Times are UTC.
 **Scope**: Phase 16's consensus rounds and its landing. juniper-ml#2360 is done.
 **Merge approval**: granted in this session's task prompt ("approval granted for merging and associated, git-related
-operations"). It does not carry across sessions: confirm with the owner before the first merge.
+operations"). It does not carry across sessions: confirm with the Overtoad before the first merge.
 **Both lanes have reported** (Lane 16P-R34B at 02:21:24Z, Lane 16P-R34A at 02:33:18Z). Each report is the last
 assistant text of its lane's transcript in session `07e7105d`'s subagents directory, so that session need not stay
 open.
@@ -45,11 +45,11 @@ session `07e7105d` (agents `a4e78eaacb7e0dd1d`, Lane 16P-R34A, and `a189e900f9e3
 usage credits, resumed at 01:47Z). Both reported by 02:33Z, SOUND-WITH-FIXES twice: Lane 16P-R34A two MAJORs, thirteen
 MINORs and 34 NITs; Lane 16P-R34B three MAJORs, eighteen MINORs and its NITs. Archive their reports and probes, write
 and freeze round 34's pass, and keep going while a round changes a number, a disposition or an owed action, applying
-what is already known BEFORE each launch (the owner's instruction of 2026-11-12, now in the round recipe of h1025,
+what is already known BEFORE each launch (the Overtoad's instruction of 2026-11-12, now in the round recipe of h1025,
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`;
-Lane 16P-R34B's MINOR 10 asks whether it binds every round, which is the owner's to say). Then land Phase 16 by
+Lane 16P-R34B's MINOR 10 asks whether it binds every round, which is the Overtoad's to say). Then land Phase 16 by
 h1025's Remaining step 1, whose G-TMP step ends in a signed commit of `main`'s baseline with this branch's files
-listed (the owner's ruling of 2026-11-12 22:59:33Z; juniper-ml#2360 merged first, on 2026-11-12). Start from
+listed (the Overtoad's ruling of 2026-11-12 22:59:33Z; juniper-ml#2360 merged first, on 2026-11-12). Start from
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-13_canopy-phase16-round34-prelaunch-frozen-relaunched-reports-next.md`
 (untracked in worktree `.claude/worktrees/distributed-giggling-clarke`, branch `docs/canopy-e2e-phase16`; switch in
 with `EnterWorktree(path=…)`). Read it in full, then the pre-launch pass's record (the last entry of Phase 16's
@@ -59,7 +59,7 @@ then the three briefs (`reports/e2e-canopy-2026-09-02/drafts/lane16PR34_common_b
 `lane16PR34{A,B}_phase16_port_brief.md`) and the two reports' read copies
 (`tmp/phase16-round34/orch/reports_read/lane16PR34{A,B}_report_as_read.md`). Check the usage credits before any
 launch: Fable 5.2 lanes and forks ran the account out twice on 2026-11-12 and 2026-11-13. Merge approval does not
-carry over from session `07e7105d`: confirm it with the owner before the first merge.
+carry over from session `07e7105d`: confirm it with the Overtoad before the first merge.
 
 ## Steps
 
@@ -99,7 +99,7 @@ carry over from session `07e7105d`: confirm it with the owner before the first m
    reported, for that pass, and each since raised by a lane: the record's "64 lines shorter" is 60; the pre-launch
    pass's docstring misdescribes the PR body draft's change; "each change drafted and checked at source by the
    orchestrator's fork" does not hold of the orchestrator's edits; the human-origin record at line 1265 of session
-   `07e7105d`'s transcript is the side agent's note on gate G-TMP, not the owner's ruling. Also known: the final
+   `07e7105d`'s transcript is the side agent's note on gate G-TMP, not the Overtoad's ruling. Also known: the final
    read's reflog listing ended at 2026-11-12. The pass changes owed actions (the MAJORs), so round 35 follows it by
    the procedure's rule. From the lanes, for the tools: add a builder test for the column-0 `#` rule (the pre-launch
    pass's two retries came from it); `placeholders()` in `o/r34_pre_build_pass.py:53` misses an unfilled name in an
@@ -113,15 +113,15 @@ carry over from session `07e7105d`: confirm it with the owner before the first m
 
 ## What this session did
 
-- **juniper-ml#2360** (the owner: "First; I fix it", 2026-11-12 01:44:24Z). Its five runs had sat queued with no job
+- **juniper-ml#2360** (the Overtoad: "First; I fix it", 2026-11-12 01:44:24Z). Its five runs had sat queued with no job
   since 2026-11-11 20:26:14Z and its head failed six launcher tests. `update-branch` to `688b1e68`; one signed commit,
   `60f59c29` (`tests/test_claude_interactive.py`'s fixture; `conf/tmp_path_literal_baseline.json` regenerated, 315
   files and 453 lines; that size in `notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md`,
   `docs/REFERENCE.md` and `CHANGELOG.md`); re-armed; merged 02:18:03Z as `187e3258`, `main` green on it.
-- **Round 34's pre-launch pass** (the owner, 08:00:11Z: "update document reviewed in current round before evaluation
+- **Round 34's pre-launch pass** (the Overtoad, 08:00:11Z: "update document reviewed in current round before evaluation
   to avoid a wasted review"): `util/ad-hoc/2026-11-13_phase16_ledger_round34_prelaunch_corrections.py`, 22
   substitutions in 4 files, frozen as `1e5ac104` (2026-11-13 00:20:12Z, tree `8f435312`); replay 4 of 4; 2,197 PR
-  paths; link check 1,781 files; pre-commit over the range passed. It takes #2360's merge, the owner's ruling to list
+  paths; link check 1,781 files; pre-commit over the range passed. It takes #2360's merge, the Overtoad's ruling to list
   this branch's 168 files (1,196 lines) in `main`'s baseline at the landing, O13's list extended and CLOSED at the read
   of 2026-11-12 23:11:06Z ("Extend, then close"), twelve repositories, the landing's figures (4,773 REST calls, 63
   groups), and the round recipe's pre-launch step.
@@ -131,7 +131,7 @@ carry over from session `07e7105d`: confirm it with the owner before the first m
 ## Key context and traps
 
 - **Usage credits.** The session sat blocked from about 09:00Z to 23:00Z on 2026-11-12, and both lanes died of the
-  same cause two to six minutes after the launch. Lane 16P-R34B starts five forks at once. Ask the owner for the
+  same cause two to six minutes after the launch. Lane 16P-R34B starts five forks at once. Ask the Overtoad for the
   budget before a launch, and expect to resume.
 - **`main` moves under the landing.** Four commits within ninety minutes of the freeze (juniper-ml#2554 to #2557;
   `f9582a74` at 02:36Z); `AGENTS.md`'s suite count is 239. None of the four changed the baseline or the checker (Lane
@@ -144,7 +144,7 @@ carry over from session `07e7105d`: confirm it with the owner before the first m
   push stops at the limit and resumes (h1025's landing).
 - **Five suites fail locally only** under `TMPDIR` inside a checkout (auto-memory, the CI/merge mechanics hub);
   juniper-ml's regression step stops at its first failing suite.
-- **A local run of the regression list sends the owner a REAL desktop alert** from any checkout older than `main`'s
+- **A local run of the regression list sends the Overtoad a REAL desktop alert** from any checkout older than `main`'s
   `ae801a70` (juniper-ml#2559, merged 2026-11-13 02:49:18Z): `tests/test_duplicati_scheduled_backup.py` reaches the
   real `notify-send` ("Backup FAILED: duplicati-backup.service"). This branch (its copy is blob `cc7df3c1`) and the
   worktree `wobbly-skipping-yao` are both older, and this session's full run of 2026-11-12 (started 02:05:43Z, that
@@ -154,11 +154,11 @@ carry over from session `07e7105d`: confirm it with the owner before the first m
   `reference_test_fixture_with_usr_bin_on_path_reaches_the_real_tool.md`).
 - **The worktree guard** refuses heredocs and compound commands that name git or words like it: use the Edit and
   Write tools, and one plain command per call. The host's `grep` is ugrep: use `command grep`.
-- **MEMORY.md** is 21,455 characters at 02:40Z (the load limit is about 25,000; the owner's target is 20 KB, not the
+- **MEMORY.md** is 21,455 characters at 02:40Z (the load limit is about 25,000; the Overtoad's target is 20 KB, not the
   hook's 17.1), and another session edited it in the same minute: retire entries, never strip hooks, and edit it by
   narrow replacements only.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **The drivers' defaults menu** (h1025's G-TMP step): its ruling now goes to a follow-up issue, a GitHub write.
 - **O13's standing parts**: the trio's restart (P3-05); who made the pulls; who may pull the canopy primary; the four

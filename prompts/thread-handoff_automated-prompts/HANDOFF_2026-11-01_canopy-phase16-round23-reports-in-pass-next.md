@@ -23,8 +23,8 @@ round-22 handoff. It wrote and froze round 22's pass from
 statement, and wrote this at a phase boundary: round 23's reports and probes were archived, and its pass was not yet
 written.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it in this session ("Merge approval granted", 2026-11-01), for Phase 16's PR and
-#2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session ("Merge approval granted", 2026-11-01), for Phase 16's PR and
+#2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -105,7 +105,7 @@ under `/tmp`.** Scratch goes in `tmp/phase16-round23/` (orchestrator files in `o
    `o/r23_archive_reports.py` and `o/r23_archive_lanes.py`. Lanes record under this worktree's slug,
    `<session>/subagents/`.
 4. **Land Phase 16** with h1025's Remaining step 1, **then #2360 last** by its G-TMP step. Add no driver default before
-   the owner rules on the menu.
+   the Overtoad rules on the menu.
 5. **Then** update the auto-memory arc entry and message turing.
 
 ## Completed (this session)
@@ -159,13 +159,13 @@ under `/tmp`.** Scratch goes in `tmp/phase16-round23/` (orchestrator files in `o
   `:103`): expected, recorded in the freeze message.
 - **The shell guard refuses** loops that run `git` or `gh`, `xargs -a`, compound `git` commands with redirects or
   pipes, `gh` inside a construct, Python heredocs and `git -C` into a sibling. A `cd` into `tmp/` moves the shell.
-- **MEMORY.md** is about 21 KB, over the owner's 20 KB target. Retire stale entries; never strip hooks.
+- **MEMORY.md** is about 21 KB, over the Overtoad's 20 KB target. Retire stale entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part by the stop. Still open: whether and when the trio is restarted; who made the pulls of
   2026-10-26, 2026-10-29 and 2026-10-30; who pulls primaries under any later freeze; and the four legs' leave.
-- **The menu** for the 14 undated drivers' defaults (h1025's G-TMP step), which the owner can rule on now.
+- **The menu** for the 14 undated drivers' defaults (h1025's G-TMP step), which the Overtoad can rule on now.
 
 ## Verification commands
 

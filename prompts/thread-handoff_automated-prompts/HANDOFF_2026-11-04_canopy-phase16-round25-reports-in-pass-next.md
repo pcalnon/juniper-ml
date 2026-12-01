@@ -1,4 +1,4 @@
-# HANDOFF 2026-11-04 — P2 canopy Lane A (the Linux host): Phase 16's round 25 reported and archived (both lanes SOUND-WITH-FIXES; Lane 16P-R25B's MAJOR 1: the owner ruled O13's "who pulls" on 2026-11-01, which the artifact still calls open); round 25's pass next, then round 26, then land Phase 16, then #2360 last
+# HANDOFF 2026-11-04 — P2 canopy Lane A (the Linux host): Phase 16's round 25 reported and archived (both lanes SOUND-WITH-FIXES; Lane 16P-R25B's MAJOR 1: the Overtoad ruled O13's "who pulls" on 2026-11-01, which the artifact still calls open); round 25's pass next, then round 26, then land Phase 16, then #2360 last
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
@@ -9,8 +9,8 @@
 > new handoffs; the line named twenty-one after round 25's pass (round 26's record). Its `main`, `2c4a24f0` in its
 > facts since the freeze, its verification comment and its Git state, became `0368c3a2` by 14:24:11Z
 > (juniper-ml#2405, #2423 and #2415, the last recording O13's ruling, which it dates 2026-11-03, in other words than
-> the owner's question; the parent's O13; round 27's record; "other", round 28, Lane 16P-R28B's NIT 3), and its 25
-> open PRs were 41 at 14:27Z, 23 of them sharing a path with #2360 (round 25's record). Its Owner questions leave out
+> the Overtoad's question; the parent's O13; round 27's record; "other", round 28, Lane 16P-R28B's NIT 3), and its 25
+> open PRs were 41 at 14:27Z, 23 of them sharing a path with #2360 (round 25's record). Its The Overtoad questions leave out
 > two parts of O13 that the parent keeps open, who pulls the canopy primary and who made the pulls (round 26, Lane
 > 16P-R26B's NIT 3). The "ruled" of its title was a ruling in part, on the four primaries `JuniperCascor1`'s editable
 > installs point at, who pulls the canopy primary left open (the parent's O13; round 27, Lane 16P-R27B's MINOR 2).
@@ -21,8 +21,8 @@
 `HANDOFF_2026-11-03_canopy-phase16-round24-frozen-round25-next.md` ("r24f"), launched round 25 at 10:53Z, archived its
 reports and probes, and wrote this at a phase boundary: round 25's pass is not yet written.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it in this session's task prompt ("merge approval granted", 2026-11-04), for
-Phase 16's PR and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session's task prompt ("merge approval granted", 2026-11-04), for
+Phase 16's PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -57,14 +57,14 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round2
 3. **Round 26**, briefed from round 25's (`reports/e2e-canopy-2026-09-02/drafts/lane16PR25_common_brief.md`,
    `lane16PR25{A,B}_phase16_port_brief.md`, built by a copy of `o/r25_build_common_brief.py`). Re-probe all four
    `main`s, the open PRs, #2360, the reflogs and the legs right before the launch, and **grep other sessions'
-   AskUserQuestion answers for the open owner questions (O13, the menu)** before writing "still open": the lanes may
+   AskUserQuestion answers for the open Overtoad questions (O13, the menu)** before writing "still open": the lanes may
    not read other transcripts, which is how rounds 22 to 24 missed MAJOR 1.
 4. **If a round changes nothing**, land Phase 16 by h1025's Remaining step 1, **then #2360 last** by its G-TMP step.
-   Add no driver default before the owner rules on the menu. Then update the auto-memory arc entry and message turing.
+   Add no driver default before the Overtoad rules on the menu. Then update the auto-memory arc entry and message turing.
 
 ## What round 25's pass must take (line numbers `c356c26c`'s; frozen copies in `tmp/phase16-round25/orch/frozen/`)
 
-- **MAJOR (Lane 16P-R25B's MAJOR 1), re-derived, RE-DATED.** The owner answered an AskUserQuestion in session
+- **MAJOR (Lane 16P-R25B's MAJOR 1), re-derived, RE-DATED.** The Overtoad answered an AskUserQuestion in session
   `ff40b833-34bb-46d5-8cb1-54cb2783c64d` (worktree `vast-wiggling-parnas`; question at its transcript's line 711,
   2026-11-01 18:56:30Z, answer at line 714, **2026-11-01 19:11:15Z**), not 2026-11-03 as the open juniper-ml#2415
   (consolidated plan v1.15.11) dates it. The question: "O13: who may pull (fast-forward) the primary checkouts that
@@ -73,7 +73,7 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round2
   pid files show no live stack imports it, and it names the pull (time, from→to) in its summary. Both unattributed
   pulls stand. A trio --up still waits for P3-05 (consolidated plan §4 Wave 1)." Places: the parent's O13 (`:530`,
   `:553-561`), h1025 `:724`, r24f's banner. The canopy primary lies outside the question as asked. The ledger's O13
-  mentions (`:16158`, `:16218` the legs' leave, still open, `:16479`) and the round handoffs' "Owner questions still
+  mentions (`:16158`, `:16218` the legs' leave, still open, `:16479`) and the round handoffs' "The Overtoad questions still
   open" lists: judge each; the old handoffs' lists may be recorded, not changed.
 - **Lane 16P-R25B's MINOR 1, re-derived** (launcher `util/ad-hoc/2026-09-04_canopy_verify_instance.bash` `:109`,
   `:110`, `:115`, `:154`): a restarted leg's start must be read BEFORE its `down`. **Trap:** `date -u -d "$(ps -o
@@ -85,7 +85,7 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round2
   `e2e_f039_relaunch_canopy.bash` (`:8051`, `:36`, `:39`) and `util/isolated_stack.bash` (all three, `:94-96`).
   Write it as a class with its grep, naming these.
 - **Lane 16P-R25A's MINOR 1 = Lane 16P-R25B's MINOR 3, re-derived:** h1025 `:147`, `:150` give #2360's head as
-  `96c54b9f`, now `0b256139` (the owner's signed one-line `ci.yml` fix, 2026-11-04 01:26:01Z, outside the conflicted
+  `96c54b9f`, now `0b256139` (the Overtoad's signed one-line `ci.yml` fix, 2026-11-04 01:26:01Z, outside the conflicted
   hunks). Make the step head-agnostic (`gh pr view 2360 --repo pcalnon/juniper-ml --json headRefOid`), and have it
   re-run `git merge-tree` right before resolving and resolve every file it names: at 11:58Z, 13 of the 25 open PRs
   shared a path with #2360 (`ci.yml`, `docs/REFERENCE.md`, `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md`, `CHANGELOG.md`,
@@ -150,7 +150,7 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round2
   then succeeded. Retry before assuming a key problem.
 - **MEMORY.md** is about 21 KB. Retire entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part on 2026-10-30 (the stop) and on 2026-11-01 (who pulls, as above). Still open: whether and
   when the trio is restarted (not before P3-05), and the four legs' leave.

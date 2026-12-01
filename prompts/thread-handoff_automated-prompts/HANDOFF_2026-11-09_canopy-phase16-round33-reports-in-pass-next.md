@@ -12,7 +12,7 @@
 > written at 11:15:10Z, was overtaken by that session's own command of 11:17:05Z that wrote
 > `r33_new_files_with_handoff.txt` and `r33_marker_paths_handoff.txt` and scanned the 112 new files and this file,
 > and by its memory append of 11:17:14Z, both later than this file (round 33, the class of Lane 16P-R33A's MINOR 1,
-> the orchestrator's; not wrong when written, round 34, Lane 16P-R34A's MINOR 13); its one open call for the owner,
+> the orchestrator's; not wrong when written, round 34, Lane 16P-R34A's MINOR 13); its one open call for the Overtoad,
 > O13's list scope, was answered on 2026-11-09 at 14:13:29Z, in the session that wrote the pass, "Date rule, stated",
 > so O13 states that it lists the pulls of `main` into a primary on each date on which a trio primary was pulled,
 > 2026-11-09's join it, and the three pulls of `main` of 2026-11-03 and 2026-11-04 stay out (round 33's record);
@@ -41,7 +41,7 @@ and froze round 32's pass (`36ef1019`, 10:22:41Z), launched round 33 in the same
 handoff between them), archived its reports and probes, and wrote this at that phase boundary. Times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Merge approval**: granted in this session's task prompt ("approval for merging and related PR tasks granted", line
-58, 09:17:30Z), for Phase 16's PR and #2360. It does not carry across sessions: confirm with the owner before the
+58, 09:17:30Z), for Phase 16's PR and #2360. It does not carry across sessions: confirm with the Overtoad before the
 first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
@@ -113,7 +113,7 @@ edits; `orch/`).
 - **Lane 16P-R33B's MINORs:**
   1. O13 never states that date rule, and its stated reason ("neither pulling `main` into a primary") contradicts its
      omission of the juniper-ml primary's pulls of `main` on 2026-11-03 at 19:59:53Z and on 2026-11-04 at 01:27:31Z
-     and 09:16:01Z. Either state the rule in O13 or list those pulls; this is the owner's question's scope (below).
+     and 09:16:01Z. Either state the rule in O13 or list those pulls; this is the Overtoad's question's scope (below).
   2. The ask sweep did not list session `af588a27`'s call of 14:50:06Z in round 31's final runs or round 32's launch
      runs, though the call predates them.
   3. The landing has no REST budget: about 4,360 calls against 5,000 an hour. Its resume covers only the ledger's
@@ -133,7 +133,7 @@ edits; `orch/`).
   `r32_block_words.py`. The others correct the record's and the archive section's wording: line 1453 is an
   `api-request-blob` (the command's own record is 1456), "09:20Z" should be 09:22Z, "and" should be "plus", the gate
   ran twice, and a cite names a missing `r32_g5_gtmp_lanes.txt`.
-- **The open call for the owner, at most one:** O13's list scope. Does "who pulls primaries under the freeze" cover
+- **The open call for the Overtoad, at most one:** O13's list scope. Does "who pulls primaries under the freeze" cover
   every primary pull, or only those on the dates a trio primary was pulled? Grep other sessions' AskUserQuestion calls
   before asking (the ask sweep).
 
@@ -178,7 +178,7 @@ edits; `orch/`).
   - 42 open PRs;
   - the four legs listen, guards matching, and the trio is empty;
   - `:8211` has a listener with no pid shown: leave it.
-- **Primaries move during sessions.** The owner (by every sign) pulls and commits on the primaries while the arc runs.
+- **Primaries move during sessions.** The Overtoad (by every sign) pulls and commits on the primaries while the arc runs.
   Bound every present-tense fact by its read time, and re-read before filling.
 - **A record cannot name a commit of its own tree.** Round 32 put the pre-commit `--to-ref` commit's id in
   `tmp/phase16-round32/orch/r32_toref.txt` (`becd32ae`).
@@ -186,7 +186,7 @@ edits; `orch/`).
   git, and some loops with variables in paths: one plain command per call, the Edit tool for text.
 - **MEMORY.md** is about 20.4 KB (target 20 KB, not the hook's 17.1): retire entries into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13:**
   - whether and when the trio is restarted (it waits for P3-05);

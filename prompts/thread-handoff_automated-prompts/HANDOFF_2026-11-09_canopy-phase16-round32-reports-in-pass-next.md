@@ -50,7 +50,7 @@ Times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Merge approval**: granted in this session by a message sent while its first turn ran ("merge approval granted", a
 `queued_command` attachment at its transcript's line 77, 2026-11-08 23:33:41Z), for Phase 16's PR and #2360. It does
-not carry across sessions: confirm with the owner before the first merge.
+not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -117,7 +117,7 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round3
   orchestrator may).
 - **Interpretation dispute.** Whether the 14:25Z pull leaves O13 (Lane 16P-R32B's MINOR 1) or stays as round 31's
   call (b) put it (Lane 16P-R32A did not question it). The signing evidence bears on O13's "who made the pulls" but
-  does not answer it: the owner rules.
+  does not answer it: the Overtoad rules.
 - **Raised by both lanes:**
   - the undated `:579` at ledger `:16948` and `:196` at `:17056`;
   - the CodeQL line cites given at the pre-fix copy only;
@@ -185,7 +185,7 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round3
 - **MEMORY.md** is about 20.4 KB after this session's hook edit (target 20 KB, not the hook's 17.1): retire entries
   into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13:** whether and when the trio is restarted (it waits for P3-05); who made the pulls (2026-11-06 09:55:01Z, the
   nine of 13:20:47Z to 13:21:41Z, the four of 2026-11-08 08:30:54Z to 08:33:30Z, and the 14:25Z pull unless round

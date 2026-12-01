@@ -14,8 +14,8 @@
 > will `--up` it" goes beyond what the stopping session said, that it would not `--up` the trio: whether and when it
 > is restarted stays open under the parent's O13. Its step 2's account of the reply is not that session's own, whose
 > handoff says the reply had arrived before the `--down` and was read after it. Its step 4's "Add no driver default
-> before the stack's next relaunch" now waits on the owner's ruling on h1025's menu instead, which the trio's stop of
-> 2026-10-30 lets the owner give with no relaunch (round 21, Lane 16P-R21B's MINOR 4 and MAJOR 2).
+> before the stack's next relaunch" now waits on the Overtoad's ruling on h1025's menu instead, which the trio's stop of
+> 2026-10-30 lets the Overtoad give with no relaunch (round 21, Lane 16P-R21B's MINOR 4 and MAJOR 2).
 
 **Written**: 2026-10-30 09:30Z by session `eec35eb6-c787-41e9-8d9d-aaa9d6d0d351`, in juniper-ml worktree
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. The session started in `tingly-meandering-willow`
@@ -23,8 +23,8 @@ and switched with EnterWorktree. It ran round 20 from
 `HANDOFF_2026-10-29_canopy-phase16-round19-frozen-round20-next.md` and wrote this at a phase boundary: round 20's
 reports and probes were archived, and its pass was not yet written.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it again in this session ("merge approval granted", 2026-10-30), for Phase 16's
-PR and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it again in this session ("merge approval granted", 2026-10-30), for Phase 16's
+PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -111,8 +111,8 @@ under `/tmp`.** Scratch goes in `tmp/phase16-round20/` (orchestrator files in `o
 
 ## Key context and traps
 
-- **The trio is down** since 2026-10-30 08:25:52Z, stopped on the owner's directive by the session above with
-  `util/isolated_stack.bash --down` (its reason: the cascor primary's 2026-10-29 pull, not the owner's). The owner
+- **The trio is down** since 2026-10-30 08:25:52Z, stopped on the Overtoad's directive by the session above with
+  `util/isolated_stack.bash --down` (its reason: the cascor primary's 2026-10-29 pull, not the Overtoad's). The Overtoad
   chose that over stopping cascor alone or all seven servers; nobody will `--up` it. The guard directory is empty.
   The logs are in the juniper-ml primary's `tmp/2026-10-30-trio-stop/` with `MANIFEST.tsv` and `README.md`. Only the
   four legs listen; `:8052` and `:8053` have no cascor or data.
@@ -124,9 +124,9 @@ under `/tmp`.** Scratch goes in `tmp/phase16-round20/` (orchestrator files in `o
   - The rewrite tool refuses a home path inside a list or a longer string: hand-edit, with a header line.
   - The report archiver reads `subagents/` under the session directory of the project the session is in now
     (`…--claude-worktrees-distributed-giggling-clarke/<session>/`), even after EnterWorktree.
-- **MEMORY.md** is about 21 KB, over the owner's 20 KB target. Retire stale entries; never strip hooks.
+- **MEMORY.md** is about 21 KB, over the Overtoad's 20 KB target. Retire stale entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 As the predecessor lists them, with O13 now answered in part (the stop); still open: whether and when the trio is
 restarted, who made the other pulls, and the legs' leave.

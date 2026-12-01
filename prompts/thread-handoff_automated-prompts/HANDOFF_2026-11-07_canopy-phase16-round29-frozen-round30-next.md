@@ -11,7 +11,7 @@
 > that ran round 30 took its task at 22:38:29Z; and its verification block's "1 untracked: this file" was four files
 > at round 30's launch, with that round's three briefs (the round-30 common brief and Lane 16P-R30B's notes on this
 > file, in the round-30 report archive; round 31, Lane 16P-R31A's NIT 6 and Lane 16P-R31B's NIT 7). After it was
-> written, the owner answered session `7ceca543` at 22:52:27Z, setting it to open six signed carrier PRs (the
+> written, the Overtoad answered session `7ceca543` at 22:52:27Z, setting it to open six signed carrier PRs (the
 > round-30 common brief; round 30's pass's sweep,
 > `tmp/phase16-round30/orch/pass_facts/r30_ask_sweep_all_1107_final.txt`), and by round 30's pass juniper-ml `main`
 > had moved four times, by juniper-ml#2510, #2511, #2516 and #2518 to `a1ab41af`, none sharing a path with the
@@ -31,7 +31,7 @@ re-derived every round-29 finding at source, wrote and froze round 29's pass (`6
 at that phase boundary, its context high. Times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Merge approval**: granted in this session's task prompt ("merge approval granted", 09:16:07Z), for Phase 16's PR and
-#2360. It does not carry across sessions: confirm with the owner before the first merge.
+#2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -118,10 +118,10 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round3
 - **The worktree guard** refuses `$(…)`, `xargs`, shell variables in paths and `for` loops around `git`/`gh`: write
   plain commands, or a script in `o/` (and archive it).
 - **`main` moves often**: the final re-read is the last step before the final build.
-- **MEMORY.md** is 20,195 bytes: the size hook asks 17.1 KB, the owner's feedback says 20 KB; retire entries into
+- **MEMORY.md** is 20,195 bytes: the size hook asks 17.1 KB, the Overtoad's feedback says 20 KB; retire entries into
   hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13:** whether and when the trio is restarted (it waits for P3-05); who made the pulls (2026-11-06 09:55:01Z and
   the nine of 13:20:47Z to 13:21:41Z among them); who may pull the canopy primary; the four legs' leave.

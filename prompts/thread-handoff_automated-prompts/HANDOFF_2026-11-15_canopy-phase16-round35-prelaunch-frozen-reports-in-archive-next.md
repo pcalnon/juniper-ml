@@ -6,7 +6,7 @@
 > probe-archive record's Round 35 section) and wrote and froze round 35's pass
 > (`util/ad-hoc/2026-11-15_phase16_ledger_round35_corrections.py`; round 35's record, in Phase 16's Consensus record
 > of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`), its forks on Opus, at most two at a time,
-> by the owner's ruling of 2026-11-15 00:11:51Z. Its file's time is 06:28:47Z. Its line numbers of tracked files are
+> by the Overtoad's ruling of 2026-11-15 00:11:51Z. Its file's time is 06:28:47Z. Its line numbers of tracked files are
 > `9645cbbc`'s, but for h1025's `:438`, which it gives as `1e5ac104`'s, and `ci.yml`'s `:180` and `:183`, which are
 > `main`'s at `4f53e69a`; its `:189-191` are lines of a scratch file, round 34's relaunch fork's inline-commands
 > list; and its other line numbers are lines of session transcripts, line 58 of session `71f42d9f`'s and lines 1751
@@ -22,7 +22,7 @@
 > 13:17:10Z) and `edea2eb1` (#2591, 13:33:42Z; the squash commits' times) by its final read, none of its paths the
 > branch's; the open PRs were 9 at the pass's final read, at 2026-11-15 13:41:18Z, none sharing a path with the
 > branch; its G5 account of 137 became 143 (130 by the tool, thirteen by hand) at round 35's archive; and of the
-> primaries only juniper-harcot's HEAD had moved after 02:05:57Z by that read, at 11:54:34Z, on the owner's answer to
+> primaries only juniper-harcot's HEAD had moved after 02:05:57Z by that read, at 11:54:34Z, on the Overtoad's answer to
 > session `ad7a1b2c`'s question (round 35's record).
 
 **Written**: 2026-11-15 about 06:35Z (2026-11-15 00:35 in America/Chicago) by session
@@ -32,7 +32,7 @@ transcript's line 58) from `HANDOFF_2026-11-15_canopy-phase16-round34-frozen-rou
 untracked here until round 35's freeze gives it its SUPERSEDED banner. Times are UTC.
 **Scope**: Phase 16's consensus rounds and its landing.
 **Merge approval**: granted in this session's task prompt ("merge approval granted", 03:22:43Z). It does not carry
-across sessions: confirm with the owner before the first merge.
+across sessions: confirm with the Overtoad before the first merge.
 **This file** is untracked in the worktree. It takes a SUPERSEDED banner at round 35's freeze and joins the branch
 then, with h1115f. Never open a PR to `main` for a round handoff.
 
@@ -44,7 +44,7 @@ Continue P2 Lane A on the Linux host. Round 35's pre-launch pass is frozen as th
 had overwritten the pre-launch pass's kept sweep outputs; the content survives in `pass_facts/r34_ask_sweep{,_all_1107}_relaunch{0,}.txt`),
 moved h1025's landing figures to its tree (5,419 REST calls, 2,499 paths, 70 groups, ledger 1,685,504 bytes), named
 itself in h1025's Changed list and the PR body draft's Files, and added its record (ledger `:18188-18309`). Round 35's
-two lanes ran on `9645cbbc` on Opus (the owner's "Opus now, 2 at a time"), launched 05:13:10Z with pointer prompts, and
+two lanes ran on `9645cbbc` on Opus (the Overtoad's "Opus now, 2 at a time"), launched 05:13:10Z with pointer prompts, and
 both reported SOUND-WITH-FIXES: Lane 16P-R35A (agent `a2c862c09f4c78b06`, 06:26:41Z, 0 MAJOR, 11 MINORs, 14 NITs)
 and Lane 16P-R35B (agent `a0d3d3b782316f964`, 06:02:12Z, 1 MAJOR, 15 MINORs, 14 NITs). Lane B's MAJOR 1 is an owed
 action: h1025's landing resume (`:402-405`, `:411`), since round 34's inserted clause, tells the next session to push
@@ -91,7 +91,7 @@ pre-launch record (ledger `:18188-18309`), `tmp/phase16-round35/orch/r35_launch_
    - **Measure and gate.**
      - Archive the check fork's probes before the final measurement.
      - Measure the landing's figures on the final tree; gate; pre-commit; freeze.
-   - **Round 36.** Then round 36's pre-launch check (the owner's "Every round"), its briefs, and its lanes.
+   - **Round 36.** Then round 36's pre-launch check (the Overtoad's "Every round"), its briefs, and its lanes.
 
 ## The reports, in brief (verbatim texts in `orch/reports_read/`; line numbers `9645cbbc`'s)
 
@@ -114,7 +114,7 @@ pre-launch record (ledger `:18188-18309`), `tmp/phase16-round35/orch/r35_launch_
     fork's `cmp`, printed and not kept (`tmp/phase16-round34/orch/fork_pre/pre_inline_cmds_fork.md:189-191`; MINOR 1);
   - O13 and C6 still give the trio restart's gate as P3-05 alone (MINOR 10);
   - O13's commands lack step 2's pin check (MINOR 11);
-  - the recipe's "make it false" narrows the owner's words, with no rule for "nothing known" (MINOR 12);
+  - the recipe's "make it false" narrows the Overtoad's words, with no rule for "nothing known" (MINOR 12);
   - no living text carries "Opus now, 2 at a time" (MINOR 13);
   - one `Path.home()` claim (MINOR 14) and two marker lines (MINOR 15);
   - `_BASELINE_`'s fill source (MINOR 9);
@@ -143,7 +143,7 @@ pre-launch record (ledger `:18188-18309`), `tmp/phase16-round35/orch/r35_launch_
 - **The worktree guard refuses compound Bash that names git** (pipes, loops, `&&` chains, `git archive` with a relative
   `--output`). Write a small tool in `tmp/phase16-round35/o/` and run it with a plain command. A `cd` into a subdirectory moves the
   session's cwd; use absolute paths.
-- **Two agents at a time** (the owner's ruling of 2026-11-15 00:11:51Z). The Fable limit is spent until
+- **Two agents at a time** (the Overtoad's ruling of 2026-11-15 00:11:51Z). The Fable limit is spent until
   2026-11-19 03:00Z.
 - **Transcripts move at their session's exit** to the juniper-ml primary's project slug. This session's lanes, its
   brief-and-pre-launch fork (`a1febea441f2da3c8`, which compacted once: print none of its compaction summary) and
@@ -155,7 +155,7 @@ pre-launch record (ledger `:18188-18309`), `tmp/phase16-round35/orch/r35_launch_
   - Open PRs: 11 to 12. No primary's HEAD moved after 02:05:57Z. The four legs listen, and the trio stays stopped.
 - **Slip (f)** is not false by both lanes (the findings file covers `main` only to `7914ba9f`).
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **The drivers' defaults menu** (h1025's G-TMP step): the session that takes the ruling opens a juniper-ml issue
   (round 34, Lane 16P-R34B's MINOR 19).

@@ -1,4 +1,4 @@
-# HANDOFF 2026-11-15 — P2 canopy Lane A (the Linux host): round 34's pass frozen as `57ab577a` (56 substitutions in 8 files; every finding of round 34's two lanes taken or recorded, the owner's rulings of 2026-11-15 and 2026-11-13 applied; the orchestrator's own edits checked at source by a second fork); round 35 next: its pre-launch pass, its briefs on the freeze, its two lanes on Opus, two agents at a time; then land Phase 16
+# HANDOFF 2026-11-15 — P2 canopy Lane A (the Linux host): round 34's pass frozen as `57ab577a` (56 substitutions in 8 files; every finding of round 34's two lanes taken or recorded, the Overtoad's rulings of 2026-11-15 and 2026-11-13 applied; the orchestrator's own edits checked at source by a second fork); round 35 next: its pre-launch pass, its briefs on the freeze, its two lanes on Opus, two agents at a time; then land Phase 16
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
@@ -19,8 +19,8 @@
 > at 01:58:15Z, 02:15:45Z and 02:29:28Z, to `0578d2ec`; its "30 open PRs" is `gh pr list`'s default limit of 30 (its
 > command of 02:32:24Z gave no `--limit`, 37 being open then by GitHub's open and close times; the facts tool counted
 > 37 at 01:54:04Z and 36 at 03:35:59Z); it gives the freeze as 02:32:09Z, git's being 02:32:08Z; its "about 02:40Z"
-> is later than its file's time (round 35, Lane 16P-R35B's NIT 7); and its owner questions give the trio's restart as
-> waiting for P3-05 alone, where the owner's ruling of 2026-11-13 ("Probe per environment") had added a probe record
+> is later than its file's time (round 35, Lane 16P-R35B's NIT 7); and its Overtoad questions give the trio's restart as
+> waiting for P3-05 alone, where the Overtoad's ruling of 2026-11-13 ("Probe per environment") had added a probe record
 > in each environment first (round 35, the orchestrator's, the class of Lane 16P-R35B's MINOR 10). Since then: round
 > 35's pre-launch pass took one slip of round 34's freeze into its own, so the lanes were launched on `9645cbbc`, not
 > on `57ab577a`; juniper-ml `main`, `0578d2ec` at its writing, moved to `f181856f` (juniper-ml#2589, 11:56:01Z, its
@@ -28,7 +28,7 @@
 > `edea2eb1` (#2591, 13:33:42Z; the squash commits' times) by its final read, none of its paths the branch's; the
 > open PRs were 9 at the pass's final read, at 2026-11-15 13:41:18Z, none sharing a path with the branch; its G5
 > account of 137 became 143 (130 by the tool, thirteen by hand) at round 35's archive; and of the primaries only
-> juniper-harcot's HEAD had moved after 02:05:57Z by that read, at 11:54:34Z, on the owner's answer to session
+> juniper-harcot's HEAD had moved after 02:05:57Z by that read, at 11:54:34Z, on the Overtoad's answer to session
 > `ad7a1b2c`'s question (round 35's record).
 
 **Written**: 2026-11-15 about 02:40Z (2026-11-14 in America/Chicago) by session
@@ -38,7 +38,7 @@ Linux host (started in `nested-knitting-zebra`; entered here by `EnterWorktree` 
 which is now in the branch with a SUPERSEDED banner. Times are UTC.
 **Scope**: Phase 16's consensus rounds and its landing.
 **Merge approval**: granted in this session's task prompt ("merge approval granted", 2026-11-15 00:40:56Z). It does
-not carry across sessions: confirm with the owner before the first merge.
+not carry across sessions: confirm with the Overtoad before the first merge.
 **This file** is untracked in the worktree. It takes a SUPERSEDED banner at round 35's freeze and joins the branch
 then. Never open a PR to `main` for a round handoff.
 
@@ -50,10 +50,10 @@ in 8 files (h1025, the ledger, the PR body draft, the probe-archive record, the 
 round-31 frozen and round-33 reports-in handoffs), with round 34's 194 lane probes, the report archive, three briefs,
 lane `o`'s 91 scripts, its two gate scripts and the second fork's seven probes (archived by hand), and h1113 and h1115,
 bannered. It changed numbers, owed actions and records, so round 35 follows by §4 of the consensus procedure. By the
-owner's standing instruction of 2026-11-15 00:11:51Z ("Every round", now in h1025's round recipe), first fold into the
+Overtoad's standing instruction of 2026-11-15 00:11:51Z ("Every round", now in h1025's round recipe), first fold into the
 frozen text whatever is already known to make it false and freeze that as round 35's pre-launch pass (or record, with
 its evidence, that nothing is known); then rebuild round 35's three briefs on that freeze, launch two lanes on Opus
-(the owner's ruling "Opus now, 2 at a time": tell each lane to keep at most two forks running at once; the account's
+(the Overtoad's ruling "Opus now, 2 at a time": tell each lane to keep at most two forks running at once; the account's
 Fable limit is spent until 2026-11-19 03:00Z), archive their reports and probes, write round 35's pass if it changes
 a number, a disposition or an owed action, and keep going; then land Phase 16 by h1025's Remaining step 1. Start from
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-15_canopy-phase16-round34-frozen-round35-next.md`
@@ -88,7 +88,7 @@ with `EnterWorktree(path=…)`). Read it in full, then round 34's record (the la
    dry run would write, "is and stays"), the G-TMP step's order and regeneration route, O13 with harcot's merges and
    the two rulings of 2026-11-13, C6, the pull history and item 37 bound by O13's close, the recipe's standing
    pre-launch pass, the landing's figures (2,498 paths, 70 groups, 5,417 REST calls, ledger 1,671,862 bytes), the G5
-   account at 137, and what lands next. Launch as two `general-purpose` agents on the owner's model with pointer
+   account at 137, and what lands next. Launch as two `general-purpose` agents on the Overtoad's model with pointer
    prompts; keep each brief's sha256 at the launch.
 5. **Archive and pass** as round 34's were (the probe-archive record's Round 34 section and this session's inline
    commands are the forms); then the next round, or land.
@@ -115,9 +115,9 @@ with `EnterWorktree(path=…)`). Read it in full, then round 34's record (the la
 - **Session transcripts move at their session's exit** (to the juniper-ml primary's project slug).
 - **The guard** refuses commands that name git inside an `awk` or `grep` pattern: split them, one plain command each.
 
-## Owner questions still open
+## The Overtoad questions still open
 
-- **The drivers' defaults menu** (h1025's G-TMP step): the session that takes the owner's ruling opens a juniper-ml
+- **The drivers' defaults menu** (h1025's G-TMP step): the session that takes the Overtoad's ruling opens a juniper-ml
   issue for it (round 34, Lane 16P-R34B's MINOR 19).
 - **O13's standing parts**: the trio's restart (P3-05), who made the pulls, who may pull the canopy primary, and the
   four legs' leave.

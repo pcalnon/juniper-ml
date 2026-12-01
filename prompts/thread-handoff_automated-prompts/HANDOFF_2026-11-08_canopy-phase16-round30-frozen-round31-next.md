@@ -39,7 +39,7 @@ wrote and froze round 30's pass (`36f40700`, about 01:52Z), and wrote this at th
 5.4 MB. Times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Merge approval**: granted in this session's task prompt ("Merge approval granted", 01:01:48Z), for Phase 16's PR and
-#2360. It does not carry across sessions: confirm with the owner before the first merge.
+#2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -116,9 +116,9 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round3
 - **`r30_fill_facts.py`** requires every key each run: keep the full command (it is in this session's transcript).
 - **Transcripts move**: this session's is in the worktree's slug until it ends; 3e9964c1's moved to the primary's at
   2026-11-08 01:02:19Z, when this session entered the worktree.
-- **MEMORY.md** is about 20.2 KB (owner's target 20 KB): retire entries into hubs, never strip hooks.
+- **MEMORY.md** is about 20.2 KB (Overtoad's target 20 KB): retire entries into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13:** whether and when the trio is restarted (it waits for P3-05); who made the pulls (2026-11-06 09:55:01Z and the
   nine of 13:20:47Z to 13:21:41Z); who may pull the canopy primary; the four legs' leave.

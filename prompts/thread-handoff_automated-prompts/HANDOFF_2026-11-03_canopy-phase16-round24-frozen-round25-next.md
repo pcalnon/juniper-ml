@@ -11,7 +11,7 @@
 > 02:00:23Z) and has moved since, and #2360's head became `0b256139`, committed at 01:26:01Z (round 25's record). Its
 > canopy, cascor and data heads at the freeze, `3729b0d6`, `463a3d7c` and `d83ca589`, became `af650373`, `f3dfee8c`
 > and `28078558` on 2026-11-04, and its five open PRs were 41 at 14:27Z (round 25's record; round 26, Lane 16P-R26B's
-> NIT 4). The "who pulls primaries under any later freeze" of its Owner questions had been ruled in part on
+> NIT 4). The "who pulls primaries under any later freeze" of its The Overtoad questions had been ruled in part on
 > 2026-11-01 at 19:11:15Z, before it was written, in an answer to session `ff40b833`'s AskUserQuestion: guarded
 > session pulls for the four primaries `JuniperCascor1`'s editable installs point at, who pulls the canopy primary
 > left open (the parent's O13; round 25, Lane 16P-R25B's MAJOR 1; round 26, Lane 16P-R26B's MINOR 3). Its "twenty"
@@ -25,8 +25,8 @@
 primary, took its task at 20:11:19Z from `HANDOFF_2026-11-03_canopy-phase16-round24-reports-in-pass-next.md`
 ("r24rp"), wrote and froze round 24's pass, and wrote this at a phase boundary.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it in this session's task prompt ("merge approval granted", 2026-11-03), for
-Phase 16's PR and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session's task prompt ("merge approval granted", 2026-11-03), for
+Phase 16's PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -82,7 +82,7 @@ commands first. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-
    - If a gate forces a source change: `git checkout c356c26c --` the pass's files, rebuild, reapply, and rerun every
      gate.
 3. **If round 25 changes no number, disposition or owed action**, no round 26 follows: land Phase 16 by h1025's
-   Remaining step 1, **then #2360 last** by its G-TMP step. Add no driver default before the owner rules on the menu.
+   Remaining step 1, **then #2360 last** by its G-TMP step. Add no driver default before the Overtoad rules on the menu.
 4. **Then** update the auto-memory arc entry and message turing.
 
 ## Completed (this session)
@@ -125,7 +125,7 @@ commands first. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-
 - **Shell:** `cd` to a sibling resets this shell to the primary, so use `git -C` or absolute paths.
 - **MEMORY.md** is about 21.1 KB. Retire entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part by the stop. Still open: whether and when the trio is restarted; who made the pulls
   (2026-10-26, 2026-10-29, 2026-10-30; round 24's record lists those of no trio primary); who pulls primaries under any

@@ -23,8 +23,8 @@
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It began at about 14:11Z.
 **Scope**: as its predecessor's (`HANDOFF_2026-11-01_canopy-phase16-round23-reports-in-pass-next.md`, "r23rp" below):
 Phase 16's consensus rounds, its landing and juniper-ml#2360.
-**Merge approval**: the owner granted it again in this session ("merge approval granted", 2026-11-03), for Phase 16's
-PR and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it again in this session ("merge approval granted", 2026-11-03), for Phase 16's
+PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -80,7 +80,7 @@ first. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round23/`
 
 - **The stale prompt.** The session was started with `HANDOFF_2026-10-28_canopy-phase16-round15-frozen-round16-next.md`
   and "merge approval granted", word for word the prompt of job `d29422db`, which ran round 16 on 2026-10-29 (its
-  `~/.claude/jobs/d29422db/state.json` intent). The owner chose to continue from r23rp. At the owner's request the
+  `~/.claude/jobs/d29422db/state.json` intent). The Overtoad chose to continue from r23rp. At the Overtoad's request the
   session warned three peers started the same morning on superseded handoffs:
   `canopy-phase16-round14-frozen-round15-next`, `recurrence-equities-p5-11-closed-cascor-0-13-0-at-gate-plan-v1-15-6`
   and `flood3-third-continuation-sarif-everywhere-cleanup-done`.
@@ -137,7 +137,7 @@ first. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round23/`
   session misread `:15819-15820` as `:15820-15821` once).
 - **MEMORY.md** is near 21 KB; retire entries, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part by the stop. Still open: whether and when the trio is restarted; who made the pulls of
   2026-10-26, 2026-10-29 and 2026-10-30, and who fetches `origin/main` (2026-11-03 14:21Z); who pulls primaries under

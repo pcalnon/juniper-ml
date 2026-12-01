@@ -1,4 +1,4 @@
-# HANDOFF 2026-10-29 — P2 canopy Lane A (the Linux host): Phase 16's round 16 pass applied and frozen (`a2c5572e`); round 16 changed owed actions (how #2360's figures are read, the re-arm's commands, the `f008` step, the owner's menu with O13, the trio's pid stops). Next: round 17, more rounds until one changes nothing, then land Phase 16, then #2360 last
+# HANDOFF 2026-10-29 — P2 canopy Lane A (the Linux host): Phase 16's round 16 pass applied and frozen (`a2c5572e`); round 16 changed owed actions (how #2360's figures are read, the re-arm's commands, the `f008` step, the Overtoad's menu with O13, the trio's pid stops). Next: round 17, more rounds until one changes nothing, then land Phase 16, then #2360 last
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
@@ -12,11 +12,11 @@
 > `86e6d6d1` (#2385), `110d5e40` (#2386) and `56697c4d` (#2387), #2360's three conflicts unchanged. Round 17 also
 > changed owed actions it names (h1025's G-TMP step): the `f008` step is barred while the trio or a leg is up,
 > whichever canopy the driver drives; its "four options" for the drivers' defaults (in its goal statement's step 1
-> and its § Owner questions still open) are five; and the G-TMP step its goal statement's step 5 follows "as round 16
+> and its § The Overtoad questions still open) are five; and the G-TMP step its goal statement's step 5 follows "as round 16
 > rewrote it" was rewritten again (round 18, Lane 16P-R18A; the places named by section, round 19, Lane 16P-R19A).
 > Its merge approval of 2026-10-29 was granted again in the session that ran rounds 17 and 18. Its step 5's "Add no
-> driver default before the stack's next relaunch" now waits on the owner's ruling on h1025's menu instead, which the
-> trio's stop of 2026-10-30 lets the owner give with no relaunch (round 22, Lanes 16P-R22A's and 16P-R22B's MAJOR 2,
+> driver default before the stack's next relaunch" now waits on the Overtoad's ruling on h1025's menu instead, which the
+> trio's stop of 2026-10-30 lets the Overtoad give with no relaunch (round 22, Lanes 16P-R22A's and 16P-R22B's MAJOR 2,
 > from Lane 16P-R21B's MAJOR 2). Its "Owed by 2026-11-06" copy of the demo legs' logs was made on 2026-11-01 at
 > 18:10:24Z, and that read moved the sources' earliest removal to 2026-11-11 (round 21's record; the ledger's item
 > 29; round 22, Lane 16P-R22B's MINOR 4).
@@ -28,8 +28,8 @@ yet briefed.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Predecessor**: `HANDOFF_2026-10-28_canopy-phase16-round15-frozen-round16-next.md`, now in the tree with a
 SUPERSEDED banner.
-**Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-29), for Phase 16's PR
-and #2360. Approval does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session ("merge approval granted", 2026-10-29), for Phase 16's PR
+and #2360. Approval does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -71,7 +71,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
    - the re-arm commands (`gh pr merge 2360 --disable-auto`, then `--auto --squash --body-file`), and asking again
      if `main` moves after a re-arm;
    - the `f008` prohibition: is any other driver step a stack tool in disguise;
-   - the owner's menu with O13 (four options) and "recorded in a follow-up issue once it has merged";
+   - the Overtoad's menu with O13 (four options) and "recorded in a follow-up issue once it has merged";
    - the kill rule's exception with its two pid stops, against every place that states the kill rule;
    - canopy `main` at `7fb3a159`: anything still stated as current elsewhere.
 
@@ -149,9 +149,9 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
   Use plain commands and small scripts in `tmp/…/o/`.
 - **The Read tool hides indentation.** Use `…_r15_o_show.py <file> <a>-<b>`, and `…_r16_o_r16_joined.py` to print a
   window as the generator joins it.
-- **MEMORY.md** is over the owner's 20 KB target. Retire stale entries; never strip hooks.
+- **MEMORY.md** is over the Overtoad's 20 KB target. Retire stale entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 As the predecessor lists them, with "where the 14 undated drivers default after the trio's relaunch (with O13)" now
 offered as four options in h1025's G-TMP step.

@@ -13,11 +13,11 @@
 > leaves `JUNIPER_E2E_RUN_DIR` unset, only once #2360 has merged (round 20, Lane 16P-R20B's MINOR 4). Its step 1's
 > "h1025's state read, an EXACT block wrapped by hand" is the G-TMP step's state read, which round 19's pass
 > rewrapped. Its merge approval of 2026-10-29 was granted again in the session that ran round 19. Its step 4's "Add
-> no driver default before the stack's next relaunch" now waits on the owner's ruling on h1025's menu instead, which
-> the trio's stop of 2026-10-30 lets the owner give with no relaunch (round 21, Lane 16P-R21B's MAJOR 2), and its Key
-> context's "The trio still serves its 2026-09-22 imports" was overtaken by the owner's stop of the trio on
+> no driver default before the stack's next relaunch" now waits on the Overtoad's ruling on h1025's menu instead, which
+> the trio's stop of 2026-10-30 lets the Overtoad give with no relaunch (round 21, Lane 16P-R21B's MAJOR 2), and its Key
+> context's "The trio still serves its 2026-09-22 imports" was overtaken by the Overtoad's stop of the trio on
 > 2026-10-30 at 08:25:52Z, which answered O13 in part; its O13 question on the 2026-10-29 pulls is answered only in
-> part, by the owner's word that the cascor pull was not theirs, and who made them stays open under the parent's O13
+> part, by the Overtoad's word that the cascor pull was not theirs, and who made them stays open under the parent's O13
 > (round 21, Lane 16P-R21B's MINOR 4; round 22, Lane 16P-R22B's MINOR 3). Its "Owed by 2026-11-06" copy of the demo
 > legs' logs was made on 2026-11-01 at 18:10:24Z, and that read moved the sources' earliest removal to 2026-11-11
 > (round 21's record; the ledger's item 29; round 22, Lane 16P-R22B's MINOR 4).
@@ -30,8 +30,8 @@ pass was frozen, and round 19 was not yet briefed.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Predecessor**: `HANDOFF_2026-10-29_canopy-phase16-round16-frozen-round17-next.md`, now in the tree with a
 SUPERSEDED banner (rounds 17 and 18 ran from it).
-**Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-29), for Phase 16's PR
-and #2360. Approval does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session ("merge approval granted", 2026-10-29), for Phase 16's PR
+and #2360. Approval does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -141,7 +141,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
 
 - **The primaries were pulled under the trio** on 2026-10-29 at 20:48-20:49Z: canopy `7fb3a159`, cascor `e8e8bf4d`
   (cascor#731), data `95ce8190`. No actor is recorded; juniper-ml#2386 records the cascor pull and leaves it to the
-  owner. The trio still serves its 2026-09-22 imports. This is the owner's to rule under O13, and the artifact now
+  Overtoad. The trio still serves its 2026-09-22 imports. This is the Overtoad's to rule under O13, and the artifact now
   says so.
 - **#2360** is OPEN, DIRTY and armed at `96c54b9f`; same three conflicts with `main` `56697c4d`.
 - **canopy `main`:** `18a49c85`.
@@ -158,9 +158,9 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
   - `ln` chained with python.
 
   Use plain separate commands, and scripts in `tmp/…/o/`.
-- **MEMORY.md** is 20.5 KB, over the owner's 20 KB target. Retire stale entries; never strip hooks.
+- **MEMORY.md** is 20.5 KB, over the Overtoad's 20 KB target. Retire stale entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 As the predecessor lists them. The menu for the 14 undated drivers' defaults now has five options (h1025's G-TMP
 step; O13 points at it). Also O13: whether the 2026-10-29 pulls of the primaries under the trio were intended.

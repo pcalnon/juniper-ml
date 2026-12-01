@@ -1,4 +1,4 @@
-# HANDOFF 2026-10-26 — P2 canopy Lane A (the Linux host): Phase 16's rounds 10 and 11 done and frozen, the owner's tmp/ rulings on the eleven /tmp PRs; next, round 12, then land Phase 16, then merge the /tmp PRs
+# HANDOFF 2026-10-26 — P2 canopy Lane A (the Linux host): Phase 16's rounds 10 and 11 done and frozen, the Overtoad's tmp/ rulings on the eleven /tmp PRs; next, round 12, then land Phase 16, then merge the /tmp PRs
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and, as this file's Scope line says, supersedes it once that PR merges; h1025's Supersedes
@@ -6,7 +6,7 @@
 > its successor, `HANDOFF_2026-10-27_canopy-phase16-round12-reports-in-pass-next.md`, carried round 12's pass (Phase
 > 16's Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); the lanes' scratch
 > is in this worktree's gitignored `tmp/phase16-round12/`. Each later round follows h1025's Remaining step 1. None of
-> its owner questions was answered in that session; its merge approval was granted again there, and again in the
+> its Overtoad questions was answered in that session; its merge approval was granted again there, and again in the
 > session that wrote round 12's pass. Its account of #2360 (DIRTY, left so on purpose) and of the ten sibling PRs'
 > heads is history: GitHub's own merge of `main` ended the DIRTY state on 2026-10-27, and all ten siblings merged by
 > 2026-10-28 01:32Z (round 12's record; h1025's G-TMP step).
@@ -15,13 +15,13 @@
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It started in `dazzling-honking-barto` and switched
 with EnterWorktree. It wrote this at a phase boundary, after round 11's freeze, with round 12 briefed and not launched.
 **Scope**: Phase 16's consensus rounds and its landing, as `HANDOFF_2026-10-26_canopy-phase16-round10-next.md` scoped
-them, and the owner's 2026-10-26 `tmp/` rulings on the eleven `/tmp` PRs. The Linux host's Lane A handoff for the work
+them, and the Overtoad's 2026-10-26 `tmp/` rulings on the eleven `/tmp` PRs. The Linux host's Lane A handoff for the work
 after the merge is h1025 (`HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`), which
 lands with the PR and supersedes this file once it merges.
 **Predecessor**: `HANDOFF_2026-10-26_canopy-phase16-round10-next.md`, in the tree since round 10 with a SUPERSEDED banner.
 **Merge approval**: granted in this session (2026-10-26) for Phase 16's PR and for the eleven `/tmp` PRs once each is
 green, juniper-ml#2360 last, after Phase 16 lands and #2360's baseline is regenerated. Approval is not carried across
-sessions: confirm with the owner before the first merge.
+sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -95,7 +95,7 @@ characters it is past the 75-character socket bound.
   4 NITs. The pass makes 44 substitutions in 7 files; the freeze is `6a098df8`. It found:
   - the `TMPDIR` bound is at most 75 characters, not "under 80". The forkserver socket's path is `len(TMPDIR) + 32`
     and binds only up to 107 bytes, so 76 to 79 characters neither binds nor falls back (measured);
-  - removals now wait for the owner's retention ruling;
+  - removals now wait for the Overtoad's retention ruling;
   - the G-TMP step works in both merge orders, and never runs `--update-baseline` in this worktree;
   - the leg restart now has its exact `up` command.
 - **Round 11** (two lanes on `6a098df8`, resumed after a session limit). Lane 16P-R11A: 5 MINORs, 5 NITs. Lane 16P-R11B:
@@ -105,7 +105,7 @@ characters it is past the 75-character socket bound.
   - copy-first now comes before every removal;
   - the line pin is complete, the demo-stop command is given, and round 10's orchestrator scripts are archived as
     `r10_o_*`.
-- **The owner's `tmp/` rulings**, recorded in the parent `Juniper/AGENTS.md`, `~/.claude/CLAUDE.md` and auto-memory:
+- **The Overtoad's `tmp/` rulings**, recorded in the parent `Juniper/AGENTS.md`, `~/.claude/CLAUDE.md` and auto-memory:
   - the doc-link checker passes `--exclude tmp` everywhere;
   - pytest does not ignore `tmp/`;
   - Docker build contexts ignore it;
@@ -126,7 +126,7 @@ characters it is past the 75-character socket bound.
   - CHANGELOG conflicts in cascor, data and data-client were resolved by signed fix commits, each checked with
     `git merge-file`.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 O13 (the trio), the legs' leave to keep logging under `/tmp`, a terminal `TMPDIR` hook, the stray cached tool output
 holding an email address (`HANDOFF_2026-10-26_canopy-phase16-round10-next.md`), and canopy's five reflog-only commits

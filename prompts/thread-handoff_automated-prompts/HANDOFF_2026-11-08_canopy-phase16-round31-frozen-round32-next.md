@@ -41,7 +41,7 @@ wrote and froze round 31's pass (`1067347f`, committed 15:36:11Z), and wrote thi
 transcript at 4.7 MB. Times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Merge approval**: granted in this session's task prompt ("merge approval granted for this work arc", 14:45:09Z), for
-Phase 16's PR and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+Phase 16's PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -122,7 +122,7 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round3
   tool's creation from it (item 2).
 - **MEMORY.md** is about 20.8 KB (target 20 KB): retire entries into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13:** whether and when the trio is restarted (it waits for P3-05); who made the pulls (2026-11-06 09:55:01Z, the
   nine of 13:20:47Z to 13:21:41Z, the four of 2026-11-08 08:30:54Z to 08:33:30Z, and the juniper-ml primary's

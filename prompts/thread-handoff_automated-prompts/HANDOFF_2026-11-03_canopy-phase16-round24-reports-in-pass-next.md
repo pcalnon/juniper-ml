@@ -14,7 +14,7 @@
 > (juniper-ml#2399), `b8a1de04` at 01:32:21Z (juniper-ml#2400), `b22126a4` at 02:00:23Z (juniper-ml#2401) and, by
 > round 25's freeze, `0368c3a2` (juniper-ml#2415, 14:24:11Z; round 26, Lane 16P-R26A's NIT 1 and Lane 16P-R26B's NIT
 > 4), none sharing a path with the branch, and #2360's head became `0b256139`, committed at 01:26:01Z, DIRTY in the
-> same three files; and the "who pulls primaries under any later freeze" of its Owner questions had been ruled in
+> same three files; and the "who pulls primaries under any later freeze" of its The Overtoad questions had been ruled in
 > part on 2026-11-01, before it was written, for the four primaries `JuniperCascor1`'s editable installs point at,
 > the canopy primary's left open (round 25's record; Lane 16P-R25A's MINOR 1, Lane 16P-R25B's NIT 5 and MAJOR 1;
 > round 26, Lane 16P-R26B's MINOR 3).
@@ -26,8 +26,8 @@ after the last record of `9adbbd54-a80e-40e9-a5ad-6c6099efbf49`, which wrote
 pass from h1103, then ran round 24 from h1103's goal statement, and wrote this at a phase boundary: round 24's reports
 and probes are archived, and its pass is not yet written.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it in this session's first prompt ("merge approval granted", 2026-11-03), for
-Phase 16's PR and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session's first prompt ("merge approval granted", 2026-11-03), for
+Phase 16's PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -94,7 +94,7 @@ first. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round24/`
    `general-purpose` agents in one message, each prompted with its brief's full text. Archive with copies of
    `o/r24_archive_reports.py` and `o/r24_archive_lanes.py`.
 4. **Land Phase 16** with h1025's Remaining step 1, **then #2360 last** by its G-TMP step. Add no driver default before
-   the owner rules on the menu.
+   the Overtoad rules on the menu.
 5. **Then** update the auto-memory arc entry and message turing.
 
 ## Completed (this session)
@@ -148,7 +148,7 @@ first. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round24/`
 - **Lane A counted 959 archived probes at `da8a682d`** (182 and 777).
 - **MEMORY.md** is about 21.2 KB; retire entries, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part by the stop. Still open: whether and when the trio is restarted; who made the pulls
   (2026-10-26, 2026-10-27's cascor-worker and deploy, 2026-10-29, 2026-10-30) and the 2026-11-03 fetches; who pulls

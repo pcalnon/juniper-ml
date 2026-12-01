@@ -1,4 +1,4 @@
-# HANDOFF 2026-11-04 — P2 canopy Lane A (the Linux host): Phase 16's round 26 applied and frozen (`bec1f529`); round 27 reported and archived (both lanes SOUND-WITH-FIXES, no MAJOR; Lane 16P-R27A's MINOR 1 changes a count, nine to eight; Lane 16P-R27B's MINOR 1: `main`'s consolidated plan records O13's pull ruling in wider words than the owner's question); round 27's pass next, then round 28, then land Phase 16, then #2360 last
+# HANDOFF 2026-11-04 — P2 canopy Lane A (the Linux host): Phase 16's round 26 applied and frozen (`bec1f529`); round 27 reported and archived (both lanes SOUND-WITH-FIXES, no MAJOR; Lane 16P-R27A's MINOR 1 changes a count, nine to eight; Lane 16P-R27B's MINOR 1: `main`'s consolidated plan records O13's pull ruling in wider words than the Overtoad's question); round 27's pass next, then round 28, then land Phase 16, then #2360 last
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
@@ -12,11 +12,11 @@
 > "no HEAD moved" held until 09:54:15Z that day, when the juniper-ml primary's HEAD went to a signed commit on its
 > branch, `3c6158a3`, back to `main` at 09:54:58Z and to `8d553b41` by `pull origin` at 09:55:01Z, each by no
 > recorded actor, and its other facts since the freeze still held at 10:10Z (round 28, Lane 16P-R28A's MINOR 1 and
-> Lane 16P-R28B's MINOR 1 and MINOR 2). The "wider words" of its title are other words than the owner's question, the
+> Lane 16P-R28B's MINOR 1 and MINOR 2). The "wider words" of its title are other words than the Overtoad's question, the
 > plan's A5 row naming the trio's primaries (the parent's O13; round 28, the class of Lane 16P-R28B's NIT 3). Its
 > "the plan's next version narrows its wording" (`:97`) and "`main`'s plan is to narrow its wording" (`:187`), both
 > at `2c433c1b`, were overtaken: v1.15.12 (juniper-ml#2467, open from 09:56:09Z) merged at 12:54:35Z without the
-> narrowing, and, on the owner's ruling of 13:17:53Z, the plan's arc was told and carried it in v1.15.13,
+> narrowing, and, on the Overtoad's ruling of 13:17:53Z, the plan's arc was told and carried it in v1.15.13,
 > juniper-ml#2498, merged at 14:34:19Z (the parent's O13; round 29, Lane 16P-R29B's NIT 2). Its merge approval was
 > granted again on 2026-11-06, in the session that wrote the pass.
 
@@ -25,16 +25,16 @@
 from `HANDOFF_2026-11-04_canopy-phase16-round26-reports-in-pass-next.md` ("r26rp"), wrote and froze round 26's pass
 (`bec1f529`, 23:54:32Z), launched round 27 at 00:09Z, archived its reports and probes, and wrote this at a phase
 boundary: round 27's pass is not yet written. File names use the local date (2026-11-04); times are UTC. Updated
-2026-11-06 at 09:41Z with the owner's answer to the question this session asked at its end (step 1).
+2026-11-06 at 09:41Z with the Overtoad's answer to the question this session asked at its end (step 1).
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it in this session's task prompt ("merge approval granted", 2026-11-04
-23:14:44Z), for Phase 16's PR and #2360. It does not carry across sessions: confirm with the owner before the first
+**Merge approval**: the Overtoad granted it in this session's task prompt ("merge approval granted", 2026-11-04
+23:14:44Z), for Phase 16's PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first
 merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
 Continue P2 Lane A on the Linux host: write and freeze round 27's pass on `bec1f529`, then run round 28 (round 27
-changes a number, and records the owner's 2026-11-06 ruling on Lane 16P-R27B's MINOR 1), and more rounds until one
+changes a number, and records the Overtoad's 2026-11-06 ruling on Lane 16P-R27B's MINOR 1), and more rounds until one
 changes no number, disposition or owed action; then land Phase 16, then juniper-ml#2360 last. Start from
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-04_canopy-phase16-round27-reports-in-pass-next.md`
 (untracked in the worktree below). Read it in full, then the round-27 report archive
@@ -47,8 +47,8 @@ Work in `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/d
 written under `/tmp`.** Scratch: `tmp/phase16-round27/` (`o/`, `orch/`).
 
 1. **Run the ask sweep first** (`python3 -B util/ad-hoc/2026-11-04_phase16_r25_o_r25_ask_sweep.py 2026-10-25`). This
-   session asked the owner Lane 16P-R27B's MINOR 1 question at 2026-11-05 01:08:12Z (its transcript's line 2029), and
-   the owner answered at 2026-11-06 09:40:25Z (line 2033): "Four primaries only (Recommended)", the option's text
+   session asked the Overtoad Lane 16P-R27B's MINOR 1 question at 2026-11-05 01:08:12Z (its transcript's line 2029), and
+   the Overtoad answered at 2026-11-06 09:40:25Z (line 2033): "Four primaries only (Recommended)", the option's text
    being "The ruling covers cascor, data, data-client and recurrence, as asked. The canopy primary stays open, and
    the consolidated plan's next version narrows its wording." Round 27's pass records it in the parent's O13 and C6.
 2. **Re-derive at source every finding not yet re-derived** (list below), before taking it.
@@ -79,7 +79,7 @@ written under `/tmp`.** Scratch: `tmp/phase16-round27/` (`o/`, `orch/`).
    reflogs and the legs right before the launch, and run the ask sweep. Launch each lane as a `general-purpose` agent
    with its brief verbatim as the prompt.
 5. **If a round changes nothing**, land Phase 16 by h1025's Remaining step 1, **then #2360 last** by its G-TMP step,
-   fetching `main` and #2360's head first. Add no driver default before the owner rules on the menu. Then update the
+   fetching `main` and #2360's head first. Add no driver default before the Overtoad rules on the menu. Then update the
    auto-memory arc entry and message turing.
 
 ## What round 27's pass must take (line numbers `bec1f529`'s; copies in `tmp/phase16-round27/orch/`: `parent_bec1.md`, `h1025_bec1.md`, `ledger_bec1.md`, `archive_bec1.md`, `r25f_bec1.md`, `r26rp_bec1.md`)
@@ -97,10 +97,10 @@ written under `/tmp`.** Scratch: `tmp/phase16-round27/` (`o/`, `orch/`).
   `8d553b41` the plan's `:613` says "who pulls the primaries … a primary checkout", `:817` "Who pulls the primaries",
   and its A5 row (`:1065`) "the trio, and who pulls its primaries; … who pulls them ruled 2026-11-03", which read alone
   cover the canopy primary. The question named only cascor, data, data-client and recurrence. The lane's text is the
-  fix, with the owner's answer of 2026-11-06 (step 1): the ruling covers the four primaries only, the canopy
+  fix, with the Overtoad's answer of 2026-11-06 (step 1): the ruling covers the four primaries only, the canopy
   primary stays open, and the plan's next version narrows its wording, which is the plan's arc's to do on `main`
   (owed to it, not to this branch).
-- **Lane 16P-R27B's MINOR 2, not yet re-derived.** r25rp's title (`:1`) says "the owner ruled O13's "who pulls"",
+- **Lane 16P-R27B's MINOR 2, not yet re-derived.** r25rp's title (`:1`) says "the Overtoad ruled O13's "who pulls"",
   unqualified, and its banner is silent; round 26 qualified r25f's title the same way. The lane's text is the fix.
 - **NITs, not yet re-derived:**
   - Lane 16P-R27A's NIT 1 = Lane 16P-R27B's NIT 3: r26rp's banner leaves its `main` (`8a6e2213`, then `a5eac4e5` at
@@ -121,7 +121,7 @@ written under `/tmp`.** Scratch: `tmp/phase16-round27/` (`o/`, `orch/`).
     `:494-495`): typical, not bounded (`:109` keeps an inherited `JUNIPER_CANOPY_BUILD_DATE`); the cite moved.
   - Lane B's NIT 4: r26rp `:8` "The pass took Lane 16P-R26A's NIT 6": it was recorded, changing no file.
   - Lane B's NIT 5: round 26's record's "Recorded, not changed" (`:16282-16283`) omits round 25's record's `:16083`
-    ("which the owner had ruled outside the branch's records", at `1956d8d9`), the same class.
+    ("which the Overtoad had ruled outside the branch's records", at `1956d8d9`), the same class.
   - Lane B's NIT 7 (second half): the archive record's Round 26 G-TMP line (`:946-947`): `:63` of each probe is a
     comment naming only `/tmp`.
 - **Owed besides:**
@@ -183,11 +183,11 @@ written under `/tmp`.** Scratch: `tmp/phase16-round27/` (`o/`, `orch/`).
   `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/0b8fa86a-0820-4715-b3e5-d91721b055be/subagents/`.
 - **MEMORY.md** is 19,938 bytes (target 20 KB): retire entries into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part on 2026-10-30 (the stop) and 2026-11-01 (who pulls the four primaries). Still open:
   - whether and when the trio is restarted (it waits for P3-05);
-  - who pulls the canopy primary, which the 2026-11-01 ruling does not reach (the owner, 2026-11-06 09:40:25Z,
+  - who pulls the canopy primary, which the 2026-11-01 ruling does not reach (the Overtoad, 2026-11-06 09:40:25Z,
     answering Lane 16P-R27B's MINOR 1; `main`'s plan is to narrow its wording);
   - who made the pulls;
   - the four legs' leave.

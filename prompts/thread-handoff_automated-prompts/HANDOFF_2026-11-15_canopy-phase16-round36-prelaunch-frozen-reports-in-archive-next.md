@@ -25,7 +25,7 @@ entered here by `EnterWorktree` at 22:00:39Z). It took its task at 21:57:47Z (it
 freeze gives it its SUPERSEDED banner. Times are UTC.
 **Scope**: Phase 16's consensus rounds and its landing.
 **Merge approval**: granted in this session's task prompt ("merge approval granted", 21:57:47Z). It does not carry
-across sessions: confirm with the owner before the first merge.
+across sessions: confirm with the Overtoad before the first merge.
 **This file** is untracked in the worktree. It takes a SUPERSEDED banner at round 36's freeze and joins the branch
 then, with h1115g. Never open a PR to `main` for a round handoff.
 
@@ -38,7 +38,7 @@ check fork's eleven probes' by-hand archive paragraph to the probe-archive recor
 slip). It gave round 35's record their one CodeQL fix and both moves of the ledger's sizes in its gates paragraph (8
 bytes, then 165). It moved h1025's landing figures to its tree (5,923 REST calls, 2,736 paths, 75 groups, 3,187 to the
 last group, ledger 1,735,483 bytes), named itself in h1025's Git state and Changed list and in the PR body draft's
-Files, and added its record (the ledger's `:18651-18777`). Round 36's two lanes ran on `b35c3e5e` on Opus (the owner's
+Files, and added its record (the ledger's `:18651-18777`). Round 36's two lanes ran on `b35c3e5e` on Opus (the Overtoad's
 "Opus now, 2 at a time"), launched 22:55:18Z with pointer prompts, and both reported SOUND-WITH-FIXES:
 - Lane 16P-R36A (agent `a90a12a0655a55864`, 23:56:55Z): 1 MAJOR, 7 MINORs, 12 NITs.
 - Lane 16P-R36B (agent `a4ba67e50314046cc`, 23:30:37Z): 0 MAJOR, 7 MINORs, 16 NITs.
@@ -101,7 +101,7 @@ with `EnterWorktree(path=…)`). Read it in full, then:
    - **G-TMP.** h1025's count for the pre-launch tree is owed to this pass; Lane B's NIT 3 gives a SUBLINES text that
      adds it without reflowing onto the drivers' run-directory literal.
    - Archive the check fork's probes BEFORE the final measure; measure; gate; pre-commit; freeze.
-4. **Round 37**: its pre-launch pass (the owner's "Every round"), its briefs and two Opus lanes.
+4. **Round 37**: its pre-launch pass (the Overtoad's "Every round"), its briefs and two Opus lanes.
 
 ## The reports, in brief (verbatim texts in `orch/reports_read/`; line numbers `b35c3e5e`'s)
 
@@ -142,7 +142,7 @@ with `EnterWorktree(path=…)`). Read it in full, then:
 - **The worktree guard refuses compound Bash that names git** (several git calls, `&&` chains, process substitution,
   `$(cat …)`): run plain commands, or a small tool in `tmp/phase16-round36/o/`. A `cd` into a subdirectory moves the
   session's cwd: use absolute paths.
-- **Two agents at a time** (the owner's ruling of 2026-11-15 00:11:51Z); Fable is spent until 2026-11-19 03:00Z.
+- **Two agents at a time** (the Overtoad's ruling of 2026-11-15 00:11:51Z); Fable is spent until 2026-11-19 03:00Z.
 - **Transcripts move at their session's exit** to the juniper-ml primary's project slug. This session's lanes and its
   fork (`a87a01113712dc2a7`, which built the pre-launch pass and the briefs) are under this worktree's slug,
   `6d72d0f4-…/subagents/`, until then.
@@ -154,7 +154,7 @@ with `EnterWorktree(path=…)`). Read it in full, then:
   NEITHER / PATTERN, but only the NEITHER and PATTERN ones were read by eye; WAS hides a kept copy that the new round
   has not made (Lane B's NIT 9).
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **The drivers' defaults menu** (h1025's G-TMP step): the session that takes the ruling opens a juniper-ml issue.
 - **O13's standing parts:** the trio's restart (P3-05 and the 2026-11-13 "Probe per environment" record), who made

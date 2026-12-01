@@ -5,7 +5,7 @@
 > line names this file. A later session ran rounds 6 and 7 from this file on 2026-10-26 (Phase 16's Consensus record, in
 > `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). Each later round follows this file's steps
 > 1 to 3 as h1025's Remaining step 1 says; the landing and the work after it are h1025's.
-> Its owner questions are overtaken: the parent's O2 asks the first; the second is moot, since guard pid files were
+> Its Overtoad questions are overtaken: the parent's O2 asks the first; the second is moot, since guard pid files were
 > written on 2026-10-26 and O13 rules out a pid file under `/tmp`.
 
 **Written**: 2026-10-25 by the session in juniper-ml worktree `.claude/worktrees/distributed-giggling-clarke` on the
@@ -15,7 +15,7 @@ boundary, after round 5's freeze, to avoid compaction.
 work after the merge is `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`
 ("h1025"), which lands with the PR and supersedes this file once it merges.
 **Predecessor**: `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, in the tree since round 4 with a SUPERSEDED banner.
-**Merge approval**: the owner granted it to this session on 2026-10-25 ("merge approval granted"). It is NOT carried:
+**Merge approval**: the Overtoad granted it to this session on 2026-10-25 ("merge approval granted"). It is NOT carried:
 ask again.
 
 ## Goal statement (paste as the new thread's first prompt)
@@ -58,7 +58,7 @@ that exist nowhere else. Run the verification commands first.
    - repeat until a round changes no number, disposition or owed action (§4 of
      `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`).
 4. **Land with h1025's recipe, as round 5 amended it**: the branch, the push, the PR, the messages, the checks and
-   the merge. Ask the owner before `python3 util/safe_merge.py --pr N --execute`. Then update the memory. Never
+   the merge. Ask the Overtoad before `python3 util/safe_merge.py --pr N --execute`. Then update the memory. Never
    delete `docs/canopy-e2e-phase16` or any `provenance/*` ref; O2 decides.
 
 ## Completed (this session)
@@ -100,8 +100,8 @@ that exist nowhere else. Run the verification commands first.
   - **2026-10-26 ~06:55Z**, after its second status check (Phase 17 fully staged; turing holds Phase 17's merge
     approval), it was sent:
     - round 5's outcome and why round 6 is owed;
-    - the handoff, and that the start is the owner's;
-    - both owner questions, neither gating the landing;
+    - the handoff, and that the start is the Overtoad's;
+    - both Overtoad questions, neither gating the landing;
     - that this session's merge approval is not carried;
     - an ETA of 2.5–4 hours from the new thread's start to the merge;
     - round 5's 8 parent-handoff edits;
@@ -112,7 +112,7 @@ that exist nowhere else. Run the verification commands first.
     It was told a reply is needed only if something conflicts with Phase 17's staged rebase pass. The route
     reports no delivery or read receipt, so check for an answer before the PR-open message.
 
-## Owner questions asked in this session, not yet answered
+## The Overtoad questions asked in this session, not yet answered
 
 - **Hold canopy's five reflog-only commits?** They are `eab7cf43`, `78c057e2`, `26bf27b3`, `96e7b105` and `b07943d6`.
   - All are past git's 30-day expiry, so any gc in canopy can prune them.
@@ -143,8 +143,8 @@ that exist nowhere else. Run the verification commands first.
 - **`detect-private-key` refuses a probe** that holds the hook's markers whole. Round 4's `…_r4_b_p10_…` was edited
   for this.
 - **A substitution ending at a table cell's `|` splices rows.** Count the cells on every table a pass touches.
-- **The `MEMORY.md` hook** asks for 17.1 KB. The owner's target is 20 KB (`feedback_memory_index_target_is_20kb.md`):
-  follow the owner.
+- **The `MEMORY.md` hook** asks for 17.1 KB. The Overtoad's target is 20 KB (`feedback_memory_index_target_is_20kb.md`):
+  follow the Overtoad.
 - **`main`'s overlap.** At 22:20Z `main` was at `2f96a051`, with 14 commits and 75 paths since `f694a450`, none of them
   this branch's. Re-check just before the push.
 

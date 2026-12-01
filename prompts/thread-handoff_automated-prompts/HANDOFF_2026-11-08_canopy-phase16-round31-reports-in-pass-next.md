@@ -28,7 +28,7 @@ from `HANDOFF_2026-11-08_canopy-phase16-round30-frozen-round31-next.md` ("r30f")
 archived its reports and probes by 10:17Z, its transcript at 4.0 MB. Times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Merge approval**: granted in this session's task prompt ("merge approval granted", 09:09:10Z), for Phase 16's PR and
-#2360. It does not carry across sessions: confirm with the owner before the first merge.
+#2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -137,7 +137,7 @@ works there (this one, `canopy-phase16-round30-frozen-round31-next`, will be idl
 - **This session's transcript** has a 159-character plain-string record at line 1013 (09:09:26Z), not an approval.
 - **MEMORY.md** is about 20.7 KB (target 20 KB): retire entries into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13:** whether and when the trio is restarted (it waits for P3-05); who made the pulls (2026-11-06 09:55:01Z, the
   nine of 13:20:47Z to 13:21:41Z, and the four of 2026-11-08 08:30:54Z to 08:33:30Z); who may pull the canopy primary;

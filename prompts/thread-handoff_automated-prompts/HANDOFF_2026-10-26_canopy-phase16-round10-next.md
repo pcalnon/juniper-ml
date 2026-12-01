@@ -5,12 +5,12 @@
 > line names this file. Session `8f251e5a-b99a-4166-a0bc-57ef62ceceed` ran rounds 10 and 11 from this file on 2026-10-26
 > (Phase 16's Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); their lanes'
 > scratch is in this worktree's gitignored `tmp/phase16-round10/` and `tmp/phase16-round11/` (round 13, Lane
-> 16P-R13A). Each later round follows h1025's Remaining step 1. Of its owner
-> questions, the owner answered one in that session: merge approval, for Phase 16's PR and for the eleven `/tmp` PRs
+> 16P-R13A). Each later round follows h1025's Remaining step 1. Of its Overtoad
+> questions, the Overtoad answered one in that session: merge approval, for Phase 16's PR and for the eleven `/tmp` PRs
 > once each is green, #2360 after Phase 16 lands and its baseline is regenerated. That session also recorded the
-> owner's rulings on `tmp/` (the doc-link checker and local Docker builds ignore it, pytest does not, full-tree and
+> Overtoad's rulings on `tmp/` (the doc-link checker and local Docker builds ignore it, pytest does not, full-tree and
 > log copies may live there, and a work arc's files there are kept until no arc or record needs them and they are
-> archived as needed), and the owner's later revision that a counting script deliberately searches the repo with
+> archived as needed), and the Overtoad's later revision that a counting script deliberately searches the repo with
 > `tmp/` excluded, or `tmp/` alone, or, only for a stated edge case that needs both, both, which replaced
 > "grep/find counts include `tmp/`". The others stand, except its O13 question and its worktree-removal condition,
 > which the parent's O13 and the ledger's item 29 supersede (rounds 11 and 12, Lanes 16P-R11A, 16P-R11B and
@@ -20,11 +20,11 @@
 `.claude/worktrees/distributed-giggling-clarke` on the Linux host. It started in `wondrous-sauteeing-horizon` and
 switched with EnterWorktree. It wrote this at a phase boundary, after round 9's freeze, with no agent running.
 **Scope**: Phase 16's consensus rounds and its landing, as `HANDOFF_2026-10-26_canopy-phase16-round8-next.md` scoped
-them, and the follow-ups of the owner's 2026-10-26 `/tmp` directive. The Linux host's Lane A handoff for the work after
+them, and the follow-ups of the Overtoad's 2026-10-26 `/tmp` directive. The Linux host's Lane A handoff for the work after
 the merge is `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` ("h1025"), which lands
 with the PR and supersedes this file once it merges.
 **Predecessor**: `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`, in the tree since round 8 with a SUPERSEDED banner.
-**Merge approval**: none granted in this session. Ask the owner.
+**Merge approval**: none granted in this session. Ask the Overtoad.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -34,7 +34,7 @@ full, then h1025. Work in the SAME worktree,
 `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke`, branch
 `docs/canopy-e2e-phase16` (switch with EnterWorktree if the session starts elsewhere): it holds ten local freeze
 commits that exist nowhere else. Run the verification commands first. **No file is ever written under `/tmp`** (the
-owner's directive, 2026-10-26): scratch goes in this worktree's gitignored `tmp/phase16-round<N>/`, and every command
+Overtoad's directive, 2026-10-26): scratch goes in this worktree's gitignored `tmp/phase16-round<N>/`, and every command
 that creates temp files runs with `TMPDIR` set (the SessionStart hook sets it; if `echo $TMPDIR` is empty, prefix
 `TMPDIR=/home/pcalnon/Development/python/Juniper/juniper-ml/tmp`).
 
@@ -65,13 +65,13 @@ that creates temp files runs with `TMPDIR` set (the SessionStart hook sets it; i
    after `git add -A`); the CodeQL prescreen on every `.py`; and `…_email_secret_scan.py` over the path list. Freeze
    with `git -c commit.gpgsign=false commit -F <message file>`. Repeat until a round changes no number, disposition or
    owed action (§4 of `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`).
-4. **Land with h1025's recipe** (Remaining step 1), its new G-TMP step included (juniper-ml#2360). Ask the owner before
+4. **Land with h1025's recipe** (Remaining step 1), its new G-TMP step included (juniper-ml#2360). Ask the Overtoad before
    `python3 util/safe_merge.py --pr N --execute`. Then update the memory. Never delete `docs/canopy-e2e-phase16` or
    any `provenance/*` ref; O2 decides.
 
 ## Completed (this session)
 
-- **The owner's `/tmp` directive** (2026-10-26: no file under `/tmp`; every repo writes to its gitignored `tmp/`).
+- **The Overtoad's `/tmp` directive** (2026-10-26: no file under `/tmp`; every repo writes to its gitignored `tmp/`).
   - Cause, measured: `/tmp` is a tmpfs, and `systemd-tmpfiles-clean` deletes files untouched for 10 days
     (`q /tmp 1777 root root 10d`). It had emptied `/tmp/juniper-e2e` of every pid file and the data venv.
   - The seven live servers are guarded: pid files under `~/.local/state/juniper-experiments/e2e-trio-2026-09-22/` and
@@ -99,7 +99,7 @@ that creates temp files runs with `TMPDIR` set (the SessionStart hook sets it; i
   on 1,655 files with `--exclude tmp`. G5 counts 651 literal lines, equal to the baseline. The prescreen predicts 0
   alerts in 532 `.py` files. The scan finds no email and the 5 known false positives.
 
-## Owner questions asked in this session, not yet answered
+## The Overtoad questions asked in this session, not yet answered
 
 - **Merge approval** for the eleven `/tmp` PRs above. #2360 and Phase 16 must not both land without one of them
   refreshing `conf/tmp_path_literal_baseline.json` (h1025's G-TMP step).
@@ -130,7 +130,7 @@ that creates temp files runs with `TMPDIR` set (the SessionStart hook sets it; i
 - **A session started before the hook has no `TMPDIR`.** Its env folder is read only at startup.
 - **G-TMP** (juniper-ml#2360): this branch's `util/ad-hoc/` files hold 222 literal lines in 84 files at `76d5f2c7`,
   more at `0f552d03`. h1025's Remaining step 1 says what to do in each merge order.
-- **The MEMORY.md hook** asks for 17.1 KB; the owner's target is 20 KB; the index is about 19.9 KB.
+- **The MEMORY.md hook** asks for 17.1 KB; the Overtoad's target is 20 KB; the index is about 19.9 KB.
 
 ## Verification commands
 

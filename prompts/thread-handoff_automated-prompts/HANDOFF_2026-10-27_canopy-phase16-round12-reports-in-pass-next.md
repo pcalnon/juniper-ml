@@ -4,8 +4,8 @@
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
 > `ae512971-46df-467b-aa2f-3f11e43bd973` wrote and froze round 12's pass from this file on 2026-10-27
 > (`util/ad-hoc/2026-10-27_phase16_ledger_round12_corrections.py`; round 12's record, in Phase 16's Consensus record of
-> `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). The owner answered both of its owner questions
-> in that session: (a) juniper-ml#2376 had merged before the session began (2026-10-28 01:21:06Z), and the owner
+> `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`). The Overtoad answered both of its Overtoad questions
+> in that session: (a) juniper-ml#2376 had merged before the session began (2026-10-28 01:21:06Z), and the Overtoad
 > approved juniper-cascor-worker#219's merge, which the session made (01:27:55Z), after which worker#217 auto-merged
 > (01:32:00Z); (b) leave #2360's auto-merge armed. Its "Since the launch" facts are history: all ten sibling `/tmp` PRs
 > have merged, `main` is green again from `efab1e08`, and #2360 was BEHIND from #2376's merge until juniper-ml#2381's
@@ -24,10 +24,10 @@ archived, and the pass was not yet written.
 **Scope**: what `HANDOFF_2026-10-26_canopy-phase16-round12-next.md` (its predecessor) scoped: Phase 16's consensus
 rounds, its landing, and the eleven `/tmp` PRs. Also the two CI repairs this session opened.
 **Predecessor**: `HANDOFF_2026-10-26_canopy-phase16-round12-next.md`. It is untracked, and still owes its SUPERSEDED banner.
-**Merge approval**: the owner granted it on 2026-10-27 ("merge approval granted") for Phase 16's PR and for the eleven
+**Merge approval**: the Overtoad granted it on 2026-10-27 ("merge approval granted") for Phase 16's PR and for the eleven
 `/tmp` PRs: the siblings once green, and #2360 last. It does **not** cover juniper-ml#2376 or
-juniper-cascor-worker#219: those were asked about and not yet answered (Owner questions, below). Approval is not
-carried across sessions: confirm with the owner before the first merge.
+juniper-cascor-worker#219: those were asked about and not yet answered (The Overtoad questions, below). Approval is not
+carried across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -102,7 +102,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
   data-client#244 (22:44:36Z, `1bb76f54`), data#494 (22:46:56Z, `35658ff3`) and canopy#774 (22:58:56Z, `3f0fb949`)
   auto-merged. It merged slacker#1 itself (22:42:04Z, `116dcdec`; no CI, so its 11 tests were re-run on the head first;
   `safe_merge.py` cannot read a private repo's rules, a 403, so `gh pr merge --squash --match-head-commit` was used).
-  - **These went in before Phase 16.** No sibling depends on it, and the owner had armed them.
+  - **These went in before Phase 16.** No sibling depends on it, and the Overtoad had armed them.
   - **worker#217 is OPEN**, blocked by pytest 9.2.0 (below).
 - **juniper-ml#2376** (open, green, CLEAN, signed `c64802a4`): the duplicati lane fixture now stages on a disk-backed root
   (`_lane_tmpdir()`), probed with Guard 3b's own `stat -f -c %T`.
@@ -112,7 +112,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
   - Reproduced on worker's real config: pytest 9.2.0 gives an INTERNALERROR, and the fix passes.
   - Worker is the only Juniper repo exposed (`tmp/phase16-round12/pytest92_exposure.py`).
 
-## Owner questions (asked 2026-10-27 about 23:10Z, unanswered)
+## The Overtoad questions (asked 2026-10-27 about 23:10Z, unanswered)
 
 - **(a)** Merge juniper-ml#2376 and juniper-cascor-worker#219?
 - **(b)** Disarm #2360's auto-merge (armed 19:19:55Z) until Phase 16 lands? Its only failing required checks depend on the

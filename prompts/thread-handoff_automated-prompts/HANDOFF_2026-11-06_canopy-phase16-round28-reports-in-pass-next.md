@@ -1,4 +1,4 @@
-# HANDOFF 2026-11-06 — P2 canopy Lane A (the Linux host): Phase 16's round 27 applied and frozen (`c5e1a1bb`); round 28 reported and archived (both lanes SOUND-WITH-FIXES; Lane 16P-R28B's MAJOR 1 = Lane 16P-R28A's MINOR 2: `main`'s plan v1.15.12, juniper-ml#2467, open, does not narrow O13 as the owner's 2026-11-06 answer asks; both lanes' MINOR 1: the juniper-ml primary's HEAD moved before the freeze, which round 27's record denies); round 28's pass next, then round 29, then land Phase 16, then #2360 last
+# HANDOFF 2026-11-06 — P2 canopy Lane A (the Linux host): Phase 16's round 27 applied and frozen (`c5e1a1bb`); round 28 reported and archived (both lanes SOUND-WITH-FIXES; Lane 16P-R28B's MAJOR 1 = Lane 16P-R28A's MINOR 2: `main`'s plan v1.15.12, juniper-ml#2467, open, does not narrow O13 as the Overtoad's 2026-11-06 answer asks; both lanes' MINOR 1: the juniper-ml primary's HEAD moved before the freeze, which round 27's record denies); round 28's pass next, then round 29, then land Phase 16, then #2360 last
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
@@ -8,7 +8,7 @@
 > 11:09:32Z (round 29, Lane 16P-R29A's MINOR 5 and Lane 16P-R29B's NIT 1), and its line numbers are `c5e1a1bb`'s. The
 > send it puts at "about 10:58Z" was at 10:59:21Z, and the builder test it puts at "about 09:59Z" ran at 09:54:20Z
 > (round 28's record). After it was written, juniper-ml#2467, OPEN in its facts, merged at 12:54:35Z without the
-> narrowing, and the owner answered at 13:17:53Z the question it leaves open, whether the branch tells the plan's
+> narrowing, and the Overtoad answered at 13:17:53Z the question it leaves open, whether the branch tells the plan's
 > arc: the session that wrote the pass told that arc at 13:18:10Z, and the arc acknowledged at 13:18:49Z that
 > v1.15.13 would narrow O13's wording, and v1.15.13, juniper-ml#2498, merged with the narrowing at 14:34:19Z (the
 > parent's O13; round 29's record). Its `main`, `8d553b41`, moved three times by the pass's final re-read, from
@@ -28,8 +28,8 @@ froze round 27's pass (`c5e1a1bb`, 10:14:43Z), launched round 28 at 10:21Z, arch
 this at a phase boundary, its context high: round 28's pass is not yet written. File names use the local date
 (2026-11-06); times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it in this session's task prompt ("merge approval granted", 2026-11-06
-09:46:37Z), for Phase 16's PR and #2360. It does not carry across sessions: confirm with the owner before the first
+**Merge approval**: the Overtoad granted it in this session's task prompt ("merge approval granted", 2026-11-06
+09:46:37Z), for Phase 16's PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first
 merge.
 
 ## Goal statement (paste as the new thread's first prompt)
@@ -84,7 +84,7 @@ written under `/tmp`.** Scratch: `tmp/phase16-round28/` (`o/`, `orch/`).
    #2467, the reflogs and the legs right before the launch, and run the ask sweep. Launch each lane as a
    `general-purpose` agent with its brief verbatim as the prompt.
 5. **If a round changes nothing**, land Phase 16 by h1025's Remaining step 1, **then #2360 last** by its G-TMP step,
-   fetching `main` and #2360's head first. Add no driver default before the owner rules on the menu. Then update the
+   fetching `main` and #2360's head first. Add no driver default before the Overtoad rules on the menu. Then update the
    auto-memory arc entry and message turing.
 
 ## What round 28's pass must take (line numbers `c5e1a1bb`'s)
@@ -99,16 +99,16 @@ written under `/tmp`.** Scratch: `tmp/phase16-round28/` (`o/`, `orch/`).
   since the freeze still held then"; Lane 16P-R28B's MINOR 2, same evidence, also its "55 (203 paths by PR, 83
   distinct)" were 237 and 91). The lanes' texts are the fix.
 - **Lane 16P-R28B's MAJOR 1 = Lane 16P-R28A's MINOR 2, re-derived.** juniper-ml#2467 (OPEN, CLEAN, not armed, head
-  `22b2e481`, opened 2026-11-06 09:56:09Z, branch `docs/p12-v1-15-12-owner-rulings-2026-11-06`; its diff in
-  `tmp/phase16-round28/orch/r28_pr2467_diff.txt`) is the plan's v1.15.12: it records the owner's four other rulings of
+  `22b2e481`, opened 2026-11-06 09:56:09Z, branch `docs/p12-v1-15-12-Overtoad-rulings-2026-11-06`; its diff in
+  `tmp/phase16-round28/orch/r28_pr2467_diff.txt`) is the plan's v1.15.12: it records the Overtoad's four other rulings of
   2026-11-06 and none of its added lines touches O13 (`:613`, `:817`, `:1065` unchanged). Places: the parent's O13
   (`:567-571`), round 27's record (`:16357-16358`) and its "#2465 to #2472" list. Lane B also asks for an owed step in
-  h1025's Remaining (tell the plan's arc, else the owner). **What this session did**: at about 10:58Z it sent the
-  answer and the ask to the peer session `recurrence-equities-apd-ml-002-closed-parent-agents-edited-owner-items-next`
+  h1025's Remaining (tell the plan's arc, else the Overtoad). **What this session did**: at about 10:58Z it sent the
+  answer and the ask to the peer session `recurrence-equities-apd-ml-002-closed-parent-agents-edited-Overtoad-items-next`
   by SendMessage; that session HELD it (another permission mode) and the hold EXPIRED undelivered; do not resend
-  unprompted. The session then told the owner directly, in its chat replies of about 11:00Z, that #2467 should not merge
+  unprompted. The session then told the Overtoad directly, in its chat replies of about 11:00Z, that #2467 should not merge
   as it stands, or the plan's next version must narrow those three places. Record both; whether the branch also owes
-  telling the arc is the owner's call (Lane A).
+  telling the arc is the Overtoad's call (Lane A).
 - **Lane 16P-R28B's MINOR 3, re-derived.** Round 27's record (`:16408-16409`), "Every finding of both lanes is in text
   or tools that round 26 wrote": Lane 16P-R27B's MINOR 1 targets "records the ruling", absent at `c356c26c`, present at
   `1956d8d9` (round 25's pass), and its MINOR 2 r25rp's title (r25rp added by `1956d8d9`). The lane's text is the fix.
@@ -189,13 +189,13 @@ written under `/tmp`.** Scratch: `tmp/phase16-round28/` (`o/`, `orch/`).
   `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/4b76a357-19bf-45d3-a1b8-e27d34a55c12/subagents/`.
 - **MEMORY.md** is 19,941 bytes (target 20 KB): retire entries into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part on 2026-10-30 (the stop), 2026-11-01 (who pulls the four primaries) and 2026-11-06 (the
   canopy primary stays open). Still open: whether and when the trio is restarted (it waits for P3-05); who made the
   pulls; the four legs' leave.
-- **#2467 and O13's narrowing:** told to the owner in this session's chat (about 11:00Z); whether the branch owes
-  telling the plan's arc is the owner's call.
+- **#2467 and O13's narrowing:** told to the Overtoad in this session's chat (about 11:00Z); whether the branch owes
+  telling the plan's arc is the Overtoad's call.
 - **The menu** for the 14 undated drivers' defaults (h1025's G-TMP step).
 - Re-run the sweep before writing "still open".
 

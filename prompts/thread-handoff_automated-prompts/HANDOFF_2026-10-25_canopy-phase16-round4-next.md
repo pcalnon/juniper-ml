@@ -14,7 +14,7 @@ host's Lane A handoff for the work after the merge is
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`
 ("h1025"), which lands with the PR and supersedes this file once it merges.
 **Parent**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md`.
-**Merge approval**: the owner granted it to this session ("merge approval granted"). It is NOT carried: ask again.
+**Merge approval**: the Overtoad granted it to this session ("merge approval granted"). It is NOT carried: ask again.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -78,7 +78,7 @@ carried: ask before the merge.
      - `python3 util/wait_for_checks.py --pr N`;
      - query `reviewThreads(isResolved:false)`;
      - check `auto_merge`;
-     - ask the owner.
+     - ask the Overtoad.
    - **Merge** with `python3 util/safe_merge.py --pr N --execute`, and read its `MERGED` line.
    - **Message turing again**, with:
      - the PR number and the merge sha;

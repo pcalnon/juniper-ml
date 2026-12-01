@@ -6,7 +6,7 @@ boundary, before landing its PR.
 **Consensus**: the ledger's Phase 16 went through its own consensus rounds (its Consensus record). This file was in
 the scope of every round from round 2 on.
 **Parent**: `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md`, authoritative for P2.
-Its items 5 and 7, and the owner batch O1–O18, carry over.
+Its items 5 and 7, and the Overtoad batch O1–O18, carry over.
 **Supersedes**: `HANDOFF_2026-10-10_canopy-phase12-round11-next.md` and
 `HANDOFF_2026-10-10_canopy-phase12-round8-next.md`, which both now carry a PORTED banner, and the thirty-nine round
 handoffs, `HANDOFF_2026-10-25_canopy-phase16-round4-next.md`, `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`,
@@ -52,7 +52,7 @@ juniper-ml#2543 landed it on `main` on 2026-11-12 (`fd6102c3`), and juniper-ml#2
 (`c85c960c`).
 **Runs beside** turing's Lane A chain, which records items 34 and 20 as Phase 17:
 `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`, now carrying a RENUMBERED note.
-**Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-23) for this session's PR,
+**Merge approval**: the Overtoad granted it in this session ("merge approval granted", 2026-10-23) for this session's PR,
 and again on 2026-10-26, in the session that ran round 10 (`8f251e5a-b99a-4166-a0bc-57ef62ceceed`), for its landing. It
 is NOT carried: ask again.
 
@@ -73,7 +73,7 @@ commands first. Merge approval is not carried: ask before the first merge.
    F-CANOPY-073's drive), then the rest of item 35's list. Fix each drive's measure and threshold before its run.
 4. Then items 25 (on legs with a backend: the trio's legs `:8052` and `:8053` have had none since its stop of
    2026-10-30, item 35) and 28 (the leg-stop recipe, on a leg serving the merged tree whose feeders answer: a demo
-   leg, or one with a stack of its own), 36 (canopy text) and 37 (F-CANOPY-019, with the owner).
+   leg, or one with a stack of its own), 36 (canopy text) and 37 (F-CANOPY-019, with the Overtoad).
 
 turing's Phase 17 session (items 34 and 20) is a separate chain. Coordinate phase and item numbers with it before
 filing.
@@ -83,7 +83,7 @@ filing.
 - **Found the handoff's premise overtaken.** juniper-ml#2263 (2026-10-19, written on turing) had merged a different
   Phase 12 under the 2026-10-10 branch's name, `docs/canopy-e2e-phase12`, followed by Phases 13–15. The local
   ten-round Phase 12 was never pushed and was seen by none of them.
-- **The owner ruled the port, on 2026-10-23:** "Port as a new phase", and "Take 16; message turing". turing's
+- **The Overtoad ruled the port, on 2026-10-23:** "Port as a new phase", and "Take 16; message turing". turing's
   session agreed to record items 34 and 20 as Phase 17, to number its new item from 38, and to file new ids from
   F-CANOPY-074.
 - **The local work is preserved.** The freeze commits are on the local branch
@@ -129,22 +129,22 @@ filing.
    disposition or owed action (§4 of the consensus procedure); until then run each next round as
    `HANDOFF_2026-10-26_canopy-phase16-round8-next.md`'s steps 1 to 3 describe (blob listings: the archive record's
    latest round's, plus the latest freeze), with that round's number, the latest freeze and new `lane16PR<N>*` briefs
-   written from the previous round's. Launch the lanes as the owner last ruled (2026-11-15 00:11:51Z, for round 34's
+   written from the previous round's. Launch the lanes as the Overtoad last ruled (2026-11-15 00:11:51Z, for round 34's
    pass's fork and round 35's lanes: "Opus now, 2 at a time", each lane keeping at most two forks running at once, the
    Fable limit being spent until 2026-11-19 03:00Z: ask before the first launch after that time, or sooner if it no
    longer fits; round 36, Lane 16P-R36B's NIT 15), each with a prompt that points to its brief and to the brief's
    sha256, kept at the launch (round 35, Lane 16P-R35B's MINOR 13). Before a round's launch, take into the frozen text
-   whatever is already known that it gets wrong (an owner's ruling, a merge, a pull that
+   whatever is already known that it gets wrong (an Overtoad's ruling, a merge, a pull that
    changes what a step runs, the orchestrator's own slips found after a freeze; O13's list of pulls is closed, round
    34, Lane 16P-R34B's MINOR 9), by a pass of its own that is frozen in its turn, or, when nothing is known, record
    the check and the reads it rests on in the round's next record (round 35, Lane 16P-R35B's MINOR 12), so that the
-   lanes do not spend the round finding it: the owner's instruction of 2026-11-12 (08:00:11Z, "update document
+   lanes do not spend the round finding it: the Overtoad's instruction of 2026-11-12 (08:00:11Z, "update document
    reviewed in current round before evaluation to avoid a wasted review"), first followed by round 34's pre-launch
-   pass (Phase 16's Consensus record), and since 2026-11-15 the owner's standing instruction for every round
+   pass (Phase 16's Consensus record), and since 2026-11-15 the Overtoad's standing instruction for every round
    (00:11:51Z, "Every round": "Before each launch, the orchestrator folds in what is already known (e.g. its own slips
    found after a freeze) and freezes it first"; round 34, Lane 16P-R34B's MINOR 10). Put every scratch file (the
    lanes', the blob listings, the archive runs') under this worktree's gitignored `tmp/phase16-round<N>/`, never in a
-   session scratchpad under `/tmp` (the owner's directive, 2026-10-26); run the CodeQL fixer with `TMPDIR` set to that
+   session scratchpad under `/tmp` (the Overtoad's directive, 2026-10-26); run the CodeQL fixer with `TMPDIR` set to that
    `tmp/`, since it stages its check in `mktemp -d` (`util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py`'s
    `main()`, `:327` at `5c27a3a6`; round 21, Lane 16P-R21B's MINOR 7); and run the gates with the archived
    `util/ad-hoc/2026-10-26_phase16_orchestrator_*.py` helpers, not re-created ones (round 8, Lanes 16P-R8A and
@@ -221,9 +221,9 @@ filing.
      its pass holding none (`tmp/phase16-round36/orch/r36_pre_gtmp_branch_count.txt`; round 36, Lane 16P-R36B's
      NIT 3), and on the tree round 36's pass froze 1,356 in 182, 1,127 in 35 passes
      (`tmp/phase16-round36/orch/r36_gtmp_branch_count.txt`); each round's pass and probes add more, so recount on the
-     final tree. Until 2026-11-12 this step held #2360 back: the owner's order of 2026-10-26, repeated on 2026-10-27
+     final tree. Until 2026-11-12 this step held #2360 back: the Overtoad's order of 2026-10-26, repeated on 2026-10-27
      and 2026-10-28, was that #2360 merges last, and it was then to regenerate its baseline over this branch's files.
-     The owner replaced that order on 2026-11-12 at 01:44:24Z ("First; I fix it"): #2360's head, `684c9751` when the
+     The Overtoad replaced that order on 2026-11-12 at 01:44:24Z ("First; I fix it"): #2360's head, `684c9751` when the
      question was put (00:36:37Z), could not merge on its own, its five workflow runs of 2026-11-11 20:26:14Z sitting
      queued with no job and three end-to-end tests of its launcher failing on it (`tests/test_claude_interactive.py`).
      Two more commits had come on it by the ruling (`658d1aa1`, a merge of `main`, at 01:07:11Z, and Copilot's
@@ -242,8 +242,8 @@ filing.
      Move them with the next relaunch of the stack") and #2360's PR body, which left their documented defaults in
      `docs/REFERENCE.md` and the cheat sheet with them. So move none of them,
      `util/ad-hoc/e2e_seg17_topology_driver.py:122` and `util/ad-hoc/e2e_w3_params_driver.py:45` among them, whose
-     defaults `docs/REFERENCE.md` gives (`:2148`, `:2268-2269` at `9b1f4db7`), before the owner has ruled where they
-     point, by the menu below, which since the trio's stop of 2026-10-30 the owner can answer with no relaunch, and
+     defaults `docs/REFERENCE.md` gives (`:2148`, `:2268-2269` at `9b1f4db7`), before the Overtoad has ruled where they
+     point, by the menu below, which since the trio's stop of 2026-10-30 the Overtoad can answer with no relaunch, and
      then only as that ruling says (round 16, Lane 16P-R16B; round 21, Lane 16P-R21B's MAJOR 2). Of 34 `util/ad-hoc/`
      scripts at `c77b7be5` that default a path under it, seven of them only when `TMPDIR` is unset, 14 are the undated
      `e2e_*` drivers #2360 left, 11 default a run directory and 23 a results file, log or screenshot directory; #2360
@@ -282,7 +282,7 @@ filing.
      with `f008` among its `--step` names (`:1064` takes a comma-separated list) while the trio or a leg is up,
      whichever canopy it drives: its `f008` step (`:647`) runs `e2e_canopy_leg_restart.bash`, which kills the canopy
      listening on `JUNIPER_E2E_CANOPY_PORT`, the trio's `:8051` unless that is set, whatever `JUNIPER_E2E_CANOPY_URL`
-     names (`:36`, `:50-70`; its two checks, the pid's owner and `main.py` in its command line, pass for the trio's
+     names (`:36`, `:50-70`; its two checks, the pid's Overtoad and `main.py` in its command line, pass for the trio's
      canopy and all four legs), starts canopy again from the canopy primary's `src/` in service mode (`:40-42`, `:96`,
      `:101`), and writes the new pid and log under `JUNIPER_E2E_RUN_DIR` (`:38`, `:110-111`); and never run the
      `apply` or the `revert` of `e2e_m16_glow_instrument.py`, `e2e_f039_rebuild_instrument.py` or
@@ -310,10 +310,10 @@ filing.
      MINOR 1). A relaunch under O13 would also be the one at which the 14 undated drivers' move falls due, which #2360
      left owed: the convention doc's §10, on `main` since its merge, and #2360's PR body's follow-up 2 ("move their
      defaults to the fixed run dir when the live stack is next relaunched", the juniper-ml primary checkout's
-     `tmp/juniper-e2e`), a directory O13's relaunch does not use. The owner had the trio stopped on 2026-10-30 instead
+     `tmp/juniper-e2e`), a directory O13's relaunch does not use. The Overtoad had the trio stopped on 2026-10-30 instead
      (the parent's O13), so no live stack runs where the defaults point (the legs aside, above) and §10's reason for
-     keeping them no longer holds: the owner can rule now, and the options below that name O13's relaunch apply if one
-     is made (round 20, Lane 16P-R20B's MINOR 3). So the owner rules, with O13, where they default:
+     keeping them no longer holds: the Overtoad can rule now, and the options below that name O13's relaunch apply if one
+     is made (round 20, Lane 16P-R20B's MINOR 3). So the Overtoad rules, with O13, where they default:
      `e2e-trio-2026-09-22`, only with item 29's guard-directory rule and this step's outputs rule rewritten to match,
      since, once the trio is relaunched there, a bare `e2e_f039_relaunch_canopy.bash` stops the trio's canopy by its
      guard (`:37`, `:60-73`; round 21, Lane 16P-R21B's NIT 11), `e2e_canopy_leg_restart.bash`,
@@ -333,7 +333,7 @@ filing.
      `util/reap_pytest_orphans.bash:88-89`; round 19, Lane 16P-R19B; round 20, Lanes 16P-R20A and 16P-R20B), its old
      guards gone (the 2026-10-30 `--down` removed them) and item 29, O13 and this step's outputs rule rewritten to
      match; no default, each driver refusing to run until every path it defaults is named; or the old default kept,
-     against the 2026-10-26 rule, with each run naming its own. The session that takes the owner's ruling opens a
+     against the 2026-10-26 rule, with each run naming its own. The session that takes the Overtoad's ruling opens a
      juniper-ml issue for it, none existing, and records the ruling there with #2360's follow-up 2, which #2360 merged
      still owing (who opens it, round 34, Lane 16P-R34B's MINOR 19; round 15, Lane 16P-R15B; round 16, Lane 16P-R16B;
      round 17, Lane 16P-R17B; round 18, Lane 16P-R18B; a search of juniper-ml's issues for #2360 and for `juniper-e2e`
@@ -342,7 +342,7 @@ filing.
      below; while Pre-commit fails, Regression Tests, which needs it, does not start, `ci.yml:183` at `a949d504`),
      until the PR's head carries `main`'s baseline with this branch's files listed (round 34, Lane 16P-R34B's MINOR 4
      and Lane 16P-R34A's NIT 7): never append the allow pragma inside a pass's strings (the pass would no longer
-     replay, and the ledger would carry the comment); the owner ruled on 2026-11-12 at 22:59:33Z to list these files
+     replay, and the ledger would carry the comment); the Overtoad ruled on 2026-11-12 at 22:59:33Z to list these files
      in the baseline, not to rewrite their literals reversibly as G5's were (round 34's pre-launch pass's record, in
      Phase 16's Consensus record). To list them, push and `update-branch` without the baseline (this branch holds no
      such file, absent at `f694a450`, and a copy pushed first would be an add/add conflict with `main`'s), then, on a
@@ -462,7 +462,7 @@ filing.
        before any retry; then compare the branch head's tree with `HEAD`'s
        (`gh api repos/pcalnon/juniper-ml/git/commits/<head> --jq .tree.sha` against `git rev-parse 'HEAD^{tree}'`, one
        call where `:142-151` makes one for each path; equal trees mean every path matches, blob and mode), and only if
-       they differ, compare path by path as `:142-151` does; if no call takes the ledger, ask the owner before any
+       they differ, compare path by path as `:142-151` does; if no call takes the ledger, ask the Overtoad before any
        other route (round 32, Lane 16P-R32B's MINOR 3; any group, the budget and the tree, round 33, Lane 16P-R33B's
        MINOR 3);
      - open the PR with a copy of `reports/e2e-canopy-2026-09-02/drafts/phase16_pr_body_draft.md` as its body (the
@@ -477,7 +477,7 @@ filing.
        `sequential-coalescing-boot` with `git worktree remove` alone, only after copying any work-arc file in its
        ignored `tmp/` or `logs/` to a non-temporary directory, and keeps its branch until O2, and removes the trees
        `…/trees/juniper-canopy-item34`, `-f065`, `-f069` and `-f028` only after copying each one's `logs/` to a
-       non-temporary directory, unless Phase 17's evidence already holds what it needs; the owner's 2026-10-26 `tmp/`
+       non-temporary directory, unless Phase 17's evidence already holds what it needs; the Overtoad's 2026-10-26 `tmp/`
        rulings (retention, and counting scripts that exclude `tmp/` or search only it) are in the Linux host's
        `Juniper/AGENTS.md`, which turing cannot see, and in §1 of
        `notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md`, on `main` since juniper-ml#2360
@@ -495,13 +495,13 @@ filing.
      only in `tests/test_duplicati_scheduled_backup.py`, on "… is tmpfs (RAM-backed)", juniper-ml#2376's fix to that
      fixture (`efab1e08`, 2026-10-28) no longer holds: a run of this PR tests its head merged into `main`'s tip, which
      holds the fix (`ci.yml` runs `push` only on `main` and `develop`, and no checkout sets `ref:`), so read `main`'s
-     latest CI/CD Pipeline run, tell the owner, and change neither the test nor the script here (rounds 12 and 13,
+     latest CI/CD Pipeline run, tell the Overtoad, and change neither the test nor the script here (rounds 12 and 13,
      Lanes 16P-R12A, 16P-R12B and 16P-R13A). List the unresolved review threads, since a CodeQL thread blocks the
      merge
-     (`gh api graphql -f query='query{repository(owner:"pcalnon",name:"juniper-ml"){pullRequest(number:N){reviewThreads(first:100){nodes{isResolved path}}}}}' --jq '[.data.repository.pullRequest.reviewThreads.nodes[]|select(.isResolved|not)]'`);
+     (`gh api graphql -f query='query{repository(Overtoad:"pcalnon",name:"juniper-ml"){pullRequest(number:N){reviewThreads(first:100){nodes{isResolved path}}}}}' --jq '[.data.repository.pullRequest.reviewThreads.nodes[]|select(.isResolved|not)]'`);
      and check `auto_merge` (`gh pr view N` with `--json autoMergeRequest`, the same `--repo` and
      `--jq '.autoMergeRequest|{mergeMethod,enabledAt}'`, which prints no email address; round 19, Lane 16P-R19B).
-   - Ask the owner, then run `python3 util/safe_merge.py --pr N --execute` and read its `MERGED` line.
+   - Ask the Overtoad, then run `python3 util/safe_merge.py --pr N --execute` and read its `MERGED` line.
    - **Then message turing's Phase 17 session** again, the same way (it asked for the open and the merge). Send the
      PR number, the merge sha, the highest item (37), the triage line, this file's name, O18, and that h1021's
      RENUMBERED note and item 9 and the parent's A2 are now on `main`. Then update the auto-memory arc entry and its
@@ -521,11 +521,11 @@ filing.
      (round 7, Lane 16P-R7B).
    - **juniper-ml:** the worktree `agile-napping-popcorn`, once its staged copies are confirmed to be what #2196
      merged and any work-arc file in its ignored `tmp/` or `logs/` is copied to a non-temporary directory (where and
-     how: the parent's A9; the owner's ruling of 2026-10-26) (round 11, Lane 16P-R11B), with
+     how: the parent's A9; the Overtoad's ruling of 2026-10-26) (round 11, Lane 16P-R11B), with
      `git worktree remove --force` (without it the command refuses the staged tree; it also deletes the untracked and
      ignored files, hence the copy of its ignored `tmp/` and `logs/` first, after a check that no other untracked
      file holds work an arc still needs (round 13, Lane 16P-R13B); the tree is not locked, so one `--force` suffices)
-     (round 12, Lanes 16P-R12A and 16P-R12B), from the main checkout by a session started there, or by the owner (its
+     (round 12, Lanes 16P-R12A and 16P-R12B), from the main checkout by a session started there, or by the Overtoad (its
      branch's tip, `0174c3dd`, is an ancestor of `f694a450`, so deleting the branch loses no commit).
    - **Branch:** the local branch `docs/canopy-e2e-phase12`. Delete it with `git branch -D` once it is checked equal
      to `provenance/canopy-e2e-phase12-local-2026-10-10` (`1c38266a`), never through the procedure, whose Step 2
@@ -539,10 +539,10 @@ filing.
      doc still cites a `ceiling-test` measurement (its §4.7); rounds 11 and 12, Lanes 16P-R11B, 16P-R12A and 16P-R12B;
      #2360's merge, round 34's pre-launch pass) is no longer used by this or any other work arc and no longer needed
      for documentation or reference, and has been archived in a non-temporary directory where needed: archiving the
-     `.py` probes alone does not meet it (the owner's ruling of 2026-10-26; `git worktree remove` deletes ignored
+     `.py` probes alone does not meet it (the Overtoad's ruling of 2026-10-26; `git worktree remove` deletes ignored
      files) (round 10, Lanes 16P-R10A and 16P-R10B). Then remove it with `git worktree remove` alone, run from the main
      checkout by a session
-     started there, or by the owner: a session isolated in this worktree cannot. Keep its branch
+     started there, or by the Overtoad: a session isolated in this worktree cannot. Keep its branch
      `docs/canopy-e2e-phase16`:
      its local freeze commits (`3050eaec`, `486e05ba` and each later round's) are on no remote, Phase 16's Consensus
      record cites them, and each round's pass replays from them. Do not run the procedure's Step 10 or
@@ -561,7 +561,7 @@ filing.
      `JUNIPER_EXP_RUN_ROOT` names that root, or is unset with `HOME` set, reads it; one under `/tmp/juniper-e2e` aged
      out, was read only by a run whose run directory resolved there, and is deleted by a stack `--down` whose run
      directory is `/tmp/juniper-e2e` (`util/isolated_stack.bash:608`; round 13, Lane 16P-R13B). The legs still log to
-     `/tmp/juniper-e2e/canopy-<port>.log` (the launcher's `:64`), which the owner's directive of 2026-10-26 forbids.
+     `/tmp/juniper-e2e/canopy-<port>.log` (the launcher's `:64`), which the Overtoad's directive of 2026-10-26 forbids.
      Restart a leg before item 35 uses it, serving its worktree, with the commands below run from a juniper-ml
      checkout's root: first `test -e /tmp/juniper-e2e/canopy-<port>.log`, and if it fails (the demo legs' logs went on
      2026-11-12, each such leg's `/proc/<pid>/fd/1` now reading `… (deleted)`, so that route is theirs; below; round
@@ -598,7 +598,7 @@ filing.
      `{"status": "stopped"}`, or 409 when the stop is refused (canopy's `src/main.py:3794-3812` at `25c5c887`), and,
      sent without `X-API-Key` as above, succeeds only while the leg has no API key configured
      (`src/security.py:589-591`) (round 12, Lane 16P-R12B). A restarted leg is a new process (item 35). Stopping a leg
-     only once its drives are done keeps its log under `/tmp` while they run, which needs the owner's leave (O13 asks
+     only once its drives are done keeps its log under `/tmp` while they run, which needs the Overtoad's leave (O13 asks
      it). The copy is owed at each leg's last stop too, and for the two demo legs, whose logs were last written on
      2026-10-27 (`:8058` at 12:33:36Z, `:8059` at 13:53:01Z), it was made early, on 2026-11-01 at 18:10:24Z, to
      `canopy-<port>.2026-10-10-stdout.log` in their guard directory, each checked with `cmp -s` (round 21), since
@@ -650,7 +650,7 @@ filing.
      (`:161`) and held neither protection key, so a run of the reaper would have killed it until its guard was
      written (round 5, Lane 16P-R5B). From 2026-10-26 19:26:55Z guard files held its three listeners' pids,
      `~/.local/state/juniper-experiments/e2e-trio-2026-09-22/juniper-{data,cascor,canopy}.pid` (2856834, 2857489 and
-     2858037), and the reaper's dry run protected the cascor (round 8, Lanes 16P-R8A and 16P-R8B), until the owner's
+     2858037), and the reaper's dry run protected the cascor (round 8, Lanes 16P-R8A and 16P-R8B), until the Overtoad's
      stop on 2026-10-30, whose `--down` removed them (the parent's O13; round 20, Lane 16P-R20B's MAJOR 2).
    - **Nothing may reap unless each live server's guard holds its current pid.** Unguarded, the four legs are
      reapable on the same terms as the trio's cascor: each runs `JuniperCanopy1`'s python (the launcher's `:113`),
@@ -660,7 +660,7 @@ filing.
      set, reads it, and nothing ages it. A file under `/tmp/juniper-e2e` protects, at `f694a450`, only a run whose run
      directory resolves there (`:89`; on `main`, since juniper-ml#2360 merged on 2026-11-12, every run reads it, as a
      legacy root, the reaper's `:112` there; round 34's pre-launch pass), and only until ten days after it was last
-     read or written, and the owner's directive of 2026-10-26 forbids writing one. Since 2026-10-26 19:26:55Z each leg
+     read or written, and the Overtoad's directive of 2026-10-26 forbids writing one. Since 2026-10-26 19:26:55Z each leg
      is guarded, and the cascor was until the trio's stop on 2026-10-30 (the two bullets above), which meets the
      rule's end. Before any run of the reaper or of its callers, check, in the environment the run will have (its
      roots come from `JUNIPER_EXP_RUN_ROOT`, `HOME`, `JUNIPER_E2E_RUN_DIR` and `TMPDIR`, `:88-89`, and, in `main`'s
@@ -684,7 +684,7 @@ filing.
      default, `:27`, `:84`) and `util/ad-hoc/e2e_canopy_leg_restart.bash` (it stops the `:8051` listener by default,
      `:36`, `:50-70`, and `util/ad-hoc/e2e_p1wave_redrive.py`'s `f008` step runs it, alone or in a `--step` list,
      `:647`, `:1064`; rounds 17 and 18, Lanes 16P-R17B, 16P-R18A and 16P-R18B); and point no other stack tool's run
-     directory at a guard directory (the owner's `--down` and `--up` of the trio below, and a leg's `down` and `up`
+     directory at a guard directory (the Overtoad's `--down` and `--up` of the trio below, and a leg's `down` and `up`
      with `CANOPY_VERIFY_RUN_DIR` set to `e2e-legs-2026-10-10` as the Legs bullet gives, are the two exceptions;
      rounds 13 and 14, Lanes 16P-R13A, 16P-R13B and 16P-R14B), where `util/ad-hoc/2026-09-08_cascor_leg_swap.bash` and
      `util/ad-hoc/e2e_f039_relaunch_canopy.bash` kill the pid they find; and never run the latter while the trio or a
@@ -695,15 +695,15 @@ filing.
      `RUN_DIR` names, it starts a canopy from `CANOPY_SRC_DIR`, by default the canopy primary's `src/`, on the trio's
      ports, free since its stop, unless others are named (`:36`, `:39-41`, `:76`), so it would hold the one a relaunch
      needs (round 18, Lane 16P-R18B; round 19, Lane 16P-R19B; round 20, Lane 16P-R20B's MINOR 1). Guard every process
-     item 35 starts the same way before any reaper run. The trio's restart is the owner's (O13) and waits for P3-05
-     and for the probe record of the owner's ruling of 2026-11-13 (O13), its `--up` run with no Sentry DSN set for any
+     item 35 starts the same way before any reaper run. The trio's restart is the Overtoad's (O13) and waits for P3-05
+     and for the probe record of the Overtoad's ruling of 2026-11-13 (O13), its `--up` run with no Sentry DSN set for any
      of the three services (round 36, Lane 16P-R36B's MINOR 6), and so is the stop of a restarted trio, each with its
      two pid stops below (a listener `ss -ltnpH` still shows on a held port after `--down`, and one of the three old
      pids or cascor's two noted children still alive a minute after it; round 17, Lanes 16P-R17A and 16P-R17B), and
      only by `util/isolated_stack.bash --down` and `--up` on its default ports, the recurrence port aside, whose port
      kills reach only the stack's four ports, the trio's 8051, 8202 and 8101 and its optional recurrence leg's port,
      8211 unless `JUNIPER_E2E_RECURRENCE_PORT` names another (round 14, Lane 16P-R14B), where `--down` signals only a
-     pid `ss -ltnpH` shows, so one of the owner's own, and leaves a root-owned listener such as juniper-deploy's
+     pid `ss -ltnpH` shows, so one of the Overtoad's own, and leaves a root-owned listener such as juniper-deploy's
      docker-proxy, whose pid `ss` does not show (`:213-224`, `:531-542`, `:596-602`): check `ss -ltnpH` for `:8211`
      first (`:556-557`), and if it shows a pid, set `JUNIPER_E2E_RECURRENCE_PORT` to a port `ss -ltnH` shows free
      (`:105`) on both commands, and if it shows a listener with no pid, `--down` leaves it and an `--up` given
@@ -716,7 +716,7 @@ filing.
      `git diff --quiet 187e3258 -- util/isolated_stack.bash util/juniper_repo_tmp.bash`, exit 0; from a
      worktree-isolated session, which may not run git there, `git show` of each into its own `tmp/` and `cmp -s` of
      each copy with the checkout's file); if either differs, run neither command until the new blob's lines are mapped
-     or the owner rules (round 35, Lane 16P-R35B's NIT 13), since this step cites `f694a450`'s lines, which the
+     or the Overtoad rules (round 35, Lane 16P-R35B's NIT 13), since this step cites `f694a450`'s lines, which the
      ledger's Phase 16 maps to that blob's ("Who, and from what"); and, if `--up` is given `--with-recurrence`, its
      `util/recurrence_env_preflight.bash` the same way (`:112`, `:322-323`; one blob, `c8ca12dd`, at `f694a450` and
      `187e3258`; round 34, Lane 16P-R34B's MAJOR 1) (round 31, Lane 16P-R31B's MINOR 1;
@@ -749,11 +749,11 @@ filing.
      and still pass `cmp -s` (round 13, Lane 16P-R13B; round 14, Lane 16P-R14B); never by `util/kill_all_pythons.bash`
      (`sudo kill -9` on every `python`, `:4`, the legs among them) or `util/ad-hoc/e2e_f037_ab_premerge_leg.bash down`
      (it kills the `:8052` leg) (rounds 5 to 11, Lanes 16P-R5B, 16P-R6A, 16P-R6B, 16P-R7A, 16P-R7B, 16P-R8A, 16P-R8B,
-     16P-R9B, 16P-R10A, 16P-R10B and 16P-R11B). The owner's stop of 2026-10-30 was made so at 08:25:52Z, with `:8211`
+     16P-R9B, 16P-R10A, 16P-R10B and 16P-R11B). The Overtoad's stop of 2026-10-30 was made so at 08:25:52Z, with `:8211`
      free and every old pid gone by 08:26:12Z, so neither pid stop was needed; its data log was read through
      `/proc/2856834/fd/1` before it, and its cascor and canopy logs copied after it and checked with `cmp`, all three
      to the juniper-ml primary checkout's `tmp/2026-10-30-trio-stop/`, with a `MANIFEST.tsv` of their sizes and
-     sha256: keep them under the owner's retention ruling of 2026-10-26: until they are no longer needed, no work arc
+     sha256: keep them under the Overtoad's retention ruling of 2026-10-26: until they are no longer needed, no work arc
      uses them, the arc that made them included, they are no longer needed for documentation or reference (the
      parent's O13 names the records that cite them), and, where they need archiving, they have been archived in an
      appropriate non-temporary directory (the parent's O13; round 20, Lanes 16P-R20A and 16P-R20B; round 21, Lane
@@ -775,7 +775,7 @@ filing.
      restarted leg is a new process, item 29), or `main` and a pre-#731 tree, every leg on dash 4.x: any tree before
      canopy#760 has a floor that admits dash 3.x, which is inert
      (F-CANOPY-069). The service-mode legs `:8052` and `:8053` read the trio's cascor `:8202` and data `:8101`, which
-     have had no listener since the owner's stop of 2026-10-30 (the parent's O13): they serve with neither, logging
+     have had no listener since the Overtoad's stop of 2026-10-30 (the parent's O13): they serve with neither, logging
      each refused reconnect to `:8202`, a restart by item 29's recipe points them at the same ports (the launcher's
      `:77-78`), and none of their drives now compares with 2026-10-10. Fix before each run whether the drive needs
      cascor or juniper-data. If it does, run it on legs started for it from the same worktrees against a stack of
@@ -805,7 +805,7 @@ filing.
      answers proves only the modules it loaded, and a relaunched data service writes a created dataset into its store
      under its run directory (`util/isolated_stack.bash:378`), a write the parent's § Context A4 forbids a leg (round
      20, Lane 16P-R20B's MAJOR 3). Start every new leg or service with its run directory under the experiment root,
-     never under `/tmp` (the owner's directive, 2026-10-26), and with `TMPDIR` an existing directory it can write,
+     never under `/tmp` (the Overtoad's directive, 2026-10-26), and with `TMPDIR` an existing directory it can write,
      outside `/tmp` and `/var/tmp`, of at most 75 characters (item 29; a cascor's forkserver and a data venv's builds
      follow it) (rounds 7, 8 and 10, Lanes 16P-R7B, 16P-R8A, 16P-R8B and 16P-R10B).
    - **What to drive:**
@@ -831,7 +831,7 @@ filing.
    - Item 28's leg-stop recipe: stop a leg 10 s with a page open, and time the first applied answer.
 5. **Item 36:** canopy's text, in the next canopy release. That covers the "5-10 s" claims, the manual's cadences, the
    status dot and the contract, and canopy#731's account of the selection path if item 35 bears it out.
-6. **Item 37 and O18, the owner's.**
+6. **Item 37 and O18, the Overtoad's.**
    - F-CANOPY-070: item 3's reach of F-CANOPY-004's contract first, then ACCEPT, or a faster recovery.
    - F-CANOPY-019, by the source at `afed03f0`: the dialog shows one dataset and Confirm applies the staged one,
      even after §5.6.1 point 4's swap, and an edit silently drops the staged dataset. canopy#776 (2026-10-27) has
@@ -839,18 +839,18 @@ filing.
      4's premise but drops the staged dataset with no word of it, as an edit does (item 37; rounds 13 and 14, Lanes
      16P-R13B and 16P-R14B). A fix leaves point 4's ruling standing; an acceptance re-opens
      point 4's question, "does model-primary-by-clearing bind this site too?".
-7. **O13's narrowing in the consolidated plan, its arc's: done on 2026-11-06.** The owner's answer of 2026-11-06 at
+7. **O13's narrowing in the consolidated plan, its arc's: done on 2026-11-06.** The Overtoad's answer of 2026-11-06 at
    09:40:25Z keeps who pulls the canopy primary open and asks that the plan's next version narrow its O13 wording to
    the four primaries. That version, v1.15.12 (juniper-ml#2467), merged at 12:54:35Z without the narrowing. As the
-   owner chose at 13:17:53Z, the session that wrote round 28's pass sent the answer by SendMessage at 13:18:10Z to the
-   plan's arc, session `recurrence-equities-0-8-1-published-owner-rulings-recorded-ml-floor-next`
+   Overtoad chose at 13:17:53Z, the session that wrote round 28's pass sent the answer by SendMessage at 13:18:10Z to the
+   plan's arc, session `recurrence-equities-0-8-1-published-Overtoad-rulings-recorded-ml-floor-next`
    (`61859b4a-13c4-4a05-a074-9e8f8e659d96`). That session acknowledged at 13:18:49Z that v1.15.13 would narrow the
    plan's `:614`, `:828` and `:1076` (at `87181fed`) to cascor, data, data-client and recurrence, said that who may
    pull the canopy primary stays open under O13, and cited the answer; v1.15.13, juniper-ml#2498, opened at 14:08:12Z,
    merged at 14:34:19Z (`2fa15d25`) with those three places narrowed (`:615`, `:836` and `:1085` there) and the canopy
    primary kept open. The branch changes nothing in the plan, and nothing in this step remains (the parent's O13;
    round 28, Lane 16P-R28B's MAJOR 1 and Lane 16P-R28A's MINOR 2; round 29, Lane 16P-R29B's MAJOR 1).
-8. Then the parent's items 5 and 7, and the owner batch.
+8. Then the parent's items 5 and 7, and the Overtoad batch.
 
 **Key context and traps:**
 
@@ -956,7 +956,7 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   and `95ce8190` from 20:48:58Z and 20:49:35Z, each a `pull origin: Fast-forward` in its reflog, made while the trio
   ran and before round 16's freeze, with no actor recorded (juniper-ml#2386 records the cascor one); the trio's canopy
   and cascor served the modules they imported on 2026-09-22 (`9bffaba1`, `05c13d5`; the ledger's Phase 7) until the
-  owner had the trio stopped on 2026-10-30 at 08:25:52Z (the parent's O13), and a restart under O13 would load the
+  Overtoad had the trio stopped on 2026-10-30 at 08:25:52Z (the parent's O13), and a restart under O13 would load the
   pulled code. All three primaries were pulled again at 2026-10-30 18:18:33–34Z, after the stop, with no actor
   recorded: canopy to `18a49c85` (CI, the CHANGELOG, `util/memory_budget_check.py` and two tests under `src/tests/`),
   cascor to `d042de23` and data to `95163c47` (CI, documentation, tests and tools: nothing in cascor's `src/` outside
@@ -996,11 +996,11 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   files under `src/` outside `src/tests/`, data-client to `27b5f2f5`, nothing in `juniper_data_client/`, data to
   `706f14a2` and cascor to `f97ea0c5`, nothing in `juniper_data/` or cascor's `src/` outside their tests (round 36,
   Lane 16P-R36B's MINOR 7); any later session's pull of cascor's, data's, data-client's or recurrence's primary
-  follows the owner's ruling of 2026-11-01 in the parent's O13, guarded session pulls ("session's", round 36, Lane
+  follows the Overtoad's ruling of 2026-11-01 in the parent's O13, guarded session pulls ("session's", round 36, Lane
   16P-R36B's NIT 14), and a session moves the juniper-ml primary only by a fast-forward to `origin/main` under the
   same guards, while it is on `main` and clean, recording the pull, its time and its from and to commits, and never
-  switches its branch, the owner's own moves staying free (the owner's ruling of 2026-11-13, the parent's O13; round
-  34, the owner's ruling; its words, round 35, Lane 16P-R35B's NIT 14), and who pulls the canopy primary stays O13's
+  switches its branch, the Overtoad's own moves staying free (the Overtoad's ruling of 2026-11-13, the parent's O13; round
+  34, the Overtoad's ruling; its words, round 35, Lane 16P-R35B's NIT 14), and who pulls the canopy primary stays O13's
   (rounds 13, 14, 16 and 17, Lanes 16P-R13B, 16P-R14A, 16P-R14B, 16P-R16A, 16P-R16B, 16P-R17A and 16P-R17B; round 20,
   Lanes 16P-R20A and 16P-R20B; round 25, Lane 16P-R25B's MAJOR 1). The two 2026-10-10 verify worktrees remain.
 
@@ -1057,7 +1057,7 @@ git -C /home/pcalnon/Development/python/Juniper/juniper-canopy worktree list | g
   - the RENUMBERED note and item 9 on `HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md`;
   - in `HANDOFF_2026-10-03_canopy-consolidated.md`: the Lane A pointer, P6, A4's Apply trigger and leg line, the Lane
     A traps' fixture line and `auto_merge` check, O18, O2, O13, C6's bracket, its Remaining and its later pulls, the
-    owner batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A1's note on
+    Overtoad batch's header, the goal statement's O1–O18 and Lane A queue, the Documents of record, A1's note on
     `util/ad-hoc/2026-09-23_a_n2_stack.bash`, A2's landing lines, A9's copy-first step, its canopy procedure's steps
     and its holds, C1's copy-first step, the verification block's triage comment, its trio comment and its C1 comment
     (round 13, Lane 16P-R13B; round 20), the f054 row of its Dispositioned / closed items table, and in § Context A6

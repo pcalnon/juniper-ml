@@ -1,10 +1,10 @@
-# HANDOFF 2026-11-15 — P2 canopy Lane A (the Linux host): round 34's reports in on `1e5ac104` (Lane 16P-R34A SOUND-WITH-FIXES, 2 MAJORs, 13 MINORs, 34 NITs; Lane 16P-R34B SOUND-WITH-FIXES, 3 MAJORs, 18 MINORs, its NITs; four MAJORs distinct), archived with 194 probes; round 34 changes owed actions, so its pass next, then round 35, both on Opus now, two agents at a time (the owner's ruling of 2026-11-15, Fable being spent until 2026-11-19 03:00Z), then land Phase 16
+# HANDOFF 2026-11-15 — P2 canopy Lane A (the Linux host): round 34's reports in on `1e5ac104` (Lane 16P-R34A SOUND-WITH-FIXES, 2 MAJORs, 13 MINORs, 34 NITs; Lane 16P-R34B SOUND-WITH-FIXES, 3 MAJORs, 18 MINORs, its NITs; four MAJORs distinct), archived with 194 probes; round 34 changes owed actions, so its pass next, then round 35, both on Opus now, two agents at a time (the Overtoad's ruling of 2026-11-15, Fable being spent until 2026-11-19 03:00Z), then land Phase 16
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
 > `65eabfc3-50d8-4a10-a3b1-0b23e835308c` wrote and froze round 34's pass from this file on 2026-11-15
 > (`util/ad-hoc/2026-11-15_phase16_ledger_round34_corrections.py`; round 34's record, in Phase 16's Consensus record
-> of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`), its fork on Opus by the owner's ruling of
+> of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`), its fork on Opus by the Overtoad's ruling of
 > 00:11:51Z. Its file's time is 00:13:48Z. Its line numbers of tracked files are `1e5ac104`'s;
 > `o/r34_pre_build_pass.py:53` is a line of a scratch tool as that file then stood (`:60`, its `return` line, since
 > this session edited it), its `:29` and `:73` are lines of two of round 34's lane probes as the G5 tool read them,
@@ -23,12 +23,12 @@
 **Written**: 2026-11-15 about 00:10Z (2026-11-14 in America/Chicago) by session
 `0fe90bb3-5635-4b42-81fb-6ee70b9a9ea8`, in juniper-ml worktree `.claude/worktrees/distributed-giggling-clarke` on the
 Linux host (started in `transient-honking-wind`; entered here by `EnterWorktree` on 2026-11-14 at about 23:44Z). The
-owner named `HANDOFF_2026-11-12_canopy-phase16-round33-frozen-round34-relaunch-next.md` (on `main`, SUPERSEDED); the
+Overtoad named `HANDOFF_2026-11-12_canopy-phase16-round33-frozen-round34-relaunch-next.md` (on `main`, SUPERSEDED); the
 session followed its successor, `HANDOFF_2026-11-13_canopy-phase16-round34-prelaunch-frozen-relaunched-reports-next.md`
 (h1113, untracked here), whose step 3, the archive, it did. Times are UTC.
 **Scope**: Phase 16's consensus rounds and its landing.
 **Merge approval**: granted in this session's task prompt ("merge approval granted", 2026-11-14). It does not carry
-across sessions: confirm with the owner before the first merge.
+across sessions: confirm with the Overtoad before the first merge.
 **This file** is untracked in the worktree, like h1113. Both take a SUPERSEDED banner at round 34's freeze and join the
 branch then. Never open a PR to `main` for a round handoff (h1113's step 5).
 
@@ -42,7 +42,7 @@ pass, which must change owed actions (four distinct MAJORs, all in h1025,
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`),
 so round 35 follows it by the procedure's rule; keep going while a round changes a number, a disposition or an owed
 action, applying what is already known before each launch; then land Phase 16 by h1025's Remaining step 1.
-The owner ruled on 2026-11-15 at 00:11:51Z (session `0fe90bb3`'s transcript, line 1617), the account's weekly Fable
+The Overtoad ruled on 2026-11-15 at 00:11:51Z (session `0fe90bb3`'s transcript, line 1617), the account's weekly Fable
 limit being spent until 2026-11-19 03:00Z (sessions `db29e0f6`, line 356, and `bd3400f6`, line 448): the pass's fork
 and round 35's lanes run on Opus now, two agents at a time ("Opus now, 2 at a time"; tell each lane to keep at most
 two forks running at once); every round takes a pre-launch pass ("Every round", Lane 16P-R34B's MINOR 10); and the
@@ -58,14 +58,14 @@ pre-launch pass's record (the last entry of Phase 16's Consensus record in
 `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`) and the archive record's Round 33 section (the
 end of `reports/e2e-canopy-2026-09-02/phase16-port/probe_archive_runs.md`), the form for round 34's. Since the freeze,
 the trio primaries were pulled (2026-11-13 09:49:59Z to 09:50:09Z, after O13's list closed; no session's tool call
-made them) and the owner ruled the two O13 questions another arc held open (session `218ff61e`, below): the pass
+made them) and the Overtoad ruled the two O13 questions another arc held open (session `218ff61e`, below): the pass
 takes both.
 
 ## Steps
 
 1. **Verify** (commands below), and check with `ListAgents` that no other live session works in this worktree.
-2. **The owner's three rulings of 2026-11-15 00:11:51Z** (goal statement) are taken: the pass carries them (h1025's
-   round recipe states the pre-launch pass as the owner's standing instruction for every round; round 34's record
+2. **The Overtoad's three rulings of 2026-11-15 00:11:51Z** (goal statement) are taken: the pass carries them (h1025's
+   round recipe states the pre-launch pass as the Overtoad's standing instruction for every round; round 34's record
    notes the banner's slip). Re-run the ask sweeps (`o/r34_ask_sweep.py 2026-10-25` and `2026-11-07 ""`) for any later
    answer before writing a question "open".
 3. **Round 34's pass**, as round 33's was (h1113's step 4 and the round-33 reports-in handoff's form):
@@ -87,9 +87,9 @@ takes both.
    - banners: h1113 and this file SUPERSEDED, both joining the branch at the freeze;
    - write the inline-commands list after the freeze, before the next launch.
 4. **Round 35**: rebuild the briefs on round 34's freeze (`o/r34_build_common_brief.py` moved to round 35, the since
-   section rewritten), launch on the owner's model, archive, and pass if it changes anything.
+   section rewritten), launch on the Overtoad's model, archive, and pass if it changes anything.
 5. **Land** by h1025's Remaining step 1, its G-TMP step ending in a signed commit of `main`'s baseline with this
-   branch's files listed (the owner's ruling of 2026-11-12 22:59:33Z), as the pass corrects it (Lane 16P-R34B's
+   branch's files listed (the Overtoad's ruling of 2026-11-12 22:59:33Z), as the pass corrects it (Lane 16P-R34B's
    MAJOR 3, MINORs 4 and 5).
 
 ## Round 34's findings: why a pass, and the reconciler's open calls
@@ -120,7 +120,7 @@ MINORs, by class (each lane gives its text; take all unless noted):
 - **The record's account of the pre-launch pass**: "each change … checked by the orchestrator's fork" over-claims
   (A2 = B12; B's text is fuller, naming the fills); "stored no body" (A3); the flagged calls omit the `worktree add -b`
   (A4 = B's NIT); the gloss of "Extend, then close" (B8 = A's NIT 12); line 1265 (B11, A's Could-not-check): it is the
-  side agent's note on gate G-TMP matching `<name>/tmp/…` paths, which reached session `07e7105d` with the owner's
+  side agent's note on gate G-TMP matching `<name>/tmp/…` paths, which reached session `07e7105d` with the Overtoad's
   "usage credit issue resolved. continue work" (`tmp/phase16-round34/orch/r34_relaunch_launch_record.md`); no ruling.
 - **h1025's G-TMP step and landing**: the PR fails G-TMP from its first run and the ordered list lacks the baseline's
   commit (B4); the regeneration needs a checkout of the PR's head, a push command and a PATCH of the PR body (B5);
@@ -137,8 +137,8 @@ MINORs, by class (each lane gives its text; take all unless noted):
 - **Round 33's texts**: two window cites dated to `36ef1019` that are `1067347f`'s (A9); the G-TMP lines' reason,
   overtaken by #2360 merging first (A11, one "Recorded, not changed" line); the round-33 reports-in handoff's banner
   (A12 `main`'s fifth move, A13 "wrong when written"); the sweep correction (B15).
-- **Ruled by the owner on 2026-11-15** (00:11:51Z): every round takes a pre-launch pass (B10: so h1025 keeps it as an
-  order, stated as the owner's standing instruction, not B's "may" text); the banner on `main` is corrected by a note
+- **Ruled by the Overtoad on 2026-11-15** (00:11:51Z): every round takes a pre-launch pass (B10: so h1025 keeps it as an
+  order, stated as the Overtoad's standing instruction, not B's "may" text); the banner on `main` is corrected by a note
   in round 34's record (A8; no PR on `main`).
 
 NITs: Lane 16P-R34A's 34 and Lane 16P-R34B's list; most are wording, several overlap (the count at `1e5ac104` is 1,218
@@ -190,7 +190,7 @@ juniper-ml primary pulled after O13's close (nothing owed for the list).
   `16f2512b`, `13695754…` and `372c6ce1…`), `--root .`: 13 lines in 6 probes (`r34_gtmp_lanes_after.txt`): docstring
   and placeholder-root paths, two `split("/tmp/")` lines in a classifier, and lane `b`'s `u_legs_state` (a `stat`-only
   `RUN = Path("/tmp/juniper-e2e")` and three docstring lines), left as archived: this branch's files are listed in
-  `main`'s baseline at the landing (the owner's ruling of 2026-11-12 22:59:33Z).
+  `main`'s baseline at the landing (the Overtoad's ruling of 2026-11-12 22:59:33Z).
 - **Scans:** `detect-private-key` passed on the 194 (`r34_detect_private_key{,_run}.txt`); the four `reports/` files
   hold none of the pinned v6.0.0 hook's ten markers whole (`r34_marker_scan_reports.txt`); the 199 new files (the 194,
   the report archive, the three briefs and h1113) hold no email or secret shape (`r34_email_secret_scan_archive.txt`).
@@ -204,23 +204,23 @@ juniper-ml primary pulled after O13's close (nothing owed for the list).
   list takes none, but every present-tense statement of those heads (C6, item 37, h1025's Git state and its "a restart
   under O13 would load them") must be bounded by its read; Lane 16P-R34B's MINOR 9 text already allows for it. No
   session's tool call made them (`o/r34_pull_actor.py` over 09:45Z to 10:16Z: three unrelated hits in 23 transcripts;
-  `orch/pass_facts/r34_pull_actor_1113_0945_archive0fe9.txt`). Session `1b4fec84` asked the owner on 2026-11-14
+  `orch/pass_facts/r34_pull_actor_1113_0945_archive0fe9.txt`). Session `1b4fec84` asked the Overtoad on 2026-11-14
   (22:59Z, 23:37Z) for the versions of the juniper-cascor and juniper-canopy releases it is to cut from those very
-  commits (`66b39a5c`, `55ac2168`), under an owner's ruling of 2026-11-13.
+  commits (`66b39a5c`, `55ac2168`), under an Overtoad's ruling of 2026-11-13.
 - **The juniper-ml primary**, on `feat/backup-phase-d-acceptance-probe-and-finish-tool` since 2026-11-13 01:24:59Z,
   was pulled on that branch at 09:52:04Z and 10:02:42Z (pulls of a branch, not of `main`), checked out to `main` at
   10:03:32Z and pulled there at 10:03:40Z and 10:14:22Z (`pull --tags origin main`), with no session's tool call in the
-  window above, so by every sign the owner's, the last after the "Guarded session pulls" ruling (10:10:51Z, below);
+  window above, so by every sign the Overtoad's, the last after the "Guarded session pulls" ruling (10:10:51Z, below);
   then four times on 2026-11-14 (04:40:26Z to 09:52:35Z, to `4a786c81`), their actors not probed. juniper-harcot was
   pulled at 2026-11-14 09:52:31Z.
-- **The owner's rulings of 2026-11-13** in session `218ff61e` (its round 2), O13's "two questions another arc holds
+- **The Overtoad's rulings of 2026-11-13** in session `218ff61e` (its round 2), O13's "two questions another arc holds
   open": the trio restart's test gate, "Probe per environment" (02:40:52Z, line 1777: after the three environments
   are upgraded, a session re-runs the probe in each and records it, and the restart proceeds on that record, on P3-05,
   with blank Sentry DSNs); and who may move the juniper-ml primary, "Guarded session pulls (Recommended)" (10:10:51Z,
   line 1808: O13's rule extended to juniper-ml, a session may fast-forward it to `origin/main` only when it is on
   `main` and clean, after checking listening ports, process working directories and run directories' pid files show
-  no live stack imports it, and records the pull; sessions never switch its branch; the owner's own moves stay free).
-  The pass takes both into O13 and h1025's owner questions.
+  no live stack imports it, and records the pull; sessions never switch its branch; the Overtoad's own moves stay free).
+  The pass takes both into O13 and h1025's Overtoad questions.
 - **`main`** is `16f2512b` (juniper-ml#2566, 2026-11-14 23:10:06Z), 150 first-parent commits past `f694a450`; its
   G-TMP checker and baseline are the blobs above. 30 open PRs; no PR or remote branch for Phase 16.
 - **The four legs** listen (`:8052` 2902773, `:8053` 2913427, `:8058` 2913613, `:8059` 2913899); `:8051`, `:8101`,
@@ -228,7 +228,7 @@ juniper-ml primary pulled after O13's close (nothing owed for the list).
 
 ## Key context and traps
 
-- **Opus, two agents at a time** (the owner's ruling, Fable being spent until 2026-11-19 03:00Z). Lane 16P-R34A used
+- **Opus, two agents at a time** (the Overtoad's ruling, Fable being spent until 2026-11-19 03:00Z). Lane 16P-R34A used
   twelve forks (937 MB of scratch) and Lane 16P-R34B five at once; an agent that finished used 0.48M to 0.66M tokens
   (session `bd3400f6`'s question). Round 35's briefs must say both: the model, and at most two forks at once.
 - **Session transcripts move at their session's exit**: session `07e7105d`'s now stands under the primary's slug
@@ -240,12 +240,12 @@ juniper-ml primary pulled after O13's close (nothing owed for the list).
   `$(…)` with git: read other repositories' reflogs with `o/r34_head_reflogs.py` (as files).
 - **MEMORY.md** edits: narrow replacements only; another session may edit it in the same minute.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **Ruled 2026-11-15, no longer open**: the model (Opus now, two at a time), the pre-launch pass (every round) and
   the banner on `main` (a note in round 34's record).
 - **The drivers' defaults menu** (h1025's G-TMP step): its ruling goes to a follow-up issue (B19 asks who opens it).
-- **O13's standing parts**, less the two the owner ruled on 2026-11-13 (above): the trio's restart itself (P3-05),
+- **O13's standing parts**, less the two the Overtoad ruled on 2026-11-13 (above): the trio's restart itself (P3-05),
   who made the pulls, who may pull the canopy primary, and the four legs' leave.
 - **Gate G-TMP's placeholder pattern** (`<repo>/tmp/x`): not this arc's.
 

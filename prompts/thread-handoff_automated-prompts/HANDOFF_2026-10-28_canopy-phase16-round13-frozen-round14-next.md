@@ -8,11 +8,11 @@
 > G-TMP step and item 29): its step 5's order, since #2360's armed auto-merge lands the first head whose required
 > checks pass, so the regenerated baseline goes last, after the figures and the **Last Updated** date; its "add the
 > two named stale defaults, or record them as owed", since #2360's convention doc §10 keeps the canopy E2E drivers'
-> defaults on purpose and nothing is owed for them before the owner rules where they point, which since the trio's
+> defaults on purpose and nothing is owed for them before the Overtoad rules where they point, which since the trio's
 > stop of 2026-10-30 needs no relaunch (round 15, Lane 16P-R15B; h1025's G-TMP step; round 21, Lane 16P-R21B's MAJOR
 > 2); its "ten days after its last write", since `/tmp` ages a file by its latest read, write or change; and its Git
 > state, since juniper-ml `main` was `9b1f4db7` at round 14's pass (round 15, Lane 16P-R15A) and canopy `main`
-> `86e831f8`. The three-commit path needs no owner action, but the commit that first lets #2360's checks pass lets
+> `86e831f8`. The three-commit path needs no Overtoad action, but the commit that first lets #2360's checks pass lets
 > its armed auto-merge land it, so the merge approval covers that commit. Its verification command reads #2360's
 > `autoMergeRequest` unfiltered, which prints the stored request's email address: filter it, as later round handoffs
 > do, with `--jq '{state,mergeStateStatus,headRefOid,armed:(.autoMergeRequest!=null)}'` (round 19, Lane 16P-R19B; the
@@ -27,8 +27,8 @@ yet briefed.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Predecessor**: `HANDOFF_2026-10-27_canopy-phase16-round12-frozen-round13-next.md`, now in the tree with a
 SUPERSEDED banner.
-**Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-28), for Phase 16's PR
-and #2360. Approval does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session ("merge approval granted", 2026-10-28), for Phase 16's PR
+and #2360. Approval does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -100,7 +100,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
    - update its §4.6 and CHANGELOG figures;
    - add the two named stale defaults, or record them as owed.
 
-   The three-commit path needs no owner action. Its first commit puts `ff6cc37d`'s text back in the hunks of `ci.yml`,
+   The three-commit path needs no Overtoad action. Its first commit puts `ff6cc37d`'s text back in the hunks of `ci.yml`,
    `AGENTS.md` and `docs/REFERENCE.md`.
 6. **Then** update the auto-memory arc entry, and message turing.
 
@@ -127,7 +127,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
   - **The merge.** `AGENTS.md` needs 228 suites (227 + 226 − 225). `ci.yml` and `docs/REFERENCE.md` keep both sides'
     suite lines.
   - **Phase 16 first.** A head between the signed commits fails `tests/test_ci_test_wiring_drift.py`, so the
-    auto-merge cannot land it. The owner may still resolve the conflicts in GitHub's editor at any time; if #2360
+    auto-merge cannot land it. The Overtoad may still resolve the conflicts in GitHub's editor at any time; if #2360
     merges first, follow h1025's "If it has merged".
 - **Owed by 2026-11-06:** copy the demo legs' 2026-10-10 logs, `/tmp/juniper-e2e/canopy-8058.log` and
   `canopy-8059.log`. Each goes to `~/.local/state/juniper-experiments/e2e-legs-2026-10-10/canopy-<port>.2026-10-10-stdout.log`,
@@ -138,7 +138,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
   `tmp/`. A `cd` into `tmp/` moves the shell: `cd` back.
 - **The archive tools refuse overwrites.** An archived probe is fixed in place by the CodeQL fixer, never re-archived.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 O13, the legs' leave to log under `/tmp`, a terminal `TMPDIR` hook, the stray cached tool output, O2, and O18 (now
 with canopy#776).

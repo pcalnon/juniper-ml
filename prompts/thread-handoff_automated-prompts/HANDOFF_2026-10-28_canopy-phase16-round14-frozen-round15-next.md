@@ -5,11 +5,11 @@
 > `7125ba14-bd94-44fe-84ee-2812e311e1a3` ran round 15 from this file on 2026-10-28 (Phase 16's Consensus record, in
 > `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`); its lanes' scratch is in this worktree's
 > gitignored `tmp/phase16-round15/`. Round 15 found four of its statements overtaken (round 15's record and h1025's
-> G-TMP step; corrected in round 16, Lane 16P-R16B): its "656 probes", which are 630; its step 5's "ask the owner
+> G-TMP step; corrected in round 16, Lane 16P-R16B): its "656 probes", which are 630; its step 5's "ask the Overtoad
 > whether to re-arm", which h1025 now asks once the regeneration has given the figures and before they, the **Last
 > Updated** and the baseline are pushed, with the new body given explicitly, since an arm given no body stores the
 > commits' messages again, the stale figure among them; its "add no driver default", which holds for #2360 only until
-> the owner rules where they default, which since the trio's stop of 2026-10-30 needs no relaunch (h1025's G-TMP
+> the Overtoad rules where they default, which since the trio's stop of 2026-10-30 needs no relaunch (h1025's G-TMP
 > step; round 21, from Lane 16P-R21B's MAJOR 2), while #2360's follow-up 2 owes the 14 undated drivers' move at the
 > stack's next relaunch; and its Git state, since juniper-ml `main` had moved to `c5350c98` (#2384, merged 2026-10-28
 > 22:19:26Z, eight minutes after this file was written). Its "Owed by 2026-11-06" copy of the demo legs' logs was
@@ -23,8 +23,8 @@ yet briefed.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Predecessor**: `HANDOFF_2026-10-28_canopy-phase16-round13-frozen-round14-next.md`, now in the tree with a
 SUPERSEDED banner.
-**Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-28), for Phase 16's PR
-and #2360. Approval does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session ("merge approval granted", 2026-10-28), for Phase 16's PR
+and #2360. Approval does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -105,7 +105,7 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
    - the three GitHub-signed commits, ending with `AGENTS.md` at 228 suites;
    - then its figures (§4.6, `docs/REFERENCE.md:3905` and the CHANGELOG) and its **Last Updated**;
    - then the regenerated baseline, LAST: the armed auto-merge lands the first head whose required checks pass;
-   - before that last commit, ask the owner whether to re-arm the auto-merge with the new figures;
+   - before that last commit, ask the Overtoad whether to re-arm the auto-merge with the new figures;
    - add no driver default.
 6. **Then** update the auto-memory arc entry, and message turing.
 
@@ -145,10 +145,10 @@ verification commands first. **No file is ever written under `/tmp`.** Scratch g
   - compound git, and git inside process substitution.
 
   Write scripts with the Write tool under `tmp/`.
-- **The memory index** `MEMORY.md` is 20.9 KB, over the owner's 20 KB target. Retire stale entries, by the owner's
+- **The memory index** `MEMORY.md` is 20.9 KB, over the Overtoad's 20 KB target. Retire stale entries, by the Overtoad's
   rule; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 O13, the legs' leave to log under `/tmp`, a terminal `TMPDIR` hook, the stray cached tool output, O2, O18 (with
 canopy#776), and, new, whether to re-arm #2360's auto-merge with the new figures.

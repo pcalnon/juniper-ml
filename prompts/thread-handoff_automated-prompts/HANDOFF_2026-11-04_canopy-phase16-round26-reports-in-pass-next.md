@@ -1,4 +1,4 @@
-# HANDOFF 2026-11-04 — P2 canopy Lane A (the Linux host): Phase 16's round 26 reported and archived (both lanes SOUND-WITH-FIXES; Lane 16P-R26B's MAJOR 1: the parent's C6 still lists "who may pull primaries" as Remaining, which the owner ruled in part on 2026-11-01); round 26's pass next, then round 27, then land Phase 16, then #2360 last
+# HANDOFF 2026-11-04 — P2 canopy Lane A (the Linux host): Phase 16's round 26 reported and archived (both lanes SOUND-WITH-FIXES; Lane 16P-R26B's MAJOR 1: the parent's C6 still lists "who may pull primaries" as Remaining, which the Overtoad ruled in part on 2026-11-01); round 26's pass next, then round 27, then land Phase 16, then #2360 last
 
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and supersedes it once that PR merges; h1025's Supersedes line names this file. Session
@@ -26,8 +26,8 @@
 `HANDOFF_2026-11-04_canopy-phase16-round25-frozen-round26-next.md` ("r25f"), launched round 26 at 21:23Z, archived its
 reports and probes, and wrote this at a phase boundary: round 26's pass is not yet written.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it in this session's task prompt ("merge approval granted", 2026-11-04 21:04:23Z),
-for Phase 16's PR and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session's task prompt ("merge approval granted", 2026-11-04 21:04:23Z),
+for Phase 16's PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -70,20 +70,20 @@ written under `/tmp`.** Scratch: `tmp/phase16-round26/` (`o/`, `orch/`).
    `lane16PR26{A,B}_phase16_port_brief.md`), built by a copy of `o/r26_build_common_brief.py` from
    `orch/r26_common_{head,since}.md` and `orch/r26_open_prs.txt`.
    - Re-probe all four `main`s, the open PRs, #2360, the reflogs and the legs right before the launch.
-   - Run `python3 -B util/ad-hoc/2026-11-04_phase16_r25_o_r25_ask_sweep.py 2026-10-25` before any brief says an owner
+   - Run `python3 -B util/ad-hoc/2026-11-04_phase16_r25_o_r25_ask_sweep.py 2026-10-25` before any brief says an Overtoad
      question is open.
    - Launch each lane as a `general-purpose` agent with its brief verbatim as the prompt
      (`o/r26_agent_launches.py` shows round 26's launches).
 4. **If a round changes nothing**, land Phase 16 by h1025's Remaining step 1, **then #2360 last** by its G-TMP step,
    fetching `main` and #2360's head before any `git merge-tree` (Lane 16P-R26B's MINOR 2). Add no driver default before
-   the owner rules on the menu. Then update the auto-memory arc entry and message turing.
+   the Overtoad rules on the menu. Then update the auto-memory arc entry and message turing.
 
 ## What round 26's pass must take (line numbers `1956d8d9`'s; copies in `tmp/phase16-round26/orch/`: `parent_1956.md`, `h1025_1956.md`, `ledger_1956.md`)
 
 - **MAJOR (Lane 16P-R26B's MAJOR 1), re-derived.**
   - The parent's C6, `:512-513`, reads: "Remaining: whether to restart the trio, … and who may pull primaries under
     any later freeze (O13; round 20 of Phase 16's review)". It is living text.
-  - The owner ruled "who pulls" in part on 2026-11-01: guarded session pulls for the four primaries `JuniperCascor1`'s
+  - The Overtoad ruled "who pulls" in part on 2026-11-01: guarded session pulls for the four primaries `JuniperCascor1`'s
     installs point at, with the canopy primary's left open.
   - `o/r26_para_sweep.py` over `orch/r26_living3.txt` with `who (may )?pulls? (the )?primar` finds C6 the only living
     statement; the other matches are O13's own question and the ledger's history.
@@ -122,7 +122,7 @@ written under `/tmp`.** Scratch: `tmp/phase16-round26/` (`o/`, `orch/`).
   - Lane 16P-R26A's NIT 6: the record's "Since the freeze" omits the juniper-ml primary's `origin/main` pull at
     01:21:42Z and cascor-client's move by #191.
   - Lane 16P-R26B's NIT 1: the bar's list omits `e2e_p1wave_redrive.py`'s `f008` step (`:647`).
-  - Lane 16P-R26B's NIT 3: r25rp's Owner questions leave out two of O13's open parts.
+  - Lane 16P-R26B's NIT 3: r25rp's The Overtoad questions leave out two of O13's open parts.
   - Lane 16P-R26B's NIT 4: r24f's banner leaves its sibling heads and "five open PRs" undated.
   - Lane 16P-R26B's NIT 5: `build_date` (launcher `:109`) and the `.sha` file's mtime (`:115`) can be a second apart,
     and `ls` and `stat` print local time.
@@ -209,7 +209,7 @@ written under `/tmp`.** Scratch: `tmp/phase16-round26/` (`o/`, `orch/`).
   `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/e057d6d5-4bfd-46d6-a9e7-c2e68b8c08ed/subagents/`.
 - **MEMORY.md** is 19,707 bytes (target 20 KB). Retire entries into hubs; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part on 2026-10-30 (the stop) and on 2026-11-01 (who pulls the four primaries). Still open:
   - whether and when the trio is restarted (it waits for P3-05);

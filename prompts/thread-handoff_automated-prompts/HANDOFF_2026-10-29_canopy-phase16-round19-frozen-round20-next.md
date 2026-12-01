@@ -7,10 +7,10 @@
 > gitignored `tmp/phase16-round20/`. Three of its statements were false when it was written (round 20, Lane
 > 16P-R20B): its "Since the freeze, nothing has moved (03:40Z)", its Git state's `56697c4d` and its verification
 > comment's "56697c4d… at writing", since `main` was `d6b29bb5` from 03:34:18Z (juniper-ml#2388). Its "all seven
-> guarded servers alive" and its guard checks were overtaken by the owner's stop of the trio at 08:25:52Z, which also
+> guarded servers alive" and its guard checks were overtaken by the Overtoad's stop of the trio at 08:25:52Z, which also
 > answered its O13 in part (round 20's record; the parent's O13). Its merge approval of 2026-10-29 was granted again
-> on 2026-10-30. Its step 4's "Add no driver default before the stack's next relaunch" now waits on the owner's
-> ruling on h1025's menu instead, which the trio's stop of 2026-10-30 lets the owner give with no relaunch (round 21,
+> on 2026-10-30. Its step 4's "Add no driver default before the stack's next relaunch" now waits on the Overtoad's
+> ruling on h1025's menu instead, which the trio's stop of 2026-10-30 lets the Overtoad give with no relaunch (round 21,
 > Lane 16P-R21B's MAJOR 2). Its "Owed by 2026-11-06" copy of the demo legs' logs was made on 2026-11-01 at 18:10:24Z,
 > and that read moved the sources' earliest removal to 2026-11-11 (round 21's record; the ledger's item 29; round 22,
 > Lane 16P-R22B's MINOR 4).
@@ -22,8 +22,8 @@ was frozen, and round 20 was not yet briefed.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Predecessor**: `HANDOFF_2026-10-29_canopy-phase16-round18-frozen-round19-next.md`, now in the tree with a SUPERSEDED
 banner.
-**Merge approval**: the owner granted it again in this session ("merge approval granted", 2026-10-29), for Phase 16's
-PR and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it again in this session ("merge approval granted", 2026-10-29), for Phase 16's
+PR and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -125,9 +125,9 @@ is ever written under `/tmp`.** Scratch goes in `tmp/phase16-round20/`.
   - Several spaced code spans in one WIN make the generator fail ("no width … wraps cleanly"); use
     `…_r19_o_r19_exact_grow.py`, which also accepts `<<<`/`>>>` phrase pairs.
   - The shell guard refuses git inside `python -c`, `ln` chained with python, and `awk` with `|` in its program.
-- **MEMORY.md** is 21.2 KB, over the owner's 20 KB target. Retire stale entries; never strip hooks.
+- **MEMORY.md** is 21.2 KB, over the Overtoad's 20 KB target. Retire stale entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 As the predecessor lists them: the menu for the 14 undated drivers' defaults (five options; h1025's G-TMP step), and
 O13, including whether the 2026-10-29 pulls of the primaries under the trio were intended.

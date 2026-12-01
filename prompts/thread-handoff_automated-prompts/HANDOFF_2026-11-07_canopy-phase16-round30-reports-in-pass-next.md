@@ -27,7 +27,7 @@ probes, re-derived every finding, and wrote this at that phase boundary, its tra
 alone took 5.3 MB). Times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Merge approval**: granted in this session's task prompt ("merge approval granted", 22:38:29Z), for Phase 16's PR and
-#2360. It does not carry across sessions: confirm with the owner before the first merge.
+#2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -47,7 +47,7 @@ works there (this one, `canopy-phase16-round29-frozen-round30-next`, will be idl
 
 1. **Re-probe and sweep first**: `python3 -B tmp/phase16-round30/o/r30_facts.py <suffix>` (all facts in one run, to
    `orch/pass_facts/`) and the ask sweep to a file, with its ten keys and with `""` since 2026-11-07. A PEER session
-   (`7ceca543`, worktree `humming-stargazing-papert`) holds the owner's 22:52:27Z answer to open six signed carrier PRs
+   (`7ceca543`, worktree `humming-stargazing-papert`) holds the Overtoad's 22:52:27Z answer to open six signed carrier PRs
    (juniper-ml, juniper-data, juniper-canopy) and close Cursor drafts: expect `main` and the open PRs to move.
 2. **The pass's tools**: the copied `o/r30_*` are round 29's with paths moved. Before first use, move their round words
    and constants by hand (round 29 used `o/r29_move_tools.py`; its archived copy is
@@ -103,9 +103,9 @@ works there (this one, `canopy-phase16-round29-frozen-round30-next`, will be idl
 - **Freezes are local, unsigned commits**, never pushed; the landing goes through GitHub-signed `createCommitOnBranch`.
 - **The worktree guard** refuses `$(…)`, `xargs`, shell variables in paths, `for` loops around `git`/`gh`, and some
   globbed chains: one plain command per call, or a script in `o/` (and archive it).
-- **MEMORY.md** is about 20.2 KB (owner's target 20 KB): retire entries into hubs, never strip hooks.
+- **MEMORY.md** is about 20.2 KB (Overtoad's target 20 KB): retire entries into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13:** whether and when the trio is restarted (it waits for P3-05); who made the pulls (2026-11-06 09:55:01Z and
   the nine of 13:20:47Z to 13:21:41Z); who may pull the canopy primary; the four legs' leave.

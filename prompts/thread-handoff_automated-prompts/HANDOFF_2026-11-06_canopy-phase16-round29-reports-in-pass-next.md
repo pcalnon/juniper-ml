@@ -27,7 +27,7 @@ froze round 28's pass (`2c433c1b`, 13:52:36Z), launched round 29 at about 14:05Z
 wrote this at a phase boundary, its context high: round 29's pass is not yet written. Times are UTC.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
 **Merge approval**: granted in this session's task prompt ("merge approval granted", 13:04:36Z), for Phase 16's PR and
-#2360. It does not carry across sessions: confirm with the owner before the first merge.
+#2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -141,7 +141,7 @@ commands. **No file is ever written under `/tmp`.** Scratch: `tmp/phase16-round2
   `~/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/bd3be8de-efe9-44f3-91c8-e9ec09eb30c5/subagents/`.
 - **MEMORY.md** is about 20.1 KB (target 20 KB): retire entries into hubs, never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13:** whether and when the trio is restarted (it waits for P3-05); who made the pulls (now also 2026-11-06
   09:55:01Z and the nine of 13:20:47Z to 13:21:41Z); the four legs' leave. The plan's narrowing is done (#2498).
@@ -185,4 +185,4 @@ python3 -B util/ad-hoc/2026-10-05_codeql_python_prescreen.py util/ad-hoc/2026-11
   `tmp/phase16-round29/` (`o/`, round 29's tools; `orch/`, the briefs' sources and `pass_facts/`; the lanes'
   directories; the archive, CodeQL and G5 outputs).
 - **Outside the repo:** auto-memory `project_canopy_e2e_validation_arc_2026-08-08.md` (a status block) and its
-  `MEMORY.md` line; two SendMessages to the plan's arc session (13:18:10Z, at the owner's instruction; 14:08:43Z).
+  `MEMORY.md` line; two SendMessages to the plan's arc session (13:18:10Z, at the Overtoad's instruction; 14:08:43Z).

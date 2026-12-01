@@ -34,7 +34,7 @@
 at this freeze with its SUPERSEDED banner. Times are UTC.
 **Scope**: Phase 16's consensus rounds and its landing.
 **Merge approval**: granted in this session's task prompt ("merge approval granted"). It does not carry across
-sessions: confirm with the owner before the first merge.
+sessions: confirm with the Overtoad before the first merge.
 **This file** is untracked in the worktree. It takes a SUPERSEDED banner at round 36's freeze and joins the branch then.
 Never open a PR to `main` for a round handoff.
 
@@ -46,9 +46,9 @@ in 6 files (h1025, the ledger, the PR body draft, the probe-archive record, the 
 open PRs" both lanes corrected), with round 35's 100 lane probes, its report archive and three briefs, lane `o`'s 116
 scripts, its two gate scripts and the check fork's eleven probes (archived by hand), and h1115f and h1115r, bannered. It
 changed an owed action (h1025's landing resume, Lane 16P-R35B's MAJOR 1), numbers and records, so round 36 follows by
-§4 of the consensus procedure. By the owner's standing instruction ("Every round", h1025's recipe), first fold into the
+§4 of the consensus procedure. By the Overtoad's standing instruction ("Every round", h1025's recipe), first fold into the
 frozen text what is already known that it gets wrong, and freeze that as round 36's pre-launch pass (one slip is known:
-see Key context); then rebuild round 36's three briefs on that freeze, launch two lanes on Opus (the owner's "Opus now,
+see Key context); then rebuild round 36's three briefs on that freeze, launch two lanes on Opus (the Overtoad's "Opus now,
 2 at a time", now in h1025's recipe: each lane at most two forks at once; Fable's limit is spent until 2026-11-19
 03:00Z), archive their reports and probes, write round 36's pass if it changes a number, a disposition or an owed
 action, and keep going; land Phase 16 by h1025's Remaining step 1 once a round changes nothing. Start from
@@ -78,7 +78,7 @@ end of `reports/e2e-canopy-2026-09-02/phase16-port/probe_archive_runs.md`), and 
    against the final sources, the check fork's check and the edits made after it, the five gate runs and the size
    prediction, lane `o`'s archive, the archive's by-content, by-blob and byte accounting, the two banners) and of the
    pre-launch pass. Lane B: adversarial on round 35's changes (h1025's landing resume and its `--jq`, the precedent,
-   `NFIRST`, the recipe in the owner's words with the model ruling, the G5 account at 143 and the two markers' reading,
+   `NFIRST`, the recipe in the Overtoad's words with the model ruling, the G5 account at 143 and the two markers' reading,
    C6 and O13 with the probe record and step 2's pin, the landing's figures, what lands next). Launch two
    `general-purpose` agents on `model: opus` with pointer prompts (path and sha256 of each brief), as
    `tmp/phase16-round35/orch/r35_launch_record.md` describes.
@@ -97,7 +97,7 @@ end of `reports/e2e-canopy-2026-09-02/phase16-port/probe_archive_runs.md`), and 
   Round 35's record (part 2's last change bullet) and the pass's docstring point to that section for it. Also consider:
   the record's `GATES` says the first final run's sizes were moved by "this paragraph's final wording"; the four-run
   wording moved them eight bytes and the five-run wording 165 more (`orch/size_predict/`).
-- **Settled this round** (told to the owner, no objection): Lane 16P-R35B's MINOR 15 was taken in h1025's G5 account,
+- **Settled this round** (told to the Overtoad, no objection): Lane 16P-R35B's MINOR 15 was taken in h1025's G5 account,
   the two round-34 probes left byte for byte.
 - **A wording change after the last size measure moves the ledger** (the record, with `GATES` and `CHECKFORK`, is in
   the ledger; the ledger's sizes are only in h1025). Measure after the final wording, or predict by wrapping the filled
@@ -114,7 +114,7 @@ end of `reports/e2e-canopy-2026-09-02/phase16-port/probe_archive_runs.md`), and 
 - **Transcripts** move at a session's exit to the primary's slug; this session's and its three forks' are under this
   worktree's slug until then (`74ae8526-…/subagents/`).
 
-## Owner questions still open
+## The Overtoad questions still open
 
 As h1115r gives them: the drivers' defaults menu (a juniper-ml issue on its ruling); O13's standing parts (the trio's
 restart, now gated on the probe record too; who made the 2026-11-15 02:04Z pulls; who may pull the canopy primary; the
@@ -139,7 +139,7 @@ ss -ltnpH | command grep -E ':(8051|8052|8053|8058|8059|8101|8202) '   # the fou
 - **Branch** `docs/canopy-e2e-phase16` at `f89a60a2` (parent `9645cbbc`): local and unsigned, no remote branch, no PR.
   Nothing staged. **Untracked**: this file only.
 - **Elsewhere, as read at 13:41Z:** juniper-ml `main` `edea2eb1`; no primary's HEAD moved after 11:54:34Z (juniper-harcot's
-  fast-forward, asked of the owner by session `ad7a1b2c`); 9 open PRs, none sharing a path; the four legs listen, the
+  fast-forward, asked of the Overtoad by session `ad7a1b2c`); 9 open PRs, none sharing a path; the four legs listen, the
   trio stays stopped.
 
 ## Changed by this session

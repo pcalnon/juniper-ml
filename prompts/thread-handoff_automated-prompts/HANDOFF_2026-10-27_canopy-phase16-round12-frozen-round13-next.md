@@ -21,9 +21,9 @@ frozen, and round 13 was not yet briefed.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and the `/tmp` PRs (only #2360 is left).
 **Predecessor**: `HANDOFF_2026-10-27_canopy-phase16-round12-reports-in-pass-next.md`, now in the tree with a
 SUPERSEDED banner, as is its own predecessor, `HANDOFF_2026-10-26_canopy-phase16-round12-next.md`.
-**Merge approval**: the owner granted it again in this session ("merge approval granted", 2026-10-27), for Phase 16's
+**Merge approval**: the Overtoad granted it again in this session ("merge approval granted", 2026-10-27), for Phase 16's
 PR and the `/tmp` PRs, and approved juniper-cascor-worker#219 separately. Approval does not carry across sessions:
-confirm with the owner before the first merge.
+confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -114,9 +114,9 @@ juniper-ml's primary `tmp/` (55 characters).
 
 ## Completed (this session)
 
-- **worker#219 merged** (01:27:55Z, `a3fdc71b`) through `safe_merge.py`, on the owner's approval. `update-branch` on
+- **worker#219 merged** (01:27:55Z, `a3fdc71b`) through `safe_merge.py`, on the Overtoad's approval. `update-branch` on
   worker#217, which then auto-merged (01:32:00Z, `ef250661`). **All ten sibling `/tmp` PRs are merged.**
-- **The owner's answers:**
+- **The Overtoad's answers:**
   - (a) juniper-ml#2376 had merged before this session (2026-10-28 01:21:06Z, `efab1e08`); merge worker#219.
   - (b) leave #2360's auto-merge armed.
 - **Round 12 archived:**
@@ -132,14 +132,14 @@ juniper-ml's primary `tmp/` (55 characters).
   - SUPERSEDED banners on both round-12 handoffs.
 - **Auto-memory:** the arc entry's round-12 STATE, and its `MEMORY.md` line.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 O13, the legs' leave to log under `/tmp`, a terminal `TMPDIR` hook, the stray cached tool output, and O2.
 
 ## Key context and traps
 
 - **#2360** has been BEHIND since #2376 merged, with its auto-merge armed. The strict ruleset holds it until something
-  runs `update-branch` on it. The owner's PR sweeper can. If #2360 merges first, follow h1025's "If it has merged".
+  runs `update-branch` on it. The Overtoad's PR sweeper can. If #2360 merges first, follow h1025's "If it has merged".
 - **`main`** is green from `efab1e08`. At `30e1edf9` it holds 226 paths since `f694a450`, none of them the branch's.
 - **The shell guard refuses:**
   - variables in command or operand position;

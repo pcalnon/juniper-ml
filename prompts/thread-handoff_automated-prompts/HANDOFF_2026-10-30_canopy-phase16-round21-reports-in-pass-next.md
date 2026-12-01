@@ -22,8 +22,8 @@ this work. It wrote and froze round 20's pass from `HANDOFF_2026-10-30_canopy-ph
 then ran round 21 from the same file's goal statement, and wrote this at a phase boundary: round 21's reports and
 probes were archived, and its pass was not yet written.
 **Scope**: as its predecessor's: Phase 16's consensus rounds, its landing, and juniper-ml#2360.
-**Merge approval**: the owner granted it in this session ("merge approval granted", 2026-10-30), for Phase 16's PR
-and #2360. It does not carry across sessions: confirm with the owner before the first merge.
+**Merge approval**: the Overtoad granted it in this session ("merge approval granted", 2026-10-30), for Phase 16's PR
+and #2360. It does not carry across sessions: confirm with the Overtoad before the first merge.
 
 ## Goal statement (paste as the new thread's first prompt)
 
@@ -54,11 +54,11 @@ under `/tmp`.** Scratch goes in `tmp/phase16-round21/` (orchestrator files in `o
      - the pass docstring's short line;
      - the CodeQL fixer's comment (also Lane B's NIT 8).
    - **Lane 16P-R21B: SOUND-WITH-FIXES, 2 MAJORs, 7 MINORs, 11 NITs.**
-     - MAJOR 1: the trio-stop copies' retention keeps one of the owner's four conditions (§6 of #2360's convention
+     - MAJOR 1: the trio-stop copies' retention keeps one of the Overtoad's four conditions (§6 of #2360's convention
        doc). It is in O13, item 29 and h1025's kill paragraph, and round 20 dropped Lane 16P-R20B's "archived where
        needed" without recording it.
      - MAJOR 2: "add none of them … before the stack's next relaunch" (h1025's G-TMP step; r13f's banner; step 4 of
-       the round-18, round-19 and round-20 handoffs) still binds, though round 20 wrote that the owner can rule now.
+       the round-18, round-19 and round-20 handoffs) still binds, though round 20 wrote that the Overtoad can rule now.
        The stop may mean no relaunch ever comes.
      - MINORs:
        1. the reply-and-stop order, given wrongly: the stopping session's own handoff, on `main` since #2390 (its
@@ -123,7 +123,7 @@ under `/tmp`.** Scratch goes in `tmp/phase16-round21/` (orchestrator files in `o
    copies of `o/r21_archive_reports.py` and `o/r21_archive_lanes.py`. Read each subagent's transcript from
    `<session>/subagents/` beside the session's own transcript (Lane 16P-R21A's MINOR 3).
 4. **Land Phase 16** with h1025's Remaining step 1, **then #2360 last** by its G-TMP step. Add no driver default before
-   the owner rules on the menu (Lane 16P-R21B's MAJOR 2, once taken).
+   the Overtoad rules on the menu (Lane 16P-R21B's MAJOR 2, once taken).
 5. **Then** update the auto-memory arc entry and message turing.
 
 ## Completed (this session)
@@ -189,13 +189,13 @@ under `/tmp`.** Scratch goes in `tmp/phase16-round21/` (orchestrator files in `o
 
     A `cd` into `tmp/` moves the shell.
   - A PR body line must stay within 512: split it with `\n  ` in a SUBLINES phrase.
-- **MEMORY.md** is about 21 KB, over the owner's 20 KB target. Retire stale entries; never strip hooks.
+- **MEMORY.md** is about 21 KB, over the Overtoad's 20 KB target. Retire stale entries; never strip hooks.
 
-## Owner questions still open
+## The Overtoad questions still open
 
 - **O13**, answered in part by the stop. Still open: whether and when the trio is restarted; who made the pulls of
   2026-10-26, 2026-10-29 and 2026-10-30; who pulls primaries under any later freeze; and the four legs' leave.
-- **The menu** for the 14 undated drivers' defaults (h1025's G-TMP step), which the owner can rule on now.
+- **The menu** for the 14 undated drivers' defaults (h1025's G-TMP step), which the Overtoad can rule on now.
 
 ## Verification commands
 

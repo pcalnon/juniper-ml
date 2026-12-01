@@ -3,11 +3,11 @@
 > **SUPERSEDED** by `HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md` (h1025), which
 > lands with Phase 16's PR and, as this file's Scope line says, supersedes it once that PR merges; h1025's Supersedes
 > line names this file. Session `ed80dc09-fc97-4932-be11-a4369b2c58e2` ran round 8 from this file on 2026-10-26 (Phase
-> 16's Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`), after the owner's
+> 16's Consensus record, in `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`), after the Overtoad's
 > directive that no file be written under `/tmp`: its lanes' scratch went to this worktree's gitignored
 > `tmp/phase16-round8/`, not a session scratchpad. Each later round follows h1025's Remaining step 1.
-> Its owner questions are overtaken: the parent's O2 asks the first; guard pid files were written on 2026-10-26, and the
-> owner's directive rules out an `x` line or a pid file under `/tmp`; its O13 question's choice, to restart the trio or
+> Its Overtoad questions are overtaken: the parent's O2 asks the first; guard pid files were written on 2026-10-26, and the
+> Overtoad's directive rules out an `x` line or a pid file under `/tmp`; its O13 question's choice, to restart the trio or
 > let it write, lives on in the parent's O13 (round 10, Lane 16P-R10A).
 
 **Written**: 2026-10-26 by session `1bb096b9-4c2f-4b8b-b51c-06c3dad5e03f` in juniper-ml worktree
@@ -17,7 +17,7 @@ switched with EnterWorktree. It wrote this at a phase boundary, after round 7's 
 work after the merge is `prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md`
 ("h1025"), which lands with the PR and supersedes this file once it merges.
 **Predecessor**: `HANDOFF_2026-10-25_canopy-phase16-round6-next.md`, in the tree since round 6 with a SUPERSEDED banner.
-**Merge approval**: the owner granted it to this session on 2026-10-26 ("merge approval granted"). It is NOT carried:
+**Merge approval**: the Overtoad granted it to this session on 2026-10-26 ("merge approval granted"). It is NOT carried:
 ask again.
 
 ## Goal statement (paste as the new thread's first prompt)
@@ -66,7 +66,7 @@ commits that exist nowhere else. Run the verification commands first.
    - repeat until a round changes no number, disposition or owed action (§4 of
      `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`).
 4. **Land with h1025's recipe** (Remaining step 1): the branch, the push, the PR, the messages, the checks and the
-   merge. Ask the owner before `python3 util/safe_merge.py --pr N --execute`. Then update the memory. Never delete
+   merge. Ask the Overtoad before `python3 util/safe_merge.py --pr N --execute`. Then update the memory. Never delete
    `docs/canopy-e2e-phase16` or any `provenance/*` ref; O2 decides.
 
 ## Completed (this session)
@@ -87,7 +87,7 @@ commits that exist nowhere else. Run the verification commands first.
   - Archived: the reports (`…/consensus/2026-10-26_validator_reports_phase16_port_round7.md`), 20 probes (6 fixed),
     and the orchestrator's four gate helpers (`util/ad-hoc/2026-10-26_phase16_orchestrator_*.py`).
   - The freeze: `33d3605e`.
-  - What it found: O13 still ended the reaper rule on the owner's answer. The rule now ends on protection: a stop, or
+  - What it found: O13 still ended the reaper rule on the Overtoad's answer. The rule now ends on protection: a stop, or
     a guard pid file under `~/.local/state/juniper-experiments` (the reaper's `:88`), which every run reads and `/tmp`
     never ages. The canopy verify worktrees go by `git worktree remove` alone, since the cleanup procedure's Phase 7
     pulls the canopy primary the trio's canopy runs from. The legs' guard files move out of `/tmp/juniper-e2e`, whose
@@ -104,7 +104,7 @@ commits that exist nowhere else. Run the verification commands first.
     the A6 paragraph, h1021's note, the new reaper rule and the ETA, and asked for a reply only on a conflict. Its
     route reports no read receipt.
 
-## Owner questions asked in this session, not yet answered
+## The Overtoad questions asked in this session, not yet answered
 
 - **Hold canopy's five reflog-only commits?** `eab7cf43`, `78c057e2`, `26bf27b3`, `96e7b105` and `b07943d6`, past
   git's 30-day expiry. The parent's `gc` note gives each `git branch provenance/canopy-e2e-<sha8> <sha>`. No canopy
@@ -127,7 +127,7 @@ commits that exist nowhere else. Run the verification commands first.
 - **A lane can be confidently wrong about bytes.** In round 7 both lanes quoted `/tmp`'s tmpfiles line as `Q`.
 - **G5 reads a pass's string literals.** Write `$HOME` in any substitution text that names a home path.
 - **Pre-commit's global exclude covers `reports/` and `prompts/`.** Only the `.py` files there get the Python hooks.
-- **The `MEMORY.md` hook** asks for 17.1 KB. The owner's target is 20 KB (`feedback_memory_index_target_is_20kb.md`);
+- **The `MEMORY.md` hook** asks for 17.1 KB. The Overtoad's target is 20 KB (`feedback_memory_index_target_is_20kb.md`);
   the index is 19.6 KB.
 - **`main`'s overlap.** At about 09:40Z `main` was at `278c6139`, 29 commits and 120 paths past `f694a450`, with none
   of them this branch's (Lane 16P-R7B). Re-check just before the push.
