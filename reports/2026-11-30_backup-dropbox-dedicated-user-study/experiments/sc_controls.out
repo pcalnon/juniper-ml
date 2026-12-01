@@ -1,0 +1,35 @@
+findmnt: /home /dev/sdb3 ext4
+getent 4242: none | getent 4243: none
+run directory: scratch-20261130T023032Z
+=== K1: D:1796-1798 over option 3's master shape (stand-ins: client uid 4242, named group 4243) ===
+  access ACL: ok
+  default ACL: ok
+  master: 0o2750 | user::rwx | user:4242:r-x | group::r-x | mask::r-x | other::--- | default:user::rwx | default:user:4242:rw- | default:group::r-x | default:mask::rwx | default:other::---
+  new volume (mode 0666, umask 017): 0o660 | user::rw- | user:4242:rw- | group::r-x #effective:r-- | mask::rw- | other::---
+  D:1796 find -type d -exec chmod 2750: ok
+  D:1797 find -type f -exec chmod 0640: ok
+  volume after D:1797: 0o640 | user::rw- | user:4242:rw- #effective:r-- | group::r-x #effective:r-- | mask::r-- | other::---
+  D:1798 setfacl -R -m g:G:rX -m d:g:G:rX: ok
+  volume after D:1798: 0o670 | user::rw- | user:4242:rw- | group::r-x | group:4243:r-x | mask::rwx | other::---
+  master after D:1798: 0o2750 | user::rwx | user:4242:r-x | group::r-x | group:4243:r-x | mask::r-x | other::--- | default:user::rwx | default:user:4242:rw- | default:group::r-x | default:group:4243:r-x | default:mask::rwx | default:other::---
+  a volume created after the script (0666, umask 017): 0o660 | user::rw- | user:4242:rw- | group::r-x #effective:r-- | group:4243:r-x #effective:r-- | mask::rw- | other::---
+=== K2: D:1798 on a 2750 directory without a default ACL, then volumes under umask 017 and 027 ===
+  setfacl -m g:G:rX -m d:g:G:rX: ok
+  dir: 0o2750 | user::rwx | group::r-x | group:4243:r-x | mask::r-x | other::--- | default:user::rwx | default:group::r-x | default:group:4243:r-x | default:mask::r-x | default:other::---
+  umask 017: 0o640 | user::rw- | group::r-x #effective:r-- | group:4243:r-x #effective:r-- | mask::r-- | other::---
+  umask 027: 0o640 | user::rw- | group::r-x #effective:r-- | group:4243:r-x #effective:r-- | mask::r-- | other::---
+=== K3: ctime and mtime ===
+  user.* xattr write: ctime moved=True mtime moved=False
+  same-mode chmod (0660 to 0660): ctime moved=True mtime moved=False
+  chmod 0640 (mask changes): ctime moved=True mtime moved=False
+  setfacl -m g:4243:r (recalculating): ctime moved=True mtime moved=False
+  the identical setfacl -m g:4243:r again: ctime moved=False mtime moved=False
+=== K4: hard links and an r-x directory, as the owner ===
+  link master/vol -> writable/vol.link: OK, nlink 2
+  link into the master: Permission denied
+  rename writable/vol.link over master/vol: OK (unexpected)
+=== K5: user.* xattrs, as the owner ===
+  set on k5-rw (0o600): OK
+  set on k5-ro (0o400): Permission denied
+cleanup setfacl -R -b: ok
+objects still carrying an extended ACL: none

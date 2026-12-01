@@ -7,18 +7,18 @@
 - **Date**: 2026-11-26
 - **Status**: DRAFT, validated in rounds 1 to 5 (§12). §1 records the Overtoad's rulings of
   2026-11-26 and 2026-11-30 (UTC). §9's departures have not been put to the Overtoad, except item 10, which ruling 4 approved,
-  and item 11's conversion, which ruling 7 made a P2 item; nor have §10's open items other than OI-18, OI-21 and OI-24's second
-  half. §6's steps 3 and 5 to 8, its history wipe and O-9's pass cannot run from this document: they wait for a design PR (§10,
+  and item 11's conversion, which ruling 7 made a P2 item; nor have §10's open items other than OI-18, OI-21, OI-24's second
+  half, OI-26 and OI-27. §6's steps 3 and 5 to 8, its history wipe and O-9's pass cannot run from this document: they wait for a design PR (§10,
   OI-5 to OI-12); §4.4's new step and §4.7's two items wait for their own pull requests (rulings 7 and 6), and §7.2 for its
-  archive directory (OI-14). Ruling 4 runs §6 and §7 before the deferred route; whether §6 also waits for those three pull
-  requests is open (OI-26).
+  archive directory (OI-14). Ruling 4 runs §6 and §7 before the deferred route, and ruling 9 has §6 wait for none of those three
+  pull requests (OI-26).
 - **Last Updated**: 2026-11-30
 
 Keys used for every citation below. Line numbers are at `origin/main` `966cdb13`, and no cited file changed from there to
 `8378665f` (`git diff --name-only`, read 2026-11-26). From there to `8e27da33` (read 2026-11-30) the cited files that changed
 are `[A]`, `[D]` and `[RD]`, in the American-spelling sweep (juniper-ml#2703), and each changed line is the same line respelled,
 so no line moved. None changed from there to `00fb3000` (read 2026-11-30). `[A]`'s numbers are the exception: the pull request that lands this document adds lines to `[A]` after its
-line 592, and `[A]`'s numbers here are that version's.
+line 592, and the record of rulings 8 and 9 (§1) eleven more after its line 706; `[A]`'s numbers here are that version's.
 
 | Key | Document |
 | --- | --- |
@@ -33,13 +33,13 @@ line 592, and `[A]`'s numbers here are that version's.
 A bare § number is this document's own. Every other section number carries its document's key or name.
 
 This is the design Phase E's sitting follows. It applies the assessment's §6.5 [A:585-592] in the order the Overtoad ruled on
-2026-11-26 and 2026-11-30 (§1): P1, then the P2 items that do not depend on the offsite route (whether §6 also waits for §4.4's and §4.7's pull requests is OI-26), then D §10.2's rotation and
+2026-11-26 and 2026-11-30 (§1): P1, then the P2 items that do not depend on the offsite route (§6 does not also wait for §4.4's and §4.7's pull requests: ruling 9, OI-26), then D §10.2's rotation and
 O-9's second pass, then P4, all before the route (ruling 4; ruling 2's question had put the route ahead of the rotation). What actually runs is recorded in the assessment's running record at the end of Phase E, not here, as for Phase D
 [RD:11-13].
 
 This draft adds no artifact. Four pull requests are owed before parts of it can run: a design PR that settles OI-5 to OI-12,
-before §6's step 3; ruling 7's, for the watchdog's installed copy (§4.4); and ruling 6's two (§4.7). Whether §6 waits for
-the last three too is OI-26.
+before §6's step 3; ruling 7's, for the watchdog's installed copy (§4.4); and ruling 6's two (§4.7). §6 waits for none of
+the last three (ruling 9, OI-26).
 
 ## 0. Shells, checkout, temporary space, pasting back
 
@@ -129,12 +129,34 @@ three options: its words are the dialog's free-text answer.
   only, or neither. 7: with the route's installer run, or not at all.
 - **Effects here.**
   - Ruling 4 settles OI-18: §6 and §7 run before the route, on the interim layout, §6 still behind its design PR, and the route re-modes
-    the rotated set when it lands (§5, F-11). Whether §6 also waits for §4.4's and §4.7's pull requests is not ruled (OI-26).
+    the rotated set when it lands (§5, F-11). Whether §6 also waits for §4.4's and §4.7's pull requests was left open (OI-26); ruling 9 says it does not.
   - Ruling 5 rules no direction, so the route stays deferred (ruling 1). The ruling does not say where its study goes; this
     document leaves it to a document of its own (§5 item 5, OI-24).
   - Ruling 6 adds two route-independent pull requests: the probe's owner list and the polkit rule (§4.7, OI-25). It names
     no part of Phase E for them (OI-26).
   - Ruling 7 makes the watchdog's installed copy a P2 item, behind its pull request (§4.4, OI-21).
+
+**Rulings 8 and 9** (2026-11-30 UTC and local). Asked in one dialog at 12:10:42Z on 2026-11-30 and answered at 15:41:17Z
+(06:10 and 09:41 CST), by the session that wrote the option-3 study (juniper-ml#2736; its transcript). The same dialog asked two questions
+that are not rulings here: OI-27, a question of fact, and the study's OQ-7, on pcalnon's own client, which the assessment's
+§6.6 records. Quoted as answered, each with the chosen option's text as put. Ruling 8 took the recommended option; ruling
+9's question put none.
+
+| # | Question | Ruling |
+| --- | --- | --- |
+| 8 | OI-24, after the study (`notes/JUNIPER_2026-11-30_JUNIPER-ECOSYSTEM_BACKUP-DROPBOX-DEDICATED-USER-ROUTE-STUDY.md`): does the route's design develop option 3, a second, headless Dropbox client under its own uid, with ACL write on the volumes' content but not on their directories? | "Trials first (Recommended)": "Run the trials the study's §0 says the decision hinges on, then decide. They need a test user and a test account (OQ-5): T-1 (does an ACL-only grant sync), T-2 (is directory write needed), T-3 (does a cloud-side overwrite land in place or staged), T-4 (is a refused delete loud or silent) and T-13 (does a refusal reach the exporter). Each needs sudo or an account, so each step is yours. No design work goes in before T-1 and T-3 show whether option 3 can work at all." |
+| 9 | OI-26: does §6, D §10.2's rotation and then O-9's pass, wait only for its own design PR, or also for the new route-independent pull requests, written, landed and installed? | "Its design PR only": "Ruling 4's option, "Everything else first", names one gate for D §10.2: its design PR (OI-5 to OI-12). The new PRs go ahead in parallel." |
+
+- **The other options put.** 8: "Develop it now" (the study's OQ-11: D-14 amended first), "Drop option 3" (for the mirror
+  outside Dropbox or the Duplicati sync tool) and "Keep deferring". 9: "Also the watchdog PR" (§4.4) and "All three PRs"
+  (§4.4's and §4.7's two).
+- **OI-27, answered in the same dialog.** "Both were mine": the stops and starts of `duplicati.service` at 18:25:58 CST on
+  11-28 and 18:52:52 CST on 11-29 (§2) were the Overtoad's.
+- **Effects here.**
+  - Ruling 8: the route stays deferred (ruling 1). Its next step is the five trials the study's §0 names (T-1 to T-4 and T-13), each the Overtoad's, not a design
+    (§5 item 5, OI-24).
+  - Ruling 9 settles OI-26: §6 waits only for its design PR, and §4.4's and §4.7's pull requests go ahead beside it.
+  - OI-27 closes: both restarts were the Overtoad's. Each still reset AC-1's clock (§4.6's hazard 2).
 
 ## 2. Before Phase E: the two open host steps of the Phase D follow-up
 
@@ -157,8 +179,8 @@ not by `Restart=`: at 18:25:58 to 18:26:02 CST on 11-28 (00:26Z on 11-29) and at
 11-30), by the journal's `systemd[1]` lines. The journal pcalnon reads holds no `sudo`, polkit, `needrestart` or apt line in
 either window. From 11-15 on it holds two `sudo` commands, both `/usr/bin/su`, at 15:44:32 and 15:45:06 CST on 11-17, after
 that day's boot (and seven on 11-14); a root shell opened earlier logs none when it runs `systemctl`. Each start reset AC-1's 24 h (hazard 2): the probe's 11-29 run read AC-1 `PENDING` (up 23.1 h of 24), and its
-11-30 run, about 22.6 h after the second start, cannot read `PASS` (an inference from that rule). Whose stops and starts they
-were is the Overtoad's to say (OI-27).
+11-30 run, about 22.6 h after the second start, cannot read `PASS` (an inference from that rule). The stops and starts were
+the Overtoad's own (OI-27, answered 2026-11-30).
 
 ### 2.1 Step A: the slow-run remedy, with ruling 3's line (pcalnon shell)
 
@@ -381,7 +403,7 @@ linked devices, third-party apps, plan retention [D:507; D:2907-2909].
 D's step 2 is deferred by ruling 1 (§5), except its Dropbox restart, which needs no step (§4.2). Steps 1 and 3 to 6 follow.
 Three of them need no owner step today (read 2026-11-26), and their session checks stay; ruling 7 gives step 4 one once its pull
 request lands (§4.4). Ruling 6 adds two route-independent pull requests (§4.7). Their place here, under P2, is this
-document's, since ruling 6 named no part of Phase E for them; whether §6 waits for them, or for §4.4's, is OI-26.
+document's, since ruling 6 named no part of Phase E for them; §6 waits for neither them nor §4.4's (ruling 9, OI-26).
 
 ### 4.1 P2 step 1: the data folder (root shell)
 
@@ -667,7 +689,8 @@ later (F-11, OI-9).
    (untested on this client).
 5. Candidate directions for the route's design (OI-24). Ruling 6 adopts the first as route-independent work (§4.7), and ruling 5
    asks for a detailed study of the second (its architecture, normal operations, risks and guardrails), which this document
-   leaves to a document of its own; no direction is ruled, so the route stays deferred (ruling 1). The four: a local polkit rule refusing the re-own, with a list of
+   leaves to a document of its own (`notes/JUNIPER_2026-11-30_JUNIPER-ECOSYSTEM_BACKUP-DROPBOX-DEDICATED-USER-ROUTE-STUDY.md`).
+   Ruling 8 runs the five trials that study's §0 names (T-1 to T-4 and T-13) before any direction is ruled, so the route stays deferred (ruling 1). The four: a local polkit rule refusing the re-own, with a list of
    acceptable owners per tree that the probe checks (route-independent); a second client instance under a dedicated uid with a
    named-user ACL granting file write and no directory write (item 4); the mirror, offered on 2026-11-26 as the recommendation;
    and a one-way upload, for which D-3's own candidates are `duplicati-sync-tool` and Duplicati's native Dropbox backend from a
@@ -683,7 +706,7 @@ three hazards: `--reupload` deletes the originals; the local database must be de
 
 **What this runbook can do.** Steps 1 and 2, and step 4's measurement, are written below. Steps 3 and 5 to 8, the history wipe
 and O-9's pass have no command in any source, and several are design questions (OI-5 to OI-12). They wait for a validated
-design PR before step 3 runs (§9 item 5); whether they also wait for §4.4's and §4.7's pull requests is open (OI-26).
+design PR before step 3 runs (§9 item 5); they do not also wait for §4.4's and §4.7's pull requests (ruling 9, OI-26).
 Ruling 4 (§1) runs them before the route, on the interim layout.
 
 ### 6.1 Step 1: SMART and the current set's drill: done
@@ -762,7 +785,7 @@ that every retry then skips, and the pipeline exits 0 (`tr`'s status). The block
 du -sh /mnt/Backups/Ubuntu/Dropbox/Backups/Yamaguchi /mnt/Backups/Ubuntu/Dropbox/Backups/_yamaguchi_frozen_20260826
 #   the live set, and the frozen set (811 volumes, 196 GiB in D [D:500-504])
 ls /mnt/Backups/Ubuntu/Dropbox/Backups/Yamaguchi | wc -l
-#   the file count: 877 on 09-21 [D:3203; A:725], 1,018 on 11-22 [A:415], 1,024 on 11-24 (the probe's census, read 2026-11-26)
+#   the file count: 877 on 09-21 [D:3203; A:736], 1,018 on 11-22 [A:415], 1,024 on 11-24 (the probe's census, read 2026-11-26)
 df -h /
 #   Avail on /: 264 G on 2026-11-26
 ```
@@ -914,7 +937,7 @@ file or directory" (its parent `.config` is `755`); the session reads the listin
 ### 7.4 P4 step 3: `nologin`: done
 
 Done in Phase C (Line 2 [A:298]). **SESSION CHECK:** `getent passwd duplicati | cut -d: -f7` reads `/usr/sbin/nologin`
-[D:2943; A:723].
+[D:2943; A:734].
 
 ### 7.5 P4 step 4: the user-lane removal PR (the session's; merged on the Overtoad's approval)
 
@@ -965,7 +988,7 @@ Docker volumes weekly; conda recipes only [D:3000; A:625]) with Phase E as its g
    waits on it" [A:587].
 9. §7.2: the archive is an unencrypted tar in a root-only `0700` directory outside the source, D's first option
    [D:2940-2941]; the assessment's item 5 says "encrypted, per D" [A:591].
-10. §1, §6 and §7: D §10.2 and P4 follow P2's route-independent items (whether §6 also waits for §4.4's and §4.7's pull requests is OI-26) and run before the route (ruling 4), although ruling 2's question put
+10. §1, §6 and §7: D §10.2 and P4 follow P2's route-independent items (§6 does not also wait for §4.4's and §4.7's pull requests: ruling 9, OI-26) and run before the route (ruling 4), although ruling 2's question put
     the route in P2 and ruling 2 declined "Rotation before the route". §6's swap lands on the interim layout and the route re-modes the
     set later (F-11), and §7.1 holds P4 for the swap, as D's order does. Ruling 4 approved this departure.
 11. §4.4: no watchdog deploy after §2.2's pull, although D §7.6 says to run the deploy script "right after every sync of the
@@ -996,16 +1019,16 @@ Docker volumes weekly; conda recipes only [D:3000; A:625]) with Phase E as its g
 | OI-15 | §7.6 | The leftovers no P4 list names | the Overtoad |
 | OI-16 | §7.5 | The user-lane PR's scope | the session that writes it |
 | OI-17 | §7.6 | When the old passphrases' escrow copies retire | the Overtoad |
-| OI-18 | §1, §6, §7 | **Ruled 2026-11-30 (ruling 4): they follow P2's route-independent items, before the route; whether §6 also waits for ruling 6's and ruling 7's pull requests is OI-26.** As asked: ruling 2 put the route in P2, ahead of 10.2 (its option, in part: "The route and D-14 land next, so AC-7 can pass. The rotation's swap then lands once, on the final layout"), and declined "Rotation before the route"; ruling 1's option, taken in the same dialog, read "The runbook orders everything else first and leaves D-14's permission step and the offsite route to a later design". With the route deferred, do D §10.2 (and O-9's pass) and P4 wait for it, or follow P2's route-independent items? | the Overtoad |
+| OI-18 | §1, §6, §7 | **Ruled 2026-11-30 (ruling 4): they follow P2's route-independent items, before the route; whether §6 also waits for ruling 6's and ruling 7's pull requests was OI-26, which ruling 9 settled: it does not.** As asked: ruling 2 put the route in P2, ahead of 10.2 (its option, in part: "The route and D-14 land next, so AC-7 can pass. The rotation's swap then lands once, on the final layout"), and declined "Rotation before the route"; ruling 1's option, taken in the same dialog, read "The runbook orders everything else first and leaves D-14's permission step and the offsite route to a later design". With the route deferred, do D §10.2 (and O-9's pass) and P4 wait for it, or follow P2's route-independent items? | the Overtoad |
 | OI-19 | §5 | The Phase D runbook's §4 ruling: `PrivateTmp=disconnected`, a `TMPDIR=` line in `/etc/duplicati/env`, or neither [RD:491-495] | the Overtoad |
 | OI-20 | §5 | AC-14's ruling: `--log-console --log-level=Warning` in `DAEMON_OPTS`, after an AC-8 check [RD:507; RD:509-511], or AC-14 re-pointed at the server's own log [RD:508] | the Overtoad |
 | OI-21 | §4.4 | D §7.6's conversion of the watchdog to an installed copy, which D puts in P2 [D:1943]. **Ruled 2026-11-30 (ruling 7): a P2 item, in a pull request** | its pull request; the Overtoad deploys it |
 | OI-22 | §5 | Q8's aside: its closing lines are the mount parents' [util/ad-hoc/2026-09-21_backup_destination_permissions.bash:20-21], which do not depend on the route and leave pcalnon able to rename it [D:1738]. Run them alone, re-ask Q8, or accept | the Overtoad |
 | OI-23 | §6.2 | The 2025-08-31 `signin.html` line in `/var/log/syslog.1.gz` (read 2026-11-26): a new row in D §6's S-6, or recorded as expired, before the rotation | the Overtoad |
-| OI-24 | §5 | Ruling 1's note: owners the helper should leave alone, the owner each tree's files carry, or the uid that may write each tree (§5 item 4); and which candidate direction the route's design develops (§5 item 5). **Its second half was asked 2026-11-26 (ruling 5's question), and ruling 5 (2026-11-30) asks first for a detailed study of the dedicated-user direction. Its first half was not asked: that question's preamble gave §5 item 4's premises only. Ruling 6 took up one reading of the note, a probe-judged owner list per tree, as route-independent work (§4.7, OI-25)** | the Overtoad, on the study |
+| OI-24 | §5 | Ruling 1's note: owners the helper should leave alone, the owner each tree's files carry, or the uid that may write each tree (§5 item 4); and which candidate direction the route's design develops (§5 item 5). **Its second half was asked 2026-11-26 (ruling 5's question), and ruling 5 (2026-11-30) asks first for a detailed study of the dedicated-user direction. The study was written the same day (`notes/JUNIPER_2026-11-30_JUNIPER-ECOSYSTEM_BACKUP-DROPBOX-DEDICATED-USER-ROUTE-STUDY.md`, juniper-ml#2736), and ruling 8 runs the five trials its §0 names (T-1 to T-4 and T-13) before the design takes any direction. Its first half was not asked: that question's preamble gave §5 item 4's premises only. Ruling 6 took up one reading of the note, a probe-judged owner list per tree, as route-independent work (§4.7, OI-25)** | the Overtoad, on the study |
 | OI-25 | §4.7 | Ruling 6's two pull requests: the probe's owner list (which trees, which owners, the verdict an owner off the list gets) and the polkit rule (its match and its test) | their pull requests; the Overtoad installs the rule |
-| OI-26 | §1, §4, §4.4, §4.7, §6 | Does §6 (D §10.2, then O-9's pass) wait only for its design PR (OI-5 to OI-12), or also for ruling 7's pull request (§4.4) and ruling 6's two (§4.7), written, landed and installed? Ruling 4's option, "Everything else first", names one gate for D §10.2, its design PR ("once its design PR (OI-5 to OI-12) lands"), and no other; ruling 7 made the watchdog's conversion "a P2 item", and ruling 2's order puts P2 before 10.2; ruling 6's question asked only whether Phase E adds its two items, "Independent of the route", so §4.7's place under P2 is this document's | the Overtoad |
-| OI-27 | §2, §4.6 | Who stopped and started `duplicati.service` at 18:25:58 CST on 11-28 and at 18:52:52 CST on 11-29 (§2)? Neither was `Restart=` or a reboot. If neither was the Overtoad's, something restarts the unit: each start resets AC-1 (hazard 2), and a start near 13:00 UTC may queue the missed slot (§2.1) | the Overtoad |
+| OI-26 | §1, §4, §4.4, §4.7, §6 | **Ruled 2026-11-30 (ruling 9): §6 waits only for its design PR; §4.4's and §4.7's pull requests go ahead beside it.** As asked: does §6 (D §10.2, then O-9's pass) wait only for its design PR (OI-5 to OI-12), or also for ruling 7's pull request (§4.4) and ruling 6's two (§4.7), written, landed and installed? Ruling 4's option, "Everything else first", names one gate for D §10.2, its design PR ("once its design PR (OI-5 to OI-12) lands"), and no other; ruling 7 made the watchdog's conversion "a P2 item", and ruling 2's order puts P2 before 10.2; ruling 6's question asked only whether Phase E adds its two items, "Independent of the route", so §4.7's place under P2 is this document's | the Overtoad |
+| OI-27 | §2, §4.6 | **Answered 2026-11-30, in the dialog of rulings 8 and 9: both were the Overtoad's.** As asked: who stopped and started `duplicati.service` at 18:25:58 CST on 11-28 and at 18:52:52 CST on 11-29 (§2)? Neither was `Restart=` or a reboot. If neither was the Overtoad's, something restarts the unit: each start resets AC-1 (hazard 2), and a start near 13:00 UTC may queue the missed slot (§2.1) | the Overtoad |
 
 ## 11. Findings (this draft, 2026-11-26; F-1 and F-11 revised 2026-11-30)
 
@@ -1026,7 +1049,7 @@ Docker volumes weekly; conda recipes only [D:3000; A:625]) with Phase E as its g
 - **F-3. D §10.2 does not hold the job between step 4 and step 7** [D:3203-3206]. A backup made after the staging copy is not
   in the staged set, and the swap would drop it (OI-6).
 - **F-4. Staging and `recompress`'s `<localfolder>` cannot both fit on `/`.** It has 264 G free on 2026-11-26, against a set of about 203 GiB on 09-21 that has grown:
-  1,018 files on 11-22 against 877 [A:415; A:725], and 483 dindexes by 11-15 [A:401] against 434 on 09-21 [D:3241-3242], each new
+  1,018 files on 11-22 against 877 [A:415; A:736], and 483 dindexes by 11-15 [A:401] against 434 on 09-21 [D:3241-3242], each new
   dblock up to 500 MB [D:1819]. The probe's census read 252,057,774,864 B (about 234.7 GiB, 502 dindexes) at 23:30Z on 11-24,
   growing about 1 GiB a day: the copy alone leaves about 29 GiB, and `recompress` downloads the whole remote storage into its
   `<localfolder>` (§6.5), about the set's size again: the two need about 470 GiB against 264 G free (§6.4; OI-6, OI-7).
@@ -1173,3 +1196,15 @@ rule: a finding had to show something false, a step that cannot run as written, 
   wrong source (P-4, Q-1); and GNU tar 1.35 prints "Contents differ" for contents, not a "… differs" line (Q-4).
 - Each lane ran one read-only query beyond the letter of the rules (a porcelain status on four paths; a reflog read) and
   said so.
+
+**The record of rulings 8 and 9** (2026-11-30): §1's new block, §5 item 5, §10's OI-18, OI-24, OI-26 and OI-27 rows, the
+Status line and the sentences that called OI-26 or OI-27 open, with the assessment's matching §6.6 record. Two independent
+lanes under the same convergence rule: RA (every changed line against the dialog, the journal and the cross-references) and
+RB (this document and the assessment's rulings, read whole for consistency). 9 findings, none a blocker or a major:
+- The study was called landed before its pull request merged (RA-1, RB-2), and "the study's trials" stood for the five
+  that §0 names (RA-3, RB-1).
+- The distribution was called fixed before the Overtoad ran the command (RA-2, RB-3), and the option's last sentence was
+  dropped (RB-4); a bare "§6" in the assessment (RA-4).
+- Three `[A:n]` citations had been moved by the assessment's eleven new lines (RB-5). The re-basing tool,
+  `util/ad-hoc/2026-11-26_phase_e_runbook_rebase_a_citations.py`, found the same three and no others.
+- Lane RB's fixes went in first and lane RA's after; RA's duplicates found their spans already corrected.
