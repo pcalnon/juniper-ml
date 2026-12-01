@@ -1,0 +1,91 @@
+SOURCES FOR tmp/phase-e/study/draft_study.md (option 3, a dedicated Dropbox user) -- one line each; all on 2026-11-30 (UTC; 11-29 CST)
+Paths are relative to the worktree root /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/cosmic-napping-forest unless absolute.
+
+== DOCUMENTS READ (repository and arc files; cited by key) ==
+DOC [D]  notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md (sha256 0c44da6032a2ffef..., = tmp/phase-e/val-r3/D_new.md): lines 1-60, 160-294, 1725-1993, 2214-2226, 2948-2962, 2985-3060, plus greps
+DOC [A]  notes/JUNIPER_2026-10-03_JUNIPER-ECOSYSTEM_BACKUP-SYSTEM-STATE-ASSESSMENT-AND-RECOVERY-PLAN.md (sha256 43c4f5af0fbddccb..., = tmp/phase-e/val-r3/A_r3f.md): lines 425-514, 585-709, plus the heading list
+DOC [RB] tmp/phase-e/val-r3/frozen_r3f.md (sha256 9b7de0d5463131a2...): lines 75-127, 438-645, 888-900, plus greps for OI-2x
+DOC [Q]  tmp/phase-e/val-r3/dialog2_rulings_4_to_7.txt (sha256 370df78709ffa631...): whole file
+DOC      tmp/phase-e/val-r3/dialog1_rulings_1_to_3.txt: whole file (cited once, lines 11-12)
+DOC [F]  tmp/phase-e/dropbox-research/findings.txt (sha256 54242c13b773d6b6...): whole file (leads only)
+DOC      tmp/phase-e/study/BRIEF.txt; tmp/phase-e/RUNNING_LOG.txt (last 40 lines)
+DOC [PR] util/ad-hoc/yamaguchi_acceptance_probe.py (sha256 7d87e6f9c94c5396...): lines 40-70, 641-700, 994-1030, 1100-1165, plus greps
+DOC [WD] util/ad-hoc/yamaguchi_watchdog.py (sha256 aa789a22761daa29...): grep -n -i dropbox (lines 93-94)
+
+== WEB: PAGES FETCHED (WebFetch; quotes are the fetch tool's extracts) ==
+U1  OK        https://help.dropbox.com/sync/extended-attributes
+U2  OK        https://help.dropbox.com/account-access/computer-limit
+U3  OK        https://help.dropbox.com/sync/selective-sync-overview
+U4  OK (cut)  https://help.dropbox.com/installs/linux-commands
+U4  OK        https://help.dropbox.com/installs/linux-commands (read again from offset 5000)
+U5  OK        https://help.dropbox.com/delete-restore/recover-deleted-files-folders
+U6  OK        https://help.dropbox.com/delete-restore/version-history-overview
+--  404       https://help.dropbox.com/delete-restore/rewind-dropbox
+U7  OK        https://help.dropbox.com/delete-restore/rewind
+U8  OK        https://help.dropbox.com/delete-restore/cache-folder
+U9  OK        https://help.dropbox.com/sync/files-not-syncing
+U10 OK        https://help.dropbox.com/delete-restore/delete-dropbox-device
+U11 OK        https://help.dropbox.com/accounts-billing/settings-sign-in/unlink-relink-computer-mobile
+U12 OK        https://help.dropbox.com/security/ransomware-recovery
+U13 OK        https://help.dropbox.com/en-us/sync/ignored-files
+U14 OK        https://help.dropbox.com/installs/dropbox-desktop-app-for-linux
+--  BLOCKED   https://wiki.archlinux.org/title/Dropbox (a bot-check page; the site was not tried again)
+--  301       https://www.dropboxforum.com/t5/Delete-edit-and-organize/Can-t-sync-file-quot-permission-denied-quot/td-p/271806
+--  301       https://dropboxforum.com/t5/Dropbox-files-folders/Permanently-syncing-certain-files-with-Permission-denied-error/td-p/283758
+--  301       https://dropboxforum.com/t5/Dropbox-files-folders/Dropbox-files-no-longer-inherit-folder-permissions/td-p/382052
+--  404       https://community.dropbox.com/t5/Delete-edit-and-organize/Can-t-sync-file-quot-permission-denied-quot/td-p/271806
+--  404       https://community.dropbox.com/en/t5/Dropbox-files-folders/Permanently-syncing-certain-files-with-Permission-denied-error/td-p/283758
+--  TITLE     https://community.dropbox.com/en/t5/Dropbox-files-folders/Dropbox-files-no-longer-inherit-folder-permissions/td-p/382052 (title only: a Windows ACL thread)
+--  301       https://www.dropboxforum.com/discussions/101001016/dropbox-needs-to-change-permissions-message-on-startup/371024/replies/371932
+--  301       https://www.dropboxforum.com/discussions/101001016/repeatedly-requests-to-change-permissions-not-syncing-in-user-folder-located-on-/329737
+--  301       https://www.dropboxforum.com/t5/Files-folders/Linux-Sync-files-owned-by-another-user-profile/td-p/397694
+--  TITLE     https://community.dropbox.com/discussions/101001016/dropbox-needs-to-change-permissions-message-on-startup/371024/replies/371932 (title only)
+--  TITLE     https://community.dropbox.com/discussions/101001016/repeatedly-requests-to-change-permissions-not-syncing-in-user-folder-located-on-/329737 (title only)
+--  404       https://community.dropbox.com/t5/Files-folders/Linux-Sync-files-owned-by-another-user-profile/td-p/397694
+U17 OK        https://docs.duplicati.com/duplicati-programs/command-line-interface-cli-1/synctool
+U18 OK        https://docs.duplicati.com/technical-details/understanding-backup/how-backup-works
+U19 OK        https://docs.duplicati.com/detailed-descriptions/the-local-database
+U20 OK        https://docs.duplicati.com/backup-destinations/file-synchronization-providers/dropbox-destination
+U15 OK        https://help.dropbox.com/installs/hidden-folder
+U16 OK        https://help.dropbox.com/sync/symlinks
+
+== WEB: SEARCHES (WebSearch, generic queries, domain-restricted; result summaries are leads only) ==
+S1 [help.dropbox.com] "Dropbox Rewind restore folder to a previous point in time"
+S2 [help.dropbox.com] "Dropbox .dropbox.cache folder what is it"
+S3 [help.dropbox.com] "Dropbox desktop app Linux files not syncing permission denied"
+S4 [help.dropbox.com] "Dropbox unlink computer what happens to files on the computer"
+S5 [dropboxforum.com, community.dropbox.com] "Dropbox Linux headless run as a separate system user systemd service"
+S6 [dropboxforum.com, community.dropbox.com] "Dropbox Linux fix permissions prompt administrator password chown Dropbox folder"
+S7 [dropboxforum.com, community.dropbox.com] "Dropbox Linux file owned by another user read-only can't sync permission"
+S8 [docs.duplicati.com] "Duplicati backup-test-samples verify remote volumes after backup option"
+
+== HOST COMMANDS (read-only, as pcalnon; no sudo; nothing started, stopped or signaled) ==
+(refused by the harness before running, so nothing executed: a first compound form of probe 01)
+H1  bash tmp/phase-e/study/probes/p01_identity_fs.bash > probes/p01_identity_fs.out (date -u; date; id; id duplicati; getent passwd duplicati; getent group duplicati; getent passwd | awk for dropbox/dbx names; findmnt -T of /mnt/Backups/Ubuntu/Dropbox, the scratch dir, /home/pcalnon; /proc/fs/ext4/*/options; command -v getfacl setfacl getfattr setfattr chattr lsattr pkexec dropbox; getfacl --version; pkexec --version; cat /proc/sys/fs/inotify/max_user_watches max_user_instances)
+H2  bash tmp/phase-e/study/probes/p02_dropbox_client.bash > probes/p02_dropbox_client.out (dropbox version; dropbox status; ps -o pid,ppid,user,group,supgrp,lstart,etime,comm -C dropbox; readlink /proc/<pid>/exe; ps -o comm of the parent; grep Uid/Gid/Groups/NoNewPrivs/CapEff/Seccomp of /proc/<pid>/status; ls -l ~/.config/autostart/ | grep dropbox; systemctl --user list-unit-files | grep dropbox; stat of ~/.dropbox, ~/.dropbox-dist, ~/.dropbox/command_socket, ~/.dropbox/iface_socket; stat of /mnt/Backups, /mnt/Backups/Ubuntu, /mnt/Backups/Ubuntu/Dropbox, .../Backups, .../Backups/Yamaguchi, /mnt/Backups/Ubuntu/.dropbox-dist, /mnt/Backups/Ubuntu/.dropbox (absent), /mnt/Backups/Ubuntu/Dropbox/.dropbox, /mnt/Backups/Ubuntu/Dropbox/.dropbox.cache; head -n 3 /usr/bin/dropbox; grep -n of /usr/bin/dropbox for socket paths, expanduser and @command; ls /usr/share/polkit-1/actions/ | grep -i dropbox)
+H3  sed -n '60,80p;140,150p;640,665p;876,900p;1245,1260p;1293,1300p;1425,1435p;1495,1500p;1523,1528p;1541,1548p' /usr/bin/dropbox
+H3  grep -n -E 'auto install|-i --install|install dropboxd' /usr/bin/dropbox
+H4  stat -c '%A %a %U:%G %n' /home/pcalnon /home/pcalnon/.dropbox-dist/dropbox-lnx.x86_64-278.4.4020 /home/pcalnon/.dropbox-dist/dropboxd /home/duplicati
+H4  stat -c '%w | %y | %z | %A %U:%G %n' ~/.dropbox-dist ~/.dropbox-dist/dropbox-lnx.x86_64-278.4.4020 ~/.dropbox-dist/dropboxd ~/.dropbox ~/.config/autostart/dropbox.desktop
+H5  systemctl show duplicati.service --no-pager -p User -p Group -p SupplementaryGroups -p UMask -p ProtectSystem -p ProtectHome -p ReadWritePaths -p NoNewPrivileges -p AmbientCapabilities -p PrivateTmp -p IPAddressDeny -p DropInPaths -p NeedDaemonReload -p ActiveState -p FragmentPath
+H5  systemctl --user show app-dropbox@autostart.service --no-pager -p ExecStart -p ActiveState -p ActiveEnterTimestamp -p NoNewPrivileges -p SourcePath -p Restart
+H6  bash tmp/phase-e/study/probes/p03_manpages.bash (man -P cat | col -b of acl(5) setfacl(1) getfacl(1) xattr(7) pkexec(1) polkit(8) systemd.exec(5) umask(2) rename(2) unlink(2) utimensat(2) inotify(7) open(2) chmod(2) path_resolution(7) chattr(1) into probes/man/)
+H6  man -P cat 7 unix | col -b > probes/man/unix.7.txt; grep -n 'write permission|search permission'
+H6  man -P cat 2 inotify_add_watch | col -b | grep -n EACCES
+H6  grep and sed -n reads of the saved man pages (acl(5) whole; umask(2) 21-27; xattr(7) 44-58; setfacl(1) 44-50, 121-139; rename(2) 118-124, 155-164; unlink(2); utimensat(2) 44-63, 91-92, 120-123; open(2) 174, 314-319, 438; chmod(2) 150-152; chattr(1) 42-43, 70-72; pkexec(1) 14-30, 76-92; polkit(8) 226-243, 262-290, 315-375, 392-430; systemd.exec(5) 226-240, 415-430, 529-545, 689-700, 819-850, 993-1012, 1074-1095)
+H7  stat -f -c 'blocksize=%S total=%b free=%f avail=%a type=%T %n' /mnt/Backups
+H7  journalctl _COMM=pkexec --since 2026-10-01 -o short-iso --no-pager | cut -c1-330
+H7  journalctl --list-boots --no-pager | tail -n 4; journalctl -o short-iso -n 1 --reverse | cut -c1-40; journalctl -o short-iso | head -n 1 | cut -c1-40
+H8  pid=$(systemctl show -p MainPID --value duplicati.service); grep -E '^(Uid|Gid|Groups|NoNewPrivs):' /proc/$pid/status; findmnt -n -o OPTIONS /proc
+H8  findmnt -n -o TARGET,SOURCE,FSTYPE -T /var/lib
+--  getent passwd 4242; getent group 4242; awk -F: '$3>=4000 && $3<=5000' /etc/passwd; umask; /usr/bin/python3 -I -c 'import sys; print(sys.version)' (the stand-in uid is unused)
+--  sha256sum of the cited files (above) and grep -n of D's AC, D-3, D-13, D-14 and 10.1d rows; wc -l of the source documents; ls of tmp/phase-e/ and its subdirectories
+--  mkdir -p tmp/phase-e/study/probes tmp/phase-e/study/scratch
+
+== SCRATCH EXPERIMENTS (ext4 on /dev/sdb3; as pcalnon; uid 4242 stands in for the client in ACL entries) ==
+E1-E4 /usr/bin/python3 -I tmp/phase-e/study/probes/e_acl_xattr_experiments.py > probes/e_acl_xattr_experiments.out (run dir scratch/run-20261130T003743Z; ACLs stripped at the end)
+E5    /usr/bin/python3 -I tmp/phase-e/study/probes/e5_recommended_default_acl.py > probes/e5_recommended_default_acl.out (run dir scratch/run-20261130T003830Z-e5; ACLs stripped at the end)
+
+== CHECKS OF THE DRAFT ==
+CHK /usr/bin/python3 -I tmp/phase-e/study/probes/check_citations.py tmp/phase-e/study/draft_study.md 110 > probes/check_citations.out (every [KEY:line] resolves; 9 "unparsed" entries are the key table's [KEY:n] placeholders)
+CHK /usr/bin/python3 util/ad-hoc/2026-11-30_phase_e_british_spelling_hits.py --gb-dict tmp/phase-e/spelling/dictionary_en-GB_to_en-US.txt tmp/phase-e/study/draft_study.md (hits: 0)

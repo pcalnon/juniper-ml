@@ -1,0 +1,62 @@
+- The second dialog (rulings 4 to 7): asked 2026-11-26T21:42:02.351Z, answered 2026-11-30T00:03:37.106Z (the asking
+  session's transcript, read with util/ad-hoc/2026-11-09_r_obs_sc_2_owner_answers.py 3f8b2469; given here verbatim,
+  question text, option labels and option descriptions as put; do not search transcripts yourself):
+
+    Q4 [header "OI-18 order"] "Phase E runbook OI-18: with the offsite route deferred, should D §10.2's passphrase rotation
+       (then O-9's second pass) and P4's cleanup run before the route is designed, or wait for it? Your 11-25 route ruling's
+       option read "The runbook orders everything else first and leaves D-14's permission step and the offsite route to a
+       later design"; your order ruling's option read "The route and D-14 land next, so AC-7 can pass. The rotation's swap
+       then lands once, on the final layout.""
+       - "Everything else first (Recommended)": "§10.2 runs on today's interim layout (660 duplicati volumes, which Dropbox
+         syncs) once its design PR (OI-5 to OI-12) lands, and P4 follows it, so the old passphrase's exposure closes without
+         waiting for the route. The route later re-modes the rotated set; some routes would also move it or upload it again."
+       - "Rotation waits for the route": "§10.2's steps 3 to 8, O-9's second pass and P4 (which follows the swap) wait until
+         the route is designed and built, so the swap lands once, on the final layout. Until then only §10.2's step 1 record,
+         step 2's counts and step 4's measurement run, and the current passphrase stays in use."
+       ANSWER: "Everything else first (Recommended)"
+
+    Q5 [header "OI-24 route"] "Phase E runbook OI-24: your 11-25 note asked to look into changing the file owner for Dropbox,
+       ideally acceptable owner(s) per directory tree. The investigation found no per-tree owner setting (Dropbox documents
+       none), and on this host write permission, not ownership, decides sync: 640 duplicati-owned volumes read 'unsyncable',
+       660 ones sync. D-14 exists so that a cloud-side deletion fails loudly instead of reaching the master [D:1744-1757], and
+       any client that can write the master's directories carries such a deletion in, whichever uid runs it. Which direction
+       should the route's design develop?"
+       - "Mirror outside Dropbox (Recommended)": "The master moves out of the Dropbox root (e.g. /mnt/Backups/Ubuntu/Yamaguchi)
+         under D-14 (0640 duplicati) and UMask 0027; the in-Dropbox tree becomes a pcalnon-owned copy refreshed one way,
+         master to mirror, after each run. Keeps today's client and credential, no cloud re-upload; costs a second copy of the
+         ~235 GiB set on sda1 and re-points the job's TargetURL, the guard and the probe. The option you declined on 11-25
+         pending this investigation."
+       - "Duplicati sync tool": "duplicati-sync-tool (installed; D-3's own alternative [D:2992]) copies the master one way to
+         a Dropbox backend after each run, taking the desktop client out of the master's write path. By default it deletes
+         destination files the source no longer has; with --retention it renames them instead. Needs a new Dropbox credential
+         and a full upload of the set; the backend's Dropbox folder scope is unverified."
+       - "Dedicated Dropbox user": "A second headless client under a new uid, given file write but no directory write on the
+         master through ACLs: a cloud-side delete would fail, but an overwrite in place would still reach the master. Closest
+         to owners per tree; untested on this client, and a second linked device on the account."
+       ANSWER (the "Other" free-text field; no option chosen): "let's dig into option 3 in more detail, with a more detailed
+       description of the associated architecture, normal operations, risks, and guardrails."
+
+    Q6 [header "Owner map"] "Independent of the route: should Phase E add (a) a list of acceptable owners per directory tree
+       that the acceptance probe judges, and (b) a local polkit rule refusing Dropbox's whole-root re-own? Today the probe's
+       MODES line only reports the destination's (kind, mode, owner) classes as INFO, and you decline the re-own's polkit
+       prompt at each client start. pkexec(1) says a rule's command_line match "is not secure": if the helper's command
+       changes, the rule stops matching and the prompt returns."
+       - "Both (Recommended)": "The probe gains a per-tree owner verdict (any owner not on the tree's list is reported), and a
+         rule you install in /etc/polkit-1/rules.d refuses the exact re-own command, failing open to today's prompt. Each
+         lands as a validated PR; installing the rule is yours."
+       - "Owner check only": "Detection only: the probe judges owners per tree; you keep declining the prompt by hand."
+       - "Polkit rule only": "Prevention only: the rule refuses the re-own; the probe keeps reporting owners as INFO."
+       - "Neither": "Keep declining the prompt by hand; the probe stays as it is."
+       ANSWER: "Both (Recommended)"
+
+    Q7 [header "OI-21 watch"] "Phase E runbook OI-21: the watchdog user unit runs the primary checkout's script, so whatever
+       branch the primary holds is the watchdog that runs. D §7.6 puts its conversion to an installed copy in P2, for
+       integrity [D:1943; D:1972-1973]. The primary sat on your README branch (pcalnon-patch-1-1) three times on 11-25 and
+       11-26; every tip carried main's watchdog, and no 20:00 CST check fell inside. When should the conversion happen?"
+       - "As a P2 item (Recommended)": "A PR gives the watchdog an installed copy outside the checkout (as the probe already
+         has under ~/.local/lib/), points its unit at it, and has the deploy script install it; the runbook's §4.4 gains the
+         step. It does not depend on the route."
+       - "With the route": "It waits for the route's design and installer run, with the other unit changes."
+       - "Not needed": "The unit keeps running the checkout's script; you keep the primary on main at each 20:00 local check
+         by hand."
+       ANSWER: "As a P2 item (Recommended)"

@@ -1,0 +1,74 @@
+scratch: /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/cosmic-napping-forest/tmp/phase-e/study/scratch on /dev/sdb3 ext4; uid=1000 euid=1000; standin uid 4242
+run directory: scratch/run-20261130T003743Z
+
+=== E1: a default ACL on the master directory, Duplicati-like creation under several umasks and create modes ===
+setfacl on the directory: access u:4242:r-x (search, no write); default u::rw-,g::r--,o::---,u:4242:rw-,m::rw-
+  
+  
+  dir: drwxr-s--- 2750 | user::rwx | user:4242:r-x | group::r-x | mask::r-x | other::--- | default:user::rw- | default:user:4242:rw- | default:group::r-- | default:mask::rw- | default:other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask017_mode666: -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::r-- | mask::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask017_mode644: -rw-r----- 0640 | user::rw- | user:4242:rw-	#effective:r-- | group::r-- | mask::r-- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask017_mode600: -rw------- 0600 | user::rw- | user:4242:rw-	#effective:--- | group::r--	#effective:--- | mask::--- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask027_mode666: -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::r-- | mask::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask027_mode644: -rw-r----- 0640 | user::rw- | user:4242:rw-	#effective:r-- | group::r-- | mask::r-- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask027_mode600: -rw------- 0600 | user::rw- | user:4242:rw-	#effective:--- | group::r--	#effective:--- | mask::--- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask022_mode666: -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::r-- | mask::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask022_mode644: -rw-r----- 0640 | user::rw- | user:4242:rw-	#effective:r-- | group::r-- | mask::r-- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask022_mode600: -rw------- 0600 | user::rw- | user:4242:rw-	#effective:--- | group::r--	#effective:--- | mask::--- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask077_mode666: -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::r-- | mask::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask077_mode644: -rw-r----- 0640 | user::rw- | user:4242:rw-	#effective:r-- | group::r-- | mask::r-- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask077_mode600: -rw------- 0600 | user::rw- | user:4242:rw-	#effective:--- | group::r--	#effective:--- | mask::--- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  subdir_umask027_mode777: drw-rwS--- 2660 | user::rw- | user:4242:rw- | group::r-- | mask::rw- | other::--- | default:user::rw- | default:user:4242:rw- | default:group::r-- | default:mask::rw- | default:other::--- |  | getfacl: Removing leading '/' from absolute path names
+--- E1 control: the same directory shape WITHOUT a default ACL (the umask applies) ---
+  f_umask017_mode666: -rw-rw---- 0660 | user::rw- | group::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  f_umask027_mode666: -rw-r----- 0640 | user::rw- | group::r-- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  subdir_umask017_mode777: drwxrwS--- 2760 | user::rwx | group::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+
+=== E2: file write WITHOUT directory write (the owner class stands in for the named-user class; see the docstring) ===
+  master dir: dr-x------ 0500; vol.dat: -rw------- 0600; parent: drwx------ 0700; cache: drwx------ 0700
+  a. open(O_WRONLY|O_TRUNC) and write: an overwrite IN PLACE: OK (content now b'overwritten-in-place\n')
+  b. open(O_RDWR) and pwrite at offset 0: OK (content now b'OVERwritten-in-place\n')
+  c. create a temporary file inside the master directory: EACCES (Permission denied)
+  d. write cache/download.tmp, then rename it OVER master/vol.dat (temp file + rename): EACCES (Permission denied)
+     vol.dat after d: b'OVERwritten-in-place\n'
+  e. rename vol.dat to vol.renamed in the same directory: EACCES (Permission denied)
+  f. unlink vol.dat (a delete): EACCES (Permission denied)
+  g. link vol.dat to a second name in the master directory: EACCES (Permission denied)
+  h. setxattr user.* on the FILE: OK
+  i. removexattr user.* on the FILE: OK
+  j. setxattr user.* on the master DIRECTORY: EACCES (Permission denied)
+  k. utimensat(times=NULL): set both times to now (write access suffices: transfers): OK
+  l. utimensat with explicit times (OWNER ONLY: does not transfer): OK
+  m. chmod the file (OWNER ONLY: does not transfer): OK
+  n. open(O_RDONLY|O_NOATIME) (OWNER ONLY: does not transfer): OK
+  o. inotify_add_watch on the master directory (needs read): OK (wd=1)
+  p. rename the master DIRECTORY within its writable parent: OK
+     (renamed back)
+  q. move the master DIRECTORY into another writable directory (cross-parent: needs write on it, for '..'): EACCES (Permission denied)
+  r. rmdir the (non-empty) master directory: ENOTEMPTY (Directory not empty)
+  s. inotify_add_watch on a directory without read (-wx): EACCES (Permission denied)
+
+=== E3: mask drift: how chmod and setfacl move the ACL mask, and what stat(2) then shows ===
+  start: -rw-r----- 0640 | user::rw- | group::r-- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  setfacl -m u:4242:rw- (mask recalculated): -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::r-- | mask::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  chmod 0640 afterwards (D-14's file step): -rw-r----- 0640 | user::rw- | user:4242:rw-	#effective:r-- | group::r-- | mask::r-- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  chmod 0660: -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::r-- | mask::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  setfacl -m g::rw- (the owning group gains write): -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::rw- | mask::rw- | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  directory, setfacl -m u:4242:rwx (mask recalculated to the union): drwxrwx--- 0770 | user::rwx | user:4242:rwx | group::r-x | mask::rwx | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  directory, setfacl -n -m u:4242:rwx,m::r-x (an explicit mask caps it): drwxr-x--- 0750 | user::rwx | user:4242:rwx	#effective:r-x | group::r-x | mask::r-x | other::--- |  | getfacl: Removing leading '/' from absolute path names
+  directory, chmod 0770 afterwards (a group-write chmod also widens the MASK): drwxrwx--- 0770 | user::rwx | user:4242:rwx | group::r-x | mask::rwx | other::--- |  | getfacl: Removing leading '/' from absolute path names
+
+=== E4: user.* xattr permission matrix (the rule is the permission bits, not ownership) ===
+  set on a file 0400: EACCES (Permission denied)
+  get on a file 0400: ENODATA (No data available)
+  set on a file 0600: OK
+  get on a file 0600: OK (b'1')
+  set on a file 0200: OK
+  get on a file 0200: EACCES (Permission denied)
+  set on a directory 0500: EACCES (Permission denied)
+  set on a directory 0700: OK
+  set on a sticky directory 1777, as its OWNER (a non-owner is refused: xattr(7); does not transfer): OK
+
+=== cleanup: strip every ACL (nothing grants uid 4242 anything) and make the tree deletable ===
+  setfacl -R -b: ok
+  objects still carrying an extended ACL: none

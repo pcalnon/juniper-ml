@@ -1,0 +1,41 @@
+## date
+Mon Nov 30 12:32:30 AM UTC 2026
+Sun Nov 29 06:32:30 PM CST 2026
+## id (this user)
+uid=1000(pcalnon) gid=1000(pcalnon) groups=1000(pcalnon),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),128(libvirt),139(duplicati),984(vboxusers),993(kvm),1003(docker)
+## id duplicati
+uid=133(duplicati) gid=139(duplicati) groups=139(duplicati)
+## getent passwd duplicati (the passwd entry; no secret)
+duplicati:x:133:139:System user to run the Duplicati backup service:/home/duplicati:/usr/sbin/nologin
+## getent group duplicati
+duplicati:x:139:pcalnon,duplicati
+## any account named like dropbox/dbx (none expected)
+## findmnt -T the backup tree
+TARGET       SOURCE    FSTYPE OPTIONS
+/mnt/Backups /dev/sda1 ext4   rw,relatime
+## findmnt -T the scratch dir
+TARGET SOURCE    FSTYPE OPTIONS
+/home  /dev/sdb3 ext4   rw,relatime
+## findmnt -T /home/pcalnon
+TARGET SOURCE    FSTYPE OPTIONS
+/home  /dev/sdb3 ext4   rw,relatime
+## ext4 effective options (acl, user_xattr), per device
+/proc/fs/ext4/nvme0n1p5/options: user_xattr acl 
+/proc/fs/ext4/sda1/options: user_xattr acl 
+/proc/fs/ext4/sdb3/options: user_xattr acl 
+/proc/fs/ext4/sdd1/options: user_xattr acl 
+/proc/fs/ext4/sdg2/options: user_xattr acl 
+## tools
+/usr/bin/getfacl
+/usr/bin/setfacl
+/opt/miniforge3/bin/getfattr
+/opt/miniforge3/bin/setfattr
+/usr/bin/chattr
+/usr/bin/lsattr
+/usr/bin/pkexec
+/usr/bin/dropbox
+getfacl 2.3.2
+pkexec version 127
+## inotify per-user limits (watches, instances)
+65536
+128
