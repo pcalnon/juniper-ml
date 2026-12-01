@@ -934,6 +934,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `docs/REFERENCE.md` (0.6.92) and `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` (1.0.77) state what is now true. Details
     are in `juniper-service-core/CHANGELOG.md`; unreleased, first in the next juniper-service-core release, 0.8.0.
 
+- **`juniper-service-core`: `AnomalyDetector` refuses a `duplicate_window` of 1 or 2** (ruling 52 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Refuse window 1 or 2"). Such a
+  window could never flag duplicate scores, since the check needs three scores in it; it was accepted silently. It now
+  raises `ValueError`; a window of 0 or of 3 or more behaves as before, and so does a negative one, which never flags
+  either and which the ruling does not cover. Pinned by
+  `juniper-service-core/tests/test_anomaly_detector_window_refusal.py` (8 cases, 2 failing without this change).
+  `docs/REFERENCE.md` (0.6.93) says so. Unreleased; first in the next juniper-service-core release, 0.8.0.
+
 ## [0.11.5] - 2026-11-13
 
 ### Security
