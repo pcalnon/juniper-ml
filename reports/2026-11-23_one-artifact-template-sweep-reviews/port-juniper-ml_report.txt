@@ -20,7 +20,7 @@ The second commit
 CI on commit 1 (run 45764975222): Regression Tests (Python 3.12) failed six subtests of
 TestInstallCheckScript.test_the_package_check_finds_a_wheels_package_without_running_it_and_refuses_one_without_it
 (publish-ci-tools.yml and publish-observability.yml, kind bare-directory, PYTHONOPTIMIZE unset/1/2); 3.13 and 3.14
-passed; 3.15 was cancelled when commit 2 was pushed. Cause: my rehearsal's bare-directory site had no metadata, so
+passed; 3.15 was canceled when commit 2 was pushed. Cause: my rehearsal's bare-directory site had no metadata, so
 importlib.metadata.version raised PackageNotFoundError before the package check ran; 3.13+ tracebacks quote the -c
 source (which holds the refusal text), so the substring assertion passed there by accident (measured: 3.12.16 does
 not quote it, 3.13.13 and 3.14.7 do). My local 3.14 runs therefore passed. Fix (test only, still 92 cases): the case
@@ -229,7 +229,7 @@ observability), which replaces the seed's last command:
 (The seed pins are the port simulation's scripts without comments; the proposed are the port's steps, comments
 included, as the checker compares them byte for byte.)
 
-Judgement calls
+Judgment calls
 ---------------
 - A second signed commit. The brief's landing names one signed commit; commit 1's CI found a defect in my own test
   (a fixture that passed on 3.13+ by accident), so I fixed it in a follow-up commit through
@@ -273,7 +273,7 @@ Contradictions with the brief
 - The brief's writer usage names --tree and --date; this writer also requires --changelog-cases and
   --changelog-mutations (the #206 review's R7: no placeholder defaults) and takes --template-dir (cascor's
   publish.yml and publish-protocol.yml, both pinned) where cascor-client's takes --template.
-- The pins file the brief describes (19d6acd3...) is no longer $W's; see Judgement calls.
+- The pins file the brief describes (19d6acd3...) is no longer $W's; see Judgment calls.
 - Nothing else in the repo contradicts the brief.
 
 Files written (outside the clone's 18 and the PR)

@@ -20,7 +20,7 @@ e6557ec4cd6d603b2d1dfb534204316b219994df. The PR now holds three commits: dcc58b
   Allow-Symbol-Loss: line; the first commit's two still waive both symbols across the range (below).
 PR body: PATCHed with gh api --method PATCH repos/pcalnon/juniper-canopy/pulls/844 --input fixup2/pr_body3.json at
   04:59:06Z (updated_at 04:59:07Z).
-  - Just before the PATCH, the body GitHub held equalled fixup/pr_body2.md byte for byte (the script refuses otherwise).
+  - Just before the PATCH, the body GitHub held equaled fixup/pr_body2.md byte for byte (the script refuses otherwise).
   - Read back afterwards, it equals fixup2/pr_body3.md byte for byte (sha256 1ba01910...).
   - It still ends with the two required lines (fixup2/patch_body.log).
 CI on the new head (read-only; nothing re-run, as instructed), 04:59:15Z: 6 success, 5 neutral, 8 in progress, none

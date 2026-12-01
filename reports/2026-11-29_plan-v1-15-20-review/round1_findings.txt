@@ -1,0 +1,244 @@
+Review round 1 of plan v1.15.20 (session 30dd287a), independent reviewer, 2026-11-29/30 UTC.
+Worktree: juniper-ml/.claude/worktrees/quiet-inventing-penguin at 98d41b97 + the uncommitted change set.
+Files reviewed: notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md (the plan, v1.15.20),
+util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py (the writer),
+util/ad-hoc/2026-11-29_swept_release_sha256_check.py (the check); sources:
+notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md and
+prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md.
+Line numbers are the revised plan's as it stands. Every mechanical fix is in fixes.json beside this file; each `old` occurs
+once, all 25 apply in sequence, the plan keeps 28 lines over 512 characters, and the check script still compiles
+(tmp/s30dd287a/review1/scratch/r1_build_fixes.py). Scratch: tmp/s30dd287a/review1/scratch/ only.
+
+Re-derived and CONFIRMED (no finding): Release juniper-ci-tools-v0.10.0 published 2026-11-29T01:55:33Z on a lightweight
+tag at 7e485e9a; compare e2e463ea...7e485e9a ahead 11, and publish-ci-tools.yml is byte-identical between them; ml#2673
+MERGED 2026-11-26T13:08:46Z as e2e463ea; it is the only Release since 2026-11-20 in the 8 repos (and juniper-deploy)
+besides juniper-observability-v0.4.3, whose tag b9442e3c is an ancestor of e2e463ea; the earlier release runs sampled
+(juniper-ml v0.11.4 and v0.11.5, cascor v0.14.0, canopy v0.10.0, observability 0.4.3) have no separate install job,
+and since 2026-11-24 no other run of the 18 publishers exists (R1-04's census); run 46213391196 (event release, attempt 1) and its job times (Build 01:55:37Z-01:55:59Z, install
+01:56:30Z-01:56:42Z, PyPI 02:01:45Z-02:02:03Z); the artifact juniper-ci-tools-dist, its SHA256SUMS, TestPyPI's and
+PyPI's files (4608a2e5..., 6f6a193a...); provenance (pypi / testpypi, pcalnon/juniper-ml, publish-ci-tools.yml) from the
+integrity API; both upload jobs and both of 0.4.3's pulled sha256:411241df... (job logs); GHCR serves
+docker-content-digest sha256:411241df... for the tag (my HEAD at 2026-11-29T23:48:59Z; a single-arch
+application/vnd.docker.distribution.manifest.v2+json); 0.4.3 on PyPI since 2026-11-27T21:34:02Z with TestPyPI's files;
+juniper-data#554 MERGED 20:56:16Z, juniper-canopy#848 MERGED 20:56:30Z, both main locks pin juniper-observability==0.4.3
+beside sentry-sdk==3.0.1; alerts 1145/1144 fixed 2026-11-29T11:19:28Z; analyses d8224b66 = 326, its parent 33e95a1a =
+328; the archive check 70 PASS, 0 FAIL; the done-check logs sum to 18 of 18; the start prompt has addenda of
+2026-11-23 and 2026-11-24 only; v1.15.19's writer --check exits 0 on the plan at d8224b66 and 1 at 98d41b97 with only
+its "What remains" note pending, the note differing by exactly three 'behaviour' -> 'behavior' (#2703 is the only commit
+between them that touches the plan); the v1.15.20 writer: --check exits 0 on the revised plan, all 28 edits pending and
+none refused on main's plan, its in-memory result equals the revised plan byte for byte, a second application is a
+no-op, and no new line passes 512 characters. The handoff's n6 (the memory line) is done.
+
+ID: R1-01
+SEVERITY: BLOCKER
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:58 ("The passages that said otherwise are marked."), :55 ("v1.15.20 carries it into them."), and the writer's docstring ("marks each stale passage"); the unmarked passages are :180, :548, :906, :1114, :1695 and :1978
+CLAIM: v1.15.20 marks every passage that still gave R-OBS-SC-3 0.4.4 or had R21's second pass and R22 still to come.
+EVIDENCE: `command grep -n -E '0\.4\.4|R22|second pass'` on the revised plan, each hit read in context. Six have no v1.15.20 mark:
+  - :180 (Overview, item 2): "...but not query strings, Sentry Logs or exception values (0.4.3; v1.15.15; v1.15.18: 0.4.4)."
+  - :548 (XC-SENTRY): "v1.15.18: since R21 ... its second pass, to 0.4.3, and R22's probe follow 0.4.3 on PyPI." The next line, :549, starts another item.
+  - :906 (§4 Wave 1, Security step 5): "v1.15.18: ... its second pass, to 0.4.3, and R22's probe wait for 0.4.3 on PyPI". The next line, :907, is item 6.
+  - :1114 (§5, the note on R-OBS-SC-2, "The trio"): "v1.15.18: since R21 (2026-11-24) the first two hold 0.4.2 and 0.7.2 (a second pass follows 0.4.3 on PyPI)".
+  - :1695 (§7.1, item 19): "R-OBS-SC-3's 0.4.3 design, 0.4.4 since the Overtoad's ruling of 2026-11-24 (v1.15.18)". The calendar still schedules the design under the number the profiling patch now takes.
+  - :1978 (§12, risk row): "until R-OBS-SC-3 (0.4.3 until the Overtoad's ruling of 2026-11-24, 0.4.4 since; v1.15.18)".
+  v1.15.18 left 11 marks giving 0.4.4. v1.15.20 followed 8 of them (:184, :544, :1069, :1106, :1180, :1213, :1583, :1585) and missed 3. v1.15.18 also left 7 R21/R22 lines; v1.15.20 followed 4 (:1216, :1399, :1578, :1585) and missed 3.
+  The source is notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md § "Checked and changed, 2026-11-26 to 2026-11-29": R21's second pass done 02:00Z, R22 done 02:01Z with PASS, and the ruling "0.4.4 now; R-OBS-SC-3 to 0.4.5 (Recommended)".
+  Precedent: v1.15.18's round 1 rated the same defect class a BLOCKER ("the plan still gave juniper-observability 0.4.3 to R-OBS-SC-3 in eleven passages", plan :2615).
+FIX: Apply fixes.json R1-01a to R1-01f.
+  - :180 is already 500 characters, so its mark goes on a sub-bullet, as v1.15.18's did at :184.
+  - Add the same six (old, new) pairs to the writer's PLAN_EDITS, bound to names rather than written inside the list display. Then re-run `--check`, which should exit 0.
+  - Until both are done, :58, :55 and the writer's "marks each stale passage" are false.
+
+ID: R1-02
+SEVERITY: MAJOR
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1389 ("No record of the template's review holds a digest.") and :1593 ("v1.15.20: no record of that review holds a digest.")
+CLAIM: No record of the template sweep's review holds the publish action's image digest.
+EVIDENCE: The search, run from the juniper-ml primary: `timeout 590 /usr/bin/grep -rIl -E '411241df|gh-action-pypi-publish@sha256' .claude/worktrees/moonlit-percolating-sun/tmp`.
+  - It found `.claude/worktrees/moonlit-percolating-sun/tmp/ports/juniper-canopy/review/ml_obs_043_testpypi_job.log`.
+    - Its line 223 reads `2026-11-26T02:05:07.8713640Z Digest: sha256:411241df99067c98b6d08fd8e26d14e86740a22460599c2af571e6dc26e27ffc`.
+    - Its line 224 reads `Status: Downloaded newer image for ghcr.io/pypa/gh-action-pypi-publish:7245906f...`.
+  - `ls --time-style=full-iso` gives the file's time as 2026-11-25 22:33:43 -0600, which is 2026-11-26 04:33:43Z.
+  - The canopy port's review wrote it. Its REVIEW.txt opens "REVIEW: juniper-canopy#844 ... Written 2026-11-26 UTC", and its line 152 cites run 45739959764, job 139642417585.
+  - That review's report is archived as reports/2026-11-23_one-artifact-template-sweep-reviews/port-juniper-canopy_review.txt.
+  - moonlit-percolating-sun is one of the arc's two worktrees, and its tmp/ is not archived (plan :1434, :1438).
+  - Nothing matched anywhere else I searched (GNU grep exit 1 or no output each time):
+    - reports/2026-11-23_one-artifact-template-sweep-reviews/, which holds no `sha256:<64 hex>` at all;
+    - juniper-ml/tmp/worktree-archive-2026-11-23/ and juniper-ml/tmp/worktree-archive-2026-11-26/;
+    - ethereal-munching-peacock/tmp and purring-hugging-hippo/tmp;
+    - the bodies, comments and reviews of juniper-cascor#777 and juniper-ml#2673;
+    - tracked files (`git grep 411241df` finds only the plan's two new lines).
+  So no review record CITES a digest, but one review record HOLDS this one.
+  It matters because the Overtoad decides M11-E. Its second option, "record the image digest the template's review saw" (plan :1592), now has a review-era record of the same digest.
+FIX: Apply fixes.json R1-02a and R1-02b.
+  - In the handoff, tell the Overtoad that M11-E's second option has a candidate: sha256:411241df..., seen in the canopy review's saved log of 2026-11-26.
+  - Keep that file through moonlit-percolating-sun's tmp/ archive (R41).
+
+ID: R1-03
+SEVERITY: MINOR
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1383 ("after the `pypi` gate: the environment's five-minute wait timer, then `pcalnon`'s approval.")
+CLAIM: The gate opened in this order: the wait timer first, then the approval.
+EVIDENCE: The deployment's statuses, the approvals' order and the missing timestamps all say otherwise.
+  - `gh api repos/pcalnon/juniper-ml/deployments/8138684466/statuses` gives: waiting 01:56:44Z (3 entries), queued 02:01:44Z (2), in_progress 02:01:46Z, success 02:02:04Z.
+    - The deployment queued exactly 5:00 after it began waiting, which is when the timer ran out.
+    - An approval that came after the timer queues the deployment at the approval's time. 0.4.3's deployment 8074472844 did that: queued at 2026-11-27 21:33:47Z, its approval.
+  - `gh api .../actions/runs/46213391196/approvals` lists github-actions[bot] "5 minute wait timer" first and pcalnon second.
+    - For 0.4.3's run 45739959764 it lists pcalnon first. There the timer ran out about 31 hours before the approval, so the list is newest first.
+    - So pcalnon approved 0.10.0's gate before the timer ended.
+  - The approvals API carries no timestamps, so the plan's "then" was never measured. ml#2708's handoff says only "The Overtoad approved its pypi gate."
+FIX: Apply fixes.json R1-03 ("`pcalnon`'s approval and the five-minute wait timer, whose end released the job (deployment `waiting` 01:56:44Z, `queued` 02:01:44Z)").
+
+ID: R1-04
+SEVERITY: MINOR
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:57 ("No Release has run the republish job."), :1384 ("so no Release has yet run the republish job.") and :1432 (the same sentence)
+CLAIM: No Release has yet run the republish job.
+EVIDENCE: The sentence can never become false, and what it should say is that nothing has run the job.
+  - .github/workflows/publish-ci-tools.yml:624 reads `if: github.event_name == 'workflow_dispatch' && inputs.republish_from_testpypi`. A Release never runs the job, so "yet" implies a later Release might.
+  - What is unexercised is the dispatch path.
+  - I counted every run of the 18 publishers created on or after 2026-11-24 (tmp/s30dd287a/review1/scratch/r1_runs_census.py, output in runs_census.out).
+    - There are 14 runs, all with event=release: the 7 juniper-ml publishers once for each of the two Releases.
+    - There is no workflow_dispatch run in any repository, so the republish job has never run at all.
+FIX: Apply fixes.json R1-04a to R1-04c, and change the same three texts in the writer.
+
+ID: R1-05
+SEVERITY: MINOR
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1225 ("no Release has run them yet (v1.15.18: juniper-observability-v0.4.3's, on 2026-11-26, is the first to start).") and :1378 ("...with no install job: no Release has yet run a swept one.")
+CLAIM: Both lines stand unmarked beside the new "first Release through a swept publisher" bullet (:1382).
+EVIDENCE: Both have been overtaken, and neither carries a v1.15.20 mark.
+  - 0.4.3's run 45739959764 completed with success at 2026-11-27T21:34:07Z, and its PyPI files are dated 21:34:02Z and 21:34:04Z.
+  - 0.10.0's run 46213391196 ran the swept publisher.
+  - :1378 sits three lines above the new bullet. This is the brief's item 7: "no Release has" and "the first".
+FIX: Apply fixes.json R1-05a and R1-05b. :1225 is 472 characters, so R1-05a's mark is kept short.
+
+ID: R1-06
+SEVERITY: MINOR
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1597 and :2767 (this worktree's tmp/ inventory)
+CLAIM: The worktree's tmp/ holds tmp/swept-release-check/, tmp/publish-port-verify-all-mains/20261129T232455Z/ and tmp/s30dd287a/, the last being "the word diff, the job logs and scratch".
+EVIDENCE: `ls tmp/` in the worktree lists four directories: fix-pass-12-equivalence, publish-port-verify-all-mains, s30dd287a and swept-release-check.
+  - tmp/fix-pass-12-equivalence/20261129T232408Z-5ck02cck/ is this session's re-run of the proof the Validation record cites (:2632, "RESULT: PASS (13 of 13)").
+    - It holds old_checker.py, new_checker.py, cases/ and __pycache__/, written 17:24:08 -0600 (23:24:08Z).
+    - Neither inventory names it, so the retention rule's "archive before removing the worktree" list misses it.
+  - No file keeps the proof's RESULT line.
+  - No file in tmp/s30dd287a/ holds the word diff's output either. Only its script, fix12_note_drift.py, is there.
+FIX: Apply fixes.json R1-06a and R1-06b.
+  - If the proof's stdout and the word diff are to stand as kept evidence, save them under tmp/s30dd287a/ and cite them there.
+
+ID: R1-07
+SEVERITY: MINOR
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1385 ("(23:37Z to 23:38Z) with `util/ad-hoc/2026-11-29_swept_release_sha256_check.py` ... (`RESULT: PASS`)") and :2767 ("the check's runs, each with the artifact it read")
+CLAIM: The landed script made every run in tmp/swept-release-check/.
+EVIDENCE: The first run's digest list is one the landed script cannot produce.
+  - tmp/swept-release-check/juniper-ci-tools-v0.10.0/20261129T233744Z/result.txt prints, for each upload job, "digests ['sha256:36c4ca22a3...', 'sha256:411241df...']".
+  - sha256:36c4ca22... is the artifact zip's own digest. `gh api .../actions/runs/46213391196/artifacts` gives juniper-ci-tools-dist that digest, and job log line 51 reads "Expected Digest: sha256:36c4ca22...".
+  - The landed `_DIGEST` regex, `^\S+ Digest: (sha256:[0-9a-f]{64})\s*$`, cannot match that line.
+  - Run 20261129T233803Z prints 411241df... alone.
+  So the first run came from an earlier version of the script. A later reader could take 36c4ca22... for a pulled image.
+FIX: Apply fixes.json R1-07, which names both runs and says why the first one's digest lines differ.
+
+ID: R1-08
+SEVERITY: MINOR
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:59 and :2633; the writer's docstring paragraph "It also records why v1.15.19's writer's ``--check`` exits 1 on ``main`` since juniper-ml#2703"
+CLAIM: v1.15.19's writer's --check exits 1 because #2703 respelled one word three times.
+EVIDENCE: On main this is exact. On the revised plan, `python3 -I util/ad-hoc/2026-11-29_consolidated_plan_v1_15_19_fix_pass_12.py --check` prints more.
+  - It prints `REFUSED: 3 anchor(s); 0 new long plan line(s); nothing written`.
+    - The refused anchors are its Date and Version edits and its Validation anchor ("counts 0 problems in the plan before and after.\n- **Gate severity, from round 9.**"). Each is found 0 times.
+    - Three edits show as pending besides.
+  - Once v1.15.20 lands, a reader who runs that command sees REFUSED, which the #2703 sentence does not explain.
+  - v1.15.19's handoff recorded the same thing for v1.15.18's writer.
+FIX: Apply fixes.json R1-08, and add the same sentence to the writer's docstring and the handoff's Verification section.
+
+ID: R1-09
+SEVERITY: MINOR
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1405 ("cascor's port follows 0.4.4.") and :58/:56 ("carries `…REMAINING-TASKS.md`'s news of 2026-11-29 into the plan's passages")
+CLAIM: The revision carries the news of 2026-11-29.
+EVIDENCE: One item of that news is a release hold, and the plan does not record it.
+  - notes/JUNIPER_2026-11-23_JUNIPER-ECOSYSTEM_R-OBS-SC-2-FOLLOW-UPS-REMAINING-TASKS.md § "Checked and changed, 2026-11-29" lists under Open: "cascor's `requirements.lock` and `requirements-cpu.lock` still pin sentry-sdk 3.0.0 beside observability 0.4.2 (read 2026-11-29), so no cascor release, and no image built from its `main`, should precede the port."
+  - I re-read both locks with `gh api repos/pcalnon/juniper-cascor/contents/<lock>?ref=main`:
+    - requirements.lock has juniper-observability==0.4.2 at L64 and sentry-sdk==3.0.0 at L168;
+    - requirements-cpu.lock has 0.4.2 at L130 and 3.0.0 at L228.
+  - Nowhere does the plan record the hold. Its R-CASCOR row (:1073) has no such gate, and `grep 'should precede|TypeError'` finds only :1404's fresh-install case.
+FIX: Apply fixes.json R1-09.
+
+ID: R1-10
+SEVERITY: MINOR
+WHERE: util/ad-hoc/2026-11-29_swept_release_sha256_check.py:24 (docstring item 1: "...so the run ran a swept publisher"), :176-205
+CLAIM: The check proves that the run ran a swept publisher, and it judges the run.
+EVIDENCE: The check can PASS in three cases where it should not.
+  - (a) `--port-merge` is supplied by the caller and never verified.
+    - Any ancestor passes check 1, and an edit to the workflow between the merge and the tag goes unseen.
+    - It held for 0.10.0 only because publish-ci-tools.yml did not change between e2e463ea and 7e485e9a, which the script does not check.
+  - (b) Only job conclusions are judged.
+    - A job succeeds with skipped steps.
+    - So a run passes even if an `if:` skipped "Verify TestPyPI serves exactly these files" or "Verify install from TestPyPI".
+  - (c) `by_name` collapses repeated job names, so a failed twin of an expected job is hidden.
+  I tested fixes R1-10a to R1-10c on a copy (tmp/s30dd287a/review1/scratch/fixtest/util/ad-hoc/check_fixed.py, output under that scratch directory):
+    - for 0.10.0 it prints RESULT: PASS, including "the port merge changed .github/workflows/publish-ci-tools.yml" and "... at the tag is the port merge's (7f2d70284fc8)";
+    - for 0.4.3 it prints RESULT: FAIL (4).
+  The recorded 0.10.0 PASS stands: I re-derived every judged fact on my own.
+FIX: Apply fixes.json R1-10a to R1-10c, and update docstring items 1 and 2 to match.
+  - If adopted, re-run both checks.
+  - Then change :1386's "fails on exactly two counts" to four: the tag, the workflow blob, the install job and its step.
+
+ID: R1-11
+SEVERITY: NIT
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:56 ("into the plan's passages (§5, the note on the template sweep).")
+CLAIM: The parenthetical places the marks in §5's note on the template sweep.
+EVIDENCE: The marks are elsewhere too: Overview (:185), XC-SENTRY (:545), §5's release table and its notes on R-OBS-SC-2, its follow-ups and the one-artifact publish (:1069, :1107, :1181, :1214, :1217, :1269), and §6 (:1579 to :1597). After R1-01 they also reach §4 Wave 1, §7.1 and §12.
+FIX: Apply fixes.json R1-11, after R1-01.
+
+ID: R1-12
+SEVERITY: NIT
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1269 ("...and PyPI serves TestPyPI's files; so do both indexes for juniper-ci-tools-v0.10.0 ...")
+CLAIM: "so do both indexes" repeats the clause before it.
+EVIDENCE: The clause before it is "PyPI serves TestPyPI's files", and "both indexes" cannot repeat that.
+FIX: Apply fixes.json R1-12.
+
+ID: R1-13
+SEVERITY: NIT
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1386 ("juniper-observability-v0.4.3 (the unswept publisher)")
+CLAIM: The parenthetical calls the publisher unswept.
+EVIDENCE: publish-observability.yml has been swept since e2e463ea (ml#2673's file list). It is 0.4.3's run, made on b9442e3c, that ran the old one.
+FIX: Apply fixes.json R1-13.
+
+ID: R1-14
+SEVERITY: NIT
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1389 ("GHCR served that digest for the tag at 23:31:58Z") and :2630 ("the image digest from GHCR's registry API")
+CLAIM: GHCR served the digest at 23:31:58Z.
+EVIDENCE: No file under tmp/ keeps that response, so the time rests on the transcript alone. My own read agrees on the digest:
+  - I ran an anonymous pull token, then `curl -sI .../v2/pypa/gh-action-pypi-publish/manifests/7245906fb61fa33a13554f9d5fb856fe61758086`.
+  - At 2026-11-29T23:48:59Z it returned HTTP/2 200 with docker-content-digest sha256:411241df..., the same digest.
+FIX: Save the registry response under tmp/s30dd287a/ and name it in :2767. Alternatively, cite the transcript.
+
+ID: R1-15
+SEVERITY: NIT
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:2630-2633 (the Validation record's v1.15.20 entry)
+CLAIM: The entry records how v1.15.20 was checked.
+EVIDENCE: The entry is incomplete next to v1.15.19's.
+  - v1.15.19's entry (:2621-2629) records its review rounds, their counts, the archive and the gates.
+  - v1.15.20's entry has none of these, though tmp/s30dd287a/gates.out exists and :2751 names reports/2026-11-29_plan-v1-15-20-review/.
+FIX: Before landing, add the rounds, their counts and dispositions, and a gates line (from gates.out, re-run on the final files), as v1.15.19 did.
+
+ID: R1-16
+SEVERITY: NIT
+WHERE: util/ad-hoc/2026-11-29_swept_release_sha256_check.py:45 ("Exit 0 when every judged check passes, 1 when one fails, 2 when it cannot start"), :105-153
+CLAIM: The docstring defines the exit statuses, and the check reports what it read.
+EVIDENCE: Five edge cases fall outside those statuses or that report:
+  - An uncaught exception exits 1, the same status as a judged FAIL, with a traceback and no result.txt. The exceptions are a failed `gh` call (CalledProcessError), read_sums' ValueError and an HTTP error other than 404.
+  - `yanked` is never read, so a yanked file counts as served.
+  - An empty SHA256SUMS passes against an index that has no files.
+  - The provenance URL does not percent-encode the filename.
+  - Images and digests are printed as two unpaired lists.
+FIX: Wrap main() so that an exception writes result.txt and returns 2. Judge `yanked` as false, refuse an empty SHA256SUMS, apply `urllib.parse.quote` to the filename, and pair each image with its digest.
+
+ID: R1-17
+SEVERITY: NIT
+WHERE: JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md:1382 ("ml#2708's handoff") and :2632 ("re-run on `main` at `98d41b97`")
+CLAIM: The text cites ml#2708's handoff and verifies against main at 98d41b97.
+EVIDENCE: ml#2708 was OPEN when this review first read it, between `date -u` 23:44:58Z and the GHCR read at 23:48:59Z. `gh pr view 2708` now gives MERGED at 2026-11-29T23:48:33Z (8e27da33), so the citation resolves.
+  - main has moved since 98d41b97:
+    - 23107664 is ml#2706, which changed no files (changedFiles 0);
+    - 8e27da33 is ml#2708, which added 10 files and touched neither the plan nor the R-OBS-SC-2 note.
+  - So the writer's anchors still apply.
+FIX: Build the PR on current main. Optionally write "ml#2708 (merged 2026-11-29 23:48:33Z)".
+
+TOTAL: 1 BLOCKER, 1 MAJOR, 8 MINOR, 7 NIT
+
+Residue loss: I read the predecessor handoff's Remaining work, prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-29_one-artifact-sweep-fix-pass-12-codeql-alerts-fixed-overtoad-items-next.md, item by item against the revised plan and its sources. Item 1 (the Overtoad's) survives whole in §6. That covers M11-C and M11-E, the retention of both archives (R18), R16, R17, the R41 worktrees and purring-hugging-hippo, and the trusted-publisher check (:1588-1597); 0.4.3's gate is correctly closed. Item 2's first two bullets, SWEEP items 28 and 29 and the residuals' wording, survive in "What remains" (:1429) and in fix pass 13 (:1427). Its third bullet, the first swept Release's sha256 check, is done and recorded. Session fe17418f had already compared both indexes for that Release with util/ad-hoc/2026-11-28_verify_ci_tools_0_10_0_published_wheel.py (ml#2708's handoff: "14 of 14 ... one artifact (sha256 4608a2e5…)"); this corroborates the result, and the plan does not cite it. Item 2's fourth bullet, the stale passages, is only partly done. The header's v1.15.18 bullet and §5's first-Release note are marked, but six passages are not (R1-01). The next handoff must keep that bullet open until R1-01 lands. Item 3 (n6) is done: `grep -n 'refuses any checker'` on the auto-memory file reference_codeql_unused_global_cascor.md prints nothing. Nothing else is dropped. One item of the 2026-11-29 news, the cascor release hold (R1-09), is new residue that this revision should carry.
