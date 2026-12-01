@@ -1,0 +1,4 @@
+rename writable/staged over master/vol: Permission denied
+rename writable/same-inode-link over master/vol: OK
+master/vol content after: orig
+run directory: scratch-k4b-20261130T024657Z

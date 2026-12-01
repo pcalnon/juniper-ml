@@ -1,0 +1,12 @@
+run directory: scratch-ctime-20261130T014928Z
+/dev/sdb3 ext4
+created 0640                                 ino=79972321 size=13 mtime_ns=1796003368676981819 ctime_ns=1796003368676981819
+after setxattr user.* (the client's kind)    ino=79972321 size=13 mtime_ns=1796003368676981819 ctime_ns=1796003369787187743
+after setfacl -m u:4242:rw- (rc=0)           ino=79972321 size=13 mtime_ns=1796003368676981819 ctime_ns=1796003370890189627
+after the SAME setfacl again (rc=0)          ino=79972321 size=13 mtime_ns=1796003368676981819 ctime_ns=1796003370890189627
+after chmod 0640 (D-14's file step)          ino=79972321 size=13 mtime_ns=1796003368676981819 ctime_ns=1796003373094193389
+setxattr             ctime moved=True mtime moved=False size same=True inode same=True
+setfacl              ctime moved=True mtime moved=False size same=True inode same=True
+same setfacl again   ctime moved=False mtime moved=False size same=True inode same=True
+chmod                ctime moved=True mtime moved=False size same=True inode same=True
+setfacl -R -b rc=0; objects still carrying an extended ACL: none

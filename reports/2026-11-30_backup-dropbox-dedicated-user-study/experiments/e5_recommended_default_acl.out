@@ -1,0 +1,9 @@
+run directory: scratch/run-20261130T003830Z-e5 (/dev/sdb3 ext4)
+setfacl output: ''
+master: drwxr-s--- 2750 | user::rwx | user:4242:r-x | group::r-x | mask::r-x | other::--- | default:user::rwx | default:user:4242:rw- | default:group::r-x | default:mask::rwx | default:other::---
+master/vol_umask017_mode666: -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::r-x #effective:r-- | mask::rw- | other::---
+master/sub_umask017_mode777: drwxrws--- 2770 | user::rwx | user:4242:rw- | group::r-x | mask::rwx | other::--- | default:user::rwx | default:user:4242:rw- | default:group::r-x | default:mask::rwx | default:other::---
+master/vol_umask027_mode666: -rw-rw---- 0660 | user::rw- | user:4242:rw- | group::r-x #effective:r-- | mask::rw- | other::---
+master/sub_umask027_mode777: drwxrws--- 2770 | user::rwx | user:4242:rw- | group::r-x | mask::rwx | other::--- | default:user::rwx | default:user:4242:rw- | default:group::r-x | default:mask::rwx | default:other::---
+cleanup: setfacl -R -b ok
+objects still carrying an extended ACL: none
