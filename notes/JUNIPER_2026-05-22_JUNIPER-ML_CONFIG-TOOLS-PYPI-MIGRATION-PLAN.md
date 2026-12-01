@@ -39,14 +39,14 @@ migrate at their own cadence.
 ### Goals
 
 1. **Single source of truth** for the alias-with-deprecation helper —
-   one canonical implementation, one test suite, one behaviour to reason
+   one canonical implementation, one test suite, one behavior to reason
    about.
 2. **Stdlib-only runtime deps** — `os` + `warnings` only. Cascor-worker's
    `tests/test_no_pydantic_at_runtime.py` invariant (see §3.1) makes this
    non-negotiable for the worker; making it the package-wide policy keeps
    the door open for the most-constrained consumer to adopt.
 3. **Versioned PyPI releases** so each consumer can pin a specific
-   behaviour and roll forward independently.
+   behavior and roll forward independently.
 4. **Drift detection** (§5) — a CI lint in juniper-ml that fails when a
    consumer repo's pin excludes the current published version, mirroring
    `tests/test_doc_tools_drift.py` and `tests/test_ci_tools_drift.py`.
@@ -66,7 +66,7 @@ migrate at their own cadence.
   `pydantic-settings` (canopy, cascor, data) keep doing so. juniper-
   config-tools serves the constrained-runtime case (cascor-worker), not
   the general case.
-- **No CHANGELOG synchronisation across repos.** Each consumer manages
+- **No CHANGELOG synchronization across repos.** Each consumer manages
   its own CHANGELOG; juniper-config-tools manages its own.
 
 ## 3. Inventory
@@ -161,7 +161,7 @@ juniper_config_tools.env_with_legacy_alias(
 ) -> str | None
 ```
 
-Behaviour:
+Behavior:
 
 | Env state | Returns | Warning |
 |---|---|---|
@@ -179,7 +179,7 @@ This was the explicit CFG-06 design-doc resolution by Paul.
 juniper-config-tools' internal site.
 
 **That's it.** No second function in 0.1.0. No `EnvAlias` class. No
-`SettingsMixin`. No magic. Single function, single behaviour.
+`SettingsMixin`. No magic. Single function, single behavior.
 
 ## 5. Package layout
 
@@ -328,7 +328,7 @@ already exist in juniper-ml; both extract consumer-repo pins of
 `juniper-doc-tools` / `juniper-ci-tools` and assert the range still
 admits the current published version.
 
-For juniper-config-tools, the analogue would walk consumer repos
+For juniper-config-tools, the analog would walk consumer repos
 (cascor-worker primarily) and validate the pin. **Recommendation**:
 add `tests/test_config_tools_drift.py` in Wave 2 (the PR that adds
 the cascor-worker pin), not Wave 0 (no pin to drift against yet).

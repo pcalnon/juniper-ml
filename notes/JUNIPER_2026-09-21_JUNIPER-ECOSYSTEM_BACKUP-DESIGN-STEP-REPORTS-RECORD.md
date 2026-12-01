@@ -49,7 +49,7 @@ Subagent id `a6ba27489be3746d5` (60,995 characters).
 
 Other `notes/` hits for "duplicati" were false positives on "de**duplicati**on" (memory proposals, API primer); the only additional relevant notes are LIFE, STOR, V3 (and one line in the soak ledger).
 
-**Validation procedure the later steps must follow (CON, summarized).** Two lanes, never one agent doing both (CON:36-37): **Lane A** re-derives observations from primary artifacts with *independent entry points* ("Three agents all starting from the same summary paragraph are one agent with three seats", CON:46-49), artifact over prose (CON:50-52), "NO ARTIFACT"/"UNTRACEABLE" must be an allowed answer (CON:53-54), instrument adequacy is part of the observation (CON:55-57); **Lane B** attacks conclusions — prompt to REFUTE (CON:65-66), steelman both sides of any decision (CON:67-69), different lenses (CON:70-72), and only on the reconciled measurement (CON:73). Pool size scales with uncertainty × criticality (matrix CON:81-85); escalators: overturns a document of record, sample <5, new/previously-wrong instrument, universal quantifier, a fix hangs on it, convenient finding (CON:87-94); the **only** de-escalator is independent end-to-end reproduction by a different instrument (CON:96-98). Run a second round when round 1 produced corrections, reviewers disagreed, the conclusion changed, or the work is top-right cell; brief round 2 on the corrections; stop only when a round changes nothing (CON:104-119). The reconciler separates measurement from interpretation disputes, re-derives any lone load-bearing finding, records unresolved dissent, states residual uncertainty (CON:127-136). Minimum record: instrument (and whether it could have said otherwise), sample size, agents/lanes/entry points, iterations and what the last changed, dissent, what the evidence cannot support (CON:159-168). Named failure modes of the procedure itself: false consensus, outsourced assertion, confident wrongness, review theatre, cost (CON:144-153).
+**Validation procedure the later steps must follow (CON, summarized).** Two lanes, never one agent doing both (CON:36-37): **Lane A** re-derives observations from primary artifacts with *independent entry points* ("Three agents all starting from the same summary paragraph are one agent with three seats", CON:46-49), artifact over prose (CON:50-52), "NO ARTIFACT"/"UNTRACEABLE" must be an allowed answer (CON:53-54), instrument adequacy is part of the observation (CON:55-57); **Lane B** attacks conclusions — prompt to REFUTE (CON:65-66), steelman both sides of any decision (CON:67-69), different lenses (CON:70-72), and only on the reconciled measurement (CON:73). Pool size scales with uncertainty × criticality (matrix CON:81-85); escalators: overturns a document of record, sample <5, new/previously-wrong instrument, universal quantifier, a fix hangs on it, convenient finding (CON:87-94); the **only** de-escalator is independent end-to-end reproduction by a different instrument (CON:96-98). Run a second round when round 1 produced corrections, reviewers disagreed, the conclusion changed, or the work is top-right cell; brief round 2 on the corrections; stop only when a round changes nothing (CON:104-119). The reconciler separates measurement from interpretation disputes, re-derives any lone load-bearing finding, records unresolved dissent, states residual uncertainty (CON:127-136). Minimum record: instrument (and whether it could have said otherwise), sample size, agents/lanes/entry points, iterations and what the last changed, dissent, what the evidence cannot support (CON:159-168). Named failure modes of the procedure itself: false consensus, outsourced assertion, confident wrongness, review theater, cost (CON:144-153).
 
 ---
 
@@ -98,22 +98,22 @@ What actually existed on 2026-08-21: "Two mechanisms, **neither of which covers 
 | Duplicati old archive + fresh set | gpg **symmetric** passphrase (`--symmetric`, `--passphrase-fd 0`; user's `~/.gnupg/gpg.conf` governs — ZLIB tax) | YAM:1339-1350; GPG:94-102 |
 | Duplicati Yamaguchi | built-in **AES** (SharpAESCrypt), passphrase; password passed on argv by the validate tool (accepted deviation) | YAM:83, 99-111, 162-164 |
 | tar/USB lane | **asymmetric** OpenPGP `gpg -r <uid> -e` to **two YubiKey-backed recipients**; no YubiKey to write, any one to read | SCRIPT:27-31, 170-173; REF:669 |
-| Server settings DB | **no** `SETTINGS_ENCRYPTION_KEY` → passphrase stored **cleartext** (owner accepted) | YAM:1919-1943 |
+| Server settings DB | **no** `SETTINGS_ENCRYPTION_KEY` → passphrase stored **cleartext** (Overtoad accepted) | YAM:1919-1943 |
 
 ### 1.5 Credentials — where they live, how escrowed
 - Authoritative: `~/.config/duplicati-backup/env` (388 B, 0600) holding `PASSPHRASE` (fresh/Yamaguchi) and `PASSPHRASE_OLD` (old archive), both 32 chars — "select by NAME" (H0824:128-131; H0823:174-197; H0825c:47-48). Filter 43 **excludes it from the backup** (YAM:1662-1663).
 - Origin/sprawl: the worktree `.env` at `…/.claude/worktrees/curious-plotting-hummingbird/.env` still holds both in cleartext, is git-ignored and inside the Source, so it is "(accidentally) the only in-backup copy of `PASSPHRASE_OLD`" (YAM:1700-1706; H0829:51-56).
-- Escrow (owner decision 08-29 "Both — an offline/printed copy and a copy on sda1", YAM:1738): sda1 copy `/mnt/Backups/Ubuntu/_yamaguchi_keys/env` (0600 in 0700) written by `yamaguchi_key_escrow.py`, whose three gates (inside a Source / same filesystem / **same physical disk** via `/sys/class/block`) were each demonstrated to fire (YAM:1745-1762); sheet in a synced password manager 08-31 (YAM:2313-2320); **printed 09-08, sheet shredded** (YAM:2781-2787). The value was also "banked … outside the machine" by the owner on 08-23 (H0823:37).
+- Escrow (Overtoad decision 08-29 "Both — an offline/printed copy and a copy on sda1", YAM:1738): sda1 copy `/mnt/Backups/Ubuntu/_yamaguchi_keys/env` (0600 in 0700) written by `yamaguchi_key_escrow.py`, whose three gates (inside a Source / same filesystem / **same physical disk** via `/sys/class/block`) were each demonstrated to fire (YAM:1745-1762); sheet in a synced password manager 08-31 (YAM:2313-2320); **printed 09-08, sheet shredded** (YAM:2781-2787). The value was also "banked … outside the machine" by the Overtoad on 08-23 (H0823:37).
 - Server brain: `Duplicati-server.sqlite` (job definition, 2 sources, 44 filters, 10 settings, schedule, **cleartext** passphrase) snapshotted daily via `sqlite3.backup()` + `PRAGMA integrity_check` into `~/.local/state/duplicati-server-db/`, which the 08-31 run demonstrably captured (YAM:1787-1795, 2209-2226). "This is not key escrow … It is a circle" (YAM:1797-1799).
 - Web UI credential: `DUPLICATI_WEB_CREDENTIAL` in primary-checkout `.env` (H0825c:223). Cloud report URL embeds "a long-lived bearer JWT (issuer `api.duplicati.com`, expiring 2028) — it is a credential" (YAM:1888-1890).
-- tar lane keys: "owner confirms multiple offline key backups exist in several modalities. A second recipient (Yubikey-3a) was added in #1223" (H0821:244-248). SOPS age key escrow script `juniper-deploy/util/sops-backup-key.sh` exists; "Whether it has ever been run is unknown (O-2)" (H0821:121-123).
+- tar lane keys: "Overtoad confirms multiple offline key backups exist in several modalities. A second recipient (Yubikey-3a) was added in #1223" (H0821:244-248). SOPS age key escrow script `juniper-deploy/util/sops-backup-key.sh` exists; "Whether it has ever been run is unknown (O-2)" (H0821:121-123).
 
 ### 1.6 Alerting / watchdog design
 - Gen 1: `OnFailure` reporter writes `failures.log` (journal tail + `last-run.status`) then best-effort `notify-send`; "proven on a REAL failure at 23:48:24" (REF:567-569; H0824:127). Skip-escalation: a skip overwrites `result=OK`, so the next skip always escalates (REF:601-608).
 - Gen 2, **candidate B (deployed 2026-08-26 12:30 CDT)**: `yamaguchi_watchdog.py` on a user timer, "Asks the server from outside, so it also catches … never ran, job definition vanished (the portable-mode trap presents as `JOB_MISSING`), server down, run stuck"; states `OK/RUNNING/STALE/JOB_MISSING/UNREACHABLE`, `--max-age-hours 26`, writes `~/.local/state/duplicati/server-watchdog.{status,log}` and `server-failures.log`, desktop notification (YAM:340-358, 493-506; UNIT:yamaguchi-watchdog.timer:6-13). Known gaps: "It never inspects `ProgramState`" and "anchors on the newest log entry of ANY `MainOperation`", so a 42.6 h paused-server outage went unreported (YAM:2192-2205). Candidate **A** (`--run-script-after`, root-owned under `/usr/local/lib/duplicati/`) drafted, never deployed, never revoked (YAM:359-365; H0907:231-232).
 - Duplicati's own post-run sample test ("`TestResults: Success on 3 file(s)`") is used as run-level evidence (YAM:939, 1112).
 - Census invariant: `yamaguchi_census.py` reconciles filesystem count/bytes vs server `TargetFilesCount/Size` — "only `AGREE`/`DIVERGE` carries signal" (YAM:963-975; H0907:13-15).
-- Cloud reporting: `remote-control-enabled = True` with `additional-report-url = https://ingress.duplicati.com/backupreports/…` (YAM:1720-1722) — owner-deferred, not rejected (YAM:1888-1890).
+- Cloud reporting: `remote-control-enabled = True` with `additional-report-url = https://ingress.duplicati.com/backupreports/…` (YAM:1720-1722) — Overtoad-deferred, not rejected (YAM:1888-1890).
 
 ### 1.7 Retention / compaction policy
 - Gen 0: `1W:1D,1M:1W,6M:1M,20Y:1Y` with auto-compact on (H0822:59-60; DMG:339-341); the survivors "are **not** explained by the retention ladder" (DMG:262-266).
@@ -158,7 +158,7 @@ Residuals the closures explicitly left behind (H0907:33-43): §8.21.5 residuals 
 ## 3. Defects, traps and lessons any successor design must carry forward (imperative rules)
 
 ### A. Duplicati operation
-1. **Never run `Repair` against a database that disagrees with its archive** — it "can re-upload volumes reconstructed *from the database* and delete remote volumes it does not recognise. It is the UI's default suggestion" (H0822:72-74; H0824:285-286).
+1. **Never run `Repair` against a database that disagrees with its archive** — it "can re-upload volumes reconstructed *from the database* and delete remote volumes it does not recognize. It is the UI's default suggestion" (H0822:72-74; H0824:285-286).
 2. **Never `kill -9` Duplicati**; TERM then wait — "a shrinking `-wal` beside a growing `.sqlite` means it is working" (H0822:75-77; H0824:287-291). An OOM kill "is functionally `kill -9`" (DMG:356-359).
 3. **Run retention only with `--no-auto-compact=true`**; an interrupted compact under disk-full pressure "repacks … before deleting" and here did not (DMG:49-70); the pairing is load-bearing (H0825c:49-54). Never treat compact as a space-reclaim shortcut (H0825w:53-55).
 4. **Do not let a size cap be the policy.** The 50 MB cap silently dropped four irreplaceable `.vdi` images and ~30 GiB of non-reproducible experiment logs while keeping 750 GiB of game data; exclude by identity (PLAN:188-193). The cap also excluded the job's own recovery databases — "Recovery files too large to be included in the recovery" (RUN:307-309).
@@ -166,7 +166,7 @@ Residuals the closures explicitly left behind (H0907:33-43): §8.21.5 residuals 
 6. **Do not restore the archived job DB into a live job** — it "already contains the wedge", is six schema migrations old, disagrees with the archive by ~1.2 TB, and was taken mid-Compact (RUN:8-16; H0822:92-105). Read it only `immutable=1` (DMG:281-283).
 7. **Duplicati has no dequeue verb**; queued tasks die with the process, and a completing Recreate would release 13 queued backups against a damaged archive (DMG:332-338; H0824:242-248).
 8. **A timeout is not a result** — `list-broken-files` (90 min) and `purge-broken-files --dry-run` (8 h, rc 124) never finished; the offline census did in ~10 min (H0823:133-142).
-9. **`--dbpath` is essential** on any CLI op; without it the CLI builds a DB from scratch or honours a hand-written `dbconfig.json` (H0822:154-155; YAM:668-702). Always pass `--dbpath`; the CLI expects `dbconfig.json` as a JSON *array* (YAM:377-385).
+9. **`--dbpath` is essential** on any CLI op; without it the CLI builds a DB from scratch or honors a hand-written `dbconfig.json` (H0822:154-155; YAM:668-702). Always pass `--dbpath`; the CLI expects `dbconfig.json` as a JSON *array* (YAM:377-385).
 10. **`startup-delay` pauses the server for 30 min after any restart**; `Paused` + **non-empty** `SchedulerQueueIds` "is always a fault, whatever the uptime" (YAM:2187-2190). Read `paused-until` before resuming (YAM:2289-2296).
 11. **Portable mode is a data-root switch.** Dropping `--portable-mode` makes the server "look in root's profile instead, find no job, and come up **empty**: … It presents as total loss and is merely a wrong data directory"; never activate the commented `/etc/default/duplicati` line (YAM:1823-1831; YAM:47-56).
 12. **Backup reports may leak to a cloud endpoint with an embedded bearer token** — treat `additional-report-url` as a credential (YAM:1720-1722, 1888-1890).
@@ -203,14 +203,14 @@ Residuals the closures explicitly left behind (H0907:33-43): §8.21.5 residuals 
 37. **A file-vs-process secret divergence is invisible to file-only checks** — for 74 minutes the fresh set's key existed only inside one PID; run `duplicati_secret_check.py` around long secret-holding jobs (H0823:19-50).
 38. **Name the passphrase key explicitly; two 32-char values are indistinguishable by length**; rotating never re-encrypts existing volumes, so retain `PASSPHRASE_OLD` indefinitely (H0823:174-197).
 39. **Any GET/modify/PUT of a job must replace the 15-char passphrase mask with the real value**, guarded by a fingerprint check; never "simplify" it (YAM:366-373, 508-517).
-40. **The server settings DB stores the passphrase in cleartext without `SETTINGS_ENCRYPTION_KEY`** — "treat this DB as key material"; never dump/diff it into a transcript; keep copies in 0700 dirs (YAM:1919-1943; H0907:246-249). Owner rejected the encryption key because it "adds a third key needing escrow" (YAM:1940-1942).
+40. **The server settings DB stores the passphrase in cleartext without `SETTINGS_ENCRYPTION_KEY`** — "treat this DB as key material"; never dump/diff it into a transcript; keep copies in 0700 dirs (YAM:1919-1943; H0907:246-249). The Overtoad rejected the encryption key because it "adds a third key needing escrow" (YAM:1940-1942).
 41. **Escrow before sweeping stray secrets** — the git-ignored worktree `.env` is deleted silently by `git worktree remove` (YAM:1683-1684, 1700-1706).
 42. **Root-run backups include 0000-mode files a user run skipped** (e.g. the release-train private key); decide inclusion deliberately (YAM:319-325; H0824:263-266).
 
 ### E. Checker/tooling hygiene (the "stale checker" and "vacuous pass" classes)
 43. **A tool that reports on a resource must locate it the way the system does (ask `TargetURL`)** — a hardcoded path "produces a confident, well-formatted, wrong answer"; the census printed a false `DIVERGE` (YAM:963-982). **Destination-only disaster tools instead take `--dest` with no default** (YAM:1179-1187). Five instances recorded (YAM:2583-2587).
 44. **Sweep for the mount path, not the job name** — a `temp_backups/Yamaguchi` grep structurally missed `temp_backups/Ubuntu` (YAM:1963-1966).
-45. **An existential test is not a universal one** — a `grep -q VERIFIED` gate would have authorised deleting the last fallback on 1 pass + 16 failures (YAM:1058-1077).
+45. **An existential test is not a universal one** — a `grep -q VERIFIED` gate would have authorized deleting the last fallback on 1 pass + 16 failures (YAM:1058-1077).
 46. **Zero items must be a refusal, not a pass** — an empty destination printed "ALL VOLUMES DECRYPT-VALID" (YAM:2039-2057); a tool "returned exit 0 'all clear' on an unmounted destination" (H0823:253-254).
 47. **A refused run must leave no trace** — `build_job` overwrote a provenance record before its guards ran (YAM:1266-1282).
 48. **A verification flag that cannot change the outcome is cost without information** (`rsync --checksum` on an empty target) (YAM:867-890).
@@ -252,7 +252,7 @@ Residuals the closures explicitly left behind (H0907:33-43): §8.21.5 residuals 
 
 ---
 
-## 5. What the documented design left UNCOVERED or deferred, and pending owner decisions
+## 5. What the documented design left UNCOVERED or deferred, and pending Overtoad decisions
 
 **Coverage gaps (by design or by omission)**
 - **`/var/lib/docker/volumes`** — "16 juniper Docker volumes exist, including `…_juniper-cascor-snapshots` … C-1 material, zero copies" — outside both legs (H0821:90-91, 185). NO ARTIFACT of any later remedy.
@@ -270,11 +270,11 @@ Residuals the closures explicitly left behind (H0907:33-43): §8.21.5 residuals 
 - **tar lane excludes** `.claude` (hence worktrees), `data`, `logs`, `reports`, `resources`, `venv`, `dist`, `build` per repo (SCRIPT:111); loose parent-level files are not archived (LIFE:577-578).
 - **The stale job description** ("Development and Documents folders") — PLAN:210-211; NO ARTIFACT of correction.
 
-**Owner decisions recorded as pending (latest state in the record, 2026-09-08 / 09-12)**
+**The Overtoad decisions recorded as pending (latest state in the record, 2026-09-08 / 09-12)**
 1. `sudo smartctl -H -A /dev/sda` — "the single highest-value unchecked fact in the arc: … it guards the only remaining copy" (YAM:2773-2777, 2799).
 2. Read-only loop probe of the deleted sdc4 extent, then decide on recovering 2.3 KB and/or the 196 GB copy (YAM:2729-2754, 2800).
 3. The sdc2 NTFS-on-GPT grow beside live `/home` (YAM:2481-2495, 2801; H0907:98-108).
-4. Cloud reporting — "owner-**deferred, not rejected**" (YAM:1888-1890; H0907:223-225).
+4. Cloud reporting — "Overtoad-**deferred, not rejected**" (YAM:1888-1890; H0907:223-225).
 5. Removal PR for the disabled user lane (`util/systemd/duplicati-backup.*`, `~/.local/bin` copies) — "still unopened"; deployed copy diverges from repo (H0907:193-200; YAM:2530-2533).
 6. Watchdog `ProgramState` + queue check — "still worth building" (YAM:2302-2303; H0907:162-178); `paused-until` baseline sample (YAM:2289-2296).
 7. De-drift `yamaguchi_records_sync.bash` or label the mirror historical — two bodies of certification evidence "exist **only as prose in this note**" (YAM:2574-2587).
@@ -282,7 +282,7 @@ Residuals the closures explicitly left behind (H0907:33-43): §8.21.5 residuals 
 9. `--run-script-before` mount guard (remedy iii) "never applied or refused"; alerting A never revoked (H0907:229-232).
 10. Reconcile/delete the stray worktree `.env` (H0907:218-222).
 11. From H0821: O-1 (is `juniper-data` regenerable — treated as re-downloadable in YAM:1394 but never formally closed), **O-2** (has `sops-backup-key.sh` ever run — NO ARTIFACT), **O-5** (offsite — NO ARTIFACT), O-8 (resolved in effect by removing the cap).
-12. tar lane: delete the 111 GB plaintext `.tgz` on `EBC5-F0A3` "Once the owner is satisfied with the set" (LIFE:580-585) — NO ARTIFACT of deletion.
+12. tar lane: delete the 111 GB plaintext `.tgz` on `EBC5-F0A3` "Once the Overtoad is satisfied with the set" (LIFE:580-585) — NO ARTIFACT of deletion.
 13. PLAN decision 7 (retention) was "Deferred until restores are proven" (PLAN:244) — set by Paul instead; no plan amendment.
 14. Drift-guard test port across seven repos (H0907:123-149) — not backup-specific.
 
@@ -294,7 +294,7 @@ Residuals the closures explicitly left behind (H0907:33-43): §8.21.5 residuals 
 |---|---|---|
 | ≤ 2026-07-09 | pcalnon instance `/usr/bin/duplicati` on **:8300**, data `~/.config/Duplicati/` (job `Ubuntu`), launched by gnome-shell, `Linger=no`; root `duplicati-server` on **:8200**, data `/root/.config/Duplicati/`, job `yamaguchi` never completed. Last successful backup 2026-07-09 | H0821:73-76; DMG:347-355; RUN:74 |
 | 2026-07-12/13 | Pre-upgrade auto-snapshots of both DBs (schema-migration pairs, 2023-06 / 2025-08 / 2026-07); `BackendQuotaNear` 4 KiB; strict-mode wedge 07-13 | RUN:63-68, 74-78, 278-293 |
-| 2026-08-21 | Owner frees 1.1 TB, runs Repair + Resume ("server had been **PAUSED**"), scheduled run fails, starts Recreate 19:27:16; owner's manual copy `Duplicati-server_2026-08-21.sqlite` (not automatic); `Backup.DBPath` silently changed to the **server** DB between 18:19 and 19:27 | H0821:17-29; DMG:370; H0822:18-36, 204-206 |
+| 2026-08-21 | The Overtoad frees 1.1 TB, runs Repair + Resume ("server had been **PAUSED**"), scheduled run fails, starts Recreate 19:27:16; Overtoad's manual copy `Duplicati-server_2026-08-21.sqlite` (not automatic); `Backup.DBPath` silently changed to the **server** DB between 18:19 and 19:27 | H0821:17-29; DMG:370; H0822:18-36, 204-206 |
 | 2026-08-22/23 | DBPath corrected in UI (pid unchanged); `Schedule` table 0 rows; the two same-length `enc-v1` re-encryptions prove the stored passphrase intact | DMG:314-328 |
 | 2026-08-23 | Fresh job `Ubuntu-fresh` (id 3, `DQRVQNDIFX`) run by `duplicati-cli` as pcalnon; creds in a worktree `.env`; tmpfs staging; run 1 hang / run 2 rc=100 | H0823:74-85; H0824:42-47, 132-134 |
 | 2026-08-24 | Scheduled lane (`systemd --user`, `Linger=yes`); creds moved to `~/.config/duplicati-backup/env`; `dbconfig.json` maps old archive → `KCSYQNVYOP.sqlite` (orphan) | H0824:113-134; FSC:151-155 |
@@ -305,7 +305,7 @@ Residuals the closures explicitly left behind (H0907:33-43): §8.21.5 residuals 
 | 2026-08-25 | Job `Yamaguchi` id 2 imported on the portable server; job DB `BMXWPAOGLP.sqlite`; profile server DB (`~/.config/Duplicati/Duplicati-server.sqlite`, schema 19, jobs `Ubuntu`/`Ubuntu-fresh`) left **orphaned from any running server** | YAM:94, 194-195; H0825w:77 |
 | 2026-08-26 | `dbconfig.json` deleted (archived); `updates.disabled-2026-08-25/` deleted in Tier 1 | YAM:938, 854-857 |
 | 2026-08-29 | Escrow tooling; server-DB snapshot tooling; narrow-bind script ("Deleting the flag is sufficient" — DB already stores `server-listen-interface = loopback`) | YAM:1745-1748, 1812-1833 |
-| 2026-08-30 01:08 | Owner: `DAEMON_OPTS="--webservice-port=8300 --portable-mode"`, rollback file kept, "listening on localhost, port 8300"; `yamaguchi-server-db-snapshot.timer` (system, root) enabled, snapshot 160 KB `integrity_check ok`; **settings encryption key**: "No database encryption key was found. The database will be stored unencrypted. Supply … `SETTINGS_ENCRYPTION_KEY` or … `--disable-db-encryption`" — owner **rejects** the key ("adds a third key needing escrow") and accepts cleartext; recipe target moved to `_yamaguchi_keys/` | YAM:1901-1943; H0830:24-30, 68-71 |
+| 2026-08-30 01:08 | The Overtoad: `DAEMON_OPTS="--webservice-port=8300 --portable-mode"`, rollback file kept, "listening on localhost, port 8300"; `yamaguchi-server-db-snapshot.timer` (system, root) enabled, snapshot 160 KB `integrity_check ok`; **settings encryption key**: "No database encryption key was found. The database will be stored unencrypted. Supply … `SETTINGS_ENCRYPTION_KEY` or … `--disable-db-encryption`" — Overtoad **rejects** the key ("adds a third key needing escrow") and accepts cleartext; recipe target moved to `_yamaguchi_keys/` | YAM:1901-1943; H0830:24-30, 68-71 |
 | 2026-08-30/31 | Server `Paused` past `startup-delay` for 42.6 h with a queued job; resumed by API; restart test shows normal auto-resume; root cause unknown | YAM:2142-2166, 2239-2287 |
 | 2026-09-07/08 | Three reboots; `duplicati.service` returns 33 s after boot; user manager up before any graphical session (linger proven); `ProposedSchedule` survived; `NRestarts=0` | YAM:2612-2647, 2674-2680 |
 
@@ -322,7 +322,7 @@ Which process/user owned the live server at each stage: pcalnon GNOME-scope serv
 - **Coverage**: ten repos `juniper-canopy … juniper-slacker` (SCRIPT:102); `juniper-legacy` not in the default list (REF:657); per-repo `EXCLUDE_DIRS` = `.amp .benchmarks .claude .mypy_cache .playwright-mcp .pytest_cache .ruff_cache .serena .trunk dist logs reports resources data build venv` (SCRIPT:111); `cascor-snapshots` archived by default — the flag's `TRUE` is `0` (SCRIPT:106-116; REF:691); `--exclude-backups`, `--exclude-caches-all`, `--ignore-failed-read` (SCRIPT:155-163). Measured footprint after the exclude fix: **2.8 GB for 10 repos** vs 113 GB unexcluded (LIFE:552-562).
 - **Known defects (history)**: it "had **never produced an artifact**: it assigned `ENCRPYTED` but used `${ENCRYPTED}`, so `gpg -o ""`, and with no `set -u` it exited 0" — fixed in juniper-ml#1221 (H0821:235-241); the multi-device loop wrote both copies to the same path on the first drive while logging "OK" (SCRIPT:78-81); mount check on a subdirectory FATALed every run (SCRIPT:83-85); `--dry-run` once "fell through and wrote real archives while printing COMPLETE" (REF:651); the 2026-08-27 review of merged ml#1427: **B1** excludes inert three ways (literal quotes + trailing space; absolute vs relative member names; earlier string-splitting) — "~17,000× inflation, silently", `juniper-data` 97 GB → ">75 GB on the drive" (H0827:60-142; SCRIPT:70-73); **B2** `.tgz` name with bzip2 content — "Every archive this version writes is undecompressable by the documented recipe" (H0827:144-157); **B3** per-repo counters reset so COMPLETE printed over a failed repo (H0827:159-170); **B4** bzip2 3.8× slower for the same size (H0827:172-183); **B5** `INCLUDE_CASCOR_SNAPSHOTS` inverted (H0827:185-199); **B6** unanchored excludes would drop `src/**/data/` (H0827:201-207); **B8** legacy absent; `project_stats.bash` inert `du --exclude` (H0827:224-255). All B1–B6 recorded fixed on `origin/main` per REF:680-696 (relative anchored excludes, `.tbz2`, cross-repo totals, `EXCLUDE_CASCOR_SNAPSHOTS`) and LIFE:552 (juniper-ml#1439). bzip2 was **kept** (REF:661) despite B4's recommendation of gzip — a design choice the record leaves unexplained.
 - **Drills**: class 1 (pipeline) — `util/ad-hoc/2026-08-26_backup_restore_drill.bash` round-trips a synthetic tree with throwaway keys and a byte-flip negative control; **PASSES**, "re-drilled 2026-08-28 against the corrected bzip2 pipeline" (LIFE:494-511); class 2 (key) — "**CLOSED 2026-08-28**. All 15 archives of the `snapshot-2026-02-27` backup set were decrypted with the documented recipe … byte-identical across both devices … this exercised the real hardware path" (LIFE:513-519; juniper-ml#1442 per H0830:181). The drill once tested `tar -czf` while the script did `-cjf` (H0827:295-306) — corrected by the 08-28 re-drill.
-- **The plaintext archive**: a pre-existing **unencrypted** 111 GB `juniper-8.0.0_python_2026-02-27.tgz` on `EBC5-F0A3` — "both the exposure this script's asymmetric encryption exists to prevent and the capacity problem" (H0827:373-376); re-archived 08-28 as the labelled set `snapshot-2026-02-27` ("15 archives, 186 MB, on both devices, all verified by restore"); deletion of the plaintext remains "an owner decision" (LIFE:564-585). NO ARTIFACT of deletion.
+- **The plaintext archive**: a pre-existing **unencrypted** 111 GB `juniper-8.0.0_python_2026-02-27.tgz` on `EBC5-F0A3` — "both the exposure this script's asymmetric encryption exists to prevent and the capacity problem" (H0827:373-376); re-archived 08-28 as the labeled set `snapshot-2026-02-27` ("15 archives, 186 MB, on both devices, all verified by restore"); deletion of the plaintext remains "an Overtoad decision" (LIFE:564-585). NO ARTIFACT of deletion.
 - **Relationship to Duplicati**: LIFE:487-489 "It is **unrelated to the Duplicati path**"; H0830:179-182 and H0907:320-322 "a different mechanism this arc never covers". V3:218 notes the tar archive covers none of the worktree material (`.claude` excluded).
 
 ---
@@ -344,7 +344,7 @@ The pairwise contradictions are in §4. Residual uncertainties the record leaves
 ## What the documents cannot tell us
 
 - Anything after **2026-09-12** (V3's census: filesets through `20260911T140000Z`, 859 volumes, 202 GB, V3:27-29): whether daily runs still succeed, whether the watchdog still fires, whether `Linger` still reads yes, whether sda1 is mounted and healthy.
-- Whether the owner has executed any of §5's pending items (smartctl, loop probe, sdc2 grow, plaintext `.tgz` deletion, user-lane removal PR, cloud-reporting decision, `ProgramState` check, worktree filters, records-mirror de-drift).
+- Whether the Overtoad has executed any of §5's pending items (smartctl, loop probe, sdc2 grow, plaintext `.tgz` deletion, user-lane removal PR, cloud-reporting decision, `ProgramState` check, worktree filters, records-mirror de-drift).
 - The **actual** current content of `/etc/default/duplicati`, the live job's `TargetURL`/filters/schedule, `ProgramState`, or the server DB — the docs record snapshots (latest 09-08), not state; V3:74-77 warns even the snapshot DB is "at least one run stale".
 - Whether the escrow copies (password manager, printed sheet, sda1 `_yamaguchi_keys/env`) still match the live `env` — last verified byte-identical 08-29 (YAM:1745-1748) and present 09-08 (YAM:2785-2787).
 - Whether the offline "full Juniper archive" tier (PLAN:71) exists as anything other than the plaintext `.tgz` and the `snapshot-2026-02-27` set on the two USB drives; whether any copy is physically kept offline/air-gapped.
@@ -404,7 +404,7 @@ DEPLOYED / REPO-ONLY / DISABLED / UNKNOWN are **handoff claims** unless marked "
 | Aspect | As-built | Citation |
 |---|---|---|
 | What runs | Duplicati 2.3.0.4 (dpkg) `duplicati-server` started by the **system** unit `duplicati.service`, `--portable-mode`, web service on 8300; job **Yamaguchi**, id 2 | H5 §0:39-41; H5 §4:219-222 |
-| User | **root** (claim). The wrapper's commented "old unit" shows `User=duplicati`/`Group=duplicati` (WRAP:46-47), consistent with the owner's 08-21 wish to move off root (H1 §2.0:82) but contradicting every handoff through 09-07 → whether a `duplicati` user runs it now is **UNKNOWN** | H5 §0:39-40; H11 item 2:105-113 |
+| User | **root** (claim). The wrapper's commented "old unit" shows `User=duplicati`/`Group=duplicati` (WRAP:46-47), consistent with the Overtoad's 08-21 wish to move off root (H1 §2.0:82) but contradicting every handoff through 09-07 → whether a `duplicati` user runs it now is **UNKNOWN** | H5 §0:39-40; H11 item 2:105-113 |
 | systemd scope | system | H5 §6:258; H13 §1.6:177-178 |
 | Trigger | Duplicati's **internal scheduler**: `Schedule.Time=…T14:00:00Z, Repeat=1D` = daily 09:00 CDT, confirmed by Paul; `startup-delay=30m` after any server start | H6 §1:75; H7 §0:17; H11 item 4:183-185; H12:130-132 |
 | Reads | `/home/pcalnon/` plus the win10 VDI; win11 VDI removed 08-26 → "2 Sources, 44 filters, 10 settings" | H5 §0:55-60; H7 §0:18; H11 §0:20, item 2:110 |
@@ -416,7 +416,7 @@ DEPLOYED / REPO-ONLY / DISABLED / UNKNOWN are **handoff claims** unless marked "
 | Secret it needs | `PASSPHRASE` (AES). Stored **in cleartext** in the server DB `Option` table (BackupID=2); the server logs "No database encryption key was found" on every start. Operator copy: `~/.config/duplicati-backup/env` (0600) with `PASSPHRASE` + `PASSPHRASE_OLD`, both 32 chars, select by NAME | H12 §0:15-30; H4 §2:128-130; H5 §4:224 |
 | Web-UI credential | `DUPLICATI_WEB_CREDENTIAL` in the **primary checkout's** untracked `.env`, read by absolute path | `util/ad-hoc/yamaguchi_server_api.py:41-42`; H5 §4:223 |
 | Bind | loopback since 08-30: `DAEMON_OPTS="--webservice-port=8300 --portable-mode"` (the `--webservice-interface=any` flag deleted; the DB already stored `server-listen-interface=loopback`). `/etc/default/duplicati` still carries a **commented** line lacking `--portable-mode` — the restart trap | H12:111,115-119; H11 item 3:124-145; `util/ad-hoc/yamaguchi_narrow_bind.bash:19-43` |
-| Outbound | `remote-control-enabled=True`; `additional-report-url` → Duplicati cloud with a long-lived bearer JWT (exp "2028") — owner-deferred | H11 item 3:141-145; H12 item 6:168-170; H13 §1.8:223-225 |
+| Outbound | `remote-control-enabled=True`; `additional-report-url` → Duplicati cloud with a long-lived bearer JWT (exp "2028") — Overtoad-deferred | H11 item 3:141-145; H12 item 6:168-170; H13 §1.8:223-225 |
 | Status | **DEPLOYED** (claim): `LastRun=2026-09-07T14:00:00Z`, census 848 files → AGREE. Certified twice on the full ladder incl. post-migration drill 17/17. **Criterion 5 (reboot/logout survival) NEVER exercised** — one boot ID since 2026-08-16 | H13 §0:25; H6 §1:73; H8 §0:19; H13 §1.1:49-72 |
 
 ### Lane B — the disabled `systemd --user` CLI lane ("Ubuntu-fresh")
@@ -465,7 +465,7 @@ DEPLOYED / REPO-ONLY / DISABLED / UNKNOWN are **handoff claims** unless marked "
 | Reads | `${HOME}/Development/python/Juniper/<repo>` for 10 repos; excludes 16 top-level names per repo; `cascor-snapshots` **included** by default | JB:99-102, 111, 109 |
 | Writes | `/media/pcalnon/{EBC5-F0A3,DFF3-2782}/Juniper-8.0.0.python/Juniper[_<label>]_<repo>_<uuid>_<stamp>.tbz2.gpg` | JB:121-124, 303-305, 315-322, 434 |
 | Secret | **none to run** — asymmetric to two YubiKey-backed public keys; YubiKey needed only to restore | JB:27-31, 170-173 |
-| Status | in repo; **has been run** — owner reported symptoms from real runs under #1427; class-2 YubiKey drill CLOSED (ml#1442); both drives mounted 08-26 with 135 G / 67 G free | H9 §0:3-8; H12:179-182; H13 §5; H9 §6:357-359 |
+| Status | in repo; **has been run** — Overtoad reported symptoms from real runs under #1427; class-2 YubiKey drill CLOSED (ml#1442); both drives mounted 08-26 with 135 G / 67 G free | H9 §0:3-8; H12:179-182; H13 §5; H9 §6:357-359 |
 
 ### Lane F — other elements
 
@@ -490,20 +490,20 @@ DEPLOYED / REPO-ONLY / DISABLED / UNKNOWN are **handoff claims** unless marked "
 |---|---|---|---|
 | ≤07-09 | Last success of the pcalnon-profile `Ubuntu` job (gpg, `/mnt/Backups/Ubuntu` sda1, 50 MB skip, 37 filters) | — | H1 banner:13-14; §2.2:101-112 |
 | 07-12/13 | Destination filled (4 KiB free); a dblock wedged; an **interrupted compact** deleted 1,208 dblock/dindex pairs → five 2026-07 restore points destroyed | quota exhaustion | H1 banner:13-16; H3 §1:60-67 |
-| 08-21 (H1) | Two instances identified: **8300** `/usr/bin/duplicati` as pcalnon (real job) and **8200** `duplicati-server` as root (`yamaguchi`, never completed). Owner: off root to a dedicated user; O-7 asks whether to **remove** 8200. JB had never produced an artifact (`ENCRPYTED` typo) → #1221 (streamed `tar\|gpg`, mount guard, free-space, `--dry-run`) and #1223 (second recipient); single drive `DFF3-2782` | 42-day silent outage found while verifying C-1 | H1 §2.0:71-84; O-0:235-241; O-7:256-258; git `42ecac3d`, `486d6f6e` |
+| 08-21 (H1) | Two instances identified: **8300** `/usr/bin/duplicati` as pcalnon (real job) and **8200** `duplicati-server` as root (`yamaguchi`, never completed). The Overtoad: off root to a dedicated user; O-7 asks whether to **remove** 8200. JB had never produced an artifact (`ENCRPYTED` typo) → #1221 (streamed `tar\|gpg`, mount guard, free-space, `--dry-run`) and #1223 (second recipient); single drive `DFF3-2782` | 42-day silent outage found while verifying C-1 | H1 §2.0:71-84; O-0:235-241; O-7:256-258; git `42ecac3d`, `486d6f6e` |
 | 08-22 (H2) | `Backup.DBPath` corrupted (pointing at the server DB); schedule to be disabled; standing prohibitions (never Repair, never `kill -9`, `/mnt/Backups` is not a mountpoint); Jul-12 DB-restore runbook **withdrawn**; ~1.2 TB deleted 07-13 | Recreate ~49 days | H2 §1-§5 |
 | 08-23 (H3) | **`Ubuntu-fresh`** (id 3) started by CLI to `/media/pcalnon/temp_backups/Ubuntu` (**sdc4**, same disk as `/home`), dbpath `DQRVQNDIFX.sqlite`; passphrase file-vs-process divergence; `.env` holds `PASSPHRASE` + `PASSPHRASE_OLD`; plan: linger + user unit, alerting, migrate to sda1, remove root 8200 | archive damage proven; Schedule empty; `Linger=no` as outage mechanism | H3 §0; §1a:72-86; §3:144-155 |
 | 08-24 (H4) | Fresh backup failed twice (hang; `GPGFlushError` rc=100). **User lane shipped** (ml#1292): RUN 6 guards, FAIL, INST, units; `Linger=yes`; creds → `~/.config/duplicati-backup/env`; `--tempdir` off tmpfs to sdc4; three CRITICAL guard defects fixed; **timer held disabled**. Direction: investigate GPG, no AES yet | tmpfs staging; gpg flush failure | H4 §1:40-110; §2:113-152; git `4e64878b`, `22949055` |
-| 08-25 (H5) | **PIVOT** to the **system `duplicati-server`** (root, 8300, `--portable-mode`, data `/usr/lib/duplicati/data/`); "remove 8200" **superseded**; user lane superseded (0-for-3). **gpg → AES**. Retention + `--no-auto-compact`. Paul widened scope 14:14 (two VDIs, size cap removed). Restart trap closed; autoupdater shadow neutralised; `dbconfig.json` mis-mapping | GPG class unfixable; session-bound tray instance | H5 §0:37-64; §1:66-82 |
+| 08-25 (H5) | **PIVOT** to the **system `duplicati-server`** (root, 8300, `--portable-mode`, data `/usr/lib/duplicati/data/`); "remove 8200" **superseded**; user lane superseded (0-for-3). **gpg → AES**. Retention + `--no-auto-compact`. Paul widened scope 14:14 (two VDIs, size cap removed). Restart trap closed; autoupdater shadow neutralized; `dbconfig.json` mis-mapping | GPG class unfixable; session-bound tray instance | H5 §0:37-64; §1:66-82 |
 | 08-25/26 (H6) | Widened scope re-certified (coverage 1,241,950/…; HMAC 780/780; drill 17/17). Alerting **B** recommended over **A**; neither deployed. Schedule 14:00Z. Server-brain recipe. Migration options a/b/c. Retirement list incl. user lane | plan §7 criteria | H6 §0-§2 |
 | 08-26 (H7) | **B DEPLOYED** 12:30:59 CDT; win11 VDI **excluded**; 09:00 CDT confirmed; release-train key kept; first scheduled run Success 25 m | Paul's decisions | H7 §0:11-25 |
 | 08-26 (H8) | **Destination → `/mnt/Backups/Ubuntu/Yamaguchi` (sda1)**, criterion 6 CLOSED (copy → 811/811 decrypt-validate → PUT → proof run → AGREE → drill 17/17); `dbconfig.json` deleted; Tier 1+2 retirements (128 GB); sdc4 copy kept; two tools found hard-coding the old path | physically separate drive; sdc4 not in fstab | H8:9-11; §0-§2 |
-| 08-27 (H9) | JB **per-repo rewrite** merged (#1427; drives `EBC5-F0A3` + `DFF3-2782`); review finds B1 (excludes inert), B2 (`.tgz`/bzip2), B3 (counters reset), B4 (bzip2 slower), B5 (flag inverted), B6 (unanchored); drill drifted; unencrypted 111 GB `.tgz` on `EBC5-F0A3` | owner-reported slowness / >75 GB archives | H9 §0, §2, §4, §7 |
+| 08-27 (H9) | JB **per-repo rewrite** merged (#1427; drives `EBC5-F0A3` + `DFF3-2782`); review finds B1 (excludes inert), B2 (`.tgz`/bzip2), B3 (counters reset), B4 (bzip2 slower), B5 (flag inverted), B6 (unanchored); drill drifted; unencrypted 111 GB `.tgz` on `EBC5-F0A3` | Overtoad-reported slowness / >75 GB archives | H9 §0, §2, §4, §7 |
 | 08-28 | B1-B4 fixed, `--dry-run` made inert (#1439); `--repos`/`--label` (#1440); dry-run fall-through caught by `2026-08-28_backup_exclude_e2e.bash` | H9 | git `72cb4db6`, `870ccb37`; JB:490-495 |
 | 08-28 (H10) | **`--tempdir` → `~/.cache/duplicati-tmp`**; watchdog's first unattended fire; two scheduled runs Success from sda1; three stale-path tools fixed; purge = gating decision | non-durable sdc4 | H10 §0-§1 |
 | 08-29 (H11) | **Purge executed** (5,356 volumes / 2.3 TiB; 10 dlists kept); Tier 3 retired; key file **excluded from the backup and on disk `sdc`** with the sources; two DBs with opposite loss profiles; loopback plan = delete the `any` flag; cloud reporting noticed; criterion 5 deferred; user lane "fails safe — do not repair" | consolidation onto sda1; restorability audit | H11 §0; :69-81; :102-193 |
 | 08-29 | RUN guard 5 rewritten: resolve `DBPATH` (symlinked parent had let a live holder pass) and one `find` instead of per-fd `readlink` (59 s → 0.4 s) | verification on host | RUN:157-181; git `ed82c1f6`, `00c90942` |
-| 08-30 (H12) | Passphrase **cleartext** in the server DB (owner accepts; `SETTINGS_ENCRYPTION_KEY` rejected); two harnesses hard-code the sdc4 mount; **loopback DONE**; **server-DB snapshot timer DEPLOYED**; escrow HALF; `Paused` = `startup-delay`; class-2 tar drill confirmed closed | validation of the note's premises | H12 §0-§1; :105-177 |
+| 08-30 (H12) | Passphrase **cleartext** in the server DB (Overtoad accepts; `SETTINGS_ENCRYPTION_KEY` rejected); two harnesses hard-code the sdc4 mount; **loopback DONE**; **server-DB snapshot timer DEPLOYED**; escrow HALF; `Paused` = `startup-delay`; class-2 tar drill confirmed closed | validation of the note's premises | H12 §0-§1; :105-177 |
 | 09-02 (in H13) | dlist second copy relocated; README corrected; sdc4 **unmounted**; frozen set moved to sda1 | clearing sdc4 | H13 §0:27-29; §1.8:201-204 |
 | 09-07 (H13) | 848 files AGREE; criterion 5 still never exercised; sda SMART never read; `records_sync` dead; watchdog lacks `ProgramState`; 08-30 stuck-pause unknown; deployed-vs-repo runner divergence; removal PR unopened | closeout audit | H13 §0-§1 |
 | 09-20 | `scripts/duplicati-wrapper.bash` added (#1967) and revised (#1968): wrapper for a `duplicati.service` `ExecStart`, a `/home/duplicati/` home, `SETTINGS_ENCRYPTION_KEY`, default port 8300 | not covered by any handoff | git log; WRAP:17-57 |
@@ -512,7 +512,7 @@ Trajectories: **ports** 8300 (tray) + 8200 (root) → 8200 unit repurposed to 83
 
 ---
 
-## 3. Guards catalogue
+## 3. Guards catalog
 
 ### 3a. `util/duplicati_scheduled_backup.bash`
 
@@ -551,7 +551,7 @@ Trajectories: **ports** 8300 (tray) + 8200 (root) → 8200 unit repurposed to 83
 
 ## 4. `util/juniper-backup.bash` in depth
 
-**Device identification.** `MEDIA_NAMES=( "EBC5-F0A3" "DFF3-2782" )` (JB:121). No `blkid`/`UUID=`/label lookup: each is expected to be mounted at `/${MOUNT_NAME}/${USER_NAME}/<NAME>` = `/media/pcalnon/<NAME>` (JB:122-124, 303-305, 329) and to already contain `Juniper-8.0.0.python` (JB:124, 337-339 — no `mkdir`). The `XXXX-XXXX` shape is the form udisks gives an unlabelled FAT-family automount (inference from shape, not probed). A drive mounted anywhere else (e.g. fstab under `/mnt`) is `SKIP … not a mount point` (JB:332-336). H9 §6:357-359 confirms both mounted under `/media` on 08-26; the single-drive era is H1 §2:68.
+**Device identification.** `MEDIA_NAMES=( "EBC5-F0A3" "DFF3-2782" )` (JB:121). No `blkid`/`UUID=`/label lookup: each is expected to be mounted at `/${MOUNT_NAME}/${USER_NAME}/<NAME>` = `/media/pcalnon/<NAME>` (JB:122-124, 303-305, 329) and to already contain `Juniper-8.0.0.python` (JB:124, 337-339 — no `mkdir`). The `XXXX-XXXX` shape is the form udisks gives an unlabeled FAT-family automount (inference from shape, not probed). A drive mounted anywhere else (e.g. fstab under `/mnt`) is `SKIP … not a mount point` (JB:332-336). H9 §6:357-359 confirms both mounted under `/media` on 08-26; the single-drive era is H1 §2:68.
 
 **Mount detection.** `mountpoint -q` on the mount root, then `-d`/`-w` on the backup dir (JB:332-344). One missing drive degrades; zero usable is fatal (JB:420-424). `--dest DIR` bypasses the fan-out and is deliberately **not** mount-checked (JB:394-406).
 
@@ -602,7 +602,7 @@ Would have to change:
 
 **Does the code implement the claimed precedence? (read, not run)**
 - *Layer order — yes, mechanically*: inputs (WRAP:154-163) → `DAEMON_OPTS` (165-174) → local options (176-185) → default port if absent (187-189); earlier layers win.
-- *Layers are not tokenised*: `("${*}")` and `("${DAEMON_OPTS}")` are **one-element** arrays holding the whole string (WRAP:102, 105); the dedup key is the text before the first `=` of the blob (156-159), so only the first option of a multi-option layer participates and the blob is kept or dropped whole.
+- *Layers are not tokenized*: `("${*}")` and `("${DAEMON_OPTS}")` are **one-element** arrays holding the whole string (WRAP:102, 105); the dedup key is the text before the first `=` of the blob (156-159), so only the first option of a multi-option layer participates and the blob is kept or dropped whole.
 - *Dedup is substring*: `grep -- "${KEY}"` over the accumulated string (160, 171, 182, 187) — a prefix key (e.g. `--log-file` vs `--log-file-log-level`) suppresses a later layer's distinct option.
 - *The exec collapses everything into one argv element*: `exec "${DUPLICATI_SERVER}" "${DUPLICATI_OPTS}"` (WRAP:199) passes the space-joined string, trailing space included, as a **single argument** — the same "space-joined string quoted into one argv element" shape JB's header records as rev-1 of its own exclude bug (JB:70-71, 236). Whether duplicati-server tolerates it is unverifiable without running (not done).
 - *Layer 2 is never read by the script*: `DUPLICATI_ENV_GLOBAL` is defined (WRAP:76) but never sourced; `${DAEMON_OPTS}` is consumed from the inherited environment (104). Precedence 2 holds only under systemd's `EnvironmentFile=`; by hand it vanishes.
@@ -610,7 +610,7 @@ Would have to change:
 - *No `--portable-mode` default*: only the port is injected (83-84, 187-189). If `DAEMON_OPTS` is absent and `.env` lacks it, the server starts without `--portable-mode` — the restart trap that "cost this arc a full session" (H11 item 3:124-136; `yamaguchi_narrow_bind.bash:31-38`), reintroduced by construction.
 - *Binary path*: `/usr/lib/duplicati/duplicati-server` (WRAP:75) vs the handoff-era `/usr/bin/duplicati-server`; which exists is **UNKNOWN**.
 
-**Credential-shaped literal.** WRAP:49, inside the commented "Old Unit file" block, is an `Environment=SETTINGS_ENCRYPTION_KEY=<value>` line whose value is a 36-character mixed string (12 upper, 14 lower, 5 digits, 5 symbols); present at line 49 in both the 1967 and 1968 versions; not quoted here. WRAP:196 prints `env | grep SETTINGS_ENCRYPTION_KEY` — gated behind `DEBUG_MODE` in HEAD but **unconditional** in 1967 (its line 207), so the first merged revision echoed the key to stdout/journal on every start. `SETTINGS_ENCRYPTION_KEY` is exactly the mechanism the owner **rejected** on 2026-08-30 ("adds a third key needing escrow … worse recovery story", H12 §0:68-71); the wrapper implies that decision was reversed or is being revisited — the handoffs cannot say.
+**Credential-shaped literal.** WRAP:49, inside the commented "Old Unit file" block, is an `Environment=SETTINGS_ENCRYPTION_KEY=<value>` line whose value is a 36-character mixed string (12 upper, 14 lower, 5 digits, 5 symbols); present at line 49 in both the 1967 and 1968 versions; not quoted here. WRAP:196 prints `env | grep SETTINGS_ENCRYPTION_KEY` — gated behind `DEBUG_MODE` in HEAD but **unconditional** in 1967 (its line 207), so the first merged revision echoed the key to stdout/journal on every start. `SETTINGS_ENCRYPTION_KEY` is exactly the mechanism the Overtoad **rejected** on 2026-08-30 ("adds a third key needing escrow … worse recovery story", H12 §0:68-71); the wrapper implies that decision was reversed or is being revisited — the handoffs cannot say.
 
 ---
 
@@ -620,7 +620,7 @@ Would have to change:
 
 | # | Item | Citation |
 |---|---|---|
-| 1 | **Criterion 5 — reboot/logout survival NEVER exercised**; `yamaguchi_reboot_verify.bash pre/post` prepared; owner reboots on his schedule; post-reboot sdc4 absent so several tools refuse by design | H13 §1.1:49-72; H11 item 4:147-185 |
+| 1 | **Criterion 5 — reboot/logout survival NEVER exercised**; `yamaguchi_reboot_verify.bash pre/post` prepared; Overtoad reboots on his schedule; post-reboot sdc4 absent so several tools refuse by design | H13 §1.1:49-72; H11 item 4:147-185 |
 | 2 | **sdc4 reclaim**: cleared by content but "the literal claim is FALSE; the operational claim holds" (5 paths/17 dirs only on sdc4, one zero-byte notebook vacuously matched); **`sda` health never checked**; re-verify sda1 after each move; sdc2 grow is NTFS on the disk carrying live `/home` — rescue boot only | H13 §1.2:74-108 |
 | 3 | **Print the escrow sheet** (sheet present ⇒ owed); password-manager copy interim; third copy `/mnt/Backups/Ubuntu/_yamaguchi_keys/env` | H13 §0:30, §1.3:110-121; H12 item 2:146-151 |
 | 4 | Drift-guard tests missing in seven repos (CI item carried in the handoff, not backup infrastructure) | H13 §1.4 |
@@ -653,7 +653,7 @@ Would have to change:
 | "Records mirror NOT re-synced" | Already current | H10:92 → H11:63-65 |
 | "PR #1433 open" | Merged 08-28 | H10 §0:16 → H11:62 |
 | "Loopback already staged" | Stale; done 08-30 by deleting the `any` flag | H11:66-67; H12:111, 115-119 |
-| "Encrypted passphrase in `Duplicati-server.sqlite`" (note sections, snapshot unit comment, SNAP:20/36) | **Cleartext**; owner accepts and documents | H11:110-113; yamaguchi-server-db-snapshot.service:5 → H12 §0:13-76 |
+| "Encrypted passphrase in `Duplicati-server.sqlite`" (note sections, snapshot unit comment, SNAP:20/36) | **Cleartext**; Overtoad accepts and documents | H11:110-113; yamaguchi-server-db-snapshot.service:5 → H12 §0:13-76 |
 | "`PASSPHRASE` survives only as root-only material in one unbacked-up DB" | False three ways | H11 §0:34-36 → H12:134-136 |
 | `ProgramState=Paused` as incident | `startup-delay=30m`; no reboot | H12:130-133 |
 | Census 818 | 823 → 848; only AGREE/DIVERGE signals | H11:254 → H12:137-138 → H13 §0:13-16, 25 |
@@ -824,7 +824,7 @@ drwxrwxr-x temp1/                                                   birth 09-20 
 
 `/home/pcalnon/.config/Duplicati/` (top level, `drwx------ pcalnon 700`): `Duplicati-server.backup 479232 (mtime 08-25 02:19:47)`, `Duplicati-server.sqlite 4096 (mtime 08-25 02:19:48, ctime 09-19 21:20:55)`, `-shm 32768 (mtime 09-19 21:20:56)`, `-wal 112587272 (mtime 08-25 02:20:46)`, `Duplicati.GUI.TrayIcon-crashlog.txt (mtime 09-19 21:20:56)`, `installation.txt (mtime 09-20 18:10:32)`, `machineid.txt`, `backups/`, `control_dir_v2/lock_v2 (mtime 08-21 16:25:38)`. `cmp` shows `installation.txt`, `machineid.txt` and the crashlog are byte-identical between the two directories; `sha256` of the 4096-byte `Duplicati-server.sqlite` is identical in both (`352a9bb2…`), as is `Duplicati-server.backup` (`e10e28d1…`).
 
-**Data-folder inference.** Service start 18:19:42; new WAL born 18:19:43.917 (= data dir mtime); `control_dir_v2/lock_v2` mtime 18:19:45.109; wrapper logged "Server has started" 18:19:46; the live DB's `ErrorLog` rows are stamped 18:39–18:42 and the `-shm` was written 18:43:41. Everything the running server has written since start landed in `/home/duplicati/.config/Duplicati`. Limits: the lock mtime alone proves only that *some* Duplicati instance initialised this folder 3 s after the start; it cannot exclude the server also touching `/usr/lib/duplicati/data` (700, unreadable to me). Root can settle it with `ls -l /proc/1397393/fd`.
+**Data-folder inference.** Service start 18:19:42; new WAL born 18:19:43.917 (= data dir mtime); `control_dir_v2/lock_v2` mtime 18:19:45.109; wrapper logged "Server has started" 18:19:46; the live DB's `ErrorLog` rows are stamped 18:39–18:42 and the `-shm` was written 18:43:41. Everything the running server has written since start landed in `/home/duplicati/.config/Duplicati`. Limits: the lock mtime alone proves only that *some* Duplicati instance initialized this folder 3 s after the start; it cannot exclude the server also touching `/usr/lib/duplicati/data` (700, unreadable to me). Root can settle it with `ls -l /proc/1397393/fd`.
 
 ## 4. The journal
 
@@ -959,7 +959,7 @@ Observations (O) kept apart from inferences (I; each with the single observation
 - **O**: the live data dir and every DB file in it are mode **777** (ctimes 18:25:47 / 18:33:45 on 09-20); `/home/duplicati/bin` and the symlink 777; `/etc/default/duplicati` owned by the service user.
 - **O**: `SETTINGS_ENCRYPTION_KEY` material is present in the system journal in four forms (§4 counts) and a 36-char key literal is committed to the public-remote repo in the wrapper header (§5). The two candidate keys differ (36 vs 32 chars).
 - **O**: (d) and (e) both use `ID 2` (`Ubuntu` vs `Yamaguchi`); the watchdog hardcodes `--backup-id 2`.
-- **I-1** The server on :8300 has no jobs because at 18:19:42 it opened an empty 1-page main file whose WAL had been moved (as root) into `temp/` between 18:18:49 and 18:19:26, and so initialised a fresh v12 schema (WAL born 18:19:43.917, 90 frames, 0 `Backup` rows). *Refuter*: the (b) WAL copy containing `Backup` rows — it contains none.
+- **I-1** The server on :8300 has no jobs because at 18:19:42 it opened an empty 1-page main file whose WAL had been moved (as root) into `temp/` between 18:18:49 and 18:19:26, and so initialized a fresh v12 schema (WAL born 18:19:43.917, 90 frames, 0 `Backup` rows). *Refuter*: the (b) WAL copy containing `Backup` rows — it contains none.
 - **I-2** Even with that WAL in place the copy could never have produced the Yamaguchi job: `~pcalnon/.config/Duplicati/` holds only a misfiled local DB (v19) and a v11 `.backup` naming `Ubuntu`/`Ubuntu-fresh`. The Yamaguchi definition exists in `/usr/lib/duplicati/data/Duplicati-server.sqlite` (last independently seen 09-20 08:45:01) and, consistently, in `~/.local/state/duplicati-server-db/Duplicati-server.sqlite` (quick_check ok). *Refuter*: root finding that file absent or of a different size than 240 KiB.
 - **I-3** Removing `--portable-mode` is what redirected the data folder from `/usr/lib/duplicati/data` to `~duplicati/.config/Duplicati` (Duplicati's portable mode selects `<exe dir>/data`). *Refuter*: a root `ls -la /usr/lib/duplicati/data/control_dir_v2/lock_v2` with mtime ≈ 18:19:45.
 - **I-4** The real DB's sensitive fields have been encrypted with an *explicit* key since the 09-18 21:03:27 start (first start without the "no key" warning; followed by `Mismatch` when the key changed and `Missing` when it was removed), and that key is **not** the current `.env` key (16:44 on 09-20 produced `Mismatch` with the `.env` key against a DB created under the unit-supplied key). Whether it equals the committed 36-char literal is undetermined. *Refuter*: the server opening `/usr/lib/duplicati/data` under the `.env` key without `SettingsEncryptionKeyMismatchException`.
@@ -989,13 +989,13 @@ Observations (O) kept apart from inferences (I; each with the single observation
 
 ---
 
-## Report 2b — Static and behavioural analysis of the new Duplicati systemd wrapper lane, plus deployment drift
+## Report 2b — Static and behavioral analysis of the new Duplicati systemd wrapper lane, plus deployment drift
 
 Subagent id `a4e2d16232cb9d787` (42,465 characters).
 
 <!-- markdownlint-disable -->
 
-# Duplicati systemd wrapper lane — static + behavioural analysis
+# Duplicati systemd wrapper lane — static + behavioral analysis
 
 **Scope.** `scripts/duplicati-wrapper.bash` at worktree HEAD `52571621` (PR #1968), compared against GitHub `main` `d721fc78` (PR #1969, merged 08:07Z today, which changed the same file) and against the primary checkout that the live symlink resolves to. Everything below was done read-only, with synthetic inputs only; the real `.env`, `/etc/default/duplicati`, systemd, the journal and processes were never read or probed. Line numbers are the **worktree** copy unless prefixed `M:` (main; `M = W+19` for `W>=107`, `M:109–123` is the new `--daemon-opts` block). Raw transcripts are saved under `/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/227cf645-dd93-4802-91f7-23dcaa92c971/scratchpad/agent4-static/` (`results.txt`, `results_extra.txt`, `results_extra2.txt`, `results_main.txt`, `shellcheck.txt`).
 
@@ -1005,7 +1005,7 @@ Subagent id `a4e2d16232cb9d787` (42,465 characters).
 2. **The `.env` parser is `eval`-based command execution** (W:134–135 / M:153–154). `TEST_SEMI=a;echo INJECTED` printed `INJECTED`; `$(…)` and backticks execute; a key named `DUPLICATI_SERVER` in the `.env` redirects the `exec` target (`ARGV[0]=</tmp/not-duplicati>`). The `.env` lives in a **0777 directory** (`/home/duplicati/.config/Duplicati`), so any local user can unlink/replace it. **Critical.**
 3. **The on-disk unit and the wrapper on `main` are mutually incompatible.** The on-disk `ExecStart=… '--daemon-opts="${DAEMON_OPTS}"'` delivers ONE argv element `--daemon-opts="--webservice-port=8300"`; main's wrapper turns that into `ARGV[1]=< "--webservice-port >` (no port, stray quote, leading space); the worktree wrapper turns it into `ARGV[1]=<--daemon-opts="--webservice-port=8300" >` and **suppresses** both the env-derived and default port. The service only works while the previously loaded unit (`${DAEMON_OPTS}` bare) is still in memory; the next `daemon-reload`/reboot brings Duplicati up with no port option. **Critical (availability).**
 4. **`exec "${DUPLICATI_SERVER}" "${DUPLICATI_OPTS}"` (W:199 / M:218) always passes exactly one argv element** containing every option plus a trailing space; two options can never be delivered as two arguments through this wrapper, whatever the unit does. **High.**
-5. **The live ExecStart is a symlink into the owner's git working tree** (`/home/duplicati/bin/duplicati-wrapper.bash -> /home/pcalnon/Development/python/Juniper/juniper-ml/scripts/duplicati-wrapper.bash`, directory `/home/duplicati/bin` is `drwxrwxrwx`). The target's content changed three times between 02:15 and 03:14 local today (uncommitted → HEAD → main). **High.**
+5. **The live ExecStart is a symlink into the Overtoad's git working tree** (`/home/duplicati/bin/duplicati-wrapper.bash -> /home/pcalnon/Development/python/Juniper/juniper-ml/scripts/duplicati-wrapper.bash`, directory `/home/duplicati/bin` is `drwxrwxrwx`). The target's content changed three times between 02:15 and 03:14 local today (uncommitted → HEAD → main). **High.**
 6. **The vendor unit was edited in place** (`dpkg` md5 `e989e07f…` vs on-disk `9fe951a5…`, not a conffile) — the next `duplicati` package upgrade silently restores `ExecStart=/usr/bin/duplicati-server $DAEMON_OPTS` and drops the wrapper (and with it the `.env`-sourced settings key). **High.**
 7. **`util/ad-hoc/yamaguchi_server_db_snapshot.py:52` still snapshots `/usr/lib/duplicati/data/Duplicati-server.sqlite`** while the migrated server's DB is at `/home/duplicati/.config/Duplicati/Duplicati-server.sqlite`; its 0700 pcalnon-owned destination (`:105–107`, `:139`) is unreadable by a `duplicati`-user server, so the snapshot cannot ride along in the backup either way. The identical unit is installed under `/etc/systemd/system/`. **High.**
 
@@ -1021,14 +1021,14 @@ Subagent id `a4e2d16232cb9d787` (42,465 characters).
 | `git log -- scripts/duplicati-wrapper.bash` (worktree) | `52571621 2026-09-20 17:59:22 -0500 Feat/duplicati wrapper script for systemd unit (#1968)`; `6708cb28 2026-09-20 17:26:27 -0500 feat(duplicati): add … (#1967)`. `git log --all -S'SETTINGS_ENCRYPTION_KEY='` additionally finds pre-squash commits `b4aeed52` and `60d1c45d` on `feat/duplicati-wrapper-script-for-systemd-unit` (local + `origin`). |
 | Repo visibility | `{"isPrivate":false,"url":"https://github.com/pcalnon/juniper-ml","visibility":"PUBLIC"}` |
 | CI on #1967/#1968 | All 21 checks `pass` including `Security Scan` (gitleaks-action v3.0.0 with `.gitleaks.toml`), `Pre-commit (3.12/3.13/3.14)`, `CodeQL`. |
-| Primary vs worktree `diff` | At my first probe the primary (`12863 B`, mtime `02:15`) already held the `--daemon-opts` revision, uncommitted; at `03:04:40` it was byte-identical to HEAD `52571621` (`7f5db338…`); at `03:13:57` it became identical to main `d721fc78` (`09018fba…`, 218 lines). `diff worktree main` = the block shown in §3(c)/§4 (arrays initialised as `()`, new `DAEMON_OPTS_SWITCH` parsing, removal of the `if [[ "${DAEMON_OPTS}" != "" ]]` block). `diff primary main` exit 0 now. |
+| Primary vs worktree `diff` | At my first probe the primary (`12863 B`, mtime `02:15`) already held the `--daemon-opts` revision, uncommitted; at `03:04:40` it was byte-identical to HEAD `52571621` (`7f5db338…`); at `03:13:57` it became identical to main `d721fc78` (`09018fba…`, 218 lines). `diff worktree main` = the block shown in §3(c)/§4 (arrays initialized as `()`, new `DAEMON_OPTS_SWITCH` parsing, removal of the `if [[ "${DAEMON_OPTS}" != "" ]]` block). `diff primary main` exit 0 now. |
 | Live symlink | `lrwxrwxrwx duplicati duplicati /home/duplicati/bin/duplicati-wrapper.bash -> /home/pcalnon/Development/python/Juniper/juniper-ml/scripts/duplicati-wrapper.bash`; `/home/duplicati/bin` is `drwxrwxrwx`; `namei -l` shows every path component traversable (`/home/pcalnon` 755, file `-rwxrwxr-x pcalnon pcalnon`). |
 
 **Findings**
 
 - `scripts/duplicati-wrapper.bash:49` — credential-shaped literal inside the "Old Unit file" comment (`Environment=SETTINGS_ENCRYPTION_KEY=<36 chars>`), public since `2026-09-20T22:26Z`, still on `main` — evidence: `gh pr diff 1967 | grep -c 'SETTINGS_ENCRYPTION_KEY='` = 1; `gh api …/contents/…?ref=d721fc78 | grep -n` = `line 49`; `git grep -l` finds no other tracked file (notes/prompts excluded) — **critical** — treat as compromised: rotate the Duplicati settings-encryption key (re-encrypt the server DB), strip the line, rewrite history on `main` + the feature branch, request GitHub cache purge, add a gitleaks rule for `SETTINGS_ENCRYPTION_KEY=|--settings-encryption-key=`.
 - `.gitleaks.toml:38–41` — allowlist is fine; the miss is most plausibly the generic-api-key rule's value charset (the literal contains `$%*@`) — **medium** (inference, see cannot-establish) — add an explicit rule.
-- `/home/duplicati/bin` (0777) and the symlink into the owner's working tree — any process running as pcalnon (every Claude session, `git checkout/stash/pull`) rewrites the code that runs as `duplicati`; any local user can replace the symlink — **high** — `install -o root -g root -m 0755` a copy under `/usr/local/lib/duplicati/` and point `ExecStart` there; `chmod 0755 /home/duplicati/bin`.
+- `/home/duplicati/bin` (0777) and the symlink into the Overtoad's working tree — any process running as pcalnon (every Claude session, `git checkout/stash/pull`) rewrites the code that runs as `duplicati`; any local user can replace the symlink — **high** — `install -o root -g root -m 0755` a copy under `/usr/local/lib/duplicati/` and point `ExecStart` there; `chmod 0755 /home/duplicati/bin`.
 
 ## 2. Lint (raw)
 
@@ -1053,7 +1053,7 @@ Finding: **shellcheck is clean at every severity on both revisions while the scr
 
 ## 3. Semantics review (by reading)
 
-**(a) `${*}` / `DAEMON_OPTS` parsing — W:100–106 / M:107–124.** `DUPLICATI_INPUT_PARAMS=("${*}")` (W:102) is a one-element array holding all positional parameters joined with the first character of `IFS` (a space) — never many elements (case x-g: two argv elements became `ARGV[1]=<--webservice-port=8300 --webservice-interface=loopback >`). In the worktree, W:91–93 initialise the arrays as **scalars** (`""`), so when no argv/no `DAEMON_OPTS` is given, `"${DUPLICATI_INPUT_PARAMS[@]}"` at W:154 yields one empty element, `grep -- ""` matches the empty `DUPLICATI_OPTS`, and a bare space is appended: `ARGV[1]=< --webservice-port=8300 >` (leading space). Main fixes the initialisation (`()`, M:97–99) but its `--daemon-opts` extraction (M:113 `cut -d '=' -f 2`) yields `"--webservice-port` for `--daemon-opts="--webservice-port=8300"`, and M:114 `"${DUPLICATI_INPUT_PARAMS[@]/$PARAM}"` blanks the element instead of removing it (re-introducing the leading space). Main also **deletes** the `if [[ "${DAEMON_OPTS}" != "" ]]` block, so the `DAEMON_OPTS` environment variable is no longer consulted at all (M-x-d: env `--webservice-port=8300 --webservice-interface=loopback` → `ARGV[1]=<--webservice-port=8300 >`, interface option gone). **High.**
+**(a) `${*}` / `DAEMON_OPTS` parsing — W:100–106 / M:107–124.** `DUPLICATI_INPUT_PARAMS=("${*}")` (W:102) is a one-element array holding all positional parameters joined with the first character of `IFS` (a space) — never many elements (case x-g: two argv elements became `ARGV[1]=<--webservice-port=8300 --webservice-interface=loopback >`). In the worktree, W:91–93 initialize the arrays as **scalars** (`""`), so when no argv/no `DAEMON_OPTS` is given, `"${DUPLICATI_INPUT_PARAMS[@]}"` at W:154 yields one empty element, `grep -- ""` matches the empty `DUPLICATI_OPTS`, and a bare space is appended: `ARGV[1]=< --webservice-port=8300 >` (leading space). Main fixes the initialization (`()`, M:97–99) but its `--daemon-opts` extraction (M:113 `cut -d '=' -f 2`) yields `"--webservice-port` for `--daemon-opts="--webservice-port=8300"`, and M:114 `"${DUPLICATI_INPUT_PARAMS[@]/$PARAM}"` blanks the element instead of removing it (re-introducing the leading space). Main also **deletes** the `if [[ "${DAEMON_OPTS}" != "" ]]` block, so the `DAEMON_OPTS` environment variable is no longer consulted at all (M-x-d: env `--webservice-port=8300 --webservice-interface=loopback` → `ARGV[1]=<--webservice-port=8300 >`, interface option gone). **High.**
 
 **(b) `.env` parser — W:107–148 / M:126–167.**
 - W:122/124 `cut -d '=' -f 1|2`: value truncated at the **second** `=` — `TEST_EQ=abc=def==` → `TEST_EQ=abc`; `--log-file=/tmp/a=b.log` → `--log-file=/tmp/a`. **Medium.**
@@ -1085,7 +1085,7 @@ A parser that splits each argv element at the first `=` sees, for the two-option
 
 **(h) Header claim W:12–30 ("contents of the .env file are parsed and all defined constants are exported").** Does not hold: an inherited variable is never overridden (viii: `TEST_PLAIN=preset` wins), a key that is a substring of any existing name or value is skipped, values are truncated at `=` and at spaces, CR is kept, the last line without a newline is dropped, quoted values with `=`/`'` fail silently, and option lines are not exported at all. The "already defined" branch means the `.env` **cannot** override anything systemd put in the environment (`Environment=`, `EnvironmentFile=`), so tier 3 can never beat tier 2 for environment variables — consistent with the header only if "precedence" is read as tier 2 > tier 3, which the header does say, but it means `.env` is a defaults file, not a config file. **Medium** — replace the parser with `set -a; . <file>; set +a` on a **trusted, root-owned** file, or a strict `KEY=VALUE` reader with no `eval`.
 
-## 4. Behavioural tests (synthetic; exec-neutered copies; `env -i`)
+## 4. Behavioral tests (synthetic; exec-neutered copies; `env -i`)
 
 Harness: copy of the wrapper with `DUPLICATI_SERVER` → `/nonexistent/duplicati-server`, `DUPLICATI_ENV_LOCAL` → `<scratch>/synthetic.env`, and the `exec` line replaced by an `ARGV[n]=<…>` / `OPTS=<…>` / `env | grep ^TEST_` printer (`0` exec lines remain; safety gates asserted no real path survives). Every run exited 0. Literal outputs (`cat -v`; `^M` = CR):
 
@@ -1167,7 +1167,7 @@ On disk (0644 root, 461 B, mtime `2026-09-21 01:44`): `[Unit] Description=Duplic
 | `UMask` | default 0022; the data dir and all DB files are already **0777** (`Duplicati-server.sqlite -rwxrwxrwx`), `.env` is 0660 in a 0777 dir (deletable/replaceable by anyone) | `ls -la /home/duplicati/.config/Duplicati/` | high | `UMask=0077`; `chmod 0700` dir, `0600` files, `0600 .env` |
 | `SupplementaryGroups` | `id duplicati` → groups `139(duplicati)` only; `/mnt/Backups` is group-`duplicati`, so writes work; **reading pcalnon's home as source** will silently skip anything not other-readable | `getent`, `namei` | medium | `SupplementaryGroups=pcalnon` only if files are group-readable; otherwise `AmbientCapabilities=CAP_DAC_READ_SEARCH` (still with `NoNewPrivileges=yes`) |
 | `Environment=` for secrets | the old unit (W:40–57) carried the key in `Environment=`: `/usr/lib/systemd/system` is 0644 and *"Environment variables set for a unit are exposed to unprivileged clients via D-Bus IPC … Use LoadCredential=, LoadCredentialEncrypted= or SetCredentialEncrypted= … to pass data to unit processes securely"* (`man systemd.exec`). `EnvironmentFile=` avoids D-Bus exposure but still propagates to every child (gpg, run-scripts) | man text; `ls -l` | high | `LoadCredential=settings-key:/etc/credstore/duplicati-settings-key` (root 0600) → `$CREDENTIALS_DIRECTORY/settings-key` / `%d/settings-key`, readable only by `User=`. `SetCredential=` is explicitly *"not … for data that is supposed to be secret"*; `SetCredentialEncrypted=` (via `systemd-creds -p`) is acceptable inside a unit file |
-| Can Duplicati consume `%d/…`? | not verifiable here (no docs fetched, binary not run). Verifiable design: the wrapper reads the credential file itself (`SETTINGS_ENCRYPTION_KEY="$(<"${CREDENTIALS_DIRECTORY}/settings-key")"; export …`) so the value exists only in the service's own environment; whether `duplicati-secret-tool` / `--secret-provider` (both shipped) can read it natively is a question for the owner | `dpkg -L` shows `/usr/bin/duplicati-secret-tool` | — | — |
+| Can Duplicati consume `%d/…`? | not verifiable here (no docs fetched, binary not run). Verifiable design: the wrapper reads the credential file itself (`SETTINGS_ENCRYPTION_KEY="$(<"${CREDENTIALS_DIRECTORY}/settings-key")"; export …`) so the value exists only in the service's own environment; whether `duplicati-secret-tool` / `--secret-provider` (both shipped) can read it natively is a question for the Overtoad | `dpkg -L` shows `/usr/bin/duplicati-secret-tool` | — | — |
 | `/etc/default/duplicati` | conffile now owned **`duplicati:duplicati` 0644** (404 B, mtime `2026-09-20 16:39:58`; not read) — the service account can rewrite its own start options; anything secret in it is world-readable | `stat` | medium | `chown root:root`, `chmod 0644`, no secrets; or `0640 root:duplicati` |
 | `duplicati` account | login shell `/bin/bash` for a system service user | `getent passwd` | low | `usermod -s /usr/sbin/nologin duplicati` |
 | `Nice=19`/`IOSchedulingClass=idle` | a backup server at idle I/O class can starve under contention — but this is the vendor default | — | low | keep, or `best-effort`/7 as the user lane does |
@@ -1186,7 +1186,7 @@ Hardcoded assumptions and what the migration to a dedicated `duplicati` system u
 | `util/ad-hoc/yamaguchi_server_api.py:11,27,40` | `http://127.0.0.1:8300` | holds only while the wrapper delivers `--webservice-port=8300`; after a `daemon-reload` (§4 x-c/M-x-c) the server would start on Duplicati's default port and every client here reads UNREACHABLE | medium |
 | `…server_api.py:41–42` | `CRED_FILE=/home/pcalnon/Development/python/Juniper/juniper-ml/.env` (primary checkout, gitignored `.gitignore:189`, **mode 0664 = world-readable**), key `DUPLICATI_WEB_CREDENTIAL` | a new server instance/DB may carry a different UI password → login 401; file mode leaks the credential to every local user | medium |
 | `util/ad-hoc/yamaguchi_watchdog.py:59,87–89` | inherits the above | same | medium |
-| `…watchdog.py:160` / `yamaguchi_census.py:78` | `--backup-id 2` | job IDs live in the server DB; a fresh DB (4 KB + WAL) may not carry id 2 → `JOB_MISSING` alert (correct behaviour, but it will fire) | info |
+| `…watchdog.py:160` / `yamaguchi_census.py:78` | `--backup-id 2` | job IDs live in the server DB; a fresh DB (4 KB + WAL) may not carry id 2 → `JOB_MISSING` alert (correct behavior, but it will fire) | info |
 | `…watchdog.py:163`; `yamaguchi_watchdog_deploy.bash:22` | state under `~/.local/state/duplicati` (pcalnon user timer) | unaffected | — |
 | `util/ad-hoc/duplicati_api.py:49,53` | `127.0.0.1:8300`; `PW_FILE` default `.env` **relative to cwd** | a run from a worktree reads that worktree's `.env` (absent → crash) | low |
 | `…duplicati_api.py:69–84` | key candidates `DUPLICATI_UI_PASSWORD, UI_PASSWORD, PASSPHRASE_OLD, PASSPHRASE`; **bare-secret fallback sends the whole file as the password** | wrong-key silently posts the entire `.env` in the login body | medium |
@@ -1203,7 +1203,7 @@ Hardcoded assumptions and what the migration to a dedicated `duplicati` system u
 
 ## What this analysis cannot establish
 
-- **How Duplicati 2.4.0.0 parses the malformed argv** (` --webservice-port=8300 `, `--webservice-port=8300 --webservice-interface=loopback `, `--daemon-opts="…"`, ` "--webservice-port `): the binary was never executed; the "one option per argv element, split at the first `=`" behaviour is from knowledge of Duplicati's `CommandLineParser`, not observation. The journal (owned by another agent) will show the effective port and any "unsupported option" warning.
+- **How Duplicati 2.4.0.0 parses the malformed argv** (` --webservice-port=8300 `, `--webservice-port=8300 --webservice-interface=loopback `, `--daemon-opts="…"`, ` "--webservice-port `): the binary was never executed; the "one option per argv element, split at the first `=`" behavior is from knowledge of Duplicati's `CommandLineParser`, not observation. The journal (owned by another agent) will show the effective port and any "unsupported option" warning.
 - Whether the line-49 literal is the key **currently** in use, and whether `/home/duplicati/.config/Duplicati/.env` or `/etc/default/duplicati` contain it — neither file was read (stat only).
 - What the **loaded** unit actually is — taken from the task statement (`systemctl show`), not probed.
 - Empirical confirmation that systemd expands `${DAEMON_OPTS}` inside a single-quoted word — derived from the documented unquote-then-substitute pipeline; a transient `systemd-run` test was outside my write boundary. Verify with: `systemd-run --user -P -q -p 'Environment=DAEMON_OPTS=--webservice-port=8300' /bin/echo '--daemon-opts="${DAEMON_OPTS}"'`.
@@ -1213,7 +1213,7 @@ Hardcoded assumptions and what the migration to a dedicated `duplicati` system u
 - Whether Duplicati can consume `$CREDENTIALS_DIRECTORY`/`%d` files natively (`--secret-provider`, `duplicati-secret-tool` are shipped but were not run or documented here).
 - Whether the yamaguchi job (id 2) exists in the new server DB and what the watchdog status file currently says.
 
-No file was written into the repository; all artefacts are under the scratch directory named at the top.
+No file was written into the repository; all artifacts are under the scratch directory named at the top.
 
 <!-- markdownlint-enable -->
 
@@ -1229,7 +1229,7 @@ All research is complete; nothing further depends on another result. Final repor
 
 # Duplicati 2.x facts for the backup-infrastructure design (host: `duplicati 2.4.0.0 amd64`)
 
-Scratch directory for every quoted local artefact: `S = /tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/227cf645-dd93-4802-91f7-23dcaa92c971/scratchpad/agent5-research/` (help outputs in `S/help*/`, man pages in `S/man/`, upstream sources in `S/src/` and `S/tagged/`, packaging copies in `S/pkg/`, GitHub JSON in `S/gh/`, docs in `S/docs/`). Nothing was written into the repository. No sudo; nothing under `/home/duplicati`, `~/.config/Duplicati`, `/mnt/Backups` or `/usr/lib/duplicati/data` was touched.
+Scratch directory for every quoted local artifact: `S = /tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/227cf645-dd93-4802-91f7-23dcaa92c971/scratchpad/agent5-research/` (help outputs in `S/help*/`, man pages in `S/man/`, upstream sources in `S/src/` and `S/tagged/`, packaging copies in `S/pkg/`, GitHub JSON in `S/gh/`, docs in `S/docs/`). Nothing was written into the repository. No sudo; nothing under `/home/duplicati`, `~/.config/Duplicati`, `/mnt/Backups` or `/usr/lib/duplicati/data` was touched.
 
 ## 0. Sandbox run findings (important operational surprises)
 
@@ -1309,7 +1309,7 @@ Server help (`S/help/server-help.txt`): L43 `--settings-encryption-key: Use this
 
 (2.3.0.100–105 canaries were not listed; docs page only goes to "Version 9: Duplicati 2.2.0.0" / "Version 17: 2.2.0.0".)
 
-**Releases 2.3.0.x / 2.4.0.x with neighbours** (https://api.github.com/repos/duplicati/duplicati/releases, 268 releases, `S/gh/releases_table.tsv`; channel from tag; GitHub `prerelease` = false only for `_stable_`):
+**Releases 2.3.0.x / 2.4.0.x with neighbors** (https://api.github.com/repos/duplicati/duplicati/releases, 268 releases, `S/gh/releases_table.tsv`; channel from tag; GitHub `prerelease` = false only for `_stable_`):
 
 | Tag | Published (UTC) | Channel |
 |---|---|---|
@@ -1455,13 +1455,13 @@ Return codes (`S/help2/topic-returncodes.txt`): 0 success; 1 success, no files c
 ## NOT FOUND / could not verify
 
 - No upstream documentation page prescribing `User=` for `duplicati.service`; only the "dedicated service account" + `systemctl edit` drop-in guidance and `secure-datafolder --for-service`.
-- No docs sentence stating the file destination must not be modified by other software / sync clients / online-only placeholders; the behaviour is established from `FilelistProcessor.cs` only.
+- No docs sentence stating the file destination must not be modified by other software / sync clients / online-only placeholders; the behavior is established from `FilelistProcessor.cs` only.
 - The `Duplicati.GUI.TrayIcon.Net10` assembly name in the host crash log matches no file in `/usr/lib/duplicati` (2.4.0.0) nor any path in the upstream tree; which package/build wrote that log is unverified (crash-log naming rule cited in §3).
 - `/usr/lib/duplicati/data` on this host is owned by `duplicati:duplicati`, not root as the brief assumed; who created it (a `--portable-mode` run is commented out in `/etc/default/duplicati`) was not investigated (out of scope; directory not readable by pcalnon).
 - Schema listings for canaries 2.3.0.100–2.3.0.105 and 2.3.0.1–2.3.0.3 stables were not fetched (bracketing tags were), and the docs "Database versions" page stops at server v9 / local v17.
 - Dropbox web-upload limit: two help pages disagree (50 GB vs 375 GB caution); both quoted, not reconciled.
 - context7 (`/duplicati/documentation`) was consulted but every claim above is backed by the fetched primary page or source file; forum threads were not used as evidence.
 
-**Changed**: no repository files. Scratch artefacts only, under `S` (`run_local.bash`, `run_local2.bash`, `run_local3.bash`, `fetch_sources.bash`, `fetch2.bash`, `schema_hist.bash`, `schema_hist2.bash`, `man_extract.py`, and the captured outputs listed above).
+**Changed**: no repository files. Scratch artifacts only, under `S` (`run_local.bash`, `run_local2.bash`, `run_local3.bash`, `fetch_sources.bash`, `fetch2.bash`, `schema_hist.bash`, `schema_hist2.bash`, `man_extract.py`, and the captured outputs listed above).
 
 <!-- markdownlint-enable -->

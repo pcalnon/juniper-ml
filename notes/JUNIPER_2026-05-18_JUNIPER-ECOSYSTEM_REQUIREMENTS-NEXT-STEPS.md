@@ -260,7 +260,7 @@ The `scripts/validate_jr_id_refs.py` (to be written) reads the PR body from stdi
 
 **Status (2026-05-18): irrecoverable.** The v4-QA script `v2_citation_validate.py` was authored in `/tmp/` and is no longer on disk — the session sandbox where it lived has been reaped. It cannot be promoted because there is nothing to promote. This loss is the motivating incident for the new ecosystem-wide [Script placement rule](../AGENTS.md#script-placement-mandatory): utility scripts MUST live in `util/`, never in `/tmp/`.
 
-The successor must therefore be **built from scratch** at `util/requirements_drift_check.py`. The five detection categories that the lost script implemented are still spec'd in the table above; the file-rename heuristic (6th category) is the only addition relative to the lost behaviour. The cost is small (~150–200 lines of Python) and the spec is unambiguous, so the rebuild is tractable when triggered.
+The successor must therefore be **built from scratch** at `util/requirements_drift_check.py`. The five detection categories that the lost script implemented are still spec'd in the table above; the file-rename heuristic (6th category) is the only addition relative to the lost behavior. The cost is small (~150–200 lines of Python) and the spec is unambiguous, so the rebuild is tractable when triggered.
 
 ### Proposed permanent location
 

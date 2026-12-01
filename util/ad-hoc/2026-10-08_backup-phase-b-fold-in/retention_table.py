@@ -5,8 +5,8 @@ Project:     juniper-ml
 Sub-Project: backup infrastructure
 Author:      Paul Calnon
 Created:     2026-10-08
-Status:      ad-hoc -- evidence for the round-3 fold-in (R3B DEFECT-1 and the owner's 2026-10-08 ruling)
-Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+Status:      ad-hoc -- evidence for the round-3 fold-in (R3B DEFECT-1 and the Overtoad's 2026-10-08 ruling)
+Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related:     notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md (section 8, P0 steps 10-11)
              notes/JUNIPER_2026-10-03_JUNIPER-ECOSYSTEM_BACKUP-SYSTEM-STATE-ASSESSMENT-AND-RECOVERY-PLAN.md (section 6.4)
              util/ad-hoc/2026-10-04_backup-phase-b-round3/R3B.md (DEFECT-1; its own port lived in /tmp and is lost)
@@ -29,6 +29,23 @@ The nine filesets are ROUND-1-RECORD:58 (`find ... -name '*.dlist.*'` on the des
 been written since. All are assumed FULL backups (a partial one is never deleted -- it would only make the
 result smaller). Post-recovery filesets are newer than all nine, so they cannot change what happens to the nine
 (each frame keeps from its oldest member upward); the default scenario still models them.
+
+Correction, 2026-11-12 (DeleteHandler.cs read again at the same tag): the sentence in parentheses above is
+wrong on both counts. Inside a frame a partial fileset is kept, but the next interval is NOT measured from it
+(`if (isFullBackup) { lastKept = fileset; }`), so a partial one can change WHICH full fileset is deleted, not
+only how many. And a partial fileset older than every frame is deleted with the rest
+(`versionsToDelete.AddRange(clonedBackupList)` has no type check). The port still treats every fileset as full,
+and it works in UTC where Duplicati compares its own `DateTime.Now`. For both reasons
+util/ad-hoc/2026-11-11_phase_d_finish.py copies EVERY dlist aside and uses this port for a prediction only.
+
+Amendment, 2026-11-14 (the Overtoad's ruling on the Phase D sitting's question Q7): the policy to restore is now
+`2W:U,6M:1W,2Y:1M,5Y:2M`, so the two-week frame keeps every fileset. An interval of `U` (any case) is Duplicati's
+keep-all: RetentionPolicyValue.CreateFromString makes it zero (Options.cs 2059-2061 at the tag), IsKeepAllVersions()
+tests `Interval <= TimeSpan.Zero` (2019), and the walk keeps every fileset of that frame (DeleteHandler.cs 393). The
+port reads it the same way. A `U` TIMEFRAME (unlimited) is refused here: this port and the finish tool's pass instants
+need a finite frame. NEW_POLICY stays the 2026-10-08 string. For the nine the two give the same table: which filesets
+a frame takes depends only on their dates, not on what a smaller frame kept, and the nine left the two-week frame on
+2026-10-02.
 
 Usage:  retention_table.py [--policy P] [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--recovered-days N]
         Prints one row per run of dates with the same outcome for the nine. --check reproduces R3B's
@@ -58,8 +75,16 @@ def parse_span(text: str) -> timedelta:
     return timedelta(days=n * UNIT_DAYS[unit])
 
 
+def parse_interval(text: str) -> timedelta:
+    """An interval; `U` in any case is Duplicati's keep-all, interval zero (Options.cs 2059-2061 at the tag)."""
+    if text.upper() == "U":
+        return timedelta(0)
+    return parse_span(text)
+
+
 def parse_policy(text: str) -> list[tuple[timedelta, timedelta]]:
-    return [(parse_span(a), parse_span(b)) for a, b in (pair.split(":") for pair in text.split(","))]
+    """(timeframe, interval) pairs. A `U` timeframe raises ValueError: the port needs a finite frame."""
+    return [(parse_span(a), parse_interval(b)) for a, b in (pair.split(":") for pair in text.split(","))]
 
 
 def stamp(text: str) -> datetime:
@@ -76,7 +101,8 @@ def to_delete(filesets: list[datetime], now: datetime, policy: list[tuple[timede
             in_frame.insert(0, remaining.pop(0))
         last = None
         for f in in_frame:
-            if last is None or f - last >= interval:
+            # DeleteHandler.cs 393: the first, or a keep-all frame (interval zero), or at least the interval later.
+            if last is None or interval <= timedelta(0) or f - last >= interval:
                 last = f
             else:
                 deleted.add(f)

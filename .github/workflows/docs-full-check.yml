@@ -97,7 +97,7 @@ jobs:
           path: juniper-ml
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -125,7 +125,7 @@ jobs:
       - name: Validate all documentation links (cross-repo check)
         run: |
           cd "$GITHUB_WORKSPACE/juniper-ml"
-          juniper-check-doc-links --exclude templates --exclude history --exclude legacy --cross-repo check
+          juniper-check-doc-links --exclude templates --exclude history --exclude legacy --exclude tmp --cross-repo check
 
       # Plan §5.1 -- consumer-version-pin lint. Walks each cloned
       # consumer repo's ci.yml, extracts the ``juniper-doc-tools>=X,<Y``
@@ -168,6 +168,7 @@ jobs:
             --exclude fixes
             --exclude development
             --exclude CHANGELOG.md
+            --exclude tmp
             --cross-repo skip
           )
 
@@ -231,7 +232,7 @@ jobs:
       - name: Install juniper-ci-tools
         run: |
           python -m pip install --upgrade "pip>=26.1.1"
-          pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
 
       # Plan §5.1 (ci-tools) -- consumer-version-pin lint. Mirrors the
       # doc-tools §5.1 step above: walks each cloned consumer repo's
@@ -245,12 +246,16 @@ jobs:
           cd "$GITHUB_WORKSPACE/juniper-ml"
           python3 -m unittest -v tests/test_ci_tools_drift.py
 
-      # Defect-register §2.3 "Copy drift" -- the security guards that must hold
-      # identically in juniper-data's and juniper-cascor's forks of the
-      # service-core middleware. THIS is where that gate actually bites: the
-      # sibling checkouts exist only in this weekly job, so the per-PR ci.yml
-      # run exercises the registry structure while the fork-walking assertions
-      # skip. Failure modes are two-sided by design -- an ENFORCED guard that
+      # Defect-register §2.3 "Copy drift" -- security guards, each asserted at
+      # the sites the gate names for it in the copies of the service-tier
+      # security code: juniper-data's and juniper-cascor's forks of the
+      # service-core middleware, juniper-canopy's own APIKeyAuth and
+      # RateLimiter, and the shared package itself. THIS is where the gate
+      # bites for the forks: the sibling checkouts exist only in this weekly
+      # job, so the per-PR ci.yml run exercises the registry structure, the
+      # matchers' negative controls and the shared package's own sites
+      # (SharedPackageGuardTest) while the fork-walking assertions skip.
+      # Failure modes are two-sided by design -- an ENFORCED guard that
       # vanished from a fork (a regression), or a KNOWN_GAP that has been closed
       # and needs promoting to ENFORCED so the fix is protected in turn.
       - name: Lint service-fork security-guard drift
@@ -363,3 +368,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 juniper-ml/util/ruleset_scope_guard.py --fleet
+
+      # The shared /ws/training resume answer table: juniper-ml's copy
+      # (juniper-service-core/tests/fixtures/ws_resume_answers.json) must be
+      # byte-identical to juniper-cascor's (src/tests/fixtures/
+      # ws_resume_answers.json). Each repository's own test drives its own
+      # handler against its copy on every pull request; only here, with
+      # juniper-cascor cloned, are the two copies compared. A cascor checkout
+      # without its copy fails the step rather than skipping it. It is the
+      # job's last step, so that failure cannot skip a later one.
+      - name: Lint the shared resume answer table across juniper-ml and juniper-cascor
+        run: |
+          cd "$GITHUB_WORKSPACE/juniper-ml"
+          python3 -m unittest -v tests/test_ws_resume_answer_table_drift.py

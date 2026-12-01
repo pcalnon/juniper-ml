@@ -41,47 +41,126 @@ jobs:
   test:
     name: Test (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    # Python 3.15 is INFORMATIONAL (phase 1 of the 3.15 migration, 2026-11-14): its leg reports, but a
+    # failure there fails neither this job nor the run. Same pattern as ci.yml's `tests` job.
+    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
+        include:
+          - python-version: "3.15"
+            experimental: true
+    defaults:
+      run:
+        working-directory: juniper-observability
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        id: checkout
+        continue-on-error: ${{ matrix.experimental == true }}
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        id: setup-python
+        continue-on-error: ${{ matrix.experimental == true }}
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package + test extras
+        id: install-package-test-extras
+        continue-on-error: ${{ matrix.experimental == true }}
+        run: pip install --upgrade "pip>=26.1.1" && pip install -e ".[test]"
+
+      - name: Check the installed sentry-sdk is 3.x
+        id: check-the-installed-sentry-sdk-is-3-x
+        continue-on-error: ${{ matrix.experimental == true }}
+        # The `test` extra admits 2.x and 3.x; this job is the 3.x half (`test-sentry-sdk-2` is the 2.x
+        # half). The wire tests run only the installed major, so a 2.x resolution here would skip every
+        # 3.x wire test and still pass.
+        run: python -c "import sentry_sdk, sys; print('sentry-sdk', sentry_sdk.VERSION); sys.exit(sentry_sdk.VERSION.split('.')[0] != '3')"
+
+      - name: Run unit tests with coverage
+        id: run-unit-tests-with-coverage
+        continue-on-error: ${{ matrix.experimental == true }}
+        run: |
+          python -m pytest --cov=juniper_observability --cov-report=term-missing --cov-report=json:coverage.json --cov-fail-under=90
+
+      - name: Enforce per-file coverage gate (blocking)
+        id: enforce-per-file-coverage-gate-blocking
+        continue-on-error: ${{ matrix.experimental == true }}
+        # Per-file coverage rollout C-2 (juniper-ml
+        # notes/JUNIPER_2026-06-30_JUNIPER-ECOSYSTEM_PER-FILE-COVERAGE-ROLLOUT-SCOPING.md):
+        # exit 1 if any source file's statement coverage < 90 OR the
+        # sub-module's pooled (statement-weighted) coverage < 95.
+        run: |
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
+          juniper-coverage-gap-map --coverage-json coverage.json --enforce
+
+      - name: Report the informational Python 3.15 result
+        # Python 3.15 is INFORMATIONAL (phase 1 of the 3.15 migration). On the 3.15 leg every step above
+        # carries `continue-on-error: ${{ matrix.experimental == true }}`, so a failing step neither stops
+        # this job nor turns its check red, and no merge, push or deployment waits on it. This step says
+        # what failed instead: a warning annotation, and a table in the job summary.
+        if: always() && matrix.experimental == true
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+          PY_LEG: ${{ matrix.python-version }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          steps = json.loads(os.environ["STEPS_JSON"])
+          leg = os.environ["PY_LEG"]
+          failed = [k for k, v in steps.items() if v.get("outcome") not in ("success", "skipped")]
+          rows = "\n".join(f"| `{k}` | {v.get('outcome')} |" for k, v in steps.items())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write(f"### Python {leg}: informational, blocks nothing\n\n| Step | Outcome |\n|---|---|\n{rows}\n")
+          if failed:
+              print(f"::warning title=Python {leg} (informational)::{len(failed)} step(s) failed on Python {leg}: {', '.join(failed)}. Nothing is blocked; see this job's summary.")
+          else:
+              print(f"::notice title=Python {leg} (informational)::every step passed on Python {leg}")
+          PY
+
+  test-sentry-sdk-2:
+    # `configure_sentry` passes 2.x's options on sentry-sdk 2.x and 3.x's on 3.x, and the wire tests in
+    # tests/test_sentry.py run only the installed major. The `test` job resolves 3.x, so this job holds
+    # sentry-sdk below 3 (pip then resolves the newest 2.x; the 2.35.0 floor is tested locally only): the 2.x wire tests (transactions, EventScrubber) run here only.
+    name: Test (Python 3.13, sentry-sdk 2.x)
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: juniper-observability
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: "3.13"
 
-      - name: Install package + test extras
-        run: pip install --upgrade "pip>=26.1.1" && pip install -e ".[test]"
+      - name: Install package + test extras, with sentry-sdk 2.x
+        run: pip install --upgrade "pip>=26.1.1" && pip install -e ".[test]" "sentry-sdk[fastapi]>=2.35.0,<3"
+
+      - name: Check the installed sentry-sdk is 2.x
+        run: python -c "import sentry_sdk, sys; print('sentry-sdk', sentry_sdk.VERSION); sys.exit(sentry_sdk.VERSION.split('.')[0] != '2')"
 
       - name: Run unit tests with coverage
         run: |
           python -m pytest --cov=juniper_observability --cov-report=term-missing --cov-report=json:coverage.json --cov-fail-under=90
 
       - name: Enforce per-file coverage gate (blocking)
-        # Per-file coverage rollout C-2 (juniper-ml
-        # notes/JUNIPER_2026-06-30_JUNIPER-ECOSYSTEM_PER-FILE-COVERAGE-ROLLOUT-SCOPING.md):
-        # exit 1 if any source file's statement coverage < 90 OR the
-        # sub-module's pooled (statement-weighted) coverage < 95.
         run: |
-          pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
           juniper-coverage-gap-map --coverage-json coverage.json --enforce
 
   build:
     name: Build distribution
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test, test-sentry-sdk-2]
     defaults:
       run:
         working-directory: juniper-observability
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
 

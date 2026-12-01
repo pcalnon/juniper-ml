@@ -86,7 +86,7 @@
 - The earlier versions of ml#2185's files across its five head commits, and the edit histories of its body and comments (GraphQL only).
 - Whether the experiment driver's stats `summary.md` carries phase errors: the stats module was not read.
 - The trio's environments and the data API key's actual history (host state).
-- gitleaks 8.24.3's behaviour on any input here.
+- gitleaks 8.24.3's behavior on any input here.
 
 ## What this lane cannot support
 

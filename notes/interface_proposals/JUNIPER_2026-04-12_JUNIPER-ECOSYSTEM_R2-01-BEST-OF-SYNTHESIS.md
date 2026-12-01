@@ -985,7 +985,7 @@ Tests marked `@pytest.mark.critical` — run in `fast` lane on every PR to casco
    - `test_normalize_metric_nested_topology_present`
    - `test_normalize_metric_preserves_legacy_timestamp_field`
    - Wire-level companion `test_metrics_message_has_dual_format` **already folded into Phase B** (§6.3 above).
-2. **Consumer audit document**: `juniper-ml/notes/code-review/NORMALIZE_METRIC_CONSUMER_AUDIT_2026-04-XX.md` cataloguing every consumer of nested vs flat keys.
+2. **Consumer audit document**: `juniper-ml/notes/code-review/NORMALIZE_METRIC_CONSUMER_AUDIT_2026-04-XX.md` cataloging every consumer of nested vs flat keys.
 3. **CODEOWNERS entry** (R1-02 §7.5, R1-03 §13.4, R1-05 §4.41): any PR touching `_normalize_metric` or files that import it requires explicit review from project lead. **Hard merge gate.**
 4. **Pre-commit hook** (R1-02 §7.5): refuses commits removing nested format keys from normalize output (static check).
 

@@ -4,7 +4,7 @@
 **Repository**: pcalnon/juniper-ml (cross-repo: juniper-cascor, juniper-recurrence, juniper-data, juniper-data-client, juniper-deploy)
 **Author**: Paul Calnon
 **Document Type**: Design + Implementation Plan (design of record)
-**Status**: Proposed (draft for owner review)
+**Status**: Proposed (draft for Overtoad review)
 **Last Updated**: 2026-07-29
 **Scope repos**: `juniper-ml` (tooling home), `juniper-cascor`, `juniper-recurrence`, `juniper-data`, `juniper-data-client`, `juniper-deploy`
 
@@ -44,7 +44,7 @@ Establish a repeatable, reproducible, concurrency-safe program for **testing, va
 
 Three converging pressures:
 
-1. **Ad-hoc experimentation.** cascor's direct CLI trains exactly one problem — `SpiralProblem` (`juniper-cascor/src/main.py:335`) — with hyperparameters baked into `src/cascor_constants/`. Recurrence's `bench/` harness hardcodes its sweep (`juniper-recurrence/bench/run_benchmark.py:30-33`: `_HEADLINE_D = 16`, `_D_GRID = (8, 16, 32)`, `_N_FOLDS = 5`, `_EMBARGO = 2`). Neither can be re-parameterised without editing source.
+1. **Ad-hoc experimentation.** cascor's direct CLI trains exactly one problem — `SpiralProblem` (`juniper-cascor/src/main.py:335`) — with hyperparameters baked into `src/cascor_constants/`. Recurrence's `bench/` harness hardcodes its sweep (`juniper-recurrence/bench/run_benchmark.py:30-33`: `_HEADLINE_D = 16`, `_D_GRID = (8, 16, 32)`, `_N_FOLDS = 5`, `_EMBARGO = 2`). Neither can be re-parameterized without editing source.
 2. **No host→Grafana metrics path.** Prometheus scrapes five *container* targets only (`juniper-deploy/prometheus/prometheus.yml:61-126`); nothing reaches a host-run process. Recurrence additionally has **zero** Grafana dashboards.
 3. **No concurrency policy.** The isolated-stack helper proved the port-isolation pattern (`juniper-ml/util/isolated_stack.bash:58-60`), but there is no allocation policy for N simultaneous experiment sessions, and several fixed paths (cascor `src/snapshots/`, recurrence `bench/results/`) are shared per checkout.
 
@@ -429,7 +429,7 @@ outputs:                               # PROPOSED driver-consumed block
 3. `experiment.seed` absent → error. Rationale: `generate_dataset_id` is only deterministic when `params['seed']` is set (`juniper-data/juniper_data/core/dataset_id.py:30-34`), so a seedless experiment is not reproducible by construction.
 4. `dataset.generator` is checked against the live `GET /v1/generators` response (which reports `available`) **before** the run starts, so an unavailable generator (e.g. `mnist` on this host) fails fast with the install hint instead of surfacing as a mid-run 501.
 5. Values are range-validated by the existing pydantic models — the YAML source feeds the same `Settings` / `TrainingParams` / `TrainRequest` validators, so no new range logic is written.
-6. **Infrastructure keys are rejected, not honoured**: `service.host`, `service.port`, and `service.juniper_data_url` in an experiment YAML → error. Infrastructure is launcher-owned (CLI flags / process env, §6); experiment YAML owns science parameters only. `service.eval_metrics_enabled` is likewise invalid — it is not a `Settings` field and belongs in `runtime:` (§5.4).
+6. **Infrastructure keys are rejected, not honored**: `service.host`, `service.port`, and `service.juniper_data_url` in an experiment YAML → error. Infrastructure is launcher-owned (CLI flags / process env, §6); experiment YAML owns science parameters only. `service.eval_metrics_enabled` is likewise invalid — it is not a `Settings` field and belongs in `runtime:` (§5.4).
 7. **`max_epochs` without `output_epochs` → WARN, recorded on the manifest** (added 2026-08-17 from juniper-ml#1143 §2.2). The two keys are not the same budget and the difference is silent:
    * **service** — `TrainingParams.max_epochs` bounds only the **initial** output pass; every later per-round pass reads `self.output_epochs` (`cascade_correlation.py:4591`/`:4768`/`:4820`), which falls back to `_PROJECT_MODEL_OUTPUT_EPOCHS = 10000` when unset (`:716`). The network says so at `:1876-1882` — *"The two therefore agree only while a caller leaves `max_epochs` unset"*.
    * **direct CLI** — `_W11_TRAINING_KEY_MAP` **aliases** `max_epochs → output_epochs` (`main.py:238-249`), so it bounds every pass; an explicit `output_epochs` wins over the alias (`:291-292`).
@@ -437,7 +437,7 @@ outputs:                               # PROPOSED driver-consumed block
    A config carrying only `max_epochs: N` therefore runs the CLI at N epochs per output pass and the service at N then **10000** — a several-fold per-pass asymmetry over a 64–128-unit run, which makes the service arm both slower and better-trained than the config appears to request. It is invisible at smoke scale, where there is only the initial pass.
 
    **Standard procedure**: any config used for a CLI-vs-service comparison MUST set `max_epochs` and `output_epochs` **to the same value**; a service-only config MAY set only `max_epochs`, and the warning then documents that the split is deliberate. Deliberately non-fatal — `spiral-baseline.yaml` ships with the split, so erroring would break the canonical baseline and every suite inheriting it. Gate: `ConfigValidationTest.test_max_epochs_without_output_epochs_warns`.
-8. `OPEN QUESTION Q-1`: should the loader also *emit* a fully-resolved YAML (every default materialised) into the run dir, alongside the as-written file? A resolved copy is far better provenance but doubles the artifacts and can drift from the app's own defaults if the dump is hand-rolled. Recommendation: yes, dumped from the live `Settings` object rather than reconstructed.
+8. `OPEN QUESTION Q-1`: should the loader also *emit* a fully-resolved YAML (every default materialized) into the run dir, alongside the as-written file? A resolved copy is far better provenance but doubles the artifacts and can drift from the app's own defaults if the dump is hand-rolled. Recommendation: yes, dumped from the live `Settings` object rather than reconstructed.
 
 ---
 
@@ -445,7 +445,7 @@ outputs:                               # PROPOSED driver-consumed block
 
 ### 6.1 Canonical launch commands as they exist TODAY (no new tooling)
 
-These are the recipes the tooling automates; each is runnable now. Ports here are the **experiment** ranges proposed in §9.3. The recipes reference `$RUN_DIR`: for a manual run any writable directory works — `RUN_DIR=$(mktemp -d)` is enough — and §6.2 formalises the real run-dir contract.
+These are the recipes the tooling automates; each is runnable now. Ports here are the **experiment** ranges proposed in §9.3. The recipes reference `$RUN_DIR`: for a manual run any writable directory works — `RUN_DIR=$(mktemp -d)` is enough — and §6.2 formalizes the real run-dir contract.
 
 ```bash
 # ---- juniper-data (dedicated per-run instance) --------------------------------------
@@ -521,12 +521,12 @@ python -m bench.run_benchmark        # writes bench/results/*.json + REPORT.md (
 
 Modeled directly on `util/isolated_stack.bash` — same shape, same `--dry-run` discipline, same health gating — but **per-run** rather than singleton, and with **no canopy service**.
 
-| Behaviour | Design | Precedent |
+| Behavior | Design | Precedent |
 | --- | --- | --- |
 | Actions | exactly one of `--up`, `--down`, `--status`, plus optional `--dry-run`; misuse → exit 2 | `isolated_stack.bash:320-348` |
 | Run identity | `RUN_ID="$(date -u +%Y%m%dT%H%M%SZ)-$(openssl rand -hex 2)"` | **PROPOSED** |
 | Run dir | `RUN_DIR="${JUNIPER_EXP_RUN_ROOT:-${HOME}/.local/state/juniper-experiments}/${RUN_ID}"` — under `$HOME`, **not** `/tmp`, so a reaped sandbox cannot destroy results | departs deliberately from `isolated_stack.bash:67` (`/tmp/juniper-e2e`) |
-| Port allocation | per candidate port in the app's range: `mkdir "$LOCK_ROOT/$port.lock"` (fails if held) **then** confirm nothing is listening via `ss -tlnH "sport = :$port"`; hold the lockdir for the run, release on teardown. **Serialises experiment launchers against each other**; the residual race vs non-participating processes surfaces as the service's own bind failure, caught by the health gate | closes the `plant:192-202` TOCTOU *among participants*; `ss` idiom from `isolated_stack.bash:127-131` |
+| Port allocation | per candidate port in the app's range: `mkdir "$LOCK_ROOT/$port.lock"` (fails if held) **then** confirm nothing is listening via `ss -tlnH "sport = :$port"`; hold the lockdir for the run, release on teardown. **Serializes experiment launchers against each other**; the residual race vs non-participating processes surfaces as the service's own bind failure, caught by the health gate | closes the `plant:192-202` TOCTOU *among participants*; `ss` idiom from `isolated_stack.bash:127-131` |
 | cascor launch form | `uvicorn api.app:create_app --factory --host 127.0.0.1 --port $CASCOR_PORT` — the uvicorn CLI owns the bind, so experiment YAML can never override the launcher's allocation (`src/server.py:15-25` parses no flags; `python server.py` stays the operator/systemd form) | `isolated_stack.bash:211`; §6.1 |
 | Lock root | `LOCK_ROOT="${JUNIPER_EXP_LOCK_ROOT:-${XDG_RUNTIME_DIR:-/tmp}/juniper-experiments}"` — a lock is ephemeral state, so runtime-dir placement is correct here | **PROPOSED** |
 | Services | `data` (dedicated per-run instance, default on; `--shared-data URL` to reuse one), `cascor` (`--cascor`), `recurrence` (`--recurrence`); at least one app required. **Never canopy.** | **PROPOSED** |
@@ -621,7 +621,7 @@ Keep `make obs` / `make obs-demo` exactly as-is (`juniper-deploy/Makefile:144-16
      - ./prometheus/targets:/etc/prometheus/targets:ro   # host-writable dir, container-read-only
    ```
 
-   `OPEN QUESTION Q-3`: `./prometheus/targets` sits inside the already-`:ro`-mounted `./prometheus`, so the nested mount is redundant unless the dir moves outside (e.g. `./prometheus-targets`). Prometheus only needs to **read** the target files; the *host* writes them. Recommendation: keep target files at `./prometheus/targets/`, rely on the existing `:ro` mount — no second volume — and gitignore the dir contents apart from a `.gitkeep`. Owner to confirm.
+   `OPEN QUESTION Q-3`: `./prometheus/targets` sits inside the already-`:ro`-mounted `./prometheus`, so the nested mount is redundant unless the dir moves outside (e.g. `./prometheus-targets`). Prometheus only needs to **read** the target files; the *host* writes them. Recommendation: keep target files at `./prometheus/targets/`, rely on the existing `:ro` mount — no second volume — and gitignore the dir contents apart from a `.gitkeep`. The Overtoad to confirm.
 
 3. **Add the scrape job.** A single `file_sd_configs` job, appended after the five static jobs (`prometheus/prometheus.yml:61-126`):
 
@@ -727,7 +727,7 @@ Reuse the existing plotter — `CascadeCorrelationPlotter.plot_dataset` (`junipe
 
 | Plot | Data source | Applicability |
 | --- | --- | --- |
-| `dataset.png` — scatter coloured by class, train/test split marked | the NPZ fetched from juniper-data (`X_full`/`y_full`) | any 2-feature classification generator |
+| `dataset.png` — scatter colored by class, train/test split marked | the NPZ fetched from juniper-data (`X_full`/`y_full`) | any 2-feature classification generator |
 | `decision_boundary.png` — prediction grid + overlaid samples | `GET /v1/decision-boundary?resolution=R` (`src/api/routes/decision_boundary.py:20`) | **2-D input only** — the route documents "Requires a network with 2D input"; mnist/arc_agi/equities are excluded |
 | `training_history.png` — loss + accuracy vs epoch, hidden-unit-insertion markers | `GET /v1/metrics/history?count=N` (`src/api/routes/metrics.py:26`) | all runs |
 | `candidate_correlation.png` — best candidate correlation per growth round | the driver's poll-loop `metrics_series.csv` (§6.3), sampled from the app's own loopback `/metrics` gauge `juniper_cascor_candidate_correlation` — `/v1/metrics/history` rows carry **no** correlation field (it otherwise surfaces only in the WS `cascade_add` event) | all runs |
@@ -770,7 +770,7 @@ Reuse the existing plotter — `CascadeCorrelationPlotter.plot_dataset` (`junipe
 | ID | Hazard | Evidence | Mitigation |
 | --- | --- | --- | --- |
 | **H-1** | Two runs bind the same port; cascor and recurrence both have fixed defaults (8200 / 8210). | `juniper-cascor/src/api/settings.py:133`; `juniper_recurrence/settings.py:47` | Per-run allocation from the dedicated ranges in §9.3 (lockdir + `ss` probe), never the defaults. |
-| |                                                                                            |                                                                               | The lockdir serialises experiment launchers against each other; the residual race vs non-participating processes is detected by the service's own bind failure, which the health gate surfaces. |
+| |                                                                                            |                                                                               | The lockdir serializes experiment launchers against each other; the residual race vs non-participating processes is detected by the service's own bind failure, which the health gate surfaces. |
 | **H-2** | An experiment recurrence on `8210` collides with the operator stack's worker health listener. | `juniper-ml/util/juniper_plant_all.bash:183` | Experiment recurrence range starts at **8260**; `8210`/`8211` are never used by this program. |
 | **H-3** | Shared `.env` cross-talk: cascor loads `.env` from CWD via pydantic-settings and `load_dotenv()`. | `src/api/settings.py:126`; `src/main.py:172` | **Process env only.** The launcher never creates, edits, or deletes any `.env`. Per-run values are exported into the child process. |
 | **H-4** | cascor **service** snapshots use a hard-coded `<repo>/src/snapshots/` with no env override; the collision-suffix check is existence-then-write — a cross-process TOCTOU. | `manager.py:4300-4304`, ID logic `:4305-4323` | **PROPOSED setting `JUNIPER_CASCOR_SNAPSHOTS_DIR`** (W-6) so each run writes to `RUN_DIR/snapshots/`. **Interim rule: one cascor instance per checkout** — a second run needs a second worktree, enforced by a per-checkout lockdir (refuse, exit 1). |
@@ -894,7 +894,7 @@ Run the smallest meaningful configuration for every compatible dataset, per app,
 | **Correctness (cascor)** | Spiral baseline reaches test accuracy ≥ the value recorded in the P1 reference run, within tolerance (**pre-decision-11**: that reference and the P3 roll-up's scores are `metrics_final.json` val accuracy on a two-way artifact whose `X_test` fed early stopping in-loop -- selected-on; a re-evaluation compares held-out `test` accuracy against a re-measured reference, juniper-ml#2034); hidden units added ≤ `max_hidden_units`; the decision-boundary grid separates classes visibly. Separability sanity: `xor` and `circles` must exceed majority-class accuracy by a clear margin. |
 | **Correctness (recurrence)** | The ratified OQ-14 bands in the evaluation-design doc (§17.1), as implemented by `bench/run_benchmark.py:134-257` `evaluate_bands`, remain the scoring authority for the three `PRIMARY_DATASETS`. Service-mode runs must land inside the same bands as the offline bench for identical params — a divergence is a **service-path defect**, not a new result. Further context: the findings doc (§17.1) §3.2. |
 | **Readout spectrum** | For `delay_product`, `readout: rff` must beat `readout: linear` on r², per [`JUNIPER_2026-06-20_JUNIPER-RECURRENCE_DP3-READOUT-SPECTRUM-DESIGN.md`](JUNIPER_2026-06-20_JUNIPER-RECURRENCE_DP3-READOUT-SPECTRUM-DESIGN.md). If it does not, that is a finding to record — not a threshold to tune away. |
-| **Reproducibility** | Two runs of the same YAML on the same SHAs produce the same `dataset_id` and metrics equal within a documented tolerance. Any residual nondeterminism (multiprocessing candidate order, BLAS reductions) is characterised, not hidden. |
+| **Reproducibility** | Two runs of the same YAML on the same SHAs produce the same `dataset_id` and metrics equal within a documented tolerance. Any residual nondeterminism (multiprocessing candidate order, BLAS reductions) is characterized, not hidden. |
 | **Config precedence** | Empirically proven in all four directions: CLI flag beats YAML; YAML beats an exported env var; env beats `.env`; absent keys fall back to constants. Each arm is a named test (§10.6). |
 | **Observability** | Every completed run appears in Prometheus under its `run_id`, and the experiments dashboard renders it. `up == 1` for the run's targets throughout. |
 | **Artifacts** | Every run dir contains a valid `manifest.json`, the config copy, the full plot set for its dataset, `stats.json`, and `summary.md`. |
@@ -943,7 +943,7 @@ This table is the W-item register. W-11 and W-12 (added by the validation pass) 
 | **W-3** | Extend the staged `dataset_type` Literal to `gaussian` + `checkerboard` (with typed params) | juniper-cascor | S | `models/training.py:188`; `manager.py:3289-3292` already routes "circles / moon / mnist / gaussian" through the `n_samples`-direct branch, so the translation exists — only the Literal and the typed fields are missing. `checkerboard` additionally needs `n_squares`. |
 | **W-4** | Make `mnist` availability explicit and actionable | juniper-data / env | S | `mnist` reports `available=False` on this host. Either install HF `datasets` into `JuniperData`, or have the driver's §5.6 rule 4 pre-flight surface the install hint before the run starts. Prefer the pre-flight (no env mutation) plus a documented opt-in install. |
 | **W-5** | Register `ar_p` in the recurrence bench registry | juniper-recurrence | S | Add an `ar_p` factory to `bench/datasets.py` alongside `multi_sine` (`:91-114`) and register it in `DATASETS` (`:244-262`). It stays out of `PRIMARY_DATASETS` (the ratified bands are pre-registered for three datasets only, `:236`). |
-| **W-6** | `JUNIPER_CASCOR_SNAPSHOTS_DIR` setting | juniper-cascor | M | `manager.py:4300-4304` hard-codes `<repo>/src/snapshots/`; `constants_hdf5.py:45-46` hard-codes `<repo>/src/cascor_snapshots/`. Add a settings field (default = today's path, so no behaviour change) honoured by both the service and the direct CLI. Unblocks concurrent cascor runs in one checkout (H-4/H-5). |
+| **W-6** | `JUNIPER_CASCOR_SNAPSHOTS_DIR` setting | juniper-cascor | M | `manager.py:4300-4304` hard-codes `<repo>/src/snapshots/`; `constants_hdf5.py:45-46` hard-codes `<repo>/src/cascor_snapshots/`. Add a settings field (default = today's path, so no behavior change) honored by both the service and the direct CLI. Unblocks concurrent cascor runs in one checkout (H-4/H-5). |
 | **W-7** | `--results-dir` for `bench.run_benchmark` | juniper-recurrence | S | `bench/run_benchmark.py:29` pins `_RESULTS`. A flag (default unchanged) unblocks concurrent bench runs (H-6). |
 | **W-8** | Commit a `delay_product` bench baseline | juniper-recurrence | S | Run the harness and commit `bench/results/delay_product.json` + the refreshed `REPORT.md`, so the DP-3 capacity claim has a reproducible in-repo artifact (G-9). |
 | **W-9** | Add the 7 missing generator constants **and** derive the parity gate from the live registry | juniper-data-client | M | `constants.py:138-150` lacks `equities`, `equities_seq`, `multi_sine`, `mackey_glass`, `ar_p`, `irregular_sine`, `delay_product`. Critically, `tests/test_generator_parity.py:27-39`'s `EXPECTED_SERVER_GENERATORS` is a stale hand-kept mirror, so the reverse assertion at `:72-76` passes vacuously. Derive it from juniper-data when importable (else skip). |
@@ -956,11 +956,11 @@ This table is the W-item register. W-11 and W-12 (added by the validation pass) 
 ## 12. Performance Testing, Benchmarking & Optimization — Design Beginning
 
 **This section is a design start, not a final design.** It fixes the reuse decisions and the measurement contract; the scenario matrix and thresholds need a ratification pass of their own.
-> **Update (2026-08-16) — §12 development is GATED, per owner direction.** The owner concurs that
+> **Update (2026-08-16) — §12 development is GATED, per Overtoad direction.** The Overtoad concurs that
 > this lane is open engineering and requires **design → planning → verification → documentation
 > before development begins**. The four phases, their exit criteria, and their **priority relative to
 > every other outstanding and in-progress program item** are recorded in
-> [§12 phasing and work prioritisation](JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_PERF-LANE-PHASING-AND-WORK-PRIORITISATION.md).
+> [§12 phasing and work prioritization](JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_PERF-LANE-PHASING-AND-WORK-PRIORITISATION.md).
 >
 > Two standing inputs are banked and do not decay: the **PF suites** (six suites / 31 cells, ml#1033)
 > and the **E-B difficulty ranking**. **Q-8 is answered** — run-level baselines get a *dedicated, new
@@ -1007,7 +1007,7 @@ This table is the W-item register. W-11 and W-12 (added by the validation pass) 
 
 1. **Micro level**: cascor's existing baseline JSON + tolerances stay authoritative (`src/tests/performance/test_baselines.py:48-60`).
 2. **Run level**: a baseline is a *set of run manifests* under a named tag (**storage location is `OPEN QUESTION Q-8`**). A regression is a statistically meaningful slowdown of the same YAML on the same hardware with the same thread budget — **never** a comparison across differing `runtime:` blocks, which is why H-11 records the budget in every manifest.
-3. **Reporting**: report-only at first. No CI gate on run-level timings until variance is characterised on this host (a shared workstation, not a quiesced runner).
+3. **Reporting**: report-only at first. No CI gate on run-level timings until variance is characterized on this host (a shared workstation, not a quiesced runner).
 4. Existing perf alerts (`SlowDatasetGeneration`, `CascorTrainStepLatencyFastBurn/SlowBurn`, `juniper-deploy/prometheus/alert_rules.yml:207,697,766`) must be reviewed before host-experiment series start firing them. `OPEN QUESTION Q-9`: should experiment targets be excluded from alert rules (by `environment != "host-experiment"`) so an intentionally brutal benchmark does not page? Recommendation: **yes, exclude**, and add experiment-scoped alerts separately if wanted.
 
 ### 12.5 Optimization: sequencing only
@@ -1063,7 +1063,7 @@ run_suite.py --suite SUITE.yaml [--dry-run] [--resume SUITE_ID] [--only CELL_ID 
 ```
 
 1. **Expand** `base_config` × the matrix into an ordered cell list (every listed config crossed with every override combination); assign each cell a deterministic `cell_id` (index + a hash of its config path and override set) so `--resume` and `--only` are stable across invocations.
-2. **Materialise** each cell's fully-resolved experiment YAML into `SUITE_DIR/cells/<cell_id>/experiment.yaml` — every cell is independently re-runnable by `run_experiment.py` with no suite machinery.
+2. **Materialize** each cell's fully-resolved experiment YAML into `SUITE_DIR/cells/<cell_id>/experiment.yaml` — every cell is independently re-runnable by `run_experiment.py` with no suite machinery.
 3. **Execute** cells sequentially: allocate ports, `experiment_stack.bash --up`, `run_experiment.py`, `--down`. `continue_on_failure` records the failure and proceeds.
 4. **Record** each cell's outcome into `SUITE_DIR/registry.jsonl` (append-only, one JSON per cell: `cell_id`, `run_id`, overrides, config hash, outcome, headline metrics, timings, artifact path).
 5. **Aggregate** on completion: `SUITE_DIR/aggregate.csv` (one row per cell), `SUITE_DIR/REPORT.md` (ranked table plus sweep curves and heatmaps for 2-D matrices), and `SUITE_DIR/suite_manifest.json`.
@@ -1098,7 +1098,7 @@ Every run — standalone or suite cell — writes `manifest.json` containing at 
 | `metrics_scraped` — bool + the Prometheus target file path                           | launcher + a `/api/v1/targets` confirmation                                                                                                                                                       |
 | `artifacts` — relative paths of every plot and result file                           | driver                                                                                                                                                                                            |
 
-**The reproducibility claim, stated honestly**: given the same manifest, the same host, and clean checkouts at the recorded SHAs, a re-run reproduces the same `dataset_id` **exactly** (content-addressed + seeded) and the same metrics **within a characterised tolerance**.
+**The reproducibility claim, stated honestly**: given the same manifest, the same host, and clean checkouts at the recorded SHAs, a re-run reproduces the same `dataset_id` **exactly** (content-addressed + seeded) and the same metrics **within a characterized tolerance**.
 
 Exact metric equality is not claimed: cascor's multiprocessing candidate pool and BLAS reduction order introduce nondeterminism that P3 measures rather than assumes away. A dirty tree at run time is recorded as `dirty: true` and downgrades the run to "not reproducible" in the aggregate report.
 
@@ -1112,7 +1112,7 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 
 | #    | Item                                                                                                                                                                                                                                                                                                                                                                                                    | Repo       | Size | Depends on |
 |------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------|------------|
-| 0.1  | This plan, reviewed and ratified by the owner — **DONE 2026-07-30** (PR #867 merged; every Q-1…Q-12 recommendation concurred)                                                                                                                                                                                                                                                                           | juniper-ml | S    | —          |
+| 0.1  | This plan, reviewed and ratified by the Overtoad — **DONE 2026-07-30** (PR #867 merged; every Q-1…Q-12 recommendation concurred)                                                                                                                                                                                                                                                                           | juniper-ml | S    | —          |
 | 0.2  | Execute P0 preflight (§10.1) steps P0.1-P0.9 + P0.11-P0.12 and file the evidence — **DONE 2026-07-30, all PASS** ([evidence](JUNIPER_2026-07-30_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-P0-PREFLIGHT-EVIDENCE.md); two command-form errata folded back into §10.1)                                                                                                                                        | —          | S    | 0.1        |
 | 0.2b | Execute **P0.10** against a hand-applied, **uncommitted** copy of the §7 compose/prometheus overlay — answers Q-4 empirically (relay reachability; the without-relay control arm shows connection-refused); its evidence gates merging Wave 1.1 — **DONE 2026-07-30**: control arm = connection refused, relay arm = `up` 2/2 with run-scoped labels; **Wave 1.1 unblocked** (evidence F-2/F-3 binding) | —          | S    | 0.2        |
 
@@ -1149,7 +1149,7 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 | 3.5 | `tests/test_experiment_config_schemas.py` drift gate                                                                                                                                                                                                                                                                 | juniper-ml                          | S    | 3.2, 3.4   |
 | 3.6 | **W-11** direct-CLI YAML mapping: cascor `src/main.py` thin adapter (experiment `training:`/`dataset:` blocks → problem/training params, `cascor_constants` fallback); recurrence `train` seeds its argparse defaults from `train:`                                                                                  | juniper-cascor + juniper-recurrence | M    | 3.1, 3.3   |
 
-### Wave 4 — Dataset enablement (§11; independent of Waves 1-3, parallelisable)
+### Wave 4 — Dataset enablement (§11; independent of Waves 1-3, parallelizable)
 
 | #   | Item                                                                             | Repo                      | Size |
 |-----|----------------------------------------------------------------------------------|---------------------------|------|
@@ -1181,7 +1181,7 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 >
 > What still blocks 5.3 is a **different** gate that did not exist when the row was written:
 > `util/experiments/run_suite.py:112` refuses `app: cascor` with `parallel > 1` because `run_suite`
-> cannot verify the **installed** cascor honours the override. Against a pre-#523 cascor the export is
+> cannot verify the **installed** cascor honors the override. Against a pre-#523 cascor the export is
 > silently ignored and parallel cells race the shared log exactly as before, **with no signal** — a
 > silent return of the evidence-destruction bug, which is why ml#1120 deliberately did not lift it.
 > The fix is a `juniper-cascor` version floor asserted at suite load, then relaxing the refusal,
@@ -1190,16 +1190,16 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 > `0.9.0`, so no released version carries Q-6. Do not guess `>=0.9.1`. `tests/test_run_suite.py:152`
 > pins the `Q-6` ID in the refusal message — keep it greppable. Not urgent: sequential cascor suites
 > work, and every campaign to date has used them.
-> **Update (2026-08-16) — owner decisions change the standing of BOTH remaining Wave 5 rows.**
+> **Update (2026-08-16) — Overtoad decisions change the standing of BOTH remaining Wave 5 rows.**
 >
-> - **5.3 — "Not urgent" above is SUPERSEDED.** The owner's Q-6 answer is *"parallel execution
+> - **5.3 — "Not urgent" above is SUPERSEDED.** The Overtoad's Q-6 answer is *"parallel execution
 >   on-stack is becoming important."* Lifting `run_suite.py:112` is therefore demand-driven, and 5.3
 >   should be scheduled as soon as its precondition clears. The precondition is unchanged and is
 >   **external**: a `juniper-cascor` release carrying #523, which does not exist yet. Re-check
 >   `curl -s https://pypi.org/pypi/juniper-cascor/json` each pass; do not guess a floor. Everything
 >   else for 5.3 is ready.
 > - **5.5 / W-12 is UN-PARKED, and its scope grew.** Q-7 is answered **yes**, and *wider than the
->   question asked*: the owner requires a `csv_import` option for **both the cascor and the
+>   question asked*: the Overtoad requires a `csv_import` option for **both the cascor and the
 >   recurrence corpus**, whereas Q-7 asked only about the cascor dataset matrix. W-12 therefore needs
 >   a sequence-shaped (3-D) import path in addition to the tabular one, and two matrix rows rather
 >   than one. **Re-estimate before scheduling** — the row's `S` predates this widening.
@@ -1235,7 +1235,7 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 | --- | --- | --- | --- | --- |
 | R-1 | A container→host scrape addressed to the bridge-gateway IP cannot reach a loopback-bound service — the kernel refuses the connection before any middleware runs (**connection refused**, not 403). | **High** (structural) | High — kills the whole Grafana story if unaddressed | The launcher-owned per-run `socat` relay (§7.3) listens on the gateway IP and forwards to loopback; P0.10 (step 0.2b) proves it end-to-end. Apps never bind non-loopback; no allowlist change (the relay's source is loopback). |
 | R-2 | `host.docker.internal:host-gateway` behaves differently across the operator's docker/podman setups. | Medium | High | P0.10 verifies empirically; the launcher discovers the gateway via `docker network inspect` (monitoring network, falling back to the default bridge); fallback is that gateway IP written directly into the target file (a one-line launcher change). |
-| R-3 | W-1's fix changes cascor's `POST /v1/training/start` behaviour for an existing consumer. | Medium | Medium | Prefer the 422-with-guidance variant, which is strictly more informative than today's silent drop, and check consumers first — canopy is out of scope for this program but not for the repo. |
+| R-3 | W-1's fix changes cascor's `POST /v1/training/start` behavior for an existing consumer. | Medium | Medium | Prefer the 422-with-guidance variant, which is strictly more informative than today's silent drop, and check consumers first — canopy is out of scope for this program but not for the repo. |
 | R-4 | The YAML precedence override (env below YAML) surprises someone relying on an exported env var. | Medium | Medium | The layer is inert unless `--config` / `*_CONFIG_FILE` is supplied; document loudly; log the resolved provenance of each setting at startup. |
 | R-5 | Host resource contention makes performance numbers noisy (shared workstation, GPU present, other sessions). | **High** | Medium | Thread budgets pinned and recorded (H-11); PF-8 measures the concurrency cost; report-only, no CI gate (§12.4). |
 | R-6 | Equities experiments fail or throttle on network/API limits. | Medium | Low | Cache per run by default with a `--shared-equities-cache` opt-in; equities rows are informational, never gating (matching the bench's graceful skip, `bench/run_benchmark.py:336-339`). |
@@ -1244,7 +1244,7 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 | R-9 | The proposed cascor/recurrence changes (Wave 3) are large PRs against actively-developed repos. | Medium | Medium | Wave 3 is independent of Waves 1-2, so the program is usable (env-configured) before the YAML layer lands. Ship 3.1 and 3.3 as separate PRs per repo. |
 | R-10 | Dashboards drift from the metric names they query as apps evolve. | Low | Medium | The panel-id test already exists; a metric-name-existence gate is a possible follow-on but is not proposed here (it needs a live scrape to be meaningful). |
 
-### 15.2 Open questions (owner decisions)
+### 15.2 Open questions (Overtoad decisions)
 
 | ID       | Question                                                                                                        | Recommendation                                                                                                                                                         |
 |----------|-----------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -1257,9 +1257,9 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 | **Q-6**  | Is a `JUNIPER_CASCOR_LOG_DIR` override worth a work item, or is run-dir stdout capture enough?                  | Defer for single-instance-per-checkout use — but note it is now a **precondition for Wave 5.3** (lifting the one-instance rule);                                       |
 |          |                                                                                                                 | until resolved, 5.3 is scoped to distinct checkouts (H-7).                                                                                                             |
 | **Q-7**  | Should `csv_import` be in the cascor dataset matrix, and if so with what corpus?                                | Defer until a corpus is defined (W-12 tracks defining it and adding the matrix row); it is the one generator whose params are entirely dataset-specific.               |
-| **Q-8**  | Where do run-level performance baselines live — juniper-ml `notes/`, a dedicated dir, or per-app repos?         | juniper-ml, beside the tooling that produces them; per-app repos keep only their micro-baselines. Owner call.                                                          |
+| **Q-8**  | Where do run-level performance baselines live — juniper-ml `notes/`, a dedicated dir, or per-app repos?         | juniper-ml, beside the tooling that produces them; per-app repos keep only their micro-baselines. The Overtoad call.                                                          |
 | **Q-9**  | Should `environment="host-experiment"` targets be excluded from the existing alert rules?                       | Yes — exclude, then add experiment-scoped alerts if wanted. A deliberate stress benchmark must not page.                                                               |
-| **Q-10** | Does recurrence deserve a dedicated `JuniperRecurrence` conda env, rather than riding `JuniperCascor1`?         | Probably yes for hygiene (recurrence's stack is much lighter than cascor's), but not a blocker — `JuniperCascor1` works today. Owner call.                             |
+| **Q-10** | Does recurrence deserve a dedicated `JuniperRecurrence` conda env, rather than riding `JuniperCascor1`?         | Probably yes for hygiene (recurrence's stack is much lighter than cascor's), but not a blocker — `JuniperCascor1` works today. The Overtoad call.                             |
 | **Q-11** | Should the direct-CLI paths (`cascor main.py`, `recurrence train`) be first-class in the YAML layer,            | First-class as the goal — stated honestly for v1: `--config` reaches only `Settings` (the `service:` block), so **full YAML coverage is service-tier**;                |
 |          | or service-mode only?                                                                                           | the direct CLIs gain the `training:`/`dataset:`/`train:` blocks via W-11 (Wave 3.6). The direct CLI remains the cheapest reproducible unit for a sweep cell.           |
 | **Q-12** | Is a `JR-REC-*` ID block wanted now, or should recurrence requirements wait for the next full snapshot refresh? | Propose the block now (Wave 7.6) so this plan's recurrence work is traceable rather than orphaned.                                                                     |
@@ -1281,7 +1281,7 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 >   (`:618` announce, `:631` `record_launch_env`, `:643` live `nohup`).
 > - Unset, blank, or whitespace-only keeps `<repo>/logs` **byte-identically** (`.strip()` folds them
 >   to falsy and the `else` branch is the untouched prior expression), so no existing deployment
->   changed behaviour. Regression: `src/tests/unit/api/test_q6_log_dir_override.py` (20 tests).
+>   changed behavior. Regression: `src/tests/unit/api/test_q6_log_dir_override.py` (20 tests).
 >
 > **The framing in the original row was wrong, and that is the durable lesson.** Q-6 was filed as a
 > *concurrency* nicety and H-7 accepted the shared log as residual risk. It is an **evidence-integrity**
@@ -1295,24 +1295,24 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 >
 > **Wave 5.3 is only PARTLY unblocked** — see the Wave 5 table and H-7. The mechanism now exists, but
 > `util/experiments/run_suite.py:112` still refuses `app: cascor` with `parallel > 1`, because
-> `run_suite` cannot verify the *installed* cascor honours the override: against a pre-#523 cascor the
+> `run_suite` cannot verify the *installed* cascor honors the override: against a pre-#523 cascor the
 > export is silently ignored and parallel cells race the shared log exactly as before, **with no
 > signal**. Lifting it needs a `juniper-cascor` version floor asserted at suite load — and **no
 > released cascor carries #523 yet** (PyPI latest `0.9.0`, cut 2026-08-14 *before* the merge; `main`'s
 > pyproject is still `0.9.0`). The floor cannot be written until the next cascor release; **do not
 > guess `>=0.9.1`.**
-> **Owner decisions (2026-08-16) — Q-6, Q-7, Q-8, Q-10 are ANSWERED.** Recorded verbatim in intent;
+> **The Overtoad decisions (2026-08-16) — Q-6, Q-7, Q-8, Q-10 are ANSWERED.** Recorded verbatim in intent;
 > each row above is superseded accordingly. Q-1..Q-5, Q-9, Q-11, Q-12 were ratified 2026-07-30 and
 > are unchanged.
 >
 > | ID | Decision | Consequence |
 > |---|---|---|
-> | **Q-6** | **Yes — worth doing.** "Parallel execution on-stack is becoming important." | Already shipped (cascor#523 + ml#1120). The owner's rationale **raises the priority** of the remaining half: lifting `run_suite.py:112` so cascor suites can run parallel cells. That is now demand-driven work, not opportunistic — but it still cannot land until a cascor release carries #523 (see the Q-6 block above). **Re-check the release on every pass.** |
+> | **Q-6** | **Yes — worth doing.** "Parallel execution on-stack is becoming important." | Already shipped (cascor#523 + ml#1120). The Overtoad's rationale **raises the priority** of the remaining half: lifting `run_suite.py:112` so cascor suites can run parallel cells. That is now demand-driven work, not opportunistic — but it still cannot land until a cascor release carries #523 (see the Q-6 block above). **Re-check the release on every pass.** |
 > | **Q-7** | **Yes — `csv_import` is needed, for BOTH corpora.** A CSV import option must be available to the **cascor** and the **recurrence** corpus. | **Un-parks W-12** (Wave 5.5), which the plan gated on this question and which has been parked since 2026-08-08. Note the scope is *wider* than the original Q-7 wording, which asked only about the **cascor dataset matrix**: the decision extends it to recurrence, so W-12 must cover a sequence-shaped (3-D) import path as well as the tabular one, and the matrix row work is now two rows. W-12's original "gated on Q-7" size estimate (S) should be re-estimated before scheduling. |
 > | **Q-8** | **A dedicated, NEW directory.** | Supersedes the recommendation above ("juniper-ml, beside the tooling that produces them"). Run-level performance baselines get their own directory rather than living beside the tooling or in per-app repos. The directory's location, name, and retention contract are part of the §12 design phase (below), not an implementation detail to be improvised — and Q-8 also gates the `JR-CAS-OBS-004` targets (§16). |
 > | **Q-10** | **Yes — juniper-recurrence gets a dedicated conda env.** | Supersedes "probably yes … but not a blocker". A `JuniperRecurrence` env joins `JuniperCanopy` / `JuniperCascor` / `JuniperData` as a first-class ecosystem environment, which makes it a documentation change as well as a provisioning one (the parent `CLAUDE.md` env table, `docs/REFERENCE.md`, and `experiment_stack.bash`'s recurrence launch path, which currently rides `JuniperCascor1`). |
 >
-> **Still open owner items after this round:** F-P1-4 (snapshot lifecycle — owner directed a
+> **Still open Overtoad items after this round:** F-P1-4 (snapshot lifecycle — Overtoad directed a
 > designed/validated/documented systems solution, explicitly **not** an ad-hoc sweep) and the §12 PF
 > threshold ratification. **F-P1-2 is CLOSED** (premise refuted —
 > [closure evidence](JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_F-P1-2-GRAFANA-RENDER-CLOSURE-EVIDENCE.md)).
@@ -1325,7 +1325,7 @@ Dependency-ordered. Size: S ≈ one focused sitting, M ≈ a day, L ≈ multi-da
 Verified against [`notes/requirements/by-area/TEST.md`](requirements/by-area/TEST.md), [`OBS.md`](requirements/by-area/OBS.md), [`PERF.md`](requirements/by-area/PERF.md), and [`TRAIN.md`](requirements/by-area/TRAIN.md); index at [`JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-INDEX.md`](JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-INDEX.md). Verbs per the repo's PR conventions.
 
 - **Partially closes `JR-CAS-TEST-006`** — "Establish performance testing infrastructure with reproducible baselines and CI/CD integration." (proposed, P1; `TEST.md:466-478`). §12 reuses the existing 5-phase performance suite and its persisted baselines and adds the run-level measurement contract; CI integration is explicitly deferred (§12.4), hence *partially*.
-- **Partially closes `JR-CAS-OBS-004`** — "Define performance targets for latency and throughput." Notes: "Benchmark harness needed to measure actual performance against targets." (proposed, P2; `OBS.md:1579-1589`). §12.3's scenario list plus §7's Grafana surface provide the measurement harness; the *targets* themselves remain an owner decision (Q-8).
+- **Partially closes `JR-CAS-OBS-004`** — "Define performance targets for latency and throughput." Notes: "Benchmark harness needed to measure actual performance against targets." (proposed, P2; `OBS.md:1579-1589`). §12.3's scenario list plus §7's Grafana surface provide the measurement harness; the *targets* themselves remain an Overtoad decision (Q-8).
 - **References `JR-CAS-TEST-018`** — "Create end-to-end integration tests spinning up JuniperData and full pipeline." Detail: "No automated integration tests spin up JuniperData and verify full pipeline (Cascor → JuniperData → artifact → tensor conversion → training). All current tests use mocks." (proposed, P3; `TEST.md:1562-1573`). §10.2-10.3 exercise exactly that pipeline for real, on-host — as an operator-invoked program rather than automated tests, so *references*.
 - **References `JR-CAS-OBS-002`** — "Define Prometheus histogram buckets for latency metrics per observability requirements." (**shipped**, P2; `OBS.md:1013-1021`). §12.1 consumes the shipped `juniper_cascor_training_step_duration_seconds` buckets rather than adding new ones.
 - **References `JR-CAS-PERF-004`** — "Create baseline performance profiles using py-spy for regression detection." (deferred, P3; `PERF.md:385-395`). §12.1 uses cascor's in-repo `--profile` / `--profile-memory` tooling instead of py-spy; the requirement stays deferred.
@@ -1351,7 +1351,7 @@ Verified against [`notes/requirements/by-area/TEST.md`](requirements/by-area/TES
 - [`JUNIPER_2026-06-18_JUNIPER-RECURRENCE_METRICS-ENDPOINT-DESIGN.md`](JUNIPER_2026-06-18_JUNIPER-RECURRENCE_METRICS-ENDPOINT-DESIGN.md) — the design of the `/metrics` surface §7 scrapes.
 - [`JUNIPER_2026-06-13_JUNIPER-RECURRENCE_RECURSE-OQ4-DATASET-AUDIT.md`](JUNIPER_2026-06-13_JUNIPER-RECURRENCE_RECURSE-OQ4-DATASET-AUDIT.md) — the dataset-capability audit behind the §10.3 recurrence matrix.
 - [`JUNIPER_2026-06-14_JUNIPER-RECURRENCE_RECURSE-OQ4-CASCOR-3D-INGESTION-GATE.md`](JUNIPER_2026-06-14_JUNIPER-RECURRENCE_RECURSE-OQ4-CASCOR-3D-INGESTION-GATE.md) — the cascor↔recurrence 3-D seam that W-2 must respect.
-- [`JUNIPER_2026-05-08_JUNIPER-ECOSYSTEM_METRICS-DOCUMENTATION.md`](JUNIPER_2026-05-08_JUNIPER-ECOSYSTEM_METRICS-DOCUMENTATION.md) — the ecosystem metrics catalogue underpinning §7 and §12.
+- [`JUNIPER_2026-05-08_JUNIPER-ECOSYSTEM_METRICS-DOCUMENTATION.md`](JUNIPER_2026-05-08_JUNIPER-ECOSYSTEM_METRICS-DOCUMENTATION.md) — the ecosystem metrics catalog underpinning §7 and §12.
 - [`observability/JUNIPER_2026-05-10_JUNIPER-DEPLOY_GRAFANA-DASHBOARDS-STATE-AND-GAPS.md`](observability/JUNIPER_2026-05-10_JUNIPER-DEPLOY_GRAFANA-DASHBOARDS-STATE-AND-GAPS.md) — prior dashboard state-and-gaps analysis; §7.4 extends it.
 - [`JUNIPER_2026-06-17_JUNIPER-RECURRENCE_STATE-ASSESSMENT-AND-ROADMAP.md`](JUNIPER_2026-06-17_JUNIPER-RECURRENCE_STATE-ASSESSMENT-AND-ROADMAP.md) — recurrence roadmap context (WS-8 persistence, referenced by G-18).
 - [`JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md`](JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md) — the naming rules this document follows.
@@ -1382,23 +1382,23 @@ Verified against [`notes/requirements/by-area/TEST.md`](requirements/by-area/TES
 The independent adversarial validation pass is **complete** — three validators, findings folded
 in — and recorded in §2.4.
 
-The original trailer read *"Proposed (draft for owner review). Ratification requires owner
+The original trailer read *"Proposed (draft for Overtoad review). Ratification requires Overtoad
 decisions on Q-1 through Q-12"*, which stayed unchanged while the whole program executed against
 this plan. The honest state of the Q-table (§13):
 
 | Q | State |
 |---|---|
-| Q-1 | **SHIPPED 2026-08-21**, re-scoped by owner decision. `config/experiment.resolved.yaml` is now written on both app paths, from the same `finally` that writes the manifest (so every run has one, including failed / stalled / timed-out). The original wording — *dumped from the live `Settings` object* — is **not implementable as written**: the driver is an HTTP client and never constructs the app's `Settings`; cascor exposes no settings endpoint (`GET /v1/training/params` covers `TrainingParams` only) and recurrence exposes no equivalent at all. Building one would also mean designing redaction — cascor's `Settings` carries `api_keys` among 56 fields — which is the hand-maintained-artifact class Q-1 was written to avoid. The file therefore records only what can be **verified**, each half tagged with its source: `driver_resolved` (the input YAML after the driver's own defaulting) and `service_training_params` (the service's echo, or a stated reason there is none). `_meta.scope` names what is **not** covered — app-level `Settings` — inside the artifact, so it cannot be mistaken for a complete picture. Nothing is reconstructed. |
+| Q-1 | **SHIPPED 2026-08-21**, re-scoped by Overtoad decision. `config/experiment.resolved.yaml` is now written on both app paths, from the same `finally` that writes the manifest (so every run has one, including failed / stalled / timed-out). The original wording — *dumped from the live `Settings` object* — is **not implementable as written**: the driver is an HTTP client and never constructs the app's `Settings`; cascor exposes no settings endpoint (`GET /v1/training/params` covers `TrainingParams` only) and recurrence exposes no equivalent at all. Building one would also mean designing redaction — cascor's `Settings` carries `api_keys` among 56 fields — which is the hand-maintained-artifact class Q-1 was written to avoid. The file therefore records only what can be **verified**, each half tagged with its source: `driver_resolved` (the input YAML after the driver's own defaulting) and `service_training_params` (the service's echo, or a stated reason there is none). `_meta.scope` names what is **not** covered — app-level `Settings` — inside the artifact, so it cannot be mistaken for a complete picture. Nothing is reconstructed. |
 | Q-2 | **Decided and wired.** Both knobs now reach the driver from a suite: `execution.stall_seconds` (ml#1069) and `execution.max_wall_seconds`. |
 | Q-3, Q-4, Q-5 | **Decided**; Q-4 answered empirically by P0.10. |
 | Q-6 | **Resolved** by `JUNIPER_CASCOR_LOG_DIR` (juniper-cascor#523). The §13 row itself belongs to the dedicated Q-6 register-propagation change (juniper-ml#1129), which sweeps every site still calling it open; this trailer deliberately does not edit that row. |
-| Q-7, Q-8, Q-10 | **ANSWERED 2026-08-16** (ml#1136) — see the owner-decision block above. Q-7 yes, for BOTH corpora (un-parks W-12, scope widened); Q-8 a dedicated NEW directory; Q-10 yes, a `JuniperRecurrence` env. This row previously read "open owner calls", which contradicted that block; corrected here. |
+| Q-7, Q-8, Q-10 | **ANSWERED 2026-08-16** (ml#1136) — see the Overtoad-decision block above. Q-7 yes, for BOTH corpora (un-parks W-12, scope widened); Q-8 a dedicated NEW directory; Q-10 yes, a `JuniperRecurrence` env. This row previously read "open Overtoad calls", which contradicted that block; corrected here. |
 | Q-9 | **Decided and shipped** — every alert in `juniper-deploy/prometheus/alert_rules.yml` carries `environment!="host-experiment"`. |
 | Q-11 | **Decided**; the direct CLIs gained the `training:` / `dataset:` blocks via W-11 (Wave 3.6). |
 | Q-12 | **Decided** (`propose now`), and Wave 7.6's verb is *Propose* — the proposal exists, so the wave item is done. Ratification into the requirements snapshot is still outstanding; there are zero `JR-REC-` IDs in the index today. |
 
 So ratification is no longer blocked on twelve open questions. **Every Q-1…Q-12 is now answered** —
-Q-6/Q-7/Q-8/Q-10 by the 2026-08-16 owner round (ml#1136) recorded above. What remains is not a
+Q-6/Q-7/Q-8/Q-10 by the 2026-08-16 Overtoad round (ml#1136) recorded above. What remains is not a
 question but follow-through: Q-1's emitter is unimplemented, Q-12 awaits a requirements snapshot
 refresh, and §12's performance lane is **GATED** behind its design→planning→verification→documentation
 phasing (see the §12 block above) and remains **unexecuted**. §12 still describes itself as *"a design

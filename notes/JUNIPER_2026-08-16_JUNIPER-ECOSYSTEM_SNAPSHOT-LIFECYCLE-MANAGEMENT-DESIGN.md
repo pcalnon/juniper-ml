@@ -8,12 +8,12 @@
 **Last Updated**: 2026-08-23
 
 **Status**: **COMPLETE.** Phases 6.1 (identity), 6.2 (index) and 6.3 (fixes) have shipped;
-**Phase 6.4 (retention) was ratified by the owner on 2026-08-23 as a no-deletion policy**
+**Phase 6.4 (retention) was ratified by the Overtoad on 2026-08-23 as a no-deletion policy**
 (§6.4.3). No files were deleted, moved, or modified in producing this document, and under the
 ratified policy none ever will be — every number below still comes from a read-only census.
 
-Supersedes the disposal framing of **F-P1-4** ("snapshot `.h5` debris — owner's to keep or
-delete"). Per the owner (2026-08-16), snapshots get *"a planned, systems based solution … designed,
+Supersedes the disposal framing of **F-P1-4** ("snapshot `.h5` debris — Overtoad's to keep or
+delete"). Per the Overtoad (2026-08-16), snapshots get *"a planned, systems based solution … designed,
 validated, and documented iaw standard juniper operating procedures"*, and **"ad-hoc, overly
 aggressive, or one-off cleanup sweeps should not be performed."**
 
@@ -23,17 +23,17 @@ A sweep sized to "reclaim 1.8 GB" would have destroyed ~27.8k replayable models 
 disk than a single container image.
 
 The real problems are not disk. They are **three silent-failure defects** (§4) and **the absence of
-provenance** (§5) — and they bite precisely the four use cases the owner named.
+provenance** (§5) — and they bite precisely the four use cases the Overtoad named.
 
 ---
 
-## 1. Design requirements (owner-stated)
+## 1. Design requirements (Overtoad-stated)
 
 Snapshotting exists to allow historical models and training runs to be loaded for:
 
 | #      | Use case                    | What it demands of the system                                                                               |
 |--------|-----------------------------|-------------------------------------------------------------------------------------------------------------|
-| **R1** | **Replay**                  | A stored model loads and reproduces its recorded behaviour.                                                 |
+| **R1** | **Replay**                  | A stored model loads and reproduces its recorded behavior.                                                 |
 | **R2** | **Further experimentation** | A stored model can be *found* by what it is (dataset, params, run), then branched from.                     |
 | **R3** | **Training pauses**         | Training resumes from a snapshot **with optimizer state intact** — otherwise it is a restart, not a resume. |
 | **R4** | **System crashes**          | An unattended run leaves a recoverable, identifiable point.                                                 |
@@ -84,9 +84,9 @@ grew any (its absence in a 0-unit network is correct, not damage).
 
 > **Method note, recorded because it nearly produced a false headline.** The first probe used the
 > *single oldest* file as the 0.3.2 representative. That file is an Oct-2025 husk holding only
-> `config` + `meta`, it fails verification, and `load_network` returns `None` for it. Generalising
+> `config` + `meta`, it fails verification, and `load_network` returns `None` for it. Generalizing
 > from it would have declared 97% of the archive dead and made an aggressive sweep look justified —
-> the exact outcome the owner's instruction guards against. **One file is not a cohort.** The
+> the exact outcome the Overtoad's instruction guards against. **One file is not a cohort.** The
 > stratified sample is the load-bearing evidence; the husk is a real but rare artifact (6 of 27,869).
 
 ### 2.2 `mtime` is not creation time
@@ -121,7 +121,7 @@ no audit trail at all.
 This is not hypothetical risk. On **2026-08-09** a concurrent session's `.h5` cleanup in this tree
 **swept 5 snapshot modules**, breaking every cascor boot with `ModuleNotFoundError` until healed as
 **cascor#501**. Mixing mutable artifacts into an importable package is the direct cause, and it is
-the single strongest argument for the owner's "no ad-hoc sweeps" rule: *in this directory a glob is
+the single strongest argument for the Overtoad's "no ad-hoc sweeps" rule: *in this directory a glob is
 a code-deletion tool.*
 
 ### 3.2 W-6 is a per-run redirect, not a policy
@@ -160,7 +160,7 @@ A `float` is being compared against a `numpy.bytes_` — an HDF5 string attribut
 decoding. The handler catches it, logs at **WARNING**, sets `output_optimizer = None`, and the load
 reports success.
 
-**Impact.** "Resume a paused training run" (**R3**) silently degrades to "reinitialise the optimizer
+**Impact.** "Resume a paused training run" (**R3**) silently degrades to "reinitialize the optimizer
 and continue", on the current version. The caller is told the load succeeded. This is a correctness
 defect, not a cleanliness one, and it is **the most important thing this census found.**
 
@@ -201,7 +201,7 @@ defect, not a cleanliness one, and it is **the most important thing this census 
 > or the next investigator will "restore" it believing it matters.
 >
 > **Method note.** This is the second time in this arc that a correct mechanism produced a wrong
-> consequence: the first was generalising from one snapshot file (§2.1). **Tracing the consumer is
+> consequence: the first was generalizing from one snapshot file (§2.1). **Tracing the consumer is
 > part of establishing impact** — "this code is wrong" and "this wrongness matters" are separate
 > claims requiring separate evidence.
 
@@ -253,7 +253,7 @@ defect, not a cleanliness one, and it is **the most important thing this census 
 > the class recorded at save time**, whose `state_dict()` is structurally equal to the persisted one
 > (same `param_groups` hyperparameters modulo tuple/list, same per-param state keys, buffers
 > elementwise equal), built over parameters shaped as the output layer was at save time. A snapshot
-> with no optimizer restores `None`. A restore that cannot honour the contract **warns and degrades
+> with no optimizer restores `None`. A restore that cannot honor the contract **warns and degrades
 > to `None`** — it must not raise, or the ~97 SGD loads that succeed today would start failing.
 >
 > This is a **state-fidelity** contract, not a promise of trajectory reproduction: `train_output_layer`
@@ -265,7 +265,7 @@ defect, not a cleanliness one, and it is **the most important thing this census 
 > `"✅ PASS: Optimizer saved and restored successfully"`. Feasibility is **proven**: real Adam and SGD
 > snapshots were reconstructed from disk, and the float32 JSON round-trip is exactly lossless.
 >
-> **Method note, third occurrence.** The first error generalised from one file; the second traced
+> **Method note, third occurrence.** The first error generalized from one file; the second traced
 > consumers but stopped at the training path and never read the restore path's own docstring.
 > **"I checked the consumers" is not the same as "I checked all the consumers."**
 >
@@ -276,7 +276,7 @@ defect, not a cleanliness one, and it is **the most important thing this census 
 > - `_coerce_optimizer_lr` — accepts bytes / str / numpy scalar / float, so the historical string
 >   form and a plain numeric attribute both round-trip.
 > - `_rehydrate_optimizer_state` — int keys and real tensors, closing the inert-restore trap.
-> - `optimizer_type` honoured via `getattr(torch.optim, ...)`; an unresolvable name still falls back
+> - `optimizer_type` honored via `getattr(torch.optim, ...)`; an unresolvable name still falls back
 >   to Adam but **skips** state loading (Adam and SGD carry different buffers).
 > - `lr` preferred from `param_groups[0]["lr"]` over the attribute; the save side now records the
 >   optimizer's actual lr.
@@ -450,7 +450,7 @@ Phase 1 or 2.
 
 ### 6.4 Phase 4 — Retention policy (only after 1–3)
 
-> **RATIFIED 2026-08-23.** The proposal below was put to the owner as three questions; all three
+> **RATIFIED 2026-08-23.** The proposal below was put to the Overtoad as three questions; all three
 > are answered, and the answers resolve this phase to a **no-deletion policy**. The proposal text
 > is retained verbatim because the ratified outcome is only legible against what was proposed.
 
@@ -470,8 +470,8 @@ Phase 1 or 2.
 | # | question | answer |
 |---|---|---|
 | 1 | Do cohort B's 273 truncated writes get deleted, quarantined, or kept? | **Quarantine, never delete.** |
-| 2 | Does behavioural attribution count as §6.4 "named"? | **No — inference is not a keep-mark.** |
-| 3 | Is a `util/juniper-backup.bash` archive a sufficient safeguard before removal? | **Not until a restore drill passes.** *(2026-08-26: pipeline half PASSES; key half still owner-gated — see below.)* |
+| 2 | Does behavioral attribution count as §6.4 "named"? | **No — inference is not a keep-mark.** |
+| 3 | Is a `util/juniper-backup.bash` archive a sufficient safeguard before removal? | **Not until a restore drill passes.** *(2026-08-26: pipeline half PASSES; key half still Overtoad-gated — see below.)* |
 
 **On (1).** Cohort B is the archive's only established, irrecoverable loss — and it is
 **13.0 MB of a 1.7 GB archive, 0.75%**. There is no space argument for an irreversible action at
@@ -479,7 +479,7 @@ that scale, and the files are the only physical evidence of the non-atomic-write
 cascor#561 closed. They are kept as evidence, not as models.
 
 **On (2).** §6.4's *named/pinned* definition names three mechanisms — an evidence note, a suite
-registry, an explicit keep-mark. Behavioural attribution is none of them: it is statistical
+registry, an explicit keep-mark. Behavioral attribution is none of them: it is statistical
 inference from how a network behaves, and `util/snapshot_attribute.py`'s own output says it is
 evidence rather than provenance. Anyone who wants a specific snapshot kept writes an explicit
 keep-mark, which is precisely the mechanism §6.4 already provides.
@@ -492,12 +492,12 @@ and **no restore drill has ever been run**. An unverified backup is the exact fa
 ml#1263 already caught once: archives that exist and do not restore.
 
 **Drill status, updated 2026-08-26.** The drill has two independent failure classes, and only
-one of them is testable without the owner present:
+one of them is testable without the Overtoad present:
 
 | # | class | question | status |
 |---|---|---|---|
 | 1 | **PIPELINE** | Does `tar -cjf - \| gpg -e` round-trip a tree byte-for-byte, and do the script's two unattended checks actually fire? | **PASSES** (re-drilled 2026-08-28 against the corrected bzip2 pipeline) |
-| 2 | **KEY** | Can the owner's YubiKey-backed private key decrypt a *real* archive? | **CLOSED 2026-08-28** |
+| 2 | **KEY** | Can the Overtoad's YubiKey-backed private key decrypt a *real* archive? | **CLOSED 2026-08-28** |
 
 Class 1 was drilled by [`util/ad-hoc/2026-08-26_backup_restore_drill.bash`](../util/ad-hoc/2026-08-26_backup_restore_drill.bash),
 which reproduces this script's pipeline verbatim against a synthetic tree — text, incompressible
@@ -563,7 +563,7 @@ which uses the script's own exclude list and measurement path.
 
 **The 2026-02-27 snapshot has been re-archived — 2026-08-28.** The 111 GB *plaintext*
 `juniper-8.0.0_python_2026-02-27.tgz` was extracted once (applying the same repo-top-level exclude
-policy, 111 GB -> 5.2 GB, zero errors) and re-backed through the fixed script as the labelled set
+policy, 111 GB -> 5.2 GB, zero errors) and re-backed through the fixed script as the labeled set
 `snapshot-2026-02-27`: **15 archives, 186 MB, on both devices, all verified by restore**.
 
 The legacy trees were deliberately **excluded**. On 2026-02-27 they sat at the parent's top level as
@@ -577,11 +577,11 @@ logs / `__pycache__` / `.venv` churn is set aside the only difference is 514 byt
 Loose parent-level files (`AGENTS.md`, the `CLAUDE.md` symlink, the workspace file, a screenshot)
 were staged into `_juniper-parent-files/` because the script archives directories, never loose files.
 
-Once the owner is satisfied with the set, the 111 GB plaintext tarball can be deleted; it is the
+Once the Overtoad is satisfied with the set, the 111 GB plaintext tarball can be deleted; it is the
 single largest consumer of `EBC5-F0A3` and the exposure this script's encryption exists to prevent.
 
 The script still warns at both thresholds rather than only below 50%. The pre-existing *unencrypted*
-`juniper-8.0.0_python_2026-02-27.tgz` (111 GB) on `EBC5-F0A3` remains an owner decision — it is both a
+`juniper-8.0.0_python_2026-02-27.tgz` (111 GB) on `EBC5-F0A3` remains an Overtoad decision — it is both a
 plaintext copy of the whole project on removable media and most of that drive's used space.
 
 #### 6.4.3 The ratified policy
@@ -592,16 +592,16 @@ Applying (1) and (2) to the cohort table leaves **no file in the archive with a 
 |---|---:|---:|---|---|
 | B — truncated writes | 273 | 13.0 MB | *(evidence, by q1)* | **quarantine, never delete** |
 | zero-node, loadable | 15,927 | 666 MB | recoverable | **keep** — 380/380 sampled trained on demand |
-| behaviour-attributed | 129 | — | unattributable legacy (by q2) | **quarantine, never delete** |
+| behavior-attributed | 129 | — | unattributable legacy (by q2) | **quarantine, never delete** |
 | loadable, hidden units, unattributed | 11,579 | 1.1 GB | unattributable legacy | **quarantine, never delete** |
 
 **The middle category is empty, and this is the load-bearing finding.** *Run-attributed
-intermediates* — the only class the proposal gave an ageing-out path — presupposed **identity**
+intermediates* — the only class the proposal gave an aging-out path — presupposed **identity**
 attribution: a `RUN_ID` stamped at write time by Phase 6.1. The archive holds exactly **one**
 identity-attributed file (`e-i-cap-ceiling`), and that one is a named experiment, so it is
-*named/pinned* anyway. The other **129 are behaviour-attributed**, which q2 rules is not the same
+*named/pinned* anyway. The other **129 are behavior-attributed**, which q2 rules is not the same
 thing. Phase 6.1 provenance began stamping only recently, so **no pre-6.1 file can ever enter the
-ageing-out class** — the category is not merely empty today, it is unreachable for the entire
+aging-out class** — the category is not merely empty today, it is unreachable for the entire
 legacy archive.
 
 Consequences:
@@ -633,7 +633,7 @@ Per standard Juniper practice, each phase ships with its own gate:
 | phase         | validation                                                                                                                                                                                                                                           |
 |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 6.1 identity  | Unit: provenance attrs round-trip save→load. Drift: a snapshot written by the launcher carries the run's `RUN_ID` (asserted in `tests/test_experiment_stack_script.py`'s live arm).                                                                  |
-| 6.2 index     | Behavioural tests over a synthetic snapshot tree (hermetic, mirroring `test_list_runs.py`): classification, `--json` shape, and that destructive flags do nothing without `--yes`. Plus a real read-only scan of the 27,869-file archive as a smoke. |
+| 6.2 index     | Behavioral tests over a synthetic snapshot tree (hermetic, mirroring `test_list_runs.py`): classification, `--json` shape, and that destructive flags do nothing without `--yes`. Plus a real read-only scan of the 27,869-file archive as a smoke. |
 | 6.3 fixes     | **D-A: a regression test that fails on today's code** — assert `output_optimizer is not None` and its state matches after save→load. D-B: assert distinct outcomes for absent / corrupt / valid.                                                     |
 | 6.4 retention | Dry-run over the real archive must propose **zero** deletions of anything provenance-linked; a planted unattributable fixture must be proposed for *quarantine*, not deletion. **SATISFIED PERMANENTLY (2026-08-23):** the ratified policy proposes zero deletions of anything at all (§6.4.3), and the four shipped tools each carry an AST test enforcing that they have no delete path. |
 
@@ -661,16 +661,16 @@ last, and only once the archive can say what each file is.**
 **Outcome (2026-08-23).** That ordering did its job. By the time retention was reachable, the
 index and the classifier could say what each file is — and what they said (§6.4.3) is that
 nothing in the archive qualifies for deletion under any of the proposal's own categories. The
-sequencing constraint was not merely procedural: had retention run first, the ageing-out class
-would have looked populated, because behavioural attribution superficially resembles the
+sequencing constraint was not merely procedural: had retention run first, the aging-out class
+would have looked populated, because behavioral attribution superficially resembles the
 run-attribution the class was written for.
 
-Relative priority against the program's other open work is set in the companion prioritisation
+Relative priority against the program's other open work is set in the companion prioritization
 note, not here.
 
 ---
 
-## 9. Open questions for the owner
+## 9. Open questions for the Overtoad
 
 | #       | Question                                                         | Why it needs a decision                                                                                                                                                           |
 |---------|------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -678,7 +678,7 @@ note, not here.
 |         | (e.g. under `~/.local/state/juniper-snapshots/`,                 |                                                                                                                                                                                   |
 |         | mirroring the experiment `RUN_DIR` convention)?                  |                                                                                                                                                                                   |
 | **S-2** | Is the March–April 2026 cohort (27,005 files, 96.9%) of retained | Decides whether Phase 6.4 needs a real policy or whether that cohort can be quarantined wholesale once identified.                                                                |
-|         | research value, or is it a known bulk artifact of one campaign?  |   **CLOSED 2026-08-23.** §6.2 characterised it (identity is unrecoverable for the pre-2026-07-30 files); §6.4.3 then quarantines it wholesale, never deletes. The question no longer gates anything. |
+|         | research value, or is it a known bulk artifact of one campaign?  |   **CLOSED 2026-08-23.** §6.2 characterized it (identity is unrecoverable for the pre-2026-07-30 files); §6.4.3 then quarantines it wholesale, never deletes. The question no longer gates anything. |
 | **S-3** | Should the service tier's `snapshot_history.jsonl` audit log     | Two mechanisms or one.                                                                                                                                                            |
 |         | be extended to the CLI tier, or replaced by the §6.2 index?      |                                                                                                                                                                                   |
 | **S-4** | Retention horizon and cold-archive location, once §6.2 exists.   | The only genuinely policy-shaped question, deliberately deferred to last. **Horizon ANSWERED 2026-08-23: there is none — nothing is deleted (§6.4.3).** Cold-archive *location* remains open, and any physical move is gated on the restore drill of §6.4.2 q3. |
@@ -689,7 +689,7 @@ note, not here.
 
 > **S-5 ANSWERED (2026-08-18) — R3 IS a real requirement, and it is NOT yet delivered.**
 >
-> The owner's answer: *"ideally, my preference would be to resume training on a restored network. The
+> The Overtoad's answer: *"ideally, my preference would be to resume training on a restored network. The
 > workflow would be something like: restore a snapshotted network, observe replay to gain insight
 > into its training, edit the network based on that insight, and then resume training … this
 > functionality would allow an iterative, experimental approach to network training that gets at one
@@ -701,7 +701,7 @@ note, not here.
 > **What the cascor#523-era fix does and does not buy.** The shipped fix (cascor `cb8a30e`) makes the
 > restored optimizer *faithful* — correct class, `Parameter`-keyed state, real buffers, true `lr`.
 > That satisfies **R1 (replay)**, **R2 (further experimentation)** and **R4 (crash recovery)**, and it
-> is what makes the first three steps of the owner's workflow trustworthy.
+> is what makes the first three steps of the Overtoad's workflow trustworthy.
 >
 > **It does not yet satisfy R3**, because the fourth step throws the state away:
 >
@@ -715,7 +715,7 @@ note, not here.
 > **The recreation is right, but over-broad.** Its own comment (`:2049-2053`) justifies it precisely:
 > *"the output layer's parameter space changes each time a hidden unit is added … so the previous
 > nn.Linear and optimizer state are invalid."* That is true **when a unit was added**. It is not true
-> for a resume that has not (yet) grown the network — exactly the owner's case, where the operator
+> for a resume that has not (yet) grown the network — exactly the Overtoad's case, where the operator
 > edits weights or metaparameters and continues. The code applies the always-invalid rule to a
 > sometimes-invalid situation.
 >
@@ -758,7 +758,7 @@ note, not here.
 ## 10. Relationship to F-P1-4 as previously recorded
 
 The P1 smoke note's F-P1-4 row says *"the smoke left **4** snapshot `.h5` files … Files left in
-place for the owner"*, with the remedy *"**W-6** … redirects these into `RUN_DIR/snapshots/`"*.
+place for the Overtoad"*, with the remedy *"**W-6** … redirects these into `RUN_DIR/snapshots/`"*.
 
 Both halves need updating and are updated in that note: the count is **27,869**, and W-6 redirects
 only when its env var is exported, so the direct-CLI path still accrues into the checkout. The

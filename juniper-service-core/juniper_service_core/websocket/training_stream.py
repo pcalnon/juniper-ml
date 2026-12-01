@@ -5,8 +5,13 @@ streaming with optional resume. On connect:
 
 1. ``connection_established`` (from ``manager.connect_pending``).
 2. Optional resume handshake: the client sends a ``resume`` frame within the timeout.
-3. On resume success: replayed events + promote to active.
-4. On a fresh connect: ``initial_status`` + ``state`` + an ``initial_metrics`` burst + promote.
+3. On resume success: ``resume_ok``, the replayed events, then whatever was broadcast while they
+   were being sent, then promote to active: every seq after the client's ``last_seq`` up to the
+   promotion arrives once, in seq order, before the first live frame. A resume that cannot be
+   kept continuous after ``resume_ok`` is not promoted: the server stops sending and closes the
+   socket **1011** ``Resume replay incomplete`` (when the transport can still carry a close), so
+   what the client holds is a gap-free prefix, and the client reconnects.
+4. On a fresh connect: promote + ``initial_status`` + ``state`` + an ``initial_metrics`` burst.
 5. Ongoing ``metrics`` / ``state`` broadcasts during training (pushed by the lifecycle bridge).
 
 After promotion, the server sends application-level ``{"type":"ping","ts":<float>}`` heartbeats
@@ -16,6 +21,11 @@ code **1011** and reason ``"Heartbeat timeout: no pong or traffic within <N>s"``
 deliberately not 1006: RFC 6455 Section 7.4.1 reserves that value and forbids an endpoint from
 setting it as a Close-frame status, and the ``websockets`` server raises rather than serialize
 it -- so a 1006 close sends no frame at all and leaves the peer on a silent half-open socket.
+
+A live socket whose broadcast send fails or times out is closed **1011** ``"Broadcast send failed
+or timed out"`` by the manager, so the client reconnects (and can resume) rather than keep answering
+heartbeats on a stream nothing is sent to. After any close by the server, the receive loop drains
+until the ASGI server reports the disconnect, so the close frame is not dropped on the way out.
 
 De-cascored from cascor: reads the live state through the generic
 :class:`~juniper_service_core.lifecycle.manager.ServiceLifecycleManager` query surface
@@ -27,11 +37,14 @@ defaults) instead of importing a service settings module.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 import time
+from typing import NoReturn
 
 from fastapi import WebSocket, WebSocketDisconnect
+from fastapi.websockets import WebSocketState
 
 from juniper_service_core.websocket.manager import ReplayOutOfRange, ws_authenticate
 from juniper_service_core.websocket.messages import create_initial_metrics_message, create_state_message
@@ -40,6 +53,13 @@ from juniper_service_core.websocket.tunables import resolve
 __all__ = ["training_stream_handler"]
 
 logger = logging.getLogger("juniper_service_core.websocket.training")
+
+#: The close for a resume answered ``resume_ok`` whose continuity could not then be kept: a send
+#: failed, or the replay buffer evicted a message the client still needed before it could be
+#: delivered. 1011, as for this handler's other server-side failures. The client reconnects and
+#: resumes again, or gets ``resume_failed`` ``out_of_range`` and a fresh snapshot.
+_RESUME_INCOMPLETE_CLOSE_CODE = 1011
+_RESUME_INCOMPLETE_CLOSE_REASON = "Resume replay incomplete"
 
 
 def _setting(websocket: WebSocket, name: str):
@@ -131,9 +151,22 @@ async def _recv_pong_loop(websocket: WebSocket, pong_received: asyncio.Event, ws
 
     Forwards ``pong`` frames to the heartbeat event and handles ``subscribe_metrics`` requests
     by replying with an ``initial_metrics`` envelope. All other frame types are ignored.
+
+    Once the server has closed the socket -- the manager closes one whose broadcast send failed or
+    timed out, and the heartbeat closes a silent one -- the loop starts no further
+    ``receive_text()`` and drains instead (:func:`_drain_until_disconnect`). A ``receive_text()``
+    already in progress when the server closed still completes, and the frame that completes it is
+    dispatched as usual: a ``subscribe_metrics`` there reads the history, and its reply fails on
+    the closed socket. Every later frame is discarded. The loop cannot call ``receive_text()``
+    again: after the app's own close, Starlette refuses that with ``RuntimeError``, not
+    ``WebSocketDisconnect``, so a frame the peer already had in flight would end the handler with
+    an unhandled exception.
     """
     try:
         while True:
+            if getattr(websocket, "application_state", None) is WebSocketState.DISCONNECTED:
+                await _drain_until_disconnect(websocket)
+                return
             raw = await websocket.receive_text()
             try:
                 msg = json.loads(raw)
@@ -147,6 +180,26 @@ async def _recv_pong_loop(websocket: WebSocket, pong_received: asyncio.Event, ws
     except WebSocketDisconnect:
         logger.debug("Training WS: receive loop ended due to client disconnect")
         return
+
+
+async def _drain_until_disconnect(websocket: WebSocket) -> None:
+    """After the server's own close, discard what arrives until the ASGI server reports the disconnect.
+
+    ``receive()`` checks only the peer's side of the socket, so unlike ``receive_text()`` it still
+    works after the app's close. The handler must not return before the disconnect: uvicorn's
+    sans-I/O protocol holds a close frame while its write buffer is full and drops the transport if
+    the app returns first, which turns a clean close into an abnormal 1006 on the peer's side. The
+    ASGI server reports the disconnect once the close frame is written or the connection is lost.
+    What arrives meanwhile is not dispatched: the stream is over.
+
+    Known limit: the drain has no time bound of its own. With a peer that has stopped reading it
+    lasts for as long as the ASGI server takes to give up on the connection, and the handler,
+    which ``endpoint_counts()`` still counts, lasts with it.
+    """
+    while True:
+        message = await websocket.receive()
+        if message.get("type") == "websocket.disconnect":
+            return
 
 
 async def _handle_subscribe_metrics(websocket: WebSocket, ws_manager, lifecycle, msg: dict, default_count: int) -> None:
@@ -172,10 +225,12 @@ async def training_stream_handler(websocket: WebSocket) -> None:
     1. Authenticate via the API-key header.
     2. Accept as pending (``connect_pending`` -- not broadcast-eligible).
     3. Wait for an optional ``resume`` frame within the handshake timeout.
-    4. On resume: validate ``server_instance_id``, replay buffered events.
-    5. On fresh connect / failed resume: send ``initial_status`` + ``state``.
-    6. Promote to active (now receives broadcasts).
-    7. Heartbeat + keep-alive recv loop.
+    4. On resume: validate ``server_instance_id``, replay buffered events, deliver any broadcast
+       that landed meanwhile, and promote to active with no gap (``_handle_resume``) -- or close
+       1011 and return when that cannot be kept.
+    5. On fresh connect / failed resume: promote to active, then send ``initial_status`` +
+       ``state``.
+    6. Heartbeat + keep-alive recv loop.
     """
     if not await ws_authenticate(websocket):
         return
@@ -203,8 +258,11 @@ async def training_stream_handler(websocket: WebSocket) -> None:
         if disconnected:
             return
 
-        # Promote to active (now eligible for broadcasts).
-        await ws_manager.promote_to_active(websocket)
+        if not resumed:
+            # Promote to active (now eligible for broadcasts). A resumed socket is active already:
+            # _handle_resume promoted it once its replay, and anything broadcast meanwhile, was
+            # delivered.
+            await ws_manager.promote_to_active(websocket)
         ws_manager.register_endpoint_connection(websocket, "training")
 
         if not resumed:
@@ -222,28 +280,86 @@ async def training_stream_handler(websocket: WebSocket) -> None:
             await _recv_pong_loop(websocket, pong_received, ws_manager=ws_manager, lifecycle=lifecycle, subscribe_metrics_max_count=initial_metrics_count or 100)
         finally:
             ping_task.cancel()
-            try:
+            # CancelledError is expected when awaiting a task after explicit cancellation.
+            with contextlib.suppress(asyncio.CancelledError):
                 await ping_task
-                # Expected when awaiting a task after explicit cancellation during shutdown.
-            except asyncio.CancelledError:
-                pass
     finally:
         ws_manager.unregister_endpoint_connection(websocket)
         await ws_manager.disconnect(websocket)
 
 
+async def _abort_resume(websocket: WebSocket, why: str, *, level: int = logging.WARNING, exc_info: BaseException | None = None) -> NoReturn:
+    """End a resume whose continuity can no longer be kept: close the socket, report a disconnect.
+
+    ``resume_ok`` may already be on the wire, so a ``resume_failed`` could contradict it; the
+    close is the signal left. It is best effort: a transport that is already gone carries no
+    close frame. Raising ``WebSocketDisconnect`` takes the handler down its disconnected path
+    (``_await_resume_frame`` returns ``disconnected``), so the socket is never promoted.
+    """
+    logger.log(level, "Resume aborted after resume_ok: %s; closing %d so the client reconnects", why, _RESUME_INCOMPLETE_CLOSE_CODE, exc_info=exc_info)
+    with contextlib.suppress(Exception):
+        await websocket.close(code=_RESUME_INCOMPLETE_CLOSE_CODE, reason=_RESUME_INCOMPLETE_CLOSE_REASON)
+    raise WebSocketDisconnect(code=_RESUME_INCOMPLETE_CLOSE_CODE, reason=_RESUME_INCOMPLETE_CLOSE_REASON)
+
+
+async def _deliver_resume(websocket: WebSocket, ws_manager, last_seq: int, events: list[dict]) -> None:
+    """Send ``resume_ok`` and the replay, then promote through the manager's catch-up.
+
+    A frame that fails to send would leave a hole the client cannot see, so the resume ends
+    there instead of skipping it (:func:`_abort_resume`). That end is logged at INFO: a send
+    fails most often because the client went away, and the manager has already logged a send
+    that timed out at WARNING.
+    """
+    if not await ws_manager.send_personal_message(
+        websocket,
+        {"type": "resume_ok", "timestamp": time.time(), "data": {"replayed_count": len(events)}},
+    ):
+        await _abort_resume(websocket, "resume_ok was not delivered", level=logging.INFO)
+    # ``replayed_through`` is the last seq the client now holds.
+    replayed_through = last_seq
+    for event in events:
+        if not await ws_manager.send_personal_message(websocket, event):
+            await _abort_resume(websocket, f"replayed seq {event.get('seq')} was not delivered", level=logging.INFO)
+        replayed_through = event["seq"]
+    # A broadcast that landed while the replay was being sent is buffered, but went only to the
+    # sockets already active. The manager sends those, then activates the socket with no gap.
+    if not await ws_manager.promote_to_active(websocket, replayed_through=replayed_through):
+        # WebSocketManager has logged why: a WARNING for an eviction, INFO for a failed send or a
+        # socket closed meanwhile (a send that timed out also has its own WARNING). A service's own
+        # manager may log nothing, so this line can be the only record.
+        await _abort_resume(websocket, "the catch-up after the replay did not complete", level=logging.INFO)
+
+
 async def _handle_resume(websocket: WebSocket, ws_manager, msg: dict) -> bool:
-    """Handle a resume request. Returns ``True`` if resume succeeded."""
-    data = msg.get("data", {})
+    """Handle a resume request. Returns ``True`` if resume succeeded.
+
+    On success the socket is already active: every buffered seq after the client's ``last_seq``
+    assigned before the promotion has been sent to it once, in seq order, and every later one is
+    in the live fan-out. If that cannot be kept after ``resume_ok`` -- a send fails, the replay
+    buffer evicts a frame the client still needs, or the manager raises -- the socket is closed
+    1011 and ``WebSocketDisconnect`` is raised instead.
+
+    The cursor is read as juniper-cascor reads it. A ``data`` that is not an object holds no
+    cursor, and a ``last_seq`` that is not a plain integer (``NaN``, ``Infinity``, a fraction, a
+    boolean, a string) cannot be a seq this server sent: both are ``resume_failed``
+    ``malformed_resume``, checked before ``server_instance_id``. A negative ``last_seq`` is read as
+    ``0``: seqs start at 1, so it holds no more than ``0`` does. One above the last seq numbered is
+    ``out_of_range`` (:meth:`~juniper_service_core.websocket.manager.WebSocketManager.replay_since`).
+    """
+    data = msg.get("data")
+    if not isinstance(data, dict):
+        data = {}  # null, a list, a string or a number carries no cursor
     last_seq = data.get("last_seq")
     client_server_id = data.get("server_instance_id")
 
-    if last_seq is None or client_server_id is None:
+    # ``json.loads`` accepts ``NaN`` and ``Infinity``, and Python counts a bool as an int, so a
+    # cursor that is not a plain integer is malformed, as a missing one is.
+    if client_server_id is None or not isinstance(last_seq, int) or isinstance(last_seq, bool):
         await ws_manager.send_personal_message(
             websocket,
             {"type": "resume_failed", "timestamp": time.time(), "data": {"reason": "malformed_resume"}},
         )
-        logger.debug("Resume failed: malformed resume frame (missing last_seq or server_instance_id)")
+        logger.debug("Resume failed: malformed resume frame (data is not an object, server_instance_id is missing, or last_seq is missing or not an integer)")
         return False
 
     # Server-restart detection via UUID mismatch.
@@ -256,7 +372,10 @@ async def _handle_resume(websocket: WebSocket, ws_manager, msg: dict) -> bool:
         return False
 
     try:
-        events = ws_manager.replay_since(last_seq)
+        # A cursor below 0 is read as 0, as promote_to_active's catch-up reads it. Unclamped,
+        # replay_since answers it by buffer state: [] on an empty buffer, out of range once
+        # anything is buffered, seq 1 included.
+        events = ws_manager.replay_since(max(last_seq, 0))
     except ReplayOutOfRange as e:
         await ws_manager.send_personal_message(
             websocket,
@@ -265,12 +384,15 @@ async def _handle_resume(websocket: WebSocket, ws_manager, msg: dict) -> bool:
         logger.info("Resume failed: %s", e)
         return False
 
-    # Resume succeeded.
-    await ws_manager.send_personal_message(
-        websocket,
-        {"type": "resume_ok", "timestamp": time.time(), "data": {"replayed_count": len(events)}},
-    )
-    for event in events:
-        await ws_manager.send_personal_message(websocket, event)
+    # Resume succeeded. From here ``resume_ok`` may be on the wire, so a failure must close the
+    # socket: ``_await_resume_frame`` turns any other exception into a fresh connect, which would
+    # follow ``resume_ok`` with a snapshot, and promote without the catch-up. (A manager whose
+    # ``promote_to_active`` predates ``replayed_through`` raises TypeError here, for one.)
+    try:
+        await _deliver_resume(websocket, ws_manager, last_seq, events)
+    except WebSocketDisconnect:
+        raise
+    except Exception as exc:  # noqa: BLE001 - after resume_ok, any failure ends the resume
+        await _abort_resume(websocket, f"{type(exc).__name__} while resuming", exc_info=exc)
     logger.info("Resume succeeded: replayed %d events from seq %d", len(events), last_seq)
     return True

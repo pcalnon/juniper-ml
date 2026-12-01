@@ -10,7 +10,7 @@
 
 ## Reading Guide
 
-This primer is organised into three parts that answer three different questions.
+This primer is organized into three parts that answer three different questions.
 
 | Part                                           | Question it answers                                                                                      | Read it when                                                        |
 |------------------------------------------------|----------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
@@ -18,7 +18,7 @@ This primer is organised into three parts that answer three different questions.
 | **Part II — REST and HTTP Semantics in Depth** | *Given that it is an HTTP API, what exactly do the specifications require and permit?*                   | You are designing or reviewing concrete endpoints.                  |
 | **Part III — Library and SDK API Design**      | *How do I design an in-process API — a package other code imports — that can survive its own evolution?* | You are publishing a library, or curating a public surface.         |
 
-Every major section follows the same internal shape: **Overview → Background → Topics and Subtopics → Expert-Level Detail → Judgement Calls → Tradeoffs → Best Practices → Common Failure Modes → Error Handling → Controversy (where it exists) → Worked Examples**. Where a section has no genuine controversy, the block is omitted rather than manufactured — an invented dispute is worse than an absent one.
+Every major section follows the same internal shape: **Overview → Background → Topics and Subtopics → Expert-Level Detail → Judgment Calls → Tradeoffs → Best Practices → Common Failure Modes → Error Handling → Controversy (where it exists) → Worked Examples**. Where a section has no genuine controversy, the block is omitted rather than manufactured — an invented dispute is worse than an absent one.
 
 Code appears at two scales, and the distinction is deliberate:
 
@@ -35,8 +35,8 @@ API writing is unusually prone to confident-but-wrong assertions: half-remembere
 
 Two honesty conventions are used throughout:
 
-- **Standard vs. convention.** Where common practice is *not* standardised, this document says so explicitly. `X-RateLimit-*` headers, for instance, are a widespread vendor convention, not a standard (see [I.6](#i6-rate-limiting-quotas-and-backpressure)).
-- **Draft vs. published.** Internet-Drafts are labelled as drafts, with the understanding that a draft may change or expire.
+- **Standard vs. convention.** Where common practice is *not* standardized, this document says so explicitly. `X-RateLimit-*` headers, for instance, are a widespread vendor convention, not a standard (see [I.6](#i6-rate-limiting-quotas-and-backpressure)).
+- **Draft vs. published.** Internet-Drafts are labeled as drafts, with the understanding that a draft may change or expire.
 
 ### Notation
 
@@ -69,7 +69,7 @@ Two honesty conventions are used throughout:
   - [I.12 Part I Worked Example — Making a Non-Idempotent POST Safe to Retry](#i12-part-i-worked-example--making-a-non-idempotent-post-safe-to-retry)
 - [Part II — REST and HTTP Semantics in Depth](#part-ii--rest-and-http-semantics-in-depth)
   - [II.1 What Part II Covers, and What REST Actually Means](#ii1-what-part-ii-covers-and-what-rest-actually-means)
-  - [II.2 Resource Modelling and URI Design](#ii2-resource-modelling-and-uri-design)
+  - [II.2 Resource Modeling and URI Design](#ii2-resource-modeling-and-uri-design)
   - [II.3 Methods: Safety, Idempotency, and the Complete Table](#ii3-methods-safety-idempotency-and-the-complete-table)
   - [II.4 Status Codes](#ii4-status-codes)
   - [II.5 Representations, Content Negotiation, and Media Types](#ii5-representations-content-negotiation-and-media-types)
@@ -123,7 +123,7 @@ An API is a **contract that outlives the code that first implemented it**. That 
 
 A function you can freely rename is not an API. A function that three teams import, that a customer's build pins to, or that a mobile client shipped eighteen months ago still calls, is an API — and the cost of changing it is no longer proportional to the effort of editing it. It is proportional to the number of independent parties who must be persuaded, coordinated, or broken. Design decisions that appear local at authoring time become distributed-systems problems at deprecation time.
 
-Three consequences follow, and they organise this entire primer.
+Three consequences follow, and they organize this entire primer.
 
 **First, the interface is a liability as much as an asset.** Every field you expose is a field someone will depend on, including fields you exposed by accident. This motivates the discipline of curating a public surface deliberately ([Part III](#part-iii--library-and-sdk-api-design)) rather than letting it accrete from whatever happened to be importable.
 
@@ -139,7 +139,7 @@ The word covers at least three distinct design problems, and conflating them is 
 
 |                               | **Network API**                | **Library/SDK API**           | **Platform/OS API**         |
 |-------------------------------|--------------------------------|-------------------------------|-----------------------------|
-| Call mechanism                | Serialised over a transport    | In-process function call      | Syscall / ABI               |
+| Call mechanism                | Serialized over a transport    | In-process function call      | Syscall / ABI               |
 | Failure modes                 | Partial, ambiguous, retryable  | Deterministic exceptions      | Error codes, signals        |
 | Versioning unit               | Endpoint / media type / schema | Package version               | Kernel or ABI version       |
 | Breaking change cost          | Coordinated client migration   | Dependency resolution         | Effectively unbounded       |
@@ -155,12 +155,12 @@ Advice that is correct for one column is frequently wrong for another.
 Rather than invent a toy domain, this primer draws its examples from a real system: the Juniper Cascade-Correlation research platform. It is a useful teaching subject because it exhibits, in one codebase, most of the design tensions the primer discusses.
 
 - A **dataset-generation service** (`juniper-data`) that serves both JSON metadata and large binary artifacts — a content-negotiation and caching problem.
-- A **training service** (`juniper-cascor`) that manages long-running, stateful, non-idempotent jobs — the hardest case for REST resource modelling.
+- A **training service** (`juniper-cascor`) that manages long-running, stateful, non-idempotent jobs — the hardest case for REST resource modeling.
 - A **real-time dashboard** (`juniper-canopy`) that needs push updates — a WebSocket-vs-SSE-vs-polling decision made under real constraints.
 - **Shared middleware** (`juniper-service-core`) implementing body limits, authentication, and rate limiting — cross-cutting concerns whose *ordering* is load-bearing.
 - **Client libraries** (`juniper-data-client`, `juniper-cascor-client`) — the library-API column, with the added constraint of wrapping a network API.
 
-Where the Juniper implementation makes a debatable choice, this primer says so and explains the alternative. The goal is a primer that teaches judgement, not a brochure.
+Where the Juniper implementation makes a debatable choice, this primer says so and explains the alternative. The goal is a primer that teaches judgment, not a brochure.
 
 ---
 
@@ -200,7 +200,7 @@ There are three deployed major versions of HTTP, and they do not replace one ano
 That sentence is the most important thing in this section. The 2022 revision of the HTTP specifications split the protocol into **semantics** (RFC 9110), **caching** (RFC 9111), and three separate **syntaxes** — [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html) for HTTP/1.1, [RFC 9113](https://www.rfc-editor.org/rfc/rfc9113.html) for HTTP/2, [RFC 9114](https://www.rfc-editor.org/rfc/rfc9114.html) for HTTP/3.
 RFC 9110 §1.2 states the intent: the split exists "to allow each major protocol version to progress independently while referring to the same core semantics."
 
-For an API designer this means your `GET`, your `404`, your `ETag`, and your `Retry-After` are the same objects on every version. What changes between versions is how many of them you can have in flight at once, how much each one costs on the wire, and how a stalled one affects its neighbours.
+For an API designer this means your `GET`, your `404`, your `ETag`, and your `Retry-After` are the same objects on every version. What changes between versions is how many of them you can have in flight at once, how much each one costs on the wire, and how a stalled one affects its neighbors.
 
 #### Background
 
@@ -235,7 +235,7 @@ On a clean network HTTP/2 is a large win; on a lossy one, multiplexing over a si
 
 #### HTTP/3: what QUIC actually fixes
 
-HTTP/3 is HTTP/2's design re-hosted on a transport that can honour it. RFC 9114 §1.2: QUIC "incorporates stream multiplexing and per-stream flow control, similar to that provided by the HTTP/2 framing layer. By providing reliability at the stream level and congestion control across the entire connection, QUIC has the capability to improve the performance of HTTP compared to a TCP mapping."
+HTTP/3 is HTTP/2's design re-hosted on a transport that can honor it. RFC 9114 §1.2: QUIC "incorporates stream multiplexing and per-stream flow control, similar to that provided by the HTTP/2 framing layer. By providing reliability at the stream level and congestion control across the entire connection, QUIC has the capability to improve the performance of HTTP compared to a TCP mapping."
 
 The decisive line is in RFC 9114 §2: "Each request-response pair consumes a single QUIC stream. Streams are independent of each other, so one stream that is blocked or suffers packet loss does not prevent progress on other streams." Reliability moved down one layer and became per-stream. That is the head-of-line blocking fix, and it is the main reason HTTP/3 exists.
 
@@ -268,7 +268,7 @@ This is where the substrate stops being abstract. On HTTP/1.1, throughput is a f
 Every Juniper client library builds a pooled session. In `juniper-data-client`, `juniper_data_client/client.py:209-227` constructs a `requests.Session`, wraps a `urllib3` `Retry` in an `HTTPAdapter` with `pool_connections=10, pool_maxsize=10` (`juniper_data_client/constants.py:68-69`), and mounts it on both URL schemes.
 `juniper-cascor-client` does the same at `juniper_cascor_client/client.py:87-97`, but passes only `pool_maxsize=DEFAULT_POOL_MAXSIZE` (`constants.py:38`) and leaves `pool_connections` at the library default — a difference that matters only when a client talks to several hosts, which these do not, but which shows how easily two copies of one idea drift.
 
-`pool_connections` is the number of distinct host pools cached; `pool_maxsize` is the number of connections kept per pool. Setting `pool_maxsize` below your worker-thread count silently serialises requests, or discards connections after use, depending on the adapter's blocking configuration — a performance bug that looks like a slow server.
+`pool_connections` is the number of distinct host pools cached; `pool_maxsize` is the number of connections kept per pool. Setting `pool_maxsize` below your worker-thread count silently serializes requests, or discards connections after use, depending on the adapter's blocking configuration — a performance bug that looks like a slow server.
 
 A small illustrative version:
 
@@ -300,9 +300,9 @@ But RFC 9113 §9.1.1 permits a single connection to be reused for *multiple diff
 
 #### What each version changes for API *design*
 
-Three pieces of common advice are version-dependent, and knowing which is which prevents both cargo-culting and premature optimisation.
+Three pieces of common advice are version-dependent, and knowing which is which prevents both cargo-culting and premature optimization.
 
-**"Minimise header bloat."** Strongly true on HTTP/1.1, where every request re-sends every header field in full text — and where, as RFC 9113 §1 notes, verbose fields cause "the initial TCP congestion window to quickly fill." Much weaker on HTTP/2 and HTTP/3: after the first request on a connection, a stable `authorization` or `user-agent` costs a table reference.
+**"Minimize header bloat."** Strongly true on HTTP/1.1, where every request re-sends every header field in full text — and where, as RFC 9113 §1 notes, verbose fields cause "the initial TCP congestion window to quickly fill." Much weaker on HTTP/2 and HTTP/3: after the first request on a connection, a stable `authorization` or `user-agent` costs a table reference.
 Note the limits are still real and still advisory — `SETTINGS_MAX_HEADER_LIST_SIZE` in HTTP/2 (RFC 9113 §10.5.1) and `SETTINGS_MAX_FIELD_SECTION_SIZE` in HTTP/3 (RFC 9114 §4.2.2) are both explicitly non-binding hints, and a server that receives an oversized field block "can send an HTTP 431 (Request Header Fields Too Large) status code."
 
 **"Batch endpoints to reduce round trips."** This was strong advice under HTTP/1.1, where concurrency cost you a connection each. RFC 9205 §4.11 states the modern position: "HTTP/2 and HTTP/3 offer multiplexing to applications, removing the need to use multiple connections."
@@ -312,14 +312,14 @@ A hand-rolled batch endpoint buys you much less than it used to, and costs a gre
 **"Assume request order."** Never safe, on any version. RFC 9205 §4.11 is unambiguous: "In all versions of HTTP, requests are made independently — you can't rely on the relative order of two requests to guarantee their processing order... If two requests need strict ordering, the only reliable way to ensure the outcome is to issue the second request when the final response to the first has begun."
 And normatively: "Applications MUST NOT make assumptions about the relationship between separate requests on a single transport connection."
 
-#### Judgement Calls
+#### Judgment Calls
 
 **Do you specify a version at all?** RFC 9205 §4.1 says you almost certainly should not: "it is NOT RECOMMENDED that applications using HTTP specify a minimum version of HTTP to be used", because "a connection can be handled by implementations that are not controlled by the application; for example, proxies, CDNs, firewalls." And absolutely: "Applications using HTTP MUST NOT specify a maximum version, to preserve the protocol's ability to evolve."
 The permitted middle ground is a note — "if an application's deployment benefits from the use of a particular version of HTTP (for example, HTTP/2's multiplexing), this ought be noted."
 
 **Where do you terminate TLS?** Terminating at a gateway gives you one place to manage certificates and lets the gateway speak HTTP/2 to browsers while speaking HTTP/1.1 to your service. It also means the connection your application sees is not the connection the client opened — which breaks any authentication scoped to the transport (client certificates), and is the exact scenario [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421.html) §1 was written for.
 
-**Is HTTP/3 worth enabling?** If your clients are mobile or on lossy links, the per-stream reliability is a real win and connection migration is a real feature. If your clients are servers in the same datacentre, TCP loss is rare and HTTP/2 already gives you multiplexing; the UDP-blocking fallback path (RFC 9114 §3.1) is then pure added complexity.
+**Is HTTP/3 worth enabling?** If your clients are mobile or on lossy links, the per-stream reliability is a real win and connection migration is a real feature. If your clients are servers in the same datacenter, TCP loss is rare and HTTP/2 already gives you multiplexing; the UDP-blocking fallback path (RFC 9114 §3.1) is then pure added complexity.
 
 **Do you need to know the client's IP?** If yes, HTTP/3's address migration (RFC 9114 §10.10) and any TLS-terminating proxy in front of you are both problems, and you need a deliberate answer — not `request.client.host` and hope.
 
@@ -341,7 +341,7 @@ The debuggability row is worth dwelling on. HTTP/1.1's greatest engineering virt
 
 - Write your API against RFC 9110 semantics and let deployment choose the version. Do not pin a version in your specification (RFC 9205 §4.1).
 - Reuse connections. Build one pooled client per process and share it; do not construct a session per call.
-- Size the pool to your concurrency. `pool_maxsize` below your worker count silently serialises.
+- Size the pool to your concurrency. `pool_maxsize` below your worker count silently serializes.
 - Restrict automatic retry to idempotent methods unless you have implemented idempotency keys (RFC 9110 §9.2.2). `juniper-data-client/juniper_data_client/constants.py:59-67` is the pattern: the restriction *and* the reason, in the code.
 - Add jitter to retry backoff. None of the three Juniper clients does; a synchronized retry storm after a restart is the failure this prevents.
 - Prefer many small resources over batch endpoints on HTTP/2+. You regain caching, per-resource authorization, and one error model.
@@ -434,7 +434,7 @@ Execution is per-field. Each field has a **resolver**: a function that produces 
 
 **The N+1 problem.** Consider `{ datasets(limit: 50) { id generator { name } } }`. The `datasets` resolver runs one query returning 50 rows. Then the `generator` resolver runs *once per row* — 50 more queries. Nesting one level deeper multiplies again. The query looks trivial; the database sees 51 round trips, or 2,551.
 
-The standard fix is **dataloader batching**: instead of resolving immediately, each `generator` resolver registers a key with a per-request loader and returns a promise. At the end of the event-loop tick, the loader dispatches one batched fetch for all 50 keys and fulfils every promise. Two properties matter:
+The standard fix is **dataloader batching**: instead of resolving immediately, each `generator` resolver registers a key with a per-request loader and returns a promise. At the end of the event-loop tick, the loader dispatches one batched fetch for all 50 keys and fulfills every promise. Two properties matter:
 
 - The loader must be **per request**, not per process. A process-lifetime loader is a cache that leaks one user's data into another user's response — an authorization bug, not a performance bug.
 - Batching does not compose with per-field authorization automatically. If `generator` is visible only to some callers, the batch must still be filtered per caller.
@@ -503,16 +503,16 @@ This is not an accident or an oversight; it follows from GraphQL's execution mod
 Returning `200` for a failed operation is arguably compliant in the letter (the HTTP request *was* successfully processed; the GraphQL operation was not) and clearly at odds with the spirit.
 
 The GraphQL over HTTP working draft addresses this with a new media type, `application/graphql-response+json`, under which a server uses the full range of HTTP status codes: a response with a non-null `data` entry must carry a 2xx status, a document that fails to parse should be `400`, and a request that fails before execution gets an appropriate 4xx/5xx.
-The legacy `application/json` behaviour — always `200` — is retained for compatibility with clients written before the draft. Because that document is still a working draft and the legacy binding remains widespread, you must assume both behaviours exist in the wild.
+The legacy `application/json` behavior — always `200` — is retained for compatibility with clients written before the draft. Because that document is still a working draft and the legacy binding remains widespread, you must assume both behaviors exist in the wild.
 
 The operational consequence, whichever binding you serve: **your GraphQL error rate must be instrumented in the resolver layer**, emitted as its own metric, and alerted on separately. If you learned about your outage from the `errors` array only because a customer complained, this is the mechanism that hid it.
 
-#### Judgement Calls
+#### Judgment Calls
 
 **Is HTTP even being used?** RFC 9205 §2 gives a crisp test. If your application "uses the transport port 80 or 443", or "uses the URI scheme `http` or `https`", or "uses an ALPN protocol ID that generically identifies HTTP (e.g., `http/1.1`, `h2`, `h3`)", or makes registrations in HTTP's IANA registries — then you are using HTTP, and "all of the requirements of the HTTP protocol suite are in force."
 §2.1 gives the alternative: an application may build on HTTP's message format while changing its operation, but then it "MUST NOT use HTTP's URI schemes, transport ports, ALPN protocol IDs, or IANA registries" and loses "at least a portion of the benefits" plus "the benefit of mindshare." There is no third option where you keep the ports and redefine the semantics.
 
-**Who are your clients?** Browsers rule out plain gRPC. Third-party integrators with unknown tooling favour REST heavily — curl works, and every language has an HTTP client. Internal services in a monorepo with a shared build make gRPC's codegen nearly free. A single first-party frontend with many screens and volatile data needs is GraphQL's home ground.
+**Who are your clients?** Browsers rule out plain gRPC. Third-party integrators with unknown tooling favor REST heavily — curl works, and every language has an HTTP client. Internal services in a monorepo with a shared build make gRPC's codegen nearly free. A single first-party frontend with many screens and volatile data needs is GraphQL's home ground.
 
 **Is caching load-bearing?** If a meaningful fraction of your traffic is repeated reads of slowly-changing data, REST's caching is worth more than GraphQL's flexibility, and you should not give it up without a plan to replace it.
 
@@ -536,21 +536,21 @@ A fourth option is under-considered: **REST with a well-maintained OpenAPI docum
 
 - Choose one primary style per API surface and be honest in the documentation about which it is. An API that calls itself REST but ignores caching, status codes, and links should say "JSON over HTTP".
 - Do not overlay application semantics on HTTP's generic elements (RFC 9205 §3.1). Application-specific meaning belongs in the message content and in fields you define, not in redefined status codes.
-- Avoid over-specifying protocol behaviour. RFC 9205 §3.1 gives the anti-pattern verbatim — a specification saying "A POST request MUST result in a 201 (Created) response" forms an expectation the deployment cannot keep, because "there might be a proxy that requires authentication, or a server-side error, or a redirection."
+- Avoid over-specifying protocol behavior. RFC 9205 §3.1 gives the anti-pattern verbatim — a specification saying "A POST request MUST result in a 201 (Created) response" forms an expectation the deployment cannot keep, because "there might be a proxy that requires authentication, or a server-side error, or a redirection."
 - Use links rather than hardcoded path construction where you can (RFC 9205 §3.2).
 - If you serve GraphQL: use a per-request dataloader, enforce a depth *and* complexity budget, consider persisted queries, and instrument the `errors` array as a first-class metric.
 - If you serve gRPC and any client is a browser, plan the gRPC-Web or Connect layer up front — it is not a late addition.
-- If you serve REST over immutable or slowly-changing resources, emit `ETag` and honour `If-None-Match`. If you already compute a content digest, you have already done the hard part.
+- If you serve REST over immutable or slowly-changing resources, emit `ETag` and honor `If-None-Match`. If you already compute a content digest, you have already done the hard part.
 
 #### Common Failure Modes
 
-**"REST" that is RPC in disguise.** `POST /api/doThing` with a verb in the path and a `200 {"error": "..."}` body. Harmless if labelled honestly; corrosive when documented as REST, because clients then expect caching and status-code semantics that do not exist.
+**"REST" that is RPC in disguise.** `POST /api/doThing` with a verb in the path and a `200 {"error": "..."}` body. Harmless if labeled honestly; corrosive when documented as REST, because clients then expect caching and status-code semantics that do not exist.
 
 **Adding GraphQL to reduce round trips on an HTTP/2 backend.** The round-trip cost that motivated the change was already largely gone (RFC 9205 §4.11), and the caching that gets discarded was load-bearing. Measure before migrating.
 
 **The GraphQL N+1 that only appears in production.** Development datasets are small enough that 51 queries feel instant. Detection requires query-count instrumentation per request, not latency alone.
 
-**A process-wide dataloader.** Caches across users; leaks data between requests. This is a security incident with a performance-optimisation origin story.
+**A process-wide dataloader.** Caches across users; leaks data between requests. This is a security incident with a performance-optimization origin story.
 
 **gRPC behind an intermediary that drops trailers.** `200` with no `grpc-status`. The client library's error message rarely names the real cause.
 
@@ -576,13 +576,13 @@ Two rules that hold across all three:
 
 #### Controversy: REST vs GraphQL vs gRPC — choosing a style
 
-**The controversy is real and unresolved.** It is not a matter of one style being technically superior; it is a genuine disagreement about which costs are acceptable, and the disagreement persists because the three styles optimise for different and legitimately incompatible things. Advocacy in this space is unusually strong, and much of it is written by people whose context does not resemble yours.
+**The controversy is real and unresolved.** It is not a matter of one style being technically superior; it is a genuine disagreement about which costs are acceptable, and the disagreement persists because the three styles optimize for different and legitimately incompatible things. Advocacy in this space is unusually strong, and much of it is written by people whose context does not resemble yours.
 
 **The camps.** REST advocates hold that HTTP's generic semantics are a decades-deep investment in shared infrastructure and that discarding them is almost never worth it. gRPC advocates hold that untyped, undocumented JSON contracts are the dominant source of integration defects and that generated code eliminates a whole class of bugs.
 GraphQL advocates hold that server-defined response shapes force clients into over-fetching, under-fetching, and endless bespoke endpoints, and that client-driven queries fix the actual bottleneck in product work.
 
 **Where the split came from.** REST's dominance in the 2000s was a reaction to SOAP's complexity, and it succeeded partly by being *less* specified. gRPC emerged from Google's internal Stubby, in an environment of thousands of services in a monorepo with a shared build system — where codegen is nearly free and browsers are not clients.
-GraphQL emerged from Facebook's mobile clients, where a single screen needed data from many resources over a slow, expensive network and the round trips were the dominant cost. Each style is an excellent solution to the problem its origin faced. The controversy is largely about how far each generalises.
+GraphQL emerged from Facebook's mobile clients, where a single screen needed data from many resources over a slow, expensive network and the round trips were the dominant cost. Each style is an excellent solution to the problem its origin faced. The controversy is largely about how far each generalizes.
 
 ##### The REST camp
 
@@ -607,9 +607,9 @@ Zero client-side toolchain requirement. Debuggable with curl. Degrades gracefull
 
 ##### The GraphQL camp
 
-**Strengths.** Over- and under-fetching are solved by construction — the client asks for exactly what it needs, once. One endpoint, one round trip, for a screen that touches many resources. The type system is enforced and introspectable, which yields the best interactive tooling of the three. Schema evolution is additive with `@deprecated`, so versioned endpoints are unnecessary. Frontend teams can iterate without backend changes, which is a real organisational velocity gain.
+**Strengths.** Over- and under-fetching are solved by construction — the client asks for exactly what it needs, once. One endpoint, one round trip, for a screen that touches many resources. The type system is enforced and introspectable, which yields the best interactive tooling of the three. Schema evolution is additive with `@deprecated`, so versioned endpoints are unnecessary. Frontend teams can iterate without backend changes, which is a real organizational velocity gain.
 
-**Weaknesses.** HTTP caching is gone by default, for the specific mechanical reason above. Server-side performance is opaque — a cheap-looking query can be catastrophic. N+1 is the default behaviour, not an anti-pattern you have to work at. Authorization distributes across every resolver and is correspondingly hard to audit. Rate limiting by request count is meaningless when requests have unbounded cost.
+**Weaknesses.** HTTP caching is gone by default, for the specific mechanical reason above. Server-side performance is opaque — a cheap-looking query can be catastrophic. N+1 is the default behavior, not an anti-pattern you have to work at. Authorization distributes across every resolver and is correspondingly hard to audit. Rate limiting by request count is meaningless when requests have unbounded cost.
 The `200`-with-errors convention breaks all standard monitoring. File uploads and streaming need out-of-band conventions.
 
 **Risks.** A single client-composed query becomes a denial-of-service vector from a few hundred bytes. A per-field authorization gap exposes data the REST equivalent would never have routed. The performance cliff arrives in production, because development datasets hide N+1. Teams often adopt GraphQL for one demanding client and then maintain it for all clients, most of which would have been better served by three REST endpoints.
@@ -622,7 +622,7 @@ The `200`-with-errors convention breaks all standard monitoring. File uploads an
 
 For a **public or third-party-facing API**: REST, with a maintained and CI-asserted OpenAPI document, RFC 9457 problem details, and real cache headers. The genericity argument in RFC 9205 §3.1 is at its strongest when you do not control your clients, and universal tooling is worth more than contract enforcement when your integrators are unknown.
 
-For **internal service-to-service traffic** in an organisation that already has a shared build system: gRPC. Its costs — opacity, browser unreachability, toolchain coupling — land almost entirely on client populations you do not have, and the codegen benefit compounds with service count.
+For **internal service-to-service traffic** in an organization that already has a shared build system: gRPC. Its costs — opacity, browser unreachability, toolchain coupling — land almost entirely on client populations you do not have, and the codegen benefit compounds with service count.
 
 For a **first-party frontend with many screens and volatile data requirements**: GraphQL is a defensible choice, provided you budget for the guardrails above as part of the initial build rather than as follow-up work. If your data is mostly read-mostly and cacheable, reconsider — you are trading away your best scaling lever for flexibility you may not need.
 
@@ -659,7 +659,7 @@ So the question is not "does middleware apply" but "which kind is mine". Because
 
 **WebSockets** is a full-duplex protocol defined in [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455.html). Its relationship to HTTP is narrow and explicit — RFC 6455 §1.7: "The WebSocket Protocol is an independent TCP-based protocol. Its only relationship to HTTP is that its handshake is interpreted by HTTP servers as an Upgrade request."
 
-**Webhooks** invert the direction entirely: the server makes an HTTP request to a URL you registered. They are the only option here that works across organisational boundaries without a persistent connection, and they turn you into a server with all that implies — you need an endpoint, request authentication, replay protection, and idempotency.
+**Webhooks** invert the direction entirely: the server makes an HTTP request to a URL you registered. They are the only option here that works across organizational boundaries without a persistent connection, and they turn you into a server with all that implies — you need an endpoint, request authentication, replay protection, and idempotency.
 
 #### Server-Sent Events: mechanism and constraints
 
@@ -683,7 +683,7 @@ Four fields carry the semantics:
 - `id:` — sets the connection's *last event ID*.
 - `retry:` — sets the reconnection delay in milliseconds. Absent, the delay is user-agent-defined (browsers commonly use a few seconds).
 
-The `id:` field is what makes SSE genuinely good at resumption, and it is the single feature that most distinguishes it from a hand-rolled stream. When the connection drops, the browser reconnects **automatically** and sends the last received id back in a `Last-Event-ID` request header. A server that honours that header can replay exactly the missed events. You get at-least-once delivery across reconnects without writing a line of reconnection logic.
+The `id:` field is what makes SSE genuinely good at resumption, and it is the single feature that most distinguishes it from a hand-rolled stream. When the connection drops, the browser reconnects **automatically** and sends the last received id back in a `Last-Event-ID` request header. A server that honors that header can replay exactly the missed events. You get at-least-once delivery across reconnects without writing a line of reconnection logic.
 
 The constraints are equally definite:
 
@@ -736,22 +736,22 @@ And the protocol explicitly permits arbitrary headers — §4.1 item 12: "The re
 **Middleware does not run — and the code says so.** The shared authenticator carries the reason in its docstring: `juniper_service_core/websocket/manager.py:60-61` — "``BaseHTTPMiddleware`` cannot intercept WebSocket upgrades, so each WS endpoint must authenticate independently." The function reads `APIKeyAuth` off `app.state`, checks the `X-API-Key` header, and closes with **4001** on failure (`manager.py:69-75`).
 This is the single most portable lesson in the whole section: every HTTP protection you have is off by default on the WebSocket path, and you must re-add each one by hand.
 
-**Origin, with opposite polarity on two endpoints of the same service.** This is the detail worth memorising, because it shows that "validate Origin" is not one rule:
+**Origin, with opposite polarity on two endpoints of the same service.** This is the detail worth memorizing, because it shows that "validate Origin" is not one rule:
 
-- `/ws/control` is a **browser** endpoint. `websocket/control_security.py:34-50` normalises the header (`rstrip("/").lower()`), rejects a **missing** Origin fail-closed — `:43-45`, logging "no Origin header -- rejecting (fail-closed)" — and otherwise requires membership in an allowlist. The rejection closes **4003** at `control_stream.py:118`.
+- `/ws/control` is a **browser** endpoint. `websocket/control_security.py:34-50` normalizes the header (`rstrip("/").lower()`), rejects a **missing** Origin fail-closed — `:43-45`, logging "no Origin header -- rejecting (fail-closed)" — and otherwise requires membership in an allowlist. The rejection closes **4003** at `control_stream.py:118`.
 - `/ws/workers` is a **machine-to-machine** endpoint. `websocket/worker_stream.py:121-124` rejects **any** Origin at all: "Reject connections with an Origin header (workers are machine-to-machine, not browsers)", closing **4003**.
 
 Same close code, opposite predicate. A browser presenting no Origin is a forgery; a worker presenting one is a browser that has no business here. Both use the 4000-4999 private-use range correctly per RFC 6455 §7.4.2.
 
 **Parse success is not shape success.** `control_stream.py:196-209` handles two distinct failures. A `json.JSONDecodeError` acks `"Invalid JSON"` and closes 1003. But `json.loads("[]")` *succeeds*, and `[].get(...)` would raise `AttributeError` inside the command handler — tearing down the receive loop instead of rejecting one message.
-So a JSON-valid non-object is explicitly rejected: `:206-209` acks `"Invalid control message"` and closes 1003, with the comment at `:203-205` naming the mechanism. The worker channel does the same at `worker_stream.py:219-222`, closing **4008** rather than registering. Two different acknowledgement strings for two different failures is the right level of precision: a client can distinguish "your bytes were not JSON" from "your JSON was not a command".
+So a JSON-valid non-object is explicitly rejected: `:206-209` acks `"Invalid control message"` and closes 1003, with the comment at `:203-205` naming the mechanism. The worker channel does the same at `worker_stream.py:219-222`, closing **4008** rather than registering. Two different acknowledgment strings for two different failures is the right level of precision: a client can distinguish "your bytes were not JSON" from "your JSON was not a command".
 
 **A rejection path that must not itself fail.** `control_security.py:80-92` is a small masterpiece of defensive reasoning. The leaky bucket's `retry_after` property divides the token deficit by the refill rate. Configuring `ws_control_rate_limit_per_sec=0` builds `refill_rate=0.0` — and the comment at `:86-88` records what happened without the guard: dividing "the deficit by that crashed the control handler instead of acking `rate_limited`".
 A `ZeroDivisionError` raised inside the command handler propagates out of the receive loop and kills the connection. The guard at `:89-90` returns `3600.0` — back off hard — so a configuration that means "deny everything" denies commands instead of destroying the channel. **The code path that handles rejection must be more robust than the code path it protects**, because it runs precisely when the system is under stress.
 
 **Authorization before deserialization.** On the worker channel, `juniper_service_core/workers/coordinator.py:305-318` checks that the result belongs to this worker and that the task was assigned to it *before* calling `self._protocol.parse_result(...)` at `:321`. An unauthorized envelope therefore cannot burn a parse side-effect on a task it does not own.
 
-**A size cap that allocates first.** `worker_stream.py:322-333` receives one binary frame per declared attachment and checks `len(raw_bytes) > _MAX_BINARY_SIZE` (100 MB, `:72`) — *after* `await websocket.receive()` has fully materialised the frame in memory. And the cap is per frame, so total memory for one result is `len(attachment_names) × 100 MB`.
+**A size cap that allocates first.** `worker_stream.py:322-333` receives one binary frame per declared attachment and checks `len(raw_bytes) > _MAX_BINARY_SIZE` (100 MB, `:72`) — *after* `await websocket.receive()` has fully materialized the frame in memory. And the cap is per frame, so total memory for one result is `len(attachment_names) × 100 MB`.
 This is exactly the bypass that HTTP streaming caps exist to prevent, reappearing on the other transport: `juniper_service_core/middleware.py:107-118` carefully stream-caps HTTP bodies rather than trusting `Content-Length`, and the WebSocket path then trusts the frame it already read.
 
 And the cleanest instance of that failure class is not on the WebSocket path at all — it is on the HTTP path of this primer's main example. juniper-data does not use the shared middleware; it carries its own `RequestBodyLimitMiddleware` (`juniper_data/api/middleware.py:72-83`) whose entire check is `if content_length is not None and int(content_length) > self._max_bytes` (`:81`).
@@ -785,7 +785,7 @@ Second, the practical consequence is worse than the spec violation: the `websock
 
 This is the kind of defect that never shows up in testing: most client libraries treat any close as a close, and 1006 is what they would have reported anyway. It bites a client that branches on the code — and, more sharply, a supervisor waiting for a *reason* it will now never receive. Note what actually caught it: not a test, but reading the code against the specification while writing this section. The tests all passed, because they asserted the code the handler sent rather than the code the wire could carry.
 
-#### Judgement Calls
+#### Judgment Calls
 
 **Do you actually need push?** Ask what latency the user perceives. If a 10-second delay is invisible, poll; you will keep `ETag` caching, every proxy will work, and there is no connection state to manage. Push infrastructure is a real operational commitment.
 
@@ -793,7 +793,7 @@ This is the kind of defect that never shows up in testing: most client libraries
 
 **Is the client a browser?** It determines the authentication design (no custom headers) and the heartbeat design (no protocol-level ping). Both constraints vanish for a server-side client.
 
-**Server-to-server across an organisational boundary?** Webhooks, almost always. Persistent connections across a boundary you do not control are fragile; a retried HTTP POST is not.
+**Server-to-server across an organizational boundary?** Webhooks, almost always. Persistent connections across a boundary you do not control are fragile; a retried HTTP POST is not.
 
 **What is the fan-out?** SSE and WebSockets both hold one connection per client. Ten thousand concurrent clients is a capacity design problem, not a code problem, and the answer usually involves a pub/sub tier rather than more application processes.
 
@@ -836,7 +836,7 @@ This is the kind of defect that never shows up in testing: most client libraries
 
 **No backpressure.** A slow consumer causes the server's send queue to grow without bound until memory is exhausted. The server must bound per-connection queues and decide what to do when full: drop oldest, drop newest, or close the connection. Choosing nothing means choosing "run out of memory".
 
-**Authentication on the HTTP path only.** Middleware protects `/v1/*` and the WebSocket endpoint is wide open, because nobody realised the upgrade skips *request/response* middleware. A pure-ASGI authentication layer would have covered both scopes; a `BaseHTTPMiddleware` subclass never will, however carefully it is written.
+**Authentication on the HTTP path only.** Middleware protects `/v1/*` and the WebSocket endpoint is wide open, because nobody realized the upgrade skips *request/response* middleware. A pure-ASGI authentication layer would have covered both scopes; a `BaseHTTPMiddleware` subclass never will, however carefully it is written.
 
 **Ordering assumptions across reconnects.** Messages are ordered *within* a connection. Across a reconnect, ordering is whatever your resume logic makes it.
 
@@ -894,7 +894,7 @@ RFC 6750 §2.3 also defines a URI query-parameter method, and immediately disown
 
 **mTLS.** Both sides present certificates during the TLS handshake. Strong, and the credential is bound to the connection rather than carried in the message — which is also its limitation. RFC 9205 §4.12: certificate authentication "is intrinsically scoped to the underlying transport connection. As a result, a client has no way of knowing whether the authenticated status was used in preparing the response... and the only way to obtain a specifically unauthenticated response is to open a new connection."
 
-**HMAC request signing.** The client signs a canonicalised representation of the request; the server recomputes. [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421.html) standardises this with `Signature-Input` and `Signature` fields.
+**HMAC request signing.** The client signs a canonicalized representation of the request; the server recomputes. [RFC 9421](https://www.rfc-editor.org/rfc/rfc9421.html) standardizes this with `Signature-Input` and `Signature` fields.
 Its motivating argument (§1) is precise: "TLS only guarantees these properties over a single TLS connection, and the path between the client and application may be composed of multiple independent TLS connections (for example, if the application is hosted behind a TLS-terminating gateway or if the client is behind a TLS Inspection appliance). In such cases, TLS cannot guarantee end-to-end message integrity or authenticity."
 Signatures also give you replay protection and non-repudiation, which bearer tokens cannot.
 
@@ -927,7 +927,7 @@ It also notes the grant "is not designed to work with two-factor authentication"
 RFC 7636 §4.1 specifies the verifier: "high-entropy cryptographic random STRING using the unreserved characters `[A-Z] / [a-z] / [0-9] / "-" / "." / "_" / "~"`... with a minimum length of 43 characters and a maximum length of 128 characters", and recommends deriving it from "a 32-octet sequence" base64url-encoded.
 §4.2 defines two transformations — `plain` and `S256` (`BASE64URL-ENCODE(SHA256(ASCII(code_verifier)))`) — and requires: "If the client is capable of using `S256`, it MUST use `S256`, as `S256` is Mandatory To Implement (MTI) on the server."
 
-RFC 9700 §2.1.1 hardens this considerably. "Public clients MUST use PKCE"; for confidential clients its use is "RECOMMENDED"; "Authorization servers MUST support PKCE"; and — the downgrade defence — "Authorization servers MUST mitigate PKCE downgrade attacks by ensuring that a token request containing a `code_verifier` parameter is accepted only if a `code_challenge` parameter was present in the authorization request."
+RFC 9700 §2.1.1 hardens this considerably. "Public clients MUST use PKCE"; for confidential clients its use is "RECOMMENDED"; "Authorization servers MUST support PKCE"; and — the downgrade defense — "Authorization servers MUST mitigate PKCE downgrade attacks by ensuring that a token request containing a `code_verifier` parameter is accepted only if a `code_challenge` parameter was present in the authorization request."
 It also disposes of the myth that PKCE is a mobile feature: "Note: Although PKCE was designed as a mechanism to protect native apps, this advice applies to all kinds of OAuth clients, including web applications."
 
 Two more RFC 9700 §2.1 requirements are easy to get wrong: redirect URIs must be matched by "exact string matching except for port numbers in localhost redirection URIs of native apps", and clients "MUST prevent Cross-Site Request Forgery" — though "Clients that have ensured that the authorization server supports PKCE MAY rely on the CSRF protection provided by PKCE", which is why modern flows can drop the separate `state` CSRF token.
@@ -1039,7 +1039,7 @@ self._enabled = len(self._api_keys) > 0
 The comment at `:42-43` names the failure it prevents: "``APIKeyAuth([""])`` must stay disabled, not authenticate a missing/empty header via compare_digest("", "")". An empty secrets file would otherwise switch authentication *on* in a mode that accepts an empty key — worse than leaving it off, because the deployment believes it is protected.
 
 **The `juniper-data` copy has not adopted that fix.** `juniper_data/api/security.py:54` reads `self._api_keys: list[str] = list(dict.fromkeys(api_keys)) if api_keys else []` — de-duplication only, no blank filter. And the settings validator is inconsistent about it: `juniper_data/api/settings.py:159` filters blanks on the comma-separated-string branch (`[k.strip() for k in v.split(",") if k.strip()]`) while `:160` returns a list value untouched.
-So `JUNIPER_DATA_API_KEYS='[""]'` parses to `['']`, enables authentication, and validates the empty string. This is a genuinely instructive bug shape: **the same input takes two code paths and only one sanitises it.**
+So `JUNIPER_DATA_API_KEYS='[""]'` parses to `['']`, enables authentication, and validates the empty string. This is a genuinely instructive bug shape: **the same input takes two code paths and only one sanitizes it.**
 
 **Auth runs before rate limiting — correct, and incomplete.** `juniper_service_core/middleware.py:176-180`:
 
@@ -1064,7 +1064,7 @@ Authentication is invisible to schema consumers and to code generators — a cli
 
 **And the documentation disappears when you secure the service.** `juniper_data/api/app.py:91` computes `docs_enabled = not settings.api_keys`, feeding `docs_url`, `redoc_url`, and `openapi_url` at `:97-99`. Configuring any API key removes `/docs`, `/redoc`, **and `/openapi.json`** entirely. There is no authenticated-docs path, so code generation against a secured deployment is impossible. The instinct — don't expose the schema publicly — is sound; the implementation conflates "public" with "existing".
 
-#### Judgement Calls
+#### Judgment Calls
 
 **Do you need OAuth at all?** OAuth 2.0 solves *delegation*: a third party acting on a user's behalf. If your API is called only by your own frontend, or only by machines you operate, you do not have a delegation problem, and adopting an authorization server buys operational complexity for a scenario you do not have. Client credentials or a well-managed API key is the honest answer for internal service-to-service traffic.
 
@@ -1118,7 +1118,7 @@ The row that surprises people is replay protection: *none* of the bearer mechani
 
 **A blank key enabling auth.** The `juniper-data` shape above: an empty secret file produces `enabled=True` and `validate("") == True`.
 
-**Only one of two input paths sanitised.** Also the `juniper-data` shape: `settings.py:159` filters, `:160` does not.
+**Only one of two input paths sanitized.** Also the `juniper-data` shape: `settings.py:159` filters, `:160` does not.
 
 **Accepting `alg: none`, or taking the algorithm from the token.** Both are total signature bypasses.
 
@@ -1156,13 +1156,13 @@ It also handles the anonymous case explicitly: "If the request lacks any authent
 **The camps.** The stateless camp holds that a signed JWT eliminates a network hop and a shared database from the hot path of every request, which is what makes horizontal scaling and multi-region deployment tractable. The stateful camp holds that authentication state is *inherently* mutable — users log out, get suspended, change password, have their access revoked mid-incident — and that a credential you cannot withdraw is a liability that no amount of latency saving justifies.
 
 **Where the split came from.** Server-side sessions were the default for two decades: a session id in a cookie, session data in memory, then in a shared store as deployments scaled horizontally. That shared store became a scaling bottleneck and a single point of failure, and the mid-2010s microservices wave — where a request might traverse a dozen services, each needing to know the caller — made per-service session lookup look untenable.
-JWTs, standardised as RFC 7519 in 2015, appeared to solve it: sign once, verify anywhere, no shared state. The backlash followed as teams discovered that "verify anywhere" also meant "revoke nowhere", usually during an incident. RFC 9700 §2.2 and §4.14 can be read as the standards community's considered response: keep tokens, but constrain, shorten, and rotate them.
+JWTs, standardized as RFC 7519 in 2015, appeared to solve it: sign once, verify anywhere, no shared state. The backlash followed as teams discovered that "verify anywhere" also meant "revoke nowhere", usually during an incident. RFC 9700 §2.2 and §4.14 can be read as the standards community's considered response: keep tokens, but constrain, shorten, and rotate them.
 
 ##### The stateless (JWT) camp
 
 **Strengths.** Verification is local — a signature check against a cached public key, no network call, no shared database. Scales horizontally without a session store, and works naturally across services and regions. Claims travel with the request, so a downstream service knows the caller without another lookup. Asymmetric signing means verifiers cannot mint tokens (RFC 9068 §4). Well-specified: RFC 7519 for the format, RFC 9068 for the OAuth access-token profile, and a mature library ecosystem.
 
-**Weaknesses.** Revocation is genuinely hard — a valid signature is valid until `exp`. Tokens grow as claims accumulate, and they are sent on *every* request (a 2 KB token on an HTTP/1.1 API is 2 KB per request; HPACK amortises it on HTTP/2, which is a real interaction with I.2). Claims are stale by construction: a permission changed after issuance is not reflected until the next refresh.
+**Weaknesses.** Revocation is genuinely hard — a valid signature is valid until `exp`. Tokens grow as claims accumulate, and they are sent on *every* request (a 2 KB token on an HTTP/1.1 API is 2 KB per request; HPACK amortizes it on HTTP/2, which is a real interaction with I.2). Claims are stale by construction: a permission changed after issuance is not reflected until the next refresh.
 The validation surface is wide and the failure modes are silent — `alg` confusion, missing `aud`, unpinned algorithms. Payloads are base64, not encrypted, so anything in a JWT is public unless you use JWE.
 
 **Risks.** A compromised token is usable for its full lifetime with no way to stop it. A signing-key compromise invalidates every outstanding token and there is no incremental recovery. Teams routinely put too much in the token and then cannot change it without a re-login. The revocation problem is usually discovered during the incident where it matters.
@@ -1188,7 +1188,7 @@ Bind sessions to a fingerprint (client IP, user agent) with care — RFC 9114 §
 
 If a compromised credential must be dead in **under a second**, use opaque server-side sessions or token introspection. No amount of JWT tuning gets you there; short expiry gives you a bounded window, not immediacy. Regulated environments, financial operations, and admin interfaces usually fall here.
 
-If a revocation delay of **a few minutes** is acceptable, short-lived JWT access tokens plus rotated refresh tokens are an excellent fit, and this is what RFC 9700 §2.2 is shaped around. Most APIs are in this category and do not realise they have the choice.
+If a revocation delay of **a few minutes** is acceptable, short-lived JWT access tokens plus rotated refresh tokens are an excellent fit, and this is what RFC 9700 §2.2 is shaped around. Most APIs are in this category and do not realize they have the choice.
 
 The **hybrid** is what large systems converge on and is worth naming explicitly: a stateless JWT access token with a five-to-fifteen-minute lifetime, an opaque refresh token checked against server state at every refresh, and a revocation list consulted only on refresh — not on every request. Revocation takes effect within one access-token lifetime, the hot path stays lookup-free, and the store handles refresh traffic rather than request traffic, which is two or three orders of magnitude less.
 
@@ -1198,7 +1198,7 @@ What is not defensible in 2026 is the middle position that the ecosystem drifted
 
 #### Overview
 
-Rate limiting answers one question: given that this caller has already made N requests recently, may it make another? Everything else — algorithm, key, storage, headers — is implementation of that decision. It is cheap to describe and expensive to get right, because it sits on the hot path of every request, must be consistent across replicas that share no memory, and is the last line of defence between one badly written client and a shared outage.
+Rate limiting answers one question: given that this caller has already made N requests recently, may it make another? Everything else — algorithm, key, storage, headers — is implementation of that decision. It is cheap to describe and expensive to get right, because it sits on the hot path of every request, must be consistent across replicas that share no memory, and is the last line of defense between one badly written client and a shared outage.
 
 #### Background
 
@@ -1218,11 +1218,11 @@ Divide time into windows of length `W`; keep one counter per key per window; all
 
 Take `L = 60`, `W = 60s`, window opening at `t = 0`. A client sends 60 requests at `t = 59.9`, all allowed inside `[0, 60)`. At `t = 60.1` the window rolls, the counter resets, and 60 more are allowed inside `[60, 120)`. That is **120 requests in 0.2 seconds** without ever violating "60 per 60 seconds". The advertised rate is 1 req/s; the achievable instantaneous rate at the boundary is `2L`. Every fixed-window limiter has this property — it is the algorithm, not a bug in one implementation.
 
-Whether it matters depends on what you are protecting. For monthly billing, a 2x boundary burst is noise. For a downstream database, a burst synchronised across many clients at the same wall-clock boundary is exactly the event the limiter exists to prevent — and a globally aligned window (the top of each minute) *synchronises* every client's burst into one instant.
+Whether it matters depends on what you are protecting. For monthly billing, a 2x boundary burst is noise. For a downstream database, a burst synchronized across many clients at the same wall-clock boundary is exactly the event the limiter exists to prevent — and a globally aligned window (the top of each minute) *synchronizes* every client's burst into one instant.
 
 ##### Sliding window log
 
-Store every request timestamp within the last `W` seconds; drop the expired ones and count the rest. Exact: the invariant holds at every instant, with no boundary artefact. The cost is memory proportional to `L` per active key plus a prune-and-count per request. Right for small `L` and high-value limits; wrong at volume.
+Store every request timestamp within the last `W` seconds; drop the expired ones and count the rest. Exact: the invariant holds at every instant, with no boundary artifact. The cost is memory proportional to `L` per active key plus a prune-and-count per request. Right for small `L` and high-value limits; wrong at volume.
 
 ##### Sliding window counter
 
@@ -1333,7 +1333,7 @@ def check(self, key: str) -> tuple[bool, int, int]:
     return (True, self._limit - count - 1, int(self._window - (now - window_start)))
 ```
 
-Defaults are 60 requests per 60 seconds (`security.py:112-113`). One nuance: the window is anchored to the key's *first* request rather than a global clock, because the `defaultdict` seeds `window_start = 0.0` and the first comparison against epoch time always rolls the window. Each key's boundary therefore drifts independently, so bursts from different callers do not synchronise — but the 2x boundary burst for a *single* caller is fully present.
+Defaults are 60 requests per 60 seconds (`security.py:112-113`). One nuance: the window is anchored to the key's *first* request rather than a global clock, because the `defaultdict` seeds `window_start = 0.0` and the first comparison against epoch time always rolls the window. Each key's boundary therefore drifts independently, so bursts from different callers do not synchronize — but the 2x boundary burst for a *single* caller is fully present.
 
 **Auth runs before the limiter — correct, and incomplete.** `SecurityMiddleware.dispatch` (`juniper_service_core/middleware.py:175-186`) evaluates the API key first, and the ordering is load-bearing because the bucket key *depends on the auth result*:
 `_get_key` (`security.py:172-175`) returns `key:{api_key}` when authenticated, falling back to `ip:{client_ip}`. Limiting first would leave `api_key` at `None` on every request, so every caller behind one NAT would share one `ip:` bucket — the CGNAT collapse above, self-inflicted by ordering.
@@ -1370,7 +1370,7 @@ Dropping `headers=exc.headers` yields a 429 with no `Retry-After` — correct st
 
 The guard returns `3600.0` — back off hard — rather than dividing. The general lesson outweighs the specific bug: the code that runs when you are *rejecting* requests is the code that runs when you are under attack. It must be the most robust code in the service, and it is usually the least tested.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Which algorithm.** Fixed-window if the limit is commercial and a boundary burst is tolerable. Sliding-window counter if it protects a real capacity ceiling. Token bucket for burst-after-idle or cost-weighted requests.
 - **Fail open or closed** when the backing store is unreachable — and the answer depends on what the limit is *for*. For quota and fairness limits, fail open with a loud alarm: the limiter's dependency should never be more critical than the service it protects. For limits that are a **security control** — authentication throttles, signup, password reset, anything standing in front of a guessable secret — failing open makes "take Redis down" the cheapest opening move in a credential-stuffing campaign.
@@ -1402,7 +1402,7 @@ The guard returns `3600.0` — back off hard — rather than dividing. The gener
 
 #### Common Failure Modes
 
-- **The 2x boundary burst.** Inherent to fixed-window; a synchronised thundering herd when windows align to a global clock.
+- **The 2x boundary burst.** Inherent to fixed-window; a synchronized thundering herd when windows align to a global clock.
 - **The silent replica multiplier.** In-memory counters times N replicas. No error, no test failure.
 - **NAT collapse.** IP-keyed limits throttling an entire office or carrier as one caller.
 - **Spoofable forwarded headers.** Trusting `X-Forwarded-For` without a trusted-proxy allowlist makes the limiter a no-op for anyone who reads your docs.
@@ -1417,7 +1417,7 @@ A rate-limit rejection is a normal, expected outcome, not an exceptional one.
 - **Headers:** `Retry-After` always; quota headers applied consistently on both paths. Juniper emits three on success (`middleware.py:190-193`) and four on rejection (`security.py:234-239`); `Retry-After` is 429-only, which is correct.
 - **Body:** enough to diagnose without leaking policy internals; a machine-readable problem document beats a prose string.
 - **Logging:** rejections at INFO with the key *identifier*, never key material. A 429 storm is a signal, not an error; logging it at ERROR trains operators to ignore your error log.
-- **Metrics:** count rejections labelled by route template and reason — see I.10 for why template and not raw path.
+- **Metrics:** count rejections labeled by route template and reason — see I.10 for why template and not raw path.
 - **Client side:** treat 429 as retryable *only* with backoff respecting `Retry-After`, and only for requests safe to repeat. That constraint is the next section.
 
 ---
@@ -1437,7 +1437,7 @@ The problem has a name — the two generals — and it starts here. The client s
 1. The request never reached the server. Nothing happened. Retrying is correct.
 2. The request arrived, was fully processed, and the *response* was lost. Retrying duplicates the effect.
 
-**The client cannot distinguish these.** Not with a longer timeout, not with a better library, not in principle — the information required is precisely the information that failed to arrive. This is the two generals problem, and no finite protocol of acknowledgements solves it, because the last message in any such protocol is itself unacknowledged.
+**The client cannot distinguish these.** Not with a longer timeout, not with a better library, not in principle — the information required is precisely the information that failed to arrive. This is the two generals problem, and no finite protocol of acknowledgments solves it, because the last message in any such protocol is itself unacknowledged.
 
 What you can do is make guessing wrong harmless. If a duplicate produces no additional effect, the client can assume world 1 and retry, because if it was world 2 the retry costs only bandwidth. That is the entire idea, and it is why idempotency — not delivery guarantees — is load-bearing.
 
@@ -1457,7 +1457,7 @@ Three consequences are routinely misread.
 
 **The method's classification is a default, not a guarantee about your resource.** §9.2.2 permits retrying a non-idempotent method "unless it has some means to know that the request semantics are actually idempotent, regardless of the method". A `POST` that upserts by a client-supplied natural key *is* idempotent in effect. Conversely, nothing stops you writing a `PUT` that increments a counter — and thereby breaking the contract every intermediary relies on.
 
-§9.2.2 is unusually direct about client behaviour: "A client SHOULD NOT automatically retry a request with a non-idempotent method unless it has some means to know that the request semantics are actually idempotent … or some means to detect that the original request was never applied." For intermediaries the prohibition is absolute: "A proxy MUST NOT automatically retry non-idempotent requests.
+§9.2.2 is unusually direct about client behavior: "A client SHOULD NOT automatically retry a request with a non-idempotent method unless it has some means to know that the request semantics are actually idempotent … or some means to detect that the original request was never applied." For intermediaries the prohibition is absolute: "A proxy MUST NOT automatically retry non-idempotent requests.
 
 A client SHOULD NOT automatically retry a failed automatic retry." And it acknowledges the practice it warns against: "Some clients take a riskier approach and attempt to guess when an automatic retry is possible. For example, a client might automatically retry a POST request if the underlying transport connection closed before any part of a response is received." That sentence is the whole controversy, written into the standard.
 
@@ -1469,7 +1469,7 @@ The client generates a unique value — usually a UUIDv4 — and sends it with t
 
 The header is conventionally `Idempotency-Key`, specified by [`draft-ietf-httpapi-idempotency-key-header`](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/), an **Internet-Draft** of the IETF HTTPAPI Working Group — not an RFC.
 
-As of this writing the draft is at intended status Standards Track and has not been published as an RFC; the datatracker was unreachable from this environment, so treat the exact revision number and expiry date as unverified. Treat the header as a widely adopted vendor convention with an in-progress standardisation effort, and say so rather than calling it a standard.
+As of this writing the draft is at intended status Standards Track and has not been published as an RFC; the datatracker was unreachable from this environment, so treat the exact revision number and expiry date as unverified. Treat the header as a widely adopted vendor convention with an in-progress standardization effort, and say so rather than calling it a standard.
 
 ##### What must be stored
 
@@ -1503,10 +1503,10 @@ Key `K` with body A, then `K` with body B. Something is wrong — a key-generati
 | Connection error, DNS failure | Yes, if idempotent | May never have reached the server |
 | Timeout with no response | Yes, if idempotent — the two-generals case exactly | Unknown outcome |
 | 408 Request Timeout | Yes | Server explicitly did not complete the request |
-| 429 Too Many Requests | Yes, honouring `Retry-After` | Explicitly transient (RFC 6585 §4) |
+| 429 Too Many Requests | Yes, honoring `Retry-After` | Explicitly transient (RFC 6585 §4) |
 | 500 Internal Server Error | **Ambiguous** | May have partially applied before failing |
 | 502 Bad Gateway | Yes, if idempotent | RFC 9110 §15.6.3: the gateway "received an invalid response from an inbound server it accessed" — the request *did* reach upstream, so the effect may already be applied. Many proxies also emit 502 on a failed connection, and the code alone does not distinguish the two |
-| 503 Service Unavailable | Yes, if idempotent, honouring `Retry-After` | RFC 9110 §15.6.4: temporary overload, "likely be alleviated after some delay" |
+| 503 Service Unavailable | Yes, if idempotent, honoring `Retry-After` | RFC 9110 §15.6.4: temporary overload, "likely be alleviated after some delay" |
 | 504 Gateway Timeout | Yes, if idempotent | RFC 9110 §15.6.5: upstream did not respond in time — but may still be working |
 | Other 4xx | **No** | Retrying a 400 or 404 produces a 400 or 404 |
 
@@ -1519,10 +1519,10 @@ Backoff is straightforward: wait `base * 2^attempt`, capped, to give a strugglin
 
 1. A server degrades for 500 ms. Every in-flight request across 1000 clients fails at approximately the same instant.
 2. Every client computes the same first backoff — say 1 s.
-3. At `T + 1s`, all 1000 retry **simultaneously**. The still-recovering server takes a perfectly synchronised spike far above steady-state load and fails again.
+3. At `T + 1s`, all 1000 retry **simultaneously**. The still-recovering server takes a perfectly synchronized spike far above steady-state load and fails again.
 4. Every client computes the same second backoff. At `T + 3s`, all 1000 retry simultaneously again.
 
-Deterministic backoff does not spread load; it *phase-locks* every client onto the same schedule and converts independent failures into a synchronised herd. Worse, each failure re-synchronises the herd more tightly, because clients that had drifted apart are pulled back onto the common schedule by their shared failure timestamp.
+Deterministic backoff does not spread load; it *phase-locks* every client onto the same schedule and converts independent failures into a synchronized herd. Worse, each failure re-synchronizes the herd more tightly, because clients that had drifted apart are pulled back onto the common schedule by their shared failure timestamp.
 
 ```python
 import random
@@ -1538,7 +1538,7 @@ def backoff_delay(attempt: int, base: float = 0.5, cap: float = 30.0) -> float:
     return random.uniform(0.0, ceiling)  # noqa: S311 - not a security context
 ```
 
-"Full jitter" (uniform over `[0, ceiling]`) spreads load best; "equal jitter" (`ceiling/2 + uniform(0, ceiling/2)`) trades spreading for a guaranteed minimum wait. Either beats none. When the server supplies `Retry-After`, honour it as a *floor* and jitter on top — otherwise you have merely moved the synchronisation point to a time the server chose.
+"Full jitter" (uniform over `[0, ceiling]`) spreads load best; "equal jitter" (`ceiling/2 + uniform(0, ceiling/2)`) trades spreading for a guaranteed minimum wait. Either beats none. When the server supplies `Retry-After`, honor it as a *floor* and jitter on top — otherwise you have merely moved the synchronization point to a time the server chose.
 
 ##### Retry budgets and circuit breakers
 
@@ -1550,7 +1550,7 @@ Per-request retry limits do not bound aggregate load. Three retries against a se
 
 #### Exactly-Once Delivery Versus Exactly-Once Effect
 
-**Exactly-once delivery is impossible.** Delivery is an event in the network; guaranteeing it happened exactly once requires the sender to *know*, which requires an acknowledgement, which is a message that can be lost. Acknowledging the acknowledgement moves the problem — there is always a last message, and it is always unacknowledged.
+**Exactly-once delivery is impossible.** Delivery is an event in the network; guaranteeing it happened exactly once requires the sender to *know*, which requires an acknowledgment, which is a message that can be lost. Acknowledging the acknowledgment moves the problem — there is always a last message, and it is always unacknowledged.
 
 This is not an engineering limitation to be overcome with better infrastructure; it is a theorem. You may choose **at-most-once** (send, never retry: never duplicates, loses messages) or **at-least-once** (retry until acknowledged: never loses, duplicates). There is no third option at the delivery layer.
 
@@ -1567,7 +1567,7 @@ The escape hatch is equally instructive: when `params['seed']` is absent or `Non
 #### Juniper in Practice: Three Siblings, Three Answers
 
 The most instructive example in the primer: three client libraries by the same author, on the same base stack (`requests` plus urllib3's `Retry`), within a few months of one another, reaching three incompatible conclusions. They were not written in parallel — data-client's policy comment is self-dated 2026-04-24, and recurrence-client's `constants.py` first landed on 2026-06-18 — which makes the divergence worse rather than better.
-This is a fix that failed to propagate, not three simultaneous judgement calls.
+This is a fix that failed to propagate, not three simultaneous judgment calls.
 
 |                         | juniper-data-client (v0.4.2)  | juniper-cascor-client (v0.7.0)      | juniper-recurrence-client (v0.2.0) |
 |-------------------------|-------------------------------|-------------------------------------|------------------------------------|
@@ -1597,9 +1597,9 @@ A second-order defect compounds it: when retries are exhausted on a forcelist st
 
 The teaching point is not that cascor-client has a bug. It is that **retry policy is a genuine design decision with no obvious default**, that three competent attempts diverged, and that the divergence was invisible until someone read all three files side by side. If you ship more than one client library, retry policy belongs in one shared module with one comment explaining it.
 
-#### Judgement Calls
+#### Judgment Calls
 
-- **Retry 500 or not.** cascor-client says no (the handler ran and may have partially applied); the others say yes (most 500s are transient dependency failures). Both defensible. Decide once, per organisation, and write down which.
+- **Retry 500 or not.** cascor-client says no (the handler ran and may have partially applied); the others say yes (most 500s are transient dependency failures). Both defensible. Decide once, per organization, and write down which.
 - **Where retries live.** Inside the HTTP adapter they are automatic and invisible — uncountable, unloggable, no per-call opt-out. At the application layer they are explicit and verbose. All three Juniper clients chose the adapter, which is why the cascor `POST` retry is undetectable from calling code.
 - **Client- or server-generated keys.** Client-generated is the only form that survives a lost response; a server-generated key you never received cannot be replayed.
 - **Timeout versus retry budget.** A 30 s timeout with three retries is a 120 s worst case. All three Juniper clients use one flat 30 s timeout with three retries — and recurrence-client's `POST /v1/train` (`juniper_recurrence_client/client.py:311`) and `POST /v1/crossval` (`:405`) are *synchronous long-running server operations* sharing that socket timeout with no server-side cancellation. The client gives up while the server keeps working.
@@ -1620,7 +1620,7 @@ The teaching point is not that cascor-client has a bug. It is that **retry polic
 
 - Default to retrying only idempotent methods; deviate only with an idempotency mechanism and a comment.
 - Always jitter — full jitter unless you need a guaranteed minimum wait.
-- Honour `Retry-After` as a floor, then jitter on top.
+- Honor `Retry-After` as a floor, then jitter on top.
 - Cap total elapsed time, not just attempt count; users and upstream timeouts care about wall clock.
 - Enforce a retry budget across the client, not just per request.
 - Preserve the status, body, and headers on exceptions — see **Error Handling** below for the precise statement of what the Juniper clients lose.
@@ -1628,7 +1628,7 @@ The teaching point is not that cascor-client has a bug. It is that **retry polic
 
 #### Common Failure Modes
 
-- **The retry storm.** No jitter, no budget; a 500 ms blip becomes a synchronised multi-minute outage.
+- **The retry storm.** No jitter, no budget; a 500 ms blip becomes a synchronized multi-minute outage.
 - **Silent duplication.** Adapter-level retry of a non-idempotent `POST`: two training runs, two charges, two rows, and no log line saying a retry happened.
 - **Storing only the key, not the response.** The replay returns 200 with an empty body.
 - **TTL shorter than the client's retry horizon.** A client retrying from a durable queue an hour later gets a fresh execution.
@@ -1638,7 +1638,7 @@ The teaching point is not that cascor-client has a bug. It is that **retry polic
 #### Error Handling
 
 - **Distinguish "unknown outcome" from "known failure".** A timeout is not a failure; it is an absence of information. Code that treats them identically will either duplicate effects or report false failures.
-- **Make the exception carry the status, the body, and the headers.** All three Juniper clients map 404 — and two of them 409 — to typed leaves, so a caller can branch on type for those. Everything unmapped (401, 413, 429, 500, 501) collapses into the base exception with the code only in the message string, and none of them exposes the response body or headers at all, so a 429's `Retry-After` cannot be honoured even when it is present.
+- **Make the exception carry the status, the body, and the headers.** All three Juniper clients map 404 — and two of them 409 — to typed leaves, so a caller can branch on type for those. Everything unmapped (401, 413, 429, 500, 501) collapses into the base exception with the code only in the message string, and none of them exposes the response body or headers at all, so a 429's `Retry-After` cannot be honored even when it is present.
 - **On a duplicate-key hit, replay the stored response verbatim** — same status, same body. A different response teaches clients that retrying is unsafe.
 - **Surface retry exhaustion distinctly.** "Failed after 4 attempts over 14 s" is actionable; "Request failed" is not.
 - **Count idempotency-key hits.** It tells you whether clients are retrying — the earliest signal that something upstream is degraded.
@@ -1663,11 +1663,11 @@ The teaching point is not that cascor-client has a bug. It is that **retry polic
 **Purist — never auto-retry non-idempotent methods.**
 
 - *Strengths.* Cannot duplicate an effect. Aligns with §9.2.2 and with the MUST NOT imposed on proxies. Failures stay visible, so they get fixed rather than masked. The application layer, which knows the semantics, decides.
-- *Weaknesses.* Users see transient failures a retry would have hidden. Every application implements its own retry, and most will do so with no jitter and no budget — in practice often *worse* aggregate behaviour than a well-built library retry.
+- *Weaknesses.* Users see transient failures a retry would have hidden. Every application implements its own retry, and most will do so with no jitter and no budget — in practice often *worse* aggregate behavior than a well-built library retry.
 - *Risks.* Retry logic proliferates and diverges: the three-client divergence documented above, one layer up.
 - *Guardrails.* Ship a documented retry helper the application can wrap around a mutation. Provide server-side idempotency so the application's own retry is safe. Preserve status codes so callers can decide correctly.
 
-**Recommendation** (labelled as such): default to the purist position, and treat any deviation as requiring a server-side idempotency mechanism first. The asymmetry decides it — not retrying costs a visible error the caller can handle, while retrying wrongly costs a silent duplicate that surfaces as a data-integrity incident weeks later. Where retry-on-mutation is genuinely needed, add `Idempotency-Key` support to the server, then enable it in the client, in that order.
+**Recommendation** (labeled as such): default to the purist position, and treat any deviation as requiring a server-side idempotency mechanism first. The asymmetry decides it — not retrying costs a visible error the caller can handle, while retrying wrongly costs a silent duplicate that surfaces as a data-integrity incident weeks later. Where retry-on-mutation is genuinely needed, add `Idempotency-Key` support to the server, then enable it in the client, in that order.
 
 ---
 
@@ -1711,12 +1711,12 @@ The obvious ones — removing an endpoint or field, renaming, changing a type �
 | Removing a value from a *request* enum        | Callers sending it now fail                                                       |
 | Changing an error code (400 → 422)            | Client error-handling branches silently stop matching                             |
 | Changing the error *body shape*               | Any client parsing `detail` as a string breaks when it becomes an array           |
-| Changing a default value                      | Callers relying on the old default get different behaviour with no request change |
+| Changing a default value                      | Callers relying on the old default get different behavior with no request change |
 | Changing result ordering                      | Any implicit "first item" assumption breaks                                       |
 | Changing pagination page size                 | Fixed-size buffers and page-count logic break                                     |
 | Making a sync operation async (200 → 202)     | Clients reading the body as the result get a job stub                             |
 | Tightening rate limits                        | Working integrations start failing                                                |
-| Adding a field a strict parser rejects        | `additionalProperties: false` or strict deserialisation fails                     |
+| Adding a field a strict parser rejects        | `additionalProperties: false` or strict deserialization fails                     |
 
 That last row turns "additive-only is always safe" into a half-truth: adding a field is safe *only* if clients ignore unknown fields, which is a property of your consumers, not of your change.
 
@@ -1726,9 +1726,9 @@ The error-shape row is not hypothetical in Juniper. juniper-data emits two incom
 
 The robustness principle appears in API practice as the *tolerant reader*: ignore unknown fields, do not assume ordering, treat unknown enum values as a documented fallback, do not fail on extra data. It works, with two hard limits.
 
-**It only helps if consumers implement it.** You cannot make third-party clients tolerant by declaring them so in your documentation. If any significant consumer deserialises strictly, adding a field is breaking for them regardless of policy.
+**It only helps if consumers implement it.** You cannot make third-party clients tolerant by declaring them so in your documentation. If any significant consumer deserializes strictly, adding a field is breaking for them regardless of policy.
 
-**It hides errors as well as absorbing them.** A client silently ignoring an unknown enum value may be ignoring a state that matters — "payment failed" arriving as an unrecognised status that falls into the ignore branch is worse than a crash.
+**It hides errors as well as absorbing them.** A client silently ignoring an unknown enum value may be ignoring a state that matters — "payment failed" arriving as an unrecognized status that falls into the ignore branch is worse than a crash.
 
 The workable synthesis: be tolerant about *structure* (unknown fields, ordering, extra data) and strict about *meaning* (unknown enum values in a semantically significant position should be surfaced, not swallowed).
 
@@ -1749,19 +1749,19 @@ Sunset: Sun, 30 Jun 2024 23:59:59 UTC
 Link: <https://developer.example.com/deprecation>; rel="deprecation"; type="text/html"
 ```
 
-RFC 9745 §3.1 makes a point worth internalising: a `Link` with `rel="deprecation"` and *no* `Deprecation` header means the resource is not yet deprecated but its deprecation *policy* is discoverable.
+RFC 9745 §3.1 makes a point worth internalizing: a `Link` with `rel="deprecation"` and *no* `Deprecation` header means the resource is not yet deprecated but its deprecation *policy* is discoverable.
 
-Two constraints on expectations. RFC 8594 §3: "Clients SHOULD treat Sunset timestamps as hints: it is not guaranteed that the resource will, in fact, be available until that time and will not be available after that time." And RFC 9745 §5: "The act of deprecation does not change any behavior of the resource." A deprecated endpoint must keep working exactly as before. Deprecation is an announcement, not a behaviour change.
+Two constraints on expectations. RFC 8594 §3: "Clients SHOULD treat Sunset timestamps as hints: it is not guaranteed that the resource will, in fact, be available until that time and will not be available after that time." And RFC 9745 §5: "The act of deprecation does not change any behavior of the resource." A deprecated endpoint must keep working exactly as before. Deprecation is an announcement, not a behavior change.
 
 #### Migration Mechanics
 
 Announcing is easy; completing requires four things.
 
-**Dual-running** — both versions serve live traffic, backed by one implementation where possible (a translation layer at the edge) so behaviour cannot drift. Two independent implementations of "the same" API diverge, and users discover the divergence.
+**Dual-running** — both versions serve live traffic, backed by one implementation where possible (a translation layer at the edge) so behavior cannot drift. Two independent implementations of "the same" API diverge, and users discover the divergence.
 
-**Shadow traffic** — mirror a fraction of production v1 requests to v2, discard the responses, diff them against v1's. This finds behavioural differences under real traffic shapes no synthetic test generates, and costs nothing if the shadow path is genuinely side-effect-free (which requires care for mutations).
+**Shadow traffic** — mirror a fraction of production v1 requests to v2, discard the responses, diff them against v1's. This finds behavioral differences under real traffic shapes no synthetic test generates, and costs nothing if the shadow path is genuinely side-effect-free (which requires care for mutations).
 
-**Consumer-driven contracts** — each consumer publishes the subset it depends on; the provider verifies every contract in CI. This turns "is this change breaking?" from a judgement call into a test result. See I.11.
+**Consumer-driven contracts** — each consumer publishes the subset it depends on; the provider verifies every contract in CI. This turns "is this change breaking?" from a judgment call into a test result. See I.11.
 
 **Measuring who is left** — you cannot sunset what you cannot count. Instrument by version *and caller identity*, because "0.3% of traffic" and "one customer who will churn" are the same number and completely different decisions. Reach out to the named remainder; a broadcast announcement will not move them.
 
@@ -1783,7 +1783,7 @@ The client libraries got this right: `juniper_data_client/constants.py:74` and `
 
 The cheap fix is one constant and a lint rule. The valuable insight is what the literal indicates: nobody has yet had to ship a v2, so the cost of the design has never been paid — and it will be paid all at once.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Whether to version at all.** For an internal API with a handful of known consumers and a shared deploy pipeline, never-break plus coordinated migration usually beats formal versioning.
 - **Granularity.** Whole-API versions are simple and force unrelated consumers to migrate together; per-resource versions are precise and multiply your compatibility matrix.
@@ -1823,7 +1823,7 @@ The cheap fix is one constant and a lint rule. The valuable insight is what the 
 
 - **Unknown version requested:** `400`, or `404` for a path version that does not route. Name the supported versions in the body.
 - **Version present but retired:** `410 Gone` is more informative than `404`, and its permanence is the point.
-- **During deprecation:** keep returning normal responses plus `Deprecation` / `Sunset` / `Link`. Do not degrade behaviour to encourage migration — RFC 9745 §5 says deprecation does not make behaviour changes.
+- **During deprecation:** keep returning normal responses plus `Deprecation` / `Sunset` / `Link`. Do not degrade behavior to encourage migration — RFC 9745 §5 says deprecation does not make behavior changes.
 - **Keep the error body shape stable across versions**, or version it explicitly. A client's error handler is the code least likely to have test coverage and most likely to run during an incident.
 
 #### Controversy: URI Versioning vs Media-Type Versioning vs Never-Version
@@ -1834,7 +1834,7 @@ The cheap fix is one constant and a lint rule. The valuable insight is what the 
 
 **The background.** The split traces to a genuine ambiguity in the REST literature: a URI identifies a resource, and two versions of an API expose the *same* resources with different representations — which argues for content negotiation.
 
-But content negotiation is comparatively unused, poorly supported in tooling, and invisible in a browser address bar, while path versioning is immediately legible to anyone who has ever read a URL. Practice diverged from theory and stayed there: the overwhelming majority of public APIs use path versioning, while the specification-literate minority regards that majority as wrong. Never-versioning grew out of watching organisations accumulate three live versions they could never retire.
+But content negotiation is comparatively unused, poorly supported in tooling, and invisible in a browser address bar, while path versioning is immediately legible to anyone who has ever read a URL. Practice diverged from theory and stayed there: the overwhelming majority of public APIs use path versioning, while the specification-literate minority regards that majority as wrong. Never-versioning grew out of watching organizations accumulate three live versions they could never retire.
 
 **URI path versioning.**
 
@@ -1848,7 +1848,7 @@ But content negotiation is comparatively unused, poorly supported in tooling, an
 - *Strengths.* Uses a mechanism HTTP already defines for exactly this purpose. URIs stay stable and keep identifying resources, so links never break. `Vary: Accept` is standard and understood by every cache. Supports per-resource version granularity naturally.
 - *Weaknesses.* Verbose vendor media types; awkward in browsers, consoles, and casual `curl`; uneven client-library support; and `Accept` is a preference list with qualities, so getting it exactly right is harder than it looks. Users need instructions, which means friction on every integration.
 - *Risks.* A missing or wrong `Vary` turns it into a cache-poisoning bug (see I.9) — the failure mode is more severe than path versioning's. A default applied when `Accept` is absent silently pins clients to a version they never chose.
-- *Guardrails.* Always emit `Vary: Accept`. Reject an unrecognised version explicitly rather than defaulting. Document the exact `Accept` string and provide copy-pasteable examples.
+- *Guardrails.* Always emit `Vary: Accept`. Reject an unrecognized version explicitly rather than defaulting. Document the exact `Accept` string and provide copy-pasteable examples.
 
 **Never-version (additive-only).**
 
@@ -1857,7 +1857,7 @@ But content negotiation is comparatively unused, poorly supported in tooling, an
 - *Risks.* Pressure to smuggle breaking changes through as "clarifications" — tightening validation, changing a default — precisely the subtle class in the breaking-change table above. The discipline is easy to state and hard to hold over years.
 - *Guardrails.* A written definition of breaking that includes the subtle cases. Consumer-driven contracts in CI so the definition is enforced rather than remembered. Schema diffing on every change. Accept that some mistakes become permanent, and design the first version knowing that.
 
-**Recommendation** (labelled as such): for a public API with unknown consumers, use URI path versioning with a single constant and a retirement policy written before v2 exists — its legibility and operational simplicity outweigh its theoretical impurity, and the failure modes are visible rather than silent.
+**Recommendation** (labeled as such): for a public API with unknown consumers, use URI path versioning with a single constant and a retirement policy written before v2 exists — its legibility and operational simplicity outweigh its theoretical impurity, and the failure modes are visible rather than silent.
 
 For an internal API with known consumers and a shared deploy pipeline, never-version plus coordinated migration is usually cheaper than any versioning scheme. Choose media-type versioning only when stable URIs are a genuine requirement (long-lived stored links, hypermedia navigation) *and* you are confident about `Vary` discipline across your whole cache hierarchy — because the cost of getting it wrong there is a data-disclosure incident rather than a 404.
 
@@ -1985,17 +1985,17 @@ headers = {
 and `/metrics` — so with API keys configured it requires `X-API-Key`. Because that credential is a *custom header* rather than `Authorization`, a shared cache has no way to tell the request was authenticated at all: §5.2.2.9's "public permits a shared cache to reuse a response to a request containing an Authorization header field" does not describe this situation, and no default protects it either.
 `public` here instructs every intermediary to store the body and hand it to anyone requesting the same URI for a year, with `immutable` suppressing the revalidation that might have caught it. Reserve `public` for genuinely public resources; behind authentication use `private`, or `no-store` when the payload is sensitive.
 
-Do not reach for `Vary: X-API-Key` as a substitute. `Vary` only binds a cache that already parses and honours it, and an intermediary has no reason to treat an unrecognised custom header as part of the cache key — which is the same reason §4.1's "too narrow" failure is a disclosure bug rather than a performance one.
+Do not reach for `Vary: X-API-Key` as a substitute. `Vary` only binds a cache that already parses and honors it, and an intermediary has no reason to treat an unrecognized custom header as part of the cache key — which is the same reason §4.1's "too narrow" failure is a disclosure bug rather than a performance one.
 
-The lesson generalises: a checksum in your data model is not an HTTP validator. Someone has to decide to put it on the wire, and in most codebases nobody has, because the data layer and the HTTP layer are owned by different people at different times.
+The lesson generalizes: a checksum in your data model is not an HTTP validator. Someone has to decide to put it on the wire, and in most codebases nobody has, because the data layer and the HTTP layer are owned by different people at different times.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Freshness or validation.** A long `max-age` is free but stale. `no-cache` plus `ETag` is always correct and always a round trip. Immutable content deserves the longest `max-age` you will write.
 - **Where to cache.** Origin memory (fast, per-process, invisible to clients), a shared reverse proxy (one invalidation point), a CDN (closest to users, hardest to purge), or the client (free, entirely outside your control).
 - **How stale is acceptable.** A product question dressed as a technical one; answer it per resource, not globally.
 - **`private` or `no-store` for user data.** `private` allows browser caching, usually what you want; `no-store` is for data that must not touch disk anywhere.
-- **`must-revalidate` or not.** It converts a cache outage into an error rather than stale data — correct for financial state, wrong for a product catalogue.
+- **`must-revalidate` or not.** It converts a cache outage into an error rather than stale data — correct for financial state, wrong for a product catalog.
 
 #### Tradeoffs
 
@@ -2015,7 +2015,7 @@ The lesson generalises: a checksum in your data model is not an HTTP validator. 
 - Emit a strong `ETag` whenever you already have a content digest — juniper-data's unused `checksum` is the case in point. **[Corrected: E.1](#e1-artifact-validator)**
 - Name every request header that affects the body in `Vary`, and nothing else.
 - Split browser and CDN lifetimes with `max-age` plus `s-maxage` when they should differ.
-- Verify cache behaviour in tests: assert the headers you expect and, at least once, assert a second request actually hits.
+- Verify cache behavior in tests: assert the headers you expect and, at least once, assert a second request actually hits.
 
 #### Common Failure Modes
 
@@ -2030,7 +2030,7 @@ The lesson generalises: a checksum in your data model is not an HTTP validator. 
 
 - **Never cache 429** — RFC 6585 §4.
 - **Cache 404 only deliberately and briefly.** RFC 9111 §2 permits storing negative results; a long-cached 404 for a resource about to exist is a support ticket.
-- **Do not cache 5xx** unless you specifically want `stale-if-error` behaviour — which serves *previously good* content on error, the opposite of caching the error.
+- **Do not cache 5xx** unless you specifically want `stale-if-error` behavior — which serves *previously good* content on error, the opposite of caching the error.
 - **A cache miss is not an error.** Alert on hit *ratio*, not individual misses.
 - **A disconnected cache holding `must-revalidate` content must error, not serve stale** (§5.2.2.2, 504 suggested). If that is unacceptable for your resource, you should not have used `must-revalidate`.
 - **Failure to compute a validator is not a reason to omit caching.** Fall back to `Last-Modified` or time-based freshness. Emitting nothing is the worst option available.
@@ -2098,7 +2098,7 @@ A **correlation ID** is the cheaper cousin: one identifier on every log line for
 
 Juniper implements the cheap version. `RequestIdMiddleware` (`juniper_observability/middleware/request_id.py:36-43`) reads `X-Request-ID`, generates a UUID4 if absent, stores it in a `ContextVar`, echoes it on the response, and resets the token in a `finally`. The `ContextVar` is the right mechanism — per-task under `asyncio`, so concurrent requests cannot see each other's id — and the reset prevents leakage across tasks reusing a context.
 
-One caveat, stated precisely because it is easy to overstate: the inbound header is propagated **verbatim, with no length or charset validation**. Within juniper-observability's own sinks this is contained — the JSON formatter serialises through `json.dumps` (`juniper_observability/logging.py:42-53`), which escapes control characters, and the plain-text formatter (`logging.py:25`, applied at `:81`) does not include `request_id` at all.
+One caveat, stated precisely because it is easy to overstate: the inbound header is propagated **verbatim, with no length or charset validation**. Within juniper-observability's own sinks this is contained — the JSON formatter serializes through `json.dumps` (`juniper_observability/logging.py:42-53`), which escapes control characters, and the plain-text formatter (`logging.py:25`, applied at `:81`) does not include `request_id` at all.
 
 The exposure is at the *propagation contract*: the unvalidated value is echoed into a response header (`request_id.py:40`) and is available from the `ContextVar` to any consumer that writes it to a line-oriented sink, where CRLF forges log records. Validate on ingress — length cap and character allowlist — rather than relying on every downstream consumer to escape correctly.
 
@@ -2127,9 +2127,9 @@ Two mechanisms make this hold. A **redacting formatter** enforces the rule in in
 
 Juniper's `JuniperJsonFormatter` (`juniper_observability/logging.py:31-53`) emits a fixed key set (`timestamp`, `level`, `logger`, `message`, `service`, `request_id`, plus `exception`), and its docstring gives the reason: "Always emits the same set of top-level keys so log shippers can parse every Juniper service's logs without per-service rules."
 
-A related discipline is sanitising untrusted text before it reaches a log line. `juniper-service-core` strips `\r` and `\n` from any Origin or command text it logs on a WebSocket rejection (`juniper_service_core/websocket/control_security.py:30-31`, used at `:49`) precisely so a hostile value cannot forge additional records.
+A related discipline is sanitizing untrusted text before it reaches a log line. `juniper-service-core` strips `\r` and `\n` from any Origin or command text it logs on a WebSocket rejection (`juniper_service_core/websocket/control_security.py:30-31`, used at `:49`) precisely so a hostile value cannot forge additional records.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Trace sampling rate.** 100% is complete and expensive; 1% loses the rare failure you most want. Tail-based sampling — decide after the request, keep the slow and the failed — is best where tooling supports it.
 - **Log level in production.** DEBUG is unaffordable at volume and indispensable during an incident; runtime-adjustable levels are worth the cost.
@@ -2184,7 +2184,7 @@ A related discipline is sanitising untrusted text before it reaches a log line. 
 
 #### Overview
 
-Testing an API means testing a contract, not a function. The unit of correctness is what a caller observes over the wire — status, headers, body shape, side effects — and a test that verifies the handler while bypassing routing, middleware, serialisation, and auth is not testing the API. This section covers the layers, what each is good for, and the failure mode where a suite is entirely green over an application that cannot start.
+Testing an API means testing a contract, not a function. The unit of correctness is what a caller observes over the wire — status, headers, body shape, side effects — and a test that verifies the handler while bypassing routing, middleware, serialization, and auth is not testing the API. This section covers the layers, what each is good for, and the failure mode where a suite is entirely green over an application that cannot start.
 
 #### Background
 
@@ -2194,19 +2194,19 @@ The pyramid holds at an API boundary, with layer-specific caveats. **Unit** test
 
 #### In-Process ASGI Versus Over a Socket
 
-**In-process.** `TestClient` (or `httpx.ASGITransport`) calls the ASGI application directly, with no socket. Fast and debuggable — a breakpoint in a handler is reachable from the test — and it faithfully exercises routing, middleware, dependency injection, and serialisation.
+**In-process.** `TestClient` (or `httpx.ASGITransport`) calls the ASGI application directly, with no socket. Fast and debuggable — a breakpoint in a handler is reachable from the test — and it faithfully exercises routing, middleware, dependency injection, and serialization.
 
 What it does not exercise: the HTTP server itself (uvicorn's parsing, header handling, timeouts), real connection management, TLS, HTTP/2, and anything depending on genuine chunked transfer.
 
 Juniper's body-limit test hits this boundary directly: because `TestClient` and `httpx` rewrite `Content-Length` from the payload, testing an *under-declared* `Content-Length` requires driving the ASGI app manually with a hand-built scope and a fake `receive` channel (`tests/test_middleware.py:142-188`), and the test's docstring names the reason. When your test client is too helpful, drop a layer.
 
-**Over a socket.** Start a real server, make real requests. Catches server-layer behaviour and nothing else does. Slower, needs port management, and produces a class of flakiness (startup races, port reuse) that in-process tests do not have.
+**Over a socket.** Start a real server, make real requests. Catches server-layer behavior and nothing else does. Slower, needs port management, and produces a class of flakiness (startup races, port reuse) that in-process tests do not have.
 
 The pragmatic split: everything in-process, plus a handful of socket-level smoke tests proving the server actually binds and serves.
 
 #### Contract and Schema-Based Testing
 
-**Consumer-driven contract testing** (Pact being best known) inverts the direction: each consumer writes the interactions it depends on, publishes them as contracts, and the provider verifies every published contract in CI. The provider then learns *before merging* that a change breaks a specific consumer, turning I.8's "is this breaking?" judgement into a test result.
+**Consumer-driven contract testing** (Pact being best known) inverts the direction: each consumer writes the interactions it depends on, publishes them as contracts, and the provider verifies every published contract in CI. The provider then learns *before merging* that a change breaks a specific consumer, turning I.8's "is this breaking?" judgment into a test result.
 
 Its limits are real — it covers only interactions consumers thought to declare, requires participation, and adds a broker to CI — and it is disproportionately valuable when consumers and providers ship independently.
 
@@ -2219,7 +2219,7 @@ That qualification is where most codebases fail. juniper-data declares no `respo
 Example-based tests check the cases you thought of; property-based tests (Hypothesis) check properties over generated inputs and shrink failures to a minimal reproducer. Properties that hold at an API boundary:
 
 - Any request accepted by the schema returns a schema-conforming response — never a 500.
-- Round-trip: `POST` then `GET` returns what was posted, modulo documented normalisation.
+- Round-trip: `POST` then `GET` returns what was posted, modulo documented normalization.
 - Idempotency: the same request with the same key twice yields identical responses.
 - Pagination: concatenating all pages equals the unpaginated result, with no duplicates and no gaps.
 - Ordering is stable across identical requests.
@@ -2251,7 +2251,7 @@ This is the gap made concrete. `RateLimiter.__call__` raises an `HTTPException` 
 
 But because the limiter is invoked directly from middleware rather than as a FastAPI dependency, FastAPI's exception handlers never run — the middleware must catch and rebuild the response itself (`middleware.py:181-186`). Delete `headers=exc.headers` from that reconstruction and **every limiter unit test still passes** while the 429 goes out with no `Retry-After`. The bug lives in the seam between two correctly-tested components.
 
-The generalisable rule: **test the composition, not just the components.** Wherever component A raises and component B translates that into a response, the translation needs its own test at the boundary — because both components are individually correct and the system is still broken.
+The generalizable rule: **test the composition, not just the components.** Wherever component A raises and component B translates that into a response, the translation needs its own test at the boundary — because both components are individually correct and the system is still broken.
 
 #### The Masked-Seam Failure Mode
 
@@ -2287,9 +2287,9 @@ Test with *old* client versions too — the compatibility that matters is with t
 
 **Load testing** answers where latency knees, what breaks first, whether the system degrades or collapses, and whether it recovers afterwards. That last question is the most valuable and least often asked.
 
-What it does not tell you: behaviour under *real* traffic shape (synthetic load is uniform; real load is bursty and correlated), behaviour with a real cache hit ratio (a load test against a warm cache measures the cache), behaviour under partial failure, or behaviour with real data distributions. Results are a lower bound on trouble, not a capacity guarantee.
+What it does not tell you: behavior under *real* traffic shape (synthetic load is uniform; real load is bursty and correlated), behavior with a real cache hit ratio (a load test against a warm cache measures the cache), behavior under partial failure, or behavior with real data distributions. Results are a lower bound on trouble, not a capacity guarantee.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **How much end-to-end.** Enough to prove the system composes; few enough that they are not why CI is slow and flaky. A single boot-and-health-check often carries most of the value.
 - **Mock or real dependency.** Real dependencies find integration bugs and make tests slow and flaky; mocks are fast and can mask the seam; container-based real dependencies are a middle path with real setup cost.
@@ -2301,7 +2301,7 @@ What it does not tell you: behaviour under *real* traffic shape (synthetic load 
 
 | Choice                    | Gain                                        | Cost                                                        |
 |---------------------------|---------------------------------------------|-------------------------------------------------------------|
-| In-process ASGI tests     | Fast, debuggable, faithful to app behaviour | Misses server-layer behaviour; client rewrites some headers |
+| In-process ASGI tests     | Fast, debuggable, faithful to app behavior | Misses server-layer behavior; client rewrites some headers |
 | Socket-level tests        | Real server, real HTTP                      | Slow; port management; startup races                        |
 | Broad autouse mocks       | Convenient; fast; no external setup         | Masks the real path entirely; green suite over dead app     |
 | Narrow explicit mocks     | Real path stays exercised elsewhere         | More fixture code; more per-test setup                      |
@@ -2311,7 +2311,7 @@ What it does not tell you: behaviour under *real* traffic shape (synthetic load 
 
 #### Best Practices
 
-- Test through the full request path — routing, middleware, serialisation — not the handler in isolation.
+- Test through the full request path — routing, middleware, serialization — not the handler in isolation.
 - Test the composition wherever one component raises and another translates; the Juniper 429 header-passthrough test is the model.
 - Keep at least one test that constructs the real object graph with no autouse mocks in scope.
 - Scope mocks to the narrowest fixture that works; treat `autouse` plus session scope on a boundary as a finding requiring justification.
@@ -2324,7 +2324,7 @@ What it does not tell you: behaviour under *real* traffic shape (synthetic load 
 - **The masked seam.** Broad autouse/session mocks over an integration boundary; green suite, dead app.
 - **Only the happy path.** Error handling, the code that runs during incidents, is the least covered.
 - **Timing-dependent rate-limit tests.** `sleep`-based tests that pass locally and flake in CI.
-- **Testing the schema instead of the behaviour.** Passes while the API returns undocumented shapes.
+- **Testing the schema instead of the behavior.** Passes while the API returns undocumented shapes.
 - **Coverage as a proxy for confidence.** High coverage over mocked seams is high coverage over nothing.
 - **Load testing a warm cache.** Measures the cache; says nothing about origin capacity.
 - **Never testing with old clients.** Backward compatibility verified only against the current client.
@@ -2339,7 +2339,7 @@ What it does not tell you: behaviour under *real* traffic shape (synthetic load 
 
 ### I.12 Part I Worked Example — Making a Non-Idempotent POST Safe to Retry
 
-This example implements the idea at the centre of Part I: a client cannot tell a lost request from a lost response, so a `POST` that starts real work must be made replay-safe before it is safe to retry.
+This example implements the idea at the center of Part I: a client cannot tell a lost request from a lost response, so a `POST` that starts real work must be made replay-safe before it is safe to retry.
 
 It is drawn directly from a live defect in this ecosystem. `juniper-cascor-client` retries `POST /v1/training/start` on transient 5xx (`juniper_cascor_client/constants.py:37`) with no idempotency key, so a dropped response can start a second training run on the same GPU. Its sibling `juniper-data-client` carries the fix and cites the specification for it (`juniper_data_client/constants.py:59-67`). This is what the corrected design looks like on both sides of the wire.
 
@@ -3214,7 +3214,7 @@ Run this example, and the other two, with the harness described in [Appendix D](
 
 #### Overview
 
-Part I surveyed the landscape. Part II is the precise treatment of the layer everyone claims to already know: HTTP semantics as actually specified. The organising claim is that most "REST API design debates" are not about REST at all — they are about HTTP, conducted by people arguing from folklore rather than from the method and status-code definitions.
+Part I surveyed the landscape. Part II is the precise treatment of the layer everyone claims to already know: HTTP semantics as actually specified. The organizing claim is that most "REST API design debates" are not about REST at all — they are about HTTP, conducted by people arguing from folklore rather than from the method and status-code definitions.
 
 This section establishes vocabulary: what Fielding's REST is, what industry means by "REST", and why the gap changes what you do on a Tuesday afternoon. II.2 through II.5 then work through resources and URIs, methods, status codes, and representations, each grounded in specification text and in real Juniper code.
 
@@ -3261,7 +3261,7 @@ Unpacked with the definitional material from §5.2.1:
 
 Essentially no commercial HTTP API satisfies constraint 4. Industry "REST" means roughly: JSON over HTTP, plural noun paths, several methods, sensible status codes. That is a real and useful thing; it is just not what the word denotes in its source.
 
-The usual scaffold for the gap is the **Richardson Maturity Model**, proposed by **Leonard Richardson** in a 2008 QCon talk ("Justice Will Take Us Millions of Intricate Moves") and popularised by Martin Fowler's 2010 article [*Richardson Maturity Model*](https://martinfowler.com/articles/richardsonMaturityModel.html). Attribute it to Richardson — not Fowler, and certainly not Fielding. It is a
+The usual scaffold for the gap is the **Richardson Maturity Model**, proposed by **Leonard Richardson** in a 2008 QCon talk ("Justice Will Take Us Millions of Intricate Moves") and popularized by Martin Fowler's 2010 article [*Richardson Maturity Model*](https://martinfowler.com/articles/richardsonMaturityModel.html). Attribute it to Richardson — not Fowler, and certainly not Fielding. It is a
 third-party descriptive model and appears nowhere in the dissertation.
 
 | Level | Name                | Meaning                                          | Typical example                                     |
@@ -3278,15 +3278,15 @@ juniper-data sits at Level 2 with one hypermedia-adjacent gesture: `CreateDatase
 **Coupling to URL structure is real coupling.** Level 2 clients hardcode path templates. juniper-data emits `artifact_url` as an interpolated literal repeating the `/v1` prefix already declared three times in `juniper_data/api/app.py:140-142`; there is no `API_VERSION` constant anywhere, so moving to `/v2` is a multi-file edit with no compiler help and two independent places to drift. A hypermedia
 client would have followed the link and not noticed.
 
-**Generic-component behaviour is not optional.** Caches, proxies, and retry layers act on the self-descriptive-message constraint whether or not you meant them to. A GET that mutates state gets mutated by a prefetcher. A POST retried because a client library treats all 5xx alike produces duplicate side effects — Part I's three-sibling-clients problem, where `juniper-cascor-client` retries POST
+**Generic-component behavior is not optional.** Caches, proxies, and retry layers act on the self-descriptive-message constraint whether or not you meant them to. A GET that mutates state gets mutated by a prefetcher. A POST retried because a client library treats all 5xx alike produces duplicate side effects — Part I's three-sibling-clients problem, where `juniper-cascor-client` retries POST
 while its two siblings do not.
 
 **Vocabulary hygiene saves review cycles.** "Is this RESTful?" is unanswerable and generates unbounded argument. "Does a shared cache handle this response correctly?" and "Is this method safe to retry?" are answerable from the spec in ninety seconds. Prefer the second kind.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Aim for Level 2 deliberately.** It is right for most service-to-service APIs — but choose it explicitly and record that HATEOAS was considered and declined, so the next reader does not re-litigate it.
-- **Adopt Level 3 only where evolvability pays.** Long-lived public APIs with uncontrolled clients, or workflow resources with genuinely state-dependent transitions ("this order can now be cancelled, but not refunded"). An internal service consumed by three clients you deploy yourself is not that.
+- **Adopt Level 3 only where evolvability pays.** Long-lived public APIs with uncontrolled clients, or workflow resources with genuinely state-dependent transitions ("this order can now be canceled, but not refunded"). An internal service consumed by three clients you deploy yourself is not that.
 - **Say "HTTP API" when you mean an HTTP API.** Reserve "REST" for claims you would defend against the dissertation.
 
 #### Tradeoffs
@@ -3295,7 +3295,7 @@ while its two siblings do not.
 |-------------------------------|------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|
 | Strict HATEOAS                | Server can restructure URLs freely; runtime capability discovery             | Larger payloads; every client needs a link-following layer; almost no tooling assumes it |
 | Level 2 pragmatism            | Trivial OpenAPI codegen; every HTTP library works; the team already knows it | URL structure becomes public contract; capability discovery is out-of-band documentation |
-| Verbs in payloads (Level 0/1) | Maps trivially onto existing RPC code; no method or status arguments         | Loses caching, intermediary visibility, and idempotency signalling entirely              |
+| Verbs in payloads (Level 0/1) | Maps trivially onto existing RPC code; no method or status arguments         | Loses caching, intermediary visibility, and idempotency signaling entirely              |
 
 #### Best Practices
 
@@ -3306,8 +3306,8 @@ while its two siblings do not.
 
 #### Common Failure Modes
 
-- **Cargo-cult pluralisation.** Renaming `/getUser` to `/users/{id}` while keeping a single POST changes nothing structural — Level 1 wearing Level 2's clothes.
-- **HATEOAS theatre.** Emitting a `_links` block clients ignore because the templates are also documented and hardcoded. You pay the payload cost for none of the evolvability.
+- **Cargo-cult pluralization.** Renaming `/getUser` to `/users/{id}` while keeping a single POST changes nothing structural — Level 1 wearing Level 2's clothes.
+- **HATEOAS theater.** Emitting a `_links` block clients ignore because the templates are also documented and hardcoded. You pay the payload cost for none of the evolvability.
 - **Assuming REST implies JSON.** Fielding's REST is format-agnostic; the media type is the extension point (§5.2.1.2). JSON is industry convention.
 - **Reading "stateless" as "no server-side state".** The constraint concerns *session* state kept between requests on behalf of one client. A database is fine; a cookie-keyed server-side login session is what it excludes.
 
@@ -3333,11 +3333,11 @@ terminology fights and teams route around the pedant rather than engage the subs
 **Pragmatic camp.** *Strengths:* communicates efficiently with the whole industry; "REST API" reliably conveys a real shape, and Level 2 captures most of HTTP's practical benefits without the hypermedia cost. *Weaknesses:* blurs a distinction that occasionally matters a great deal, and lets teams believe they bought evolvability they did not; it also produces the "REST vs GraphQL" genre, comparing
 an architectural style to a query language. *Risks:* cargo-culting, and surprise when a URL change breaks clients assumed to be loosely coupled. *Guardrails:* state the maturity level explicitly and document URL structure as contract if clients depend on it, rather than pretending it is an implementation detail.
 
-**Recommendation** (labelled as such): use "HTTP API" as the default noun in specs, reserve "REST" for claims about the constraints, and when asked "is this RESTful?", answer the underlying operational question instead. That is a position on vocabulary hygiene, not on who is right — both camps describe something real.
+**Recommendation** (labeled as such): use "HTTP API" as the default noun in specs, reserve "REST" for claims about the constraints, and when asked "is this RESTful?", answer the underlying operational question instead. That is a position on vocabulary hygiene, not on who is right — both camps describe something real.
 
 ---
 
-### II.2 Resource Modelling and URI Design
+### II.2 Resource Modeling and URI Design
 
 #### Overview
 
@@ -3351,10 +3351,10 @@ Three terms get conflated; Fielding's definitions separate them cleanly.
 
 - A **resource** is the concept: "any information that can be named" (§5.2.1.1). "The latest version of dataset 'spiral-train'" is a resource.
 - A **URI** identifies a resource. RFC 9110 §4 covers identifiers in HTTP; the syntax itself is RFC 3986.
-- A **representation** is "a sequence of bytes, plus representation metadata" (§5.2.1.2) — one serialisation of current state. JSON metadata and an `.npz` artifact may be two representations of one resource, or representations of two related resources; that is a modelling decision.
-- An **endpoint** is not a REST concept. It is an implementation word for "a route in my framework": the (method, path template) pair that dispatches to a handler. One resource typically has several endpoints, and using "endpoint" where you mean "resource" is how modelling discussions go wrong.
+- A **representation** is "a sequence of bytes, plus representation metadata" (§5.2.1.2) — one serialization of current state. JSON metadata and an `.npz` artifact may be two representations of one resource, or representations of two related resources; that is a modeling decision.
+- An **endpoint** is not a REST concept. It is an implementation word for "a route in my framework": the (method, path template) pair that dispatches to a handler. One resource typically has several endpoints, and using "endpoint" where you mean "resource" is how modeling discussions go wrong.
 
-RFC 9110 §4.2.3 additionally specifies scheme-based normalisation for `http`/`https` URIs, with direct design consequences covered below.
+RFC 9110 §4.2.3 additionally specifies scheme-based normalization for `http`/`https` URIs, with direct design consequences covered below.
 
 #### Nouns not verbs — and the honest limits of that rule
 
@@ -3367,10 +3367,10 @@ It breaks for operations that are not state manipulation of a single named thing
 | **Search / query** | `GET /datasets?generator=spiral`; `GET /datasets/filter?…`; `POST /datasets/search` with a body | Prefer GET with query params — cacheable, linkable, safe. Fall back to POST only when the query exceeds URL limits or carries secrets; RFC 9205 §4.5.1 says applications needing POST queries "ought to consider allowing **both** methods" |
 | **Batch operations** | `POST /datasets/batch-delete`; `PATCH /datasets` with a list; many parallel requests | A batch is a legitimate resource — a *job description*, not a verb. Name it as one and be explicit about partial-failure semantics |
 | **State transitions** | `POST /orders/{id}/cancel`; `PATCH /orders/{id}` with `{"status":"cancelled"}`; `POST /orders/{id}/cancellations` | The sub-resource-as-noun form is most defensible: the transition becomes a thing with its own identity, timestamp, and reason |
-| **"Send email"** | `POST /messages`; `POST /emails/send` | Model the artefact, not the act. Creating a `message` the server then delivers is more honest and more retryable |
+| **"Send email"** | `POST /messages`; `POST /emails/send` | Model the artifact, not the act. Creating a `message` the server then delivers is more honest and more retryable |
 | **Non-CRUD compute** | `POST /training/start`; `POST /trainings` | If it produces a durable thing, model the thing. If it genuinely does not, an action sub-resource is acceptable — just do not pretend otherwise |
 
-Two honest admissions. `POST /resource/{id}/action` is extremely common and not a defect on its own; it recognises that HTTP's method set is small and some operations do not decompose — Fielding's own note that the uniform interface "is not optimal for other forms of architectural interaction" (§5.1.5) concedes exactly this. And noun purity is bounded by whether you control the domain model:
+Two honest admissions. `POST /resource/{id}/action` is extremely common and not a defect on its own; it recognizes that HTTP's method set is small and some operations do not decompose — Fielding's own note that the uniform interface "is not optimal for other forms of architectural interaction" (§5.1.5) concedes exactly this. And noun purity is bounded by whether you control the domain model:
 juniper-cascor's `POST /v1/training/start` and `POST /v1/training/reset` are verb-shaped because the operation genuinely is a control action on a long-lived singleton trainer, not a create.
 
 #### Collections, items, sub-resources, singletons
@@ -3425,8 +3425,8 @@ good pattern applied once; `preview`, `tags`, and the item URI itself remain cli
 | Slug               | `/posts/why-rest-is-hard`       | Human-readable, SEO-relevant                   | Mutable — renames break links unless you keep redirects forever                      |
 | Content hash       | `/datasets/spiral-v1.0.0-a3f8…` | Deduplicating, immutable, cache-friendly       | Identity is a function of content — changing anything renames                        |
 
-**Sequential integers are an information disclosure, not only an IDOR risk.** Two separate problems: an attacker reading `/users/42` trivially tries 41 and 43 (IDOR — the real defect is the missing authorisation check; the ID style only sets exploitability), and *even with* correct authorisation, exposing `/orders/10041` and `/orders/10098` a week later tells a competitor you processed 57 orders.
-Opaque IDs do not fix authorisation bugs; they remove the enumeration and the side channel.
+**Sequential integers are an information disclosure, not only an IDOR risk.** Two separate problems: an attacker reading `/users/42` trivially tries 41 and 43 (IDOR — the real defect is the missing authorization check; the ID style only sets exploitability), and *even with* correct authorization, exposing `/orders/10041` and `/orders/10098` a week later tells a competitor you processed 57 orders.
+Opaque IDs do not fix authorization bugs; they remove the enumeration and the side channel.
 
 #### Ground truth: juniper-data's content-addressed dataset ID
 
@@ -3438,7 +3438,7 @@ hash_digest = hashlib.sha256(canonical_json.encode(CHARSET_UTF8)).hexdigest()
 return f"{generator}-{version}-{hash_digest[:DATASET_ID_HASH_PREFIX_LENGTH]}"
 ```
 
-with `DATASET_ID_HASH_PREFIX_LENGTH = 16` (`juniper_data/core/constants.py:25`). The result — `spiral-v1.0.0-a3f8e12b4c567890` — is a *readable prefix plus opaque suffix*: generator and version are legible in a log line, the digest is non-enumerable. Canonicalisation (`sort_keys=True`, compact separators) is what makes the hash stable across dict orderings, and it is the step people forget.
+with `DATASET_ID_HASH_PREFIX_LENGTH = 16` (`juniper_data/core/constants.py:25`). The result — `spiral-v1.0.0-a3f8e12b4c567890` — is a *readable prefix plus opaque suffix*: generator and version are legible in a log line, the digest is non-enumerable. Canonicalization (`sort_keys=True`, compact separators) is what makes the hash stable across dict orderings, and it is the step people forget.
 
 Content-addressing buys idempotent creation: re-POSTing identical parameters yields the same ID and hits the cache branch instead of regenerating. Which makes the escape hatch the interesting part (`dataset_id.py:52-55`):
 
@@ -3450,7 +3450,7 @@ if params.get("seed") is None:
 ```
 
 This is a worked example of **when not to content-address**. Content-addressing assumes the name is a total function of the inputs. With `seed` absent the generator is itself non-deterministic — identical parameters produce *different* data — so hashing the parameters would name two different artifacts identically, and the second request would silently receive the first one's data. Mixing in a
-nonce deliberately breaks content-addressing for exactly the case where its premise is false. The rule generalises: **content-address only over inputs that fully determine the output.** Wall-clock time, unseeded randomness, and upstream mutable state all violate that premise. **[Corrected: E.1](#e1-artifact-validator)**
+nonce deliberately breaks content-addressing for exactly the case where its premise is false. The rule generalizes: **content-address only over inputs that fully determine the output.** Wall-clock time, unseeded randomness, and upstream mutable state all violate that premise. **[Corrected: E.1](#e1-artifact-validator)**
 
 #### Ground truth: the route-ordering dependency
 
@@ -3464,7 +3464,7 @@ juniper-data declares these GET routes on the `/datasets` router, in this order:
 | `datasets.py:628` | `GET /latest`       | literal   |
 | `datasets.py:651` | `GET /{dataset_id}` | catch-all |
 
-The order is **load-bearing**. Starlette matches routes in declaration order, and `/{dataset_id}` is an unconstrained single-segment parameter that matches the literal string `stats` perfectly well. Move `:651` above `:338` — a plausible outcome of an alphabetise-the-handlers refactor or a merge that reorders a file — and `GET /v1/datasets/stats` stops reaching `get_dataset_stats`, entering
+The order is **load-bearing**. Starlette matches routes in declaration order, and `/{dataset_id}` is an unconstrained single-segment parameter that matches the literal string `stats` perfectly well. Move `:651` above `:338` — a plausible outcome of an alphabetize-the-handlers refactor or a merge that reorders a file — and `GET /v1/datasets/stats` stops reaching `get_dataset_stats`, entering
 `get_dataset_metadata` with `dataset_id="stats"`. The store lookup misses and the caller gets:
 
 ```http
@@ -3481,7 +3481,7 @@ general rule: **a catch-all path parameter and a sibling literal segment in the 
 
 #### Syntax details that produce real bugs
 
-**Trailing slashes.** `/datasets` and `/datasets/` are different URIs. RFC 9110 §4.2.3's normalisation makes an *empty* path equivalent to `/`, but nothing merges `/x` and `/x/`. Pick one form, redirect the other with 308 (preserving the method — see II.4), never serve 200 from both. Starlette's `redirect_slashes` performs the redirect for you but emits **307**, not 308: the router constructs
+**Trailing slashes.** `/datasets` and `/datasets/` are different URIs. RFC 9110 §4.2.3's normalization makes an *empty* path equivalent to `/`, but nothing merges `/x` and `/x/`. Pick one form, redirect the other with 308 (preserving the method — see II.4), never serve 200 from both. Starlette's `redirect_slashes` performs the redirect for you but emits **307**, not 308: the router constructs
 `RedirectResponse(url=...)` with no `status_code` (`starlette/routing.py:716`, Starlette 1.6.0) and that class defaults to 307
 (`responses.py:204-212`). Method-preserving, but *temporary* — so no cache, client, or crawler ever learns which form is canonical, and a POST to the wrong form gets a redirect your client may or may not follow with the body intact. Emitting 308 means handling the redirect yourself.
 
@@ -3490,7 +3490,7 @@ general rule: **a catch-all path parameter and a sibling literal segment in the 
 **Percent-encoding.** Same section: "Characters other than those in the 'reserved' set are equivalent to their percent-encoded octets: the normal form is to not encode them." The spec's own example makes `http://example.com:80/~smith/home.html`, `http://EXAMPLE.com/%7Esmith/home.html`, and `http://EXAMPLE.com:/%7esmith/home.html` all equivalent. Practically: do not build identifiers from
 characters whose encoding is negotiable, and never put a `/` inside a path-segment value — encoded or not, some proxy between you and the client will decode it early and change your routing.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Slug or opaque?** Slug if humans type or read it, with permanent redirects on rename. Opaque if a machine passes it around. Never sequential integers on a public surface.
 - **Nest or query?** Nest when the child cannot exist without the parent and has no global identity. Query otherwise.
@@ -3502,7 +3502,7 @@ characters whose encoding is negotiable, and never put a `/` inside a path-segme
 | Choice                              | Gains                                                         | Costs                                                                                      |
 |-------------------------------------|---------------------------------------------------------------|--------------------------------------------------------------------------------------------|
 | Content-addressed IDs               | Free deduplication, idempotent creation, immutable cache keys | Fails when generation is non-deterministic; long identifiers; any parameter change renames |
-| Deep nesting                        | Expresses ownership; natural authorisation scoping            | Clients carry IDs they do not need; refactoring containment breaks every URL               |
+| Deep nesting                        | Expresses ownership; natural authorization scoping            | Clients carry IDs they do not need; refactoring containment breaks every URL               |
 | Literal segments beside a catch-all | Readable, conventional URLs                                   | Silent ordering dependency; needs a converter or a test to be safe                         |
 | Mandatory query params for identity | Avoids inventing a parent collection                          | The URI without the param looks addressable but is not; yields 422 where 404 is expected   |
 
@@ -3532,7 +3532,7 @@ Routing errors deserve distinguishable responses. Three cases commonly collapsed
 | Path matches, resource absent      | 404          | Same code, but the body should name the identifier, as `datasets.py:670` does                   |
 | Path matches, method not supported | 405          | RFC 9110 §15.5.6 — and the server **MUST** generate an `Allow` header listing supported methods |
 
-FastAPI produces the 405-with-`Allow` behaviour automatically, worth knowing so you do not hand-roll a 404 in its place. The remaining gap in juniper-data is that hand-raised 404s use `detail: string` while FastAPI's automatic validation failures use `detail: [array of objects]`, so clients cannot parse errors uniformly — covered in II.4.
+FastAPI produces the 405-with-`Allow` behavior automatically, worth knowing so you do not hand-roll a 404 in its place. The remaining gap in juniper-data is that hand-raised 404s use `detail: string` while FastAPI's automatic validation failures use `detail: [array of objects]`, so clients cannot parse errors uniformly — covered in II.4.
 
 ---
 
@@ -3546,7 +3546,7 @@ Method semantics are the part of HTTP that generic components actually act on. A
 
 RFC 9110 §9.1 defines the method set, §9.2 the common properties, §9.3 each method. §16.1.1 makes the IANA "Hypertext Transfer Protocol (HTTP) Method Registry" authoritative and requires every registration to declare "Safe ('yes' or 'no')" and "Idempotent ('yes' or 'no')" — so these are registry-level facts about a method, not per-implementation choices.
 
-Two structural rules worth internalising, both from §9.1: "All general-purpose servers MUST support the methods GET and HEAD. All other methods are OPTIONAL"; and an *unrecognised* method gets 501 while a recognised-but-not-allowed method gets 405 — a distinction almost no framework makes correctly. PATCH is not in RFC 9110 at all: it is [RFC 5789](https://www.rfc-editor.org/rfc/rfc5789.html)
+Two structural rules worth internalizing, both from §9.1: "All general-purpose servers MUST support the methods GET and HEAD. All other methods are OPTIONAL"; and an *unrecognized* method gets 501 while a recognized-but-not-allowed method gets 405 — a distinction almost no framework makes correctly. PATCH is not in RFC 9110 at all: it is [RFC 5789](https://www.rfc-editor.org/rfc/rfc5789.html)
 (March 2010), and its properties differ from every other write method.
 
 #### The complete table
@@ -3644,22 +3644,22 @@ Content-Type: application/merge-patch+json
 
 If the representation changed since the client's copy, the server returns **412 Precondition Failed** (§15.5.13) and applies nothing. The write is now safe to retry: a repeat either fails cleanly or applies to the state it was written against. This is what makes PATCH's non-idempotency tolerable, and why RFC 5789 §2 recommends it directly.
 
-The server-side half is a validator. juniper-data computes exactly the value it needs — a SHA-256 over the serialised NPZ bytes, stored on `DatasetMeta.checksum` — and never sends it as an `ETag`, so no client can make a conditional request against it. The material is there; the header is not. **[Corrected: E.1](#e1-artifact-validator)** RFC 6585 §3's **428 Precondition Required** covers the other side: a server that *requires* conditional
+The server-side half is a validator. juniper-data computes exactly the value it needs — a SHA-256 over the serialized NPZ bytes, stored on `DatasetMeta.checksum` — and never sends it as an `ETag`, so no client can make a conditional request against it. The material is there; the header is not. **[Corrected: E.1](#e1-artifact-validator)** RFC 6585 §3's **428 Precondition Required** covers the other side: a server that *requires* conditional
 writes can reject unconditional ones outright, "to avoid the 'lost update' problem". Validator generation, strong versus weak
 comparison, and the full optimistic-concurrency pattern are II.6's subject; this section needs only the fact that a precondition
 converts an unsafe write into a retryable one.
 
 #### Method overriding
 
-`X-HTTP-Method-Override: DELETE` on a POST, or `?_method=PUT`, is a tunnelling hack from an era when HTML forms and some corporate proxies supported only GET and POST. It is a de-facto convention with no RFC — do not cite one. It is a smell for mechanical, not aesthetic, reasons.
+`X-HTTP-Method-Override: DELETE` on a POST, or `?_method=PUT`, is a tunneling hack from an era when HTML forms and some corporate proxies supported only GET and POST. It is a de-facto convention with no RFC — do not cite one. It is a smell for mechanical, not aesthetic, reasons.
 
 - **It defeats every generic component.** A cache, proxy, or WAF sees POST and reasons about POST. The point of a uniform interface (§5.1.5) is that intermediaries act on method semantics without application knowledge; overriding hides the semantics in a header they do not read.
 - **It defeats retry logic in both directions.** A library that will not retry POST refuses to retry a method-overridden GET; one that retries POST happily retries a method-overridden DELETE.
-- **It is an authorisation bypass surface.** Any perimeter rule written as "deny DELETE to this path" is evaded by POST-plus-header. This has been a real CVE class.
+- **It is an authorization bypass surface.** Any perimeter rule written as "deny DELETE to this path" is evaded by POST-plus-header. This has been a real CVE class.
 
 If you must support it for a legacy client you do not control, terminate the override at the very edge — before any security or caching layer — and allow it only for an explicit method allowlist on explicit paths.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **PUT or PATCH for updates?** PATCH when partial updates are the common case or concurrent writers touch different fields. PUT when the client legitimately holds the whole document and you want free idempotency.
 - **Is my POST really a POST?** If two identical requests should produce one resource, you want PUT at a client-chosen URI, content-addressing (juniper-data's approach), or an idempotency key. Plain POST plus retries is the bug.
@@ -3674,13 +3674,13 @@ If you must support it for a legacy client you do not control, terminate the ove
 | Retry everything              | Fewer visible failures                                | Duplicate creates and repeated side effects — the live risk in `juniper-cascor-client` |
 | PATCH with JSON Patch         | Precise; `test` gives free preconditions; spec-backed | Clients must build op arrays; harder to read in logs                                   |
 | PATCH with merge patch        | Trivial for clients; looks like the resource          | Cannot express array insertion; `null` is overloaded as "delete"                       |
-| Method override               | Works through hostile intermediaries                  | Blinds caches, proxies, WAFs; authorisation-bypass surface                             |
+| Method override               | Works through hostile intermediaries                  | Blinds caches, proxies, WAFs; authorization-bypass surface                             |
 
 #### Best Practices
 
 - Declare the retry policy per method, in code, with the RFC cited — `juniper-data-client` does this, and it is why its policy survived review.
 - Never let a safe method perform an action the caller requested. Logging and counters are fine; anything the client asked for is not.
-- Return 405 with `Allow` for a wrong method (§15.5.6 makes `Allow` mandatory) and 501 for an unrecognised one.
+- Return 405 with `Allow` for a wrong method (§15.5.6 makes `Allow` mandatory) and 501 for an unrecognized one.
 - Choose and document one patch format; put it in the media type, not the prose docs.
 - Emit an `ETag` whenever you already compute a digest — juniper-data computes one and discards it — and support `If-Match` on every unsafe method that can lose an update. **[Corrected: E.1](#e1-artifact-validator)**
 
@@ -3694,7 +3694,7 @@ If you must support it for a legacy client you do not control, terminate the ove
 
 #### Error Handling
 
-RFC 5789 §2.2 gives PATCH's error mapping, and it generalises to all write methods:
+RFC 5789 §2.2 gives PATCH's error mapping, and it generalizes to all write methods:
 
 | Condition                                             | Code | Source                                     |
 |-------------------------------------------------------|------|--------------------------------------------|
@@ -3735,7 +3735,7 @@ codes "are often generated by components other than the application itself" — 
 | 4xx Client Error | "the client seems to have erred" (§15.5). Server SHOULD send a representation explaining the situation "and whether it is a temporary or permanent condition" | Do not blind-retry; fix the request |
 | 5xx Server Error | "the server is aware that it has erred or is incapable of performing the requested method" (§15.6). Same representation requirement | Retry with backoff **only if the method is idempotent** |
 
-The "n00 fallback" rule from RFC 9205 §4.6 is the one to build clients around: an unrecognised code should be handled as the generic code of its class — "499 can be safely handled as 400 (Bad Request) by clients that don't recognise it".
+The "n00 fallback" rule from RFC 9205 §4.6 is the one to build clients around: an unrecognized code should be handled as the generic code of its class — "499 can be safely handled as 400 (Bad Request) by clients that don't recognise it".
 
 #### The codes that matter, precisely
 
@@ -3784,7 +3784,7 @@ it, and there is no `Location`.
 | **Does not allow** change of the request method          | 308       | 307       |
 
 RFC 9110's own notes on 301 and 302 say "For historical reasons, a user agent MAY change the request method from POST to GET for the subsequent request. If this behavior is undesired, the 308 (Permanent Redirect) status code can be used instead" (§15.4.2; §15.4.3 says the same pointing at 307). §15.4.8 is unambiguous the other way: with 307 "the user agent **MUST NOT** change the request method".
-The history is in §15.4's note — 301 and 302 were originally method-preserving, early user agents split on redirecting POST as POST or as GET, "prevailing practice eventually converged on changing the method to GET", and 307/308 were added later to express the preserving behaviour unambiguously.
+The history is in §15.4's note — 301 and 302 were originally method-preserving, early user agents split on redirecting POST as POST or as GET, "prevailing practice eventually converged on changing the method to GET", and 307/308 were added later to express the preserving behavior unambiguously.
 
 *Wrong:* redirecting `POST /v1/orders` to `POST /v2/orders` with a 301. Clients may re-issue it as `GET /v2/orders`, dropping the body — and §15.4 step 5 says that once the method changes to GET, the agent removes `Content-Type`, `Content-Length`, and the rest of the content-specific fields. The order silently vanishes. Use 308.
 
@@ -3807,7 +3807,7 @@ alleviated after some delay" — an assertion that the condition *clears*.
 RFC 9110 §10.2.3: "Servers send the 'Retry-After' header field to indicate how long the user agent ought to wait before making a follow-up request." Its grammar is `HTTP-date / delay-seconds`, where delay-seconds is "a non-negative decimal integer". Both `Retry-After: Fri, 31 Dec 1999 23:59:59 GMT` and `Retry-After: 120` are valid, and a client must handle both.
 
 Which responses it applies to is worth stating carefully, because §10.2.3 names only two contexts: "When sent with a 503 (Service Unavailable) response, Retry-After indicates how long the service is expected to be unavailable to the client. When sent with any 3xx (Redirection) response, Retry-After indicates the minimum time that the user agent is asked to wait before issuing the redirected
-request." The 429 pairing comes from RFC 6585 §4, and 413 mentions it too: "If the condition is temporary, the server SHOULD generate a Retry-After header field" (§15.5.14). Send it whenever you know the answer — a 503 without it forces every client into its own guess, which is how synchronised retry storms form.
+request." The 429 pairing comes from RFC 6585 §4, and 413 mentions it too: "If the condition is temporary, the server SHOULD generate a Retry-After header field" (§15.5.14). Send it whenever you know the answer — a 503 without it forces every client into its own guess, which is how synchronized retry storms form.
 
 #### Ground truth: juniper-data's deliberate 501, not 503
 
@@ -3846,10 +3846,10 @@ intermediary cannot see it. **303 See Other** pointing at the existing resource,
 
 Notably, juniper-data *does* observe the distinction internally: the cache-hit branch records `cache=POST_CACHE_HIT` to Prometheus (`:129-133`) while the generation path records `cache=POST_CACHE_MISS` (`:181-185`). The information exists and is exported to operators; it is only withheld from the caller.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **How many distinct codes?** Few. RFC 9205 §4.6 says be generous with 200/400/500 and put fine-grained information in the body rather than minting a per-error code.
-- **404 or 403 for an unauthorised resource?** 404 when the resource's existence is itself confidential (§15.5.4 permits it), 403 otherwise — and be consistent, because an API that leaks existence through the 403/404 difference has an enumeration oracle.
+- **404 or 403 for an unauthorized resource?** 404 when the resource's existence is itself confidential (§15.5.4 permits it), 403 otherwise — and be consistent, because an API that leaks existence through the 403/404 difference has an enumeration oracle.
 - **202 or synchronous?** 202 the moment work outlives a sensible request timeout. juniper-data has no async job pattern at all — no 202, no job resource — and instead offloads blocking work per-request via `asyncio.to_thread`. That works until a generator outlives the client's socket timeout.
 - **Custom codes?** Never. RFC 9205 §4.6: "Applications MUST only use registered HTTP status codes."
 
@@ -3896,16 +3896,16 @@ can be sent if an XML request content contains well-formed (i.e., syntactically 
 **Background.** 422 originated in WebDAV — RFC 4918 §11.2 — describing XML request bodies that parsed but asked for something incoherent. For two decades it was formally a WebDAV extension code, which is why "422 isn't real HTTP" was a defensible objection. RFC 9110 Appendix B.3 ended that. Meanwhile frameworks picked sides — Rails and FastAPI return 422 for validation failures by default, Spring
 and ASP.NET Core lean 400 — so most engineers' intuitions were set by their framework rather than either RFC.
 
-**The 422 camp.** *Strengths:* 422's definition describes this situation almost word for word, it is now a core RFC 9110 code with general applicability, and it distinguishes "I could not parse your request" from "I parsed it and it asks for something impossible" — a distinction clients act on differently (fix your serialiser vs fix your data). Major frameworks already emit it, so a large body of
-client code handles it. *Weaknesses:* 422's sentence is framed around request *content* instructions, so stretching it to a bad query parameter or header extends its plain reading; some older intermediaries do not recognise it, though the §4.6 n00 fallback means they should degrade to 400 anyway. *Risks:* teams draw a fine 400/422 line no client branches on, spending review time on a distinction
+**The 422 camp.** *Strengths:* 422's definition describes this situation almost word for word, it is now a core RFC 9110 code with general applicability, and it distinguishes "I could not parse your request" from "I parsed it and it asks for something impossible" — a distinction clients act on differently (fix your serializer vs fix your data). Major frameworks already emit it, so a large body of
+client code handles it. *Weaknesses:* 422's sentence is framed around request *content* instructions, so stretching it to a bad query parameter or header extends its plain reading; some older intermediaries do not recognize it, though the §4.6 n00 fallback means they should degrade to 400 anyway. *Risks:* teams draw a fine 400/422 line no client branches on, spending review time on a distinction
 with no consumer. *Guardrails:* use 422 only when request content parsed successfully and its *instructions* were the problem, and document the rule once. Be aware that on FastAPI the body/non-body split is not free:
 `RequestValidationError` covers query, path, header, and cookie parameters too, so "keep 400 for anything wrong outside the body" requires registering a handler that inspects each error's `loc[0]` and re-maps the non-body ones. Leave that handler unwritten and the split is a documented intention the framework silently overrides.
 
 **The 400 camp.** *Strengths:* 400's definition is broad enough — "something that is perceived to be a client error" — and RFC 9205 §4.6 explicitly advises "making generous use of the general status codes (200, 400, and 500) when in doubt" while warning against one-to-one status/error mappings. Universal recognition, no intermediary surprises, and it forces the useful discipline of putting real
-detail in the body. *Weaknesses:* collapses a distinction that occasionally matters, and puts the API at odds with frameworks that emit 422 by default — producing an API that returns *both*, which is worse than either. *Risks:* if the body's error detail is thin, clients cannot tell a malformed payload from a rejected value at all. *Guardrails:* if you standardise on 400, override your framework's
+detail in the body. *Weaknesses:* collapses a distinction that occasionally matters, and puts the API at odds with frameworks that emit 422 by default — producing an API that returns *both*, which is worse than either. *Risks:* if the body's error detail is thin, clients cannot tell a malformed payload from a rejected value at all. *Guardrails:* if you standardize on 400, override your framework's
 default so nothing leaks 422, and make the body carry a machine-readable discriminator.
 
-**Recommendation** (labelled as such): pick one, apply it everywhere, and make the body carry the discrimination. If your stack already emits 422 — as FastAPI does — let it stand wherever it fires, which on FastAPI means *every* automatic validation failure: query, path, and header parameters as well as body fields. Hand-raise 400 only for
+**Recommendation** (labeled as such): pick one, apply it everywhere, and make the body carry the discrimination. If your stack already emits 422 — as FastAPI does — let it stand wherever it fires, which on FastAPI means *every* automatic validation failure: query, path, and header parameters as well as body fields. Hand-raise 400 only for
 failures the framework never sees, such as a malformed pagination cursor or a rejected combination of individually-valid parameters. Fighting the framework produces exactly the mixed surface both camps want to
 avoid. This primer follows that rule and states it once: II.7's over-cap `limit` and negative `offset` are 422, because that is what FastAPI already returns. juniper-data currently has the mixed surface without having chosen it: hand-raised parameter failures are 400 (`datasets.py:112`) while FastAPI's automatic body validation is 422, with two incompatible `detail` shapes between them. That inconsistency is a far larger practical problem than which code is "right".
 
@@ -3923,7 +3923,7 @@ and `Vary` handling.
 RFC 9110 §12 defines three patterns visible in the protocol: **proactive** (server selects from the client's stated preferences), **reactive** (server lists alternatives, client picks), and **request content** negotiation (server states, in a response, what it prefers in future requests — e.g. `Accept-Patch` from RFC 5789 §3.1).
 
 §12.1 is blunt about proactive negotiation's costs: it is "impossible for the server to accurately determine what might be 'best' for any given user"; describing capabilities on every request "can be both very inefficient ... and a potential risk to the user's privacy"; "It complicates the implementation of an origin server"; and "It limits the reusability of responses for shared caching". A user
-agent "cannot rely on proactive negotiation preferences being consistently honored." Reactive negotiation (§12.2) — 300 Multiple Choices, or a list of links — avoids those costs but needs a second round trip and has no standardised automatic-selection mechanism.
+agent "cannot rely on proactive negotiation preferences being consistently honored." Reactive negotiation (§12.2) — 300 Multiple Choices, or a list of links — avoids those costs but needs a second round trip and has no standardized automatic-selection mechanism.
 
 #### `Accept`, q-values, and how ranking actually works
 
@@ -3965,7 +3965,7 @@ not subject to content negotiation for that request header field."
 | Structured suffix | `application/problem+json`             | You need a distinct type but want generic JSON tooling to still apply |
 | Vendor tree       | `application/vnd.example.dataset+json` | You want the media type to carry versioning or schema identity        |
 
-The `+json` **structured syntax suffix** signals that a format is built on JSON, so a recipient can apply generic JSON processing when it does not need the specific semantics. The suffix is registered by RFC 6839, *Additional Media Type Structured Syntax Suffixes* (January 2013, updating RFC 3023), whose §3.1 is titled "The +json Structured Syntax Suffix". Note its category: RFC 6839 is **Informational**, not Standards Track — it registers suffixes, it does not standardise a media type.
+The `+json` **structured syntax suffix** signals that a format is built on JSON, so a recipient can apply generic JSON processing when it does not need the specific semantics. The suffix is registered by RFC 6839, *Additional Media Type Structured Syntax Suffixes* (January 2013, updating RFC 3023), whose §3.1 is titled "The +json Structured Syntax Suffix". Note its category: RFC 6839 is **Informational**, not Standards Track — it registers suffixes, it does not standardize a media type.
 Registration procedures for media types generally are BCP 13, which RFC 9110 §8.3.1 cites.
 
 The `vnd.` tree is where "media type versioning" lives — `application/vnd.example.dataset.v2+json`. It works and keeps the version out of the URL, at the cost that every client must set `Accept` correctly, every cache must `Vary` on it, and browsers and curl one-liners get the wrong thing by default. One warning on **parameters**: they are part of the type for matching purposes in `Accept` ranges
@@ -3979,7 +3979,7 @@ Settled, and frequently gotten wrong. [RFC 8259](https://www.rfc-editor.org/rfc/
 
 The reason is §8.1: "JSON text exchanged between systems that are not part of a closed ecosystem MUST be encoded using UTF-8." The encoding is fixed by the format, so a charset parameter has nothing to select. RFC 8259 also requires that implementations "MUST NOT add a byte order mark (U+FEFF) to the beginning of a networked-transmitted JSON text", while permitting parsers to ignore one.
 
-So `Content-Type: application/json; charset=utf-8` is harmless but meaningless, and `charset=iso-8859-1` is meaningless *and* wrong. Send `Content-Type: application/json`. This does **not** generalise: `text/html` and `text/plain` do have meaningful charset parameters, and RFC 9110 §8.3.1's own example is `text/html;charset=utf-8`.
+So `Content-Type: application/json; charset=utf-8` is harmless but meaningless, and `charset=iso-8859-1` is meaningless *and* wrong. Send `Content-Type: application/json`. This does **not** generalize: `text/html` and `text/plain` do have meaningful charset parameters, and RFC 9110 §8.3.1's own example is `text/html;charset=utf-8`.
 
 #### Compression, binary payloads, and range requests
 
@@ -4011,7 +4011,7 @@ return StreamingResponse(
 )
 ```
 
-The entire artifact is materialised into `artifact_bytes` before the response object exists. Wrapping it in `BytesIO` means the ASGI layer sends it in chunks, which bounds the *socket buffer*, not process memory. Peak memory is the full artifact, per concurrent request — fine for artifacts of known modest size, but calling it "streaming" invites the assumption that it is safe for arbitrarily large
+The entire artifact is materialized into `artifact_bytes` before the response object exists. Wrapping it in `BytesIO` means the ASGI layer sends it in chunks, which bounds the *socket buffer*, not process memory. Peak memory is the full artifact, per concurrent request — fine for artifacts of known modest size, but calling it "streaming" invites the assumption that it is safe for arbitrarily large
 ones, and it is not.
 
 Two smaller notes on the same four lines. `application/octet-stream` is the maximally generic type; RFC 9110 §8.3 names it as the *fallback* a recipient may assume when no `Content-Type` is present. NPZ is a ZIP container, so `application/zip` would have been strictly more informative — and juniper-data already uses exactly that on its other binary endpoint (`datasets.py:584`), making the
@@ -4032,9 +4032,9 @@ with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_STORED, allowZip64=T
 The mechanism: a ZIP local file header precedes each entry's data and contains that entry's compressed size. With `ZIP_DEFLATED` the compressed size is unknown until compression finishes, so `zipfile` writes a placeholder and seeks backwards to patch it. Once a chunk has been yielded to the ASGI transport it is gone — there is nothing to seek back into. With `ZIP_STORED` the stored size equals the
 input size and is known before the header is written, so no back-patching is needed and each entry can be emitted and released. The generator drains a `_ChunkBuffer` after each entry (`:573-576`), keeping peak memory at one NPZ rather than the whole export.
 
-That is a genuine, load-bearing tradeoff — no compression in exchange for bounded memory — and the comment at `:564-566` records it, which is why a future contributor "optimising" the export to `ZIP_DEFLATED` will hopefully stop first. It is also the counterexample to the artifact endpoint: same response class, entirely different memory profile, and only the code tells you which is which.
+That is a genuine, load-bearing tradeoff — no compression in exchange for bounded memory — and the comment at `:564-566` records it, which is why a future contributor "optimizing" the export to `ZIP_DEFLATED` will hopefully stop first. It is also the counterexample to the artifact endpoint: same response class, entirely different memory profile, and only the code tells you which is which.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Negotiate at all?** Only if you genuinely serve more than one representation. One format plus a documented `Content-Type` is simpler and honest — and if you do negotiate, `Vary` is not optional.
 - **Vendor media type or plain `application/json`?** Vendor types when the media type carries versioning or schema identity and clients are all first-party; plain JSON when curl-ability and generic tooling matter more.
@@ -4047,7 +4047,7 @@ That is a genuine, load-bearing tradeoff — no compression in exchange for boun
 | Choice                     | Gains                                                        | Costs                                                                                                                 |
 |----------------------------|--------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
 | Proactive negotiation      | One URI per resource; preferred form on the first round trip | Complicates the origin server; "limits the reusability of responses for shared caching" (§12.1); needs correct `Vary` |
-| Reactive negotiation       | Cache-friendly; no per-request preference parsing            | Extra round trip; no standardised automatic selection (§12.2)                                                         |
+| Reactive negotiation       | Cache-friendly; no per-request preference parsing            | Extra round trip; no standardized automatic selection (§12.2)                                                         |
 | One format, no negotiation | Simplest possible; nothing to get wrong                      | Adding a second format later becomes a breaking change or a new URI                                                   |
 | `ZIP_STORED` streaming     | Bounded memory regardless of export size                     | No compression — larger transfer                                                                                      |
 | `ZIP_DEFLATED` buffered    | Smaller transfer                                             | Whole archive in memory; OOM risk scales with request size                                                            |
@@ -4112,7 +4112,7 @@ observable in the content of a 200 (OK) response to GET"; a weak one "might not 
 representation data". The decisive test, same section: a validator is weak if shared by two or more representations of
 a resource at the same time, *unless* those representations have identical representation data. `W/` is a declaration,
 not a hint — §8.8.3 makes an entity tag strong by default and requires the origin to **MUST** prefix `W/`
-(case-sensitive, `weak = %s"W/"`) when generation falls short. Mislabelling has teeth, because the comparison function
+(case-sensitive, `weak = %s"W/"`) when generation falls short. Mislabeling has teeth, because the comparison function
 differs by field:
 
 | Field             | Comparison function | Source           |
@@ -4170,7 +4170,7 @@ resource, letting a shared cache freshen the wrong variant.
 
 juniper-data's tag update (`juniper_data/api/routes/datasets.py:766-795`) is a read-modify-write across two thread
 offloads: `store.get_meta` at `:785`, set arithmetic at `:789-792`, `store.update_meta` at `:794`.
-`LocalFSDatasetStore.update_meta` (`juniper_data/storage/local_fs.py:262-298`) serialises the whole `DatasetMeta` and
+`LocalFSDatasetStore.update_meta` (`juniper_data/storage/local_fs.py:262-298`) serializes the whole `DatasetMeta` and
 atomically replaces the file — last writer wins, whole document, no version check. No lock spans the pair. **[Corrected: E.2](#e2-conditional-tag-writes)**
 
 ```text
@@ -4225,7 +4225,7 @@ a validation request is received**." (Emphasis added.) Hashing per response make
 Precompute at write time and store it.
 
 juniper-data already does the hard half. `compute_checksum` (`juniper_data/core/artifacts.py:50-63`) is a SHA-256
-digest over the NPZ serialisation, and `arrays_to_bytes` (`:33-47`) sorts the array keys first (`:44`, "Ensure a
+digest over the NPZ serialization, and `arrays_to_bytes` (`:33-47`) sorts the array keys first (`:44`, "Ensure a
 stable serialization order") so it is stable across processes. The create path calls it once
 (`routes/datasets.py:192`) and stores it on `DatasetMeta.checksum` (`:230`; field at `core/models.py:71`), on an
 artifact that is immutable and content-addressed — `generate_dataset_id` (`core/dataset_id.py:23-61`) hashes canonical
@@ -4244,7 +4244,7 @@ intermediary to serve one caller's artifact to the next for a year. (The `immuta
 local spec cache; §13.2.1 references it as instructing caches "to forgo forwarding conditional requests when they hold
 a fresh response", but treat its own semantics as unverified.) **[Corrected: E.1](#e1-artifact-validator)**
 
-A trap sits on the neighbouring endpoint. `GET /v1/datasets/{id}` returns a `DatasetMeta` including `last_accessed_at`
+A trap sits on the neighboring endpoint. `GET /v1/datasets/{id}` returns a `DatasetMeta` including `last_accessed_at`
 and `access_count` (`core/models.py:84-85`), and the handler schedules `record_access` on every call — so a strong
 ETag hashed over *that* body would change on every GET and never hit, while the artifact endpoint's would work
 perfectly. The validator must cover the representation, and here read access is part of it. Either exclude read
@@ -4276,9 +4276,9 @@ across two separate `asyncio.to_thread` hops with nothing held between them. `re
 (`storage/base.py:217-222`) then performs its own read-modify-write of the same `DatasetMeta` on every GET, under a
 per-process `_version_lock` the tag path never takes. Adding an `If-Match` check to the top of that handler would buy a
 correct 412 and change nothing about the race — a writer landing between the two hops still wins silently, and a
-second process is not serialised at all. The storage layer is what would have to change first. **[Corrected: E.2](#e2-conditional-tag-writes)**
+second process is not serialized at all. The storage layer is what would have to change first. **[Corrected: E.2](#e2-conditional-tag-writes)**
 
-#### Judgement Calls
+#### Judgment Calls
 
 - Immutable content-addressed resource: `ETag` is nearly free. Hot per-request aggregate: it costs a hash on every
   response and saves nothing.
@@ -4327,7 +4327,7 @@ second process is not serialised at all. The storage layer is what would have to
 
 **The controversy.** Accept unconditional mutations with last-writer-wins semantics, or reject them with 428? RFC 6585
 defines the status and takes no position; real APIs split. **The camps:** *mandatory-precondition* (unsafe methods on
-mutable resources must carry `If-Match`) versus *optional-precondition* (honour it when present, accept the request
+mutable resources must carry `If-Match`) versus *optional-precondition* (honor it when present, accept the request
 when absent).
 
 **Background.** The split tracks who the caller is. Conditional requests were designed for browsers and authoring
@@ -4339,7 +4339,7 @@ write atomic*; the failure is loud and at integration time; each client author c
 can still change their design. A replayed `PATCH` carrying a spent tag is rejected, so retries cannot double-apply.
 
 **Mandatory — weaknesses.** A breaking change on existing endpoints, an extra round trip for callers not already
-holding a validator, and awkwardness for commutative operations where serialising writers buys nothing. Every write
+holding a validator, and awkwardness for commutative operations where serializing writers buys nothing. Every write
 path must maintain the validator, migrations included.
 
 **Mandatory — risks.** Under contention a naive retry loop turns a lost update into a retry storm — data correct,
@@ -4362,10 +4362,10 @@ those are not the same sentence.
 **Optional — guardrails.** Make unconditional writes *observable* — count them, log them at WARN with the caller
 identity, publish the number. "83% of writes here are unconditional" is the argument that funds the mandatory version.
 
-**Recommendation** (labelled as such): for new mutating endpoints on shared resources, require the precondition and
+**Recommendation** (labeled as such): for new mutating endpoints on shared resources, require the precondition and
 return 428 — one documented round trip, paid once per client author, against a failure that is silent and permanent.
-Do not retrofit; instrument first, honour `If-Match` when sent, and let the measured unconditional-write rate justify
-a versioned migration. For genuinely commutative operations, redesign the operation rather than serialising it.
+Do not retrofit; instrument first, honor `If-Match` when sent, and let the measured unconditional-write rate justify
+a versioned migration. For genuinely commutative operations, redesign the operation rather than serializing it.
 
 ---
 
@@ -4406,7 +4406,7 @@ class Store:
 
 Every request globs the directory, sorts it, and discards all but `limit` entries — O(N log N) per page whether the
 offset is 0 or 10 000. `/filter` is worse in kind: `filter_datasets` (`juniper_data/storage/base.py:314-378`)
-materialises every dataset's metadata, evaluates ten predicates per row in Python (`:351-374`), sorts the survivors
+materializes every dataset's metadata, evaluates ten predicates per row in Python (`:351-374`), sorts the survivors
 (`:376`), then slices (`:378`).
 
 **Item drift.** This one corrupts results. The window is defined by *position*, and positions shift when the set
@@ -4458,7 +4458,7 @@ must fail loudly with a distinct 400, never restart silently from page one.
 #### Total counts
 
 A total requires evaluating the filter over the entire population. juniper-data's `/filter` returns an exact `total`
-(`base.py:377`, `core/models.py:151`) and pays by materialising and testing every dataset on every page request — the
+(`base.py:377`, `core/models.py:151`) and pays by materializing and testing every dataset on every page request — the
 count is the dominant cost, recomputed identically for page 1 and page 40. The compromises, in increasing order of
 honesty: **omit it** (fetch `limit + 1`, report `has_more` — sufficient for load-more UIs and every batch consumer);
 **approximate it** and *name* it `total_approx`; **cap it** and report `total_is_lower_bound`; or **make it opt-in**
@@ -4470,7 +4470,7 @@ stale, and documented as neither.
 Unstable sort plus pagination equals duplicates, and it looks like a sorting bug while being a pagination bug: if the
 sort key has ties and the tie order is not deterministic, two adjacent-page requests can order the tied group
 differently, so a row appears in the tail of page 1 under one ordering and the head of page 2 under another while its
-neighbour appears in neither.
+neighbor appears in neither.
 
 juniper-data's `/filter` sorts `created_at` alone (`base.py:376`) with no tiebreaker. Python's `list.sort` is stable,
 so ties preserve *input* order — but the input comes from `LocalFSDatasetStore.list_all_metadata`
@@ -4484,11 +4484,11 @@ bug; `ORDER BY created_at DESC, id DESC` is a contract.
 
 Filter designs sit on a spectrum: fixed typed parameters (`?generator=spiral&min_samples=1000`); structured field
 operators (`?created_at[gte]=...`); or a query language (RSQL, OData `$filter`, a bespoke DSL). The risk in the third
-is not primarily SQL injection — a competent implementation parameterises — but *resource* injection: an expressive
-language lets an unauthenticated caller compose a predicate that is legal, correctly parameterised, and
+is not primarily SQL injection — a competent implementation parameterizes — but *resource* injection: an expressive
+language lets an unauthenticated caller compose a predicate that is legal, correctly parameterized, and
 computationally ruinous. A filter over an unindexed column forces a sequential scan; a leading-wildcard `LIKE` defeats
 every index; nested `OR` defeats the planner. Mitigate with an allowlist of filterable fields, an allowlist of
-operators per field, bounds on depth and term count, and a statement timeout — not with input sanitisation.
+operators per field, bounds on depth and term count, and a statement timeout — not with input sanitization.
 juniper-data sits firmly at the first: ten hand-written comparisons over typed fields (`base.py:351-374`), each a
 validated `Query(...)`, so there is no expression language and no injection surface; the cost of that safety is the
 O(N) scan.
@@ -4500,7 +4500,7 @@ response shapes your schema must describe and interact badly with caching, since
 representation; prefer distinct representations — a summary resource and a full one — when the useful field sets are
 few.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - Machine consumers, exports, anything over a few thousand rows: cursor. Human admin UI over a small, slow-changing
   set: offset is fine.
@@ -4523,7 +4523,7 @@ few.
 - Return an envelope carrying the next-page token, and emit `Link` headers as well.
 - Cap `limit` server-side and *reject* over-cap values — silent clamping makes a client's "give me 10 000" look like
   it worked.
-- Keep expensive totals out of the default response; sign cursors and reject unrecognised ones.
+- Keep expensive totals out of the default response; sign cursors and reject unrecognized ones.
 - Document drift semantics: "rows created during iteration may or may not appear; no row is returned twice" is a
   contract. Silence is not.
 
@@ -4599,9 +4599,9 @@ juniper-data is the live example, with a bare array and a full envelope in one r
 **Envelope — guardrails.** Define exactly one envelope and apply it to every collection, including the ones that
 "obviously don't need it yet". Fix the item key name and never deviate. Emit `Link` headers as well.
 
-**Recommendation** (labelled as such): use an envelope, consistently, and emit `Link` headers in addition. The
+**Recommendation** (labeled as such): use an envelope, consistently, and emit `Link` headers in addition. The
 decisive argument is evolution, not elegance — the envelope's additive extension path is the one that does not cost a
-version bump. If you have already shipped bare arrays, do not churn existing endpoints; standardise new ones and
+version bump. If you have already shipped bare arrays, do not churn existing endpoints; standardize new ones and
 converge at the next major version.
 
 ---
@@ -4642,7 +4642,7 @@ The media type is **`application/problem+json`** (§3); Appendix B defines `appl
 |------------|-----------------------|-----------------------------------------------------------------------------------------------------------------------|
 | `type`     | string, URI reference | Identifies the problem type. Consumers **MUST** use it as the primary identifier. Default when absent: `about:blank`. |
 | `status`   | number                | The status the origin generated. **Advisory only**; generators MUST use the same code in the real response.           |
-| `title`    | string                | Short human-readable summary of the *type*. **SHOULD NOT** change between occurrences except for localisation.        |
+| `title`    | string                | Short human-readable summary of the *type*. **SHOULD NOT** change between occurrences except for localization.        |
 | `detail`   | string                | Human-readable explanation of *this occurrence*.                                                                      |
 | `instance` | string, URI reference | Identifies the specific occurrence.                                                                                   |
 
@@ -4656,16 +4656,16 @@ extensions are more suitable and less error-prone ways to obtain such informatio
 real status** — §5 warns the duplication is "bringing the possibility of disagreement", that "their relative precedence is
 not clear", and that generic HTTP software uses the real code.
 
-**Extension members** (§3.2) carry machine-readable per-occurrence data, and clients **MUST ignore** unrecognised
+**Extension members** (§3.2) carry machine-readable per-occurrence data, and clients **MUST ignore** unrecognized
 ones, which is what makes the format evolvable. §4 recommends extension names start with a letter, use only
-`ALPHA / DIGIT / "_"` (so they survive XML serialisation), and be three characters or longer; defining a new type
+`ALPHA / DIGIT / "_"` (so they survive XML serialization), and be three characters or longer; defining a new type
 requires documenting a type URI, a short title, and the status code it is used with. The URI **SHOULD** resolve to
 HTML documentation, but §3.1.1 says consumers **SHOULD NOT** automatically dereference it outside developer tooling —
 it is an identifier that happens to be resolvable, not a fetch instruction.
 
 #### Why a URI rather than an error code string
 
-The case for a URI is namespacing. Error codes live in a flat global namespace, and every organisation independently
+The case for a URI is namespacing. Error codes live in a flat global namespace, and every organization independently
 mints `INVALID_REQUEST` and `NOT_FOUND`; the moment two systems' errors flow through one gateway or SDK, the codes
 collide with no way to disambiguate. A URI under a domain you control cannot, it is self-documenting when resolvable,
 and §4.2's IANA registry exists so common problems get identical identifiers across APIs.
@@ -4684,7 +4684,7 @@ A usable taxonomy has three levels, and confusing them is the usual failure: **H
 software; **problem type / code** for the client's branching logic; **`detail`** for humans. Rules that keep level 2
 stable: codes are append-only (retire, never repurpose); codes are independent of status (`insufficient-quota` may
 move 403 → 402 without changing a client branch); one code per distinguishable client *action*, since a code that
-cannot be acted on differently from its neighbour is noise; and codes documented in the same artifact as the endpoints
+cannot be acted on differently from its neighbor is noise; and codes documented in the same artifact as the endpoints
 (II.10).
 
 Validation is where a flat error is insufficient, and RFC 9457 §3 works exactly this case with an extension member: an
@@ -4695,13 +4695,13 @@ most relevant or urgent problem be represented", and warns that generic "batch" 
 HTTP semantics".
 
 Three signals must be explicit rather than inferred. **i18n**: §1 says human-readable strings can be negotiated with
-`Accept-Language` (RFC 9110 §12.5.4) and §3.1.3 permits `title` to vary for localisation; localise `title` and
+`Accept-Language` (RFC 9110 §12.5.4) and §3.1.3 permits `title` to vary for localization; localize `title` and
 `detail`, never `type` or a code, and always emit `Content-Language`. **Correlation**: every error carries the
 identifier tying it to the server log — `instance` (§3.1.5) when it is a URI, else a `request_id` extension — and the
 same value belongs in a response header (so it survives an unparseable body) and in the log line. **Retryability**:
 use `Retry-After` (RFC 9110 §10.2.3, an `HTTP-date` or `delay-seconds`; RFC 6585 §4 uses it with 429; RFC 9457 §4
 notes a problem type **MAY** specify its use), plus an explicit extension member where the status is ambiguous — a 500
-from a deterministic serialisation bug is not retryable, one from a dropped database connection is.
+from a deterministic serialization bug is not retryable, one from a dropped database connection is.
 
 #### What must never appear in an error body
 
@@ -4746,7 +4746,7 @@ and FastAPI's built-in 422 runs unchanged. Meanwhile `pydantic.ValidationError` 
 is why the generator-parameter failure at `routes/datasets.py:105-112` is caught by the route's own
 `except (ValueError, ValidationError)` and emerges as a 400 string.
 
-**Redaction on one branch and not its neighbour.** The batch-create loop has two handlers ten lines apart.
+**Redaction on one branch and not its neighbor.** The batch-create loop has two handlers ten lines apart.
 `routes/datasets.py:423-431` catches `HTTPException` and puts `e.detail` into the per-item `error` field **verbatim**;
 `routes/datasets.py:433-447` catches everything else, mints a 12-hex correlation id, logs the traceback, and returns
 only `f"Dataset creation failed (ref: {error_id})"` — rationale stated in-comment: "ERR-08: do not surface raw
@@ -4788,7 +4788,7 @@ juniper-data takes the second with one flaw. `batch_create_datasets` (`routes/da
 still answers **201 Created**, and a client checking `response.ok` and moving on has lost fifty datasets. The per-item
 envelope is right; the status must stop claiming creation.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Adopt problem+json or keep a house format?** With clients in the field, converting is breaking — content-negotiate
   (§4 allows adding it to an existing API via `Accept`). New APIs should just use it.
@@ -4796,7 +4796,7 @@ envelope is right; the status must stop claiming creation.
   forces string parsing.
 - **How much detail?** The line is whether it is *actionable by the caller*. "Install this extra" is; "IntegrityError
   at line 402" is not.
-- **Localise?** Only with a real translation pipeline. A half-localised API is worse than English.
+- **Localize?** Only with a real translation pipeline. A half-localized API is worse than English.
 
 #### Tradeoffs
 
@@ -4831,7 +4831,7 @@ envelope is right; the status must stop claiming creation.
 #### Error Handling
 
 How the error system itself fails, in three parts. **The handler that raises**: error construction must be total — no
-database lookups, no template loading, no network call for a message catalogue. **The unhandled-exception net**: every
+database lookups, no template loading, no network call for a message catalog. **The unhandled-exception net**: every
 API needs a final handler converting anything unexpected into a generic 500 with a correlation id; juniper-data has
 one (`api/app.py:160-166`) but no matching net for validation errors, which is why the second `detail` shape leaks
 through. **Errors raised outside the framework's reach**: middleware-produced responses bypass application exception
@@ -4851,7 +4851,7 @@ resolvable, let a registry emerge — which works when identifiers are read by t
 Error codes are read by application code in a `match` statement and written in a hurry; the ergonomics genuinely
 differ.
 
-**URI-primary — strengths.** No collisions across organisations, gateways, or aggregators; self-documenting when
+**URI-primary — strengths.** No collisions across organizations, gateways, or aggregators; self-documenting when
 resolvable; it supports the §4.2 registry, the only path to a generic client that handles "out of credit" identically
 everywhere; and it enforces documentation discipline.
 
@@ -4882,8 +4882,8 @@ parsing `detail`.
 the code derived. Namespace the code with an owner segment from day one, and lint that every code maps to exactly one
 URI and vice versa.
 
-**Recommendation** (labelled as such): emit both and say which wins. Make `type` an absolute `https` URI under an
-API-owned path — the identifier that survives merges, gateways, and the next reorganisation — and carry a short flat
+**Recommendation** (labeled as such): emit both and say which wins. Make `type` an absolute `https` URI under an
+API-owned path — the identifier that survives merges, gateways, and the next reorganization — and carry a short flat
 `code` extension for the ergonomics your clients will otherwise invent themselves. Document the URI as normative. The
 redundancy costs a few bytes per error and buys the option of consolidating later, which the code-only design
 forecloses.
@@ -4963,7 +4963,7 @@ convention, and its adoption owes more to the pagination, sparse-fieldset, and e
 #### Where hypermedia pays, and why pagination links won
 
 Three cases share one property: the available next steps depend on server state the client cannot compute. **Workflow
-resources** — an order that is `pending` can be cancelled, one that is `shipped` cannot, and encoding that client-side
+resources** — an order that is `pending` can be canceled, one that is `shipped` cannot, and encoding that client-side
 gives one state machine two owners that will diverge. **Long-running operations** — a 202 returning a `Location` or
 status link is hypermedia everyone adopts without naming it. **Pagination.** The common thread: hypermedia pays when a
 link's *presence* carries information, not merely its value; a link always present and always the same shape is a URL
@@ -4978,7 +4978,7 @@ more pages, one `if` replacing an error-prone calculation over `total` and `offs
 ignore the header, fall back to offset parameters — so nothing forced adoption and adoption happened. The general
 lesson: hypermedia succeeds where following the link is *easier* than not following it.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Is the link's presence informative?** If every link is always present, you added payload and removed nothing.
 - **Who writes the client?** Your team, generated from your schema: the decoupling argument is weak. Thousands of
@@ -5056,7 +5056,7 @@ link relation type to identify a URL for a resource that implements the new func
 for backwards-incompatible change.
 
 **Hypermedia — weaknesses.** A link-following client needs a state machine, relation handling, and missing-relation
-error paths, versus a generated client that calls a method. No generic client ecosystem materialised in thirty years.
+error paths, versus a generated client that calls a method. No generic client ecosystem materialized in thirty years.
 OpenAPI, codegen, mocks, and contract testing model operations and paths, not link graphs. Payload bloat is real where
 per-item `_links` exceed the data. And it does not remove versioning: relation types, media types, and field semantics
 still change.
@@ -5088,7 +5088,7 @@ currently permitted operations (an `allowed_actions` array, or `Allow` on `OPTIO
 that recovers most of the state-machine benefit cheaply. Emit pagination and async-status links regardless, and never
 *promise* URL stability beyond the documented version.
 
-**Recommendation** (labelled as such): adopt hypermedia selectively, where a link's presence carries information the
+**Recommendation** (labeled as such): adopt hypermedia selectively, where a link's presence carries information the
 client cannot compute — pagination cursors, long-running-operation status, state-dependent actions. Do not adopt a
 full hypermedia format for a single-deployment API consumed by generated clients; the tooling cost is real and the
 decoupling benefit stays theoretical until you have actually moved a resource. Do adopt it where there are many
@@ -5143,7 +5143,7 @@ write annotated handlers; the framework derives the document.
 | Typical failure  | Describes an API nobody built         | Describes only what the framework can see  |
 | Enforcement      | Needs runtime validation to bind them | Needs review discipline to catch omissions |
 
-The asymmetry worth internalising: design-first's failure is *visible* (someone reads the spec and it is wrong) while
+The asymmetry worth internalizing: design-first's failure is *visible* (someone reads the spec and it is wrong) while
 code-first's is *invisible* (the spec is internally consistent and silently incomplete). An incomplete spec passes
 every linter, renders beautifully, and generates a client that compiles.
 
@@ -5192,7 +5192,7 @@ plus app-level 400 and 500 handlers — none appear in the schema. A consumer ge
 the declared success code and FastAPI's automatic 422, and nothing else. The endpoint most in need of documentation is
 the most absent: the deliberate 501 for a missing optional dependency (`routes/datasets.py:165-168`), whose entire
 purpose is to be actionably distinguishable from a 500, does not exist as far as the schema is concerned. The same
-grep shows no `summary=`, no `servers=`, no `operation_id=`, and no tag descriptions. FastAPI synthesises a `summary`
+grep shows no `summary=`, no `servers=`, no `operation_id=`, and no tag descriptions. FastAPI synthesizes a `summary`
 from the function name, so the rendered docs are not blank — they carry derived text that changes on rename, alongside
 an `operationId` that changes with it.
 
@@ -5218,7 +5218,7 @@ together they mean the generated document describes an API that does not exist a
 individually small — a shared `responses=COMMON_ERRORS` dict on each operation, auth expressed as a dependency,
 explicit `operation_id=` values, and `openapi_url` decoupled from `docs_url`.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Design-first or code-first?** Multiple independent consumers, or a spec that is itself a deliverable:
   design-first. One team owning both ends: code-first plus a linter.
@@ -5278,7 +5278,7 @@ since Swagger 2.0 and neither side has won, which is itself evidence the answer 
 code is not a contract but a report) versus *code-first* (the description must match the running system, and the only
 guarantee of that is deriving it from the running system).
 
-**Background.** Design-first came from organisations where the API crosses a team or company boundary and consumers
+**Background.** Design-first came from organizations where the API crosses a team or company boundary and consumers
 must start before the provider ships — the mock-server workflow is its killer feature. Code-first came from framework
 generation making accurate derivation nearly free, which removed the historical argument that hand-maintained docs
 always rot.
@@ -5294,7 +5294,7 @@ or abandoning them.
 
 **Design-first — risks.** Doc-rot: the implementation diverges under delivery pressure and the spec becomes an
 aspirational document new consumers trust — worse than no spec, because it is confidently wrong. Secondarily,
-design-by-committee produces a spec optimised for the review meeting.
+design-by-committee produces a spec optimized for the review meeting.
 
 **Design-first — guardrails.** Enforce conformance at runtime — a gateway or middleware validating against the spec —
 so divergence is a test failure, not a discovery. Keep the spec in the same repository and pull request as the
@@ -5318,7 +5318,7 @@ failure into a visible one. Lint for the fields the framework cannot infer, expr
 appears, set `operationId` explicitly, and publish the spec from a secured environment so it can be checked against
 reality.
 
-**Recommendation** (labelled as such): code-first plus a committed, diffed, linted artifact is the better default for
+**Recommendation** (labeled as such): code-first plus a committed, diffed, linted artifact is the better default for
 a single team owning both ends, because it eliminates the drift class that is hardest to detect and reduces the
 remainder to a lint rule. Choose design-first when consumers are independent — different teams, different companies,
 or multiple implementations of one description — where the mock-server workflow and pre-implementation review are
@@ -6174,7 +6174,7 @@ problems three different ways, and because the two shared packages (`juniper-ser
 `juniper-observability`) took opposite positions on the most consequential decision in package design:
 what a bare `import` costs.
 
-#### Judgement Calls
+#### Judgment Calls
 
 The recurring question is how much of your freedom to trade for your callers' stability. Every
 mechanism below buys the caller something and costs the author something; no setting of those dials is
@@ -6216,7 +6216,7 @@ forgotten until someone measures a CLI taking 400 ms to print `--help`.
 Python's boundary markers, precisely. **The leading underscore** — `_name`, `self._attr`,
 `_module.py` — means "not part of the contract". Nothing enforces it; `from pkg._internal import X`
 works. Its teeth are that linters flag it and that you may break such a consumer without a major bump.
-**`__all__`** controls exactly one language behaviour: which names `from pkg import *` binds. It is
+**`__all__`** controls exactly one language behavior: which names `from pkg import *` binds. It is
 also read by documentation generators, by linters deciding whether a re-export is "unused", and by
 static analysis wanting your intended surface. It does not restrict `import`, hide anything, or affect
 `getattr`.
@@ -6334,7 +6334,7 @@ traceback pointing at your package — the best possible diagnostic — but fail
 who was never going to touch that path. A function-body guard always imports, at the price of
 deferring the error to where the traceback is less obvious and the failure may be in production.
 
-#### The Centrepiece: Two Opposite Strategies, Measured
+#### The Centerpiece: Two Opposite Strategies, Measured
 
 `juniper-service-core` 0.5.1 and `juniper-observability` 0.4.0 share a repository, an author, and a
 release cadence, and chose opposite strategies.
@@ -6392,7 +6392,7 @@ Touching one lazy name pays the deferred cost: after `_ = m.SettingsBase`, `pyda
 (`juniper-service-core/pyproject.toml:24-38`) are absent from a bare import, `numpy` included — its
 deferral explained in-line at `pyproject.toml:33-36`.
 
-Both are defensible; they optimise different things. `juniper-service-core` is a framework substrate
+Both are defensible; they optimize different things. `juniper-service-core` is a framework substrate
 that many consumers import, some only for `__version__` or the stdlib-only launcher, and its
 `--no-deps` check is a real release gate. `juniper-observability` is a middleware kit whose every
 consumer immediately instantiates a Starlette middleware or a Pydantic model, so deferring `pydantic`
@@ -6404,7 +6404,7 @@ block are three parallel lists with no test asserting they agree; a typo in `_LA
 `__all__` means `__file__`, `__doc__`, and `__name__` vanish from the REPL listing — honest about the
 public surface, less honest about the module.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Must a bare import be dependency-free?** Only if something depends on that property.
   `juniper-service-core` has one: a publish step that installs with `--no-deps` and imports. Without a
@@ -6429,7 +6429,7 @@ public surface, less honest about the module.
   else; a package where nothing is underscored has not decided anything.
 - Keep module bodies to definitions; expose a factory when something must be built.
 - Going lazy? Keep a `TYPE_CHECKING` block — but for the right reason. Checkers do not break without
-  it: mypy 2.1.0 honours a module-level `__getattr__` and resolves every name through it, to `Any`. On
+  it: mypy 2.1.0 honors a module-level `__getattr__` and resolves every name through it, to `Any`. On
   a lazy package with no such block, `--strict` passes on `from lazypkg import Widget, Wodget`, reveals
   both as `Any`, and flags neither the misspelling nor a wrong-typed call on the result. What you lose
   is precision and typo detection, not resolution. The block also feeds the analyses that genuinely
@@ -6689,8 +6689,8 @@ Where a constructor *is* the API, the question is how much it validates, and the
 on the same input. **Fail fast**: `juniper_recurrence_client/client.py:183-184` raises
 `JuniperRecurrenceConfigurationError` when the parsed `base_url` has no netloc, reasoning at
 `:175-177` — a hostless URL "would otherwise normalize to a broken, hostless URL and fail opaquely on
-the first request". **Silently normalise**: `juniper_data_client/client.py:180-201` performs the same
-parse, strips a trailing `/` and a `/v1` suffix, validates nothing. **Barely normalise**:
+the first request". **Silently normalize**: `juniper_data_client/client.py:180-201` performs the same
+parse, strips a trailing `/` and a `/v1` suffix, validates nothing. **Barely normalize**:
 `juniper_cascor_client/client.py:82-83` is `self.base_url = base_url.rstrip("/")` followed by
 `self.api_url = f"{self.base_url}{API_VERSION_PATH}"`, with `API_VERSION_PATH = "/v1"`
 (`juniper_cascor_client/constants.py:24`). No `/v1`-suffix strip, so a caller passing the API root
@@ -6726,23 +6726,23 @@ class FloorViolation(NamedTuple):
 
 A caller writes `v.installed`, not `v[2]`, and adding a field renumbers nothing.
 
-#### Judgement Calls
+#### Judgment Calls
 
-- **Where does `*` go?** Parameters a reader would recognise unlabelled may be positional; everything
+- **Where does `*` go?** Parameters a reader would recognize unlabeled may be positional; everything
   else, and every boolean, keyword-only. The *default* is genuinely contested — the Controversy block
   at the end of this section argues both positions and the retrofit trap that makes the choice
   one-way.
 - **Is a boolean the right parameter at all?** `persist=True`/`False` is often better as two
   functions, or an enum, when the paths differ in more than one branch.
-- **Fail fast or normalise?** Fail fast when the input can be *proven* wrong locally, as a hostless
-  URL can. Normalise only where the transformation is unambiguous.
+- **Fail fast or normalize?** Fail fast when the input can be *proven* wrong locally, as a hostless
+  URL can. Normalize only where the transformation is unambiguous.
 
 #### Tradeoffs
 
 | Decision                | Buys                                                 | Costs                                                     |
 |-------------------------|------------------------------------------------------|-----------------------------------------------------------|
 | Keyword-only everything | Free reordering and additions; readable call sites   | No shorthand even for the obvious argument                |
-| Positional-friendly     | Matches the stdlib; shorter for recognised arguments | Order permanent from release one; booleans get misordered |
+| Positional-friendly     | Matches the stdlib; shorter for recognized arguments | Order permanent from release one; booleans get misordered |
 | `**kwargs` passthrough  | Forward-compatibility with an evolving server        | All static checking, completion, and typo detection       |
 | Fail-fast constructor   | Errors at the configuration site, with the bad value | Rejects inputs a lenient version would coerce             |
 | `NamedTuple` returns    | Named access; additive evolution                     | One more exported type to version                         |
@@ -6782,7 +6782,7 @@ produce visibly different signatures for the same job, and this ecosystem contai
 **The camps.** *Keyword-only by default* holds that parameter order is an accident of authoring that
 should never have become a contract, and that one character buys permanent freedom to add, reorder,
 and deprecate. *Positional-friendly* holds that the standard library's shape — `open(path)`,
-`json.dumps(obj)`, `Session.request(method, url)` — is the shape readers have internalised, that
+`json.dumps(obj)`, `Session.request(method, url)` — is the shape readers have internalized, that
 `client.get(url=url)` is noise at the call site, and that the evolution freedom is being bought for
 functions that will never spend it.
 
@@ -6826,7 +6826,7 @@ back rename freedom there. Run a type checker in CI against a consumer-shaped pr
 a renamed keyword-only parameter is an error rather than a downstream bug report.
 
 **Positional-friendly — strengths.** It matches what readers expect and what the stdlib does, and it is
-shorter wherever the meaning is obvious unlabelled: `create_dataset("spiral", {"seed": 42})` genuinely
+shorter wherever the meaning is obvious unlabeled: `create_dataset("spiral", {"seed": 42})` genuinely
 reads better than the keyword form. Combined with `/`, it is also the only style that leaves a
 parameter free to be renamed later.
 
@@ -6852,10 +6852,10 @@ The compatible ways out are a deprecation cycle designed in advance, or living w
 **Positional-friendly — guardrails.** Put `*` before the first *optional* parameter even when the
 leading required ones stay positional — the hybrid, not the extreme.
 `juniper_service_core/workers/coordinator.py:136-144` is the shape: `registry` and `protocol`
-positional because a reader recognises them, `*` before the three tunables.
+positional because a reader recognizes them, `*` before the three tunables.
 
 **Recommendation** (as a recommendation): adopt that hybrid rather than either extreme. Leading
-arguments a reader recognises unlabelled may stay positional — mark them `/` if you want to keep the
+arguments a reader recognizes unlabeled may stay positional — mark them `/` if you want to keep the
 freedom to rename them; everything optional goes after `*`. It is what `create_app`
 (`juniper_service_core/app.py:23-29`) and `WorkerCoordinator.__init__` already do, and it is the
 position that survives the retrofit asymmetry: `*` added later breaks callers, while a parameter that
@@ -6893,7 +6893,7 @@ cosmetically — recurrence-client's seven are a docstring and nothing else, whi
 cascor-client's eight are a docstring followed by a redundant `pass`.
 
 **Intermediate categories** — `TransientError` versus `PermanentError` — earn their keep when callers
-genuinely branch on the category and membership is stable. They fail when categorisation is contested:
+genuinely branch on the category and membership is stable. They fail when categorization is contested:
 is a 429 transient? Usually. Is a 409 conflict? Entirely depends why. A category callers must
 second-guess is worse than none, because it invites `except TransientError: retry()` on cases that
 will never succeed. Flat is reasonable at five to seven leaves; at twenty, a middle layer starts
@@ -7044,7 +7044,7 @@ retries=3: 503 -> JuniperCascorClientError
 `JuniperCascorServiceUnavailableError` is unreachable through the client's own request path under the
 shipped configuration, at every retry count including zero. The typed leaf exists, is correct, and is
 dead. The `__cause__` chain is intact — it points at `RetryError` — so the information is recoverable
-by an operator reading a traceback and entirely unavailable to code. The generalisable lesson: a retry
+by an operator reading a traceback and entirely unavailable to code. The generalizable lesson: a retry
 layer *below* your exception mapping can erase distinctions the mapping was written to preserve, and
 only exercising the whole stack finds it.
 
@@ -7058,7 +7058,7 @@ package base class so unrelated failures still propagate. Warnings are for thing
 change but need not handle now (III.5); a warning the caller must act on immediately should have been
 an exception.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **How many leaves?** One per distinct caller response. Two types always handled identically are one
   type.
@@ -7071,7 +7071,7 @@ an exception.
 | Choice                  | Buys                                                  | Costs                                                      |
 |-------------------------|-------------------------------------------------------|------------------------------------------------------------|
 | Flat base + leaves      | Simple; catch broadly or narrowly                     | Callers grow long `except` tuples as leaves multiply       |
-| Intermediate categories | Category-level handling                               | Contested membership; miscategorisation is worse than none |
+| Intermediate categories | Category-level handling                               | Contested membership; miscategorization is worse than none |
 | Builtin base classes    | Interoperability with existing handlers               | Unintended capture by unrelated broad handlers             |
 | Structured attributes   | Programmatic branching; message text becomes editable | Requires an `__init__`                                     |
 
@@ -7151,7 +7151,7 @@ listener tears down the stream. Same file, same pattern, one hardened.
 **That there is a dispute.** Whether a library's exceptions should derive from the closest matching
 builtin — `KeyError`, `ValueError`, `OSError` — or from bare `Exception` and nothing else is not a
 style preference: the choice decides whether code that has never heard of your package catches your
-failures, and it is a behavioural contract you cannot change later without breaking someone. The two
+failures, and it is a behavioral contract you cannot change later without breaking someone. The two
 shared packages and the three clients here disagree with each other about it.
 
 **The camps.** *Inheritors* hold that an exception should say what *kind* of thing went wrong in the
@@ -7186,7 +7186,7 @@ correct code written by someone who never read your package. Generic retry, cach
 that catch builtins keep working — and the choice is additive, since you can derive from your base and
 a builtin at once.
 
-**Inheriting — weaknesses.** You inherit the builtin's behaviour along with its identity, and some of
+**Inheriting — weaknesses.** You inherit the builtin's behavior along with its identity, and some of
 it surprises. `KeyError.__str__` returns `repr(args[0])`, so a message passed to a `KeyError` subclass
 renders quoted anywhere `str(exc)` is used — a logger `%s`, an f-string, a bare `print`:
 
@@ -7238,7 +7238,7 @@ wrapper as a changelog compatibility note, because for someone it is one.
 `Exception`, every leaf under it — and inherit from a builtin only where the builtin's contract is
 *literally* what occurred, then by multiple inheritance so the package base survives. A mapping-shaped
 store raising `KeyError` earns it; a validation helper raising `ValueError` usually does not, because
-"invalid" is your domain judgement rather than the language's. `OSError` is the one to think hardest
+"invalid" is your domain judgment rather than the language's. `OSError` is the one to think hardest
 about: refuse it for anything that is not an I/O boundary, and accept it — eyes open, in the changelog
 — only if you are one and you want to stay catchable as one, the way `requests` did.
 
@@ -7293,7 +7293,7 @@ less obvious.
 | Removing an attribute, even undocumented           | Usually                 | Convention says no; reality says someone used it |
 | Tightening validation                              | Yes                     | Inputs that used to work now raise               |
 | Loosening validation                               | No                      | Strictly additive                                |
-| Behaviour change with an unchanged signature       | Yes, and the worst kind | Nothing static detects it                        |
+| Behavior change with an unchanged signature       | Yes, and the worst kind | Nothing static detects it                        |
 
 Tightening validation deserves emphasis because it feels like a bugfix. Had
 `juniper-recurrence-client` added its hostless-URL check (`client.py:183-184`) in a patch release,
@@ -7405,9 +7405,9 @@ alias map above carries the removal window in a comment (`:237-240`): a "one-rel
 backward-compat map... Remove in the release after v0.5". A dated window turns a deprecation from a
 permanent tax into a plan.
 
-#### Two Flavours of Back-Compatibility
+#### Two Flavors of Back-Compatibility
 
-The alias is one flavour: warned, dated, loud. The other is `juniper_cascor_client/ws_client.py:249` —
+The alias is one flavor: warned, dated, loud. The other is `juniper_cascor_client/ws_client.py:249` —
 a silent opt-out flag, `auto_pong: bool = True`, documented in the `CascorTrainingStream` class
 docstring (`:219-242`, the relevant passage at `:224-230`): pings
 are now answered automatically, and "Pass `auto_pong=False` to restore the legacy behaviour where ping
@@ -7415,7 +7415,7 @@ frames are yielded to the consumer, which must then reply itself... or be closed
 after connect". No warning fires either way, and no removal is stated.
 
 Both are defensible. A warned alias is right when the old spelling is simply wrong and everyone should
-move. A silent flag is right when the old behaviour stays legitimate for some callers — here, a relay
+move. A silent flag is right when the old behavior stays legitimate for some callers — here, a relay
 that wants to see and forward the pings. The risk is that the flag never goes away: nothing tells you
 who still sets it. And `auto_pong` is the *fourth positional parameter*, so
 `CascorTrainingStream(url, key, origin, False)` is legal — III.3's boolean trap, in a compatibility
@@ -7448,13 +7448,13 @@ so a future 0.2.x with breaking CLI changes doesn't auto-adopt before consumer r
 The pattern is coherent even if never stated as policy: third-party runtime dependencies get floors
 only; first-party pre-1.0 siblings get ceilings, because their `0.y` bumps are treated as major.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **When do you go 1.0?** When you will accept the cost of a major bump for the next breaking change.
   Staying at `0.x` forever to keep the escape clause has consequences for consumers who cannot express
   a compatibility range.
 - **Fix or break?** If any currently-working call stops working it is a break, regardless of whether
-  the old behaviour was a bug.
+  the old behavior was a bug.
 
 #### Tradeoffs
 
@@ -7464,7 +7464,7 @@ only; first-party pre-1.0 siblings get ceilings, because their `0.y` bumps are t
 | `importlib.metadata`               | No literal in source                   | Runtime lookup; fails for uninstalled trees   |
 | Manual duplication                 | Zero machinery                         | Drifts, and only a test catches it            |
 | Warned deprecation                 | Callers learn before removal           | Needs correct `stacklevel` and a removal plan |
-| Silent behaviour flag              | No noise; legacy path stays legitimate | Never removable — you cannot see who uses it  |
+| Silent behavior flag              | No noise; legacy path stays legitimate | Never removable — you cannot see who uses it  |
 
 #### Best Practices
 
@@ -7615,7 +7615,7 @@ The `juniper_data_client` import on the preceding line produces nothing, because
 
 What makes this the sharpest example here is that both shared packages are thoroughly and modernly
 annotated — `from __future__ import annotations`, `str | None` unions, `Protocol` definitions, a
-`TypeVar`-parameterised helper — and `juniper-service-core` went further, adding a 73-line
+`TypeVar`-parameterized helper — and `juniper-service-core` went further, adding a 73-line
 `TYPE_CHECKING` block (`juniper_service_core/__init__.py:38-110`) whose stated purpose (`:39-43`) is
 "to make every lazily-exported name resolvable for type checkers". That is maintenance performed *for*
 downstream checkers by a package those checkers refuse to read. Two empty files close the gap.
@@ -7682,7 +7682,7 @@ surface the way a consumer would, and a removed parameter or narrowed return typ
 rather than a downstream bug report. Two of the three clients have the checker configured; none uses
 it this way.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Ship `py.typed`?** As soon as annotations are more right than wrong. It is opt-in by design, and
   withholding it discards work already done.
@@ -7699,7 +7699,7 @@ it this way.
 | Inline annotations       | Cannot drift; single source                       | Runtime import cost unless typing-only imports are guarded |
 | Stub files               | Types for code you cannot annotate                | A second copy of every signature                           |
 | `Protocol` at boundaries | Callers need no import or inheritance             | `isinstance` checks members, never signatures              |
-| `Any` returns            | No modelling work; survives server-side additions | No checking at all for consumers of that value             |
+| `Any` returns            | No modeling work; survives server-side additions | No checking at all for consumers of that value             |
 
 #### Best Practices
 
@@ -7739,7 +7739,7 @@ public methods across these three clients return `Dict[str, Any]` / `dict[str, A
 here defines a single `TypedDict` or `@overload` — so the ecosystem has taken a side, and the question
 is whether it is the right one. It is not settled by "types are good".
 
-**The camps.** *Modellers* hold that an untyped dictionary is a hole in an otherwise checked contract:
+**The camps.** *Modelers* hold that an untyped dictionary is a hole in an otherwise checked contract:
 `result["totl_count"]` and `result.status_code` are both accepted by every tool you own, so a client
 shipping `py.typed` makes a promise it does not keep past its own return statement. *Dictionarians*
 hold that a client's job is to deliver the server's response, that any model in the client is a
@@ -7758,14 +7758,14 @@ repository rather than a `KeyError` in someone's production. `datamodel-code-gen
 (Pydantic or `TypedDict`) from a schema document; `openapi-python-client` emits a whole typed client.
 The cost moves from maintaining a copy to maintaining a pipeline — the generated code has to be
 reviewable, the generator's output style is not yours, and you have acquired a build-time dependency on
-a document the other team owns — but the Modelling camp's headline weakness, "every model is a second
+a document the other team owns — but the Modeling camp's headline weakness, "every model is a second
 copy that drifts", is answered rather than mitigated.
 
 The reason this ecosystem cannot take that option yet is worth stating precisely, because it is a
 property of the *document*, not of the tooling. Generation is only as good as the schema, and
 `juniper-cascor` publishes exactly one `response_model=` across forty-seven route decorators
 (`src/api/routes/health.py:130`, `ReadinessResponse`). Generate against that document and forty-six of
-its operations come back returning an unmodelled body — `dict[str, Any]` with a build step. The
+its operations come back returning an unmodeled body — `dict[str, Any]` with a build step. The
 generated-client argument is therefore an argument for *first* declaring response models server-side;
 III.6's finding and Part II's are the same finding seen from two ends. This ecosystem shows both halves
 of the older dilemma too. Recurrence's *server* declares real response models —
@@ -7777,13 +7777,13 @@ in the *same repository*, so drift would be CI-checkable — but the client depe
 and `urllib3` (`juniper-recurrence-client/pyproject.toml:27-30`), so importing `TrainResponse` would
 drag the whole app and Pydantic into every client install.
 
-**Modelling — strengths.** The caller gets what the `py.typed` marker promised: completion, typos
+**Modeling — strengths.** The caller gets what the `py.typed` marker promised: completion, typos
 caught at author time, and a rename surfacing as a checker error at every call site rather than a
 `KeyError` in production. It also creates one place where a schema change is visible — today the fact
 that `/v1/train` returns `final_metrics`, `n_epochs`, `stopped_reason`, `dataset` exists in the client
 only as prose.
 
-**Modelling — weaknesses.** Every *hand-written* model is a second copy of a schema you do not own —
+**Modeling — weaknesses.** Every *hand-written* model is a second copy of a schema you do not own —
 the qualifier matters, because generation removes this weakness and nothing else does. Building the
 model from a *runtime* model rather than a typing construct also buys that model's semantics. A Pydantic v2
 model drops unknown fields by default — on pydantic 2.13.3, validating
@@ -7791,12 +7791,12 @@ model drops unknown fields by default — on pydantic 2.13.3, validating
 no attribute for the extra. That is data loss, not a missing annotation: a caller who upgraded the
 server and not the client cannot see the new field at all.
 
-**Modelling — risks.** The client becomes the bottleneck for every server addition, and the pressure
+**Modeling — risks.** The client becomes the bottleneck for every server addition, and the pressure
 that creates is to widen the model until it is `dict[str, Any]` with extra steps. The other risk is
 structural: importing the server's models to avoid duplication inverts the dependency arrow and drags a
 heavy install into every consumer of a thin client.
 
-**Modelling — guardrails.** Generate rather than transcribe wherever the server publishes a document
+**Modeling — guardrails.** Generate rather than transcribe wherever the server publishes a document
 worth generating from: `datamodel-code-generator` into `TypedDict`s keeps the runtime free of the
 server's models, and a CI job that regenerates and fails on a diff converts every schema change into a
 reviewable pull request. Where the document is too thin for that — cascor's one `response_model` in
@@ -7822,7 +7822,7 @@ Consumers index the keys they need, those keys become a contract nobody wrote do
 rename breaks them with nothing in either repository able to see the connection.
 
 **Raw dictionaries — guardrails.** Keep the promise honest: document the key set next to the method,
-return the decoded body untouched so callers can adopt fields you have not modelled, and do not let
+return the decoded body untouched so callers can adopt fields you have not modeled, and do not let
 `Dict[str, Any]` spread from return values into parameters, where it removes checking on the way in
 too.
 
@@ -7834,7 +7834,7 @@ runtime and closes the gap between the marker and what it actually guarantees. R
 models for responses you genuinely intend to validate.
 
 One qualification the compromise is usually sold without, and the Dictionarians are entitled to it.
-Forward-compatibility survives at *runtime* — the unmodelled key really is in the dict — but not at
+Forward-compatibility survives at *runtime* — the unmodeled key really is in the dict — but not at
 *type-check* time. Against mypy 2.1.0, given `class TrainResponseDict(TypedDict, total=False)` with a
 single `n_epochs: int`, the expression `r["new_server_field"]` is
 `error: TypedDict "TrainResponseDict" has no key "new_server_field"  [typeddict-item]`, while
@@ -7850,7 +7850,7 @@ you trade a small, `.get()`-shaped amount of forward-compatibility for checking 
 
 #### Overview
 
-An extension point is a place where a consumer supplies behaviour. The question is not whether to have
+An extension point is a place where a consumer supplies behavior. The question is not whether to have
 one but how much of your internals it forces you to freeze — every extension mechanism converts some
 part of your implementation into a contract.
 
@@ -7981,7 +7981,7 @@ of the five packages uses it, which is correct: every extension here comes from 
 consumer, and constructor injection is simpler, testable without installing anything, and free of the
 import-time cost of scanning distribution metadata.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Callback or Protocol?** One function: callback. Several related operations sharing state: Protocol.
 - **Entry points?** Only if extenders are strangers. Otherwise inject at construction.
@@ -8021,7 +8021,7 @@ import-time cost of scanning distribution metadata.
 #### Error Handling
 
 Consumer code is untrusted code: wrap each invocation, log with `exc_info=True`, continue — the
-`_dispatch_disconnect` shape. The exception is a hook whose purpose is to veto (an authorisation or
+`_dispatch_disconnect` shape. The exception is a hook whose purpose is to veto (an authorization or
 validation callback); those must be allowed to raise, and that should be documented at the type alias.
 
 #### Controversy: Is Subclassing a Legitimate Extension Point?
@@ -8047,12 +8047,12 @@ documentation is explicit: "There is no runtime checking of these properties" (C
 `typing.py:2769`, quoted from `:2791`). `@final` is advice to a type checker, constraining the consumer
 who runs one and nobody else.
 
-The distinction the dispute usually collapses is between overriding *behaviour* and supplying *data*.
+The distinction the dispute usually collapses is between overriding *behavior* and supplying *data*.
 `SettingsBase` (`juniper_service_core/settings.py:17-36`) is a published subclassing point — the module
 docstring says so plainly (`:4-5`), "Concrete services subclass it and set their own `env_prefix`", with
 a two-line worked example in the class docstring at `:23-24` — and it carries none of the fragility
 above, because a subclass overrides
-`model_config` and adds fields rather than interleaving behaviour with the base's. `pydantic-settings`
+`model_config` and adds fields rather than interleaving behavior with the base's. `pydantic-settings`
 owns the control flow; the subclass is a declaration.
 
 **Documented inheritance — strengths.** Least consumer code for a small variation: inherit, override
@@ -8075,7 +8075,7 @@ object, before their own `__init__` has set anything up.
 **Documented inheritance — guardrails.** Name the override points and treat their call order as public
 API under the same SemVer rules as a signature. Never call one from `__init__`. Mark everything else
 `@final` — checker-only, but it states intent. Prefer subclasses that supply data over subclasses that
-supply behaviour, the property that makes `SettingsBase` safe. And keep one real subclass in your own
+supply behavior, the property that makes `SettingsBase` safe. And keep one real subclass in your own
 test suite: it is the only thing that will notice a call-order change.
 
 **Composition-only — strengths.** A Protocol freezes a method set and nothing else. The consumer needs
@@ -8103,7 +8103,7 @@ implementation's docstring whether subclassing it is supported, and mark it `@fi
 
 **Recommendation** (as a recommendation): composition by default, with subclassing legitimate in one
 specific shape — when the base owns the control flow and the subclass supplies data or declarations
-rather than behaviour interleaved with yours. `SettingsBase` is that shape and is the right call, not a
+rather than behavior interleaved with yours. `SettingsBase` is that shape and is the right call, not a
 compromise. It is not legitimate when it exists only to spare the consumer an adapter class: that
 saving is small and one-time, while the frozen call order is permanent. Either way, say which at the
 class — an undeclared answer is decided by your first consumer, and you find out when you refactor.
@@ -8220,7 +8220,7 @@ available, because nothing warns when an extra is requested.
 None of the five packages uses one, and unless you are building a plugin ecosystem under a shared
 prefix, you do not need one.
 
-#### Judgement Calls
+#### Judgment Calls
 
 - **Extra or separate distribution?** An extra when the optional code lives in your package and only
   its dependency is optional; a separate distribution when the code itself is separable.
@@ -8257,7 +8257,7 @@ prefix, you do not need one.
 - **Stale meta-package pins.** A member ships a breaking minor and the meta-package's floor admits it.
 - **Import/distribution name confusion.** A `ModuleNotFoundError` naming a module the user cannot map
   to an install command.
-- **Accidental namespace package.** A missing `__init__.py` changes packaging behaviour in ways that
+- **Accidental namespace package.** A missing `__init__.py` changes packaging behavior in ways that
   surface only at install time.
 
 #### Error Handling
@@ -8281,7 +8281,7 @@ This example is the corrected version of the design defects Part III identified 
 | A single scalar timeout covers connect, read, write, and pool                                                                | Timeouts are separated, with per-call override                                                                                  |
 | `create_network(**kwargs: Any)` types nothing and forwards blind                                                             | Public methods are keyword-only with `Literal` types for closed enums                                                           |
 | Retry exhaustion collapses a typed 503 into the base exception, losing the status                                            | The final response is mapped before raising, so the typed error survives exhaustion                                             |
-| No jitter on backoff                                                                                                         | Full jitter, with `Retry-After` honoured when the server supplies it                                                            |
+| No jitter on backoff                                                                                                         | Full jitter, with `Retry-After` honored when the server supplies it                                                            |
 
 The instrumentation hook is worth studying as a small ergonomics lesson: it defaults to a **named no-op function** rather than `None`, so the call site has no branch; it fires in a `finally` so failures are observed as well as successes; and its own exceptions are swallowed with an explicit comment, because instrumentation that can break the caller is worse than no instrumentation.
 
@@ -9356,7 +9356,7 @@ Three notes on using them well.
 
 **Q2. Walk me through what happens when a client calls `GET /v1/users/42`.**
 *Probing:* breadth. They want to see how many layers you know exist.
-*Strong answer:* DNS → TCP (or QUIC) → TLS handshake → HTTP request framing → load balancer / reverse proxy → middleware chain (request ID, metrics, auth, rate limit, body limit) → routing and path-parameter binding → handler → data access → serialisation → response framing → any caching layer. Mentioning the middleware chain and its *ordering* is what distinguishes a strong answer; see [I.2](#i2-the-http-substrate).
+*Strong answer:* DNS → TCP (or QUIC) → TLS handshake → HTTP request framing → load balancer / reverse proxy → middleware chain (request ID, metrics, auth, rate limit, body limit) → routing and path-parameter binding → handler → data access → serialization → response framing → any caching layer. Mentioning the middleware chain and its *ordering* is what distinguishes a strong answer; see [I.2](#i2-the-http-substrate).
 
 **Q3. What did HTTP/2 actually fix, and what did it not?**
 *Probing:* whether you repeat marketing or understand mechanism.
@@ -9399,8 +9399,8 @@ is exactly what is being tested.
 **Q11. `400` vs `422`.**
 *Probing:* whether you know this is contested.
 *Strong answer:* say up front that this one is genuinely disputed. One camp reserves 400 for malformed syntax and uses 422 for well-formed but semantically invalid content. Do not argue the other side from 422's WebDAV lineage — RFC 9110 Appendix B.3 records that 422, "previously defined in Section 11.2 of [WEBDAV]", "has been added because of its general applicability", which retires that objection outright. The live 400-camp argument is different and stronger: 400's own
-definition — "something that is perceived to be a client error" — is already broad enough, 400 is universally recognised so no intermediary can surprise you with it, and RFC 9205 §4.6 advises "making generous use of the general status codes (200, 400, and 500) when in doubt" while warning against mapping application errors one-to-one onto status codes clients then have to learn. Either is defensible; consistency within one API matters far more than the choice, and an API that
-returns *both* is worse than either. This primer's recommendation, labelled as such: let your framework's default stand wherever it fires — on FastAPI that means 422 for *every* automatic validation failure, query and path and header parameters as well as body fields — and hand-raise 400 only for failures the framework never sees, such as a malformed pagination cursor or a rejected combination of individually-valid parameters. Fighting the framework produces exactly the mixed
+definition — "something that is perceived to be a client error" — is already broad enough, 400 is universally recognized so no intermediary can surprise you with it, and RFC 9205 §4.6 advises "making generous use of the general status codes (200, 400, and 500) when in doubt" while warning against mapping application errors one-to-one onto status codes clients then have to learn. Either is defensible; consistency within one API matters far more than the choice, and an API that
+returns *both* is worse than either. This primer's recommendation, labeled as such: let your framework's default stand wherever it fires — on FastAPI that means 422 for *every* automatic validation failure, query and path and header parameters as well as body fields — and hand-raise 400 only for failures the framework never sees, such as a malformed pagination cursor or a rejected combination of individually-valid parameters. Fighting the framework produces exactly the mixed
 surface both camps want to avoid. See the controversy block in [II.4](#ii4-status-codes).
 
 **Q12. `409` vs `412`.**
@@ -9427,7 +9427,7 @@ surface both camps want to avoid. See the controversy block in [II.4](#ii4-statu
 
 **Q17. A client sends `POST /payments` and the connection drops before it reads the response. What happened, and what should it do?**
 *Probing:* the single most important idea in network API design.
-*Strong answer:* it cannot know. The request may never have arrived, or may have been fully processed with the response lost. A blind retry risks a double charge; not retrying risks a lost payment. The resolution is an idempotency key chosen by the client and reused across retries, so the server can recognise the replay and return the original result. See [I.7](#i7-idempotency-retries-and-the-exactly-once-illusion).
+*Strong answer:* it cannot know. The request may never have arrived, or may have been fully processed with the response lost. A blind retry risks a double charge; not retrying risks a lost payment. The resolution is an idempotency key chosen by the client and reused across retries, so the server can recognize the replay and return the original result. See [I.7](#i7-idempotency-retries-and-the-exactly-once-illusion).
 
 **Q18. Design an idempotency-key mechanism.**
 *Follow-up:* what if the same key arrives with a different body? What about two concurrent requests with the same key?
@@ -9438,7 +9438,7 @@ surface both camps want to avoid. See the controversy block in [II.4](#ii4-statu
 
 **Q20. Why do retries need jitter?**
 *Probing:* whether you have seen a retry storm.
-*Strong answer:* without jitter, every client that failed at the same moment retries at the same moment, so the load arrives in synchronised waves that keep re-breaking a recovering service. Full jitter randomises each delay across the whole backoff window and de-synchronises the fleet. Retries also *amplify* load exactly when the system is least able to take it, which is why retry budgets and circuit breakers exist.
+*Strong answer:* without jitter, every client that failed at the same moment retries at the same moment, so the load arrives in synchronized waves that keep re-breaking a recovering service. Full jitter randomizes each delay across the whole backoff window and de-synchronizes the fleet. Retries also *amplify* load exactly when the system is least able to take it, which is why retry budgets and circuit breakers exist.
 
 **Q21. Which status codes are safe to retry?**
 *Strong answer:* the transient ones — 429, 502, 503, 504 — and transport errors, and only for idempotent methods unless an idempotency key is in play. 500 is ambiguous: it may be deterministic, in which case retrying just multiplies the failure. Note that the three Juniper client libraries disagree about exactly this, and one of them — cascor-client — retries `POST`, `DELETE`, **and `PATCH`** (its allowed-methods list is `GET, POST, DELETE, PUT, PATCH`); see
@@ -9448,7 +9448,7 @@ surface both camps want to avoid. See the controversy block in [II.4](#ii4-statu
 *Strong answer:* it stops calls to a failing dependency to let it recover and to fail fast locally. It hurts when the trip threshold is tuned for the wrong traffic shape — a low-volume endpoint can trip on a handful of unlucky errors — and when a half-open probe stampedes.
 
 **Q23. Your API is behind three replicas and rate limiting is implemented with an in-memory counter. What is wrong?**
-*Strong answer:* each replica enforces its own limit, so the effective limit is roughly N times the configured one, and it varies with load-balancer behaviour. Fixing it needs shared state (Redis or similar) or a token allocation scheme. The Juniper implementation is explicitly single-process for this reason; see [I.6](#i6-rate-limiting-quotas-and-backpressure).
+*Strong answer:* each replica enforces its own limit, so the effective limit is roughly N times the configured one, and it varies with load-balancer behavior. Fixing it needs shared state (Redis or similar) or a token allocation scheme. The Juniper implementation is explicitly single-process for this reason; see [I.6](#i6-rate-limiting-quotas-and-backpressure).
 
 **Q24. Compare fixed-window, sliding-window, and token-bucket rate limiting.**
 *Follow-up:* what is wrong with fixed windows specifically?
@@ -9478,10 +9478,10 @@ surface both camps want to avoid. See the controversy block in [II.4](#ii4-statu
 **Q30. Why does the order of authentication and rate limiting matter?**
 *Probing:* systems thinking about middleware.
 *Strong answer:* because the rate-limit *key* depends on identity. Put the limiter first and `api_key` is `None` on every request, so every caller collapses into a shared `ip:` bucket — which is also precisely why unauthenticated garbage then consumes a legitimate caller's budget. Those are not two reasons: they are **one mechanism seen from two sides**, the defender's and the attacker's, and saying so is worth more than reciting both as a list. Juniper runs auth first, and
-the part worth volunteering unprompted is the ordering's **cost**: the auth check *raises*, so a single limiter placed after it is never reached and the entire 401 path goes unthrottled — credential guessing and garbage-key floods consume zero tokens. The fix is not to reverse the order but to run two limiters, a coarse IP-keyed bucket before authentication and the identity-keyed one after. Volunteering the cost is what separates a memorised rule from an understood one. See [I.6](#i6-rate-limiting-quotas-and-backpressure).
+the part worth volunteering unprompted is the ordering's **cost**: the auth check *raises*, so a single limiter placed after it is never reached and the entire 401 path goes unthrottled — credential guessing and garbage-key floods consume zero tokens. The fix is not to reverse the order but to run two limiters, a coarse IP-keyed bucket before authentication and the identity-keyed one after. Volunteering the cost is what separates a memorized rule from an understood one. See [I.6](#i6-rate-limiting-quotas-and-backpressure).
 
 **Q31. What is the risk in reflecting a client-supplied request ID into your logs?**
-*Strong answer:* log injection — CR/LF in the value can forge log lines, and unescaped control characters can corrupt a log pipeline. Sanitise or bound it. This is a live, unmitigated surface in the Juniper request-ID middleware.
+*Strong answer:* log injection — CR/LF in the value can forge log lines, and unescaped control characters can corrupt a log pipeline. Sanitize or bound it. This is a live, unmitigated surface in the Juniper request-ID middleware.
 
 **Q32. How do you prevent a large request body from exhausting memory?**
 *Follow-up:* is checking `Content-Length` enough?
@@ -9528,7 +9528,7 @@ the part worth volunteering unprompted is the ordering's **cost**: the auth chec
 *Strong answer:* announce, instrument, then remove. Concretely: emit the `Deprecation` header (RFC 9745) and `Sunset` (RFC 8594) with a link to migration docs, measure who is still calling it and tell them specifically, keep it alive past the announced date if usage is non-trivial, and only then remove. A deprecation you cannot measure is a deprecation you cannot finish.
 
 **Q42. Two teams consume your API and one needs a breaking change. What do you do?**
-*Probing:* judgement and communication, not technique.
+*Probing:* judgment and communication, not technique.
 
 ---
 
@@ -9590,14 +9590,14 @@ Expected coverage: what problem it is solving (usually over-fetching or client v
 
 ### A.10 Code-reading and debugging prompts
 
-Interviewers increasingly hand you code. These are the patterns worth practising.
+Interviewers increasingly hand you code. These are the patterns worth practicing.
 
 **Q57.** Here is a middleware stack registration. What order do these actually execute in, and what breaks?
 *What they want:* recognition that registration order and execution order can be inverted (Starlette's `add_middleware` is LIFO), and the ability to trace a consequence — for example that a CORS middleware registered first ends up *innermost*, so a cross-origin preflight is rejected by auth before CORS ever sees it. This is a real, live instance in the Juniper cascor service (`juniper-cascor/src/api/app.py:620-649`): `CORSMiddleware` is registered first (`:621`) and therefore
 executes innermost, and the in-code comment that spells the order out (`:644-646`) is itself wrong — it omits `RequestBodyLimitMiddleware` (`:630`), which really runs between `SecurityHeadersMiddleware` and CORS. The mechanism is one line of Starlette: `add_middleware` does `self.user_middleware.insert(0, ...)`.
 
 **Q58.** This handler catches `ValueError` and returns 400. What could go wrong?
-*What they want:* recognition that a broad exception handler reclassifies unrelated failures. In the Juniper codebase, cascor registers `@app.exception_handler(ValueError)` returning `400 VALIDATION_ERROR` (`juniper-cascor/src/api/app.py:678-684`), and `PydanticSerializationError` subclasses `ValueError` — so a *serialisation bug in the server* surfaced to clients as `400 VALIDATION_ERROR`: a server defect reported as a client error, which also means it never appeared in 5xx
+*What they want:* recognition that a broad exception handler reclassifies unrelated failures. In the Juniper codebase, cascor registers `@app.exception_handler(ValueError)` returning `400 VALIDATION_ERROR` (`juniper-cascor/src/api/app.py:678-684`), and `PydanticSerializationError` subclasses `ValueError` — so a *serialization bug in the server* surfaced to clients as `400 VALIDATION_ERROR`: a server defect reported as a client error, which also means it never appeared in 5xx
 alerting. The mechanism is recorded in the codebase itself, in the docstring of the helper written to work around it (`juniper-cascor/src/api/models/common.py:93-95`).
 
 **Q59.** This client retries on 503. Is that safe?
@@ -9607,7 +9607,7 @@ alerting. The mechanism is recorded in the codebase itself, in the docstring of 
 *What they want:* recognition that parse success is not shape success — `json.loads("[]")` succeeds and `[].get` raises `AttributeError`. In a WebSocket receive loop that exception tears down the connection rather than rejecting one message.
 
 **Q61.** Why might this Prometheus metric take down the monitoring system?
-*What they want:* unbounded label cardinality — labelling by raw request path rather than the resolved route template means every 404 from a scanner creates a new time series.
+*What they want:* unbounded label cardinality — labeling by raw request path rather than the resolved route template means every 404 from a scanner creates a new time series.
 
 ---
 
@@ -9619,7 +9619,7 @@ These signal seniority because they are the questions that matter once you are a
 - Is the API specification generated from the code, hand-written, or both — and which one is authoritative when they disagree?
 - What is the process when a change turns out to be breaking after it has shipped?
 - Who owns the client libraries, and are they generated or hand-written?
-- How are error responses standardised across services, and what happens when a team deviates?
+- How are error responses standardized across services, and what happens when a team deviates?
 - What is the rate-limiting story for internal callers, and does it differ from external?
 
 ---
@@ -9700,9 +9700,9 @@ Three notes on reading this table, each taken from the specification rather than
 | `Sunset`                        | Response  | When the resource stops working                | RFC 8594                                              |
 | `WWW-Authenticate`              | Response  | Challenge accompanying a 401                   | Frequently omitted in practice                        |
 | `Idempotency-Key`               | Request   | Client-chosen replay token                     | Internet-Draft, not an RFC                            |
-| `RateLimit`, `RateLimit-Policy` | Response  | Standardised quota signalling                  | Internet-Draft; supersedes the older three-field form |
-| `X-RateLimit-*`                 | Response  | De-facto quota signalling                      | Vendor convention, never standardised                 |
-| `X-Request-ID`                  | Both      | Correlation across services                    | Convention; sanitise before logging                   |
+| `RateLimit`, `RateLimit-Policy` | Response  | Standardized quota signaling                  | Internet-Draft; supersedes the older three-field form |
+| `X-RateLimit-*`                 | Response  | De-facto quota signaling                      | Vendor convention, never standardized                 |
+| `X-Request-ID`                  | Both      | Correlation across services                    | Convention; sanitize before logging                   |
 
 ### B.4 Retry decision table
 
@@ -9806,7 +9806,7 @@ async with httpx.AsyncClient(transport=transport, base_url="http://test") as cli
     response = await client.get("/v1/health")
 ```
 
-This matters beyond syntax: testing through `ASGITransport` exercises the real middleware stack, routing, and serialisation without opening a socket, which is the right default for API tests. It does **not** exercise the HTTP server itself — connection handling, header parsing limits, timeouts, and keep-alive behaviour all live in the server and need at least one test over a real socket. See [I.11](#i11-testing-apis).
+This matters beyond syntax: testing through `ASGITransport` exercises the real middleware stack, routing, and serialization without opening a socket, which is the right default for API tests. It does **not** exercise the HTTP server itself — connection handling, header parsing limits, timeouts, and keep-alive behavior all live in the server and need at least one test over a real socket. See [I.11](#i11-testing-apis).
 
 ### D.3 Running them
 
@@ -9907,7 +9907,7 @@ the fix already sitting in juniper-data" (line 4213).
    metadata that changes value whenever a change occurs to the representation data that would be
    observable in the content of a 200 (OK) response to GET". The checksum stays put while the served
    bytes change, so it can only be weak. juniper-data therefore sends
-   `ETag: W/"<checksum>"`, per the owner's ruling of 2026-09-23. Three consequences for the passages
+   `ETag: W/"<checksum>"`, per the Overtoad's ruling of 2026-09-23. Three consequences for the passages
    linked here:
 
    - `If-None-Match` compares weakly, so revalidation works. `If-Match` compares strongly, so it can

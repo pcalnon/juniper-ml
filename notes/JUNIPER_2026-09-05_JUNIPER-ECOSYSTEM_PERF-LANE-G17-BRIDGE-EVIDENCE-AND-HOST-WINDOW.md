@@ -3,7 +3,7 @@
 **Closes item 3.3** of
 [`JUNIPER_2026-09-02_JUNIPER-ECOSYSTEM_PERF-LANE-P2-PLAN.md`](JUNIPER_2026-09-02_JUNIPER-ECOSYSTEM_PERF-LANE-P2-PLAN.md)
 — *"launch a recurrence run with `--grafana-bridge` and confirm recurrence timings actually appear
-under `environment="host-experiment"`"*. Owner granted host time for items 3.3, 2.1 and 2.2 on
+under `environment="host-experiment"`"*. The Overtoad granted host time for items 3.3, 2.1 and 2.2 on
 2026-09-05.
 
 **3.3 PASSES.** **2.1 and 2.2 are NOT run**, for a measured reason recorded in §4 — not a refusal,
@@ -57,7 +57,7 @@ That path **does not exist**. Prometheus mounts the real one:
 `DEPLOY_DIR="${JUNIPER_EXP_DEPLOY_DIR:-${PROJECT_DIR}/juniper-deploy}"`
 (`util/experiment_stack.bash:113`) derives from `PROJECT_DIR`, and juniper-ml keeps its session
 worktrees *inside itself*, so `PROJECT_DIR` lands on `.claude/worktrees/`. This is the same
-`ECOSYSTEM_ROOT = REPO_ROOT.parent` class already catalogued in the 2026-09-04 handoff's trap list.
+`ECOSYSTEM_ROOT = REPO_ROOT.parent` class already cataloged in the 2026-09-04 handoff's trap list.
 
 **Why it matters here specifically: it fails silently and inverts the result.** The bridge would
 write a target file into a directory Prometheus does not mount, every other step would succeed, and

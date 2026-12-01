@@ -13,7 +13,7 @@
 
 This is **Proposal D** of four independent, competing proposals for the shared-session-memory
 size problem. It is a design-of-record draft, not a ratified plan; it deliberately argues one
-thesis hard so the owner can compare it against three others that argue different ones.
+thesis hard so the Overtoad can compare it against three others that argue different ones.
 
 **Status**: DRAFT — competing proposal, not ratified. Recommend an independent
 cross-validation pass (§13) before any part of it is treated as decided.
@@ -50,7 +50,7 @@ the fact goes the other way.
 - [§8 Migration path](#8-migration-path)
 - [§9 What this proposal does NOT solve](#9-what-this-proposal-does-not-solve)
 - [§10 Dependencies on companion proposals](#10-dependencies-on-companion-proposals)
-- [§11 Owner decisions and open questions](#11-owner-decisions-and-open-questions)
+- [§11 The Overtoad decisions and open questions](#11-the-overtoad-decisions-and-open-questions)
 - [§12 Facts this design needs that MECH leaves unverified](#12-facts-this-design-needs-that-mech-leaves-unverified)
 - [§13 Verification strategy](#13-verification-strategy)
 - [Appendix A — measurement commands](#appendix-a--measurement-commands)
@@ -76,7 +76,7 @@ The file is *thoroughly* guarded — against everything except getting bigger.
 
 Two consequences follow, and they are the whole proposal:
 
-1. **A one-time reorganisation is undone.** At the measured trailing-30-day growth rate of
+1. **A one-time reorganization is undone.** At the measured trailing-30-day growth rate of
    **+92,796 bytes / 30 days** (§3.2), a cleanup to the ~34 KB genre-A residue (BASE §8) is
    fully reversed in **44 days**. Whatever Proposals A/B/C achieve, without a rate control it
    is a six-week reprieve.
@@ -108,13 +108,13 @@ what wins, and §10 names exactly which parts of this design require a companion
 
 - **Rewriting `AGENTS.md`.** This proposal changes no prose in the resident file except where
   a hook or gate retires a directive (D6). The cutting is a companion proposal's work.
-- **Reorganising `docs/`.** The destinations are named; their internal design is not mine.
+- **Reorganizing `docs/`.** The destinations are named; their internal design is not mine.
 - **`@path` imports.** MECH §3 is unambiguous: imports load at launch and save zero tokens.
   Nothing here rests on them.
 - **Silencing the per-file CLI warning.** MECH §1 consequence 1: the check is per-file, so
   splitting one file into several sub-40 K files silences the warning and saves nothing.
   Every threshold in this document is a *token-cost* budget, never a warning-suppression one.
-- **Fleet authoring behaviour.** The Cursor GitHub App (integration id 1210556,
+- **Fleet authoring behavior.** The Cursor GitHub App (integration id 1210556,
   [flood analysis](JUNIPER_2026-07-28_JUNIPER-ML_CURSOR-PR-FLOOD-REMEDIATION-ANALYSIS.md):33)
   is configured on a dashboard with no in-repo config. This proposal can reject its output at
   CI; it cannot change how it writes.
@@ -177,7 +177,7 @@ Three readings, all load-bearing:
 3. **The current 30-day net is 55 % of the entire file.** More than half of today's
    `AGENTS.md` did not exist a month ago.
 
-Reading 3 is what kills the reorganisation-only strategy. Cut to 34,263 bytes (BASE §8) and,
+Reading 3 is what kills the reorganization-only strategy. Cut to 34,263 bytes (BASE §8) and,
 at +92,796/30 days, you are back at 127,059 in a month and at today's 170,137 in **44 days**.
 
 Pre-flood, this repo sustained a very different rate. Over the seven windows ending
@@ -188,7 +188,7 @@ maximum is where §6.2's terminal rate budget comes from. It is not a guess.
 ### 3.3 Mandatory language is overwhelmingly *not* agent instruction
 
 BASE §8 reports 164 lines carrying mandatory language and shows by sampling that most of it
-describes utility internals rather than agent behaviour. Locating those lines by section:
+describes utility internals rather than agent behavior. Locating those lines by section:
 
 | Lines with mandatory language | Section |
 |------------------------------:|---------|
@@ -204,7 +204,7 @@ describes utility internals rather than agent behaviour. Locating those lines by
 | **124** | **total** |
 
 **107 of 124 — 86 % — sit inside the three genre-B sections.** Only seventeen lines in the
-whole file are mandatory language attached to a genre-A agent behaviour, and of those, four
+whole file are mandatory language attached to a genre-A agent behavior, and of those, four
 are section headings or restatements.
 
 > *Counting note.* My regex is `\b(must|mandatory|never|prohibited)\b`, case-insensitive,
@@ -246,7 +246,7 @@ its own Weaknesses paragraph rather than in a footnote.
 
 Three new artifacts carry the whole scheme:
 
-| Artifact | Role | Modelled on |
+| Artifact | Role | Modeled on |
 |----------|------|-------------|
 | `conf/memory_budget.toml` | the declared budgets — governed targets, level ceilings, rate ceilings, section allocations | `conf/` already exists (`AGENTS.md:180-376` tree), so no new top-level dir and no `test_agents_md_tree_drift.py` impact |
 | `util/memory_budget_check.py` | the checker: OK / WARN / FAIL rows, `--json`, `--strict`, exit 0/1/2 | [`util/agent_suite_doctor.py:13-14`](../util/agent_suite_doctor.py) |
@@ -273,7 +273,7 @@ are already writing.
 - **Bytes, UTF-8, not lines.** Lines are trivially gamed — this file already averages 152.6
   bytes/line, and August added +190 net lines for +49,452 bytes (260 bytes per net line). A
   line budget is satisfied by writing longer lines, which is the *worse* outcome. MECH §9.1
-  says optimise for tokens; bytes are the cheapest dependency-free proxy. At the fact base's
+  says optimize for tokens; bytes are the cheapest dependency-free proxy. At the fact base's
   implied ratio (BASE §1: 204,890 chars ≈ 51 k tokens ⇒ 4.017 chars/token) a byte budget maps
   to tokens at ≈4:1 for this corpus.
 - **Bytes vs characters — pick one and say which.** `AGENTS.md` is 170,137 **bytes** and
@@ -351,7 +351,7 @@ following the `release-train-archive-guard` shape (`ci.yml:720-780`) exactly:
   It is the only element here that has zero dependency on a companion proposal.
 - It prices a resource that has been free for six months. §3.1 shows 172:14 grow:shrink — the
   gate makes reduction a thing anyone ever has a reason to do.
-- Modelled line-for-line on live, exercised repo machinery: the archive-guard job shape, the
+- Modeled line-for-line on live, exercised repo machinery: the archive-guard job shape, the
   doctor's OK/WARN/FAIL contract, the `util/`-needs-a-unittest convention. Nothing is novel
   infrastructure, which is why it is cheap to build and cheap to revert.
 - Quantified effect: capping the 30-day net at the pre-flood maximum of 15,000 bytes is a
@@ -382,7 +382,7 @@ following the `release-train-archive-guard` shape (`ci.yml:720-780`) exactly:
   problem is not solved; it is relocated to a file nobody is watching, and the resident file's
   numbers look great.
 - The gate becomes the thing that is worked around rather than the thing that changes
-  behaviour, and the metric decouples from the goal (Goodhart, in its most ordinary form).
+  behavior, and the metric decouples from the goal (Goodhart, in its most ordinary form).
 
 **Guardrails.**
 - **Governed-target list is the mitigation, and it must grow with the leak.** The daily alarm
@@ -395,7 +395,7 @@ following the `release-train-archive-guard` shape (`ci.yml:720-780`) exactly:
 - `tests/test_memory_budget_check.py::test_target_list_is_explicit_and_nonempty` — an empty or
   glob-derived target list is a **FAIL**, never a pass (§5.3).
 - `tests/test_memory_budget_workflow.py` asserts the job is absent from the Quality Gate
-  `needs:` and present on `pull_request` + `merge_group` — modelled on the existing
+  `needs:` and present on `pull_request` + `merge_group` — modeled on the existing
   [`tests/test_archive_guard_workflow.py`](../tests/test_archive_guard_workflow.py) and
   [`tests/test_ci_sequence_safety_hatch.py`](../tests/test_ci_sequence_safety_hatch.py).
 
@@ -441,7 +441,7 @@ the tightening is authored by whoever did the cleanup, and it is signed because 
 - Needs no bot, no token, no scheduled write, and therefore has no signing exposure.
 
 **Weaknesses.**
-- **A ratchet is only as good as its floor, and the floor is a judgement call.** Nothing in
+- **A ratchet is only as good as its floor, and the floor is a judgment call.** Nothing in
   MECH tells us what `AGENTS.md` *should* weigh. MECH §5's "under 200 lines" is documentation
   guidance, and MECH §8.6 confirms no benchmark backs it. §6's 30,000-byte terminal target
   converges from two independent routes, but it remains a defensible guess.
@@ -494,7 +494,7 @@ than inventing anything. The reference implementation is
 
 | Trailer | Waives | Economics |
 |---------|--------|-----------|
-| `Allow-Budget-Overrun: <file>\|*` | the rate check and the level check, **for this PR only** | a **loan**. The ceiling is unchanged, so the *next* PR touching that file inherits the overrun and fails until it is repaid or a raise is authorised. |
+| `Allow-Budget-Overrun: <file>\|*` | the rate check and the level check, **for this PR only** | a **loan**. The ceiling is unchanged, so the *next* PR touching that file inherits the overrun and fails until it is repaid or a raise is authorized. |
 | `Allow-Budget-Raise: <file>\|*` | ratchet rule 1, permitting a declared ceiling to increase | a **permanent, legible** concession. The number goes up in a diff, in a config file, where a reviewer sees it. |
 
 The loan structure is the anti-abuse mechanism, and it is the one thing here that
@@ -508,13 +508,13 @@ weaker deterrent than a hard block and a much stronger one than a warning.
 1. **Per-run.** Every waiver use emits a `::warning::` annotation (visible on the PR's checks
    tab without opening logs) *and* a `$GITHUB_STEP_SUMMARY` row naming the file, the bytes
    waived, the trailer's stated reason, and the commit author.
-2. **Monthly ledger.** `.github/workflows/memory-budget-alarm.yml`, modelled directly on
+2. **Monthly ledger.** `.github/workflows/memory-budget-alarm.yml`, modeled directly on
    [`.github/workflows/pr-budget-alarm.yml`](../.github/workflows/pr-budget-alarm.yml): daily
    cron, `permissions: contents: read`, scans `git log` on main for `Allow-Budget-*` trailers
    in the trailing 30 days, **always** writes a step-summary table, and posts to Slack via
    `SLACK_WEBHOOK_URL` only on breach of `MEMORY_WAIVER_ALARM` (repo variable, default 3/month)
    — mirroring `pr-budget-alarm.yml:80-86`'s `PR_BUDGET_WARN` / `PR_BUDGET_ALARM` contract and
-   its strictly-non-blocking Slack behaviour (`:149-166`).
+   its strictly-non-blocking Slack behavior (`:149-166`).
 3. **Ratchet interlock.** Waiver count is an input to D2 rule 3: a rate step-down requires
    `<= 1` waiver in the preceding window. **Waiver use directly and mechanically stalls the
    ratchet.** Over-waiving does not merely look bad; it freezes progress.
@@ -536,7 +536,7 @@ weaker deterrent than a hard block and a much stronger one than a warning.
   can click-merge past every non-nuclear stage regardless — including the Cursor App itself.
   **The gate's guaranteed value is the visible red at review, not prevention.** `ci.yml:787-794`
   already says exactly this about `sequence-safety`, and it is no less true here.
-- The loan penalises the *wrong person*. The author who inherits the debt did not create it.
+- The loan penalizes the *wrong person*. The author who inherits the debt did not create it.
   That is intentional (it makes the externality visible) and it is also unjust, and both are
   true at once.
 - **The squash trap.** Trailers live in commit messages; GitHub's squash merge composes a new
@@ -550,7 +550,7 @@ weaker deterrent than a hard block and a much stronger one than a warning.
   reflow artifacts, correctly waived. The third **looked identical** and was real content
   loss: `76e4513` reformatted nine notes files (568 insertions / 572 deletions — net *minus
   four lines*, the signature of a harmless reflow) and silently removed three substantive
-  owner-decision blockquotes. It was fixed by restoration, not waiver, in `40230d2` (#1165).
+  Overtoad-decision blockquotes. It was fixed by restoration, not waiver, in `40230d2` (#1165).
   The pattern-match "this is the reflow thing again, waive it" was wrong precisely because the
   two are indistinguishable at the level anyone actually looks at.
 - The general form: **a waiver used three times correctly trains everyone to use it the fourth
@@ -562,7 +562,7 @@ weaker deterrent than a hard block and a much stronger one than a warning.
 - **The trailer requires a free-text reason**, and the checker FAILs a bare
   `Allow-Budget-Overrun: AGENTS.md` with no `— <reason>` suffix. A waiver you must justify in
   prose is measurably harder to write reflexively than one you can paste.
-  > **CORRECTION 2026-08-24 — NOT IMPLEMENTED, and the stated behaviour was inverted.** The
+  > **CORRECTION 2026-08-24 — NOT IMPLEMENTED, and the stated behavior was inverted.** The
   > checker accepted **only** the bare form and silently discarded the `— <reason>` form this
   > bullet mandates. As of 2026-08-24 **both** forms are accepted and an unparseable claim is
   > reported rather than dropped; requiring a reason is still an open, deliberate decision. See
@@ -595,7 +595,7 @@ The discriminating question is one word longer:
 
 If **no**, the content is genre B (BASE §8) and does not belong in a resident file, however
 true and however expensive it was to learn. This is the whole routing decision, and it is
-decidable by an agent at 02:00 without judgement calls about importance.
+decidable by an agent at 02:00 without judgment calls about importance.
 
 #### The decision procedure
 
@@ -630,11 +630,11 @@ Three grounded warnings that belong beside the table:
 **Analysis**
 
 **Strengths.**
-- Decidable without judgement. The cross-task test is a *yes/no about scope*, not a weighing
+- Decidable without judgment. The cross-task test is a *yes/no about scope*, not a weighing
   of value — which is exactly why an unattended agent can apply it consistently.
 - Every destination named already exists or is a two-line change: `docs/REFERENCE.md` (28 H2 /
   73 H2+H3 sections, 162,231 bytes), `.claude/skills/` (3 skills), `notes/` (14 subdirs).
-  MECH §4 confirms rows 3 and 4 genuinely defer loading — this is not `@`-import theatre
+  MECH §4 confirms rows 3 and 4 genuinely defer loading — this is not `@`-import theater
   (MECH §3).
 - Row 2 is where the volume goes, and BASE §5 shows the destination is already built:
   `docs/REFERENCE.md` carries sections on precisely the subjects `## Key Files` documents at
@@ -740,9 +740,9 @@ The flood analysis already proposed per-class disjoint file scopes for the fleet
 automation owns `docs/**`+`AGENTS.md`, test automation owns `tests/**`"*). Rejected here as
 the primary mechanism for three reasons: it is a Cursor-**dashboard** setting the repo cannot
 verify or enforce; sections are not stable (the tree-drift gate exists precisely because
-structure drifts); and a single owner per section is a serialisation bottleneck exactly where
+structure drifts); and a single owner per section is a serialization bottleneck exactly where
 throughput is the point. It remains a good *supplementary* control at the fleet's source, and
-is listed as an owner decision in §11.
+is listed as an Overtoad decision in §11.
 
 **Analysis**
 
@@ -826,8 +826,8 @@ shrink anything.
 Two directives that look hook-able and are not, worth naming so nobody tries:
 
 - **Thread handoff at 95–99 % context** (`AGENTS.md:1042-1115`, 3,874 bytes — the second
-  largest genre-A block). There is **no tool call to intercept**: it is a judgement about the
-  session's own context utilisation. It stays prose, or becomes a Skill with a resident
+  largest genre-A block). There is **no tool call to intercept**: it is a judgment about the
+  session's own context utilization. It stays prose, or becomes a Skill with a resident
   trigger line. No hook can help.
 - **The worktree *procedure*** (`AGENTS.md:950-1041`, 4,165 bytes). The *destination* rule is
   hook-able (above); the seven-phase procedure is a Skill (D4 row 3), not a hook.
@@ -924,7 +924,7 @@ I am reporting this against my own mechanism because it is the most useful thing
 section: the naive signal has a **100 % false-positive rate at this implementation**. It is
 therefore specified as **WARN-only with a maintained allowlist**, never a gate, and the
 allowlist's first seven entries are above. A future refinement (resolve against sub-package
-roots; recognise an anti-resurrection sentence pattern) would improve precision — but it would
+roots; recognize an anti-resurrection sentence pattern) would improve precision — but it would
 be dishonest to claim precision I have not built.
 
 **Analysis**
@@ -1005,7 +1005,7 @@ reduction the mechanism does not produce.
 
 ### 5.2 Gate fatigue and waiver abuse
 
-This repo's own history is the evidence, and it is not favourable.
+This repo's own history is the evidence, and it is not favorable.
 
 - The `Allow-Symbol-Loss:` / `Allow-Docs-Rewrite:` trailers plus a WARN-only label hatch
   (`ci.yml:796-803`) exist because a hard screen needed relief valves within weeks.
@@ -1013,7 +1013,7 @@ This repo's own history is the evidence, and it is not favourable.
   time. Two prior recurrences were harmless reflows, correctly waived. The third was **real
   content loss** — `76e4513` reformatted nine notes files at 568 insertions / 572 deletions
   (net *−4 lines*, indistinguishable from a reflow) and removed three substantive
-  owner-decision blockquotes. Restored, not waived, in `40230d2` (#1165).
+  Overtoad-decision blockquotes. Restored, not waived, in `40230d2` (#1165).
 
 What stops the budget waiver becoming the default path:
 
@@ -1029,7 +1029,7 @@ What stops the budget waiver becoming the default path:
 always-bypass actors can click-merge past every non-nuclear stage
 ([flood analysis](JUNIPER_2026-07-28_JUNIPER-ML_CURSOR-PR-FLOOD-REMEDIATION-ANALYSIS.md):448-449),
 including the Cursor App itself. `ci.yml:791-794` already concedes the equivalent point for
-`sequence-safety`: *"Even promoted, the owner + Cursor App always-bypass it, so its guaranteed
+`sequence-safety`: *"Even promoted, the Overtoad + Cursor App always-bypass it, so its guaranteed
 value is the visible red at review."* **The same ceiling applies to every gate in this
 proposal.** The budget gate's guaranteed value is a legible number at review time and a
 metered ledger — not prevention.
@@ -1096,7 +1096,7 @@ it duplicates, with a 512-character line-length limit permitting far more.
 
 **The structural answer: the budget and the deletion screen form a vise.**
 
-- The **size budget** (D1) penalises bytes in the resident file.
+- The **size budget** (D1) penalizes bytes in the resident file.
 - The **docs deletion-magnitude screen** — `juniper-docs-additions-check`, **required** on all
   nine repos as of `e209b74` (#1166) — FAILs on a deleted Markdown heading or a `>=5`-line
   deletion run, over a scope that includes `AGENTS.md` (`ci.yml:873-877`).
@@ -1118,7 +1118,7 @@ Three honest qualifications:
   *this* waiver is checkable by a reviewer in seconds — the content is visible in the same
   diff, at its destination.
 - The #1165 case proves the screen's limits: a **net −4 line** reformat destroyed 116 tokens of
-  owner decisions and was nearly waived as a reflow. A byte-neutral edit can be catastrophic,
+  Overtoad decisions and was nearly waived as a reflow. A byte-neutral edit can be catastrophic,
   and no size budget will ever see it. The docs screen caught it; the size budget structurally
   could not have.
 - A **density counter-metric**, reported never gated: mean bytes/line and the count of lines
@@ -1207,13 +1207,13 @@ Each step requires the prior step held for 30 days with `<= 1` waiver.
 
 Soaking at the terminal value and blocking on a ladder is deliberate: an advisory gate set at
 the *blocking* threshold tells you only whether that threshold is survivable, whereas one set
-at the terminal value tells you the full distance to be travelled.
+at the terminal value tells you the full distance to be traveled.
 
 ### 6.3 Projected growth
 
 Status quo, two projections, both from the fact base:
 **(a)** linear at the measured 92,796 bytes/30 days = 3,093 B/day;
-**(b)** BASE §2's characterisation — "roughly doubling every two months."
+**(b)** BASE §2's characterization — "roughly doubling every two months."
 
 | Date | (a) linear | (b) doubling/2 mo | **Proposal D alone** | **D + a cleanup companion** |
 |------|-----------:|------------------:|---------------------:|----------------------------:|
@@ -1241,7 +1241,7 @@ Read this table honestly:
 
 Of the four proposals this one is the natural home for `MEMORY.md`, because `MEMORY.md` is
 purely a governance problem: it has a **hard limit**, the overflow is **silent**, and there is
-nothing to reorganise — it is a flat list of one-line index entries.
+nothing to reorganize — it is a flat list of one-line index entries.
 
 ### 7.1 The position, measured
 
@@ -1357,7 +1357,7 @@ merely stops being resident. That is a genuinely cheap eviction, and it is the r
   is a categorically weaker guarantee than the rest of this proposal, and pretending otherwise
   would be the worst thing in the document.
 - The file is written by the agent, not by a human following a convention — so the per-entry
-  cap must be honoured by whatever writes the index, which this proposal cannot control.
+  cap must be honored by whatever writes the index, which this proposal cannot control.
 - Doubling headroom buys ~33 more days at the current rate. It defers; it does not solve.
 
 **Risks.**
@@ -1408,7 +1408,7 @@ Blocks nothing. `RELEASE_TRAIN_MODE`-style kill switch: repo variable `MEMORY_BU
 | Adds | |
 |------|--|
 | `ci.yml` job `memory-budget` | `pull_request` + `merge_group`; **never** in the Quality Gate `needs:`; `merge_group` short-circuits green before checkout |
-| `tests/test_memory_budget_workflow.py` | workflow lint, modelled on `tests/test_archive_guard_workflow.py` |
+| `tests/test_memory_budget_workflow.py` | workflow lint, modeled on `tests/test_archive_guard_workflow.py` |
 | `notes/memory-inbox/README.md` | the D5 contract, ~20 lines |
 | `docs/REFERENCE.md` § Memory Budget Governance | the operator surface, incl. the D4 routing table |
 
@@ -1456,13 +1456,13 @@ the ~33-day truncation estimate holds.
 ### Phase 5 — Level axis, ratchet, hooks
 
 - `max_bytes` set to the then-current size + `LEVEL_SLACK`; ratchet rules 1 and 2 enabled.
-- `.gitignore` negation for `.claude/rules/` and (if §12.1 resolves favourably)
+- `.gitignore` negation for `.claude/rules/` and (if §12.1 resolves favorably)
   `.claude/hooks/` + `.claude/settings.json`; `util/install_agents.bash` extended.
 - The four D6 hooks; `util/agent_suite_doctor.py` gains `check_hooks`.
 
 **Sequencing constraint.** The level axis is inert until a companion proposal cuts the file
 (§10). Phase 5 may ship before that — it simply does nothing until then, which is the correct
-behaviour for a ratchet with nothing yet to hold.
+behavior for a ratchet with nothing yet to hold.
 **Revert:** unset `max_bytes`; delete the hooks directory.
 
 ---
@@ -1517,15 +1517,15 @@ brief asks for, and it is unflattering in exactly two rows.
 | §7 `MEMORY.md` | **Yes** | none — and it is the one part that ships fastest and matters soonest |
 
 **The summary sentence.** Proposal D is a complete solution to *rate* and a partial solution to
-*level*. A proposal that reorganises `AGENTS.md` is a complete solution to *level* and no
+*level*. A proposal that reorganizes `AGENTS.md` is a complete solution to *level* and no
 solution at all to *rate* — its work is undone in 44 days (§3.2). **Neither is sufficient; the
-pair is.** If the owner adopts exactly one, adopt a cutting proposal, because 170 KB now is
-worse than 290 KB later; if the owner adopts exactly one *and* expects it to still be true in
+pair is.** If the Overtoad adopts exactly one, adopt a cutting proposal, because 170 KB now is
+worse than 290 KB later; if the Overtoad adopts exactly one *and* expects it to still be true in
 2027, adopt this one.
 
 ---
 
-## 11. Owner decisions and open questions
+## 11. The Overtoad decisions and open questions
 
 Marked as decisions, not guessed at.
 
@@ -1601,7 +1601,7 @@ unverified fact in the document, which is why §7's guardrails include a direct 
 ### 12.3 The threshold formula's `r` (MECH §8.1)
 
 MECH §8.1 marks the semantics of `Vk(e,jC())` as inferred. **Nothing in this proposal depends
-on it.** Proposal D never optimises for the per-file warning (§2, non-goals), because MECH §1
+on it.** Proposal D never optimizes for the per-file warning (§2, non-goals), because MECH §1
 consequence 1 establishes the warning is per-file and therefore gameable by splitting. Every
 threshold here is a token-cost budget. If `r` is something other than the context-window size,
 this document is unaffected.
@@ -1628,7 +1628,7 @@ re-tune is itself a visible, waivered event.
 
 | Test | Covers | Precedent |
 |------|--------|-----------|
-| `tests/test_memory_budget_check.py` | every §5.3 negative control; rate/level maths; ratchet rules 1–3; waiver parse incl. `test_waiver_requires_reason` and `test_waiver_does_not_waive_ratchet_rule_1`; `MEMORY.md` stripping + binding-axis selection; exit matrix 0/1/2 | `tests/test_release_train_archive_guard.py` — hermetic, injected diff, no network |
+| `tests/test_memory_budget_check.py` | every §5.3 negative control; rate/level math; ratchet rules 1–3; waiver parse incl. `test_waiver_requires_reason` and `test_waiver_does_not_waive_ratchet_rule_1`; `MEMORY.md` stripping + binding-axis selection; exit matrix 0/1/2 | `tests/test_release_train_archive_guard.py` — hermetic, injected diff, no network |
 | `tests/test_memory_budget_workflow.py` | job present on `pull_request` + `merge_group`; **absent** from the Quality Gate `needs:`; `merge_group` short-circuit before checkout; `fetch-depth: 0`; `permissions: contents: read` | `tests/test_archive_guard_workflow.py`, `tests/test_ci_sequence_safety_hatch.py` |
 | extension to `tests/test_agent_suite_doctor.py` | `check_hooks` fail-closed on absent/empty config | `DoctorDiscoveryCheckTest`, `agent_suite_doctor.py:167-186` |
 

@@ -16,7 +16,7 @@ package. It is the plan I would stake the project on: what to adopt, what to rej
 order, with the gates that make each step verifiable and the risks that survive full execution.
 
 **Status**: RECOMMENDED PLAN — not ratified. It proposes deleting ~89% of the file that governs
-every session in this repo. It should be read against synthesis 2 and decided by the owner.
+every session in this repo. It should be read against synthesis 2 and decided by the Overtoad.
 
 Inputs (this document does not re-derive them and must not contradict them):
 
@@ -56,7 +56,7 @@ short list of imports from B and A.** Concretely:
 | The CI topology: standalone job, `pull_request` + `merge_group`, `merge_group` short-circuits green before checkout, **absent from the Quality Gate `needs:`**, promoted only in the branch ruleset | **D** | Verified: `required-checks` `needs:` is `[pre-commit, tests, build, docs, security, claude-yaml-audit, dependency-docs, sops-validation]` (`ci.yml:1305`) and the `sequence-safety` job documents exactly why a PR-only job must stay out of it (`ci.yml:787-794`). A/B/C all wire shared-budget gates into `Regression Tests`, which is required **and** push-triggered — a shared budget there reddens main for a state each PR was green on. |
 | The vacuous-pass negative-control discipline, one control per gate, including ground-truth measurement the checker did not compute | **D** | The repo has a documented vacuous-pass class with three instances in one day. D's §5.3 is the only complete treatment in the four documents. |
 | `MEMORY.md` triage: eviction pass, per-entry discipline, offline checker, canary entry | **D** | The only genuinely urgent item (§2). |
-| The two-sided ledger pattern (`ENFORCED` / `KNOWN_GAP`, modelled on [`tests/test_service_fork_drift.py`](../tests/test_service_fork_drift.py)) applied to the **destination inventory** | **B** | B's best single anti-vacuous idea: with an empty input the gate fails loudly instead of passing. Applied here to "every relocated block has a named destination, or an explicit exception with a reason". |
+| The two-sided ledger pattern (`ENFORCED` / `KNOWN_GAP`, modeled on [`tests/test_service_fork_drift.py`](../tests/test_service_fork_drift.py)) applied to the **destination inventory** | **B** | B's best single anti-vacuous idea: with an empty input the gate fails loudly instead of passing. Applied here to "every relocated block has a named destination, or an explicit exception with a reason". |
 | The MECH §8c worktree canary and merge-then-`pull --ff-only` sequencing | **B** | B is the only proposal that found it; the arithmetic audit rates it a shared Phase-0 for whichever plan wins. |
 | The gate-minimal-tree reading (23-line minimum including one nested `agent_templates/` node) | **A** | A is the only proposal that read all four assertions in [`tests/test_agents_md_tree_drift.py`](../tests/test_agents_md_tree_drift.py); B's and C's trees fail `:114-116` (finding 7). |
 
@@ -108,7 +108,7 @@ worktrees, the act required to merge — update your branch — pulls other peop
 30-day rolling window and can break the required check the author cannot repair. The overrun
 "loan" then bills every in-flight PR at once, and >1 waiver freezes the ratchet through D's own
 step-down interlock. The **level** axis is deterministic per-commit and has none of this
-behaviour; it becomes the blocking one.
+behavior; it becomes the blocking one.
 
 **Proposal D's inbox (D5) is deferred, not adopted.** `notes/memory-inbox/` is inside the docs
 screen's scope, so every weekly curation PR deletes files under a required check and needs a
@@ -311,7 +311,7 @@ Two hard rules:
   job to WARN-only and is invisible to `main-verify` (`docs/REFERENCE.md:828`).
 
 The trailer is a *classification* waiver, never a *loss* waiver. The 2026-08-18 lesson stands:
-a net −4-line reflow destroyed 116 tokens of owner decisions and was nearly waived as cosmetic;
+a net −4-line reflow destroyed 116 tokens of Overtoad decisions and was nearly waived as cosmetic;
 the fix was restoration (ml#1165), not a waiver. §6 G3 makes "prove it was relocated" mechanical
 rather than conventional.
 
@@ -380,7 +380,7 @@ Ships:
   `merge_group`, `merge_group` short-circuits to a green notice before any checkout,
   `permissions: contents: read`, never path-filtered (a required context that never reports is
   never satisfied), and **absent from the Quality Gate `needs:`**.
-- `tests/test_memory_budget_workflow.py`, modelled on the existing
+- `tests/test_memory_budget_workflow.py`, modeled on the existing
   `tests/test_archive_guard_workflow.py`.
 - `docs/REFERENCE.md` § Memory Budget Governance — the operator surface and the routing table.
 - The rate axis: **report-only, permanently** (§1.2). Reported side by side with
@@ -525,7 +525,7 @@ Two properties that hold across the set:
   five pre-commit Python hooks, so the unittest **is** the gate — the same reason
   `tests/test_template_library_drift.py` had to be wired explicitly.
 
-### 6.1 The behavioural soak — the only honest test of §1.3
+### 6.1 The behavioral soak — the only honest test of §1.3
 
 Mechanical gates prove the bytes moved. They cannot prove an agent still finds them.
 
@@ -533,7 +533,7 @@ Mechanical gates prove the bytes moved. They cannot prove an agent still finds t
   project's own standing method rule: on a stochastic effect, report rates over N ≥ 20.)
 - **Metric**: did the session open the relocated destination before editing the component?
   Observable in the transcript.
-- **Pass bar (owner, OD-6)**: recommended ≥80%, with **zero** incidents in which a session
+- **Pass bar (Overtoad, OD-6)**: recommended ≥80%, with **zero** incidents in which a session
   contradicted a relocated contract.
 - **On failure, the ladder — and it is not "re-inline"**: (a) add the missing `## Where To Look`
   row; (b) wire the pinning gate; (c) only then consider a path-scoped rule, accepting that it
@@ -541,7 +541,7 @@ Mechanical gates prove the bytes moved. They cannot prove an agent still finds t
 
 ---
 
-## 7. Owner decisions
+## 7. The Overtoad decisions
 
 | # | Decision | Options | Recommendation |
 |---|----------|---------|----------------|
@@ -552,7 +552,7 @@ Mechanical gates prove the bytes moved. They cannot prove an agent still finds t
 | **OD-4** | `claudeMdExcludes` for the parent | adopt · decline | **Decline.** 10,818 chars for an exclusion predicate MECH §8 item 3 lists as unconfirmed, a nine-repo blast radius, and — decisively — the setting would have to live somewhere that reaches worktrees, which today it does not (see OD-7). Treat the bytes as unbanked. |
 | **OD-5** | Put `/home/pcalnon/Development/python/Juniper/` under version control | own repo · vendored snapshot + drift test in juniper-ml · leave | **Own repo, with the same four `AGENTS.md` gates.** 11,016 additive bytes, nine repos, no history, no diff, no revert, no CI. Not a blocker for Phases 0–8 — this plan deliberately deletes *nothing* on the parent's strength — but it is the largest ungoverned surface in the ecosystem. |
 | **OD-6** | Soak pass bar and rollback trigger | ≥80% / other | **≥80% with zero contradicted-contract incidents**, ladder as §6.1. |
-| **OD-7** | The settings asymmetry | do nothing · track a project `.claude/settings.json` | **Do nothing for this plan** — nothing here depends on settings. If hooks are ever adopted, note that `.claude/settings.json` is gitignored by `.gitignore:177`, that the main checkout has an active `settings.local.json` (1,801 B) which worktrees do not inherit, and that a settings file also carries **permissions**, so it must be owner-authored. |
+| **OD-7** | The settings asymmetry | do nothing · track a project `.claude/settings.json` | **Do nothing for this plan** — nothing here depends on settings. If hooks are ever adopted, note that `.claude/settings.json` is gitignored by `.gitignore:177`, that the main checkout has an active `settings.local.json` (1,801 B) which worktrees do not inherit, and that a settings file also carries **permissions**, so it must be Overtoad-authored. |
 | **OD-8** | Run A's model-invocable-skill probe as an independent experiment | yes · no | **Yes, off the critical path.** Half a day, revertible by deleting one directory, and the answer is useful to any future design. |
 | **OD-9** | `MEMORY.md` per-entry discipline | 120-byte cap · 150-byte cap · none | **150 bytes as a stated discipline, not a rewrite campaign.** 120 frees 3,873 bytes but touches 113 of 139 entries; 150 frees 1,892 by touching 20. The eviction pass (5,471 bytes of candidates) is the real lever. |
 
@@ -630,7 +630,7 @@ unmeasured — which this repo's own recent history argues against.
    compression targets, not measurements. If the core lands at 24,000 instead, the ceiling
    absorbs it and nothing breaks — but the "200-line guideline" framing does.
 2. **That the canary's `CANARY-ABSENT` is conclusive.** The positive control rules out a broken
-   probe; it does not rule out a fourth mechanism nobody has hypothesised. Treat H-b as
+   probe; it does not rule out a fourth mechanism nobody has hypothesized. Treat H-b as
    "no evidence of the hazard", not "the hazard is impossible", and keep the ordering anyway.
 3. **The 4-chars-per-token divisor.** MECH §8 lists `eR()` returning 4 or 3 as unverified. At 3,
    today's always-on load is 34% of a 200k window rather than 25%, and the post-plan figure is

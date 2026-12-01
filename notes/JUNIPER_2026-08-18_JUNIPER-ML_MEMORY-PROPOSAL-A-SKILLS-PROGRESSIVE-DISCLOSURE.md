@@ -13,7 +13,7 @@
 
 This is **Proposal A** of four independent, competing proposals for the 2026-08-18
 shared-session-memory design effort. It is not a plan of record. It argues one
-architectural bet as hard and as honestly as it can, so the owner can compare four
+architectural bet as hard and as honestly as it can, so the Overtoad can compare four
 arguments rather than four summaries.
 
 **The bet:** the bulk of `AGENTS.md` should become **Skills**, whose bodies load only when
@@ -99,7 +99,7 @@ Per-domain share of those 1,298 lines: release-train 40.2% (120 commits), host-o
 25.0% (82), experiments 15.6% (45), env/install drift 8.9% (42), agent-suite 5.3% (37),
 fleet/sequence-safety 2.2% (8), other 2.6% (9).
 
-### 1.3 The mandatory language is overwhelmingly *not* agent behaviour
+### 1.3 The mandatory language is overwhelmingly *not* agent behavior
 
 Doc 1 §8 counts 164 lines carrying mandatory language and argues they mix two genres. Locating
 them by section (predicate: case-insensitive `must|mandatory|never|prohibited|always|required`,
@@ -112,7 +112,7 @@ not the total, is what matters here):
 | 21 | `## CI/CD Pipelines` | B |
 | 8 | `## Repository Structure` | B |
 | 5 | `## Shared Service-Core Contracts` | B, but **security**-load-bearing |
-| 5 | `## Thread Handoff` | **A — agent behaviour** |
+| 5 | `## Thread Handoff` | **A — agent behavior** |
 | 4 | `## Conventions` | **A** |
 | 4 | `## Worktree Procedures` | **A** |
 | 2 | `## Publishing` | **A** (the Release convention) |
@@ -552,7 +552,7 @@ the worst case.
 
 ## 9. Runtime failure modes: compaction and discovery
 
-### 9.1 Compaction behaviour
+### 9.1 Compaction behavior
 
 Doc 2 §4a: re-attach is capped at **5,000 tokens per skill / 25,000 total, oldest dropped**,
 and **truncation keeps the start of the file**.
@@ -589,7 +589,7 @@ idempotent, not stateful.
 The question this proposal must answer honestly: **when the model does not invoke the skill
 holding a safety rule, what is lost?**
 
-The measurement in [§1.3](#13-the-mandatory-language-is-overwhelmingly-not-agent-behaviour)
+The measurement in [§1.3](#13-the-mandatory-language-is-overwhelmingly-not-agent-behavior)
 makes the answer unusually clean. Of the 160 lines carrying mandatory language, **139 (87%) are
 component contracts inside the three sections this proposal relocates**, and **16 are genre A**.
 Those two populations have completely different consequences on a miss, so they get completely
@@ -616,7 +616,7 @@ every one of them resident and unchanged.
 It also states plainly that keeping them resident is **not the same as enforcing them**
 (doc 2 §6). The `/tmp/` rule in particular guards against a permanent data loss that has already
 happened once (`AGENTS.md:915`), and it is a `Write`-tool path predicate that a `PreToolUse` hook
-could enforce exactly. That is [open question 3](#18-open-questions-for-the-owner), and it is out
+could enforce exactly. That is [open question 3](#18-open-questions-for-the-overtoad), and it is out
 of scope here only because it is orthogonal to the Skills bet, not because it is unimportant.
 
 **Tier 2 — `paths:`-scoped rules (5 lines).** The `juniper-service-core` security invariants
@@ -709,7 +709,7 @@ Three further effects, each concrete:
 
 > Post-mortem detail about a component goes in that component's skill body, under
 > `## Failure classes`. If the component has no skill, it goes in `docs/REFERENCE.md`. It does
-> **not** go in `AGENTS.md` unless it changes an agent-behaviour rule.
+> **not** go in `AGENTS.md` unless it changes an agent-behavior rule.
 
 That rule alone is worth nothing — it is exactly the kind of convention that produced the
 current file. What stops the skills becoming eleven small monoliths is three mechanical gates
@@ -727,9 +727,9 @@ current file. What stops the skills becoming eleven small monoliths is three mec
 
 **Honest statement of what this does and does not fix.** Gate 3 is the only one that addresses
 the *rate*; gates 1 and 2 address the *level*. A determined stream of sessions can still fill
-110,000 chars and then start trading, and trading requires judgement no gate supplies. This
+110,000 chars and then start trading, and trading requires judgment no gate supplies. This
 proposal makes unbounded growth impossible and makes bounded growth a visible, reviewed
-transaction. It does not make the judgement for anyone.
+transaction. It does not make the judgment for anyone.
 
 ---
 
@@ -762,9 +762,9 @@ starved by canopy's. **A naive fleet rollout destroys its own discovery.**
 - Procedural skills (`template-agent`, `service-smoke`, `ui-test-author`) are fleet-wide
   procedures and are exactly what the mirror exists for.
 
-Concrete change to [`util/install_agents.bash`](../util/install_agents.bash): honour an
+Concrete change to [`util/install_agents.bash`](../util/install_agents.bash): honor an
 `x-juniper-mirror: false` frontmatter key (skip the link), defaulting to mirror-on so existing
-behaviour is unchanged. Approximately 6 lines, covered by the existing
+behavior is unchanged. Approximately 6 lines, covered by the existing
 `tests/test_install_agents.py` harness pattern.
 
 Steady-state listing per repo: that repo's ~11 reference skills (≈3,850 chars) plus the 3
@@ -832,7 +832,7 @@ monitor burns its whole timeout per package.
   round-trip, not preventing the defect. This generalizes: the repo ships **89 test modules**
   for **65 non-ad-hoc `util/` scripts**, and 51 of the 154 `## Key Files` sub-bullets name
   their own pin explicitly.
-- New gate `tests/test_skills_frontmatter.py`, modelled directly on
+- New gate `tests/test_skills_frontmatter.py`, modeled directly on
   [`tests/test_agents_frontmatter.py`](../tests/test_agents_frontmatter.py): every
   `.claude/skills/*/SKILL.md` has a `name` matching its directory, a description obeying
   [§6.3](#63-description-authoring-rules-lint-enforced), a body opening with `## Invariants`,
@@ -891,7 +891,7 @@ the shipped binary that omitting `disable-model-invocation` yields exactly this.
 
 - **Zero in-repo precedent.** All three existing skills are user-only and three lints assert
   it. This proposal introduces a category with no operational history here.
-- **Invocation is a model judgement**, so it has a false-negative rate nobody has measured for
+- **Invocation is a model judgment**, so it has a false-negative rate nobody has measured for
   this repo's descriptions. Doc 2 §8 note 6 records that no published Anthropic benchmark
   measures adherence as a function of memory size either; there is no external number to
   borrow.
@@ -912,7 +912,7 @@ invisible to every session that does not ask for it by name.
   should trigger it, and a check for whether the body appears. Half a day, revertible by
   deleting one directory.
 - **The resident `## Skill Index`** ([§7.2](#72-the-residual-budget)) makes every skill
-  reachable by explicit invocation regardless. Auto-invocation is an optimisation over a
+  reachable by explicit invocation regardless. Auto-invocation is an optimization over a
   working manual path, not a single point of failure.
 - **Phase ordering** ([§14](#14-migration-path)) moves the *lowest*-stakes domain first
   (`juniper-ml-repo-map`, which is derivable content) so the first real-world test of
@@ -927,8 +927,8 @@ invisible to every session that does not ask for it by name.
 ### 12.4 D4 — The 200-line residual `AGENTS.md`
 
 **Strengths.** Hits doc 2 §5's stated target exactly. Retains **all 16 genre-A mandatory
-directives** ([§1.3](#13-the-mandatory-language-is-overwhelmingly-not-agent-behaviour)) —
-nothing that governs agent behaviour becomes lazy. Passes all four existing gates unmodified
+directives** ([§1.3](#13-the-mandatory-language-is-overwhelmingly-not-agent-behavior)) —
+nothing that governs agent behavior becomes lazy. Passes all four existing gates unmodified
 ([§7.3](#73-the-gate-minimal-tree-is-a-verified-constraint-not-a-guess)). Reduces resident
 context by **−87.9%**, and the always-on aggregate from 25.6% to 7.0% of a 200k window
 ([§13](#13-beforeafter-byte-budget)).
@@ -939,11 +939,11 @@ context by **−87.9%**, and the always-on aggregate from 25.6% to 7.0% of a 200
   Procedures` (92 → 17) and `## Thread Handoff` (74 → 16) to rules-only, relying on the two
   procedure notes to hold the how-to. If a session ignores the pointer, the procedure is one
   file-read away instead of resident — a real, if small, regression for two genre-A subjects.
-- **The line target is soft in a way the byte target is not.** A future session can honour "200
+- **The line target is soft in a way the byte target is not.** A future session can honor "200
   lines" with 200 very long lines. The gate must bound both.
 
 **Risks.** *Concrete scenario:* six months on, the residual file is 400 lines because "this one
-really is agent behaviour" happened forty times. Nothing about Skills prevents that; only the
+really is agent behavior" happened forty times. Nothing about Skills prevents that; only the
 gate does — and the current file's history is precisely that four gates protected structure and
 currency while none protected size (doc 1 §6).
 
@@ -983,7 +983,7 @@ listing 5,270 of 8,000 chars, 34% headroom.
   else — alphabetical, or by registration order — a `juniper-ml-` prefix could systematically
   disadvantage all eleven at once.
 
-**Risks.** *Concrete scenario:* the owner enables three claude.ai skills. The listing exceeds
+**Risks.** *Concrete scenario:* the Overtoad enables three claude.ai skills. The listing exceeds
 8,000 chars. Because all eleven reference skills share a prefix and (plausibly) a low
 invocation count, they are the block that loses descriptions together, and every session
 degrades simultaneously with no error anywhere.
@@ -1015,7 +1015,7 @@ the skills becoming the next 170K" — the honest answer being a number in CI, n
   of least resistance is `docs/REFERENCE.md` (uncapped, 162,231 chars) or a new `notes/`
   document. The bytes are then lazy — which is the goal — but the *placement* discipline
   erodes, and `docs/REFERENCE.md` is already 4× the size of the residual file.
-- **110,000 chars is a judgement call**, derived from the current corpus plus ~9% headroom. It
+- **110,000 chars is a judgment call**, derived from the current corpus plus ~9% headroom. It
   is defensible, not derived.
 
 **Risks.** *Concrete scenario:* two concurrent sessions each add 1,400 chars — each under the
@@ -1234,7 +1234,7 @@ Create one throwaway skill `.claude/skills/juniper-ml-probe/SKILL.md` with
 3. Run `/context` (or equivalent) and record the observed listing size.
 
 Record all three in `docs/REFERENCE.md`. **If (1) is negative, stop — Proposal A does not
-work as designed** and the owner should choose a different proposal. This is the cheapest
+work as designed** and the Overtoad should choose a different proposal. This is the cheapest
 possible test of the most expensive assumption. Delete the probe skill afterwards.
 
 ### Phase 1 — the gates, before any content moves
@@ -1317,7 +1317,7 @@ depends on a later phase; Phases 2-7 can stop at any point and leave a smaller-b
 Consolidated, so a reviewer can see the whole enforcement surface at once. Every one follows an
 existing repo pattern; none invents a new mechanism.
 
-| Gate | Type | Detects | Modelled on |
+| Gate | Type | Detects | Modeled on |
 |------|------|---------|-------------|
 | `tests/test_skills_frontmatter.py` | new unittest | frontmatter shape; `name` == directory; description 160-400 chars, keyword-first, ends in `Use before editing`; `## Invariants` first section; **`SKILL.md` ≤16,000 chars, directory ≤24,000**; **listing total ≤6,400 chars**; disjoint path globs; invocation mode correct per class | [`tests/test_agents_frontmatter.py`](../tests/test_agents_frontmatter.py) |
 | `tests/test_skill_index_drift.py` | new unittest | every skill has an `AGENTS.md` `## Skill Index` row and vice versa | [`tests/test_agents_md_tree_drift.py`](../tests/test_agents_md_tree_drift.py) |
@@ -1406,7 +1406,7 @@ byte limit. **The byte axis binds first, at roughly 35 more entries.**
 - **No effect on the bulk.** The 17 `feedback_*` and ~130 `project_*` entries are session-arc
   narrative — what was decided, what was tried, what was withdrawn. Skills are a *repo* artifact
   scoped to a repo's components; they are not a home for cross-session narrative, and pretending
-  otherwise would be exactly the category error this proposal criticises in `AGENTS.md`.
+  otherwise would be exactly the category error this proposal criticizes in `AGENTS.md`.
 - **One real structural contribution.** [§1.4](#14-some-lore-is-duplicated-four-ways) shows the
   `[skip ci]` orphan class existing in four places simultaneously, one of which is `MEMORY.md`.
   Establishing *one* durable, git-tracked, reviewed home for the "component trap" genre removes
@@ -1423,17 +1423,17 @@ accept silent memory loss in roughly 35 entries' time.
 
 ---
 
-## 18. Open questions for the owner
+## 18. Open questions for the Overtoad
 
-These are decisions, not gaps. Each is marked as belonging to the owner rather than guessed.
+These are decisions, not gaps. Each is marked as belonging to the Overtoad rather than guessed.
 
 1. **Ship Phase 0 before choosing between the four proposals?** It costs half a day and settles
-   whether Proposal A is viable at all. Recommended regardless of which proposal is favoured,
+   whether Proposal A is viable at all. Recommended regardless of which proposal is favored,
    because the answer is useful to any design that touches skills.
 2. **Is 200 lines the right residual target, or is 300 more honest?** Reaching 200 required
    trimming `## Worktree Procedures` and `## Thread Handoff` to rules-only. A 300-line target
    would keep both procedures resident at the cost of missing doc 2 §5's stated guideline. This
-   is a judgement about how much the two procedure notes are actually read.
+   is a judgment about how much the two procedure notes are actually read.
 3. **Should the 16 genre-A directives get `PreToolUse` hooks?** Doc 2 §6 says that is the only
    way to make them binding. This proposal scopes hooks out — but the `/tmp/` script-placement
    rule in particular is a `Write`-tool predicate that a hook could enforce exactly, and the
@@ -1465,7 +1465,7 @@ this repo. Before it is treated as ratified:
    independently. The 73%-single-domain figure is what justifies the granularity, and it comes
    from a heuristic domain classifier
    ([Appendix A](#appendix-a--reproducing-every-number-in-this-document)) whose regex boundaries
-   are a judgement.
+   are a judgment.
 4. **Sanity-check the 33,825-char de-duplication estimate** ([§13.3](#133-where-the-168317-characters-go))
    against two domains by hand before Phase 3. It is the least certain number here and it is
    what makes the worst case a win rather than a loss.
@@ -1510,7 +1510,7 @@ that commit's `AGENTS.md`, building a line-number → H2-section map from it, th
 `git diff -U0 <sha>^ <sha> -- AGENTS.md` and attributing each `+` line to the section at its
 post-image line number. Domain attribution repeats the procedure with a line-number → domain map
 built from the nearest preceding top-level bullet's leading code-span token, classified by these
-regexes (the judgement a re-derivation should challenge):
+regexes (the judgment a re-derivation should challenge):
 
 | Domain | Regex over the bullet's leading token |
 |--------|---------------------------------------|
@@ -1539,7 +1539,7 @@ Needles: `disableModelInvocation`, `skillListingMaxDescChars`, `function mgf(e,t
 | [`JUNIPER_2026-08-18_JUNIPER-ML_CLAUDE-CODE-MEMORY-MECHANISM-FACTS.md`](JUNIPER_2026-08-18_JUNIPER-ML_CLAUDE-CODE-MEMORY-MECHANISM-FACTS.md) | doc 2 — verified mechanism facts |
 | [`../AGENTS.md`](../AGENTS.md) | the subject |
 | [`../docs/REFERENCE.md`](../docs/REFERENCE.md) | the 162,231-char operator reference this proposal de-duplicates against |
-| [`JUNIPER_2026-02-23_JUNIPER-ML_THREAD-HANDOFF-PROCEDURE.md`](JUNIPER_2026-02-23_JUNIPER-ML_THREAD-HANDOFF-PROCEDURE.md) | the compaction mitigation [§9](#91-compaction-behaviour) relies on |
+| [`JUNIPER_2026-02-23_JUNIPER-ML_THREAD-HANDOFF-PROCEDURE.md`](JUNIPER_2026-02-23_JUNIPER-ML_THREAD-HANDOFF-PROCEDURE.md) | the compaction mitigation [§9](#91-compaction-behavior) relies on |
 | [`JUNIPER_2026-03-02_JUNIPER-ML_WORKTREE-SETUP-PROCEDURE.md`](JUNIPER_2026-03-02_JUNIPER-ML_WORKTREE-SETUP-PROCEDURE.md) | holds the worktree how-to the residual file points at |
 | [`JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md`](JUNIPER_2026-06-25_JUNIPER-ML_WORKTREE-CLEANUP-PROCEDURE-V2.md) | ditto |
 | [`JUNIPER_2026-07-22_JUNIPER-ECOSYSTEM_RELEASE-TRAIN-OPERATOR-RUNBOOK.md`](JUNIPER_2026-07-22_JUNIPER-ECOSYSTEM_RELEASE-TRAIN-OPERATOR-RUNBOOK.md) | existing home for release-train operator surface |

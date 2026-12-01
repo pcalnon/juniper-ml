@@ -231,7 +231,7 @@ Info metric.
 **Build info**: `set_build_info("juniper_canopy", APP_VERSION)` at `main.py:137`. `APP_VERSION` from `importlib.metadata.version("juniper-canopy")` with fallback `"0.4.0"`.
 **Middleware**: `PrometheusMiddleware` at `main.py:320`; `RequestIdMiddleware` added LAST at `main.py:322` so it becomes outermost (LIFO) and the `request_id` ContextVar is set before the Prometheus middleware records its sample.
 
-Canopy is special: it both **emits** metrics about its own behaviour and acts as a **client** to cascor's WebSocket streams.
+Canopy is special: it both **emits** metrics about its own behavior and acts as a **client** to cascor's WebSocket streams.
 Its metrics therefore cover the client-side health of the cascor link as well as canopy-internal state.
 
 #### WebSocket / adapter (`backend/observability.py`, `backend/adapter_validation.py`)

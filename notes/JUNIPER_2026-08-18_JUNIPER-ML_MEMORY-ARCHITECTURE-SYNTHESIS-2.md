@@ -63,7 +63,7 @@ Two facts I established that no proposal or audit records:
    entries. But eviction *alone* leaves the byte axis binding and buys only ~35 days. Capping
    **new** entries at 120 B costs zero churn, because it applies only to what the agent writes
    next, and takes the pair to **~69 days**. I also retract a claim I nearly published: the
-   BYTE→LINE axis flip I measured is an artefact of the *clip-all* lever MECH §2b rejects; under
+   BYTE→LINE axis flip I measured is an artifact of the *clip-all* lever MECH §2b rejects; under
    eviction the byte axis stays binding in all four marker sets. See [§4.5](#45-memorymd-measured).
 
 ---
@@ -108,7 +108,7 @@ blocked append terminates in a write rather than a lost lesson (D5).
 
 ### 1.3 Why C + D and not C + anything else
 
-The adversarial audit's judgement is that C+D is complementary, A+B compounding, B+D cancelling.
+The adversarial audit's judgment is that C+D is complementary, A+B compounding, B+D canceling.
 The non-obvious reason it gives is the one that decided this:
 
 > **both keep the corpus inside the docs screen's scope** — C's destination is
@@ -181,7 +181,7 @@ no new skills.
 | Rate axis as a **blocking, rolling-window** check | **Rejected** | Under `strict_required_status_checks_policy: true` the act required to merge (update-branch) is the act that can break the check, and the author has no repair (AV-N3). Replaced: level blocking, rate reported. |
 | `Allow-Budget-Overrun` as a **loan** | **Rejected** | With 23 session worktrees the debt bills every in-flight PR at once, none of which created it; and >1 waiver freezes the ratchet, so the mechanism intended to make overruns expensive freezes D's only claim to permanence (AV-W1). |
 | Net-of-deletions rate metric | **Rejected** | A net budget can be paid by deleting someone else's lore, and the deletion shape that pays it is `small-deletion / WARN` — green, no trailer (AV-W2, AV-G2). Additions-only. |
-| D6 hooks in the critical path | **Deferred** | MECH §12.1 leaves the hook config schema unverified; `.claude/settings.json` is gitignored (`.gitignore:177`); and that file also carries **permissions**, which must be owner-authored (AV-O2d). ~1.4% size benefit. Worth doing; not on this path. |
+| D6 hooks in the critical path | **Deferred** | MECH §12.1 leaves the hook config schema unverified; `.claude/settings.json` is gitignored (`.gitignore:177`); and that file also carries **permissions**, which must be Overtoad-authored (AV-O2d). ~1.4% size benefit. Worth doing; not on this path. |
 
 **Rejected from C** — two specifics, both hard CI failures as written:
 
@@ -539,7 +539,7 @@ nothing today, and the *monotonicity* rule is live from this moment so the ladde
   else's cut.
 
 **The rate axis is reported, not gated.** `additions`-only bytes per PR and a trailing-30-day
-additions total, written to the step summary and to a daily alarm modelled on
+additions total, written to the step summary and to a daily alarm modeled on
 `.github/workflows/pr-budget-alarm.yml`, alongside `docs/REFERENCE.md` and
 `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` (64,267 bytes, the fleet's second-hottest file, 158
 commits since 2026-06-01) so displacement is visible in one table. Gated: none of those three.
@@ -550,14 +550,14 @@ the cheapest green path routes *through* the capture mechanism rather than aroun
 converting a hole into a funnel). Waivers are metered to the daily alarm.
 
 > **CORRECTION 2026-08-24 — the paragraph above describes an INTENT that was never built, and
-> stated the checker's behaviour as the exact inverse of the truth.** `util/memory_budget_check.py`
+> stated the checker's behavior as the exact inverse of the truth.** `util/memory_budget_check.py`
 > accepted **only** the bare `<path>` form; the `— <reason>` form this document mandates parsed as
 > nothing at all, and was discarded **without a diagnostic**. An author following this page wrote a
 > waiver that did nothing and stayed red with the trailer sitting in their commit message. No commit
 > on `main` has ever carried either trailer at line start, so the divergence was never exercised and
 > never noticed.
 >
-> **Actual behaviour as of 2026-08-24:** both forms are accepted — bare `<path>`, and
+> **Actual behavior as of 2026-08-24:** both forms are accepted — bare `<path>`, and
 > `<path> <sep> <reason>` where `<sep>` is `-`, `–` or `—`. Anything that claims to be one of the
 > two trailers and fails to parse is now **reported** as a `::warning::` rather than dropped, which
 > is what [`docs/REFERENCE.md`](../docs/REFERENCE.md) already promised ("Waivers are always
@@ -569,7 +569,7 @@ converting a hole into a funnel). Waivers are metered to the daily alarm.
 > a parse bug. Until then, treat this paragraph as a proposal, not a description.
 
 **CI:** additive. Clean, no trailer.
-**Verification:** the new test modules; `tests/test_memory_budget_workflow.py` (modelled on
+**Verification:** the new test modules; `tests/test_memory_budget_workflow.py` (modeled on
 `tests/test_archive_guard_workflow.py`) asserting the job is absent from the Quality Gate `needs:`
 and present on `pull_request` + `merge_group`.
 **Rollback:** flip the repo variable `MEMORY_BUDGET_MODE` to `report`. No code change, no PR.
@@ -690,7 +690,7 @@ ceilings set to current size and ratcheted down as each repo is pruned. See §9.
 
 This repo has a documented vacuous-pass class — *"a check whose machinery breaks and reports
 SUCCESS; three instances in one day"*. Every gate below therefore ships with a synthetic negative
-that must **fail**, modelled on `tests/test_agents_md_tree_drift.py:109-112`
+that must **fail**, modeled on `tests/test_agents_md_tree_drift.py:109-112`
 (`test_checker_flags_a_missing_dir`), which is the repo's own reference implementation of the idea.
 
 ### 6.1 The block-level relocation proof — the single most important new control
@@ -735,7 +735,7 @@ synthetic root file with a marker removed must FAIL.
 
 ### 6.3 The destination ledger — two-sided, borrowed from B and from an existing repo pattern
 
-`conf/memory_destinations.yaml`, modelled on `tests/test_service_fork_drift.py`'s
+`conf/memory_destinations.yaml`, modeled on `tests/test_service_fork_drift.py`'s
 `ENFORCED` / `KNOWN_GAP` idiom: every relocated subject has a named destination **or** an explicit
 `UNCOVERED` entry with a reason. This is B's clause (d) — the best anti-vacuous design among the
 cutting proposals — applied to the *destination inventory* rather than to `paths:` globs, which is
@@ -767,7 +767,7 @@ nested two or more levels deep (**156** exist today), no `#NNN` issue citations 
 `Operator surface:` / `Operator detail:` trailers (**32** lines — the pointer now lives once, in
 `## Where To Look`).
 
-That last assertion is not a style rule. It is the mechanism that stops the observed behaviour from
+That last assertion is not a style rule. It is the mechanism that stops the observed behavior from
 re-running: 32 authors wrote a pointer and then wrote the summary anyway, and any hybrid that adopts
 pointers must forbid the trailer or it will simply happen again (AV-D5).
 
@@ -819,15 +819,15 @@ times means the probe is broken and must not be acted on.
 
 ---
 
-## 7. Owner decisions
+## 7. The Overtoad decisions
 
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
 | **OD-1** | Terminal `AGENTS.md` ceiling | **18,000 chars / 200 lines** · 32,443 (the mechanical residue) · other | **18,000 / 200.** 32,443 is the residue of deleting three sections and changing nothing else; the drafted core is 15,623, so 18,000 gives 2,377 chars of honest headroom without inviting a dense-but-unreadable core. |
 | **OD-2** | Rate axis after P6 | reported forever · promote to blocking (additions-only, per-PR) | **Reported forever, level blocking.** With the file at 15,623 against an 18,000 ceiling, the level axis is the binding constraint and it is per-PR deterministic. A blocking rolling-window rate under `strict_required_status_checks_policy: true` re-opens AV-N3 for no additional protection. |
-| **OD-3** | `MEMORY.md` — which lever, and how far to evict | evict only · **evict + cap NEW entries at 120 B** · cap all entries (rewrite) | **Evict + forward-only 120 B cap.** Eviction is primary (MECH §2b): the strict set alone is 24 entries / 4,147 B ≈ 90% of the headroom, and it is nearly free. Eviction alone buys ~35 days; the forward-only cap costs zero churn and takes it to ~69. Reject the clip-all variant (113 of 139 live entries rewritten for less). How far to evict — strict 24 / MECH's 35 / broad 43 — is the owner's call on what "finished" means; I would take the broad set and rely on the topic files. |
+| **OD-3** | `MEMORY.md` — which lever, and how far to evict | evict only · **evict + cap NEW entries at 120 B** · cap all entries (rewrite) | **Evict + forward-only 120 B cap.** Eviction is primary (MECH §2b): the strict set alone is 24 entries / 4,147 B ≈ 90% of the headroom, and it is nearly free. Eviction alone buys ~35 days; the forward-only cap costs zero churn and takes it to ~69. Reject the clip-all variant (113 of 139 live entries rewritten for less). How far to evict — strict 24 / MECH's 35 / broad 43 — is the Overtoad's call on what "finished" means; I would take the broad set and rely on the topic files. |
 | **OD-4** | Parent `Juniper/AGENTS.md` (11,016 B, additive to all nine repos, **no `.git`**) | leave · `claudeMdExcludes` · **put under version control** | **Version control it** — its own small repo carrying the same four `AGENTS.md` gates, or a hashed snapshot vendored into juniper-ml with a drift test. `claudeMdExcludes` rests on the unverified `Rzr` predicate (MECH §8 item 3), lives in a gitignored settings file, and does not help the other eight repos. This is a prerequisite for anyone ever *deleting on the strength of* the parent — which is why B's position is untenable and A's (which *adds* ~150 chars to it) is worse than it looks. |
-| **OD-5** | Two resident rules asserted from operating practice, not from a repo artifact — "deployment / PyPI approvals are the owner's" and "merge only on the owner's explicit per-PR approval" | confirm · strike · reword | **Confirm both.** They are recorded in the project's auto-memory index as standing feedback, not in any repo artifact — which is exactly why they belong in `## Traps With No Gate`. But the owner is the only source. |
+| **OD-5** | Two resident rules asserted from operating practice, not from a repo artifact — "deployment / PyPI approvals are the Overtoad's" and "merge only on the Overtoad's explicit per-PR approval" | confirm · strike · reword | **Confirm both.** They are recorded in the project's auto-memory index as standing feedback, not in any repo artifact — which is exactly why they belong in `## Traps With No Gate`. But the Overtoad is the only source. |
 | **OD-6** | Soak pass bar and rollback trigger (§P6) | ≥80% pointer-follow · other · no bar | **≥80% follow, and zero incidents in which a session contradicted a relocated contract.** The second half matters more than the first: a low follow rate costs turns, a contradicted contract costs work. |
 | **OD-7** | Fleet scope and timing | ml only · ml + canopy + cascor at P7 · all nine | **Gates to all nine at P7; prune ml only.** See §9 — the prune is not portable without a per-repo destination analysis. |
 | **OD-8** | The `memory-budget` job's final name — does it carry an `(Advisory)` suffix? | yes · no | **No suffix.** Decide **before P2**: the `e209b74` commit body states the suffix is part of the context string, so renaming at promotion breaks the required context. Ship the final name from day one. |
@@ -944,11 +944,11 @@ of always-on instructions before its own work begins.
 | [Grounding audit](JUNIPER_2026-08-18_JUNIPER-ML_MEMORY-PROPOSAL-VALIDATION-GROUNDING-AUDIT.md) · [Arithmetic audit](JUNIPER_2026-08-18_JUNIPER-ML_MEMORY-PROPOSAL-VALIDATION-ARITHMETIC-AUDIT.md) · [Adversarial audit](JUNIPER_2026-08-18_JUNIPER-ML_MEMORY-PROPOSAL-VALIDATION-ADVERSARIAL-AUDIT.md) | the three validation passes |
 | [`../AGENTS.md`](../AGENTS.md) | the file under discussion |
 | [`../docs/REFERENCE.md`](../docs/REFERENCE.md) | the single authoritative relocation destination |
-| [`../docs/DOCUMENTATION_OVERVIEW.md`](../docs/DOCUMENTATION_OVERVIEW.md) | the "I Want To" index `## Where To Look` is modelled on |
+| [`../docs/DOCUMENTATION_OVERVIEW.md`](../docs/DOCUMENTATION_OVERVIEW.md) | the "I Want To" index `## Where To Look` is modeled on |
 | [`../.github/workflows/ci.yml`](../.github/workflows/ci.yml) | `:626` / `:636` the `test_agents_md_*` wiring · `:720-740` the standalone-job shape · `:776` the trailers-file idiom · `:868` / `:877` the two screens |
 | [`../.github/workflows/main-verify.yml`](../.github/workflows/main-verify.yml) | `:196` the post-merge docs screen — why the trailer must survive the squash |
 | [`../.github/workflows/agents-md-touch-up.yml`](../.github/workflows/agents-md-touch-up.yml) | the date check every multi-phase migration trips |
-| [`../.github/workflows/pr-budget-alarm.yml`](../.github/workflows/pr-budget-alarm.yml) | the daily-alarm contract the memory alarm is modelled on |
+| [`../.github/workflows/pr-budget-alarm.yml`](../.github/workflows/pr-budget-alarm.yml) | the daily-alarm contract the memory alarm is modeled on |
 | [`../tests/test_agents_md_tree_drift.py`](../tests/test_agents_md_tree_drift.py) | `:109-112` the negative-control model · `:114-116` the `agent_templates/` assertion |
 | [`../tests/test_agents_md_header_schema.py`](../tests/test_agents_md_header_schema.py) | `:40-48` the self-locating idiom that makes the gates portable |
 | [`../tests/test_service_fork_drift.py`](../tests/test_service_fork_drift.py) | the two-sided ledger pattern the destination inventory copies |

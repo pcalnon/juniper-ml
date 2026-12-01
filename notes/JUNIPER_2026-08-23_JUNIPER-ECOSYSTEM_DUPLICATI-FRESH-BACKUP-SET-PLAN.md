@@ -119,7 +119,7 @@ measurements in §2/§5 rather than a rule of thumb.
 | `--dblock-size` | **500 MB** (currently 1 GB) | Duplicati's docs: larger volumes mean *"data corruption destroys the entire volume, instead of just a few chunks"* — precisely the granularity at which 1,208 volumes were just lost. 500 MB stays inside the documented 500–2000 MiB local-destination band, halves per-volume blast radius, and makes targeted restores cheaper. **Changeable later**, unlike blocksize. |
 | `--skip-files-larger-than` | **2 GB** (currently 50 MB) | With the §5 exclusions in place this drops only 8 files / 24 GiB, while *keeping* ~30 GiB of `~/.local/state/juniper-experiments/` logs that are **not reproducible** (seeded runs do not reproduce, cascor#532). Today's 50 MB cap silently discards them. |
 | `--no-auto-compact` | **`true`** initially | An interrupted compact is what destroyed the existing archive. Do not enable until a restore has been proven. |
-| retention policy | **none** initially, then generous | Retention is what marked the intermediate filesets expendable. Add only once restores are proven. **The restricted file set changes the arithmetic in our favour**: at ~181 GiB per full version instead of the ~1.29 TiB the old job scanned, the same 3.6 TB drive holds far more restore points, so retention can be materially more generous than `1W:1D,1M:1W,6M:1M,20Y:1Y` once the set is proven. |
+| retention policy | **none** initially, then generous | Retention is what marked the intermediate filesets expendable. Add only once restores are proven. **The restricted file set changes the arithmetic in our favor**: at ~181 GiB per full version instead of the ~1.29 TiB the old job scanned, the same 3.6 TB drive holds far more restore points, so retention can be materially more generous than `1W:1D,1M:1W,6M:1M,20Y:1Y` once the set is proven. |
 | `--allow-missing-source` | `true` | Keep; harmless, avoids spurious failures. |
 | encryption | gpg, passphrase **recorded outside the backup** | The passphrase exists today only as an `enc-v1:` blob in the server database. If that database is lost with the machine, the archive is unrecoverable. |
 
@@ -240,7 +240,7 @@ The fresh set is not "done" until:
 | 3 | `--blocksize` | Recommended **1 MB = the current default** (§4). **Irreversible once the first backup runs.** (A previous revision said 500 KB; corrected — that was below the default.) |
 | 4 | `--dblock-size` | Recommended **500 MB** (§4). Changeable later. |
 | 5 | Size cap + exclusions | Recommended **2 GB** plus six path exclusions (§5). Inventory done. |
-| 6 | Same passphrase or new | Owner. Whichever is chosen, record it somewhere recoverable that is **not inside the backup** — today it exists only as an `enc-v1:` blob in the server database. |
+| 6 | Same passphrase or new | The Overtoad. Whichever is chosen, record it somewhere recoverable that is **not inside the backup** — today it exists only as an `enc-v1:` blob in the server database. |
 | 7 | Retention policy | Deferred until restores are proven; then materially more generous than before, since ~181 GiB versions fit far more restore points on the same drive. |
 
 ---
@@ -267,7 +267,7 @@ merely waived:
 
 | former heading | what happened to it |
 |---|---|
-| `### Option A/B/C` (destination options) | Superseded once the owner clarified the **three-tier architecture**: `/mnt/Backups/Ubuntu` is the *specified* home for this tier, so the destination stopped being an open A/B/C choice. Option B's substance (purge to reclaim space) survives in §2, §8 row 2 and §9 steps 2–3, including the `--dry-run`-first warning. Option C's (off-machine) survives as the *existing* offline external-archive tier in §3's table. |
+| `### Option A/B/C` (destination options) | Superseded once the Overtoad clarified the **three-tier architecture**: `/mnt/Backups/Ubuntu` is the *specified* home for this tier, so the destination stopped being an open A/B/C choice. Option B's substance (purge to reclaim space) survives in §2, §8 row 2 and §9 steps 2–3, including the `--dry-run`-first warning. Option C's (off-machine) survives as the *existing* offline external-archive tier in §3's table. |
 | `## 4. Settings for the fresh job` | Same heading, body replaced wholesale when every value was re-derived from measurement. |
 | `## 5. The 50 MB skip must become an explicit decision` | Renamed to **§5 Replace the size cap with path exclusions** and expanded ~3x, once measurement showed the cap is the wrong instrument. |
 

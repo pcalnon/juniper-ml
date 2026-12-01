@@ -1,0 +1,219 @@
+[
+ {
+  "id": "R3-01a",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/verify_archived.py",
+  "old": "is deleted or staged, and each archived copy still hashes to its recorded sha256 (a link: its target text). Exit 1\notherwise, printing why.",
+  "new": "is deleted or staged, and each archived copy, and the worktree's own copy of each recorded path, still hashes to its\nrecorded sha256 (a link: its target text), so no dirty file has changed since the archive. Exit 1 otherwise, printing why.",
+  "why": "The docstring promises 'no file became dirty since the archive' but the code never reads the worktree's files, so an already-dirty file edited after the archive passes."
+ },
+ {
+  "id": "R3-01b",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/verify_archived.py",
+  "old": "for rel, digest in recorded.items():\n    copy = here / name / \"uncommitted\" / rel\n    data = os.readlink(copy).encode() if copy.is_symlink() else (copy.read_bytes() if copy.is_file() else None)\n    if data is None or hashlib.sha256(data).hexdigest() != digest:\n        problems.append(f\"archived copy missing or changed: {rel}\")\n",
+  "new": "def content(path: Path) -> bytes | None:\n    \"\"\"A link's target text, a regular file's bytes, or None (absent, or another kind of file).\"\"\"\n    if path.is_symlink():\n        return os.readlink(path).encode()\n    return path.read_bytes() if path.is_file() else None\n\n\nfor rel, digest in recorded.items():\n    data = content(here / name / \"uncommitted\" / rel)\n    if data is None or hashlib.sha256(data).hexdigest() != digest:\n        problems.append(f\"archived copy missing or changed: {rel}\")\n    live = content(Path(worktree) / rel)\n    if live is None or hashlib.sha256(live).hexdigest() != digest:\n        problems.append(f\"changed since the archive, its new content archived nowhere: {rel}\")\n",
+  "why": "Hash the live file too: the TSV's sha256 is the source's at archive time (archive_uncommitted.py checked copy == source), so a mismatch means the worktree changed after the archive. Harness: r3_verify_harness.out (hole) and r3_verify_fix_check.out (fixed)."
+ },
+ {
+  "id": "R3-01c",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/README.md",
+  "old": "dirty set unchanged since the archive and every archived copy intact; it never forces a removal while ignored files\noutside caches exist.",
+  "new": "dirty set and each dirty file's content unchanged since the archive and every archived copy intact; it removes no\nworktree, clean or dirty, while ignored files outside caches exist (`git worktree remove` deletes them, with or\nwithout `--force`).",
+  "why": "Matches R3-01b (content) and R3-02a (ignored entries block every removal, not only a forced one)."
+ },
+ {
+  "id": "R3-01d",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "after `verify_archived.py` proves the dirty set unchanged and every copy intact.\n",
+  "new": "after `verify_archived.py` proves the dirty set and each dirty file's content unchanged since the archive, and every copy intact (the content check is review round 3's: the first version compared only the set of paths).\n",
+  "why": "The plan's guarantee ('So a --force removal loses nothing') rests on this check; state what it proves."
+ },
+ {
+  "id": "R3-01e",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "after `verify_archived.py` proves the dirty set unchanged and every copy intact.\\n\"\n",
+  "new": "after `verify_archived.py` proves the dirty set and each dirty file's content unchanged since the archive, \"\n    \"and every copy intact (the content check is review round 3's: the first version compared only the set of paths).\\n\"\n",
+  "why": "The writer's copy of R3-01d (the plan is regenerated from the writer)."
+ },
+ {
+  "id": "R3-01f",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "proves its dirty set unchanged since\n     the archive and every archived copy intact (the plan's §6).",
+  "new": "proves its dirty set, and each dirty\n     file's content, unchanged since the archive and every archived copy intact (the plan's §6; the content check is\n     review round 3's).",
+  "why": "The handoff tells the Overtoad to run --execute --force-archived on this guarantee."
+ },
+ {
+  "id": "R3-01g",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/remove_worktrees.bash",
+  "old": "# archive recorded in NAME/uncommitted.tsv, nothing is staged or deleted, and every archived copy still hashes as\n# recorded. It never forces a removal while ignored files outside caches exist, since --force would delete those\n# unarchived. Branches are kept. Prints one verdict line per worktree.",
+  "new": "# archive recorded in NAME/uncommitted.tsv, nothing is staged or deleted, and every archived copy and every dirty file\n# still hashes as recorded. It removes no worktree, clean or dirty, while ignored files outside caches exist, since\n# git worktree remove deletes those unarchived with or without --force. Branches are kept. Prints one verdict line\n# per worktree.",
+  "why": "The header's two guarantees, as R3-01b and R3-02a make them true."
+ },
+ {
+  "id": "R3-02a",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/remove_worktrees.bash",
+  "old": "  forced=()\n  if [[ -n \"$dirty\" ]]; then\n    if ! python3 -I \"$here/verify_archived.py\" \"$n\" \"$w\"; then echo \"   NOT REMOVED: the archive does not cover its uncommitted files\"; continue; fi\n    if [[ -n \"$ignored\" ]]; then echo \"   NOT REMOVED: --force would also delete the ignored entries above, which are not archived\"; continue; fi\n",
+  "new": "  forced=()\n  if [[ -n \"$ignored\" ]]; then echo \"   NOT REMOVED: git worktree remove would also delete the ignored entries above, which are not archived\"; continue; fi\n  if [[ -n \"$dirty\" ]]; then\n    if ! python3 -I \"$here/verify_archived.py\" \"$n\" \"$w\"; then echo \"   NOT REMOVED: the archive does not cover its uncommitted files\"; continue; fi\n",
+  "why": "An unforced git worktree remove deletes ignored files too (r3_clean_remove_harness.out); move the refusal out of the dirty branch."
+ },
+ {
+  "id": "R3-03a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "the archive's `remove_worktrees.bash` (a dry run first; it never passes `--force` and keeps the branches).\n",
+  "new": "the archive's `remove_worktrees.bash` (a dry run first; it keeps the branches; version 1, `remove_worktrees.v1.bash`, never passed `--force`).\n",
+  "why": "The file of that name is version 2, which passes --force with --force-archived (two bullets below)."
+ },
+ {
+  "id": "R3-03b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "the archive's `remove_worktrees.bash` (a dry run first; it \"\n    \"never passes `--force` and keeps the branches).\\n\"\n",
+  "new": "the archive's `remove_worktrees.bash` (a dry run first; it \"\n    \"keeps the branches; version 1, `remove_worktrees.v1.bash`, never passed `--force`).\\n\"\n",
+  "why": "The writer's copy of R3-03a."
+ },
+ {
+  "id": "R3-04a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "    - The landed version, hardened by review round 1 (it also judges the upload and install jobs' checking steps, the job names and the workflow's blob), read `RESULT: PASS` at 00:38:52Z on 2026-11-30 (run `20261130T003852Z`). Two drafts' runs",
+  "new": "    - Its version as review round 1 left it (it also judges the upload and install jobs' checking steps, the job names and the workflow's blob) read `RESULT: PASS` at 00:38:52Z on 2026-11-30 (run `20261130T003852Z`). Two drafts' runs",
+  "why": "The check changed after that run (round 2's R2-01 and R2-06; mtime 01:23:33Z) and was not re-run."
+ },
+ {
+  "id": "R3-04b",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "among the image pulls.\n    - Its negative control,",
+  "new": "among the image pulls.\n      - The landed version, after review round 2's fixes (sha256 `1a4f0a67…`), read `RESULT: PASS` in review round 3's run `20261130T014042Z`, and its negative control `FAIL (4)` (`20261130T014103Z`), both under `tmp/s30dd287a/review3/scratch/liveroot/tmp/swept-release-check/`.\n    - Its negative control,",
+  "why": "Cite a run of the file that lands (or re-run in the session's own tmp/swept-release-check/ and cite that instead)."
+ },
+ {
+  "id": "R3-04c",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\"    - The landed version, hardened by review round 1 (it also judges the upload and install jobs' checking steps, the job names and the workflow's blob), read `RESULT: PASS` \"\n",
+  "new": "\"    - Its version as review round 1 left it (it also judges the upload and install jobs' checking steps, the job names and the workflow's blob) read `RESULT: PASS` \"\n",
+  "why": "The writer's copy of R3-04a."
+ },
+ {
+  "id": "R3-04d",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\"digest, `sha256:36c4ca22…`, among the image pulls.\\n\"\n",
+  "new": "\"digest, `sha256:36c4ca22…`, among the image pulls.\\n\"\n    \"      - The landed version, after review round 2's fixes (sha256 `1a4f0a67…`), read `RESULT: PASS` in review round 3's run `20261130T014042Z`, \"\n    \"and its negative control `FAIL (4)` (`20261130T014103Z`), both under `tmp/s30dd287a/review3/scratch/liveroot/tmp/swept-release-check/`.\\n\"\n",
+  "why": "The writer's copy of R3-04b."
+ },
+ {
+  "id": "R3-04e",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "`RESULT: PASS` (its run `20261130T003852Z`):",
+  "new": "`RESULT: PASS` (its round-1 version's run `20261130T003852Z`; as landed, review round 3's run `20261130T014042Z`):",
+  "why": "The same citation in the handoff."
+ },
+ {
+  "id": "R3-05a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "11 links replaced by copies, the rest equal, masked, to versions `main` held): no uncommitted work.\n",
+  "new": "11 links replaced by copies, the rest equal, masked, to versions `main` held, two per tree only once the article the substitution glued inside an identifier is undone, `byThe Overtoad` and `repoWithThe Overtoad`): no uncommitted work.\n",
+  "why": "Six of the 'rest' are not equal masked to any version; the README lists them apart."
+ },
+ {
+  "id": "R3-05b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\"modified files, 11 links replaced by copies, the rest equal, masked, to versions `main` held): no uncommitted work.\\n\"\n",
+  "new": "\"modified files, 11 links replaced by copies, the rest equal, masked, to versions `main` held, two per tree only once the article the \"\n    \"substitution glued inside an identifier is undone, `byThe Overtoad` and `repoWithThe Overtoad`): no uncommitted work.\\n\"\n",
+  "why": "The writer's copy of R3-05a."
+ },
+ {
+  "id": "R3-06a",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "accepted; the tmp/ of six worktrees and one scratch directory archived and the worktrees removed (R41, R16, R17); and\nthe PR merged when green. Review round 1",
+  "new": "accepted; the tmp/ of six worktrees and one scratch directory archived and the worktrees to be removed (R41, R16, R17);\nand the PR to merge when green, once its independent review leaves no BLOCKER or MAJOR open. Review round 1",
+  "why": "R2-03's condition, and R2-02's state (the worktrees are not removed), in the one place still without them."
+ },
+ {
+  "id": "R3-07a",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/README.md",
+  "old": "or is the one reviewed writer above. ",
+  "new": "or is the one reviewed writer above. Review round 3\nre-derived every row without trusting the mask, which decodes with \"replace\" and ignores articles, case and direction:\nsplit at each masked word, the text between is byte-equal and strict UTF-8 in every rename-only and link-copy row, and\nevery word that differs reads \"owner\" in git and \"Overtoad\" on disk (46,414 times, none of another kind); the 19\nresiduals re-derive as `explain_unexplained.out` gives them (`tmp/s30dd287a/review3/scratch/r3_reclassify.out`,\n`r3_residuals.out` and `r3_glued.out` in the `quiet-inventing-penguin` worktree). ",
+  "why": "The conclusion stands on the independent check, not on the classifier (r3_mask_holes.out shows what the mask equates)."
+ },
+ {
+  "id": "R3-08a",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "`archive_run.log`, with copies of `archive_tmp.py`, `holders.py` and `remove_worktrees.bash`): the `tmp/` of six worktrees and `juniper-ml/tmp/retry-after-guard-ssq1mano/`, moved there (§6, mid-wave sitting).\n",
+  "new": "`archive_run.log`, with copies of `archive_tmp.py`, `holders.py` and `remove_worktrees.bash`): the `tmp/` of six worktrees and `juniper-ml/tmp/retry-after-guard-ssq1mano/`, moved there (§6, mid-wave sitting).\n    - and, after the Overtoad's dry run, copies of the five dirty worktrees' 7,911 uncommitted files outside `tmp/` (`<name>/uncommitted/`, with `uncommitted.tsv` and `uncommitted.MANIFEST.sha256` for all six), with `archive_uncommitted.py` and its log, `explain_unexplained.out`, `verify_archived.py`, and `remove_worktrees.bash` version 2 beside version 1, now `remove_worktrees.v1.bash`.\n",
+  "why": "The plan's inventory of the archive stops at round 2's contents."
+ },
+ {
+  "id": "R3-08b",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\"`archive_run.log`, with copies of `archive_tmp.py`, `holders.py` and `remove_worktrees.bash`): the `tmp/` of six worktrees and `juniper-ml/tmp/retry-after-guard-ssq1mano/`, moved there (§6, mid-wave sitting).\\n\"\n",
+  "new": "\"`archive_run.log`, with copies of `archive_tmp.py`, `holders.py` and `remove_worktrees.bash`): the `tmp/` of six worktrees and `juniper-ml/tmp/retry-after-guard-ssq1mano/`, moved there (§6, mid-wave sitting).\\n\"\n    \"    - and, after the Overtoad's dry run, copies of the five dirty worktrees' 7,911 uncommitted files outside `tmp/` (`<name>/uncommitted/`, with \"\n    \"`uncommitted.tsv` and `uncommitted.MANIFEST.sha256` for all six), with `archive_uncommitted.py` and its log, `explain_unexplained.out`, \"\n    \"`verify_archived.py`, and `remove_worktrees.bash` version 2 beside version 1, now `remove_worktrees.v1.bash`.\\n\"\n",
+  "why": "The writer's copy of R3-08a."
+ },
+ {
+  "id": "R3-08c",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "`tmp/` and `juniper-ml/tmp/retry-after-guard-ssq1mano/` were moved; MEMORY_CHANGES",
+  "new": "`tmp/` and `juniper-ml/tmp/retry-after-guard-ssq1mano/` were moved, and the five dirty worktrees' 7,911 uncommitted\n  files outside `tmp/` copied, with the scripts that classify, verify and remove them; MEMORY_CHANGES",
+  "why": "The handoff's changed-outside list, the same omission."
+ },
+ {
+  "id": "R3-09a",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/README.md",
+  "old": "11 links replaced by substituted copies of their targets",
+  "new": "11 links replaced by copies of their targets (only `CLAUDE.md`'s substituted)",
+  "why": "r3_reclassify.out: 10 of the 11 link copies per tree carry no masked word at all."
+ },
+ {
+  "id": "R3-09b",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/README.md",
+  "old": "`explain_unexplained.out` holds the residual comparison. The\nfirst two runs of the classifier, superseded (LFS pointers and an over-strict mask), are kept outside this archive, in\nthe session's scratch.",
+  "new": "`explain_unexplained.out` holds the residual comparison: the\n19 rows `uncommitted.tsv` labels `elsewhere-none`, which `archive_uncommitted.log` counts as content that \"may exist only\nin the archive\". The three earlier runs of the classifier, superseded (the first by LFS pointers, the next two by\nclasses and masks since widened), and `explain_unexplained.py` with its input `unexplained.tsv` are kept outside this archive, in the session's scratch\n(`tmp/s30dd287a/housekeeping/` in the `quiet-inventing-penguin` worktree).",
+  "why": "Three superseded runs are kept (first-run, second-run, third-run), and the residuals' producer is not beside its output."
+ },
+ {
+  "id": "R3-09c",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/README.md",
+  "old": "remove_worktrees.bash --force-archived                  # dry run, verifying the dirty five",
+  "new": "remove_worktrees.bash --force-archived                  # dry run of the forced path (both dry runs verify the dirty five)",
+  "why": "The plain dry run runs verify_archived.py too (r3_dry_run.out)."
+ },
+ {
+  "id": "R3-10a",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "fast-forwarded to `main` `8e27da33` before the PR was built. Its",
+  "new": "fast-forwarded to `main` `f63ccdf2` (ml#2712, `CHANGELOG.md`\n  only) at 01:25:25Z on 2026-11-30; re-read `origin/main` when the PR is built. Its",
+  "why": "git reflog: f63ccdf2 HEAD@{2026-11-29T19:25:25-06:00}: merge origin/main: Fast-forward."
+ },
+ {
+  "id": "R3-10b",
+  "file": "notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md",
+  "old": "ml#2708, ten new files) and `fbf8f621` (ml#2709, merged 2026-11-30 00:49:25Z, four files), which touch neither",
+  "new": "ml#2708, ten new files), `fbf8f621` (ml#2709, merged 2026-11-30 00:49:25Z, four files) and `f63ccdf2` (ml#2712, merged 01:19:57Z, `CHANGELOG.md` only), which touch neither",
+  "why": "gh pr view 2712: mergedAt 2026-11-30T01:19:57Z, mergeCommit f63ccdf2, changedFiles 1 (CHANGELOG.md)."
+ },
+ {
+  "id": "R3-10c",
+  "file": "util/ad-hoc/2026-11-29_consolidated_plan_v1_15_20_first_swept_release.py",
+  "old": "\"ml#2708, ten new files) and `fbf8f621` (ml#2709, merged 2026-11-30 00:49:25Z, four files), which touch neither",
+  "new": "\"ml#2708, ten new files), `fbf8f621` (ml#2709, merged 2026-11-30 00:49:25Z, four files) and `f63ccdf2` (ml#2712, merged 01:19:57Z, \"\n    \"`CHANGELOG.md` only), which touch neither",
+  "why": "The writer's copy of R3-10b."
+ },
+ {
+  "id": "R3-10d",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "round 1, 1 BLOCKER, 1 MAJOR, 8 MINOR and 7 NIT, all applied;\n  round 2, 0 BLOCKER, 3 MAJOR, 4 MINOR and 5 NIT, all applied (the check's three publishers with other step or job\n  names, the removals' real state, the merge ruling's condition).",
+  "new": "round 1, 1 BLOCKER, 1 MAJOR, 8 MINOR and 7 NIT, applied\n  (R1-16's error handling completed in round 2); round 2, 0 BLOCKER, 3 MAJOR, 4 MINOR and 5 NIT, applied (the check's\n  three publishers with other step or job names, the merge ruling's condition), R2-02 by new work in place of its fixes:\n  the archive of the uncommitted files and the script's version 2.",
+  "why": "R2-06 asked for round 1's qualifier; R2-02a/b/e were superseded, not applied."
+ },
+ {
+  "id": "R3-10e",
+  "file": "prompts/thread-handoff_automated-prompts/HANDOFF_2026-11-30_one-artifact-sweep-plan-v1-15-20-first-swept-release-checked-fix-pass-13-next.md",
+  "old": "First the dry run, which lists what each\n     removal would delete:",
+  "new": "First the dry run, which prints for each\n     worktree the count and first ten of its dirty entries, any ignored entries outside caches and the verifier's\n     verdict:",
+  "why": "The v2 dry run shows ten entries of up to 2,663."
+ },
+ {
+  "id": "R3-11a",
+  "file": "/home/pcalnon/Development/python/Juniper/juniper-ml/tmp/worktree-archive-2026-11-30/remove_worktrees.bash",
+  "old": "  dirty=\"$(git -C \"$w\" status --porcelain 2>&1)\"",
+  "new": "  dirty=\"$(git -C \"$w\" status --porcelain --untracked-files=all 2>&1)\"",
+  "why": "r3_dry_run.out: 'untracked or modified: 2644 entries' then 'verified: all 2653'; -uall counts as verify_archived.py does."
+ }
+]

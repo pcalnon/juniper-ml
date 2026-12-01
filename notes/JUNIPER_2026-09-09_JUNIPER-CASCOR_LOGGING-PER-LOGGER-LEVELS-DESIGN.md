@@ -7,7 +7,7 @@
 - **Version**: 0.7.1
 - **Last Updated**: 2026-09-10
 - **Status**: DESIGN — decision 5 RULED 2026-09-10 as **A2-bind with a `_default` setter** (§9.1); §11 is the implementation design. Landing is gated on P1.1 (§11.7)
-- **Answers**: [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) §13 decision 5, and the owner's follow-on question about serving logging as **both** class and instance calls
+- **Answers**: [`JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`](JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md) §13 decision 5, and the Overtoad's follow-on question about serving logging as **both** class and instance calls
 - **Measured at**: juniper-cascor `origin/main` `53c0338`, Python 3.13.13 (`JuniperCascor1`)
 
 > **Documents referenced here**, by short name, full filename given once:
@@ -26,7 +26,7 @@ ROADMAP §13 decision 5 asks whether "per-logger levels" (#573 scope 3) means **
 loggers** or **named sub-loggers on the class**, and states that per-instance "means
 de-classmethod-ing `isEnabledFor` and breaking ~1,200 call sites. This decides whether P4 is M or L."
 
-The owner declined to pick from that framing and asked for the investigation first, plus a specific
+The Overtoad declined to pick from that framing and asked for the investigation first, plus a specific
 further question:
 
 > *"what issues, risks, performance impacts, and concerns would arise from having both class based
@@ -94,7 +94,7 @@ around does not discriminate between the options.
 `cls` to the class and runs fine — measured at **88–97 ns** against **84–90 ns** for `Logger.debug(...)`,
 a **+2 … +8 ns** difference (§4).
 
-So the convenience the owner describes — "accessible as both class and object calls" — is *not* what
+So the convenience the Overtoad describes — "accessible as both class and object calls" — is *not* what
 is missing today. What is missing is that both access paths reach the **same class-level state**.
 Every level knob is a class attribute: `_log_level` (`logger.py:193`), `_level_logger_name` (`:164`),
 `_level_logger_config` (`:162`), `_level_number_cache` (`:221`), `_logging_file` (`:140`). `Logger`
@@ -209,7 +209,7 @@ Recommended shape:
    from `self.logger = Logger` to `self.logger = <factory>("candidate_unit")` — plus the two indirect
    binds at `cascade_correlation.py:667` and `spiral_problem.py:310`.
 
-This delivers precisely what the owner asked for — one fully-functional logging path reachable both
+This delivers precisely what the Overtoad asked for — one fully-functional logging path reachable both
 as class calls and as per-instance calls, with per-call-site tuning — **and it is faster on the hot
 path than the status quo**, because the 967-site majority moves from classmethod dispatch to instance
 dispatch.
@@ -224,7 +224,7 @@ dispatch.
 
 ## 6. Issues, risks and concerns of a dual-access design
 
-Answering the owner's question directly. These apply to the recommendation in §5 as much as to the
+Answering the Overtoad's question directly. These apply to the recommendation in §5 as much as to the
 rejected mechanisms, except where noted.
 
 | # | concern | severity | notes |
@@ -238,7 +238,7 @@ rejected mechanisms, except where noted.
 | 7 | **Memory per instance.** A logger per `CandidateUnit` costs one object plus its level attributes per candidate. Small, but it is per-candidate in a pool that reaches 64. | low | Measure in P4; keep the instance's `__slots__` tight. |
 | 8 | **The mirror.** `candidate_unit/`, `utils/`, `log_config/` and `cascor_constants/` are byte-gated (ROADMAP trap 2), and `log_config/logger/logger.py` is on `_INTENTIONAL_DIVERGENCE`. Any P4 edit touching the bind sites in `candidate_unit.py` carries a mirror re-extraction **and a package release**. | medium | Now governed by the ruled decision 4 (converge — see §8). |
 | 9 | **Two idioms invite drift.** Once both work, new code picks either, and the choice stops being deliberate. | low | P6.3's lint rule is the natural home for a "use the instance binding inside `candidate_unit`/`cascade_correlation`" rule. |
-| 10 | **`isEnabledFor` as an instance method changes the 8 guard sites' meaning.** They currently ask a class-wide question; they would ask a per-instance one. That is the intent, but it is a behaviour change at exactly the 8 sites whose integers are already wrong (RECON N-3). | medium | Sequence P1.3 (fix the integers) **before** P4 changes what the predicate means. |
+| 10 | **`isEnabledFor` as an instance method changes the 8 guard sites' meaning.** They currently ask a class-wide question; they would ask a per-instance one. That is the intent, but it is a behavior change at exactly the 8 sites whose integers are already wrong (RECON N-3). | medium | Sequence P1.3 (fix the integers) **before** P4 changes what the predicate means. |
 | 11 | **A receiver-dispatching name is invisible to static analysis.** §4.2: CodeQL raises a false "too few arguments" on **every correct class-path call site** under mechanism F, and an unresolved CodeQL thread holds a PR at `BLOCKED` while all 17 required contexts read green. | **high** *(F only)* | Does **not** apply to §5's recommendation, where each name has one receiver and every call site is statically checkable. This is a further reason to prefer it. |
 
 **Not a concern, contrary to expectation:** raw dispatch cost, *provided* §5's shape is used. The
@@ -263,17 +263,17 @@ expensive, and none of them is needed.
 
 ## 8. Decisions already ruled, recorded here for the implementer
 
-Taken by the owner on 2026-09-09 against ROADMAP §13; §13.1 of that document is the canonical record.
+Taken by the Overtoad on 2026-09-09 against ROADMAP §13; §13.1 of that document is the canonical record.
 
 | # | decision | ruling |
 |---|----------|--------|
-| 1 | Does P2 run at all? | **Pre-authorised: drop P2 if P0.2 puts the logging share below 10 %** |
+| 1 | Does P2 run at all? | **Pre-authorized: drop P2 if P0.2 puts the logging share below 10 %** |
 | 2 | P3.2 console-sink default | **On by default, off in the harness profile** — a policy switch, not runtime detection |
 | 3 | P5.1 `configure_logging` fork | **Narrow the fork to the delta**; the rotator stays |
 | 4 | P0.6 mirror policy | **Converge** — re-extract `logger.py`, retire `_INTENTIONAL_DIVERGENCE` |
 | 5 | P4.1 per-logger shape | **RULED 2026-09-10: A2-bind, with a `_default` setter** (§9.1, §11) |
-| 6 | Call-site migration scope | **P6.1 + P6.2 + P6.3 authorised; P6.4 open** pending the sample review |
-| 7 | §7.1 swallowed-pytest investigation | **Authorised**, as written in DESIGN §7.1 |
+| 6 | Call-site migration scope | **P6.1 + P6.2 + P6.3 authorized; P6.4 open** pending the sample review |
+| 7 | §7.1 swallowed-pytest investigation | **Authorized**, as written in DESIGN §7.1 |
 
 Decision 4's ruling matters to this document: it means a P4 edit to `candidate_unit.py`'s bind sites
 carries a live mirror obligation, and that the package's logger — currently pre-#563 **and**
@@ -283,13 +283,13 @@ pre-#598, published on PyPI at 0.1.0 — is being brought back into line rather 
 
 ## 9. The decision, and how it was taken
 
-**The question put to the owner:** which shape delivers per-logger levels? Four were tabled:
+**The question put to the Overtoad:** which shape delivers per-logger levels? Four were tabled:
 
 - **(a) A — two bindings, two implementations.** `Logger` keeps its classmethods; a factory returns
   per-logger instances with plain instance methods. M-sized, faster on the hot path, hazard-free —
   but eight (in fact nine, §11.1) methods exist twice and must stay in step.
 - **(b) Named sub-loggers on the class only.** A name-keyed level map consulted by the existing
-  classmethods; no instances, no bind changes. Two realisations, both worse: passing the name
+  classmethods; no instances, no bind changes. Two realizations, both worse: passing the name
   explicitly is a **1,188-site edit**, and deriving it from the caller's frame forces frame
   resolution *before* the filter, which is precisely what **P2.1 exists to undo** — the two are
   mutually exclusive.
@@ -309,7 +309,7 @@ implementation. §5 stands as the argument for two *bindings*; §10 supersedes i
 
 ### 9.1 RULED 2026-09-10 — A2-bind, with a `_default` setter
 
-The owner selected **A2**, in its `-bind` form, and directed that `_default` be a **setter that
+The Overtoad selected **A2**, in its `-bind` form, and directed that `_default` be a **setter that
 reassigns the bound attributes** rather than relying on mutate-in-place discipline. §11 is the
 implementation design; §10 records the measurement that chose between A2's two forms.
 
@@ -449,7 +449,7 @@ is also open, since its body is `return self`.
 3. A `_default` missing any of the nine, or holding a non-callable, is **refused**, and the previous
    binding survives the refusal intact.
 4. Guard/emit agreement per logger at TRACE / VERBOSE / DEBUG / INFO — the anti-N-3 test, and the
-   thing P1.5 generalises.
+   thing P1.5 generalizes.
 5. A per-logger level demonstrated **in a forkserver child** (P4-G2).
 
 ### 11.7 Sequencing
@@ -462,7 +462,7 @@ deliverable now is this design plus the verified prototype; the first cascor PR 
 
 ## 12. References
 
-- [cascor#573](https://github.com/pcalnon/juniper-cascor/issues/573) — the issue and owner scope
+- [cascor#573](https://github.com/pcalnon/juniper-cascor/issues/573) — the issue and Overtoad scope
 - **ROADMAP** §13 decision 5, §7 (Phase 4), P4-G1…P4-G4
 - **RECON** N-3 / N-3a (the level-state split), N-2 (forkserver), §3.1 (the call-site census method)
 - **DESIGN** §7 decisions 1–6, and §7.1 (the swallowed-pytest protocol)

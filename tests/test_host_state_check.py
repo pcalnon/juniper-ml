@@ -17,6 +17,16 @@ G-SIGN, G-SEC, G-TOOLS, G-ENV, G-NET and G-MEM of §9.3). The suite pins:
 - expected.yaml's validation, which exits 2 before anything runs. That includes R-G1, the X2 class: a
   VM that cannot fit the machine (vm.mem_gib plus G-MEM's reserve over hw.memsize, or more vCPUs than
   cores), checked on a synthetic file and on the committed turing file;
+- C2's block-all form (Overtoad ruling 2026-10-25): G-SEC's firewall condition passes only when the firewall
+  is on (state 1 or 2) and the separate ``socketfilterfw --getblockall`` capture reports block all, in the
+  sentence turing's getter printed once the Overtoad applied C2 (2026-10-26). Turing's state-2
+  ``--getglobalstate`` line contains that same sentence and is not the block-all capture: paired with
+  block all disabled, the gate fails and names only ``--setblockall``. A disabled firewall fails even
+  when ``--getblockall`` prints the ON sentence. ``--setblockall``'s confirmation and the unknown and
+  undefined getter sentences cannot be judged while the firewall is on (an error, no fix step), and fail
+  when it is off. Stealth mode is reported, not gated;
+- the wording task H3 found wanting (erratum E-H3): G-TOOLS kubectl's fix puts task D3 before task D4, as
+  decision D7 does, and G-MEM's memory message names the three vm_stat counts its figure adds;
 - identity: a probe of another machine exits 2;
 - G-MEM's verdicts equal ``util/macvm_ctl.bash status``'s on the same vm_stat, swap and pgrep output,
   rounding included, because the gate is that script's gate;
@@ -81,7 +91,7 @@ RESERVED = "192.168.50.222"
 
 # Captures from turing, 2026-10-20.
 TURING_PREFLIGHT = """\
-headless signing preflight: non-credential checks only (card and PIN checks are owner-run; see --help)
+headless signing preflight: non-credential checks only (card and PIN checks are Overtoad-run; see --help)
 repo       /Users/pcalnon/Development/python/Juniper/juniper-ml
 gnupghome  /Users/pcalnon/.gnupg (from gpgconf --list-dirs homedir)
 
@@ -111,6 +121,14 @@ JuniperPython        *   /usr/local/miniforge3/envs/JuniperPython
 """
 TURING_KUBECTL = json.dumps({"clientVersion": {"major": "1", "minor": "22", "gitVersion": "v1.22.4", "platform": "darwin/amd64"}})
 TURING_EN7 = f"en7: flags=8863<UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST> mtu 1500\n\tether {MAC}\n\tmedia: autoselect (none)\n\tstatus: inactive\n"
+# socketfilterfw: turing's captures, the firewall off with block all disabled (2026-10-25) and on, blocking all
+# incoming connections (2026-10-26, once the Overtoad applied C2); and the binary's "set to block all" sentence, which
+# sits beside "Block all DISABLED!" in its strings as --setblockall's confirmation.
+TURING_FIREWALL = "Firewall is disabled. (State = 0)\n"
+TURING_BLOCKALL = "Firewall has block all state set to disabled.\n"
+FIREWALL_BLOCKING = "Firewall is blocking all non-essential incoming connections. (State = 2)\n"
+BLOCKALL_ON = "Firewall is blocking all non-essential incoming connections.\n"
+BLOCKALL_SET = "Firewall is set to block all non-essential incoming connections\n"
 
 
 def cap(stdout: str = "", rc: int = 0, *, argv: tuple[str, ...] = ("tool",), found: bool = True, timed_out: bool = False, stderr: str = "") -> dict:
@@ -179,6 +197,7 @@ def green_probe() -> dict:
             "sip": cap("System Integrity Protection status: enabled.\n"),
             "authenticated_root": cap("Authenticated Root status: enabled\n"),
             "firewall": cap("Firewall is enabled. (State = 1)\n"),
+            "blockall": cap(BLOCKALL_ON),
             "stealth": cap("Firewall stealth mode is on\n"),
             "filevault": cap("FileVault is On.\n"),
             "key_exports": {"dirs": [f"{HOME}/.ssh", f"{HOME}/.gnupg"], "find": cap("")},
@@ -350,7 +369,10 @@ FAILURES: list[tuple[str, dict[str, Any], dict[str, Any], str, str, str, str]] =
     ("SIP disabled", {"security.sip": cap("System Integrity Protection status: disabled.\n")}, {}, "G-SEC", "sip", "fail", "disabled"),
     ("csrutil printed no status", {"security.sip": cap("garbage\n")}, {}, "G-SEC", "sip", "error", "no status"),
     ("authenticated root disabled", {"security.authenticated_root": cap("Authenticated Root status: disabled\n")}, {}, "G-SEC", "authenticated-root", "fail", "disabled"),
-    ("the firewall is off (turing)", {"security.firewall": cap("Firewall is disabled. (State = 0)\n")}, {}, "G-SEC", "firewall", "fail", "State = 0"),
+    ("the firewall is off (turing)", {"security.firewall": cap(TURING_FIREWALL), "security.blockall": cap(TURING_BLOCKALL)}, {}, "G-SEC", "firewall", "fail", "State = 0"),
+    ("C2: the firewall on, but not blocking all", {"security.firewall": cap("Firewall is enabled. (State = 1)\n"), "security.blockall": cap(TURING_BLOCKALL)}, {}, "G-SEC", "firewall", "fail", "Firewall is enabled. (State = 1); Firewall has block all state set to disabled."),
+    ("an unknown block-all state", {"security.blockall": cap("Firewall has unknown block all state.\n")}, {}, "G-SEC", "firewall", "error", "no block-all state in 'Firewall has unknown block all state.'"),
+    ("socketfilterfw --getblockall failed", {"security.blockall": cap("", rc=1, stderr="socketfilterfw: boom\n")}, {}, "G-SEC", "firewall", "error", "socketfilterfw: boom"),
     ("FileVault off", {"security.filevault": cap("FileVault is Off.\n")}, {}, "G-SEC", "filevault", "fail", "FileVault is Off."),
     ("fdesetup missing", {"security.filevault": cap(found=False, argv=("/usr/bin/fdesetup", "status"))}, {}, "G-SEC", "filevault", "error", "/usr/bin/fdesetup not found"),
     ("key exports at rest (task C3)", {"security.key_exports.find": cap(f"{HOME}/.ssh/priv.asc\n{HOME}/.ssh/github-recovery-codes.txt\n")}, {}, "G-SEC", "key-exports", "fail", "2 key-export or recovery file(s): ~/.ssh/github-recovery-codes.txt, ~/.ssh/priv.asc"),
@@ -379,7 +401,7 @@ FAILURES: list[tuple[str, dict[str, Any], dict[str, Any], str, str, str, str]] =
     ("no throughput record (task F2)", {}, {"gates.G-NET.throughput": None}, "G-NET", "throughput", "fail", "not measured"),
     ("a slow link", {}, {"gates.G-NET.throughput.mbps": 412.5}, "G-NET", "throughput", "fail", "412.5 Mb/s on 2026-10-27 is below 800 Mb/s"),
     ("ifconfig failed", {"network.ifconfig": cap("", rc=1, stderr="ifconfig: boom\n")}, {}, "G-NET", "link", "error", "ifconfig: boom"),
-    ("too little memory", {"memory.vm_stat": cap(vm_stat(free=4241, inactive=1335016, speculative=16843))}, {}, "G-MEM", "memory", "fail", "free + inactive 5297 MiB < 10240 MiB required"),
+    ("too little memory", {"memory.vm_stat": cap(vm_stat(free=4241, inactive=1335016, speculative=16843))}, {}, "G-MEM", "memory", "fail", "free + speculative + inactive 5297 MiB < 10240 MiB required"),
     ("swap in use (turing)", {"memory.swapusage": cap(swap("9989.50M"))}, {}, "G-MEM", "swap", "fail", "swap used 9990 MiB > 2048 MiB allowed (used = 9989.50M)"),
     ("Docker Desktop running (turing)", {"memory.docker.0.pgrep": cap("682\n"), "memory.docker.2.pgrep": cap("674\n")}, {}, "G-MEM", "docker", "fail", "com.docker.backend (pid 682), Docker (pid 674)"),
     ("pgrep failed", {"memory.docker.1.pgrep": cap("", rc=3, stderr="pgrep: boom\n")}, {}, "G-MEM", "docker", "error", "pgrep: boom"),
@@ -421,12 +443,136 @@ class FailureTest(CheckTestCase):
         self.assertEqual(code, 2, "under --check an error anywhere exits 2, which wins over 1")
 
     def test_the_text_report_names_each_fix(self) -> None:
-        set_path(self.probe, "security.firewall", cap("Firewall is disabled. (State = 0)\n"))
+        set_path(self.probe, "security.firewall", cap(TURING_FIREWALL))
+        set_path(self.probe, "security.blockall", cap(TURING_BLOCKALL))
         code, out, _ = self.main()
         self.assertEqual(code, 0)
         self.assertIn("FAIL  G-SEC  1 of 6 fail: firewall", out)
-        self.assertIn("  FAIL  firewall           Firewall is disabled. (State = 0); Firewall stealth mode is on -- fix: task C2 (owner)", out)
+        self.assertIn("  FAIL  firewall           Firewall is disabled. (State = 0); Firewall has block all state set to disabled.; Firewall stealth mode is on -- fix: task C2 (Overtoad)", out)
         self.assertIn("readiness: 6 of 7 gates pass (G-ALIAS, G-SIGN, G-TOOLS, G-ENV, G-NET, G-MEM); 1 fail: G-SEC", out)
+
+    def test_the_kubectl_fix_puts_task_d3_before_d4(self) -> None:
+        # Decision D7: Docker Desktop installs its own /usr/local/bin/kubectl, so its upgrade (D3) runs before D4.
+        for name, capture in (("kubectl 1.22 (turing)", cap(TURING_KUBECTL)), ("kubectl missing", cap(found=False, argv=("kubectl", "version")))):
+            with self.subTest(name):
+                set_path(self.probe, "tools.kubectl_version", capture)
+                _, result = self.result()
+                self.assertEqual(
+                    self.condition(result, "G-TOOLS", "kubectl")["remediation"],
+                    "task D3 (Overtoad) first: upgrade Docker Desktop, which installs its own /usr/local/bin/kubectl (decision D7); then task D4: kubectl 1.36.x, which needs re-planning under the D6 ruling (erratum E-D6)",
+                )
+
+    def test_the_memory_figure_names_every_count_it_adds(self) -> None:
+        # vm_stat's free + speculative + inactive pages, as util/macvm_ctl.bash adds them; "free + inactive" hid the
+        # speculative pages (erratum E-H3).
+        for status, text in (("pass", vm_stat(free=2000000, inactive=1000000, speculative=16843)), ("fail", vm_stat(free=4241, inactive=1335016, speculative=16843))):
+            with self.subTest(status):
+                set_path(self.probe, "memory.vm_stat", cap(text))
+                _, result = self.result()
+                cond = self.condition(result, "G-MEM", "memory")
+                self.assertEqual(cond["status"], status)
+                self.assertTrue(cond["message"].startswith("free + speculative + inactive "), cond["message"])
+
+
+class FirewallTest(CheckTestCase):
+    """G-SEC's firewall condition under C2's block-all form (Overtoad ruling 2026-10-25)."""
+
+    def firewall(self, globalstate: str, blockall=None, stealth: str | None = None) -> dict:
+        set_path(self.probe, "security.firewall", cap(globalstate))
+        if blockall is not None:
+            set_path(self.probe, "security.blockall", blockall if isinstance(blockall, dict) else cap(blockall))
+        if stealth is not None:
+            set_path(self.probe, "security.stealth", cap(stealth))
+        _, result = self.result("--check")
+        return self.condition(result, "G-SEC", "firewall")
+
+    def test_block_all_passes_in_either_state(self) -> None:
+        # Block all left turing's global state at 2 (2026-10-26), but the gate judges block all by its own
+        # capture, so 1 passes too (G1's C12).
+        for globalstate in (FIREWALL_BLOCKING, "Firewall is enabled. (State = 1)\n"):
+            with self.subTest(globalstate=globalstate):
+                cond = self.firewall(globalstate, BLOCKALL_ON)
+                self.assertEqual(cond["status"], "pass", cond)
+                self.assertIn(BLOCKALL_ON.strip(), cond["message"])
+
+    def test_turing_with_c2_applied_passes(self) -> None:
+        cond = self.firewall(FIREWALL_BLOCKING, BLOCKALL_ON, stealth="Firewall stealth mode is on\n")
+        self.assertEqual(cond["status"], "pass", cond)
+        self.assertEqual(cond["message"], "Firewall is blocking all non-essential incoming connections. (State = 2); Firewall is blocking all non-essential incoming connections.; Firewall stealth mode is on")
+
+    def test_the_setters_sentence_cannot_be_judged(self) -> None:
+        # --getblockall never prints --setblockall's confirmation, so a capture holding it is not the getter's.
+        for globalstate in (FIREWALL_BLOCKING, "Firewall is enabled. (State = 1)\n"):
+            with self.subTest(globalstate=globalstate):
+                cond = self.firewall(globalstate, BLOCKALL_SET)
+                self.assertEqual(cond["status"], "error", cond)
+                self.assertIn("no block-all state in 'Firewall is set to block all non-essential incoming connections'", cond["message"])
+
+    def test_the_fix_names_only_the_missing_steps(self) -> None:
+        off = self.firewall(TURING_FIREWALL, TURING_BLOCKALL)
+        self.assertEqual(off["status"], "fail")
+        for step in ("--setglobalstate on", "--setblockall on", "--setstealthmode on"):
+            self.assertIn(step, off["remediation"])
+        on = self.firewall("Firewall is enabled. (State = 1)\n", TURING_BLOCKALL)
+        self.assertEqual(on["status"], "fail")
+        self.assertIn("--setblockall on", on["remediation"])
+        self.assertNotIn("--setglobalstate", on["remediation"])
+        for cond in (off, on):
+            self.assertIn("/usr/libexec/ApplicationFirewall/socketfilterfw", cond["remediation"])
+            self.assertNotIn("signed software", cond["remediation"], "C2's block-all form replaced 'allow signed software'")
+
+    def test_an_off_firewall_fails_even_when_block_all_cannot_be_read(self) -> None:
+        for blockall in (cap("Firewall is in undefined block all state.\n"), cap("Firewall has unknown block all state.\n"), cap(BLOCKALL_SET), cap(found=False, argv=("/usr/libexec/ApplicationFirewall/socketfilterfw", "--getblockall"))):
+            with self.subTest(blockall=blockall):
+                cond = self.firewall(TURING_FIREWALL, blockall)
+                self.assertEqual(cond["status"], "fail", cond)
+                self.assertIn("--setblockall on", cond["remediation"])
+
+    def test_a_probe_without_the_block_all_capture_cannot_pass(self) -> None:
+        # A probe from before 2026-10-25 has no blockall capture: a firewall that is on cannot be judged.
+        del self.probe["security"]["blockall"]
+        cond = self.firewall("Firewall is enabled. (State = 1)\n")
+        self.assertEqual(cond["status"], "error", cond)
+        self.assertIn("the probe recorded no socketfilterfw --getblockall", cond["message"])
+
+    def test_stealth_mode_is_reported_not_gated(self) -> None:
+        cond = self.firewall(FIREWALL_BLOCKING, BLOCKALL_ON, stealth="Firewall stealth mode is off\n")
+        self.assertEqual(cond["status"], "pass", cond)
+        self.assertIn("Firewall stealth mode is off", cond["message"])
+
+    def test_state_2_global_line_is_not_the_block_all_capture(self) -> None:
+        # turing's --getglobalstate line, once C2 is applied, is the block-all ON sentence plus
+        # "(State = 2)". Block all is a different capture. A host at state 2 whose --getblockall
+        # still says disabled must fail, and the only missing step is --setblockall on. Judging
+        # block all from the global-state line would pass it.
+        cond = self.firewall(FIREWALL_BLOCKING, TURING_BLOCKALL)
+        self.assertEqual(cond["status"], "fail", cond)
+        self.assertIn("State = 2", cond["message"])
+        self.assertIn("is blocking all non-essential incoming connections", cond["message"])
+        self.assertIn("has block all state set to disabled", cond["message"])
+        self.assertIn("--setblockall on", cond["remediation"])
+        self.assertNotIn("--setglobalstate", cond["remediation"])
+
+    def test_a_disabled_firewall_fails_even_when_block_all_reads_on(self) -> None:
+        # State = 0 fails whatever --getblockall prints, including the ON sentence. Block all
+        # does not pass a firewall that is off, and the fix still starts by turning the firewall on.
+        cond = self.firewall(TURING_FIREWALL, BLOCKALL_ON)
+        self.assertEqual(cond["status"], "fail", cond)
+        self.assertIn("State = 0", cond["message"])
+        self.assertIn(BLOCKALL_ON.strip(), cond["message"])
+        self.assertIn("--setglobalstate on", cond["remediation"])
+
+    def test_unknown_and_undefined_block_all_cannot_pass_an_enabled_firewall(self) -> None:
+        # The getter's other two sentences are neither on nor off. With the firewall enabled they
+        # are an error with no fix step, including when the global-state line is the state-2
+        # sentence that contains the ON phrase. Treating "block all" as on would pass them.
+        for globalstate in (FIREWALL_BLOCKING, "Firewall is enabled. (State = 1)\n"):
+            for sentence in ("Firewall has unknown block all state.", "Firewall is in undefined block all state."):
+                with self.subTest(globalstate=globalstate, sentence=sentence):
+                    cond = self.firewall(globalstate, sentence + "\n")
+                    self.assertEqual(cond["status"], "error", cond)
+                    self.assertIn(f"no block-all state in {sentence!r}", cond["message"])
+                    self.assertIsNone(cond["remediation"])
 
 
 class SectionTest(CheckTestCase):

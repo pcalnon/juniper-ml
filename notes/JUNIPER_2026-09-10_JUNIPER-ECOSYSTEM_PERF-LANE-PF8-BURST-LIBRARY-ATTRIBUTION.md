@@ -106,7 +106,7 @@ in force, in the same process, seconds later.
 
 `util/ad-hoc/2026-09-10_listener_burst_probe.bash` brings up a cascor listener, drives one run
 through `POST /v1/training/start`, and censuses the listener's own threads. It needs **no
-juniper-data**: the route materialises the in-process `spiral` generator
+juniper-data**: the route materializes the in-process `spiral` generator
 (`juniper-cascor/src/api/routes/training.py`, `_generate_spiral_data`).
 
 | arm | env applied at launch | peak cores | threads burning | threads alive |
@@ -195,8 +195,8 @@ Engine::thread_main → ReadyQueue::pop`.
    at `:2431`. **Different thread.**
 5. So the thread that actually runs the pass never received the pin, and OpenMP uses its default
    width for that thread: `nproc` = 16. The initial output pass is a 2→2 linear layer over 320
-   rows — ops far too small to parallelise — so 16-wide regions spend their time in
-   synchronisation, not work: ~11–13 cores for **no** wall-clock gain, at ~4–8× the per-epoch
+   rows — ops far too small to parallelize — so 16-wide regions spend their time in
+   synchronization, not work: ~11–13 cores for **no** wall-clock gain, at ~4–8× the per-epoch
    cost of the 2-wide arrangement.
 6. `OMP_NUM_THREADS=2` fixes it because that sets the ICV's **default for every thread** at
    library load, before any thread exists to miss the pin. `OPENBLAS_NUM_THREADS` does not,
@@ -235,7 +235,7 @@ autograd engine. Naming the precise PyTorch code path that re-widens is left ope
 > 9.59 and 10.14 cores respectively. So **the burst is the ABSENCE of a re-pin, not the presence
 > of a special wide path**, which is the discriminator this section left unnamed. Two cautions:
 > the one-shot 512² matmul does **not** re-pin, so the effect is op-shape dependent and "a matmul
-> re-pins" does not generalise; and nothing here re-widens anything — a thread that was never
+> re-pins" does not generalize; and nothing here re-widens anything — a thread that was never
 > pinned has nothing to widen. See the 2026-09-11 note's §3.1–§3.2.
 
 ### 5.2 It is not a warm-up effect
@@ -303,7 +303,7 @@ The pair `--mode output_pass --on-thread --repeat 3` (bursts throughout) against
   (probe note §4.1) is a separate, real finding; fixing it by exporting `JUNIPER_CASCOR_BLAS_THREADS`
   would mask this defect rather than repair it.
 - The narrower repair — pin on the thread that runs the training, or set the process-wide default
-  before any BLAS-importing import — is a **cascor** change and an owner decision, not something
+  before any BLAS-importing import — is a **cascor** change and an Overtoad decision, not something
   this document takes.
 
 ---

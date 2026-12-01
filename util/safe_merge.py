@@ -24,7 +24,7 @@ benefit thrown away. Two concrete cases:
   CI ever run on that head. It introduced the lint violation that reddened ``main``.
 
 Both are *worse than not syncing at all*: the stale-but-tested head was replaced by a
-fresh-but-untested one. GitHub did not stop either merge because the owner holds an
+fresh-but-untested one. GitHub did not stop either merge because the Overtoad holds an
 ``always`` ruleset bypass, which makes every required check advisory for that actor.
 
 This tool is the discipline that bypass removes. It refuses to merge unless the required
@@ -33,7 +33,7 @@ contexts for the PR's **current head** have all finished and none failed.
 What it is NOT
 --------------
 **It is not enforcement.** A script can be skipped. Enforcement would mean narrowing the
-owner's ``RepositoryRole 5`` bypass, which is a separate decision with its own costs (that
+Overtoad's ``RepositoryRole 5`` bypass, which is a separate decision with its own costs (that
 entitlement is genuinely load-bearing -- see the bypass analysis in ml#1012). Use this
 because merging untested code is undesirable, not because something forces you to.
 
@@ -55,7 +55,7 @@ same checks-green guarantee this tool enforces locally.
 
 The net is **gated on the repo's ``allow_auto_merge``**, and that gate is load-bearing: where
 the setting is false, ``--auto`` does not arm at all -- it silently falls back to an
-**immediate merge**, which with the owner's ``always`` ruleset bypass can land a PR whose
+**immediate merge**, which with the Overtoad's ``always`` ruleset bypass can land a PR whose
 checks never finished. Arming blind would reintroduce the exact bug this tool prevents.
 (Enabled fleet-wide 2026-08-19; the gate stays because a setting can be turned off again.)
 
@@ -79,6 +79,12 @@ pin would kill the net exactly when it is needed. So the net still guarantees *"
 when required checks are green"* and not *"merges only the SHA this run vouched for"*.
 Callers who need the stronger property should pass ``--no-auto-fallback`` and keep the run
 alive.
+
+**Both paths land the same commit message.** When a net stores a headline or a body (an
+operator re-armed it with a curated message), the local merge passes that text with
+``--subject`` and ``--body``; otherwise it passes none, and the repository's default applies to
+either path. Until 2026-11-25 the local merge never passed text, so a curated message lost
+whenever this run won the race (juniper-ml#2548; ``stored_commit_text``).
 
 **A refusal takes the net back down.** Any refusal after arming calls ``--disable-auto``
 before propagating, so a refusal cannot quietly become a merge once the blocker clears. If
@@ -324,7 +330,7 @@ REPO_TIMEOUTS = {
     # max 1061: #1981, a 2005 s healthy pass, had slid out -- one head at the window's edge halves
     # this max. At 680, 2800 exceeds 4x p90 (2720) by 80 s. NOT re-pinned: a window edge moving is
     # not evidence the worst case improved, and while the handoff's OWNER DECISION 2 is open a
-    # stale-reading row goes to the owner rather than being re-pinned.
+    # stale-reading row goes to the Overtoad rather than being re-pinned.
     "juniper-ml": 2800,
     # RAISED 2400 -> 3300 on 09-22: p90 1651, max 2589 (#405, a single healthy pass) -> window
     # (2589, 6604], mid 4596, so TIMEOUT_CEILING binds first. Was p90 955 / max 2126 on 09-09.
@@ -362,7 +368,7 @@ REPO_TIMEOUTS = {
     #
     # 09-22: p90 1264, max 1626 (30 healthy heads) -> window (1626, 5056], which now CONTAINS
     # 3300. So the row would pass the pin today. Recorded, not acted on: the ruling above
-    # stands, and re-including the row is the owner's call.
+    # stands, and re-including the row is the Overtoad's call.
     "juniper-cascor-client": 3300,
     # RAISED 2400 -> 3300 on 09-22: p90 1545, max 2565 (#206, a single healthy pass) -> window
     # (2565, 6180], mid 4372, so TIMEOUT_CEILING binds first. Was p90 896 / max 1725 when first
@@ -573,7 +579,7 @@ def repo_allows_auto_merge(owner: str, repo: str) -> bool:
     """Is server-side auto-merge available on this repo?
 
     Load-bearing gate. Where `allow_auto_merge` is FALSE, `gh pr merge --auto` does not arm
-    -- it silently falls back to an IMMEDIATE merge, which combined with the owner's `always`
+    -- it silently falls back to an IMMEDIATE merge, which combined with the Overtoad's `always`
     ruleset bypass can land a PR whose required checks never finished. That is the exact
     failure this tool exists to prevent, so the net must never be armed blind.
 
@@ -638,7 +644,8 @@ def stale_snapshot_refusal(info: dict) -> "str | None":
     THE HAZARD IS NOT THIS TOOL. Established 2026-09-11 by independent consensus over
     1877 PRs: ``gh pr merge --auto --<method>`` with no body flags OMITS ``commitBody``,
     so GitHub stores ``null`` -- and a history search for ``--body-file`` in this file
-    returns no commits, in any version. This module has never supplied one. The one
+    returns no commits, in any version. This module never supplies a body when it arms a
+    net; its local merge copies the text a net stores (``stored_commit_text``). The one
     incident (ml#1228) was armed by something else, 5m42s AFTER this tool's own disarm.
 
     ``commitBody`` has THREE states and only one is safe:
@@ -689,6 +696,33 @@ def stale_snapshot_refusal(info: dict) -> "str | None":
             "re-arm with no body flags, or merge deliberately."
         )
     return None
+
+
+def stored_commit_text(info: dict) -> list[str]:
+    """The ``gh pr merge`` flags that make the LOCAL merge land the text an armed net stores.
+
+    Which path merges is a race: the net fires the moment the required checks pass, and this
+    run's local merge follows its own read of the same checks. Until 2026-11-25 the local merge
+    passed no commit text, so GitHub's default concatenation landed whenever it won, even when
+    the operator had re-armed the net with a curated message after the last commit (the one
+    case ``stale_snapshot_refusal`` calls correct). juniper-ml#2548 landed that way: finding 37
+    of ``notes/JUNIPER_2026-10-03_JUNIPER-ECOSYSTEM_BACKUP-SYSTEM-STATE-ASSESSMENT-AND-RECOVERY-PLAN.md``.
+
+    Only non-empty text is copied, field by field. ``null`` means the repository's default,
+    which a merge with no flag already gets; that is the state this tool's own net stores. An
+    empty string is not copied either: as a body it is the destructive state refused at entry,
+    and one stored after entry would otherwise reach the local merge too. A stale non-empty
+    snapshot is copied as it stands, because it is what the net would land.
+    """
+    amr = info.get("autoMergeRequest") or {}
+    flags: list[str] = []
+    headline = amr.get("commitHeadline")
+    if isinstance(headline, str) and headline:
+        flags += ["--subject", headline]
+    body = amr.get("commitBody")
+    if isinstance(body, str) and body:
+        flags += ["--body", body]
+    return flags
 
 # Module-level so the signal handler can report the net truthfully. A per-cycle local (the
 # previous shape) also silently forgot the net across a BEHIND re-sync, so a refusal on cycle
@@ -1083,6 +1117,9 @@ def _safe_merge_inner(
             )
 
         log(f"  all required checks green — merging {head[:8]} ({method})")
+        text = stored_commit_text(after)
+        if text:
+            log("  the armed net stores a commit message — the local merge lands the same text")
         try:
             _gh(
                 [
@@ -1094,6 +1131,7 @@ def _safe_merge_inner(
                     f"--{method}",
                     "--match-head-commit",
                     head,
+                    *text,
                 ],
                 timeout=300,
             )

@@ -2,7 +2,7 @@
 
 This directory is the home for scripts that:
 
-- Will run once (or a handful of times) and then be **retained as provenance** of the work they produced (retention policy, owner decision 2026-08-25 — see Lifecycle below).
+- Will run once (or a handful of times) and then be **retained as provenance** of the work they produced (retention policy, Overtoad decision 2026-08-25 — see Lifecycle below).
 - Are work-in-progress and not yet ready for promotion to `util/` proper.
 - Support a one-off investigation, migration, or analysis tied to a specific PR / incident.
 
@@ -27,7 +27,7 @@ Sub-Project: ad-hoc tooling
 Author: <name>
 Created: YYYY-MM-DD
 Status: ad-hoc — <intent: one-off | wip | migration | investigation>
-Retire when: RETAINED — ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+Retire when: RETAINED — ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: <PR #, incident, or notes/ doc>
 """
 ```
@@ -43,7 +43,7 @@ Related: <PR #, incident, or notes/ doc>
 # Author:     <name>
 # Created:    YYYY-MM-DD
 # Status:     ad-hoc — <one-off | wip | migration | investigation>
-# Retire when: RETAINED — ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Retire when: RETAINED — ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 # Related:    <PR #, incident, notes/ doc>
 set -euo pipefail
 ```
@@ -82,8 +82,8 @@ An unresolved CodeQL review thread blocks the merge even when the `Analyze (pyth
 | **Created**                           | Place here. Include the header above; under the retention policy the `Retire when:` field reads `RETAINED`.       |
 | **Used for its purpose**              | Commit any non-trivial output / log alongside the script (e.g., in `notes/`) so the artifact survives the script. |
 | **Graduates to permanent utility**    | Move to `util/<name>` (drop `ad-hoc` from the header `Status:`). Update any docs that referenced the old path.    |
-| **Retained (the default)**            | **Owner decision 2026-08-25: ad-hoc scripts carry no retirement deadline.** They are kept in place as the provenance of how evidence, migrations, and one-off analyses were produced, even after their purpose completes. Pre-policy `Retire when:` conditions were rewritten to `RETAINED (…) Previously: <condition>` so the historical trigger stays readable. |
-| **Retired (exceptional, owner-directed only)** | Only on an explicit owner decision — never as routine cleanup. Move to `util/ad-hoc/retired/` with the retirement date in the filename; do not plain-delete. |
+| **Retained (the default)**            | **The Overtoad decision 2026-08-25: ad-hoc scripts carry no retirement deadline.** They are kept in place as the provenance of how evidence, migrations, and one-off analyses were produced, even after their purpose completes. Pre-policy `Retire when:` conditions were rewritten to `RETAINED (…) Previously: <condition>` so the historical trigger stays readable. |
+| **Retired (exceptional, Overtoad-directed only)** | Only on an explicit Overtoad decision — never as routine cleanup. Move to `util/ad-hoc/retired/` with the retirement date in the filename; do not plain-delete. |
 
 **Example (juniper-ml#928):** the seven `2026-07-28_flood_census_*` / `docs_census_*` / `fp_transition_c2` investigation scripts were moved to `util/ad-hoc/retired/` with a `_RETIRED-2026-08-05` suffix once the flood-remediation analysis landed and `util/sequence_safety/` + `util/fleet_triage/predict_merge.py` became the live screens. Keeping the retired files in-repo preserves notes/ appendix and provenance comments that still name the old paths.
 
@@ -131,7 +131,7 @@ Operator contract: [`docs/REFERENCE.md` § X7 Off-Loop Census](../../docs/REFERE
 
 ## Topology step order and blast-radius IDs (operational)
 
-`e2e_seg17_topology_driver.py` `--step` is order-preserving on one page. `topo` fills the raw-topology store (M-03 Weight Matrix); a later `topostate` then scores M-18 `INDETERMINATE`. Re-drive `--step topostate` **alone**. Scorer predicates stay with in-flight docs #1675.
+`e2e_seg17_topology_driver.py` `--step` is order-preserving on one page. `topo` fills the raw-topology store (M-03 Weight Matrix); a later `topostate` then scores M-18 `INDETERMINATE`. Re-drive `--step topostate` **alone**. Scorer predicates: [`docs/REFERENCE.md` § Predicates that landed with #1672](../../docs/REFERENCE.md#predicates-that-landed-with-1672).
 
 The copied blast-radius sentence *W4-01..17 and W1-12..14 stay BLOCKED* names 20 IDs that **are all defined** — matrix §4's `### W4` is 17 numbered steps and `### W1` is 19. They are written as ordinals under a heading, so a grep for `W4-09` finds nothing; that is a fact about the spelling, not the definition. The plan's zero matches are by design (it delegates workflow ids to the matrix).
 **The module docstring is correct — leave it.** What is thin is coverage: only `W4-02` was ever driven. juniper-ml#1695 filed this as F-E2E-007 and **withdrew it the same day**.
@@ -180,7 +180,7 @@ Operator contract: [`docs/REFERENCE.md` § Memory-Budget Slack (Planning)](../..
   both "did the payload arrive at the reducer" and "was it applied" from the page alone. Prefer this shape over a server-side instrument whenever the question is about the *client's* copy. Two traps it
   paid for: (a) **a key match is not a value match** — asking "is the store id a key in this action?" also matches `paths.strs[id]`, dash-renderer's PATH INDEX, which reported 577 bogus `SET_PATHS` hits
   with `len=18` (a path length dressed as a row count) against 3 real ones, a 192x over-count; require the payload position to look like a props write. (b) **a pre-registered rule does not protect a
-  branch that encodes the expected answer** — its `carrying and reached` branch *asserted* "something reverts it afterwards" and so mislabelled the one run in eight where the store actually worked and
+  branch that encodes the expected answer** — its `carrying and reached` branch *asserted* "something reverts it afterwards" and so mislabeled the one run in eight where the store actually worked and
   the value STAYED. Check for the revert; do not assume it.
 - **Do not attribute a difference to a procedural detail on n=1.** Run 1 of that probe populated the store where the re-drive did not, and differed by a `page.reload()`. The obvious reading — "reload
   fixes it" — died to a 2x2 over {fresh server, loaded server} x {reload, no reload}: run 1 did not reproduce **in its own cell**. When a run behaves differently, drive the cell it sits in before naming
@@ -254,7 +254,7 @@ Operator contract: [`docs/REFERENCE.md` § Worktree Divergence](../../docs/REFER
 `e2e_finding_triage.py` is the mechanical P0/P1 open-count for Phase 2's exit criterion. It reads only line-starting `**F-<AREA>-<NNN> — …**` headers in the evidence ledger.
 
 - `FIXED` / `HEALED` in the last 170 characters of the header → closed. Wins over `ACCEPTED` and `WITHDRAWN` in that same tail.
-- `ACCEPTED` in that tail, and not also FIXED → owner-deferred. Third disposition: not FIXED, not OPEN. Wins over `WITHDRAWN`.
+- `ACCEPTED` in that tail, and not also FIXED → Overtoad-deferred. Third disposition: not FIXED, not OPEN. Wins over `WITHDRAWN`.
 - `WITHDRAWN` in that tail, and neither of the above → the finding was wrong. Fourth disposition: prints `WITHDR`. Not open, not fixed, not accepted. The word only counts inside the tail (`F-CANOPY-050` repeats it there; the copy at the start of its 383-character header does not count).
 - `--open-only` hides FIXED, ACCEPTED, and WITHDRAWN rows; the totals block still counts every finding, including `withdrawn`.
 - Always exits 0. A green shell is not "no open P0/P1".
@@ -298,7 +298,7 @@ The 2026-09-08 session lost the fixture to a host reboot (`/tmp` is tmpfs; the t
   `RETIRED-BEFORE-EXECUTION` (19 entries into `watched`, terminal bucket empty). So "never reaches a terminal list" is a property of the sampler, not of
   the store, and the 09-07 lifecycle verdict is downgraded to a non-discriminating observation. It also **perturbs what it measures**: it
   `JSON.stringify`s every entry of every list on every Redux notify, and its own independent read of the topology store came back at the mount
-  default after its window. The mechanism claim now rests on the behavioural test above, not on `state.callbacks`.
+  default after its window. The mechanism claim now rests on the behavioral test above, not on `state.callbacks`.
 - **The dispatch probe's positive control is positive** (`--store network-visualizer-topology-store --tab "Network Topology"`, added 2026-09-08): three
   `Callbacks.Aggregate` actions carrying the store's dict, independent read `hidden_units: 48`. Its verdict rule was list-only and scored that
   `DISPATCHED-EMPTY`; the rule now treats a non-null non-list value as carrying. Re-run the control after any change to the rule.
@@ -424,7 +424,7 @@ Whatever that section says at `--execute` time is what ships, permanently.
 
 - **`2026-09-12_ceremony_notes_preview.py`** prints the exact body the ceremony would publish, before it
   runs. `ceremony.py --dry-run --json` reports the four planned actions but **not** `plan.archive_content`,
-  so the one artefact a human should read first is the one the dry run does not show.
+  so the one artifact a human should read first is the one the dry run does not show.
   **`notes_render.py` is not a substitute**: standalone it sources `[Unreleased]`, while the ceremony
   sources the RELEASED `[<version>]` section. On a package whose proposal PR has already moved the
   bullets, the standalone renderer prints *"no `[Unreleased]` bullets found; populate before release"*
@@ -461,7 +461,7 @@ before `--execute`**, not after.
   only then reset.
 
 **The failure that motivated it.** The juniper-canopy v0.8.0 ceremony was run from a worktree at
-`a359dd8f`, which predates juniper-ml#1875 — the fix normalising `notes_render`'s return to
+`a359dd8f`, which predates juniper-ml#1875 — the fix normalizing `notes_render`'s return to
 `"\n".join(lines).rstrip("\n") + "\n"`. The stale copy emitted a trailing blank line, so the archive
 PR failed its own `end-of-file-fixer` on **one byte** (`@@ -427,4 +427,3 @@`), reddening Pre-commit
 on 3.12/3.13/3.14 and Quality Gate with them. The renderer was not at fault and neither was the
@@ -660,7 +660,7 @@ See the E2E ledger's Phase 8 (`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALID
   - It restores the file byte-for-byte and verifies by sha256.
   - A mutation whose search text is absent is NOT-APPLIED, never "caught".
   - **By default every test runs, and the verdict says which kind of test caught it.** `TestSourceBackstop`
-    pins source TEXT, so a mutation that deletes pinned text is caught whatever the behaviour. Under `-x`,
+    pins source TEXT, so a mutation that deletes pinned text is caught whatever the behavior. Under `-x`,
     four v2 mutations were first caught by that backstop, which proves only that the text is pinned.
     CAUGHT-BY-BEHAVIOUR needs a failing test outside the backstop. `--fail-fast` reproduces the old scoring.
 - **`2026-09-23_f054_pdup_cleanroom_v1_v2.py`** is Lane B2's contention clean room, adapted.
@@ -762,7 +762,7 @@ The ledger's Phase 9.
   round-9 fix passes, and round 10's record of the review's termination, with no hand edit to the ledger.
 - **`2026-09-24_owner_answer_extract.py`**: prints chosen records of a session transcript, by line number, with
   e-mail addresses and the token shapes its docstring lists redacted; any other shape is printed. Round 5 used
-  it for the owner's answer to the sweeper question.
+  it for the Overtoad's answer to the sweeper question.
 - **`2026-09-24_secret_shape_check.py`**: tests the secret and e-mail shapes of the answer extractor, the launch
   scan, the round-2 archive tool and the report archiver (`2026-09-23_archive_consensus_reports_by_round.py`,
   whose `--allow-shape` gate it also tests) against constructed fake values, both ways, printing labels only.

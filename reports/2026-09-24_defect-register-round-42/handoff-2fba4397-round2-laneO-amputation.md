@@ -57,7 +57,7 @@ The target is `handoff_session_r2_frozen.md`, sha256 `6822f3ff0402793e…`, and 
 | Round-39 §0.4's two items (LO L7, LP L9) | APPLIED | R2 L233-235 |
 | Old register-lane worktrees (LO L8) | APPLIED; all four exist | R2 L141-145 |
 | data428 A1 F2/F4 (LO L9) | APPLIED. Side effect: Appendix C's out-of-scope list no longer matches BRIEF (N5). | R2 L200 |
-| #683 item 3, a disclosed behaviour change (LO L10) | APPLIED | R2 L188 |
+| #683 item 3, a disclosed behavior change (LO L10) | APPLIED | R2 L188 |
 | Changed list (LO L11) | APPLIED. The #2088 list equals `git diff --name-status 7e8c7ff9 5af9d722` (14 files). | R2 L307-325 |
 | #437's breaking marker explained (LO L15) | APPLIED | R2 L206 |
 | Appendix C omissions (LO N1) | APPLIED | R2 L255, L262-263, L272 |
@@ -74,7 +74,7 @@ The target is `handoff_session_r2_frozen.md`, sha256 `6822f3ff0402793e…`, and 
 | Bare file names (LP L3) | APPLIED | R2 L255, L270 |
 | `0bee089e` identified (LP L5) | APPLIED | R2 L68 |
 | Tools named, not just their roles (LP L6) | APPLIED. Census re-run: 69 citations, 82 numbers. | R2 L104-105 |
-| Data worktree mislabelled round3 (LP L8) | APPLIED | R2 L140 |
+| Data worktree mislabeled round3 (LP L8) | APPLIED | R2 L140 |
 | MEMORY.md size (LP N2) | APPLIED: 24,929 characters | R2 L214 |
 | juniper-ml prefixes (LP N3) | APPLIED | R2 L41, L82 |
 | `d1c66a11` annotation (LP N4) | APPLIED | R2 L120 |
@@ -162,7 +162,7 @@ The target is `handoff_session_r2_frozen.md`, sha256 `6822f3ff0402793e…`, and 
 - The executor's commit and disposition report. It was alive at 00:44Z, the ref was still `d1c66a11`, and the tmpfs drafts had been unchanged since 20:46Z.
 - The peer's round 3, its final handoff, and whether its PR drops the README.
 - Harness 62/62, mutation 12/12, probe 27/27, and the 25/24 split. These need the tmpfs venv; I did not re-run them.
-- The typed-escape mechanism. The memory file exists; I did not re-test the behaviour.
+- The typed-escape mechanism. The memory file exists; I did not re-test the behavior.
 - That "canopy e2e [fd9ad3]" has exited. I inferred it from its absence in `ListAgents` at 00:18:48Z and from canopy combined's message at 20:45:53Z.
 - How the owner wants #2089's alerts handled.
 - Anything in TX after about 00:45Z.

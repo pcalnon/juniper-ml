@@ -21,7 +21,17 @@ weight/unit surgery, decision-boundary rendering, and the worker coordinator. Th
 boundaries: the per-event sink (which the model calls as it emits ``TrainingEvent``s) blocks
 while paused and raises :class:`TrainingInterrupted` on stop. A model that emits events
 during ``fit`` (the model-core contract encourages exactly this) is therefore interruptible
-with no model-specific hook.
+with no model-specific hook. A pause that arrives after the last boundary cannot hold ``fit``:
+it returns, and the run settles ``COMPLETED`` as if the pause had not been requested. A stop,
+likewise, is seen only at the next boundary (a ``fit`` that emits no events runs until it
+returns), so ``start_training`` refuses a start while a run it launched has been stopped or
+reset and its ``fit`` has not ended: that start would clear the stop, and the stopped ``fit``
+would run on beside the new one, its events landing in the new run. A snapshot load and
+``attach_model`` are refused the same way, because that ``fit``'s thread, when it ends, would
+settle over what they loaded. The check reads the training thread and the pending stop, so a
+``fit`` driven by a direct ``run()`` on another thread is outside it, as it is outside
+``is_active()``. A replay session lasts only as long as the ``REPLAYING`` state it belongs to:
+a load ends it, so its ``stop`` cannot reset a run started after it.
 """
 
 from __future__ import annotations
@@ -117,10 +127,12 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
     # -- model attachment ------------------------------------------------------------------
 
     def attach_model(self, model: TrainableModel) -> None:
-        """Attach (or replace) the model this manager drives. Rejected while a run is active."""
+        """Attach (or replace) the model this manager drives. Rejected while a run is active, and
+        while a stopped run's ``fit`` is still running."""
         with self._lock:
             if self.state_machine.is_active():
                 raise RuntimeError("Cannot attach a model while training is active")
+            self._refuse_while_a_stopped_fit_runs()
             self.model = model
             self._last_result = None
             self._last_error = None
@@ -157,13 +169,28 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
 
         ``fit_kwargs`` is forwarded verbatim to ``model.fit`` (e.g. sequence auxiliaries
         ``dt`` / ``readout_mask``). Returns the post-transition status dict. Raises
-        ``RuntimeError`` if no model is attached or a run is already active.
+        ``RuntimeError`` if no model is attached, a run is already active, or a stopped run's
+        ``fit`` has not ended yet.
         """
         with self._lock:
             if self.model is None:
                 raise RuntimeError("No model attached")
             if self.state_machine.is_active():
                 raise RuntimeError("Training already in progress")
+            # The stop-then-start race. A stop is seen only at fit's next event (a fit that emits
+            # none runs until it returns), and this start would clear it: the stopped run's fit
+            # would then never see the stop, and would keep running beside the new run, on the
+            # same model, through the same event sink and pause gate. So the start is refused
+            # until that fit has ended, before anything below is touched. Only this method clears
+            # the stop, and it does so before it launches a thread, so a live previous thread
+            # with the stop set is a run that a stop, reset or shutdown was requested for and
+            # whose fit has not ended (or, for an instant, one that has and whose thread is
+            # exiting). A wait could not replace the refusal: the stopped thread needs this lock
+            # to settle, so a wait would have to release it and check again, and a fit that emits
+            # no events outlasts any bound. The check reads self._thread, which only this method
+            # sets, so a fit driven by a direct run() on another thread is outside it, as it is
+            # outside is_active().
+            self._refuse_while_a_stopped_fit_runs()
             self._train_x, self._train_y = X, y
             self._val_x, self._val_y = X_val, y_val
             self._dataset_name = dataset_name
@@ -176,7 +203,11 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
                 dataset_name=dataset_name,
                 max_epochs=fit_kwargs.get("max_epochs"),
             )
-            if not self.state_machine.handle_command(LifecycleCommand.START):  # pragma: no cover - guarded above
+            # The is_active() check above does not cover this: START is also refused from
+            # INVESTIGATING and REPLAYING, which are not active. A start refused here has already
+            # replaced the dataset fields, cleared the stop event, opened the pause gate and
+            # rewritten the monitor context above.
+            if not self.state_machine.handle_command(LifecycleCommand.START):
                 raise RuntimeError("Cannot start training in the current state")
             self._last_error = None
             self._thread = threading.Thread(
@@ -269,27 +300,66 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
         return self.model.fit(X, y, X_val=X_val, y_val=y_val, on_event=self._handle_event, **fit_kwargs)
 
     def _train_thread_target(self, X: np.ndarray, y: np.ndarray, X_val: np.ndarray | None, y_val: np.ndarray | None, fit_kwargs: dict[str, Any]) -> None:
-        """Background thread entry: run the body, then settle the state machine."""
+        """Background thread entry: run the body, then settle the state machine.
+
+        Every branch settles only a run this thread still owns (``self._thread`` is this
+        thread). :meth:`start_training` refuses a start while a stopped run's ``fit`` is still
+        running, so the stop stays set, that ``fit`` sees it at its next event, and a start after
+        a stop or reset no longer makes a newer run current before this thread has settled. The
+        ownership check is a second line of defence behind that refusal: were a newer run made
+        current first, this thread would leave its state, its pause gate, its monitor context,
+        its error and its result alone.
+
+        A ``fit`` that returns normally with no stop requested settles ``COMPLETED`` even when
+        the run is paused, so a normal return never leaves the machine ``PAUSED`` with no thread
+        behind it. A ``fit`` that raises settles ``FAILED`` and releases the pause gate too. The
+        manager has one pause gate for every ``fit`` it runs. A stopped run's ``fit`` keeps its
+        stop (no start clears it while that ``fit`` is running), so at its next event it unwinds
+        instead of waiting at the gate, and neither release wakes one.
+
+        A ``fit`` that raises after a stop or reset is still recorded as a failure: this branch
+        checks ownership, not the stop, and ``mark_failed`` refuses ``STOPPED``, so the machine
+        stays ``STOPPED`` while the status carries the error and the monitor reads ``failed``.
+        :meth:`shutdown` sets the stop event without a transition, so after it the machine can
+        still read ``STARTED`` or ``PAUSED``.
+        """
         try:
             result = self.run(X, y, X_val=X_val, y_val=y_val, **fit_kwargs)
         except TrainingInterrupted:
             logger.info("Training interrupted by stop request")
             with self._lock:
-                self.monitor.set_run_context(status="stopped", phase="idle")
+                if self._thread is threading.current_thread():
+                    self.monitor.set_run_context(status="stopped", phase="idle")
         except Exception as exc:  # noqa: BLE001 - any model failure must settle the FSM in FAILED
             logger.exception("Training failed")
             with self._lock:
-                self.state_machine.mark_failed(str(exc))
-                self._last_error = str(exc)
-                self.monitor.set_run_context(status="failed", phase="idle")
+                if self._thread is threading.current_thread():
+                    self.state_machine.mark_failed(str(exc))
+                    self._last_error = str(exc)
+                    self.monitor.set_run_context(status="failed", phase="idle")
+                    # A run that failed while paused has no pause left to hold. Left closed, the
+                    # gate would block a direct run() on this manager at its first event.
+                    self._pause_event.set()
         else:
             with self._lock:
                 # A stop racing with normal completion already moved the FSM to STOPPED;
-                # don't override it with COMPLETED.
-                if not self._stop_event.is_set():
+                # don't override it with COMPLETED. A thread whose run was stopped and then
+                # superseded by a newer start owns nothing here (see the docstring).
+                if not self._stop_event.is_set() and self._thread is threading.current_thread():
+                    if self.state_machine.is_paused():
+                        # No event followed the pause (fit's last event, if any, came first), so
+                        # the sink never waited on it and fit returned anyway: the run is over and
+                        # the pause holds nothing. mark_completed() accepts only STARTED, so
+                        # release the pause first, as resume_training does. Left PAUSED, the
+                        # machine would claim an active run with no thread behind it: a resume
+                        # would move it to STARTED and every start would be refused until a stop
+                        # or reset.
+                        logger.info("Training finished while paused (no event followed the pause); releasing the pause and settling Completed (no resume was requested)")
+                        self.state_machine.handle_command(LifecycleCommand.RESUME)
+                        self._pause_event.set()
                     self.state_machine.mark_completed()
                     self.monitor.set_run_context(status="completed", phase="idle")
-                self._last_result = result
+                    self._last_result = result
 
     def _handle_event(self, event: TrainingEvent) -> None:
         """Per-event sink passed to ``model.fit`` (runs on the training thread).
@@ -484,11 +554,20 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
         return base  # pragma: no cover - 1000 same-second snapshots is not a real scenario
 
     def _load_snapshot_model(self, snapshot_id: str) -> dict[str, Any]:
-        """Shared restore core: reject-if-active, deserialize model + sidecar, attach. Caller holds the lock."""
+        """Shared restore core: reject-if-active (or while a stopped run's ``fit`` is still running),
+        deserialize model + sidecar, end any replay session, attach. Caller holds the lock.
+
+        A load moves the machine out of ``REPLAYING`` (:meth:`start_replay` back into it, with a
+        session of its own), so a session found here belongs to the state the load leaves: left
+        open, it would outlive that state, and its ``stop`` would later reset a run started after
+        the load. A load that fails (``SnapshotNotFoundError``) or is refused leaves it alone.
+        """
         store = self._require_snapshots()
         if self.state_machine.is_active():
             raise RuntimeError("Cannot load a snapshot while training is active")
+        self._refuse_while_a_stopped_fit_runs()
         model, sidecar = store.load(snapshot_id)  # raises SnapshotNotFoundError if absent
+        self._teardown_replay()
         self.model = model
         self._last_result = None
         self._last_error = None
@@ -500,7 +579,7 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
     def start_replay(self, snapshot_id: str) -> dict[str, Any]:
         """Load a snapshot and begin replaying its metric history -> ``REPLAYING`` (paused at
         frame 0). Returns the status with a ``replay`` block. Raises ``SnapshotNotFoundError`` /
-        ``RuntimeError`` (training active)."""
+        ``RuntimeError`` (training active, or a stopped run's ``fit`` still running)."""
         with self._lock:
             sidecar = self._load_snapshot_model(snapshot_id)
             self._teardown_replay()
@@ -516,7 +595,10 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
 
     def replay_control(self, action: str, **params: Any) -> dict[str, Any]:
         """Control the active replay (play/pause/seek/speed/range/stop/status). ``stop`` exits to
-        ``STOPPED``. Raises ``RuntimeError`` if no replay is active, ``ValueError`` on a bad action."""
+        ``STOPPED``. Raises ``RuntimeError`` if no replay is active, ``ValueError`` on a bad action.
+
+        A session exists only while the machine reads ``REPLAYING`` (a load, ``reset`` and
+        ``shutdown`` end it), so the ``RESET`` on ``stop`` never lands on a run."""
         with self._lock:
             if self._replay_session is None:
                 raise RuntimeError("No replay session is active")
@@ -530,12 +612,14 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
             return result
 
     def stop_replay(self) -> dict[str, Any]:
-        """Stop the active replay -> ``STOPPED`` (idempotent)."""
+        """Stop the active replay -> ``STOPPED`` (idempotent). Outside ``REPLAYING`` it only ends a
+        session, if there is one, and leaves the machine and the monitor as they are: a run, an
+        inspection or a finished run is not the replay's to relabel."""
         with self._lock:
             self._teardown_replay()
             if self.state_machine.is_replaying():
                 self.state_machine.handle_command(LifecycleCommand.RESET)
-            self.monitor.set_run_context(status="stopped", phase="idle")
+                self.monitor.set_run_context(status="stopped", phase="idle")
             return self._status_dict()
 
     def get_replay_state(self) -> dict[str, Any] | None:
@@ -596,6 +680,25 @@ class ServiceLifecycleManager(TrainingLifecycleBase):
         return (time.time() - float(updated)) < stale_after_seconds
 
     # -- internals -------------------------------------------------------------------------
+
+    def _refuse_while_a_stopped_fit_runs(self) -> None:
+        """Raise ``RuntimeError`` while a run that a stop or reset was sent to is still in its ``fit``.
+
+        Caller holds the lock. :meth:`start_training`, every snapshot load and
+        :meth:`attach_model` call it, after their ``is_active()`` check and before they touch
+        anything. A stop is seen only at ``fit``'s next event, so that ``fit`` can run on while the
+        machine reads ``STOPPED``, and its thread settles when it ends. A start would clear the
+        stop (see :meth:`start_training`). A load or an attach would be overwritten by that settle:
+        ``monitor.status`` ``stopped``, or ``failed`` with an ``error``, over the loaded state, and
+        an event already inside the sink folded into the loaded history. Only ``start_training``
+        clears the stop, before it launches a thread, so a live previous thread with the stop set
+        is a run that a stop, reset or shutdown was requested for and whose ``fit`` has not ended
+        (or, for an instant, one that has and whose thread is exiting). A run that settled itself
+        (no stop pending) and a thread that has ended hold nothing back.
+        """
+        previous = self._thread
+        if previous is not None and previous.is_alive() and self._stop_event.is_set():
+            raise RuntimeError("The stopped run's fit is still running (a stop takes effect at its next event)")
 
     def _status_dict(self) -> dict[str, Any]:
         """Assemble the status payload. Caller must hold ``self._lock``."""

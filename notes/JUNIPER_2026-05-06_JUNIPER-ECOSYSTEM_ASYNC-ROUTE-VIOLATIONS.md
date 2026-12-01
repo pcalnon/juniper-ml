@@ -106,13 +106,13 @@ All ASYNC109 in `tests/unit/test_*.py` files. Standard pytest-async pattern — 
 
 **No `ASYNC100` violations** (the most aggressive rule, catching `time.sleep` in async functions). That's the single best signal in the report — the codebase isn't blocking the event loop on `time.sleep` anywhere.
 
-**No project-internal blocking calls in route handlers were caught by ruff** (it doesn't recognize `*Store.get_meta`, `cache.*`, etc.). The migration plan's §5.2 deny-list — implemented as a small AST script in `juniper-ml/util/check_async_routes.py` and centralised per the user's 2026-05-06 answer to Q3 — is what closes that gap.
+**No project-internal blocking calls in route handlers were caught by ruff** (it doesn't recognize `*Store.get_meta`, `cache.*`, etc.). The migration plan's §5.2 deny-list — implemented as a small AST script in `juniper-ml/util/check_async_routes.py` and centralized per the user's 2026-05-06 answer to Q3 — is what closes that gap.
 
 ---
 
 ## 4. Open follow-up items
 
-1. **BUG-JD-10 leftovers**: ruff's ASYNC ruleset did **not** catch the BUG-JD-10 sync-store-call class because `store.get_meta` / `store.update_meta` aren't on its blocking-call list. The BUG-JD-10 PR ([data #90](https://github.com/pcalnon/juniper-data/pull/90)) fixed `batch_update_tags` only; the audit roadmap entry (§5 of the v7.0.1 roadmap) flags `get_meta` / `save` / `batch_export` as still-sync. **The centralised AST checker is what closes this gap** — it's not in this Phase 0 report because Phase 0 only enumerates ruff's findings; the AST-checker scan is part of Phase 1's wiring step.
+1. **BUG-JD-10 leftovers**: ruff's ASYNC ruleset did **not** catch the BUG-JD-10 sync-store-call class because `store.get_meta` / `store.update_meta` aren't on its blocking-call list. The BUG-JD-10 PR ([data #90](https://github.com/pcalnon/juniper-data/pull/90)) fixed `batch_update_tags` only; the audit roadmap entry (§5 of the v7.0.1 roadmap) flags `get_meta` / `save` / `batch_export` as still-sync. **The centralized AST checker is what closes this gap** — it's not in this Phase 0 report because Phase 0 only enumerates ruff's findings; the AST-checker scan is part of Phase 1's wiring step.
 
 2. **canopy adapter ASYNC110**: the polling-loop violation at `cascor_service_adapter.py:134` deserves a closer look. If the underlying state-change signal can be modeled as an `asyncio.Event`, the `Event.wait()` approach is more responsive than poll-with-sleep. Worth a 15-minute spike before deciding `# noqa` vs. real fix.
 
@@ -127,7 +127,7 @@ Concrete updates feeding back into [`JUNIPER_2026-05-07_JUNIPER-ECOSYSTEM_ASYNC-
 - **§3 scope table**: confirmed; the four in-scope repos are correct. Worker has zero violations — easiest enforcement.
 - **§4 Phase 3 effort** ("varies — 1 hr to 1 day"): **revised down to ~2.5 hours total** across the three repos with non-zero counts.
 - **§7 effort estimate** (1–3 person-days ecosystem-wide): **revised down to ~1 person-day** ecosystem-wide based on this enumeration.
-- **§5.2 deny-list**: confirmed necessary — ruff alone misses the project-internal `*Store.*` blocking calls (the BUG-JD-10 class). The centralised AST checker (per user's 2026-05-06 answer to Q3) lands in Phase 1.
+- **§5.2 deny-list**: confirmed necessary — ruff alone misses the project-internal `*Store.*` blocking calls (the BUG-JD-10 class). The centralized AST checker (per user's 2026-05-06 answer to Q3) lands in Phase 1.
 - **§10 open questions Q1/Q2/Q3**: all answered — see the migration plan §10 update for the resolution.
 
 The Phase 0 result is a **green light to proceed**: cleanup volume is small, enforcement order is settled, and the deny-list home is decided. Phase 1 (wiring in disabled state) is the next concrete step.

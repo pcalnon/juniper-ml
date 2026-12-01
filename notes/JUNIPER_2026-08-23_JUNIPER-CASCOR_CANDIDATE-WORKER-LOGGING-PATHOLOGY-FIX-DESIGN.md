@@ -117,14 +117,14 @@ def _frame_info(cls, frame=None):
 
 Resolved **once** per record rather than per field, which removes the 2–3× multiplier as well.
 
-### 4.2 Why this is behaviour-preserving
+### 4.2 Why this is behavior-preserving
 
 `FrameInfo.filename` comes from `getsourcefile(frame) or getfile(frame)`; `getfile(frame)` *is*
 `frame.f_code.co_filename`, and `getsourcefile` returns that same string for any real `.py` file.
 The logger then takes `os.path.basename(...)` of it, so the rendered value is identical for every
 frame originating in a source file. `lineno` and `function` map to `f_lineno` / `co_name` exactly.
 
-The one behavioural change is deliberate and an improvement: a depth-1 stack currently raises
+The one behavioral change is deliberate and an improvement: a depth-1 stack currently raises
 `IndexError` inside a logging call; it now renders a placeholder.
 
 ### 4.3 Verification
@@ -212,8 +212,8 @@ All arms at a single recorded cascor SHA; the campaign driver refuses otherwise.
 
 ## 8. Explicitly out of scope — the logging redesign
 
-The owner has separately raised a broader logging question: a clean stream to stdout/stderr, richer
-sinks (formatted and colourised file output), **per-logger** levels settable via config file and
+The Overtoad has separately raised a broader logging question: a clean stream to stdout/stderr, richer
+sinks (formatted and colorized file output), **per-logger** levels settable via config file and
 environment variable, and possibly streaming into an ELK/Kibana-style backend.
 
 That is a genuine and larger piece of work, and it is **not** this design. The distinction matters:

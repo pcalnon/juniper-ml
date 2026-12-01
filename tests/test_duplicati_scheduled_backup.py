@@ -9,8 +9,20 @@ is the gate.
 This suite never talks to a live Duplicati server or mutates the real user
 systemd. PATH stubs cover mountpoint / duplicati-cli / journalctl / notify-send /
 loginctl / systemctl. Destination, state dir, and local-DB path live in a
-TemporaryDirectory. /proc is walked only to prove the db-holder skip leaves our
-unique path alone.
+TemporaryDirectory on a disk-backed filesystem (``_lane_tmpdir``), because the
+runner refuses to stage volumes in a RAM-backed one (Guard 3b). /proc is walked
+only to prove the db-holder skip leaves our unique path alone.
+
+No child of the fixture may reach the desktop (2026-11-13). The fixture's PATH is
+``<stubs>:/usr/bin:/bin``, so a stub that is not written is not "absent": the
+script under test finds the REAL tool. Until this date the ``notify-send`` stub
+was written by one test only, and ``TestFailureReporter``'s other test ran the
+reporter without it. Every run of this suite on a desktop host therefore sent a
+real critical notification, "Backup FAILED: duplicati-backup.service", naming a
+``failures.log`` in a temporary directory that was gone a moment later: an alert
+for a backup that never ran. Now every fixture writes a recording stub, the
+session bus address handed to children names a socket that does not exist, and
+``TestFixtureReachesNoDesktop`` pins both.
 """
 
 from __future__ import annotations
@@ -18,6 +30,7 @@ from __future__ import annotations
 import fcntl
 import os
 import re
+import shutil
 import stat
 import subprocess
 import tempfile
@@ -72,6 +85,52 @@ def _bash_n(script: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
+# The runner's Guard 3b refuses a tmpfs or ramfs staging dir, and the fixture stages under its
+# root (dest_mount/_duplicati_tmp). On 2026-10-27 some GitHub runners began to serve the system
+# temp dir from tmpfs, as this repo's Linux host already does, so a bare TemporaryDirectory()
+# failed every test that gets past Guards 1-3 there. The fixture's root is therefore chosen the
+# way the guard reads it.
+_RAM_BACKED_FSTYPES = frozenset({"tmpfs", "ramfs"})
+
+
+def _fstype(path: Path) -> str:
+    """The filesystem type as Guard 3b reads it (``stat -f -c %T``); "unknown" if stat fails, which the guard accepts too."""
+    proc = subprocess.run(
+        ["stat", "-f", "-c", "%T", str(path)],
+        capture_output=True,
+        text=True,
+        timeout=SCRIPT_TIMEOUT_SECONDS,
+    )
+    return proc.stdout.strip() if proc.returncode == 0 else "unknown"
+
+
+def _lane_tmpdir() -> tempfile.TemporaryDirectory[str]:
+    """A TemporaryDirectory for _LaneFixture on a filesystem Guard 3b accepts.
+
+    Candidates, in order: the system temp dir (``tempfile.gettempdir()``), ``$RUNNER_TEMP``
+    and this repo's own ``tmp/`` (created if missing). The first whose type is not tmpfs or
+    ramfs wins. If none qualifies the test is skipped with every candidate named, never
+    passed silently.
+    """
+    repo_tmp = REPO_ROOT / "tmp"
+    candidates = [Path(tempfile.gettempdir())]
+    if os.environ.get("RUNNER_TEMP"):
+        candidates.append(Path(os.environ["RUNNER_TEMP"]))
+    candidates.append(repo_tmp)
+    tried = []
+    for root in candidates:
+        if root == repo_tmp:
+            root.mkdir(exist_ok=True)
+        if not root.is_dir():
+            tried.append(f"{root} (missing)")
+            continue
+        fstype = _fstype(root)
+        if fstype not in _RAM_BACKED_FSTYPES:
+            return tempfile.TemporaryDirectory(dir=root)
+        tried.append(f"{root} ({fstype})")
+    raise unittest.SkipTest("no disk-backed root for the lane fixture (Guard 3b refuses tmpfs/ramfs staging); tried " + ", ".join(tried))
+
+
 class _LaneFixture:
     """Temp dest/state/db plus PATH stubs. No live Duplicati, no real systemd."""
 
@@ -86,6 +145,7 @@ class _LaneFixture:
         self.stub_bin = self.root / "stubs"
         self.cli_log = self.root / "duplicati-cli.log"
         self.systemctl_log = self.root / "systemctl.log"
+        self.notify_log = self.root / "notify-send.log"
         self.dest_mount.mkdir()
         self.dest_path.mkdir()
         self.temp_dir.mkdir()
@@ -96,6 +156,7 @@ class _LaneFixture:
         self._write_stub_mountpoint(rc=0)
         self._write_stub_duplicati_cli(rc=0)
         self._write_stub_journalctl()
+        self._write_stub_notify_send(rc=0)  # in EVERY fixture: with /usr/bin on PATH, a missing stub is the real tool
         self._write_stub_loginctl(linger="yes")
         self._write_stub_systemctl()
 
@@ -148,6 +209,10 @@ class _LaneFixture:
             self.stub_bin / "notify-send",
             f"""\
             #!/usr/bin/env bash
+            log="${{NOTIFY_LOG:-/dev/null}}"
+            for arg in "$@"; do
+              printf '%s\\n' "$arg" >> "$log"
+            done
             exit {rc}
             """,
         )
@@ -188,6 +253,10 @@ class _LaneFixture:
         env["DUPLICATI_TEMP_DIR"] = str(self.temp_dir)
         env["DUPLICATI_CLI_LOG"] = str(self.cli_log)
         env["SYSTEMCTL_LOG"] = str(self.systemctl_log)
+        env["NOTIFY_LOG"] = str(self.notify_log)
+        # The second line of defence behind the notify-send stub. An address that is SET wins over the default
+        # ($XDG_RUNTIME_DIR/bus), so a real notify-send -- reached because a stub went missing -- finds no bus.
+        env["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path={self.root / 'no-session-bus'}"
         env.update(overrides)
         return env
 
@@ -311,7 +380,7 @@ class TestRunnerRefuseClosed(unittest.TestCase):
     """Guards 1–3b: refuse rather than write an archive nobody can open / restore."""
 
     def test_empty_passphrase_refuses_and_stamps_failed(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             env = fx.env()
             env.pop("PASSPHRASE", None)
@@ -323,7 +392,7 @@ class TestRunnerRefuseClosed(unittest.TestCase):
             self.assertFalse(fx.cli_log.exists())
 
     def test_short_passphrase_refuses(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             result = fx.run_runner(fx.env(PASSPHRASE=_SHORT_PASSPHRASE))
             self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
@@ -333,7 +402,7 @@ class TestRunnerRefuseClosed(unittest.TestCase):
             self.assertFalse(fx.cli_log.exists())
 
     def test_unmounted_destination_refuses(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             fx._write_stub_mountpoint(rc=1)
             result = fx.run_runner()
@@ -344,7 +413,7 @@ class TestRunnerRefuseClosed(unittest.TestCase):
             self.assertFalse(fx.cli_log.exists())
 
     def test_missing_dest_path_refuses(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             missing = fx.dest_mount / "does-not-exist"
             result = fx.run_runner(fx.env(DUPLICATI_DEST_PATH=str(missing)))
@@ -354,7 +423,7 @@ class TestRunnerRefuseClosed(unittest.TestCase):
             self.assertIn("does not exist", status["reason"])
 
     def test_unwritable_dest_path_refuses(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             fx.dest_path.chmod(0o555)
             try:
@@ -367,7 +436,7 @@ class TestRunnerRefuseClosed(unittest.TestCase):
             self.assertIn("is not writable", status["reason"])
 
     def test_nonempty_dest_without_duplicati_volumes_refuses(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             (fx.dest_path / "not-ours.txt").write_text("wrong filesystem\n", encoding="utf-8")
             result = fx.run_runner()
@@ -401,7 +470,7 @@ class TestSkipOrFail(unittest.TestCase):
     """A skip is not silently successful: stale / never-OK must escalate to OnFailure."""
 
     def test_lock_held_with_recent_ok_skips_and_does_not_stamp_ok(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             fx.status_file.write_text("result=OK\nwhen=now\nreason=\nlog=\n", encoding="utf-8")
             fd = _hold_exclusive_lock(fx.lock_file)
@@ -417,7 +486,7 @@ class TestSkipOrFail(unittest.TestCase):
             self.assertFalse(fx.cli_log.exists())
 
     def test_lock_held_with_stale_ok_escalates(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             fx.status_file.write_text("result=OK\nwhen=old\nreason=\nlog=\n", encoding="utf-8")
             age = time.time() - (5 * 86400)
@@ -434,7 +503,7 @@ class TestSkipOrFail(unittest.TestCase):
             self.assertIn("escalating", status["reason"])
 
     def test_lock_held_with_no_prior_ok_escalates(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             fd = _hold_exclusive_lock(fx.lock_file)
             try:
@@ -450,7 +519,7 @@ class TestSkipOrFail(unittest.TestCase):
 
 class TestCliOutcome(unittest.TestCase):
     def test_success_stamps_ok_and_preserves_no_auto_compact(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             (fx.dest_path / "duplicati-existing.dblock.zip.aes").write_bytes(b"x")
             result = fx.run_runner()
@@ -464,7 +533,7 @@ class TestCliOutcome(unittest.TestCase):
             self.assertIn("--encryption-module=gpg", args)
 
     def test_cli_failure_stamps_failed_and_exits_nonzero(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             fx._write_stub_duplicati_cli(rc=7)
             result = fx.run_runner()
@@ -476,7 +545,7 @@ class TestCliOutcome(unittest.TestCase):
 
 class TestFailureReporter(unittest.TestCase):
     def test_missing_status_still_writes_failures_log_and_exits_zero(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             self.assertFalse(fx.status_file.exists())
             result = fx.run_reporter()
@@ -485,9 +554,14 @@ class TestFailureReporter(unittest.TestCase):
             self.assertIn("FAILURE", log)
             self.assertIn("no last-run.status present", log)
             self.assertIn("journal-stub-line", log)
+            # The notification is part of what this run did, and it went to the stub: this very test sent a real one
+            # on every run until 2026-11-13.
+            sent = fx.notify_log.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(sent[:2], ["--urgency=critical", "Backup FAILED: duplicati-backup.service"])
+            self.assertIn(f"See {fx.failure_log}", sent)
 
     def test_notify_send_failure_does_not_change_exit_or_drop_the_record(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             fx.status_file.write_text("result=FAILED\nwhen=now\nreason=boom\nlog=\n", encoding="utf-8")
             fx._write_stub_notify_send(rc=1)
@@ -497,6 +571,45 @@ class TestFailureReporter(unittest.TestCase):
             self.assertIn("result=FAILED", log)
             self.assertIn("reason=boom", log)
             self.assertIn("unit=duplicati-backup.service", log)
+            self.assertIn("Backup FAILED: duplicati-backup.service", fx.notify_log.read_text(encoding="utf-8").splitlines(), "the failing notify-send is the stub")
+
+
+class TestFixtureReachesNoDesktop(unittest.TestCase):
+    """A child of ``_LaneFixture`` finds the notify-send STUB, and no session bus behind it (see the module docstring)."""
+
+    def test_every_fixture_resolves_notify_send_to_its_own_stub(self) -> None:
+        with _lane_tmpdir() as tmp:
+            fx = _LaneFixture(tmp)
+            self.assertEqual(shutil.which("notify-send", path=fx.env()["PATH"]), str(fx.stub_bin / "notify-send"))
+            # Writing the stub again with another exit code replaces it; it does not remove it.
+            fx._write_stub_notify_send(rc=1)
+            self.assertEqual(shutil.which("notify-send", path=fx.env()["PATH"]), str(fx.stub_bin / "notify-send"))
+
+    # Tools that act outside the process: an alert, a unit, a privilege change, a network call, another process.
+    _OUTWARD_TOOLS = ("notify-send", "systemctl", "loginctl", "duplicati-cli", "journalctl", "mountpoint", "wall", "mail", "mailx", "sendmail", "logger", "pkexec", "sudo", "zenity", "gdbus", "dbus-send", "systemd-cat", "systemd-run", "shutdown", "reboot", "curl", "wget", "ssh", "pkill", "killall", "crontab", "mount", "umount")
+
+    def test_every_outward_tool_the_three_scripts_call_is_stubbed(self) -> None:
+        """Read from the scripts' own text, comments left out: a tool added to a script with no stub fails here, not on a desktop."""
+        called: set[str] = set()
+        for text in (RUNNER_TEXT, REPORTER_TEXT, INSTALLER_TEXT):
+            code = "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
+            called |= {tool for tool in self._OUTWARD_TOOLS if re.search(rf"(?<![\w./-]){re.escape(tool)}(?![\w-])", code)}
+        self.assertEqual(called, {"duplicati-cli", "mountpoint", "journalctl", "notify-send", "loginctl", "systemctl"}, "the scripts' outward tools changed: give _LaneFixture a stub for the new one, then update this set")
+        with _lane_tmpdir() as tmp:
+            fx = _LaneFixture(tmp)
+            path = fx.env()["PATH"]
+            for tool in sorted(called):
+                with self.subTest(tool=tool):
+                    self.assertEqual(shutil.which(tool, path=path), str(fx.stub_bin / tool), f"{tool} would resolve to the real binary")
+
+    def test_the_session_bus_address_given_to_children_names_no_socket(self) -> None:
+        with _lane_tmpdir() as tmp:
+            fx = _LaneFixture(tmp)
+            address = fx.env()["DBUS_SESSION_BUS_ADDRESS"]
+            self.assertTrue(address.startswith(f"unix:path={fx.root}{os.sep}"), address)
+            self.assertFalse(os.path.lexists(address.removeprefix("unix:path=")), "the address must name a path that does not exist")
+            # A caller's override must not be able to put the real bus back by accident: env(**overrides) is explicit.
+            self.assertNotEqual(address, os.environ.get("DBUS_SESSION_BUS_ADDRESS"))
 
 
 class TestInstallerBehavioral(unittest.TestCase):
@@ -517,7 +630,7 @@ class TestInstallerBehavioral(unittest.TestCase):
         return cred
 
     def test_missing_cred_file_exits_1_and_does_not_enable_timer(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             home = fx.root / "home"
             home.mkdir()
@@ -530,7 +643,7 @@ class TestInstallerBehavioral(unittest.TestCase):
             self.assertFalse(installed.is_symlink())
 
     def test_cred_mode_not_600_exits_1(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             home = fx.root / "home"
             home.mkdir()
@@ -541,7 +654,7 @@ class TestInstallerBehavioral(unittest.TestCase):
             self.assertFalse(fx.systemctl_log.exists())
 
     def test_cred_without_passphrase_key_exits_1(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             home = fx.root / "home"
             home.mkdir()
@@ -551,7 +664,7 @@ class TestInstallerBehavioral(unittest.TestCase):
             self.assertIn("has no PASSPHRASE= entry", result.stderr)
 
     def test_linger_not_yes_exits_1_and_does_not_enable_timer(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             fx._write_stub_loginctl(linger="no")
             home = fx.root / "home"
@@ -563,7 +676,7 @@ class TestInstallerBehavioral(unittest.TestCase):
             self.assertFalse(fx.systemctl_log.exists())
 
     def test_success_copies_units_reloads_and_does_not_enable_now(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with _lane_tmpdir() as tmp:
             fx = _LaneFixture(tmp)
             home = fx.root / "home"
             home.mkdir()

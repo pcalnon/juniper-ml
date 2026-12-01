@@ -56,7 +56,7 @@ gh api 'repos/pcalnon/juniper-ml/rulesets/rule-suites?per_page=100' --jq '.[].id
 
 `code_quality` evaluates **`pass`**, not "in progress". Where a required *status check* that never
 reports blocks permanently, this rule with no analysis behind it passes **vacuously**. The two
-behave oppositely, and the register generalised from the wrong one.
+behave oppositely, and the register generalized from the wrong one.
 
 The actual blockers are `required_status_checks`, `code_scanning`, and `pull_request` — which is
 exactly the three-cause breakdown already recorded in the headless-merge memory (direct pushes to
@@ -96,7 +96,7 @@ not a fix for anything currently broken.
 
 **Net effect on the bypass family**: removing bypass actors was worth doing on its own terms, but
 there is no "fix this and bypasses stop accumulating" lever here. Bypasses accumulated because the
-owner merges through `RepositoryRole 5` for the three documented structural reasons.
+Overtoad merges through `RepositoryRole 5` for the three documented structural reasons.
 
 ---
 
@@ -112,7 +112,7 @@ owner merges through `RepositoryRole 5` for the three documented structural reas
 - **Soak signal**: the last 6 `main-verify` runs are all `success` — the recurring main-verify-red
   class is quiet going into the call.
 - **Standing caveat**: `RepositoryRole 5` holds `always` bypass, so promotion does **not**
-  constrain owner merges. It makes the check load-bearing for fleet PRs and every non-bypass path.
+  constrain Overtoad merges. It makes the check load-bearing for fleet PRs and every non-bypass path.
   It is not the fix for the main-verify-red class.
 
 **Action on ~08-21**: run §A5.2, then a single ruleset edit adding the context. Rollback: remove
@@ -143,7 +143,7 @@ distinctive asset is its **env-resolution precedence** (`--site-packages` → `-
 
 1. **Delta audit** — enumerate every capability of the `util/` script absent from the console
    script. Specifically check: the resolve-precedence chain and its exit-2 honesty, multi-site
-   keep-highest behaviour, and the malformed-METADATA skip. Produce a table; do not write code yet.
+   keep-highest behavior, and the malformed-METADATA skip. Produce a table; do not write code yet.
 2. **Decide per capability**: port into ci-tools, or declare out of scope for a shared tool.
 3. **Then** either retire `util/env_floor_drift_check.py` (updating its test + `AGENTS.md`) or
    reduce it to a thin wrapper. Prefer **retire** — a wrapper keeps two call paths and is the drift
@@ -197,7 +197,7 @@ attributes #2 to a **push-vs-merge race** and #3 to the **stacked-branch** shape
 squash dropping commits. Only the original juniper-deploy#92 observation matches the literal claim,
 and standard GitHub squash does combine all commits. Worth re-testing deliberately before the
 policy asserts the mechanism: the *outcome* (a diff that never reaches `main`) is well evidenced;
-the *stated cause* may be over-generalised from one case.
+the *stated cause* may be over-generalized from one case.
 
 Cheap test: open a throwaway 2-commit PR where commit 2 modifies commit 1's file, squash-merge it,
 and inspect the merge commit's diff. One PR settles it.

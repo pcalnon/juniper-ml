@@ -84,9 +84,9 @@ is a prerequisite of `⊥`, not an enhancement.
 | **N4** | **Name the consequence at the locus, in rendered content.** Never via `title=`, which §8 of the design of record rules out and which Y7 shows is a dead accessibility channel here.                                                                                    |
 | **N5** | **A model whose displayed identity differs from the live backend is a defect, not a display lag.** The UI reads `swapped` and `backend`. Silent misattribution is worse than a blocked control for a benchmarking platform (X1). **Shipped (canopy#592) reading `backend` against the model's provider, not `swapped`**, which is also False when the live model is re-selected (§4.4). |
 | **N6** | **Fail closed and say so.** The `ok=True`-then-fail-in-thread pattern (`recurrence_backend.py:154-156`) is not acceptable on a newly-reachable path.                                                                                                                   |
-| **N7** | ~~**OQ-6 remains open.**~~ **ANSWERED 2026-09-22: `model-primary`, resolved by clearing** (§5.6.1 of `JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`; shipped in juniper-canopy#652). This design still does not *choose* the default — it made OQ-6 answerable, and that framing was exactly right: under `clearable=False` both policies in §5.6 were unimplementable, because both say *clear* and a null dataset was not expressible. The answer became available only once §4 made both axes clearable, and the handler's `enabled[0]` snap turns out to have been the workaround for that impossibility rather than a chosen policy — it was labelled "dataset-primary" while doing neither policy. |
+| **N7** | ~~**OQ-6 remains open.**~~ **ANSWERED 2026-09-22: `model-primary`, resolved by clearing** (§5.6.1 of `JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`; shipped in juniper-canopy#652). This design still does not *choose* the default — it made OQ-6 answerable, and that framing was exactly right: under `clearable=False` both policies in §5.6 were unimplementable, because both say *clear* and a null dataset was not expressible. The answer became available only once §4 made both axes clearable, and the handler's `enabled[0]` snap turns out to have been the workaround for that impossibility rather than a chosen policy — it was labeled "dataset-primary" while doing neither policy. |
 | **N8** | **The empty compatible∩available set is an explicit state.** It renders a recovery affordance, never `no_update`.                                                                                                                                                      |
-| **N9** | **A control that cannot be honoured is disabled at the control, not discovered at the backend.** Start requires a dataset (X5); Apply Dataset requires a dataset (X4).                                                                                                 |
+| **N9** | **A control that cannot be honored is disabled at the control, not discovered at the backend.** Start requires a dataset (X5); Apply Dataset requires a dataset (X4).                                                                                                 |
 
 Decisions **N10–N13** were added 2026-09-02 when the §10 open questions were answered. Each
 records a prerequisite the answer needs in order not to reintroduce the defect class this design
@@ -145,7 +145,7 @@ because `gate_dataset_options` reads the dataset as `State` (`:2609`), not `Inpu
 > 2026-09-23, was wrong to call `equities_seq` "the enabled entry". Recurrence's compatible set is
 > six rank-3 seeds, offered in registry order `multi_sine`, `mackey_glass`, `irregular_sine`, `ar_p`,
 > `delay_product`, `equities_seq` (pinned by `test_the_lmu_s_compatible_set_is_the_six_rank_3_seeds`),
-> and `equities_seq` is greyed wherever juniper-data lacks the `equities` extra. The pair is still
+> and `equities_seq` is grayed wherever juniper-data lacks the `equities` extra. The pair is still
 > reachable in one pick. Since canopy#667 (OQ-N2) the dropdown also mounts at `⊥` (§4.10).
 
 ### 4.2 The null-dataset guard (X4)
@@ -218,10 +218,10 @@ and disable **Apply Dataset** at `⊥` (N9). The correct idiom already exists at
 >   `html.Button` carrying `aria-describedby` to it, and `title=` is dropped on disabled Selects.
 > - **What remains of Y7** lies outside this section's specification. The evaluation's Y7 also
 >   records that dash's dropdown emits no `aria-disabled`, and that is unchanged: canopy `src/` sets
->   `aria-disabled` nowhere, so a greyed dataset option's reason suffix (`gated_dataset_options`) is
+>   `aria-disabled` nowhere, so a grayed dataset option's reason suffix (`gated_dataset_options`) is
 >   still its only accessible signal. canopy#671 counts the dropdown half as shipped through the
 >   `role="status"` notice, but that notice announces what the gate did, not which options are
->   greyed. The browser posture has not been re-measured since OQ-N5 (2026-09-02).
+>   grayed. The browser posture has not been re-measured since OQ-N5 (2026-09-02).
 > - **Why canopy cannot set `aria-disabled` itself (2026-09-24).** This comes from dash's source,
 >   not from a DOM measurement. dash 4.2.0, the version installed in `JuniperCanopy1`, renders each
 >   `dcc.Dropdown` option as `<label role="option" aria-selected=…>` wrapping a native
@@ -235,10 +235,10 @@ and disable **Apply Dataset** at `⊥` (N9). The correct idiom already exists at
 >   - The reason is already in the accessible name, because `gated_dataset_options` appends it to
 >     the label (`"<label> — <reason>"`). What a screen reader misses is the state.
 >
->   The owner's options:
+>   The Overtoad's options:
 >   - **Upstream fix.** Add one attribute, `aria-disabled={!!option.disabled}`, on that `<label>`.
 >     Filing the issue or PR is an outward action.
->   - **An accessible-name marker.** `label` may be a component, so a greyed option could carry
+>   - **An accessible-name marker.** `label` may be a component, so a grayed option could carry
 >     visually hidden "unavailable" text, with `search` set to keep search working. This changes
 >     nothing on screen, but it changes the label strings that canopy's Y8 tests pin.
 >   - **A clientside observer** that sets `aria-disabled` on `.dash-options-list-option` labels
@@ -272,7 +272,7 @@ misattribution.
 
 ### 4.5 The restart modal (X2)
 
-> **Status (2026-09-23): SHIPPED, with an owner-ruled departure; tested since 2026-09-23** —
+> **Status (2026-09-23): SHIPPED, with an Overtoad-ruled departure; tested since 2026-09-23** —
 > canopy#593 (`aa611561`, 2026-09-06). The modal keeps an `enabled[0]` swap where the sidebar clears,
 > and its regate had no test until canopy#675 (`0254a7ec`, 2026-09-23) (note below).
 
@@ -289,7 +289,7 @@ forwards.
 > things a reader should know:
 >
 > - **The fallback swap is deliberate.** Where the sidebar clears a conflicting dataset (OQ-6,
->   canopy#652), the modal replaces it with `enabled[0]`. The owner ruled on 2026-09-22 to keep that
+>   canopy#652), the modal replaces it with `enabled[0]`. The Overtoad ruled on 2026-09-22 to keep that
 >   swap, because the modal is a confirmation dialog that shows the swapped value before anything is
 >   re-staged: §5.6.1 point 4 of `JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`.
 >   Registry order decides where it lands (§12.6). An unset sidebar dataset stays unset.
@@ -485,7 +485,7 @@ Demo mode keeps auto-loading the default spiral dataset — `⊥`-at-mount is fo
 only. Its dogfooding is largely already true: `demo_mode.py:551-554` calls juniper-data first
 (`_generate_spiral_dataset`) and only falls back to `_generate_spiral_dataset_local` on exception.
 
-The demo-only code to minimise is that fallback. It should **not** simply be deleted: its own
+The demo-only code to minimize is that fallback. It should **not** simply be deleted: its own
 comment names its purpose ("Docker standalone, CI smoke test"), and removing it makes demo mode
 hard-depend on juniper-data being reachable. Instead it must **degrade loudly** — a visible
 degraded-mode banner whenever the local generator is used — so demo mode never *quietly* runs on
@@ -495,10 +495,10 @@ breaking standalone or CI.
 > **Correction, 2026-09-23.** "The fallback" was three call sites when written, not one:
 > `DemoMode.__init__`, `DemoMode.regenerate_dataset` and `DemoMode.apply_params` each catch a
 > juniper-data failure and call `_generate_spiral_dataset_local` (all three are present in canopy as
-> of 2026-09-02). Each also logged a warning, so the old behaviour was silent in the UI, not in the
+> of 2026-09-02). Each also logged a warning, so the old behavior was silent in the UI, not in the
 > log. canopy#596 sets `local_dataset_fallback` inside `_generate_spiral_dataset_local`, so every
 > site raises it; `main._demo_dataset_source` publishes it on `/api/stream_health`, and the
-> connection badge turns red instead of the grey "WS: Demo".
+> connection badge turns red instead of the gray "WS: Demo".
 
 ---
 
@@ -635,7 +635,7 @@ fewer datasets, because its output is wrong rather than absent.
 | **5** | §12 generator expansion — Y5 first, then the seeds + `default_params` + the `mackey_glass` seed flag + **G10, G11** — **SHIPPED** canopy#609 through canopy#665 (2026-09-10 to 09-23); the seed flag proved unnecessary | Iteration 2 (§11). Depends on PRs 1–2 for honest attribution and on Y5 for a usable params panel.                                          |
 | **∥** | juniper-data packaging: the `equities` extra into `requirements.lock`, and any other extra a newly-seeded generator needs — **MERGED, NOT RELEASED**: juniper-data#421 (2026-09-23); no juniper-data release contains it | Parallel and non-blocking. Without it several datasets are correctly `available=false` in the container (§9).                              |
 
-§4.12 (demo mode, **G9**) rides with PR 3, since `⊥`-at-mount is what makes demo mode's behaviour
+§4.12 (demo mode, **G9**) rides with PR 3, since `⊥`-at-mount is what makes demo mode's behavior
 a distinguishable case.
 
 If PR 4 cannot land with PR 3, the restart modal must be **quarantined** (its dataset field
@@ -746,7 +746,7 @@ gap stays visible.
     after which `⊥` appears only when the backend truly holds nothing — the honest reading of this
     answer, with no reload regression.
   - On demo mode: the dogfooding is largely already true (`demo_mode.py:551-554` calls juniper-data
-    first). The demo-only code to minimise is the local fallback — which §4.12 makes **loud** rather
+    first). The demo-only code to minimize is the local fallback — which §4.12 makes **loud** rather
     than deleting, since its own comment names Docker-standalone and CI smoke tests as its purpose.
     That keeps the intent (never silently run on non-platform data) without breaking those lanes.
   - **Shipped 2026-09-23 (note)**, in the order this disposition requires: hydration in canopy#662
@@ -770,13 +770,13 @@ gap stays visible.
     the two practicalities — canopy has zero `Toast` components today, and a toast without
     `aria-live` is invisible to assistive technology — are at §4.3.
 
-- **OQ-N5** — the browser falsifier is still open (evaluation §9): no agent clicked the greyed
+- **OQ-N5** — the browser falsifier is still open (evaluation §9): no agent clicked the grayed
   option in a live DOM, because canopy accepts TCP on 8050 but never responds. Cheapest remaining
   check.
   - Response: in the interest of being thorough, and avoiding the introduction of subtle gaps, let's perform the check.
   - **Disposition: ACCEPTED — and DONE (2026-09-02). Both gates hold.** Executed on an isolated trio
     (data 8103 / cascor 8204 / canopy 8053) with trusted CDP clicks, leaving the operator's stack
-    and a concurrent session's stack untouched. Clicking the greyed `Equities (sequence)` option
+    and a concurrent session's stack untouched. Clicking the grayed `Equities (sequence)` option
     left the dropdown on `Spirals`; clicking the disabled `Recurrence (LMU)` Select left the model
     on CasCor. Record: `reports/2026-09-02_canopy-selection-deadlock/oqn5_browser_falsifier.md`.
   - Three by-products, all carried into the evaluation document
@@ -912,7 +912,7 @@ closing a capability gap and moving it somewhere less visible.
 >     previous run's results under an `equities` label.
 >   - `mnist` (784 features) should hit the same refusal by the same code path. It was not run.
 >
->   So the failing step is the Start path, not the generator. **Owner ruling, 2026-09-24: fix the Start
+>   So the failing step is the Start path, not the generator. **The Overtoad ruling, 2026-09-24: fix the Start
 >   path.** Detect the width mismatch before Start, refuse with a message that points at Start fresh, and
 >   stop serving the previous run's results under the new label. The seed stays enabled; this section's
 >   disable-with-a-reason rule is not applied, because the fault is not the generator's. The fix must
@@ -922,7 +922,7 @@ closing a capability gap and moving it somewhere less visible.
 >   - juniper-cascor#687: a Start that continues the network now refuses a wider staged dataset after
 >     the fetch and **before binding anything**. The label, the loaded data and the staged slot stay
 >     as they were. The refusal opens with `[start_fresh_required]` and names `start_fresh`.
->   - juniper-canopy#681: the alert recognises that marker and names the two controls that apply the
+>   - juniper-canopy#681: the alert recognizes that marker and names the two controls that apply the
 >     remedy, "Stop & Restart with new dataset" and "Start fresh".
 >   - Both are tested for `equities` (15 features) and `mnist` (784).
 >   - Canopy's sidebar title follows the *selection*, which hydrates from the staged dataset. After
@@ -932,7 +932,7 @@ closing a capability gap and moving it somewhere less visible.
 > - **Adjacent: Start fresh discards parameters applied just before it.** The restart modal applies
 >   edited parameters (`set_params`) and then restarts. With Start fresh on, cascor rebuilds a
 >   vanilla network at its own defaults, so the edits are silently lost. This was observed through
->   the two routes the modal calls, not by clicking the modal. **Owner ruling, 2026-09-24: apply the
+>   the two routes the modal calls, not by clicking the modal. **The Overtoad ruling, 2026-09-24: apply the
 >   edits after the fresh rebuild**, so they survive.
 >
 >   **Shipped, 2026-09-24.**
@@ -964,7 +964,7 @@ proceed independently.
 > **Superseded on juniper-data `main`, 2026-09-23.** juniper-data#421 (`68c3cd7c`, merged 2026-09-23)
 > put the `equities` extra into `requirements.lock` (`yfinance==1.7.0`). It is merged, not released:
 > no juniper-data tag contains it, and v0.15.0, the latest release, has no `yfinance` in its lock
-> (probed 2026-09-23). Until a release carries it, `equities` and `equities_seq` stay greyed, with
+> (probed 2026-09-23). Until a release carries it, `equities` and `equities_seq` stay grayed, with
 > the producer's install hint, in a container built from a release.
 
 ### 12.6 Execution record and corrections (2026-09-09)
@@ -1035,7 +1035,7 @@ order decides where an operator lands on selecting Recurrence. The synthetics ar
 > conflict now CLEARS the dataset to `⊥`, and the operator picks from the gated list. On selecting
 > Recurrence the sidebar lands on `⊥`, not on `enabled[0]`. **Registry order still decides two
 > things:** the order the dropdown offers the options in, and the **restart modal's** fallback,
-> which keeps its `enabled[0]` swap by owner ruling of 2026-09-22 (item 22 of the 09-22 handoff; a
+> which keeps its `enabled[0]` swap by Overtoad ruling of 2026-09-22 (item 22 of the 09-22 handoff; a
 > recorded exception to OQ-6, see §5.6.1 of the same document). So the seeding order above is still
 > worth keeping, but for those two reasons, not for where the sidebar lands.
 
@@ -1079,7 +1079,7 @@ exercises the six-key NPZ shape one emits and the other consumes instead of assu
 | `checkerboard` | (200, 2) | 1 | 0.2499 → 0.2498 | 0.515 | 3.0s |
 | `checkerboard` @ `n_samples=2000` | (1400, 2) | **8** | 0.2496 → 0.2418 | 0.5425 | 2.2s |
 | `equities` (3 params, below) | (15799, 16) | 3 | 0.2511 → 0.2491 | 0.524 | 1.2s |
-| `equities` unnormalised | (15799, 16) | 8 | **5.83e+21** → 5.32e+21 | 0.509 | 2.3s |
+| `equities` unnormalized | (15799, 16) | 8 | **5.83e+21** → 5.32e+21 | 0.509 | 2.3s |
 
 **`gaussian` and `checkerboard` are seeded.** cascor needed no change: its
 `StageDatasetRequest.dataset_type` `Literal` already admitted both and already carries a typed
@@ -1095,8 +1095,8 @@ treatment transfers *and then some* — `equities` needs **three** params, not t
 1. an explicit `symbols` list (bare defaults are refused: 503 names over a deployment cap of 14);
 2. `fundamentals_fill` away from its `"nan"` default;
 3. **`normalize_features=True`** — new, and absent from the sequence sibling, because equities'
-   columns are raw market quantities. Unnormalised the first output pass reports a loss of
-   **5.8e+21** against **0.2511** normalised: twenty-two orders of magnitude.
+   columns are raw market quantities. Unnormalized the first output pass reports a loss of
+   **5.8e+21** against **0.2511** normalized: twenty-two orders of magnitude.
 
 **But the prescription cannot be carried out at all, for a structural reason neither §12 nor
 canopy#612 had noticed.** `dataset_default_params` is a **recurrence-only** concept. Its only two
@@ -1152,14 +1152,14 @@ asserted rather than assumed (`test_an_unseeded_dataset_is_unchanged`).
 
 **`equities` needed a third key the rank-3 sibling never did.** Beyond `symbols` and
 `fundamentals_fill`, it needs **`normalize_features=True`**: its columns are raw market
-quantities, and unnormalised CasCor's first output pass reports a loss of **5.83e+21** against
+quantities, and unnormalized CasCor's first output pass reports a loss of **5.83e+21** against
 **0.2511**. Train top-1 is ~0.52 either way, so **accuracy alone would not have caught it** — only
 the loss magnitude shows it. As seeded: `(15799, 16)`, zero non-finite in any split, 3 units
 recruited, 0.2511 → 0.2491 in 1.2s.
 
 **A second defect surfaced because the seed made it common.** `equities` needs juniper-data's
 `equities` extra, absent from that lockfile, so it is the dataset an operator will actually find
-greyed — and canopy's greyed message said only "unavailable in this deployment". The producer had
+grayed — and canopy's grayed message said only "unavailable in this deployment". The producer had
 been publishing the remedy all along: `GeneratorInfo.install_hint` has been on `/v1/generators`
 since **W-4**, and its docstring says it exists because `available: false` otherwise "says a
 generator cannot run and nothing at all about what would fix that". canopy was re-wording that
@@ -1169,7 +1169,7 @@ verbatim in the params panel — label and panel deliberately split, because a `
 does not fit in a dropdown option.
 
 > **2026-09-23.** The `equities` extra has been in the lockfile on juniper-data `main` since
-> juniper-data#421, but not yet in any juniper-data release (§12.5), so the greyed option and its
+> juniper-data#421, but not yet in any juniper-data release (§12.5), so the grayed option and its
 > install hint are still what a container built from a release shows.
 
 **§12 final state**, against §12.1's ten:
@@ -1185,7 +1185,7 @@ how the registry should express a variable-rank generator, and `csv_import` is a
 ### 12.9 The variable-rank proposal, adjudicated — and the twin `arc_agi` was excluded against (2026-09-12)
 
 §12.8 closed §12 leaving `arc_agi` "waiting on a **design decision** about how the registry should
-express a variable-rank generator". The owner put a proposal for that decision to adversarial
+express a variable-rank generator". The Overtoad put a proposal for that decision to adversarial
 consensus. This section records the verdict, and the two findings that turned out to matter more
 than the verdict did.
 
@@ -1211,7 +1211,7 @@ would be unreadable.
 So VR-4's literal reading — the model handles *every* rank in the range, i.e.
 `dataset_ranks ⊆ model.input_ndim` — makes a `{2,3}` dataset compatible with **zero** models. That
 is the same user-visible outcome as leaving `arc_agi` unseeded, bought with a new abstraction across
-four call sites and three string builders. The only reading that changes behaviour is the
+four call sites and three string builders. The only reading that changes behavior is the
 existential one (`∩ ≠ ∅`), and it reinstates exactly the hazard `UNSEEDED_GENERATORS["arc_agi"]`
 was written to record. **The proposal does not say which reading it intends, and neither is
 available.**
@@ -1221,10 +1221,10 @@ Rank is also one conjunct of three. `compatible()` (`:545`) is
 
 **VR-5 reverses a ratified allocation of correctness.**
 `JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md:55` (D5) places correctness in
-{predicate, backend} and calls the greying "a best-effort affordance, **not** the correctness
+{predicate, backend} and calls the graying "a best-effort affordance, **not** the correctness
 guarantee"; `src/model_registry.py:517-520` restates it in the code. VR-5 swaps the two halves.
 §2 of this document requires that the remediation add `I-cover` *without weakening* `I-safe`, and
-N9 states the rule directly: **a control that cannot be honoured is disabled at the control, not
+N9 states the rule directly: **a control that cannot be honored is disabled at the control, not
 discovered at the backend.** `I-safe` is written over `compatible()` and machine-checked by
 `test_g1b_no_reachable_state_is_invalid`; "user responsibility" is not a term any transition
 relation can carry, so under VR-5 `I-safe` becomes unfalsifiable rather than satisfied.
@@ -1263,7 +1263,7 @@ actively misdescribed by `2 ≤ rank ≤ 4`.
 
 **VR-3 fails because the operator is asymmetric and fails silently.** `:545` is `scalar in set`.
 `frozenset`, `tuple` and `range` all evaluate `False`; only `list` raises. A container `ndim` would
-therefore grey **every** variable-rank dataset against **every** model, with no exception and no CI
+therefore gray **every** variable-rank dataset against **every** model, with no exception and no CI
 red. The attribute *name* can survive a widening; the operator cannot. Two of the three
 human-facing builders share the defect — `dataset_reason` (`:572-573`) and `dataset_model_hint`
 (`:627`, `:649-650`, via a scalar-keyed `_RANK_NOUNS`) would emit literal `frozenset({2, 3})` text.
@@ -1320,7 +1320,7 @@ What survives is a real but smaller defect, and its shape is the point:
 
 **Success is reported at the moment of the mistake and failure at an unrelated one** — the same
 shape as the `ok=True`-then-fail-in-thread pattern N6 rejects, arrived at from the opposite
-direction. Existing tests ratify the behaviour rather than pin the hazard:
+direction. Existing tests ratify the behavior rather than pin the hazard:
 `src/tests/unit/test_dataset_schema.py:100-101` asserts `flatten` renders as a checkbox, and
 `src/tests/integration/test_apply_dataset_flow.py:182-187` asserts `flatten: True` reaches the
 backend. Nothing exercises `False`.

@@ -17,10 +17,10 @@
 | **LOW6** (key absence; `null` claim) | **Fixed** | `manager.py:3935` tests `"allow_truncation" not in params`; `_as_bool_stance(None)` returns `None` (`:3886`). |
 | **LOW7** ("no startup dependency", auto-start) | **Fixed** | `app.py`: `wait_for_ready` at `:523`, resolver at `:543`, the failure is swallowed at `:637`. Only these two paths consult the set. |
 | **LOW8** (dates wrong on main) | **Both fixed; one new sentence has already expired** (Medium 1) | Line 254 and line 1641 now say "juniper-ml#2032". |
-| **LOW3** (§2.3 counts; §2 closing sentence) | **Counts right; neighbouring sentences not updated** (Low 1) | I counted the ids myself: 11 + 3 + 2 = **16 unique** at head (APD-CCLIENT-005 appears twice) against 15 on main. The six service-core-copy ids are DATA-002, DATA-036, DATA-003, CASCOR-006, DATA-001 and CASCOR-004. Line 181 is correct. |
+| **LOW3** (§2.3 counts; §2 closing sentence) | **Counts right; neighboring sentences not updated** (Low 1) | I counted the ids myself: 11 + 3 + 2 = **16 unique** at head (APD-CCLIENT-005 appears twice) against 15 on main. The six service-core-copy ids are DATA-002, DATA-036, DATA-003, CASCOR-006, DATA-001 and CASCOR-004. Line 181 is correct. |
 | **LOW9** (documents named) | **Mostly fixed; one new unnamed reference** (Low 4) | Both handoffs exist on main and head. §6 of the round-41 handoff records the gate question as unattacked. |
 | **Ruling X-B** (`APD-CASCOR-013`) | **Recorded faithfully and matches cascor#678.** One overstatement (Low 6) and an old headline left standing (Medium 3). | "Follow the loaded data" is recorded, with "null because nothing was fetched" rejected. In #678, `start_training` sets `_dataset_shortfall` only when `X` is passed (null for inline data, the fetch's own annotation for auto-start). `reset()` deliberately does not clear it. A refused staged fetch and a refused swap both restore it. #676 is `current_dataset`, merged. #678 is still open. |
-| **Ruling APD-ECO-008 re-confirmation** | **Faithful to the option labels** | "Keep: match siblings" was chosen. "Fail closed, ecosystem-wide" is recorded as "fail the boot in all four services" — I can't check that wording against the option text, but exactly four services (data, cascor, canopy, recurrence) call service-core's `enforce_auth_posture`. "Compare fix only" is recorded as "dropping the filter half". The re-confirmation is recorded as coming after the behaviour change was shown. |
+| **Ruling APD-ECO-008 re-confirmation** | **Faithful to the option labels** | "Keep: match siblings" was chosen. "Fail closed, ecosystem-wide" is recorded as "fail the boot in all four services" — I can't check that wording against the option text, but exactly four services (data, cascor, canopy, recurrence) call service-core's `enforce_auth_posture`. "Compare fix only" is recorded as "dropping the filter half". The re-confirmation is recorded as coming after the behavior change was shown. |
 
 ### New defects
 
@@ -72,7 +72,7 @@
   - A chunked body bypasses canopy's `Content-Length`-only cap under both parsers. CL plus `Transfer-Encoding` passes 64 bytes under h11; httptools rejects it with 400.
   - canopy has no failed-auth throttle.
   - No test watches service-core's `matched` loop, and `juniper-service-core/CHANGELOG.md` does call it a gate marker.
-- **The four X-A constraints.** #678 follows all four: the fetch is gated on key absence, 5 s with no retries, memoised per URL, and has its own `opt_in_withheld` remedy. The data-client defaults really are 30 s and 3 retries.
+- **The four X-A constraints.** #678 follows all four: the fetch is gated on key absence, 5 s with no retries, memoized per URL, and has its own `opt_in_withheld` remedy. The data-client defaults really are 30 s and 3 retries.
 - **"All seven guards".** `tests/test_service_fork_drift.py` has exactly seven, and the compare guard's sites are data and cascor only.
 - **"Over HTTP the reading holds".** The browser surface admits keyless requests exactly as it would with a real key, so nothing is bypassed.
 - **Pre-existing, not from this PR.** Line 177 says "Eighty-one … fixed" and then "all seventy-nine are recorded in §5". Main has the same text.

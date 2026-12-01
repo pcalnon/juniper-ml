@@ -91,7 +91,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -166,6 +166,14 @@ jobs:
         # no more lines carrying the Linux home-path literal than the baseline allows it.
         run: python3 util/home_path_literal_check.py
 
+      - name: Check temp-dir path literals, whole scope (G-TMP)
+        # The 2026-10-26 repo tmp/ rule (notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md).
+        # The tmp-path-literal pre-commit hook sees only the changed files on a pull request; this step
+        # checks every tracked .bash/.sh/.py/.yml/.yaml/.toml/.service/.timer under util/, scripts/,
+        # tests/, conf/, .claude/ and the six sub-packages against conf/tmp_path_literal_baseline.json.
+        # A file may hold no more lines carrying a system temp-dir path literal than the baseline allows it.
+        run: python3 util/tmp_path_literal_check.py
+
   # ═══════════════════════════════════════════════════════════════════════════════════════════════
   # Tests: Run regression tests for scripts and tooling
   # ═══════════════════════════════════════════════════════════════════════════════════════════════
@@ -173,20 +181,53 @@ jobs:
     name: Regression Tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-latest
     needs: [pre-commit]
+    # The Python 3.15 leg is INFORMATIONAL: phase 1 of the ecosystem's 3.15 migration (Overtoad request,
+    # 2026-11-14) runs it so its results show, but it must block no merge. It is the only leg with
+    # `experimental: true`, so this expression is true on it alone: a failure there leaves the job's
+    # result unchanged, and the Quality Gate's `needs.tests.result` reads `success`. Measured on
+    # juniper-data#538 (run 43655144734), where the gate printed "Unit Tests: success" with the 3.15
+    # leg failed on purpose. Its context is in no ruleset. Keep both until the Overtoad makes 3.15 a
+    # required version (phase 3 of the migration).
+    continue-on-error: ${{ matrix.experimental == true }}
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.12", "3.13", "3.14"]
+        include:
+          - python-version: "3.15"
+            experimental: true
     steps:
       - name: Checkout Code
+        id: checkout-code
+        continue-on-error: ${{ matrix.experimental == true }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        id: set-up-python
+        continue-on-error: ${{ matrix.experimental == true }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install the HDF5 headers h5py builds against (Python 3.15 only)
+        # Phase 2 of the ecosystem's Python 3.15 migration. h5py publishes no CPython 3.15 wheel
+        # (3.16.0, 2026-03-06, the newest release, ships cp310-cp314), so on the 3.15 leg pip builds
+        # it from the sdist, and that build needs libhdf5's headers and pkg-config, which the runner
+        # image lacks. Without them `Install test dependencies` stops at
+        # `pip install "h5py>=3.11"`, so the packages it installs after h5py (setuptools, wheel,
+        # cryptography) are never installed either.
+        # The blocking legs install h5py's wheel and skip this step. Drop it once h5py ships a cp315
+        # wheel.
+        id: install-the-hdf5-headers-h5py-builds-against
+        if: matrix.experimental == true && runner.os == 'Linux'
+        continue-on-error: ${{ matrix.experimental == true }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libhdf5-dev pkg-config
+
       - name: Install test dependencies
+        id: install-test-dependencies
+        continue-on-error: ${{ matrix.experimental == true }}
         run: |
           python -m pip install --upgrade "pip>=26.1.1"
           # PyYAML is required by tests/test_workflow_script_paths.py which
@@ -201,7 +242,7 @@ jobs:
           # tests/test_predict_merge.py shells to end-to-end in its behavioral
           # screen arms (rollout W3; the in-repo util/sequence_safety/ copy was
           # deleted). Without it those arms would degrade to `skip`.
-          pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
           # numpy is required by tests/test_run_experiment.py: the experiment
           # driver writes decision_boundary.npz and the tests round-trip it
           # via numpy.load (the driver itself imports numpy lazily).
@@ -214,20 +255,61 @@ jobs:
           # h5py is required by the two snapshot suites below. Both are hermetic
           # -- they build HDF5 fixtures directly and never touch the real ~27.9k
           # archive -- but the modules under test import h5py at module scope, so
-          # without it the suites cannot even be collected. Wheels exist for the
-          # whole 3.12/3.13/3.14 matrix, so this never builds from source.
+          # without it the suites cannot even be collected. Wheels exist for 3.12,
+          # 3.13 and 3.14. 3.15 has none yet, so on the informational 3.15 leg pip
+          # builds it from the sdist, against the HDF5 headers the step above
+          # installs.
           pip install "h5py>=3.11"
+          # tests/test_subpackage_py_typed.py builds the six sub-package wheels
+          # in this interpreter (no build isolation), so the job installs what
+          # their [build-system] requires: "setuptools>=68" and "wheel" (a
+          # setuptools without its own bdist_wheel needs the latter). Python
+          # 3.12+ no longer bundles setuptools (ensurepip / venv).
+          pip install "setuptools>=68" wheel
+          # cryptography is required by tests/test_ac4_restore_drill.py: the AC-4
+          # restore driver decrypts AES Crypt volumes in-process, so that the archive
+          # passphrase is never on an argv, and imports cryptography at module scope.
+          # abi3 wheels cover the whole 3.12/3.13/3.14 matrix, so this never builds
+          # from source.
+          pip install "cryptography>=44.0.1"
 
       - name: Run Python regression tests
+        id: run-python-regression-tests
+        continue-on-error: ${{ matrix.experimental == true }}
         run: |
           echo "╔════════════════════════════════════════════════════════════╗"
           echo "║       juniper-ml - Python Regression Tests                 ║"
           echo "╚════════════════════════════════════════════════════════════╝"
           python3 -m unittest -v tests/test_wake_the_claude.py
+          # tests/test_prompt_file_later_flag.py: a later --file / --path that does not resolve must not
+          # send the prompt an earlier flag resolved.
+          python3 -m unittest -v tests/test_prompt_file_later_flag.py
+          # Empty `claude --version` output is refused on stderr, and claudey
+          # keeps an explicit WTC_DEBUG=0 when it asks for that version.
+          python3 -m unittest -v tests/test_launcher_empty_version_output.py
+          # A prompt file of the script's own 0/1 booleans is still that prompt;
+          # carriage return, vertical tab, and form feed alone are not a prompt.
+          python3 -m unittest -v tests/test_prompt_file_boolean_tokens.py
+          # A directory (or a symlink to one) is not a prompt file; a symlink
+          # to a regular file is followed. Dropping the post-parse PATH_NAME
+          # check would launch claude with no prompt.
+          python3 -m unittest -v tests/test_prompt_file_kind.py
+          # The caller's `--` is a spacer: flags after it still apply, including
+          # --dangerously-skip-permissions, and the spacer is not forwarded.
+          # A bare word after it must not launch claude.
+          python3 -m unittest -v tests/test_wake_spacer_flags.py
           # claude_interactive.bash (`claudey`): DEBUG-forced
           # --dangerously-skip-permissions + inverted TRUE/FALSE opt-in
           # convention vs the older default_interactive launcher.
           python3 -m unittest -v tests/test_claude_interactive.py
+          # An exported empty CLAUDE_PROMPT_FILE / CLAUDE_PROMPT_PATH is the env form of
+          # -f "${HANDOFF}" with HANDOFF unset: claudey must refuse it, not send the default prompt.
+          python3 -m unittest -v tests/test_claudey_empty_prompt_file_env.py
+          # Prompt-vs-file precedence in wake_the_claude.bash, and the claudey
+          # edges a first-argument version check cannot see: a version flag
+          # after another flag still execs wake with --version, and
+          # CLAUDE_PROMPT_PATH suppresses the default prompt.
+          python3 -m unittest -v tests/test_launcher_prompt_and_version_edges.py
           # Env-repr safety: lint gate forbidding raw os.environ-derived
           # subprocess env mappings in tests/ (secret-leak class; the
           # RedactedEnv wrapper in tests/redacted_env.py is the fix).
@@ -293,6 +375,13 @@ jobs:
           # are refused before any write, copies replace symlinks. PATH-stubbed
           # mountpoint/gpg/systemctl; scratch trees only, never a real drive.
           python3 -m unittest -v tests/test_juniper_backup_tier2_lane.py
+          # tests/test_juniper_backup_tier3_lane.py: the tier-3 full-set lane (backup design
+          # §7.9, D-5). JUNIPER_BACKUP_DIR may be a relative path (Juniper/Backups) in the runner
+          # and the scheduler, through one function whose body is byte-identical in both; the
+          # four juniper-backup-full units as written and as systemd runs them; separate locks,
+          # statuses and stamps for the two lanes; the installer's --lane full. It imports the
+          # tier-2 suite's fixture: PATH-stubbed, scratch trees only, never a real drive.
+          python3 -m unittest -v tests/test_juniper_backup_tier3_lane.py
           python3 -m unittest -v tests/test_editable_install_drift_check.py
           # tests/test_env_floor_drift_check.py: gap-I-2 floor-drift checker --
           # installed juniper-* (dist-info METADATA) vs the target repo's pyproject
@@ -359,6 +448,12 @@ jobs:
           # No network / gh / git / repo writes; dry-run is byte-identical. util/ is not
           # pre-commit-lint-gated, so this unittest is the gate.
           python3 -m unittest -v tests/test_release_train_ceremony.py
+          # tests/test_release_train_exact_caps.py: the archive base64 cap and the proposal
+          # PR-body cap at equality. An archive whose encoding equals the cap is planned;
+          # one byte over halts before a write. A body of exactly 65,536 UTF-8 bytes keeps
+          # its notes and still opens; one byte over drops the notes and is refused before
+          # any write. Far-from-the-cap cases live in the ceremony and propose suites.
+          python3 -m unittest -v tests/test_release_train_exact_caps.py
           # tests/test_prompt_discovery.py: behavioural coverage for the custom-agent
           # suite's discovery helpers (util/prompt_discovery/) -- grounding-bundle schema,
           # provenance envelope, and the test_status cold_cache/empty distinction. util/ is
@@ -396,6 +491,28 @@ jobs:
           # mutates-source, and exit codes. util/ is not pre-commit-lint-gated, so this
           # unittest is the gate (flood remediation §4 item 7).
           python3 -m unittest -v tests/test_predict_merge.py
+          # tests/test_predict_merge_inherited_git_env.py: GIT_SHALLOW_FILE, GIT_GRAFT_FILE, and
+          # GIT_INDEX_FILE inherited from a hook must not change the predicted verdict or the source index.
+          python3 -m unittest -v tests/test_predict_merge_inherited_git_env.py
+          # tests/test_predict_merge_scratch_edges.py: the scratch borrows a shallow
+          # linked worktree's common object store (not the worktree git dir), matches
+          # a sha256 source's object format, and each LFS protection is pinned alone
+          # (* -filter in the scratch, GIT_LFS_SKIP_SMUDGE=1 on every git call).
+          # Beside test_predict_merge.py; util/ is not lint-gated, so this unittest is the gate.
+          python3 -m unittest -v tests/test_predict_merge_scratch_edges.py
+          # tests/test_predict_merge_shallow_worktree.py: a linked worktree of a shallow
+          # checkout copies the common dir's graft (a missing boundary parent stays
+          # NEEDS-UPDATE-BRANCH, a real edit stays CONFLICT).
+          python3 -m unittest -v tests/test_predict_merge_shallow_worktree.py
+          # tests/test_predict_merge_guard_edges.py: shallow boundary whose parent object is
+          # missing (clean behind-main stays NEEDS-UPDATE-BRANCH, a real edit stays CONFLICT),
+          # inherited GIT_INDEX_FILE / GIT_OBJECT_DIRECTORY / GIT_COMMON_DIR do not redirect the
+          # scratch, unrelated histories raise, and a prepare OSError removes the scratch.
+          python3 -m unittest -v tests/test_predict_merge_guard_edges.py
+          # tests/test_predict_merge_error_screen.py: an ERROR row (empty gates, the
+          # shape triage_batch writes) counts as absent, not a pass, and an empty
+          # verdict list does not divide by zero. Stdlib only.
+          python3 -m unittest -v tests/test_predict_merge_error_screen.py
           # tests/test_fleet_supervisor_contract.py: static contract for the read-only
           # fleet-supervisor subagent (.claude/agents/fleet-supervisor.md) -- exact tool set
           # {Read,Grep,Glob,Bash}, opus+max, and body wiring to predict_merge.py + all four
@@ -455,13 +572,15 @@ jobs:
           python3 -m unittest -v tests/test_ci_quality_gate.py
           # tests/test_publish_subpackage_workflows.py: structural + hermetic
           # YAML-extraction gate for the six publish-*.yml shared-package workflows
-          # (tag-prefix guard, no push:tags #555 race, skip-existing, --no-deps
+          # (tag-prefix guard, no push:tags #555 race, no skip-existing, --no-deps
           # without PyPI fallback, subdirectory working-directory / artifact path).
           python3 -m unittest -v tests/test_publish_subpackage_workflows.py
           # tests/test_subpackage_py_typed.py: asserts all six published sub-packages
           # ship a py.typed marker AND declare it as package data (APD-SVCCORE-008 /
-          # APD-OBS-002, fixed in ml#1237). Wired 2026-08-22; the gate for that fix had
-          # never run in CI, so a regression would have shipped silently.
+          # APD-OBS-002, fixed in ml#1237), and that the built wheel contains
+          # <import>/py.typed plus the Typing :: Typed classifier. Wired 2026-08-22;
+          # the source gate for that fix had never run in CI, and the wheel itself
+          # was unchecked -- juniper-config-tools 0.1.0's tree had no marker at all.
           python3 -m unittest -v tests/test_subpackage_py_typed.py
           # The flood-remediation sequence-safety screens (Proposal P2 gates G1/G2)
           # now ship as the PyPI package juniper-ci-tools (>=0.8.0); the per-PR
@@ -525,13 +644,17 @@ jobs:
           # docs-full-check.yml. The full cross-repo assertion runs
           # weekly via docs-full-check.yml.
           python3 -m unittest -v tests/test_ci_tools_drift.py
-          # tests/test_service_fork_drift.py: security guards that must not
-          # diverge across the juniper-data / juniper-cascor forks of the
-          # service-core middleware (defect-register §2.3 "Copy drift"). Same
-          # skip semantics as the two drift lints above -- the sibling-walking
-          # assertions auto-skip here and run weekly via docs-full-check.yml,
-          # while the registry structure checks and the matcher's negative
-          # control always run.
+          # tests/test_service_fork_drift.py: security guards, each asserted
+          # at the sites the gate names for it in the copies of the
+          # service-tier security code -- the juniper-data / juniper-cascor
+          # forks of the service-core middleware, juniper-canopy's own
+          # APIKeyAuth and RateLimiter, and the shared package itself
+          # (defect-register §2.3 "Copy drift").
+          # Same skip semantics as the two drift lints above -- the
+          # sibling-walking assertions auto-skip here and run weekly via
+          # docs-full-check.yml, while the registry structure checks, the
+          # matchers' negative controls and the shared package's own sites
+          # (SharedPackageGuardTest) always run.
           python3 -m unittest -v tests/test_service_fork_drift.py
           # tests/test_publish_env_policy_drift.py: the publish environments'
           # tag-only deployment ref policy (publish-path design §6 Option A /
@@ -565,6 +688,23 @@ jobs:
           # step under `if: github.event_name == 'push'` that could NEVER run, dead code
           # shaped like a guard. Discovery is a glob, so a new publisher cannot dodge it.
           python3 -m unittest -v tests/test_publish_release_only_trigger.py
+          # tests/test_publish_one_artifact.py: the one-artifact publish (the port of
+          # juniper-cascor#763 / #767; the Overtoad's directive of 2026-11-15). All 7 publishers
+          # build once and hand both publish jobs one artifact (dist + SHA256SUMS, 90 days),
+          # reused on a re-run; the dist is checked against SHA256SUMS before every upload,
+          # TestPyPI's JSON after the TestPyPI upload and again before the PyPI one, and
+          # PyPI's after; no skip-existing; id-token only on the uploading jobs; the install
+          # check in a job of its own that cannot mint (ruling 2 of 2026-11-16); and the
+          # republish job, rung 1 of the recovery ladder, which refuses unless the tag's
+          # newest release run passed its TestPyPI jobs (ruling 1). Every template block is byte-identical
+          # to the others and to juniper-cascor's; the rehearsals run each step's own Python
+          # against a stand-in index and GitHub API on 127.0.0.1. PyYAML (installed above).
+          python3 -m unittest -v tests/test_publish_one_artifact.py
+          # tests/test_publish_docs_bounds.py: the install checks' bounds the docs state (the tries,
+          # the wait between them, the lag error after the last) are the bounds the seven publishers'
+          # steps run (the port of juniper-cascor#777's docs pins; a module of its own, since the
+          # one-artifact module reads the workflows alone). PyYAML (installed above).
+          python3 -m unittest -v tests/test_publish_docs_bounds.py
           # tests/test_memory_budget_check.py: the gate for util/memory_budget_check.py
           # (P2 of the shared-session-memory plan). util/ is outside every pre-commit
           # Python hook's scope, so this suite IS the gate -- the same gap that left
@@ -667,7 +807,11 @@ jobs:
           # assignment, the installer's never-blessed first install runs to the end
           # (I-36) and its drift gate refuses/allows as ruled (D-6), and the two P0
           # recovery helpers' --dry-run gates refuse a group-readable secret file or a
-          # non-0700 data folder. Runs no Duplicati binary (DUPLICATI_SERVER=/bin/true).
+          # non-0700 data folder. The Phase D trial drop-in is merged onto duplicati.service
+          # with systemd's empty-assignment reset: the trial wrapper, defaults and key replace
+          # the live ones, a blocked syscall becomes a kill in place of the unit's EPERM,
+          # Restart=no, and no confinement key is reassigned. Runs no Duplicati binary
+          # (DUPLICATI_SERVER=/bin/true).
           python3 -m unittest -v tests/test_duplicati_wrapper_contract.py
           # tests/test_duplicati_installer_real_path.py: the installer's REAL path
           # (no --dry-run) as non-root against a scratch prefix with PATH stubs --
@@ -679,6 +823,12 @@ jobs:
           # EXIT-trap state (round 3, R3C D-5), against PATH stubs and a fake server on a
           # scratch database; the real exit gate judges the copy. Touches no /etc, /run or unit.
           python3 -m unittest -v tests/test_backup_rekey_real_path.py
+          # tests/test_write_matched_settings_key.py: Procedure A's key write (Phase D step 9)
+          # writes the probe's matched form -- a quoted raw match keeps its quotes, a noquote
+          # match drops them, a newline or edge-whitespace match is refused -- never over an
+          # existing path, verified by the gate's read_key and bash's $(<file), accepted by the
+          # real wrapper; its labels equal the probe's own verdict on the same inputs.
+          python3 -m unittest -v tests/test_write_matched_settings_key.py
           # tests/test_a0_restore_scripts.py: Procedure A0's two scripts hand duplicati-cli
           # a COPY of the frozen job index with its -wal/-journal beside it under the copy's
           # name (round 5, R5A F22/F23); passphrase by environment only. duplicati-cli is a
@@ -730,6 +880,12 @@ jobs:
           # service-core sibling added with juniper-service-core 0.1.0.)
           python3 -m unittest -v tests/test_model_core_drift.py
           python3 -m unittest -v tests/test_service_core_drift.py
+          # tests/test_ws_resume_answer_table_drift.py: the shared /ws/training resume
+          # answer table (juniper-service-core/tests/fixtures/ws_resume_answers.json) must be
+          # byte-identical to juniper-cascor's copy (src/tests/fixtures/ws_resume_answers.json).
+          # The structure checks and the verdict's controls always run; the comparison skips
+          # here (no sibling is cloned) and runs weekly via docs-full-check.yml.
+          python3 -m unittest -v tests/test_ws_resume_answer_table_drift.py
           # tests/test_pyproject_extras.py: pins the
           # [project.optional-dependencies] surface so accidental edits
           # to extras (drop, mistype, fail to roll up into [all]) fail
@@ -842,7 +998,7 @@ jobs:
           python3 -m unittest -v tests/test_ui_test_author_skill_lint.py
           # tests/test_agents_frontmatter.py: suite-wide gate over every .claude/agents/*.md
           # (validator + round-2 planner/auditor/task-executor) -- name==filename, substantive
-          # description, tools declared, body non-trivial, and the owner defaults model=opus +
+          # description, tools declared, body non-trivial, and the Overtoad defaults model=opus +
           # effort=max. .claude/** is pre-commit-excluded except markdownlint, so this is the gate.
           python3 -m unittest -v tests/test_agents_frontmatter.py
           # tests/test_agent_suite_path_drift.py: regression guard asserting no live
@@ -962,6 +1118,11 @@ jobs:
           # Documented in AGENTS.md but never wired into this job until R-6 -- so the stall_seconds
           # passthrough the P4 suites now depend on was itself ungated.
           python3 -m unittest -v tests/test_run_suite.py
+          # tests/test_per_run_timeout_boundary.py: juniper-ml#2210's ceiling is strict.
+          # A per_run_timeout_seconds equal to a cell's worst-case budget is refused
+          # (`>` not `>=`), because at equality the subprocess kill still lands before
+          # manifest.json. Also a zero budget, and a tie for the largest sum.
+          python3 -m unittest -v tests/test_per_run_timeout_boundary.py
           # tests/test_list_runs.py: hermetic tests for util/experiments/list_runs.py, the Wave 7.2
           # safety-gated run lister/pruner -- state classification, --older-than, and the prune
           # safety gates, over synthetic RUN_ROOT fixtures. Also previously unwired.
@@ -973,7 +1134,7 @@ jobs:
           # Shipped unwired in ml#1238; wired here with the h5py dependency it needs.
           python3 -m unittest -v tests/test_snapshot_index.py
           # tests/test_snapshot_classify.py: hermetic tests for util/snapshot_classify.py, the
-          # owner-scheme classifier over that index. Pins the two-axis category/health rule, that
+          # Overtoad-scheme classifier over that index. Pins the two-axis category/health rule, that
           # the index's `readable` flag is NOT loadability (7/300 measured refusals), that the
           # inert meta.current_epoch is never read as progress, the replace-not-append sidecar,
           # fd-level stdout muffling, the train-stage scratch-root refusal, and its own AST
@@ -1181,7 +1342,7 @@ jobs:
           python3 -m unittest -v tests/test_markdown_structure_screen.py
           # tests/test_md_structure_check.py: the STANDALONE verifier util/ad-hoc/2026-09-05_md_structure_check.py, which is wired into NO gate (note the filename is one word from the screen above -- `md_` vs `markdown_` -- and they are different files). Its blind spots were documented 2026-09-08 and still present 2026-09-15; prose in a docstring does not fail when behaviour regresses, so these pin the five fixes: the VCS command is in the CODEY alternation (~7% of REFERENCE.md's command lines were invisible); C2 AND C3 count MULTIPLICITY rather than set membership (N copies of a known line used to pass, which is exactly the duplicated-block damage of ml#1799); C4 compares heading TEXTS so a loss and a gain no longer cancel; and every vacuous run now exits 2 -- unresolvable base, unreadable path, zero paths examined -- with an ADDED file checked absolutely against an empty base instead of skipped. Every fix carries a negative control so "no longer fires" cannot pass for "was removed".
           python3 -m unittest -v tests/test_md_structure_check.py
-          # tests/test_pf8_occupancy_probe.py: the PF-8 occupancy probe's arithmetic, which decides whether a two-arm pair is worth an owner's host time. /proc/<pid>/stat split around the LAST ')' (comm may hold spaces and parens); roles follow the process tree; a pid counts from birth only if born inside the interval and an exited one is counted as vanished, never invented; busy excludes iowait; both edges of the ~4-8 worker-equivalent band pinned (3.99 / 8.01 say NO, 4.0 / 8.0 say YES); occupancy is sum-over-sum, not a mean of ratios.
+          # tests/test_pf8_occupancy_probe.py: the PF-8 occupancy probe's arithmetic, which decides whether a two-arm pair is worth an Overtoad's host time. /proc/<pid>/stat split around the LAST ')' (comm may hold spaces and parens); roles follow the process tree; a pid counts from birth only if born inside the interval and an exited one is counted as vanished, never invented; busy excludes iowait; both edges of the ~4-8 worker-equivalent band pinned (3.99 / 8.01 say NO, 4.0 / 8.0 say YES); occupancy is sum-over-sum, not a mean of ratios.
           python3 -m unittest -v tests/test_pf8_occupancy_probe.py
           # tests/test_pf8_burst_attribution.py: the PF-8 burst-attribution trio, which overturned a published conclusion (the probe note's "leading candidate" was NumPy's OpenBLAS pool; it is libgomp under torch). /proc/<tid>/stat split around the LAST ')'; a thread that exits mid-window is reported, never invented; py-spy folded stacks attributed by SAMPLE count, not line count; library patterns anchored to lib*.so so a bare "omp" cannot match "compiled"/"component"/"Compute"; libopenblas and libgomp told apart; every `env -u` precedes every NAME=VALUE in every arm (env(1) stops accepting options at the first assignment, and the mis-ordered arm kills the listener at startup); the port check refuses when ss is absent rather than reading every port as free.
           python3 -m unittest -v tests/test_pf8_burst_attribution.py
@@ -1354,6 +1515,14 @@ jobs:
           # pins .gitleaksignore (commit-scoped, documented) and CI == hook engine version.
           # Its RealEngine tests skip here (no binary) and run in the Security Scan job.
           python3 -m unittest -v tests/test_gitleaks_secret_assignment_rule.py
+          # tests/test_gitleaks_pr_scan.py: the Security Scan job's pull-request scan (the port of
+          # juniper-data#530). The action skips pull_request; an install of the same 8.24.3 engine,
+          # checked by SHA-256, and a scan of the event's whole base..head with --remerge-diff (merge
+          # commits included, octopus merges refused, git's remerge notes filtered) replace it, and the
+          # report uploads under if: always(). Pins that wiring, what keeps a leak blocking the required
+          # check, and this line; rehearses the scan step's own shell with stand-in engines. Its 8
+          # real-engine cases skip here (no binary) and run in the Security Scan job.
+          python3 -m unittest -v tests/test_gitleaks_pr_scan.py
           # tests/test_juniper_clone.py: turing bring-up A4 / R-A4. util/juniper_clone.bash
           # clones through the github_juniper-<repo> ssh alias and verifies the PERSISTED
           # remote.origin.url (config --get; remote get-url would expand insteadOf). The helper
@@ -1375,13 +1544,51 @@ jobs:
           # PreToolUse hook util/claude_agent_guard.py denies ~/.ssh / ~/.gnupg in any spelling,
           # ssh -T / ssh-add, sudo, defaults write, gpg card/secret/sign ops, gh pr create|merge,
           # gh auth, deploy keys, gh api write/field flags in any position, keychain dumps,
-          # user-level .claude settings edits, and (commit-signing K12) changes to the owner's signing
+          # user-level .claude settings edits, and (commit-signing K12) changes to the Overtoad's signing
           # configuration and git hooks: -c include.path= / gpg.program, --config-env, signing-key
-          # git config writes, ~/.gitconfig, ~/.config/git, the system gitconfigs and .git/hooks. Payloads pipe
+          # git config writes, ~/.gitconfig, ~/.config/git, the system gitconfigs and .git/hooks; and (task C9)
+          # Serena's edit tools reaching .git/, .ssh, Claude settings or the registration files (symlinks
+          # followed), and MCP registration: mcp add* whatever the command word, --mcp-config,
+          # ~/.claude.json, .mcp.json and the two approval keys. Payloads pipe
           # through it with a temp
           # JUNIPER_GUARD_HOME: allowed calls print nothing (never "allow"); bad input exits 2.
           # Also drives util/install_claude_agent_guard.bash against a temp settings file.
           python3 -m unittest -v tests/test_claude_agent_guard.py
+          # tests/test_claude_agent_guard_brace_cap.py: brace expansion keeps a credential
+          # name in the 64th alternative, and a word past the cap (a list, a range or a
+          # product of groups) fails closed, exit 2, instead of being judged on its first 64.
+          python3 -m unittest -v tests/test_claude_agent_guard_brace_cap.py
+          # tests/test_claude_agent_guard_git_sign_abbrev.py: git 2.53 runs a prefix of
+          # --gpg-sign (--g on commit and merge signs) and of tag --sign / --local-user
+          # (--si signs, --lo selects the key). The full spellings are in the suite above.
+          # --no-gpg-sign, --signoff, rebase/cherry-pick --skip, and tag --sort stay allowed.
+          python3 -m unittest -v tests/test_claude_agent_guard_git_sign_abbrev.py
+          # tests/test_claude_agent_guard_push_signed_abbrev.py: git 2.53 runs an unambiguous
+          # prefix of `git push --signed` (`--si`, `--sign=true`, `--si=if-asked`) as a signed
+          # push. `--s` is ambiguous with `--set-upstream` and stays allowed, and so does
+          # `--si=false`.
+          python3 -m unittest -v tests/test_claude_agent_guard_push_signed_abbrev.py
+          # tests/test_claude_agent_guard_nest_depth.py: BashAnalyzer still judges a
+          # command nested exactly MAX_DEPTH (12) evals deep, and fails closed one
+          # deeper. The guard source is unchanged.
+          python3 -m unittest -v tests/test_claude_agent_guard_nest_depth.py
+          # tests/test_claude_agent_guard_push_signed.py: the =value form of git push --signed.
+          # Exact casefolded false / no / off / 0 is not a signing use. true, if-asked, an empty
+          # value, a longer word, and 00 are GPG-SIGN. The main guard suite only sends the bare flag.
+          python3 -m unittest -v tests/test_claude_agent_guard_push_signed.py
+          # tests/test_claude_agent_guard_ansi_escapes.py: $'\u' / $'\U' / octal that
+          # spell .ssh are denied. U+10FFFF stays that character and passes; one past
+          # it becomes "?" and ~/.?sh is denied. The guard source is unchanged.
+          python3 -m unittest -v tests/test_claude_agent_guard_ansi_escapes.py
+          # tests/test_claude_agent_guard_gpgsign_off.py: git -c <key containing gpgsign>=<value>.
+          # An exact casefolded false/no/off/0 is not a signing use, including whitespace
+          # strip() removes. yes/on/1/true, an empty value, falsehood, offside, 00 and 0.0
+          # are GPG-SIGN. commit.GPGSIGN=true is denied. A key without gpgsign stays allowed.
+          python3 -m unittest -v tests/test_claude_agent_guard_gpgsign_off.py
+          # tests/test_claude_agent_guard_sign_edges.py: a later -c gpgsign on-switch still
+          # denies (git's last -c wins), and pull/am/revert/cherry-pick/commit-tree -S deny.
+          # git commit -mS stays allowed: that S is the message, not a signature.
+          python3 -m unittest -v tests/test_claude_agent_guard_sign_edges.py
           # tests/test_git_remote_alias_check.py: turing bring-up G2 / R-G2a/b/c (gate G-ALIAS).
           # util/git_remote_alias_check.py checks each checkout's PERSISTED origin and pushurl
           # (config --get; remote get-url would expand insteadOf), the alias's ssh -G view and the
@@ -1398,7 +1605,7 @@ jobs:
           # gpg, ssh-add and ykman on PATH must never run.
           python3 -m unittest -v tests/test_headless_signing_preflight.py
           # tests/test_configure_commit_signing.py: commit-signing plan R-S1..R-S19 (bring-up B4a, gate G-SIGN).
-          # util/configure_commit_signing.py installs the owner's signing for the Juniper tree as one includeIf
+          # util/configure_commit_signing.py installs the Overtoad's signing for the Juniper tree as one includeIf
           # (gitdir/i: on the root, rendered from realpaths) plus an include file, and checks it without
           # credentials. Real git on temp checkouts under a temp HOME with every GIT_* scrubbed and a
           # Homebrew-shaped recording fake gpg: terminal, IDE-argv, merge, cherry-pick and annotated-tag
@@ -1427,7 +1634,7 @@ jobs:
           python3 -m unittest -v tests/test_home_path_literal_check.py
           # tests/test_ci_host_tooling_macos.py: turing bring-up G4. ci.yml's required host-tooling-macos
           # job: macos-latest, no path filter, every step after detection gated on its `relevant` output,
-          # the suite list equal to the turing host-tooling set, /bin/bash 3.x and a non-/usr/local brew
+          # the suite list equal to the host-tooling set (the turing suites and every agent-guard suite on disk), /bin/bash 3.x and a non-/usr/local brew
           # prefix asserted, a hard Quality Gate need since 2026-10-20. The detection shell runs under a stub git.
           python3 -m unittest -v tests/test_ci_host_tooling_macos.py
           # tests/test_host_state_probe.py: turing bring-up G1. util/host_state_probe.bash captures a macOS
@@ -1442,19 +1649,128 @@ jobs:
           # (R-G1, the X2 class) exits 2; G-MEM's verdicts equal util/macvm_ctl.bash status's; the real
           # probe feeds the check; the committed turing file agrees with macvm_ctl, hosttools and conda-envs.
           python3 -m unittest -v tests/test_host_state_check.py
+          # tests/test_host_state_gate_boundaries.py: G-TOOLS kubectl passes at exactly max_minor_skew
+          # (either direction, and with kubectl's trailing '+' on the minor) and fails one minor past it;
+          # a skew of 0 admits only the cluster minor. G-NET throughput equal to min_mbps passes.
+          python3 -m unittest -v tests/test_host_state_gate_boundaries.py
           # tests/test_mcp_setup.py: turing bring-up H4. util/mcp_setup.bash writes a checkout's .mcp.json Serena
           # entry: pinned to a full commit from conf/hosts/<host>/mcp.json (D10), bound with --project (audit
           # A2-F1), on a context whose excluded_tools hold the shell tool. Other servers are kept, a changed file
           # is backed up, a second run writes nothing; --check fails on an unpinned, unbound or rebound entry, and
           # every refusal writes nothing. Stdlib plus PyYAML (it reads .serena/project.yml); runs /bin/bash.
           python3 -m unittest -v tests/test_mcp_setup.py
+          # tests/test_tmp_path_literal_check.py: gate G-TMP (the 2026-10-26 repo tmp/ rule). util/tmp_path_literal_check.py
+          # fails a tracked .bash/.sh/.py/.yml/.yaml/.toml/.service/.timer under util/, scripts/, tests/, conf/, .claude/ or a
+          # sub-package holding more system temp-dir literal lines than conf/tmp_path_literal_baseline.json allows it;
+          # "# tmp-path-literal: allow" exempts a line. The brief's known answers; real git on temp repos; the committed
+          # baseline must match this checkout.
+          python3 -m unittest -v tests/test_tmp_path_literal_check.py
+          # tests/test_juniper_repo_tmp.py: util/juniper_repo_tmp.bash names a checkout's temp root, the PRIMARY checkout's
+          # gitignored tmp/ (a linked worktree resolves to its primary), creating it; a directory in no checkout exits 1 and
+          # falls back to nothing. Sourced, it defines juniper_repo_primary / juniper_repo_tmp and changes no shell option.
+          python3 -m unittest -v tests/test_juniper_repo_tmp.py
+          # tests/test_stats_summary_eval_blocks.py: juniper-ml#2064 -- a cascor run's eval scalars are cascor's FINAL evaluation (`eval_metrics.final`), labelled with its
+          # split, n and `held_out` (true only on test), in stats.json (`juniper-experiment-stats/2`), summary.md and eval_metrics.png;
+          # the in-loop values stay beside them as `eval_scalars_in_loop`, labelled. A run with no final evaluation (disabled, a
+          # null final, a service before juniper-cascor#614) says why and never borrows the in-loop numbers. Fixtures are real
+          # `/v1/metrics` bodies from the run corpus (`tests/cascor_eval_fixtures.py`).
+          python3 -m unittest -v tests/test_stats_summary_eval_blocks.py
+          # tests/test_cascor_eval_zero_and_enabled.py: juniper-ml#2064 comparisons the corpus fixtures do not pin.
+          # An in-loop scalar of 0.0 is a score, not "no in-loop eval scalars". enabled is False discards a populated
+          # final; a missing enabled key and enabled 0 do not. held_out is the exact split "test". A caption prints n=0.
+          python3 -m unittest -v tests/test_cascor_eval_zero_and_enabled.py
+          # tests/test_host_api_filesystems_check.py: the yamaguchi securityfs incident (2026-10-27 unmount, 2026-11-07 report).
+          # util/host_api_filesystems_check.py judges /proc/self/mountinfo -- not systemctl's unit list, which cannot show PID 1's
+          # own API mounts once they are gone -- against systemd's API-filesystem table, and fails when AppArmor is enabled but its
+          # securityfs interface is missing. Fixtures are yamaguchi's real mount lines; the pid1 rows are pinned to the committed
+          # systemd v259.5 source excerpt under reports/. Stdlib only.
+          python3 -m unittest -v tests/test_host_api_filesystems_check.py
+          # tests/test_yamaguchi_acceptance_probe.py: the backup design's acceptance criteria (section 9) as fixed predicates --
+          # util/ad-hoc/yamaguchi_acceptance_probe.py prints one verdict line per criterion (AC-1, AC-2, AC-5, AC-6a, AC-7, AC-12,
+          # AC-13, the newest run, the destination census). Four rules, each from a hand-written check that was wrong at the Phase D
+          # sitting: a marker is pinned against the code that writes it (the watchdog's record(), the snapshot script's f-string);
+          # a time window is inclusive and tested AT its edge; a warning is classed by its [Warning-<tag>] tag, never its text; an
+          # empty or unparseable input is ERROR, never PASS. Also: no warning text, URL, credential or unlisted option value is
+          # printed or stored, and the timer's deploy script is run against PATH stubs. No server is contacted.
+          python3 -m unittest -v tests/test_yamaguchi_acceptance_probe.py
+          # tests/test_phase_d_finish.py: recovery plan section 6.4 step 14's root steps as verbs --
+          # util/ad-hoc/2026-11-11_phase_d_finish.{py,bash}. A drill's verdict is recomputed from its numbers with AC-4's floors and
+          # must agree with the driver's RESULT line and exit code; each pattern the tool reads is matched against the driver's
+          # own f-strings; an existing output is adopted, never re-run; the retention aside copy refuses until drill 1 has
+          # passed, never overwrites, and lists what the first retention pass deletes from the REAL dlist list. Needs no root
+          # and no Duplicati binary: the driver is replaced by a function that writes a canned output.
+          python3 -m unittest -v tests/test_phase_d_finish.py
+          # tests/test_ac4_restore_drill.py: util/ad-hoc/2026-11-09_ac4_restore_drill.py -- AES Crypt v2/v3 round trips against an
+          # encoder written from the format's specification, both HMACs checked before any padding is trusted; the streaming
+          # file-list parser with a UTF-8 BOM and a multibyte character split across reads (the 2026-11-09 "0 entries" fault);
+          # the sample filter that keeps secret-bearing paths out of a drill; the SHA-256 and length oracle. Absorbs the
+          # self-test that lived in a gitignored tmp/. Needs cryptography (installed above).
+          python3 -m unittest -v tests/test_ac4_restore_drill.py
+          # tests/test_python_version_check.py: util/python_version_check.py, the local half of phase 1 of the Python 3.15
+          # migration (Overtoad ruling 2026-11-14). It builds a venv per repo and version at a FIXED path in the repo's primary
+          # tmp/ (pyvenv/py<version>), installs the repo with its CI's commands and runs the repo's own wrapper there, exiting 0
+          # whatever the results unless --strict. Pinned: conf/python_versions.yaml's ruling and validation; the venv path,
+          # which TMPDIR, the cwd and --checkout do not move; unavailable versus failed; --dry-run and --list writing nothing;
+          # where the logs land; the child environment; the venv's reuse and the paths it never removes; and that pre-commit
+          # never runs it. A stub interpreter, venv and wrapper on PATH: no real venv, pip or repo. Stdlib plus PyYAML.
+          python3 -m unittest -v tests/test_python_version_check.py
+          # tests/test_python_version_matrix_drift.py: every Python-version matrix in .github/workflows/ (pre-commit exempt)
+          # runs each informational version of conf/python_versions.yaml as an `include` entry with `experimental: true`,
+          # under the job-level continue-on-error expression on matrix.experimental, and never in its plain list; no blocking
+          # version is experimental, and this job's matrix runs exactly the blocking list. The config's juniper-ml recipe
+          # installs exactly the requirements of this job's "Install test dependencies" step. Negative controls for each
+          # violating shape. PyYAML only.
+          python3 -m unittest -v tests/test_python_version_matrix_drift.py
+          # tests/test_run_tests.py: util/run_tests.py, the local test runner, which reads this step, the bash step
+          # below and every ci-<pkg>.yml test job on each run. Against the real workflows it pins that every suite
+          # invoked here is a job in this order, that each other command of both steps is a job, and that each
+          # package lane has a pytest step, a coverage gate and a PYTHONPATH inside the checkout, so a workflow
+          # change the runner cannot read fails in the PR that makes it. A fake checkout under the repo's tmp/
+          # (the runner refuses the system temp directory as a log root) runs it end to end: selection, timeouts
+          # and process-group kills, the parallel re-run, -k, --failed, --changed, the child environment, the
+          # coverage-path rewrite and the exit codes. docs/REFERENCE.md must document every option. PyYAML only.
+          python3 -m unittest -v tests/test_run_tests.py
+          # tests/test_local_main_sync.py: util/local_main_sync.py and the two hooks it installs (util/git_hooks/),
+          # which keep a checkout's local main a mirror of origin/main (the 2026-11-29 divergence, whose two local
+          # commits would have undone #2701 and #2705). Replays both halves of it on throwaway repositories, then pins
+          # status (level / behind / diverged, the upstream commit each file change would undo), repair (backup
+          # branch, reset --keep, refusals that change nothing) and guard (install, refuse foreign hooks, remove only
+          # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
+          # rebase of a diverged main. Stdlib only; git and sh.
+          python3 -m unittest -v tests/test_local_main_sync.py
 
       - name: Run bash regression tests
+        id: run-bash-regression-tests
+        continue-on-error: ${{ matrix.experimental == true }}
         run: |
           echo "╔════════════════════════════════════════════════════════════╗"
           echo "║       juniper-ml - Bash Regression Tests                   ║"
           echo "╚════════════════════════════════════════════════════════════╝"
           bash scripts/test_resume_file_safety.bash
+
+      - name: Report the informational Python 3.15 result
+        # Python 3.15 is INFORMATIONAL (phase 1 of the 3.15 migration). On the 3.15 leg every step above
+        # carries `continue-on-error: ${{ matrix.experimental == true }}`, so a failing step neither stops
+        # this job nor turns its check red, and no merge, push or deployment waits on it. This step says
+        # what failed instead: a warning annotation, and a table in the job summary.
+        if: always() && matrix.experimental == true
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+          PY_LEG: ${{ matrix.python-version }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          steps = json.loads(os.environ["STEPS_JSON"])
+          leg = os.environ["PY_LEG"]
+          failed = [k for k, v in steps.items() if v.get("outcome") not in ("success", "skipped")]
+          rows = "\n".join(f"| `{k}` | {v.get('outcome')} |" for k, v in steps.items())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write(f"### Python {leg}: informational, blocks nothing\n\n| Step | Outcome |\n|---|---|\n{rows}\n")
+          if failed:
+              print(f"::warning title=Python {leg} (informational)::{len(failed)} step(s) failed on Python {leg}: {', '.join(failed)}. Nothing is blocked; see this job's summary.")
+          else:
+              print(f"::notice title=Python {leg} (informational)::every step passed on Python {leg}")
+          PY
 
   # ═══════════════════════════════════════════════════════════════════════════════════════════════
   # Release-Train Archive Guard: the exempt notes-archive PR structural guard lane
@@ -1462,10 +1778,10 @@ jobs:
   # the diff is exactly new file(s) under notes/releases/ matching the RELEASE_NOTES_ convention
   # (add-only, path-confined, name-valid, single-purpose). SKIPs (passes) for any PR that does NOT
   # touch notes/releases/, so it never blocks a normal PR. A FAIL merely fails this check -- the PR
-  # then falls back to the standard owner gate (plan S7.2); the guard has no side effect. Wired here
-  # as a standalone status check, and the owner has since marked it REQUIRED in the branch ruleset
+  # then falls back to the standard Overtoad gate (plan S7.2); the guard has no side effect. Wired here
+  # as a standalone status check, and the Overtoad has since marked it REQUIRED in the branch ruleset
   # (step 3.3), which is what lets the exempt archive PR auto-merge behind it. This sentence used to
-  # say the owner "can later mark it REQUIRED", which the escape-hatch paragraph immediately below
+  # say the Overtoad "can later mark it REQUIRED", which the escape-hatch paragraph immediately below
   # already contradicts with "now that the check is REQUIRED" -- the promotion happened and only the
   # first half was updated. Verified against the live ruleset
   # (`gh api repos/pcalnon/juniper-ml/rulesets/13805432`), which lists `Release-Train Archive Guard`
@@ -1508,7 +1824,7 @@ jobs:
 
       - name: Set up Python
         if: github.event_name == 'pull_request'
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -1583,7 +1899,7 @@ jobs:
           fetch-depth: 0 # need the base tip to apply the no-worsening rule
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -1652,10 +1968,10 @@ jobs:
   # fail every push:main. (2) The fleet-tuned false-positive rate was unknown, so it soaked as its
   # own advisory status check and was then promoted to REQUIRED directly in the branch ruleset --
   # which is where that promotion belongs, NEVER via the Quality-Gate `needs:`. That promotion has
-  # HAPPENED; the soak is over. Even promoted, the owner + Cursor App always-bypass it, so its
+  # HAPPENED; the soak is over. Even promoted, the Overtoad + Cursor App always-bypass it, so its
   # guaranteed value is the visible red at review; enforcement is G3 (main-verify.yml).
   #
-  # Label hatch (WARN-only, P2 SF5): the owner-applied `allow-symbol-loss` / `docs-rewrite` PR labels
+  # Label hatch (WARN-only, P2 SF5): the Overtoad-applied `allow-symbol-loss` / `docs-rewrite` PR labels
   # demote THAT screen's FAIL to WARN-only for this run (`--advisory`: exit 0 with findings still
   # printed). A bare label is a blanket per-PR override, intentionally demoted to WARN-only; the
   # auditable enumerated `Allow-Symbol-Loss:` / `Allow-Docs-Rewrite:` commit trailer (parsed inside
@@ -1677,7 +1993,7 @@ jobs:
           fetch-depth: 0 # need base + head for the three-dot merge-base screens
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -1688,7 +2004,7 @@ jobs:
           # The console scripts juniper-symbol-loss-check / juniper-docs-additions-check
           # land on PATH once installed.
           python -m pip install --upgrade "pip>=26.1.1"
-          pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
 
       - name: Run sequence-safety screens (symbol + docs)
         env:
@@ -1701,7 +2017,7 @@ jobs:
           set -uo pipefail
           set +e # this step handles the screen exit codes manually
           echo "╔════════════════════════════════════════════════════════════╗"
-          echo "║       juniper-ml - Per-PR Sequence-Safety Screens         ║"
+          echo "║       juniper-ml - Per-PR Sequence-Safety Screens          ║"
           echo "╚════════════════════════════════════════════════════════════╝"
           if [ "$EVENT_NAME" = "pull_request" ]; then base="$PR_BASE_SHA"; else base="$MG_BASE_SHA"; fi
           if [ -z "$base" ]; then
@@ -1747,14 +2063,14 @@ jobs:
             exit 2
           fi
           if [ "${src}" -ge 1 ] || [ "${drc}" -ge 1 ]; then
-            echo "::error::per-PR compositional-loss finding(s) -- see the screens above and the sequence-safety-report artifact. Waive an intended removal with an Allow-Symbol-Loss / Allow-Docs-Rewrite commit trailer, or (owner) apply the allow-symbol-loss / docs-rewrite label for a WARN-only downgrade."
+            echo "::error::per-PR compositional-loss finding(s) -- see the screens above and the sequence-safety-report artifact. Waive an intended removal with an Allow-Symbol-Loss / Allow-Docs-Rewrite commit trailer, or (Overtoad) apply the allow-symbol-loss / docs-rewrite label for a WARN-only downgrade."
             exit 1
           fi
           echo "::notice::sequence-safety screens clean (or waived) for this PR"
 
       - name: Upload sequence-safety report
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sequence-safety-report
           path: |
@@ -1773,7 +2089,7 @@ jobs:
   #   * touched-file count          -> note (fan-out proxy; scope is not machine-declarable, P2 G5-iv)
   #   * touches AGENTS.md or docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md -> hotspot note (the flood's top
   #     same-file clusters)
-  # Advisory-only by design: it informs the owner's review, it never gates. Standalone (absent from
+  # Advisory-only by design: it informs the Overtoad's review, it never gates. Standalone (absent from
   # the Quality Gate `needs:`), so its skip on a non-cursor PR / push / merge_group never affects the
   # gate.
   # ═══════════════════════════════════════════════════════════════════════════════════════════════
@@ -1790,7 +2106,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -1869,7 +2185,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -1903,7 +2219,7 @@ jobs:
           "
 
       - name: Upload dist
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
           path: dist/
@@ -1925,7 +2241,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -1954,6 +2270,7 @@ jobs:
             --exclude fixes \
             --exclude development \
             --exclude CHANGELOG.md \
+            --exclude tmp \
             --cross-repo skip
 
       # Structure, not links. An unbalanced fence does not go "missing" -- it silently absorbs
@@ -2011,7 +2328,7 @@ jobs:
   # Record: prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_ci-budget-instrument-
   # corrected-and-the-fleet-slack-deficit.md, § Re-evaluation 2026-09-22.
   #
-  # PROMOTION PATH (owner-ratified, flood analysis §4 decision 8): soak advisory, then promote IN
+  # PROMOTION PATH (Overtoad-ratified, flood analysis §4 decision 8): soak advisory, then promote IN
   # THE RULESET -- never via the Quality Gate's `needs:`, which gates nothing. Promote by replacing
   # the step's FINAL `exit 0` with `exit "$rc"` and adding this job's NAME as a required context.
   # Deleting that `exit 0` is NOT enough: the `if` before it is then the last command and returns
@@ -2036,7 +2353,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -2126,48 +2443,214 @@ jobs:
       # into any other tracked file. Kept as a STEP (not a new job) so it is covered by
       # the already-required `Security Scan` context and needs no ruleset change.
       - name: Run Gitleaks (Secrets Detection)
-        # gitleaks-action rejects `repository_dispatch` outright ("the
-        # [repository_dispatch] event is not yet supported"), which would kill the whole
-        # job on ecosystem-fanout runs. Mirrors juniper-cascor / juniper-data / juniper-canopy.
-        if: github.event_name != 'repository_dispatch'
+        # A pull request is scanned by the two steps after this one instead: the
+        # action's own pull_request path never reaches past the pull request's 30th
+        # commit, and at any length its --first-parent walk drops what a merge brought
+        # in (see "Run Gitleaks over the pull request"). `push` and `workflow_dispatch`
+        # still run the action. So does `merge_group`, the workflow's fourth event, which
+        # the action rejects ("ERROR: The [merge_group] event is not yet supported"): a
+        # merge_group run fails here, as it did before the pull-request scan, and
+        # neither ruleset of this repository requires a merge queue, so none runs. This
+        # workflow has no `repository_dispatch` trigger, the event this condition
+        # excluded until the pull-request scan replaced it.
+        if: github.event_name != 'pull_request'
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e  # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # gitleaks-action ships as a Node.js 20 action; opt into Node 24 to match the
-          # sibling repos and avoid the deprecation warning. Drop once upstream repins.
+          # v3.0.0's action.yml already declares `using: "node24"`, so this opt-in
+          # (added for v2.3.9's Node 20) no longer changes anything. It stays, so that
+          # this change leaves the action's environment as it was.
           FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
           # The engine version, stated rather than inherited: v3.0.0 defaults to the same
-          # 8.24.3 (src/index.js), but a bump of the action SHA would change it silently.
+          # 8.24.3 (src/index.js), but a bump of the action SHA would change it silently,
+          # and split the engine between pushes and pull requests.
           # Must equal the gitleaks pre-commit hook's `rev` (one engine, one verdict);
-          # tests/test_gitleaks_secret_assignment_rule.py fails if they drift.
+          # tests/test_gitleaks_secret_assignment_rule.py fails if they drift, and
+          # tests/test_gitleaks_pr_scan.py pins the pull-request install below to the
+          # same version.
           GITLEAKS_VERSION: "8.24.3"
-        # No `fail` input exists on this action version (passing it errors); it exits
-        # non-zero on leaks by default, which is the behaviour we want.
+        # The action declares no inputs (action.yml at the pinned SHA), so there is no
+        # `fail:` to pass; it exits non-zero on a leak by itself, and uploads its report
+        # as the `gitleaks-results.sarif` artifact.
         #
-        # What it scans (src/index.js / src/gitleaks.js at the pinned SHA): `push` and
-        # `pull_request` scan the event's own commits; `workflow_dispatch` passes no
-        # --log-opts, so it scans EVERY commit reachable from every branch and tag of this
-        # fetch-depth-0 checkout. `merge_group` is not a supported event and fails the step.
+        # What it scans (src/index.js / src/gitleaks.js at the pinned SHA): `push` scans
+        # `--no-merges --first-parent <first>^..<last>` across the push payload's commits
+        # (`-1` when it holds one); `workflow_dispatch` passes no --log-opts, so it scans
+        # EVERY commit reachable from every branch and tag of this fetch-depth-0 checkout.
         # .gitleaks.toml and .gitleaksignore are auto-discovered at the repo root.
         # 2026-10-10 (B9): .gitleaks.toml had no `[extend]`, so this step ran with ZERO
         # rules from 2026-08-13 until then and could not fail.
 
+      - name: Install Gitleaks (pull request)
+        # The same engine the action installs, fetched by version and checked against
+        # the release's published SHA-256 (the linux_x64 line of
+        # gitleaks_8.24.3_checksums.txt) before anything runs it. A bump moves
+        # GITLEAKS_VERSION here and on the action step, and this digest, together:
+        # tests/test_gitleaks_pr_scan.py pins all three, and
+        # tests/test_gitleaks_secret_assignment_rule.py the action's version against the
+        # pre-commit hook's `rev`. On PATH it is also the binary both Gitleaks self-tests
+        # below run on a pull request.
+        if: github.event_name == 'pull_request'
+        env:
+          GITLEAKS_VERSION: "8.24.3"
+          GITLEAKS_SHA256: "9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c"
+        run: |
+          if [ "${RUNNER_OS}/${RUNNER_ARCH}" != "Linux/X64" ]; then
+            echo "::error title=Gitleaks::the pinned digest is for linux_x64, and this runner is ${RUNNER_OS}/${RUNNER_ARCH}"
+            exit 1
+          fi
+          asset="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          dest="${RUNNER_TEMP}/gitleaks-${GITLEAKS_VERSION}"
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 5 --max-time 120 \
+            --output "${RUNNER_TEMP}/${asset}" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${asset}"
+          echo "${GITLEAKS_SHA256}  ${RUNNER_TEMP}/${asset}" | sha256sum --check --strict
+          mkdir -p "${dest}"
+          tar -xzf "${RUNNER_TEMP}/${asset}" -C "${dest}" gitleaks
+          echo "${dest}" >> "${GITHUB_PATH}"
+          "${dest}/gitleaks" version
+
+      - name: Run Gitleaks over the pull request (Secrets Detection)
+        # gitleaks-action v3.0.0 lists a pull request's commits with ONE unpaginated
+        # call, GET /repos/{owner}/{repo}/pulls/{n}/commits (30 per page by default,
+        # oldest first), and scans `--no-merges --first-parent <first>^..<last>` across
+        # that page (src/gitleaks.js at the pinned SHA). Commit 31 onwards is never
+        # scanned, and because the walk starts from the page's last commit,
+        # --first-parent drops every commit a merge brought into the branch on a pull
+        # request of any length: on #1797 (88 commits, 39 of them merges) it scanned 12,
+        # and one of those was the pull request's own. This step scans every commit in
+        # base..head from the event payload instead, with the action's detect flags (not
+        # its --no-merges --first-parent), the same auto-discovered .gitleaks.toml and
+        # .gitleaksignore (this repository has both: the .gitleaks.toml described on the
+        # action step, and a .gitleaksignore of commit-scoped entries), and the action's
+        # outcomes: a leak fails the step with 1, any other gitleaks failure with its own
+        # code.
+        # --remerge-diff (git 2.36 or later) gives each two-parent merge commit in the
+        # range a patch of what it changed beyond a plain re-merge of its parents, such
+        # as a conflict resolution, which `git log -p` alone prints for no merge commit;
+        # a clean merge prints nothing. git prints no such patch for an octopus merge
+        # (`diff: warning: Skipping remerge-diff for octopus merges.`), so the step
+        # refuses a range that holds one.
+        # The engine runs git through a filter that deletes the notes --remerge-diff
+        # writes into a merge's file headers (`remerge CONFLICT ...`, `remerge warning:
+        # ...`). gitleaks 8.24.3 parses the log with go-gitdiff v0.9.1, which ends a file
+        # header at a line it does not know and re-reads any preamble holding the word
+        # "commit" as a commit header. With the notes left in, a finding in the
+        # conflicted file was named b/<path>, and a note naming .pre-commit-config.yaml,
+        # or quoting a parent subject such as "pre-commit autoupdate", dropped the
+        # merge's SHA from that finding and every later one in the merge: their
+        # fingerprints were then file-scoped, and no .gitleaksignore entry could match
+        # them. In `git log -p` output no patch line and no commit-message line starts
+        # with "remerge ", so the filter deletes nothing the engine scans (8.24.3 runs
+        # git only for log -p and ls-remote --get-url; the filter edits every call's
+        # stdout, so an engine bump re-checks that list). It passes git's stderr through
+        # and, with pipefail, git's exit status: gitleaks fails on any git log stderr
+        # line, and reads the exit status of `git ls-remote --get-url` to tell a missing
+        # remote from a failure.
+        # fetch-depth: 0 above is what puts both SHAs in the checkout.
+        # The shell below is juniper-data's (juniper-data#530), unchanged;
+        # tests/test_gitleaks_pr_scan.py runs it against the real engine.
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_COMMITS: ${{ github.event.pull_request.commits }}
+        run: |
+          for sha in "${BASE_SHA}" "${HEAD_SHA}"; do
+            if ! [[ "${sha}" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "${sha}^{commit}" 2>/dev/null; then
+              echo "::error title=Gitleaks::'${sha}' is not a commit in this checkout, so the pull request cannot be scanned"
+              exit 1
+            fi
+          done
+          range="${BASE_SHA}..${HEAD_SHA}"
+          count="$(git rev-list --count "${range}")"
+          echo "Scanning ${count} commit(s) in ${range}; the pull request reports ${PR_COMMITS}."
+          if [ "${count}" != "${PR_COMMITS}" ]; then
+            echo "::warning title=Gitleaks::${range} holds ${count} commit(s), and the pull request reports ${PR_COMMITS}"
+          fi
+          octopus="$(git rev-list --count --min-parents=3 "${range}")"
+          if [ "${octopus}" != "0" ]; then
+            echo "::error title=Gitleaks::${range} holds ${octopus} octopus merge(s): --remerge-diff prints no patch for a merge of three or more parents, so what it changed itself cannot be scanned; replace it with two-parent merges"
+            exit 1
+          fi
+          real_git="$(command -v git)"
+          filter="${RUNNER_TEMP:?}/gitleaks-git-filter"
+          mkdir -p "${filter}"
+          cat > "${filter}/git" <<'FILTER'
+          #!/usr/bin/env bash
+          set -o pipefail
+          "${REAL_GIT:?}" "$@" | LC_ALL=C sed -e '/^remerge /d'
+          FILTER
+          chmod +x "${filter}/git"
+          mkdir -p reports/security
+          rc=0
+          REAL_GIT="${real_git}" PATH="${filter}:${PATH}" gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=reports/security/gitleaks.sarif --log-level=debug "--log-opts=--remerge-diff ${range}" || rc=$?
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            printf '### Gitleaks\n\n%s commit(s) scanned in %s; gitleaks exited %s.\n' "${count}" "${range}" "${rc}" >> "${GITHUB_STEP_SUMMARY}"
+          fi
+          case "${rc}" in
+            0) ;;
+            2)
+              echo "::error title=Gitleaks::leaks detected in ${range}; the redacted findings are in this log and in reports/security/gitleaks.sarif"
+              exit 1
+              ;;
+            *)
+              echo "::error title=Gitleaks::gitleaks exited ${rc}, which is not a scan result"
+              exit "${rc}"
+              ;;
+          esac
+
+      - name: Upload Gitleaks Report
+        # This job uploaded no report of its own until the pull-request scan above: the
+        # action uploads its `gitleaks-results.sarif` artifact on push and
+        # workflow_dispatch, and still does. On a pull request the scan writes
+        # reports/security/gitleaks.sarif, and this step uploads it as the
+        # `gitleaks-report` artifact, also when the scan has failed (a leak fails the scan
+        # step, and the report holds its redacted findings). On push and
+        # workflow_dispatch nothing writes that directory: `ignore` keeps those runs free
+        # of the "No files were found" warning that the default `warn` would annotate
+        # every one of them with, and `error` would fail the required check on each.
+        # tests/test_gitleaks_pr_scan.py pins this step.
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: gitleaks-report
+          path: reports/security/
+          if-no-files-found: ignore
+          retention-days: 30
+
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
       - name: Gitleaks rule self-test (real engine)
         # The regression job checks the juniper-secret-assignment rule through a Python
-        # model of it. This runs the same suite's RealEngine tests against the binary the
-        # gitleaks step put on PATH: the built-in ruleset must fire on a fabricated token
-        # (the config is not vacuous), and the rule must fire on every positive and on
-        # no negative. GITLEAKS_PARITY_REQUIRED turns a missing binary into a failure
+        # model of it. This runs the same suite's RealEngine tests against the binary on
+        # PATH (the Run Gitleaks step put it there, or on a pull request the Install
+        # Gitleaks step did): the built-in ruleset must fire on a fabricated token (the
+        # config is not vacuous), and the rule must fire on every positive and on no
+        # negative. GITLEAKS_PARITY_REQUIRED turns a missing binary into a failure
         # instead of a skip, because a check that could not run is not a pass.
-        if: github.event_name != 'repository_dispatch'
         env:
           GITLEAKS_PARITY_REQUIRED: "1"
         run: python3 -m unittest -v -k RealEngine tests/test_gitleaks_secret_assignment_rule.py
+
+      - name: Gitleaks pull-request scan self-test (real engine)
+        # The regression job runs this file too, but with no gitleaks binary its
+        # real-engine cases skip. Here the binary is on PATH, as for the step above, and
+        # GITLEAKS_PARITY_REQUIRED turns a missing binary into a failure instead of a
+        # skip: with the ruleset this repository's scan loads (each case's scratch
+        # repository carries this repository's .gitleaks.toml and .gitleaksignore), the
+        # pull-request scan step's own shell must find a token in the 35th commit of a
+        # 35-commit range, one a merge brought in, and one that a merge commit itself
+        # added. The file reads this workflow with PyYAML, which nothing earlier in this
+        # job installs, so the step installs it as the regression job does.
+        env:
+          GITLEAKS_PARITY_REQUIRED: "1"
+        run: |
+          python3 -m pip install "pyyaml>=6.0"
+          python3 -m unittest -v tests/test_gitleaks_pr_scan.py
 
       - name: Run pip-audit
         run: |
@@ -2260,7 +2743,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -2285,7 +2768,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
           cache: pip
@@ -2305,7 +2788,7 @@ jobs:
       - name: Install juniper-ci-tools
         run: |
           python -m pip install --upgrade "pip>=26.1.1"
-          pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
 
       - name: Generate Dependency Documentation
         run: |
@@ -2315,7 +2798,7 @@ jobs:
           juniper-generate-dep-docs
 
       - name: Upload Dependency Documentation
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: dependency-docs
@@ -2395,6 +2878,8 @@ jobs:
   # BSD userland and /bin/bash 3.2, which the Linux regression step cannot show: each suite calls
   # /bin/bash itself, and on macos-latest that is 3.2. A step asserts it, and that `brew --prefix`
   # is not turing's Intel /usr/local, so a green run also shows the scripts are prefix-independent.
+  # The agent guard's other suites are the exception: they start no shell, and run here because the
+  # guard is the hook the macOS host runs (the Overtoad's ruling of 2026-11-12).
   #
   # No on.paths filter (it would skip all of ci.yml). The detection step sets `relevant`, and every
   # later step is gated on it, so the job reports success when no host-tooling path changed; it
@@ -2413,8 +2898,12 @@ jobs:
       # The suites (tests/test_<name>.py) and the other paths whose change re-runs the job;
       # tests/redacted_env.py and this workflow always count. G1's check suite pins the conf/hosts/turing/
       # files listed here against each other.
+      # Every tests/test_claude_agent_guard*.py is listed (the Overtoad's ruling of 2026-11-12), and
+      # tests/test_ci_host_tooling_macos.py compares the list with the files on disk.
       HOST_TOOLING_SUITES: >-
         juniper_clone find_encryption_readme_notes macvm_ctl claude_agent_guard
+        claude_agent_guard_brace_cap claude_agent_guard_git_sign_abbrev claude_agent_guard_push_signed_abbrev
+        claude_agent_guard_nest_depth claude_agent_guard_push_signed claude_agent_guard_ansi_escapes claude_agent_guard_gpgsign_off claude_agent_guard_sign_edges
         git_remote_alias_check headless_signing_preflight juniper_repo_ssh_setup home_path_literal_check configure_commit_signing
         host_state_probe host_state_check
         mcp_setup
@@ -2470,7 +2959,7 @@ jobs:
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
         if: steps.changes.outputs.relevant == 'true'
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 

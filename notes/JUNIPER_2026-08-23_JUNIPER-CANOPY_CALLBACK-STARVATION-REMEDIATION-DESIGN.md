@@ -5,7 +5,7 @@
 **Date**: 2026-08-23
 **Status**: Stages 1 + 3 **SHIPPED** 2026-08-23 (juniper-canopy#507, #508) — see §12 for the measured
 outcome and the corrections implementation forced on this document. Stage 2 remains proposed, with a
-widened scope. Owner decision on §9.1 was: Stage 1 + Stage 3 in Phase 2, Stage 2 as a follow-on.
+widened scope. The Overtoad decision on §9.1 was: Stage 1 + Stage 3 in Phase 2, Stage 2 as a follow-on.
 **Closes**: F-CANOPY-027 (P0/P1), F-CANOPY-004 (P0/P1)
 **Evidence**: [`JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`](JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md)
 § F-CANOPY-027 → `ROOT CAUSE (2026-08-23)`, and § `Phase 2 — investigation 3`
@@ -135,7 +135,7 @@ needed. That is the headroom.
    comments explaining that the panel must populate on mount rather than after the first tick.
 5. **No new always-on poller may be added** by the fix.
 6. **The idiom already exists in-tree.** `metrics-panel-replay-interval` ships `disabled=True`
-   (`metrics_panel.py:565-568`) and is enabled only while replaying. The design generalises an established
+   (`metrics_panel.py:565-568`) and is enabled only while replaying. The design generalizes an established
    pattern rather than introducing one.
 
 ---
@@ -241,7 +241,7 @@ This is the durable part. Without it, the next panel added to the dashboard sile
 | `prioritized` backlog, max | 36 | **< 12** |
 | completions / 60 s | 224 | **> 500** |
 
-### 7.2 Behavioural proof
+### 7.2 Behavioral proof
 
 Re-drive the rows F-CANOPY-027 owns and re-score per plan §6.3:
 `M-CANDIDATES-07/-09/-10/-11`, `M-BOUNDARIES-01/-02/-03/-04`, `M-DATASET-13/-15/-16`,
@@ -277,7 +277,7 @@ would still starve the lowest-priority terminal callbacks.
 |---|---|
 | A panel goes stale because its gate never re-enables | The clientside callback is the single writer of every `disabled` flag; Stage 3's guard asserts exactly one writer. `dcc.Store`-driven tab restore already sets `active_tab` on load, so the initial tab arms correctly. |
 | Tab switch feels slower | `active_tab` stays an Input on each fetcher (§6.1), so activation fetches immediately — same as today. |
-| A background panel genuinely needs to keep polling while hidden | None identified: all 13 are pure display surfaces. **Owner question §9.3.** |
+| A background panel genuinely needs to keep polling while hidden | None identified: all 13 are pure display surfaces. **The Overtoad question §9.3.** |
 | Stage 1 helps but does not clear the cap | Fallback knob §8.3 below; and Stage 2 is additive. |
 | Clientside callback ordering vs. the `visualization-tabs.children` rebuild | The rebuild fires once, from `model-class-store` hydration. The `disabled` outputs target `tabpoll-*` intervals that live **outside** the tabs container, so the rebuild cannot detach them. Verify with `e2e_f027_slots.py` across a rebuild. |
 
@@ -288,7 +288,7 @@ reversible, one constant.
 
 ---
 
-## 9. Open questions for the owner
+## 9. Open questions for the Overtoad
 
 1. **Stage scope for Phase 2.** Stage 1 alone closes F-CANOPY-027 and F-CANOPY-004 if the §7.1 targets are
    met. Should Stages 2–3 land inside Phase 2, or be tracked as follow-ons so Phase 2 can close?
@@ -336,7 +336,7 @@ works from what implementation actually found rather than from what was predicte
 
 ### 12.1 Result
 
-**The behavioural goal is met.** All three panels F-CANOPY-027 froze are alive, verified by A/B injection
+**The behavioral goal is met.** All three panels F-CANOPY-027 froze are alive, verified by A/B injection
 through each component's own `setProps` — the same probe that measured **0** consumer dispatches across
 220 before the change:
 
@@ -405,7 +405,7 @@ guard uses the built-app census for this reason.
 - **F-CANOPY-027 and F-CANOPY-004 should not be marked `fixed`** until Stage 2 lands and the rows are
   re-driven.
 
-### 12.6 Re-drive correction (2026-08-24): §12.1's behavioural claim was attach-scoped
+### 12.6 Re-drive correction (2026-08-24): §12.1's behavioral claim was attach-scoped
 
 The live matrix re-drive (evidence note, *Phase 2 — re-drive (2026-08-24)*; run `20260824T080426Z`)
 re-validated the Candidate Metrics and Dataset View lanes end-to-end under live training, and **refuted

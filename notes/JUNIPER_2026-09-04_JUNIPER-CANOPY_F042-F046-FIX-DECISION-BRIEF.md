@@ -3,7 +3,7 @@
 **Project**: Juniper — juniper-canopy
 **Author**: Paul Calnon
 **Date**: 2026-09-04
-**Status**: **DECIDED 2026-09-04** — all six decision points closed by the owner; this is now the
+**Status**: **DECIDED 2026-09-04** — all six decision points closed by the Overtoad; this is now the
 design-of-record for both fixes. Decisions are recorded verbatim in
 [§ Decisions taken](#decisions-taken-2026-09-04) at the foot of this document; the options analysis
 above is preserved unchanged so the *rejected* alternatives and their costs remain legible.
@@ -118,8 +118,8 @@ trade for a readout whose entire purpose is immediate feedback.
 >   values meaning "all" (`0` and `max`), which is redundant but harmless.
 > - **(b) `min=1`** — `0` becomes unreachable; `1..N`, with `N` = all. Cleanest semantics; changes the
 >   control's range and any saved value of 0 snaps to 1.
-> - **(c) `0` = "none"** — make the *filter* honour it (show zero hidden units). Truthful to the label
->   but produces a deliberately empty-looking graph, and changes filter behaviour, not just a label.
+> - **(c) `0` = "none"** — make the *filter* honor it (show zero hidden units). Truthful to the label
+>   but produces a deliberately empty-looking graph, and changes filter behavior, not just a label.
 >
 > **D3 — scope.** Fix both defects in one PR, or land the wiring fix (A) and the semantics fix (D2)
 > separately? They are independent, and B is visible at rest while A needs a drag to see.
@@ -175,7 +175,7 @@ decided explicitly rather than smuggled in.
 | **B2** | **Add a "Clear selection" button** | n/a — explicit control | one Input (`n_clicks`); one rebuild per clear, which is correct work | discoverable, unambiguous; adds UI |
 | **B3** | **Clientside listener on the graph div**, writing a store that feeds the callback | yes | one Input; needs the D6 guard or every stray click repaints | discriminating "empty" from "on a point" is doable via `event.target.closest('.points')`, but it is a second event path racing plotly's own |
 | **B4** | **Clear on `relayoutData` autorange** (double-click) | only on double-click | one Input, and it fires on every zoom/pan | conflates "reset view" with "clear selection"; likely to clear selections the user wanted to keep |
-| **B5** | **Accept and document** — leave text and behaviour as-is | no | none | the app keeps telling the user to do something that does nothing |
+| **B5** | **Accept and document** — leave text and behavior as-is | no | none | the app keeps telling the user to do something that does nothing |
 
 **Recommendation: B1 + B2.** B1 stops the app promising a gesture it does not implement (and is
 independently correct whatever else happens); B2 supplies a real, discoverable way to clear that does
@@ -184,7 +184,7 @@ the original text, and it is the one most likely to reintroduce a starvation-cla
 
 ### Decision points
 
-> **D4 — behaviour.** B1, B2, B3, B4, B5, or a combination? (B1 composes with any of B2/B3/B4.)
+> **D4 — behavior.** B1, B2, B3, B4, B5, or a combination? (B1 composes with any of B2/B3/B4.)
 >
 > **D5 — if the text changes, what should it say?** The click branch has a working alternative
 > ("Click again to deselect"). The box-select branch's only working gesture is "click any selected
@@ -204,7 +204,7 @@ the original text, and it is the one most likely to reintroduce a starvation-cla
 | **D1** | F-042 | Label wiring: A1 own clientside / A2 rebuild Output / A3 both / A4 none | **A1** |
 | **D2** | F-042 | Meaning of `0`: (a) all / (b) `min=1` / (c) none | **(a)** — matches the filter as written |
 | **D3** | F-042 | One PR or split wiring from semantics | **One PR** — same control, same test |
-| **D4** | F-046 | Behaviour: B1 text / B2 button / B3 clientside / B4 relayout / B5 accept | **B1 + B2** |
+| **D4** | F-046 | Behavior: B1 text / B2 button / B3 clientside / B4 relayout / B5 accept | **B1 + B2** |
 | **D5** | F-046 | Replacement hint text, incl. the box-select branch | see D5 candidates |
 | **D6** | F-046 | Guard the unconditional `[]` write | **Yes**, independent of D4 |
 
@@ -220,14 +220,14 @@ predicate belongs with whichever option D1 selects.
 
 ## Decisions taken (2026-09-04)
 
-Closed interactively by the owner against the options above.
+Closed interactively by the Overtoad against the options above.
 
 | ID | Decision | Chosen | Rejected, and why it matters |
 |---|---|---|---|
 | **D1** | Label wiring | **A1** — the label gets its **own clientside callback** (`Input` on `-depth-slider.value` **and** `-topology-store.data`; Output the label only). The existing bounds-sync callback **drops** its label Output, which is what removes the cycle. | A2 would have put a text readout behind a 1.5–31 s paint; A3's two writers to one Output invite flicker; A4 does not close the finding. |
-| **D2** | Meaning of `0` | **(a) `0` = "all"** — the label renders `"all"` at `0`, matching `_apply_hierarchy_filter`'s `depth <= 0` guard. **No filter behaviour changes.** | (b) `min=1` changes the control's range and makes "show zero units" unexpressible; (c) would make the *default* slider position render a near-empty graph. |
+| **D2** | Meaning of `0` | **(a) `0` = "all"** — the label renders `"all"` at `0`, matching `_apply_hierarchy_filter`'s `depth <= 0` guard. **No filter behavior changes.** | (b) `min=1` changes the control's range and makes "show zero units" unexpressible; (c) would make the *default* slider position render a near-empty graph. |
 | **D3** | Packaging | **Two PRs, one per finding.** | One PR would interleave the falsification evidence for two unrelated defects and make a revert take both. |
-| **D4** | Clear behaviour | **B1 + B2** — make the hint text honest **and** add a "Clear selection" button. | B3 (clientside listener) literally satisfies the old text but races plotly's own event path and is the option most likely to reintroduce a starvation defect; B4 conflates "reset view" with "clear selection"; B5 leaves the app promising a dead gesture. |
+| **D4** | Clear behavior | **B1 + B2** — make the hint text honest **and** add a "Clear selection" button. | B3 (clientside listener) literally satisfies the old text but races plotly's own event path and is the option most likely to reintroduce a starvation defect; B4 conflates "reset view" with "clear selection"; B5 leaves the app promising a dead gesture. |
 | **D5** | Hint text | Click branch keeps **`"(Click again to deselect)"`**; the box/lasso branch **drops its hint entirely** — the visible button carries the affordance. | Phrasing "click a selected node to clear" is accurate but users will not act on it; pointing both branches at the button discards a gesture that does work. |
 | **D6** | No-op guard | **Yes** — return `dash.no_update` when the selection is already empty. | Leaving it makes *failing* to clear cost a full 1.5–31 s repaint, which is exactly the F-CANOPY-037/-039/-043 waste class. |
 

@@ -73,7 +73,7 @@ arm; "how many is enough" is now computed rather than asserted.
 - **One cascor SHA across arms.** The driver refuses to start otherwise — and it earned that on
   its first invocation, catching a primary checkout one commit behind the CLI worktree.
 - **One `config_sha256` across every service leg and the CLI's cell.** Each service leg
-  re-materialises its own cell; if any differs from the cell the CLI arm was handed, the arms are
+  re-materializes its own cell; if any differs from the cell the CLI arm was handed, the arms are
   running different experiments and the campaign stops.
 - **`DATA_URL` verified against the launching stack's own `ports.json`** before any CLI leg runs,
   since `r5_stack_up.bash` resolves "the newest run dir carrying a `ports.json`" and a service leg
@@ -114,7 +114,7 @@ Three things follow:
 > **This is a cross-arm comparison and inherits §4.3 of the reproducibility note**: the two paths
 > do not start from the same state on an identical cell. The 0.945× work ratio is partly that, not
 > purely a scheduling difference. The *rate* ratio is the more robust of the two figures because it
-> is normalised by the work each arm actually did.
+> is normalized by the work each arm actually did.
 
 ### 3.2 Cap 16 — paired and interleaved, k=4
 
@@ -164,7 +164,7 @@ they are not mutually exclusive:
    land anywhere in a wide band. `1.03×` is inside that band.
 2. **A real methodological difference.** #531's probe set `OMP_NUM_THREADS=16` **explicitly** on the
    CLI; this campaign runs the CLI at `default`, i.e. the variables **unset**, which is the shipped
-   post-#533 behaviour and what the service does. Those are *intended* to be the same 16 threads,
+   post-#533 behavior and what the service does. Those are *intended* to be the same 16 threads,
    but "unset, library picks" and "explicitly 16" are not guaranteed to resolve identically —
    OpenMP and MKL both have defaulting heuristics that an explicit value bypasses.
 
@@ -235,7 +235,7 @@ ratio swings 2×**:
 Work ranges 0.913–1.680 (sd 0.363, cv 25%). Rate ranges 1.289–1.402 (sd 0.049, **cv 3.7%**), and
 pair 2 — the one that did half the work — sits in the middle of the rate band.
 
-The analyser's own sizing says the same thing: for a 0.05 half-width the span needs **k=363** and
+The analyzer's own sizing says the same thing: for a 0.05 half-width the span needs **k=363** and
 the rate needs **k=4, already SUFFICIENT**.
 
 So "the CLI is ~1.9× slower" is a poor headline. The gap is:
@@ -261,7 +261,7 @@ the candidate phase.
 Read across the rows: **work grows monotonically (0.945 → 1.454) while rate falls monotonically
 (1.555 → 1.331).** The much-quoted "the gap compounds per growth iteration" is true of the total —
 and it is *entirely* the work term doing it. The per-epoch penalty actually *improves* with cap, as
-larger matrices amortise a fixed overhead.
+larger matrices amortize a fixed overhead.
 
 This is why §3.2b warned against extrapolating: a fit through the total would have been fitting the
 product of two opposing trends.
@@ -330,7 +330,7 @@ Consequences, in order of how much they matter:
 
 1. **Part of the measured work ratio is "different candidates", not "slower path".** A candidate
    seeded differently trains for a different number of epochs. The work term (0.945× / 1.206× /
-   1.454× across the caps) is therefore *not* purely a path property, and any fix that equalises
+   1.454× across the caps) is therefore *not* purely a path property, and any fix that equalizes
    the seeds will move it.
 2. **It is fragile in a way nothing declares.** Adding a single `random` call anywhere on either
    path — logging, a retry, a shuffle — silently re-seeds every candidate in every subsequent
@@ -428,7 +428,7 @@ Both arms run at cap 4 on one cell with the candidate-seed fix of §4.2 applied,
 
 **Per-call cost is 0.944 — the CLI's workers are, if anything, marginally faster per call.** The
 1.056× CPU difference is more than accounted for by 1.119× more *calls*. No function in the top 16
-by time shows a CLI penalty that survives normalisation; even `torch.rand` is 0.899×.
+by time shows a CLI penalty that survives normalization; even `torch.rand` is 0.899×.
 
 And the same runs, compared like-for-like (both profiled):
 
@@ -452,11 +452,11 @@ cProfile cannot see it and its overhead suppresses it, which rules out the whole
 explanation this pass was built to test — and rules out cProfile as the instrument for the next
 one. A sampling profiler (`py-spy`, not currently installed) or hardware counters would be needed,
 because what is left is native execution time and wall-clock effects — BLAS internals, allocator
-behaviour, memory locality, scheduling — that a deterministic Python profiler neither instruments
+behavior, memory locality, scheduling — that a deterministic Python profiler neither instruments
 nor preserves.
 
 > **n=1 per arm**, and the two legs still did different work (13,140 vs 11,310 epochs) despite the
-> seed fix, because cascor#532 remains. The per-call figure is robust to that — it is normalised —
+> seed fix, because cascor#532 remains. The per-call figure is robust to that — it is normalized —
 > but the wall figures in the second table are single runs.
 
 ### 4.3c What the profile *did* find: logging dominates worker CPU
@@ -473,7 +473,7 @@ Not what this pass was looking for, and worth more than what it was:
 
 `inspect`-based caller resolution and its `hasattr` / `ismodule` scanning account for roughly
 **two thirds of profiled worker CPU**, and `getmodule` alone for about a third. Call *counts* are
-not a cProfile artefact — cProfile inflates time, not call counts — so **1.46 billion `hasattr`
+not a cProfile artifact — cProfile inflates time, not call counts — so **1.46 billion `hasattr`
 calls across 32 candidate trainings** is a real figure.
 
 This is the custom `Logger` resolving each record's caller by walking the stack. It is equal on both
@@ -500,7 +500,7 @@ Self time by frame:
 The candidate-training loop — the hottest code in the system — spends roughly **four fifths of its
 CPU deciding which module each log record came from**, and under 2% in `libc` / `torch` frames.
 
-This is not a profiler artefact. It reproduces the cProfile pass's independent finding (§4.3c,
+This is not a profiler artifact. It reproduces the cProfile pass's independent finding (§4.3c,
 `inspect` ≈ two thirds of profiled CPU, 1.46 × 10⁹ `hasattr` calls) using a *sampling native*
 profiler with entirely different distortion characteristics.
 
@@ -564,7 +564,7 @@ not the allocator, not scheduling. It is `inspect.getmodule`.
 
 #### Why `getmodule` is slower on one path
 
-> **Correction (owner review).** An earlier version of this section said the workers are "forked, so
+> **Correction (Overtoad review).** An earlier version of this section said the workers are "forked, so
 > each inherits its parent's `sys.modules` wholesale". **That is wrong.** Candidate workers are
 > created from a **forkserver**, verified in source:
 > `_PROJECT_MODEL_CANDIDATE_TRAINING_CONTEXT = "forkserver"`

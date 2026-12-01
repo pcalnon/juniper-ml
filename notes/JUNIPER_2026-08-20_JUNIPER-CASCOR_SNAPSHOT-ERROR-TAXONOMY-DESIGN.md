@@ -8,7 +8,7 @@
 **Last Updated**: 2026-08-20
 
 **Status**: DESIGN — **not implemented**. Nothing in juniper-cascor was modified in producing this
-document. The owner asked (2026-08-19) that D-B be *discussed before implementing*; this is that
+document. The Overtoad asked (2026-08-19) that D-B be *discussed before implementing*; this is that
 discussion, written down so the decision has facts rather than recollection.
 
 **Line numbers are against juniper-cascor `4bec1be`** (`origin/main`, 2026-08-20 — the tip after
@@ -44,7 +44,7 @@ has none, for a reason that matters to the design (§6).
 > only to `load_network` would change nothing. Both claims are false, and inverted.**
 
 The claim appears in juniper-ml#1144, juniper-ml#1164, the snapshot-lifecycle design of record
-(§4.2), and the perf-lane prioritisation note. It originated in a `grep` truncated by `head -12`.
+(§4.2), and the perf-lane prioritization note. It originated in a `grep` truncated by `head -12`.
 
 Re-derived here, untruncated, against `4bec1be`:
 
@@ -132,7 +132,7 @@ but it is a separate surface (the verify/CLI path, not the four verbs).
 
 ## 5. Design options for the wire contract
 
-The classification is the real work; the status code is a judgement call. Four candidates:
+The classification is the real work; the status code is a judgment call. Four candidates:
 
 | Option | For | Against |
 |---|---|---|
@@ -162,7 +162,7 @@ So `start_replay` has no channel for a reason at all. Any implementation must ei
    inconsistent across four sibling verbs, which is its own trap for the next reader.
 
 This choice, not the status code, is what decides the size of the change. **It is the main thing
-worth an owner decision.**
+worth an Overtoad decision.**
 
 ---
 
@@ -212,14 +212,14 @@ husk is available to validate that the classification matches reality.
 - **Not** a repair or recovery path for corrupt snapshots. This change makes the failure *legible*;
   it does not attempt to salvage anything.
 - **Not** a retention or deletion policy. That remains gated on the §6.2 index (S-2).
-- **Not** a change to `_validate_shapes`' warn-and-continue behaviour (§3, collapse 1, last row).
+- **Not** a change to `_validate_shapes`' warn-and-continue behavior (§3, collapse 1, last row).
   That is a real defect in its own right — a shape-broken network is installed on the live
   lifecycle — but it is a *different* failure mode from D-B and deserves its own decision rather
   than being smuggled in here.
 
 ---
 
-## 10. Open questions for the owner
+## 10. Open questions for the Overtoad
 
 1. **§6 — converge `start_replay` onto `_snapshot_result`, or leave replay fused?** This decides
    whether the change is small-and-inconsistent or larger-and-uniform. *(Recommend: converge —
@@ -237,7 +237,7 @@ husk is available to validate that the classification matches reality.
 ## 11. Provenance
 
 - Supersedes the `load_network` claim in the snapshot-lifecycle design of record §4.2 and in the
-  perf-lane prioritisation note. Both still carry the false version (§2); correcting them is a
+  perf-lane prioritization note. Both still carry the false version (§2); correcting them is a
   separate documentation change, not folded in here.
 - Companion to [`JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_SNAPSHOT-LIFECYCLE-MANAGEMENT-DESIGN.md`](JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_SNAPSHOT-LIFECYCLE-MANAGEMENT-DESIGN.md)
   (§9's open-questions table, where D-B is recorded).

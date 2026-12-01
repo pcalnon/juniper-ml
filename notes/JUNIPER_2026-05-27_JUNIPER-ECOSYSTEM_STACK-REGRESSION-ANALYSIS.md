@@ -128,7 +128,7 @@ The control supervisor is the canonical realtime channel for:
 
 - training-status events (epoch / phase / FSM transitions)
 - candidate-pool snapshot pushes
-- dataset-swap acknowledgements
+- dataset-swap acknowledgments
 - network-mutation broadcasts
 
 Without it, the canopy dashboard backend never receives the post-action echo for save / generate / launch button clicks, so the UI either (a) stays in "pending" forever, (b) flips to error after a UI-side timeout, or (c) reverts the form to its pre-click state. From the user's perspective: "I clicked save and nothing happened" → "I can't save dataset changes". Same story for generate and launch.

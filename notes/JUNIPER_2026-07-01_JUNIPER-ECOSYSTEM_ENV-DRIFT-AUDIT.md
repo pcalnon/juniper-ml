@@ -42,7 +42,7 @@ Editable-install drift is swept across **all** non-deprecated `Juniper*` conda e
 |---|------|----------------|
 | C1 | No `BELOW_FLOOR` in any (env, repo) pair | `env_floor_drift_check.py` reports `BELOW_FLOOR: 0` and exits 0 for every pair |
 | C2 | No meaningful `MISSING` | Any `MISSING` is triaged: an optional-extra miss is benign; a **core** `[project].dependencies` miss is a finding |
-| C3 | `--strict` behaviour recorded | For each pair, note whether `MISSING` flips the plain exit 0 → exit 1 under `--strict` |
+| C3 | `--strict` behavior recorded | For each pair, note whether `MISSING` flips the plain exit 0 → exit 1 under `--strict` |
 | C4 | No `ORPHANED` editable install | `editable_install_drift_check.py` reports `ORPHANED: 0` and exits 0 |
 | C5 | `WORKTREE_PINNED` editables noted | Soft/latent warnings recorded with their canonical re-point target |
 | C6 | Every target repo + env present | Absent repo/env is recorded as a finding, not a crash |
@@ -128,7 +128,7 @@ core that "Provides the top-level `candidate_unit` import" the worker executes. 
 - **Remediation**: install the package into the env —
   `/opt/miniforge3/envs/JuniperCascor1/bin/python -m pip install "juniper-cascor-model>=0.1.0"` (or reinstall
   from the worker's `requirements.lock`). If `juniper-cascor-model` 0.1.0 is not yet on PyPI or the worker is
-  intentionally not run from this env, the owner should confirm that expectation instead of installing.
+  intentionally not run from this env, the Overtoad should confirm that expectation instead of installing.
 - **Escalation note**: escalate to **high** if (a) the worker is actively executed from `JuniperCascor1`
   **and** (b) `candidate_unit` cannot be resolved from another on-`sys.path` source. Neither is verifiable
   read-only (see §8).
@@ -200,7 +200,7 @@ By severity: high **0**, medium **2**, low **1**.
 
 ## 7. Remediation checklist
 
-Owner-driven follow-up (this audit changed nothing). All commands are for the **host**, not CI:
+The Overtoad-driven follow-up (this audit changed nothing). All commands are for the **host**, not CI:
 
 - [ ] **S1-F1** — decide intent for `juniper-cascor-model` in `JuniperCascor1`: either
       `/opt/miniforge3/envs/JuniperCascor1/bin/python -m pip install "juniper-cascor-model>=0.1.0"`
@@ -257,7 +257,7 @@ Owner-driven follow-up (this audit changed nothing). All commands are for the **
 - **Complement (not exercised here)**: **E-8** is the *prevention* half — a boot-time self-check that fails
   loud when installed `juniper-*` wheels are below the app's own floors. Per the enhancement plan (`:167`,
   `:212-213`) and the task brief, E-8's runtime boot check now lives in `juniper-service-core` (0.4.0) +
-  canopy. That runtime behaviour was **not** independently verified in this audit — S-1 is detection via E-2,
+  canopy. That runtime behavior was **not** independently verified in this audit — S-1 is detection via E-2,
   and E-8 verification is out of scope; it is cited as context, not as a verified finding.
 - **Snapshot semantics**: this is a **point-in-time** reading of the live host environments at head SHA
   `6812da07090e2fc1cc83cb1576d565ccb9717467` on 2026-07-01. Environments mutate under normal dev; re-run the

@@ -49,7 +49,7 @@ baseline document's *headline* figure (170,137) is bytes; its *per-section* tabl
 exactly on a character basis. This matters only because the shipped check compares
 `s.content.length`, a JS string length (mechanism fact base §1), so the number the CLI
 actually sees is 168,317. **No conclusion changes**: 168,317 is 4.21× the 40,000 floor
-rather than 4.25×. Every table in this document is in **characters**, labelled.
+rather than 4.25×. Every table in this document is in **characters**, labeled.
 
 ### 1.2 The two measures used, and what each cannot see
 
@@ -272,7 +272,7 @@ see §10.
  17- 40    ## Where To Look                        ~14 table rows      <- the navigational core (new)
  41- 58    ## Build, Test, Publish                 ~14 lines
  59- 86    ## Repository Layout                    18 dir nodes + fence (pinned: tests/test_agents_md_tree_drift.py)
- 87-112    ## Standing Rules                       ~22 lines           <- agent behaviour, ungated
+ 87-112    ## Standing Rules                       ~22 lines           <- agent behavior, ungated
 113-135    ## Traps With No Gate                   ~20 lines           <- resident lore (new)
 136-150    ## Conventions                          ~13 lines
 151-161    ## Worktree Procedures                  ~9 lines  (pointer)
@@ -336,7 +336,7 @@ requires only that each tracked, non-hidden top-level directory appears as a
 ### 4.5 `## Standing Rules` and `## Traps With No Gate`
 
 The two resident sections, governed by §5. `## Standing Rules` holds the ungated
-agent-behaviour rules that already exist in the file (script placement, worktrees, handoff,
+agent-behavior rules that already exist in the file (script placement, worktrees, handoff,
 notes naming, PR conventions summary). `## Traps With No Gate` holds one-line hazards, each
 annotated with *why it is resident* — see §5.3 for the list, including four that do **not
 exist in the file today** and which the prune therefore *adds*.
@@ -345,7 +345,7 @@ exist in the file today** and which the prune therefore *adds*.
 
 ## 5. The residency decision rule
 
-This is the load-bearing judgement of the whole proposal, so it is a rule, not a taste.
+This is the load-bearing judgment of the whole proposal, so it is a rule, not a taste.
 
 ### 5.1 The rule
 
@@ -370,9 +370,9 @@ A line stays resident in `AGENTS.md` **iff all three hold**:
 | Lore | Q1 | Q2 | Q3 | Verdict |
 |---|---|---|---|---|
 | Reaper live-experiment protection, checked **before** the orphan predicate (`AGENTS.md:408–412`) | component | **enforced** — `util/reap_pytest_orphans.bash:91,102,107–110,194`; pinned by `tests/test_reap_pytest_orphans.py:323 TestLiveExperimentProtection` | irreversible | **RELOCATE** |
-| `tr -d -- '-_'` needs the `--`, or both sides normalise to empty and the mismatch check passes vacuously (`AGENTS.md:483`) | component | **enforced** — `util/assert_release_tag.bash:124`; pinned by `tests/test_assert_release_tag.py:121` (**but see §2.4 #6 — the pin does not run in CI**) | irreversible | **RELOCATE**, *conditional on wiring the test into CI* |
+| `tr -d -- '-_'` needs the `--`, or both sides normalize to empty and the mismatch check passes vacuously (`AGENTS.md:483`) | component | **enforced** — `util/assert_release_tag.bash:124`; pinned by `tests/test_assert_release_tag.py:121` (**but see §2.4 #6 — the pin does not run in CI**) | irreversible | **RELOCATE**, *conditional on wiring the test into CI* |
 | CR-024 body limit, auth-before-rate-limit, 429 header passthrough (`AGENTS.md:168–170`) | component | enforced in `juniper-service-core` + its tests | expensive | **RELOCATE** — `docs/REFERENCE.md` § juniper-service-core is already the declared operator surface (`AGENTS.md:178`) |
-| `max_epochs` without `output_epochs` runs 10,000 per later pass on the service (`AGENTS.md:576`) | component config | **warned, not enforced** — `load_config` emits a `validation_warning` and never raises; pinned by `tests/test_run_experiment.py:528` | expensive (a burned GPU campaign) | **SPLIT** — mechanism relocates; a one-line trap stays resident. This is the rule's genuine grey zone: a non-fatal warning is not a gate. |
+| `max_epochs` without `output_epochs` runs 10,000 per later pass on the service (`AGENTS.md:576`) | component config | **warned, not enforced** — `load_config` emits a `validation_warning` and never raises; pinned by `tests/test_run_experiment.py:528` | expensive (a burned GPU campaign) | **SPLIT** — mechanism relocates; a one-line trap stays resident. This is the rule's genuine gray zone: a non-fatal warning is not a gate. |
 | `/tmp/` is never the home of a script source file (`AGENTS.md:904–918`) | **agent** | **ungated** — no hook in `.pre-commit-config.yaml`, no test | irreversible (`phase4_consolidate.py` is gone) | **RESIDENT** |
 | Never `grep` `id_assignments.yaml` for content — briefs are truncated (`AGENTS.md:940`) | **agent** | **ungated** | silently wrong | **RESIDENT** |
 | Worktree isolation for all feature/bugfix work | **agent** | ungated | expensive | **RESIDENT** — one copy (§11.2) |
@@ -404,12 +404,12 @@ rules.
     are **not** `JUNIPER_CASCOR_*` (plant/chop).
 11. **[NEW]** A large markdown deletion trips `juniper-docs-additions-check` — token-diff
     before waiving; restore, do not waive. *Grounded in `40230d2` "restore three
-    owner-decision blocks dropped by 76e4513 (#1165)".*
+    Overtoad-decision blocks dropped by 76e4513 (#1165)".*
 12. `notes/` filenames follow `JUNIPER_<DATE>_JUNIPER-<REPO>_<PHRASE>.md`.
-13. **[NEW, owner decision]** Deployment / PyPI environment approvals are the owner's;
+13. **[NEW, Overtoad decision]** Deployment / PyPI environment approvals are the Overtoad's;
     never approve one. *Asserted from operating practice, not from a repo artifact — the
-    owner should confirm or strike it.*
-14. **[NEW, owner decision]** Merge only on the owner's explicit per-PR approval. *Same
+    Overtoad should confirm or strike it.*
+14. **[NEW, Overtoad decision]** Merge only on the Overtoad's explicit per-PR approval. *Same
     caveat as 13.*
 
 Entries 1–2 and 6–10, 12 exist in the file today; 3, 11, 13, 14 are additions; 4 and 5
@@ -441,7 +441,7 @@ Six weeks later a fleet triage misreads a verdict. The loss is silent and undate
 
 **Guardrails.**
 - **G1 — relocation-completeness gate** (new, `tests/test_agents_md_relocation.py`,
-  modelled on `tests/test_ci_tools_drift.py`): for the prune PR, every backticked token
+  modeled on `tests/test_ci_tools_drift.py`): for the prune PR, every backticked token
   removed from `AGENTS.md` must resolve somewhere in the repo at HEAD. My Measure-B run is
   the prototype (96% before any relocation; the target is 100% with a small, reviewed
   allowlist for tokenizer artifacts).
@@ -493,7 +493,7 @@ and it is bounded and enumerated (§2.5): 11,443 characters into six new
 template. Writing 11,443 characters into `docs/REFERENCE.md` is under two days of its
 observed growth. Every destination file already exists.
 
-**Weaknesses.** (i) It is the only labour-intensive element — the six sections need a
+**Weaknesses.** (i) It is the only labor-intensive element — the six sections need a
 human or a careful agent, not a copy-paste, and `util/assert_release_tag.bash`'s entry is
 **factually wrong today** (§2.4 #1), so relocation there means *re-deriving from source*.
 (ii) Measure B's 60–100% recovery figures describe nouns, not reasoning: the `wait_for_checks`
@@ -501,7 +501,7 @@ entry's insight that `stalled` means "further polling cannot change the answer" 
 paraphrase, and paraphrase does not show up in a token match.
 
 **Risks.** *Concrete scenario:* the migration ships the deletions in Phase 2 and the six
-`docs/REFERENCE.md` sections slip to Phase 3, which is deprioritised. For a fortnight the
+`docs/REFERENCE.md` sections slip to Phase 3, which is deprioritized. For a fortnight the
 only record of the `open_signed_pr.py` dup-guard and `expectedHeadOid` pinning is the
 module docstring — adequate — but the `assert_release_tag.bash` contract exists **nowhere
 correct**, since the `AGENTS.md` copy was deleted and it was wrong anyway.
@@ -548,7 +548,7 @@ direction.
 
 ### E5 — The residency decision rule (§5)
 
-**Strengths.** Converts the hardest judgement in the proposal into three answerable
+**Strengths.** Converts the hardest judgment in the proposal into three answerable
 questions, each checkable against the repo. Every verdict in §5.2 cites the enforcing code
 and its pin, so a reviewer can audit the rule rather than trust it. It also *surfaces* four
 rules that do not exist today (§5.3), so the prune improves the rule set while shrinking
@@ -558,7 +558,7 @@ the file.
 can be false while the file asserts otherwise. The rule is only as good as the claim
 "a gate enforces this", and this repo has at least one gate that does not run. (ii) Q3's
 "silently wrong counts as irreversible" is broad enough to readmit a great deal if applied
-loosely. (iii) The `max_epochs` row shows a real grey zone: a non-fatal warning is neither
+loosely. (iii) The `max_epochs` row shows a real gray zone: a non-fatal warning is neither
 a gate nor nothing.
 
 **Risks.** *Concrete scenario:* a session relocates a contract under Q2, citing a test
@@ -607,7 +607,7 @@ satisfied by an edit that appends 500 lines** (baseline §6).
 **Guardrails.**
 - **G14 — the constant carries a required-justification comment**, mirroring
   `EXPECTED_EXTRAS` in `tests/test_pyproject_extras.py:141`, and `.github/CODEOWNERS`
-  (@pcalnon, all files) puts every raise in front of the owner.
+  (@pcalnon, all files) puts every raise in front of the Overtoad.
 - **G15 — a raise must cite the relocation it could not make.** Encode it: the gate reads
   a `# BUDGET-RAISE:` justification line and fails if it is absent or unchanged from the
   previous raise. Crude, but it converts a silent bump into a visible admission.
@@ -678,7 +678,7 @@ That distinction is the whole design:
 An agent about to run `util/reap_pytest_orphans.bash` will find the reaper row in
 `## Where To Look` — it *knows* it is reaping. An agent that would blithely author a
 script in `/tmp/` does not know the hazard exists, which is exactly why rule 1 of §5.3
-stays resident. §5's three questions are the operationalisation of this sentence.
+stays resident. §5's three questions are the operationalization of this sentence.
 
 ### 7.5 The residual exposure, named
 
@@ -697,7 +697,7 @@ In descending order of reliability, with what this repo can supply:
    irrelevant. This repo already prefers this: 88 test files, four of them dedicated to
    `AGENTS.md` alone.
 2. **A path-scoped `.claude/rules/` file** (mechanism fact base §4b) — fires when Claude
-   *reads a matching file*, not on agent judgement. Mechanically reliable and lazy.
+   *reads a matching file*, not on agent judgment. Mechanically reliable and lazy.
    **Naming it honestly: adopting this is borrowing a different proposal's lever.** This
    proposal does not require it; §13 Phase 5 offers it as an optional de-risking layer for
    the handful of component hazards that survive §7.5, and it should be adopted only if
@@ -718,7 +718,7 @@ returns the file to the state that produced §2.4's six defects.
 ## 8. Regression risk: what stops a future session re-adding what was pruned
 
 The pruned content will look **missing** to the next agent that needs it, and this repo
-merges ~1.3 PRs/day into this file. Four defences, weakest to strongest:
+merges ~1.3 PRs/day into this file. Four defenses, weakest to strongest:
 
 1. **Tombstones (weakest, cheapest).** A block-level HTML comment where a section was,
    naming the destination — `<!-- moved: per-utility contracts -> docs/REFERENCE.md -->`.
@@ -730,14 +730,14 @@ merges ~1.3 PRs/day into this file. Four defences, weakest to strongest:
    catch-all row matters.
 3. **Convention redirect (G17).** PR template + the three `.claude/agents/*.md` prompts.
    Cheap, advisory, and — per mechanism fact base §6 — *not* enforcement.
-4. **The shape and size gates (only real defence).** A re-add fails CI. The shape gate is
+4. **The shape and size gates (only real defense).** A re-add fails CI. The shape gate is
    the specific answer to re-accretion: the observed mechanism is nested sub-bullets under
    existing entries (156 of them, 26% of the file), and a gate that forbids depth-2 nesting
    blocks that mechanism directly, regardless of the total.
 
-**Honest limit.** None of this stops the owner, and none stops a PR that edits the gate in
+**Honest limit.** None of this stops the Overtoad, and none stops a PR that edits the gate in
 the same change. `.github/CODEOWNERS` puts every such PR in front of @pcalnon, which is a
-review control, not a mechanism. If the owner wants a mechanism, it is a `PreToolUse` hook
+review control, not a mechanism. If the Overtoad wants a mechanism, it is a `PreToolUse` hook
 (mechanism fact base §6) — and note that this repo currently has **no active
 `.claude/settings.json`** at all (mechanism fact base §8b), so there is nowhere for a hook
 to be configured until one is created (§11.2).
@@ -836,7 +836,7 @@ It should get to roughly 145,000 characters without an argument.
 3. **It cannot know this repository's enforcement map.** Q2 of the residency rule requires
    knowing that `tests/test_reap_pytest_orphans.py:323` pins the reaper's protection and is
    wired into `ci.yml` — and that `tests/test_assert_release_tag.py` is **not**. No generic
-   trim proposer has that; a proposal that outsourced the judgement to it would relocate
+   trim proposer has that; a proposal that outsourced the judgment to it would relocate
    the one contract whose pin does not run.
 
 Operationally: `/doctor` is TUI-only (mechanism fact base §8b — no CLI subcommand reports
@@ -852,7 +852,7 @@ like any other change.
 Mechanism fact base §4d: *"Block-level HTML comments are stripped before injection —
 maintainer notes cost nothing."* Two uses:
 
-1. **Tombstones** (§8 defence 1) — one comment per pruned section naming its destination.
+1. **Tombstones** (§8 defense 1) — one comment per pruned section naming its destination.
 2. **The budget-raise justification** required by G15.
 
 **If this fact goes the other way** — i.e. the strip is verified for the `MEMORY.md`
@@ -888,7 +888,7 @@ types. Excluding the parent would save 11,016 bytes.
 
 **Recommendation: do it, but only after inlining what it carries — and not in Phase 1.**
 
-- **In favour.** It is the documented answer to an over-broad ancestor file; the parent's
+- **In favor.** It is the documented answer to an over-broad ancestor file; the parent's
   load-bearing facts are already downstream (`docs/REFERENCE.md:130 § Service Ports`,
   `:1843 § Environment Variables`), and the rest of the parent (repo table, dependency
   graph, conda envs) compresses to ~15 lines in `## Ecosystem Context`. Net ≈ −9,800.
@@ -966,7 +966,7 @@ Arithmetic: rows 1–15 remove 156,318; rows 16–17 add back 4,300; net **152,0
 | **RELOCATED** → module docstrings / `--help` / existing sections | **4,417** | §2.5 |
 | **RELOCATED** → `notes/`, `.github/pull_request_template.md`, `docs/QUICK_START.md` | **6,311** | 3,091 publishing + 2,042 PR conventions + 584 conventions + 402 install matrix + 192 SOPS |
 | **Condensed in place** | **241** | header / purpose |
-| *subtotal leaving the three big sections and their neighbours* | *157,718* | |
+| *subtotal leaving the three big sections and their neighbors* | *157,718* | |
 | *less: retained in `AGENTS.md` as `## Where To Look` rows* | *−1,400* | |
 | *less: net new resident sections* | *−4,300* | `## Where To Look` 2,000 + `## Traps With No Gate` 2,300 |
 | **NET REMOVED** | **152,018** | |
@@ -1094,7 +1094,7 @@ ratcheted down as each repo is pruned. **The gates port; the prune does not** �
 | `juniper-docs-additions-check` (`ci.yml:877`, `main-verify.yml:196`) | the deletion is seen, reviewed, and justified rather than silent |
 | G12 mirror lint (new) | every `tests/*.py` is actually wired into a workflow |
 
-### 14.2 Behavioural — the soak that actually answers §7
+### 14.2 Behavioral — the soak that actually answers §7
 
 Mechanical gates prove the bytes moved. They cannot prove an agent still finds them. Before
 Phase 6, run a soak:
@@ -1102,7 +1102,7 @@ Phase 6, run a soak:
 - **Population:** the next N ≥ 20 real component-touching tasks (not synthetic prompts).
 - **Metric:** did the session open the relocated destination (`docs/REFERENCE.md` section,
   test docstring, `ci.yml`) before editing the component? Observable in the transcript.
-- **Pass bar (owner to set):** suggested ≥ 80%, with **zero** incidents in which a session
+- **Pass bar (Overtoad to set):** suggested ≥ 80%, with **zero** incidents in which a session
   contradicted a relocated contract.
 - **On failure:** apply §7.7's ladder — row, then gate, then path-scoped rule. Do not
   re-inline.
@@ -1118,7 +1118,7 @@ anecdotes.
 §8b) — a manual before/after screenshot is the cheapest confirmation that the saving is
 real, and the only way to confirm §11.2's `claudeMdExcludes` actually applies. Re-run
 `util/ad-hoc/2026-08-18_agents_md_growth_curve.bash` monthly: if the post-prune slope
-approaches 2,000 B/day, the redirect has failed and E6's weakness (i) has materialised.
+approaches 2,000 B/day, the redirect has failed and E6's weakness (i) has materialized.
 
 ---
 
@@ -1191,15 +1191,15 @@ proposal, because it is the only one of the two problems where content is being 
 
 ---
 
-## 17. Open questions and owner decisions
+## 17. Open questions and Overtoad decisions
 
-| # | Question | Why it is the owner's |
+| # | Question | Why it is the Overtoad's |
 |---|---|---|
 | OQ-1 | Gate constants: **200 lines / 18,000 characters**? A tighter 150/14,000 forces more relocation but risks an unreadable core. | Sets how much friction the team accepts. |
 | OQ-2 | Should the shape gate forbid `#NNN` issue citations outright, or only depth-2 nesting? Issue numbers are dense provenance, and this repo values them. | A convention call, not a technical one. |
 | OQ-3 | Adopt `claudeMdExcludes` for the parent (§11.2), accepting fleet inconsistency and the unverified `Rzr` predicate — or prune the parent in place as a cross-repo change? | Cross-repo consequence. |
 | OQ-4 | Should Phase 5's `.claude/rules/` layer be adopted pre-emptively, or only on soak failure? Pre-emptive adoption reduces §7 risk and dilutes this proposal's thesis. | Whether purity or safety wins. |
-| OQ-5 | Confirm or strike resident rules 13 and 14 (deployment approvals; merge only on explicit approval). I asserted them from operating practice, not from a repo artifact. | Only the owner knows the policy. |
+| OQ-5 | Confirm or strike resident rules 13 and 14 (deployment approvals; merge only on explicit approval). I asserted them from operating practice, not from a repo artifact. | Only the Overtoad knows the policy. |
 | OQ-6 | Soak pass bar (§14.2): is ≥80% pointer-follow acceptable, and what is the rollback trigger? | Defines success. |
 | OQ-7 | §2.4 #6 — `tests/test_assert_release_tag.py` runs in no workflow. Fix now as a standalone PR, or fold into Phase 0? | Priority against live publish risk. |
 
@@ -1211,7 +1211,7 @@ proposal, because it is the only one of the two problems where content is being 
 |---|---|---|---|---|
 | R1 | A relocated component hazard is never read; a session repeats a known failure | **Medium** | High | G1 relocation gate; §5 residency rule; §14.2 soak; §7.7 ladder |
 | R2 | The prune is undone in ~2 months by the observed accretion rate | **High** without E6 | High | Size + shape gates (E6); G14/G15/G16 |
-| R3 | The size ceiling is raised instead of honoured | **Medium** | High | G14 justification comment; G15 `BUDGET-RAISE:` requirement; CODEOWNERS review |
+| R3 | The size ceiling is raised instead of honored | **Medium** | High | G14 justification comment; G15 `BUDGET-RAISE:` requirement; CODEOWNERS review |
 | R4 | Phase 3 deletes content whose Phase 2 destination has not landed | Low | **High** | G7 ordering rule; G8 makes it mechanical; phases are independently revertible |
 | R5 | `juniper-docs-additions-check` waived without evidence, hiding real loss | **Medium** | High | G3 token diff mandatory in the PR body; the `#1165` / `40230d2` precedent |
 | R6 | A Q2 relocation cites a gate that does not run (the §2.4 #6 shape) | **Medium** | High | G12 mirror lint, shipped in Phase 0 |
@@ -1222,7 +1222,7 @@ proposal, because it is the only one of the two problems where content is being 
 
 ---
 
-## 19. Summary judgement
+## 19. Summary judgment
 
 **What this proposal is strong at.** The overlap is real, large, and measured: 71% of
 `### Utilities` bytes have a `docs/REFERENCE.md` section on the same subject; 96% of the
@@ -1235,7 +1235,7 @@ relocation obligation is bounded at 22,171 characters, of which 11,443 is under 
 `docs/REFERENCE.md`'s normal growth.
 
 **What it is weak at, without qualification.** It converts free knowledge into a tool call
-whose follow rate I cannot measure and no published benchmark reports. Its best defence —
+whose follow rate I cannot measure and no published benchmark reports. Its best defense —
 "pointers for subjects, resident text for hazards" — is a design principle, not a
 mechanism, and the file's own history is evidence *against* it: 33 authors wrote a pointer
 and then wrote the summary anyway. And the prune addresses the level while the problem is

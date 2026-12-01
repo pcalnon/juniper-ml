@@ -19,7 +19,7 @@ changed after the last run.
 - **ML-2 tested presence under a name that claims versions.** Its `want` table held versions that
   nothing compared. It also gated on `juniper-ml` alone, so a `[servers]` venv FAILed it rather than
   SKIPping. It now compares every version and gates on the client distributions.
-- **ML-3 is new:** the `[servers]` floors that 0.10.0 raised, stated as behaviour. `juniper-data` is at
+- **ML-3 is new:** the `[servers]` floors that 0.10.0 raised, stated as behavior. `juniper-data` is at
   or above 0.15.0, `juniper-canopy` at or above 0.8.1 and `juniper-cascor` at or above 0.11.0, and the
   installed `equities` / `equities_seq` generators are at or above 5.0.0. That makes 39 checks. The
   script held 38 when it was added (#1972, its only prior commit), although the predecessor handoff

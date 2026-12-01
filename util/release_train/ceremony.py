@@ -4,7 +4,7 @@
 Consumes the release-manifest JSON emitted by ``detect.py`` and, for every package the detector
 classified ``BUMPED_NOT_RELEASED`` (``declared > released``; no Release cut yet -- plan S5.1), runs the
 **automated ceremony**: the middle arc R6 automates without ever touching a gate (plan S5.3). The
-version bump that *made* the package ``BUMPED_NOT_RELEASED`` already rode the owner-approved proposal PR
+version bump that *made* the package ``BUMPED_NOT_RELEASED`` already rode the Overtoad-approved proposal PR
 (Gate 1), and the PyPI deploy at the very end still waits at the ``pypi`` environment gate (Gate 2). The
 ceremony only automates the middle: notes authoring + central archival, the exempt archive PR, the
 Release cut, and TestPyPI verification -- **never** a version bump without approval and **never** a PyPI
@@ -23,9 +23,9 @@ coincide, so the split is a no-op and behaviour is byte-identical to Phase 3:
      deduplicated GitHub-issue payload (title keyed on ``pypi_name`` + reason); a halt never blocks the
      other packages. Checked: target ``main`` CI green; the ``declared >= released`` re-check against
      live PyPI truth; a non-empty ``CHANGELOG [<version>]`` section to source the notes; (during the
-     monitor) TestPyPI install-verify success before Gate 2. If the ``gh issue`` API itself fails when
+     monitor) a green build job and TestPyPI job before Gate 2. If the ``gh issue`` API itself fails when
      filing that dedup issue -- most plausibly the cross-repo GitHub App token lacking the **Issues**
-     permission (the owner may grant it later; plan S11 failure-issues) -- the upsert **degrades
+     permission (the Overtoad may grant it later; plan S11 failure-issues) -- the upsert **degrades
      gracefully**: a loud operator log line + a step-summary-visible ``halt_issue_failed`` flag, NEVER a
      crash. The package stays HALTED and the run's step summary + Slack still surface it; the R7 ``gh``
      surface is unchanged (the degrade wraps the same ``upsert_halt_issue`` seam member).
@@ -36,10 +36,10 @@ coincide, so the split is a no-op and behaviour is byte-identical to Phase 3:
      a ``createCommitOnBranch`` GraphQL mutation), so the commit is **GitHub-signed / Verified** and the
      exempt PR satisfies the juniper-ml ruleset's ``required_signatures`` rule -- which is what makes the
      auto-merge (step 4) truly hands-free. A plain runner-side ``git commit`` is unsigned and left the
-     armed auto-merge BLOCKED behind that rule despite all checks green (2026-07-23 ml#707, owner
+     armed auto-merge BLOCKED behind that rule despite all checks green (2026-07-23 ml#707, Overtoad
      admin-bypass one-click); the API commit removes that block with zero security-posture change.
   4. **Auto-merge** -- enable ``gh pr merge --auto --squash`` on it; if the repo has ``allow_auto_merge``
-     off (step 3.3 has not landed yet) enabling **degrades gracefully** to the owner one-click merge,
+     off (step 3.3 has not landed yet) enabling **degrades gracefully** to the Overtoad one-click merge,
      it is NOT a halt.
   5. **Cut the Release** -- ``gh release create <tag> --latest|--latest=false --notes-file <archive>``.
      ``--latest`` only for the package whose registry entry says ``latest: true`` -- one per repo, the
@@ -53,7 +53,9 @@ coincide, so the split is a no-op and behaviour is byte-identical to Phase 3:
      one tree. The extract under ``--ecosystem-root`` must be of that same commit.
   6. **Monitor** -- watch the triggered publish run; the run legitimately parks at the ``pypi``
      environment gate: that terminal state ``PENDING_PYPI_APPROVAL`` **is success for the train** (plan
-     S5.1 terminal-healthy). A TestPyPI-verify failure before Gate 2 is a HALT.
+     S5.1 terminal-healthy). A build or TestPyPI failure before Gate 2 is a HALT. The run read is the
+     PyPI publisher's (never the image publisher's run on the same Release): of its release run and its
+     dispatches from the tag, such as the republish job, an unfinished one, else the latest-started one.
 
 **R7 hard invariant (plan S9.3), enforced in code AND asserted by the tests:** the ``gh`` surface the
 ceremony's write identity may touch is exactly {``pr create``, ``pr merge --auto``, ``release create``,
@@ -88,7 +90,7 @@ later workflow step and is **never** run against the real repo in this change. `
 pre-commit-lint-gated, so that unittest IS the gate (the ``env_floor_drift_check`` precedent, shared with
 ``detect.py`` / ``propose.py``).
 
-Exit codes: 0 clean run (no halts), 1 at least one package HALTED (owner attention -- an issue was
+Exit codes: 0 clean run (no halts), 1 at least one package HALTED (Overtoad attention -- an issue was
 filed/updated), 2 invocation error (bad manifest / empty registry / unknown ``--package``).
 
 Project: juniper-ml
@@ -137,7 +139,7 @@ CEREMONIAL = "BUMPED_NOT_RELEASED"
 WRITABLE_REPO = os.environ.get("JUNIPER_RELEASE_TRAIN_WRITABLE_REPO", detect.META_REPO)
 
 # Monitor bounds (plan S8 TestPyPI gate -> the ``pypi`` env-gate; §12 step 3.2). The publish workflow
-# builds + verifies on TestPyPI before its ``pypi``-environment deploy job parks at the owner-gated
+# builds + verifies on TestPyPI before its ``pypi``-environment deploy job parks at the Overtoad-gated
 # approval, at which point the run's top-level GitHub status becomes ``waiting`` (verified: ``waiting`` is
 # a documented workflow-run status and ``gh run view --json status`` is a raw passthrough of that REST
 # field). The monitor polls for a BOUNDED wall clock at a short fixed interval so it actually observes
@@ -154,7 +156,7 @@ class SeamViolation(RuntimeError):
 
 
 # The EXACT mutating ``gh`` surface the ceremony's write identity may use (plan S9.3 / R7). Nothing here
-# mutates a deployment environment or a reviewer; the PyPI deploy stays owner-gated at the ``pypi`` env.
+# mutates a deployment environment or a reviewer; the PyPI deploy stays Overtoad-gated at the ``pypi`` env.
 GH_MUTATING_SURFACE = frozenset(
     {
         ("pr", "create"),  # open the exempt archive PR
@@ -304,11 +306,17 @@ _CREATE_COMMIT_ON_BRANCH_MUTATION = (
 # 131,000 B refused with HTTP 499) but NOT established as GitHub's own limit rather than that host's
 # link (re-diagnosed 2026-10-18 as turing's weak Wi-Fi: GitHub's GraphQL frontend drops a request that runs
 # past about 7-10 s, so the figure is a request-duration symptom, not a body-size rule). plan_ceremony HALTs `archive-too-large` BEFORE any write when the encoded archive exceeds this
-# many bytes (owner ruling 2026-10-18: the conservative measured figure as the default);
-# JUNIPER_RELEASE_TRAIN_ARCHIVE_B64_MAX overrides it once a runner-side measurement settles the real cap.
-# The remedy is to condense the notes (util/ad-hoc/2026-10-17_condense_release_notes_section.py, the
+# many bytes. The Overtoad ruled on 2026-10-18 to default to that conservative figure (125,000) until a
+# runner-side measurement settled the real cap. It was settled on 2026-10-26: from a GitHub-hosted runner
+# (juniper-ml run 40410086979), GitHub accepted every GraphQL request body from 100,000 B to 16,777,216 B,
+# padded in a comment or in a variable, the largest in 3.29 s, and from the Linux host every body up to
+# 8,388,608 B (util/ad-hoc/2026-10-26_graphql_body_cap_probe.py; reports/2026-10-26_graphql-body-cap-probe/).
+# The Overtoad then ruled (2026-10-26) to raise the default to 1,000,000: 16x below the largest body the runner
+# was seen to accept, and far above any release notes so far (juniper-ml 0.11.0's archive, at 122,032 B, came
+# within 7 KB of the old cap). JUNIPER_RELEASE_TRAIN_ARCHIVE_B64_MAX still overrides it. The remedy for a
+# HALT is still to condense the notes (util/ad-hoc/2026-10-17_condense_release_notes_section.py, the
 # juniper-canopy 0.9.0 precedent), never to invent an archive body.
-ARCHIVE_B64_MAX_DEFAULT = 125_000
+ARCHIVE_B64_MAX_DEFAULT = 1_000_000
 ARCHIVE_B64_MAX_ENV = "JUNIPER_RELEASE_TRAIN_ARCHIVE_B64_MAX"
 
 
@@ -586,29 +594,62 @@ def select_publish_run(runs: "list[dict]", tag: str) -> "dict | None":
     legs of the cascor 0.8.0 + protocol 0.2.0 run matched a skipped sibling, spent 900s each, and
     the job's ``timeout-minutes: 30`` killed the run (surfacing as a bogus ``cancelled``).
 
-    Selection: skipped runs are dropped; an exact ``headBranch`` match beats a substring
+    Selection: a run of a workflow that is not a PyPI publisher is dropped (``is_pypi_publisher_run``:
+    juniper-cascor, juniper-canopy, juniper-data, juniper-cascor-worker and juniper-recurrence also run
+    ``Publish Container Image`` on the same Release, with the same ``headBranch``, and its run often has the
+    larger ``databaseId``); skipped runs are dropped; an exact ``headBranch`` match beats a substring
     ``displayTitle`` match (a bare ``v0.2.0`` is a substring of ``juniper-cascor-protocol
     v0.2.0``, so substring alone cross-matches packages); an unfinished run beats a finished one
-    (``waiting`` is precisely the state the monitor is looking for); newest ``databaseId`` breaks
-    any remaining tie. Returns ``None`` when nothing real matched, which the caller maps to the
-    non-terminal ``NOT_FOUND`` -- the run may not be visible yet right after ``cut_release``.
+    (``waiting`` is precisely the state the monitor is looking for); then the run whose latest attempt
+    started last (``startedAt``: a re-run keeps its ``databaseId`` but restarts), then the newest
+    ``databaseId``, breaks any remaining tie. Returns ``None`` when nothing real matched, which the caller
+    maps to the non-terminal ``NOT_FOUND`` -- the run may not be visible yet right after ``cut_release``.
     """
+    runs = [r for r in runs if is_pypi_publisher_run(r)]
     exact = [r for r in runs if (r.get("headBranch") or "") == tag]
     candidates = exact or [r for r in runs if tag in (r.get("displayTitle") or "")]
     live = [r for r in candidates if (r.get("conclusion") or "").lower() != "skipped"]
     if not live:
         return None
     unfinished = [r for r in live if (r.get("status") or "").lower() != "completed"]
-    return max(unfinished or live, key=lambda r: r.get("databaseId") or 0)
+    return max(unfinished or live, key=lambda r: (r.get("startedAt") or "", r.get("databaseId") or 0))
+
+
+#: Every Juniper PyPI publisher's workflow ``name:`` ends with this, lowercased (``Publish to PyPI``, ``Publish
+#: juniper-ci-tools to PyPI``, ...: all 18 in the 8 publishing repos, 2026-11-15); the image publishers are named
+#: ``Publish Container Image``.
+PYPI_PUBLISHER_NAME_SUFFIX = "to pypi"
+
+
+def is_pypi_publisher_run(run: dict) -> bool:
+    """True unless the run names its workflow and that workflow is not a PyPI publisher. A run without a
+    ``workflowName`` (an older listing that did not ask for it) is kept, as it always was."""
+    name = run.get("workflowName")
+    return name is None or str(name).strip().lower().endswith(PYPI_PUBLISHER_NAME_SUFFIX)
+
+
+#: The name of a publisher's separate build job, compared lowercased: juniper-canopy's, juniper-ml's seven and
+#: juniper-recurrence's three publishers have one, and juniper-cascor's since #763 (the one-artifact publish template,
+#: whose test pins the name); the ports of that template give the others one too.
+BUILD_JOB_NAME = "build and validate"
 
 
 def classify_publish_run(run: "dict | None") -> str:
     """Map a publish run's status to a ceremony terminal signal (plan S8 TestPyPI gate / S5.1).
 
     Returns: ``PENDING_PYPI_APPROVAL`` (TestPyPI verify passed; the pypi deploy job is parked at the env
-    gate -- SUCCESS for the train), ``HALT_TESTPYPI`` (TestPyPI verify failed before Gate 2),
-    ``HALT_PUBLISH`` (the run failed otherwise), ``RELEASED`` (both gates done -- owner already
-    approved), ``IN_PROGRESS`` (still running -> keep polling), ``NOT_FOUND`` (no run yet)."""
+    gate -- SUCCESS for the train), ``HALT_BUILD`` (the build job failed: this attempt published nothing),
+    ``HALT_TESTPYPI`` (the TestPyPI job failed before Gate 2), ``HALT_PUBLISH`` (the run failed otherwise),
+    ``RELEASED`` (both gates done -- Overtoad already approved), ``IN_PROGRESS`` (still running -> keep
+    polling), ``NOT_FOUND`` (no run yet).
+
+    A publisher with a separate build job fails a bad build in ``Build and Validate``, which leaves the
+    TestPyPI job SKIPPED rather than failed. Before ``HALT_BUILD`` that run read as ``HALT_PUBLISH`` (a note,
+    no issue), where the same failure inside a TestPyPI job that built for itself had filed one. A republish
+    dispatch run (the Overtoad's recovery ladder, 2026-11-15) skips the build and both
+    publish jobs and runs ``Republish the tested files (dispatch only)``, whose name holds neither "testpypi"
+    nor "pypi": it classifies by the run's own status (waiting -> PENDING_PYPI_APPROVAL, success -> RELEASED,
+    failure -> HALT_PUBLISH)."""
     if not run:
         return "NOT_FOUND"
     jobs = run.get("jobs") or []
@@ -618,7 +659,10 @@ def classify_publish_run(run: "dict | None") -> str:
 
     testpypi_jobs = named("testpypi")
     pypi_jobs = [j for j in jobs if "pypi" in (j.get("name") or "").lower() and "testpypi" not in (j.get("name") or "").lower()]
+    build_jobs = [j for j in jobs if (j.get("name") or "").strip().lower() == BUILD_JOB_NAME]
 
+    if any((j.get("conclusion") or "").lower() == "failure" for j in build_jobs):
+        return "HALT_BUILD"
     if any((j.get("conclusion") or "").lower() == "failure" for j in testpypi_jobs):
         return "HALT_TESTPYPI"
 
@@ -632,7 +676,7 @@ def classify_publish_run(run: "dict | None") -> str:
 
     testpypi_ok = bool(testpypi_jobs) and all((j.get("conclusion") or "").lower() == "success" for j in testpypi_jobs)
     pypi_parked = bool(pypi_jobs) and all((j.get("status") or "").lower() in ("waiting", "queued", "pending", "") for j in pypi_jobs)
-    # The run's top-level status is 'waiting' while parked at the owner-gated `pypi` deployment env
+    # The run's top-level status is 'waiting' while parked at the Overtoad-gated `pypi` deployment env
     # (verified: a documented workflow-run status that `gh run view --json status` passes through). The
     # job-level (testpypi succeeded + pypi job parked) check is the belt-and-suspenders fallback.
     if run_status == "waiting" or (testpypi_ok and pypi_parked):
@@ -803,11 +847,25 @@ def make_live_sources(owner: str, repo_root: Path, ecosystem_root: Path, *, allo
         return git(_repo_dir(detect.META_REPO), ["cat-file", "-e", f"origin/main:{relpath}"], 60, False) is not None
 
     def publish_run_status(repo: str, tag: str) -> "dict | None":
-        out = _cgh(["run", "list", "--repo", f"{owner}/{repo}", "--event", "release", "--json", "databaseId,headBranch,displayTitle,status,conclusion", "--limit", "20"])
+        # The tag is each run's head branch, so --branch lists this Release's runs alone, however many runs the repo's
+        # other Releases made since (juniper-ml fires seven publishers per Release; a repo-wide window of 20 runs held
+        # fewer than three Releases). select_publish_run drops the image publisher's run on the same Release.
+        fields = "databaseId,headBranch,displayTitle,status,conclusion,workflowDatabaseId,workflowName,startedAt"
+        out = _cgh(["run", "list", "--repo", f"{owner}/{repo}", "--event", "release", "--branch", tag, "--json", fields, "--limit", "20"])
         runs = json.loads(out) if out else []
         match = select_publish_run(runs, tag)
         if match is None:
             return None
+        # A dispatch of the same publisher from the release tag -- its republish job (the Overtoad's recovery ladder,
+        # 2026-11-15) or a plain re-fire -- is a workflow_dispatch run, which the release-event listing never shows.
+        # Only THAT workflow's dispatch runs on THIS tag count: a repo's other dispatch runs (CI, docs, an image
+        # publish) say nothing about this package's PyPI state. select_publish_run then prefers an unfinished run of the
+        # set, then the one whose latest attempt started last, so a release run re-run after a failed dispatch is read.
+        workflow_id = match.get("workflowDatabaseId")
+        if workflow_id:
+            out_d = _cgh(["run", "list", "--repo", f"{owner}/{repo}", "--event", "workflow_dispatch", "--workflow", str(workflow_id), "--branch", tag, "--json", fields, "--limit", "20"])
+            dispatched = [r for r in (json.loads(out_d) if out_d else []) if (r.get("headBranch") or "") == tag and r.get("workflowDatabaseId") == workflow_id]
+            match = select_publish_run([match, *dispatched], tag) or match
         out2 = _cgh(["run", "view", str(match["databaseId"]), "--repo", f"{owner}/{repo}", "--json", "status,conclusion,jobs"])
         data = json.loads(out2) if out2 else {}
         return {
@@ -908,7 +966,7 @@ def make_live_sources(owner: str, repo_root: Path, ecosystem_root: Path, *, allo
 
     def enable_automerge(repo: str, pr: str) -> bool:
         # Graceful degrade (plan S12 step 3.3 not yet landed -> allow_auto_merge may be off): a failure
-        # to ENABLE --auto is the owner one-click fallback, NOT a halt. SeamViolation still propagates.
+        # to ENABLE --auto is the Overtoad one-click fallback, NOT a halt. SeamViolation still propagates.
         try:
             _cgh(["pr", "merge", str(pr), "--repo", f"{owner}/{repo}", "--auto", "--squash"])
             return True
@@ -980,7 +1038,7 @@ def _halt(plan: CeremonyPlan, reason_key: str, detail: str, when: str) -> Ceremo
 def _monitor_action(tag: str) -> CeremonyAction:
     return CeremonyAction(
         "monitor_publish",
-        f"monitor the publish run triggered by Release {tag}; report PENDING_PYPI_APPROVAL when it parks at the pypi env gate (SUCCESS for the train); a TestPyPI-verify failure before Gate 2 HALTs",
+        f"monitor the publish run triggered by Release {tag}; report PENDING_PYPI_APPROVAL when it parks at the pypi env gate (SUCCESS for the train); a build or TestPyPI failure before Gate 2 HALTs",
         {"tag": tag},
     )
 
@@ -1080,7 +1138,7 @@ def plan_ceremony(entry: "detect.PackageEntry", pkg: dict, sources: CeremonySour
         actions.append(CeremonyAction("open_archive_pr", f"open the exempt add-only archive PR ({plan.archive_relpath}) on branch {plan.archive_branch} -- the single-file diff the S7.2 guard proves", {"relpath": plan.archive_relpath, "branch": plan.archive_branch, "title": f"release-notes: {entry.pypi_name} v{target}"}))
 
     if not on_main:
-        actions.append(CeremonyAction("enable_auto_merge", "enable `gh pr merge --auto --squash` on the archive PR (degrades to the owner one-click merge if allow_auto_merge is off -- step 3.3 not yet landed)", {"branch": plan.archive_branch}))
+        actions.append(CeremonyAction("enable_auto_merge", "enable `gh pr merge --auto --squash` on the archive PR (degrades to the Overtoad one-click merge if allow_auto_merge is off -- step 3.3 not yet landed)", {"branch": plan.archive_branch}))
 
     latest_flag = "--latest" if plan.latest else "--latest=false"
     target_flag = f" --target {plan.target_sha}" if plan.target_sha else ""
@@ -1100,14 +1158,14 @@ def monitor_publish_run(sources: CeremonySources, repo: str, tag: str, *, timeou
 
     Polls ``publish_run_status`` at ``poll_seconds`` for up to ``timeout_seconds`` (a bounded wall clock).
     Returns as soon as ``classify_publish_run`` reaches a terminal signal: ``PENDING_PYPI_APPROVAL`` (the
-    run parked at the owner-gated ``pypi`` env -- its GitHub status is ``waiting`` -- which is SUCCESS for
+    run parked at the Overtoad-gated ``pypi`` env -- its GitHub status is ``waiting`` -- which is SUCCESS for
     the train), ``RELEASED``, or a HALT. If the timeout elapses while the run is still building it returns
     ``IN_PROGRESS`` -- now an honest 'still building' rather than a premature give-up; the ceremony is
     idempotent, so a re-run resumes at the monitor. ``monotonic`` is injected for hermetic timeout tests."""
     deadline = monotonic() + max(0, timeout_seconds)
     while True:
         verdict = classify_publish_run(sources.publish_run_status(repo, tag))
-        if verdict in ("PENDING_PYPI_APPROVAL", "HALT_TESTPYPI", "HALT_PUBLISH", "RELEASED"):
+        if verdict in ("PENDING_PYPI_APPROVAL", "HALT_BUILD", "HALT_TESTPYPI", "HALT_PUBLISH", "RELEASED"):
             return verdict
         if monotonic() >= deadline:
             return "IN_PROGRESS"
@@ -1118,7 +1176,7 @@ def _file_halt_issue(sources: CeremonySources, repo: str, issue: dict, result: d
     """Upsert the dedup HALT issue, degrading GRACEFULLY if the ``gh issue`` API fails (plan S8/S11).
 
     A failed ``gh issue create``/``edit`` -- most plausibly the cross-repo GitHub App token lacking the
-    **Issues** permission (owner-grantable later; plan S11 failure-issues) -- must NOT crash the ceremony
+    **Issues** permission (Overtoad-grantable later; plan S11 failure-issues) -- must NOT crash the ceremony
     run: the package is STILL HALTED, so this emits a LOUD operator log line and records a step-summary-
     visible flag (``halt_issue_failed``) + note, then continues -- the other packages still run and the
     run's step summary + Slack still surface the HALT. Only ``SourceError`` (a runtime gh/transport/auth
@@ -1148,7 +1206,7 @@ def execute_ceremony(plan: CeremonyPlan, sources: CeremonySources, base_branch: 
     """Perform a plan's actions in order via the seam. Opt-in (``--execute``); never the dry-run default.
 
     Returns a result dict (final state + any PR/Release URLs). A halt files/updates the dedup issue and
-    stops. Auto-merge failure degrades to the owner one-click fallback (a note, not a halt)."""
+    stops. Auto-merge failure degrades to the Overtoad one-click fallback (a note, not a halt)."""
     # plan_state (the classification) is kept alongside the mutable state (the final verdict) so the
     # workflow's ceremony step summary can bucket ceremonies vs resumes vs halts; target_version feeds
     # the same machine-parseable summary line (main's --execute output).
@@ -1179,7 +1237,7 @@ def execute_ceremony(plan: CeremonyPlan, sources: CeremonySources, base_branch: 
             # Auto-merge the central archive PR (juniper-ml), where it lives.
             enabled = sources.enable_automerge(plan.archive_repo, pr_ref or plan.archive_branch)
             if not enabled:
-                result["notes"].append("auto-merge could not be enabled (allow_auto_merge off? -- step 3.3); owner one-click merge fallback (NOT a halt).")
+                result["notes"].append("auto-merge could not be enabled (allow_auto_merge off? -- step 3.3); Overtoad one-click merge fallback (NOT a halt).")
             result["auto_merge_enabled"] = enabled
         elif action.kind == "cut_release":
             if sources.create_release is None:
@@ -1187,16 +1245,22 @@ def execute_ceremony(plan: CeremonyPlan, sources: CeremonySources, base_branch: 
             result["release_url"] = sources.create_release(plan.repo, plan.tag, f"{plan.pypi_name} v{plan.target_version}", plan.archive_relpath, plan.archive_content, latest=plan.latest, target=plan.target_sha)
         elif action.kind == "monitor_publish":
             verdict = monitor_publish_run(sources, plan.repo, plan.tag, **(monitor_kwargs or {}))
-            if verdict == "HALT_TESTPYPI":
+            # Both pre-gate failures file the dedup issue; the reason keys stay stable, because the issue title is keyed on them.
+            pre_gate = {
+                "HALT_BUILD": ("build-failed", "the publish workflow's Build and Validate job failed, so this attempt published nothing -- the run is not healthy"),
+                "HALT_TESTPYPI": ("testpypi-verify-failed", "the publish workflow's TestPyPI job failed before Gate 2 (its failed step names the cause) -- the run is not healthy"),
+            }
+            if verdict in pre_gate:
                 if sources.upsert_halt_issue is not None:
-                    issue = halt_issue_payload(plan.pypi_name, plan.target_version, "testpypi-verify-failed", "the publish workflow's TestPyPI install-verify step failed before Gate 2 -- the run is not healthy", _today())
+                    issue = halt_issue_payload(plan.pypi_name, plan.target_version, *pre_gate[verdict], _today())
                     # Same graceful degradation as the precondition HALT: a gh-issue-API failure never crashes the run.
                     _file_halt_issue(sources, plan.repo, issue, result)
                 result["state"] = "HALTED"
                 return result
             if verdict == "HALT_PUBLISH":
                 result["state"] = "HALTED"
-                result["notes"].append("the publish run failed before the pypi gate.")
+                # Not "before the pypi gate": a PyPI job, or a republish job, fails at or past it.
+                result["notes"].append("the publish run failed, was cancelled or timed out, with no failed build or TestPyPI job: open the run (no issue is filed for this class).")
                 return result
             result["state"] = verdict  # PENDING_PYPI_APPROVAL (success) / RELEASED / IN_PROGRESS
     return result
@@ -1210,7 +1274,7 @@ def _archive_pr_body(plan: CeremonyPlan) -> str:
         f"gate-exempt notes-archive PR (plan §7 / R5); the `release-train-archive-guard` check proves the "
         f"diff is add-only, path-confined, name-valid, and single-purpose, which is why it may auto-merge "
         f"behind that required check. It deploys nothing: the PyPI deploy is the subsequent Release cut, "
-        f"whose publish workflow waits at the owner-gated `pypi` environment (R7).\n"
+        f"whose publish workflow waits at the Overtoad-gated `pypi` environment (R7).\n"
     )
 
 

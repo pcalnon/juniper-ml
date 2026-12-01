@@ -73,12 +73,12 @@ None of the three PRs had merged when I finished. Inside their own scope all thr
 - **Where:** `src/tests/unit/test_main_sentry_no_local_variables.py:33-35`.
 - **What's wrong:** the AST check only matches calls spelled `sentry_sdk.init`.
 - **Evidence:** a second init through `from sentry_sdk import init as _x`, with locals on, fails 0 of 114 tests.
-- **Fix:** a behavioural subprocess test with a local DSN that runs `import main` and asserts `get_client().options["include_local_variables"] is False`. My probe did exactly this: `False` at head, and at base `True` with the secret on the wire twice.
+- **Fix:** a behavioral subprocess test with a local DSN that runs `import main` and asserts `get_client().options["include_local_variables"] is False`. My probe did exactly this: `False` at head, and at base `True` with the secret on the wire twice.
 
 **F8 · all three (pre-existing drift gate) · LOW**
 - **Where:** the gate comment at `tests/test_service_fork_drift.py:207`.
 - **What's wrong:** adding `break` after `matched = True` keeps both drift markers.
-- **Evidence:** the mutant survives service-core 629, data 72, cascor 114 and the gate. The comment says "no behavioural test can tell them apart", but a spy that counts `compare_digest` calls can.
+- **Evidence:** the mutant survives service-core 629, data 72, cascor 114 and the gate. The comment says "no behavioral test can tell them apart", but a spy that counts `compare_digest` calls can.
 - **Fix:** the F3 spy.
 
 **F9 · all three · NIT**

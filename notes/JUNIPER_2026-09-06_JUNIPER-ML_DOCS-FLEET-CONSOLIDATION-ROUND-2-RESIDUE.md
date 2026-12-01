@@ -68,14 +68,14 @@ commands.
 
 ### #1662 — 13 lines — superseded by the hand resolution
 
-Resolved by hand in favour of the branch, not `main`: the branch's `### C5` analysis and
-behavioural-test table are on neither side of `main`. The residue is the `main`-side text that
+Resolved by hand in favor of the branch, not `main`: the branch's `### C5` analysis and
+behavioral-test table are on neither side of `main`. The residue is the `main`-side text that
 lost, plus two stale forward references the merge corrected (`canopy#567` is merged; the
 `2026-09-04_async_blocking_callgraph.py` command names a script that never landed here).
 
 ## 4. The rest, verbatim
 
-87 lines across the remaining 31 PRs, listed so the judgement can be re-run rather than
+87 lines across the remaining 31 PRs, listed so the judgment can be re-run rather than
 taken on trust. Dominant shapes: table rows whose header sits on neither side of the hunk (a
 row written without its header would start a separator-less table — the failure this whole
 approach exists to avoid), `Tip:` paragraphs duplicating a cheatsheet row that did land, and
@@ -127,8 +127,8 @@ approach exists to avoid), `Tip:` paragraphs duplicating a cheatsheet row that d
     Protocol: [`notes/JUNIPER_2026-08-20_JUNIPER-ML_POINTER-FOLLOW-SOAK-LEDGER.md`](../notes/JUNIPER_2026-08-20_JUNIPER-ML_POINTER-FOLLOW-SOAK-LEDGER.md). Trigger d
     On this tree the terminal-verdict refuse in `soak_run_probe.py` runs **before** the `--dry-run` branch (`util/soak_run_probe.py` ~261–268). `BET-FAILING` / `HOL
     Automated (mechanical): probe selection, unprimed dispatch, transcript capture, the **retrieval channel**. `parse_events` walks `tool_use` blocks only (`grep -n
-    ### Least-covered vs characterisation — do not run n≈8–10
-    For a relocation decision the pooled rate is a **mixture**. Characterisation runs (juniper-ml#1616; design-conversation §9) showed the probes do not share one r
+    ### Least-covered vs characterization — do not run n≈8–10
+    For a relocation decision the pooled rate is a **mixture**. Characterization runs (juniper-ml#1616; design-conversation §9) showed the probes do not share one r
     As of this `origin/main` tip: `python3 util/soak_ledger.py report` prints **INCONCLUSIVE**, seeded 40/35, 26 follows / 2 misses / 12 source-recovered, rate 65.0
     Per-probe on this ledger (effective outcome after rescores; Wilson on follows/n):
     Within n=8–10, Wilson's low-side resolving threshold is `k ≤ 1` at every point in the band and loosens only at n=11. Runs 9 and 10 add trials against an unchang
@@ -164,7 +164,7 @@ approach exists to avoid), `Tip:` paragraphs duplicating a cheatsheet row that d
     # stay inside the ~30 s request budget — pick an explicit list:
         # max_symbols: 10              # silent prefix of the resolved list; no annotation
     ### Operator pitfalls (shipped)
-    ### Still an owner call
+    ### Still an Overtoad call
     A finite `EQUITIES_DEFAULT_MAX_SYMBOLS` (single-digit to low teens) plus the csv_import loud-truncation contract (`InputTooLargeError` → 422 unless opt-in, then
     Do **not** add a tight byte cap as the binding bound — it is anti-correlated with wall time. A generous byte backstop (tens of MB) would only catch a pathologic
     Experiment `--up` redirects it to `$RUN_DIR/equities-cache`. A default (no-`symbols`) request is still ~34 min even when warm helps a *repeat*. See [Equities Sy

@@ -8,6 +8,170 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-11-30
+
+### Added
+
+- **`configure_sentry` takes `profile_session_sample_rate` and `profile_lifecycle`** (keyword-only, default
+  `None`), and passes each to `sentry_sdk.init` only when it is given, under the same names on sentry-sdk 2.x and
+  3.x: every release from 2.35.0 to 3.0.1 published by 2026-11-30 takes both. A call without them passes exactly
+  0.4.3's options. juniper-cascor's bootstrap `sentry_sdk.init` passes `profile_session_sample_rate=1.0` and
+  `profile_lifecycle="trace"`, and its port to `configure_sentry` needs both (the Overtoad's ruling of 2026-11-29: a
+  patch, 0.4.4; R-OBS-SC-3's scrubbing work moves to 0.4.5).
+  - `None` means "not given": `configure_sentry` passes nothing, and the SDK's default applies. Passed to
+    `sentry_sdk.init` itself, `profile_lifecycle=None` would match neither lifecycle, and the SDK would never start
+    the profiler, not even through `sentry_sdk.profiler.start_profiler()`. Neither value is validated: for a
+    lifecycle other than `"trace"` or `"manual"` the SDK profiles nothing, without an error.
+  - With `"trace"`, in a session that `profile_session_sample_rate` sampled (1.0 always does), the SDK profiles every
+    thread while a sampled trace runs, including a trace that a caller's `sentry-trace` header marks sampled, even at
+    a `traces_sample_rate` of 0.0. `"manual"`, the SDK's default, profiles only between
+    `sentry_sdk.profiler.start_profiler()` and `stop_profiler()`.
+  - A profile chunk carries no frame locals, request data or source context: its frames are code locations, and it
+    names the process's threads (measured on the wire on 2.35.0, 2.77.0 and 3.0.1). It passes through none of
+    `configure_sentry`'s hooks. `tests/test_sentry_profiling.py` checks that no frame carries a key but `abs_path`,
+    `module`, `filename`, `function`, `lineno` and `in_app`, and that a secret held in the sampled handler's locals and
+    sent in its headers reaches no byte of the wire.
+  - **One continuous profiler per process.** A later `sentry_sdk.init` in the same process, a consumer's own
+    included, can turn profiling off or leave an earlier init's profiler running, depending on the sentry-sdk release
+    (2.38.0 changed it) and that init's options. A consumer that initializes more than once must pass the same
+    profiling options each time. `tests/test_sentry_profiling.py` runs each case in a fresh child interpreter for that
+    reason.
+
+## [0.4.3] - 2026-11-26
+
+### Fixed
+
+- **`configure_sentry` works on sentry-sdk 3.x, and the `sentry` and `test` extras admit it
+  (`sentry-sdk[fastapi]>=2.35.0,<4`).** sentry-sdk 3.0.0 (PyPI, 2026-11-23 09:30Z) removed four of
+  the options `configure_sentry` passed (`send_default_pii`, `include_local_variables`,
+  `enable_logs` and `before_send_transaction`), and its `sentry_sdk.init` raises
+  `TypeError: Unknown option 'send_default_pii'`. The published 0.4.2 admits 3.x, so a fresh
+  `[sentry]` install raised at startup whenever a DSN was set, and 20 tests in `tests/test_sentry.py`
+  failed. juniper-ml#2608 capped the extras below 3 on `main`; that cap never shipped, and this
+  replaces it (Overtoad ruling, 2026-11-24). The installed SDK's major decides which options are
+  passed. On 2.x they are unchanged. On 3.x:
+  - `data_collection` carries the same choices. `user_info` is
+    `send_pii`. Without `send_pii` no cookie is collected, and with it only the cookies' names. The
+    request-header denylist also names the seven headers the hook scrubs, and without `send_pii`
+    `X-Forwarded-For` and `X-Real-IP` too: 2.x removed both unless `send_default_pii` was on, and
+    3.x's denylist matches neither. `stack_frame_variables` is off. With the SDK's defaults, 3.0.0
+    sent every frame's locals (the request's raw headers among them) and the client's address.
+  - 3.0.0 deleted 2.x's `EventScrubber`, which by default redacted denylisted names (`password`,
+    `api_key`, `token` ...) in request headers, request bodies, `extra`, `user`, breadcrumb data and
+    span data, and without `send_default_pii` also its PII names (`ip_address`, `remote_addr`,
+    `x_forwarded_for`, `x_real_ip`). On 3.x the hooks apply both of 2.76.0's lists themselves, the PII
+    one unless the active client is the one `configure_sentry(send_pii=True)` made and its `user_info`
+    is on: a later `sentry_sdk.init` gets 2.x's default, no PII. On 2.x they leave those containers to
+    the SDK, so what 2.x sends is unchanged on every 2.x: 2.35.0 matches names without reading `-` as
+    `_`, so a second pass there would have changed it. `data_collection` also turns
+    off what 2.x did not collect without `send_default_pii` and 3.x's defaults do: SQL parameters
+    and redis arguments (never), queue job arguments, GenAI and MCP inputs and outputs, GraphQL
+    documents and variables (only with `send_pii`). 3.x sends no request bodies until R-OBS-SC-3
+    decides them, and `attach_stacktrace` is off, as on 2.x. A sentry-sdk major other than 2 or 3,
+    or a `VERSION` that does not start with ASCII digits, initializes nothing. A stand-in module
+    without a string `VERSION` (juniper-data's and juniper-cascor's tests use one; a `MagicMock` is
+    one too) gets 0.4.2's options.
+  - 3.x streams spans in place of transactions, and the server span carries each request header as
+    an `http.request.header.<name>` attribute. A second hook, installed as `before_send_span`,
+    filters the seven headers there. The SDK's denylist matches no term in
+    `sec-websocket-protocol`, so with its defaults juniper-canopy's WebSocket key reached every span,
+    and every error event, raw (measured on 3.0.0). The hook never raises and always returns the
+    span: 3.0.0 sends the original span when `before_send_span` raises.
+  - 3.x installs no logging integration by default, so an ERROR record became neither an error
+    event nor a Sentry Log. `configure_sentry` passes it with `event_level=logging.ERROR`, which is
+    how 2.x behaved by default.
+  - Left to R-OBS-SC-3, as before: query strings, Sentry Logs, request bodies, breadcrumbs and
+    exception values. On 3.x the SDK's own denylist filters a query parameter whose name matches it
+    (`?api_key=` among them); 2.x sends the query string raw.
+- Pinned in `tests/test_sentry.py`, which holds 197 tests where it held 75. The option tests check
+  both majors' options whichever SDK is installed, and the wire tests run the installed SDK. CI runs
+  them under both majors: the `test` job resolves 3.x, and a new `test-sentry-sdk-2` job holds
+  sentry-sdk below 3, which resolves the newest 2.x (the 2.35.0 floor is tested locally, not in CI). `util/ad-hoc/2026-11-24_sentry_sdk_major_wire_probe.py` in juniper-ml prints what each
+  item carries on either major.
+
+## [0.4.2] - 2026-11-08
+
+### Security
+
+- **Transactions are scrubbed too: `configure_sentry` installs its hook as
+  `before_send_transaction`** (round-42 finding F2, consolidated-plan item P3-07). The SDK never
+  hands a transaction to `before_send`, so the hook never saw one. Under `send_pii=True` the SDK's
+  own header filter is off, and its `EventScrubber` redacts by name, with `x_api_key` on its
+  denylist but not `x-api-key`. So every sampled transaction carried the raw `X-API-Key` header,
+  while the error events beside it did not. The round-42 validation reproduced it on sentry-sdk
+  2.58.0 and 2.70.0 (2026-09-24), and juniper-ml's
+  `util/ad-hoc/2026-11-08_p3_07_sentry_wire_probe.py` on 2.74.0. The hook is installed whatever
+  `traces_sample_rate` says: even at 0.0 the SDK sends a transaction that the caller's
+  `sentry-trace` header marks sampled. Only juniper-data can turn `send_pii` on
+  (`JUNIPER_DATA_SENTRY_SEND_PII`; opt-in and off by default, and no deploy config sets it).
+  juniper-cascor and juniper-canopy never pass it, and juniper-cascor's own `sentry_sdk.init` in
+  `main.py` sets `send_default_pii=False`.
+- **The hook also redacts the request's parsed `cookies`.** Under `send_pii=True` the Starlette
+  and FastAPI integrations add `request.cookies`, the `Cookie` header parsed into names and
+  values, beside the header the hook already filtered. The SDK's denylist redacts a cookie by name
+  (`session`, `csrftoken` and others), so a cookie under any other name reached the wire, in error
+  events and in transactions. Every value of a non-empty `cookies` dict is now `[Filtered]`, and
+  its names are kept. A non-empty `cookies` of any other shape (a raw header string, a list of
+  pairs) is dropped: the protocol reads a string as a raw `Cookie` header, which a bare
+  `[Filtered]` is not. An absent or empty one is left alone. This was found while reproducing F2
+  (2026-11-08) and is not in the round-42 register. juniper-data neither sets nor reads a cookie,
+  but a client's cookies reached its events whenever `send_pii` was on.
+- **Four more headers are scrubbed: `Proxy-Authorization`, `Sec-WebSocket-Protocol`,
+  `X-CSRF-Token` and `X-XSRF-Token`** (Overtoad ruling, 2026-11-08). `Sec-WebSocket-Protocol` carries
+  juniper-canopy's WebSocket key (`bearer, <key>`) when its opt-in `ws_auth_enabled` is on. It and
+  the two CSRF tokens are on neither of the SDK's own lists, so they reached Sentry in every error
+  event and transaction, under either `send_pii` value (measured on sentry-sdk 2.35.0 and 2.74.0).
+  sentry-sdk 2.35.0 lets `Proxy-Authorization` through in both modes too; 2.74.0 filters it.
+  **Still open, for 0.4.3** (a follow-up, to be designed and validated on its own): query strings,
+  including juniper-canopy's `?api_key=` WebSocket parameter, which reaches Sentry under the
+  default `send_pii=False`; Sentry Logs (`enable_logs=True` has no `before_send_log`, so neither
+  the hook nor the SDK's scrubber sees a log record, and a uvicorn access line carries its query
+  string); request bodies; breadcrumbs; exception values; and `headers` sent as a list of pairs,
+  which nothing in Juniper emits.
+- Pinned in `tests/test_sentry.py`, which holds 75 tests where it held 33: 3 for F6 under Fixed,
+  and 40 for the three entries above and for `before_send` itself (6 of the 40 replace one older,
+  unparametrized test of `before_send`).
+  Both hooks are asserted on the `init` call, for both `send_pii` values at three sample
+  rates. The header and cookie handling is unit-tested. `TestNoSensitiveRequestValueReachesTheWire`
+  sends one request carrying a secret in the seven headers and two cookies through FastAPI and
+  the real SDK into a local transport, for a transaction and for an error event. It runs four
+  ways: in the production configuration, under both `send_pii` values; at
+  `traces_sample_rate=0.0`, which `configure_sentry` itself is given, for an error event and for
+  a transaction that a parent-sampled `sentry-trace` header marks sampled; with the SDK's own
+  scrubbing turned off, so that only the hook stands between the secret and the wire; and as a
+  control, which turns the hook off too and asserts that the harness sees the secret in every one
+  of those headers and cookies.
+
+### Fixed
+
+- **The frame-locals backstop is pinned for library frames** (round-42 finding F6). No test frame
+  was marked library code (the unit tests' frames carried no `in_app` key, and the wire tests'
+  were `in_app: True`), so a backstop that skipped library frames stayed green. Yet a frame in an
+  installed package is library code. juniper-data's image installs juniper-data itself
+  (`pip install --no-deps .`), so its own `validate` frame is library code there, and an installed
+  juniper-service-core's `validate` serializes as `in_app: False`. (The frame of the
+  juniper-canopy#683 leak was canopy's own, which runs from source as application code.) The test
+  frames are now marked `in_app: False`, a unit test mixes library, application and unmarked
+  frames, and a wire test sends a library frame (via `in_app_exclude`) through the real SDK with
+  `include_local_variables` on. Tests only: the hook already stripped every frame.
+- **The `sentry` and `test` extras require `sentry-sdk[fastapi]>=2.35.0`, not `>=2.0.0`.**
+  `configure_sentry` passes `enable_logs`, which sentry-sdk first accepts in 2.35.0. On every
+  earlier release each call raised `TypeError: Unknown option 'enable_logs'`. The tests'
+  `EventScrubber(pii_denylist=...)` fails on early 2.x releases too. juniper-data, juniper-cascor
+  and juniper-canopy declare `sentry-sdk>=2.0.0` themselves rather than through this extra, so
+  this floor does not reach them; their locks pin 2.73.0.
+- **Correction to the 0.4.1 entry** (round-42 finding F10). Its sentence "Consumers inherit both on
+  upgrade, with no code change" was false. No consumer needed a code change, but juniper-data,
+  juniper-cascor and juniper-canopy each pinned `juniper-observability==0.4.0` in their locks.
+  None received the fix until its lock was refreshed and the consumer was released again; the
+  juniper-data and juniper-cascor CHANGELOGs said so. For this release: an image built from a lock
+  gets 0.4.2 with that lock's next refresh, and on 2026-11-08 every consumer lock (juniper-data's,
+  juniper-cascor's two, juniper-canopy's and juniper-recurrence's) pins 0.4.1. A fresh install
+  gets it at once, since no consumer caps it out, and so does `pip install -U
+  juniper-observability`. `pip install -U <consumer>` over an environment that holds 0.4.1 keeps
+  0.4.1: no consumer requires more than 0.4.1, and pip's default upgrade strategy
+  (`only-if-needed`) upgrades a dependency only when the installed version fails the requirement.
+
 ## [0.4.1] - 2026-10-09
 
 ### Fixed
@@ -55,9 +219,9 @@ with [PEP 440](https://peps.python.org/pep-0440/) pre-release identifiers.
   loop's local `candidate`: the **real configured key**. The SDK's own `EventScrubber` did not
   catch it, because it redacts locals by name. `api_key`, the presented key, is on its default
   denylist; `candidate` is not. No name list can be complete, so no locals are captured at all, and
-  there is deliberately no parameter to turn them back on. Owner ruling "Fix everywhere now"
+  there is deliberately no parameter to turn them back on. The Overtoad ruling "Fix everywhere now"
   (2026-09-24).
-- **The `before_send` hook also deletes frame `vars`**, as defence in depth. It covers every
+- **The `before_send` hook also deletes frame `vars`**, as defense in depth. It covers every
   `exception.values[*].stacktrace`, every `threads.values[*].stacktrace` and the top-level
   `stacktrace`. The option covers the SDK's own capture paths but not the opt-in
   `PureEvalIntegration`, whose event processor writes frame `vars` without consulting it
@@ -100,7 +264,7 @@ provenance labels should pin ``juniper-observability>=0.4.0``.
   ``except ValueError`` branch was silent (``pass``) — operators saw
   only a 403 with no signal to distinguish "legitimately blocked
   scraper" from "ingress / sidecar is putting a hostname into
-  ``scope["client"][0]``". The new behaviour emits a
+  ``scope["client"][0]``". The new behavior emits a
   ``logging.warning`` on the
   ``juniper_observability.middleware.metrics_auth`` logger with the
   offending ``client_ip`` repr so the misconfiguration is visible at
@@ -111,7 +275,7 @@ provenance labels should pin ``juniper-observability>=0.4.0``.
   [#313](https://github.com/pcalnon/juniper-cascor/pull/313) merge,
   which had been logging the same warning since promotion of the
   inline copy. Consumers migrating from those inline copies to the
-  shared wrapper now see identical observability behaviour. The
+  shared wrapper now see identical observability behavior. The
   deny outcome (403, no fall-through to the wrapped app) is
   unchanged.
 
@@ -189,7 +353,7 @@ provenance labels should pin ``juniper-observability>=0.4.0``.
 - ``PrometheusMiddleware.__init__`` and ``set_build_info`` now use the
   canonical ``register_or_reuse`` / ``register_info_or_update`` helpers
   introduced in ``0.2.0`` instead of inlining the try/except + REGISTRY-
-  lookup pattern. Pure internal refactor — production behaviour and the
+  lookup pattern. Pure internal refactor — production behavior and the
   collectors' wire format are unchanged. Phase 1 of the migration plan
   in ``notes/observability/JUNIPER_2026-05-05_JUNIPER-ML_REGISTER-OR-REUSE-HELPER-DESIGN.md``.
 

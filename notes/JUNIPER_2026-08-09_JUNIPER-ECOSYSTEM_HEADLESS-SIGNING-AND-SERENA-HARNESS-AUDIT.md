@@ -23,10 +23,10 @@ What the audit *did* find is a plausible origin for the "still referencing an ol
 
 Crucially, the failure mode for any *future* stale-RSA use is now **loud, not silent**: the GitHub account's public GPG list contains exactly one key (the ed25519), so an RSA-signed commit would land Unverified and be rejected by any `required_signatures` ruleset.
 
-**Area 2 — Serena has been non-functional for 123 days, and nothing in the harness can notice.** Three independent, individually-sufficient root causes stack: the live `.mcp.json` starts Serena with **no `--project`**; **juniper-ml is absent from Serena's project registry**; and **no instruction anywhere tells an agent to call `activate_project`** — while `.claude/skills/template-agent/SKILL.md:47` explicitly authorises "Skip
+**Area 2 — Serena has been non-functional for 123 days, and nothing in the harness can notice.** Three independent, individually-sufficient root causes stack: the live `.mcp.json` starts Serena with **no `--project`**; **juniper-ml is absent from Serena's project registry**; and **no instruction anywhere tells an agent to call `activate_project`** — while `.claude/skills/template-agent/SKILL.md:47` explicitly authorizes "Skip
 silently if Serena is unavailable". Log evidence quantifies the outcome far beyond the reported figure: the last productive Serena tool application was **2026-04-08**; in the **123 days** since, across **73 distinct days** and **248 MCP server sessions**, there were **zero** tool applications. The single call in the window is this audit's own smoke test, which errored `No active project`.
 
-Two masking layers guarantee the silence. `util/prompt_discovery/symbol_overlay.py:50` stamps `overlay = "serena"` **unconditionally** — an empty Serena contribution still claims Serena provenance, and `tests/test_symbol_overlay.py:90-93` pins that behaviour as correct. And `util/agent_suite_doctor.py:219-224` — the suite's dogfood health gate — has **no MCP or Serena check at all**, so it reports the suite fully OK while its symbol-enrichment layer is dead.
+Two masking layers guarantee the silence. `util/prompt_discovery/symbol_overlay.py:50` stamps `overlay = "serena"` **unconditionally** — an empty Serena contribution still claims Serena provenance, and `tests/test_symbol_overlay.py:90-93` pins that behavior as correct. And `util/agent_suite_doctor.py:219-224` — the suite's dogfood health gate — has **no MCP or Serena check at all**, so it reports the suite fully OK while its symbol-enrichment layer is dead.
 
 A fourth, structural contributor cuts across both areas' tooling: `.mcp.json` is gitignored, so **every git worktree checkout lacks it entirely** — verified in this session's worktree and in two centralized worktrees. Under the ecosystem's mandatory-worktree convention, the majority of task sessions therefore start with no project-scope MCP configuration and no local permission allowlist.
 
@@ -58,7 +58,7 @@ Three verdict classes are used and kept distinct: **verified pass**, **verified 
 | C10 | Fleet signature census clean of the old key | No old-RSA signature in the recent main window | **PASS** (§3.2, Appendix A) |
 | C11 | Card binding coherent with the inserted card | Stub card-no equals connected card serial | **FAIL** — A1-F3 |
 | C12 | Unattended-signing preconditions stated + enforced | Documented TTL/card/UIF posture | **FAIL** — A1-F4 |
-| C13 | Harness flows' signing path characterised | Local-sign vs GitHub-sign per flow, with evidence | **PASS** (§3.5) |
+| C13 | Harness flows' signing path characterized | Local-sign vs GitHub-sign per flow, with evidence | **PASS** (§3.5) |
 | C14 | Serena MCP wired to an activatable project | Live Serena entry binds a project that resolves | **FAIL** — A2-F1, A2-F2 |
 | C15 | Serena failure is observable | Some artifact records Serena unavailability | **FAIL** — A2-F5, A2-F6 |
 | C16 | Suite health check covers MCP dependencies | `agent_suite_doctor` has an MCP/Serena check | **FAIL** — A2-F6 |
@@ -120,7 +120,7 @@ system-exit:1       # no system-level signing configuration
 
 `~/.gnupg/gpg.conf` (39 lines, read in full) contains **no `default-key` and no `local-user`** — only algorithm/trust/display preferences. The four active git hooks (`post-checkout`, `post-commit`, `post-merge`, `pre-push` under `core.hooksPath=/…/juniper-ml/.git/hooks`) are pure Git LFS shims and matched no signing tokens (`HOOKGREP-EXIT:1`).
 
-**Conclusion for C1-C7: there is no stale RSA reference anywhere on this host's Juniper surface.** The owner's report is not reproducible against the current local state. §3.2 dates the behaviour it describes to on-or-before 2026-07-14; §8 records what could not be ruled out.
+**Conclusion for C1-C7: there is no stale RSA reference anywhere on this host's Juniper surface.** The Overtoad's report is not reproducible against the current local state. §3.2 dates the behavior it describes to on-or-before 2026-07-14; §8 records what could not be ruled out.
 
 ---
 
@@ -128,7 +128,7 @@ system-exit:1       # no system-level signing configuration
 
 **Location**: `util/test_gpg_signing.bash:4,6,7`
 
-**Problem**: The repository's sole signing-validation helper validates `93E8591643C507FF` — the **ed448 interim key**, superseded on 2026-08-07 by the ed25519 subkey. Running it "validates" a key that git does not use and that GitHub does not recognise, producing false assurance. Line 4 also omits the exact-key `!` suffix, re-entering the ambiguity class of A1-F5.
+**Problem**: The repository's sole signing-validation helper validates `93E8591643C507FF` — the **ed448 interim key**, superseded on 2026-08-07 by the ed25519 subkey. Running it "validates" a key that git does not use and that GitHub does not recognize, producing false assurance. Line 4 also omits the exact-key `!` suffix, re-entering the ambiguity class of A1-F5.
 
 **Evidence**:
 
@@ -222,7 +222,7 @@ So `B5690EEEBB952194` = **GitHub web-flow (current)** and is the expected signat
 
 The interim ed448 key `93E8591643C507FF` produced **0** signatures across all 3,208 commits — it was configured on 2026-07-16 and superseded on 2026-08-07 without ever signing a main-branch commit. This corroborates that the §5.3 "empirical verification probe" of the migration note was genuinely never performed for ed448.
 
-**Verified pass, but recorded as a finding** because it establishes the timeline: the regression the owner describes is **real and historical**, terminating with the 2026-07-16 repoint. It is not currently reproducible on this host.
+**Verified pass, but recorded as a finding** because it establishes the timeline: the regression the Overtoad describes is **real and historical**, terminating with the 2026-07-16 repoint. It is not currently reproducible on this host.
 
 #### A1-F3b — MINOR — five unsigned bot-lane main commits in the recent window
 
@@ -257,7 +257,7 @@ The interim ed448 key `93E8591643C507FF` produced **0** signatures across all 3,
 
 **Locations**: keyring shadow key `~/.gnupg/private-keys-v1.d/47E8366618D8AF8D2291601D7A9250747B92BA19.key` (the `[S]` subkey's keygrip); live card via `gpg2 --card-status`.
 
-**Problem**: Every ed25519 subkey stub records `card-no: 0006 24955323`, but the card physically present is serial **24955114** — a backup YubiKey provisioned with a copy of the same subkeys. When GnuPG needs a card-resident key whose stub names a serial that is not present, the documented behaviour is an interactive `Please insert the card with serial number: …` pinentry prompt. In a headless or non-interactive context that prompt is a **stall or silent failure**, not an error the caller can handle.
+**Problem**: Every ed25519 subkey stub records `card-no: 0006 24955323`, but the card physically present is serial **24955114** — a backup YubiKey provisioned with a copy of the same subkeys. When GnuPG needs a card-resident key whose stub names a serial that is not present, the documented behavior is an interactive `Please insert the card with serial number: …` pinentry prompt. In a headless or non-interactive context that prompt is a **stall or silent failure**, not an error the caller can handle.
 
 **Evidence** — the stub:
 
@@ -301,7 +301,7 @@ be9f131 G BA18D1A733B1831A | test yubi 2
 
 and `Signature counter: 2` on card 24955114 proves that card produced signatures itself. So GnuPG did resolve past the serial mismatch in an interactive-capable session. The residual risk is the **non-interactive** case, which was deliberately not reproduced (doing so would require mutating agent/card state — see §8).
 
-**Recommended fix**: Make the stub agree with the card actually in use — either standardise on one card, or re-learn the stubs when swapping (so the recorded serial matches). Whichever is chosen, record the decision in the replacement signing document (A1-F2), because the mismatch is invisible unless someone reads `--card-status` closely enough to notice the two conflicting serials.
+**Recommended fix**: Make the stub agree with the card actually in use — either standardize on one card, or re-learn the stubs when swapping (so the recorded serial matches). Whichever is chosen, record the decision in the replacement signing document (A1-F2), because the mismatch is invisible unless someone reads `--card-status` closely enough to notice the two conflicting serials.
 
 ---
 
@@ -353,7 +353,7 @@ Field 6 (`1610150486` = 2021-01-09) vs. field 6 empty (never) on the second row 
 
 **Location**: keyring row for `93E8591643C507FF`
 
-**Problem**: The interim key is `[SCA]`-capable, never expires, has **secret material on disk** (colon field 15 is `+`, not `#` and not a card serial), is no longer referenced by git, and is **not registered on the GitHub account** (`gh api /users/pcalnon/gpg_keys` returns only the ed25519). An unused, non-expiring, on-disk signing key is standing key-hygiene debt: it can sign, and nothing would recognise the result.
+**Problem**: The interim key is `[SCA]`-capable, never expires, has **secret material on disk** (colon field 15 is `+`, not `#` and not a card serial), is no longer referenced by git, and is **not registered on the GitHub account** (`gh api /users/pcalnon/gpg_keys` returns only the ed25519). An unused, non-expiring, on-disk signing key is standing key-hygiene debt: it can sign, and nothing would recognize the result.
 
 **Evidence**:
 
@@ -459,7 +459,7 @@ This is consistent with GitHub's documented persistence model: *"When a commit s
 
 ### 3.5 Which harness flows local-sign vs GitHub-sign (C13) — verified
 
-#### A1-F13 — OBSERVATION (characterisation) — the harness's PR flows are GitHub-signed; no local key is involved
+#### A1-F13 — OBSERVATION (characterization) — the harness's PR flows are GitHub-signed; no local key is involved
 
 | Flow | Signing path | Evidence |
 |---|---|---|
@@ -468,11 +468,11 @@ This is consistent with GitHub's documented persistence model: *"When a commit s
 | Release-train **propose** commits | **Unsigned local** — signing explicitly disabled | `util/release_train/propose.py:985,1441,1444`; `AGENTS.md:665` |
 | Release-train workflow jobs | **Unsigned** — global disable in both write jobs | `.github/workflows/release-train.yml:478,687` |
 | Fleet-triage predicted merges | **Unsigned** — throwaway detached clone | `util/fleet_triage/predict_merge.py:84,89,90` |
-| Owner's direct commits/pushes from this host | **Locally signed** with the ed25519 card subkey | The 10 `BA18D1A733B1831A` census commits, all 2026-08-09 |
+| The Overtoad's direct commits/pushes from this host | **Locally signed** with the ed25519 card subkey | The 10 `BA18D1A733B1831A` census commits, all 2026-08-09 |
 
-`AGENTS.md:665` states the design intent verbatim: *"`propose.py`'s proposal commits are unsigned local git commits … so the headless run never trips the owner's YubiKey signing config. `ceremony.py`'s exempt-archive commit is instead created via the GitHub API (`createCommitOnBranch`, no local commit), so it is **GitHub-signed / Verified**"*.
+`AGENTS.md:665` states the design intent verbatim: *"`propose.py`'s proposal commits are unsigned local git commits … so the headless run never trips the Overtoad's YubiKey signing config. `ceremony.py`'s exempt-archive commit is instead created via the GitHub API (`createCommitOnBranch`, no local commit), so it is **GitHub-signed / Verified**"*.
 
-**Implication for the reported regression**: the agentic PR flows exercised in this session's class of work **never touch the local signing key**. The local key is exercised only by the owner's own direct commits. That narrows the surface on which a stale-key regression could manifest to exactly one path — and §3.1/§3.2 show that path is currently correct.
+**Implication for the reported regression**: the agentic PR flows exercised in this session's class of work **never touch the local signing key**. The local key is exercised only by the Overtoad's own direct commits. That narrows the surface on which a stale-key regression could manifest to exactly one path — and §3.1/§3.2 show that path is currently correct.
 
 ---
 
@@ -551,7 +551,7 @@ Note that juniper-ml **does** ship a valid `.serena/project.yml` (`project_name:
 
 **Location**: `.claude/skills/template-agent/SKILL.md:42-47`
 
-**Problem**: The capability to recover from A2-F1/A2-F2 exists and is pre-approved — `activate_project` is in Serena's exposed 23-tool surface (log line 13) and is the **first** entry in the permission allowlist (`.claude/settings.local.json:7`). No document anywhere instructs an agent to call it. Instead the Skill instructs a bare `find_symbol` / `find_declaration` call and then authorises abandonment:
+**Problem**: The capability to recover from A2-F1/A2-F2 exists and is pre-approved — `activate_project` is in Serena's exposed 23-tool surface (log line 13) and is the **first** entry in the permission allowlist (`.claude/settings.local.json:7`). No document anywhere instructs an agent to call it. Instead the Skill instructs a bare `find_symbol` / `find_declaration` call and then authorizes abandonment:
 
 ```
 42  **Serena symbol overlay (optional enrichment, OQ-8).** The bundle's `symbol_probe` is grep-based — the
@@ -562,7 +562,7 @@ Note that juniper-ml **does** ship a valid `.serena/project.yml` (`project_name:
 47  `UNRESOLVED`). Skip silently if Serena is unavailable — the grep bundle stays valid.
 ```
 
-Line 47 is the design-level authorisation for the silence. Contrast the *hard* handling one paragraph earlier for the discovery CLI (`SKILL.md:39`): *"If it exits non-zero (a `discovery_failed` envelope) **stop and report** — never proceed on an empty bundle."* The two dependencies of the same step have opposite failure doctrines, and the softer one has been failing for four months undetected.
+Line 47 is the design-level authorization for the silence. Contrast the *hard* handling one paragraph earlier for the discovery CLI (`SKILL.md:39`): *"If it exits non-zero (a `discovery_failed` envelope) **stop and report** — never proceed on an empty bundle."* The two dependencies of the same step have opposite failure doctrines, and the softer one has been failing for four months undetected.
 
 ---
 
@@ -615,7 +615,7 @@ A downstream consumer — notably the prompt-validator's R3.4b rule, which reads
 
 Line 48 is a second, smaller inaccuracy: a symbol Serena **failed** to resolve is recorded `source: "serena"`, attributing an unresolved result to a tool that did not resolve it.
 
-**The behaviour is locked in by test**:
+**The behavior is locked in by test**:
 
 ```python
 90      def test_empty_serena_preserves_grep(self):
@@ -831,7 +831,7 @@ Attachment points only — designs belong to the separate plan document.
 | G8 | Serena project registry | `~/.serena/serena_config.yml` `projects` | 5 paths; juniper-ml + 4 others absent | Root cause 2's site. Machine-level, so it needs a provisioning story, not a repo edit. |
 | G9 | Worktree MCP inheritance | `.gitignore:170`; `juniper-canopy/.gitignore:207` | `.mcp.json` untracked → absent from all worktrees | Governs whether *any* MCP fix reaches the sessions that do the work. Interacts with the secrets issue (A2-F12): the file cannot simply be tracked as-is. |
 | G10 | Permission allowlist | `juniper-ml/.claude/settings.local.json:7-20` | 14 entries, 6 dead, `find_declaration` missing | Determines whether an activated Serena is usable unattended. Also untracked → absent in worktrees. |
-| G11 | Downstream consumer | `.claude/agents/prompt-validator.md:96` (R3.4b) | Consumes symbol facts; trusts the marker | The one place that could reject a falsely-labelled bundle. |
+| G11 | Downstream consumer | `.claude/agents/prompt-validator.md:96` (R3.4b) | Consumes symbol facts; trusts the marker | The one place that could reject a falsely-labeled bundle. |
 | G12 | Repo-side Serena config | `juniper-ml/.serena/project.yml` (tracked) | Valid; `project_name: juniper_ml` | Already correct and version-controlled — the naming reconciliation of A2-F10 lands here. |
 
 ### 6.2 Area 1 attachment points
@@ -873,7 +873,7 @@ Recorded explicitly so none of these is mistaken for a pass.
    the public view". Both are consistent with the observed `verified:true` on the 2026-07-14 RSA commit. This matters only for whether a *future* stale-key signature fails loudly; it does not affect any other finding. Resolve with `gh auth refresh -h github.com -s admin:gpg_key`.
 2. **Whether another host carries a stale `user.signingkey`.** No access to the idle "Turing" machine or any other host. Evidence bearing on it: this host is `yamaguchi`, and the legacy RSA key's UID comment is `…_yamaguchi_gpg2-yubikey-ssh_rsa-4096_2019-01-10_2025-08-15`, so the legacy key was **this** machine's key; a second host would need its own copy of a card-resident key. Further, no main-branch commit in any of the nine
    repos carries the RSA key after 2026-07-14 — so if a stale reference does exist elsewhere, it has not produced a main-branch commit in 26 days. This does not prove absence, only that the blast radius is currently zero on `main`.
-3. **Whether the card-serial mismatch actually stalls a fully non-interactive signature.** Reproducing it would require killing the agent, clearing the PIN cache, or removing the card — all mutations, all out of scope for a read-only audit. What is verified: the stub/card serials differ, and signing succeeded in an interactive-capable session. The stall is a documented GnuPG behaviour class, not an observed event on this host.
+3. **Whether the card-serial mismatch actually stalls a fully non-interactive signature.** Reproducing it would require killing the agent, clearing the PIN cache, or removing the card — all mutations, all out of scope for a read-only audit. What is verified: the stub/card serials differ, and signing succeeded in an interactive-capable session. The stall is a documented GnuPG behavior class, not an observed event on this host.
 4. **The provenance of the reported "22 sessions" figure.** The log-derived count is 248 server sessions over 123 days (A2-F7). I could not reconcile the two; the reported figure may come from a different source or a narrower window. The log evidence is presented as primary because it is directly reproducible.
 5. **Historical MCP availability in past worktree sessions.** A2-F4 is established structurally (the file is gitignored; three worktrees verified to lack it) rather than by sampling historical session transcripts, which are not retained in a queryable form.
 

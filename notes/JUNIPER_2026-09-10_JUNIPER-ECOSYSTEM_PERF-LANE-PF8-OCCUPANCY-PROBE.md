@@ -32,11 +32,11 @@ reach; which library carries it is narrowed, not identified (§4.2).
 | item | state after this document |
 |---|---|
 | **4.1 residue** (occupancy probe, S) | **DONE** — §2. One PF-1-shape run under the default budget consumes **4.52** cores during training (cpu-seconds per wall-second; 3 cells, 1.1% spread), as one ~11-core block for the initial output pass followed by ~1.8 for the other ten passes. Under the pinned budget, **2.15**, never above 3.5 in any pinned cell of the day. The sweep-worker unit those figures are read against is assumed, not measured (§2.1) |
-| **4.2** (the two-arm pair) | **EXECUTED from `util/ad-hoc/`** — §3. Parallel / control mean step = 1.1125, **+11.3% per step at the pinned budget; +8.5 to +12.7% leaving one of the three pairs out**; inside the sweep's 20.5% quiet band, outside today's within-arm spread by a margin one pair wide. Advisory, as 4.3 said it could only be. Where a *committed* instrument would live (the §1.5 CI hazard) is still the owner's call, and is now **optional** — §6 |
+| **4.2** (the two-arm pair) | **EXECUTED from `util/ad-hoc/`** — §3. Parallel / control mean step = 1.1125, **+11.3% per step at the pinned budget; +8.5 to +12.7% leaving one of the three pairs out**; inside the sweep's 20.5% quiet band, outside today's within-arm spread by a margin one pair wide. Advisory, as 4.3 said it could only be. Where a *committed* instrument would live (the §1.5 CI hazard) is still the Overtoad's call, and is now **optional** — §6 |
 | **2.4 follow-up** (quiet re-cut `0003`) | **DONE at ambient, not idle** — §1. Cut at 1-minute load 5.3 → 7.1 against 9–10 for `0001` / `0002`; the micro tier does not see that difference (median ratio 0.99). It does **not** supersede under the cascor procedure's quiet-host rule; it is recommended as the compare target as the best-conditioned cut |
-| **2.1** (PF-2's inert axis) | Untouched — owner. §4 adds one constraint: fix the thread budget explicitly in any re-scope, because the budget moves step time and `step_count` not at all |
+| **2.1** (PF-2's inert axis) | Untouched — Overtoad. §4 adds one constraint: fix the thread budget explicitly in any re-scope, because the budget moves step time and `step_count` not at all |
 | **2.2** (PF-3, ~6.7 h, approval standing) | **BLOCKED — its second matrix axis is inert.** `pf3-cascor-pool-scaling.yaml` varies `runtime.num_processes: [1, 2, 4]`, which nothing reads (§4.1, §4.3), so as written the approved run is four pool sizes run three times each and cannot produce its speedup curve. Do not launch it until the `runtime:` block is ruled — §6 |
-| `epochs_completed` exact-match (2026-09-09 handoff §1 item 1, third bullet) | Untouched — owner. §1 adds evidence: in every pairwise comparison of the three micro cuts, the benchmarks outside ±20.5% are dominated by the candidate tier, whose epoch count is emergent |
+| `epochs_completed` exact-match (2026-09-09 handoff §1 item 1, third bullet) | Untouched — Overtoad. §1 adds evidence: in every pairwise comparison of the three micro cuts, the benchmarks outside ±20.5% are dominated by the candidate tier, whose epoch count is emergent |
 | **NEW owner question** | Implement or retire the `runtime:` block — §4.3, §6 item 4. It changes what every existing YAML means, so it is a baseline-cutting decision, not a fix |
 
 ---
@@ -62,7 +62,7 @@ procedure's rule (`juniper-cascor/docs/testing/REFERENCE.md` § Micro timing ref
 *re-cutting on a quiet host* supersedes an earlier cut; `0003` is not that cut, and does not
 supersede under that rule. It is the best-conditioned of the three, and this document recommends
 it as the compare target on that basis, until a cut at a 1-minute load under 3 exists:
-`--benchmark-compare=0003`, never `--benchmark-compare-fail` (owner, item 2.5).
+`--benchmark-compare=0003`, never `--benchmark-compare-fail` (Overtoad, item 2.5).
 
 **What the three cuts say about each other**, benchmark by benchmark from the saved JSON
 (`util/ad-hoc/2026-09-10_micro_reference_compare.py`; median of each benchmark's rounds; no re-run):
@@ -83,7 +83,7 @@ of the 18 out-of-band entries across the three comparisons, 12 are `test_micro_c
 at 1.58× and 1.44×), against 2 correlation, 3 forward-pass / residual-error, 1 output-training. That is
 the tier whose epoch count is emergent (2026-09-09 handoff §3.3), so a timing comparison of it is
 partly a comparison of how many epochs each cut happened to run — evidence for, not a decision on,
-the owner's `epochs_completed` exact-match question.
+the Overtoad's `epochs_completed` exact-match question.
 
 ---
 
@@ -110,7 +110,7 @@ note does not license: its §8.4 says the knee is *"located in worker count, not
 that converting one to the other *"would need per-core occupancy sampled during each cell, which
 this sweep does not collect"*. The sweep's abscissa is additional saturated workers on top of an
 ambient; the probe's is a run's own consumption; equating them assumes a run's consumption equals
-its externality on a neighbour — true of a steady CPU-bound worker, untested for a listener that
+its externality on a neighbor — true of a steady CPU-bound worker, untested for a listener that
 runs one ~11-core burst and then idles at two. The measurement stands in cores; the sweep-axis
 reading is conditional on that assumption, and §3 measured the externality directly instead.
 
@@ -122,7 +122,7 @@ reading crosses 6.
 **What it loses.** A pid that exits inside an interval takes its last partial second with it. The
 `vanished` column counts those: 3–5 per cell across the day (3 in each default cell), all at the
 release of the candidate pool at the end of `fit()` — at or just after the last active sample,
-*inside* the analyser's window by 3–4 s in the default cells and by 0–5 s across the day (in four
+*inside* the analyzer's window by 3–4 s in the default cells and by 0–5 s across the day (in four
 of the fifteen cells on the window's final sample) — so the lost tails belong to idle or nearly idle workers and
 are bounded at under five cpu-seconds per run.
 
@@ -207,7 +207,7 @@ Three things, each with its own weight:
 
 ## 3. Step 2 — the two-run pair
 
-### 3.1 Design, and what authorised it
+### 3.1 Design, and what authorized it
 
 Per §1.3–§1.4 of the re-scope note, executed by `util/ad-hoc/2026-09-10_pf8_pair_driver.bash`
 (one background launch, one log, the load average around every suite):
@@ -229,7 +229,7 @@ Two departures from §1.3, stated rather than dropped. It asked for cells of **�
 4000-epoch pair ran 35–45 s of drive (faster than when it was calibrated), no cell met it, and the
 reason for it — scrapeability with the Grafana bridge on — did not apply because the bridge was
 off; `step_sum` is fully resolved at these lengths (§2 of the sweep note). And the band test that
-authorised step 2 was applied to the **default**-budget figure (4.52), while the only arm a
+authorized step 2 was applied to the **default**-budget figure (4.52), while the only arm a
 parallel suite can run is the **pinned** one, whose occupancy (2.15, §2.3) sits below the band;
 §1.1 of the re-scope note had already said a run at ≤ 6 adds nothing. So the pair's value is the
 direct measurement it produced — start alignment, the idle data services, and the cost — not the
@@ -264,7 +264,7 @@ before and after halves differ by 0.26% (18.60 vs 18.65 ms), so drift did not pr
 drive windows began 0.068 s, 0.046 s and 0.003 s apart and shared 40.1 s in every pair (100% of
 both windows in two pairs; 89% of the longer one in the first, whose cell B ran one poll longer).
 The parallel executor submits both cells back-to-back and the port lock's `mkdir` is the only
-serialisation point; that is enough. Each cell's own juniper-data instance read ≤ 0.01 cores
+serialization point; that is enough. Each cell's own juniper-data instance read ≤ 0.01 cores
 throughout training.
 
 ### 3.3 Two readings, both true
@@ -293,7 +293,7 @@ Ambient (host busy cores minus this run's own trees) was 3.6–4.2 during the de
 4.0–5.7 during the six control cells, and 6.0–7.8 during the parallel runs — where the *partner*
 run is inside the ambient figure, so the external ambient there was 4.0–5.6, a mean of 4.6
 against the controls' 4.8; but within the parallel arm the slowest pair ran with ~1.5 cores more
-neighbours than the other two, so the between-pair spread is not independent of ambient (§9,
+neighbors than the other two, so the between-pair spread is not independent of ambient (§9,
 round 2). Between cells the host ran 4.8 busy cores host-wide, all processes counted,
 at a 1-minute load of 6.6 (223 host-only samples) — numerically the same as the controls'
 external-ambient mean, a coincidence of two different quantities. The sweep's quiet blocks ran at loads of
@@ -366,7 +366,7 @@ What is established:
 
    and, at the workload's real shape — a 2→2 linear layer trained over 320 rows — unpinned torch
    burns **7.5 cores for no wall-time gain** (Lane B, §9; the OpenMP pool spins on ops too small
-   to parallelise).
+   to parallelize).
 
 What follows, and only this: `torch.set_num_threads(2)` bounds torch's own operators and leaves
 NumPy's OpenBLAS pool at the runtime default — an environment variable read once at library load
@@ -444,7 +444,7 @@ cores with a 4–5-core ambient" is the plausible mechanism for it, not a measur
   pool sizes run three times each with no process-count variation at all. It must not be launched
   until the block is ruled; if the block is implemented, `CASCOR_NUM_PROCESSES` exported per cell
   from `runtime.num_processes` is exactly the export PF-3 needs.
-- **Fixing the block is an owner decision, not a bug fix.** The obvious change — the launcher
+- **Fixing the block is an Overtoad decision, not a bug fix.** The obvious change — the launcher
   exporting `JUNIPER_CASCOR_BLAS_THREADS` (or the three variables) from `runtime.blas_threads` and
   `CASCOR_NUM_PROCESSES` from `runtime.num_processes` — would make every existing experiment YAML
   mean something different from what it has meant in every run to date, change the speed regime of
@@ -474,7 +474,7 @@ cascor stack on `:8202`. Ambient, not idle — the sweep's own standard (§8.2 o
 
 ---
 
-## 6. Owner decisions — three carried, two new
+## 6. The Overtoad decisions — three carried, two new
 
 1. **PF-2's axis** (2026-09-09 handoff §1 item 1, first bullet) — unchanged. One constraint added
    by §2.3: whatever the scenario becomes, its suite must fix the thread budget explicitly, because
@@ -593,9 +593,9 @@ WEAKENED; claim 3 SURVIVES, WEAKENED; claim 4 REFUTED as stated, PLAUSIBLE-UNPRO
 | 4 | the "sweep-worker" unit is disclaimed by §8.4 of the sweep note, which locates the knee in worker count, not cores | B (HIGH) | fixed — §2.1 states the assumption; §0 and §7 say the pair measured the externality directly |
 | 5 | the high mode is one contiguous block — the initial output pass — read as a mean against a convex curve | B (HIGH) | fixed — §2.2 rewritten around the phase structure; the read-off qualified; the unpinned-pair prediction now uses the measured start alignment |
 | 6 | the attribution "NumPy's OpenBLAS during output passes" is refuted as stated: ten of eleven passes run at 2 cores, and unpinned torch at the real op shape burns 7.5 cores | B (HIGH) | fixed — §4.2 rewritten: confined to the initial pass; removed by the three variables; library narrowed, not identified; the lead, §0, the CHANGELOG, the P2 plan and the reference rows re-worded |
-| 7 | the 34% is 83% one phase (the first 160 steps at 8×); the other 91% of steps differ by +9.2%, inside both bands | B (HIGH) | fixed — §2.3 item 2 and §4.3 localise it |
+| 7 | the 34% is 83% one phase (the first 160 steps at 8×); the other 91% of steps differ by +9.2%, inside both bands | B (HIGH) | fixed — §2.3 item 2 and §4.3 localize it |
 | 8 | PF-3's second matrix axis is `runtime.num_processes` and is therefore inert; the approved ~6.7 h run cannot produce its deliverable | B (HIGH) | fixed — §0 row 2.2, §4.3, §6 item 5; P2 plan row 2.2 |
-| 9 | "none inside a drive window" — the vanished pids are inside the analyser's window in every cell | B (MED) | fixed, §2.1 |
+| 9 | "none inside a drive window" — the vanished pids are inside the analyzer's window in every cell | B (MED) | fixed, §2.1 |
 | 10 | `0003` declared superseding under a quiet-host rule whose precondition it fails | B (MED) | fixed — §0, §1, §7: recommended as the compare target, not superseding |
 | 11 | "n = 6 against 6" overstates independence: three simultaneous pairs; leave-one-out +8.5 / +12.7 / +12.6% | B (MED) | fixed — §3.2, §3.3, §7 and the title carry the range |
 | 12 | §1.3's ≥ 60 s cell control dropped silently | B (MED) | fixed, §3.1 and §7 |
@@ -609,7 +609,7 @@ WEAKENED; claim 3 SURVIVES, WEAKENED; claim 4 REFUTED as stated, PLAUSIBLE-UNPRO
 (identical at equal step counts, and `stats_summary` computes the pooled figure); ordering / drift
 (before vs after controls 0.26%); ambient asymmetry *across arms* (the parallel arm's external
 ambient mean, 4.6 cores, was below the controls' 4.8 — but within the parallel arm the slowest
-pair ran with ~1.5 cores more neighbours than the other two, so the 7.9% between-pair spread is
+pair ran with ~1.5 cores more neighbors than the other two, so the 7.9% between-pair spread is
 not independent of ambient, and the +8.5% leave-one-out low end carries that); thread aggregation
 and double counting in the sampler; the consumer hunt for the `runtime:` block, which found none
 and found `eval_metrics_enabled` inert too; the `26 tests, OK` reproduction.
@@ -631,7 +631,7 @@ introduced or left, all fixed before round 3:
 | 24 | the reducer still printed the disclaimed unit (`worker-eq`, "1.0 is one sweep worker") | fixed in `2026-09-10_pf8_occupancy_analyse.py` and the sampler's docstring |
 | 25 | ranges that excluded observations: first-pass 92 (not 95) ms; pinned first pass 11 (not 12) ms; "never above 3.3" true of one suite, 3.5 across the day; 21 sweep cells vs 27 run directories | fixed, §0, §2.2, §2.3, §4.1, §4.3 |
 | 26 | §9 recorded round 2 in the past tense before it ran | fixed — each round's record is written after it reports |
-| 27 | "ambient asymmetry" overstated: the arm means favour the null, but within the parallel arm the slowest pair had ~1.5 cores more neighbours | fixed, above and §3.4 |
+| 27 | "ambient asymmetry" overstated: the arm means favor the null, but within the parallel arm the slowest pair had ~1.5 cores more neighbors | fixed, above and §3.4 |
 
 **Round 3 — PASS WITH FINDINGS** (on rows 18–27 only, against `a97fb91f`). Eight of the ten
 dispositions present, correct and consistent on every surface; the measured half re-derived

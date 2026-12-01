@@ -100,9 +100,9 @@ in full**. The methodological lesson survives — three measurement agents, two 
 a reconciler all hunted for those files and missed them — but a design may not cite a recovered
 near-miss as proof of irreversibility.
 
-### 0.3 The reversal that matters for the owner's proposal
+### 0.3 The reversal that matters for the Overtoad's proposal
 
-Revision 1 said the owner's checks 4/5/7 were *"aimed at the wrong operation"*, because branches
+Revision 1 said the Overtoad's checks 4/5/7 were *"aimed at the wrong operation"*, because branches
 survive `git worktree remove`. True of bare git; **false of the operation this protocol governs.**
 
 `scripts/cleanup_session_worktrees.py` — which revision 1 nominated as V3's primary vehicle —
@@ -136,10 +136,10 @@ for the 21 never-locked `Juniper/worktrees/` trees.)*
 3. **`push origin --delete` destroys an armed auto-merge** and closes the PR (§6.4) — the strongest
    of the three, and invisible to every other check.
 
-So the owner's checks are still correctly aimed; the accurate charge is *"gated by a merge test that
+So the Overtoad's checks are still correctly aimed; the accurate charge is *"gated by a merge test that
 cannot see post-merge commits, then forced"*, not *"ungated"*.
 
-**The owner's instinct was better than revision 1 credited.** Checks 4/5/7 were aimed at the
+**The Overtoad's instinct was better than revision 1 credited.** Checks 4/5/7 were aimed at the
 composite operation the tooling performs. §6 reinstates them as gates on that operation, and
 **reinstates check 6 as well** (§6.4) — revision 1's argument for dropping it was self-refuting.
 
@@ -291,7 +291,7 @@ nothing to that — git does.
 
 - (a) The **21** `Juniper/worktrees/` juniper-ml trees are hand-made and **never** locked, so G1 has
   **zero recall** there. Those are governed by G2–G5 plus the V2 manual procedure.
-- (b) Harness lock behaviour is **measured, not promised**. If a release stops locking, G1 evaporates
+- (b) Harness lock behavior is **measured, not promised**. If a release stops locking, G1 evaporates
   with nothing failing.
 - (c) **An absent lock is NOT evidence of no work.** Revision 1 claimed *"no lock plus no live cwd is
   also no work in flight"*. B1 found live counterexamples: `tender-splashing-wigderson` is
@@ -321,7 +321,7 @@ B1 broke it twice:
 
 - **Bypass 1 — `status.showUntrackedFiles=no`.** G2 returns empty *and* G3 exits **128 with empty
   stdout**. Both gates pass; `git worktree remove` returns **0 without `--force`** and destroys
-  untracked files. Git honours the same config in its own cleanliness check, so revision 1's
+  untracked files. Git honors the same config in its own cleanliness check, so revision 1's
   load-bearing sentence — *"This is already enforced by git"* — **is false** under it. And because
   `git config --local` inside a linked worktree writes to the **shared** `$GIT_COMMON_DIR/config`,
   one line in any one of 139 trees blinds both gates **fleet-wide**. Verified **not currently set**,
@@ -426,7 +426,7 @@ with **4.96 MB of the 5.2 MB in just three trees**, and `reports/soak/runs/` exi
 
 **So the real evidence population is ~4 trees out of 118, plus the one 114-byte `.env`.** This cuts
 both ways and I record both: the "G3 refuses everything" charge does **not** land on the `logs/`
-class (a tracked `.gitkeep` is neither `!!` nor `??`), and the prevalence argument for generalising
+class (a tracked `.gitkeep` is neither `!!` nor `??`), and the prevalence argument for generalizing
 the guard is **gone** — which makes §4's and §7.1's "do nothing" conclusion *stronger*, not weaker.
 It also makes §5.1's targeted secret check the highest-value item in the document, because it is
 aimed at the one file that actually matters rather than at a population.
@@ -489,7 +489,7 @@ Revision 1 specified `git -C "$MAIN" branch -a --contains "$(...)"`. Three defec
 1. **It inverts under `-C`.** Every other gate in revision 1 used `-C "$WT"`. Run from `$WT`,
    `branch -a --contains <orphan>` returns `* (no branch)` — **non-empty ⇒ G4 PASSES on the exact
    commit it exists to protect.** Isomorphic to the `rev-list --not --all` trap revision 1
-   catalogues **twice**, shipped again with no negative control.
+   catalogs **twice**, shipped again with no negative control.
 2. **It misses tag-anchored commits.** After `git tag -a tagonly <orphan>`, `branch -a --contains`
    still returns empty (falsely refuses) while the `rev-list` form correctly returns empty. Found
    independently by A1 and B1. Revision 1's own §1.1 stated the criterion as *"no branch, remote
@@ -704,7 +704,7 @@ worktrees (§7.1).
 
 ## 6. Branch and remote deletion — the actually-ungated destructive operation
 
-**This is where the owner's checks 4/5/7 belong, and it is now the highest-value part of the
+**This is where the Overtoad's checks 4/5/7 belong, and it is now the highest-value part of the
 document** — because §0.3 establishes that the sanctioned vehicle force-deletes the local branch
 **and the remote ref** with no gate whatsoever, while revision 1 spent four gates on the removal half
 that git already partly protects.
@@ -796,7 +796,7 @@ Revision 1 dropped this. The argument was wrong three ways:
    inside the module docstring. The implementing code is `repo_allows_auto_merge` (`:495-510`), its
    guard (`:654-656`), `ARMABLE_STATES` (`:553`) and the call gate (`:930-933`). Found independently
    by A2 and B2 — citing documentation as an implementation site, in a section arguing from
-   implementation behaviour, is the §8.1 failure mode.
+   implementation behavior, is the §8.1 failure mode.
 2. **The source refutes the inference.** `safe_merge.py` is the tool that **prevents** both hazards:
    `ARMABLE_STATES` excludes `CLEAN`, so it never arms an already-green PR, and it gates the fallback
    on `allow_auto_merge`. The sanctioned merge path does not exhibit the harm revision 1 attributed
@@ -858,12 +858,12 @@ roughly 118 − 38 ≈ **80 trees**, and the 11 locked are a subset of the recen
 **Revision 1's sole stated cost was a category error.** It claimed *"the real documented cost is the
 memory budget — a diverging worktree `AGENTS.md` causes both copies to load."* `conf/memory_budget.json`
 contains **zero** occurrences of "worktree"; it caps character counts on always-loaded files and counts
-no worktrees. The diverging-`AGENTS.md` effect is real but **per-live-session**, borne by the owner,
+no worktrees. The diverging-`AGENTS.md` effect is real but **per-live-session**, borne by the Overtoad,
 and not a cost of the stale pile.
 
 **The one real ongoing cost is backup volume** (§5), and its fix is three Duplicati filters.
 
-### 7.2 It is not a licence for cross-session sweeping
+### 7.2 It is not a license for cross-session sweeping
 
 27 distinct live cwds under `Juniper/`, 53 `claude` processes, 11 juniper-ml worktrees held live.
 
@@ -898,7 +898,7 @@ added three, **all three inside revision 1 itself**:
 
 1. `commitBody | length` — 0 for both `null` and `""`.
 2. The soak binder's `ledger=N` — filename, not content.
-3. Case-sensitive trailer matching — GitHub normalises `Co-Authored-By`.
+3. Case-sensitive trailer matching — GitHub normalizes `Co-Authored-By`.
 4. Subject-in-body on single-commit PRs.
 5. Stale-vintage tree comparison.
 6. `orphaned = on_disk − linked` — algebra on counts, set-blind.
@@ -957,13 +957,13 @@ A correction that is only asserted is the same class of claim as the defect it r
 | — its dirt probe | Bare `status --porcelain`; no `-c status.showUntrackedFiles=normal`, no `-uall` | **Defect** — §3.2 |
 | — ignored-content guard | **Absent.** `curious-plotting-hummingbird/.env` is in its passing set today: unlocked, clean, HEAD an ancestor of `origin/main`. Every gate passes; the only thing between it and deletion is a probe that cannot see it | **Gap** |
 | `util/worktree_cleanup.bash` | `--force`/`-D` escalations **fixed and MERGED** — ml#1922, `5b521f7d`, 2026-09-12T10:30Z. *(A2 and B2 measured it as OPEN; it merged mid-round.)* | Adopt §3; extend its guard |
-| — its ignored guard | Covers `<wt>/cascor-snapshots/*.h5` at maxdepth 1 only. **Recall zero on the governed population**: of 118 trees, **0** have `cascor-snapshots/`, while **118/118** have non-empty `.playwright-mcp/` and `logs/` | **Generalise to §3.3's classes** |
+| — its ignored guard | Covers `<wt>/cascor-snapshots/*.h5` at maxdepth 1 only. **Recall zero on the governed population**: of 118 trees, **0** have `cascor-snapshots/`, while **118/118** have non-empty `.playwright-mcp/` and `logs/` | **Generalize to §3.3's classes** |
 | `util/ad-hoc/worktree_sweep_survey.bash` + `_apply.bash` | `SAFE/ACTIVE/DIRTY/BROKEN` taxonomy; both pin `-c status.showUntrackedFiles=normal`; apply guards **all** ignored content and **already refuses detached HEAD** | **Closest thing to a correct implementation.** G4 has a shipping precedent here |
 | — | **No liveness check in either** | Add G1 |
 | `util/ad-hoc/2026-08-28_p5_worktree_cleanup.py` | `--harvest DIR`, `default=None` | Reuse as G3's escape — **but it names no destination**, and harvest must not dereference symlinks (§3.6) |
 | `util/ad-hoc/2026-09-02_worktree_inuse_probe.py` | cwd + open-fd + argv; its own header says cmdline is WEAK and other users' `/proc` is unreadable | Advisory only; G1 supersedes it as the gate |
 | `util/remove_stale_worktrees.bash` | No predicate; selector matches **139/140**; no `set -euo pipefail`, no dry-run; **deletes the caller's own cwd** (git 2.53.0 carries no cwd refusal — only main-worktree, submodule, dirty, locked). Description corrected in ml#1922. Its `awk -F " "` defect is **latent**: 0/139 live paths contain a space, and `-F " "` is awk's default splitting anyway | **Delete or rename** (Q3) |
-| — its test | `TestRemoveStaleWorktrees` asserts removal **succeeds**; fixture builds a bare `worktrees/` and **never** a `.claude/worktrees/` case; wired into `ci.yml:246` **and** `main-verify.yml:404`. **CI pins the destructive behaviour as a contract** | Fix with the script |
+| — its test | `TestRemoveStaleWorktrees` asserts removal **succeeds**; fixture builds a bare `worktrees/` and **never** a `.claude/worktrees/` case; wired into `ci.yml:246` **and** `main-verify.yml:404`. **CI pins the destructive behavior as a contract** | Fix with the script |
 | — | The same test file also covers **`util/cleanup_open_worktrees.bash`**, which revision 1 never assessed | Q3's scope is wider than stated |
 | `util/worktree_new.bash` | Hardcoded to one branch name; activates conda env **`JuniperCascor`, which does not exist** (real: `JuniperCascor1`). Writes to `Juniper/worktrees`, so it created none of the 118 session trees | **Defect** — fix or retire |
 | `util/juniper-backup.bash` | `:111` excludes `.claude`, `.playwright-mcp`, `logs`, `reports`, `.serena`; `APPLICATION_REPOS` omits `worktrees` | **Not the backup of record** (§5). Leave it |
@@ -1006,7 +1006,7 @@ deletion.
    hand-copied entries against 121 patterns will rot (§3.3). Lower priority than it looks: the real
    evidence population is ~4 trees (§3.3).
 7. **Retire or rename `util/remove_stale_worktrees.bash`** and fix the CI test that pins its
-   destructive behaviour — noting it also covers `util/cleanup_open_worktrees.bash`.
+   destructive behavior — noting it also covers `util/cleanup_open_worktrees.bash`.
 8. **Three Duplicati exclusion filters** for regenerable classes under worktree roots (§5).
 9. **Add the counterweight** to `Juniper/AGENTS.md` § Worktree Procedures.
 
@@ -1020,7 +1020,7 @@ deletion.
   independent second sample — and it measures the wrong predicate. The predicate that matters is
   *"unlocked ⇒ safe to destroy"*, which has **two counterexamples in the last 24 hours** (§3.1 limit
   (c)). Hence the mtime veto in §7.2.
-- **Harness lock behaviour is measured, not promised.** Revision 1 proposed a canary asserting ≥1
+- **Harness lock behavior is measured, not promised.** Revision 1 proposed a canary asserting ≥1
   locked tree during an active session. **That canary cannot be built**: a fresh CI clone has no
   worktrees, and locally it is a tautology (the session running it holds its own lock). Its negative
   control cannot be constructed either. **Withdrawn** — no monitor is proposed, and the assumption is
@@ -1028,7 +1028,7 @@ deletion.
 
 ---
 
-## 10. Open questions for the owner
+## 10. Open questions for the Overtoad
 
 | # | question | status |
 |---|---|---|
@@ -1038,7 +1038,7 @@ deletion.
 | **Q4** | Accept §5's conclusion that no backup change is needed beyond the three Duplicati filters? | **OPEN** |
 | **Q5** | Given **~7 days** of real restore depth for a short-lived file (§0.1.1), should `reports/soak/runs/` be committed rather than gitignored? | **OPEN — and the question that actually matters.** Committing the evidence closes the exposure at source and makes G3 nearly moot. §0.1.1 strengthens this considerably over revision 2's first draft |
 | **Q8** | Should a restore drill be run against a worktree-resident path? | **OPEN — NEW.** None has ever been run (§5); the 2026-08-25 drills predate the current fileset and targeted other paths |
-| **Q6** | Should a peer session ever sweep, or only the owner plus the mtime veto? | **OPEN.** §7.2 argues owner-plus-veto |
+| **Q6** | Should a peer session ever sweep, or only the Overtoad plus the mtime veto? | **OPEN.** §7.2 argues Overtoad-plus-veto |
 | **Q7** | Extend to the other 9 repos' 129 worktrees, or leave this juniper-ml-scoped? | **OPEN** (§1.3) |
 
 ---

@@ -157,7 +157,7 @@ There is no HIGH. There is one MEDIUM: three of the rewrite's new "reconcile" cl
 
 - **Not re-run:** 3.14.2's 24 cases, mutation check 12/12, harness 62/62, lane B's 6.6 s and 10.5 s timings, and `d1c66a11`'s suite numbers. I read these from the reports.
 - **cascor on its locked pair:** JuniperCanopy1 lacks matplotlib, so I measured cascor only in JuniperCascor1, without its lifespan.
-- **Data's stack differs slightly from production:** data was imported from the main checkout at `1afc348` (its `app.py` equals `0f0f7e0e`'s), with sentry-sdk 2.62.0 rather than the locked 2.70.0. The probe initialised Sentry itself, because data's `configure_sentry` is a no-op on an empty DSN.
+- **Data's stack differs slightly from production:** data was imported from the main checkout at `1afc348` (its `app.py` equals `0f0f7e0e`'s), with sentry-sdk 2.62.0 rather than the locked 2.70.0. The probe initialized Sentry itself, because data's `configure_sentry` is a no-op on an empty DSN.
 - **Point-in-time values:** the `/tmp` figure at exactly 01:10Z, and the peer's draft at exactly 01:10Z. I reconstructed the draft from its transcript's edits.
 - **Other:** the owner's grant to [24f8d8], and whether the tmpfs scratchpad survives that session.
 

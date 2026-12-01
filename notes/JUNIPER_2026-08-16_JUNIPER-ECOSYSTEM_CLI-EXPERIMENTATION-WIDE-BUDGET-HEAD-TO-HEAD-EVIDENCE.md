@@ -27,7 +27,7 @@ Suites `e-j-h2h-wide-cap64-20260816T125456Z`, `e-j-h2h-wide-cap128-20260816T2224
 at an identical budget the two paths agree on validation accuracy to **+0.75 ± 0.52 pp** (CLI
 ahead, six paired replicates, one of them exactly 0.00 pp), while the direct CLI takes **1.99 ±
 0.21×** the training time. **100% of that time difference is the candidate phase**; the output
-phase is identical (1.03–1.05×). It is not the initialisation asymmetry — a control with both arms
+phase is identical (1.03–1.05×). It is not the initialization asymmetry — a control with both arms
 on network seed 42 widened the gap to 2.17× — and it is not host contention. This is the finding
 the smoke scale could not reach, because the gap compounds per growth iteration and a 2-unit cap
 has almost none.
@@ -86,14 +86,14 @@ must therefore be handed **the same generated cell file** — feeding it the han
 give every CLI replicate one seed while the service arm varied, which is precisely the artifact
 this campaign exists to avoid. The arm runner refuses any path that is not `*/cells/*/experiment.yaml`.
 
-### 2.1 The equalisation doctrine
+### 2.1 The equalization doctrine
 
 The direct CLI can only receive keys carried by `_W11_DATASET_KEY_MAP` / `_W11_TRAINING_KEY_MAP`
 (`juniper-cascor/src/main.py:228-249`). Every key is therefore in exactly one of three buckets:
 
 | bucket | meaning | keys here |
 | --- | --- | --- |
-| **MAPPED** | in the CLI map; both arms honour the configured value | `n_spirals`, `n_points_per_spiral`, `n_rotations`, `noise`, `train_ratio`, `test_ratio`, `seed`; `max_hidden_units`, `candidate_pool_size`, `learning_rate`, `correlation_threshold`, `patience`, `candidate_epochs`, `max_epochs`, `output_epochs` |
+| **MAPPED** | in the CLI map; both arms honor the configured value | `n_spirals`, `n_points_per_spiral`, `n_rotations`, `noise`, `train_ratio`, `test_ratio`, `seed`; `max_hidden_units`, `candidate_pool_size`, `learning_rate`, `correlation_threshold`, `patience`, `candidate_epochs`, `max_epochs`, `output_epochs` |
 | **EQUALISE** | not in the CLI map, but the value makes the service behave the way the CLI already does by default | `max_iterations`, `early_stopping` |
 | **OMIT** | not in the CLI map, and setting it would move one arm only — left unset so **both** fall through to the same `cascor_constants` default | `candidate_patience`, `candidate_learning_rate`, `convergence_threshold`, `candidate_convergence_threshold`; `algorithm`, `radius` |
 
@@ -109,7 +109,7 @@ Omission is doing real work, not hand-waving: `algorithm` is absent from the CLI
 take juniper-data's default — which the dataset metadata confirms *is* `modern`. Equality becomes
 structural rather than an assumption about anyone's defaults.
 
-### 2.2 A trap this campaign found: `max_epochs` alone de-equalises the arms
+### 2.2 A trap this campaign found: `max_epochs` alone de-equalizes the arms
 
 Not in the smoke pair's reasoning, and material at these caps.
 
@@ -135,7 +135,7 @@ ran per-round output passes at the 10000 default while these run at 2000.
 | choice | reason |
 | --- | --- |
 | hard spiral only (`n_rotations` 3.0) | the easy arm already saturates at val 1.000 at a cap of 8 (ml#1093); at 64–128 units it is pure ceiling effect — real hours, no answer |
-| pool **8**, not swept | the value the interesting region was characterised at; E-A settled that pool raises candidate correlation but not accuracy |
+| pool **8**, not swept | the value the interesting region was characterized at; E-A settled that pool raises candidate correlation but not accuracy |
 | caps 64 and 128 | §1.1 |
 | `max_iterations: 128` on both caps | must clear the largest cap or growth stops before the cap binds — the R-3 defect in a new costume. Holding it constant keeps the two suites differing in the axis under test alone |
 | per-pass budgets 2000 / 500 / patience 200 | spiral-baseline's, **not** the smoke pair's 100 / 50 / 50: under-training each of 64–128 units would compress both arms toward a floor and destroy the resolution this campaign is buying |
@@ -170,7 +170,7 @@ caps would have shared no datasets.
 > `self.config.random_seed or _CASCADE_CORRELATION_NETWORK_RANDOM_SEED` (`cascade_correlation.py:667`)
 > = `_PROJECT_RANDOM_SEED` = **42**, and nothing the driver can send reaches it: `TrainingParams` has
 > no seed field and is `extra="forbid"`, and the start body is only `{start_fresh, epochs?, params}`.
-> With `start_fresh: true` every service replicate re-seeds to 42 and initialises an **identical
+> With `start_fresh: true` every service replicate re-seeds to 42 and initializes an **identical
 > network**.
 > **Consequence:** the service spread bounds *data-draw* variance; the CLI spread bounds *data-draw +
 > init* variance. They are reported separately throughout and never combined into a single
@@ -187,7 +187,7 @@ no seed axis it yields N identical replicates.
 
 ---
 
-## 3. Equalisation, proven rather than asserted
+## 3. Equalization, proven rather than asserted
 
 Four independent proofs, none of them "we set the same YAML key".
 
@@ -238,7 +238,7 @@ on each arm of c000 — 130,000 epochs, identical.
 through `create_simple_config`, whose signature defaults `output_size=1` — the lifecycle manager
 overrides it from the staged dataset.)
 
-**What could not be equalised, and was therefore measured instead.** Beyond the YAML, the CLI
+**What could not be equalized, and was therefore measured instead.** Beyond the YAML, the CLI
 passes its own `_SPIRAL_PROBLEM_*` constant tier into the network config (`spiral_problem.py:420-445`),
 which the service never sees. Every one of those was resolved at runtime against the service's
 config default and they agree: `convergence_threshold` 0.001, `candidate_learning_rate` 0.1,
@@ -247,7 +247,7 @@ config default and they agree: `convergence_threshold` 0.001, `candidate_learnin
 `candidate_early_stopping` kwarg at all — candidate early stopping is the constant
 `_PROJECT_MODEL_CANDIDATE_EARLY_STOPPING = True` on both paths.
 
-That exhausts the configuration surface. **The network initialisation is the one difference that
+That exhausts the configuration surface. **The network initialization is the one difference that
 survives**, it cannot be closed through configuration, and §4.3 shows it is not a formality.
 
 ---
@@ -284,7 +284,7 @@ completely differently — all three replicates agree that the CLI is slower, an
 clear of its own spread. §4.3 is about why that ratio is nonetheless not yet a statement about the
 paths.
 
-r2 is the sharpest single illustration of the initialisation asymmetry: on **identical data** the
+r2 is the sharpest single illustration of the initialization asymmetry: on **identical data** the
 service stopped at 46 units and the CLI grew to 64 — different architectures at termination —
 and the two still landed on exactly the same validation accuracy, 0.9800.
 
@@ -347,7 +347,7 @@ about half a point of accuracy.
 
 The span ratio is stable at ~1.9×, so it deserves an explanation rather than a headline. Splitting
 each run's span into its candidate and output phases (`util/ad-hoc/2026-08-16_h2h_phase_split.py`)
-localises it completely — candidates are ~98% of the span on both arms:
+localizes it completely — candidates are ~98% of the span on both arms:
 
 | replicate | output phase | candidate phase |
 | --- | --- | --- |
@@ -377,9 +377,9 @@ service's usually do.
 Both arms carry the same `candidate_epochs` 500, `candidate_patience` 50 and
 `candidate_convergence_threshold` 0.001 (§3), and `_PROJECT_MODEL_CANDIDATE_EARLY_STOPPING` is a
 constant `True` on both. What differs is the network the candidates are fitting — which is exactly
-the one thing §3 could not equalise, and which §4.4 tests directly.
+the one thing §3 could not equalize, and which §4.4 tests directly.
 
-### 4.4 The initialisation control — the hypothesis is refuted
+### 4.4 The initialization control — the hypothesis is refuted
 
 §4.3 left one explanation standing: the arms start from different networks, so their candidates
 converge differently. The control tests it directly. Because the CLI derives its network seed from
@@ -406,7 +406,7 @@ So with the dataset identical, the network seed identical, every configuration k
 (§3), the same 64 growth iterations on both arms, and comparable host conditions, **the direct CLI
 still takes 2.17× as long, and all of it is in the candidate phase.**
 
-*One honest caveat on what "identical initialisation" bought.* The two runs are not bit-identical
+*One honest caveat on what "identical initialization" bought.* The two runs are not bit-identical
 after the first output pass — iteration 0 already differs (train loss 0.239994 / acc 0.6088 on the
 service vs 0.239272 / 0.5775 on the CLI), because the two processes consume randomness differently
 downstream of construction. The control removes the *structural seed asymmetry* documented in
@@ -437,7 +437,7 @@ found at cap 2 and what R-5 / ml#1093 / E-I found by other routes.
 
 **The wall-clock question is closed too, and the answer is new: there IS a path difference at wide
 budgets, and it is about a factor of two.** This is the finding the smoke scale could not reach,
-and its §6 said so — *"it does not bound a small one, and it says nothing about behaviour at the
+and its §6 said so — *"it does not bound a small one, and it says nothing about behavior at the
 64–128-unit budgets"*.
 
 | | span ratio (CLI / service) |
@@ -453,12 +453,12 @@ rather than a band:
 1. **A shared denominator.** Both arms are timed between the same pair of records around the same
    `CascadeCorrelationNetwork.fit` (§2.2a) — the thing the smoke note could not do, and which only
    became possible for the service arm with juniper-cascor#523.
-2. **It is localised.** The output phase is identical on every replicate (1.03–1.05×, and both
+2. **It is localized.** The output phase is identical on every replicate (1.03–1.05×, and both
    arms ran exactly 130,000 output epochs on cap-64 r0). **100% of the difference is the candidate
    phase**, which is ~98% of the training span at these caps.
 3. **The obvious confounds are eliminated, not assumed away.** Configuration is equal down to the
    CLI's private `_SPIRAL_PROBLEM_*` constant tier (§3); the datasets are the same content
-   addresses; the initialisation asymmetry was removed by direct experiment (§4.4) and the gap got
+   addresses; the initialization asymmetry was removed by direct experiment (§4.4) and the gap got
    *wider*; and host load differed by 8% across the control's two arms.
 
 **Why the smoke run saw none of this.** The gap lives in the candidate phase and therefore
@@ -491,7 +491,7 @@ Ordered by how much they constrain the headline.
 
 **1. The mechanism behind the ~2× is not identified — and the "every configuration explanation was
 eliminated" claim below was WRONG.** *(Updated 2026-08-20.)* The gap is real, reproduces six times,
-is confined to the candidate phase, and survives both the initialisation control and a contention
+is confined to the candidate phase, and survives both the initialization control and a contention
 check. But the sentence "Every configuration explanation was checked and eliminated (§3), which
 narrows it to the runtime level" did not hold: **juniper-cascor#531** found that the two entry
 points loaded BLAS with *different thread pools* — `main.py` capped `OMP_/MKL_/OPENBLAS_NUM_THREADS`
@@ -499,9 +499,9 @@ to 2, `uvicorn api.app:create_app` never executed that code — and #531 reporte
 a 1.52×** candidate-phase penalty at cap 16, acting through throughput *and* through epoch count
 (thread count changes BLAS reduction order, hence where a patience-based early stop fires).
 
-§3's equalisation was not sloppy; it was scoped to what a config file can express, and this was a
+§3's equalization was not sloppy; it was scoped to what a config file can express, and this was a
 decision made by *which file the process started in*. That is the lesson worth carrying: "every
-configuration key is equalised" is not the same statement as "the two processes are configured
+configuration key is equalized" is not the same statement as "the two processes are configured
 identically". Fixed in **#533** (one policy in `parallelism/blas_threads.py`, default no-op, opt in
 via `JUNIPER_CASCOR_BLAS_THREADS`). A residual remains and is unmeasured on post-#533 `main`.
 
@@ -514,7 +514,7 @@ was predicted before the run and is why the init control (§4.4) was run — the
 the asymmetry does not drive the wall-clock result, but it remains a limit on the *unpaired*
 per-arm spreads, which are the only figures that would have inherited it.
 
-**2a. The control equalises the seed, not the trajectory.** §4.4's two runs diverge after the
+**2a. The control equalizes the seed, not the trajectory.** §4.4's two runs diverge after the
 first output pass. What was controlled is the structural seed asymmetry; the runs are not the same
 run. A stricter control would need determinism guarantees neither path currently offers.
 
@@ -541,7 +541,7 @@ saturation, so the cap-128 service column measures headroom, not capacity. Only 
 (and both cap-128 CLI cells) are cap-bound runs.
 
 **7. These accuracies are not on E-I's capacity curve, for two independent reasons.** The
-equalisation doctrine forced `candidate_patience` to the module default 50 where
+equalization doctrine forced `candidate_patience` to the module default 50 where
 `spiral-baseline` — which E-I inherited — sets 100; and `output_epochs` is pinned at 2000 here
 where E-I left it at the 10000 default (§2.2). E-I's curve identified 64–128 units as the region
 worth probing; it is a targeting rationale and must not be used as a baseline for these numbers.
@@ -590,12 +590,12 @@ python util/ad-hoc/2026-08-16_h2h_phase_split.py <SERVICE_RUN_DIR>/logs <CLI_ARM
 
 Phases 2-5 were chained by `util/ad-hoc/2026-08-16_h2h_orchestrate.bash` so they ran back to back
 and strictly sequentially — two arms sharing 16 cores would inflate both walls, and this workload
-is CPU-bound (GPU utilisation stayed at ~1%; the candidate pool is ~8 forked workers at ~90% CPU
+is CPU-bound (GPU utilization stayed at ~1%; the candidate pool is ~8 forked workers at ~90% CPU
 each). `util/ad-hoc/2026-08-16_h2h_load_sampler.bash` recorded host load per minute alongside.
 
 Two supporting tools exist because the campaign needed them, and both are worth keeping:
 
-* `2026-08-16_h2h_preflight.py` materialises every cell through `run_suite`'s own code and asserts
+* `2026-08-16_h2h_preflight.py` materializes every cell through `run_suite`'s own code and asserts
   the invariants **before** the compute is spent. It caught two design errors during setup.
 * `2026-08-16_h2h_marker_sentinel.bash` tails each run's parent log from line 1 into a
   rotation-proof `markers.txt`. juniper-cascor#523 gave each run its own log but does not stop that
@@ -610,7 +610,7 @@ Evidence preserved under `~/.local/state/juniper-experiments/`: the three suite 
 `registry.jsonl`, `aggregate.csv`, `REPORT.md` and the per-cell resolved `experiment.yaml`), the
 per-cell service run dirs (manifest, `artifacts/results/`, per-run `logs/juniper_cascor.log*`), and
 `h2h-wide-2026-08-16/` holding every CLI arm's `cli_arm.json`, `direct_cli.log`, per-run parent log
-and the per-suite `datasets.json` equalisation listing, plus `host_load.tsv`. ~9 GB for the CLI
+and the per-suite `datasets.json` equalization listing, plus `host_load.tsv`. ~9 GB for the CLI
 side alone; `artifacts/` preserved throughout.
 
 **Teardown attested** after the final run: experiment ranges **8110-8139 / 8230-8259 / 8260-8289 —
@@ -639,8 +639,8 @@ have offered to kill.
 | `n_rotations` 3.0 floored by a 2-unit cap (smoke §6 limit 3) | **RESOLVED** — at 64–128 units the hard spiral reaches 0.97–1.00 on both arms |
 | Host state (smoke §6 limit 4) | **PARTIALLY REPAIRED** — per-minute load sampling from 13:26; the control has both arms sampled (load1 8.7 vs 9.4). The cap-64 pairs predate the sampler (§6 limit 5) |
 | F-5 "genuine service-tier limitation" | **STILL FALSE** — a fourth independent line; the service matches on accuracy at half the wall clock |
-| **Why the CLI's candidate phase costs ~2×** | **SUPERSEDED by juniper-cascor#531/#533** — see the row below. As written this row says "Configuration is excluded (§3)", and that turned out to be wrong in a specific and load-bearing way: the *entry point* was setting BLAS thread counts differently on the two paths (`main.py` capped OMP/MKL/OPENBLAS to 2; `uvicorn api.app:create_app` never ran that code), which is a configuration cause. (#531 sized it at **1.30× of a 1.52×** at cap 16; re-measured rep-paired at k=3 on 2026-08-22 it is **1.016× [0.885, 1.148]** — the asymmetry was real, its cost was not. See the 2026-08-21 residual note §4.3a.) §3's equalisation checked every key the *config file* can express; it could not see a decision made by which file the process started in. Initialisation (§4.4) and contention remain excluded |
+| **Why the CLI's candidate phase costs ~2×** | **SUPERSEDED by juniper-cascor#531/#533** — see the row below. As written this row says "Configuration is excluded (§3)", and that turned out to be wrong in a specific and load-bearing way: the *entry point* was setting BLAS thread counts differently on the two paths (`main.py` capped OMP/MKL/OPENBLAS to 2; `uvicorn api.app:create_app` never ran that code), which is a configuration cause. (#531 sized it at **1.30× of a 1.52×** at cap 16; re-measured rep-paired at k=3 on 2026-08-22 it is **1.016× [0.885, 1.148]** — the asymmetry was real, its cost was not. See the 2026-08-21 residual note §4.3a.) §3's equalization checked every key the *config file* can express; it could not see a decision made by which file the process started in. Initialization (§4.4) and contention remain excluded |
 | **The 1.99 ± 0.21× headline** | **SUPERSEDED — do not quote as current.** Every one of the 12 runs was cascor `3909d27`, i.e. **pre-#531/#533**: the CLI arm carried `main.py`'s `OMP=2` cap and the service arm did not. The gap on post-#533 `main` has never been measured; doing so is a deliverable of the successor arc. What survives unchanged: 100% of the difference is the candidate phase (output 1.03–1.05×), and it compounds per growth iteration, so a residual measured at cap 16 licenses nothing at cap 64/128 |
-| **Reproducibility of every single-run number here** | **QUALIFIED by [juniper-cascor#532](https://github.com/pcalnon/juniper-cascor/issues/532)** — identically-seeded runs do not reliably reproduce. Pairing cancels the data-draw term but not this, so the paired Δval above is sound while any *single-run* figure carries an undeclared spread. Characterised at N=20 in [`JUNIPER_2026-08-20_…SEED-REPRODUCIBILITY-EVIDENCE.md`](JUNIPER_2026-08-20_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-SEED-REPRODUCIBILITY-EVIDENCE.md) |
+| **Reproducibility of every single-run number here** | **QUALIFIED by [juniper-cascor#532](https://github.com/pcalnon/juniper-cascor/issues/532)** — identically-seeded runs do not reliably reproduce. Pairing cancels the data-draw term but not this, so the paired Δval above is sound while any *single-run* figure carries an undeclared spread. Characterized at N=20 in [`JUNIPER_2026-08-20_…SEED-REPRODUCIBILITY-EVIDENCE.md`](JUNIPER_2026-08-20_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-SEED-REPRODUCIBILITY-EVIDENCE.md) |
 | 3-seed spread at cap 128 | **NOT MEASURED** — deliberately traded for the init control; n = 2 there (§6 limit 4) |
 | R-6 stall-seconds gate blind at pool < 16 | **OPEN** — the gate keys only on `candidate_pool_size >= 16`, so this pool-8 campaign's wide caps were invisible to it and `execution.stall_seconds` had to be set by hand. Widening it to trigger on cap as well as pool remains a useful follow-up (out of scope here) |

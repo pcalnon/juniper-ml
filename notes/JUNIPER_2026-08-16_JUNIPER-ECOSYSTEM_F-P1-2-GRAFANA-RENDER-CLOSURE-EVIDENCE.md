@@ -57,7 +57,7 @@ host change was required to close this finding, and none was made.**
 against an assumption about the compose file that was never checked against the compose file. A
 port probe tells you something is listening; it does not tell you what. This is the same class as
 this program's earlier retraction and the E-I "different spirals" error: **a claim about a
-component must be read from that component, not inferred from its neighbourhood.**
+component must be read from that component, not inferred from its neighborhood.**
 
 ---
 
@@ -148,7 +148,7 @@ landed in its own `RUN_DIR/logs/`. The hazard H-7 described did not occur.
 
 | arm                                          | before                                  | now                                                   |
 |----------------------------------------------|-----------------------------------------|-------------------------------------------------------|
-| **F-P1-2**                                   | Owner decision, parked since 2026-08-07 | **CLOSED — premise false; no action taken or needed** |
+| **F-P1-2**                                   | The Overtoad decision, parked since 2026-08-07 | **CLOSED — premise false; no action taken or needed** |
 | **P1.6** interactive render                  | the only non-PASS arm of P1 smoke       | **PASS** (§2.4)                                       |
 | **P3 criterion 6** Grafana sub-arm           | "pending the F-P1-2 decision"           | **PASS** (§2.3, §2.4)                                 |
 | **P3 criterion 8** "both visible in Grafana" | "shares the F-P1-2 shadow"              | **PASS** — both services visible, run-scoped (§2.4)   |
@@ -165,7 +165,7 @@ succeed: it is configured for `:3000`, which the Domotz snap owns. It burns CPU 
 journal indefinitely. It is unrelated to Juniper — no Juniper component uses it, and the deploy
 stack's Grafana on `:3001` is unaffected.
 
-*Owner-directed remedy: repoint it to a free port* (`:3002` verified free). The reversible form is a
+*The Overtoad-directed remedy: repoint it to a free port* (`:3002` verified free). The reversible form is a
 systemd drop-in rather than editing the apt-managed `/etc/grafana/grafana.ini`, which a package
 upgrade may overwrite:
 
@@ -182,7 +182,7 @@ sudo systemctl daemon-reload && sudo systemctl restart grafana-server
 Requires sudo, so it is left for the operator; nothing in this program depends on it.
 
 > **Update (2026-08-17) — the port IS configurable at start time, proven three ways; and the drop-in
-> above is NOT the best form.** The owner asked (correctly) whether the port could be set at server
+> above is NOT the best form.** The Overtoad asked (correctly) whether the port could be set at server
 > start via command line, environment variable, or config file, rather than settling for a
 > hard-coded root-level fix. **All three are natively supported**, and two were demonstrated on this
 > host **without root**, by running the packaged binary as an unprivileged user against scratch dirs:
@@ -238,11 +238,11 @@ container mounts **`secrets.example/grafana_admin_password.txt`** (the repo-comm
 placeholder) at `/run/secrets/grafana_admin_password`, because juniper-deploy has no `.env` setting
 `GRAFANA_ADMIN_PASSWORD_FILE` and the compose default is the example path. The password Grafana
 actually accepts is the 32-char value in **`secrets/grafana_admin_password.txt`** — the volume was
-initialised from it.
+initialized from it.
 
 This is latent, not currently exploitable: Grafana reads `GF_SECURITY_ADMIN_PASSWORD` **at volume
 init only** (the known read-once class), so today the mismatch is invisible. The hazard is that
-**any volume re-initialisation silently sets the admin password to a value committed in a public
+**any volume re-initialization silently sets the admin password to a value committed in a public
 repository.** The fix is a one-line `.env` entry pointing `GRAFANA_ADMIN_PASSWORD_FILE` at
 `./secrets/grafana_admin_password.txt`, so the declared secret and the live secret agree. Filed for
 juniper-deploy; not changed here, since it is outside this program's scope and touches a running

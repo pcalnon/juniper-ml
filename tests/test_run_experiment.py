@@ -155,6 +155,9 @@ class _ScriptedState:
         # subsequent polls fail immediately with Connection refused (mid-drive tear-down).
         self.status_die_after: int | None = None
         self.eval_metrics_present = True
+        # juniper-ml#2064: the `/v1/metrics` body's `eval_metrics` block (the live labels plus cascor's `final`
+        # evaluation). None keeps the flat-scalars-only body every other test was written against.
+        self.eval_metrics_block: "dict | None" = None
         self.artifact_kind = "tabular"
         # Recurrence create_dataset path. 201 is the happy path; 422 is the csv_import
         # byte-cap class (ConfigError / exit 2); any other 5xx must stay RunFailed.
@@ -353,9 +356,11 @@ class _StubHandler(BaseHTTPRequestHandler):
             if state.metrics_final_status != 200:
                 self._send(state.metrics_final_status, json.dumps({"detail": "metrics final stub error"}).encode("utf-8"))
                 return
-            payload = {"epoch": 3, "train_loss": 0.1, "train_accuracy": 0.95, "hidden_units": 2}
+            payload: "dict[str, object]" = {"epoch": 3, "train_loss": 0.1, "train_accuracy": 0.95, "hidden_units": 2}
             if state.eval_metrics_present:
                 payload.update({"f1": 0.9, "precision": 0.88, "recall": 0.91, "roc_auc": 0.97})
+            if state.eval_metrics_block is not None:
+                payload["eval_metrics"] = state.eval_metrics_block
             self._send(200, _envelope(payload))
         elif path == "/v1/metrics/history":
             if state.metrics_history_status != 200:
@@ -1023,7 +1028,13 @@ class HappyPathTest(_StubTestCase):
         self.assertIn("artifacts/results/stats.json", manifest["artifacts"])
         self.assertIn("artifacts/results/summary.md", manifest["artifacts"])
         stats = json.loads((results / "stats.json").read_text(encoding="utf-8"))
-        self.assertEqual(stats["schema"], "juniper-experiment-stats/1")
+        # `/2` since juniper-ml#2064: `cascor.eval_scalars` is the labelled final evaluation, no longer the in-loop values.
+        self.assertEqual(stats["schema"], "juniper-experiment-stats/2")
+        # This stub body has the flat in-loop scalars and no eval_metrics block, so there is no final evaluation:
+        # the eval scalars say why, and the in-loop values stay in their own, labelled block.
+        self.assertEqual(stats["cascor"]["eval_scalars"]["absent"], "the /v1/metrics body carries no eval_metrics block")
+        self.assertIsNone(stats["cascor"]["eval_scalars"]["f1"])
+        self.assertEqual({name: stats["cascor"]["eval_scalars_in_loop"][name] for name in ("f1", "precision", "recall", "roc_auc", "held_out", "absent")}, {"f1": 0.9, "precision": 0.88, "recall": 0.91, "roc_auc": 0.97, "held_out": False, "absent": None})
         self.assertEqual(stats["identity"]["run_id"], "20260730T000000Z-beef")
         self.assertEqual(stats["dataset"]["shapes"], {"kind": "tabular", "n_train": 800, "n_test": 200, "n_features": 2, "n_classes": 2})
         correlation = stats["cascor"]["candidate_correlation"]
@@ -1236,6 +1247,60 @@ class StallWindowCoherenceTest(unittest.TestCase):
     def test_not_inert_when_the_window_fits_inside_the_budget(self) -> None:
         self.assertFalse(rx._stall_window_is_inert(1200.0, 3600.0))
         self.assertFalse(rx._stall_window_is_inert(120.0, 600.0))
+
+
+class WorstCaseBudgetTest(unittest.TestCase):
+    """juniper-ml#2210: ``worst_case_budget`` adds up the bounds the run paths put on each phase.
+
+    run_suite refuses a suite whose ``per_run_timeout_seconds`` does not exceed this sum for every
+    cell, so a term that drifts from its phase lets the subprocess kill land before the manifest
+    write again. The configs go through ``load_config``, as run_suite's do.
+    """
+
+    def _budget(self, cfg: dict, **overrides: float) -> dict:
+        with tempfile.TemporaryDirectory() as tmp:
+            return rx.worst_case_budget(rx.load_config(_write_config(Path(tmp), cfg)), **overrides)
+
+    def test_cascor_sums_the_health_waits_dataset_drive_and_teardown_settle(self) -> None:
+        self.assertEqual(self._budget(_base_config()), {"health_wait": 180.0, "dataset_create": 120.0, "drive": 30.0, "teardown_preempt": 30.0})
+
+    def test_cascor_snapshot_at_end_adds_its_own_bound(self) -> None:
+        cfg = _base_config()
+        cfg["outputs"]["snapshot_at_end"] = True
+        self.assertEqual(self._budget(cfg)["snapshot_at_end"], rx.SNAPSHOT_AT_END_TIMEOUT_SECONDS)
+
+    def test_recurrence_gives_each_enabled_phase_the_whole_wall_budget(self) -> None:
+        """Each phase's socket timeout is the full ``max_wall``, so they add rather than share one."""
+        self.assertEqual(self._budget(_recurrence_config()), {"health_wait": 180.0, "dataset_create": 120.0, "train": 30.0, "predict": 30.0, "crossval": 30.0})
+
+    def test_a_disabled_phase_adds_nothing(self) -> None:
+        cfg = _recurrence_config()
+        cfg["predict"]["enabled"] = False
+        del cfg["crossval"]
+        self.assertEqual(set(self._budget(cfg)), {"health_wait", "dataset_create", "train"})
+
+    def test_save_model_counts_the_larger_of_its_two_paths(self) -> None:
+        """The snapshot save is one wall-bounded POST; the re-fit is the version probe plus the CLI.
+        Which one runs is known only once the train has answered (juniper-ml#2211)."""
+        cfg = _recurrence_config()
+        cfg["outputs"]["save_model"] = True
+        self.assertEqual(self._budget(cfg)["save_model"], rx.MODEL_VERSION_PROBE_TIMEOUT_SECONDS + rx.SAVE_MODEL_REFIT_TIMEOUT_SECONDS)
+        cfg["outputs"]["max_wall_seconds"] = 900
+        self.assertEqual(self._budget(cfg)["save_model"], 900.0)
+
+    def test_the_flags_beat_the_yaml_as_on_the_run_paths(self) -> None:
+        cfg = _recurrence_config()
+        cfg["outputs"]["dataset_create_timeout_seconds"] = 300
+        self.assertEqual(self._budget(cfg)["dataset_create"], 300.0)
+        terms = self._budget(cfg, max_wall_seconds=2000, dataset_create_timeout_seconds=600, health_timeout=5)
+        self.assertEqual((terms["health_wait"], terms["dataset_create"], terms["train"], terms["crossval"]), (10.0, 600.0, 2000.0, 2000.0))
+
+    def test_each_fixed_term_is_the_constant_its_phase_passes(self) -> None:
+        """Read from the source: a literal back in one call site would leave its term counting a stale bound."""
+        source = Path(rx.__file__).read_text(encoding="utf-8")
+        for call in ("timeout=TEARDOWN_PREEMPT_TIMEOUT_SECONDS", "timeout=SNAPSHOT_AT_END_TIMEOUT_SECONDS", "timeout=MODEL_VERSION_PROBE_TIMEOUT_SECONDS", "timeout=SAVE_MODEL_REFIT_TIMEOUT_SECONDS"):
+            with self.subTest(call=call):
+                self.assertEqual(source.count(call), 1, call)
 
 
 class FailureArmsTest(_StubTestCase):
@@ -1583,6 +1648,20 @@ class RecurrencePathTest(_StubTestCase):
 
         self.assertIn("(recurrence)", stdout)
 
+    def test_service_default_theta_is_labelled_the_service_default_not_data_driven(self) -> None:
+        """The driver passes the YAML ``service:`` block to the stats, so an unset ``train.theta`` with ``service.default_theta`` set is labelled the service default.
+
+        The train body carries no theta either way: the service fills it from ``default_theta``
+        (juniper-recurrence ``routers/training.py``), so calling it data-driven named the wrong θ.
+        """
+        code, stdout = _invoke(self._config(service={"default_theta": 91.0}), self.run_dir)
+        self.assertEqual(code, rx.EXIT_SUCCESS, stdout)
+        self.assertNotIn("theta", self._posts("/v1/train")[0])
+        results = self.run_dir / "artifacts" / "results"
+        stats = json.loads((results / "stats.json").read_text(encoding="utf-8"))
+        self.assertEqual(stats["recurrence"]["theta"], {"value": 91.0, "note": "service default from service.default_theta; train.theta is unset"})
+        self.assertIn("- theta: 91.0 (service default from service.default_theta; train.theta is unset)", (results / "summary.md").read_text(encoding="utf-8"))
+
     def test_disabled_blocks_skip_phases(self) -> None:
         code, _ = _invoke(self._config(crossval=None, predict=None), self.run_dir)
         self.assertEqual(code, rx.EXIT_SUCCESS)
@@ -1709,7 +1788,7 @@ class RecurrencePathTest(_StubTestCase):
         capture.mkdir()
         stub = bindir / "juniper-recurrence"
         stub.write_text(
-            "#!/bin/bash\n" f"printf '%s\\n' \"$*\" > '{capture}/cmd.txt'\n" f"printf '%s\\n' \"$JUNIPER_DATA_URL\" > '{capture}/env.txt'\n" f"printf '%s\\n' \"${{LD_LIBRARY_PATH-<unset>}}\" > '{capture}/ld.txt'\n" "prev=''\nout=''\n" 'for a in "$@"; do [ "$prev" = "--out" ] && out="$a"; prev="$a"; done\n' '[ -n "$out" ] && : > "$out"\n' "exit 0\n",
+            f'#!/bin/bash\nprintf \'%s\\n\' "$*" > \'{capture}/cmd.txt\'\nprintf \'%s\\n\' "$JUNIPER_DATA_URL" > \'{capture}/env.txt\'\nprintf \'%s\\n\' "${{LD_LIBRARY_PATH-<unset>}}" > \'{capture}/ld.txt\'\nprev=\'\'\nout=\'\'\nfor a in "$@"; do [ "$prev" = "--out" ] && out="$a"; prev="$a"; done\n[ -n "$out" ] && : > "$out"\nexit 0\n',
             encoding="utf-8",
         )
         stub.chmod(0o755)
@@ -1802,7 +1881,7 @@ class DegradedOutcomeTest(_StubTestCase):
         bindir = self.tmp / "bin"
         bindir.mkdir()
         stub = bindir / "juniper-recurrence"
-        stub.write_text("#!/bin/bash\n" "prev=''\nout=''\n" 'for a in "$@"; do [ "$prev" = "--out" ] && out="$a"; prev="$a"; done\n' '[ -n "$out" ] && : > "$out"\n' "exit 0\n", encoding="utf-8")
+        stub.write_text('#!/bin/bash\nprev=\'\'\nout=\'\'\nfor a in "$@"; do [ "$prev" = "--out" ] && out="$a"; prev="$a"; done\n[ -n "$out" ] && : > "$out"\nexit 0\n', encoding="utf-8")
         stub.chmod(0o755)
         return bindir
 
@@ -1939,11 +2018,11 @@ def _fake_env(root: Path, name: str, *, model_version: "str | None" = "0.3.2", i
     bindir.mkdir(parents=True)
     python = bindir / "python3"
     probe_arm = "exit 1" if model_version is None else f"printf '%s\\n' {shlex.quote(model_version)}; exit 0"
-    python.write_text("#!/bin/bash\n" f'if [[ "${{1-}}" == "-c" ]]; then {probe_arm}; fi\n' 'exec /bin/bash "$@"\n', encoding="utf-8")
+    python.write_text(f'#!/bin/bash\nif [[ "${{1-}}" == "-c" ]]; then {probe_arm}; fi\nexec /bin/bash "$@"\n', encoding="utf-8")
     python.chmod(0o755)
     cli = bindir / "juniper-recurrence"
     argv_file = root / name / "argv.txt"
-    cli.write_text(f"#!{interpreter or python}\n" f"printf '%s\\n' \"$*\" > '{argv_file}'\n" "prev=''\nout=''\n" 'for a in "$@"; do [ "$prev" = "--out" ] && out="$a"; prev="$a"; done\n' '[ -n "$out" ] && : > "$out"\n' "exit 0\n", encoding="utf-8")
+    cli.write_text(f'#!{interpreter or python}\nprintf \'%s\\n\' "$*" > \'{argv_file}\'\nprev=\'\'\nout=\'\'\nfor a in "$@"; do [ "$prev" = "--out" ] && out="$a"; prev="$a"; done\n[ -n "$out" ] && : > "$out"\nexit 0\n', encoding="utf-8")
     cli.chmod(0o755)
     return cli, python
 
@@ -2280,6 +2359,65 @@ class CascorPlotsTest(_StubTestCase):
 
 
 @unittest.skipUnless(HAVE_NUMPY and HAVE_MPL, "numpy + matplotlib required for the SS8.1 plot set")
+class EvalScalarsEndToEndTest(_StubTestCase):
+    """juniper-ml#2064 through the real driver: stats.json, summary.md and eval_metrics.png report cascor's FINAL
+    evaluation as the run's eval scalars, labelled with its split and n, and keep the in-loop values labelled as such.
+
+    The ``eval_metrics`` blocks are keyed exactly as juniper-cascor main builds them: the live labels in
+    ``get_metrics`` and ``final`` from ``_compute_final_eval_metrics`` (``accuracy`` from #731). Their numbers are
+    run 20260916T002848Z-3959's, whose final block scored the test split.
+    """
+
+    LIVE_LABELS = {"enabled": True, "average": "macro", "split": "validation", "n_samples": 160, "n_classes": 2, "undefined": {}}
+    FINAL_TEST = {"f1": 0.899749373433584, "precision": 0.9020979020979021, "recall": 0.8994165045846069, "roc_auc": 0.9605445957210336, "average": "macro", "n_samples": 120, "n_classes": 2, "undefined": {}, "accuracy": 0.9, "split": "test", "final": True}
+
+    def _run(self, eval_metrics_block: dict) -> "tuple[dict, str, dict]":
+        self.state.eval_metrics_block = eval_metrics_block
+        cfg = _base_config()
+        cfg["outputs"]["plots"] = ["eval_metrics"]
+        code, _ = _invoke(_write_config(self.tmp, cfg), self.run_dir)
+        self.assertEqual(code, rx.EXIT_SUCCESS)
+        results = self.run_dir / "artifacts" / "results"
+        return json.loads((results / "stats.json").read_text(encoding="utf-8")), (results / "summary.md").read_text(encoding="utf-8"), _manifest(self.run_dir)
+
+    def test_a_test_split_final_evaluation_is_the_runs_eval_scalars_in_all_three_outputs(self) -> None:
+        stats, summary, manifest = self._run({**self.LIVE_LABELS, "final": self.FINAL_TEST})
+        held, in_loop = stats["cascor"]["eval_scalars"], stats["cascor"]["eval_scalars_in_loop"]
+        self.assertEqual({key: held[key] for key in ("split", "n_samples", "held_out", "absent", "accuracy", "f1", "roc_auc")}, {"split": "test", "n_samples": 120, "held_out": True, "absent": None, "accuracy": 0.9, "f1": 0.899749373433584, "roc_auc": 0.9605445957210336})
+        # The stub's flat fields are the in-loop values; they keep their own label and never become the eval scalars.
+        self.assertEqual({key: in_loop[key] for key in ("split", "n_samples", "held_out", "absent", "f1", "roc_auc")}, {"split": "validation", "n_samples": 160, "held_out": False, "absent": None, "f1": 0.9, "roc_auc": 0.97})
+        self.assertIn("### Eval scalars (final evaluation: test split, n=120, held out)\n\n- accuracy: 0.9\n- f1: 0.899749\n", summary)
+        self.assertIn("### In-loop eval scalars (validation split, n=160, NOT held out: the in-loop split)\n\n- f1: 0.9\n", summary)
+        self.assertEqual(manifest["driver"]["plots"]["rendered"], ["eval_metrics"])
+        raw = (self.run_dir / "artifacts" / "plots" / "eval_metrics.png").read_bytes()
+        self.assertTrue(raw.startswith(PNG_MAGIC))
+        self.assertGreater(len(raw), 1500)
+
+    def test_a_validation_split_final_evaluation_is_labelled_not_held_out(self) -> None:
+        stats, summary, _ = self._run({**self.LIVE_LABELS, "final": {**self.FINAL_TEST, "split": "validation", "n_samples": 160}})
+        self.assertEqual({key: stats["cascor"]["eval_scalars"][key] for key in ("split", "n_samples", "held_out", "accuracy")}, {"split": "validation", "n_samples": 160, "held_out": False, "accuracy": 0.9})
+        self.assertIn("### Eval scalars (final evaluation: validation split, n=160, NOT held out: the in-loop split)", summary)
+
+    def test_no_final_evaluation_says_why_and_borrows_nothing(self) -> None:
+        # A service before juniper-cascor#614 sends no `final` key at all: the eval scalars stay empty, with the reason.
+        stats, summary, manifest = self._run(dict(self.LIVE_LABELS))
+        held = stats["cascor"]["eval_scalars"]
+        self.assertEqual(held["absent"], "the service predates the final evaluation (juniper-cascor#614): eval_metrics has no final block")
+        self.assertEqual([held[name] for name in ("accuracy", "f1", "precision", "recall", "roc_auc")], [None] * 5, "never the in-loop values")
+        self.assertIn("### Eval scalars (final evaluation: none)\n\n(none: the service predates the final evaluation (juniper-cascor#614)", summary)
+        self.assertEqual(manifest["driver"]["plots"]["rendered"], ["eval_metrics"], "the in-loop bars are still drawn, under their own label")
+
+    def test_disabled_eval_metrics_say_so_and_the_plot_is_a_skip(self) -> None:
+        self.state.eval_metrics_present = False
+        stats, summary, manifest = self._run({**self.LIVE_LABELS, "enabled": False, "split": None, "n_samples": None, "final": None})
+        for key in ("eval_scalars", "eval_scalars_in_loop"):
+            self.assertEqual(stats["cascor"][key]["absent"], "eval metrics disabled (JUNIPER_CASCOR_EVAL_METRICS_ENABLED)", key)
+        self.assertIn("(none: eval metrics disabled (JUNIPER_CASCOR_EVAL_METRICS_ENABLED)", summary)
+        self.assertEqual(manifest["driver"]["plots"]["rendered"], [])
+        self.assertIn("no eval metrics to plot", manifest["driver"]["plots"]["skipped"][0]["reason"])
+
+
+@unittest.skipUnless(HAVE_NUMPY and HAVE_MPL, "numpy + matplotlib required for the SS8.1 plot set")
 class PlotRendererUnitTest(unittest.TestCase):
     """Unit arms for plots_cascor.py: synthetic payloads in, non-degenerate PNGs (or ValueError) out."""
 
@@ -2298,8 +2436,92 @@ class PlotRendererUnitTest(unittest.TestCase):
             self.plots.render_training_history([], "t", self.tmp / "history.png")
 
     def test_render_eval_metrics_rejects_all_null(self) -> None:
-        with self.assertRaises(ValueError):
-            self.plots.render_eval_metrics({"f1": None, "precision": None}, "t", self.tmp / "eval.png")
+        # Since juniper-ml#2064 the renderer takes the labelled blocks, so the all-null body goes through the real derivation.
+        blocks = rx._load_sibling("stats_summary.py").cascor_eval_blocks({"f1": None, "precision": None})
+        with self.assertRaises(ValueError) as ctx:
+            self.plots.render_eval_metrics(blocks, "t", self.tmp / "eval.png")
+        self.assertIn("no eval metrics to plot", str(ctx.exception))
+        self.assertFalse((self.tmp / "eval.png").exists())
+
+    def test_a_schema_1_cascor_block_is_not_drawn_as_the_run_eval_scalars(self) -> None:
+        """juniper-experiment-stats/1 stored the in-loop numbers under eval_scalars, with no split.
+
+        Re-plotting that block must not draw them as the run's eval scalars (juniper-ml#2064).
+        """
+        from tests.cascor_eval_fixtures import V1_STATS_CASCOR
+
+        legacy_f1 = V1_STATS_CASCOR["eval_scalars"]["f1"]
+        names, series, subtitle = self.plots.eval_metrics_series(V1_STATS_CASCOR)
+        self.assertEqual(series, [])
+        self.assertEqual(names, [])
+        self.assertEqual(subtitle, "no final evaluation (no labelled final-evaluation block): the in-loop bars are NOT the run's eval scalars")
+        self.assertNotIn(str(legacy_f1), subtitle)
+        with self.assertRaises(ValueError) as ctx:
+            self.plots.render_eval_metrics(V1_STATS_CASCOR, "legacy", self.tmp / "legacy.png")
+        self.assertIn("no eval metrics to plot", str(ctx.exception))
+        self.assertIn("no labelled final-evaluation block", str(ctx.exception))
+        self.assertNotIn(str(legacy_f1), str(ctx.exception))
+        self.assertFalse((self.tmp / "legacy.png").exists())
+
+    def test_unlabelled_numbers_beside_a_real_in_loop_block_stay_off_the_bars(self) -> None:
+        """The same unlabelled eval_scalars, next to a labelled in-loop block, are still not the final evaluation."""
+        from tests.cascor_eval_fixtures import V1_STATS_CASCOR
+
+        legacy = V1_STATS_CASCOR["eval_scalars"]
+        blocks = {
+            "eval_scalars": dict(legacy),
+            "eval_scalars_in_loop": {"split": "training", "n_samples": 200, "held_out": False, "absent": None, "f1": 0.4},
+        }
+        names, series, subtitle = self.plots.eval_metrics_series(blocks)
+        self.assertEqual([(role, label) for role, label, _ in series], [("in-loop", "in-loop: training split, n=200, NOT held out: the training split")])
+        self.assertEqual(series[0][2], {"f1": 0.4})
+        self.assertNotIn(legacy["f1"], series[0][2].values())
+        self.assertEqual(names, ["f1"])
+        self.assertEqual(subtitle, "no final evaluation (no labelled final-evaluation block): the in-loop bars are NOT the run's eval scalars")
+        raw = self.plots.render_eval_metrics(blocks, "mixed", self.tmp / "mixed.png").read_bytes()
+        self.assertTrue(raw.startswith(PNG_MAGIC))
+
+    def test_an_absent_block_keeps_stale_numbers_off_the_bars(self) -> None:
+        """A block that says why it is absent must not contribute bars, even when stale scores are still on it."""
+        reason = "eval metrics disabled (JUNIPER_CASCOR_EVAL_METRICS_ENABLED)"
+        stale = 0.9187214255011527
+        blocks = {
+            "eval_scalars": {"split": "test", "n_samples": 120, "held_out": True, "absent": reason, "f1": stale, "accuracy": 0.9},
+            "eval_scalars_in_loop": {"split": "validation", "n_samples": 160, "held_out": False, "absent": None, "f1": 0.5},
+        }
+        names, series, subtitle = self.plots.eval_metrics_series(blocks)
+        self.assertEqual([role for role, _, _ in series], ["in-loop"])
+        self.assertEqual(series[0][2], {"f1": 0.5})
+        self.assertNotIn(stale, series[0][2].values())
+        self.assertNotIn(0.9, series[0][2].values())
+        self.assertEqual(names, ["f1"])
+        self.assertEqual(subtitle, f"no final evaluation ({reason}): the in-loop bars are NOT the run's eval scalars")
+        blocks["eval_scalars_in_loop"]["absent"] = reason
+        blocks["eval_scalars_in_loop"]["f1"] = stale
+        with self.assertRaises(ValueError) as ctx:
+            self.plots.render_eval_metrics(blocks, "absent", self.tmp / "absent.png")
+        self.assertIn("no eval metrics to plot", str(ctx.exception))
+        self.assertIn(reason, str(ctx.exception))
+        self.assertFalse((self.tmp / "absent.png").exists())
+
+    def test_a_numeric_string_is_not_a_bar(self) -> None:
+        """A score stored as text is not a measurement. float() would accept it; the plot must not."""
+        blocks = {
+            "eval_scalars": {"split": "test", "n_samples": 120, "held_out": True, "absent": None, "f1": "0.9187214255011527", "accuracy": 0.5},
+            "eval_scalars_in_loop": {"split": "validation", "n_samples": 160, "held_out": False, "absent": None, "f1": "0.4"},
+        }
+        _, series, subtitle = self.plots.eval_metrics_series(blocks)
+        self.assertEqual([role for role, _, _ in series], ["final evaluation"])
+        self.assertEqual(series[0][2], {"accuracy": 0.5})
+        self.assertNotIn("it defined no metric", subtitle)
+        string_only = {
+            "eval_scalars": {"split": "test", "n_samples": 120, "held_out": True, "absent": None, "accuracy": "0.0", "f1": "0.9"},
+            "eval_scalars_in_loop": {"split": "validation", "n_samples": 160, "held_out": False, "absent": None, "f1": 0.4},
+        }
+        _, series, subtitle = self.plots.eval_metrics_series(string_only)
+        self.assertEqual([role for role, _, _ in series], ["in-loop"])
+        self.assertEqual(series[0][2], {"f1": 0.4})
+        self.assertEqual(subtitle, "eval scalars = the final evaluation (test split, n=120, held out); it defined no metric")
 
     def test_render_candidate_correlation_rejects_empty_cells(self) -> None:
         rows = [{"ts_unix": "1.0", "juniper_cascor_candidate_correlation": "", "current_hidden_units": "0"}]

@@ -94,6 +94,6 @@ Excluded as not literal pins: ml `publish-ci-tools.yml:152` (`==${version}`), ml
 
 11. canopy#655 (OPEN, MERGEABLE, head `35e78350`) — **CONFIRMED**, NONE. Line 517 changes only the range, and the new range equals canopy `ci.yml` job `unit-tests`, step "Preflight - Environment Floor-Drift Check". The only other change in the file is the `**Last Updated**` header date (2026-09-17 → 2026-09-22).
 
-**Overall: PASS WITH FINDINGS.** The live-pin census and all seven edits hold. The claim that exactly these docs were stale fails. Before that claim is repeated, cascor-client `docs/REFERENCE.md:715` and ml `docs/REFERENCE.md:3023` need fixing. Separately, the census script needs to recognise a range that does not sit right after the package name before its exit 0 can be taken to mean "clean".
+**Overall: PASS WITH FINDINGS.** The live-pin census and all seven edits hold. The claim that exactly these docs were stale fails. Before that claim is repeated, cascor-client `docs/REFERENCE.md:715` and ml `docs/REFERENCE.md:3023` need fixing. Separately, the census script needs to recognize a range that does not sit right after the package name before its exit 0 can be taken to mean "clean".
 
 My scripts and saved tarballs are in `/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/97c72736-b353-43fe-9e6f-efaa8cf3be0c/scratchpad/lanes/a3/`. The ones that back these findings are `census.py`, `window.py`, `orphan_ranges.py`, `attack.py`, `postfix_sim.py` and `job_map.py`.

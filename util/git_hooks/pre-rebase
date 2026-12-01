@@ -1,0 +1,52 @@
+#!/bin/sh
+# juniper-local-main-guard: pre-rebase
+#
+# Project:     Juniper
+# Sub-Project: juniper-ml
+# Application: local git hook, installed by `python3 util/local_main_sync.py guard --apply`
+# Author:      Paul Calnon (authored via Claude Code)
+# License:     MIT License
+#
+# Refuses to rebase 'main' while it holds commits that the rebase's upstream lacks. With
+# pull.rebase=true, `git pull` on a diverged local main replays its local commits onto every new
+# origin/main, silently. Worse, git skips a replayed commit whose change a pull request has since
+# landed but keeps any revert of it, so an add-then-revert pair that netted to nothing becomes a lone
+# commit that deletes upstream work. That is how juniper-ml's local main came to hold two commits
+# undoing pull requests #2701 and #2705 on 2026-11-29:
+# notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md.
+#
+# git passes the upstream as $1 and, when it is not the current branch, the branch being rebased as
+# $2. A rebase that would replay nothing (local main merely behind) is let through. Anything this
+# hook cannot count is refused, but only for main.
+#
+# Deliberate bypass, for one command: JUNIPER_ALLOW_COMMIT_ON_MAIN=1 git <command>
+
+[ "${JUNIPER_ALLOW_COMMIT_ON_MAIN:-}" = 1 ] && exit 0
+if [ -n "${2:-}" ]; then
+    branch=${2#refs/heads/}
+else
+    branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || exit 0
+fi
+[ "$branch" = main ] || exit 0
+
+ahead=unknown
+if [ -n "${1:-}" ]; then
+    ahead=$(git rev-list --count "$1..refs/heads/main" 2>/dev/null) || ahead=unknown
+fi
+[ "$ahead" = 0 ] && exit 0
+
+# git runs a hook from the top of the working tree. juniper-ml carries the tool; every other
+# repository is pointed at juniper-ml's copy, aimed back at itself with --repo.
+tool="python3 util/local_main_sync.py"
+[ -f util/local_main_sync.py ] || tool="python3 ~/Development/python/Juniper/juniper-ml/util/local_main_sync.py --repo ."
+
+cat >&2 <<EOF
+juniper local-main guard: refusing to rebase 'main': it holds $ahead commit(s) that ${1:-the upstream} lacks.
+  main takes changes only through pull requests, so local main should only ever fast-forward to
+  origin/main. Replaying local commits onto it hides the divergence, and once a pull request lands
+  one of them, git drops it here while keeping any revert of it, which then undoes the merged work.
+  See what they are:       $tool status
+  Keep them, reset main:   $tool repair --apply
+  Deliberate bypass:       JUNIPER_ALLOW_COMMIT_ON_MAIN=1 git <command>
+EOF
+exit 1

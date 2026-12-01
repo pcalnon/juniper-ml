@@ -13,11 +13,11 @@
 Whether and how the juniper-recurrence service persists a trained LMU, so that canopy's snapshot
 affordance stops reporting success over a model it never saved.
 
-Three questions needed an owner ruling — §4 (where the bytes live), §5 (retention), §6 (what a
+Three questions needed an Overtoad ruling — §4 (where the bytes live), §5 (retention), §6 (what a
 restored model reports). §7–§8 are the mechanical consequence of those answers and need no ruling.
 
 **All three were ruled on 2026-09-16; the answers are in §11.** §4–§6 are left as written, so the
-reasoning that was put to the owner stays readable next to what was decided — including §4's
+reasoning that was put to the Overtoad stays readable next to what was decided — including §4's
 recommendation, which the ruling **corrects**.
 
 ---
@@ -49,7 +49,7 @@ For a benchmarking platform this is the N5 class — *"silent misattribution is 
 control"* — except it spans provenance rather than a label: a restored run is presented as the run
 that was saved.
 
-**There is nothing to serialise today.** `RecurrenceServiceAdapter` (`juniper-canopy/src/backend/
+**There is nothing to serialize today.** `RecurrenceServiceAdapter` (`juniper-canopy/src/backend/
 recurrence_service_adapter.py`) exposes only `train` and `training_status`. Upstream the service
 offers `/v1/train`, `/v1/predict`, `/v1/model`, `/v1/crossval`, `/v1/crossval/status`,
 `/v1/dataset`, `/v1/training/status` — and `/v1/model` returns **topology + metrics**
@@ -76,7 +76,7 @@ offers `/v1/train`, `/v1/predict`, `/v1/model`, `/v1/crossval`, `/v1/crossval/st
 
 Every readout implements `save_state()` (`readouts.py:90`, `:200`, `:320`; `_readout_mlp.py:190`).
 
-**Consequence for scope: this work is HTTP surface, not persistence.** No serialisation needs to be
+**Consequence for scope: this work is HTTP surface, not persistence.** No serialization needs to be
 designed, written or validated. That is what makes the feature tractable at all.
 
 ---
@@ -142,7 +142,7 @@ and `dataset: DatasetDescriptor`. **A restore has the model and none of the othe
 `status()` (`:69`) returns `("trained", ...)` iff `_model is not None`, so a restored model reports
 `trained` regardless.
 
-The trap: making the tuple well-formed by *synthesising* a `TrainResult` would fabricate metrics
+The trap: making the tuple well-formed by *synthesizing* a `TrainResult` would fabricate metrics
 for a run this process never performed — the exact defect class Y2 exists to close.
 
 **Two facts make the honest answer cheap:**
@@ -159,7 +159,7 @@ for a run this process never performed — the exact defect class Y2 exists to c
 - **A — "trained, no run result".** Add a `set_restored(model, source)` to `AppState` that sets
   `_model` and leaves `_result` / `_events` / `_dataset` as `None`, plus a provenance marker naming
   the snapshot id. `/v1/training/status` reports `trained` with `result: null`.
-- **B — synthesise a `TrainResult`** from the metrics stored in the snapshot's `meta`. Makes the
+- **B — synthesize a `TrainResult`** from the metrics stored in the snapshot's `meta`. Makes the
   status shape uniform — and reports a training run that did not happen in this process, with
   epoch/timing fields that are either fabricated or zero.
 - **C — a distinct `restored` status** alongside `idle` / `trained`. Most precise, but every
@@ -181,9 +181,9 @@ fabricated result for an ambiguous one.
 Mirroring cascor's shape (`juniper-cascor/src/api/routes/snapshots.py`), minus the cascade-specific
 verbs (`retrain`, `resume`, `replay`) which have no LMU meaning:
 
-| Method + path | Behaviour |
+| Method + path | Behavior |
 |---|---|
-| `POST /v1/model/snapshots` | Serialise `state.model` via `LMUSerializer.save` into `snapshots_dir`. **409** when `state.model is None`, mirroring `/v1/model`'s existing refusal. Returns id, created, size, and the stored `meta`. |
+| `POST /v1/model/snapshots` | Serialize `state.model` via `LMUSerializer.save` into `snapshots_dir`. **409** when `state.model is None`, mirroring `/v1/model`'s existing refusal. Returns id, created, size, and the stored `meta`. |
 | `GET /v1/model/snapshots` | List stored snapshots (id, created, size, `meta` summary). |
 | `GET /v1/model/snapshots/{id}` | One snapshot's metadata. |
 | `POST /v1/model/snapshots/{id}/restore` | `LMUSerializer.load` into `AppState` via `set_restored`. **404** unknown id. |
@@ -194,7 +194,7 @@ Notes that are consequences, not choices:
   before calling it rather than relying on the exception.
 - `load` appends `.npz` when absent (`:327-329`); ids should be stored without the extension so the
   two halves agree.
-- The id must be sanitised against traversal before joining it to `snapshots_dir` — canopy already
+- The id must be sanitized against traversal before joining it to `snapshots_dir` — canopy already
   has `_sanitize_snapshot_name` for its own path and the service needs its own equivalent.
 
 ---
@@ -216,7 +216,7 @@ Notes that are consequences, not choices:
 
 ## 9. Explicitly out of scope
 
-- **Changing demo-mode snapshot behaviour.** A metadata-only snapshot of a synthetic in-process
+- **Changing demo-mode snapshot behavior.** A metadata-only snapshot of a synthetic in-process
   model may well be intended. This design does not rule on it.
 - **Cross-service snapshot portability.** A cascor `.h5` and an LMU `.npz` are different formats for
   different models; nothing here makes them interchangeable.
@@ -226,7 +226,7 @@ Notes that are consequences, not choices:
 
 ---
 
-## 10. Owner rulings needed
+## 10. The Overtoad rulings needed
 
 | § | Question | Recommendation |
 |---|---|---|
@@ -244,7 +244,7 @@ so the endpoints can be exercised before anything depends on them.
 
 All three questions are answered. One ruling **corrects this document's own recommendation**; one
 **departs from it**. Both are recorded here rather than by rewriting §4–§6, so the reasoning that
-was put to the owner stays legible next to what was decided.
+was put to the Overtoad stays legible next to what was decided.
 
 | § | Question | Ruling | vs. §4–§6's recommendation |
 |---|---|---|---|

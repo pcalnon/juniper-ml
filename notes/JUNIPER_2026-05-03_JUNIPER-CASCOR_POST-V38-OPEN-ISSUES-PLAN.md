@@ -10,7 +10,7 @@
 
 ## 0. Context
 
-The V01-V38 alignment cycle catalogue is closed. At cycle end, the absolute-final closeout enumerated five remaining open items handed off to follow-up work:
+The V01-V38 alignment cycle catalog is closed. At cycle end, the absolute-final closeout enumerated five remaining open items handed off to follow-up work:
 
 1. RC-4 multiprocessing race in cascor's candidate-training distributor (narrowed during V38 Phase A.2; needs a Docker repro env).
 2. Net-new `test_snapshot_route_coverage.py` failure on cascor main from PRs #177-179.
@@ -227,7 +227,7 @@ Verified locally with a 3-line h5py reproducer: ``create_dataset(..., compressio
 
 **Fix.** Two coordinated patches:
 
-1. **Save side** (``snapshot_common.save_numpy_array``): fall back to an uncompressed dataset when ``array.ndim == 0``. Compression behaviour for every 1+-d call site is unchanged. Documented schema (``bias/0050  (float32 dataset, [])  — scalar``) is preserved.
+1. **Save side** (``snapshot_common.save_numpy_array``): fall back to an uncompressed dataset when ``array.ndim == 0``. Compression behavior for every 1+-d call site is unchanged. Documented schema (``bias/0050  (float32 dataset, [])  — scalar``) is preserved.
 2. **Load side** (``snapshot_common.load_numpy_array``): the helper was using ``dataset[:]`` which raises ``ValueError: Illegal slicing argument for scalar dataspace`` on 0-d datasets. After the save-side fix, ``test_meta_attrs_persist`` passed but the three round-trip tests still failed — ``_load_weight_history`` raised on the first scalar bias and ``_load_training_history`` swallowed the exception, degrading ``weight_history`` to ``None``. Use ``dataset[()]`` for 0-d, ``dataset[:]`` otherwise.
 
 Both patches required; either alone leaves the cluster broken.

@@ -76,7 +76,7 @@ did not have — was applied.
 ## Unresolved
 
 - Which of two measurement ranges for juniper-data#381 is right (the register carries the union of
-  round 37's and round 1's, labelled as such); neither was re-run in round 2.
+  round 37's and round 1's, labeled as such); neither was re-run in round 2.
 - Whether cascor's `Test (Python 3.12)` failure on the merged head was the drift assertion or
   coverage — no lane read the job log. It merged red either way, so it is not a required check there.
 

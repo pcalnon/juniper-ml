@@ -24,7 +24,7 @@ instrument, universal quantifiers) × **high criticality** (gates a merge; sanct
 spend guard) → top-right cell, so **3+ Lane A on distinct entry points, 2+ Lane B on opposing
 briefs, ≥2 iterations**.
 
-**This document decides no owner question.** §8 records the open ones unchanged.
+**This document decides no Overtoad question.** §8 records the open ones unchanged.
 
 ## 2. Verdict
 
@@ -158,7 +158,7 @@ required:
 - **pre-intervention: 24/35 = 68.6%, `[0.520, 0.814]` — NOT terminal**
 - post-intervention: 2/8 = 25.0%, far below `TARGET_PROBE_RUNS = 35`
 
-`analyse()` has no era filter, so the instrument structurally cannot honour §15.4 and emitted the
+`analyse()` has no era filter, so the instrument structurally cannot honor §15.4 and emitted the
 forbidden statistic on request.
 
 §15.4 carries a **second** rule that is also breached: *"The four probes are the only ones this
@@ -166,7 +166,7 @@ intervention touches."* The 8 post-intervention runs are P02, P21×2, P14, P23, 
 **4 of 8 are on probes rung 1 never touched**. So the post-intervention sample is not a clean
 measurement of the intervention either; neither corpus is a clean read.
 
-### 4.7 Retention moved 20.9 points by relabelling — MAJOR
+### 4.7 Retention moved 20.9 points by relabeling — MAJOR
 
 `RESCORE_OUTCOMES = ("source-recovered",)` — the rescore verb is **one-way** and can only move a
 row in the retention-raising direction.
@@ -220,7 +220,7 @@ The handoff calls `--force` "expected and sanctioned" per §8.3 of
 §8.3 says: *"The guard is not harmful — it still prevents unattended runaway spend … **Left in
 place for now; flagged so it is changed deliberately rather than discovered later.**"* Its
 conclusion is *leave it and change it deliberately*. §10.5 of the same document lists the
-`--force` question as an **open owner decision**, which the handoff's own "do not decide these"
+`--force` question as an **open Overtoad decision**, which the handoff's own "do not decide these"
 list omits and then decides.
 
 ### 4.10 Not executable as written — MAJOR
@@ -266,7 +266,7 @@ checked, so an unreadable ledger yields `verdict=""` and the spend control passe
 Recorded rather than dropped, per procedure §5.3. Round 2 resolved three of these, **two against
 the reconciler.**
 
-- **"n=10 is worse than n=8"** (Lane B1). **RESOLVED IN THE VALIDATOR'S FAVOUR.** Round 1's
+- **"n=10 is worse than n=8"** (Lane B1). **RESOLVED IN THE VALIDATOR'S FAVOR.** Round 1's
   reconciler tested the wrong quantity — the interval at the observed rate, where n=10 is
   strictly tighter — and recorded the claim Open. At the level the claim was actually about,
   **power over the sampling distribution**, it is true at every rate in range, because the
@@ -286,7 +286,7 @@ the reconciler.**
   positions above will drift again.
 - **The other two amputation leads** (Lane B2), spot-checked in round 2 and both holding:
   `util/ad-hoc/2026-08-21_soak_probe_evidence.py` is genuinely uninvoked by any script (every
-  other hit is prose), and BET-FAILING's prescribed action really is *"Revisit owner decision #7.
+  other hit is prose), and BET-FAILING's prescribed action really is *"Revisit Overtoad decision #7.
   Never re-inline"* — neither quoted nor acted on anywhere in this arc.
 - **Reconciler errors, recorded because they cut the same way.** Two of the reconciler's own
   re-derivations were wrong before they were right, and both errors made a validator look wrong:
@@ -319,10 +319,10 @@ the reconciler.**
   counter has never had an input that could make it non-zero.
 
 Separately: `p = 0.0017` reproduces as a **parametric bootstrap**, not the permutation test it is
-labelled; a true label-shuffle gives p ≈ 0.0002–0.0006. The conclusion (p ≪ 0.05) survives; the
+labeled; a true label-shuffle gives p ≈ 0.0002–0.0006. The conclusion (p ≪ 0.05) survives; the
 label does not.
 
-## 8. Open owner decisions — NOT decided here
+## 8. Open Overtoad decisions — NOT decided here
 
 Carried forward unchanged from the handoff, plus one it omitted:
 
@@ -332,7 +332,7 @@ Carried forward unchanged from the handoff, plus one it omitted:
 4. P06's discriminator under-specifies. Registry-author item.
 5. **(omitted by the handoff)** Whether to `--force` past a terminal verdict at all — §10.5 of
    `notes/JUNIPER_2026-09-03_JUNIPER-ML_SOAK-TRIGGER-DESIGN-CONVERSATION.md` records this as
-   owner-facing and open.
+   Overtoad-facing and open.
 
 Given §4.1, a sixth is now live: **whether the per-probe campaign runs at all**, since it cannot
 resolve P21 or P23 at the sample size proposed.

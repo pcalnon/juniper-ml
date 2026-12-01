@@ -137,7 +137,7 @@ Names used below:
 | 18 | Push-order walk equals the type selection | 617 ; 610 changes, identical, 0 breaks, none carried only by a non-thunk record | MATCH | `$S/myreader.py` |
 | 19 | Reader outputs at `adcba49f` vs `7af6a381` | Report, `--self-test` and replay on both transcripts: 6 of 6 identical. Code is identical once docstrings are stripped | MATCH | `$S/readers_cmp.py` |
 | 20 | Round-3 record vs the verbatim reports | Verdicts, slips and the 19 probes match. Report lengths equal the stated 15,035 / 15,650 chars. Scratch-file times put the work on 10-05 and 10-08. "weekly" appears in no artifact | MATCH except F2 and F4; "weekly" UNTRACEABLE | report file; lane scratch dirs |
-| 21 | CodeQL: 51 edits in 44 probes, nothing computed changes | Fix replayed on the probes as they stood before it: 44 of 44 identical to `adcba49f`. The 12 unedited r3 archives equal the archiver's output from the lanes' sources. ASTs are equal after normalising, and no dropped name is ever read | holds | `$S/codeql_check.py` |
+| 21 | CodeQL: 51 edits in 44 probes, nothing computed changes | Fix replayed on the probes as they stood before it: 44 of 44 identical to `adcba49f`. The 12 unedited r3 archives equal the archiver's output from the lanes' sources. ASTs are equal after normalizing, and no dropped name is ever read | holds | `$S/codeql_check.py` |
 | 22 | Prescreen | `--known-answer` passes. juniper-ml#2157 has 20 CodeQL threads (19 not-closed, 1 unused import), matching its table. It reports 0 on Phase 10's 33 scripts and Phase 11's 91 | MATCH | `gh api` GET; prescreen |
 | 23 | Round 3's rederive script | Numbers MATCH. Its docstring cites a report file that does not exist | F5 | — |
 

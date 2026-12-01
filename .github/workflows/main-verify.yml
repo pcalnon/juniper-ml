@@ -16,7 +16,7 @@
 #    Post-merge main-verification workflow (Proposal P2 gate G3; flood-remediation
 #    analysis notes/JUNIPER_2026-07-28_JUNIPER-ML_CURSOR-PR-FLOOD-REMEDIATION-ANALYSIS.md
 #    S3 / S4 item 8). Runs AFTER a merge lands on main, so it fires no matter who merged
-#    or what they bypassed -- the only gate the always-bypass actors (the owner + the
+#    or what they bypassed -- the only gate the always-bypass actors (the Overtoad + the
 #    Cursor App) cannot skip. This is the bypass-proof compositional-loss net: the flood
 #    damage was every-PR-green but serial same-file merges fused / deleted sibling
 #    content, and a deleted test cannot fail, so nothing per-PR saw it.
@@ -113,7 +113,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -123,7 +123,7 @@ jobs:
           # replacing the deleted in-repo util/sequence_safety/ copy (rollout W3). The console
           # scripts juniper-symbol-loss-check / juniper-docs-additions-check land on PATH.
           python -m pip install --upgrade "pip>=26.1.1"
-          pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
 
       - name: Resolve catch-up base
         id: base
@@ -313,7 +313,7 @@ jobs:
 
       - name: Upload sequence-safety report
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sequence-safety-report
           path: |
@@ -371,7 +371,7 @@ jobs:
 
       - name: Set up Python ${{ env.PYTHON_TEST_VERSION }}
         if: steps.changes.outputs.run == 'true'
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_TEST_VERSION }}
 
@@ -384,7 +384,7 @@ jobs:
           # juniper-ci-tools (the sequence-safety console scripts that
           # tests/test_predict_merge.py shells to end-to-end; rollout W3).
           pip install "pyyaml>=6.0" "packaging>=22.0"
-          pip install "juniper-ci-tools>=0.9.0,<0.10.0"
+          pip install "juniper-ci-tools>=0.9.0,<0.11.0"
 
       - name: Run Python regression battery
         if: steps.changes.outputs.run == 'true'
@@ -394,7 +394,16 @@ jobs:
           echo "╚════════════════════════════════════════════════════════════╝"
           # MIRROR of ci.yml's `tests` job list (keep in sync -- no auto-discovery).
           python3 -m unittest -v tests/test_wake_the_claude.py
+          python3 -m unittest -v tests/test_prompt_file_later_flag.py
+          python3 -m unittest -v tests/test_launcher_empty_version_output.py
+          # A prompt file of the script's own 0/1 booleans is still that prompt;
+          # carriage return, vertical tab, and form feed alone are not a prompt.
+          python3 -m unittest -v tests/test_prompt_file_boolean_tokens.py
+          python3 -m unittest -v tests/test_prompt_file_kind.py
+          python3 -m unittest -v tests/test_wake_spacer_flags.py
           python3 -m unittest -v tests/test_claude_interactive.py
+          python3 -m unittest -v tests/test_claudey_empty_prompt_file_env.py
+          python3 -m unittest -v tests/test_launcher_prompt_and_version_edges.py
           python3 -m unittest -v tests/test_env_repr_safety.py
           python3 -m unittest -v tests/test_worktree_cleanup.py
           python3 -m unittest -v tests/test_worktree_activate.py
@@ -425,6 +434,11 @@ jobs:
           python3 -m unittest -v tests/test_install_agents.py
           python3 -m unittest -v tests/test_agent_suite_doctor.py
           python3 -m unittest -v tests/test_agent_suite_summary.py
+          python3 -m unittest -v tests/test_predict_merge_scratch_edges.py
+          python3 -m unittest -v tests/test_predict_merge_shallow_worktree.py
+          python3 -m unittest -v tests/test_predict_merge_guard_edges.py
+          # An ERROR row's empty gates are absent, not a pass (mirror ci.yml).
+          python3 -m unittest -v tests/test_predict_merge_error_screen.py
           python3 -m unittest -v tests/test_requirements_drift_check.py
           python3 -m unittest -v tests/test_validate_claude_yaml_access.py
           python3 -m unittest -v tests/test_workflow_script_paths.py
@@ -434,6 +448,9 @@ jobs:
           python3 -m unittest -v tests/test_main_verify_battery_paths.py
           python3 -m unittest -v tests/test_ci_quality_gate.py
           python3 -m unittest -v tests/test_publish_subpackage_workflows.py
+          # One-artifact publish, all 7 publishers (mirror ci.yml).
+          python3 -m unittest -v tests/test_publish_one_artifact.py
+          python3 -m unittest -v tests/test_publish_docs_bounds.py
           # Flood-remediation sequence-safety screens (P2 G1/G2) now ship as the PyPI
           # package juniper-ci-tools (>=0.8.0); their unit tests live in juniper-ci-tools/tests/
           # (rollout W3). The label-hatch rehearsal below stays juniper-ml's gate.
@@ -445,12 +462,14 @@ jobs:
           python3 -m unittest -v tests/test_main_verify_notify_dedup.py
           # Fleet PR Lint advisory rehearsal (mirror ci.yml).
           python3 -m unittest -v tests/test_ci_fleet_pr_lint.py
+          python3 -m unittest -v tests/test_predict_merge_inherited_git_env.py
           python3 -m unittest -v tests/test_doc_tools_drift.py
           python3 -m unittest -v tests/test_ci_tools_drift.py
           python3 -m unittest -v tests/test_coverage_gap_mapper_drift.py
           python3 -m unittest -v tests/test_subpackage_ci_workflows.py
           python3 -m unittest -v tests/test_model_core_drift.py
           python3 -m unittest -v tests/test_service_core_drift.py
+          python3 -m unittest -v tests/test_ws_resume_answer_table_drift.py
           python3 -m unittest -v tests/test_pyproject_extras.py
           python3 -m unittest -v tests/test_template_library_drift.py
           python3 -m unittest -v tests/test_template_selection.py
@@ -470,7 +489,15 @@ jobs:
           python3 -m unittest -v tests/test_juniper_chop_all.py
           python3 -m unittest -v tests/test_isolated_stack_script.py
           python3 -m unittest -v tests/test_check_conda_env_torch.py
+          python3 -m unittest -v tests/test_gitleaks_pr_scan.py
+          python3 -m unittest -v tests/test_claude_agent_guard_nest_depth.py
+          python3 -m unittest -v tests/test_claude_agent_guard_push_signed.py
+          python3 -m unittest -v tests/test_claude_agent_guard_ansi_escapes.py
+          python3 -m unittest -v tests/test_claude_agent_guard_gpgsign_off.py
+          # A later -c gpgsign on-switch still denies, and pull/am/revert/cherry-pick/commit-tree -S deny.
+          python3 -m unittest -v tests/test_claude_agent_guard_sign_edges.py
           python3 -m unittest -v tests/test_configure_commit_signing.py
+          python3 -m unittest -v tests/test_cascor_eval_zero_and_enabled.py
 
       - name: Run bash regression tests
         if: steps.changes.outputs.run == 'true'
@@ -485,7 +512,7 @@ jobs:
   # issue -- ONE open issue titled "main-verify: post-merge verification failing" per red streak;
   # each subsequent failing SHA COMMENTS on it instead of opening a new issue (the old per-SHA title
   # filed one issue per failing push -- six in the 2026-07-31..08-01 streak, ml#883/#884/#891/#892/
-  # #896/#897). NOT auto-closed on green (the owner closes it after adjudication). Dedup binds to
+  # #896/#897). NOT auto-closed on green (the Overtoad closes it after adjudication). Dedup binds to
   # the workflow's own AUTHORSHIP (creator=github-actions[bot] + exact title), never title alone --
   # a pre-created look-alike issue can neither capture nor suppress the tracker (#928 review). Also
   # posts a non-blocking Slack summary (verbatim release-train.yml pattern: a missing
@@ -564,10 +591,10 @@ jobs:
               echo "notes/JUNIPER_2026-07-28_JUNIPER-ML_CURSOR-PR-FLOOD-REMEDIATION-ANALYSIS.md."
               echo ""
               echo "_Auto-filed by .github/workflows/main-verify.yml. One issue per red streak; the"
-              echo "owner closes it after adjudication (NOT auto-closed on green)._"
+              echo "Overtoad closes it after adjudication (NOT auto-closed on green)._"
             } > issue-body.md
             echo "Opening the stable-title tracking issue"
-            # Bot-applied `main-verify` label: ensure it exists (idempotent, never clobbers owner
+            # Bot-applied `main-verify` label: ensure it exists (idempotent, never clobbers Overtoad
             # customization -- no --force), open the issue, then best-effort apply. The label is
             # operator filtering / defense-in-depth, never part of the dedup match above -- but a
             # failed CREATE must still fail this step loudly (the tracker is the point of notify).

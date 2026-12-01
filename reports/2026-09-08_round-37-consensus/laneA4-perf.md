@@ -29,4 +29,4 @@
 
 ## What the evidence cannot support
 
-The doc's exact ranges and the PR's 114.8×/92.9× — machine- and instrument-specific; that the CodeQL reviews were the *merge blocker* rather than advisory; Postgres/Redis cache behaviour was not timed.
+The doc's exact ranges and the PR's 114.8×/92.9× — machine- and instrument-specific; that the CodeQL reviews were the *merge blocker* rather than advisory; Postgres/Redis cache behavior was not timed.

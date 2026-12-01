@@ -1,4 +1,4 @@
-# `/dev/shm` leak — characterisation
+# `/dev/shm` leak — characterization
 
 **Project**: Juniper — CLI test/validation/experimentation program
 **Sub-Project**: juniper-cascor / juniper-ml
@@ -46,7 +46,7 @@ objects, which `ls` and `du` cannot see. Enumerated via `/proc/*/fd`, they are:
 - **Chromium** (`.org.chromium.Chromium.*`) — unrelated to Juniper.
 - **`torch_<pid>_*`** held by the **live** cascor service (pid 789015, uvicorn on 127.0.0.1:8202).
 
-Both are *correct* behaviour: unlink-then-keep-open is the standard pattern, and the pages are
+Both are *correct* behavior: unlink-then-keep-open is the standard pattern, and the pages are
 freed when the holder exits. **No torch-side leak exists** — there are no visible `torch_*` files
 at all, meaning every one was properly unlinked.
 
@@ -339,9 +339,9 @@ so the re-raise unwinds the interpreter); deliberately not part of the fix.
 
 The fix (cascor#589, merge `67d7ea3`) is live: the primary checkout was advanced to `67d7ea3`
 before the T6 re-baseline launched at 02:51 CDT 2026-08-26, so the campaign pinned it, and the
-running services carried it. The T6 owner reported the campaign completing clean — 23/23 cells,
+running services carried it. The T6 Overtoad reported the campaign completing clean — 23/23 cells,
 rc=0, **zero** net `/dev/shm` `juniper_train_*` / `sem.mp-*` objects across 23 inter-cell
-teardown SIGTERMs — and characterised that as a live confirmation of the fix under real training
+teardown SIGTERMs — and characterized that as a live confirmation of the fix under real training
 load.
 
 **The ledger result is real, but it is not a test of the stop-during-training path.** An
@@ -381,7 +381,7 @@ block created 35 s *before* this run's only candidate round, exactly the confoun
 exists for). The **attributable** evidence — this run's own redirected engine log and the orphan
 census of its own descendants — plus the host ledger returning to baseline at a clean instant:
 
-| trigger | join behaviour | descendants → orphaned | SIGTERM→death | this run's block after death | ledger after |
+| trigger | join behavior | descendants → orphaned | SIGTERM→death | this run's block after death | ledger after |
 |---|---|---|---|---|---|
 | `hidden_unit` (output-retrain phase) | interrupt fired, clean unwind — `stop_requested` → `Training ended` → `shut down (1.34s)` INFO | 17 → **0** | 1.66 s | released | `10/90` (baseline) |
 | `candidate_round` (mid-round, parent blocked on workers) | bounded join **timed out**, explicit release ran — `shut down with the training thread still running (8.86s); the process exit will abandon it` WARNING | 2\* → **0** | 9.16 s | released | `10/90` (baseline) |

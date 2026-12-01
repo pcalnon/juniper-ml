@@ -129,7 +129,7 @@ destructive-op modal + snapshot-first prompt (h-6, in review).
   spanning both repos; in practice docs landed as cascor #196
   (schema migration + interpolation FAQ) and canopy #221
   (V2 indicator badges + snap-to-sample FAQ). Repo-local docs
-  are the right home for repo-local UX behaviour.
+  are the right home for repo-local UX behavior.
 - **g-7 split off from g-4**. The plan had g-4 covering both
   the WS-buffer plumbing and the renderer integration. They
   ended up split: g-4 (#220) lands the buffer/badge/snap, and
@@ -200,7 +200,7 @@ weights, hidden-unit weights, and biases.
 
 ### Anchor points (current state)
 
-| File | Symbols | Current behaviour | V2 change |
+| File | Symbols | Current behavior | V2 change |
 |---|---|---|---|
 | `juniper-cascor/src/snapshots/snapshot_serializer.py` | `CascadeHDF5Serializer.save_network` line ~120, `_save_training_history` line 616, `_save_parameters` line 381, `_save_hidden_units` line 439 | Saves output weights once at snapshot time; saves metric arrays per-epoch; saves `hidden_units_added` metadata-only history | Add a `history/weights/` HDF5 group keyed by epoch (or by sampled-epoch index when subsampling) |
 | `juniper-cascor/src/api/lifecycle/manager.py` | `_ReplaySession` (added in B-3, branch `feature/b-3-snapshot-replay`); driver thread emits synthetic `epoch_end` events | Driver reads `network.history["train_loss"][i]` etc. and emits | Driver also reads `network.history["weights"][i]` and emits a parallel weight payload |
@@ -218,7 +218,7 @@ explicitly rejected to lock in the decision.
 |---|---|---|---|---|
 | **A. Full** | Persist every epoch's weight tensors uncompressed | Pixel-perfect playback; simplest replay logic | 400 GB / 10k-epoch run; HDF5 file would not fit in RAM during load | **Rejected** |
 | **B. Delta-encoded** | Persist epoch 0 baseline + per-epoch deltas | Significant size reduction for slow-changing weights | Reconstruction cost is `O(n)` per scrubber move; cumulative float error; complicates partial loads | Rejected — defer to a future V3 if A becomes viable |
-| **C. Adaptive subsampling** | Persist weights at every cascade-grow event + every Nth epoch (default `N=50`, configurable per snapshot) | 100×–1000× size reduction; growth events captured exactly; smooth playback between samples via UI interpolation | Scrubbing inside an inter-sample window shows the nearest-sampled state, not exact epoch; user-visible "snap to sample" behaviour | **Chosen — V1 of Replay V2** |
+| **C. Adaptive subsampling** | Persist weights at every cascade-grow event + every Nth epoch (default `N=50`, configurable per snapshot) | 100×–1000× size reduction; growth events captured exactly; smooth playback between samples via UI interpolation | Scrubbing inside an inter-sample window shows the nearest-sampled state, not exact epoch; user-visible "snap to sample" behavior | **Chosen — V1 of Replay V2** |
 | **D. Trigger-only** | Persist weights only on cascade-grow events | Smallest size; zero overhead between growths | Decision-boundary playback would jump in chunks; useless for runs with infrequent growth | Rejected — Option C subsumes it |
 
 **Rationale**: Option C is the only choice that survives the 400 GB
@@ -289,7 +289,7 @@ budget.
 
 V1 snapshots have no `history/weights/` group. The loader checks
 `history/weights/meta/schema_version` and, if missing, the replay
-session degrades to V1 behaviour (final-state weights for the whole
+session degrades to V1 behavior (final-state weights for the whole
 playback). The replay/control response shape gains an optional
 `weights_available: bool` field; canopy renders the
 decision-boundary scrubber as disabled when false.
@@ -435,7 +435,7 @@ Two new fields on `CascadeCorrelationConfig`:
 
 | Field | Default | Purpose |
 |---|---|---|
-| `weight_history_sampling_interval` | `50` | N for the every-Nth-epoch trigger. Set to `1` to capture every epoch (Option A behaviour). Set to `0` to disable the periodic trigger entirely (cascade-grow only — Option D). |
+| `weight_history_sampling_interval` | `50` | N for the every-Nth-epoch trigger. Set to `1` to capture every epoch (Option A behavior). Set to `0` to disable the periodic trigger entirely (cascade-grow only — Option D). |
 | `weight_history_max_samples` | `1000` | Soft cap before decimation kicks in. `0` means unbounded (use with care). |
 
 Both are runtime-tunable via the existing PATCH `/v1/training/params`
@@ -514,7 +514,7 @@ place for inspection.
 
 ### Anchor points (current state)
 
-| File | Symbols | Current behaviour | h change |
+| File | Symbols | Current behavior | h change |
 |---|---|---|---|
 | `juniper-cascor/src/cascade_correlation/cascade_correlation.py` | `CascadeCorrelationNetwork.hidden_units`, `output_weights`, `output_optimizer`, candidate-acceptance code paths | Mutation only via training loop | Extract a private `_install_hidden_unit(weights, bias, activation, position=None)` helper that the existing cascade-grow path AND the new endpoint both call |
 | `juniper-cascor/src/api/routes/network.py` (73 lines) | `POST /v1/network`, `GET /v1/network`, `DELETE /v1/network`, `GET /v1/network/topology`, `GET /v1/network/stats` | Read-only + create/delete | Add three mutation endpoints (PATCH /weights, POST /hidden-units, DELETE /hidden-units/{idx}) |
@@ -628,7 +628,7 @@ candidate's trained weights; the new endpoint passes the
 user-supplied tensor.
 
 This refactor is a **prerequisite PR (h-0)** before the endpoint
-PRs land — it should not change behaviour, and lands with a unit
+PRs land — it should not change behavior, and lands with a unit
 test that asserts the existing cascade-grow path still produces
 bit-identical output for a fixed-seed toy run.
 

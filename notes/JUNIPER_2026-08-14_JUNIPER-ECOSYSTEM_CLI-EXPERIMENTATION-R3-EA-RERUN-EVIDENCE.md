@@ -92,7 +92,7 @@ independent legs of that premise have now moved:
    cap 32 is 0.735, still climbing.
 
 R-5 as originally stated therefore has no stable basis. A meaningful comparison needs the
-same dataset on both paths **and** an equalised budget; the number to compare against is no
+same dataset on both paths **and** an equalized budget; the number to compare against is no
 longer 0.670.
 
 ---
@@ -115,7 +115,7 @@ The pre-fix signature was roughly **285 MiB lost per cell** with forkserver chil
 surviving teardown, exhausting an 8 GiB card after 4–5 cells. Twelve cells would have
 consumed ~3.4 GB. **It consumed nothing.**
 
-This is also why the grid is trustworthy: under the old behaviour, cells c005 onward would
+This is also why the grid is trustworthy: under the old behavior, cells c005 onward would
 have run on a progressively fuller card, and the late high-capacity cells — exactly the ones
 carrying the new finding — are the ones that would have silently degraded.
 

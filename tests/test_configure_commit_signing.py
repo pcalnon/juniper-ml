@@ -7,7 +7,7 @@ Application: host tooling regression tests
 Author:      Paul Calnon
 License:     MIT License
 
-``notes/JUNIPER_2026-10-19_JUNIPER-ECOSYSTEM_COMMIT-SIGNING-TERMINAL-AND-IDE-PLAN.md`` signs the owner's
+``notes/JUNIPER_2026-10-19_JUNIPER-ECOSYSTEM_COMMIT-SIGNING-TERMINAL-AND-IDE-PLAN.md`` signs the Overtoad's
 commits in the Juniper tree through one conditional include. That covers three paths:
 
 - the terminal;
@@ -160,7 +160,10 @@ class SigningHarness(unittest.TestCase):
         scrubbed = ("XDG_CONFIG_HOME", "JUNIPER_ROOT", "COMMIT_SIGNING_GPG_CANDIDATES", "COMMIT_SIGNING_TODAY", "COMMIT_SIGNING_GNUPG_CELLARS", "GNUPGHOME")
         base = RedactedEnv({k: v for k, v in os.environ.items() if not k.startswith("GIT_") and k not in scrubbed})
         self.cellar = self.tmp / "opt" / "Cellar"
-        self.env = RedactedEnv(base, HOME=str(self.home), GIT_CONFIG_NOSYSTEM="1", FAKE_GPG_LOG=str(self.gpg_log), COMMIT_SIGNING_TODAY=TODAY, COMMIT_SIGNING_GNUPG_CELLARS=str(self.cellar), LC_ALL="C")
+        # GIT_CEILING_DIRECTORIES: TMPDIR is a repo's tmp/ (the 2026-10-26 rule), so without a ceiling git run
+        # under self.tmp finds the ENCLOSING checkout, and the include file reads as inside a work tree. The
+        # ceiling is self.tmp's PARENT because git ignores a ceiling equal to the directory it starts in.
+        self.env = RedactedEnv(base, HOME=str(self.home), GIT_CONFIG_NOSYSTEM="1", GIT_CEILING_DIRECTORIES=str(self.tmp.parent), FAKE_GPG_LOG=str(self.gpg_log), COMMIT_SIGNING_TODAY=TODAY, COMMIT_SIGNING_GNUPG_CELLARS=str(self.cellar), LC_ALL="C")
         for name in ACTIVE:
             self.git("init", "-q", str(self.root / f"juniper-{name}"))
 
@@ -278,7 +281,7 @@ class ApplyTest(SigningHarness):
         with open(self.home / ".gitconfig", "a", encoding="utf-8") as fh:
             fh.write("[commit]\n\tgpgsign = false\n")
         code, report = self.tool_json("--apply", "--gpg-program", str(self.gpg))
-        self.assertEqual(code, 1, "the owner's later global gpgsign=false still wins; --check is the guarantee, not position")
+        self.assertEqual(code, 1, "the Overtoad's later global gpgsign=false still wins; --check is the guarantee, not position")
         self.assertIn("commit.gpgsign=false (global", self.checks(report)["repo:juniper-ml"]["message"])
         self.assertEqual(self.git("config", "--global", "--get-all", INCLUDE_KEY).stdout.split(), [str(owner_inc), INCLUDE_VALUE])
         self.git("config", "--global", "--unset", "commit.gpgsign")
@@ -369,7 +372,7 @@ class ApplyTest(SigningHarness):
         # Round 2, N18: "managed" means byte for byte what --apply writes, comments included.
         self.apply()
         with open(self.include, "a", encoding="utf-8") as fh:
-            fh.write("# the owner's note\n")
+            fh.write("# the Overtoad's note\n")
         code, report = self.tool_json("--remove")
         self.assertEqual(code, 1)
         self.assertTrue(self.include.exists())
@@ -814,7 +817,7 @@ class IdeSettingsTest(SigningHarness):
         profiles = self.write_json(self.tmp / "Profiles" / "User" / "settings.json", json.dumps({"terminal.integrated.profiles.osx": {"bash": {"path": "bash", "env": {"HOME": "/elsewhere"}}}, "chat.tools.terminal.terminalProfile.linux": {"path": "sh", "env": {"GIT_CONFIG_GLOBAL": "/dev/null"}}}))
         jsonc = self.write_json(
             self.tmp / "Code" / "User" / "settings.json",
-            '{\n  // a comment, with a "quote" in it\n  "workbench.startupEditor": "none", /* block, */\n' '  "http.proxy": "http://example.invalid//not-a-comment",\n  "files.exclude": {"/* not a comment */": true},\n' '  "terminal.integrated.env.linux": {"GNUPGHOME": null},\n  "git.enableCommitSigning": true,\n}\n',
+            '{\n  // a comment, with a "quote" in it\n  "workbench.startupEditor": "none", /* block, */\n  "http.proxy": "http://example.invalid//not-a-comment",\n  "files.exclude": {"/* not a comment */": true},\n  "terminal.integrated.env.linux": {"GNUPGHOME": null},\n  "git.enableCommitSigning": true,\n}\n',
         )
         by_id = self.ide(bad, profiles, jsonc)
         self.assertEqual(by_id["ide:Cursor"]["status"], "fail")

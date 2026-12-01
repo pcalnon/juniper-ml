@@ -1,0 +1,44 @@
+#!/bin/sh
+# juniper-local-main-guard: prepare-commit-msg
+#
+# Project:     Juniper
+# Sub-Project: juniper-ml
+# Application: local git hook, installed by `python3 util/local_main_sync.py guard --apply`
+# Author:      Paul Calnon (authored via Claude Code)
+# License:     MIT License
+#
+# Refuses to create a commit while 'main' is checked out. main takes changes only through pull
+# requests (GitHub refuses a direct push in the public Juniper repositories, and juniper-harcot keeps
+# the same rule by convention), so a commit made on local main does not belong there: it leaves local
+# main diverged from origin/main, and `git pull` with pull.rebase=true then replays it onto every new
+# origin/main without a word. The 2026-11-29 incident: juniper-ml's
+# notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md.
+#
+# git runs this hook for commit, commit --amend, merge, revert and cherry-pick, and --no-verify does
+# not skip it (measured on git 2.53.0; pre-commit itself never runs for revert or cherry-pick). A
+# rebase replays its commits on a detached HEAD, which this hook lets through; the pre-rebase hook
+# installed beside it guards that path.
+#
+# Deliberate bypass, for one command: JUNIPER_ALLOW_COMMIT_ON_MAIN=1 git <command>
+
+[ "${JUNIPER_ALLOW_COMMIT_ON_MAIN:-}" = 1 ] && exit 0
+branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) || exit 0
+[ "$branch" = main ] || exit 0
+
+# git runs a hook from the top of the working tree. juniper-ml carries the tool; every other
+# repository is pointed at juniper-ml's copy, aimed back at itself with --repo.
+tool="python3 util/local_main_sync.py"
+[ -f util/local_main_sync.py ] || tool="python3 ~/Development/python/Juniper/juniper-ml/util/local_main_sync.py --repo ."
+
+cat >&2 <<EOF
+juniper local-main guard: refusing to commit on 'main'.
+  main takes changes only through pull requests, so a commit made here does not belong on it:
+  it would only leave local main diverged from origin/main.
+  Keep the change:   git switch -c <topic-branch>   (staged changes come with you), then commit,
+                     push the branch and open a pull request.
+  Back out instead:  git merge --abort | git cherry-pick --abort | git reset --merge
+                     (each discards the refused operation's staged result)
+  Check local main:  $tool status
+  Deliberate bypass: JUNIPER_ALLOW_COMMIT_ON_MAIN=1 git <command>
+EOF
+exit 1

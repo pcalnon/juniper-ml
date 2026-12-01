@@ -298,14 +298,14 @@ A's `## See also` footer mitigation is adequate.
 
 **Credit to C**: §5.3 item 3 promotes this from three narrative retellings to a stated rule, and
 notes the file "narrates this incident three times and states the rule zero times". That is a
-genuine improvement produced *by* pruning, and it is the best single argument in C's favour.
+genuine improvement produced *by* pruning, and it is the best single argument in C's favor.
 
 ### AV-D5 — The 33-pointer observation: evidence about authors, and it is still decisive — verdict
 
 C §7.3 reports that all 33 `Operator surface` pointers in `AGENTS.md` coexist with a full
 restatement, and asks whether that is fatal to pointer designs.
 
-**Judgement: not fatal, but it correctly predicts the failure mode, and it makes C's shape gate
+**Judgment: not fatal, but it correctly predicts the failure mode, and it makes C's shape gate
 load-bearing rather than cosmetic.** Three reasons:
 
 1. It is evidence about *authors*, and the authors here were largely agents operating under the
@@ -318,7 +318,7 @@ load-bearing rather than cosmetic.** Three reasons:
 3. But the observation does predict what happens next: the *next* session will restate rather
    than trust. That is why C's `tests/test_agents_md_shape.py` forbidding `Operator surface:`
    trailers in the core is not a style rule — it is the mechanism that stops the observed
-   behaviour from re-running. Any hybrid that adopts pointers **must** adopt that assertion.
+   behavior from re-running. Any hybrid that adopts pointers **must** adopt that assertion.
 
 ---
 
@@ -416,7 +416,7 @@ once.
 **Fix.** Either (a) evaluate the rate against a **window snapshot pinned at the PR's merge base**,
 so a PR's verdict is a function of its own delta and does not move under it; or (b) keep the rate
 axis **advisory forever** and make only the level axis blocking — the level axis is deterministic
-per-commit and has none of this behaviour. D's own §6.2 already soaks the rate axis advisory at
+per-commit and has none of this behavior. D's own §6.2 already soaks the rate axis advisory at
 the terminal value; (b) is a small step from there.
 
 ### AV-N4 — Proposal D: the weekly curation PR trips the required docs screen every week and trains the wildcard waiver — SERIOUS
@@ -492,7 +492,7 @@ earlier — and that class returns in full for the relocated corpus, permanently
 23-worktree fleet.
 
 **B additionally states the opposite as a benefit** (§7.5): *"Sequence-safety screens get
-quieter… After the split, a rewrite of one 400-line rule file is a smaller, better-localised
+quieter… After the split, a rewrite of one 400-line rule file is a smaller, better-localized
 diff."* The rule file is not screened at all. "Quieter" is "silent".
 
 **Confirmed also**: `Documentation Links` (a required context) *does* cover `.claude/**/*.md`
@@ -564,7 +564,7 @@ nothing to review.
   trimming of the residual file, sit in the WARN band.
 
 **Why this matters more than it looks.** The repo's most recent standing lesson (`40230d2`,
-ml#1165) is that a net **−4 line** reformat destroyed three owner-decision blockquotes and was
+ml#1165) is that a net **−4 line** reformat destroyed three Overtoad-decision blockquotes and was
 nearly waived as a reflow. The measurement above shows the screen's classification of that shape
 is `small-deletion / WARN`. So the discipline "token-diff before waiving; restore, don't waive"
 is not a supplement to the screen — for the migration's own edit shape, **it is the only
@@ -796,12 +796,12 @@ routing-table heading is ever renamed.
 
 ### AV-W1 — D's `Allow-Budget-Overrun:` loan has no identifiable next author — SERIOUS
 
-Fully argued under AV-N3. Summarised: with 23 session worktrees and `strict` up-to-date branch
+Fully argued under AV-N3. Summarized: with 23 session worktrees and `strict` up-to-date branch
 policy, an overrun bills every in-flight PR simultaneously; none of them created it; none can
 repay it; each clears with another waiver; and >1 waiver freezes the ratchet. The loan's
 economics assume a serial write path the repo does not have.
 
-D names two thirds of this itself — *"the loan penalises the wrong person … That is intentional
+D names two thirds of this itself — *"the loan penalizes the wrong person … That is intentional
 … and it is also unjust, and both are true at once"* — which is honest, but it stops one step
 short of the interaction with the ratchet interlock that makes it self-defeating.
 
@@ -826,7 +826,7 @@ that path is.
 
 | Proposal | Gate refuses the append. Cheapest green path is… | Where the bytes end up |
 |----------|--------------------------------------------------|------------------------|
-| A | append to `docs/REFERENCE.md` (162,231 chars, uncapped) or a skill body under its 16,000 ceiling | uncapped reference, or trading inside a capped corpus (requires judgement) |
+| A | append to `docs/REFERENCE.md` (162,231 chars, uncapped) or a skill body under its 16,000 ceiling | uncapped reference, or trading inside a capped corpus (requires judgment) |
 | B | append to the rule file (20,000 cap, no reviewer habit, no size signal — B's own words) | a capped file with no cultural gate |
 | C | append to `docs/REFERENCE.md` — C's E6 weakness (i) concedes "a hard ceiling cannot make the destination attractive" | uncapped reference |
 | D | paste `Allow-Budget-Overrun: <file> — <reason>` (one line, **printed in the failure message**) | nowhere; the debt moves |
@@ -888,7 +888,7 @@ resolves AV-V3). This is a prerequisite, not a phase.
 | AV-O2a | **B** | §7.5 presents the post-split loss of docs-screen coverage as a *benefit* ("screens get quieter"). It is a total loss of coverage on 92% of the corpus (AV-G1). This is the one place a proposal's stated weakness list is not merely incomplete but inverted. |
 | AV-O2b | **C** | Does not name the concurrent-merge red-main class for its own ceiling. With 200 lines / 18,000 chars and C's stated ~1,700 chars of headroom, four PRs at +400 chars each — all individually green — turn main red. A named this class for its corpus cap; C's ceiling is tighter and its file is hotter. |
 | AV-O2c | **A** | §16 lists seven things A does not solve and omits that A itself writes to the ungoverned parent (AV-O1), and that its gates have no negative controls (AV-V2). |
-| AV-O2d | **D** | Phase 5 requires a repo-tracked `.claude/settings.json` (verified gitignored; verified none exists). That file also carries **permissions**. Having agents author the permission surface is in tension with the suite's own standing rule that no agent may change permission settings; it must be an owner-authored artifact, and D should say so. |
+| AV-O2d | **D** | Phase 5 requires a repo-tracked `.claude/settings.json` (verified gitignored; verified none exists). That file also carries **permissions**. Having agents author the permission surface is in tension with the suite's own standing rule that no agent may change permission settings; it must be an Overtoad-authored artifact, and D should say so. |
 | AV-O2e | **All four** | None costs the fleet-wide coordination of changing the shared `Sequence Safety` required context (AV-G1's fix touches nine repos), nor the ~20% observed miss rate on the `main-verify.yml` battery sync (AV-G5). |
 | AV-O2f | **All four** | None governs `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` (158 commits, 64,267 chars), the demonstrated displacement target. It costs no tokens, so gating it would be wrong — but its *rate* should be reported, and only D does that. |
 
@@ -912,7 +912,7 @@ because three of the four proposals route content on the assumption it is false.
 | **MANAGEABLE** | 6 | AV-C2, AV-D4, AV-G3, AV-G5, AV-G8, AV-V5 |
 | **SURVIVES** | 4 | AV-C3 (C, compaction), AV-C4 (D, compaction), AV-G7 (all four, the existing `AGENTS.md` gates), AV-V1 (D, vacuous-pass) |
 
-Two entries are judgements rather than defects and are not counted: **AV-D5** (the 33-pointer
+Two entries are judgments rather than defects and are not counted: **AV-D5** (the 33-pointer
 question) and **AV-O3** (independent confirmation of C's defect #6). **AV-O2a–f** are per-proposal
 omission sub-items under AV-O1's surface and are likewise not separately counted.
 
@@ -979,7 +979,7 @@ The argument:
    even a WARN: the #801/#803 wholesale-section-deletion class returns permanently for 92–100% of
    the corpus, in a repo with 23 concurrent session worktrees.
 4. This is not hypothetical. This repo has already shipped a **net −4 line** reformat
-   (`76e4513`) that destroyed three substantive owner-decision blockquotes and was nearly waived
+   (`76e4513`) that destroyed three substantive Overtoad-decision blockquotes and was nearly waived
    as cosmetic; the restoration is `40230d2` (ml#1165), and the standing lesson recorded from it
    is *"token-diff before waiving — restore, don't waive."* The measurement above shows the screen
    classifies that shape as WARN. So the lesson is not a supplement to the screen; for this edit
@@ -1007,7 +1007,7 @@ The argument:
 
 ## Complementary versus compounding
 
-The final plan will likely be a hybrid, so this is the load-bearing judgement.
+The final plan will likely be a hybrid, so this is the load-bearing judgment.
 
 ### Complementary — combine these
 
@@ -1024,7 +1024,7 @@ The final plan will likely be a hybrid, so this is the load-bearing judgement.
 - **B's two-sided ledger (clause (d) of `test_rules_paths_resolve.py`) is the best anti-vacuous
   design among the cutting proposals** and should be lifted into any hybrid, applied to the
   *destination inventory* rather than to `paths:` globs — every relocated subject must have a
-  named destination or an explicit `UNCOVERED` entry with a reason. Modelled on
+  named destination or an explicit `UNCOVERED` entry with a reason. Modeled on
   `tests/test_service_fork_drift.py`, exactly as B says.
 - **C's residency rule (§5, Q1/Q2/Q3) and A's Tier-1/2/3 triage are the same idea**, and C's is
   strictly better because Q2 demands a *wired* gate. Adopt C's rule and A's tier vocabulary.

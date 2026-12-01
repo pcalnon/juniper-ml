@@ -4,8 +4,8 @@
 **Repository**: pcalnon/juniper-ml
 **Author**: Paul Calnon
 **License**: MIT License
-**Version**: 0.11.0
-**Last Updated**: 2026-10-23
+**Version**: 0.11.5
+**Last Updated**: 2026-11-30
 
 ---
 
@@ -50,33 +50,29 @@ PR rather than waiving the budget gate.
   `util/open_signed_pr.py`, not a local commit + push. Check with
   `git log -1 --format=%G?` (`N` = unsigned). An IDE agent (Cursor, Copilot, Amp) must
   never answer a signing failure with `--no-gpg-sign` or `-c commit.gpgsign=false`: stop
-  and ask the owner, who approves the run and touches the key. Owner signing for the
+  and ask the Overtoad, who approves the run and touches the key. The Overtoad signing for the
   Juniper tree: `util/configure_commit_signing.py`. Plans:
   `notes/JUNIPER_2026-10-15_JUNIPER-ML_TURING-HOST-BRINGUP-DEVELOPMENT-PLAN.md`,
   `notes/JUNIPER_2026-10-19_JUNIPER-ECOSYSTEM_COMMIT-SIGNING-TERMINAL-AND-IDE-PLAN.md`.
+- **`/tmp` deletes live files.** On the Linux host it is a tmpfs that `systemd-tmpfiles-clean`
+  ages daily (`q /tmp 1777 root root 10d`): a file untouched for ten days is deleted while in
+  use. In the week to 2026-10-26 it emptied the E2E stack's pid files and venv three times,
+  leaving seven live servers killable by the orphan reaper. Write every temp file under the
+  repo's gitignored `tmp/` (§ Temporary files below); gate G-TMP blocks new literals.
 
 ---
 
 ## Build & Package Commands
 
 ```bash
-# Build
-pip install build twine
-python -m build
+# Install locally: pip install -e ".[<extra>]" -- extras are in pyproject.toml; ".[all]" is multi-GB (pulls torch via worker)
 
-# Validate package
-twine check dist/*
+# Run tests: any subset, CI's own commands, past failures (--help; docs/REFERENCE.md
+# § Test Suite Reference, "Running tests locally")
+python3 util/run_tests.py            # all: every suite and package lane, -j auto
+python3 util/run_tests.py --failed   # the last run's failures again
 
-# Install locally (editable)
-pip install -e .               # base (no deps)
-pip install -e ".[clients]"    # client libraries
-pip install -e ".[worker]"     # distributed worker
-pip install -e ".[servers]"    # canopy + cascor + data service packages
-pip install -e ".[tools]"      # ci-tools + doc-tools + observability
-pip install -e ".[doc-tools]"  # markdown link validator (back-compat alias)
-pip install -e ".[all]"        # everything (multi-GB; pulls torch via worker)
-
-# Run all tests -- the full ordered list of 224 `python3 -m unittest`
+# Run all tests -- the full ordered list of 265 `python3 -m unittest`
 # commands lives in docs/REFERENCE.md -- see "Running every suite" under
 # § Test Suite Reference. It is generated from ci.yml's regression step, which is
 # the authoritative list; tests/test_ci_test_wiring_drift.py gates that every suite
@@ -91,10 +87,10 @@ pre-commit run --all-files
 
 # Validate documentation links (requires `pip install juniper-doc-tools`
 # or `pip install -e juniper-doc-tools/` for editable local development)
-juniper-check-doc-links --exclude templates --exclude history --exclude legacy --exclude pull_requests --exclude releases --exclude analysis --exclude fixes --exclude development --exclude CHANGELOG.md --cross-repo skip
+juniper-check-doc-links --exclude templates --exclude history --exclude legacy --exclude pull_requests --exclude releases --exclude analysis --exclude fixes --exclude development --exclude CHANGELOG.md --exclude tmp --cross-repo skip
 
 # Validate documentation links (including cross-repo)
-juniper-check-doc-links --exclude templates --exclude history --exclude legacy --exclude pull_requests --exclude releases --exclude analysis --exclude fixes --exclude development --exclude CHANGELOG.md --cross-repo check
+juniper-check-doc-links --exclude templates --exclude history --exclude legacy --exclude pull_requests --exclude releases --exclude analysis --exclude fixes --exclude development --exclude CHANGELOG.md --exclude tmp --cross-repo check
 ```
 
 ## Publishing
@@ -114,32 +110,7 @@ immutable TestPyPI upload in juniper-ml#555). Full steps:
 [`notes/JUNIPER_2026-06-18_JUNIPER-ECOSYSTEM_PYPI-PUBLISH-PROCEDURE.md` §11](notes/JUNIPER_2026-06-18_JUNIPER-ECOSYSTEM_PYPI-PUBLISH-PROCEDURE.md). (This convention drifted
 during rapid concurrent refactoring — several sub-packages shipped tag-only — and is being restored.)
 
-The shared `juniper-observability` package is published separately from the same repo (subdirectory `juniper-observability/`) by `.github/workflows/publish-observability.yml`, fired by a Release whose tag matches `juniper-observability-v*`. The remaining in-repo shared publishers follow the same Release-only pattern: `publish-ci-tools.yml`, `publish-config-tools.yml`, `publish-doc-tools.yml`, `publish-model-core.yml`, and `publish-service-core.yml`.
-
-The shared `juniper-doc-tools` package (Wave 0 scaffold, plan
-[`notes/JUNIPER_2026-05-18_JUNIPER-ML_DOC-TOOLS-PYPI-MIGRATION-PLAN.md`](notes/JUNIPER_2026-05-18_JUNIPER-ML_DOC-TOOLS-PYPI-MIGRATION-PLAN.md))
-is published from subdirectory `juniper-doc-tools/` by
-`.github/workflows/publish-doc-tools.yml`, triggered by tags matching
-`juniper-doc-tools-v*`. It packages the markdown link validator
-(`juniper-check-doc-links` console script + `python -m juniper_doc_tools`
-module form) so that the 8 ecosystem repos can replace their inline
-`scripts/check_doc_links.py` copies with a single PyPI dependency.
-
-The shared `juniper-ci-tools` package (Wave 0 scaffold, plan
-[`notes/JUNIPER_2026-05-20_JUNIPER-ML_CI-TOOLS-PYPI-MIGRATION-PLAN.md`](notes/JUNIPER_2026-05-20_JUNIPER-ML_CI-TOOLS-PYPI-MIGRATION-PLAN.md))
-is published from subdirectory `juniper-ci-tools/` by
-`.github/workflows/publish-ci-tools.yml`, triggered by tags matching
-`juniper-ci-tools-v*`. It packages the dependency-documentation generator
-(`juniper-generate-dep-docs` console script + `python -m juniper_ci_tools`
-module form), Python port of the legacy `scripts/generate_dep_docs.sh` that
-drifted across 8 Juniper repos. Replaces all consumer inline copies via a
-single PyPI dependency; carries the cascor 2026-05-20 awk-extraction fix as
-the canonical implementation. As of **0.8.0** it also ships the two
-sequence-safety ref-diff screens — `juniper-symbol-loss-check` (AST symbol-loss)
-and `juniper-docs-additions-check` (markdown deletion-magnitude), both gaining a
-repeatable `--scope GLOB` knob — migrated from the two hand-copied
-`util/sequence_safety/` trees (Wave 0 of the sequence-safety ecosystem rollout,
-plan `notes/JUNIPER_2026-08-07_JUNIPER-ECOSYSTEM_SEQUENCE-SAFETY-ROLLOUT-PLAN.md`).
+Per-package publish pipelines for the six in-repo shared packages (`juniper-ci-tools`, `juniper-config-tools`, `juniper-doc-tools`, `juniper-model-core`, `juniper-observability`, `juniper-service-core`) -- the release tag prefix, workflow and build directory for each, and the contracts they share -- are in [`docs/REFERENCE.md` § Independent Sibling Package Publish Pipelines](docs/REFERENCE.md#independent-sibling-package-publish-pipelines) — read it when working on this area.
 
 ## Shared Observability Helpers
 
@@ -179,14 +150,6 @@ juniper-ml/
 
 ## Key Files
 
-### Package and Metadata
-
-- `pyproject.toml` -- Package metadata, version (`0.6.0`), and optional dependency groups (`clients`, `worker`, `servers`, `tools`, `doc-tools`, `all`)
-- `README.md` -- PyPI landing page content
-- `CHANGELOG.md` -- Version history in Keep a Changelog format
-- `MANIFEST.in` -- Source distribution file includes
-- `LICENSE` -- MIT License
-
 ### Documentation
 
 - `docs/DOCUMENTATION_OVERVIEW.md` -- Navigation index for all juniper-ml documentation
@@ -217,13 +180,6 @@ Per-workflow reference for every file in `.github/workflows/`, including the con
 
 ### Configuration
 
-- `.pre-commit-config.yaml` -- Pre-commit hooks: flake8, bandit, shellcheck, markdownlint, yamllint, SOPS env check
-- `.markdownlint.yaml` -- Markdown linting rules (line length: 512, ol-prefix disabled)
-- `.sops.yaml` -- SOPS encryption configuration for `.env` and `.env.secrets` using age key
-- `.serena/project.yml` -- Serena code agent integration (project: juniper_ml, language: python)
-- `.gitattributes` -- Git LFS tracking for image files (jpg, png, ico, xcf, svg, etc.)
-- `.github/CODEOWNERS` -- Code ownership: @pcalnon for all files
-- `.github/dependabot.yml` -- Automated dependency updates: pip (weekly) and github-actions (weekly)
 - `conf/hosts/<host>/` -- Per-host target state and records: `expected.yaml`, which `util/host_state_check.py` judges `util/host_state_probe.bash`'s captures against (the host gates; turing bring-up G1), turing's conda-env specs and `hosttools-environment.yml`, and `mcp.json`, the Serena pin `util/mcp_setup.bash` reads (H4)
 
 ## CI/CD Pipelines
@@ -264,22 +220,17 @@ This repo is part of the broader Juniper ecosystem. See the parent directory's `
 |--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `clients`    | `juniper-data-client>=0.5.0`, `juniper-cascor-client>=0.8.0`                                                                                                                                                 |
 | `worker`     | `juniper-cascor-worker>=0.4.0`                                                                                                                                                                               |
-| `servers`    | `juniper-canopy>=0.9.0`, `juniper-cascor>=0.11.0`, `juniper-data>=0.17.0`                                                                                                                                      |
-| `tools`      | `juniper-ci-tools>=0.1.0`, `juniper-config-tools>=0.1.0,<0.2.0`, `juniper-doc-tools>=0.1.0,<0.2.0`, `juniper-model-core>=0.1.0,<0.4.0`, `juniper-observability>=0.4.1`, `juniper-service-core>=0.7.1,<0.8.0` |
+| `servers`    | `juniper-canopy[juniper-cascor,juniper-data]>=0.9.0`, `juniper-cascor[api,juniper-data]>=0.12.0`, `juniper-data[api]>=0.17.1`                                                                                  |
+| `tools`      | `juniper-ci-tools>=0.1.0`, `juniper-config-tools>=0.1.0,<0.2.0`, `juniper-doc-tools>=0.1.0,<0.2.0`, `juniper-model-core>=0.1.0,<0.4.0`, `juniper-observability>=0.4.2`, `juniper-service-core>=0.7.2,<0.8.0` |
 | `doc-tools`  | `juniper-doc-tools>=0.1.0,<0.2.0` (back-compat alias for the doc-tools entry in `tools`)                                                                                                                     |
-| `recurrence` | `juniper-recurrence-model>=0.6.0,<0.7.0`, `juniper-recurrence>=0.8.0,<0.9.0`, `juniper-recurrence-client>=0.3.0,<0.4.0`                                                                                      |
+| `recurrence` | `juniper-recurrence-model>=0.6.0,<0.7.0`, `juniper-recurrence>=0.8.1,<0.9.0`, `juniper-recurrence-client>=0.3.0,<0.4.0`                                                                                      |
 | `all`        | All of the above                                                                                                                                                                                             |
 
 ## Conventions
 
 - Python >=3.12 required (classifiers include 3.12, 3.13, 3.14)
-- Package name on PyPI: `juniper-ml`
-- Import name: none (meta-package, no importable modules)
-- Version tracked in `pyproject.toml` under `[project].version`
 - Line length: 512 for all linters (flake8, markdownlint)
-- Shell scripts use bash with `shellcheck` compliance
-- Markdown files use `.markdownlint.yaml` configuration
-- `notes/` documents are named `JUNIPER_<YYYY-MM-DD>_JUNIPER-<REPO>_<CONTENTS-DESCRIPTION-PHRASE>.md` (REPO one of ML / CANOPY / RECURRENCE / CASCOR / CASCOR-CLIENT / CASCOR-WORKER / DATA / DATA-CLIENT / DEPLOY / ECOSYSTEM). Exempt: `notes/{templates,releases,requirements,legacy}/` and README files. Full rules + migration record: [`notes/JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md`](notes/JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md)
+- `notes/` documents are named `JUNIPER_<YYYY-MM-DD>_JUNIPER-<REPO>_<CONTENTS-DESCRIPTION-PHRASE>.md` (REPO one of ML / CANOPY / RECURRENCE / CASCOR / CASCOR-CLIENT / CASCOR-WORKER / DATA / DATA-CLIENT / DEPLOY / HARCOT / ECOSYSTEM). Exempt: `notes/{templates,releases,requirements,legacy}/` and README files. Full rules + migration record: [`notes/JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md`](notes/JUNIPER_2026-07-04_JUNIPER-ML_NOTES-FILE-NAMING-CONVENTION.md)
 - **Name every document a summary REFERENCES or CHANGES** (mandatory, ecosystem-wide, 2026-09-01; widened 2026-09-02). In a step-completion or work-arc summary:
   - every **reference** to a document carries its filename — by section number, by role ("the plan", "the analysis"), or by implication. One document cited → name it on first reference; two or more → **every** reference carries its filename.
   - the summary **lists by filename** every document the step created or modified.
@@ -294,11 +245,32 @@ Utility, single-use, temporary, and unfinished scripts MUST be created under `ut
 | Permanent utility, regularly used              | `util/<name>.{py,bash}`        |
 | Single-use, temporary, ad-hoc, or unfinished   | `util/ad-hoc/<name>.{py,bash}` |
 
-**`/tmp/` is prohibited** as the home for any script that produces, modifies, or analyzes repository content. `/tmp/` is reaped when sessions / sandboxes / containers end, and scripts placed there are lost. `/tmp/` remains acceptable as a scratch *workspace* for intermediate artifacts that the script itself creates and reads (e.g., `uv pip compile -o /tmp/lock && mv /tmp/lock requirements.lock`) — the prohibition is on script *source files*, not on transient data.
+**`/tmp/` is prohibited** as the home for any script that produces, modifies, or analyzes repository content. `/tmp/` is reaped when sessions / sandboxes / containers end, and scripts placed there are lost. Since 2026-10-26 it is no scratch workspace either: transient data goes to the repo's `tmp/` (next section), e.g. `uv pip compile -o tmp/lock && mv tmp/lock requirements.lock`.
 
 **Incident motivating this rule**: `phase4_consolidate.py` and `v2_citation_validate.py` were authored in `/tmp/` across the v1-v4 requirements snapshot effort and are now irrecoverable. See [`notes/JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md` §7](notes/JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#7-stale--drift-detection) and [plan-doc §12](notes/JUNIPER_2026-05-11_JUNIPER-ECOSYSTEM_REQUIREMENTS-IDENTIFICATION-PLAN.md#12-open-issues--questions-discovered-during-execution).
 
 See [`util/ad-hoc/README.md`](util/ad-hoc/README.md) for the ad-hoc-script convention (file-header requirements, when to graduate to `util/` proper).
+
+### Temporary files: `tmp/`, never `/tmp` (mandatory)
+
+**No file is ever written under `/tmp`** (nor `/var/tmp`) by this repo's scripts, tests, tools, services, sessions or agents (Overtoad directive, 2026-10-26). On the Linux host `/tmp` is a tmpfs that `systemd-tmpfiles-clean` ages daily (`q /tmp 1777 root root 10d`): a file untouched for ten days is deleted while still in use, and a reboot erases the rest. In the week to 2026-10-26 it emptied a live test stack's pid files and venv three times. macOS ages `/tmp` too.
+
+- This repo's temp root is its gitignored `tmp/`. `TMPDIR` points at the **primary** checkout's (it outlives any worktree); a worktree-isolated session writes its own scratch files into its worktree's `tmp/`.
+- Sessions get `TMPDIR` from the launcher (`scripts/wake_the_claude.bash`) and a user-level SessionStart hook, so `tempfile`, `mktemp` and pytest's `tmp_path` follow it. Both also set `GIT_CEILING_DIRECTORIES` at the `tmp/` dirs: under a `TMPDIR` inside a checkout, git would otherwise find the enclosing checkout, so a test's "not a git repo" dir sets the ceiling (a proper ancestor of where git starts) in its subprocess env.
+- In code: never a `/tmp/...` literal and never `${TMPDIR:-/tmp}`; tests use `tmp_path`; state another process must find (pid files, run directories) lives at a fixed path under the primary's `tmp/` (`util/juniper_repo_tmp.bash`) or `~/.local/state/`, never one derived from `TMPDIR`. Gate G-TMP (`util/tmp_path_literal_check.py`) fails a new literal.
+- Out of scope: GitHub-hosted CI runners and a container's own `/tmp`.
+- Ecosystem rule and rationale: [`notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md`](notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md).
+- **The Overtoad rulings, 2026-10-26** (canonical: `notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md`):
+  - `juniper-check-doc-links` ignores `tmp/`: every invocation passes `--exclude tmp`.
+  - pytest does not ignore `tmp/`: no `norecursedirs`, `--ignore` or `collect_ignore` entry names it.
+  - A local Docker build ignores `tmp/`: the build context's `.dockerignore` lists it.
+  - A script that counts matches with `grep` or `find` chooses its scope deliberately: the repo with its `tmp/`
+    excluded, or `tmp/` alone; it searches both only for a stated edge case that needs both. Existing counting
+    scripts are to be modified to make that choice explicit, not left to `.gitignore` or a tool's defaults.
+  - Full-tree copies of the repo, and copies of log files, may live in `tmp/`.
+  - **Retention.** A file a work arc writes to `tmp/` is kept until it is no longer needed, no work arc (its own
+    included) uses it, and it is no longer needed for documentation or reference, and, where needed, until it has
+    been archived in an appropriate non-temporary directory. Only then may it be deleted.
 
 ---
 
@@ -306,24 +278,7 @@ See [`util/ad-hoc/README.md`](util/ad-hoc/README.md) for the ad-hoc-script conve
 
 ### Requirements (JR-ID) cross-references
 
-PR descriptions on juniper-ml SHOULD include a `## Requirements` section that lists the [`JR-<REPO>-<AREA>-<NNN>` IDs](notes/JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-INDEX.md) this PR touches. The repository-level [`.github/pull_request_template.md`](.github/pull_request_template.md) pre-fills the section; delete it only if no tracked requirement applies.
-
-**Verb conventions** (from [`JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md` §4](notes/JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#4-jr-id-references-in-prs)):
-
-| Verb                    | Meaning                                                                            | Refresh-time effect       |
-| ----------------------- | ---------------------------------------------------------------------------------- | ------------------------- |
-| `Closes JR-*`           | This PR fully satisfies the requirement.                                           | Status → `shipped`.       |
-| `Partially closes JR-*` | This PR satisfies some of the requirement; describe which parts in the same line.  | Status unchanged.         |
-| `References JR-*`       | This PR is informed by but does not change the requirement.                        | Status unchanged.         |
-| `Supersedes JR-*`       | This PR's design replaces an earlier requirement.                                  | Old entry → `superseded`. |
-
-**Looking up an ID**:
-
-- Browse [`notes/JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-INDEX.md`](notes/JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-INDEX.md) or [`notes/requirements/by-area/<CODE>.md`](notes/requirements/) for human-readable views.
-- For programmatic queries, see [`JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md` §3 recipes](notes/JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#3-snapshot-consumption-recipes).
-- Never `grep` `id_assignments.yaml` for content — briefs there are truncated.
-
-**Scope**: Apply the convention in PR *descriptions* only — not commit messages. CI lint validating IDs is deferred until the convention has organic uptake (see [`JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md` §6](notes/JUNIPER_2026-05-18_JUNIPER-ECOSYSTEM_REQUIREMENTS-NEXT-STEPS.md#6-ci-lint-validating-jr-id-references)).
+Every PR description SHOULD carry a `## Requirements` section listing the `JR-<REPO>-<AREA>-<NNN>` IDs it touches, with the verbs `Closes` / `Partially closes` / `References` / `Supersedes` (the PR template pre-fills it; descriptions only, never commit messages). What each verb does, the ID lookup and the scope moved to [`docs/REFERENCE.md` § PR Requirements (JR-ID) Cross-References](docs/REFERENCE.md#pr-requirements-jr-id-cross-references) — read it when writing a PR body.
 
 ### Other PR description conventions
 

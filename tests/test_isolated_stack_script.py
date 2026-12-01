@@ -39,6 +39,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import signal
 import subprocess
 import tempfile
@@ -1322,17 +1323,17 @@ class TestDataUpLive(unittest.TestCase):
             # the stub would create — data_up must NOT call python3.14 -m venv.
             data_venv = run_dir / ".venv-data"
             (data_venv / "bin").mkdir(parents=True)
-            (data_venv / "bin" / "activate").write_text('_OLD_VIRTUAL_PATH="$PATH"\n' f'VIRTUAL_ENV="{data_venv}"\n' "export VIRTUAL_ENV\n" 'PATH="$VIRTUAL_ENV/bin:$PATH"\n' "export PATH\n" "deactivate() {\n" '  PATH="$_OLD_VIRTUAL_PATH"\n' "  export PATH\n" "  unset VIRTUAL_ENV\n" "  unset -f deactivate 2>/dev/null || true\n" "}\n")
-            (data_venv / "bin" / "pip").write_text("#!/usr/bin/env bash\n" f'printf "%s\\n" "$@" >>"{marker_dir}/pip.log"\n' "exit 0\n")
+            (data_venv / "bin" / "activate").write_text(f'_OLD_VIRTUAL_PATH="$PATH"\nVIRTUAL_ENV="{data_venv}"\nexport VIRTUAL_ENV\nPATH="$VIRTUAL_ENV/bin:$PATH"\nexport PATH\ndeactivate() {{\n  PATH="$_OLD_VIRTUAL_PATH"\n  export PATH\n  unset VIRTUAL_ENV\n  unset -f deactivate 2>/dev/null || true\n}}\n')
+            (data_venv / "bin" / "pip").write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" >>"{marker_dir}/pip.log"\nexit 0\n')
             (data_venv / "bin" / "pip").chmod(0o755)
             # The two markers are published ATOMICALLY (.partial then mv) -- see
             # _read_marker_when_written. A direct write is observable mid-record.
             (data_venv / "bin" / "python").write_text(
-                "#!/usr/bin/env bash\n" 'if [[ "${1-}" == "-c" ]]; then\n' f'  if [[ -f "{marker_dir}/gil_probe_answer" ]]; then cat "{marker_dir}/gil_probe_answer"; else echo 1; fi\n' "  exit 0\n" "fi\n" f'printf "PYTHON_GIL=%s\\n" "${{PYTHON_GIL-}}" >"{marker_dir}/python.env.partial"\n' f'mv -f "{marker_dir}/python.env.partial" "{marker_dir}/python.env"\n' f'printf "%s\\n" "$@" >"{marker_dir}/python.args.partial"\n' f'mv -f "{marker_dir}/python.args.partial" "{marker_dir}/python.args"\n' "exec sleep 60\n"
+                f'#!/usr/bin/env bash\nif [[ "${{1-}}" == "-c" ]]; then\n  if [[ -f "{marker_dir}/gil_probe_answer" ]]; then cat "{marker_dir}/gil_probe_answer"; else echo 1; fi\n  exit 0\nfi\nprintf "PYTHON_GIL=%s\\n" "${{PYTHON_GIL-}}" >"{marker_dir}/python.env.partial"\nmv -f "{marker_dir}/python.env.partial" "{marker_dir}/python.env"\nprintf "%s\\n" "$@" >"{marker_dir}/python.args.partial"\nmv -f "{marker_dir}/python.args.partial" "{marker_dir}/python.args"\nexec sleep 60\n'
             )
             (data_venv / "bin" / "python").chmod(0o755)
             # python3.14 stub that FAILS if -m venv is invoked (proves skip).
-            (bin_dir / "python3.14").write_text("#!/usr/bin/env bash\n" f'echo "VENV_SHOULD_NOT_RUN" >>"{marker_dir}/venv.log"\n' "exit 99\n")
+            (bin_dir / "python3.14").write_text(f'#!/usr/bin/env bash\necho "VENV_SHOULD_NOT_RUN" >>"{marker_dir}/venv.log"\nexit 99\n')
             (bin_dir / "python3.14").chmod(0o755)
             self._write_curl_ok(bin_dir)
 
@@ -1359,7 +1360,7 @@ class TestDataUpLive(unittest.TestCase):
                     force_kill(child_pid)
 
     def test_rebuilds_venv_when_only_an_aged_out_skeleton_remains(self) -> None:
-        # systemd-tmpfiles ages /tmp by FILE (``Q /tmp ... 10d``): a ten-day-old venv
+        # systemd-tmpfiles ages the system temp dir by FILE (tmp.conf: ``q /tmp 1777 root root 10d``; # tmp-path-literal: allow): a ten-day-old venv
         # loses every file and keeps its directories. That skeleton passed the old
         # ``[[ -d ]]`` test, the create was skipped, and ``source bin/activate`` failed
         # (found 2026-09-22). The skeleton must be rebuilt, not trusted.
@@ -1417,16 +1418,16 @@ class TestDataUpLive(unittest.TestCase):
             (marker_dir / "gil_probe_answer").write_text("0\n")
             data_venv = run_dir / ".venv-data"
             (data_venv / "bin").mkdir(parents=True)
-            (data_venv / "bin" / "activate").write_text('_OLD_VIRTUAL_PATH="$PATH"\n' f'VIRTUAL_ENV="{data_venv}"\n' "export VIRTUAL_ENV\n" 'PATH="$VIRTUAL_ENV/bin:$PATH"\n' "export PATH\n" "deactivate() {\n" '  PATH="$_OLD_VIRTUAL_PATH"\n' "  export PATH\n" "  unset VIRTUAL_ENV\n" "  unset -f deactivate 2>/dev/null || true\n" "}\n")
-            (data_venv / "bin" / "pip").write_text("#!/usr/bin/env bash\n" f'printf "%s\\n" "$@" >>"{marker_dir}/pip.log"\n' "exit 0\n")
+            (data_venv / "bin" / "activate").write_text(f'_OLD_VIRTUAL_PATH="$PATH"\nVIRTUAL_ENV="{data_venv}"\nexport VIRTUAL_ENV\nPATH="$VIRTUAL_ENV/bin:$PATH"\nexport PATH\ndeactivate() {{\n  PATH="$_OLD_VIRTUAL_PATH"\n  export PATH\n  unset VIRTUAL_ENV\n  unset -f deactivate 2>/dev/null || true\n}}\n')
+            (data_venv / "bin" / "pip").write_text(f'#!/usr/bin/env bash\nprintf "%s\\n" "$@" >>"{marker_dir}/pip.log"\nexit 0\n')
             (data_venv / "bin" / "pip").chmod(0o755)
             # The two markers are published ATOMICALLY (.partial then mv) -- see
             # _read_marker_when_written. A direct write is observable mid-record.
             (data_venv / "bin" / "python").write_text(
-                "#!/usr/bin/env bash\n" 'if [[ "${1-}" == "-c" ]]; then\n' f'  if [[ -f "{marker_dir}/gil_probe_answer" ]]; then cat "{marker_dir}/gil_probe_answer"; else echo 1; fi\n' "  exit 0\n" "fi\n" f'printf "PYTHON_GIL=%s\\n" "${{PYTHON_GIL-}}" >"{marker_dir}/python.env.partial"\n' f'mv -f "{marker_dir}/python.env.partial" "{marker_dir}/python.env"\n' f'printf "%s\\n" "$@" >"{marker_dir}/python.args.partial"\n' f'mv -f "{marker_dir}/python.args.partial" "{marker_dir}/python.args"\n' "exec sleep 60\n"
+                f'#!/usr/bin/env bash\nif [[ "${{1-}}" == "-c" ]]; then\n  if [[ -f "{marker_dir}/gil_probe_answer" ]]; then cat "{marker_dir}/gil_probe_answer"; else echo 1; fi\n  exit 0\nfi\nprintf "PYTHON_GIL=%s\\n" "${{PYTHON_GIL-}}" >"{marker_dir}/python.env.partial"\nmv -f "{marker_dir}/python.env.partial" "{marker_dir}/python.env"\nprintf "%s\\n" "$@" >"{marker_dir}/python.args.partial"\nmv -f "{marker_dir}/python.args.partial" "{marker_dir}/python.args"\nexec sleep 60\n'
             )
             (data_venv / "bin" / "python").chmod(0o755)
-            (bin_dir / "python3.14").write_text("#!/usr/bin/env bash\n" f'echo "VENV_SHOULD_NOT_RUN" >>"{marker_dir}/venv.log"\n' "exit 99\n")
+            (bin_dir / "python3.14").write_text(f'#!/usr/bin/env bash\necho "VENV_SHOULD_NOT_RUN" >>"{marker_dir}/venv.log"\nexit 99\n')
             (bin_dir / "python3.14").chmod(0o755)
             self._write_curl_ok(bin_dir)
 
@@ -1535,7 +1536,7 @@ class TestActivateCondaNounset(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             conda_sh = Path(tmp) / "conda.sh"
             # Mimic plant's ADDR2LINE class: activate scripts reference unset vars.
-            conda_sh.write_text("#!/usr/bin/env bash\n" "conda() {\n" '  if [[ "$1" == "activate" ]]; then\n' '    : "${ADDR2LINE}"\n' "  fi\n" "}\n")
+            conda_sh.write_text('#!/usr/bin/env bash\nconda() {\n  if [[ "$1" == "activate" ]]; then\n    : "${ADDR2LINE}"\n  fi\n}\n')
             result = self._run_activate(conda_sh)
             self.assertEqual(result.returncode, 0, msg=result.stderr + result.stdout)
             self.assertIn("NOUNSET_ON", result.stdout)
@@ -1563,7 +1564,7 @@ class TestActivateCondaNounset(unittest.TestCase):
         """
         with tempfile.TemporaryDirectory() as tmp:
             conda_sh = Path(tmp) / "conda.sh"
-            conda_sh.write_text("#!/usr/bin/env bash\n" "conda() {\n" '  if [[ "$1" == "activate" ]]; then\n' "    return 1\n" "  fi\n" "}\n")
+            conda_sh.write_text('#!/usr/bin/env bash\nconda() {\n  if [[ "$1" == "activate" ]]; then\n    return 1\n  fi\n}\n')
             harness = "set -euo pipefail\n" 'log() { echo "$*"; }\n' f'CONDA_SH="{conda_sh}"\n' + _extract_activate_conda_function() + "failed=0\n" + 'activate_conda "JuniperCascor1" || failed=1\n' + 'echo "failed=${failed}"\n' + "if (( failed != 1 )); then exit 2; fi\n"
             result = subprocess.run(
                 ["/bin/bash", "-c", harness],
@@ -1799,7 +1800,7 @@ class TestLiveDown(unittest.TestCase):
             # and the service-tier name (snapshot_<ISO>Z.h5) is exactly what the old glob matched.
             self.assertTrue(
                 (project_dir / "juniper-cascor/cascor-snapshots/snapshot_20260809T000002Z.h5").exists(),
-                "the SHARED snapshot root must survive teardown -- it is a project asset store, " "not run scratch (storage-convention ruling 2026-08-20)",
+                "the SHARED snapshot root must survive teardown -- it is a project asset store, not run scratch (storage-convention ruling 2026-08-20)",
             )
             self.assertTrue(
                 (project_dir / "juniper-cascor/cascor-snapshots/cascor_snapshot_20260813_010101_abc.h5").exists(),
@@ -1823,6 +1824,90 @@ class TestLiveDown(unittest.TestCase):
                 (project_dir / "juniper-cascor/src/snapshots/other.bin").exists(),
                 "non-.h5 artifacts must be preserved",
             )
+
+
+class TestRunDirDefault(unittest.TestCase):
+    """The 2026-10-26 repo tmp/ rule: the default run dir is FIXED, never derived from TMPDIR.
+
+    It holds the pid files ``util/reap_pytest_orphans.bash`` protects, so it must not move with the
+    caller's ``TMPDIR`` -- every session sets one now, and a reaper under a different ``TMPDIR`` would
+    look elsewhere. The default is ``tmp/juniper-e2e`` of the juniper-ml PRIMARY checkout, named by
+    ``util/juniper_repo_tmp.bash``; a script in no checkout refuses to guess.
+    """
+
+    @staticmethod
+    def _env(root: Path, **extra: str) -> "dict[str, str]":
+        env = {k: v for k, v in RedactedEnv(os.environ).items() if not k.startswith("GIT_") and k != "JUNIPER_E2E_RUN_DIR"}
+        env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_CEILING_DIRECTORIES=str(root), JUNIPER_E2E_PROJECT_DIR="/opt/juniper-e2e-fixture", TMPDIR=str(root / "session-tmpdir"))
+        env.update(extra)
+        (root / "session-tmpdir").mkdir(exist_ok=True)
+        return env
+
+    @staticmethod
+    def _copy(root: Path, *, git_init: bool, env: "dict[str, str]") -> Path:
+        checkout = root / ("checkout" if git_init else "plain")
+        (checkout / "util").mkdir(parents=True)
+        for name in ("isolated_stack.bash", "juniper_repo_tmp.bash"):
+            shutil.copy2(SCRIPT_PATH.parent / name, checkout / "util" / name)
+        if git_init:
+            subprocess.run(["git", "init", "-q", str(checkout)], env=env, check=True, capture_output=True, timeout=SCRIPT_TIMEOUT_SECONDS)
+        return checkout
+
+    def test_this_checkouts_default_is_its_primary_tmp_whatever_tmpdir_says(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env = self._env(root)
+            primary_tmp = subprocess.run(["bash", str(SCRIPT_PATH.parent / "juniper_repo_tmp.bash"), str(SCRIPT_PATH.parent)], env=env, capture_output=True, text=True, check=True, timeout=SCRIPT_TIMEOUT_SECONDS).stdout.strip()
+            result = subprocess.run(["/bin/bash", str(SCRIPT_PATH), "--dry-run", "--up"], env=env, capture_output=True, text=True, timeout=SCRIPT_TIMEOUT_SECONDS)
+            self.assertEqual(result.returncode, 0, msg=result.stderr)
+            self.assertIn(f"mkdir -p {primary_tmp}/juniper-e2e && cd {primary_tmp}/juniper-e2e", result.stdout)
+            self.assertNotIn(str(root / "session-tmpdir"), result.stdout)
+
+    def test_a_copied_checkouts_default_is_its_own_tmp(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            env = self._env(root)
+            checkout = self._copy(root, git_init=True, env=env)
+            result = subprocess.run(["/bin/bash", str(checkout / "util" / "isolated_stack.bash"), "--dry-run", "--up"], env=env, capture_output=True, text=True, timeout=SCRIPT_TIMEOUT_SECONDS)
+            self.assertEqual(result.returncode, 0, msg=result.stderr)
+            self.assertIn(f"mkdir -p {checkout}/tmp/juniper-e2e && cd {checkout}/tmp/juniper-e2e", result.stdout)
+            self.assertFalse((checkout / "tmp" / "juniper-e2e").exists(), "a dry run must not create the run dir")
+
+    def test_down_removes_only_its_own_run_dirs_pid_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            stub_bin = root / "bin"
+            stub_bin.mkdir()
+            (stub_bin / "ss").write_text("#!/usr/bin/env bash\nexit 0\n")
+            (stub_bin / "ss").chmod(0o755)
+            project_dir = root / "Juniper"
+            for sub in ("juniper-data", "juniper-cascor/src/snapshots", "juniper-canopy/src/snapshots"):
+                (project_dir / sub).mkdir(parents=True)
+            env = self._env(root, JUNIPER_E2E_PROJECT_DIR=str(project_dir), JUNIPER_E2E_DATA_PORT="65211", JUNIPER_E2E_CASCOR_PORT="65212", JUNIPER_E2E_CANOPY_PORT="65213", PATH=str(stub_bin) + os.pathsep + "/usr/bin:/bin")
+            checkout = self._copy(root, git_init=True, env=env)
+            own = checkout / "tmp" / "juniper-e2e"
+            legacy = root / "session-tmpdir" / "juniper-e2e"
+            for directory in (own, legacy):
+                directory.mkdir(parents=True)
+                (directory / "juniper-data.pid").write_text("1\n")
+            result = subprocess.run(["/bin/bash", str(checkout / "util" / "isolated_stack.bash"), "--down"], env=env, capture_output=True, text=True, timeout=SCRIPT_TIMEOUT_SECONDS)
+            self.assertEqual(result.returncode, 0, msg=result.stderr + result.stdout)
+            self.assertFalse((own / "juniper-data.pid").exists(), "--down must clean its own run dir")
+            self.assertTrue((legacy / "juniper-data.pid").exists(), "--down must never touch a TMPDIR-derived run dir")
+
+    def test_no_checkout_refuses_the_default_and_an_explicit_run_dir_still_works(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            env = self._env(root)
+            plain = self._copy(root, git_init=False, env=env)
+            script = str(plain / "util" / "isolated_stack.bash")
+            result = subprocess.run(["/bin/bash", script, "--dry-run", "--up"], env=env, capture_output=True, text=True, timeout=SCRIPT_TIMEOUT_SECONDS)
+            self.assertEqual(result.returncode, 1, msg=result.stdout)
+            self.assertIn("set JUNIPER_E2E_RUN_DIR", result.stderr)
+            self.assertEqual(sorted(p.name for p in plain.iterdir()), ["util"])
+            explicit = subprocess.run(["/bin/bash", script, "--dry-run", "--up"], env={**env, "JUNIPER_E2E_RUN_DIR": str(root / "run")}, capture_output=True, text=True, timeout=SCRIPT_TIMEOUT_SECONDS)
+            self.assertEqual(explicit.returncode, 0, msg=explicit.stderr)
+            self.assertIn(f"mkdir -p {root / 'run'}", explicit.stdout)
 
 
 class TestDryRunStatus(unittest.TestCase):
@@ -2086,7 +2171,7 @@ class TestDoUpPartialFailureTeardown(unittest.TestCase):
             (stub_bin / "curl").write_text("#!/usr/bin/env bash\nexit 0\n")
             (stub_bin / "curl").chmod(0o755)
             # ss → report whichever listener file matches the queried sport port.
-            (stub_bin / "ss").write_text("#!/usr/bin/env bash\n" "set -euo pipefail\n" 'port=""\n' 'for a in "$@"; do\n' '  case "$a" in\n' '    sport\\ =\\ :*) port="${a##*:}" ;;\n' "  esac\n" "done\n" f'listener="{listeners_dir}/$port.pid"\n' 'if [[ -n "$port" && -f "$listener" ]]; then\n' '  pid="$(cat "$listener")"\n' '  echo "LISTEN 0 128 127.0.0.1:${port} 0.0.0.0:* users:((\\"python\\",pid=${pid},fd=3))"\n' "fi\n" "exit 0\n")
+            (stub_bin / "ss").write_text(f'#!/usr/bin/env bash\nset -euo pipefail\nport=""\nfor a in "$@"; do\n  case "$a" in\n    sport\\ =\\ :*) port="${{a##*:}}" ;;\n  esac\ndone\nlistener="{listeners_dir}/$port.pid"\nif [[ -n "$port" && -f "$listener" ]]; then\n  pid="$(cat "$listener")"\n  echo "LISTEN 0 128 127.0.0.1:${{port}} 0.0.0.0:* users:((\\"python\\",pid=${{pid}},fd=3))"\nfi\nexit 0\n')
             (stub_bin / "ss").chmod(0o755)
 
             env = RedactedEnv(os.environ)
@@ -2190,7 +2275,7 @@ class TestStubMarkersArePublishedAtomically(unittest.TestCase):
         self.assertEqual(
             offenders,
             [],
-            "these stubs redirect an async marker straight to its final path; stage to " f"'<marker>.partial' and 'mv -f' it into place instead: {offenders}",
+            f"these stubs redirect an async marker straight to its final path; stage to '<marker>.partial' and 'mv -f' it into place instead: {offenders}",
         )
 
     def test_every_async_marker_shape_is_actually_present_in_the_source(self) -> None:

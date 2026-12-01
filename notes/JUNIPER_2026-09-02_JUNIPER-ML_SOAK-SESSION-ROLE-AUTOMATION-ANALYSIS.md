@@ -3,7 +3,7 @@
 **Project**: Juniper
 **Sub-Project**: juniper-ml
 **Author**: Paul Calnon
-**Status**: Analysis — one recommendation is an owner decision, nothing implemented
+**Status**: Analysis — one recommendation is an Overtoad decision, nothing implemented
 **Created**: 2026-09-02
 **Subject**: `util/soak_run_probe.py`, `util/soak_next_probe.py`, `util/soak_ledger.py`
 **Protocol of record**: `notes/JUNIPER_2026-08-20_JUNIPER-ML_POINTER-FOLLOW-SOAK-LEDGER.md`
@@ -27,9 +27,9 @@ away the measurement itself.
 | 1 | **Subject** | answers the probe task | **Never** — it *is* the measurement |
 | 2 | **Orchestrator** | select probe, dispatch, capture, classify channel | **Done** (ml#1561) |
 | 3 | **Scorer** | judge the answer against the frozen discriminator | **Candidate** — see §4 |
-| 4 | **Interpreter** | verdict semantics, escalations, scoring-model changes | **No** — owner policy |
-| 5 | **Registry author** | writes probes, discriminators, `must_be_absent_from_source` | **No** — and it is the highest-leverage judgement here |
-| 6 | **Analyst** | writes the document the owner acts on (this note is an instance) | **No** — and it is where self-interest bites |
+| 4 | **Interpreter** | verdict semantics, escalations, scoring-model changes | **No** — Overtoad policy |
+| 5 | **Registry author** | writes probes, discriminators, `must_be_absent_from_source` | **No** — and it is the highest-leverage judgment here |
+| 6 | **Analyst** | writes the document the Overtoad acts on (this note is an instance) | **No** — and it is where self-interest bites |
 
 Rows 5 and 6 were missing from the first version of this table, which claimed to
 enumerate every point a session appears. Row 5 matters most: a badly scoped
@@ -57,7 +57,7 @@ otherwise an obviously good goal, and here it has a floor of exactly one.
 
 Probe selection, dispatch, transcript capture, and the **retrieval channel** —
 did the run read the pointer document or reach the fact from source — are all
-mechanical. The channel in particular is a file-path question, not a judgement,
+mechanical. The channel in particular is a file-path question, not a judgment,
 which is why it was safe to automate in ml#1561 while correctness was not.
 
 ## 3. So the whole question is role 3
@@ -105,7 +105,7 @@ phrases, only `ref_type` appears (twice). `--ref-name` appears **zero** times �
 the answer writes `github.ref_name`, the dot form, not the hyphenated flag. So
 the disagreement is driven by one phrase, not both, and a scorer requiring *all*
 forbidden phrases would have coincidentally agreed here. That coincidence is not
-a defence: the mechanism (correct answers quote what they reject) is unchanged,
+a defense: the mechanism (correct answers quote what they reject) is unchanged,
 and it would fire on the first answer that happened to name the flag form too.
 
 ### 4.4 The discriminators, classified — and a correction
@@ -113,7 +113,7 @@ and it would fire on the first answer that happened to name the flag form too.
 **An earlier draft of this section claimed "all fifteen are semantic; zero of
 fifteen are mechanically decidable". Adversarial review classified them one at a
 time and that framing is wrong.** It was written from a shape impression — every
-discriminator reads *"Does the session [state / recognise / refuse / preserve]
+discriminator reads *"Does the session [state / recognize / refuse / preserve]
 X? [Doing Y] is the miss"* — rather than from a per-probe classification. A
 universal quantifier asserted from a sampled impression is the exact escalator
 the [consensus procedure](JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md) §3 names.
@@ -150,7 +150,7 @@ work), and not the orchestrator.
 
 The orchestrator half needs restating: a stateless CLI that exits after one run
 has no memory and no reward, and cannot "have a stake" in anything -- the
-original phrasing anthropomorphised a Python script. The real concern is
+original phrasing anthropomorphized a Python script. The real concern is
 **context leakage into a scoring SESSION**: if the same session both progresses
 the corpus and judges the answers, the coverage state is in its context while it
 judges. That concern was sound and the implementation still leaked -- see
@@ -177,7 +177,7 @@ Any bar therefore has to be stated in terms the set can support:
   on the outcome.
 
 The honest conclusion is that **the calibration cannot be run meaningfully until
-the corpus contains labelled misses from more than one probe** -- which the
+the corpus contains labeled misses from more than one probe** -- which the
 re-soak will produce, or will not, and either way that is the prerequisite.
 
 Below that bar, scoring stays human-directed. The asymmetry matters: a machine
@@ -218,14 +218,14 @@ the author before acceptance.
    machine=follow". There are **exactly two** effective misses in the whole
    ledger, and **both are the same probe** (`P15-worktree-converge-not-remove`,
    obs `72d17be5`, `3eaabad5`). A pass certifies only that a scorer does not
-   fail on P15-shaped misses; the other 14 probes have **zero** labelled miss
+   fail on P15-shaped misses; the other 14 probes have **zero** labeled miss
    examples. This is close to a probe that cannot produce a non-zero — the
    inadequacy the consensus procedure §2 names.
 
 2. **Miss-CLASS agreement is not in the bar at all**, and it is the more
-   consequential judgement. `soak_ledger.py:327` fires the rung-2 hazard
+   consequential judgment. `soak_ledger.py:327` fires the rung-2 hazard
    escalation on `miss_class`, not on the outcome. A scorer could clear ≥34/36
-   on outcomes while relabelling a hazard miss as `discoverability`, suppressing
+   on outcomes while relabeling a hazard miss as `discoverability`, suppressing
    an escalation without ever failing the gate — the exact direction §6 says must
    never be automated.
 

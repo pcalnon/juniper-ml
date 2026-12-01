@@ -13,6 +13,7 @@ import csv
 import importlib.util
 import io
 import json
+import math
 import os
 import re
 import stat
@@ -20,9 +21,11 @@ import sys
 import tempfile
 import unittest
 import unittest.mock
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from pathlib import Path
+from typing import Any
 
+from tests.cascor_eval_fixtures import METRICS_FINAL_NULL_FINAL, METRICS_FINAL_PRE_SWITCH, METRICS_FINAL_TEST_SPLIT, METRICS_FINAL_VALIDATION_SPLIT, V1_STATS_CASCOR, with_final_accuracy
 from tests.redacted_env import RedactedEnv
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -54,6 +57,8 @@ outputs:
   max_wall_seconds: 60
 """
 
+# per_run_timeout_seconds clears BASE_CONFIG's 390 s worst-case driver budget, or run_suite refuses the
+# suite before any cell launches (juniper-ml#2210; the 180 s of health waits alone exceed the 60 it was).
 SUITE_TEMPLATE = """\
 schema_version: 1
 suite:
@@ -66,7 +71,7 @@ suite:
 execution:
   mode: sequential
   continue_on_failure: {cof}
-  per_run_timeout_seconds: 60
+  per_run_timeout_seconds: 900
 matrix:
   training.params.max_hidden_units: [2, 4]
 outputs:
@@ -75,7 +80,7 @@ outputs:
 
 
 def _write_stub_launcher(path: Path, marker_dir: Path, fail_up: bool = False) -> None:
-    path.write_text("#!/usr/bin/env bash\n" f"MARKERS={marker_dir}\n" 'if [[ "$1" == "--up" ]]; then\n' f"  {'exit 1' if fail_up else ''}\n" '  touch "$MARKERS/up-$$"\n' '  echo "=== Experiment run stub-run-$$ is up ==="\n' "  exit 0\n" "fi\n" 'if [[ "$1" == "--down" ]]; then touch "$MARKERS/down-$2"; exit 0; fi\n' "exit 2\n")
+    path.write_text(f"#!/usr/bin/env bash\nMARKERS={marker_dir}\nif [[ \"$1\" == \"--up\" ]]; then\n  {'exit 1' if fail_up else ''}\n  touch \"$MARKERS/up-$$\"\n  echo \"=== Experiment run stub-run-$$ is up ===\"\n  exit 0\nfi\nif [[ \"$1\" == \"--down\" ]]; then touch \"$MARKERS/down-$2\"; exit 0; fi\nexit 2\n")
     path.chmod(path.stat().st_mode | stat.S_IEXEC)
 
 
@@ -111,7 +116,7 @@ class ExpandTest(unittest.TestCase):
         root = Path(self.tmp.name)
         (root / "base.yaml").write_text(BASE_CONFIG)
         suite_yaml = root / "suite.yaml"
-        suite_yaml.write_text("schema_version: 1\n" "suite:\n  name: s\n  app: cascor\n  base_config: [base.yaml]\n" "matrix:\n  training.params.max_hidden_units: [4, 8, 16]\n  training.params.candidate_pool_size: [4, 8]\n" + extra)
+        suite_yaml.write_text("schema_version: 1\nsuite:\n  name: s\n  app: cascor\n  base_config: [base.yaml]\nmatrix:\n  training.params.max_hidden_units: [4, 8, 16]\n  training.params.candidate_pool_size: [4, 8]\n" + extra)
         return run_suite.load_suite(suite_yaml), suite_yaml
 
     def test_product_exclude_include_and_determinism(self) -> None:
@@ -400,7 +405,7 @@ class CascorParallelFloorTest(unittest.TestCase):
             root = Path(tmp)
             self._tree(root, "0.9.0")
             path = root / "rec.yaml"
-            path.write_text("schema_version: 1\n" "suite: {name: s, app: recurrence, base_config: [b]}\n" "execution: {mode: parallel, max_parallel: 4}\n")
+            path.write_text("schema_version: 1\nsuite: {name: s, app: recurrence, base_config: [b]}\nexecution: {mode: parallel, max_parallel: 4}\n")
             doc = run_suite.load_suite(path)
             self.assertIsInstance(doc, dict)
             self.assertIsNone(run_suite.check_cascor_parallel_floor(doc))
@@ -478,7 +483,7 @@ class CascorParallelFloorTest(unittest.TestCase):
             base = root / "b"
             base.write_text(BASE_CONFIG)
             path = root / "suite.yaml"
-            path.write_text("schema_version: 1\n" f"suite: {{name: s, app: cascor, base_config: ['{base}']}}\n" "execution: {mode: parallel, max_parallel: 4}\n")
+            path.write_text(f"schema_version: 1\nsuite: {{name: s, app: cascor, base_config: ['{base}']}}\nexecution: {{mode: parallel, max_parallel: 4}}\n")
             code, text = self._run_main(path, "--dry-run")
             self.assertEqual(code, 0)
             self.assertIn("$ ", text, "a permitted dry run must actually print its plan")
@@ -587,7 +592,7 @@ class MainLoopTest(unittest.TestCase):
         """
         root, _suite_dir, _markers, run_root = self._setup()
         suite_yaml = root / "suite.yaml"
-        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 60", "  per_run_timeout_seconds: 60\n  stall_seconds: 900"))
+        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 900", "  per_run_timeout_seconds: 900\n  stall_seconds: 900"))
         rc, out = self._main("--suite", str(suite_yaml))
         self.assertEqual(rc, 0, msg=out)
         argvs = self._driver_argvs(run_root)
@@ -619,7 +624,7 @@ class MainLoopTest(unittest.TestCase):
         """
         root, _suite_dir, _markers, run_root = self._setup()
         suite_yaml = root / "suite.yaml"
-        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 60", "  per_run_timeout_seconds: 60\n  max_wall_seconds: 14400"))
+        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 900", "  per_run_timeout_seconds: 15600\n  max_wall_seconds: 14400"))
         rc, out = self._main("--suite", str(suite_yaml))
         self.assertEqual(rc, 0, msg=out)
         argvs = self._driver_argvs(run_root)
@@ -642,7 +647,7 @@ class MainLoopTest(unittest.TestCase):
         """stall_seconds and max_wall_seconds are orthogonal Q-2 knobs."""
         root, _suite_dir, _markers, run_root = self._setup()
         suite_yaml = root / "suite.yaml"
-        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 60", "  per_run_timeout_seconds: 60\n  stall_seconds: 900\n  max_wall_seconds: 14400"))
+        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 900", "  per_run_timeout_seconds: 15600\n  stall_seconds: 900\n  max_wall_seconds: 14400"))
         rc, out = self._main("--suite", str(suite_yaml))
         self.assertEqual(rc, 0, msg=out)
         argvs = self._driver_argvs(run_root)
@@ -655,7 +660,7 @@ class MainLoopTest(unittest.TestCase):
         """The allow-list widens by exactly one -- a near-miss spelling must still fail."""
         root, _suite_dir, _markers, _run_root = self._setup()
         suite_yaml = root / "suite.yaml"
-        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 60", "  per_run_timeout_seconds: 60\n  max_wall_second: 14400"))
+        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 900", "  per_run_timeout_seconds: 900\n  max_wall_second: 14400"))
         rc, _out = self._main("--suite", str(suite_yaml))
         self.assertEqual(rc, 2)
 
@@ -663,7 +668,7 @@ class MainLoopTest(unittest.TestCase):
         """The dry-run preview must show the budget an operator is about to spend."""
         root, _suite_dir, _markers, _run_root = self._setup()
         suite_yaml = root / "suite.yaml"
-        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 60", "  per_run_timeout_seconds: 60\n  max_wall_seconds: 14400"))
+        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 900", "  per_run_timeout_seconds: 15600\n  max_wall_seconds: 14400"))
         rc, out = self._main("--suite", str(suite_yaml), "--dry-run")
         self.assertEqual(rc, 0, msg=out)
         self.assertIn("--max-wall-seconds 14400.0", out)
@@ -672,7 +677,7 @@ class MainLoopTest(unittest.TestCase):
         """The new key widens the allow-list by exactly one — typos must still fail."""
         root, _suite_dir, _markers, _run_root = self._setup()
         suite_yaml = root / "suite.yaml"
-        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 60", "  per_run_timeout_seconds: 60\n  stall_second: 900"))
+        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 900", "  per_run_timeout_seconds: 900\n  stall_second: 900"))
         rc, out = self._main("--suite", str(suite_yaml))
         self.assertEqual(rc, 2, msg=out)
         self.assertIn("unknown execution: keys", out)
@@ -813,7 +818,7 @@ execution:
   mode: parallel
   max_parallel: 2
   continue_on_failure: true
-  per_run_timeout_seconds: 60
+  per_run_timeout_seconds: 900
 matrix:
   training.params.max_hidden_units: [2, 4]
 outputs:
@@ -944,7 +949,7 @@ class ComparisonReportingTest(MainLoopTest):
         """The load-bearing property of item 1.4.
 
         Wiring a comparator verdict to run_suite's exit status would silently make the run tier a
-        gate -- and §6 of the P1 design records that as a SEPARATE owner decision, still open. If
+        gate -- and §6 of the P1 design records that as a SEPARATE Overtoad decision, still open. If
         this test ever fails, someone has made that decision by accident.
         """
         root, suite_dir, _, _ = self._setup()
@@ -1156,6 +1161,421 @@ class HeadlineMetricsTest(unittest.TestCase):
         self.assertIn("Cells: 2 total, 1 succeeded, 1 degraded, 0 failed/other, 0 not run.", report)
 
 
+# The `/v1/metrics` body of a real cascor run (run 20260916T002848Z-3959, its `metrics_final.json` top level;
+# the eval scalars are rounded). `build_stats` copies the six training fields into `cascor.final` and the four
+# eval scalars into `cascor.eval_scalars`.
+LIVE_CASCOR_METRICS = {"epoch": 17, "train_loss": 0.06737957149744034, "train_accuracy": 0.905, "val_loss": 0.06876520812511444, "val_accuracy": 0.91875, "hidden_units": 16, "f1": 0.9187, "precision": 0.92, "recall": 0.9175, "roc_auc": 0.9808}
+
+
+def _cascor_stats(**metrics_final: object) -> dict:
+    """A cascor stats dict made by the REAL writer, ``stats_summary.build_stats(kind="cascor", metrics_final=...)``,
+    round-tripped through JSON the way the driver writes it. ``metrics_final`` is the ``/v1/metrics`` body the
+    driver collects; going through the writer means a change to its cascor block breaks these fixtures loudly
+    instead of leaving them asserting a shape nothing produces -- the way APD-ML-002 began."""
+    manifest = {"run_id": "r", "experiment": {"name": "e"}, "timings": {"drive": 5.0}, "outcome": "succeeded", "acceptance": {"ok": True, "reasons": []}, "dataset": {"meta": {"n_train": 800, "n_test": 120, "n_features": 2, "n_classes": 2}}}
+    return json.loads(json.dumps(stats_summary.build_stats(manifest, kind="cascor", metrics_final=metrics_final)))
+
+
+def _stats_run_dir(case: unittest.TestCase, stats: "dict | None", parent: "Path | None" = None, name: str = "run") -> Path:
+    """A run dir holding ``stats`` as ``artifacts/results/stats.json`` (none when ``stats`` is None), under ``parent`` or a fresh tempdir."""
+    if parent is None:
+        tmp = tempfile.TemporaryDirectory()
+        case.addCleanup(tmp.cleanup)
+        parent = Path(tmp.name)
+    run_dir = parent / name
+    (run_dir / "artifacts" / "results").mkdir(parents=True)
+    if stats is not None:
+        (run_dir / "artifacts" / "results" / "stats.json").write_text(json.dumps(stats))
+    return run_dir
+
+
+class CascorHeadlineMetricsTest(unittest.TestCase):
+    """APD-ML-002 (Overtoad rulings, 2026-10-26): the cascor half of ``_headline_metrics``.
+
+    It read ``final_accuracy`` / ``test_accuracy`` / ``val_accuracy`` off the TOP of ``stats["cascor"]``, where
+    ``build_stats`` never wrote anything, so all 439 cascor registry rows on the run corpus carried
+    ``metrics: {}`` and no cascor ``aggregate.csv`` had an accuracy column. It now reads ``final.train_accuracy``
+    and ``final.val_accuracy`` through ``CASCOR_HEADLINE_PATHS``. ``eval_scalars`` are deliberately NOT mapped
+    (live mid-training values; 19 corpus runs computed them on the TRAINING split), ``test_accuracy`` has no
+    producer yet, and ``final_accuracy`` is gone. Every fixture comes from the real writer.
+    """
+
+    def test_the_writer_shape_yields_exactly_train_and_val_accuracy(self) -> None:
+        # The exact dict: nothing else from `final` (epoch, the losses, hidden_units), nothing from `eval_scalars`.
+        metrics = run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(**LIVE_CASCOR_METRICS)))
+        self.assertEqual(metrics, {"train_accuracy": 0.905, "val_accuracy": 0.91875})
+
+    def test_a_zero_accuracy_is_kept(self) -> None:
+        # The truthiness trap: `if value:` would drop it, and 0.0 is a real (if dismal) result.
+        metrics = run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(train_accuracy=0.0, val_accuracy=0.0)))
+        self.assertEqual(metrics, {"train_accuracy": 0.0, "val_accuracy": 0.0})
+
+    def test_bool_none_and_strings_are_dropped(self) -> None:
+        cases = [((True, None), {}), (("0.9", False), {}), ((None, "0.91875"), {}), ((False, 0.5), {"val_accuracy": 0.5}), (("0.88", 1), {"val_accuracy": 1})]
+        for (train, val), expected in cases:
+            with self.subTest(train=train, val=val):
+                stats = _cascor_stats(train_accuracy=train, val_accuracy=val)
+                self.assertEqual(run_suite._headline_metrics(_stats_run_dir(self, stats)), expected)
+
+    def test_a_run_without_a_val_split_yields_train_accuracy_alone(self) -> None:
+        # 22 of 426 corpus cascor stats.json carry no number at final.val_accuracy: no column, not a zero.
+        metrics = run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(train_accuracy=0.88, val_accuracy=None, f1=0.9)))
+        self.assertEqual(metrics, {"train_accuracy": 0.88})
+
+    def test_the_dead_names_at_the_top_of_the_block_yield_nothing(self) -> None:
+        # The pre-fix reader looked HERE. A writer that also put them here, or a reader that fell back to them,
+        # would report the decoys; and the eval scalars never become a headline.
+        stats = _cascor_stats(epoch=3, f1=0.9, precision=0.9, recall=0.9, roc_auc=0.95)
+        stats["cascor"].update({"final_accuracy": 0.99, "test_accuracy": 0.98, "val_accuracy": 0.97, "train_accuracy": 0.96})
+        self.assertEqual(run_suite._headline_metrics(_stats_run_dir(self, stats)), {})
+
+    def test_a_non_finite_accuracy_is_kept_as_a_value(self) -> None:
+        # Kept, not dropped: a band must FAIL it (ruling 4), which it cannot do to a value it never sees.
+        metrics = run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(train_accuracy=float("nan"), val_accuracy=float("-inf"))))
+        self.assertEqual(sorted(metrics), ["train_accuracy", "val_accuracy"])
+        self.assertTrue(math.isnan(metrics["train_accuracy"]))
+        self.assertEqual(metrics["val_accuracy"], float("-inf"))
+
+    def test_a_stats_file_with_both_blocks_reads_both_tables(self) -> None:
+        stats = _cascor_stats(train_accuracy=0.7, val_accuracy=0.6)
+        stats["recurrence"] = _recurrence_stats(train_r2=0.5, cv_r2=0.25, cv_r2_std=0.05)["recurrence"]
+        self.assertEqual(run_suite._headline_metrics(_stats_run_dir(self, stats)), {"train_accuracy": 0.7, "val_accuracy": 0.6, "train_r2": 0.5, "cv_r2": 0.25, "cv_r2_std": 0.05, "n_windows": 1346})
+
+    def test_aggregate_csv_and_report_gain_the_cascor_columns(self) -> None:
+        live = _stats_run_dir(self, _cascor_stats(**LIVE_CASCOR_METRICS))
+        no_val = _stats_run_dir(self, _cascor_stats(train_accuracy=0.5, val_accuracy=None))
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        suite_dir = Path(tmp.name) / "suite"
+        suite_dir.mkdir()
+        rows = [
+            {"cell_id": "c000", "run_dir": str(live), "outcome": "succeeded", "metrics": run_suite._headline_metrics(live)},
+            {"cell_id": "c001", "run_dir": str(no_val), "outcome": "succeeded", "metrics": run_suite._headline_metrics(no_val)},
+        ]
+        (suite_dir / "registry.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+        cells = [{"cell_id": "c000", "name": "live", "overrides": {}}, {"cell_id": "c001", "name": "no-val", "overrides": {}}]
+        self.assertEqual(run_suite.aggregate(suite_dir, {"name": "t", "description": "cascor headline columns"}, cells), 0)
+        with (suite_dir / "aggregate.csv").open(newline="", encoding="utf-8") as handle:
+            reader = csv.DictReader(handle)
+            header = list(reader.fieldnames or [])
+            csv_rows = list(reader)
+        self.assertEqual([column for column in header if column.endswith("_accuracy")], ["train_accuracy", "val_accuracy"], "no final_accuracy / test_accuracy column")
+        self.assertEqual((csv_rows[0]["train_accuracy"], csv_rows[0]["val_accuracy"]), ("0.905", "0.91875"))
+        self.assertEqual((csv_rows[1]["train_accuracy"], csv_rows[1]["val_accuracy"]), ("0.5", ""), "no val split -- an empty cell, not 0")
+        report = (suite_dir / "REPORT.md").read_text()
+        self.assertIn("| cell | outcome | step_count | mean step (ms) | wall (s) | train_accuracy | val_accuracy |", report)
+        self.assertIn("| 0.905 | 0.91875 |", report)
+        self.assertIn("Cells: 2 total, 2 succeeded, 0 degraded, 0 failed/other, 0 not run.", report)
+
+
+class RowMetricsTest(unittest.TestCase):
+    """``_row_metrics``: the run's stats.json while it is readable, the row's recorded ``metrics`` only when it is not."""
+
+    def test_a_readable_stats_file_wins_over_the_recorded_metrics(self) -> None:
+        # The pre-fix registry: `metrics: {}` beside a stats.json that always held the accuracies.
+        run_dir = _stats_run_dir(self, _cascor_stats(**LIVE_CASCOR_METRICS))
+        self.assertEqual(run_suite._row_metrics({"run_dir": str(run_dir), "metrics": {}}), {"train_accuracy": 0.905, "val_accuracy": 0.91875})
+
+    def test_a_readable_file_with_no_headline_is_empty_even_if_the_row_recorded_some(self) -> None:
+        run_dir = _stats_run_dir(self, {"schema": "juniper-experiment-stats/1"})
+        self.assertEqual(run_suite._row_metrics({"run_dir": str(run_dir), "metrics": {"val_accuracy": 0.5}}), {})
+
+    def test_a_pruned_or_unreadable_run_falls_back_to_the_recorded_metrics(self) -> None:
+        missing = _stats_run_dir(self, None)
+        corrupt = _stats_run_dir(self, None)
+        (corrupt / "artifacts" / "results" / "stats.json").write_text("{")
+        for run_dir in (str(missing), str(corrupt), str(missing / "gone")):
+            with self.subTest(run_dir=run_dir):
+                self.assertEqual(run_suite._row_metrics({"run_dir": run_dir, "metrics": {"val_accuracy": 0.5}}), {"val_accuracy": 0.5})
+
+    def test_no_run_dir_and_a_non_mapping_record_are_empty(self) -> None:
+        self.assertEqual(run_suite._row_metrics({}), {})
+        self.assertEqual(run_suite._row_metrics({"run_dir": None, "metrics": None}), {})
+        self.assertEqual(run_suite._row_metrics({"run_dir": "", "metrics": ["val_accuracy"]}), {})
+
+    def test_an_empty_object_is_a_readable_file_with_no_headline(self) -> None:
+        # ``{}`` parsed. A truthiness check (``stats or None``) treats that object as missing and
+        # substitutes the registry's recorded metrics. The file was readable; it has no headline.
+        run_dir = _stats_run_dir(self, {})
+        self.assertEqual(run_suite._read_stats(run_dir), {})
+        self.assertEqual(run_suite._row_metrics({"run_dir": str(run_dir), "metrics": {"val_accuracy": 0.5}}), {})
+
+    def test_a_json_value_that_is_not_an_object_falls_back_to_the_recorded_metrics(self) -> None:
+        # ``json.loads`` accepts these. They are not a stats object, so they are the missing-file case:
+        # the registry's recorded metrics, and no ``.get`` on the parsed value. ``[1]``, ``"stats"`` and
+        # ``true`` are truthy, so ``stats or None`` still hands them to ``_stats_headline``.
+        recorded = {"val_accuracy": 0.5}
+        for text in ("[]", "[1]", "null", "0", '"stats"', "true"):
+            with self.subTest(text=text):
+                run_dir = _stats_run_dir(self, None)
+                (run_dir / "artifacts" / "results" / "stats.json").write_text(text)
+                self.assertIsNone(run_suite._read_stats(run_dir))
+                self.assertEqual(run_suite._row_metrics({"run_dir": str(run_dir), "metrics": recorded}), recorded)
+
+
+class ReaggregateTest(unittest.TestCase):
+    """APD-ML-002 ruling 3: ``--reaggregate SUITE_DIR`` re-renders ``aggregate.csv`` + ``REPORT.md`` from disk and LAUNCHES NOTHING.
+
+    The fixture is a cascor suite exactly as the pre-fix driver left it: every registry row ``metrics: {}``,
+    an ``aggregate.csv`` with no headline column, and run dirs whose ``stats.json`` held the accuracies all
+    along. ``--resume`` could not backfill it -- it would re-run every incomplete cell (29 of the corpus's 116
+    cascor suites have one) -- so every seam that could launch, materialise or append is patched to RECORD
+    and raise, and the files ``--reaggregate`` must not write are compared byte for byte.
+    """
+
+    CELLS: list[dict[str, Any]] = [
+        {"cell_id": "c000-aaaa1111", "index": 0, "name": None, "config_path": "/x/base.yaml", "overrides": {"training.params.max_hidden_units": 2}},
+        {"cell_id": "c001-bbbb2222", "index": 1, "name": None, "config_path": "/x/base.yaml", "overrides": {"training.params.max_hidden_units": 4}},
+    ]
+    PRE_FIX_CSV = "cell_id,name,run_id,outcome,exit_code,wall_seconds,step_count,mean_step_seconds,training.params.max_hidden_units,acceptance\n"
+
+    def _pre_fix_suite(self, accuracies: "tuple[tuple[float, float], ...]" = ((0.905, 0.91875), (0.8125, 0.8))) -> "tuple[Path, Path]":
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        run_root = Path(tmp.name) / "runroot"
+        suite_dir = run_root / "suites" / "t-suite-20261026T000000Z"
+        suite_dir.mkdir(parents=True)
+        manifest = {"schema": "juniper-experiment-suite/1", "suite_id": suite_dir.name, "suite": {"name": "t-suite", "description": "pre-fix cascor", "app": "cascor", "base_config": ["base.yaml"], "seed_policy": "fixed"}, "execution": {"mode": "sequential"}, "cells": self.CELLS, "suite_yaml_sha256": "0" * 64}
+        (suite_dir / "suite_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+        rows: list[dict[str, Any]] = []
+        for cell, (train, val) in zip(self.CELLS, accuracies):
+            run_dir = _stats_run_dir(self, _cascor_stats(train_accuracy=train, val_accuracy=val, f1=0.9), parent=run_root, name=f"20261026T00000{cell['index']}Z-ab0{cell['index']}")
+            rows.append({"cell_id": cell["cell_id"], "name": None, "overrides": cell["overrides"], "run_id": run_dir.name, "outcome": "succeeded", "exit_code": 0, "error": None, "metrics": {}, "run_dir": str(run_dir), "wall_seconds": 100.0, "suite_id": suite_dir.name})
+        (suite_dir / "registry.jsonl").write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
+        (run_root / "index.jsonl").write_text("".join(json.dumps({"suite_id": suite_dir.name, "cell_id": row["cell_id"], "run_id": row["run_id"], "outcome": "succeeded", "run_dir": row["run_dir"]}) + "\n" for row in rows))
+        (suite_dir / "aggregate.csv").write_text(self.PRE_FIX_CSV + "".join(f"{row['cell_id']},,{row['run_id']},succeeded,0,100.0,,,{row['overrides']['training.params.max_hidden_units']},\n" for row in rows))
+        (suite_dir / "REPORT.md").write_text("# Suite report — t-suite\n")
+        return run_root, suite_dir
+
+    def _main(self, run_root: Path, *argv: str) -> "tuple[int, str, list]":
+        """``run_suite.main`` with every launch seam patched to record the call and raise."""
+        launched: list = []
+
+        def _launch(*args: object, **kwargs: object) -> None:
+            launched.append(args)
+            raise AssertionError(f"--reaggregate reached a launch seam: {args!r}")
+
+        buf = io.StringIO()
+        with ExitStack() as stack:
+            stack.enter_context(unittest.mock.patch.object(run_suite, "DEFAULT_RUN_ROOT", run_root))
+            for seam in ("execute_cell", "materialise_cell", "_driver_module", "_append_jsonl"):
+                stack.enter_context(unittest.mock.patch.object(run_suite, seam, _launch))
+            for seam in ("run", "Popen"):
+                stack.enter_context(unittest.mock.patch.object(run_suite.subprocess, seam, _launch))
+            stack.enter_context(redirect_stdout(buf))
+            stack.enter_context(redirect_stderr(buf))
+            rc = run_suite.main(list(argv))
+        return rc, buf.getvalue(), launched
+
+    @staticmethod
+    def _snapshot(run_root: Path, suite_dir: Path) -> "dict[str, bytes]":
+        return {name: path.read_bytes() for name, path in (("registry", suite_dir / "registry.jsonl"), ("manifest", suite_dir / "suite_manifest.json"), ("index", run_root / "index.jsonl"))}
+
+    def test_a_pre_fix_cascor_suite_gains_the_columns_and_nothing_launches(self) -> None:
+        run_root, suite_dir = self._pre_fix_suite()
+        before = self._snapshot(run_root, suite_dir)
+        rc, out, launched = self._main(run_root, "--reaggregate", str(suite_dir))
+        self.assertEqual(launched, [], "nothing may launch, materialise or append")
+        self.assertEqual(rc, 0, msg=out)
+        self.assertIn("launched nothing", out)
+        with (suite_dir / "aggregate.csv").open(newline="", encoding="utf-8") as handle:
+            reader = csv.DictReader(handle)
+            header = list(reader.fieldnames or [])
+            csv_rows = list(reader)
+        self.assertEqual(header[-3:], ["train_accuracy", "val_accuracy", "acceptance"], "the headline columns precede the LAST acceptance column")
+        self.assertEqual([(r["cell_id"], r["train_accuracy"], r["val_accuracy"]) for r in csv_rows], [("c000-aaaa1111", "0.905", "0.91875"), ("c001-bbbb2222", "0.8125", "0.8")])
+        report = (suite_dir / "REPORT.md").read_text()
+        self.assertIn("| training.params.max_hidden_units | train_accuracy | val_accuracy |", report)
+        self.assertIn("| 2 | 0.905 | 0.91875 |", report)
+        self.assertIn("Cells: 2 total, 2 succeeded, 0 degraded, 0 failed/other, 0 not run.", report)
+        self.assertEqual(self._snapshot(run_root, suite_dir), before, "registry.jsonl, suite_manifest.json and index.jsonl are read, never written")
+        self.assertFalse((suite_dir / "cells").exists(), "no cell is materialised")
+
+    def test_a_suite_id_resolves_under_the_run_root(self) -> None:
+        run_root, suite_dir = self._pre_fix_suite()
+        rc, out, launched = self._main(run_root, "--reaggregate", suite_dir.name)
+        self.assertEqual((rc, launched), (0, []), msg=out)
+        self.assertIn("val_accuracy", (suite_dir / "aggregate.csv").read_text().splitlines()[0])
+
+    def test_an_incomplete_suite_keeps_its_exit_code_and_is_not_rerun(self) -> None:
+        # The case --resume cannot serve: a failed cell. Re-rendering reports it; it never re-runs it.
+        run_root, suite_dir = self._pre_fix_suite()
+        rows = [json.loads(line) for line in (suite_dir / "registry.jsonl").read_text().splitlines()]
+        rows[1].update(outcome="failed", exit_code=1, error="driver exit 1")
+        (suite_dir / "registry.jsonl").write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
+        rc, out, launched = self._main(run_root, "--reaggregate", str(suite_dir))
+        self.assertEqual((rc, launched), (1, []), msg=out)
+        self.assertIn("Cells: 2 total, 1 succeeded, 0 degraded, 1 failed/other, 0 not run.", (suite_dir / "REPORT.md").read_text())
+
+    def test_a_pruned_run_dir_keeps_the_recorded_metrics(self) -> None:
+        run_root, suite_dir = self._pre_fix_suite()
+        rows = [json.loads(line) for line in (suite_dir / "registry.jsonl").read_text().splitlines()]
+        rows[1]["run_dir"] = str(run_root / "pruned-run")
+        rows[1]["metrics"] = {"val_accuracy": 0.75}
+        (suite_dir / "registry.jsonl").write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
+        rc, out, launched = self._main(run_root, "--reaggregate", str(suite_dir))
+        self.assertEqual((rc, launched), (0, []), msg=out)
+        with (suite_dir / "aggregate.csv").open(newline="", encoding="utf-8") as handle:
+            csv_rows = list(csv.DictReader(handle))
+        self.assertEqual([(r["train_accuracy"], r["val_accuracy"]) for r in csv_rows], [("0.905", "0.91875"), ("", "0.75")])
+
+    def test_compare_baseline_is_honoured(self) -> None:
+        run_root, suite_dir = self._pre_fix_suite()
+        with unittest.mock.patch.object(run_suite, "_run_comparison", lambda tag, directory: f"verdict: PASS  (baseline {tag!r}, {directory.name})"):
+            rc, out, launched = self._main(run_root, "--reaggregate", str(suite_dir), "--compare-baseline", "pf1")
+        self.assertEqual((rc, launched), (0, []), msg=out)
+        self.assertIn(f"verdict: PASS  (baseline 'pf1', {suite_dir.name})", (suite_dir / "REPORT.md").read_text())
+
+    def test_the_execution_flags_are_refused_before_anything_is_written(self) -> None:
+        for extra in (["--suite", "suite.yaml"], ["--dry-run"], ["--resume", "t-suite-20261026T000000Z"], ["--only", "c000-aaaa1111"], ["--shared-equities-cache", "/srv/equities-cache"]):
+            with self.subTest(extra=extra):
+                run_root, suite_dir = self._pre_fix_suite()
+                rc, out, launched = self._main(run_root, "--reaggregate", str(suite_dir), *extra)
+                self.assertEqual((rc, launched), (2, []), msg=out)
+                self.assertIn(f"takes no {extra[0]}", out)
+                self.assertNotIn("val_accuracy", (suite_dir / "aggregate.csv").read_text(), "a refused --reaggregate renders nothing")
+
+    def test_a_dir_without_a_usable_manifest_is_refused(self) -> None:
+        run_root, suite_dir = self._pre_fix_suite()
+        cases = {"missing": None, "not json": "{", "no suite name": json.dumps({"suite": {}, "cells": self.CELLS}), "no cells": json.dumps({"suite": {"name": "t"}, "cells": []}), "a cell without overrides": json.dumps({"suite": {"name": "t"}, "cells": [{"cell_id": "c000"}]}), "a malformed band": json.dumps({"suite": {"name": "t"}, "cells": [{"cell_id": "c000", "overrides": {}, "acceptance": [{"metric": "val_accuracy"}]}]})}
+        for label, text in cases.items():
+            with self.subTest(label=label):
+                manifest = suite_dir / "suite_manifest.json"
+                manifest.unlink(missing_ok=True)
+                if text is not None:
+                    manifest.write_text(text)
+                rc, out, launched = self._main(run_root, "--reaggregate", str(suite_dir))
+                self.assertEqual((rc, launched), (2, []), msg=out)
+                self.assertIn("suite error: --reaggregate", out)
+                self.assertNotIn("val_accuracy", (suite_dir / "aggregate.csv").read_text())
+
+    def test_a_missing_suite_dir_is_refused(self) -> None:
+        run_root, _suite_dir = self._pre_fix_suite()
+        rc, out, launched = self._main(run_root, "--reaggregate", "no-such-suite")
+        self.assertEqual((rc, launched), (2, []), msg=out)
+        self.assertIn("no such suite dir", out)
+
+    def test_without_suite_or_reaggregate_is_misuse(self) -> None:
+        # `--suite` stopped being an argparse `required=True` so --reaggregate can omit it; every other mode still needs it.
+        buf = io.StringIO()
+        with self.assertRaises(SystemExit) as ctx, redirect_stdout(buf), redirect_stderr(buf):
+            run_suite.main([])
+        self.assertEqual(ctx.exception.code, 2)
+        self.assertIn("--suite is required", buf.getvalue())
+
+
+def _v1_run_dir(case: unittest.TestCase, metrics_final: "dict | None", parent: "Path | None" = None, name: str = "run") -> Path:
+    """A run dir as a driver before juniper-ml#2064 left it: a ``juniper-experiment-stats/1`` stats.json (the real cascor
+    block, its ``eval_scalars`` the unlabelled in-loop values) and, when given, the ``metrics_final.json`` beside it."""
+    run_dir = _stats_run_dir(case, {"schema": "juniper-experiment-stats/1", "cascor": json.loads(json.dumps(V1_STATS_CASCOR))}, parent=parent, name=name)
+    if metrics_final is not None:
+        (run_dir / "artifacts" / "results" / "metrics_final.json").write_text(json.dumps(metrics_final))
+    return run_dir
+
+
+class CascorHeldOutColumnsTest(unittest.TestCase):
+    """juniper-ml#2064 (APD-ML-002 ruling 1's "test later"): the held-out ``test_*`` headline columns.
+
+    They come from the labelled final-evaluation block (``stats["cascor"]["eval_scalars"]``) and ONLY when it scored
+    the ``test`` split. With no test split loaded cascor scores validation, which early stopping read, and that block
+    fills no ``test_*`` column; neither do the in-loop values nor a run with no final evaluation. A stats.json written
+    before juniper-ml#2064 has no such block, so the reader re-derives it from the run's ``metrics_final.json`` -- the
+    path ``--reaggregate`` gives an older suite its columns by, without rewriting a single run file.
+    """
+
+    TEST_COLUMNS_BEFORE_731 = {"test_f1": 0.899749373433584, "test_precision": 0.9020979020979021, "test_recall": 0.8994165045846069, "test_roc_auc": 0.9605445957210336}
+    TRAIN_AND_VAL = {"train_accuracy": 0.905, "val_accuracy": 0.91875}
+
+    def test_a_test_split_final_evaluation_yields_every_test_column(self) -> None:
+        metrics = run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(**with_final_accuracy(METRICS_FINAL_TEST_SPLIT, 0.9))))
+        self.assertEqual(metrics, {**self.TRAIN_AND_VAL, "test_accuracy": 0.9, **self.TEST_COLUMNS_BEFORE_731})
+
+    def test_a_service_before_juniper_cascor_731_yields_every_test_column_but_accuracy(self) -> None:
+        metrics = run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(**METRICS_FINAL_TEST_SPLIT)))
+        self.assertEqual(metrics, {**self.TRAIN_AND_VAL, **self.TEST_COLUMNS_BEFORE_731})
+
+    def test_a_validation_split_final_evaluation_fills_no_test_column(self) -> None:
+        # Its accuracy is a real number: a reader that did not check the split would put a selected-on score in test_accuracy.
+        metrics = run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(**with_final_accuracy(METRICS_FINAL_VALIDATION_SPLIT, 0.35))))
+        self.assertEqual(metrics, {"train_accuracy": 0.571875, "val_accuracy": 0.35})
+
+    def test_no_final_evaluation_and_the_in_loop_values_fill_no_test_column(self) -> None:
+        disabled = json.loads(json.dumps(METRICS_FINAL_TEST_SPLIT))
+        disabled["eval_metrics"].update(enabled=False, final=None)
+        cases = [("a service before the final evaluation", METRICS_FINAL_PRE_SWITCH, {"train_accuracy": 0.505}), ("a null final", METRICS_FINAL_NULL_FINAL, {"train_accuracy": 0.48333333333333334}), ("eval metrics disabled", disabled, self.TRAIN_AND_VAL)]
+        for label, body, expected in cases:
+            with self.subTest(label):
+                self.assertEqual(run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(**body))), expected)
+
+    def test_undefined_bool_and_non_finite_test_values(self) -> None:
+        # An undefined accuracy (None, with cascor's reason) and a bool are no column; NaN is a column, so a band FAILS it (ruling 4).
+        body = with_final_accuracy(METRICS_FINAL_TEST_SPLIT, None, "empty_batch")
+        body["eval_metrics"]["final"].update(f1=True, roc_auc=float("nan"))
+        metrics = run_suite._headline_metrics(_stats_run_dir(self, _cascor_stats(**body)))
+        self.assertEqual(sorted(column for column in metrics if column.startswith("test_")), ["test_precision", "test_recall", "test_roc_auc"])
+        self.assertTrue(math.isnan(metrics["test_roc_auc"]))
+        self.assertEqual([r["result"] for r in run_suite.evaluate_acceptance([{"metric": "test_roc_auc", "min": 0.5, "max": None, "mode": "gate"}], metrics)], ["fail"])
+
+    def test_a_schema_1_stats_json_re_derives_the_block_from_metrics_final_json(self) -> None:
+        # Run 20260916T002848Z-3959 as the /1 driver left it: its eval_scalars (f1 0.9187, in-loop) must appear nowhere.
+        metrics = run_suite._headline_metrics(_v1_run_dir(self, METRICS_FINAL_TEST_SPLIT))
+        self.assertEqual(metrics, {**self.TRAIN_AND_VAL, **self.TEST_COLUMNS_BEFORE_731})
+        self.assertNotIn(V1_STATS_CASCOR["eval_scalars"]["f1"], metrics.values())
+
+    def test_a_schema_1_stats_json_without_a_test_block_beside_it_fills_nothing(self) -> None:
+        for label, body in (("a validation final block", METRICS_FINAL_VALIDATION_SPLIT), ("no final block", METRICS_FINAL_PRE_SWITCH), ("no metrics_final.json", None)):
+            with self.subTest(label):
+                self.assertEqual(run_suite._headline_metrics(_v1_run_dir(self, body)), self.TRAIN_AND_VAL)
+
+    def test_a_labelled_stats_json_is_never_overruled_by_metrics_final_json(self) -> None:
+        # The writer already derived the block, and it found none. A test-split metrics_final.json beside it is not read.
+        run_dir = _stats_run_dir(self, _cascor_stats(**METRICS_FINAL_PRE_SWITCH))
+        (run_dir / "artifacts" / "results" / "metrics_final.json").write_text(json.dumps(with_final_accuracy(METRICS_FINAL_TEST_SPLIT, 0.9)))
+        self.assertEqual(run_suite._headline_metrics(run_dir), {"train_accuracy": 0.505})
+
+    def test_row_metrics_re_derives_for_a_schema_1_row(self) -> None:
+        run_dir = _v1_run_dir(self, METRICS_FINAL_TEST_SPLIT)
+        self.assertEqual(run_suite._row_metrics({"run_dir": str(run_dir), "metrics": {}}), {**self.TRAIN_AND_VAL, **self.TEST_COLUMNS_BEFORE_731})
+
+    def test_reaggregate_backfills_a_schema_1_suite_and_rewrites_no_run_file(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        run_root = Path(tmp.name) / "runroot"
+        suite_dir = run_root / "suites" / "t-v1-suite-20260920T000000Z"
+        suite_dir.mkdir(parents=True)
+        cells = [{"cell_id": "c000-aaaa1111", "index": 0, "name": "test-split", "config_path": "/x/base.yaml", "overrides": {"training.params.max_hidden_units": 16}}, {"cell_id": "c001-bbbb2222", "index": 1, "name": "validation-split", "config_path": "/x/base.yaml", "overrides": {"training.params.max_hidden_units": 2}}]
+        (suite_dir / "suite_manifest.json").write_text(json.dumps({"schema": "juniper-experiment-suite/1", "suite_id": suite_dir.name, "suite": {"name": "t-v1-suite", "description": "a cascor suite run before juniper-ml#2064", "app": "cascor"}, "cells": cells}))
+        rows = []
+        for cell, body in zip(cells, (METRICS_FINAL_TEST_SPLIT, METRICS_FINAL_VALIDATION_SPLIT)):
+            run_dir = _v1_run_dir(self, body, parent=run_root, name=f"2026092000000{cell['index']}Z-ab0{cell['index']}")
+            rows.append({"cell_id": cell["cell_id"], "name": cell["name"], "overrides": cell["overrides"], "run_id": run_dir.name, "outcome": "succeeded", "exit_code": 0, "error": None, "metrics": {}, "run_dir": str(run_dir), "wall_seconds": 30.0, "suite_id": suite_dir.name})
+        (suite_dir / "registry.jsonl").write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows))
+        before = {str(path): path.read_bytes() for path in sorted(run_root.rglob("*")) if path.is_file()}
+
+        def _launch(*args: object, **kwargs: object) -> None:
+            raise AssertionError(f"--reaggregate reached a launch seam: {args!r}")
+
+        buf = io.StringIO()
+        with ExitStack() as stack:
+            stack.enter_context(unittest.mock.patch.object(run_suite, "DEFAULT_RUN_ROOT", run_root))
+            for seam in ("execute_cell", "materialise_cell", "_driver_module", "_append_jsonl"):
+                stack.enter_context(unittest.mock.patch.object(run_suite, seam, _launch))
+            stack.enter_context(redirect_stdout(buf))
+            stack.enter_context(redirect_stderr(buf))
+            rc = run_suite.main(["--reaggregate", str(suite_dir)])
+        self.assertEqual(rc, 0, msg=buf.getvalue())
+        with (suite_dir / "aggregate.csv").open(newline="", encoding="utf-8") as handle:
+            reader = csv.DictReader(handle)
+            header = list(reader.fieldnames or [])
+            table = {row["name"]: row for row in reader}
+        self.assertEqual([column for column in header if column.startswith("test_")], ["test_f1", "test_precision", "test_recall", "test_roc_auc"], "no test_accuracy: these bodies predate juniper-cascor#731")
+        self.assertEqual([table["test-split"][column] for column in ("test_f1", "test_roc_auc", "val_accuracy")], ["0.899749373433584", "0.9605445957210336", "0.91875"])
+        self.assertEqual([table["validation-split"][column] for column in ("test_f1", "test_precision", "test_recall", "test_roc_auc")], ["", "", "", ""], "a validation block fills no test_* column")
+        self.assertIn("| test_f1 | test_precision | test_recall | test_roc_auc |", (suite_dir / "REPORT.md").read_text())
+        after = {str(path): path.read_bytes() for path in sorted(run_root.rglob("*")) if path.is_file() and path.name not in ("aggregate.csv", "REPORT.md")}
+        self.assertEqual(after, before, "no stats.json, metrics_final.json, registry or manifest is written -- only the two rendered files change")
+
+
 # =====================================================================================
 # D2 (2026-09-22): the ``runtime:`` block binds
 # =====================================================================================
@@ -1173,7 +1593,7 @@ def _restore_environ(saved: "dict[str, str]") -> None:
 
 
 class TestRuntimeBlockEnv(unittest.TestCase):
-    """``runtime:`` -> process environment (owner decision D2).
+    """``runtime:`` -> process environment (Overtoad decision D2).
 
     The failure this pins is not a crash, it is a **silent no-op**: before
     ``runtime_block_env`` existed, ``run_experiment`` validated all three ``RUNTIME_KEYS``
@@ -1319,7 +1739,7 @@ execution:
   mode: {mode}
   max_parallel: {par}
   continue_on_failure: true
-  per_run_timeout_seconds: 60
+  per_run_timeout_seconds: 900
 matrix:
   training.params.max_hidden_units: [2]
 {extra_matrix}
@@ -1362,7 +1782,7 @@ outputs:
         # `${!v-<UNSET>}` distinguishes
         # UNSET from EMPTY, and that is the exact distinction both `runtime_block_env` (which
         # emits nothing for a cleared key) and the launcher's `runtime_env` array turn on.
-        launcher.write_text("#!/usr/bin/env bash\n" 'if [[ "$1" == "--up" ]]; then\n' "  for v in OMP_NUM_THREADS MKL_NUM_THREADS OPENBLAS_NUM_THREADS CASCOR_NUM_PROCESSES JUNIPER_CASCOR_EVAL_METRICS_ENABLED; do\n" '    val="${!v-<UNSET>}"\n' f'    printf \'%s=%s\\n\' "$v" "$val" >> "{dump}"\n' "  done\n" '  echo "=== Experiment run stub-run-$$ is up ==="\n' "  exit 0\n" "fi\n" 'if [[ "$1" == "--down" ]]; then exit 0; fi\n' "exit 2\n")
+        launcher.write_text(f'#!/usr/bin/env bash\nif [[ "$1" == "--up" ]]; then\n  for v in OMP_NUM_THREADS MKL_NUM_THREADS OPENBLAS_NUM_THREADS CASCOR_NUM_PROCESSES JUNIPER_CASCOR_EVAL_METRICS_ENABLED; do\n    val="${{!v-<UNSET>}}"\n    printf \'%s=%s\\n\' "$v" "$val" >> "{dump}"\n  done\n  echo "=== Experiment run stub-run-$$ is up ==="\n  exit 0\nfi\nif [[ "$1" == "--down" ]]; then exit 0; fi\nexit 2\n')
         launcher.chmod(launcher.stat().st_mode | stat.S_IEXEC)
         driver = root / "stub_driver.py"
         _write_stub_driver(driver)
@@ -1472,7 +1892,7 @@ outputs:
         (root / "suite.yaml").write_text(self.SUITE.format(base=root / "base.yaml", mode="sequential", par=1, suite_dir=suite_dir, extra_matrix=""))
         dump = root / "launcher-env.json"
         launcher = root / "stub_launcher.bash"
-        launcher.write_text("#!/usr/bin/env bash\n" f'touch "{dump}"\n' 'echo "=== Experiment run stub-run-$$ is up ==="\n' "exit 0\n")
+        launcher.write_text(f'#!/usr/bin/env bash\ntouch "{dump}"\necho "=== Experiment run stub-run-$$ is up ==="\nexit 0\n')
         launcher.chmod(launcher.stat().st_mode | stat.S_IEXEC)
         driver = root / "stub_driver.py"
         _write_stub_driver(driver)
@@ -1502,7 +1922,7 @@ class TestDatasetBudgetReachesDriverAndService(unittest.TestCase):
 
     RECURRENCE_BASE = "schema_version: 1\nexperiment:\n  name: fixture\n  seed: 7\ndataset:\n  generator: irregular_sine\n  split: train\n  params:\n    n_steps: 200\n    lookback: 16\ntrain:\n  d: 4\n  ridge: 1.0\n  readout: linear\noutputs:\n  max_wall_seconds: 60\n"
 
-    SUITE = "schema_version: 1\nsuite:\n  name: w15-suite\n  description: test\n  app: {app}\n  base_config:\n    - {base}\n  seed_policy: fixed\nexecution:\n  mode: sequential\n  continue_on_failure: true\n  per_run_timeout_seconds: 60\n{execution_extra}matrix:\n  {matrix_key}: [{matrix_value}]\noutputs:\n  suite_dir: {suite_dir}\n"
+    SUITE = "schema_version: 1\nsuite:\n  name: w15-suite\n  description: test\n  app: {app}\n  base_config:\n    - {base}\n  seed_policy: fixed\nexecution:\n  mode: sequential\n  continue_on_failure: true\n  per_run_timeout_seconds: 1800\n{execution_extra}matrix:\n  {matrix_key}: [{matrix_value}]\noutputs:\n  suite_dir: {suite_dir}\n"
 
     def _run(self, *, app: str = "recurrence", suite_budget: "str | None" = None, cell_budget: "str | None" = None, ambient: "str | None" = None, dry_run: bool = False) -> "tuple[int, str, list, list, list]":
         """One suite; returns ``(rc, output, launcher values, driver argvs, registry rows)``."""
@@ -1521,7 +1941,7 @@ class TestDatasetBudgetReachesDriverAndService(unittest.TestCase):
         (root / "suite.yaml").write_text(self.SUITE.format(app=app, base=base, execution_extra=execution_extra, matrix_key=matrix_key, matrix_value=matrix_value, suite_dir=suite_dir))
         dump = root / "launcher-env.txt"
         launcher = root / "stub_launcher.bash"
-        launcher.write_text("#!/usr/bin/env bash\n" 'if [[ "$1" == "--up" ]]; then\n' "  printf '%s\\n' \"${" + self.VAR + '-<UNSET>}" >> "' + str(dump) + '"\n' '  echo "=== Experiment run stub-run-$$ is up ==="\n' "  exit 0\n" "fi\n" 'if [[ "$1" == "--down" ]]; then exit 0; fi\n' "exit 2\n")
+        launcher.write_text('#!/usr/bin/env bash\nif [[ "$1" == "--up" ]]; then\n  printf \'%s\\n\' "${' + self.VAR + '-<UNSET>}" >> "' + str(dump) + '"\n  echo "=== Experiment run stub-run-$$ is up ==="\n  exit 0\nfi\nif [[ "$1" == "--down" ]]; then exit 0; fi\nexit 2\n')
         launcher.chmod(launcher.stat().st_mode | stat.S_IEXEC)
         driver = root / "stub_driver.py"
         _write_stub_driver(driver)
@@ -1626,3 +2046,98 @@ class TestDatasetBudgetReachesDriverAndService(unittest.TestCase):
                 self.assertRegex(text, pattern)
                 self.assertRegex(text, "[1-9]", "the launcher's second test: not all zeros")
                 self.assertEqual(float(text), float(value))
+
+
+class PerRunTimeoutBudgetTest(MainLoopTest):
+    """juniper-ml#2210: ``per_run_timeout_seconds`` must exceed every cell's worst-case driver budget.
+
+    BASE_CONFIG's cells come to 390 s: the health waits (2 x 90) + dataset creation (120) + the 60 s
+    wall budget + the 30 s teardown settle. The refusal comes before the first ``--up``, so it leaves
+    no launcher marker and no registry row.
+    """
+
+    def _set_timeout(self, root: Path, value: str, extra: str = "") -> None:
+        suite_yaml = root / "suite.yaml"
+        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 900", f"  per_run_timeout_seconds: {value}{extra}"))
+
+    def test_a_timeout_at_or_below_the_budget_refuses_the_suite_before_any_launch(self) -> None:
+        for value in ("60", "390"):
+            with self.subTest(per_run_timeout_seconds=value):
+                root, suite_dir, markers, _run_root = self._setup()
+                self._set_timeout(root, value)
+                rc, out = self._main("--suite", str(root / "suite.yaml"))
+                self.assertEqual(rc, 2, msg=out)
+                self.assertIn(f"execution.per_run_timeout_seconds={value} does not exceed the worst-case driver budget of 2 of 2 cell(s)", out)
+                self.assertIn("at 390s (health_wait 180 + dataset_create 120 + drive 60 + teardown_preempt 30)", out)
+                self.assertEqual(list(markers.glob("up-*")), [], "refused before the first --up")
+                self.assertFalse((suite_dir / "registry.jsonl").exists())
+
+    def test_a_timeout_above_the_budget_runs(self) -> None:
+        root, suite_dir, _markers, _run_root = self._setup()
+        self._set_timeout(root, "391")
+        rc, out = self._main("--suite", str(root / "suite.yaml"))
+        self.assertEqual(rc, 0, msg=out)
+        self.assertEqual(len((suite_dir / "registry.jsonl").read_text().splitlines()), 2)
+
+    def test_the_forwarded_budgets_are_the_ones_summed(self) -> None:
+        """``execution.max_wall_seconds`` and the dataset budget reach the driver as flags, and the
+        flags beat the cell YAML, so the sum uses them."""
+        root, _suite_dir, _markers, _run_root = self._setup()
+        self._set_timeout(root, "14000", "\n  max_wall_seconds: 14400\n  dataset_create_timeout_seconds: 300")
+        rc, out = self._main("--suite", str(root / "suite.yaml"))
+        self.assertEqual(rc, 2, msg=out)
+        self.assertIn("at 14910s (health_wait 180 + dataset_create 300 + drive 14400 + teardown_preempt 30)", out)
+
+    def test_the_default_is_named_as_the_default(self) -> None:
+        root, _suite_dir, _markers, _run_root = self._setup()
+        suite_yaml = root / "suite.yaml"
+        suite_yaml.write_text(suite_yaml.read_text().replace("  per_run_timeout_seconds: 900\n", "  max_wall_seconds: 3600\n"))
+        rc, out = self._main("--suite", str(root / "suite.yaml"))
+        self.assertEqual(rc, 2, msg=out)
+        self.assertIn("execution.per_run_timeout_seconds=3600 (the default: the suite sets none) does not exceed", out)
+
+    def test_without_the_driver_module_the_skipped_check_is_announced(self) -> None:
+        root, _suite_dir, _markers, _run_root = self._setup()
+        self._set_timeout(root, "60")
+        with unittest.mock.patch.object(run_suite, "_driver_module", return_value=None):
+            rc, out = self._main("--suite", str(root / "suite.yaml"))
+        self.assertEqual(rc, 0, msg=out)
+        self.assertIn("per_run_timeout_seconds was not checked against the cells' driver budgets", out)
+
+    def test_the_refusal_names_the_largest_cell(self) -> None:
+        """The cell with the largest sum is the one named, so its number is the one to beat."""
+        budgets = {"c000-small": {"health_wait": 180.0, "drive": 60.0}, "c001-large": {"health_wait": 180.0, "drive": 900.0}}
+        with self.assertRaises(run_suite.SuiteError) as caught:
+            run_suite.check_per_run_timeout(1000.0, budgets)
+        self.assertIn("of 1 of 2 cell(s); the largest is c001-large at 1080s (health_wait 180 + drive 900)", str(caught.exception))
+        run_suite.check_per_run_timeout(1081.0, budgets)
+
+
+class ExecuteCellTimeoutTest(unittest.TestCase):
+    """What the subprocess kill leaves behind: the path ``check_per_run_timeout`` keeps an in-budget driver out of.
+
+    juniper-ml#2210 found no test reaching it, because every ``execute_cell`` call here used a stub
+    that exits at once. This driver sleeps through a 0.5 s ceiling.
+    """
+
+    def test_a_killed_driver_leaves_a_timed_out_row_without_the_manifest_evidence(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        markers = root / "markers"
+        markers.mkdir()
+        launcher = root / "stub_launcher.bash"
+        _write_stub_launcher(launcher, markers)
+        driver = root / "sleeping_driver.py"
+        driver.write_text("import time\ntime.sleep(60)\n")
+        cell_yaml = root / "experiment.yaml"
+        cell_yaml.write_text(BASE_CONFIG)
+        cell = {"cell_id": "c000-sleeper", "name": None, "overrides": {}}
+        with unittest.mock.patch.object(run_suite, "DEFAULT_RUN_ROOT", root / "runroot"):
+            row = run_suite.execute_cell(cell, cell_yaml, "cascor", 0.5, launcher, driver, sys.executable)
+        self.assertEqual((row["outcome"], row["exit_code"], row["error"]), ("timed_out", None, "driver exceeded per_run_timeout_seconds=0.5"))
+        for key in ("run_dir", "phases", "metrics"):
+            self.assertNotIn(key, row, f"the kill returns before the manifest read, so the row carries no {key}")
+        self.assertTrue(row["teardown_ok"])
+        self.assertEqual(len(list(markers.glob("down-*"))), 1, "the stack is still torn down")
+        self.assertNotIn("timed_out", run_suite.COMPLETE_OUTCOMES, "--resume runs the cell again")

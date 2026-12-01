@@ -7,6 +7,597 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`WebSocketManager.promote_to_active` takes a keyword-only `replayed_through` and returns a
+  `bool`.** This is new public API on an exported class (`WebSocketManager` is in
+  `juniper_service_core.__all__`), so the release carrying it is a minor, 0.8.0, not a patch: the
+  convention 0.7.0 followed for `release_worker_tasks` (SemVer's §7 is stated for 1.0.0 and later,
+  and its §4 leaves 0.y.z free). `replayed_through` is the last seq the resuming client holds. The
+  call sends every buffered frame above it, exactly as the live fan-out sent it, and repeats until
+  none is left. It then activates the socket in the same hold of the manager's lock as that last
+  check, with no `await` between them.
+  - It returns `False` when continuity cannot be kept: a frame the client still needs was evicted
+    from the replay buffer (or replay is disabled), a send failed, or the socket was disconnected
+    or closed meanwhile. The socket is then not promoted. The caller closes it and, as for any
+    pending socket, calls `disconnect()`, which releases its connection and per-IP slots.
+  - A negative cursor is read as 0. Without `replayed_through` the promotion is unconditional, as
+    before, and returns `True` (it returned `None`).
+  - A service that composes its own resume flow on this manager should pass the cursor. The
+    guarantee assumes every `broadcast()` runs on the manager's event loop (another thread must
+    use `broadcast_from_thread`) and that each socket is promoted once.
+
+### Changed
+
+- **`create_app` switches FastAPI's native telemetry off.** FastAPI 0.142 added OpenTelemetry
+  instrumentation (tracing, metrics, logs and operation spans), on by default, and the factory passed
+  no `telemetry=`. On FastAPI 0.142 or later an app it built stayed dormant only until something
+  registered an OpenTelemetry provider, or (`auto_configure`) an OTLP endpoint was set; from then it
+  would instrument itself beside the service's own observability: Sentry, Prometheus and
+  juniper-observability's logging. It now passes `telemetry=` with `tracing`, `metrics`, `logs`,
+  `operation_spans` and `auto_configure` all `False`, as juniper-data (juniper-data#454),
+  juniper-cascor and juniper-canopy do. Below 0.142 the keyword is not a parameter and FastAPI keeps
+  it in `app.extra`, so nothing changes there.
+  - **A consumer can no longer opt in.** `create_app` takes no parameter for it, and from 0.143 the
+    explicit `auto_configure: False` also overrides an operator's `FASTAPI_OTEL_AUTO_CONFIGURE=true`,
+    which only sets the default. The one consumer, juniper-recurrence, uses no OpenTelemetry; a
+    service that needs FastAPI's telemetry would need a new parameter.
+  - juniper-recurrence builds its app with `create_app`. Its lock pins FastAPI 0.141.1, but its
+    floor, `fastapi>=0.110`, is uncapped, so the next regeneration of that lock would have crossed
+    0.142 with every switch on.
+  - `tests/test_app.py`'s new `test_fastapi_native_telemetry_is_off_on_every_fastapi` reads
+    `app._telemetry` where FastAPI has it and `app.extra["telemetry"]` below 0.142. It sets
+    `FASTAPI_OTEL_AUTO_CONFIGURE=true` first, because from 0.143 an omitted `auto_configure` takes
+    its default from that variable. So it runs on every FastAPI the floor admits, and fails when any
+    switch is dropped or turned on.
+
+- **`training_stream_handler` needs a manager whose `promote_to_active` accepts `replayed_through`
+  and returns `True` on success.** A resume answered `resume_ok` now promotes through it, and is
+  closed 1011 when that returns a false value or raises. A `WebSocketManager` subclass that
+  overrides `promote_to_active`, or a stand-in on `app.state.ws_manager`, must be updated. One that
+  returns `None` aborts every resume that reaches `resume_ok` with 1011. One without the keyword
+  raises `TypeError`, which also aborts it (see Fixed), and the WARNING names the `TypeError`.
+  Neither answers `resume_failed`, so a client that reconnects and resumes is closed the same way
+  each time, until its seq has left the buffer when it reconnects.
+
+- **The manager now closes a socket registered with `connect()` when a broadcast send to it fails
+  or times out** (the Fixed entry "A socket a broadcast drops is closed 1011"). Through 0.7.2 it
+  only forgot such a socket. A service's own handler that serves one must expect the close: a
+  `receive_text()` it starts afterwards raises Starlette's `RuntimeError`, not
+  `WebSocketDisconnect` (one already in progress still completes with the peer's next frame).
+  Such a handler must stop calling `receive_text()` once `application_state` is `DISCONNECTED` and
+  read with `receive()` until `websocket.disconnect`, as `/ws/training`'s receive loop now does.
+  None of the shipped handlers registers a socket with `connect()`.
+
+- **A socket registered with `connect()` that a broadcast drops keeps its connection and per-IP slots
+  until the service's handler calls `disconnect()`** (the Fixed entry "The three WebSocket gaps
+  beside the broadcast drop-and-close are fixed"). Through 0.7.2 the drop released them
+  itself. A service's own handler calls `disconnect()` when it ends, as the shipped handlers do in
+  their `finally`; one that left that to the drop now holds a dropped socket's slots until it does.
+  None of the shipped handlers registers a socket with `connect()`.
+
+- **`/ws/training` answers a resume frame as juniper-cascor does: juniper-cascor#754's four cursor rules**
+  (the Overtoad's rulings of 2026-11-12, "Match cascor's resume answers", and of 2026-11-13, "Four rules + shared
+  table" and, for a negative cursor, "Read as 0"). Driven over a real WebSocket, the two copies answered 131 of
+  240 (frame, state) cases differently; now none do.
+  - A `data` that is not an object is `resume_failed` `malformed_resume`. It raised `AttributeError`, which the
+    handshake's broad `except` turned into a fresh connect with no reply.
+  - A `last_seq` that is not a plain integer (a float, `NaN`, `Infinity`, a boolean, a string, a list, an
+    object) is `malformed_resume`, checked before `server_instance_id`. A float, a boolean, `NaN` or `Infinity`
+    was answered by its numeric value (with seqs 1-5 buffered, `2.5` replayed from seq 3, and `NaN` and `Infinity`
+    were `resume_ok` with nothing replayed), and the others, unless replay was disabled (then `out_of_range`),
+    raised: a fresh connect with no reply.
+  - A negative `last_seq` is read as `0`, as `promote_to_active`'s catch-up already read it. It was `resume_ok`
+    on an empty buffer and `out_of_range` once anything was buffered, seq 1 included.
+  - **`WebSocketManager.replay_since` raises `ReplayOutOfRange` for a `last_seq` above the last seq numbered**
+    (`Requested seq N is above the last seq numbered, M`), where, with seqs buffered, it returned `[]`. A resume with such a cursor
+    is `out_of_range` and a fresh snapshot instead of `resume_ok` with nothing replayed, after which a broadcast
+    made before the socket went live with a seq at or below the claimed cursor was never sent to it.
+    `promote_to_active(..., replayed_through=...)` with such a cursor returns `False` and leaves the socket
+    pending; the handler never passes one, since its handshake has checked the cursor first.
+  - **One table of frames and answers, tested on the wire in both repositories.**
+    `tests/fixtures/ws_resume_answers.json` holds 60 resume frames and the reply frames a client reads in four
+    server states. `tests/test_websocket_resume_answer_table.py` serves the package's app with uvicorn on a loopback port and
+    drives all 240 cases with the `websockets` client; the `[test]` extra gains both. juniper-cascor holds the
+    same bytes at `src/tests/fixtures/ws_resume_answers.json` and drives its own app against them, and
+    juniper-ml's `tests/test_ws_resume_answer_table_drift.py` compares the two copies. A new `MANIFEST.in` puts
+    `tests/fixtures/` in the sdist beside the test that reads it; the wheel still holds no tests.
+  - **Tests**: `tests/test_websocket_resume_continuity.py` gains 23 cases (juniper-cascor's 20, two for the
+    order of the checks, and one that pins `replay_since` itself still raising for a negative cursor, which only
+    the handshake reads as `0`), and `test_replay_since_returns_exactly_the_tail_after_every_cut_point` now
+    expects the two cursors past the newest seq to raise. Against the code before this change, that test, 20 of
+    the 23 (the other three are controls) and 131 of the 240 table cases fail.
+
+### Fixed
+
+- **A `fit` that returns while the run is paused settles `COMPLETED` instead of wedging the
+  lifecycle** (the "paused-fit wedge" in §4 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`; Overtoad ruling "Fix
+  now", 2026-11-08). Pause is cooperative: `ServiceLifecycleManager`'s event sink waits at the
+  model's next event. A pause that arrives after the model's last event, or during a `fit` that
+  emits none, is never waited on, so `fit` returns while the machine is still `PAUSED`.
+  `_train_thread_target` then called `mark_completed()`, which accepts only `STARTED`, ignored the
+  refusal, and wrote `monitor.status` `completed`. The machine stayed `PAUSED` with no training
+  thread behind it and `training_active` true, so every start was refused. A resume moved it to
+  `STARTED`, still with no thread, and every start with data stayed refused (HTTP 409,
+  `Training cannot be started: Training already in progress`; a start without data is a 400) until
+  a stop or reset. Every release that ships the manager has it, 0.2.0 through 0.7.2.
+
+  The thread now releases the pause with `RESUME`, the transition `resume_training` uses, then
+  records the completion: status `COMPLETED`, phase `idle`, `paused_phase` cleared, the pause gate
+  set. A resume afterwards is a 409, because nothing is paused, and a start runs a new `fit`, as
+  after any completed run. A stop that races the completion still settles `STOPPED`, and a resume
+  that lands before `fit` returns still completes the same run. A `fit` that raises while paused
+  still settles `FAILED`, and now releases the pause gate too: left closed, it held a later direct
+  `run()` on the same manager at its first event.
+
+  **`LifecycleStateMachine` is unchanged.** `mark_completed` still refuses `PAUSED`, as cascor's
+  machine does; only its docstring now says why that is safe. juniper-cascor's own manager follows
+  the same pattern (its `_run_training` calls `mark_completed()` without releasing a pause), but it
+  does not use this manager, so this change does not reach it.
+- **The training thread settles only a run it still owns.** A stop is seen at `fit`'s next event,
+  and a start sent before then clears it, so the stopped run's `fit` keeps running beside the new
+  run. When that `fit` ended, its thread settled whatever run was current: its return marked a
+  running new run `COMPLETED` while that run's `fit` was still training, after which a third start
+  was accepted beside it; its exception marked the new run `FAILED`; and a thread that had seen
+  the stop but was still unwinding when a start landed wrote `monitor.status` `stopped` over the new
+  run's context. Every settle branch of `_train_thread_target` is now guarded by
+  `self._thread is threading.current_thread()`. The run's result (`_last_result`, a private field
+  nothing reads yet) is recorded under the same guard, so a stopped run's result is no longer
+  recorded, unless a refused start has cleared its stop. Without the guard, the pause release above
+  would also have let a stale return resume a newer paused run and complete it mid-`fit`.
+
+  The overlap itself remains: the stopped run's `fit` still runs to its end, and its events still
+  pass through the shared sink: a `phase_change` sets the new run's phase, and a `training_end` sets
+  `monitor.status` `ended` while the new run trains. The pause gate is shared too, so the release
+  on a paused completion or failure also wakes a stopped run's `fit` that is waiting at it, and a
+  start is then accepted beside that `fit`; after a paused completion, 0.7.2's wedge had kept it
+  waiting. The Overtoad has ruled that the stop-then-start race behind both gets
+  its own fix, in its own PR (§8, ruling 11 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`).
+- **Tests**: `tests/test_lifecycle_paused_fit_return.py` (11 tests) pins both entries. With
+  `manager.py` reverted to 0.7.2's, 9 of them fail and the other 829 tests of the suite pass:
+  nothing else covered these paths. Nine mutants of `manager.py` (juniper-ml's
+  `util/ad-hoc/2026-11-08_paused_fit_wedge_mutation_check.py`: the fix reverted, each new step or
+  guard removed or replaced, the result recorded outside the guard, and the existing stop guard
+  removed) are each killed by this file and by no other test.
+- **A start sent while a stopped run's `fit` is still running is refused, so that `fit` sees its
+  stop** (the stop-then-start race; §8, ruling 11 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Fix all four now").
+  The ruling names the defect, not a mechanism; the refusal is this change's choice, and the
+  Overtoad's ruling of 2026-11-12 accepts it (that record's next update adds it to its §8). A stop is
+  seen at `fit`'s next event, and a `fit` that emits no events runs until it returns.
+  `start_training` cleared the stop, so a start sent before then canceled it: the stopped run's
+  `fit` ran on beside the new run, on the same model, and its events went through the shared sink
+  into the new run (a `phase_change` set its phase, an `epoch_end` landed in its history, a
+  `training_end` set `monitor.status` `ended`). The ownership guard of juniper-ml#2531 fenced only
+  the settle, and that change's paused-completion and failure releases woke such a `fit` if it was
+  waiting at the shared pause gate, after which a start was accepted beside it. Every release that
+  ships the manager accepts that start, 0.2.0 through 0.7.2.
+
+  `start_training` now raises `RuntimeError("The stopped run's fit is still running (a stop takes
+  effect at its next event)")` while the previous training thread is alive with the stop pending,
+  before it touches the dataset, the stop, the pause gate or the monitor. Over HTTP that is a 409,
+  `Training cannot be started: The stopped run's fit is still running (a stop takes effect at its
+  next event)`; the route has merged the request's `params` and `epochs` into the parameter store
+  by then, as it does before every start. The stop stays set, so that `fit` unwinds at its next
+  event and none of its later events lands; once its thread has ended, the start is accepted and
+  runs alone. A reset holds a start back as a stop does, and so does `RESUME_READY`, `INVESTIGATING`
+  or `REPLAYING` entered after the stop (a snapshot load in that window is itself refused now: the
+  entry on a snapshot load or an attach after a stop, in this section). A run that settled itself
+  (`COMPLETED` or `FAILED`) holds no start back while its thread exits, and a thread that ended
+  without settling holds none back either. `LifecycleStateMachine` and the routes are unchanged,
+  and the ownership guard of juniper-ml#2531 stays, as a second line of defense.
+
+  **What it costs.** The refusal lasts as long as the stopped `fit` does. A `fit` that does not
+  end at its next event (it emits none, it hangs, or the model catches the interrupt and carries
+  on) holds every start back until it returns or raises. `reset` does not unblock it, `attach_model`
+  is refused while it runs (the entry on a snapshot load or an attach after a stop, in this section),
+  `get_status()` reads `STOPPED` with `training_active` false and has no field for it, and
+  short of that `fit` ending only a restart of the process clears it. On 0.7.2 the same start was
+  accepted and ran beside that `fit`. A wait could not have replaced the refusal: the stopped
+  thread needs the manager lock to settle, so a wait has to release the lock and check again, and
+  a `fit` with no events outlasts any bound.
+
+  **Not covered, and not fixed here.** The check reads the thread `start_training` launched and a
+  stop that is still pending. A `fit` driven by a direct `run()` on another thread is outside it,
+  as it is outside `is_active()`: a start beside it is still accepted. Two more gaps were left by
+  this change and are closed by the entry on a snapshot load or an attach after a stop, in this
+  section (ruling 23): a run that a leftover replay session's `stop` reset without setting the
+  stop was outside the check too, and after a stop, `load_snapshot`, `resume_from_snapshot`,
+  `start_replay` and `restore_for_retrain` were still accepted while the stopped `fit` ran, so
+  that `fit`'s thread settled over the loaded state when it ended.
+- **Tests**: `tests/test_lifecycle_stop_then_start.py` (13 tests) pins it. With `manager.py`
+  without the refusal, 11 of them fail at the start that should be refused (the three after-a-load
+  tests, since they first assert the load's refusal, fail at the load, which that `manager.py`
+  accepts); the other 2 are controls. Five tests of `tests/test_lifecycle_paused_fit_return.py` (the four
+  `test_a_stopped_runs_*` tests and `test_only_the_run_that_completes_records_its_result`) started
+  a newer run beside a stopped `fit`, which is now refused. They clear the stop first
+  (`_start_beside_the_stopped_fit`), rebuilding that interleaving, and still pin the ownership
+  guard. Twelve mutants of `manager.py` (juniper-ml's
+  `util/ad-hoc/2026-11-09_flood4r2_n2_mutation_check.py`: the fix reverted, the refusal removed,
+  each half of its condition dropped, the refusal limited to a `STOPPED` machine, the check moved
+  before the lock is taken, after the dataset write or after the stop is cleared, and four mutants
+  of the ownership guard and result recording of juniper-ml#2531) are each killed by the suite.
+
+- **A snapshot load or an attach sent while a stopped run's `fit` is still running is refused, and
+  a replay session now ends with the `REPLAYING` state it belongs to** (the "Lifecycle races beside
+  N-2"; ruling 23 in §8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`).
+  Both keep the design of the stop-then-start refusal (ruling 19, "Accept the 409"); there is no new
+  mechanism. 0.7.2 has both defects: its loads, `attach_model`, `start_replay`, `replay_control` and
+  `stop_replay` are the same code.
+  - **The stop-then-load race.** `load_snapshot`, `resume_from_snapshot`, `start_replay`,
+    `restore_for_retrain` and `attach_model` required only an inactive machine, so after a stop or
+    reset they were accepted while the stopped run's `fit` was still running. No second `fit` ran,
+    but that `fit`'s thread still owned the run, and when the `fit` ended it settled over what was
+    loaded: `monitor.status` `stopped` over `investigating`, `resume_ready` or `replaying`; `failed`,
+    with the `fit`'s `error`, when it raised instead of unwinding; and an event already inside the
+    sink when the stop landed was folded into the restored history (two rows where the snapshot held
+    one). The four loads (through `_load_snapshot_model`) and `attach_model` now make the check
+    `start_training` makes, through one private helper the three share
+    (`_refuse_while_a_stopped_fit_runs`), after their `is_active()` check and before they touch
+    anything: `RuntimeError("The stopped run's fit is still running (a stop takes effect at its next
+    event)")`, which `POST /v1/snapshots/{id}/restore`, `/resume`, `/retrain` and `/replay` answer as
+    a 409 with that text as the detail. Once that thread has ended, the same call is accepted and
+    what it loads stands.
+  - **A leftover replay session's `stop` reset a running run.** Only `reset`, `shutdown`, another
+    `start_replay` and the replay's own stop ended a replay session, so it survived a `restore`,
+    `resume` or `retrain` load. After a `retrain` or a `resume` a run could start while it was open,
+    and its `stop` (`replay_control("stop")`; `POST /v1/snapshots/{id}/replay/control` with
+    `"action": "stop"`) reset the machine to `STOPPED` without setting the stop while that run's
+    `fit` was still running, so the next start was accepted beside it: two `fit` calls on one model.
+    Its `seek` and `play` pushed replay frames into the live frame sink (the `/ws/training`
+    fan-out) during the run, and after a `restore` its `stop` moved `INVESTIGATING` to `STOPPED`.
+    Every load now ends any replay session once the snapshot has loaded (a load that fails before
+    that, such as an unknown id, leaves it), so a session exists only while the machine reads
+    `REPLAYING`, where no run can start; `replay_control` after a `restore`, `resume` or `retrain`
+    raises `No replay session is active` (HTTP 409). `stop_replay()` also set `monitor.status` `stopped` whatever the machine read, relabeling
+    a running run, an inspection or a finished run; it now resets the machine and relabels the
+    monitor only from `REPLAYING`. `attach_model` keeps the session: it does not move the machine
+    out of `REPLAYING`, where a start is refused.
+  - **What it costs.** A stopped `fit` that does not end at its next event now holds back every
+    snapshot load and `attach_model` as well as every start, until it returns or raises; `reset`
+    does not unblock it.
+  - **Unchanged.** `replay_control`'s code, the routes, `LifecycleStateMachine` and every status
+    field. `/ws/control` has no load or replay command, and its `start` answers as `start_training`
+    does; in the race's sequence its second `start` is now an error ack (`Training already in
+    progress`) where it was a success.
+- **Tests**: `tests/test_lifecycle_stop_then_load.py` (13 tests) and
+  `tests/test_lifecycle_leftover_replay_session.py` (14 tests) pin both. Against a `manager.py`
+  without this change 23 of them fail, at the call that should be refused, the session that should
+  be gone or the relabel that should not happen; the other 4 are controls. The three after-a-load tests of
+  `tests/test_lifecycle_stop_then_start.py` now assert the load's refusal, then enter
+  `RESUME_READY`, `INVESTIGATING` or `REPLAYING` through the state machine, as a service
+  subclass's own load can; once the stopped `fit` has ended, they load the snapshot. juniper-ml's
+  `util/ad-hoc/2026-11-25_flood4_s14_r23l_mutation_check.py` runs twenty mutants of `manager.py`:
+  this change reverted, each changed site restored or misplaced, and eleven of the twelve mutants
+  juniper-ml#2557's check runs (all but its fix-reverted row) re-expressed on the shared helper;
+  each is killed by the tests it names.
+
+- **A `resume_ok` on `/ws/training` now means the client missed nothing up to the moment its socket
+  goes live.** The defect is the juniper-service-core `resume_ok` row of the defect table in
+  juniper-ml `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, ruled "Fix
+  now" by the Overtoad on 2026-11-08. A resumed client could be answered `resume_ok` and still have
+  missed broadcasts, two ways:
+  - **A broadcast with no socket active was never sequenced or buffered.**
+    `WebSocketManager.broadcast` returned at once when no socket was active, including while a
+    sole client was still pending its resume handshake, so the message got no seq and no replay
+    slot, and a client resuming from its last seq had no gap to see. `broadcast` now sequences
+    and buffers every message and fans out to whatever is active, possibly nothing.
+  - **A broadcast that landed while the replay was being sent reached the resuming client by
+    neither path.** It was buffered but fanned out only to the sockets already active, and the
+    resuming socket was promoted only after `_handle_resume` had sent the replay. The record's
+    validator reproduced it with a yielding send: buffered seqs 1-7, the client received 3, 4, 5,
+    7. `_handle_resume` now promotes through `promote_to_active(..., replayed_through=...)`
+    (Added), which sends those frames before the socket goes live.
+
+  **What the client receives**: `resume_ok`, the snapshot, the catch-up, then the live stream.
+  Every seq after its `last_seq` assigned before the activation arrives once, in seq order, before
+  the first live frame; `replayed_count` counts the snapshot only. Live frames have no stronger
+  ordering than for any other active socket: two broadcasts that overlap can interleave their
+  sends. The activation waits for as long as new broadcasts keep landing during each catch-up pass,
+  and nothing is lost meanwhile, but the socket is still pending: the handler runs no heartbeat and
+  reads no frame, and `ws_resume_handshake_timeout_s` does not bound the wait. A client slower than
+  the stream stays pending until it pauses, or is closed 1011 once the buffer evicts a seq it has
+  not been sent. `replay_since` now copies only the tail after the cut, so each pass costs what it
+  has left to send, not the whole buffer.
+
+  **Continuity that cannot be kept now ends the connection instead of leaving a hole.** After
+  `resume_ok`, the socket is closed **1011** `Resume replay incomplete` and never promoted when a
+  replay or catch-up send fails, when the buffer evicts a seq before it is sent (a burst during the
+  replay larger than the buffer absorbs), or when the manager raises. A failed replay send used to
+  be skipped silently. An exception was taken for a handshake error, which made the resume a fresh
+  connect and sent `initial_status` after `resume_ok`. The close is best effort: a transport that is
+  already gone carries no close frame. The client reconnects, then resumes again or takes
+  `out_of_range` and a fresh snapshot. A failed send ends the resume with an INFO line, not a
+  WARNING: it is most often a client that went away or a shutdown closing the socket, and the
+  manager still logs a send that timed out at WARNING. An eviction or an exception from the
+  manager is a WARNING.
+
+  **What moves when nobody is connected.** `current_seq` advances on every `broadcast` (a
+  `broadcast_from_thread` before the first `/ws/training` connect is still a no-op, as before).
+  `replay_buffer_size` fills to the buffer's capacity (default 1024) and holds there. That is up to
+  1024 frames of up to `max_message_size_bytes` (60,000 bytes) of JSON each, about 60 MB of JSON at
+  the defaults, the bound that already applied with a client connected. Held as Python objects they
+  take more: 1.6 to 2.7 times that, measured for frames of floats or of per-epoch metric dicts. The
+  chunk counters (`messages_chunked_total`, `chunks_emitted_total`) now count an oversized broadcast
+  made then, since its chunks are buffered. Its split is logged at DEBUG; with a socket active it
+  stays at INFO. The send counters (`messages_sent_total`, `bytes_sent_total`, the per-type maps,
+  `send_failures`) do not move. With `max_replay_buffer_size <= 0` every broadcast is still
+  numbered and none is kept. A broadcast made with nobody connected now costs the chunk-size
+  `json.dumps` and a buffer append, as it already did with one client connected.
+
+  **Pinned by** `tests/test_websocket_resume_continuity.py`: 70 tests (27 single tests, one more
+  run for three hang-up points, and 40 seeded interleavings) driving the real manager and handler.
+  Their send timeouts are out of reach, so no outcome depends on the wall clock; one test sets a
+  short timeout to pin that path. Against the previous code all 30 that are not seeds fail, and 34
+  of the 40 seeds do. Of the 30, 21 fail on the defect itself (a broadcast never sequenced, a seq
+  never delivered, no close), eight on the missing `replayed_through` parameter, and one on
+  `promote_to_active` returning `None`.
+  - Three of them pin the rules the catch-up relies on: two that its last check and the activation
+    are one hold of the manager's lock with no `await` between them, and one that a broadcast
+    assigns its seq and copies the active set with none between them.
+  - A client that hangs up mid-resume ends it at INFO; a send that times out keeps the manager's
+    WARNING.
+  - `tests/test_websocket_training_stream.py` has five new `_handle_resume` tests.
+  - `tests/test_websocket_manager_extra.py`'s `test_broadcast_without_connections_is_noop` pinned
+    the no-socket loss (`current_seq == 0`). It is now
+    `test_broadcast_without_connections_is_sequenced_and_buffered_but_not_sent`.
+  - juniper-ml's `util/ad-hoc/2026-11-08_service_core_resume_continuity_mutation_check.py` breaks
+    25 pieces of the fix one at a time, in a scratch copy of the sub-package, and each fails every
+    test it names (25/25 on Python 3.12, 3.13 and 3.14).
+  - juniper-cascor carries its own copies of the manager and handler, with both defects. They are
+    not changed here.
+
+- **A socket a broadcast drops is closed 1011 instead of being left open on a dead stream** (Overtoad
+  ruling 11 in §8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`,
+  "Fix all four now"). `WebSocketManager.broadcast` dropped a socket whose send raised or timed out
+  with `disconnect()` alone, which forgets a socket but never closes it. The `/ws/training`
+  handler's receive loop and heartbeat kept it open. The client went on answering pings on a stream
+  nothing was broadcast to and was never told it was missing frames. `endpoint_counts()` still
+  counted it, and the per-IP slot the drop released had a live socket behind it, so one client
+  could hold more sockets than `max_connections_per_ip` for as long as it kept them. The close
+  bounds both by its own length, and keeping the slots until the handler returns ends the second
+  (the entry "The three WebSocket gaps beside the broadcast drop-and-close are fixed").
+  juniper-cascor fixed its own copy (its F-CASCOR-004); this ports that fix where it fits.
+  - `broadcast` now takes every failed socket out of the fan-out, then closes each **1011**
+    `Broadcast send failed or timed out`: cascor's code and reason, and the code this handler's heartbeat and
+    incomplete-resume closes use. The client reconnects, and a resume from its last seq replays the
+    frame it missed while that is still buffered. The other sockets are untouched.
+  - A socket that Starlette already marks closed is not closed again: a send that met a dead
+    transport (`OSError`), a socket the heartbeat or `close_all` closed, or one whose peer's
+    disconnect has been received. Two overlapping broadcasts that both drop a socket close it once.
+  - The closes of one fan-out step run concurrently, and the broadcast waits for them at most one
+    `send_timeout_seconds` in all (cascor waits once per socket). The bound limits the wait, not the
+    close: `asyncio.wait` neither cancels nor shields it, and a close still in flight is held until
+    it finishes, or until its peer has gone (the `disconnect()` item of this entry). A close that
+    fails is logged at DEBUG. The drop is one INFO line
+    (`Broadcast of seq N failed for K socket(s): ...`); a send that timed out still logs its own
+    WARNING.
+  - **After any close by the server, `/ws/training`'s receive loop drains until the disconnect.**
+    It used to call `receive_text()` again, which Starlette refuses with `RuntimeError` once the
+    app has closed, so a frame the peer had in flight ended the handler with an unhandled exception.
+    0.7.2 could already reach that: a pong arriving just after a heartbeat-timeout close did it. The
+    loop now starts no new `receive_text()` after a close. A receive already in progress when the
+    server closed still completes, and its frame is dispatched as usual: a `subscribe_metrics` there
+    reads the history, and its reply fails on the closed socket and counts in `send_failures`. Every
+    later frame is discarded. The drain reads with `receive()` and returns only on
+    `websocket.disconnect`, so the ASGI server is not left to drop the transport before the close
+    frame is written.
+  - `disconnect()` cancels a drop's close that is still pending once the socket's peer has gone.
+    A transport that never takes the close frame would otherwise keep the close, and the socket,
+    after the connection itself had gone: under uvicorn's `wsproto` implementation, the close of a
+    client that had stopped reading was still pending 3 s after that client had left. While the
+    peer is still there, the close is left alone.
+  - Unchanged: a failed `send_personal_message` neither drops nor closes the socket (the caller
+    decides; the resume path closes with its own 1011 `Resume replay incomplete`), and the resume
+    catch-up leaves its close to the handler, as before.
+  - **Known limit**, reported and not changed here: a close that the transport never takes stays
+    held, with its socket, until the socket is disconnected after its peer has gone. `close_all()`
+    neither awaits nor cancels it, and the handler's drain has no time bound of its own, so it waits
+    as long. The three other limits this entry recorded (the slots released at the drop, an
+    unserializable broadcast closing every socket, and `/ws/control`'s `receive_text()` after its
+    heartbeat's close) are fixed in this release by the entry "The three WebSocket gaps beside the
+    broadcast drop-and-close are fixed".
+  - **Pinned by** `tests/test_websocket_broadcast_drop_close.py`: 20 tests driving the real manager
+    and handler over a real Starlette `WebSocket` bound to an in-memory ASGI peer. Against the
+    previous code 16 fail. The other four pin what must not change: no close attempt for a dead
+    transport, an already-closed socket or a peer's disconnect, and a failed personal send that
+    neither drops nor closes. The bound on the broadcast's wait is read off the one `asyncio.wait`
+    call the drop makes, not timed. juniper-ml's
+    `util/ad-hoc/2026-11-11_flood4r2_n4-r2_mutation_check.py` breaks 41 pieces of the fix one at a
+    time, each in its own scratch copy of the sub-package, and 38 fail a test the arm names, on
+    Python 3.12 and 3.13. The three that survive are recorded there with the reason: one is the
+    alternative of holding the slot until the handler returns, which the slot test does not
+    exclude on purpose, and two change nothing that a real socket can show.
+
+- **The three WebSocket gaps beside the broadcast drop-and-close are fixed: an unsendable broadcast is
+  refused before it takes a seq, `/ws/control` executes and sends nothing after the server's close, and
+  a dropped socket keeps its connection and per-IP slots until its handler returns** ("WebSocket gaps
+  beside N-4"; ruling 23 in §8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`).
+  The entry "A socket a broadcast drops is closed 1011" recorded all three as known limits.
+  - **An unsendable broadcast.** A message the transport cannot serialize -- a `datetime` or another
+    value `json` rejects (`TypeError`), a lone surrogate (`UnicodeEncodeError`, when the ASGI server
+    encodes the text), a circular reference (`ValueError`) -- took a seq and a replay slot and then
+    failed on every socket, so every active socket was dropped and closed **1011** `Broadcast send
+    failed or timed out`, and every resume across it was answered `resume_ok` and then closed **1011**
+    `Resume replay incomplete` until the buffer evicted it. 0.7.2 took the seq too, and dropped every
+    socket without a close. `broadcast` now checks every frame it would send the way Starlette's
+    `send_json` and the ASGI server encode it (`json.dumps(..., separators=(",", ":"),
+    ensure_ascii=False)`, then UTF-8), before it assigns any seq. A message with a frame that fails is
+    refused whole: it takes no seq, nothing is buffered or sent, no socket is dropped or closed, and
+    the stream continues without a gap. It counts once in the new `transport_stats()` key
+    `unserializable_messages_total`, not in `send_failures`, which counted it once per socket, and is
+    logged at ERROR with the frame's `type` and the exception's class, never a value from the
+    message. The check runs on the frames after chunking, so an oversized message holding the same
+    value, which the chunker splits from `json.dumps(default=str)`, is still delivered as chunks, byte
+    for byte as before.
+  - **`/ws/control` after the server's close.** Once the heartbeat had closed the socket **1011**, a
+    frame arriving before the peer's disconnect, even one completing the receive already in progress,
+    ended `control_stream_handler` with Starlette's `RuntimeError` (`WebSocketDisconnected` from
+    Starlette 1.x): a pong at the next `receive_text()` ('WebSocket is not connected. Need to call
+    "accept" first.'), and a command after the executor had run it, at its acknowledgment ('Cannot
+    call "send" once a close message has been sent.'). Under uvicorn each is one `Exception in ASGI
+    application`. Measured on uvicorn 0.54.0 with its `websockets` implementation; its
+    `websockets-sansio` (what 0.54.0's `ws="auto"` selects) and `wsproto` report the disconnect first
+    unless they had already queued the frame; a command still executing when the heartbeat closed
+    ended the handler the same way under all three, at its acknowledgment. 0.7.2's `control_stream.py`
+    is the same file. The receive loop now checks `application_state` before each `receive_text()`,
+    after each one returns and when the idle timeout fires. Once the server has closed it dispatches nothing more, so a late command is
+    neither executed nor acknowledged, and it drains with `receive()` until the disconnect, as
+    `/ws/training`'s loop does. No acknowledgment is sent once the server has closed: a command still
+    running when the heartbeat closes completes, unacknowledged, with an INFO line. The loop's own
+    closes (idle timeout **1000**, oversize **1009**, malformed or non-object JSON **1003**) still send
+    their error ack, close and return, unless the heartbeat closed first; then no second close is
+    attempted, which Starlette would refuse with the same `RuntimeError`. The handshake gates (kill
+    switch, cooldown, API key, Origin) close before `accept()` and return, as before.
+  - **The per-IP slot.** The drop released the socket's connection and per-IP slots at once, before
+    the socket was gone, so while it closed a new socket from the same address was admitted past
+    `max_connections_per_ip`, and any socket past `max_connections`; `endpoint_counts()` kept counting
+    the dropped socket until its handler returned, against a `connection_count` that had let it go.
+    0.7.2 released them at the drop too, and never closed the socket. Measured on uvicorn 0.54.0 with
+    a cap of 1, the default 0.5 s send timeout and a client that stops reading after its handshake: it
+    was dropped after 1.02 s, a second socket from its address was admitted (HTTP 101), and the
+    dropped one's handler ran on for 29.5 s under the `websockets` implementation and for more than
+    45 s under `websockets-sansio` and `wsproto`. The drop now only takes the socket out of the
+    fan-out, into a dropped set that both caps count, and its handler's `disconnect()`, as it returns,
+    releases both slots. Neither cap is exceeded: meanwhile a socket from the same address past
+    `max_connections_per_ip` is refused **1013** `Per-IP connection limit reached`, and one past the
+    global cap **1013** `Maximum connections reached` (uvicorn answers both with HTTP 403, before the handshake). `transport_stats()`
+    gains `dropped_connections` (dropped and not yet disconnected; with `active_connections` and
+    `pending_connections` it is what the cap counts), `connection_established`'s `connections` counts
+    those sockets, and `endpoint_counts()` agrees with the slots.
+  - **What it costs.** A reconnect from the address of a dropped socket that would exceed a cap (the
+    per-IP cap counts the dropped socket) waits until that socket is gone, while one under both caps is
+    admitted at once, as before. The old socket is gone at once with a client that takes the close; with
+    one that has stopped reading it lasts as long as the ASGI server keeps the connection, since the
+    handler's drain has no time bound of its own (the 29.5 s above; under `websockets-sansio` and
+    `wsproto`, until the client's connection goes).
+    Each frame a broadcast sends is serialized once more, for the check.
+  - **Unchanged.** `send_personal_message` (it still returns `False` on such a message and counts a
+    send failure; juniper-cascor's copy refuses it too), every close code and reason, and `training_stream.py`.
+  - **`close_all()`** forgets a dropped socket with the rest and does not close it again, and it now
+    clears the per-IP counts: the handlers' later `disconnect()` finds no record to release, so before,
+    every address with a socket open at `close_all()` stayed charged against `max_connections_per_ip`
+    for good.
+  - **Tests**: `tests/test_websocket_unsendable_late_frame_and_slot.py` (28 tests) pins all three over
+    a real Starlette `WebSocket` bound to an in-memory ASGI peer that encodes text as UTF-8. Against
+    the previous `manager.py` and `control_stream.py` 23 of them fail; the other 5 are controls: an
+    oversized message with the same value is delivered as before, a message's own `seq` field is
+    still overwritten, the loop's own close is unchanged, a socket its handler disconnected before the
+    drop is not held, and a dropped socket's slots are released once however often it is
+    disconnected. juniper-ml's `util/ad-hoc/2026-11-25_flood4_s14_r23w_mutants.py` runs 27 mutants
+    (24 restoring one fixed site, 3 of the drop-and-close entry's re-expressed on the new code), and
+    each is killed by a test it names, on Python 3.12 and 3.13.
+
+- **A task of one round no longer counts toward the next** (ruling 50 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Port cascor's fix now",
+  2026-11-30; a validator of the flood-4 juniper-ml docs carrier had reported it on 2026-11-07, and no
+  ruling covered it until then). `WorkerCoordinator.submit_tasks` cleared `_results` and
+  `_completed_task_ids` at a round's start but neither `_pending_tasks` nor `_unassigned_tasks`, and
+  `submit_result` checked neither a task's `completed` flag nor its `round_id`. Unless `cancel_round()`
+  ran between two rounds:
+  - the result of a task still running when the next round began, sent by the worker that held it, was
+    accepted into the new round and could complete it with the previous round's value;
+  - a late copy of a finished task's result, sent by its worker after the next round began, was accepted
+    into the new round. It could complete that round with the old value, and its `complete_task` cleared
+    the worker's in-flight task of the new round in the registry;
+  - a round abandoned with tasks still undispatched (`collect_results` stops waiting at once when no
+    worker is connected) left them on the queue, so they went out first in the next round and their
+    results counted toward it;
+  - `pending_tasks_count()`, the pending-tasks gauge's source, counted every task of every round.
+
+  Every release that ships the coordinator has it, 0.2.0 through 0.7.2. Now `submit_tasks` drops the
+  previous round's tasks, finished or not, and releases each worker that still held an unfinished one
+  with `complete_task(..., success=False)` (the task was abandoned at the boundary, not completed), and `submit_result` refuses a task whose `round_id` is not the current round's (`Result
+  for stale-round task`), as juniper-cascor's own coordinator has since its 0.8.0. A late copy is then
+  `Result for unknown task`. `pending_tasks_count()` counts the current round's tasks, completed ones
+  included, and its docstring now says so; so do the pending-tasks gauge's HELP text, `workers/metrics.py`'s
+  module docstring and `WorkerRegistryCollector`'s, which said "in-flight".
+  - **Unchanged.** `cancel_round()` still drops the round without releasing the workers that held its
+    tasks; juniper-cascor's copy releases them (also its 0.8.0). The duplicate check, the ownership
+    checks and their order are as before, with the round check between the task lookup and ownership,
+    where juniper-cascor has it.
+  - **Not ported.** juniper-cascor's `get_next_assignment` refuses a busy worker (its 0.6.0); this one still
+    ignores `assign_task`'s `False`. A worker released at a round boundary while still computing can therefore be
+    handed two tasks of the new round: one on its next heartbeat, and one by the dispatch that follows its late,
+    refused result.
+  - **Tests**: `tests/test_coordinator_round_boundary.py` (10 tests). Five follow juniper-cascor's own
+    (the prior-round clear, the release, idle workers left alone, the stale-result refusal and the
+    lingering-task defense), four are the routes of juniper-ml's
+    `util/ad-hoc/2026-11-29_flood4_s19_coordinator_stale_round_probe.py`, which reproduced the defect on
+    `main`, and one is a control of the duplicate check. Against the previous `coordinator.py` 7 of
+    them fail; the other 3 are controls: idle workers and finished tasks are not released,
+    `cancel_round()` between rounds still refuses a late copy, and a duplicate within the round is
+    still refused.
+
+- **`control_stream._check_handshake_gates`'s docstring says when the pre-accept close codes reach
+  uvicorn's log** (ruling 52 in section 8 of the same record). It said they "survive in uvicorn's own
+  logging", with no condition. Below `--log-level trace` uvicorn logs a pre-accept close only as
+  `"WebSocket <path>" 403`, in each of its three WebSocket implementations (the two `websockets` ones
+  add the library's `connection rejected (403 Forbidden)`), with neither the code nor the reason; at
+  trace, its `MessageLoggerMiddleware` logs every ASGI message on `uvicorn.asgi`, the `websocket.close`
+  with its code and reason among them (read in uvicorn 0.49.0 and 0.46.0). The third of the docstring's
+  "Three reasons this stays as it is" is now the posture's cost, stated with that condition, not a
+  reason for it. No code changed.
+
+- **`AnomalyDetector` refuses a `duplicate_window` of 1 or 2** (ruling 52 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Refuse window 1 or 2"). The
+  duplicate-score check fires only when the worker's history holds three or more scores, all equal, and the history is
+  trimmed to the last `duplicate_window` records after each append, so a window of 1 or 2 could never flag; the
+  constructor accepted one silently. It now raises `ValueError` naming the window. A window of 0 (no trimming) and one
+  of 3 or more behave as before, and so does a negative window, which never flags either and which the ruling does not
+  cover. No Juniper consumer imports `juniper_service_core.workers` (juniper-cascor has its own detector), so no caller
+  is affected.
+  - **Tests**: `tests/test_anomaly_detector_window_refusal.py` (8 cases). Against the previous `security.py` the two
+    refusal cases fail; the other six pass: four controls (windows 0, 3 and 10, and the default), and two that pin why
+    the refusal exists (built past the guard, a window of 1 or 2 never flags).
+
+## [0.7.2] - 2026-11-08
+
+### Fixed
+
+- **A test now counts the API-key compare's calls** (round-42 findings F3 and F8,
+  consolidated-plan item P3-07). No test saw `hmac.compare_digest` itself, and two mutants passed
+  the whole suite and juniper-ml's drift gate (round-42 validation, 2026-09-24): a bytes `==`
+  (right answers and no exception, but it leaks timing), and a `break` after `matched = True`,
+  which stops the walk at the first match. A spy now replaces `compare_digest`. Each of five
+  configured keys is presented in turn, then a key that is not configured, and each `validate`
+  call must make one compare per configured key, with bytes on both sides. So a walk that stops at
+  a match fails whatever order it walks in, and `any()`, APD-CASCOR-005's form of that early exit,
+  is pinned too. Counting calls does not show that the compare's answer decides, so a second test
+  forces `compare_digest` to answer "no", then "yes", and checks that `validate` follows it. That
+  catches a bytes `==` that can decide the result, `compare_digest(...) or presented ==
+  candidate` or an `==` that decides while `compare_digest` is called and ignored; both passed
+  every test until then. An `==` that runs and never decides is beyond any behavioral test. **Correction to the 0.7.1
+  entry**: it says of APD-CASCOR-005's walk that "No behavioral test pins this, and none can". A
+  test of `validate`'s result cannot, but these count and steer the compare's calls.
+- **The encoding matrix holds the surrogate pair, and five more probes** (round-42 finding F5, and
+  P3-07's own validation, 2026-11-08). Its comment claimed that only a total and injective
+  encoding passes every pair in it. UTF-16-LE with `surrogatepass` is total but not injective, and
+  it passed anyway: it gives the pair U+D83D U+DD11 the same bytes as U+1F511, and the matrix held
+  only U+1F511. It now holds both. Five probes are prepended for compares that also passed every
+  test: `REAL-KEY` (a case-folded compare), two 42-character keys that differ only in their last
+  character (a compare cut to 16 or 32 bytes), and the strings that `backslashreplace` (or `namereplace`) and
+  `xmlcharrefreplace` make of U+DCFF. The matrix is 13x13 (the 0.7.1 entry says 7x7). Its comment
+  now names the compares it catches, and says that no finite list proves an encoding injective.
+  The pair is built with `chr()`, and a test asserts that it is in the list and that the list
+  holds no duplicates: typed as an escape through some agent tools, the pair arrives as U+1F511.
+- **Correction to the 0.7.1 entry** (round-42 finding F9). `tests/test_t2_websocket.py` checks that
+  the handshake closes 4001, but that is the ASGI close code. A close before accept never reaches
+  the client as a close frame: uvicorn answers the upgrade with HTTP 403. So a non-ASCII key is
+  rejected with ASGI close 4001, which is HTTP 403 on the wire.
+- **One module change**: the `FailedAuthThrottle` rounding in the next entry. Everything above
+  is tests and CHANGELOG text.
+- **A throttled failed-auth caller is told to wait until the window actually closes.**
+  `FailedAuthThrottle.check` reported `max(1, int(window - elapsed))`. The floor of 1 stopped
+  `Retry-After: 0`, which `RateLimiter` already fixed (`APD-SVCCORE-004`), but truncation still
+  under-reports every remainder with a fractional part: 9.4s left said 9, and a client obeying
+  the header woke while the window was closed and was rejected again. The wait is now rounded
+  up, with the same floor of 1. A caller who is not blocked still gets `retry_after` 0.
+  `tests/test_failed_auth_retry_after.py` pins the direction with a frozen clock. (Carried from
+  ml#2514, opened by the Cursor automation.)
+
 ## [0.7.1] - 2026-10-09
 
 ### Fixed
@@ -19,14 +610,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   not. Now mirrors juniper-data's reference implementation
   (`juniper_data/api/security.py`), which has never short-circuited.
 
-  **Scope, stated honestly:** this is defence-in-depth and a convergence of four near-identical
+  **Scope, stated honestly:** this is defense-in-depth and a convergence of four near-identical
   copies, not the repair of a live vulnerability. What `any()` leaked is the *position* of the
   matching key within the iteration, not the key; and `self._api_keys` is a `set` here, whose
   iteration order is hash-derived rather than configuration order. The reason to do it is that
   divergence between forked copies of security code is the shape that has produced five separate
   register findings (register §2.3, "Copy drift").
 
-  **No behavioural test pins this, and none can:** the two forms return the same value for every
+  **No behavioral test pins this, and none can:** the two forms return the same value for every
   input. The guard is therefore a source marker in juniper-ml's
   `tests/test_service_fork_drift.py` (`nonshortcircuit-key-compare`), which was verified to FAIL
   against the unported forks before being committed.
@@ -51,7 +642,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   value, say) encodes instead of raising, and no two distinct strings share bytes. So `validate`
   matches exactly when the strings are equal. `surrogateescape` fails on both counts: it raises on
   `"\ud800"`, and it maps `"\xe9"` and `"\udcc3\udca9"` to the same bytes. The
-  `blank-api-key-filter` and `nonshortcircuit-key-compare` drift-gate markers are unchanged. Owner
+  `blank-api-key-filter` and `nonshortcircuit-key-compare` drift-gate markers are unchanged. The Overtoad
   ruling "Fix everywhere now" (2026-09-24). juniper-observability stops Sentry capturing locals in
   the same change, and juniper-data and juniper-cascor carry the same compare in their forks.
   Pinned by 64 new tests: `tests/test_security.py` covers the non-ASCII mismatch and a 7x7
@@ -67,7 +658,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or valid-key traffic nothing ever calls that, so the table grew without bound: one entry per
   distinct client, never removed. That is the memory denial of service the class's own cleanup
   exists to prevent. `_failures` is now a plain `dict`, and both reads use `.get(client_ip, (0, 0.0))`;
-  behaviour is otherwise unchanged. Found by the 2026-10-08 Cursor flood-3 evaluation
+  behavior is otherwise unchanged. Found by the 2026-10-08 Cursor flood-3 evaluation
   (`notes/JUNIPER_2026-10-08_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-3-DISPOSITION.md` §4). The juniper-data
   and juniper-cascor forks carry the same fix in their own repos, each pinned by its own test.
   Pinned here by `test_failed_auth_throttle_check_does_not_track_unseen_ips`: 1,000 unseen
@@ -83,7 +674,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `free_worker` so an abort on a still-connected worker also marks it idle. `WorkerCoordinator` is
   exported from `juniper_service_core` (`__init__.py:193`, lazy map `:276`), so this is **new public
   API surface**, which is what makes the release carrying it a minor rather than a patch under
-  SemVer §7. Filed here rather than under `Fixed` deliberately: the behaviour change below is what
+  SemVer §7. Filed here rather than under `Fixed` deliberately: the behavior change below is what
   the work was *for*, but the new method is what consumers can now call, and the release-train
   detector derives its bump proposal from these headings.
 
@@ -109,7 +700,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`AttributeError` for a consumer) or resolvable but invisible to type checkers, and neither
   surfaces until someone hits it. The lists are read from source with `ast`, because
   `TYPE_CHECKING` is `False` at run time and its block is one of the three things under test.
-  A behavioural arm additionally resolves every exported name, which is what catches a typo'd
+  A behavioral arm additionally resolves every exported name, which is what catches a typo'd
   module path in the lazy map — that passes every list comparison.
 
 - **`JuniperServiceCoreError`** — a package base exception, exported eagerly from the package
@@ -144,7 +735,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   by default** (10 failures per 60 s per source IP), returning 429 with `Retry-After` past the
   budget.
   Defaulting to enabled is safe because budget is spent only on failure: a caller presenting a
-  valid key is never counted, so well-behaved traffic sees no behaviour change whatsoever. A 429
+  valid key is never counted, so well-behaved traffic sees no behavior change whatsoever. A 429
   from the quota limiter is deliberately *not* counted either — it is a quota outcome, not a
   credential guess, and counting it would let an authenticated caller throttle itself out of the
   auth path by exceeding its own quota. Opt out with
@@ -155,7 +746,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   multiplies by the replica count, and exact fleet-wide enforcement needs a shared store.
 
 - **`JsonTaskProtocol`** — the package default `WorkerTaskProtocol`, a JSON-only worker with no
-  binary frames (`APD-SVCCORE-015`). The `LifecycleCommandExecutor` analogue for the worker seam:
+  binary frames (`APD-SVCCORE-015`). The `LifecycleCommandExecutor` analog for the worker seam:
   publishing the Protocol *and* a working default means a consumer implements the three methods
   only when it actually carries a model-specific wire schema. Structural, not inherited — a
   consumer may use it, wrap it, or ignore it.
@@ -190,7 +781,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   across cascor, data, canopy, recurrence and cascor-worker.
 
 - **An over-limit `/ws/control` frame now closes the connection (1009) instead of continuing**
-  (`APD-SVCCORE-005`). The size check necessarily runs after `receive_text()` has materialised the
+  (`APD-SVCCORE-005`). The size check necessarily runs after `receive_text()` has materialized the
   frame — that is a transport property, and the real ceiling is uvicorn's `ws_max_size` (16 MiB by
   default) — but the `continue` returned before `_handle_command_message`, the only place a
   rate-limit token is spent, so every oversize frame was free and one connection could repeat the
@@ -215,7 +806,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the code, not the class name"). The docstring now states which algorithm this is, why the name
   stays, and the consequence a caller must not get wrong: **sizing `capacity` as though output were
   smoothed to `refill_rate` will admit `capacity` commands in one instant.** Documentation only: no
-  behaviour change, and the burst is now pinned by a test.
+  behavior change, and the burst is now pinned by a test.
 
 - **The `/ws/control` handshake gates are documented as deliberately pre-accept, and the ordering is
   pinned** (`APD-SVCCORE-016`). The four distinct close codes (`1013`, `4029`, `4003`, `4001`) do
@@ -226,7 +817,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   kill switch, the cooldown or the Origin allowlist has already refused — a weaker posture.
   Recorded at `_check_handshake_gates` so the ordering is not "fixed" into that regression, and a
   new test asserts every rejection path leaves the socket un-accepted. Documentation and test only:
-  no behaviour change.
+  no behavior change.
 
 - **The worker attachment list is now bounded by count and by total bytes** (`APD-SVCCORE-001`).
   `_handle_task_result` received one binary frame per declared attachment and checked only
@@ -250,7 +841,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `requests_per_minute` had no way to learn that four replicas admit four times the configured
   budget. `FailedAuthThrottle`, the sibling control in the same module, already documented this
   properly; the two now agree, and a test pins that they keep agreeing. Documentation only: no
-  behaviour change.
+  behavior change.
 
 - **`Retry-After` no longer tells a rate-limited caller to retry immediately**
   (`APD-SVCCORE-004`). `reset_in` was `int(window - elapsed)`, which truncates toward zero, so any
@@ -312,7 +903,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   them exempt looks like "behind the key" and is in fact "open to everyone". A secured deployment
   stays self-describing to *authenticated* callers instead of silently schema-less.
   **Consumer action required**: pass `explorers_enabled=not settings.api_keys` to `create_app`.
-  The default preserves the previous behaviour for deployments that run without auth.
+  The default preserves the previous behavior for deployments that run without auth.
   Pinned by `tests/test_security_middleware_exempt_paths.py`, which asserts the paths' **absence**
   — the regression is additive, so presence-only tests cannot catch it.
 
@@ -468,7 +1059,7 @@ stay cascor-side per the OUT-11 design audit (OQ-11).
   `prometheus_client` bridge; configurable `metric_prefix`, pending-tasks via an injected callable).
 - **`WorkerCoordinator`** — generic task dispatch / collect / timeout / retry with a worker-liveness
   early-exit and a background health monitor, over an injectable `WorkerTaskProtocol` seam
-  (`build_assignment` + `parse_result` + `result_attachments`; the `CommandExecutor` analogue). Result
+  (`build_assignment` + `parse_result` + `result_attachments`; the `CommandExecutor` analog). Result
   reduction stays consumer-side (`collect_results` returns the raw list).
 - **`/ws/workers` stream** (`worker_stream_handler`) — the machine-to-machine worker channel
   (origin-reject, `X-API-Key` auth, per-source rate-limit, registration handshake with a

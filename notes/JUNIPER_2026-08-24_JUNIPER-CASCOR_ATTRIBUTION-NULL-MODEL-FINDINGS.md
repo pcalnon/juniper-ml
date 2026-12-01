@@ -57,7 +57,7 @@ only thing that changes. Same margin (0.05), same gap (0.05).
 | **N3 cross-dataset empirical** | nothing simulated | — | snapshots attributed **elsewhere** |
 
 N1 answers *"what does an untrained network of this size score?"* N2 removes N1's remaining
-assumption — that the null's weights are at *initialisation* scale, when trained weights grow
+assumption — that the null's weights are at *initialization* scale, when trained weights grow
 and larger weights sharpen a sigmoid's boundary. N3 answers the question the archive actually
 poses: **what does a network that WAS trained, just not on this dataset, score here?** N3 needs
 no simulation, because the sidecar already stores every snapshot's score against every
@@ -273,7 +273,7 @@ suggests: it clusters in a network's early, low-capacity snapshots, which is whe
 most able to out-argue a low score. Second, **all four spiral rows are the same cohort §3.4
 withdrew** on the independent capacity argument — so the flag re-derives that conclusion
 mechanically, from the score vector alone, without knowing anything about learnability. Two
-different routes to the same four snapshots is the strongest evidence in §3.4's favour so far.
+different routes to the same four snapshots is the strongest evidence in §3.4's favor so far.
 
 The two xor rows (18u, 19u) are the weakest members of the otherwise-solid xor cohort of §3.3, and
 are flagged rather than withdrawn: xor's case rests on complete distributional separation across
@@ -299,7 +299,7 @@ Floor B costs nothing: it is a second pass over scores the first pass already pr
 is also why it *cannot* run until the first pass finishes — its reference class is the first
 pass's own attributions.
 
-- `--no-cross-dataset-floor` restores the single-floor behaviour, for comparison.
+- `--no-cross-dataset-floor` restores the single-floor behavior, for comparison.
 - `SCHEMA_VERSION` is **2**. Rows carry a `floors` object (`untrained`, and `cross_dataset`
   when it applies), and the `reason` names *which* floor bound. A v1 sidecar is still readable
   but its verdicts are not comparable with v2's: a v1 attribution only ever cleared Floor A.
@@ -345,7 +345,7 @@ python util/ad-hoc/2026-08-24_weight_permutation_null.py --null-size 120
 Expected totals at `--null-size 120`: **N1 126/129, N2 113/129, N3 106/129** — and **104** from
 the shipped two-floor path, which differs from N3 by the self-exclusion of §3.6.
 
-The shipped behaviour is pinned by regression tests rather than by a full re-run:
+The shipped behavior is pinned by regression tests rather than by a full re-run:
 
 ```bash
 python3 -m unittest -v tests/test_snapshot_attribute.py    # 49 tests
@@ -353,7 +353,7 @@ python3 -m unittest -v tests/test_snapshot_attribute.py    # 49 tests
 
 `CrossDatasetFloorTest` and `CrossDatasetReferenceClassTest` are the two new classes. Each
 adjudicates the same score vector twice — once with `cross_floor=None`, which *is* the
-single-floor behaviour that shipped before — so removing the second floor makes the two arms
+single-floor behavior that shipped before — so removing the second floor makes the two arms
 agree and the tests fail.
 
 ---

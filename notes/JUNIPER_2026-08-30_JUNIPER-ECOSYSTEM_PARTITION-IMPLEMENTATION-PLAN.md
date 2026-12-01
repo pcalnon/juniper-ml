@@ -21,7 +21,7 @@ decision 11's `*_full` removal) are still described here in their v3-as-reviewed
 | finding | state |
 | --- | --- |
 | S-1 cascor has no test slot | **CLOSED 2026-09-05** — cascor#614 built the machinery, cascor#616 populated it from the **inline** path, and cascor#620 (Chunk 4) opened the **artifact** ingress: `_artifact_to_tensors` returns six tensors and `_eval_split` returns `(None, None)` rather than falling back to train. |
-| S-2 D-1's premise is false | **CLOSED** — D-1 re-posed and **ruled** 2026-08-31, with D-2 and a normalisation sub-ruling. See §3's banner and design §9.2. |
+| S-2 D-1's premise is false | **CLOSED** — D-1 re-posed and **ruled** 2026-08-31, with D-2 and a normalization sub-ruling. See §3's banner and design §9.2. |
 | S-3 `NPZ_SPLITS` owned by no chunk | **CLOSED 2026-09-04** — homed in juniper-data-client#187, which set `NPZ_SPLITS = ("train", "val", "test", "full")`. |
 | S-4 §6a rejects sequence val artifacts | **RESOLVED NOT-A-DEFECT 2026-09-05.** §6a's 2-D rule is a deliberate **tier boundary**, not an oversight: cascor's gate says so in its own error text — *"3-D sequence artifacts belong to the juniper-recurrence tier, not cascade-correlation (W-2 tier boundary)"* (`src/api/lifecycle/manager.py`, `_artifact_to_tensors`). cascor refuses a 3-D artifact whether or not it carries `val`, and always did. The consumer that *does* read them is juniper-recurrence, whose reader is split-name-generic (see R-6). Verified 2026-09-05 by running a `multi_sine` artifact carrying `X_val` through `juniper_data_client.contract.validate_npz_contract`: it classifies `sequence` and validates all four splits. What #367 changed is the **docs**, which claimed "All arrays are 2-dimensional" ecosystem-wide — false of all six sequence generators; they now state rank by tier and direct consumers to dispatch on `meta.sequence`, not on `X.ndim`. |
 | S-5 three of four ml homes wrong | OPEN. |
@@ -45,7 +45,7 @@ is itself evidence about how this plan should be read.
 **v1 → v2** (round 1, three adversarial lenses, all returned *do not ship*): the founding measurement
 was backwards (five exact-key gates **do** run per-PR in juniper-data's unit lane); R-4 removed
 (canopy boots); R-1 downgraded; R-6 named the wrong dependency edge; `SPIRAL_DATASET_TYPE` does not
-exist; the "7 of 9 repos" headline was padded; and **two of five owner decisions had been dropped
+exist; the "7 of 9 repos" headline was padded; and **two of five Overtoad decisions had been dropped
 entirely** (CLI early stopping, re-baseline).
 
 **v2 → v3** (round 2, two lenses). Nine of eleven v2 corrections verified clean. The damage was in
@@ -86,22 +86,22 @@ is `@pytest.mark.slow`, and the only lane running `slow` is schedule/dispatch-ga
 
 > **RULED 2026-08-31 — both D-1 and D-2 are settled. Read the design of record, not this section.**
 > The rulings live in [`…TRAIN-EVAL-TEST-PARTITION-DESIGN.md` §9.2](JUNIPER_2026-08-29_JUNIPER-ECOSYSTEM_TRAIN-EVAL-TEST-PARTITION-DESIGN.md)
-> as decisions 6–8, together with a sub-ruling on normalisation fit scope that this section never
+> as decisions 6–8, together with a sub-ruling on normalization fit scope that this section never
 > asked for and that is load-bearing.
 >
 > - **D-1 → `X_full` is ASSEMBLED, not split.** The three subsets are generated first, each shuffled
->   and normalised, and `X_full` is their concatenation. This inverts today's flow and is *stronger*
+>   and normalized, and `X_full` is their concatenation. This inverts today's flow and is *stronger*
 >   than option (a) below: it makes the identity true by construction in the array-equality form,
 >   not merely by length.
-> - **Normalisation → fit on `train` only**, applied unchanged to `val` and `test`. Therefore
->   **`X_full` is deliberately not uniformly normalised**.
-> - **D-2 → dataset-level row counts.** Ratios mean rows of the realised dataset, identically for
+> - **Normalization → fit on `train` only**, applied unchanged to `val` and `test`. Therefore
+>   **`X_full` is deliberately not uniformly normalized**.
+> - **D-2 → dataset-level row counts.** Ratios mean rows of the realized dataset, identically for
 >   every generator regardless of its native size knob.
 >
 > **D-1's stated premise below is FALSE and is retained only as revision history** — see S-2 in §9.
 > The clauses it cites are *length* identities, which shuffling cannot violate, and
 > `test_e2e_workflow.py:299-301` asserts one and passes. The question was re-posed before it was put
-> to the owner.
+> to the Overtoad.
 >
 > **One new requirement is OPEN and gates the sizing work: prefix stability** (design §9.3). D-1's
 > rationale is cross-snapshot dataset comparison under a shared seed; D-2 makes adding the third
@@ -117,7 +117,7 @@ from `shuffle_and_split` — so `X_full == concat(X_train, X_test)` is *already 
 today, and the two normative clauses (`USER_MANUAL.md:367`, `JUNIPER_DATA_API.md:1001`) are already
 violated by every shuffled tabular generator.
 
-**Options the owner must choose between** (v2 posed the question with none):
+**Options the Overtoad must choose between** (v2 posed the question with none):
 (a) `full = train + val + test`; (b) `full = train + test`, val excluded; (c) retire `X_full`.
 
 **Propagates to**: `DatasetMeta.n_samples` (`core/meta.py:61` computes `n_train + n_test`),
@@ -128,12 +128,12 @@ including the ecosystem `AGENTS.md`.
 
 ### D-2 — how is additive sizing implemented?
 
-Owner decision 2 mandates honouring the requested training count and **generating** extra points.
+The Overtoad decision 2 mandates honoring the requested training count and **generating** extra points.
 `split_data` raises when `train_ratio + test_ratio > 1.0` (`core/split.py:64-65`), so a
 train-at-100 % model violates that function's own invariant — making `split.py` "three-way" **is**
 the carve-up the design rejected.
 
-Honouring it means changing per-generator **size** parameters, which are heterogeneous:
+Honoring it means changing per-generator **size** parameters, which are heterogeneous:
 `n_points_per_spiral`, `n_points_per_quadrant` (xor), `n_samples_per_class` (gaussian),
 `n_samples` (moon / circles / checkerboard), `n_samples: int | None` (mnist). **What "40 % of train"
 means for a per-spiral knob is exactly the ruling required**, and v2 restated the heterogeneity as a
@@ -182,7 +182,7 @@ Note E-1: whether Chunk 2 warrants a minor at all is now open, since `NPZ_SPLITS
 | **2** | **data-client**: fake **producers** emit `val` (E-8); 3 assertions; 12 headers. **No `contract.py` change** (E-1) — if a tabular validation branch is wanted it is new code, specified separately | Two-partition artifacts still validate |
 | **3** | **data (tabular)**: D-2's sizing; 9 tabular generator dicts; `DatasetMeta.n_val` defaulted; `meta.py:61`; params schemas (2 validators inverted, 8 created); **six** Postgres sites with `ADD COLUMN IF NOT EXISTS` (E-7); `ecosystem.yaml:32`; generator `VERSION` bumps **first, not last**; and promote the served-artifact gate here, where its two sizing-dependent siblings are being edited anyway | Producer emits 8 keys; **the interval is camouflaged, not inert** (E-3) |
 | **4** | **cascor**: consume `X_val`; §6.1 rules 1–3; **refuse** rather than return `(None, None)` when no eval split exists (deleting `_eval_split`'s fallback silently drops f1/precision/recall/roc_auc); widen `SpiralDatasetTuple`; pairing guard; the §6a gate; casing aligned **onto `X_val`** (lowercase breaks `juniper-model-core`'s conformance interface) | **This is the fix.** Without it #582 stays open |
-| **5** | **data**: §6.2 generate-shortfall / re-partition, and the non-synthesisable exclusion class | Chunk 8's option 0 has no backend |
+| **5** | **data**: §6.2 generate-shortfall / re-partition, and the non-synthesizable exclusion class | Chunk 8's option 0 has no backend |
 | **6** | **cascor CLI plumbing only** (E-11) — the model already accepts `x_val`; V-3 measures the effect | Tier parity not achieved |
 | **7** | **Re-baseline** (decision 4) + §7 snapshot partition provenance + `plots_cascor.py`, `snapshot_attribute.py` | Pre/post results silently comparable when they are not |
 | **8** | **canopy**: §6.4 four-option UI + dashboard-lifetime warning | Interactive users refused with no choice |
@@ -249,7 +249,7 @@ invariant to "Chunk 4 gate" and then described no gate.
 - **That v3 is correct.** v2 read as sound and contained a prescription that would have broken every
   tabular artifact in the ecosystem.
 - **Runtime pass/fail.** No test body was executed at any point.
-- **D-1 and D-2.** Owner rulings with no artifact to appeal to.
+- **D-1 and D-2.** The Overtoad rulings with no artifact to appeal to.
 - **Whether `PostgresDatasetStore` is live.** Circumstantially dormant — its DDL declares
   `n_classes`/`class_distribution` `NOT NULL` while `DatasetMeta` allows both `None`, so the table
   is already incompatible with regression artifacts. If dormant, R-3 and R-4 are theoretical.
@@ -257,7 +257,7 @@ invariant to "Chunk 4 gate" and then described no gate.
 - **That the ecosystem change is the right call.** One Lane B lens argued the defect has a ~36-line
   cascor-local fix needing no contract change, no release, and no re-baseline, and that the design's
   rejection of that option was argued against RNG-dependence a deterministic split does not have.
-  **That case is not refuted here.** The owner elected to proceed with it on the record.
+  **That case is not refuted here.** The Overtoad elected to proceed with it on the record.
 
 ---
 
@@ -290,7 +290,7 @@ shuffling cannot violate — and `test_e2e_workflow.py:299-301` asserts it, pass
 What is actually true: the **array-equality** form fails for shuffled tabular generators (order, not
 content), and the length clause is *violable via request params* — all ten generators accept
 `train_ratio + test_ratio < 1.0`, since the two cross-field validators reject only `> 1.0`. The
-sequence tier honours concatenation exactly.
+sequence tier honors concatenation exactly.
 
 A **fourth D-1 option** is live and unstated: ratify the current superset semantics (`X_full` is the
 raw pre-split array, not required to equal any concatenation). Option (a) would *newly constrain*
@@ -416,13 +416,13 @@ Re-verified before filing, against the container rather than the host:
 **floor** and wrong about the **range** — the function landed inside `0.4.x`.
 
 The ticket records one thing this arc did **not** check: whether `validate_npz_contract` is a
-behavioural drop-in for the current probe. The probe dispatches on `ndim == 3` only, while the shared
+behavioral drop-in for the current probe. The probe dispatches on `ndim == 3` only, while the shared
 function validates a full contract, so swapping them could turn a permissive path strict. That needs
 checking before the swap, and the ticket says so.
 
 #### S-7 note 2026-09-23: two facts above have moved
 
-The ticket's closure is recorded in §10's "Update, 2026-09-23" block: the owner ruled for an
+The ticket's closure is recorded in §10's "Update, 2026-09-23" block: the Overtoad ruled for an
 **advisory** check, and canopy#663 (`cc3588a8`) built it. This note corrects the two facts above
 that a reader would otherwise quote as current:
 
@@ -452,7 +452,7 @@ section exists because the distinction cost four days once already (see the mode
 
 **The eight decision-11 packages are published.** Each was cut as a GitHub Release (never a bare tag
 push), published first to TestPyPI with install verification, then to PyPI behind the `pypi`
-environment's owner-approval gate. The ninth row, `juniper-ml` itself, carries no decision-11 code —
+environment's Overtoad-approval gate. The ninth row, `juniper-ml` itself, carries no decision-11 code —
 it is the meta-package whose floors make the other eight reachable by `pip install`.
 
 | package | version | what decision 11 required of it |
@@ -474,7 +474,7 @@ difference is the whole point:
 
 | package | first carried decision 11 | now | why it moved |
 | --- | --- | --- | --- |
-| `juniper-data` | 0.14.0 | **0.15.0** | `equities` / `equities_seq` go to `generator_version` 5.0.0: data#395 (the owner rulings) took them to 4.0.0 and data#404 (its regression fix) to 5.0.0. PyPI never served 4.0.0. The published wheels read 3.0.0 in 0.14.0 and 5.0.0 in 0.15.0. |
+| `juniper-data` | 0.14.0 | **0.15.0** | `equities` / `equities_seq` go to `generator_version` 5.0.0: data#395 (the Overtoad rulings) took them to 4.0.0 and data#404 (its regression fix) to 5.0.0. PyPI never served 4.0.0. The published wheels read 3.0.0 in 0.14.0 and 5.0.0 in 0.15.0. |
 | `juniper-canopy` | 0.7.0 | **0.8.1** | Every wheel from 0.5.0 through 0.8.0 ships zero top-level modules and cannot import its own dashboard (canopy#631), so 0.7.0 carried decision 11 without being able to deliver it. |
 | `juniper-ml` (meta) | 0.8.0 | **0.9.0**, then **0.10.0** | 0.9.0 floors canopy at `>=0.8.1`. 0.10.0 (ml#2033) floors data at `>=0.15.0`, because `>=0.14.0` left an installed 0.14.0 in place. v0.10.0 was cut 2026-09-23 at `288de462` and is on PyPI since that day (publish run 35879664979). |
 
@@ -495,7 +495,7 @@ clean venv on 2026-09-11: `pip install "juniper-ml[clients,tools,recurrence]==0.
 `pip install "juniper-ml[tools]==0.8.0" "juniper-model-core==0.3.1"` also resolves, with no conflict. So the
 cap does not deliver the stale wheel by default; it merely fails to **forbid** it, and a pin, a lockfile or a
 stale index can still hold a consumer there. Left deliberately: documentation-only difference, and a floor
-raise would be a consumer break for no behavioural gain.
+raise would be a consumer break for no behavioral gain.
 
 **The release very nearly did not happen at all.** `juniper-model-core` 0.3.2 was BUMPED on `main`
 (juniper-ml#1873) and then left unreleased for the rest of the arc — no tag, no Release, PyPI still serving
@@ -518,8 +518,8 @@ the same one this section is about, one level up: **re-probe the registry, never
 - **End-to-end, from PyPI, after all nine were approved** (2026-09-11): a clean venv running
   `pip install "juniper-ml[clients,tools,recurrence]==0.8.0"` resolves `juniper-cascor-client 0.8.0`,
   `juniper-data-client 0.5.0`, `juniper-model-core 0.3.2`, `juniper-recurrence 0.5.0`,
-  `juniper-recurrence-client 0.3.0` and `juniper-recurrence-model 0.3.0` — every floor honoured — and the
-  behavioural checks above pass against that install. The published `juniper-model-core` 0.3.2 docstring
+  `juniper-recurrence-client 0.3.0` and `juniper-recurrence-model 0.3.0` — every floor honored — and the
+  behavioral checks above pass against that install. The published `juniper-model-core` 0.3.2 docstring
   was read back directly: it names `derive_full_split` and decision 11, and no longer asserts the dead
   contract. The gap this section is about is closed at the source.
 
@@ -528,7 +528,7 @@ ml#1829 while the published 0.3.1 wheel still served the retired contract — re
 `0.3.1` with different contents, because the fix landed after the release and carried no bump. Nothing
 detected it: the release train's `detect.py` scores the package `UP_TO_DATE, bump=none` (`0/0/3`, all
 *discounted*) because it discounts docs-only diffs, so the ceremony would never have proposed 0.3.2 on
-its own. It was cut by explicit owner decision on 2026-09-10.
+its own. It was cut by explicit Overtoad decision on 2026-09-10.
 
 **Still open after the release** — none of these are blocked by it:
 
@@ -546,7 +546,7 @@ its own. It was cut by explicit owner decision on 2026-09-10.
 > `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_partition-arc-decision-11-release-train-cut-six-gates-await-owner.md`,
 > which dispositions every §5 row of that file:
 >
-> - **S-1**: the owner ruled on 2026-09-22 to **conform** the stores. juniper-data#422 did so and was
+> - **S-1**: the Overtoad ruled on 2026-09-22 to **conform** the stores. juniper-data#422 did so and was
 >   merged on 2026-09-23 as `ce436819`, closing #411. It is **not yet released**: juniper-data 0.15.0 on
 >   PyPI still ships the two-way stores.
 > - **Decision 12**: tracked as juniper-data#423, and specified as a v1 draft in
@@ -554,5 +554,5 @@ its own. It was cut by explicit owner decision on 2026-09-10.
 >   Review round 1 rated the draft unsound as written. It is recorded in that file's §14, which
 >   follows this plan's §9 precedent: record the findings, and do not correct the design in place
 >   while its review is open. Still unimplemented.
-> - **S-7**: the owner ruled on 2026-09-22 for an **advisory** check. juniper-canopy#663 implemented
+> - **S-7**: the Overtoad ruled on 2026-09-22 for an **advisory** check. juniper-canopy#663 implemented
 >   it and was merged on 2026-09-23 as `cc3588a8`, closing #559. It is not yet released.

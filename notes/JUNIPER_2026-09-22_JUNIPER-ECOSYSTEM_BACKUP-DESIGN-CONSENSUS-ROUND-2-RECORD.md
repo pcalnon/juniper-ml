@@ -12,7 +12,7 @@
 ## What round 2 was for
 
 Round 1's six lanes produced 13 + 15 + 12 + 17 + 32 + 20 findings. Lane A2's and A3's were
-applied on 2026-09-21; the owner then paused the arc, and the remaining four lanes — A1, B1, B2
+applied on 2026-09-21; the Overtoad then paused the arc, and the remaining four lanes — A1, B1, B2
 and B3 — were reconciled into the design on **2026-09-22** by
 `util/ad-hoc/2026-09-22_reconcile_backup_design.py`.
 
@@ -53,7 +53,7 @@ Two consequences stand, and they qualify everything below: **any line number in 
 void**, and a finding may be stale in either direction. Where a report disagrees with the design
 as it now stands, the design was re-measured against the host before the disagreement was
 resolved. The right fix is procedural, and the consensus procedure should say it: **freeze the
-artifact for the duration of a round.** Round 1 did not hit this only because the owner paused
+artifact for the duration of a round.** Round 1 did not hit this only because the Overtoad paused
 the arc before reconciliation began.
 
 ## Secrets screen
@@ -110,7 +110,7 @@ $ ps -o pid,ppid,user,lstart,etime,stat,args -p 3117158
 Design §6 sink-checklist row 1 (pids **3065639**, **3117158**, started 09-19 18:24:50 / 18:52:00) — **AGREE, and
 still live 2 days 8 h later.** `/home/duplicati/.bash_history` is still `0600 duplicati:duplicati`, 310 B,
 mtime **2026-09-19 18:51:58** — i.e. every command of the 09-20 migration is still only in memory and will be
-appended on exit. The owner action (`history -c; unset HISTFILE` in each shell before it exits) is still
+appended on exit. The Overtoad action (`history -c; unset HISTFILE` in each shell before it exits) is still
 available and still unperformed. The `vim` (pid 2318515, root) on `/usr/lib/systemd/system/duplicati.service`
 is also still open — §4.1 note (a) AGREE — and its swap file is still there.
 
@@ -219,7 +219,7 @@ rather than weakens, the point note (a) makes.
 | tar lane: no timer, path unit, cron or udev rule; neither drive attached | **AGREE** | no `juniper-backup.*` in `~/.config/systemd/user/`; `crontab -l` shows only two clamtk jobs; no udev rule matches `EBC5-F0A3`/`DFF3-2782`; `findmnt` shows no mount under `/media` or `/run/media` |
 | disabled CLI lane | **AGREE** | `systemctl --user is-enabled duplicati-backup.timer` → `disabled`; `last-run.status` → `result=FAILED when=2026-08-25T05:13:35-05:00 reason=duplicati-cli rc=143` |
 | note (a): live server's last journal lines 18:47:44 / 18:51:33 **"×4 each"** | **DISAGREE** | ×2 each, 4 lines total (see §5, D-2) |
-| note (d) / §4.1 closing: `ls` `+` is the Dropbox xattr, not an ACL | **AGREE, and it generalises** | `getfacl -p …/_yamaguchi_keys/env` → base entries only (`user::rwx group::rwx other::---`); `getfattr -d` → `user.com.dropbox.attrs=0s…` |
+| note (d) / §4.1 closing: `ls` `+` is the Dropbox xattr, not an ACL | **AGREE, and it generalizes** | `getfacl -p …/_yamaguchi_keys/env` → base entries only (`user::rwx group::rwx other::---`); `getfattr -d` → `user.com.dropbox.attrs=0s…` |
 
 **Scope caveat on the 1,443.** `find` as `pcalnon` cannot descend into `/usr/lib/duplicati/data` (0700
 `duplicati`, and this login's process credentials lack gid 139 — see §7). The single error emitted was
@@ -653,7 +653,7 @@ and `temp/` holds a third 112 MB `-wal` — neither directory is named anywhere 
 **For the counts, yes — and one instrument choice is exactly what the recorded dissent is about.** The
 specifier-line figure is *made* by the filter: `journalctl -u duplicati.service` returns 22 and the unscoped
 `journalctl` returns 23, differing by one line (2026-09-19T18:07:32) that systemd emitted before the unit was
-associated. I ran both and diffed the timestamp sets, so the number is not an artefact of whichever I happened
+associated. I ran both and diffed the timestamp sets, so the number is not an artifact of whichever I happened
 to type. The same hazard bites the failure counts from the other side: a raw `grep -c` doubles every .NET error
 because journald tags identical text under two `SYSLOG_IDENTIFIER`s, giving 10 / 10 / 28 where the design says
 5 / 5 / 14; counting **distinct pids** — one pid per start — recovers 5 / 5 / 14 exactly. Both figures are
@@ -723,7 +723,7 @@ copy of the leak**, and the D-8 scrub's completeness depends on nobody leaving o
 
 ---
 
-## Report A (product) — measurement re-creation; entry point: PRODUCT BEHAVIOUR only
+## Report A (product) — measurement re-creation; entry point: PRODUCT BEHAVIOR only
 
 Subagent id `a20bd5a975a5286ed` (40,846 characters). Archived verbatim.
 
@@ -733,7 +733,7 @@ I have everything. Writing the final report.
 
 ---
 
-# Consensus round 2 — Lane A (measurement re-creation, PRODUCT BEHAVIOUR ONLY)
+# Consensus round 2 — Lane A (measurement re-creation, PRODUCT BEHAVIOR ONLY)
 
 **Document under review**: `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md` (worktree `buzzing-painting-meteor`).
 **Brief**: `ROUND2_BRIEF.md` (scratch). **Changed**: nothing — findings only; no repository file was edited.
@@ -922,7 +922,7 @@ The design (§7.3.6) is correct that the prompt exists and that `help` does not 
 
 ---
 
-## 3. The 0700 data-folder gate — **AGREE on all three overrides, AGREE on "every start", plus two behaviours the design does not state**
+## 3. The 0700 data-folder gate — **AGREE on all three overrides, AGREE on "every start", plus two behaviors the design does not state**
 
 Overrides, from `Duplicati/Library/Common/IO/Util.cs` (its literals are the only copies in `Duplicati.Library.Common.dll`, at `0x0000a6c8`/`0x0000a70a`/`0x0000a754`):
 
@@ -948,7 +948,7 @@ DataFolderManager.PrepareSecureDataFolder(System.IO.Path.GetDirectoryName(databa
 
 and `PrepareSecureDataFolder` recomputes `folderPreExisted = Directory.Exists(dataFolder)` per call, then `VerifyDataFolderSecurity(dataFolder, folderPreExisted)` unless overridden. The predicate (`SystemIOLinux.cs:500-539`) is: mode must contain 0700, **no** group or other bits (`& 077 == 0`), owner ∈ {current uid, root}. AGREE with §5.5/§7.3.2.
 
-**Behavioural confirmation on this host** (`test_datafolder_gate2.bash`, `test_gate_control.bash`) — one factor varied at a time, `--hosturl` pointed at a closed port, never running the server:
+**Behavioral confirmation on this host** (`test_datafolder_gate2.bash`, `test_gate_control.bash`) — one factor varied at a time, `--hosturl` pointed at a closed port, never running the server:
 
 | case | folder | DB present | override | result |
 |---|---|---|---|---|
@@ -1113,7 +1113,7 @@ Twelve of the fifteen are deliberate design choices already argued in §7.1/§7.
 
 ## DISAGREE — with exact replacement text
 
-### D-1 (REFUTED, consequential). §7.3.3's header note inverts the product's actual unknown-option behaviour.
+### D-1 (REFUTED, consequential). §7.3.3's header note inverts the product's actual unknown-option behavior.
 
 The design's `usr/local/lib/duplicati/duplicati-wrapper.bash` header block currently reads (doc lines 683–688):
 
@@ -1126,7 +1126,7 @@ The design's `usr/local/lib/duplicati/duplicati-wrapper.bash` header block curre
 # --print-command first. (Lane B2 C6.)
 ```
 
-2.4.0.0 does **not** exit on an unrecognised option. `Duplicati/Library/Utility/CommandLineArgumentValidator.cs`:
+2.4.0.0 does **not** exit on an unrecognized option. `Duplicati/Library/Utility/CommandLineArgumentValidator.cs`:
 
 ```csharp
 foreach (var (key, value) in options.Where(x => !IgnoredOptions.Contains(x.Key)))
@@ -1220,12 +1220,12 @@ so that route needs no settings key at all; and the prompt is not a usable autom
 the second reason the in-process client is the fix.
 ```
 
-### D-4 (GAP, not a contradiction). §8's probe and recovery steps should state two gate behaviours.
+### D-4 (GAP, not a contradiction). §8's probe and recovery steps should state two gate behaviors.
 
 Add to §8 step 3 / Procedures A0, A, A2, B, wherever a copy directory is passed:
 
 ```
-Two behaviours of the 0700 gate that decide whether a step works (round 2 Lane A, measured on the
+Two behaviors of the 0700 gate that decide whether a step works (round 2 Lane A, measured on the
 installed 2.4.0.0):
   - `duplicati-server-util` applies the gate and its refusal is COMPLETELY SILENT: exit 1, zero bytes
     on stdout and zero on stderr, before even the "Connecting to ..." line. If the probe copy directory
@@ -1251,7 +1251,7 @@ Three of my instruments could have, and one did.
 
 **It did once.** My first 0700-gate probe (`test_datafolder_gate.bash`, `duplicati-database-tool verify --datafolder …`) returned `EXIT=0` for 0700, 0755, 0750 **and** the override cases — seven cases, all passing. That is a textbook non-discriminating result, and reading it as "the gate is lenient" would have been wrong in the opposite direction from round 1. The tell was that the *negative* case passed too. Reading `DataFolderManager.GetDataFolder` showed why: `PrepareSecureDataFolder` is called only under `AccessMode.ReadWritePermissionSet`, and `verify` resolves in `ProbeOnly`. The replacement probe (`duplicati-server-util` + a seeded `Duplicati-server.sqlite`) separates every factor, and the control run (`test_gate_control.bash`) varies mode and DB-presence one at a time, so the 0755-refusal is attributable to the mode alone. I am reporting the first probe as a discarded instrument rather than deleting it, because its failure mode is the same one that produced round 1's wrong verdict.
 
-**The assembly scan can produce a false NOT-FOUND but not a false FOUND.** A name spelled as a runtime-composed string, or stored compressed in an embedded resource, would be invisible to a raw byte search. That is exactly the shape of the one NOT-FOUND I got, so I did not stop there: `enum_prefix.py` enumerated all 23 `webservice-*` strings and found the hyphenated neighbour, and the upstream `WebServerLoader.cs` then explained the discrepancy (constant name vs. constant value). Had I trusted the single scan, I would have reported "`--webservice-tokenduration` not found" without discovering that a *correctly spelled* option exists — a materially weaker answer. Conversely, a FOUND could in principle be a substring of some longer unrelated literal; `enum_prefix.py` anchors on `^prefix[a-z0-9-]*$`, and for the load-bearing names I confirmed the declaration site in source as well.
+**The assembly scan can produce a false NOT-FOUND but not a false FOUND.** A name spelled as a runtime-composed string, or stored compressed in an embedded resource, would be invisible to a raw byte search. That is exactly the shape of the one NOT-FOUND I got, so I did not stop there: `enum_prefix.py` enumerated all 23 `webservice-*` strings and found the hyphenated neighbor, and the upstream `WebServerLoader.cs` then explained the discrepancy (constant name vs. constant value). Had I trusted the single scan, I would have reported "`--webservice-tokenduration` not found" without discovering that a *correctly spelled* option exists — a materially weaker answer. Conversely, a FOUND could in principle be a substring of some longer unrelated literal; `enum_prefix.py` anchors on `^prefix[a-z0-9-]*$`, and for the load-bearing names I confirmed the declaration site in source as well.
 
 **The "@system-service excludes @privileged" check would have given the wrong answer** had I run only `systemd-analyze syscall-filter @system-service | grep open_by_handle_at` (a direct-member list — `@system-service`'s 62 entries are mostly nested groups) or only read `systemd-analyze security`'s ✗ row (which answers "does the allow list contain *any* `@privileged` call", an adjacent question, not "is `open_by_handle_at` reachable"). Both narrower instruments point away from the truth: the first would have missed nested members, the second says "@privileged is included" and would have made the design look wrong where it is right. Only the transitive closure separates the false premise from the true conclusion.
 
@@ -1263,11 +1263,11 @@ Three of my instruments could have, and one did.
 
 ## What I could not determine
 
-1. **Whether the server rejects an unknown option under a configuration I did not test.** I proved warn-and-continue from source and from `duplicati-cli`; I never ran `duplicati-server`. If the owner wants D-1 confirmed on the server itself, it needs a sandboxed run (`systemd-run` on a scratch `--server-datafolder`, a bogus option, a 30 s timeout) — which is a Lane-B-shaped action, not a Lane-A read.
+1. **Whether the server rejects an unknown option under a configuration I did not test.** I proved warn-and-continue from source and from `duplicati-cli`; I never ran `duplicati-server`. If the Overtoad wants D-1 confirmed on the server itself, it needs a sandboxed run (`systemd-run` on a scratch `--server-datafolder`, a bogus option, a 30 s timeout) — which is a Lane-B-shaped action, not a Lane-A read.
 2. **Whether the "Unknown option supplied" warning reaches the journal under the design's unit as written.** It is a `Log.WriteWarningMessage`, so visibility depends on `--log-level` / `--log-file` / `--log-console`, none of which the §7.3.2 unit or `/etc/default/duplicati` sets. I did not establish the default console/journal log level for a `duplicati-server` started under systemd. D-1's replacement text therefore prescribes a journal grep without promising the line will be there — that has to be verified once on the first post-recovery start.
 3. **The non-read-only side effect of `wipe-encryption --dry-run`.** The design's §8/A2 says `--dry-run` is not read-only. My test database had no `Version` table, so the code returned at "Error reading database … no such table: Version" before reaching any backup-copy step. Confirming or refuting the side effect needs a structurally real server database, which I would not create under the read-only rule.
 4. **Whether Ubuntu patched `path.c`.** See above — symbols and literals match upstream v259; the predicate body was not byte-verified against the distro source.
-5. **The AES v2-vs-v3 KDF characterisation.** I confirmed `--aes-version` default 3, `--aes-v3-iterations` 300000, that `PBKDF2`/`Rfc2898`/`KdfIterations` are in the shipped `SharpAESCrypt.dll`, and that all 877 volumes are v2. I did **not** verify the design's specific claim that v2's KDF is "the legacy iterated SHA-256" — that lives in the third-party SharpAESCrypt, whose source I did not read. The decision-relevant half (v2 on disk, v3 by default, pin it) is fully established regardless.
+5. **The AES v2-vs-v3 KDF characterization.** I confirmed `--aes-version` default 3, `--aes-v3-iterations` 300000, that `PBKDF2`/`Rfc2898`/`KdfIterations` are in the shipped `SharpAESCrypt.dll`, and that all 877 volumes are v2. I did **not** verify the design's specific claim that v2's KDF is "the legacy iterated SHA-256" — that lives in the third-party SharpAESCrypt, whose source I did not read. The decision-relevant half (v2 on disk, v3 by default, pin it) is fully established regardless.
 6. **`--secret-provider` as an actual delivery channel for `--webservice-password-init`.** I confirmed the ordering (`ApplySecretProviderAsync` at `Program.cs:228`, before the init read) and that `libsecret`/`file-secret`/`env` providers are advertised by `duplicati-cli help secret`. I did not execute a `$name` substitution end-to-end, because doing so means starting a server.
 7. **Whether any of the 15 ✗ rows changes once the unit runs against 2.4.0.0.** `systemd-analyze security --offline` is a static read of the unit file; the design's own note that "no directive has been executed against 2.4.0.0" still stands. In particular I cannot say whether `SystemCallFilter=@system-service` is sufficient for the .NET runtime under this workload — a filter that is too tight fails at runtime, not at verify time.
 
@@ -1325,11 +1325,11 @@ I have everything. Writing up the report now.
 | 17 | `yamaguchi_server_api.py` hard-codes the checkout `.env` (§7.6) | **AGREE** | `CRED_FILE = "/home/pcalnon/Development/python/Juniper/juniper-ml/.env"`; `duplicati_api.py`: `PW_FILE = os.environ.get("DUPLICATI_PW_FILE", ".env")` — a **relative** path, worse than §7.6 states |
 | 18 | Watchdog default `--backup-id 2` (step 7's warning) | **AGREE** | `util/ad-hoc/yamaguchi_watchdog.py:160` → `ap.add_argument("--backup-id", default="2")` |
 | 19 | §7.8: "P3 adds `juniper-backup-failure.service`, whose reporter takes the unit name as `$1`" | **AGREE but already done** | `util/duplicati_backup_failure.bash:31` → `UNIT="${1:-duplicati-backup.service}"`; installed copy at `~/.local/bin/` is `IDENTICAL` |
-| 20 | Header "Status: VALIDATED (round 2) … fully reconciled" | **REFUTED by §11 of the same document** | §11: *"reconciliation paused by the owner on 2026-09-21 before Lanes A1, B1, B2 and B3 were folded in"*; *"Lane A1 …, Lane B1 …, Lane B2 … and Lane B3 … are **not applied**"* |
+| 20 | Header "Status: VALIDATED (round 2) … fully reconciled" | **REFUTED by §11 of the same document** | §11: *"reconciliation paused by the Overtoad on 2026-09-21 before Lanes A1, B1, B2 and B3 were folded in"*; *"Lane A1 …, Lane B1 …, Lane B2 … and Lane B3 … are **not applied**"* |
 | 21 | Header cites `JUNIPER_2026-09-22_…BACKUP-DESIGN-CONSENSUS-ROUND-2-RECORD.md` | **REFUTED — file does not exist** | `ls notes/ \| grep BACKUP-DESIGN` → only `…ROUND-1-RECORD.md` and `…STEP-REPORTS-RECORD.md` |
 | 22 | "the warning at the top of §8" (§11 ×2, §12 ×2) | **REFUTED — dangling** | §8 opens with *"Phases are ordered; nothing in a later phase…"*; no warning block exists (the change list confirms "the STOP block **removed**") |
 | 23 | O-3 / O-11 resolve to a defined open item | **REFUTED — collision and out-of-range** | `HANDOFF_2026-08-21_backup-systematization-design-arc.md` defines **O-0…O-8**; its **O-3** is *"PARTLY ANSWERED. Archive encryption uses YubiKey-backed public keys…"*, not "the confinement directives are untested". No O-11 anywhere |
-| 24 | AC-2 is parameterised on the recovered job id (P0 step 7's instruction) | **REFUTED — AC-2 still reads `export 2`** | §9 AC-2 verification column: `python3 util/ad-hoc/yamaguchi_server_api.py status` and `export 2` |
+| 24 | AC-2 is parameterized on the recovered job id (P0 step 7's instruction) | **REFUTED — AC-2 still reads `export 2`** | §9 AC-2 verification column: `python3 util/ad-hoc/yamaguchi_server_api.py status` and `export 2` |
 | 25 | §3.3 rules 2, 7, 8, 11 and §7.1 principle 3 say what their citations claim | **AGREE** | all five targets read as cited |
 | 26 | All `AC-`, `D-`, `S-`, `R-` identifiers resolve to a table row | **AGREE** | AC-1…AC-13 + 4 notes; D-1…D-14 + 3 notes; S-1…S-8 + 8 notes; R-1…R-19 — all present |
 | 27 | coreutils idioms (`install -m 0600 /dev/stdin`, `stat -c '%U:%a'`, `install -d -o/-g`, `cmp -s`, `timeout -k`, `ls --time-style=full-iso`, `mktemp` with suffix) work on this host's **uutils coreutils 0.8.0** | **AGREE** | all six probes rc=0; `install -m 0600 /dev/stdin` → mode 600, round-trip length preserved after newline strip |
@@ -1652,7 +1652,7 @@ and to P0 step 10, as the first sentence:
 
 ### D10. D-14 is a fifth decision P0 applies provisionally, and step 0(a) does not name it
 
-**Location**: §8 preamble (*"P0 applies the recommendations of D-1 …, D-4 …, D-6 … and D-9 … before the owner has ruled"*), P0 step **0(a)**, against §7.1 principle 5, §7.3.2's `UMask=0007`, and §10 D-14.
+**Location**: §8 preamble (*"P0 applies the recommendations of D-1 …, D-4 …, D-6 … and D-9 … before the Overtoad has ruled"*), P0 step **0(a)**, against §7.1 principle 5, §7.3.2's `UMask=0007`, and §10 D-14.
 
 §7.1 principle 5 and the unit's `UMask=0007` encode the **group-write** model. D-14 recommends the **read-only** form with `UMask=0027`. P0 step 8 installs that unit; a read-only ruling therefore means re-installing it — exactly the cost step 0(a) exists to surface for D-1/D-4/D-6/D-9. `systemd-analyze security` flags it independently: the unit's single remaining style failure is `✗ UMask= — Files created by service are group-writable by default`.
 
@@ -1660,7 +1660,7 @@ The same applies to **D-2**, marked *"Re-decide"* in §10 but re-decided only in
 
 **Exact replacement** — §8 preamble, first paragraph:
 
-> …P0 applies the recommendations of D-1 (credstore + `--require-db-encryption-key`), D-4 (`AmbientCapabilities`), D-6 (installed copy), D-9 (loopback) **and D-14 (the unit's `UMask=`, which the §7.3.2 unit sets to the group-write value `0007` while D-14 recommends the read-only `0027`)** before the owner has ruled on any of them. **D-2 is a sixth**: P0 step 11 runs a full backup under the passphrase D-2 asks whether to retire, and P1 step 5 re-decides it afterwards. Either rule those six first, or accept that P0 applies them **provisionally** — a contrary ruling on D-1/D-4/D-6/D-9/D-14 means re-installing the unit, and a contrary ruling on D-2 means the first post-recovery fileset is written under a passphrase that is then replaced. Step 0 makes that explicit.
+> …P0 applies the recommendations of D-1 (credstore + `--require-db-encryption-key`), D-4 (`AmbientCapabilities`), D-6 (installed copy), D-9 (loopback) **and D-14 (the unit's `UMask=`, which the §7.3.2 unit sets to the group-write value `0007` while D-14 recommends the read-only `0027`)** before the Overtoad has ruled on any of them. **D-2 is a sixth**: P0 step 11 runs a full backup under the passphrase D-2 asks whether to retire, and P1 step 5 re-decides it afterwards. Either rule those six first, or accept that P0 applies them **provisionally** — a contrary ruling on D-1/D-4/D-6/D-9/D-14 means re-installing the unit, and a contrary ruling on D-2 means the first post-recovery fileset is written under a passphrase that is then replaced. Step 0 makes that explicit.
 
 and P0 step 0(a): *"Rule D-1, D-4, D-6, D-9 **and D-14**, and decide whether D-2 is re-decided before or after the first run, or record that P0 applies their recommendations provisionally."*
 
@@ -1708,7 +1708,7 @@ Three problems, from the probe's own source:
 | `util/ad-hoc/2026-09-21_backup_destination_permissions.bash` (P2 step 2) | **no** |
 | `util/juniper-backup-scheduled.bash`, `util/install_juniper_backup_timer.bash` (P3 step 2) | **no** |
 
-**What happens on the installer's first run** specifically: `for f in "${WRAPPER_SRC}" "${UNIT_SRC}" "${DEFAULTS_SRC}" "${GUARD_SRC}"; do [[ -f "${f}" ]] || { echo "missing source: ${f}"; exit 2; }` — it exits 2 naming `util/yamaguchi-pre-backup-guard.bash` (and, on a fresh tree, the two `util/systemd/` files). That is fail-closed and correct behaviour for the script; the defect is that §8 step 8 presents `util/install_duplicati_service.bash` as a thing to run, on the day of the recovery, when the PR creating it has not landed.
+**What happens on the installer's first run** specifically: `for f in "${WRAPPER_SRC}" "${UNIT_SRC}" "${DEFAULTS_SRC}" "${GUARD_SRC}"; do [[ -f "${f}" ]] || { echo "missing source: ${f}"; exit 2; }` — it exits 2 naming `util/yamaguchi-pre-backup-guard.bash` (and, on a fresh tree, the two `util/systemd/` files). That is fail-closed and correct behavior for the script; the defect is that §8 step 8 presents `util/install_duplicati_service.bash` as a thing to run, on the day of the recovery, when the PR creating it has not landed.
 
 There is also a spelling gap: §7.3.4's prose names the repository source of the unit, the defaults file and the guard, then says *"the install script refuses to run unless all four exist"* — the **wrapper's** repository path (`scripts/duplicati-wrapper.bash`, per `WRAPPER_SRC` and P1 step 3) is the fourth and is never named in that sentence.
 
@@ -1795,9 +1795,9 @@ All by heading text. Each was checked against its target.
 
 | # | Where | Says | Target actually |
 |---|---|---|---|
-| a | Header **Status** | "VALIDATED (round 2) … COMPLETE and **fully reconciled**: every Lane A1, A2, A3, B1, B2 and B3 correction is applied or recorded as dissent in §11" | **§11 says the opposite**: *"reconciliation paused by the owner on 2026-09-21 before Lanes A1, B1, B2 and B3 were folded in"* and *"Lane A1 …, Lane B1 …, Lane B2 … and Lane B3 … are **not applied**"*. The only place a reader checks whether §8 is safe to execute now contradicts the banner authorising it. |
+| a | Header **Status** | "VALIDATED (round 2) … COMPLETE and **fully reconciled**: every Lane A1, A2, A3, B1, B2 and B3 correction is applied or recorded as dissent in §11" | **§11 says the opposite**: *"reconciliation paused by the Overtoad on 2026-09-21 before Lanes A1, B1, B2 and B3 were folded in"* and *"Lane A1 …, Lane B1 …, Lane B2 … and Lane B3 … are **not applied**"*. The only place a reader checks whether §8 is safe to execute now contradicts the banner authorizing it. |
 | b | Header **Status** | cites `JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-2-RECORD.md` | **does not exist** (`ls notes/`) |
-| c | Header **Status** | "the owner gates in §8's **preamble**" | the gates are **P0 step 0**; the preamble names the decisions but issues no gate |
+| c | Header **Status** | "the Overtoad gates in §8's **preamble**" | the gates are **P0 step 0**; the preamble names the decisions but issues no gate |
 | d | §11 ×2, §12 ×2 | "the warning at the top of §8", "the §8 warning" | **no warning exists** — the STOP block was removed |
 | e | §12 last row | "§8 warning (**steps 3/5/7/9**; Procedure A0; …)" | old numbering. P0 is now 0–11 plus P0.5; today's 3/5/7/9 are the hash test / Procedure A / Procedure B / pre-first-run |
 | f | §11 | "**P1 step 2's `chmod 0600`** (B2 D15)" applied | P1 step 2 now reads *"**Mode: `0640 root:duplicati` as recommended**, or `0600 duplicati:duplicati`"* — the stated applied change is no longer what the target says |
@@ -1811,9 +1811,9 @@ All by heading text. Each was checked against its target.
 
 **Exact replacement for (a)/(b)/(c)/(d)** — header **Status** block:
 
-> **Status**: ROUND-2 RECONCILED — consensus round 1 (six validators) is applied in full or recorded as dissent in §11; round 2 (four lanes) has reported and its corrections are reflected here. Verbatim reports: `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md`. **Round 2's verbatim reports are not yet archived**; when they are, the file is `JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-2-RECORD.md` and this line names it. §8 may be executed once **P0 step −1** has landed the nine scripts it invokes and **P0 step 0's owner gates** are cleared; nothing under `/mnt/Backups/Ubuntu/` is deleted or moved except the one escrow copy named in P1 step 4.
+> **Status**: ROUND-2 RECONCILED — consensus round 1 (six validators) is applied in full or recorded as dissent in §11; round 2 (four lanes) has reported and its corrections are reflected here. Verbatim reports: `JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md`. **Round 2's verbatim reports are not yet archived**; when they are, the file is `JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-2-RECORD.md` and this line names it. §8 may be executed once **P0 step −1** has landed the nine scripts it invokes and **P0 step 0's Overtoad gates** are cleared; nothing under `/mnt/Backups/Ubuntu/` is deleted or moved except the one escrow copy named in P1 step 4.
 
-and §11's first line must be rewritten to match, replacing *"reconciliation paused by the owner on 2026-09-21 before Lanes A1, B1, B2 and B3 were folded in"* and the whole *"are **not applied** — except…"* clause with the actual applied/dissent split. Every *"the warning at the top of §8"* becomes *"the owner gates in §8 P0 step 0"*.
+and §11's first line must be rewritten to match, replacing *"reconciliation paused by the Overtoad on 2026-09-21 before Lanes A1, B1, B2 and B3 were folded in"* and the whole *"are **not applied** — except…"* clause with the actual applied/dissent split. Every *"the warning at the top of §8"* becomes *"the Overtoad gates in §8 P0 step 0"*.
 
 **For (g)/(h)** — either renumber to `O-12` / `O-13` (continuing past the handoff's O-8) **and add an open-item table to §11**, or drop the O-prefix: *"open item **O-12** (this document's numbering continues `HANDOFF_2026-08-21_backup-systematization-design-arc.md`'s O-0…O-8)"*.
 
@@ -1845,7 +1845,7 @@ The B3 confinement set moves the score from 5.2 to **1.7**. "At or below 5.2" is
 |---|---|---|
 | AC-1 | no (by design) | `NRestarts=0` over 24 h; correctly omitted from step 11 |
 | AC-2 | yes, **but** | `export 2` is wrong after Procedure B (D16 i/j); needs the step-9/10 credential (D7) |
-| AC-3 | yes | its pre-flight `systemd-run -p AmbientCapabilities=… cat ~/.ssh/known_hosts` sits in note AC-3a marked "owner action — it needs root" and **no P0 step schedules it**; the capability is untested when the run starts |
+| AC-3 | yes | its pre-flight `systemd-run -p AmbientCapabilities=… cat ~/.ssh/known_hosts` sits in note AC-3a marked "Overtoad action — it needs root" and **no P0 step schedules it**; the capability is untested when the run starts |
 | AC-4 | yes | drills `duplicati-20260918T140000Z`; unaffected by D2 because `yamaguchi_drill_watch.bash` exists and uses `--dbpath` |
 | AC-5 | 3 days | fine |
 | AC-6 | **no, until P2 step 3** | D8 — the snapshot lane still reads `/usr/lib/duplicati/data`; nothing in §9 or §8 records that AC-6 is a P2 criterion |
@@ -1969,7 +1969,7 @@ Subagent id `a5c54dfa185827c76` (57,480 characters). Archived verbatim.
 **Document under review**: `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-INFRASTRUCTURE-INTEGRATED-DESIGN.md`
 **Snapshot reviewed**: sha256 `ac48092c78c390e095b07bbfb119f7b93f86293162995c8bd5dd731353dcc8ee`, 228,905 bytes, mtime `2026-09-22 02:47:12 -0500`, copied to `…/scratchpad/r2_B_sec/design_snapshot.md`.
 **Predecessor**: Lane B3's 20 findings in `notes/JUNIPER_2026-09-21_JUNIPER-ECOSYSTEM_BACKUP-DESIGN-CONSENSUS-ROUND-1-RECORD.md`.
-**Rules honoured**: read-only on the host; `duplicati.service` never touched; nothing written under `/mnt/Backups/`; no secret value printed (everything by length/class/count); no live SQLite opened; `duplicati-server --version` never run.
+**Rules honored**: read-only on the host; `duplicati.service` never touched; nothing written under `/mnt/Backups/`; no secret value printed (everything by length/class/count); no live SQLite opened; `duplicati-server --version` never run.
 
 > **The document was being edited by other lanes while I read it.** At 02:31 it was 1,882 lines / ~219 KB; at 02:46 it was 2,126 lines / 221,492 B mid-write; at 02:47 it settled at 1,882 lines / 228,905 B. §11 reveals a round 2 *and* a round 3 have already folded corrections in. Everything below is anchored to the 02:47 snapshot and cited by **heading text**; two of my intended findings (AC-12's 5.2 gate, the guard's missing `additional_report_url` unset) were closed by a concurrent lane between my first and second read, and I record them as AGREE with independent corroboration rather than claiming them.
 
@@ -2014,7 +2014,7 @@ Format: threat/actor | claim in the design | attack or gap | evidence | severity
 
 **Threat/actor**: (c) a compromised Duplicati server, or any run-script an API principal names (§7.3.1 table row 3).
 
-**Claim**: §8 preamble — *"Nothing under `/mnt/Backups/Ubuntu/` is deleted or moved by any step below, with exactly one exception, and it needs owner sign-off"*. §7.3.2 — `ReadWritePaths=/home/duplicati /mnt/Backups/Ubuntu/Dropbox/Backups` (heading "Data folder, defaults file, unit").
+**Claim**: §8 preamble — *"Nothing under `/mnt/Backups/Ubuntu/` is deleted or moved by any step below, with exactly one exception, and it needs Overtoad sign-off"*. §7.3.2 — `ReadWritePaths=/home/duplicati /mnt/Backups/Ubuntu/Dropbox/Backups` (heading "Data folder, defaults file, unit").
 
 **Gap**: `ReadWritePaths=` is set one directory level above the job's destination. The tree it opens is not just `Yamaguchi/`:
 
@@ -2126,9 +2126,9 @@ What the software actually reads:
 
 - **Update check** — `Duplicati.Library.AutoUpdater.dll` carries the template `AUTOUPDATER_{0}_SKIP_UPDATE` (with `AUTOUPDATER_{0}_URLS`, `AUTOUPDATER_{0}_CHANNEL`), i.e. `AUTOUPDATER_Duplicati_SKIP_UPDATE`. There *is* a real startup option `--disable-update-check`, a utf-16 literal in `Duplicati.Server.Implementation.dll` next to `disable-db-encryption`, `require-db-encryption-key`, `settings-encryption-key`.
 - **Usage reporting** — `Duplicati.Library.UsageReporter.dll` carries `USAGEREPORTER_{0}_LEVEL`, `DO_NOT_TRACK`, the value `none`, and the endpoint `https://usage-reporter.duplicati.com/api/v1/report`. `usage-reporter-level` in `Duplicati.Library.RestAPI.dll` sits in the **ServerSettings database-key list** (beside `encrypted-fields`, `jwt-config`, `paused-until`), i.e. it is a stored setting, not a command-line option.
-- The uppercase `DUPLICATI__` form the design generalises from is a **hand-written special**: `DUPLICATI__ALLOW_INSECURE_DATAFOLDER` is a literal in `Duplicati.Library.Common.dll`, two strings away from `--allow-insecure-datafolder`. The *generic* mapping is documented by the vendor at `/usr/lib/duplicati/run-script-example.sh` lines ~76-80: *"all Duplicati options are exposed as environment variables with the prefix `DUPLICATI__`. … the dash (-) character is … replaced with underscore (_)"*, example `$DUPLICATI__encryption_module` — **lower case**. `Duplicati.Library.Modules.Builtin.dll` emits exactly that: `DUPLICATI__backup_name` alongside the uppercase specials `DUPLICATI__EVENTNAME`, `DUPLICATI__OPERATIONNAME`, `DUPLICATI__REMOTEURL`.
+- The uppercase `DUPLICATI__` form the design generalizes from is a **hand-written special**: `DUPLICATI__ALLOW_INSECURE_DATAFOLDER` is a literal in `Duplicati.Library.Common.dll`, two strings away from `--allow-insecure-datafolder`. The *generic* mapping is documented by the vendor at `/usr/lib/duplicati/run-script-example.sh` lines ~76-80: *"all Duplicati options are exposed as environment variables with the prefix `DUPLICATI__`. … the dash (-) character is … replaced with underscore (_)"*, example `$DUPLICATI__encryption_module` — **lower case**. `Duplicati.Library.Modules.Builtin.dll` emits exactly that: `DUPLICATI__backup_name` alongside the uppercase specials `DUPLICATI__EVENTNAME`, `DUPLICATI__OPERATIONNAME`, `DUPLICATI__REMOTEURL`.
 
-And the failure is **silent**: §11 records that round 2 corrected §7.3.3's claim that 2.4.0.0 exits on an unrecognised option — *"it warns and continues"* — and AC-14 exists to grep for `Unknown option supplied`. An unread environment variable produces no such line at all, so AC-14 cannot see this class.
+And the failure is **silent**: §11 records that round 2 corrected §7.3.3's claim that 2.4.0.0 exits on an unrecognized option — *"it warns and continues"* — and AC-14 exists to grep for `Unknown option supplied`. An unread environment variable produces no such line at all, so AC-14 cannot see this class.
 
 **Consequence**: the sentence justifying the whole no-egress block is unsupported; AC-12's "the server completes AC-3 under every confinement directive the unit sets" passes with two directives inert — a vacuous pass of exactly the class AC-12 was written to catch; and if `IPAddressDeny=any` is ever removed under O-3's "a directive it cannot run under is removed and recorded", both channels come back live with nothing in the document saying so.
 
@@ -2258,7 +2258,7 @@ and move P4 item 3 (`usermod -s /usr/sbin/nologin duplicati`) into P0.5 as item 
 
 **Severity**: MEDIUM. `/var/spool/cups` is the sharp one — it is the only entry whose contents the design itself says may be a live passphrase.
 
-**Exact replacement text**: the single `InaccessiblePaths=` line given in R2B-4 above, plus in §6's CUPS sink row, change the Action cell to: *"owner: `grep -i PreserveJobFiles /etc/cups/cupsd.conf`; `sudo ls -la /var/spool/cups`. Independently, mask `/var/spool/cups` in §7.3.2 — this row identifies it as a possible cleartext-passphrase sink and the service holds `CAP_DAC_READ_SEARCH`."*
+**Exact replacement text**: the single `InaccessiblePaths=` line given in R2B-4 above, plus in §6's CUPS sink row, change the Action cell to: *"Overtoad: `grep -i PreserveJobFiles /etc/cups/cupsd.conf`; `sudo ls -la /var/spool/cups`. Independently, mask `/var/spool/cups` in §7.3.2 — this row identifies it as a possible cleartext-passphrase sink and the service holds `CAP_DAC_READ_SEARCH`."*
 
 ---
 
@@ -2326,7 +2326,7 @@ and, for the stray name:
 [[ -z "${stray}" ]] || fail "foreign entry in destination, name sanitised: $(printf '%s' "${stray##*/}" | LC_ALL=C tr -cd 'A-Za-z0-9._-' | cut -c1-64)"
 ```
 
-with the §7.5 prose changed from *"a nuisance, not a vulnerability"* to: *"Both the stray-file **name** and the job's **TargetURL** are attacker-influenced strings that would otherwise reach the job log verbatim, and a non-`file://` TargetURL can carry `auth-password` in the URL itself. The guard therefore prints a scheme, a length and a sha256 prefix for the URL, and a character-class-sanitised basename for the stray. O-13 (does `SendStdOutToLogs` store stderr verbatim, and does the override parser see it?) remains open, but the guard no longer depends on its answer."*
+with the §7.5 prose changed from *"a nuisance, not a vulnerability"* to: *"Both the stray-file **name** and the job's **TargetURL** are attacker-influenced strings that would otherwise reach the job log verbatim, and a non-`file://` TargetURL can carry `auth-password` in the URL itself. The guard therefore prints a scheme, a length and a sha256 prefix for the URL, and a character-class-sanitized basename for the stray. O-13 (does `SendStdOutToLogs` store stderr verbatim, and does the override parser see it?) remains open, but the guard no longer depends on its answer."*
 
 ---
 
@@ -2413,7 +2413,7 @@ of it, which is true of five of the six items and false of the one that closes S
 
 1. **Persisted tool-result files.** Large tool outputs are written to disk as separate files, not just into the transcript: this session alone produced `/home/pcalnon/.claude/projects/-home-…-buzzing-painting-meteor/<session>/tool-results/bd2fx0i2k.txt`. `find /home/pcalnon/.claude/projects -maxdepth 3 -type d -name tool-results | wc -l` → **67**. These are exactly where the oversized `journalctl` dumps land — *because* they were too large to inline. The checklist's transcript row does not name them.
 2. **They are inside the backup source.** The design's own note **(AC-3a)** lists `.claude/projects` among the **unfiltered** 0700 trees that the capability exists to capture. So every persisted `journalctl` capture from this arc is (a) cloud-linked *and* (b) in every T1 fileset *and* (c) in Dropbox as ciphertext. §6's row says only "cloud-linked".
-3. **The lanes' scratch trees.** `/tmp/claude-1000/-home-pcalnon-…-juniper-ml/` holds **95** per-session roots (`drwx------ pcalnon`). B3's own closing line says its scratch held "help-text captures, the extracted unit, the security-analysis output, and a copy of the archived owner prompt". Mitigating: `/tmp` is tmpfs, so a reboot clears them — that is worth *stating*, not leaving to inference.
+3. **The lanes' scratch trees.** `/tmp/claude-1000/-home-pcalnon-…-juniper-ml/` holds **95** per-session roots (`drwx------ pcalnon`). B3's own closing line says its scratch held "help-text captures, the extracted unit, the security-analysis output, and a copy of the archived Overtoad prompt". Mitigating: `/tmp` is tmpfs, so a reboot clears them — that is worth *stating*, not leaving to inference.
 4. **The ad-hoc instruments.** `util/ad-hoc/2026-09-21_env_value_equality.py`, `…_duplicati_settings_key_hash_probe.py`, `duplicati_api.py` (whose bare-secret fallback S-5a already flags) read secret files. Nothing in §6 says "an instrument that reads a secret file is itself a sink if it writes an artifact".
 
 **Secret-shaped content scan** (counts only, as required; scripts in `…/scratchpad/r2_B_sec/`):
@@ -2582,7 +2582,7 @@ All 14 blocks pass: 8 × (`bash -n` + `shellcheck`), 4 × `systemd-analyze verif
 
 ### Evidence, item by item
 
-**1 — CONFIRMED.** §7.3.3's wrapper header states: *"2.4.0.0's `CommandLineArgumentValidator.ValidateArguments` logs `"Unknown option supplied: <name>"` as a WARNING and continues; the only non-zero exits in `Server/Program.cs` are 100 (unhandled exception) and 102/103 (`--webservice-password-init`)."* AC-14 exists in the §9 table with verification `journalctl -u duplicati.service --since <ts> | grep -c 'Unknown option supplied'` = 0. The literal `Unknown option supplied: ` is present in `/usr/lib/duplicati/Duplicati.Library.Utility.dll` — **utf-16le only**, so an ASCII grep misses it — and sits in the string heap immediately beside `UnknownOption` and `OptionValidationError`, i.e. a log tag, not an exit path. Independent behavioural corroboration from the document's own evidence: on 09-20 the glued `--daemon-opts="…"` word was accepted and the server started on 8200 (§4.2, §4.3 item 9). `webservice-password-init` is confirmed present in `Duplicati.Server.Implementation.dll`.
+**1 — CONFIRMED.** §7.3.3's wrapper header states: *"2.4.0.0's `CommandLineArgumentValidator.ValidateArguments` logs `"Unknown option supplied: <name>"` as a WARNING and continues; the only non-zero exits in `Server/Program.cs` are 100 (unhandled exception) and 102/103 (`--webservice-password-init`)."* AC-14 exists in the §9 table with verification `journalctl -u duplicati.service --since <ts> | grep -c 'Unknown option supplied'` = 0. The literal `Unknown option supplied: ` is present in `/usr/lib/duplicati/Duplicati.Library.Utility.dll` — **utf-16le only**, so an ASCII grep misses it — and sits in the string heap immediately beside `UnknownOption` and `OptionValidationError`, i.e. a log tag, not an exit path. Independent behavioral corroboration from the document's own evidence: on 09-20 the glued `--daemon-opts="…"` word was accepted and the server started on 8200 (§4.2, §4.3 item 9). `webservice-password-init` is confirmed present in `Duplicati.Server.Implementation.dll`.
 
 **2 — CONFIRMED, with a caveat that matters for anyone re-running the check.** My independent scan reported `scanned 1443 readable files under /usr/lib/duplicati` — matching the document's "all 1,443 files" exactly. `DUPLICATI__DISABLE_UPDATE_CHECK` and `DUPLICATI__USAGE_REPORTER_LEVEL`: **NOT FOUND**, utf-8 and utf-16le. The negative half is true.
 
@@ -2599,7 +2599,7 @@ The positive half is true but **the document's own cited instrument cannot show 
 - The direct-member listing has 61 entries of which 16 are nested groups; `name_to_handle_at` is a direct member and `open_by_handle_at` appears nowhere directly — so a direct listing genuinely cannot settle it, as the comment says.
 - The predicted `systemd-analyze security` row exists verbatim at the predicted weight: `✗ SystemCallFilter=~@privileged  …(e.g. chown is allowed)  0.2`.
 
-**4 — CONFIRMED (mechanism); line numbers unverified.** From `Duplicati/CommandLine/ServerUtil/Connection.cs` at tag `v2.4.0.0_stable_2026-09-03`: the signin-token-from-database branch is guarded by `if (string.IsNullOrWhiteSpace(settings.Password))`, so supplying `--password` **skips** it — `--password` pre-empts the DB branch, exactly as round 2 corrected. `opts["settings-encryption-key"] = settings.Key.Key;` sits inside that branch and is passed to `GetDatabaseConnection`, confirming that route needs the settings key. `Utility.ReadSecretFromConsole("Enter server password: ")` follows. `ReadSecretFromConsole` in `Duplicati/Library/Utility/Utility.cs` uses `Console.ReadKey(true)` in its loop. The exception text `Cannot read keys when either application does not have a console or when console input has been redirected` is present in the installed `System.Console.dll` — so the throw-on-redirected-stdin claim is the runtime's own behaviour, not an inference.
+**4 — CONFIRMED (mechanism); line numbers unverified.** From `Duplicati/CommandLine/ServerUtil/Connection.cs` at tag `v2.4.0.0_stable_2026-09-03`: the signin-token-from-database branch is guarded by `if (string.IsNullOrWhiteSpace(settings.Password))`, so supplying `--password` **skips** it — `--password` pre-empts the DB branch, exactly as round 2 corrected. `opts["settings-encryption-key"] = settings.Key.Key;` sits inside that branch and is passed to `GetDatabaseConnection`, confirming that route needs the settings key. `Utility.ReadSecretFromConsole("Enter server password: ")` follows. `ReadSecretFromConsole` in `Duplicati/Library/Utility/Utility.cs` uses `Console.ReadKey(true)` in its loop. The exception text `Cannot read keys when either application does not have a console or when console input has been redirected` is present in the installed `System.Console.dll` — so the throw-on-redirected-stdin claim is the runtime's own behavior, not an inference.
 
 Offline corroboration from the installed `Duplicati.CommandLine.ServerUtil.Implementation.dll` string heap, in order: `…auth/signin` → `No database found in ` → `Failed to obtain a signin token: ` → `Enter server password: ` → `Password is required`.
 
@@ -2638,7 +2638,7 @@ The document's first quote is verbatim from this sentence. ✓ The second quote 
 
 `/etc/duplicati/env` occurs **exactly once** in the whole document — in the paragraph that mandates it.
 
-**10 — CONFIRMED on every sub-claim.** `_keep_op` and `_keep_url` are assigned on the two lines immediately **before** the loop; the loop then blanket-unsets every `DUPLICATI__*` name read from `env` — a keep-list over that namespace, not a denylist. The `TargetURL` mismatch branch prints `scheme='…' length=… sha256-8=…`, never the URL. The stray filename is `printf '%s' "${stray##*/}" | LC_ALL=C tr -cd 'A-Za-z0-9._-' | cut -c1-64`. `bash -n` and `shellcheck` both PASS (block at doc line 1269), and the landed `util/yamaguchi-pre-backup-guard.bash` is byte-identical. Worth noting in its favour: `set -euo pipefail` + `trap 'exit 5' ERR` means a malformed env name reaching `unset` fails **closed** (exit 5 aborts the backup) — the correct direction for a `--run-script-before-required` hook.
+**10 — CONFIRMED on every sub-claim.** `_keep_op` and `_keep_url` are assigned on the two lines immediately **before** the loop; the loop then blanket-unsets every `DUPLICATI__*` name read from `env` — a keep-list over that namespace, not a denylist. The `TargetURL` mismatch branch prints `scheme='…' length=… sha256-8=…`, never the URL. The stray filename is `printf '%s' "${stray##*/}" | LC_ALL=C tr -cd 'A-Za-z0-9._-' | cut -c1-64`. `bash -n` and `shellcheck` both PASS (block at doc line 1269), and the landed `util/yamaguchi-pre-backup-guard.bash` is byte-identical. Worth noting in its favor: `set -euo pipefail` + `trap 'exit 5' ERR` means a malformed env name reaching `unset` fails **closed** (exit 5 aborts the backup) — the correct direction for a `--run-script-before-required` hook.
 
 **11 — CONFIRMED.** The §7.3.1 crossings table has exactly six data rows, and row 5 is `**$CREDENTIALS_DIRECTORY/settings-key → any run-script → the job passphrase**`, marked *"**NOT closed as shipped.**"* The prose header reads "the six crossings between them" — count agrees.
 
@@ -2732,7 +2732,7 @@ Replace → ``**Round 3** (one agent, briefed on round 2's corrections) is a con
 
 **D14 — the probe timeout.** `timeout -k 10 90` vs "The 45 s timeout ends the probe server". `90` is what runs; fix the prose (or the code, deliberately).
 
-**D15 — §8 does not point at §5.5's gate behaviours.** Add to P0 step 6, after "Two traps": ``and a third: `duplicati-database-tool` does **not** apply the 0700 data-folder gate (§5.5), so a clean run here is **no** evidence that the copy's folder is acceptable to the server — step 8's `install -d -m 0700` is what makes it so.`` And to step 3's server-probe paragraph: ``If `duplicati-server-util` is used at any point, note that its gate refusal is completely silent — exit 1, zero bytes on stdout *and* stderr (§5.5).``
+**D15 — §8 does not point at §5.5's gate behaviors.** Add to P0 step 6, after "Two traps": ``and a third: `duplicati-database-tool` does **not** apply the 0700 data-folder gate (§5.5), so a clean run here is **no** evidence that the copy's folder is acceptable to the server — step 8's `install -d -m 0700` is what makes it so.`` And to step 3's server-probe paragraph: ``If `duplicati-server-util` is used at any point, note that its gate refusal is completely silent — exit 1, zero bytes on stdout *and* stderr (§5.5).``
 
 ---
 
@@ -2765,13 +2765,13 @@ The **byte-for-byte diff** of all 14 blocks against the landed copies is the che
 
 The **cross-reference sweep** over-reported at first: 68 raw hits, of which 51 were external `YAM §` / `PLAN §` / handoff `§` references my first alias filter did not catch, and 6 were `note 1`–`note 6` resolving to a numbered list rather than a `**(x)**` label. Refining to "internal section refs with no alias in the prefix" left two — one malformed (§4.3.9) and one genuinely alias-less (§8.21.5). The `AC`/`D`/`R`/`S`/step families needed no refinement: all five resolved cleanly on the first pass, which is a real positive result given that P0 was renumbered twice.
 
-Where an instrument was **not** available I have said so rather than inferring: the two gate behaviours (item 5) rest on shipped literals plus the changelog, not on execution.
+Where an instrument was **not** available I have said so rather than inferring: the two gate behaviors (item 5) rest on shipped literals plus the changelog, not on execution.
 
 ---
 
 ## 6. What I could not determine
 
-1. **The two gate behaviours in §5.5 (item 5) were not re-executed.** `duplicati-server-util` defaults to a live-server connection and `duplicati-database-tool`'s behaviour needs a data folder to run against; the brief bars server runs. Offline corroboration is consistent but is not a measurement. Round 2's own measurement stands unchallenged, not confirmed.
+1. **The two gate behaviors in §5.5 (item 5) were not re-executed.** `duplicati-server-util` defaults to a live-server connection and `duplicati-database-tool`'s behavior needs a data folder to run against; the brief bars server runs. Offline corroboration is consistent but is not a measurement. Round 2's own measurement stands unchallenged, not confirmed.
 2. **The source line numbers** cited in §7.3.6 (`Connection.cs:250-262`, `:304-305`) and §7.3.6's `Utility.cs:2167`. The mechanisms are confirmed from the v2.4.0.0 source; the numbers did not match the file I fetched (≈181-217, ≈236-237, ≈2220), but markdown conversion can shift them, so I will not call them wrong.
 3. **Whether `AUTOUPDATER_Duplicati_SKIP_UPDATE` is read at the right moment** for a systemd-launched server. I confirmed the name; I did not trace the call site.
 4. **O-12 in full** — whether 2.4.0.0 actually runs under the §7.3.2 confinement set. Untested, and the document says so and gives the trial procedure.

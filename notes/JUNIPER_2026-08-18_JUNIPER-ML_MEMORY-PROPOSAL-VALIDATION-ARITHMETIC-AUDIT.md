@@ -45,7 +45,7 @@ none was copied from a proposal and checked for plausibility. Reproduction comma
 
 | Verdict | Meaning |
 |---------|---------|
-| **CRITICAL** | The claimed saving is not mechanically real, or the arithmetic is wrong in a way that changes what the owner should do. |
+| **CRITICAL** | The claimed saving is not mechanically real, or the arithmetic is wrong in a way that changes what the Overtoad should do. |
 | **MAJOR** | A materially wrong number, or a phase that cannot ship as written. |
 | **MINOR** | An error too small to change a decision, but real. |
 | **CONFIRMED** | I recomputed it independently and it is correct. Reported because a validation that only reports faults is not a validation. |
@@ -121,7 +121,7 @@ final `%` column so that column is comparable across all four.
 | Modal session | 43,768–52,950 (−76% to −71%) | 55,394 (−69.7%) | 30,459 (−83.3%) | 182,476 (0%) |
 | **Worst-case session** | 176,025 | 180,895 | **30,459** | 182,476 |
 | Worst-case Δ | **−3.5%** | **−0.9%** | **−83.3%** | 0.0% |
-| Expected value | not modelled | 59,687 (−67.3%) | 30,459 (−83.3%) | n/a |
+| Expected value | not modeled | 59,687 (−67.3%) | 30,459 (−83.3%) | n/a |
 | **% of 200k window, incl. `MEMORY.md`** | **6.8%** | **6.0%** | **6.3%** | **25.3%** |
 | Confidence in my recomputation | High | High | High | High |
 | Confidence the *saving is delivered* | **Medium** | **Medium** | **High** | High (of a zero saving) |
@@ -142,7 +142,7 @@ Supplementary rows:
    6-point spread the headlines suggest, and it reverses the impression that A's −87.9% beats B's
    −84.6%. See [AV-X-1](#av-x-1-critical--the-published-headline-percentages-are-not-comparable-and-normalizing-them-changes-the-apparent-ranking).
 
-2. **Measured as a share of the context window, the three reorganisation proposals are effectively
+2. **Measured as a share of the context window, the three reorganization proposals are effectively
    tied**: 6.0%, 6.3%, 6.8%. The gap between the best and worst of them is **0.8 percentage points
    of a 200k window (~1,600 tokens)**. The eager column should therefore *not* be the deciding input.
 
@@ -218,7 +218,7 @@ Two checks A does not show, both of which it survives:
 
 - **Basis invariance.** On my ancestors-included baseline the headroom is
   `182,476 − 34,586 = 147,890` — *identical*, because the ancestors are constant on both sides. The
-  crossover is not an artefact of A's narrower denominator.
+  crossover is not an artifact of A's narrower denominator.
 - **The average is the reference-skill average, but the shipped inventory is 14.** Using the true
   14-skill average (`130,650 / 14 = 9,332`), `N* = 147,890 / 9,332 = 15.85` — still above 14. The
   conclusion holds.
@@ -319,7 +319,7 @@ Three reasons the recent rate is the right planning basis, not the blended one:
 
 1. **Entry size is rising monotonically** — 134.4 → 234.8 B, +75%. A blended average of a rising
    series is a lower bound on the next value by construction.
-2. **Estimator 4 is a floor, not a centre.** It counts only bytes arriving as *new* entries. Entries
+2. **Estimator 4 is a floor, not a center.** It counts only bytes arriving as *new* entries. Entries
    are also edited in place and grow: topic files behind the twenty **oldest** index entries have
    mtimes as recent as **2026-08-15**. That growth is invisible to every estimator here and can only
    push the horizon earlier.
@@ -640,7 +640,7 @@ aggregate. 0.009%.
 ### AV-B-M2 (MINOR) — the eager subtotal mixes units
 
 182,682 = 168,317 chars + 14,365 **bytes**. All-character is 182,476. B's §0.1 declares byte figures
-will be labelled; §5.2's column header says "(chars)". 0.11% effect.
+will be labeled; §5.2's column header says "(chars)". 0.11% effect.
 
 ### AV-B-M3 (MINOR) — two counts about the test suite are off
 
@@ -655,7 +655,7 @@ B's point — the block is stale — is correct; the magnitude is 54-of-88, not 
 ### AV-B-M4 (MINOR) — the §1 genre table leaves 1,581 chars unaccounted
 
 `104,488 + 48,412 + 13,836 = 166,736` against a 168,317-char file (shares 62/29/8 = 99%). The residue
-is exactly B's own §5.1 net reduction, so it is coherent — but the table is labelled "Bytes" while its
+is exactly B's own §5.1 net reduction, so it is coherent — but the table is labeled "Bytes" while its
 shares are computed against a character denominator.
 
 ### AV-B-M5 (MINOR) — §11's `MEMORY.md` figures use the superseded cap
@@ -725,7 +725,7 @@ C's month-boundary sizes reproduce from git exactly (`git rev-list -1 --first-pa
 (170,137 − 16,300) / 2,000 = 76.9 d   ; / 2,909 = 52.9 d   -> "77 / 53"   ✔
 ```
 
-### AV-C-C4 (CONFIRMED) — C is the only proposal that gets BASE's unit labelling exactly right
+### AV-C-C4 (CONFIRMED) — C is the only proposal that gets BASE's unit labeling exactly right
 
 C §1.1: "`wc` reports 1,115 lines / 168,317 characters / 170,137 bytes … the baseline document's
 *headline* figure (170,137) is bytes; its *per-section* table (99,304 / 20,469 / 16,101 / 4,617) is
@@ -977,7 +977,7 @@ denominator. And once the two unchangeable ancestor files (14,159 chars) and the
 
 **Consequence for the decision.** The eager column cannot separate these three proposals; it is
 effectively a tie. What separates them is the **worst case** (C −83.3%, A −3.5%, B −0.9%), the
-**variance** (C zero, A and B session-shaped), and the **compaction behaviour** (MECH §4c-bis: A's and
+**variance** (C zero, A and B session-shaped), and the **compaction behavior** (MECH §4c-bis: A's and
 B's lazy content is lost at a compaction boundary; C's residual is re-injected from disk). The final
 plan should be argued on those axes and should present one normalized table, not four headlines.
 
@@ -1210,7 +1210,7 @@ Stated explicitly so none of it is mistaken for a pass.
 | 2 | **MECH §8c hypothesis H-a vs H-b.** Requires starting a session from a worktree with a divergent main-checkout `AGENTS.md`. Read-only mandate; not attempted. |
 | 3 | **The compression estimates.** A's 145,675 → 112,000 (−23.1%), C's 38,650-char coverage split, and every "After" column in every proposal are *plans*. I verified they are arithmetically consistent and that A's break-even is 18.7%; I cannot verify that the prose can actually be written that short without loss. |
 | 4 | **B's Tier-1/Tier-2 relocation sizes** (104,488 / 48,412) and its component attribution of the 88,971 `### Utilities` + `### Tests` chars. B's `docs/REFERENCE.md`-independent method is reproducible in principle from §13.2 but was not re-run here; the totals are consistent with the measured section sizes. |
-| 5 | **B's collision-reduction model** (Herfindahl-style pair sharing, 100% → 46.5%) and A's equivalent (1.00 → ≈0.17). Both rest on domain classifiers whose regex boundaries are judgements. Out of scope for an arithmetic audit; flagged for validator 3. |
+| 5 | **B's collision-reduction model** (Herfindahl-style pair sharing, 100% → 46.5%) and A's equivalent (1.00 → ≈0.17). Both rest on domain classifiers whose regex boundaries are judgments. Out of scope for an arithmetic audit; flagged for validator 3. |
 | 6 | **`eR()` = 4 or 3 chars/token.** MECH §8 lists it as unverified; `/context` would settle it and is TUI-only. |
 | 7 | **The eight sibling repos' ruleset state.** I confirmed `Sequence Safety` is required on `pcalnon/juniper-ml` live; the fleet-wide claim rests on `e209b74`'s commit message, which I did not independently re-query per repo. |
 | 8 | **`MEMORY.md` in-place edit growth.** Topic files behind the oldest index entries have August mtimes, proving entries are edited after creation, but the byte volume of that editing is not recoverable from the filesystem. It can only shorten the horizon. |

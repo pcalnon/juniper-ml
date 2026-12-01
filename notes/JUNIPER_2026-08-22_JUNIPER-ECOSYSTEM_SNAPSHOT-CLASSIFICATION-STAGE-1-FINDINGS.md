@@ -89,7 +89,7 @@ formatting or data issues affecting the *fails to load* snapshots".
 | `load` | **35 files/s → ~14 min** for the archive | category 1, authoritatively |
 | `train` | **not implemented** (handoff item 3) | categories 2 vs 3 |
 
-**Two axes, not one.** The owner's five categories (§2.4 of the handoff) are not a
+**Two axes, not one.** The Overtoad's five categories (§2.4 of the handoff) are not a
 partition, and the order they are listed in is not a first-match-wins precedence — read
 that way, **category 5 is unreachable**, because every attributed snapshot with hidden
 units is caught by category 4 first and every attributed one without them by 2 or 3. So
@@ -102,7 +102,7 @@ the tool emits:
   `has_hidden`.
 
 This is a **resolved ambiguity, not a reading of the source text**, and it is the one
-design decision in this work that is the owner's to overturn. `CATEGORY_PRECEDENCE` in
+design decision in this work that is the Overtoad's to overturn. `CATEGORY_PRECEDENCE` in
 the module is the single place that encodes it. Health questions must be asked with
 `--health`, never `--category`.
 
@@ -215,7 +215,7 @@ In every case `weights.shape == (input_size + len(hidden_units), 3)` and
 - **D-E made a real regression visible, not a new one.** Before cascor#551/#553 these
   loaded with an ERROR line and a `Successfully loaded network` after it — the network
   silently had the wrong `output_size` attribute while its tensors were right. Fail-closed
-  is the correct behaviour; the cohort simply moved from *silently wrong* to *loudly
+  is the correct behavior; the cohort simply moved from *silently wrong* to *loudly
   refused*.
 - **Two candidate fixes, and they are not alternatives:**
   - *Writer (root)*: keep `network.config` in sync on resize, or stop writing
@@ -240,7 +240,7 @@ In every case `weights.shape == (input_size + len(hidden_units), 3)` and
 > every one of them the tensors do agree, which is itself independent confirmation of the
 > root cause.
 >
-> Generalisable: before shipping a fix that reconciles source A against source B, ask what
+> Generalizable: before shipping a fix that reconciles source A against source B, ask what
 > error state existed *because* they could disagree, and whether the fix makes it
 > unreachable.
 
@@ -322,7 +322,7 @@ bug at unit index 1; the *structural* conclusion does not depend on which it was
   files.
 - **The 265 are the strongest retention-deletion candidates in the archive** (§6.4): they
   are unloadable, unrecoverable, and their loss is already established. That is the
-  owner's call, not this document's.
+  Overtoad's call, not this document's.
 - **`allow_invalid=True` does not reach them.** `load_network` returns at the format gate
   (`:986`) before `_create_network_from_file`, and `allow_invalid` is only consulted at
   `_check_integrity` afterwards. So the D-E forensic hatch covers §4's cohort but **not**
@@ -354,9 +354,9 @@ So the load fails on strict keyword matching. **The snapshot is fine; the loader
 express "this file predates a field I dropped".**
 
 > ⚠ A tempting wrong reading, checked and discarded: all 14 also carry
-> `activation_function_name = 'Tanh()'` — parenthesised, unlike the archive's usual
+> `activation_function_name = 'Tanh()'` — parenthesized, unlike the archive's usual
 > `'Tanh'` — which looks like an obvious stringification bug. It is not the cause. **126
-> files carry the parenthesised name and 112 of them load fine.** The correlation is real
+> files carry the parenthesized name and 112 of them load fine.** The correlation is real
 > and the causation is not; only running the loader and reading the exception separated
 > them.
 
@@ -381,7 +381,7 @@ Two details the implementation had to get right, neither obvious from this secti
   silently, which is worse than the `TypeError` it fixes. If `__init__` ever reports
   `**kwargs` (a decorator without `functools.wraps` is enough), every name is legal and the
   allowlist would be `{args, kwargs}` — stripping the entire config. That case now skips
-  filtering; an uninspectable constructor falls back to prior behaviour.
+  filtering; an uninspectable constructor falls back to prior behavior.
 
 ---
 
@@ -428,7 +428,7 @@ second defect the guard exposed — the helper's own debug log f-stringed `patie
 unconditionally, so an absent counter raised `AttributeError` and a perfectly good snapshot
 reported as `SNAPSHOT_CORRUPT`. Found by independent multi-agent review, not by #565's own
 suite, which exercised only the one field that helper already guarded. The second half is the
-generalisable one: a fabricated default is **indistinguishable from a real measurement**, so a
+generalizable one: a fabricated default is **indistinguishable from a real measurement**, so a
 reader cannot tell "training never improved" from "nobody wrote this down". That is exactly
 the reading that would have justified deleting 27,005 real models.
 
@@ -478,7 +478,7 @@ Vacuous-pass class; fix is to move the guard to the end of the file.
 
 **Not settled, and deliberately not started:**
 
-- **Item 2, the inference pass.** The owner's design (score every 2-in/2-out cascor
+- **Item 2, the inference pass.** The Overtoad's design (score every 2-in/2-out cascor
   dataset, pick the largest above-chance margin) is sound and unblocked by this work, but
   needs the dataset roster enumerated first.
 - **Item 3, the training probe.** The expensive step. `--stage train` refuses rather than
@@ -488,12 +488,12 @@ Vacuous-pass class; fix is to move the guard to the end of the file.
   under study.
 - **Items 4–6** (backfill, retention, the inert-metadata writer fix).
 
-**Owner decisions — ANSWERED 2026-08-22:**
+**The Overtoad decisions — ANSWERED 2026-08-22:**
 
 1. **Two-axis reading of §2.4 — RATIFIED.** `CATEGORY_PRECEDENCE` stands as the encoding.
 2. **The §4 loader-side recovery SHIPS** — juniper-cascor#560, narrowed to require tensor
    corroboration (see the ⚠ in §4.4). 239/239 recovered.
-3. **The §6 fix was PRIORITISED** and shipped first — juniper-cascor#559. 14/14 recovered.
+3. **The §6 fix was PRIORITIZED** and shipped first — juniper-cascor#559. 14/14 recovered.
 4. **B's retention standing (§6.4) remains open.** Their loss is now established rather
    than suspected, which is the input that decision was waiting on.
 

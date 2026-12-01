@@ -258,7 +258,7 @@ class _RekeyRun(unittest.TestCase):
 
     def make_db(self, connection_string: bool = False, orphan_target: bool = False, orphan_option: bool = False, orphan_source: bool = False) -> None:
         con = sqlite3.connect(self.db)
-        con.executescript('CREATE TABLE "Option" ("BackupID" INTEGER, "Filter" TEXT, "Name" TEXT, "Value" TEXT);' 'CREATE TABLE "Backup" ("ID" INTEGER, "Name" TEXT, "TargetURL" TEXT, "DBPath" TEXT);' 'CREATE TABLE "Source" ("BackupID" INTEGER, "Path" TEXT);' 'CREATE TABLE "ConnectionString" ("ID" INTEGER, "BaseUrl" TEXT);' 'CREATE TABLE "BackupTargetUrl" ("ID" INTEGER, "BackupID" INTEGER, "TargetURL" TEXT);')
+        con.executescript('CREATE TABLE "Option" ("BackupID" INTEGER, "Filter" TEXT, "Name" TEXT, "Value" TEXT);CREATE TABLE "Backup" ("ID" INTEGER, "Name" TEXT, "TargetURL" TEXT, "DBPath" TEXT);CREATE TABLE "Source" ("BackupID" INTEGER, "Path" TEXT);CREATE TABLE "ConnectionString" ("ID" INTEGER, "BaseUrl" TEXT);CREATE TABLE "BackupTargetUrl" ("ID" INTEGER, "BackupID" INTEGER, "TargetURL" TEXT);')
         con.execute("INSERT INTO \"Option\" VALUES (-2, '', ?, ?)", ("encrypted-fields", "True"))
         con.execute("INSERT INTO \"Option\" VALUES (-2, '', ?, ?)", ("pbkdf-config", blob(OLD, "pbkdf")))
         con.execute("INSERT INTO \"Option\" VALUES (-1, '', ?, ?)", ("passphrase", blob(OLD, "anybackup")))  # ANY_BACKUP_ID: rewritten, not an orphan
@@ -662,6 +662,20 @@ class DryRunHermetic(unittest.TestCase):
         r = subprocess.run(["bash", str(REKEY)], env=env, capture_output=True, text=True, check=False)
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertIn("honoured under --dry-run only", r.stderr)
+
+
+class VacuumTempStore(unittest.TestCase):
+    """1.4.0: step 9's `sudo -u duplicati` carries no TMPDIR, so the VACUUM's temporary copy of the database
+    must stay in memory -- set BEFORE the VACUUM in the same heredoc -- rather than land in the system temp directory once it
+    outgrows the ~2 MB page cache. Static: SQLite unlinks that file at once, so only strace or inotify sees it,
+    and only for a database larger than the cache (Phase D's lane B measured both)."""
+
+    def test_the_vacuum_heredoc_sets_temp_store_memory_before_vacuum(self):
+        text = REKEY.read_text(encoding="utf-8")
+        start = text.index("sudo -u duplicati -- python3 - \"${DB}\" <<'PY'")
+        block = text[start : text.index("\nPY\n", start)]
+        self.assertIn('con.execute("PRAGMA temp_store=MEMORY")', block)
+        self.assertLess(block.index("PRAGMA temp_store=MEMORY"), block.index('con.execute("VACUUM")'))
 
 
 if __name__ == "__main__":

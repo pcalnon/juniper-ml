@@ -37,7 +37,7 @@ Fleet scan: **INERT 9 / LOAD-BEARING 0 / probe failures 0.**
 
 ## 1. The mechanism — why §3c's puzzle had a configuration answer
 
-§3c established *that* dependabot's behaviour changed on 2026-08-10 but could not establish
+§3c established *that* dependabot's behavior changed on 2026-08-10 but could not establish
 *why*, recording: *"the ruleset's `creation` rule and `~DEFAULT_BRANCH` scoping are unchanged
 since at least 2026-08-12."* That is accurate — **and the change was on 08-10, one day
 outside the interval examined.**

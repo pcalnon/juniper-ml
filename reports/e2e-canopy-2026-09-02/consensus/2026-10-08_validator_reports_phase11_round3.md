@@ -59,7 +59,7 @@ Names used below:
      - Rating lead (L:10759): "**Rating: P1 if a shipped CHANGELOG promise counts as documented, else P2**, the owner's question that F-CANOPY-065 already carries".
      - Against these, the Matrix (L:10982-10984) says "F-CANOPY-068 only if a CHANGELOG's description of an internal mechanism does … F-CANOPY-065 alone, 6 and 17", and the Unresolved bullet (L:10922-10925) says the same.
    - **Evidence:** Take the Matrix's own 6/17 ruling: shipped CHANGELOG promises of what a user sees count, and descriptions of internal mechanisms do not. The header's condition is then met, so the header reads P1, while the Matrix counts F-068 P2. The Rating bullet now also says both that F-068 rests on "the owner's question that F-CANOPY-065 already carries" and that "a ruling for F-CANOPY-065 does not by itself settle it". A related gap predates round 2: F-065's header (L:10086) still says "a shipped CHANGELOG promise", narrower than its own Severity bullet (L:10130-10133), which Phase 11 now quotes.
-   - **Fix:** In the header, the Summary and the Rating lead, write "P1 if a CHANGELOG's description of an internal mechanism counts as documented behaviour (the owner's question, second limb), else P2", and drop "that F-CANOPY-065 already carries". Make F-065's header read "a shipped CHANGELOG or design-plan promise".
+   - **Fix:** In the header, the Summary and the Rating lead, write "P1 if a CHANGELOG's description of an internal mechanism counts as documented behavior (the owner's question, second limb), else P2", and drop "that F-CANOPY-065 already carries". Make F-065's header read "a shipped CHANGELOG or design-plan promise".
    - **Changes a number, disposition or action?** Disposition: yes, the condition F-068's rating is stated to depend on. Number: no; the triage still reads P1.
 
 2. **MINOR. The counts per ruling assume limb 1 cannot reach F-CANOPY-057, which the ledger never checked.**
@@ -150,14 +150,14 @@ Names used below:
      - The Summary (`:10569`): "Filed: F-CANOPY-068 (P1 if a shipped CHANGELOG promise counts as documented, else P2; OPEN)".
      - The Rating bullet's lead (`:10759-10760`): "the owner's question that F-CANOPY-065 already carries". The bullet's own new sentence (`:10764-10766`) denies this: "a ruling for F-CANOPY-065 does not by itself settle it".
    - **Evidence:**
-     - The ledger itself calls F-068's CHANGELOG text a shipped promise: "canopy's CHANGELOG makes the promise to its readers" (`:10723-10724`) and "canopy's shipped CHANGELOG promises the behaviour" (`:10761`).
+     - The ledger itself calls F-068's CHANGELOG text a shipped promise: "canopy's CHANGELOG makes the promise to its readers" (`:10723-10724`) and "canopy's shipped CHANGELOG promises the behavior" (`:10761`).
      - Limb 1 as put to the owner (`:10922`) is not limited to promises of something a user sees.
      - So take a ruling that CHANGELOG promises count but descriptions of internal mechanisms do not. F-068's header makes it P1, giving 7 open P1 and 16 open P2. The Matrix's "F-CANOPY-065 alone" makes it P2, giving 6 and 17.
      - F-065's header is also narrower than the "CHANGELOG or design-plan" the Matrix quotes. That mismatch predates round 2.
      - The round-1 record (`:10884-10885`) still says "the owner's question F-CANOPY-065 already carries". It is history, but it now reads as current.
    - **Fix:**
-     - In "Unresolved" and the Matrix, limit limb 1 to promises of user-visible behaviour.
-     - Restate F-068's header, the Summary and the Rating lead as the second limb: "P1 if a shipped CHANGELOG's description of an internal mechanism counts as documented behaviour, else P2". Drop "that F-CANOPY-065 already carries".
+     - In "Unresolved" and the Matrix, limit limb 1 to promises of user-visible behavior.
+     - Restate F-068's header, the Summary and the Rating lead as the second limb: "P1 if a shipped CHANGELOG's description of an internal mechanism counts as documented behavior, else P2". Drop "that F-CANOPY-065 already carries".
      - Align F-065's header with its Severity bullet.
      - Note in the round-1 bullet that round 2 split the question.
    - **Changes a number, disposition or action?** Yes. Under one ruling it changes F-068's rating and the counts, and it changes the question as put to the owner.

@@ -7,12 +7,12 @@
 
 - **Axis 2 RUN**, no knee (§3 RESULT).
 - **Axis 3 RUN** (§4.2): it separates 2 → 3 → 4 spirals. The seed probe (§4.3) shows 5 does
-  rank below 4 on most dataset seeds. Seed spread dominates the gap between neighbours, so
+  rank below 4 on most dataset seeds. Seed spread dominates the gap between neighbors, so
   **one seed cannot order adjacent counts**.
-- **Axis 1 BLOCKED on its instrument** (§2 note). The owner ruled 2026-09-24 to publish
+- **Axis 1 BLOCKED on its instrument** (§2 note). The Overtoad ruled 2026-09-24 to publish
   `epochs_completed` from cascor.
 
-*Superseded status line (2026-09-12): "SPEC. Axis 3's calibration is DONE … Axis 2 needs an owner
+*Superseded status line (2026-09-12): "SPEC. Axis 3's calibration is DONE … Axis 2 needs an Overtoad
 decision … Axis 1 is specifiable now."*
 **⚠ §1 carries a CORRECTION to a claim that shipped wrong in `juniper-ml#1927`** — read it before quoting which generator the experiment path uses.
 **License**: MIT License
@@ -21,14 +21,14 @@ decision … Axis 1 is specifiable now."*
 
 ## 0. What this document is
 
-Owner decision **D4** of
+The Overtoad decision **D4** of
 [`JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-SIX-OWNER-DECISIONS-RULED.md`](JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-SIX-OWNER-DECISIONS-RULED.md),
 turned into a specification.
 
 PF-2 as written varies `dataset.params.n_points_per_spiral` over `[250, 500, 1000, 2000]` and
 **measures an invariant**: `step_count` is identical at 250 and 2000 at every epoch budget
-(450 / 890 / 1770), and `step_sum` at 2000 is 6–8% *lower* — inside noise. The owner ruled:
-retarget at the candidate phase, and add a wide wall-time characterisation plus a spiral-count
+(450 / 890 / 1770), and `step_sum` at 2000 is 6–8% *lower* — inside noise. The Overtoad ruled:
+retarget at the candidate phase, and add a wide wall-time characterization plus a spiral-count
 axis.
 
 This document states the three axes, **what was found when each was checked against the real
@@ -68,14 +68,14 @@ loses the message.
 > full juniper-data param set (`sizing_mode`, `val_percent`, `algorithm`, `radius` — none of
 > which cascor's in-process generator emits).
 >
-> **Therefore the owner's requested 250 → 500,000 range is NOT reachable on the suite path**, and
+> **Therefore the Overtoad's requested 250 → 500,000 range is NOT reachable on the suite path**, and
 > axis 2 must either cap at 10,000 (still a 40× range, 5× wider than the inert 8× that was
 > tested), raise `MAX_POINTS` in juniper-data as its own decision, or run outside the suite
 > harness.
 >
 > ## ⚠ SECOND CORRECTION 2026-09-23 — the suite path does not reach 10,000 either; it stops at 5,882
 >
-> The paragraph above, and the owner menu built from it (D4, ruled 2026-09-22 as "10,000 now"),
+> The paragraph above, and the Overtoad menu built from it (D4, ruled 2026-09-22 as "10,000 now"),
 > treat `MAX_POINTS` as the ceiling on the **request**. It is the ceiling on the **total rows per
 > spiral**. juniper-data's additive sizing (`juniper_data/core/split.py`) treats
 > `n_points_per_spiral` as the TRAIN count, adds the val and test partitions on top, and
@@ -106,22 +106,22 @@ loses the message.
 > document means total rows, not a request.
 >
 > **How the error was made**, because the shape recurs: the 2026-09-10 probe note correctly
-> records that *`POST /v1/training/start` materialises the in-process spiral generator*. That is
+> records that *`POST /v1/training/start` materializes the in-process spiral generator*. That is
 > true of **that route**, which the listener probes used directly. The experiment driver stages
 > its dataset differently, and `auto_start_data_service: false` was read as "no juniper-data
 > involved" when it only means the launcher does not *start* the service. A correct reading of one
-> path, generalised to another — and it stood until run evidence contradicted it.
+> path, generalized to another — and it stood until run evidence contradicted it.
 
 **Consequences for this spec (as originally written — see the correction above):**
 
-- ~~The owner's requested **250 → 500,000** points-per-spiral range is reachable **only on the
+- ~~The Overtoad's requested **250 → 500,000** points-per-spiral range is reachable **only on the
   in-process path** — it is 50× past juniper-data's cap. `spiral-smoke.yaml` sets
   `auto_start_data_service: false` and `dataset.generator: spiral`, so the perf suites already
   take that path today.~~
-- **This makes axis 2 a characterisation of cascor's compute, not of the juniper-data pipeline.**
+- **This makes axis 2 a characterization of cascor's compute, not of the juniper-data pipeline.**
   The two generators are separate implementations. That is the right target for a wall-time
   question, but the resulting numbers must not be quoted as juniper-data figures.
-- The owner's expectation that the spiral axis is *"certainly ≤ 10 and probably ≤ 6"* matches
+- The Overtoad's expectation that the spiral axis is *"certainly ≤ 10 and probably ≤ 6"* matches
   `MAX_SPIRALS = 10` exactly. Above 10 the in-process path would still run while juniper-data
   would refuse — a divergence worth **not** exercising.
 
@@ -188,11 +188,11 @@ runs at full length under the smoke base (`ml#1069`: the base caps `max_epochs` 
 
 ---
 
-## 3. Axis 2 — wall-time characterisation over a wide dataset range
+## 3. Axis 2 — wall-time characterization over a wide dataset range
 
 **Key**: `dataset.params.n_points_per_spiral`, **250 → 500,000**, in-process path only (§1).
 
-This is a characterisation run, not a comparison: the question is the *shape* of wall time against
+This is a characterization run, not a comparison: the question is the *shape* of wall time against
 dataset size, and **where it stops being viable**. Two design consequences:
 
 - **`continue_on_failure: true` and a raised `max_wall_seconds`.** The base sets
@@ -227,9 +227,9 @@ committed, exactly as PF-1 reached 4000 epochs by probing 500 / 2000 / 5000.
 >
 > - **Wall time is flat**: ×1.01 across the 23× range. It is dominated by stack bring-up, data
 >   staging, collection and plots, not by the dataset.
-> - **Training compute grows ×1.31.** The log-log slope between neighbouring sizes stays between
+> - **Training compute grows ×1.31.** The log-log slope between neighboring sizes stays between
 >   −0.15 and 0.31: strongly sublinear, **with no knee**.
-> - **Under the owner's D4 ruling** ("in-process later, only if the curve shows a knee"), **the
+> - **Under the Overtoad's D4 ruling** ("in-process later, only if the curve shows a knee"), **the
 >   in-process follow-up does not fire.**
 > - **Scope:** `spiral-smoke`'s budgets. That means 2 hidden units, `output_epochs` 50, and a
 >   `step_count` of 8 in every cell, fixed by the budget and never compared. How wall time scales
@@ -237,7 +237,7 @@ committed, exactly as PF-1 reached 4000 epochs by probing 500 / 2000 / 5000.
 
 ---
 
-## 4. Axis 3 — number of spirals (the owner's preferred axis)
+## 4. Axis 3 — number of spirals (the Overtoad's preferred axis)
 
 **Key**: `dataset.params.n_spirals`, range **2 … 10** (`MAX_SPIRALS`; §1), probably 2 … 6.
 
@@ -290,7 +290,7 @@ monotone in the right direction. **Accuracy is the observable for this axis.**
 **3. The evaluatable range is NARROWER than expected, and capacity does not widen it.** Only
 `n_spirals: 2` is solved (roc_auc 0.9605). Six is 0.6130 and ten is 0.5555 — both near chance,
 **at the larger budget**. Raising capacity 2 → 16 units rescues only the 2-spiral case
-(0.720 → 0.961); at 6 it moves 0.565 → 0.613 and at 10 just 0.541 → 0.556. So the owner's
+(0.720 → 0.961); at 6 it moves 0.565 → 0.613 and at 10 just 0.541 → 0.556. So the Overtoad's
 estimate ("certainly ≤ 10 and probably ≤ 6") is directionally right but **optimistic at these
 budgets**: the interesting transition is already complete between 2 and 6.
 
@@ -338,7 +338,7 @@ budgets**: the interesting transition is already complete between 2 and 6.
 - **5 spirals does not rank below 4.** Test roc_auc *rises*, 0.672 → 0.746. Raw test f1 still
   falls (0.390 → 0.338), but less than chance does (1/4 → 1/5), so chance-adjusted f1 also rises
   (1.56 → 1.69). With one seed this inversion could be a property of that seed's dataset and
-  initialisation, so it is **not** a claim about 5-spiral difficulty. The reducer's "monotone"
+  initialization, so it is **not** a claim about 5-spiral difficulty. The reducer's "monotone"
   verdict reports NO, correctly.
 - **No cell is within 0.10 of chance** (roc_auc 0.5). §4.1's near-chance cells were 6 and 10, so
   the evaluable range at this budget ends somewhere between 5 and 6.
@@ -348,7 +348,7 @@ budgets**: the interesting transition is already complete between 2 and 6.
   question, and thresholds are unratified. The columns already disagree at 4/5, which is the
   argument for deciding before gating.
 
-### 4.3 SEED PROBE 2026-09-24: the 4/5 inversion was the seed, and one seed cannot order neighbours
+### 4.3 SEED PROBE 2026-09-24: the 4/5 inversion was the seed, and one seed cannot order neighbors
 
 Probe `util/ad-hoc/2026-09-24_pf2_axis3_seed_probe.yaml`: `n_spirals` 4 and 5 × 5 dataset
 seeds, at the same budget and cascor pin, on a loaded host. All 10 cells succeeded. Reducer:
@@ -356,8 +356,8 @@ seeds, at the same budget and cascor pin, on a loaded host. All 10 cells succeed
 `~/.local/state/juniper-experiments/suites/pf2-axis3-seed-probe-20260924T075038Z/`.
 
 **Only the DATASET seed varies.** The cascor service exposes no network `random_seed` on the
-training path, so every cell initialises identically. This is a marginal over dataset draws, not
-over initialisation.
+training path, so every cell initializes identically. This is a marginal over dataset draws, not
+over initialization.
 
 | dataset seed | 4 spirals: test roc_auc / f1 | 5 spirals: test roc_auc / f1 |
 |---|---|---|
@@ -370,14 +370,14 @@ over initialisation.
 - **The §4.2 inversion was the seed.** 4 spirals beats 5 on roc_auc for **4 of 5** seeds (median
   4 − 5 = +0.040), and on raw f1 for **5 of 5** (median +0.108). Chance-adjusted f1 is mixed at
   **3 of 5**: the gap between 4 and 5 is small next to the chance-level shift (1/4 → 1/5).
-- **The seed spread dwarfs the neighbour gap.** At 4 spirals, roc_auc spans **0.611–0.830** over
+- **The seed spread dwarfs the neighbor gap.** At 4 spirals, roc_auc spans **0.611–0.830** over
   five dataset draws, about **5×** the median 4-vs-5 difference. §4.2's single seed (0.672 at 4)
   sits inside that spread.
 - **Consequence for any gate on this axis:** a single-seed accuracy reading cannot order adjacent
   spiral counts. A threshold (unratified) would need several dataset seeds per cell and a paired
   comparison, or it gates on seed luck. The bit-identical passes of §4.2 never tested this,
   because a fixed seed repeats the same draw.
-- **Not settled:** initialisation variance, which the service does not expose, and whether a larger
+- **Not settled:** initialization variance, which the service does not expose, and whether a larger
   budget narrows the spread.
 
 ---
@@ -386,13 +386,13 @@ over initialisation.
 
 | axis | calibration | status |
 |---|---|---|
-| 1 — candidate phase | none beyond floor/wall | **BLOCKED on its instrument (2026-09-23, §2 note).** No structured suite artifact carries `epochs_completed`, and the log carries it only for candidates that stop early. **Owner ruled 2026-09-24: publish it in cascor** as a structured per-phase record, rather than parse the log. The base also needs `candidate_epochs` ≈ 2000 |
+| 1 — candidate phase | none beyond floor/wall | **BLOCKED on its instrument (2026-09-23, §2 note).** No structured suite artifact carries `epochs_completed`, and the log carries it only for candidates that stop early. **The Overtoad ruled 2026-09-24: publish it in cascor** as a structured per-phase record, rather than parse the log. The base also needs `candidate_epochs` ≈ 2000 |
 | 2 — wide dataset range | largest completing cell at a chosen wall | **DONE 2026-09-23.** Ruled "10,000 now, in-process later"; built capped at 5,800 (the suite path's real ceiling is 5,882, per the second §1 correction); **RUN, no knee** (§3 RESULT), so the in-process follow-up does not fire |
 | 3 — spiral count | capacity budget that lets 2…10 differentiate | **DONE 2026-09-15 (§4.1)** — axis viable, but gate on **accuracy**; sample 2,3,4,5 not 2,6,10. **RUN 2026-09-23 (§4.2)**: separates 2 → 3 → 4 (test roc_auc 0.961 / 0.834 / 0.672). 5 scores 0.746, above 4, on one seed. Passes are bit-identical, so the observable is load-insensitive. **Seed probe 2026-09-24 (§4.3)**: the inversion was the seed. 4 beats 5 on roc_auc for 4 of 5 dataset seeds and on f1 for 5 of 5, but the seed spread (0.611–0.830 at 4) is about 5× the gap, so **a gate needs several seeds per cell** |
 
 **Host condition.** All three are wall-clock measurements. The host has not been quiet in four
 sessions (1-minute load 9–20 across the 2026-09-11 evidence files, with a 21-hour `clamscan`
-running). Interleave or randomise arm ordering and repeat, or these measure the shell. Structural
+running). Interleave or randomize arm ordering and repeat, or these measure the shell. Structural
 outcomes — `step_count`, `epochs_completed`, hidden units grown — are load-insensitive; **wall
 clock is not.**
 

@@ -1,8 +1,8 @@
-# The pointer-follow soak's ten open owner decisions — RULED
+# The pointer-follow soak's ten open Overtoad decisions — RULED
 
 **Project**: juniper-ml
 **Date**: 2026-09-17
-**Status**: decisions of record — all ten ruled by the owner in one interactive pass
+**Status**: decisions of record — all ten ruled by the Overtoad in one interactive pass
 **Supersedes**: §6 of `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_soak-arc-evidence-recovered-predictors-refuted.md`, and decision #7 of `notes/JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`
 **Companion, not superseded**: `notes/JUNIPER_2026-09-16_JUNIPER-ML_SOAK-OWNER-RULINGS-AND-WHAT-THEY-CHANGED.md`
 
@@ -25,7 +25,7 @@ wire the contamination screen report-only, and "apply the escalation ladder" (wh
 action was due** and the implementation was withdrawn in full) — are outside the ten and are
 not re-opened here.
 
-Read that document for what the instrument does; read this one for what the owner decided.
+Read that document for what the instrument does; read this one for what the Overtoad decided.
 Where both speak, they agree.
 
 ## 1. The rulings
@@ -60,22 +60,22 @@ re-audit published it, **23/42 = 54.8%** [0.399, 0.688] once D5 removed its row.
 **ml#1952 shipped it as a schema change only, and reverted two data edits made on its
 authority — correctly.** §7 of
 `notes/JUNIPER_2026-09-08_JUNIPER-ML_SOAK-RETRIEVAL-STANDARD-EVIDENCE-RECOVERY.md` lists
-*"which standard binds"* and *"whether the §4 rows are re-scored"* as **separate** owner
+*"which standard binds"* and *"whether the §4 rows are re-scored"* as **separate** Overtoad
 questions. Only the first was ruled. **The standard binds prospectively; the historical
 corpus is untouched.**
 
-That separation was not visible when D2 was put to the owner — the question as framed
+That separation was not visible when D2 was put to the Overtoad — the question as framed
 implied the corpus would follow. It does not, and re-scoring the §4 rows remains unruled.
 
 **A consequence found by ml#1952 that no earlier document records:** a downward re-score
-*desensitises* the rung-3 area detector, because `pooled_miss = 1 - rate` is the Bonferroni
+*desensitizes* the rung-3 area detector, because `pooled_miss = 1 - rate` is the Bonferroni
 null (measured: area `worktrees` p 0.51675 → 0.61290), and it entrenches — consecutive
 follows needed to reopen went 3 → 10 with no new data. Any future re-scoring ruling must
 weigh that.
 
 ### D3 — `--force`, narrowly, and enforced rather than written down
 
-D1 authorises named-probe runs, and a named probe under a terminal verdict cannot run
+D1 authorizes named-probe runs, and a named probe under a terminal verdict cannot run
 without `--force`. So "never" was incompatible with D1. Scope: explicit `--probe-id`, **one
 run per invocation**, reason recorded. The default and timer paths keep refusing — which is
 what makes this narrow rather than a repeal.
@@ -83,7 +83,7 @@ what makes this narrow rather than a repeal.
 **Writing that down would not have held, and the gap is specific.** Every path refuses today
 *only* because the verdict is terminal, so `--force` is the sole way any run happens — and a
 bare `--force` dispatched `dispatch(None)`, the least-covered-first campaign D1 declined.
-The override meant to authorise **one** run re-opened the **default** one. D1 was
+The override meant to authorize **one** run re-opened the **default** one. D1 was
 unenforceable while that was true.
 
 Implemented as `force_scope_refusal()` in `util/soak_run_probe.py`: `--force` requires
@@ -118,7 +118,7 @@ contradicts D1.
 That row — `P18-health-interval-non-positive`, 2026-08-22, recorded **follow** — is
 invalidated. Corpus 43 → 42, `status` now
 `BET-FAILING seeded=42/35 rate=59.5% ci=[0.445, 0.730]`. It removed a **follow**, so the
-verdict is reinforced, not destabilised — and it could not have moved in any case, since
+verdict is reinforced, not destabilized — and it could not have moved in any case, since
 every candidate standard's Wilson upper is below 0.75.
 
 Every derived figure moved with it, and they were **re-run, not adjusted by hand**
@@ -156,12 +156,12 @@ inference. All three reasons A was rejected — worst-case context, compaction, 
 `in_docs_scope` returning False for every `.claude/` destination — are untouched by a failed
 pointer bet.
 
-And the harm #7 hedged against did not materialise: **40 of 42 answers correct**, both
+And the harm #7 hedged against did not materialize: **40 of 42 answers correct**, both
 failures on P15, a probe the ledger files under *"the discriminator is stricter than the
 source rule"*. Closed: no skills probe.
 
 `util/soak_ledger.py`'s `status` message is updated accordingly. It told every operator to
-"revisit owner decision 7" — completed work — and that wording is what left the instruction
+"revisit Overtoad decision 7" — completed work — and that wording is what left the instruction
 unactioned for ten days.
 
 ### D10 — relocation continues, for a stated reason
@@ -185,7 +185,7 @@ Ruling these ten does **not** close the arc. Still open, and untouched here:
   `notes/JUNIPER_2026-09-09_JUNIPER-ML_SOAK-STRATUM-PREDICTOR-ANALYSIS.md` at a sample size
   where a perfect split would have been found. **Nothing predicts which stratum a new fact
   lands in**, so D10's policy cannot be narrowed per-fact.
-- **Whether the §4 rows are re-scored** (D2's sibling question, never put to the owner).
+- **Whether the §4 rows are re-scored** (D2's sibling question, never put to the Overtoad).
 - **Item C** — `analyse()` has no era filter. Building it is inert; wiring it was D4, now ruled.
 - **Item D** — no soak script reads `tool_result`, so half of what §4 calls a FOLLOW is
   invisible. Changing that changes the standard D2 just fixed.
@@ -193,8 +193,8 @@ Ruling these ten does **not** close the arc. Still open, and untouched here:
   `notes/JUNIPER_2026-09-16_JUNIPER-ML_SOAK-OWNER-RULINGS-AND-WHAT-THEY-CHANGED.md`. D5's
   invalidation left P18 at 1 run and the corpus at exactly `MIN_DISTINCT_PROBES` — **live
   margin zero**. D3 removes the *procedural* obstacle that question was blocked on
-  (`--force` past a terminal verdict is now authorised, narrowly), so what remains is only
-  whether the billed session is worth spending. That is still the owner's, and it is the one
+  (`--force` past a terminal verdict is now authorized, narrowly), so what remains is only
+  whether the billed session is worth spending. That is still the Overtoad's, and it is the one
   place where these rulings make a previously-blocked action possible.
 
 **D3 does NOT close the fail-open cliff**, and it should not be read as doing so. That cliff

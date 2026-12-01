@@ -20,7 +20,7 @@ Implemented by **juniper-cascor#545** and **juniper-deploy#189**.
 > The first draft's headline claim — that the hyphen in `cascor-snapshots` makes the directory
 > structurally undiscoverable by setuptools — is **false**. Three independent agents refuted it and
 > the refutation was reproduced directly. §1.1 now records what actually provides the guarantee
-> (`namespaces = false`) and demotes the hyphen to defence in depth. Two further claims were wrong in
+> (`namespaces = false`) and demotes the hyphen to defense in depth. Two further claims were wrong in
 > the same draft; both are corrected in place and flagged. Same failure class the snapshot arc has
 > hit repeatedly: **a correct mechanism paired with a wrong consequence**.
 
@@ -78,7 +78,7 @@ packages — `cascor-snapshots`, `conf`, `data`, `docs`, `images`, `logs`, `note
 their own wheels and must never ship inside this one — while keeping all 29 real packages (every
 directory carrying an `__init__.py`). Measured both ways; nothing legitimate is lost.
 
-**The hyphen stays, as defence in depth.** It genuinely blocks the `import cascor_snapshots`
+**The hyphen stays, as defense in depth.** It genuinely blocks the `import cascor_snapshots`
 statement form and is skipped by plain `find_packages`. It is simply not the load-bearing part, and
 describing it as a guarantee is what let a false claim into two merged PRs' worth of adjacent text.
 
@@ -89,7 +89,7 @@ hyphen. Pinned by `TestPackagingExcludesArtifacts`.
 
 ---
 
-## 2. The owner's constraints, and what each one forbids
+## 2. The Overtoad's constraints, and what each one forbids
 
 Recorded in effect, because a later reader will otherwise re-propose the rejected option.
 
@@ -97,7 +97,7 @@ Recorded in effect, because a later reader will otherwise re-propose the rejecte
 |---|---|---|
 | **C-1** | Snapshots are **Juniper project assets** and must be captured by the external full-binary-offline-backup that archives the whole project directory tree. | Any root outside `Juniper/` — `~/.local/state`, `/var/lib`, a Docker named volume, a k8s PVC: none is visible to a tree walk. |
 | **C-2** | Restore from the offline archive must be **copy + extract → full functionality**. | Any location needing a second, separately-documented step, or that must dodge collisions inside a user's dotfile tree. |
-| **C-3** | Snapshots are **shared artifacts** across stack instantiations, and stacks may be **service, CLI, or containerised in any combination over time**. Stack-origin agnosticism supports collaboration across systems, servers, clusters, and researchers. | Any per-origin root; any container-private storage. Per-run roots remain available as an **override**, never as the default. |
+| **C-3** | Snapshots are **shared artifacts** across stack instantiations, and stacks may be **service, CLI, or containerized in any combination over time**. Stack-origin agnosticism supports collaboration across systems, servers, clusters, and researchers. | Any per-origin root; any container-private storage. Per-run roots remain available as an **override**, never as the default. |
 | **C-4** | Snapshots must be **excluded from the repos**. | Tracking artifacts; an ignore rule that matches by filename rather than location. |
 | **C-5** | Snapshots must be **protected from deletion**. | `docker compose down -v`-destructible storage; unguarded glob-and-delete tooling. |
 | **C-6** | Snapshots must **not ship on PyPI**. Transfer between hosts/clusters/users is **strictly out-of-band and user-driven**. | Packaging the directory in any wheel or sdist; any implicit sync or mirror. |
@@ -272,7 +272,7 @@ the teardown that must never follow it), `tests/test_isolated_stack_script.py`,
 
 **Deliberately not done** — the inert `**/cascor/cascor_snapshots/*` rule in five sibling repos
 (canopy, cascor-client, cascor-worker, data, deploy). It matches nothing (§4.2), and retiring it
-would mean five PRs for zero behaviour change. Recorded as hygiene, not scheduled.
+would mean five PRs for zero behavior change. Recorded as hygiene, not scheduled.
 
 ### 4.2 The `.gitignore` rule: directory-anchored, and `.gitkeep`-able
 
@@ -371,9 +371,9 @@ out-of-band and user-driven anyway — which is the stated policy for moving sna
    partially written file**. Two saves in the same second are handled by `save_snapshot`'s
    collision-suffix loop, which is itself a TOCTOU.
 6. **The external backup tool is unverified.** No backup script, config, or manifest exists anywhere
-   in the tree, so whether it actually walks `Juniper/`, whether it honours `.gitignore`, and whether
+   in the tree, so whether it actually walks `Juniper/`, whether it honors `.gitignore`, and whether
    it preserves uid/gid on restore are all unconfirmed. **Every C-1/C-2 claim rests on it.** This is
-   the highest-leverage thing left to verify, and it is an owner question, not a code question.
+   the highest-leverage thing left to verify, and it is an Overtoad question, not a code question.
 7. **The 27,896 existing artifacts are not re-verified** by this change. They moved with the
    directory rename and are expected to load unchanged; nothing here revalidates them. (The frozen
    census figure is 27,869 files / 27,863 loadable; the count has grown since.)

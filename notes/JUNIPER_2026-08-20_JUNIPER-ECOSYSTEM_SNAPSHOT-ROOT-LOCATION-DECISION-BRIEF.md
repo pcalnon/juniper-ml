@@ -7,7 +7,7 @@
 **Version**: 0.7.1
 **Last Updated**: 2026-08-20
 
-**Status**: DECISION BRIEF — awaiting owner ruling. Nothing here is implemented; this document
+**Status**: DECISION BRIEF — awaiting Overtoad ruling. Nothing here is implemented; this document
 changes no code, no path, and no default. It exists to make S-1 answerable.
 
 **Question, as posed** in
@@ -39,7 +39,7 @@ answer.
 | # | Finding | Bearing on S-1 |
 |---|---|---|
 | **F-1** | **The Docker tier's snapshot volume is mounted one directory away from where either tier writes.** `juniper-cascor-snapshots` mounts at `/app/data`; the service writes `/app/snapshots`, the CLI writes `/app/src/cascor_snapshots`. Container snapshots land in the writable layer and die with the container. | The strongest argument for an **explicitly configured** root. A path that is *derived* from the source-file location cannot be mounted reliably. |
-| **F-2** | **47 snapshot `.h5` files are tracked in git** — `src/cascor_snapshots/`, 1,694,936 bytes, all from the 2025-10 cohort. | Moving the *write* default does not remove them. Every clone and every worktree materialises them. A separate ruling is needed. |
+| **F-2** | **47 snapshot `.h5` files are tracked in git** — `src/cascor_snapshots/`, 1,694,936 bytes, all from the 2025-10 cohort. | Moving the *write* default does not remove them. Every clone and every worktree materializes them. A separate ruling is needed. |
 | **F-3** | **The CLI-tier default is duplicated into a published PyPI package** (`juniper-cascor-model`) and byte-gated against drift. Installed as a wheel it resolves **inside site-packages**. | Doubles the change surface for any CLI-tier default change, and is a latent (not live) correctness problem in its own right. |
 | **F-4** | **The canopy precedent is weaker than assumed.** `juniper-canopy/snapshots/` holds one 3.6 MB `snapshot_history.jsonl` and **zero `.h5`**. | It is a precedent for an *audit log* at the repo root, not for model-artifact storage. The handoff's "matches an existing convention" argument does not hold as stated. |
 | **F-5** | **The two tiers resolve their root by different mechanisms** — service at **call** time through a single function with 5 call sites; CLI at **import** time through a 4-hop constant chain ending at 2 write sites. | Option C is cheap and safe on the service side and materially more work on the CLI side. They can be decided, and shipped, separately. |
@@ -60,7 +60,7 @@ question and the F-3 drift gate.
 | direct CLI | `src/cascor_constants/constants_hdf5/constants_hdf5.py:46,53-57` | **import** | `<repo>/src/cascor_snapshots` | `cascor_snapshot_<YYYYMMDD>_<HHMMSS>_<uuid4>.h5` |
 | service | `src/api/lifecycle/manager.py:4480-4486` (`_get_snapshots_dir`) | **call** | `<repo>/snapshots` | `snapshot_<ISO8601>Z.h5` |
 
-Both honour `JUNIPER_CASCOR_SNAPSHOTS_DIR` (W-6), both treat a blank value as unset. The
+Both honor `JUNIPER_CASCOR_SNAPSHOTS_DIR` (W-6), both treat a blank value as unset. The
 import-time/call-time split is the load-bearing difference: the CLI tier's value is frozen before
 the first `cascor_constants` import, so a launcher must export the variable *before exec*, while the
 service tier picks up a change at any time.
@@ -217,7 +217,7 @@ Two consequences:
 1. **It explains the mtime reset for that cohort.** Those 47 are written by `git checkout`, so their
    mtime is checkout time — §2.2's trap, with a mechanism attached for at least part of the archive.
    (The remaining ~27,800 are untracked; their reset has a different, un-investigated cause.)
-2. **A default-path move does not remove them.** They will keep materialising in every clone and
+2. **A default-path move does not remove them.** They will keep materializing in every clone and
    every worktree regardless of where new snapshots go. Removing them is a *separate* ruling —
    `git rm --cached` plus history, or leave them as a deliberate fixture.
 
@@ -388,6 +388,6 @@ echo "rc=$?  # 1 = NOT ignored, i.e. **/cascor/cascor_snapshots/* never matches"
   — D-B's design of record (juniper-ml#1193). Independent of S-1; both touch `_load_snapshot_to_network`,
   so sequence them rather than interleaving.
 - [`JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_PERF-LANE-PHASING-AND-WORK-PRIORITISATION.md`](JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_PERF-LANE-PHASING-AND-WORK-PRIORITISATION.md)
-  — companion prioritisation note.
+  — companion prioritization note.
 - juniper-cascor#537 (service destination out of the importable package), #536 (drift gate made to
-  fire), #539 (R3 resume — the item this brief follows in the owner's stated order).
+  fire), #539 (R3 resume — the item this brief follows in the Overtoad's stated order).

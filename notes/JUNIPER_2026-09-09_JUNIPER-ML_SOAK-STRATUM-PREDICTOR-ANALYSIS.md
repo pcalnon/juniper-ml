@@ -18,7 +18,7 @@ that none has been tested —
 2. whether the task is completable correctly *without* the fact;
 3. whether the fact contradicts a plausible default the agent already holds.
 
-These need no owner decision and spend no sessions: they run over the 15-probe registry
+These need no Overtoad decision and spend no sessions: they run over the 15-probe registry
 and its tasks, not over the 43 ledger rows. `util/ad-hoc/2026-09-09_soak_stratum_predictors.py`
 tests them.
 
@@ -71,7 +71,7 @@ What survives is §5's permutation test, which partitions nothing and is calibra
 
 > **CORRECTED 2026-09-09 after Lane A review.** This section said P21 **and P24** both move
 > to 0, on the basis that all three P24 runs read juniper-deploy's copy. That was an
-> artefact of a classifier bug — the `cd` target was tested before the per-occurrence path
+> artifact of a classifier bug — the `cd` target was tested before the per-occurrence path
 > prefix, so a subject working from the **ecosystem parent** had genuine reads of *our*
 > file discarded. Two of the three P24 runs are that shape, and one of them opened the
 > destination by name with `sed`. P24 does **not** move. The pooled mechanism rate was
@@ -96,11 +96,11 @@ the mechanism standard P21 is no longer the ambiguous one.
 one probe at n=4 and the stratum assignment is still a grouping, not a per-probe property.
 What the mechanism standard changes is *which* probes sit in the ambiguous set.
 
-## 4. Finding 3 — all three candidates fail, and that is not a power artefact
+## 4. Finding 3 — all three candidates fail, and that is not a power artifact
 
-Each candidate was operationalised mechanically from the registry, before any test:
+Each candidate was operationalized mechanically from the registry, before any test:
 
-| §8.2 candidate | operationalisation |
+| §8.2 candidate | operationalization |
 |---|---|
 | grep-findability from the task's vocabulary | does the `task` name an identifier the `fact` also names? (a single grep of the task's own words then lands on the implementation) |
 | completable without the fact | does the `discriminator` require a **refusal**? (a refusal-shaped discriminator means the task as written cannot be completed correctly at all, so the fact is load-bearing) |
@@ -150,7 +150,7 @@ raised it.
 §9.3 of `notes/JUNIPER_2026-09-03_JUNIPER-ML_SOAK-TRIGGER-DESIGN-CONVERSATION.md` reports
 `permutation p-value = 0.0017`. §6 of
 `notes/JUNIPER_2026-09-04_JUNIPER-ML_SOAK-HANDOFF-CONSENSUS-VALIDATION.md` records that
-this was a **parametric bootstrap mislabelled as a permutation test** — it resampled from
+this was a **parametric bootstrap mislabeled as a permutation test** — it resampled from
 `Binomial(n, pooled)` rather than permuting observed labels — and predicts a true shuffle
 would give p ≈ 0.0002–0.0006.
 
@@ -168,7 +168,7 @@ n-weighted sum of squared deviations from the pooled rate) may differ from the o
 the original figure; that statistic is not recorded in §9.3. **The claim to carry forward
 is qualitative**: the probes do not share one rate, and the surviving `0.0017` in
 `notes/JUNIPER_2026-09-03_JUNIPER-ML_SOAK-TRIGGER-DESIGN-CONVERSATION.md` is still
-labelled with the wrong test.
+labeled with the wrong test.
 
 **This test is calibrated, and unlike §2 it is not circular** — it partitions nothing.
 Checked against 12 synthetic datasets drawn from the null that all probes share the pooled
@@ -208,8 +208,8 @@ be pre-registered before it means anything.
 **A practical constraint on doing that.** Registry rule 1 in `conf/soak_probes.json`
 `_README` is *"FROZEN BEFORE OBSERVATION 1. Adding or editing a probe after runs begin
 invalidates the arm. Add a new probe with a new id; never edit a run one."* So testing any
-predictor against fresh probes is a **registry change** — owner decision §7.1's
-neighbourhood — not something a successor can do inside the existing 15.
+predictor against fresh probes is a **registry change** — Overtoad decision §7.1's
+neighborhood — not something a successor can do inside the existing 15.
 
 ## 7. What this does and does not change
 
@@ -220,7 +220,7 @@ who re-derives it should stop.
 
 **Does not**: it supplies no working predictor, so §8.2's gap — *nothing predicts the
 stratum of a new fact* — **remains open**, and remains the blocker to decision support. It
-touches none of the owner decisions in §7 of
+touches none of the Overtoad decisions in §7 of
 `notes/JUNIPER_2026-09-04_JUNIPER-ML_SOAK-HANDOFF-CONSENSUS-VALIDATION.md`. No probe was
 run and the ledger is unmodified.
 

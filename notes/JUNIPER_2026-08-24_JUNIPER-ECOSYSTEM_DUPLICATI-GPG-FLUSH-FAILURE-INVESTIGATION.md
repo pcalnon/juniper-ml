@@ -36,7 +36,7 @@ under a memory-capped systemd unit hit the identical correlated multi-volume
 them four seconds before its volume's exception was thrown.
 
 Nothing was changed: per the standing directive, this investigation reproduced and
-pinned the mechanism only. Fix candidates and their tradeoffs are catalogued in §9
+pinned the mechanism only. Fix candidates and their tradeoffs are cataloged in §9
 for a decision; none has been applied.
 
 ## 2. The failing event, re-read (run 2, 2026-08-23 22:51:26 → 23:48:24)

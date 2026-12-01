@@ -89,7 +89,7 @@ branches "will always block". All 9 target `~DEFAULT_BRANCH` only — **do not w
    installed screens over the storm merges FAILs every incident that truly destroyed content
    (#738 → 8 lost symbols, #751 → 4 lost + 1 weakened, #759 → 8, the 23:01Z batch → 6). Those screens
    became **required on all 9 repos on 2026-08-18** (ml#1011).
-4. **`strict` does not bind the owner** (`RepositoryRole 5` = `always`) and **has no jurisdiction over
+4. **`strict` does not bind the Overtoad** (`RepositoryRole 5` = `always`) and **has no jurisdiction over
    direct pushes to `main`** — which is where the real damage now lands (§2.4).
 
 ### 2.2 Where they disagree
@@ -177,5 +177,5 @@ claim from the project's own internal documents** — the `code_quality` diagnos
 analysis's prevention table. Both refutations required going to the live API and re-running the real
 screens over historical merges rather than reading the notes.
 
-The recurring lesson, now demonstrated twice in one day: **configuration is not behaviour, and an
+The recurring lesson, now demonstrated twice in one day: **configuration is not behavior, and an
 internal document asserting a mechanism is not evidence that the mechanism fired.**

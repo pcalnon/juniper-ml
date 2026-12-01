@@ -1,4 +1,4 @@
-# CI-budget arc — the five owner decisions executed, and the four defects that surfaced
+# CI-budget arc — the five Overtoad decisions executed, and the four defects that surfaced
 
 **Date**: 2026-09-17
 **Repo**: juniper-ml (plus eight sibling repos for decision D)
@@ -8,7 +8,7 @@ beside it; none is transcribed from the handoff that opened the arc.
 
 Opened from
 [`prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md`](../prompts/thread-handoff_automated-prompts/HANDOFF_2026-09/HANDOFF_2026-09-09_ci-budget-instrument-corrected-and-the-fleet-slack-deficit.md)
-§3, which left ten items — four of them owner decisions.
+§3, which left ten items — four of them Overtoad decisions.
 
 ---
 
@@ -35,7 +35,7 @@ plus eight sibling-repo PRs listed in §4.
 The budget exceeds 4× its p90 (724 → 2896), so it is excluded rather than enforced. Its historic
 rationale — *"15,616 s is queue time"* — was already refuted by ml#1828 as a v1 bot-check-run
 artifact (real max 1511 s). What remained false was the closing clause of the entry in
-`util/safe_merge.py`: *"so it is left for an owner ruling."*
+`util/safe_merge.py`: *"so it is left for an Overtoad ruling."*
 
 That clause is now the ruling itself, with the pinnable window `(observed max, 4× p90]` recorded
 for whenever the repo next comes into play — and an instruction to **re-measure** rather than
@@ -84,8 +84,8 @@ made that read as fine.
 > "Does not trigger" is right in effect and incomplete as a mechanism. All 18 `GITHUB_TOKEN` PRs
 > this workflow opened (#325–#1932) ran **zero jobs** at opening, in two shapes. 5 got no
 > `pull_request` run when opened, the latest #1139 on 2026-08-17, which got runs only after the
-> owner pushed main into its branch (`5d343118`). 13 had their runs **created** and
-> parked at `action_required`: 12 of those were released by the owner re-running them, #1806 by a
+> Overtoad pushed main into its branch (`5d343118`). 13 had their runs **created** and
+> parked at `action_required`: 12 of those were released by the Overtoad re-running them, #1806 by a
 > close/reopen. The fix is verified by effect: #1970 (2026-09-21), the first weekly PR after it,
 > ran jobs in all 5 of its opening-commit `pull_request` runs on attempt 1, under
 > `juniper-release-train[bot]`. That is one week, `n = 1`.
@@ -151,7 +151,7 @@ instead of set membership, C4 compares heading TEXTS so a loss and a gain no lon
 vacuous run exits 2, and an ADDED file is checked absolutely rather than skipped.
 
 **C3 had the identical set-membership defect as C2 and was not in the documented list at all.** It
-was found by reading the neighbour while fixing C2 — see §6.4.
+was found by reading the neighbor while fixing C2 — see §6.4.
 
 New suite `tests/test_md_structure_check.py` (15 tests) is wired into `.github/workflows/ci.yml`
 and named in `docs/REFERENCE.md`; all three lists agree at 166.
@@ -197,7 +197,7 @@ other check passes, and 17 lines of shell silently become prose.
 
 **It is advisory, not required.** 33 files is a small sample and `CODEY` is an allowlist that
 could fire on prose opening with `make` or `cd`. Making a screen required on that evidence is
-precisely what produced the defect in §6.1. Promotion follows the owner-ratified path
+precisely what produced the defect in §6.1. Promotion follows the Overtoad-ratified path
 (`JUNIPER_2026-07-28_JUNIPER-ML_CURSOR-PR-FLOOD-REMEDIATION-ANALYSIS.md` §4 decision 8): soak
 advisory, then promote **in the ruleset** — never via the Quality Gate's `needs:`.
 
@@ -271,7 +271,7 @@ second happened to include.
 
 ---
 
-## 7. What is still the owner's
+## 7. What is still the Overtoad's
 
 1. **`SLACK_WEBHOOK_URL` on the eight sibling repos.** The alarms are live and running, but with
    no webhook they report to the Actions tab only. This is the gap between the §4 ruling being
@@ -297,7 +297,7 @@ second happened to include.
 
 ## 8. What this record cannot support
 
-- That the §5.3 backtest generalises. 33 files over 40 commits is a small, recent, and
+- That the §5.3 backtest generalizes. 33 files over 40 commits is a small, recent, and
   self-selected sample — it is the evidence for a **soak**, not for promotion.
 - That the structure count will stay at zero. It is a moving floor; it moved six times in ten days.
 - That §6.4 is the complete list of incomplete-set errors in this arc. It is the list of the ones

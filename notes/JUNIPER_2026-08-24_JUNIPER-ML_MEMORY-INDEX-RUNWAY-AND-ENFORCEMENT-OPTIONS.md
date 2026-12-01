@@ -3,7 +3,7 @@
 **Project**: juniper-ml
 **Author**: Paul Calnon
 **Date**: 2026-08-24
-**Status**: Analysis — prepares owner decision #4 (the forward-only cap) and its enforcement surface
+**Status**: Analysis — prepares Overtoad decision #4 (the forward-only cap) and its enforcement surface
 **Relates to**: [`JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md`](JUNIPER_2026-08-18_JUNIPER-ML_SHARED-SESSION-MEMORY-PLAN.md) §P0
 **Operator surface**: [`docs/REFERENCE.md` § MEMORY.md Index Check](../docs/REFERENCE.md#memorymd-index-check)
 
@@ -46,7 +46,7 @@ for a mechanism whose failure mode is **silent**.
 | **rows added since eviction** | **237** |
 
 New rows run **1.64x** the corpus mean. That is why the byte cap binds while the row cap
-doesn't, and it is precisely what owner decision #4 — a forward-only cap on **new** entries —
+doesn't, and it is precisely what Overtoad decision #4 — a forward-only cap on **new** entries —
 was designed to stop. It has not shipped, and the interval since eviction is a clean
 measurement of what its absence costs: **665 bytes/day**.
 
@@ -115,7 +115,7 @@ Trimming the six hooks is also a **bad trade on its own terms**. Those hooks are
 they carry operational hazards: one records *"DO NOT `--resume` attempt 1 … a resume splits
 the grid"*, another that a secret read at launch *"diverges silently and is INVISIBLE to any
 file-only check"*. Spending that recall to buy **0.7 days** is the wrong direction — and
-"demote the detail" only helps if someone reads the topic file, which is the very behaviour
+"demote the detail" only helps if someone reads the topic file, which is the very behavior
 the pointer-follow soak measured at 68.6%.
 
 **So: eviction remains useful for keeping the index legible, and should still be re-run when

@@ -34,7 +34,7 @@
 
 ## 1. The two contract gaps the executor surfaces
 
-A second consumer of the model contract reveals two gaps (the CV-analogue of the `predict(**kw)` D3 gap recurrence surfaced):
+A second consumer of the model contract reveals two gaps (the CV-analog of the `predict(**kw)` D3 gap recurrence surfaced):
 
 1. **No `reset()`/`clone()`** — the contract is "construct fresh, then `fit()` once." ⇒ the executor takes a **model factory** `Callable[[int], TrainableModel]` (fold index → fresh model), never a model instance.
 2. **No held-out `score(X, y)`** — `metrics()` returns the model's own (train-time) metrics; there is no held-out scoring. ⇒ the executor **computes eval metrics itself** from `predict(eval.X)` vs `eval.y`.

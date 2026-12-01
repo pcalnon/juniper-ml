@@ -237,9 +237,9 @@ Verify it contains the expected files (metadata, license, readme) and nothing un
 ### 5.3 Test a local install
 
 ```bash
-# Create an isolated venv
-python -m venv /tmp/test-install
-source /tmp/test-install/bin/activate
+# Create an isolated venv under the repo's gitignored tmp/ (never the system temp dir: notes/JUNIPER_2026-10-26_JUNIPER-ECOSYSTEM_REPO-TMP-DIRECTORY-CONVENTION.md)
+python -m venv tmp/test-install
+source tmp/test-install/bin/activate
 
 # Install from the built wheel
 pip install dist/juniper_ml-0.1.0-py3-none-any.whl
@@ -249,7 +249,7 @@ pip show juniper-ml
 
 # Clean up
 deactivate
-rm -rf /tmp/test-install
+rm -rf tmp/test-install
 ```
 
 ---
@@ -293,8 +293,8 @@ Visit `https://test.pypi.org/project/juniper-ml/0.1.0/` and verify:
 ### 7.2 Test installation from TestPyPI
 
 ```bash
-python -m venv /tmp/test-testpypi
-source /tmp/test-testpypi/bin/activate
+python -m venv tmp/test-testpypi
+source tmp/test-testpypi/bin/activate
 
 # --extra-index-url ensures real dependencies resolve from PyPI
 pip install \
@@ -305,12 +305,12 @@ pip install \
 pip show juniper-ml
 
 deactivate
-rm -rf /tmp/test-testpypi
+rm -rf tmp/test-testpypi
 ```
 
 > **Important**: The `--extra-index-url https://pypi.org/simple/` flag is essential. TestPyPI does not host all packages — without this fallback, dependencies will fail to resolve.
 
-> **2026-08-08 amendment — the CI meta-verify no longer uses the merged-index form above (owner-approved two-phase mechanism)**: pip has **no index priority**, so `--index-url` + `--extra-index-url` collapse into ONE namespace where the *highest version across both indexes wins* — a dependency-confusion vector in which a TestPyPI squatter outranks the real package (live failure: TestPyPI `fastapi 1.0`, a broken sdist, beat production `fastapi 0.141.1` and killed the juniper-ml v0.7.0 verify, run 31281873275). `.github/workflows/publish.yml` now verifies in two phases — **(1) provenance**: `pip download --no-deps --index-url https://test.pypi.org/simple/ --dest <tmp> "juniper-ml==${VERSION}"` (TestPyPI only, exact version), then **(2) resolution**: `pip install --index-url https://pypi.org/simple/ "<wheel>[extra]"` (production PyPI only, no `--no-deps`, so extras resolution is still genuinely exercised). The one-index-at-a-time rule is the point; the manual recipe above remains merged-namespace and is therefore subject to the same squatting risk. Gate: `tests/test_publish_testpypi_verify.py`.
+> **2026-08-08 amendment — the CI meta-verify no longer uses the merged-index form above (Overtoad-approved two-phase mechanism)**: pip has **no index priority**, so `--index-url` + `--extra-index-url` collapse into ONE namespace where the *highest version across both indexes wins* — a dependency-confusion vector in which a TestPyPI squatter outranks the real package (live failure: TestPyPI `fastapi 1.0`, a broken sdist, beat production `fastapi 0.141.1` and killed the juniper-ml v0.7.0 verify, run 31281873275). `.github/workflows/publish.yml` now verifies in two phases — **(1) provenance**: `pip download --no-deps --index-url https://test.pypi.org/simple/ --dest <tmp> "juniper-ml==${VERSION}"` (TestPyPI only, exact version), then **(2) resolution**: `pip install --index-url https://pypi.org/simple/ "<wheel>[extra]"` (production PyPI only, no `--no-deps`, so extras resolution is still genuinely exercised). The one-index-at-a-time rule is the point; the manual recipe above remains merged-namespace and is therefore subject to the same squatting risk. Gate: `tests/test_publish_testpypi_verify.py`.
 
 ---
 
@@ -341,8 +341,8 @@ Visit `https://pypi.org/project/juniper-ml/0.1.0/`.
 ### 9.2 Test installation from PyPI
 
 ```bash
-python -m venv /tmp/test-pypi
-source /tmp/test-pypi/bin/activate
+python -m venv tmp/test-pypi
+source tmp/test-pypi/bin/activate
 
 pip install juniper-ml==0.1.0
 pip show juniper-ml
@@ -351,7 +351,7 @@ pip show juniper-ml
 pip install "juniper-ml[all]==0.1.0"
 
 deactivate
-rm -rf /tmp/test-pypi
+rm -rf tmp/test-pypi
 ```
 
 ---
@@ -371,7 +371,7 @@ Requirements:
 
 ### 10.2 Workflow file
 
-The `juniper-ml` project uses `.github/workflows/publish.yml`. The YAML below is the **original simplified design**, not the live workflow — see the 2026-08-08 and 2026-08-24 amendments after §10.3. Live contract: [`docs/REFERENCE.md` § Meta-Package Publish Pipeline](../docs/REFERENCE.md#meta-package-publish-pipeline).
+The `juniper-ml` project uses `.github/workflows/publish.yml`. The YAML below is the **original simplified design**, not the live workflow — see the 2026-08-08, 2026-08-24 and 2026-11-15 amendments after §10.3. Live contract: [`docs/REFERENCE.md` § Meta-Package Publish Pipeline](../docs/REFERENCE.md#meta-package-publish-pipeline).
 
 ```yaml
 name: Publish to PyPI
@@ -452,13 +452,15 @@ jobs:
 | Verification step installs from TestPyPI after upload | Confirms the package is actually installable, not just uploadable |
 | `sleep 30` before verification install | **Historical.** TestPyPI index propagation can lag. Live `publish.yml` (juniper-ml#1310) replaced this with a bounded 10×6s `pip download` poll (~60s ceiling); do not restore the fixed sleep. |
 | Separate GitHub environments (`testpypi`, `pypi`) | Each maps to its own trusted publisher configuration; enables environment-level protection rules (e.g., manual approval for `pypi`) |
-| Rebuild in the `pypi` job instead of passing artifacts | **Historical.** Live workflows upload a `dist/` artifact from `build` and download it in the publish jobs. |
-| `id-token: write` at the top level | **Historical.** P4 (juniper-ml#357) scopes `id-token: write` to the two publish jobs only; the build job restates `contents: read`. |
+| Rebuild in the `pypi` job instead of passing artifacts | **Historical.** Live workflows build once, in `build`, and both publish jobs upload that one artifact, checked by sha256 against `SHA256SUMS` and TestPyPI's and PyPI's JSON (the one-artifact contract, 2026-11-15; §11.8). |
+| `id-token: write` at the top level | **Historical.** P4 (juniper-ml#357) scopes `id-token: write` to the jobs that upload (TestPyPI, PyPI and, since 2026-11-15, the republish job); the build job holds `contents: read` and `actions: read`. |
 
 > **2026-08-24 amendment (juniper-ml#1310).** Two live-workflow corrections against the snippet above.
 >
 > 1. **Bounded poll, not `sleep 30`.** TestPyPI's simple index is CDN-fronted and lags ~5–30s, so the first fetch of a just-published version can 404. A fixed sleep is wrong in both directions: paid in full when the index is already warm (77% of a measured 39s step), and still a coin-flip when propagation runs long. Live Gate 1 polls `pip download --no-deps` from TestPyPI-only, 10 attempts × 6s (~60s ceiling), then a real `::error::` if the version is never served. The fetch stays on one parseable line (`tests/test_publish_testpypi_verify.py` matches `^pip download`). Sibling publishers retry `pip install --no-deps` five times with a 10s interval.
 > 2. **The trigger is the gate.** The six sub-package publishers used to carry a `Require a GitHub Release for this tag` step gated on `if: github.event_name == 'push'`. None of them subscribe to `push:` (removed after #555, where Release-plus-push raced the immutable TestPyPI upload), so those steps could never run. Dead code shaped like a guard is worse than no guard. With `release: published` as the only automatic trigger, a bare `git push <tag>` starts **no run**. Gate: `tests/test_publish_release_only_trigger.py` (glob-discovered; pins both directions). Re-measured 2026-08-24: 12 tags exist with no Release and none of them published.
+
+> **2026-11-15 amendment (the one-artifact publish).** PyPI must receive exactly the files TestPyPI took, and the run proves it by sha256: the build runs once, both publish jobs upload its one artifact, and TestPyPI's and PyPI's JSON are checked against it. The contract, every repository's port and the Overtoad's recovery ladder are in [§11.8](#118-one-artifact-and-recovering-a-release-that-did-not-reach-pypi).
 
 ### 10.4 GitHub environment setup
 
@@ -551,6 +553,8 @@ gh run watch                       # Live tail the run
 
 Or visit **Actions** tab in the repository.
 
+If the run fails, or the `pypi` approval does not come in time, do not re-cut the Release and never "Re-run all jobs": follow [§11.8](#118-one-artifact-and-recovering-a-release-that-did-not-reach-pypi). Its first two rungs need a TestPyPI job, install check included, that succeeded or failed only for a transient index lag; a real install-check failure means a broken package, which ships fixed as a new patch version.
+
 ### 11.6 Verify
 
 ```bash
@@ -561,9 +565,9 @@ pip show juniper-ml
 ### 11.7 The release-train ceremony (the automated path), and what it cannot check
 
 §11.1–§11.6 describe the manual path. Most releases now go through `util/release_train/` instead,
-which keeps both gates with the owner and automates only the middle:
+which keeps both gates with the Overtoad and automates only the middle:
 
-- **Gate 1**: the version bump and the CHANGELOG's `## [<version>]` section ride an owner-approved PR.
+- **Gate 1**: the version bump and the CHANGELOG's `## [<version>]` section ride an Overtoad-approved PR.
 - **The middle**: `ceremony.py` authors the notes, opens the central archive PR, cuts the Release, and
   parks at the `pypi` environment.
 - **Gate 2**: the PyPI deploy waits there for its reviewer.
@@ -598,7 +602,7 @@ Notes on those commands:
   same commit: for a sibling, extract
   `gh api repos/pcalnon/<repo>/tarball/<sha>`. It needs exactly one `--package`, and it refuses an
   abbreviated sha, which `gh` would reject only after the archive PR was armed. Added 2026-09-24,
-  after three juniper-data PRs merged between the owner's approval of the 0.16.0 notes (pinned at
+  after three juniper-data PRs merged between the Overtoad's approval of the 0.16.0 notes (pinned at
   `7125e161`) and the cut. One of them left a duplicate `## [0.16.0]` heading, which would have
   published only its own bullets.
 - **`.github/workflows/release-train.yml` also runs on a daily cron (13:00 UTC), but it cannot cut
@@ -620,7 +624,7 @@ and juniper-data 0.15.0 releases (2026-09-22); row 5 is from the juniper-ml 0.10
 | --- | --- | --- |
 | 1 | An ad-hoc CHANGELOG editor partitioned on the rest of the file rather than the `[Unreleased]` slice. Its `### Changed` search matched a heading inside the already-released `## [0.8.0]`, so the 0.9.0 notes would have omitted the release's whole point. | Bound every scripted CHANGELOG edit to its section and assert the anchor exactly. `util/ad-hoc/2026-09-22_raise_data_floor_0_15_0.py` refuses to open a release section unless `[Unreleased]` is empty. Then preview. |
 | 2 | Three image changes merged with no CHANGELOG entry (juniper-data #405, #408, #392/#394). A juniper-data Release mints a container image as well as a wheel. | Diff the tag window against the section. The preview shows only what is *in* the CHANGELOG, so it cannot see this. |
-| 3 | `notes_render.py` derived "Breaking changes" from `### Removed` alone. juniper-data 0.15.0 would have published "Breaking changes: NO" directly above a `BREAKING (contract)` bullet. | Fixed in the renderer; the recognised markers are listed below. Read the Release Summary in the preview. |
+| 3 | `notes_render.py` derived "Breaking changes" from `### Removed` alone. juniper-data 0.15.0 would have published "Breaking changes: NO" directly above a `BREAKING (contract)` bullet. | Fixed in the renderer; the recognized markers are listed below. Read the Release Summary in the preview. |
 | 4 | A PR merged between the bump PR and `--execute` and filed its entry under `[Unreleased]`. A Release tags the branch **head**, so its code shipped in a release whose notes did not mention it (juniper-data#418, folded in by #419). | Re-check the tag window **immediately** before `--execute`. |
 | 5 | A PR authored against `[Unreleased]` merged 22 minutes **after** a release that had turned that slot into `## [0.9.0]`, and the squash filed four bullets under the **released** heading with no conflict (juniper-ml#2002). | Before cutting, check the **previous** release's section against its archive (below), then re-home what it lists (juniper-ml#2049). |
 
@@ -648,7 +652,7 @@ dated in local time near midnight UTC disagrees with the body rendered from it.
 has no `v*` tag. The ceremony cuts that package with `--latest` and every other with `--latest=false`,
 which is §11.4's rule. Until 2026-09-23 it passed `--latest=false` on every cut, the meta-package's
 included. Six repos' badges had fallen behind their newest release, juniper-ml's own among them
-(v0.6.0 against v0.10.0). They were moved by hand that day, on the owner's approval. Moving a badge
+(v0.6.0 against v0.10.0). They were moved by hand that day, on the Overtoad's approval. Moving a badge
 (`gh release edit <tag> --latest`) fires nothing: every release-triggered workflow in the nine repos
 subscribes to `published` only (`util/ad-hoc/2026-09-23_release_trigger_types_census.py`, 24 workflows).
 
@@ -662,9 +666,9 @@ subscribes to `published` only (`util/ad-hoc/2026-09-23_release_trigger_types_ce
 `non-`, `not` or `no` directly before the word negates it. Lowercase mid-sentence prose is
 deliberately not a marker, because it is usually a denial ("this is not a breaking change").
 
-**Gate 2 belongs to the owner.** `PENDING_PYPI_APPROVAL` is the ceremony's success state.
+**Gate 2 belongs to the Overtoad.** `PENDING_PYPI_APPROVAL` is the ceremony's success state.
 `current_user_can_approve` reads `true` for an agent's token, and an agent approving anyway defeats the
-gate's entire purpose. Hand the owner the run URL and stop.
+gate's entire purpose. Hand the Overtoad the run URL and stop.
 
 **Verify from the registry, not from a tally.** Use the version-specific endpoint
 (`/pypi/<pkg>/<version>/json` returns 200), because the aggregate endpoint lags behind the CDN. For a
@@ -673,6 +677,44 @@ package that also publishes an image, check the registry's tag list as well. "I 
 and unreleased until a final registry sweep caught it
 (`notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_PARTITION-IMPLEMENTATION-PLAN.md` §10).
 
+### 11.8 One artifact, and recovering a release that did not reach PyPI
+
+**The one-artifact contract (2026-11-15).** The Overtoad's directive: "deploy to pypi should send the same artifact that was already sent to testpypi. an identical hash check, of the artifacts after testpypi deploy and prior to pypi deploy, might also be helpful here to prevent this from slipping through the cracks again." Every Juniper publish workflow is to carry juniper-cascor's one-artifact template ([juniper-cascor#763](https://github.com/pcalnon/juniper-cascor/pull/763) and [#767](https://github.com/pcalnon/juniper-cascor/pull/767)), copied verbatim:
+
+- the build job builds once, records `SHA256SUMS`, and uploads the dist directory and `SHA256SUMS` as one artifact, `<package>-dist`, kept 90 days, longer than the `pypi` gate's 30-day cap and the 30-day re-run window; on a re-run attempt its first step reuses that artifact instead of building again;
+- each publish job checks the files against `SHA256SUMS` before it uploads them;
+- after the TestPyPI upload, TestPyPI's JSON for the version must list exactly those files with those sha256, before the install check; the PyPI job checks TestPyPI's JSON again before its upload, and PyPI's JSON after it;
+- no upload sets `skip-existing`, and only the jobs that upload hold `id-token: write`.
+
+The contract and the template's steps: [juniper-cascor `docs/ci_cd/MANUAL.md` § One Artifact, Checked Against TestPyPI](https://github.com/pcalnon/juniper-cascor/blob/main/docs/ci_cd/MANUAL.md#one-artifact-checked-against-testpypi). juniper-cascor's three publishers carry it since juniper-cascor#763 and juniper-cascor#767, and juniper-ml's seven since 2026-11-15 ([`docs/REFERENCE.md` § Independent Sibling Package Publish Pipelines](../docs/REFERENCE.md#independent-sibling-package-publish-pipelines)). Each other repository gets its own port. Until a repository's publisher carries the `republish` job, rung 1 below does not exist there, and the publisher may still rebuild in its PyPI job or skip existing files.
+
+Why: juniper-cascor 0.13.0's and 0.14.0's wheels differ between PyPI and TestPyPI (`eda26e26…` against `f5dbc1b6…`, and `b70f3d39…` against `c5c9a5dc…`), because its PyPI job built again. juniper-ci-tools 0.9.1's do too (`1dc8e01e…` on PyPI, `ade363e8…` on TestPyPI): run 38045867684's PyPI job failed at its download on day 11, after the 7-day artifact expired, and its second attempt ("Re-run all jobs") built again, while the `skip-existing` TestPyPI upload kept the first build.
+
+**Recovering a release that did not reach PyPI.** The Overtoad's ladder (ruling of 2026-11-15). Every rung publishes the files TestPyPI took, or nothing ([juniper-cascor `docs/ci_cd/MANUAL.md` § Recovering a Release That Did Not Reach PyPI](https://github.com/pcalnon/juniper-cascor/blob/main/docs/ci_cd/MANUAL.md#recovering-a-release-that-did-not-reach-pypi)). **Rungs 1 and 2 apply only when the release run's TestPyPI job, install check included, succeeded, or failed only for a transient index lag (TestPyPI not yet serving the upload).** A real install-check failure means a broken package: fix it and cut a new patch version, never rung 1, which would copy the broken files to PyPI. A failed build published nothing: "Re-run failed jobs" if the failure was transient, otherwise fix it and cut a new patch version. The ladder, in this order:
+
+1. **Republish TestPyPI's files.** Dispatch the release's own publish workflow from its release tag:
+
+   ```bash
+   gh workflow run <publish workflow> --repo pcalnon/<repo> --ref <release tag> -f republish_from_testpypi=true
+   # e.g. gh workflow run publish.yml --repo pcalnon/juniper-ml --ref v<version> -f republish_from_testpypi=true
+   ```
+
+   Only `Republish the tested files (dispatch only)` runs. It waits at the `pypi` gate, builds nothing, downloads the version's files from TestPyPI, checks each against TestPyPI's JSON and, while the release run's artifact exists, against its `SHA256SUMS`, uploads them, and checks PyPI's JSON. It needs a tag whose workflow carries the job.
+2. **If that fails, within 30 days of the release run: "Re-run failed jobs"** on the release run (`gh run rerun <run-id> --repo pcalnon/<repo> --failed`). The re-run reuses the run's artifact and waits at the `pypi` gate again. GitHub refuses a re-run after 30 days.
+3. **Otherwise, cut a new patch version.**
+
+**Never "Re-run all jobs"** on a publish run, nor `gh run rerun <run-id>` without `--failed`, and do not re-cut the Release: a new build of a version TestPyPI already holds is refused at the TestPyPI upload. Each repository's commands: juniper-ml's seven in [`docs/REFERENCE.md`](../docs/REFERENCE.md#one-artifact-and-recovering-a-release-that-did-not-reach-pypi); juniper-cascor's in its `MANUAL.md` section above.
+
+**2026-11-26 amendment (the template's sweep, [juniper-cascor#777](https://github.com/pcalnon/juniper-cascor/pull/777); rulings 1 and 2 of 2026-11-16).** juniper-cascor's three publishers carry it since #777 and juniper-ml's seven since its port; each other repository's as its port lands. In a publisher that carries it:
+
+- the install check runs in a job of its own, `Verify the TestPyPI install` (`contents: read` alone, from `$RUNNER_TEMP`), which the PyPI job needs, and the TestPyPI job holds `id-token: write` alone;
+- rung 1 refuses unless the tag's newest release run exists and its TestPyPI jobs, the upload and the install check, concluded success in their latest attempt, so it can no longer copy files whose install check failed;
+- a TestPyPI job that failed on index lag goes to "Re-run failed jobs" on the release run, within 30 days, which runs the failed job and those after it again: a re-run `Publish to TestPyPI` uploads the same bytes, which the index accepts, and repeats its JSON check, and the install check then runs again; when only `Verify the TestPyPI install` failed, nothing is uploaded again and only the install check repeats; a failed install check goes to a new patch version;
+- a re-cut's run becomes the tag's newest release run, TestPyPI refuses its files, and rung 1 then refuses the tag;
+- the republish takes the version from the tag, the workflow's `PUBLISH_TAG_PREFIX` followed by the exact version, so any other tag fails safe; for a version that a plain dispatch published, no release run of its tag passed its TestPyPI jobs, so rung 1 refuses it, and rung 2 applies to that dispatch run, within 30 days of it;
+- a failed `Verify PyPI serves exactly these files` (the files are already on PyPI) has two causes: a mismatch, which only a new patch version repairs, or a check that gave up waiting, index lag, which "Re-run failed jobs" on the run whose check gave up (the release run, or the republish's dispatch run) repairs within 30 days of that run;
+- the ladder holds only for tags cut after the publisher carries the job: a dispatch runs the workflow as of the tag.
+
 ---
 
 ## 12. Troubleshooting
@@ -680,6 +722,8 @@ and unreleased until a final registry sweep caught it
 ### Upload rejected: "File already exists"
 
 PyPI does not allow re-uploading the same version, even if the previous upload was deleted. Bump the version number (e.g., `0.1.0` -> `0.1.1`).
+
+An index accepts an upload of a file it already holds with the same content, and refuses one with other content under the same name. So in a publish workflow carrying the one-artifact template, this error at the TestPyPI upload means the run built new files for a version TestPyPI already holds (a re-fired or re-cut publish). Do not force it through: follow [§11.8](#118-one-artifact-and-recovering-a-release-that-did-not-reach-pypi).
 
 ### twine check fails: "warning: The description failed to render"
 
@@ -692,7 +736,7 @@ Test rendering locally:
 
 ```bash
 pip install readme-renderer[md]
-python -m readme_renderer README.md -o /tmp/readme.html
+python -m readme_renderer README.md -o tmp/readme.html
 ```
 
 ### TestPyPI install fails with "No matching distribution found"

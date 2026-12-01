@@ -80,8 +80,8 @@ None.
 - **Fix:** "…costs revalidations, and spurious 412s on conditional writes, but never serves stale bytes."
 
 **L6. The new silent-path defect sits in a row parked on an unrelated question.**
-- `…DEFECT-REGISTER.md` L1629-1631 parks `APD-ML-008` "awaiting an owner ruling, do not action". It says `-008` "asks whether the drift gate should test behaviour rather than text".
-- The silent-path remedy (L1305: a step-scoped variable that fails on a missing root) needs no such ruling. A session honouring the park will never action it.
+- `…DEFECT-REGISTER.md` L1629-1631 parks `APD-ML-008` "awaiting an owner ruling, do not action". It says `-008` "asks whether the drift gate should test behavior rather than text".
+- The silent-path remedy (L1305: a step-scoped variable that fails on a missing root) needs no such ruling. A session honoring the park will never action it.
 - **Fix:** amend L1629-1631 to say the silent-path remedy is actionable, or file it as its own row.
 
 **L7. Client-input 500s remain beyond the declared `10**30`** (text/plain 500 at head and main):

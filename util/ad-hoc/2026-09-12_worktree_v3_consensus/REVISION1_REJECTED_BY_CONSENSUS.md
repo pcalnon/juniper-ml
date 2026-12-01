@@ -66,7 +66,7 @@ DIES."*
 2. **Archive before delete; reversibility before safety.** The loss tail is unbounded; the
    disk pressure is 0.65% (§7.1). Ordering follows from that asymmetry, not from taste.
 3. **Consent is declared, not inferred.** The owning session publishes `git worktree lock`.
-   A sweeper's inference about liveness is strictly weaker than the owner's declaration.
+   A sweeper's inference about liveness is strictly weaker than the Overtoad's declaration.
 4. **Every gate must be able to return UNKNOWN, and UNKNOWN must refuse.** Five instrument
    defects in this arc were checks that could not separate the two cases they existed to
    separate (§8.1). A conjunct that cannot be evaluated is a coin flip whose bias was chosen
@@ -103,13 +103,13 @@ locked tree, and so does a *single* `--force`.
 **Why this replaces "worktree no longer active".** Process inspection is fail-open: the
 in-use probe's own header states that other users' `/proc` entries are unreadable and skipped,
 and a session between turns, or one that will be `--resume`d, holds no matching cwd at all.
-The lock is the owner saying so at the moment the owner knows.
+The lock is the Overtoad saying so at the moment the Overtoad knows.
 
 **Known limits, stated rather than assumed.** (a) A session that crashes before locking leaves
 no lock — but that degrades *safe*: no lock plus no live cwd is also no work in flight, and
 G2–G4 still apply. (b) The 21 `Juniper/worktrees/` trees are hand-made and **never** locked, so
 G1 has zero recall there; those are governed by G2–G4 plus the V2 manual procedure. (c) The
-lock is harness behaviour that was **measured, not promised** — if a future release stops
+lock is harness behavior that was **measured, not promised** — if a future release stops
 locking, this gate evaporates silently. §9.1 makes that a monitored assumption.
 
 ### G2 — CLEAN INCLUDING UNTRACKED (free)
@@ -290,12 +290,12 @@ documented cost is the **memory budget** — a diverging worktree `AGENTS.md` ca
 to load. That argues for a conservative gated sweep, not an aggressive one, and it means
 **"do nothing" remains a defensible option** on these numbers.
 
-### 7.2 It is not a licence for cross-session sweeping
+### 7.2 It is not a license for cross-session sweeping
 
 27 distinct live cwds under `Juniper/`, 53 `claude` processes, 12 juniper-ml worktrees held
 live. **Every gate is TOCTOU**: a read-only census of 140 trees takes minutes; a serial sweep
 of 128 removals is a far wider window, and session S cannot know that session T is three tool
-calls from writing. G1 is the only non-TOCTOU signal because the *owner* publishes it.
+calls from writing. G1 is the only non-TOCTOU signal because the *Overtoad* publishes it.
 
 **Rule: a sweeper takes only the unlocked residue.** The owning session unlocks at exit. A
 peer session never overrides a lock, and `--force --force` (which defeats a lock) is forbidden
@@ -309,7 +309,7 @@ by this protocol outright.
 
 Seven checks in this arc could not separate the two cases they existed to separate:
 `commitBody | length` (null vs `""`), the soak binder's `ledger=N` (filename vs content),
-case-sensitive trailer matching (GitHub normalises `Co-Authored-By`), subject-in-body on
+case-sensitive trailer matching (GitHub normalizes `Co-Authored-By`), subject-in-body on
 single-commit PRs, a stale-vintage tree comparison, `orphaned = on_disk − linked` (algebra,
 set-blind), and `rev-list --not --all` (includes worktree HEADs). **Every gate in §3 and §6
 ships with a negative control proving it can fail**, or it does not ship.
@@ -325,7 +325,7 @@ ships with a negative control proving it can fail**, or it does not ship.
 | `util/ad-hoc/worktree_sweep_survey.bash` + `_apply.bash` | `SAFE/ACTIVE/DIRTY/BROKEN` taxonomy, ignored-content guard, untracked flag. **No liveness check** | Promote the taxonomy + ignored guard into V3; add G1 |
 | `util/ad-hoc/2026-08-28_p5_worktree_cleanup.py` | Implements `--harvest DIR` | **Reuse as the G3 escape hatch** |
 | `util/ad-hoc/2026-09-02_worktree_inuse_probe.py` | cwd + open-fd + argv. Header states cmdline is WEAK and other users' `/proc` unreadable | Advisory only; **G1 supersedes it as the gate** |
-| `util/remove_stale_worktrees.bash` | No predicate at all; selector matches 139/140; no `set -euo pipefail`, no dry-run; `awk -F " "` breaks on spaces; **deletes the caller's own cwd** | **Delete, or rename to advertise what it does.** Its `TestRemoveStaleWorktrees` asserts the removal *succeeds* and is wired into `ci.yml` and `main-verify.yml` — CI currently pins the destructive behaviour as a contract, against a fixture that never builds a `.claude/worktrees/` case |
+| `util/remove_stale_worktrees.bash` | No predicate at all; selector matches 139/140; no `set -euo pipefail`, no dry-run; `awk -F " "` breaks on spaces; **deletes the caller's own cwd** | **Delete, or rename to advertise what it does.** Its `TestRemoveStaleWorktrees` asserts the removal *succeeds* and is wired into `ci.yml` and `main-verify.yml` — CI currently pins the destructive behavior as a contract, against a fixture that never builds a `.claude/worktrees/` case |
 | `util/worktree_new.bash` | Hardcoded to one branch name and to conda env `JuniperCascor` (**does not exist**; real name `JuniperCascor1`) | **Defect** — fix or retire; it creates none of the 118 session trees |
 | `util/juniper-backup.bash:111` | `.claude` in `EXCLUDE_DIRS` | **Gap** — §5 |
 | V2 procedure | Phases 1–3, 5–7 sound | **Retain.** Replace Phase 4 with §3–§4 |
@@ -354,20 +354,20 @@ ships with a negative control proving it can fail**, or it does not ship.
 5. **Archive phase** — after testing whether `git worktree move` refuses locked/dirty trees.
 6. **Branch protocol (§6)** as a separate change, with B1/B3 implemented per their notes.
 7. **Retire or rename `remove_stale_worktrees.bash`**, and fix the CI test that pins its
-   destructive behaviour.
+   destructive behavior.
 
 ### 9.1 Monitored assumptions
 
 - **The lock↔liveness correspondence.** One snapshot: 11/11, 0 stale, 0 missed. Sample
   hourly for 7 days; if locked-but-dead trees accumulate, G1 degrades from liveness signal to
   permanent protection — which **fails safe**, but should be known.
-- **Harness lock behaviour is measured, not promised.** If a release stops locking, G1
+- **Harness lock behavior is measured, not promised.** If a release stops locking, G1
   evaporates with no test failing. A canary test asserting ≥1 locked tree during an active
   session would surface it.
 
 ---
 
-## 10. Open questions for the owner
+## 10. Open questions for the Overtoad
 
 | # | question | why it blocks |
 |---|---|---|
@@ -376,7 +376,7 @@ ships with a negative control proving it can fail**, or it does not ship.
 | **Q3** | Delete `remove_stale_worktrees.bash`, or rename it? | Deleting touches its CI test in two workflows; renaming keeps a footgun with an honest name |
 | **Q4** | Adopt §5 option A (harvest into a backed-up path), or C (narrow the exclusion)? | Decides whether backup scales with risk or with tree count |
 | **Q5** | Is the 14-day quarantine right? | Must exceed `gc.pruneExpire` (2 weeks default); longer costs only disk |
-| **Q6** | Should a peer session ever sweep, or only the owner plus a scheduled reaper? | §7.2 argues for owner-plus-reaper; this is a policy call |
+| **Q6** | Should a peer session ever sweep, or only the Overtoad plus a scheduled reaper? | §7.2 argues for Overtoad-plus-reaper; this is a policy call |
 
 ---
 

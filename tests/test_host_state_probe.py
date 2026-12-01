@@ -219,6 +219,7 @@ class ProbeHarness:
         r("pmset -g", "System-wide power settings:\nCurrently in use:\n standby              1\n sleep                0\n")
         r("fdesetup status", "FileVault is On.\n")
         r("socketfilterfw --getglobalstate", "Firewall is disabled. (State = 0)\n")
+        r("socketfilterfw --getblockall", "Firewall has block all state set to disabled.\n")  # turing, 2026-10-25
         r("socketfilterfw --getstealthmode", "Firewall stealth mode is off\n")
         r("csrutil status", TURING_CSRUTIL)
         r("csrutil authenticated-root status", "Authenticated Root status: enabled\n")
@@ -354,6 +355,7 @@ class DocumentTest(ProbeTestCase):
         self.assertCapture(sec["sip"], [str(self.h.bin / "csrutil"), "status"], TURING_CSRUTIL)
         self.assertCapture(sec["authenticated_root"], [str(self.h.bin / "csrutil"), "authenticated-root", "status"])
         self.assertCapture(sec["firewall"], [str(self.h.bin / "socketfilterfw"), "--getglobalstate"])
+        self.assertCapture(sec["blockall"], [str(self.h.bin / "socketfilterfw"), "--getblockall"], "Firewall has block all state set to disabled.\n")
         self.assertCapture(sec["stealth"], [str(self.h.bin / "socketfilterfw"), "--getstealthmode"])
         self.assertCapture(sec["filevault"], [str(self.h.bin / "fdesetup"), "status"], "FileVault is On.\n")
         self.assertCapture(doc["tools"]["kubectl_version"], [str(self.h.bin / "kubectl"), "version", "--client", "-o", "json"], TURING_KUBECTL)
@@ -566,6 +568,27 @@ class TextModeTest(ProbeTestCase):
         self.assertIn("stderr: boom", proc.stdout)
         self.assertIn("[not found]", proc.stdout)
         self.assertNotIn('"schema"', proc.stdout)
+
+
+class ScratchDirTest(ProbeTestCase):
+    """The 2026-10-26 repo tmp/ rule: without TMPDIR the run's scratch dir is this checkout's tmp/, removed on exit."""
+
+    def test_without_tmpdir_the_scratch_dir_is_the_checkouts_tmp_and_is_removed(self) -> None:
+        log = self.h.tmp / "mktemp.log"
+        wrap = self.h.tmp / "wrap"
+        wrap.mkdir()
+        real = shutil.which("mktemp")
+        self.assertIsNotNone(real)
+        (wrap / "mktemp").write_text(f'#!/bin/sh\nd=$("{real}" "$@") || exit $?\nprintf \'%s\\n\' "$d" >> "{log}"\nprintf \'%s\\n\' "$d"\n', encoding="utf-8")
+        (wrap / "mktemp").chmod(0o755)
+        env = self.h.env(TMPDIR="")
+        env["PATH"] = f"{wrap}:{env['PATH']}"
+        proc = self.h.run("--json", env=env)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        made = log.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(made), 1, made)
+        self.assertEqual(Path(made[0]).parent.resolve(), (REPO_ROOT / "tmp").resolve())
+        self.assertFalse(Path(made[0]).exists(), "the scratch dir must be removed on exit")
 
 
 @unittest.skipUnless(sys.platform == "darwin", "the real macOS tools exist only on macOS")

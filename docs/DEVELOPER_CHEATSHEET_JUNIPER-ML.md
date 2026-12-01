@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.63
-**Date**: 2026-10-08
+**Version**: 1.0.77
+**Date**: 2026-11-30
 **Project**: juniper-ml
 
 ---
@@ -13,17 +13,20 @@
 | `pip install -e ".[all]"`                              | Install meta-package with all extras (editable; multi-GB — pulls torch via `[worker]`) |
 | `pip install -e ".[clients]"`                          | Install just the HTTP/WS client libraries (editable) |
 | `pip install -e ".[worker]"`                           | Install just the distributed training worker (editable) |
-| `pip install -e ".[servers]"`                          | Install just the service distributions: canopy + cascor + data (editable) |
+| `pip install -e ".[servers]"`                          | Install just the service distributions: canopy + cascor + data, with their clients (editable) |
 | `pip install -e ".[tools]"`                            | Install shared tooling: ci/doc/config tools + model-core + observability + service-core (editable) |
 | `pip install -e ".[recurrence]"`                       | Install Δt-native recurrence stack: model + FastAPI app + HTTP client (editable) |
 | `python -m build && twine check dist/*`                | Build and validate package                      |
+| `python3 util/run_tests.py`                            | Run every regression suite and package lane with CI's own commands (`-j auto`, past failures, failures re-run alone); `--help` for the selectors. [REFERENCE — Running tests locally](REFERENCE.md#running-tests-locally) |
+| `python3 util/run_tests.py safe_merge 'soak_*' doc-tools -k cap` | Run a subset: a suite, a glob of suites, a package lane, only the tests matching `cap`; `--list` shows what a selector picks |
+| `python3 util/run_tests.py --changed` / `--failed`     | The jobs the branch touches (vs `origin/main`; a subset, not CI parity) / the last run's failures again |
 | `python3 -m unittest -v tests/test_wake_the_claude.py` | Run launcher regression tests                   |
 | `python3 -m unittest -v tests/test_pyproject_extras.py`| Lint extras schema + docs↔pyproject pin lockstep |
 | `python3 -m unittest -v tests/test_publish_testpypi_verify.py` | Gate 1 two-phase verify + bounded TestPyPI poll (no `sleep 30`) |
 | `python3 -m unittest -v tests/test_publish_release_only_trigger.py` | All `publish*.yml` stay `release: published` only (no `push:`) |
 | `bash scripts/test_resume_file_safety.bash`            | Run resume file safety regression               |
 | `pre-commit run --all-files`                           | Run all pre-commit hooks                        |
-| `juniper-check-doc-links --cross-repo skip`            | Validate doc links (CI-parity mode; install via `pip install juniper-doc-tools`) |
+| `juniper-check-doc-links --exclude tmp --cross-repo skip` | Validate doc links (CI-parity mode, scratch `tmp/` skipped; install via `pip install juniper-doc-tools`) |
 | `util/juniper_plant_all.bash`                          | Start the host-level Juniper stack with health gates |
 | `util/get_cascor_status.bash`                          | Query host-mode cascor status (`CASCOR_HOST` / `CASCOR_PORT`, default `localhost:8201`) |
 | `util/juniper_chop_all.bash`                           | Stop the host-level stack from `JuniperProject.pid` |
@@ -43,7 +46,7 @@
 | `python util/experiments/run_suite.py --suite util/experiments/suites/p4/e-a-cascor-budget-sweep.yaml --dry-run` | Expand a P4 campaign suite (no writes); see [REFERENCE — P4 Campaign Suites](REFERENCE.md#p4-campaign-suites) |
 | `python util/experiments/read_run_metrics.py SUITE_DIR` | Read ratified perf metrics (last-row `step_count` / `step_sum`) |
 | `python util/experiments/make_baseline.py --tag TAG --suite SUITE_DIR` | Bless a suite as a named Q-8 baseline (operator-only; no `--force`) |
-| `python util/experiments/compare_baseline.py --baseline TAG --suite SUITE_DIR` | Split compare vs a baseline (exit 0/1/2). Sound since #1743; CI-wiring is an open **owner** decision. |
+| `python util/experiments/compare_baseline.py --baseline TAG --suite SUITE_DIR` | Split compare vs a baseline (exit 0/1/2). Sound since #1743; CI-wiring is an open **Overtoad** decision. |
 | `python util/experiments/make_baseline.py --tag TAG --suite SUITE_DIR --dry-run` | Validate a Q-8 baseline; writes nothing. No `--force`. |
 | `python3 -m unittest -v tests/test_read_run_metrics.py` | Perf-lane reader regressions (last-row count, fingerprint) |
 | `python3 -m unittest -v tests/test_make_baseline.py` | Baseline refusals (work invariant, mixed workload, no `--force`) |
@@ -51,10 +54,13 @@
 | `python util/experiments/run_suite.py --suite PATH --compare-baseline TAG` | Same, plus a reporting-only comparator verdict in `REPORT.md` (FAIL still exits 0) |
 | `python util/experiments/run_suite.py --suite PATH --dry-run` | Preview suite expansion + `--up` / drive / `--down` (writes nothing) |
 | `python util/experiments/run_suite.py --suite PATH --resume SUITE_ID` | Re-run non-`succeeded` cells only |
+| `python util/experiments/run_suite.py --reaggregate SUITE_DIR` | Re-render a finished suite's `aggregate.csv` + `REPORT.md` from disk; launches nothing (APD-ML-002 backfill) |
 | `jq '{outcome, phases}' "$RUN_DIR/manifest.json"` | Recurrence phase record (W0.3): `degraded` vs a plot-only exit 1 |
 | `python util/experiments/read_run_metrics.py --run RUN_DIR --json` | Read ratified perf metrics; recurrence → `work_countable: false` (use JSON; the table is cascor-shaped) |
 | `jq '.outcome.timings' $RUN_DIR/artifacts/results/stats.json` | Read Wave 2.6 timings; recurrence train/crossval live here, not under `.recurrence` |
 | `jq '.cascor.training_step_duration.basis, .provenance.metrics_scraped.scrape_confirmed' $RUN_DIR/artifacts/results/stats.json` | Per-poll (not per-step) p50/p95; scrape_confirmed is tri-state |
+| `jq '{schema, eval: .cascor.eval_scalars, in_loop: .cascor.eval_scalars_in_loop}' $RUN_DIR/artifacts/results/stats.json` | Cascor eval scalars = the final evaluation (`split`, `n_samples`, `held_out`, or `absent` + why); in-loop values beside them. `/1` files hold in-loop values in `eval_scalars` (juniper-ml#2064) |
+| `jq '.cascor.eval_scalars.accuracy, .recurrence.theta' $RUN_DIR/artifacts/results/stats.json` | `0` / `0.0` is a measured value (`- accuracy: 0`, a bar of height 0, `test_*` column kept when `split` is `test`). A bool is text in `summary.md` and is dropped from the plot and from `aggregate.csv`. `train.theta: 0` stays `explicit`. [A zero is a measured value](REFERENCE.md#a-zero-is-a-measured-value) |
 | `python util/experiments/read_run_metrics.py SUITE_DIR` | Read ratified `step_count` / `mean_step_seconds` (not `wall_seconds` / `timings.drive`) |
 | `python util/experiments/make_baseline.py --tag TAG --suite SUITE_DIR` | Bless suite runs under `~/.local/state/juniper-experiments/baselines/<TAG>/` |
 | `python util/experiments/compare_baseline.py --baseline TAG --suite SUITE_DIR` | Split-compare a suite to a Q-8 baseline (exit 0 PASS/WAIVED, 1 FAIL, 2 REFUSED) |
@@ -69,7 +75,7 @@
 | `python util/experiments/make_baseline.py --tag TAG --suite SUITE_DIR` | Bless a suite as a named Q-8 baseline (operator-only; no `--force`) |
 | `python util/experiments/compare_baseline.py --baseline TAG --suite SUITE_DIR` | Split compare vs a baseline (exit 0/1/2). Same-branch FAIL is a real move; branch flip REFUSES. **Do not wire to CI.** |
 | `python util/agent_suite_doctor.py --json`             | Custom-agent suite health check (OK/WARN/FAIL; discovery fail-closed) |
-| `python util/fleet_triage/predict_merge.py --pr N --json` | Predicted-merge triage for one open PR (detached clone; never pushes) |
+| `python util/fleet_triage/predict_merge.py --pr N --json` | Predicted-merge triage for one open PR (throwaway scratch repository on the checkout's objects; never pushes) |
 | `python3 util/ruleset_scope_guard.py` | Assert this repo's rulesets are not scoped `~ALL` (Quality Gate hard need) |
 | `python3 util/ruleset_scope_guard.py --fleet` | Same check across all 9 Juniper repos |
 | `python3 -m unittest -v tests/test_ruleset_scope_guard.py` | Hermetic gate for the ~ALL-scope guard |
@@ -86,17 +92,17 @@
 | `python3 util/soak_run_probe.py --probe-id FULL-SLUG`  | Run a named soak probe (full slug; do not `--force`) |
 | `python util/env_floor_drift_check.py --repo-root PATH --env NAME` | Floor-drift: installed `juniper-*` vs pyproject floors (I-2) |
 | `util/check_conda_env_torch.bash JuniperCascor1` | Classify P-5 / May-7 torch._C shadow (exit 0/1/2/3/4; does not rebuild) |
-| `python util/fleet_triage/predict_merge.py --pr N --json` | Predicted-merge triage for one open PR (detached clone; never pushes) |
+| `python util/fleet_triage/predict_merge.py --pr N --json` | Predicted-merge triage for one open PR (throwaway scratch repository on the checkout's objects; never pushes) |
 | `python util/fleet_triage/predict_merge.py --batch --json` | Batch triage + same-file cluster map + merge order |
 | `python3 util/ad-hoc/2026-08-31_resident_gap_triage.py . --min-score 3` | Rank source comments that are hazard-shaped and resident nowhere |
-| `python3 util/ad-hoc/2026-08-31_resident_gap_triage.py ../juniper-cascor --self-check --agents /tmp/pre609.md` | Positive control: cascor `max_epochs` split must score ≥ 3 and rank top 5 |
+| `python3 util/ad-hoc/2026-08-31_resident_gap_triage.py ../juniper-cascor --self-check --agents tmp/pre609.md` | Positive control: cascor `max_epochs` split must score ≥ 3 and rank top 5 |
 | `python3 util/ad-hoc/2026-08-28_hazard_triage.py juniper-canopy --min-score 2` | Rank *already-resident* `AGENTS.md` blocks (`gh api` on GitHub `main`) |
 | `python util/snapshot_index.py --scan --root ROOT` | Append-only index of `ROOT/*.h5` (`snapshots_index.jsonl`) |
-| `python util/snapshot_index.py --root ROOT --stats` | Summarise the index (needs `--scan` first) |
+| `python util/snapshot_index.py --root ROOT --stats` | Summarize the index (needs `--scan` first) |
 | `python util/snapshot_classify.py --root ROOT --stats` | Index-stage population table (~1s; two axes) |
 | `python util/snapshot_classify.py --root ROOT --stage load --sample 300` | Load-stage cost probe (`--write` refuses `--sample`) |
 | `python util/snapshot_classify.py --root ROOT --from-sidecar --category fails_to_load` | Query stored load verdicts (do not re-derive) |
-| `python util/snapshot_backfill.py --root ROOT --write` | Consolidate labelled record (`observed`/`measured`/`inferred`/`population`) |
+| `python util/snapshot_backfill.py --root ROOT --write` | Consolidate labeled record (`observed`/`measured`/`inferred`/`population`) |
 | `python util/snapshot_backfill.py --root ROOT --explain NAME` | Print one snapshot's provenance; identity is never invented |
 | `python3 -m unittest -v tests/test_snapshot_index.py tests/test_snapshot_classify.py tests/test_snapshot_backfill.py` | Sidecar-chain regressions (no `--prune` on any tool) |
 | `python util/snapshot_attribute.py --null-only` | Print per-dataset untrained floors (no sidecar write) |
@@ -140,6 +146,14 @@ Tip: `register_open_set.py` and `grep -cE '\*\*FIXED'` read the same §4-shaped 
 
 **Cascor-primary freeze:** `python3 util/ad-hoc/cascor_freeze_tell.py`. Exit 1 = a user-owned process holds `/home/pcalnon/Development/python/Juniper/juniper-cascor` — do not edit it. Exit 0 is "no user-owned importer", not "no importer" (root-owned `/proc/<pid>/{fd,environ,maps}` are invisible). Sibling `juniper-cascor-client` / `-worker` and both worktree roots are not holds. [REFERENCE.md § Cascor Primary Freeze Tell](REFERENCE.md#cascor-primary-freeze-tell).
 
+**G-SEC firewall:** `python3 util/host_state_check.py --host turing --section G-SEC --check`.
+A pass needs `State >= 1` on `--getglobalstate` and, on the separate `--getblockall` capture, the phrase `is blocking all non-essential incoming connections`.
+Turing's state-2 global line contains that phrase; paired with `has block all state set to disabled` the condition fails and the fix names only `--setblockall on`.
+`State = 0` fails even when block-all prints the on sentence.
+`--setblockall`'s confirmation (`is set to block all ...`), and the unknown and undefined getter sentences, are an error with no fix while the firewall is on.
+Stealth is reported in the message.
+[REFERENCE — The firewall gate reads getblockall](REFERENCE.md#the-firewall-gate-reads-getblockall).
+
 ---
 
 ## Secrets Management (SOPS)
@@ -164,18 +178,41 @@ Tip: `register_open_set.py` and `grep -cE '\*\*FIXED'` read the same §4-shaped 
 
 ## Claude Code Session Script
 
-> See: `scripts/wake_the_claude.bash` | `scripts/default_interactive_session_claude_code.bash`
+> See: `scripts/claude_interactive.bash` | `scripts/wake_the_claude.bash` | `scripts/default_interactive_session_claude_code.bash`
+>
+> Operator contract: [REFERENCE — Local Claude Code Launchers](REFERENCE.md#local-claude-code-launchers).
 
-| Entry Point                             | Behavior                                                      |
-|-----------------------------------------|---------------------------------------------------------------|
-| `./claudey`                             | Default interactive session (`--id --worktree --effort high`) |
-| `./claudey --prompt "..."`              | Custom prompt, default flags                                  |
-| `CLAUDE_SKIP_PERMISSIONS=1 ./claudey`   | Adds `--dangerously-skip-permissions`                         |
-| `bash scripts/wake_the_claude.bash ...` | Direct launcher with full flag control                        |
+| Entry Point                                                 | Behavior                                                                                                                        |
+|-------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| `./claudey`                                                 | Interactive session: the model and effort defaults in `scripts/claude_interactive.bash`, a bare `--worktree` and `--remote-control` |
+| `./claudey --prompt "..."`                                  | Custom prompt, default flags                                                                                                    |
+| `./claudey -w <name>`                                       | Names the worktree; a bare `-w` lets Claude Code name it                                                                        |
+| `./claudey --no-worktree --no-remote-control`               | Turns off the worktree and remote control, which are on by default                                                             |
+| `./claudey --file <prompt file>`                            | Prompt from a file: `--file <file>`, `--path <file>`, or `--path <dir> --file <name>`; the default prompt is not sent           |
+| `bash scripts/default_interactive_session_claude_code.bash` | Older default session (`--id --worktree --remote-control --effort high`); `CLAUDE_SKIP_PERMISSIONS=1` adds `--dangerously-skip-permissions` |
+| `bash scripts/wake_the_claude.bash ...`                     | Direct launcher with full flag control                                                                                          |
 
-The wrapper does **not** include `--dangerously-skip-permissions` unless `CLAUDE_SKIP_PERMISSIONS=1` is set.
+`claude_interactive.bash` ships `DEBUG=TRUE`, which adds `--dangerously-skip-permissions` to every launch.
+`default_interactive_session_claude_code.bash` adds it only when `CLAUDE_SKIP_PERMISSIONS=1` is set.
+
+`wake_the_claude.bash` sends the prompt (from `--prompt`, or the contents of a `--file` / `--path` prompt file) as Claude
+Code's last argument, after `--`, so a bare `--worktree` or `--remote-control` cannot take it as a value.
+`--remote-control` never takes a value. In both `wake_the_claude.bash` and `claudey`, `-v`, `-V`, `--version` and
+`--claude-version` print Claude Code's version, as `claude -v` does, and `--script-version` prints the launcher's own.
+`claudey` refuses a prompt together with a prompt file (exit 1): `wake_the_claude.bash` would send the prompt and drop
+the file. `--file ''` and `--path ''` (also `-f` and `-l`) exit 1 with `Missing value for` that flag and do not call wake; an
+exported empty `CLAUDE_PROMPT_FILE` or `CLAUDE_PROMPT_PATH` is refused the same way.
+An empty word exits 1 (`Unknown argument: (an empty word)`), except `-w ''`, which is a bare `--worktree` and does not end the parse.
+`claudey` exits with `wake_the_claude.bash`'s status after the `Closed` line. `./claudey -v` leaves wake's debug log off
+unless `WTC_DEBUG` is already set. With `WTC_DEBUG=1`, a missing `claude`, an empty `claude --version`, a prompt file
+that never resolves, and a flag the parser refuses (`Error: refused "<flag>": its value is missing or invalid (WTC_DEBUG=0 logs why)`)
+still print an `Error:` line on stderr. A later `--file` or `--path` that does not resolve drops the file an earlier one resolved.
+`--effort auto` sends no `--effort` flag, and `--effort 0` sends `--effort max`. claudey's usage shows `--prompt` or a prompt file,
+not both as separate slots. `-u` prints the usage text and exits 1.
 
 **Interactive** (default): runs `claude` in foreground. **Headless**: add `--print` to launch via `nohup`, logs to `logs/wake_the_claude.nohup.log` (fallback: `$HOME/`).
+
+The tracked root `settings.local.json` is not a Claude Code settings file. `"idleCompaction": false` there does not turn idle compaction off. Put that key in gitignored `.claude/settings.local.json`, or in `~/.claude/settings.json`. See [Idle compaction and the tracked settings file](REFERENCE.md#idle-compaction-and-the-tracked-settings-file).
 
 ### Session ID and Resume
 
@@ -187,7 +224,7 @@ bash scripts/wake_the_claude.bash --resume session-id.txt --prompt "..."        
 
 **Safety:** `--id` refuses symlink targets. Resume filenames must be `.txt` basenames (no `/`). File contents must be a valid UUID. Invalid/missing files are preserved.
 
-**Known pitfall:** `claude` is invoked with unquoted `${CLAUDE_CODE_PARAMS[@]}`; prompt strings may split on spaces. Run regression tests after changes.
+`claude` is invoked with the quoted array `"${CLAUDE_CODE_PARAMS[@]}"` in both the interactive and the `nohup` call, so a multi-word prompt arrives as one argument; the tests pin the interactive call's. Run the regression tests after changes.
 
 ### Resume And Fork Alias Forwarding
 
@@ -202,7 +239,7 @@ Example (alias input to canonical output):
 
 ```bash
 bash scripts/wake_the_claude.bash --resume 7632f5ab-4bac-11e6-bcb7-0cc47a6c4dbd --fork --prompt "hello"
-# Forwards args to claude as: --resume <uuid> --fork-session "hello"
+# Forwards args to claude as: --resume <uuid> --fork-session -- hello
 ```
 
 This behavior is regression-tested in `tests/test_wake_the_claude.py`:
@@ -228,7 +265,7 @@ This behavior is regression-tested in `tests/test_wake_the_claude.py`:
    - When adding a new extra, include it in `[all]` (except the `[doc-tools]` alias, already covered by `[tools]`)
 4. **Verify**: `python3 -m unittest -v tests/test_pyproject_extras.py` (covers both gates once #907 lands)
 
-> Tip: Inline extras tables must keep the **full** pin in backticks (`juniper-foo>=X,<Y`). Stale `tools` ceilings (`model-core` / `service-core`) and omitted REFERENCE rows are the drift class #906 synced; after #907 merges, `ExtrasDocsLockstepTest` fails CI on that class. Current truth: `juniper-model-core>=0.1.0,<0.4.0`, `juniper-service-core>=0.2.0,<0.8.0`.
+> Tip: Inline extras tables must keep the **full** pin in backticks (`juniper-foo>=X,<Y`). Stale `tools` ceilings (`model-core` / `service-core`) and omitted REFERENCE rows are the drift class #906 synced; after #907 merges, `ExtrasDocsLockstepTest` fails CI on that class. Current truth: `juniper-model-core>=0.1.0,<0.4.0`, `juniper-service-core>=0.7.2,<0.8.0`.
 > See: per-repo `pyproject.toml` | `juniper-data/notes/DEPENDENCY_UPDATE_WORKFLOW.md` | [REFERENCE.md § Extras Reference](REFERENCE.md#extras-reference)
 
 ### Cross-Repo Version Sync
@@ -253,9 +290,9 @@ This behavior is regression-tested in `tests/test_wake_the_claude.py`:
 | Local package tests | `cd juniper-observability && python -m pytest --cov=juniper_observability --cov-report=term-missing --cov-fail-under=90` |
 | Local build check | `cd juniper-observability && python -m build --sdist --wheel && twine check dist/*` |
 | Publish | Cut a GitHub Release with tag `juniper-observability-vX.Y.Z` (never a bare `git push <tag>`) to trigger `.github/workflows/publish-observability.yml` |
-| Retry publish | Use `workflow_dispatch` on `.github/workflows/publish-observability.yml` against the existing tag |
+| Retry publish | A plain `workflow_dispatch` of `.github/workflows/publish-observability.yml` from its own tag rebuilds, so only before TestPyPI took the version; after that, the recovery ladder ([REFERENCE — the ladder](REFERENCE.md#one-artifact-and-recovering-a-release-that-did-not-reach-pypi)) |
 
-Publish flow: build uploads `juniper-observability-dist` for seven days, TestPyPI downloads and publishes it with OIDC, TestPyPI `--no-deps` install is retried 5×10s for index lag, then PyPI downloads the same artifact after TestPyPI verification succeeds.
+Publish flow: build uploads `juniper-observability-dist` (90 days), TestPyPI downloads and publishes it with OIDC, `Verify the TestPyPI install` (a job that cannot mint a credential) retries the `--no-deps` install 5×10s for index lag and finds the package (`find_spec`), then PyPI downloads the same artifact after both TestPyPI jobs succeed.
 
 Constraint: publish jobs currently run on GitHub-hosted `ubuntu-latest` runners with SHA-pinned artifact actions. If switching to self-hosted runners, verify compatibility with the pinned `actions/upload-artifact` and `actions/download-artifact` versions before tagging a release.
 
@@ -297,9 +334,9 @@ See procedure V2 § "Phase 4 remote-branch deletion (script)".
 **Batch stale sweep** (centralized `…/Juniper/worktrees/` pool): survey → dry-run apply → apply. Survey treats gitignored debris as clean; apply still skips ignored-only `SAFE` rows unless you pass `--include-ignored` after review (decrypted-secrets class). Full contract: cleanup procedure V2 § "Batch Stale-Worktree Sweep".
 
 ```bash
-bash util/ad-hoc/worktree_sweep_survey.bash > /tmp/juniper-worktree-sweep.tsv
-bash util/ad-hoc/worktree_sweep_apply.bash --dry-run < /tmp/juniper-worktree-sweep.tsv
-bash util/ad-hoc/worktree_sweep_apply.bash --include-ignored < /tmp/juniper-worktree-sweep.tsv
+bash util/ad-hoc/worktree_sweep_survey.bash > tmp/juniper-worktree-sweep.tsv
+bash util/ad-hoc/worktree_sweep_apply.bash --dry-run < tmp/juniper-worktree-sweep.tsv
+bash util/ad-hoc/worktree_sweep_apply.bash --include-ignored < tmp/juniper-worktree-sweep.tsv
 ```
 
 **Before removing a worktree you did not just leave:** cwd-only liveness first, then the wider in-use probe (open files + argv). STRONG (cwd or an open fd inside the tree) exits 1 `REFUSE`. WEAK (cmdline substring) prints `CAUTION` and stays exit 0 — the probe's own argv used to report every tree `IN USE`. Empty argv exits 2 (the cwd-only probe exits 0 on that misuse).
@@ -339,7 +376,7 @@ Full shipped-vs-design split: [REFERENCE — Train / Val / Test Partition Contra
 
 REST `base_url` (data / cascor / recurrence HTTP clients on GitHub main): strip, case-insensitive `http(s)://` default, require `hostname` (not `netloc`), drop trailing `/` and `/v1`. Hostless values raise `Juniper*ConfigurationError` at init. Cascor WS streams (`CascorTrainingStream` / `CascorControlStream`) and `FakeCascorClient` stay `rstrip("/")` only. Extras floors do not yet require the new wheels — see [REFERENCE — HTTP Client Base-URL](REFERENCE.md#http-client-base-url-contract).
 
-Tip: `csv_import` refuses sources over 128 MiB with HTTP **422** until `dataset.params.allow_truncation` or `JUNIPER_DATA_CSV_IMPORT_ALLOW_TRUNCATION`. `file_path` is relative to `JUNIPER_DATA_IMPORT_DIR` (default `/data/imports` — export a real directory before `experiment_stack --up`). Cascor cannot stage it. `equities` `max_symbols` still silent-slices (`generator.py:286`). [CSV Import Byte Cap](REFERENCE.md#csv-import-byte-cap).
+Tip: `csv_import` refuses sources over 128 MiB with HTTP **422** until `dataset.params.allow_truncation` or `JUNIPER_DATA_CSV_IMPORT_ALLOW_TRUNCATION`. `file_path` is relative to `JUNIPER_DATA_IMPORT_DIR` (default `/data/imports` — export a real directory before `experiment_stack --up`). Cascor cannot stage it. `equities` is bounded in symbols (14), not bytes: an over-cap universe is a 422 or, with `allow_truncation`, an annotated cut — never a silent slice (juniper-data#354). [CSV Import Byte Cap](REFERENCE.md#csv-import-byte-cap), [Equities Symbol Cap](REFERENCE.md#equities-symbol-cap).
 
 ---
 
@@ -354,7 +391,7 @@ Tip: `csv_import` refuses sources over 128 MiB with HTTP **422** until `dataset.
 | Post-merge main-verify | Auto on every `push:main` (`.github/workflows/main-verify.yml`); see tip below              |
 | Publish `juniper-ml`   | Create GitHub Release with `vX.Y.Z` tag (OIDC; Gate 1 = three TestPyPI installs)            |
 | Publish shared package | Create GitHub Release with a `juniper-<pkg>-vX.Y.Z` tag → `publish-<pkg>.yml` (six packages)|
-| Retry shared publish   | `gh workflow run publish-<pkg>.yml --repo pcalnon/juniper-ml --ref juniper-<pkg>-vX.Y.Z`    |
+| Recover a publish      | (1) after both TestPyPI jobs passed (the republish refuses otherwise): `gh workflow run publish-<pkg>.yml --repo pcalnon/juniper-ml --ref juniper-<pkg>-vX.Y.Z -f republish_from_testpypi=true` (meta: `publish.yml`, `--ref vX.Y.Z`); (2) if that fails, or a TestPyPI job failed on index lag: within 30 days, `gh run rerun <run-id> --repo pcalnon/juniper-ml --failed`, never "Re-run all jobs"; (3) otherwise, and for a failed install check, a new patch version. [REFERENCE — the ladder](REFERENCE.md#one-artifact-and-recovering-a-release-that-did-not-reach-pypi) |
 | Weekly security scan   | Actions → Scheduled Security Scan (`pip-audit --strict --desc on` after `pip install -e .`) |
 | CodeQL Analysis        | `.github/workflows/codeql.yml` — required context `Analyze (python)`; see tip below         |
 | Weekly lockfile refresh| Actions → Update Lockfiles (`juniper-generate-dep-docs` → PR on `chore/lockfile-update`)    |
@@ -363,11 +400,12 @@ Tip: `csv_import` refuses sources over 128 MiB with HTTP **422** until `dataset.
 | Live `@claude` assistant | `.github/workflows/claude.yml` — SHA-pinned `anthropics/claude-code-action`; not a required check; see tip below |
 | Audit all siblings     | `JUNIPER_ROOT=/path/to/Juniper bash util/validate_claude_yaml_access.bash`                  |
 | AGENTS.md date bump    | **You bump it**; CI verifies on PRs touching `AGENTS.md` (`agents-md-touch-up.yml`; no bot commit) |
+| `safe_merge` result SHA | The `MERGED #` line's SHA is the verified head. Squash commit: `gh pr view N --json mergeCommit` |
 | Shared-package CI      | Path-scoped `ci-<pkg>.yml` under `.github/workflows/` (six packages; see REFERENCE)         |
 | Open-PR budget alarm   | Daily 14:00 UTC `pr-budget-alarm.yml` (report-only); `gh workflow run pr-budget-alarm.yml`  |
 | Ruleset context audit  | `python util/ad-hoc/2026-08-10_ruleset_context_audit.py` (read-only; see tip below)         |
-| Doc links (CI parity)  | `juniper-check-doc-links --exclude templates --exclude history --exclude legacy --cross-repo skip` |
-| Doc links (full local) | `juniper-check-doc-links --cross-repo check`                                                |
+| Doc links (CI parity)  | `juniper-check-doc-links --exclude templates --exclude history --exclude legacy --exclude tmp --cross-repo skip` |
+| Doc links (full local) | `juniper-check-doc-links --exclude tmp --cross-repo check`                                  |
 | Re-run main-verify     | `gh workflow run main-verify.yml --repo pcalnon/juniper-ml` (dispatch; catch-up BASE still applies) |
 | Sequence-safety (local) | `juniper-symbol-loss-check --base origin/main --head HEAD` (+ sibling `docs_additions_check.py`) |
 | Fleet predicted-merge  | `python util/fleet_triage/predict_merge.py --pr N` / `--batch` (exit 0 = report; 2 = misuse) |
@@ -376,15 +414,19 @@ Key hooks: `ruff` (juniper-data) or `black`+`isort`+`flake8` (others), `mypy`, `
 
 **Sequence-safety / fleet triage (juniper-ml#895 / #908 / #910 / #926):** `predict_merge` shells out
 to `juniper-symbol-loss-check (juniper-ci-tools)` on the merged RESULT (byte-identical to post-merge
-`main-verify`; fail-soft: checker `skip` ≠ damage). The inline docs screen counts removed content `-`
-lines on changed `.md` only (ignores the `---` header) and honors `Allow-Docs-Rewrite` trailers
+`main-verify`; fail-soft: checker `skip` ≠ damage). The docs screen hands every changed `.md` to
+`juniper-docs-additions-check` (a deleted heading, or 5 or more deleted lines in a hunk that adds nothing, fails; a
+small swap does not) and honors `Allow-Docs-Rewrite` trailers
 (path / basename / `*`). Intentional symbol removals need an `Allow-Symbol-Loss: <qualified.symbol>`
 commit trailer in BASE..HEAD — the per-PR `allow-symbol-loss` label is WARN-only advisory and does
 **not** green `main-verify`. Docs-only deltas skip the pre-commit battery (`no .py files in delta`).
-`--batch` orders heal titles/branches first (`restore` / `heal` / `repair` / `fix-first`). Verdicts:
+`--batch` orders heal PRs first (a `fix/` / `heal/` / `hotfix/` branch, or a `fix(` / `fix:` / `heal` title). Verdicts:
 `NEEDS-UPDATE-BRANCH` means behind-main; `DAMAGED-FIX-FIRST` is gate **or** symbol **or** docs `fail`.
-Skip local pre-commit with `JUNIPER_FLEET_SKIP_PRECOMMIT=1`. Full contract:
+Skip local pre-commit with `JUNIPER_FLEET_SKIP_PRECOMMIT=1`. The scratch is `git init` plus `objects/info/alternates` on the checkout's common object store, copies the checkout's `shallow` file, and disables filters (`* -filter`). `git fetch origin` first. A history cut above the merge base is an error (`--pr` exit 2, `--batch` `ERROR`), not `NEEDS-UPDATE-BRANCH`. Full contract:
 [REFERENCE.md § Fleet Triage and Sequence Safety](REFERENCE.md#fleet-triage-and-sequence-safety).
+
+**WEAKENED bounds.** A Python function, class, or method is `WEAKENED` / `FAIL` only when the head keeps at most 60 percent of the base line count and the body lost at least 4 lines. Both bounds include equality: 10 lines down to 6 fails; 15 down to 10 does not; 7 down to 4 does not. A bash function at those bounds is `WARN`. Gutting a method can also fail the enclosing class, and each key needs its own `Allow-Symbol-Loss` token.
+[REFERENCE — WEAKENED bounds](REFERENCE.md#a-python-body-that-keeps-at-most-60-percent-and-loses-at-least-4-lines-is-weakened).
 
 **Ruleset context audit:** a required name that never reports leaves `main` unmergeable with every
 visible check green (2026-08-10 fleet-union of 30). Re-run the auditor; do not quote the note's
@@ -495,10 +537,13 @@ exempt archive path). Meta (`juniper-ml`) never gets a follow-on. Operator table
 only tip-at-base or single-commit-atop-base are safe re-entry shapes. Operator table:
 [`notes/JUNIPER_2026-07-22_JUNIPER-ECOSYSTEM_RELEASE-TRAIN-OPERATOR-RUNBOOK.md`](../notes/JUNIPER_2026-07-22_JUNIPER-ECOSYSTEM_RELEASE-TRAIN-OPERATOR-RUNBOOK.md) §3.3.
 
-**Ceremony monitor: `HALT_TESTPYPI` vs `HALT_PUBLISH`.** TestPyPI job failure → `HALT_TESTPYPI` and a
-`testpypi-verify-failed` dedup issue. A later run `failure`/`cancelled`/`timed_out` (TestPyPI already
-green) → `HALT_PUBLISH` with a note only — **no** GitHub issue. Open the publish run; do not wait for
-an issue. Details: operator runbook §4.1.
+**Ceremony monitor: `HALT_BUILD` / `HALT_TESTPYPI` vs `HALT_PUBLISH`.** A failed separate `Build and
+Validate` job → `HALT_BUILD` and a `build-failed` dedup issue (a note only until juniper-ml#2592). A failed
+TestPyPI job → `HALT_TESTPYPI` and a `testpypi-verify-failed` dedup issue. Any other run
+`failure`/`cancelled`/`timed_out` (no failed build or TestPyPI job) → `HALT_PUBLISH` with a note only —
+**no** GitHub issue. Open the publish run; do not wait for an issue. The monitor reads the PyPI publisher's
+runs on the tag (never `Publish Container Image`), its dispatches from the tag included, so a republish
+dispatch (the recovery ladder's first rung) is seen. Details: operator runbook §4.1.
 
 **Ceremony re-entry (`RESUME_MONITOR`).** If a Release tag already exists, re-dispatching
 `mode=ceremony` only monitors the publish run — it does **not** re-open the archive PR or re-cut the
@@ -515,7 +560,7 @@ plan-time `ALREADY_RELEASED`. Runbook §3.3 / §4.
 **Archive-guard FAIL triage:** the exempt notes-archive PR's required check (`Release-Train Archive Guard`)
 PASSes only on pure `A` adds under `notes/releases/RELEASE_NOTES_*.md`.
 Rename-OUT, Copy (`C`), and Typechange (`T`) are still archive PRs (`touches_releases` checks both rename/copy paths) and FAIL — they never SKIP.
-A FAIL drops the PR back to the standard owner gate (no auto-merge).
+A FAIL drops the PR back to the standard Overtoad gate (no auto-merge).
 Operator tables: [`notes/JUNIPER_2026-07-22_JUNIPER-ECOSYSTEM_RELEASE-TRAIN-OPERATOR-RUNBOOK.md`](../notes/JUNIPER_2026-07-22_JUNIPER-ECOSYSTEM_RELEASE-TRAIN-OPERATOR-RUNBOOK.md) §3.3.
 
 **R7 archive-lane `ref=` (juniper-ml#770):** a ceremony `SeamViolation` with `ref=None` / `ref=''` means
@@ -523,19 +568,19 @@ the `git/refs` POST omitted a heads ref — fail-closed code bug, not an auth bl
 ref. Re-dispatch after #770; see runbook §7.
 
 **Sequence-safety / fleet triage (juniper-ml#895 / #926):** `predict_merge` shells out to
-`juniper-symbol-loss-check (juniper-ci-tools)` on the merge RESULT. Its docs screen stays a stricter
-any-removed-line counter (not heading/`--min-run`), but honors `Allow-Docs-Rewrite: <path>` / `*`
+`juniper-symbol-loss-check (juniper-ci-tools)` on the merge RESULT. Its docs screen is
+`juniper-docs-additions-check` on every changed `.md` (the heading / `--min-run` thresholds `main-verify` uses), and honors `Allow-Docs-Rewrite: <path>` / `*`
 trailers like `docs_additions_check.py` so intentional docs rewrites are not forever
 `DAMAGED-FIX-FIRST`. `Allow-Symbol-Loss: *` is still rejected. Exit `0` always emits a report —
-read each `verdict`. Full contract:
+read each `verdict`. The scratch copies the checkout's `shallow` file and writes `* -filter`; `git fetch origin` first. A shallow cut above the merge base is an error, not a clean behind-main verdict. Full contract:
 [REFERENCE.md § Fleet Triage and Sequence Safety](REFERENCE.md#fleet-triage-and-sequence-safety).
 
 **Post-merge main-verify (G3 / G3.1 / notify 0.3.0):** every `push:main` runs
-`.github/workflows/main-verify.yml` (per-SHA concurrency, never cancelled). `symbol-screen` always
+`.github/workflows/main-verify.yml` (per-SHA concurrency, never canceled). `symbol-screen` always
 runs the sequence-safety CLIs; `battery` is path-gated (`tests/` \| `util/` \| `scripts/` \|
 `.github/` \| `pyproject.toml`). On failure, `notify` upserts **one** open issue titled
 `main-verify: post-merge verification failing` (later failing SHAs comment on it; not auto-closed on
-green — owner closes after adjudication) plus non-blocking Slack. G3.1 BASE = last successful
+green — Overtoad closes after adjudication) plus non-blocking Slack. G3.1 BASE = last successful
 main-verify tip when it is an ancestor of HEAD (sweeps `[skip ci]` gaps), else `event.before`, else
 `HEAD^1`. PR labels `allow-symbol-loss` / `docs-rewrite` do **not** green post-merge — use
 `Allow-Symbol-Loss:` / `Allow-Docs-Rewrite:` commit trailers. Keep the battery list in lockstep with
@@ -612,7 +657,7 @@ Full contract: [REFERENCE — F-039 Store Probe](REFERENCE.md#f-039-store-probe)
 | `JUNIPER_E2E_CANOPY_URL`       | `http://127.0.0.1:8051` | Playwright dataset-driver target (not derived from `JUNIPER_E2E_CANOPY_PORT`) |
 | `JUNIPER_E2E_CANOPY_LOG`       | `/tmp/juniper-e2e/logs/juniper-canopy.log` | Server-log byte-offset reads for W6 stage/cancel evidence |
 | `JUNIPER_E2E_HEALTH_TIMEOUT`   | `60`               | Per-service health wait for isolated `--up` (2s poll; not `HEALTH_CHECK_INTERVAL`) |
-| `JUNIPER_E2E_RUN_DIR`          | `/tmp/juniper-e2e` | Scratch dir for data venv / logs / pidfiles |
+| `JUNIPER_E2E_RUN_DIR`          | `tmp/juniper-e2e` of the juniper-ml primary checkout | Scratch dir for data venv / logs / pidfiles; a FIXED default, never TMPDIR-derived (2026-10-26) |
 | `JUNIPER_E2E_CANOPY_URL`       | `http://127.0.0.1:8051` | Topology-driver target (Playwright) |
 | `JUNIPER_E2E_SEG17_RESULTS`    | `$JUNIPER_E2E_RUN_DIR/seg17_results.json` | Topology-driver merged JSON |
 | `JUNIPER_E2E_DATA_EXTRAS`      | `api`              | juniper-data pip extras (`api,mnist` for D2/I-5) |
@@ -623,12 +668,12 @@ Full contract: [REFERENCE — F-039 Store Probe](REFERENCE.md#f-039-store-probe)
 | `JUNIPER_E2E_CASCOR_PORT`      | `8202`             | Isolated-stack juniper-cascor port |
 | `JUNIPER_E2E_CANOPY_PORT`      | `8051`             | Isolated-stack juniper-canopy port |
 | `JUNIPER_E2E_HEALTH_TIMEOUT`   | `60`               | Per-service health wait for isolated `--up` |
-| `JUNIPER_E2E_RUN_DIR`          | `/tmp/juniper-e2e` | Scratch dir for data venv / logs / pidfiles |
+| `JUNIPER_E2E_RUN_DIR`          | `tmp/juniper-e2e` of the juniper-ml primary checkout | Scratch dir for data venv / logs / pidfiles; a FIXED default, never TMPDIR-derived (2026-10-26) |
 | `JUNIPER_E2E_DATA_EXTRAS`      | `api`              | juniper-data pip extras (`api,mnist` for D2/I-5) |
 | `JUNIPER_E2E_CONDA_DIR`        | `/opt/miniforge3`  | Conda root for isolated cascor/canopy activate |
 | `JUNIPER_EXP_RUN_ROOT`         | `~/.local/state/juniper-experiments` | Durable per-run root for `util/experiment_stack.bash` (not `/tmp`); also the query-time join for `snapshot_index.py --resolve-datasets` / `--dataset-id` |
 | `JUNIPER_SUITE_GRAFANA_BRIDGE` | unset              | `1`/`true`/`yes`/`on` adds `--grafana-bridge` to every suite `--up` (not a YAML key) |
-| `JUNIPER_EXP_LOCK_ROOT`        | `${XDG_RUNTIME_DIR:-/tmp}/juniper-experiments` | Ephemeral port lockdirs (`8110`–`8289`) |
+| `JUNIPER_EXP_LOCK_ROOT`        | `${XDG_RUNTIME_DIR}/juniper-experiments`, else juniper-ml's primary `tmp/juniper-experiments` | Ephemeral port lockdirs (`8110`–`8289`) |
 | `JUNIPER_EXP_PROJECT_DIR`      | parent of juniper-ml | Ecosystem root — **set in git worktrees** |
 | `JUNIPER_EXP_HEALTH_TIMEOUT`   | `90`               | Per-service health wait for experiment `--up` (cold-start sized) |
 | `JUNIPER_EXP_CONDA_DIR`        | `/opt/miniforge3`  | Conda root for experiment direct env-bin launch |
@@ -661,6 +706,12 @@ Full contract: [REFERENCE — Isolated Stack E2E](REFERENCE.md#isolated-stack-e2
 
 Tip: a CAN-015 replay replaces that cascor's network. Bring the stack up with `util/ad-hoc/2026-10-04_replay_redrive_stack.bash` (`JUNIPER_REDRIVE_ECO` outside the primary tree; ports `8113`/`8214`/`8063`). Replay an explicit `POST /v1/snapshots`. An automatic `create_snapshot` has `length=0`. [REFERENCE — CAN-015 Replay Re-drive](REFERENCE.md#can-015-replay-re-drive).
 
+Tip: the shared `ReplaySession` (`POST /v1/snapshots/{id}/replay/control`) clamps speed to [-10, 10]. A magnitude below 0.1 stays `paused: false` and leaves the index.
+The thread sleeps `min(1/abs(speed), 0.5)`, so speed `1` advances every 0.5 s. Range `end` is exclusive, and an inverted range collapses.
+A `fit` that returns while the lifecycle is PAUSED settles COMPLETED (unreleased; first in the juniper-service-core release after 0.7.2): resume is then a 409 and a start runs a new `fit`. On 0.7.2 and earlier it stays PAUSED with `monitor.status` `completed`, resume reports STARTED with the thread already gone, and a start with data is refused (409) until `POST /v1/training/stop` or `/reset`.
+A start right after a stop or reset is a 409 (`Training cannot be started: The stopped run's fit is still running (a stop takes effect at its next event)`) until the stopped `fit` has ended (unreleased; first in juniper-service-core 0.8.0): retry it. A `fit` that does not end holds every start back; reset does not clear it, and the status keeps reading STOPPED. On 0.7.2 and earlier that start runs beside the stopped `fit`.
+[REFERENCE — Replay speed, range, and a paused completion](REFERENCE.md#replay-speed-range-and-a-paused-completion).
+
 Tip: F-CANOPY-027 is **12-slot dash-renderer starvation**, not missing wiring (FIXED canopy#507/#509/#511). Terminal render callbacks lose `sortPriority` DESC arbitration.
 Do **not** add a new Interval/poller (F-027 rule; canopy#524 shared `metrics-panel-metrics-store`). Isolated stack only (`JuniperCanopy1`; empty `LD_LIBRARY_PATH`).
 Queues/ready/slots inherit `JUNIPER_E2E_CANOPY_URL` (no `--base-url`). See [REFERENCE — F-CANOPY-027 Poller Starvation Probes](REFERENCE.md#f-canopy-027-poller-starvation-probes).
@@ -669,17 +720,21 @@ Tip: `util/experiment_stack.bash` is the **per-run** launcher (data `8110–8139
 
 Tip: before `serve`, the recurrence leg of both launchers runs `bash util/recurrence_env_preflight.bash` (scoped `pip check`, the installed app's model / service-core pins, the `derive_full_split` import). A finding refuses the leg and tears the partial stack down; read `$RUN_DIR/logs/launch.log`.
 `--skip-env-preflight` warns and still serves. `run_suite.py` cannot pass it: export `JUNIPER_EXP_SKIP_ENV_PREFLIGHT=1` (`isolated_stack.bash` reads `JUNIPER_E2E_SKIP_ENV_PREFLIGHT`). CUDA `pip check` lines are not findings.
-Full contract: [REFERENCE — Recurrence Env Preflight](REFERENCE.md#recurrence-env-preflight).
+`juniper-recurrence` 0.8.0 with `juniper-model-core` 0.2.0 still prints `ENV PREFLIGHT OK`, then every `POST /v1/crossval` raises `TypeError: walk_forward_folds() got an unexpected keyword argument 'groups'` (HTTP 500).
+The pin probe does not read model-core, and 0.8.0 declares `>=0.2.0`. Fixed in 0.8.1 (PyPI 2026-11-06): `python -m pip install -U "juniper-recurrence>=0.8.1,<0.9.0"`, or model-core `>=0.3.0,<0.4.0` alone to stay on 0.8.0.
+Full contract: [REFERENCE — Recurrence Env Preflight](REFERENCE.md#recurrence-env-preflight); the 0.8.0 + model-core 0.2.0 case: [REFERENCE — Crossval 500 with model-core 0.2.0](REFERENCE.md#crossval-500-with-model-core-020).
 
-Tip: `outputs.save_model: true` re-runs the `juniper-recurrence` CLI the launcher recorded (`ports.json` `recurrence_launch.cli`, W1.9), and only under rerun parity: the same interpreter and `juniper-recurrence-model` version that `serve` ran. A mismatch is `outcome: degraded` (exit 1) and the CLI is not started.
+Tip: `outputs.save_model: true` saves the recurrence model the run scored: `POST /v1/model/snapshots` with the train response's `operation_id` as `expect_operation_id`, copied to `model.npz` (juniper-ml#2211); a 409 is `outcome: degraded` (exit 1) with no re-fit. Only a service that returns no `operation_id` gets the old re-fit, which re-runs the `juniper-recurrence` CLI the launcher recorded (`ports.json` `recurrence_launch.cli`, W1.9), and only under rerun parity: the same interpreter and `juniper-recurrence-model` version that `serve` ran. A mismatch is `outcome: degraded` (exit 1) and the CLI is not started.
 `recurrence_up` exports `JUNIPER_RECURRENCE_SNAPSHOTS_DIR=$RUN_DIR/snapshots` (W1.10); a YAML `service:` key still outranks it and the two log knobs. Full contract: [REFERENCE — Recurrence launch record](REFERENCE.md#recurrence-launch-record-and-service-env).
+
+Tip: a snapshot save that gets any status but 201, loses the connection, disagrees on `size_bytes` (a missing field is `None`), or fails the copy does not re-fit either. The run stays `degraded` (exit 1), not exit 3. A bad copy deletes `artifacts/results/model.npz`; an HTTP error leaves an older file where it was. [REFERENCE — A failed snapshot save does not re-fit](REFERENCE.md#a-failed-snapshot-save-does-not-re-fit).
 
 Tip: `compare_baseline.py` is a **split** gate (exact `step_count`, ungated speed). The #1710 counterexample is
 **settled**: a corpus census (333 runs) showed all 29 divergences are explained by `completion_reason`, and #1733 made
 the termination branch part of the precondition — a branch flip now REFUSES (2) instead of FAILing (1). #1741 + #1743
 closed the writer/comparator asymmetry, so the comparator now refuses unmeasured / `timed_out` / zero-work cells too.
 **Still do not wire it to CI** — not because it is unsound, but because *whether the run tier gates at all* is an
-decision the owner CLOSED on 2026-09-07 (§6 of the P1 design) — structurally: host identity is a
+decision the Overtoad CLOSED on 2026-09-07 (§6 of the P1 design) — structurally: host identity is a
 blocking refusal, CI is `ubuntu-latest` with no self-hosted runner, so it would exit 2 REFUSED on
 every CI run. It is an operator tool, meaningful only on the baseline host.
 Full contract: [REFERENCE — Perf-Lane Work Gate](REFERENCE.md#perf-lane-work-gate).
@@ -701,7 +756,8 @@ Full contract: [REFERENCE — Perf-Lane Split Comparator](REFERENCE.md#perf-lane
 Tip: `run_suite` `aggregate.csv` / `REPORT.md` now carry both gate inputs (`step_count` WORK, mean step SPEED) beside de-ratified `wall_seconds`. `--compare-baseline TAG` pastes a verdict but **does not** change the suite exit code (P1 §6 still open). Report table is milliseconds; CSV is seconds. See [REFERENCE — Suite Report Gate Inputs](REFERENCE.md#suite-report-gate-inputs).
 
 Tip: a recurrence cell that trained but lost an enabled predict / crossval / `save_model` phase is `degraded` (W0.3): never counted as succeeded, re-run by `--resume`, suite exit 1.
-`train_r2` is `stats.recurrence.final_metrics.r2` and `cv_r2` is `crossval.eval_aggregate.r2` — blank, not 0, when crossval is null; `0.0` and `-18081.0` are real values. Cascor headline accuracy columns stay empty (`APD-ML-002`).
+`train_r2` is `stats.recurrence.final_metrics.r2` and `cv_r2` is `crossval.eval_aggregate.r2` — blank, not 0, when crossval is null; `0.0` and `-18081.0` are real values. Cascor cells carry `train_accuracy` / `val_accuracy` from `stats.cascor.final` since 2026-10-26 (`APD-ML-002`); `val_accuracy` is selected-on, not held out. Since juniper-ml#2064 they also carry the held-out `test_accuracy` / `test_f1` / `test_precision` / `test_recall` / `test_roc_auc`, but only from a final evaluation of the TEST split (`stats.cascor.eval_scalars.split == "test"`): a validation final block, or none, leaves them blank, and `test_accuracy` needs a cascor with juniper-cascor#731. `final_accuracy` is refused. A NaN or infinite value fails any band. Backfill an older suite with `run_suite.py --reaggregate SUITE_DIR`, which launches nothing.
+A readable `stats.json` that is `{}` or has no headline columns is the source, so the registry's recorded metrics stay off the report. A missing, invalid, or non-object file is what prints those recorded metrics. See [REFERENCE — An empty stats.json is not a missing file](REFERENCE.md#an-empty-statsjson-is-not-a-missing-file).
 See [REFERENCE — Recurrence Degraded Outcome and Headline Metrics](REFERENCE.md#recurrence-degraded-outcome-and-headline-metrics).
 
 Tip: on a failed `*_up` leg, `do_up` auto-calls `teardown_run` (because `ports.json` is written before launches). Expect `bring-up failed — tearing the partial run back down`, then inspect `$RUN_DIR/logs/` + `teardown.json` before retrying. Pidfile refuse → kill-by-port on the recorded port only (open #923).
@@ -720,8 +776,8 @@ Tip: `util/check_conda_env_torch.bash ENV` classifies `import torch` / `torch._C
 Tip: after a crashed Juniper pytest session, run `util/reap_pytest_orphans.bash --dry-run` first. The awk gate keeps only current-user python whose cmdline has `JuniperC*` or `Juniper/worktrees/`; `skipped` is a ps→gone / missing-`PPid:` race, not a kill. See [REFERENCE.md § Pytest Orphan Reaper](REFERENCE.md#pytest-orphan-reaper).
 
 Tip: pointer-follow soak — `python3 util/soak_run_probe.py --dry-run` then run; **score with `--reveal` only after**.
-Default pick is least-covered (pooled estimate). For characterisation / a relocation decision pass `--probe-id`.
-The 2026-09-04 runs (#1616) showed the strata are real, but membership is mostly unresolved at these n. **The verdict is now `BET-FAILING`** (43/35, 60.5%), so a real run refuses without `--force` — and `--force` is an open owner decision. Two corrections to what that PR reported: its `p=0.0017` was a **parametric bootstrap**, not the permutation test it was labelled (a real label shuffle is far more extreme); and **nothing predicts stratum membership** — the "nearby test / owning script" account and all three successor candidates are refuted (`notes/JUNIPER_2026-09-09_JUNIPER-ML_SOAK-STRATUM-PREDICTOR-ANALYSIS.md`).
+Default pick is least-covered (pooled estimate). For characterization / a relocation decision pass `--probe-id`.
+The 2026-09-04 runs (#1616) showed the strata are real, but membership is mostly unresolved at these n. **The verdict is now `BET-FAILING`** (43/35, 60.5%), so a real run refuses without `--force` — and `--force` is an open Overtoad decision. Two corrections to what that PR reported: its `p=0.0017` was a **parametric bootstrap**, not the permutation test it was labeled (a real label shuffle is far more extreme); and **nothing predicts stratum membership** — the "nearby test / owning script" account and all three successor candidates are refuted (`notes/JUNIPER_2026-09-09_JUNIPER-ML_SOAK-STRATUM-PREDICTOR-ANALYSIS.md`).
 Keep `stream.jsonl` if `parse_events` crashes — a string `message` raises after the session is spent.
 `status` exit 1 is often an open escalation, not a broken tool.
 Full contract: [REFERENCE — Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak).
@@ -752,14 +808,20 @@ The watchdog has no default job id — an absent `--backup-id` records `JOB_MISS
 Deploy with `bash util/ad-hoc/yamaguchi_watchdog_deploy.bash --backup-id <id>` after the primary checkout is synced; do not copy the unit alone.
 Full contract: [REFERENCE — Yamaguchi Duplicati Server Client](REFERENCE.md#yamaguchi-duplicati-server-client).
 
+Tip: Phase D's settings-key write (`util/ad-hoc/2026-10-29_write_matched_settings_key.py`) re-derives the `ENV_ACTIVE_KEY` form and never prints the value or a hash.
+`--dry-run` writes nothing and still refuses an existing `--out`, an undeliverable form, or a second key hash. The real run is `O_EXCL`, mode `0600`. Trust the last `wrote` / `removed` line.
+The confinement trial is a byte copy of `duplicati.service` plus `util/ad-hoc/2026-10-29_duplicati-trial-override.conf`; its wrapper stays off `/run` (`noexec` → `203/EXEC`).
+Full contract: [REFERENCE — Phase D Trial Drop-In and Settings-Key Write](REFERENCE.md#phase-d-trial-drop-in-and-settings-key-write).
+
 Tip: `util/juniper-backup.bash` writes per-repo `.tbz2.gpg` (bzip2). Restore with `gpg -d FILE | tar -xjf -`, not `-xzf`. `--dry-run` must exit without writing. Exit 4 is PARTIAL (already-verified copies stay). Unattended verify is `--list-packets` only — it does not prove the tar is intact. Distinct from the Duplicati `$HOME` lane.
 Full contract: [REFERENCE — Juniper Project-Tree Backup](REFERENCE.md#juniper-project-tree-backup).
 
 Tip: before merging a Cursor-fleet batch, run `python util/fleet_triage/predict_merge.py --batch --json`.
-Prefer heal PRs first (title/branch tokens `restore`/`heal`/`repair`/`fix-first` sort ahead of colliding
+Prefer heal PRs first (a `fix/` / `heal/` / `hotfix/` branch, or a `fix(` / `fix:` / `heal` title, sorts ahead of colliding
 feat PRs); never treat script exit `0` as “all clean” — read each `verdict`. Symbol screen matches
-`main-verify` (#895). Docs screen is stricter (any removed `.md` line; unified-diff `---` headers never
-count) but honors `Allow-Docs-Rewrite` trailers (#926). Docs-only PRs skip the pre-commit battery.
+`main-verify` (#895). Docs screen uses `main-verify`'s thresholds on every changed `.md` (a small swap is not damage)
+and honors `Allow-Docs-Rewrite` trailers (#926). Docs-only PRs skip the pre-commit battery.
+The scratch is `git init` plus alternates and copies the checkout's `shallow` file. `git fetch origin` first.
 See [REFERENCE.md § Fleet Triage](REFERENCE.md#fleet-triage-and-sequence-safety).
 
 Tip: flood CI gates (#869/#880) — per-PR `Sequence Safety` is a **required** `juniper-ml-rules` context, even though it is absent from Quality Gate `needs:`. The `ci.yml` banner said advisory until 2026-10-08.
@@ -784,7 +846,10 @@ only input is `secrets.ANTHROPIC_API_KEY` (a **repo** secret). The job `if:` req
 
 Tip: meta publish Gate 1 polls TestPyPI 10×6s (~60s ceiling) for the just-uploaded wheel, then runs **three** local-wheel installs (bare → `[clients]` → `[tools]`; never `--no-deps` on the installs, never `--extra-index-url`, never the heavy extras) before PyPI. Do not restore `sleep 30`.
 
-Tip: the six shared `publish-*.yml` are Release-only (`release: published`; no `push: tags` — the #555 double-publish race); a bare `git push <tag>` starts **no run**. Each is tag-prefix-guarded, with a `--no-deps` TestPyPI-only 5×10s verify and `skip-existing: true`. Do not resurrect a `Require a GitHub Release for this tag` step under `if: github.event_name == 'push'` — that condition is unreachable (#1310). See [REFERENCE — Build and Release](REFERENCE.md#build-and-release).
+Tip: the six shared `publish-*.yml` are Release-only (`release: published`; no `push: tags` — the #555 double-publish race); a bare `git push <tag>` starts **no run**. Each is tag-prefix-guarded, with a `--no-deps` TestPyPI-only 5×10s verify. Do not resurrect a `Require a GitHub Release for this tag` step under `if: github.event_name == 'push'` — that condition is unreachable (#1310). See [REFERENCE — Build and Release](REFERENCE.md#build-and-release).
+
+Tip: all seven publishers build once and check by sha256 (juniper-cascor#763 / #767's one-artifact template, swept by #777): both publish jobs upload the build job's artifact (dist and `SHA256SUMS`, 90 days), TestPyPI's JSON must list exactly those sha256 after the TestPyPI upload and again before the PyPI one, and PyPI's after; no `skip-existing`; only the uploading jobs hold `id-token: write`. The install check runs in its own job, `Verify the TestPyPI install` (`contents: read` alone), which PyPI needs; each workflow `env` names `PUBLISH_TAG_PREFIX`, and a plain dispatch builds only from the workflow's own tag.
+A release that did not reach PyPI: dispatch its workflow from the tag with `-f republish_from_testpypi=true` (copies TestPyPI's files, builds nothing, and refuses unless the tag's newest release run passed both TestPyPI jobs); if that fails, or a TestPyPI job failed on index lag, within 30 days **Re-run failed jobs**, never "Re-run all jobs"; otherwise, and for a failed install check, cut a new patch version, never a re-cut. A failed `Verify PyPI serves exactly these files` means the files are already on PyPI: a mismatch needs a new patch version, a check that gave up waiting **Re-run failed jobs** on the run whose check gave up. See [REFERENCE — One artifact, and recovering a release that did not reach PyPI](REFERENCE.md#one-artifact-and-recovering-a-release-that-did-not-reach-pypi).
 
 Tip: shared-package `ci-*.yml` (six sub-packages) must keep path self-inclusion, matrix floors, `--cov-fail-under`, and a blocking `juniper-coverage-gap-map --enforce`. Dropping the workflow self-path or `--enforce` ships green while the package suite stops running or stops enforcing gaps; service-core installs sibling `juniper-model-core` from the monorepo root (no test-job `working-directory`). Full table: [REFERENCE — Shared-Package CI](REFERENCE.md#shared-package-ci-workflows).
 
@@ -800,13 +865,28 @@ Tip: the NPZ contract is SIX keys — `X_val` / `y_val`, never `X_eval`. Decisio
 
 Tip: a renderer `ValueError` is a per-plot SKIP (exit `0`, no PNG); missing matplotlib, a failed payload fetch, or any other render exception is SKIP **and** acceptance failure (exit `1`). Inspect `jq '.driver.plots' $RUN_DIR/manifest.json`. See [REFERENCE — Plot SKIP vs acceptance](REFERENCE.md#plot-skip-vs-acceptance-valueerror-contract).
 
+Tip: a `/ws/workers` close **4029** `Rate limited` is `ConnectionRateLimiter`, and only when `attach_worker_pool` was given one. Refill is `max_connections_per_minute / 60` tokens per second and stops at `burst_size` (defaults 10/min and 3). A refusal keeps the fractional token. The source is the client host, or `unknown`. `Too many rejected handshakes` is `HandshakeCooldown`, a `/ws/control` 4029; `/ws/workers` has no cooldown. See [REFERENCE — worker connection bucket](REFERENCE.md#the-worker-connection-bucket-refills-only-up-to-its-burst).
+
 Tip: PF-1 repeats are a **matrix axis**, not `include` entries (`include` does not inherit `matrix`). `max_epochs` and `output_epochs` must both be `4000`. `scrape_confirmed` is not `target_file_written` — five bridged PF-1 runs wrote the file while Prometheus held zero series. Thresholds are unratified; PF-4/PF-8 are not driver suites. See [REFERENCE — PF Scenario Suites](REFERENCE.md#pf-scenario-suites).
 
-Tip: a non-ASCII `X-API-Key` is a **401** on HTTP and close **4001** on a WebSocket, never a 500 — on `main`. Published `juniper-service-core` **0.7.0** still compares keys as `str` (`hmac.compare_digest` raises `TypeError`, a 500 that `FailedAuthThrottle` never counts). Do not catch that error, and do not turn Sentry frame locals back on — the comparison frame's locals hold the configured key. Published `juniper-observability` **0.4.0** still captures locals. See [REFERENCE — Non-ASCII API keys](REFERENCE.md#non-ascii-api-keys-and-sentry-frame-locals).
+Tip: from `juniper-service-core` **0.7.1** a non-ASCII `X-API-Key` is a **401** on HTTP and close **4001** on a WebSocket, not a 500; earlier releases compare `str`, and `hmac.compare_digest` raises `TypeError`. Do not catch that error, and do not turn Sentry frame locals back on — the comparison frame's locals hold the configured key. `juniper-observability`'s `configure_sentry` sends no frame locals from **0.4.1**. See [REFERENCE — Non-ASCII API keys](REFERENCE.md#non-ascii-api-keys-and-sentry-frame-locals).
 
 Tip: juniper-service-core invariants — `RequestBodyLimitMiddleware` always stream-caps POST/PUT/PATCH (`Content-Length` is a hint only); auth runs before rate limiting and 429s must pass `exc.headers` through; control-WS reject logs stay single-line via `_sanitize_for_log`; `ws_control_rate_limit_per_sec=0` yields `retry_after=3600` instead of dividing by zero; `/ws/workers` closes **4001** on bad auth and **4008** on a bad registration shape. See [REFERENCE — juniper-service-core](REFERENCE.md#juniper-service-core).
 
-Tip: REST client `base_url` on GitHub-main data/cascor/recurrence clients is normalised (case-insensitive scheme, `hostname` required, trailing `/v1` stripped). `HTTPS://host` on an older wheel silently becomes `http://HTTPS://host`. Cascor WS streams stay rstrip-only. Host cascor is `:8201`, constructor default is `:8200`. See [REFERENCE — HTTP Client Base-URL](REFERENCE.md#http-client-base-url-contract).
+Tip: `juniper_config_tools.env_with_legacy_alias` treats `""` as set, hides its `DeprecationWarning` outside `__main__`, and must not be chained with `or` when `""` is a real value (chain on `is not None`). PyPI `0.1.1` includes `py.typed`, so a fresh install is typed. The `0.1.0` wheel does not, and a pin to it still reads as `Any`. See [REFERENCE — juniper-config-tools](REFERENCE.md#juniper-config-tools).
+
+Tip: `FailedAuthThrottle` keeps 10,000 source IPs and drops the oldest window starts. Prune runs from `record_failure` every 100 failures, before that row is stored, so the table can sit at 10,001 and climb to 10,100. An evicted IP is not blocked, and `check()` does not put it back — the next 401 starts a fresh budget. The expiry test (`window_seconds=0`) does not pin this; `test_failed_auth_throttle_caps_live_entries_by_dropping_the_oldest` does.
+Full contract: [REFERENCE — The failed-auth table drops the oldest source IPs](REFERENCE.md#the-failed-auth-table-drops-the-oldest-source-ips).
+
+Tip: `/ws/training` resume is continuous through the seq just before the buffer (`last_seq == oldest - 1`). One older (a negative cursor reads as `0` first) is `resume_failed` `out_of_range` and the socket stays up with a fresh snapshot — discard the local tail. The handshake answers as juniper-cascor's does (unreleased): a `last_seq` above the last seq numbered is `out_of_range` too (through 0.7.2, with seqs buffered, `resume_ok`), one that is not a plain integer, or a `data` that is not an object, is `malformed_resume`, and a negative one reads as `0`; `juniper-service-core/tests/fixtures/ws_resume_answers.json` pins 60 frames in four states and must match juniper-cascor's copy byte for byte. A `resume_ok` misses nothing up to the moment the socket goes live (unreleased; first in the next juniper-service-core release, 0.8.0): a broadcast is sequenced and buffered even with no socket active, one that lands during the replay reaches the client before its socket goes live, every seq up to then arrives once and in order before the first live frame, and a resume that cannot stay continuous is closed **1011** `Resume replay incomplete` (best effort). Live frames keep the ordering any active socket has: two overlapping broadcasts can interleave. Through 0.7.2 it could miss either. A live socket whose broadcast send fails or times out is closed **1011** `Broadcast send failed or timed out` (unreleased, 0.8.0): reconnect and resume, and the missed frame is replayed while it is still buffered; through 0.7.2 it was dropped and left open. The dropped socket keeps its connection and per-IP slots until its handler returns (unreleased, 0.8.0), so neither cap is exceeded while it closes: a reconnect from its address past `max_connections_per_ip` (the dropped socket counts) is refused **1013** (HTTP 403 on uvicorn) until the old socket is gone, and one under both caps is admitted at once; `transport_stats()["dropped_connections"]` counts such sockets. A broadcast no socket could be sent (a `datetime`, a lone surrogate) is refused before it takes a seq and closes nothing: ERROR `Broadcast refused`, counted in `unserializable_messages_total`. A handler of your own on a `connect()` socket must drain with `receive()` after that close: a new `receive_text()` raises `RuntimeError`. Pending handshakes count toward the **1013** cap. Sockets with no client address share `"unknown"`. A broadcast whose `json.dumps` length equals 60000 is still one frame. See [REFERENCE — Training-stream resume](REFERENCE.md#training-stream-resume-and-the-connection-cap).
+
+Tip: a `/ws/control` or `/ws/workers` text frame of exactly **65536** characters is delivered (`len` of the decoded string). One more character closes control **1009** `Message too large` (next frame unread, rate limiter uncharged) or worker registration **4005**; the worker message loop reports the error and stays open.
+
+`/ws/training` does not measure text length. A binary frame of exactly 100 MiB passes the per-frame check (a result's attachments must total at most 100 MiB); stock uvicorn closes the connection with 1009 at `ws_max_size` (16 MiB) first. See [REFERENCE — a frame of 65536 characters](REFERENCE.md#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
+
+Tip: a worker task assigned for exactly `task_reassignment_timeout` (default **120s**) stays assigned. Any larger age requeues on the next health sweep (default every **10s**, and only after `start_monitor()`). The worker stays registered and is not canceled; its next idle heartbeat can receive the same task. A log line of `120.0s` is already over. See [REFERENCE — reassignment timeout](REFERENCE.md#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned).
+
+Tip: REST client `base_url` on GitHub-main data/cascor/recurrence clients is normalized (case-insensitive scheme, `hostname` required, trailing `/v1` stripped). `HTTPS://host` on an older wheel silently becomes `http://HTTPS://host`. Cascor WS streams stay rstrip-only. Host cascor is `:8201`, constructor default is `:8200`. See [REFERENCE — HTTP Client Base-URL](REFERENCE.md#http-client-base-url-contract).
 
 Tip: `predict_merge --pr` **hard-fails** (exit `2`) when `gh` exits nonzero or returns non-JSON, while `--batch` soft-`ERROR`s that row and keeps going. A deleted `.py` stays in `true_delta` for the symbol screen but is filtered out of the pre-commit battery, so a pure-deletion PR can be gate-clean and still `DAMAGED-FIX-FIRST`.
 
@@ -814,7 +894,7 @@ Tip: snapshot sidecar chain is index → classify → attribute → backfill. Pa
 
 Tip: snapshot attribution is not reproducible until juniper-ml#1333. `--seed` only samples which snapshots to score; `--dataset-seed` (default `DATASET_SEED=20260824`) pins generators that declare `seed=None`. spiral keeps its own seed. Do not export `JUNIPER_CASCOR_SNAPSHOTS_DIR` for the sidecar chain — pass `--root`. See [REFERENCE — Snapshot Attribution Dataset Pin](REFERENCE.md#snapshot-attribution-dataset-pin).
 
-Tip: P4 `include` cells do not inherit `matrix`. Oversize cascor stall is pool ≥ 16 **or** cap ≥ 64 (`stall_seconds` > 120). `per_run_timeout_seconds` must sit **above** the driver wall (equal loses the manifest). `e-j-h2h-wide-cap128` is n=2 — the description still says 3. Recurrence P4 cells report; they do not gate. See [REFERENCE — P4 Campaign Suites](REFERENCE.md#p4-campaign-suites).
+Tip: P4 `include` cells do not inherit `matrix`. Oversize cascor stall is pool ≥ 16 **or** cap ≥ 64 (`stall_seconds` > 120). `per_run_timeout_seconds` must sit **above** each cell's worst-case driver budget (equal loses the manifest); `run_suite` refuses the suite otherwise (juniper-ml#2210). `e-j-h2h-wide-cap128` is n=2 — the description still says 3. Recurrence P4 cells report; they do not gate. See [REFERENCE — P4 Campaign Suites](REFERENCE.md#p4-campaign-suites).
 
 Tip: `MEMORY.md` truncates silently newest-first at 200 lines / 25,000 UTF-8 bytes. Run `python3 util/memory_index_check.py` on the host that writes `~/.claude` — CI never sees the real file. The 120 cap is the **hook** (`len` after the `)`), not the line. `--accept` grandfathers and always exits 0; it does not evict. See [REFERENCE — MEMORY.md Index Check](REFERENCE.md#memorymd-index-check).
 Tip: after an `AGENTS.md` cut, re-run `python3 util/ad-hoc/2026-08-31_resident_gap_triage.py <repos> --min-score 3 --json OUT`. The scored **total will rise** — relocation removes resident identifiers, so the gap predicate starts matching them. Health is the score ≥ 3 count (and whether anything *new* appears there), not the total. `2026-08-28_hazard_triage.py` alone cannot find what was never in `AGENTS.md`. Full contract: [REFERENCE — Resident-Hazard Gap Triage](REFERENCE.md#resident-hazard-gap-triage).
@@ -840,7 +920,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | L2/L3 auditor green after permissions widen | Expected — bash is structure-only; `LiveClaudeWorkflowContractTests` pins the map |
 | Slack PR-budget WARN/ALARM | Open the `PR Budget Alarm` run step summary; drain oldest `cursor/` same-file clusters; confirm dashboard per-run caps. Raise thresholds only via `PR_BUDGET_WARN` / `PR_BUDGET_ALARM` repo vars. |
 | Budget alarm cron green but no Slack on breach | Confirm `SLACK_WEBHOOK_URL` is set; missing secret skips notification by design (run stays green). |
-| `predict_merge` exit `2` | Bad args / non-git `--repo-root` / missing `gh` / unresolved branch ref — not a damage finding. |
+| `predict_merge` exit `2` | Bad args / non-git `--repo-root` / missing `gh` / unresolved branch ref — not a damage finding. A history cut above the merge base in a shallow checkout, or a merge or ancestor check git could not complete, is the same exit in `--pr` (a soft `ERROR` row in `--batch`). |
 | `DAMAGED-FIX-FIRST` on intentional delete | Add `Allow-Symbol-Loss: func:…` (qualified) on a commit in the PR; re-run `--pr`. Label alone will not green `main-verify`. |
 | Local triage stuck in pre-commit | `JUNIPER_FLEET_SKIP_PRECOMMIT=1` (screens still run). |
 | Startup exits before launching services | Check the preflight output for missing `curl`, `ss`, conda, sibling repo directories, or occupied ports. |
@@ -851,23 +931,23 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Worker binary missing | Run `conda activate JuniperCascor1 && pip install juniper-cascor-worker`. |
 | `chop_all` cannot find `JuniperProject.pid` | Confirm `plant_all` finished in `nohup` mode and rerun with `JUNIPER_PROJECT_DIR` set to the same project root; for systemd mode, stop with `util/juniper_chop_all.bash --systemd`. |
 | Doctor green but Template Agent grounding dead | Re-run without `--no-discovery`; fix `util/prompt_discovery/cli.py` until it emits `schema_version` + `provenance.head_sha`. |
-| `predict_merge` exit `2` | Bad args / non-git `--repo-root` / missing `gh` — not a damage finding. (Unresolved tip in `--batch` is soft-`ERROR`, exit 0.) |
-| New `.md` falsely `DAMAGED-FIX-FIRST` | Header-counting bug class: only content `-` lines count; `---` file headers must be ignored (#910). |
+| `predict_merge` exit `2` | Bad args / non-git `--repo-root` / missing `gh` — not a damage finding. (Unresolved tip in `--batch` is soft-`ERROR`, exit 0.) A history cut above the merge base in a shallow checkout is the same class: `--pr` exit 2, `--batch` `ERROR`, not `NEEDS-UPDATE-BRANCH`. |
+| Docs PR `DAMAGED-FIX-FIRST` on a `.md` | Since juniper-ml#1004 the docs screen applies `juniper-docs-additions-check`'s rule (the console script itself since #1024): a deleted heading, or 5 or more deleted lines in a hunk that adds nothing. An in-place swap or a shorter deletion passes. An intended rewrite needs `Allow-Docs-Rewrite`. |
 | Docs-only PR “fails” gates | No `.py` in TRUE delta → battery `skip` (`no .py files in delta`), not fail. |
-| Heal PR not first in `--batch` order | Title or branch needs `restore`/`heal`/`repair`/`fix-first` (not bare `fix`/`hotfix`). |
+| Heal PR not first in `--batch` order | The head branch must start with `fix/`, `heal/` or `hotfix/`, or the title with `fix(`, `fix:` or `heal`. `restore`, `repair` and `fix-first` no longer promote. |
 | Local triage stuck in pre-commit | `JUNIPER_FLEET_SKIP_PRECOMMIT=1` (screens still run). |
 | `ast_symbol_screen.status=skip` in JSON | Checker missing/exit 2/non-JSON — **not** damage (#908). |
 | Isolated `--up` missing `python3.14` | Put `python3.14` on `PATH`; abort is before venv/pid create. |
 | Isolated data health / GIL oddities | Confirm `PYTHON_GIL=0` in launch; check `$JUNIPER_E2E_RUN_DIR/logs/juniper-data.log`. |
 | Isolated `--up` unset-var / odd conda failure | Need #785 nounset restore; check `JUNIPER_E2E_CONDA_DIR`. |
 | Isolated ports still busy after `--down` | Re-run `--down` or kill the `pid=` from `ss -tlnpH`; `--dry-run` never kills. |
-| Isolated health timeout | Inspect `/tmp/juniper-e2e/logs/*.log` (or `$JUNIPER_E2E_RUN_DIR/logs`); raise `JUNIPER_E2E_HEALTH_TIMEOUT` only after fixing the service. |
-| E2E matrix neighbouring row now PASS | Hand-edit, or `set_verdicts` on a row with an escaped pipe. Use fill/rescore; dry-run first. See [REFERENCE](REFERENCE.md#canopy-e2e-matrix-writes). |
+| Isolated health timeout | Inspect `$JUNIPER_E2E_RUN_DIR/logs/*.log` (default: juniper-ml's primary `tmp/juniper-e2e/logs`; a stack launched before 2026-10-26 logged under the system temp dir); raise `JUNIPER_E2E_HEALTH_TIMEOUT` only after fixing the service. |
+| E2E matrix neighboring row now PASS | Hand-edit, or `set_verdicts` on a row with an escaped pipe. Use fill/rescore; dry-run first. See [REFERENCE](REFERENCE.md#canopy-e2e-matrix-writes). |
 | `set_verdicts` wrote with no prompt | No dry-run. Review `--from` / `--set` before invoking. |
 | Planned next segment from `e2e_row_coverage.py` | Estimator. Use `e2e_unfilled_rows.py` against the ledger. |
 | Isolated canopy live but Candidate Metrics / Decision Boundary / Topology frozen at mount defaults | 12-slot starvation, not unwired. `e2e_f027_queues.py` first (queued-and-stuck vs never queued). Do **not** add a new Interval. See [REFERENCE — F-CANOPY-027](REFERENCE.md#f-canopy-027-poller-starvation-probes). |
 | Finding triage still shows an OPEN P0 after the body says FIXED | Disposition is the last 170 chars of the **header**, not the body. Put `FIXED` / `HEALED` / `ACCEPTED` in `**F-… — …**`. |
-| Finding triage counts ACCEPTED as still blocking Phase 2 | ACCEPTED is owner-deferred, not OPEN. `--open-only` hides it; totals still list `accepted`. |
+| Finding triage counts ACCEPTED as still blocking Phase 2 | ACCEPTED is Overtoad-deferred, not OPEN. `--open-only` hides it; totals still list `accepted`. |
 | Finding triage exit 0 with open P0/P1 | Always exits 0. Read the totals block. |
 | One green topology paint "closes" F-037 | Need 11 sessions. Census exit 0 with `painted==0` is a measured miss, not a harness fail. `scope=invalid` means train first. [F-CANOPY-037](REFERENCE.md#f-canopy-037-render-census). |
 | `list_runs.py` empty but runs exist | Default `--run-root` ignores `JUNIPER_EXP_RUN_ROOT`; pass `--run-root`. Non-convention names are invisible. |
@@ -882,7 +962,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Dataset driver import dies with `_PyObject_NextNotImplemented` | Prefix `LD_LIBRARY_PATH=`. Not a Playwright failure. |
 | Experiment `--up` misuse / exit `2` | Need one action + `--cascor` and/or `--recurrence`. |
 | Experiment health timeout | Check `$RUN_DIR/logs/`; default wait is `90s` (cold recurrence). Set `JUNIPER_EXP_PROJECT_DIR` in worktrees. |
-| Default `equities` create hangs / 30 s client timeout | Omitted `symbols` → all 503 S&P names (~34 min). Set `dataset.params.symbols`. `max_symbols` is a **silent** slice (`generator.py:286`). See [REFERENCE — Equities Symbol Cap](REFERENCE.md#equities-symbol-cap). |
+| Default `equities` create hangs / 30 s client timeout | The data service's `JUNIPER_DATA_EQUITIES_MAX_SYMBOLS` was raised, so an omitted `symbols` fans out over all 503 S&P names again (~34 min). Set `dataset.params.symbols`. At the default ceiling (14) the same request is refused at once with a 422, unless truncation is allowed. `max_symbols` only lowers the cap, and an over-cap list is refused or, with `allow_truncation`, cut and annotated — never sliced silently (juniper-data#354). See [REFERENCE — Equities Symbol Cap](REFERENCE.md#equities-symbol-cap). |
 | Experiment `bring-up failed` / partial stack | `do_up` already ran `teardown_run` — read `teardown.json` + logs; confirm lockdirs gone before retry. |
 | Suite report only useful number is `wall_seconds` | Pre-#1643 artifact — re-run on current `run_suite`; `wall_seconds` is de-ratified (~5% Grafana-bridge move). |
 | `--compare-baseline` FAIL / missing tag but suite exits 0 | Expected (reporting only). Read `REPORT.md`; run `compare_baseline.py` for its 0/1/2 exits. |
@@ -900,7 +980,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | `config_sha256` differs across PF-1 repeats | Expected — it hashes `experiment.description`. Use `workload_fingerprint` (`description`/`name` stripped, `seed` kept). |
 | Driver exit `1` stalled/timed_out | Cascor stall detector / wall budget; recurrence `timed_out` = train socket budget. See `manifest.json`. |
 | P4 cell `stalled` at ~130 s while healthy | Missing `stall_seconds` > 120 on pool ≥ 16 **or** cap ≥ 64. See [REFERENCE — P4](REFERENCE.md#p4-campaign-suites). |
-| P4 `timed_out` with no `manifest.json` | `per_run_timeout_seconds` ≤ driver wall — raise the subprocess ceiling. |
+| P4 `timed_out` with no `manifest.json` | `per_run_timeout_seconds` ≤ the worst-case driver budget — raise the subprocess ceiling. A current `run_suite` refuses that before launch (juniper-ml#2210). |
 | Quoted 3-seed spread at P4 cap 128 | Stale `suite.description`. n = 2 (`r0`/`r1`). |
 | `make_baseline` exit 2 on P4 E-D…E-G | Expected — recurrence work is not countable (#1683). |
 | Same `equities_seq` id, service-default r² −18081 in the audit and −20344.64 later | `dataset_id` hashes the request. Compare `meta.checksum` (`037baab7…` is the incomplete Scenario-B mint, `c02004e1…` the complete one). An all-zero AAPL `dividend` column is a silent fill, not "no dividends". See [REFERENCE — Equities Dataset Id](REFERENCE.md#equities-dataset-id-does-not-pin-array-content). |
@@ -917,7 +997,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | F-037 `sha=None` / one session "green" | Walk-up root needs both sibling repos; sample size 11 is the finding (`1/1` is not a claim). |
 | `register_open_set.py` `FileNotFoundError` | Cwd is not the repo root — the register path is relative. `cd` to juniper-ml, or run `register_status_crosscheck.py`. |
 | Register `AGREE` but a §4 cell is still OPEN | Whole-file `table_fixed` scan, or an ID-free count/rank sentence. Read the §4 row. [Close protocol](REFERENCE.md#defect-register-close-protocol). |
-| Driver exit `2` `dataset.split` / `from_dataset_split` | Recurrence allow-list is `{train, test, full}`. `"validation"` is refused; `X_val` is design-closed, not shipped. See [REFERENCE — Partition Contract](REFERENCE.md#train--val--test-partition-contract). |
+| Driver exit `2` `dataset.split` / `from_dataset_split` | Recurrence allow-list is `{train, val, test, full}`. `"validation"` is refused: the contract name is `val` (`X_val` shipped with decision 11). See [REFERENCE — Partition Contract](REFERENCE.md#train--val--test-partition-contract). |
 | `chop_all` logs `ERROR: PID file is empty` | Zero-byte pidfile is the empty arm of the same early wire (cleanup then `exit 1`). Re-plant; do not hand-create an empty file. |
 | Missing/empty pidfile but workers still up | Early wire already invoked cleanup; set `KILL_WORKERS=1` on that chop to opt into the pgrep reap before abort. |
 | Chop WARNING `cmdline does not match … skipping` | Stale/reused PID — `validate_pid` refused the kill; not a stop failure. Pidfile still truncates when `STOP_FAILURES == 0`. |
@@ -928,6 +1008,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Duplicati timer silent after logout | Linger was `no` — the original failure class. Confirm `list-timers duplicati-backup.timer` |
 | Duplicati `FATAL` unmounted dest / tmpfs tempdir | Mount the backup volume; point `DUPLICATI_TEMP_DIR` at any disk-backed path (the runner refuses a RAM-backed one outright, and `/tmp` is tmpfs here) |
 | Duplicati skip then next run escalates | Expected — skip overwrites `result=OK`. Inspect `~/.local/state/duplicati/{last-run.status,failures.log}` |
+| Phase D key write `REFUSED: … already exists` or `NONE` after the probe matched | Never replace a key. `NONE` after an `ENV_ACTIVE_KEY` probe match means the probe and the tool disagree (are `--env` and `--db` the probe's own paths?) — stop and keep the `.env`. Trust a `wrote … both match` or `removed` line over the exit status |
 | `juniper-backup` restore `tar` fails | Use `-xjf`, not `-xzf`. Archives are bzip2 (`.tbz2.gpg`). |
 | `juniper-backup` exit 4 PARTIAL | A device/copy failed; already-verified archives stay. Re-run makes a new UUID. |
 | `juniper-backup` `FATAL: gpg recipient not found` | Both `ENCRYPT_KEYS` UIDs must resolve in the local keyring before tar starts. |
@@ -939,7 +1020,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Soak `probe-run --outcome miss` rejected | Missing `--class` (`discoverability` / `hazard` / `pointer-defect`). |
 | Soak `status` exits 1 with an otherwise healthy rate | Open escalation or `BET-FAILING` — do **not** `resolve` to green the exit code. |
 | Soak probe reaped / no `status.json` | Pidfile was under `reports/soak/runs/` (unscanned) or interpreter was `JuniperC*`. Use `/usr/bin/python3`. |
-| `predict_merge` exit `2` | Bad args / non-git `--repo-root` / missing `gh` / unresolved branch ref — not a damage finding. |
+| `predict_merge` exit `2` | Bad args / non-git `--repo-root` / missing `gh` / unresolved branch ref — not a damage finding. A history cut above the merge base in a shallow checkout, or a merge or ancestor check git could not complete, is the same exit in `--pr` (a soft `ERROR` row in `--batch`). |
 | Fleet `DAMAGED` on intentional docs rewrite | Add `Allow-Docs-Rewrite: <path>` or `*` in BASE..RESULT (#926); wrong-path trailers do not waive. |
 | Mixed `--systemd` / pidfile modes | Match plant and chop modes; systemd never writes `JuniperProject.pid`. |
 | Plant WARNING `invalid health-check interval` / stuck health wait | Unset `HEALTH_CHECK_INTERVAL` or set a positive integer (default `2`); `0` was a busy-loop. |
@@ -975,6 +1056,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Lockfile PR, pin lines unchanged | Expected. Diff `grep -v '^#'` of the new `conf/*_<timestamp>.*` snapshot against the untimestamped file. The snapshot is the pre-rewrite copy. |
 | `test_ci_tools_drift` red after a ci-tools bump | Widen the `<Y` ceiling in `lockfile-update.yml` + `ci.yml` + `docs-full-check.yml` in the same PR. |
 | `Verify AGENTS.md Last Updated` fails | You changed `AGENTS.md` without bumping `**Last Updated**:`. Set it to today's UTC date and push. |
+| `safe_merge` SHA is absent from `main` | Expected for a squash (the default). The line prints the verified `headRefOid`. Read `mergeCommit.oid` for the squash commit. `--repo` is the bare name. See [REFERENCE](REFERENCE.md#the-merged-lines-sha-is-the-verified-head). |
 | Soak `--dry-run` exits 2 with no preview | Pre-#1690 refuse-before-dry-run. After #1690 a terminal verdict still previews (NOTE on stderr). Do not pass `--force` just to see the preview. |
 | Soak real run exits 2 with `REFUSING` | Ledger is `BET-FAILING` / `HOLDS-AT-*`. `--force` overrides a real run only; disable the timer if the pooled question is done. |
 | Soak `--probe-id P19` → `no such probe` | Use the full slug (`P19-port-check-fail-opens`). |
@@ -1035,20 +1117,24 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Suite `--resume` re-ran a failure | Expected — only `succeeded` is skipped. |
 | Cell printed `degraded (crossval failed: …)`, suite exit 1 | Train succeeded; an enabled phase did not (W0.3). Read `phases` in `manifest.json`. An `X_full` 422 is F-E1 (a model without `derive_full_split`), not a science result. |
 | Recurrence `cv_r2` cell is blank in `aggregate.csv` | Crossval was null, disabled, or failed. Blank is not 0. `train_r2` still comes from `final_metrics.r2`. |
+| Cascor `aggregate.csv` has no accuracy column | Aggregated before 2026-10-26 (`APD-ML-002`). `run_suite.py --reaggregate SUITE_DIR` re-renders it and launches nothing; `--resume` would re-run incomplete cells. |
+| `aggregate.csv` blank while registry `metrics` are set | `stats.json` is a JSON object with no headline, including `{}`. A missing, invalid, or non-object file would have printed the recorded metrics. [An empty stats.json](REFERENCE.md#an-empty-statsjson-is-not-a-missing-file). |
 | Suite bridged vs unbridged hashes differ | Use `JUNIPER_SUITE_GRAFANA_BRIDGE=1`; do not put the bridge in the YAML. |
 | `residuals.png` has only 2 panels | Optional `target_dt_*` missing or length-mismatched — pred/truth still plotted; not a SKIP. |
 | PF-1 `--dry-run` shows ≠5 cells or mixed budgets | Repeats leaked into `include`, or the 4000/4000 epoch pair was split. Stop. |
 | PF-1 `scrape_confirmed: false`, file present | Cell died before file_sd + scrape (15 s + 15 s). Need `(10, 10)` + 4000/4000 and `JUNIPER_SUITE_GRAFANA_BRIDGE=1`. |
 | PF-1 `drive` ~15 s / 32 steps | Smoke pair (50/50) won — set **both** `max_epochs` and `output_epochs` to 4000. |
 | PF-3 `stalled` at ~120 s while candidates train | Missing `execution.stall_seconds` > 120, or wall still inherited 600 from `spiral-smoke`. |
-| PF-3 `timed_out` / `exit_code: null` / no manifest | `per_run_timeout_seconds` ≤ wall budget — suite killed the driver. |
+| PF-3 `timed_out` / `exit_code: null` / no manifest | `per_run_timeout_seconds` ≤ the worst-case driver budget — suite killed the driver (refused before launch since juniper-ml#2210). |
 | Green PF-5/6/7 treated as a work-gate | Thresholds unratified. Those files measure fit time. Instruments, not verdicts. |
 | `make_baseline` / `compare_baseline` says "no countable work" | Recurrence suite — expected refuse (#1683). Report via `read_run_metrics.py --run RUN_DIR --json`; do not bless a speed-only baseline. |
 | Recurrence `work_invariant` is false on identical-looking cells | Third state: `work_countable` is false, so the invariant is false because the question does not apply. Use `--json`. |
 | `stats.json` `wall_seconds` looks like the SPEED half | De-ratified `timings.total` (plots + bring-up). Cascor SPEED is `mean_step_seconds` via `read_run_metrics`. |
 | Recurrence `stats.recurrence` has no duration | Expected — train/crossval seconds are `outcome.timings`. `n_epochs` is not a work count. |
+| Cascor `eval_scalars` all null, or differ from an older run's | `/2` (juniper-ml#2064): they are the final evaluation, and `absent` says why there is none. A `/1` file's `eval_scalars` are the in-loop values; check `schema` before comparing. |
 | Hand-written recurrence crossval blows up (eval r² ~ −2×10^4) while the E-H suite cell is ~ −0.1 | The body omitted the `train:` keys: each fold fits a new linear model at `default_ridge`, which the E-H YAML's own `service:` block pins to 0.0. Send the `train:` block. [REFERENCE — Recurrence Crossval Hyperparameters](REFERENCE.md#recurrence-crossval-hyperparameters). |
 | Recurrence train exit `4`, `HTTP 409` in `phases.train.error` | Another caller holds the service's `train_lock` (a timed-out driver fit keeps running). juniper-recurrence `main` names the holder in the 409 and in `GET /v1/training/status`. [REFERENCE — One caller per recurrence service](REFERENCE.md#one-caller-per-recurrence-service). |
+| `outcome` is `degraded`, `phases.save_model` is `failed`, and `model.npz` is missing or was just deleted | Train returned an `operation_id`, so a failed snapshot save does not re-fit (`save_model_rerun` is null, exit 1, not 3). A size mismatch, including a missing `size_bytes`, or a copy `OSError` deletes `artifacts/results/model.npz`. An HTTP error does not. [REFERENCE — A failed snapshot save does not re-fit](REFERENCE.md#a-failed-snapshot-save-does-not-re-fit). |
 | Recurrence phase error quotes a header value | `map_data_error` relays upstream exception text, and the driver copies it into the manifest, `stats.json` and the suite registry. Rotate the key; do not paste those files. [REFERENCE — Recurrence Upstream Error Text](REFERENCE.md#recurrence-upstream-error-text). |
 | `scrape_confirmed` is null / `target_file_written` is true | Unreachable Prometheus ≠ zero series. Five PF-1 runs wrote a target and Prometheus held nothing. |
 | `python util/experiments/stats_summary.py` does nothing useful | No `__main__`. The driver writes the files; you `jq` them. |
@@ -1059,9 +1145,21 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | WS stream does not default `ws://` / reject hostless | Deliberate — `CascorTrainingStream` / `CascorControlStream` only `rstrip("/")`. |
 | A probe gets 429 on `/v1/health` | Health/docs/metrics are exempt in service-core — check an upstream proxy or a non-exempt path. |
 | Large POST accepted despite the body limit | The mutating-method stream cap must be unconditional; a `Content-Length`-only fast path is the bypass. |
+| POST of exactly the body cap returns 413 | Both checks use `>`. A body that fills `max_bytes`, including chunks that sum to it, is delivered on `request._body`. The next byte is 413 and the route does not run. [REFERENCE](REFERENCE.md#a-body-that-fills-the-cap-is-delivered). |
+| Large GET or DELETE accepted | Only POST, PUT, and PATCH are stream-capped. Other methods 413 only when `Content-Length` is an integer greater than the cap. |
 | Control-WS reject log spans multiple lines | `_sanitize_for_log` regression — never interpolate raw Origin/command into logger format strings. |
+| `/ws/control` takes a burst, then `rate_limited` | Token bucket. Idle time does not bank more than `ws_control_rate_limit_per_sec` tokens. A denial does not spend one. [REFERENCE](REFERENCE.md#control-channel-burst-origin-match-and-cooldown-edges). |
+| `/ws/control` is HTTP 403 | Pre-accept close; below `--log-level trace` no log carries the code (at trace, `uvicorn.asgi` logs the `websocket.close` message with it). uvicorn logs `"WebSocket /ws/control" 403`; the handler logs WARNING `blocked (cooldown)` for 4029 and INFO `not in allowlist` / `no Origin header` for 4003 (visible only with an INFO handler); the kill switch (1013) logs nothing, and a failed key (4001) logs nothing except on the rejection that starts the cooldown (WARNING `blocked for 300s (cooldown triggered)`, still a 4001). |
+| Control IP blocked on the 10th bad handshake | Default `>= 10` inside 60 s, then 300 s. A rejection aged exactly 60 s does not count. The block lifts at `blocked_until`. |
 | Worker WS closes 4001 / 4008 | 4001 = API-key auth enabled (send `X-API-Key`); 4008 = registration shape (string `worker_id` + dict `capabilities`). |
-| Non-ASCII `X-API-Key` is a 500 | Published `juniper-service-core` 0.7.0: `hmac.compare_digest` raises on a non-ASCII `str`, which is not an `HTTPException`. `main` compares UTF-8 bytes (`surrogatepass`, juniper-ml#2086, unreleased). Do not catch the `TypeError`; do not re-enable Sentry locals. |
+| GPU stays hot after the worker went idle | A heartbeat field omitted or sent as JSON `null` keeps the old reading. A reported `0` replaces it. [REFERENCE](REFERENCE.md#a-measured-zero-heartbeat-overwrites). |
+| Registry still lists a worker aged exactly 30 s, but the idle pool does not | `is_alive` is strict `<`. That worker is stale. The health monitor deregisters it; assignment can still happen until the sweep. |
+| Non-ASCII `X-API-Key` is a 500 | Before `juniper-service-core` 0.7.1, `hmac.compare_digest` raises on a non-ASCII `str`, which is not an `HTTPException`. The byte compare (`surrogatepass`) is first released in service-core 0.7.1; juniper-data, juniper-cascor and juniper-canopy carry their own copies, first comparing bytes in 0.17.0, 0.12.0 and 0.9.0. Do not catch the `TypeError`; do not re-enable Sentry locals. |
+| Training WS `resume_failed` `out_of_range`, then `initial_status` | The seq (a negative one read as `0`) is older than the buffer's `oldest - 1` or above the last seq numbered (unreleased), the buffer is empty and `last_seq > 0`, or replay is disabled. The socket stayed up. Discard the local tail. [REFERENCE](REFERENCE.md#training-stream-resume-and-the-connection-cap). |
+| Training WS closed 1011 `Resume replay incomplete` after `resume_ok` | A replay or catch-up send failed, a burst during the replay evicted a seq the client still needed, or the manager raised (an override of `promote_to_active` without `replayed_through` does, on every resume) or returned a false value such as `None` (an override that drops `super()`'s return does; only INFO is logged). A failed send, most often a client that hung up, is logged at INFO. What arrived is gap-free; reconnect and resume. Unreleased; first in the next juniper-service-core release (0.8.0). [REFERENCE](REFERENCE.md#training-stream-resume-and-the-connection-cap). |
+| Training WS closed **1011** `Broadcast send failed or timed out` | A live broadcast's send to it raised or timed out (`send_timeout_seconds`, default 0.5 s): a slow client, or a frame the transport refused. INFO `Broadcast of seq N failed for K socket(s)`; a timeout adds the WARNING `WebSocket send timed out`. Reconnect and resume from the last seq held. A frame `send_json` cannot serialize closes no socket: it is refused before it takes a seq (ERROR `Broadcast refused`). Unreleased (0.8.0); through 0.7.2 the socket was left open on a stream nothing was sent to. [REFERENCE](REFERENCE.md#training-stream-resume-and-the-connection-cap). |
+| Training WS handshake refused (HTTP 403 on uvicorn; ASGI close 1013) while few training sockets show | Pending resume handshakes count toward `max_connections` (default 50). Address-less clients share the `"unknown"` per-IP bucket (default 5). |
+| A throttled source IP is allowed again inside its window | The 10,000-IP cap dropped that row (oldest window start). The next 401 starts a fresh budget. `check()` does not restore the row. |
 | `--batch` row `verdict=ERROR` | Soft-fail for that tip only; the other PRs in the report remain valid. `--pr` would have exited `2` instead. |
 | Deleted `.py` gate-clean but `DAMAGED` | The battery skipped the missing path while the symbol screen saw `LOST` — expected. |
 | `snapshot_index` / classify / backfill: `h5py is required` | `conda activate JuniperCascor1` — all four tools import `h5py` via `snapshot_index`. |
@@ -1079,9 +1177,12 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Quoted 23/200 blocking from the 2026-08-10 note | Historical. Re-run; do not strip a ruleset from a one-shot empty sample. |
 | Suite exit `2` unknown `execution:` key | Typo (`stall_second`). R-6 (`tests/test_experiment_suite_yamls.py`) catches this on shipped suites. |
 | Suite exit `2` cascor parallel | Launched cascor below 0.10.0 or version unreadable — sequential, or retarget `JUNIPER_EXP_CASCOR_SRC_DIR`. |
-| Suite cells `stalled` ~130 s then finish | Candidate-phase inert stall — set `execution.stall_seconds`; size `per_run_timeout_seconds` above the wall. |
+| Suite cells `stalled` ~130 s then finish | Candidate-phase inert stall — set `execution.stall_seconds`; size `per_run_timeout_seconds` above the worst-case driver budget. |
 | `--resume` re-runs a green cell | Only `registry.jsonl` `succeeded` is skipped; missing resume dir is exit `2`. |
 | Repeats ran the smoke config | `include` does not inherit `matrix` — put the repeat axis on `matrix` (PF-1). |
+| Worker logs `suspiciously_fast: 0.000s` and still accepts | Score present, duration absent: the coordinator times it as `0.0`. The detector only warns. See [REFERENCE](REFERENCE.md#worker-result-anomaly-detector). |
+
+With an `AnomalyDetector` wired (the coordinator default is `None`), a scored worker result with no `duration` logs `suspiciously_fast: 0.000s` and is still accepted. Bounds are strict (`< 0.1` s, `> 0.999`, `abs(score) < 0.001`). When every retained score (window 10, at least three) prints the same to six decimals, the result is `duplicate_scores`. See [REFERENCE — Worker Result Anomaly Detector](REFERENCE.md#worker-result-anomaly-detector).
 
 ## Quick Reference Tables
 
@@ -1114,19 +1215,34 @@ Metric pattern: `<namespace>_<subsystem>_<metric>_<unit>` -- namespaces: `junipe
 
 ---
 
+## Host-check wording (turing)
+
+A G-TOOLS kubectl failure names task D3 first. Docker Desktop installs `/usr/local/bin/kubectl`, and on turing that link is the client the gate sees (v1.22.4, inside Docker.app). Task D4 (kubectl 1.36.x) still needs re-planning under the D6 ruling.
+
+G-MEM's memory line is `free + speculative + inactive`. `bash util/macvm_ctl.bash status` still prints `free + inactive` for the same MiB: its `free` row is Pages free plus Pages speculative. `conf/hosts/turing/expected.yaml` comments still use the older sentences. [REFERENCE — Host-Check Wording](REFERENCE.md#host-check-wording-e-h3).
+
+```bash
+python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM --check
+```
+
+---
+
 ## Cross-References
 
 - [Ecosystem Guide](../AGENTS.md) -- project map, dependency graph, conventions
 - [Resident-Hazard Gap Triage](REFERENCE.md#resident-hazard-gap-triage) -- three scanners; the candidate count grows after a cut
 - [juniper-ml REFERENCE](REFERENCE.md) -- package metadata, extras, version history
-- [Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak) -- seeded probes, characterisation vs least-covered, scoring pitfalls
+- [juniper-config-tools](REFERENCE.md#juniper-config-tools) -- `""` is set; `DeprecationWarning` is silent outside `__main__`; PyPI `0.1.1` ships `py.typed`; `0.1.0` does not
+- [Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak) -- seeded probes, characterization vs least-covered, scoring pitfalls
 - [Perf-Lane Split Comparator](REFERENCE.md#perf-lane-split-comparator) -- identity first, work exact / speed reported, exit 0/1/2, waiver cannot mask REFUSED
 - [CSV Import Byte Cap](REFERENCE.md#csv-import-byte-cap) -- 128 MiB, 422 until opt-in, experiment-stack `IMPORT_DIR` pitfall
 - [Defect Register Close Protocol](REFERENCE.md#defect-register-close-protocol) -- `**FIXED` token, cwd pitfall, third reading vs the two §4 counters
 - [Train / Val / Test Partition Contract](REFERENCE.md#train--val--test-partition-contract) -- shipped `*_full` vs design-closed `X_val`
 - [Equities Symbol Cap](REFERENCE.md#equities-symbol-cap) -- default 503-name universe, per-request cost, silent `max_symbols` slice
+- [Worker connection bucket](REFERENCE.md#the-worker-connection-bucket-refills-only-up-to-its-burst) -- `/ws/workers` 4029 `Rate limited`; refill stops at `burst_size`; a refusal keeps the fractional token
 - [Recurrence Work Is Not Countable](REFERENCE.md#recurrence-work-is-not-countable) -- PF-5/6/7 report-only; `work_countable` third state; baseline/compare refuse
 - [Recurrence Env Preflight](REFERENCE.md#recurrence-env-preflight) -- W0.2 (juniper-ml#2139): scoped `pip check`, installed pins, `derive_full_split` before recurrence `serve`; CUDA noise does not refuse; `--skip-env-preflight` warns
+- [Crossval 500 with model-core 0.2.0](REFERENCE.md#crossval-500-with-model-core-020) -- 0.8.0 plus model-core 0.2.0 stays `ENV PREFLIGHT OK` and 500s every `POST /v1/crossval`; fixed in 0.8.1 (PyPI 2026-11-06); model-core `>=0.3.0,<0.4.0` alone repairs a 0.8.0 env
 - [Recurrence Crossval Hyperparameters](REFERENCE.md#recurrence-crossval-hyperparameters) -- omitted readout is linear at `default_ridge` (0.0, and the E-H YAML pins it); omitted RFF ridge is `gcv`; crossval fits a fresh model per fold
 - [Recurrence Upstream Error Text](REFERENCE.md#recurrence-upstream-error-text) -- a 502 `detail` can contain a rejected data API key; the driver copies it into the run record
 - [One caller per recurrence service](REFERENCE.md#one-caller-per-recurrence-service) -- one `train_lock` and one model per service; a busy train is a `409` (exit 4)
@@ -1135,7 +1251,11 @@ Metric pattern: `<namespace>_<subsystem>_<metric>_<unit>` -- namespaces: `junipe
 - [Suite Driver](REFERENCE.md#suite-driver) -- `run_suite.py` expansion, resume, cascor parallel floor, Grafana env toggle
 - [Recurrence Degraded Outcome and Headline Metrics](REFERENCE.md#recurrence-degraded-outcome-and-headline-metrics) -- `degraded` is not a success (exit 1); `train_r2` / `cv_r2` from nested `stats.recurrence`; cascor accuracy columns empty
 - [Experiment Stats Summary](REFERENCE.md#experiment-stats-summary-ss83) -- `stats.json` / `summary.md` read-path; de-ratified wall; scrape_confirmed tri-state
+- [The MERGED line's SHA is the verified head](REFERENCE.md#the-merged-lines-sha-is-the-verified-head) -- `safe_merge` prints `headRefOid`; the squash commit is `mergeCommit.oid`
+- [A zero is a measured value](REFERENCE.md#a-zero-is-a-measured-value) -- accuracy `0` stays in `summary.md`, the plot, and the `test_accuracy` column (test split); a bool is text in `summary.md` only; `train.theta: 0` stays `explicit`
 - [Claude Code Action](REFERENCE.md#claude-code-action) -- live `claude.yml` pin, `@claude` `if:`, ungrouped Dependabot bumps
+- [Host-Check Wording](REFERENCE.md#host-check-wording-e-h3) -- kubectl's fix is task D3 (Docker Desktop) before D4; G-MEM names speculative pages; `macvm_ctl` keeps `free + inactive`
+- [Idle compaction and the tracked settings file](REFERENCE.md#idle-compaction-and-the-tracked-settings-file) -- root `settings.local.json` is not loaded; set `idleCompaction` in `.claude/settings.local.json`
 - [CodeQL Analysis](REFERENCE.md#codeql-analysis) -- `Analyze (python)`, SHA group, `merge_group` divergence, bare `open()` blocks merge
 - [X7 Off-Loop Census](REFERENCE.md#x7-off-loop-census) -- canopy gate is authority for `main.py` (count 58); v1 is the name-matching negative example
 - [PF Scenario Suites](REFERENCE.md#pf-scenario-suites) -- Wave 7.3 instruments; PF-1 matched epoch pair + matrix-axis repeats; PF-4/PF-8 are not driver suites
@@ -1146,19 +1266,25 @@ Metric pattern: `<namespace>_<subsystem>_<metric>_<unit>` -- namespaces: `junipe
 - [Equities Symbol Cap](REFERENCE.md#equities-symbol-cap) -- default `equities` is 422 at 14 symbols; unit is symbols because cost is per request
 - [Equities Dataset Id Does Not Pin Array Content](REFERENCE.md#equities-dataset-id-does-not-pin-array-content) -- `dataset_id` hashes the request; compare `meta.checksum`; `dividend` / `split_ratio` zero-fill when yfinance omits the columns
 - [Recurrence Equities Crossval Instruments](REFERENCE.md#recurrence-equities-crossval-instruments) -- W0.8/W0.9 replay and matrix; exit 0 is not a passing crossval
+- [Lane A3 checks](REFERENCE.md#lane-a3-checks) -- numpy-only NPZ report; an all-constant last step exits 0 with `min-nonzero=none (no column has a std > 0)`
+- [Actions outage re-run](REFERENCE.md#actions-outage-re-run) -- exact `Actions` status `operational`; a malformed status page reads `unknown`, and the wait gives up with exit 2
+- [GnuPG long-option abbreviations](REFERENCE.md#gnupg-long-option-abbreviations) -- the agent guard denies a prefix of 2 or more characters of a secret or sign option (`gpg --list`, `gpg --ex`, `gpg --cl`); exact `gpg --export` stays allowed; one character is below the floor
 - [F-039 Store Probe](REFERENCE.md#f-039-store-probe) -- apply / soak / report / revert; read the whole series; `--target topology` refuses
 - [CAN-015 Replay Re-drive](REFERENCE.md#can-015-replay-re-drive) -- throwaway wrapper on `8113`/`8214`/`8063`; explicit `POST /v1/snapshots`; Stop or `reset()` before the next Start
+- [Replay speed, range, and a paused completion](REFERENCE.md#replay-speed-range-and-a-paused-completion) -- shared replay clamps speed to [-10, 10]; below 0.1 the index stays; a fit that returns while paused settles COMPLETED (unreleased; 0.7.2 and earlier stay wedged, PAUSED and then STARTED after a resume, until stop or reset); a start while a stopped run's fit is still running is a 409 (unreleased; 0.7.2 and earlier run it beside that fit)
 - [Conda Env Torch Shadow](REFERENCE.md#conda-env-torch-shadow-diagnostic-p-5) -- exit **2** is P-5 free-threaded; exit **4** is May-7 wheel layout
 - [Environment Floor Drift — Malformed Input](REFERENCE.md#malformed-operator-input) -- a truthy non-mapping exits 2 with a reason; a bad extra does not drop `dependencies` floors
 - [MEMORY.md Index Check](REFERENCE.md#memorymd-index-check) -- local `MEMORY.md` gate; hook-not-line; CI cannot see `~/.claude`
 - [Canopy E2E Topology Driver](REFERENCE.md#canopy-e2e-topology-driver) -- `e2e_seg17_topology_driver.py`; `STEPS` is the authority; M-06/M-07/M-12 can PASS the easier half
 - [Juniper Project-Tree Backup](REFERENCE.md#juniper-project-tree-backup) -- per-repo `.tbz2.gpg` (restore `-xjf`); not the Duplicati `$HOME` lane
 - [Yamaguchi Duplicati Server Client](REFERENCE.md#yamaguchi-duplicati-server-client) -- `127.0.0.1:8300`; export token; watchdog `--backup-id` has no default
+- [The failed-auth table drops the oldest source IPs](REFERENCE.md#the-failed-auth-table-drops-the-oldest-source-ips) -- 10,000-IP cap; eviction resets the budget; `check()` does not put the IP back
+- [Phase D Trial Drop-In and Settings-Key Write](REFERENCE.md#phase-d-trial-drop-in-and-settings-key-write) -- throwaway `duplicati-trial` drop-in; Procedure A re-derives the key and never prints it
 - [Ruleset Context Audit](REFERENCE.md#ruleset-context-audit) -- required-context classifier; 2026-08-10 class; text-mode 0 can still carry `ERROR:`
 - [Canopy E2E Finding Triage](REFERENCE.md#canopy-e2e-finding-triage) -- header-only parser; ACCEPTED is a third disposition; WITHDRAWN (`WITHDR`) is a fourth
 - [F-CANOPY-037 Render Census](REFERENCE.md#f-canopy-037-render-census) -- 11-session topology-paint instrument; exit 2 = failed to measure; idle populated is VALID
 - [X7 Off-Loop Census](REFERENCE.md#x7-off-loop-census) -- shipped count is 58; v1 is the name-matching negative example; C5 remedy refuted
-- [Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak) -- unprimed probe loop; do not run n≈8–10; `--force` is an open owner decision; full slugs; `--class` on miss
+- [Pointer-Follow Soak](REFERENCE.md#pointer-follow-soak) -- unprimed probe loop; do not run n≈8–10; `--force` is an open Overtoad decision; full slugs; `--class` on miss
 - [Requirements Snapshot Consolidation](REFERENCE.md#requirements-snapshot-consolidation) -- `by-area` is the corpus of record; ledger has no `detail`; `--check-roundtrip` is by-area only
 - [Canopy E2E Unfilled-Rows Ledger](REFERENCE.md#canopy-e2e-unfilled-rows-ledger) -- plan re-drives from the matrix status cells, not the TSV estimator
 - [Deprecated Master Cheatsheet](../notes/legacy/DEVELOPER_CHEATSHEET-ORIGINAL.md) -- archived monolithic cross-project reference (relocated to `notes/history/` in 2026-04, consolidated into `notes/legacy/` 2026-05-05)
@@ -1168,9 +1294,10 @@ Metric pattern: `<namespace>_<subsystem>_<metric>_<unit>` -- namespaces: `junipe
 - [F-CANOPY-027 Poller Starvation Probes](REFERENCE.md#f-canopy-027-poller-starvation-probes) -- 12-slot dash-renderer starvation (FIXED canopy#507/#509/#511); do not add a new Interval
 - [F-CANOPY-037 Render Census](REFERENCE.md#f-canopy-037-render-census) -- 11-session `topodiag` tally; exit 0 is not a paint PASS
 - [SOPS Usage Guide](../notes/JUNIPER_2026-03-02_JUNIPER-ECOSYSTEM_SOPS-USAGE-GUIDE.md) -- complete secrets management reference
+- [Agent-guard brace cap](REFERENCE.md#utility-script-reference) (the `util/claude_agent_guard.py` entry, 1.3.0) -- a word whose brace expansion needs more than 64 alternatives is refused (hook exit 2), not judged on its first 64; a list of exactly 64 is still expanded, so a `.ssh` assembled in its last alternative is denied; `for i in {1..100}` is refused and `$(seq 1 100)` is not
 
 ---
 
-**Last Updated:** 2026-10-08
-**Version:** 1.0.63
+**Last Updated:** 2026-11-30
+**Version:** 1.0.77
 **Maintainer:** Paul Calnon

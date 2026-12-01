@@ -28,7 +28,7 @@ Other details:
 - **Copies:** "re-run failed jobs" copies the jobs that passed into the next attempt with identical timestamps. Those copies are not new executions.
 - **No heads are dropped for a repeat.** Instead each head gets a **first-pass span** (the first execution of every required context). A head counts as healthy if every first-pass execution passed (success, skipped or neutral).
 
-Why: the budget is spent on one pass. A repeat after a healthy pass does not change what `safe_merge` waited for. A failed or cancelled first pass is not a healthy pass at all.
+Why: the budget is spent on one pass. A repeat after a healthy pass does not change what `safe_merge` waited for. A failed or canceled first pass is not a healthy pass at all.
 
 ### Per-repo numbers (p90 / max / n; p90 = sorted[int(0.9·(n−1))])
 
@@ -59,8 +59,8 @@ The juniper-ml difference is sample drift, not a measurement error:
   - Attempt 2 (pcalnon) started at 19:01:37Z. It re-ran those two contexts, which finished at 19:08:22Z.
   - The other 16 ci.yml contexts were copied into attempt 2 with their original timestamps. That is why the span still starts at 09:53:23Z. The first-pass span is 900 s.
 - **recurrence#175:** a literal `filter=latest` call reads 9,886 s. It is a dependabot PR.
-  - The "~743 s pass" (19:15:43→19:28:06Z) was not a clean pass. Two sets of workflow runs fired on the same commit 1 s apart. Concurrency cancellation cancelled 5 required contexts, and all 4 `* required checks` aggregator jobs failed.
-  - The tail 2.5 h later is attempt 2 of ci-pre-commit run 35643700110, whose attempt 1 had been **cancelled**. pcalnon re-ran it at 21:59:28Z, and the PR merged 4 s after it passed.
+  - The "~743 s pass" (19:15:43→19:28:06Z) was not a clean pass. Two sets of workflow runs fired on the same commit 1 s apart. Concurrency cancellation canceled 5 required contexts, and all 4 `* required checks` aggregator jobs failed.
+  - The tail 2.5 h later is attempt 2 of ci-pre-commit run 35643700110, whose attempt 1 had been **canceled**. pcalnon re-ran it at 21:59:28Z, and the PR merged 4 s after it passed.
   - So this is the same kind of event as #653: a manual re-run to clear a required check that had not passed, not a routine extra run.
 
 **(b) CONFIRMED, with one wording error.**
@@ -106,12 +106,12 @@ Limits:
 ### Defects, most severe first
 1. **Medium:** the claims' rule drops healthy heads (13 of 18). That is the unsafe direction, since dropping heads can only hide a healthy max. It is not biting in this sample. A rule keyed on attempt > 1 or on "first pass did not pass" would avoid it.
 2. **Medium-low:** the claimed mechanism is only half right. `filter=latest` keeps the latest check run per name **within each workflow run** (verified on 21 of 21 heads). So a re-run attempt does replace the earlier attempt, but a workflow run triggered again by a new event is not replaced and still enters the v2 span.
-   - Example: recurrence#175's 9,886 s includes 50 s from the cancelled set of runs; keeping only the latest per name would give 9,836.
+   - Example: recurrence#175's 9,886 s includes 50 s from the canceled set of runs; keeping only the latest per name would give 9,836.
    - Consequence: a fix that deduplicates by name, or drops attempt > 1, would not remove tails caused by a new trigger.
 3. **Low:** the ml figure depends on one PR at the edge of the sample. The sample is also ordered by creation, not merge time.
 4. **Low:** the "thinnest margin in the table" comment in `util/safe_merge.py` at 53d05121 is wrong (334 s < 341 s).
 5. **Low:** "every required context ran once and passed" is false for data#405.
-6. **Low:** the recurrence#175 description hides the cancelled and restarted runs.
+6. **Low:** the recurrence#175 description hides the canceled and restarted runs.
 
 **For Lane B:** the three raised budgets now cover spans that were 91–99% runner queue. That sits uneasily with the comment's "do NOT raise a budget to absorb a queue", even though its note on juniper-ml puts queueing inside the span in scope.
 

@@ -67,7 +67,7 @@ essentially the Bayes limit: there is at most half a point left anywhere.
 
 The steepest gain is 32 → 64 (+0.210), not 64 → 128 (+0.050) — the curve is decelerating into
 the ceiling rather than still climbing linearly. Note also that val exceeded train at 32 units
-(0.735 vs 0.720) and only crosses to a normal, mild generalisation gap once the model has enough
+(0.735 vs 0.720) and only crosses to a normal, mild generalization gap once the model has enough
 capacity to actually fit the problem.
 
 ### 1.3 Honest limit: the cap still bound
@@ -111,7 +111,7 @@ the third is false** — it was never a single-cause question:
 | # | F-5 hypothesis                  | verdict   | evidence                                                           |
 |---|---------------------------------|-----------|--------------------------------------------------------------------|
 | 1 | budget ceiling                  | **true**  | E-I: at `n_rotations 3.0`, capacity alone takes val 0.735 → 0.995  |
-| 2 | parameterisation difference     | **true**  | ml#1093: at cap 8, `n_rotations` 3.0 → 1.0 takes val 0.595 → 1.000 |
+| 2 | parameterization difference     | **true**  | ml#1093: at cap 8, `n_rotations` 3.0 → 1.0 takes val 0.595 → 1.000 |
 | 3 | genuine service-path limitation | **false** | both, independently                                                |
 
 The two datasets meet on a shared anchor. ml#1093's control arm is E-A's c004 — service,

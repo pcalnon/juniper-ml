@@ -189,7 +189,7 @@ and the enablement how-to):
 i.e. **GitHub Team or GitHub Enterprise Cloud**. And `content/code-security/how-tos/maintain-quality-code/enable-code-quality.md`:
 
 > "## Prerequisites
-> * An enterprise owner must have allowed {% data variables.product.prodname_code_quality_short %} in
+> * An enterprise Overtoad must have allowed {% data variables.product.prodname_code_quality_short %} in
 >   your enterprise. …
 > * {% data variables.product.prodname_actions %} must be enabled …"
 > "1. Click **Enable code quality**."
@@ -239,7 +239,7 @@ That is corroborating (not conclusive) evidence that GitHub Code Quality is **no
 A **rule suite** records the per-rule evaluation of a ref update. Critically, the per-rule results are
 computed **independently of bypass**: bypass only decides whether the push is *allowed*, and shows up as
 the suite-level `result: bypass`. Proof that the two axes are independent, from this very dataset: the
-owner holds `RepositoryRole 5 : always` bypass on all 9 repos, yet **141 of his suites are `result:
+Overtoad holds `RepositoryRole 5 : always` bypass on all 9 repos, yet **141 of his suites are `result:
 pass`** (nothing failed, so no bypass was needed) and 620 are `result: bypass` (something failed).
 
 **Therefore every bypass suite is a free counterfactual**: it tells you exactly what would have happened
@@ -355,7 +355,7 @@ gh api /repos/pcalnon/juniper-deploy/rulesets/rule-suites/3618801259
 >   {"rule_type":"deletion","result":"pass","details":null}]}
 > ```
 
-Three distinct behaviours in one evaluation: a categorically-unsatisfiable rule (`update`), a
+Three distinct behaviors in one evaluation: a categorically-unsatisfiable rule (`update`), a
 waiting-on-an-absent-tool rule (`code_scanning`), and an inert rule (`code_quality`).
 
 ---
@@ -385,7 +385,7 @@ gh api /repos/pcalnon/juniper-ml/rulesets/rule-suites/3689919174
 > ```
 
 Suite `result: **pass**` — **not** `bypass`. All eight rules satisfied, `code_quality` among them, by an
-actor who is not the owner.
+actor who is not the Overtoad.
 
 The corresponding PR:
 
@@ -497,7 +497,7 @@ gh api /repos/pcalnon/juniper-ml/rulesets/rule-suites/3617375022
 
 Everything green except `update`.
 
-### 6.4 The behavioural timeline corroborates it
+### 6.4 The behavioral timeline corroborates it
 
 Every release-train archive PR on juniper-ml, arm time vs merge time:
 
@@ -519,7 +519,7 @@ gh pr list --repo pcalnon/juniper-ml --state merged --limit 100 --search "author
 | #1052 | 2026-08-10T00:27:03Z | 2026-08-10T06:26:38Z | **pcalnon** | yes (removed 08:21Z) |
 | **#1108** | **2026-08-14T23:05:06Z** | **2026-08-14T23:08:13Z** | **app/juniper-release-train** | **no** |
 
-Armed auto-merge never fired while `update` was in the ruleset — the owner always had to merge by hand.
+Armed auto-merge never fired while `update` was in the ruleset — the Overtoad always had to merge by hand.
 The first armed auto-merge after `update` was removed fired **on its own, in 3 minutes**.
 `code_quality` was present, unchanged, at `severity: errors`, on **both** sides of that line.
 
@@ -593,9 +593,9 @@ Open-PR census, all 9 repos, 2026-08-18 (`mergeable` warmed with a first GraphQL
   (`Pre-commit (Python 3.13)` IN_PROGRESS, `Pre-commit (Python 3.14)` QUEUED, `Sequence Safety` QUEUED,
   `Security Scan` QUEUED, …). Ordinary transient state.
 
-**Important control**: `mergeStateStatus` is *not* discounted by the viewer's bypass. The owner holds
+**Important control**: `mergeStateStatus` is *not* discounted by the viewer's bypass. The Overtoad holds
 `always` bypass yet still sees `#1147` as `BLOCKED`. So `#1168`'s `CLEAN` is a genuine "all rules
-satisfied" signal, not a bypass artefact.
+satisfied" signal, not a bypass artifact.
 
 **Zero open PRs anywhere have auto-merge armed** — so there is no "armed but never fired" case in
 existence right now:
@@ -605,7 +605,7 @@ gh pr list --repo pcalnon/<repo> --state open --limit 60 --json number,autoMerge
   --jq '.[]|select(.autoMergeRequest!=null)'   # empty for all 9
 ```
 
-The owner's observation that **CodeQL is enabled and reporting on all repos** is confirmed:
+The Overtoad's observation that **CodeQL is enabled and reporting on all repos** is confirmed:
 
 ```bash
 gh api /repos/pcalnon/<repo>/code-scanning/analyses?per_page=5 --jq '[.[]|"\(.tool.name)@\(.created_at[0:10])"]|unique'
@@ -670,7 +670,7 @@ first attempt after `update` was removed fleet-wide on 2026-08-10, with `code_qu
 **Fix**: Record `update` as the root cause. Consequence: the recorded justification for the
 `Integration 4362741 : pull_request` bypass row ("a workaround for that mis-wired rule",
 `BYPASS-ACTOR-RESEARCH.md:26,32`) is **void** — the row worked because `update` requires bypass. This
-does **not** by itself mean the row should be removed; re-derive its necessity from current behaviour
+does **not** by itself mean the row should be removed; re-derive its necessity from current behavior
 (§12) before acting.
 
 ### CQ-4 — "no reporting tool" is a category error — **minor**
@@ -761,7 +761,7 @@ def build_payload(rs: dict) -> dict:
 ## 10. Under what conditions would the claim become true? (C8)
 
 **Conditionally true only under all of**: (1) the account is on GitHub Team or GitHub Enterprise Cloud;
-(2) an enterprise owner has allowed Code Quality; (3) Code Quality is explicitly enabled on the repo;
+(2) an enterprise Overtoad has allowed Code Quality; (3) Code Quality is explicitly enabled on the repo;
 and then (4) analysis is pending, failing, or finding `errors`-severity results.
 
 Evidence that (1)–(3) do not hold here:
@@ -884,6 +884,6 @@ gh api /repos/github/docs/contents/data/reusables/gated-features/code-quality-av
 | <https://docs.github.com/en/rest/repos/rules> | Documented rule-type enum (23 values; no `code_quality`) |
 | <https://docs.github.com/en/rest/repos/rule-suites> | `time_period` default `day`, max `month`; `rule_suite_result` filter |
 | <https://github.blog/changelog/2026-08-07-github-code-quality-no-longer-adds-copilot-as-a-reviewer/> | Code Quality GA date (2026-07-20); auto-created Copilot-review ruleset; its reversal |
-| `github/docs` `content/code-security/concepts/code-quality/code-quality.md` | What Code Quality is; per-seat licence |
+| `github/docs` `content/code-security/concepts/code-quality/code-quality.md` | What Code Quality is; per-seat license |
 | `github/docs` `data/reusables/gated-features/code-quality-availability.md` | Team / GHEC gating |
 | `github/docs` `content/code-security/how-tos/maintain-quality-code/enable-code-quality.md` | Explicit enablement + enterprise-owner prerequisite |

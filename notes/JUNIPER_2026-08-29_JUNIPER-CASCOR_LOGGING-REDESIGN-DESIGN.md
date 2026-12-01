@@ -6,7 +6,7 @@
 **License**: MIT License
 **Version**: 0.7.1
 **Last Updated**: 2026-08-29
-**Status**: DESIGN — **SUPERSEDED IN PART 2026-09-02**; owner-timed; scope owner-raised on [cascor#573](https://github.com/pcalnon/juniper-cascor/issues/573)
+**Status**: DESIGN — **SUPERSEDED IN PART 2026-09-02**; Overtoad-timed; scope Overtoad-raised on [cascor#573](https://github.com/pcalnon/juniper-cascor/issues/573)
 **Measured at**: cascor `67d7ea35`, 32 worker profiles per corpus
 **Evidence**: `juniper-ml/reports/perf-lane-post-fix-2026-08-26/worker_profile_*`
 
@@ -43,7 +43,7 @@ formatting driven by f-strings in log messages. `Tensor.__format__` is called **
 per corpus, and *identically on both arms* (`1813318/1813318` pre- and post-#563), so #563 changed
 the `inspect` storm and nothing about the formatting workload.
 
-This is not a micro-optimisation argument. §2 shows the level filter does not work — the cost is
+This is not a micro-optimization argument. §2 shows the level filter does not work — the cost is
 paid for records that are then discarded.
 
 ## 2. The findings the design must answer
@@ -119,10 +119,10 @@ and the level machinery re-validates level *names* as strings on the hot path �
 `:326`, `:391`, `:401`, `:422`), with `_log_at_level` a further **2.49 %**. Levels are a closed set
 known at import; resolving them to integers once and comparing integers is the standard shape.
 
-## 3. Scope as the owner raised it (#573)
+## 3. Scope as the Overtoad raised it (#573)
 
 1. A clean stream to stdout/stderr.
-2. Richer sinks — formatted, colourised file output.
+2. Richer sinks — formatted, colorized file output.
 3. **Per-logger** levels, settable via config file *and* environment variable.
 4. Possibly streaming to an ELK/Kibana backend.
 
@@ -173,13 +173,13 @@ most of its risk in the parts that do not matter. Grep for tensor interpolation 
 A sink abstraction with, at minimum, a console sink and a rotating file sink:
 
 - The file sink holds an **open handle** for the process lifetime, **flushing per record**
-  (owner decision 2), instead of opening per record. Create-on-demand from F-2 moves into sink
-  initialisation, preserving the `JUNIPER_CASCOR_LOG_DIR` and fresh-worktree cases.
+  (Overtoad decision 2), instead of opening per record. Create-on-demand from F-2 moves into sink
+  initialization, preserving the `JUNIPER_CASCOR_LOG_DIR` and fresh-worktree cases.
 - The console sink is **independently configurable and independently disableable**, and **stays on
-  stdout** (owner decision 4). It gains a disable switch, which the current unconditional `print()`
+  stdout** (Overtoad decision 4). It gains a disable switch, which the current unconditional `print()`
   lacks; the swallowed-pytest problem is handled separately (§7.1), not by moving the stream.
-- Colourisation belongs to the console sink only, gated on a TTY check, never applied to the file
-  sink (colour escapes in `juniper_cascor.log` would break every existing grep-based analysis and
+- Colorization belongs to the console sink only, gated on a TTY check, never applied to the file
+  sink (color escapes in `juniper_cascor.log` would break every existing grep-based analysis and
   every log-parsing tool in `util/ad-hoc/`).
 
 **Forked-worker constraint — this is the part most likely to go wrong.** Candidate workers are
@@ -195,7 +195,7 @@ potentially torn writes.
 > at import or forkserver time **is** inherited by every child with a shared offset. Laziness stays
 > load-bearing — relative to forkserver start, not to fork. See the reconciliation's N-2.
 
-**Owner decision 3: per-process handle**, opened lazily on first write after fork — the simplest
+**The Overtoad decision 3: per-process handle**, opened lazily on first write after fork — the simplest
 option, and the only one that keeps a single log file and so keeps every existing log-reading tool
 working unchanged. Taken as **provisional**: if it proves untenable, the fallbacks are one file per
 PID (safest, but changes the artifact layout that the experiment harness, the census tooling and the
@@ -209,7 +209,7 @@ Two things must be **verified rather than assumed** before this is considered se
    makes each write seek-to-end atomically, which is what makes concurrent appenders survivable at
    all; a handle opened *before* the fork and written by both parent and child without `O_APPEND`
    will corrupt. "Opened lazily on first write after fork" is what avoids this — the laziness is
-   load-bearing, not an optimisation.
+   load-bearing, not an optimization.
 2. **Atomicity has a size limit.** Appends larger than the platform's atomic-write guarantee can
    still tear under concurrency. cascor log records embed formatted tensors and can be long. The
    §5 measurement run must be checked for torn or interleaved records in the worker log.
@@ -217,9 +217,9 @@ Two things must be **verified rather than assumed** before this is considered se
 ### D-3 — per-logger levels from config and environment (scope 3)
 
 Precedence, most specific wins: per-logger env var → global env var (`CASCOR_LOG_LEVEL`, already
-honoured) → per-logger config entry → global config → default. Resolve names to integers **once**
+honored) → per-logger config entry → global config → default. Resolve names to integers **once**
 at configuration time and store the integer on the logger, which retires the per-record
-`_is_valid_level_name` cost in F-4 as a side effect rather than as a separate optimisation.
+`_is_valid_level_name` cost in F-4 as a side effect rather than as a separate optimization.
 
 > **CORRECTION 2026-09-02 — two things.** (1) The canonical variable is
 > **`JUNIPER_CASCOR_LOG_LEVEL`**; `CASCOR_LOG_LEVEL` is deprecated, raises a `DeprecationWarning`, and
@@ -239,7 +239,7 @@ sidecar, HTTP appender, or a `juniper-observability` helper) out of the first ch
 on the per-record path in a forked worker is exactly where an unbounded queue or a blocking socket
 would cost more than the 18 % this design is trying to recover.
 
-**Owner decision 6: the JSON sink goes through `juniper-observability`**, which already owns
+**The Overtoad decision 6: the JSON sink goes through `juniper-observability`**, which already owns
 structured-JSON logging for the service tier — one implementation, not a cascor-local second one.
 
 > **CORRECTION 2026-09-02 — a second implementation already exists, deliberately.**
@@ -325,7 +325,7 @@ and it should precede the implementation rather than justify it retroactively.
   justifies the other; keep that separation.
 - **Log rotation already happens** (`juniper_cascor.log.1` exists in service runs) and any analysis
   that reads only `juniper_cascor.log` silently misses records — a rotating file sink must keep that
-  behaviour predictable and documented, since it has already caused one truncated analysis.
+  behavior predictable and documented, since it has already caused one truncated analysis.
 
   > **CORRECTION 2026-09-02 — the mechanism, and it is worse than "predictable".** The rotator is
   > **Path C**: `api/observability.py:110-115` attaches a `RotatingFileHandler` (10 MB, 5 backups) to
@@ -337,9 +337,9 @@ and it should precede the implementation rather than justify it retroactively.
   > N-9. **A persistent-handle redesign acquires this defect for Path A**, so rotation must be given a
   > single owner *before* the handle is made persistent.
 
-## 7. Owner decisions — SETTLED 2026-08-29
+## 7. The Overtoad decisions — SETTLED 2026-08-29
 
-All six questions answered by the owner. Recorded here as the design's binding constraints.
+All six questions answered by the Overtoad. Recorded here as the design's binding constraints.
 
 | # | question | **decision** |
 | --- | --- | --- |
@@ -347,7 +347,7 @@ All six questions answered by the owner. Recorded here as the design's binding c
 | 2 | Flush per record or on an interval? | **Per record.** A complete log for a crashed run outweighs the throughput; a truncated log is how several analyses in this arc went wrong. |
 | 3 | Forked-worker file strategy | **Per-process file handle**, opened lazily on first write after fork. Explicitly provisional — re-evaluate if it proves untenable. Per-PID files and the parent writer thread stay on the table as fallbacks. |
 | 4 | Console default stderr or stdout? | **Keep stdout.** The swallowed-pytest problem is not to be fixed by relocating the stream — it gets its own rigorous investigation (see F-3a below). Provisional; revisit if it becomes problematic. |
-| 5 | Call-site migration scope | **Deferred pending analysis** — written up separately in [`JUNIPER_2026-08-29_JUNIPER-CASCOR_LOGGING-CALL-SITE-MIGRATION-ANALYSIS.md`](JUNIPER_2026-08-29_JUNIPER-CASCOR_LOGGING-CALL-SITE-MIGRATION-ANALYSIS.md). Headline: 1,885 call sites, 879 f-strings, but 36 % of sites and essentially all tensor formatting sit in two files, so hot-path-only is a ~150-site diff. Recommends guards + `%`-args on the hot path, explicitly **not** a full sweep. Still owner's call. |
+| 5 | Call-site migration scope | **Deferred pending analysis** — written up separately in [`JUNIPER_2026-08-29_JUNIPER-CASCOR_LOGGING-CALL-SITE-MIGRATION-ANALYSIS.md`](JUNIPER_2026-08-29_JUNIPER-CASCOR_LOGGING-CALL-SITE-MIGRATION-ANALYSIS.md). Headline: 1,885 call sites, 879 f-strings, but 36 % of sites and essentially all tensor formatting sit in two files, so hot-path-only is a ~150-site diff. Recommends guards + `%`-args on the hot path, explicitly **not** a full sweep. Still Overtoad's call. |
 | 6 | Structured JSON via `juniper-observability`? | **Yes — through `juniper-observability`.** No second implementation local to cascor. |
 
 Consequences of (2) + (3) together: per-record flush on a per-process handle means each forked
@@ -372,7 +372,7 @@ stream buffering, and only then propose a fix. Explicitly NOT a blocker on the r
 
 ## 8. References
 
-- [cascor#573](https://github.com/pcalnon/juniper-cascor/issues/573) — the issue, owner-raised scope
+- [cascor#573](https://github.com/pcalnon/juniper-cascor/issues/573) — the issue, Overtoad-raised scope
 - [cascor#563](https://github.com/pcalnon/juniper-cascor/pull/563) — the `inspect.getmodule` fix; its number is banked, not available to this design
 - `reports/perf-lane-post-fix-2026-08-26/worker_profile_inspect_share_pre563_vs_at67d7ea35.txt` — the shares quoted in §1
 - `reports/perf-lane-post-fix-2026-08-26/worker_profile_diff_pre563_vs_at67d7ea35.txt` — the 1,813,318 `__format__` calls, identical on both arms

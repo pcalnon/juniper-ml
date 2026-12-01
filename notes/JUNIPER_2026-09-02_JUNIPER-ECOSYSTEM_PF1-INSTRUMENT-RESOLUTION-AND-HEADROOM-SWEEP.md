@@ -6,9 +6,9 @@ and §2 of the loaded-and-bridged results
 ([`JUNIPER_2026-09-01_JUNIPER-ECOSYSTEM_PF1-LOADED-AND-BRIDGED-RESULTS.md`](JUNIPER_2026-09-01_JUNIPER-ECOSYSTEM_PF1-LOADED-AND-BRIDGED-RESULTS.md))
 at 20-second cell length was measured with an instrument that could not resolve the differences
 being reported. The measurements were taken correctly; the instrument's resolution was never
-characterised.
+characterized.
 
-**Records the owner's 2026-09-02 decisions** on gate shape, effect size and host time (§7 of this
+**Records the Overtoad's 2026-09-02 decisions** on gate shape, effect size and host time (§7 of this
 document), and the headroom sweep taken under them (§8 of this document).
 
 ---
@@ -274,7 +274,7 @@ detecting, so **this host cannot gate step speed**.
 
 ---
 
-## 7. Owner decisions, 2026-09-02
+## 7. The Overtoad decisions, 2026-09-02
 
 | # | decision | consequence |
 |---|---|---|
@@ -315,7 +315,7 @@ resolved at 20 s, and points-per-unit-time is the binding constraint on separati
 
 The host carried a load average of **4.74** at sweep start, against 16 cores. "Quiet" here means
 ambient, not idle, and a `sweepN` block means N synthetic workers *on top of* whatever else the host
-was doing. The driver records `/proc/loadavg` at each block start in `blocks.tsv` so the realised
+was doing. The driver records `/proc/loadavg` at each block start in `blocks.tsv` so the realized
 condition is recoverable rather than assumed.
 
 ### 8.3 Three defects in the sweep's own tooling, found by running it
@@ -352,7 +352,7 @@ it advanced to the next block and started a fresh 10-worker load — which a `ki
 driver then **orphaned**, because KILL skips the exit trap. That orphan was hashing on 10 cores with
 nothing supervising it. The reaper would not have caught it either: its cmdline references neither a
 run root nor a run-dir pid file, which are the two protection keys — and it is not `systemd --user`
-reparented in a way the predicate recognises.
+reparented in a way the predicate recognizes.
 
 ### 8.4 Results
 
@@ -420,7 +420,7 @@ this document.
 - **Whether modest load actually costs anything.** §4.3 of this document removes the `+0.051%`
   answer without supplying a replacement, and the sweep does not supply one either: its closest
   point, 6 workers at +19.9%, sits inside a 20.5% quiet band (§8.4 of this document). The question
-  is now *better characterised* and still open — a light load's cost is below what this host can
+  is now *better characterized* and still open — a light load's cost is below what this host can
   measure, which is a different statement from "a light load is free".
 - **Where the free-core floor sits in cores.** The knee is located between 6 and 8 *synthetic
   workers*, not at a headroom figure, because ambient occupancy was neither zero nor constant.
@@ -451,6 +451,6 @@ python3 util/ad-hoc/2026-09-02_pf1_drive_extract.py
 # The quantization itself: drive against poll count
 python3 -c "import json,pathlib;d=json.loads((pathlib.Path.home()/'.local/state/juniper-experiments/20260901T103325Z-cc9b/manifest.json').read_text());print(d['timings']['drive'], d['drive_loop']['polls'])"
 
-# The headroom sweep (~30 min, needs owner approval for host time)
+# The headroom sweep (~30 min, needs Overtoad approval for host time)
 setsid nohup bash util/ad-hoc/2026-09-02_headroom_sweep.bash > sweep.log 2>&1 &
 ```

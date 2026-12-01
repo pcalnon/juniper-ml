@@ -47,8 +47,8 @@ worktree (cross-repo state), it is marked **UNVERIFIED** rather than asserted.
 ## 1. Executive summary
 
 `juniper-model-core` is in a **healthy, shipped state for its 0.1.0 scope** and has a **single, well-designed
-next increment (0.2.0) that is fully analysed but not yet built**. The work is genuinely ahead on the
-*investigate / analyse / implement / test / automate* axes and genuinely behind on *design-completeness /
+next increment (0.2.0) that is fully analyzed but not yet built**. The work is genuinely ahead on the
+*investigate / analyze / implement / test / automate* axes and genuinely behind on *design-completeness /
 develop / harden / fix* for the next increment.
 
 The most important finding is **not** a code defect — the 0.1.0 contract is clean and its 66-test suite passes
@@ -85,7 +85,7 @@ symbols, published to PyPI as `0.1.0` and wired into `juniper-ml`'s `[tools]`/`[
 | `events.py` | `TrainingEventType`, `TRAINING_EVENT_TYPES`, `TrainingEvent` | Closed 5-type event vocabulary | `events.py:15,18-52` |
 | `serialization.py` | `ModelSerializer` (ABC) | Standalone save/load strategy (D6) | `serialization.py:22,25,28-34` |
 | `topology.py` | `NodeKind`, `NODE_KINDS`, `TopologyNode`, `TopologyEdge`, `Topology` | Model-agnostic node/edge graph (canopy seam) | `topology.py:13-49` |
-| `validation.py` | `REGRESSION_METRIC_KEYS`, `CLASSIFICATION_METRIC_KEYS`, `validate_metrics`, `validate_topology`, `legal_event_order` | Shared behaviour as inspectable free functions (C1) | `validation.py:23-117` |
+| `validation.py` | `REGRESSION_METRIC_KEYS`, `CLASSIFICATION_METRIC_KEYS`, `validate_metrics`, `validate_topology`, `legal_event_order` | Shared behavior as inspectable free functions (C1) | `validation.py:23-117` |
 | `lifecycle.py` | `TrainingLifecycleBase` (ABC) | Declared **seam only**; body deferred to WS-2 (D8) | `lifecycle.py:25,28-50` |
 | `conformance/` | `ConformanceDataset`, `tiny_regression_2d/_3d`, `ReferenceLinearModel`, `ReferenceGrowableModel`, `ReferenceLinearSerializer`, `TrainableModelConformance`, `GrowableModelConformance` | Importable conformance kit + RK-6 regression canary | `conformance/{fixtures,reference,suite}.py` |
 
@@ -107,7 +107,7 @@ The brief named nine lifecycle stages. Model-core's standing across them:
 | Stage | Status | Evidence / note |
 |:------|:-------|:----------------|
 | Investigate | **DONE** | OQ-1…5, OQ-9…12 resolved; OQ-4 dataset audit closed the star-free-ceiling question. |
-| Analyse | **DONE** | Tier analysis, RK-1…11, the D1–D10 ledger, and the 0.2.0 gap analysis all complete. |
+| Analyze | **DONE** | Tier analysis, RK-1…11, the D1–D10 ledger, and the 0.2.0 gap analysis all complete. |
 | Design | **PARTIAL** | 0.1.x ratified+built; 0.2.0 *placement* ratified but its §4 API is "proposed — please redline"; `GrowableModel` provisional. |
 | Develop | **PARTIAL** | 0.1.0 contract + kit developed; lifecycle is a seam; 0.2.0 crossval + advanced lifecycle undeveloped. |
 | Implement | **DONE** | 11 modules + kit; 9/10 ledger decisions observable in code (D3 partial); reference models dogfooded. |
@@ -127,7 +127,7 @@ Drift and stale entries first; confirmations after. Full matrix in Appendix A.
 | **DRIFT** | D3 = `**kw` on `fit` **and** `predict` | interface design §3 | `fit` has `**kw` (`interfaces.py:99`); `predict` ABC (`interfaces.py:112`) has none | Harmless now; a predict-time-`dt` model would hit it |
 | **CONFIRMED** | 0.1.0 on PyPI; pinned `:55`; tests + workflows exist | orchestrator | All confirmed; suite ran green; 97% coverage reproduced | WS-3 complete |
 | **CONFIRMED** | No crossval code; 0.2.0 unbuilt | orchestrator | `grep` clean; no `crossval` extra; `_version` is `0.1.0` | 0.2.0 is design-only |
-| **CONFIRMED** | Ledger honoured; D4 placement OK; LMU 2nd impl 10/10 | multiple | 9/10 decisions in code; model-core is a `juniper-ml` subdir using subclass+inject; recurrence conformance passes 10/10 | Contract integrity high; several tracker rows *understate* reality |
+| **CONFIRMED** | Ledger honored; D4 placement OK; LMU 2nd impl 10/10 | multiple | 9/10 decisions in code; model-core is a `juniper-ml` subdir using subclass+inject; recurrence conformance passes 10/10 | Contract integrity high; several tracker rows *understate* reality |
 | **RESOLVED** | WS-4b app merge state | orchestrator vs. survey vs. concurrent session (2026-06-17) | PR #6 (skeleton) on `main`; #7 (routes) / #8 (publish) merged into **stacked branches stranded off `main`**; app **not on PyPI**. Cross-repo — confirm live | WS-4b is *partially* landed, not done; OW-11 narrows to a live confirm + re-land |
 
 ### 2.4 Verification method
@@ -186,7 +186,7 @@ multi-PR). "Dep" = the item(s) that must land first.
 | OW-14 | WS-5: generalize canopy + the recurrence-client backend behind `BackendProtocol` | L | OW-11 | UI-facing; depends on WS-4 (satisfied) |
 | OW-15 | WS-6 pre-work (**DEFERRED**): capture the cascor golden suite; make the kit green for cascor's `GrowableModel` | L | OW-12 | cascor has no model/service-core reference yet; deferral holds until the trigger |
 | OW-16 | juniper-deploy half of WS-7: recurrence compose service (`8211→8210`), prometheus jobs, `env.example` port, health/wait entries | M | OW-11 | Absent from `docker-compose.yml` |
-| OW-18 | Enrol `juniper-recurrence-model` into `test_model_core_drift.py`'s consumer roster so the cross-repo guard activates | S | OW-11 | Roster is empty → the subtest currently skips; recurrence-model now pins `0.1.x` |
+| OW-18 | Enroll `juniper-recurrence-model` into `test_model_core_drift.py`'s consumer roster so the cross-repo guard activates | S | OW-11 | Roster is empty → the subtest currently skips; recurrence-model now pins `0.1.x` |
 
 ### G6 — Hardening & automation polish
 
@@ -245,7 +245,7 @@ The ledger says `**kw` on `fit` and `predict`; the code has it only on `fit`.
 **Option B1 — Add `**kw` to the `predict` ABC, bundled into 0.2.0 (recommended).** Make the code match the
 ratified intent; ship it with the crossval layer that needs it.
 
-- *Strengths:* Honours D3 as ratified; unblocks predict-time-`dt` sequence inference (the LMU's real need and the
+- *Strengths:* Honors D3 as ratified; unblocks predict-time-`dt` sequence inference (the LMU's real need and the
   crossval executor's `m.predict(X[ev], **aux[ev])` call) — **provided the concrete `predict` signatures are widened
   in the same PR**: the ABC edit alone is necessary but not sufficient, since `ReferenceLinearModel.predict`
   (`reference.py:81`) and any 2-D implementer must accept-and-ignore `**kw` or the call raises `TypeError`. Additive
@@ -336,7 +336,7 @@ The `GrowableModel` ABC is deliberately provisional (RK-4) until a second growab
 **Option E1 — Hold until a real second growable implementer (recommended).** Leave the surface provisional;
 re-tighten only when RCC (or another grower) is on the near-term path.
 
-- *Strengths:* Honours RK-4; avoids designing against a single implementer; zero churn on a frozen package.
+- *Strengths:* Honors RK-4; avoids designing against a single implementer; zero churn on a frozen package.
 - *Weaknesses:* The "provisional" caveat lingers in the shipped contract.
 - *Risk:* Low — nothing strains the surface today (only the kit canary implements it; the LMU is
   `TrainableModel`-only).
@@ -521,7 +521,7 @@ cross-reference each other in §0.
 | DRIFT | D3 `**kw` on `fit` AND `predict` | interface design §3 D3 | `fit` has `**kw` (`interfaces.py:99`); `predict` ABC (`interfaces.py:112`) has none | Harmless now; predict-time-`dt` model would hit it |
 | CONFIRMED | 0.1.0 on PyPI; pinned `:55`; tests + workflows exist | orchestrator | All confirmed; ran green; 97% coverage on a real run | WS-3 complete |
 | CONFIRMED | No crossval code; 0.2.0 unbuilt | orchestrator | `grep` NONE; no `crossval` extra; `_version` 0.1.0 | 0.2.0 design-only |
-| CONFIRMED | Ledger honoured; D4 placement + naming OK; LMU 2nd impl 10/10; WS-7/WS-T/OQ-12 also stale | interface design / placement / memory / refactor | 9/10 decisions in code (D3 partial); model-core a `juniper-ml` subdir subclass+inject; recurrence conformance 10 passed; WS-7 ml-extras half shipped but deploy half not; WS-T kit built; OQ-12 resolved in code | Contract integrity high; several tracker rows understate reality |
+| CONFIRMED | Ledger honored; D4 placement + naming OK; LMU 2nd impl 10/10; WS-7/WS-T/OQ-12 also stale | interface design / placement / memory / refactor | 9/10 decisions in code (D3 partial); model-core a `juniper-ml` subdir subclass+inject; recurrence conformance 10 passed; WS-7 ml-extras half shipped but deploy half not; WS-T kit built; OQ-12 resolved in code | Contract integrity high; several tracker rows understate reality |
 | RESOLVED | WS-4b app merge state | orchestrator vs. survey vs. concurrent session | Per a concurrent 2026-06-17 session: #6 skeleton on `main`; #7/#8 stranded in stacked branches off `main`; app not on PyPI | WS-4b partially landed; OW-11 narrows to a live confirm + re-land #7/#8 |
 
 ---

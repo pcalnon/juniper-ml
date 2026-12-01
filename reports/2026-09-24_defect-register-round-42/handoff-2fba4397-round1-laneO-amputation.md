@@ -166,7 +166,7 @@ It fails on three HIGH findings: a commitment made to the peer lane is broken, u
   - Change: add both to Remaining 7.
 - **L8. Register-lane worktrees awaiting the owner's cleanup signal, carried by no handoff since 09-22.** All four are still on disk: `juniper-cascor--fix--nonshortcircuit-key-compare--20260921-0846--c6c848f2`, `juniper-data--feature--tri-state-allow-truncation--20260922-0753--e8db3ba6`, `juniper-data--fix--cheatsheet-conflict-markers--20260922-0820--e8db3ba6` and `juniper-cascor--docs--tri-state-truncation-prose--20260922-0822--8065ca0f`. Change: list them under Git status.
 - **L9. Untracked findings from `data428-round3-laneA1-security.md`.** F3 is filed as `APD-DATA-056` (register L1303). F2 (the 8192 cap, parsed under `_version_lock`) and F4 (header limits) are recorded nowhere. Change L195 to: "F3 = APD-DATA-056; file or decline F2 and F4, with a reason, in the closes PR."
-- **L10. Dropped residue.** `pending-items-snapshot-2026-09-24T1110Z.md`: "#683 item 3 is a DISCLOSED behaviour change (whitespace-only env key -> /docs etc. 200)". Add it to the Residue list.
+- **L10. Dropped residue.** `pending-items-snapshot-2026-09-24T1110Z.md`: "#683 item 3 is a DISCLOSED behavior change (whitespace-only env key -> /docs etc. 200)". Add it to the Residue list.
 - **L11. No "Changed" list, which the Juniper `AGENTS.md` naming rule requires.**
   - The transcript status at 23:53:46Z changed `reference_git_trailer_must_be_last_paragraph.md`, `reference_typed_escapes_become_real_characters.md` (new, and not indexed in `MEMORY.md`), `reference_backticks_eaten_in_shell_messages.md` and `MEMORY.md` (25,125 bytes).
   - The compaction summary adds `reference_subagents_killed_by_session_limit_resume_with_sendmessage.md`.

@@ -127,7 +127,7 @@ path set, and a mandate to return dense, `file:line`-cited findings (not prose, 
 
 | Agent | Scope | Key independent finding |
 | ----- | ----- | ----------------------- |
-| Design-intent | The 5 named design/plan docs + crossval + the companion WS tracker | WS structure, deferral catalogue, doc-staleness list |
+| Design-intent | The 5 named design/plan docs + crossval + the companion WS tracker | WS structure, deferral catalog, doc-staleness list |
 | Model-source | `juniper-recurrence-model` source + tests | 53 tests green; D3 gap closed; README API drift |
 | App-source + git | `juniper-recurrence` app + PR/merge reality | Re-derived the stacked-merge orphan cold; 0-conflict recovery |
 | model-core + integration | `juniper-model-core` + PyPI + data contract | crossval is design-only; data-client wheel lacks the validator |

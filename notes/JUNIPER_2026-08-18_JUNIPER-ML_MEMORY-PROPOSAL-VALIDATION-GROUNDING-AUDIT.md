@@ -48,7 +48,7 @@ originated by the proposal.
 | G2 | Headline measurements re-derive independently | my figure within stated method tolerance, or the disagreement is adjudicated |
 | G3 | Cross-proposal number disputes adjudicated | the correct figure named, the cause of the divergence identified, affected proposals listed |
 | G4 | Mechanism claims consistent with MECH | no contradiction; no reliance on a MECH-UNVERIFIED fact without saying so |
-| G5 | MECH §4c-bis (post-compaction survival) applied retroactively | no safety-critical content placed in a silently-vanishing mechanism without acknowledgement |
+| G5 | MECH §4c-bis (post-compaction survival) applied retroactively | no safety-critical content placed in a silently-vanishing mechanism without acknowledgment |
 | G6 | Proposal A's three binary readings independently verified | quoted code found verbatim in 2.1.235 |
 | G7 | No invented artifacts | every cited path / test / workflow / flag exists, or is explicitly a proposed new artifact |
 | G8 | Orchestrator-pre-verified facts stated correctly | the four pre-confirmed items are represented accurately |
@@ -481,7 +481,7 @@ overstates its frequency.
 (`test_agents_md_header_schema.py:43`, `test_agents_md_version_drift.py:32`,
 `agents-md-touch-up.yml`)". Both cited lines are inside `_repo_root()` helpers
 (`if (parent / "AGENTS.md").is_file() and (parent / ".github").is_dir():` and the
-`pyproject.toml` analogue) — they locate the file, they do not read the header. The three
+`pyproject.toml` analog) — they locate the file, they do not read the header. The three
 gates do read it; the line numbers are wrong.
 
 ### B-MINOR-4 — `MEMORY.md` headroom uses the superseded cap
@@ -600,7 +600,7 @@ C is the only proposal that relies on **no lazy memory mechanism at all**: the �
 document reached by a tool call, which compaction treats like any other tool output and which
 can simply be re-read. The handoff rule stays resident (§5.3 rule 8), which is the
 self-referential requirement §4c-bis cares about. C mentions compaction only twice and never
-analyses it, but nothing in the design needs the analysis.
+analyzes it, but nothing in the design needs the analysis.
 
 The one place §4c-bis would bite — Phase 5's optional `.claude/rules/` layer — is explicitly
 evidence-gated and flagged as "borrowing a different proposal's lever".
@@ -632,7 +632,7 @@ committed, fleet-portable hook still needs a tracked `.claude/settings.json` plu
 | C-MINOR-3 | `EXPECTED_EXTRAS` at `tests/test_pyproject_extras.py:141` | the constant is at `:106`; `:141` is `class PyprojectExtrasTest` |
 | C-MINOR-4 | "**33** `Operator surface`/`table`/`detail` trailers" | 26 for exactly those three phrases; **32** for BASE §4's broader family (A and D both use 32) |
 | C-MINOR-5 | "117 mandatory-language lines … 105 (90%) are component contracts" | predicate unstated and unreproducible (124 / 125 / 160 are the reproducible values). The 86–90% conclusion is corroborated by A, B and D independently. |
-| C-MINOR-6 | `### Utilities` (405–596) 54,510 · `### Tests` (599–712) 34,579 | the char figures are the `403-596` / `597-712` spans (heading included); the line labels exclude the heading. Self-inconsistent labelling only. |
+| C-MINOR-6 | `### Utilities` (405–596) 54,510 · `### Tests` (599–712) 34,579 | the char figures are the `403-596` / `597-712` spans (heading included); the line labels exclude the heading. Self-inconsistent labeling only. |
 | C-MINOR-7 | over-protection rationale at `docs/REFERENCE.md:533` | it is at `:532` (`:533` is blank) |
 | C-MINOR-8 | user-global handoff "3,342 (`:8-66`)" | lines 8-66 measure 3,247 chars (whole file 3,349 bytes / 66 lines) |
 
@@ -682,7 +682,7 @@ release-train runbook **34**, `docs/REFERENCE.md` **15**. `:450-451` is quoted v
 
 `ci.yml:720-780` (archive-guard job shape) · `:735-740` (the `merge_group` green notice at
 737-740, before the checkout at 742) · `:787-794` (the ADVISORY-not-required rationale) ·
-`:791-794` (the "owner + Cursor App always-bypass it … guaranteed value is the visible red at
+`:791-794` (the "Overtoad + Cursor App always-bypass it … guaranteed value is the visible red at
 review" sentence, verbatim) · `:796-803` (the WARN-only label hatch) · `:812-815`
 (`fetch-depth: 0`) · `:873-877` (the no-`--scope` docs screen) — **all exact**.
 
@@ -699,7 +699,7 @@ breach-only Slack) — all exact.
 blocks, cascor#515) — exact. `util/agent_suite_doctor.py:13-14` (exit codes), `:36`
 (`OK, WARN, FAIL = …`), `:167-186` (`check_discovery` fail-closed) — exact.
 `tests/test_agents_md_tree_drift.py:109-112` is reproduced **verbatim**, comment included.
-`tests/test_agents_md_header_schema.py:40-45` = `_repo_root()` — exact. Every "modelled on"
+`tests/test_agents_md_header_schema.py:40-45` = `_repo_root()` — exact. Every "modeled on"
 test exists (`test_archive_guard_workflow.py`, `test_ci_sequence_safety_hatch.py`,
 `test_agent_suite_path_drift.py`).
 
@@ -732,7 +732,7 @@ Total 200 commits / 172 grew / 14 shrank / **+164,626**.
 +170,137**. February is the only divergent row (D: 1 commit / +3,028; mine: 2 / +8,539), and
 170,137 − 164,626 = 5,511 is exactly the creation commit's size. D's derived statistics are
 self-consistent with the exclusion (mean growing merge +972 recomputes to 972.8 only when the
-creation commit is excluded; max +13,835 is exact either way), so this is a labelling problem,
+creation commit is excluded; max +13,835 is exact either way), so this is a labeling problem,
 not a calculation error — but the stated net does not reconcile to the file's actual size, and
 "172 of 200" should be "173 of 201".
 
@@ -743,7 +743,7 @@ reduction **−393** (`34f44864`, 2026-07-01), August **35 merges / 33 grew / 0 
 
 The Cursor integration id is at `:34`, not `:33`. And "three of the five always-bypass actors
 can click-merge past every non-nuclear stage" over-attributes: the source
-(`:447-449`) attaches that parenthetical specifically to `RepositoryRole 5` (admin=owner)
+(`:447-449`) attaches that parenthetical specifically to `RepositoryRole 5` (admin=Overtoad)
 while listing five bypass actors in total. The substantive point — that bypass actors
 including the Cursor App can merge past the gate — is correct and is separately stated at
 `ci.yml:791-794`.
@@ -753,7 +753,7 @@ including the Cursor App can merge past the gate — is correct and is separatel
 The trailers-file line `git log --format=%B FETCH_HEAD..HEAD > archive-guard-trailers.txt` is
 at `ci.yml:776`.
 
-### D-MINOR-4 — the two August figures are both right and unlabelled
+### D-MINOR-4 — the two August figures are both right and unlabeled
 
 §3.1 reports August at **+50,430** (sum of merges dated in August) while §D1 reports
 **+49,452** (the 2026-08-01 → HEAD calendar delta, which I confirmed exactly, along with the
@@ -867,7 +867,7 @@ is 2026-04-08 by mtime, not 2026-04-09 (changes 1.061 → 1.053 entries/day, imm
   and the internal arithmetic is consistent; treat the point estimates as model output.
 - **A's skill-9 source size** (11,925 bytes) is defined by hand-subtraction ("less
   publish/release rows") and is not mechanically checkable.
-- **C's Measure-A subject-coverage judgements** for the 20 entries under 500 characters were
+- **C's Measure-A subject-coverage judgments** for the 20 entries under 500 characters were
   hand-corrected by C and were not re-adjudicated here; the 15 entries that drive the 15,860
   residue were all verified exactly.
 
@@ -930,7 +930,7 @@ in the set.
 **Sampled**: ~35 claims (18 `file:line` across four workflows and three modules, 4 headline
 measurements re-derived, the flood-analysis quotations, ~8 arithmetic reconciliations).
 **Misses**: 0 MAJOR, 7 MINOR (the creation-commit exclusion presented as a complete
-accounting; two flood-analysis slips; `ci.yml:775`→`:776`; two unlabelled August figures; the
+accounting; two flood-analysis slips; `ci.yml:775`→`:776`; two unlabeled August figures; the
 superseded but flagged `MEMORY.md` cap; a non-reproducible D7 token count whose findings all
 check out; D4 row 4's missing compaction caveat).
 

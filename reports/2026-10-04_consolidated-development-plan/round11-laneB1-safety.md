@@ -63,7 +63,7 @@
 - **The read's names and markers inside the contract** (L303): t3m and t7: `-kfile`, `-K` with a hex key, a double-quoted `-passout` `pass:` argument, the three refusal texts, the `Authorization` header and both PEM lines are each listed.
 - **The read refuses a missing root** (exit 3), and the regression's symlink, NUL and unreadable-directory refusals pass.
 - **The mutation harness discriminates**: M2, M13 and M14 each fail the `contract` check with the reason the check gives, so the 11 survivors in R11B1-07 are real gaps, not a dead check.
-- **H-23's mechanisms on Duplicati 2.4.0.0** (L1146–L1147), read from source at tag `v2.4.0.0_stable_2026-09-03`, not run: `paused-until` stores ticks (`ServerSettings.cs` L231–L240), and 0 ticks is an indefinite pause at start (`LiveControls.cs` L192–L199); a future `Schedule.Time` is honoured, since `GetNextValidTime` starts from it and advances only while it is before `LastRun` (`Scheduler.cs` L169–L212, L277–L298). These were round 10's unverifiable items.
+- **H-23's mechanisms on Duplicati 2.4.0.0** (L1146–L1147), read from source at tag `v2.4.0.0_stable_2026-09-03`, not run: `paused-until` stores ticks (`ServerSettings.cs` L231–L240), and 0 ticks is an indefinite pause at start (`LiveControls.cs` L192–L199); a future `Schedule.Time` is honored, since `GetNextValidTime` starts from it and advances only while it is before `LastRun` (`Scheduler.cs` L169–L212, L277–L298). These were round 10's unverifiable items.
 - **AC-4's drill needs no server** (L1149): its lineage restores with `duplicati-cli restore` (`util/ad-hoc/duplicati_drill_fresh.py` L567, L594 on `origin/main`), so job 2 can stay paused through the drill.
 - **The watchdog only reads**: `util/ad-hoc/yamaguchi_watchdog.py` logs in and GETs `serverstate`, `backups` and `task`; it never resumes or runs a job itself (R11B1-05 concerns its advice).
 - **H-22's three refusal texts are the data path's** (L1140): the data client uses requests (`juniper_data_client/client.py` L16 on GitHub main) and wraps requests' refusal; h11's and canopy's are the other two. `http.client`'s text arises only for direct `urllib` callers, and code search found none sending a key header in juniper-cascor, juniper-canopy, juniper-recurrence or juniper-cascor-client (their `urlopen` calls are health checks).
@@ -80,7 +80,7 @@
 - The edit histories of ml#2183's body and comment, which GitHub shows publicly: GraphQL only.
 - How Duplicati stores `Schedule.Time` in SQLite, and whether the watchdog's desktop notification shows the alert's advice text.
 - FastAPI 0.142's native telemetry: not installed here.
-- gitleaks 8.24.3's behaviour on any input here.
+- gitleaks 8.24.3's behavior on any input here.
 
 ## What this lane cannot support
 

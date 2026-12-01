@@ -4,7 +4,7 @@
 **Subject**: juniper-canopy `main` @ `f8fb4a2` (after canopy#594, #595, #596)
 **Follows**: `browser_acceptance.md` (PR A — the dataset ✕ traversal, 2026-09-05)
 
-**Result: three of the four new behaviours observed. The fourth is not interactively reachable,
+**Result: three of the four new behaviors observed. The fourth is not interactively reachable,
 and that is itself a finding.**
 
 ---
@@ -33,7 +33,7 @@ is the code being served.
 
 ## 2. Run A — the model clear is a second, independent cut vertex
 
-At the mount state `(cascor, spirals)` the model modal renders the new control, labelled
+At the mount state `(cascor, spirals)` the model modal renders the new control, labeled
 **"Clear model — show all datasets"**, and the table reads:
 
 ```
@@ -47,7 +47,7 @@ Clicking **Clear model**:
 |---|---|
 | sidebar summary | `No model selected — all datasets shown; choose one to train` |
 | dataset | **kept** at `Spirals` — §5.6's dataset-primary policy |
-| dataset options | all six offered, **`Equities (sequence)` enabled**; MNIST greyed with its availability reason |
+| dataset options | all six offered, **`Equities (sequence)` enabled**; MNIST grayed with its availability reason |
 | Start | **disabled** |
 | modal | closed |
 
@@ -127,6 +127,6 @@ a cleared model, and the model modal "did not open". Each was a single sample af
 `waitForTimeout`.
 
 Canopy's callbacks are continuously in flight (`document.title` sits at `"Updating..."`), so a
-fixed sleep is not a synchronisation primitive here. **Poll for the expected value with a deadline**
+fixed sleep is not a synchronization primitive here. **Poll for the expected value with a deadline**
 — every assertion in runs A and B that mattered was taken from a polling loop, and the two that
 were not are the two that were initially wrong.

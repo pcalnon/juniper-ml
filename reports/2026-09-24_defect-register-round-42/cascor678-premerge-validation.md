@@ -2,7 +2,7 @@
 
 ## PR #678 validation: head e02020d is not mergeable, because of 5 CodeQL alerts the PR body never mentions
 
-The behaviour mostly holds up: 12 of the 13 X-B/X-A attacks did not land (the 13th is a CodeQL finding in the tests, not a behaviour problem), and every claim I could re-derive checked out. What stops the merge is CI, not code behaviour. The line numbers below are for `src/api/lifecycle/manager.py` at e02020d unless another file is named.
+The behavior mostly holds up: 12 of the 13 X-B/X-A attacks did not land (the 13th is a CodeQL finding in the tests, not a behavior problem), and every claim I could re-derive checked out. What stops the merge is CI, not code behavior. The line numbers below are for `src/api/lifecycle/manager.py` at e02020d unless another file is named.
 
 ## Defects, most severe first
 
@@ -12,7 +12,7 @@ The behaviour mostly holds up: 12 of the 13 X-B/X-A attacks did not land (the 13
 - **Why it blocks:** ruleset `juniper-cascor-rules` (id 15081045) has a `code_scanning` rule for CodeQL at `alerts_threshold: errors`, and also sets `required_review_thread_resolution: true`. There are 5 unresolved `github-advanced-security` review threads, created 02:12Z and still open. Updating the branch changes neither.
 - **Fix:** restructure the helper rather than suppress the alert. For example, return `(result, reader.calls)` and unpack as `(params, source, wire, refused, withheld), reads = self._resolve(...)`. Once that lands, resolve the threads.
 
-**2. Medium: the squash commit will put superseded X-B behaviour into `main`'s history.**
+**2. Medium: the squash commit will put superseded X-B behavior into `main`'s history.**
 - The repo squashes with the PR title as the subject and all commit messages as the body.
 - The title says "dataset_shortfall is **re-decided every run**". The final code keeps the annotation on a retained-data start instead of re-deciding it.
 - The first commit's body (3ec64b3) says the annotation is cleared "at the start of every run", that `start_training` "re-decides it and applies it at submit", that "reset() clears it", and that "A plain Stop -> Start on retained data now reports null". All four are false at e02020d; the reset arm and the retained-start arm pin the opposite.
@@ -26,7 +26,7 @@ The behaviour mostly holds up: 12 of the 13 X-B/X-A attacks did not land (the 13
 - **Fix:** assign the annotation next to `self._train_x = new_train_x`. That also makes the restore in `_consume_pending_dataset_locked` unnecessary for this failure class.
 
 **4. Low: an empty truncatable set is cached as a success, and the refusal then names the wrong remedy.**
-- `derive()`'s docstring says a malformed listing "must be a FAILED read, never an empty set … memoised for the life of the process".
+- `derive()`'s docstring says a malformed listing "must be a FAILED read, never an empty set … memoized for the life of the process".
 - Entries without a `schema` key derive as not truncatable, and `test_an_entry_with_no_usable_schema_is_not_truncatable` pins that.
 - **Evidence:** in my probe, a listing with names only gave `frozenset()`, which was cached after 1 fetch. With the flag on and the caller silent, `withheld=False`, and a 422 then produced the "set JUNIPER_CASCOR_ALLOW_TRUNCATED_DATASETS=true" remedy while that knob is already on. That is the wrong-remedy class constraint 5 exists to prevent (the cascor#640 class).
 - **Reachability:** juniper-data has emitted `schema` as a required field since da088db (2026-01-31). The case you can actually hit is a cached list that went stale after juniper-data was redeployed with a newly truncatable generator.

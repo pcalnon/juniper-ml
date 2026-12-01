@@ -230,7 +230,7 @@ When canopy is started with a non-empty `CANOPY_API_KEY` (the deploy-stack and p
 
 The fallback secret value `CHANGE_BEFORE_PRODUCTION_USE` (from `secrets.example/canopy_api_key.txt`, the compose default) is non-empty, which is enough to enable the middleware and break the dashboard.
 
-### Fix paths analysed
+### Fix paths analyzed
 
 Three options, with the rough trade-offs that drove the choice:
 

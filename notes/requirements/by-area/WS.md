@@ -667,7 +667,7 @@ Phase C (Day 10). Feature flag default False per R0-04 §5.6 ack-vs-effect analy
 
 Background task: loop while not shutdown.is_set(): connect → wait_closed() → backoff [1, 2, 5, 10, 30] seconds.
 Launched alongside _metrics_relay_task in start_metrics_relay().
-Cancelled in stop_metrics_relay().
+Canceled in stop_metrics_relay().
 self._control_stream = None when not connected (used by _apply_params_hot gate).
 Latency instrumentation: read envelope["_client_latency_ms"] from set_params ack, observe SET_PARAMS_LATENCY_MS.labels(transport="websocket").
 

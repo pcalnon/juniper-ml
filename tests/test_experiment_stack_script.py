@@ -167,7 +167,7 @@ def _stage_stub_bin(root: Path, *, busy_ports: "list[int] | None" = None) -> Pat
     # echo a LISTEN line only for a port in the fixture's busy list.
     _write_stub(
         stub_bin / "ss",
-        "#!/usr/bin/env bash\n" f'busy="{busy}"\n' 'want=""\n' 'for arg in "$@"; do\n' '  case "$arg" in\n' '    *sport*) want="${arg##*:}" ;;\n' "  esac\n" "done\n" "for port in $busy; do\n" '  if [[ "$port" == "$want" ]]; then\n' '    echo "LISTEN 0 128 127.0.0.1:${port} 0.0.0.0:* users:((\\"python\\",pid=424242,fd=3))"\n' "    exit 0\n" "  fi\n" "done\n" "exit 0\n",
+        f'#!/usr/bin/env bash\nbusy="{busy}"\nwant=""\nfor arg in "$@"; do\n  case "$arg" in\n    *sport*) want="${{arg##*:}}" ;;\n  esac\ndone\nfor port in $busy; do\n  if [[ "$port" == "$want" ]]; then\n    echo "LISTEN 0 128 127.0.0.1:${{port}} 0.0.0.0:* users:((\\"python\\",pid=424242,fd=3))"\n    exit 0\n  fi\ndone\nexit 0\n',
     )
     _write_stub(stub_bin / "curl", "#!/usr/bin/env bash\nexit 0\n")
     _write_stub(stub_bin / "docker", "#!/usr/bin/env bash\nexit 0\n")
@@ -187,7 +187,7 @@ def _stage_conda_fixture(root: Path) -> Path:
         for bin_name in bins:
             # ``-c`` answers ``data_up``'s free-threading probe (1 = free-threaded); without
             # it the probe's command substitution would block on the sleep below.
-            _write_stub(bin_dir / bin_name, "#!/usr/bin/env bash\n" 'if [[ "${1-}" == "-c" ]]; then echo 1; exit 0; fi\n' "exec sleep 60\n")
+            _write_stub(bin_dir / bin_name, '#!/usr/bin/env bash\nif [[ "${1-}" == "-c" ]]; then echo 1; exit 0; fi\nexec sleep 60\n')
     return conda_dir
 
 
@@ -377,7 +377,10 @@ class TestRunDirContract(unittest.TestCase):
         self.assertIn('RUN_ROOT="${JUNIPER_EXP_RUN_ROOT:-${HOME}/.local/state/juniper-experiments}"', SCRIPT_TEXT)
 
     def test_lock_root_is_ephemeral_runtime_state(self) -> None:
-        self.assertIn('LOCK_ROOT="${JUNIPER_EXP_LOCK_ROOT:-${XDG_RUNTIME_DIR:-/tmp}/juniper-experiments}"', SCRIPT_TEXT)
+        # The 2026-10-26 repo tmp/ rule: without a runtime dir the fallback is this checkout's tmp/,
+        # never the system temp dir (TestLockRootFallback pins it behaviourally).
+        self.assertIn('LOCK_ROOT="${JUNIPER_EXP_LOCK_ROOT:-${XDG_RUNTIME_DIR:-$(juniper_repo_tmp "${SCRIPT_DIR}")}/juniper-experiments}"', SCRIPT_TEXT)
+        self.assertIn('source "${SCRIPT_DIR}/juniper_repo_tmp.bash"', SCRIPT_TEXT)
 
     def test_run_id_is_utc_timestamp_plus_four_hex(self) -> None:
         new_run_id = _extract_experiment_fn("new_run_id")
@@ -991,6 +994,40 @@ class _DryRunHarness(unittest.TestCase):
         return _run("--dry-run", "--up", *args, env_extra=self._env(root, stub_bin, conda_dir))
 
 
+class TestLockRootFallback(_DryRunHarness):
+    """The 2026-10-26 repo tmp/ rule: without XDG_RUNTIME_DIR the lock root is the checkout's tmp/.
+
+    The fallback was the system temp dir, which systemd-tmpfiles ages. It is now the juniper-ml
+    primary checkout's tmp/ -- shared by every worktree, so the lockdirs still serialise launchers
+    across sessions -- and an explicit runtime dir or JUNIPER_EXP_LOCK_ROOT still wins.
+    """
+
+    def _dry_up_lock_root(self, root: Path, **changes: "str | None") -> str:
+        env = RedactedEnv(os.environ)
+        env.update(self._env(root, _stage_stub_bin(root), _stage_conda_fixture(root)))
+        for key, value in changes.items():
+            if value is None:
+                env.pop(key, None)
+            else:
+                env[key] = value
+        result = subprocess.run(["/bin/bash", str(SCRIPT_PATH), "--dry-run", "--up", "--cascor"], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
+        self.assertEqual(result.returncode, 0, msg=result.stderr + result.stdout)
+        lines = [line for line in result.stdout.splitlines() if "lock root:" in line]
+        self.assertEqual(len(lines), 1, msg=result.stdout)
+        return lines[0].split("lock root:", 1)[1].strip()
+
+    def test_without_a_runtime_dir_the_lock_root_is_the_primary_checkouts_tmp(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            primary_tmp = subprocess.run(["bash", str(SCRIPT_PATH.parent / "juniper_repo_tmp.bash"), str(SCRIPT_PATH.parent)], capture_output=True, text=True, check=True, timeout=SCRIPT_TIMEOUT_SECONDS).stdout.strip()
+            self.assertEqual(self._dry_up_lock_root(Path(tmp), JUNIPER_EXP_LOCK_ROOT=None, XDG_RUNTIME_DIR=None), f"{primary_tmp}/juniper-experiments")
+
+    def test_a_runtime_dir_still_wins(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(self._dry_up_lock_root(root, JUNIPER_EXP_LOCK_ROOT=None, XDG_RUNTIME_DIR=str(root / "xdg")), f"{root / 'xdg'}/juniper-experiments")
+            self.assertFalse((root / "xdg").exists(), "a dry run must not create the lock root")
+
+
 class TestDryRunUp(_DryRunHarness):
     """``--dry-run --up`` prints every launch class with ports expanded, and creates NOTHING."""
 
@@ -1361,7 +1398,7 @@ class TestTeardownBehaviour(unittest.TestCase):
                 # port_in_use does not false-alarm a still-bound listener.
                 _write_stub(
                     stub_bin / "ss",
-                    "#!/usr/bin/env bash\n" f'pid="{pid}"\n' 'want=""\n' 'for arg in "$@"; do\n' '  case "$arg" in\n' '    *sport*) want="${arg##*:}" ;;\n' "  esac\n" "done\n" 'if [[ "$want" == "8260" ]] && kill -0 "$pid" 2>/dev/null; then\n' '  echo "LISTEN 0 128 127.0.0.1:8260 0.0.0.0:* users:((\\"python\\",pid=${pid},fd=3))"\n' "fi\n" "exit 0\n",
+                    f'#!/usr/bin/env bash\npid="{pid}"\nwant=""\nfor arg in "$@"; do\n  case "$arg" in\n    *sport*) want="${{arg##*:}}" ;;\n  esac\ndone\nif [[ "$want" == "8260" ]] && kill -0 "$pid" 2>/dev/null; then\n  echo "LISTEN 0 128 127.0.0.1:8260 0.0.0.0:* users:((\\"python\\",pid=${{pid}},fd=3))"\nfi\nexit 0\n',
                 )
                 _write_stub(stub_bin / "curl", "#!/usr/bin/env bash\nexit 0\n")
                 _write_stub(stub_bin / "docker", "#!/usr/bin/env bash\nexit 0\n")
@@ -1707,7 +1744,7 @@ class TestActivateCondaOrList(unittest.TestCase):
     def test_conda_activate_failure_propagates_under_or_list(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             conda_sh = Path(tmp) / "conda.sh"
-            conda_sh.write_text("#!/usr/bin/env bash\n" "conda() {\n" '  if [[ "$1" == "activate" ]]; then\n' "    return 1\n" "  fi\n" "}\n")
+            conda_sh.write_text('#!/usr/bin/env bash\nconda() {\n  if [[ "$1" == "activate" ]]; then\n    return 1\n  fi\n}\n')
             harness = "set -euo pipefail\n" 'log() { echo "$*"; }\n' f'CONDA_SH="{conda_sh}"\n' + _extract_experiment_fn("activate_conda") + "failed=0\n" + 'activate_conda "JuniperCascor1" || failed=1\n' + 'echo "failed=${failed}"\n' + "if (( failed != 1 )); then exit 2; fi\n"
             result = subprocess.run(
                 ["/bin/bash", "-c", harness],
@@ -1747,9 +1784,9 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
             data_bin.mkdir(parents=True)
             _write_stub(
                 data_bin / "python",
-                "#!/usr/bin/env bash\n" "set -euo pipefail\n"
+                "#!/usr/bin/env bash\nset -euo pipefail\n"
                 # Answer data_up's free-threading probe (free-threaded) without sleeping.
-                'if [[ "${1-}" == "-c" ]]; then echo 1; exit 0; fi\n' 'port=""\n' "while [[ $# -gt 0 ]]; do\n" '  case "$1" in\n' '    --port) port="$2"; shift 2 ;;\n' "    *) shift ;;\n" "  esac\n" "done\n" f'printf "%s\\n" "$$" >"{listeners_dir}/$port.pid"\n'
+                f'if [[ "${{1-}}" == "-c" ]]; then echo 1; exit 0; fi\nport=""\nwhile [[ $# -gt 0 ]]; do\n  case "$1" in\n    --port) port="$2"; shift 2 ;;\n    *) shift ;;\n  esac\ndone\nprintf "%s\\n" "$$" >"{listeners_dir}/$port.pid"\n'
                 # No ``exec``: keep this bash pid's cmdline stable for kill_verified_pid.
                 "sleep 60\n",
             )
@@ -1762,7 +1799,7 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
             _write_stub(stub_bin / "curl", "#!/usr/bin/env bash\nexit 1\n")
             _write_stub(
                 stub_bin / "ss",
-                "#!/usr/bin/env bash\n" "set -euo pipefail\n" 'port=""\n' 'for a in "$@"; do\n' '  case "$a" in\n' '    sport\\ =\\ :*) port="${a##*:}" ;;\n' "  esac\n" "done\n" f'listener="{listeners_dir}/$port.pid"\n' 'if [[ -n "$port" && -f "$listener" ]]; then\n' '  pid="$(cat "$listener")"\n' '  echo "LISTEN 0 128 127.0.0.1:${port} 0.0.0.0:* users:((\\"python\\",pid=${pid},fd=3))"\n' "fi\n" "exit 0\n",
+                f'#!/usr/bin/env bash\nset -euo pipefail\nport=""\nfor a in "$@"; do\n  case "$a" in\n    sport\\ =\\ :*) port="${{a##*:}}" ;;\n  esac\ndone\nlistener="{listeners_dir}/$port.pid"\nif [[ -n "$port" && -f "$listener" ]]; then\n  pid="$(cat "$listener")"\n  echo "LISTEN 0 128 127.0.0.1:${{port}} 0.0.0.0:* users:((\\"python\\",pid=${{pid}},fd=3))"\nfi\nexit 0\n',
             )
             _write_stub(stub_bin / "docker", "#!/usr/bin/env bash\nexit 0\n")
             _write_stub(stub_bin / "socat", "#!/usr/bin/env bash\nexec sleep 60\n")
@@ -1867,11 +1904,11 @@ class TestDoUpFailClosedTeardown(unittest.TestCase):
             # record_listener_pid cannot race the stub's pidfile write; socat absent.
             _write_stub(
                 stub_bin / "curl",
-                "#!/usr/bin/env bash\n" 'url="${!#}"\n' 'port="${url##*:}"\n' 'port="${port%%/*}"\n' f'[[ -n "$port" && -f "{listeners_dir}/$port.pid" ]] || exit 1\n' "exit 0\n",
+                f'#!/usr/bin/env bash\nurl="${{!#}}"\nport="${{url##*:}}"\nport="${{port%%/*}}"\n[[ -n "$port" && -f "{listeners_dir}/$port.pid" ]] || exit 1\nexit 0\n',
             )
             _write_stub(
                 stub_bin / "ss",
-                "#!/usr/bin/env bash\n" "set -euo pipefail\n" 'port=""\n' 'for a in "$@"; do\n' '  case "$a" in\n' '    sport\\ =\\ :*) port="${a##*:}" ;;\n' "  esac\n" "done\n" f'listener="{listeners_dir}/$port.pid"\n' 'if [[ -n "$port" && -f "$listener" ]]; then\n' '  pid="$(cat "$listener")"\n' '  echo "LISTEN 0 128 127.0.0.1:${port} 0.0.0.0:* users:((\\"python\\",pid=${pid},fd=3))"\n' "fi\n" "exit 0\n",
+                f'#!/usr/bin/env bash\nset -euo pipefail\nport=""\nfor a in "$@"; do\n  case "$a" in\n    sport\\ =\\ :*) port="${{a##*:}}" ;;\n  esac\ndone\nlistener="{listeners_dir}/$port.pid"\nif [[ -n "$port" && -f "$listener" ]]; then\n  pid="$(cat "$listener")"\n  echo "LISTEN 0 128 127.0.0.1:${{port}} 0.0.0.0:* users:((\\"python\\",pid=${{pid}},fd=3))"\nfi\nexit 0\n',
             )
             # docker reports no networks at all → discover_gateway_ip must return 1.
             _write_stub(stub_bin / "docker", "#!/usr/bin/env bash\nexit 0\n")
@@ -2350,7 +2387,7 @@ class TestRecurrenceUpLaunchRecord(_LiveUpHarness):
         probe_arm = "exit 1" if probe_answer is None else f"printf '%s\\n' {shlex.quote(probe_answer)}; exit 0"
         _write_stub(
             paths["env_bin"] / "python",
-            "#!/usr/bin/env bash\n" 'if [[ "${1-}" == "-c" && "${2-}" == *\'version("juniper-recurrence-model")\'* ]]; then\n' f"    printf 'argv1=%s cwd=%s\\n' \"$1\" \"$PWD\" >>'{paths['probe_log']}'\n" f"    {probe_arm}\n" "fi\n" f"exec '{preflight_fake}' \"$@\"\n",
+            f"#!/usr/bin/env bash\nif [[ \"${{1-}}\" == \"-c\" && \"${{2-}}\" == *'version(\"juniper-recurrence-model\")'* ]]; then\n    printf 'argv1=%s cwd=%s\\n' \"$1\" \"$PWD\" >>'{paths['probe_log']}'\n    {probe_arm}\nfi\nexec '{preflight_fake}' \"$@\"\n",
         )
         self.addCleanup(self._reap, paths)
         return paths
