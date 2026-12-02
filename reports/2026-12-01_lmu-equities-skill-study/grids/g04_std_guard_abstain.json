@@ -1,0 +1,16 @@
+{
+  "description": "S4: robustness prototypes motivated by the GCV-abstention probe, on the S1 axes where the service's linear readout blew up, plus the RFF rows, on the 12 development datasets. const_guard = memory columns constant on the training fold to within 1e-8 of their FEATURE's input scale are held at their train mean (the probe's mechanism 1). std_guard = the per-column relative guard, kept as the documented comparison (it cannot see that mechanism). null_abstain = return the intercept-only fit when GCV selects the null model.",
+  "datasets": ["aapl_2015-2022_lb32", "aapl_2015-2022_lb64", "aapl_2017-2024_lb32", "aapl_2017-2024_lb64", "megacap5_2015-2022_lb32", "megacap5_2015-2022_lb64", "megacap5_2017-2024_lb32", "megacap5_2017-2024_lb64", "sector5_2015-2022_lb32", "sector5_2015-2022_lb64", "sector5_2017-2024_lb32", "sector5_2017-2024_lb64"],
+  "blocks": [
+    {"name": "guard-d-linear-gcv", "base": {"readout": "linear", "ridge": "gcv", "theta": null},
+     "axes": {"d": [1, 2, 3, 4, 6, 8, 12, 16, 24, 32], "proto": [{"std_guard": 1e-8}, {"const_guard": 1e-8}, {"null_abstain": true}, {"const_guard": 1e-8, "null_abstain": true}]}},
+    {"name": "guard-theta-linear-gcv", "base": {"readout": "linear", "ridge": "gcv", "d": 16},
+     "axes": {"theta": [5.0, 10.0, 21.0, 42.0, 63.0, 91.0, 126.0, 182.0, 273.0, 365.0], "proto": [{"std_guard": 1e-8}, {"const_guard": 1e-8}, {"null_abstain": true}, {"const_guard": 1e-8, "null_abstain": true}]}},
+    {"name": "guard-linear-fixed", "base": {"readout": "linear", "d": 16, "theta": null, "proto": {"const_guard": 1e-8}},
+     "axes": {"ridge": [1.0, 10.0, 100.0, 1000.0, 10000.0]}},
+    {"name": "guard-features-linear-gcv", "base": {"readout": "linear", "ridge": "gcv", "d": 16, "theta": null},
+     "axes": {"proto": [{"const_guard": 1e-8, "null_abstain": true, "features": "logrel"}, {"const_guard": 1e-8, "null_abstain": true, "features": "returns", "alignment": "current"}, {"const_guard": 1e-8, "null_abstain": true, "alignment": "current"}, {"const_guard": 1e-8, "null_abstain": true, "theta_multipliers": [0.1, 0.33, 1.0]}]}},
+    {"name": "guard-rff", "base": {"readout": "rff", "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null},
+     "axes": {"ridge": [1.0, "gcv"], "proto": [{"const_guard": 1e-8}, {"const_guard": 1e-8, "null_abstain": true}]}}
+  ]
+}

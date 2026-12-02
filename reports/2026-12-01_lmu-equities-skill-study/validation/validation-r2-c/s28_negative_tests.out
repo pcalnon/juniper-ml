@@ -1,0 +1,17 @@
+=== a) rehome registry with one corrupted and one missing NPZ
+aapl_2015-2022_lb8: tmp/validation-r2-c/neg/archive/datasets/aapl_2015-2022_lb8__equities_seq-6.0.0-edc519de0e86a01c.npz sha256 4c765ec4274a differs from the manifest e32906b81aed / registry e32906b81aed
+sector5_2017-2024_lb256: tmp/validation-r2-c/neg/archive/datasets/sector5_2017-2024_lb256__equities_seq-6.0.0-0c732d7226389b53.npz is missing
+exit 1; out written: no
+=== b) rehome suite with one run dir removed
+c005-327cd75f: tmp/validation-r2-c/neg/cells/cells/c005-327cd75f/20261202T013754Z-72ec is missing
+exit 1
+=== c) sweep resume into a file another harness version wrote
+refusing to resume into tmp/validation-r2-c/neg/g06_foreign.jsonl: 40 record(s) come from other harness versions (3de20adb x40); re-derive a sample with this code, then pass --allow-foreign-resume, or write to a new file
+exit 2 (no flag)
+0 task(s) to run (32 already done) with 8 worker(s)
+exit 0 (--allow-foreign-resume)
+=== d) compare script edge cases
+reports/2026-12-01_lmu-equities-skill-study/results/g06_confirmation.jsonl.gz: committed 32, fresh 33, compared 32, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['3de20adbc921']
+exit 0 (fresh file with one EXTRA task that is not in the committed file)
+reports/2026-12-01_lmu-equities-skill-study/results/g06_confirmation.jsonl.gz: committed 32, fresh 16, compared 16, differ 0, missing 16; harness fresh ['28b8f6a3000d'], committed ['3de20adbc921']
+exit 1 (fresh file holding a subset)

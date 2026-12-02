@@ -1,0 +1,12 @@
+{
+  "description": "fast-path vs slow-path identity check for the clamp prototype (training-range clamp of the standardised block at predict), linear and RFF, alone and with const_guard / null_abstain",
+  "datasets": ["aapl_2017-2024_lb64"],
+  "blocks": [
+    {"name": "clamp-linear", "base": {"readout": "linear", "ridge": "gcv", "d": 2, "theta": null},
+     "axes": {"proto": [{"clamp": true}, {"clamp": true, "const_guard": 1e-8, "null_abstain": true}]}},
+    {"name": "clamp-linear-ridge0", "base": {"readout": "linear", "ridge": 0.0, "d": 4, "theta": null},
+     "axes": {"proto": [{"clamp": true}]}},
+    {"name": "clamp-rff", "base": {"readout": "rff", "ridge": 1.0, "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null},
+     "axes": {"proto": [{"clamp": true}]}}
+  ]
+}

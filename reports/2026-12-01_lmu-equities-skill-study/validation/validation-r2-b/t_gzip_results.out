@@ -1,0 +1,27 @@
+g02_prototypes.jsonl: regzip BYTE; sha256 3fd5e9bd2277a17b lines 1104
+g03_volatility_control_trends.jsonl: regzip BYTE; sha256 3dea36fb53ff25e7 lines 696
+g04_std_guard_abstain.jsonl: regzip BYTE; sha256 b25aecc193ef2344 lines 1116
+g05_clamp.jsonl: regzip BYTE; sha256 bf6642663fc04fed lines 672
+g06_confirmation.jsonl: regzip BYTE; sha256 e5fe5da3e22a0924 lines 40
+g07_holdout_dev.jsonl: regzip BYTE; sha256 e7a869485e4aefcb lines 48
+g10_posthoc_confirm.jsonl: regzip DIFFERS; sha256 830e38833461e10c lines 24
+g10_posthoc_dev.jsonl: regzip DIFFERS; sha256 697a36c63045c1a2 lines 108
+s1_ofat.jsonl: regzip BYTE; sha256 6ed19481b4c56877 lines 1152
+--- committed jsonl_sha256_before_gzip.txt
+3fd5e9bd2277a17b56a24168fba233aafc686830767f90f791a2cac9f8960ca3  g02_prototypes.jsonl
+3dea36fb53ff25e7aa0557f095cefa7c2894b659f7ddce86752a50b9186fa080  g03_volatility_control_trends.jsonl
+b25aecc193ef234404878e24538f41acb82d23d43864909b7dabceb669afa50d  g04_std_guard_abstain.jsonl
+bf6642663fc04fed3432a2de44cbb18dfeaba3cc016054789fee5e260af00134  g05_clamp.jsonl
+e5fe5da3e22a0924731680aa6e35c08058d56059679e08ae41b296537d236f45  g06_confirmation.jsonl
+e7a869485e4aefcb9ac8e5a3efb18352cda15db78326b6b678453135f1f3b970  g07_holdout_dev.jsonl
+6ed19481b4c56877931b2c6472ddc93a19d17bd3023022f279ae204810ff4cd9  s1_ofat.jsonl
+    1104 g02_prototypes.jsonl
+     696 g03_volatility_control_trends.jsonl
+    1116 g04_std_guard_abstain.jsonl
+     672 g05_clamp.jsonl
+      40 g06_confirmation.jsonl
+      48 g07_holdout_dev.jsonl
+    1152 s1_ofat.jsonl
+    4828 total
+697a36c63045c1a2d3097d1a0ea65ee45899cb71f2d767992a8b8acfbbed1cc5  g10_posthoc_dev.jsonl
+830e38833461e10cbaf2705d6dc10b82eb6971e76897060357b0aaa48a417dd0  g10_posthoc_confirm.jsonl

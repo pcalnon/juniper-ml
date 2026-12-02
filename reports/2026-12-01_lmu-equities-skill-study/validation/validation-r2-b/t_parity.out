@@ -1,0 +1,23 @@
+--- P1 first C1 run (its crossval runs hold no NPZ): exit 1
+    parity: 0 cell(s) compared, 0 mismatch(es)
+    ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)
+--- P2 live C3 suite, --cells c011: exit 1
+    parity: 0 cell(s) compared, 0 mismatch(es)
+    ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)
+--- P3 own + foreign NPZ, manifest names own: exit 0
+    EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.111069 harness=-0.111069 c000-fixture rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+    parity: 1 cell(s) compared, 0 mismatch(es)
+--- P4 own + foreign NPZ, no manifest: exit 1
+    parity: 0 cell(s) compared, 0 mismatch(es)
+    ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)
+--- P5 a single FOREIGN NPZ (manifest names lb8): exit 1
+    DIFF  max|d|=4.965e-02 diag=! cv_r2 stored=-0.111069 harness=-0.107467 c000-fixture rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+    parity: 1 cell(s) compared, 1 mismatch(es)
+    P3 record: cell_id=c000-fixture exact=True max_abs_diff=0.0 folds stored/harness=5/5
+    P5 record: cell_id=c000-fixture exact=False max_abs_diff=0.049647958119212854 folds stored/harness=5/5
+--- H1 holdout-parity c003 (native threads): exit 0
+    EXACT max|dp|=0.000e+00 diag== train_metrics== n=176 c003-2d4bb0cb
+    holdout-parity: 1 cell(s) compared, 0 mismatch(es)
+    record equal to the committed one: False
+    keys only in the new record: ['fingerprint']; keys only in the committed: []
+    equal after dropping 'fingerprint': True

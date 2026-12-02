@@ -1,0 +1,26 @@
+[suite] c000-c393e8bd: running ({"dataset.params.lookback": 32, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c000-c393e8bd: succeeded
+[suite] c001-17c0de4c: running ({"dataset.params.lookback": 32, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c001-17c0de4c: succeeded
+[suite] c002-1871f275: running ({"dataset.params.lookback": 32, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c002-1871f275: succeeded
+[suite] c003-39d66a97: running ({"dataset.params.lookback": 64, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c003-39d66a97: succeeded
+[suite] c004-120cfaa7: running ({"dataset.params.lookback": 64, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c004-120cfaa7: succeeded
+[suite] c005-d953c3f0: running ({"dataset.params.lookback": 64, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c005-d953c3f0: succeeded
+[suite] c006-54f96dd2: running ({"dataset.params.lookback": 32, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c006-54f96dd2: succeeded
+[suite] c007-0c0c59c4: running ({"dataset.params.lookback": 32, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c007-0c0c59c4: succeeded
+[suite] c008-8ff09e9c: running ({"dataset.params.lookback": 32, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c008-8ff09e9c: succeeded
+[suite] c009-789ff286: running ({"dataset.params.lookback": 64, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c009-789ff286: succeeded
+[suite] c010-5e19004b: running ({"dataset.params.lookback": 64, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c010-5e19004b: succeeded
+[suite] c011-a6602bcd: running ({"dataset.params.lookback": 64, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c011-a6602bcd: succeeded
+[suite] wrote /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c1-confirmation-2015-2022-20261202T014235Z/aggregate.csv + REPORT.md
+run_suite exit 0

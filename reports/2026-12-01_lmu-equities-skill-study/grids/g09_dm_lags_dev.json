@@ -1,0 +1,8 @@
+{
+ "description": "Round-1 validation, lane B finding 1: Newey-West lag sensitivity of dm_t for the positive control and the selected return row, on the 12 development datasets",
+ "datasets": ["aapl_2015-2022_lb32", "aapl_2015-2022_lb64", "aapl_2017-2024_lb32", "aapl_2017-2024_lb64", "megacap5_2015-2022_lb32", "megacap5_2015-2022_lb64", "megacap5_2017-2024_lb32", "megacap5_2017-2024_lb64", "sector5_2015-2022_lb32", "sector5_2015-2022_lb64", "sector5_2017-2024_lb32", "sector5_2017-2024_lb64"],
+ "blocks": [
+  {"name": "posctl-vol", "base": {"d": 16, "proto": {"alignment": "current", "features": "ret_range", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": null}},
+  {"name": "a-best-service", "base": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0}}
+ ]
+}

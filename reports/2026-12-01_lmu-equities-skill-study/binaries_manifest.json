@@ -1,0 +1,762 @@
+{
+ "archive": "/home/pcalnon/Development/python/Juniper/backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz",
+ "archive_sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403",
+ "members": [
+  {
+   "arcname": "datasets/aapl_2015-2022_lb128__equities_seq-6.0.0-d5dc7d6decea2f92.npz",
+   "bytes": 195242,
+   "checksum": "51e650d5c9df927312f65bfe6889a35f7116461f2522f0ca1fd056e7207efa97",
+   "dataset": "aapl_2015-2022_lb128",
+   "dataset_id": "equities_seq-6.0.0-d5dc7d6decea2f92",
+   "sha256": "b70ac096891e661ee669dd0f157c28b67e1cd1e7b0741a9a5d6a2bf99fc3a1eb",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003407Z-591d/data/equities_seq-6.0.0-d5dc7d6decea2f92.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2015-2022_lb16__equities_seq-6.0.0-caa6b50a1e487e31.npz",
+   "bytes": 89021,
+   "checksum": "6dcad0fac085c16e24109cda2b24def14d1bf9c02b51d73574b4f5f3b0c825f4",
+   "dataset": "aapl_2015-2022_lb16",
+   "dataset_id": "equities_seq-6.0.0-caa6b50a1e487e31",
+   "sha256": "0c0677867b0ed4c350365d3a33bd72c283838557abbd8f3dab858313023b38b1",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003345Z-9b13/data/equities_seq-6.0.0-caa6b50a1e487e31.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2015-2022_lb256__equities_seq-6.0.0-608eb38726d85584.npz",
+   "bytes": 314231,
+   "checksum": "53fbda733e0997dc8927d1f3d29e67e46bbe16050496d4b9e1c0dcad24baae19",
+   "dataset": "aapl_2015-2022_lb256",
+   "dataset_id": "equities_seq-6.0.0-608eb38726d85584",
+   "sha256": "b7e8a092b9a9a127eaa7a2456aa7d216121ebd80390af033a35e44024818a600",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003409Z-304f/data/equities_seq-6.0.0-608eb38726d85584.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2015-2022_lb32__equities_seq-6.0.0-3324ad10bb0e625e.npz",
+   "bytes": 105503,
+   "checksum": "5b0bdc8859ec5464391eb2249beb17ce9aab034ae1a6078d45ecd44a1ac2e2c5",
+   "dataset": "aapl_2015-2022_lb32",
+   "dataset_id": "equities_seq-6.0.0-3324ad10bb0e625e",
+   "sha256": "facdabb0ac10fb47242226cd90defd1d97bdefb0633347bf526c5782adfc3f3a",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c000-c618ebb2/20261118T010318Z-044c/binaries/data/equities_seq-6.0.0-3324ad10bb0e625e.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2015-2022_lb64__equities_seq-6.0.0-18493eb213667b63.npz",
+   "bytes": 133161,
+   "checksum": "c02004e1708e489aea48aa0a985b2eb797ee190d340080ea547dcf363bfed261",
+   "dataset": "aapl_2015-2022_lb64",
+   "dataset_id": "equities_seq-6.0.0-18493eb213667b63",
+   "sha256": "cff84fe5cd9c1c0ad71fce3bf5db61c313fdab257f5fff4adeaa7bbaec79c550",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c003-2d4bb0cb/20261118T010410Z-8d34/binaries/data/equities_seq-6.0.0-18493eb213667b63.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2015-2022_lb8__equities_seq-6.0.0-edc519de0e86a01c.npz",
+   "bytes": 80774,
+   "checksum": "0defe2bffaf6edd373ebef4b2007b1952b9187daf1a14a421bb30ed87875174e",
+   "dataset": "aapl_2015-2022_lb8",
+   "dataset_id": "equities_seq-6.0.0-edc519de0e86a01c",
+   "sha256": "e32906b81aed3f7d89684624bee177056343d1e5c5be4bf6a8ae10d77ae3adec",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003345Z-bb47/data/equities_seq-6.0.0-edc519de0e86a01c.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2017-2024_lb128__equities_seq-6.0.0-582f97f501302593.npz",
+   "bytes": 195697,
+   "checksum": "c2ddc92301567e4e5ea892cf1fd75530d0acf62a6e08ff7661d3013586a42a29",
+   "dataset": "aapl_2017-2024_lb128",
+   "dataset_id": "equities_seq-6.0.0-582f97f501302593",
+   "sha256": "2b4620444748b9836123c1418a3537346211b1882c41dcf3f850c8ddf50e9a49",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004302Z-2db5/data/equities_seq-6.0.0-582f97f501302593.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2017-2024_lb16__equities_seq-6.0.0-b6df7de66e5c735c.npz",
+   "bytes": 89043,
+   "checksum": "ee128b52d4e9b92445f3cc1aaaa2fabb70793cb5840f7254a3eb92ae5574e934",
+   "dataset": "aapl_2017-2024_lb16",
+   "dataset_id": "equities_seq-6.0.0-b6df7de66e5c735c",
+   "sha256": "0fe2a6ec8024af603feb1155d79371102267653b0d4570f227fd18cab5ea8a92",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004154Z-5e1d/data/equities_seq-6.0.0-b6df7de66e5c735c.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2017-2024_lb256__equities_seq-6.0.0-ecc44e819bc417aa.npz",
+   "bytes": 314196,
+   "checksum": "f1b33bc3ca0b67000de27707a39e919d96e38e2f4250643648f1e48eaae70ec4",
+   "dataset": "aapl_2017-2024_lb256",
+   "dataset_id": "equities_seq-6.0.0-ecc44e819bc417aa",
+   "sha256": "aea87a5a2d6a709f12e49565a324e3fc8404d2161b60074a83afd5de9d743dae",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004325Z-4358/data/equities_seq-6.0.0-ecc44e819bc417aa.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2017-2024_lb32__equities_seq-6.0.0-ad5bad06a266f639.npz",
+   "bytes": 105570,
+   "checksum": "8a915ec512afc01c797eb110450f9150596f0cab0820950bfce8fb6ae5e03e07",
+   "dataset": "aapl_2017-2024_lb32",
+   "dataset_id": "equities_seq-6.0.0-ad5bad06a266f639",
+   "sha256": "27cb4f2069d81319560fd6bd343ec6a67bc3dfaf02e55ed52fc0d866aa71e823",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c006-de3a4323/20261118T010514Z-48a7/binaries/data/equities_seq-6.0.0-ad5bad06a266f639.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2017-2024_lb64__equities_seq-6.0.0-ce69b67f35387109.npz",
+   "bytes": 133024,
+   "checksum": "7a02fd12ebe7e7e53a10f693a0be9d8fb329522772e89e3783c6e38456746af9",
+   "dataset": "aapl_2017-2024_lb64",
+   "dataset_id": "equities_seq-6.0.0-ce69b67f35387109",
+   "sha256": "3d0089f6c387982bf05c0cb9ca8166644400146312e5890c57d309645bbf7668",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c009-817c397b/20261118T010603Z-3774/binaries/data/equities_seq-6.0.0-ce69b67f35387109.npz"
+  },
+  {
+   "arcname": "datasets/aapl_2017-2024_lb8__equities_seq-6.0.0-31011faad6914ddc.npz",
+   "bytes": 80828,
+   "checksum": "96028354f46fb9e548384f1a10b0ec8ad331dcba36d9913c3db9a0970f42748d",
+   "dataset": "aapl_2017-2024_lb8",
+   "dataset_id": "equities_seq-6.0.0-31011faad6914ddc",
+   "sha256": "91afe8ff9cec5c99f6378b2922fc37239098100b600c5c53871e6d3bc246a518",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004123Z-c0ed/data/equities_seq-6.0.0-31011faad6914ddc.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2015-2022_lb128__equities_seq-6.0.0-0f2f17f6c7e5a511.npz",
+   "bytes": 949185,
+   "checksum": "da9248ac916cab6aacb7c3d22196f8db1af37bafaaa86dff99d3ed5d4aa99bc8",
+   "dataset": "megacap5_2015-2022_lb128",
+   "dataset_id": "equities_seq-6.0.0-0f2f17f6c7e5a511",
+   "sha256": "5a8eae56a553843f6d3d55d3c5d489812ddaeaece668c47cb75a0dce25ce6227",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003457Z-0a30/data/equities_seq-6.0.0-0f2f17f6c7e5a511.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2015-2022_lb16__equities_seq-6.0.0-e10f27a71e4b21c7.npz",
+   "bytes": 407619,
+   "checksum": "30ace4993e8de90d632dab187f1e4e49f815207dabda47d656d21a9b9ee625b8",
+   "dataset": "megacap5_2015-2022_lb16",
+   "dataset_id": "equities_seq-6.0.0-e10f27a71e4b21c7",
+   "sha256": "f8a5c57778b091b271b7bfa2c587a4e6237c6ef094576176a04a7795483b0ace",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003421Z-e530/data/equities_seq-6.0.0-e10f27a71e4b21c7.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2015-2022_lb256__equities_seq-6.0.0-e880298b7c501f64.npz",
+   "bytes": 1550348,
+   "checksum": "9f3753eeccb8c5011c4022fe9edf54fef050902a795a394a0242a198ae7dc4ce",
+   "dataset": "megacap5_2015-2022_lb256",
+   "dataset_id": "equities_seq-6.0.0-e880298b7c501f64",
+   "sha256": "4765a3ca89d9a8c9a3b77349ad05f4729e4ec523dacf4aeb5a07dc51062ee63f",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003506Z-1fb0/data/equities_seq-6.0.0-e880298b7c501f64.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2015-2022_lb32__equities_seq-6.0.0-621b70d03768cbba.npz",
+   "bytes": 491336,
+   "checksum": "c22051f716e1c12a6aeecdd34bbd8b6d071d317497e6bf74de80df05547f8f05",
+   "dataset": "megacap5_2015-2022_lb32",
+   "dataset_id": "equities_seq-6.0.0-621b70d03768cbba",
+   "sha256": "77eba15c9da7b6c56a0612c5e4d29e3c0e920b2e00856cb0e609a4c26680c2c0",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c012-7bddcff7/20261118T010707Z-328a/binaries/data/equities_seq-6.0.0-621b70d03768cbba.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2015-2022_lb64__equities_seq-6.0.0-9c442a96228a3447.npz",
+   "bytes": 635444,
+   "checksum": "a3bd17ab9b1d538bf554cfedb9f535e82a0de76f8087ad80172d4e66ed04c09a",
+   "dataset": "megacap5_2015-2022_lb64",
+   "dataset_id": "equities_seq-6.0.0-9c442a96228a3447",
+   "sha256": "7c53389345324bda36ed11563925a060cb3c61873403f1b070e19a8df54bed0e",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c015-fbb20281/20261118T010910Z-48d6/binaries/data/equities_seq-6.0.0-9c442a96228a3447.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2015-2022_lb8__equities_seq-6.0.0-f1a53e01aa84b51b.npz",
+   "bytes": 365879,
+   "checksum": "59dc99d0e01fc98c724a4b1e694be94245d126db1d85a233552692cf5d5b06e0",
+   "dataset": "megacap5_2015-2022_lb8",
+   "dataset_id": "equities_seq-6.0.0-f1a53e01aa84b51b",
+   "sha256": "f6a85b6c30ffded9ac76ab1a04e36b4175f8b90b37accfd14f25812a4bc1f87f",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003412Z-bc09/data/equities_seq-6.0.0-f1a53e01aa84b51b.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2017-2024_lb128__equities_seq-6.0.0-7abf5cf45efaf95a.npz",
+   "bytes": 947300,
+   "checksum": "a17e917f51f775d6563453d0a6cdbbe78ac8b2dc957a34f3d34a1b820da5efc3",
+   "dataset": "megacap5_2017-2024_lb128",
+   "dataset_id": "equities_seq-6.0.0-7abf5cf45efaf95a",
+   "sha256": "78ca6b64440a0a5be16c275f401846a60e6a2b16c24ce6d263ac57e934cc3456",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004623Z-8380/data/equities_seq-6.0.0-7abf5cf45efaf95a.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2017-2024_lb16__equities_seq-6.0.0-879dc3d3ef796693.npz",
+   "bytes": 409829,
+   "checksum": "d4fe9218ce4cdee8b43158e9eb4bdf908bf2736de45b897a2fce32eb19b01033",
+   "dataset": "megacap5_2017-2024_lb16",
+   "dataset_id": "equities_seq-6.0.0-879dc3d3ef796693",
+   "sha256": "807b2460074b5633db3099f3c2a7249c1e1bc9c240fc633b26e6d207bab9f276",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004501Z-d75f/data/equities_seq-6.0.0-879dc3d3ef796693.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2017-2024_lb256__equities_seq-6.0.0-2a557a29b4b559ad.npz",
+   "bytes": 1541501,
+   "checksum": "95bc2c46029dc7a4aae912b560566feaaee13518f39a4ec4e4a341338ba75972",
+   "dataset": "megacap5_2017-2024_lb256",
+   "dataset_id": "equities_seq-6.0.0-2a557a29b4b559ad",
+   "sha256": "816bfe0e5f1e03767b6e0ec04267c9dbfe1137b7e931baae9b540f66abf5d236",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004706Z-5a84/data/equities_seq-6.0.0-2a557a29b4b559ad.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2017-2024_lb32__equities_seq-6.0.0-8c6471c36600c2ff.npz",
+   "bytes": 492726,
+   "checksum": "c42a2fb5a4363632f5eb8aa868609ec1226a13aafb8b5f733fea193182f26517",
+   "dataset": "megacap5_2017-2024_lb32",
+   "dataset_id": "equities_seq-6.0.0-8c6471c36600c2ff",
+   "sha256": "2c788520dc4eb5ba406b33c1be7fffc4b6d2c7ebddf8f5b04b789477beab2a7d",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c018-2a1900e0/20261118T011235Z-d99f/binaries/data/equities_seq-6.0.0-8c6471c36600c2ff.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2017-2024_lb64__equities_seq-6.0.0-e125e7bb0fa4bf15.npz",
+   "bytes": 635756,
+   "checksum": "0062cc36744456b27444d1d54efa43795a249e0a54a4326bcb1190777a12b3f2",
+   "dataset": "megacap5_2017-2024_lb64",
+   "dataset_id": "equities_seq-6.0.0-e125e7bb0fa4bf15",
+   "sha256": "273fac9913cff941e5cc06d3de23b33ac3c583d23077992f49084292a0288228",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c021-7b0cba35/20261118T011442Z-4651/binaries/data/equities_seq-6.0.0-e125e7bb0fa4bf15.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2017-2024_lb8__equities_seq-6.0.0-1b9fc9dd5b781177.npz",
+   "bytes": 368783,
+   "checksum": "770a608e5b0418a579beeffecb4a63e2369a6ab712a5b6daa59a53b02462777c",
+   "dataset": "megacap5_2017-2024_lb8",
+   "dataset_id": "equities_seq-6.0.0-1b9fc9dd5b781177",
+   "sha256": "4acb6f7eea18cc6ee174c2f746c18cc4b9c806e39a4ddf1434862f0052f4805a",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004423Z-382a/data/equities_seq-6.0.0-1b9fc9dd5b781177.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2015-2022_lb128__equities_seq-6.0.0-e55decb1c49867af.npz",
+   "bytes": 925655,
+   "checksum": "28599cc9aa7fe4ed73eea6e2e132d1e1d2e7c3803a808d5a1fc736a32e9ae7ff",
+   "dataset": "sector5_2015-2022_lb128",
+   "dataset_id": "equities_seq-6.0.0-e55decb1c49867af",
+   "sha256": "08dd96a2803281730ff81348329b00f42cfef3ae793dadb85d3126cdc709f5c3",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003934Z-ca86/data/equities_seq-6.0.0-e55decb1c49867af.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2015-2022_lb16__equities_seq-6.0.0-1315d90186be9ca8.npz",
+   "bytes": 395957,
+   "checksum": "252dbf0c13c600e56bcaf36aac0c29641638d9a0fd9bc4ecf2e33ca652ac87a4",
+   "dataset": "sector5_2015-2022_lb16",
+   "dataset_id": "equities_seq-6.0.0-1315d90186be9ca8",
+   "sha256": "995b11099af485f27f9600f82ecc7fb4d2827a2631c6dad69e25137f0ed4b949",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003713Z-6468/data/equities_seq-6.0.0-1315d90186be9ca8.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2015-2022_lb256__equities_seq-6.0.0-8f8d287ca78993bd.npz",
+   "bytes": 1507639,
+   "checksum": "2ab175aaf4d026e1ef63110978d480bc7d21e8570c082c8918bd60923667010c",
+   "dataset": "sector5_2015-2022_lb256",
+   "dataset_id": "equities_seq-6.0.0-8f8d287ca78993bd",
+   "sha256": "36e479d1c785b4138542e0ec9bf58c577d48e6ad69ac73d265934d7525b2c66c",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004005Z-cb21/data/equities_seq-6.0.0-8f8d287ca78993bd.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2015-2022_lb32__equities_seq-6.0.0-4ce20c596eeed38f.npz",
+   "bytes": 476032,
+   "checksum": "5dfbac7d9160b52df0dbcabe94be163533d826d18f4b786507956a67aaa37d27",
+   "dataset": "sector5_2015-2022_lb32",
+   "dataset_id": "equities_seq-6.0.0-4ce20c596eeed38f",
+   "sha256": "2486f094e0432b16990af97faa9abfd06c9dd781b4020b6c0372e821dd2e66ed",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c024-51ad7de2/20261118T011810Z-2ac3/binaries/data/equities_seq-6.0.0-4ce20c596eeed38f.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2015-2022_lb64__equities_seq-6.0.0-0e40fb7c26f619f5.npz",
+   "bytes": 619814,
+   "checksum": "2edbc1b777935f9212d3f662e74ca4d7a99b59f3c35f94145aa2c0dd4e7961bb",
+   "dataset": "sector5_2015-2022_lb64",
+   "dataset_id": "equities_seq-6.0.0-0e40fb7c26f619f5",
+   "sha256": "9acdb06150c4e3ec4cfed92747a93a4d5a058065cfda8f7a2a8287718153f4de",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c027-bc4e37e8/20261118T012018Z-0b07/binaries/data/equities_seq-6.0.0-0e40fb7c26f619f5.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2015-2022_lb8__equities_seq-6.0.0-799401d06f3c982a.npz",
+   "bytes": 353753,
+   "checksum": "cf8dd1b2111e21ce6d359bb1815abc806203035e6e31a680296894066530279c",
+   "dataset": "sector5_2015-2022_lb8",
+   "dataset_id": "equities_seq-6.0.0-799401d06f3c982a",
+   "sha256": "684a83fd747593aba5667f28a3e759577b9139c2d334b8aa246dc7a73b715317",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T003615Z-3d5a/data/equities_seq-6.0.0-799401d06f3c982a.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2017-2024_lb128__equities_seq-6.0.0-c85e89d386add821.npz",
+   "bytes": 927978,
+   "checksum": "c4eb44c56cc64643fb2df0724658f9d20865565f77a842e717b08d2917fe1ddc",
+   "dataset": "sector5_2017-2024_lb128",
+   "dataset_id": "equities_seq-6.0.0-c85e89d386add821",
+   "sha256": "971a03bb9f569b2810f1db7b363614f4a01eb1bec6ccc8666278159d09109e73",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004939Z-b924/data/equities_seq-6.0.0-c85e89d386add821.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2017-2024_lb16__equities_seq-6.0.0-f4650a8ff8bf6f2c.npz",
+   "bytes": 399090,
+   "checksum": "6e8698231c2e021758a056fbcf0864a1383bc35832bde856907b3e185f0a33af",
+   "dataset": "sector5_2017-2024_lb16",
+   "dataset_id": "equities_seq-6.0.0-f4650a8ff8bf6f2c",
+   "sha256": "bea7c4a1dd04e4a383bea4320ed0d500df3429ce97a0b1956eae6c82967abe17",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004830Z-80bc/data/equities_seq-6.0.0-f4650a8ff8bf6f2c.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2017-2024_lb256__equities_seq-6.0.0-0c732d7226389b53.npz",
+   "bytes": 1509673,
+   "checksum": "ecd42da8a6bb16c029e2a14c485ceb287d93f0385c379dce8b2ccd42202bb17d",
+   "dataset": "sector5_2017-2024_lb256",
+   "dataset_id": "equities_seq-6.0.0-0c732d7226389b53",
+   "sha256": "185d6179a5a77a64a35aacbe8c3c30f6e7d4a6d5e1fe881f077a066294a61f3b",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T005015Z-501e/data/equities_seq-6.0.0-0c732d7226389b53.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2017-2024_lb32__equities_seq-6.0.0-c72adcb113691780.npz",
+   "bytes": 479115,
+   "checksum": "b3b878d7e5768d06f21783163a92b3622fe9688c8bd15eafbdb31b78298c6fb7",
+   "dataset": "sector5_2017-2024_lb32",
+   "dataset_id": "equities_seq-6.0.0-c72adcb113691780",
+   "sha256": "5e7dfe91881e21883128320e5478acc9e2476594391534b9f5e1b77d6f314ccf",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c030-4cac6e49/20261118T012347Z-4231/binaries/data/equities_seq-6.0.0-c72adcb113691780.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2017-2024_lb64__equities_seq-6.0.0-2fcc5758eef30357.npz",
+   "bytes": 621577,
+   "checksum": "6d6e9171a95db382bee00b89a7ecdba66af574024d7a04c98b7bb04589b06585",
+   "dataset": "sector5_2017-2024_lb64",
+   "dataset_id": "equities_seq-6.0.0-2fcc5758eef30357",
+   "sha256": "63bc269bbcd28aa2b991643dd95c8e2f935fecf5fd2302455c1b07b36d41cbe0",
+   "source": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c033-0fab5dbd/20261118T012554Z-a01a/binaries/data/equities_seq-6.0.0-2fcc5758eef30357.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2017-2024_lb8__equities_seq-6.0.0-fb93cabae2007e90.npz",
+   "bytes": 357090,
+   "checksum": "27c909d242e85646dd2278cbce5276d589f27d35b086805db68de2a2adf992dc",
+   "dataset": "sector5_2017-2024_lb8",
+   "dataset_id": "equities_seq-6.0.0-fb93cabae2007e90",
+   "sha256": "6f0765ce2d0e2a9cff6a7843fc66e8f5b59004b3ea2c0694906b559c53c3e239",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004738Z-d59c/data/equities_seq-6.0.0-fb93cabae2007e90.npz"
+  },
+  {
+   "arcname": "datasets/c1_2015-2022_lb32__equities_seq-6.0.0-f197b225d8049bf2.npz",
+   "bytes": 474884,
+   "checksum": "21daf4896c247b214d8adfde3a2633083dbaab1e461fb877361474dffd7599ac",
+   "dataset": "c1_2015-2022_lb32",
+   "dataset_id": "equities_seq-6.0.0-f197b225d8049bf2",
+   "sha256": "12f5bf545fe41d7e233d00bd1cfd1299156fefebe42c99162ce8c57a16793075",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004246Z-bc5c/data/equities_seq-6.0.0-f197b225d8049bf2.npz"
+  },
+  {
+   "arcname": "datasets/c1_2015-2022_lb64__equities_seq-6.0.0-26cb92d800f559bb.npz",
+   "bytes": 618586,
+   "checksum": "14fb723345179fe4261b8edbd409c44bdb1b384f7e4b601b448c0116d944acfe",
+   "dataset": "c1_2015-2022_lb64",
+   "dataset_id": "equities_seq-6.0.0-26cb92d800f559bb",
+   "sha256": "97f0751c01a45e3661a0695ff45347743df5343feea16a165bdbc6307143f54e",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004349Z-031e/data/equities_seq-6.0.0-26cb92d800f559bb.npz"
+  },
+  {
+   "arcname": "datasets/c2_2015-2022_lb32__equities_seq-6.0.0-6b8ef1f186830bd1.npz",
+   "bytes": 479527,
+   "checksum": "178a78c8cbd91243388685c5309445999368f7432be8e0d274f8936911f39ca5",
+   "dataset": "c2_2015-2022_lb32",
+   "dataset_id": "equities_seq-6.0.0-6b8ef1f186830bd1",
+   "sha256": "fe649d795460921fcbcdced125e22dc87c4eb4b5d3c45ce549bb9da6f7c029c7",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004356Z-b591/data/equities_seq-6.0.0-6b8ef1f186830bd1.npz"
+  },
+  {
+   "arcname": "datasets/c2_2015-2022_lb64__equities_seq-6.0.0-8a2ce783350cfe40.npz",
+   "bytes": 622040,
+   "checksum": "e4cfe6d9ed10e8d0d718b22ed007b6811fb8a8190940ecf4288f1867b16391ee",
+   "dataset": "c2_2015-2022_lb64",
+   "dataset_id": "equities_seq-6.0.0-8a2ce783350cfe40",
+   "sha256": "5daf927cca78c5753379a091a655953546b3289e915d3f58504b95f74d964d2e",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004500Z-5c4b/data/equities_seq-6.0.0-8a2ce783350cfe40.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2019-2026_lb32__equities_seq-6.0.0-575f38d6def06c2c.npz",
+   "bytes": 492750,
+   "checksum": "c9c726cdfa42b0d59fe5c43ba466a8663bea2ac4ecc4b3c2c213258b07134c7c",
+   "dataset": "megacap5_2019-2026_lb32",
+   "dataset_id": "equities_seq-6.0.0-575f38d6def06c2c",
+   "sha256": "cc476ba4ba86d82010177c33482ed0cd8fb57ad7de3f91ba6f7288c833855f38",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004507Z-8fea/data/equities_seq-6.0.0-575f38d6def06c2c.npz"
+  },
+  {
+   "arcname": "datasets/megacap5_2019-2026_lb64__equities_seq-6.0.0-cd09fe25ed16b243.npz",
+   "bytes": 636329,
+   "checksum": "31d3056d887fc6046bd351ca236931687d649d7784ee1e8b45ab05acd633552a",
+   "dataset": "megacap5_2019-2026_lb64",
+   "dataset_id": "equities_seq-6.0.0-cd09fe25ed16b243",
+   "sha256": "eb5fb9c8170d7a7074fe9376cb44b5dd3ed0ecce278f06c220efe5451b9e10eb",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004614Z-59a4/data/equities_seq-6.0.0-cd09fe25ed16b243.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2019-2026_lb32__equities_seq-6.0.0-3d5b6ec39c952bdd.npz",
+   "bytes": 482162,
+   "checksum": "38dc5f484dc18dca413050f2c6d450cdd19a52d46a6173b1bed8f73d249e9ed5",
+   "dataset": "sector5_2019-2026_lb32",
+   "dataset_id": "equities_seq-6.0.0-3d5b6ec39c952bdd",
+   "sha256": "b120d2c3bb9fe082d66c03e2f51b85500ea153bf681182703ec4f678c923dab1",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004622Z-b5b9/data/equities_seq-6.0.0-3d5b6ec39c952bdd.npz"
+  },
+  {
+   "arcname": "datasets/sector5_2019-2026_lb64__equities_seq-6.0.0-f841adec173d5ccb.npz",
+   "bytes": 624979,
+   "checksum": "edb7c010d468c7450e54b2a4f468aaa2651c9cd40fd2134b09b634a14de12685",
+   "dataset": "sector5_2019-2026_lb64",
+   "dataset_id": "equities_seq-6.0.0-f841adec173d5ccb",
+   "sha256": "c9c678bf1563543ec33965c94f1f73e9b2871f7705daaf65434ef02e7daa5b1b",
+   "source": "/home/pcalnon/.local/state/juniper-experiments/20261202T004719Z-608b/data/equities_seq-6.0.0-f841adec173d5ccb.npz"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/AAPL_2015-01-01_2022-01-01.csv",
+   "bytes": 206805,
+   "sha256": "0372cb120d5dca3681898d4fa0823a674cb1a80274c6d96dbabef614977f292d",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/AAPL_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/AAPL_2017-01-01_2024-01-01.csv",
+   "bytes": 206539,
+   "sha256": "4e2b1c60fac64d28a9e91803dec0135c08825a883e5692371e171dab391d556b",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/AAPL_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/AAPL_2019-01-01_2026-01-01.csv",
+   "bytes": 207021,
+   "sha256": "2ed91e87aac7c7965bc090bc2e9860ae0676f2e51763815c1d56dd99dcb6c107",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/AAPL_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/AMZN_2015-01-01_2022-01-01.csv",
+   "bytes": 205977,
+   "sha256": "eb987944f407daa04fa07c2d4fc2e4fecd99655a161499dfc3dd4e789f69e13c",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/AMZN_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/AMZN_2017-01-01_2024-01-01.csv",
+   "bytes": 204535,
+   "sha256": "1221cf15afa1220f5a5711d9c12ca7f24e1346f6bb6ffb35fcf49195782300c8",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/AMZN_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/AMZN_2019-01-01_2026-01-01.csv",
+   "bytes": 205261,
+   "sha256": "8003e1283972402c678a12e6d53c8cc2821ee42d0b3a858849ce07c85aa09d0c",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/AMZN_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/CAT_2015-01-01_2022-01-01.csv",
+   "bytes": 203027,
+   "sha256": "e4d544cc4fdb370259374d8f8674b23933ad8c0f98f8cb6c1a1ff6c4b92f02cf",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/CAT_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/CAT_2017-01-01_2024-01-01.csv",
+   "bytes": 203778,
+   "sha256": "a1769f1c62611de236314c65f4412865287e9b08e0243e561db0a61f5b88e690",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/CAT_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/CAT_2019-01-01_2026-01-01.csv",
+   "bytes": 202218,
+   "sha256": "60c86f50fba2f9dc7469f01ed084e0a8000b1736d9ce9f872bed84bf9ec9b44f",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/CAT_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/CSCO_2015-01-01_2022-01-01.csv",
+   "bytes": 207359,
+   "sha256": "17468a8a426ba33bee46d7dc79edd2094314c3bce21acaf8f79bbad5f90c4a85",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/CSCO_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/GOOGL_2015-01-01_2022-01-01.csv",
+   "bytes": 207171,
+   "sha256": "13a49887a945f06d4d7c86d7057efd46df00118b0c1928e1a8e77b86d20ce7fb",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/GOOGL_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/GOOGL_2017-01-01_2024-01-01.csv",
+   "bytes": 206579,
+   "sha256": "4a33f4360bfcf6889daf76c4c41293945e536510f4fa9801bbf82eeb6be90793",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/GOOGL_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/GOOGL_2019-01-01_2026-01-01.csv",
+   "bytes": 206704,
+   "sha256": "4b70b0b471eda5f6faaf29758f6795b95f3226525cad3eb811665da69e9c1119",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/GOOGL_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/HD_2015-01-01_2022-01-01.csv",
+   "bytes": 204434,
+   "sha256": "40db6d46592f92b662e7a74636c9b8a0395afdc94e77f36737bbc3136bf3f6bc",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/HD_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/HON_2015-01-01_2022-01-01.csv",
+   "bytes": 209965,
+   "sha256": "c88e1e7e1336c228ef2db9794cad4e454bc7c179bc8c0a9a6bbb2bb244934197",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/HON_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/JNJ_2015-01-01_2022-01-01.csv",
+   "bytes": 205297,
+   "sha256": "7a5a24efa4950bc4f71140d7a5d235d55da21772544991aaaea1d695c23bc61f",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/JNJ_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/JNJ_2017-01-01_2024-01-01.csv",
+   "bytes": 205260,
+   "sha256": "e873f2a8b2d4da35b8d5e47bfd35694fe822af486512b13bc016a5a969bcf129",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/JNJ_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/JNJ_2019-01-01_2026-01-01.csv",
+   "bytes": 204952,
+   "sha256": "b4b184e57314ebd376a5fb72be1e7f46ecf1e8886c419b9c471bb43efbe6bcad",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/JNJ_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/JPM_2015-01-01_2022-01-01.csv",
+   "bytes": 205420,
+   "sha256": "adccca0cf66c83019b943e07b6b287ba1e26542c3eade9d7e2d01f78f109af0d",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/JPM_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/JPM_2017-01-01_2024-01-01.csv",
+   "bytes": 206339,
+   "sha256": "3d2775f21725b2d3ce5f1d8b238af759d3f7367a43544b3096fb326d0186e1c4",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/JPM_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/JPM_2019-01-01_2026-01-01.csv",
+   "bytes": 205868,
+   "sha256": "d67998fc1f749fc57ea684bd4d052f4b5fc06b69919bd523c5aa5e24563dda80",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/JPM_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/KO_2015-01-01_2022-01-01.csv",
+   "bytes": 205270,
+   "sha256": "7edb507dce3c1f9598a81a33ceef3c70866a1dfcd91a8b7c9aeeb760895ccec4",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/KO_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/MRK_2015-01-01_2022-01-01.csv",
+   "bytes": 207096,
+   "sha256": "2ddaf7140067d3bd21f8939ca1906a0059ddcae2259d250b0baa2210d2f16c7d",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/MRK_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/MSFT_2015-01-01_2022-01-01.csv",
+   "bytes": 205676,
+   "sha256": "df777a306b9d0db608f6230c7b4bf8dc0d48abd7f96e09ea5a54b4fc265af28c",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/MSFT_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/MSFT_2017-01-01_2024-01-01.csv",
+   "bytes": 205155,
+   "sha256": "8e70c72ed5837df666cf98e9a66e99c54cfb37c1c4e9a882f8c227ff6081727a",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/MSFT_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/MSFT_2019-01-01_2026-01-01.csv",
+   "bytes": 204912,
+   "sha256": "292d604b3a54ad523cca7c3f8492a7a206df96a9c9a362059c928746db4cec52",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/MSFT_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/NEE_2015-01-01_2022-01-01.csv",
+   "bytes": 204497,
+   "sha256": "72029b01ac2ad292ca2716dfc961f218e5da2484f159a0800ad35779f657879b",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/NEE_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/NVDA_2015-01-01_2022-01-01.csv",
+   "bytes": 212569,
+   "sha256": "ca05e757cb8032fb9ed48fc5f1144cff9ae1715e70cc9afa85b4010bbaaba96d",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/NVDA_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/NVDA_2017-01-01_2024-01-01.csv",
+   "bytes": 211205,
+   "sha256": "a3045d5561160aef9e6aaea822fad6b71be8758e11a2b84c21b08a5618d8e372",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/NVDA_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/NVDA_2019-01-01_2026-01-01.csv",
+   "bytes": 210912,
+   "sha256": "acf8b2437b18db2fe11f15ef1009826c9edb2386c3c083cd15c5f2235d1ca2a3",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/NVDA_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/ORCL_2015-01-01_2022-01-01.csv",
+   "bytes": 204777,
+   "sha256": "011ce95216187f6060fae23a4739ba37f00c687b1228ed7339b3e26202db7bfe",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/ORCL_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/PEP_2015-01-01_2022-01-01.csv",
+   "bytes": 205716,
+   "sha256": "c8b9f538b5611edcfdf1c167cf8e0a42bd37b16edf609279743ad6feab1a35db",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/PEP_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/PG_2015-01-01_2022-01-01.csv",
+   "bytes": 203200,
+   "sha256": "7e39ae9ed16bb84c7b4598bba3df1d4a9168ffb798ef4eba86327efd7884e6a7",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/PG_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/PG_2017-01-01_2024-01-01.csv",
+   "bytes": 205069,
+   "sha256": "73dbe4d0e6b4da1f8b38d348885bf4822dad93377eb71c11ff4a8feffca1521b",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/PG_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/PG_2019-01-01_2026-01-01.csv",
+   "bytes": 207173,
+   "sha256": "1c7fbfca343076a65d7956ec1ad3fed0e4168f64df680f2f6345463a94d50609",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/PG_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/UNH_2015-01-01_2022-01-01.csv",
+   "bytes": 203197,
+   "sha256": "29b965ae6f50e0776fd903ef3cea4fc46bf240f3ed2767a3d9e8b318c194f929",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/UNH_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/WMT_2015-01-01_2022-01-01.csv",
+   "bytes": 210312,
+   "sha256": "c830c751f2e4831cb48d04803506f648d6225c62150706a4fcf43a172d2f3f2f",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/WMT_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/XOM_2015-01-01_2022-01-01.csv",
+   "bytes": 202756,
+   "sha256": "84bc1c7c269d685e4d58fee0cecb6c4e1ad911089e767f929d9950a8d496b2ea",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/XOM_2015-01-01_2022-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/XOM_2017-01-01_2024-01-01.csv",
+   "bytes": 203744,
+   "sha256": "ba369de61e02a3453f808e380e0bdfa6683144fbc13cb4cb52ad718fa2c5916a",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/XOM_2017-01-01_2024-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/ohlcv/XOM_2019-01-01_2026-01-01.csv",
+   "bytes": 206352,
+   "sha256": "7efa23acdf290c6072f86e24b1fa93d319207c3dd3948ffba37805a8d023b5d6",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/ohlcv/XOM_2019-01-01_2026-01-01.csv"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000018230.json",
+   "bytes": 11850,
+   "sha256": "0bd8de024a52eaa19de53e15a7f6f188d830f6e3f9ae91d0e6d836bf0b351638",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000018230.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000019617.json",
+   "bytes": 12332,
+   "sha256": "f120144b07bd042eb3109e8ace25aea3f0d0e7995de6bc1c7f2728cdfe45c029",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000019617.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000021344.json",
+   "bytes": 11808,
+   "sha256": "3ba7d743379cdb2d2f894637c34d58222437b51fb420f4a8f805e8883bc7ec87",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000021344.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000034088.json",
+   "bytes": 11610,
+   "sha256": "2b3a297187d6d3005e77cc9b4c2f0a7e2804c38da5f74e7a321a8434149217b7",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000034088.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000077476.json",
+   "bytes": 11732,
+   "sha256": "e3306684740497f363feae67b1cef9604ae2e500270ad574b1af3840d943fc77",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000077476.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000080424.json",
+   "bytes": 12037,
+   "sha256": "31c1ec7c623031a8d77de18035d3440c9f2731af72f75ec6af0696132e7c0cff",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000080424.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000104169.json",
+   "bytes": 11918,
+   "sha256": "093cb9f2b7b7b01c978ef685bbca08c29f4207db71921c126a7a651777bc5e29",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000104169.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000200406.json",
+   "bytes": 11564,
+   "sha256": "15996999318c2bc37253986036d92aebd0f8fe23d3dc269057f93b262e64ae7d",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000200406.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000310158.json",
+   "bytes": 11919,
+   "sha256": "31b6682dff9a538ebbd3485e4c5c8b08d138c5e93fa355ef34047c5fbc018b7d",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000310158.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000320193.json",
+   "bytes": 11920,
+   "sha256": "4e17b4b8d847507c1c215616d2b8de08a0bed784dc130c601d41d7ef5f125b7a",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000320193.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000354950.json",
+   "bytes": 11665,
+   "sha256": "7707572f15a0de9ce483e85c5833aa26676d81273d253bfacadf9cf9139290c4",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000354950.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000731766.json",
+   "bytes": 11724,
+   "sha256": "1bf01d1841999fde0c9325e35e8a04218a04846a809549f5e89a98f880f4bb8d",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000731766.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000753308.json",
+   "bytes": 11413,
+   "sha256": "f06e8b71590bae28995e25ab6c5e12a1caa424384d4fa71ec20992b5919445c1",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000753308.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000773840.json",
+   "bytes": 11866,
+   "sha256": "8c86fa7b9df78d395eec69a7cf7616d9063ceb56985010f41e795da89c4e3d59",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000773840.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000789019.json",
+   "bytes": 11624,
+   "sha256": "2d6296554c2e858f0d4cd37e84cedc91d871be3ab46140f1913d45f81687a225",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000789019.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0000858877.json",
+   "bytes": 11385,
+   "sha256": "a91aa96c2182b384c5012e38189eacc17a0d483173ac1a3668d1ea09ea6f87c8",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0000858877.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0001018724.json",
+   "bytes": 11750,
+   "sha256": "7d094a6c94c788699f39a0c0a031a90afe028636c6f2481fea5736dddb3e15b6",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0001018724.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0001045810.json",
+   "bytes": 11405,
+   "sha256": "89d30e6f33f988d6e5d58e1691e7aa647c4b1940458a8def23fc86f9aaf25793",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0001045810.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0001341439.json",
+   "bytes": 11628,
+   "sha256": "2fea7cdac00038702c0f3a1465ddef2ef2d8d5bccc7c78572823683b41cabbe5",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0001341439.json"
+  },
+  {
+   "arcname": "equities-cache/shares/v2/0001652044.json",
+   "bytes": 13606,
+   "sha256": "6e3e7ecb0379726ab223f5d3a19fcbac0483dd9fc7425a57d81f15f40d5a556a",
+   "source": "/home/pcalnon/.local/state/juniper-harcot/equities-cache/shares/v2/0001652044.json"
+  }
+ ]
+}

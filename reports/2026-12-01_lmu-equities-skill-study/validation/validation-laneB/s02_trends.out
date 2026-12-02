@@ -1,0 +1,133 @@
+datasets 12
+
+===== metric cv_r2 =====
+  d   1: mean +0.0711  by-universe aapl +0.0198 megacap5 +0.0994 sector5 +0.0940
+  d   2: mean +0.1003  by-universe aapl +0.0470 megacap5 +0.1273 sector5 +0.1267
+  d   3: mean +0.1057  by-universe aapl +0.0499 megacap5 +0.1316 sector5 +0.1354
+  d   4: mean +0.1000  by-universe aapl +0.0318 megacap5 +0.1347 sector5 +0.1335
+  d   6: mean +0.0983  by-universe aapl +0.0274 megacap5 +0.1341 sector5 +0.1334
+  d   8: mean +0.0944  by-universe aapl +0.0143 megacap5 +0.1358 sector5 +0.1329
+  d  12: mean +0.0956  by-universe aapl +0.0248 megacap5 +0.1295 sector5 +0.1324
+  d  16: mean +0.0886  by-universe aapl +0.0187 megacap5 +0.1238 sector5 +0.1232
+  d  24: mean +0.0799  by-universe aapl +0.0055 megacap5 +0.1151 sector5 +0.1189
+  d  32: mean +0.0690  by-universe aapl -0.0108 megacap5 +0.1051 sector5 +0.1126
+d3 - d2                                                    mean diff +0.0053 sd 0.0063 naive-t +2.94 pos 9/12 | by universe aapl +0.0029 megacap5 +0.0044 sector5 +0.0087 | level sd across datasets 0.0427
+d3 - d4                                                    mean diff +0.0057 sd 0.0256 naive-t +0.77 pos 6/12 | by universe aapl +0.0181 megacap5 -0.0031 sector5 +0.0019 | level sd across datasets 0.0427
+d3 - d8                                                    mean diff +0.0113 sd 0.0329 naive-t +1.19 pos 9/12 | by universe aapl +0.0356 megacap5 -0.0042 sector5 +0.0025 | level sd across datasets 0.0427
+d3 - d16 (service default)                                 mean diff +0.0171 sd 0.0136 naive-t +4.35 pos 12/12 | by universe aapl +0.0312 megacap5 +0.0079 sector5 +0.0122 | level sd across datasets 0.0427
+  theta    3.0: mean +0.0861  by-universe aapl +0.0153 megacap5 +0.1290 sector5 +0.1139
+  theta    5.0: mean +0.0897  by-universe aapl +0.0189 megacap5 +0.1280 sector5 +0.1221
+  theta   10.0: mean +0.1002  by-universe aapl +0.0374 megacap5 +0.1347 sector5 +0.1285
+  theta   21.0: mean +0.1065  by-universe aapl +0.0410 megacap5 +0.1421 sector5 +0.1363
+  theta   42.0: mean +0.1059  by-universe aapl +0.0412 megacap5 +0.1404 sector5 +0.1362
+  theta   63.0: mean +0.1017  by-universe aapl +0.0371 megacap5 +0.1370 sector5 +0.1308
+  theta   91.0: mean +0.0930  by-universe aapl +0.0137 megacap5 +0.1354 sector5 +0.1299
+  theta  126.0: mean +0.0943  by-universe aapl +0.0185 megacap5 +0.1324 sector5 +0.1320
+  theta  182.0: mean +0.0899  by-universe aapl +0.0099 megacap5 +0.1290 sector5 +0.1306
+theta21 - theta10                                          mean diff +0.0063 sd 0.0066 naive-t +3.32 pos 10/12 | by universe aapl +0.0037 megacap5 +0.0074 sector5 +0.0078 | level sd across datasets 0.0496
+theta21 - theta42                                          mean diff +0.0006 sd 0.0042 naive-t +0.47 pos 7/12 | by universe aapl -0.0001 megacap5 +0.0017 sector5 +0.0001 | level sd across datasets 0.0496
+theta21 - theta63                                          mean diff +0.0048 sd 0.0055 naive-t +3.03 pos 9/12 | by universe aapl +0.0039 megacap5 +0.0051 sector5 +0.0055 | level sd across datasets 0.0496
+theta21 - theta91                                          mean diff +0.0135 sd 0.0254 naive-t +1.84 pos 10/12 | by universe aapl +0.0273 megacap5 +0.0068 sector5 +0.0065 | level sd across datasets 0.0496
+current - previous [ret_range]                             mean diff +0.0099 sd 0.0116 naive-t +2.96 pos 10/12 | by universe aapl +0.0071 megacap5 +0.0090 sector5 +0.0137 | level sd across datasets 0.0530
+current - previous [absret]                                mean diff +0.0254 sd 0.0124 naive-t +7.07 pos 11/12 | by universe aapl +0.0216 megacap5 +0.0249 sector5 +0.0296 | level sd across datasets 0.0545
+current - previous [absret_range]                          mean diff +0.0168 sd 0.0107 naive-t +5.44 pos 11/12 | by universe aapl +0.0110 megacap5 +0.0190 sector5 +0.0205 | level sd across datasets 0.0541
+current - previous [window_z]                              mean diff +0.0299 sd 0.0859 naive-t +1.21 pos 7/12 | by universe aapl +0.0809 megacap5 +0.0173 sector5 -0.0084 | level sd across datasets 0.0628
+current - previous [returns]                               mean diff -181659.0127 sd 629285.4753 naive-t -1.00 pos 10/12 | by universe aapl -544977.1882 megacap5 +0.1409 sector5 +0.0092 | level sd across datasets 629285.4753
+current - previous [logrel]                                mean diff -1000.3425 sd 3467.8933 naive-t -1.00 pos 10/12 | by universe aapl -3002.9552 megacap5 +1.9166 sector5 +0.0111 | level sd across datasets 3468.3410
+current - previous [raw]                                   mean diff -10.7656 sd 38.7853 naive-t -0.96 pos 6/12 | by universe aapl -33.5837 megacap5 +1.2448 sector5 +0.0420 | level sd across datasets 39.2180
+  rollmean theta   5.0: mean +0.0818
+  rollmean theta  10.0: mean +0.0994
+  rollmean theta  21.0: mean +0.0961
+  rollmean theta  42.0: mean +0.0806
+  rollmean theta  63.0: mean +0.0715
+  rollmean theta  91.0: mean +0.0660
+best LMU (d8 theta21) - rollmean(d1 absret theta10)        mean diff +0.0071 sd 0.0116 naive-t +2.12 pos 7/12 | by universe aapl +0.0002 megacap5 +0.0214 sector5 -0.0003 | level sd across datasets 0.0496
+best LMU - best rollmean (theta 10.0)                      mean diff +0.0071 sd 0.0116 naive-t +2.12 pos 7/12 | by universe aapl +0.0002 megacap5 +0.0214 sector5 -0.0003 | level sd across datasets 0.0496
+
+===== metric r2_os_vs_trainmean =====
+  d   1: mean +0.1557  by-universe aapl +0.1330 megacap5 +0.1537 sector5 +0.1804
+  d   2: mean +0.1971  by-universe aapl +0.1662 megacap5 +0.1874 sector5 +0.2376
+  d   3: mean +0.2037  by-universe aapl +0.1698 megacap5 +0.1924 sector5 +0.2488
+  d   4: mean +0.2016  by-universe aapl +0.1642 megacap5 +0.1942 sector5 +0.2464
+  d   6: mean +0.1973  by-universe aapl +0.1521 megacap5 +0.1943 sector5 +0.2454
+  d   8: mean +0.1953  by-universe aapl +0.1432 megacap5 +0.1975 sector5 +0.2451
+  d  12: mean +0.1956  by-universe aapl +0.1487 megacap5 +0.1909 sector5 +0.2472
+  d  16: mean +0.1892  by-universe aapl +0.1405 megacap5 +0.1868 sector5 +0.2404
+  d  24: mean +0.1822  by-universe aapl +0.1263 megacap5 +0.1772 sector5 +0.2431
+  d  32: mean +0.1693  by-universe aapl +0.1013 megacap5 +0.1677 sector5 +0.2390
+d3 - d2                                                    mean diff +0.0066 sd 0.0083 naive-t +2.74 pos 9/12 | by universe aapl +0.0036 megacap5 +0.0050 sector5 +0.0112 | level sd across datasets 0.0396
+d3 - d4                                                    mean diff +0.0020 sd 0.0117 naive-t +0.61 pos 6/12 | by universe aapl +0.0056 megacap5 -0.0018 sector5 +0.0024 | level sd across datasets 0.0396
+d3 - d8                                                    mean diff +0.0084 sd 0.0280 naive-t +1.04 pos 9/12 | by universe aapl +0.0266 megacap5 -0.0051 sector5 +0.0036 | level sd across datasets 0.0396
+d3 - d16 (service default)                                 mean diff +0.0144 sd 0.0138 naive-t +3.61 pos 12/12 | by universe aapl +0.0292 megacap5 +0.0056 sector5 +0.0084 | level sd across datasets 0.0396
+  theta    3.0: mean +0.1894  by-universe aapl +0.1401 megacap5 +0.1918 sector5 +0.2362
+  theta    5.0: mean +0.1942  by-universe aapl +0.1442 megacap5 +0.1910 sector5 +0.2473
+  theta   10.0: mean +0.2051  by-universe aapl +0.1636 megacap5 +0.1971 sector5 +0.2547
+  theta   21.0: mean +0.2064  by-universe aapl +0.1614 megacap5 +0.2028 sector5 +0.2552
+  theta   42.0: mean +0.2060  by-universe aapl +0.1664 megacap5 +0.2019 sector5 +0.2497
+  theta   63.0: mean +0.2008  by-universe aapl +0.1607 megacap5 +0.1984 sector5 +0.2434
+  theta   91.0: mean +0.1936  by-universe aapl +0.1419 megacap5 +0.1970 sector5 +0.2419
+  theta  126.0: mean +0.1944  by-universe aapl +0.1436 megacap5 +0.1941 sector5 +0.2453
+  theta  182.0: mean +0.1895  by-universe aapl +0.1346 megacap5 +0.1908 sector5 +0.2432
+theta21 - theta10                                          mean diff +0.0013 sd 0.0068 naive-t +0.66 pos 8/12 | by universe aapl -0.0023 megacap5 +0.0057 sector5 +0.0005 | level sd across datasets 0.0443
+theta21 - theta42                                          mean diff +0.0004 sd 0.0059 naive-t +0.24 pos 8/12 | by universe aapl -0.0051 megacap5 +0.0009 sector5 +0.0054 | level sd across datasets 0.0443
+theta21 - theta63                                          mean diff +0.0056 sd 0.0082 naive-t +2.37 pos 10/12 | by universe aapl +0.0007 megacap5 +0.0044 sector5 +0.0117 | level sd across datasets 0.0443
+theta21 - theta91                                          mean diff +0.0128 sd 0.0212 naive-t +2.10 pos 11/12 | by universe aapl +0.0195 megacap5 +0.0057 sector5 +0.0133 | level sd across datasets 0.0443
+current - previous [ret_range]                             mean diff +0.0168 sd 0.0114 naive-t +5.10 pos 11/12 | by universe aapl +0.0182 megacap5 +0.0130 sector5 +0.0192 | level sd across datasets 0.0467
+current - previous [absret]                                mean diff +0.0333 sd 0.0128 naive-t +9.01 pos 12/12 | by universe aapl +0.0320 megacap5 +0.0276 sector5 +0.0402 | level sd across datasets 0.0573
+current - previous [absret_range]                          mean diff +0.0206 sd 0.0092 naive-t +7.76 pos 12/12 | by universe aapl +0.0210 megacap5 +0.0199 sector5 +0.0210 | level sd across datasets 0.0495
+current - previous [window_z]                              mean diff +0.0159 sd 0.0428 naive-t +1.28 pos 8/12 | by universe aapl +0.0333 megacap5 +0.0164 sector5 -0.0022 | level sd across datasets 0.0499
+current - previous [returns]                               mean diff -147706.6633 sd 511671.0828 naive-t -1.00 pos 11/12 | by universe aapl -443120.1329 megacap5 +0.1248 sector5 +0.0182 | level sd across datasets 511671.0875
+current - previous [logrel]                                mean diff -1630.7226 sd 5651.2569 naive-t -1.00 pos 10/12 | by universe aapl -4893.8356 megacap5 +1.6600 sector5 +0.0077 | level sd across datasets 5651.5944
+current - previous [raw]                                   mean diff -17.9204 sd 63.1718 naive-t -0.98 pos 7/12 | by universe aapl -54.7373 megacap5 +0.9407 sector5 +0.0354 | level sd across datasets 63.4153
+  rollmean theta   5.0: mean +0.1923
+  rollmean theta  10.0: mean +0.2094
+  rollmean theta  21.0: mean +0.2007
+  rollmean theta  42.0: mean +0.1806
+  rollmean theta  63.0: mean +0.1699
+  rollmean theta  91.0: mean +0.1628
+best LMU (d8 theta21) - rollmean(d1 absret theta10)        mean diff -0.0029 sd 0.0154 naive-t -0.66 pos 4/12 | by universe aapl -0.0073 megacap5 +0.0159 sector5 -0.0174 | level sd across datasets 0.0443
+best LMU - best rollmean (theta 10.0)                      mean diff -0.0029 sd 0.0154 naive-t -0.66 pos 4/12 | by universe aapl -0.0073 megacap5 +0.0159 sector5 -0.0174 | level sd across datasets 0.0443
+
+===== metric dm_t_vs_trainmean =====
+  d   1: mean +3.8571  by-universe aapl +2.8927 megacap5 +4.9658 sector5 +3.7129
+  d   2: mean +3.3545  by-universe aapl +2.8611 megacap5 +4.1765 sector5 +3.0259
+  d   3: mean +3.2934  by-universe aapl +2.8019 megacap5 +4.0406 sector5 +3.0376
+  d   4: mean +3.2773  by-universe aapl +2.7163 megacap5 +4.0827 sector5 +3.0330
+  d   6: mean +3.1698  by-universe aapl +2.4919 megacap5 +3.9507 sector5 +3.0669
+  d   8: mean +3.0587  by-universe aapl +2.2970 megacap5 +3.8411 sector5 +3.0381
+  d  12: mean +3.0857  by-universe aapl +2.5007 megacap5 +3.7764 sector5 +2.9800
+  d  16: mean +2.9990  by-universe aapl +2.4076 megacap5 +3.6442 sector5 +2.9454
+  d  24: mean +2.8629  by-universe aapl +2.1979 megacap5 +3.5729 sector5 +2.8180
+  d  32: mean +2.6667  by-universe aapl +1.8011 megacap5 +3.4390 sector5 +2.7600
+d3 - d2                                                    mean diff -0.0611 sd 0.1128 naive-t -1.88 pos 3/12 | by universe aapl -0.0592 megacap5 -0.1359 sector5 +0.0117 | level sd across datasets 0.6193
+d3 - d4                                                    mean diff +0.0160 sd 0.1979 naive-t +0.28 pos 7/12 | by universe aapl +0.0856 megacap5 -0.0422 sector5 +0.0046 | level sd across datasets 0.6193
+d3 - d8                                                    mean diff +0.2346 sd 0.4500 naive-t +1.81 pos 10/12 | by universe aapl +0.5049 megacap5 +0.1995 sector5 -0.0005 | level sd across datasets 0.6193
+d3 - d16 (service default)                                 mean diff +0.2943 sd 0.2164 naive-t +4.71 pos 12/12 | by universe aapl +0.3943 megacap5 +0.3964 sector5 +0.0923 | level sd across datasets 0.6193
+  theta    3.0: mean +2.9030  by-universe aapl +2.2739 megacap5 +3.7797 sector5 +2.6553
+  theta    5.0: mean +2.9291  by-universe aapl +2.3602 megacap5 +3.7571 sector5 +2.6699
+  theta   10.0: mean +3.0053  by-universe aapl +2.5517 megacap5 +3.7506 sector5 +2.7136
+  theta   21.0: mean +3.1009  by-universe aapl +2.5364 megacap5 +3.9023 sector5 +2.8640
+  theta   42.0: mean +3.1710  by-universe aapl +2.6807 megacap5 +3.8405 sector5 +2.9917
+  theta   63.0: mean +3.1727  by-universe aapl +2.6169 megacap5 +3.8790 sector5 +3.0223
+  theta   91.0: mean +3.0669  by-universe aapl +2.2946 megacap5 +3.8664 sector5 +3.0396
+  theta  126.0: mean +3.0875  by-universe aapl +2.3899 megacap5 +3.8487 sector5 +3.0240
+  theta  182.0: mean +3.0220  by-universe aapl +2.2282 megacap5 +3.7829 sector5 +3.0548
+theta21 - theta10                                          mean diff +0.0956 sd 0.0987 naive-t +3.35 pos 11/12 | by universe aapl -0.0153 megacap5 +0.1517 sector5 +0.1503 | level sd across datasets 0.6648
+theta21 - theta42                                          mean diff -0.0701 sd 0.1151 naive-t -2.11 pos 2/12 | by universe aapl -0.1443 megacap5 +0.0618 sector5 -0.1277 | level sd across datasets 0.6648
+theta21 - theta63                                          mean diff -0.0718 sd 0.1029 naive-t -2.42 pos 3/12 | by universe aapl -0.0805 megacap5 +0.0234 sector5 -0.1583 | level sd across datasets 0.6648
+theta21 - theta91                                          mean diff +0.0340 sd 0.4021 naive-t +0.29 pos 3/12 | by universe aapl +0.2418 megacap5 +0.0360 sector5 -0.1756 | level sd across datasets 0.6648
+current - previous [ret_range]                             mean diff -0.2244 sd 0.1633 naive-t -4.76 pos 0/12 | by universe aapl -0.2946 megacap5 -0.2431 sector5 -0.1354 | level sd across datasets 0.5460
+current - previous [absret]                                mean diff -0.2620 sd 0.2020 naive-t -4.49 pos 0/12 | by universe aapl -0.1892 megacap5 -0.4210 sector5 -0.1756 | level sd across datasets 0.3818
+current - previous [absret_range]                          mean diff -0.1196 sd 0.1865 naive-t -2.22 pos 3/12 | by universe aapl -0.2113 megacap5 -0.1853 sector5 +0.0377 | level sd across datasets 0.6087
+current - previous [window_z]                              mean diff +0.6243 sd 1.3608 naive-t +1.59 pos 8/12 | by universe aapl +1.2377 megacap5 +0.7497 sector5 -0.1146 | level sd across datasets 1.7380
+current - previous [returns]                               mean diff -0.1567 sd 0.9894 naive-t -0.55 pos 6/12 | by universe aapl -0.7355 megacap5 +0.3309 sector5 -0.0654 | level sd across datasets 2.0396
+current - previous [logrel]                                mean diff +0.1930 sd 0.6648 naive-t +1.01 pos 9/12 | by universe aapl -0.1004 megacap5 +0.5214 sector5 +0.1579 | level sd across datasets 2.1418
+current - previous [raw]                                   mean diff -0.0267 sd 0.8437 naive-t -0.11 pos 6/12 | by universe aapl +0.0432 megacap5 -0.4147 sector5 +0.2916 | level sd across datasets 2.3788
+  rollmean theta   5.0: mean +2.5148
+  rollmean theta  10.0: mean +2.7142
+  rollmean theta  21.0: mean +2.8677
+  rollmean theta  42.0: mean +2.9591
+  rollmean theta  63.0: mean +2.9973
+  rollmean theta  91.0: mean +3.0339
+best LMU (d8 theta21) - rollmean(d1 absret theta10)        mean diff +0.3867 sd 0.2126 naive-t +6.30 pos 12/12 | by universe aapl +0.2535 megacap5 +0.6482 sector5 +0.2583 | level sd across datasets 0.6648
+best LMU - best rollmean (theta 91.0)                      mean diff +0.0670 sd 0.2702 naive-t +0.86 pos 6/12 | by universe aapl +0.2498 megacap5 +0.1512 sector5 -0.1999 | level sd across datasets 0.6648

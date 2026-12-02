@@ -1,0 +1,12 @@
+{
+  "description": "fast-path vs slow-path identity check, round-1 coverage gap (validation lane A, finding 13): every feature transform, feature_subset, both alignments, the positive-control target, and the guard / abstain / clamp prototypes on a five-ticker pool",
+  "datasets": ["aapl_2015-2022_lb32", "sector5_2017-2024_lb32"],
+  "blocks": [
+    {"name": "cov-features-linear", "base": {"readout": "linear", "ridge": 1000.0, "d": 8, "theta": null},
+     "axes": {"proto": [{"features": "window_z"}, {"features": "returns_min"}, {"features": "ret_range", "alignment": "current"}, {"features": "absret", "target": "abs"}, {"features": "absret_range", "alignment": "current", "target": "abs"}, {"features": "returns"}, {"features": "logrel", "alignment": "current"}, {"feature_subset": [3]}, {"feature_subset": [0, 1, 2, 3, 4, 5, 6, 12, 13]}]}},
+    {"name": "cov-posctl", "base": {"readout": "linear", "ridge": "gcv", "d": 16, "theta": null},
+     "axes": {"proto": [{"target": "abs", "features": "ret_range", "alignment": "current"}]}},
+    {"name": "cov-guards-panel", "base": {"readout": "linear", "ridge": "gcv", "d": 16, "theta": 21.0},
+     "axes": {"proto": [{"const_guard": 1e-8}, {"null_abstain": true}, {"clamp": true, "const_guard": 1e-8, "null_abstain": true}, {"std_guard": 1e-8}]}}
+  ]
+}

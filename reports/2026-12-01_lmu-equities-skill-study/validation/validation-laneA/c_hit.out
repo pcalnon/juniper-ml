@@ -1,0 +1,23 @@
+rff-ridge 10000.0 sector5_2015-2022_lb32 hit=0.50876 hitB=0.50985 diff=-0.00109 n=6475 -> rows differing ~7
+rff-ridge 10000.0 sector5_2017-2024_lb64 hit=0.51681 hitB=0.51555 diff=+0.00127 n=6325 -> rows differing ~8
+linear-ridge 1000000.0 megacap5_2015-2022_lb32 hit=0.55088 hitB=0.55103 diff=-0.00015 n=6475 -> rows differing ~1
+linear-ridge 1000000.0 megacap5_2017-2024_lb32 hit=0.53078 hitB=0.53047 diff=+0.00031 n=6460 -> rows differing ~2
+linear-ridge 1000000.0 megacap5_2017-2024_lb64 hit=0.53168 hitB=0.53136 diff=+0.00032 n=6325 -> rows differing ~2
+linear-ridge 1000000.0 sector5_2015-2022_lb32 hit=0.50907 hitB=0.50985 diff=-0.00078 n=6475 -> rows differing ~5
+linear-ridge 1000000.0 sector5_2017-2024_lb64 hit=0.51539 hitB=0.51555 diff=-0.00016 n=6325 -> rows differing ~1
+
+per-dataset worst cv_r2 of 'sane' S1 rows (RFF ridge>=30, linear ridge>=1e4):
+  rff-ridge 30.0: worst -0.0259 (aapl_2015-2022_lb32)
+  rff-ridge 100.0: worst -0.0174 (aapl_2015-2022_lb32)
+  rff-ridge 300.0: worst -0.0132 (aapl_2015-2022_lb32)
+  rff-ridge 1000.0: worst -0.0116 (aapl_2015-2022_lb32)
+  rff-ridge 3000.0: worst -0.0113 (aapl_2015-2022_lb32)
+  rff-ridge 10000.0: worst -0.0113 (aapl_2015-2022_lb32)
+  rff-ridge 30000.0: worst -0.0114 (aapl_2015-2022_lb32)
+  rff-ridge 100000.0: worst -0.0114 (aapl_2015-2022_lb32)
+  linear-ridge 10000.0: worst -0.0491 (aapl_2015-2022_lb32)
+  linear-ridge 30000.0: worst -0.0262 (aapl_2015-2022_lb32)
+  linear-ridge 100000.0: worst -0.0163 (aapl_2015-2022_lb32)
+  linear-ridge 1000000.0: worst -0.0119 (aapl_2015-2022_lb32)
+
+vol ridge 0 worst per-dataset cv_r2 -0.2765 (aapl_2015-2022_lb64); all: [0.0539, -0.2765, 0.0322, -0.1964, 0.1375, 0.1403, 0.1438, 0.1143, 0.1445, 0.1414, 0.1238, 0.1067]

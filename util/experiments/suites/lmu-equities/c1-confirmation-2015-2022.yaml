@@ -1,0 +1,42 @@
+# C1 / C2 confirmation through the service -- the frozen selection of the study note's section G.1, on the
+# pre-registered confirmation universes C1 and C2 (window 2015-2022, look-backs 32 and 64).
+#
+# Study note: notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md
+#
+# The three service-supported rows of reports/2026-12-01_lmu-equities-skill-study/grids/g06_confirmation.json:
+# (a) the selected best (rff, ridge 1e5), (c) the baseline (rff, ridge 1.0), (d) linear/gcv. Each `train` row is a
+# whole block, so a linear row carries no RFF knob (the service refuses rff_features / rff_gamma on readout=linear).
+# The harness measured the same 12 cells (results/g06_confirmation.jsonl.gz); this suite is the duplicate measurement
+# through the experiment interface.
+#
+# Run:
+#   python3 util/experiments/run_suite.py --suite util/experiments/suites/lmu-equities/c1-confirmation-2015-2022.yaml \
+#       --shared-equities-cache "$HOME/.local/state/juniper-harcot/equities-cache"
+schema_version: 1
+suite:
+  name: lmu-equities-c1-confirmation-2015-2022
+  description: "LMU x equities: confirmation of the frozen selection on C1 and C2 (2015-2022) through the service"
+  app: recurrence
+  base_config:
+    - ../../../ad-hoc/2026-12-01_lmu_equities_base_2015-2022.yaml
+  seed_policy: fixed
+execution:
+  # Sequential on purpose. The first run of this suite (2026-12-02T01:35:50Z, parallel x4) lost 10 of 12 cells:
+  # all 12 cells were given data port 8110 (c008 took it at 01:36:27 while c006 and c007, launched 18 s earlier, held it) and pairs shared a recurrence port, so the first
+  # cell to finish tore down its neighbours' services mid-run (study note, section G.3). Sequential cells cannot race.
+  mode: sequential
+  max_parallel: 1
+  continue_on_failure: true
+  per_run_timeout_seconds: 5400
+matrix:
+  dataset.params.symbols:
+    - [KO, HD, UNH, NEE, ORCL]
+    - [WMT, CSCO, MRK, HON, PEP]
+  dataset.params.lookback: [32, 64]
+  train:
+    - {d: 16, theta: null, readout: rff, ridge: 100000.0, rff_features: 256, rff_gamma: median}
+    - {d: 16, theta: null, readout: rff, ridge: 1.0, rff_features: 256, rff_gamma: median}
+    - {d: 16, theta: null, readout: linear, ridge: gcv}
+outputs:
+  suite_dir: null
+  aggregate: [csv, markdown]
