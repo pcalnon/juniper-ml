@@ -1,0 +1,26 @@
+[suite] c000-9909e092: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c001-4aaec7fd: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c002-3d0918c7: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c003-57347371: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c004-1b613295: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c005-327cd75f: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c006-d9b812c5: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c007-7b160d7a: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c008-c5692dc0: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c009-b5570643: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c010-72f71125: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c011-22e905af: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c000-9909e092: succeeded
+[suite] c001-4aaec7fd: succeeded
+[suite] c002-3d0918c7: succeeded
+[suite] c003-57347371: succeeded
+[suite] c006-d9b812c5: succeeded
+[suite] c004-1b613295: succeeded
+[suite] c007-7b160d7a: succeeded
+[suite] c005-327cd75f: succeeded
+[suite] c008-c5692dc0: succeeded
+[suite] c009-b5570643: succeeded
+[suite] c010-72f71125: succeeded
+[suite] c011-22e905af: succeeded
+[suite] wrote /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c3-confirmation-2019-2026-20261202T013704Z/aggregate.csv + REPORT.md
+run_suite exit 0
