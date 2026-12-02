@@ -1,0 +1,13 @@
+c002-8548866a lb=32 L1 ds=equities_seq-6.0.0-3324ad10bb0e625e harcot ds=equities_seq-6.0.0-3324ad10bb0e625e same_ck=True cfg=('rff', 1.0) max|d|=3.33e-15
+c003-db739b67 lb=64 L1 ds=equities_seq-6.0.0-18493eb213667b63 harcot ds=equities_seq-6.0.0-18493eb213667b63 same_ck=True cfg=('rff', 1.0) max|d|=8.88e-16
+c008-a63e07bc lb=32 L1 ds=equities_seq-6.0.0-621b70d03768cbba harcot ds=equities_seq-6.0.0-621b70d03768cbba same_ck=True cfg=('rff', 1.0) max|d|=6.66e-16
+c009-9da27951 lb=64 L1 ds=equities_seq-6.0.0-9c442a96228a3447 harcot ds=equities_seq-6.0.0-9c442a96228a3447 same_ck=True cfg=('rff', 1.0) max|d|=1.11e-15
+c014-e417f7b1 lb=32 L1 ds=equities_seq-6.0.0-4ce20c596eeed38f harcot ds=equities_seq-6.0.0-4ce20c596eeed38f same_ck=True cfg=('rff', 1.0) max|d|=6.66e-16
+c015-7be2dc68 lb=64 L1 ds=equities_seq-6.0.0-0e40fb7c26f619f5 harcot ds=equities_seq-6.0.0-0e40fb7c26f619f5 same_ck=True cfg=('rff', 1.0) max|d|=6.66e-16
+c020-d66774a8 lb=32 L1 ds=equities_seq-6.0.0-ad5bad06a266f639 harcot ds=equities_seq-6.0.0-ad5bad06a266f639 same_ck=True cfg=('rff', 1.0) max|d|=1.11e-15
+c021-7cade6b1 lb=64 L1 ds=equities_seq-6.0.0-ce69b67f35387109 harcot ds=equities_seq-6.0.0-ce69b67f35387109 same_ck=True cfg=('rff', 1.0) max|d|=1.55e-15
+c026-a26d2c0d lb=32 L1 ds=equities_seq-6.0.0-8c6471c36600c2ff harcot ds=equities_seq-6.0.0-8c6471c36600c2ff same_ck=True cfg=('rff', 1.0) max|d|=1.55e-15
+c027-9e380517 lb=64 L1 ds=equities_seq-6.0.0-e125e7bb0fa4bf15 harcot ds=equities_seq-6.0.0-e125e7bb0fa4bf15 same_ck=True cfg=('rff', 1.0) max|d|=8.88e-16
+c032-85737ff5 lb=32 L1 ds=equities_seq-6.0.0-c72adcb113691780 harcot ds=equities_seq-6.0.0-c72adcb113691780 same_ck=True cfg=('rff', 1.0) max|d|=8.88e-16
+c033-7b2e8851 lb=64 L1 ds=equities_seq-6.0.0-2fcc5758eef30357 harcot ds=equities_seq-6.0.0-2fcc5758eef30357 same_ck=True cfg=('rff', 1.0) max|d|=1.55e-15
+max over 12: 3.3306690738754696e-15

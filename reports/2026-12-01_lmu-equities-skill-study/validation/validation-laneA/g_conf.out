@@ -1,0 +1,62 @@
+g06 records 40 errors 0 distinct tids 32
+g06 finished_at range 2026-12-02T01:34:40Z 2026-12-02T01:35:07Z
+cells 40 missing 0
+== a-best-service: n=8 cv=-0.00198134 wins=0 r2os=-8.95766e-06 ic=+0.00009 hit=0.5238 hitB=0.5231 dm=-0.867 [-1.42,+0.10] dm>2=0 skill=0
+    r2os mean=-0.00001 range [-0.000016, +0.000001]  ic=+0.0001 cv=-0.0020
+      c1_2015-2022_lb32: cv=-0.00165 r2os=-0.000013 dm=-1.055 ic=+0.0010
+      c1_2015-2022_lb64: cv=-0.00093 r2os=-0.000010 dm=-0.900 ic=+0.0091
+      c2_2015-2022_lb32: cv=-0.00375 r2os=-0.000016 dm=-1.167 ic=-0.0064
+      c2_2015-2022_lb64: cv=-0.00184 r2os=-0.000013 dm=-1.352 ic=+0.0029
+      megacap5_2019-2026_lb32: cv=-0.00226 r2os=-0.000006 dm=-0.810 ic=-0.0058
+      megacap5_2019-2026_lb64: cv=-0.00384 r2os=-0.000009 dm=-1.424 ic=-0.0287
+      sector5_2019-2026_lb32: cv=-0.00069 r2os=+0.000001 dm=+0.103 ic=+0.0096
+      sector5_2019-2026_lb64: cv=-0.00088 r2os=-0.000006 dm=-0.332 ic=+0.0191
+== b-best-overall: n=8 cv=-0.00198134 wins=0 r2os=-8.95766e-06 ic=+0.00009 hit=0.5238 hitB=0.5231 dm=-0.867 [-1.42,+0.10] dm>2=0 skill=0
+    r2os mean=-0.00001 range [-0.000016, +0.000001]  ic=+0.0001 cv=-0.0020
+      c1_2015-2022_lb32: cv=-0.00165 r2os=-0.000013 dm=-1.055 ic=+0.0010
+      c1_2015-2022_lb64: cv=-0.00093 r2os=-0.000010 dm=-0.900 ic=+0.0091
+      c2_2015-2022_lb32: cv=-0.00375 r2os=-0.000016 dm=-1.167 ic=-0.0064
+      c2_2015-2022_lb64: cv=-0.00184 r2os=-0.000013 dm=-1.352 ic=+0.0029
+      megacap5_2019-2026_lb32: cv=-0.00226 r2os=-0.000006 dm=-0.810 ic=-0.0058
+      megacap5_2019-2026_lb64: cv=-0.00384 r2os=-0.000009 dm=-1.424 ic=-0.0287
+      sector5_2019-2026_lb32: cv=-0.00069 r2os=+0.000001 dm=+0.103 ic=+0.0096
+      sector5_2019-2026_lb64: cv=-0.00088 r2os=-0.000006 dm=-0.332 ic=+0.0191
+== c-baseline: n=8 cv=-0.0726966 wins=0 r2os=-0.0550978 ic=-0.00658 hit=0.5007 hitB=0.5231 dm=-7.878 [-9.06,-5.73] dm>2=0 skill=0
+    r2os mean=-0.05510 range [-0.091465, -0.034117]  ic=-0.0066 cv=-0.0727
+      c1_2015-2022_lb32: cv=-0.05974 r2os=-0.041117 dm=-7.824 ic=-0.0043
+      c1_2015-2022_lb64: cv=-0.05092 r2os=-0.034117 dm=-5.734 ic=+0.0092
+      c2_2015-2022_lb32: cv=-0.05854 r2os=-0.037231 dm=-8.382 ic=-0.0096
+      c2_2015-2022_lb64: cv=-0.05776 r2os=-0.037141 dm=-6.836 ic=+0.0006
+      megacap5_2019-2026_lb32: cv=-0.07061 r2os=-0.058865 dm=-8.114 ic=-0.0074
+      megacap5_2019-2026_lb64: cv=-0.07464 r2os=-0.069790 dm=-9.056 ic=-0.0248
+      sector5_2019-2026_lb32: cv=-0.10160 r2os=-0.071057 dm=-8.519 ic=-0.0203
+      sector5_2019-2026_lb64: cv=-0.10776 r2os=-0.091465 dm=-8.561 ic=+0.0041
+== d-linear-gcv: n=8 cv=-0.129558 wins=0 r2os=-0.0924486 ic=+0.01427 hit=0.4994 hitB=0.5231 dm=-5.422 [-8.10,-2.66] dm>2=0 skill=0
+    r2os mean=-0.09245 range [-0.246962, -0.020282]  ic=+0.0143 cv=-0.1296
+      c1_2015-2022_lb32: cv=-0.04659 r2os=-0.020282 dm=-2.658 ic=+0.0353
+      c1_2015-2022_lb64: cv=-0.04422 r2os=-0.026908 dm=-3.809 ic=+0.0096
+      c2_2015-2022_lb32: cv=-0.11155 r2os=-0.061015 dm=-6.543 ic=-0.0002
+      c2_2015-2022_lb64: cv=-0.12018 r2os=-0.063666 dm=-5.497 ic=+0.0109
+      megacap5_2019-2026_lb32: cv=-0.06496 r2os=-0.065952 dm=-4.568 ic=+0.0172
+      megacap5_2019-2026_lb64: cv=-0.08357 r2os=-0.087206 dm=-5.290 ic=+0.0214
+      sector5_2019-2026_lb32: cv=-0.25056 r2os=-0.167598 dm=-8.102 ic=+0.0038
+      sector5_2019-2026_lb64: cv=-0.31482 r2os=-0.246962 dm=-6.908 ic=+0.0163
+== posctl-vol: n=8 cv=+0.0842711 wins=8 r2os=+0.203998 ic=+0.42704 hit=1.0000 hitB=1.0000 dm=+3.316 [+2.12,+5.77] dm>2=8 skill=8
+    r2os mean=+0.20400 range [+0.131608, +0.236800]  ic=+0.4270 cv=+0.0843
+      c1_2015-2022_lb32: cv=+0.08383 r2os=+0.236800 dm=+2.124 ic=+0.4930
+      c1_2015-2022_lb64: cv=+0.08759 r2os=+0.234828 dm=+2.186 ic=+0.4959
+      c2_2015-2022_lb32: cv=+0.10640 r2os=+0.233244 dm=+2.171 ic=+0.4901
+      c2_2015-2022_lb64: cv=+0.10088 r2os=+0.231435 dm=+2.171 ic=+0.4826
+      megacap5_2019-2026_lb32: cv=+0.10874 r2os=+0.194809 dm=+3.718 ic=+0.3936
+      megacap5_2019-2026_lb64: cv=+0.06976 r2os=+0.131608 dm=+5.768 ic=+0.3370
+      sector5_2019-2026_lb32: cv=+0.06276 r2os=+0.221075 dm=+2.891 ic=+0.4074
+      sector5_2019-2026_lb64: cv=+0.05420 r2os=+0.148182 dm=+5.499 ic=+0.3167
+
+g07 records 48 errors 48
+g07 record keys ['cfg', 'checksum', 'dataset', 'fingerprint', 'result', 'tags'] result keys ['diagnostics', 'n_test', 'n_train', 'pooled', 'test_metrics', 'train_metrics']
+g07 finished_at range  
+Traceback (most recent call last):
+  File "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/tmp/validation-laneA/g_conf.py", line 32, in <module>
+    byt = {r["task_id"]: r for r in g7}
+           ~^^^^^^^^^^^
+KeyError: 'task_id'

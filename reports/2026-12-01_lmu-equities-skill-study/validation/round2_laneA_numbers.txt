@@ -1,0 +1,407 @@
+ROUND 2, LANE a (NUMBERS AND CLAIMS) -- LMU x equities skill study
+=====================================================================
+
+Reviewed: notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md (the note) and
+reports/2026-12-01_lmu-equities-skill-study/README.md (the README), worktree streamed-gathering-pretzel, 2026-12-02.
+
+The note CHANGED DURING THIS REVIEW: 911 lines when I started, 912 now (mtime 2026-12-02T09:51:40Z). The changes are
+the B.1 / D / F.1 / H.2 / I.2 / I.2a / J.1 tables losing their column padding, G.2's control-row label ("positive
+control (absolute return, ...)"), and one new sentence in G.3's C3 bullet ("Re-run at the service's 2 threads, the
+harness reproduces 11 of 11 re-readable C3 cells bit-exactly, `c011` included"; that sentence is correct:
+validation/parity_confirmation_service_threads.jsonl has 11 records at 2 threads, all exact). I re-read the whole
+current note. Every finding and every `old` string in fixes.json targets the current text:
+  note sha256 b1efabb920cf1153...  (copy: tmp/validation-r2-a/note_snapshot_b1efabb9.md)
+  README sha256 90140ac209a04406... (copy: tmp/validation-r2-a/readme_snapshot.md)
+
+Method: every number below was re-derived by my own scripts in tmp/validation-r2-a/ (standard library, plus numpy
+for the NPZs), reading results/*.jsonl.gz, the grids, both registries, results/null_reference*.json,
+results/selection.json, validation/dm_lags.jsonl, fast_check.jsonl, the parity files, probes/*.json,
+service/*_service_tables.json, service/suites/*/cells.tar.gz (tarfile, read in place), environment.json and the
+registered NPZs (allow_pickle=False). I did not use validation/corrections_check_round1.txt as evidence; I read the
+corrections script only for record formats. Scripts and outputs:
+  vlib.py (loaders), s01_counts, s02_dupgroups, s03_c1_c2, s04_partD, s05_partE, s06_partF, s07_rawvol_ic,
+  s08_partB, s09_partG, s10_overlap (numpy), s11_ports, s12_probes, s13_paths, s14_sane, s15_figures,
+  s16_reversal_oos, s17_port_boundaries, s18_make_fixes (writes fixes.json), s19_codeql_prescreen.out;
+  re-runs: rerun_s06_power_shrunk.out, rerun_s04_capacity.out, rerun_s04_power.out (+ s04_power.json),
+  rerun_laneC_t02_fastpath.out, rerun_laneC_t03_proto_identity.out, rerun_laneC_t13_panel_guards.out,
+  selection_rerun.json, figures/*.png.
+
+Totals: 0 BLOCKER, 2 MAJOR, 16 MINOR, 15 NIT, 1 UNVERIFIED. fixes.json holds 47 text fixes; s18_make_fixes.py checks
+every `old` is an exact, unique, non-overlapping substring of its file as it stands.
+
+
+MAJOR
+-----
+
+1. MAJOR -- F.1 third bullet; H.2 R4; I.2 "readout type" row.
+   Claim (F.1): "[rawvol-rff-1000] On the confirmation sets ... Its pooled IC there is negative on all 8 (-0.209 to
+   -0.003) and its mean cv_r2 is -0.071, so it gets each dataset's volatility level right, not the ranking of days."
+   H.2 R4: "RFF at ridge 1,000 already gets the level of volatility from raw inputs, but ranks days wrongly out of
+   sample (pooled IC < 0 on 8 of 8 confirmation sets), where the scale-free row's IC is +0.43".
+   I.2: "on raw inputs RFF at ridge 1,000 gets the level right but not the ranking".
+   REFUTED. The negative pooled IC is the between-fold artefact the note itself describes in C.2 and G.2, not a
+   ranking failure, and the row ranks days the RIGHT way within folds:
+   - `python3 s07_rawvol_ic.py` (g10 records' ic_per_fold; null_reference_ticker_*.json train_mean.pooled):
+       c1_2015-2022_lb32   rawvol pooled IC -0.0723, train-mean predictor's -0.1108, rawvol within-fold mean +0.0625
+       c1_2015-2022_lb64   -0.0705 / -0.1085 / +0.0572
+       c2_2015-2022_lb32   -0.0722 / -0.0922 / +0.0461
+       c2_2015-2022_lb64   -0.0488 / -0.0870 / +0.0801
+       megacap5_2019-2026_lb32 -0.0950 / -0.1257 / +0.0938
+       megacap5_2019-2026_lb64 -0.0034 / -0.0564 / +0.1342
+       sector5_2019-2026_lb32  -0.2085 / -0.2203 / +0.0408
+       sector5_2019-2026_lb64  -0.0976 / -0.1265 / +0.0564
+       "rawvol pooled IC above the train-mean predictor's pooled IC on 19 of 20 datasets"
+       "C: rawvol within-fold IC mean over the 8: +0.0714; folds positive 36/40"
+       "C: train-mean cv_r2 mean over the 8 (|y|): -0.0746; rawvol mean cv_r2 -0.0711"
+   - `python3 s04_partD.py`: on D the same row's within-fold IC is positive in 52 of 60 folds (mean +0.1202).
+   So: a predictor with NO ranking information (the train mean) scores a lower pooled IC on every C dataset; the
+   row's within-fold IC is positive on all 8 C datasets; its cv_r2 (-0.0711) beats the constant predictor's (-0.0746),
+   so "-0.071, so ... not the ranking" does not follow either. "Gets each dataset's volatility level right" is not
+   supported: its R2 vs train mean on C3 (+0.0007 to +0.0101) is far below what a memoryless own-ticker mean gets on
+   the same datasets (+0.0282 to +0.0628), so it does not even capture the per-ticker level.
+   What does hold: the row has small skill (R2 at most +0.0112 on D, +0.0101 on C; skill 10 of 12 D, 5 of 8 C) and
+   ranks days weakly (within-fold IC ~ +0.07 on C) against the scale-free control's +0.28 to +0.36.
+   Fix: R2-01a (F.1), R2-01b (H.2 R4), R2-01c (I.2).
+
+2. MAJOR -- I.2a, H3 verdict; Part D table, H3 row. (Both round-1 text.)
+   Claim (I.2a): "**Supported for the improvement, contradicted for "most on the pools".**" H3 (A.5) names its inputs:
+   "Scale-free inputs computed per window (`logrel`, `returns`) improve cv_r2 over the raw levels at the same
+   readout". D table H3 row: "large variance reduction at a fixed readout, never skill" (lists window_z, returns,
+   ret_range, returns_min at linear/1000; omits logrel).
+   REFUTED for `logrel`, one of the two inputs H3 names, and only partly supported for `returns`:
+   - `python3 s04_partD.py` ("feature rows" and "H3 per universe" sections):
+       linear/1000 previous, D mean: raw -0.12835, logrel -0.371668 (2.9x WORSE), returns -0.0634126
+       linear/1000 aapl:     raw -0.2457, logrel -0.6091 (WORSE -0.3634)
+       linear/1000 megacap5: raw -0.0850, logrel -0.4387 (WORSE -0.3537)
+       linear/1000 sector5:  raw -0.0544, logrel -0.0672 (WORSE -0.0128); returns -0.0546 (WORSE -0.0002)
+       rff/1.0 megacap5:     raw -0.0740, logrel -0.0886 (WORSE), returns -0.0749 (WORSE)
+       rff/1.0 sector5:      raw -0.0677, logrel -0.0889 (WORSE), returns -0.0944 (WORSE), ret_range -0.0736 (WORSE)
+       linear/gcv previous:  raw -0.216175, logrel -31642.3 (catastrophic)
+   At linear/1000, the readout the verdict cites, logrel is worse than raw on all three universes, so "large
+   variance reduction at a fixed readout" is false for logrel, and "Supported for the improvement" holds only for
+   returns_min, ret_range and window_z (and for returns on the D mean, not on the pools at rff/1.0).
+   Fix: R2-02a (I.2a), R2-02b (D table).
+
+
+MINOR
+-----
+
+3. MINOR -- I.1 third bullet; I.2a H4.
+   Claim: "finds skill on the absolute next-day return on 12 of 12 development datasets, 8 of 8 confirmation
+   datasets and 9 of 12 held-out partitions (F.1, G.2, G.4). That holds at the harness's Newey-West lag of 7."
+   I.2a: "**Supported at the harness's Newey-West lag 7** (12 of 12 D, 8 of 8 C, 9 of 12 held-out)".
+   Evidence: `python3 s09_partG.py`: every g07 record "lags [4] n_dates [176]" (posctl-vol 9 skill). G.4 itself says
+   "On a held-out partition of 176 dates the Newey-West lag is 4"; A.6 says the same. The 9 of 12 is at lag 4.
+   Fix: R2-03a, R2-03b.
+
+4. MINOR -- I.2 "last observation" volatility cell; I.2a H2; F.2 first bullet; H.2 R3 (volatility part).
+   Claims: I.2 "+0.010 to +0.030 cv_r2 for four scale-free inputs, but lower `dm_t`, and blow-ups for `returns` /
+   `logrel`"; I.2a H2 "On volatility the alignment changes cv_r2 and R2 measurably, and `dm_t` the other way".
+   Evidence: `python3 s06_partF.py` (F.2 alignment section, vol-features, linear/gcv, d 16):
+       window_z  cv -0.11769 -> -0.087764; dm +0.047 -> +0.672 (down on only 4/12)
+       raw       cv -0.93411 -> -11.7 (diff -10.77); R2 -0.5708 -> -18.4912 (s20_last_checks.py)
+   `window_z` is one of the "four scale-free inputs" and its dm_t RISES (0.05 -> 0.67), so "lower dm_t" and "dm_t the
+   other way" are false for it. The raw inputs also collapse under `current` on volatility (-0.93 -> -11.70), which
+   F.2, R3, I.2 and I.2a never mention (they list only returns and logrel).
+   Fix: R2-04a (I.2), R2-04b (I.2a), R2-04c and R2-04d (F.2), R2-05 (R3).
+
+5. MINOR -- H.2 R3, return-target clause.
+   Claim: "returns: no effect (D)".
+   Evidence: `python3 s04_partD.py` (alignment rows): rff/1.0 -0.09477 -> -0.10330; linear/1000 -0.12835 ->
+   -0.13322; linear/gcv -0.21618 -> -295856.35; worst-rows list: -295,856 raw, -208,059 returns, -113,106 logrel,
+   -1,792 window_z, all `current` under linear/gcv. Part D itself calls these the worst S2 numbers after the
+   several-window rows. "No effect" contradicts D.
+   Fix: R2-05.
+
+6. MINOR -- F.1, raw-row paragraph.
+   Claim: "The raw-input row above (linear/gcv) has IC +0.18 but a negative R2, driven by the C.3 blow-up on megacap5
+   (R2 against the train mean -2.20 and -2.56; sector5 +0.05 to +0.18; K26)."
+   Evidence: `python3 s06_partF.py`: per dataset R2 aapl -0.149, -0.284, -0.423, -1.356; megacap5 -2.201, -0.131,
+   -0.160, -2.558; sector5 +0.183, +0.048, +0.103, +0.076. "AAPL R2 all negative True (-1.356..-0.149); mean R2 over
+   the 10 datasets other than megacap5's two worst: -0.2091; mean R2 excluding all megacap5: -0.2251". The negative
+   mean is not driven by megacap5 alone, and no measurement attributes these cells to the C.3 mechanisms (the
+   probes ran on aapl_2017-2024_lb64 on the RETURN target only).
+   Fix: R2-06.
+
+7. MINOR -- I.2 "window theta" volatility cell vs F.2.
+   Claim (I.2): "the data-driven default (44 at look-back 32, 91 at 64) is at or past its end".
+   F.2 says: "The data-driven default is 44 at look-back 32 (inside the plateau) and 91 at look-back 64 (past it)".
+   Evidence: `python3 s06_partF.py`: "data-driven theta in vol-d d 8 fold diagnostics: {'32': [44.0], '64': [91.0]}";
+   the plateau is 10 to 63 (theta 10 +0.1002, 21 +0.1065, 42 +0.1059, 63 +0.1017). 44 is inside, not at its end.
+   Fix: R2-07.
+
+8. MINOR -- I.2 "universe" volatility cell vs F.2.
+   Claim (I.2): "five-ticker pools score higher, mostly a cross-sectional level effect".
+   F.2 says "The pools' larger cv_r2 is mostly not memory", then "By R2 against the train mean the gap is much
+   smaller" (the cv_r2 reference) and "So PART of what the pools gain is a cross-sectional level effect".
+   Evidence (s06_partF.py): pools' R2 lead over AAPL +0.042 (megacap5) and +0.094 (sector5); own-ticker mean alone
+   R2 +0.036..+0.046 (megacap5), +0.024..+0.030 (sector5). On sector5 the level effect is about a third of the R2
+   lead. I.2 contradicts F.2.
+   Fix: R2-08.
+
+9. MINOR -- B.5 first sentence and table.
+   Claim: "Nine harness versions wrote the evidence"; "The committed harness is a tenth version, `28b8f6a3`."
+   Evidence: `python3 s08_partB.py` (B.5 fingerprints): validation/parity_confirmation_service_threads.jsonl
+   {'28b8f6a3': 23}; validation/validation-laneD/parity_native_all.jsonl {'3de20adb': 36}; "distinct harness
+   prefixes in the evidence: [27a0cefb, 28b8f6a3, 2da2cde1, 3de20adb, 450efe2a, 49845794, afca5f1a, ba092cdb,
+   fb82353a, fd87594f]" = 10. The committed harness wrote evidence that B.1 and J.1 cite, so ten versions wrote the
+   evidence; the table omits both validation/ files.
+   Fix: R2-09a, R2-09b.
+
+10. MINOR -- B.5, "three recomputations confirm it".
+    Claim: the round-1 fixes change no computation, "and three recomputations confirm it", the second being "90
+    tasks (lane D): every block of all six sweep versions, re-run from the archived NPZs. Equal except wall-clock."
+    Evidence: (a) round1_laneC_code.md: "Reviewed harness: sha256 3de20adb... (unchanged during the review)";
+    round1_laneD_reproducibility.md #7: "the committed harness re-ran 90 tasks" -- at that time the committed harness
+    was 3de20adb, i.e. BEFORE round 1's fixes (28b8f6a3), so this run cannot confirm the fixes change nothing; it
+    shows the six earlier versions agree with 3de20adb. (b) No output of the 90-task run is in the evidence:
+    `ls validation/validation-laneD/` lists build_rerun_sample.py and compare_rerun.py but no result file; lane D's
+    report says the re-run outputs "stay in that scratch directory". (c) validation/recompute_141_after_round1_fixes.txt
+    is 2 lines ("recomputed 141 records: 0 differ" + counts by file/version) and does not record which harness
+    produced it.
+    Fix: R2-10a, R2-10b; also add the harness sha to recompute_141_after_round1_fixes.txt.
+
+11. MINOR -- F.1 ("both re-run during round 1's corrections with byte-identical output"), B.1 (Round 1) identity
+    row (evidence = three scripts, no output), J.1 lane B row B2.
+    Evidence: the archived lane scripts cannot run where they are:
+    - `python -B .../validation/validation-laneB/s06_power_shrunk.py` -> FileNotFoundError: '.../reports/2026-12-01_
+      lmu-equities-skill-study/util/ad-hoc/2026-12-01_lmu_equities_harness.py' (s04_capacity_and_power.py:12 sets
+      ROOT = HERE/../.., which from the archive is the evidence directory, not the repo root). Same for s04.
+    - validation/validation-laneC/hload.py:7 and validation-laneA/vlib.py:9 (also b2_dup.py, svc_*.py) hard-code
+      ROOT = ".../.claude/worktrees/mossy-swimming-beaver". They run today only because that worktree still exists
+      (its harness is 28b8f6a3); worktree cleanup will break them.
+    - B.1's "(Round 1) Prototypes at their identity setting" row cites t02/t03/t13 as evidence but no output of them
+      is archived.
+    The numbers themselves hold: re-run from copies in tmp/validation-r2-a/ (where ../.. is the repo root),
+    s06 shrunk power, s04 capacity and s04 power are BYTE-IDENTICAL to s06_power_shrunk.out, s04_capacity.out,
+    s04_power.out and s04_power.json; t03 prints 8 x SAME (max|dp| 0), t13 6 x IDENTICAL, t02 18 x IDENTICAL (all
+    with sweep=True).
+    Fix: R2-11a (s04), R2-11b (hload.py) -- both change archived scripts, the owner's call; same change for lane A's
+    vlib.py/b2_dup.py/svc_*.py; archive tmp/validation-r2-a/rerun_laneC_t0{2,3}_*.out and rerun_laneC_t13_*.out
+    beside the scripts and cite them in B.1.
+
+12. MINOR -- J.1 intro.
+    Claim: "Round 1 changed no number in the first version's tables".
+    Evidence: validation/validation-laneA/b_fast.out (lane A, run on the first version): "records 39", "first-24
+    median speed-up: 12.95", "all-39 median speed-up: 12.15"; round1_laneA_numbers.md re-derived "24/24 fast-check at
+    12.95x". J.1 row A13: round 1 added grid g00e's 28 records. B.1's fast-path row now reads "67 records ... 67 of 67
+    identical; median speed-up 10.7x" (s08_partB.py: records 67, median 10.68x). The row's numbers changed. (The first
+    version itself is not archived, so the exact old wording is UNVERIFIED; the change of the evidence the row
+    summarises is not.)
+    Fix: R2-12.
+
+13. MINOR -- Status line; README lines 5-7.
+    Claim: "revised 2026-12-02 after two rounds of adversarial validation. Part J records both rounds"; README: "Two
+    rounds of adversarial validation checked it (note Part J) ... round 2 executed them from a clean extraction of
+    the archive."
+    Evidence: Part J holds only "J.1 Round 1" (s20_last_checks.py: "Part J headings: ['### J.1 Round 1 (2026-12-02):
+    four lanes on the first version']"); round 2 is in progress now. This lane
+    did not execute the README from a clean extraction; whether another lane did is UNVERIFIED here. As the files
+    stand, both claims are false or premature.
+    Fix: R2-13a (note), R2-13b, R2-13c (README) -- or add J.2 and make them true before landing.
+
+14. MINOR -- I.1 fourth bullet (power).
+    Claim: "These are upper bounds for a fitted model. The null on returns excludes effects above roughly those
+    sizes; about smaller ones it says nothing."
+    Evidence: rerun_s04_power.out / rerun_s06_power_shrunk.out (byte-identical to lane B's): full oracle, one ticker
+    P(skill) 0.68-0.75 at R2 0.02, 0.96-0.99 at 0.05; pools 0.74-0.84 at 0.005; shrunk oracle (eps 0.01, "the most
+    DM-sensitive use of a known signal", s06 docstring) one ticker 0.73-0.78 at 0.005, pools 0.70-0.74 at 0.001,
+    0.90-0.95 at 0.002. The thresholds are therefore right. The inference is backwards in strength: a fitted model
+    needs a LARGER effect than the oracle for the same power, so the null does not exclude effects "above roughly
+    those sizes" -- only above some unmeasured larger size (I.3 item 2 concedes the model's power is unmeasured).
+    And only the shrunk oracle bounds a model that may shrink (the full-scale figures 0.025 / 0.006 do not).
+    Fix: R2-14.
+
+15. MINOR -- Part D, reversal paragraph, "The sign holds out of sample".
+    Evidence: `python3 s16_reversal_oos.py` (g10, linear/1000):
+      returns_min D: within-fold IC negative 45/60 folds (mean -0.0231)  |  C: negative 19/40 folds (mean -0.0182)
+      ret_range   D: 41/60 (mean -0.0170)                               |  C: 28/40 (mean -0.0264)
+      returns_min C: pooled IC above the train-mean predictor's own pooled IC on 2 of 8 datasets.
+    The paragraph's in-sample evidence is the within-fold IC (45 of 60). Out of sample the same statistic is negative
+    in fewer than half the folds for returns_min (the C1/C2 negativity sits mostly in one fold, e.g. c1 lb64
+    [0.014, 0.023, 0.032, -0.237, 0.03]). "Holds out of sample" rests on the pooled IC, which C.2 calls mostly a
+    between-fold artefact. Holds for ret_range (28/40; 8 of 8 datasets negative by mean), weak for returns_min.
+    Fix: R2-15.
+
+16. MINOR -- Part C header ("S1: the knobs the service exposes"); C.2 bandwidth bullet; I.2 bandwidth row.
+    Evidence: grids/g01_ofat_service_knobs.json blocks rff-gamma-r1 and rff-gamma-r100 vary "proto.gamma_scale";
+    `python3 s01_counts.py`: "S1 configs that are not service-supported (prototype keys): gamma_scale x 7 values x
+    2" = 14 of 95 configurations (selection: 81 service-supported). A.3: "Every configuration the harness marks
+    `proto` is NOT something the service can run; the note says so wherever such a number appears." C.2's bandwidth
+    trend and I.2's bandwidth row never say so.
+    Fix: R2-16a, R2-16b.
+
+17. MINOR -- E.2 last paragraph.
+    Claim: "on scale-free inputs the linear readout is sane even at ridge 0 (Part F: +0.0555 on the volatility
+    target)".
+    Evidence: ridge 0 was measured only for absret_range / current on |y| (s06_partF.py: linear ridge 0.0 +0.0555).
+    On scale-free inputs under linear/gcv: logrel -31642.3 (previous), returns/current -208059 (return target) and
+    -181,659 (volatility), logrel/current -113106 (s04_partD.py, s06_partF.py). Over-generalised.
+    Fix: R2-17.
+
+18. MINOR -- Part D "worst numbers" paragraph: "These are not the C.3 constant-column failures, as the first version
+    of this note claimed (K9)".
+    Evidence: `python3 s04_partD.py` ("multitheta 0.1,0.33,1"): S2 -6.0694148e+12; + const_guard + null_abstain
+    -3930.06; + clamp -63.55. "These" follows a sentence that begins with the several-window rows, and for those
+    the guard pair DOES act (nine orders of magnitude), consistent with the constant-column mechanism. The bullets
+    after the colon cover only the `current` rows. Also the ranking skips logrel/previous (-31,642), which lies between
+    -113,106 and -1,792.
+    Fix: R2-18.
+
+
+NIT
+---
+
+19. NIT -- Part D bullet: "do not move any of the four AAPL datasets' values". They move: s04_partD.py, e.g.
+    returns/current aapl_2017-2024_lb32 -134.3477 -> -134.3258 (rel 1.6e-4); raw/current aapl_2015-2022_lb32
+    -28456.16 -> -28455.87 (rel 1.0e-5); 0 of 4 AAPL datasets bit-identical. Fix: R2-19.
+20. NIT -- Part D table "Fewer raw inputs ... the fewer the better": holds at linear/gcv; at rff/1000 the order
+    reverses marginally (s04_partD.py: close only -0.00407, OHLC -0.00406, OHLCV -0.00406, 9 cols -0.00400, all 15
+    -0.00400). Fix: R2-21.
+21. NIT -- C.2: "RFF rises from -9.8 (ridge 0.01) to -0.59 (1e5)": it first dips (s03_c1_c2.py: -9.818 at 0.01,
+    -9.836 at 0.1). Fix: R2-22.
+22. NIT -- F.2: "`dm_t` falls steadily from +3.86 at d 1 to +2.67 at d 32": s06_partF.py "dm_t monotone falling over
+    d: False; rises at [(8, 12)]" (+3.059 -> +3.086). Fix: R2-23.
+23. NIT -- C.2: "the train-mean predictor itself scores pooled IC -0.028 to +0.019 on the return target (K12)":
+    that range pools D and C (s03_c1_c2.py: dev -0.0208..+0.0167, confirm -0.0284..+0.0194); C.2 is about S1 on D.
+    Fix: R2-24.
+24. NIT -- A.4 date ranges are look-back-specific (s10_overlap.py): C1/C2 window ends start 2015-02-18 at
+    look-back 32 (2015-04-06 is look-back 64 only); C3's pool starts 2019-04-03 at look-back 64 (2019-02-15 is
+    look-back 32 only). Fix: R2-25a, R2-25b.
+25. NIT -- G.4: "fails on AAPL 2015-2022 ..., whose test partition is 176 trading days": every held-out partition
+    spans 176 dates (s09_partG.py: n_dates 176 for all 12; AAPL 176 rows, pools 880). What sets AAPL apart is one
+    ticker's 176 rows. Fix: R2-26.
+26. NIT -- B.1 paragraph: "Every difference seen vanishes when the harness uses the BLAS thread count the service
+    used": C3's c001 (2.2e-16 at 1 thread; s08_partB.py) was never re-read (J.1 says so), so its difference was not
+    shown to vanish. Fix: R2-27.
+27. NIT -- I.3 item 1: "The memory knobs were swept on returns only at ridge 1.0": d and theta were also swept under
+    linear/gcv (S1 blocks d-linear-gcv, theta-linear-gcv; E.1), and several windows at rff/1000 (D: -0.0039 to
+    -0.0040), i.e. a memory knob WAS swept at a sane ridge. Fix: R2-28.
+28. NIT -- I.2 reversal row: "never beats the train mean (D)": returns_min has R2 vs train mean > 0 on 1 of 12 D
+    datasets (s04_partD.py: rev-returns_min dev R2 max +0.00075; D's own text "on D: 1 of 12"). "Never shows skill" is
+    the true statement. Fix: R2-29.
+29. NIT -- I.3 item 8: "On a pool, a memoryless own-ticker mean already passes A.6 on volatility": it passes on 13
+    of the 16 five-ticker datasets and fails on both C1 datasets and one C2 (s06_partF.py: c1 0/2, c2 1/2). Fix:
+    R2-30.
+30. NIT -- J.1 lane B heading "(1 BLOCKER, 4 MAJOR)" omits the report's 4 MINOR (items 6-9) and 1 NIT (item 10)
+    (round1_laneB_conclusions.md); the other lanes' headings give full counts. Fix: R2-31.
+31. NIT -- B.2: "the same content as the 2026-10-03 mint recorded in notes/JUNIPER_2026-10-05_..._CONSENSUS-
+    VALIDATION.md (item 1)": that item (section 4.1) records TWO different 2026-10-03 mints under one id (Scenario A
+    c02004e1..., Scenario B 037baab7...); the match is with Scenario A, by an 8-hex prefix only (s08_partB.py prints the
+    context; registry checksum c02004e1708e489a..., registry dataset_id equities_seq-6.0.0-18493eb213667b63 vs the
+    cited mint's 15505731cba5b86d). Fix: R2-32.
+32. NIT -- G.3: "Suite L1 (staggered launches) shared no port between runs alive at the same time, over 33 launch
+    seconds; nor did C0 (8)". s17_port_boundaries.py: L1 36 runs over 33 seconds, one second holding 4 launches (not
+    all staggered); L1, C0 and the C1 rerun have 0 strictly overlapping shared-port pairs but 62 / 12 / 20 pairs that
+    reuse a port in the very second the previous holder was torn down, which second-resolution timestamps cannot
+    order. The conclusion stands on a strict reading. Fix: R2-33.
+33. NIT -- G.1 / H.1: "suite C0 minted them with crossval and predict off" / "C0 (confirmation datasets minted with
+    no out-of-sample number)": C0 also has one cross-validated cell, c000 on development dataset aapl_2015-2022_lb64
+    (s11_ports.py: "C0 response files: train_response.json 9, crossval_response.json 1"; cv_r2 -0.11049596534390668).
+    Not a confirmation number, so G.1's freeze claim stands, but the cell is undisclosed. Fix: R2-35.
+
+
+UNVERIFIED
+----------
+
+34. UNVERIFIED -- B.6: "Lane D found its source equal to tag `juniper-recurrence-model-v0.6.0` except one comment line
+    in `data.py`." round1_laneD_reproducibility.md:49 says only "source differs from the v0.6.0 tag by one comment
+    line" and names no file; nothing in validation/validation-laneD/ records the diff. Checking needs git in
+    juniper-recurrence, which this lane may not run. No fix proposed; archive the diff or drop "in data.py".
+
+
+Tried and failed to break (re-derived and found correct)
+--------------------------------------------------------
+Part C header / C.1 (s01_counts.py, s03_c1_c2.py): 99 grid points, 95 distinct configurations; repeats exactly the
+  baseline x3 (rff-ridge, rff-features-r1, d-rff-r1), rff ridge 100 x2, linear/gcv x2; 1,152 records, 0 errors,
+  1,140 distinct tasks, 12 ran twice, all 12 identical (fold_r2, pooled, folds), 11 in different pids; 1,140 cells,
+  0 cv_r2 > 0, 0 dm_t > 2, 0 skill, 18 R2 > 0 all with dm_t > 0, max +0.0015028 / +1.5956; every C.1 table cell
+  (-0.0948/-0.0733/+0.0027/0.5014 (0.5261); -0.0037/-0.0036/-0.0036; -0.0001/-0.0000/-0.0000; IC -0.008..-0.006;
+  0.5261; linear 1e6 -0.0037/-0.0001/-0.0041/0.5261; rff gcv -0.0234/-0.0156/-0.0053/0.5130; linear gcv
+  -0.2162/-0.1605/+0.0135/0.4978); hit rate differs from the train mean's on 2 (rff 1e4) and 5 (linear 1e6), 0 at
+  3e4 / 1e5. Status line: the first 27 S1 records are rff ridge 0.01 (12), 0.1 (9), 0.3 (6), all negative.
+C.2: both ridge curves strictly increasing in cv_r2 with every quoted value; mean R2 < 0 and increasing on both;
+  mean dm_t < 0 everywhere, RFF -9.8 -> -0.59, linear -4.51 -> -5.55 (ridge 100) -> -0.45; RFF width values, AAPL
+  peak 128, megacap5 512, sector5 256, ridge-100 range -0.0052..-0.0058; bandwidth values, "monotone up to 2, then
+  flat", ridge 100 -0.0045..-0.0057; d -0.070..-0.101 (d 1 best), theta -0.088..-0.109; L1 service cv_r2
+  -0.035..-0.260 (l1_service_tables.json, 36 cells); every S1 row's mean IC within +-0.03 (-0.0284..+0.0204);
+  1/sqrt(1265) = 0.028, 1/sqrt(6325) = 0.013; folds 189..1,263 and 945..6,315; NW lag 7 at 1,265..1,295 dates.
+C.3 (s12_probes.py on probes/*.json; s05_partE.py): -83 / -248 / -434 / -348 / -6.5e11 (theta 21 the worst); train
+  std 6.4e-12 / 1.9e-11 / 2.1e-9; |z| 4.2e9..2.2e10; fold r2 -1.97e13..-3.89e13; intercept-only -0.000172; d 2
+  |z| 4.6..85.7, lambda 4.8e-5..0.108, r2 -10.7..-1.01e4; fold 2 theta 21 null model at 1,000, -10.8 vs -0.00568,
+  total_shares/15 train std 1.7e6, |z| 823.
+Part D: 1,104 records; 912 return / 192 control; 792 distinct cells; 12 R2 > 0, max +0.00075, dm_t max +0.2847;
+  every table number (alignment, features, subsets, multi-theta -1.03e12..-6.07e12 and -0.0039..-0.0040, logrel
+  -31,642 / -113,106, guarded -31,642.1, clamp -17,918.6); returns_min per universe (K25 equivalents); reversal IC
+  ranges -0.016..-0.026, -0.011 x4, +0.005/+0.006/+0.006/-0.004 (rounded -0.00353), 45/60 and 10/12; g10 confirm
+  IC -0.0009..-0.0861 and -0.0002..-0.0786, R2 > 0 on 0 of 8, D 1 and 0 of 12, no skill; worst-row values -295,856,
+  -208,059, -113,106, -1,792, guarded -295,856 / -208,059, clamp -58,719 / -49,736.6.
+Part E (s05_partE.py): every one of the 70 E.1 cells; const_guard identical to service on every d row and theta
+  >= 42; megacap5 2017-2024 lb64 theta 21 fold 0 -1.9656e6 (/60 = -32,760; row -32,761.1; without it -1.06);
+  feature_ratios 1.05e-3..0.451, 2.23e-13..4.18e-10, 6.11e-11..7.34e-11; null_abstain theta 63 -0.0789 (alone);
+  clamp better than service on every d row and theta 5..91, worse 126..365 with the quoted values; clamp+cg+na beats
+  cg+na on 14 of 20 (theta 21..91, every d); E.2 ranges -0.079..-104,276, -0.058..-234.9, -0.054..-18,289,
+  -0.036..-40.65. Part E intro: 23 guard/clamp fast-check records on 3 datasets (one five-ticker).
+Part F (s06_partF.py, s14_sane.py): F.1 table, every cell; dm_lags.jsonl: 20/20, 13/20 (9 D + 4 C3), 7/20; C1/C2
+  lag-15 1.647..1.716; dm_t falls 7 > 15 > 30 on all 20; ACF1 max 0.681; ACF20 0.060..0.126; R2 +0.1147..+0.2636;
+  the posctl rows equal the g03/g06 records; the a-best-service rows move at most 0.21 across lags, max +0.108;
+  power thresholds from the (byte-identically re-run) lane B outputs; s04_capacity (a) 9/12 at R2 +0.0001, (c) 0/12;
+  F.2: every alignment number and per-dataset count, d and theta values, d3-d4 +0.0057 (6/12), d16 below best of
+  d2..8 on 12/12, megacap5 best d 8, theta21-42 +0.0006 (7/12), dm_t 42/63 +3.17, defaults 44 / 91, several windows
+  +0.0890..+0.0978 vs +0.0944, ridge 0 +0.0555 / 100 +0.1052 / 1000 +0.0936 / 1e4 +0.0152 / gcv +0.0944, RFF best
+  +0.0443 at 10, RFF/gcv -1.606 (3 > 0), benchmark theta 10 the best benchmark, LMU d 8 theta 21 the best g03 row,
+  +0.2094/+0.2064, +0.4246/+0.4249, +0.0071 (7/12, all megacap5), -0.0029 (4/12), per universe values and dm_t
+  ranges, own-ticker R2 / dm_t ranges, passes 8 D + 4 C3 + 1 C2, return target never passes (-0.0018..+0.0003),
+  d 3 and d 32 per universe; the numbers are in results/s3_volatility_tables_by_universe.md.
+Part G (s09_partG.py, s11_ports.py, s17_port_boundaries.py, s08_partB.py): selection.json fb8ae144...d3cf31 and
+  g06 eed0c0a0...91db1c; `select.py --top 12` re-run is BYTE-identical to results/selection.json; 302 / 81 / 20 / 0
+  conflicts; winner -0.003606810 vs train mean -0.003601120; 241 distinct vectors; 61 = 4 identity (gamma_scale 1.0
+  x2, theta_multipliers [1.0] x2) + const_guard 39 + std_guard 17 + null_abstain 1 (each guard row has an
+  identical-vector twin without that guard); no prototype at rff ridge > 1,000 or linear > 1e4; G.2 table every cell
+  ((a) and (b) bit-identical; g06 at 1 BLAS thread); G.3 C3 6.9e-13 (c011), next largest 2.9e-15, 3 exact; C1 rerun
+  1.3e-15, 4 exact; first C1 run: data port 8110 x12, outcomes 5 failed / 3 degraded / 2 torn_down_early / 2
+  succeeded, the teardown groups and 17-19 s, c006/c007 at 01:36:09Z on 8261/8262, "Connection refused" in the
+  console log; C3 c001/c002 strict overlap on 8110 at 2.2e-16; G.4 table every cell, the three posctl failures,
+  lag 4; g07 written after g06 (file mtimes 01:41:16Z vs 01:35:07Z); C0's crossval cell is a development dataset,
+  so no confirmation number predates the freeze.
+A.4 (s10_overlap.py, numpy): 67.63% / 66.95%; 880-row D 2017-2024 test sets 2023-04-18..2023-12-27, all inside C3's
+  pool; the 1,630 C3 pool rows new to every D dataset are exactly those after 2023-12-27. A.6: lag formula in
+  newey_west_t, 7 at 1,265..1,295 dates, 4 at 176.
+B.1 / B.3 (s08_partB.py): parity_blas1 36, 5 exact, max 5.33e-15, diag 36; native 4/4 (c003 c004 c009 c010); lane
+  D native 36/36 (3de20adb); L1 36/36 with 6 four-fold lb256 cells; holdout 4/4; fast_check 67/67, 41 configs, 5
+  datasets (2 five-ticker), median 10.68x, every listed transform/switch present; parity_confirmation_service_threads
+  23/23 (11 at 2, 12 native), diag 23. B.2: 12 duplicates within 3.33e-15; checksum c02004e1 and the cited note exist.
+  B.4: -0.0036011 / -0.0040711 / -0.0761031 / -0.9573708. B.5: every table fingerprint; S1 270 + 882; console log
+  line 22; committed harness 28b8f6a3; recompute_141 "0 differ"; rerun_late_evidence 108 + 24 equal, nulls and
+  dm_lags byte-identical. B.6: every value against environment.json (02:38:27Z, Ryzen 7 2700, 16 CPUs, 3.14.7,
+  numpy 2.5.3, OpenBLAS 0.3.34 pthreads, 1342ec72, 861ae435, editable juniper-data 0.14.0, JuniperData free-threaded
+  3.14.2 / 0.17.1 / numpy 2.4.1 / OpenBLAS 0.3.30 / pandas 3.0.3 / yfinance 1.4.1, 88bb83a6, 8da31214, thread env per
+  suite 2/2/2/4/native) and run_suite.thread_budget_env (nproc // (2 x max_parallel)).
+H.1 / J.1 code claims: all four suites mode: sequential; no base-*.yaml left in the suites tree; 69 = 36 + 9 + 12 +
+  12 mapped ids; harness --allow-foreign-resume, --ticker-mean, exit 1 on nothing; service_tables PROTOCOL_KEYS and
+  None on fold-count mismatch; plots.py one row per value of the smaller knob; archive_evidence --pack-cells; suite
+  header NITs fixed; .gitignore re-includes all 5 tarballs and 12 console logs (git check-ignore); validation/ is
+  876 KB; CodeQL prescreen "0 predicted alert(s) in 12 file(s)"; all four figures regenerate BYTE-identically
+  (s15_figures.py, study env); every J.1 row matches the round-1 report it cites (lane A 5/10/5, lane C 1/2/2/1, lane
+  D 1/5/3/5; lane B see NIT 30), and every "What changed" entry is present in the note.
+Every file the note cites exists (s13_paths.py: 115 path tokens resolved; the 11 unresolved are endpoints, a branch
+  name, tarball member names, data.py and the harcot note, both checked separately).
+K-citations: each K<n> the note cites points to the corrections-check section that holds that claim.
+
+
+Conduct and slips
+-----------------
+- Wrote only under tmp/validation-r2-a/. No git writes (read-only `git status --ignored` and `git check-ignore` on the
+  evidence directory). No network. No environment variables printed. Nothing written under /tmp or /var/tmp.
+- Every study or lane script I executed ran with `python -B`; `find` shows no __pycache__ in the evidence tree. The
+  util/ad-hoc/__pycache__ entries and the untracked util/ad-hoc/2026-12-02_lmu_equities_landing_snapshot.py come
+  from concurrent sessions, not this lane.
+- SLIP to report: I stopped one of my OWN background tasks with TaskStop (the first version of s13_paths.py, a
+  file-existence check whose recursive glob over the ecosystem ran past two minutes). It was my process, not a
+  service or another session's; it had written nothing but its own output file.
+- To re-run lane B's seeded simulations I copied s04_capacity_and_power.py and s06_power_shrunk.py byte-for-byte
+  into tmp/validation-r2-a/ (the archived copies cannot find the harness, finding 11). Their "power" part writes
+  s04_power.json into the script's own directory, so it landed in tmp/validation-r2-a/, not in the evidence.
+  A first attempt from the archived location failed at import, before writing anything.
+- Lane C's t02/t03/t13 load the harness and registry from the worktree `.claude/worktrees/mossy-swimming-beaver`
+  (hard-coded); running them read that worktree's files (not its tmp/). They print only.

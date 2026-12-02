@@ -1,0 +1,142 @@
+records 696 errors 0 distinct tids 672
+grid cells 696 missing 0
+== vol-features
+   {"proto.alignment": "previous", "proto.features": "raw"} n=12 cv=-0.934106 wins=1 r2os=-0.570826 ic=+0.17982 hit=0.9765 hitB=1.0000 dm=-0.929 [-4.09,+2.28] dm>2=1 skill=1 r2os=-0.5708 ic=+0.1798
+   {"proto.alignment": "current", "proto.features": "raw"} n=12 cv=-11.6997 wins=1 r2os=-18.4912 ic=+0.19519 hit=0.9717 hitB=1.0000 dm=-0.955 [-4.07,+2.14] dm>2=2 skill=2 r2os=-18.4912 ic=+0.1952
+   {"proto.alignment": "previous", "proto.features": "window_z"} n=12 cv=-0.117687 wins=0 r2os=-0.000430781 ic=+0.14577 hit=0.9907 hitB=1.0000 dm=+0.047 [-2.16,+2.18] dm>2=1 skill=1 r2os=-0.0004 ic=+0.1458
+   {"proto.alignment": "current", "proto.features": "window_z"} n=12 cv=-0.087764 wins=0 r2os=+0.0154257 ic=+0.18032 hit=0.9913 hitB=1.0000 dm=+0.672 [-3.00,+2.94] dm>2=2 skill=2 r2os=+0.0154 ic=+0.1803
+   {"proto.alignment": "previous", "proto.features": "logrel"} n=12 cv=-1.51253 wins=2 r2os=-1.18118 ic=+0.16763 hit=0.9832 hitB=1.0000 dm=-0.799 [-4.56,+2.31] dm>2=3 skill=3 r2os=-1.1812 ic=+0.1676
+   {"proto.alignment": "current", "proto.features": "logrel"} n=12 cv=-1001.86 wins=2 r2os=-1631.9 ic=+0.19288 hit=0.9777 hitB=1.0000 dm=-0.606 [-3.19,+2.48] dm>2=3 skill=3 r2os=-1631.9038 ic=+0.1929
+   {"proto.alignment": "previous", "proto.features": "returns"} n=12 cv=-0.0830817 wins=6 r2os=+0.0415676 ic=+0.29164 hit=0.9922 hitB=1.0000 dm=+1.880 [-3.40,+3.32] dm>2=9 skill=9 r2os=+0.0416 ic=+0.2916
+   {"proto.alignment": "current", "proto.features": "returns"} n=12 cv=-181659 wins=6 r2os=-147707 ic=+0.30771 hit=0.9843 hitB=1.0000 dm=+1.724 [-2.71,+2.95] dm>2=9 skill=9 r2os=-147706.6217 ic=+0.3077
+   {"proto.alignment": "previous", "proto.features": "ret_range"} n=12 cv=+0.077162 wins=12 r2os=+0.174024 ic=+0.37902 hit=1.0000 hitB=1.0000 dm=+3.193 [+2.66,+4.51] dm>2=12 skill=12 r2os=+0.1740 ic=+0.3790
+   {"proto.alignment": "current", "proto.features": "ret_range"} n=12 cv=+0.0870801 wins=12 r2os=+0.190817 ic=+0.40274 hit=0.9999 hitB=1.0000 dm=+2.968 [+2.33,+4.25] dm>2=12 skill=12 r2os=+0.1908 ic=+0.4027
+   {"proto.alignment": "previous", "proto.features": "absret"} n=12 cv=+0.0535443 wins=8 r2os=+0.153142 ic=+0.34736 hit=1.0000 hitB=1.0000 dm=+2.887 [+2.06,+3.90] dm>2=12 skill=12 r2os=+0.1531 ic=+0.3474
+   {"proto.alignment": "current", "proto.features": "absret"} n=12 cv=+0.0789081 wins=11 r2os=+0.186412 ic=+0.39005 hit=1.0000 hitB=1.0000 dm=+2.625 [+2.04,+3.38] dm>2=12 skill=12 r2os=+0.1864 ic=+0.3901
+   {"proto.alignment": "previous", "proto.features": "absret_range"} n=12 cv=+0.0717544 wins=11 r2os=+0.168613 ic=+0.36768 hit=0.9999 hitB=1.0000 dm=+3.119 [+2.21,+4.35] dm>2=12 skill=12 r2os=+0.1686 ic=+0.3677
+   {"proto.alignment": "current", "proto.features": "absret_range"} n=12 cv=+0.0885571 wins=11 r2os=+0.189245 ic=+0.39844 hit=0.9998 hitB=1.0000 dm=+2.999 [+1.79,+4.09] dm>2=11 skill=11 r2os=+0.1892 ic=+0.3984
+== vol-d
+   {"d": 1} n=12 cv=+0.0710628 wins=11 r2os=+0.155691 ic=+0.34735 hit=1.0000 hitB=1.0000 dm=+3.857 [+2.72,+5.96] dm>2=12 skill=12 r2os=+0.1557 ic=+0.3473
+       aapl: cv=+0.0198 wins=3/4 dm=[+2.72,+3.07] dm>2=4 skill=4
+       megacap5: cv=+0.0994 wins=4/4 dm=[+4.06,+5.96] dm>2=4 skill=4
+       sector5: cv=+0.0940 wins=4/4 dm=[+3.12,+4.69] dm>2=4 skill=4
+   {"d": 2} n=12 cv=+0.100331 wins=12 r2os=+0.197076 ic=+0.40992 hit=1.0000 hitB=1.0000 dm=+3.354 [+2.62,+4.63] dm>2=12 skill=12 r2os=+0.1971 ic=+0.4099
+       aapl: cv=+0.0470 wins=4/4 dm=[+2.62,+3.04] dm>2=4 skill=4
+       megacap5: cv=+0.1273 wins=4/4 dm=[+3.67,+4.63] dm>2=4 skill=4
+       sector5: cv=+0.1267 wins=4/4 dm=[+2.85,+3.26] dm>2=4 skill=4
+   {"d": 3} n=12 cv=+0.105661 wins=12 r2os=+0.203659 ic=+0.41875 hit=1.0000 hitB=1.0000 dm=+3.293 [+2.56,+4.52] dm>2=12 skill=12 r2os=+0.2037 ic=+0.4188
+       aapl: cv=+0.0499 wins=4/4 dm=[+2.56,+3.04] dm>2=4 skill=4
+       megacap5: cv=+0.1316 wins=4/4 dm=[+3.67,+4.52] dm>2=4 skill=4
+       sector5: cv=+0.1354 wins=4/4 dm=[+2.87,+3.25] dm>2=4 skill=4
+   {"d": 4} n=12 cv=+0.0999981 wins=11 r2os=+0.20161 ic=+0.41473 hit=1.0000 hitB=1.0000 dm=+3.277 [+2.31,+4.50] dm>2=12 skill=12 r2os=+0.2016 ic=+0.4147
+       aapl: cv=+0.0318 wins=3/4 dm=[+2.31,+3.01] dm>2=4 skill=4
+       megacap5: cv=+0.1347 wins=4/4 dm=[+3.69,+4.50] dm>2=4 skill=4
+       sector5: cv=+0.1335 wins=4/4 dm=[+2.85,+3.23] dm>2=4 skill=4
+   {"d": 6} n=12 cv=+0.0982903 wins=11 r2os=+0.19726 ic=+0.41135 hit=0.9980 hitB=1.0000 dm=+3.170 [+1.59,+4.26] dm>2=11 skill=11 r2os=+0.1973 ic=+0.4113
+       aapl: cv=+0.0274 wins=3/4 dm=[+1.59,+2.89] dm>2=3 skill=3
+       megacap5: cv=+0.1341 wins=4/4 dm=[+3.60,+4.26] dm>2=4 skill=4
+       sector5: cv=+0.1334 wins=4/4 dm=[+2.85,+3.32] dm>2=4 skill=4
+   {"d": 8} n=12 cv=+0.0943512 wins=11 r2os=+0.195265 ic=+0.41082 hit=0.9972 hitB=1.0000 dm=+3.059 [+0.94,+4.17] dm>2=11 skill=11 r2os=+0.1953 ic=+0.4108
+       aapl: cv=+0.0143 wins=3/4 dm=[+0.94,+2.88] dm>2=3 skill=3
+       megacap5: cv=+0.1358 wins=4/4 dm=[+3.55,+4.17] dm>2=4 skill=4
+       sector5: cv=+0.1329 wins=4/4 dm=[+2.84,+3.29] dm>2=4 skill=4
+   {"d": 12} n=12 cv=+0.0955802 wins=11 r2os=+0.195626 ic=+0.40727 hit=1.0000 hitB=1.0000 dm=+3.086 [+2.06,+4.11] dm>2=12 skill=12 r2os=+0.1956 ic=+0.4073
+       aapl: cv=+0.0248 wins=3/4 dm=[+2.06,+2.75] dm>2=4 skill=4
+       megacap5: cv=+0.1295 wins=4/4 dm=[+3.50,+4.11] dm>2=4 skill=4
+       sector5: cv=+0.1324 wins=4/4 dm=[+2.82,+3.16] dm>2=4 skill=4
+   {"d": 16} n=12 cv=+0.0885571 wins=11 r2os=+0.189245 ic=+0.39844 hit=0.9998 hitB=1.0000 dm=+2.999 [+1.79,+4.09] dm>2=11 skill=11 r2os=+0.1892 ic=+0.3984
+       aapl: cv=+0.0187 wins=3/4 dm=[+1.79,+2.78] dm>2=3 skill=3
+       megacap5: cv=+0.1238 wins=4/4 dm=[+3.40,+4.09] dm>2=4 skill=4
+       sector5: cv=+0.1232 wins=4/4 dm=[+2.75,+3.21] dm>2=4 skill=4
+   {"d": 24} n=12 cv=+0.0798584 wins=10 r2os=+0.182202 ic=+0.38919 hit=0.9997 hitB=1.0000 dm=+2.863 [+1.71,+3.97] dm>2=11 skill=11 r2os=+0.1822 ic=+0.3892
+       aapl: cv=+0.0055 wins=2/4 dm=[+1.71,+2.61] dm>2=3 skill=3
+       megacap5: cv=+0.1151 wins=4/4 dm=[+3.35,+3.97] dm>2=4 skill=4
+       sector5: cv=+0.1189 wins=4/4 dm=[+2.71,+2.93] dm>2=4 skill=4
+   {"d": 32} n=12 cv=+0.0689634 wins=10 r2os=+0.169341 ic=+0.37595 hit=0.9986 hitB=1.0000 dm=+2.667 [+0.26,+3.95] dm>2=10 skill=10 r2os=+0.1693 ic=+0.3760
+       aapl: cv=-0.0108 wins=2/4 dm=[+0.26,+2.56] dm>2=2 skill=2
+       megacap5: cv=+0.1051 wins=4/4 dm=[+3.23,+3.95] dm>2=4 skill=4
+       sector5: cv=+0.1126 wins=4/4 dm=[+2.70,+2.81] dm>2=4 skill=4
+== vol-theta
+   {"theta": 3.0} n=12 cv=+0.0860584 wins=11 r2os=+0.189354 ic=+0.40953 hit=0.9998 hitB=1.0000 dm=+2.903 [+1.89,+4.21] dm>2=11 skill=11 r2os=+0.1894 ic=+0.4095
+       aapl: cv=+0.0153 wins=3/4 dm=[+1.89,+2.57] dm>2=3 skill=3
+       megacap5: cv=+0.1290 wins=4/4 dm=[+3.40,+4.21] dm>2=4 skill=4
+       sector5: cv=+0.1139 wins=4/4 dm=[+2.54,+2.80] dm>2=4 skill=4
+   {"theta": 5.0} n=12 cv=+0.0896869 wins=12 r2os=+0.194176 ic=+0.41135 hit=0.9997 hitB=1.0000 dm=+2.929 [+1.99,+4.22] dm>2=11 skill=11 r2os=+0.1942 ic=+0.4114
+       aapl: cv=+0.0189 wins=4/4 dm=[+1.99,+2.62] dm>2=3 skill=3
+       megacap5: cv=+0.1280 wins=4/4 dm=[+3.36,+4.22] dm>2=4 skill=4
+       sector5: cv=+0.1221 wins=4/4 dm=[+2.59,+2.81] dm>2=4 skill=4
+   {"theta": 10.0} n=12 cv=+0.100212 wins=12 r2os=+0.205128 ic=+0.42410 hit=1.0000 hitB=1.0000 dm=+3.005 [+2.34,+4.20] dm>2=12 skill=12 r2os=+0.2051 ic=+0.4241
+       aapl: cv=+0.0374 wins=4/4 dm=[+2.34,+2.72] dm>2=4 skill=4
+       megacap5: cv=+0.1347 wins=4/4 dm=[+3.37,+4.20] dm>2=4 skill=4
+       sector5: cv=+0.1285 wins=4/4 dm=[+2.61,+2.85] dm>2=4 skill=4
+   {"theta": 21.0} n=12 cv=+0.106503 wins=12 r2os=+0.206431 ic=+0.42486 hit=1.0000 hitB=1.0000 dm=+3.101 [+2.19,+4.34] dm>2=12 skill=12 r2os=+0.2064 ic=+0.4249
+       aapl: cv=+0.0410 wins=4/4 dm=[+2.19,+2.73] dm>2=4 skill=4
+       megacap5: cv=+0.1421 wins=4/4 dm=[+3.54,+4.34] dm>2=4 skill=4
+       sector5: cv=+0.1363 wins=4/4 dm=[+2.73,+3.04] dm>2=4 skill=4
+   {"theta": 42.0} n=12 cv=+0.105926 wins=12 r2os=+0.206019 ic=+0.42228 hit=1.0000 hitB=1.0000 dm=+3.171 [+2.34,+4.16] dm>2=12 skill=12 r2os=+0.2060 ic=+0.4223
+       aapl: cv=+0.0412 wins=4/4 dm=[+2.34,+2.89] dm>2=4 skill=4
+       megacap5: cv=+0.1404 wins=4/4 dm=[+3.57,+4.16] dm>2=4 skill=4
+       sector5: cv=+0.1362 wins=4/4 dm=[+2.83,+3.15] dm>2=4 skill=4
+   {"theta": 63.0} n=12 cv=+0.101662 wins=12 r2os=+0.200835 ic=+0.41422 hit=1.0000 hitB=1.0000 dm=+3.173 [+2.23,+4.23] dm>2=12 skill=12 r2os=+0.2008 ic=+0.4142
+       aapl: cv=+0.0371 wins=4/4 dm=[+2.23,+2.89] dm>2=4 skill=4
+       megacap5: cv=+0.1370 wins=4/4 dm=[+3.52,+4.23] dm>2=4 skill=4
+       sector5: cv=+0.1308 wins=4/4 dm=[+2.84,+3.25] dm>2=4 skill=4
+   {"theta": 91.0} n=12 cv=+0.0929905 wins=11 r2os=+0.193602 ic=+0.40788 hit=0.9972 hitB=1.0000 dm=+3.067 [+0.94,+4.27] dm>2=11 skill=11 r2os=+0.1936 ic=+0.4079
+       aapl: cv=+0.0137 wins=3/4 dm=[+0.94,+2.91] dm>2=3 skill=3
+       megacap5: cv=+0.1354 wins=4/4 dm=[+3.55,+4.27] dm>2=4 skill=4
+       sector5: cv=+0.1299 wins=4/4 dm=[+2.84,+3.29] dm>2=4 skill=4
+   {"theta": 126.0} n=12 cv=+0.0943077 wins=11 r2os=+0.194351 ic=+0.40847 hit=0.9975 hitB=1.0000 dm=+3.088 [+0.96,+4.28] dm>2=11 skill=11 r2os=+0.1944 ic=+0.4085
+       aapl: cv=+0.0185 wins=3/4 dm=[+0.96,+2.96] dm>2=3 skill=3
+       megacap5: cv=+0.1324 wins=4/4 dm=[+3.54,+4.28] dm>2=4 skill=4
+       sector5: cv=+0.1320 wins=4/4 dm=[+2.83,+3.22] dm>2=4 skill=4
+   {"theta": 182.0} n=12 cv=+0.0898591 wins=11 r2os=+0.189546 ic=+0.40421 hit=0.9957 hitB=1.0000 dm=+3.022 [+0.27,+4.29] dm>2=11 skill=11 r2os=+0.1895 ic=+0.4042
+       aapl: cv=+0.0099 wins=3/4 dm=[+0.27,+3.00] dm>2=3 skill=3
+       megacap5: cv=+0.1290 wins=4/4 dm=[+3.54,+4.29] dm>2=4 skill=4
+       sector5: cv=+0.1306 wins=4/4 dm=[+2.84,+3.31] dm>2=4 skill=4
+== vol-multitheta
+   {"proto.theta_multipliers": [1.0]} n=12 cv=+0.0943512 wins=11 r2os=+0.195265 ic=+0.41082 hit=0.9972 hitB=1.0000 dm=+3.059 [+0.94,+4.17] dm>2=11 skill=11 r2os=+0.1953 ic=+0.4108
+   {"proto.theta_multipliers": [0.25, 1.0]} n=12 cv=+0.0977749 wins=12 r2os=+0.197877 ic=+0.41059 hit=1.0000 hitB=1.0000 dm=+3.073 [+2.11,+4.14] dm>2=12 skill=12 r2os=+0.1979 ic=+0.4106
+   {"proto.theta_multipliers": [0.1, 0.33, 1.0]} n=12 cv=+0.0905949 wins=11 r2os=+0.189776 ic=+0.40079 hit=0.9994 hitB=1.0000 dm=+2.965 [+1.80,+4.12] dm>2=11 skill=11 r2os=+0.1898 ic=+0.4008
+   {"proto.theta_multipliers": [0.05, 0.2, 1.0]} n=12 cv=+0.0901627 wins=11 r2os=+0.187139 ic=+0.39704 hit=0.9995 hitB=1.0000 dm=+3.009 [+1.90,+4.12] dm>2=11 skill=11 r2os=+0.1871 ic=+0.3970
+   {"proto.theta_multipliers": [0.05, 0.2, 1.0, 3.0]} n=12 cv=+0.0890174 wins=11 r2os=+0.186483 ic=+0.39435 hit=0.9994 hitB=1.0000 dm=+2.997 [+1.90,+4.13] dm>2=11 skill=11 r2os=+0.1865 ic=+0.3943
+== vol-readout-linear
+   {"ridge": 0.0} n=12 cv=+0.0554639 wins=10 r2os=+0.171674 ic=+0.38748 hit=0.9935 hitB=1.0000 dm=+2.742 [-1.02,+4.19] dm>2=10 skill=10 r2os=+0.1717 ic=+0.3875
+   {"ridge": 0.1} n=12 cv=+0.0600331 wins=10 r2os=+0.17363 ic=+0.38921 hit=0.9937 hitB=1.0000 dm=+2.770 [-1.00,+4.19] dm>2=10 skill=10 r2os=+0.1736 ic=+0.3892
+   {"ridge": 1.0} n=12 cv=+0.0740718 wins=10 r2os=+0.180063 ic=+0.39600 hit=0.9942 hitB=1.0000 dm=+2.867 [-0.83,+4.19] dm>2=10 skill=10 r2os=+0.1801 ic=+0.3960
+   {"ridge": 10.0} n=12 cv=+0.0891898 wins=11 r2os=+0.190456 ic=+0.40533 hit=0.9954 hitB=1.0000 dm=+3.001 [+0.25,+4.18] dm>2=11 skill=11 r2os=+0.1905 ic=+0.4053
+   {"ridge": 100.0} n=12 cv=+0.105204 wins=12 r2os=+0.204813 ic=+0.41886 hit=1.0000 hitB=1.0000 dm=+3.144 [+2.12,+4.14] dm>2=12 skill=12 r2os=+0.2048 ic=+0.4189
+   {"ridge": 1000.0} n=12 cv=+0.0936365 wins=12 r2os=+0.192315 ic=+0.41346 hit=1.0000 hitB=1.0000 dm=+3.271 [+2.84,+4.34] dm>2=12 skill=12 r2os=+0.1923 ic=+0.4135
+   {"ridge": 10000.0} n=12 cv=+0.015158 wins=8 r2os=+0.104583 ic=+0.32260 hit=1.0000 hitB=1.0000 dm=+3.642 [+2.98,+5.30] dm>2=12 skill=12 r2os=+0.1046 ic=+0.3226
+   {"ridge": "gcv"} n=12 cv=+0.0943512 wins=11 r2os=+0.195265 ic=+0.41082 hit=0.9972 hitB=1.0000 dm=+3.059 [+0.94,+4.17] dm>2=11 skill=11 r2os=+0.1953 ic=+0.4108
+== vol-readout-rff
+   {"ridge": 0.1} n=12 cv=-0.152325 wins=0 r2os=-0.0482967 ic=+0.17065 hit=0.9780 hitB=1.0000 dm=-1.048 [-3.23,+1.52] dm>2=0 skill=0 r2os=-0.0483 ic=+0.1707
+   {"ridge": 1.0} n=12 cv=+0.0187204 wins=8 r2os=+0.102923 ic=+0.27229 hit=0.9999 hitB=1.0000 dm=+3.061 [+1.53,+4.22] dm>2=11 skill=11 r2os=+0.1029 ic=+0.2723
+   {"ridge": 10.0} n=12 cv=+0.0442752 wins=8 r2os=+0.122615 ic=+0.31593 hit=1.0000 hitB=1.0000 dm=+4.240 [+3.48,+4.87] dm>2=12 skill=12 r2os=+0.1226 ic=+0.3159
+   {"ridge": 100.0} n=12 cv=+0.0100194 wins=8 r2os=+0.0867932 ic=+0.27821 hit=1.0000 hitB=1.0000 dm=+4.792 [+4.22,+5.86] dm>2=12 skill=12 r2os=+0.0868 ic=+0.2782
+   {"ridge": 1000.0} n=12 cv=-0.0475667 wins=0 r2os=+0.028511 ic=+0.15072 hit=1.0000 hitB=1.0000 dm=+5.286 [+3.94,+7.29] dm>2=12 skill=12 r2os=+0.0285 ic=+0.1507
+   {"ridge": "gcv"} n=12 cv=-1.60601 wins=3 r2os=-1.05641 ic=+0.17322 hit=0.9700 hitB=1.0000 dm=-0.607 [-4.74,+3.61] dm>2=3 skill=3 r2os=-1.0564 ic=+0.1732
+== vol-benchmark-rollmean
+   {"theta": 5.0} n=12 cv=+0.0818136 wins=12 r2os=+0.192319 ic=+0.41075 hit=1.0000 hitB=1.0000 dm=+2.515 [+1.93,+3.19] dm>2=10 skill=10 r2os=+0.1923 ic=+0.4107
+       aapl: cv=+0.0223 wins=4/4 dm=[+1.93,+2.32] dm>2=2 skill=2
+       megacap5: cv=+0.1073 wins=4/4 dm=[+2.75,+3.19] dm>2=4 skill=4
+       sector5: cv=+0.1158 wins=4/4 dm=[+2.41,+2.49] dm>2=4 skill=4
+   {"theta": 10.0} n=12 cv=+0.0993806 wins=12 r2os=+0.209361 ic=+0.42456 hit=1.0000 hitB=1.0000 dm=+2.714 [+2.06,+3.64] dm>2=12 skill=12 r2os=+0.2094 ic=+0.4246
+       aapl: cv=+0.0408 wins=4/4 dm=[+2.06,+2.45] dm>2=4 skill=4
+       megacap5: cv=+0.1207 wins=4/4 dm=[+2.92,+3.64] dm>2=4 skill=4
+       sector5: cv=+0.1366 wins=4/4 dm=[+2.58,+2.66] dm>2=4 skill=4
+   {"theta": 21.0} n=12 cv=+0.0961464 wins=12 r2os=+0.200707 ic=+0.40942 hit=1.0000 hitB=1.0000 dm=+2.868 [+2.07,+4.00] dm>2=12 skill=12 r2os=+0.2007 ic=+0.4094
+       aapl: cv=+0.0371 wins=4/4 dm=[+2.07,+2.52] dm>2=4 skill=4
+       megacap5: cv=+0.1162 wins=4/4 dm=[+3.06,+4.00] dm>2=4 skill=4
+       sector5: cv=+0.1352 wins=4/4 dm=[+2.70,+2.85] dm>2=4 skill=4
+   {"theta": 42.0} n=12 cv=+0.0805904 wins=12 r2os=+0.180569 ic=+0.38209 hit=1.0000 hitB=1.0000 dm=+2.959 [+2.02,+4.21] dm>2=12 skill=12 r2os=+0.1806 ic=+0.3821
+       aapl: cv=+0.0203 wins=4/4 dm=[+2.02,+2.55] dm>2=4 skill=4
+       megacap5: cv=+0.1007 wins=4/4 dm=[+3.12,+4.21] dm>2=4 skill=4
+       sector5: cv=+0.1208 wins=4/4 dm=[+2.78,+3.02] dm>2=4 skill=4
+   {"theta": 63.0} n=12 cv=+0.071491 wins=11 r2os=+0.169907 ic=+0.36719 hit=1.0000 hitB=1.0000 dm=+2.997 [+2.02,+4.30] dm>2=12 skill=12 r2os=+0.1699 ic=+0.3672
+       aapl: cv=+0.0097 wins=3/4 dm=[+2.02,+2.56] dm>2=4 skill=4
+       megacap5: cv=+0.0920 wins=4/4 dm=[+3.13,+4.30] dm>2=4 skill=4
+       sector5: cv=+0.1128 wins=4/4 dm=[+2.81,+3.17] dm>2=4 skill=4
+   {"theta": 91.0} n=12 cv=+0.0659506 wins=10 r2os=+0.162791 ic=+0.35694 hit=1.0000 hitB=1.0000 dm=+3.034 [+2.03,+4.36] dm>2=12 skill=12 r2os=+0.1628 ic=+0.3569
+       aapl: cv=+0.0049 wins=2/4 dm=[+2.03,+2.57] dm>2=4 skill=4
+       megacap5: cv=+0.0861 wins=4/4 dm=[+3.15,+4.36] dm>2=4 skill=4
+       sector5: cv=+0.1069 wins=4/4 dm=[+2.84,+3.29] dm>2=4 skill=4
