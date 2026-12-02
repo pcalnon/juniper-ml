@@ -1,0 +1,6 @@
+
+C3 vs D overlap of (ticker, window_end_date) rows
+  megacap5 lb32: C3 crossval pool 7755 rows (20190215, 20250416); shared with D 2017-2024 crossval pool 5245 (68%); D test partition (20230418, 20231227) rows 880, of which inside C3's crossval pool 880
+  megacap5 lb64: C3 crossval pool 7595 rows (20190403, 20250416); shared with D 2017-2024 crossval pool 5085 (67%); D test partition (20230418, 20231227) rows 880, of which inside C3's crossval pool 880
+  sector5 lb32: C3 crossval pool 7755 rows (20190215, 20250416); shared with D 2017-2024 crossval pool 5245 (68%); D test partition (20230418, 20231227) rows 880, of which inside C3's crossval pool 880
+  sector5 lb64: C3 crossval pool 7595 rows (20190403, 20250416); shared with D 2017-2024 crossval pool 5085 (67%); D test partition (20230418, 20231227) rows 880, of which inside C3's crossval pool 880

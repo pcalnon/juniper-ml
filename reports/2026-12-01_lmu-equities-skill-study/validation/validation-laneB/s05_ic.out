@@ -1,0 +1,22 @@
+
+pooled IC of the CONSTANT train-mean predictor on returns (pure between-fold artefact)
+  aapl_2015-2022_lb32        IC(train-mean predictor, y) = +0.0083
+  aapl_2015-2022_lb64        IC(train-mean predictor, y) = +0.0167
+  aapl_2017-2024_lb32        IC(train-mean predictor, y) = -0.0096
+  aapl_2017-2024_lb64        IC(train-mean predictor, y) = -0.0072
+  megacap5_2015-2022_lb32    IC(train-mean predictor, y) = -0.0208
+  megacap5_2015-2022_lb64    IC(train-mean predictor, y) = -0.0119
+  megacap5_2017-2024_lb32    IC(train-mean predictor, y) = -0.0168
+  megacap5_2017-2024_lb64    IC(train-mean predictor, y) = -0.0124
+  sector5_2015-2022_lb32     IC(train-mean predictor, y) = -0.0141
+  sector5_2015-2022_lb64     IC(train-mean predictor, y) = -0.0051
+  sector5_2017-2024_lb32     IC(train-mean predictor, y) = -0.0030
+  sector5_2017-2024_lb64     IC(train-mean predictor, y) = +0.0043
+  c1_2015-2022_lb32          IC(train-mean predictor, y) = +0.0015
+  c1_2015-2022_lb64          IC(train-mean predictor, y) = +0.0094
+  c2_2015-2022_lb32          IC(train-mean predictor, y) = -0.0060
+  c2_2015-2022_lb64          IC(train-mean predictor, y) = +0.0032
+  megacap5_2019-2026_lb32    IC(train-mean predictor, y) = -0.0056
+  megacap5_2019-2026_lb64    IC(train-mean predictor, y) = -0.0284
+  sector5_2019-2026_lb32     IC(train-mean predictor, y) = +0.0094
+  sector5_2019-2026_lb64     IC(train-mean predictor, y) = +0.0194
