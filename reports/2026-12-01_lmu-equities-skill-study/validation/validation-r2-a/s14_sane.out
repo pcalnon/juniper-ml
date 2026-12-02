@@ -1,0 +1,12 @@
+rff ridge         1: worst dataset cv_r2 -0.2601 (aapl_2017-2024_lb64); worst fold r2 -0.9760
+rff ridge         3: worst dataset cv_r2 -0.0872 (aapl_2017-2024_lb64); worst fold r2 -0.2827
+rff ridge        10: worst dataset cv_r2 -0.0385 (aapl_2015-2022_lb32); worst fold r2 -0.1410
+rff ridge        30: worst dataset cv_r2 -0.0259 (aapl_2015-2022_lb32); worst fold r2 -0.1052
+rff ridge       100: worst dataset cv_r2 -0.0174 (aapl_2015-2022_lb32); worst fold r2 -0.0702
+rff ridge      1000: worst dataset cv_r2 -0.0116 (aapl_2015-2022_lb32); worst fold r2 -0.0427
+rff ridge    100000: worst dataset cv_r2 -0.0114 (aapl_2015-2022_lb32); worst fold r2 -0.0396
+linear ridge      1000: worst dataset cv_r2 -0.3364 (aapl_2015-2022_lb32); worst fold r2 -0.9148
+linear ridge      3000: worst dataset cv_r2 -0.1198 (aapl_2015-2022_lb32); worst fold r2 -0.2462
+linear ridge     10000: worst dataset cv_r2 -0.0491 (aapl_2015-2022_lb32); worst fold r2 -0.1469
+linear ridge     30000: worst dataset cv_r2 -0.0262 (aapl_2015-2022_lb32); worst fold r2 -0.0922
+linear ridge     1e+06: worst dataset cv_r2 -0.0119 (aapl_2015-2022_lb32); worst fold r2 -0.0416

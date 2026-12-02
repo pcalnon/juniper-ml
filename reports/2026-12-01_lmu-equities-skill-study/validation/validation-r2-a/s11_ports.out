@@ -1,0 +1,58 @@
+
+== lmu-equities-c0-confirmation-mint-20261202T004245Z: registry rows 9; member basenames {'crossval_response.json': 1, 'equities_seq-6.0.0-18493eb213667b63.meta.json': 1, 'equities_seq-6.0.0-26cb92d800f559bb.meta.json': 1, 'equities_seq-6.0.0-3d5b6ec39c952bdd.meta.json': 1, 'equities_seq-6.0.0-575f38d6def06c2c.meta.json': 1, 'equities_seq-6.0.0-6b8ef1f186830bd1.meta.json': 1, 'equities_seq-6.0.0-8a2ce783350cfe40.meta.json': 1, 'equities_seq-6.0.0-cd09fe25ed16b243.meta.json': 1, 'equities_seq-6.0.0-f197b225d8049bf2.meta.json': 1, 'equities_seq-6.0.0-f841adec173d5ccb.meta.json': 1, 'experiment.yaml': 9, 'manifest.json': 9, 'ports.json': 9, 'teardown.json': 9, 'train_response.json': 9}
+  runs 9; outcomes {'succeeded': 9}; launch seconds 8 (same-second groups 1); data ports [8114, 8115]; rec ports [8264, 8265]
+  port pairs shared by runs alive at once (inclusive bounds): 12 [('c000', 'c002', 'data', 8115), ('c000', 'c002', 'rec', 8265), ('c001', 'c003', 'data', 8114), ('c001', 'c003', 'rec', 8264), ('c002', 'c005', 'data', 8115), ('c002', 'c005', 'rec', 8265), ('c004', 'c007', 'data', 8114), ('c004', 'c007', 'rec', 8264), ('c005', 'c006', 'data', 8115), ('c005', 'c006', 'rec', 8265), ('c007', 'c008', 'data', 8114), ('c007', 'c008', 'rec', 8264)]
+  C0 response files: Counter({'train_response.json': 9, 'crossval_response.json': 1})
+  a C0 manifest's keys: ['acceptance', 'artifacts', 'cell_id', 'collect_errors', 'completion_reason', 'config_copy_path', 'config_path', 'config_resolved_path', 'config_sha256', 'crossval', 'dataset', 'drive_loop', 'driver', 'environment', 'experiment', 'g6_shape_check', 'git', 'metrics_scraped', 'operation', 'outcome', 'packages', 'phases', 'ports', 'predict', 'run_id', 'save_model', 'save_model_rerun', 'schema', 'seeds', 'service_urls', 'snapshot', 'stats_error', 'suite_id', 'timings', 'train', 'validation_warnings']
+    'crossval' first context: {"acceptance": {"ok": true, "reasons": []}, "artifacts": ["artifacts/results/crossval_response.json", "artifacts/results/model.npz", "artifacts/results/predict_response.json", "artifacts/results/st
+    'predict' first context: ults/crossval_response.json", "artifacts/results/model.npz", "artifacts/results/predict_response.json", "artifacts/results/stats.json", "artifacts/results/summary.md", "artifacts/results/train_respons
+    'train' first context: tifacts/results/stats.json", "artifacts/results/summary.md", "artifacts/results/train_response.json", "config/experiment.yaml"], "cell_id": null, "collect_errors": [], "completion_reason": null, "conf
+  manifest juniper-data context: ": "0.9.1"}, "juniper-config-tools": {"version": "0.1.0"}, "juniper-data": {"editable_source": "/home/pcalnon/Development/python/Juniper/juniper-data", "version
+
+== lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: registry rows 12; member basenames {'crossval_response.json': 2, 'equities_seq-6.0.0-26cb92d800f559bb.meta.json': 2, 'equities_seq-6.0.0-6b8ef1f186830bd1.meta.json': 2, 'equities_seq-6.0.0-8a2ce783350cfe40.meta.json': 2, 'equities_seq-6.0.0-f197b225d8049bf2.meta.json': 1, 'experiment.yaml': 12, 'manifest.json': 12, 'ports.json': 12, 'teardown.json': 12, 'train_response.json': 5}
+  runs 12; outcomes {'failed': 5, 'degraded': 3, 'torn_down_early': 2, 'succeeded': 2}; launch seconds 6 (same-second groups 4); data ports [8110]; rec ports [8260, 8261, 8262]
+  port pairs shared by runs alive at once (inclusive bounds): 56 
+    c000 launch 01:35:50 data 8110 rec 8260 teardown 01:36:08 after 18s failed
+    c001 launch 01:35:50 data 8110 rec 8261 teardown 01:36:08 after 18s degraded
+    c002 launch 01:35:50 data 8110 rec 8260 teardown 01:36:08 after 18s degraded
+    c003 launch 01:35:50 data 8110 rec 8261 teardown 01:36:09 after 19s failed
+    c004 launch 01:36:08 data 8110 rec 8260 teardown 01:36:27 after 19s torn_down_early
+    c005 launch 01:36:08 data 8110 rec 8260 teardown 01:36:27 after 19s failed
+    c006 launch 01:36:09 data 8110 rec 8261 teardown 01:36:53 after 44s succeeded
+    c007 launch 01:36:09 data 8110 rec 8262 teardown 01:36:53 after 44s succeeded
+    c008 launch 01:36:27 data 8110 rec 8260 teardown 01:36:44 after 17s degraded
+    c009 launch 01:36:27 data 8110 rec 8260 teardown 01:36:45 after 18s failed
+    c010 launch 01:36:44 data 8110 rec 8260 teardown 01:37:03 after 19s torn_down_early
+    c011 launch 01:36:45 data 8110 rec 8260 teardown 01:37:04 after 19s failed
+  manifest juniper-data context: ": "0.9.1"}, "juniper-config-tools": {"version": "0.1.0"}, "juniper-data": {"editable_source": "/home/pcalnon/Development/python/Juniper/juniper-data", "version
+
+== lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: registry rows 12; member basenames {'crossval_response.json': 12, 'equities_seq-6.0.0-26cb92d800f559bb.meta.json': 3, 'equities_seq-6.0.0-6b8ef1f186830bd1.meta.json': 3, 'equities_seq-6.0.0-8a2ce783350cfe40.meta.json': 3, 'equities_seq-6.0.0-f197b225d8049bf2.meta.json': 3, 'experiment.yaml': 12, 'manifest.json': 12, 'ports.json': 12, 'teardown.json': 12, 'train_response.json': 12}
+  runs 12; outcomes {'succeeded': 12}; launch seconds 12 (same-second groups 0); data ports [8110]; rec ports [8260]
+  port pairs shared by runs alive at once (inclusive bounds): 20 [('c000', 'c001', 'data', 8110), ('c000', 'c001', 'rec', 8260), ('c001', 'c002', 'data', 8110), ('c001', 'c002', 'rec', 8260), ('c002', 'c003', 'data', 8110), ('c002', 'c003', 'rec', 8260), ('c003', 'c004', 'data', 8110), ('c003', 'c004', 'rec', 8260), ('c004', 'c005', 'data', 8110), ('c004', 'c005', 'rec', 8260), ('c005', 'c006', 'data', 8110), ('c005', 'c006', 'rec', 8260), ('c006', 'c007', 'data', 8110), ('c006', 'c007', 'rec', 8260), ('c007', 'c008', 'data', 8110), ('c007', 'c008', 'rec', 8260), ('c008', 'c009', 'data', 8110), ('c008', 'c009', 'rec', 8260), ('c009', 'c010', 'data', 8110), ('c009', 'c010', 'rec', 8260)]
+  manifest juniper-data context: ": "0.9.1"}, "juniper-config-tools": {"version": "0.1.0"}, "juniper-data": {"editable_source": "/home/pcalnon/Development/python/Juniper/juniper-data", "version
+
+== lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: registry rows 12; member basenames {'crossval_response.json': 12, 'equities_seq-6.0.0-3d5b6ec39c952bdd.meta.json': 3, 'equities_seq-6.0.0-575f38d6def06c2c.meta.json': 2, 'equities_seq-6.0.0-cd09fe25ed16b243.meta.json': 3, 'equities_seq-6.0.0-f841adec173d5ccb.meta.json': 3, 'experiment.yaml': 12, 'manifest.json': 12, 'ports.json': 12, 'teardown.json': 12, 'train_response.json': 12}
+  runs 12; outcomes {'succeeded': 12}; launch seconds 7 (same-second groups 3); data ports [8110, 8111, 8112, 8113]; rec ports [8260, 8261, 8262, 8263]
+  port pairs shared by runs alive at once (inclusive bounds): 15 [('c000', 'c004', 'data', 8111), ('c000', 'c004', 'rec', 8262), ('c001', 'c002', 'data', 8110), ('c001', 'c005', 'data', 8110), ('c001', 'c006', 'rec', 8261), ('c002', 'c005', 'data', 8110), ('c002', 'c005', 'rec', 8260), ('c003', 'c007', 'data', 8112), ('c003', 'c007', 'rec', 8263), ('c005', 'c011', 'data', 8110), ('c005', 'c011', 'rec', 8260), ('c006', 'c008', 'data', 8113), ('c006', 'c008', 'rec', 8261), ('c007', 'c010', 'data', 8112), ('c007', 'c010', 'rec', 8263)]
+    c000 launch 01:37:05 data 8111 rec 8262 teardown 01:37:53 after 48s succeeded
+    c001 launch 01:37:05 data 8110 rec 8261 teardown 01:37:54 after 49s succeeded
+    c002 launch 01:37:05 data 8110 rec 8260 teardown 01:37:54 after 49s succeeded
+    c003 launch 01:37:05 data 8112 rec 8263 teardown 01:38:26 after 81s succeeded
+    c004 launch 01:37:53 data 8111 rec 8262 teardown 01:39:14 after 81s succeeded
+    c005 launch 01:37:54 data 8110 rec 8260 teardown 01:39:16 after 82s succeeded
+    c006 launch 01:37:54 data 8113 rec 8261 teardown 01:38:43 after 49s succeeded
+    c007 launch 01:38:26 data 8112 rec 8263 teardown 01:39:15 after 49s succeeded
+    c008 launch 01:38:43 data 8113 rec 8261 teardown 01:39:32 after 49s succeeded
+    c009 launch 01:39:15 data 8111 rec 8262 teardown 01:40:33 after 78s succeeded
+    c010 launch 01:39:15 data 8112 rec 8263 teardown 01:40:35 after 80s succeeded
+    c011 launch 01:39:16 data 8110 rec 8260 teardown 01:40:36 after 80s succeeded
+  manifest juniper-data context: ": "0.9.1"}, "juniper-config-tools": {"version": "0.1.0"}, "juniper-data": {"editable_source": "/home/pcalnon/Development/python/Juniper/juniper-data", "version
+
+== lmu-equities-l1-lookback-datasets-20261202T003343Z: registry rows 36; member basenames {'crossval_response.json': 36, 'equities_seq-6.0.0-0c732d7226389b53.meta.json': 1, 'equities_seq-6.0.0-0e40fb7c26f619f5.meta.json': 1, 'equities_seq-6.0.0-0f2f17f6c7e5a511.meta.json': 1, 'equities_seq-6.0.0-1315d90186be9ca8.meta.json': 1, 'equities_seq-6.0.0-18493eb213667b63.meta.json': 1, 'equities_seq-6.0.0-1b9fc9dd5b781177.meta.json': 1, 'equities_seq-6.0.0-2a557a29b4b559ad.meta.json': 1, 'equities_seq-6.0.0-2fcc5758eef30357.meta.json': 1, 'equities_seq-6.0.0-31011faad6914ddc.meta.json': 1, 'equities_seq-6.0.0-3324ad10bb0e625e.meta.json': 1, 'equities_seq-6.0.0-4ce20c596eeed38f.meta.json': 1, 'equities_seq-6.0.0-582f97f501302593.meta.json': 1, 'equities_seq-6.0.0-608eb38726d85584.meta.json': 1, 'equities_seq-6.0.0-621b70d03768cbba.meta.json': 1, 'equities_seq-6.0.0-799401d06f3c982a.meta.json': 1, 'equities_seq-6.0.0-7abf5cf45efaf95a.meta.json': 1, 'equities_seq-6.0.0-879dc3d3ef796693.meta.json': 1, 'equities_seq-6.0.0-8c6471c36600c2ff.meta.json': 1, 'equities_seq-6.0.0-8f8d287ca78993bd.meta.json': 1, 'equities_seq-6.0.0-9c442a96228a3447.meta.json': 1, 'equities_seq-6.0.0-ad5bad06a266f639.meta.json': 1, 'equities_seq-6.0.0-b6df7de66e5c735c.meta.json': 1, 'equities_seq-6.0.0-c72adcb113691780.meta.json': 1, 'equities_seq-6.0.0-c85e89d386add821.meta.json': 1, 'equities_seq-6.0.0-caa6b50a1e487e31.meta.json': 1, 'equities_seq-6.0.0-ce69b67f35387109.meta.json': 1, 'equities_seq-6.0.0-d5dc7d6decea2f92.meta.json': 1, 'equities_seq-6.0.0-e10f27a71e4b21c7.meta.json': 1, 'equities_seq-6.0.0-e125e7bb0fa4bf15.meta.json': 1, 'equities_seq-6.0.0-e55decb1c49867af.meta.json': 1, 'equities_seq-6.0.0-e880298b7c501f64.meta.json': 1, 'equities_seq-6.0.0-ecc44e819bc417aa.meta.json': 1, 'equities_seq-6.0.0-edc519de0e86a01c.meta.json': 1, 'equities_seq-6.0.0-f1a53e01aa84b51b.meta.json': 1, 'equities_seq-6.0.0-f4650a8ff8bf6f2c.meta.json': 1, 'equities_seq-6.0.0-fb93cabae2007e90.meta.json': 1, 'experiment.yaml': 36, 'manifest.json': 36, 'ports.json': 36, 'teardown.json': 36, 'train_response.json': 36}
+  runs 36; outcomes {'succeeded': 36}; launch seconds 33 (same-second groups 1); data ports [8110, 8111, 8112, 8113]; rec ports [8260, 8261, 8262, 8263]
+  port pairs shared by runs alive at once (inclusive bounds): 62 
+  manifest juniper-data context: ": "0.9.1"}, "juniper-config-tools": {"version": "0.1.0"}, "juniper-data": {"editable_source": "/home/pcalnon/Development/python/Juniper/juniper-data", "version
+
+== cell_id_mapping_base_move.json
+  type dict keys ['why', 'suites']
+  suites: dict len 4

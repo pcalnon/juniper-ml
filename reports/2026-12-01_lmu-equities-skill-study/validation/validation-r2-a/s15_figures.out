@@ -1,0 +1,4 @@
+s1_rff_knobs.png: exit 0; byte-identical to the committed figure: True; stderr tail: 
+s1_linear_knobs.png: exit 0; byte-identical to the committed figure: True; stderr tail: 
+s2_return_prototypes.png: exit 0; byte-identical to the committed figure: True; stderr tail: 
+s3_volatility_trends.png: exit 0; byte-identical to the committed figure: True; stderr tail: 
