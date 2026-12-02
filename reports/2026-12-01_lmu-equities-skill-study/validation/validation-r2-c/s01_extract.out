@@ -1,0 +1,32 @@
+start 2026-12-02T09:55:38Z
++ tar -xzmf ARCH -C tmp/validation-r2-c/lmu-archive
+tar exit 0
++ sha256sum ARCH
+6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403  /home/pcalnon/Development/python/Juniper/backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz
+sha256sum exit 0
++ find lmu-archive (counts)
+104
+tmp/validation-r2-c/lmu-archive
+tmp/validation-r2-c/lmu-archive/datasets
+tmp/validation-r2-c/lmu-archive/equities-cache
+tmp/validation-r2-c/lmu-archive/equities-cache/ohlcv
+tmp/validation-r2-c/lmu-archive/equities-cache/shares
++ top-level entries
+total 16
+drwxrwxr-x 4 pcalnon pcalnon 4096 Dec  2 03:55 .
+drwxrwxr-x 3 pcalnon pcalnon 4096 Dec  2 03:55 ..
+drwxrwxr-x 2 pcalnon pcalnon 4096 Dec  2 03:55 datasets
+drwxrwxr-x 4 pcalnon pcalnon 4096 Dec  2 03:55 equities-cache
++ tar listing (no extraction): member count and first lines
+104
+-rw-rw-r-- pcalnon/pcalnon 195242 2026-12-01 18:34 datasets/aapl_2015-2022_lb128__equities_seq-6.0.0-d5dc7d6decea2f92.npz
+-rw-rw-r-- pcalnon/pcalnon  89021 2026-12-01 18:34 datasets/aapl_2015-2022_lb16__equities_seq-6.0.0-caa6b50a1e487e31.npz
+-rw-rw-r-- pcalnon/pcalnon 314231 2026-12-01 18:34 datasets/aapl_2015-2022_lb256__equities_seq-6.0.0-608eb38726d85584.npz
+-rw-rw-r-- pcalnon/pcalnon 105503 2026-11-17 19:03 datasets/aapl_2015-2022_lb32__equities_seq-6.0.0-3324ad10bb0e625e.npz
+-rw-rw-r-- pcalnon/pcalnon 133161 2026-11-17 19:04 datasets/aapl_2015-2022_lb64__equities_seq-6.0.0-18493eb213667b63.npz
+-rw-rw-r-- pcalnon/pcalnon   11385 2026-12-01 18:44 equities-cache/shares/v2/0000858877.json
+-rw-rw-r-- pcalnon/pcalnon   11750 2026-12-01 18:34 equities-cache/shares/v2/0001018724.json
+-rw-rw-r-- pcalnon/pcalnon   11405 2026-12-01 18:34 equities-cache/shares/v2/0001045810.json
+-rw-rw-r-- pcalnon/pcalnon   11628 2026-12-01 18:43 equities-cache/shares/v2/0001341439.json
+-rw-rw-r-- pcalnon/pcalnon   13606 2026-12-01 18:34 equities-cache/shares/v2/0001652044.json
+end 2026-12-02T09:55:39Z

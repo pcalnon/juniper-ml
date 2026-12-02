@@ -1,0 +1,16 @@
+python 3.14.7
+numpy 2.5.3
+juniper-recurrence 0.8.1
+juniper-recurrence-model 0.6.0
+juniper-model-core 0.3.2
+juniper-data-client 0.6.0
+matplotlib 3.10.9
+PyYAML 6.0.3
+scipy 1.17.1
+juniper_recurrence /opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/juniper_recurrence
+juniper_recurrence_model /home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-model/juniper_recurrence_model
+juniper_model_core /opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/juniper_model_core
+juniper_data_client /home/pcalnon/Development/python/Juniper/juniper-data-client/juniper_data_client
+numpy blas: blas 3.9.0
+threadpoolctl not installed
+cpu_count 16

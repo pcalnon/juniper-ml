@@ -1,0 +1,14 @@
+start 10:18:57Z
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.111069 harness=-0.111069 c000-c66863a6 rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.069796 harness=-0.069796 c009-9da27951 rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.073836 harness=-0.073836 c035-552167b0 rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+parity: 3 cell(s) compared, 0 mismatch(es)
+L1 from the archive (2 threads) exit 0
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.070614 harness=-0.070614 c001-4aaec7fd rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+GCV: the intercept-only model (GCV 0.000152057) beats every grid point (best 0.000153256 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1e-06 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.314824 harness=-0.314824 c011-22e905af linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+parity: 2 cell(s) compared, 0 mismatch(es)
+C3 from the archive (2 threads) exit 0
+end 10:22:52Z

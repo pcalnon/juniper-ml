@@ -1,0 +1,6 @@
+--- comparisons (committed harness 28b8f6a3000d)
+null_reference_ticker_dev.json: byte-identical
+null_reference_ticker_confirm.json: byte-identical
+dm_lags.jsonl (dev then confirmation): byte-identical
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: committed 108, fresh 108, compared 108, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['fb82353a0a21']
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_confirm.jsonl.gz: committed 24, fresh 24, compared 24, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['fb82353a0a21']

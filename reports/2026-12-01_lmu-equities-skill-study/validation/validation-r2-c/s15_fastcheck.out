@@ -1,0 +1,252 @@
+start 2026-12-02T10:02:22Z
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.0s fast=0.5s aapl_2015-2022_lb64 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=23.1s fast=1.7s megacap5_2015-2022_lb32 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+GCV: the intercept-only model (GCV 0.000280188) beats every grid point (best 0.0002805 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243566) beats every grid point (best 0.00024371 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0002474) beats every grid point (best 0.000247436 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243568) beats every grid point (best 0.000243703 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000280188) beats every grid point (best 0.0002805 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243566) beats every grid point (best 0.00024371 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0002474) beats every grid point (best 0.000247436 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243568) beats every grid point (best 0.000243703 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.5s fast=0.6s aapl_2015-2022_lb64 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=24.1s fast=2.4s megacap5_2015-2022_lb32 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null}
+GCV: the intercept-only model (GCV 0.000280188) beats every grid point (best 0.000297622 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243566) beats every grid point (best 0.000253057 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000200302) beats every grid point (best 0.000205171 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0002474) beats every grid point (best 0.000250867 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243568) beats every grid point (best 0.000248385 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000280188) beats every grid point (best 0.000297622 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243566) beats every grid point (best 0.000253057 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000200302) beats every grid point (best 0.000205171 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0002474) beats every grid point (best 0.000250867 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243568) beats every grid point (best 0.000248385 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.7s fast=0.6s aapl_2015-2022_lb64 {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000337735) beats every grid point (best 0.0003408 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000297125) beats every grid point (best 0.000298182 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000362938) beats every grid point (best 0.000362972 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000343445) beats every grid point (best 0.000344163 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000337735) beats every grid point (best 0.0003408 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000297125) beats every grid point (best 0.000298182 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000362938) beats every grid point (best 0.000362972 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000343445) beats every grid point (best 0.000344163 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=23.8s fast=1.6s megacap5_2015-2022_lb32 {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.5s fast=0.4s aapl_2015-2022_lb64 {"d": 16, "readout": "linear", "ridge": 10.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=23.6s fast=1.3s megacap5_2015-2022_lb32 {"d": 16, "readout": "linear", "ridge": 10.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=2.4s fast=0.2s aapl_2015-2022_lb64 {"d": 8, "readout": "rff", "rff_features": 128, "rff_gamma": 0.05, "ridge": 1.0, "theta": 30.0}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=6.9s fast=0.8s megacap5_2015-2022_lb32 {"d": 8, "readout": "rff", "rff_features": 128, "rff_gamma": 0.05, "ridge": 1.0, "theta": 30.0}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.2s fast=0.5s aapl_2015-2022_lb64 {"d": 16, "proto": {"gamma_scale": 1.0}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=24.0s fast=1.8s megacap5_2015-2022_lb32 {"d": 16, "proto": {"gamma_scale": 1.0}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.6s fast=0.5s aapl_2015-2022_lb64 {"d": 16, "proto": {"gamma_scale": 0.5}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=23.0s fast=1.7s megacap5_2015-2022_lb32 {"d": 16, "proto": {"gamma_scale": 0.5}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.0s fast=0.5s aapl_2015-2022_lb64 {"d": 16, "proto": {"alignment": "current"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=22.7s fast=1.8s megacap5_2015-2022_lb32 {"d": 16, "proto": {"alignment": "current"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=16.5s fast=0.9s aapl_2015-2022_lb64 {"d": 16, "proto": {"theta_multipliers": [0.25, 1.0]}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=44.8s fast=3.0s megacap5_2015-2022_lb32 {"d": 16, "proto": {"theta_multipliers": [0.25, 1.0]}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=7.9s fast=0.5s aapl_2015-2022_lb64 {"d": 16, "proto": {"features": "logrel"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=23.8s fast=1.8s megacap5_2015-2022_lb32 {"d": 16, "proto": {"features": "logrel"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=5.0s fast=0.4s aapl_2015-2022_lb64 {"d": 16, "proto": {"alignment": "current", "features": "returns"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=13.8s fast=1.7s megacap5_2015-2022_lb32 {"d": 16, "proto": {"alignment": "current", "features": "returns"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.7s fast=0.7s aapl_2015-2022_lb64 {"d": 16, "proto": {"target": "abs"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=24.5s fast=1.8s megacap5_2015-2022_lb32 {"d": 16, "proto": {"target": "abs"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+fast-check: 0 difference(s)
+fast-check g00_fast_check exit 0  10:09:07Z
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=9.3s fast=0.7s aapl_2017-2024_lb64 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=9.0s fast=0.6s aapl_2017-2024_lb64 {"d": 16, "proto": {"null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.8s fast=0.7s aapl_2017-2024_lb64 {"d": 16, "proto": {"null_abstain": true, "std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000257229 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000421359) beats every grid point (best 0.000421772 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000383693) beats every grid point (best 0.000383971 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000257229 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000421359) beats every grid point (best 0.000421772 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000383693) beats every grid point (best 0.000383971 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.8s fast=0.8s aapl_2017-2024_lb64 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null}
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000257229 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000421359) beats every grid point (best 0.000421772 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000383693) beats every grid point (best 0.000383971 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000257229 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000421359) beats every grid point (best 0.000421772 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000383693) beats every grid point (best 0.000383971 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=9.0s fast=0.6s aapl_2017-2024_lb64 {"d": 16, "proto": {"null_abstain": true, "std_guard": 1e-08}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=5.0s fast=0.7s aapl_2017-2024_lb64 {"d": 8, "proto": {"std_guard": 1e-08}, "readout": "rff", "rff_features": 128, "rff_gamma": 0.05, "ridge": 1.0, "theta": 30.0}
+fast-check: 0 difference(s)
+fast-check g00b_fast_check_guard exit 0  10:10:02Z
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=17.8s fast=1.8s aapl_2017-2024_lb64 {"d": 16, "proto": {"const_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=17.6s fast=1.7s aapl_2017-2024_lb64 {"d": 16, "proto": {"const_guard": 1e-08, "null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000258872 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000258872 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=16.7s fast=1.5s aapl_2017-2024_lb64 {"d": 16, "proto": {"alignment": "current", "const_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=26.7s fast=3.7s aapl_2017-2024_lb64 {"d": 16, "proto": {"const_guard": 1e-08, "theta_multipliers": [0.25, 1.0]}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000257229 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000421359) beats every grid point (best 0.000421772 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000383693) beats every grid point (best 0.000383971 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000257229 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000421359) beats every grid point (best 0.000421772 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000383693) beats every grid point (best 0.000383971 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.6s fast=0.6s aapl_2017-2024_lb64 {"d": 16, "proto": {"const_guard": 1e-08}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null}
+fast-check: 0 difference(s)
+fast-check g00c_fast_check_const_guard exit 0  10:11:41Z
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.4s fast=0.1s aapl_2017-2024_lb64 {"d": 2, "proto": {"clamp": true}, "readout": "linear", "ridge": "gcv", "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.4s fast=0.1s aapl_2017-2024_lb64 {"d": 2, "proto": {"clamp": true, "const_guard": 1e-08, "null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.7s fast=0.1s aapl_2017-2024_lb64 {"d": 4, "proto": {"clamp": true}, "readout": "linear", "ridge": 0.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=8.2s fast=0.5s aapl_2017-2024_lb64 {"d": 16, "proto": {"clamp": true}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+fast-check: 0 difference(s)
+fast-check g00d_fast_check_clamp exit 0  10:11:52Z
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=1.2s fast=0.1s aapl_2015-2022_lb32 {"d": 8, "proto": {"features": "window_z"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=6.9s fast=0.6s sector5_2017-2024_lb32 {"d": 8, "proto": {"features": "window_z"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.1s fast=0.0s aapl_2015-2022_lb32 {"d": 8, "proto": {"features": "returns_min"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.7s fast=0.2s sector5_2017-2024_lb32 {"d": 8, "proto": {"features": "returns_min"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.3s fast=0.0s aapl_2015-2022_lb32 {"d": 8, "proto": {"alignment": "current", "features": "ret_range"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=1.7s fast=0.3s sector5_2017-2024_lb32 {"d": 8, "proto": {"alignment": "current", "features": "ret_range"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.1s fast=0.0s aapl_2015-2022_lb32 {"d": 8, "proto": {"features": "absret", "target": "abs"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.7s fast=0.2s sector5_2017-2024_lb32 {"d": 8, "proto": {"features": "absret", "target": "abs"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.8s fast=0.1s aapl_2015-2022_lb32 {"d": 8, "proto": {"alignment": "current", "features": "absret_range", "target": "abs"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=4.2s fast=0.7s sector5_2017-2024_lb32 {"d": 8, "proto": {"alignment": "current", "features": "absret_range", "target": "abs"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=2.9s fast=0.3s aapl_2015-2022_lb32 {"d": 8, "proto": {"features": "returns"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=11.1s fast=2.0s sector5_2017-2024_lb32 {"d": 8, "proto": {"features": "returns"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=3.9s fast=0.6s aapl_2015-2022_lb32 {"d": 8, "proto": {"alignment": "current", "features": "logrel"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=17.0s fast=3.2s sector5_2017-2024_lb32 {"d": 8, "proto": {"alignment": "current", "features": "logrel"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=0.4s fast=0.1s aapl_2015-2022_lb32 {"d": 8, "proto": {"feature_subset": [3]}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=2.7s fast=0.7s sector5_2017-2024_lb32 {"d": 8, "proto": {"feature_subset": [3]}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=2.6s fast=0.3s aapl_2015-2022_lb32 {"d": 8, "proto": {"feature_subset": [0, 1, 2, 3, 4, 5, 6, 12, 13]}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=11.3s fast=1.6s sector5_2017-2024_lb32 {"d": 8, "proto": {"feature_subset": [0, 1, 2, 3, 4, 5, 6, 12, 13]}, "readout": "linear", "ridge": 1000.0, "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=2.3s fast=0.3s aapl_2015-2022_lb32 {"d": 16, "proto": {"alignment": "current", "features": "ret_range", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": null}
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=7.3s fast=0.6s sector5_2017-2024_lb32 {"d": 16, "proto": {"alignment": "current", "features": "ret_range", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": null}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.000198452 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000248911 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000247384 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.000198452 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000248911 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000247384 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=4.7s fast=0.4s aapl_2015-2022_lb32 {"d": 16, "proto": {"const_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 21.0}
+GCV: the intercept-only model (GCV 8.08363e-05) beats every grid point (best 8.25726e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 8.08363e-05) beats every grid point (best 8.25726e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=29.6s fast=2.1s sector5_2017-2024_lb32 {"d": 16, "proto": {"const_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 21.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.000198452 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000248911 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000247384 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.000198452 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000248911 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000247384 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=4.8s fast=0.4s aapl_2015-2022_lb32 {"d": 16, "proto": {"null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": 21.0}
+GCV: the intercept-only model (GCV 8.08363e-05) beats every grid point (best 8.25726e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 8.08363e-05) beats every grid point (best 8.25726e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=25.3s fast=2.0s sector5_2017-2024_lb32 {"d": 16, "proto": {"null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": 21.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.000198452 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000248911 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000247384 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.000198452 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000248911 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000247384 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=4.8s fast=0.4s aapl_2015-2022_lb32 {"d": 16, "proto": {"clamp": true, "const_guard": 1e-08, "null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": 21.0}
+GCV: the intercept-only model (GCV 8.08363e-05) beats every grid point (best 8.25726e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 8.08363e-05) beats every grid point (best 8.25726e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=50.9s fast=6.9s sector5_2017-2024_lb32 {"d": 16, "proto": {"clamp": true, "const_guard": 1e-08, "null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": 21.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.000198452 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000248911 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000247384 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.000198452 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000248911 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000247384 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=10.9s fast=1.2s aapl_2015-2022_lb32 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 21.0}
+GCV: the intercept-only model (GCV 8.08363e-05) beats every grid point (best 8.25726e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 8.08363e-05) beats every grid point (best 8.25726e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+IDENTICAL r2=True pred=True diag=True train=True max|dp|=0.0e+00 slow=37.2s fast=2.6s sector5_2017-2024_lb32 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 21.0}
+fast-check: 0 difference(s)
+fast-check g00e_fast_check_coverage exit 0  10:16:28Z
+fresh 67 records, identical 67; committed 67 records, identical 67
+records equal in order, except slow_s/fast_s: True
+max_abs_pred_diff fresh max: 0.0
+end 2026-12-02T10:16:28Z
