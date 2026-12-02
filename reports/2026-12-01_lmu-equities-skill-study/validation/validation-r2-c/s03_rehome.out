@@ -1,0 +1,26 @@
++ rehome registry datasets.json
+36 dataset path(s) re-pointed into tmp/validation-r2-c/lmu-archive -> tmp/validation-r2-c/datasets.rehomed.json
+exit 0
++ rehome registry datasets_confirmation.json
+8 dataset path(s) re-pointed into tmp/validation-r2-c/lmu-archive -> tmp/validation-r2-c/datasets_confirmation.rehomed.json
+exit 0
++ suite lmu-equities-l1-lookback-datasets-20261202T003343Z
+tar exit 0
+36 row(s) re-pointed into tmp/validation-r2-c/lmu-cells/lmu-equities-l1-lookback-datasets-20261202T003343Z/cells -> tmp/validation-r2-c/lmu-cells/lmu-equities-l1-lookback-datasets-20261202T003343Z/registry.jsonl
+rehome exit 0
++ suite lmu-equities-c3-confirmation-2019-2026-20261202T013704Z
+tar exit 0
+12 row(s) re-pointed into tmp/validation-r2-c/lmu-cells/lmu-equities-c3-confirmation-2019-2026-20261202T013704Z/cells -> tmp/validation-r2-c/lmu-cells/lmu-equities-c3-confirmation-2019-2026-20261202T013704Z/registry.jsonl
+rehome exit 0
++ suite lmu-equities-c1-confirmation-2015-2022-20261202T014235Z
+tar exit 0
+12 row(s) re-pointed into tmp/validation-r2-c/lmu-cells/lmu-equities-c1-confirmation-2015-2022-20261202T014235Z/cells -> tmp/validation-r2-c/lmu-cells/lmu-equities-c1-confirmation-2015-2022-20261202T014235Z/registry.jsonl
+rehome exit 0
++ suite lmu-equities-c0-confirmation-mint-20261202T004245Z
+tar exit 0
+9 row(s) re-pointed into tmp/validation-r2-c/lmu-cells/lmu-equities-c0-confirmation-mint-20261202T004245Z/cells -> tmp/validation-r2-c/lmu-cells/lmu-equities-c0-confirmation-mint-20261202T004245Z/registry.jsonl
+rehome exit 0
++ suite lmu-equities-c1-confirmation-2015-2022-20261202T013550Z
+tar exit 0
+12 row(s) re-pointed into tmp/validation-r2-c/lmu-cells/lmu-equities-c1-confirmation-2015-2022-20261202T013550Z/cells -> tmp/validation-r2-c/lmu-cells/lmu-equities-c1-confirmation-2015-2022-20261202T013550Z/registry.jsonl
+rehome exit 0

@@ -1,0 +1,1682 @@
+{
+  "cells": [
+    {
+      "cell_id": "c000-c66863a6",
+      "checksum": "0defe2bffaf6edd373ebef4b2007b1952b9187daf1a14a421bb30ed87875174e",
+      "cv_r2": -0.11106887203434597,
+      "cv_r2_std": 0.06915211862555878,
+      "dataset_id": "equities_seq-6.0.0-edc519de0e86a01c",
+      "fold_r2": [
+        -0.13838765158505573,
+        -0.16584930030552347,
+        -0.02824858944127895,
+        -0.029871432093697026,
+        -0.19298738674617466
+      ],
+      "lookback": 8,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003345Z-bb47",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c001-1f7cb23e",
+      "checksum": "6dcad0fac085c16e24109cda2b24def14d1bf9c02b51d73574b4f5f3b0c825f4",
+      "cv_r2": -0.1074667705354567,
+      "cv_r2_std": 0.06387299147558526,
+      "dataset_id": "equities_seq-6.0.0-caa6b50a1e487e31",
+      "fold_r2": [
+        -0.18309188889584127,
+        -0.11620134218631062,
+        -0.009115688349852658,
+        -0.06530695301181977,
+        -0.1636179802334592
+      ],
+      "lookback": 16,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003345Z-9b13",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c002-8548866a",
+      "checksum": "5b0bdc8859ec5464391eb2249beb17ce9aab034ae1a6078d45ecd44a1ac2e2c5",
+      "cv_r2": -0.13668744992481038,
+      "cv_r2_std": 0.07835317707104188,
+      "dataset_id": "equities_seq-6.0.0-3324ad10bb0e625e",
+      "fold_r2": [
+        -0.18872968073364915,
+        -0.22957082691457953,
+        -0.054236676286200325,
+        -0.03261218639194996,
+        -0.17828787929767298
+      ],
+      "lookback": 32,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003345Z-a2ad",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c003-db739b67",
+      "checksum": "c02004e1708e489aea48aa0a985b2eb797ee190d340080ea547dcf363bfed261",
+      "cv_r2": -0.11049596534390652,
+      "cv_r2_std": 0.04142671229957874,
+      "dataset_id": "equities_seq-6.0.0-18493eb213667b63",
+      "fold_r2": [
+        -0.18793501594222306,
+        -0.09062533131969253,
+        -0.10092856805743589,
+        -0.06475114853126485,
+        -0.10823976286891623
+      ],
+      "lookback": 64,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003345Z-45bc",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c004-6ce03bd7",
+      "checksum": "51e650d5c9df927312f65bfe6889a35f7116461f2522f0ca1fd056e7207efa97",
+      "cv_r2": -0.23129722656996385,
+      "cv_r2_std": 0.2458141086326788,
+      "dataset_id": "equities_seq-6.0.0-d5dc7d6decea2f92",
+      "fold_r2": [
+        -0.7185287766745452,
+        -0.1077608231803926,
+        -0.153042404804683,
+        -0.052485881297713144,
+        -0.12466824689248535
+      ],
+      "lookback": 128,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003407Z-591d",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c005-c22bcd2c",
+      "checksum": "53fbda733e0997dc8927d1f3d29e67e46bbe16050496d4b9e1c0dcad24baae19",
+      "cv_r2": -0.03534240432173805,
+      "cv_r2_std": 0.028393090431456186,
+      "dataset_id": "equities_seq-6.0.0-608eb38726d85584",
+      "fold_r2": [
+        -0.07845549748205038,
+        -0.03587906973964361,
+        0.0008524578032426122,
+        -0.027887507868500805
+      ],
+      "lookback": 256,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 4,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003409Z-304f",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c006-340583f8",
+      "checksum": "59dc99d0e01fc98c724a4b1e694be94245d126db1d85a233552692cf5d5b06e0",
+      "cv_r2": -0.054506561092940053,
+      "cv_r2_std": 0.021726289941950153,
+      "dataset_id": "equities_seq-6.0.0-f1a53e01aa84b51b",
+      "fold_r2": [
+        -0.07446537340042303,
+        -0.06704211413354377,
+        -0.04631441851951745,
+        -0.015501642912051583,
+        -0.06920925649916443
+      ],
+      "lookback": 8,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003412Z-bc09",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c007-df4035f1",
+      "checksum": "30ace4993e8de90d632dab187f1e4e49f815207dabda47d656d21a9b9ee625b8",
+      "cv_r2": -0.05735591823737329,
+      "cv_r2_std": 0.036700162768358496,
+      "dataset_id": "equities_seq-6.0.0-e10f27a71e4b21c7",
+      "fold_r2": [
+        -0.12849772395819303,
+        -0.02515103181948275,
+        -0.03569531333376874,
+        -0.051699470388882895,
+        -0.04573605168653905
+      ],
+      "lookback": 16,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003421Z-e530",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c008-a63e07bc",
+      "checksum": "c22051f716e1c12a6aeecdd34bbd8b6d071d317497e6bf74de80df05547f8f05",
+      "cv_r2": -0.0793434343659852,
+      "cv_r2_std": 0.03900084532818718,
+      "dataset_id": "equities_seq-6.0.0-621b70d03768cbba",
+      "fold_r2": [
+        -0.12154019872814081,
+        -0.1132111836027967,
+        -0.0473176192793241,
+        -0.020701810431235534,
+        -0.09394635978842891
+      ],
+      "lookback": 32,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003437Z-6bd5",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c009-9da27951",
+      "checksum": "a3bd17ab9b1d538bf554cfedb9f535e82a0de76f8087ad80172d4e66ed04c09a",
+      "cv_r2": -0.0697955786279417,
+      "cv_r2_std": 0.029769019709863273,
+      "dataset_id": "equities_seq-6.0.0-9c442a96228a3447",
+      "fold_r2": [
+        -0.10979200480235463,
+        -0.09277582828167752,
+        -0.06692868213590031,
+        -0.05536686587786788,
+        -0.024114512041908176
+      ],
+      "lookback": 64,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003444Z-f498",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c010-869e584a",
+      "checksum": "da9248ac916cab6aacb7c3d22196f8db1af37bafaaa86dff99d3ed5d4aa99bc8",
+      "cv_r2": -0.06512610614138352,
+      "cv_r2_std": 0.005704726376940831,
+      "dataset_id": "equities_seq-6.0.0-0f2f17f6c7e5a511",
+      "fold_r2": [
+        -0.06630064399804803,
+        -0.06796439676606902,
+        -0.06273877839593145,
+        -0.05576164184444643,
+        -0.07286506970242268
+      ],
+      "lookback": 128,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003457Z-0a30",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c011-5a7e5c8e",
+      "checksum": "9f3753eeccb8c5011c4022fe9edf54fef050902a795a394a0242a198ae7dc4ce",
+      "cv_r2": -0.06367720636576935,
+      "cv_r2_std": 0.02838890264662634,
+      "dataset_id": "equities_seq-6.0.0-e880298b7c501f64",
+      "fold_r2": [
+        -0.07387160808582194,
+        -0.04646082056730094,
+        -0.029780075775471815,
+        -0.10459632103448269
+      ],
+      "lookback": 256,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 4,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003506Z-1fb0",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c012-07bc93ee",
+      "checksum": "cf8dd1b2111e21ce6d359bb1815abc806203035e6e31a680296894066530279c",
+      "cv_r2": -0.08221437947630754,
+      "cv_r2_std": 0.07701461468668594,
+      "dataset_id": "equities_seq-6.0.0-799401d06f3c982a",
+      "fold_r2": [
+        -0.2233810124628426,
+        -0.07136290612351415,
+        -0.01458869279816688,
+        -0.011676128703432154,
+        -0.09006315729358194
+      ],
+      "lookback": 8,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003615Z-3d5a",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c013-9cc5f4a5",
+      "checksum": "252dbf0c13c600e56bcaf36aac0c29641638d9a0fd9bc4ecf2e33ca652ac87a4",
+      "cv_r2": -0.09355388255676282,
+      "cv_r2_std": 0.08759600880614533,
+      "dataset_id": "equities_seq-6.0.0-1315d90186be9ca8",
+      "fold_r2": [
+        -0.26234121273476285,
+        -0.08916196578603719,
+        -0.031494442593930305,
+        -0.022775283740804175,
+        -0.0619965079282796
+      ],
+      "lookback": 16,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003713Z-6468",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c014-e417f7b1",
+      "checksum": "5dfbac7d9160b52df0dbcabe94be163533d826d18f4b786507956a67aaa37d27",
+      "cv_r2": -0.06085914944410642,
+      "cv_r2_std": 0.04157449229319829,
+      "dataset_id": "equities_seq-6.0.0-4ce20c596eeed38f",
+      "fold_r2": [
+        -0.13713931744184382,
+        -0.07377546203461693,
+        -0.03153805160840761,
+        -0.032411320194750015,
+        -0.029431595940913713
+      ],
+      "lookback": 32,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003758Z-7954",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c015-7be2dc68",
+      "checksum": "2edbc1b777935f9212d3f662e74ca4d7a99b59f3c35f94145aa2c0dd4e7961bb",
+      "cv_r2": -0.08466978882343375,
+      "cv_r2_std": 0.07296292268832658,
+      "dataset_id": "equities_seq-6.0.0-0e40fb7c26f619f5",
+      "fold_r2": [
+        -0.2225052531998537,
+        -0.0937929746992534,
+        -0.03303554871087089,
+        -0.024228179630455315,
+        -0.04978698787673541
+      ],
+      "lookback": 64,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003804Z-cec8",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c016-99f2dbc8",
+      "checksum": "28599cc9aa7fe4ed73eea6e2e132d1e1d2e7c3803a808d5a1fc736a32e9ae7ff",
+      "cv_r2": -0.08783007720059163,
+      "cv_r2_std": 0.048428081292311714,
+      "dataset_id": "equities_seq-6.0.0-e55decb1c49867af",
+      "fold_r2": [
+        -0.15849618702421364,
+        -0.12924193399007478,
+        -0.07333444516664955,
+        -0.03421838250762432,
+        -0.0438594373143959
+      ],
+      "lookback": 128,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T003934Z-ca86",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c017-696f1fd4",
+      "checksum": "2ab175aaf4d026e1ef63110978d480bc7d21e8570c082c8918bd60923667010c",
+      "cv_r2": -0.05308441871693853,
+      "cv_r2_std": 0.017990225586684214,
+      "dataset_id": "equities_seq-6.0.0-8f8d287ca78993bd",
+      "fold_r2": [
+        -0.059905630757591366,
+        -0.06142123539409039,
+        -0.022443764094144836,
+        -0.06856704462192753
+      ],
+      "lookback": 256,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 4,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004005Z-cb21",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2015-2022"
+    },
+    {
+      "cell_id": "c018-85a0d3f0",
+      "checksum": "96028354f46fb9e548384f1a10b0ec8ad331dcba36d9913c3db9a0970f42748d",
+      "cv_r2": -0.07176681701118315,
+      "cv_r2_std": 0.07368879804143784,
+      "dataset_id": "equities_seq-6.0.0-31011faad6914ddc",
+      "fold_r2": [
+        -0.0029726300430283903,
+        -0.06996099815509726,
+        -0.03182176769528566,
+        -0.21279650774792613,
+        -0.04128218141457829
+      ],
+      "lookback": 8,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004123Z-c0ed",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c019-e013d615",
+      "checksum": "ee128b52d4e9b92445f3cc1aaaa2fabb70793cb5840f7254a3eb92ae5574e934",
+      "cv_r2": -0.1043272828472935,
+      "cv_r2_std": 0.08725538288840198,
+      "dataset_id": "equities_seq-6.0.0-b6df7de66e5c735c",
+      "fold_r2": [
+        -0.017320255535896445,
+        -0.0883192241154045,
+        -0.10615777171807772,
+        -0.2669876777569218,
+        -0.04285148511016712
+      ],
+      "lookback": 16,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004154Z-5e1d",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c020-d66774a8",
+      "checksum": "8a915ec512afc01c797eb110450f9150596f0cab0820950bfce8fb6ae5e03e07",
+      "cv_r2": -0.06287609777713979,
+      "cv_r2_std": 0.05426164981140936,
+      "dataset_id": "equities_seq-6.0.0-ad5bad06a266f639",
+      "fold_r2": [
+        -0.00784416973936053,
+        -0.05954231915119501,
+        -0.09119285326751436,
+        -0.15011102151014288,
+        -0.0056901252174861305
+      ],
+      "lookback": 32,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004220Z-170d",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c021-7cade6b1",
+      "checksum": "7a02fd12ebe7e7e53a10f693a0be9d8fb329522772e89e3783c6e38456746af9",
+      "cv_r2": -0.2601064201378075,
+      "cv_r2_std": 0.3594371976559217,
+      "dataset_id": "equities_seq-6.0.0-ce69b67f35387109",
+      "fold_r2": [
+        -0.03818098441114448,
+        -0.12077229237001874,
+        -0.05141753532006765,
+        -0.9759744418805136,
+        -0.11418684670729284
+      ],
+      "lookback": 64,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004225Z-6aaa",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c022-7ec4a5af",
+      "checksum": "c2ddc92301567e4e5ea892cf1fd75530d0acf62a6e08ff7661d3013586a42a29",
+      "cv_r2": -0.09713620447276505,
+      "cv_r2_std": 0.10997615406277585,
+      "dataset_id": "equities_seq-6.0.0-582f97f501302593",
+      "fold_r2": [
+        -0.021799926021094373,
+        -0.053552583570438905,
+        -0.05600078676241571,
+        -0.3157237969681921,
+        -0.03860392904168419
+      ],
+      "lookback": 128,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004302Z-2db5",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c023-21b0011d",
+      "checksum": "f1b33bc3ca0b67000de27707a39e919d96e38e2f4250643648f1e48eaae70ec4",
+      "cv_r2": -0.12018764132701559,
+      "cv_r2_std": 0.10282566279330338,
+      "dataset_id": "equities_seq-6.0.0-ecc44e819bc417aa",
+      "fold_r2": [
+        -0.015880778925918992,
+        -0.09415732080572026,
+        -0.2908101989513041,
+        -0.07990226662511901
+      ],
+      "lookback": 256,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 4,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004325Z-4358",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "aapl",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c024-ae3f28f9",
+      "checksum": "770a608e5b0418a579beeffecb4a63e2369a6ab712a5b6daa59a53b02462777c",
+      "cv_r2": -0.05473696593535191,
+      "cv_r2_std": 0.02850228453362438,
+      "dataset_id": "equities_seq-6.0.0-1b9fc9dd5b781177",
+      "fold_r2": [
+        -0.038991167704923946,
+        -0.10856004775102734,
+        -0.034988035701583264,
+        -0.058971712844393176,
+        -0.032173865674831825
+      ],
+      "lookback": 8,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004423Z-382a",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c025-85fbd685",
+      "checksum": "d4fe9218ce4cdee8b43158e9eb4bdf908bf2736de45b897a2fce32eb19b01033",
+      "cv_r2": -0.07858627460964299,
+      "cv_r2_std": 0.03025570057866707,
+      "dataset_id": "equities_seq-6.0.0-879dc3d3ef796693",
+      "fold_r2": [
+        -0.06858739261169489,
+        -0.1226690862801616,
+        -0.033341948746653305,
+        -0.09873422677304222,
+        -0.06959871863666289
+      ],
+      "lookback": 16,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004501Z-d75f",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c026-a26d2c0d",
+      "checksum": "c42a2fb5a4363632f5eb8aa868609ec1226a13aafb8b5f733fea193182f26517",
+      "cv_r2": -0.06829579042618059,
+      "cv_r2_std": 0.02933848687130002,
+      "dataset_id": "equities_seq-6.0.0-8c6471c36600c2ff",
+      "fold_r2": [
+        -0.048402410632294,
+        -0.053361019932885334,
+        -0.09081820547943531,
+        -0.11383117567801082,
+        -0.03506614040827749
+      ],
+      "lookback": 32,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004512Z-1f16",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c027-9e380517",
+      "checksum": "0062cc36744456b27444d1d54efa43795a249e0a54a4326bcb1190777a12b3f2",
+      "cv_r2": -0.07876339102488691,
+      "cv_r2_std": 0.04712382877273364,
+      "dataset_id": "equities_seq-6.0.0-e125e7bb0fa4bf15",
+      "fold_r2": [
+        -0.04428733773864857,
+        -0.1442541189935047,
+        -0.02229134403860722,
+        -0.12399216562151882,
+        -0.058991988732155276
+      ],
+      "lookback": 64,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004514Z-da15",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c028-ed616ea6",
+      "checksum": "a17e917f51f775d6563453d0a6cdbbe78ac8b2dc957a34f3d34a1b820da5efc3",
+      "cv_r2": -0.09869690406713208,
+      "cv_r2_std": 0.037737260452441426,
+      "dataset_id": "equities_seq-6.0.0-7abf5cf45efaf95a",
+      "fold_r2": [
+        -0.08304666165858698,
+        -0.07879594167088033,
+        -0.09984523851211624,
+        -0.17014973703566305,
+        -0.06164694145841376
+      ],
+      "lookback": 128,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004623Z-8380",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c029-274bcc12",
+      "checksum": "95bc2c46029dc7a4aae912b560566feaaee13518f39a4ec4e4a341338ba75972",
+      "cv_r2": -0.0889282512294211,
+      "cv_r2_std": 0.03428172179345208,
+      "dataset_id": "equities_seq-6.0.0-2a557a29b4b559ad",
+      "fold_r2": [
+        -0.031992317704718776,
+        -0.11029193381318958,
+        -0.12031852713501023,
+        -0.09311022626476584
+      ],
+      "lookback": 256,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 4,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004706Z-5a84",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "megacap5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c030-42c35734",
+      "checksum": "27c909d242e85646dd2278cbce5276d589f27d35b086805db68de2a2adf992dc",
+      "cv_r2": -0.04186644444584746,
+      "cv_r2_std": 0.02529265457027263,
+      "dataset_id": "equities_seq-6.0.0-fb93cabae2007e90",
+      "fold_r2": [
+        -0.033498198629916986,
+        -0.04817066838927886,
+        -0.009859691616674437,
+        -0.08614132543585629,
+        -0.03166233815751074
+      ],
+      "lookback": 8,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004738Z-d59c",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c031-685638fc",
+      "checksum": "6e8698231c2e021758a056fbcf0864a1383bc35832bde856907b3e185f0a33af",
+      "cv_r2": -0.058327443392698665,
+      "cv_r2_std": 0.045019440507616866,
+      "dataset_id": "equities_seq-6.0.0-f4650a8ff8bf6f2c",
+      "fold_r2": [
+        -0.042859306214748205,
+        -0.05837998450745574,
+        -0.003340544782779009,
+        -0.14039376003963389,
+        -0.04666362141887648
+      ],
+      "lookback": 16,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004830Z-80bc",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c032-85737ff5",
+      "checksum": "b3b878d7e5768d06f21783163a92b3622fe9688c8bd15eafbdb31b78298c6fb7",
+      "cv_r2": -0.055741517424474286,
+      "cv_r2_std": 0.028776664323058303,
+      "dataset_id": "equities_seq-6.0.0-c72adcb113691780",
+      "fold_r2": [
+        -0.03174265529648701,
+        -0.025685048716533876,
+        -0.04478305121169446,
+        -0.10287135115518176,
+        -0.07362548074247433
+      ],
+      "lookback": 32,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004833Z-f893",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c033-7b2e8851",
+      "checksum": "6d6e9171a95db382bee00b89a7ecdba66af574024d7a04c98b7bb04589b06585",
+      "cv_r2": -0.06956522740552576,
+      "cv_r2_std": 0.058417664900781575,
+      "dataset_id": "equities_seq-6.0.0-2fcc5758eef30357",
+      "fold_r2": [
+        -0.07242776654257654,
+        -0.0033253771875978444,
+        -0.05337344634893415,
+        -0.17731819257283954,
+        -0.04138135437568069
+      ],
+      "lookback": 64,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004917Z-de0f",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c034-bd72cf37",
+      "checksum": "c4eb44c56cc64643fb2df0724658f9d20865565f77a842e717b08d2917fe1ddc",
+      "cv_r2": -0.07411643430559418,
+      "cv_r2_std": 0.021173797318535543,
+      "dataset_id": "equities_seq-6.0.0-c85e89d386add821",
+      "fold_r2": [
+        -0.08483530540632733,
+        -0.04551192559805006,
+        -0.06596428275583155,
+        -0.10838498230913274,
+        -0.06588567545862922
+      ],
+      "lookback": 128,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 5,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T004939Z-b924",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2017-2024"
+    },
+    {
+      "cell_id": "c035-552167b0",
+      "checksum": "ecd42da8a6bb16c029e2a14c485ceb287d93f0385c379dce8b2ccd42202bb17d",
+      "cv_r2": -0.07383610529141932,
+      "cv_r2_std": 0.030452963255772455,
+      "dataset_id": "equities_seq-6.0.0-0c732d7226389b53",
+      "fold_r2": [
+        -0.03240679944651448,
+        -0.06868076682577096,
+        -0.11812250332506302,
+        -0.07613435156832882
+      ],
+      "lookback": 256,
+      "model": {
+        "d": 16,
+        "readout": "rff",
+        "rff_features": 256,
+        "rff_gamma": "median",
+        "ridge": 1.0,
+        "theta": null
+      },
+      "n_folds": 4,
+      "protocol": {
+        "embargo": null,
+        "embargo_days": null,
+        "min_train": null,
+        "n_folds": 5,
+        "scheme": "expanding"
+      },
+      "run": "/home/pcalnon/.local/state/juniper-experiments/20261202T005015Z-501e",
+      "thread_env": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      },
+      "universe": "sector5",
+      "window": "2017-2024"
+    }
+  ],
+  "duplicates": [
+    {
+      "cell_id": "c002-8548866a",
+      "dataset_id": "equities_seq-6.0.0-3324ad10bb0e625e",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 3.3306690738754696e-15,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c000-c618ebb2/20261118T010318Z-044c",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c003-db739b67",
+      "dataset_id": "equities_seq-6.0.0-18493eb213667b63",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 8.881784197001252e-16,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c003-2d4bb0cb/20261118T010410Z-8d34",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c008-a63e07bc",
+      "dataset_id": "equities_seq-6.0.0-621b70d03768cbba",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 6.661338147750939e-16,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c012-7bddcff7/20261118T010707Z-328a",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c009-9da27951",
+      "dataset_id": "equities_seq-6.0.0-9c442a96228a3447",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 1.1102230246251565e-15,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c015-fbb20281/20261118T010910Z-48d6",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c014-e417f7b1",
+      "dataset_id": "equities_seq-6.0.0-4ce20c596eeed38f",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 6.661338147750939e-16,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c024-51ad7de2/20261118T011810Z-2ac3",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c015-7be2dc68",
+      "dataset_id": "equities_seq-6.0.0-0e40fb7c26f619f5",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 6.661338147750939e-16,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c027-bc4e37e8/20261118T012018Z-0b07",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c020-d66774a8",
+      "dataset_id": "equities_seq-6.0.0-ad5bad06a266f639",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 1.1102230246251565e-15,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c006-de3a4323/20261118T010514Z-48a7",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c021-7cade6b1",
+      "dataset_id": "equities_seq-6.0.0-ce69b67f35387109",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 1.5543122344752192e-15,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c009-817c397b/20261118T010603Z-3774",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c026-a26d2c0d",
+      "dataset_id": "equities_seq-6.0.0-8c6471c36600c2ff",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 1.5543122344752192e-15,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c018-2a1900e0/20261118T011235Z-d99f",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c027-9e380517",
+      "dataset_id": "equities_seq-6.0.0-e125e7bb0fa4bf15",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 8.881784197001252e-16,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c021-7b0cba35/20261118T011442Z-4651",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c032-85737ff5",
+      "dataset_id": "equities_seq-6.0.0-c72adcb113691780",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 8.881784197001252e-16,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c030-4cac6e49/20261118T012347Z-4231",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    },
+    {
+      "cell_id": "c033-7b2e8851",
+      "dataset_id": "equities_seq-6.0.0-2fcc5758eef30357",
+      "exact": false,
+      "fold_counts_equal": true,
+      "max_abs_fold_r2_diff": 1.5543122344752192e-15,
+      "stored_run": "/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c033-0fab5dbd/20261118T012554Z-a01a",
+      "stored_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null,
+        "OPENBLAS_NUM_THREADS": null
+      },
+      "this_threads": {
+        "CASCOR_NUM_PROCESSES": null,
+        "MKL_NUM_THREADS": "2",
+        "OMP_NUM_THREADS": "2",
+        "OPENBLAS_NUM_THREADS": "2"
+      }
+    }
+  ],
+  "harness_comparison": [],
+  "suite": "/home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-l1-lookback-datasets-20261202T003343Z"
+}

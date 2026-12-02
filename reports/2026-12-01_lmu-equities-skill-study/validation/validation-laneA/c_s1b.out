@@ -1,0 +1,47 @@
+aapl_2015-2022_lb32 n_train [227, 486, 745, 1004, 1263] n_eval [259, 259, 259, 259, 259] pooled n 1295 n_dates 1295
+aapl_2015-2022_lb64 n_train [189, 442, 695, 948, 1201] n_eval [253, 253, 253, 253, 253] pooled n 1265 n_dates 1265
+aapl_2017-2024_lb32 n_train [226, 484, 742, 1000, 1258] n_eval [258, 258, 258, 258, 258] pooled n 1290 n_dates 1290
+aapl_2017-2024_lb64 n_train [189, 442, 695, 948, 1201] n_eval [253, 253, 253, 253, 253] pooled n 1265 n_dates 1265
+megacap5_2015-2022_lb32 n_train [1135, 2430, 3725, 5020, 6315] n_eval [1295, 1295, 1295, 1295, 1295] pooled n 6475 n_dates 1295
+megacap5_2015-2022_lb64 n_train [948, 2216, 3484, 4752, 6020] n_eval [1268, 1268, 1268, 1268, 1268] pooled n 6340 n_dates 1269
+megacap5_2017-2024_lb32 n_train [1132, 2424, 3716, 5008, 6300] n_eval [1292, 1292, 1292, 1292, 1292] pooled n 6460 n_dates 1293
+megacap5_2017-2024_lb64 n_train [945, 2210, 3475, 4740, 6005] n_eval [1265, 1265, 1265, 1265, 1265] pooled n 6325 n_dates 1265
+sector5_2015-2022_lb32 n_train [1135, 2430, 3725, 5020, 6315] n_eval [1295, 1295, 1295, 1295, 1295] pooled n 6475 n_dates 1295
+sector5_2015-2022_lb64 n_train [948, 2216, 3484, 4752, 6020] n_eval [1268, 1268, 1268, 1268, 1268] pooled n 6340 n_dates 1269
+sector5_2017-2024_lb32 n_train [1132, 2424, 3716, 5008, 6300] n_eval [1292, 1292, 1292, 1292, 1292] pooled n 6460 n_dates 1293
+sector5_2017-2024_lb64 n_train [945, 2210, 3475, 4740, 6005] n_eval [1265, 1265, 1265, 1265, 1265] pooled n 6325 n_dates 1265
+
+-- rff-features-r1 per universe
+aapl {16: -0.0604, 32: -0.1172, 64: -0.137, 128: -0.146, 256: -0.1425, 512: -0.1212, 1024: -0.0918, 2048: -0.0917} worst(peak) at 128
+megacap5 {16: -0.0155, 32: -0.0254, 64: -0.0428, 128: -0.0627, 256: -0.074, 512: -0.0775, 1024: -0.0627, 2048: -0.0541} worst(peak) at 512
+sector5 {16: -0.0226, 32: -0.0318, 64: -0.0424, 128: -0.0553, 256: -0.0677, 512: -0.0659, 1024: -0.067, 2048: -0.0583} worst(peak) at 256
+
+-- hit vs hitB per dataset
+rff-ridge 10000.0 hit==hitB exactly in 10 of 12
+rff-ridge 30000.0 hit==hitB exactly in 12 of 12
+rff-ridge 100000.0 hit==hitB exactly in 12 of 12
+linear-ridge 1000000.0 hit==hitB exactly in 7 of 12
+
+-- cells with pooled r2os > 0 (S1)
+rff-ridge {'ridge': 10000.0} aapl_2015-2022_lb64 r2os=+0.000002 dm=+0.015 cv=-0.00812
+rff-ridge {'ridge': 30000.0} aapl_2015-2022_lb32 r2os=+0.000001 dm=+0.020 cv=-0.01136
+rff-ridge {'ridge': 30000.0} aapl_2015-2022_lb64 r2os=+0.000001 dm=+0.031 cv=-0.00816
+rff-ridge {'ridge': 100000.0} aapl_2015-2022_lb32 r2os=+0.000000 dm=+0.031 cv=-0.01137
+rff-ridge {'ridge': 100000.0} aapl_2015-2022_lb64 r2os=+0.000000 dm=+0.037 cv=-0.00817
+linear-ridge {'ridge': 30000.0} megacap5_2017-2024_lb32 r2os=+0.000355 dm=+0.135 cv=-0.00293
+linear-ridge {'ridge': 30000.0} sector5_2015-2022_lb32 r2os=+0.000002 dm=+0.001 cv=-0.00556
+linear-ridge {'ridge': 100000.0} megacap5_2017-2024_lb32 r2os=+0.001253 dm=+0.999 cv=-0.00208
+linear-ridge {'ridge': 100000.0} sector5_2017-2024_lb32 r2os=+0.000076 dm=+0.127 cv=-0.00243
+linear-ridge {'ridge': 1000000.0} megacap5_2017-2024_lb32 r2os=+0.000330 dm=+1.596 cv=-0.00277
+linear-ridge {'ridge': 1000000.0} megacap5_2017-2024_lb64 r2os=+0.000190 dm=+0.947 cv=-0.00222
+linear-ridge {'ridge': 1000000.0} sector5_2017-2024_lb32 r2os=+0.000020 dm=+0.201 cv=-0.00216
+rff-features-r100 {'rff_features': 16} aapl_2015-2022_lb64 r2os=+0.001503 dm=+0.855 cv=-0.00423
+rff-features-r100 {'rff_features': 32} aapl_2015-2022_lb64 r2os=+0.000148 dm=+0.080 cv=-0.00684
+rff-features-r100 {'rff_features': 64} aapl_2015-2022_lb64 r2os=+0.000142 dm=+0.065 cv=-0.00682
+rff-features-r100 {'rff_features': 64} sector5_2015-2022_lb32 r2os=+0.000129 dm=+0.098 cv=-0.00444
+rff-gamma-r100 {'proto.gamma_scale': 2.0} aapl_2015-2022_lb64 r2os=+0.000047 dm=+0.025 cv=-0.00676
+rff-gamma-r100 {'proto.gamma_scale': 4.0} aapl_2015-2022_lb64 r2os=+0.001338 dm=+0.922 cv=-0.00574
+
+baseline aapl_2015-2022_lb64 cv_r2 -0.11049596534390563
+
+-- data-driven theta per dataset {'aapl_2015-2022_lb32': [44.0], 'aapl_2015-2022_lb64': [91.0], 'aapl_2017-2024_lb32': [44.0], 'aapl_2017-2024_lb64': [91.0], 'megacap5_2015-2022_lb32': [44.0], 'megacap5_2015-2022_lb64': [91.0], 'megacap5_2017-2024_lb32': [44.0], 'megacap5_2017-2024_lb64': [91.0], 'sector5_2015-2022_lb32': [44.0], 'sector5_2015-2022_lb64': [91.0], 'sector5_2017-2024_lb32': [44.0], 'sector5_2017-2024_lb64': [91.0]}

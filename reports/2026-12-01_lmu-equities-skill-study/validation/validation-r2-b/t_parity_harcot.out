@@ -1,0 +1,3 @@
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.110496 harness=-0.110496 c003-2d4bb0cb rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.260106 harness=-0.260106 c009-817c397b rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+parity: 2 cell(s) compared, 0 mismatch(es)

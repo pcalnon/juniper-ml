@@ -1,0 +1,137 @@
+== B.1 parity files
+  parity_blas1.jsonl: n 36 exact 5 max|diff| 5.33e-15 diag-equal 36 fingerprints {('ba092cdb', '1'): 36} folds {5: 36} service env {'null': 36}
+  parity_blas_native.jsonl: n 4 exact 4 max|diff| 0 diag-equal 4 fingerprints {('afca5f1a', 'native'): 4} folds {5: 4} service env {'{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": null, "OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null}': 4}
+  parity_l1_blas2.jsonl: n 36 exact 36 max|diff| 0 diag-equal 36 fingerprints {('fd87594f', '2'): 36} folds {5: 30, 4: 6} service env {'{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": "2", "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2"}': 36}
+  validation/validation-laneD/parity_native_all.jsonl: n 36 exact 36 max|diff| 0 diag-equal 36 fingerprints {('3de20adb', 'native'): 36} folds {5: 36} service env {'{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": null, "OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null}': 36}
+  validation/parity_confirmation_service_threads.jsonl: n 23 exact 23 max|diff| 0 diag-equal 23 fingerprints {('28b8f6a3', '2'): 11, ('28b8f6a3', 'native'): 12} folds {5: 23} service env {'{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": "2", "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2"}': 11, '{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": null, "OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null}': 12}
+  parity_blas1 diffs sorted: ['5.3e-15', '5.1e-15', '2.7e-15', '2.7e-15', '2e-15', '2e-15']
+  parity_blas_native cells: ['c003-2d4bb0cb', 'c004-bd6ded51', 'c009-817c397b', 'c010-9c4d87f9']
+  parity_confirmation_service_threads runs: [('20261202T013705', 3), ('20261202T013754', 2), ('20261202T013915', 2)] ... cfg readouts Counter({('rff', '100000.0'): 8, ('linear', 'gcv'): 8, ('rff', '1.0'): 7})
+  its blas threads by service env: Counter({('null', 'native'): 12, ('"2"', '2'): 11})
+  holdout_parity_native: [('c003-2d4bb0cb', True, True, True, 176), ('c004-bd6ded51', True, True, True, 176), ('c005-20655711', True, True, True, 176), ('c015-fbb20281', True, True, True, 880)]
+
+== B.1 fast_check.jsonl
+  records 67 identical 67 configurations 41 datasets ['aapl_2015-2022_lb32', 'aapl_2015-2022_lb64', 'aapl_2017-2024_lb64', 'megacap5_2015-2022_lb32', 'sector5_2017-2024_lb32'] median speed-up 10.68x
+  proto keys covered: [('alignment', '"current"'), ('clamp', 'true'), ('const_guard', '1e-08'), ('feature_subset', '[0, 1, 2, 3, 4, 5, 6, 12, 13]'), ('feature_subset', '[3]'), ('features', '"absret"'), ('features', '"absret_range"'), ('features', '"logrel"'), ('features', '"ret_range"'), ('features', '"returns"'), ('features', '"returns_min"'), ('features', '"window_z"'), ('gamma_scale', '0.5'), ('gamma_scale', '1.0'), ('null_abstain', 'true'), ('std_guard', '1e-08'), ('target', '"abs"'), ('theta_multipliers', '[0.25, 1.0]')]
+  guard/clamp records 23 on ['aapl_2015-2022_lb32', 'aapl_2017-2024_lb64', 'sector5_2017-2024_lb32']
+  max_abs_pred_diff max: 0.0
+
+== B.1 paragraph: every harness-vs-service comparison's max |diff|
+  c3_confirmation_service_tables.json: keys ['cells', 'duplicates', 'harness_comparison', 'suite']
+    harness comparison: n 12 exact 3; diffs: 6.9e-13 c011 linear/gcv sector5_2019-2026_lb64; 2.9e-15 c008 linear/gcv sector5_2019-2026_lb32; 1.3e-15 c010 rff/1.0 sector5_2019-2026_lb64; 1.1e-15 c007 rff/1.0 sector5_2019-2026_lb32; 4.4e-16 c004 rff/1.0 megacap5_2019-2026_lb64; 2.2e-16 c005 linear/gcv megacap5_2019-2026_lb64; 2.2e-16 c002 linear/gcv megacap5_2019-2026_lb32; 2.2e-16 c001 rff/1.0 megacap5_2019-2026_lb32; 2.2e-16 c000 rff/100000.0 megacap5_2019-2026_lb32; 0 c009 rff/100000.0 sector5_2019-2026_lb64; 0 c006 rff/100000.0 sector5_2019-2026_lb32; 0 c003 rff/100000.0 megacap5_2019-2026_lb64
+  c1_confirmation_service_tables.json: keys ['cells', 'duplicates', 'harness_comparison', 'suite']
+    harness comparison: n 12 exact 4; diffs: 1.3e-15 c011 linear/gcv c2_2015-2022_lb64; 1.1e-15 c001 rff/1.0 c1_2015-2022_lb32; 8.9e-16 c004 rff/1.0 c1_2015-2022_lb64; 6.7e-16 c010 rff/1.0 c2_2015-2022_lb64; 4.4e-16 c008 linear/gcv c2_2015-2022_lb32; 4.4e-16 c007 rff/1.0 c2_2015-2022_lb32; 2.2e-16 c005 linear/gcv c1_2015-2022_lb64; 2.2e-16 c003 rff/100000.0 c1_2015-2022_lb64; 0 c009 rff/100000.0 c2_2015-2022_lb64; 0 c006 rff/100000.0 c2_2015-2022_lb32; 0 c002 linear/gcv c1_2015-2022_lb32; 0 c000 rff/100000.0 c1_2015-2022_lb32
+  l1_service_tables.json: keys ['cells', 'duplicates', 'harness_comparison', 'suite']
+    duplicates: n 12 max 3.33e-15; keys ['cell_id', 'dataset_id', 'exact', 'fold_counts_equal', 'max_abs_fold_r2_diff', 'stored_run', 'stored_threads', 'this_threads']
+
+== B.2 checksum of aapl_2015-2022_lb64 and the cited note
+  aapl_2015-2022_lb64 checksum c02004e1708e489a dataset_id equities_seq-6.0.0-18493eb213667b63 path /home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z/cells/c003-2d4bb0cb/20261118T010410Z-8d34/binaries/data/equities_seq-6.0.0-18493eb213667b63.npz
+  cited note exists: True
+  'c02004e1' in it: True "\n---\n\n## 4. Round 1 — what v1.0.0 got wrong (→ v1.1.0)\n\n### 4.1 Measurement disputes, settled by opening the artifact\n\n1. **The audited digits reproduce exactly; the two days measured two different artifacts served under one `dataset_id`** (B1 F1; re-derived). The audit ran two stacks on 2026-10-03. Scenario A's data service minted `equities_seq-6.0.0-15505731cba5b86d` at 09:14:24Z with checksum `c02004e1…` — the copy the note byte-diffed, and it is indeed byte-identical to the 2026-10-04 mint. Scenario B's data se"
+
+== B.5 fingerprints per evidence file
+  fast_check.jsonl: {'none': 67}
+  holdout_parity_native.jsonl: {'none': 4}
+  parity_blas1.jsonl: {'ba092cdb': 36}
+  parity_blas_native.jsonl: {'afca5f1a': 4}
+  parity_l1_blas2.jsonl: {'fd87594f': 36}
+  service/suites/lmu-equities-c1-confirmation-2015-2022-20261202T013550Z/registry.jsonl: {'none': 12}
+  service/suites/lmu-equities-c1-confirmation-2015-2022-20261202T014235Z/registry.jsonl: {'none': 12}
+  service/suites/lmu-equities-c3-confirmation-2019-2026-20261202T013704Z/registry.jsonl: {'none': 12}
+  service/suites/lmu-equities-c0-confirmation-mint-20261202T004245Z/registry.jsonl: {'none': 9}
+  service/suites/lmu-equities-l1-lookback-datasets-20261202T003343Z/registry.jsonl: {'none': 36}
+  validation/dm_lags.jsonl: {'none': 40}
+  validation/parity_confirmation_service_threads.jsonl: {'28b8f6a3': 23}
+  validation/validation-laneD/parity_native_all.jsonl: {'3de20adb': 36}
+  results/g02_prototypes.jsonl.gz: {'fd87594f': 1104}
+  results/g03_volatility_control_trends.jsonl.gz: {'27a0cefb': 696}
+  results/g04_std_guard_abstain.jsonl.gz: {'2da2cde1': 1116}
+  results/g05_clamp.jsonl.gz: {'3de20adb': 672}
+  results/g06_confirmation.jsonl.gz: {'3de20adb': 40}
+  results/g07_holdout_dev.jsonl.gz: {'3de20adb': 48}
+  results/g10_posthoc_confirm.jsonl.gz: {'fb82353a': 24}
+  results/g10_posthoc_dev.jsonl.gz: {'fb82353a': 108}
+  results/null_reference_dev.json: {'none': 24}
+  results/null_reference_ticker_confirm.json: {'none': 16}
+  results/null_reference_ticker_dev.json: {'none': 24}
+  results/s1_ofat.jsonl.gz: {'49845794': 270, '450efe2a': 882}
+  distinct harness prefixes in the evidence: ['27a0cefb', '28b8f6a3', '2da2cde1', '3de20adb', '450efe2a', '49845794', 'afca5f1a', 'ba092cdb', 'fb82353a', 'fd87594f']
+  committed harness sha256: 28b8f6a3000d
+  S1 in file order: [['49845794', 270], ['450efe2a', 882]]
+  s1 console log lines 20-23: ["/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-kuqv84fw', '/mp-qjx_w3hi', '/mp-uo3_xl4i', '/mp-trm3trzl', '/mp-e_8qi1cu'}", '  warnings.warn(', '882 task(s) to run (270 already done) with 8 worker(s)', 'GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid']
+
+== B.5 recomputation files
+  --- validation/recompute_141_after_round1_fixes.txt (2 lines); head:
+      recomputed 141 records: 0 differ
+      by file/version: {('s1_ofat.jsonl.gz', '49845794e4e1'): 6, ('s1_ofat.jsonl.gz', '450efe2a472d'): 24, ('g02_prototypes.jsonl.gz', 'fd87594f0f74'): 42, ('g03_volatility_control_trends.jsonl.gz', '27a0ce
+      ... tail:
+      recomputed 141 records: 0 differ
+      by file/version: {('s1_ofat.jsonl.gz', '49845794e4e1'): 6, ('s1_ofat.jsonl.gz', '450efe2a472d'): 24, ('g02_prototypes.jsonl.gz', 'fd87594f0f74'): 42, ('g03_volatility_control_trends.jsonl.gz', '27a0ce
+  --- validation/rerun_late_evidence.txt (9 lines); head:
+      # bash util/ad-hoc/2026-12-02_lmu_equities_rerun_late_evidence.bash tmp/lmu-equities-rerun   (run 2026-12-02, exit 0)
+      # The committed harness (28b8f6a3) re-runs the evidence written after the 141-record recompute's reference: the post-hoc
+      # g10 sweeps (written by fb82353a), the own-ticker null references and validation/dm_lags.jsonl (note Part B.5).
+      --- comparisons (committed harness 28b8f6a3000d)
+      null_reference_ticker_dev.json: byte-identical
+      null_reference_ticker_confirm.json: byte-identical
+      ... tail:
+      # The committed harness (28b8f6a3) re-runs the evidence written after the 141-record recompute's reference: the post-hoc
+      # g10 sweeps (written by fb82353a), the own-ticker null references and validation/dm_lags.jsonl (note Part B.5).
+      --- comparisons (committed harness 28b8f6a3000d)
+      null_reference_ticker_dev.json: byte-identical
+      null_reference_ticker_confirm.json: byte-identical
+      dm_lags.jsonl (dev then confirmation): byte-identical
+      reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: committed 108, fresh 108, compared 108, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['fb82353a0a21']
+      reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_confirm.jsonl.gz: committed 24, fresh 24, compared 24, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['fb82353a0a21']
+  --- validation/validation-laneC/t07_out.txt (169 lines); head:
+      GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+      GCV: the intercept-only model (GCV 0.000197485) beats every grid point (best 0.00019807 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+      GCV: the intercept-only model (GCV 0.00024858) beats every grid point (best 0.000249462 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+      GCV: the intercept-only model (GCV 0.000246265) beats every grid point (best 0.000246961 at lambda=495.354); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+      GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+      GCV: the intercept-only model (GCV 0.000162532) beats every grid point (best 0.000162587 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+      ... tail:
+      GCV: the intercept-only model (GCV 0.000323488) beats every grid point (best 0.000323572 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+      GCV: the intercept-only model (GCV 0.000152057) beats every grid point (best 0.000153256 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+      GCV selected lambda=1e-06 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+      GCV: the intercept-only model (GCV 0.000140814) beats every grid point (best 0.000141659 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+      GCV: the intercept-only model (GCV 0.000454617) beats every grid point (best 0.00045908 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+      GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+      recomputed 141 records: 0 differ
+      by file/version: {('s1_ofat.jsonl.gz', '49845794e4e1'): 6, ('s1_ofat.jsonl.gz', '450efe2a472d'): 24, ('g02_prototypes.jsonl.gz', 'fd87594f0f74'): 42, ('g03_volatility_control_trends.jsonl.gz', '27a0ce
+
+== B.6 environment.json
+  top keys ['checkouts', 'envs', 'host', 'notes', 'recorded_at', 'suite_thread_env']
+{"checkouts": {"juniper-data": {"branch": "task/owner-is-the-overtoad", "commit": "81d0d9917225c92ad05523b35bb04891d2aa2656", "dirty_tracked": false}, "juniper-harcot (parity reference store)": {"branch": "task/owner-is-the-overtoad", "commit": "334183143b60b3b2dcfbae7ba79401902b59899b", "dirty_tracked": false, "study_dir_last_commit": "88bb83a6b373a26286ee89ea0fe3c1025289fe83 2026-11-20T04:32:21-06:00"}, "juniper-ml (this study)": {"branch": "worktree-mossy-swimming-beaver", "commit": "8da31214d2c692278c93361df266e71e3f4e1b2c", "dirty_tracked": false}, "juniper-recurrence": {"branch": "task/owner-is-the-overtoad", "commit": "1342ec72a9c59bcae48857aa3708b567b0b99f0f", "dirty_tracked": false}}, "host": {"cpu": "AMD Ryzen 7 2700 Eight-Core Processor", "logical_cpus": 16, "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"}, "notes": ["The harness pins BLAS threads itself (--blas-threads, default 1); parity at a thread count matching the service is bit-exact, across counts about 1e-15 (note Part B).", "run_suite.thread_budget_env gives a parallel recurrence suite OMP/MKL/OPENBLAS_NUM_THREADS = nproc // (2 x max_parallel); a sequential suite leaves them unset (native)."], "recorded_at": "2026-12-02T02:38:27Z", "suite_thread_env": {"lmu-equities-c0-confirmation-mint-20261202T004245Z": [{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": "4", "OMP_NUM_THREADS": "4", "OPENBLAS_NUM_THREADS": "4"}], "lmu-equities-c1-confirmation-2015-2022-20261202T013550Z": [{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": "2", "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2"}], "lmu-equities-c1-confirmation-2015-2022-20261202T014235Z": [{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": null, "OMP_NUM_THREADS": null, "OPENBLAS_NUM_THREADS": null}], "lmu-equities-c3-confirmation-2019-2026-20261202T013704Z": [{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": "2", "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2"}], "lmu-equities-l1-lookback-datasets-20261202T003343Z": [{"CASCOR_NUM_PROCESSES": null, "MKL_NUM_THREADS": "2", "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2"}]}}
+  env JuniperCascor1 keys ['conda_blas_packages', 'dists', 'executable', 'gil_enabled', 'numpy_blas', 'python', 'role', 'threadpools']
+     conda_blas_packages ["libblas-3.11.0-11_h4a7cf45_openblas", "libcblas-3.11.0-11_h0358290_openblas", "liblapack-3.11.0-11_h47877c9_openblas", "libopenblas-0.3.34-pthreads_h94d23a6_0"]
+     dist juniper-data {"checkout": {"branch": "task/owner-is-the-overtoad", "commit": "81d0d9917225c92ad05523b35bb04891d2aa2656", "dirty_tracked": false}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-data"}, "version": "0.14.0"}
+     dist juniper-data-client {"checkout": {"branch": "task/owner-is-the-overtoad", "commit": "861ae4354e4b3a038e02261f7b8c8b093fd86bf1", "dirty_tracked": false}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-data-client"}, "version": "0.6.0"}
+     dist juniper-recurrence {"direct_url": null, "version": "0.8.1"}
+     dist juniper-recurrence-model {"checkout": {"branch": "task/owner-is-the-overtoad", "commit": "1342ec72a9c59bcae48857aa3708b567b0b99f0f", "dirty_tracked": false}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-model"}, "version": "0.6.0
+     dist juniper-model-core {"direct_url": null, "version": "0.3.2"}
+     dist numpy {"direct_url": {"archive_info": {"hash": "sha256=9378cccd36d631fc721fd8d9ccca70243a01b44bdeca11cbd65361a7d90f4d23", "hashes": {"sha256": "9378cccd36d631fc721fd8d9ccca70243a01b44bdeca11cbd65361a7d90f4d23"}}, "url": "file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_numpy_1788731986/
+     dist pandas null
+     dist yfinance null
+     executable "/opt/miniforge3/envs/JuniperCascor1/bin/python"
+     gil_enabled true
+     numpy_blas {"blas": {"detection method": "pkgconfig", "found": true, "include directory": "/opt/miniforge3/envs/JuniperCascor1/include", "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib", "name": "blas", "openblas configuration": "unknown", "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig", "version": "3.9.0"}, "lapack": {"detection method": "pkgconfig", "found": true, "includ
+     python "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]"
+     role "harness, recurrence service"
+     threadpools "ModuleNotFoundError(\"No module named 'threadpoolctl'\")"
+  env JuniperData keys ['conda_blas_packages', 'dists', 'executable', 'gil_enabled', 'numpy_blas', 'python', 'role', 'threadpools']
+     conda_blas_packages ["libblas-3.11.0-5_h4a7cf45_openblas", "libcblas-3.11.0-5_h0358290_openblas", "liblapack-3.11.0-5_h47877c9_openblas", "libopenblas-0.3.30-pthreads_h94d23a6_4"]
+     dist juniper-data {"direct_url": null, "version": "0.17.1"}
+     dist juniper-data-client {"direct_url": null, "version": "0.6.0"}
+     dist juniper-recurrence null
+     dist juniper-recurrence-model {"direct_url": null, "version": "0.1.0"}
+     dist juniper-model-core {"direct_url": null, "version": "0.1.0"}
+     dist numpy {"direct_url": {"archive_info": {"hash": "sha256=a17502abc35033ee4e67c486351d7e026aa0bba3e029469dc0e82712431f93c4", "hashes": {"sha256": "a17502abc35033ee4e67c486351d7e026aa0bba3e029469dc0e82712431f93c4"}}, "url": "file:///home/conda/feedstock_root/build_artifacts/bld/rattler-build_numpy_1768085670/
+     dist pandas {"direct_url": null, "version": "3.0.3"}
+     dist yfinance {"direct_url": null, "version": "1.4.1"}
+     executable "/opt/miniforge3/envs/JuniperData/bin/python"
+     gil_enabled false
+     numpy_blas {"blas": {"detection method": "pkgconfig", "found": true, "include directory": "/opt/miniforge3/envs/JuniperData/include", "lib directory": "/opt/miniforge3/envs/JuniperData/lib", "name": "blas", "openblas configuration": "unknown", "pc file directory": "/opt/miniforge3/envs/JuniperData/lib/pkgconfig", "version": "3.9.0"}, "lapack": {"detection method": "pkgconfig", "found": true, "include directo
+     python "3.14.2 free-threading build | packaged by conda-forge | (main, Jan 26 2026, 19:55:21) [GCC 14.3.0]"
+     role "data service (minted the datasets)"
+     threadpools "ModuleNotFoundError(\"No module named 'threadpoolctl'\")"

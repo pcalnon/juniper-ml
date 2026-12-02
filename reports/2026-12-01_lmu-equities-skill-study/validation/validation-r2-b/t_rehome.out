@@ -1,0 +1,55 @@
+--- registry: datasets.json: exit 0
+    36 dataset path(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/archive -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktre
+--- registry: datasets_confirmation.json: exit 0
+    8 dataset path(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/archive -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktree
+--- registry: one NPZ missing, one altered: exit 1
+    aapl_2015-2022_lb16: /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/archive_broken/datasets/aapl_2015-2022_lb16__equities_seq-6.0.0-caa6b50a1e487e31.n
+    aapl_2015-2022_lb8: /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/archive_broken/datasets/aapl_2015-2022_lb8__equities_seq-6.0.0-edc519de0e86a01c.npz
+    output written despite the problems: False
+--- registry: an entry the manifest does not hold: exit 1
+    aapl_2015-2022_lb8: datasets/aapl_2015-2022_lb8__equities_seq-6.0.0-edc519de0e86a01c-renamed.npz is not in the manifest
+--- null from the rehomed registry: exit 0
+    sector5_2015-2022_lb64       target=abs train_mean cv_r2=-0.06646  zero cv_r2=-0.84894
+    sector5_2017-2024_lb32       target=y   train_mean cv_r2=-0.00215  zero cv_r2=-0.00174
+    sector5_2017-2024_lb32       target=abs train_mean cv_r2=-0.08525  zero cv_r2=-0.96257
+    sector5_2017-2024_lb64       target=y   train_mean cv_r2=-0.00103  zero cv_r2=-0.00109
+    sector5_2017-2024_lb64       target=abs train_mean cv_r2=-0.07488  zero cv_r2=-0.96605
+    BYTE-identical to results/null_reference_dev.json: True
+--- suite: lmu-equities-c0-confirmation-mint-20261202T004245Z: exit 0
+    9 row(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/cells/lmu-equities-c0-confirmation-mint-20261202T004245Z/cells -> /home/pcalno
+--- suite: lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: exit 0
+    12 row(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/cells/lmu-equities-c1-confirmation-2015-2022-20261202T013550Z/cells -> /home/
+--- suite: lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: exit 0
+    12 row(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/cells/lmu-equities-c1-confirmation-2015-2022-20261202T014235Z/cells -> /home/
+--- suite: lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: exit 0
+    12 row(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/cells/lmu-equities-c3-confirmation-2019-2026-20261202T013704Z/cells -> /home/
+--- suite: lmu-equities-l1-lookback-datasets-20261202T003343Z: exit 0
+    36 row(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/cells/lmu-equities-l1-lookback-datasets-20261202T003343Z/cells -> /home/pcaln
+--- service_tables from the rehomed archive: lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: exit 0
+    | megacap5 | 2019-2026 | -0.0650 (5f) | -0.0836 (5f) |
+    | sector5 | 2019-2026 | -0.2506 (5f) | -0.3148 (5f) |
+    
+    0 duplicate service measurement(s): 0 exact, max |fold r2 diff| 0.00e+00
+    12 cell(s) matched to harness records: 3 exact, 0 with unequal fold counts, max |fold r2 diff| 6.88e-13
+--- compare with the committed c3_confirmation_service_tables.json: exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/reports/2026-12-01_lmu-equities-skill-study/service/c3_confirmation_service_tables.json: byte-identical=False content-identical=True
+--- service_tables from the rehomed archive: lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: exit 0
+    | c1 | 2015-2022 | -0.0466 (5f) | -0.0442 (5f) |
+    | c2 | 2015-2022 | -0.1116 (5f) | -0.1202 (5f) |
+    
+    0 duplicate service measurement(s): 0 exact, max |fold r2 diff| 0.00e+00
+    12 cell(s) matched to harness records: 4 exact, 0 with unequal fold counts, max |fold r2 diff| 1.33e-15
+--- compare with the committed c1_confirmation_service_tables.json: exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/reports/2026-12-01_lmu-equities-skill-study/service/c1_confirmation_service_tables.json: byte-identical=False content-identical=True
+--- service_tables from the rehomed archive: lmu-equities-l1-lookback-datasets-20261202T003343Z: exit 0
+    | megacap5 | 2017-2024 | -0.0547 (5f) | -0.0786 (5f) | -0.0683 (5f) | -0.0788 (5f) | -0.0987 (5f) | -0.0889 (4f) |
+    | sector5 | 2015-2022 | -0.0822 (5f) | -0.0936 (5f) | -0.0609 (5f) | -0.0847 (5f) | -0.0878 (5f) | -0.0531 (4f) |
+    | sector5 | 2017-2024 | -0.0419 (5f) | -0.0583 (5f) | -0.0557 (5f) | -0.0696 (5f) | -0.0741 (5f) | -0.0738 (4f) |
+    
+    12 duplicate service measurement(s): 0 exact, max |fold r2 diff| 3.33e-15
+--- compare with the committed l1_service_tables.json: exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/reports/2026-12-01_lmu-equities-skill-study/service/l1_service_tables.json: byte-identical=False content-identical=True
+--- suite: one run dir removed: exit 1
+    c000-9909e092: /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/cells/lmu-equities-c3-confirmation-2019-2026-20261202T013704Z/cells/c000-9909e092/202612
+--- suite: empty registry: exit 1
+    no rows in /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_rehome/empty_registry.jsonl

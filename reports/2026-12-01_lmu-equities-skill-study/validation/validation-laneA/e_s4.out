@@ -1,0 +1,63 @@
+g04 records 1116 errors 0 distinct 1116
+g05 records 672 errors 0 distinct 672
+missing 0 0 0
+
+row | service | std_guard | const_guard | null_abstain | cg+na | clamp | clamp+cg+na
+d 16, theta 5.0 | -3.289e+11 | -1.189e+11 | -1.087 | -3.289e+11 | -0.426 | -168.5 | -164
+d 16, theta 10.0 | -4.227e+11 | -4.446e+11 | -18.54 | -4.226e+11 | -17.96 | -83.02 | -100.9
+d 16, theta 21.0 | -6.476e+11 | -1.662e+11 | -3.276e+04 | -0.346 | -0.5279 | -0.08242 | -0.05888
+d 16, theta 42.0 | -1.068e+05 | -1.068e+05 | -1.068e+05 | -1.043e+05 | -1.043e+05 | -1.829e+04 | -1.829e+04
+d 16, theta 63.0 | -1.387 | -1.387 | -1.387 | -0.07892 | -0.07892 | -0.1008 | -0.05357
+d 16, theta 91.0 | -0.3226 | -0.3226 | -0.3226 | -0.1092 | -0.1092 | -0.09843 | -0.06731
+d 16, theta 126.0 | -0.3665 | -0.3665 | -0.3665 | -0.1503 | -0.1503 | -15.37 | -15.34
+d 16, theta 182.0 | -0.7672 | -0.7672 | -0.7672 | -0.4669 | -0.4669 | -3452 | -3452
+d 16, theta 273.0 | -0.8864 | -0.8864 | -0.8864 | -0.5282 | -0.5282 | -8510 | -8260
+d 16, theta 365.0 | -1.213 | -1.213 | -1.213 | -0.7032 | -0.7032 | -1.736e+04 | -1.731e+04
+d 1, theta None | -83.14 | -83.14 | -83.14 | -71.39 | -71.39 | -40.66 | -40.65
+d 2, theta None | -247.6 | -247.6 | -247.6 | -234.9 | -234.9 | -3.802 | -3.787
+d 3, theta None | -433.9 | -433.9 | -433.9 | -3.479 | -3.479 | -2.685 | -1.757
+d 4, theta None | -2.274 | -2.274 | -2.274 | -1.785 | -1.785 | -1.355 | -1.096
+d 6, theta None | -347.9 | -347.9 | -347.9 | -1.705 | -1.705 | -1.393 | -0.9032
+d 8, theta None | -1.53 | -1.53 | -1.53 | -0.4869 | -0.4869 | -0.2642 | -0.2298
+d 12, theta None | -1.648 | -1.648 | -1.648 | -0.1755 | -0.1755 | -0.1139 | -0.07272
+d 16, theta None | -0.2162 | -0.2162 | -0.2162 | -0.1243 | -0.1243 | -0.09286 | -0.06544
+d 24, theta None | -0.2259 | -0.2259 | -0.2259 | -0.05818 | -0.05818 | -0.0793 | -0.0356
+d 32, theta None | -0.2617 | -0.2617 | -0.2617 | -0.0604 | -0.0604 | -0.09458 | -0.0405
+
+-- other g04/g05 blocks
+== g04 guard-linear-fixed
+   {"ridge": 1.0} n=12 cv=-65.7807 wins=0 r2os=-82.6067 ic=+0.01044 hit=0.5004 hitB=0.5261 dm=-4.616 [-7.87,-2.08] dm>2=0 skill=0
+   {"ridge": 10.0} n=12 cv=-14.6 wins=0 r2os=-17.8847 ic=+0.00975 hit=0.4985 hitB=0.5261 dm=-4.939 [-8.19,-2.58] dm>2=0 skill=0
+   {"ridge": 100.0} n=12 cv=-1.43172 wins=0 r2os=-1.56651 ic=+0.01008 hit=0.4950 hitB=0.5261 dm=-5.547 [-8.55,-2.64] dm>2=0 skill=0
+   {"ridge": 1000.0} n=12 cv=-0.12835 wins=0 r2os=-0.120195 ic=+0.01320 hit=0.4980 hitB=0.5261 dm=-4.751 [-6.97,-3.27] dm>2=0 skill=0
+   {"ridge": 10000.0} n=12 cv=-0.016019 wins=0 r2os=-0.0103494 ic=+0.00720 hit=0.5027 hitB=0.5261 dm=-2.243 [-3.73,-0.38] dm>2=0 skill=0
+== g04 guard-features-linear-gcv
+   {"proto": {"const_guard": 1e-08, "features": "logrel", "null_abstain": true}} n=12 cv=-31642.1 wins=0 r2os=-26411.9 ic=+0.01037 hit=0.5053 hitB=0.5261 dm=-4.353 [-7.25,-1.68] dm>2=0 skill=0
+   {"proto": {"alignment": "current", "const_guard": 1e-08, "features": "returns", "null_abstain": true}} n=12 cv=-208059 wins=0 r2os=-111668 ic=+0.00043 hit=0.5086 hitB=0.5261 dm=-4.669 [-6.59,-2.26] dm>2=0 skill=0
+   {"proto": {"alignment": "current", "const_guard": 1e-08, "null_abstain": true}} n=12 cv=-295856 wins=0 r2os=-208763 ic=+0.01002 hit=0.5114 hitB=0.5261 dm=-5.078 [-7.71,-2.19] dm>2=0 skill=0
+   {"proto": {"const_guard": 1e-08, "null_abstain": true, "theta_multipliers": [0.1, 0.33, 1.0]}} n=12 cv=-3930.06 wins=0 r2os=-3202.61 ic=+0.00636 hit=0.5124 hitB=0.5261 dm=-4.712 [-8.94,-1.11] dm>2=0 skill=0
+== g04 guard-rff
+   {"proto": {"const_guard": 1e-08}, "ridge": 1.0} n=12 cv=-0.0947661 wins=0 r2os=-0.0732793 ic=+0.00272 hit=0.5014 hitB=0.5261 dm=-6.413 [-8.23,-3.48] dm>2=0 skill=0
+   {"proto": {"const_guard": 1e-08, "null_abstain": true}, "ridge": 1.0} n=12 cv=-0.0947661 wins=0 r2os=-0.0732793 ic=+0.00272 hit=0.5014 hitB=0.5261 dm=-6.413 [-8.23,-3.48] dm>2=0 skill=0
+   {"proto": {"const_guard": 1e-08}, "ridge": "gcv"} n=12 cv=-0.0234074 wins=0 r2os=-0.0155701 ic=-0.00533 hit=0.5130 hitB=0.5261 dm=-3.409 [-5.93,-0.74] dm>2=0 skill=0
+   {"proto": {"const_guard": 1e-08, "null_abstain": true}, "ridge": "gcv"} n=12 cv=-0.0229528 wins=0 r2os=-0.015006 ic=-0.00561 hit=0.5146 hitB=0.5261 dm=-3.381 [-5.93,-0.48] dm>2=0 skill=0
+== g05 clamp-linear-fixed
+   {"ridge": 0.0} n=12 cv=-3592.4 wins=0 r2os=-1767.49 ic=+0.00353 hit=0.5001 hitB=0.5261 dm=-5.799 [-8.19,-1.84] dm>2=0 skill=0
+   {"ridge": 1.0} n=12 cv=-2.11344 wins=0 r2os=-1.54804 ic=+0.00117 hit=0.4957 hitB=0.5261 dm=-7.824 [-10.52,-5.42] dm>2=0 skill=0
+   {"ridge": 10.0} n=12 cv=-0.56278 wins=0 r2os=-0.442547 ic=-0.00552 hit=0.4957 hitB=0.5261 dm=-9.172 [-11.86,-6.16] dm>2=0 skill=0
+   {"ridge": 100.0} n=12 cv=-0.187154 wins=0 r2os=-0.144553 ic=-0.00870 hit=0.4911 hitB=0.5261 dm=-8.010 [-9.80,-6.99] dm>2=0 skill=0
+   {"ridge": 1000.0} n=12 cv=-0.0525411 wins=0 r2os=-0.0397056 ic=-0.00478 hit=0.4950 hitB=0.5261 dm=-4.659 [-6.49,-2.62] dm>2=0 skill=0
+   {"ridge": 10000.0} n=12 cv=-0.0130083 wins=0 r2os=-0.00738138 ic=-0.00493 hit=0.5003 hitB=0.5261 dm=-2.217 [-4.27,-0.25] dm>2=0 skill=0
+== g05 clamp-features-linear-gcv
+   {"proto": {"clamp": true, "const_guard": 1e-08, "features": "logrel", "null_abstain": true}} n=12 cv=-17918.6 wins=0 r2os=-16655.6 ic=+0.00444 hit=0.5050 hitB=0.5261 dm=-4.384 [-6.90,-1.80] dm>2=0 skill=0
+   {"proto": {"alignment": "current", "clamp": true, "const_guard": 1e-08, "features": "returns", "null_abstain": true}} n=12 cv=-49736.6 wins=0 r2os=-22534.9 ic=-0.00370 hit=0.5069 hitB=0.5261 dm=-5.190 [-7.51,-2.97] dm>2=0 skill=0
+   {"proto": {"alignment": "current", "clamp": true, "const_guard": 1e-08, "null_abstain": true}} n=12 cv=-58719 wins=0 r2os=-30667.2 ic=+0.00486 hit=0.5093 hitB=0.5261 dm=-5.939 [-9.14,-3.53] dm>2=0 skill=0
+   {"proto": {"clamp": true, "const_guard": 1e-08, "null_abstain": true, "theta_multipliers": [0.1, 0.33, 1.0]}} n=12 cv=-63.5491 wins=0 r2os=-53.0657 ic=-0.00519 hit=0.5124 hitB=0.5261 dm=-4.363 [-6.06,-1.96] dm>2=0 skill=0
+== g05 clamp-rff
+   {"proto": {"clamp": true}, "ridge": 1.0} n=12 cv=-0.0900873 wins=0 r2os=-0.0678737 ic=-0.00648 hit=0.4958 hitB=0.5261 dm=-6.298 [-8.39,-4.27] dm>2=0 skill=0
+   {"proto": {"clamp": true}, "ridge": "gcv"} n=12 cv=-0.0204516 wins=0 r2os=-0.0131273 ic=-0.00684 hit=0.5120 hitB=0.5261 dm=-3.224 [-6.05,-0.76] dm>2=0 skill=0
+== g05 clamp-vol
+   {"proto.alignment": "previous", "proto.clamp": true, "proto.features": "raw"} n=12 cv=-0.481601 wins=0 r2os=-0.221642 ic=+0.19455 hit=0.9809 hitB=1.0000 dm=-0.250 [-3.68,+2.45] dm>2=1 skill=1
+   {"proto.alignment": "current", "proto.clamp": true, "proto.features": "raw"} n=12 cv=-6.76831 wins=3 r2os=-10.7234 ic=+0.21319 hit=0.9753 hitB=1.0000 dm=-0.079 [-3.69,+2.58] dm>2=4 skill=4
+   {"proto.alignment": "previous", "proto.clamp": true, "proto.features": "absret_range"} n=12 cv=+0.0593923 wins=10 r2os=+0.152242 ic=+0.34978 hit=1.0000 hitB=1.0000 dm=+3.157 [+2.33,+4.34] dm>2=12 skill=12
+   {"proto.alignment": "current", "proto.clamp": true, "proto.features": "absret_range"} n=12 cv=+0.0744436 wins=11 r2os=+0.170236 ic=+0.38185 hit=0.9996 hitB=1.0000 dm=+3.034 [+1.75,+4.06] dm>2=11 skill=11

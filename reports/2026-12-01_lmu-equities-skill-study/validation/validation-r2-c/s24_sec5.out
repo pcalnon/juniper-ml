@@ -1,0 +1,31 @@
+start 10:08:54Z
+null dev exit 0
+null ticker dev exit 0
+null ticker confirm exit 0
+GCV: the intercept-only model (GCV 5.89296e-05) beats every grid point (best 5.99672e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+dm-lags dev exit 0
+dm-lags confirm exit 0
+dm_lags (dev then confirm): BYTE
+null_reference_dev.json: BYTE
+null_reference_ticker_dev.json: BYTE
+null_reference_ticker_confirm.json: BYTE
+--- null without --datasets on REG (README: needed because the registry holds all 36 look-backs)
+exit 0
+without --datasets: differs (72 records)
+--- g10 sweeps 10:09:56Z
+g10 dev exit 0
+g10 confirm exit 0
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: committed 108, fresh 108, compared 108, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['fb82353a0a21']
+compare dev exit 0
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_confirm.jsonl.gz: committed 24, fresh 24, compared 24, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['fb82353a0a21']
+compare confirm exit 0
+fresh: records 108, distinct task_id 108, task ids held by >1 record: 0 (0 records); harness {'28b8f6a3000d': 108}; fingerprint key sets 1
+committed: records 108, distinct task_id 108, task ids held by >1 record: 0 (0 records); harness {'fb82353a0a21': 108}; fingerprint key sets 1
+strict: compared 108 record(s), differ 0, committed keys missing from fresh 0, fresh keys absent from committed 0
+strict dev exit 0
+fresh: records 24, distinct task_id 24, task ids held by >1 record: 0 (0 records); harness {'28b8f6a3000d': 24}; fingerprint key sets 1
+committed: records 24, distinct task_id 24, task ids held by >1 record: 0 (0 records); harness {'fb82353a0a21': 24}; fingerprint key sets 1
+strict: compared 24 record(s), differ 0, committed keys missing from fresh 0, fresh keys absent from committed 0
+strict confirm exit 0
+end 10:11:34Z

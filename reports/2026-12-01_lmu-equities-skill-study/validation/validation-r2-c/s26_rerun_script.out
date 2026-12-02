@@ -1,0 +1,16 @@
+=== 1) as intended 10:12:05Z
+rerun script exit 0
+comparisons section == validation/rerun_late_evidence.txt's: BYTE
+whole stdout lines: 52; committed rerun_late_evidence.txt lines: 9
+=== 2) the README's non-exported assignment
+README style (REG=... on its own line): the child sees REG: unset; REGC: unset
+after export: the child sees REG: set; REGC: set
+=== 3) tampered committed copy in a scratch tree 10:14:39Z
+scratch copy of null_reference_ticker_dev.json now differs from the committed file (by design)
+rerun script on the tampered tree: exit 0
+--- comparisons (committed harness 28b8f6a3000d)
+null_reference_ticker_confirm.json: byte-identical
+dm_lags.jsonl (dev then confirmation): byte-identical
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: committed 108, fresh 108, compared 108, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['fb82353a0a21']
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_confirm.jsonl.gz: committed 24, fresh 24, compared 24, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['fb82353a0a21']
+end 10:17:35Z

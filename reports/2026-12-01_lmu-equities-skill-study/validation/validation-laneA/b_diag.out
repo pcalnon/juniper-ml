@@ -1,0 +1,2 @@
+harness baseline records: 12
+L1 service vs S1 harness baseline: matched 12, diagnostics equal 12, max |fold r2 diff| 4.22e-15

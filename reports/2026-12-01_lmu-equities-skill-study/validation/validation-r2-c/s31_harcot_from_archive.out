@@ -1,0 +1,21 @@
+--- before restoring NPZs: parity on the clone (README claim: exits 1 when it compares nothing)
+ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)
+parity: 0 cell(s) compared, 0 mismatch(es)
+exit 1
+restored cells/c003-2d4bb0cb/20261118T010410Z-8d34 <- datasets/aapl_2015-2022_lb64__equities_seq-6.0.0-18493eb213667b63.npz
+restored cells/c004-bd6ded51/20261118T010431Z-cd4c <- datasets/aapl_2015-2022_lb64__equities_seq-6.0.0-18493eb213667b63.npz
+--- after restoring NPZs from the archive
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.110496 harness=-0.110496 c003-2d4bb0cb rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+GCV: the intercept-only model (GCV 0.000280188) beats every grid point (best 0.000297622 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243566) beats every grid point (best 0.000253057 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000200302) beats every grid point (best 0.000205171 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0002474) beats every grid point (best 0.000250867 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243568) beats every grid point (best 0.000248385 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.297990 harness=-0.297990 c004-bd6ded51 linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+parity: 2 cell(s) compared, 0 mismatch(es)
+parity exit 0
+EXACT max|dp|=0.000e+00 diag== train_metrics== n=176 c003-2d4bb0cb
+GCV: the intercept-only model (GCV 0.000333026) beats every grid point (best 0.000338964 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|dp|=0.000e+00 diag== train_metrics== n=176 c004-bd6ded51
+holdout-parity: 2 cell(s) compared, 0 mismatch(es)
+holdout-parity exit 0

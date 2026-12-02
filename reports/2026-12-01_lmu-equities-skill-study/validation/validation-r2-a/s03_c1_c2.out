@@ -1,0 +1,105 @@
+== C.1 table
+baseline rff 1.0   cv -0.094767 r2 -0.073280 ic +0.00272 (per-dataset -0.0309..+0.0304) hit 0.50142 (tm 0.52613) dm -6.411 hit differs on 12 ['aapl_2015-2022_lb32', 'aapl_2015-2022_lb64', 'aapl_2017-2024_lb32', 'aapl_2017-2024_lb64', 'megacap5_2015-2022_lb32', 'megacap5_2015-2022_lb64', 'megacap5_2017-2024_lb32', 'megacap5_2017-2024_lb64', 'sector5_2015-2022_lb32', 'sector5_2015-2022_lb64', 'sector5_2017-2024_lb32', 'sector5_2017-2024_lb64'] dm None 0
+rff 1e4            cv -0.003657 r2 -0.000068 ic -0.00784 (per-dataset -0.0216..+0.0166) hit 0.52614 (tm 0.52613) dm -0.635 hit differs on 2 ['sector5_2015-2022_lb32', 'sector5_2017-2024_lb64'] dm None 0
+rff 3e4            cv -0.003620 r2 -0.000024 ic -0.00679 (per-dataset -0.0214..+0.0167) hit 0.52613 (tm 0.52613) dm -0.600 hit differs on 0 [] dm None 0
+rff 1e5            cv -0.003607 r2 -0.000007 ic -0.00624 (per-dataset -0.0211..+0.0167) hit 0.52613 (tm 0.52613) dm -0.586 hit differs on 0 [] dm None 0
+linear 1e6         cv -0.003685 r2 -0.000063 ic -0.00413 (per-dataset -0.0141..+0.0139) hit 0.52609 (tm 0.52613) dm -0.447 hit differs on 5 ['megacap5_2015-2022_lb32', 'megacap5_2017-2024_lb32', 'megacap5_2017-2024_lb64', 'sector5_2015-2022_lb32', 'sector5_2017-2024_lb64'] dm None 0
+rff gcv            cv -0.023408 r2 -0.015570 ic -0.00532 (per-dataset -0.0456..+0.0181) hit 0.51303 (tm 0.52613) dm -3.409 hit differs on 11 ['aapl_2015-2022_lb32', 'aapl_2017-2024_lb32', 'aapl_2017-2024_lb64', 'megacap5_2015-2022_lb32', 'megacap5_2015-2022_lb64', 'megacap5_2017-2024_lb32', 'megacap5_2017-2024_lb64', 'sector5_2015-2022_lb32', 'sector5_2015-2022_lb64', 'sector5_2017-2024_lb32', 'sector5_2017-2024_lb64'] dm None 0
+linear gcv         cv -0.216175 r2 -0.160506 ic +0.01346 (per-dataset -0.0047..+0.0385) hit 0.49777 (tm 0.52613) dm -5.125 hit differs on 12 ['aapl_2015-2022_lb32', 'aapl_2015-2022_lb64', 'aapl_2017-2024_lb32', 'aapl_2017-2024_lb64', 'megacap5_2015-2022_lb32', 'megacap5_2015-2022_lb64', 'megacap5_2017-2024_lb32', 'megacap5_2017-2024_lb64', 'sector5_2015-2022_lb32', 'sector5_2015-2022_lb64', 'sector5_2017-2024_lb32', 'sector5_2017-2024_lb64'] dm None 0
+
+== C.2 ridge curves (mean over D): cv_r2 / R2 vs train mean / dm_t
+  rff ridge       0.01: cv -1.64795  R2 -1.2791  dm_t -9.818
+  rff ridge        0.1: cv -0.472434  R2 -0.368572  dm_t -9.836
+  rff ridge        0.3: cv -0.232555  R2 -0.180937  dm_t -8.540
+  rff ridge          1: cv -0.0947667  R2 -0.0732804  dm_t -6.411
+  rff ridge          3: cv -0.0392982  R2 -0.0290621  dm_t -4.501
+  rff ridge         10: cv -0.0163966  R2 -0.0103472  dm_t -2.938
+  rff ridge         30: cv -0.00889203  R2 -0.00424873  dm_t -2.036
+  rff ridge        100: cv -0.00574101  R2 -0.00179256  dm_t -1.451
+  rff ridge        300: cv -0.00456756  R2 -0.00089354  dm_t -1.110
+  rff ridge       1000: cv -0.00400048  R2 -0.000415801  dm_t -0.860
+  rff ridge       3000: cv -0.00376676  R2 -0.000188159  dm_t -0.719
+  rff ridge      10000: cv -0.00365656  R2 -6.76179e-05  dm_t -0.635
+  rff ridge      30000: cv -0.00362003  R2 -2.39611e-05  dm_t -0.600
+  rff ridge     100000: cv -0.00360681  R2 -7.34178e-06  dm_t -0.586
+  rff: cv_r2 strictly increasing in ridge: True; non-decreasing: True
+  rff: R2 all < 0: True; R2 increasing: True; dm_t all < 0: True; dm_t increasing: False
+  rff: dm_t decreases at: [(0.01, 0.1)]
+  linear ridge          0: cv -4911.71  R2 -2946  dm_t -4.511
+  linear ridge       0.01: cv -491.841  R2 -570.508  dm_t -4.594
+  linear ridge        0.1: cv -213.244  R2 -268.668  dm_t -4.513
+  linear ridge          1: cv -65.7807  R2 -82.6067  dm_t -4.616
+  linear ridge         10: cv -14.6  R2 -17.8847  dm_t -4.939
+  linear ridge        100: cv -1.43172  R2 -1.56651  dm_t -5.547
+  linear ridge        300: cv -0.444923  R2 -0.451446  dm_t -5.505
+  linear ridge       1000: cv -0.12835  R2 -0.120195  dm_t -4.751
+  linear ridge       3000: cv -0.0444345  R2 -0.0370551  dm_t -3.687
+  linear ridge      10000: cv -0.016019  R2 -0.0103494  dm_t -2.243
+  linear ridge      30000: cv -0.00774609  R2 -0.00322312  dm_t -1.356
+  linear ridge     100000: cv -0.00480138  R2 -0.0009201  dm_t -0.868
+  linear ridge      1e+06: cv -0.00368456  R2 -6.26974e-05  dm_t -0.447
+  linear: cv_r2 strictly increasing in ridge: True; non-decreasing: True
+  linear: R2 all < 0: True; R2 increasing: True; dm_t all < 0: True; dm_t increasing: False
+  linear: dm_t decreases at: [(0.0, 0.01), (0.1, 1.0), (1.0, 10.0), (10.0, 100.0)]
+
+== C.2 RFF width at ridge 1.0 and 100 (mean over D and per universe)
+  ridge 1 width    16: cv -0.03283  aapl -0.06041  megacap5 -0.01551  sector5 -0.02256
+  ridge 1 width    32: cv -0.05813  aapl -0.11718  megacap5 -0.02540  sector5 -0.03181
+  ridge 1 width    64: cv -0.07407  aapl -0.13701  megacap5 -0.04278  sector5 -0.04241
+  ridge 1 width   128: cv -0.08799  aapl -0.14598  megacap5 -0.06267  sector5 -0.05530
+  ridge 1 width   256: cv -0.09477  aapl -0.14254  megacap5 -0.07405  sector5 -0.06771
+  ridge 1 width   512: cv -0.08822  aapl -0.12122  megacap5 -0.07749  sector5 -0.06593
+  ridge 1 width  1024: cv -0.07384  aapl -0.09181  megacap5 -0.06270  sector5 -0.06702
+  ridge 1 width  2048: cv -0.06805  aapl -0.09169  megacap5 -0.05412  sector5 -0.05835
+   ridge 1 aapl: worst (the bump's peak) at 128
+   ridge 1 megacap5: worst (the bump's peak) at 512
+   ridge 1 sector5: worst (the bump's peak) at 256
+   ridge 1: range over widths -0.09477 .. -0.03283
+  ridge 100 width    16: cv -0.00576  aapl -0.00848  megacap5 -0.00438  sector5 -0.00441
+  ridge 100 width    32: cv -0.00563  aapl -0.00837  megacap5 -0.00430  sector5 -0.00421
+  ridge 100 width    64: cv -0.00521  aapl -0.00805  megacap5 -0.00377  sector5 -0.00382
+  ridge 100 width   128: cv -0.00538  aapl -0.00876  megacap5 -0.00390  sector5 -0.00347
+  ridge 100 width   256: cv -0.00574  aapl -0.00907  megacap5 -0.00387  sector5 -0.00428
+  ridge 100 width   512: cv -0.00560  aapl -0.00884  megacap5 -0.00398  sector5 -0.00397
+  ridge 100 width  1024: cv -0.00551  aapl -0.00869  megacap5 -0.00386  sector5 -0.00398
+  ridge 100 width  2048: cv -0.00550  aapl -0.00867  megacap5 -0.00382  sector5 -0.00400
+   ridge 100 aapl: worst (the bump's peak) at 256
+   ridge 100 megacap5: worst (the bump's peak) at 16
+   ridge 100 sector5: worst (the bump's peak) at 16
+   ridge 100: range over widths -0.00576 .. -0.00521
+
+== C.2 bandwidth (proto.gamma_scale) at ridge 1 and 100
+  ridge 1: 0.0625: -0.00641, 0.125: -0.01035, 0.25: -0.02220, 0.5: -0.05127, 1: -0.09477, 2: -0.11405, 4: -0.10961
+  ridge 100: 0.0625: -0.00454, 0.125: -0.00457, 0.25: -0.00466, 0.5: -0.00505, 1: -0.00574, 2: -0.00563, 4: -0.00522
+
+== C.2 d and theta at RFF ridge 1.0
+  d: 1: -0.0698, 2: -0.0821, 3: -0.0957, 4: -0.1012, 6: -0.0890, 8: -0.0914, 12: -0.0884, 16: -0.0948, 24: -0.0847, 32: -0.1000 | best (1, -0.06982839224169238) range -0.1012..-0.0698
+  theta: 5: -0.1011, 10: -0.1008, 21: -0.1093, 42: -0.0961, 63: -0.1053, 91: -0.1036, 126: -0.0942, 182: -0.0876, 273: -0.0902, 365: -0.1013 | range -0.1093..-0.0876
+
+== C.2 IC: mean pooled IC of every S1 configuration
+  configurations 95 mean IC range -0.0284 .. +0.0204 | outside +-0.03: 0
+  1/sqrt(1265) = 0.0281  1/sqrt(6325) = 0.0126
+
+== C.2 / K12: the train-mean predictor's pooled IC on the return target
+  null_reference_ticker_dev.json: n 12 IC -0.0208 .. +0.0167
+  null_reference_ticker_dev.json (|y|): n 12 IC -0.1339 .. +0.0555
+  null_reference_ticker_confirm.json: n 8 IC -0.0284 .. +0.0194
+  null_reference_ticker_confirm.json (|y|): n 8 IC -0.2203 .. -0.0564
+
+== fold sizes (baseline S1 rows) and pooled n
+  aapl: n_train 189..1263; pooled n_dates 1265..1295; nw lag [7]
+  megacap5: n_train 945..6315; pooled n_dates 1265..1295; nw lag [7]
+  sector5: n_train 945..6315; pooled n_dates 1265..1295; nw lag [7]
+  all S1 records aapl: n_train 189..1263
+  all S1 records megacap5: n_train 945..6315
+  all S1 records sector5: n_train 945..6315
+
+== B.4 nulls (null_reference_dev.json)
+  y: n 12 train-mean -0.0036011 zero -0.0040711
+  abs: n 12 train-mean -0.0761031 zero -0.9573708
+
+== G.1 winner vs train mean
+  winner -0.003606810 train-mean -0.003601120 diff -0.000005690
+  winner row: cv -0.003607 r2 -0.0000073 ic -0.00624 cv>0 on 0
+  (c) cv -0.09477 r2 -0.07328 ic +0.00272 cv>0 on 0
+  (d) cv -0.21618 r2 -0.16051 ic +0.01346 cv>0 on 0

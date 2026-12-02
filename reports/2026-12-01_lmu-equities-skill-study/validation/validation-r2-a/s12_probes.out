@@ -1,0 +1,51 @@
+== gcv_abstention_aapl2017lb64_d16_theta10.json: top keys ['dataset', 'checksum', 'cfg', 'folds']
+   dataset: "aapl_2017-2024_lb64"
+   checksum: "7a02fd12ebe7e7e53a10f693a0be9d8fb329522772e89e3783c6e38456746af9"
+   cfg: {"readout": "linear", "ridge": "gcv", "d": 16, "theta": 10.0}
+   fold fold=0 n_train=189 theta=10 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-2.536e+13 eval_r2_intercept_only=-0.0001717 max_abs_eval_z=8.447e+09 train_std_of_that_column=1.903e-11 train_std_raw_of_that_column=1.903e-11 max_abs_pred_minus_train_mean=7.395e+05 maxz_col=week52_low/14
+      ratios week52_low: input 28.690000534057617..28.690000534057617; order0 std/own-max 6.56e-11; orders>=1 std/own-max 0.00181..0.326; all orders std/input-scale 3.86e-13..4.18e-10; n orders 16
+   fold fold=1 n_train=442 theta=10 ridge_selected=703.8 gcv_at_edge=False null_model=False eval_r2_returned_fit=-0.01723 eval_r2_intercept_only=-0.001954 max_abs_eval_z=41.44 train_std_of_that_column=0.7281 train_std_raw_of_that_column=0.7281 max_abs_pred_minus_train_mean=0.03776 maxz_col=days_since_week52_high/15
+      ratios week52_low: input 28.690000534057617..37.560001373291016; order0 std/own-max 0.102; orders>=1 std/own-max 0.0737..0.142; all orders std/input-scale 0.000376..0.102; n orders 16
+   fold fold=2 n_train=695 theta=10 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-15.43 eval_r2_intercept_only=-0.005681 max_abs_eval_z=935.7 train_std_of_that_column=2.994e+06 train_std_raw_of_that_column=2.994e+06 max_abs_pred_minus_train_mean=1.182 maxz_col=total_shares/12
+      ratios week52_low: input 28.690000534057617..37.560001373291016; order0 std/own-max 0.0893; orders>=1 std/own-max 0.0647..0.126; all orders std/input-scale 0.00033..0.0893; n orders 16
+   fold fold=3 n_train=948 theta=10 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-0.4144 eval_r2_intercept_only=-0.001046 max_abs_eval_z=53.95 train_std_of_that_column=0.05814 train_std_raw_of_that_column=0.05814 max_abs_pred_minus_train_mean=0.05219 maxz_col=week52_low/7
+      ratios week52_low: input 28.690000534057617..53.15250015258789; order0 std/own-max 0.135; orders>=1 std/own-max 0.0864..0.138; all orders std/input-scale 0.000312..0.135; n orders 16
+   fold fold=4 n_train=1201 theta=10 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-0.1093 eval_r2_intercept_only=-0.003914 max_abs_eval_z=23.4 train_std_of_that_column=1.485 train_std_raw_of_that_column=1.485 max_abs_pred_minus_train_mean=0.03496 maxz_col=days_since_week52_low/14
+      ratios week52_low: input 28.690000534057617..116.20999908447266; order0 std/own-max 0.201; orders>=1 std/own-max 0.062..0.135; all orders std/input-scale 0.000485..0.201; n orders 16
+== gcv_abstention_aapl2017lb64_d16_theta21.json: top keys ['dataset', 'checksum', 'cfg', 'folds']
+   dataset: "aapl_2017-2024_lb64"
+   checksum: "7a02fd12ebe7e7e53a10f693a0be9d8fb329522772e89e3783c6e38456746af9"
+   cfg: {"readout": "linear", "ridge": "gcv", "d": 16, "theta": 21.0}
+   fold fold=0 n_train=189 theta=21 ridge_selected=1000 gcv_at_edge=True null_model=True eval_r2_returned_fit=-3.885e+13 eval_r2_intercept_only=-0.0001717 max_abs_eval_z=4.212e+09 train_std_of_that_column=2.106e-09 train_std_raw_of_that_column=2.106e-09 max_abs_pred_minus_train_mean=5.014e+05 maxz_col=week52_low/0
+      ratios week52_low: input 28.690000534057617..28.690000534057617; order0 std/own-max 7.34e-11; orders>=1 std/own-max 0.00631..0.451; all orders std/input-scale 1.36e-12..3.98e-10; n orders 16
+   fold fold=1 n_train=442 theta=21 ridge_selected=703.8 gcv_at_edge=False null_model=False eval_r2_returned_fit=-0.06883 eval_r2_intercept_only=-0.001954 max_abs_eval_z=32.78 train_std_of_that_column=0.8438 train_std_raw_of_that_column=0.8438 max_abs_pred_minus_train_mean=0.03159 maxz_col=days_since_week52_high/15
+      ratios week52_low: input 28.690000534057617..37.560001373291016; order0 std/own-max 0.102; orders>=1 std/own-max 0.111..0.176; all orders std/input-scale 0.000431..0.102; n orders 16
+   fold fold=2 n_train=695 theta=21 ridge_selected=1000 gcv_at_edge=True null_model=True eval_r2_returned_fit=-10.78 eval_r2_intercept_only=-0.005681 max_abs_eval_z=823.2 train_std_of_that_column=1.699e+06 train_std_raw_of_that_column=1.699e+06 max_abs_pred_minus_train_mean=0.6816 maxz_col=total_shares/15
+      ratios week52_low: input 28.690000534057617..37.560001373291016; order0 std/own-max 0.0896; orders>=1 std/own-max 0.0982..0.16; all orders std/input-scale 0.000414..0.0896; n orders 16
+   fold fold=3 n_train=948 theta=21 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-0.282 eval_r2_intercept_only=-0.001046 max_abs_eval_z=52.3 train_std_of_that_column=0.02242 train_std_raw_of_that_column=0.02242 max_abs_pred_minus_train_mean=0.03663 maxz_col=week52_low/15
+      ratios week52_low: input 28.690000534057617..53.15250015258789; order0 std/own-max 0.134; orders>=1 std/own-max 0.102..0.164; all orders std/input-scale 0.000422..0.134; n orders 16
+   fold fold=4 n_train=1201 theta=21 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-0.09057 eval_r2_intercept_only=-0.003914 max_abs_eval_z=17.21 train_std_of_that_column=1.516 train_std_raw_of_that_column=1.516 max_abs_pred_minus_train_mean=0.0324 maxz_col=days_since_week52_low/15
+      ratios week52_low: input 28.690000534057617..116.20999908447266; order0 std/own-max 0.198; orders>=1 std/own-max 0.0648..0.158; all orders std/input-scale 0.000672..0.198; n orders 16
+== gcv_abstention_aapl2017lb64_d16_theta5.json: top keys ['dataset', 'checksum', 'cfg', 'folds']
+   dataset: "aapl_2017-2024_lb64"
+   checksum: "7a02fd12ebe7e7e53a10f693a0be9d8fb329522772e89e3783c6e38456746af9"
+   cfg: {"readout": "linear", "ridge": "gcv", "d": 16, "theta": 5.0}
+   fold fold=0 n_train=189 theta=5 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-1.973e+13 eval_r2_intercept_only=-0.0001717 max_abs_eval_z=2.155e+10 train_std_of_that_column=6.408e-12 train_std_raw_of_that_column=6.408e-12 max_abs_pred_minus_train_mean=5.24e+05 maxz_col=week52_low/15
+      ratios week52_low: input 28.690000534057617..28.690000534057617; order0 std/own-max 6.11e-11; orders>=1 std/own-max 0.00105..0.418; all orders std/input-scale 2.23e-13..2.71e-10; n orders 16
+   fold fold=1 n_train=442 theta=5 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-0.07608 eval_r2_intercept_only=-0.001954 max_abs_eval_z=48.3 train_std_of_that_column=0.6253 train_std_raw_of_that_column=0.6253 max_abs_pred_minus_train_mean=0.04726 maxz_col=days_since_week52_high/15
+      ratios week52_low: input 28.690000534057617..37.560001373291016; order0 std/own-max 0.102; orders>=1 std/own-max 0.0734..0.0999; all orders std/input-scale 0.000221..0.102; n orders 16
+   fold fold=2 n_train=695 theta=5 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-6.061 eval_r2_intercept_only=-0.005681 max_abs_eval_z=1296 train_std_of_that_column=2.161e+06 train_std_raw_of_that_column=2.161e+06 max_abs_pred_minus_train_mean=0.8626 maxz_col=total_shares/10
+      ratios week52_low: input 28.690000534057617..37.560001373291016; order0 std/own-max 0.0892; orders>=1 std/own-max 0.0615..0.0957; all orders std/input-scale 0.000211..0.0892; n orders 16
+   fold fold=3 n_train=948 theta=5 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-0.3706 eval_r2_intercept_only=-0.001046 max_abs_eval_z=58.13 train_std_of_that_column=0.03686 train_std_raw_of_that_column=0.03686 max_abs_pred_minus_train_mean=0.05359 maxz_col=week52_low/8
+      ratios week52_low: input 28.690000534057617..53.15250015258789; order0 std/own-max 0.135; orders>=1 std/own-max 0.0654..0.105; all orders std/input-scale 0.00022..0.135; n orders 16
+   fold fold=4 n_train=1201 theta=5 ridge_selected=1000 gcv_at_edge=True null_model=False eval_r2_returned_fit=-0.132 eval_r2_intercept_only=-0.003914 max_abs_eval_z=35.51 train_std_of_that_column=0.8479 train_std_raw_of_that_column=0.8479 max_abs_pred_minus_train_mean=0.03791 maxz_col=days_since_week52_low/15
+      ratios week52_low: input 28.690000534057617..116.20999908447266; order0 std/own-max 0.202; orders>=1 std/own-max 0.0536..0.104; all orders std/input-scale 0.000308..0.202; n orders 16
+== gcv_abstention_aapl2017lb64_d2_thetaauto.json: top keys ['dataset', 'checksum', 'cfg', 'folds']
+   dataset: "aapl_2017-2024_lb64"
+   checksum: "7a02fd12ebe7e7e53a10f693a0be9d8fb329522772e89e3783c6e38456746af9"
+   cfg: {"readout": "linear", "ridge": "gcv", "d": 2, "theta": null}
+   fold fold=0 n_train=189 theta=91 ridge_selected=495.4 gcv_at_edge=False null_model=False eval_r2_returned_fit=-0.09813 eval_r2_intercept_only=-0.0001717 max_abs_eval_z=71.1 train_std_of_that_column=0.1168 train_std_raw_of_that_column=0.1168 max_abs_pred_minus_train_mean=0.01138 maxz_col=week52_low/0
+   fold fold=1 n_train=442 theta=91 ridge_selected=0.0001366 gcv_at_edge=False null_model=False eval_r2_returned_fit=-178.8 eval_r2_intercept_only=-0.001954 max_abs_eval_z=32.44 train_std_of_that_column=5.783 train_std_raw_of_that_column=5.783 max_abs_pred_minus_train_mean=0.696 maxz_col=days_since_week52_high/0
+   fold fold=2 n_train=695 theta=91 ridge_selected=0.1081 gcv_at_edge=False null_model=False eval_r2_returned_fit=-1.01e+04 eval_r2_intercept_only=-0.005681 max_abs_eval_z=85.73 train_std_of_that_column=2.111e+10 train_std_raw_of_that_column=2.111e+10 max_abs_pred_minus_train_mean=4.077 maxz_col=market_cap/0
+   fold fold=3 n_train=948 theta=91 ridge_selected=0.001597 gcv_at_edge=False null_model=False eval_r2_returned_fit=-131 eval_r2_intercept_only=-0.001046 max_abs_eval_z=12.16 train_std_of_that_column=5.936 train_std_raw_of_that_column=5.936 max_abs_pred_minus_train_mean=0.3877 maxz_col=week52_low/0
+   fold fold=4 n_train=1201 theta=91 ridge_selected=4.764e-05 gcv_at_edge=False null_model=False eval_r2_returned_fit=-10.7 eval_r2_intercept_only=-0.003914 max_abs_eval_z=4.629 train_std_of_that_column=23.16 train_std_raw_of_that_column=23.16 max_abs_pred_minus_train_mean=0.1242 maxz_col=days_since_week52_low/1

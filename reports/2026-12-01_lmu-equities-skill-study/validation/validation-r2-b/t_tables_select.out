@@ -1,0 +1,9 @@
+s1_ofat_tables.md: BYTE-identical
+s2_prototypes_tables.md: BYTE-identical
+s3_volatility_tables.md: BYTE-identical
+s3_volatility_tables_by_universe.md: BYTE-identical
+s4_guard_tables.md: BYTE-identical
+s4b_clamp_tables.md: BYTE-identical
+g06_confirmation_tables.md: BYTE-identical
+selection.json (--top 12): BYTE-identical
+g06_confirmation.json (emitted): BYTE-identical

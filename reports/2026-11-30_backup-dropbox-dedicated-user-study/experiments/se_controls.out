@@ -1,0 +1,27 @@
+findmnt: /home /dev/sdb3 ext4 rw,relatime
+getent 4242: none | getent 4243: none
+run directory: scratch-20261130T033249Z
+=== C1: SC-K1 re-run (D:1796-1798 over the section 1.3 master and an E5-shaped volume) ===
+  access u:4242:r-x: ok
+  default u::rwx,g::r-x,u:4242:rw-,m::rwx,o::---: ok
+  new volume: 0o660 | user::rw- | user:4242:rw- #effective:rw- | group::r-x #effective:r-- | mask::rw- | other::---
+  after D:1797 chmod 0640: 0o640 | user::rw- | user:4242:rw- #effective:r-- | group::r-x #effective:r-- | mask::r-- | other::---
+  D:1798 setfacl -R -m g:4243:rX -m d:g:4243:rX: ok
+  after D:1798: 0o670 | user::rw- | user:4242:rw- #effective:rw- | group::r-x #effective:r-x | group:4243:r-x #effective:r-x | mask::rwx | other::---
+  G3's explicit mask on the volume, setfacl -m m::rw-: ok
+  after m::rw-: 0o660 | user::rw- | user:4242:rw- #effective:rw- | group::r-x #effective:r-- | group:4243:r-x #effective:r-- | mask::rw- | other::---
+=== C2: ls and a lone user.* xattr (no ACL) ===
+  c2-dir getfacl (no named entries expected): user::rwx | group::r-x | other::r-x
+  ls -ld c2-dir: drwxr-xr-x+
+  gnuls -ld c2-dir: drwxr-xr-x
+  c2-file getfacl (no named entries expected): user::rw- | group::r-- | other::r--
+  ls -ld c2-file: -rw-r--r--+
+  gnuls -ld c2-file: -rw-r--r--
+=== C3: GNU cp -a and a user.* xattr ===
+  cp -a: ok
+  cp -a --no-preserve=xattr: ok
+  c3-src user xattrs: ['user.com.example.attrs']
+  c3-copy-a user xattrs: ['user.com.example.attrs']
+  c3-copy-a-noxattr user xattrs: []
+cleanup setfacl -R -b: ok
+objects still carrying an extended ACL: none

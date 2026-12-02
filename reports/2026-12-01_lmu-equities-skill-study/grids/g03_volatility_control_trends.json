@@ -1,0 +1,213 @@
+{
+ "description": "S3: architecture and metaparameter trends measured where the LMU has signal -- the H4 positive control (target = |next-day log return|, harness only) -- on the 12 development datasets. The absret + d=1 rows are the naive rolling-volatility benchmark the LMU must beat to add value.",
+ "blocks": [
+  {
+   "name": "vol-features",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 16,
+    "theta": null,
+    "proto": {
+     "target": "abs"
+    }
+   },
+   "axes": {
+    "proto.features": [
+     "raw",
+     "window_z",
+     "logrel",
+     "returns",
+     "ret_range",
+     "absret",
+     "absret_range"
+    ],
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "vol-d",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "theta": null,
+    "proto": {
+     "target": "abs",
+     "features": "absret_range",
+     "alignment": "current"
+    }
+   },
+   "axes": {
+    "d": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     12,
+     16,
+     24,
+     32
+    ]
+   }
+  },
+  {
+   "name": "vol-theta",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 8,
+    "proto": {
+     "target": "abs",
+     "features": "absret_range",
+     "alignment": "current"
+    }
+   },
+   "axes": {
+    "theta": [
+     3.0,
+     5.0,
+     10.0,
+     21.0,
+     42.0,
+     63.0,
+     91.0,
+     126.0,
+     182.0
+    ]
+   }
+  },
+  {
+   "name": "vol-multitheta",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 8,
+    "theta": null,
+    "proto": {
+     "target": "abs",
+     "features": "absret_range",
+     "alignment": "current"
+    }
+   },
+   "axes": {
+    "proto.theta_multipliers": [
+     [
+      1.0
+     ],
+     [
+      0.25,
+      1.0
+     ],
+     [
+      0.1,
+      0.33,
+      1.0
+     ],
+     [
+      0.05,
+      0.2,
+      1.0
+     ],
+     [
+      0.05,
+      0.2,
+      1.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "vol-readout-linear",
+   "base": {
+    "readout": "linear",
+    "d": 8,
+    "theta": null,
+    "proto": {
+     "target": "abs",
+     "features": "absret_range",
+     "alignment": "current"
+    }
+   },
+   "axes": {
+    "ridge": [
+     0.0,
+     0.1,
+     1.0,
+     10.0,
+     100.0,
+     1000.0,
+     10000.0,
+     "gcv"
+    ]
+   }
+  },
+  {
+   "name": "vol-readout-rff",
+   "base": {
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 8,
+    "theta": null,
+    "proto": {
+     "target": "abs",
+     "features": "absret_range",
+     "alignment": "current"
+    }
+   },
+   "axes": {
+    "ridge": [
+     0.1,
+     1.0,
+     10.0,
+     100.0,
+     1000.0,
+     "gcv"
+    ]
+   }
+  },
+  {
+   "name": "vol-benchmark-rollmean",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 1,
+    "proto": {
+     "target": "abs",
+     "features": "absret",
+     "alignment": "current"
+    }
+   },
+   "axes": {
+    "theta": [
+     5.0,
+     10.0,
+     21.0,
+     42.0,
+     63.0,
+     91.0
+    ]
+   }
+  }
+ ],
+ "datasets": [
+  "aapl_2015-2022_lb32",
+  "aapl_2015-2022_lb64",
+  "aapl_2017-2024_lb32",
+  "aapl_2017-2024_lb64",
+  "megacap5_2015-2022_lb32",
+  "megacap5_2015-2022_lb64",
+  "megacap5_2017-2024_lb32",
+  "megacap5_2017-2024_lb64",
+  "sector5_2015-2022_lb32",
+  "sector5_2015-2022_lb64",
+  "sector5_2017-2024_lb32",
+  "sector5_2017-2024_lb64"
+ ]
+}

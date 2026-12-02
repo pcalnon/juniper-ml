@@ -1,0 +1,20 @@
+returns_min D: pooled IC negative 10/12; within-fold IC mean -0.0231, negative folds 45/60; datasets with negative mean within-fold IC 10/12; pooled IC below the train-mean predictor's pooled IC on 10/12
+returns_min C: pooled IC negative 8/8; within-fold IC mean -0.0182, negative folds 19/40; datasets with negative mean within-fold IC 7/8; pooled IC below the train-mean predictor's pooled IC on 6/8
+     c1_2015-2022_lb32        pooled IC -0.0803 (train-mean's +0.0015) within-fold [-0.023, 0.007, 0.015, -0.195, -0.015] mean -0.0422 R2 -0.0205
+     c1_2015-2022_lb64        pooled IC -0.0861 (train-mean's +0.0094) within-fold [0.014, 0.023, 0.032, -0.237, 0.03] mean -0.0276 R2 -0.0190
+     c2_2015-2022_lb32        pooled IC -0.0440 (train-mean's -0.0060) within-fold [0.035, 0.02, 0.021, -0.077, -0.095] mean -0.0193 R2 -0.0143
+     c2_2015-2022_lb64        pooled IC -0.0268 (train-mean's +0.0032) within-fold [0.051, 0.024, 0.003, -0.114, -0.033] mean -0.0140 R2 -0.0090
+     megacap5_2019-2026_lb32  pooled IC -0.0009 (train-mean's -0.0056) within-fold [0.041, -0.02, -0.007, -0.092, 0.048] mean -0.0059 R2 -0.0114
+     megacap5_2019-2026_lb64  pooled IC -0.0037 (train-mean's -0.0284) within-fold [0.081, -0.041, 0.007, -0.049, 0.008] mean +0.0012 R2 -0.0122
+     sector5_2019-2026_lb32   pooled IC -0.0132 (train-mean's +0.0094) within-fold [0.024, -0.096, -0.01, -0.027, 0.025] mean -0.0168 R2 -0.0119
+     sector5_2019-2026_lb64   pooled IC -0.0242 (train-mean's +0.0194) within-fold [0.038, -0.076, -0.041, -0.046, 0.019] mean -0.0212 R2 -0.0193
+ret_range   D: pooled IC negative 10/12; within-fold IC mean -0.0170, negative folds 41/60; datasets with negative mean within-fold IC 10/12; pooled IC below the train-mean predictor's pooled IC on 8/12
+ret_range   C: pooled IC negative 8/8; within-fold IC mean -0.0264, negative folds 28/40; datasets with negative mean within-fold IC 8/8; pooled IC below the train-mean predictor's pooled IC on 7/8
+     c1_2015-2022_lb32        pooled IC -0.0695 (train-mean's +0.0015) within-fold [-0.001, -0.027, -0.009, -0.164, -0.031] mean -0.0463 R2 -0.0244
+     c1_2015-2022_lb64        pooled IC -0.0786 (train-mean's +0.0094) within-fold [0.018, -0.031, 0.026, -0.215, -0.001] mean -0.0406 R2 -0.0240
+     c2_2015-2022_lb32        pooled IC -0.0491 (train-mean's -0.0060) within-fold [0.031, -0.052, 0.021, -0.097, -0.074] mean -0.0341 R2 -0.0223
+     c2_2015-2022_lb64        pooled IC -0.0246 (train-mean's +0.0032) within-fold [0.022, -0.025, 0.009, -0.107, 0.013] mean -0.0177 R2 -0.0152
+     megacap5_2019-2026_lb32  pooled IC -0.0101 (train-mean's -0.0056) within-fold [0.105, -0.036, -0.041, -0.092, -0.042] mean -0.0213 R2 -0.0207
+     megacap5_2019-2026_lb64  pooled IC -0.0142 (train-mean's -0.0284) within-fold [0.079, -0.04, -0.014, -0.067, -0.043] mean -0.0170 R2 -0.0246
+     sector5_2019-2026_lb32   pooled IC -0.0115 (train-mean's +0.0094) within-fold [0.027, -0.078, -0.034, 0.014, -0.028] mean -0.0197 R2 -0.0188
+     sector5_2019-2026_lb64   pooled IC -0.0002 (train-mean's +0.0194) within-fold [0.035, -0.059, -0.009, -0.022, -0.017] mean -0.0144 R2 -0.0233

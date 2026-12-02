@@ -1,0 +1,8 @@
+1104 task(s) to run (0 already done) with 12 worker(s)
+[200/1104] aapl_2017-2024_lb32 cv_r2=-0.00342 r2os=-0.00043 {"d": 16, "proto": {"feature_subset": [0, 1, 2, 3, 4]}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0, "theta": null}
+[400/1104] megacap5_2015-2022_lb32 cv_r2=-0.00233 r2os=-0.00035 {"d": 16, "proto": {"theta_multipliers": [1.0]}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0, "theta": null}
+[600/1104] megacap5_2017-2024_lb32 cv_r2=-0.26013 r2os=-0.15963 {"d": 16, "proto": {"alignment": "previous", "features": "raw", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": null}
+[800/1104] sector5_2015-2022_lb32 cv_r2=+0.07693 r2os=+0.23645 {"d": 16, "proto": {"alignment": "current", "features": "returns", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": null}
+[1000/1104] sector5_2017-2024_lb32 cv_r2=-0.20009 r2os=-0.14777 {"d": 16, "proto": {"theta_multipliers": [0.1, 0.33, 1.0]}, "readout": "linear", "ridge": "gcv", "theta": null}
+[1104/1104] sector5_2017-2024_lb64 cv_r2=-0.23835 r2os=-0.17961 {"d": 16, "proto": {"theta_multipliers": [0.05, 0.2, 1.0, 3.0]}, "readout": "linear", "ridge": "gcv", "theta": null}
+sweep: 0 error(s)

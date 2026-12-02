@@ -1,0 +1,27 @@
+start 2026-12-02T10:00:06Z harness 28b8f6a3000d
++ holdout g07_holdout_dev
+GCV: the intercept-only model (GCV 0.000329868) beats every grid point (best 0.000334112 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000333026) beats every grid point (best 0.000338964 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000386781) beats every grid point (best 0.000393841 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000394881) beats every grid point (best 0.000406821 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000423733) beats every grid point (best 0.000426044 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000492114) beats every grid point (best 0.000494143 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000499392) beats every grid point (best 0.000503538 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+g07 holdout exit 0  10:05:26Z
++ console log vs committed console log
+g07 console log: BYTE
++ compare g07 with the README's compare script
+Traceback (most recent call last):
+  File "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/util/ad-hoc/2026-12-02_lmu_equities_compare_results.py", line 53, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/util/ad-hoc/2026-12-02_lmu_equities_compare_results.py", line 40, in main
+    new, old = load(sys.argv[1]), load(sys.argv[2])
+               ~~~~^^^^^^^^^^^^^
+  File "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/util/ad-hoc/2026-12-02_lmu_equities_compare_results.py", line 30, in load
+    return {r["task_id"]: r for r in (json.loads(line) for line in fh if line.strip())}
+            ~^^^^^^^^^^^
+KeyError: 'task_id'
+g07 compare exit 1
+end 2026-12-02T10:05:26Z

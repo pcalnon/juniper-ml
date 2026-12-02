@@ -1,0 +1,6 @@
+696 task(s) to run (0 already done) with 12 worker(s)
+[200/696] aapl_2017-2024_lb64 cv_r2=-0.07199 r2os=+0.05293 {"d": 8, "proto": {"alignment": "current", "features": "absret_range", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": 91.0}
+[400/696] megacap5_2017-2024_lb64 cv_r2=+0.09430 r2os=+0.15810 {"d": 1, "proto": {"alignment": "current", "features": "absret", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": 63.0}
+[600/696] sector5_2017-2024_lb32 cv_r2=+0.11314 r2os=+0.22480 {"d": 8, "proto": {"alignment": "current", "features": "absret_range", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": 3.0}
+[696/696] sector5_2017-2024_lb64 cv_r2=-0.14230 r2os=-0.00788 {"d": 16, "proto": {"alignment": "current", "features": "window_z", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": null}
+sweep: 0 error(s)

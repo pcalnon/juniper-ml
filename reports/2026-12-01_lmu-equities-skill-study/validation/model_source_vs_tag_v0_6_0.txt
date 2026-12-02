@@ -1,0 +1,6 @@
+tag juniper-recurrence-model-v0.6.0: 8 .py files; local 8; identical 7; differ ['data.py']; only local []; only in tag []
+    --- tag:data.py
+    +++ local:data.py
+    @@ -48 +48 @@
+    -#: lives. ``"auto"`` is ruling R8's alternative, applied pending the owner's re-ruling. The plan
+    +#: lives. ``"auto"`` is ruling R8's alternative, applied pending the Overtoad's re-ruling. The plan

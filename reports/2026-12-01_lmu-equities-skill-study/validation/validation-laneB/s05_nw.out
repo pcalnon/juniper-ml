@@ -1,0 +1,24 @@
+GCV: the intercept-only model (GCV 5.89296e-05) beats every grid point (best 5.99672e-05 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+positive control dm_t by Newey-West lag (harness lag rule first)
+  aapl_2015-2022_lb32        T=1295 R2os +0.1642  lag7:+2.76  lag15:+2.16  lag30:+1.85  lag60:+1.75  lag120:+1.79   acf(1,5,20) of loss diff +0.287 +0.270 +0.071
+  aapl_2015-2022_lb64        T=1265 R2os +0.1404  lag7:+2.52  lag15:+1.97  lag30:+1.70  lag60:+1.60  lag120:+1.64   acf(1,5,20) of loss diff +0.302 +0.228 +0.075
+  aapl_2017-2024_lb32        T=1290 R2os +0.1422  lag7:+2.42  lag15:+1.91  lag30:+1.63  lag60:+1.53  lag120:+1.55   acf(1,5,20) of loss diff +0.217 +0.238 +0.088
+  aapl_2017-2024_lb64        T=1265 R2os +0.1147  lag7:+2.33  lag15:+1.85  lag30:+1.60  lag60:+1.51  lag120:+1.54   acf(1,5,20) of loss diff +0.285 +0.191 +0.071
+  megacap5_2015-2022_lb32    T=1295 R2os +0.2021  lag7:+3.29  lag15:+2.67  lag30:+2.32  lag60:+2.17  lag120:+2.20   acf(1,5,20) of loss diff +0.522 +0.253 +0.070
+  megacap5_2015-2022_lb64    T=1269 R2os +0.1919  lag7:+3.24  lag15:+2.61  lag30:+2.26  lag60:+2.11  lag120:+2.14   acf(1,5,20) of loss diff +0.492 +0.261 +0.073
+  megacap5_2017-2024_lb32    T=1293 R2os +0.2006  lag7:+4.25  lag15:+3.46  lag30:+3.00  lag60:+2.83  lag120:+2.94   acf(1,5,20) of loss diff +0.409 +0.185 +0.077
+  megacap5_2017-2024_lb64    T=1265 R2os +0.1690  lag7:+3.55  lag15:+2.90  lag30:+2.53  lag60:+2.39  lag120:+2.42   acf(1,5,20) of loss diff +0.462 +0.174 +0.070
+  sector5_2015-2022_lb32     T=1295 R2os +0.2595  lag7:+2.64  lag15:+2.03  lag30:+1.70  lag60:+1.53  lag120:+1.46   acf(1,5,20) of loss diff +0.658 +0.557 +0.117
+  sector5_2015-2022_lb64     T=1269 R2os +0.2636  lag7:+2.71  lag15:+2.08  lag30:+1.74  lag60:+1.57  lag120:+1.49   acf(1,5,20) of loss diff +0.663 +0.571 +0.118
+  sector5_2017-2024_lb32     T=1293 R2os +0.2280  lag7:+2.99  lag15:+2.29  lag30:+1.91  lag60:+1.71  lag120:+1.63   acf(1,5,20) of loss diff +0.600 +0.569 +0.126
+  sector5_2017-2024_lb64     T=1265 R2os +0.2136  lag7:+2.91  lag15:+2.22  lag30:+1.85  lag60:+1.66  lag120:+1.59   acf(1,5,20) of loss diff +0.546 +0.552 +0.126
+  c1_2015-2022_lb32          T=1295 R2os +0.2368  lag7:+2.12  lag15:+1.65  lag30:+1.41  lag60:+1.31  lag120:+1.29   acf(1,5,20) of loss diff +0.628 +0.484 +0.098
+  c1_2015-2022_lb64          T=1269 R2os +0.2348  lag7:+2.19  lag15:+1.69  lag30:+1.45  lag60:+1.34  lag120:+1.32   acf(1,5,20) of loss diff +0.640 +0.497 +0.104
+  c2_2015-2022_lb32          T=1295 R2os +0.2332  lag7:+2.17  lag15:+1.72  lag30:+1.49  lag60:+1.38  lag120:+1.35   acf(1,5,20) of loss diff +0.681 +0.444 +0.064
+  c2_2015-2022_lb64          T=1269 R2os +0.2314  lag7:+2.17  lag15:+1.71  lag30:+1.48  lag60:+1.37  lag120:+1.34   acf(1,5,20) of loss diff +0.661 +0.423 +0.063
+  megacap5_2019-2026_lb32    T=1293 R2os +0.1948  lag7:+3.72  lag15:+3.05  lag30:+2.68  lag60:+2.54  lag120:+2.52   acf(1,5,20) of loss diff +0.342 +0.196 +0.121
+  megacap5_2019-2026_lb64    T=1265 R2os +0.1316  lag7:+5.77  lag15:+5.42  lag30:+5.21  lag60:+5.06  lag120:+5.56   acf(1,5,20) of loss diff +0.039 +0.046 +0.115
+  sector5_2019-2026_lb32     T=1293 R2os +0.2211  lag7:+2.89  lag15:+2.23  lag30:+1.86  lag60:+1.66  lag120:+1.54   acf(1,5,20) of loss diff +0.595 +0.555 +0.223
+  sector5_2019-2026_lb64     T=1265 R2os +0.1482  lag7:+5.50  lag15:+4.85  lag30:+4.19  lag60:+3.49  lag120:+3.17   acf(1,5,20) of loss diff +0.217 +0.115 +0.082
+  datasets with dm_t > 2 by lag: {7: 20, 15: 13, 30: 7, 60: 7, 120: 7}

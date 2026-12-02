@@ -1,0 +1,29 @@
+302 return-target configurations ranked over 12 datasets (81 service-supported); 0 duplicate conflict(s)
+
+top overall:
+  cv_r2=-0.00361 (+0/12) r2os=-0.00001 (+2) ic=-0.0062 dm_t=-0.59 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0} 
+  cv_r2=-0.00362 (+0/12) r2os=-0.00002 (+2) ic=-0.0068 dm_t=-0.60 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 30000.0} 
+  cv_r2=-0.00366 (+0/12) r2os=-0.00007 (+1) ic=-0.0078 dm_t=-0.64 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 10000.0} 
+  cv_r2=-0.00368 (+0/12) r2os=-0.00006 (+3) ic=-0.0041 dm_t=-0.45 (>2: 0) {"d": 16, "readout": "linear", "ridge": 1000000.0} 
+  cv_r2=-0.00377 (+0/12) r2os=-0.00019 (+0) ic=-0.0094 dm_t=-0.72 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 3000.0} 
+  cv_r2=-0.00390 (+0/12) r2os=-0.00036 (+1) ic=-0.0107 dm_t=-0.78 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0} {"theta_multipliers": [0.1, 0.33, 1.0]}
+  cv_r2=-0.00392 (+0/12) r2os=-0.00036 (+0) ic=-0.0101 dm_t=-0.76 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0} {"theta_multipliers": [0.25, 1.0]}
+  cv_r2=-0.00394 (+0/12) r2os=-0.00038 (+1) ic=-0.0105 dm_t=-0.80 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0} {"theta_multipliers": [0.05, 0.2, 1.0, 3.0]}
+  cv_r2=-0.00395 (+0/12) r2os=-0.00038 (+1) ic=-0.0110 dm_t=-0.80 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0} {"features": "window_z"}
+  cv_r2=-0.00396 (+0/12) r2os=-0.00041 (+1) ic=-0.0116 dm_t=-0.85 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0} {"theta_multipliers": [0.05, 0.2, 1.0]}
+  cv_r2=-0.00396 (+0/12) r2os=-0.00040 (+0) ic=-0.0114 dm_t=-0.82 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0} {"alignment": "current", "features": "window_z"}
+  cv_r2=-0.00397 (+0/12) r2os=-0.00042 (+1) ic=-0.0115 dm_t=-0.87 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0} {"alignment": "current", "features": "returns"}
+
+top service-supported:
+  cv_r2=-0.00361 (+0/12) r2os=-0.00001 (+2) ic=-0.0062 dm_t=-0.59 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0} 
+  cv_r2=-0.00362 (+0/12) r2os=-0.00002 (+2) ic=-0.0068 dm_t=-0.60 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 30000.0} 
+  cv_r2=-0.00366 (+0/12) r2os=-0.00007 (+1) ic=-0.0078 dm_t=-0.64 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 10000.0} 
+  cv_r2=-0.00368 (+0/12) r2os=-0.00006 (+3) ic=-0.0041 dm_t=-0.45 (>2: 0) {"d": 16, "readout": "linear", "ridge": 1000000.0} 
+  cv_r2=-0.00377 (+0/12) r2os=-0.00019 (+0) ic=-0.0094 dm_t=-0.72 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 3000.0} 
+  cv_r2=-0.00400 (+0/12) r2os=-0.00042 (+0) ic=-0.0108 dm_t=-0.86 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0} 
+  cv_r2=-0.00457 (+0/12) r2os=-0.00089 (+0) ic=-0.0116 dm_t=-1.11 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 300.0} 
+  cv_r2=-0.00480 (+0/12) r2os=-0.00092 (+2) ic=-0.0015 dm_t=-0.87 (>2: 0) {"d": 16, "readout": "linear", "ridge": 100000.0} 
+  cv_r2=-0.00521 (+0/12) r2os=-0.00143 (+2) ic=-0.0022 dm_t=-1.06 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 64, "rff_gamma": "median", "ridge": 100.0} 
+  cv_r2=-0.00538 (+0/12) r2os=-0.00165 (+0) ic=-0.0069 dm_t=-1.21 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 128, "rff_gamma": "median", "ridge": 100.0} 
+  cv_r2=-0.00550 (+0/12) r2os=-0.00159 (+0) ic=-0.0093 dm_t=-1.28 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 2048, "rff_gamma": "median", "ridge": 100.0} 
+  cv_r2=-0.00551 (+0/12) r2os=-0.00162 (+0) ic=-0.0094 dm_t=-1.31 (>2: 0) {"d": 16, "readout": "rff", "rff_features": 1024, "rff_gamma": "median", "ridge": 100.0} 
