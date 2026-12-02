@@ -1,0 +1,59 @@
+# bash util/ad-hoc/2026-12-02_lmu_equities_final_harness_checks.bash   (run 2026-12-02, finished 10:46:22Z, exit 0)
+# The committed harness (3f76d3661ada, round 2's fixes) re-verifies the evidence: the late evidence, lane C's
+# 141-record recompute, the g07 held-out sweep and four parity cells (note B.5, J.2). After it, the service tables
+# and the cells archives were re-made with the round-2 scripts, and lane c's parity from the evidence alone was re-run
+# with the committed harness (the last three sections).
+harness sha256: 3f76d3661ada
+=== late evidence
+late-evidence exit=0
+--- comparisons (committed harness 3f76d3661ada)
+null_reference_ticker_dev.json: byte-identical
+null_reference_ticker_confirm.json: byte-identical
+dm_lags.jsonl (dev then confirmation): byte-identical
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: committed 108 task(s) in 108 record(s), fresh 108 in 108, compared 108, differ 0, missing 0, extra 0; harness fresh ['3f76d3661ada'], committed ['fb82353a0a21']
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_confirm.jsonl.gz: committed 24 task(s) in 24 record(s), fresh 24 in 24, compared 24, differ 0, missing 0, extra 0; harness fresh ['3f76d3661ada'], committed ['fb82353a0a21']
+=== 141-record recompute
+r141 exit=0
+recomputed 141 records: 0 differ
+by file/version: {('s1_ofat.jsonl.gz', '49845794e4e1'): 6, ('s1_ofat.jsonl.gz', '450efe2a472d'): 24, ('g02_prototypes.jsonl.gz', 'fd87594f0f74'): 42, ('g03_volatility_control_trends.jsonl.gz', '27a0cefbd2f8'): 21, ('g04_std_guard_abstain.jsonl.gz', '2da2cde17407'): 15, ('g05_clamp.jsonl.gz', '3de20adbc921'): 18, ('g06_confirmation.jsonl.gz', '3de20adbc921'): 15}
+=== g07 holdout sweep (48 tasks)
+holdout exit=0
+tmp/final_checks/g07.console.log reports/2026-12-01_lmu-equities-skill-study/results/g07_holdout_dev.console.log differ: byte 3003, line 25
+reports/2026-12-01_lmu-equities-skill-study/results/g07_holdout_dev.jsonl.gz: committed 48 task(s) in 48 record(s), fresh 48 in 48, compared 48, differ 0, missing 0, extra 0; harness fresh ['3f76d3661ada'], committed ['3de20adbc921']
+g07 compare exit=0
+=== parity: C3 c011 + c001 at 2 threads (service's), harcot c003 + c009 native
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.314824 harness=-0.314824 c011-22e905af linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+parity: 1 cell(s) compared, 0 mismatch(es), 1 run(s) skipped
+  skipped c001-4aaec7fd (no NPZ of its own): /home/pcalnon/.local/state/juniper-experiments/20261202T013705Z-0c3f
+parity c3 exit=0
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.110496 harness=-0.110496 c003-2d4bb0cb rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.260106 harness=-0.260106 c009-817c397b rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+parity: 2 cell(s) compared, 0 mismatch(es), 0 run(s) skipped
+parity harcot exit=0
+# g07 console log: the re-run's log was written with stderr, so it also holds 8 GCV warning lines from the model;
+# its 48 result lines are byte-identical to the committed log's, in the same order (grep -v '^GCV' | cmp).
+=== service tables: bash util/ad-hoc/2026-12-02_lmu_equities_regen_service_tables.bash
+l1_service_tables.json: BYTE
+c3_confirmation_service_tables.json: BYTE
+c1_confirmation_service_tables.json: BYTE
+l1_service_tables.md (stdout): BYTE
+regen exit=0
+=== cells archives: python3 util/ad-hoc/2026-12-02_lmu_equities_repack_check.py
+lmu-equities-c0-confirmation-mint-20261202T004245Z: committed 110 members, re-packed 110; identical members (name, type, size, sha256, mtime, owner): True
+lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: committed 113 members, re-packed 113; identical members (name, type, size, sha256, mtime, owner): True
+lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: committed 157 members, re-packed 157; identical members (name, type, size, sha256, mtime, owner): True
+lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: committed 155 members, re-packed 155; identical members (name, type, size, sha256, mtime, owner): True
+lmu-equities-l1-lookback-datasets-20261202T003343Z: committed 469 members, re-packed 469; identical members (name, type, size, sha256, mtime, owner): True
+repack exit=0
+=== parity from the evidence alone (lane c's archive-built suite dirs): bash util/ad-hoc/2026-12-02_lmu_equities_archive_parity_check.bash
+harness sha256: 3f76d3661ada
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.111069 harness=-0.111069 c000-c66863a6 rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.069796 harness=-0.069796 c009-9da27951 rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.073836 harness=-0.073836 c035-552167b0 rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+parity: 3 cell(s) compared, 0 mismatch(es), 0 run(s) skipped
+L1 from the archive (2 threads) exit 0
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.070614 harness=-0.070614 c001-4aaec7fd rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.314824 harness=-0.314824 c011-22e905af linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+parity: 2 cell(s) compared, 0 mismatch(es), 0 run(s) skipped
+C3 from the archive (2 threads) exit 0
+exit=0
