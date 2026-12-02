@@ -1,0 +1,91 @@
+=== as written 10:07:54Z
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.110496 harness=-0.110496 c003-2d4bb0cb rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+GCV: the intercept-only model (GCV 0.000280188) beats every grid point (best 0.000297622 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243566) beats every grid point (best 0.000253057 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000200302) beats every grid point (best 0.000205171 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0002474) beats every grid point (best 0.000250867 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000243568) beats every grid point (best 0.000248385 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.297990 harness=-0.297990 c004-bd6ded51 linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.260106 harness=-0.260106 c009-817c397b rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+GCV: the intercept-only model (GCV 0.000134888) beats every grid point (best 0.000136653 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00027276) beats every grid point (best 0.000273046 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000256918) beats every grid point (best 0.000264239 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000421359) beats every grid point (best 0.000431046 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000383693) beats every grid point (best 0.000394196 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.231815 harness=-0.231815 c010-9c4d87f9 linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+parity: 4 cell(s) compared, 0 mismatch(es)
+parity native exit 0
+EXACT max|dp|=0.000e+00 diag== train_metrics== n=176 c003-2d4bb0cb
+GCV: the intercept-only model (GCV 0.000333026) beats every grid point (best 0.000338964 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|dp|=0.000e+00 diag== train_metrics== n=176 c004-bd6ded51
+GCV: the intercept-only model (GCV 0.000333026) beats every grid point (best 0.000333056 at lambda=42.3759); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|dp|=0.000e+00 diag== train_metrics== n=176 c005-20655711
+EXACT max|dp|=0.000e+00 diag== train_metrics== n=880 c015-fbb20281
+holdout-parity: 4 cell(s) compared, 0 mismatch(es)
+holdout-parity native exit 0
+holdout_parity_native.jsonl: not BYTE
+holdout-parity: records equal as dicts: False | keys fresh ['cell_id', 'diagnostics_equal', 'exact_predictions', 'fingerprint', 'max_abs_pred_diff', 'n_test', 'run', 'train_metrics_equal'] | keys committed ['cell_id', 'diagnostics_equal', 'exact_predictions', 'max_abs_pred_diff', 'n_test', 'run', 'train_metrics_equal']
+holdout-parity: equal after dropping 'fingerprint': True
+parity native: exact 4 of 4 | equal to committed apart from fingerprint: True
+=== spot-checks through subset registries 10:09:00Z
+l1_blas2 -> ['c000-c66863a6', 'c009-9da27951', 'c022-7ec4a5af', 'c035-552167b0']
+c3_blas2 -> ['c001-4aaec7fd', 'c002-3d0918c7', 'c005-327cd75f', 'c011-22e905af']
+c1rerun_native -> ['c000-c393e8bd', 'c011-a6602bcd']
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.111069 harness=-0.111069 juniper-experiments rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.069796 harness=-0.069796 juniper-experiments rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.097136 harness=-0.097136 juniper-experiments rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.073836 harness=-0.073836 juniper-experiments rff/1.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+parity: 4 cell(s) compared, 0 mismatch(es)
+L1 spot (2 threads) exit 0
+GCV: the intercept-only model (GCV 0.00024479) beats every grid point (best 0.000245582 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000556299) beats every grid point (best 0.000560376 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000482632) beats every grid point (best 0.000485465 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00058014) beats every grid point (best 0.000582605 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000535681) beats every grid point (best 0.000539042 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.064956 harness=-0.064956 juniper-experiments linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+GCV: the intercept-only model (GCV 0.000254062) beats every grid point (best 0.00025655 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000582716) beats every grid point (best 0.000593022 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000492731) beats every grid point (best 0.000499253 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000586203) beats every grid point (best 0.000592743 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000549493) beats every grid point (best 0.000554761 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.083573 harness=-0.083573 juniper-experiments linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+GCV: the intercept-only model (GCV 0.000152057) beats every grid point (best 0.000153256 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1e-06 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.314824 harness=-0.314824 juniper-experiments linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+parity: 3 cell(s) compared, 0 mismatch(es)
+C3 spot (2 threads) exit 0
+GCV: the intercept-only model (GCV 0.00024479) beats every grid point (best 0.000245582 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000556299) beats every grid point (best 0.000560376 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000482632) beats every grid point (best 0.000485465 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00058014) beats every grid point (best 0.000582605 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000535681) beats every grid point (best 0.000539042 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+DIFF  max|d|=2.220e-16 diag== cv_r2 stored=-0.064956 harness=-0.064956 juniper-experiments linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+GCV: the intercept-only model (GCV 0.000254062) beats every grid point (best 0.00025655 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000582716) beats every grid point (best 0.000593022 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000492731) beats every grid point (best 0.000499253 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000586203) beats every grid point (best 0.000592743 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000549493) beats every grid point (best 0.000554761 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+DIFF  max|d|=2.220e-16 diag== cv_r2 stored=-0.083573 harness=-0.083573 juniper-experiments linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+GCV: the intercept-only model (GCV 0.000152057) beats every grid point (best 0.000153256 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1e-06 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+DIFF  max|d|=6.879e-13 diag== cv_r2 stored=-0.314824 harness=-0.314824 juniper-experiments linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+parity: 3 cell(s) compared, 3 mismatch(es)
+C3 spot (1 thread) exit 1
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.001647 harness=-0.001647 juniper-experiments rff/100000.0 service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000125729) beats every grid point (best 0.000126575 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000144169) beats every grid point (best 0.000145759 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0001404) beats every grid point (best 0.000141381 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.120185 harness=-0.120185 juniper-experiments linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}
+parity: 2 cell(s) compared, 0 mismatch(es)
+C1 rerun spot (native) exit 0
+=== exit-1 checks 10:19:50Z
+ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)
+parity: 0 cell(s) compared, 0 mismatch(es)
+L1 live run root with --cells c000: exit 1
+ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)
+parity: 0 cell(s) compared, 0 mismatch(es)
+L1 rehomed (NPZ-less) suite: exit 1
+end 10:19:51Z

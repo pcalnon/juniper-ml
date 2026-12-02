@@ -1,0 +1,315 @@
+{
+  "cells": [
+    {
+      "acceptance": [],
+      "cell_id": "c000-9909e092",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 0,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 32,
+        "dataset.params.symbols": [
+          "AAPL",
+          "MSFT",
+          "GOOGL",
+          "AMZN",
+          "NVDA"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "rff",
+          "rff_features": 256,
+          "rff_gamma": "median",
+          "ridge": 100000.0,
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c001-4aaec7fd",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 1,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 32,
+        "dataset.params.symbols": [
+          "AAPL",
+          "MSFT",
+          "GOOGL",
+          "AMZN",
+          "NVDA"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "rff",
+          "rff_features": 256,
+          "rff_gamma": "median",
+          "ridge": 1.0,
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c002-3d0918c7",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 2,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 32,
+        "dataset.params.symbols": [
+          "AAPL",
+          "MSFT",
+          "GOOGL",
+          "AMZN",
+          "NVDA"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "linear",
+          "ridge": "gcv",
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c003-57347371",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 3,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 64,
+        "dataset.params.symbols": [
+          "AAPL",
+          "MSFT",
+          "GOOGL",
+          "AMZN",
+          "NVDA"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "rff",
+          "rff_features": 256,
+          "rff_gamma": "median",
+          "ridge": 100000.0,
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c004-1b613295",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 4,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 64,
+        "dataset.params.symbols": [
+          "AAPL",
+          "MSFT",
+          "GOOGL",
+          "AMZN",
+          "NVDA"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "rff",
+          "rff_features": 256,
+          "rff_gamma": "median",
+          "ridge": 1.0,
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c005-327cd75f",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 5,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 64,
+        "dataset.params.symbols": [
+          "AAPL",
+          "MSFT",
+          "GOOGL",
+          "AMZN",
+          "NVDA"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "linear",
+          "ridge": "gcv",
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c006-d9b812c5",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 6,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 32,
+        "dataset.params.symbols": [
+          "JPM",
+          "XOM",
+          "JNJ",
+          "PG",
+          "CAT"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "rff",
+          "rff_features": 256,
+          "rff_gamma": "median",
+          "ridge": 100000.0,
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c007-7b160d7a",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 7,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 32,
+        "dataset.params.symbols": [
+          "JPM",
+          "XOM",
+          "JNJ",
+          "PG",
+          "CAT"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "rff",
+          "rff_features": 256,
+          "rff_gamma": "median",
+          "ridge": 1.0,
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c008-c5692dc0",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 8,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 32,
+        "dataset.params.symbols": [
+          "JPM",
+          "XOM",
+          "JNJ",
+          "PG",
+          "CAT"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "linear",
+          "ridge": "gcv",
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c009-b5570643",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 9,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 64,
+        "dataset.params.symbols": [
+          "JPM",
+          "XOM",
+          "JNJ",
+          "PG",
+          "CAT"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "rff",
+          "rff_features": 256,
+          "rff_gamma": "median",
+          "ridge": 100000.0,
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c010-72f71125",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 10,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 64,
+        "dataset.params.symbols": [
+          "JPM",
+          "XOM",
+          "JNJ",
+          "PG",
+          "CAT"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "rff",
+          "rff_features": 256,
+          "rff_gamma": "median",
+          "ridge": 1.0,
+          "theta": null
+        }
+      }
+    },
+    {
+      "acceptance": [],
+      "cell_id": "c011-22e905af",
+      "config_path": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver/util/experiments/suites/lmu-equities/base-2019-2026.yaml",
+      "index": 11,
+      "name": null,
+      "overrides": {
+        "dataset.params.lookback": 64,
+        "dataset.params.symbols": [
+          "JPM",
+          "XOM",
+          "JNJ",
+          "PG",
+          "CAT"
+        ],
+        "train": {
+          "d": 16,
+          "readout": "linear",
+          "ridge": "gcv",
+          "theta": null
+        }
+      }
+    }
+  ],
+  "execution": {
+    "continue_on_failure": true,
+    "max_parallel": 4,
+    "mode": "parallel",
+    "per_run_timeout_seconds": 5400
+  },
+  "schema": "juniper-experiment-suite/1",
+  "shared_equities_cache": "/home/pcalnon/.local/state/juniper-harcot/equities-cache",
+  "suite": {
+    "app": "recurrence",
+    "base_config": [
+      "base-2019-2026.yaml"
+    ],
+    "description": "LMU x equities: confirmation of the frozen selection on C3 (megacap5, sector5, 2019-2026) through the service",
+    "name": "lmu-equities-c3-confirmation-2019-2026",
+    "seed_policy": "fixed"
+  },
+  "suite_id": "lmu-equities-c3-confirmation-2019-2026-20261202T013704Z",
+  "suite_yaml_sha256": "bbc138cccc892b8861c7b33debf046a4c4311cc2c7603c379e700b0666b323c4"
+}

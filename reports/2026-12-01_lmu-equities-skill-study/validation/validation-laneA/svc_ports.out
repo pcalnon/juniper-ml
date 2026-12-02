@@ -1,0 +1,27 @@
+== lmu-equities-c0-confirmation-mint-20261202T004245Z: runs=9 registry=9 succeeded=9 outcomes=['succeeded'] launch groups (same second)=8
+   same-second shared ports: []
+   overlapping-lifetime shared ports: [] (n=0)
+== lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: runs=12 registry=12 succeeded=2 outcomes=['degraded', 'failed', 'succeeded', 'torn_down_early'] launch groups (same second)=6
+   same-second shared ports: [('01:35:50', 'data', [8110], ['c003', 'c002', 'c000', 'c001']), ('01:35:50', 'rec', [8260, 8261], ['c003', 'c002', 'c000', 'c001']), ('01:36:08', 'data', [8110], ['c005', 'c004']), ('01:36:08', 'rec', [8260], ['c005', 'c004']), ('01:36:09', 'data', [8110], ['c007', 'c006']), ('01:36:27', 'data', [8110], ['c009', 'c008']), ('01:36:27', 'rec', [8260], ['c009', 'c008'])]
+   overlapping-lifetime shared ports: [('c003', 'c002', 'data', 8110), ('c003', 'c000', 'data', 8110), ('c003', 'c001', 'data', 8110), ('c003', 'c001', 'rec', 8261), ('c003', 'c005', 'data', 8110), ('c003', 'c004', 'data', 8110), ('c002', 'c000', 'data', 8110), ('c002', 'c000', 'rec', 8260), ('c002', 'c001', 'data', 8110), ('c000', 'c001', 'data', 8110), ('c005', 'c004', 'data', 8110), ('c005', 'c004', 'rec', 8260), ('c005', 'c007', 'data', 8110), ('c005', 'c006', 'data', 8110), ('c004', 'c007', 'data', 8110), ('c004', 'c006', 'data', 8110), ('c007', 'c006', 'data', 8110), ('c007', 'c009', 'data', 8110), ('c007', 'c008', 'data', 8110), ('c007', 'c010', 'data', 8110)] (n=31)
+     c003 start=01:35:50 data=8110 rec=8261 teardown=01:36:09 life=19.0s outcome=failed
+     c002 start=01:35:50 data=8110 rec=8260 teardown=01:36:08 life=18.0s outcome=degraded
+     c000 start=01:35:50 data=8110 rec=8260 teardown=01:36:08 life=18.0s outcome=failed
+     c001 start=01:35:50 data=8110 rec=8261 teardown=01:36:08 life=18.0s outcome=degraded
+     c005 start=01:36:08 data=8110 rec=8260 teardown=01:36:27 life=19.0s outcome=failed
+     c004 start=01:36:08 data=8110 rec=8260 teardown=01:36:27 life=19.0s outcome=torn_down_early
+     c007 start=01:36:09 data=8110 rec=8262 teardown=01:36:53 life=44.0s outcome=succeeded
+     c006 start=01:36:09 data=8110 rec=8261 teardown=01:36:53 life=44.0s outcome=succeeded
+     c009 start=01:36:27 data=8110 rec=8260 teardown=01:36:45 life=18.0s outcome=failed
+     c008 start=01:36:27 data=8110 rec=8260 teardown=01:36:44 life=17.0s outcome=degraded
+     c010 start=01:36:44 data=8110 rec=8260 teardown=01:37:03 life=19.0s outcome=torn_down_early
+     c011 start=01:36:45 data=8110 rec=8260 teardown=01:37:04 life=19.0s outcome=failed
+== lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: runs=12 registry=12 succeeded=12 outcomes=['succeeded'] launch groups (same second)=12
+   same-second shared ports: []
+   overlapping-lifetime shared ports: [] (n=0)
+== lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: runs=12 registry=12 succeeded=12 outcomes=['succeeded'] launch groups (same second)=7
+   same-second shared ports: [('01:37:05', 'data', [8110], ['c001', 'c002'])]
+   overlapping-lifetime shared ports: [('c001', 'c002', 'data', 8110)] (n=1)
+== lmu-equities-l1-lookback-datasets-20261202T003343Z: runs=36 registry=36 succeeded=36 outcomes=['succeeded'] launch groups (same second)=33
+   same-second shared ports: []
+   overlapping-lifetime shared ports: [] (n=0)

@@ -1,0 +1,13 @@
+cell_id,name,run_id,outcome,exit_code,wall_seconds,step_count,mean_step_seconds,dataset.params.lookback,dataset.params.symbols,train,cv_r2,cv_r2_std,n_windows,train_r2,acceptance
+c000-c393e8bd,,20261202T013550Z-36c5,failed,4,18.556,,,32,"['KO', 'HD', 'UNH', 'NEE', 'ORCL']","{'d': 16, 'theta': None, 'readout': 'rff', 'ridge': 100000.0, 'rff_features': 256, 'rff_gamma': 'median'}",,,,,
+c001-17c0de4c,,20261202T013550Z-bbce,degraded,1,18.671,,,32,"['KO', 'HD', 'UNH', 'NEE', 'ORCL']","{'d': 16, 'theta': None, 'readout': 'rff', 'ridge': 1.0, 'rff_features': 256, 'rff_gamma': 'median'}",,,6890,0.0845057112684966,
+c002-1871f275,,20261202T013550Z-6ce6,degraded,1,17.809,,,32,"['KO', 'HD', 'UNH', 'NEE', 'ORCL']","{'d': 16, 'theta': None, 'readout': 'linear', 'ridge': 'gcv'}",,,6890,0.11731501851265924,
+c003-39d66a97,,20261202T013550Z-45ac,failed,4,18.782,,,64,"['KO', 'HD', 'UNH', 'NEE', 'ORCL']","{'d': 16, 'theta': None, 'readout': 'rff', 'ridge': 100000.0, 'rff_features': 256, 'rff_gamma': 'median'}",,,,,
+c004-120cfaa7,,20261202T013608Z-51cc,torn_down_early,3,19.318,,,64,"['KO', 'HD', 'UNH', 'NEE', 'ORCL']","{'d': 16, 'theta': None, 'readout': 'rff', 'ridge': 1.0, 'rff_features': 256, 'rff_gamma': 'median'}",,,,,
+c005-d953c3f0,,20261202T013608Z-bfa6,failed,4,18.26,,,64,"['KO', 'HD', 'UNH', 'NEE', 'ORCL']","{'d': 16, 'theta': None, 'readout': 'linear', 'ridge': 'gcv'}",,,,,
+c006-54f96dd2,,20261202T013609Z-1739,succeeded,0,44.785,,,32,"['WMT', 'CSCO', 'MRK', 'HON', 'PEP']","{'d': 16, 'theta': None, 'readout': 'rff', 'ridge': 100000.0, 'rff_features': 256, 'rff_gamma': 'median'}",-0.0037472911719250933,0.005737175656342563,6890,9.13696212201387e-06,
+c007-0c0c59c4,,20261202T013609Z-f7d9,succeeded,0,44.56,,,32,"['WMT', 'CSCO', 'MRK', 'HON', 'PEP']","{'d': 16, 'theta': None, 'readout': 'rff', 'ridge': 1.0, 'rff_features': 256, 'rff_gamma': 'median'}",-0.05854171247329574,0.040870092551103125,6890,0.06314871543014211,
+c008-8ff09e9c,,20261202T013627Z-206b,degraded,1,17.62,,,32,"['WMT', 'CSCO', 'MRK', 'HON', 'PEP']","{'d': 16, 'theta': None, 'readout': 'linear', 'ridge': 'gcv'}",,,6890,0.08255020028670612,
+c009-789ff286,,20261202T013627Z-b761,failed,4,18.133,,,64,"['WMT', 'CSCO', 'MRK', 'HON', 'PEP']","{'d': 16, 'theta': None, 'readout': 'rff', 'ridge': 100000.0, 'rff_features': 256, 'rff_gamma': 'median'}",,,,,
+c010-5e19004b,,20261202T013644Z-1e40,torn_down_early,3,19.091,,,64,"['WMT', 'CSCO', 'MRK', 'HON', 'PEP']","{'d': 16, 'theta': None, 'readout': 'rff', 'ridge': 1.0, 'rff_features': 256, 'rff_gamma': 'median'}",,,,,
+c011-a6602bcd,,20261202T013645Z-839f,failed,4,19.015,,,64,"['WMT', 'CSCO', 'MRK', 'HON', 'PEP']","{'d': 16, 'theta': None, 'readout': 'linear', 'ridge': 'gcv'}",,,,,

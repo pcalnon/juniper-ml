@@ -1,0 +1,34 @@
+R1 stems: edc519de0e86a01c (lb8), caa6b50a1e487e31 (lb16)
+--- R1 two datasets in one run dir: exit 0
+    2 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/R1.json
+    aapl_2015-2022_lb16: path stem caa6b50a1e487e31 dataset_id caa6b50a1e487e31 paired-correctly=True
+    aapl_2015-2022_lb8: path stem edc519de0e86a01c dataset_id edc519de0e86a01c paired-correctly=True
+--- R2 metadata, no NPZ: exit 1
+    ERROR: no dataset (metadata with its NPZ) under /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/R2; nothing registered
+    R2.json written: False
+--- R3 NPZ in binaries/data, meta in data: exit 0
+    1 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/R3.json
+    aapl_2015-2022_lb8: path stem edc519de0e86a01c dataset_id edc519de0e86a01c paired-correctly=True
+--- R4 NPZs split across binaries/data and data: exit 0
+    1 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/R4.json
+    aapl_2015-2022_lb8: path stem edc519de0e86a01c dataset_id edc519de0e86a01c paired-correctly=True
+    MISSING from the registry: ['aapl_2015-2022_lb16']
+--- R5 empty store into an existing registry: exit 1
+    ERROR: no dataset (metadata with its NPZ) under /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/R5empty; nothing regist
+    R5.json unchanged: True
+--- R6 every dataset excluded: exit 0
+    0 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/R6.json
+    R6.json = '{}'
+--- README registry: harcot store: exit 0
+    12 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/datasets.json
+--- README registry: L1 suite: exit 0
+    36 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/datasets.json
+    datasets.json BYTE-identical to the committed one: True
+--- README registry: C0 suite: exit 0
+    8 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/datasets_confirmation.json
+    datasets_confirmation.json BYTE-identical to the committed one: True
+--- reverse order: L1 first: exit 0
+    36 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/datasets_reverse.json
+--- reverse order: harcot second: exit 0
+    36 datasets -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_registry/datasets_reverse.json
+    reverse order: 12 entries with another path; checksums equal for all: True; npz_sha256 equal for all: True

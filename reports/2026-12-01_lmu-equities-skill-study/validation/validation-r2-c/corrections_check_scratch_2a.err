@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-c/scratch/util/ad-hoc/2026-12-02_lmu_equities_note_corrections_check.py", line 679, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-c/scratch/util/ad-hoc/2026-12-02_lmu_equities_note_corrections_check.py", line 674, in main
+    fn()
+    ~~^^
+  File "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-c/scratch/util/ad-hoc/2026-12-02_lmu_equities_note_corrections_check.py", line 446, in k15_overlap
+    c3 = rows(f"{uni}_2019-2026_lb{lb}", ("train", "val"))
+  File "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-c/scratch/util/ad-hoc/2026-12-02_lmu_equities_note_corrections_check.py", line 436, in rows
+    with np.load(regs[ds]["path"], allow_pickle=False) as z:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/nonexistent-study-host/home/pcalnon/.local/state/juniper-experiments/20261202T004507Z-8fea/data/equities_seq-6.0.0-575f38d6def06c2c.npz'

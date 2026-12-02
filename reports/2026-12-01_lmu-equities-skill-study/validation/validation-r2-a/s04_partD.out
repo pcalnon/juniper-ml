@@ -1,0 +1,122 @@
+== alignment row (H2)
+  rff/1.0: cv -0.09477 -> -0.10330; IC +0.0027 -> -0.0122
+  linear/1000: cv -0.12835 -> -0.13322; IC +0.0132 -> -0.0023
+  rff/1000: cv -0.00400 -> -0.00403; IC -0.0108 -> -0.0115
+  linear/gcv: cv -0.21618 -> -295856.35181; IC +0.0135 -> +0.0091
+
+== feature rows at linear/1000, rff/1.0, rff/1000, linear/gcv (previous and current)
+  linear/1000 previous: raw -0.12835; window_z -0.0504392; logrel -0.371668; returns -0.0634126; returns_min -0.0141469; ret_range -0.0212124
+  linear/1000 current: raw -0.13322; window_z -0.053453; logrel -0.289275; returns -0.069874; returns_min -0.0145437; ret_range -0.0220506
+  rff/1.0 previous: raw -0.0947667; window_z -0.0595319; logrel -0.089397; returns -0.0875737; returns_min -0.0556042; ret_range -0.0659146
+  rff/1.0 current: raw -0.1033; window_z -0.0568324; logrel -0.0964325; returns -0.0952866; returns_min -0.0675912; ret_range -0.0827441
+  rff/1000 previous: raw -0.00400048; window_z -0.00394617; logrel -0.00397749; returns -0.00404176; returns_min -0.00402883; ret_range -0.00404072
+  rff/1000 current: raw -0.00402517; window_z -0.00396027; logrel -0.0039922; returns -0.00397085; returns_min -0.00400558; ret_range -0.00403262
+  linear/gcv previous: raw -0.216175; window_z -0.0504392; logrel -31642.3; returns -0.0959418; returns_min -0.0205386; ret_range -0.0270594
+  linear/gcv current: raw -295856; window_z -1792.14; logrel -113106; returns -208059; returns_min -0.022024; ret_range -0.0443356
+
+== H3 per universe: raw vs each scale-free input (previous alignment), at linear/1000 and rff/1.0 and rff/1000
+  linear/1000 aapl      raw -0.2457: window_z -0.0770 (better +0.1687); logrel -0.6091 (WORSE -0.3634); returns -0.0606 (better +0.1851); returns_min -0.0117 (better +0.2340); ret_range -0.0188 (better +0.2269)
+  linear/1000 megacap5  raw -0.0850: window_z -0.0415 (better +0.0435); logrel -0.4387 (WORSE -0.3537); returns -0.0751 (better +0.0099); returns_min -0.0137 (better +0.0713); ret_range -0.0212 (better +0.0638)
+  linear/1000 sector5   raw -0.0544: window_z -0.0329 (better +0.0215); logrel -0.0672 (WORSE -0.0128); returns -0.0546 (WORSE -0.0002); returns_min -0.0170 (better +0.0374); ret_range -0.0236 (better +0.0308)
+  rff/1.0     aapl      raw -0.1425: window_z -0.0669 (better +0.0756); logrel -0.0906 (better +0.0519); returns -0.0934 (better +0.0491); returns_min -0.0547 (better +0.0878); ret_range -0.0629 (better +0.0797)
+  rff/1.0     megacap5  raw -0.0740: window_z -0.0574 (better +0.0166); logrel -0.0886 (WORSE -0.0146); returns -0.0749 (WORSE -0.0009); returns_min -0.0479 (better +0.0261); ret_range -0.0612 (better +0.0128)
+  rff/1.0     sector5   raw -0.0677: window_z -0.0542 (better +0.0135); logrel -0.0889 (WORSE -0.0212); returns -0.0944 (WORSE -0.0267); returns_min -0.0642 (better +0.0036); ret_range -0.0736 (WORSE -0.0059)
+  rff/1000    aapl      raw -0.0065: window_z -0.0063 (better +0.0002); logrel -0.0063 (better +0.0002); returns -0.0063 (better +0.0002); returns_min -0.0063 (better +0.0002); ret_range -0.0063 (better +0.0002)
+  rff/1000    megacap5  raw -0.0026: window_z -0.0027 (WORSE -0.0000); logrel -0.0027 (WORSE -0.0001); returns -0.0028 (WORSE -0.0002); returns_min -0.0029 (WORSE -0.0003); ret_range -0.0029 (WORSE -0.0003)
+  rff/1000    sector5   raw -0.0029: window_z -0.0029 (better +0.0000); logrel -0.0029 (WORSE -0.0000); returns -0.0030 (WORSE -0.0001); returns_min -0.0029 (WORSE -0.0000); ret_range -0.0030 (WORSE -0.0001)
+
+== feature_subset at linear/gcv and rff/1000
+  linear/gcv: 1: -0.02738; 4: -0.06484; 5: -0.07429; 9: -0.15069; None: -0.21618
+  rff/1000: 1: -0.00407; 4: -0.00406; 5: -0.00406; 9: -0.00400; None: -0.00400
+
+== theta_multipliers at rff/1000 and linear/gcv
+  rff/1000: [1.0]: -0.00400048; [0.25, 1.0]: -0.00392423; [0.1, 0.33, 1.0]: -0.00390494; [0.05, 0.2, 1.0]: -0.00395515; [0.05, 0.2, 1.0, 3.0]: -0.00393691
+  linear/gcv: [1.0]: -0.216175; [0.25, 1.0]: -1.03482e+12; [0.1, 0.33, 1.0]: -6.06941e+12; [0.05, 0.2, 1.0]: -1.23862e+12; [0.05, 0.2, 1.0, 3.0]: -1.14583e+12
+
+== logrel / current blow-ups and the guards (g04, g05)
+  raw/current           : S2 -295856.35; +cg+na -295856.24; +clamp -58718.966; datasets bit-identical under cg+na: 2/12 (AAPL 0/4)
+      aapl_2015-2022_lb32: -28456.1595 -> -28455.86573 (rel change 1.03e-05)
+      aapl_2015-2022_lb64: -2009618.429 -> -2009618.348 (rel change 4.02e-08)
+      aapl_2017-2024_lb32: -99094.46248 -> -99093.57971 (rel change 8.91e-06)
+      aapl_2017-2024_lb64: -1413100.664 -> -1413100.664 (rel change 6.80e-14)
+  returns/current       : S2 -208058.92; +cg+na -208058.91; +clamp -49736.617; datasets bit-identical under cg+na: 8/12 (AAPL 0/4)
+      aapl_2015-2022_lb32: -969.2309471 -> -969.198223 (rel change 3.38e-05)
+      aapl_2015-2022_lb64: -1722729.748 -> -1722729.741 (rel change 4.40e-09)
+      aapl_2017-2024_lb32: -134.3477176 -> -134.3257757 (rel change 1.63e-04)
+      aapl_2017-2024_lb64: -772869.8729 -> -772869.8534 (rel change 2.53e-08)
+  logrel/previous       : S2 -31642.278; +cg+na -31642.106; +clamp -17918.595; datasets bit-identical under cg+na: 4/12 (AAPL 0/4)
+      aapl_2015-2022_lb32: -756.6396994 -> -756.1128352 (rel change 6.96e-04)
+      aapl_2015-2022_lb64: -76161.70107 -> -76160.74642 (rel change 1.25e-05)
+      aapl_2017-2024_lb32: -2255.451431 -> -2254.973373 (rel change 2.12e-04)
+      aapl_2017-2024_lb64: -300525.1793 -> -300525.1381 (rel change 1.37e-07)
+  logrel/current        : S2 -113106.11; +cg+na None; +clamp None
+  window_z/current      : S2 -1792.1414; +cg+na None; +clamp None
+  multitheta 0.1,0.33,1 : S2 -6.0694148e+12; +cg+na -3930.0559; +clamp -63.549076; datasets bit-identical under cg+na: 0/12 (AAPL 0/4)
+      aapl_2015-2022_lb32: -3.742935651 -> -0.4368387308 (rel change 8.83e-01)
+      aapl_2015-2022_lb64: -5.224524543 -> -0.00817408787 (rel change 9.98e-01)
+      aapl_2017-2024_lb32: -4.326497225 -> -3.208092597 (rel change 2.59e-01)
+      aapl_2017-2024_lb64: -7.283108056e+13 -> -47153.59427 (rel change 1.00e+00)
+
+== worst S2 return rows (mean cv_r2 over D), all blocks
+  -6.06941e+12  multitheta-linear-gcv    linear/gcv {'theta_multipliers': [0.1, 0.33, 1.0]}
+  -1.23862e+12  multitheta-linear-gcv    linear/gcv {'theta_multipliers': [0.05, 0.2, 1.0]}
+  -1.14583e+12  multitheta-linear-gcv    linear/gcv {'theta_multipliers': [0.05, 0.2, 1.0, 3.0]}
+  -1.03482e+12  multitheta-linear-gcv    linear/gcv {'theta_multipliers': [0.25, 1.0]}
+  -295856  align-linear-gcv         linear/gcv {'alignment': 'current'}
+  -208059  feat-linear-gcv          linear/gcv {'alignment': 'current', 'features': 'returns'}
+  -113106  feat-linear-gcv          linear/gcv {'alignment': 'current', 'features': 'logrel'}
+  -31642.3  feat-linear-gcv          linear/gcv {'features': 'logrel'}
+  -1792.14  feat-linear-gcv          linear/gcv {'alignment': 'current', 'features': 'window_z'}
+  -0.371668  feat-linear-1000         linear/1000.0 {'features': 'logrel'}
+  -0.289275  feat-linear-1000         linear/1000.0 {'alignment': 'current', 'features': 'logrel'}
+  -0.216175  align-linear-gcv         linear/gcv {}
+  -0.216175  multitheta-linear-gcv    linear/gcv {'theta_multipliers': [1.0]}
+  -0.150691  subset-linear-gcv        linear/gcv {'feature_subset': [0, 1, 2, 3, 4, 5, 6, 12, 13]}
+
+== reversal: mean pooled IC of returns_min / ret_range rows by readout and alignment; within-fold IC
+  returns_min linear/gcv  previous pooled IC -0.02576 (neg 10/12) within-fold mean -0.0244 neg 45/60  R2>0 1/12
+  returns_min linear/gcv  current  pooled IC -0.01965 (neg 10/12) within-fold mean -0.0209 neg 42/60  R2>0 0/12
+  returns_min linear/1000 previous pooled IC -0.02500 (neg 10/12) within-fold mean -0.0231 neg 45/60  R2>0 1/12
+  returns_min linear/1000 current  pooled IC -0.01777 (neg 10/12) within-fold mean -0.0195 neg 41/60  R2>0 0/12
+  returns_min rff/1000    previous pooled IC -0.01112 (neg 10/12) within-fold mean -0.0071 neg 39/60  R2>0 2/12
+  returns_min rff/1000    current  pooled IC -0.01085 (neg 9/12) within-fold mean -0.0039 neg 34/60  R2>0 0/12
+  returns_min rff/1.0     previous pooled IC +0.00460 (neg 5/12) within-fold mean +0.0006 neg 31/60  R2>0 0/12
+  returns_min rff/1.0     current  pooled IC +0.00601 (neg 6/12) within-fold mean +0.0034 neg 27/60  R2>0 0/12
+  ret_range   linear/gcv  previous pooled IC -0.02000 (neg 10/12) within-fold mean -0.0188 neg 41/60  R2>0 0/12
+  ret_range   linear/gcv  current  pooled IC -0.01586 (neg 8/12) within-fold mean -0.0151 neg 38/60  R2>0 0/12
+  ret_range   linear/1000 previous pooled IC -0.01929 (neg 10/12) within-fold mean -0.0170 neg 41/60  R2>0 0/12
+  ret_range   linear/1000 current  pooled IC -0.01740 (neg 8/12) within-fold mean -0.0138 neg 36/60  R2>0 0/12
+  ret_range   rff/1000    previous pooled IC -0.01147 (neg 10/12) within-fold mean -0.0078 neg 40/60  R2>0 1/12
+  ret_range   rff/1000    current  pooled IC -0.01096 (neg 10/12) within-fold mean -0.0063 neg 36/60  R2>0 0/12
+  ret_range   rff/1.0     previous pooled IC +0.00628 (neg 6/12) within-fold mean +0.0016 neg 31/60  R2>0 0/12
+  ret_range   rff/1.0     current  pooled IC -0.00353 (neg 6/12) within-fold mean -0.0041 neg 34/60  R2>0 0/12
+
+== post-hoc g10 (dev, confirm)
+  dev: records 108 (datasets 36); kept for this set 36
+   rev-returns_min-linear-1000  n 12 cv -0.0141 R2>0 1 skill 0 IC -0.0598..+0.0457 (neg 10) R2 -0.01758..+0.00075 dm -4.04..+0.19; within-fold IC mean -0.0231 (pos 15/60)
+   rev-ret_range-linear-1000    n 12 cv -0.0212 R2>0 0 skill 0 IC -0.0499..+0.0198 (neg 10) R2 -0.02165..-0.00860 dm -3.53..-1.15; within-fold IC mean -0.0170 (pos 19/60)
+   rawvol-rff-1000              n 12 cv -0.0710 R2>0 12 skill 10 IC -0.1175..+0.0986 (neg 2) R2 +0.00057..+0.01121 dm +0.48..+5.98; within-fold IC mean +0.1202 (pos 52/60)
+      aapl_2015-2022_lb32      R2 +0.00313 dm +3.75 skill True pooled IC -0.0922 within-fold IC [-0.032, -0.058, 0.071, 0.306, 0.151] mean +0.0876
+      aapl_2015-2022_lb64      R2 +0.00232 dm +3.81 skill True pooled IC -0.1175 within-fold IC [0.047, -0.07, 0.1, 0.157, 0.132] mean +0.0733
+      aapl_2017-2024_lb32      R2 +0.00203 dm +1.74 skill False pooled IC +0.0120 within-fold IC [-0.022, 0.194, 0.146, 0.033, -0.001] mean +0.0702
+      aapl_2017-2024_lb64      R2 +0.00057 dm +0.48 skill False pooled IC +0.0054 within-fold IC [-0.013, 0.172, 0.14, 0.048, -0.057] mean +0.0580
+      megacap5_2015-2022_lb32  R2 +0.00744 dm +5.96 skill True pooled IC +0.0717 within-fold IC [0.08, 0.233, 0.2, 0.236, 0.151] mean +0.1802
+      megacap5_2015-2022_lb64  R2 +0.01121 dm +5.98 skill True pooled IC +0.0917 within-fold IC [0.224, 0.24, 0.206, 0.3, 0.185] mean +0.2312
+      megacap5_2017-2024_lb32  R2 +0.00622 dm +3.54 skill True pooled IC +0.0726 within-fold IC [0.099, 0.171, 0.142, 0.059, 0.022] mean +0.0988
+      megacap5_2017-2024_lb64  R2 +0.01012 dm +4.42 skill True pooled IC +0.0986 within-fold IC [0.074, 0.23, 0.159, 0.132, 0.023] mean +0.1236
+      sector5_2015-2022_lb32   R2 +0.00555 dm +3.39 skill True pooled IC +0.0109 within-fold IC [0.0, 0.154, 0.034, 0.25, 0.126] mean +0.1127
+      sector5_2015-2022_lb64   R2 +0.00881 dm +3.06 skill True pooled IC +0.0400 within-fold IC [0.023, 0.19, -0.016, 0.458, 0.135] mean +0.1580
+      sector5_2017-2024_lb32   R2 +0.00451 dm +3.27 skill True pooled IC +0.0226 within-fold IC [0.028, 0.171, 0.147, 0.1, 0.035] mean +0.0962
+      sector5_2017-2024_lb64   R2 +0.00924 dm +3.84 skill True pooled IC +0.0540 within-fold IC [0.03, 0.414, 0.065, 0.197, 0.053] mean +0.1519
+  confirm: records 24 (datasets 8); kept for this set 24
+   rev-returns_min-linear-1000  n 8 cv -0.0162 R2>0 0 skill 0 IC -0.0861..-0.0009 (neg 8) R2 -0.02049..-0.00904 dm -4.29..-1.60; within-fold IC mean -0.0182 (pos 21/40)
+   rev-ret_range-linear-1000    n 8 cv -0.0244 R2>0 0 skill 0 IC -0.0786..-0.0002 (neg 8) R2 -0.02463..-0.01520 dm -3.59..-1.87; within-fold IC mean -0.0264 (pos 12/40)
+   rawvol-rff-1000              n 8 cv -0.0711 R2>0 8 skill 5 IC -0.2085..-0.0034 (neg 8) R2 +0.00028..+0.01007 dm +0.59..+5.36; within-fold IC mean +0.0714 (pos 36/40)
+      c1_2015-2022_lb32        R2 +0.00363 dm +2.98 skill True pooled IC -0.0723 within-fold IC [0.041, 0.015, 0.027, 0.197, 0.033] mean +0.0625
+      c1_2015-2022_lb64        R2 +0.00338 dm +3.50 skill True pooled IC -0.0705 within-fold IC [0.044, 0.027, 0.033, 0.156, 0.027] mean +0.0572
+      c2_2015-2022_lb32        R2 +0.00028 dm +0.59 skill False pooled IC -0.0722 within-fold IC [0.059, 0.027, 0.055, 0.093, -0.003] mean +0.0461
+      c2_2015-2022_lb64        R2 +0.00214 dm +2.79 skill True pooled IC -0.0488 within-fold IC [0.111, 0.017, 0.073, 0.167, 0.033] mean +0.0801
+      megacap5_2019-2026_lb32  R2 +0.00388 dm +2.70 skill True pooled IC -0.0950 within-fold IC [0.118, 0.066, 0.024, 0.1, 0.162] mean +0.0938
+      megacap5_2019-2026_lb64  R2 +0.01007 dm +5.36 skill True pooled IC -0.0034 within-fold IC [0.142, 0.129, 0.021, 0.151, 0.228] mean +0.1342
+      sector5_2019-2026_lb32   R2 +0.00066 dm +0.94 skill False pooled IC -0.2085 within-fold IC [-0.056, 0.077, 0.018, 0.039, 0.127] mean +0.0408
+      sector5_2019-2026_lb64   R2 +0.00261 dm +1.21 skill False pooled IC -0.0976 within-fold IC [-0.072, 0.202, 0.044, -0.019, 0.126] mean +0.0564

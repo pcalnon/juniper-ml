@@ -1,0 +1,34 @@
+- The dialog the rulings came from (asked 2026-11-26T01:37:00Z, answered 01:49:23Z; from the commissioning session's
+  transcript, given here verbatim; do not search transcripts yourself):
+    Q1 "Phase E backup runbook: D-14's read-only volumes (0640 duplicati:duplicati) read 'unsyncable' to Dropbox (finding 22),
+       and every Dropbox client start re-owns all volumes to pcalnon (finding 43). D-14 and today's Dropbox sync therefore
+       cannot share one tree. Which offsite route should the runbook build?"
+       - "Local mirror (Recommended)": "Move the master out of the Dropbox root (e.g. /mnt/Backups/Ubuntu/Yamaguchi) under D-14
+         and UMask 0027. Today's in-Dropbox tree stays as a pcalnon-owned copy, refreshed one way (rsync --delete, master to
+         mirror) after each run. No cloud re-upload and no new credential. Costs a second copy on sda1 (3,042 G free) and
+         re-points the job's TargetURL, the guard and the probe."
+       - "One-way upload": "Take the master out of the Dropbox client's scope and push volumes to dropbox.com after each run
+         with a tool such as rclone. No second local copy, but a new Dropbox credential to hold. Retiring the client's view of
+         the old folder can also make the client delete the cloud copy."
+       - "Defer the route": "Keep the host's interim UMask 0017 and AC-7's FAIL by ruling. The runbook orders everything else
+         first and leaves D-14's permission step and the offsite route to a later design."
+       ANSWER: "Defer the route", notes: "let's look into changing the file owner for dropbox. ideally, i'd like to specify
+       acceptable owner(s) per directory tree."
+    Q2 "In what order should the Phase E runbook take the work? P1 is S-4's escrow delete plus the Dropbox account audit; P2 is
+       the route, D-14, the unit back to UMask 0027, AC-7, AC-12 and the AC-9 reboot test; section 10.2 is the passphrase
+       rotation, then O-9's second pass; P4 is cleanup after seven successful daily runs."
+       - "P1, P2, 10.2, P4 (Recommended)": "D's own order. S-4's delete and the account audit come first. The route and D-14
+         land next, so AC-7 can pass. The rotation's swap then lands once, on the final layout. P4 comes after seven
+         successful daily runs."
+       - "Rotation before the route": "P1, then the section 10.2 rotation and O-9's second pass, then P2's route and D-14,
+         then P4. The old passphrase's exposure closes sooner, and the route change follows on the rotated set."
+       ANSWER: "P1, P2, 10.2, P4 (Recommended)"
+    Q3 "Step A's new clamscan crontab line (not installed as of 01:36Z; no scan is running now): which form should it take?"
+       - "With a flock guard (Recommended)": "A scan still running at 21:00 skips that day's start. Under the idle I/O class a
+         scan can outlast a day (the 11-24 scan ran about 30 h at normal priority), so without the guard scans pile up, each
+         loading its own signature database, with swap already above 90 %."
+       - "Ruled line as written": "Install the line exactly as ruled on 11-23. Cron starts each day's scan whether or not the
+         previous one is still running."
+       ANSWER: "With a flock guard (Recommended)", with the preview "0 21 * * * /usr/bin/flock -n
+       /home/pcalnon/.local/state/clamscan.lock nice -n 19 ionice -c3 /usr/bin/clamscan --exclude-dir=... (rest unchanged)"
+

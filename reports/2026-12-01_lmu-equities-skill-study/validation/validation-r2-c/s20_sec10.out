@@ -1,0 +1,15 @@
+=== 1) as written 10:06:43Z
+exit 0
+corrections_check_round1.txt: BYTE
+=== 2) scratch checkout
+scratch registries now point at /nonexistent-study-host/...
+--- 2a) README advice literally: rehomed registry over datasets.json only
+exit 1
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/nonexistent-study-host/home/pcalnon/.local/state/juniper-experiments/20261202T004507Z-8fea/data/equities_seq-6.0.0-575f38d6def06c2c.npz'
+cmp: EOF on ‘tmp/validation-r2-c/corrections_check_scratch_2a.txt’ after byte 18562, line 173
+--- 2b) both registries rehomed
+exit 0
+2b: BYTE
+end 10:06:48Z

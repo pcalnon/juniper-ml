@@ -1,0 +1,387 @@
+{
+ "description": "S2: harness-only prototypes (alignment, per-window feature transforms, multi-theta memory, feature subsets) and the H4 volatility positive control, on the 12 development datasets. Four readouts span the regularisation range S1 measured: linear/gcv, linear/1000, rff/1.0 (the baseline), rff/1000.",
+ "blocks": [
+  {
+   "name": "align-linear-gcv",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "align-linear-1000",
+   "base": {
+    "readout": "linear",
+    "ridge": 1000.0,
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "align-rff-1",
+   "base": {
+    "readout": "rff",
+    "ridge": 1.0,
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "align-rff-1000",
+   "base": {
+    "readout": "rff",
+    "ridge": 1000.0,
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "feat-linear-gcv",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.features": [
+     "raw",
+     "window_z",
+     "logrel",
+     "returns",
+     "returns_min",
+     "ret_range"
+    ],
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "feat-linear-1000",
+   "base": {
+    "readout": "linear",
+    "ridge": 1000.0,
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.features": [
+     "raw",
+     "window_z",
+     "logrel",
+     "returns",
+     "returns_min",
+     "ret_range"
+    ],
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "feat-rff-1",
+   "base": {
+    "readout": "rff",
+    "ridge": 1.0,
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.features": [
+     "raw",
+     "window_z",
+     "logrel",
+     "returns",
+     "returns_min",
+     "ret_range"
+    ],
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "feat-rff-1000",
+   "base": {
+    "readout": "rff",
+    "ridge": 1000.0,
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.features": [
+     "raw",
+     "window_z",
+     "logrel",
+     "returns",
+     "returns_min",
+     "ret_range"
+    ],
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "multitheta-linear-gcv",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.theta_multipliers": [
+     [
+      1.0
+     ],
+     [
+      0.25,
+      1.0
+     ],
+     [
+      0.1,
+      0.33,
+      1.0
+     ],
+     [
+      0.05,
+      0.2,
+      1.0
+     ],
+     [
+      0.05,
+      0.2,
+      1.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "multitheta-rff-1000",
+   "base": {
+    "readout": "rff",
+    "ridge": 1000.0,
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.theta_multipliers": [
+     [
+      1.0
+     ],
+     [
+      0.25,
+      1.0
+     ],
+     [
+      0.1,
+      0.33,
+      1.0
+     ],
+     [
+      0.05,
+      0.2,
+      1.0
+     ],
+     [
+      0.05,
+      0.2,
+      1.0,
+      3.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "subset-linear-gcv",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.feature_subset": [
+     [
+      3
+     ],
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      12,
+      13
+     ],
+     null
+    ]
+   }
+  },
+  {
+   "name": "subset-rff-1000",
+   "base": {
+    "readout": "rff",
+    "ridge": 1000.0,
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "proto.feature_subset": [
+     [
+      3
+     ],
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      12,
+      13
+     ],
+     null
+    ]
+   }
+  },
+  {
+   "name": "posctl-abs-linear-gcv",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 16,
+    "theta": null,
+    "proto": {
+     "target": "abs"
+    }
+   },
+   "axes": {
+    "proto.features": [
+     "raw",
+     "logrel",
+     "returns",
+     "ret_range"
+    ],
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  },
+  {
+   "name": "posctl-abs-rff-gcv",
+   "base": {
+    "readout": "rff",
+    "ridge": "gcv",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 16,
+    "theta": null,
+    "proto": {
+     "target": "abs"
+    }
+   },
+   "axes": {
+    "proto.features": [
+     "raw",
+     "logrel",
+     "returns",
+     "ret_range"
+    ],
+    "proto.alignment": [
+     "previous",
+     "current"
+    ]
+   }
+  }
+ ],
+ "datasets": [
+  "aapl_2015-2022_lb32",
+  "aapl_2015-2022_lb64",
+  "aapl_2017-2024_lb32",
+  "aapl_2017-2024_lb64",
+  "megacap5_2015-2022_lb32",
+  "megacap5_2015-2022_lb64",
+  "megacap5_2017-2024_lb32",
+  "megacap5_2017-2024_lb64",
+  "sector5_2015-2022_lb32",
+  "sector5_2015-2022_lb64",
+  "sector5_2017-2024_lb32",
+  "sector5_2017-2024_lb64"
+ ]
+}

@@ -1,0 +1,36 @@
+run directory: scratch/run-20261130T014458Z-controls (/dev/sdb3 ext4); uid=1000; protected_hardlinks=1
+
+=== C1: acl(5) step 1 -- the owner entry decides for the owner; a named entry for the owner's own uid is ignored ===
+  setfacl -m u:1000:rwx: ok
+  c1_dir_owner_rx_named_rwx: dr-xrwx--- 0570 ino=79972543 nlink=2 | user::r-x | user:1000:rwx | group::--- | mask::rwx | other::---
+  C1a create in a dir whose OWNER entry is r-x while u:<me>:rwx (mask rwx) is present: EACCES (Permission denied)
+  setfacl -m u:1000:r-x: ok
+  c1_dir_owner_rwx_named_rx: drwxr-x--- 0750 ino=79972544 nlink=2 | user::rwx | user:1000:r-x | group::--- | mask::r-x | other::---
+  C1b create in a dir whose OWNER entry is rwx while u:<me>:r-x is present: OK
+  setfacl -m u:1000:rw-: ok
+  c1_file_owner_r_named_rw: -r--rw---- 0460 ino=79972546 nlink=1 | user::r-- | user:1000:rw- | group::--- | mask::rw- | other::---
+  C1c open O_WRONLY a file whose OWNER entry is r-- while u:<me>:rw- (mask rw-) is present: EACCES (Permission denied)
+
+=== C2: file write WITHOUT directory write (owner class, as E2): overwrite variants, O_TMPFILE, RENAME_EXCHANGE, links out ===
+  master: dr-x------ 0500 ino=79972548 nlink=2; vol.dat: -rw------- 0600 ino=79972550 nlink=1
+  C2a open(O_WRONLY|O_CREAT|O_TRUNC) on the EXISTING name, then write: OK (same inode=True; content b'creat-trunc\n')
+  C2b open(O_WRONLY|O_CREAT|O_EXCL) on the existing name: EEXIST (File exists)
+  C2c open(O_WRONLY), ftruncate(0), write: OK (same inode=True; content b'ftruncate-then-write\n')
+  C2d open(O_WRONLY|O_APPEND), write: OK (same inode=True)
+  C2e truncate(path, 4): OK (size=4; same inode=True)
+  C2f open(master, O_TMPFILE|O_WRONLY): an unnamed temporary file IN the master: EACCES (Permission denied)
+  C2g renameat2(cache/other.dat, master/vol.dat, RENAME_EXCHANGE): EACCES (Permission denied)
+  C2h link master/vol.dat -> cache/vol.link (a hard link OUT, into a writable directory): OK (nlink now 2)
+  C2i write through the outside link changes the master's file: OK (master content b'ftruvia-link\n')
+  C2j rename cache/vol.link back INTO the master under a new name: EACCES (Permission denied)
+  (as the directory's owner, vol.dat unlinked from the master; the outside link keeps the inode: -rw------- 0600 ino=79972550 nlink=1)
+
+=== C3: D-14's script order on a file carrying the client's entry: chmod 0640, then setfacl -m (mask recalculated) ===
+  after setfacl -m u:4242:rw-: -rw-rw---- 0660 ino=79972554 nlink=1 | user::rw- | user:4242:rw- | group::r-- | mask::rw- | other::---
+  after chmod 0640 (D:1797): -rw-r----- 0640 ino=79972554 nlink=1 | user::rw- | user:4242:rw- #effective:r-- | group::r-- | mask::r-- | other::---
+  after setfacl -m g:4243:r (D:1798's form, a named group, recalculating): -rw-rw---- 0660 ino=79972554 nlink=1 | user::rw- | user:4242:rw- | group::r-- | group:4243:r-- | mask::rw- | other::---
+  directory: u:4242:r-x then chmod 2750 (D:1796): drwxr-s--- 2750 ino=79972556 nlink=2 | user::rwx | user:4242:r-x | group::r-x | mask::r-x | other::---
+
+=== cleanup ===
+  setfacl -R -b: ok
+  objects still carrying an extended ACL: none

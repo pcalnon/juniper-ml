@@ -1,0 +1,388 @@
+ROUND 2, LANE C (REPRODUCIBILITY) -- findings on reports/2026-12-01_lmu-equities-skill-study/README.md
+=====================================================================================================
+
+Validated: README.md sha256 90140ac209a04406... (267 lines, last modified 2026-12-02T09:46:53Z; unchanged during the run).
+Inputs at run time: harness 28b8f6a3000d, rehome 9508839c70a9, compare_results 08d8b943f779, rerun_late_evidence.bash
+35ff2bf260ae, note_corrections_check d724d37f99aa, validation/corrections_check_round1.txt 9623ac12830f.
+Run: 2026-12-02T09:53Z to 10:24Z (UTC), worktree streamed-gathering-pretzel, host = the study host (16 logical CPUs).
+All my files: tmp/validation-r2-c/ (scripts sNN_*.{bash,py}, their outputs sNN_*.out, and the products named below).
+
+SUBSTITUTIONS (applied consistently)
+- Every README `tmp/X` -> `tmp/validation-r2-c/X`: lmu-archive/, datasets.rehomed.json, datasets_confirmation.rehomed.json,
+  lmu-cells/<suite_id>/, g06root/; other outputs under tmp/validation-r2-c/ (sec1/, sec4/, sec5/, tables/, service/,
+  probes/, figures/, parity/, rerun/).
+- REG / REGC -> the REHOMED registries for every harness command that opens an NPZ (sections 2, 4, 5, 8). Sections 4, 6
+  and 7 pass `$R/datasets*.json` by name in the README (names and checksums only); run as written.
+- `<L1|C3|C1 rerun SUITE_DIR>` (section 7) -> tmp/validation-r2-c/lmu-cells/<suite_id> (the rehomed archived suites).
+  Also built once from the live suite dirs (s29) for comparison.
+- `run_suite.py` (sections 1 and 7) -> `--dry-run` only (it returns before suite_dir.mkdir; launches and writes nothing).
+- Environment of my scripts: GIT_OPTIONAL_LOCKS=0 (the harness fingerprint runs `git status` in the juniper-recurrence
+  checkout; this stops that read from refreshing/writing that checkout's index), PYTHONDONTWRITEBYTECODE=1 (the probe and
+  plots import the harness/analyze as modules and would write .pyc into util/ad-hoc/__pycache__), and for section 9
+  MPLCONFIGDIR=tmp/validation-r2-c/mplconfig seeded with a copy of ~/.cache/matplotlib/fontlist-v390.json. None of the
+  three changes a computed value (every output compared below is BYTE or equal as claimed).
+
+SEVERITY SUMMARY
+- BLOCKER: none on the study host. Every number I re-derived reproduces there (see the table).
+- MAJOR (5): F1 relative CACHE refused; F2 section 10's off-host advice crashes; F3 g07 has no working check;
+  F4 the rerun script exits 0 on a failed BYTE check; F5 no section-2 command can run off the study host (the archive
+  could feed it; the README gives no step).
+- MINOR (10): F6 (MAJOR off the study host: the README's REG/REGC are not exported, so the rerun script ignores them),
+  F7-F14, F16 (F15 folded into F2).
+- NIT (9): F17-F25.
+- fixes.json: 25 text fixes to the README (R2C-01..R2C-25), each `old` checked exact and unique, applied in order to a
+  preview (README.with_fixes.preview.md) without conflict. One script fix (F4) is described in prose, not in fixes.json.
+
+---------------------------------------------------------------------------------------------------------------------
+FINDINGS
+---------------------------------------------------------------------------------------------------------------------
+
+F1  MAJOR  -- section 1, README line 103 (used again in section 7, lines 205-206)
+    Claim/command: CACHE="$HOME/.local/state/juniper-harcot/equities-cache"   # or tmp/lmu-archive/equities-cache
+    Evidence: s17_dryrun.bash -> s17_dryrun.out. With CACHE=tmp/validation-r2-c/lmu-archive/equities-cache (the README's
+      alternative, relative) all four suites refuse before anything else:
+        "suite error: --shared-equities-cache needs an absolute path (got 'tmp/validation-r2-c/lmu-archive/equities-cache')
+         ... a relative path would be per-run again"   exit 2   (util/experiments/run_suite.py:1593-1596)
+      With the absolute first form, all four dry-runs exit 0. The archive's cache is the ONLY cache another host has, so
+      the off-host re-mint and the section-7 suite runs fail as written.
+    Fix: CACHE="$PWD/tmp/lmu-archive/equities-cache" (fixes.json R2C-01; also a Known-traps line, R2C-22).
+
+F2  MAJOR  -- section 10, README lines 246-247
+    Claim: "Section K15 opens the NPZs through the committed registry's paths. On another host, point those paths at a
+      rehomed registry first (copy it over `datasets.json` in a scratch checkout)."
+    Evidence: s20_sec10.bash -> s20_sec10.out. Scratch checkout tmp/validation-r2-c/scratch/ with both committed registries'
+      paths made unresolvable (prefix /nonexistent-study-host, i.e. what another host sees):
+        2a) the README's advice literally (rehomed datasets.json only): exit 1,
+            FileNotFoundError: '/nonexistent-study-host/home/pcalnon/.local/state/juniper-experiments/20261202T004507Z-8fea/
+            data/equities_seq-6.0.0-575f38d6def06c2c.npz'; output truncated at line 173 (K15 reads BOTH registries:
+            note_corrections_check.py:431-433, and needs megacap5/sector5_2019-2026 and c1/c2 from the confirmation one).
+        2b) both registries replaced by the rehomed copies: exit 0, BYTE vs validation/corrections_check_round1.txt.
+      Second off-host dependency, not stated: K21 reads
+        os.path.join(dirname(ROOT.split("/.claude/")[0]), "juniper-data", ..., "defaults.py")  (corrections_check.py:583)
+      i.e. a juniper-data checkout BESIDE the juniper-ml checkout (beside the primary when run from a worktree). A scratch
+      checkout at, say, /srv/x/juniper-ml needs /srv/x/juniper-data; otherwise open() raises (no guard). My scratch sat
+      under .claude/ so the split resolved to the real ecosystem root -- this half is from reading the code, not a run.
+      K21's output also depends on that checkout's current EQUITIES_FEATURE_COLUMNS (not pinned by the README).
+    Fix: R2C-02.
+
+F3  MAJOR  -- section 4, README line 167 (and the compare recipe, line 151)
+    Command: $PY $H holdout --registry $REG --grid $R/grids/g07_holdout_dev.json --out tmp/g07_holdout_dev.jsonl
+    The README gives no check for it, and the only comparison tool it offers fails on it:
+      python3 util/ad-hoc/2026-12-02_lmu_equities_compare_results.py tmp/validation-r2-c/g07_holdout_dev.jsonl
+              $R/results/g07_holdout_dev.jsonl.gz  ->  KeyError: 'task_id', exit 1   (s10_g07.out)
+      Holdout records carry no task_id (harness cmd_holdout, line 1121).
+    The data DO reproduce: s13_strict_compare.py -> s13_g07_strict.out: 48 of 48 records equal (in order, every field but
+      `fingerprint`); and the holdout console output is BYTE vs results/g07_holdout_dev.console.log (s10_g07.out).
+    Fix: R2C-03 (redirect stdout and cmp the console log; say records equal apart from fingerprint), R2C-04.
+
+F4  MAJOR  -- section 5, README lines 185-186; util/ad-hoc/2026-12-02_lmu_equities_rerun_late_evidence.bash lines 40-42
+    Claim: the script "runs the last six commands and checks each one"; its header: "Exits 1 on the first difference".
+    The three BYTE checks are `cmp A B && echo "...: byte-identical"` under `set -euo pipefail`. A command that fails
+    inside an && list does not trigger errexit, so a failed cmp neither stops the script nor sets its exit status; the
+    exit status is that of the LAST line (the g10-confirm compare).
+    Evidence: s26_rerun_script.bash part 3 -> s26_rerun_script.out: the real script, run from a scratch copy of the tree
+      (tmp/validation-r2-c/scratch3/) in which results/null_reference_ticker_dev.json has one appended newline:
+        "rerun script on the tampered tree: exit 0"; stdout simply lacks the null_reference_ticker_dev line; the only
+        trace is one stderr line among the GCV warnings: "cmp: EOF on 'tmp/rerun/null_reference_ticker_dev.json' after
+        byte 71565, in line 2498" (scratch3.stderr).
+      Untampered (part 1): exit 0, and its "--- comparisons" section is BYTE vs validation/rerun_late_evidence.txt's
+      (that file is a 9-line excerpt with a header, not the script's 52-line output -- NIT, folded into the fix).
+    Fix (script, outside fixes.json): `cmp A B || exit 1; echo "...: byte-identical"` (or `if ! cmp ...; then exit 1; fi`)
+      for the three cmp lines. README text: R2C-05.
+
+F5  MAJOR  -- section 2 (lines 127-139) and "Bit-exactness" (lines 249-258): only reproducible on the study host
+    Every section-2 command reads NPZs from run dirs: the harcot store (cells/*/*/binaries/data/*.npz) or the live run
+    roots (~/.local/state/juniper-experiments/*). juniper-harcot does NOT track the store's NPZs
+    (/home/pcalnon/Development/python/Juniper/juniper-harcot/.gitignore line 8: `reports/studies/**/binaries/`), the run
+    roots exist only on this host, and the archived cells hold no NPZs. So a clone of juniper-harcot at the right commit
+    plus the archive still runs nothing of section 2, and the README never says so (it says only that parity needs the
+    store or a live run root).
+    The archive has every NPZ needed, though. s25_archive_parity.py + s25b_archive_parity_run.bash: copy the rehomed run
+      dir, put the archive member whose dataset_id the run's manifest.json names at <run>/data/<dataset_id>.npz, point
+      parity at that suite dir -> L1 c000, c009, c035 and C3 c001, c011 at 2 threads: 5 of 5 EXACT
+      (s25b_archive_parity_run.out). C3's c001 -- excluded by the README for want of its own NPZ -- is exact too.
+      Same for the harcot store: s31_harcot_from_archive.bash copies two harcot runs WITHOUT binaries/ (what a clone
+      holds): parity -> "nothing compared", exit 1; after restoring each NPZ from the archive into binaries/data/:
+      parity 2/2 and holdout-parity 2/2 EXACT at native threads (s31_harcot_from_archive.out).
+    Fix: R2C-07 (state it; give the copy step), R2C-25 (c001).
+
+F6  MINOR (MAJOR off the study host) -- section 5, README line 186 with the block at lines 93-94
+    Claim: "It honours `REG` and `REGC` from the environment." The README sets REG/REGC as plain shell assignments
+    (lines 93-94), which a child `bash script` does not see.
+    Evidence: s26b_export_demo.bash (prints set/unset only): "README style (REG=... on its own line): the child sees
+      REG: unset; REGC: unset"; "after export: ... set". So a reader who set REG to the rehomed copy runs the script against
+      the COMMITTED registries: on the study host it silently re-tests the study-host paths instead of the rehomed ones
+      (and passes); elsewhere its first sweep fails every task on a missing NPZ and `set -e` stops it with exit 1
+      (from the code: cmd_sweep records each task error and returns 1; not run off-host).
+    Fix: R2C-05 (export REG REGC, or prefix them on the command).
+
+F7  MINOR  -- section 2, README line 132
+    Claim: "# records equal holdout_parity_native.jsonl"
+    Evidence: s22_parity.bash -> s22_parity.out: 4 of 4 exact, but the fresh records carry a `fingerprint` key the
+      committed file lacks (it predates it: note B.5's table). "records equal as dicts: False"; "equal after dropping
+      'fingerprint': True"; not BYTE. Same for the 4-cell native parity: 4 of 4 exact, equal to parity_blas_native.jsonl
+      apart from `fingerprint` (that file's fingerprints are an older shape).
+    Fix: R2C-06.
+
+F8  MINOR  -- section 3, README line 151
+    Claim: compare with "compare_results.py tmp/X.jsonl $R/results/X.jsonl.gz" after the loop that writes tmp/$G.jsonl.
+    For G=g01_ofat_service_knobs, $R/results/g01_ofat_service_knobs.jsonl.gz does not exist: S1's committed file is
+      results/s1_ofat.jsonl.gz (s27_tasksets.out: "implied name exists: False"). Not run (g01 was skipped), so the README
+      recipe would end in FileNotFoundError.
+    Also (s27_tasksets.out): a fresh g01 sweep from the current grid writes 1188 records (1140 distinct task ids); the
+      committed S1 holds 1152 records with the same 1140 ids (the resume skipped 36 shared-id tasks of blocks
+      rff-features-r1, rff-features-r100, d-rff-r1). The compare passes on ids; record counts will differ.
+    Fix: R2C-04.
+
+F9  MINOR  -- the compare script README line 151 recommends (util/ad-hoc/2026-12-02_lmu_equities_compare_results.py)
+    (a) It keys records by task_id, so it reports distinct ids, not records: g06 prints "committed 32, fresh 32" for files
+        of 40 records each (blocks a-best-service and b-best-overall share a configuration) (s10_g06.out). My strict
+        pairing by (task_id, block) compares all 40: 0 differ (s13_g06_strict.out).
+    (b) It is one-sided: a fresh task the committed file lacks is not an error. s28_negative_tests.out (d): a fresh g06
+        file plus one bogus task (cv_r2 123.0) -> "committed 32, fresh 33, compared 32, differ 0, missing 0", exit 0.
+    Fix: R2C-04 (document); the script could also count records and fail on fresh-only ids.
+
+F10 MINOR  -- layout table, README line 17
+    Claim: results/*.jsonl.gz are "written by `gzip -n -9`; `jsonl_sha256_before_gzip.txt` holds the uncompressed hashes
+      and line counts".
+    Evidence: s23_gzip_check.bash -> s23_gzip_check.out (gzip 1.14): 7 of 9 files recompress BYTE with gzip -n -9;
+      g10_posthoc_dev.jsonl.gz and g10_posthoc_confirm.jsonl.gz do not -- their header has XFL 0, and g10_posthoc_dev
+      recompresses BYTE with `gzip -n -6` (default level). All 9 uncompressed sha256 match the list; the list has no line
+      counts for the two g10 files (108 and 24 lines).
+    Fix: R2C-08.
+
+F11 MINOR  -- sections 1, 2 and 5: outputs must not pre-exist, and the README never says so
+    `registry` merges into an existing --out (harness 848-849); parity (896), holdout-parity (1083), holdout (1117),
+    dm-lags (1135) and fast-check (1222) open --out in append mode. Re-running a block (or running section 1 after a
+    wrong-order attempt) silently breaks its BYTE claim.
+    Evidence: s16_sec1_registry.out: the correct order run into the file the reverse order left behind ->
+      "stale start: NOT BYTE". (The rerun script does `rm -f` its outputs first; the README's own blocks do not.)
+    Fix: R2C-09, R2C-22, R2C-24.
+
+F12 MINOR  -- "Bit-exactness", line 251 (and section 2 lines 129-132)
+    "native" is whatever the caller's environment gives OpenBLAS: `--blas-threads native` "leaves the env alone"
+    (harness 56-66). On the study host that is 16 threads (s14_blas_probe.out: openblas_get_num_threads() = 16 = nproc;
+    the probe asks the library, not the environment). The service ran with the thread variables unset. On a host with
+    another core count, or with OMP_/OPENBLAS_NUM_THREADS set, "native" is a different count and the 36/36 and 12/12
+    exact claims need `--blas-threads 16`. Bit-exactness across CPU types is untested.
+    Fix: R2C-10.
+
+F13 MINOR  -- section 7, README line 213
+    Claim: "The service tables are CONTENT-identical (their `suite` and run paths differ by host)."
+    Evidence: s11_sec4_sec6_sec7.out: from the REHOMED archived suites, all three tables are CONTENT-identical (dropping
+      `suite`, `run`, `stored_run`) and the L1 stdout is BYTE; s29_service_tables_live.out: from the live suite dirs they
+      are BYTE. But:
+      (a) the L1 table's 12 `duplicates` come from --harcot-study; without the harcot store the script writes 0 duplicates
+          and exits 0 ("l1 (no harcot) exit 0", content differs: "duplicates: fresh 0 rows, committed 12 rows");
+      (b) section 7 first runs C1/C3 again; a fresh run has new cell ids (s17/s18: every id changed by the base move), so
+          tables built from it differ in every cell_id; C3 then runs at native threads instead of 2 (not measured).
+    Fix: R2C-11.
+
+F14 MINOR  -- run-root parity records carry cell_id "juniper-experiments"; `--cells` selects nothing there
+    Every run's manifest.json has "cell_id": null (and suite_id null), so harness _run_cell_id (826-833) falls back to
+    the run dir's parent -- `juniper-experiments` for every live run root. parity_l1_blas2.jsonl and
+    validation/parity_confirmation_service_threads.jsonl carry that value in all 36 / 23 records, so "C3, 11 of 11"
+    (c001 absent) can only be checked by mapping `run` through the suite's registry.jsonl (s21_bitexact_claims.py does);
+    and `--cells c000` against the L1 run root compares nothing (s22_parity.out: "parity: 0 cell(s) compared", exit 1),
+    with a misleading diagnostic: "ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)"
+    -- every one of those run dirs holds both; the filter removed them. In a rehomed or archive-built suite dir the
+    parent IS the cell (s25b_archive_parity_run.out prints "c000-c66863a6").
+    Fix: R2C-21 (document); harness: fall back to the suite registry's cell_id.
+
+F15 MINOR  -- section 10 / K21 hidden sibling checkout -> folded into F2 (R2C-02).
+
+F16 MINOR  -- "Environment", README lines 70-79
+    (a) The harness imports juniper-data-client (validate_npz_contract) and the new fingerprint records its version, but
+        the paragraph omits it: juniper-data-client 0.6.0, editable at 861ae435 (environment.json; s05_env_probe.out).
+    (b) `environment.py --study-dir $R --out tmp/environment.json   # refresh the record` works on the study host only: it
+        hard-codes ECOSYSTEM = "/home/pcalnon/Development/python/Juniper" (environment.py:39) and runs `git -C`/`git log`
+        in juniper-harcot, juniper-data and juniper-recurrence (lines 77-80, 134-137). NOT RUN by me (my rules forbid git in
+        other repositories; it is outside sections 2-10).
+    Fix: R2C-12, R2C-13.
+
+F17 NIT  -- line 117: "util/experiments/run_suite.py:500-528"; _resolve_base_config is lines 502-530 (500-501 are blank,
+    530 is its `return literal`). The claim itself holds (s17: dry-runs with and without JUNIPER_EXP_PROJECT_DIR are
+    identical after dropping the timestamp). Fix: R2C-14.
+F18 NIT  -- line 7: "round 2 executed them from a clean extraction of the archive" was written before round 2 ran, and
+    round 2 found failures (F1-F6). Fix: R2C-15 (or state the outcome once round 2 is folded in).
+F19 NIT  -- lines 39-41 and 263: the dates are UTC. The 20 SEC files' archived mtimes are 2026-12-02T00:34:00Z..00:44:30Z
+    (s02_verify_members.out), i.e. 2026-12-01 18:34-18:44 on the study host's CST clock (what `tar -tv`/`ls` show there);
+    they expire from 2026-12-09T00:34Z = 2026-12-08 18:34 CST. And -m buys 7 days from the extraction, not more. (The 20
+    OHLCV files dated 2026-11-10/11 have no TTL -- generator.py:1094-1100 -- so they do not matter.) Fix: R2C-16, R2C-17.
+F20 NIT  -- line 60: "its cells hold no NPZs, which only `parity` needs" -- `registry` needs them too (and holdout-parity):
+    s16: `registry` over the rehomed L1 cells -> "ERROR: no dataset (metadata with its NPZ)", exit 1. Fix: R2C-18.
+F21 NIT  -- lines 107-108: "Both commands are BYTE" -- there are three commands producing two registries. Fix: R2C-19.
+F22 NIT  -- line 160: "11 MB of untracked .jsonl" -- the four decompressed inputs are 21,109,056 bytes (s1 6.0 MB, g02
+    5.8, g04 5.8, g05 3.5). Fix: R2C-20.
+F23 NIT  -- line 213-214: "`run_suite` hashes the base config's path into each cell id" -- it hashes the base_config
+    STRING as written in the suite (run_suite.py:580-582: "Hash the RELATIVE reference, not the resolved path"), which is
+    why a worktree run keeps the ids. Fix: R2C-23.
+F24 NIT  -- line 185: "runs the last six commands" counts the block's eight lines minus the plain `null` and the
+    `cat | cmp`; the script runs null-ticker x2, dm-lags x2, g10 x2 and its own cat. Harmless; left as is.
+F25 NIT  -- line 116-120: the study's runs set JUNIPER_EXP_PROJECT_DIR to the worktree `mossy-swimming-beaver` (all 81
+    archived teardown.json files: .../worktrees/mossy-swimming-beaver/juniper-deploy/prometheus/targets/), not the
+    worktree this README now lives in; naming it would save a reader the search. No fix proposed.
+
+---------------------------------------------------------------------------------------------------------------------
+COMMANDS RUN (exit code; result)   [B = BYTE, C = CONTENT, = equal as claimed, D = differs, F = failed, S = skipped]
+---------------------------------------------------------------------------------------------------------------------
+Archive / rehome
+  s01 tar -xzmf ARCH -C tmp/validation-r2-c/lmu-archive                          0  104 files
+  s01 sha256sum ARCH                                                             0  6448748a...f403 = manifest  =
+  s02 every member vs binaries_manifest.json                                     0  104/104 sha256+bytes; 0 extra;
+                                                                                    44 NPZ + 40 OHLCV + 20 SEC     =
+  s02 extracted mtimes after -m                                                  0  all = extraction time          =
+  s03 rehome registry datasets.json / datasets_confirmation.json                 0/0  36 / 8 re-pointed            =
+  s03 tar -xzf cells + rehome suite: L1, C3, C1 rerun, C0, C1 first              0 x5  36/12/12/9/12 rows          =
+  s04 rehomed vs committed                                                       0  only path / run_dir differ     =
+  s28 rehome registry, 1 corrupted + 1 missing NPZ                               1  names both, no --out           =
+  s28 rehome suite, 1 run dir missing                                            1  names it                       =
+Section 1
+  s16 registry harcot -> L1 -> datasets.json                                     0/0  B vs datasets.json
+  s16 registry C0 --exclude aapl_2015-2022_lb64                                  0  B vs datasets_confirmation.json
+  s16 reverse order (L1 first)                                                   0/0  12 dev datasets differ in path,
+                                                                                    source_run (as claimed)        =
+  s16 correct order into the reverse order's leftover file                       0/0  D (F11)
+  s16 registry over the rehomed (NPZ-less) L1 cells                              1  "nothing registered" (claimed) =
+  s17 run_suite --dry-run, 4 suites, absolute CACHE, PROJECT_DIR unset           0 x4
+  s17 same with JUNIPER_EXP_PROJECT_DIR=/home/pcalnon/Development/python/Juniper 0 x4  identical to the above      =
+  s17 same with the README's relative CACHE                                      2 x4  F (F1)
+  S   run_suite without --dry-run (L1, C0): launches services -- not run
+Section 2
+  s22 parity native --cells c003 c004 c009 c010                                  0  4/4 exact; = committed bar fp  =
+  s22 holdout-parity native --cells c003 c004 c005 c015                          0  4/4 exact; not B; = bar fp (F7)
+  s15 fast-check x5 grids                                                        0 x5  67/67 identical; records =
+                                                                                    committed bar slow_s/fast_s    =
+  S   parity blas 1 (36), native all (36), L1 blas 2 (36): skipped as tasked; spot-checks instead:
+  s22 L1 subset {c000,c009,c022,c035} at 2 threads (live run dirs)               0  4/4 exact                      =
+  s22 C3 subset {c001,c002,c005,c011} at 2 threads                               0  3/3 exact, c001 skipped (no NPZ)=
+  s22 C3 same subset at 1 thread                                                 1  c002/c005 2.2e-16, c011 6.879e-13
+                                                                                    (README: 6.9e-13)              =
+  s22 C1 rerun subset {c000,c011} native                                         0  2/2 exact                      =
+  s22 parity --cells c000 on the L1 live run root                                1  0 compared; message blames NPZs
+                                                                                    that are there (F14)
+  s22 parity on the rehomed (NPZ-less) L1 suite dir                              1  nothing compared (as claimed)  =
+  s31 harcot run copies WITHOUT binaries/ (= a juniper-harcot clone), --cells     1  nothing compared
+      c003 c004, native
+  s31 same after restoring each NPZ from the archive: parity / holdout-parity    0/0  2/2 exact, 2/2 exact (F5)
+  s25b parity from archive-only inputs, L1 {c000,c009,c035} + C3 {c001,c011} 2t  0/0  3/3 + 2/2 exact (F5)
+Section 3
+  S   g01-g05 sweeps: not re-run (too long). s27 checked instead that the README's commands expand to the committed task
+      sets: g02, g03, g04, g05 equal (id, block, dataset) multisets; g01 same 1140 ids, 1188 vs 1152 records (F8)
+  s10 compare_results on g06 (README's tool)                                     0  "32/32" (F9a)                  =
+Section 4
+  s11 select ... --top 12 --out                                                  0  B vs results/selection.json
+  s11 select default --top                                                       0  D (as claimed)                 =
+  s11 g06 emit from the scratch root (X substituted)                             0  B, sha256 eed0c0a0... (claimed)
+  s11 g06 emit from the .gz inputs                                               0  D only in description (claimed)=
+  s10 sweep g06_confirmation REGC --workers 10                                   0  40 tasks, 0 errors
+  s10 compare_results g06                                                        0  differ 0, missing 0            =
+  s13 strict, all 40 records                                                     0  0 differ                       =
+  s10 holdout g07_holdout_dev REG                                                0  48 records
+  s10 cmp g07 console log vs results/g07_holdout_dev.console.log                 0  B
+  s10 compare_results g07                                                        1  F: KeyError 'task_id' (F3)
+  s13 strict, all 48 records (in order, bar fingerprint)                         0  0 differ                       =
+Section 5
+  s24 null dev / ticker dev / ticker confirm                                     0 x3  B x3
+  s24 dm-lags dev, confirm; cat | cmp validation/dm_lags.jsonl                   0 x2, 0  B
+  s24 null on REG without --datasets                                             0  D, 72 records (as claimed)     =
+  s24 sweep g10 dev (REG) / confirm (REGC) --workers 8                           0/0
+  s24 compare_results g10 dev / confirm                                          0/0  108/108, 24/24, differ 0     =
+  s24 strict g10 dev / confirm                                                   0/0  0 differ                     =
+  s26 rerun_late_evidence.bash, REG/REGC exported (rehomed)                      0  comparisons section B vs
+                                                                                    validation/rerun_late_evidence.txt
+  s26 export demo (README-style assignments)                                     0  child sees unset (F6)
+  s26 rerun_late_evidence.bash on a tree with one tampered committed file         0  F: exit 0 despite a failed cmp (F4)
+Section 6
+  s11 analyze x7                                                                 0 x7  B x7
+Section 7
+  S   run_suite c1 / c3: launches services -- dry-run only (s17)
+  s11 service_tables L1 (rehomed) --harcot-study                                 0  C; stdout B vs l1_service_tables.md
+  s11 service_tables C3 / C1 rerun (rehomed) --compare-harness                   0/0  C, C
+  s11 service_tables L1 (rehomed) without --harcot-study                         0  D: 0 duplicates, still exit 0 (F13)
+  s29 the three tables from the live suite dirs                                  0 x3  B x3; L1 stdout B
+  s18 cell_id_mapping_base_move.json vs today's dry-run plans                    0  69 ids; all old->new = today's;
+                                                                                    overrides equal; 81 archived configs
+                                                                                    differ from today's only in
+                                                                                    experiment.name                =
+Section 8
+  s19 gcv probe theta 5 / 10 / 21, d 2                                           0 x4  B x4
+Section 9
+  s19 plots x4                                                                   0 x4  B x4
+  s32 s1_linear_knobs with an EMPTY matplotlib cache (font list rebuilt)        0  B
+  UNVERIFIED "another matplotlib version may differ in bytes but not in content": no other version was available.
+Section 10
+  s20 corrections check as written (worktree)                                    0  B vs corrections_check_round1.txt
+  s20 scratch checkout, rehomed datasets.json only (README advice)               1  F: FileNotFoundError in K15 (F2)
+  s20 scratch checkout, both registries rehomed                                  0  B
+Other claims
+  s21 Bit-exactness counts from the evidence files                               0  36/36 native, 36/36 at 2, C3 11/11
+                                                                                    at 2 (c001 absent), C1 12/12 native;
+                                                                                    cross-thread max 5.33e-15, C3 c011
+                                                                                    6.88e-13                       =
+  s23 gzip -n -9 recompression of results/*.jsonl.gz                             0  7/9 B; g10 x2 = gzip -n -6 (F10)
+  s05 interpreter versions                                                       0  py 3.14.7, numpy 2.5.3, recurrence
+                                                                                    0.8.1, model 0.6.0 (editable),
+                                                                                    model-core 0.3.2, OpenBLAS 0.3.34 =
+  s14 OpenBLAS threads per --blas-threads (asked of the library)                 0  native 16, 2, 1
+  -   juniper-data generator.py:138 and :1194-1202 (read-only)                   -  TTL 7 days by mtime, as cited  =
+  -   experiment_stack.bash:163, :178-181; run_suite.py:500-528                  -  163 and 178-181 exact; 502-530
+  -   git check-ignore / ls-files on the evidence set (read-only, this worktree)  0  198/198 untracked-not-ignored;
+                                                                                    .gitignore re-includes work; figures
+                                                                                    carry the lfs filter           =
+  S   environment.py refresh: not run (runs git in other repositories)
+
+---------------------------------------------------------------------------------------------------------------------
+TRIED AND FAILED TO BREAK
+---------------------------------------------------------------------------------------------------------------------
+- The archive: sha256 6448748a...; 104 members (44 NPZ, 40 OHLCV, 20 SEC) each matching the manifest's sha256 and size; no
+  extra file; tar member names == manifest arcnames; every NPZ member's checksum, dataset_id and sha256 equal both
+  registries' entries; `-m` gives every file the extraction time; the cited generator lines are exact.
+- Rehome: both registries and all five suites rehome cleanly; only `path` / `run_dir` change; it refuses a corrupted or a
+  missing NPZ and a missing run dir, naming each, writing no --out.
+- The archive's cache "they were minted from": its SEC files were refetched on 2026-12-02 (after the harcot mints of
+  2026-11-18), yet L1's 12 re-mints at look-back 32/64 carry the harcot mints' checksums (12/12 equal), and the 20 symbols
+  are all in juniper-data's bundled S&P list, so the missing company_tickers.json is never needed.
+- Section 1: both registries BYTE; the order claim (12 dev datasets' path and source_run) exact; exit 1 on nothing.
+- JUNIPER_EXP_PROJECT_DIR: experiment_stack.bash:163 and 178-181 say what the README says; the recurrence suites' dry-runs
+  are identical with and without it; all 81 archived teardowns put the target files under <study worktree>/juniper-deploy.
+- Section 2: native parity 4/4 and holdout-parity 4/4 exact; fast-check 67/67 identical (records equal bar timings).
+- Bit-exactness: re-derived, not only read -- L1 4/4 at 2 threads, C3 3/3 at 2 threads with c001 skipped for want of an
+  NPZ, C3 c011 6.879e-13 at 1 thread, C1 rerun 2/2 (c000, c011) exact at native threads; and from the evidence alone
+  (archive NPZs placed into the archived cells / a binaries-less copy of the harcot store): L1 3/3, C3 2/2 with c001,
+  harcot parity 2/2 and holdout-parity 2/2, all exact.
+- The sweeps: g06 40/40 and g10 108/108 + 24/24 equal task by task; g07 48/48 equal bar fingerprint; the committed results
+  carry none of the new fingerprint fields (as the README says); the foreign-resume refusal fires (exit 2) and
+  --allow-foreign-resume lifts it.
+- Selection and the emitted grid BYTE (only with --top 12 / only with uncompressed relative paths, as claimed); all seven
+  tables BYTE; the four probes BYTE; the four figures BYTE in JuniperCascor1 (matplotlib 3.10.9); the corrections check
+  BYTE as written and BYTE off-host once both registries are rehomed.
+- The cell-id mapping: 69 ids, every old->new equals today's dry-run id, overrides unchanged, and each of the 81 archived
+  runs' config/experiment.yaml equals today's base config + overrides except experiment.name.
+- Layout: 198 files, none ignored (.gitignore's re-includes work; root .gitignore lines 15 and 52 are *.tar.gz / *.log as
+  cited); S1's console line 22 is the resume; registry fields as listed; no NPZ in any cells.tar.gz; all uncompressed
+  hashes match jsonl_sha256_before_gzip.txt.
+
+---------------------------------------------------------------------------------------------------------------------
+RULE COMPLIANCE / SLIPS
+---------------------------------------------------------------------------------------------------------------------
+- Wrote only under tmp/validation-r2-c/. No /tmp or /var/tmp. No git writes; read-only git only in this worktree
+  (check-ignore, ls-files). No `git -C` by me. The harness (run as the README says) runs `git -C <juniper-recurrence
+  checkout> rev-parse/status` for its fingerprint; I set GIT_OPTIONAL_LOCKS=0 so that `git status` could not write that
+  checkout's index. Bytecode: `find -newermt 09:53Z` shows no new .pyc in juniper-recurrence-model, juniper-data-client
+  or util/experiments/; the four new ones in util/ad-hoc/__pycache__ (analyze 10:01Z, archive_evidence 10:08Z, plots
+  10:14Z, note_corrections_check 10:14Z) are not mine -- I never imported those modules (I ran analyze and the
+  corrections check as main scripts, which are never cached, and the plots/probe imports with PYTHONDONTWRITEBYTECODE=1);
+  they come from the concurrent lanes sharing this worktree.
+- No service launched: run_suite only with --dry-run (it returns before writing). No process killed. No environment
+  variable printed: the BLAS probe asks OpenBLAS for its thread count; the export demo prints set/unset only; parity's own
+  console lines echo the STORED manifests' thread_env, not this session's.
+- No network use. No other tmp/validation-r2-* directory read.
+- Read-only git in this worktree only: check-ignore, ls-files, and one final `git -C <this worktree> status --porcelain`
+  (to confirm I modified no tracked file: none) run without GIT_OPTIONAL_LOCKS=0, so git may have refreshed this
+  worktree's index stat cache -- no content change.
+- tmp/validation-r2-c/lmu-archive/ (and copies under archparity/, harcot_clone/, neg/) hold the archive's third-party
+  data (yfinance prices, SEC share counts); tmp/ is gitignored. Kept for the parent under the tmp/ retention rule (130 MB
+  in all); delete when no longer needed.
+- The README was 90140ac209a04406... at the start and still at 10:25:13Z, so every `old` in fixes.json matches.
+- matplotlib: MPLCONFIGDIR pointed into my directory with a COPY of ~/.cache/matplotlib/fontlist-v390.json (read only).

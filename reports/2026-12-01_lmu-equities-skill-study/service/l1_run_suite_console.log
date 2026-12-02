@@ -1,0 +1,74 @@
+[suite] c000-c66863a6: submitted ({"dataset.params.lookback": 8, "dataset.params.symbols": ["AAPL"]})
+[suite] c001-1f7cb23e: submitted ({"dataset.params.lookback": 16, "dataset.params.symbols": ["AAPL"]})
+[suite] c002-8548866a: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL"]})
+[suite] c003-db739b67: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["AAPL"]})
+[suite] c004-6ce03bd7: submitted ({"dataset.params.lookback": 128, "dataset.params.symbols": ["AAPL"]})
+[suite] c005-c22bcd2c: submitted ({"dataset.params.lookback": 256, "dataset.params.symbols": ["AAPL"]})
+[suite] c006-340583f8: submitted ({"dataset.params.lookback": 8, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c007-df4035f1: submitted ({"dataset.params.lookback": 16, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c008-a63e07bc: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c009-9da27951: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c010-869e584a: submitted ({"dataset.params.lookback": 128, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c011-5a7e5c8e: submitted ({"dataset.params.lookback": 256, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c012-07bc93ee: submitted ({"dataset.params.lookback": 8, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c013-9cc5f4a5: submitted ({"dataset.params.lookback": 16, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c014-e417f7b1: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c015-7be2dc68: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c016-99f2dbc8: submitted ({"dataset.params.lookback": 128, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c017-696f1fd4: submitted ({"dataset.params.lookback": 256, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c018-85a0d3f0: submitted ({"dataset.params.lookback": 8, "dataset.params.symbols": ["AAPL"]})
+[suite] c019-e013d615: submitted ({"dataset.params.lookback": 16, "dataset.params.symbols": ["AAPL"]})
+[suite] c020-d66774a8: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL"]})
+[suite] c021-7cade6b1: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["AAPL"]})
+[suite] c022-7ec4a5af: submitted ({"dataset.params.lookback": 128, "dataset.params.symbols": ["AAPL"]})
+[suite] c023-21b0011d: submitted ({"dataset.params.lookback": 256, "dataset.params.symbols": ["AAPL"]})
+[suite] c024-ae3f28f9: submitted ({"dataset.params.lookback": 8, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c025-85fbd685: submitted ({"dataset.params.lookback": 16, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c026-a26d2c0d: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c027-9e380517: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c028-ed616ea6: submitted ({"dataset.params.lookback": 128, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c029-274bcc12: submitted ({"dataset.params.lookback": 256, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"]})
+[suite] c030-42c35734: submitted ({"dataset.params.lookback": 8, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c031-685638fc: submitted ({"dataset.params.lookback": 16, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c032-85737ff5: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c033-7b2e8851: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c034-bd72cf37: submitted ({"dataset.params.lookback": 128, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c035-552167b0: submitted ({"dataset.params.lookback": 256, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"]})
+[suite] c000-c66863a6: succeeded
+[suite] c001-1f7cb23e: succeeded
+[suite] c002-8548866a: succeeded
+[suite] c003-db739b67: succeeded
+[suite] c006-340583f8: succeeded
+[suite] c004-6ce03bd7: succeeded
+[suite] c007-df4035f1: succeeded
+[suite] c005-c22bcd2c: succeeded
+[suite] c008-a63e07bc: succeeded
+[suite] c012-07bc93ee: succeeded
+[suite] c009-9da27951: succeeded
+[suite] c013-9cc5f4a5: succeeded
+[suite] c014-e417f7b1: succeeded
+[suite] c010-869e584a: succeeded
+[suite] c015-7be2dc68: succeeded
+[suite] c018-85a0d3f0: succeeded
+[suite] c011-5a7e5c8e: succeeded
+[suite] c019-e013d615: succeeded
+[suite] c020-d66774a8: succeeded
+[suite] c021-7cade6b1: succeeded
+[suite] c022-7ec4a5af: succeeded
+[suite] c016-99f2dbc8: succeeded
+[suite] c024-ae3f28f9: succeeded
+[suite] c023-21b0011d: succeeded
+[suite] c025-85fbd685: succeeded
+[suite] c026-a26d2c0d: succeeded
+[suite] c017-696f1fd4: succeeded
+[suite] c030-42c35734: succeeded
+[suite] c027-9e380517: succeeded
+[suite] c031-685638fc: succeeded
+[suite] c032-85737ff5: succeeded
+[suite] c028-ed616ea6: succeeded
+[suite] c033-7b2e8851: succeeded
+[suite] c029-274bcc12: succeeded
+[suite] c034-bd72cf37: succeeded
+[suite] c035-552167b0: succeeded
+[suite] wrote /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-l1-lookback-datasets-20261202T003343Z/aggregate.csv + REPORT.md
+run_suite exit 0

@@ -1,0 +1,8 @@
+SAME pred=True diag=True max|dp|=0.00e+00 cv_r2 -0.136687 vs -0.136687 model=ProtoLMU base={"readout": "rff", "ridge": 1.0, "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null} proto={"gamma_scale": 1.0}
+SAME pred=True diag=True max|dp|=0.00e+00 cv_r2 -0.0174015 vs -0.0174015 model=ProtoLMU base={"readout": "rff", "ridge": 100.0, "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null} proto={"gamma_scale": 1.0}
+SAME pred=True diag=True max|dp|=0.00e+00 cv_r2 -0.336401 vs -0.336401 model=ProtoLMU base={"readout": "linear", "ridge": "gcv", "d": 16, "theta": null} proto={"theta_multipliers": [1.0]}
+SAME pred=True diag=True max|dp|=0.00e+00 cv_r2 -0.0115678 vs -0.0115678 model=ProtoLMU base={"readout": "rff", "ridge": 1000.0, "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null} proto={"theta_multipliers": [1.0]}
+SAME pred=True diag=True max|dp|=0.00e+00 cv_r2 -0.336401 vs -0.336401 model=LMURegressor base={"readout": "linear", "ridge": 1000.0, "d": 16, "theta": null} proto={"alignment": "previous", "features": "raw"}
+SAME pred=True diag=True max|dp|=0.00e+00 cv_r2 -0.336401 vs -0.336401 model=LMURegressor base={"readout": "linear", "ridge": "gcv", "d": 16, "theta": null} proto={"feature_subset": null}
+SAME pred=True diag=True max|dp|=0.00e+00 cv_r2 -0.336401 vs -0.336401 model=LMURegressor base={"readout": "linear", "ridge": "gcv", "d": 16, "theta": null} proto={"feature_subset": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}
+SAME pred=True diag=True max|dp|=0.00e+00 cv_r2 -0.0484885 vs -0.0484885 model=ProtoLMU base={"readout": "rff", "ridge": "gcv", "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null} proto={"gamma_scale": 1.0}

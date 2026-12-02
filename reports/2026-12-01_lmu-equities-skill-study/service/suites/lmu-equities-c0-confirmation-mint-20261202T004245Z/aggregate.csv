@@ -1,0 +1,10 @@
+cell_id,name,run_id,outcome,exit_code,wall_seconds,step_count,mean_step_seconds,crossval.enabled,dataset.params.lookback,dataset.params.symbols,outputs.save_model,predict.enabled,cv_r2,cv_r2_std,n_windows,train_r2,acceptance
+c000-7850b548,,20261202T004246Z-b37f,succeeded,0,63.171,,,,,,,,-0.11049596534390668,0.04142671229957924,1346,0.11632826498677573,
+c001-9d825201,c1-lb32,20261202T004246Z-bc5c,succeeded,0,69.694,,,False,32,"['KO', 'HD', 'UNH', 'NEE', 'ORCL']",False,False,,,6890,0.0845057112684966,
+c002-5119022c,c1-lb64,20261202T004349Z-031e,succeeded,0,77.369,,,False,64,"['KO', 'HD', 'UNH', 'NEE', 'ORCL']",False,False,,,6730,0.06736294401154919,
+c003-b0415d58,c2-lb32,20261202T004356Z-b591,succeeded,0,63.594,,,False,32,"['WMT', 'CSCO', 'MRK', 'HON', 'PEP']",False,False,,,6890,0.06314871543014211,
+c004-232e6cc8,c2-lb64,20261202T004500Z-5c4b,succeeded,0,82.237,,,False,64,"['WMT', 'CSCO', 'MRK', 'HON', 'PEP']",False,False,,,6730,0.05323438315524587,
+c005-003a754d,c3-megacap5-lb32,20261202T004507Z-8fea,succeeded,0,67.257,,,False,32,"['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA']",False,False,,,6875,0.04144089214856339,
+c006-577b91ee,c3-megacap5-lb64,20261202T004614Z-59a4,succeeded,0,68.38,,,False,64,"['AAPL', 'MSFT', 'GOOGL', 'AMZN', 'NVDA']",False,False,,,6715,0.03234432429295209,
+c007-5c9a4de6,c3-sector5-lb32,20261202T004622Z-b5b9,succeeded,0,57.187,,,False,32,"['JPM', 'XOM', 'JNJ', 'PG', 'CAT']",False,False,,,6875,0.04718874278485152,
+c008-6cc7a564,c3-sector5-lb64,20261202T004719Z-608b,succeeded,0,71.118,,,False,64,"['JPM', 'XOM', 'JNJ', 'PG', 'CAT']",False,False,,,6715,0.05368019006879454,

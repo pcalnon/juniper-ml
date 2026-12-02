@@ -1,0 +1,2 @@
+C5 ctime moves on setxattr: True | mtime moves on setxattr: False | ctime moves on a same-mode chmod: True | size/inode unchanged: True
+run dir: scratch/run-20261130T020117Z-c5

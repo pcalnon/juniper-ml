@@ -1,0 +1,50 @@
+# C0 -- mint the pre-registered confirmation datasets, producing NO out-of-sample number.
+#
+# Study note: notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md (section A.4 registers C1-C3).
+#
+# crossval and predict are off and no model is saved: a cell trains once (its in-sample train r2 is not a selection
+# input) so the driver creates the dataset and stores its NPZ in the run dir, where the study's harness registers it.
+# The confirmation measurements run after the selection of section A.6 is recorded in the note, by suite
+# c1-confirmation-2015-2022.yaml (service) and by the harness.
+#
+#   C1: KO, HD, UNH, NEE, ORCL            2015-01-01 .. 2022-01-01
+#   C2: WMT, CSCO, MRK, HON, PEP          2015-01-01 .. 2022-01-01
+#   C3: megacap5 and sector5              2019-01-01 .. 2026-01-01
+#   look-backs 32 and 64
+#
+# run_suite always expands the base config once with no override (a suite with no matrix still has one combo), so
+# cell c000 is the base itself: AAPL 2015-2022, look-back 64, the baseline model, crossval ON. It is a development
+# dataset, not a confirmation one, and it repeats harcot cell c003-2d4bb0cb through the service once more.
+#
+# Run:
+#   python3 util/experiments/run_suite.py --suite util/experiments/suites/lmu-equities/c0-confirmation-mint.yaml \
+#       --shared-equities-cache "$HOME/.local/state/juniper-harcot/equities-cache"
+schema_version: 1
+suite:
+  name: lmu-equities-c0-confirmation-mint
+  description: "LMU x equities: mint the confirmation datasets C1-C3 (no crossval, no predict)"
+  app: recurrence
+  base_config:
+    - ../../../ad-hoc/2026-12-01_lmu_equities_base_2015-2022.yaml
+  seed_policy: fixed
+execution:
+  # Sequential since 2026-12-02 (round-1 lane D #8). The archived run of this suite was parallel x2 (2026-12-02T00:42:45Z); the
+  # experiment_stack port race (study note, section G.3) can give cells that run at the same time one data port.
+  # Its 9 runs (the base cell c000 and the 8 includes) show no shared port (lane D; K16), and every minted dataset matches its checksum. Sequential cells cannot race. The service then runs with native BLAS threads instead of nproc //
+  # (2 x max_parallel) = 4: results move by ULPs (about 1e-15), not more (note Part B).
+  mode: sequential
+  max_parallel: 1
+  continue_on_failure: true
+  per_run_timeout_seconds: 5400
+include:
+  - {name: c1-lb32, overrides: {dataset.params.symbols: [KO, HD, UNH, NEE, ORCL], dataset.params.lookback: 32, crossval.enabled: false, predict.enabled: false, outputs.save_model: false}}
+  - {name: c1-lb64, overrides: {dataset.params.symbols: [KO, HD, UNH, NEE, ORCL], dataset.params.lookback: 64, crossval.enabled: false, predict.enabled: false, outputs.save_model: false}}
+  - {name: c2-lb32, overrides: {dataset.params.symbols: [WMT, CSCO, MRK, HON, PEP], dataset.params.lookback: 32, crossval.enabled: false, predict.enabled: false, outputs.save_model: false}}
+  - {name: c2-lb64, overrides: {dataset.params.symbols: [WMT, CSCO, MRK, HON, PEP], dataset.params.lookback: 64, crossval.enabled: false, predict.enabled: false, outputs.save_model: false}}
+  - {name: c3-megacap5-lb32, config: ../../../ad-hoc/2026-12-01_lmu_equities_base_2019-2026.yaml, overrides: {dataset.params.symbols: [AAPL, MSFT, GOOGL, AMZN, NVDA], dataset.params.lookback: 32, crossval.enabled: false, predict.enabled: false, outputs.save_model: false}}
+  - {name: c3-megacap5-lb64, config: ../../../ad-hoc/2026-12-01_lmu_equities_base_2019-2026.yaml, overrides: {dataset.params.symbols: [AAPL, MSFT, GOOGL, AMZN, NVDA], dataset.params.lookback: 64, crossval.enabled: false, predict.enabled: false, outputs.save_model: false}}
+  - {name: c3-sector5-lb32, config: ../../../ad-hoc/2026-12-01_lmu_equities_base_2019-2026.yaml, overrides: {dataset.params.symbols: [JPM, XOM, JNJ, PG, CAT], dataset.params.lookback: 32, crossval.enabled: false, predict.enabled: false, outputs.save_model: false}}
+  - {name: c3-sector5-lb64, config: ../../../ad-hoc/2026-12-01_lmu_equities_base_2019-2026.yaml, overrides: {dataset.params.symbols: [JPM, XOM, JNJ, PG, CAT], dataset.params.lookback: 64, crossval.enabled: false, predict.enabled: false, outputs.save_model: false}}
+outputs:
+  suite_dir: null
+  aggregate: [csv, markdown]

@@ -1,0 +1,26 @@
+[suite] c000-c393e8bd: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c001-17c0de4c: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c002-1871f275: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c003-39d66a97: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c004-120cfaa7: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c005-d953c3f0: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c006-54f96dd2: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c007-0c0c59c4: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c008-8ff09e9c: submitted ({"dataset.params.lookback": 32, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c009-789ff286: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}})
+[suite] c010-5e19004b: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}})
+[suite] c011-a6602bcd: submitted ({"dataset.params.lookback": 64, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "train": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}})
+[suite] c002-1871f275: degraded (crossval failed: POST http://127.0.0.1:8260/v1/crossval: <urlopen error [Errno 111] Connection refused>; predict failed: POST http://127.0.0.1:8260/v1/predict: <urlopen error [Errno 111] Connection refused>; save_model failed: POST http://127.0.0.1:8260/v1/model/snapshots: <urlopen error [Errno 111] Connection refused>)
+[suite] c000-c393e8bd: failed
+[suite] c001-17c0de4c: degraded (crossval failed: POST http://127.0.0.1:8261/v1/crossval: <urlopen error [Errno 111] Connection refused>; predict failed: POST http://127.0.0.1:8261/v1/predict: <urlopen error [Errno 111] Connection refused>; save_model failed: POST http://127.0.0.1:8261/v1/model/snapshots: <urlopen error [Errno 111] Connection refused>)
+[suite] c003-39d66a97: failed
+[suite] c005-d953c3f0: failed
+[suite] c004-120cfaa7: torn_down_early
+[suite] c008-8ff09e9c: degraded (crossval failed: POST http://127.0.0.1:8260/v1/crossval: <urlopen error [Errno 111] Connection refused>; predict failed: POST http://127.0.0.1:8260/v1/predict: <urlopen error [Errno 111] Connection refused>; save_model failed: POST http://127.0.0.1:8260/v1/model/snapshots: <urlopen error [Errno 111] Connection refused>)
+[suite] c009-789ff286: failed
+[suite] c007-0c0c59c4: succeeded
+[suite] c006-54f96dd2: succeeded
+[suite] c010-5e19004b: torn_down_early
+[suite] c011-a6602bcd: failed
+[suite] wrote /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c1-confirmation-2015-2022-20261202T013550Z/aggregate.csv + REPORT.md
+run_suite exit 1

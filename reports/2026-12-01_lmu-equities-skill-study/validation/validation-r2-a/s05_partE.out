@@ -1,0 +1,45 @@
+theta   5.0: service -3.2894e+11  std_guard -1.1891e+11  const_guard -1.08677  null_abstain -3.28888e+11  cg+na -0.425991  clamp -168.503  clamp+cg+na -163.957
+theta  10.0: service -4.22707e+11  std_guard -4.44557e+11  const_guard -18.5359  null_abstain -4.22645e+11  cg+na -17.9563  clamp -83.0153  clamp+cg+na -100.946
+theta  21.0: service -6.47565e+11  std_guard -1.66216e+11  const_guard -32761.1  null_abstain -0.346019  cg+na -0.527908  clamp -0.0824242  clamp+cg+na -0.0588801
+theta  42.0: service -106776  std_guard -106776  const_guard -106776  null_abstain -104276  cg+na -104276  clamp -18289.5  clamp+cg+na -18289.5
+theta  63.0: service -1.38702  std_guard -1.38702  const_guard -1.38702  null_abstain -0.0789233  cg+na -0.0789233  clamp -0.100797  clamp+cg+na -0.0535688
+theta  91.0: service -0.322616  std_guard -0.322616  const_guard -0.322616  null_abstain -0.109195  cg+na -0.109195  clamp -0.0984303  clamp+cg+na -0.0673124
+theta 126.0: service -0.366509  std_guard -0.366509  const_guard -0.366509  null_abstain -0.150309  cg+na -0.150309  clamp -15.3739  clamp+cg+na -15.3397
+theta 182.0: service -0.76717  std_guard -0.76717  const_guard -0.76717  null_abstain -0.466863  cg+na -0.466863  clamp -3452.37  clamp+cg+na -3452.25
+theta 273.0: service -0.88638  std_guard -0.88638  const_guard -0.88638  null_abstain -0.528234  cg+na -0.528234  clamp -8509.9  clamp+cg+na -8259.57
+theta 365.0: service -1.21294  std_guard -1.21294  const_guard -1.21294  null_abstain -0.703211  cg+na -0.703211  clamp -17364.3  clamp+cg+na -17311.2
+d         1: service -83.1394  std_guard -83.1394  const_guard -83.1394  null_abstain -71.391  cg+na -71.391  clamp -40.6564  clamp+cg+na -40.6501
+d         2: service -247.649  std_guard -247.649  const_guard -247.649  null_abstain -234.919  cg+na -234.919  clamp -3.8025  clamp+cg+na -3.78738
+d         3: service -433.933  std_guard -433.933  const_guard -433.933  null_abstain -3.47942  cg+na -3.47942  clamp -2.68538  clamp+cg+na -1.75714
+d         4: service -2.27414  std_guard -2.27414  const_guard -2.27414  null_abstain -1.78505  cg+na -1.78505  clamp -1.35481  clamp+cg+na -1.09572
+d         6: service -347.904  std_guard -347.904  const_guard -347.904  null_abstain -1.70538  cg+na -1.70538  clamp -1.39257  clamp+cg+na -0.903192
+d         8: service -1.53028  std_guard -1.53028  const_guard -1.53028  null_abstain -0.486932  cg+na -0.486932  clamp -0.264175  clamp+cg+na -0.229769
+d        12: service -1.64823  std_guard -1.64823  const_guard -1.64823  null_abstain -0.175496  cg+na -0.175496  clamp -0.113874  clamp+cg+na -0.0727198
+d        16: service -0.216175  std_guard -0.216175  const_guard -0.216175  null_abstain -0.124321  cg+na -0.124321  clamp -0.0928611  clamp+cg+na -0.0654439
+d        24: service -0.22587  std_guard -0.22587  const_guard -0.22587  null_abstain -0.0581797  cg+na -0.0581797  clamp -0.0793026  clamp+cg+na -0.0356032
+d        32: service -0.261668  std_guard -0.261668  const_guard -0.261668  null_abstain -0.0603988  cg+na -0.0603988  clamp -0.0945783  clamp+cg+na -0.0404959
+
+== bullet checks
+const_guard == service on every d row: True
+const_guard == service on theta rows: {5.0: False, 10.0: False, 21.0: False, 42.0: True, 63.0: True, 91.0: True, 126.0: True, 182.0: True, 273.0: True, 365.0: True}
+null_abstain improves on theta rows: {5.0: (True, -328888268621.0501), 10.0: (True, -422644711404.6414), 21.0: (True, -0.346), 42.0: (True, -104275.5511), 63.0: (True, -0.0789), 91.0: (True, -0.1092), 126.0: (True, -0.1503), 182.0: (True, -0.4669), 273.0: (True, -0.5282), 365.0: (True, -0.7032)}
+null_abstain improves on d rows: {1: (True, -71.391), 2: (True, -234.919), 3: (True, -3.4794), 4: (True, -1.785), 6: (True, -1.7054), 8: (True, -0.4869), 12: (True, -0.1755), 16: (True, -0.1243), 24: (True, -0.0582), 32: (True, -0.0604)}
+clamp better than service: {'theta5.0': True, 'theta10.0': True, 'theta21.0': True, 'theta42.0': True, 'theta63.0': True, 'theta91.0': True, 'theta126.0': False, 'theta182.0': False, 'theta273.0': False, 'theta365.0': False, 'd1': True, 'd2': True, 'd3': True, 'd4': True, 'd6': True, 'd8': True, 'd12': True, 'd16': True, 'd24': True, 'd32': True}
+clamp+cg+na beats cg+na on 14 of 20 [('theta', 21.0), ('theta', 42.0), ('theta', 63.0), ('theta', 91.0), ('d', 1), ('d', 2), ('d', 3), ('d', 4), ('d', 6), ('d', 8), ('d', 12), ('d', 16), ('d', 24), ('d', 32)]
+theta: cg+na best (-0.07892332979408867, 63.0) worst (-104275.55108805212, 42.0); clamp+cg+na best (-0.05356883376285579, 63.0) worst (-18289.476201141395, 42.0)
+d: cg+na best (-0.058179682768812635, 24) worst (-234.91903661912215, 2); clamp+cg+na best (-0.03560321345032129, 24) worst (-40.650074163017756, 1)
+
+== const_guard at theta 21: per-dataset cv_r2 and the megacap5 2017-2024 lb64 folds
+  aapl_2015-2022_lb32      cv -1.60337 folds ['-0.2924', '-0.3284', '-0.04335', '-0.03278', '-7.32']
+  aapl_2015-2022_lb64      cv -1.76708 folds ['-0.6835', '-0.3297', '-0.0357', '-0.05328', '-7.733']
+  aapl_2017-2024_lb32      cv -2.23566 folds ['-2.165', '-0.08071', '-8.541', '-0.2919', '-0.09949']
+  aapl_2017-2024_lb64      cv -2.62047 folds ['-1.853', '-0.09467', '-10.79', '-0.2711', '-0.09399']
+  megacap5_2015-2022_lb32  cv -0.27831 folds ['-0.074', '-0.0618', '-0.04934', '-0.05226', '-1.154']
+  megacap5_2015-2022_lb64  cv -0.344002 folds ['-0.05871', '-0.06014', '-0.05422', '-0.06082', '-1.486']
+  megacap5_2017-2024_lb32  cv -1.63141 folds ['-0.4745', '-0.03658', '-7.251', '-0.1518', '-0.2435']
+  megacap5_2017-2024_lb64  cv -393123 folds ['-1.966e+06', '-0.1082', '-8.685', '-0.1386', '-0.2411']
+  sector5_2015-2022_lb32   cv -0.0993791 folds ['-0.336', '-0.08392', '-0.01499', '-0.02664', '-0.03529']
+  sector5_2015-2022_lb64   cv -0.0921307 folds ['-0.3015', '-0.06608', '-0.03046', '-0.02581', '-0.03685']
+  sector5_2017-2024_lb32   cv -0.0926334 folds ['-0.06814', '-0.0393', '-0.01833', '-0.2417', '-0.09567']
+  sector5_2017-2024_lb64   cv -0.0901409 folds ['-0.07721', '-0.01467', '-0.03719', '-0.2207', '-0.1009']
+  fold 0 -1.9656e+06; fold 0 / 60 = -32760.1; row mean -32761.1; row mean without that dataset's fold 0 contribution -1.05744

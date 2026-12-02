@@ -1,0 +1,4 @@
+
+[K17] service vs harness on the confirmation cells (G.3, G.3a, B.1)
+K17 raised:
+TypeError: '>' not supported between instances of 'float' and 'NoneType'
