@@ -1,0 +1,8 @@
+{
+ "description": "POST-HOC (added after round-1 validation; not pre-registered): (1) lane B finding 3 -- can rff at ridge 1000 forecast |y| from the RAW inputs? (2) lane B finding 4 -- the weak negative IC of the scale-free return rows under linear/1000 (Part D), tested out of sample on the confirmation sets. Datasets per run via the registry named on the command line.",
+ "blocks": [
+  {"name": "rawvol-rff-1000", "base": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0, "theta": null, "proto": {"target": "abs"}}},
+  {"name": "rev-returns_min-linear-1000", "base": {"d": 16, "readout": "linear", "ridge": 1000.0, "theta": null, "proto": {"features": "returns_min"}}},
+  {"name": "rev-ret_range-linear-1000", "base": {"d": 16, "readout": "linear", "ridge": 1000.0, "theta": null, "proto": {"features": "ret_range"}}}
+ ]
+}
