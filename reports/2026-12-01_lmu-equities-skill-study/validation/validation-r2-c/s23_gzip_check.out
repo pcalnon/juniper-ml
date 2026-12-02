@@ -1,0 +1,10 @@
+gzip 1.14
+g02_prototypes.jsonl: sha256 listed=yes match=yes; lines 1104 listed=1104; gzip -n -9 recompression: BYTE
+g03_volatility_control_trends.jsonl: sha256 listed=yes match=yes; lines 696 listed=696; gzip -n -9 recompression: BYTE
+g04_std_guard_abstain.jsonl: sha256 listed=yes match=yes; lines 1116 listed=1116; gzip -n -9 recompression: BYTE
+g05_clamp.jsonl: sha256 listed=yes match=yes; lines 672 listed=672; gzip -n -9 recompression: BYTE
+g06_confirmation.jsonl: sha256 listed=yes match=yes; lines 40 listed=40; gzip -n -9 recompression: BYTE
+g07_holdout_dev.jsonl: sha256 listed=yes match=yes; lines 48 listed=48; gzip -n -9 recompression: BYTE
+g10_posthoc_confirm.jsonl: sha256 listed=yes match=yes; lines 24 listed=none; gzip -n -9 recompression: DIFFERS
+g10_posthoc_dev.jsonl: sha256 listed=yes match=yes; lines 108 listed=none; gzip -n -9 recompression: DIFFERS
+s1_ofat.jsonl: sha256 listed=yes match=yes; lines 1152 listed=1152; gzip -n -9 recompression: BYTE

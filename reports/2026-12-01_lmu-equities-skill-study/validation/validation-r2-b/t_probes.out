@@ -1,0 +1,8 @@
+probe theta 5 exit=0
+probe theta 10 exit=0
+probe theta 21 exit=0
+probe d 2 exit=0
+gcv_abstention_aapl2017lb64_d16_theta5.json: BYTE-identical
+gcv_abstention_aapl2017lb64_d16_theta10.json: BYTE-identical
+gcv_abstention_aapl2017lb64_d16_theta21.json: BYTE-identical
+gcv_abstention_aapl2017lb64_d2_thetaauto.json: BYTE-identical

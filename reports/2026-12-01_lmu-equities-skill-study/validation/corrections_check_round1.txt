@@ -1,0 +1,331 @@
+
+[K1] S1 counts (Part C header, C.1)
+grid points 99; distinct configurations 95; x 12 datasets = 1188 grid cells, 1140 distinct cells
+records 1152; distinct task ids 1140; ran twice 12 (identical 12; in different worker processes 11)
+distinct cells with cv_r2 > 0: 0; with dm_t > 2: 0
+
+[K2] the ranked configurations and their distinct result vectors (G.1, C.1)
+return-target configurations ranked 302 (service-supported 81); distinct result vectors 241
+identity-setting rows (gamma_scale 1.0, theta_multipliers [1.0]): 4; equal to a service row's vector: 4
+other prototype rows whose vector equals a service row's (a guard that never triggered): 39
+winner mean cv_r2 -0.003606810; train-mean predictor -0.003601120; gap -0.000005690
+prototype rows by readout and ridge: rff ridge > 1000: 0; linear ridge > 1e4: 0
+
+[K3] return-target cells by the A.6 criterion and its parts (C.1, I.1)
+S1                                   cells  1140  cv_r2>0 0  R2os>0  18  R2os>0 & dm_t>0  18  dm_t>2 0  skill 0  max R2os +0.001503  max dm_t +1.60
+S2 (g02)                             cells   792  cv_r2>0 0  R2os>0  12  R2os>0 & dm_t>0  12  dm_t>2 0  skill 0  max R2os +0.000750  max dm_t +0.28
+S4 (g04)                             cells  1116  cv_r2>0 0  R2os>0   0  R2os>0 & dm_t>0   0  dm_t>2 0  skill 0  max R2os +0.000000  max dm_t -0.38
+S4b (g05)                            cells   624  cv_r2>0 0  R2os>0   0  R2os>0 & dm_t>0   0  dm_t>2 0  skill 0  max R2os +0.000000  max dm_t -0.14
+all four, distinct (cfg, dataset)    cells  3624  cv_r2>0 0  R2os>0  30  R2os>0 & dm_t>0  30  dm_t>2 0  skill 0  max R2os +0.001503  max dm_t +1.60
+
+[K4] hit rate equal to the train-mean predictor's (C.1)
+rff ridge 10000: datasets whose hit rate differs from the train mean's: 2 ['sector5_2015-2022_lb32', 'sector5_2017-2024_lb64']
+rff ridge 30000: datasets whose hit rate differs from the train mean's: 0 []
+rff ridge 100000: datasets whose hit rate differs from the train mean's: 0 []
+linear ridge 1e+06: datasets whose hit rate differs from the train mean's: 5 ['megacap5_2015-2022_lb32', 'megacap5_2017-2024_lb32', 'megacap5_2017-2024_lb64', 'sector5_2015-2022_lb32', 'sector5_2017-2024_lb64']
+
+[K5] S1 curves (C.2)
+rff ridge -> mean dm_t: 0.01: -9.82, 0.1: -9.84, 0.3: -8.54, 1: -6.41, 3: -4.50, 10: -2.94, 30: -2.04, 100: -1.45, 300: -1.11, 1000: -0.86, 3000: -0.72, 10000: -0.64, 30000: -0.60, 100000: -0.59
+linear ridge -> mean dm_t: 0: -4.51, 0.01: -4.59, 0.1: -4.51, 1: -4.62, 10: -4.94, 100: -5.55, 300: -5.50, 1000: -4.75, 3000: -3.69, 10000: -2.24, 30000: -1.36, 100000: -0.87, 1e+06: -0.45
+rff ridge 1, bandwidth multiple -> mean cv_r2: 0.0625: -0.0064, 0.125: -0.0104, 0.25: -0.0222, 0.5: -0.0513, 1: -0.0948, 2: -0.1140, 4: -0.1096
+rff ridge 100, bandwidth multiple -> mean cv_r2: 0.0625: -0.0045, 0.125: -0.0046, 0.25: -0.0047, 0.5: -0.0050, 1: -0.0057, 2: -0.0056, 4: -0.0052
+rff ridge 1.0, d -> mean cv_r2: 1: -0.0698, 2: -0.0821, 3: -0.0957, 4: -0.1012, 6: -0.0890, 8: -0.0914, 12: -0.0884, 16: -0.0948, 24: -0.0847, 32: -0.1000
+
+[K6] training-fold sizes (C.2; A.2)
+aapl: n_train 189 to 1263; n_eval 253 to 259; pooled eval n 1265 to 1295
+megacap5: n_train 945 to 6315; n_eval 1265 to 1295; pooled eval n 6325 to 6475
+sector5: n_train 945 to 6315; n_eval 1265 to 1295; pooled eval n 6325 to 6475
+fold 0 n_train of the AAPL look-back-64 datasets: [189, 189]
+
+[K7] E.1 / E.2: service, const_guard + null_abstain, clamp, clamp + const_guard + null_abstain (mean cv_r2 over D)
+theta   5.0: service -3.2894e+11  cg+na -0.425991  clamp -168.503  clamp+cg+na -163.957   [clamp better than service; clamp+cg+na does not beat cg+na]
+theta  10.0: service -4.22707e+11  cg+na -17.9563  clamp -83.0153  clamp+cg+na -100.946   [clamp better than service; clamp+cg+na does not beat cg+na]
+theta  21.0: service -6.47565e+11  cg+na -0.527908  clamp -0.0824242  clamp+cg+na -0.0588801   [clamp better than service; clamp+cg+na beats cg+na]
+theta  42.0: service -106776  cg+na -104276  clamp -18289.5  clamp+cg+na -18289.5   [clamp better than service; clamp+cg+na beats cg+na]
+theta  63.0: service -1.38702  cg+na -0.0789233  clamp -0.100797  clamp+cg+na -0.0535688   [clamp better than service; clamp+cg+na beats cg+na]
+theta  91.0: service -0.322616  cg+na -0.109195  clamp -0.0984303  clamp+cg+na -0.0673124   [clamp better than service; clamp+cg+na beats cg+na]
+theta 126.0: service -0.366509  cg+na -0.150309  clamp -15.3739  clamp+cg+na -15.3397   [clamp WORSE than service; clamp+cg+na does not beat cg+na]
+theta 182.0: service -0.76717  cg+na -0.466863  clamp -3452.37  clamp+cg+na -3452.25   [clamp WORSE than service; clamp+cg+na does not beat cg+na]
+theta 273.0: service -0.88638  cg+na -0.528234  clamp -8509.9  clamp+cg+na -8259.57   [clamp WORSE than service; clamp+cg+na does not beat cg+na]
+theta 365.0: service -1.21294  cg+na -0.703211  clamp -17364.3  clamp+cg+na -17311.2   [clamp WORSE than service; clamp+cg+na does not beat cg+na]
+d     1: service -83.1394  cg+na -71.391  clamp -40.6564  clamp+cg+na -40.6501   [clamp better than service; clamp+cg+na beats cg+na]
+d     2: service -247.649  cg+na -234.919  clamp -3.8025  clamp+cg+na -3.78738   [clamp better than service; clamp+cg+na beats cg+na]
+d     3: service -433.933  cg+na -3.47942  clamp -2.68538  clamp+cg+na -1.75714   [clamp better than service; clamp+cg+na beats cg+na]
+d     4: service -2.27414  cg+na -1.78505  clamp -1.35481  clamp+cg+na -1.09572   [clamp better than service; clamp+cg+na beats cg+na]
+d     6: service -347.904  cg+na -1.70538  clamp -1.39257  clamp+cg+na -0.903192   [clamp better than service; clamp+cg+na beats cg+na]
+d     8: service -1.53028  cg+na -0.486932  clamp -0.264175  clamp+cg+na -0.229769   [clamp better than service; clamp+cg+na beats cg+na]
+d    12: service -1.64823  cg+na -0.175496  clamp -0.113874  clamp+cg+na -0.0727198   [clamp better than service; clamp+cg+na beats cg+na]
+d    16: service -0.216175  cg+na -0.124321  clamp -0.0928611  clamp+cg+na -0.0654439   [clamp better than service; clamp+cg+na beats cg+na]
+d    24: service -0.22587  cg+na -0.0581797  clamp -0.0793026  clamp+cg+na -0.0356032   [clamp better than service; clamp+cg+na beats cg+na]
+d    32: service -0.261668  cg+na -0.0603988  clamp -0.0945783  clamp+cg+na -0.0404959   [clamp better than service; clamp+cg+na beats cg+na]
+clamp + const_guard + null_abstain beats const_guard + null_abstain on 14 of 20 rows
+theta axis: cg+na from -0.0789233 to -104276; clamp+cg+na from -0.0535688 to -18289.5
+d axis: cg+na from -0.0581797 to -234.919; clamp+cg+na from -0.0356032 to -40.6501
+
+[K8] volatility target, previous -> current alignment per input (F.2; g03 vol-features, linear/gcv, d 16)
+raw           cv_r2 -0.9341 -> -11.6997 (up on 6/12)  R2os -0.5708 -> -18.4912 (up 7/12)  dm_t -0.93 -> -0.96 (down on 6/12)  skill 1 -> 2
+window_z      cv_r2 -0.1177 -> -0.0878 (up on 7/12)  R2os -0.0004 -> +0.0154 (up 8/12)  dm_t +0.05 -> +0.67 (down on 4/12)  skill 1 -> 2
+logrel        cv_r2 -1.5125 -> -1001.8550 (up on 10/12)  R2os -1.1812 -> -1631.9038 (up 10/12)  dm_t -0.80 -> -0.61 (down on 3/12)  skill 3 -> 3
+returns       cv_r2 -0.0831 -> -181659.0958 (up on 10/12)  R2os +0.0416 -> -147706.6217 (up 11/12)  dm_t +1.88 -> +1.72 (down on 6/12)  skill 9 -> 9
+ret_range     cv_r2 +0.0772 -> +0.0871 (up on 10/12)  R2os +0.1740 -> +0.1908 (up 11/12)  dm_t +3.19 -> +2.97 (down on 12/12)  skill 12 -> 12
+absret        cv_r2 +0.0535 -> +0.0789 (up on 11/12)  R2os +0.1531 -> +0.1864 (up 12/12)  dm_t +2.89 -> +2.62 (down on 12/12)  skill 12 -> 12
+absret_range  cv_r2 +0.0718 -> +0.0886 (up on 11/12)  R2os +0.1686 -> +0.1892 (up 12/12)  dm_t +3.12 -> +3.00 (down on 9/12)  skill 12 -> 11
+
+[K9] S2 extremes and whether guards move the `current` blow-ups (Part D)
+  worst S2: -6.06941e+12  multitheta-linear-gcv  {"theta_multipliers": [0.1, 0.33, 1.0]}
+  worst S2: -1.23862e+12  multitheta-linear-gcv  {"theta_multipliers": [0.05, 0.2, 1.0]}
+  worst S2: -1.14583e+12  multitheta-linear-gcv  {"theta_multipliers": [0.05, 0.2, 1.0, 3.0]}
+  worst S2: -1.03482e+12  multitheta-linear-gcv  {"theta_multipliers": [0.25, 1.0]}
+  worst S2: -295856  align-linear-gcv  {"alignment": "current"}
+  worst S2: -295856  feat-linear-gcv  {"alignment": "current"}
+  worst S2: -208059  feat-linear-gcv  {"alignment": "current", "features": "returns"}
+  worst S2: -113106  feat-linear-gcv  {"alignment": "current", "features": "logrel"}
+multitheta-linear-gcv (several windows): -6.069e+12 to -1.035e+12
+multitheta-rff-1000 (all five sets): -0.004000 to -0.003905
+linear/gcv raw, current      : S2 -295856; + const_guard + null_abstain -295856; + clamp too -58719
+     AAPL S2 -> guarded: aapl_2015-2022_lb32: -2.846e+04->-2.846e+04; aapl_2015-2022_lb64: -2.01e+06->-2.01e+06; aapl_2017-2024_lb32: -9.909e+04->-9.909e+04; aapl_2017-2024_lb64: -1.413e+06->-1.413e+06
+linear/gcv returns, current  : S2 -208059; + const_guard + null_abstain -208059; + clamp too -49736.6
+     AAPL S2 -> guarded: aapl_2015-2022_lb32: -969.2->-969.2; aapl_2015-2022_lb64: -1.723e+06->-1.723e+06; aapl_2017-2024_lb32: -134.3->-134.3; aapl_2017-2024_lb64: -7.729e+05->-7.729e+05
+linear/gcv logrel, previous  : S2 -31642.3; + const_guard + null_abstain -31642.1; + clamp too -17918.6
+     AAPL S2 -> guarded: aapl_2015-2022_lb32: -756.6->-756.1; aapl_2015-2022_lb64: -7.616e+04->-7.616e+04; aapl_2017-2024_lb32: -2255->-2255; aapl_2017-2024_lb64: -3.005e+05->-3.005e+05
+linear/gcv window_z, current : S2 -1792.14; + const_guard + null_abstain --; + clamp too --
+linear/gcv logrel, current   : S2 -113106; + const_guard + null_abstain --; + clamp too --
+
+[K10] Part D's reversal rows in sample (g02): pooled IC and within-fold IC
+returns_min linear/gcv  previous cv_r2 -0.0205  pooled IC -0.0258 (negative on 10/12)  within-fold IC mean -0.0244 (negative 45/60)
+returns_min linear/gcv  current  cv_r2 -0.0220  pooled IC -0.0197 (negative on 10/12)  within-fold IC mean -0.0209 (negative 42/60)
+returns_min linear/1000 previous cv_r2 -0.0141  pooled IC -0.0250 (negative on 10/12)  within-fold IC mean -0.0231 (negative 45/60)
+returns_min linear/1000 current  cv_r2 -0.0145  pooled IC -0.0178 (negative on 10/12)  within-fold IC mean -0.0195 (negative 41/60)
+returns_min rff/1000    previous cv_r2 -0.0040  pooled IC -0.0111 (negative on 10/12)  within-fold IC mean -0.0071 (negative 39/60)
+returns_min rff/1000    current  cv_r2 -0.0040  pooled IC -0.0108 (negative on 9/12)  within-fold IC mean -0.0039 (negative 34/60)
+returns_min rff/1.0     previous cv_r2 -0.0556  pooled IC +0.0046 (negative on 5/12)  within-fold IC mean +0.0006 (negative 31/60)
+returns_min rff/1.0     current  cv_r2 -0.0676  pooled IC +0.0060 (negative on 6/12)  within-fold IC mean +0.0034 (negative 27/60)
+ret_range   linear/gcv  previous cv_r2 -0.0271  pooled IC -0.0200 (negative on 10/12)  within-fold IC mean -0.0188 (negative 41/60)
+ret_range   linear/gcv  current  cv_r2 -0.0443  pooled IC -0.0159 (negative on 8/12)  within-fold IC mean -0.0151 (negative 38/60)
+ret_range   linear/1000 previous cv_r2 -0.0212  pooled IC -0.0193 (negative on 10/12)  within-fold IC mean -0.0170 (negative 41/60)
+ret_range   linear/1000 current  cv_r2 -0.0221  pooled IC -0.0174 (negative on 8/12)  within-fold IC mean -0.0138 (negative 36/60)
+ret_range   rff/1000    previous cv_r2 -0.0040  pooled IC -0.0115 (negative on 10/12)  within-fold IC mean -0.0078 (negative 40/60)
+ret_range   rff/1000    current  cv_r2 -0.0040  pooled IC -0.0110 (negative on 10/12)  within-fold IC mean -0.0063 (negative 36/60)
+ret_range   rff/1.0     previous cv_r2 -0.0659  pooled IC +0.0063 (negative on 6/12)  within-fold IC mean +0.0016 (negative 31/60)
+ret_range   rff/1.0     current  cv_r2 -0.0827  pooled IC -0.0035 (negative on 6/12)  within-fold IC mean -0.0041 (negative 34/60)
+
+[K11] post-hoc g10 (F.1, Part D)
+dev          rev-returns_min-linear-1000  n 12  mean cv_r2 -0.0141  R2os>0 1  dm_t>2 0  skill 0  pooled IC -0.0598..+0.0457 (negative 10)  R2os -0.0176..+0.0008  dm_t -4.04..+0.19
+dev          rev-ret_range-linear-1000    n 12  mean cv_r2 -0.0212  R2os>0 0  dm_t>2 0  skill 0  pooled IC -0.0499..+0.0198 (negative 10)  R2os -0.0216..-0.0086  dm_t -3.53..-1.15
+dev          rawvol-rff-1000              n 12  mean cv_r2 -0.0710  R2os>0 12  dm_t>2 10  skill 10  pooled IC -0.1175..+0.0986 (negative 2)  R2os +0.0006..+0.0112  dm_t +0.48..+5.98
+   dev: Spearman IC of the rev rows -0.065..+0.053
+confirmation rev-returns_min-linear-1000  n  8  mean cv_r2 -0.0162  R2os>0 0  dm_t>2 0  skill 0  pooled IC -0.0861..-0.0009 (negative 8)  R2os -0.0205..-0.0090  dm_t -4.29..-1.60
+confirmation rev-ret_range-linear-1000    n  8  mean cv_r2 -0.0244  R2os>0 0  dm_t>2 0  skill 0  pooled IC -0.0786..-0.0002 (negative 8)  R2os -0.0246..-0.0152  dm_t -3.59..-1.87
+confirmation rawvol-rff-1000              n  8  mean cv_r2 -0.0711  R2os>0 8  dm_t>2 5  skill 5  pooled IC -0.2085..-0.0034 (negative 8)  R2os +0.0003..+0.0101  dm_t +0.59..+5.36
+   confirmation: Spearman IC of the rev rows -0.024..+0.023
+
+[K12] own-ticker train mean vs the pooled train mean (F.2; A.6 on a memoryless predictor)
+dev          abs aapl_2015-2022       ticker-mean R2os +0.0000, +0.0000  dm_t --, --  A.6 pass 0/2  train-mean pooled IC -0.116, -0.134
+dev          abs aapl_2017-2024       ticker-mean R2os +0.0000, +0.0000  dm_t --, --  A.6 pass 0/2  train-mean pooled IC +0.012, +0.009
+dev          abs megacap5_2015-2022   ticker-mean R2os +0.0366, +0.0361  dm_t +8.29, +8.09  A.6 pass 2/2  train-mean pooled IC -0.046, -0.064
+dev          abs megacap5_2017-2024   ticker-mean R2os +0.0456, +0.0457  dm_t +8.20, +8.30  A.6 pass 2/2  train-mean pooled IC +0.044, +0.056
+dev          abs sector5_2015-2022    ticker-mean R2os +0.0249, +0.0239  dm_t +7.51, +7.03  A.6 pass 2/2  train-mean pooled IC -0.073, -0.076
+dev          abs sector5_2017-2024    ticker-mean R2os +0.0296, +0.0280  dm_t +9.61, +9.18  A.6 pass 2/2  train-mean pooled IC +0.010, +0.027
+dev          y   aapl_2015-2022       ticker-mean R2os +0.0000, +0.0000  dm_t --, --  A.6 pass 0/2  train-mean pooled IC +0.008, +0.017
+dev          y   aapl_2017-2024       ticker-mean R2os +0.0000, +0.0000  dm_t --, --  A.6 pass 0/2  train-mean pooled IC -0.010, -0.007
+dev          y   megacap5_2015-2022   ticker-mean R2os -0.0010, -0.0011  dm_t -1.18, -1.18  A.6 pass 0/2  train-mean pooled IC -0.021, -0.012
+dev          y   megacap5_2017-2024   ticker-mean R2os -0.0007, -0.0008  dm_t -1.75, -1.50  A.6 pass 0/2  train-mean pooled IC -0.017, -0.012
+dev          y   sector5_2015-2022    ticker-mean R2os -0.0001, +0.0000  dm_t -0.29, +0.05  A.6 pass 0/2  train-mean pooled IC -0.014, -0.005
+dev          y   sector5_2017-2024    ticker-mean R2os -0.0013, -0.0014  dm_t -2.25, -2.11  A.6 pass 0/2  train-mean pooled IC -0.003, +0.004
+confirmation abs c1_2015-2022         ticker-mean R2os +0.0020, +0.0016  dm_t +0.99, +0.75  A.6 pass 0/2  train-mean pooled IC -0.111, -0.108
+confirmation abs c2_2015-2022         ticker-mean R2os +0.0038, +0.0035  dm_t +2.21, +1.97  A.6 pass 1/2  train-mean pooled IC -0.092, -0.087
+confirmation abs megacap5_2019-2026   ticker-mean R2os +0.0556, +0.0628  dm_t +10.32, +9.95  A.6 pass 2/2  train-mean pooled IC -0.126, -0.056
+confirmation abs sector5_2019-2026    ticker-mean R2os +0.0282, +0.0371  dm_t +7.10, +6.62  A.6 pass 2/2  train-mean pooled IC -0.220, -0.126
+confirmation y   c1_2015-2022         ticker-mean R2os -0.0002, -0.0002  dm_t -0.52, -0.53  A.6 pass 0/2  train-mean pooled IC +0.001, +0.009
+confirmation y   c2_2015-2022         ticker-mean R2os -0.0005, -0.0005  dm_t -1.98, -1.68  A.6 pass 0/2  train-mean pooled IC -0.006, +0.003
+confirmation y   megacap5_2019-2026   ticker-mean R2os +0.0003, +0.0002  dm_t +0.60, +0.45  A.6 pass 0/2  train-mean pooled IC -0.006, -0.028
+confirmation y   sector5_2019-2026    ticker-mean R2os -0.0009, -0.0018  dm_t -1.75, -2.34  A.6 pass 0/2  train-mean pooled IC +0.009, +0.019
+
+[K13] DM t of the positive control at the rule lag and at 15 and 30 (F.1, G.2, I.1)
+posctl D      n 12  rule lags [7]  dm_t>2: rule 12, lag 15 9, lag 30 4  lag-15 range +1.85..+3.46  R2os +0.115..+0.264  ACF1 max 0.66  ACF20 0.07..0.13
+posctl C1/C2  n  4  rule lags [7]  dm_t>2: rule 4, lag 15 0, lag 30 0  lag-15 range +1.65..+1.72  R2os +0.231..+0.237  ACF1 max 0.68  ACF20 0.06..0.10
+posctl C3     n  4  rule lags [7]  dm_t>2: rule 4, lag 15 4, lag 30 3  lag-15 range +2.23..+5.42  R2os +0.132..+0.221  ACF1 max 0.59  ACF20 0.06..0.11
+  a-best-service aapl_2015-2022_lb32: rule +0.03 by lag {"15": 0.03, "30": 0.04}
+  a-best-service aapl_2015-2022_lb64: rule +0.04 by lag {"15": 0.04, "30": 0.04}
+  a-best-service aapl_2017-2024_lb32: rule -1.03 by lag {"15": -1.0, "30": -0.96}
+  other rows: 20; dm_t at any lag > 0: 3; max +0.11
+
+[K14] volatility trends (F.2; g03, absret_range, current, linear/gcv)
+d (theta auto) -> cv_r2: 1: +0.0711, 2: +0.1003, 3: +0.1057, 4: +0.1000, 6: +0.0983, 8: +0.0944, 12: +0.0956, 16: +0.0886, 24: +0.0799, 32: +0.0690
+d (theta auto) -> dm_t: 1: +3.86, 2: +3.35, 3: +3.29, 4: +3.28, 6: +3.17, 8: +3.06, 12: +3.09, 16: +3.00, 24: +2.86, 32: +2.67
+d3 - d4: mean +0.0057, positive on 6/12
+  aapl: best d by cv_r2 3
+  megacap5: best d by cv_r2 8
+  sector5: best d by cv_r2 3
+d 16 below the best of d 2..8 on 12/12 datasets
+theta (d 8) -> cv_r2: 3: +0.0861, 5: +0.0897, 10: +0.1002, 21: +0.1065, 42: +0.1059, 63: +0.1017, 91: +0.0930, 126: +0.0943, 182: +0.0899
+theta (d 8) -> dm_t: 3: +2.90, 5: +2.93, 10: +3.01, 21: +3.10, 42: +3.17, 63: +3.17, 91: +3.07, 126: +3.09, 182: +3.02
+theta 21 - 42: mean +0.0006, positive on 7/12
+theta (d 8) -> R2os: 3: +0.1894, 5: +0.1942, 10: +0.2051, 21: +0.2064, 42: +0.2060, 63: +0.2008, 91: +0.1936, 126: +0.1944, 182: +0.1895
+LMU (d 8, theta 21) minus rolling mean (theta 10): cv_r2 +0.0071 (positive on 7/12: ['aapl_2015-2022_lb32', 'aapl_2015-2022_lb64', 'megacap5_2015-2022_lb32', 'megacap5_2015-2022_lb64', 'megacap5_2017-2024_lb32', 'megacap5_2017-2024_lb64', 'sector5_2017-2024_lb64']); R2os -0.0029 (positive 4/12)
+   LMU R2os +0.2064 IC +0.4249; rolling mean R2os +0.2094 IC +0.4246
+  theta 21 (d 8) aapl: cv_r2 +0.0410  R2os +0.1614  dm_t +2.19..+2.73
+  theta 21 (d 8) megacap5: cv_r2 +0.1421  R2os +0.2028  dm_t +3.54..+4.34
+  theta 21 (d 8) sector5: cv_r2 +0.1363  R2os +0.2552  dm_t +2.73..+3.04
+several windows (d 8) -> cv_r2: [1.0]: +0.0944, [0.25, 1.0]: +0.0978, [0.1, 0.33, 1.0]: +0.0906, [0.05, 0.2, 1.0]: +0.0902, [0.05, 0.2, 1.0, 3.0]: +0.0890
+single window, d 8, theta auto: +0.0944
+
+[K15] row overlap of the confirmation sets with D (A.4, G.2, G.4), from the NPZs with numpy
+megacap5 lb32: C3 pool 7755 rows, shared with D 2017-2024 pool 5245 (67.6%); D 2017-2024 test 880 rows, inside C3's pool 880; dates 20190215..20250416 vs D pool ..20230417
+megacap5 lb64: C3 pool 7595 rows, shared with D 2017-2024 pool 5085 (67.0%); D 2017-2024 test 880 rows, inside C3's pool 880; dates 20190403..20250416 vs D pool ..20230417
+sector5 lb32: C3 pool 7755 rows, shared with D 2017-2024 pool 5245 (67.6%); D 2017-2024 test 880 rows, inside C3's pool 880; dates 20190215..20250416 vs D pool ..20230417
+sector5 lb64: C3 pool 7595 rows, shared with D 2017-2024 pool 5085 (67.0%); D 2017-2024 test 880 rows, inside C3's pool 880; dates 20190403..20250416 vs D pool ..20230417
+c1_2015-2022_lb64: tickers ['HD', 'KO', 'NEE', 'ORCL', 'UNH']; window-end dates 20150406..20211229
+c2_2015-2022_lb64: tickers ['CSCO', 'HON', 'MRK', 'PEP', 'WMT']; window-end dates 20150406..20211229
+megacap5_2015-2022_lb64: tickers ['AAPL', 'AMZN', 'GOOGL', 'MSFT', 'NVDA']; window-end dates 20150406..20211229
+
+[K16] ports and teardowns, from each suite's cells.tar.gz (G.3)
+lmu-equities-c0-confirmation-mint-20261202T004245Z: runs 9, succeeded 9, launch seconds 8, data ports [8114, 8115]; port pairs shared by runs alive together: 0
+lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: runs 12, succeeded 2, launch seconds 6, data ports [8110]; port pairs shared by runs alive together: 31
+   c000 launch 01:35:50 data 8110 rec 8260 teardown 01:36:08 after 18 s  failed
+   c001 launch 01:35:50 data 8110 rec 8261 teardown 01:36:08 after 18 s  degraded
+   c002 launch 01:35:50 data 8110 rec 8260 teardown 01:36:08 after 18 s  degraded
+   c003 launch 01:35:50 data 8110 rec 8261 teardown 01:36:09 after 19 s  failed
+   c004 launch 01:36:08 data 8110 rec 8260 teardown 01:36:27 after 19 s  torn_down_early
+   c005 launch 01:36:08 data 8110 rec 8260 teardown 01:36:27 after 19 s  failed
+   c006 launch 01:36:09 data 8110 rec 8261 teardown 01:36:53 after 44 s  succeeded
+   c007 launch 01:36:09 data 8110 rec 8262 teardown 01:36:53 after 44 s  succeeded
+   c008 launch 01:36:27 data 8110 rec 8260 teardown 01:36:44 after 17 s  degraded
+   c009 launch 01:36:27 data 8110 rec 8260 teardown 01:36:45 after 18 s  failed
+   c010 launch 01:36:44 data 8110 rec 8260 teardown 01:37:03 after 19 s  torn_down_early
+   c011 launch 01:36:45 data 8110 rec 8260 teardown 01:37:04 after 19 s  failed
+   shared: ['c000/c001 data 8110', 'c000/c002 data 8110', 'c000/c002 rec 8260', 'c000/c003 data 8110', 'c001/c002 data 8110', 'c001/c003 data 8110', 'c001/c003 rec 8261', 'c002/c003 data 8110', 'c003/c004 data 8110', 'c003/c005 data 8110', 'c004/c005 data 8110', 'c004/c005 rec 8260', 'c004/c006 data 8110', 'c004/c007 data 8110', 'c005/c006 data 8110', 'c005/c007 data 8110', 'c006/c007 data 8110', 'c006/c008 data 8110', 'c006/c009 data 8110', 'c006/c010 data 8110', 'c006/c011 data 8110', 'c007/c008 data 8110', 'c007/c009 data 8110', 'c007/c010 data 8110', 'c007/c011 data 8110', 'c008/c009 data 8110', 'c008/c009 rec 8260', 'c009/c010 data 8110', 'c009/c010 rec 8260', 'c010/c011 data 8110', 'c010/c011 rec 8260']
+lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: runs 12, succeeded 12, launch seconds 12, data ports [8110]; port pairs shared by runs alive together: 0
+lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: runs 12, succeeded 12, launch seconds 7, data ports [8110, 8111, 8112, 8113]; port pairs shared by runs alive together: 1
+   c000 launch 01:37:05 data 8111 rec 8262 teardown 01:37:53 after 48 s  succeeded
+   c001 launch 01:37:05 data 8110 rec 8261 teardown 01:37:54 after 49 s  succeeded
+   c002 launch 01:37:05 data 8110 rec 8260 teardown 01:37:54 after 49 s  succeeded
+   c003 launch 01:37:05 data 8112 rec 8263 teardown 01:38:26 after 81 s  succeeded
+   c004 launch 01:37:53 data 8111 rec 8262 teardown 01:39:14 after 81 s  succeeded
+   c005 launch 01:37:54 data 8110 rec 8260 teardown 01:39:16 after 82 s  succeeded
+   c006 launch 01:37:54 data 8113 rec 8261 teardown 01:38:43 after 49 s  succeeded
+   c007 launch 01:38:26 data 8112 rec 8263 teardown 01:39:15 after 49 s  succeeded
+   c008 launch 01:38:43 data 8113 rec 8261 teardown 01:39:32 after 49 s  succeeded
+   c009 launch 01:39:15 data 8111 rec 8262 teardown 01:40:33 after 78 s  succeeded
+   c010 launch 01:39:15 data 8112 rec 8263 teardown 01:40:35 after 80 s  succeeded
+   c011 launch 01:39:16 data 8110 rec 8260 teardown 01:40:36 after 80 s  succeeded
+   shared: ['c001/c002 data 8110']
+lmu-equities-l1-lookback-datasets-20261202T003343Z: runs 36, succeeded 36, launch seconds 33, data ports [8110, 8111, 8112, 8113]; port pairs shared by runs alive together: 0
+
+[K17] service vs harness on the confirmation cells (G.3, G.3a, B.1)
+c3_confirmation_service_tables.json: compared 12, exact 3, fold counts equal 12, max |diff| 6.9e-13 (c011-22e905af linear/gcv)
+   c001-4aaec7fd megacap5_2019-2026_lb32: max |diff| 2.2e-16
+   c002-3d0918c7 megacap5_2019-2026_lb32: max |diff| 2.2e-16
+c1_confirmation_service_tables.json: compared 12, exact 4, fold counts equal 12, max |diff| 1.3e-15 (c011-a6602bcd linear/gcv)
+   duplicates of stored cells: 12; max |diff| 3.3e-15
+
+[K18] harness versions in the evidence (Part B; disclosure)
+current harness file sha256 3f76d3661ada
+  g02_prototypes.jsonl.gz: {"fd87594f0f74": 1104}
+  g03_volatility_control_trends.jsonl.gz: {"27a0cefbd2f8": 696}
+  g04_std_guard_abstain.jsonl.gz: {"2da2cde17407": 1116}
+  g05_clamp.jsonl.gz: {"3de20adbc921": 672}
+  g06_confirmation.jsonl.gz: {"3de20adbc921": 40}
+  g07_holdout_dev.jsonl.gz: {"3de20adbc921": 48}
+  g10_posthoc_confirm.jsonl.gz: {"fb82353a0a21": 24}
+  g10_posthoc_dev.jsonl.gz: {"fb82353a0a21": 108}
+  s1_ofat.jsonl.gz: {"450efe2a472d": 882, "49845794e4e1": 270}
+  parity_blas1.jsonl: {"ba092cdbc8f3": 36}
+  parity_blas_native.jsonl: {"afca5f1ad0e4": 4}
+  parity_l1_blas2.jsonl: {"fd87594f0f74": 36}
+  holdout_parity_native.jsonl: {"none": 4}
+  fast_check.jsonl: {"none": 67}
+distinct harness versions named by these records: 9 ['27a0cefbd2f8', '2da2cde17407', '3de20adbc921', '450efe2a472d', '49845794e4e1', 'afca5f1ad0e4', 'ba092cdbc8f3', 'fb82353a0a21', 'fd87594f0f74']; current file among them: False
+S1 in file order (version, records): [['49845794e4e1', 270], ['450efe2a472d', 882]]
+
+[K19] fast-path coverage (B.1, H.1)
+records 67; identical 67; datasets ['aapl_2015-2022_lb32', 'aapl_2015-2022_lb64', 'aapl_2017-2024_lb64', 'megacap5_2015-2022_lb32', 'sector5_2017-2024_lb32']; configurations 41; median speed-up 10.7x
+  proto.alignment: ['"current"']
+  proto.clamp: ['true']
+  proto.const_guard: ['1e-08']
+  proto.feature_subset: ['[0, 1, 2, 3, 4, 5, 6, 12, 13]', '[3]']
+  proto.features: ['"absret"', '"absret_range"', '"logrel"', '"ret_range"', '"returns"', '"returns_min"', '"window_z"']
+  proto.gamma_scale: ['0.5', '1.0']
+  proto.null_abstain: ['true']
+  proto.std_guard: ['1e-08']
+  proto.target: ['"abs"']
+  proto.theta_multipliers: ['[0.25, 1.0]']
+  guard / clamp records: 23 on ['aapl_2015-2022_lb32', 'aapl_2017-2024_lb64', 'sector5_2017-2024_lb32']
+
+[K20] held-out test partitions (G.4, I.1)
+a-best-service  n 12  R2os -0.000034..+0.000030  dm_t -2.15..+0.53  skill 0
+c-baseline      n 12  R2os -0.911620..-0.060839  dm_t -6.88..-2.24  skill 0
+d-linear-gcv    n 12  R2os -1.601636..-0.023475  dm_t -7.96..-1.69  skill 0
+posctl-vol      n 12  R2os -0.028362..+0.221654  dm_t -0.61..+4.71  skill 9
+   posctl without skill: aapl_2015-2022_lb32 R2os +0.0086 dm_t +0.17
+   posctl without skill: aapl_2015-2022_lb64 R2os -0.0284 dm_t -0.61
+   posctl without skill: megacap5_2017-2024_lb32 R2os +0.0422 dm_t +1.96
+
+[K21] the feature columns and the 9-column subset (Part D)
+15 columns: [(0, 'open'), (1, 'high'), (2, 'low'), (3, 'close'), (4, 'volume'), (5, 'week52_high'), (6, 'week52_low'), (7, 'total_shares'), (8, 'market_cap'), (9, 'cost_basis'), (10, 'dividend'), (11, 'split_ratio'), (12, 'days_since_week52_high'), (13, 'days_since_week52_low'), (14, 'days_since_report')]
+subset [0, 1, 2, 3, 4, 5, 6, 12, 13] = ['open', 'high', 'low', 'close', 'volume', 'week52_high', 'week52_low', 'days_since_week52_high', 'days_since_week52_low']
+
+[K22] the GCV probes (C.3, E.1)
+aapl2017lb64_d16_theta10 fold 0 n_train 189 theta 10.0 lambda 1000.0 null False r2 -2.54e+13 intercept-only -0.000172 max|z| 8.45e+09 on week52_low/14 train std 1.9e-11
+     ratios for week52_low (train input 28.69..28.69): order 0 std/own-max 6.56e-11; orders 1-15 std/own-max 0.00181..0.326; std/input-scale 3.86e-13..4.18e-10
+aapl2017lb64_d16_theta10 fold 1 n_train 442 theta 10.0 lambda 703.8135554931577 null False r2 -0.0172 intercept-only -0.00195 max|z| 41.4 on days_since_week52_high/15 train std 0.728
+     ratios for week52_low (train input 28.69..37.56): order 0 std/own-max 0.102; orders 1-15 std/own-max 0.0737..0.142; std/input-scale 0.000376..0.102
+aapl2017lb64_d16_theta10 fold 2 n_train 695 theta 10.0 lambda 1000.0 null False r2 -15.4 intercept-only -0.00568 max|z| 936 on total_shares/12 train std 2.99e+06
+     ratios for week52_low (train input 28.69..37.56): order 0 std/own-max 0.0893; orders 1-15 std/own-max 0.0647..0.126; std/input-scale 0.00033..0.0893
+aapl2017lb64_d16_theta10 fold 3 n_train 948 theta 10.0 lambda 1000.0 null False r2 -0.414 intercept-only -0.00105 max|z| 54 on week52_low/7 train std 0.0581
+     ratios for week52_low (train input 28.69..53.15): order 0 std/own-max 0.135; orders 1-15 std/own-max 0.0864..0.138; std/input-scale 0.000312..0.135
+aapl2017lb64_d16_theta10 fold 4 n_train 1201 theta 10.0 lambda 1000.0 null False r2 -0.109 intercept-only -0.00391 max|z| 23.4 on days_since_week52_low/14 train std 1.49
+     ratios for week52_low (train input 28.69..116.21): order 0 std/own-max 0.201; orders 1-15 std/own-max 0.062..0.135; std/input-scale 0.000485..0.201
+aapl2017lb64_d16_theta21 fold 0 n_train 189 theta 21.0 lambda 1000.0 null True r2 -3.89e+13 intercept-only -0.000172 max|z| 4.21e+09 on week52_low/0 train std 2.11e-09
+     ratios for week52_low (train input 28.69..28.69): order 0 std/own-max 7.34e-11; orders 1-15 std/own-max 0.00631..0.451; std/input-scale 1.36e-12..3.98e-10
+aapl2017lb64_d16_theta21 fold 1 n_train 442 theta 21.0 lambda 703.8135554931577 null False r2 -0.0688 intercept-only -0.00195 max|z| 32.8 on days_since_week52_high/15 train std 0.844
+     ratios for week52_low (train input 28.69..37.56): order 0 std/own-max 0.102; orders 1-15 std/own-max 0.111..0.176; std/input-scale 0.000431..0.102
+aapl2017lb64_d16_theta21 fold 2 n_train 695 theta 21.0 lambda 1000.0 null True r2 -10.8 intercept-only -0.00568 max|z| 823 on total_shares/15 train std 1.7e+06
+     ratios for week52_low (train input 28.69..37.56): order 0 std/own-max 0.0896; orders 1-15 std/own-max 0.0982..0.16; std/input-scale 0.000414..0.0896
+aapl2017lb64_d16_theta21 fold 3 n_train 948 theta 21.0 lambda 1000.0 null False r2 -0.282 intercept-only -0.00105 max|z| 52.3 on week52_low/15 train std 0.0224
+     ratios for week52_low (train input 28.69..53.15): order 0 std/own-max 0.134; orders 1-15 std/own-max 0.102..0.164; std/input-scale 0.000422..0.134
+aapl2017lb64_d16_theta21 fold 4 n_train 1201 theta 21.0 lambda 1000.0 null False r2 -0.0906 intercept-only -0.00391 max|z| 17.2 on days_since_week52_low/15 train std 1.52
+     ratios for week52_low (train input 28.69..116.21): order 0 std/own-max 0.198; orders 1-15 std/own-max 0.0648..0.158; std/input-scale 0.000672..0.198
+aapl2017lb64_d16_theta5  fold 0 n_train 189 theta 5.0 lambda 1000.0 null False r2 -1.97e+13 intercept-only -0.000172 max|z| 2.15e+10 on week52_low/15 train std 6.41e-12
+     ratios for week52_low (train input 28.69..28.69): order 0 std/own-max 6.11e-11; orders 1-15 std/own-max 0.00105..0.418; std/input-scale 2.23e-13..2.71e-10
+aapl2017lb64_d16_theta5  fold 1 n_train 442 theta 5.0 lambda 1000.0 null False r2 -0.0761 intercept-only -0.00195 max|z| 48.3 on days_since_week52_high/15 train std 0.625
+     ratios for week52_low (train input 28.69..37.56): order 0 std/own-max 0.102; orders 1-15 std/own-max 0.0734..0.0999; std/input-scale 0.000221..0.102
+aapl2017lb64_d16_theta5  fold 2 n_train 695 theta 5.0 lambda 1000.0 null False r2 -6.06 intercept-only -0.00568 max|z| 1.3e+03 on total_shares/10 train std 2.16e+06
+     ratios for week52_low (train input 28.69..37.56): order 0 std/own-max 0.0892; orders 1-15 std/own-max 0.0615..0.0957; std/input-scale 0.000211..0.0892
+aapl2017lb64_d16_theta5  fold 3 n_train 948 theta 5.0 lambda 1000.0 null False r2 -0.371 intercept-only -0.00105 max|z| 58.1 on week52_low/8 train std 0.0369
+     ratios for week52_low (train input 28.69..53.15): order 0 std/own-max 0.135; orders 1-15 std/own-max 0.0654..0.105; std/input-scale 0.00022..0.135
+aapl2017lb64_d16_theta5  fold 4 n_train 1201 theta 5.0 lambda 1000.0 null False r2 -0.132 intercept-only -0.00391 max|z| 35.5 on days_since_week52_low/15 train std 0.848
+     ratios for week52_low (train input 28.69..116.21): order 0 std/own-max 0.202; orders 1-15 std/own-max 0.0536..0.104; std/input-scale 0.000308..0.202
+aapl2017lb64_d2_thetaauto fold 0 n_train 189 theta 91.0 lambda 495.353520895918 null False r2 -0.0981 intercept-only -0.000172 max|z| 71.1 on week52_low/0 train std 0.117
+aapl2017lb64_d2_thetaauto fold 1 n_train 442 theta 91.0 lambda 0.00013664483492953258 null False r2 -179 intercept-only -0.00195 max|z| 32.4 on days_since_week52_high/0 train std 5.78
+aapl2017lb64_d2_thetaauto fold 2 n_train 695 theta 91.0 lambda 0.10811807510766078 null False r2 -1.01e+04 intercept-only -0.00568 max|z| 85.7 on market_cap/0 train std 2.11e+10
+aapl2017lb64_d2_thetaauto fold 3 n_train 948 theta 91.0 lambda 0.0015973122800602556 null False r2 -131 intercept-only -0.00105 max|z| 12.2 on week52_low/0 train std 5.94
+aapl2017lb64_d2_thetaauto fold 4 n_train 1201 theta 91.0 lambda 4.7639380104013405e-05 null False r2 -10.7 intercept-only -0.00391 max|z| 4.63 on days_since_week52_low/1 train std 23.2
+const_guard, theta 21, megacap5_2017-2024_lb64 fold r2: ['-1.97e+06', '-0.108', '-8.69', '-0.139', '-0.241']
+
+[K24] the data-driven theta per look-back (F.2, I.2): fold diagnostics of vol-d at d 8
+look-back 32: theta in the fold diagnostics [44.0]
+look-back 64: theta in the fold diagnostics [91.0]
+
+[K25] H3 per universe: raw vs scale-free inputs at a fixed readout (return target, g02)
+linear/1000 aapl      raw -0.2457  window_z -0.0770  returns -0.0606  returns_min -0.0117  ret_range -0.0188
+linear/1000 megacap5  raw -0.0850  window_z -0.0415  returns -0.0751  returns_min -0.0137  ret_range -0.0212
+linear/1000 sector5   raw -0.0544  window_z -0.0329  returns -0.0546  returns_min -0.0170  ret_range -0.0236
+rff/1.0     aapl      raw -0.1425  window_z -0.0669  returns -0.0934  returns_min -0.0547  ret_range -0.0629
+rff/1.0     megacap5  raw -0.0740  window_z -0.0574  returns -0.0749  returns_min -0.0479  ret_range -0.0612
+rff/1.0     sector5   raw -0.0677  window_z -0.0542  returns -0.0944  returns_min -0.0642  ret_range -0.0736
+
+[K26] the volatility target on RAW inputs, per dataset (F.1): linear/gcv (row d's model) and rff/gcv
+linear/gcv: aapl_2015-2022_lb32: R2os -0.149 dm_t -1.60, aapl_2015-2022_lb64: R2os -0.284 dm_t -1.68, aapl_2017-2024_lb32: R2os -0.423 dm_t -3.80, aapl_2017-2024_lb64: R2os -1.356 dm_t -4.09, megacap5_2015-2022_lb32: R2os -2.201 dm_t -1.12, megacap5_2015-2022_lb64: R2os -0.131 dm_t -1.39, megacap5_2017-2024_lb32: R2os -0.160 dm_t -2.38, megacap5_2017-2024_lb64: R2os -2.558 dm_t -1.75, sector5_2015-2022_lb32: R2os +0.183 dm_t +1.99, sector5_2015-2022_lb64: R2os +0.048 dm_t +0.70, sector5_2017-2024_lb32: R2os +0.103 dm_t +2.28, sector5_2017-2024_lb64: R2os +0.076 dm_t +1.69
+rff/gcv: aapl_2015-2022_lb32: R2os +0.010 dm_t +0.20, aapl_2015-2022_lb64: R2os +0.022 dm_t +1.04, aapl_2017-2024_lb32: R2os -0.192 dm_t -3.02, aapl_2017-2024_lb64: R2os -0.088 dm_t -2.59, megacap5_2015-2022_lb32: R2os +0.036 dm_t +1.55, megacap5_2015-2022_lb64: R2os +0.050 dm_t +1.92, megacap5_2017-2024_lb32: R2os -0.000 dm_t -0.01, megacap5_2017-2024_lb64: R2os -0.068 dm_t -2.21, sector5_2015-2022_lb32: R2os +0.089 dm_t +1.70, sector5_2015-2022_lb64: R2os +0.070 dm_t +1.56, sector5_2017-2024_lb32: R2os +0.042 dm_t +0.92, sector5_2017-2024_lb64: R2os -0.003 dm_t -0.08
+
+[K27] the 61 configurations that reproduce another bit for bit (G.1)
+groups with more than one member: 43; configurations beyond the first of each: 61
+   39  differs from its group's representative by: const_guard
+   17  differs from its group's representative by: std_guard
+    2  differs from its group's representative by: gamma_scale
+    2  differs from its group's representative by: theta_multipliers
+    1  differs from its group's representative by: null_abstain
+
+[K23] environment.json (B.6)
+{"checkouts": {"juniper-data": {"branch": "task/owner-is-the-overtoad", "commit": "81d0d9917225c92ad05523b35bb04891d2aa2656", "dirty_tracked": false}, "juniper-harcot (parity reference store)": {"branch": "task/owner-is-the-overtoad", "commit": "334183143b60b3b2dcfbae7ba79401902b59899b", "dirty_tracked": false, "study_dir_last_commit": "88bb83a6b373a26286ee89ea0fe3c1025289fe83 2026-11-20T04:32:21-06:00"}, "juniper-ml (this study)": {"branch": "worktree-mossy-swimming-beaver", "commit": "8da31214d2c692278c93361df266e71e3f4e1b2c", "dirty_tracked": false}, "juniper-recurrence": {"branch": "task/owner-is-the-overtoad", "commit": "1342ec72a9c59bcae48857aa3708b567b0b99f0f", "dirty_tracked": false}}, "envs": {"JuniperCascor1": {"conda_blas_packages": ["libblas-3.11.0-11_h4a7cf45_openblas", "libcblas-3.11.0-11_h0358290_openblas", "liblapack-3.11.0-11_h47877c9_openblas", "libopenblas-0.3.34-pthreads_h94d23a6_0"], "dists": {"juniper-data": {"checkout": {"branch": "task/owner-is-the-overtoad", "commit": "81d0d9917225c92ad05523b35bb04891d2aa2656", "dirty_tracked": false}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-data"}, "version": "0.14.0"}, "juniper-data-client": {"checkout": {"branch": "task/owner-is-the-overtoad", "commit": "861ae4354e4b3a038e02261f7b8c8b093fd86bf1", "dirty_tracked": false}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-data-client"}, "version": "0.6.0"}, "juniper-model-core": {"direct_url": null, "version": "0.3.2"}, "juniper-observability": {"checkout": {"branch": "main", "commit": "06df1291c7231dc7379d0fb0524bceeb6f2e6b24", "dirty_tracked": true}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-ml/juniper-observability"}, "version": "0.4.1"}, "juniper-recurrence": {"direct_url": null, "version": "0.8.1"}, "juniper-recurrence-client": {"checkout": {"branch": "task/owner-is-the-overtoad", "commit": "1342ec72a9c59bcae48857aa3708b567b0b99f0f", "dirty_tracked": false}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-client"}, "version": "0.3.1"}, "juniper-recurrence-model": {"checkout": {"branch": "task/owner-is-the-overtoad", "commit": "1342ec72a9c59bcae48857aa3708b567b0b99f0f", "dirty_tracked": false}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-model"}, "version": "0.6.0"}, "juniper-service-core": {"checkout": {"branch": "main", "commit": "06df1291c7231dc7379d0fb0524bceeb6f2e6b24", "dirty_tracked": true}, "direct_url": {"dir_info": {"editable": true}, "url": "file:///home/pcalnon/Development/python/Juniper/juniper-ml/juniper-service-core"}, "version": "0.7.1"}, "numpy": {"direct_url": {"archive_info": {"hash": "sha256=9378cccd36d631fc721fd8d9ccca70243a01b44

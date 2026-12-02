@@ -1,0 +1,2 @@
+parity exit 0: EXACT max|d|=0.000e+00 diag== cv_r2 stored=-0.046591 harness=-0.046591 c002-fixture linear/gcv service_threads={'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLA
+cfg {'d': 16, 'theta': None, 'readout': 'linear', 'ridge': 'gcv', 'n_folds': 5, 'scheme': 'expanding', 'min_train': None}; exact vs service True; harness fold r2 equal to the committed record's: True; stored equal: True

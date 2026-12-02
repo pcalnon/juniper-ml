@@ -1,0 +1,3 @@
+fresh: records 40, distinct task_id 32, task ids held by >1 record: 8 (16 records); harness {'28b8f6a3000d': 40}; fingerprint key sets 1
+committed: records 40, distinct task_id 32, task ids held by >1 record: 8 (16 records); harness {'3de20adbc921': 40}; fingerprint key sets 1
+strict: compared 40 record(s), differ 0, committed keys missing from fresh 0, fresh keys absent from committed 0

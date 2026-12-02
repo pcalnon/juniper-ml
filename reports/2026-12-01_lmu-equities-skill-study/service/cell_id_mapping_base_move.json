@@ -1,0 +1,1260 @@
+{
+ "why": "2026-12-02: the three base configs moved from util/experiments/suites/lmu-equities/base-*.yaml to util/ad-hoc/2026-12-01_lmu_equities_base_*.yaml (round-1 lane D #2); run_suite hashes the base_config string into each cell id, so every id changed while the overrides (and the materialised config the service receives) did not. The archived runs carry the OLD ids.",
+ "suites": {
+  "l1-lookback-datasets": [
+   {
+    "old": "c000-c66863a6",
+    "new": "c000-48624d99",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 8,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c001-1f7cb23e",
+    "new": "c001-3656d2e9",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 16,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c002-8548866a",
+    "new": "c002-1303c880",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c003-db739b67",
+    "new": "c003-335148d2",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c004-6ce03bd7",
+    "new": "c004-f40d8bcd",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 128,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c005-c22bcd2c",
+    "new": "c005-45beecaf",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 256,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c006-340583f8",
+    "new": "c006-64bdcbcc",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 8,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c007-df4035f1",
+    "new": "c007-4d756ecb",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 16,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c008-a63e07bc",
+    "new": "c008-2842f2d6",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c009-9da27951",
+    "new": "c009-a7559543",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c010-869e584a",
+    "new": "c010-c88f518f",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 128,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c011-5a7e5c8e",
+    "new": "c011-cc1a3940",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 256,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c012-07bc93ee",
+    "new": "c012-0efdd9d9",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 8,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c013-9cc5f4a5",
+    "new": "c013-33fd6ca5",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 16,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c014-e417f7b1",
+    "new": "c014-cc8ebb63",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c015-7be2dc68",
+    "new": "c015-8f7adeb2",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c016-99f2dbc8",
+    "new": "c016-23f1eaa0",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 128,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c017-696f1fd4",
+    "new": "c017-acda9d45",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 256,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c018-85a0d3f0",
+    "new": "c018-ee5081a9",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 8,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c019-e013d615",
+    "new": "c019-605814a0",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 16,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c020-d66774a8",
+    "new": "c020-a4a66ac9",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c021-7cade6b1",
+    "new": "c021-7684f5d2",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c022-7ec4a5af",
+    "new": "c022-9bd4334e",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 128,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c023-21b0011d",
+    "new": "c023-873e377d",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 256,
+     "dataset.params.symbols": [
+      "AAPL"
+     ]
+    }
+   },
+   {
+    "old": "c024-ae3f28f9",
+    "new": "c024-e2e0e645",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 8,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c025-85fbd685",
+    "new": "c025-83506d9e",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 16,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c026-a26d2c0d",
+    "new": "c026-8e3137e4",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c027-9e380517",
+    "new": "c027-28b50f8a",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c028-ed616ea6",
+    "new": "c028-4b6fb7bc",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 128,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c029-274bcc12",
+    "new": "c029-355168b0",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 256,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ]
+    }
+   },
+   {
+    "old": "c030-42c35734",
+    "new": "c030-54d9283e",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 8,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c031-685638fc",
+    "new": "c031-6ab9aab0",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 16,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c032-85737ff5",
+    "new": "c032-2981ed1c",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c033-7b2e8851",
+    "new": "c033-b197c581",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c034-bd72cf37",
+    "new": "c034-9a9a0cea",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 128,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   },
+   {
+    "old": "c035-552167b0",
+    "new": "c035-a9dc4120",
+    "old_base": "base-2017-2024.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2017-2024.yaml",
+    "overrides": {
+     "dataset.params.lookback": 256,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ]
+    }
+   }
+  ],
+  "c0-confirmation-mint": [
+   {
+    "old": "c000-7850b548",
+    "new": "c000-4fa76753",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {}
+   },
+   {
+    "old": "c001-9d825201",
+    "new": "c001-1e63b272",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "crossval.enabled": false,
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "KO",
+      "HD",
+      "UNH",
+      "NEE",
+      "ORCL"
+     ],
+     "outputs.save_model": false,
+     "predict.enabled": false
+    }
+   },
+   {
+    "old": "c002-5119022c",
+    "new": "c002-5bee08aa",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "crossval.enabled": false,
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "KO",
+      "HD",
+      "UNH",
+      "NEE",
+      "ORCL"
+     ],
+     "outputs.save_model": false,
+     "predict.enabled": false
+    }
+   },
+   {
+    "old": "c003-b0415d58",
+    "new": "c003-ac617409",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "crossval.enabled": false,
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "WMT",
+      "CSCO",
+      "MRK",
+      "HON",
+      "PEP"
+     ],
+     "outputs.save_model": false,
+     "predict.enabled": false
+    }
+   },
+   {
+    "old": "c004-232e6cc8",
+    "new": "c004-ac7bfb83",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "crossval.enabled": false,
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "WMT",
+      "CSCO",
+      "MRK",
+      "HON",
+      "PEP"
+     ],
+     "outputs.save_model": false,
+     "predict.enabled": false
+    }
+   },
+   {
+    "old": "c005-003a754d",
+    "new": "c005-bd887e83",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "crossval.enabled": false,
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ],
+     "outputs.save_model": false,
+     "predict.enabled": false
+    }
+   },
+   {
+    "old": "c006-577b91ee",
+    "new": "c006-7914ff28",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "crossval.enabled": false,
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ],
+     "outputs.save_model": false,
+     "predict.enabled": false
+    }
+   },
+   {
+    "old": "c007-5c9a4de6",
+    "new": "c007-49126988",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "crossval.enabled": false,
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ],
+     "outputs.save_model": false,
+     "predict.enabled": false
+    }
+   },
+   {
+    "old": "c008-6cc7a564",
+    "new": "c008-eb8133a6",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "crossval.enabled": false,
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ],
+     "outputs.save_model": false,
+     "predict.enabled": false
+    }
+   }
+  ],
+  "c1-confirmation-2015-2022": [
+   {
+    "old": "c000-c393e8bd",
+    "new": "c000-4e9f3b91",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "KO",
+      "HD",
+      "UNH",
+      "NEE",
+      "ORCL"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 100000.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c001-17c0de4c",
+    "new": "c001-9e170960",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "KO",
+      "HD",
+      "UNH",
+      "NEE",
+      "ORCL"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 1.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c002-1871f275",
+    "new": "c002-4a7de9b6",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "KO",
+      "HD",
+      "UNH",
+      "NEE",
+      "ORCL"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "linear",
+      "ridge": "gcv",
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c003-39d66a97",
+    "new": "c003-d97d1e5c",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "KO",
+      "HD",
+      "UNH",
+      "NEE",
+      "ORCL"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 100000.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c004-120cfaa7",
+    "new": "c004-99beb8a6",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "KO",
+      "HD",
+      "UNH",
+      "NEE",
+      "ORCL"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 1.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c005-d953c3f0",
+    "new": "c005-0920072d",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "KO",
+      "HD",
+      "UNH",
+      "NEE",
+      "ORCL"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "linear",
+      "ridge": "gcv",
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c006-54f96dd2",
+    "new": "c006-a50878ab",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "WMT",
+      "CSCO",
+      "MRK",
+      "HON",
+      "PEP"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 100000.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c007-0c0c59c4",
+    "new": "c007-46a5adb9",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "WMT",
+      "CSCO",
+      "MRK",
+      "HON",
+      "PEP"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 1.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c008-8ff09e9c",
+    "new": "c008-dd5380fc",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "WMT",
+      "CSCO",
+      "MRK",
+      "HON",
+      "PEP"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "linear",
+      "ridge": "gcv",
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c009-789ff286",
+    "new": "c009-c4cc4fae",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "WMT",
+      "CSCO",
+      "MRK",
+      "HON",
+      "PEP"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 100000.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c010-5e19004b",
+    "new": "c010-c54254ce",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "WMT",
+      "CSCO",
+      "MRK",
+      "HON",
+      "PEP"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 1.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c011-a6602bcd",
+    "new": "c011-1379177b",
+    "old_base": "base-2015-2022.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2015-2022.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "WMT",
+      "CSCO",
+      "MRK",
+      "HON",
+      "PEP"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "linear",
+      "ridge": "gcv",
+      "theta": null
+     }
+    }
+   }
+  ],
+  "c3-confirmation-2019-2026": [
+   {
+    "old": "c000-9909e092",
+    "new": "c000-879da528",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 100000.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c001-4aaec7fd",
+    "new": "c001-37ada83e",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 1.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c002-3d0918c7",
+    "new": "c002-b262e5a0",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "linear",
+      "ridge": "gcv",
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c003-57347371",
+    "new": "c003-529bab51",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 100000.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c004-1b613295",
+    "new": "c004-509e9028",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 1.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c005-327cd75f",
+    "new": "c005-923b34f9",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "linear",
+      "ridge": "gcv",
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c006-d9b812c5",
+    "new": "c006-3218f97c",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 100000.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c007-7b160d7a",
+    "new": "c007-8ca15747",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 1.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c008-c5692dc0",
+    "new": "c008-fb3f1bb8",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 32,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "linear",
+      "ridge": "gcv",
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c009-b5570643",
+    "new": "c009-e3f15954",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 100000.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c010-72f71125",
+    "new": "c010-3994b697",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "rff",
+      "rff_features": 256,
+      "rff_gamma": "median",
+      "ridge": 1.0,
+      "theta": null
+     }
+    }
+   },
+   {
+    "old": "c011-22e905af",
+    "new": "c011-8c643a84",
+    "old_base": "base-2019-2026.yaml",
+    "new_base": "2026-12-01_lmu_equities_base_2019-2026.yaml",
+    "overrides": {
+     "dataset.params.lookback": 64,
+     "dataset.params.symbols": [
+      "JPM",
+      "XOM",
+      "JNJ",
+      "PG",
+      "CAT"
+     ],
+     "train": {
+      "d": 16,
+      "readout": "linear",
+      "ridge": "gcv",
+      "theta": null
+     }
+    }
+   }
+  ]
+ }
+}

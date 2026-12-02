@@ -1,0 +1,103 @@
+=== fixed harness: sweep resume check
+--- fresh sweep: exit 0
+    1 task(s) to run (0 already done) with 1 worker(s)
+    [1/1] aapl_2015-2022_lb8 cv_r2=-0.20217 r2os=-0.20132 {"d": 2, "readout": "linear", "ridge": 1000.0, "theta": null}
+    sweep: 0 error(s)
+--- resume into own records (expect exit 0, 0 tasks): exit 0
+    0 task(s) to run (1 already done) with 1 worker(s)
+    sweep: 0 error(s)
+--- resume into a foreign harness record (expect exit 2): exit 2
+    refusing to write into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_fixed/sweep/foreign.jsonl: 1 record(s) come from another harness version or environment (harness 
+--- --repeat into a foreign record (expect exit 2): exit 2
+    refusing to write into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_fixed/sweep/foreign_repeat.jsonl: 1 record(s) come from another harness version or environment (h
+--- resume at 2 BLAS threads (expect exit 2): exit 2
+    refusing to write into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_fixed/sweep/own.jsonl: 1 record(s) come from another harness version or environment (harness 3f76
+--- resume at 1 thread, same code, new task (expect exit 0, 1 task): exit 0
+    1 task(s) to run (1 already done) with 1 worker(s)
+    [1/1] aapl_2015-2022_lb8 cv_r2=-0.19090 r2os=-0.19723 {"d": 3, "readout": "linear", "ridge": 1000.0, "theta": null}
+    sweep: 0 error(s)
+=== fixed harness: parity cell ids, NPZ pick and skip reporting
+--- live C3 suite, --cells c011 (expect 1 compared, EXACT): exit 0
+    GCV: the intercept-only model (GCV 0.000152057) beats every grid point (best 0.000153256 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+    GCV selected lambda=1e-06 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+    GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+    record cell_id c011-22e905af, exact True
+--- single FOREIGN NPZ fixture (expect skipped, exit 1): exit 1
+    parity: 0 cell(s) compared, 0 mismatch(es), 1 run(s) skipped
+      skipped c000-c66863a6 (no NPZ of its own): /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_parity/P5/cells/c000-fixture/20261202T003345Z-bb47
+    ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)
+--- first C1 run (expect every skip named): exit 1
+    parity: 0 cell(s) compared, 0 mismatch(es), 5 run(s) skipped
+      skipped c001-17c0de4c (no crossval response): /home/pcalnon/.local/state/juniper-experiments/20261202T013550Z-bbce
+      skipped c002-1871f275 (no crossval response): /home/pcalnon/.local/state/juniper-experiments/20261202T013550Z-6ce6
+      skipped c006-54f96dd2 (no NPZ of its own): /home/pcalnon/.local/state/juniper-experiments/20261202T013609Z-1739
+      skipped c007-0c0c59c4 (no NPZ of its own): /home/pcalnon/.local/state/juniper-experiments/20261202T013609Z-f7d9
+      skipped c008-8ff09e9c (no crossval response): /home/pcalnon/.local/state/juniper-experiments/20261202T013627Z-206b
+    ERROR: nothing compared (no run dir holding both a crossval response and its NPZ)
+=== fixed service_tables
+--- fixture harness_default_last: exit 0
+    1 duplicate service measurement(s): 0 exact, max |fold r2 diff| 0.00e+00
+    WARNING: 1 duplicate(s) with unequal fold counts were not compared
+    1 cell(s) matched to harness records: 1 exact, 0 with unequal fold counts, max |fold r2 diff| 0.00e+00
+    paired 1: [(True, 0.0)]
+--- fixture harness_nondefault_last: exit 0
+    1 duplicate service measurement(s): 0 exact, max |fold r2 diff| 0.00e+00
+    WARNING: 1 duplicate(s) with unequal fold counts were not compared
+    1 cell(s) matched to harness records: 1 exact, 0 with unequal fold counts, max |fold r2 diff| 0.00e+00
+    paired 1: [(True, 0.0)]
+--- fixture harness_nondefault_only: exit 0
+    1 duplicate service measurement(s): 0 exact, max |fold r2 diff| 0.00e+00
+    WARNING: 1 duplicate(s) with unequal fold counts were not compared
+    0 cell(s) matched to harness records: 0 exact, 0 with unequal fold counts, max |fold r2 diff| 0.00e+00
+    paired 0: []
+    l1_service_tables: JSON byte-identical to the committed one=True; stdout byte-identical to l1_service_tables.md=True
+    c3_confirmation_service_tables: JSON byte-identical to the committed one=True
+    C3 table now:
+      | universe | window | model | lb32 | lb64 |
+      |---|---|---|---|---|
+      | megacap5 | 2019-2026 | linear/gcv | -0.0650 (5f) | -0.0836 (5f) |
+      | megacap5 | 2019-2026 | rff/1.0 | -0.0706 (5f) | -0.0746 (5f) |
+      | megacap5 | 2019-2026 | rff/100000.0 | -0.0023 (5f) | -0.0038 (5f) |
+      | sector5 | 2019-2026 | linear/gcv | -0.2506 (5f) | -0.3148 (5f) |
+      | sector5 | 2019-2026 | rff/1.0 | -0.1016 (5f) | -0.1078 (5f) |
+      | sector5 | 2019-2026 | rff/100000.0 | -0.0007 (5f) | -0.0009 (5f) |
+    c1_confirmation_service_tables: JSON byte-identical to the committed one=True
+=== fixed archive_evidence
+    lmu-equities-c0-confirmation-mint-20261202T004245Z: members equal to the committed tarball's=True (110); uncompressed tar identical=True
+    lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: members equal to the committed tarball's=True (113); uncompressed tar identical=True
+    lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: members equal to the committed tarball's=True (157); uncompressed tar identical=True
+    lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: members equal to the committed tarball's=True (155); uncompressed tar identical=True
+    lmu-equities-l1-lookback-datasets-20261202T003343Z: members equal to the committed tarball's=True (469); uncompressed tar identical=True
+    dot-file probe: members ['cells', 'cells/.cellsindex', 'cells/c000-x', 'cells/c000-x/run', 'cells/c000-x/run/.hidden_note', 'cells/c000-x/run/manifest.json']
+--- pruned-run-root re-run with the fixed script: exit 0
+    first archive run: exit 0; cells.tar.gz files: 10
+    re-run after one run dir was pruned: exit 1; cells.tar.gz files now: 10: ['c000-aaaa', 'c001-bbbb']
+        stdout tail:
+=== fixed rerun_late_evidence.bash (fake harness, one injected difference)
+--- expect exit 1 at the first cmp: exit 1
+    --- comparisons (committed harness 28b8f6a3000d)
+    cmp: EOF on ‘reports/2026-12-01_lmu-equities-skill-study/results/null_reference_ticker_dev.json’ after byte 71565, in line 2498
+=== fixed compare_results
+--- (1) identical (expect 0): exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_compare/committed_same.jsonl: committed 3 task(s) in 3 record(s), fresh 3 in 3, compared 3, differ 0, missing 0, extra 0
+--- (2) wrong duplicate copy (expect 1): exit 1
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_compare/committed_dup.jsonl: committed 3 task(s) in 4 record(s), fresh 3 in 3, compared 3, differ 1, missing 0, extra 0;
+      DIFF 10e004fd041b6d36 aapl_2015-2022_lb16 {"d": 16, "proto": {"features": "returns_min"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+--- (3) fresh error record (expect 1, no traceback): exit 1
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_compare/committed_ok.jsonl: committed 3 task(s) in 3 record(s), fresh 3 in 3, compared 3, differ 1, missing 0, extra 0; 
+      DIFF 4530e1f3b12a30b4 aapl_2015-2022_lb16 {"d": 16, "proto": {"features": "ret_range"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+--- (4) extra fresh task (expect 0, extra 1): exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_compare/committed_3.jsonl: committed 3 task(s) in 3 record(s), fresh 4 in 4, compared 3, differ 0, missing 0, extra 1; h
+--- committed g10 dev vs its own decompression (expect 0): exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: committed 108 task(s) in 108 record(s), fresh 108 in 108, compare
+--- committed S1 vs its own decompression, 12 duplicated tasks (expect 0): exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/reports/2026-12-01_lmu-equities-skill-study/results/s1_ofat.jsonl.gz: committed 1140 task(s) in 1152 record(s), fresh 1140 in 1152, compared 11
+=== fixed corrections check (K17): committed output unchanged, a null fold difference no longer crashes
+    output byte-identical to validation/corrections_check_round1.txt: True
+--- K17 with a null fold difference: exit 0
+    c1_confirmation_service_tables.json: compared 12, exact 4, fold counts equal 12, max |diff| 1.3e-15 (c011-a6602bcd linear/gcv)
+       duplicates of stored cells: 12; max |diff| 3.3e-15
+    K17 completed
+=== fixed suite comments: cell ids unchanged (dry run)
+    c0-confirmation-mint: cell ids identical=True (9)
+    c3-confirmation-2019-2026: cell ids identical=True (12)

@@ -1,0 +1,22 @@
+--- as written
+12 datasets -> tmp/validation-r2-c/sec1/datasets.json
+exit 0
+36 datasets -> tmp/validation-r2-c/sec1/datasets.json
+exit 0
+8 datasets -> tmp/validation-r2-c/sec1/datasets_confirmation.json
+exit 0
+datasets.json: BYTE
+datasets_confirmation.json: BYTE
+--- reverse order (L1 first)
+reverse order: 12 dataset(s) differ from the committed registry; fields ['path', 'source_run']; names ['aapl_2015-2022_lb32', 'aapl_2015-2022_lb64', 'aapl_2017-2024_lb32', 'aapl_2017-2024_lb64', 'megacap5_2015-2022_lb32', 'megacap5_2015-2022_lb64', 'megacap5_2017-2024_lb32', 'megacap5_2017-2024_lb64', 'sector5_2015-2022_lb32', 'sector5_2015-2022_lb64', 'sector5_2017-2024_lb32', 'sector5_2017-2024_lb64']
+--- correct order into the file the reverse order left behind (no rm first)
+stale start: NOT BYTE (the README's order is not enough; --out must not exist beforehand)
+--- the harcot store alone, and the C0 suite without --exclude
+12 datasets -> tmp/validation-r2-c/sec1/harcot_only.json
+exit 0
+9 datasets -> tmp/validation-r2-c/sec1/c0_noexclude.json
+exit 0
+harcot store registers 12 ['aapl_2015-2022_lb32', 'aapl_2015-2022_lb64', 'aapl_2017-2024_lb32', 'aapl_2017-2024_lb64', 'megacap5_2015-2022_lb32', 'megacap5_2015-2022_lb64', 'megacap5_2017-2024_lb32', 'megacap5_2017-2024_lb64', 'sector5_2015-2022_lb32', 'sector5_2015-2022_lb64', 'sector5_2017-2024_lb32', 'sector5_2017-2024_lb64']
+--- a registry over the REHOMED (NPZ-less) suite cells: README says it exits 1 when it finds nothing
+ERROR: no dataset (metadata with its NPZ) under tmp/validation-r2-c/lmu-cells/lmu-equities-l1-lookback-datasets-20261202T003343Z; nothing registered
+exit 1

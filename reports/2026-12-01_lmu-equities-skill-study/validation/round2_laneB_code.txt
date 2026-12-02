@@ -1,0 +1,325 @@
+ROUND 2, LANE b (CODE) -- LMU x equities skill study
+====================================================
+Validator: round-2 lane b, 2026-12-02 (UTC ~09:50-10:40). Worktree:
+/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel
+Everything below was RUN, from the committed (uncommitted-in-git) files, unless marked otherwise. All my files are under
+tmp/validation-r2-b/ (paths below are relative to it unless they start with util/, reports/ or notes/).
+
+Documents referenced (by filename):
+  NOTE   = notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md (Parts B.1, B.5, B.6, G.3, H.1, J.1)
+  README = reports/2026-12-01_lmu-equities-skill-study/README.md
+  HANDOFF = prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-02_lmu-equities-skill-study-round1-corrections-and-landing.md
+  K-CHECK = util/ad-hoc/2026-12-02_lmu_equities_note_corrections_check.py (output validation/corrections_check_round1.txt)
+
+How the harness was run: every harness / environment.py invocation went through pyharness.bash, which points GIT_DIR at
+a directory that does not exist, so the fingerprint's `git -C <other repo>` calls fail at once (hard rule: no git -C
+into other repositories; see finding 11 for why that matters). The harness file itself is the committed one
+(sha256 28b8f6a3...), so every sha-based check ran against the real code. Fingerprints of my runs equal the committed
+28b8f6a3 fingerprints in every field except `git` (disabled) and `blas_threads` (as chosen).
+
+Severity scale used: MAJOR = a round-1 change that fails its own stated purpose in the very case it was written for, or
+a check that can pass while the thing is wrong; MINOR = a real bug or gap the round-1 change missed next to that case,
+latent for the study's committed numbers; NIT = wording / documentation. No BLOCKER: no finding changes a number in
+NOTE, and every BYTE / exactness claim I re-ran holds (see "Tried and failed to break").
+
+------------------------------------------------------------------------------------------------------------------
+1. MAJOR -- the late-evidence re-run script exits 0 when its byte comparisons fail
+   Location: util/ad-hoc/2026-12-02_lmu_equities_rerun_late_evidence.bash:40-42 (header lines 18-19: "Exits 1 on the
+   first difference"); cited by NOTE B.5 and README:185 ("runs the last six commands and checks each one").
+   Behaviour: the three null / dm-lags checks are `cmp A B && echo "...: byte-identical"`. Under `set -euo pipefail` a
+   failing command on the LEFT of `&&` does not trigger errexit, so a difference prints cmp's message and the script
+   carries on; its status is that of the last command (the g10 compare), i.e. 0.
+   Evidence: t_rerun_fake.bash runs the UNMODIFIED script with PY=fake_py.bash (fake_harness.py writes the committed
+   evidence back out, except one extra newline in null_reference_ticker_dev.json). Output (t_rerun_fake.out):
+       cmp: EOF on 'reports/.../results/null_reference_ticker_dev.json' after byte 71565, in line 2498
+       null_reference_ticker_confirm.json: byte-identical ... g10 ... differ 0 ... differ 0
+       rerun_late_evidence.bash exit status: 0
+   Consequence: validation/rerun_late_evidence.txt's "(run 2026-12-02, exit 0)" proves nothing by itself. The committed
+   evidence still stands, because each "byte-identical" line is printed only when its cmp succeeded and all three are
+   present -- but the script is not the gate its header and the README describe.
+   Fix: fixes.json RERUN-SETE (each cmp on its own line). Validated: the fixed copy exits 1 at the first cmp
+   (t_fixed.out, "fixed rerun_late_evidence.bash").
+
+2. MAJOR -- service_tables' round-1 protocol pairing (lane C #5) does nothing on the harness side
+   Location: util/ad-hoc/2026-12-01_lmu_equities_service_tables.py:142.
+   Claim (NOTE J.1, lane C row C5: "pairs on the protocol keys too"; HANDOFF: "it pairs on the protocol keys too").
+   Behaviour: the harness side reads `rec["cfg"].get("protocol")`, a key the harness never writes. The harness keeps
+   its protocol keys at the TOP level of cfg (harness.py:730 `run_crossval`, :886-888 `cfg_from_run`; e.g. the parity
+   cfg {'d': 16, ..., 'n_folds': 5, 'scheme': 'expanding', 'min_train': None} in t_parity_c1_gcv.out). So every harness
+   record is treated as default-protocol: a record measured with another protocol pairs with a default-protocol
+   service cell, and -- same dict key -- REPLACES the matching default record when it comes later in the file.
+   Evidence: fx_service_tables_build.py builds one service cell (default protocol, fold r2 -0.1..-0.5) and harness
+   files holding record A (default protocol, equal fold r2) and/or record B (top-level "embargo": 0, fold r2 -0.11..).
+   service_tables (committed):
+       A then B  -> paired with B: exact False, max |diff| 1.00e-02
+       B only    -> paired with B (should pair with nothing)
+   (fx_service_tables/run.out). Impact on the study: none -- no committed harness cfg holds a protocol key (checked all
+   4,960 records; keys are readout/ridge/d/theta/proto/rff_*), and the three committed tables regenerate
+   byte-identically. The service-vs-harcot (duplicates) side does pair on protocol correctly.
+   Fix: fixes.json ST-HARNESS-PROTOCOL. Validated: A-then-B pairs with A (exact), B-only pairs with nothing, and the
+   L1 / C3 / C1 tables stay byte-identical (t_fixed.out).
+
+3. MAJOR -- `--pack-cells` does NOT reproduce the committed tarballs' members (claim REFUTED); deterministic: yes
+   (MAJOR because recording the step that made the committed tarballs is the option's stated purpose; the extra member
+   itself is harmless on extraction.)
+   Location: util/ad-hoc/2026-12-01_lmu_equities_archive_evidence.py:66.
+   Claim (HANDOFF line 39): "`--pack-cells` (deterministic; reproduces a committed tarball's 155 members exactly)".
+   Behaviour: `glob.glob(os.path.join(src, "**"), recursive=True)` also returns "<suite>/cells/" WITH a trailing
+   slash, which `p != src` does not drop, so "cells" is added twice. Every re-pack has one member more than the
+   committed tarball.
+   Evidence (t_pack_cells.py / .out): each committed cells.tar.gz extracted with its archived modes, re-packed with the
+   script's own pack_cells() at the docstring mtime:
+       C3: committed 155 members, re-packed 156; L1 469/470; C0 110/111; C1 113/114 and 157/158
+       re-packed names that occur more than once: ['cells']; member lists equal once the duplicate is dropped: True
+   The .tar.gz bytes can never match either: the committed gzip header is XFL 0 / OS 3 (gzip program, level 6), the
+   script's is XFL 2 / OS 255 (Python zlib, level 9). Two packs of one tree are byte-identical (deterministic: true).
+   The docstring's provenance claim is CONFIRMED: its GNU tar loop rebuilds all five committed tarballs byte-for-byte
+   from extractions (t_pack_gnu.out).
+   Fix: fixes.json AE-PACK-PATHS (normpath filter, include_hidden, per-component sort = GNU --sort=name order).
+   Validated: members AND the uncompressed tar stream equal the committed ones for all five suites (t_fixed.out).
+
+4. MINOR -- `pack_cells` silently drops dot-files and then deletes them
+   Location: archive_evidence.py:66 and :77 (`shutil.rmtree(src)`).
+   Behaviour: glob's `**` skips hidden files; the tree is removed after packing without checking that everything was
+   packed. Evidence: probe-dotfile in t_pack_cells.out -- packed members ['cells', 'cells', 'cells/c000-x',
+   'cells/c000-x/run', 'cells/c000-x/run/manifest.json']; `.hidden_note` and `cells/.cellsindex` are neither in the
+   tarball nor on disk afterwards. Latent: the copied trees hold no dot-files (the copy step names its files).
+   Fix: AE-PACK-PATHS (include_hidden=True). Validated: dot-files packed (t_fixed.out).
+
+5. MINOR -- re-running archive_evidence after the run root lost some runs replaces a complete tarball by a partial one
+   Location: archive_evidence.py:103-121 (the copy loop skips a missing run dir at :105-107, then :116-121 pack whatever
+   was copied over the existing cells.tar.gz).
+   Evidence: t_archive_rerun.py -- a suite of two runs, archived (cells.tar.gz: 10 files); one run dir removed (the
+   docstring's own premise: "the shared run root (which any session may prune)"); re-run with --pack-cells:
+       exit 0; cells.tar.gz files now: 5: ['c000-aaaa']
+   Today every live run dir still exists, but until the study lands the five cells.tar.gz are UNTRACKED single copies.
+   Fix: AE-RERUN-GONE-INIT / -RECORD / -REFUSE (refuse to replace an existing tarball when a registry run dir is
+   gone). Validated: the re-run exits 1 and the tarball keeps both cells (t_fixed.out).
+
+6. MINOR -- CONFIRMED observation: every run of a run_suite suite is labelled cell id "juniper-experiments"; the
+   round-1 "manifest cell_id" branch is dead code; --cells selects nothing
+   Location: util/ad-hoc/2026-12-01_lmu_equities_harness.py:826-833 (`_run_cell_id`).
+   Behaviour: run_experiment writes `cell_id: null` (and `suite_id: null`) in every manifest -- 0 of the study's 117
+   run manifests (81 suite rows + 36 harcot runs) carry one -- so `_run_cell_id` falls back to the run dir's parent,
+   the run root `~/.local/state/juniper-experiments`. scan_run_npz_ownership.out: all 74 runs of the five live suites
+   -> ['juniper-experiments']. The docstring ("the manifest's cell_id in the run root") describes a branch no run
+   reaches. The cell id IS recoverable: the suite registry maps cell -> run_dir, and the manifest's config_path is
+   <suite>/cells/<cell_id>/experiment.yaml.
+   Consequences:
+   - `parity --cells` and `holdout-parity --cells` select nothing on a suite dir and exit 1 with a misleading
+     message: `parity --harcot-study <live C3 suite> --cells c011` -> "0 cell(s) compared ... ERROR: nothing compared
+     (no run dir holding both a crossval response and its NPZ)" (t_parity.out P2); holdout-parity --cells c000 the same.
+   - the committed validation/parity_confirmation_service_threads.jsonl (23 records) and parity_l1_blas2.jsonl (36)
+     name no cell. NOTE J.1's per-cell statements about them can only be checked through `run`. I did that mapping:
+     they hold -- c011 = run 20261202T013916Z-b720 (exact at 2 threads), c001 = run 0c3f absent (its data/ dir is
+     empty; c002's run holds the shared NPZ), 11 C3 + 12 C1-rerun records exact, diagnostics equal.
+   NOTE J.1 already discloses the label and the --cells limitation; it does not say the round-1 manifest branch is
+   dead, nor that the failure message misattributes the cause.
+   Fix: fixes.json H-CELLID (fall back to the cell dir of the manifest's config_path). Validated on every real run:
+   74/74 suite runs get their registry cell id, 36/36 harcot runs unchanged (t_fix_cellid_npz.out); with it
+   `--cells c011` selects c011-22e905af and reproduces it EXACT at 2 threads (t_fixed.out).
+
+7. MINOR -- `_run_dataset_npz` trusts a lone NPZ without checking the manifest (round-1 fix incomplete)
+   Location: harness.py:811-823 (`if len(npz) <= 1: return npz[0] ...`).
+   Behaviour: the manifest's dataset id is consulted only when a run dir holds two or more NPZs. A run dir holding only
+   a NEIGHBOUR's NPZ (the port race leaves datasets in whichever run's data service answered) is compared against the
+   wrong data and reported as a harness/service mismatch.
+   Evidence: t_parity.py P5 -- a copy of the L1 aapl 2015-2022 lb8 run whose data/ holds only the lb16 NPZ:
+       DIFF max|d|=4.965e-02 diag=! ... parity: 1 cell(s) compared, 1 mismatch(es)   (exit 1)
+   No such run in the study: scan_run_npz_ownership.out = 68 own-single, 2 multi (both picked right), 4 none,
+   0 foreign-single. NOTE B.5's "`parity` picks a run's own NPZ" holds for the two-NPZ case the fix was written for,
+   not for a lone foreign NPZ; the failure is loud (a DIFF), not a false pass.
+   Fix: fixes.json H-NPZ (the manifest decides whenever it names a dataset). Validated: every real pick unchanged
+   (74 suite runs, 36 harcot); P5 becomes a named skip (t_fix_cellid_npz.out, t_fixed.out).
+
+8. MINOR -- parity skips runs silently
+   Location: harness.py:903-904, :924.
+   Behaviour: a run without a crossval response or its own NPZ is skipped with no output; the summary counts only
+   compared cells. C3 parity therefore reads "11 cell(s) compared" with no word about c001; the first C1 run reads
+   "0 cell(s) compared" without naming its 5 candidate runs.
+   Fix: fixes.json H-PARITY-SKIPS + H-PARITY-SUMMARY. Validated: the first C1 run now names all 5 skips with their
+   reasons (2 "no NPZ of its own", 3 "no crossval response") (t_fixed.out).
+
+9. MINOR -- the sweep's foreign-resume refusal (lane C #2) has two holes
+   Location: harness.py:994-1010.
+   (a) `--repeat` bypasses it: the check sits under `if os.path.exists(args.out) and not args.repeat`.
+       Evidence: t_sweep_foreign.py T5 -- a file holding one record with harness sha ffff... ; `sweep --repeat` ->
+       exit 0, the file now holds shas ['ffffffff', '28b8f6a3'] for one task id. The readers then disagree on which copy
+       counts: analyze's resolve_by_grid keeps the FIRST (printed the forged marker cv_r2 +123.0000), select keeps the
+       LAST (and reports 1 duplicate conflict), compare_results keeps the LAST and reports "differ 0" (finding 10).
+   (b) only the harness file's sha is compared, not what else decides a number: a resume at another BLAS thread count
+       (or under changed model / app sources) is accepted. Evidence: t_sweep_threads.py -- first task at
+       --blas-threads 1, resume at 2 adding a task -> exit 0, file holds blas_threads ['1', '2']. NOTE B.1 says thread
+       count moves a GCV fold r2 by up to 6.9e-13; I reproduced 6.88e-13 for C3 c011 (1 vs 2 threads,
+       t_parity_c3_c011.out).
+   Also seen (NIT): `--dry-run` into a foreign file is refused (exit 2) instead of printing the plan (T3b); a file
+   whose last line was cut by a killed sweep makes every resume crash with JSONDecodeError and exit 1, the code the
+   docstring reserves for "parity mismatch or a task error" (T8); README section 3 calls sweeps "resume-safe".
+   What works: own resume (exit 0, 0 tasks), foreign sha refused (exit 2), a record without fingerprint refused, a
+   foreign ERROR record not counted (task re-runs) (t_sweep_foreign.out).
+   Fix: fixes.json H-RESUME-KEY-DEF, H-RESUME-CHECK, H-RESUME-FP-ONCE (key = harness sha, source-tree hash, BLAS
+   threads; checked under --repeat too). Validated: foreign sha, --repeat-into-foreign and a thread change are all
+   refused (exit 2); own resume and a same-environment new task run (t_fixed.out).
+   NOTE: ANY harness edit (this one or 6/7/8/11) makes the committed harness an 11th version. NOTE B.5 ("The
+   committed harness is a tenth version, 28b8f6a3"), README and validation/rerun_late_evidence.txt name 28b8f6a3; they
+   would need updating, and a resume into a file written by 28b8f6a3 would then (correctly) be refused.
+
+10. MINOR -- compare_results.py compares one copy per task id and crashes on error records
+   Location: util/ad-hoc/2026-12-02_lmu_equities_compare_results.py:30 (dict keyed by task_id), :43.
+   Evidence (t_compare_results.py / .out), fixtures cut from results/g10_posthoc_dev.jsonl.gz:
+   - committed file holding task 0 twice, a WRONG copy (cv_r2 999) then the right one: "committed 3 ... differ 0",
+     exit 0 (4 records read as 3);
+   - fresh file holding an error record: KeyError: 'result' traceback (exit 1, but no report);
+   - fresh file with an extra task: ignored, exit 0.
+   The committed S1, g03 and g06 files hold 12, 24 and 8 duplicated task ids (configurations shared by two blocks of
+   one sweep); every pair is equal (results_duplicates.out), so no committed comparison was affected. README section 3
+   recommends the script for any results file.
+   Fix: fixes.json CMP-LOAD-ALL-COPIES + CMP-MAIN. Validated: wrong copy -> differ 1 exit 1; error record -> differ 1,
+   no traceback; extra task reported; committed S1 "1140 task(s) in 1152 record(s) ... differ 0" (t_fixed.out).
+
+11. MINOR -- the fingerprint runs `git status` in another repository, which can take that repo's index.lock
+   Location: harness.py:152 (`_git_head`, called by code_fingerprint for every sweep / parity / holdout /
+   holdout-parity); util/ad-hoc/2026-12-01_lmu_equities_environment.py:80 (juniper-ml, juniper-harcot, juniper-data,
+   juniper-recurrence and every editable checkout).
+   Behaviour: a plain `git status` refreshes the index and writes it back under index.lock; git-status(1)
+   ("BACKGROUND REFRESH") tells background callers to use `git --no-optional-locks status`. With several sessions
+   working in juniper-recurrence, a harness run can make one of their commits fail on index.lock. NOT reproduced here
+   (that would be a git write into another repository); stated from git's documentation. I confirmed the flag works on
+   this host's git 2.53.0 (read-only, this worktree). Also NIT: the harness's "dirty" counts untracked files,
+   environment.py's "dirty_tracked" does not -- two meanings of "dirty" in one provenance record set.
+   Fix: fixes.json H-GIT-NO-LOCKS, ENV-GIT-NO-LOCKS.
+
+12. MINOR -- service_tables' duplicate summary reads a fold-count mismatch as agreement
+   Location: service_tables.py:126.
+   Behaviour: round 1 made `_fold_diff` return None on unequal fold counts (good), but the stdout summary maps None to 0:
+   a pair that was NOT compared prints "0 exact, max |fold r2 diff| 0.00e+00". For L1 the stdout IS the committed
+   service/l1_service_tables.md (README section 7), so a future mismatch would publish as near-agreement. (The
+   harness-comparison line does print "N with unequal fold counts".) Evidence: the fixture's harcot cell has 4 folds,
+   the service cell 5 -> "1 duplicate service measurement(s): 0 exact, max |fold r2 diff| 0.00e+00"; JSON shows
+   fold_counts_equal false (fx_service_tables/run.out).
+   Fix: fixes.json ST-DUP-SUMMARY (an extra WARNING line only when there is a mismatch, so l1_service_tables.md stays
+   byte-identical -- validated in t_fixed.out).
+
+13. MINOR -- K17 of the corrections check crashes on the None that round 1's service_tables now writes
+   Location: K-CHECK lines 508, 512, 515.
+   Evidence: t_k17_none.py loads the committed check and redirects only its service-table reads to a copy where one
+   c3 harness_comparison row has max_abs_fold_r2_diff null: "TypeError: '>' not supported between instances of
+   'float' and 'NoneType'". Latent (no null in the committed tables).
+   Fix: fixes.json K17-NONE-WORST + K17-NONE-DUPS. Validated: the fixed check's full output is still byte-identical to
+   validation/corrections_check_round1.txt, and the null row no longer crashes (t_fixed.out).
+
+14. MINOR -- committed lane scripts are pinned to the original worktree; the 141-record recompute records no sha
+   Location: reports/.../validation/validation-laneC/hload.py:7 (ROOT = .../worktrees/mossy-swimming-beaver) and the
+   `sys.path.insert(0, ".../mossy-swimming-beaver/tmp/validation-laneC")` in all 13 lane C t*.py; lane A vlib.py:9 and
+   b2_dup.py, svc_extract.py, svc_ports.py, svc_vs_harness.py; lane D repro_tables.bash:4.
+   Behaviour: NOTE B.1 cites lane C's t02_fastpath.py, t03_proto_identity.py and t13_panel_guards.py, and B.5 the
+   141-record recompute (t07 via hload). Re-run from the committed evidence they load the harness and the reports of
+   whatever sits at that worktree path; after `git worktree remove` they fail. Today that worktree's harness is the same
+   file (sha256 28b8f6a3, mtime 20:33:23 local, before the recompute output's 20:36:53), so the recompute is consistent
+   with the committed harness -- but validation/recompute_141_after_round1_fixes.txt itself records only the RECORDS'
+   versions, not the recomputing harness's sha, so "Recomputed again with the committed harness" is not provable from
+   the file. Also: B.5 says the sample covered "every results file"; its file list (t07 and the output) omits
+   g07_holdout_dev.jsonl.gz (and the later g10 files, covered by the late re-run).
+   Fix: fixes.json HLOAD-ROOT (ROOT from the file's own location; the t*.py sys.path inserts then fall through to
+   their own directory once the old worktree is gone). Lane A/D scripts: same pattern, not included.
+
+15. NIT -- README: "records equal holdout_parity_native.jsonl" is no longer true
+   Location: README:132. Round 1 added a fingerprint to holdout-parity records; the committed records predate it.
+   Evidence: t_parity.out H1 -- c003 at native threads: EXACT (predictions, diagnostics, train metrics); "record equal
+   to the committed one: False; keys only in the new record: ['fingerprint']; equal after dropping 'fingerprint': True".
+   Fix: fixes.json README-HOLDOUT-FP.
+
+16. NIT -- README: the g10 results were not written by `gzip -n -9`; their line counts are missing
+   Location: README:17; results/jsonl_sha256_before_gzip.txt.
+   Evidence (t_gzip_results.out): seven files re-gzip byte-identically with `gzip -n -9`; g10_posthoc_dev/confirm do
+   not, have XFL 0, and re-gzip byte-identically with `gzip -n` (level 6). Their uncompressed sha256 match the list;
+   the list carries line counts only for the first seven.
+   Fix: fixes.json README-GZIP.
+
+17. NIT -- the A12 correction ("about 1e-15" vs 6.9e-13) missed three places
+   - util/experiments/suites/lmu-equities/c3-confirmation-2019-2026.yaml:27: "results move by ULPs (about 1e-15), not
+     more" -- the suite holds four linear/gcv cells, and c011 moves by 6.88e-13 between 1 and 2 threads (reproduced,
+     t_parity_c3_c011.out); the same comment's previous sentence quotes 6.9e-13. (L1's and C0's identical sentence is
+     fine: rff only.)
+   - util/ad-hoc/2026-12-01_lmu_equities_environment.py:141 hard-codes "across counts about 1e-15", so the committed
+     environment.json says it too.
+   - c0-confirmation-mint.yaml:33 "Its 8 cells" -- the suite has 9 runs (base cell c000 + 8 includes; K16: runs 9).
+   Fix: fixes.json C3-ULP-COMMENT, ENV-NOTE-1E-15, C0-NINE-CELLS (dry runs give identical cell ids with the fixed
+   suites, t_fixed.out). environment.json needs regenerating after ENV-NOTE-1E-15.
+
+18. NIT -- service_tables' stdout table shows one of three models per C1 / C3 cell, unlabelled
+   Location: service_tables.py:119-125. `cells = {lookback: r}` keeps the last row per (universe, window, look-back):
+   for C1 / C3 that is the linear/gcv cell (e.g. C3 megacap5 lb32 "-0.0650" = c002 linear/gcv). Only the JSON is
+   committed for C1 / C3, so nothing published is wrong.
+   Fix: fixes.json ST-TABLE-PER-MODEL (one row per model when a suite has several; L1's md stays byte-identical --
+   validated, and the C3 table then shows all three rows per universe, t_fixed.out).
+
+19. NIT -- README recipe: append-mode outputs
+   parity, holdout-parity, holdout, dm-lags and fast-check open --out in append mode (sweep resumes): running a README
+   command a second time into the same tmp/ file makes a false difference. Only rerun_late_evidence.bash deletes its
+   outputs first. Fix: fixes.json README-APPEND.
+
+20. NIT -- results/g10_posthoc_dev.jsonl.gz is two-thirds look-backs outside D
+   The g10 grid names no datasets, so the "dev" sweep ran over all 36 entries of datasets.json: 108 records = 3 rows x
+   36 datasets, of which 72 (look-backs 8, 16, 128, 256) are not development datasets. K11 filters to the 12 D datasets,
+   so NOTE's g10 numbers are right; an analyze.py table over the file would average 36. No fix proposed (changing the
+   grid would change provenance); a README line would do.
+
+21. NIT -- smaller code notes, no fix proposed
+   - registry: a run dir holding NPZs under both binaries/data/ and data/ drops the data/ ones silently
+     (`_run_npz` uses one directory or the other; t_registry.out R4); `--exclude` of everything found writes {} and
+     exits 0 (R6). No such layout in the study.
+   - plots.py `--clip` help says the clipped points are "(marked)"; nothing marks them (pre-round-1).
+   - Outside my lane, for lane a/d: the C1 suite comment says cells "launched in the same second were all given data
+     port 8110", but K16 shows data-port sharing between runs launched 18 s apart (c008 at 01:36:27 with c006/c007,
+     launched 01:36:09, alive to 01:36:53); all 12 runs got 8110. The "same-second race" framing (G.3, the C1 comment)
+     is narrower than the evidence.
+   - util/ad-hoc/2026-12-02_lmu_equities_landing_snapshot.py appeared at 03:57 local during this round (another
+     session); the CodeQL prescreen covered it (0 alerts); not reviewed.
+
+------------------------------------------------------------------------------------------------------------------
+Tried and failed to break (all run, outputs in this directory)
+- Gates: `python3 -m unittest tests/test_experiment_suite_yamls.py` 26 OK; run_suite --dry-run on the four suites:
+  36 / 9 / 12 / 12 cells, exit 0, no suite dir created (dryrun_*.txt); CodeQL prescreen: "0 predicted alert(s) in 12
+  file(s)" (12 = the 2026-12-01_* and 2026-12-02_* .py files, landing_snapshot included); G-TMP on the 20 study files:
+  PASS; the pinned yamllint 1.35.1 on the 3 base configs + 4 suites: clean.
+- Cell-id mapping (service/cell_id_mapping_base_move.json): all 69 new ids and overrides = run_suite's own expansion;
+  old ids = the archived registries (both C1 runs); materialising every cell and diffing with all 81 archived run
+  configs: only experiment.name differs (t_cell_mapping.out). H.1's claim holds.
+- registry: two datasets in one run dir paired by stem (R1); NPZ in binaries/data + meta in data (R3); nothing found
+  -> exit 1, existing --out untouched (R2, R5); README's three registrations byte-identical to datasets.json and
+  datasets_confirmation.json; registering L1 before harcot changes 12 paths only (t_registry.out).
+- parity: two NPZs, manifest names the right one -> EXACT (P3); nothing to compare -> exit 1 (P1); harcot c003, c009
+  native EXACT and equal to parity_blas_native.jsonl's records; C1-rerun linear/gcv run 11f4 native EXACT = its
+  committed record; C3 c011 EXACT at 2 threads, 6.88e-13 at 1 (B.1 / G.3 reproduced).
+- holdout-parity: c003 native EXACT (predictions, diagnostics, train metrics); nothing compared -> exit 1.
+- sweep: own resume, foreign-sha refusal, missing-fingerprint refusal, foreign error record not counted.
+- null: the README's three null commands byte-identical (null_reference_dev, _ticker_dev, _ticker_confirm); null from
+  the rehomed registry byte-identical (t_null.out, t_rehome.out).
+- rehome: both registries from a `tar -xzmf` extraction; one NPZ missing + one byte-altered -> exit 1 naming both,
+  nothing written; an entry the manifest lacks -> exit 1; suite mode on all five archives; a removed run dir -> exit
+  1 naming it; an empty registry -> exit 1; service tables built from the rehomed archives are content-identical to
+  the committed ones (t_rehome.out).
+- service tables regenerated from the live suites: L1, C3 and C1 JSON byte-identical, L1 md byte-identical.
+- figures: all four PNGs byte-identical; all 261 points drawn in the S2 figure (two-knob rows) equal an independent
+  per-configuration mean over each universe's 4 datasets (t_plots_points.out).
+- analyze: the seven tables byte-identical; select --top 12 byte-identical (sha256 fb8ae144...d3cf31); the g06 grid
+  emitted from a scratch root with relative inputs byte-identical (eed0c0a0...91db1c) (t_tables_select.out).
+- probes: the four README probe outputs byte-identical (t_probes.out).
+- K-CHECK: byte-identical output in 6.6 s; K16's coverage is complete (every archived run has ports.json and
+  teardown.json, k16_teardown_coverage.out).
+- archive: the docstring's GNU tar loop reproduces all five committed cells.tar.gz byte-for-byte; the equities cache
+  has no dot-files, so the binary archive's 60 cache members are complete.
+- environment.py (git disabled): every non-git field equals the committed environment.json.
+- results gzip: uncompressed sha256 of all nine results files equal jsonl_sha256_before_gzip.txt.
+- No NaN / Infinity token in any committed results or parity file (dict-equality comparisons are safe on this data).
+- Fixes: all 28 entries of fixes.json apply to copies (tmp/validation-r2-b/fixed/), compile / bash -n / parse, and
+  change no committed output they touch (t_fixed.out).
+
+Slips against the hard rules: none that I know of. Writes: only tmp/validation-r2-b/ (121 MB, of which 31 MB is the
+extracted binary archive under archive/ and 28 MB copies of it under fx_rehome/ -- third-party price data, gitignored
+tmp/; keep or delete per the retention rule). Git: only read-only commands in this worktree (`git --no-optional-locks
+status`, `git status --porcelain --untracked-files=no`); every harness / environment.py run had git disabled. Outside
+this worktree I only READ: the live run root and suite dirs, the harcot store, the binary archive, and (sha256 + ls)
+the original worktree mossy-swimming-beaver's harness and recompute output (finding 14). No services, no processes
+killed, no environment printed, no network.

@@ -1,0 +1,20 @@
+[suite] c000-7850b548: submitted ({})
+[suite] c001-9d825201: submitted ({"crossval.enabled": false, "dataset.params.lookback": 32, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "outputs.save_model": false, "predict.enabled": false})
+[suite] c002-5119022c: submitted ({"crossval.enabled": false, "dataset.params.lookback": 64, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "outputs.save_model": false, "predict.enabled": false})
+[suite] c003-b0415d58: submitted ({"crossval.enabled": false, "dataset.params.lookback": 32, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "outputs.save_model": false, "predict.enabled": false})
+[suite] c004-232e6cc8: submitted ({"crossval.enabled": false, "dataset.params.lookback": 64, "dataset.params.symbols": ["WMT", "CSCO", "MRK", "HON", "PEP"], "outputs.save_model": false, "predict.enabled": false})
+[suite] c005-003a754d: submitted ({"crossval.enabled": false, "dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "outputs.save_model": false, "predict.enabled": false})
+[suite] c006-577b91ee: submitted ({"crossval.enabled": false, "dataset.params.lookback": 64, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "outputs.save_model": false, "predict.enabled": false})
+[suite] c007-5c9a4de6: submitted ({"crossval.enabled": false, "dataset.params.lookback": 32, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"], "outputs.save_model": false, "predict.enabled": false})
+[suite] c008-6cc7a564: submitted ({"crossval.enabled": false, "dataset.params.lookback": 64, "dataset.params.symbols": ["JPM", "XOM", "JNJ", "PG", "CAT"], "outputs.save_model": false, "predict.enabled": false})
+[suite] c000-7850b548: succeeded
+[suite] c001-9d825201: succeeded
+[suite] c003-b0415d58: succeeded
+[suite] c002-5119022c: succeeded
+[suite] c005-003a754d: succeeded
+[suite] c004-232e6cc8: succeeded
+[suite] c007-5c9a4de6: succeeded
+[suite] c006-577b91ee: succeeded
+[suite] c008-6cc7a564: succeeded
+[suite] wrote /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c0-confirmation-mint-20261202T004245Z/aggregate.csv + REPORT.md
+run_suite exit 0

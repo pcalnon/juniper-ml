@@ -1,0 +1,11 @@
+{
+  "description": "fast-path vs slow-path identity check: service configs and every prototype switch, on one single-ticker and one five-ticker pool",
+  "datasets": ["aapl_2015-2022_lb64", "megacap5_2015-2022_lb32"],
+  "blocks": [
+    {"name": "service", "base": {"d": 16, "theta": null, "rff_features": 256, "rff_gamma": "median"}, "axes": {"readout": ["rff"], "ridge": [1.0, "gcv"]}},
+    {"name": "service-linear", "base": {"d": 16, "theta": null, "readout": "linear"}, "axes": {"ridge": ["gcv", 10.0]}},
+    {"name": "service-fixed-theta", "base": {"d": 8, "theta": 30.0, "readout": "rff", "ridge": 1.0, "rff_features": 128, "rff_gamma": 0.05}},
+    {"name": "proto", "base": {"d": 16, "theta": null, "readout": "rff", "ridge": 1.0, "rff_features": 256, "rff_gamma": "median"},
+     "axes": {"proto": [{"gamma_scale": 1.0}, {"gamma_scale": 0.5}, {"alignment": "current"}, {"theta_multipliers": [0.25, 1.0]}, {"features": "logrel"}, {"features": "returns", "alignment": "current"}, {"target": "abs"}]}}
+  ]
+}

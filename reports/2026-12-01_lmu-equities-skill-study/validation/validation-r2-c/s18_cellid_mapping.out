@@ -1,0 +1,12 @@
+mapping suites: {'l1-lookback-datasets': 36, 'c0-confirmation-mint': 9, 'c1-confirmation-2015-2022': 12, 'c3-confirmation-2019-2026': 12} total 69 distinct old ids 69
+lmu-equities-l1-lookback-datasets-20261202T003343Z: archived cells 36, today 36, overrides equal by index True, mapping old->new == today's ids True, ids changed 36
+   configs compared 36; differing in more than experiment.name: 0 []
+lmu-equities-c0-confirmation-mint-20261202T004245Z: archived cells 9, today 9, overrides equal by index True, mapping old->new == today's ids True, ids changed 9
+   configs compared 9; differing in more than experiment.name: 0 []
+lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: archived cells 12, today 12, overrides equal by index True, mapping old->new == today's ids True, ids changed 12
+   configs compared 12; differing in more than experiment.name: 0 []
+lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: archived cells 12, today 12, overrides equal by index True, mapping old->new == today's ids True, ids changed 12
+   configs compared 12; differing in more than experiment.name: 0 []
+lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: archived cells 12, today 12, overrides equal by index True, mapping old->new == today's ids True, ids changed 12
+   configs compared 12; differing in more than experiment.name: 0 []
+distinct archived cell ids over the five suites: 69

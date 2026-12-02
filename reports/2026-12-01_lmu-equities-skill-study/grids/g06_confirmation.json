@@ -1,0 +1,69 @@
+{
+ "description": "C: the A.6 selection, frozen from reports/2026-12-01_lmu-equities-skill-study/results/s1_ofat.jsonl, reports/2026-12-01_lmu-equities-skill-study/results/g02_prototypes.jsonl, reports/2026-12-01_lmu-equities-skill-study/results/g04_std_guard_abstain.jsonl, reports/2026-12-01_lmu-equities-skill-study/results/g05_clamp.jsonl",
+ "datasets": [
+  "c1_2015-2022_lb32",
+  "c1_2015-2022_lb64",
+  "c2_2015-2022_lb32",
+  "c2_2015-2022_lb64",
+  "megacap5_2019-2026_lb32",
+  "megacap5_2019-2026_lb64",
+  "sector5_2019-2026_lb32",
+  "sector5_2019-2026_lb64"
+ ],
+ "blocks": [
+  {
+   "name": "a-best-service",
+   "base": {
+    "readout": "rff",
+    "ridge": 100000.0,
+    "d": 16,
+    "rff_features": 256,
+    "rff_gamma": "median"
+   }
+  },
+  {
+   "name": "b-best-overall",
+   "base": {
+    "readout": "rff",
+    "ridge": 100000.0,
+    "d": 16,
+    "rff_features": 256,
+    "rff_gamma": "median"
+   }
+  },
+  {
+   "name": "c-baseline",
+   "base": {
+    "readout": "rff",
+    "ridge": 1.0,
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "d": 16,
+    "theta": null
+   }
+  },
+  {
+   "name": "d-linear-gcv",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 16,
+    "theta": null
+   }
+  },
+  {
+   "name": "posctl-vol",
+   "base": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 16,
+    "theta": null,
+    "proto": {
+     "target": "abs",
+     "features": "ret_range",
+     "alignment": "current"
+    }
+   }
+  }
+ ]
+}

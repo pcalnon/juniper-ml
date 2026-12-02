@@ -1,0 +1,18 @@
+{
+  "description": "S4b: the training-range clamp (clamp: every standardised input column held to its training-fold range at predict) on the axes where S4's const_guard / null_abstain did not remove the blow-ups (GCV under covariate shift, mechanism 2), alone and combined, plus the volatility control to check the clamp does not remove real skill; 12 development datasets",
+  "datasets": ["aapl_2015-2022_lb32", "aapl_2015-2022_lb64", "aapl_2017-2024_lb32", "aapl_2017-2024_lb64", "megacap5_2015-2022_lb32", "megacap5_2015-2022_lb64", "megacap5_2017-2024_lb32", "megacap5_2017-2024_lb64", "sector5_2015-2022_lb32", "sector5_2015-2022_lb64", "sector5_2017-2024_lb32", "sector5_2017-2024_lb64"],
+  "blocks": [
+    {"name": "clamp-d-linear-gcv", "base": {"readout": "linear", "ridge": "gcv", "theta": null},
+     "axes": {"d": [1, 2, 3, 4, 6, 8, 12, 16, 24, 32], "proto": [{"clamp": true}, {"clamp": true, "const_guard": 1e-8, "null_abstain": true}]}},
+    {"name": "clamp-theta-linear-gcv", "base": {"readout": "linear", "ridge": "gcv", "d": 16},
+     "axes": {"theta": [5.0, 10.0, 21.0, 42.0, 63.0, 91.0, 126.0, 182.0, 273.0, 365.0], "proto": [{"clamp": true}, {"clamp": true, "const_guard": 1e-8, "null_abstain": true}]}},
+    {"name": "clamp-linear-fixed", "base": {"readout": "linear", "d": 16, "theta": null, "proto": {"clamp": true}},
+     "axes": {"ridge": [0.0, 1.0, 10.0, 100.0, 1000.0, 10000.0]}},
+    {"name": "clamp-features-linear-gcv", "base": {"readout": "linear", "ridge": "gcv", "d": 16, "theta": null},
+     "axes": {"proto": [{"clamp": true, "const_guard": 1e-8, "null_abstain": true, "features": "logrel"}, {"clamp": true, "const_guard": 1e-8, "null_abstain": true, "features": "returns", "alignment": "current"}, {"clamp": true, "const_guard": 1e-8, "null_abstain": true, "alignment": "current"}, {"clamp": true, "const_guard": 1e-8, "null_abstain": true, "theta_multipliers": [0.1, 0.33, 1.0]}]}},
+    {"name": "clamp-rff", "base": {"readout": "rff", "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null},
+     "axes": {"ridge": [1.0, "gcv"], "proto": [{"clamp": true}]}},
+    {"name": "clamp-vol", "base": {"readout": "linear", "ridge": "gcv", "d": 16, "theta": null, "proto": {"target": "abs"}},
+     "axes": {"proto.features": ["raw", "absret_range"], "proto.alignment": ["previous", "current"], "proto.clamp": [true]}}
+  ]
+}

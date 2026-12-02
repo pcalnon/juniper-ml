@@ -1,0 +1,6 @@
+IDENTICAL max|dp|=0.00e+00 cv_r2=-0.0211928 megacap5_2015-2022_lb32 {"d": 16, "proto": {"const_guard": 1e-08, "null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": null}
+IDENTICAL max|dp|=0.00e+00 cv_r2=-0.00440127 megacap5_2015-2022_lb32 {"d": 2, "proto": {"clamp": true}, "readout": "linear", "ridge": "gcv", "theta": null}
+IDENTICAL max|dp|=0.00e+00 cv_r2=-0.415735 megacap5_2015-2022_lb32 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+IDENTICAL max|dp|=0.00e+00 cv_r2=-0.00701026 megacap5_2015-2022_lb32 {"d": 16, "proto": {"const_guard": 1e-08, "null_abstain": true}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null}
+IDENTICAL max|dp|=0.00e+00 cv_r2=-0.0396222 megacap5_2015-2022_lb32 {"d": 16, "proto": {"clamp": true, "const_guard": 1e-08, "null_abstain": true, "theta_multipliers": [0.1, 0.33, 1.0]}, "readout": "linear", "ridge": "gcv", "theta": null}
+IDENTICAL max|dp|=0.00e+00 cv_r2=+0.131248 megacap5_2015-2022_lb32 {"d": 16, "proto": {"alignment": "current", "features": "ret_range", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": null}

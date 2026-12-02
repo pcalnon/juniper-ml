@@ -1,0 +1,8 @@
+1116 task(s) to run (0 already done) with 14 worker(s)
+[200/1116] aapl_2017-2024_lb32 cv_r2=-0.52153 r2os=-0.68675 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 126.0}
+[400/1116] megacap5_2015-2022_lb32 cv_r2=-0.02588 r2os=-0.02086 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 365.0}
+[600/1116] megacap5_2017-2024_lb32 cv_r2=-0.14853 r2os=-0.13318 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 63.0}
+[800/1116] sector5_2015-2022_lb32 cv_r2=-0.26709 r2os=-0.11716 {"d": 2, "proto": {"const_guard": 1e-08, "null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": null}
+[1000/1116] sector5_2017-2024_lb32 cv_r2=-0.05318 r2os=-0.04299 {"d": 4, "proto": {"null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": null}
+[1116/1116] sector5_2017-2024_lb64 cv_r2=-0.07403 r2os=-0.05879 {"d": 32, "proto": {"const_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": null}
+sweep: 0 error(s)

@@ -1,0 +1,54 @@
+records 48 blocks in tags ['a-best-service', 'c-baseline', 'd-linear-gcv', 'posctl-vol']
+checksums match registry: True
+== a-best-service: test r2 [-0.00290, -0.00000] r2os [-0.000034, +0.000030] dm [-2.148, +0.530] skill=0/12
+      aapl_2015-2022_lb32: test_r2=-0.002900 r2os=+0.000021 dm=+0.385 n_test=176 n_train=1378 n_dates=176  <-- no skill
+      aapl_2015-2022_lb64: test_r2=-0.002682 r2os=+0.000013 dm=+0.372 n_test=176 n_train=1346 n_dates=176  <-- no skill
+      aapl_2017-2024_lb32: test_r2=-0.000649 r2os=+0.000000 dm=+0.008 n_test=176 n_train=1375 n_dates=176  <-- no skill
+      aapl_2017-2024_lb64: test_r2=-0.000541 r2os=+0.000014 dm=+0.530 n_test=176 n_train=1343 n_dates=176  <-- no skill
+      megacap5_2015-2022_lb32: test_r2=-0.000463 r2os=-0.000034 dm=-0.448 n_test=880 n_train=6890 n_dates=176  <-- no skill
+      megacap5_2015-2022_lb64: test_r2=-0.000350 r2os=-0.000014 dm=-0.297 n_test=880 n_train=6730 n_dates=176  <-- no skill
+      megacap5_2017-2024_lb32: test_r2=-0.002068 r2os=-0.000006 dm=-0.489 n_test=880 n_train=6875 n_dates=176  <-- no skill
+      megacap5_2017-2024_lb64: test_r2=-0.002041 r2os=-0.000022 dm=-2.148 n_test=880 n_train=6715 n_dates=176  <-- no skill
+      sector5_2015-2022_lb32: test_r2=-0.000030 r2os=+0.000023 dm=+0.188 n_test=880 n_train=6890 n_dates=176  <-- no skill
+      sector5_2015-2022_lb64: test_r2=-0.000000 r2os=+0.000030 dm=+0.191 n_test=880 n_train=6730 n_dates=176  <-- no skill
+      sector5_2017-2024_lb32: test_r2=-0.000020 r2os=-0.000016 dm=-0.208 n_test=880 n_train=6875 n_dates=176  <-- no skill
+      sector5_2017-2024_lb64: test_r2=-0.000017 r2os=-0.000016 dm=-0.187 n_test=880 n_train=6715 n_dates=176  <-- no skill
+== c-baseline: test r2 [-0.91720, -0.06303] r2os [-0.911620, -0.060839] dm [-6.877, -2.244] skill=0/12
+      aapl_2015-2022_lb32: test_r2=-0.917203 r2os=-0.911620 dm=-5.753 n_test=176 n_train=1378 n_dates=176  <-- no skill
+      aapl_2015-2022_lb64: test_r2=-0.476672 r2os=-0.472704 dm=-4.843 n_test=176 n_train=1346 n_dates=176  <-- no skill
+      aapl_2017-2024_lb32: test_r2=-0.181922 r2os=-0.181156 dm=-2.244 n_test=176 n_train=1375 n_dates=176  <-- no skill
+      aapl_2017-2024_lb64: test_r2=-0.173929 r2os=-0.173278 dm=-3.024 n_test=176 n_train=1343 n_dates=176  <-- no skill
+      megacap5_2015-2022_lb32: test_r2=-0.201035 r2os=-0.200520 dm=-6.111 n_test=880 n_train=6890 n_dates=176  <-- no skill
+      megacap5_2015-2022_lb64: test_r2=-0.192146 r2os=-0.191745 dm=-6.877 n_test=880 n_train=6730 n_dates=176  <-- no skill
+      megacap5_2017-2024_lb32: test_r2=-0.063027 r2os=-0.060839 dm=-3.303 n_test=880 n_train=6875 n_dates=176  <-- no skill
+      megacap5_2017-2024_lb64: test_r2=-0.063196 r2os=-0.061054 dm=-4.549 n_test=880 n_train=6715 n_dates=176  <-- no skill
+      sector5_2015-2022_lb32: test_r2=-0.074609 r2os=-0.074551 dm=-3.036 n_test=880 n_train=6890 n_dates=176  <-- no skill
+      sector5_2015-2022_lb64: test_r2=-0.096710 r2os=-0.096677 dm=-3.398 n_test=880 n_train=6730 n_dates=176  <-- no skill
+      sector5_2017-2024_lb32: test_r2=-0.157164 r2os=-0.157160 dm=-4.662 n_test=880 n_train=6875 n_dates=176  <-- no skill
+      sector5_2017-2024_lb64: test_r2=-0.115808 r2os=-0.115807 dm=-4.605 n_test=880 n_train=6715 n_dates=176  <-- no skill
+== d-linear-gcv: test r2 [-1.60924, -0.02554] r2os [-1.601636, -0.023475] dm [-7.959, -1.693] skill=0/12
+      aapl_2015-2022_lb32: test_r2=-1.609235 r2os=-1.601636 dm=-7.959 n_test=176 n_train=1378 n_dates=176  <-- no skill
+      aapl_2015-2022_lb64: test_r2=-0.718388 r2os=-0.713770 dm=-4.812 n_test=176 n_train=1346 n_dates=176  <-- no skill
+      aapl_2017-2024_lb32: test_r2=-0.203165 r2os=-0.202384 dm=-2.780 n_test=176 n_train=1375 n_dates=176  <-- no skill
+      aapl_2017-2024_lb64: test_r2=-0.060560 r2os=-0.059972 dm=-1.693 n_test=176 n_train=1343 n_dates=176  <-- no skill
+      megacap5_2015-2022_lb32: test_r2=-0.068781 r2os=-0.068323 dm=-3.320 n_test=880 n_train=6890 n_dates=176  <-- no skill
+      megacap5_2015-2022_lb64: test_r2=-0.084027 r2os=-0.083662 dm=-4.150 n_test=880 n_train=6730 n_dates=176  <-- no skill
+      megacap5_2017-2024_lb32: test_r2=-0.040090 r2os=-0.037949 dm=-3.298 n_test=880 n_train=6875 n_dates=176  <-- no skill
+      megacap5_2017-2024_lb64: test_r2=-0.025540 r2os=-0.023475 dm=-2.553 n_test=880 n_train=6715 n_dates=176  <-- no skill
+      sector5_2015-2022_lb32: test_r2=-0.156865 r2os=-0.156803 dm=-5.298 n_test=880 n_train=6890 n_dates=176  <-- no skill
+      sector5_2015-2022_lb64: test_r2=-0.133749 r2os=-0.133715 dm=-4.369 n_test=880 n_train=6730 n_dates=176  <-- no skill
+      sector5_2017-2024_lb32: test_r2=-0.244044 r2os=-0.244040 dm=-5.265 n_test=880 n_train=6875 n_dates=176  <-- no skill
+      sector5_2017-2024_lb64: test_r2=-0.221967 r2os=-0.221966 dm=-4.914 n_test=880 n_train=6715 n_dates=176  <-- no skill
+== posctl-vol: test r2 [-0.10790, +0.12366] r2os [-0.028362, +0.221654] dm [-0.609, +4.710] skill=9/12
+      aapl_2015-2022_lb32: test_r2=-0.018216 r2os=+0.008565 dm=+0.167 n_test=176 n_train=1378 n_dates=176  <-- no skill
+      aapl_2015-2022_lb64: test_r2=-0.056436 r2os=-0.028362 dm=-0.609 n_test=176 n_train=1346 n_dates=176  <-- no skill
+      aapl_2017-2024_lb32: test_r2=-0.107898 r2os=+0.201951 dm=+2.833 n_test=176 n_train=1375 n_dates=176
+      aapl_2017-2024_lb64: test_r2=-0.106841 r2os=+0.221654 dm=+2.915 n_test=176 n_train=1343 n_dates=176
+      megacap5_2015-2022_lb32: test_r2=+0.123657 r2os=+0.129857 dm=+2.732 n_test=880 n_train=6890 n_dates=176
+      megacap5_2015-2022_lb64: test_r2=+0.109754 r2os=+0.116793 dm=+2.450 n_test=880 n_train=6730 n_dates=176
+      megacap5_2017-2024_lb32: test_r2=+0.026009 r2os=+0.042236 dm=+1.961 n_test=880 n_train=6875 n_dates=176  <-- no skill
+      megacap5_2017-2024_lb64: test_r2=+0.031874 r2os=+0.051333 dm=+2.316 n_test=880 n_train=6715 n_dates=176
+      sector5_2015-2022_lb32: test_r2=+0.063237 r2os=+0.066622 dm=+2.514 n_test=880 n_train=6890 n_dates=176
+      sector5_2015-2022_lb64: test_r2=+0.071913 r2os=+0.075742 dm=+3.005 n_test=880 n_train=6730 n_dates=176
+      sector5_2017-2024_lb32: test_r2=+0.047637 r2os=+0.102757 dm=+4.684 n_test=880 n_train=6875 n_dates=176
+      sector5_2017-2024_lb64: test_r2=+0.046889 r2os=+0.107740 dm=+4.710 n_test=880 n_train=6715 n_dates=176

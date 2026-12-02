@@ -1,0 +1,69 @@
+== types of ridge/theta in all records (int vs float would split configurations)
+{('ridge', 'float'): 1680, ('theta', 'NoneType'): 3084, ('ridge', 'str'): 2364, ('theta', 'float'): 960}
+
+== S1 (Part C header)
+grid points 99 distinct configurations 95
+  repeated x 3 in blocks ['rff-ridge', 'rff-features-r1', 'd-rff-r1'] {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0} {}
+  repeated x 2 in blocks ['rff-ridge', 'rff-features-r100'] {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100.0} {}
+  repeated x 2 in blocks ['linear-ridge', 'd-linear-gcv'] {"d": 16, "readout": "linear", "ridge": "gcv"} {}
+records 1152 ok 1152 not ok 0
+distinct task ids 1140 ran twice 12 identical (fold_r2, pooled, folds) 12 different pid 11
+distinct (canonical cfg, dataset) cells 1140 datasets 12 configs 95
+all S1 datasets are D: True
+S1 configs that are not service-supported (prototype keys): Counter({'{"gamma_scale": 1.0}': 2, '{"gamma_scale": 0.125}': 2, '{"gamma_scale": 4.0}': 2, '{"gamma_scale": 2.0}': 2, '{"gamma_scale": 0.5}': 2, '{"gamma_scale": 0.0625}': 2, '{"gamma_scale": 0.25}': 2})
+first 27 S1 records: readout/ridge Counter({('rff', 0.01): 12, ('rff', 0.1): 9, ('rff', 0.3): 6}) all cv_r2 < 0: True
+
+== C.1 over S1's distinct cells (return target)
+S1: cells 1140; cv_r2>0 0; dm_t>2 0; skill 0; R2>0 18; R2>0 & dm_t>0 18; max R2 +0.0015028; max dm_t overall +1.5956; max dm_t among R2>0 +1.5956; max R2 among R2>0 +0.0015028; cells with dm_t>0 18; dm_t>0 but R2<=0 0; dm_t None 0; R2 None 0
+    aapl_2015-2022_lb64 {"readout": "rff", "d": 16, "theta": null, "ridge": 100.0, "rff_gamma": "median", "rff_features": 16} R2 +0.001503 dm_t +0.855
+    aapl_2015-2022_lb64 {"readout": "rff", "d": 16, "theta": null, "ridge": 100.0, "rff_features": 256, "rff_gamma": "median", "proto": {"gamma_scale": 4.0}} R2 +0.001338 dm_t +0.922
+    megacap5_2017-2024_lb32 {"readout": "linear", "d": 16, "theta": null, "ridge": 100000.0} R2 +0.001253 dm_t +0.999
+    megacap5_2017-2024_lb32 {"readout": "linear", "d": 16, "theta": null, "ridge": 30000.0} R2 +0.000355 dm_t +0.135
+    megacap5_2017-2024_lb32 {"readout": "linear", "d": 16, "theta": null, "ridge": 1000000.0} R2 +0.000330 dm_t +1.596
+    megacap5_2017-2024_lb64 {"readout": "linear", "d": 16, "theta": null, "ridge": 1000000.0} R2 +0.000190 dm_t +0.947
+    aapl_2015-2022_lb64 {"readout": "rff", "d": 16, "theta": null, "ridge": 100.0, "rff_gamma": "median", "rff_features": 32} R2 +0.000148 dm_t +0.080
+    aapl_2015-2022_lb64 {"readout": "rff", "d": 16, "theta": null, "ridge": 100.0, "rff_gamma": "median", "rff_features": 64} R2 +0.000142 dm_t +0.065
+    sector5_2015-2022_lb32 {"readout": "rff", "d": 16, "theta": null, "ridge": 100.0, "rff_gamma": "median", "rff_features": 64} R2 +0.000129 dm_t +0.098
+    sector5_2017-2024_lb32 {"readout": "linear", "d": 16, "theta": null, "ridge": 100000.0} R2 +0.000076 dm_t +0.127
+    aapl_2015-2022_lb64 {"readout": "rff", "d": 16, "theta": null, "ridge": 100.0, "rff_features": 256, "rff_gamma": "median", "proto": {"gamma_scale": 2.0}} R2 +0.000047 dm_t +0.025
+    sector5_2017-2024_lb32 {"readout": "linear", "d": 16, "theta": null, "ridge": 1000000.0} R2 +0.000020 dm_t +0.201
+    sector5_2015-2022_lb32 {"readout": "linear", "d": 16, "theta": null, "ridge": 30000.0} R2 +0.000002 dm_t +0.001
+    aapl_2015-2022_lb64 {"readout": "rff", "d": 16, "theta": null, "rff_features": 256, "rff_gamma": "median", "ridge": 10000.0} R2 +0.000002 dm_t +0.015
+    aapl_2015-2022_lb64 {"readout": "rff", "d": 16, "theta": null, "rff_features": 256, "rff_gamma": "median", "ridge": 30000.0} R2 +0.000001 dm_t +0.031
+    aapl_2015-2022_lb32 {"readout": "rff", "d": 16, "theta": null, "rff_features": 256, "rff_gamma": "median", "ridge": 30000.0} R2 +0.000001 dm_t +0.020
+    aapl_2015-2022_lb32 {"readout": "rff", "d": 16, "theta": null, "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0} R2 +0.000000 dm_t +0.031
+    aapl_2015-2022_lb64 {"readout": "rff", "d": 16, "theta": null, "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0} R2 +0.000000 dm_t +0.037
+
+== Part D (g02)
+records 1104 ok 1104
+return-target records 912 positive control 192
+S2 return: cells 792; cv_r2>0 0; dm_t>2 0; skill 0; R2>0 12; R2>0 & dm_t>0 12; max R2 +0.0007502; max dm_t overall +0.2847; max dm_t among R2>0 +0.2847; max R2 among R2>0 +0.0007502; cells with dm_t>0 12; dm_t>0 but R2<=0 0; dm_t None 0; R2 None 0
+    aapl_2015-2022_lb64 feat-linear-gcv {"features": "returns_min", "alignment": "previous"} linear gcv R2 +0.000750 dm_t +0.191
+    aapl_2015-2022_lb64 feat-linear-1000 {"features": "returns_min", "alignment": "previous"} linear 1000.0 R2 +0.000750 dm_t +0.191
+    aapl_2015-2022_lb32 feat-rff-1000 {"features": "returns_min", "alignment": "previous"} rff 1000.0 R2 +0.000229 dm_t +0.285
+    aapl_2015-2022_lb64 multitheta-rff-1000 {"theta_multipliers": [0.1, 0.33, 1.0]} rff 1000.0 R2 +0.000124 dm_t +0.177
+    aapl_2015-2022_lb64 multitheta-rff-1000 {"theta_multipliers": [0.05, 0.2, 1.0, 3.0]} rff 1000.0 R2 +0.000116 dm_t +0.166
+    aapl_2015-2022_lb64 feat-rff-1000 {"features": "returns", "alignment": "current"} rff 1000.0 R2 +0.000106 dm_t +0.163
+    aapl_2015-2022_lb64 multitheta-rff-1000 {"theta_multipliers": [0.05, 0.2, 1.0]} rff 1000.0 R2 +0.000091 dm_t +0.131
+    aapl_2015-2022_lb64 feat-rff-1000 {"features": "returns_min", "alignment": "previous"} rff 1000.0 R2 +0.000054 dm_t +0.089
+    aapl_2015-2022_lb32 feat-rff-1000 {"features": "ret_range", "alignment": "previous"} rff 1000.0 R2 +0.000028 dm_t +0.035
+    aapl_2015-2022_lb32 feat-rff-1000 {"features": "logrel", "alignment": "previous"} rff 1000.0 R2 +0.000022 dm_t +0.027
+    aapl_2015-2022_lb32 feat-rff-1000 {"features": "window_z", "alignment": "previous"} rff 1000.0 R2 +0.000017 dm_t +0.021
+    aapl_2015-2022_lb64 feat-rff-1000 {"features": "returns", "alignment": "previous"} rff 1000.0 R2 +0.000010 dm_t +0.016
+S2 return cells that are also S1 cells: 48
+
+== G.1 / I.1: the ranked configurations
+ranked (return target, all 12 D) 302 service 81 partial-coverage return configs 0
+duplicate conflicts 0
+all four files, ranked configs x D: cells 3624; cv_r2>0 0; dm_t>2 0; skill 0; R2>0 30; R2>0 & dm_t>0 30; max R2 +0.0015028; max dm_t overall +1.5956; max dm_t among R2>0 +1.5956; max R2 among R2>0 +0.0015028; cells with dm_t>0 30; dm_t>0 but R2<=0 0; dm_t None 104; R2 None 0
+every return-target (cfg, D-dataset) cell in S1/S2/S4/S4b: 3624
+distinct result vectors 241 configs beyond the first of each group 61
+identity-setting rows in duplicate groups 4 [{'gamma_scale': 1.0}, {'gamma_scale': 1.0}, {'theta_multipliers': [1.0]}, {'theta_multipliers': [1.0]}] equal to a service vector: 4
+guard rows whose guard-stripped twin has the identical vector: 39 Counter({'const_guard': 22, 'std_guard': 17})
+other members of duplicate groups (representatives or unexplained): 36
+members beyond the representative, by differing proto keys: {'gamma_scale': 2, 'theta_multipliers': 2, 'const_guard': 39, 'std_guard': 17, 'null_abstain': 1}
+ranked configs whose vector equals some service config's vector: 124 of which non-service: 43
+guard-only duplicates by readout/ridge/guard: {('linear', '1.0', 'const_guard'): 1, ('linear', '10.0', 'const_guard'): 1, ('linear', '100.0', 'const_guard'): 1, ('linear', '1000.0', 'const_guard'): 1, ('linear', 'gcv', 'std_guard'): 17, ('linear', 'gcv', 'const_guard'): 17, ('linear', '10000.0', 'const_guard'): 1}
+
+== prototype rows by readout and ridge among ranked (G.1 table (b))
+[(('linear', 0.0), 1), (('linear', 1.0), 2), (('linear', 10.0), 2), (('linear', 100.0), 2), (('linear', 1000.0), 13), (('linear', 10000.0), 2), (('linear', 'gcv'), 148), (('rff', 1.0), 21), (('rff', 100.0), 7), (('rff', 1000.0), 20), (('rff', 'gcv'), 3)]

@@ -1,0 +1,19 @@
+parity_blas1.jsonl: n=36 exact=5 max|d|=5.33e-15 diag_equal=36 self-flag mismatches=0 folds=[5]
+  readouts: [('linear', 'gcv'), ('rff', '1.0'), ('rff', 'gcv')]
+  thread fp: ['1']
+  exact cells: ['c002', 'c005', 'c014', 'c017', 'c034']
+parity_blas_native.jsonl: n=4 exact=4 max|d|=0 diag_equal=4 self-flag mismatches=0 folds=[5]
+  cells: ['c003-2d4bb0cb', 'c004-bd6ded51', 'c009-817c397b', 'c010-9c4d87f9'] service_thread_env: [{'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}, {'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}, {'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}, {'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': None, 'OMP_NUM_THREADS': None, 'OPENBLAS_NUM_THREADS': None}] fp: ['native']
+parity_l1_blas2.jsonl: n=36 exact=36 max|d|=0 diag_equal=36 self-flag mismatches=0 folds=[4, 5]
+  fp: ['2'] service env sample: {'CASCOR_NUM_PROCESSES': None, 'MKL_NUM_THREADS': '2', 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '2'}
+  4-fold cells: [('juniper-experiments', 4), ('juniper-experiments', 4), ('juniper-experiments', 4), ('juniper-experiments', 4), ('juniper-experiments', 4), ('juniper-experiments', 4)]
+  cfgs: ['{"d": 16, "min_train": null, "n_folds": 5, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "scheme": "expanding", "theta": null}']
+  runs sample: /home/pcalnon/.local/state/juniper-experiments/20261202T003345Z-bb47
+holdout c003-2d4bb0cb exact_pred True max|d| 0.0 diag True train_metrics True n_test 176
+holdout c004-bd6ded51 exact_pred True max|d| 0.0 diag True train_metrics True n_test 176
+holdout c005-20655711 exact_pred True max|d| 0.0 diag True train_metrics True n_test 176
+holdout c015-fbb20281 exact_pred True max|d| 0.0 diag True train_metrics True n_test 880
+
+fast_check records 39 keys ['cfg', 'dataset', 'diagnostics', 'fast_s', 'fold_r2', 'identical', 'max_abs_pred_diff', 'predictions', 'slow_s', 'train_metrics']
+{"cfg": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}, "dataset": "aapl_2015-2022_lb64", "diagnostics": true, "fast_s": 0.5167798630427569, "fold_r2": true, "identical": true, "max_abs_pred_diff": 0.0, "predictions": true, "slow_s": 8.428068004082888, "train_metrics": true}
+{"cfg": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}, "dataset": "megacap5_2015-2022_lb32", "diagnostics": true, "fast_s": 1.6856093269307166, "fold_r2": true, "identical": true, "max_abs_pred_diff": 0.0, "predictions": true, "slow_s": 23.52493443689309, "train_metrics": true}

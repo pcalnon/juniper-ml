@@ -1,0 +1,254 @@
+{
+ "description": "S1: one-factor-at-a-time sweeps of every knob the service exposes (plus the RFF bandwidth as a multiple of the median heuristic), around the baseline rff/ridge 1.0/256/median/d16/theta auto, on the 12 development datasets (it ran when the registry held exactly these 12; the list is stated so later registry growth cannot change what the grid means)",
+ "blocks": [
+  {
+   "name": "rff-ridge",
+   "base": {
+    "readout": "rff",
+    "d": 16,
+    "theta": null,
+    "rff_features": 256,
+    "rff_gamma": "median"
+   },
+   "axes": {
+    "ridge": [
+     0.01,
+     0.1,
+     0.3,
+     1.0,
+     3.0,
+     10.0,
+     30.0,
+     100.0,
+     300.0,
+     1000.0,
+     3000.0,
+     10000.0,
+     30000.0,
+     100000.0,
+     "gcv"
+    ]
+   }
+  },
+  {
+   "name": "linear-ridge",
+   "base": {
+    "readout": "linear",
+    "d": 16,
+    "theta": null
+   },
+   "axes": {
+    "ridge": [
+     0.0,
+     0.01,
+     0.1,
+     1.0,
+     10.0,
+     100.0,
+     300.0,
+     1000.0,
+     3000.0,
+     10000.0,
+     30000.0,
+     100000.0,
+     1000000.0,
+     "gcv"
+    ]
+   }
+  },
+  {
+   "name": "rff-features-r1",
+   "base": {
+    "readout": "rff",
+    "d": 16,
+    "theta": null,
+    "ridge": 1.0,
+    "rff_gamma": "median"
+   },
+   "axes": {
+    "rff_features": [
+     16,
+     32,
+     64,
+     128,
+     256,
+     512,
+     1024,
+     2048
+    ]
+   }
+  },
+  {
+   "name": "rff-features-r100",
+   "base": {
+    "readout": "rff",
+    "d": 16,
+    "theta": null,
+    "ridge": 100.0,
+    "rff_gamma": "median"
+   },
+   "axes": {
+    "rff_features": [
+     16,
+     32,
+     64,
+     128,
+     256,
+     512,
+     1024,
+     2048
+    ]
+   }
+  },
+  {
+   "name": "rff-gamma-r1",
+   "base": {
+    "readout": "rff",
+    "d": 16,
+    "theta": null,
+    "ridge": 1.0,
+    "rff_features": 256,
+    "rff_gamma": "median"
+   },
+   "axes": {
+    "proto.gamma_scale": [
+     0.0625,
+     0.125,
+     0.25,
+     0.5,
+     1.0,
+     2.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "rff-gamma-r100",
+   "base": {
+    "readout": "rff",
+    "d": 16,
+    "theta": null,
+    "ridge": 100.0,
+    "rff_features": 256,
+    "rff_gamma": "median"
+   },
+   "axes": {
+    "proto.gamma_scale": [
+     0.0625,
+     0.125,
+     0.25,
+     0.5,
+     1.0,
+     2.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "d-rff-r1",
+   "base": {
+    "readout": "rff",
+    "theta": null,
+    "ridge": 1.0,
+    "rff_features": 256,
+    "rff_gamma": "median"
+   },
+   "axes": {
+    "d": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     12,
+     16,
+     24,
+     32
+    ]
+   }
+  },
+  {
+   "name": "d-linear-gcv",
+   "base": {
+    "readout": "linear",
+    "theta": null,
+    "ridge": "gcv"
+   },
+   "axes": {
+    "d": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     12,
+     16,
+     24,
+     32
+    ]
+   }
+  },
+  {
+   "name": "theta-rff-r1",
+   "base": {
+    "readout": "rff",
+    "d": 16,
+    "ridge": 1.0,
+    "rff_features": 256,
+    "rff_gamma": "median"
+   },
+   "axes": {
+    "theta": [
+     5.0,
+     10.0,
+     21.0,
+     42.0,
+     63.0,
+     91.0,
+     126.0,
+     182.0,
+     273.0,
+     365.0
+    ]
+   }
+  },
+  {
+   "name": "theta-linear-gcv",
+   "base": {
+    "readout": "linear",
+    "d": 16,
+    "ridge": "gcv"
+   },
+   "axes": {
+    "theta": [
+     5.0,
+     10.0,
+     21.0,
+     42.0,
+     63.0,
+     91.0,
+     126.0,
+     182.0,
+     273.0,
+     365.0
+    ]
+   }
+  }
+ ],
+ "datasets": [
+  "aapl_2015-2022_lb32",
+  "aapl_2015-2022_lb64",
+  "aapl_2017-2024_lb32",
+  "aapl_2017-2024_lb64",
+  "megacap5_2015-2022_lb32",
+  "megacap5_2015-2022_lb64",
+  "megacap5_2017-2024_lb32",
+  "megacap5_2017-2024_lb64",
+  "sector5_2015-2022_lb32",
+  "sector5_2015-2022_lb64",
+  "sector5_2017-2024_lb32",
+  "sector5_2017-2024_lb64"
+ ]
+}

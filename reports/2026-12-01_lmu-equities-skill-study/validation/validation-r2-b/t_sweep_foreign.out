@@ -1,0 +1,54 @@
+--- T1 fresh sweep (1 task): exit 0
+    1 task(s) to run (0 already done) with 1 worker(s)
+    [1/1] aapl_2015-2022_lb8 cv_r2=-0.20217 r2os=-0.20132 {"d": 2, "readout": "linear", "ridge": 1000.0, "theta": null}
+    sweep: 0 error(s)
+    own.jsonl: 1 record(s), harness_sha256 28b8f6a3000d, cv_r2 -0.20217255836430176
+--- T2 resume into own records: exit 0
+    0 task(s) to run (1 already done) with 1 worker(s)
+    sweep: 0 error(s)
+--- T3 resume into a foreign record (expect refusal, exit 2): exit 2
+    refusing to resume into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_sweep/foreign.jsonl: 1 record(s) come from other harness versions (ffffffff 
+--- T3b same with --dry-run: exit 2
+    refusing to resume into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_sweep/foreign.jsonl: 1 record(s) come from other harness versions (ffffffff 
+--- T4 --allow-foreign-resume: exit 0
+    0 task(s) to run (1 already done) with 1 worker(s)
+    sweep: 0 error(s)
+    foreign_allow.jsonl now 1 record(s); the foreign one kept unmeasured
+--- T5 --repeat into a foreign file (no flag): exit 0
+    1 task(s) to run (0 already done) with 1 worker(s)
+    [1/1] aapl_2015-2022_lb8 cv_r2=-0.20217 r2os=-0.20132 {"d": 2, "readout": "linear", "ridge": 1000.0, "theta": null}
+    sweep: 0 error(s)
+    foreign_repeat.jsonl now 2 record(s), shas ['ffffffff', '28b8f6a3'], task ids equal: True
+--- T6 resume into a record with no fingerprint (expect refusal): exit 2
+    refusing to resume into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_sweep/nofp.jsonl: 1 record(s) come from other harness versions (None x1); re
+--- T7 a foreign ERROR record (not counted; the task re-runs): exit 0
+    1 task(s) to run (0 already done) with 1 worker(s)
+    [1/1] aapl_2015-2022_lb8 cv_r2=-0.20217 r2os=-0.20132 {"d": 2, "readout": "linear", "ridge": 1000.0, "theta": null}
+    sweep: 0 error(s)
+    foreign_error.jsonl now 2 record(s) (shas ['ffffffff', '28b8f6a3'])
+--- T8 a truncated last line (a sweep killed mid-write): exit 1
+        obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+                   ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+      File "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/json/decoder.py", line 361, in raw_decode
+        obj, end = self.scan_once(s, idx)
+                   ~~~~~~~~~~~~~~^^^^^^^^
+    json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 33 (char 32)
+=== downstream readers on the mixed file (record 1 = foreign marker cv_r2 123.0, record 2 = this harness)
+--- analyze --grid (resolve_by_grid): exit 0
+    ### block `t` -- varied: (none); 1 datasets
+    
+    | value | n | cv_r2 | wins | r2os | ic | hit | hitB | dm_t | dm>2 | null |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | [] | 1 | +123.0000 | 1 | -0.2013 | +0.0099 | 0.4764 | 0.5236 | -4.63 | 0 | -- |
+--- select: exit 0
+    
+    top overall:
+      cv_r2=-0.20217 (+0/12) r2os=-0.20132 (+0) ic=+0.0099 dm_t=-4.63 (>2: 0) {"d": 2, "readout": "linear", "ridge": 1000.0} 
+    
+    top service-supported:
+      cv_r2=-0.20217 (+0/12) r2os=-0.20132 (+0) ic=+0.0099 dm_t=-4.63 (>2: 0) {"d": 2, "readout": "linear", "ridge": 1000.0}
+    select: best mean_cv_r2 -0.20217255836430176, duplicate_conflicts 1
+--- compare_results fresh vs mixed (committed = mixed): exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_sweep/foreign_repeat.jsonl: committed 1, fresh 1, compared 1, differ 0, missing 0; harness fresh ['2
+--- compare_results mixed vs fresh (fresh = mixed): exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_sweep/fresh_only.jsonl: committed 1, fresh 1, compared 1, differ 0, missing 0; harness fresh ['28b8f
