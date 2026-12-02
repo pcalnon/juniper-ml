@@ -1,0 +1,65 @@
+# LMU x equities skill study -- base experiment config, window 2019-01-01 .. 2026-01-01.
+#
+# Study note: notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md
+#
+# A copy of juniper-harcot's conf/base/recurrence-equities.yaml (the base of every harcot study cell, which the
+# stored study first-readout-sweep-20261118T010315Z ran on), changed only where stated:
+#   - (2026-12-02) it lives in util/ad-hoc/, not beside the suites: tests/test_experiment_suite_yamls.py loads every
+#     YAML under util/experiments/suites/ as a suite (round-1 lane D #2); the suites name it as ../../../ad-hoc/<file>;
+#   - the window is fixed here (one base per window; the suites cross universes and look-backs over it);
+#   - plots are off (the study reads crossval_response.json; plots cost time and decide nothing here).
+# Everything that reaches the service, the dataset request and the crossval request is otherwise identical, so a
+# cell whose dataset params equal a stored harcot cell's mints the same dataset_id and must return the same
+# crossval_response (a duplicate measurement through the service).
+schema_version: 1
+experiment:
+  name: lmu-equities
+  description: "equities_seq, LMU readout study, walk-forward CV with the look-back embargo"
+  seed: 20261110
+
+service:
+  log_level: INFO
+  log_format: text
+  metrics_enabled: true
+  rate_limit_enabled: false
+  default_d: 16
+  default_theta: null
+  default_ridge: gcv
+
+dataset:
+  generator: equities_seq
+  split: train
+  params:
+    symbols: [AAPL]
+    start_date: "2019-01-01"
+    end_date: "2026-01-01"
+    lookback: 64
+    regression_target: log_return
+    fundamentals_fill: zero
+    normalize_features: false
+    seed: 20261110
+
+train:
+  d: 16
+  theta: null
+  ridge: 1.0
+  readout: rff
+  rff_features: 256
+  rff_gamma: median
+
+crossval:
+  enabled: true
+  n_folds: 5
+  scheme: expanding
+  min_train: null
+
+predict:
+  enabled: true
+  from_dataset_split: test
+
+outputs:
+  plots: []
+  grafana_bridge: false
+  save_model: true
+  max_wall_seconds: 900
+  dataset_create_timeout_seconds: 600
