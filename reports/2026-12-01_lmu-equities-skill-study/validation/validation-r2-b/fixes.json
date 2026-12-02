@@ -1,0 +1,170 @@
+[
+ {
+  "id": "RERUN-SETE",
+  "file": "util/ad-hoc/2026-12-02_lmu_equities_rerun_late_evidence.bash",
+  "old": "cmp \"$O\"/null_reference_ticker_dev.json $R/results/null_reference_ticker_dev.json && echo \"null_reference_ticker_dev.json: byte-identical\"\ncmp \"$O\"/null_reference_ticker_confirm.json $R/results/null_reference_ticker_confirm.json && echo \"null_reference_ticker_confirm.json: byte-identical\"\ncmp \"$O\"/dm_lags.jsonl $R/validation/dm_lags.jsonl && echo \"dm_lags.jsonl (dev then confirmation): byte-identical\"\n",
+  "new": "# Each cmp stands alone. A failing command on the left of `&&` does not trip `set -e`, so `cmp A B && echo ...` let\n# a difference through with exit status 0 (round-2 lane b). Alone, a differing cmp ends the script with status 1.\ncmp \"$O\"/null_reference_ticker_dev.json $R/results/null_reference_ticker_dev.json\necho \"null_reference_ticker_dev.json: byte-identical\"\ncmp \"$O\"/null_reference_ticker_confirm.json $R/results/null_reference_ticker_confirm.json\necho \"null_reference_ticker_confirm.json: byte-identical\"\ncmp \"$O\"/dm_lags.jsonl $R/validation/dm_lags.jsonl\necho \"dm_lags.jsonl (dev then confirmation): byte-identical\"\n"
+ },
+ {
+  "id": "ST-HARNESS-PROTOCOL",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_service_tables.py",
+  "old": "                    protocol = {**HARNESS_PROTOCOL_DEFAULTS, **(rec[\"cfg\"].get(\"protocol\") or {})}",
+  "new": "                    # The harness keeps its protocol keys at the TOP level of cfg (run_crossval, cfg_from_run); it never\n                    # writes cfg[\"protocol\"], so reading that key paired every harness record as default-protocol.\n                    protocol = {**HARNESS_PROTOCOL_DEFAULTS, **{k: rec[\"cfg\"][k] for k in PROTOCOL_KEYS if k in rec[\"cfg\"]}}"
+ },
+ {
+  "id": "ST-DUP-SUMMARY",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_service_tables.py",
+  "old": "    print(f\"\\n{len(dups)} duplicate service measurement(s): {sum(d['exact'] for d in dups)} exact, max |fold r2 diff| {max((d['max_abs_fold_r2_diff'] or 0) for d in dups) if dups else 0:.2e}\")",
+  "new": "    print(f\"\\n{len(dups)} duplicate service measurement(s): {sum(d['exact'] for d in dups)} exact, max |fold r2 diff| {max((d['max_abs_fold_r2_diff'] or 0) for d in dups) if dups else 0:.2e}\")\n    unequal_dups = sum(not d[\"fold_counts_equal\"] for d in dups)\n    if unequal_dups:  # their max |diff| is None, which the max above reads as 0\n        print(f\"WARNING: {unequal_dups} duplicate(s) with unequal fold counts were not compared\")"
+ },
+ {
+  "id": "ST-TABLE-PER-MODEL",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_service_tables.py",
+  "old": "    print(\"| universe | window | \" + \" | \".join(f\"lb{lb}\" for lb in lookbacks) + \" |\")\n    print(\"|---|---|\" + \"---|\" * len(lookbacks))\n    for uni in sorted({r[\"universe\"] for r in rows}):\n        for win in windows:\n            cells = {r[\"lookback\"]: r for r in rows if r[\"universe\"] == uni and r[\"window\"] == win}\n            if cells:\n                print(f\"| {uni} | {win} | \" + \" | \".join(f\"{cells[lb]['cv_r2']:+.4f} ({cells[lb]['n_folds']}f)\" if lb in cells else \"--\" for lb in lookbacks) + \" |\")",
+  "new": "    # One row per (universe, window, model): with several models per dataset (C1, C3) the table printed only the last\n    # cell of each, unlabelled (round-2 lane b). A one-model suite (L1) prints exactly as before.\n    models = sorted({json.dumps(r[\"model\"], sort_keys=True) for r in rows})\n    many = len(models) > 1\n    print(\"| universe | window | \" + (\"model | \" if many else \"\") + \" | \".join(f\"lb{lb}\" for lb in lookbacks) + \" |\")\n    print(\"|---|---|\" + (\"---|\" if many else \"\") + \"---|\" * len(lookbacks))\n    for uni in sorted({r[\"universe\"] for r in rows}):\n        for win in windows:\n            for model in models:\n                cells = {r[\"lookback\"]: r for r in rows if r[\"universe\"] == uni and r[\"window\"] == win and json.dumps(r[\"model\"], sort_keys=True) == model}\n                if cells:\n                    m = json.loads(model)\n                    print(f\"| {uni} | {win} | \" + (f\"{m['readout']}/{m['ridge']} | \" if many else \"\") + \" | \".join(f\"{cells[lb]['cv_r2']:+.4f} ({cells[lb]['n_folds']}f)\" if lb in cells else \"--\" for lb in lookbacks) + \" |\")"
+ },
+ {
+  "id": "AE-PACK-PATHS",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_archive_evidence.py",
+  "old": "    paths = [src] + sorted(p for p in glob.glob(os.path.join(src, \"**\"), recursive=True) if p != src)",
+  "new": "    # glob(\"cells/**\") also yields \"cells/\" (trailing slash), which `p != src` let through as a SECOND \"cells\" member,\n    # and it skips dot-files, which the rmtree below then deleted unpacked. Sorting by path components is the order GNU\n    # tar's --sort=name writes; with both, the committed tarballs' members are reproduced exactly (round-2 lane b).\n    found = [p for p in glob.glob(os.path.join(src, \"**\"), recursive=True, include_hidden=True) if os.path.normpath(p) != src]\n    paths = [src] + sorted(found, key=lambda p: os.path.relpath(p, src).split(os.sep))"
+ },
+ {
+  "id": "AE-RERUN-GONE-INIT",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_archive_evidence.py",
+  "old": "    out_root = os.path.join(args.study_dir, \"service\", \"suites\")\n    copied = 0",
+  "new": "    out_root = os.path.join(args.study_dir, \"service\", \"suites\")\n    copied = 0\n    gone: dict[str, list[str]] = {}  # suite -> run dirs its registry names that the run root no longer holds"
+ },
+ {
+  "id": "AE-RERUN-GONE-RECORD",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_archive_evidence.py",
+  "old": "                run = row.get(\"run_dir\")\n                if not run or not os.path.isdir(run):\n                    continue",
+  "new": "                run = row.get(\"run_dir\")\n                if not run or not os.path.isdir(run):\n                    if run:\n                        gone.setdefault(sid, []).append(run)\n                    continue"
+ },
+ {
+  "id": "AE-RERUN-GONE-REFUSE",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_archive_evidence.py",
+  "old": "            if os.path.isdir(os.path.join(out_root, sid, \"cells\")):\n                print(f\"packed {pack_cells(os.path.join(out_root, sid), mtime)}\")",
+  "new": "            if gone.get(sid) and os.path.exists(os.path.join(out_root, sid, \"cells.tar.gz\")):\n                # A pruned run root would otherwise replace the complete committed tarball by a partial one, exit 0.\n                raise SystemExit(f\"refusing to replace {sid}/cells.tar.gz: {len(gone[sid])} run dir(s) its registry names are gone from the run root (first: {gone[sid][0]}); the copied cells/ tree is left beside it\")\n            if os.path.isdir(os.path.join(out_root, sid, \"cells\")):\n                print(f\"packed {pack_cells(os.path.join(out_root, sid), mtime)}\")"
+ },
+ {
+  "id": "H-CELLID",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "old": "    \"\"\"The cell id of a run dir: its parent's name in a harcot store, the manifest's ``cell_id`` in the run root.\"\"\"\n    manifest = os.path.join(run, \"manifest.json\")\n    if os.path.exists(manifest):\n        cell = _read_json(manifest).get(\"cell_id\")\n        if cell:\n            return str(cell)\n    return os.path.basename(os.path.dirname(run))",
+  "new": "    \"\"\"The cell id of a run dir: the manifest's ``cell_id``; else the cell dir of the materialised config the manifest\n    names (``<suite>/cells/<cell_id>/experiment.yaml``); else the run dir's parent's name (a harcot store's cell dir).\"\"\"\n    manifest = os.path.join(run, \"manifest.json\")\n    if os.path.exists(manifest):\n        doc = _read_json(manifest)\n        if doc.get(\"cell_id\"):\n            return str(doc[\"cell_id\"])\n        # run_experiment leaves cell_id null, and a run_suite run dir lives in the run root, so the parent's name was\n        # \"juniper-experiments\" for every run of a suite and --cells matched none (round-2 lane b).\n        config_path = doc.get(\"config_path\") or \"\"\n        if os.path.basename(os.path.dirname(os.path.dirname(config_path))) == \"cells\":\n            return os.path.basename(os.path.dirname(config_path))\n    return os.path.basename(os.path.dirname(run))"
+ },
+ {
+  "id": "H-NPZ",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "old": "    \"\"\"The NPZ a run trained on: its only one, or -- a run dir holding two datasets (the port race, note G.3) -- the one\n    named by the manifest's dataset id; None when that cannot be decided.\"\"\"\n    npz = sorted(_run_npz(run))\n    if len(npz) <= 1:\n        return npz[0] if npz else None\n    manifest = os.path.join(run, \"manifest.json\")\n    if os.path.exists(manifest):\n        ds_id = (_read_json(manifest).get(\"dataset\") or {}).get(\"dataset_id\")\n        hits = [p for p in npz if ds_id and os.path.basename(p) == f\"{ds_id}.npz\"]\n        if len(hits) == 1:\n            return hits[0]\n    return None",
+  "new": "    \"\"\"The NPZ a run trained on: the one named by the manifest's dataset id -- a run dir can hold two datasets, or only\n    a neighbour's (the port race, note G.3) -- or, with no manifest, its only one; None when that cannot be decided.\"\"\"\n    npz = sorted(_run_npz(run))\n    manifest = os.path.join(run, \"manifest.json\")\n    if os.path.exists(manifest):\n        ds_id = (_read_json(manifest).get(\"dataset\") or {}).get(\"dataset_id\")\n        if ds_id:  # the manifest decides even for ONE NPZ: a lone neighbour's NPZ gave a false parity DIFF (round-2 lane b)\n            hits = [p for p in npz if os.path.basename(p) == f\"{ds_id}.npz\"]\n            return hits[0] if len(hits) == 1 else None\n    return npz[0] if len(npz) == 1 else None"
+ },
+ {
+  "id": "H-PARITY-SKIPS",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "old": "    mismatches = 0\n    compared = 0\n    with open(args.out, \"a\") as out:\n        for run in _harcot_runs(args.harcot_study):\n            cell_id = _run_cell_id(run)\n            if args.cells and not any(cell_id.startswith(c) for c in args.cells):\n                continue\n            resp_path = os.path.join(run, \"artifacts\", \"results\", \"crossval_response.json\")\n            npz_path = _run_dataset_npz(run)\n            if not os.path.exists(resp_path) or npz_path is None:\n                continue",
+  "new": "    mismatches = 0\n    compared = 0\n    skipped: list[str] = []  # said aloud: a silent skip (C3 c001: no NPZ of its own) printed as \"11 compared\" (round-2 lane b)\n    with open(args.out, \"a\") as out:\n        for run in _harcot_runs(args.harcot_study):\n            cell_id = _run_cell_id(run)\n            if args.cells and not any(cell_id.startswith(c) for c in args.cells):\n                continue\n            resp_path = os.path.join(run, \"artifacts\", \"results\", \"crossval_response.json\")\n            npz_path = _run_dataset_npz(run)\n            if not os.path.exists(resp_path) or npz_path is None:\n                skipped.append(f\"{cell_id} ({'no crossval response' if not os.path.exists(resp_path) else 'no NPZ of its own'}): {run}\")\n                continue"
+ },
+ {
+  "id": "H-PARITY-SUMMARY",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "old": "    print(f\"parity: {compared} cell(s) compared, {mismatches} mismatch(es)\")",
+  "new": "    print(f\"parity: {compared} cell(s) compared, {mismatches} mismatch(es), {len(skipped)} run(s) skipped\")\n    for line in skipped:\n        print(f\"  skipped {line}\")"
+ },
+ {
+  "id": "H-GIT-NO-LOCKS",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "old": "        dirty = bool(subprocess.run([\"git\", \"-C\", path, \"status\", \"--porcelain\", \"--\", \".\"], capture_output=True, text=True, check=True, timeout=20).stdout.strip())",
+  "new": "        # --no-optional-locks: a plain `git status` refreshes and REWRITES the other checkout's index under index.lock,\n        # which can fail a concurrent session's commit there (git-status(1), \"BACKGROUND REFRESH\"; round-2 lane b)\n        dirty = bool(subprocess.run([\"git\", \"--no-optional-locks\", \"-C\", path, \"status\", \"--porcelain\", \"--\", \".\"], capture_output=True, text=True, check=True, timeout=20).stdout.strip())"
+ },
+ {
+  "id": "H-RESUME-KEY-DEF",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "old": "def cmd_sweep(args: argparse.Namespace) -> int:\n    registry = _read_json(args.registry)",
+  "new": "def _resume_key(fp: dict[str, Any]) -> tuple:\n    \"\"\"What must match for records to share an output file: the harness file, the model / app / model-core sources\n    (the portable hash when the record has one) and the BLAS threads (round-2 lane b).\"\"\"\n    return (fp.get(\"harness_sha256\"), fp.get(\"source_tree_sha256_portable\") or fp.get(\"source_tree_sha256\"), fp.get(\"blas_threads\"))\n\n\ndef cmd_sweep(args: argparse.Namespace) -> int:\n    registry = _read_json(args.registry)"
+ },
+ {
+  "id": "H-RESUME-CHECK",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "old": "    this_sha = sha256_file(os.path.abspath(__file__))\n    foreign: dict[str, int] = {}\n    if os.path.exists(args.out) and not args.repeat:\n        with open(args.out) as fh:\n            for line in fh:\n                rec = json.loads(line)\n                if rec.get(\"ok\"):\n                    done.add(rec[\"task_id\"])\n                    sha = str((rec.get(\"fingerprint\") or {}).get(\"harness_sha256\"))\n                    if sha != this_sha:\n                        foreign[sha] = foreign.get(sha, 0) + 1\n    if foreign and not args.allow_foreign_resume:\n        listing = \", \".join(f\"{k[:8]} x{v}\" for k, v in sorted(foreign.items()))\n        print(f\"refusing to resume into {args.out}: {sum(foreign.values())} record(s) come from other harness versions ({listing}); re-derive a sample with this code, then pass --allow-foreign-resume, or write to a new file\", file=sys.stderr)\n        return 2",
+  "new": "    # Round-2 lane b: the harness file is not all that decides a number -- the model / app sources and the BLAS thread\n    # count do too (note B.1: 6.9e-13 on a GCV cell between 1 and 2 threads) -- and --repeat appends to the same file,\n    # so it is checked as well.\n    fingerprint = code_fingerprint()\n    this_key = _resume_key(fingerprint)\n    foreign: dict[str, int] = {}\n    if os.path.exists(args.out):\n        with open(args.out) as fh:\n            for line in fh:\n                if not line.strip():\n                    continue\n                rec = json.loads(line)\n                if rec.get(\"ok\"):\n                    if not args.repeat:\n                        done.add(rec[\"task_id\"])\n                    key = _resume_key(rec.get(\"fingerprint\") or {})\n                    if key != this_key:\n                        label = f\"harness {str(key[0])[:8]} sources {str(key[1])[:8]} threads {key[2]}\"\n                        foreign[label] = foreign.get(label, 0) + 1\n    if foreign and not args.allow_foreign_resume:\n        listing = \", \".join(f\"{k} x{v}\" for k, v in sorted(foreign.items()))\n        print(f\"refusing to write into {args.out}: {sum(foreign.values())} record(s) come from another harness version or environment ({listing}; this run: harness {str(this_key[0])[:8]} sources {str(this_key[1])[:8]} threads {this_key[2]}); re-derive a sample with this code, then pass --allow-foreign-resume, or write to a new file\", file=sys.stderr)\n        return 2"
+ },
+ {
+  "id": "H-RESUME-FP-ONCE",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "old": "    fingerprint = code_fingerprint()\n    errors = 0",
+  "new": "    errors = 0"
+ },
+ {
+  "id": "CMP-LOAD-ALL-COPIES",
+  "file": "util/ad-hoc/2026-12-02_lmu_equities_compare_results.py",
+  "old": "def load(p: str) -> dict:\n    opener = gzip.open if p.endswith(\".gz\") else open\n    with opener(p, \"rt\") as fh:\n        return {r[\"task_id\"]: r for r in (json.loads(line) for line in fh if line.strip())}",
+  "new": "def load(p: str) -> dict:\n    \"\"\"task_id -> EVERY record of it: a task run twice must agree with itself too (round-2 lane b: a dict keyed by\n    task_id kept only the last copy, so a wrong first copy passed).\"\"\"\n    opener = gzip.open if p.endswith(\".gz\") else open\n    out: dict[str, list] = {}\n    with opener(p, \"rt\") as fh:\n        for line in fh:\n            if line.strip():\n                rec = json.loads(line)\n                out.setdefault(rec[\"task_id\"], []).append(rec)\n    return out"
+ },
+ {
+  "id": "CMP-MAIN",
+  "file": "util/ad-hoc/2026-12-02_lmu_equities_compare_results.py",
+  "old": "    new, old = load(sys.argv[1]), load(sys.argv[2])\n    common = sorted(set(new) & set(old))\n    missing = sorted(set(old) - set(new))\n    differ = [t for t in common if strip(new[t][\"result\"]) != strip(old[t][\"result\"])]\n    versions_new = sorted({r[\"fingerprint\"][\"harness_sha256\"][:12] for r in new.values()})\n    versions_old = sorted({r[\"fingerprint\"][\"harness_sha256\"][:12] for r in old.values()})\n    print(f\"{sys.argv[2]}: committed {len(old)}, fresh {len(new)}, compared {len(common)}, differ {len(differ)}, missing {len(missing)}; harness fresh {versions_new}, committed {versions_old}\")\n    for t in differ[:10]:\n        print(\"  DIFF\", t, new[t][\"dataset\"], json.dumps(new[t][\"cfg\"], sort_keys=True))",
+  "new": "    new, old = load(sys.argv[1]), load(sys.argv[2])\n    common = sorted(set(new) & set(old))\n    missing = sorted(set(old) - set(new))\n    extra = sorted(set(new) - set(old))\n\n    def outcome(rec: dict) -> str:  # an error record compares as its error, not as a KeyError\n        return json.dumps(strip(rec[\"result\"]) if rec.get(\"ok\") else {\"error\": rec.get(\"error\")}, sort_keys=True)\n\n    differ = [t for t in common if len({outcome(r) for r in new[t] + old[t]}) > 1]\n    versions_new = sorted({(r.get(\"fingerprint\") or {}).get(\"harness_sha256\", \"none\")[:12] for rs in new.values() for r in rs})\n    versions_old = sorted({(r.get(\"fingerprint\") or {}).get(\"harness_sha256\", \"none\")[:12] for rs in old.values() for r in rs})\n    print(f\"{sys.argv[2]}: committed {len(old)} task(s) in {sum(map(len, old.values()))} record(s), fresh {len(new)} in {sum(map(len, new.values()))}, compared {len(common)}, differ {len(differ)}, missing {len(missing)}, extra {len(extra)}; harness fresh {versions_new}, committed {versions_old}\")\n    for t in differ[:10]:\n        print(\"  DIFF\", t, new[t][0][\"dataset\"], json.dumps(new[t][0][\"cfg\"], sort_keys=True))"
+ },
+ {
+  "id": "K17-NONE-WORST",
+  "file": "util/ad-hoc/2026-12-02_lmu_equities_note_corrections_check.py",
+  "old": "            worst = max(hc, key=lambda x: x[\"max_abs_fold_r2_diff\"])\n            print(f\"{name}: compared {len(hc)}, exact {sum(1 for x in hc if x['exact'])}, fold counts equal {sum(1 for x in hc if x['fold_counts_equal'])}, max |diff| {worst['max_abs_fold_r2_diff']:.2g} ({worst['cell_id']} {worst['model']['readout']}/{worst['model']['ridge']})\")\n            for x in hc:\n                if x[\"cell_id\"][:4] in (\"c001\", \"c002\") and \"c3_\" in name:\n                    print(f\"   {x['cell_id']} {x['dataset']}: max |diff| {x['max_abs_fold_r2_diff']:.2g}\")",
+  "new": "            # None = unequal fold counts (service_tables since round 1): it sorts first and prints as \"--\"\n            worst = max(hc, key=lambda x: float(\"inf\") if x[\"max_abs_fold_r2_diff\"] is None else x[\"max_abs_fold_r2_diff\"])\n            print(f\"{name}: compared {len(hc)}, exact {sum(1 for x in hc if x['exact'])}, fold counts equal {sum(1 for x in hc if x['fold_counts_equal'])}, max |diff| {g(worst['max_abs_fold_r2_diff'], '.2g')} ({worst['cell_id']} {worst['model']['readout']}/{worst['model']['ridge']})\")\n            for x in hc:\n                if x[\"cell_id\"][:4] in (\"c001\", \"c002\") and \"c3_\" in name:\n                    print(f\"   {x['cell_id']} {x['dataset']}: max |diff| {g(x['max_abs_fold_r2_diff'], '.2g')}\")"
+ },
+ {
+  "id": "K17-NONE-DUPS",
+  "file": "util/ad-hoc/2026-12-02_lmu_equities_note_corrections_check.py",
+  "old": "max(d.get('max_abs_fold_r2_diff', 0) for d in dups):.2g}",
+  "new": "max((d.get('max_abs_fold_r2_diff') or 0) for d in dups):.2g}"
+ },
+ {
+  "id": "ENV-GIT-NO-LOCKS",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_environment.py",
+  "old": "\"dirty_tracked\": bool(run([\"git\", \"-C\", path, \"status\", \"--porcelain\", \"--untracked-files=no\"]))}",
+  "new": "\"dirty_tracked\": bool(run([\"git\", \"--no-optional-locks\", \"-C\", path, \"status\", \"--porcelain\", \"--untracked-files=no\"]))}"
+ },
+ {
+  "id": "ENV-NOTE-1E-15",
+  "file": "util/ad-hoc/2026-12-01_lmu_equities_environment.py",
+  "old": "\"The harness pins BLAS threads itself (--blas-threads, default 1); parity at a thread count matching the service is bit-exact, across counts about 1e-15 (note Part B).\",",
+  "new": "\"The harness pins BLAS threads itself (--blas-threads, default 1); parity at a thread count matching the service is bit-exact; across thread counts fold r2 moved by at most 5.3e-15, except one linear/gcv cell (C3 c011, 6.9e-13), where GCV amplifies the summation order (note B.1).\","
+ },
+ {
+  "id": "C3-ULP-COMMENT",
+  "file": "util/experiments/suites/lmu-equities/c3-confirmation-2019-2026.yaml",
+  "old": "  # (2 x max_parallel) = 2: results move by ULPs (about 1e-15), not more (note Part B).",
+  "new": "  # (2 x max_parallel) = 2: an rff cell moves by ULPs (at most 5.3e-15), a linear/gcv cell by up to 6.9e-13 (c011, 1 vs 2 threads; note B.1)."
+ },
+ {
+  "id": "C0-NINE-CELLS",
+  "file": "util/experiments/suites/lmu-equities/c0-confirmation-mint.yaml",
+  "old": "  # Its 8 cells show no shared port (lane D),",
+  "new": "  # Its 9 runs (the base cell c000 and the 8 includes) show no shared port (lane D; K16),"
+ },
+ {
+  "id": "README-HOLDOUT-FP",
+  "file": "reports/2026-12-01_lmu-equities-skill-study/README.md",
+  "old": "# records equal holdout_parity_native.jsonl",
+  "new": "# records equal holdout_parity_native.jsonl's but for the fingerprint, which the committed records predate"
+ },
+ {
+  "id": "README-GZIP",
+  "file": "reports/2026-12-01_lmu-equities-skill-study/README.md",
+  "old": "written by `gzip -n -9`; `jsonl_sha256_before_gzip.txt` holds the uncompressed hashes and line counts |",
+  "new": "written by `gzip -n -9` (the two `g10_posthoc_*` files by `gzip -n`, level 6); `jsonl_sha256_before_gzip.txt` holds the uncompressed hashes (and line counts for the seven files before g10) |"
+ },
+ {
+  "id": "README-APPEND",
+  "file": "reports/2026-12-01_lmu-equities-skill-study/README.md",
+  "old": "Write outputs to `tmp/`, then `cmp` them with the committed files.",
+  "new": "Write outputs to `tmp/`, then `cmp` them with the committed files. `parity`, `holdout-parity`, `holdout`,\n`dm-lags` and `fast-check` APPEND to `--out` (and `sweep` resumes into it): delete an earlier output first, or a\nsecond run of a command reads as a difference."
+ },
+ {
+  "id": "HLOAD-ROOT",
+  "file": "reports/2026-12-01_lmu-equities-skill-study/validation/validation-laneC/hload.py",
+  "old": "ROOT = \"/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/mossy-swimming-beaver\"",
+  "new": "# The checkout holding this file (validation-laneC -> validation -> study -> reports -> ROOT), not the worktree the\n# lane ran in: that one is removed when the arc lands (round-2 lane b).\nROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), \"..\", \"..\", \"..\", \"..\"))"
+ }
+]

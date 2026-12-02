@@ -1,0 +1,10 @@
+lmu-equities-c0-confirmation-mint-20261202T004245Z: GNU tar loop -> .tar.gz byte-identical to the committed one=True; uncompressed identical=True
+    fixed pack_cells: members equal to the committed ones=True (110 vs 110); uncompressed tar identical=True
+lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: GNU tar loop -> .tar.gz byte-identical to the committed one=True; uncompressed identical=True
+    fixed pack_cells: members equal to the committed ones=True (113 vs 113); uncompressed tar identical=True
+lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: GNU tar loop -> .tar.gz byte-identical to the committed one=True; uncompressed identical=True
+    fixed pack_cells: members equal to the committed ones=True (157 vs 157); uncompressed tar identical=True
+lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: GNU tar loop -> .tar.gz byte-identical to the committed one=True; uncompressed identical=True
+    fixed pack_cells: members equal to the committed ones=True (155 vs 155); uncompressed tar identical=True
+lmu-equities-l1-lookback-datasets-20261202T003343Z: GNU tar loop -> .tar.gz byte-identical to the committed one=True; uncompressed identical=True
+    fixed pack_cells: members equal to the committed ones=True (469 vs 469); uncompressed tar identical=True

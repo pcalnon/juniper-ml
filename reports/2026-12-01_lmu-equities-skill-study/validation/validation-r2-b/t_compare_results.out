@@ -1,0 +1,10 @@
+--- (1) identical: exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_compare/committed_same.jsonl: committed 3, fresh 3, compared 3, differ 0, missing 0; harness fresh [
+--- (2) committed holds task 0 twice: a WRONG copy, then the right one: exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_compare/committed_dup.jsonl: committed 3, fresh 3, compared 3, differ 0, missing 0; harness fresh ['
+--- (3) fresh holds an ERROR record for task 1: exit 1
+        differ = [t for t in common if strip(new[t]["result"]) != strip(old[t]["result"])]
+                                             ~~~~~~^^^^^^^^^^
+    KeyError: 'result'
+--- (4) fresh holds an extra task: exit 0
+    /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_compare/committed_3.jsonl: committed 3, fresh 4, compared 3, differ 0, missing 0; harness fresh ['fb

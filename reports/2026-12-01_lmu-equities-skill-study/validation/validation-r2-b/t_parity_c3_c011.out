@@ -1,0 +1,2 @@
+threads 2: exact True max|d| 0 diagnostics equal True cfg linear/gcv
+threads 1: exact False max|d| 6.88e-13 diagnostics equal True cfg linear/gcv

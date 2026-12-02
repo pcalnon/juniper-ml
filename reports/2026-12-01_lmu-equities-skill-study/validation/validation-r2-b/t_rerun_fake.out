@@ -1,0 +1,7 @@
+--- comparisons (committed harness 28b8f6a3000d)
+cmp: EOF on ‘reports/2026-12-01_lmu-equities-skill-study/results/null_reference_ticker_dev.json’ after byte 71565, in line 2498
+null_reference_ticker_confirm.json: byte-identical
+dm_lags.jsonl (dev then confirmation): byte-identical
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: committed 108, fresh 108, compared 108, differ 0, missing 0; harness fresh ['fb82353a0a21'], committed ['fb82353a0a21']
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_confirm.jsonl.gz: committed 24, fresh 24, compared 24, differ 0, missing 0; harness fresh ['fb82353a0a21'], committed ['fb82353a0a21']
+rerun_late_evidence.bash exit status: 0

@@ -1,0 +1,17 @@
+== lmu-equities-l1-lookback-datasets-20261202T003343Z: 36 registry rows, 36 runs selected by _harcot_runs
+  distinct cell ids the harness assigns: ['juniper-experiments']
+== lmu-equities-c0-confirmation-mint-20261202T004245Z: 9 registry rows, 9 runs selected by _harcot_runs
+  distinct cell ids the harness assigns: ['juniper-experiments']
+== lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: 12 registry rows, 5 runs selected by _harcot_runs
+  MULTI    run=20261202T013550Z-bbce cell_id(harness)=juniper-experiments own=f197b225d8049bf2 picked=f197b225d8049bf2 crossval=False
+  NONE     run=20261202T013550Z-6ce6 cell_id(harness)=juniper-experiments own=f197b225d8049bf2 picked=None crossval=False
+  NONE     run=20261202T013609Z-1739 cell_id(harness)=juniper-experiments own=6b8ef1f186830bd1 picked=None crossval=True
+  NONE     run=20261202T013609Z-f7d9 cell_id(harness)=juniper-experiments own=6b8ef1f186830bd1 picked=None crossval=True
+  MULTI    run=20261202T013627Z-206b cell_id(harness)=juniper-experiments own=6b8ef1f186830bd1 picked=6b8ef1f186830bd1 crossval=False
+  distinct cell ids the harness assigns: ['juniper-experiments']
+== lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: 12 registry rows, 12 runs selected by _harcot_runs
+  NONE     run=20261202T013705Z-0c3f cell_id(harness)=juniper-experiments own=575f38d6def06c2c picked=None crossval=True
+  distinct cell ids the harness assigns: ['juniper-experiments']
+== lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: 12 registry rows, 12 runs selected by _harcot_runs
+  distinct cell ids the harness assigns: ['juniper-experiments']
+counts: {"MULTI": 2, "NONE": 4, "OWN1": 68}
