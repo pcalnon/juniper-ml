@@ -1,0 +1,41 @@
+digraph lmu_regressor {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=12, labelloc=t, nodesep=0.35, ranksep=0.42, label="V1  LMURegressor (juniper-recurrence-model 0.6.0, pinned): an instrumented fit + predict of fold 4, aapl_2017-2024_lb64\nshapes recorded at fit (n = 1201 training windows); predict repeats them with n = 253 eval windows"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_input { label="describe_topology() node 'input' (frozen)"; style="rounded,filled"; fillcolor="#e8f0fb"; color="#7d9cc9";
+    X [label="X  (n, 64, 15)\n15 raw levels: open, high, low, close ... days_since_week52_low, days_since_report"];
+    dt [label="dt  (n, 64)\ncalendar-day gaps (seen: 1, 2, 3, 4); dt[:, 0] = 0"];
+    tdt [label="target_dt  (n,)\nforecast horizon (days)"];
+  }
+  subgraph cluster_memory { label="node 'memory' (frozen) with its recurrent self-edge"; style="rounded,filled"; fillcolor="#e9f5e9"; color="#7fb07f";
+    readin [label="identity read-in (D-WS4-1)\nfeature f drives memory f; no trained projection"];
+    mem [label="15 parallel Legendre memories, order d = 16\nshared fixed A (16, 16), B (16, 1); theta = 91 days (median window span)\neigen route: lambda (16,), V and Vinv (16, 16)"];
+    traj [label="state trajectory  (n, 64, 15, 16)"];
+    gather [label="gather the readout step k = T - 1  (index (n,))\nM = concat over features  (n, 240)"];
+  }
+  subgraph cluster_output { label="node 'output' (the only trained part)"; style="rounded,filled"; fillcolor="#fdf0e2"; color="#d6a46b";
+    std [label="standardise M with train-fold mean, std  (240,), (240,)"];
+    gcv [label="linear (carried row d): GCV over logspace(-6, 3, 60)\nfeatures [Mz | target_dt]  (n, 241), centred; selected lambda = 1000"];
+    coef [label="coef  (242, 1) = [240 memory | target_dt | bias]"];
+    phi [label="rff (carried row c): phi = sqrt(2/D) cos(Mz W + b)\nW (240, 256), b (256,), phi (n, 256); gamma = 0.05095"];
+    design [label="design [phi | target_dt | 1]  (n, 258); ridge 1\nbeta (258, 1)"];
+    yhat [label="y_hat  (n, 1)  (predict: (n_eval, 1))"];
+  }
+  topo [shape=note, style=filled, fillcolor="#f4f4f4", fontsize=9, label="describe_topology(): nodes input, memory, output; edges input->memory, memory->memory (recurrent), memory->output\nmeta: n_units 0, task_type regression, theta 91, d 16, time_unit 'steps', n_features 15, readout {kind: linear}\nchecks against the instrumented pass: d OK, n_features OK, F*d OK, theta OK, time_unit MISMATCH ('steps'; dt is calendar days)\nnot represented: F parallel memories, read-in, drive timing u[k-1], step gather, standardisation,\nRFF map, target_dt side channel, bias, ridge / GCV"];
+  X -> readin [label=" u (n, T, F)"];
+  readin -> mem;
+  mem -> mem [label=" m_k = Abar(dt_k) m_(k-1) + Bbar(dt_k) u_(k-1)", fontcolor="#2d6a2d"];
+  dt -> mem [style=dashed, label=" Abar, Bbar per gap"];
+  mem -> traj;
+  traj -> gather;
+  gather -> std;
+  std -> gcv;
+  std -> phi;
+  gcv -> coef;
+  coef -> yhat;
+  phi -> design;
+  design -> yhat;
+  tdt -> gcv [style=dashed, label=" side channel"];
+  tdt -> design [style=dashed];
+  yhat -> topo [style=invis];
+}

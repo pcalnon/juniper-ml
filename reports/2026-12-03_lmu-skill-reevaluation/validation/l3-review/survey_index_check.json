@@ -1,0 +1,672 @@
+{
+ "fetch_window": [
+  "2026-12-03T14:17:56+00:00",
+  "2026-12-03T14:18:03+00:00"
+ ],
+ "rows": [
+  {
+   "label": "netron",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "9.3.8",
+    "9.3.8"
+   ],
+   "released": [
+    "2026-11-27T19:47:19",
+    "2026-11-27T19:47:19"
+   ],
+   "licence_field": [
+    "MIT",
+    "MIT"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [],
+    []
+   ],
+   "n_runtime_requirements": [
+    0,
+    0
+   ],
+   "largest_wheel_bytes": [
+    3758148,
+    3758148
+   ],
+   "releases_365": [
+    59,
+    59
+   ],
+   "releases_730": [
+    131,
+    131
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "torchview",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "0.2.7",
+    "0.2.7"
+   ],
+   "released": [
+    "2025-04-22T20:47:26",
+    "2025-04-22T20:47:26"
+   ],
+   "licence_field": [
+    null,
+    null
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [
+     "License :: OSI Approved :: MIT License"
+    ],
+    [
+     "License :: OSI Approved :: MIT License"
+    ]
+   ],
+   "n_runtime_requirements": [
+    1,
+    1
+   ],
+   "largest_wheel_bytes": [
+    26103,
+    26103
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    1,
+    1
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "torchviz",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "0.0.3",
+    "0.0.3"
+   ],
+   "released": [
+    "2024-12-02T02:46:52",
+    "2024-12-02T02:46:52"
+   ],
+   "licence_field": [
+    "BSD",
+    "BSD"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [],
+    []
+   ],
+   "n_runtime_requirements": [
+    2,
+    2
+   ],
+   "largest_wheel_bytes": [
+    5708,
+    5708
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    0,
+    0
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "torchinfo",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "1.8.0",
+    "1.8.0"
+   ],
+   "released": [
+    "2023-05-14T19:23:24",
+    "2023-05-14T19:23:24"
+   ],
+   "licence_field": [
+    "MIT",
+    "MIT"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [
+     "License :: OSI Approved :: MIT License"
+    ],
+    [
+     "License :: OSI Approved :: MIT License"
+    ]
+   ],
+   "n_runtime_requirements": [
+    0,
+    0
+   ],
+   "largest_wheel_bytes": [
+    23377,
+    23377
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    0,
+    0
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "tensorboard",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "2.22.0",
+    "2.22.0"
+   ],
+   "released": [
+    "2026-12-03T02:37:41",
+    "2026-12-03T02:37:41"
+   ],
+   "licence_field": [
+    "Apache 2.0",
+    "Apache 2.0"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [
+     "License :: OSI Approved :: Apache Software License"
+    ],
+    [
+     "License :: OSI Approved :: Apache Software License"
+    ]
+   ],
+   "n_runtime_requirements": [
+    10,
+    10
+   ],
+   "largest_wheel_bytes": [
+    5557096,
+    5557096
+   ],
+   "releases_365": [
+    2,
+    2
+   ],
+   "releases_730": [
+    4,
+    4
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "keras",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "3.15.1",
+    "3.15.1"
+   ],
+   "released": [
+    "2026-07-29T18:20:12",
+    "2026-07-29T18:20:12"
+   ],
+   "licence_field": [
+    "Apache License 2.0",
+    "Apache License 2.0"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [],
+    []
+   ],
+   "n_runtime_requirements": [
+    8,
+    8
+   ],
+   "largest_wheel_bytes": [
+    2398595,
+    2398595
+   ],
+   "releases_365": [
+    11,
+    11
+   ],
+   "releases_730": [
+    21,
+    21
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "keras-lmu",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "0.9.0",
+    "0.9.0"
+   ],
+   "released": [
+    "2025-11-21T20:06:49",
+    "2025-11-21T20:06:49"
+   ],
+   "licence_field": [
+    "Proprietary",
+    "Proprietary"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [
+     "License :: Other/Proprietary License"
+    ],
+    [
+     "License :: Other/Proprietary License"
+    ]
+   ],
+   "n_runtime_requirements": [
+    3,
+    3
+   ],
+   "largest_wheel_bytes": [
+    24337,
+    24337
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    2,
+    2
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "nengo",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "4.1.0",
+    "4.1.0"
+   ],
+   "released": [
+    "2025-05-29T23:19:50",
+    "2025-05-29T23:19:50"
+   ],
+   "licence_field": [
+    "GNU General Public License, version 2",
+    "GNU General Public License, version 2"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [
+     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+    ],
+    [
+     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+    ]
+   ],
+   "n_runtime_requirements": [
+    1,
+    1
+   ],
+   "largest_wheel_bytes": [
+    542262,
+    542262
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    1,
+    1
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "nengo-gui",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "0.6.0",
+    "0.6.0"
+   ],
+   "released": [
+    "2025-05-29T23:37:16",
+    "2025-05-29T23:37:16"
+   ],
+   "licence_field": [
+    "GNU General Public License, version 2",
+    "GNU General Public License, version 2"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [
+     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+    ],
+    [
+     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+    ]
+   ],
+   "n_runtime_requirements": [
+    1,
+    1
+   ],
+   "largest_wheel_bytes": [
+    852094,
+    852094
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    1,
+    1
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "nengolib",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "0.5.2",
+    "0.5.2"
+   ],
+   "released": [
+    "2019-09-10T14:06:00",
+    "2019-09-10T14:06:00"
+   ],
+   "licence_field": [
+    "Free for non-commercial use (see Nengo license)",
+    "Free for non-commercial use (see Nengo license)"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [
+     "License :: Free for non-commercial use"
+    ],
+    [
+     "License :: Free for non-commercial use"
+    ]
+   ],
+   "n_runtime_requirements": [
+    3,
+    3
+   ],
+   "largest_wheel_bytes": [
+    117737,
+    117737
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    0,
+    0
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "graphviz",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "0.21",
+    "0.21"
+   ],
+   "released": [
+    "2025-06-15T09:35:04",
+    "2025-06-15T09:35:04"
+   ],
+   "licence_field": [
+    null,
+    null
+   ],
+   "licence_expression": [
+    "MIT",
+    "MIT"
+   ],
+   "classifiers": [
+    [],
+    []
+   ],
+   "n_runtime_requirements": [
+    0,
+    0
+   ],
+   "largest_wheel_bytes": [
+    47300,
+    47300
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    1,
+    1
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "pydot",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "4.0.1",
+    "4.0.1"
+   ],
+   "released": [
+    "2025-06-17T20:09:55",
+    "2025-06-17T20:09:55"
+   ],
+   "licence_field": [
+    null,
+    null
+   ],
+   "licence_expression": [
+    "MIT",
+    "MIT"
+   ],
+   "classifiers": [
+    [],
+    []
+   ],
+   "n_runtime_requirements": [
+    1,
+    1
+   ],
+   "largest_wheel_bytes": [
+    37087,
+    37087
+   ],
+   "releases_365": [
+    0,
+    0
+   ],
+   "releases_730": [
+    3,
+    3
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "matplotlib",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "3.11.2",
+    "3.11.2"
+   ],
+   "released": [
+    "2026-09-11T19:02:59",
+    "2026-09-11T19:02:59"
+   ],
+   "licence_field": [
+    "License agreement for matplotlib versions 1.3.0 and later",
+    "License agreement for matplotlib versions 1.3.0 and later"
+   ],
+   "licence_expression": [
+    null,
+    null
+   ],
+   "classifiers": [
+    [
+     "License :: OSI Approved :: Python Software Foundation License"
+    ],
+    [
+     "License :: OSI Approved :: Python Software Foundation License"
+    ]
+   ],
+   "n_runtime_requirements": [
+    9,
+    9
+   ],
+   "largest_wheel_bytes": [
+    10964946,
+    10964946
+   ],
+   "releases_365": [
+    7,
+    7
+   ],
+   "releases_730": [
+    14,
+    14
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "@mermaid-js/mermaid-cli",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "version": [
+    "12.2.0",
+    "12.2.0"
+   ],
+   "released": [
+    "2026-11-02T13:27:29.227Z",
+    "2026-11-02T13:27:29.227Z"
+   ],
+   "license": [
+    "MIT",
+    "MIT"
+   ],
+   "engines": [
+    {
+     "node": ">=22.13.0"
+    },
+    {
+     "node": ">=22.13.0"
+    }
+   ],
+   "peer": [
+    {
+     "puppeteer": "^25.0.0"
+    },
+    {
+     "puppeteer": "^25.0.0"
+    }
+   ],
+   "all_equal": true
+  },
+  {
+   "label": "graphviz/graphviz",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true,
+   "fetch_project": {
+    "label": "graphviz project",
+    "http": "200",
+    "ok": true,
+    "raw_copy_sha256_matches": true
+   },
+   "version": [
+    "16.1.2",
+    "16.1.2"
+   ],
+   "released": [
+    "2026-11-21T05:11:33.130Z",
+    "2026-11-21T05:11:33.130Z"
+   ],
+   "license": [
+    "Eclipse Public License 2.0",
+    "Eclipse Public License 2.0"
+   ],
+   "host_binary": "dot - graphviz version 14.1.2 (0)",
+   "all_equal": true
+  },
+  {
+   "label": "keras plot_model",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true
+  },
+  {
+   "label": "netron formats",
+   "http": "200",
+   "ok": true,
+   "raw_copy_sha256_matches": true
+  }
+ ]
+}

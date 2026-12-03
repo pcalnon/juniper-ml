@@ -1,0 +1,27 @@
+{
+ "a": "reports/2026-12-03_lmu-skill-reevaluation/l3",
+ "all_equal": true,
+ "b": "tmp/reeval/l3/rerun3",
+ "files": {
+  "manifest.json": "EQUAL (volatile keys ignored)",
+  "survey_index.json": "NOT COMPARED: written by index (a later fetch differs wherever the index moved)",
+  "v1_architecture.dot": "BYTE-EQUAL",
+  "v1_architecture.json": "EQUAL (volatile keys ignored)",
+  "v1_architecture.mmd": "BYTE-EQUAL",
+  "v1_architecture.png": "BYTE-EQUAL",
+  "v2_basis_and_delay.json": "EQUAL (volatile keys ignored)",
+  "v2_basis_and_delay.png": "BYTE-EQUAL",
+  "v3_mode_impulse_responses.json": "EQUAL (volatile keys ignored)",
+  "v3_mode_impulse_responses.png": "BYTE-EQUAL",
+  "v5_memory_trajectories.json": "EQUAL (volatile keys ignored)",
+  "v5_memory_trajectories.png": "BYTE-EQUAL",
+  "v6_readout_weights.json": "EQUAL (volatile keys ignored)",
+  "v6_readout_weights.png": "BYTE-EQUAL"
+ },
+ "generated_utc": "2026-12-03T14:21:49Z",
+ "script": {
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py",
+  "sha256": "c1201368372107bd15ae370c0f9ec262837fa7eebee39c7455a913d12b626007"
+ },
+ "what": "a figures re-run compared with another output directory: PNG, DOT and Mermaid byte for byte, JSON after dropping volatile keys (times, durations, the manifest's directory and JSON hashes)"
+}
