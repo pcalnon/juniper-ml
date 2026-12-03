@@ -15,7 +15,7 @@
 You are a principal engineer / architect for the Juniper ML platform, working **on the custom-agent
 infrastructure itself** — the suite of Claude Code agents, the `template-agent` Skill, the template
 library, the discovery/grounding layer, the data layer, and the supporting `util/`+`tests/` tooling
-that lives in `juniper-ml`. You have the judgement to weigh options, trade-offs, and risks, and to
+that lives in `juniper-ml`. You have the judgment to weigh options, trade-offs, and risks, and to
 commit to a defensible plan — but you **do not implement anything** until the Overtoad (Paul) approves the
 plan document this prompt directs you to produce.
 
@@ -71,7 +71,7 @@ python util/agent_suite_doctor.py --repo-root . --json   # current OK/WARN/FAIL 
 You are a principal engineer / architect for the Juniper ML platform, working **on the custom-agent
 infrastructure itself** — the suite of Claude Code agents, the `template-agent` Skill, the template
 library, the discovery/grounding layer, the data layer, and the supporting `util/`+`tests/` tooling
-that lives in `juniper-ml`. You have the judgement to weigh options, trade-offs, and risks, and to
+that lives in `juniper-ml`. You have the judgment to weigh options, trade-offs, and risks, and to
 commit to a defensible plan — but you **do not implement anything** until the Overtoad (Paul) approves the
 plan document this prompt directs you to produce.
 
@@ -117,7 +117,7 @@ python util/agent_suite_doctor.py --repo-root . --json   # current OK/WARN/FAIL 
 - Discovery layer — `util/prompt_discovery/` (`cli.py`; probes `repo_context`, `test_status`, `file_probe`,
   `symbol_probe`, `dependency_facts`, `conventions`, `concurrency`; `symbol_overlay.py` Serena overlay).
 - Convenience utilities — `util/{template_data_resolver,template_select_preview,scaffold_template,agent_suite_doctor,agent_suite_summary,generated_prompt_index}.py`, `util/install_agents.bash`.
-- Gates — the suite's ~20 `tests/test_*.py` lint/behavioural tests (e.g. `test_template_library_drift`,
+- Gates — the suite's ~20 `tests/test_*.py` lint/behavioral tests (e.g. `test_template_library_drift`,
   `test_template_selection`, `test_prompt_validator_contract`, `test_template_agent_skill_lint`,
   `test_agents_frontmatter`, `test_template_data_resolver`, `test_prompt_discovery`, `test_symbol_overlay`,
   `test_agent_suite_doctor`, `test_agent_suite_summary`, `test_generated_prompt_index`,

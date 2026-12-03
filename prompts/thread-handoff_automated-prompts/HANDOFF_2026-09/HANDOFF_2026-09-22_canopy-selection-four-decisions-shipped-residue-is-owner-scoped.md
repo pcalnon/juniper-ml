@@ -154,7 +154,7 @@ only `G7` anywhere in canopy `src/` is a header comment
 
 > **The revision merged as juniper-ml#2021 got this wrong in a way that inverted it.** Its
 > "a document does not count; only a PR or a branch does" carried **no time qualifier**, and no PR
-> exists for either item today — so read literally it cancelled "do not start" *immediately*, which
+> exists for either item today — so read literally it canceled "do not start" *immediately*, which
 > is the opposite of a claim lapse. A rule about what happens *after* a deadline has to say so in
 > the same sentence.
 
@@ -191,7 +191,7 @@ the `else` branch writes cascor-shaped meta via h5py — zero LMU state — and 
 > §8 item 3 and §11.4 step 3 both name two. Peer session `canopy` **claims wave 3 and will handle
 > all three there.**
 >
-> Cited by behaviour rather than line: the peer's line numbers are from `886147b5` and do not match
+> Cited by behavior rather than line: the peer's line numbers are from `886147b5` and do not match
 > a current checkout. Locate by the `backend_type == "service"` predicate on the snapshot routes.
 
 > **That gate is deliberate, not an oversight.** `main.py` carries the A1-iii-a rationale beside it:
@@ -309,7 +309,7 @@ is now `VERSION = "5.0.0"`.
 
 **12. `A-N9`** — no `ModelSpec.supported_task_types` contains `"structured"`. #648 corrected the
 *comment* that said the vocabulary had two values; the gap stands. A future `structured` generator
-is compatible with nothing and greys out everywhere.
+is compatible with nothing and grays out everywhere.
 
 **13. canopy#649 fixed half of the predecessor's item 10.** That item said explicitly *"Not confined
 to the X7 modules"*. #649 touched **one file**. The named test is untouched at
@@ -401,7 +401,7 @@ accessibility clause stays open.**
 `dashboard_manager.py:6154-6155`, the restart-modal opener:
 `if not selection_axis_unset(dataset_type) and dataset_type not in enabled: dataset_type =
 enabled[0] if enabled else None`. A stranded **non-`⊥`** dataset is still replaced by the first
-enabled option — the behaviour canopy#652 removed from the sidebar. `⊥` itself is correctly
+enabled option — the behavior canopy#652 removed from the sidebar. `⊥` itself is correctly
 preserved, and the in-code rationale ("never seed the field with a value its own list disables") is
 defensible, so **this may be deliberate — but it was never ruled under OQ-6**, and the ratification
 in `…MODEL-DATASET-SELECTION-DESIGN.md` §5.6.1 does not mention it. After #652 the sidebar rarely
@@ -609,7 +609,7 @@ session, none by this one:
 | **`G7` called "the acceptance criterion for items 1 and 3"** — it is **dataset-axis only** and cannot fail on a `Y3` defect | scoped to item 1, and **the missing Y3 guardrail is now recorded as a gap** under item 3 |
 | **the order line put item 2 before hydration** — contradicting `D-N10` *and* item 2's own text | items **1, 3, 3b** are design PR 2; **item 2 follows** |
 | the count again (`8` counted openers and a probe as drivers; `14` was mis-described) | **taxonomy table** replaces the number — 17 / 14 / 8 / **4** / 6 / 10, each row with its criterion |
-| the lapse had **no time qualifier**, so read literally it cancelled the claim immediately | rewritten: the claim **holds until** the date, and the PR-or-branch test applies **from** it |
+| the lapse had **no time qualifier**, so read literally it canceled the claim immediately | rewritten: the claim **holds until** the date, and the PR-or-branch test applies **from** it |
 | "why 3b" named the wrong externally-cited items; § Verification commands had no `G7` check | corrected to **4, 6, 14, 15, 19, 21, 22**; a `G7` check added |
 | "18–23 … this document dropped them" — 22 was never in it, 23 is already fixed | range line now distinguishes dropped / never-carried / already-shipped |
 | "round 2 shipped the truncated quote" — it is identical in #2014 | attributed to **both** earlier revisions |
@@ -638,7 +638,7 @@ you changed (ranges, orders, counts, "the only X") rather than the change itself
 >   all of them incidental matches in docstrings and comments.
 >
 > Both are now **candidate finders that say so**, with the measured result recorded beside them.
-> **A verification command is an assertion about the world and needs the same scepticism as a
+> **A verification command is an assertion about the world and needs the same skepticism as a
 > sentence** — including "does it produce this output because the claim is true, or because the
 > command is too narrow to see the counter-example?"
 

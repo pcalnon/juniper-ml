@@ -142,7 +142,7 @@ for d in ~/.local/state/juniper-experiments/g4-paired-cap16-post587/cli-*; do gr
 ```
 
 **Acceptance — read the ungraceful-stop COUNT, not the time.** #587 shipped two independent
-changes: (a) the feeder-flush fix (`cancel_join_thread` + drain) — the hypothesised mechanism — and
+changes: (a) the feeder-flush fix (`cancel_join_thread` + drain) — the hypothesized mechanism — and
 (b) a **shared** 5 s grace + 1 s kill deadline replacing seven serial `join(5.0)`s. **(b) alone caps
 teardown at ≈ 5 + 1 + 7×0.5 ≈ 10 s even if (a) is wrong**, so `train_other` can never "stay high"
 on a #587 build and a time-only reading would call a still-broken pool "fixed". The discriminator
@@ -324,7 +324,7 @@ Another session ("T6 re-baseline E-A/E-I/E-C"; its cross-session socket was
 may not be loaded in a fresh session, and a socket file's existence proves nothing) holds
 the next exclusive GPU window (~7–9.5 GPU-hours). **This session committed: no CPU/GPU-heavy suites
 until it announces completion.** Its drain watch requires experiment ports + the canopy-E2E trio
-(8202/8101/8051) clear, load1 < 4, GPU < 1 GiB. Honour that; if Paul arbitrates differently, his
+(8202/8101/8051) clear, load1 < 4, GPU < 1 GiB. Honor that; if Paul arbitrates differently, his
 call wins.
 
 **Checkout FREEZE (asked by the T6 successor session, 2026-08-25 late):** from T6's LAUNCH
