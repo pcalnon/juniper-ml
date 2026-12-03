@@ -7,7 +7,7 @@ Evidence for the arc planned in
 whose own evidence is [`reports/2026-12-01_lmu-equities-skill-study/`](../2026-12-01_lmu-equities-skill-study/).
 
 Phase 0 (the design and its adversarial review) is done. Phase 1 has its pre-registration and its pinned environment
-(below). Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
+(below), and its lines LD, L0, L1 (part 1) and L3 have landed. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
 Part 4.4 gives the rules).
 
 ## The Phase-1 pre-registration
@@ -33,6 +33,18 @@ Part 4.4 gives the rules).
 `util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py` puts the pinned model first on `sys.path` and refuses to run when any
 pinned file, or the pre-registration, differs from its recorded sha256 (the plan's Part 4.3).
 
+## `ld/` -- line LD, the dataset audit
+
+The evidence of
+[`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md`](../../notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md):
+checks LD1 to LD8 over the study's 44 archived datasets, the 44 dataset metas with their sha256, the rulings (USABLE,
+CORRECTED or EXCLUDED per dataset and column, frozen before any recomputation was read), and the recomputations of the
+touched study cells, each first reproduced bit for bit. Every output carries a `.sha256` sidecar, and
+`util/ad-hoc/2026-12-03_lmu_reeval_ld_verify_outputs.py` checks them against hashes the note records. The scripts
+(`util/ad-hoc/2026-12-03_lmu_reeval_ld_*.py`) write here only with `--publish`. No price row is written to any file. Its
+result review (three lanes, HIGH rigor) is in `validation/ld-review/`, with the note as it stood when the rulings were
+frozen (`ld_note_at_rulings_freeze.md`, sha256 in `rulings_frozen.sha256`).
+
 ## `l3/` -- line L3, topology visualization
 
 The figures and data of
@@ -43,6 +55,25 @@ a PNG with the JSON behind it; `survey_index.json` records every package-index f
 `determinism_check.json` record the run. V4 waits for L0's N7 table and V7 for L5. No price value is written to any file.
 Its result review (one lane) is in `validation/l3-review/`: findings, fixes, and the reviewer's independent V2
 computation and V6 ablation.
+
+## `l1/` -- line L1, the literature review (part 1)
+
+The evidence of
+[`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`](../../notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md):
+the protocol (written before the first search), the search log and PRISMA counts, the catalogue (every source fetched
+raw, its sha256, excerpts of at most 50 words, the screen grades and the mapped effects), the effects tables, the
+identity check and the verify report. Raw source texts stay outside git. Part 1 computes no plausible effect size and no
+E5 verdict; the note's Part 9 lists what part 2 must do first. Its result review (two lanes) is in `validation/l1-review/`.
+
+## `l0/` -- line L0, the implementation audit
+
+The evidence of
+[`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md`](../../notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md):
+the clause ledger (`ledger.md`, `ledger.json`), the numeric checks N1 to N8 (`n1_` to `n8_` JSON files,
+`checks_summary.md` with each output's sha256), the cell grades for gate G1 (`cell_grades.json`), the study's operating
+points (`n7_operating_points.json`, the input of L3's figure V4), and `annotations/` (the owner's annotated copy: every
+stroke located, its disposition, and the crops, as Git LFS pointers). Its result review (three lanes, HIGH rigor) is in
+`validation/l0-review/`.
 
 ## `validation/` -- the design review of the plan
 
