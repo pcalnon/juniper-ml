@@ -55,7 +55,7 @@ The owner's last request in this arc, verbatim: "let's publish ml#2062 changes o
   - **Release `v0.11.3`**:
     - published 2026-10-26 10:20:47Z, with its tag at `a771a5b8`, and it is the repo's latest;
     - cut after that commit's `ci.yml` run 40304903536 went green;
-    - its notes are one `### Fixed` section (#2062 and #2330), labelled PATCH.
+    - its notes are one `### Fixed` section (#2062 and #2330), labeled PATCH.
   - **Archive ml#2350** (`notes/releases/RELEASE_NOTES_v0.11.3.md`) merged by its armed auto-merge at 10:31:48Z as `8b2221d3`. The archive on `main` matches the Release body (`diff -B`).
   - **Publish run 40306687867**: Build and Validate and Publish to TestPyPI succeeded, and Publish to PyPI is `waiting`. `pending_deployments` lists `pypi` (environment id 12341743943), and the ceremony's second `--execute` reported `PENDING_PYPI_APPROVAL`.
   - **Two `[Unreleased]` PRs were open at the cut.** Each was settled with its owner, a turing session, by message:
