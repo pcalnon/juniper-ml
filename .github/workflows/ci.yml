@@ -2905,7 +2905,7 @@ jobs:
         claude_agent_guard_brace_cap claude_agent_guard_git_sign_abbrev claude_agent_guard_push_signed_abbrev
         claude_agent_guard_nest_depth claude_agent_guard_push_signed claude_agent_guard_ansi_escapes claude_agent_guard_gpgsign_off claude_agent_guard_sign_edges
         git_remote_alias_check headless_signing_preflight juniper_repo_ssh_setup home_path_literal_check configure_commit_signing
-        host_state_probe host_state_check
+        host_state_probe host_state_check host_state_gate_boundaries
         mcp_setup
       HOST_TOOLING_PATHS: >-
         util/juniper_clone.bash util/find_encryption_readme_notes.bash util/macvm_ctl.bash
