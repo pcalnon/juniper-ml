@@ -1,0 +1,29 @@
+NPZ keys: ['X_test', 'X_train', 'X_val', 'date_test', 'date_train', 'date_val', 'dt_test', 'dt_train', 'dt_val', 'observed_mask_test', 'observed_mask_train', 'observed_mask_val', 'target_dt_test', 'target_dt_train', 'target_dt_val', 'ticker_code_test', 'ticker_code_train', 'ticker_code_val', 'ticker_vocab', 'window_end_date_test', 'window_end_date_train', 'window_end_date_val', 'y_reg_test', 'y_reg_train', 'y_reg_val', 'y_test', 'y_train', 'y_val']
+== window-end date ranges per dataset (all partitions) and per partition
+  c1_2015-2022_lb32        all 8650 20150218..20211229 | train 6890 20150218..20200806; val 880 20200807..20210420; test 880 20210421..20211229
+  c1_2015-2022_lb64        all 8490 20150406..20211229 | train 6730 20150406..20200806; val 880 20200807..20210420; test 880 20210421..20211229
+  c2_2015-2022_lb32        all 8650 20150218..20211229 | train 6890 20150218..20200806; val 880 20200807..20210420; test 880 20210421..20211229
+  c2_2015-2022_lb64        all 8490 20150406..20211229 | train 6730 20150406..20200806; val 880 20200807..20210420; test 880 20210421..20211229
+  aapl_2015-2022_lb32      all 1730 20150218..20211229 | train 1378 20150218..20200806; val 176 20200807..20210420; test 176 20210421..20211229
+  aapl_2015-2022_lb64      all 1698 20150406..20211229 | train 1346 20150406..20200806; val 176 20200807..20210420; test 176 20210421..20211229
+  megacap5_2015-2022_lb32  all 8650 20150218..20211229 | train 6890 20150218..20200806; val 880 20200807..20210420; test 880 20210421..20211229
+  megacap5_2015-2022_lb64  all 8490 20150406..20211229 | train 6730 20150406..20200806; val 880 20200807..20210420; test 880 20210421..20211229
+  sector5_2015-2022_lb32   all 8650 20150218..20211229 | train 6890 20150218..20200806; val 880 20200807..20210420; test 880 20210421..20211229
+  megacap5_2017-2024_lb32  all 8635 20170216..20231227 | train 6875 20170216..20220803; val 880 20220804..20230417; test 880 20230418..20231227
+  megacap5_2017-2024_lb64  all 8475 20170404..20231227 | train 6715 20170404..20220803; val 880 20220804..20230417; test 880 20230418..20231227
+  sector5_2017-2024_lb32   all 8635 20170216..20231227 | train 6875 20170216..20220803; val 880 20220804..20230417; test 880 20230418..20231227
+  sector5_2017-2024_lb64   all 8475 20170404..20231227 | train 6715 20170404..20220803; val 880 20220804..20230417; test 880 20230418..20231227
+  megacap5_2019-2026_lb32  all 8635 20190215..20251229 | train 6875 20190215..20240802; val 880 20240805..20250416; test 880 20250417..20251229
+  megacap5_2019-2026_lb64  all 8475 20190403..20251229 | train 6715 20190403..20240802; val 880 20240805..20250416; test 880 20250417..20251229
+  sector5_2019-2026_lb32   all 8635 20190215..20251229 | train 6875 20190215..20240802; val 880 20240805..20250416; test 880 20250417..20251229
+  sector5_2019-2026_lb64   all 8475 20190403..20251229 | train 6715 20190403..20240802; val 880 20240805..20250416; test 880 20250417..20251229
+
+== C3 pool vs D 2017-2024 (same universe)
+  megacap5 lb32: C3 pool 7755 (20190215..20250416); shared with D 2017-2024 pool 5245 (67.63%); with D 2017-2024 any partition 6125 (78.98%); D test 880 rows 20230418..20231227 inside C3 pool 880; C3 pool rows in no D dataset of this universe: 1630 (dates 20231228..20250416); C3 pool rows <= 20231227 not in any D dataset: 0
+      C3 test 880 rows 20250417..20251229; C3 all-partition rows in no D dataset: 2510
+  megacap5 lb64: C3 pool 7595 (20190403..20250416); shared with D 2017-2024 pool 5085 (66.95%); with D 2017-2024 any partition 5965 (78.54%); D test 880 rows 20230418..20231227 inside C3 pool 880; C3 pool rows in no D dataset of this universe: 1630 (dates 20231228..20250416); C3 pool rows <= 20231227 not in any D dataset: 0
+      C3 test 880 rows 20250417..20251229; C3 all-partition rows in no D dataset: 2510
+  sector5 lb32: C3 pool 7755 (20190215..20250416); shared with D 2017-2024 pool 5245 (67.63%); with D 2017-2024 any partition 6125 (78.98%); D test 880 rows 20230418..20231227 inside C3 pool 880; C3 pool rows in no D dataset of this universe: 1630 (dates 20231228..20250416); C3 pool rows <= 20231227 not in any D dataset: 0
+      C3 test 880 rows 20250417..20251229; C3 all-partition rows in no D dataset: 2510
+  sector5 lb64: C3 pool 7595 (20190403..20250416); shared with D 2017-2024 pool 5085 (66.95%); with D 2017-2024 any partition 5965 (78.54%); D test 880 rows 20230418..20231227 inside C3 pool 880; C3 pool rows in no D dataset of this universe: 1630 (dates 20231228..20250416); C3 pool rows <= 20231227 not in any D dataset: 0
+      C3 test 880 rows 20250417..20251229; C3 all-partition rows in no D dataset: 2510

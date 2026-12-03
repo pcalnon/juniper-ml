@@ -1,0 +1,52 @@
+reports/2026-12-01_lmu-equities-skill-study/results/s1_ofat.jsonl.gz: 1152 records, 1140 task ids, 12 duplicated
+  0af7ace673b11a7e: lines [308, 329] shas ['450efe2a', '450efe2a'] pids [3045244, 3045242] equal=True
+  2981dec7ff2a8e29: lines [969, 988] shas ['450efe2a', '450efe2a'] pids [3045245, 3045239] equal=True
+  2d03bf1bb1584e13: lines [666, 693] shas ['450efe2a', '450efe2a'] pids [3045242, 3045243] equal=True
+  2f85e0faa89e9e0b: lines [1035, 1062] shas ['450efe2a', '450efe2a'] pids [3045242, 3045244] equal=True
+  40340cf9d463a8e6: lines [447, 477] shas ['450efe2a', '450efe2a'] pids [3045246, 3045244] equal=True
+  60ccec722f57fedc: lines [587, 621] shas ['450efe2a', '450efe2a'] pids [3045242, 3045244] equal=True
+  8b4ff11cac4b2b50: lines [807, 840] shas ['450efe2a', '450efe2a'] pids [3045239, 3045244] equal=True
+  984765d92c33cfd2: lines [531, 549] shas ['450efe2a', '450efe2a'] pids [3045248, 3045248] equal=True
+  b6a2e85db7377de2: lines [885, 917] shas ['450efe2a', '450efe2a'] pids [3045246, 3045239] equal=True
+  c326f8b0effcdc42: lines [386, 399] shas ['450efe2a', '450efe2a'] pids [3045244, 3045246] equal=True
+  e4ea91dd291e9ad4: lines [741, 769] shas ['450efe2a', '450efe2a'] pids [3045246, 3045244] equal=True
+  fe4b26f008301467: lines [1105, 1134] shas ['450efe2a', '450efe2a'] pids [3045242, 3045248] equal=True
+reports/2026-12-01_lmu-equities-skill-study/results/g02_prototypes.jsonl.gz: 1104 records, 1104 task ids, 0 duplicated
+reports/2026-12-01_lmu-equities-skill-study/results/g03_volatility_control_trends.jsonl.gz: 696 records, 672 task ids, 24 duplicated
+  01b7bff17d4fc142: lines [607, 613] shas ['27a0cefb', '27a0cefb'] pids [3079862, 3079862] equal=True
+  01f58df91120fe42: lines [533, 535] shas ['27a0cefb', '27a0cefb'] pids [3079846, 3079861] equal=True
+  2071ee33437faec3: lines [437, 440] shas ['27a0cefb', '27a0cefb'] pids [3079852, 3079843] equal=True
+  2bd861e0a1f63378: lines [303, 304] shas ['27a0cefb', '27a0cefb'] pids [3079848, 3079861] equal=True
+  2e259c5b38c74b0e: lines [351, 352] shas ['27a0cefb', '27a0cefb'] pids [3079857, 3079863] equal=True
+  4289db653447ad0f: lines [246, 249] shas ['27a0cefb', '27a0cefb'] pids [3079847, 3079863] equal=True
+  45a4ac4e8e0bbe6a: lines [415, 420] shas ['27a0cefb', '27a0cefb'] pids [3079862, 3079863] equal=True
+  4e48654d5419ad60: lines [119, 121] shas ['27a0cefb', '27a0cefb'] pids [3079846, 3079852] equal=True
+  50d64c4823bdd053: lines [16, 19] shas ['27a0cefb', '27a0cefb'] pids [3079862, 3079863] equal=True
+  51acedf5ede89c15: lines [187, 189] shas ['27a0cefb', '27a0cefb'] pids [3079850, 3079846] equal=True
+  5aef0186a040fb84: lines [261, 267] shas ['27a0cefb', '27a0cefb'] pids [3079861, 3079846] equal=True
+  60c34a684e010361: lines [375, 388] shas ['27a0cefb', '27a0cefb'] pids [3079857, 3079843] equal=True
+  61d563167e04b2be: lines [490, 498] shas ['27a0cefb', '27a0cefb'] pids [3079849, 3079848] equal=True
+  64096197a188badc: lines [31, 35] shas ['27a0cefb', '27a0cefb'] pids [3079861, 3079851] equal=True
+  6f083c09f13e0c78: lines [467, 468] shas ['27a0cefb', '27a0cefb'] pids [3079850, 3079847] equal=True
+  7aaa38c3dbb90d2e: lines [207, 208] shas ['27a0cefb', '27a0cefb'] pids [3079850, 3079861] equal=True
+  89ad34a4e8e2a9b5: lines [321, 332] shas ['27a0cefb', '27a0cefb'] pids [3079852, 3079851] equal=True
+  acfaf4178820b973: lines [667, 679] shas ['27a0cefb', '27a0cefb'] pids [3079846, 3079863] equal=True
+  c69e00fe16183474: lines [554, 557] shas ['27a0cefb', '27a0cefb'] pids [3079849, 3079847] equal=True
+  e3b1b843846d9b3a: lines [68, 70] shas ['27a0cefb', '27a0cefb'] pids [3079850, 3079846] equal=True
+  e580db7aea72d79b: lines [85, 92] shas ['27a0cefb', '27a0cefb'] pids [3079861, 3079861] equal=True
+  e84aec495c199655: lines [146, 150] shas ['27a0cefb', '27a0cefb'] pids [3079852, 3079852] equal=True
+  f176057f6f418eb0: lines [648, 649] shas ['27a0cefb', '27a0cefb'] pids [3079848, 3079846] equal=True
+  fbc263d93e8dcda4: lines [583, 587] shas ['27a0cefb', '27a0cefb'] pids [3079850, 3079863] equal=True
+reports/2026-12-01_lmu-equities-skill-study/results/g04_std_guard_abstain.jsonl.gz: 1116 records, 1116 task ids, 0 duplicated
+reports/2026-12-01_lmu-equities-skill-study/results/g05_clamp.jsonl.gz: 672 records, 672 task ids, 0 duplicated
+reports/2026-12-01_lmu-equities-skill-study/results/g06_confirmation.jsonl.gz: 40 records, 32 task ids, 8 duplicated
+  1a997ed8b3b5327e: lines [19, 20] shas ['3de20adb', '3de20adb'] pids [3104073, 3104079] equal=True
+  3911e6a4e73cb5db: lines [7, 9] shas ['3de20adb', '3de20adb'] pids [3104079, 3104084] equal=True
+  6beb4444571c6b10: lines [28, 30] shas ['3de20adb', '3de20adb'] pids [3104081, 3104082] equal=True
+  935d39fb045ed630: lines [10, 13] shas ['3de20adb', '3de20adb'] pids [3104080, 3104081] equal=True
+  c675d084e7edde1c: lines [37, 38] shas ['3de20adb', '3de20adb'] pids [3104077, 3104079] equal=True
+  cccdfc46a2d435b2: lines [5, 6] shas ['3de20adb', '3de20adb'] pids [3104076, 3104073] equal=True
+  d06124fb525b2969: lines [29, 34] shas ['3de20adb', '3de20adb'] pids [3104080, 3104078] equal=True
+  d718135bdb50bde8: lines [18, 21] shas ['3de20adb', '3de20adb'] pids [3104083, 3104082] equal=True
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: 108 records, 108 task ids, 0 duplicated
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_confirm.jsonl.gz: 24 records, 24 task ids, 0 duplicated

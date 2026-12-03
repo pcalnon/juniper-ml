@@ -1,0 +1,6 @@
+   C3 c001-4aaec7fd max|d|=2.22e-16
+   C3 c002-3d0918c7 max|d|=2.22e-16
+== lmu-equities-c3-confirmation-2019-2026-20261202T013704Z: service cells with crossval=12 matched=12 bit-exact=3 max|d|=6.88e-13 worst=('c011-22e905af', 'linear', 'gcv')
+== lmu-equities-c1-confirmation-2015-2022-20261202T014235Z: service cells with crossval=12 matched=12 bit-exact=4 max|d|=1.33e-15 worst=('c011-a6602bcd', 'linear', 'gcv')
+== lmu-equities-c1-confirmation-2015-2022-20261202T013550Z: service cells with crossval=2 matched=2 bit-exact=1 max|d|=6.66e-16 worst=('c007-0c0c59c4', 'rff', 1.0)
+L1: archive crossval fold r2 == parity file stored_fold_r2 in 36 of 36 runs

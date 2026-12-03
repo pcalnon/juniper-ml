@@ -1,0 +1,23 @@
+=== section 8 10:05:35Z
+probe theta 5 exit 0
+probe theta 10 exit 0
+probe theta 21 exit 0
+probe d2 exit 0
+gcv_abstention_aapl2017lb64_d16_theta5.json: BYTE
+gcv_abstention_aapl2017lb64_d16_theta10.json: BYTE
+gcv_abstention_aapl2017lb64_d16_theta21.json: BYTE
+gcv_abstention_aapl2017lb64_d2_thetaauto.json: BYTE
+=== section 9 10:05:39Z
+wrote tmp/validation-r2-c/figures/s1_rff_knobs.png
+fig1 exit 0
+wrote tmp/validation-r2-c/figures/s1_linear_knobs.png
+fig2 exit 0
+wrote tmp/validation-r2-c/figures/s2_return_prototypes.png
+fig3 exit 0
+wrote tmp/validation-r2-c/figures/s3_volatility_trends.png
+fig4 exit 0
+s1_rff_knobs.png: BYTE
+s1_linear_knobs.png: BYTE
+s2_return_prototypes.png: BYTE
+s3_volatility_trends.png: BYTE
+end 10:05:50Z

@@ -1,0 +1,23 @@
+  '...' shorthand '.../c3-confirmation-2019-2026.yaml' -> ['/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/util/experiments/suites/lmu-equities/c3-confirmation-2019-2026.yaml']
+  '...' shorthand '.../readouts.py' -> ['/home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-model/juniper_recurrence_model/readouts.py']
+  '...' shorthand '.../routers/crossval.py' -> ['/home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence/juniper_recurrence/routers/crossval.py']
+  '...' shorthand '.../units/lmu_varstep.py' -> ['/home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-model/juniper_recurrence_model/units/lmu_varstep.py']
+path-like tokens resolved: 115; unresolved: 11
+  UNRESOLVED: '/v1/crossval' -> '/v1/crossval'
+  UNRESOLVED: '/v1/predict' -> '/v1/predict'
+  UNRESOLVED: '/v1/train' -> '/v1/train'
+  UNRESOLVED: 'cells.tar.gz' -> 'cells.tar.gz'
+  UNRESOLVED: 'crossval_response.json' -> 'crossval_response.json'
+  UNRESOLVED: 'data.py' -> 'data.py'
+  UNRESOLVED: 'notes/JUNIPER_2026-11-10_JUNIPER-HARCOT_FIRST-PASS-EQUITIES-STUDY-RUNNER-DESIGN-AND-PLAN.md' -> 'notes/JUNIPER_2026-11-10_JUNIPER-HARCOT_FIRST-PASS-EQUITIES-STUDY-RUNNER-DESIGN-AND-PLAN.md'
+  UNRESOLVED: 'ports.json' -> 'ports.json'
+  UNRESOLVED: 'run_experiment.py' -> 'run_experiment.py'
+  UNRESOLVED: 'task/owner-is-the-overtoad' -> 'task/owner-is-the-overtoad'
+  UNRESOLVED: 'teardown.json' -> 'teardown.json'
+  s04_power.out: ['validation/validation-laneB/s04_power.out']
+  s06_power_shrunk.out: ['validation/validation-laneB/s06_power_shrunk.out']
+  s06_power_shrunk.py: ['validation/validation-laneB/s06_power_shrunk.py']
+  t03_proto_identity.py: ['validation/validation-laneC/t03_proto_identity.py']
+  t13_panel_guards.py: ['validation/validation-laneC/t13_panel_guards.py']
+  t07_out.txt: ['validation/validation-laneC/t07_out.txt']
+  juniper-harcot/conf/base/recurrence-equities.yaml line 35: '  default_ridge: gcv                   # the service default; the train: block below pins its own ridge'; lines with 'ridge': [(17, '#   - outputs.grafana_bridge: false. harcot reads results from the run directory.'), (21, '# RFF readout, ridge 1.0, 256 features, median gamma, d 16.'), (35, 'default_ridge: gcv                   # the service default; the train: block below pins its own ridge'), (54, 'ridge: 1.0'), (71, 'grafana_bridge: false')]

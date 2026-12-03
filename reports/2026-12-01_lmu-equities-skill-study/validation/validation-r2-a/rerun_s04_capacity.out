@@ -1,0 +1,5 @@
+|y| raw inputs (a) rff ridge 1e5    mean cv_r2 -0.0760  R2os +0.0001 [+0.0000,+0.0002]  dm_t +2.95 [+0.81,+5.26]  IC -0.028  skill 9/12
+|y| raw inputs (c) rff ridge 1.0    mean cv_r2 -0.1438  R2os +0.0033 [-0.0983,+0.0985]  dm_t -0.04 [-3.01,+1.91]  IC +0.155  skill 0/12
+|y| raw inputs rff ridge 1000       mean cv_r2 -0.0710  R2os +0.0059 [+0.0006,+0.0112]  dm_t +3.60 [+0.48,+5.98]  IC +0.022  skill 10/12
+|y| raw inputs linear ridge 1e4     mean cv_r2 -0.0842  R2os +0.0270 [-0.0494,+0.0728]  dm_t +1.21 [-1.47,+2.23]  IC +0.164  skill 3/12
+|y| raw inputs linear ridge 1e6     mean cv_r2 -0.0744  R2os +0.0018 [-0.0004,+0.0038]  dm_t +2.05 [-0.29,+4.48]  IC +0.001  skill 6/12

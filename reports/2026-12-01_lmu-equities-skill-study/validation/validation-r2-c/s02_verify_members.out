@@ -1,0 +1,79 @@
+manifest archive path: /home/pcalnon/Development/python/Juniper/backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz
+archive sha256: 6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403 == manifest: True
+manifest members: 104
+manifest member kinds: {'npz': 44, 'equities-cache/ohlcv': 40, 'equities-cache/shares': 20}
+manifest keys per member: ['arcname', 'bytes', 'checksum', 'dataset', 'dataset_id', 'sha256', 'source']
+member mismatches: 0
+files in the extraction not in the manifest: 0 []
+tar members: 104 types: {'file': 104}
+tar member names == manifest arcnames: True
+archived mtime (UTC) datasets                         n= 44 min 2026-11-18T01:03:37Z max 2026-12-02T00:50:26Z
+archived mtime (UTC) equities-cache/ohlcv/AAPL_2015-01-01_2022-01-01.csv n=  1 min 2026-11-10T15:29:01Z max 2026-11-10T15:29:01Z
+archived mtime (UTC) equities-cache/ohlcv/AAPL_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T01:53:00Z max 2026-11-11T01:53:00Z
+archived mtime (UTC) equities-cache/ohlcv/AAPL_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:45:32Z max 2026-12-02T00:45:32Z
+archived mtime (UTC) equities-cache/ohlcv/AMZN_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T01:56:18Z max 2026-11-11T01:56:18Z
+archived mtime (UTC) equities-cache/ohlcv/AMZN_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:04:37Z max 2026-11-11T02:04:37Z
+archived mtime (UTC) equities-cache/ohlcv/AMZN_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:45:39Z max 2026-12-02T00:45:39Z
+archived mtime (UTC) equities-cache/ohlcv/CAT_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T02:13:27Z max 2026-11-11T02:13:27Z
+archived mtime (UTC) equities-cache/ohlcv/CAT_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:22:10Z max 2026-11-11T02:22:10Z
+archived mtime (UTC) equities-cache/ohlcv/CAT_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:46:51Z max 2026-12-02T00:46:51Z
+archived mtime (UTC) equities-cache/ohlcv/CSCO_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:44:23Z max 2026-12-02T00:44:23Z
+archived mtime (UTC) equities-cache/ohlcv/GOOGL_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T01:56:15Z max 2026-11-11T01:56:15Z
+archived mtime (UTC) equities-cache/ohlcv/GOOGL_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:04:35Z max 2026-11-11T02:04:35Z
+archived mtime (UTC) equities-cache/ohlcv/GOOGL_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:45:37Z max 2026-12-02T00:45:37Z
+archived mtime (UTC) equities-cache/ohlcv/HD_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:43:18Z max 2026-12-02T00:43:18Z
+archived mtime (UTC) equities-cache/ohlcv/HON_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:44:27Z max 2026-12-02T00:44:27Z
+archived mtime (UTC) equities-cache/ohlcv/JNJ_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T02:13:23Z max 2026-11-11T02:13:23Z
+archived mtime (UTC) equities-cache/ohlcv/JNJ_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:22:07Z max 2026-11-11T02:22:07Z
+archived mtime (UTC) equities-cache/ohlcv/JNJ_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:46:47Z max 2026-12-02T00:46:47Z
+archived mtime (UTC) equities-cache/ohlcv/JPM_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T02:13:19Z max 2026-11-11T02:13:19Z
+archived mtime (UTC) equities-cache/ohlcv/JPM_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:22:03Z max 2026-11-11T02:22:03Z
+archived mtime (UTC) equities-cache/ohlcv/JPM_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:46:42Z max 2026-12-02T00:46:42Z
+archived mtime (UTC) equities-cache/ohlcv/KO_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:43:16Z max 2026-12-02T00:43:16Z
+archived mtime (UTC) equities-cache/ohlcv/MRK_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:44:25Z max 2026-12-02T00:44:25Z
+archived mtime (UTC) equities-cache/ohlcv/MSFT_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T01:56:10Z max 2026-11-11T01:56:10Z
+archived mtime (UTC) equities-cache/ohlcv/MSFT_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:04:33Z max 2026-11-11T02:04:33Z
+archived mtime (UTC) equities-cache/ohlcv/MSFT_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:45:35Z max 2026-12-02T00:45:35Z
+archived mtime (UTC) equities-cache/ohlcv/NEE_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:43:24Z max 2026-12-02T00:43:24Z
+archived mtime (UTC) equities-cache/ohlcv/NVDA_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T01:56:23Z max 2026-11-11T01:56:23Z
+archived mtime (UTC) equities-cache/ohlcv/NVDA_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:04:39Z max 2026-11-11T02:04:39Z
+archived mtime (UTC) equities-cache/ohlcv/NVDA_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:45:41Z max 2026-12-02T00:45:41Z
+archived mtime (UTC) equities-cache/ohlcv/ORCL_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:43:25Z max 2026-12-02T00:43:25Z
+archived mtime (UTC) equities-cache/ohlcv/PEP_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:44:30Z max 2026-12-02T00:44:30Z
+archived mtime (UTC) equities-cache/ohlcv/PG_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T02:13:25Z max 2026-11-11T02:13:25Z
+archived mtime (UTC) equities-cache/ohlcv/PG_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:22:09Z max 2026-11-11T02:22:09Z
+archived mtime (UTC) equities-cache/ohlcv/PG_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:46:49Z max 2026-12-02T00:46:49Z
+archived mtime (UTC) equities-cache/ohlcv/UNH_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:43:20Z max 2026-12-02T00:43:20Z
+archived mtime (UTC) equities-cache/ohlcv/WMT_2015-01-01_2022-01-01.csv n=  1 min 2026-12-02T00:44:21Z max 2026-12-02T00:44:21Z
+archived mtime (UTC) equities-cache/ohlcv/XOM_2015-01-01_2022-01-01.csv n=  1 min 2026-11-11T02:13:21Z max 2026-11-11T02:13:21Z
+archived mtime (UTC) equities-cache/ohlcv/XOM_2017-01-01_2024-01-01.csv n=  1 min 2026-11-11T02:22:05Z max 2026-11-11T02:22:05Z
+archived mtime (UTC) equities-cache/ohlcv/XOM_2019-01-01_2026-01-01.csv n=  1 min 2026-12-02T00:46:45Z max 2026-12-02T00:46:45Z
+archived mtime (UTC) equities-cache/shares/v2         n= 20 min 2026-12-02T00:34:00Z max 2026-12-02T00:44:30Z
+equities-cache members with an archived mtime BEFORE 2026-12-02 UTC: 20
+   2026-11-10T15:29:01Z equities-cache/ohlcv/AAPL_2015-01-01_2022-01-01.csv
+   2026-11-11T01:53:00Z equities-cache/ohlcv/AAPL_2017-01-01_2024-01-01.csv
+   2026-11-11T01:56:10Z equities-cache/ohlcv/MSFT_2015-01-01_2022-01-01.csv
+   2026-11-11T01:56:15Z equities-cache/ohlcv/GOOGL_2015-01-01_2022-01-01.csv
+   2026-11-11T01:56:18Z equities-cache/ohlcv/AMZN_2015-01-01_2022-01-01.csv
+   2026-11-11T01:56:23Z equities-cache/ohlcv/NVDA_2015-01-01_2022-01-01.csv
+   2026-11-11T02:04:33Z equities-cache/ohlcv/MSFT_2017-01-01_2024-01-01.csv
+   2026-11-11T02:04:35Z equities-cache/ohlcv/GOOGL_2017-01-01_2024-01-01.csv
+   2026-11-11T02:04:37Z equities-cache/ohlcv/AMZN_2017-01-01_2024-01-01.csv
+   2026-11-11T02:04:39Z equities-cache/ohlcv/NVDA_2017-01-01_2024-01-01.csv
+   2026-11-11T02:13:19Z equities-cache/ohlcv/JPM_2015-01-01_2022-01-01.csv
+   2026-11-11T02:13:21Z equities-cache/ohlcv/XOM_2015-01-01_2022-01-01.csv
+   2026-11-11T02:13:23Z equities-cache/ohlcv/JNJ_2015-01-01_2022-01-01.csv
+   2026-11-11T02:13:25Z equities-cache/ohlcv/PG_2015-01-01_2022-01-01.csv
+   2026-11-11T02:13:27Z equities-cache/ohlcv/CAT_2015-01-01_2022-01-01.csv
+   2026-11-11T02:22:03Z equities-cache/ohlcv/JPM_2017-01-01_2024-01-01.csv
+   2026-11-11T02:22:05Z equities-cache/ohlcv/XOM_2017-01-01_2024-01-01.csv
+   2026-11-11T02:22:07Z equities-cache/ohlcv/JNJ_2017-01-01_2024-01-01.csv
+   2026-11-11T02:22:09Z equities-cache/ohlcv/PG_2017-01-01_2024-01-01.csv
+   2026-11-11T02:22:10Z equities-cache/ohlcv/CAT_2017-01-01_2024-01-01.csv
+extracted mtimes (UTC): min 2026-12-02T09:55:38Z max 2026-12-02T09:55:38Z
+datasets.json: 36 entries
+datasets_confirmation.json: 8 entries
+NPZ members: 44 distinct dataset names: 44
+registry names (union): 44 ; NPZ datasets not in any registry: [] ; registry names without an NPZ member: []
+NPZ member vs registry disagreements: 0
+names in BOTH registries: []

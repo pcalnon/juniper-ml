@@ -1,0 +1,10 @@
+# bash util/ad-hoc/2026-12-02_lmu_equities_rerun_late_evidence.bash tmp/final_checks/late   (run 2026-12-02, exit 0)
+# The committed harness (3f76d366, round 2's fixes) re-runs the evidence written after the 141-record recompute's
+# reference: the post-hoc g10 sweeps (written by fb82353a), the own-ticker null references and validation/dm_lags.jsonl
+# (note Part B.5). An earlier run with 28b8f6a3 (round 1's fixes) gave the same comparisons.
+--- comparisons (committed harness 3f76d3661ada)
+null_reference_ticker_dev.json: byte-identical
+null_reference_ticker_confirm.json: byte-identical
+dm_lags.jsonl (dev then confirmation): byte-identical
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_dev.jsonl.gz: committed 108 task(s) in 108 record(s), fresh 108 in 108, compared 108, differ 0, missing 0, extra 0; harness fresh ['3f76d3661ada'], committed ['fb82353a0a21']
+reports/2026-12-01_lmu-equities-skill-study/results/g10_posthoc_confirm.jsonl.gz: committed 24 task(s) in 24 record(s), fresh 24 in 24, compared 24, differ 0, missing 0, extra 0; harness fresh ['3f76d3661ada'], committed ['fb82353a0a21']

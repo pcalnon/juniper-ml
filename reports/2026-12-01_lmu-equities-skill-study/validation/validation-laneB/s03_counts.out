@@ -1,0 +1,58 @@
+s1_ofat                  return cells  1152  cv_r2>0   0  R2os>0  18  dm_t>0  18  dm_t>2   0  max dm_t +1.60  max R2os +0.001503
+    R2os>0: +0.001503 dm_t +0.85 aapl_2015-2022_lb64 {"d": 16, "readout": "rff", "rff_features": 16, "rff_gamma": "median", "ridge": 100.0, "theta": null}
+    R2os>0: +0.001338 dm_t +0.92 aapl_2015-2022_lb64 {"d": 16, "proto": {"gamma_scale": 4.0}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100.0, "theta": null}
+    R2os>0: +0.001253 dm_t +1.00 megacap5_2017-2024_lb32 {"d": 16, "readout": "linear", "ridge": 100000.0, "theta": null}
+    R2os>0: +0.000355 dm_t +0.13 megacap5_2017-2024_lb32 {"d": 16, "readout": "linear", "ridge": 30000.0, "theta": null}
+    R2os>0: +0.000330 dm_t +1.60 megacap5_2017-2024_lb32 {"d": 16, "readout": "linear", "ridge": 1000000.0, "theta": null}
+    R2os>0: +0.000190 dm_t +0.95 megacap5_2017-2024_lb64 {"d": 16, "readout": "linear", "ridge": 1000000.0, "theta": null}
+g02_prototypes           return cells   912  cv_r2>0   0  R2os>0  12  dm_t>0  12  dm_t>2   0  max dm_t +0.28  max R2os +0.000750
+    R2os>0: +0.000750 dm_t +0.19 aapl_2015-2022_lb64 {"d": 16, "proto": {"alignment": "previous", "features": "returns_min"}, "readout": "linear", "ridge": "gcv", "theta": null}
+    R2os>0: +0.000750 dm_t +0.19 aapl_2015-2022_lb64 {"d": 16, "proto": {"alignment": "previous", "features": "returns_min"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+    R2os>0: +0.000229 dm_t +0.28 aapl_2015-2022_lb32 {"d": 16, "proto": {"alignment": "previous", "features": "returns_min"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0, "theta":
+    R2os>0: +0.000124 dm_t +0.18 aapl_2015-2022_lb64 {"d": 16, "proto": {"theta_multipliers": [0.1, 0.33, 1.0]}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0, "theta": null}
+    R2os>0: +0.000116 dm_t +0.17 aapl_2015-2022_lb64 {"d": 16, "proto": {"theta_multipliers": [0.05, 0.2, 1.0, 3.0]}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0, "theta": null}
+    R2os>0: +0.000106 dm_t +0.16 aapl_2015-2022_lb64 {"d": 16, "proto": {"alignment": "current", "features": "returns"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1000.0, "theta": null
+g04_std_guard_abstain    return cells  1116  cv_r2>0   0  R2os>0   0  dm_t>0   0  dm_t>2   0  max dm_t -0.38  max R2os +0.000000
+g05_clamp                return cells   624  cv_r2>0   0  R2os>0   0  dm_t>0   0  dm_t>2   0  max dm_t -0.14  max R2os +0.000000
+
+configs with >=12 datasets: 316
+top 5 by mean dm_t:
+   cv -0.00368 R2os -0.000063 dm_t -0.447 (max +1.60) IC -0.0041 {"d": 16, "readout": "linear", "ridge": 1000000.0, "theta": null}
+   cv -0.00361 R2os -0.000007 dm_t -0.586 (max +0.04) IC -0.0062 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}
+   cv -0.00362 R2os -0.000024 dm_t -0.600 (max +0.03) IC -0.0068 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 30000.0, "theta": null}
+   cv -0.00366 R2os -0.000068 dm_t -0.635 (max +0.02) IC -0.0078 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 10000.0, "theta": null}
+   cv -0.00377 R2os -0.000188 dm_t -0.719 (max -0.03) IC -0.0094 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 3000.0, "theta": null}
+top 5 by |mean IC|:
+   cv -0.10928 R2os -0.092037 dm_t -8.244 IC -0.0284 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": 21.0}
+   cv -0.02054 R2os -0.014736 dm_t -2.621 IC -0.0258 {"d": 16, "proto": {"alignment": "previous", "features": "returns_min"}, "readout": "linear", "ridge": "gcv", "theta": null}
+   cv -0.01415 R2os -0.009684 dm_t -2.361 IC -0.0250 {"d": 16, "proto": {"alignment": "previous", "features": "returns_min"}, "readout": "linear", "ridge": 1000.0, "theta": null}
+   cv -444556638904.73566 R2os -362253455018.159729 dm_t -2.853 IC +0.0206 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+   cv -18.53591 R2os -14.423122 dm_t -2.624 IC +0.0205 {"d": 16, "proto": {"const_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0}
+
+data-driven theta by look-back (vol-d, d 8): {'32': (44.0, 44.0), '64': (91.0, 91.0)}
+
+theta: service mean cv_r2 -> clamp mean cv_r2
+  theta    5.0: service -3.289e+11  clamp -168.5  better
+  theta   10.0: service -4.227e+11  clamp -83.02  better
+  theta   21.0: service -6.476e+11  clamp -0.08242  better
+  theta   42.0: service -1.068e+05  clamp -1.829e+04  better
+  theta   63.0: service -1.387  clamp -0.1008  better
+  theta   91.0: service -0.3226  clamp -0.09843  better
+  theta  126.0: service -0.3665  clamp -15.37  WORSE
+  theta  182.0: service -0.7672  clamp -3452  WORSE
+  theta  273.0: service -0.8864  clamp -8510  WORSE
+  theta  365.0: service -1.213  clamp -1.736e+04  WORSE
+
+const_guard at theta 21: per-dataset cv_r2 and worst fold r2
+  aapl_2015-2022_lb32        cv_r2 -1.603  fold_r2 [-0.292, -0.328, -0.043, -0.033, -7.32]  null_model [False, False, True, True, True]
+  aapl_2015-2022_lb64        cv_r2 -1.767  fold_r2 [-0.684, -0.33, -0.036, -0.053, -7.733]  null_model [False, False, False, False, True]
+  aapl_2017-2024_lb32        cv_r2 -2.236  fold_r2 [-2.165, -0.081, -8.541, -0.292, -0.099]  null_model [True, False, True, False, False]
+  aapl_2017-2024_lb64        cv_r2 -2.62  fold_r2 [-1.853, -0.095, -10.789, -0.271, -0.094]  null_model [True, False, False, False, False]
+  megacap5_2015-2022_lb32    cv_r2 -0.2783  fold_r2 [-0.074, -0.062, -0.049, -0.052, -1.154]  null_model [False, True, True, True, True]
+  megacap5_2015-2022_lb64    cv_r2 -0.344  fold_r2 [-0.059, -0.06, -0.054, -0.061, -1.486]  null_model [True, True, True, True, True]
+  megacap5_2017-2024_lb32    cv_r2 -1.631  fold_r2 [-0.475, -0.037, -7.251, -0.152, -0.243]  null_model [True, False, False, False, True]
+  megacap5_2017-2024_lb64    cv_r2 -3.931e+05  fold_r2 [-1970000.0, -0.108, -8.685, -0.139, -0.241]  null_model [True, False, False, False, True]
+  sector5_2015-2022_lb32     cv_r2 -0.09938  fold_r2 [-0.336, -0.084, -0.015, -0.027, -0.035]  null_model [False, False, False, False, False]
+  sector5_2015-2022_lb64     cv_r2 -0.09213  fold_r2 [-0.301, -0.066, -0.03, -0.026, -0.037]  null_model [False, False, False, False, False]
+  sector5_2017-2024_lb32     cv_r2 -0.09263  fold_r2 [-0.068, -0.039, -0.018, -0.242, -0.096]  null_model [True, False, False, False, False]
+  sector5_2017-2024_lb64     cv_r2 -0.09014  fold_r2 [-0.077, -0.015, -0.037, -0.221, -0.101]  null_model [True, False, False, False, False]

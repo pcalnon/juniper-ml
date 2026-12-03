@@ -1,0 +1,13 @@
+l1_service_tables committed suite = /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-l1-lookback-datasets-20261202T003343Z
+c3_confirmation_service_tables committed suite = /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c3-confirmation-2019-2026-20261202T013704Z
+c1_confirmation_service_tables committed suite = /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c1-confirmation-2015-2022-20261202T014235Z
+l1 exit 0
+c3 exit 0
+c1 exit 0
+l1_service_tables.json from the live suite dir: BYTE
+CONTENT-identical: tmp/validation-r2-c/service_live/l1_service_tables.json vs reports/2026-12-01_lmu-equities-skill-study/service/l1_service_tables.json (cells 36, duplicates 12, harness_comparison 0)
+c3_confirmation_service_tables.json from the live suite dir: BYTE
+CONTENT-identical: tmp/validation-r2-c/service_live/c3_confirmation_service_tables.json vs reports/2026-12-01_lmu-equities-skill-study/service/c3_confirmation_service_tables.json (cells 12, duplicates 0, harness_comparison 12)
+c1_confirmation_service_tables.json from the live suite dir: BYTE
+CONTENT-identical: tmp/validation-r2-c/service_live/c1_confirmation_service_tables.json vs reports/2026-12-01_lmu-equities-skill-study/service/c1_confirmation_service_tables.json (cells 12, duplicates 0, harness_comparison 12)
+l1 stdout: BYTE

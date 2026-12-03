@@ -1,0 +1,46 @@
+records 39
+first 24 datasets: ['aapl_2015-2022_lb64', 'megacap5_2015-2022_lb32']
+all-identical (all flags, 0 pred diff): 39 of 39
+first-24 all identical: 24
+first-24 median speed-up: 12.95  (min 6.7 max 22.0)
+all-39 median speed-up: 12.15
+prototype switches covered: ['alignment="current"', 'clamp=true', 'const_guard=1e-08', 'features="logrel"', 'features="returns"', 'gamma_scale=0.5', 'gamma_scale=1.0', 'null_abstain=true', 'std_guard=1e-08', 'target="abs"', 'theta_multipliers=[0.25, 1.0]']
+   aapl_2015-2022_lb64 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "readout": "linear", "ridge": 10.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "readout": "linear", "ridge": 10.0, "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 8, "readout": "rff", "rff_features": 128, "rff_gamma": 0.05, "ridge": 1.0, "theta": 30.0} ident True
+   megacap5_2015-2022_lb32 {"d": 8, "readout": "rff", "rff_features": 128, "rff_gamma": 0.05, "ridge": 1.0, "theta": 30.0} ident True
+   aapl_2015-2022_lb64 {"d": 16, "proto": {"gamma_scale": 1.0}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "proto": {"gamma_scale": 1.0}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "proto": {"gamma_scale": 0.5}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "proto": {"gamma_scale": 0.5}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "proto": {"alignment": "current"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "proto": {"alignment": "current"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "proto": {"theta_multipliers": [0.25, 1.0]}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "proto": {"theta_multipliers": [0.25, 1.0]}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "proto": {"features": "logrel"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "proto": {"features": "logrel"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "proto": {"alignment": "current", "features": "returns"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "proto": {"alignment": "current", "features": "returns"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   aapl_2015-2022_lb64 {"d": 16, "proto": {"target": "abs"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   megacap5_2015-2022_lb32 {"d": 16, "proto": {"target": "abs"}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": 10.0} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"null_abstain": true, "std_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"std_guard": 1e-08}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"null_abstain": true, "std_guard": 1e-08}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null} ident True
+   aapl_2017-2024_lb64 {"d": 8, "proto": {"std_guard": 1e-08}, "readout": "rff", "rff_features": 128, "rff_gamma": 0.05, "ridge": 1.0, "theta": 30.0} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"const_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"const_guard": 1e-08, "null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": 10.0} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"alignment": "current", "const_guard": 1e-08}, "readout": "linear", "ridge": "gcv", "theta": 10.0} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"const_guard": 1e-08, "theta_multipliers": [0.25, 1.0]}, "readout": "linear", "ridge": "gcv", "theta": 10.0} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"const_guard": 1e-08}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": "gcv", "theta": null} ident True
+   aapl_2017-2024_lb64 {"d": 2, "proto": {"clamp": true}, "readout": "linear", "ridge": "gcv", "theta": null} ident True
+   aapl_2017-2024_lb64 {"d": 2, "proto": {"clamp": true, "const_guard": 1e-08, "null_abstain": true}, "readout": "linear", "ridge": "gcv", "theta": null} ident True
+   aapl_2017-2024_lb64 {"d": 4, "proto": {"clamp": true}, "readout": "linear", "ridge": 0.0, "theta": null} ident True
+   aapl_2017-2024_lb64 {"d": 16, "proto": {"clamp": true}, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null} ident True

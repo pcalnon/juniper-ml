@@ -1,0 +1,5 @@
+# Evidence of record for the LMU x equities study (round-1 lane D, 2026-12-02): the repository-wide `*.tar.gz` and
+# `*.log` ignores (../../.gitignore lines 15 and 52) would silently drop the suite archives (service/suites/*/cells.tar.gz)
+# and the console captures (results/*.console.log). Both are evidence the note cites; keep them tracked.
+!*.tar.gz
+!*.log

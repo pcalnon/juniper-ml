@@ -1,0 +1,55 @@
+Lane D (reproducibility) -- commands that re-derive the committed evidence, as run on 2026-12-02 from the juniper-ml
+worktree root. "BYTE" = output byte-identical to the committed file; "CONTENT" = equal after dropping path-valued
+fields. Input for fixing reports/2026-12-01_lmu-equities-skill-study/README.md section "Reproduce".
+
+PY=/opt/miniforge3/envs/JuniperCascor1/bin/python
+R=reports/2026-12-01_lmu-equities-skill-study
+H=util/ad-hoc/2026-12-01_lmu_equities_harness.py
+A=util/ad-hoc/2026-12-01_lmu_equities_analyze.py
+REG=$R/datasets.json      # or a copy whose "path" values point into the extracted binary archive (what lane D used)
+
+# Tables -- all BYTE
+python3 $A $R/results/s1_ofat.jsonl.gz --grid $R/grids/g01_ofat_service_knobs.json --registry $R/datasets.json --markdown s1_ofat_tables.md
+python3 $A $R/results/g02_prototypes.jsonl.gz --grid $R/grids/g02_prototypes.json --registry $R/datasets.json --markdown s2_prototypes_tables.md
+python3 $A $R/results/g03_volatility_control_trends.jsonl.gz --grid $R/grids/g03_volatility_control_trends.json --registry $R/datasets.json --markdown s3_volatility_tables.md
+python3 $A $R/results/g03_volatility_control_trends.jsonl.gz --grid $R/grids/g03_volatility_control_trends.json --registry $R/datasets.json --by universe --markdown s3_volatility_tables_by_universe.md
+python3 $A $R/results/g04_std_guard_abstain.jsonl.gz --grid $R/grids/g04_std_guard_abstain.json --registry $R/datasets.json --markdown s4_guard_tables.md
+python3 $A $R/results/g05_clamp.jsonl.gz --grid $R/grids/g05_clamp.json --registry $R/datasets.json --markdown s4b_clamp_tables.md
+python3 $A $R/results/g06_confirmation.jsonl.gz --grid $R/grids/g06_confirmation.json --registry $R/datasets_confirmation.json --by dataset --markdown g06_confirmation_tables.md
+
+# Selection -- BYTE only with --top 12 (default 15 differs). Inputs may be the .gz files.
+python3 util/ad-hoc/2026-12-01_lmu_equities_select.py $R/results/s1_ofat.jsonl.gz $R/results/g02_prototypes.jsonl.gz $R/results/g04_std_guard_abstain.jsonl.gz $R/results/g05_clamp.jsonl.gz --registry $R/datasets.json --top 12 --out selection.json
+# Confirmation grid -- BYTE (sha256 eed0c0a0...) only when the four inputs are passed exactly as these UNCOMPRESSED
+# relative paths, because the grid's "description" embeds argv:
+python3 util/ad-hoc/2026-12-01_lmu_equities_select.py reports/2026-12-01_lmu-equities-skill-study/results/s1_ofat.jsonl reports/2026-12-01_lmu-equities-skill-study/results/g02_prototypes.jsonl reports/2026-12-01_lmu-equities-skill-study/results/g04_std_guard_abstain.jsonl reports/2026-12-01_lmu-equities-skill-study/results/g05_clamp.jsonl --registry $R/datasets.json --emit-grid g06_confirmation.json --confirm-datasets c1_2015-2022_lb32 c1_2015-2022_lb64 c2_2015-2022_lb32 c2_2015-2022_lb64 megacap5_2019-2026_lb32 megacap5_2019-2026_lb64 sector5_2019-2026_lb32 sector5_2019-2026_lb64
+
+# Constant-predictor reference -- BYTE (needs --datasets: the registry now holds 36 entries)
+$PY $H null --registry $REG --datasets aapl_2015-2022_lb32 aapl_2015-2022_lb64 aapl_2017-2024_lb32 aapl_2017-2024_lb64 megacap5_2015-2022_lb32 megacap5_2015-2022_lb64 megacap5_2017-2024_lb32 megacap5_2017-2024_lb64 sector5_2015-2022_lb32 sector5_2015-2022_lb64 sector5_2017-2024_lb32 sector5_2017-2024_lb64 --out null_reference_dev.json
+
+# GCV probes -- BYTE (4 of 4)
+$PY util/ad-hoc/2026-12-01_lmu_equities_gcv_abstention_probe.py --registry $REG --dataset aapl_2017-2024_lb64 --d 16 --theta 5  --out gcv_abstention_aapl2017lb64_d16_theta5.json
+$PY util/ad-hoc/2026-12-01_lmu_equities_gcv_abstention_probe.py --registry $REG --dataset aapl_2017-2024_lb64 --d 16 --theta 10 --out gcv_abstention_aapl2017lb64_d16_theta10.json
+$PY util/ad-hoc/2026-12-01_lmu_equities_gcv_abstention_probe.py --registry $REG --dataset aapl_2017-2024_lb64 --d 16 --theta 21 --out gcv_abstention_aapl2017lb64_d16_theta21.json
+$PY util/ad-hoc/2026-12-01_lmu_equities_gcv_abstention_probe.py --registry $REG --dataset aapl_2017-2024_lb64 --d 2 --out gcv_abstention_aapl2017lb64_d2_thetaauto.json
+
+# Service tables -- CONTENT (cells, duplicates, harness_comparison). SUITE = the archived suite dir works only after its
+# registry.jsonl run_dir values are re-pointed at the extracted cells.tar.gz tree (they are absolute run-root paths).
+HARCOT=/home/pcalnon/Development/python/Juniper/juniper-harcot/reports/studies/first-readout-sweep-20261118T010315Z   # juniper-harcot branch task/owner-is-the-overtoad
+python3 util/ad-hoc/2026-12-01_lmu_equities_service_tables.py --suite <L1 suite dir> --harcot-study $HARCOT --out l1_service_tables.json   # stdout table = l1_service_tables.md
+python3 util/ad-hoc/2026-12-01_lmu_equities_service_tables.py --suite <C3 suite dir> --compare-harness $R/results/g06_confirmation.jsonl.gz --registry $R/datasets_confirmation.json --out c3_confirmation_service_tables.json
+python3 util/ad-hoc/2026-12-01_lmu_equities_service_tables.py --suite <C1 rerun suite dir> --compare-harness $R/results/g06_confirmation.jsonl.gz --registry $R/datasets_confirmation.json --out c1_confirmation_service_tables.json
+
+# Run by lane D with the COMMITTED harness (3de20adb): native parity over all 36 harcot cells -> 36/36 bit-exact vs the
+# stored service crossvals, diagnostics 36/36 (the 4 cells of parity_blas_native.jsonl give identical harness values);
+# holdout-parity -> records equal to holdout_parity_native.jsonl (4/4 exact).
+$PY $H --blas-threads native parity --harcot-study $HARCOT --cells c003 c004 c009 c010 --out parity_blas_native.jsonl
+$PY $H --blas-threads native holdout-parity --harcot-study $HARCOT --cells c003 c004 c005 c015 --out holdout_parity_native.jsonl
+# Not re-run by lane D; forms read from the code and the evidence files' contents:
+$PY $H --blas-threads 1 parity --harcot-study $HARCOT --out parity_blas1.jsonl
+$PY $H --blas-threads 2 parity --harcot-study <L1 suite dir, live run root> --out parity_l1_blas2.jsonl          # 2 = the suite's thread budget on a 16-CPU host
+for G in g00_fast_check g00b_fast_check_guard g00c_fast_check_const_guard g00d_fast_check_clamp; do $PY $H fast-check --registry $REG --grid $R/grids/$G.json --out fast_check.jsonl; done
+# Registries -- BYTE (both), run 2026-12-02 against the live run root. The harcot store FIRST, then L1: the first
+# registration wins, and the README's order (L1 first) changes path and source_run of the 12 D entries.
+$PY $H registry --harcot-study $HARCOT --out datasets.json
+$PY $H registry --harcot-study ~/.local/state/juniper-experiments/suites/lmu-equities-l1-lookback-datasets-20261202T003343Z --out datasets.json
+$PY $H registry --harcot-study ~/.local/state/juniper-experiments/suites/lmu-equities-c0-confirmation-mint-20261202T004245Z --out datasets_confirmation.json --exclude aapl_2015-2022_lb64

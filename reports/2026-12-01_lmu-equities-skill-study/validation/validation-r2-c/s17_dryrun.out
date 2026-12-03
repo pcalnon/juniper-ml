@@ -1,0 +1,24 @@
+l1-lookback-datasets a) exit 0 lines 109
+l1-lookback-datasets b) exit 0 lines 109
+l1-lookback-datasets c) exit 2: suite error: --shared-equities-cache needs an absolute path (got 'tmp/validation-r2-c/lmu-archive/equities-cache'): the launcher's data leg starts from the run dir, so a relative path would be per-run again
+l1-lookback-datasets a) == b) after dropping timestamps
+suite lmu-equities-l1-lookback-datasets (recurrence): 36 cells -> /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-l1-lookback-datasets-20261202T100312Z
+  c000-48624d99  config=2026-12-01_lmu_equities_base_2015-2022.yaml  overrides={"dataset.params.lookback": 8, "dataset.params.symbols": ["AAPL"]}
+c0-confirmation-mint a) exit 0 lines 28
+c0-confirmation-mint b) exit 0 lines 28
+c0-confirmation-mint c) exit 2: suite error: --shared-equities-cache needs an absolute path (got 'tmp/validation-r2-c/lmu-archive/equities-cache'): the launcher's data leg starts from the run dir, so a relative path would be per-run again
+c0-confirmation-mint a) == b) after dropping timestamps
+suite lmu-equities-c0-confirmation-mint (recurrence): 9 cells -> /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c0-confirmation-mint-20261202T100312Z
+  c000-4fa76753  config=2026-12-01_lmu_equities_base_2015-2022.yaml  overrides={}
+c1-confirmation-2015-2022 a) exit 0 lines 37
+c1-confirmation-2015-2022 b) exit 0 lines 37
+c1-confirmation-2015-2022 c) exit 2: suite error: --shared-equities-cache needs an absolute path (got 'tmp/validation-r2-c/lmu-archive/equities-cache'): the launcher's data leg starts from the run dir, so a relative path would be per-run again
+c1-confirmation-2015-2022 a) == b) after dropping timestamps
+suite lmu-equities-c1-confirmation-2015-2022 (recurrence): 12 cells -> /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c1-confirmation-2015-2022-20261202T100313Z
+  c000-4e9f3b91  config=2026-12-01_lmu_equities_base_2015-2022.yaml  overrides={"dataset.params.lookback": 32, "dataset.params.symbols": ["KO", "HD", "UNH", "NEE", "ORCL"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}}
+c3-confirmation-2019-2026 a) exit 0 lines 37
+c3-confirmation-2019-2026 b) exit 0 lines 37
+c3-confirmation-2019-2026 c) exit 2: suite error: --shared-equities-cache needs an absolute path (got 'tmp/validation-r2-c/lmu-archive/equities-cache'): the launcher's data leg starts from the run dir, so a relative path would be per-run again
+c3-confirmation-2019-2026 a) == b) after dropping timestamps
+suite lmu-equities-c3-confirmation-2019-2026 (recurrence): 12 cells -> /home/pcalnon/.local/state/juniper-experiments/suites/lmu-equities-c3-confirmation-2019-2026-20261202T100313Z
+  c000-879da528  config=2026-12-01_lmu_equities_base_2019-2026.yaml  overrides={"dataset.params.lookback": 32, "dataset.params.symbols": ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA"], "train": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0, "theta": null}}

@@ -1,0 +1,102 @@
+{
+  "dataset": "aapl_2017-2024_lb64",
+  "checksum": "7a02fd12ebe7e7e53a10f693a0be9d8fb329522772e89e3783c6e38456746af9",
+  "cfg": {
+    "readout": "linear",
+    "ridge": "gcv",
+    "d": 2,
+    "theta": null
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "n_train": 189,
+      "theta": 91.0,
+      "ridge_selected": 495.353520895918,
+      "gcv_at_edge": false,
+      "null_model": false,
+      "eval_r2_returned_fit": -0.09813422570146724,
+      "eval_r2_intercept_only": -0.0001716973124759047,
+      "max_abs_eval_z": 71.1014848673503,
+      "max_z_column": {
+        "feature": "week52_low",
+        "legendre_order": 0
+      },
+      "train_std_of_that_column": 0.11683837051180261,
+      "train_std_raw_of_that_column": 0.11683837051180265,
+      "max_abs_pred_minus_train_mean": 0.01138303476306529
+    },
+    {
+      "fold": 1,
+      "n_train": 442,
+      "theta": 91.0,
+      "ridge_selected": 0.00013664483492953258,
+      "gcv_at_edge": false,
+      "null_model": false,
+      "eval_r2_returned_fit": -178.7695272812741,
+      "eval_r2_intercept_only": -0.0019538971266650496,
+      "max_abs_eval_z": 32.442551166364744,
+      "max_z_column": {
+        "feature": "days_since_week52_high",
+        "legendre_order": 0
+      },
+      "train_std_of_that_column": 5.782746210907414,
+      "train_std_raw_of_that_column": 5.782746210907417,
+      "max_abs_pred_minus_train_mean": 0.6960014920761789
+    },
+    {
+      "fold": 2,
+      "n_train": 695,
+      "theta": 91.0,
+      "ridge_selected": 0.10811807510766078,
+      "gcv_at_edge": false,
+      "null_model": false,
+      "eval_r2_returned_fit": -10096.50538616709,
+      "eval_r2_intercept_only": -0.005680686493576115,
+      "max_abs_eval_z": 85.72504147859969,
+      "max_z_column": {
+        "feature": "market_cap",
+        "legendre_order": 0
+      },
+      "train_std_of_that_column": 21107785954.77854,
+      "train_std_raw_of_that_column": 21107785954.77854,
+      "max_abs_pred_minus_train_mean": 4.0766984056365745
+    },
+    {
+      "fold": 3,
+      "n_train": 948,
+      "theta": 91.0,
+      "ridge_selected": 0.0015973122800602556,
+      "gcv_at_edge": false,
+      "null_model": false,
+      "eval_r2_returned_fit": -130.957250099614,
+      "eval_r2_intercept_only": -0.0010464107345209417,
+      "max_abs_eval_z": 12.164865616127852,
+      "max_z_column": {
+        "feature": "week52_low",
+        "legendre_order": 0
+      },
+      "train_std_of_that_column": 5.936292174552449,
+      "train_std_raw_of_that_column": 5.93629217455244,
+      "max_abs_pred_minus_train_mean": 0.38766753356065253
+    },
+    {
+      "fold": 4,
+      "n_train": 1201,
+      "theta": 91.0,
+      "ridge_selected": 4.7639380104013405e-05,
+      "gcv_at_edge": false,
+      "null_model": false,
+      "eval_r2_returned_fit": -10.695373159193345,
+      "eval_r2_intercept_only": -0.003913591285185536,
+      "max_abs_eval_z": 4.628968297228119,
+      "max_z_column": {
+        "feature": "days_since_week52_low",
+        "legendre_order": 1
+      },
+      "train_std_of_that_column": 23.15683340271145,
+      "train_std_raw_of_that_column": 23.156833402711438,
+      "max_abs_pred_minus_train_mean": 0.12416603838054484
+    }
+  ]
+}

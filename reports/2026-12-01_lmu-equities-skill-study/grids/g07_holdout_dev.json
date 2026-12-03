@@ -1,0 +1,10 @@
+{
+ "description": "C4: the frozen selection of grids/g06_confirmation.json (blocks copied verbatim; b equals a and is not repeated) evaluated ONCE on the held-out test partition of each development dataset -- fit on train, predict test, the service's /v1/train + /v1/predict pairing",
+ "datasets": ["aapl_2015-2022_lb32", "aapl_2015-2022_lb64", "aapl_2017-2024_lb32", "aapl_2017-2024_lb64", "megacap5_2015-2022_lb32", "megacap5_2015-2022_lb64", "megacap5_2017-2024_lb32", "megacap5_2017-2024_lb64", "sector5_2015-2022_lb32", "sector5_2015-2022_lb64", "sector5_2017-2024_lb32", "sector5_2017-2024_lb64"],
+ "blocks": [
+  {"name": "a-best-service", "base": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0}},
+  {"name": "c-baseline", "base": {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}},
+  {"name": "d-linear-gcv", "base": {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}},
+  {"name": "posctl-vol", "base": {"d": 16, "proto": {"alignment": "current", "features": "ret_range", "target": "abs"}, "readout": "linear", "ridge": "gcv", "theta": null}}
+ ]
+}
