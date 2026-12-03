@@ -25,7 +25,7 @@ Two session memories are cited by name in §1 rather than by allusion:
 `util/ad-hoc/2026-09-07_f035_renderer_dispatch_probe.py`,
 `util/ad-hoc/2026-09-07_f035_callback_lifecycle_probe.py`, and **22** evidence files under
 `reports/e2e-canopy-2026-09-02/transcripts/` — 8 landed by juniper-ml#1790, 8 by **#1810**, 6 on the
-#1812 branch. One **pre-existing** instrument was also modified, behaviourally:
+#1812 branch. One **pre-existing** instrument was also modified, behaviorally:
 `util/ad-hoc/2026-09-04_f035_candidate_loss_redrive.py` (+33/−2, detaches its response listener so a
 census stops counting when its window closes). The lifecycle probe is **new in #1812** — it gained
 `--store`, the list inventory and the shape census in a later commit *within the same PR*, which is
@@ -199,7 +199,7 @@ outstanding work — item 7 of §7.1.
   write an empty value at all; empirically, `ws-metrics-buffer` held its mount default with `gen`
   **0 → 0**, so it never fired.
 - **A stale server-side view** — refuted by the F-039 topoprobe: **130 comparisons**, every one
-  `eq=False` at a constant `cur_len=2` (the serialised `[]`) against `new_len=164570`.
+  `eq=False` at a constant `cur_len=2` (the serialized `[]`) against `new_len=164570`.
 - **A reducer that drops a value it was handed** — refuted by
   `util/ad-hoc/2026-09-07_f035_renderer_dispatch_probe.py`: across **four of its five runs**
   (5,230 / 9,794 / 10,425 / 10,616 dispatches) **zero** dispatched actions carried a value for the
@@ -288,7 +288,7 @@ non-discriminating.** Artifacts: `2026-09-07_f035_lifecycle_POSITIVE-CONTROL_the
 - **THE THREE INSTRUMENTS ARE NOT INDEPENDENT.** The redrive, dispatch and lifecycle probes share a
   Playwright driver (`e2e_seg17_topology_driver.py`), a browser, a leg and the `state.paths.strs`
   reader; the lifecycle probe's docstring takes the dispatch probe's result as its *premise*. That is a
-  chain, not a triangulation, and two of the three have already mislabelled their own most important run.
+  chain, not a triangulation, and two of the three have already mislabeled their own most important run.
 - **NOT settled**: *which* rule performs the supersession — and note the four numbers above make
   supersession itself uncertain, so this is now "which mechanism, of at least two candidates".
 - **NOT settled**: why the store succeeded in exactly one run of eight. A 2×2 over {fresh server,
@@ -299,7 +299,7 @@ non-discriminating.** Artifacts: `2026-09-07_f035_lifecycle_POSITIVE-CONTROL_the
   produced by a pre-fix build of the probe whose verdict the committed rule would not reproduce, so
   treat that n as 2 + 1. The dispatch probe's `run1_applied` is likewise a pre-fix artifact (its
   `dispatches` array still contains the 577 bogus `SET_PATHS` hits) whose `result` block was
-  **relabelled from its saved data**, annotated in-file with a `relabelled` key. Its *observation* —
+  **relabeled from its saved data**, annotated in-file with a `relabelled` key. Its *observation* —
   store `0 → 500`, independent read 500 — is unaffected by either.
 - **"1 run in 8" pools two instruments.** The denominator is 5 dispatch-probe runs + 3 lifecycle runs,
   each of which records an independent store read; 7 read `0` and one read `500`. It is a real count
@@ -573,7 +573,7 @@ services; (2) git and PR history; (3) the raw evidence tree and instrument sourc
   terminal bucket on any run**, so `RETIRED-BEFORE-EXECUTION` was an *uncontrolled zero*.
 
 **Action taken mid-review**: #1812's auto-merge was **disarmed** rather than allowed to land the claim,
-and a positive control was built (`--store`). It resolved *in favour* of the instrument — which is why
+and a positive control was built (`--store`). It resolved *in favor* of the instrument — which is why
 the control, not an argument, is what settled it.
 
 **Lane B — adversarial, two opposing briefs on the reconciled measurement**, plus a round-2 pass briefed
@@ -652,7 +652,7 @@ Each of these cost this arc real work. The first three are the expensive ones.
    against 3 real ones, a 192× over-count. Require the matched position to have the *shape* of what
    you want.
 2. **A pre-registered rule does not protect a branch that encodes the expected answer.** The same
-   probe's reading rule was fixed before the run, and still mislabelled its single most important
+   probe's reading rule was fixed before the run, and still mislabeled its single most important
    observation, because the `carrying and reached` branch *asserted* "something reverts it afterwards"
    without testing for a revert. Write each branch's test, not its expected story. Relabel from saved
    data rather than re-running.
