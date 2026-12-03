@@ -62,7 +62,7 @@ Also judge: is anything the predecessor handoff listed as remaining work dropped
   the scripts. Do not run the writer without `--check`.
 - Network: read-only GETs only (`gh api` GETs, PyPI/TestPyPI JSON and integrity APIs, GHCR). Never send a secret,
   token, email address or other personal detail anywhere.
-- The host's `grep` is ugrep and honours `.gitignore`, so a recursive `grep` skips `tmp/`: use `command grep`.
+- The host's `grep` is ugrep and honors `.gitignore`, so a recursive `grep` skips `tmp/`: use `command grep`.
 - Cite a time only when a tool printed it.
 
 ## Output

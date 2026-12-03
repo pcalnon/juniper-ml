@@ -6,7 +6,7 @@ Date: 2026-12-02/03 (UTC). Reviewer: lane D-C. Default applied: "not shown" unle
 Probe scripts and raw outputs (all under tmp/reeval-design-r1/lane-DC/):
   probe_split_consistency.py, probe_split_scan_all.py (+ .out), probe_zero_shares.py, probe_fold_blocks.py  -- read the study's binary archive IN MEMORY (tarfile), write nothing else
   probe_pypi.py (+ .out)            -- raw PyPI JSON API
-  probe_biblio.py (+ *_arxiv.out, *_crossref{1,2,3}.out), probe_doi.py, probe_nber_abstract.py (+ probe_nber.out)  -- raw arXiv / Crossref / NBER responses, no summarising model
+  probe_biblio.py (+ *_arxiv.out, *_crossref{1,2,3}.out), probe_doi.py, probe_nber_abstract.py (+ probe_nber.out)  -- raw arXiv / Crossref / NBER responses, no summarizing model
   probe_jsonl_keys.py               -- key census of the study's validation records
 Archive read (read-only): /home/pcalnon/Development/python/Juniper/backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz (sha256 pinned by the study's binaries_manifest.json)
 
@@ -95,7 +95,7 @@ Evidence. Part 10 tables (lines 495-515) read in full. Gu, Kelly and Xiu, RFS 33
   test (line 51) uses the literature only, whose settings differ (DC-4).
 Fix (fixes.json): add a Tier 3b to L5 -- T3.4: a model-agnostic ceiling on the study's folds (ridge AR on lagged returns
   INCLUDING the last day; a linear model and gradient-boosted trees on a standard engineered set: lagged returns 1-20,
-  realised range, volume change, distance to the 52-week high, day of week) -- and T3.5: the reframed targets computed
+  realized range, volume change, distance to the 52-week high, day of week) -- and T3.5: the reframed targets computed
   from the existing arrays (per-date cross-sectionally demeaned returns on the five-ticker pools; 5- and 22-day forward
   returns by summing daily targets; sign), each with T1.2's detection floor at that sample size. Point 1.3's last bullet
   at T3.2/T3.4. (L5 is lane D-B's; this is the coverage half.)
@@ -156,7 +156,7 @@ Evidence.
     weak bar for E5.
   - Setting match: the canonical out-of-sample R2 literature is monthly and index-level (Welch and Goyal, RFS 21:1455-1508,
     10.1093/rfs/hhm014; Campbell and Thompson, 10.1093/rfs/hhm055) or monthly cross-sectional (Gu, Kelly and Xiu). E5 names
-    "next-day single-stock returns of large capitalisation stocks"; a source in that exact setting may not exist, and
+    "next-day single-stock returns of large capitalization stocks"; a source in that exact setting may not exist, and
     nothing in the protocol forbids transferring a monthly result to the daily one without saying so.
   - No eligibility criteria and no stopping rule: "Full Literature Review" (Appendix A, line 606) has no definition of
     done. Standard procedures exist (Wohlin 2014 snowballing guidelines, 10.1145/2601248.2601268; PRISMA 2020,
@@ -179,7 +179,7 @@ Evidence.
     WebSearch likewise returned a prose summary in this review (French-Roll query) rather than the source text.
   - The search log records "each query, engine, date, hits screened and entries kept" (line 355) -- no URL fetched, no
     content hash, no excerpt -- so a reviewer cannot check a claim without redoing the fetch, and the re-fetch lane uses the
-    same summarising tools (correlated errors).
+    same summarizing tools (correlated errors).
   - A mechanical title search is not enough either: Crossref's top hit for "The PRISMA 2020 statement: an updated guideline
     ..." was a conference abstract (10.1016/j.jval.2020.04.1154), not the BMJ statement (10.1136/bmj.n71)
     (probe_biblio_crossref3.out vs probe_doi.py). An exact match on title, authors, venue and year is needed.
@@ -187,9 +187,9 @@ Evidence.
     and S as much as numbers do; two thirds of them are never re-checked.
 Stronger control (what this lane did: raw PyPI/arXiv/Crossref/NBER/EconPapers bytes, sha256 recorded, verbatim quotes):
   (1) raw capture only -- curl or an API, the bytes' sha256 and a text extraction kept under the worktree's tmp/ (not
-  committed: copyright), each claim with a verbatim excerpt of at most 50 words and its page or line; summarising tools for
+  committed: copyright), each claim with a verbatim excerpt of at most 50 words and its page or line; summarizing tools for
   discovery only; (2) a script that resolves every arXiv id and DOI through the arXiv and Crossref APIs and fails on any
-  title/first-author/year mismatch, and that checks each excerpt occurs (whitespace-normalised) in its source's extraction;
+  title/first-author/year mismatch, and that checks each excerpt occurs (whitespace-normalized) in its source's extraction;
   (3) an independent lane re-fetches RAW, from the identifier alone, every source behind a numeric claim or a claim S or L5
   relies on, and compares excerpts; a random third of the rest; (4) a claim with no verifiable excerpt is UNVERIFIED and
   cannot enter S.
@@ -237,7 +237,7 @@ Missing or under-specified:
     (trading against calendar time; French and Roll 1986), the predictor set (Gu, Kelly and Xiu's dominant signals).
   - Standing: the probability of backtest overfitting comes from one author group (Bailey, Borwein, López de Prado and Zhu,
     SSRN 10.2139/ssrn.2326253, resolved); purging and embargo come from the same practitioner literature (UNVERIFIED
-    here: López de Prado 2018 was not fetched). The catalogue should grade them "one group", not "textbook consensus".
+    here: López de Prado 2018 was not fetched). The catalog should grade them "one group", not "textbook consensus".
 Fix: fixes.json (D1, D4, D5, D6 rows).
 
 ======================================================================================================================
@@ -305,7 +305,7 @@ Evidence.
   - PyPI (raw JSON, 2026-12-03): netron 9.3.8 (2026-11-27); torchview 0.2.7 (2025-04-22); torchviz 0.0.3 (2024-12-02);
     torchinfo 1.8.0 (2023-05-14, 3.5 years without a release); nengo-gui 0.6.0 (2025-05-29, GPL, interactive web GUI for
     Nengo models -- relevant only to K3); hiddenlayer 0.3 (2020-04-24, not a candidate, correctly); tensorboard 2.22.0
-    (2026-12-03); pydot 4.0.1; graphviz 0.21; keras-lmu 0.9.0 (2025-11-21), licence field "Proprietary"; nengolib 0.5.2
+    (2026-12-03); pydot 4.0.1; graphviz 0.21; keras-lmu 0.9.0 (2025-11-21), license field "Proprietary"; nengolib 0.5.2
     (2019-09-10, "Free for non-commercial use") -- the last two bear on L4's K1/K3 (lane D-A).
   - V4 is "shared with N7" (line 431), an L0 check, and V7's equivalent FIR illustrates T3.2's E3 argument (line 514); both
     carry inference.
@@ -369,7 +369,7 @@ Line 56: "The study's own conclusions (its I.3) already point at four reframings
   LMU as one model class among several) appears in neither I.3 nor H.2 (study note lines 841-867, 769-781). Fix: fixes.json.
 
 ======================================================================================================================
-COVERAGE OF THE OWNER'S SIX LINES AND OF "ALTERNATE PERSPECTIVES" (summary judgement)
+COVERAGE OF THE OWNER'S SIX LINES AND OF "ALTERNATE PERSPECTIVES" (summary judgment)
 ======================================================================================================================
 - Lines 0-5 each map to a line (L0-L5). "Take a step back and evaluate our approach" is answered only for the model, the
   protocol and the literature: the DATA the approach ran on is unexamined (DC-1), and "alternate perspectives" stay
@@ -378,7 +378,7 @@ COVERAGE OF THE OWNER'S SIX LINES AND OF "ALTERNATE PERSPECTIVES" (summary judge
   (literature only). Missing: data audit; a model-agnostic ceiling; economic evaluation against a stated requirement;
   information set; competition and foundation-model evidence; the finance clock.
 - Design depth (Part 4.1): L1 "full" is right but its protocol and discipline need DC-3 to DC-5; L2 "medium" is right for the
-  catalogue but its recomputations are measurements and need a re-run lane (DC-6); L3 "light" is right once DC-10/DC-11 are
+  catalog but its recomputations are measurements and need a re-run lane (DC-6); L3 "light" is right once DC-10/DC-11 are
   fixed; the missing LD needs "full" depth and HIGH rigor, because its errors propagate into every comparison on the
   study's datasets.
 

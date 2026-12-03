@@ -26,14 +26,19 @@ Usage:
 A run directory is recognised by the launcher's ``<UTC yyyymmddThhmmssZ>-<4 hex>`` name
 convention. State classification:
 
-- ``down``  — ``teardown.json`` present (the launcher's teardown record).
+- ``down``  — ``teardown.json`` present (the launcher's teardown record), naming nothing under
+  ``not_stopped``.
+- ``not_stopped`` — ``teardown.json`` names a process that outlived teardown under ``not_stopped``.
+  The launcher keeps that process's pidfile for the operator; re-run ``--down`` once it is dealt with.
 - ``up?``   — no teardown record and at least one recorded pidfile whose pid is alive
   and still running the recorded cmdline (the F-6 discipline, read-only here).
 - ``stale`` — no teardown record and no live recorded pid (crashed or reaped mid-run).
 
+A ``teardown.json`` that cannot be read as a JSON object counts as no record.
+
 ``--prune`` removes only ``down``/``stale`` runs matching ``--older-than`` — a run
-classified ``up?`` is never pruned, even with ``--yes``. Exit 0 always except
-misuse (2).
+classified ``up?`` or ``not_stopped`` is never pruned, even with ``--yes``. Exit 0 always
+except misuse (2).
 """
 
 from __future__ import annotations
@@ -73,9 +78,19 @@ def _pid_alive_with_cmdline(pid: int, recorded_cmdline: str) -> bool:
 
 
 def classify(run_dir: Path) -> str:
-    """``down`` / ``up?`` / ``stale`` per the module docstring."""
-    if (run_dir / "teardown.json").exists():
-        return "down"
+    """``down`` / ``not_stopped`` / ``up?`` / ``stale`` per the module docstring.
+
+    A record alone used to mean ``down``, so ``--prune`` would delete a run whose teardown reported a
+    process it could not stop, kept pidfile and all, while the process lived (juniper-ml#2752 review, round 2).
+    """
+    record = run_dir / "teardown.json"
+    if record.exists():
+        try:
+            not_stopped = json.loads(record.read_text()).get("not_stopped") or []
+        except (OSError, ValueError, AttributeError):
+            not_stopped = None
+        if not_stopped is not None:
+            return "not_stopped" if not_stopped else "down"
     for pidfile in run_dir.glob("*.pid"):
         try:
             pid = int(pidfile.read_text().strip())
@@ -131,8 +146,8 @@ def main(argv: "list[str] | None" = None) -> int:
     parser.add_argument("--run-root", type=Path, default=DEFAULT_RUN_ROOT, help=f"Experiment run root (default: {DEFAULT_RUN_ROOT})")
     parser.add_argument("--json", action="store_true", help="Emit the row list as JSON")
     parser.add_argument("--older-than", type=float, metavar="DAYS", default=None, help="Only rows whose run_id timestamp is older than DAYS days")
-    parser.add_argument("--state", choices=("up", "down", "stale", "all"), default="all", help="Filter by state ('up' matches the tentative 'up?')")
-    parser.add_argument("--prune", action="store_true", help="Remove matching run dirs (requires --yes; never under --dry-run; never 'up?' runs)")
+    parser.add_argument("--state", choices=("up", "down", "not_stopped", "stale", "all"), default="all", help="Filter by state ('up' matches the tentative 'up?')")
+    parser.add_argument("--prune", action="store_true", help="Remove matching run dirs (requires --yes; never under --dry-run; never 'up?' or 'not_stopped' runs)")
     parser.add_argument("--yes", action="store_true", help="Confirm destructive action")
     parser.add_argument("--dry-run", action="store_true", help="Preview only — even with --yes, nothing is removed")
     args = parser.parse_args(argv)
@@ -150,6 +165,7 @@ def main(argv: "list[str] | None" = None) -> int:
     if args.prune:
         candidates = [r for r in rows if r["state"] in ("down", "stale")]
         skipped_live = [r for r in rows if r["state"] == "up?"]
+        skipped_kept = [r for r in rows if r["state"] == "not_stopped"]
         if args.dry_run or not args.yes:
             note = "--dry-run" if args.dry_run else "missing --yes"
             for r in candidates:
@@ -161,6 +177,8 @@ def main(argv: "list[str] | None" = None) -> int:
                 print(f"PRUNED: {r['run_id']} [{r['state']}]")
         for r in skipped_live:
             print(f"SKIP (live recorded pid): {r['run_id']}")
+        for r in skipped_kept:
+            print(f"SKIP (its teardown left a process running): {r['run_id']}")
 
     if args.json:
         print(json.dumps({"run_root": str(args.run_root), "runs": rows, "pruned": pruned}, indent=2))

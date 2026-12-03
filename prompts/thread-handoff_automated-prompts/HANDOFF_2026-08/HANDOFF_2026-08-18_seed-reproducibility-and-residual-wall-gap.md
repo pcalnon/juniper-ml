@@ -20,7 +20,7 @@ the document. Commands are written to be run from the juniper-ml repo root.
 | finding | closed by | result |
 | --- | --- | --- |
 | BLAS thread policy split across entry points | **cascor#531** → **cascor#533** (`9a7e7e0`) | `main.py` capped OMP/MKL/OPENBLAS to 2; the service enters via `uvicorn api.app:create_app`, never ran that code, and `src/api/` set nothing. Fixed: one policy in `src/parallelism/blas_threads.py`, called by `main.py` **and `api/__init__.py`** (NOT `api/app.py` — it imports torch at module level, so a call there is silently inert). Default is a no-op; `JUNIPER_CASCOR_BLAS_THREADS` opts in. |
-| `max_epochs` without `output_epochs` de-equalises the arms | **ml#1159** (`49cc073`) | Service applies `max_epochs` to the **initial** output pass only; later passes fall back to `output_epochs`' default **10000**. The CLI **aliases** `max_epochs → output_epochs`, so it bounds every pass. Now: driver `validation_warnings` carried **on the manifest**, 3 tests, **§5.6 rule 7** of the CLI-experimentation plan, AGENTS.md. |
+| `max_epochs` without `output_epochs` de-equalizes the arms | **ml#1159** (`49cc073`) | Service applies `max_epochs` to the **initial** output pass only; later passes fall back to `output_epochs`' default **10000**. The CLI **aliases** `max_epochs → output_epochs`, so it bounds every pass. Now: driver `validation_warnings` carried **on the manifest**, 3 tests, **§5.6 rule 7** of the CLI-experimentation plan, AGENTS.md. |
 | `pair_compare` compared in-flight runs | **ml#1160** (`9fd5b1a`) | A partial trace stops early and diffs like a divergence. Now refuses unless the log carries `Training completed.` |
 
 > **Caveat on #533's safety check.** The service was verified byte-for-byte identical pre/post on
@@ -101,12 +101,12 @@ So the honest statement is *not* "any residual number is uninterpretable". It is
 
 ---
 
-## 3. TASK ONE (blocker) — characterise, then root-cause, the nondeterminism
+## 3. TASK ONE (blocker) — characterize, then root-cause, the nondeterminism
 
 ### 3.1 What is already known — do not re-derive
 
 Divergence is **not** at the start: two cap-16 runs were bit-identical through iteration 1 and first
-differed at iteration 2. That rules out the dataset, the network initialisation, and the first
+differed at iteration 2. That rules out the dataset, the network initialization, and the first
 candidate round by construction.
 
 | configuration                                   | first divergence | the two values (train loss) |
@@ -153,7 +153,7 @@ future config enables multi-candidate selection.
 
 ### 3.3 Running the two arms — actual commands
 
-Both arms share one **materialised** cell config. `--dry-run` does **not** materialise cells, so the
+Both arms share one **materialized** cell config. `--dry-run` does **not** materialize cells, so the
 suite must be run for real once.
 
 ```bash
@@ -161,7 +161,7 @@ export JUNIPER_EXP_PROJECT_DIR=/home/pcalnon/Development/python/Juniper
 export JUNIPER_EXP_HEALTH_TIMEOUT=180
 PY=/opt/miniforge3/envs/JuniperCascor1/bin/python
 
-# (a) materialise the cell + get one SERVICE run (~229 s)
+# (a) materialize the cell + get one SERVICE run (~229 s)
 $PY util/experiments/run_suite.py --suite util/experiments/suites/p4/e-l-determinism-cap4.yaml
 SUITE_DIR=$(ls -dt ~/.local/state/juniper-experiments/suites/e-l-determinism-cap4-* | head -1)
 CELL=$(find "$SUITE_DIR/cells" -mindepth 1 -maxdepth 1 -type d | head -1)
@@ -182,7 +182,7 @@ bash util/experiment_stack.bash --down "$RUN_ID"
   from post-#533 main**, not the shared `juniper-cascor/src`. It is **not** the same thing as §7's
   `CASCOR_SRC_DIR`, which is how `experiment_stack.bash` finds the checkout for the *service*.
 - `SUITE_DIR` above is used only to locate `$CELL`. If you ever run
-  `2026-08-18_h2h_determinism_sweep.bash`, its first argument is that same **materialised run
+  `2026-08-18_h2h_determinism_sweep.bash`, its first argument is that same **materialized run
   directory** under `~/.local/state/juniper-experiments/suites/`, **not** the YAML.
 - On **post-#533 main, `default` means genuinely unset** (a no-op). `thread_probe.bash`'s header
 still describes it as RC-1's cap-to-2 — that wording is stale. Record the cascor SHA you ran:
@@ -221,7 +221,7 @@ absence**, and a healthy cell then reports a false `stalled`.
 ### 3.5 Harness requirements
 
 1. **Report a RATE, never a verdict from one pair.** The single most important constraint: three
-   conclusions in this arc were withdrawn for generalising from small samples (§6).
+   conclusions in this arc were withdrawn for generalizing from small samples (§6).
 2. **N >= 20 RUNS per arm, at cap 4** (= 10 pairs). Cap 4 because §3.1 shows divergence inside the
    first two iterations, so it buys the same signal at ~1/5 the cost of cap 16. If the rate lands
    near 50% and you need a tighter interval, extend rather than re-plan.
@@ -253,11 +253,11 @@ absence**, and a healthy cell then reports a false `stalled`.
 |----------------------------------------|---------|---------------|------------|
 | CLI runs                               | 20      | ~305 s        | ~1.7 h     |
 | Service runs                           | 20      | ~229 s        | ~1.3 h     |
-| **characterisation subtotal**          |         |               | **~3.0 h** |
+| **characterization subtotal**          |         |               | **~3.0 h** |
 | post-fix re-run (§3.7a), **both arms** | 20 + 20 | ~305 / ~229 s | ~3.0 h     |
 
 Arms must run **sequentially** (§7), and `run_suite` refuses parallel cascor cells, so there is no
-compression. Budget **~3.0-3.2 h to characterise** (the upper figure uses the 335 s top of the CLI band) and
+compression. Budget **~3.0-3.2 h to characterize** (the upper figure uses the 335 s top of the CLI band) and
 **~6 h including a §3.7(a) fix verification** — that re-run must cover **both** arms, since a fix
 to a shared code path could regress the service. Add harness authoring and any cascor
 instrumentation. Re-derive from your first completed run rather than trusting these.
@@ -268,7 +268,7 @@ instrumentation. Re-derive from your first completed run rather than trusting th
 
 - **(a) Fixed** — a root cause is identified, a cascor PR lands, and the harness re-run at N>=20
   shows a divergence rate of **0**; or
-- **(b) Characterised and accepted** — the rate, the divergence points, and the timing noise floor
+- **(b) Characterized and accepted** — the rate, the divergence points, and the timing noise floor
   are published, with a stated reason the cause cannot currently be removed.
 
 Under (a), §4 proceeds as written. **Under (b), §4 must be re-planned**: single-run A/Bs are invalid,
@@ -341,7 +341,7 @@ end-to-end timing: end-to-end is the instrument §3 shows to be noisy.
 
 ### 4.5 Deliverable C — impact
 
-Quantify what the gap costs, so the fix can be prioritised honestly:
+Quantify what the gap costs, so the fix can be prioritized honestly:
 
 - wall-clock per campaign-hour at the caps actually used (64/128), not cap 16;
 - consequences for `outputs.max_wall_seconds` sizing and for `execution.per_run_timeout_seconds`;
@@ -364,9 +364,9 @@ record it as an accepted, documented asymmetry instead.
 | #  | artifact                                                                                                          | done when                                                                                                                         |
 |----|-------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
 | 1  | Determinism harness under `util/ad-hoc/`, merged                                                                  | N>=20 both arms, reports a rate + timing distributions (§3.5)                                                                     |
-| 2  | Evidence note `notes/JUNIPER_<YYYY-MM-DD>_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-SEED-REPRODUCIBILITY-EVIDENCE.md` | design, rate, divergence localisation, noise floor, honest limits, reproduction, disposition                                      |
+| 2  | Evidence note `notes/JUNIPER_<YYYY-MM-DD>_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-SEED-REPRODUCIBILITY-EVIDENCE.md` | design, rate, divergence localization, noise floor, honest limits, reproduction, disposition                                      |
 | 3  | Rate + findings posted to **cascor#532**                                                                          | comment added; **also edit its title/body** — both still carry the superseded "~1 in 5" per-run rate, corrected only in a comment |
-| 4  | §3.7 outcome recorded (fixed, or characterised-and-accepted)                                                      | stated explicitly in the note's disposition                                                                                       |
+| 4  | §3.7 outcome recorded (fixed, or characterized-and-accepted)                                                      | stated explicitly in the note's disposition                                                                                       |
 | 5A | §4.3 re-measure on post-#533 main                                                                                 | current cap-64 ratio published with the recorded cascor SHA and the pair count k (§4.3)                                           |
 | 5B | §4.4 root cause                                                                                                   | a named mechanism with per-path profile evidence, **or** an explicit "not identified" with what was excluded                      |
 | 5C | §4.5 impact                                                                                                       | cost quantified at the caps actually used (64/128) with the perf-lane baseline implication written down                           |
@@ -400,7 +400,7 @@ service run a "control" rather than an N>=20 arm. Update it when you expand the 
 
 ## 6. Methodology constraints — read before running anything
 
-Three claims were made and **withdrawn** during this arc, all by the same error: generalising a
+Three claims were made and **withdrawn** during this arc, all by the same error: generalizing a
 mechanism from too few samples.
 
 1. *"19.5 pp accuracy spread is monotonic in thread count, not noise"* — three ordered points; a
@@ -421,11 +421,11 @@ including any this handoff invites.
 ## 7. Operational notes
 
 - `JUNIPER_EXP_PROJECT_DIR=/home/pcalnon/Development/python/Juniper` is load-bearing from a worktree.
-  For **this** suite the symptom is not a materialisation failure — `e-l`'s `base_config` is
+  For **this** suite the symptom is not a materialization failure — `e-l`'s `base_config` is
   in-repo and resolves literally — it is that `experiment_stack.bash` derives
   `CASCOR_SRC_DIR="${PROJECT_DIR}/juniper-cascor/src"` from its own location and, unset, looks for
   the cascor checkout **under the session worktree**, so the service leg never launches. Cells
-  materialising fine is not evidence the export is unnecessary.
+  materializing fine is not evidence the export is unnecessary.
 - **JuniperCascor1** python (`thread_probe.bash` defaults to it; override with `JUNIPER_H2H_PYTHON`)
   and `JUNIPER_EXP_HEALTH_TIMEOUT=180` (stack default 90 is too short for a cold start).
 - Workload is **CPU**-bound: ~8 forked candidate workers at ~90% CPU each, GPU ~1%. "GPU-hours" is a
@@ -461,7 +461,7 @@ including any this handoff invites.
 
 **§4 (wall gap):** `2026-08-16_h2h_phase_split.py` (**produced §4.1's split**) ·
 `2026-08-16_h2h_collect.py` (both arms into one paired table) ·
-`2026-08-16_h2h_preflight.py` (equalisation invariants before the compute — caught two design
+`2026-08-16_h2h_preflight.py` (equalization invariants before the compute — caught two design
 errors) · `2026-08-16_h2h_marker_sentinel.bash` (rotation-proof span markers) ·
 `2026-08-16_h2h_orchestrate.bash` (strict sequencing) · `2026-08-16_h2h_load_sampler.bash`
 (contention) · `2026-08-16_h2h_cli_campaign.bash` / `_cli_arm.bash` / `_init_control.bash` ·

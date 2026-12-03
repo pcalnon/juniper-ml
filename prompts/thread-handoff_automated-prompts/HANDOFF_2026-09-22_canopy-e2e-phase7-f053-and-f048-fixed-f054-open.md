@@ -76,7 +76,7 @@ led by F-CANOPY-054 and the latency root cause behind F-053.
 - **F-CANOPY-054 (P2, OPEN, new)**: a late `replay_tick` response, computed from pre-click State,
   undoes a pause. M-METRICS-13 FAILs on it.
 - **F-CANOPY-052** closed on M-CANDIDATES-07's own script, with its mechanism corrected to readiness.
-- **F-CANOPY-038** closed in behaviour.
+- **F-CANOPY-038** closed in behavior.
 - **F-CASCOR-004** fixed by cascor#674 `f9818b01`, after two review rounds.
 - **Ledger**: 65 / 47 fixed / 15 open (2 P1, 13 P2). **Matrix**: BLOCKED 20.
 

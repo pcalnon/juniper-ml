@@ -40,7 +40,7 @@ A-N2 note, by this handoff's own PR. X8 and X11 are not in that design; their re
    - `_initial_model_summary` seeds "Active: CasCor" at first paint, before any read. That is the same unknown state.
    - Tests to update: `test_a_failed_read_falls_back_and_still_runs_the_first_paint_gate` asserts
      `summary is dash.no_update`. Grep `src/tests` for every test that pins "Active: CasCor".
-   - It needs a CHANGELOG entry (a behaviour change) and a mutation check. Run the **full** CI unit lane before opening.
+   - It needs a CHANGELOG entry (a behavior change) and a mutation check. Run the **full** CI unit lane before opening.
 2. **F2 (canopy and probably cascor).**
    - canopy's `/api/train/restart` runs stop, then `start(start_fresh)` (`api_train_restart` in `src/main.py`). The
      run therefore starts immediately, and parameters applied after the restart land mid-run.
@@ -59,11 +59,11 @@ A-N2 note, by this handoff's own PR. X8 and X11 are not in that design; their re
    - Tests should cover `equities` (15 features) and `mnist` (784). Evidence: F1 in the same README.
 4. **X8 (juniper-data first, then its consumers). Census before any edit.**
    - `juniper_data/core/meta.py` dispatches on `task_type`: only classification populates the class distribution. So
-     relabelling changes `equities_seq`'s emitted meta.
+     relabeling changes `equities_seq`'s emitted meta.
    - Per the data contract, changed output needs a **`generator_version` bump** (the equities pair is at 5.0.0). The
      allow-list in `juniper_data/tests/unit/test_val_emission_guards.py` names the pair.
    - juniper-recurrence reads `task_type` in `juniper-recurrence-model/.../model.py`, `routers/crossval.py`,
-     `schemas.py` and `bench/baselines.py`, so a relabel can change its behaviour.
+     `schemas.py` and `bench/baselines.py`, so a relabel can change its behavior.
    - Census every repo, juniper-recurrence included. The decision-11 lesson: a repo missing from the ecosystem map is
      missing from every sweep.
    - Then choose `regression` or a dual form, and ask the owner if the census makes "both" cheap.

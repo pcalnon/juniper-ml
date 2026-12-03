@@ -41,7 +41,7 @@ under R-3 has run and is written up, and no PR of this arc is open in either rep
    `n_rotations`, normal noise; CLI legacy family, `r = θ`, uniform noise, where
    `n_rotations` is not a parameter at all), **and** the 0.670 baseline was capped. 1-NN
    separability is ~1.0 for both, so noise is not the differentiator. If R-5 is pursued it
-   needs the same dataset on both paths **and** an equalised budget, compared against 0.735+.
+   needs the same dataset on both paths **and** an equalized budget, compared against 0.735+.
 
 Secondary result worth keeping: **units dominate pool.** c011 at pool 32 — the most expensive
 cell at 2893 s — reached only 0.665, below c010 at pool 8 with a higher cap. Best-candidate
@@ -70,7 +70,7 @@ Evidence: `notes/JUNIPER_2026-08-14_…-R3-EA-RERUN-EVIDENCE.md` and
 
 - **`JUNIPER_EXP_PROJECT_DIR=/home/pcalnon/Development/python/Juniper` is load-bearing** when
   running suites from a worktree — without it `base_config` resolves to a non-existent
-  `.claude/worktrees/juniper-cascor/…` and every cell fails to materialise. Use the
+  `.claude/worktrees/juniper-cascor/…` and every cell fails to materialize. Use the
   **JuniperCascor1** python (matplotlib) and `JUNIPER_EXP_HEALTH_TIMEOUT=180`.
 - **Reading cap-bound cells**: the cap is enforced through
   `early_stop = early_stopping and (... or max_units_reached ...)`, so it holds *only* because

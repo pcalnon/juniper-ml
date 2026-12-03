@@ -3,11 +3,12 @@
 The Cursor flood-4 disposition record (juniper-ml
 ``notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md``, section 8, ruling 52, "Refuse window 1
 or 2"): the duplicate-score check fires only when the worker's history holds at least three scores and they are all
-equal, and the history is trimmed to the last ``duplicate_window`` records after each append. With a window of 1 or 2
-it never holds three, so the check could never fire, and the constructor accepted such a window silently. It now
-raises ``ValueError``. A window of 0 (no trimming: every result the worker has sent is compared) and one of 3 or more
-behave as before. Against the previous ``security.py`` the two refusal cases fail and the other six pass: the controls,
-and the two cases of ``test_before_the_refusal_such_a_window_never_flagged``, which pin why the refusal exists.
+equal to six decimals, and the history is trimmed to the last ``duplicate_window`` records after each append. With a
+window of 1 or 2 it never holds three, so the check could never fire, and the constructor accepted such a window
+silently. It now raises ``ValueError``. A window of 0 (no trimming: every result recorded for the worker is compared)
+and one of 3 or more behave as before, and so does a negative window, which the ruling does not cover. Against the
+previous ``security.py`` the two refusal cases fail and the other seven pass: the controls, and the two cases of
+``test_before_the_refusal_such_a_window_never_flagged``, which pin why the refusal exists.
 """
 
 from __future__ import annotations
@@ -46,3 +47,10 @@ def test_control_windows_of_0_and_3_or_more_still_flag(window: int) -> None:
 
 def test_control_the_default_window_is_accepted() -> None:
     assert _flags_after_three_identical(AnomalyDetector())
+
+
+def test_control_a_negative_window_is_still_accepted_and_never_flags() -> None:
+    """Outside the ruling, unchanged: a negative window is accepted, and the trim empties the history after every result."""
+    detector = AnomalyDetector(duplicate_window=-1)
+    assert not _flags_after_three_identical(detector)
+    assert detector.get_worker_stats("w1")["total_results"] == 0

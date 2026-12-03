@@ -268,7 +268,7 @@ states three properties a named volume did not have:
    reflex. Snapshots are protected project assets.
 2. **It is the same directory the host's direct-CLI and systemd tiers use**, so a model saved by a
    container run is restored and resumed by a host run and vice versa. *"Stack-origin agnosticism
-   is designed behaviour, not a side effect."*
+   is designed behavior, not a side effect."*
 3. **It sits inside the Juniper tree**, so the whole-tree offline backup captures it and restore
    stays copy-and-extract.
 

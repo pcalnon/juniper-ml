@@ -19,8 +19,8 @@ and Version edits, which v1.15.19 supersedes, and reports three of its insertion
   - #1145 is a false positive: the one path that skips the `raw` assignment is refused by the kind test after it, before
     `raw` is read. #1144 is real: the binding `text = saved.setdefault(...)` was never read.
 - **The Overtoad's choice** (2026-11-29 01:57:01Z, this session's transcript, first timestamped entry): "let's go with
-  option 1": fix both in one PR, proved to change no behaviour, with the pins moved and a plan note. Option 1 also said
-  it needed the Overtoad's ruling on whether a one-line, behaviour-neutral change counts as the "new pass" that needs a
+  option 1": fix both in one PR, proved to change no behavior, with the pins moved and a plan note. Option 1 also said
+  it needed the Overtoad's ruling on whether a one-line, behavior-neutral change counts as the "new pass" that needs a
   review round; that reply did not give it.
 - **The Overtoad's rulings** (2026-11-29 10:40:30Z, this session's transcript, first timestamped entry), asked together:
   **"No round needed (Recommended)"**: fix pass 12 is treated as fix pass 11 was, the proof and the two reviews being
@@ -48,7 +48,7 @@ and Version edits, which v1.15.19 supersedes, and reports three of its insertion
     records on 2026-11-29 (ml#2695): 0.4.3 on PyPI, and R-OBS-SC-3 moved to 0.4.5. v1.15.19 does not carry it into the
     other passages of `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-DEVELOPMENT-PLAN.md`, and no session holds that:
     ml#2697's handoff, the R-OBS-SC-2 lane's newest, does not name the plan (Remaining work, 2).
-- **Behaviour**: the done-check (`util/ad-hoc/2026-11-26_publish_port_verify_all_mains.bash`) printed `18 of 18 pass`
+- **Behavior**: the done-check (`util/ad-hoc/2026-11-26_publish_port_verify_all_mains.bash`) printed `18 of 18 pass`
   with each checker at 02:07Z on 2026-11-29 (juniper-ml `main` `8c65939b`), every line equal but the clock's and the
   checker's. `check_pr_head.bash` passed juniper-cascor-client#207's head with the new pin.
 - **Why nobody saw them**: the CodeQL prescreen (`util/ad-hoc/2026-10-05_codeql_python_prescreen.py`) has no rule

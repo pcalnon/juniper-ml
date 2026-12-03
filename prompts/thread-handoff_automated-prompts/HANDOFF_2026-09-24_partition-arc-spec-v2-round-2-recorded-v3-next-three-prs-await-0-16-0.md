@@ -68,7 +68,7 @@ Remaining, agent-doable (merge approval is per-session: ask the owner for it aga
    matches the PR head for the PR's files.
 3. juniper-data-client#212: mergeable now. It does not depend on the release, and its workflow
    comment no longer depends on the merge order. Round 3 rated it MERGE. Two optional NITs:
-   - 4 of cascor's 7 cancelled dispatch runs were cancelled by other dispatch runs, not pushes, so
+   - 4 of cascor's 7 canceled dispatch runs were canceled by other dispatch runs, not pushes, so
      the comment should say "a later run in the receiver's concurrency group";
    - the three POSTs have no --max-time.
 4. Merge juniper-ml#2066 (the markers). #2060 is merged: check its Post-Merge Main Verification run
@@ -131,7 +131,7 @@ curl -s https://pypi.org/pypi/juniper-data/json | python3 -c "import sys,json; p
   The test file passes (30 tests), and all four exc_info mutants are killed. Commit and push both before `gh pr ready`.
 - **juniper-data-client#212.** Worktree `worktrees/juniper-data-client--ci--notify-downstream-fail-loudly-211--20260923-1500--9bc8870f`, pushed at `80ae41d`, clean.
 - **The pin worktree** `worktrees/juniper-data--verify--spec-v2-pin--20260923-1545--90ad035e` is detached and read-only. Keep it for v3.
-- **Lane D's report was not archived.** Its findings are the ones summarised in §1.
+- **Lane D's report was not archived.** Its findings are the ones summarized in §1.
 
 ## 4. Traps this session hit
 

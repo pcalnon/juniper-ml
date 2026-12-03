@@ -47,7 +47,7 @@ below names its document:
 - **Before opening a fix PR, search open and just-merged PRs for the same fix.** After ANY head move
   on your PR, whoever made it, re-read its diff content against what you intended:
   `gh pr diff <n> --repo pcalnon/<repo>`.
-  - On juniper-data#439, a merge commit resolved a real conflict in the PR's favour. It turned
+  - On juniper-data#439, a merge commit resolved a real conflict in the PR's favor. It turned
     `CHANGELOG.md +26 −23` into `+0 −71`, which would have deleted 71 of `main`'s lines, with every
     check green.
   - Per-file counts (`gh api --paginate …/pulls/<n>/files`) are only a screen. A same-lines conflict
@@ -217,7 +217,7 @@ gh api repos/pcalnon/juniper-data/environments/dockerhub/secrets --jq '[.secrets
 | PR / item | merged | what |
 | --- | --- | --- |
 | juniper-deploy#230 | 18:58:50Z `b972ae8c` | the data pin `0.15.0` → `0.16.0`: compose `:164` and `:517` (`:523` since #231), helm `values.yaml:40` |
-| juniper-data#439 | **closed unmerged** 19:03:54Z | moved X8 to `[Unreleased]`, which #438 had just done; a conflict resolved in its favour made its head destructive. A correction comment records the mechanism |
+| juniper-data#439 | **closed unmerged** 19:03:54Z | moved X8 to `[Unreleased]`, which #438 had just done; a conflict resolved in its favor made its head destructive. A correction comment records the mechanism |
 | juniper-cascor-worker#198 | 19:07:04Z `419bac36` | `.env.example` no longer ships `CASCOR_AUTHKEY=juniper` |
 | juniper-deploy#231 | 19:26:18Z `2bde07b2` | compose `data-egress` |
 | juniper-deploy#232 | 19:56:16Z `7ff6ff32` | the Helm TCP 443 rule |
@@ -355,7 +355,7 @@ of that applies to the GHCR pull.
   restore their saved key. Pre-March snapshots carry the old public default. Filed as
   juniper-cascor#691 on the owner's approval; the worker CHANGELOG is corrected (worker#199).
 - **M4.** #439's "no conflict raised" was wrong. `git merge-tree` conflicts, so `322135bd` resolved
-  a conflict in the PR's favour. A correction comment is on #439, and the memory is rewritten.
+  a conflict in the PR's favor. A correction comment is on #439, and the memory is rewritten.
 
 **Lane B's minors** were fixed in #233 and #234 or recorded as known gaps. Among them: the compose
 egress is unrestricted, and "no way in" fails on Docker < 28. It also found that mnist and arc_agi
@@ -386,8 +386,8 @@ re-validation rule now names its command.
 
 **R2's majors, each re-derived before acting:**
 
-- **F1–F3.** #233's Helm tests judged one labelled policy at a time, but Kubernetes unions every
-  policy that selects a pod. So a widened deny-all, a second or unlabelled policy, a widened
+- **F1–F3.** #233's Helm tests judged one labeled policy at a time, but Kubernetes unions every
+  policy that selects a pod. So a widened deny-all, a second or unlabeled policy, a widened
   selector, or a data policy that no longer applied all passed. **juniper-deploy#235** evaluates
   the union. 26/26 planted defects are caught, all eleven of R2's shapes among them.
 - **F6–F7.** #234 checked two compose keys, and others undid the route (`gateway_mode_ipv4`,
@@ -398,7 +398,7 @@ re-validation rule now names its command.
   issue was edited to call the defect latent, and a comment records the change.
 - **F9, a minor folded in with F8.** The key is also in `config_json`, and post-fix keys do not
   round-trip. Both are now in the issue.
-- **F10.** Per-file counts can miss a same-lines conflict resolved in the PR's favour. The rule now
+- **F10.** Per-file counts can miss a same-lines conflict resolved in the PR's favor. The rule now
   says to re-read the diff content, with counts only as a screen.
 - **F13.** worker#199's corrected sentence repeated F8's premise. worker#200 defers to #691.
 

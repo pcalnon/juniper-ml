@@ -107,7 +107,7 @@ never ratified.
    `runtime.num_processes` axis, and its header records the three remaining blockers:
    - **D3's ruling requires a ONE-CELL RUN** proving the cell's `thread_env` is non-null —
      `--only <cell_id>`, then read `thread_env` in that run's `manifest.json`. **NOT
-     `--dry-run`**: `run_suite.main` returns before cells are materialised and prints neither
+     `--dry-run`**: `run_suite.main` returns before cells are materialized and prints neither
      the runtime env nor the thread budget.
    - **The axis does not discriminate everywhere.** cascor clamps workers to
      `min(process_count, len(tasks))` (`cascade_correlation.py:2685`) where `len(tasks)` IS the
@@ -119,7 +119,7 @@ never ratified.
      necessary, not sufficient.
    - **"Re-shape" is a DECISION this handoff does not make for you.** The three bullets above
      diagnose; they do not specify a target matrix. Drop `np=4` at `pool=2`? Drop `np=1`
-     entirely, or keep it as an explicitly-labelled sequential control? Extend to `np=8/16` now
+     entirely, or keep it as an explicitly-labeled sequential control? Extend to `np=8/16` now
      that the axis binds? Two competent readers ship different suites. **Write the chosen shape
      into the suite header with its reason** before spending ~6.7 h on it.
    - **Cell ids come from `--dry-run`** — it is the only thing that prints them. The "NOT
@@ -161,7 +161,7 @@ never ratified.
    git redirection (*"a worktree-isolated session's git operations must target its own
    worktree"*). Copy the two files into your own worktree and commit from there.
    Decide: commit them, or
-   retire them in favour of `util/ad-hoc/2026-09-22_d6_epochs_completed_spread.py`, which is on
+   retire them in favor of `util/ad-hoc/2026-09-22_d6_epochs_completed_spread.py`, which is on
    `main` and adds the ICV-in-force reading and a do-nothing control that the 09-17 one lacks.
 5. **Still needs an IDLE host (never taken across SIX sessions): the micro timing cut.** Load at
    hand-off was **9.90 / 18.44 / 12.77**; it hit **54.49** during this session. The gate is a
@@ -213,7 +213,7 @@ never ratified.
 - **Do not treat "cascor#531's penalty does not reproduce" as closed.** Both D1's and D2's gates
   demanded **epoch counts**; the instrument emits **stage** counts and the string `epoch` appears
   in none of the 40 evidence files — though its own docstring claims otherwise. Wall time cannot
-  separate *no effect* from *two effects cancelling*, and the rulings' §1 records two channels
+  separate *no effect* from *two effects canceling*, and the rulings' §1 records two channels
   moving oppositely.
 - **Do not quote "16 is 5–7× worse" without its mechanism.** That is the `thread` mechanism; on
   the `env` route — the one the owner ruled for — width 16 costs about **1%**. True span across
@@ -276,7 +276,7 @@ and new: `notes/JUNIPER_2026-09-22_JUNIPER-ECOSYSTEM_PERF-LANE-D6-EPOCHS-COMPLET
   verified live per cell (w1→1 … w16→16), so this is a real invariance, not an inert axis. **The
   historical `52` is an observation of unknown provenance, not evidence of instability.**
 - **Only 2 of 4 cells would be a real gate.** At budgets 10 and 50 the count *equals* the
-  request. The emergent behaviour is at 100 and 200, both landing on 68. Scope is **1 of the 5**
+  request. The emergent behavior is at 100 and 200, both landing on 68. Scope is **1 of the 5**
   cascor micro files (`test_micro_candidate.py`); the other four are genuinely fixed-count.
 - **The D6 note nominates its own REAL open question, and it is not the spread.** The gate's
   reference is **tree-sensitive by construction** — the count is invariant to the runtime
@@ -400,7 +400,7 @@ not exist. Reinstated.
 **The three ICV residuals, in full** (ICV note §7), because two of them are not reconstructable
 from the name alone:
 
-1. **The exact rebuild path inside the worker payload that re-pins.** Localised to the
+1. **The exact rebuild path inside the worker payload that re-pins.** Localized to the
    `result_queue.get()` that unpickles the first `CandidateTrainingResult`; a plain
    `pickle.loads` of a 64² tensor does **not** reproduce it. Needs a larger / shared-memory-backed
    arm, or an interposer on `omp_set_num_threads`.
@@ -432,7 +432,7 @@ A prohibition is not a task, and neither of these will be paid unless someone sc
 1. **The D1/D2 gate debt.** Both gates demanded **epoch counts**; the instrument emitted stage
    counts. Until an arm emits `epochs_completed` per phase, "cascor#531's penalty does not
    reproduce" rests on wall time alone and cannot separate *no effect* from *two effects
-   cancelling*. **Fix the arm, or record that the question is being left open deliberately.**
+   canceling*. **Fix the arm, or record that the question is being left open deliberately.**
 2. **"Prose warnings do not bind."** The width sweep's §5 concludes that the
    `torch.get_num_threads()` guard *"belongs inside a shared helper that instruments cannot
    bypass"* — having watched a prose warning fail twice in six days. This handoff's §1 "Do NOT"
@@ -444,7 +444,7 @@ Six sessions have waited for a 1-minute load under 3 and not one has had it. The
 the PF-2 re-spec §5 both say what to do instead, and it has been dropped from every recent
 handoff:
 
-> **Interleave or randomise arm ordering, with enough repeats to separate signal from ambient
+> **Interleave or randomize arm ordering, with enough repeats to separate signal from ambient
 > drift — or the measurement measures the shell.**
 
 The 09-17 width sweep did exactly this (order reshuffled every repeat from a recorded seed) and

@@ -1,0 +1,272 @@
+L3 RESULT REVIEW (LOW rigor, one lane) -- line L3, topology visualisation, LMU skill-study reevaluation arc
+Reviewed: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md (v0.1, 71 lines),
+util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py (sha256 c1201368...626007),
+reports/2026-12-03_lmu-skill-reevaluation/l3/ (15 files; the 12 that manifest.json lists match its sha256; survey_index.json
+and determinism_check.json are written by `index` and `compare`).
+Specification: Part 8 of notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (v0.5, sha256 7a63ae75...790e59);
+brief tmp/reeval/briefs/L3.md with tmp/reeval/briefs/COMMON_RULES.md.
+Date: 2026-12-03 (UTC). Counts: 0 BLOCKER, 2 MAJOR, 6 MINOR, 3 NIT. Verdict: yes-with-fixes.
+
+All review scratch is in tmp/reeval-l3-review/:
+  rerun/                           figures re-run (env -i, -I -B, 1 BLAS thread); rerun.console.log
+  scripts/independent_compare.py   committed vs re-run, every differing JSON key path listed
+  scripts/v2_independent.py        V2 from the paper's eqs (2) and (3), mpmath 30 digits + exact rationals -> v2_independent.json
+  scripts/fetch_index.bash, parse_index.py, check_survey_index.py -> index/ (raw, 18 fetches, fetch_log.tsv), index_parsed.json, survey_index_check.json
+  scripts/v6_ablation_and_price_scan.py -> v6_ablation_and_price_scan.json (fold-2 ablation; price-row scan)
+  scripts/transcript_*.py, reconstruct_prerewrite_note.py -> note_prerewrite_reconstructed.md (the note before the 14:31Z rewrite)
+  scripts/build_fixes.py -> fixes.json, note_with_fixes_preview.md
+  precommit.log, gate_sha256_before.txt / gate_sha256_after.txt (identical: the gates changed no file)
+
+=====================================================================================================================
+CHECKS THAT PASSED (no finding)
+=====================================================================================================================
+- Re-run equality. All 7 non-JSON outputs are BYTE-EQUAL: v1_architecture.{dot,mmd,png}, and the V2, V3, V5 and V6
+  PNGs. The 5 figure JSONs differ only in generated_utc, activate.activated_utc and archive.verified_utc.
+  manifest.json differs only in those times, usage.*, out_dir and its sha256 of the 5 time-stamped JSONs. The script's
+  own `compare` agrees: all_equal true. survey_index.json and determinism_check.json are not written by `figures`;
+  survey_index.json is checked below.
+- V2, independently, from the paper's equations (2) and (3) (tmp/reeval/papers/lmu2019.txt), not from the script:
+  * Basis at d 12: model decode_weights vs eq. (3) in mpmath, max 1.75e-15; eq. (3) vs mpmath.legendre(i, 2r-1),
+    2.4e-24. P_i(0) = (-1)^i, P_i(1) = 1 and max |P_i| on [0, 1] = 1, as the paper's Figure 1 shows.
+  * A and B equal eq. (2) exactly (d 12, 16).
+  * Exact rationals (d 12, 16): -A^-1 B = e_0, so the DC gain of every decoding is exactly 1. The continuous-time
+    centroid of c(r)(theta s I - A)^-1 B equals r*theta exactly for r in {0, 1/4, 1/2, 3/4, 1}, so theta' + dt/2 is
+    the exact ideal centroid of a held pulse.
+  * Model rollout vs an mpmath ZOH recursion (Abar = mp.expm(A h), Bbar = A^-1 (Abar - I) B): 1.136e-11 (d 12) and
+    2.400e-9 (d 16), as the note says.
+  * DC gain by rollout: worst 1.40e-11 (d 12) and 4.77e-9 (d 16); by mpmath resolvent within 4e-29 of 1. Centroids:
+    d 12, worst 0.0120 steps (r 0), others at most 1.0e-3 steps; study point, r 0 +0.2293 days, others at most 0.0110
+    days. The model and mpmath paths agree within 1.6e-7 days; mpmath and the script's path B within 1.1e-12 steps.
+    Every V2 number in the note traces.
+  * The r 0 offset is sampling alone. Closed form at d 16, theta 91: 0.229, 0.058, 0.0146, 0.0023 and 2.3e-5 days at
+    gaps of 1, 0.5, 0.25, 0.1 and 0.01. In steps it is about h*d^2/12 (0.234 at h 1/91; 0.012 at d 12, h 1e-3), the
+    note's "too narrow for 1-day sampling".
+  * Transfer function: my numpy scan's first grid point above 0.1 equals the committed value exactly in all 10 cases.
+    mpmath confirms the error at that point is > 0.1 and at the point before is <= 0.1. Bisected crossings:
+    1.354d..1.607d (d 12) and 1.460d..1.672d (d 16); see L3R-9. Periods in days: grid 10.33..11.79 / 21.37..24.39;
+    bisected 10.33..11.83 / 21.37..24.47.
+  * N6: not compared (L0 outputs not read, by instruction; none existed when L3 ran).
+- Tool claims. Own fetch, 2026-12-03 14:44:51Z..14:45:01Z: curl, User-Agent "pkg-index-check/1.0", PyPI JSON API x13,
+  npm registry, GitLab API x2, and 2 raw GitHub source files; every one HTTP 200. Every version, release date, licence
+  field / expression / classifier, maintenance class (active <= 365 d, slow <= 730 d, stale beyond), runtime
+  requirement count, wheel size, the Keras expand_nested source lines and netron's README format list and CLI line
+  agree with the note. Values: torchview 0.2.7 2025-04-22 MIT-classifier slow; torchviz 0.0.3 2024-12-02 BSD stale
+  (731.5 d); torchinfo 1.8.0 2023-05-14 MIT stale; tensorboard 2.22.0 2026-12-03 02:37Z Apache 2.0, 10 reqs,
+  5,557,096-byte wheel; keras 3.15.1 2026-07-29 "Apache License 2.0"; keras-lmu 0.9.0 2025-11-21 "Proprietary"
+  (field + Other/Proprietary classifier) slow 376.8 d; netron 9.3.8 2026-11-27 MIT, 3,758,148-byte wheel, 0 reqs;
+  nengo-gui 0.6.0 2025-05-29 GPLv2; nengo 4.1.0 GPLv2; nengolib 0.5.2 2019-09-10 "Free for non-commercial use";
+  graphviz 0.21 2025-06-15 MIT (expression); pydot 4.0.1 2025-06-17 MIT, pyparsing; mermaid-cli 12.2.0 2026-11-02
+  MIT, node >=22.13.0, peer puppeteer ^25; Graphviz 16.1.2 2026-11-21 EPL 2.0; matplotlib 3.11.2 2026-09-11 PSF
+  classifier. Round 1's Part-8 readings all hold. survey_index.json: fetch window 14:17:56Z..14:18:03Z as stated; all
+  18 records HTTP 200, the raw copies under tmp/reeval/l3/index/ match their recorded sha256, and every extracted field
+  equals my fetch.
+- Numeric claims V1, V3, V5 and V6 trace to the JSONs. V1: time_unit "steps" vs dt gaps {1,2,3,4} and a 64-step window
+  spanning 91; 9 omissions listed; both cells' predictions bit-identical and fold-4 r2 equal to S1. V3: 2.70e-9 /
+  1.47e-8, cond(V) 1.12e8, states 2.74e-9; e-folding 2.11..6.78 d (theta 44) and 4.37..14.03 d (theta 91); min
+  per-step |exp z| 0.242; cancellation 2.951e6; order-0 3-day/1-day ratio 2.82..3.29 (theta 44) and 2.90..3.49
+  (theta 91). V5: 4.68e-9; harness/model blocks exact; level residuals 0.107..0.110 for prices and market cap, 0.0129
+  week52_high, 0.005 total_shares, 0 week52_low and cost_basis; paths within 1.10e-9. V6: 15/15 r2 equal in all
+  three; coef 8.18e-15; gradients 7.93e-11 / 7.52e-8; sums 2.78e-17; lambda 1000 + null_model_ in every fold; fold-2
+  largest single term total_shares i15, |z| 158.0; RFF medians 1.20e-4..3.65e-4 and 3.33e-9..9.73e-9.
+- Figures show what the note says (V1 to V3, V5 and V6 viewed). V2 panel (a) reproduces the paper's Figure 1.
+- No third-party price rows. Every number in the 10 committed JSON/DOT/Mermaid files was checked against the 9,601
+  distinct values of aapl_2017-2024_lb64's X_*/y_* (all partitions). The only matches are integers <= 4096; there are
+  0 non-trivial matches. V5's JSON holds hashes, the end date, gap counts and errors only.
+- Coverage claim: readouts.py and units/lmu_varstep.py import numpy only, and torch is imported lazily in
+  _readout_mlp.py only. No study grid (s1, g02 to g10) has readout "mlp".
+- Gates (script): G-TMP PASS, home-path PASS, CodeQL prescreen 0 alerts, pre-commit exit 0. No file changed; see L3R-5
+  for scope.
+- Instruction-like text: none in the current note. For where the "rewrite" message came from and what it changed, see
+  L3R-4.
+
+=====================================================================================================================
+FINDINGS
+=====================================================================================================================
+
+ID: L3R-1
+SEVERITY: MAJOR
+LOCATION: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md section 2 ("Post hoc"
+  paragraph); reports/2026-12-03_lmu-skill-reevaluation/l3/manifest.json key "decision_rules";
+  util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py docstring lines 41-42
+DEFECT: The decision rules, written before any figure was computed, are no longer in any committed file. The 14:31Z
+  rewrite of the note (see L3R-4) dropped the section "2. Decision rules", which called itself "the durable copy" of
+  the scratch record. The manifest still says the rules are "stated in notes/...SURVEY.md", and so does the script's
+  docstring ("they are stated in this line's note"). The only remaining copy, tmp/reeval/l3/decision_rules.md, is
+  gitignored (.gitignore:75 /tmp/). The "Post hoc" paragraph now asserts that every other choice was fixed before any
+  figure, but no committed text shows what those choices were.
+EVIDENCE: The pre-rewrite note was reconstructed from the line's transcript (Write at 13:56:23Z, then every Edit and
+  the 14:09Z sed); it matches the agent's own Read of lines 1-93, 0 mismatches. It is at
+  tmp/reeval-l3-review/note_prerewrite_reconstructed.md; see its lines 30-60. The current note has no rules section.
+  sha256(tmp/reeval/l3/decision_rules.md) = 2f9386f4...46ef12, the hash the pre-rewrite note cited.
+FIX: Restore a compact, faithful copy of rules 1 to 8 and the 13:45Z amendment into the note, after the figure table
+  (fixes.json L3R-1). That makes the manifest's and the docstring's pointers true again without touching the script or
+  any output. Alternatively, archive decision_rules.md under a committed path and repoint both.
+
+ID: L3R-2
+SEVERITY: MAJOR
+LOCATION: note section 2, V6 row ("yet fold 2 (r2 -0.81) is driven by total_shares, order 15, at |z| up to 158")
+DEFECT: The note makes a causal attribution that its outputs do not support. The outputs rank terms only: the "largest"
+  term is the column with the largest single-row |coef x Mz| (the maximum over eval rows). By the mean over eval rows,
+  which the row-2 heatmap shows, fold 2's leaders are market_cap i0 (0.00321) and total_shares i0 (0.00319), and
+  market_cap's row sum (0.0174) exceeds total_shares' (0.0113). The rewrite introduced "is driven by". The pre-rewrite
+  wording was accurate: "its largest eval term is total_shares, order 15, at |z| up to 158 (any column up to 225), and
+  its predictions vary nearly as much as the target (std 0.0198 against 0.0224)". The claim has already spread:
+  tmp/reeval/RUNNING_LOG.md 14:34:34Z says "fold 2 r2 -0.81 driven by total_shares", which the orchestrator read
+  before the pre-registration push.
+EVIDENCE: The review refit carried row (d), fold 2, under the pins; its r2 equals the stored S1 value bit for bit
+  (tmp/reeval-l3-review/v6_ablation_and_price_scan.json). Covariance share of the prediction's variance: total_shares
+  0.493, market_cap 0.482, open 0.018. Fold-2 r2 -0.813 becomes:
+    -0.552 without the single total_shares i15 column (its share 0.234);
+    -0.295 without every total_shares term;
+    -0.225 without every market_cap term;
+    -0.006 for the intercept-only prediction.
+  So the prediction is driven jointly by total_shares and market_cap (market_cap = price x shares, consistent with a
+  share-count anomaly, which is LD's question, #562), not by one column.
+FIX: Reword to the traceable facts (fixes.json L3R-2): lambda 1000 with the null model flagged; predictions still
+  vary (0.0198 vs 0.0224); the largest single-row term is total_shares i15 at |z| 158 (any column 225); by the mean,
+  market_cap and total_shares lead (row sums); ranking is not attribution. Put the ablation in the Validation record
+  (fixes.json L3R-VR1). The orchestrator should correct the RUNNING_LOG line and anything that cites it.
+
+ID: L3R-3
+SEVERITY: MINOR
+LOCATION: note section 2, "Post hoc" paragraph
+DEFECT: The paragraph lists three post hoc choices; there are five. Two headline quantities were added after the
+  first run had computed and drawn V2 and V3, but are presented as if fixed beforehand:
+    V3's cancellation factor (the note's "2.95e6", used in the #248 reading);
+    V2's conversion of the crossings into periods in days ("10.3 to 11.8 days ... 21.4 to 24.4 days").
+EVIDENCE: run1 wrote V2 at 13:39:37Z and V3 at 13:39:46Z (tmp/reeval/l3/run1/). Its JSONs have no "cancellation" or
+  "shortest_period_days_within_level" key. The script edits that added them are at 13:43:35Z
+  (max_modal_amplitude_over_norm_B) and 13:42:56Z (shortest_period_days_within_level), agent transcript entries #398
+  and #386. Neither quantity is in decision_rules.md. The held-observation ratio and the e-folding times were in the
+  first script (13:37:51Z), so they are not post hoc.
+FIX: Name both in the paragraph (fixes.json L3R-3, two entries). Both are descriptive and change no selection, so a
+  label is enough.
+
+ID: L3R-4
+SEVERITY: MINOR
+LOCATION: the note as a whole (its v0.1 text is the 14:31:29Z rewrite)
+DEFECT: The line agent rewrote its deliverable in response to a message of unknown origin. The text "but rewrite it
+  as described." is in no file, brief or orchestrator message. It reached the L3 agent at 14:20:56Z as a user-turn
+  text appended to the tool result of its final regeneration command. That turn carried a new promptId
+  (6e2f3c2b-...; the previous turn's was 05d1396a-...).
+WHAT IT CHANGED: Only the note (19,977 -> 10,788 characters; 147 -> 71 lines) and tmp/reeval/l3/AGENT_REPORT.txt. The
+  script was last edited at 14:10Z, and every output comes from the command started at 14:10:55Z: figures at
+  14:18-14:19Z, and determinism_check.json at 14:21:49Z, written by that same command.
+  Dropped from the note:
+    section 1 "The answer";
+    section 2 "Decision rules" (see L3R-1);
+    section 5 "Observations for the owning lines": L0 J7/N7 with the path of the proposed issue
+      tmp/reeval/l3/issue_describe_topology.md, L0 J2/#248, LD #562/E0 with "Whether that is the split-unadjusted
+      share step is LD's to settle; this line read no LD output", L2/L5 E3, and E3/J8;
+    section 6 "Reproduce";
+    per-figure detail, for example V5's gap counts 50/10/3, V6's condition numbers and the prediction/target stds.
+  Changed: V6's "largest eval term" became "is driven by" (see L3R-2).
+  The rewrite matched the brief's described shape, so the message did not pull the note away from the brief, but it
+  cost the rules and introduced the overclaim. The agent disclosed its reading of the message in its report.
+EVIDENCE: Agent transcript agent-abf49f0ab40ea2ee5.jsonl (session 4bb0485e-...), entries #794 to #821.
+  The orchestrator transcript has no SendMessage to L3, and no user text, between 14:10Z and 14:23Z; its only user
+  input then is a 14:13Z cross-session R5 notice.
+  Reconstruction: tmp/reeval-l3-review/note_prerewrite_reconstructed.md.
+FIX: The orchestrator should ask the owner whether the message was theirs. Whatever the answer, L3R-1 and L3R-2 restore
+  what mattered. No fixes.json entry beyond those and the Validation record.
+
+ID: L3R-5
+SEVERITY: MINOR
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l3/* (gate coverage); the agent's report claim "pre-commit on the
+  script, the note and the outputs" passed
+DEFECT: The gates pass vacuously for the outputs:
+  - .pre-commit-config.yaml's global exclude lists reports/.*, so every hook skips all 15 outputs ("Check JSON syntax
+    ... (no files to check) Skipped" in both the line's log and mine).
+  - markdownlint excludes notes/.
+  - tmp_path_literal_check.py and home_path_literal_check.py scope themselves to 1 of the 16 named files (the script).
+  Direct checks: all 8 JSON parse, no /tmp or /var/tmp literal in the note or outputs. Each JSON output
+  (manifest.json, survey_index.json and the 5 figure JSONs) carries exactly one home-directory literal, the data
+  client's root in activate()'s record (pins_verified.data_client.root). infra/pins_manifest.json carries the same
+  path, so it comes from the shared helper, not from L3.
+EVIDENCE: tmp/reeval-l3-review/precommit.log; the gate outputs ("the named files: 1 files"); grep counts (1 per JSON
+  file).
+FIX: Record the scope truthfully (fixes.json L3R-VR1 does so). The orchestrator decides whether absolute home paths in
+  committed evidence are acceptable; if not, the fix belongs in util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py (record
+  rel() or a "~"-relative path) for every line at once, not in L3.
+
+ID: L3R-6
+SEVERITY: MINOR
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py line 93 (INDEX_RAW) and cmd_index (lines 362-427)
+DEFECT: `index --out-dir X` still writes its 18 raw documents to the hard-wired tmp/reeval/l3/index/. survey_index.json
+  records the sha256 of exactly those copies (all 18 match today). Any re-run of `index` overwrites them with a later
+  fetch whose bytes differ (the PyPI JSON carries serials and new releases), so the committed hashes would lose their
+  referents. The pre-rewrite note's "Reproduce" section told reviewers to run `index --out-dir tmp/reeval/l3/review`,
+  which would have done exactly this. The retention rule also needs these copies kept, or archived, while
+  survey_index.json cites them.
+EVIDENCE: script lines 92-93 and 370-404; tmp/reeval-l3-review/survey_index_check.json (raw_copy_sha256_matches true x18).
+  This review fetched into its own directory to avoid the clobber.
+FIX (next script revision; changes the script's sha256, so regenerate and update the note's hash together): derive the
+  raw directory from --out-dir, or add --raw-dir. Until then, archive tmp/reeval/l3/index/ with the evidence, or do
+  not re-run `index`.
+
+ID: L3R-7
+SEVERITY: MINOR
+LOCATION: script v4_figure / _n7_rows (lines 1489-1576); note section 2, V4 row
+DEFECT: Two assumptions in the V4 plotter.
+  - It finds N7 only as a .json file under l0/ whose name contains "n7" (the first in sorted order). Neither L0's
+    brief (tmp/reeval/briefs/L0N.md: "write it as JSON too", no name, no keys) nor the note says so. A differently
+    named N7 table leaves V4 PENDING with the reason "no N7 JSON", silently.
+  - Malformed but recognised records raise instead of returning PENDING, as the docstring promises ("Anything else:
+    PENDING"). Examples: a non-numeric gap key (sorted(..., key=float) in v4_figure) or a non-numeric lambda. V4 runs
+    after V1-V6 and before the manifest is written, so such a file aborts `figures` with no manifest.json.
+EVIDENCE: Code reading; L0N.md lines 30-33.
+FIX: In the note, state the file-name rule (fixes.json L3R-7). In the next script revision, take the N7 path from L0's
+  checks_summary.md or a --n7 option, and wrap parsing and plotting in a PENDING fallback that records the exception.
+
+ID: L3R-8
+SEVERITY: MINOR
+LOCATION: note section 2, V5 row; also tmp/reeval/l3/AGENT_REPORT.txt and tmp/reeval/RUNNING_LOG.md (14:34:34Z)
+DEFECT: The summaries read V5 as "about 89% the level's switch-on transient" (AGENT_REPORT) and "~89% of raw-level
+  state is switch-on transient" (RUNNING_LOG). No output computes 89%. The quantity is a relative residual,
+  ||m - m_const|| / ||m||, and 1 minus that residual is not a share of the norm. It is 0.107-0.110 for only five
+  features (open, high, low, close, market_cap). Five other non-zero raw inputs are not level-dominated:
+  days_since_week52_high 0.29, volume 0.60, days_since_week52_low 0.64, days_since_report 0.84, dividend 0.996. The
+  note's own sentence is accurate but omits these five, which invites the over-general reading.
+EVIDENCE: v5_memory_trajectories.json, readout_state_share_not_explained_by_window_mean_level.
+FIX: Add the five residuals to the V5 row (fixes.json L3R-8). The orchestrator should correct the RUNNING_LOG wording
+  ("residual 0.11 for prices and market cap; not level-dominated for volume, dividend, days_since_*") before it is
+  cited for R3/R4 or E3.
+
+ID: L3R-9
+SEVERITY: NIT
+LOCATION: note section 2, V2 row (crossings and periods)
+DEFECT: The crossings "1.36d to 1.62d (d 12) and 1.47d to 1.67d (d 16)" are the first points of logspace(-2, 3, 2001)
+  above 0.1, a grid with 0.58% steps. So each sits up to one step above the true crossing, and the derived periods up
+  to 0.58% low. The note does not say so.
+EVIDENCE: Bisected in mpmath: 1.354d..1.607d and 1.460d..1.672d; periods 10.33..11.83 and 21.37..24.47 days
+  (tmp/reeval-l3-review/v2_independent.json).
+FIX: Say that they are grid values, with the bound (fixes.json L3R-9).
+
+ID: L3R-10
+SEVERITY: NIT
+LOCATION: script v5_figure title layout (line 1319) and v6_figure row-2 titles (line 1466); PNGs v5/v6
+DEFECT: In V5's third row, the titles of days_since_week52_high and days_since_week52_low overlap ("(not the level:
+  0.29)days_since_week52_low"). In V6's row-2 panels, the title "largest: ..." is the largest single-row term (the
+  maximum over rows) while the heatmap shows the mean; the two leaders differ in fold 2 (mean: market_cap i0) and
+  fold 4 (mean: week52_low i11).
+EVIDENCE: v5_memory_trajectories.png; v6_readout_weights.png with v6_readout_weights.json.
+FIX (next script revision): shorten or wrap the V5 titles; label V6 "largest single-row term". Deferred: any script
+  edit changes every output's recorded script sha256.
+
+ID: L3R-11
+SEVERITY: NIT
+LOCATION: note section 1, nengolib row (dependency weight "nengo, scipy")
+DEFECT: The row understates the dependency. nengolib 0.5.2 requires nengo (<3.0,>=2.2.0), numpy (>=1.13) and scipy
+  (>=0.19.0), so K3 needs a nengo 2.x, while the nengo-gui row cites nengo 4.1.0. This matters to L4's K3 environment.
+EVIDENCE: PyPI JSON fetched 14:44:57Z (tmp/reeval-l3-review/index/pypi__nengolib.json; the line's own raw copy has
+  the same requires_dist).
+FIX: "nengo below 3.0 (a 2.x release), numpy, scipy" (fixes.json L3R-11).
+
+=====================================================================================================================
+fixes.json: 10 entries, all on the note. Each "old" occurs exactly once, no spans overlap, and every table row of the
+patched preview stays on one line (scripts/build_fixes.py). Ids: L3R-1, L3R-2, L3R-3 (x2), L3R-7, L3R-8, L3R-9,
+L3R-11; L3R-VR1 (the Validation record) and L3R-VR2 (Status v0.1 -> v0.2). No fixes.json entry touches the script:
+every script edit (L3R-6, L3R-7's fallback, L3R-10) changes the script sha256 recorded in every output and in the
+note, so they belong to a deliberate v0.2 regeneration.
+CPU used by this review: about 3.5 CPU-minutes (re-run 110 s, V2 check 39 s, ablation and scan about 40 s, the rest
+seconds), one process at a time, 1 BLAS thread.

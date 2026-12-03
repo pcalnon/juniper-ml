@@ -1,0 +1,120 @@
+# juniper-recurrence: LMU Topology Visualisation -- Tool Survey and Prototype Figures (Reevaluation Line L3)
+
+**Project**: juniper-ml (LMU skill-study reevaluation arc, line L3: topology visualisation)
+**Author**: Paul Calnon
+**Created**: 2026-12-03 (UTC)
+**Status**: v0.2, after its result review (LOW rigor, one lane; section 3). V1, V2, V3, V5 and V6 are drawn; V4 and V7 are PENDING.
+**Specification**: Part 8 of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md` (v0.5, sha256 `7a63ae75...790e59`).
+**Script and evidence**: `util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py` (sha256 `c1201368...626007`; subcommands `figures`, `index`, `compare`) writes `reports/2026-12-03_lmu-skill-reevaluation/l3/`: one PNG per figure and the JSON behind it, `manifest.json` (every output's sha256), `survey_index.json` and `determinism_check.json` (a second `figures` run: every PNG, DOT and Mermaid file byte-equal, every JSON equal but for times).
+**Provenance**: every output records `activate()`'s record from `util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py` (juniper-recurrence-model 0.6.0 pinned and verified against `reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json`; one BLAS thread) and the specification's sha256. Line L3 is not gated by `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`.
+
+---
+
+## 1. Tool survey
+
+**Sources.** Every version, date and licence was re-read on 2026-12-03 from 14:17:56Z to 14:18:03Z with curl and a
+generic User-Agent (`pkg-index-reader/1.0`) from PyPI's JSON API, the npm registry (mermaid-cli) and GitLab's API (the
+Graphviz toolkit). `survey_index.json` (evidence directory above) holds each fetch's UTC time, HTTP status and raw-document
+sha256, the extracted fields, and the README lines quoted as evidence. Two claims no index carries come from the projects'
+source, fetched in the same run: what Keras's `expand_nested` expands (`keras/src/utils/model_visualization.py`) and
+netron's formats (its `README.md`). Maintenance: active means a release within 365 days of the fetch, slow within 730,
+stale none within 730. Every reading in the specification's Part 8 is confirmed.
+
+**Coverage.** In juniper-recurrence-model 0.6.0 the memory (`units/lmu_varstep.py`) and the linear and RFF readouts
+(`readouts.py`) are numpy; only the optional MLP readout (`_readout_mlp.py`), which no study grid ran, is torch.
+
+| Tool (index) | Latest, released | Licence (index field) | Maintenance | Dependency weight | Fidelity and coverage for this model | Headless static output | Fit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| torchview (PyPI) | 0.2.7, 2025-04-22 | MIT (classifier) | slow | graphviz; needs torch | traces real torch modules: the MLP readout only | yes (`draw_graph`, Graphviz) | no |
+| torchviz (PyPI) | 0.0.3, 2024-12-02 | BSD | stale | graphviz, torch | autograd graph: the same | yes (`make_dot`) | no |
+| torchinfo (PyPI) | 1.8.0, 2023-05-14 | MIT | stale | none; needs torch | layer summary: the same | text only | no |
+| tensorboard (PyPI) | 2.22.0, 2026-12-03 | Apache 2.0 | active | heavy: 10 requirements, 5.6 MB wheel | traced torch or TensorFlow graphs: the same | no: web applications | no |
+| keras `plot_model` (PyPI: keras) | 3.15.1, 2026-07-29 | Apache License 2.0 | active | heavy: a TensorFlow, JAX or torch backend | Keras models only, so K1, whose LMU layer stays one node: `expand_nested` expands nested Functional or Sequential models only | yes (pydot) | K1 only |
+| keras-lmu (PyPI) | 0.9.0, 2025-11-21 | "Proprietary" | slow | tensorflow | is K1 | via `plot_model` | comparison only |
+| netron (PyPI) | 9.3.8, 2026-11-27 | MIT | active | self-contained 3.8 MB wheel | NumPy is a listed format, but the serialiser's `.npz` holds arrays and no graph (inferred, not run) | no: a browser viewer; its README names no CLI export | no |
+| nengo-gui (PyPI) | 0.6.0, 2025-05-29 | GPL v2 | slow | nengo 4.1.0 (GPL v2) | Nengo networks: K3 only | no: a browser | K3 only |
+| nengolib (PyPI) | 0.5.2, 2019-09-10 | "Free for non-commercial use" | stale | nengo below 3.0 (a 2.x release), numpy, scipy | is K3 | n/a | comparison only |
+| graphviz (PyPI) | 0.21, 2025-06-15 | MIT | slow | none, plus the `dot` binary | DOT generated from the model's objects, as faithful as the instrumentation | yes | optional |
+| pydot (PyPI) | 4.0.1, 2025-06-17 | MIT | slow | pyparsing | the same | yes | optional |
+| Graphviz toolkit (GitLab) | 16.1.2, 2026-11-21 (host `dot` 14.1.2) | Eclipse Public License 2.0 | active | an OS package, on this host | renders that DOT | yes | used (V1) |
+| mermaid-cli (npm) | 12.2.0, 2026-11-02 | MIT | active | Node >= 22.13 and puppeteer (Chromium) | renders generated Mermaid text, which GitHub also renders natively | yes | text used (V1) |
+| matplotlib (PyPI) | 3.11.2, 2026-09-11 (`JuniperCascor1`: 3.10.9) | PSF-based (classifier) | active | already installed | plots the arrays the pinned model computes | yes | used (V2 to V6) |
+
+What fits needs no new dependency: a diagram generated from an instrumented forward pass (Graphviz DOT and Mermaid
+text), and matplotlib for the dynamics.
+
+## 2. Figures
+
+Each figure is regenerated by `figures` from the pins and the verified archive. The second path of each check is an
+independent computation (another algorithm or precision), not a second run. The carried rows (a), (c) and (d) are
+those of G.1 in `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md`, and their stored S1 records
+are in `reports/2026-12-01_lmu-equities-skill-study/results/s1_ofat.jsonl.gz`. The paper is
+`papers/NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper.pdf`.
+
+| Figure | Shows | Numerical check (two paths) and result |
+| --- | --- | --- |
+| V1 `v1_architecture.png` (`.dot`, `.mmd`) | the architecture from an instrumented fit + predict of fold 4 of `aapl_2017-2024_lb64` for the study's carried rows (d) linear/gcv and (c) rff ridge 1.0: X (n, 64, 15) and calendar-day dt (n, 64), 15 identity-driven memories of order 16 at theta 91, trajectory (n, 64, 15, 16), readout-step gather to M (n, 240), standardisation, GCV to coef (242, 1) or phi (n, 256) to beta (258, 1), clustered by `describe_topology()` node | Predictions are bit-identical with and without the instrumentation, and fold r2 equals the stored S1 record, for both cells. `describe_topology()` (3 nodes, 3 edges) agrees with the recorded d, n_features, F x d, theta and readout kind. It disagrees on `time_unit`, which says `"steps"` while dt is in days. It omits nine elements: the parallel memories, the read-in, the drive timing u[k-1], the gather, the concatenation, the standardisation, the RFF map, target_dt, and the bias with the ridge selection |
+| V2 `v2_basis_and_delay.png` | (a) equation (3)'s basis at d 12 (the paper's Figure 1); (b) the model's impulse response decoded at theta'/theta 0 to 1 (d 12, dt/theta 1e-3); (c) its transfer function against exp(-j omega theta'), d 12 and 16; (d) the study point, d 16, theta 91 days, 1-day gaps | The basis matches exact rationals within 1.9e-15. A and B equal equation (2) exactly. States match `expm` within 1.1e-11 (d 12) and 2.4e-9 (d 16). **Against the ideal delay**, the DC gain is within 1.4e-11 (d 12) and 4.8e-9 (d 16) of 1 by rollout, and within 2.6e-14 by `expm` resolvent. The centroid is within 0.012 steps of theta' + dt/2 at d 12. At the study point it is within 0.011 days for theta' >= theta/4 but 0.23 days late at theta' = 0, a response too narrow for 1-day sampling; the two paths agree within 1.6e-7 days. The transfer-function error first exceeds 0.1 at theta*omega 1.36d to 1.62d (d 12) and 1.47d to 1.67d (d 16), with numpy and mpmath-50 agreeing within 1.9e-15. These are the first points above 0.1 on the JSON's logspace(-2, 3, 2001) grid, whose steps are 0.58%, so each is at most 0.58% above the crossing. So at d 16 a delayed input is reproduced within 0.1 only above periods of 10.3 to 11.8 days (theta 44) and 21.4 to 24.4 days (theta 91) |
+| V3 `v3_mode_impulse_responses.png` | at theta 44 and 91 days (every development fold's theta at look-backs 32 and 64): each eigenmode's contribution \|\|V_i\|\| \|(V^-1 B)_i\| exp(Re(lambda_i) t / theta) against the state's norm; each memory column's response to an observation held 1 and 3 days | Eigenvalues and modal amplitudes match mpmath-40 within 2.7e-9 and 1.5e-8 (cond(V) 1.1e8). States match `expm` within 2.7e-9. The modes e-fold in 2.1 to 6.8 days (theta 44) and 4.4 to 14.0 days (theta 91), and per-step \|exp(z)\| stays at or above 0.24, so no mode is dead here. Modal terms up to 2.95e6 times the state's norm cancel to hold an impulse for about theta. In order 0, an observation before a 3-day gap weighs 2.8 to 3.5 times a weekday observation |
+| V4 | the dead-mode map, drawn from L0's N7 table | **PENDING**: no N7 JSON existed in `reports/2026-12-03_lmu-skill-reevaluation/l0/` when the figures were generated (the plotter takes the first, in sorted order, of the `.json` files there whose name contains `n7`). The plotter is written against an assumed shape (`N7_SHAPE_DOC` in the script: operating points with d, theta, look-back and, per mode, `lambda_re`, `lambda_im` and `abs_exp_z` by gap), since L0's brief (`tmp/reeval/briefs/L0N.md`) fixes no keys |
+| V5 `v5_memory_trajectories.png` | the 16 states of each of the 15 features over one window of `aapl_2017-2024_lb64` (the newest window any fold evaluates, ending 2023-04-14), theta 91, raw inputs, zero initial state; each panel is scaled to its own maximum and no input or state value is written to any file | States match `expm` within 4.7e-9. The readout-step state equals the harness's `final_memory_block` and the model's `_memory_block` exactly. A constant input at the window's mean level leaves only 0.11 of the readout-step state's norm unexplained for the price levels and market cap, and 0.013 or less for the 52-week levels, total shares and cost basis, but more for the other five inputs (days_since_week52_high 0.29, volume 0.60, days_since_week52_low 0.64, days_since_report 0.84, dividend 0.996; split_ratio is all zero). Rollout and `expm` agree within 1.1e-9 |
+| V6 `v6_readout_weights.png` | per feature x Legendre order, every fold of the same dataset: linear/gcv coefficients on standardised columns, the linear terms \|coef x Mz\| over the eval rows, and RFF mean \|d y_hat / d Mz\| over the eval rows at ridge 1.0 and 1e5 (carried rows d, c and a) | All 15 fold r2 values are bit-identical across this script, the harness's `run_crossval` and the stored S1 records. Coefficients match an augmented least-squares solve within 8.2e-15. Gradients match central differences within 7.9e-11 and 7.5e-8. The terms sum to `predict` within 2.8e-17. Linear/gcv selects lambda 1000, the grid ceiling, and flags the null model in every fold, yet its predictions vary: in fold 2 (r2 -0.81) nearly as much as the target (std 0.0198 against 0.0224). Fold 2's largest single eval term (the maximum over rows) is total_shares, order 15, at \|z\| up to 158 (any column up to 225). By the mean over eval rows, which the heatmap shows, market_cap and total_shares lead together (row sums 0.0174 and 0.0113). These rank terms; they do not attribute the fold's r2 to one column (section 3). RFF sensitivity is diffuse: medians of 1.2e-4 to 3.7e-4 at ridge 1.0 and 3.3e-9 to 9.7e-9 at 1e5 |
+| V7 | for a linear readout, the equivalent finite impulse response per feature, drawn from L5's T3.2 fits | **PENDING**: L5 runs in Phase 2 |
+
+**Decision rules** (written 2026-12-03T13:30Z, before any figure or number was computed, and amended once at 13:45Z; the line's scratch record `tmp/reeval/l3/decision_rules.md`, gitignored, sha256 `2f9386f4...46ef12`, of which this paragraph is the durable copy). (1) d 16; theta is the service's data-driven value per fold, the median summed gap of the training windows; V3 takes, per look-back (32, 64), the most frequent fold theta over the 60 folds of the 12 development datasets; gaps of 1 and 3 days. (2) V3 draws both readings of a mode, the eigenmodes of A and the memory columns; V4, the eigenmode map, comes only from L0's N7 table. (3) V2: equation (3)'s basis at d 12 in exact rationals against `decode_weights`; the model's impulse response decoded at theta'/theta 0, 0.25, 0.5, 0.75 and 1, at d 12 (theta 1, dt/theta 1e-3) and at the study point (d 16, theta 91, dt 1), compared with the ideal delay by DC gain, by centroid against theta' + dt/2 and by the first theta*omega at which the transfer-function error exceeds 0.1, each by two paths. (4) V5: `aapl_2017-2024_lb64`, raw inputs, alignment previous, the theta of the fold that evaluates the window, states scaled per feature, no input or state value written; the window was the pool's last window until the amendment, made after the first trial run and before any V5 value existed, took the newest window any fold evaluates. (5) V6: the same dataset; carried rows (d), (c) and (a), every fold, each reproduced bit for bit against its stored S1 record first, else not drawn; linear coefficients against an augmented least-squares solve (relative tolerance 1e-8); RFF gradients against central differences (h 1e-4 in standardised units, relative tolerance 1e-6). (6) V1: an instrumented fit + predict of fold 4 for cells (d) and (c), its predictions bit-identical to an uninstrumented run. (7) A plotted state (V2, V3, V5) is within a normwise relative error of 1e-6 of a `scipy.linalg.expm` reference (N3's ADEQUATE gate). (8) V4 only if L0's N7 JSON exists when the figures are generated; V7 PENDING.
+
+**Post hoc.** Five choices came after a result. V5's window rule was amended after the first trial run, a structural
+change made before any V5 value existed: the pool's last window falls in no eval block. V6's linear-terms row and V5's
+level share were added after the first drawings. V3's cancellation factor (2.95e6) and V2's conversion of the transfer-function crossings into periods in days were added after the first run had drawn V2 and V3 (13:40Z). Every other choice (dataset, cells, theta, gaps, the 1e-6 state
+tolerance) was fixed before any figure was computed.
+
+## 3. Validation record
+
+### Result review, 2026-12-03 (LOW rigor, one lane)
+
+The reviewer's scratch is `tmp/reeval-l3-review/` (gitignored, for the orchestrator to archive with the arc's validation
+records): `findings.txt` (L3R-1 to L3R-11), `fixes.json`, and the scripts and outputs cited below.
+
+- **Re-run.** `figures`, re-run from a clean environment (`env -i`, `-I -B`, one BLAS thread) into the reviewer's
+  directory, wrote every PNG, DOT and Mermaid file byte-equal to the committed one. Each figure JSON differs only in
+  `generated_utc`, `activate.activated_utc` and `archive.verified_utc`. `manifest.json` differs only in those times,
+  `usage`, `out_dir` and its hashes of the time-stamped JSON files.
+- **V2 against the ideal delay, computed independently** from the paper's equations (2) and (3), in mpmath at 30 digits
+  and in exact rationals, not from the script (`v2_independent.py`, `v2_independent.json`):
+  - The basis matches `decode_weights` within 1.75e-15, and `mpmath.legendre(i, 2r - 1)` within 2.4e-24. A and B equal
+    equation (2) exactly.
+  - In exact rationals, -A^-1 B = e_0, so every decoding's DC gain is exactly 1. The continuous-time centroid of
+    c(r) (theta s I - A)^-1 B is exactly r theta for r = 0, 1/4, 1/2, 3/4 and 1, so theta' + dt/2 is the exact ideal for
+    a held pulse.
+  - The model's rollout matches an mpmath ZOH recursion within 1.1e-11 (d 12) and 2.4e-9 (d 16). Every DC gain and
+    centroid in V2's row reproduces, and the centroids agree with the script's resolvent path within 1.1e-12 steps.
+  - The 0.23-day offset at theta' = 0 is sampling alone: it falls to 0.058, 0.015 and 0.0023 days at gaps of 0.5, 0.25
+    and 0.1 days.
+  - The ten transfer-function crossings equal the script's grid values exactly; mpmath confirms each crossing grid
+    point and the point before it.
+  - The comparison with L0's N6 stays open: L0's outputs were not read, by instruction, and none existed when L3 ran.
+- **Tool claims.** Every version, release date, licence field and maintenance class in section 1 was confirmed against
+  the package indexes, fetched again from 14:44:51Z to 14:45:01Z (PyPI JSON API, npm registry, GitLab API; curl with a
+  generic User-Agent). So was every reading in the plan's Part 8. All 18 fetches recorded in `survey_index.json` match
+  their raw copies' sha256, and match this review's fetch field for field.
+- **Data.** No committed L3 file holds any value of `aapl_2017-2024_lb64`'s X or y arrays (all partitions; the only
+  dataset whose values the figures use) except small integers. Every number in the JSON, DOT and Mermaid files was
+  checked (`v6_ablation_and_price_scan.json`).
+- **Gates.** The script passes G-TMP, the home-path gate, the CodeQL prescreen and pre-commit, and the note passes
+  pre-commit. The outputs lie outside every hook's scope (the configuration excludes `reports/`), so they were checked
+  directly: every JSON file parses and none holds a system-temp literal. Each JSON output holds one home-directory
+  literal, the data client's root in `activate()`'s record (L3R-5).
+- **Findings**: 0 BLOCKER, 2 MAJOR, 6 MINOR, 3 NIT.
+  - `fixes.json` corrects this note for L3R-1 (the decision rules, restored above the post hoc paragraph), L3R-2,
+    L3R-3, L3R-7, L3R-8, L3R-9 and L3R-11.
+  - L3R-2: a refit of fold 2, its r2 equal to the stored record bit for bit, splits the prediction's variance 0.49
+    total_shares and 0.48 market_cap. Without the total_shares order-15 column the fold's r2 is -0.55, without every
+    total_shares term -0.30, and without every market_cap term -0.22.
+  - Left for the script's next revision: L3R-6 (`index` writes its raw copies to `tmp/reeval/l3/index/` whatever
+    `--out-dir` says; keep them, since `survey_index.json` hashes them), L3R-7's parser fallback and L3R-10 (figure
+    titles).
+- **Provenance of the rewrite.** This note was rewritten at 14:31Z. At 14:20:56Z a message, "but rewrite it as
+  described.", had reached the line's agent as a user turn appended to a tool result. It is in no file and in no
+  message from the orchestrator. Only this note changed in response: the script and every output come from runs
+  started before it. L3R-1 and L3R-2 restore what the rewrite lost or changed that matters.
+- **Verdict**: yes, with the fixes above.

@@ -1,0 +1,316 @@
+{
+ "provenance": {
+  "script": "util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py",
+  "script_sha256": "9d32a0d52c3e6b81ba615cf93e94ffe5084a867e15fb07e62a15edbaf58ba699",
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+   "version": "v1.0"
+  },
+  "activate": {
+   "pinned_env": {
+    "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+    "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+    "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+    "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
+    "manifest_built_utc": "2026-12-03T13:14:52Z"
+   },
+   "activated_utc": "2026-12-03T17:34:47Z",
+   "pins_verified": {
+    "model": {
+     "distribution": "juniper-recurrence-model",
+     "version": "0.6.0",
+     "module_version": "0.6.0",
+     "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+     "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+     "pin_root": "tmp/reeval/pins/model",
+     "files_verified": 9,
+     "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py"
+    },
+    "app": {
+     "distribution": "juniper-recurrence",
+     "version": "0.8.1",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 23,
+     "identical_to_wheel": true,
+     "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+    },
+    "model_core": {
+     "distribution": "juniper-model-core",
+     "version": "0.3.2",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 18
+    },
+    "data_client": {
+     "distribution": "juniper-data-client",
+     "version": "0.6.0",
+     "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+     "files_verified": 5,
+     "validate_npz_contract": "juniper_data_client/contract.py"
+    },
+    "harness": {
+     "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+     "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+    }
+   },
+   "modules_loaded": {
+    "juniper_recurrence_model": [
+     "juniper_recurrence_model",
+     "juniper_recurrence_model._readout_mlp",
+     "juniper_recurrence_model._version",
+     "juniper_recurrence_model.data",
+     "juniper_recurrence_model.model",
+     "juniper_recurrence_model.readouts",
+     "juniper_recurrence_model.units",
+     "juniper_recurrence_model.units.lmu_varstep"
+    ],
+    "juniper_recurrence": [
+     "juniper_recurrence",
+     "juniper_recurrence._folds",
+     "juniper_recurrence._readout",
+     "juniper_recurrence._version",
+     "juniper_recurrence.schemas"
+    ],
+    "juniper_model_core": [
+     "juniper_model_core",
+     "juniper_model_core._metrics",
+     "juniper_model_core._version",
+     "juniper_model_core.crossval",
+     "juniper_model_core.crossval.executor",
+     "juniper_model_core.crossval.metrics",
+     "juniper_model_core.crossval.splits",
+     "juniper_model_core.events",
+     "juniper_model_core.interfaces",
+     "juniper_model_core.lifecycle",
+     "juniper_model_core.serialization",
+     "juniper_model_core.topology",
+     "juniper_model_core.validation"
+    ],
+    "juniper_data_client": [
+     "juniper_data_client",
+     "juniper_data_client.client",
+     "juniper_data_client.constants",
+     "juniper_data_client.contract",
+     "juniper_data_client.exceptions"
+    ]
+   },
+   "interpreter": {
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "python": "3.14.7",
+    "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+    "gil_enabled": true,
+    "flags": {
+     "isolated": 0,
+     "dont_write_bytecode": 1,
+     "ignore_environment": 0,
+     "no_user_site": 0
+    },
+    "sys_dont_write_bytecode": true
+   },
+   "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.17.1",
+    "scipy_imported": false,
+    "pyyaml": "6.0.3"
+   },
+   "blas": {
+    "requested_threads": "1",
+    "numpy_imported_before_activate": false,
+    "numpy_build": {
+     "blas": {
+      "name": "blas",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     },
+     "lapack": {
+      "name": "lapack",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     }
+    },
+    "runtime": [
+     {
+      "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+      "symbol_prefix": "openblas_",
+      "num_threads": 1,
+      "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+      "corename": "Zen",
+      "parallel": 1
+     }
+    ]
+   },
+   "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "GOTO_NUM_THREADS": null,
+    "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "host": {
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "logical_cpus": 16
+   },
+   "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+   }
+  },
+  "written_utc": "2026-12-03T17:34:47Z"
+ },
+ "what": "NYSE full-day closures 2014-2026 (LD5's calendar, fixed before LD5 runs: D7)",
+ "rules": "NYSE Rule 7.2 holidays: New Year's Day, Martin Luther King Jr. Day (3rd Mon Jan), Washington's Birthday (3rd Mon Feb), Good Friday, Memorial Day (last Mon May), Juneteenth (Jun 19, from 2022), Independence Day, Labor Day (1st Mon Sep), Thanksgiving (4th Thu Nov), Christmas; a Saturday holiday closes the preceding Friday and a Sunday holiday the following Monday, except New Year's Day on a Saturday, which closes no day",
+ "unscheduled": {
+  "2018-12-05": "national day of mourning, President George H. W. Bush",
+  "2025-01-09": "national day of mourning, President Jimmy Carter"
+ },
+ "sources": [
+  "NYSE Rule 7.2 (Holidays) and the exchange's annual holiday calendars",
+  "NYSE closure notices for the national days of mourning of 2018-12-05 and 2025-01-09"
+ ],
+ "cross_check": {
+  "typed_list_2015_2025": 104,
+  "rule_generated_2015_2025": 104,
+  "equal": true,
+  "rule_only": [],
+  "typed_only": []
+ },
+ "closures": {
+  "2014-01-01": "New Year's Day",
+  "2014-01-20": "Martin Luther King Jr. Day",
+  "2014-02-17": "Washington's Birthday",
+  "2014-04-18": "Good Friday",
+  "2014-05-26": "Memorial Day",
+  "2014-07-04": "Independence Day",
+  "2014-09-01": "Labor Day",
+  "2014-11-27": "Thanksgiving Day",
+  "2014-12-25": "Christmas Day",
+  "2015-01-01": "New Year's Day",
+  "2015-01-19": "Martin Luther King Jr. Day",
+  "2015-02-16": "Washington's Birthday",
+  "2015-04-03": "Good Friday",
+  "2015-05-25": "Memorial Day",
+  "2015-07-03": "Independence Day",
+  "2015-09-07": "Labor Day",
+  "2015-11-26": "Thanksgiving Day",
+  "2015-12-25": "Christmas Day",
+  "2016-01-01": "New Year's Day",
+  "2016-01-18": "Martin Luther King Jr. Day",
+  "2016-02-15": "Washington's Birthday",
+  "2016-03-25": "Good Friday",
+  "2016-05-30": "Memorial Day",
+  "2016-07-04": "Independence Day",
+  "2016-09-05": "Labor Day",
+  "2016-11-24": "Thanksgiving Day",
+  "2016-12-26": "Christmas Day",
+  "2017-01-02": "New Year's Day",
+  "2017-01-16": "Martin Luther King Jr. Day",
+  "2017-02-20": "Washington's Birthday",
+  "2017-04-14": "Good Friday",
+  "2017-05-29": "Memorial Day",
+  "2017-07-04": "Independence Day",
+  "2017-09-04": "Labor Day",
+  "2017-11-23": "Thanksgiving Day",
+  "2017-12-25": "Christmas Day",
+  "2018-01-01": "New Year's Day",
+  "2018-01-15": "Martin Luther King Jr. Day",
+  "2018-02-19": "Washington's Birthday",
+  "2018-03-30": "Good Friday",
+  "2018-05-28": "Memorial Day",
+  "2018-07-04": "Independence Day",
+  "2018-09-03": "Labor Day",
+  "2018-11-22": "Thanksgiving Day",
+  "2018-12-05": "unscheduled closure: national day of mourning, President George H. W. Bush",
+  "2018-12-25": "Christmas Day",
+  "2019-01-01": "New Year's Day",
+  "2019-01-21": "Martin Luther King Jr. Day",
+  "2019-02-18": "Washington's Birthday",
+  "2019-04-19": "Good Friday",
+  "2019-05-27": "Memorial Day",
+  "2019-07-04": "Independence Day",
+  "2019-09-02": "Labor Day",
+  "2019-11-28": "Thanksgiving Day",
+  "2019-12-25": "Christmas Day",
+  "2020-01-01": "New Year's Day",
+  "2020-01-20": "Martin Luther King Jr. Day",
+  "2020-02-17": "Washington's Birthday",
+  "2020-04-10": "Good Friday",
+  "2020-05-25": "Memorial Day",
+  "2020-07-03": "Independence Day",
+  "2020-09-07": "Labor Day",
+  "2020-11-26": "Thanksgiving Day",
+  "2020-12-25": "Christmas Day",
+  "2021-01-01": "New Year's Day",
+  "2021-01-18": "Martin Luther King Jr. Day",
+  "2021-02-15": "Washington's Birthday",
+  "2021-04-02": "Good Friday",
+  "2021-05-31": "Memorial Day",
+  "2021-07-05": "Independence Day",
+  "2021-09-06": "Labor Day",
+  "2021-11-25": "Thanksgiving Day",
+  "2021-12-24": "Christmas Day",
+  "2022-01-17": "Martin Luther King Jr. Day",
+  "2022-02-21": "Washington's Birthday",
+  "2022-04-15": "Good Friday",
+  "2022-05-30": "Memorial Day",
+  "2022-06-20": "Juneteenth National Independence Day",
+  "2022-07-04": "Independence Day",
+  "2022-09-05": "Labor Day",
+  "2022-11-24": "Thanksgiving Day",
+  "2022-12-26": "Christmas Day",
+  "2023-01-02": "New Year's Day",
+  "2023-01-16": "Martin Luther King Jr. Day",
+  "2023-02-20": "Washington's Birthday",
+  "2023-04-07": "Good Friday",
+  "2023-05-29": "Memorial Day",
+  "2023-06-19": "Juneteenth National Independence Day",
+  "2023-07-04": "Independence Day",
+  "2023-09-04": "Labor Day",
+  "2023-11-23": "Thanksgiving Day",
+  "2023-12-25": "Christmas Day",
+  "2024-01-01": "New Year's Day",
+  "2024-01-15": "Martin Luther King Jr. Day",
+  "2024-02-19": "Washington's Birthday",
+  "2024-03-29": "Good Friday",
+  "2024-05-27": "Memorial Day",
+  "2024-06-19": "Juneteenth National Independence Day",
+  "2024-07-04": "Independence Day",
+  "2024-09-02": "Labor Day",
+  "2024-11-28": "Thanksgiving Day",
+  "2024-12-25": "Christmas Day",
+  "2025-01-01": "New Year's Day",
+  "2025-01-09": "unscheduled closure: national day of mourning, President Jimmy Carter",
+  "2025-01-20": "Martin Luther King Jr. Day",
+  "2025-02-17": "Washington's Birthday",
+  "2025-04-18": "Good Friday",
+  "2025-05-26": "Memorial Day",
+  "2025-06-19": "Juneteenth National Independence Day",
+  "2025-07-04": "Independence Day",
+  "2025-09-01": "Labor Day",
+  "2025-11-27": "Thanksgiving Day",
+  "2025-12-25": "Christmas Day",
+  "2026-01-01": "New Year's Day",
+  "2026-01-19": "Martin Luther King Jr. Day",
+  "2026-02-16": "Washington's Birthday",
+  "2026-04-03": "Good Friday",
+  "2026-05-25": "Memorial Day",
+  "2026-06-19": "Juneteenth National Independence Day",
+  "2026-07-03": "Independence Day",
+  "2026-09-07": "Labor Day",
+  "2026-11-26": "Thanksgiving Day",
+  "2026-12-25": "Christmas Day"
+ }
+}

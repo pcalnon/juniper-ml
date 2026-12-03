@@ -142,6 +142,35 @@ recorded sha256 values are updated, and that comments inside fenced code blocks 
 apply --repin PATH converts a pinned file despite its pins and names each holder in pinned.tsv (REPIN rows); a --repin
 path the run does not change, finds no pin of, or --pinned also names fails the run. A convert row whose conversion
 the file already holds (converted_already) is done, not stale, so a re-run over a converted area is clean.
+
+Still open after part 4 (juniper-ml#2762, 2026-12-03), from its two reviews; none changed a decision in any area on
+2026-12-03. apply never lists a code-span hit for a reader (part 4's misses lens read all 136 code keeps in parts 1 to
+3's areas: none quotes a comment or prose). The inline reading departs from CommonMark in three ways: backticks are
+paired across a table row, HTML_RE takes `<the colour, if any>` for a tag, and an unspaced ellipsis reads as an
+identifier. Contexts GitHub renders as prose are excluded: front matter values, link titles, HTML attribute values,
+<kbd>/<samp>/<tt> text, and a bare URL that swallows a word. A conversion that echoes a code string without quote
+marks is never flagged (part 4's false-conversion reviewer checked each with a script of its own). analyses_role reads
+the word after a comma, or "that", as an object (a census of every "analyzes" outside prompts/ found 9, all verbs).
+REVIEW_WORDS' note on analogue said American English also uses it, while rule_decision converts every one; every part
+applied the rule, and the note now says so.
+
+The closing rescan (2026-12-03) ran every area at once, with --plain-text for every tracked .txt document that holds
+agent findings, a review or a decisions record (tool output keeps: transcripts, probes, rendered page text and
+byte-for-byte captures of `git log`; .json and .tsv data files stay data). It also named, the same way, one Markdown
+template the tool's *.md pattern cannot see: util/ad-hoc/2026-10-04_backup-phase-b-round3/RECORD_HEADER.md.in, the
+header a script reassembles the Phase B record from, which part 2's conversion of the record had left behind. It added
+EXTRA_WORDS' last seven forms, corrected six decision rows that parts 1 and 2 kept under the earlier reading of
+quotations (a docstring, a comment or another repository's document now converts), converted the comments and
+docstrings in parts 1 and 2's code fences, and added the documents later records pin to --pinned.
+notes/requirements/id_assignments.yaml, which this tool does not read, was corrected by hand.
+
+Still open after the closing rescan's two reviews (2026-12-03), with the instances each found. A quotation hint names
+only the first file holding the text, so a program's string in a sibling hid behind a YAML comment holding the same
+words (one instance, now kept by its decision row). A decision row's reason is never checked against the source it
+names (three named the wrong file, now corrected). With no instance in any area: analyses_role reads a verb as the
+plural noun when its object has no determiner ("the probe analyses 14 runs"); WORD_RE splits a word at an invisible
+character (a soft hyphen, a zero-width space) or a ligature, so no hit is found; and a word inside math
+(`$\\text{...}$`) reads as an identifier.
 """
 
 from __future__ import annotations
@@ -205,6 +234,13 @@ EXTRA_WORDS = {
     "behaviourally": "behaviorally", "neighbourhood": "neighborhood", "favourably": "favorably",
     "centrepiece": "centerpiece", "scepticism": "skepticism", "misspelt": "misspelled", "maths": "math",
     "randomisation": "randomization", "cancellable": "cancelable", "uncancellable": "uncancelable",
+    # Found by the closing rescan's suspects pass (2026-12-03), in documents written after their area's part landed
+    # (the LMU reevaluation plan of juniper-ml#2758) and in tracked .txt files (recoloured: e2e driver transcripts).
+    "diagonalisation": "diagonalization", "discretise": "discretize", "discretised": "discretized",
+    "discretises": "discretizes", "computerised": "computerized", "recoloured": "recolored",
+    # Found by the closing rescan's misses review: SUSPECT_ALLOW hid it (a generic JSON unmarshaller in notes/legacy/;
+    # codespell maps marshalled and marshalling the same way). paralyse and catalyse left SUSPECT_ALLOW with it.
+    "unmarshaller": "unmarshaler",
 }
 # Entries of codespell's dictionary that are wrong, applied over it (EXTRA_WORDS only fills gaps).
 MAPPING_OVERRIDES = {"practises": "practices"}  # codespell 2.4.1 maps it to "practiced"
@@ -217,8 +253,10 @@ REVIEW_WORDS = {
     "cancelling": "GitHub Actions reports the literal status value 'cancelled'",
     "uncancelled": "GitHub Actions reports the literal status value 'cancelled'",
     "canceller": "GitHub Actions reports the literal status value 'cancelled'",
-    "analogue": "American English also uses analogue for an analogous thing",
-    "analogues": "American English also uses analogue for an analogous thing",
+    # Never shown: rule_decision converts every analogue (analog is the American spelling), as every part did; the
+    # word stays here so review.tsv lists each conversion for a reader.
+    "analogue": "analog is the American spelling; rule_decision converts every one",
+    "analogues": "analog is the American spelling; rule_decision converts every one",
     "storey": "story is ambiguous in American English",
     "storeys": "story is ambiguous in American English",
     "analyses": "the plural noun is American too; only the verb (it analyses) becomes analyzes",
@@ -324,10 +362,10 @@ SUSPECT_ALLOW = set(
     controlling enrolled enrolling patrolled propelled propeller compelled compelling expelled dispelled excelled
     excelling rebelled repelled fulfilled distilled instilled recalled recalling falling faller seller sellers telling
     teller tellers yelled dwelling swelling smelling shelling selling walled paywalled eyeballed eyeballing trolled
-    stroller milled miller grilled nulled analyse paralyse catalyse rogue rogues vogue league plague vague tongue
-    intrigue fatigue epilogue unmarshaller goller folling executionpromise
+    stroller milled miller grilled nulled analyse rogue rogues vogue league plague vague tongue
+    intrigue fatigue epilogue goller folling executionpromise
     advisable inadvisable revisable exercisable comprisable improvisable macabre timbre
-    disable raisable extant documants""".split()  # documants: a typo for documents, not a British form
+    disable raisable extant documants normwise snowballing respelling""".split()  # documants: a typo for documents, not a British form
 )
 # -ant and -ence words are listed as suspects only beside their American counterpart (dependant/dependent).
 COUNTERPART_ENDINGS = (("ant", "ent"), ("ants", "ents"), ("ence", "ense"), ("ences", "enses"))

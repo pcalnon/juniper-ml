@@ -74,7 +74,7 @@ handoffs back: a session started from it continues from this file. All times are
      juniper-cascor forks"), and the register's "all eight guards are `ENFORCED`" (§2.3) and "… eight since
      2026-10-26 added `APD-ECO-015`'s …" passages. The register's two may already be among
      `tmp/lps/register_anchor_probe.py`'s 26 anchors.
-  7. The module docstring calls the shared package a site of "those two guards"; it is a site of four. Capitalise
+  7. The module docstring calls the shared package a site of "those two guards"; it is a site of four. Capitalize
      "canopy" and reflow.
   8. NITs 8-13: canopy forks more than `APIKeyAuth` and `RateLimiter` (say "the only canopy code this gate
      checks"); key the second `check` marker on the full `"(True, self._limit - count - 1, self._seconds_until_reset("`;
@@ -203,7 +203,7 @@ recorded only here, in that transcript and in `tmp/fsf/WORKING_RECORD.md`.
   `util/ad-hoc/2026-11-13_juniper_ml_0_11_5_security_notes_header.py`, and holds no placeholder.
 - **Publish run 43408809021** (created 10:24:20Z): Build and Validate and Publish to TestPyPI succeeded, and Publish to
   PyPI waits at the `pypi` gate. **The owner approves it; no session does.** The working deadline is 2026-12-13 (day
-  30) and the run is cancelled by 2026-12-18 (day 35).
+  30) and the run is canceled by 2026-12-18 (day 35).
 - **Archive PR juniper-ml#2561 merged** at 10:38:29Z as `main` `7ae846b6`. `notes/releases/RELEASE_NOTES_v0.11.5.md`
   on `main` is byte-identical to the Release body.
 - **Four merged fork worktrees removed** (juniper-cascor#755 and #757, juniper-canopy#816 and #817) after

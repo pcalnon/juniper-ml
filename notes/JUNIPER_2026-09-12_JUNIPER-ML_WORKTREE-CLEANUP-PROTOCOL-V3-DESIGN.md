@@ -114,7 +114,7 @@ rb = _run(["git", "-C", str(repo), "branch", "-D", branch])               # UNGA
 rp = _run(["git", "-C", str(repo), "push", "origin", "--delete", branch]) # UNGATED
 ```
 
-Its own comment reasons carefully against `--force` on the worktree — *"normalising it here is the
+Its own comment reasons carefully against `--force` on the worktree — *"normalizing it here is the
 step before someone reaches for `-f -f`"* — then force-deletes the local branch **and the remote
 ref** two lines later. Found independently by A2 and B2.
 

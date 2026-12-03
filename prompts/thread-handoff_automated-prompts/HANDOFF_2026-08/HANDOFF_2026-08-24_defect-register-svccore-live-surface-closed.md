@@ -151,7 +151,7 @@ independently reports every fixed entry as open.
 ### 3.2 juniper-data is the largest group but not the most actionable
 
 Nine of its 21 (`-026`–`-033`, plus `-008`) are a coherent REST redesign — RFC 9457 problem details,
-`Link` headers, `Content-Location`, ETags, retryability signalling. **They need a decision from Paul
+`Link` headers, `Content-Location`, ETags, retryability signaling. **They need a decision from Paul
 before any is actionable**, and the ask is outstanding. `APD-DATA-017` (`R`, no ETag/conditional
 requests) and `APD-DATA-022` (`M`, no `responses={}` in OpenAPI) sit against the same surface and are
 probably blocked with them — treat juniper-data's genuinely actionable count as **~10, not 21**,
@@ -234,7 +234,7 @@ for label, group in {
 ```
 
 Expected: `NONE`, `NONE`, and seven latent. (The register does use letter-suffixed IDs elsewhere —
-`APD-CASCOR-001a`/`-001b` — so widen the regex if you generalise this.)
+`APD-CASCOR-001a`/`-001b` — so widen the regex if you generalize this.)
 
 **Do not fix the latent seven as though they were live exposure.** That guidance has held for three
 generations; the register's §2.2 consolidation loop is why they exist at all. They become live if and
@@ -390,7 +390,7 @@ None of these has a register entry. They will be lost unless carried.
 - **A concurrency test that does not fail against the unfixed code is not a concurrency test.** My
   first `APD-DATA-007` race test passed with the lock disabled: the barrier released workers as each
   subprocess was *spawned*, but `Popen` returns before the child imports anything, so start-up jitter
-  serialised them. Barriers must be **two-phase** — announce readiness after setup, release only once
+  serialized them. Barriers must be **two-phase** — announce readiness after setup, release only once
   every participant has announced.
 - **When a structural defect will not reproduce by chance, construct the input.** `APD-DATA-012`
   looked non-reproducible and would have been closed as stale. The right question was not "does the

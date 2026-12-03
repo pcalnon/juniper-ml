@@ -102,6 +102,43 @@ class ClassifyGuardTest(unittest.TestCase):
             _record_pid(run, proc)
             self.assertEqual(list_runs.classify(run), "down")
 
+    def test_a_teardown_that_reports_a_survivor_is_not_down(self) -> None:
+        """juniper-ml#2752 review, round 2 (F9): the launcher keeps a survivor's pidfile and lists it under not_stopped."""
+        with tempfile.TemporaryDirectory() as tmp, _LiveProc() as proc:
+            run = _mk_run(Path(tmp), "20260801T000010Z-abab")
+            (run / "teardown.json").write_text(json.dumps({"run_id": run.name, "services_stopped": [], "not_stopped": ["juniper-data"], "ports_released": [8110]}))
+            _record_pid(run, proc, name="juniper-data")
+            self.assertEqual(list_runs.classify(run), "not_stopped")
+
+    def test_a_teardown_that_stopped_everything_is_down(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            run = _mk_run(Path(tmp), "20260801T000011Z-acac")
+            (run / "teardown.json").write_text(json.dumps({"run_id": run.name, "not_stopped": []}))
+            self.assertEqual(list_runs.classify(run), "down")
+
+    def test_an_unreadable_teardown_record_counts_as_none(self) -> None:
+        """Then the recorded pids decide: a live one keeps the run ``up?`` (unprunable), as if no record were there."""
+        for text in ("{not-json", "[1, 2]"):
+            with self.subTest(text=text), tempfile.TemporaryDirectory() as tmp, _LiveProc() as proc:
+                run = _mk_run(Path(tmp), "20260801T000012Z-adad")
+                (run / "teardown.json").write_text(text)
+                _record_pid(run, proc)
+                self.assertEqual(list_runs.classify(run), "up?")
+
+    def test_prune_never_removes_a_run_whose_teardown_left_a_process(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            kept = _mk_run(root, "20200101T000000Z-aaaa")
+            (kept / "teardown.json").write_text(json.dumps({"run_id": kept.name, "not_stopped": ["relay/juniper-data"]}))
+            gone = _mk_run(root, "20200101T000001Z-bbbb", torn_down=True)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                rc = list_runs.main(["--run-root", str(root), "--prune", "--older-than", "1", "--yes"])
+            self.assertEqual(rc, 0)
+            self.assertTrue(kept.is_dir(), out.getvalue())
+            self.assertFalse(gone.exists())
+            self.assertIn(f"SKIP (its teardown left a process running): {kept.name}", out.getvalue())
+
     def test_recycled_pid_mismatch_is_stale(self) -> None:
         with tempfile.TemporaryDirectory() as tmp, _LiveProc() as proc:
             run = _mk_run(Path(tmp), "20260801T000001Z-bbbb")

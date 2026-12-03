@@ -35,7 +35,7 @@ Q2. N2's claim is TRUE: (A, B) of eq. (2) read out with eq. (3)'s decoder at the
     Pade approximant of exp(-theta s), verified in exact rational arithmetic for every d from 1 to 64 and
     symbolically against the closed-form coefficients for d = 1 to 10. N3's 1e-10 threshold and sweep are not
     sensible as written (DA-1, DA-2). N5 proves the code half of O3 only (DA-11).
-Q1. The design WOULD catch the most important defect present -- the eigen-route discretisation breaks down from
+Q1. The design WOULD catch the most important defect present -- the eigen-route discretization breaks down from
     d 24 to 28 up, at d values the study ran -- because N3 sweeps to d 64. What it would not do as written: grade
     it, keep a circular tolerance from passing it (N4, C2), or keep it out of L5. The defect-class table is below.
 Q3. O1, O3, O5 re-derive correctly. O2's range is wrong (study d = 1..32, not 2..64) and it misses the measurable
@@ -72,7 +72,7 @@ Defect classes (Q1): which check catches each, as the plan is written
 FINDINGS
 ========
 
-DA-1  MAJOR  The eigen-route discretisation breaks down at d values the study ran; O2 misstates the range and N3
+DA-1  MAJOR  The eigen-route discretization breaks down at d values the study ran; O2 misstates the range and N3
              cannot grade it.
   Plan: O2 "nothing measures how ill-conditioned at the study's `d` (2 to 64)"; Part 5 Risks "the eigendecomposition
   may be fine at the defaults and fail elsewhere"; N3 "d in {1, 2, 4, 8, 16, 32, 64} ... any element error above
@@ -109,7 +109,7 @@ DA-1  MAJOR  The eigen-route discretisation breaks down at d values the study ra
 DA-2  MAJOR  N4's and C2's tolerances are circular or scale-blind, and one N4 leg is not independent.
   Plan: N4 "trajectories within the N3 tolerance"; C2 "within the tolerance N3 established"; N3 "the error and the
   conditioning tabulated; any element error above 1e-10 ... is a finding".
-  Gap: N3 establishes no tolerance; it tabulates. Read as "the error N3 measured", N4 and C2 pass any discretisation,
+  Gap: N3 establishes no tolerance; it tabulates. Read as "the error N3 measured", N4 and C2 pass any discretization,
   including one 15% wrong at d 32, and E1's refutation criterion ("agreement within tolerance", Part 1.2) is met by
   construction: a wrong conclusion. Read as "1e-10 absolute per element", N4 fails at d 16 for a harmless reason and
   is blind to scale: the inputs are raw levels up to ~2.5e12, where d 16's absolute error std is 8.4e2 against a
@@ -201,7 +201,7 @@ DA-6  MAJOR  C5 does not isolate E2.
   Gap: a trained K1 LMU differs from the model in a bundle: the omissions (trained encoders, hidden state,
   backpropagation through time), plus the drive (eq. (4) includes the last observation: O3), a fixed unit step (no
   dt; equities gaps 1 to 4 days), and input scaling (a tanh network trained by SGD on raw levels up to ~1e12 needs
-  normalisation the model does not do). A gap between them measures E2, E3 and timing together. The model is
+  normalization the model does not do). A gap between them measures E2, E3 and timing together. The model is
   many-to-one only (model.py lines 167-168 raise NotImplementedError for y.ndim == 3); the paper's Mackey-Glass
   predicts at every step of 5,000-step sequences. LMUFeedforward requires no hidden-to-memory and no memory-to-memory
   connection (keras-lmu CHANGES 0.4.0; layers.py line 783 on), unlike the paper's Mackey-Glass LMU, whose e_h, e_m
@@ -209,7 +209,7 @@ DA-6  MAJOR  C5 does not isolate E2.
   up to 500 epochs.
   Fix (DA-6, the C5 row): an ablation ladder on identical inputs (raw and scale-free) and folds -- the model; K1
   configured as the model (memory_d = F, kernel_initializer = None, no hidden cell, linear head, float64); then one
-  component at a time; LMUFeedforward labelled as what it is; Mackey-Glass forward, re-cast as windows; the budget
+  component at a time; LMUFeedforward labeled as what it is; Mackey-Glass forward, re-cast as windows; the budget
   with the measured epoch time.
 
 DA-7  MAJOR  The paper's own code is neither an L4 reference nor an L0 source.
@@ -218,7 +218,7 @@ DA-7  MAJOR  The paper's own code is neither an L4 reference nor an L0 source.
   Gap: every number the plan takes from the paper (Figure 3 for C4 and T1.1; Table 2 for C5 and T2.1) was produced by
   branch `paper` of abr/keras-lmu (16ff3d40), which departs from the text exactly where the plan depends on it
   (DA-3, DA-4). Its LMUCell (lmu/lmu.py lines 24-205) is also not keras-lmu 0.9.0's: nengolib LegendreDelay plus
-  cont2discrete, trainable e_x, e_h, e_m (memory encoders initialised to 0), glorot_normal kernels, standalone Keras 2.
+  cont2discrete, trainable e_x, e_h, e_m (memory encoders initialized to 0), glorot_normal kernels, standalone Keras 2.
   Evidence: gh api repos/abr/keras-lmu/branches (paper, fix-mackey-glass, ...); the paper branch's tree
   (experiments/capacity.ipynb, mackey-glass.ipynb, psMNIST-standard.ipynb, psMNIST-phased-lstm.ipynb, lmu/lmu.py,
   models/psMNIST-standard.hdf5); README.rst on main, lines 44-50.
@@ -236,7 +236,7 @@ DA-8  MINOR  K1 to K3 and C1 are described inexactly; the environment constraint
     2.22.0 (2026-11-30) has cp310 to cp314. The binding constraint is keras-lmu's TensorFlow range, so Python <= 3.12
     (a uv venv on 3.12 is realistic). LMUFeedforward exists (layers.py line 783; FFT or raw convolution; raw
     truncates the impulse response at truncate_ir = 1e-4 by default, line 864). The repository is abr/keras-lmu
-    (nengo/keras-lmu redirects; main 0feea425). Licence (LICENSE.rst): the Applied Brain Research Open License, use
+    (nengo/keras-lmu redirects; main 0feea425). License (LICENSE.rst): the Applied Brain Research Open License, use
     "only for ... Non-commercial research purposes" or by an entity under one million US dollars a year, covering
     "patent rights": record it, use the package as an installed comparator, copy none of it.
   - K2: state-spaces/s4 at e757cef5, src/models/hippo/hippo.py lines 53-70: 'legt' A = -0.5 R_i (i<j ? (-1)^(i-j) : 1)
@@ -247,7 +247,7 @@ DA-8  MINOR  K1 to K3 and C1 are described inexactly; the environment constraint
     3-8).
   - K3: PyPI nengolib 0.5.2 (2019-09-10) requires nengo (<3.0, >=2.2.0), classifiers Python 2.7 and 3.4 to 3.6.
     nengolib synapses/analog.py LegendreDelay (lines 475-541) is eq. (2) / theta with C = ones (same formula, same
-    author as keras-lmu); PadeDelay -> _proper_delay is an independent realisation. nengo 4.1.0 (2025-05-29)
+    author as keras-lmu); PadeDelay -> _proper_delay is an independent realization. nengo 4.1.0 (2025-05-29)
     synapses.py has no Legendre or Pade delay; its LinearFilter uses nengo.utils.filter_design.cont2discrete (a
     vendored scipy copy; line 14), i.e. K4.
   - C1: the scaling is not documented beyond those comments. K1's _gen_AB, K2's 'lmu' and K3's LegendreDelay all
@@ -307,7 +307,7 @@ DA-12  MINOR  Defect classes no N-check covers; N7 omits what matters at the ope
   free breakdown detector, is not measured; (4) batches whose sequences have different gaps, with F > 1, are not
   specified (the model's own test, test_lmu_model.py:33-37, covers one shape against the shared-eigen rollout);
   (5) every app-built model declares time_unit "steps" (model.py line 93 default; nothing under juniper_recurrence/
-  passes time_unit) while equities dt and theta are calendar days, so describe_topology() and the serialised meta
+  passes time_unit) while equities dt and theta are calendar days, so describe_topology() and the serialized meta
   mislabel the unit (J7, J8; L3's V1 reads describe_topology()); (6) N7 omits the pinned theta values (5 to 365 days),
   the d values, the input scales and the memory error per cell; modes whose exp(z) underflows are harmless (decayed
   within a step), while the consequential class is the numerically corrupted columns from d 24 (DA-1); (7) nothing

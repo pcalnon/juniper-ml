@@ -1,0 +1,645 @@
+{
+ "what": "LD's committed outputs against the hashes recorded outside each file (decision E5 of the LD result review)",
+ "script": "util/ad-hoc/2026-12-03_lmu_reeval_ld_verify_outputs.py",
+ "script_sha256": "0cdc4e25242eacec20f56cb2c276f0a019558681e7be19cb9a8928394de5a55e",
+ "prereg": {
+  "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+  "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+  "version": "v1.0"
+ },
+ "note": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+ "note_sha256": "87ff7043de55f69f37a7188a6bbecefe6cb6c7feca153e87182542c67ba5c618",
+ "checked_utc": "2026-12-03T18:58:31Z",
+ "n_files": 79,
+ "n_checks": 79,
+ "n_sidecars": 17,
+ "n_failed": 0,
+ "uncovered": [],
+ "all_pass": true,
+ "failed": [],
+ "checks": [
+  {
+   "kind": "note_part9_prefix",
+   "file": "checks_outputs.json",
+   "want": "99bb838e",
+   "got": "99bb838e61f623e619426642c523436dfdd63e6173bd82d919e4fc2bc403e446",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "checks_summary.json",
+   "want": "0dc1eb44",
+   "got": "0dc1eb442295e16f0c250fdf99e8806af6e21094b47f664083ea085fe8609a51",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "checks_summary.md",
+   "want": "eeed50c2",
+   "got": "eeed50c2c193f98bbba5f579ba5f4bb6abef98bc66aa7c1fbc8dae7da37bfb35",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "defects.json",
+   "want": "381244e8",
+   "got": "381244e8daf611d12f2af74b565943986824693c604dad092f22c7bfc545d194",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "ld1.json",
+   "want": "c9ac9446",
+   "got": "c9ac9446f214bac7f2ed5740c34c64cf260db69339b177299f3739e26806c420",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "ld2.json",
+   "want": "989eda4d",
+   "got": "989eda4de33dea0a931cfd265f6edfda73fe2da5bf7c7741e7fdd2d76e205fd9",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "ld3.json",
+   "want": "5670157c",
+   "got": "5670157c6762efbfde11d2b2d97a2dd2038439b741af7033a3b7caf81353f939",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "ld4.json",
+   "want": "76d91520",
+   "got": "76d915207c6a7a3e81b3f81592f9a312c7955b0172ea279a06a4bfe1df107185",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "ld5.json",
+   "want": "7d7e32e1",
+   "got": "7d7e32e1c965e54fea4a2b1b5bd0937452c86d4c361a89be6a47b8d0dc06d326",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "ld6.json",
+   "want": "88a4cb69",
+   "got": "88a4cb69e68c2f6e33eac51f674a361359ba9a73ca6ab6193c950a8263beb427",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "ld7.json",
+   "want": "e2075039",
+   "got": "e207503986befa75e459a7d51cbb16e6cfddce76cdbd3394bdea3cf435a15451",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "metas_manifest.json",
+   "want": "1b425361",
+   "got": "1b42536117e5556e8f934f5cee7889d3595b6c6e685bb34cf933d7097f36bd0e",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "nyse_closures_2014_2026.json",
+   "want": "5bcd25f4",
+   "got": "5bcd25f4369c69293d737bf7d419238d94f92858b49db4f63f5207556943069a",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "panels.json",
+   "want": "cf9df3fa",
+   "got": "cf9df3fa24883554666e7a9c9cd58d3ed9457c181337c1a49906816c8aa394c1",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "rebuild_and_compare.json",
+   "want": "4210c3b2",
+   "got": "4210c3b2a3379538e6f9b5ad030f474861e1b1479a29cf13a13c4767429ad640",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "recompute.json",
+   "want": "d910f6c7",
+   "got": "d910f6c7ad5a1062d5f1c3777d6f2b2971af6c7cf2a6c37cbe076161e495d7d5",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "recompute_posthoc_f1raw.json",
+   "want": "85eacec3",
+   "got": "85eacec39322937c77ce5bd303041c66a8fa964ca67c343bfbb627683cd8a985",
+   "ok": true
+  },
+  {
+   "kind": "note_part9_prefix",
+   "file": "rulings_and_corrections.json",
+   "want": "40cb07b4",
+   "got": "40cb07b44f17f787a1082fbf7250ce3e2adbd01a31d309010979f4e8ae42866d",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "checks_summary.json",
+   "want": "0dc1eb442295e16f0c250fdf99e8806af6e21094b47f664083ea085fe8609a51",
+   "got": "0dc1eb442295e16f0c250fdf99e8806af6e21094b47f664083ea085fe8609a51",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "checks_summary.md",
+   "want": "eeed50c2c193f98bbba5f579ba5f4bb6abef98bc66aa7c1fbc8dae7da37bfb35",
+   "got": "eeed50c2c193f98bbba5f579ba5f4bb6abef98bc66aa7c1fbc8dae7da37bfb35",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "defects.json",
+   "want": "381244e8daf611d12f2af74b565943986824693c604dad092f22c7bfc545d194",
+   "got": "381244e8daf611d12f2af74b565943986824693c604dad092f22c7bfc545d194",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "ld1.json",
+   "want": "c9ac9446f214bac7f2ed5740c34c64cf260db69339b177299f3739e26806c420",
+   "got": "c9ac9446f214bac7f2ed5740c34c64cf260db69339b177299f3739e26806c420",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "ld2.json",
+   "want": "989eda4de33dea0a931cfd265f6edfda73fe2da5bf7c7741e7fdd2d76e205fd9",
+   "got": "989eda4de33dea0a931cfd265f6edfda73fe2da5bf7c7741e7fdd2d76e205fd9",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "ld3.json",
+   "want": "5670157c6762efbfde11d2b2d97a2dd2038439b741af7033a3b7caf81353f939",
+   "got": "5670157c6762efbfde11d2b2d97a2dd2038439b741af7033a3b7caf81353f939",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "ld4.json",
+   "want": "76d915207c6a7a3e81b3f81592f9a312c7955b0172ea279a06a4bfe1df107185",
+   "got": "76d915207c6a7a3e81b3f81592f9a312c7955b0172ea279a06a4bfe1df107185",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "ld5.json",
+   "want": "7d7e32e1c965e54fea4a2b1b5bd0937452c86d4c361a89be6a47b8d0dc06d326",
+   "got": "7d7e32e1c965e54fea4a2b1b5bd0937452c86d4c361a89be6a47b8d0dc06d326",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "ld6.json",
+   "want": "88a4cb69e68c2f6e33eac51f674a361359ba9a73ca6ab6193c950a8263beb427",
+   "got": "88a4cb69e68c2f6e33eac51f674a361359ba9a73ca6ab6193c950a8263beb427",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "ld7.json",
+   "want": "e207503986befa75e459a7d51cbb16e6cfddce76cdbd3394bdea3cf435a15451",
+   "got": "e207503986befa75e459a7d51cbb16e6cfddce76cdbd3394bdea3cf435a15451",
+   "ok": true
+  },
+  {
+   "kind": "checks_outputs_digest",
+   "file": "panels.json",
+   "want": "cf9df3fa24883554666e7a9c9cd58d3ed9457c181337c1a49906816c8aa394c1",
+   "got": "cf9df3fa24883554666e7a9c9cd58d3ed9457c181337c1a49906816c8aa394c1",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2015-2022_lb128__equities_seq-6.0.0-d5dc7d6decea2f92.meta.json",
+   "want": "63c5010f8927276c77e5f7e368cb313ce92d63d1d6b423522d6857ed3694fb51",
+   "got": "63c5010f8927276c77e5f7e368cb313ce92d63d1d6b423522d6857ed3694fb51",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2015-2022_lb16__equities_seq-6.0.0-caa6b50a1e487e31.meta.json",
+   "want": "309f7aef44586c20d5f2d8308aed876c807512c326ad35447dd1ed0f69497a89",
+   "got": "309f7aef44586c20d5f2d8308aed876c807512c326ad35447dd1ed0f69497a89",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2015-2022_lb256__equities_seq-6.0.0-608eb38726d85584.meta.json",
+   "want": "42720ce640fc484343abad9eef13fd84cb949d579ac74447d6b1904c22088b10",
+   "got": "42720ce640fc484343abad9eef13fd84cb949d579ac74447d6b1904c22088b10",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2015-2022_lb32__equities_seq-6.0.0-3324ad10bb0e625e.meta.json",
+   "want": "e88925b38affa5035846b8eafb3013aa97ba8e51697f97cb5b4d02cbdd585161",
+   "got": "e88925b38affa5035846b8eafb3013aa97ba8e51697f97cb5b4d02cbdd585161",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2015-2022_lb64__equities_seq-6.0.0-18493eb213667b63.meta.json",
+   "want": "fa92fabb0872b04e9b62c5017adf8b442ac29fdd7ec2f5bb379a8a3b6f992cf9",
+   "got": "fa92fabb0872b04e9b62c5017adf8b442ac29fdd7ec2f5bb379a8a3b6f992cf9",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2015-2022_lb8__equities_seq-6.0.0-edc519de0e86a01c.meta.json",
+   "want": "672d2070a41f504aa1e3edc02a27562638350d90b31c6eb22b625b317850864e",
+   "got": "672d2070a41f504aa1e3edc02a27562638350d90b31c6eb22b625b317850864e",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2017-2024_lb128__equities_seq-6.0.0-582f97f501302593.meta.json",
+   "want": "841f6d65b1e440bd45d5daf494639bd968f4737c862f9bee249b12599fc2feed",
+   "got": "841f6d65b1e440bd45d5daf494639bd968f4737c862f9bee249b12599fc2feed",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2017-2024_lb16__equities_seq-6.0.0-b6df7de66e5c735c.meta.json",
+   "want": "65389a7aa19093f0fc87c0bbfabe28d65a49c910ac3101e92751c2a0efa6b844",
+   "got": "65389a7aa19093f0fc87c0bbfabe28d65a49c910ac3101e92751c2a0efa6b844",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2017-2024_lb256__equities_seq-6.0.0-ecc44e819bc417aa.meta.json",
+   "want": "1bde801421d177a8681ed93247ecfa30e720af172ae75cb823122074866e7024",
+   "got": "1bde801421d177a8681ed93247ecfa30e720af172ae75cb823122074866e7024",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2017-2024_lb32__equities_seq-6.0.0-ad5bad06a266f639.meta.json",
+   "want": "50d9140d9d6dddd9335dbd5fd92a100ad532197219f7665e20abafa918f35459",
+   "got": "50d9140d9d6dddd9335dbd5fd92a100ad532197219f7665e20abafa918f35459",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2017-2024_lb64__equities_seq-6.0.0-ce69b67f35387109.meta.json",
+   "want": "579287ad2a62dad2b8f90923a48d4ca6a91afa80df005050c449892cf1907540",
+   "got": "579287ad2a62dad2b8f90923a48d4ca6a91afa80df005050c449892cf1907540",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/aapl_2017-2024_lb8__equities_seq-6.0.0-31011faad6914ddc.meta.json",
+   "want": "431532f401133ea5072a578920624838085394daa05af1d17a74170334fc6e2e",
+   "got": "431532f401133ea5072a578920624838085394daa05af1d17a74170334fc6e2e",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/c1_2015-2022_lb32__equities_seq-6.0.0-f197b225d8049bf2.meta.json",
+   "want": "cd521a078506df8ec4907078d7bfdd43b71c577fb2388ffe345407983268e2c7",
+   "got": "cd521a078506df8ec4907078d7bfdd43b71c577fb2388ffe345407983268e2c7",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/c1_2015-2022_lb64__equities_seq-6.0.0-26cb92d800f559bb.meta.json",
+   "want": "afceb0da114024b9399f5bccf33b4c69bd49108783f24d9762c3a944cd7868b4",
+   "got": "afceb0da114024b9399f5bccf33b4c69bd49108783f24d9762c3a944cd7868b4",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/c2_2015-2022_lb32__equities_seq-6.0.0-6b8ef1f186830bd1.meta.json",
+   "want": "3b7cfec4956b9b3313b32df1fd2af192759b96145c09d65d9c982c1bed67e94b",
+   "got": "3b7cfec4956b9b3313b32df1fd2af192759b96145c09d65d9c982c1bed67e94b",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/c2_2015-2022_lb64__equities_seq-6.0.0-8a2ce783350cfe40.meta.json",
+   "want": "c37f2d800f3f0aaa8a834ff1f58eef845cbfe3e51c46e714d2e6170cab0ba347",
+   "got": "c37f2d800f3f0aaa8a834ff1f58eef845cbfe3e51c46e714d2e6170cab0ba347",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2015-2022_lb128__equities_seq-6.0.0-0f2f17f6c7e5a511.meta.json",
+   "want": "0bb7ec6fae0319008fa8b0a0eb58a3371c39b30cbb8812577bec0d0f1cb59efc",
+   "got": "0bb7ec6fae0319008fa8b0a0eb58a3371c39b30cbb8812577bec0d0f1cb59efc",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2015-2022_lb16__equities_seq-6.0.0-e10f27a71e4b21c7.meta.json",
+   "want": "80338257824c2edef2e80b4e96848d258c9d86a1e7242a662333a362a26bd126",
+   "got": "80338257824c2edef2e80b4e96848d258c9d86a1e7242a662333a362a26bd126",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2015-2022_lb256__equities_seq-6.0.0-e880298b7c501f64.meta.json",
+   "want": "9889726e431b5c8fe6187032a031e6e62506a12d28a591cbdf37bd141effbc4b",
+   "got": "9889726e431b5c8fe6187032a031e6e62506a12d28a591cbdf37bd141effbc4b",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2015-2022_lb32__equities_seq-6.0.0-621b70d03768cbba.meta.json",
+   "want": "d56f5751882afa8b9216ec484c6b69b2e3760ea4a3e62c767e02ac42b944d918",
+   "got": "d56f5751882afa8b9216ec484c6b69b2e3760ea4a3e62c767e02ac42b944d918",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2015-2022_lb64__equities_seq-6.0.0-9c442a96228a3447.meta.json",
+   "want": "a4e0f2e7916664bd09c9bce4b25d873e1c8ba41199e3a5a3593c59a37a5be1d7",
+   "got": "a4e0f2e7916664bd09c9bce4b25d873e1c8ba41199e3a5a3593c59a37a5be1d7",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2015-2022_lb8__equities_seq-6.0.0-f1a53e01aa84b51b.meta.json",
+   "want": "c53ebf23aafab3e82ec886eada032a5c5c23ef47859380dd697744e674c465f1",
+   "got": "c53ebf23aafab3e82ec886eada032a5c5c23ef47859380dd697744e674c465f1",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2017-2024_lb128__equities_seq-6.0.0-7abf5cf45efaf95a.meta.json",
+   "want": "4f921c14e914ff4a7a0822e51a8388bc6905801f6c20ef1376b5edda01595c95",
+   "got": "4f921c14e914ff4a7a0822e51a8388bc6905801f6c20ef1376b5edda01595c95",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2017-2024_lb16__equities_seq-6.0.0-879dc3d3ef796693.meta.json",
+   "want": "97eee04627b1fd3fc9298cdb8bbb9d4b4f793805a5f97fcf1e796a1b7a85856d",
+   "got": "97eee04627b1fd3fc9298cdb8bbb9d4b4f793805a5f97fcf1e796a1b7a85856d",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2017-2024_lb256__equities_seq-6.0.0-2a557a29b4b559ad.meta.json",
+   "want": "7ccbf943984c7623a244aaad2747f6b9ba40a752eda50f3e1e7118d0bfcda839",
+   "got": "7ccbf943984c7623a244aaad2747f6b9ba40a752eda50f3e1e7118d0bfcda839",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2017-2024_lb32__equities_seq-6.0.0-8c6471c36600c2ff.meta.json",
+   "want": "47284856764bbc9ec4a13ef78ddfeacf848abeaeee9a15a9185e989e340e44e7",
+   "got": "47284856764bbc9ec4a13ef78ddfeacf848abeaeee9a15a9185e989e340e44e7",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2017-2024_lb64__equities_seq-6.0.0-e125e7bb0fa4bf15.meta.json",
+   "want": "822bbf18e6d953f263ad6a97fadc172ce704b76e0bd8a1ba33722ba718aa2c9a",
+   "got": "822bbf18e6d953f263ad6a97fadc172ce704b76e0bd8a1ba33722ba718aa2c9a",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2017-2024_lb8__equities_seq-6.0.0-1b9fc9dd5b781177.meta.json",
+   "want": "71c6c8abe11a6257edce64efcbe615677e0dccabe29e1350ce506d1204caf3db",
+   "got": "71c6c8abe11a6257edce64efcbe615677e0dccabe29e1350ce506d1204caf3db",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2019-2026_lb32__equities_seq-6.0.0-575f38d6def06c2c.meta.json",
+   "want": "eaaf7a3f049e34e7f96ae819c9a05d5eb4ee0bef6814c9155f7fd9fd45e90758",
+   "got": "eaaf7a3f049e34e7f96ae819c9a05d5eb4ee0bef6814c9155f7fd9fd45e90758",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/megacap5_2019-2026_lb64__equities_seq-6.0.0-cd09fe25ed16b243.meta.json",
+   "want": "0d7bfa4bc857f72bccf616739b7dcd654a89344c0dc056a8dff9d1b736ed4b46",
+   "got": "0d7bfa4bc857f72bccf616739b7dcd654a89344c0dc056a8dff9d1b736ed4b46",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2015-2022_lb128__equities_seq-6.0.0-e55decb1c49867af.meta.json",
+   "want": "978394b4e4b699f8fafb395735a96c0814454ec6154300037136e0a2f10798ff",
+   "got": "978394b4e4b699f8fafb395735a96c0814454ec6154300037136e0a2f10798ff",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2015-2022_lb16__equities_seq-6.0.0-1315d90186be9ca8.meta.json",
+   "want": "528ebf90540816bb3e4036b0829b0e5e4a3bec1a0eca16eeb5e79dfa449bbe3a",
+   "got": "528ebf90540816bb3e4036b0829b0e5e4a3bec1a0eca16eeb5e79dfa449bbe3a",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2015-2022_lb256__equities_seq-6.0.0-8f8d287ca78993bd.meta.json",
+   "want": "3719ce680157a0f44b8f13716843cff20e0152d2d35ad7580b58e8e4d19f62b8",
+   "got": "3719ce680157a0f44b8f13716843cff20e0152d2d35ad7580b58e8e4d19f62b8",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2015-2022_lb32__equities_seq-6.0.0-4ce20c596eeed38f.meta.json",
+   "want": "1faf465ff4bc063fdd2c01a14c8777e6dfa502b77cd69d4fe163f238a1e494db",
+   "got": "1faf465ff4bc063fdd2c01a14c8777e6dfa502b77cd69d4fe163f238a1e494db",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2015-2022_lb64__equities_seq-6.0.0-0e40fb7c26f619f5.meta.json",
+   "want": "17ca6bf5521e3547512bc1779121cf23bbc34da1981e8b7f53e44243da9f17ef",
+   "got": "17ca6bf5521e3547512bc1779121cf23bbc34da1981e8b7f53e44243da9f17ef",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2015-2022_lb8__equities_seq-6.0.0-799401d06f3c982a.meta.json",
+   "want": "35f26fb0a5cf7bd609ac00f9e612a5bfce51e74db62c8b1d327beb0f2d1b2c21",
+   "got": "35f26fb0a5cf7bd609ac00f9e612a5bfce51e74db62c8b1d327beb0f2d1b2c21",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2017-2024_lb128__equities_seq-6.0.0-c85e89d386add821.meta.json",
+   "want": "f6b038569886f033f3b76dbc22f7473ebddcf8dcd23aaac9c15ee4bd339ffe65",
+   "got": "f6b038569886f033f3b76dbc22f7473ebddcf8dcd23aaac9c15ee4bd339ffe65",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2017-2024_lb16__equities_seq-6.0.0-f4650a8ff8bf6f2c.meta.json",
+   "want": "4953b040a9c6827d6f233206778b1c8f98e8851990f953887c88af4a544a9745",
+   "got": "4953b040a9c6827d6f233206778b1c8f98e8851990f953887c88af4a544a9745",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2017-2024_lb256__equities_seq-6.0.0-0c732d7226389b53.meta.json",
+   "want": "c28e4385c25c9828aff35a912aabd9e1a408d8f5cfd2f179c058f438c1ea9087",
+   "got": "c28e4385c25c9828aff35a912aabd9e1a408d8f5cfd2f179c058f438c1ea9087",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2017-2024_lb32__equities_seq-6.0.0-c72adcb113691780.meta.json",
+   "want": "b12587a8a248777d876992a988f7e6e719264111c3cc8e6f8444b5b521d8abd1",
+   "got": "b12587a8a248777d876992a988f7e6e719264111c3cc8e6f8444b5b521d8abd1",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2017-2024_lb64__equities_seq-6.0.0-2fcc5758eef30357.meta.json",
+   "want": "0eb04bd29bb4e06700d4841583c567f91e49e7f2313ee292b88ef696d1f73c09",
+   "got": "0eb04bd29bb4e06700d4841583c567f91e49e7f2313ee292b88ef696d1f73c09",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2017-2024_lb8__equities_seq-6.0.0-fb93cabae2007e90.meta.json",
+   "want": "4e3921b1f921082e90e815892097658811bca80a12df93194ad158954f7fe88c",
+   "got": "4e3921b1f921082e90e815892097658811bca80a12df93194ad158954f7fe88c",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2019-2026_lb32__equities_seq-6.0.0-3d5b6ec39c952bdd.meta.json",
+   "want": "84b518d1fc290933a3eec1990f17d56fae81bf1393c61baacce73c262f67ac61",
+   "got": "84b518d1fc290933a3eec1990f17d56fae81bf1393c61baacce73c262f67ac61",
+   "ok": true
+  },
+  {
+   "kind": "metas_manifest_digest",
+   "file": "metas/sector5_2019-2026_lb64__equities_seq-6.0.0-f841adec173d5ccb.meta.json",
+   "want": "d356f25ce7c8085b0be4731c1e84b14b0901be207d0ed068fd4df0b0f3c79708",
+   "got": "d356f25ce7c8085b0be4731c1e84b14b0901be207d0ed068fd4df0b0f3c79708",
+   "ok": true
+  },
+  {
+   "kind": "provenance:rulings_and_corrections.json:defects_json_sha256",
+   "file": "defects.json",
+   "want": "381244e8daf611d12f2af74b565943986824693c604dad092f22c7bfc545d194",
+   "got": "381244e8daf611d12f2af74b565943986824693c604dad092f22c7bfc545d194",
+   "ok": true
+  },
+  {
+   "kind": "provenance:rulings_and_corrections.json:ld1_json_sha256",
+   "file": "ld1.json",
+   "want": "c9ac9446f214bac7f2ed5740c34c64cf260db69339b177299f3739e26806c420",
+   "got": "c9ac9446f214bac7f2ed5740c34c64cf260db69339b177299f3739e26806c420",
+   "ok": true
+  },
+  {
+   "kind": "provenance:recompute.json:rulings_and_corrections_sha256",
+   "file": "rulings_and_corrections.json",
+   "want": "40cb07b44f17f787a1082fbf7250ce3e2adbd01a31d309010979f4e8ae42866d",
+   "got": "40cb07b44f17f787a1082fbf7250ce3e2adbd01a31d309010979f4e8ae42866d",
+   "ok": true
+  },
+  {
+   "kind": "provenance:recompute_posthoc_f1raw.json:recompute_json_sha256",
+   "file": "recompute.json",
+   "want": "d910f6c7ad5a1062d5f1c3777d6f2b2971af6c7cf2a6c37cbe076161e495d7d5",
+   "got": "d910f6c7ad5a1062d5f1c3777d6f2b2971af6c7cf2a6c37cbe076161e495d7d5",
+   "ok": true
+  },
+  {
+   "kind": "provenance:checks_summary.json:metas_manifest_sha256",
+   "file": "metas_manifest.json",
+   "want": "1b42536117e5556e8f934f5cee7889d3595b6c6e685bb34cf933d7097f36bd0e",
+   "got": "1b42536117e5556e8f934f5cee7889d3595b6c6e685bb34cf933d7097f36bd0e",
+   "ok": true
+  },
+  {
+   "kind": "provenance:ld5.json:calendar",
+   "file": "nyse_closures_2014_2026.json",
+   "want": "5bcd25f4369c69293d737bf7d419238d94f92858b49db4f63f5207556943069a",
+   "got": "5bcd25f4369c69293d737bf7d419238d94f92858b49db4f63f5207556943069a",
+   "ok": true
+  }
+ ],
+ "sidecars": [
+  {
+   "sidecar": "checks_outputs.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "checks_summary.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "defects.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "ld1.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "ld2.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "ld3.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "ld4.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "ld5.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "ld6.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "ld7.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "metas_manifest.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "nyse_closures_2014_2026.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "panels.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "rebuild_and_compare.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "recompute.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "recompute_posthoc_f1raw.json.sha256",
+   "ok": true
+  },
+  {
+   "sidecar": "rulings_and_corrections.json.sha256",
+   "ok": true
+  }
+ ]
+}

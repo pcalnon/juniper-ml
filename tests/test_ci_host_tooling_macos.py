@@ -24,7 +24,9 @@ ruling of 2026-11-12: ``util/claude_agent_guard.py`` is the hook the macOS host 
 ran here. The eight added start no shell and no git. What this job adds for them is the guard on macOS itself: the
 runner's Python build, temporary homes under ``/var`` (a symlink to ``/private/var``) and its filesystem.
 ``test_every_agent_guard_suite_on_disk_is_listed`` compares the list with the files on disk, so a new guard
-suite cannot be left to the Linux step alone.
+suite cannot be left to the Linux step alone. G1's bounds suite, ``tests/test_host_state_gate_boundaries.py``, joined
+the list by the Overtoad's ruling 52 of 2026-11-30; it starts no shell either, and what the job adds for it is
+``util/host_state_check.py``'s two exact bounds checked under macOS, on the runner's Python build.
 
 Neither the workflow YAML nor the detection shell is otherwise gated, so this suite is the gate. The detection
 step is extracted from ci.yml and run under a stub ``git``, the idiom of ``tests/test_ci_precommit_g4.py``.
@@ -62,6 +64,7 @@ SUITES = {
     "configure_commit_signing",  # commit-signing plan K2
     "host_state_probe",  # G1
     "host_state_check",  # G1
+    "host_state_gate_boundaries",  # G1's exact bounds (the Overtoad's ruling 52 of 2026-11-30)
     "mcp_setup",  # H4
     # The agent guard's other suites (the owner's ruling of 2026-11-12): the hook runs on the macOS host.
     "claude_agent_guard_brace_cap",

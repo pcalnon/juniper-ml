@@ -1,0 +1,3106 @@
+{
+  "grid": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    21,
+    42,
+    63
+  ],
+  "idiosyncratic_share": 0.56,
+  "n_sources": 39,
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "sources": [
+    {
+      "author_group": [
+        "Campbell",
+        "Thompson"
+      ],
+      "citation": "Campbell, J. Y. and Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average? Review of Financial Studies 21(4):1509-1531.",
+      "claims": [
+        {
+          "excerpt": "forecasting variables with significant forecasting power insample generally have a better out-of-sample performance than a forecast based on the historical average return, once sensible restrictions are imposed on the signs of coefficients and return forecasts. The out-of-sample predictive power is small, but we find that it is economically meaningful.",
+          "id": "ct-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ4",
+          "text": "Restricted predictive regressions beat the historical average out of sample; the explanatory power is small."
+        },
+        {
+          "excerpt": "where S is the unconditional Sharpe ratio of the risky asset.",
+          "id": "ct-id1",
+          "locator": "Section 3, equation (4)",
+          "page": 11,
+          "rq": "identities",
+          "text": "The squared-Sharpe identity: the mean-variance investor who observes the predictor earns (1/gamma)(S^2 + R^2)/(1 - R^2) on average, against S^2/gamma; the difference is (1/gamma) R^2 (1 + S^2)/(1 - R^2) (equations 4, 6 and 8)."
+        },
+        {
+          "excerpt": "is the R2 statistic for the regression of excess return on the predictor variable xt . The difference between the two expected returns is",
+          "id": "ct-id2",
+          "locator": "Section 3, equations (7) and (8)",
+          "page": 11,
+          "rq": "identities",
+          "text": "Equation (7) defines R2 as sigma_x^2 / (sigma_x^2 + sigma_eps^2); equation (8) gives the difference of the two expected returns."
+        },
+        {
+          "excerpt": "This analysis shows that the right way to judge the magnitude of R2 is to compare it with the squared Sharpe ratio S 2 .",
+          "id": "ct-id3",
+          "locator": "Section 3",
+          "page": 11,
+          "rq": "identities",
+          "text": "Campbell and Thompson read R2 against the squared Sharpe ratio."
+        },
+        {
+          "excerpt": "In our monthly data since 1871, the monthly Sharpe ratio for stocks is 0.108, corresponding to an annual Sharpe ratio of 0.374.",
+          "id": "ct-id4",
+          "locator": "Section 3",
+          "page": 11,
+          "rq": "identities",
+          "text": "Their own illustration: a monthly S^2 of 1.2% against the earnings-price ratio's out-of-sample R2 of 0.25%."
+        },
+        {
+          "excerpt": "\"Out-of-Sample R-squared\" comes from Panel D of Table 1.",
+          "id": "ct-c2",
+          "locator": "Table 2, note",
+          "page": 26,
+          "rq": "RQ4",
+          "text": "Table 2 confirms that the first R squared column of the extracted Table 1 page is Panel D (the effect ct-panelD-median-m)."
+        }
+      ],
+      "effects": [
+        {
+          "classes": {
+            "1": null,
+            "10": 3,
+            "2": null,
+            "21": 2,
+            "3": null,
+            "42": 2,
+            "5": null,
+            "63": 3
+          },
+          "data": "monthly total returns 1871-2003, forecasts from 1927",
+          "excerpt": "This can be compared with the out-of-sample R2 statistic for, say, the earnings-price ratio of 0.25% in Panel D of Table 1.",
+          "headline": false,
+          "headline_reason": "no single headline predictor; the abstract's recommended specification is the restricted one (Panel D: coefficient-sign and forecast-sign restrictions), so PR-2.2's median over its reported predictors is taken within Panel D",
+          "horizon_label": "one month",
+          "horizon_sessions": 21,
+          "id": "ct-panelD-median-m",
+          "kind_reason": "valuation ratios, interest rates and other aggregate predictors of the index return",
+          "kinds": [
+            "market-wide"
+          ],
+          "locator": "Table 1, Panel D, column 'R squared' (out of sample)",
+          "mapping": {
+            "assumption": "out-of-sample R2 against the historical mean, as reported",
+            "kind": "FITTED",
+            "mapped": true,
+            "r2": 0.00249,
+            "r2_check": 0.00249
+          },
+          "metric": "oos_r2_vs_hist_mean",
+          "n_specs": "15 predictors x 4 panels (monthly)",
+          "page": 11,
+          "period": [
+            1927,
+            2003
+          ],
+          "rq": "RQ4",
+          "table_cells": "R squared 0.001% 0.249% 0.538% -0.988% 0.521% 0.211% 0.236% 0.422% -0.547% -0.226% 0.709% 0.381% 0.008% 0.555% 1.549%",
+          "table_page": 25,
+          "uncertainty": {
+            "type": "none reported for R2"
+          },
+          "universe": "US stock market total return (S&P and CRSP series)",
+          "universe_type": "us_index",
+          "value": 0.00249,
+          "value_text": "median over Panel D's 15 predictors of the monthly out-of-sample R2 (values -0.988% to 1.549%); the median is the earnings-price ratio's 0.249%"
+        }
+      ],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "equities (US stock index), out-of-sample R2 against the historical mean"
+      },
+      "evidence_grade": "peer-reviewed and replicated (RFS; reproduced in the 2022 update of Goyal, Welch and Zafirov, not fetched here); excerpts from the working paper",
+      "fetched_version": "NBER Working Paper 11468 (2005; the published title differs; its tables may differ)",
+      "identifiers": [
+        {
+          "first_author": "Campbell",
+          "role": "published version (not fetched: subscription)",
+          "title": "Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average?",
+          "type": "doi",
+          "value": "10.1093/rfs/hhm055",
+          "year": 2008,
+          "year_basis": "published-print"
+        },
+        {
+          "first_author": "Campbell",
+          "role": "fetched version: NBER Working Paper 11468",
+          "title": "Predicting the Equity Premium Out of Sample: Can Anything Beat the Historical Average?",
+          "type": "doi",
+          "value": "10.3386/w11468",
+          "year": 2005
+        }
+      ],
+      "key": "ct2008",
+      "raw_fetched_utc": "2026-12-03T17:09:41Z",
+      "raw_key": "ct2005",
+      "raw_sha256": "bba16755042748ef78237588c2b8d62a4c97e9a8696397ca09f626aeb226c5e4",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w11468/w11468.pdf",
+      "result_review": [
+        {
+          "change": "ct-c1's excerpt is the whole 49-word abstract passage (p2) that holds its claim",
+          "finding": "L1F-22"
+        }
+      ],
+      "rqs": [
+        "RQ4",
+        "identities"
+      ],
+      "screen": {
+        "S1": {
+          "grade": "PASS",
+          "reason": "recursive out-of-sample forecasts from 1927 (or 20 years after each series starts); the restrictions are fixed a priori, nothing is tuned on the evaluation period"
+        },
+        "S2": {
+          "grade": "UNCLEAR",
+          "reason": "the fetched text does not state the publication lag of the accounting predictors (earnings, book values) at each forecast date"
+        },
+        "S3": {
+          "grade": "PASS",
+          "reason": "an index return (survivorship handled by the index)"
+        },
+        "S4": {
+          "grade": "PASS",
+          "reason": "15 predictors x 4 restriction panels, every one reported"
+        },
+        "S5": {
+          "grade": "NOT APPLICABLE",
+          "reason": "the effect is a statistical claim (R2)"
+        }
+      },
+      "screen_result": "FAIL (S1 or S2 not PASS)",
+      "text_sha256": "6ac85cf37dec95aa4726a55ad064ae288ec3c2c3231d4ebe7d327a4f70dcbeab"
+    },
+    {
+      "author_group": [
+        "Fischer",
+        "Krauss"
+      ],
+      "citation": "Fischer, T. and Krauss, C. (2018). Deep learning with long short-term memory networks for financial market predictions. European Journal of Operational Research 270(2):654-669.",
+      "claims": [
+        {
+          "excerpt": "constituent stocks of the S&P 500 from 1992 until 2015. With daily returns of 0.46 percent and a Sharpe Ratio of 5.8 prior to transaction costs",
+          "id": "fk-c1",
+          "locator": "Abstract",
+          "page": 3,
+          "rq": "RQ4",
+          "text": "Before costs the LSTM's k = 10 long-short portfolio earns 0.46 percent a day (Sharpe 5.8), 1992-2015."
+        },
+        {
+          "excerpt": "By contrast, the LSTM continues realizing higher accuracy scores in almost all years and is able to keep capital approximately constant, after transaction costs.",
+          "id": "fk-c2",
+          "locator": "Section 4.2",
+          "page": 22,
+          "rq": "RQ9",
+          "text": "After 2010 the LSTM roughly breaks even after costs."
+        }
+      ],
+      "effects": [
+        {
+          "classes": {
+            "1": 0,
+            "10": null,
+            "2": 0,
+            "21": null,
+            "3": 2,
+            "42": null,
+            "5": null,
+            "63": null
+          },
+          "data": "Thomson Reuters daily total return indices",
+          "excerpt": "we consider a total of 5, 750×10×2 = 115, 000 top and flop stocks, of which 54.3 percent are correctly classified.",
+          "headline": true,
+          "headline_reason": "the paper's LSTM, k = 10",
+          "horizon_label": "next day",
+          "horizon_sessions": 1,
+          "id": "fk-acc-k10",
+          "kind_reason": "inputs are each stock's own past 240 standardised daily returns; the target ranks stocks against the day's cross-sectional median",
+          "kinds": [
+            "own-ticker",
+            "cross-sectional"
+          ],
+          "locator": "Section 4.1.2",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "a hit rate on the k extreme selections only, not on all forecasts: Sheppard's identity presumes every forecast"
+          },
+          "metric": "hit_rate_selected",
+          "n_specs": "4 methods x 5 portfolio sizes reported",
+          "page": 17,
+          "period": [
+            1992,
+            2015
+          ],
+          "rq": "RQ4",
+          "uncertainty": {
+            "type": "binomial p-value against 50 percent (2.7742e-187), which treats the 115,000 selections as independent"
+          },
+          "universe": "S&P 500 constituents (point in time)",
+          "universe_type": "us_large_cap_stocks",
+          "value": 0.543,
+          "value_text": "54.3 percent of the k = 10 top and flop selections correctly classified (LSTM)"
+        },
+        {
+          "classes": {
+            "1": 0,
+            "10": null,
+            "2": 0,
+            "21": null,
+            "3": 2,
+            "42": null,
+            "5": null,
+            "63": null
+          },
+          "data": "as above",
+          "excerpt": "By contrast, the LSTM continues realizing higher accuracy scores in almost all years and is able to keep capital approximately constant, after transaction costs.",
+          "headline": false,
+          "horizon_label": "next day",
+          "horizon_sessions": 1,
+          "id": "fk-net-2010-2015",
+          "kind_reason": "as fk-acc-k10",
+          "kinds": [
+            "own-ticker",
+            "cross-sectional"
+          ],
+          "locator": "Section 4.2, sub-period analysis",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "a portfolio return after costs: none of PR-2.3's forms (an R2 against the historical mean, an IC, a hit rate on every forecast, a single asset's Sharpe-ratio increment over its baseline S)"
+          },
+          "metric": "portfolio_return_after_costs",
+          "page": 22,
+          "period": [
+            2010,
+            2015
+          ],
+          "rq": "RQ9",
+          "uncertainty": {
+            "type": "none reported"
+          },
+          "universe": "S&P 500 constituents (point in time)",
+          "universe_type": "us_large_cap_stocks",
+          "value": null,
+          "value_text": "approximately zero after costs in 2010/01 to 2015/10 (LSTM 'keeps capital approximately constant')"
+        }
+      ],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "equities (S&P 500 constituents), out-of-sample walk-forward trading sets"
+      },
+      "evidence_grade": "peer-reviewed (published in EJOR); excerpts from the working paper",
+      "fetched_version": "FAU Discussion Paper 11/2017 (working paper; the published article may differ); EconStor stamps each download (a cover page carrying that download's creation date), so raw_sha256 is this copy's and cannot be reproduced from the URL: text_sha256 is the reproducible identity",
+      "identifiers": [
+        {
+          "first_author": "Fischer",
+          "role": "published version (not fetched: subscription)",
+          "title": "Deep learning with long short-term memory networks for financial market predictions",
+          "type": "doi",
+          "value": "10.1016/j.ejor.2017.11.054",
+          "year": 2018
+        },
+        {
+          "role": "fetched version: FAU Discussion Papers in Economics 11/2017 (EconStor handle 10419/157808)",
+          "type": "url",
+          "value": "https://www.econstor.eu/bitstream/10419/157808/1/886576210.pdf"
+        }
+      ],
+      "key": "fk2018",
+      "raw_fetched_utc": "2026-12-03T17:21:54Z",
+      "raw_key": "fk2017",
+      "raw_sha256": "caf25e8c04927e1fcde4b2ba03c3b8b04aeafb8bba9863e83b35d18c5fb12b48",
+      "raw_source_url": "https://www.econstor.eu/bitstream/10419/157808/1/886576210.pdf",
+      "result_review": [
+        {
+          "change": "S1 PASS -> UNCLEAR and S4 UNCLEAR -> FAIL (footnote 6, p13); screen PASS -> FAIL",
+          "finding": "L1F-2"
+        },
+        {
+          "change": "fk-net-2010-2015's excerpt is now the LSTM's sentence (p22); it was the random forest's",
+          "finding": "L1F-15"
+        },
+        {
+          "change": "the long-short Sharpe ratio's PR-2.3 refusal recorded (statistics_not_mapped)",
+          "finding": "L1F-17"
+        },
+        {
+          "change": "fetched_version: EconStor stamps each download; text_sha256 is the reproducible identity",
+          "finding": "L1F-21"
+        }
+      ],
+      "rqs": [
+        "RQ3",
+        "RQ4",
+        "RQ9"
+      ],
+      "screen": {
+        "S1": {
+          "excerpt": "In initial experiments, we have come to the conclusion that our LSTM networks react sensitive to higher values, so we opt for only slight dropout regularization.",
+          "grade": "UNCLEAR",
+          "page": 13,
+          "reason": "walk-forward study periods put the evaluation after estimation, but the text does not say the hyperparameters were chosen without it: the dropout rate was set 'in initial experiments' on data it does not name, and how the LSTM topology was chosen is not stated (the excerpt cited before, scaling from the training set only, concerns look-ahead in standardisation, not the choice of hyperparameters)"
+        },
+        "S2": {
+          "excerpt": "cross-sectional median in period t + 1, making only use of information up until time t.",
+          "grade": "PASS",
+          "page": 14,
+          "reason": "inputs are past returns up to t; target is the next day's return relative to the cross-sectional median"
+        },
+        "S3": {
+          "excerpt": "For eliminating survivor bias, we first obtain all month end constituent lists for the S&P 500 from Thomson Reuters from December 1989 to September 2015.",
+          "grade": "PASS",
+          "page": 6,
+          "reason": "month-end S&P 500 constituent lists from December 1989 reproduce the index at each date"
+        },
+        "S4": {
+          "excerpt": "In initial experiments, we have come to the conclusion that our LSTM networks react sensitive to higher values, so we opt for only slight dropout regularization.",
+          "grade": "FAIL",
+          "page": 13,
+          "reason": "higher dropout values were tried and dropped without a count (footnote 6): the protocol's S4 FAIL; the four methods and five portfolio sizes are all reported"
+        },
+        "S5": {
+          "excerpt": "costs of 5 bps per half-turn, following Avellaneda and Lee (2010), and contrast the performance",
+          "grade": "PASS",
+          "page": 15,
+          "reason": "economic claims are reported before and after 5 bp per half-turn"
+        }
+      },
+      "screen_result": "FAIL",
+      "statistics_not_mapped": [
+        {
+          "reason": "PR-2.3's Sharpe branch maps a Sharpe-ratio increment against a baseline Sharpe ratio S at the effect's horizon, the timing of one asset against holding it; a cross-sectional long-short portfolio of 20 positions drawn from about 500 stocks has no single-asset baseline S and its Sharpe ratio grows with breadth, so it has none of PR-2.3's forms: not mapped",
+          "statistic": "the k = 10 long-short portfolio's annualised Sharpe ratio (5.8 before costs, 1992-2015: fk-c1)"
+        }
+      ],
+      "text_sha256": "1414e94c506836a2249d2d917f7c7a54aca0a6470545e741417faf7454fe76f7"
+    },
+    {
+      "author_group": [
+        "Gu",
+        "Kelly",
+        "Xiu"
+      ],
+      "citation": "Gu, S., Kelly, B. and Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. Review of Financial Studies 33(5):2223-2273.",
+      "claims": [
+        {
+          "excerpt": "We avoid this pitfall by benchmarking our R2 against a forecast value of zero. To give an indication of the importance of this choice, when we benchmark model predictions against historical mean stock returns, the out-of-sample monthly R2 of all methods rises by roughly three percentage points.",
+          "id": "gkx-c1",
+          "locator": "Section 2.1",
+          "page": 23,
+          "rq": "RQ4",
+          "text": "GKX's R2 is benchmarked against a zero forecast, not the historical mean; against the historical mean every method's monthly R2 rises by roughly three percentage points (individual stocks)."
+        },
+        {
+          "excerpt": "Predicting future excess stock returns with historical averages typically underperforms a naive forecast of zero by a large margin.",
+          "id": "gkx-c2",
+          "locator": "Section 2.1",
+          "page": 23,
+          "rq": "RQ4",
+          "text": "For individual stocks the historical mean forecast is worse than zero, which is why the zero benchmark is used."
+        },
+        {
+          "excerpt": "the benefits of “deep” learning are limited, as four and five layer models fail to improve over NN3.",
+          "id": "gkx-c3",
+          "locator": "Section 2.2",
+          "page": 29,
+          "rq": "RQ8",
+          "text": "Deep networks do not improve on three layers at the monthly horizon."
+        },
+        {
+          "excerpt": "-3.46 -11.28 -1.30",
+          "id": "gkx-c4",
+          "locator": "Table 1, column OLS+H (All, Top 1000, Bottom 1000)",
+          "page": 27,
+          "rq": "RQ8",
+          "text": "Ordinary least squares on all predictors has a negative out-of-sample R2 (-3.46% monthly)."
+        }
+      ],
+      "effects": [
+        {
+          "classes": {
+            "1": null,
+            "10": 2,
+            "2": null,
+            "21": 1,
+            "3": null,
+            "42": 1,
+            "5": null,
+            "63": 2
+          },
+          "data": "CRSP monthly returns; 94 characteristics, 74 industry dummies, 8 macro predictors",
+          "excerpt": "Neural networks are the best performing nonlinear method, and the best predictor overall.",
+          "headline": true,
+          "headline_reason": "NN3 is the paper's best model and the one it reports throughout",
+          "horizon_label": "one month",
+          "horizon_sessions": 21,
+          "id": "gkx-nn3-all-m",
+          "kind_reason": "94 stock characteristics (cross-sectional, including the stock's own past returns: momentum and short-term reversal) interacted with 8 macroeconomic predictors (market-wide)",
+          "kinds": [
+            "cross-sectional",
+            "market-wide",
+            "own-ticker"
+          ],
+          "locator": "Section 2.2, Table 1 (row All, column NN3)",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "an R2 against a zero forecast: PR-2.3 maps only an R2 against the historical mean"
+          },
+          "metric": "oos_r2_vs_zero",
+          "n_specs": 13,
+          "page": 28,
+          "period": [
+            1987,
+            2016
+          ],
+          "rq": "RQ4",
+          "table_cells": "0.39 0.62 0.46 0.40 0.70 0.45",
+          "table_page": 27,
+          "uncertainty": {
+            "type": "none reported for R2 (Diebold-Mariano tests compare models)"
+          },
+          "universe": "all CRSP NYSE/AMEX/NASDAQ stocks",
+          "universe_type": "us_all_stocks",
+          "value": 0.004,
+          "value_text": "0.40% (NN3, pooled monthly R2 against a forecast of zero)"
+        },
+        {
+          "classes": {
+            "1": null,
+            "10": 2,
+            "2": null,
+            "21": 0,
+            "3": null,
+            "42": 0,
+            "5": null,
+            "63": 2
+          },
+          "data": "as above",
+          "excerpt": "The second and third rows of Table 1 break out predictability for large stocks (the top 1,000 stocks by market equity each month) and small stocks (the bottom 1,000 each month).",
+          "headline": true,
+          "headline_reason": "NN3, the headline model, on the large-stock rows",
+          "horizon_label": "one month",
+          "horizon_sessions": 21,
+          "id": "gkx-nn3-top1000-m",
+          "kind_reason": "as gkx-nn3-all-m",
+          "kinds": [
+            "cross-sectional",
+            "market-wide",
+            "own-ticker"
+          ],
+          "locator": "Section 2.2, Table 1 (row Top 1000, column NN3)",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "an R2 against a zero forecast: PR-2.3 maps only an R2 against the historical mean"
+          },
+          "metric": "oos_r2_vs_zero",
+          "n_specs": 13,
+          "page": 29,
+          "period": [
+            1987,
+            2016
+          ],
+          "rq": "RQ4",
+          "table_cells": "0.39 0.62 0.46 0.40 0.70 0.45",
+          "table_page": 27,
+          "uncertainty": {
+            "type": "none reported"
+          },
+          "universe": "the 1,000 largest CRSP stocks by market equity each month (model fitted on all stocks)",
+          "universe_type": "us_large_cap_stocks",
+          "value": 0.007,
+          "value_text": "0.70% (NN3, Top 1000, monthly R2 against a forecast of zero)"
+        }
+      ],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "equities (CRSP individual stocks), out-of-sample test period 1987-2016"
+      },
+      "evidence_grade": "peer-reviewed and replicated (published in RFS; its design is the reference design of later replications); excerpts from the working paper",
+      "fetched_version": "NBER Working Paper 25398 (2018); the published article's tables may differ",
+      "identifiers": [
+        {
+          "first_author": "Gu",
+          "role": "published version (not fetched: subscription)",
+          "title": "Empirical Asset Pricing via Machine Learning",
+          "type": "doi",
+          "value": "10.1093/rfs/hhaa009",
+          "year": 2020
+        },
+        {
+          "first_author": "Gu",
+          "role": "fetched version: NBER Working Paper 25398",
+          "title": "Empirical Asset Pricing via Machine Learning",
+          "type": "doi",
+          "value": "10.3386/w25398",
+          "year": 2018
+        }
+      ],
+      "key": "gkx2020",
+      "raw_fetched_utc": "2026-12-03T17:09:37Z",
+      "raw_key": "gkx2018",
+      "raw_sha256": "cf4ebd0a103c7714235c8e464e060c96f9f7332c4e82b2219f2560767d928c66",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w25398/w25398.pdf",
+      "rqs": [
+        "RQ4",
+        "RQ8"
+      ],
+      "screen": {
+        "S1": {
+          "excerpt": "We divide the 60 years of data into 18 years of training sample (1957 - 1974), 12 years of validation sample (1975 - 1986), and the remaining 30 years (1987 - 2016) for out-of-sample testing.",
+          "grade": "PASS",
+          "page": 26,
+          "reason": "training 1957-1974, validation 1975-1986 for tuning, test 1987-2016 never used for tuning; annual refits on an expanding window"
+        },
+        "S2": {
+          "excerpt": "To avoid the forward-looking bias, we assume that monthly characteristics are delayed by at most 1 month, quarterly with at least 4 months lag, and annual with at least 6 months lag.",
+          "grade": "PASS",
+          "page": 25,
+          "reason": "characteristics lagged by their publication delays"
+        },
+        "S3": {
+          "excerpt": "The number of stocks in our sample is almost 30,000, with the average number of stocks per month exceeding 6,200.",
+          "grade": "PASS",
+          "page": 25,
+          "reason": "all CRSP common stocks month by month (almost 30,000 stocks, more than 6,200 a month), so firms enter and leave as they did"
+        },
+        "S4": {
+          "grade": "PASS",
+          "reason": "thirteen models, every one reported"
+        },
+        "S5": {
+          "grade": "NOT APPLICABLE",
+          "reason": "the R2 effects are statistical claims; the Sharpe ratios are before costs (not used here)"
+        }
+      },
+      "screen_result": "PASS",
+      "text_sha256": "68ed3f2eff58e223421507ef41996d2d48ac58916cbe295e4212db809e4f408e"
+    },
+    {
+      "author_group": [
+        "Harvey",
+        "Liu",
+        "Zhu"
+      ],
+      "citation": "Harvey, C. R., Liu, Y. and Zhu, H. (2016). ... and the Cross-Section of Expected Returns. Review of Financial Studies 29(1):5-68.",
+      "claims": [
+        {
+          "excerpt": "The estimation of our model suggests that a newly discovered factor needs to clear a much higher hurdle, with a t-ratio greater than 3.0.",
+          "id": "hlz-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "Adjusting for the number of factors tried, a newly discovered factor needs a t-ratio above 3.0, not 2.0."
+        },
+        {
+          "excerpt": "we argue that most claimed research findings in financial economics are likely false.",
+          "id": "hlz-c2",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "The authors conclude that most claimed findings in financial economics are likely false."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "multiple-testing meta-evidence (a t threshold), not an effect"
+      },
+      "evidence_grade": "peer-reviewed (RFS); excerpts from the working paper",
+      "fetched_version": "NBER Working Paper 20592 (2014)",
+      "identifiers": [
+        {
+          "first_author": "Harvey",
+          "role": "published version (not fetched: subscription)",
+          "title": "… and the Cross-Section of Expected Returns",
+          "type": "doi",
+          "value": "10.1093/rfs/hhv059",
+          "year": 2016,
+          "year_basis": "published-print"
+        },
+        {
+          "first_author": "Harvey",
+          "role": "fetched version: NBER Working Paper 20592",
+          "title": ". . . and the Cross-Section of Expected Returns",
+          "type": "doi",
+          "value": "10.3386/w20592",
+          "year": 2014
+        }
+      ],
+      "key": "hlz2016",
+      "raw_fetched_utc": "2026-12-03T17:26:09Z",
+      "raw_key": "hlz2014",
+      "raw_sha256": "15387ff6505c7eafdf18a89b63883b130a1497aaa41a9160d260a5ba045dfcef",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w20592/w20592.pdf",
+      "rqs": [
+        "RQ9"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "09f4e793f9e3476a68fda0d14d2b3415f6c75e1205f923bfb1fdfcd59b33a4e2"
+    },
+    {
+      "author_group": [
+        "Hou",
+        "Xue",
+        "Zhang"
+      ],
+      "citation": "Hou, K., Xue, C. and Zhang, L. (2020). Replicating Anomalies. Review of Financial Studies 33(5):2019-2133.",
+      "claims": [
+        {
+          "excerpt": "With microcaps alleviated via New York Stock Exchange breakpoints and value-weighted returns, 286 anomalies (64%) including 95 out of 102 liquidity variables (93%) are insignificant at the conventional 5% level. Imposing the cutoff t-value of three raises the number of insignificance to 380 (85%).",
+          "id": "hxz-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "With NYSE breakpoints and value weights, 64% of 447 anomalies are insignificant at 5%; 85% at t of three."
+        },
+        {
+          "excerpt": "Even for the 161 significant anomalies, their magnitudes are often much lower than originally reported.",
+          "id": "hxz-c2",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "Significant anomalies are usually smaller than first reported."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "replication meta-evidence on anomaly spreads, not a forecast effect"
+      },
+      "evidence_grade": "peer-reviewed (RFS); excerpts from the working paper",
+      "fetched_version": "NBER Working Paper 23394 (2017; the published counts may differ)",
+      "identifiers": [
+        {
+          "first_author": "Hou",
+          "role": "published version (not fetched: subscription)",
+          "title": "Replicating Anomalies",
+          "type": "doi",
+          "value": "10.1093/rfs/hhy131",
+          "year": 2020,
+          "year_basis": "published-print"
+        },
+        {
+          "first_author": "Hou",
+          "role": "fetched version: NBER Working Paper 23394",
+          "title": "Replicating Anomalies",
+          "type": "doi",
+          "value": "10.3386/w23394",
+          "year": 2017
+        }
+      ],
+      "key": "hxz2020",
+      "raw_fetched_utc": "2026-12-03T17:26:11Z",
+      "raw_key": "hxz2017",
+      "raw_sha256": "8d00169a4cf6b4895587b054b41fe934b600ea501f210f02433cfe4db316f163",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w23394/w23394.pdf",
+      "rqs": [
+        "RQ9"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "30eda2b35df83da40e231ed12bb44cd563e7e5f2b123474e5d9defed3baaf5bd"
+    },
+    {
+      "author_group": [
+        "Xu",
+        "Hou",
+        "Hung",
+        "Zou"
+      ],
+      "citation": "Xu, W., Hou, Y., Hung, Y. S. and Zou, Y. (2010). Comparison of Spearman's rho and Kendall's tau in Normal and Contaminated Normal Models. arXiv 1011.2009 (manuscript submitted to IEEE Transactions on Information Theory).",
+      "claims": [
+        {
+          "excerpt": "The second one (9) is usually called Sheppard’s theorem in the literature, although it was proposed earlier by Stieltjes [40].",
+          "id": "xu-id1",
+          "locator": "Section III.A, equation (9) and its proof",
+          "page": 6,
+          "rq": "identities",
+          "text": "Sheppard's theorem (equation 9): for standard bivariate normal Z1, Z2 with correlation rho, P(Z1 > 0, Z2 > 0) = 1/4 (1 + (2/pi) arcsin rho). Hence P(sign agreement) = 1/2 + arcsin(rho)/pi, which PR-2.3 inverts as rho = sin(pi (p - 1/2)). The equation is read from the rendered page; the excerpt is the attribution sentence."
+        },
+        {
+          "excerpt": "Lemma 2: Let {(Xi , Yi )}ni=1 denote n i.i.d. bivariate normal data pairs with correlation coefficient ρ.",
+          "id": "xu-id2",
+          "locator": "Section III.B, Lemma 2, equations (16) to (18)",
+          "page": 7,
+          "rq": "identities",
+          "text": "Lemma 2, equations (16) and (17): for bivariate normal pairs, E(r_S) -> (6/pi) arcsin(rho/2) as n -> infinity (attributed to Moran), so rho = 2 sin(pi rho_S / 6), PR-2.3's rank-to-Pearson conversion; equation (18): E(r_K) = (2/pi) arcsin rho. Equations read from the rendered page; the excerpt is the lemma's statement."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "source of two identities PR-2.3 uses"
+      },
+      "evidence_grade": "preprint (it states both results as classical, with their original attributions)",
+      "fetched_version": "arXiv 1011.2009 (latest version at fetch); equations read from the rendered pages 6 and 7 (the text extraction garbles them)",
+      "identifiers": [
+        {
+          "first_author": "Xu",
+          "role": "fetched version",
+          "title": "Comparison of Spearman's rho and Kendall's tau in Normal and Contaminated Normal Models",
+          "type": "arxiv",
+          "value": "1011.2009",
+          "year": 2010
+        }
+      ],
+      "key": "xu2010",
+      "raw_fetched_utc": "2026-12-03T17:50:22Z",
+      "raw_key": "xu2010",
+      "raw_sha256": "4537a00c985f3a072ac2890f64551a48eb7e6462564e655c47fd709b332eeaed",
+      "raw_source_url": "https://arxiv.org/pdf/1011.2009",
+      "rqs": [
+        "identities"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "f73b2e1bcd1700bdca9bf8487788a490cc4e594304f33ed2641592c690a18194"
+    },
+    {
+      "author_group": [
+        "Jensen",
+        "Kelly",
+        "Pedersen"
+      ],
+      "citation": "Jensen, T. I., Kelly, B. and Pedersen, L. H. (2023). Is There a Replication Crisis in Finance? Journal of Finance 78(5):2465-2518.",
+      "claims": [
+        {
+          "excerpt": "majority of asset pricing factors: (1) can be replicated, (2) can be clustered into 13 themes, the majority of which are significant parts of the tangency portfolio, (3) work out-of-sample in a new large data set covering 93 countries",
+          "id": "jkp-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "Counter-evidence to a replication crisis: most factors replicate, cluster into 13 themes and work out of sample in 93 countries."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "counter-evidence on replication of factor premia (monthly portfolio level), not a forecast effect"
+      },
+      "evidence_grade": "peer-reviewed (JF); excerpts from the working paper",
+      "fetched_version": "NBER Working Paper 28432 (2021)",
+      "identifiers": [
+        {
+          "first_author": "Jensen",
+          "role": "published version (not fetched: subscription)",
+          "title": "Is There a Replication Crisis in Finance?",
+          "type": "doi",
+          "value": "10.1111/jofi.13249",
+          "year": 2023
+        },
+        {
+          "first_author": "Jensen",
+          "role": "fetched version: NBER Working Paper 28432",
+          "title": "Is There A Replication Crisis In Finance?",
+          "type": "doi",
+          "value": "10.3386/w28432",
+          "year": 2021
+        }
+      ],
+      "key": "jkp2023",
+      "raw_fetched_utc": "2026-12-03T17:33:06Z",
+      "raw_key": "jkp2021",
+      "raw_sha256": "95807b0cc26262dad87be2f9b50d653d71f236b669e3d5c5d45f64b0729ce693",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w28432/w28432.pdf",
+      "rqs": [
+        "RQ9"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "56aa1d0ac03c54247f00194f0b1cba8ce9aa887d0079f2a0de21e12982388180"
+    },
+    {
+      "author_group": [
+        "Krauss",
+        "Do",
+        "Huck"
+      ],
+      "citation": "Krauss, C., Do, X. A. and Huck, N. (2017). Deep neural networks, gradient-boosted trees, random forests: Statistical arbitrage on the S&P 500. European Journal of Operational Research 259(2):689-702.",
+      "claims": [
+        {
+          "excerpt": "one gradient-boosted tree, and one random forest produces out-of-sample returns exceeding 0.45 percent per day for k = 10, prior to transaction costs.",
+          "id": "kdh-c1",
+          "locator": "Abstract",
+          "page": 3,
+          "rq": "RQ4",
+          "text": "Before costs, an ensemble's k = 10 long-short portfolio earned more than 0.45 percent a day, 1992-2015."
+        },
+        {
+          "excerpt": "The second sub-period ranges from 04/01 to 08/08 and corresponds to a period of moderation. Annualized returns for the ensemble strategy decline to 22 percent and the Sharpe ratio drops to 0.51 - both after transaction costs.",
+          "id": "kdh-c2",
+          "locator": "Section 5.3",
+          "page": 20,
+          "rq": "RQ9",
+          "text": "Sub-period 2 (2001-2008): ensemble Sharpe falls to 0.51 after costs."
+        },
+        {
+          "excerpt": "Primarily, the decline may be driven by the advancement of machine learning techniques and an associated increase in market efficiency.",
+          "id": "kdh-c3",
+          "locator": "Section 5.3",
+          "page": 20,
+          "rq": "RQ9",
+          "text": "The authors attribute the decline to the diffusion of the methods."
+        },
+        {
+          "excerpt": "This assumption is corroborated by the fact that all our models still produce positive mean returns prior to transaction costs. As such, some structure is detected, but the effects are not large enough to construct a profitable strategy.",
+          "id": "kdh-c4",
+          "locator": "Section 5.3",
+          "page": 21,
+          "rq": "RQ9",
+          "text": "In 2010-2015 every model still earns a positive mean return before transaction costs ('some structure is detected'); only the after-cost profit is gone."
+        }
+      ],
+      "effects": [
+        {
+          "classes": {
+            "1": 0,
+            "10": null,
+            "2": 0,
+            "21": null,
+            "3": 2,
+            "42": null,
+            "5": null,
+            "63": null
+          },
+          "data": "daily returns",
+          "excerpt": "The fourth sub-period ranges from 01/01 to 10/15 and corresponds to a period of deterioration. All base learners and the ensemble produce negative annualized returns ranging between -14 and -25 percent p.a. after transaction costs.",
+          "headline": false,
+          "horizon_label": "next day",
+          "horizon_sessions": 1,
+          "id": "kdh-ens-k10-net-2010",
+          "kind_reason": "lagged own returns as features; target relative to the cross-sectional median",
+          "kinds": [
+            "own-ticker",
+            "cross-sectional"
+          ],
+          "locator": "Section 5.3",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "a portfolio return after costs: none of PR-2.3's forms (an R2 against the historical mean, an IC, a hit rate on every forecast, a single asset's Sharpe-ratio increment over its baseline S)"
+          },
+          "metric": "portfolio_return_after_costs",
+          "page": 21,
+          "period": [
+            2010,
+            2015
+          ],
+          "rq": "RQ9",
+          "uncertainty": {
+            "type": "none reported"
+          },
+          "universe": "S&P 500 constituents (point in time)",
+          "universe_type": "us_large_cap_stocks",
+          "value": null,
+          "value_text": "annualised returns of -14 to -25 percent after costs, every learner, 2010-2015 (the source prints the period as 01/01 to 10/15, its own typo for 01/10)"
+        }
+      ],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "equities (S&P 500 constituents), out-of-sample trading sets"
+      },
+      "evidence_grade": "peer-reviewed (published in EJOR); excerpts from the working paper",
+      "fetched_version": "FAU Discussion Paper 03/2016 (working paper; the published article may differ); EconStor stamps each download (a cover page carrying that download's creation date), so raw_sha256 is this copy's and cannot be reproduced from the URL: text_sha256 is the reproducible identity",
+      "identifiers": [
+        {
+          "first_author": "Krauss",
+          "role": "published version (not fetched: subscription)",
+          "title": "Deep neural networks, gradient-boosted trees, random forests: Statistical arbitrage on the S&P 500",
+          "type": "doi",
+          "value": "10.1016/j.ejor.2016.10.031",
+          "year": 2017
+        },
+        {
+          "role": "fetched version: FAU Discussion Papers in Economics 03/2016 (EconStor handle 10419/130166)",
+          "type": "url",
+          "value": "https://www.econstor.eu/bitstream/10419/130166/1/856307327.pdf"
+        }
+      ],
+      "key": "kdh2017",
+      "raw_fetched_utc": "2026-12-03T17:21:07Z",
+      "raw_key": "kdh2016",
+      "raw_sha256": "6f30bef0a002e6ff232a0cb1bae7650846bee188782cefdf8685412565a9af7f",
+      "raw_source_url": "https://www.econstor.eu/bitstream/10419/130166/1/856307327.pdf",
+      "result_review": [
+        {
+          "change": "claim kdh-c4 added (p21, Section 5.3): returns before costs still positive in 2010-2015",
+          "finding": "L1F-3"
+        },
+        {
+          "change": "kdh-ens-k10-net-2010's refusal now gives its PR-2.3 reason (the build); the long-short Sharpe ratios' refusal recorded",
+          "finding": "L1F-17"
+        },
+        {
+          "change": "fetched_version: EconStor stamps each download; text_sha256 is the reproducible identity",
+          "finding": "L1F-21"
+        }
+      ],
+      "rqs": [
+        "RQ4",
+        "RQ8",
+        "RQ9"
+      ],
+      "screen": {
+        "S1": {
+          "excerpt": "Instead, we opt for a pragmatic approach and fix the tuning parameters based on the literature.",
+          "grade": "PASS",
+          "page": 11,
+          "reason": "rolling training (750 days) and out-of-sample trading sets; tuning parameters fixed from the literature, not optimised"
+        },
+        "S2": {
+          "excerpt": "From 1992 to 2015, daily one-day-ahead",
+          "grade": "PASS",
+          "page": 3,
+          "reason": "inputs are lagged returns; one-day-ahead target"
+        },
+        "S3": {
+          "excerpt": "the S&P 500, after elimination of survivor bias.",
+          "grade": "PASS",
+          "page": 3,
+          "reason": "month-end constituent lists remove survivor bias"
+        },
+        "S4": {
+          "grade": "PASS",
+          "reason": "every base learner, the ensemble and five portfolio sizes are reported, with a hyperparameter sensitivity analysis"
+        },
+        "S5": {
+          "excerpt": "results prior to and after incorporating transaction costs of 0.05 percent per share per halfturn",
+          "grade": "PASS",
+          "page": 15,
+          "reason": "returns reported before and after 0.05 percent per share per half-turn"
+        }
+      },
+      "screen_result": "PASS",
+      "statistics_not_mapped": [
+        {
+          "reason": "PR-2.3's Sharpe branch maps a Sharpe-ratio increment against a baseline Sharpe ratio S at the effect's horizon, the timing of one asset against holding it; a cross-sectional long-short portfolio of 20 positions drawn from about 500 stocks has no single-asset baseline S and its Sharpe ratio grows with breadth, so it has none of PR-2.3's forms: not mapped",
+          "statistic": "the k = 10 long-short portfolios' annualised Sharpe ratios (for example 0.51 after costs in 2001-2008: kdh-c2)"
+        }
+      ],
+      "text_sha256": "53255df176251c9a502a6e2e86a5ec380190135f73757892134788e8299c9d5c"
+    },
+    {
+      "author_group": [
+        "Kelly",
+        "Malamud",
+        "Zhou"
+      ],
+      "citation": "Kelly, B., Malamud, S. and Zhou, K. (2024). The Virtue of Complexity in Return Prediction. Journal of Finance 79(1):459-503.",
+      "claims": [
+        {
+          "excerpt": "Contrary to conventional wisdom, we theoretically prove that simple models severely understate return predictability compared to “complex” models in which the number of parameters exceeds the number of observations.",
+          "id": "kmz-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ7",
+          "text": "Theory: models with more parameters than observations (ridgeless) can beat simple ones in out-of-sample market timing."
+        },
+        {
+          "excerpt": "out-of-sample market timing Sharpe ratio improvements (relative to market buy-and-hold) reach roughly 0.47 per annum with t-statistics near 3.0. This is despite the fact that the out-of-sample predictive R2 is substantially negative for the vast majority of models",
+          "id": "kmz-c2",
+          "locator": "Section 1 (introduction)",
+          "page": 8,
+          "rq": "RQ7",
+          "text": "Empirics (CRSP 1926-2020, Goyal-Welch predictors): timing Sharpe gains near 0.47 a year with t near 3 while out-of-sample R2 is substantially negative for most models."
+        },
+        {
+          "excerpt": "A market timer can generate significant economic profits even when the predictive R2 is negative. The reason is that the R2 is heavily influenced by the variance of forecasts.",
+          "id": "kmz-c3",
+          "locator": "Section 1",
+          "page": 6,
+          "rq": "RQ7",
+          "text": "R2 is an incomplete measure of economic value: a timer can profit with negative R2, because R2 is dominated by the forecasts' variance."
+        },
+        {
+          "excerpt": "consider a one-year, five-year and ten-year year rolling training windows (T = 12, 60, or",
+          "id": "kmz-c4",
+          "locator": "Section 4",
+          "page": 41,
+          "rq": "RQ7",
+          "text": "Training windows of 12, 60 and 120 months."
+        }
+      ],
+      "effects": [
+        {
+          "classes": {
+            "1": null,
+            "10": 3,
+            "2": null,
+            "21": 2,
+            "3": null,
+            "42": 2,
+            "5": null,
+            "63": 3
+          },
+          "data": "CRSP market return and Goyal and Welch's predictors, 1926-2020; out of sample after each rolling training window",
+          "excerpt": "In Panel A, the out-of-sample R2 is 1% per month, with a Sharpe ratio of 0.46 with an information ratio of 0.31 versus the market.",
+          "headline": true,
+          "headline_reason": "the paper's 'Nonlinear' high-complexity model in its comparison table, at its main training window (T = 12)",
+          "horizon_label": "one month",
+          "horizon_sessions": 21,
+          "id": "kmz-nl-r2-m",
+          "kind_reason": "predictors of the market's return (Goyal and Welch's predictors through random features)",
+          "kinds": [
+            "market-wide"
+          ],
+          "locator": "Table 1, Panel A",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "an R2 against a zero forecast: PR-2.3 maps only an R2 against the historical mean"
+          },
+          "metric": "oos_r2_vs_zero",
+          "n_specs": "a grid of complexity c and shrinkage z, all reported (Figures 7 to 9), at three training windows",
+          "page": 50,
+          "period": [
+            1926,
+            2020
+          ],
+          "rq": "RQ4",
+          "table_cells": "Nonlinear z = 103 0.6% 0.47 4.5 0.31 2.9 0.26 2.5 1.2 2.5",
+          "table_page": 49,
+          "uncertainty": {
+            "type": "none reported for the R2"
+          },
+          "universe": "the US market (CRSP), its monthly return standardised by its rolling 12-month volatility",
+          "universe_type": "us_index",
+          "value": 0.006,
+          "value_text": "out-of-sample R2 of 0.6% a month (Table 1, Panel A: the 'Nonlinear' random-feature model, c = 1000, z = 10^3, training window T = 12; 0.5% and 0.3% at T = 60 and 120; the text gives '1% per month' for the same model), against a zero forecast on the volatility-standardised target"
+        },
+        {
+          "classes": {
+            "1": null,
+            "10": 3,
+            "2": null,
+            "21": 2,
+            "3": null,
+            "42": 2,
+            "5": null,
+            "63": 3
+          },
+          "data": "CRSP market return and Goyal and Welch's predictors, 1926-2020; out of sample after each rolling training window",
+          "excerpt": "In Panel A, the out-of-sample R2 is 1% per month, with a Sharpe ratio of 0.46 with an information ratio of 0.31 versus the market.",
+          "headline": false,
+          "headline_reason": "the economic statistic of the same specification as kmz-nl-r2-m",
+          "horizon_label": "one month",
+          "horizon_sessions": 21,
+          "id": "kmz-nl-ir-m",
+          "kind_reason": "predictors of the market's return (Goyal and Welch's predictors through random features)",
+          "kinds": [
+            "market-wide"
+          ],
+          "locator": "Table 1, Panel A",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "an information ratio from a time-series regression on the market: not one of PR-2.3's forms as reported; reading it as a Sharpe-ratio increment (DeltaS^2 = IR^2 for the market plus the timing strategy) is put to the orchestrator (the result review's L1F-10), so it is not mapped"
+          },
+          "metric": "information_ratio_vs_market",
+          "n_specs": "as kmz-nl-r2-m",
+          "page": 50,
+          "period": [
+            1926,
+            2020
+          ],
+          "rq": "RQ4",
+          "table_cells": "Nonlinear z = 103 0.6% 0.47 4.5 0.31 2.9 0.26 2.5 1.2 2.5",
+          "table_page": 49,
+          "uncertainty": {
+            "t": 2.9,
+            "type": "alpha t statistic"
+          },
+          "universe": "the US market (CRSP), its monthly return standardised by its rolling 12-month volatility",
+          "universe_type": "us_index",
+          "value": 0.31,
+          "value_text": "information ratio 0.31 a year (alpha t = 2.9) against the volatility-standardised market, from a time-series regression of the timing return on it; the strategy's own Sharpe ratio 0.47 (t = 4.5; the text says 0.46); both before transaction costs (Table 1, Panel A, T = 12)"
+        }
+      ],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "market-index timing out of sample (PR-5.1: indexes bear on E5 and PES): market-wide, class 2 at h 21 and 42 and class 3 at h 10 and 63. Its headline shrunk models' out-of-sample R2 is positive (Table 1, nonlinear z = 10^3: 0.6%, 0.5% and 0.3% a month at T = 12, 60 and 120); the ridgeless and lightly shrunk fits' is negative. That R2 is against a zero forecast on a volatility-standardised target (not mapped), its information ratio has no PR-2.3 form as reported, and its economic claims state no transaction costs (S5 FAIL). The line had recorded 'its R2 effects are negative ... not as an E5 effect'"
+      },
+      "evidence_grade": "peer-reviewed (JF); contested (Nagel 2025, fetched here as nagel2025); excerpts from the working paper",
+      "fetched_version": "NBER Working Paper 30217 (July 2022, revised October 2022)",
+      "identifiers": [
+        {
+          "first_author": "Kelly",
+          "role": "published version (not fetched: subscription)",
+          "title": "The Virtue of Complexity in Return Prediction",
+          "type": "doi",
+          "value": "10.1111/jofi.13298",
+          "year": 2024,
+          "year_basis": "published-print"
+        },
+        {
+          "first_author": "Kelly",
+          "role": "fetched version: NBER Working Paper 30217 (revised October 2022)",
+          "title": "The Virtue of Complexity in Return Prediction",
+          "type": "doi",
+          "value": "10.3386/w30217",
+          "year": 2022
+        }
+      ],
+      "key": "kmz2024",
+      "raw_fetched_utc": "2026-12-03T17:25:17Z",
+      "raw_key": "kmz2022",
+      "raw_sha256": "6b4d5ae7fb77e2900ee50a2e264873316e825d427ba8eb4454d1b3565be41e71",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w30217/w30217.pdf",
+      "result_review": [
+        {
+          "change": "eligibility corrected (bears_on_e5 true; the headline R2 is positive); effects kmz-nl-r2-m (R2 against zero: not mapped) and kmz-nl-ir-m (information ratio: no PR-2.3 form as reported; the reading DeltaS^2 = IR^2 is for the orchestrator) recorded; screened: S5 FAIL",
+          "finding": "L1F-10"
+        }
+      ],
+      "rqs": [
+        "RQ7",
+        "RQ4"
+      ],
+      "screen": {
+        "S1": {
+          "grade": "NOT GRADED",
+          "reason": "not graded: S5's FAIL decides the screen (result review L1F-10)"
+        },
+        "S2": {
+          "grade": "NOT GRADED",
+          "reason": "not graded: S5's FAIL decides the screen (result review L1F-10)"
+        },
+        "S3": {
+          "grade": "NOT GRADED",
+          "reason": "not graded: S5's FAIL decides the screen (result review L1F-10)"
+        },
+        "S4": {
+          "grade": "NOT GRADED",
+          "reason": "not graded: S5's FAIL decides the screen (result review L1F-10)"
+        },
+        "S5": {
+          "grade": "FAIL",
+          "reason": "the economic claims (the timing strategy's Sharpe ratio and its information ratio against the market) are made before transaction costs only: 'cost' occurs in the fetched text only as statistical cost; the R2 is a statistical claim, to which S5 does not apply"
+        }
+      },
+      "screen_result": "FAIL",
+      "text_sha256": "84f76de8fc2173edc5050e8e5c65f48896a26c125e7812e8a01670dfab4bc2f5"
+    },
+    {
+      "author_group": [
+        "Voelker",
+        "Kajić",
+        "Eliasmith"
+      ],
+      "citation": "Voelker, A. R., Kajić, I. and Eliasmith, C. (2019). Legendre Memory Units: Continuous-Time Representation in Recurrent Neural Networks. Advances in Neural Information Processing Systems 32 (NeurIPS 2019).",
+      "claims": [
+        {
+          "excerpt": "where m(t) ∈ Rd is a state-vector with d dimensions. The ideal state-space matrices, (A, B), are derived through the use of Padé [30] approximants [37]:",
+          "id": "lmu-c1",
+          "locator": "Section 2, equations (1) and (2)",
+          "page": 2,
+          "rq": "RQ1",
+          "text": "The memory approximates a delay of theta by d coupled ODEs whose (A, B) come from Padé approximants."
+        },
+        {
+          "excerpt": "Equation 2 and ZOH are used to initialize the weights of the memory cell (Ā, B̄). The time-scale θ is initialized based on prior knowledge of the task. We find that Ā, B̄, θ do not require training for these tasks since they can be appropriately initialized.",
+          "id": "lmu-c2",
+          "locator": "Section 3 (initialisation)",
+          "page": 3,
+          "rq": "RQ1",
+          "text": "The paper initialises (Abar, Bbar) from equation 2 with ZOH and theta from the task, and reports they need no training on its tasks."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "the model's seminal paper"
+      },
+      "evidence_grade": "peer-reviewed (NeurIPS)",
+      "fetched_version": "NeurIPS 2019 proceedings PDF (its bytes differ from the copy in papers/: papers_disposition.md)",
+      "identifiers": [
+        {
+          "role": "fetched: the NeurIPS proceedings PDF (no DOI or arXiv id exists for this paper)",
+          "type": "url",
+          "value": "https://proceedings.neurips.cc/paper_files/paper/2019/file/952285b9b7e7a1be5aa7849f32ffff05-Paper.pdf"
+        }
+      ],
+      "key": "lmu2019",
+      "raw_fetched_utc": "2026-12-03T17:49:51Z",
+      "raw_key": "lmu2019",
+      "raw_sha256": "a7e5fd5a6db60f0d94ec08d97c2ff23b2739210ef72d2379b2e8c0ffecd5b468",
+      "raw_source_url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/952285b9b7e7a1be5aa7849f32ffff05-Paper.pdf",
+      "rqs": [
+        "RQ1",
+        "RQ2"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "775386e8c7044bacce2574a1694cd2bcaf3d72ae7876935b0ea698c97e22050d"
+    },
+    {
+      "author_group": [
+        "Gu",
+        "Dao",
+        "Ermon",
+        "Rudra",
+        "Ré"
+      ],
+      "citation": "Gu, A., Dao, T., Ermon, S., Rudra, A. and Ré, C. (2020). HiPPO: Recurrent Memory with Optimal Polynomial Projections. NeurIPS 2020; arXiv 2008.07669.",
+      "claims": [
+        {
+          "excerpt": "of the recent Legendre Memory Unit (LMU) from first principles, and generalizes the ubiquitous gating",
+          "id": "hippo-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ1",
+          "text": "HiPPO derives the LMU's update from first principles (the translated Legendre measure, LegT, on the window [t - theta, t])."
+        },
+        {
+          "excerpt": "The translated Legendre (LegT) measures assign uniform weight to the most recent history [t − θ, t].",
+          "id": "hippo-c2",
+          "locator": "Section 2.3",
+          "page": 4,
+          "rq": "RQ1",
+          "text": "LegT weights the most recent window uniformly."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "LMU family (derivation)"
+      },
+      "evidence_grade": "peer-reviewed (NeurIPS 2020)",
+      "fetched_version": "arXiv 2008.07669v2",
+      "identifiers": [
+        {
+          "first_author": "Gu",
+          "role": "fetched version (v2)",
+          "title": "HiPPO: Recurrent Memory with Optimal Polynomial Projections",
+          "type": "arxiv",
+          "value": "2008.07669",
+          "year": 2020
+        }
+      ],
+      "key": "hippo2020",
+      "raw_fetched_utc": "2026-12-03T17:34:50Z",
+      "raw_key": "hippo2020",
+      "raw_sha256": "c207f881aa09c2b81e32bd7d882185b75b6e0cb206f45e2d10a15813aabd1827",
+      "raw_source_url": "https://arxiv.org/pdf/2008.07669",
+      "rqs": [
+        "RQ1",
+        "RQ2"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "58d3de2fc0ede9ac266826d2ab0d349863dbe2427b89a4662e27dc36eeced078"
+    },
+    {
+      "author_group": [
+        "Gu",
+        "Goel",
+        "Ré"
+      ],
+      "citation": "Gu, A., Goel, K. and Ré, C. (2022). Efficiently Modeling Long Sequences with Structured State Spaces. ICLR 2022; arXiv 2111.00396.",
+      "claims": [
+        {
+          "excerpt": "Unfortunately, the naive application of diagonalization does not work due to numerical issues.",
+          "id": "s4-c1",
+          "locator": "Section 3.1, Lemma 3.2",
+          "page": 5,
+          "rq": "RQ2",
+          "text": "Naive diagonalisation of the HiPPO matrix (S4's equation 2, the LegS matrix, not the LMU's LegT matrix) is numerically infeasible: its eigenvector matrix has entries exponentially large in the state size N (Lemma 3.2)."
+        },
+        {
+          "excerpt": "explicit diagonalization for the HiPPO matrix (2) and show it has entries exponentially large in the state size N , rendering the diagonalization numerically infeasible",
+          "id": "s4-c2",
+          "locator": "Section 3.1",
+          "page": 5,
+          "rq": "RQ2",
+          "text": "(continuation of s4-c1)"
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "numerics of HiPPO state matrices"
+      },
+      "evidence_grade": "peer-reviewed (ICLR 2022)",
+      "fetched_version": "arXiv 2111.00396 (latest version at fetch)",
+      "identifiers": [
+        {
+          "first_author": "Gu",
+          "role": "fetched version (latest at fetch)",
+          "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+          "type": "arxiv",
+          "value": "2111.00396",
+          "year": 2021
+        }
+      ],
+      "key": "s4_2022",
+      "raw_fetched_utc": "2026-12-03T17:34:55Z",
+      "raw_key": "s4_2021",
+      "raw_sha256": "872b4ef302312d04ef4d55610613c0e59da32c443a2e38552d7cebb7dc3636fa",
+      "raw_source_url": "https://arxiv.org/pdf/2111.00396",
+      "rqs": [
+        "RQ2",
+        "RQ1"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "cd82bfb9137e02730c79ef08d5edc82e22b128a2b54d1c81bd88a4b3c712c0fd"
+    },
+    {
+      "author_group": [
+        "Chilkuri",
+        "Eliasmith"
+      ],
+      "citation": "Chilkuri, N. and Eliasmith, C. (2021). Parallelizing Legendre Memory Unit Training. Proceedings of the 38th International Conference on Machine Learning (ICML 2021); arXiv 2102.11417.",
+      "claims": [
+        {
+          "excerpt": "Note that in our method the Ā and B̄ matrices are frozen during training, so the impulse response need only be computed once.",
+          "id": "plmu-c1",
+          "locator": "Section 3",
+          "page": 4,
+          "rq": "RQ1",
+          "text": "The memory (Abar, Bbar) is frozen during training; only the rest of the network is trained."
+        },
+        {
+          "excerpt": "LSTM NRU LMU HiPPO-LegS Our Model 89.86 95.38 97.15 98.3 98.49",
+          "id": "plmu-c2",
+          "locator": "Table 2",
+          "page": 6,
+          "rq": "RQ1",
+          "text": "Table 2 (psMNIST accuracy): LMU 97.15, HiPPO-LegS 98.3, the frozen-memory model 98.49 (first three rows quoted from Voelker et al. 2019)."
+        },
+        {
+          "excerpt": "LSTM LMU Hybrid Our Model 0.059 0.049 0.045 0.044",
+          "id": "plmu-c3",
+          "locator": "Table 3",
+          "page": 6,
+          "rq": "RQ1",
+          "text": "Table 3 (Mackey-Glass NRMSE): LSTM 0.059, LMU 0.049, hybrid 0.045, the frozen-memory model 0.044."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "LMU family"
+      },
+      "evidence_grade": "peer-reviewed (ICML 2021)",
+      "fetched_version": "arXiv 2102.11417v2",
+      "identifiers": [
+        {
+          "first_author": "Chilkuri",
+          "role": "fetched version (v2; byte-identical to the copy in papers/)",
+          "title": "Parallelizing Legendre Memory Unit Training",
+          "type": "arxiv",
+          "value": "2102.11417",
+          "year": 2021
+        }
+      ],
+      "key": "plmu2021",
+      "raw_fetched_utc": "2026-12-03T17:34:45Z",
+      "raw_key": "plmu2021",
+      "raw_sha256": "8ecc35a70c4e4a7e5f79c2025734943c3bc0735b8fd6256235165221ba6636a2",
+      "raw_source_url": "https://arxiv.org/pdf/2102.11417",
+      "rqs": [
+        "RQ1"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "c8c277e102dde4b1e1537c9b587801c15937f7e05725cc958032b8cb74bd98dd"
+    },
+    {
+      "author_group": [
+        "McLean",
+        "Pontiff"
+      ],
+      "citation": "McLean, R. D. and Pontiff, J. (2016). Does Academic Research Destroy Stock Return Predictability? Journal of Finance 71(1):5-32.",
+      "claims": [
+        {
+          "excerpt": "We study the out-of-sample and post-publication return predictability of 97 variables shown to predict cross-sectional stock returns. Portfolio returns are 26% lower out-of-sample and 58% lower post-publication.",
+          "id": "mp-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ9",
+          "text": "97 published cross-sectional predictors: long-short returns 26% lower out of sample and 58% lower after publication."
+        },
+        {
+          "excerpt": "The out-of-sample decline is an upper bound estimate of data mining effects. We estimate a 32% (58%–26%) lower return from publication-informed trading.",
+          "id": "mp-c2",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ9",
+          "text": "The out-of-sample decline bounds the data-mining effect from above; the rest of the decline is attributed to publication-informed trading."
+        },
+        {
+          "excerpt": "Post-publication declines are greater for predictors with higher in-sample returns",
+          "id": "mp-c3",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ9",
+          "text": "Decay is larger for predictors with larger in-sample returns."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "meta-evidence on decay of published cross-sectional predictors (portfolio spreads, not a mapped forecast statistic): bears on how literature effects are read, not an effect itself"
+      },
+      "evidence_grade": "peer-reviewed and replicated (the decay estimate is re-estimated by later replications, for example Jensen, Kelly and Pedersen)",
+      "fetched_version": "the published PDF (third-party copy)",
+      "identifiers": [
+        {
+          "first_author": "McLean",
+          "role": "published version; fetched from a third-party copy of the publisher's PDF (gwern.net), first page reads THE JOURNAL OF FINANCE VOL. LXXI, NO. 1",
+          "title": "Does Academic Research Destroy Stock Return Predictability?",
+          "type": "doi",
+          "value": "10.1111/jofi.12365",
+          "year": 2016
+        }
+      ],
+      "key": "mp2016",
+      "raw_fetched_utc": "2026-12-03T17:21:57Z",
+      "raw_key": "mp2016",
+      "raw_sha256": "dda200d819c3091d963228f3093415d75ed10b34e234601e6f5e24d9412b820b",
+      "raw_source_url": "https://www.gwern.net/doc/economics/2016-mclean.pdf",
+      "rqs": [
+        "RQ9"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "e672d2b261ae8dc549e27bb7dab9d7ad180b3d35d8f3766b0c3f7afad3da9c65"
+    },
+    {
+      "author_group": [
+        "Nagel"
+      ],
+      "citation": "Nagel, S. (2025). Seemingly Virtuous Complexity in Return Prediction. NBER Working Paper 34104.",
+      "claims": [
+        {
+          "excerpt": "However, when P >> T , the RFF-based forecast becomes a weighted average of the T training sample returns, with weights determined by the similarity between the predictor vectors in the training data and the current predictor vector.",
+          "id": "nagel-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ7",
+          "text": "When P >> T the RFF forecast is a similarity-weighted average of the T training returns; in short windows a recency-weighted average, that is momentum."
+        },
+        {
+          "excerpt": "The strong performance of the RFF-based strategy thus stems not from its ability to extract predictive signals from the training data, but from the fact that a volatility-timed momentum strategy happened to",
+          "id": "nagel-c2",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ7",
+          "text": "Because similarity falls with predictor volatility, the result is volatility-timed momentum; its success reflects the sample, not learning."
+        },
+        {
+          "excerpt": "artificial data in which returns exhibit reversals rather than momentum: the RFF approach still constructs the same volatility-timed momentum strategy, which then performs poorly.",
+          "id": "nagel-c3",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ7",
+          "text": "On artificial data with reversals the same method still builds volatility-timed momentum and performs poorly."
+        },
+        {
+          "excerpt": "In line with conventional wisdom, I find that the ridgeless regression using rolling training windows of T = 12 months and P = 12, 000 RFF fails to extract meaningful predictive information from the training data.",
+          "id": "nagel-c4",
+          "locator": "Section 1",
+          "page": 3,
+          "rq": "RQ7",
+          "text": "With T = 12 months and P = 12,000 RFF, ridgeless regression fails to extract predictive information from the training data."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "a critique of random-feature ridge return prediction (mechanism), not an effect"
+      },
+      "evidence_grade": "preprint (NBER working paper, not peer-reviewed: its own front matter says so)",
+      "fetched_version": "NBER Working Paper 34104 (August 2025)",
+      "identifiers": [
+        {
+          "first_author": "Nagel",
+          "role": "fetched version: NBER Working Paper 34104 (August 2025)",
+          "title": "Seemingly Virtuous Complexity in Return Prediction",
+          "type": "doi",
+          "value": "10.3386/w34104",
+          "year": 2025
+        }
+      ],
+      "key": "nagel2025",
+      "raw_fetched_utc": "2026-12-03T17:26:06Z",
+      "raw_key": "nagel2025",
+      "raw_sha256": "0254d3ca96b0083f1dede3723f614af28685c9b9ee08c307f4fc3c9d102bd4b2",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w34104/w34104.pdf",
+      "rqs": [
+        "RQ7"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "9e10e0742f562780a20de7c69fa1fe3fb23f5b709de6fdd8ba1b005a24ccb4c7"
+    },
+    {
+      "author_group": [
+        "Novy-Marx"
+      ],
+      "citation": "Novy-Marx, R. (2015). Backtesting Strategies Based on Multiple Signals. NBER Working Paper 21329.",
+      "claims": [
+        {
+          "excerpt": "“Highly significant” backtested performance is easy to generate by selecting stocks on the basis of combinations of randomly generated signals, which by construction have no true power.",
+          "id": "nm-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "Combining signals selected in sample makes highly significant backtests easy to obtain even from random signals."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "overfitting meta-evidence, not a forecast effect"
+      },
+      "evidence_grade": "preprint (NBER working paper)",
+      "fetched_version": "NBER Working Paper 21329 (2015)",
+      "identifiers": [
+        {
+          "first_author": "Novy-Marx",
+          "role": "fetched version: NBER Working Paper 21329",
+          "title": "Backtesting Strategies Based on Multiple Signals",
+          "type": "doi",
+          "value": "10.3386/w21329",
+          "year": 2015
+        }
+      ],
+      "key": "nm2015",
+      "raw_fetched_utc": "2026-12-03T17:34:59Z",
+      "raw_key": "nm2015",
+      "raw_sha256": "fddcf105603ca3383446cb6c3f15c8c9fc712e8582b1d34d17112e93d663ac07",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w21329/w21329.pdf",
+      "rqs": [
+        "RQ9"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "7f91987e89e02c4e785f7c02fa590c4985787ec210a6c50885b9094b182e35d7"
+    },
+    {
+      "author_group": [
+        "Novy-Marx",
+        "Velikov"
+      ],
+      "citation": "Novy-Marx, R. and Velikov, M. (2016). A Taxonomy of Anomalies and Their Trading Costs. Review of Financial Studies 29(1):104-147.",
+      "claims": [
+        {
+          "excerpt": "Most of the anomalies that we consider with one-sided monthly turnover lower than 50% continue to generate statistically significant net spreads, at least when designed to mitigate transaction costs. Few of the strategies with higher turnover do.",
+          "id": "nmv-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "Few anomalies with one-sided monthly turnover above 50% survive transaction costs."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "cost meta-evidence (S5), not a forecast effect"
+      },
+      "evidence_grade": "peer-reviewed (RFS); excerpts from the working paper",
+      "fetched_version": "NBER Working Paper 20721 (2014)",
+      "identifiers": [
+        {
+          "first_author": "Novy-Marx",
+          "role": "published version (not fetched: subscription)",
+          "title": "A Taxonomy of Anomalies and Their Trading Costs",
+          "type": "doi",
+          "value": "10.1093/rfs/hhv063",
+          "year": 2016,
+          "year_basis": "published-print"
+        },
+        {
+          "first_author": "Novy-Marx",
+          "role": "fetched version: NBER Working Paper 20721",
+          "title": "A Taxonomy of Anomalies and their Trading Costs",
+          "type": "doi",
+          "value": "10.3386/w20721",
+          "year": 2014
+        }
+      ],
+      "key": "nmv2016",
+      "raw_fetched_utc": "2026-12-03T17:26:16Z",
+      "raw_key": "nmv2014",
+      "raw_sha256": "694db41db44968d1b23892b04774610a7c1a8762bc35eefa8076cb304b5d5b5f",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w20721/w20721.pdf",
+      "rqs": [
+        "RQ9"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "ca8bbc7e20082656ad4025f4cfdc2ed245767ff768e862eacc84e2efe7c772ab"
+    },
+    {
+      "author_group": [
+        "Wang",
+        "Li",
+        "Xu"
+      ],
+      "citation": "Wang, Y., Li, Y. and Xu, Z. (2024). Stock Trend Prediction based on Wide & Deep Asymmetrical Bidirectional Legendre Memory Units. Data Intelligence 6(4):1014-1031.",
+      "claims": [
+        {
+          "excerpt": "Experimental results on the daily trading data set of the constituents of the CSI 300 index demonstrate that the proposed model outperforms several baseline models in medium and long-term trend prediction.",
+          "id": "wang-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ3",
+          "text": "The one LMU-on-equities study found: a bidirectional LMU in a wide-and-deep model on CSI 300 daily data, claimed to beat baselines on medium and long-term trend prediction."
+        },
+        {
+          "excerpt": "data from 2020 to 2022 for a total of three years. By rolling the time series, we use continuous 60 day data as input to the training set, and use the highest and lowest prices of the next 20 days as corresponding",
+          "id": "wang-c2",
+          "locator": "Section 3",
+          "page": 10,
+          "rq": "RQ3",
+          "text": "Three years of data (2020-2022); 60-day input windows; the labels are the highest and lowest prices of the next 20 days."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "equities (CSI 300 constituents), a held-out final 10% of dates: screened; its target (the next 20 days' high and low prices) is a price level with no PR-2.3 mapping"
+      },
+      "evidence_grade": "peer-reviewed",
+      "fetched_version": "the published PDF (SciEngine)",
+      "identifiers": [
+        {
+          "first_author": "Wang",
+          "role": "published version (diamond open access), fetched; Crossref's title double-escapes the ampersand",
+          "title": "Stock Trend Prediction based on Wide & Deep Asymmetrical Bidirectional Legendre Memory Units",
+          "type": "doi",
+          "value": "10.3724/2096-7004.di.2024.0017",
+          "year": 2024
+        }
+      ],
+      "key": "wang2024lmu",
+      "raw_fetched_utc": "2026-12-03T17:57:48Z",
+      "raw_key": "wang2024lmu",
+      "raw_sha256": "921cfb84a569c0ff109443ffbc13d2e20f24172d92b1b57b7a30d35e51a8e09a",
+      "raw_source_url": "https://www.sciengine.com/doi/pdf/D8A7AB98FB23411CAD9AC70CF3248EA6",
+      "rqs": [
+        "RQ3",
+        "RQ9"
+      ],
+      "screen": {
+        "S1": {
+          "excerpt": "In the experiment, we chose the best performing result, which means we chose the model parameter value that performed best in multiple random initializations.",
+          "grade": "FAIL",
+          "page": 10,
+          "reason": "the reported model is the best of several random initialisations, chosen on the test set"
+        },
+        "S2": {
+          "grade": "PASS",
+          "reason": "inputs are the previous 60 days' data and technical factors"
+        },
+        "S3": {
+          "grade": "UNCLEAR",
+          "reason": "'all constituent stocks' of the CSI 300; the membership date is not stated"
+        },
+        "S4": {
+          "grade": "UNCLEAR",
+          "reason": "number of initialisations and configurations tried not stated"
+        },
+        "S5": {
+          "grade": "NOT APPLICABLE",
+          "reason": "statistical claim"
+        }
+      },
+      "screen_result": "FAIL",
+      "text_sha256": "38644f6cb80f403dd647d3853dd6eddeebad293abff13d5a387d176950011d7c"
+    },
+    {
+      "author_group": [
+        "Ghosh",
+        "Neufeld",
+        "Sahoo"
+      ],
+      "citation": "Ghosh, P., Neufeld, A. and Sahoo, J. K. (2022). Forecasting directional movements of stock prices for intraday trading using LSTM and random forests. Finance Research Letters 46:102280; arXiv 2004.10178.",
+      "claims": [
+        {
+          "excerpt": "having corresponding daily returns of 0.41% and of 0.39% with respect to LSTM and random forests, respectively.",
+          "id": "gns-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ4",
+          "text": "S&P 500 constituents 1993-2018, intraday (open-to-close) direction; the single-feature benchmarks of fk2018 and kdh2017 earn 0.41% and 0.39% a day before costs over this longer sample."
+        },
+        {
+          "excerpt": "Our empirical results show that the multi-feature setting provides a daily return, prior to transaction costs, of 0.64% using LSTM networks, and 0.54% using random forests.",
+          "id": "gns-c2",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ4",
+          "text": "The multi-feature setting earns 0.64% a day (LSTM) and 0.54% (random forest) before transaction costs, S&P 500 constituents 1993-2018."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "equities (S&P 500 constituents), out-of-sample; the statistic reported is a portfolio return of the k = 10 extremes, which has no PR-2.3 mapping"
+      },
+      "evidence_grade": "peer-reviewed (Finance Research Letters); excerpts from the preprint",
+      "fetched_version": "arXiv 2004.10178 (latest version at fetch)",
+      "identifiers": [
+        {
+          "first_author": "Ghosh",
+          "role": "fetched version (latest at fetch)",
+          "title": "Forecasting directional movements of stock prices for intraday trading using LSTM and random forests",
+          "type": "arxiv",
+          "value": "2004.10178",
+          "year": 2020
+        }
+      ],
+      "key": "gns2022",
+      "raw_fetched_utc": "2026-12-03T17:58:59Z",
+      "raw_key": "gns2022",
+      "raw_sha256": "b4839dfb67d9f560f43c61d1cdc1466501357be0c89826c1598ad18ea0c647ee",
+      "raw_source_url": "https://arxiv.org/pdf/2004.10178",
+      "result_review": [
+        {
+          "change": "S1 PASS -> UNCLEAR (fn 4), S3 PASS -> UNCLEAR (p3), S4 UNCLEAR -> FAIL (fn 5), S5 FAIL -> PASS (p6, Table 3); screen still FAIL, on S4 and S1",
+          "finding": "L1F-7"
+        },
+        {
+          "change": "claim gns-c2 added (p1, Abstract): the 0.64% sentence, which gns-c1 does not hold",
+          "finding": "L1F-14"
+        }
+      ],
+      "rqs": [
+        "RQ4",
+        "RQ3"
+      ],
+      "screen": {
+        "S1": {
+          "excerpt": "Our empirical study from hyperparameter tuning suggests that forests with maximum depth of 10 give the highest accuracy.",
+          "grade": "UNCLEAR",
+          "page": 6,
+          "reason": "rolling study periods put the evaluation after estimation, but the hyperparameters were tuned on data the text does not name, by 'the highest accuracy', its reported metric (footnote 4)"
+        },
+        "S2": {
+          "grade": "PASS",
+          "reason": "returns up to the forecast day's open for an intraday (open-to-close) target"
+        },
+        "S3": {
+          "excerpt": "having complete historical data available at the end of each study period i.",
+          "grade": "UNCLEAR",
+          "page": 3,
+          "reason": "the stocks are the S&P 500 constituents of the last training day 'having complete historical data available at the end of each study period', which may drop stocks delisted inside the trading period; the grade given before cited the benchmark papers' design, not this rule"
+        },
+        "S4": {
+          "excerpt": "We tested several values for the amount of cells, as well as several LSTM architectures. They only marginally influence the empirical results.",
+          "grade": "FAIL",
+          "page": 6,
+          "reason": "several numbers of cells and several LSTM architectures were tested, uncounted (footnote 5): the protocol's S4 FAIL"
+        },
+        "S5": {
+          "excerpt": "Each long and short transaction are subjected to 0.05% slippage cost on each half-turn",
+          "grade": "PASS",
+          "page": 6,
+          "reason": "the economic results are reported after 0.05% slippage per half-turn (Table 3, 'after transaction cost'); the 0.64% headline is the before-cost figure, reported beside them (gns-c2)"
+        }
+      },
+      "screen_result": "FAIL",
+      "text_sha256": "07a92230dcb7fc048a67a53901d109013d1891b8f3e3f3241dec8cf29ea057ff"
+    },
+    {
+      "author_group": [
+        "Goyal",
+        "Welch"
+      ],
+      "citation": "Welch, I. and Goyal, A. (2008). A Comprehensive Look at The Empirical Performance of Equity Premium Prediction. Review of Financial Studies 21(4):1455-1508.",
+      "claims": [
+        {
+          "excerpt": "Our paper explores the *out-of-sample* performance of these variables, and finds that not a single one would have helped a real-world investor outpredicting the then-prevailing historical equity premium mean. Most would have outright hurt.",
+          "id": "wg-c1",
+          "locator": "Abstract (2004 working paper)",
+          "page": 2,
+          "rq": "RQ4",
+          "text": "Out of sample, none of the popular equity-premium predictors would have helped an investor beat the prevailing historical mean; most would have hurt."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "market-wide (index) predictability out of sample (PR-5.1: indexes bear on E5 and PES). Its per-predictor monthly effects (the working paper's Table 1 gives each predictor's and the prevailing mean's out-of-sample RMSE, hence the out-of-sample R2 against the historical mean) are not extracted yet and it is NOT SCREENED: both are part 2's. The line had recorded bears_on_e5 false: 'no per-predictor effect extracted (budget)'"
+      },
+      "evidence_grade": "peer-reviewed and replicated (RFS; updated by Goyal, Welch and Zafirov, RFS 2024, 10.1093/rfs/hhae044, not fetched)",
+      "fetched_version": "NBER Working Paper 10483 (2004); the published article's tables and author order differ",
+      "identifiers": [
+        {
+          "first_author": "Welch",
+          "role": "published version (not fetched: subscription)",
+          "title": "A Comprehensive Look at The Empirical Performance of Equity Premium Prediction",
+          "type": "doi",
+          "value": "10.1093/rfs/hhm014",
+          "year": 2008,
+          "year_basis": "published-print"
+        },
+        {
+          "first_author": "Goval",
+          "role": "fetched version: NBER Working Paper 10483 (2004); Crossref and the PDF's cover both misspell the first author Goyal as 'Goval', and the working paper lists Goyal first",
+          "title": "A Comprehensive Look at the Empirical Performance of Equity Premium Prediction",
+          "type": "doi",
+          "value": "10.3386/w10483",
+          "year": 2004
+        }
+      ],
+      "key": "wg2008",
+      "raw_fetched_utc": "2026-12-03T17:09:44Z",
+      "raw_key": "wg2004",
+      "raw_sha256": "d35077872f900671804c487431057a2aeb13bb71996811c1a66d4c2d13a22cd8",
+      "raw_source_url": "https://www.nber.org/system/files/working_papers/w10483/w10483.pdf",
+      "result_review": [
+        {
+          "change": "eligibility: bears_on_e5 true (PR-5.1 admits index effects); extraction and screen left to part 2",
+          "finding": "L1C-2"
+        }
+      ],
+      "rqs": [
+        "RQ4"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "1dd2780eb7b7a5a0ca92097f914d1b027d6a613eac9206c402ae24546c02b2c8"
+    },
+    {
+      "author_group": [
+        "Tsiakas"
+      ],
+      "citation": "Tsiakas, I. (2004). Analysis of the Predictive Ability of Information Accumulated over Nights, Weekends, and Holidays. Econometric Society 2004 Australasian Meetings, paper 208 (preliminary and incomplete).",
+      "claims": [
+        {
+          "excerpt": "conclude that the information accumulated over weekends and especially holidays is a predictor of subsequent daily volatility.",
+          "id": "tsiakas-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ6",
+          "text": "On global equity indices, information accumulated over weekends and especially holidays predicts the next day's volatility (a stochastic-volatility model in which daily volatility runs open to close)."
+        },
+        {
+          "excerpt": "in which the conditional daily volatility is measured in calendar time from open-to-close of the market, and depends on lagged close-to-open returns.",
+          "id": "tsiakas-c2",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ6",
+          "text": "Its model measures conditional daily volatility in calendar time from the open to the close and conditions it on the preceding close-to-open return."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "volatility of equity indices around non-trading periods (the clock question), not a return effect"
+      },
+      "evidence_grade": "preprint (conference paper)",
+      "fetched_version": "conference paper, marked preliminary and incomplete by its author",
+      "identifiers": [
+        {
+          "role": "fetched version: conference paper (RePEc ecm:ausm04:208); no DOI",
+          "type": "url",
+          "value": "http://repec.org/esAUSM04/up.6497.1077824066.pdf"
+        }
+      ],
+      "key": "tsiakas2004",
+      "raw_fetched_utc": "2026-12-03T17:48:58Z",
+      "raw_key": "tsiakas2004",
+      "raw_sha256": "5191c6aba17fda79de02342be96b32daf6f385bede46e7a69a08e002f7cc84ef",
+      "raw_source_url": "http://repec.org/esAUSM04/up.6497.1077824066.pdf",
+      "rqs": [
+        "RQ6",
+        "RQ5"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "28eec1c1fcefa00c2e06bbd5843905ba29a91cf7aeaf06aa0398219f69fcfca3"
+    },
+    {
+      "author_group": [
+        "Hastie",
+        "Montanari",
+        "Rosset",
+        "Tibshirani"
+      ],
+      "citation": "Hastie, T., Montanari, A., Rosset, S. and Tibshirani, R. J. (2022). Surprises in High-Dimensional Ridgeless Least Squares Interpolation. Annals of Statistics 50(2); arXiv 1903.08560.",
+      "claims": [
+        {
+          "excerpt": "Interestingly, the asymptotic risk diverges as we approach the interpolation boundary (as γ → 1).",
+          "id": "hmrt-c1",
+          "locator": "Section 2 (main results)",
+          "page": 4,
+          "rq": "RQ7",
+          "text": "Min-norm least squares: the risk diverges as the ratio of features to rows approaches 1 (the interpolation boundary). In the study's fold 0 the capped RFF readout (P = T) sits at it; the linear readout's 242 columns against 189 rows at d 16 (ratio 1.28) lie above it, where the risk has both bias and variance (hmrt-c2)."
+        },
+        {
+          "excerpt": "In contrast, in the overparametrized regime (γ > 1), the risk is composed of both bias and variance",
+          "id": "hmrt-c2",
+          "locator": "Section 2 (main results)",
+          "page": 4,
+          "rq": "RQ7",
+          "text": "Above the interpolation boundary (gamma > 1, more features than rows) the risk has both bias and variance."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "theory of the readout's estimation variance near P = T (E6)"
+      },
+      "evidence_grade": "peer-reviewed (Annals of Statistics)",
+      "fetched_version": "arXiv 1903.08560 (latest version at fetch)",
+      "identifiers": [
+        {
+          "first_author": "Hastie",
+          "role": "fetched version (latest at fetch)",
+          "title": "Surprises in High-Dimensional Ridgeless Least Squares Interpolation",
+          "type": "arxiv",
+          "value": "1903.08560",
+          "year": 2019
+        }
+      ],
+      "key": "hmrt2022",
+      "raw_fetched_utc": "2026-12-03T17:50:10Z",
+      "raw_key": "hmrt2022",
+      "raw_sha256": "b671592188609aae4a4b99bfeb6505dcd8fadffb8916126a71570e2d0b658814",
+      "raw_source_url": "https://arxiv.org/pdf/1903.08560",
+      "result_review": [
+        {
+          "change": "claim hmrt-c2 added (p4, Section 2); hmrt-c1's text no longer places the linear readout (242 columns, 189 rows) below the boundary",
+          "finding": "L1F-11"
+        }
+      ],
+      "rqs": [
+        "RQ7"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "fb071082ccda8b1b2858034507c9e7f89cc89298bc60e9f14e674848aecef99a"
+    },
+    {
+      "author_group": [
+        "Lukoševičius",
+        "Jaeger"
+      ],
+      "citation": "Lukoševičius, M. and Jaeger, H. (2009). Reservoir computing approaches to recurrent neural network training. Computer Science Review 3(3):127-149.",
+      "claims": [
+        {
+          "excerpt": "network (RNN) training, where an RNN (the reservoir ) is generated randomly and only a readout is trained.",
+          "id": "rc-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ7",
+          "text": "Reservoir computing: a randomly generated RNN, only the readout trained (by linear regression) -- the class of a fixed memory with a closed-form readout."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "fixed-feature temporal models (Juniper's class)"
+      },
+      "evidence_grade": "peer-reviewed (review article)",
+      "fetched_version": "author-hosted preprint of the review",
+      "identifiers": [
+        {
+          "first_author": "Lukoševičius",
+          "role": "published version; Crossref checked by the verify script",
+          "title": "Reservoir computing approaches to recurrent neural network training",
+          "type": "doi",
+          "value": "10.1016/j.cosrev.2009.03.005",
+          "year": 2009
+        },
+        {
+          "role": "fetched: author-group-hosted copy (byte-identical to the copy in papers/)",
+          "type": "url",
+          "value": "https://www.ai.rug.nl/minds/uploads/2261_LukoseviciusJaeger09.pdf"
+        }
+      ],
+      "key": "rc2009",
+      "raw_fetched_utc": "2026-12-03T17:51:24Z",
+      "raw_key": "rc2009",
+      "raw_sha256": "2d09f2f7ae66161d45c3ef353f5accf6a7a3f06d4ae7412860c089c922cb00b3",
+      "raw_source_url": "https://www.ai.rug.nl/minds/uploads/2261_LukoseviciusJaeger09.pdf",
+      "rqs": [
+        "RQ7"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "5dc34c6d63747ff4729c6bdab3087c0c5aa1e9f3f69b78715da37daaba8acaaa"
+    },
+    {
+      "author_group": [
+        "Brini"
+      ],
+      "citation": "Brini, A. et al. (2026). Forecasting Realized Volatility with Time Series Foundation Models: A Comparison with Econometric Benchmarks. arXiv 2607.05291 (v2).",
+      "claims": [
+        {
+          "excerpt": "We forecast the realized volatility of 50 assets in equities, currencies and futures from the VOLARE dataset one, five and 22 days ahead, and compare the forecasts with pairwise and multi-model tests. The foundation models do not outperform the econometric benchmarks as a class.",
+          "id": "brini-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ8",
+          "text": "Nine zero-shot TSFMs against eight econometric models (HAR family) on realized volatility of 50 assets at 1, 5 and 22 days: the TSFMs do not beat the benchmarks as a class."
+        },
+        {
+          "excerpt": "Only Tiny Time Mixers (TTM), the smallest of them, has a lower average QLIKE loss than the logarithmic HAR (Log-HAR) at every tested horizon, by a narrow margin.",
+          "id": "brini-c2",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ5",
+          "text": "Only the smallest TSFM (TTM) has a lower average QLIKE than Log-HAR at every horizon, narrowly; the Model Confidence Set usually holds both."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "volatility (U3) and time-series foundation models (RQ8); not screened for E5"
+      },
+      "evidence_grade": "preprint",
+      "fetched_version": "arXiv 2607.05291v2",
+      "identifiers": [
+        {
+          "first_author": "Brini",
+          "role": "fetched version (v2)",
+          "title": "Forecasting Realized Volatility with Time Series Foundation Models: A Comparison with Econometric Benchmarks",
+          "type": "arxiv",
+          "value": "2607.05291",
+          "year": 2026
+        }
+      ],
+      "key": "brini2026",
+      "raw_fetched_utc": "2026-12-03T17:46:19Z",
+      "raw_key": "brini2026",
+      "raw_sha256": "b43611809d8d164525632b8081045b4f2ad6627dc16f5c05d419d098e9a22f49",
+      "raw_source_url": "https://arxiv.org/pdf/2607.05291",
+      "rqs": [
+        "RQ8",
+        "RQ5"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "38358fd72116872643a86c0053b61c8d86c874a3f8142e7dd505498f8e63c120"
+    },
+    {
+      "author_group": [
+        "Makridakis",
+        "Spiliotis",
+        "Hollyman",
+        "Petropoulos",
+        "Swanson",
+        "Gaba"
+      ],
+      "citation": "Makridakis, S., Spiliotis, E., Hollyman, R., Petropoulos, F., Swanson, N. and Gaba, A. (2023). The M6 forecasting competition: Bridging the gap between forecasting and investment decisions. arXiv 2310.13357 (preprint submitted to the International Journal of Forecasting).",
+      "claims": [
+        {
+          "excerpt": "the M6 competition investigated forecasting accuracy and investment performance on a universe of 100 publicly traded assets. The competition employed live evaluation on real data across multiple periods, a cross-sectional setting where participants predicted asset performance relative to that of other assets",
+          "id": "m6-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ8",
+          "text": "100 assets, live evaluation, cross-sectional relative-performance forecasts and investment decisions."
+        },
+        {
+          "excerpt": "In our data, we found no clear connection between the two.",
+          "id": "m6-c2",
+          "locator": "Section 1",
+          "page": 4,
+          "rq": "RQ8",
+          "text": "No clear connection between forecast accuracy and investment performance; 23% of the top teams beat the forecasting benchmark."
+        },
+        {
+          "excerpt": "only 3 teams outperformed the benchmark’s forecasts in all 12 months of the competition",
+          "id": "m6-c3",
+          "locator": "Section 4",
+          "page": 16,
+          "rq": "RQ8",
+          "text": "Only 3 teams beat the benchmark's forecasts in all 12 months."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "equities and ETFs, live evaluation, but its metric (RPS of quintile ranks, information ratio) has no PR-2.3 mapping: catalogued, not an E5 or PES effect"
+      },
+      "evidence_grade": "competition report (preprint version)",
+      "fetched_version": "arXiv 2310.13357 (dated 23 October 2023)",
+      "identifiers": [
+        {
+          "first_author": "Makridakis",
+          "role": "fetched version (latest at fetch)",
+          "title": "The M6 forecasting competition: Bridging the gap between forecasting and investment decisions",
+          "type": "arxiv",
+          "value": "2310.13357",
+          "year": 2023
+        }
+      ],
+      "key": "m6_2023",
+      "raw_fetched_utc": "2026-12-03T17:51:11Z",
+      "raw_key": "m6_2023",
+      "raw_sha256": "13c92bb86033c174ccaae2a9aecf1aae1f657a2ed6d19502448d9393e01a41fc",
+      "raw_source_url": "https://arxiv.org/pdf/2310.13357",
+      "rqs": [
+        "RQ8",
+        "RQ4"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "e4f727d9b45378626838640dd9756b8c274a419af841d62f24bf9b9d7b4195ba"
+    },
+    {
+      "author_group": [
+        "Zeng",
+        "Chen",
+        "Zhang",
+        "Xu"
+      ],
+      "citation": "Zeng, A., Chen, M., Zhang, L. and Xu, Q. (2023). Are Transformers Effective for Time Series Forecasting? AAAI 2023; arXiv 2205.13504.",
+      "claims": [
+        {
+          "excerpt": "LTSF-Linear outperforms existing complex Transformerbased models in all cases, and often by a large margin (20% ∼ 50%).",
+          "id": "zeng-c1",
+          "locator": "Section 1",
+          "page": 2,
+          "rq": "RQ8",
+          "text": "One-layer linear models beat Transformer forecasters on nine long-horizon benchmarks, often by 20-50%."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "no equity data (its financial series is an exchange-rate set): RQ8 only"
+      },
+      "evidence_grade": "peer-reviewed (AAAI 2023)",
+      "fetched_version": "arXiv 2205.13504 (latest version at fetch)",
+      "identifiers": [
+        {
+          "first_author": "Zeng",
+          "role": "fetched version (latest at fetch)",
+          "title": "Are Transformers Effective for Time Series Forecasting?",
+          "type": "arxiv",
+          "value": "2205.13504",
+          "year": 2022
+        }
+      ],
+      "key": "zeng2023",
+      "raw_fetched_utc": "2026-12-03T17:51:15Z",
+      "raw_key": "zeng2023",
+      "raw_sha256": "97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b",
+      "raw_source_url": "https://arxiv.org/pdf/2205.13504",
+      "rqs": [
+        "RQ8"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "96533a1f9995e42685b0f41b82264b17738ba94e46d19ee631ea2844e67ab8eb"
+    },
+    {
+      "author_group": [
+        "Kong",
+        "Lee",
+        "Hwang",
+        "Lopez-Lira",
+        "Levy"
+      ],
+      "citation": "Kong, Y., Lee, H., Hwang, Y., Lopez-Lira, A., Levy, B. et al. (2026). Evaluating LLMs in Finance Requires Explicit Bias Consideration. arXiv 2602.14233.",
+      "claims": [
+        {
+          "excerpt": "Among the 164 main conference papers we reviewed from 2023 to 2025 (Figure 2)1 , only 26.8% acknowledge look-ahead bias, and survivorship bias appears in just 1.2% of studies.",
+          "id": "kong-c1",
+          "locator": "Section 1",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "Of 164 main-conference finance-LLM papers (2023-2025), 26.8% acknowledge look-ahead bias and 1.2% survivorship bias."
+        },
+        {
+          "excerpt": "Survivorship bias occurs when the evaluation universe silently drops firms that merge, delist, or fail.",
+          "id": "kong-c2",
+          "locator": "Section 1",
+          "page": 2,
+          "rq": "RQ9",
+          "text": "Survivorship bias defined: the evaluation universe silently drops firms that merge, delist or fail."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "meta-evidence on the prevalence of look-ahead and survivorship bias (RQ9's defect classes), not an effect"
+      },
+      "evidence_grade": "preprint (a structured review of 164 conference papers)",
+      "fetched_version": "arXiv 2602.14233 (latest version at fetch)",
+      "identifiers": [
+        {
+          "first_author": "Kong",
+          "role": "fetched version (latest at fetch)",
+          "title": "Evaluating LLMs in Finance Requires Explicit Bias Consideration",
+          "type": "arxiv",
+          "value": "2602.14233",
+          "year": 2026
+        }
+      ],
+      "key": "kong2026bias",
+      "raw_fetched_utc": "2026-12-03T17:34:43Z",
+      "raw_key": "kong2026bias",
+      "raw_sha256": "3160af596a2706bbfd070a684bc60f6aaf2c7f105922e59e8ca363058fbd24b1",
+      "raw_source_url": "https://arxiv.org/pdf/2602.14233",
+      "rqs": [
+        "RQ9"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "ec0d04b60ada4e7fc64e092ea7abf472edf0f844388217d9658f0db5cd7477be"
+    },
+    {
+      "author_group": [
+        "Che",
+        "Purushotham",
+        "Cho",
+        "Sontag",
+        "Liu"
+      ],
+      "citation": "Che, Z., Purushotham, S., Cho, K., Sontag, D. and Liu, Y. (2018). Recurrent Neural Networks for Multivariate Time Series with Missing Values. Scientific Reports 8:6085; arXiv 1606.01865.",
+      "claims": [
+        {
+          "excerpt": "classification tasks on real-world clinical datasets (MIMIC-III, PhysioNet) and synthetic datasets demonstrate that our models achieve state-of-the-art performance",
+          "id": "grud-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ6",
+          "text": "GRU-D (decay on missingness and gaps) is evaluated on clinical classification tasks and synthetic data, not market data."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "irregular-sampling model class (seed corpus); no equity evaluation"
+      },
+      "evidence_grade": "peer-reviewed (Scientific Reports)",
+      "fetched_version": "arXiv 1606.01865v2",
+      "identifiers": [
+        {
+          "first_author": "Che",
+          "role": "fetched version (v2; byte-identical to the copy in papers/)",
+          "title": "Recurrent Neural Networks for Multivariate Time Series with Missing Values",
+          "type": "arxiv",
+          "value": "1606.01865",
+          "year": 2016
+        }
+      ],
+      "key": "grud2018",
+      "raw_fetched_utc": "2026-12-03T17:49:38Z",
+      "raw_key": "grud2018",
+      "raw_sha256": "cc2bb89fde8ee3d96a26dc26559268d77766aaa837b029cc6b32f95b74ee91fb",
+      "raw_source_url": "https://arxiv.org/pdf/1606.01865",
+      "rqs": [
+        "RQ6"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "8c8b7a960786f27195e4b0cb5e21be751ed1c7c2508c8932ee6d5862de83fb01"
+    },
+    {
+      "author_group": [
+        "Mei",
+        "Eisner"
+      ],
+      "citation": "Mei, H. and Eisner, J. (2017). The Neural Hawkes Process: A Neurally Self-Modulating Multivariate Point Process. NeurIPS 2017; arXiv 1612.09328.",
+      "claims": [
+        {
+          "excerpt": "The Financial Transaction dataset contains long streams of high frequency stock transactions for a single stock, with the two event types “buy” and “sell.”",
+          "id": "hawkes-c1",
+          "locator": "Section 6",
+          "page": 9,
+          "rq": "RQ6",
+          "text": "Its only financial data are high-frequency buy and sell events of one stock (event types, not returns)."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "event-stream model (seed corpus); its financial data are intraday buy/sell events, not returns"
+      },
+      "evidence_grade": "peer-reviewed (NeurIPS 2017)",
+      "fetched_version": "arXiv 1612.09328v3",
+      "identifiers": [
+        {
+          "first_author": "Mei",
+          "role": "fetched version (v3; byte-identical to the copy in papers/)",
+          "title": "The Neural Hawkes Process: A Neurally Self-Modulating Multivariate Point Process",
+          "type": "arxiv",
+          "value": "1612.09328",
+          "year": 2016
+        }
+      ],
+      "key": "hawkes2017",
+      "raw_fetched_utc": "2026-12-03T17:49:52Z",
+      "raw_key": "hawkes2017",
+      "raw_sha256": "b9afa5898a37ad3a291c25b3da377ea31c6c038f154adac701e73c532d8891a9",
+      "raw_source_url": "https://arxiv.org/pdf/1612.09328",
+      "rqs": [
+        "RQ6"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "1aaa461714ff01b81dbe8864fdf99716c2fd52c63affa447844c4d1e52011062"
+    },
+    {
+      "author_group": [
+        "Rubanova",
+        "Chen",
+        "Duvenaud"
+      ],
+      "citation": "Rubanova, Y., Chen, R. T. Q. and Duvenaud, D. (2019). Latent ODEs for Irregularly-Sampled Time Series. NeurIPS 2019; arXiv 1907.03907.",
+      "claims": [
+        {
+          "excerpt": "features of different patients from the Physionet dataset.",
+          "id": "latentode-c1",
+          "locator": "Figure 1 caption",
+          "page": 4,
+          "rq": "RQ6",
+          "text": "ODE-RNN and latent ODE models are illustrated and evaluated on clinical PhysioNet series (and other non-market data)."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "irregular-sampling model class (seed corpus); no equity evaluation"
+      },
+      "evidence_grade": "peer-reviewed (NeurIPS 2019)",
+      "fetched_version": "arXiv 1907.03907v1",
+      "identifiers": [
+        {
+          "first_author": "Rubanova",
+          "role": "fetched version (v1)",
+          "title": "Latent ODEs for Irregularly-Sampled Time Series",
+          "type": "arxiv",
+          "value": "1907.03907",
+          "year": 2019
+        }
+      ],
+      "key": "latentode2019",
+      "raw_fetched_utc": "2026-12-03T17:49:41Z",
+      "raw_key": "latentode2019",
+      "raw_sha256": "b8405e684da02cade38248aa3d0351c5d7aa5817d7dde453be1448c1abfc79aa",
+      "raw_source_url": "https://arxiv.org/pdf/1907.03907",
+      "rqs": [
+        "RQ6"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "fe12819c901922949b960b5b74c4bc48b3ae87493e1674c16c52a09533b4a841"
+    },
+    {
+      "author_group": [
+        "Shukla",
+        "Marlin"
+      ],
+      "citation": "Shukla, S. N. and Marlin, B. M. (2021). Multi-Time Attention Networks for Irregularly Sampled Time Series. ICLR 2021; arXiv 2101.10318.",
+      "claims": [
+        {
+          "excerpt": "three real-world data sets (Physionet Challenge 2012, MIMIC-III, and a Human Activity dataset).",
+          "id": "mtan-c1",
+          "locator": "Section 4",
+          "page": 7,
+          "rq": "RQ6",
+          "text": "mTAN is evaluated on PhysioNet 2012, MIMIC-III and a human-activity set."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "irregular-sampling model class (seed corpus); no equity evaluation"
+      },
+      "evidence_grade": "peer-reviewed (ICLR 2021)",
+      "fetched_version": "arXiv 2101.10318v2",
+      "identifiers": [
+        {
+          "first_author": "Shukla",
+          "role": "fetched version (v2; byte-identical to the copy in papers/)",
+          "title": "Multi-Time Attention Networks for Irregularly Sampled Time Series",
+          "type": "arxiv",
+          "value": "2101.10318",
+          "year": 2021
+        }
+      ],
+      "key": "mtan2021",
+      "raw_fetched_utc": "2026-12-03T17:49:44Z",
+      "raw_key": "mtan2021",
+      "raw_sha256": "b0a4ca9b9724df3a7857e956c52d7b972cfd34099d1e420b9cf12ee631a6a49a",
+      "raw_source_url": "https://arxiv.org/pdf/2101.10318",
+      "rqs": [
+        "RQ6"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "bad65c1443dc367212b4b880d449900788ab39f3026ccb9b46d5d6d1307706f7"
+    },
+    {
+      "author_group": [
+        "Horn",
+        "Moor",
+        "Bock",
+        "Rieck",
+        "Borgwardt"
+      ],
+      "citation": "Horn, M., Moor, M., Bock, C., Rieck, B. and Borgwardt, K. (2020). Set Functions for Time Series. ICML 2020; arXiv 1909.12064.",
+      "claims": [
+        {
+          "excerpt": "MIMIC-III Mortality Prediction MIMIC-III (Johnson et al., 2016) is a widely-used, freely-accessible dataset",
+          "id": "seft-c1",
+          "locator": "Section 4",
+          "page": 6,
+          "rq": "RQ6",
+          "text": "SeFT is evaluated on clinical mortality and sepsis tasks."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "irregular-sampling model class (seed corpus); no equity evaluation"
+      },
+      "evidence_grade": "peer-reviewed (ICML 2020)",
+      "fetched_version": "arXiv 1909.12064v3",
+      "identifiers": [
+        {
+          "first_author": "Horn",
+          "role": "fetched version (v3; byte-identical to the copy in papers/)",
+          "title": "Set Functions for Time Series",
+          "type": "arxiv",
+          "value": "1909.12064",
+          "year": 2019
+        }
+      ],
+      "key": "seft2020",
+      "raw_fetched_utc": "2026-12-03T17:49:46Z",
+      "raw_key": "seft2020",
+      "raw_sha256": "b0e9ac77ee5afda9bd95c252d1c9f7e7fe24e2817c495cb7e4e9588a958a97f8",
+      "raw_source_url": "https://arxiv.org/pdf/1909.12064",
+      "rqs": [
+        "RQ6"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "9343ac3104c3064e225692867272b3b05cfc1df3b219fed97e6a0f41d9dd3e46"
+    },
+    {
+      "author_group": [
+        "Mai"
+      ],
+      "citation": "Mai, D. (2024). StockGPT: A GenAI Model for Stock Prediction and Trading. arXiv 2404.05101 (v3).",
+      "claims": [
+        {
+          "excerpt": "this daily rebalanced long-short portfolio earns an average annualized returns of 119% from 2001 to 2023, achieving a Sharpe ratio of 6.5.",
+          "id": "stockgpt-c1",
+          "locator": "Section 1",
+          "page": 4,
+          "rq": "RQ4",
+          "text": "Before costs, a daily-rebalanced long-short portfolio earns 119% a year (Sharpe 6.5), 2001-2023."
+        }
+      ],
+      "effects": [
+        {
+          "classes": {
+            "1": 1,
+            "10": null,
+            "2": 1,
+            "21": null,
+            "3": 2,
+            "42": null,
+            "5": null,
+            "63": null
+          },
+          "data": "CRSP daily returns",
+          "excerpt": "Moreover, the average cross-sectional R2 is 1.2% equivalent to a 11% cross-sectional correlation between return predictions and actual returns.",
+          "headline": true,
+          "headline_reason": "the paper's daily Fama-MacBeth test",
+          "horizon_label": "next day",
+          "horizon_sessions": 1,
+          "id": "stockgpt-fm-d",
+          "kind_reason": "inputs are each stock's own past daily returns (own-ticker); the statistic averages per-date cross-sectional regressions that rank stocks against one another (cross-sectional), as fk2018's kinds are given",
+          "kinds": [
+            "own-ticker",
+            "cross-sectional"
+          ],
+          "locator": "Section 4, Table 2",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "a mean of per-date cross-sectional R2 (the mean of IC^2): PR-2.3 maps (mean IC)^2, never the mean of IC^2"
+          },
+          "metric": "mean_cs_r2",
+          "n_specs": "not stated",
+          "page": 10,
+          "period": [
+            2001,
+            2023
+          ],
+          "rq": "RQ4",
+          "uncertainty": {
+            "type": "t statistics above 10 on the Fama-MacBeth slope (another statistic)"
+          },
+          "universe": "CRSP common stocks, NYSE/AMEX/NASDAQ",
+          "universe_type": "us_all_stocks",
+          "value": 0.012,
+          "value_text": "average daily cross-sectional adjusted R2 of 1.2% (the mean of per-day adjusted R2, in effect of IC^2: the adjustment is immaterial at 3,000 to 4,000 stocks a day), described as an 11% correlation"
+        },
+        {
+          "classes": {
+            "1": null,
+            "10": 2,
+            "2": null,
+            "21": 1,
+            "3": null,
+            "42": 1,
+            "5": null,
+            "63": 2
+          },
+          "data": "as above",
+          "excerpt": "Moreover, the average cross-sectional R2 is 0.55% equivalent to a 7.4% crosssectional correlation between return predictions and actual returns.",
+          "headline": true,
+          "headline_reason": "the paper's monthly Fama-MacBeth test",
+          "horizon_label": "one month (20-day forecasts against monthly returns)",
+          "horizon_sessions": 21,
+          "id": "stockgpt-fm-20d",
+          "kind_reason": "inputs are each stock's own past daily returns (own-ticker); the statistic averages per-date cross-sectional regressions that rank stocks against one another (cross-sectional), as fk2018's kinds are given",
+          "kinds": [
+            "own-ticker",
+            "cross-sectional"
+          ],
+          "locator": "Section 5, Table 5",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "a mean of per-date cross-sectional R2 (the mean of IC^2): PR-2.3 maps (mean IC)^2, never the mean of IC^2"
+          },
+          "metric": "mean_cs_r2",
+          "n_specs": "not stated",
+          "page": 13,
+          "period": [
+            2001,
+            2023
+          ],
+          "rq": "RQ4",
+          "uncertainty": {
+            "type": "slope significant at 5% (another statistic)"
+          },
+          "universe": "as above",
+          "universe_type": "us_all_stocks",
+          "value": 0.0055,
+          "value_text": "average monthly cross-sectional adjusted R2 of 0.55% (the mean of per-date adjusted R2, as in the daily test), described as a 7.4% correlation"
+        }
+      ],
+      "eligibility": {
+        "bears_on_e5": true,
+        "reason": "equities (US common stocks), held-out test 2001-2023"
+      },
+      "evidence_grade": "preprint (single author)",
+      "fetched_version": "arXiv 2404.05101v3 (October 2024)",
+      "identifiers": [
+        {
+          "first_author": "Mai",
+          "role": "fetched version (v3)",
+          "title": "StockGPT: A GenAI Model for Stock Prediction and Trading",
+          "type": "arxiv",
+          "value": "2404.05101",
+          "year": 2024
+        }
+      ],
+      "key": "stockgpt2024",
+      "raw_fetched_utc": "2026-12-03T17:34:06Z",
+      "raw_key": "stockgpt2024",
+      "raw_sha256": "dbc3b3cc97b8c6bc30196afbceb8a8607376162fdc9769f8c303d4b7d02b8abf",
+      "raw_source_url": "https://arxiv.org/pdf/2404.05101",
+      "result_review": [
+        {
+          "change": "S3 UNCLEAR -> PASS, graded as gkx2020's same CRSP universe (p9); screen FAIL -> PASS (S4 its one UNCLEAR)",
+          "finding": "L1F-5, L1C-6"
+        },
+        {
+          "change": "stockgpt-fm-d and stockgpt-fm-20d gain the cross-sectional kind; 'adjusted R2' in value_text",
+          "finding": "L1F-18"
+        }
+      ],
+      "rqs": [
+        "RQ4",
+        "RQ8"
+      ],
+      "screen": {
+        "S1": {
+          "excerpt": "Within the training sample, data from 1926 to 1990 is used for parameter optimization and data from 1991 to 2000 for hyperparameter tuning and evaluation.",
+          "grade": "PASS",
+          "page": 9,
+          "reason": "train 1926-1990, tune 1991-2000, test 2001-2023"
+        },
+        "S2": {
+          "grade": "PASS",
+          "reason": "inputs are past daily returns only"
+        },
+        "S3": {
+          "excerpt": "As standard in asset pricing research, I include only common stocks with a share code of 10 or 11 traded on three main exchanges NYSE, AMEX and NASDAQ.",
+          "grade": "PASS",
+          "page": 9,
+          "reason": "all CRSP common stocks (share codes 10 and 11) on NYSE, AMEX and NASDAQ, each in the sample while it trades: the protocol's first S3 PASS branch (a universe fixed ex ante from information available at each date), graded as gkx2020's same CRSP universe is; neither text mentions delisting returns, the reason the line had graded it UNCLEAR"
+        },
+        "S4": {
+          "grade": "UNCLEAR",
+          "reason": "model variants (exchange subsets, price filters) are reported, but the number of architectures tried is not stated"
+        },
+        "S5": {
+          "excerpt": "the StockGPT-based strategy still realizes an annual return of 69% net of transaction costs.",
+          "grade": "PASS",
+          "page": 11,
+          "reason": "the economic claim is also reported under a worst-case 5 bp per trade, full daily turnover"
+        }
+      },
+      "screen_result": "PASS",
+      "text_sha256": "a53c4e216c31f6ec625bf2a3ea146b95d4fb527928b698b8825bd7cbc1d8bc55"
+    },
+    {
+      "author_group": [
+        "Audrino",
+        "Chassot"
+      ],
+      "citation": "Audrino, F. and Chassot, J. (2024). HARd to Beat: The Overlooked Impact of Rolling Windows in the Era of Machine Learning. arXiv 2406.08041.",
+      "claims": [
+        {
+          "excerpt": "Despite extensive hyperparameter tuning, ML models fail to surpass the linear benchmark set by HAR when utilizing a refined fitting approach for the latter.",
+          "id": "audrino-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ5",
+          "text": "With a refined fitting scheme (training window, re-estimation frequency), ML fails to beat HAR across 1,445 stocks on QLIKE and MSE."
+        },
+        {
+          "excerpt": "We assess performance using QLIKE, MSE, and realized utility metrics, finding that HAR consistently outperforms its ML counterparts when both rely solely on realized volatility and VIX as predictors.",
+          "id": "audrino-c2",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ5",
+          "text": "(continuation)"
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "volatility (U3); counter-evidence to csv2023"
+      },
+      "evidence_grade": "preprint",
+      "fetched_version": "arXiv 2406.08041 (latest version at fetch)",
+      "identifiers": [
+        {
+          "first_author": "Audrino",
+          "role": "fetched version",
+          "title": "HARd to Beat: The Overlooked Impact of Rolling Windows in the Era of Machine Learning",
+          "type": "arxiv",
+          "value": "2406.08041",
+          "year": 2024
+        }
+      ],
+      "key": "audrino2024",
+      "raw_fetched_utc": "2026-12-03T17:46:13Z",
+      "raw_key": "audrino2024",
+      "raw_sha256": "cf662652225152c6e8cf3c0022e9258e5962aa4dd07506c3c23529781893e3d8",
+      "raw_source_url": "https://arxiv.org/pdf/2406.08041",
+      "rqs": [
+        "RQ5",
+        "RQ8"
+      ],
+      "screen": {
+        "S1": {
+          "grade": "PASS",
+          "reason": "rolling-window fitting schemes compared out of sample; ML tuned extensively (the text says so) on training data"
+        },
+        "S2": {
+          "grade": "PASS",
+          "reason": "lagged realized volatility and VIX"
+        },
+        "S3": {
+          "excerpt": "We query high-frequency data for a total of 6,061 stocks. Among these, 1,445 stocks remain consistently present throughout the nine years.",
+          "grade": "FAIL",
+          "page": 7,
+          "reason": "the 1,445 stocks are those consistently present throughout the nine years: a survivor filter"
+        },
+        "S4": {
+          "grade": "PASS",
+          "reason": "fitting schemes and models reported as grids"
+        },
+        "S5": {
+          "grade": "NOT APPLICABLE",
+          "reason": "statistical claims (QLIKE, MSE), utility reported beside"
+        }
+      },
+      "screen_result": "FAIL",
+      "text_sha256": "d068f57f5ab6e866f786fbb3dcfd48234c8a8fdaff4a3a044b4de847452c0598"
+    },
+    {
+      "author_group": [
+        "Corsi"
+      ],
+      "citation": "Corsi, F. (2009). A Simple Approximate Long-Memory Model of Realized Volatility. Journal of Financial Econometrics 7(2):174-196.",
+      "claims": [
+        {
+          "excerpt": "This volatility cascade leads to a simple AR-type model in the realized volatility with the feature of considering different volatility components realized over different time horizons and thus termed Heterogeneous Autoregressive model of Realized Volatility (HAR-RV).",
+          "id": "corsi-c1",
+          "locator": "Abstract",
+          "page": 1,
+          "rq": "RQ5",
+          "text": "The HAR-RV: an additive cascade of volatility components over different horizons, an AR-type model in realized volatility."
+        },
+        {
+          "excerpt": "Since the HAR model considered here employs monthly realized volatility (which corresponds to 22 working",
+          "id": "corsi-c2",
+          "locator": "Section 4",
+          "page": 15,
+          "rq": "RQ5",
+          "text": "The components are daily, weekly and monthly realized volatility; the monthly one spans 22 working days."
+        },
+        {
+          "excerpt": "Out-of-sample, it turns out that the parsimonious HAR(3) model steadily outperforms the short-memory models at all the three time horizons considered (one day, one week, and two weeks)",
+          "id": "corsi-c3",
+          "locator": "Section 4.2, Table 5",
+          "page": 18,
+          "rq": "RQ5",
+          "text": "Out of sample (moving-window re-estimation) HAR(3) beats short-memory models at 1 day, 1 week and 2 weeks, and compares similarly to an ARFIMA, on USD/CHF, S&P 500 futures and T-Bond futures realized volatility (no single stock), scored by RMSE, MAE and the Mincer-Zarnowitz R2 (Table 5)."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "volatility model and benchmark definition (U3's HAR baseline), not a return effect"
+      },
+      "evidence_grade": "peer-reviewed and replicated (the HAR is the standard benchmark of the later studies catalogued here: csv2023, audrino2024)",
+      "fetched_version": "the published PDF (course-hosted copy; its first page reads Journal of Financial Econometrics, 2009, Vol. 7, No. 2, 174-196)",
+      "identifiers": [
+        {
+          "first_author": "Corsi",
+          "role": "published version; Crossref's only date is the 2008 online date (the volume is 2009); fetched from a course-hosted copy of the publisher's PDF",
+          "title": "A Simple Approximate Long-Memory Model of Realized Volatility",
+          "type": "doi",
+          "value": "10.1093/jjfinec/nbp001",
+          "year": 2008
+        }
+      ],
+      "key": "corsi2009",
+      "raw_fetched_utc": "2026-12-03T17:23:22Z",
+      "raw_key": "corsi2009",
+      "raw_sha256": "18c305635feefc152a0522791de67677b5db037dd10958a09134c7d55cf222e5",
+      "raw_source_url": "https://statmath.wu.ac.at/~hauser/LVs/FinEtricsQF/References/Corsi2009JFinEtrics_LMmodelRealizedVola.pdf",
+      "result_review": [
+        {
+          "change": "corsi-c3's text carries its setting: the three series and the three metrics",
+          "finding": "L1F-16"
+        }
+      ],
+      "rqs": [
+        "RQ5"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "8f288040d6da6c5501900e05264e3075974f5a02f27549bc575b632ea7ddf5b1"
+    },
+    {
+      "author_group": [
+        "Christensen",
+        "Siggaard",
+        "Veliyev"
+      ],
+      "citation": "Christensen, K., Siggaard, M. and Veliyev, B. (2023). A Machine Learning Approach to Volatility Forecasting. Journal of Financial Econometrics 21(5):1680-1727.",
+      "claims": [
+        {
+          "excerpt": "ML is competitive and beats the HAR lineage, even when the only predictors are the daily, weekly, and monthly lags of realized variance. The forecast gains are more pronounced at longer horizons.",
+          "id": "csv-c1",
+          "locator": "Abstract",
+          "page": 2,
+          "rq": "RQ5",
+          "text": "ML beats the HAR lineage on DJIA constituents' realized variance, even with only HAR's lags; gains grow with the horizon."
+        },
+        {
+          "excerpt": "The regression trees are also inferior to HAR, especially bagging, whereas the random forest is about equal in performance.",
+          "id": "csv-c3",
+          "locator": "Section 4.1, Table 2",
+          "page": 16,
+          "rq": "RQ5",
+          "text": "On HAR's own lags (the information set M_HAR, Table 2) the random forest is about equal to HAR and the other regression trees are worse; the 9.9% gain (csv-rf-mse-1d) needs the expanded set M_ALL."
+        }
+      ],
+      "effects": [
+        {
+          "classes": {},
+          "data": "high-frequency realized variance, 29 January 2001 to 31 December 2017; information set M_ALL (Table 3): HAR's three lags plus nine firm and macro predictors, implied volatility and the VIX among them",
+          "excerpt": "The best-in-class tree-based approach is the random forest. It delivers a 9.9% reduction in MSE against HAR.",
+          "headline": false,
+          "horizon_label": "one day",
+          "horizon_sessions": 1,
+          "id": "csv-rf-mse-1d",
+          "kind_reason": "realized variance target",
+          "kinds": [
+            "volatility"
+          ],
+          "locator": "Section 4, Table 3",
+          "mapping": {
+            "kind": null,
+            "mapped": false,
+            "reason": "a volatility loss ratio: not a return statistic"
+          },
+          "metric": "mse_ratio_vs_har",
+          "page": 19,
+          "period": [
+            2001,
+            2017
+          ],
+          "rq": "RQ5",
+          "uncertainty": {
+            "type": "pairwise equal-accuracy tests per stock (rejection shares reported)"
+          },
+          "universe": "29 DJIA stocks",
+          "universe_type": "us_large_cap_stocks",
+          "value": 0.901,
+          "value_text": "random forest with the expanded information set M_ALL: 9.9% lower out-of-sample MSE than HAR (one day ahead, cross-sectional average); on HAR's own lags (M_HAR, Table 2) it is about equal to HAR (csv-c3)"
+        }
+      ],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "volatility (U3), single US large-cap stocks"
+      },
+      "evidence_grade": "peer-reviewed (JFEC); counter-evidence in audrino2024",
+      "fetched_version": "author accepted manuscript",
+      "identifiers": [
+        {
+          "first_author": "Christensen",
+          "role": "published version; Crossref date checked by the verify script",
+          "title": "A Machine Learning Approach to Volatility Forecasting",
+          "type": "doi",
+          "value": "10.1093/jjfinec/nbac020",
+          "year": 2022
+        },
+        {
+          "role": "fetched version: the author accepted manuscript (Aarhus University)",
+          "type": "url",
+          "value": "https://pure.au.dk/ws/files/414118629/A_machine_learning_approach_to_volatility_forecasting_2023_AM.pdf"
+        }
+      ],
+      "key": "csv2023",
+      "raw_fetched_utc": "2026-12-03T17:46:06Z",
+      "raw_key": "csv2023",
+      "raw_sha256": "b5b77c4dd7112cd48f89c9d8a73f5fcbed9bb3c56cc1e9afbaff223e5af5555c",
+      "raw_source_url": "https://pure.au.dk/ws/files/414118629/A_machine_learning_approach_to_volatility_forecasting_2023_AM.pdf",
+      "result_review": [
+        {
+          "change": "csv-rf-mse-1d names its information set M_ALL; claim csv-c3 added (p16, Section 4.1)",
+          "finding": "L1F-4"
+        }
+      ],
+      "rqs": [
+        "RQ5",
+        "RQ8"
+      ],
+      "screen": {
+        "S1": {
+          "excerpt": "ML is implemented with minimal hyperparameter tuning.",
+          "grade": "PASS",
+          "page": 2,
+          "reason": "rolling out-of-sample forecasts; tuning on a validation set, minimal by design"
+        },
+        "S2": {
+          "grade": "PASS",
+          "reason": "lagged realized variances and dated predictors"
+        },
+        "S3": {
+          "excerpt": "The empirical investigation is based on high-frequency data from 29 of the 30 Dow Jones Industrial Average (DJIA) constituents prior to the recomposition on August 31, 2020.",
+          "grade": "FAIL",
+          "page": 13,
+          "reason": "29 of the DJIA constituents of August 2020 (before that date's recomposition), traced back to 2001: a universe chosen on later membership"
+        },
+        "S4": {
+          "grade": "PASS",
+          "reason": "every model reported against every benchmark"
+        },
+        "S5": {
+          "grade": "NOT APPLICABLE",
+          "reason": "statistical claim (forecast loss)"
+        }
+      },
+      "screen_result": "FAIL",
+      "text_sha256": "7f1748f2bdb9cecd814f61b8cc0a19bf6245e54d43535917f71a8e0bcfc14142"
+    },
+    {
+      "author_group": [
+        "Hansen",
+        "Lunde"
+      ],
+      "citation": "Hansen, P. R. and Lunde, A. (2005). A forecast comparison of volatility models: does anything beat a GARCH(1,1)? Journal of Applied Econometrics 20(7):873-889.",
+      "claims": [
+        {
+          "excerpt": "We make an out-of-sample comparison of 330 different volatility models using daily exchange rate data (DM/$) and IBM stock prices.",
+          "id": "hl-c1",
+          "locator": "Abstract (2001 working paper)",
+          "page": 2,
+          "rq": "RQ5",
+          "text": "2001 working paper: 330 models out of sample on DM/$ and IBM; the best are not significantly better than GARCH(1,1)."
+        },
+        {
+          "excerpt": "Interestingly, the best models do not provide a significantly better forecast than the GARCH(1,1) model.",
+          "id": "hl-c2",
+          "locator": "Abstract (2001 working paper)",
+          "page": 2,
+          "rq": "RQ5",
+          "text": "(continuation of hl-c1)"
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "volatility (U3 baselines), not a return effect"
+      },
+      "evidence_grade": "peer-reviewed (JAE); the 2001 working paper and the published abstract differ (below)",
+      "fetched_version": "the March 2001 working paper ('A Comparison of Volatility Models: Does Anything Beat a GARCH(1,1)?'); its conclusion on IBM differs from the published abstract's",
+      "identifiers": [
+        {
+          "first_author": "Hansen",
+          "role": "published version (publisher PDF refused the fetch: HTTP 403); its abstract fetched raw from EconPapers as hl2005_repec",
+          "title": "A forecast comparison of volatility models: does anything beat a GARCH(1,1)?",
+          "type": "doi",
+          "value": "10.1002/jae.800",
+          "year": 2005
+        },
+        {
+          "role": "fetched version: Working Paper Series No. 84 (March 2001), course-hosted copy",
+          "type": "url",
+          "value": "https://www.bauer.uh.edu/rsusmel/phd/HansenLunde_Garch.pdf"
+        }
+      ],
+      "key": "hl2005",
+      "raw_fetched_utc": "2026-12-03T17:21:58Z",
+      "raw_key": "hl2001",
+      "raw_sha256": "e845233625f4388f8447a218c074e4fbe8c2bee099d3fa216f6f0a9545955b1b",
+      "raw_source_url": "https://www.bauer.uh.edu/rsusmel/phd/HansenLunde_Garch.pdf",
+      "rqs": [
+        "RQ5"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "19d2e336c36e505814db82eac4663f880fdb787c53d8cee92430197288ca0916"
+    },
+    {
+      "author_group": [
+        "Hansen",
+        "Lunde"
+      ],
+      "citation": "EconPapers (RePEc) record of Hansen, P. R. and Lunde, A. (2005), Journal of Applied Econometrics 20(7):873-889: the published abstract.",
+      "claims": [
+        {
+          "excerpt": "We find no evidence that a GARCH(1,1) is outperformed by more sophisticated models in our analysis of exchange rates, whereas the GARCH(1,1) is clearly inferior to models that can accommodate a leverage effect in our analysis of IBM returns.",
+          "id": "hl-c3",
+          "locator": "Abstract (published)",
+          "page": 1,
+          "rq": "RQ5",
+          "text": "Published abstract: GARCH(1,1) not outperformed on exchange rates, clearly inferior to leverage models on IBM returns (a realized-variance data set)."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "volatility (U3 baselines)"
+      },
+      "evidence_grade": "documentation (the published abstract as RePEc reproduces it)",
+      "fetched_version": "bibliographic record with the published abstract (documentation grade)",
+      "identifiers": [
+        {
+          "first_author": "Hansen",
+          "role": "the article whose abstract the record reproduces",
+          "title": "A forecast comparison of volatility models: does anything beat a GARCH(1,1)?",
+          "type": "doi",
+          "value": "10.1002/jae.800",
+          "year": 2005
+        },
+        {
+          "role": "fetched: the RePEc record (HTML)",
+          "type": "url",
+          "value": "https://econpapers.repec.org/RePEc:jae:japmet:v:20:y:2005:i:7:p:873-889"
+        }
+      ],
+      "key": "hl2005_abstract",
+      "raw_fetched_utc": "2026-12-03T17:46:32Z",
+      "raw_key": "hl2005_repec",
+      "raw_sha256": "ec77668c6620bf16b45ff7a2624e49f2977929fbfb59012fba6b93188d78084e",
+      "raw_source_url": "https://econpapers.repec.org/RePEc:jae:japmet:v:20:y:2005:i:7:p:873-889",
+      "rqs": [
+        "RQ5"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "7469416409eecc48f4a99f9e2b626b6e00c7aced778185730aad9f0d4b0584fa"
+    },
+    {
+      "author_group": [
+        "Patton"
+      ],
+      "citation": "Patton, A. J. (2011). Volatility forecast comparison using imperfect volatility proxies. Journal of Econometrics 160(1):246-256.",
+      "claims": [
+        {
+          "excerpt": "A loss function, L, is “robust” if the ranking of any two (possibly imperfect) volatility forecasts, h1t and h2t , by expected loss is the same whether the ranking is done using the true conditional variance",
+          "id": "patton-c1",
+          "locator": "Section 2, Definition 1",
+          "page": 6,
+          "rq": "RQ5",
+          "text": "Definition: a loss is robust if it ranks two forecasts the same with a conditionally unbiased proxy as with the true variance."
+        },
+        {
+          "excerpt": "amongst nine loss functions commonly used to compare",
+          "id": "patton-c2",
+          "locator": "Section 3",
+          "page": 15,
+          "rq": "RQ5",
+          "text": "Of nine common losses only MSE and QLIKE satisfy the necessary condition for robustness."
+        },
+        {
+          "excerpt": "only the MSE and the QLIKE loss functions lead to",
+          "id": "patton-c3",
+          "locator": "Section 3",
+          "page": 15,
+          "rq": "RQ5",
+          "text": "(continuation of patton-c2)"
+        },
+        {
+          "excerpt": "In this section we will focus on the use of daily squared returns for volatility forecast evaluation",
+          "id": "patton-c4",
+          "locator": "Section 2.1",
+          "page": 8,
+          "rq": "RQ5",
+          "text": "Squared daily returns are among the proxies the theory covers (U3's RV_h from daily returns is such a proxy)."
+        },
+        {
+          "excerpt": "It has long been known that squared returns are a quite noisy proxy for the true conditional",
+          "id": "patton-c5",
+          "locator": "Section 2.3",
+          "page": 10,
+          "rq": "RQ5",
+          "text": "Squared returns are a noisy proxy."
+        }
+      ],
+      "effects": [],
+      "eligibility": {
+        "bears_on_e5": false,
+        "reason": "loss-function theory for volatility forecast comparison (U3's metric), not an effect"
+      },
+      "evidence_grade": "peer-reviewed (J. Econometrics); excerpts from the working paper",
+      "fetched_version": "working paper of 13 April 2006 (QFRC Research Paper 175); the published article may differ",
+      "identifiers": [
+        {
+          "first_author": "Patton",
+          "role": "published version (not fetched: subscription)",
+          "title": "Volatility forecast comparison using imperfect volatility proxies",
+          "type": "doi",
+          "value": "10.1016/j.jeconom.2010.03.034",
+          "year": 2011
+        },
+        {
+          "role": "fetched version: UTS Quantitative Finance Research Centre Research Paper 175 (April 2006)",
+          "type": "url",
+          "value": "https://www.uts.edu.au/sites/default/files/qfr-archive-02/QFR-rp175.pdf"
+        }
+      ],
+      "key": "patton2011",
+      "raw_fetched_utc": "2026-12-03T17:18:57Z",
+      "raw_key": "patton2011",
+      "raw_sha256": "d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444",
+      "raw_source_url": "https://www.uts.edu.au/sites/default/files/qfr-archive-02/QFR-rp175.pdf",
+      "rqs": [
+        "RQ5"
+      ],
+      "screen_result": "NOT SCREENED",
+      "text_sha256": "54e3416f927a1670d2c44c7ea87f6294c97c159a594ded91972ab17bfa1afbaa"
+    }
+  ],
+  "utc": "2026-12-03T19:06:32Z"
+}

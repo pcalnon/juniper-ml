@@ -54,7 +54,7 @@ release is the owner's call (deploys are owner-approved).
    never been run; see the traps for the stack.
 6. **Ask the owner: item 15 (X8)**, and A-N9 with it. juniper-data's `equities_seq` emits **both** `y`
    (one-hot next-day direction) and `y_reg` (the regression target), and declares `task_type="classification"`
-   (`juniper_data/api/routes/generators.py`). canopy labels it `regression`. Relabelling leaves the LMU **zero**
+   (`juniper_data/api/routes/generators.py`). canopy labels it `regression`. Relabeling leaves the LMU **zero**
    datasets (pinned by `TestX8TaskTypeDivergenceIsDeliberate`). Options:
    - keep the recorded divergence;
    - a dual-target vocabulary (a set of task types);

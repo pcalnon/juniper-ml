@@ -47,7 +47,7 @@ Remaining, in order:
    against the 87, no refs/flood4/* touched, the held directory as he ruled. If humming was held back by skips,
    help settle them, then --only humming-stargazing-papert. If he has not run it, give him the commands again.
 3. Rulings 23, 27, 28 (none built), unchanged from session 12's handoff item 3: ruling 23's two service-core PRs
-   ("WebSocket gaps beside N-4": an unserialisable broadcast closes every socket, /ws/control crashes after a server
+   ("WebSocket gaps beside N-4": an unserializable broadcast closes every socket, /ws/control crashes after a server
    close, a dropped socket's per-IP slot is freed before it has closed; "Lifecycle races beside N-2": a stop followed
    at once by a snapshot load, a leftover replay session's stop resetting a running run); ruling 27 (canopy: 124 unit
    tests in 38 files connect to :8100; mock the data client at app startup for the unit lane, add 8100 to the guard);

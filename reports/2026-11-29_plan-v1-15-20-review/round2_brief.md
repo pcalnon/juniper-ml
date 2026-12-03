@@ -55,7 +55,7 @@ pass is the least trustworthy part of any change: assume the corrections introdu
 - No git command that changes state; do not edit the plan, the scripts, the handoff or the archive; do not run the
   writer without `--check`; never run `remove_worktrees.bash --execute` (the dry run, without arguments, is allowed).
 - Network: read-only GETs only. Never send a secret, token, email address or other personal detail anywhere.
-- The host's `grep` is ugrep and honours `.gitignore` (a recursive grep skips `tmp/`): use `/usr/bin/grep`.
+- The host's `grep` is ugrep and honors `.gitignore` (a recursive grep skips `tmp/`): use `/usr/bin/grep`.
 - Cite a time only when a tool printed it.
 
 ## Output

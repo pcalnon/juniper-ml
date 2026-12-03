@@ -23,7 +23,7 @@ commits `c3b816d` + `951f80b`). Run-id `20260811T010700Z`.
     (no `release_connection_limits()`); 5 rejections permanently lock the control plane until canopy
     restarts. Shared across all clients behind NAT. Reachable with zero malice.
 - **Harness**: `isolated_stack.bash` canopy leg now exports `JUNIPER_CANOPY_SNAPSHOT_DIR`; new
-  `util/ad-hoc/e2e_canopy_leg_restart.bash` (verifies uid+cmdline before signalling; **health-gates**
+  `util/ad-hoc/e2e_canopy_leg_restart.bash` (verifies uid+cmdline before signaling; **health-gates**
   the recurrence hand-off). New `util/ad-hoc/e2e_row_coverage.py` mapper.
 - Coverage: **298 matrix rows / 109 verdicted / 189 remaining.**
 

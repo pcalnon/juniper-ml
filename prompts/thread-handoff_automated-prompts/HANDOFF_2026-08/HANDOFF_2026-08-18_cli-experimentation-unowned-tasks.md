@@ -15,7 +15,7 @@ that file and nothing else. Section references of the form "the plan's §12" lik
 but that file is edited often: it moved by ~18 lines during this document's own authoring, which
 invalidated a first set of anchors, and the predecessor's three plan anchors were stale for the same
 reason. Every plan citation below is therefore given with enough surrounding text to `grep` for. If a
-number does not resolve, grep the quoted text — do **not** read the neighbouring line and assume.
+number does not resolve, grep the quoted text — do **not** read the neighboring line and assume.
 
 **What this owns.** **Seven items, T1–T7.** T2–T7 are the tasks the second sweep left unowned — the
 predecessor counted them as *five* bullets because it grouped W-4 with W-9; split into T3 and T4 they
@@ -140,7 +140,7 @@ Two things that survey changes:
 - **Five of the nine are `app: recurrence`** (`recurrence-d-sweep`, `e-d`, `e-f`, `e-g`, `pf5`), which the existing wall gate can never see:
   `tests/test_experiment_suite_yamls.py:253` short-circuits `if doc["suite"]["app"] != "cascor"`.
   The recurrence budget is the socket timeout on the synchronous `POST /v1/train`, a different
-  failure mode this document does not analyse — **do that analysis before "fixing" a recurrence row.**
+  failure mode this document does not analyze — **do that analysis before "fixing" a recurrence row.**
 - **`perf/pf5` is inside the perf lane** (§0.3). Flag it; do not unilaterally edit it.
 
 ### 1.3 It is latent — and here is the measurement, not an extrapolation
@@ -205,7 +205,7 @@ that created those suites (§0.1), not to this one.
 
 - The 23-suite survey re-run and recorded: declared budget, inherited budget, timeout, verdict.
 - The three inverted suites fixed **or** consciously waived in writing — with E-K/E-L routed to the
-  determinism arc and `recurrence-d-sweep` analysed against the recurrence failure mode first.
+  determinism arc and `recurrence-d-sweep` analyzed against the recurrence failure mode first.
 - **A disposition for the six EQUAL-race suites too** — they are not covered by the inverted bullet.
   Deciding they are acceptable is a fine outcome; leaving them unmentioned is not, because a gate
   using `<=` fires on all nine.
@@ -218,7 +218,7 @@ that created those suites (§0.1), not to this one.
 ## 2. T2 — Q-1's `experiment.resolved.yaml`: decided, unimplemented, and not implementable as literally specified
 
 - Reserved in the §6.4 RUN_DIR layout: plan **`:571`** —
-  `experiment.resolved.yaml           # PROPOSED: fully-materialised defaults (Q-1)`
+  `experiment.resolved.yaml           # PROPOSED: fully-materialized defaults (Q-1)`
 - Answered in the Q-table: plan **`:1221`** — *"Yes — dumped from the live `Settings` object, not
   hand-reconstructed."*
 - Restated as decided-but-unimplemented in the trailer ml#1142 added: plan **`:1345`**.
@@ -230,7 +230,7 @@ settings endpoint (`GET /v1/training/params` covers `TrainingParams` only) and t
 no equivalent at all. So T2 is really **design-then-build**, blocked on one of:
 
 1. a new read-only settings surface in cascor (and recurrence), or
-2. an owner re-scoping to "re-serialise the driver's resolved config" — which is explicitly *not*
+2. an owner re-scoping to "re-serialize the driver's resolved config" — which is explicitly *not*
    what plan `:1229` says, and would re-admit the hand-reconstruction error class it was meant to kill.
 
 Raise that choice before writing code. Do not silently pick (2).
@@ -325,7 +325,7 @@ open semantic question, not settled here"*.
 
 **Why it is a decision, not a patch**: `max_epochs` is in `TrainingLifecycleManager._FIT_KWARGS`
 (`src/api/lifecycle/manager.py:2067`, with `epochs`, `max_iterations`, `early_stopping`), so
-forwarding it **changes service behaviour and is golden-suite-visible**.
+forwarding it **changes service behavior and is golden-suite-visible**.
 
 ### 5.2 L-4 — wider than the one key it was filed under
 

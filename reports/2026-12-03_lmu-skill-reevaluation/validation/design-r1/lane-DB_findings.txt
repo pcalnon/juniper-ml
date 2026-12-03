@@ -150,7 +150,7 @@ Evidence:
     1.62274 (0.03%). The data is reproducible in distribution but not trajectory-exact: a chaotic recurrence amplifies
     last-bit pow() differences between hosts.
   - juniper-data's `mackey_glass` generator at its defaults is a different series: Euler at sample_dt 1, x0 0.5, no
-    tanh. Its identity NRMSE at horizon 15 is 1.596 (centred), with lag-15 autocorrelation -0.273. The June bench used
+    tanh. Its identity NRMSE at horizon 15 is 1.596 (centered), with lag-15 autocorrelation -0.273. The June bench used
     it at horizon 1 (EVALUATION-FINDINGS section 3: r2 0.9999).
 - In the same row: the identity (1.623) and zero (1) values are in section 3.3's text, not Table 2, which lists only
   LSTM, LMU and Hybrid.
@@ -214,7 +214,7 @@ Evidence:
       `s_sd = sig_y * np.sqrt(rho / (1.0 - rho))`), so each ticker's R2 differs with its volatility. On megacap5
       2017-2024 the train sd per ticker runs from 0.018 to 0.031 (target_outliers.py), so per-ticker R2 differs by up
       to 3x.
-  (c) Noise. Real returns give power conditional on the realised path. The one-ticker datasets are all AAPL (4 of 12;
+  (c) Noise. Real returns give power conditional on the realized path. The one-ticker datasets are all AAPL (4 of 12;
       study A.4), so "one ticker" means AAPL 2015-2024.
   (d) Configuration. At R2 0.02 power runs from 0.00 (raw inputs, carried row (a)) to 0.70 (`returns_min`, linear
       ridge 1,000). The plan names no configuration.
@@ -268,7 +268,7 @@ Evidence (garch_r2_probe.out; numpy, seeded):
   - means +0.107, +0.126, +0.075, +0.118, +0.128, +0.098;
   - sds 0.068, 0.076, 0.032, 0.078, 0.085, 0.058;
   - 90% ranges up to [+0.031, +0.274].
-  A large-N number cannot be the pass point for one study-sized realisation.
+  A large-N number cannot be the pass point for one study-sized realization.
 - The inputs are unstated, and the expected outcome depends on them:
   - under symmetric innovations |r_t| is uncorrelated with every linear function of past signed returns, so signed
     returns with a linear readout have R2 at most 0 (a free negative control);
@@ -460,13 +460,13 @@ DB-17  MINOR  T1.1: one of its outcomes is a tautology, the other is unquantifie
 Claim: "near-perfect when theta omega is well below d (paper section 3.1); the fitted readout at least as good as the
   analytic one in sample"
 Evidence:
-- The analytic decoder of equation (3) is a linear map of the memory. An unregularised least-squares readout therefore
+- The analytic decoder of equation (3) is a linear map of the memory. An unregularized least-squares readout therefore
   cannot do worse in sample, by construction. With ridge > 0 it can. Either way the clause is not a known outcome.
 - "near-perfect" is the paper's qualitative "near-perfectly, since θω = 10 ≪ d" (lmu2019.txt section 3.1). Its numbers
   exist only as Figure 3.
 - The capacity notebook (abr/neurips2019 `paper`, experiments/capacity.ipynb, downloaded and read as JSON) prints no
-  MSE. It evaluates LMU-0 with epochs=0 (the Legendre initialiser), theta = T - 0.5 ("nengolib/issues/169"), a
-  max-normalised nengo WhiteSignal (high 10 Hz), and the MSE after the first T steps.
+  MSE. It evaluates LMU-0 with epochs=0 (the Legendre initializer), theta = T - 0.5 ("nengolib/issues/169"), a
+  max-normalized nengo WhiteSignal (high 10 Hz), and the MSE after the first T steps.
 - The same task is L0's N6 and L4's C4.
 Fix: fixes.json DB-17:
   - the known outcome is the analytic decoder's MSE, derived for the input's spectrum;

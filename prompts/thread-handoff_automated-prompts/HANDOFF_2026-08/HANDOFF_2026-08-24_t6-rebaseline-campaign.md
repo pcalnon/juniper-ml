@@ -14,7 +14,7 @@ Where a *different* plan is meant it is named in full — the requirements one i
 **Anchors move — locate by pattern, never by line number.** juniper-cascor took **19 commits** between
 2026-08-21 and 2026-08-24 alone (they span #547–#575, and #568–#573 do not exist — which is
 itself why you grep rather than interpolate). Every citation below carries enough surrounding
-text to `grep`. If a number does not resolve, grep the quoted text; do **not** read the neighbouring
+text to `grep`. If a number does not resolve, grep the quoted text; do **not** read the neighboring
 line and assume.
 
 **Validated by five independent agents across two rounds** — round 1 on non-shared lenses
@@ -42,7 +42,7 @@ first draft recommended a *resume* that would have silently produced a split bas
 
 - **L-2 — the `max_epochs` / `output_epochs` split is INTENDED.** Do not "fix" the warning by
   forwarding `max_epochs` into `grow_network`. Reason: `max_epochs` is in
-  `TrainingLifecycleManager._FIT_KWARGS`, so forwarding changes **service** behaviour and is
+  `TrainingLifecycleManager._FIT_KWARGS`, so forwarding changes **service** behavior and is
   **golden-suite-visible** — a deliberate release, not a quiet patch. ml#1159's manifest warning is
   the instrument; it fires on every E-A cell (`max_epochs=2000 is set without output_epochs`) and is
   a WARNING, not a failure. Expected noise during T6.
@@ -50,13 +50,13 @@ first draft recommended a *resume* that would have silently produced a split bas
   unmapped keys are deliberate: `auto_snap_*` (service snapshot lifecycle) and the multi-candidate
   set have no CLI counterpart, and **`epochs_max` is pinned by a test** so nobody "completes" the map
   by adding it — it is documented DEPRECATED/never-applied server-side, so mapping it would make the
-  CLI honour a knob the service ignores. `max_epochs → output_epochs` aliasing is also deliberately
+  CLI honor a knob the service ignores. `max_epochs → output_epochs` aliasing is also deliberately
   untouched (it is what gives the CLI one budget for every pass; the divergence is instrumented).
 - **L-4 changed what a direct-CLI run computes, on BOTH legs of the R-3 rule.** `max_iterations` now
   bounds `grow_network`'s loop (the CLI previously ran the constant 1000000), so a CLI
   spiral-baseline run caps at `min(12, 24) = 12` rounds. **`early_stopping` is now mapped too**, which
   is the other leg: the R-3 cap-reading rule holds only under `early_stopping: true`, and the CLI now
-  honours whatever the YAML says. **Prior direct-CLI results are not comparable across cascor#556.**
+  honors whatever the YAML says. **Prior direct-CLI results are not comparable across cascor#556.**
   This does **not** affect T6 — E-A/E-I/E-C run the SERVICE path (`POST /v1/training/start`), and
   cascor's Golden Regression + Conformance gates both passed on the L-4 merge.
 
@@ -86,7 +86,7 @@ helper and five tests landed). But:
 > | # | bullet | status |
 > |---|---|---|
 > | 1 | `h2h_wide_nrot3.yaml` **durability risk / relocation** | **STILL OPEN — owner decision.** Untouched deliberately. Exposure re-counted 2026-08-24: **7 suite YAMLs plus `util/ad-hoc/2026-08-16_h2h_preflight.py`**. |
-> | 2 | that file's **arm-equalisation taxonomy** | **CLOSED** — ml#1316 (`2a914f7bc`). |
+> | 2 | that file's **arm-equalization taxonomy** | **CLOSED** — ml#1316 (`2a914f7bc`). |
 > | 3 | cascor **`_resolve_cli_overrides` docstring** | **CLOSED** — cascor#580 (`b3819e343`). |
 > | 4 | **L-item ledger** not updated by either T5 PR | **CLOSED** — ml#1316 added **§10** to the F-P1-3 doc. |
 > | 5 | **invisible INVERTED cascor suite** | **CLOSED** — ml#1316. |
@@ -98,9 +98,9 @@ helper and five tests landed). But:
 > 1. **Bullet 2 names three keys; it is SIX.** cascor#556 also mapped
 >    `candidate_learning_rate`, `convergence_threshold` and `candidate_convergence_threshold`
 >    — all three sit in the file's OMIT bucket. That bucket's *premise* is therefore void, not
->    just its labels: pre-#556 omitting a key equalised the arms, post-#556 it leaves each arm
+>    just its labels: pre-#556 omitting a key equalized the arms, post-#556 it leaves each arm
 >    on its own default, and #556's commit note records two of those defaults differing by
->    **2x and 100x**. The taxonomy is marked STALE-pending-re-derivation rather than relabelled,
+>    **2x and 100x**. The taxonomy is marked STALE-pending-re-derivation rather than relabeled,
 >    and **no param value was changed** — seven suites inherit this file.
 > 2. **Bullet 2's non-inheritance rationale is now void too.** The file says it must not inherit
 >    `spiral-baseline.yaml` *because* the CLI cannot receive `candidate_patience`. It can now.
@@ -123,11 +123,11 @@ helper and five tests landed). But:
   grown from 5 shipped suites to **7** (ml#1278 added `p4/e-m-h2h-paired-cap64.yaml` and
   `p4/e-n-profile-cap4.yaml` onto the same base). A routine ad-hoc cleanup would silently re-point
   seven suites at the driver default.
-- **That same file's arm-equalisation taxonomy is now factually wrong.** Its design comments assert
+- **That same file's arm-equalization taxonomy is now factually wrong.** Its design comments assert
   `max_iterations`, `early_stopping` and `candidate_patience` are unmapped and that a
   candidate-patience comparison is "NOT AVAILABLE" until the map carries the key. cascor#556 mapped
   all three. The file has not been touched since ml#1143. **Grep it for `NOT AVAILABLE` before
-  trusting any of its equalisation notes.**
+  trusting any of its equalization notes.**
 - **cascor#556 re-broke the docstring cascor#555 had just fixed.** `juniper-cascor/src/main.py`'s
   `_resolve_cli_overrides` docstring still offers "service-tier-only knobs like **max_iterations** or
   **candidate_patience**" as examples of *unmapped* keys — both are now mapped, three lines above

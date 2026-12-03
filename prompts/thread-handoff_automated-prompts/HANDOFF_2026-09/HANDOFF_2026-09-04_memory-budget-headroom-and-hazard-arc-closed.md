@@ -135,7 +135,7 @@ instrument outputs). The arc was closed with that shortfall known and accepted, 
 | juniper-data-client | 17,604 | 15,409 | 2,195 | 2,073 |
 | juniper-deploy | 21,744 | 19,744 | 2,000 | 2,000 |
 
-† **This figure is a JUDGEMENT, not an instrument output — treat it accordingly.**
+† **This figure is a JUDGMENT, not an instrument output — treat it accordingly.**
 `measure-growth` on juniper-ml emits `median 498  p90 2838  max 61435` and has **no
 exclusion/outlier flag**, so it cannot produce 4,084. That number is the third-largest single
 growth event (`f2195940` +4,084), reached by hand-dropping two structural one-offs
@@ -226,7 +226,7 @@ and is NOT covered.
 
 | Round | Changed |
 |---|---|
-| 1 (Lane A) | `ml#1682` corrected OPEN → MERGED; juniper-ml's 4,084 re-labelled a judgement, not an instrument output, with the contingency stated |
+| 1 (Lane A) | `ml#1682` corrected OPEN → MERGED; juniper-ml's 4,084 re-labeled a judgment, not an instrument output, with the contingency stated |
 | 2 (Lane B) | `allow_update_branch` downgraded from "the fix" to an unverified hypothesis, pointing at `safe_merge.py` instead; APD-DATA-018 gate corrected (already-stale by 12h); 65% denominator fixed; rejections 14 → 16; cascor's 8-char margin surfaced; "all arc worktrees swept" narrowed to this session's; the three deliberately-tight repos restored; the required-slack-is-not-a-CI-gate note added |
 
 **Unresolved dissent.** B2 argues that closing juniper-ml#1326 with "do not reopen" while
