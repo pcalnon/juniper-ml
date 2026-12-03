@@ -1,0 +1,60 @@
+{
+  "dataset_id": "equities_seq-6.0.0-d5dc7d6decea2f92",
+  "generator": "equities_seq",
+  "generator_version": "6.0.0",
+  "params": {
+    "symbols": [
+      "AAPL"
+    ],
+    "start_date": "2015-01-01",
+    "end_date": "2022-01-01",
+    "purchase_date": "2000-01-03",
+    "basis_price_field": "close",
+    "fundamentals_fill": "zero",
+    "regression_target": "log_return",
+    "week52_window": 252,
+    "normalize_features": false,
+    "max_symbols": 14,
+    "incomplete_rows": null,
+    "allow_truncation": false,
+    "use_cache": true,
+    "train_ratio": 0.8,
+    "val_ratio": 0.1,
+    "test_ratio": 0.1,
+    "seed": 20261110,
+    "lookback": 128
+  },
+  "n_samples": 1634,
+  "n_features": 15,
+  "task_type": "regression",
+  "n_classes": null,
+  "n_train": 1282,
+  "n_val": 176,
+  "n_test": 176,
+  "class_distribution": null,
+  "sequence": true,
+  "lookback": 128,
+  "time_unit": "calendar_days",
+  "dt_scaling": null,
+  "target_scaling": null,
+  "truncation": null,
+  "data_quality": null,
+  "artifact_formats": [
+    "npz"
+  ],
+  "created_at": "2026-12-02T00:34:16.559193+00:00",
+  "checksum": "51e650d5c9df927312f65bfe6889a35f7116461f2522f0ca1fd056e7207efa97",
+  "dataset_name": null,
+  "dataset_version": null,
+  "parent_dataset_id": null,
+  "description": null,
+  "created_by": null,
+  "tags": [
+    "experiment",
+    "lmu-equities-l1-lookback-datasets-c004-6ce03bd7"
+  ],
+  "ttl_seconds": null,
+  "expires_at": null,
+  "last_accessed_at": "2026-12-02T00:34:23.509197+00:00",
+  "access_count": 4
+}

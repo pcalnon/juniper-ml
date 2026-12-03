@@ -1,0 +1,6994 @@
+{
+ "provenance": {
+  "script": "util/ad-hoc/2026-12-03_lmu_reeval_ld_corrections.py",
+  "script_sha256": "37754fd1333a16ca1dc47516fd0c71293a4f03d39f45202eb34d0e1c02407648",
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+   "version": "v1.0"
+  },
+  "activate": {
+   "pinned_env": {
+    "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+    "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+    "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+    "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
+    "manifest_built_utc": "2026-12-03T13:14:52Z"
+   },
+   "activated_utc": "2026-12-03T17:51:12Z",
+   "pins_verified": {
+    "model": {
+     "distribution": "juniper-recurrence-model",
+     "version": "0.6.0",
+     "module_version": "0.6.0",
+     "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+     "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+     "pin_root": "tmp/reeval/pins/model",
+     "files_verified": 9,
+     "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py"
+    },
+    "app": {
+     "distribution": "juniper-recurrence",
+     "version": "0.8.1",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 23,
+     "identical_to_wheel": true,
+     "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+    },
+    "model_core": {
+     "distribution": "juniper-model-core",
+     "version": "0.3.2",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 18
+    },
+    "data_client": {
+     "distribution": "juniper-data-client",
+     "version": "0.6.0",
+     "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+     "files_verified": 5,
+     "validate_npz_contract": "juniper_data_client/contract.py"
+    },
+    "harness": {
+     "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+     "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+    }
+   },
+   "modules_loaded": {
+    "juniper_recurrence_model": [
+     "juniper_recurrence_model",
+     "juniper_recurrence_model._readout_mlp",
+     "juniper_recurrence_model._version",
+     "juniper_recurrence_model.data",
+     "juniper_recurrence_model.model",
+     "juniper_recurrence_model.readouts",
+     "juniper_recurrence_model.units",
+     "juniper_recurrence_model.units.lmu_varstep"
+    ],
+    "juniper_recurrence": [
+     "juniper_recurrence",
+     "juniper_recurrence._folds",
+     "juniper_recurrence._readout",
+     "juniper_recurrence._version",
+     "juniper_recurrence.schemas"
+    ],
+    "juniper_model_core": [
+     "juniper_model_core",
+     "juniper_model_core._metrics",
+     "juniper_model_core._version",
+     "juniper_model_core.crossval",
+     "juniper_model_core.crossval.executor",
+     "juniper_model_core.crossval.metrics",
+     "juniper_model_core.crossval.splits",
+     "juniper_model_core.events",
+     "juniper_model_core.interfaces",
+     "juniper_model_core.lifecycle",
+     "juniper_model_core.serialization",
+     "juniper_model_core.topology",
+     "juniper_model_core.validation"
+    ],
+    "juniper_data_client": [
+     "juniper_data_client",
+     "juniper_data_client.client",
+     "juniper_data_client.constants",
+     "juniper_data_client.contract",
+     "juniper_data_client.exceptions"
+    ]
+   },
+   "interpreter": {
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "python": "3.14.7",
+    "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+    "gil_enabled": true,
+    "flags": {
+     "isolated": 0,
+     "dont_write_bytecode": 1,
+     "ignore_environment": 0,
+     "no_user_site": 0
+    },
+    "sys_dont_write_bytecode": true
+   },
+   "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.17.1",
+    "scipy_imported": false,
+    "pyyaml": "6.0.3"
+   },
+   "blas": {
+    "requested_threads": "1",
+    "numpy_imported_before_activate": false,
+    "numpy_build": {
+     "blas": {
+      "name": "blas",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     },
+     "lapack": {
+      "name": "lapack",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     }
+    },
+    "runtime": [
+     {
+      "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+      "symbol_prefix": "openblas_",
+      "num_threads": 1,
+      "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+      "corename": "Zen",
+      "parallel": 1
+     }
+    ]
+   },
+   "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "GOTO_NUM_THREADS": null,
+    "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "host": {
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "logical_cpus": 16
+   },
+   "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+   }
+  },
+  "written_utc": "2026-12-03T17:51:14Z",
+  "defects_json_sha256": "381244e8daf611d12f2af74b565943986824693c604dad092f22c7bfc545d194",
+  "ld1_json_sha256": "c9ac9446f214bac7f2ed5740c34c64cf260db69339b177299f3739e26806c420"
+ },
+ "what": "corrections, their PR-4.3 checks, the rulings (mechanical from defects.json), fold geometry and placebo columns; written before any recomputation",
+ "ruling_counts_dataset_columns": {
+  "USABLE": 598,
+  "CORRECTED": 44,
+  "EXCLUDED": 18
+ },
+ "datasets_with_corrected_columns": [
+  "aapl_2015-2022_lb128",
+  "aapl_2015-2022_lb16",
+  "aapl_2015-2022_lb256",
+  "aapl_2015-2022_lb32",
+  "aapl_2015-2022_lb64",
+  "aapl_2015-2022_lb8",
+  "aapl_2017-2024_lb128",
+  "aapl_2017-2024_lb16",
+  "aapl_2017-2024_lb256",
+  "aapl_2017-2024_lb32",
+  "aapl_2017-2024_lb64",
+  "aapl_2017-2024_lb8",
+  "c1_2015-2022_lb32",
+  "c1_2015-2022_lb64",
+  "megacap5_2017-2024_lb128",
+  "megacap5_2017-2024_lb16",
+  "megacap5_2017-2024_lb256",
+  "megacap5_2017-2024_lb32",
+  "megacap5_2017-2024_lb64",
+  "megacap5_2017-2024_lb8",
+  "megacap5_2019-2026_lb32",
+  "megacap5_2019-2026_lb64"
+ ],
+ "datasets_with_excluded_columns": [
+  "megacap5_2015-2022_lb128",
+  "megacap5_2015-2022_lb16",
+  "megacap5_2015-2022_lb256",
+  "megacap5_2015-2022_lb32",
+  "megacap5_2015-2022_lb64",
+  "megacap5_2015-2022_lb8"
+ ],
+ "rulings": {
+  "aapl_2015-2022_lb128": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2015-2022_lb16": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2015-2022_lb256": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2015-2022_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2015-2022_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2015-2022_lb8": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2017-2024_lb128": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2017-2024_lb16": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2017-2024_lb256": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2017-2024_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2017-2024_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "aapl_2017-2024_lb8": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "c1_2015-2022_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 NEE 2015-01-02..2021-02-11 (1539 rows): split-unadjusted step x4.0016 on 2021-02-12; split 2020-10-27 ratio 4 (74 sessions before; 0.04% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 NEE 2015-01-02..2021-02-11 (1539 rows): split-unadjusted step x4.0016 on 2021-02-12; split 2020-10-27 ratio 4 (74 sessions before; 0.04% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "NEE": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1539,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.00040861750402654273,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "c1_2015-2022_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 NEE 2015-01-02..2021-02-11 (1539 rows): split-unadjusted step x4.0016 on 2021-02-12; split 2020-10-27 ratio 4 (74 sessions before; 0.04% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 NEE 2015-01-02..2021-02-11 (1539 rows): split-unadjusted step x4.0016 on 2021-02-12; split 2020-10-27 ratio 4 (74 sessions before; 0.04% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "NEE": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1539,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.00040861750402654273,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "c2_2015-2022_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "c2_2015-2022_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "megacap5_2015-2022_lb128": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)"
+     ]
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1670,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2015-2022_lb16": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)"
+     ]
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1670,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2015-2022_lb256": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)"
+     ]
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1670,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2015-2022_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)"
+     ]
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1670,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2015-2022_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)"
+     ]
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1670,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2015-2022_lb8": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD1 AAPL 2015-01-02..2020-10-29 (1468 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)",
+      "LD1 NVDA 2015-01-02..2021-08-19 (1670 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "EXCLUDED",
+     "defects": [
+      "LD2 GOOGL 2015-01-02..2016-02-10 (279 rows): zero fill: no filing precedes these rows (fundamentals_fill zero)"
+     ]
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1468,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1670,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2017-2024_lb128": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "AMZN": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1402,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": 0.0012919754906099978,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "GOOGL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1400,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": -0.007382058708433115,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1166,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2017-2024_lb16": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "AMZN": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1402,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": 0.0012919754906099978,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "GOOGL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1400,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": -0.007382058708433115,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1166,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2017-2024_lb256": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "AMZN": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1402,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": 0.0012919754906099978,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "GOOGL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1400,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": -0.007382058708433115,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1166,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2017-2024_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "AMZN": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1402,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": 0.0012919754906099978,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "GOOGL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1400,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": -0.007382058708433115,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1166,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2017-2024_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "AMZN": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1402,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": 0.0012919754906099978,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "GOOGL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1400,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": -0.007382058708433115,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1166,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2017-2024_lb8": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2017-01-03..2020-10-29 (964 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2017-01-03..2022-07-28 (1402 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2017-01-03..2022-07-26 (1400 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2017-01-03..2021-08-19 (1166 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 964,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "AMZN": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1402,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": 0.0012919754906099978,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "GOOGL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1400,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": -0.007382058708433115,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 1166,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.0032102728731941976,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2019-2026_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2019-01-02..2020-10-29 (462 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2019-01-02..2022-07-28 (900 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2019-01-02..2022-07-26 (898 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2019-01-02..2021-08-19 (664 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)",
+      "LD1 NVDA 2019-01-02..2024-08-27 (1423 rows): split-unadjusted step x9.9715 on 2024-08-28; split 2024-06-10 ratio 10 (55 sessions before; 0.28% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2019-01-02..2020-10-29 (462 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2019-01-02..2022-07-28 (900 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2019-01-02..2022-07-26 (898 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2019-01-02..2021-08-19 (664 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)",
+      "LD1 NVDA 2019-01-02..2024-08-27 (1423 rows): split-unadjusted step x9.9715 on 2024-08-28; split 2024-06-10 ratio 10 (55 sessions before; 0.28% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 462,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "AMZN": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 900,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": 0.0012919754906099978,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "GOOGL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 898,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": -0.007382058708433115,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 664,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.003210231715744749,
+       "within_2pct": true
+      },
+      {
+       "step_row": 1423,
+       "ratio": 10.0,
+       "post_over_corrected_pre_minus_1": -0.0028455544123201504,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "megacap5_2019-2026_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2019-01-02..2020-10-29 (462 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2019-01-02..2022-07-28 (900 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2019-01-02..2022-07-26 (898 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2019-01-02..2021-08-19 (664 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)",
+      "LD1 NVDA 2019-01-02..2024-08-27 (1423 rows): split-unadjusted step x9.9715 on 2024-08-28; split 2024-06-10 ratio 10 (55 sessions before; 0.28% off)"
+     ]
+    },
+    "market_cap": {
+     "ruling": "CORRECTED",
+     "defects": [
+      "LD1 AAPL 2019-01-02..2020-10-29 (462 rows): split-unadjusted step x3.9764 on 2020-10-30; split 2020-08-31 ratio 4 (43 sessions before; 0.59% off)",
+      "LD1 AMZN 2019-01-02..2022-07-28 (900 rows): split-unadjusted step x20.0258 on 2022-07-29; split 2022-06-06 ratio 20 (37 sessions before; 0.13% off)",
+      "LD1 GOOGL 2019-01-02..2022-07-26 (898 rows): split-unadjusted step x19.8524 on 2022-07-27; split 2022-07-18 ratio 20 (7 sessions before; 0.74% off)",
+      "LD1 NVDA 2019-01-02..2021-08-19 (664 rows): split-unadjusted step x4.0128 on 2021-08-20; split 2021-07-20 ratio 4 (23 sessions before; 0.32% off)",
+      "LD1 NVDA 2019-01-02..2024-08-27 (1423 rows): split-unadjusted step x9.9715 on 2024-08-28; split 2024-06-10 ratio 10 (55 sessions before; 0.28% off)"
+     ]
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {
+    "AAPL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 462,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": -0.005890000984929977,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "AMZN": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 900,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": 0.0012919754906099978,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "GOOGL": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 898,
+       "ratio": 20.0,
+       "post_over_corrected_pre_minus_1": -0.007382058708433115,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    },
+    "NVDA": {
+     "steps_remaining_total_shares": 0,
+     "steps_remaining_market_cap": 0,
+     "within_2pct": [
+      {
+       "step_row": 664,
+       "ratio": 4.0,
+       "post_over_corrected_pre_minus_1": 0.003210231715744749,
+       "within_2pct": true
+      },
+      {
+       "step_row": 1423,
+       "ratio": 10.0,
+       "post_over_corrected_pre_minus_1": -0.0028455544123201504,
+       "within_2pct": true
+      }
+     ],
+     "passes": true
+    }
+   }
+  },
+  "sector5_2015-2022_lb128": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2015-2022_lb16": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2015-2022_lb256": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2015-2022_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2015-2022_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2015-2022_lb8": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2017-2024_lb128": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2017-2024_lb16": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2017-2024_lb256": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2017-2024_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2017-2024_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2017-2024_lb8": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2019-2026_lb32": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  },
+  "sector5_2019-2026_lb64": {
+   "dataset_ruling": "not excluded (LD3 checksum, LD4 and LD5 pass)",
+   "columns": {
+    "open": {
+     "ruling": "USABLE"
+    },
+    "high": {
+     "ruling": "USABLE"
+    },
+    "low": {
+     "ruling": "USABLE"
+    },
+    "close": {
+     "ruling": "USABLE"
+    },
+    "volume": {
+     "ruling": "USABLE"
+    },
+    "week52_high": {
+     "ruling": "USABLE"
+    },
+    "week52_low": {
+     "ruling": "USABLE"
+    },
+    "total_shares": {
+     "ruling": "USABLE"
+    },
+    "market_cap": {
+     "ruling": "USABLE"
+    },
+    "cost_basis": {
+     "ruling": "USABLE"
+    },
+    "dividend": {
+     "ruling": "USABLE"
+    },
+    "split_ratio": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_high": {
+     "ruling": "USABLE"
+    },
+    "days_since_week52_low": {
+     "ruling": "USABLE"
+    },
+    "days_since_report": {
+     "ruling": "USABLE"
+    }
+   },
+   "correction_check": {}
+  }
+ },
+ "fold_geometry": {
+  "a:aapl_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 227,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 486,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 745,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 1004,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1263,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "a:aapl_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 189,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2015-12-31"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-05"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 442,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-03"
+     ],
+     "eval_window_ends": [
+      "2017-04-06",
+      "2018-04-09"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 695,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-04"
+     ],
+     "eval_window_ends": [
+      "2018-04-10",
+      "2019-04-10"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 948,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-08"
+     ],
+     "eval_window_ends": [
+      "2019-04-11",
+      "2020-04-13"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1201,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-09"
+     ],
+     "eval_window_ends": [
+      "2020-04-14",
+      "2021-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "a:aapl_2017-2024_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 226,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2018-01-09"
+     ],
+     "eval_window_ends": [
+      "2018-02-27",
+      "2019-03-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 484,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2019-01-18"
+     ],
+     "eval_window_ends": [
+      "2019-03-08",
+      "2020-03-16"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 742,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2020-01-29"
+     ],
+     "eval_window_ends": [
+      "2020-03-17",
+      "2021-03-24"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 1000,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2021-02-05"
+     ],
+     "eval_window_ends": [
+      "2021-03-25",
+      "2022-03-31"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1258,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2022-02-14"
+     ],
+     "eval_window_ends": [
+      "2022-04-01",
+      "2023-04-12"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    }
+   ]
+  },
+  "a:aapl_2017-2024_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 189,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2018-01-02"
+     ],
+     "eval_window_ends": [
+      "2018-04-06",
+      "2019-04-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 442,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2019-01-04"
+     ],
+     "eval_window_ends": [
+      "2019-04-09",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 695,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2020-01-07"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-12"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 948,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2021-01-07"
+     ],
+     "eval_window_ends": [
+      "2021-04-13",
+      "2022-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1201,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2022-01-07"
+     ],
+     "eval_window_ends": [
+      "2022-04-12",
+      "2023-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    }
+   ]
+  },
+  "a:megacap5_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1135,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2430,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3725,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5020,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6315,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": null
+    }
+   ]
+  },
+  "a:megacap5_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 948,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2016-01-04"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2216,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-05"
+     ],
+     "eval_window_ends": [
+      "2017-04-07",
+      "2018-04-11"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3484,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-08"
+     ],
+     "eval_window_ends": [
+      "2018-04-11",
+      "2019-04-15"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4752,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-11"
+     ],
+     "eval_window_ends": [
+      "2019-04-15",
+      "2020-04-16"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6020,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-14"
+     ],
+     "eval_window_ends": [
+      "2020-04-17",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": null
+    }
+   ]
+  },
+  "a:megacap5_2017-2024_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1132,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2018-01-10"
+     ],
+     "eval_window_ends": [
+      "2018-02-27",
+      "2019-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2424,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2019-01-22"
+     ],
+     "eval_window_ends": [
+      "2019-03-08",
+      "2020-03-18"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3716,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2020-01-31"
+     ],
+     "eval_window_ends": [
+      "2020-03-18",
+      "2021-03-26"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5008,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2021-02-09"
+     ],
+     "eval_window_ends": [
+      "2021-03-26",
+      "2022-04-04"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6300,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2022-02-16"
+     ],
+     "eval_window_ends": [
+      "2022-04-05",
+      "2023-04-17"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 3
+    }
+   ]
+  },
+  "a:megacap5_2017-2024_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 945,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2018-01-02"
+     ],
+     "eval_window_ends": [
+      "2018-04-06",
+      "2019-04-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2210,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2019-01-04"
+     ],
+     "eval_window_ends": [
+      "2019-04-09",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3475,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2020-01-07"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-12"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4740,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2021-01-07"
+     ],
+     "eval_window_ends": [
+      "2021-04-13",
+      "2022-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6005,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2022-01-07"
+     ],
+     "eval_window_ends": [
+      "2022-04-12",
+      "2023-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 3
+    }
+   ]
+  },
+  "a:c1_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1135,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2430,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3725,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5020,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6315,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "NEE",
+     "step": "2021-02-12",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "a:c1_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 948,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2016-01-04"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2216,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-05"
+     ],
+     "eval_window_ends": [
+      "2017-04-07",
+      "2018-04-11"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3484,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-08"
+     ],
+     "eval_window_ends": [
+      "2018-04-11",
+      "2019-04-15"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4752,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-11"
+     ],
+     "eval_window_ends": [
+      "2019-04-15",
+      "2020-04-16"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6020,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-14"
+     ],
+     "eval_window_ends": [
+      "2020-04-17",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "NEE",
+     "step": "2021-02-12",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "a:megacap5_2019-2026_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1132,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2020-01-09"
+     ],
+     "eval_window_ends": [
+      "2020-02-26",
+      "2021-03-05"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2424,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2021-01-19"
+     ],
+     "eval_window_ends": [
+      "2021-03-05",
+      "2022-03-15"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3716,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2022-01-27"
+     ],
+     "eval_window_ends": [
+      "2022-03-15",
+      "2023-03-24"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5008,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2023-02-07"
+     ],
+     "eval_window_ends": [
+      "2023-03-24",
+      "2024-04-04"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6300,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2024-02-16"
+     ],
+     "eval_window_ends": [
+      "2024-04-05",
+      "2025-04-16"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 0
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 1
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2024-08-28",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "a:megacap5_2019-2026_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 945,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2019-12-31"
+     ],
+     "eval_window_ends": [
+      "2020-04-03",
+      "2021-04-06"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2210,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2020-12-31"
+     ],
+     "eval_window_ends": [
+      "2021-04-07",
+      "2022-04-05"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3475,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2022-01-03"
+     ],
+     "eval_window_ends": [
+      "2022-04-06",
+      "2023-04-10"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4740,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2023-01-05"
+     ],
+     "eval_window_ends": [
+      "2023-04-11",
+      "2024-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6005,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2024-01-09"
+     ],
+     "eval_window_ends": [
+      "2024-04-12",
+      "2025-04-15"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 0
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 1
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2024-08-28",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "c:aapl_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 227,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 486,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 745,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 1004,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1263,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "c:aapl_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 189,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2015-12-31"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-05"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 442,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-03"
+     ],
+     "eval_window_ends": [
+      "2017-04-06",
+      "2018-04-09"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 695,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-04"
+     ],
+     "eval_window_ends": [
+      "2018-04-10",
+      "2019-04-10"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 948,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-08"
+     ],
+     "eval_window_ends": [
+      "2019-04-11",
+      "2020-04-13"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1201,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-09"
+     ],
+     "eval_window_ends": [
+      "2020-04-14",
+      "2021-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "c:aapl_2017-2024_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 226,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2018-01-09"
+     ],
+     "eval_window_ends": [
+      "2018-02-27",
+      "2019-03-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 484,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2019-01-18"
+     ],
+     "eval_window_ends": [
+      "2019-03-08",
+      "2020-03-16"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 742,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2020-01-29"
+     ],
+     "eval_window_ends": [
+      "2020-03-17",
+      "2021-03-24"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 1000,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2021-02-05"
+     ],
+     "eval_window_ends": [
+      "2021-03-25",
+      "2022-03-31"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1258,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2022-02-14"
+     ],
+     "eval_window_ends": [
+      "2022-04-01",
+      "2023-04-12"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    }
+   ]
+  },
+  "c:aapl_2017-2024_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 189,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2018-01-02"
+     ],
+     "eval_window_ends": [
+      "2018-04-06",
+      "2019-04-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 442,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2019-01-04"
+     ],
+     "eval_window_ends": [
+      "2019-04-09",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 695,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2020-01-07"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-12"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 948,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2021-01-07"
+     ],
+     "eval_window_ends": [
+      "2021-04-13",
+      "2022-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1201,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2022-01-07"
+     ],
+     "eval_window_ends": [
+      "2022-04-12",
+      "2023-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    }
+   ]
+  },
+  "c:megacap5_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1135,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2430,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3725,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5020,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6315,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": null
+    }
+   ]
+  },
+  "c:megacap5_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 948,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2016-01-04"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2216,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-05"
+     ],
+     "eval_window_ends": [
+      "2017-04-07",
+      "2018-04-11"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3484,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-08"
+     ],
+     "eval_window_ends": [
+      "2018-04-11",
+      "2019-04-15"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4752,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-11"
+     ],
+     "eval_window_ends": [
+      "2019-04-15",
+      "2020-04-16"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6020,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-14"
+     ],
+     "eval_window_ends": [
+      "2020-04-17",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": null
+    }
+   ]
+  },
+  "c:megacap5_2017-2024_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1132,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2018-01-10"
+     ],
+     "eval_window_ends": [
+      "2018-02-27",
+      "2019-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2424,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2019-01-22"
+     ],
+     "eval_window_ends": [
+      "2019-03-08",
+      "2020-03-18"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3716,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2020-01-31"
+     ],
+     "eval_window_ends": [
+      "2020-03-18",
+      "2021-03-26"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5008,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2021-02-09"
+     ],
+     "eval_window_ends": [
+      "2021-03-26",
+      "2022-04-04"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6300,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2022-02-16"
+     ],
+     "eval_window_ends": [
+      "2022-04-05",
+      "2023-04-17"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 3
+    }
+   ]
+  },
+  "c:megacap5_2017-2024_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 945,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2018-01-02"
+     ],
+     "eval_window_ends": [
+      "2018-04-06",
+      "2019-04-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2210,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2019-01-04"
+     ],
+     "eval_window_ends": [
+      "2019-04-09",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3475,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2020-01-07"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-12"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4740,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2021-01-07"
+     ],
+     "eval_window_ends": [
+      "2021-04-13",
+      "2022-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6005,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2022-01-07"
+     ],
+     "eval_window_ends": [
+      "2022-04-12",
+      "2023-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 3
+    }
+   ]
+  },
+  "c:c1_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1135,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2430,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3725,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5020,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6315,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "NEE",
+     "step": "2021-02-12",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "c:c1_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 948,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2016-01-04"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2216,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-05"
+     ],
+     "eval_window_ends": [
+      "2017-04-07",
+      "2018-04-11"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3484,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-08"
+     ],
+     "eval_window_ends": [
+      "2018-04-11",
+      "2019-04-15"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4752,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-11"
+     ],
+     "eval_window_ends": [
+      "2019-04-15",
+      "2020-04-16"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6020,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-14"
+     ],
+     "eval_window_ends": [
+      "2020-04-17",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "NEE",
+     "step": "2021-02-12",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "c:megacap5_2019-2026_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1132,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2020-01-09"
+     ],
+     "eval_window_ends": [
+      "2020-02-26",
+      "2021-03-05"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2424,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2021-01-19"
+     ],
+     "eval_window_ends": [
+      "2021-03-05",
+      "2022-03-15"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3716,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2022-01-27"
+     ],
+     "eval_window_ends": [
+      "2022-03-15",
+      "2023-03-24"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5008,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2023-02-07"
+     ],
+     "eval_window_ends": [
+      "2023-03-24",
+      "2024-04-04"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6300,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2024-02-16"
+     ],
+     "eval_window_ends": [
+      "2024-04-05",
+      "2025-04-16"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 0
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 1
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2024-08-28",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "c:megacap5_2019-2026_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 945,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2019-12-31"
+     ],
+     "eval_window_ends": [
+      "2020-04-03",
+      "2021-04-06"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2210,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2020-12-31"
+     ],
+     "eval_window_ends": [
+      "2021-04-07",
+      "2022-04-05"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3475,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2022-01-03"
+     ],
+     "eval_window_ends": [
+      "2022-04-06",
+      "2023-04-10"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4740,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2023-01-05"
+     ],
+     "eval_window_ends": [
+      "2023-04-11",
+      "2024-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6005,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2024-01-09"
+     ],
+     "eval_window_ends": [
+      "2024-04-12",
+      "2025-04-15"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 0
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 1
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2024-08-28",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "d:aapl_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 227,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 486,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 745,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 1004,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1263,
+     "n_eval": 259,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "d:aapl_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 189,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2015-12-31"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-05"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 442,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-03"
+     ],
+     "eval_window_ends": [
+      "2017-04-06",
+      "2018-04-09"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 695,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-04"
+     ],
+     "eval_window_ends": [
+      "2018-04-10",
+      "2019-04-10"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 948,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-08"
+     ],
+     "eval_window_ends": [
+      "2019-04-11",
+      "2020-04-13"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1201,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-09"
+     ],
+     "eval_window_ends": [
+      "2020-04-14",
+      "2021-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "d:aapl_2017-2024_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 226,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2018-01-09"
+     ],
+     "eval_window_ends": [
+      "2018-02-27",
+      "2019-03-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 484,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2019-01-18"
+     ],
+     "eval_window_ends": [
+      "2019-03-08",
+      "2020-03-16"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 742,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2020-01-29"
+     ],
+     "eval_window_ends": [
+      "2020-03-17",
+      "2021-03-24"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 1000,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2021-02-05"
+     ],
+     "eval_window_ends": [
+      "2021-03-25",
+      "2022-03-31"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1258,
+     "n_eval": 258,
+     "train_window_ends": [
+      "2017-02-16",
+      "2022-02-14"
+     ],
+     "eval_window_ends": [
+      "2022-04-01",
+      "2023-04-12"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    }
+   ]
+  },
+  "d:aapl_2017-2024_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 189,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2018-01-02"
+     ],
+     "eval_window_ends": [
+      "2018-04-06",
+      "2019-04-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 442,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2019-01-04"
+     ],
+     "eval_window_ends": [
+      "2019-04-09",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 695,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2020-01-07"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-12"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 948,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2021-01-07"
+     ],
+     "eval_window_ends": [
+      "2021-04-13",
+      "2022-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1201,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2022-01-07"
+     ],
+     "eval_window_ends": [
+      "2022-04-12",
+      "2023-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    }
+   ]
+  },
+  "d:megacap5_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1135,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2430,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3725,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5020,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6315,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": null
+    }
+   ]
+  },
+  "d:megacap5_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 948,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2016-01-04"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2216,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-05"
+     ],
+     "eval_window_ends": [
+      "2017-04-07",
+      "2018-04-11"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3484,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-08"
+     ],
+     "eval_window_ends": [
+      "2018-04-11",
+      "2019-04-15"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4752,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-11"
+     ],
+     "eval_window_ends": [
+      "2019-04-15",
+      "2020-04-16"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6020,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-14"
+     ],
+     "eval_window_ends": [
+      "2020-04-17",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": null
+    }
+   ]
+  },
+  "d:megacap5_2017-2024_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1132,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2018-01-10"
+     ],
+     "eval_window_ends": [
+      "2018-02-27",
+      "2019-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2424,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2019-01-22"
+     ],
+     "eval_window_ends": [
+      "2019-03-08",
+      "2020-03-18"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3716,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2020-01-31"
+     ],
+     "eval_window_ends": [
+      "2020-03-18",
+      "2021-03-26"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5008,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2021-02-09"
+     ],
+     "eval_window_ends": [
+      "2021-03-26",
+      "2022-04-04"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6300,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2017-02-16",
+      "2022-02-16"
+     ],
+     "eval_window_ends": [
+      "2022-04-05",
+      "2023-04-17"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 3
+    }
+   ]
+  },
+  "d:megacap5_2017-2024_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 945,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2018-01-02"
+     ],
+     "eval_window_ends": [
+      "2018-04-06",
+      "2019-04-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2210,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2019-01-04"
+     ],
+     "eval_window_ends": [
+      "2019-04-09",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3475,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2020-01-07"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-12"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4740,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2021-01-07"
+     ],
+     "eval_window_ends": [
+      "2021-04-13",
+      "2022-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6005,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2022-01-07"
+     ],
+     "eval_window_ends": [
+      "2022-04-12",
+      "2023-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 3
+    }
+   ]
+  },
+  "d:c1_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1135,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2430,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3725,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5020,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6315,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "NEE",
+     "step": "2021-02-12",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "d:c1_2015-2022_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 948,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2016-01-04"
+     ],
+     "eval_window_ends": [
+      "2016-04-06",
+      "2017-04-07"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2216,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2017-01-05"
+     ],
+     "eval_window_ends": [
+      "2017-04-07",
+      "2018-04-11"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3484,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2018-01-08"
+     ],
+     "eval_window_ends": [
+      "2018-04-11",
+      "2019-04-15"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4752,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2019-01-11"
+     ],
+     "eval_window_ends": [
+      "2019-04-15",
+      "2020-04-16"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6020,
+     "n_eval": 1268,
+     "train_window_ends": [
+      "2015-04-06",
+      "2020-01-14"
+     ],
+     "eval_window_ends": [
+      "2020-04-17",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "NEE",
+     "step": "2021-02-12",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "d:megacap5_2019-2026_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1132,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2020-01-09"
+     ],
+     "eval_window_ends": [
+      "2020-02-26",
+      "2021-03-05"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2424,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2021-01-19"
+     ],
+     "eval_window_ends": [
+      "2021-03-05",
+      "2022-03-15"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3716,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2022-01-27"
+     ],
+     "eval_window_ends": [
+      "2022-03-15",
+      "2023-03-24"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5008,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2023-02-07"
+     ],
+     "eval_window_ends": [
+      "2023-03-24",
+      "2024-04-04"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6300,
+     "n_eval": 1292,
+     "train_window_ends": [
+      "2019-02-15",
+      "2024-02-16"
+     ],
+     "eval_window_ends": [
+      "2024-04-05",
+      "2025-04-16"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 0
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 1
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2024-08-28",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "d:megacap5_2019-2026_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 945,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2019-12-31"
+     ],
+     "eval_window_ends": [
+      "2020-04-03",
+      "2021-04-06"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2210,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2020-12-31"
+     ],
+     "eval_window_ends": [
+      "2021-04-07",
+      "2022-04-05"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3475,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2022-01-03"
+     ],
+     "eval_window_ends": [
+      "2022-04-06",
+      "2023-04-10"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4740,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2023-01-05"
+     ],
+     "eval_window_ends": [
+      "2023-04-11",
+      "2024-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6005,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2019-04-03",
+      "2024-01-09"
+     ],
+     "eval_window_ends": [
+      "2024-04-12",
+      "2025-04-15"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 0
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 1
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2024-08-28",
+     "fold_whose_eval_block_spans_the_step": 4
+    }
+   ]
+  },
+  "c3m3:aapl_2017-2024_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 189,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2018-01-02"
+     ],
+     "eval_window_ends": [
+      "2018-04-06",
+      "2019-04-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 442,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2019-01-04"
+     ],
+     "eval_window_ends": [
+      "2019-04-09",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 695,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2020-01-07"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-12"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 948,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2021-01-07"
+     ],
+     "eval_window_ends": [
+      "2021-04-13",
+      "2022-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 1201,
+     "n_eval": 253,
+     "train_window_ends": [
+      "2017-04-04",
+      "2022-01-07"
+     ],
+     "eval_window_ends": [
+      "2022-04-12",
+      "2023-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    }
+   ]
+  },
+  "f1raw:megacap5_2015-2022_lb32": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 1135,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2016-01-11"
+     ],
+     "eval_window_ends": [
+      "2016-02-29",
+      "2017-03-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2430,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2017-01-20"
+     ],
+     "eval_window_ends": [
+      "2017-03-09",
+      "2018-03-19"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3725,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2018-01-31"
+     ],
+     "eval_window_ends": [
+      "2018-03-20",
+      "2019-03-29"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 5020,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2019-02-12"
+     ],
+     "eval_window_ends": [
+      "2019-04-01",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6315,
+     "n_eval": 1295,
+     "train_window_ends": [
+      "2015-02-18",
+      "2020-02-24"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-20"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": null
+    }
+   ]
+  },
+  "f1raw:megacap5_2017-2024_lb64": {
+   "folds": [
+    {
+     "fold": 0,
+     "n_train": 945,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2018-01-02"
+     ],
+     "eval_window_ends": [
+      "2018-04-06",
+      "2019-04-08"
+     ]
+    },
+    {
+     "fold": 1,
+     "n_train": 2210,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2019-01-04"
+     ],
+     "eval_window_ends": [
+      "2019-04-09",
+      "2020-04-08"
+     ]
+    },
+    {
+     "fold": 2,
+     "n_train": 3475,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2020-01-07"
+     ],
+     "eval_window_ends": [
+      "2020-04-09",
+      "2021-04-12"
+     ]
+    },
+    {
+     "fold": 3,
+     "n_train": 4740,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2021-01-07"
+     ],
+     "eval_window_ends": [
+      "2021-04-13",
+      "2022-04-11"
+     ]
+    },
+    {
+     "fold": 4,
+     "n_train": 6005,
+     "n_eval": 1265,
+     "train_window_ends": [
+      "2017-04-04",
+      "2022-01-07"
+     ],
+     "eval_window_ends": [
+      "2022-04-12",
+      "2023-04-14"
+     ]
+    }
+   ],
+   "ruled_steps": [
+    {
+     "ticker": "AAPL",
+     "step": "2020-10-30",
+     "fold_whose_eval_block_spans_the_step": 2
+    },
+    {
+     "ticker": "AMZN",
+     "step": "2022-07-29",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "GOOGL",
+     "step": "2022-07-27",
+     "fold_whose_eval_block_spans_the_step": 4
+    },
+    {
+     "ticker": "NVDA",
+     "step": "2021-08-20",
+     "fold_whose_eval_block_spans_the_step": 3
+    }
+   ]
+  }
+ },
+ "placebo": {
+  "a:megacap5_2015-2022_lb32": {
+   "dropped": [
+    "total_shares",
+    "market_cap",
+    "days_since_report"
+   ],
+   "placebo_drops": [
+    "days_since_week52_high",
+    "volume",
+    "cost_basis"
+   ],
+   "level_to_spread_ratio": {
+    "open": 1.3876921683336987,
+    "high": 1.3889158579521774,
+    "low": 1.3874550174378741,
+    "close": 1.38798627829205,
+    "volume": 0.7041504827488636,
+    "week52_high": 1.424694246248268,
+    "week52_low": 1.4230656474554981,
+    "total_shares": 0.9589193971041798,
+    "market_cap": 0.6725106353438453,
+    "cost_basis": 1.530752418117566,
+    "dividend": 0.0731691750908627,
+    "split_ratio": null,
+    "days_since_week52_high": 0.7449060709951099,
+    "days_since_week52_low": 2.3050979458604917,
+    "days_since_report": 1.5554072833788577
+   },
+   "n_train_union_windows": 6315
+  },
+  "a:megacap5_2015-2022_lb64": {
+   "dropped": [
+    "total_shares",
+    "market_cap",
+    "days_since_report"
+   ],
+   "placebo_drops": [
+    "days_since_week52_high",
+    "volume",
+    "cost_basis"
+   ],
+   "level_to_spread_ratio": {
+    "open": 1.4156493909925278,
+    "high": 1.4167154173896805,
+    "low": 1.415783703720251,
+    "close": 1.416131517488838,
+    "volume": 0.7016954044951805,
+    "week52_high": 1.4508720244121631,
+    "week52_low": 1.4385472517952136,
+    "total_shares": 0.9595501838839087,
+    "market_cap": 0.6813904082155039,
+    "cost_basis": 1.530752418117566,
+    "dividend": 0.07310742955038035,
+    "split_ratio": null,
+    "days_since_week52_high": 0.7589508805161065,
+    "days_since_week52_low": 2.3411305727555227,
+    "days_since_report": 1.5559825609048277
+   },
+   "n_train_union_windows": 6020
+  },
+  "c:megacap5_2015-2022_lb32": {
+   "dropped": [
+    "total_shares",
+    "market_cap",
+    "days_since_report"
+   ],
+   "placebo_drops": [
+    "days_since_week52_high",
+    "volume",
+    "cost_basis"
+   ],
+   "level_to_spread_ratio": {
+    "open": 1.3876921683336987,
+    "high": 1.3889158579521774,
+    "low": 1.3874550174378741,
+    "close": 1.38798627829205,
+    "volume": 0.7041504827488636,
+    "week52_high": 1.424694246248268,
+    "week52_low": 1.4230656474554981,
+    "total_shares": 0.9589193971041798,
+    "market_cap": 0.6725106353438453,
+    "cost_basis": 1.530752418117566,
+    "dividend": 0.0731691750908627,
+    "split_ratio": null,
+    "days_since_week52_high": 0.7449060709951099,
+    "days_since_week52_low": 2.3050979458604917,
+    "days_since_report": 1.5554072833788577
+   },
+   "n_train_union_windows": 6315
+  },
+  "c:megacap5_2015-2022_lb64": {
+   "dropped": [
+    "total_shares",
+    "market_cap",
+    "days_since_report"
+   ],
+   "placebo_drops": [
+    "days_since_week52_high",
+    "volume",
+    "cost_basis"
+   ],
+   "level_to_spread_ratio": {
+    "open": 1.4156493909925278,
+    "high": 1.4167154173896805,
+    "low": 1.415783703720251,
+    "close": 1.416131517488838,
+    "volume": 0.7016954044951805,
+    "week52_high": 1.4508720244121631,
+    "week52_low": 1.4385472517952136,
+    "total_shares": 0.9595501838839087,
+    "market_cap": 0.6813904082155039,
+    "cost_basis": 1.530752418117566,
+    "dividend": 0.07310742955038035,
+    "split_ratio": null,
+    "days_since_week52_high": 0.7589508805161065,
+    "days_since_week52_low": 2.3411305727555227,
+    "days_since_report": 1.5559825609048277
+   },
+   "n_train_union_windows": 6020
+  },
+  "d:megacap5_2015-2022_lb32": {
+   "dropped": [
+    "total_shares",
+    "market_cap",
+    "days_since_report"
+   ],
+   "placebo_drops": [
+    "days_since_week52_high",
+    "volume",
+    "cost_basis"
+   ],
+   "level_to_spread_ratio": {
+    "open": 1.3876921683336987,
+    "high": 1.3889158579521774,
+    "low": 1.3874550174378741,
+    "close": 1.38798627829205,
+    "volume": 0.7041504827488636,
+    "week52_high": 1.424694246248268,
+    "week52_low": 1.4230656474554981,
+    "total_shares": 0.9589193971041798,
+    "market_cap": 0.6725106353438453,
+    "cost_basis": 1.530752418117566,
+    "dividend": 0.0731691750908627,
+    "split_ratio": null,
+    "days_since_week52_high": 0.7449060709951099,
+    "days_since_week52_low": 2.3050979458604917,
+    "days_since_report": 1.5554072833788577
+   },
+   "n_train_union_windows": 6315
+  },
+  "d:megacap5_2015-2022_lb64": {
+   "dropped": [
+    "total_shares",
+    "market_cap",
+    "days_since_report"
+   ],
+   "placebo_drops": [
+    "days_since_week52_high",
+    "volume",
+    "cost_basis"
+   ],
+   "level_to_spread_ratio": {
+    "open": 1.4156493909925278,
+    "high": 1.4167154173896805,
+    "low": 1.415783703720251,
+    "close": 1.416131517488838,
+    "volume": 0.7016954044951805,
+    "week52_high": 1.4508720244121631,
+    "week52_low": 1.4385472517952136,
+    "total_shares": 0.9595501838839087,
+    "market_cap": 0.6813904082155039,
+    "cost_basis": 1.530752418117566,
+    "dividend": 0.07310742955038035,
+    "split_ratio": null,
+    "days_since_week52_high": 0.7589508805161065,
+    "days_since_week52_low": 2.3411305727555227,
+    "days_since_report": 1.5559825609048277
+   },
+   "n_train_union_windows": 6020
+  },
+  "f1raw:megacap5_2015-2022_lb32": {
+   "dropped": [
+    "total_shares",
+    "market_cap",
+    "days_since_report"
+   ],
+   "placebo_drops": [
+    "days_since_week52_high",
+    "volume",
+    "cost_basis"
+   ],
+   "level_to_spread_ratio": {
+    "open": 1.3876921683336987,
+    "high": 1.3889158579521774,
+    "low": 1.3874550174378741,
+    "close": 1.38798627829205,
+    "volume": 0.7041504827488636,
+    "week52_high": 1.424694246248268,
+    "week52_low": 1.4230656474554981,
+    "total_shares": 0.9589193971041798,
+    "market_cap": 0.6725106353438453,
+    "cost_basis": 1.530752418117566,
+    "dividend": 0.0731691750908627,
+    "split_ratio": null,
+    "days_since_week52_high": 0.7449060709951099,
+    "days_since_week52_low": 2.3050979458604917,
+    "days_since_report": 1.5554072833788577
+   },
+   "n_train_union_windows": 6315
+  }
+ },
+ "cells": {
+  "a": {
+   "readout": "rff",
+   "ridge": 100000.0,
+   "d": 16,
+   "rff_features": 256,
+   "rff_gamma": "median"
+  },
+  "c": {
+   "readout": "rff",
+   "ridge": 1.0,
+   "rff_features": 256,
+   "rff_gamma": "median",
+   "d": 16,
+   "theta": null
+  },
+  "d": {
+   "readout": "linear",
+   "ridge": "gcv",
+   "d": 16,
+   "theta": null
+  },
+  "c3m3": {
+   "readout": "linear",
+   "ridge": "gcv",
+   "d": 16,
+   "theta": 21.0
+  },
+  "f1raw": {
+   "readout": "linear",
+   "ridge": "gcv",
+   "d": 16,
+   "theta": null,
+   "proto": {
+    "target": "abs",
+    "features": "raw",
+    "alignment": "previous"
+   }
+  }
+ }
+}

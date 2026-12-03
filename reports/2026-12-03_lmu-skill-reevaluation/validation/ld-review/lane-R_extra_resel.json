@@ -1,0 +1,487 @@
+{
+ "provenance": {
+  "script": "tmp/reeval-ld-review/lane-R/scripts/lane_r_recompute.py",
+  "script_sha256": "08e1c5079294f655dbae00a8fba97fe7fab3e815196770ed7874e36e535b7456",
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+   "version": "v1.0"
+  },
+  "activate": {
+   "pinned_env": {
+    "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+    "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+    "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+    "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
+    "manifest_built_utc": "2026-12-03T13:14:52Z"
+   },
+   "activated_utc": "2026-12-03T18:23:45Z",
+   "pins_verified": {
+    "model": {
+     "distribution": "juniper-recurrence-model",
+     "version": "0.6.0",
+     "module_version": "0.6.0",
+     "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+     "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+     "pin_root": "tmp/reeval/pins/model",
+     "files_verified": 9,
+     "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py"
+    },
+    "app": {
+     "distribution": "juniper-recurrence",
+     "version": "0.8.1",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 23,
+     "identical_to_wheel": true,
+     "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+    },
+    "model_core": {
+     "distribution": "juniper-model-core",
+     "version": "0.3.2",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 18
+    },
+    "data_client": {
+     "distribution": "juniper-data-client",
+     "version": "0.6.0",
+     "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+     "files_verified": 5,
+     "validate_npz_contract": "juniper_data_client/contract.py"
+    },
+    "harness": {
+     "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+     "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+    }
+   },
+   "modules_loaded": {
+    "juniper_recurrence_model": [
+     "juniper_recurrence_model",
+     "juniper_recurrence_model._readout_mlp",
+     "juniper_recurrence_model._version",
+     "juniper_recurrence_model.data",
+     "juniper_recurrence_model.model",
+     "juniper_recurrence_model.readouts",
+     "juniper_recurrence_model.units",
+     "juniper_recurrence_model.units.lmu_varstep"
+    ],
+    "juniper_recurrence": [
+     "juniper_recurrence",
+     "juniper_recurrence._folds",
+     "juniper_recurrence._readout",
+     "juniper_recurrence._version",
+     "juniper_recurrence.schemas"
+    ],
+    "juniper_model_core": [
+     "juniper_model_core",
+     "juniper_model_core._metrics",
+     "juniper_model_core._version",
+     "juniper_model_core.crossval",
+     "juniper_model_core.crossval.executor",
+     "juniper_model_core.crossval.metrics",
+     "juniper_model_core.crossval.splits",
+     "juniper_model_core.events",
+     "juniper_model_core.interfaces",
+     "juniper_model_core.lifecycle",
+     "juniper_model_core.serialization",
+     "juniper_model_core.topology",
+     "juniper_model_core.validation"
+    ],
+    "juniper_data_client": [
+     "juniper_data_client",
+     "juniper_data_client.client",
+     "juniper_data_client.constants",
+     "juniper_data_client.contract",
+     "juniper_data_client.exceptions"
+    ]
+   },
+   "interpreter": {
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "python": "3.14.7",
+    "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+    "gil_enabled": true,
+    "flags": {
+     "isolated": 0,
+     "dont_write_bytecode": 1,
+     "ignore_environment": 0,
+     "no_user_site": 0
+    },
+    "sys_dont_write_bytecode": true
+   },
+   "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.17.1",
+    "scipy_imported": false,
+    "pyyaml": "6.0.3"
+   },
+   "blas": {
+    "requested_threads": "1",
+    "numpy_imported_before_activate": false,
+    "numpy_build": {
+     "blas": {
+      "name": "blas",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     },
+     "lapack": {
+      "name": "lapack",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     }
+    },
+    "runtime": [
+     {
+      "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+      "symbol_prefix": "openblas_",
+      "num_threads": 1,
+      "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+      "corename": "Zen",
+      "parallel": 1
+     }
+    ]
+   },
+   "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "GOTO_NUM_THREADS": null,
+    "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "host": {
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "logical_cpus": 16
+   },
+   "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+   }
+  },
+  "written_utc": "2026-12-03T18:23:46Z"
+ },
+ "asrun_reproduced": true,
+ "rows": [
+  {
+   "rank_before": 1,
+   "cfg": {
+    "d": 16,
+    "embargo": null,
+    "embargo_days": null,
+    "min_train": null,
+    "mlp_hidden": null,
+    "mlp_lr": null,
+    "mlp_max_epochs": null,
+    "mlp_patience": null,
+    "mlp_weight_decay": null,
+    "n_folds": 5,
+    "proto": {
+     "alignment": "previous",
+     "clamp": false,
+     "const_guard": null,
+     "feature_subset": null,
+     "features": "raw",
+     "gamma_scale": null,
+     "null_abstain": false,
+     "std_guard": null,
+     "target": "y",
+     "theta_multipliers": null
+    },
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 100000.0,
+    "scheme": "expanding",
+    "theta": null
+   },
+   "stored_mean_cv_r2": -0.0036068096301487516,
+   "mean_cv_r2_before": -0.0036068096301487516,
+   "mean_cv_r2_after": -0.003606871195862397,
+   "rank_after_among_these": 1
+  },
+  {
+   "rank_before": 2,
+   "cfg": {
+    "d": 16,
+    "embargo": null,
+    "embargo_days": null,
+    "min_train": null,
+    "mlp_hidden": null,
+    "mlp_lr": null,
+    "mlp_max_epochs": null,
+    "mlp_patience": null,
+    "mlp_weight_decay": null,
+    "n_folds": 5,
+    "proto": {
+     "alignment": "previous",
+     "clamp": false,
+     "const_guard": null,
+     "feature_subset": null,
+     "features": "raw",
+     "gamma_scale": null,
+     "null_abstain": false,
+     "std_guard": null,
+     "target": "y",
+     "theta_multipliers": null
+    },
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 30000.0,
+    "scheme": "expanding",
+    "theta": null
+   },
+   "stored_mean_cv_r2": -0.0036200298726998276,
+   "mean_cv_r2_before": -0.0036200298726998276,
+   "mean_cv_r2_after": -0.003620230976302439,
+   "rank_after_among_these": 2
+  },
+  {
+   "rank_before": 3,
+   "cfg": {
+    "d": 16,
+    "embargo": null,
+    "embargo_days": null,
+    "min_train": null,
+    "mlp_hidden": null,
+    "mlp_lr": null,
+    "mlp_max_epochs": null,
+    "mlp_patience": null,
+    "mlp_weight_decay": null,
+    "n_folds": 5,
+    "proto": {
+     "alignment": "previous",
+     "clamp": false,
+     "const_guard": null,
+     "feature_subset": null,
+     "features": "raw",
+     "gamma_scale": null,
+     "null_abstain": false,
+     "std_guard": null,
+     "target": "y",
+     "theta_multipliers": null
+    },
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 10000.0,
+    "scheme": "expanding",
+    "theta": null
+   },
+   "stored_mean_cv_r2": -0.0036565576992359165,
+   "mean_cv_r2_before": -0.0036565576992359165,
+   "mean_cv_r2_after": -0.0036571414140291005,
+   "rank_after_among_these": 3
+  },
+  {
+   "rank_before": 4,
+   "cfg": {
+    "d": 16,
+    "embargo": null,
+    "embargo_days": null,
+    "min_train": null,
+    "mlp_hidden": null,
+    "mlp_lr": null,
+    "mlp_max_epochs": null,
+    "mlp_patience": null,
+    "mlp_weight_decay": null,
+    "n_folds": 5,
+    "proto": {
+     "alignment": "previous",
+     "clamp": false,
+     "const_guard": null,
+     "feature_subset": null,
+     "features": "raw",
+     "gamma_scale": null,
+     "null_abstain": false,
+     "std_guard": null,
+     "target": "y",
+     "theta_multipliers": null
+    },
+    "readout": "linear",
+    "rff_features": null,
+    "rff_gamma": null,
+    "ridge": 1000000.0,
+    "scheme": "expanding",
+    "theta": null
+   },
+   "stored_mean_cv_r2": -0.003684556320107515,
+   "mean_cv_r2_before": -0.003684556320107515,
+   "mean_cv_r2_after": -0.003672320047716234,
+   "rank_after_among_these": 4
+  },
+  {
+   "rank_before": 5,
+   "cfg": {
+    "d": 16,
+    "embargo": null,
+    "embargo_days": null,
+    "min_train": null,
+    "mlp_hidden": null,
+    "mlp_lr": null,
+    "mlp_max_epochs": null,
+    "mlp_patience": null,
+    "mlp_weight_decay": null,
+    "n_folds": 5,
+    "proto": {
+     "alignment": "previous",
+     "clamp": false,
+     "const_guard": null,
+     "feature_subset": null,
+     "features": "raw",
+     "gamma_scale": null,
+     "null_abstain": false,
+     "std_guard": null,
+     "target": "y",
+     "theta_multipliers": null
+    },
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 3000.0,
+    "scheme": "expanding",
+    "theta": null
+   },
+   "stored_mean_cv_r2": -0.0037667605042771245,
+   "mean_cv_r2_before": -0.0037667605042771245,
+   "mean_cv_r2_after": -0.0037687044738409538,
+   "rank_after_among_these": 5
+  },
+  {
+   "rank_before": 6,
+   "cfg": {
+    "d": 16,
+    "embargo": null,
+    "embargo_days": null,
+    "min_train": null,
+    "mlp_hidden": null,
+    "mlp_lr": null,
+    "mlp_max_epochs": null,
+    "mlp_patience": null,
+    "mlp_weight_decay": null,
+    "n_folds": 5,
+    "proto": {
+     "alignment": "previous",
+     "clamp": false,
+     "const_guard": null,
+     "feature_subset": null,
+     "features": "raw",
+     "gamma_scale": null,
+     "null_abstain": false,
+     "std_guard": null,
+     "target": "y",
+     "theta_multipliers": [
+      0.1,
+      0.33,
+      1.0
+     ]
+    },
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 1000.0,
+    "scheme": "expanding",
+    "theta": null
+   },
+   "stored_mean_cv_r2": -0.0039049366606458504,
+   "mean_cv_r2_before": -0.0039049366606458504,
+   "mean_cv_r2_after": -0.003912759988975104,
+   "rank_after_among_these": 6
+  },
+  {
+   "rank_before": 7,
+   "cfg": {
+    "d": 16,
+    "embargo": null,
+    "embargo_days": null,
+    "min_train": null,
+    "mlp_hidden": null,
+    "mlp_lr": null,
+    "mlp_max_epochs": null,
+    "mlp_patience": null,
+    "mlp_weight_decay": null,
+    "n_folds": 5,
+    "proto": {
+     "alignment": "previous",
+     "clamp": false,
+     "const_guard": null,
+     "feature_subset": null,
+     "features": "raw",
+     "gamma_scale": null,
+     "null_abstain": false,
+     "std_guard": null,
+     "target": "y",
+     "theta_multipliers": [
+      0.25,
+      1.0
+     ]
+    },
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 1000.0,
+    "scheme": "expanding",
+    "theta": null
+   },
+   "stored_mean_cv_r2": -0.00392422987662688,
+   "mean_cv_r2_before": -0.00392422987662688,
+   "mean_cv_r2_after": -0.003920263615515572,
+   "rank_after_among_these": 7
+  },
+  {
+   "rank_before": 8,
+   "cfg": {
+    "d": 16,
+    "embargo": null,
+    "embargo_days": null,
+    "min_train": null,
+    "mlp_hidden": null,
+    "mlp_lr": null,
+    "mlp_max_epochs": null,
+    "mlp_patience": null,
+    "mlp_weight_decay": null,
+    "n_folds": 5,
+    "proto": {
+     "alignment": "previous",
+     "clamp": false,
+     "const_guard": null,
+     "feature_subset": null,
+     "features": "raw",
+     "gamma_scale": null,
+     "null_abstain": false,
+     "std_guard": null,
+     "target": "y",
+     "theta_multipliers": [
+      0.05,
+      0.2,
+      1.0,
+      3.0
+     ]
+    },
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 1000.0,
+    "scheme": "expanding",
+    "theta": null
+   },
+   "stored_mean_cv_r2": -0.003936910034351093,
+   "mean_cv_r2_before": -0.003936910034351093,
+   "mean_cv_r2_after": -0.003971026328607548,
+   "rank_after_among_these": 8
+  }
+ ],
+ "top_after": 1,
+ "margin_after_rank1_minus_best_other": 1.3359780440042133e-05
+}
