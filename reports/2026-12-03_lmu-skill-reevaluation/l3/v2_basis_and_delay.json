@@ -1,0 +1,690 @@
+{
+ "activate": {
+  "activated_utc": "2026-12-03T14:18:03Z",
+  "blas": {
+   "numpy_build": {
+    "blas": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "blas",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    },
+    "lapack": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "lapack",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    }
+   },
+   "numpy_imported_before_activate": false,
+   "requested_threads": "1",
+   "runtime": [
+    {
+     "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+     "corename": "Zen",
+     "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+     "num_threads": 1,
+     "parallel": 1,
+     "symbol_prefix": "openblas_"
+    }
+   ]
+  },
+  "host": {
+   "logical_cpus": 16,
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+  },
+  "interpreter": {
+   "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "ignore_environment": 1,
+    "isolated": 1,
+    "no_user_site": 1
+   },
+   "gil_enabled": true,
+   "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+   "python": "3.14.7",
+   "sys_dont_write_bytecode": true
+  },
+  "modules_loaded": {
+   "juniper_data_client": [
+    "juniper_data_client",
+    "juniper_data_client.client",
+    "juniper_data_client.constants",
+    "juniper_data_client.contract",
+    "juniper_data_client.exceptions"
+   ],
+   "juniper_model_core": [
+    "juniper_model_core",
+    "juniper_model_core._metrics",
+    "juniper_model_core._version",
+    "juniper_model_core.crossval",
+    "juniper_model_core.crossval.executor",
+    "juniper_model_core.crossval.metrics",
+    "juniper_model_core.crossval.splits",
+    "juniper_model_core.events",
+    "juniper_model_core.interfaces",
+    "juniper_model_core.lifecycle",
+    "juniper_model_core.serialization",
+    "juniper_model_core.topology",
+    "juniper_model_core.validation"
+   ],
+   "juniper_recurrence": [
+    "juniper_recurrence",
+    "juniper_recurrence._folds",
+    "juniper_recurrence._readout",
+    "juniper_recurrence._version",
+    "juniper_recurrence.schemas"
+   ],
+   "juniper_recurrence_model": [
+    "juniper_recurrence_model",
+    "juniper_recurrence_model._readout_mlp",
+    "juniper_recurrence_model._version",
+    "juniper_recurrence_model.data",
+    "juniper_recurrence_model.model",
+    "juniper_recurrence_model.readouts",
+    "juniper_recurrence_model.units",
+    "juniper_recurrence_model.units.lmu_varstep"
+   ]
+  },
+  "packages": {
+   "numpy": "2.5.3",
+   "pyyaml": "6.0.3",
+   "scipy": "1.17.1",
+   "scipy_imported": false
+  },
+  "pinned_env": {
+   "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+   "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+   "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+   "manifest_built_utc": "2026-12-03T13:14:52Z",
+   "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+  },
+  "pins_verified": {
+   "app": {
+    "distribution": "juniper-recurrence",
+    "files_verified": 23,
+    "identical_to_wheel": true,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.8.1",
+    "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+   },
+   "data_client": {
+    "distribution": "juniper-data-client",
+    "files_verified": 5,
+    "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+    "validate_npz_contract": "juniper_data_client/contract.py",
+    "version": "0.6.0"
+   },
+   "harness": {
+    "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+    "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+   },
+   "model": {
+    "distribution": "juniper-recurrence-model",
+    "files_verified": 9,
+    "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+    "module_version": "0.6.0",
+    "pin_root": "tmp/reeval/pins/model",
+    "version": "0.6.0",
+    "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+   },
+   "model_core": {
+    "distribution": "juniper-model-core",
+    "files_verified": 18,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.3.2"
+   }
+  },
+  "prereg": null,
+  "thread_env": {
+   "GOTO_NUM_THREADS": null,
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "archive": {
+  "archive_sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403",
+  "members_verified": 104,
+  "registry_entries": {
+   "confirmation": 8,
+   "datasets": 36
+  },
+  "verified_utc": "2026-12-03T14:18:04Z"
+ },
+ "basis": {
+  "d": 12,
+  "endpoints_exact": {
+   "P_i(0)": [
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "P_i(1)": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "endpoints_model": {
+   "P_i(0)": [
+    1.0,
+    -1.0,
+    1.0,
+    -1.0,
+    1.0000000000000004,
+    -0.9999999999999993,
+    1.0000000000000009,
+    -1.0,
+    1.0000000000000013,
+    -1.0000000000000009,
+    1.0000000000000009,
+    -1.0000000000000009
+   ],
+   "P_i(1)": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0000000000000004,
+    0.9999999999999993,
+    1.0000000000000009,
+    1.0,
+    1.0000000000000013,
+    1.0000000000000009,
+    1.0000000000000009,
+    1.0000000000000009
+   ]
+  },
+  "grid": "theta'/theta = k/1000, k = 0..1000",
+  "max_abs_diff_model_vs_exact_eq3": 1.942890293094024e-15
+ },
+ "environment": {
+  "graphviz_dot": "dot - graphviz version 14.1.2 (0)",
+  "matplotlib": "3.10.9",
+  "matplotlib_backend": "Agg",
+  "mpmath": "1.3.0",
+  "numpy": "2.5.3",
+  "python": "3.14.7",
+  "scipy": "1.17.1"
+ },
+ "generated_utc": "2026-12-03T14:18:07Z",
+ "impulse_paper_point": {
+  "d": 12,
+  "dt_over_theta": 0.001,
+  "gap": 0.001,
+  "n_steps": 7731,
+  "per_theta_prime": [
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": 0.011999305316037434,
+     "error_vs_ideal_path_b": 0.011999303882473167,
+     "ideal_theta_prime_plus_half_step": 0.5,
+     "path_a_minus_path_b": 1.4335642672946847e-09,
+     "path_a_model_rollout": 0.5119993053160374,
+     "path_b_expm_resolvent": 0.5119993038824732
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": 1.3460788039765248e-11,
+     "error_vs_ideal_path_b": -2.220446049250313e-16,
+     "ideal": 1.0,
+     "path_a_minus_path_b": 1.3461010084370173e-11,
+     "path_a_model_rollout_sum": 1.0000000000134608,
+     "path_b_expm_resolvent": 0.9999999999999998
+    },
+    "peak_step": 1,
+    "peak_time_over_theta": 0.001,
+    "response_l1_norm": 3.4193972190292605,
+    "theta_prime_over_theta": 0.0
+   },
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": -0.00033973277609788965,
+     "error_vs_ideal_path_b": -0.00033973327367675665,
+     "ideal_theta_prime_plus_half_step": 250.5,
+     "path_a_minus_path_b": 4.97578866998083e-10,
+     "path_a_model_rollout": 250.4996602672239,
+     "path_b_expm_resolvent": 250.49966026672632
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": -6.068923141810956e-12,
+     "error_vs_ideal_path_b": 5.995204332975845e-15,
+     "ideal": 1.0,
+     "path_a_minus_path_b": -6.0749183461439316e-12,
+     "path_a_model_rollout_sum": 0.9999999999939311,
+     "path_b_expm_resolvent": 1.000000000000006
+    },
+    "peak_step": 243,
+    "peak_time_over_theta": 0.243,
+    "response_l1_norm": 1.5898867189081483,
+    "theta_prime_over_theta": 0.25
+   },
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": -0.00022555947396085685,
+     "error_vs_ideal_path_b": -0.00022556271625262525,
+     "ideal_theta_prime_plus_half_step": 500.5,
+     "path_a_minus_path_b": 3.2422917684016284e-09,
+     "path_a_model_rollout": 500.49977444052604,
+     "path_b_expm_resolvent": 500.49977443728375
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": -1.4017120797404914e-11,
+     "error_vs_ideal_path_b": 1.3100631690576847e-14,
+     "ideal": 1.0,
+     "path_a_minus_path_b": -1.403022142909549e-11,
+     "path_a_model_rollout_sum": 0.9999999999859829,
+     "path_b_expm_resolvent": 1.000000000000013
+    },
+    "peak_step": 488,
+    "peak_time_over_theta": 0.488,
+    "response_l1_norm": 1.6939505397616825,
+    "theta_prime_over_theta": 0.5
+   },
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": -0.00019839832134493918,
+     "error_vs_ideal_path_b": -0.0001983980383784001,
+     "ideal_theta_prime_plus_half_step": 750.5,
+     "path_a_minus_path_b": -2.829665390891023e-10,
+     "path_a_model_rollout": 750.4998016016787,
+     "path_b_expm_resolvent": 750.4998016019616
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": -6.606160063427069e-12,
+     "error_vs_ideal_path_b": 2.020605904817785e-14,
+     "ideal": 1.0,
+     "path_a_minus_path_b": -6.626366122475247e-12,
+     "path_a_model_rollout_sum": 0.9999999999933938,
+     "path_b_expm_resolvent": 1.0000000000000202
+    },
+    "peak_step": 732,
+    "peak_time_over_theta": 0.732,
+    "response_l1_norm": 1.982713368630749,
+    "theta_prime_over_theta": 0.75
+   },
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": -0.000999315305307391,
+     "error_vs_ideal_path_b": -0.0009993160749672825,
+     "ideal_theta_prime_plus_half_step": 1000.5,
+     "path_a_minus_path_b": 7.696598913753405e-10,
+     "path_a_model_rollout": 1000.4990006846947,
+     "path_b_expm_resolvent": 1000.499000683925
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": -1.1390222098839331e-11,
+     "error_vs_ideal_path_b": 2.6423307986078726e-14,
+     "ideal": 1.0,
+     "path_a_minus_path_b": -1.141664540682541e-11,
+     "path_a_model_rollout_sum": 0.9999999999886098,
+     "path_b_expm_resolvent": 1.0000000000000264
+    },
+    "peak_step": 982,
+    "peak_time_over_theta": 0.982,
+    "response_l1_norm": 2.705170292396408,
+    "theta_prime_over_theta": 1.0
+   }
+  ],
+  "state_rel_err_model_vs_expm": 1.136191987650276e-11,
+  "state_tolerance": 1e-06,
+  "state_within_tolerance": true,
+  "theta": 1.0
+ },
+ "impulse_study_point": {
+  "d": 16,
+  "dt_over_theta": 0.01098901098901099,
+  "gap": 1.0,
+  "n_steps": 620,
+  "per_theta_prime": [
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": 0.2293046020431917,
+     "error_vs_ideal_path_b": 0.22930459584416252,
+     "ideal_theta_prime_plus_half_step": 0.5,
+     "path_a_minus_path_b": 6.199029178866056e-09,
+     "path_a_model_rollout": 0.7293046020431917,
+     "path_b_expm_resolvent": 0.7293045958441625
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": 1.54336565749702e-09,
+     "error_vs_ideal_path_b": -1.1102230246251565e-16,
+     "ideal": 1.0,
+     "path_a_minus_path_b": 1.5433657685193225e-09,
+     "path_a_model_rollout_sum": 1.0000000015433657,
+     "path_b_expm_resolvent": 0.9999999999999999
+    },
+    "peak_step": 1,
+    "peak_time_over_theta": 0.01098901098901099,
+    "response_l1_norm": 3.854544526660215,
+    "theta_prime_over_theta": 0.0
+   },
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": -0.0015460256938126804,
+     "error_vs_ideal_path_b": -0.0015460302193694986,
+     "ideal_theta_prime_plus_half_step": 23.25,
+     "path_a_minus_path_b": 4.525556818180121e-09,
+     "path_a_model_rollout": 23.248453974306187,
+     "path_b_expm_resolvent": 23.24845396978063
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": -2.621309169725805e-09,
+     "error_vs_ideal_path_b": -8.881784197001252e-16,
+     "ideal": 1.0,
+     "path_a_minus_path_b": -2.6213082815473854e-09,
+     "path_a_model_rollout_sum": 0.9999999973786908,
+     "path_b_expm_resolvent": 0.9999999999999991
+    },
+    "peak_step": 23,
+    "peak_time_over_theta": 0.25274725274725274,
+    "response_l1_norm": 1.6452384683027572,
+    "theta_prime_over_theta": 0.25
+   },
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": -0.0027437881776464224,
+     "error_vs_ideal_path_b": -0.002743799920352785,
+     "ideal_theta_prime_plus_half_step": 46.0,
+     "path_a_minus_path_b": 1.1742706362838362e-08,
+     "path_a_model_rollout": 45.997256211822354,
+     "path_b_expm_resolvent": 45.99725620007965
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": -2.4687779598409065e-09,
+     "error_vs_ideal_path_b": -2.4424906541753444e-15,
+     "ideal": 1.0,
+     "path_a_minus_path_b": -2.4687755173502524e-09,
+     "path_a_model_rollout_sum": 0.999999997531222,
+     "path_b_expm_resolvent": 0.9999999999999976
+    },
+    "peak_step": 45,
+    "peak_time_over_theta": 0.4945054945054945,
+    "response_l1_norm": 1.792950220978729,
+    "theta_prime_over_theta": 0.5
+   },
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": 0.0032784025915901793,
+     "error_vs_ideal_path_b": 0.003278253867037506,
+     "ideal_theta_prime_plus_half_step": 68.75,
+     "path_a_minus_path_b": 1.4872455267322948e-07,
+     "path_a_model_rollout": 68.75327840259159,
+     "path_b_expm_resolvent": 68.75327825386704
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": -4.770157380207252e-09,
+     "error_vs_ideal_path_b": -3.1086244689504383e-15,
+     "ideal": 1.0,
+     "path_a_minus_path_b": -4.770154271582783e-09,
+     "path_a_model_rollout_sum": 0.9999999952298426,
+     "path_b_expm_resolvent": 0.9999999999999969
+    },
+    "peak_step": 68,
+    "peak_time_over_theta": 0.7472527472527473,
+    "response_l1_norm": 2.136282948672398,
+    "theta_prime_over_theta": 0.75
+   },
+   {
+    "centroid_steps": {
+     "error_vs_ideal_path_a": -0.011039636027987854,
+     "error_vs_ideal_path_b": -0.011039797789322847,
+     "ideal_theta_prime_plus_half_step": 91.5,
+     "path_a_minus_path_b": 1.6176133499357093e-07,
+     "path_a_model_rollout": 91.48896036397201,
+     "path_b_expm_resolvent": 91.48896020221068
+    },
+    "dc_gain": {
+     "error_vs_ideal_path_a": -4.532987762928542e-09,
+     "error_vs_ideal_path_b": -3.6637359812630166e-15,
+     "ideal": 1.0,
+     "path_a_minus_path_b": -4.532984099192561e-09,
+     "path_a_model_rollout_sum": 0.9999999954670122,
+     "path_b_expm_resolvent": 0.9999999999999963
+    },
+    "peak_step": 90,
+    "peak_time_over_theta": 0.989010989010989,
+    "response_l1_norm": 2.918187913407746,
+    "theta_prime_over_theta": 1.0
+   }
+  ],
+  "state_rel_err_model_vs_expm": 2.4000185077943017e-09,
+  "state_tolerance": 1e-06,
+  "state_within_tolerance": true,
+  "theta": 91.0
+ },
+ "model_A_B_equal_equation_2_exactly": {
+  "12": true,
+  "16": true
+ },
+ "plan": {
+  "matches_written_against": true,
+  "path": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md",
+  "sha256": "7a63ae7521b144c4078f3014958f32d8e3388e81c39f5e92c740b642cc790e59",
+  "written_against_sha256": "7a63ae7521b144c4078f3014958f32d8e3388e81c39f5e92c740b642cc790e59"
+ },
+ "png": "v2_basis_and_delay.png",
+ "prereg": {
+  "checked": false,
+  "reason": "line L3 is not among the lines the Phase-1 pre-registration gates (its PR-8.1 names LD, L0 and L1); per the orchestrator's instruction of 2026-12-03 this script records the plan's sha256 and activate()'s record instead"
+ },
+ "script": {
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py",
+  "sha256": "c1201368372107bd15ae370c0f9ec262837fa7eebee39c7455a913d12b626007"
+ },
+ "seeds": {
+  "none": "this figure uses no randomness"
+ },
+ "transfer_function": {
+  "error_level": 0.1,
+  "grid": "theta*omega = logspace(-2, 3, 2001)",
+  "rows": [
+   {
+    "d": 12,
+    "error_at_theta_omega_1": 1.6270863136391272e-15,
+    "first_theta_omega_with_error_above_level": 16.31172909227838,
+    "max_abs_diff_numpy_vs_mpmath50": 9.469747252991006e-16,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.359310757689865,
+    "theta_prime_over_theta": 0.0,
+    "within_tolerance": true
+   },
+   {
+    "d": 12,
+    "error_at_theta_omega_1": 1.5700924586837752e-16,
+    "first_theta_omega_with_error_above_level": 18.945235143565913,
+    "max_abs_diff_numpy_vs_mpmath50": 5.551115123125783e-16,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.5787695952971594,
+    "theta_prime_over_theta": 0.25,
+    "within_tolerance": true
+   },
+   {
+    "d": 12,
+    "error_at_theta_omega_1": 1.2412670766236366e-16,
+    "first_theta_omega_with_error_above_level": 18.407720014689563,
+    "max_abs_diff_numpy_vs_mpmath50": 4.4256872386577647e-16,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.533976667890797,
+    "theta_prime_over_theta": 0.5,
+    "within_tolerance": true
+   },
+   {
+    "d": 12,
+    "error_at_theta_omega_1": 1.1102230246251565e-16,
+    "first_theta_omega_with_error_above_level": 18.620871366628677,
+    "max_abs_diff_numpy_vs_mpmath50": 5.551115123125783e-16,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.5517392805523897,
+    "theta_prime_over_theta": 0.75,
+    "within_tolerance": true
+   },
+   {
+    "d": 12,
+    "error_at_theta_omega_1": 2.220446049250313e-16,
+    "first_theta_omega_with_error_above_level": 19.386526359522076,
+    "max_abs_diff_numpy_vs_mpmath50": 1.577923392343183e-15,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.6155438632935064,
+    "theta_prime_over_theta": 1.0,
+    "within_tolerance": true
+   },
+   {
+    "d": 16,
+    "error_at_theta_omega_1": 0.0,
+    "first_theta_omega_with_error_above_level": 23.442288153199225,
+    "max_abs_diff_numpy_vs_mpmath50": 4.440892098500626e-16,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.4651430095749516,
+    "theta_prime_over_theta": 0.0,
+    "within_tolerance": true
+   },
+   {
+    "d": 16,
+    "error_at_theta_omega_1": 2.7755575615628914e-17,
+    "first_theta_omega_with_error_above_level": 26.45452694724049,
+    "max_abs_diff_numpy_vs_mpmath50": 4.577566798522237e-16,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.6534079342025305,
+    "theta_prime_over_theta": 0.25,
+    "within_tolerance": true
+   },
+   {
+    "d": 16,
+    "error_at_theta_omega_1": 5.551115123125783e-17,
+    "first_theta_omega_with_error_above_level": 25.852348395621913,
+    "max_abs_diff_numpy_vs_mpmath50": 3.831501141992745e-16,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.6157717747263696,
+    "theta_prime_over_theta": 0.5,
+    "within_tolerance": true
+   },
+   {
+    "d": 16,
+    "error_at_theta_omega_1": 1.1102230246251565e-16,
+    "first_theta_omega_with_error_above_level": 26.151704481379973,
+    "max_abs_diff_numpy_vs_mpmath50": 6.497413668604471e-16,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.6344815300862483,
+    "theta_prime_over_theta": 0.75,
+    "within_tolerance": true
+   },
+   {
+    "d": 16,
+    "error_at_theta_omega_1": 1.1102230246251565e-16,
+    "first_theta_omega_with_error_above_level": 26.760855931993333,
+    "max_abs_diff_numpy_vs_mpmath50": 1.887379141862766e-15,
+    "numpy_vs_mpmath_tolerance": 1e-09,
+    "that_over_d": 1.6725534957495833,
+    "theta_prime_over_theta": 1.0,
+    "within_tolerance": true
+   }
+  ],
+  "shortest_period_days_within_level": [
+   {
+    "d": 16,
+    "lookback": 32,
+    "period_days": 11.79322392546278,
+    "theta_days": 44.0,
+    "theta_prime_over_theta": 0.0
+   },
+   {
+    "d": 16,
+    "lookback": 32,
+    "period_days": 10.450391120856528,
+    "theta_days": 44.0,
+    "theta_prime_over_theta": 0.25
+   },
+   {
+    "d": 16,
+    "lookback": 32,
+    "period_days": 10.693812000565496,
+    "theta_days": 44.0,
+    "theta_prime_over_theta": 0.5
+   },
+   {
+    "d": 16,
+    "lookback": 32,
+    "period_days": 10.571400946838533,
+    "theta_days": 44.0,
+    "theta_prime_over_theta": 0.75
+   },
+   {
+    "d": 16,
+    "lookback": 32,
+    "period_days": 10.33076648289811,
+    "theta_days": 44.0,
+    "theta_prime_over_theta": 1.0
+   },
+   {
+    "d": 16,
+    "lookback": 64,
+    "period_days": 24.390531300388933,
+    "theta_days": 91.0,
+    "theta_prime_over_theta": 0.0
+   },
+   {
+    "d": 16,
+    "lookback": 64,
+    "period_days": 21.613308909044186,
+    "theta_days": 91.0,
+    "theta_prime_over_theta": 0.25
+   },
+   {
+    "d": 16,
+    "lookback": 64,
+    "period_days": 22.116747546624097,
+    "theta_days": 91.0,
+    "theta_prime_over_theta": 0.5
+   },
+   {
+    "d": 16,
+    "lookback": 64,
+    "period_days": 21.863579230961516,
+    "theta_days": 91.0,
+    "theta_prime_over_theta": 0.75
+   },
+   {
+    "d": 16,
+    "lookback": 64,
+    "period_days": 21.365903407812,
+    "theta_days": 91.0,
+    "theta_prime_over_theta": 1.0
+   }
+  ]
+ },
+ "what": "V2: the shifted Legendre basis of equation (3) at d 12 (the paper's Figure 1) and the model's impulse response decoded through equation (3), compared with the ideal delay"
+}

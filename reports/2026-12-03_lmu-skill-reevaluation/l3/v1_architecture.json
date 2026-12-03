@@ -1,0 +1,1480 @@
+{
+ "activate": {
+  "activated_utc": "2026-12-03T14:18:03Z",
+  "blas": {
+   "numpy_build": {
+    "blas": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "blas",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    },
+    "lapack": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "lapack",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    }
+   },
+   "numpy_imported_before_activate": false,
+   "requested_threads": "1",
+   "runtime": [
+    {
+     "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+     "corename": "Zen",
+     "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+     "num_threads": 1,
+     "parallel": 1,
+     "symbol_prefix": "openblas_"
+    }
+   ]
+  },
+  "host": {
+   "logical_cpus": 16,
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+  },
+  "interpreter": {
+   "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "ignore_environment": 1,
+    "isolated": 1,
+    "no_user_site": 1
+   },
+   "gil_enabled": true,
+   "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+   "python": "3.14.7",
+   "sys_dont_write_bytecode": true
+  },
+  "modules_loaded": {
+   "juniper_data_client": [
+    "juniper_data_client",
+    "juniper_data_client.client",
+    "juniper_data_client.constants",
+    "juniper_data_client.contract",
+    "juniper_data_client.exceptions"
+   ],
+   "juniper_model_core": [
+    "juniper_model_core",
+    "juniper_model_core._metrics",
+    "juniper_model_core._version",
+    "juniper_model_core.crossval",
+    "juniper_model_core.crossval.executor",
+    "juniper_model_core.crossval.metrics",
+    "juniper_model_core.crossval.splits",
+    "juniper_model_core.events",
+    "juniper_model_core.interfaces",
+    "juniper_model_core.lifecycle",
+    "juniper_model_core.serialization",
+    "juniper_model_core.topology",
+    "juniper_model_core.validation"
+   ],
+   "juniper_recurrence": [
+    "juniper_recurrence",
+    "juniper_recurrence._folds",
+    "juniper_recurrence._readout",
+    "juniper_recurrence._version",
+    "juniper_recurrence.schemas"
+   ],
+   "juniper_recurrence_model": [
+    "juniper_recurrence_model",
+    "juniper_recurrence_model._readout_mlp",
+    "juniper_recurrence_model._version",
+    "juniper_recurrence_model.data",
+    "juniper_recurrence_model.model",
+    "juniper_recurrence_model.readouts",
+    "juniper_recurrence_model.units",
+    "juniper_recurrence_model.units.lmu_varstep"
+   ]
+  },
+  "packages": {
+   "numpy": "2.5.3",
+   "pyyaml": "6.0.3",
+   "scipy": "1.17.1",
+   "scipy_imported": false
+  },
+  "pinned_env": {
+   "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+   "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+   "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+   "manifest_built_utc": "2026-12-03T13:14:52Z",
+   "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+  },
+  "pins_verified": {
+   "app": {
+    "distribution": "juniper-recurrence",
+    "files_verified": 23,
+    "identical_to_wheel": true,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.8.1",
+    "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+   },
+   "data_client": {
+    "distribution": "juniper-data-client",
+    "files_verified": 5,
+    "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+    "validate_npz_contract": "juniper_data_client/contract.py",
+    "version": "0.6.0"
+   },
+   "harness": {
+    "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+    "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+   },
+   "model": {
+    "distribution": "juniper-recurrence-model",
+    "files_verified": 9,
+    "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+    "module_version": "0.6.0",
+    "pin_root": "tmp/reeval/pins/model",
+    "version": "0.6.0",
+    "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+   },
+   "model_core": {
+    "distribution": "juniper-model-core",
+    "files_verified": 18,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.3.2"
+   }
+  },
+  "prereg": null,
+  "thread_env": {
+   "GOTO_NUM_THREADS": null,
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "archive": {
+  "archive_sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403",
+  "members_verified": 104,
+  "registry_entries": {
+   "confirmation": 8,
+   "datasets": 36
+  },
+  "verified_utc": "2026-12-03T14:18:04Z"
+ },
+ "cells": {
+  "c": {
+   "calls": [
+    {
+     "args": [
+      {
+       "class": "VariableStepLMUMemory"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        64,
+        15
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        64
+       ]
+      }
+     ],
+     "call": "memory.rollout_batch",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       64,
+       15,
+       16
+      ]
+     }
+    },
+    {
+     "args": [
+      1201,
+      64,
+      null,
+      null
+     ],
+     "call": "LMURegressor._readout_index",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "int64",
+      "shape": [
+       1201
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LMURegressor"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        64,
+        15
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        64
+       ]
+      },
+      null,
+      null
+     ],
+     "call": "LMURegressor._memory_block",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       240
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LMURegressor"
+      },
+      {
+       "dtype": "float32",
+       "shape": [
+        1201
+       ]
+      },
+      1201
+     ],
+     "call": "LMURegressor._side_channel",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       1
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        240
+       ]
+      }
+     ],
+     "call": "readouts._standardize_fit",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": [
+      {
+       "dtype": "float64",
+       "shape": [
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        240
+       ]
+      }
+     ]
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        256
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      }
+     ],
+     "call": "readouts._assemble_design",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       258
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        258
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      },
+      1.0
+     ],
+     "call": "readouts._ridge_solve",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       258,
+       1
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "RFFReadout"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      }
+     ],
+     "call": "RFFReadout.fit",
+     "kwargs": {
+      "M_val": null,
+      "extra_val": null,
+      "random_seed": 0,
+      "y_val": null
+     },
+     "phase": "fit",
+     "returns": null
+    },
+    {
+     "args": [
+      {
+       "class": "RFFReadout"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        240
+       ]
+      }
+     ],
+     "call": "RFFReadout._phi",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       256
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        256
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      }
+     ],
+     "call": "readouts._assemble_design",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       258
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "RFFReadout"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      }
+     ],
+     "call": "RFFReadout.predict",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       1
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "VariableStepLMUMemory"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        64,
+        15
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        64
+       ]
+      }
+     ],
+     "call": "memory.rollout_batch",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       64,
+       15,
+       16
+      ]
+     }
+    },
+    {
+     "args": [
+      253,
+      64,
+      null,
+      null
+     ],
+     "call": "LMURegressor._readout_index",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "int64",
+      "shape": [
+       253
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LMURegressor"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        64,
+        15
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        64
+       ]
+      },
+      null,
+      null
+     ],
+     "call": "LMURegressor._memory_block",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       240
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LMURegressor"
+      },
+      {
+       "dtype": "float32",
+       "shape": [
+        253
+       ]
+      },
+      253
+     ],
+     "call": "LMURegressor._side_channel",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       1
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "RFFReadout"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        240
+       ]
+      }
+     ],
+     "call": "RFFReadout._phi",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       256
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        256
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        1
+       ]
+      }
+     ],
+     "call": "readouts._assemble_design",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       258
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "RFFReadout"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        1
+       ]
+      }
+     ],
+     "call": "RFFReadout.predict",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       1
+      ]
+     }
+    }
+   ],
+   "cfg": {
+    "d": 16,
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 1.0,
+    "theta": null
+   },
+   "fold_r2_equal_stored": true,
+   "fold_r2_instrumented": -0.11418684670729373,
+   "fold_r2_stored_s1": -0.11418684670729373,
+   "instrumentation_transparent_bit_identical_predictions": true,
+   "label": "rff ridge 1.0",
+   "topology": {
+    "checks": {
+     "dt_unit_evidence": {
+      "distinct_gaps": [
+       1.0,
+       2.0,
+       3.0,
+       4.0
+      ],
+      "median_window_sum_dt": 91.0,
+      "reading": "a 64-step window spans about 91 units and the gaps take the values 1 to 4: the unit is the calendar day, not the step",
+      "window_steps": 64
+     },
+     "edges": true,
+     "memory_block_width_is_F_times_d": true,
+     "meta_d_equals_trajectory_last_axis": true,
+     "meta_n_features_equals_X_features": true,
+     "meta_n_units": 0,
+     "meta_readout_kind": "rff",
+     "meta_theta_equals_independent_median_sum_dt": true,
+     "meta_theta_equals_memory_theta": true,
+     "meta_time_unit": "steps",
+     "nodes": true,
+     "time_unit_matches_dt": false
+    },
+    "describe_topology": {
+     "edges": [
+      {
+       "dst": "memory",
+       "recurrent": false,
+       "src": "input"
+      },
+      {
+       "dst": "memory",
+       "recurrent": true,
+       "src": "memory"
+      },
+      {
+       "dst": "output",
+       "recurrent": false,
+       "src": "memory"
+      }
+     ],
+     "meta": {
+      "d": 16,
+      "n_features": 15,
+      "n_units": 0,
+      "readout": {
+       "kind": "rff"
+      },
+      "task_type": "regression",
+      "theta": 91.0,
+      "time_unit": "steps"
+     },
+     "model_type": "lmu",
+     "nodes": [
+      {
+       "frozen": true,
+       "id": "input",
+       "kind": "input"
+      },
+      {
+       "frozen": true,
+       "id": "memory",
+       "kind": "memory"
+      },
+      {
+       "frozen": false,
+       "id": "output",
+       "kind": "output"
+      }
+     ]
+    },
+    "omitted_by_describe_topology": [
+     "the F parallel memories (one 'memory' node for F = 15 identity-driven memories of order 16)",
+     "the per-feature identity read-in (D-WS4-1): feature f drives memory f, no trained projection",
+     "the drive timing: step k integrates u[k-1] (the window's last observation never reaches the readout)",
+     "the readout-step gather (many-to-one: only the state at the last valid step reaches the output)",
+     "the concatenation M of width F*d",
+     "the train-fold standardisation of M (every non-zero ridge and every RFF fit)",
+     "the RFF feature map phi = sqrt(2/D) cos(Mz W + b) with its fixed random W and b (rff readouts)",
+     "the target_dt side channel, appended after any non-linearity (D-WS4-2)",
+     "the bias column and the ridge / GCV penalty selection"
+    ]
+   }
+  },
+  "d": {
+   "calls": [
+    {
+     "args": [
+      {
+       "class": "VariableStepLMUMemory"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        64,
+        15
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        64
+       ]
+      }
+     ],
+     "call": "memory.rollout_batch",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       64,
+       15,
+       16
+      ]
+     }
+    },
+    {
+     "args": [
+      1201,
+      64,
+      null,
+      null
+     ],
+     "call": "LMURegressor._readout_index",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "int64",
+      "shape": [
+       1201
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LMURegressor"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        64,
+        15
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        64
+       ]
+      },
+      null,
+      null
+     ],
+     "call": "LMURegressor._memory_block",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       240
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LMURegressor"
+      },
+      {
+       "dtype": "float32",
+       "shape": [
+        1201
+       ]
+      },
+      1201
+     ],
+     "call": "LMURegressor._side_channel",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       1
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        240
+       ]
+      }
+     ],
+     "call": "readouts._standardize_fit",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": [
+      {
+       "dtype": "float64",
+       "shape": [
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        240
+       ]
+      }
+     ]
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        241
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      }
+     ],
+     "call": "readouts._gcv_select",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "at_edge": true,
+      "class": "_GCVSelection",
+      "coef": {
+       "dtype": "float64",
+       "shape": [
+        242,
+        1
+       ]
+      },
+      "gcv_best": 0.00039419630243082195,
+      "gcv_null": 0.00038369343614410374,
+      "null_model": true,
+      "ridge": 1000.0
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LinearReadout"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      }
+     ],
+     "call": "LinearReadout.fit",
+     "kwargs": {
+      "M_val": null,
+      "extra_val": null,
+      "random_seed": 0,
+      "y_val": null
+     },
+     "phase": "fit",
+     "returns": null
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      }
+     ],
+     "call": "readouts._assemble_design",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       242
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LinearReadout"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        1201,
+        1
+       ]
+      }
+     ],
+     "call": "LinearReadout.predict",
+     "kwargs": {},
+     "phase": "fit",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       1201,
+       1
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "VariableStepLMUMemory"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        64,
+        15
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        64
+       ]
+      }
+     ],
+     "call": "memory.rollout_batch",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       64,
+       15,
+       16
+      ]
+     }
+    },
+    {
+     "args": [
+      253,
+      64,
+      null,
+      null
+     ],
+     "call": "LMURegressor._readout_index",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "int64",
+      "shape": [
+       253
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LMURegressor"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        64,
+        15
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        64
+       ]
+      },
+      null,
+      null
+     ],
+     "call": "LMURegressor._memory_block",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       240
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LMURegressor"
+      },
+      {
+       "dtype": "float32",
+       "shape": [
+        253
+       ]
+      },
+      253
+     ],
+     "call": "LMURegressor._side_channel",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       1
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        1
+       ]
+      }
+     ],
+     "call": "readouts._assemble_design",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       242
+      ]
+     }
+    },
+    {
+     "args": [
+      {
+       "class": "LinearReadout"
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        240
+       ]
+      },
+      {
+       "dtype": "float64",
+       "shape": [
+        253,
+        1
+       ]
+      }
+     ],
+     "call": "LinearReadout.predict",
+     "kwargs": {},
+     "phase": "predict",
+     "returns": {
+      "dtype": "float64",
+      "shape": [
+       253,
+       1
+      ]
+     }
+    }
+   ],
+   "cfg": {
+    "d": 16,
+    "readout": "linear",
+    "ridge": "gcv",
+    "theta": null
+   },
+   "fold_r2_equal_stored": true,
+   "fold_r2_instrumented": -0.0470615015974678,
+   "fold_r2_stored_s1": -0.0470615015974678,
+   "instrumentation_transparent_bit_identical_predictions": true,
+   "label": "linear/gcv",
+   "topology": {
+    "checks": {
+     "dt_unit_evidence": {
+      "distinct_gaps": [
+       1.0,
+       2.0,
+       3.0,
+       4.0
+      ],
+      "median_window_sum_dt": 91.0,
+      "reading": "a 64-step window spans about 91 units and the gaps take the values 1 to 4: the unit is the calendar day, not the step",
+      "window_steps": 64
+     },
+     "edges": true,
+     "memory_block_width_is_F_times_d": true,
+     "meta_d_equals_trajectory_last_axis": true,
+     "meta_n_features_equals_X_features": true,
+     "meta_n_units": 0,
+     "meta_readout_kind": "linear",
+     "meta_theta_equals_independent_median_sum_dt": true,
+     "meta_theta_equals_memory_theta": true,
+     "meta_time_unit": "steps",
+     "nodes": true,
+     "time_unit_matches_dt": false
+    },
+    "describe_topology": {
+     "edges": [
+      {
+       "dst": "memory",
+       "recurrent": false,
+       "src": "input"
+      },
+      {
+       "dst": "memory",
+       "recurrent": true,
+       "src": "memory"
+      },
+      {
+       "dst": "output",
+       "recurrent": false,
+       "src": "memory"
+      }
+     ],
+     "meta": {
+      "d": 16,
+      "n_features": 15,
+      "n_units": 0,
+      "readout": {
+       "kind": "linear"
+      },
+      "task_type": "regression",
+      "theta": 91.0,
+      "time_unit": "steps"
+     },
+     "model_type": "lmu",
+     "nodes": [
+      {
+       "frozen": true,
+       "id": "input",
+       "kind": "input"
+      },
+      {
+       "frozen": true,
+       "id": "memory",
+       "kind": "memory"
+      },
+      {
+       "frozen": false,
+       "id": "output",
+       "kind": "output"
+      }
+     ]
+    },
+    "omitted_by_describe_topology": [
+     "the F parallel memories (one 'memory' node for F = 15 identity-driven memories of order 16)",
+     "the per-feature identity read-in (D-WS4-1): feature f drives memory f, no trained projection",
+     "the drive timing: step k integrates u[k-1] (the window's last observation never reaches the readout)",
+     "the readout-step gather (many-to-one: only the state at the last valid step reaches the output)",
+     "the concatenation M of width F*d",
+     "the train-fold standardisation of M (every non-zero ridge and every RFF fit)",
+     "the RFF feature map phi = sqrt(2/D) cos(Mz W + b) with its fixed random W and b (rff readouts)",
+     "the target_dt side channel, appended after any non-linearity (D-WS4-2)",
+     "the bias column and the ridge / GCV penalty selection"
+    ]
+   }
+  }
+ },
+ "dataset": {
+  "archive_member": "tmp/reeval/archive/datasets/aapl_2017-2024_lb64__equities_seq-6.0.0-ce69b67f35387109.npz",
+  "checksum": "7a02fd12ebe7e7e53a10f693a0be9d8fb329522772e89e3783c6e38456746af9",
+  "dataset": "aapl_2017-2024_lb64",
+  "dataset_id": "equities_seq-6.0.0-ce69b67f35387109",
+  "npz_sha256": "3d0089f6c387982bf05c0cb9ca8166644400146312e5890c57d309645bbf7668"
+ },
+ "diagram_inputs": {
+  "A_shape": [
+   16,
+   16
+  ],
+  "B_shape": [
+   16,
+   1
+  ],
+  "F": 15,
+  "V_shape": [
+   16,
+   16
+  ],
+  "X_shape": [
+   "n",
+   64,
+   15
+  ],
+  "d": 16,
+  "dataset": "aapl_2017-2024_lb64",
+  "dt_shape": [
+   "n",
+   64
+  ],
+  "feature_names": [
+   "open",
+   "high",
+   "low",
+   "close",
+   "volume",
+   "week52_high",
+   "week52_low",
+   "total_shares",
+   "market_cap",
+   "cost_basis",
+   "dividend",
+   "split_ratio",
+   "days_since_week52_high",
+   "days_since_week52_low",
+   "days_since_report"
+  ],
+  "fold": 4,
+  "gaps_seen": [
+   1.0,
+   2.0,
+   3.0,
+   4.0
+  ],
+  "lam_shape": [
+   16
+  ],
+  "linear": {
+   "M": [
+    "n",
+    240
+   ],
+   "coef": [
+    242,
+    1
+   ],
+   "gcv_features": [
+    "n",
+    241
+   ],
+   "pred": [
+    "n_eval",
+    1
+   ],
+   "pred_fit": [
+    "n",
+    1
+   ],
+   "readout_index": [
+    "n"
+   ],
+   "ridge_selected": 1000.0,
+   "std_mean": [
+    240
+   ],
+   "std_std": [
+    240
+   ],
+   "trajectory": [
+    "n",
+    64,
+    15,
+    16
+   ]
+  },
+  "n_eval": 253,
+  "n_train": 1201,
+  "rff": {
+   "W": [
+    240,
+    256
+   ],
+   "b": [
+    256
+   ],
+   "beta": [
+    258,
+    1
+   ],
+   "design": [
+    "n",
+    258
+   ],
+   "gamma": 0.05094560214359313,
+   "phi": [
+    "n",
+    256
+   ],
+   "ridge": 1.0
+  },
+  "target_dt_shape": [
+   "n"
+  ],
+  "theta": 91.0,
+  "topology_note": "describe_topology(): nodes input, memory, output; edges input->memory, memory->memory (recurrent), memory->output\\nmeta: n_units 0, task_type regression, theta 91, d 16, time_unit 'steps', n_features 15, readout {kind: linear}\\nchecks against the instrumented pass: d OK, n_features OK, F*d OK, theta OK, time_unit MISMATCH ('steps'; dt is calendar days)\\nnot represented: F parallel memories, read-in, drive timing u[k-1], step gather, standardisation,\\nRFF map, target_dt side channel, bias, ridge / GCV"
+ },
+ "environment": {
+  "graphviz_dot": "dot - graphviz version 14.1.2 (0)",
+  "matplotlib": "3.10.9",
+  "matplotlib_backend": "Agg",
+  "mpmath": "1.3.0",
+  "numpy": "2.5.3",
+  "python": "3.14.7",
+  "scipy": "1.17.1"
+ },
+ "fold": 4,
+ "generated_utc": "2026-12-03T14:18:18Z",
+ "plan": {
+  "matches_written_against": true,
+  "path": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md",
+  "sha256": "7a63ae7521b144c4078f3014958f32d8e3388e81c39f5e92c740b642cc790e59",
+  "written_against_sha256": "7a63ae7521b144c4078f3014958f32d8e3388e81c39f5e92c740b642cc790e59"
+ },
+ "png": "v1_architecture.png",
+ "prereg": {
+  "checked": false,
+  "reason": "line L3 is not among the lines the Phase-1 pre-registration gates (its PR-8.1 names LD, L0 and L1); per the orchestrator's instruction of 2026-12-03 this script records the plan's sha256 and activate()'s record instead"
+ },
+ "render": {
+  "returncode": 0,
+  "stderr": "",
+  "tool": "dot - graphviz version 14.1.2 (0)"
+ },
+ "script": {
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py",
+  "sha256": "c1201368372107bd15ae370c0f9ec262837fa7eebee39c7455a913d12b626007"
+ },
+ "seeds": {
+  "rff random_seed": "the model's default random_seed 0 (the harness's make_model); fixed across folds"
+ },
+ "what": "V1: the architecture from an instrumented fit + predict (array shapes recorded), checked against describe_topology()"
+}
