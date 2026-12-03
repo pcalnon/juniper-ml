@@ -1,0 +1,391 @@
+--- a/util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py
++++ b/util/ad-hoc/2026-12-03_lmu_reeval_ld_common.py
+@@ -19,7 +19,14 @@
+     common = load_common()        # see the copy of this helper in each LD script
+     record = common.activate_pinned()                  # refuses unless the pre-registration's sha256 matches
+     paths = common.archive()                           # the verified archive extraction (members re-hashed)
+-    common.write_json(OUT / "x.json", payload, record)  # adds the provenance block and a .sha256 sidecar
++    out = common.output_dir(args.publish)              # where this run writes (see below)
++    common.write_json(out / "x.json", payload, record)  # adds the provenance block and a .sha256 sidecar
++
++Output guard (LD result review, LDR-I-1; added after every committed output was written, and changing no
++computation): a run writes into the committed evidence directory ``OUT_DIR`` only when ``output_dir(publish=True)``
++selected it, which each script does only for an explicit ``--publish``. Without it a run writes into a new
++directory under ``tmp/reeval/ld/runs/``, and ``write_json`` (and ``guard_write``) refuse any path inside ``OUT_DIR``.
++Inputs are still read from ``OUT_DIR``.
+ """
+ 
+ from __future__ import annotations
+@@ -39,6 +46,7 @@
+ PREREG_VERSION = "v1.0"
+ OUT_DIR = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "ld"
+ SCRATCH = REPO / "tmp" / "reeval" / "ld"
++RUNS_DIR = SCRATCH / "runs"  # default destination of a run without --publish
+ PINNED_ENV = REPO / "util" / "ad-hoc" / "2026-12-03_lmu_reeval_pinned_env.py"
+ JD_WHEEL_REL = "lib/python3.14t/site-packages/juniper_data"
+ JD_ENV = Path("/opt/miniforge3/envs/JuniperData")
+@@ -49,6 +57,26 @@
+ SPLITS = ("train", "val", "test")
+ 
+ _PINNED: Any = None
++_DEST: dict[str, Path] = {}
++PUBLISH_HELP = "write into the committed evidence directory reports/2026-12-03_lmu-skill-reevaluation/ld/ (default: a new directory under tmp/reeval/ld/runs/)"
++
++
++def output_dir(publish: bool) -> Path:
++    """Select and create this run's output directory: ``OUT_DIR`` only when ``publish``, else a new one under ``RUNS_DIR``."""
++    dest = OUT_DIR if publish else RUNS_DIR / f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}_{os.getpid()}"
++    dest.mkdir(parents=True, exist_ok=True)
++    _DEST["out"] = dest
++    print(f"output directory: {tilde(dest)}{' (--publish)' if publish else ''}", flush=True)
++    return dest
++
++
++def guard_write(path: Path | str) -> Path:
++    """Refuse a write inside the committed evidence directory unless ``output_dir(publish=True)`` selected it."""
++    target = Path(path).resolve()
++    committed = OUT_DIR.resolve()
++    if (target == committed or committed in target.parents) and _DEST.get("out") != OUT_DIR:
++        raise SystemExit(f"refusing to write {tilde(target)}: the committed evidence directory is written only with --publish (LD result review, LDR-I-1)")
++    return target
+ 
+ 
+ def sha256_file(path: Path | str) -> str:
+@@ -151,6 +179,7 @@
+ 
+ def write_json(path: Path, payload: dict[str, Any], prov: dict[str, Any]) -> str:
+     """Write ``{"provenance": prov, **payload}`` and its sha256 sidecar; return the sha256."""
++    guard_write(path)
+     path.parent.mkdir(parents=True, exist_ok=True)
+     text = json.dumps({"provenance": prov, **payload}, indent=1, sort_keys=False, default=_default) + "\n"
+     path.write_text(text, encoding="utf-8")
+--- a/util/ad-hoc/2026-12-03_lmu_reeval_ld_metas.py
++++ b/util/ad-hoc/2026-12-03_lmu_reeval_ld_metas.py
+@@ -19,11 +19,13 @@
+          the copies); reports/2026-12-03_lmu-skill-reevaluation/ld/metas/
+ 
+ Usage (PYTHONDONTWRITEBYTECODE=1):
+-    /opt/miniforge3/envs/JuniperCascor1/bin/python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_metas.py
++    /opt/miniforge3/envs/JuniperCascor1/bin/python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_metas.py [--publish]
++    (without --publish it writes into a new directory under tmp/reeval/ld/runs/, never reports/.../ld/)
+ """
+ 
+ from __future__ import annotations
+ 
++import argparse
+ import importlib.util
+ import json
+ import os
+@@ -60,11 +62,15 @@
+     return found
+ 
+ 
+-def main() -> int:
++def main(argv: list[str] | None = None) -> int:
++    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
++    ap.add_argument("--publish", action="store_true", help=common.PUBLISH_HELP)
++    args = ap.parse_args(argv)
+     record = common.activate_pinned()
+     paths = common.archive()
+     entries = common.load_registries(paths)
+-    out_dir = common.OUT_DIR / "metas"
++    out = common.output_dir(args.publish)
++    out_dir = out / "metas"
+     out_dir.mkdir(parents=True, exist_ok=True)
+     rows, problems = [], []
+     for name in sorted(entries):
+@@ -86,7 +92,7 @@
+             rows.append({**row, "present": True, "copied": False})
+             continue
+         dst = out_dir / f"{name}__{e['dataset_id']}.meta.json"
+-        shutil.copyfile(src, dst)
++        shutil.copyfile(src, common.guard_write(dst))
+         st = src.stat()
+         rows.append({
+             **row, "present": True, "copied": True, "copy": common.tilde(dst), "bytes": len(raw),
+@@ -105,7 +111,7 @@
+         "problems": problems, "metas": rows,
+     }
+     prov = common.provenance(record, __file__, {"archive": {k: (common.tilde(v) if isinstance(v, str) and os.path.isabs(v) else v) for k, v in paths.items()}})
+-    digest = common.write_json(common.OUT_DIR / "metas_manifest.json", payload, prov)
++    digest = common.write_json(out / "metas_manifest.json", payload, prov)
+     print(json.dumps({k: payload[k] for k in payload if k != "metas"}, indent=1))
+     print("metas_manifest.json sha256", digest)
+     return 1 if problems else 0
+--- a/util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py
++++ b/util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py
+@@ -18,7 +18,9 @@
+ 
+ Usage (PYTHONDONTWRITEBYTECODE=1; the interpreter is JuniperCascor1's):
+     .../python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py calendar   # writes the NYSE closure calendar (LD5)
+-    .../python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py run        # LD1..LD8 -> reports/.../ld/
++    .../python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py run        # LD1..LD8 -> tmp/reeval/ld/runs/<new>/
++    Either command writes into reports/.../ld/ (and the calendar's freeze record into tmp/reeval/ld/) only with
++    --publish; `run --only` is refused with --publish (a partial set must not replace the 44-dataset outputs).
+ 
+ Decision rules PR-4.2 leaves open, fixed here before the first run (2026-12-03; none is decided on a result)
+ --------------------------------------------------------------------------------------------------------------
+@@ -156,7 +158,7 @@
+     return dict(sorted(out.items()))
+ 
+ 
+-def cmd_calendar(record: dict[str, Any]) -> int:
++def cmd_calendar(record: dict[str, Any], out: Path, publish: bool) -> int:
+     closures = nyse_closures(2014, 2026)
+     in_range = {d for d in closures if "2015" <= d[:4] <= "2025"}
+     typed = set(TYPED_CLOSURES)
+@@ -171,10 +173,12 @@
+     if typed != in_range:
+         print(json.dumps(payload["cross_check"], indent=1))
+         raise SystemExit("the rule-generated calendar and the typed list differ: fix before LD5 runs")
+-    digest = common.write_json(CAL_PATH, payload, common.provenance(record, __file__))
+-    CAL_FROZEN.parent.mkdir(parents=True, exist_ok=True)
+-    CAL_FROZEN.write_text(f"{digest}  {common.tilde(CAL_PATH)}\n", encoding="utf-8")
+-    print("calendar", common.tilde(CAL_PATH), digest, "closures", len(closures))
++    cal_out = out / CAL_PATH.name
++    digest = common.write_json(cal_out, payload, common.provenance(record, __file__))
++    frozen = CAL_FROZEN if publish else out / CAL_FROZEN.name
++    frozen.parent.mkdir(parents=True, exist_ok=True)
++    frozen.write_text(f"{digest}  {common.tilde(cal_out)}\n", encoding="utf-8")
++    print("calendar", common.tilde(cal_out), digest, "closures", len(closures))
+     return 0
+ 
+ 
+@@ -581,7 +585,7 @@
+     return {"all_prices_float32": all_f32, "p_min": "not recorded (a price)", "p_min_where": where, "close_decimals_max": dmax, "bound_float32": b32, "bound_decimal": bdec, "derived_bound": bound, "gate": LD4_ADJ_TOL, "ld4_runs": bound <= LD4_ADJ_TOL, "_quantum": quantum}
+ 
+ 
+-def cmd_run(record: dict[str, Any], only: list[str] | None) -> int:
++def cmd_run(record: dict[str, Any], only: list[str] | None, out: Path) -> int:
+     cal_text = CAL_PATH.read_text(encoding="utf-8")
+     frozen = CAL_FROZEN.read_text(encoding="utf-8").split()[0]
+     cal_sha = common.sha256_file(CAL_PATH)
+@@ -669,14 +673,14 @@
+     by_check["LD4"] = {"tolerance_derivation": tol, "datasets": by_check["LD4"]}
+     by_check["LD7"] = {"sec_series_splits": sec_splits, "datasets": by_check["LD7"]}
+     for ck, payload in by_check.items():
+-        digests[f"{ck.lower()}.json"] = common.write_json(common.OUT_DIR / f"{ck.lower()}.json", {"check": ck, "results": payload}, prov)
++        digests[f"{ck.lower()}.json"] = common.write_json(out / f"{ck.lower()}.json", {"check": ck, "results": payload}, prov)
+     panel_meta = {name: {tk: {k: v[k] for k in ("rows", "first_row", "last_row", "windows", "windows_contiguous", "windows_bitwise_consistent", "strictly_increasing", "cache_rows", "panel_dates_equal_cache_first_rows", "cache_nan")} for tk, v in r["tickers"].items()} for name, r in results.items()}
+-    digests["panels.json"] = common.write_json(common.OUT_DIR / "panels.json", {"what": "each ticker's per-row panel rebuilt from its windows: contiguity, bitwise consistency of overlapping windows, alignment with the cache", "results": panel_meta}, prov)
+-    digests["defects.json"] = common.write_json(common.OUT_DIR / "defects.json", {"what": "every defect located by dataset, ticker, column and rows (PR-4.1)", "defects": {n_: r["defects"] for n_, r in results.items()}}, prov)
+-    digests["checks_summary.json"] = common.write_json(common.OUT_DIR / "checks_summary.json", summary, prov)
+-    (common.OUT_DIR / "checks_summary.md").write_text(summary_md(summary), encoding="utf-8")
+-    digests["checks_summary.md"] = common.sha256_file(common.OUT_DIR / "checks_summary.md")
+-    common.write_json(common.OUT_DIR / "checks_outputs.json", {"outputs_sha256": digests}, prov)
++    digests["panels.json"] = common.write_json(out / "panels.json", {"what": "each ticker's per-row panel rebuilt from its windows: contiguity, bitwise consistency of overlapping windows, alignment with the cache", "results": panel_meta}, prov)
++    digests["defects.json"] = common.write_json(out / "defects.json", {"what": "every defect located by dataset, ticker, column and rows (PR-4.1)", "defects": {n_: r["defects"] for n_, r in results.items()}}, prov)
++    digests["checks_summary.json"] = common.write_json(out / "checks_summary.json", summary, prov)
++    common.guard_write(out / "checks_summary.md").write_text(summary_md(summary), encoding="utf-8")
++    digests["checks_summary.md"] = common.sha256_file(out / "checks_summary.md")
++    common.write_json(out / "checks_outputs.json", {"outputs_sha256": digests}, prov)
+     print(json.dumps(summary["headline"], indent=1))
+     return 0
+ 
+@@ -750,17 +754,23 @@
+     global np
+     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+     sub = ap.add_subparsers(dest="cmd", required=True)
+-    sub.add_parser("calendar")
++    c = sub.add_parser("calendar")
++    c.add_argument("--publish", action="store_true", help=common.PUBLISH_HELP)
+     r = sub.add_parser("run")
+     r.add_argument("--only", nargs="*", default=None)
++    r.add_argument("--publish", action="store_true", help=common.PUBLISH_HELP)
+     args = ap.parse_args(argv)
++    if args.cmd == "run" and args.only and args.publish:
++        # A partial run would replace the committed 44-dataset outputs and regenerate their sidecars (LDR-I-1).
++        raise SystemExit("--only writes a partial result set: it is refused with --publish")
++    out = common.output_dir(args.publish)
+     record = common.activate_pinned()
+     import numpy  # noqa: PLC0415 - imported after activate() fixes BLAS threads
+ 
+     np = numpy
+     if args.cmd == "calendar":
+-        return cmd_calendar(record)
+-    return cmd_run(record, args.only)
++        return cmd_calendar(record, out, args.publish)
++    return cmd_run(record, args.only, out)
+ 
+ 
+ if __name__ == "__main__":
+--- a/util/ad-hoc/2026-12-03_lmu_reeval_ld_rebuild.py
++++ b/util/ad-hoc/2026-12-03_lmu_reeval_ld_rebuild.py
+@@ -20,11 +20,13 @@
+          notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md
+ 
+ Usage (PYTHONDONTWRITEBYTECODE=1):
+-    /opt/miniforge3/envs/JuniperCascor1/bin/python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_rebuild.py
++    /opt/miniforge3/envs/JuniperCascor1/bin/python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_rebuild.py [--publish]
++    (without --publish it writes into a new directory under tmp/reeval/ld/runs/, never reports/.../ld/)
+ """
+ 
+ from __future__ import annotations
+ 
++import argparse
+ import csv
+ import datetime as _dt
+ import importlib.util
+@@ -135,8 +137,11 @@
+     return dates, rows, {int(WE[w]): float(Y[w]) for w in range(len(WE))}, ok
+ 
+ 
+-def main() -> int:
++def main(argv: list[str] | None = None) -> int:
+     global np
++    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
++    ap.add_argument("--publish", action="store_true", help=common.PUBLISH_HELP)
++    args = ap.parse_args(argv)
+     record = common.activate_pinned()
+     import numpy  # noqa: PLC0415 - after activate()
+ 
+@@ -283,7 +288,8 @@
+     payload = {"what": "path B: independent rebuild from the cache and recount of the headline numbers; compared with path A after both were computed",
+                "headline_b": head, "ld4_target_max_abs_diff_b": target_max, "value_mismatches": value_mismatch, "comparison": compare, "all_equal": all_equal,
+                "ld7_volume_across_splits": volume_check}
+-    digest = common.write_json(common.OUT_DIR / "rebuild_and_compare.json", payload, common.provenance(record, __file__, {"archive_sha256": paths["archive_sha256"]}))
++    out = common.output_dir(args.publish)
++    digest = common.write_json(out / "rebuild_and_compare.json", payload, common.provenance(record, __file__, {"archive_sha256": paths["archive_sha256"]}))
+     print(json.dumps({"all_equal": all_equal, "value_mismatches": value_mismatch[:10], "unequal": {k: v for k, v in compare.items() if not v["equal"]}}, indent=1, default=str)[:3000])
+     print("rebuild_and_compare.json", digest)
+     return 0 if all_equal and not value_mismatch else 1
+--- a/util/ad-hoc/2026-12-03_lmu_reeval_ld_corrections.py
++++ b/util/ad-hoc/2026-12-03_lmu_reeval_ld_corrections.py
+@@ -33,11 +33,13 @@
+          notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md (the rulings)
+ 
+ Usage (PYTHONDONTWRITEBYTECODE=1):
+-    /opt/miniforge3/envs/JuniperCascor1/bin/python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_corrections.py
++    /opt/miniforge3/envs/JuniperCascor1/bin/python -B util/ad-hoc/2026-12-03_lmu_reeval_ld_corrections.py [--publish]
++    (without --publish it writes into a new directory under tmp/reeval/ld/runs/, never reports/.../ld/)
+ """
+ 
+ from __future__ import annotations
+ 
++import argparse
+ import importlib.util
+ import json
+ import math
+@@ -250,7 +252,10 @@
+     return {"dropped": dropped, "placebo_drops": chosen, "level_to_spread_ratio": ratio, "n_train_union_windows": int(len(train_union))}
+ 
+ 
+-def main() -> int:
++def main(argv: list[str] | None = None) -> int:
++    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
++    ap.add_argument("--publish", action="store_true", help=common.PUBLISH_HELP)
++    args = ap.parse_args(argv)
+     init()
+     rl = rulings()
+     excluded = {name: [c for c, v in r["columns"].items() if v["ruling"] == "EXCLUDED"] for name, r in rl.items()}
+@@ -275,7 +280,8 @@
+                "datasets_with_excluded_columns": sorted(n for n, r in rl.items() if any(v["ruling"] == "EXCLUDED" for v in r["columns"].values())),
+                "rulings": rl, "fold_geometry": geometry, "placebo": placebo, "cells": CELLS}
+     prov = common.provenance(_CTX["record"], __file__, {"defects_json_sha256": common.sha256_file(common.OUT_DIR / "defects.json"), "ld1_json_sha256": common.sha256_file(common.OUT_DIR / "ld1.json")})
+-    digest = common.write_json(common.OUT_DIR / "rulings_and_corrections.json", payload, prov)
++    out = common.output_dir(args.publish)
++    digest = common.write_json(out / "rulings_and_corrections.json", payload, prov)
+     print(json.dumps({k: payload[k] for k in ("ruling_counts_dataset_columns", "datasets_with_corrected_columns", "datasets_with_excluded_columns")}, indent=1))
+     print("all corrections pass:", all(t["passes"] for r in rl.values() for t in r["correction_check"].values()))
+     print("rulings_and_corrections.json", digest)
+--- a/util/ad-hoc/2026-12-03_lmu_reeval_ld_recompute.py
++++ b/util/ad-hoc/2026-12-03_lmu_reeval_ld_recompute.py
+@@ -60,7 +60,8 @@
+ _W: dict[str, Any] = {}
+ 
+ 
+-def _init_worker() -> None:
++def _init_worker(rows_dir: str | None = None) -> None:
++    _W["rows"] = Path(rows_dir) if rows_dir else ROWS  # per-row predictions: ROWS only for a --publish run
+     record = common.activate_pinned()
+     import numpy  # noqa: PLC0415 - after activate()
+ 
+@@ -118,8 +119,8 @@
+     cache = H._BlockCache(X, np.asarray(seq.dt))
+     res = H.run_crossval(arrays, cfg, keep_predictions=True, fast=True, cache=cache)
+     rows = {k: np.asarray(v) for k, v in res.pop("_rows").items()}
+-    ROWS.mkdir(parents=True, exist_ok=True)
+-    rows_path = ROWS / f"{task['id']}.npz"
++    _W["rows"].mkdir(parents=True, exist_ok=True)
++    rows_path = _W["rows"] / f"{task['id']}.npz"
+     np.savez_compressed(rows_path, **rows)
+     pooled = res["pooled"]
+     r2 = pooled["r2_os_vs_trainmean"]
+@@ -174,11 +175,14 @@
+ def main(argv: list[str] | None = None) -> int:
+     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+     ap.add_argument("--workers", type=int, default=4)
++    ap.add_argument("--publish", action="store_true", help=common.PUBLISH_HELP)
+     args = ap.parse_args(argv)
+     if not 1 <= args.workers <= 4:
+         raise SystemExit("at most 4 worker processes (common rules)")
+     frozen = FROZEN.read_text(encoding="utf-8").split()[0]
+-    _init_worker()
++    out = common.output_dir(args.publish)
++    rows_dir = str(ROWS if args.publish else out / "rows")
++    _init_worker(rows_dir)
+     H = _W["H"]
+     rl = json.loads((common.OUT_DIR / "rulings_and_corrections.json").read_text(encoding="utf-8"))
+     tasks = build_tasks(rl)
+@@ -187,7 +191,7 @@
+     other = [t for t in tasks if t["arm"] != "asrun"]
+     print(f"{len(tasks)} cross-validations ({len(asrun)} as-run first, then {len(other)} arms); rulings frozen at {frozen[:12]}", flush=True)
+     t0 = time.time()
+-    with ProcessPoolExecutor(max_workers=args.workers, initializer=_init_worker) as pool:
++    with ProcessPoolExecutor(max_workers=args.workers, initializer=_init_worker, initargs=(rows_dir,)) as pool:
+         res_asrun = list(pool.map(run_task, asrun))
+         res_other = list(pool.map(run_task, other))
+     wall = time.time() - t0
+@@ -215,7 +219,7 @@
+                "comparisons": comparisons, "results": results}
+     prov = common.provenance(_W["record"], __file__, {"rulings_and_corrections_sha256": common.sha256_file(common.OUT_DIR / "rulings_and_corrections.json"), "probe_sha256": common.sha256_file(C3_PROBE),
+                                                       "stored_files_sha256": {f: common.sha256_file(STUDY / "results" / f"{f}.jsonl.gz") for f in STORED_FILES}})
+-    digest = common.write_json(common.OUT_DIR / "recompute.json", payload, prov)
++    digest = common.write_json(out / "recompute.json", payload, prov)
+     print(json.dumps({k: payload[k] for k in ("n_cross_validations", "wall_seconds", "cpu_seconds_workers", "n_asrun", "n_reproduced", "not_reproduced")}, indent=1))
+     print("recompute.json", digest)
+     return 0
+--- a/util/ad-hoc/2026-12-03_lmu_reeval_ld_posthoc_f1raw.py
++++ b/util/ad-hoc/2026-12-03_lmu_reeval_ld_posthoc_f1raw.py
+@@ -21,6 +21,7 @@
+ 
+ from __future__ import annotations
+ 
++import argparse
+ import importlib.util
+ import json
+ import sys
+@@ -38,8 +39,13 @@
+ corr.common = common  # one activated helper instance: placebo_columns() calls load_harness() through it
+ 
+ 
+-def main() -> int:
+-    rec._init_worker()
++def main(argv: list[str] | None = None) -> int:
++    ap = argparse.ArgumentParser(description="POST HOC: F.1's raw-input row on every touched development dataset")
++    ap.add_argument("--publish", action="store_true", help=common.PUBLISH_HELP)
++    args = ap.parse_args(argv)
++    out = common.output_dir(args.publish)
++    rows_dir = str(rec.ROWS if args.publish else out / "rows")
++    rec._init_worker(rows_dir)
+     H = rec._W["H"]
+     rl = json.loads((common.OUT_DIR / "rulings_and_corrections.json").read_text(encoding="utf-8"))
+     done = set(corr.ANOMALY["f1raw"])
+@@ -57,7 +63,7 @@
+             tasks.append({**base, "id": f"f1raw__{name}__corrected", "arm": "corrected"})
+     stored = rec.stored_index(H.PROTO_DEFAULTS)
+     t0 = time.time()
+-    with ProcessPoolExecutor(max_workers=4, initializer=rec._init_worker) as pool:
++    with ProcessPoolExecutor(max_workers=4, initializer=rec._init_worker, initargs=(rows_dir,)) as pool:
+         asrun = list(pool.map(rec.run_task, [t for t in tasks if t["arm"] == "asrun"]))
+         other = list(pool.map(rec.run_task, [t for t in tasks if t["arm"] != "asrun"]))
+     for r in asrun:
+@@ -91,7 +97,7 @@
+     payload = {"what": "POST HOC: F.1's raw-input volatility row on every touched development dataset, as-run (reproduced) and with LD's rulings applied", "posthoc": True,
+                "summary": summary, "per_dataset": per, "results": {k: v for k, v in results.items() if k.split("__")[1] not in done}, "wall_seconds": time.time() - t0,
+                "cpu_seconds_workers": sum(r["cpu_seconds"] for r in asrun + other)}
+-    digest = common.write_json(common.OUT_DIR / "recompute_posthoc_f1raw.json", payload, common.provenance(rec._W["record"], __file__, {"recompute_json_sha256": common.sha256_file(common.OUT_DIR / "recompute.json")}))
++    digest = common.write_json(out / "recompute_posthoc_f1raw.json", payload, common.provenance(rec._W["record"], __file__, {"recompute_json_sha256": common.sha256_file(common.OUT_DIR / "recompute.json")}))
+     print(json.dumps(summary, indent=1))
+     print("recompute_posthoc_f1raw.json", digest)
+     return 0
