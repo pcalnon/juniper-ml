@@ -137,7 +137,7 @@ LD_LIBRARY_PATH= /opt/miniforge3/envs/JuniperCanopy1/bin/python util/ad-hoc/e2e_
 - **`M-CANDIDATES-01/-02/-03/-04/-06`** — currently `PASS` against mount defaults (see above). Treat as
   unproven.
 - **`M-DATASET-14`** — `BLOCKED` on an *instrument* limit, not a defect: the `dark-mode-toggle` click never
-  fired, so no theme transition occurred. Needs a verified theme flip before the recolour arm can be judged.
+  fired, so no theme transition occurred. Needs a verified theme flip before the recolor arm can be judged.
 - **`M-DATASET-17..26`** (10 rows) — the sequence/3-D control set. `BLOCKED` structurally, not by timing: a
   sequence dataset cannot be loaded in the LIVE lane at all. `POST /api/dataset/generate` is demo-gated (400)
   and both sequence-capable registry entries (`equities`, `equities_seq`) report `available:false` from
@@ -150,7 +150,7 @@ LD_LIBRARY_PATH= /opt/miniforge3/envs/JuniperCanopy1/bin/python util/ad-hoc/e2e_
 
 - **Phase 3** (plan §6.4) — the automated UI suite, 4 PRs in juniper-canopy: harness (`ui_live` marker +
   `src/tests/ui_live/` + `make test-ui-live`), per-tab smoke, workflow suites, fragile-area regressions.
-  **Entry condition is Phase 2 P0/P1 closed**, so the suite encodes correct behaviour rather than bugs. Do
+  **Entry condition is Phase 2 P0/P1 closed**, so the suite encodes correct behavior rather than bugs. Do
   not start it early.
 - **Phase 4** (plan §6.5) — evidence report is already largely written (the evidence note *is* it); remaining
   is the docs-truth-up PR(s) per §11 and a closeout note against §13's acceptance criteria.
@@ -235,7 +235,7 @@ not unmounted — assert visibility via `getComputedStyle` + `getBoundingClientR
 are POSTed **server-side** — zero browser requests is expected. Clientside callbacks emit no
 `_dash-update-component` traffic.
 
-**Judgement.** A first-pass anomaly here is more often the instrument than a defect: this arc has caught
+**Judgment.** A first-pass anomaly here is more often the instrument than a defect: this arc has caught
 **four** wrong findings before filing (most recently `dataset-plotter-split-selector`, which I called
 "definitively" broken one step before driving all three of its values cleanly). Reproduce a second way, and
 read the handler, before writing it down. A negative-arm pass is not evidence a gate works — that trap hid

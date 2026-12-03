@@ -22,7 +22,7 @@ for this arc's PRs was granted on 2026-09-08 and is **per-session** — the succ
 own before merging anything. Predecessor:
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-09-07_container-registry-rollout-wave-1-complete.md`
 — every "the predecessor" below means that file, and it holds the mechanisms this document only
-summarises (the COPY-then-lock install order, the vacuous-fix shape, the tag-race analysis).
+summarizes (the COPY-then-lock install order, the vacuous-fix shape, the tag-race analysis).
 
 **Ecosystem root**: `/home/pcalnon/Development/python/Juniper/` — `cd` there first. Relative paths
 below are from there, EXCEPT paths beginning `notes/`, `prompts/` or `util/` — the juniper-ml helpers
@@ -412,7 +412,7 @@ Local `main` in every primary checkout is clean but **may be behind** (see the p
 **No local branch was ever pushed**: every remote commit in this arc was created through the GitHub API
 and is GitHub-signed. The five arc worktrees hold the same content as their PR branches but as
 uncommitted changes (the worker's also has one unsigned local bookkeeping commit, `87380f5`, never
-pushed, not the merged SHA). Leave them alone — cleanup is a separate, owner-signalled step, and
+pushed, not the merged SHA). Leave them alone — cleanup is a separate, owner-signaled step, and
 `worktree remove` deletes ignored files silently.
 
 ```

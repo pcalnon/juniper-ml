@@ -1,0 +1,378 @@
+LANE D-A -- numerics and faithfulness -- design review round 1
+==============================================================
+
+Document reviewed: tmp/reeval-design-r1/plan_v0_1_frozen.md, sha256
+a9efc7e58cd81f212dd00b132fa394ac6043a7436bbfffe9ebf62d1c27ca0fc4 (re-checked unchanged at the end).
+Scope: Part 5 (L0), Part 9 (L4), Part 3.2 (O1 to O7); cross-lane items flagged where they touch L5 (T1.1, T2.1).
+
+Code under test: juniper-recurrence primary checkout. lmu_varstep.py, model.py, readouts.py and _readout_mlp.py are
+byte-identical to tag juniper-recurrence-model-v0.6.0 (gh api contents?ref=juniper-recurrence-model-v0.6.0; sha256
+prefixes fe834236, 148e4125, 25628d47, 4bb99f82); data.py differs by one comment line (line 48). So the plan's line
+numbers hold at the pin.
+
+Interpreter for every probe: /opt/miniforge3/envs/JuniperCascor1/bin/python (Python 3.14.7, numpy 2.5.3, scipy
+1.17.1, sympy 1.14.0, mpmath 1.3.0), OPENBLAS_NUM_THREADS=2; the longest probe took 30 s.
+Everything is under OUT = tmp/reeval-design-r1/lane-DA/:
+  probe_n2_pade.py (+ .out, _part2.out)    exact Pade check, d = 1..64
+  probe_n3_conditioning.py (+ .out)        cond(V), eigen-route ZOH vs long-double and scipy expm
+  probe_n4_rollout_error.py (+ .out)       rollout_batch at the readout on equities-like windows
+  probe_n6_floor.py (+ .out)               what the docstring's e_reg = 0.035 measures
+  probe_n6_numerics.py (+ .out)            reconstruction vs d, model against an expm memory
+  probe_timing_group_delay.py (+ .out)     DC group delay under the two drive conventions
+  probe_c4_capacity_timing.py (+ .out)     the paper's capacity task, both drives, three thetas
+  probe_d100.py (+ .out)                   the model's memory at the paper's d = 100
+  probe_c1_legt_transform.py (+ .out)      s4 'legt'/'lmu' against lmu_matrices
+  probe_misc.py (+ .out)                   2-norm contraction; variable-gap one-step shift
+  pypi/*.json, pypi_summary.py, tf_tags.py PyPI metadata
+  gh/                                      fetched sources (keras-lmu main and branches paper / fix-mackey-glass,
+                                           state-spaces/s4, nengolib, nengo); notebooks parsed as JSON only, never run
+  fig/fig3_top.png, fig/fig3_crop.png      the paper's Figure 3 (page 4 rendered with pdftoppm)
+  build_fixes.py -> fixes.json, plan_with_DA_fixes.md (all 29 fixes applied in order, as a composition check)
+
+Headline answers
+----------------
+Q2. N2's claim is TRUE: (A, B) of eq. (2) read out with eq. (3)'s decoder at theta' = theta is exactly the [d-1/d]
+    Pade approximant of exp(-theta s), verified in exact rational arithmetic for every d from 1 to 64 and
+    symbolically against the closed-form coefficients for d = 1 to 10. N3's 1e-10 threshold and sweep are not
+    sensible as written (DA-1, DA-2). N5 proves the code half of O3 only (DA-11).
+Q1. The design WOULD catch the most important defect present -- the eigen-route discretization breaks down from
+    d 24 to 28 up, at d values the study ran -- because N3 sweeps to d 64. What it would not do as written: grade
+    it, keep a circular tolerance from passing it (N4, C2), or keep it out of L5. The defect-class table is below.
+Q3. O1, O3, O5 re-derive correctly. O2's range is wrong (study d = 1..32, not 2..64) and it misses the measurable
+    breakdown; O4, O6, O7 are imprecise or incomplete (DA-1, DA-13).
+Q4. K1 is real and has a parallel variant (LMUFeedforward); its declared TensorFlow range (2.8 to 2.19) means
+    Python <= 3.12; K2 defines both LegT and LMU, the LMU one by the same formula; K3 (nengolib) is not
+    realistically installable on a modern Python and nengo core has no Legendre delay. The paper's own code is
+    missing from the list, and it is where the plan's two "known outcomes" come from: Figure 3's curves carry a
+    one-step misalignment (theta = T - 0.5), and Table 2's Mackey-Glass numbers were measured on a reversed task
+    (input and target swapped: delayed recall, not prediction). C3 at real gaps, C4 and C5 are ill-posed as written.
+
+Defect classes (Q1): which check catches each, as the plan is written
+-----------------------------------------------------------------------
+ wrong sign / index / transposition in A or B ............ N1 (exact); N2 independently. CAUGHT.
+ code and checker share a misreading of eq. (2) ........... N2 (Pade is independent of the transcription). CAUGHT.
+ decoder orientation (theta' vs theta - theta') ........... only if N2/N6 use the model's decode_weights. PARTIAL (DA-10).
+ drive timing u[k] vs u[k-1] .............................. N5; C3 at constant gaps. CAUGHT (code half; DA-11).
+ half-step timing (theta +- 0.5) .......................... nothing; a zero/non-zero impulse cannot see it. SLIPS (DA-4, DA-11).
+ sample-to-gap assignment on variable gaps ................. N4 only if its expm reference fixes the convention independently;
+                                                             C3 has no variable-gap reference except K4/K5. PARTIAL (DA-5).
+ Euler vs ZOH / wrong Bbar formula / dt vs dt/theta ......... N3, N4's expm leg. CAUGHT.
+ eigendecomposition ill-conditioning ........................ N3 (cond + error). CAUGHT, but ungraded and fed to circular
+                                                             tolerances (DA-1, DA-2). Present now from d 24 to 28 up.
+ complex-to-real truncation hiding breakdown ................ not measured (the residue reaches 2.3e-2 of |M| at d 32). SLIPS (DA-12).
+ dt == 0 inside a window (silently drops an observation) .... N4's gaps are random positive. SLIPS (DA-12).
+ seq_lengths / readout_mask / _readout_index / gather ....... no N-check (J4, J10 rows only). SLIPS (DA-12).
+ batch with different per-sequence gaps; F > 1 einsum ........ unspecified in N4. PARTIAL (DA-2, DA-12).
+ float32 inputs ............................................. harmless (cast to float64), but N4 should feed them. PARTIAL.
+ raw-level input scale x relative error (levels to 2.5e12) .. N3's absolute element threshold is blind to it. SLIPS (DA-2).
+ theta-unit mismatch (steps vs calendar days) ............... N7 tabulates theta; nothing checks the declared unit, which is
+                                                             wrong today (time_unit "steps"). PARTIAL (DA-12).
+ numerics defect -> effect on the study's numbers ............ no check; the non-goals forbid L0 recomputation. SLIPS (DA-12, DA-15).
+
+FINDINGS
+========
+
+DA-1  MAJOR  The eigen-route discretization breaks down at d values the study ran; O2 misstates the range and N3
+             cannot grade it.
+  Plan: O2 "nothing measures how ill-conditioned at the study's `d` (2 to 64)"; Part 5 Risks "the eigendecomposition
+  may be fine at the defaults and fail elsewhere"; N3 "d in {1, 2, 4, 8, 16, 32, 64} ... any element error above
+  1e-10 at the study's (d, dt/theta) is a finding".
+  Evidence:
+  (a) The study's d values (every reports/2026-12-01_lmu-equities-skill-study/grids/*.json): g01, g03, g04, g05 =
+      {1, 2, 3, 4, 6, 8, 12, 16, 24, 32}; the rest {2, 4, 8, 16}. Not "2 to 64"; 3, 6, 12 and 24 are missing from N3.
+  (b) probe_n3_conditioning.out. cond2(V): d 8 3.4e3, 12 6.0e5, 16 1.1e8, 24 4.0e12, 32 8.5e14, 48 9.0e17,
+      64 9.9e15, 100 1.4e16. step_matrices against a long-double (64-bit mantissa) scaling-and-squaring expm of the
+      augmented matrix, max|err|/max|ref| over dt/theta 1e-4..10: d 12 4e-12..2.6e-11; d 16 7.3e-10..5.1e-9;
+      d 24 1.4e-5..2.4e-4; d 32 8.8e-3..0.15; d 48 3.2..36; d 64 0.065..0.76; d 100 0.025..1.3. scipy expm on the same
+      reference: <= 1.1e-12 for dt/theta <= 1 at d <= 64 (<= 1.4e-13 at d <= 32); it loses relative accuracy only at
+      dt/theta = 10, where max|Abar| is ~1e-47.
+  (c) probe_n4_rollout_error.out -- the path the model uses (rollout_batch read at L-1), 120 windows of 64 trading
+      days, gaps 1/2/3 days, theta = median span = 89, float32-rounded close ~150, constant 28.69 and market cap
+      ~2.5e12: normwise relative error of M: d 16 4.7e-9, d 24 1.6e-4, d 32 9.9e-2. Signal-relative (cross-window std
+      of the error over cross-window std of M, worst column): d 16 2.8e-8, d 24 4.1e-4, d 32 0.18. Imaginary residue
+      discarded by .real (max|imag|/max|M|): d 16 6.9e-9, d 24 2.5e-4, d 32 2.3e-2.
+  (d) probe_n6_numerics.out (dt/theta = 1e-3): the model's delay reconstruction equals an expm-route memory's to 3
+      digits up to d 24; d 28 is 6.3x (rho 0.5) and 7.5x (rho 1) worse; d 32 13.5x and 37x (RMS 0.456 at rho 1).
+  (e) The model's tests cannot see it: tests/test_lmu_model.py:33-37 compares rollout_batch with rollout, which share
+      V and Vinv (lmu_varstep.py lines 112-117); no test in juniper-recurrence-model/tests mentions cond or expm.
+  Consequences: (1) the study's d 24 and d 32 cells (C.2's "d 1 to 32"; F.2's "+0.0690 (32)", "dm_t falls ... to +2.67
+  at d 32", "At d 32 AAPL drops to -0.0108"; the S4/S4b grids g04, g05) ran on a memory with errors of 1.6e-4 (d 24)
+  and about 10% (d 32). Whether F.2's tail is partly numerical is not shown either way. (2) R1's const_guard ("train
+  std at most ~1e-8 of its feature's input scale", study H.2) presumes the d 16 rounding floor; from d 24 the eigen
+  route's noise is 4 to 7 orders above it. Part 4.3 already says "L0's numerics bear on R1's threshold": these
+  numbers should go to that session now. (3) N3's absolute element threshold of 1e-10 flags d 16 (harmless:
+  signal-relative 3e-8) and d 32 (harmful) alike.
+  Fix (fixes.json DA-1, three edits): O2 corrected with these numbers for L0 to re-derive; N3 with an extended-
+  precision reference, the study's d values plus 48, 64 and 100, the imaginary residue, and normwise gates fixed in
+  advance (<= 1e-12 faithful, <= 1e-6 adequate, above 1e-6 a DEFECT whose relevance N8 measures); the Risks sentence.
+
+DA-2  MAJOR  N4's and C2's tolerances are circular or scale-blind, and one N4 leg is not independent.
+  Plan: N4 "trajectories within the N3 tolerance"; C2 "within the tolerance N3 established"; N3 "the error and the
+  conditioning tabulated; any element error above 1e-10 ... is a finding".
+  Gap: N3 establishes no tolerance; it tabulates. Read as "the error N3 measured", N4 and C2 pass any discretization,
+  including one 15% wrong at d 32, and E1's refutation criterion ("agreement within tolerance", Part 1.2) is met by
+  construction: a wrong conclusion. Read as "1e-10 absolute per element", N4 fails at d 16 for a harmless reason and
+  is blind to scale: the inputs are raw levels up to ~2.5e12, where d 16's absolute error std is 8.4e2 against a
+  signal std of 1.35e11 (probe_n4_rollout_error.out). N4's "rollout against rollout_batch" leg shares V and Vinv
+  (lmu_varstep.py lines 112-117, 122, 126, 221, 233): consistency, not independence. Keras builds K1 in float32
+  unless told otherwise (keras_lmu/layers.py lines 237-251, tf.constant(..., dtype=self.dtype)), so C2 against an
+  unconfigured K1 disagrees at ~1e-7 for a reason unrelated to the model.
+  Fix (DA-2): N4 tests the path the model uses against N3's extended-precision expm per distinct gap, names the
+  rollout leg as consistency only, uses n > 1 sequences with different gaps, F > 1 distinct drives, float32-rounded
+  inputs at the study's scales and zero gaps, and reports normwise and signal-relative errors against N3's a-priori
+  gates; C2 builds K1 with dtype="float64" and uses the same gates.
+
+DA-3  BLOCKER  "Mackey-Glass in the paper's setup" is ambiguous, and the paper's code runs a reversed task.
+  Plan: C5 "(i) Mackey-Glass in the paper's setup (section 3.3)"; T2.1 (lane D-B's line) "Mackey-Glass in the
+  paper's setup (section 3.3: time constant 17, 15 steps ahead) | NRMSE: LMU 0.054, LSTM 0.079, hybrid 0.050; the
+  identity predictor about 1.623 ... (the paper's Table 2)".
+  Evidence: the paper's footnote URL github.com/abr/neurips2019 now resolves to abr/keras-lmu (gh api
+  repos/abr/neurips2019 returns full_name abr/keras-lmu); keras-lmu's README.rst (main) says "To reproduce the
+  results from this paper, run the notebooks in the experiments directory within the paper branch". Branch `paper`
+  (16ff3d40, 2020-05-22), experiments/mackey-glass.ipynb cell 2, generate_data:
+      Y = X[:, :-predict_length, :]
+      X = X[:, predict_length:, :]          (predict_length = 15)
+  so the target at step t is the series 15 steps BEFORE the input at step t: 15-step delayed recall, not prediction.
+  Its recorded outputs equal Table 2 exactly: cell 14 "LSTM 7.940 / LMU 5.438 / Hybrid 5.049 / Baseline 162.274"
+  (NRMSE x 100), cell 11 "20.34... 12.89... 16.21..." s/epoch. Branch fix-mackey-glass, commit 9e28b7f6 (2020-01-10,
+  "Add bias to LMU and fix Mackey Glass experiment") swaps the two lines back; its recorded outputs (cells 12, 15):
+  LSTM 5.872, LMU 4.873, Hybrid 4.473, Baseline 162.400 (x 100), run on CPU (CUDA_VISIBLE_DEVICES='-1') at 6.01, 5.35,
+  5.72 s/epoch. The branch is unmerged (the compare API finds no common ancestor with `paper`) and no README carries
+  an erratum. (The same commit's lmu.py line "K.dot(m, self.memory_kernel) + self.bias if self.include_bias else 0"
+  parses as "(... + bias) if include_bias else 0", zeroing the pre-activation when include_bias is False: read that
+  branch, do not run its cell.)
+  Why BLOCKER: on the reversed task a fixed delay memory with a linear readout is the ideal model, so reproducing "the
+  paper's setup" from the paper's code would likely put the model at parity with, or ahead of, the trained LMU and
+  satisfy E2's refutation criterion ("parity on known tasks") on a task that is not prediction. Implementing forward
+  prediction from the text and scoring it against Table 2 compares two different tasks. Either path can give a wrong
+  E2 verdict.
+  Fix (DA-3, the T2.1 row; offered for D-B's line): the forward task as the fix branch generates it, its recorded
+  numbers (LMU 0.0487, LSTM 0.0587, hybrid 0.0447, identity 1.624) as an unpublished reference, Table 2 as a reversed-
+  task memory check only. C5's row is in DA-6. L0 records the text-against-code discrepancy (DA-7).
+
+DA-4  MAJOR  C4 is ill-posed: Figure 3 encodes a one-step misalignment, the model cannot run the paper's d, and no
+             tolerance is stated.
+  Plan: C4 "the paper's capacity task (section 3.1, LMU-0) with K1 and with the model | delay-reconstruction error
+  within tolerance of each other and in line with the paper's Figure 3".
+  Evidence: `paper` branch experiments/capacity.ipynb cell 2: theta = sequence_length / data_length_factor - 0.5
+  ("# nengolib/issues/169"), i.e. T - 0.5 steps (the text says "theta (set to T steps)"); freq = 10 (nengo
+  WhiteSignal high = 10 Hz); x /= max|x|; delays s = linspace(0, T, 5); memory_kernel_initializer = Legendre()
+  (P_i(linspace(-1, 1, 5))); input and hidden kernels Constant(0); LMU-0 run with epochs = 0; MSE over
+  test_Y[:, T:]. nengolib issue 169 (open since 2019-03-15): "Both PadeDelay(theta-dt/2, ...) and
+  LegendreDelay(theta-dt/2, ...) better-approximate the delay line of theta". The paper-branch LMUCell.call
+  (lmu/lmu.py lines 190-205) updates m with u_t before h reads it (eq. (4)'s drive).
+  probe_timing_group_delay.out (d 4, 8, 12; ZOH by scipy expm): the DC group delay of the theta' = theta decoder is
+  theta - 0.5 steps under eq. (4)'s drive and theta + 0.5 under the model's (theta 20 -> 19.48 and 20.48); for an
+  exact lag of T, eq. (4)'s drive needs theta = T + 0.5 and the model's T - 0.5.
+  probe_c4_capacity_timing.out (d 100, scipy expm, ideal 10 Hz low-pass noise, 20 sequences), MSE at delays
+  0, T/4, T/2, 3T/4, T:
+      eq. (4) drive, theta = T - 0.5: T 100  2.5e-4 7.7e-3 1.1e-2 1.5e-2 1.9e-2;  T 1000  2.9e-6 7.2e-5 9.9e-5 1.4e-4 2.3e-4
+      eq. (4) drive, theta = T + 0.5: T 100  1.1e-4 2.8e-3 1.2e-3 3.2e-4 1.1e-4;  T 1000  2.9e-6 2.6e-5 1.1e-5 2.8e-6 5.4e-5
+      model drive,   theta = T - 0.5: T 100  2.0e-2 2.8e-3 1.2e-3 3.1e-4 9.0e-5
+  Figure 3 (fig/fig3_top.png): LMU-0 T = 100 about 7e-3 rising to 1.9e-2; T = 1000 about 7e-5 rising to 2e-4: the
+  first row, i.e. the figure's rise with delay is theta = T - 0.5's misalignment; aligned, the longest-delay MSE at
+  T 100 is 170x lower. The model's drive cannot reconstruct delay 0 (2.0e-2 at T 100, any theta: O3's cost).
+  probe_d100.out: at d = 100 the model's rollout_batch memory is 39%, 73% and 39% wrong (normwise, three sequences)
+  against an expm memory; its theta-delay decode is -0.73 where the reference gives -1.43 and the truth is -1.37.
+  So "in line with Figure 3" can pass or fail for reasons unrelated to E1.
+  Fix (DA-4): C4 specified from the notebook (setup, both drives, the notebook's and the aligned theta, d 100 and
+  d <= 16, the untrained decoder), Figure 3 reproduced first as a calibration of the setup, d 100 for the model
+  reported as a J2 finding rather than a comparison.
+
+DA-5  MAJOR  C3's "equal after aligning the drive timing ... at the real gaps" is impossible, and no listed reference
+             except K4/K5 takes a per-step gap.
+  Plan: C3 "... at constant and at the real gaps | equal after aligning the drive timing; the one-step offset of O3
+  quantified".
+  Evidence: probe_misc.out part 2 (d 8, theta 30, scipy expm): the model's trajectory against eq. (4)'s shifted one
+  step: 0.0 at constant gaps; 1.02 (relative to max) on 1- and 3-day gaps. out[k] = Abar(dt_k) out[k-1] +
+  Bbar(dt_k) u[k-1], while m_P[k-1] = Abar(dt_{k-1}) m_P[k-2] + Bbar(dt_{k-1}) u[k-1]: each sample is attached to a
+  different gap, so no shift aligns them. K1 has one fixed unit step (layers.py _gen_AB lines 226-251; call line
+  412); K2's transitions have bilinear but no ZOH (s4 src/models/hippo/transition.py lines 146-147: zoh raises
+  NotImplementedError) and are float32; K3 is fixed-step. K5 "from the paper alone" cannot know a variable-gap
+  convention (eq. (4) and (5) are fixed-step). The study harness already implements eq. (4)'s drive on real gaps
+  (util/ad-hoc/2026-12-01_lmu_equities_harness.py lines 26-29, 435-440, `alignment: current`).
+  Fix (DA-5): C3 compares at constant gaps against K1 and at real gaps against K4/K5 only, each under both drives,
+  and reports the convention difference as a DC group delay and as the change in the readout state; K5 gets a short
+  first-principles statement of both conventions.
+
+DA-6  MAJOR  C5 does not isolate E2.
+  Plan: C5 "model level: the model's readouts against K1's trained LMU (and its parallel variant) on (i) ... and
+  (ii) ... | measures E2: the cost of the deliberate omissions, with a CPU budget stated before running".
+  Gap: a trained K1 LMU differs from the model in a bundle: the omissions (trained encoders, hidden state,
+  backpropagation through time), plus the drive (eq. (4) includes the last observation: O3), a fixed unit step (no
+  dt; equities gaps 1 to 4 days), and input scaling (a tanh network trained by SGD on raw levels up to ~1e12 needs
+  normalization the model does not do). A gap between them measures E2, E3 and timing together. The model is
+  many-to-one only (model.py lines 167-168 raise NotImplementedError for y.ndim == 3); the paper's Mackey-Glass
+  predicts at every step of 5,000-step sequences. LMUFeedforward requires no hidden-to-memory and no memory-to-memory
+  connection (keras-lmu CHANGES 0.4.0; layers.py line 783 on), unlike the paper's Mackey-Glass LMU, whose e_h, e_m
+  train (paper-branch lmu.py lines 52-74). CPU: the fix branch ran on CPU at 5.35 to 6.01 s/epoch; the paper trains
+  up to 500 epochs.
+  Fix (DA-6, the C5 row): an ablation ladder on identical inputs (raw and scale-free) and folds -- the model; K1
+  configured as the model (memory_d = F, kernel_initializer = None, no hidden cell, linear head, float64); then one
+  component at a time; LMUFeedforward labeled as what it is; Mackey-Glass forward, re-cast as windows; the budget
+  with the measured epoch time.
+
+DA-7  MAJOR  The paper's own code is neither an L4 reference nor an L0 source.
+  Plan: K1 to K5 (Part 9); Part 5 Sources "The paper; the Overtoad's annotated copy ...; the design record ...; the
+  pinned code".
+  Gap: every number the plan takes from the paper (Figure 3 for C4 and T1.1; Table 2 for C5 and T2.1) was produced by
+  branch `paper` of abr/keras-lmu (16ff3d40), which departs from the text exactly where the plan depends on it
+  (DA-3, DA-4). Its LMUCell (lmu/lmu.py lines 24-205) is also not keras-lmu 0.9.0's: nengolib LegendreDelay plus
+  cont2discrete, trainable e_x, e_h, e_m (memory encoders initialized to 0), glorot_normal kernels, standalone Keras 2.
+  Evidence: gh api repos/abr/keras-lmu/branches (paper, fix-mackey-glass, ...); the paper branch's tree
+  (experiments/capacity.ipynb, mackey-glass.ipynb, psMNIST-standard.ipynb, psMNIST-phased-lstm.ipynb, lmu/lmu.py,
+  models/psMNIST-standard.hdf5); README.rst on main, lines 44-50.
+  Fix (DA-7): a K0 row (read, not necessarily run; it needs Keras 2, nengolib and nengo < 3) and the corrected K1 row;
+  L0's sources include the code of record wherever the text is silent or the code departs from it.
+
+DA-8  MINOR  K1 to K3 and C1 are described inexactly; the environment constraint is misstated.
+  Plan: K1 "repository `nengo/keras-lmu` ... reported to include a parallel (feedforward) variant"; Environment "K1
+  may need TensorFlow, which may not support Python 3.14"; K2 "an independent group's implementation of the LegT/LMU
+  operator"; K3 "nengo or nengolib's Legendre delay network"; C1 "allowing for each one's documented scaling ...
+  equal after the documented rescaling".
+  Evidence:
+  - K1: PyPI keras-lmu 0.9.0 (uploaded 2025-11-21), requires tensorflow>=2.8.0, requires_python >=3.8; CHANGES.rst
+    0.9.0 "Compatible with TensorFlow 2.8 - 2.19". PyPI tensorflow: 2.19.1 has cp39 to cp312 wheels, 2.20.0 adds cp313,
+    2.22.0 (2026-11-30) has cp310 to cp314. The binding constraint is keras-lmu's TensorFlow range, so Python <= 3.12
+    (a uv venv on 3.12 is realistic). LMUFeedforward exists (layers.py line 783; FFT or raw convolution; raw
+    truncates the impulse response at truncate_ir = 1e-4 by default, line 864). The repository is abr/keras-lmu
+    (nengo/keras-lmu redirects; main 0feea425). License (LICENSE.rst): the Applied Brain Research Open License, use
+    "only for ... Non-commercial research purposes" or by an entity under one million US dollars a year, covering
+    "patent rights": record it, use the package as an installed comparator, copy none of it.
+  - K2: state-spaces/s4 at e757cef5, src/models/hippo/hippo.py lines 53-70: 'legt' A = -0.5 R_i (i<j ? (-1)^(i-j) : 1)
+    R_j, B = 0.5 R (R = sqrt(2i+1)); 'lmu' is eq. (2) verbatim ("LMU: equivalent to LegT up to normalization").
+    probe_c1_legt_transform.out: 'lmu' equals lmu_matrices exactly for d = 1 to 64; A_legt = 1/2 S A S^-1 and
+    B_legt = 1/2 S B with S = diag((-1)^i / sqrt(2i+1)), worst relative error 4.2e-16 (theta = 2 in its units); the two
+    bases' eigenvalues differ by 9.0e-8 at d 16 (ill-conditioned spectra). hippo.py imports torch and einops (lines
+    3-8).
+  - K3: PyPI nengolib 0.5.2 (2019-09-10) requires nengo (<3.0, >=2.2.0), classifiers Python 2.7 and 3.4 to 3.6.
+    nengolib synapses/analog.py LegendreDelay (lines 475-541) is eq. (2) / theta with C = ones (same formula, same
+    author as keras-lmu); PadeDelay -> _proper_delay is an independent realization. nengo 4.1.0 (2025-05-29)
+    synapses.py has no Legendre or Pade delay; its LinearFilter uses nengo.utils.filter_design.cont2discrete (a
+    vendored scipy copy; line 14), i.e. K4.
+  - C1: the scaling is not documented beyond those comments. K1's _gen_AB, K2's 'lmu' and K3's LegendreDelay all
+    transcribe eq. (2); agreement with them checks transcription only (N1 already does, exactly).
+  Fix (DA-8): K2 and K3 rows, the Environment sentence, the C1 row (K1's row is in DA-7's fix).
+
+DA-9  MAJOR  N6's pass criterion does not test the memory.
+  Plan: N6 "delay reconstruction by equation (3) on band-limited white noise, sweeping theta omega / d |
+  reconstruction error falls with d at fixed theta omega; agrees with the docstring's reference figures
+  (`lmu_varstep.py` lines 26 to 29)".
+  Evidence: (a) the docstring's figures come from util/ad-hoc/verify_delta_t_reference_code.py, whose
+  VariableStepLMUMemory (lines 34-63) copies the model's algorithm (same eig/inv route, same u[k-1] drive): agreement
+  is self-agreement. (b) probe_n6_floor.out, on that script's own setup (theta 1, omega 2 rad/s,
+  t = linspace(0, 12, 240), dt = 0.0502): error against the continuous truth 0.035 to 0.036 at rho 0.5, 0.8 and 1.0
+  for every d from 4 to 24, equal to the half-step sampling floor omega dt / (2 sqrt 2) = 0.0355. The figure measures
+  the grid, not the memory, and it does not fall with d. (c) probe_n6_numerics.out at dt/theta = 1e-3: the expm
+  memory's error falls with d (rho 0.5: 0.43 at d 2 to the 1.6e-3 floor by d 12); the model's departs from d 28 (6x)
+  to d 32 (14x to 37x). "Falls with d" therefore fails at the study's d 32 for numerical reasons, and N6 as written
+  cannot tell numerics from mathematics. (d) omega's unit: the paper's theta omega = 10 is 10 Hz over theta = 1 s
+  (capacity.ipynb: freq = 10, WhiteSignal(high = freq)); the docstring's omega is 2 rad/s; a factor 2 pi on the
+  sweep's axis.
+  Fix (DA-9): N6 with omega in cycles, dt/theta <= 1e-3, the truth defined under the drive in use, the model against
+  the expm reference, and the docstring's figures demoted from reference.
+
+DA-10  MINOR  N2 is right but its comparison rule is vacuous at high order and it barely touches the code.
+  Plan: N2 "... the [d-1/d] Pade approximant of exp(-theta s) derived independently (tests P2 and P3 together) |
+  coefficients equal to rounding".
+  Re-derivation (TRUE): probe_n2_pade.out -- exact rational arithmetic, d = 1 to 64: 1^T A^-(k+1) B = -(-1)^k / k!
+  for every k < 2d, no failures (29.8 s); for a strictly proper type-(d-1, d) function that identifies the [d-1/d]
+  Pade approximant of exp(-x) (the exponential's Pade table is normal). probe_n2_pade_part2.out: sympy's transfer
+  function equals the closed-form coefficients N_j = (2d-1-j)!(d-1)! / ((2d-1)! j! (d-1-j)!) (-1)^j and
+  D_j = (2d-1-j)! d! / ((2d-1)! j! (d-j)!) for d = 1 to 10; the theta' = 0 decoder (C_i = (-1)^i) matches 1 to second
+  order for d >= 3, not exactly, as expected.
+  Gap: the coefficients span 1 to 6.6e-127 at d 64, so an absolute tolerance passes the high-order ones vacuously;
+  float64 scipy.signal.ss2tf reaches 1.1e-13 relative at d 64, so a relative rule is attainable. With A, B pinned
+  exactly by N1, N2 tests code only through the model's decode_weights; otherwise it tests the paper (still a good
+  anchor against a misreading of eq. (2) that code and checker share).
+  Fix (DA-10): exact arithmetic (or per-coefficient relative <= 1e-12), both decoders, decode_weights(0.0) against 1.
+
+DA-11  MINOR  N5 proves the code half of O3 only, and only if it runs through the readout path.
+  Plan: N5 "... a unit impulse at the window's last step, then at the step before | memory at the readout zero for the
+  first and non-zero for the second proves O3".
+  Assessment: sound for the code if it goes through `_memory_block` and `_readout_index` (model.py lines 127-152)
+  with dt > 0 at the readout step: with dt[L-1] = 0 both impulses vanish (rollout_batch lines 186-189 treat dt = 0 as a
+  no-op). The paper half of O3 rests on eq. (4) and on the paper's code, both of which update m with u_t before the
+  hidden state reads it (paper-branch lmu.py lines 190-205; keras-lmu layers.py line 412): confirmed. A zero/non-zero
+  test cannot see the half-step effects C3 and C4 depend on: the DC group delay is theta + 0.5 steps under the model's
+  drive and theta - 0.5 under eq. (4)'s (probe_timing_group_delay.out).
+  Fix (DA-11): N5 through the readout path, with seq_lengths absent and short, a readout_mask, dt > 0, and the group
+  delays tabulated.
+
+DA-12  MINOR  Defect classes no N-check covers; N7 omits what matters at the operating point.
+  Gaps: (1) the readout gather and reshape (`_memory_block`, model.py lines 150-152) and `_readout_index` (lines
+  127-137: seq_lengths clipping, the last True of readout_mask) have ledger rows (J4, J10) but no check; (2) an
+  interior zero gap: rollout_batch drops the observation before it (lines 186-189, 226-232) while rollout refuses it
+  (lines 158-159), and N4's gaps are random positive; (3) the imaginary part discarded by .real (lines 127, 233), a
+  free breakdown detector, is not measured; (4) batches whose sequences have different gaps, with F > 1, are not
+  specified (the model's own test, test_lmu_model.py:33-37, covers one shape against the shared-eigen rollout);
+  (5) every app-built model declares time_unit "steps" (model.py line 93 default; nothing under juniper_recurrence/
+  passes time_unit) while equities dt and theta are calendar days, so describe_topology() and the serialized meta
+  mislabel the unit (J7, J8; L3's V1 reads describe_topology()); (6) N7 omits the pinned theta values (5 to 365 days),
+  the d values, the input scales and the memory error per cell; modes whose exp(z) underflows are harmless (decayed
+  within a step), while the consequential class is the numerically corrupted columns from d 24 (DA-1); (7) nothing
+  measures what a numerics finding does to the study's numbers (see DA-15).
+  Fix (DA-12): N7 widened, N8 added (readout path, interior zero gap, recomputation of the failing cells), "seven"
+  numeric checks to "eight", "re-run N1 to N7" to "N1 to N8".
+
+DA-13  MINOR  Part 3.2: O4, O6, O7 are imprecise or incomplete; two docstring claims for L0 are missing.
+  Re-derived correct: O1 (lines 52-75 implement eq. (2) exactly; also equal to s4's 'lmu' for d = 1 to 64), O3 (lines
+  161 and 232 drive with u[k-1]; docstring lines 132-134; the read at L-1 excludes u[L-1]), O5 (lines 22-24 against
+  170-172; model.py lines 12-14, "no trained projection", settle which is stale). O2's line numbers are right, its
+  range wrong (DA-1).
+  - O4 "kernels and the e_h, e_m encoders disabled": section 3.1 disables W_x, W_h, e_h and e_m; W_m stays (the 500
+    parameters, set to eq. (3)'s decoder and untrained for Figure 3: capacity.ipynb make_lmu, input_kernel and
+    hidden_kernel Constant(0) untrainable, memory_kernel_initializer = Legendre(), run with epochs = 0). The paper's
+    cell has one scalar memory (input_encoders of shape (input_dim, 1), paper-branch lmu.py build()), so F > 1
+    identity-driven memories are F parallel LMU-0s, which the paper never ran.
+  - O4 "only the readout is trained, in closed form": not for the MLP readout (Adam, _readout_mlp.py line 139); true
+    for the linear and RFF readouts the study ran.
+  - O6: the paper's code sets theta = T - 0.5 for section 3.1 (DA-4); section 3.2 uses theta = 784.
+  - O7: model.py lines 9-10 and readouts.py line 6 also use pre-2026-07-04 note names.
+  - For L0: "the HiPPO-LegT operator" (lmu_varstep.py lines 10-11, 53) holds only up to S and a factor 2 in theta
+    (DA-8); "Abar is a contraction" (lines 93-95) is false in the 2-norm for d >= 4 -- numerical abscissa +1.6 (d 4),
+    +7.8 (8), +32.3 (16), +130.4 (32); max over h of ||expm(A h)||_2 = 1.15, 1.35, 1.60, 1.92 (probe_misc.out).
+    Stability holds (every eigenvalue's real part < 0); the contraction claim does not.
+  Fix (DA-13): O4 (two edits), O6, O7.
+
+DA-14  MINOR  The L5 tier 1 gate is undefined.
+  Plan: Part 4.2 "L5 tier 1 (after L0's N1 to N5 pass)"; "L5 tier 1 needs only the model and L0's checks of the memory".
+  Gap: N3 and N4 as written have no pass rule ("tabulated"; "within the N3 tolerance"), and under the 1e-10 rule N3
+  flags d 16 (DA-1). L5 tier 1 either stalls or runs on a memory known to be wrong from d 24 to 28 up. (Also for lane
+  D-B: T1.1's "near-perfect" delay reconstruction cannot hold at delay 0 under the model's drive -- 2.0e-2 at T 100 in
+  probe_c4_capacity_timing.out -- nor at the paper's d 100 -- probe_d100.out.)
+  Fix (DA-14): L5 runs at the (d, theta) where N3 and N4 pass their a-priori gates, or with N3's reference memory.
+
+DA-15  MINOR  The non-goals forbid the recomputation L0 needs to grade a numerics defect.
+  Plan: "No re-run of the study ... except where a line needs a number recomputed under a different test (L2, L5)."
+  Gap: if N3/N4 confirm DA-1, the skill relevance of the J2 defect can only be measured by recomputing the study's
+  d 24 and d 32 cells with a correct memory (in process, through the harness).
+  Fix (DA-15): add "or with a corrected memory (L0's N8)".
+
+DA-16  NIT  Part 3.1's "reference numerics" are a copy of the model's algorithm.
+  Plan: "`util/ad-hoc/verify_delta_t_reference_code.py` | the reference numerics the model's docstring cites".
+  Evidence: lines 24-63 of that script reproduce lmu_matrices, the eig/inv route and the u[k-1] rollout.
+  Fix (DA-16): call it a regression record, not an independent reference.
+
+What the review found sound (so a later round does not undo it)
+-----------------------------------------------------------------
+- N1 plus N2 is the right pairing: a transcription check and an independent mathematical anchor (now proven exact).
+- Writing the check code from the paper, not from the model (Part 5 Method 2), and sweeping N3 beyond the operating
+  point (Part 5 Risks) are what make DA-1 detectable at all.
+- K4 (scipy expm / cont2discrete) is an adequate reference over the study's range (<= 1.1e-12 for dt/theta <= 1 at
+  d <= 64); only the large-d, dt/theta = 10 corner needs extended precision.
+- C6 (the operational table) is well posed.
+
+Rules compliance
+----------------
+One slip: importing juniper_recurrence_model from the primary juniper-recurrence checkout made Python regenerate one
+bytecode cache file, juniper-recurrence-model/juniper_recurrence_model/__pycache__/data.cpython-314.pyc (2026-12-02
+22:43:20 local; stale because data.py was modified at 18:28). __pycache__/ is gitignored there (.gitignore line 2),
+so no tracked file changed; it was left in place (deleting it would be another write). Later lanes should set
+PYTHONDONTWRITEBYTECODE=1. No other write outside OUT; nothing under /tmp or /var/tmp; no git command against any
+checkout (remote reads by gh api only); no environment variables printed; no package installed; no service, stack or
+suite started; downloaded notebooks parsed as JSON with python -I and never executed; third-party formulas re-typed,
+not run; PyPI fetched with curl's default User-Agent.
+
+Verdict: yes-with-fixes. L0 and L4 are fit to execute after the fixes; DA-3 must be fixed before C5 (and L5's T2.1)
+run, and DA-1/DA-2/DA-14's gates before L5 tier 1.

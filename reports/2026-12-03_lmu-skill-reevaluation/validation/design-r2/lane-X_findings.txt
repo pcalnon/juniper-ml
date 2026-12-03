@@ -1,0 +1,223 @@
+LANE R2-X -- design review round 2 -- correction fidelity, amputation, internal consistency
+==========================================================================================
+
+All paths are relative to the worktree W = juniper-ml/.claude/worktrees/snug-conjuring-meteor unless absolute.
+
+Under review: tmp/reeval-design-r2/plan_v0_2_frozen.md (sha256 4dbcdc4d7364523f9b24fecebd0417b4f8d0f3478f1724599e0677cc96309268,
+verified at the start and again by build_fixes.py at the end), against tmp/reeval-design-r1/plan_v0_1_frozen.md (v0.1),
+tmp/reeval-design-r2/design_round1_record_frozen.md ("the record"), tmp/reeval-design-r1/lane-{DA,DB,DC,DD}/findings.txt
+and fixes.json, tmp/reeval-design-r1/DECISIONS.txt and tmp/reeval/RUNNING_LOG.md.
+
+Sources re-derived here: notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md ("the study"; I.3, G.1);
+tmp/reeval/papers/lmu2019.txt; the juniper-recurrence primary checkout, read only (lmu_varstep.py, model.py,
+tests/test_lmu_model.py); lane D-B's probe outputs (lane-DB/probes/fitted_power_probe_*.out); lane D-D's probe output
+(lane-DD/probe_zoh_conditioning.out); tmp/reeval/ld/split_scan_all.out; util/push_signed_commit.py; file mtimes.
+
+Files in tmp/reeval-design-r2/lane-X/:
+  findings.txt                        this record
+  fixes.json                          20 edits for X-1 to X-13 (X-14 is about the record, not v0.2)
+  build_fixes.py                      builds fixes.json; proves each "old" occurs exactly once in the frozen v0.2 and
+                                      when applied, in order; checks the patched tables and Appendix A
+  plan_v0_2_with_X_fixes.md           the patched scratch copy (a composition check only)
+  probe_n5_gather_exactness.py/.out   the evidence for X-1 (JuniperCascor1's python -I -B: no bytecode written)
+
+SUMMARY
+- 14 findings: 0 BLOCKER, 3 MAJOR (X-1 to X-3), 5 MINOR (X-4 to X-8), 6 NIT (X-9 to X-14).
+- Round-1 fidelity: each of the 87 findings has a v0.2 change where the record says (every "where v0.2 changed" pointer
+  was checked against v0.2). 80 are correctly addressed. 7 are present but defective: DA-1 (X-6), DA-4 (X-3),
+  DA-12 and DD-5 (X-1), DB-3 (X-4), DB-8 (X-5), DC-1 (X-2). None is missing.
+- Counts re-derived from the per-finding labels: D-A 1/7/7/1, D-B 4/11/5/1 (its summary line's "12 MAJOR, 4 MINOR" is
+  wrong, as the record and Part 14.1 say), D-C 1/6/8/2, D-D 3/3/18/9; total 9/27/38/13 = 87. D-D's 152 = 121 + 29 + 2.
+  The dry run's 89 + 14 + 2 = 105 = 43 + 21 + 41 fixes. Part 4.8: 20 result-review lanes (LD 3, L0 3, L1 2, L2 3, L3 1,
+  L4 3, L5 3, S 2), 9 pull requests, at least 5 sessions. Part 4.1's depth counts (8 LD checks, 8 N-checks, 9 RQs,
+  8 domains, 7 figures, K0 to K5, C1 to C6) match their Parts.
+- Checked and NOT findings, so a later round need not re-open them: Part 3.3's #248 figures equal D-D's probe output (d 8 to
+  64, both thetas, d 12 included); the #562 steps and GOOGL's 24 to 272 rows equal split_scan_all.out; the 2019 paper says
+  "train until convergence or 500 epochs" (lmu2019.txt line 175); the study's I.3 item 5 is "Fix the representation at the
+  source (R4)"; V6's "carried rows (a) to (c)" are the RFF rows (study G.1); Appendix A is byte-identical to v0.1's; all
+  18 tables are well formed; every path v0.2 newly cites exists; E0 to E7 match DECISIONS.txt item 1; Part 13's rulings
+  match DECISIONS.txt section B and RUNNING_LOG.md 04:45:25Z.
+
+FINDINGS
+========
+
+X-1  MAJOR  Gate G1 can never open: N5 requires "the gather exact" against `rollout` reads.
+  Quoted: Part 5 N5, "the gather and reshape against per-window, per-feature `rollout` reads; ... | ... the gather
+  exact; ..."; Part 4.2, "**Gate G1 (L5 tier 1).** ... N1, N2 and N5 pass".
+  Evidence: `_memory_block` (model.py) gathers from `rollout_batch`, which integrates complex eigen-coordinates and takes
+  `.real` once per output; `rollout` (lmu_varstep.py) builds real Abar, Bbar and takes `.real` at every step. The model's
+  own test compares the two only with np.allclose(rtol=1e-6, atol=1e-9) (tests/test_lmu_model.py,
+  test_batched_rollout_matches_single_seq_oracle), and v0.2's own N4 calls `rollout` "a consistency leg only".
+  probe_n5_gather_exactness.out (5 windows x 32 steps x 3 features at the study's scales, gaps 1 to 3, theta 44): the
+  gather equals an independent indexing of the `rollout_batch` trajectory exactly at every d; against `rollout` reads it
+  is never exact, max relative difference 9.8e-16 (d 4), 5.5e-14 (8), 1.7e-9 (16), 4.6e-5 (24), 2.6e-2 (32). N5 fails
+  at every d, so G1 never opens as written. v0.2 introduced this: D-A put the gather check in its N8, which its DA-14
+  fix did not make a G1 precondition; the record's editorial resolution 5 moved it into N5. Relaxing "exact" to N3's
+  gates does not rescue it: at d 24 and 32 the two paths differ by more than the ADEQUATE gate, so N5 would fail for a
+  numerics reason N3 and N4 already grade.
+  Fix (fixes.json X-1): compare the gather with an independent per-window, per-feature indexing of the same
+  `rollout_batch` trajectory (exact and attainable); `rollout` reads stay N4's consistency leg.
+
+X-2  MAJOR  Gate G2 does not cover T1.2's runs on the study's datasets, though G2's title and Part 12 say it covers every
+            measurement on them.
+  Quoted: Part 4.2, "**Gate G2 (measurements on the study's datasets).** The parts of L4's C3 and C5 that use the study's
+  data, L5's tier 3 and the pooled design run only on datasets and columns LD has ruled on"; Part 12, "| A data defect
+  read as a property of the model | LD, and gate G2 on every measurement on the study's datasets (Part 4.2) |"; T1.2, "a
+  signal of known R2 injected into the study's returns, on its datasets and folds ... raw against scale-free inputs ...
+  configurations (the study's carried rows ...)"; the diagram, "then tier 1 (gate G1)".
+  Evidence: T1.2 is tier 1, opened by G1 in Phase 2, and G1 has no LD condition; LD runs in Phase 1, but nothing makes
+  T1.2 wait for its rulings. T1.2's raw-input configurations carry `total_shares` and `market_cap`, which step x3.75 to
+  x22.1 at splits and are zero for GOOGL (Part 3.3, juniper-data#562), and its raw-against-scale-free arm is E3's
+  presence test (Part 1.2, E3). Run before LD rules, that arm can read a data defect (E0) as representation (E3): the
+  misattribution DC-1 was rated BLOCKER for ("E3 ... would be 'supported' by failures partly caused by corrupted
+  columns"). It is a cross-lane interaction of round 1's fixes: DB-7 moved T1.2 onto the study's real returns and
+  datasets, while G2's list (DC-1's fix; DECISIONS.txt item 2: "L4 C3/C5, L5 tier 3 and the pooled design") was written
+  against v0.1's synthetic-panel T1.2. Part 12's "every measurement" is also untrue of N8 and L2's recomputations, which
+  re-run the study's cells as run (paired, so harmless, but the guard should say so).
+  Fix (fixes.json X-2, two edits; X-7 labels the diagram): G2 covers T1.2 on the study's datasets, and Part 12 says
+  what G2 gates and how the paired recomputations are read.
+
+X-3  MAJOR  Part 3.3 calls Figure 3's error a "half-step misalignment"; lane D-A measured a one-step misalignment.
+  Quoted: Part 3.3, "| Figure 3 carries a half-step misalignment (L4: C4; L5: T1.1) | ... The theta' = theta decoder's DC
+  group delay is theta - 0.5 steps under equation (4)'s drive and theta + 0.5 under the model's, so Figure 3's error
+  rising with delay is that misalignment ...".
+  Evidence: lane-DA/findings.txt, headline Q4 ("Figure 3's curves carry a one-step misalignment (theta = T - 0.5)"),
+  DA-4's title ("Figure 3 encodes a one-step misalignment") and its C4 fix text in lane-DA/fixes.json ("the rise with
+  delay is that theta's one-step misalignment"). The row's own numbers say one step: at the notebook's theta = T - 0.5,
+  equation (4)'s decoder lags theta - 0.5 = T - 1 steps against a delay of T, and the aligned theta is T + 0.5 (C4's
+  row), one step from the notebook's. Half a step is the gap between the text (T) and the code (T - 0.5), not the
+  misalignment that raises the error. The word comes from DECISIONS.txt item 10 ("Figure 3's half-step
+  misalignment"); v0.2 transcribed it. Blast radius: C4's row states both thetas correctly, so execution is guarded,
+  but the plan misreports a lane's measurement.
+  Fix (fixes.json X-3, two edits): "one-step", with the T - 1 against T arithmetic in the row.
+
+X-4  MINOR  T1.2's design-review observation credits D-B's raw-input results to "the raw-input carried rows".
+  Quoted: T1.2, "the raw-input carried rows detected R2 0.02 and 0.05 0 times in 20 and 0.10 only 2 or 3 times in 20".
+  Evidence: lane-DB/probes/fitted_power_probe_raw.out ran two raw-input configurations: `lin1e4_raw`, a linear readout
+  at ridge 1e4 (0.15 = 3/20 at R2 0.10), and `rff1e5_raw`, carried row (a) (0.10 = 2/20). The study's carried rows are
+  (a) = (b) RFF at ridge 1e5, (c) RFF at ridge 1.0 and (d) linear gcv (study G.1): linear ridge 1e4 is not one, and
+  (c) and (d) were not probed on raw inputs. D-B's fix text says "the raw-input configurations, carried row (a) among
+  them"; DECISIONS.txt item 5 says "raw-input rows"; "carried" entered with RUNNING_LOG.md's 05:12:23Z summary. The
+  pre-registration would set carried rows (c) and (d)'s expected outcomes from a measurement that never ran.
+  Fix (fixes.json X-4).
+
+X-5  MINOR  T1.2's "20 to 40 CPU hours" was costed by D-B for a smaller design, and the per-cross-validation times quoted
+            beside it cannot produce it.
+  Quoted: T1.2, "(0.014 to 0.16 s per cross-validation at one BLAS thread in lane D-B's probe), of the order of 20 to 40
+  CPU hours"; Part 4.8, "T1.2 is the largest item, of the order of 20 to 40 CPU hours (Part 10)".
+  Evidence: DB-8 derives the figure from "12 datasets x 12 levels x 200 repetitions x 5 configurations x 2 signal
+  structures, plus the null arm, is about 300,000 cross-validations. With RFF pools estimated at about 0.6 s each".
+  v0.2's T1.2 has three signal structures (i.i.d., in-span, non-linear), an O3 arm (two alignments), a raw-against-
+  scale-free arm, levels extended until power exceeds 0.9, and the pooled 20-ticker design (four times a five-ticker
+  pool's rows). At 0.014 to 0.16 s, 300,000 cross-validations take 1.2 to 13 h; the 20 to 40 h rests on the 0.6 s pool
+  figure v0.2 does not quote. D-B's own spec block made the same compression (v0.2 copied it faithfully), but Part 4.8
+  presents the number as the cost "stated before any run".
+  Fix (fixes.json X-5, two edits): state D-B's basis; the pre-registration recomputes the budget.
+
+X-6  MINOR  N3's DEFECT grade is narrowed to cells the study ran, which DECISIONS.txt item 3 does not do; d 48 to 100 go
+            ungraded, and DD-4's evidence on the docstring's "Practical range ~4..64" reaches no ledger row.
+  Quoted: N3, "above 1e-6 at a (d, dt/theta) the study ran a DEFECT"; G1, "N3 and N4 grade every (d, theta) against
+  Part 5's gates"; C4, "At d 100 the model's eigen route cannot compute the memory ...: a J2 finding"; J11 (lists
+  "HiPPO-LegT", "Abar is a contraction" and the trained read-in).
+  Evidence: DECISIONS.txt item 3: "gates fixed in advance (<= 1e-12 FAITHFUL, <= 1e-6 ADEQUATE, above that DEFECT), at
+  the study's d values plus 48, 64, 100". The narrowing is DA-1's fix wording, adopted without an entry in the record's
+  editorial resolutions. With it an error above 1e-6 at d 48, 64 or 100 has no class, G1's "grade every (d, theta)"
+  cannot be met there, and C4's "J2 finding" has no verdict. lmu_varstep.py line 58 (primary checkout, read only)
+  says "Practical range ~4..64"; DD-4 found it, and MODEL-DETAILED-DESIGN 3.6's "Keep d <~ 64", "not supported
+  numerically", but v0.2's O2 cites docstring lines 58 to 59 and quotes only the ill-conditioning clause (line 59), and
+  J11 omits the range claim.
+  Fix (fixes.json X-6, two edits): above 1e-6 is a DEFECT everywhere (N8 for the study's cells; beyond them the grade
+  tests J11's range claim), and J11 gains the claim.
+
+X-7  MINOR  Part 4.2's diagram now draws L0 feeding L2, and no longer L0 feeding L4.
+  Quoted: "Phase 1  LD data audit    L0 audit    L1 literature ..." over "            |                |            |"
+  over "Phase 2  L4 comparisons   L2 practices + gaps   L5 ...".
+  Evidence (column positions): the bars sit at columns 12, 29 and 42. Column 29 is under "L0 audit" (26 to 33) and over
+  "L2 practices + gaps" (26 to 44); column 12 runs LD into L4. In v0.1 the bars at 12 and 31 ran L0 into L4 and L1 into
+  L2. Inserting "LD data audit" moved L0 without moving its bar. The bullets ("L4 compares what L0's ledger lists") and
+  G1 contradict the drawing.
+  Fix (fixes.json X-7, two edits): reorder Phase 1 so the bars run L0 to L4 and L1 to L2, and label the gates (G2 also
+  for T1.2's study data, per X-2).
+
+X-8  MINOR  The rule-slip record omits a third bytecode file, one that D-B reported as not its own.
+  Quoted: the record, section 1, "D-D: none ran ..."; Part 14.1, "D-D ran none (...)"; Part 4.4, "(two round-1 lanes
+  wrote gitignored bytecode, one into the primary juniper-recurrence checkout)".
+  Evidence: lane-DB/findings.txt, RULE SLIPS: "Two other new .pyc files predate my first harness import, and are not
+  mine: juniper-recurrence-model's data.cpython-314.pyc at 04:43:20Z and this worktree's
+  util/__pycache__/open_signed_pr.cpython-314.pyc at 04:45:26Z." The first is D-A's (recorded). The second exists:
+  util/__pycache__/ and the file were both created 2026-12-02 22:45:26 -0600 (04:45:26Z), and no other .pyc under the
+  worktree's util/, scripts/, tests/ or sub-packages is newer than v0.1's freeze except D-B's harness file.
+  util/push_signed_commit.py line 100 imports `open_signed_pr`, so running that tool without -B writes exactly this
+  file; D-D's statement 95 checked push_signed_commit.py by `--help`, and D-D's compliance note says only that the
+  model import used -B. Likely D-D's, so unattributed rather than proven. The file is gitignored and
+  PYTHONDONTWRITEBYTECODE=1 already covers the class, but the record presents the slips as complete while D-B's report
+  of an unexplained write sat among its inputs.
+  Fix (fixes.json X-8, two edits in v0.2). The record needs the same sentence in section 1 ("Rule slips"), and its D-D
+  table footer "Rule slip: none ran (section 1)" should read "none reported; one unattributed file (section 1)".
+
+X-9  NIT  Names v0.2 introduced collide with names already in the document.
+  Quoted: Part 2, "G1. Establish whether ..." and "G2. Place the model ...", against Part 4.2's "Gate G1" and
+  "Gate G2"; Part 10, "megacap5, sector5, C1 and C2", and Part 1.1, "two-of-C1-to-C3 rule" (the study's confirmation
+  sets), against Part 9's comparisons C1 to C6 and Part 4.4's design-record constraint ("C1 is respected").
+  Evidence: every gate mention carries the word "gate", so a careful reader can tell them apart, but "G5" already
+  meant a repo gate beside goal G5 in v0.1 and v0.2 adds two more pairs; the confirmation sets are never defined in
+  v0.2.
+  Fix (fixes.json X-9, two edits).
+
+X-10  NIT  Part 5's Risks cites Part 3.3 for "28", which Part 3.3 does not contain, and states its leads as fact.
+  Quoted: "The eigen route is adequate at the default d 16 and fails from d 24 to 28 up (Part 3.3)".
+  Evidence: Part 3.3's #248 row has d 8, 12, 16, 24, 32 and 64. "28" is N6's reconstruction figure (D-A: 6.3x to 7.5x
+  worse at d 28). Under N3's gates d 24's 6e-5 to 8e-5 is already a DEFECT, so "24 to 28" mixes two measures. D-A's
+  fix text attributed the sentence to "round 1's measurement"; v0.2 dropped the attribution.
+  Fix (fixes.json X-10).
+
+X-11  NIT  Amputation: v0.1's permission for L2 to start with L1 was dropped, with no decision recorded.
+  Quoted: v0.1 Part 4.2, "L2 shares L1's corpus; it may start with L1 but its catalog cites L1's bibliography
+  entries."; v0.2, "L2 shares L1's corpus and cites L1's entries."
+  Evidence: no finding, DECISIONS.txt item or editorial resolution removes it; both versions' diagrams put L2 in Phase 2.
+  Fix (fixes.json X-11).
+
+X-12  NIT  The pre-registration's integrity check compares against a hash that nothing records before the run.
+  Quoted: "is pushed as a signed commit before the first L5 run, and every L5 output records its sha256; the L5 scripts
+  refuse to run when the file's sha256 differs."
+  Evidence: DECISIONS.txt item 5 asks for "integrity (pushed and hashed before any run)". v0.1 recorded the hash "in
+  this document before the first run"; DB-15 dropped that because this document lands first. v0.2 records the hash only
+  in outputs, after the fact, and "differs" has no stated reference. (DB-15's fix text has the same gap; v0.2 follows it.)
+  Fix (fixes.json X-12).
+
+X-13  NIT  Part 4.8's agent count leaves out editor runs.
+  Quoted: "Agents: design review rounds 1 (four lanes, done) and 2 (two to four); ... about 30 to 45 agent runs."
+  Evidence: RUNNING_LOG.md 05:15:13Z ("coherent v0.2 rewrite by an editor agent") and 05:51:22Z ("EDITOR DONE"): round
+  1 used five agent runs. The listed items alone reach 29 to 31.
+  Fix (fixes.json X-13).
+
+X-14  NIT  (the record; fixes.json targets v0.2 only) design_round1_record_frozen.md is right on its counts, its
+            re-derivations and nearly every pointer, except:
+  (a) Editorial resolution 9 says Part 14.1's lens column "keeps the v0.1 briefs verbatim". D-D's brief lost "in this
+      document" ("every path, line number, symbol, number and quoted claim in this document re-derived from source").
+  (b) DC-7's "Where v0.2 changed" lists "7 D3". D3's new "expanding against rolling train windows" comes from DB-14 (c)
+      (DB-2's E8 row pointed at "L2 (D3)"). DB-14's row should list "7 D3; 10 T3.1 (rolling window)", and DC-7's should
+      drop D3.
+  (c) Two editor choices are missing from the editorial resolutions: N3's DEFECT gate scoped to the study's cells (DA-1's
+      wording, against DECISIONS.txt item 3; X-6), and T1.2's null-arm size (DB-6's fix text says "size at most 0.05",
+      its own evidence "about 0.025"; v0.2 took "within Monte Carlo error of ... about 0.025").
+  (d) Editorial resolution 5 (the gather moved to N5) is where X-1 originates, and section 1's slips need X-8's line.
+
+RULE COMPLIANCE (this lane)
+- Wrote only under tmp/reeval-design-r2/lane-X/ (the six files above). No edit to the plan, the record or any tracked
+  file; nothing under /tmp or /var/tmp.
+- No git command. The harness refused two compound commands before they ran (a `find` whose prune expressions named
+  `.git` paths, and a mkdir, heredoc and run chain); I re-ran them as plain separate commands.
+- Bytecode: the probe, the builder and one interpreter query ran with `-I -B` and did not set PYTHONDONTWRITEBYTECODE=1
+  (`-I` ignores that variable; `-B` is the effective guard). The early `python3 -I -c` reads set the variable, which
+  `-I` made inert; they imported only the standard library. Deviation from the brief's letter, no effect: `find` shows
+  no .pyc newer than the frozen v0.2 in JuniperCascor1's lib/python3.14, juniper-recurrence's packages, or this
+  worktree's util/ and tmp/reeval-design-r2/.
+- The probe imported juniper_recurrence_model from the primary juniper-recurrence checkout through JuniperCascor1's
+  editable install, read only. No service, stack or suite started; no reaper, chop_all or KILL_WORKERS; no package
+  installed; no environment variable or credential printed; nothing sent to any external service.
+
+VERDICT: yes-with-fixes. v0.2 carries round 1's 87 findings faithfully in all but seven places. Two MAJORs would
+misdirect execution: X-1 (gate G1 cannot open) and X-2 (T1.2 can confound E0 with E3 before LD rules). One false
+statement of a lane's measurement (X-3). All are fixed by fixes.json's 20 edits, which apply in order to the frozen
+v0.2 and leave every table well formed.

@@ -35,7 +35,7 @@ Continue the recurrence × equities arc (P12 of `notes/JUNIPER_2026-10-04_JUNIPE
    - **R-DATA-2: juniper-data 0.17.2** (P3-03, P3-09 and W5.7; W5.7 changes a default, so whether a patch may carry it is the owner's call). That release turns canopy#777's drift job red, because juniper-data#486 rewrote the `symbols` description of `equities_seq` and flat `equities`. Re-capture both snapshots then (the job prints the commands).
    - **juniper-data `notify-consumers.yml`: add juniper-canopy to the matrix.** The diff is in canopy#777's body. Only the owner can see whether `CROSS_REPO_DISPATCH_TOKEN` covers canopy. After both merge, a `workflow_dispatch` with version `0.17.1` settles it.
    - **The `index.jsonl` correction row** (`~/.local/state/juniper-experiments/index.jsonl` line 482, correcting line 477) says `degraded`; the owner's option said `failed`. Ask; append another correction row only on the owner's word, and never rewrite either line.
-   - **`test_accuracy`**: a juniper-cascor release carrying cascor#731 is the owner's call, and juniper-ml#2064's labelled block must also land.
+   - **`test_accuracy`**: a juniper-cascor release carrying cascor#731 is the owner's call, and juniper-ml#2064's labeled block must also land.
    - **juniper-config-tools 0.2.0**: its `[Unreleased]` must be backfilled first.
    - **W0.1's service-core half.** Never restart the cascor on `:8202`, and never modify `JuniperCascor1`.
    - **The consolidated plan's §6 A1 and A9 remainders.** A1: P6 OD-2 for APD-ML-003..006, canopy#685 call (a), the data-client source fix, a cascor F-S10 fix, and host recurrence legs. A9: DC-0.6's two numbers.

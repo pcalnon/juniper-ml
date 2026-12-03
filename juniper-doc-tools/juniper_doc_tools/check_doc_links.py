@@ -1,7 +1,11 @@
 """Documentation link validator -- core library.
 
 Scans markdown files for relative links and anchor references, verifying
-that target files exist and heading anchors are valid. Cross-repo links to
+that target files exist and that an anchor names a heading: in the same
+file, or in another markdown file of the repository or (``check`` mode) of a
+sibling repository. An anchor into a file that is not markdown (a GitHub
+line anchor such as ``script.py#L10``) or into an ecosystem-root file is not
+checked. Cross-repo links to
 Juniper ecosystem siblings (``../juniper-X/...``) and ecosystem-root links
 (``../CLAUDE.md``, ``../../notes/...``, etc.) are classified and handled
 via the configurable ``cross_repo_mode`` policy (``skip``, ``warn``, or
@@ -69,8 +73,9 @@ class ValidationResult:
             contributed at least one error. Counted at iteration time
             in :func:`validate_directory` -- do not try to derive it by
             parsing the error strings, because some error messages
-            prefix with the absolute path (broken anchors use the full
-            ``Path`` object) while others prefix with the path relative
+            prefix with the absolute path (a broken same-file anchor uses
+            the full ``Path`` object) while others, a broken anchor into
+            another file among them, prefix with the path relative
             to ``repo_root``, so a string-deduplication heuristic
             double-counts.
     """
@@ -158,6 +163,28 @@ def _extract_headings(content: str) -> set[str]:
     return anchors
 
 
+_MARKDOWN_SUFFIXES = (".md", ".markdown")
+
+
+def _target_headings(path: Path, cache: dict[Path, set[str]] | None) -> set[str] | None:
+    """Return the heading anchors of ``path`` when it is a markdown file, else ``None``.
+
+    ``None`` means the link's anchor is not checked: only a markdown file has headings this
+    module can compute, so an anchor into any other file (``script.py#L10``, a GitHub line
+    anchor) or into a directory is left alone. ``cache``, when given, keeps each file's
+    headings for the rest of the run, keyed by its resolved path.
+    """
+    if path.suffix.lower() not in _MARKDOWN_SUFFIXES or not path.is_file():
+        return None
+    key = path.resolve()
+    if cache is not None and key in cache:
+        return cache[key]
+    headings = _extract_headings(key.read_text(encoding="utf-8", errors="replace"))
+    if cache is not None:
+        cache[key] = headings
+    return headings
+
+
 def _find_markdown_files(
     search_paths: list[Path],
     repo_root: Path,
@@ -227,6 +254,7 @@ def validate_file(
     cross_repo_mode: str = "check",
     ecosystem_root: Path | None = None,
     strict_repo_boundary: bool = False,
+    heading_cache: dict[Path, set[str]] | None = None,
 ) -> tuple[list[str], int]:
     """Validate all internal links in a single markdown file.
 
@@ -243,6 +271,9 @@ def validate_file(
             to the "outside repository boundary" error path. Default is
             False (ecosystem-root links subject to ``cross_repo_mode``
             policy). See plan §3.4.1 / §8.4.
+        heading_cache: Optional run-wide cache of each link target's heading
+            anchors, keyed by resolved path (:func:`validate_directory` passes
+            one per run). With ``None`` a target is read again for every link.
 
     Returns:
         Tuple of (error message list, cross-repo links skipped/warned count).
@@ -339,7 +370,10 @@ def validate_file(
                         continue
 
                     if target_path_xrepo.exists():
-                        if verbose:
+                        headings_there = _target_headings(target_path_xrepo, heading_cache) if anchor else None
+                        if headings_there is not None and anchor not in headings_there:
+                            errors.append(f"  {rel_source}:{line_num}: broken anchor [{link_text}]({target}) -> heading #{anchor} not found in {file_part}")
+                        elif verbose:
                             print(f"  OK (cross-repo): {md_file}:{line_num} -> {file_part}")
                     else:
                         errors.append(f"  {rel_source}:{line_num}: broken link [{link_text}]({target}) -> file not found in {repo_name}")
@@ -384,7 +418,10 @@ def validate_file(
             root_exists = root_relative_in_bounds and target_path_from_root.exists()
 
             if file_exists or root_exists:
-                if verbose:
+                headings_there = _target_headings(target_path if file_exists else target_path_from_root, heading_cache) if anchor else None
+                if headings_there is not None and anchor not in headings_there:
+                    errors.append(f"  {rel_source}:{line_num}: broken anchor [{link_text}]({target}) -> heading #{anchor} not found in {file_part}")
+                elif verbose:
                     print(f"  OK (file): {md_file}:{line_num} -> {file_part}")
             else:
                 errors.append(f"  {rel_source}:{line_num}: broken link [{link_text}]({target}) -> file not found")
@@ -442,6 +479,7 @@ def validate_directory(
     all_errors: list[str] = []
     total_skipped = 0
     files_with_errors_count = 0
+    heading_cache: dict[Path, set[str]] = {}
     for md_file in md_files:
         errors, skipped = validate_file(
             md_file,
@@ -450,6 +488,7 @@ def validate_directory(
             cross_repo_mode=cross_repo_mode,
             ecosystem_root=ecosystem_root,
             strict_repo_boundary=strict_repo_boundary,
+            heading_cache=heading_cache,
         )
         if errors:
             files_with_errors_count += 1

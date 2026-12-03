@@ -1,0 +1,337 @@
+[
+  {
+    "id": "PF-1",
+    "old": "which bind only as ratified here (the plan's status\n    line);",
+    "new": "which bind only as ratified here (the plan's status\n    line); Part 3, PR-2.4, PR-5.4, PR-5.5, PR-6.4, PR-6.6 and PR-3.8 name the rules ratified, and a decision rule of\n    those Parts that none of them names does not bind;"
+  },
+  {
+    "id": "PF-18",
+    "old": "Part 9 lists what it\n  must fix)",
+    "new": "this file's Part 9 lists what it\n  must fix beside, never instead of, what the plan's Part 10 requires)"
+  },
+  {
+    "id": "PF-4",
+    "old": "in the plan's next version and in the arc's running log.\n  Every LD, L0 and L1 script holds that sha256 as a constant, refuses to run when this file's sha256 differs, and\n  records it in every output. No LD, L0 or L1 result is read before the push.",
+    "new": "in the plan's next version and in the arc's running log\n  (`tmp/reeval/RUNNING_LOG.md`). Every LD, L0 and L1 script holds the sha256 of the version it was written against as\n  a constant, refuses to run when this file's sha256 differs from it, and records it, with the version, in every\n  output. The ratification and deviation log (Part 10) is kept in `preregistration_phase1_log.md` beside this file,\n  outside the hashed bytes, so that recording a ratification or a deviation does not change them; an amendment to\n  Parts 0 to 9 is a new version (PR-0.5), and every script's constant moves to it in the same pull request. No LD,\n  L0 or L1 result is read before the push."
+  },
+  {
+    "id": "PF-3",
+    "old": "The review round ratifies Parts 2 to 8. The Overtoad ratifies PR-1.3's table.",
+    "new": "The review round ratifies Parts 0 to 9 except PR-1.3, and with them reviews the plan's v0.5\n  changes (its Part 14.4: Q6's and Q7's consequences in its Parts 1.2, 1.3, 4.2 to 4.4, 10 and 11). The Overtoad\n  ratifies PR-1.3's table, its parameter values and the grid's upper end (PR-1.2a)."
+  },
+  {
+    "id": "PF-18b",
+    "old": "Where this file and the plan differ, this file governs, and the plan's next version is\n  aligned to it.",
+    "new": "Where this file and the plan differ, this file governs only where PR-0.7 lists the\n  difference, and the plan's next version is aligned to it. An unlisted difference is an error: the plan governs\n  until this file is corrected.\n- **PR-0.7 Departures from the plan**, each deliberate:\n  - (1) a month in the grid is 21 sessions (252 / 12), not the 22 days the plan's T3.5 names (PR-1.2a);\n  - (2) E4's presence is judged against SESOI_u,h, not the plan's \"plausible effect size (L1)\" (PR-2.4);\n  - (3) where the plan's Parts 1.2 and 10 say \"the plausible effect size\" they mean SESOI_u,h here; PES_h,k is this\n    file's literature value (Part 2);\n  - (4) a single development cell's A.6 flip decides no share (PR-4.6), where the plan's E0 row reads any A.6\n    change; and a share can also be SUPPORTED by a rise above the train mean's level of at least m_u (PR-3.3);\n  - (5) literature effects are marked by setting class at their own horizon (PR-2.2, PR-2.3), not mapped to daily\n    single-stock R2, and PES has a third signal kind, own-ticker time series, beside the plan's two;\n  - (6) DOC-DEFECT rows do not block E1's REFUTED (PR-6.4), and E1 can be reported \"present, low relevance\", a\n    value the plan's E1 row does not have."
+  },
+  {
+    "id": "PF-3b",
+    "old": "### 1.2 The horizon grid (fixed)",
+    "new": "### 1.2 The horizon grid (fixed by the review round; its upper end proposed to the Overtoad: PR-0.4)"
+  },
+  {
+    "id": "PF-3c",
+    "old": "21, 42 and 63 (months). Every",
+    "new": "21, 42 and 63 (months; a month is 21\n  sessions, 252 / 12, where the plan's T3.5 names 22: PR-0.7). Every"
+  },
+  {
+    "id": "PF-3d",
+    "old": "cross-validation leaves about 1,080 eval dates per ticker, so h 63 already leaves about 17 non-overlapping eval\n  blocks per ticker. Horizons beyond 63 enter only as a logged deviation (PR-0.5).",
+    "new": "cross-validation leaves about 1,055 to 1,080 eval dates per ticker (five of the six blocks of a 1,265- to\n  1,295-date pool: the study's A.2 and A.6), so h 63 leaves about 15 to 17 non-overlapping eval blocks per ticker.\n  The cap at 63 narrows Q6's single-digit months; it is proposed to the Overtoad with PR-1.3 (PR-0.4). Horizons\n  beyond 63, if the Overtoad adds them, run after the grid under the same rules; any other change is a logged\n  deviation (PR-0.5)."
+  },
+  {
+    "id": "PF-28",
+    "old": "Folds are embargoed by h sessions, so",
+    "new": "Folds are embargoed by max(look-back, h) sessions (the harness's default embargo is one\n  look-back: the study's A.2), so"
+  },
+  {
+    "id": "PF-28b",
+    "old": "the mean net-of-cost return per non-overlapping h-block of a long/short rule",
+    "new": "the mean net-of-cost return per non-overlapping h-block (blocks start at each fold's first eval date) of a long/short rule"
+  },
+  {
+    "id": "PF-9",
+    "old": "Holm across the horizons tried",
+    "new": "Holm across the grid's horizons (PR-1.2a; Q6's priority: the notes below the table)"
+  },
+  {
+    "id": "PF-8",
+    "old": "SESOI_U1,h = sin^2(pi c / (2 m_h)), the break-even R2 (PR-2.1)",
+    "new": "SESOI_U1,h = (c / m_h)^2, the break-even R2 (PR-2.1)"
+  },
+  {
+    "id": "PF-11",
+    "old": "or on the pooled design's confirmation partition;",
+    "new": "or, for a claim made on the pooled design (which holds C1 and C2: the plan's Part 10), on both C3 universes over the eval dates after the pooled design's last window end (2021-12-29);"
+  },
+  {
+    "id": "PF-12",
+    "old": "QLIKE loss (MSE on variance beside it); forecasts floored at a stated positive minimum",
+    "new": "QLIKE loss in Patton's normalised form, L = RV/F - ln(RV/F) - 1 (zero for a perfect forecast, never negative; rows with RV = 0 dropped from every arm and counted), MSE on variance beside it; forecasts F floored at the smallest positive RV_h of the fold's training rows"
+  },
+  {
+    "id": "PF-12b",
+    "old": "the one-sided 95% upper bound of the mean QLIKE ratio (model over baseline)",
+    "new": "the one-sided 95% upper bound of the QLIKE ratio (the model's mean loss over the baseline's on the same rows, never a mean of per-row ratios; PR-3.1's bootstrap)"
+  },
+  {
+    "id": "PF-9b",
+    "old": "one look-back); the grid of PR-1.2a.",
+    "new": "one look-back); the grid's upper end, 63 sessions (PR-1.2a).\n\n**Where this table departs from Q6's words** (for the Overtoad, who may restore any of them):\n\n- Q6's metric is \"prediction accuracy\"; U1 thresholds an economic value (a net-of-cost return), and the hit rate,\n  an accuracy measure, is only reported. A hit-rate threshold, mapped by PR-2.3, is the alternative.\n- Q6 asks to \"maximize ... above the minimum, acceptable threshold\"; here the maximisation is the selection\n  objective on D (the column \"Maximised above it\" names the statistic each use case selects on) and S's\n  recommendations; nothing above a threshold is itself thresholded.\n- Q6 gives \"higher priority ... to shorter time intervals\"; here priority is the order of running and reporting\n  (PR-1.2a) and of S's recommendations, while Holm treats the horizons alike. A weighted Holm, weights proportional\n  to 1/h, carries the priority into the tests and is the alternative.\n- U2's threshold is in substance the study's A.6 (R2 above the train mean's by a one-sided test, replicated on two\n  of C1 to C3) carried to every horizon; SESOI_U2,h enters only a claim of absence. Requiring a claim of skill to\n  reach R2 >= SESOI_U2,h is the alternative.\n- \"Human supervised\" is read as a person deciding on the forecast's sign; U1 does not model the supervision.\n- U5 is read as the evaluation's own fitness: whether its floor reaches the use cases' SESOI.\n- Q6's order is \"approximate\"; here it orders presentation (PR-3.4) and never drops a use case.\n\n**Reasoning for the proposed values** (proposed; each checked against sources under L1's claim discipline before\nthe Overtoad ratifies it, as the handoff asks; transaction-cost and Sharpe-ratio sources are not E5 or PES evidence,\nso reading them reads no Phase-1 result):\n\n- c, 10 basis points per round trip: the proposed order of a round trip (half-spread, commission and impact at\n  small size) in liquid US large capitalisation stocks; the Overtoad may set it from the trading U1 foresees.\n- the Sharpe ratio rising from 0.50 to 0.60 a year: 0.50 as the proposed order of a broad equity market's long-run\n  Sharpe ratio, and 0.10 as the smallest rise a mean-variance investor is proposed to act on.\n- delta_3 = 0.02: a model 2% worse than HAR or GARCH(1,1) by mean QLIKE is proposed as one a risk desk would not\n  tell from them; it is set against the QLIKE differences L1's volatility sources report between those models."
+  },
+  {
+    "id": "PF-27",
+    "old": "(Part 1.2's former economic fallback, now U2's)",
+    "new": "(the plan's Part 1.2's former economic fallback, now U2's)"
+  },
+  {
+    "id": "PF-8b",
+    "old": "| SESOI_U1,h (c = 10 bp) | 0.0119 | 0.0024 | 0.00057 | 0.00019 |",
+    "new": "| SESOI_U1,h (c = 10 bp) | 0.0048 | 0.00097 | 0.00023 | 0.000077 |"
+  },
+  {
+    "id": "PF-8c",
+    "old": "They cross near h 5. At h 1, U1's SESOI lies inside the range the study's oracle could detect on one ticker (R2\n  0.006 to 0.025 at 80% power: its I.1).",
+    "new": "They cross between h 3 and h 4. At h 1, U1's SESOI lies just below the range the study's oracle could detect on\n  one ticker (R2 0.006 shrunk to 0.025 full scale at 80% power: its I.1), and a fitted model needs more (the plan's\n  Part 1.1)."
+  },
+  {
+    "id": "PF-29",
+    "old": "confirmation, C4 read once, and the pooled design",
+    "new": "confirmation, C4 (read once already, by the study's G.4, and four of its twelve partitions inside C3's pool, its\nA.4: here a second reading, never a held-out first one), and the pooled design"
+  },
+  {
+    "id": "PF-20",
+    "old": "A verdict states which one it uses.",
+    "new": "A verdict states which one it uses. Where the plan's\nParts 1.2 and 10 say \"the plausible effect size\", they mean SESOI_u,h (PR-0.7 (3)); PES_h,k decides no verdict except\nas PR-2.4 says."
+  },
+  {
+    "id": "PF-8d",
+    "old": "SESOI_U1,h = rho^2 with rho = sin(pi c / (2 m_h)), where m_h is the mean absolute deviation of y_h from its fold\n    train mean over the eval rows, pooled over the dataset's tickers. Derivation: for a zero-mean bivariate normal\n    forecast and target with correlation rho, the sign agreement rate is p = 1/2 + arcsin(rho)/pi (Sheppard's\n    formula); a sign rule earns about m_h (2p - 1) per block before costs (treating |y_h| as independent of\n    agreement: an approximation, stated with each value), which breaks even at 2p - 1 = c / m_h; and rho^2 is the\n    optimal linear forecast's R2.",
+    "new": "SESOI_U1,h = rho^2 with rho = c / m_h, where m_h is the mean absolute deviation of y_h from its fold train mean\n    over the eval rows, pooled over the dataset's tickers (for E5, which has no dataset, the pooled design's).\n    Derivation: for a zero-mean bivariate normal forecast f and target y with correlation rho, E[sign(f) y] =\n    rho E|y| exactly (y's regression on f), so a sign rule earns rho m_h per block before costs and breaks even at\n    rho = c / m_h; rho^2 is the optimal linear forecast's R2. (Sheppard's p = 1/2 + arcsin(rho)/pi with |y| treated as\n    independent of agreement understates the gross return by about pi/2, and overstates this SESOI by about\n    pi^2/4.)"
+  },
+  {
+    "id": "PF-30",
+    "old": "series; cross-sectional; market-wide):",
+    "new": "series, a ticker's own past predicting its return; cross-sectional, characteristics ranking stocks against one\n  another on a date; market-wide, predictors of the market's or an index's return; a specification enters every kind\n  its predictors belong to; each kind's floor is T1.2's single-ticker in-span arm, its pooled idiosyncratic arm and\n  its pooled common arm, in that order):"
+  },
+  {
+    "id": "PF-30b",
+    "old": "class 3, anything else that maps.",
+    "new": "class 3, anything else that maps, at a horizon within a factor 4 (beyond it an effect is catalogued, not used)."
+  },
+  {
+    "id": "PF-30c",
+    "old": "a Sharpe-ratio or utility increment: the PR-2.1 identity;",
+    "new": "a Sharpe-ratio increment with its baseline Sharpe ratio S at the effect's horizon: the PR-2.1 identity; a\n    utility (certainty-equivalent) increment only where the source states its risk aversion gamma, through\n    Delta(S^2) = 2 gamma Delta(CER);"
+  },
+  {
+    "id": "PF-27b",
+    "old": "**PR-2.4 How each verdict uses them** (refining Part 1.2):",
+    "new": "**PR-2.4 How each verdict uses them** (refining the plan's Part 1.2):"
+  },
+  {
+    "id": "PF-15",
+    "old": "the fitted-model floor F_h (T1.2, 80% power) exceeds",
+    "new": "the fitted-model floor F_h (T1.2, 80% power, in-span structure; the lowest\n    floor among T1.2's configurations on the dataset decides, the others reported) exceeds"
+  },
+  {
+    "id": "PF-17",
+    "old": "E5's presence uses both (PR-5.4);",
+    "new": "E5's presence uses SESOI_u,h and the screened effects themselves, never PES_h,k (PR-5.4);"
+  },
+  {
+    "id": "PF-27c",
+    "old": "## 3. Explanatory-share verdicts (ratifying Part 1.2)",
+    "new": "## 3. Explanatory-share verdicts (ratifying the plan's Part 1.2)"
+  },
+  {
+    "id": "PF-14",
+    "old": "the QLIKE ratio on volatility targets (U3). Where",
+    "new": "the QLIKE ratio on RV_h targets (U3), and on the\n  study's |y| cells (the positive control, F.1's raw-input rows) pooled R2 against the train mean, its margin calibrated\n  by T1.3 (PR-2.1). Where"
+  },
+  {
+    "id": "PF-19",
+    "old": "elsewhere it is the paired change from\n  the study's cells to the corrected cells.",
+    "new": "elsewhere it is the paired change from\n  the study's cells to the cells with that one correction, on cells no other correction touches; a cell where two or\n  more apply (for example an N8 cell at d 24 or d 32 whose columns LD also corrects) enters the factorial if L5's\n  pre-registration adds it, and is otherwise reported without a share (the plan's Part 1.2)."
+  },
+  {
+    "id": "PF-15b",
+    "old": "F is the fitted-model floor for the signal structure the cause would hide.",
+    "new": "F is the fitted-model floor for the signal structure the cause would hide: the in-span structure for E0, E1 and E3\n  (on LD's ruled columns for a corrected level), and for E5 the pooled design's floor or its oracle's bound (the plan's\n  E5 row). Where T1.2 did not run a cell's configuration (for example the factorial's d 32 level, N8's sweep cells),\n  m_u and F are unmeasured there and PR-3.3's first SUPPORTED branch cannot be met; L5's pre-registration adds to\n  T1.2 every configuration whose share is to be judged (the factorial's carried rows at d 32 on N3's reference memory,\n  gate G1)."
+  },
+  {
+    "id": "PF-5",
+    "old": "the one-sided 95% lower bound of Delta, in the direction that restores skill, exceeds 0 and the point\n    estimate is at least m_u;",
+    "new": "the one-sided 95% lower bound of Delta+, in the direction that restores skill, exceeds 0 and its\n    point estimate is at least m_u, where, for an R2 statistic, Delta+ is the change in max(theta, 0): a rise that stays\n    below the train mean's level removes variance, not missing skill (the study's C.1), and is reported as Delta, never\n    as a share;"
+  },
+  {
+    "id": "PF-31",
+    "old": "verdict is the stricter of U1's and U2's (its SESOI is their minimum).",
+    "new": "verdict is computed by the same rules with SESOI_U5,h, their minimum, not combined from U1's and U2's."
+  },
+  {
+    "id": "PF-27d",
+    "old": "Presence verdicts follow each row of\n  Part 1.2 as Parts 4 to 6 make them computable.",
+    "new": "Presence verdicts follow each row of\n  the plan's Part 1.2 as Parts 4 to 6 and PR-3.8 make them computable."
+  },
+  {
+    "id": "PF-1b",
+    "old": "never averaged into a verdict (the plan's\n  Part 11).",
+    "new": "never averaged into a verdict (the plan's\n  Part 11).\n- **PR-3.8 Rules of the plan's Parts 1.2 and 10 ratified as written** (their values, tests and lag sets stay L5's:\n  PR-0.2):\n  - E2's, E3's and E7's presence and share rows; their margins, E7's alpha and its drift size are L5's (Part 9);\n  - each row's stated default is the prior its verdict is read against (the plan's Parts 1.2 and 11);\n  - where no design reachable in process brings the floor below SESOI_u,h, E4 and E5 are reported jointly for (u, h)\n    as not separable with this data, and the recommendation is the one right under both (the plan's Part 1.2);\n  - from the plan's Part 10: a negative control's pass rate is at most the test's size; the Newey-West machinery is\n    calibrated on each configuration's centred, block-bootstrapped loss differential (mean block length at least its\n    dependence length, h for an h-session target) and rejects there within Monte Carlo error of nominal; T1.2's known\n    outcomes (the fitted model's power at most the shrunk oracle's; the null arm's rejection rate at most the nominal\n    size plus three Monte Carlo standard errors; the oracle arm reproducing the study's `s04_power.json` on its\n    seed); T1.3's outcome, the ratio of the model's mean R2 to the oracle's over the same series with a paired\n    series-resampling bootstrap, never a mean of per-series ratios; T2.1's outcome, the paired K1-against-model\n    difference set against the seeds' spread, with as many seeds as a two-one-sided-tests power calculation needs (at\n    least three); T3.4's arm-by-arm reading; each pooled-design floor compared with the SESOI of its own kind; no\n    level, repetition or configuration added after a result is read except as a logged deviation; every run reported.\n- **PR-3.9 A.6 outcomes.** On the study's next-day cells an A.6 outcome is computed at the harness's Newey-West lag\n  as the study ran it (7 on its pools, 4 on a held-out partition: its A.6) and at lag 15 (its F.1); a flip counts for\n  PR-3.3, PR-4.6 and PR-6.5 only where it holds at both, and is reported at each (at h > 1, PR-1.2e's lags). C3 holds\n  two universes (its A.6): it shows skill only where both do, at the same look-back."
+  },
+  {
+    "id": "PF-6d",
+    "old": "LD7 and LD8 never fail: they go to S as caveats.",
+    "new": "LD7 and LD8 never fail: they go to S as caveats. A data finding of L2's D1 bears on E0 only once LD's checks\n  confirm it (the plan's E0 row names LD and L2)."
+  },
+  {
+    "id": "PF-2",
+    "old": "within the 130 sessions before it (the filing lag).",
+    "new": "within the 130 sessions before it (the filing lag). A\n    column computed from a share count (`market_cap`, `close` times `total_shares`) is tested on its implied share\n    count (`market_cap` / `close`), since its own step also carries that session's return (the plan's Part 3.3:\n    AAPL's `market_cap` steps x3.754 where its shares step x3.976, AMZN's x22.101 where x20.026, both outside 5% of the\n    split), and it is defective wherever its share count is; its correction is checked on the implied count too."
+  },
+  {
+    "id": "PF-24",
+    "old": "ex-dividend rows. OHLC consistency holds: high >= max(open, close), low <= min(open, close), every price and\n    volume positive.",
+    "new": "ex-dividend rows (rows whose difference exceeds 1e-4, LD3's dividend test; a row between 5e-6 and 1e-4 fails), a\n    tolerance whose derivation (the cache's stored precision at its smallest split-adjusted price) is written with the\n    check before it runs. OHLC consistency holds within one unit of the cache's last stored digit: high >= max(open,\n    close), low <= min(open, close); every price and volume positive."
+  },
+  {
+    "id": "PF-24b",
+    "old": "is a recorded exchange closure, and no",
+    "new": "is an exchange closure recorded in a calendar\n    fixed before the check runs (the NYSE's holidays and unscheduled closures, committed with the check with its source\n    and sha256), and no"
+  },
+  {
+    "id": "PF-21",
+    "old": "recomputed with the corrected or dropped columns, with the same folds, readouts and seeds.",
+    "new": "recomputed with the corrected or dropped columns, with the same folds, readouts and seeds. Both runs keep each\n  eval row's prediction and train mean, so that PR-3.1's bootstrap can be computed (the study stored no per-date\n  losses: the plan's Part 7)."
+  },
+  {
+    "id": "PF-25",
+    "old": "(no blow-up, by the study's definition) and the largest eval |z| of the\n  `total_shares` memory columns falls by at least a factor of 10",
+    "new": "(no blow-up, as the plan's N8 row defines it; the study gives no\n  numeric definition) and, unless the correction drops the column, the largest eval |z| of the `total_shares` memory\n  columns falls by at least a factor of 10"
+  },
+  {
+    "id": "PF-32",
+    "old": "documentation and competition reports.",
+    "new": "documentation, competition reports, and books for L2's \"textbook consensus\" (never for E5 or PES)."
+  },
+  {
+    "id": "PF-32b",
+    "old": "asset classes are catalogued for RQ5 and RQ7 only.",
+    "new": "asset classes are catalogued for RQ3 and RQ5 to RQ8 only, never for E5 or PES."
+  },
+  {
+    "id": "PF-17b",
+    "old": "A source reporting return or volatility skill passes",
+    "new": "A source reporting a return or volatility effect, skill or a null, passes"
+  },
+  {
+    "id": "PF-17c",
+    "old": "(not required of a statistical claim).",
+    "new": "(NOT APPLICABLE to a statistical claim, counted as neither FAIL nor UNCLEAR)."
+  },
+  {
+    "id": "PF-17d",
+    "old": "at least two eligible screened effects in setting classes 0 or 1 at h; their median below",
+    "new": "at least two independent eligible screened effects in setting classes 0 or 1 at h; their median below"
+  },
+  {
+    "id": "PF-17e",
+    "old": "and no source meeting the REFUTED\n    condition;",
+    "new": "and no eligible screened effect in\n    classes 0 or 1 at h with a 95% lower bound above 0 and a point estimate at or above SESOI_u,h;"
+  },
+  {
+    "id": "PF-7",
+    "old": "a predictor that beats it and replicates (two of C1 to C3\n  at one look-back) refutes it.",
+    "new": "a predictor that beats it and replicates (two of C1 to C3\n  at one look-back), or replicated, screened skill in classes 0 or 1 at h that the model fails to reach on the same\n  target, refutes it (the plan's E5 row, which also admits the pooled design's oracle bound as the floor: PR-3.2).\n  T3.3's rank IC is mapped to R2 by PR-2.3 before m_u applies."
+  },
+  {
+    "id": "PF-16",
+    "old": "the code computes something other than its own documentation or the paper's mathematics states for the\n    configuration it claims, or fails a numeric gate.",
+    "new": "the code computes something other than its own documentation states, or other than the paper's\n    mathematics where the code or its documentation claims the paper's behaviour for that item, or fails a numeric\n    gate. A difference from the paper that the documentation states as the code's own convention, with no\n    design-record citation, is an UNDOCUMENTED-DEVIATION."
+  },
+  {
+    "id": "PF-16b",
+    "old": "the difference changes the memory, the readout's inputs or the drive\n    timing by more than N3's ADEQUATE gate",
+    "new": "the difference changes the memory, the readout's inputs or outputs (its\n    predictions) or the drive timing by more than N3's ADEQUATE gate"
+  },
+  {
+    "id": "PF-16c",
+    "old": "LOW: it changes nothing above the FAITHFUL gate at the study's operating points or in the documented range.",
+    "new": "LOW: any other difference in what the code computes (for example one above the FAITHFUL gate only outside\n    the study's operating points and within ADEQUATE in the documented range)."
+  },
+  {
+    "id": "PF-6",
+    "old": "an operating point the study ran (N3 or N4 at a (d, theta, dt) of its cells).",
+    "new": "an operating point the study ran (N3 or N4 at a (d, theta, dt) of its cells), or one of L4's comparisons (C1 to\n  C3) disagrees beyond N3's gates there, or one of L5's regression checks (T1.1, T1.4) fails its pre-registered\n  tolerance (the plan's E1 row names L0, L4 and L5)."
+  },
+  {
+    "id": "PF-6b",
+    "old": "REFUTED when no DEFECT is graded above LOW and every check passes\n  its gate at every operating point the study ran. UNDOCUMENTED-DEVIATION and DELIBERATE-OMISSION rows go to E2 or E3\n  (the plan's Part 11 credits O3), never to E1's presence.",
+    "new": "REFUTED when every paper-clause row (P1 to P14) is\n  FAITHFUL, EXTENSION or DELIBERATE-OMISSION, no DEFECT is graded above LOW, and every check and comparison passes its\n  gate at every operating point the study ran (the plan's E1 row; DOC-DEFECT rows exempt: PR-0.7); otherwise, short\n  of SUPPORTED, UNDETERMINED. DELIBERATE-OMISSION rows go to E2 (the plan's E1 row); an UNDOCUMENTED-DEVIATION goes\n  to E2 where it omits or changes a component of the paper's architecture and to E3 where it changes the drive, the\n  representation or the time units; O3 is credited as PR-7.5 says. None of them supports E1's presence."
+  },
+  {
+    "id": "PF-21b",
+    "old": "excluded. A study statement changes when any of these holds",
+    "new": "excluded. Both runs keep each eval row's prediction and train mean (PR-4.4). A study statement changes when any\n  of these holds"
+  },
+  {
+    "id": "PF-26",
+    "old": "consecutive d values involving d 24 or d 32 changes; or a stated comparison changes its count or direction (F.2:",
+    "new": "consecutive d values involving a recomputed d (24, 32, and any d N4's per-column grades add) changes; or a stated\n    comparison or count involving a recomputed d changes its count or direction (among them, F.2:"
+  },
+  {
+    "id": "PF-26b",
+    "old": "+2.67 at d\n    32\");",
+    "new": "+2.67 at d\n    32\"; \"At d 32 AAPL drops to -0.0108 (2 of 4 datasets > 0)\");"
+  },
+  {
+    "id": "PF-26c",
+    "old": "not by a cv_r2 difference.",
+    "new": "not by a cv_r2 difference: such a cell's statement changes when its A.6 outcome flips (PR-3.9), a fold\n  crosses -1, or the five folds' rank order changes."
+  },
+  {
+    "id": "PF-6c",
+    "old": "from N8's recomputations and the factorial's MEMORY factor (Part 7), judged",
+    "new": "from N8's recomputations, the factorial's MEMORY factor and, where PR-7.5 credits it to E1,\n  its ALIGNMENT factor (Part 7), and from a correction's change to a known-outcome result of L5 (T1.1, T1.4) beyond its\n  pre-registered margin (the plan's E1 row), judged"
+  },
+  {
+    "id": "PF-13",
+    "old": "on the positive-control row); ALIGNMENT",
+    "new": "on the positive-control row; `logrel` because it keeps all 15 columns, so that DATA's correction reaches the\n  scale-free level, although the study's D found it worse than raw at linear/1000 and catastrophic under linear/gcv);\n  ALIGNMENT"
+  },
+  {
+    "id": "PF-33",
+    "old": "The carried rows (a), (c) and (d) and the positive-control row",
+    "new": "The carried rows (a), (c) and (d) (the study's G.1; (b) is (a)) and the positive-control row"
+  },
+  {
+    "id": "PF-25b",
+    "old": "look-back 64, theta 21, linear/gcv;",
+    "new": "look-back 64, d 16, theta 21, linear/gcv;"
+  },
+  {
+    "id": "PF-13b",
+    "old": "A factor's main effect is the mean over the selected cells of its level contrast,\n  averaged over the other factors' levels;",
+    "new": "A factor's main effect is the mean, over the selected cells of one target kind\n  (return targets for U1 and U2; |y| for U3), of its level contrast, averaged over the other factors' levels; a cell\n  with a blow-up at either level (a fold r2 below -1; the study's D finds linear/gcv blowing up under `current` and\n  `logrel`) is compared by A.6 outcome and fold-r2 rank (PR-6.5), counted, and kept out of the mean;"
+  },
+  {
+    "id": "PF-22",
+    "old": "`reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json`: the plan's Part 4.3), run with",
+    "new": "`reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json`; both named here, since the plan's Part 4.3\n  names neither, and outside this review), which does what the plan's Part 4.3 asks: the pinned 0.6.0 model source\n  (`tmp/reeval/pins/`) first on `sys.path`, and a refusal on any sha256 mismatch of the imported model files, of the\n  juniper-recurrence 0.8.1 wheel's `_folds.py`, `routers/crossval.py` and `_readout.py`, and of the study harness.\n  They run on `JuniperCascor1` (Q7's Phase A) until Q7's Phase C parity check passes, a move logged in Part 10, with"
+  },
+  {
+    "id": "PF-23",
+    "old": "and no line reads another line's results before\n  this file is pushed.",
+    "new": "and no LD, L0 or L1 result is read, by its own\n  line or another, before this file is pushed (PR-0.3)."
+  },
+  {
+    "id": "PF-18c",
+    "old": "By the rules above, and before any L5 run:",
+    "new": "By the rules above, before any L5 run, and beside (never instead of) what the plan's Part 10 requires of it (each\ncomparison's minimum detectable difference, the configurations fixed in advance or chosen on a named validation\nsplit, the joint analysis of overlapping datasets, the duplication rule, the deviation log, and PR-3.8's rules):"
+  },
+  {
+    "id": "PF-4b",
+    "old": "| UTC | Version | Change | Results read before it |\n| --- | --- | --- | --- |\n| (none yet) | | | |",
+    "new": "Kept in `preregistration_phase1_log.md` beside this file (PR-0.3), one row per entry: UTC, version, change, and the\nresults read before it. It starts empty."
+  }
+]

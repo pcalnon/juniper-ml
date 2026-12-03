@@ -85,7 +85,7 @@ From the second dialog (answered at 21:52Z; findings 1, 4 and 5 below are the ev
     `cascor-model package changed: false`, `Test (Python ${{ matrix.python-version }})` skipped, and
     `Model required checks` `success`. If it does not, roll the ruleset back.
 - **Cleanup**: the cascor worktree `juniper-cascor--ci--cascor-model-required-checks--20261116-0922--a011f21e` is removed.
-  Its tree equalled the merged `main` (an empty `git diff origin/main`) and its `tmp/` was empty. Its local branch is
+  Its tree equaled the merged `main` (an empty `git diff origin/main`) and its `tmp/` was empty. Its local branch is
   deleted, and GitHub deleted the remote one on merge.
 
 ## Measurements (all saved under the worktree's `tmp/py315-nightly-2026-11-16/`; see Git status)
@@ -104,8 +104,8 @@ From the second dialog (answered at 21:52Z; findings 1, 4 and 5 below are the ev
   every repo's `main` posts `every step passed on Python 3.15`, harcot's included.
 - **Warning history** (`util/ad-hoc/2026-11-16_py315_leg_warning_history.py --since 2026-11-15T13:00:00Z`, the
   last phase-2 fix): 47 3.15 jobs posted the notice. 1 warning was **false**: juniper-ml run 43771172510 was
-  cancelled on all four Regression Tests legs, and the 3.15 leg's `if: always()` report step counted the cancelled
-  step as failed. The script now classifies a cancelled job first. The samples are thin where it matters: cascor 3,
+  canceled on all four Regression Tests legs, and the 3.15 leg's `if: always()` report step counted the canceled
+  step as failed. The script now classifies a canceled job first. The samples are thin where it matters: cascor 3,
   canopy 4.
 - **Phase-3 scope survey** (`util/ad-hoc/2026-11-16_py315_phase3_scope_survey.py`):
   - Eight rulesets require per-version contexts for 3.12-3.14: ml 13805432, cascor 15081045, canopy 14249530,
@@ -129,7 +129,7 @@ From the second dialog (answered at 21:52Z; findings 1, 4 and 5 below are the ev
    three clients): `git diff … -- AGENTS.md | grep -Eq …` under pipefail
    (`util/ad-hoc/2026-11-16_piped_grep_q_failopen_scan.py`). An AGENTS.md diff longer than the pipe buffer can
    fail a PR that did bump the date. It is low risk.
-3. **Every informational report step posts a false warning on a cancelled run**, because it treats `cancelled` as a
+3. **Every informational report step posts a false warning on a canceled run**, because it treats `cancelled` as a
    failure. Phase 3 removes those steps from the legs that become blocking, so only the legs that stay informational
    keep it.
 4. **"Bring juniper-recurrence in line" needs a redesign before any per-version context can be required.** On
@@ -182,7 +182,7 @@ confirm it before merging.
      - recurrence's four package lanes;
      - harcot's `unit-tests`.
 
-     Then add the 11 contexts (Measurements) to the 8 rulesets. Generalise
+     Then add the 11 contexts (Measurements) to the 8 rulesets. Generalize
      `util/ad-hoc/2026-11-16_cascor_ruleset_require_model_checks.py`: it reads live, does a full-replacement PUT,
      and refuses until `main` posts the context green.
      - Legs the owner did NOT include stay informational: juniper-ml's six `ci-<pkg>.yml`, cascor-model,

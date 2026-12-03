@@ -260,7 +260,7 @@ Appendix C items 1–8 are not yet applied to their targets (YAM §8.20.4 "schem
 - **`EnvironmentFile=` is parsed by systemd, not a shell**: no `$VAR`, no `export`, no `$(…)`.
 - **`PathExists=` re-triggers a oneshot after every termination** until the start-rate limit fails
   the path unit — a "nothing due" exit is a loop. The man page's `PathChanged=` exemption sentence is
-  about activation time, not termination; the termination behaviour of `PathChanged=` is in `path.c` (verified at v259: no re-trigger).
+  about activation time, not termination; the termination behavior of `PathChanged=` is in `path.c` (verified at v259: no re-trigger).
 - **The 0700 data-folder gate is checked at every start**; a pre-existing folder with any
   group/other bit is refused regardless of argv. `/home/pcalnon/.local/state` is 0700 too, so the
   service user cannot reach the snapshot target.

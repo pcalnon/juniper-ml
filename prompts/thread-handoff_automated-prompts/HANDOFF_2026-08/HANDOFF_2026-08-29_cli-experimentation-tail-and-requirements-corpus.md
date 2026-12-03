@@ -5,7 +5,7 @@ Successor to
 through it to [`HANDOFF_2026-08-24_t6-rebaseline-campaign.md`](HANDOFF_2026-08-24_t6-rebaseline-campaign.md),
 which **remains canonical** for T6's rationale, its §0 decision record (L-2 in particular: do *not*
 "fix" the `max_epochs` warning by forwarding it into `grow_network` — it is golden-suite-visible),
-its trap catalogue, and its §4 merge-trap rules (`util/safe_merge.py` mandatory; waiver trailer must
+its trap catalog, and its §4 merge-trap rules (`util/safe_merge.py` mandatory; waiver trailer must
 reach the squash commit). Those are not superseded by this document.
 
 The 08-26 handoff left **two owner items plus an unowned tail**. Both owner items shipped, three

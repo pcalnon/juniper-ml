@@ -1,0 +1,90 @@
+Lane S2 -- second-look review of prereg v0.2 (tmp/reeval-prereg-r2/prereg_v0_2_frozen.md), statistics of what round 1 rewrote.
+Scripts: tmp/reeval-prereg-r2/lane-S/s2_*.py (JuniperCascor1 python -B).
+
+S2-1
+SEVERITY: BLOCKER
+LOCATION: PR-2.4 (line 357-360: "for a use case's absence claim (PR-1.3) and for Part 3's REFUTED, that use case's own test as PR-1.3 states it"), with PR-2.1 (line 281) and PR-1.3's U1 threshold (line 151); consequences in PR-3.3 (lines 425-430), PR-5.4 and U5 (line 142).
+DEFECT: For U1, F is the 80%-power level of U1's own test, whose null (net-of-cost mean <= 0) has its boundary AT SESOI_U1: SESOI_U1 is defined as the break-even R2, so at an injected effect of SESOI_U1 the expected net return is 0 and the test passes at its size, whatever the sample. F_U1 therefore lies above SESOI_U1 by construction for any signal whose forecast signs are independent across blocks (the case PR-2.1's formula assumes), and a fitted model, attenuated, does worse. "F is measured and below SESOI_u,h" is then unreachable: U1 shares can be only SUPPORTED or NOT MEASURABLE (REFUTED and INCONCLUSIVE impossible, at any sample size), and U5's measurability from h 2 (where SESOI_U5 = SESOI_U1) is impossible by definition, not by data. The verdict set is unfalsifiable on the side of "no share" for Q6's top-priority use case; a power floor must be measured against a null of no effect, not against the SESOI's own boundary.
+EVIDENCE: s2_u1_floor_check.py (oracle forecast, Gaussian blocks, c 10 bp, sd 1.8%, SESOI_U1,1 = 0.001212, one-sided 5% t-test of the net block mean): independent signs: pass rate at SESOI 0.052 (n 1,000) and 0.046 (n 5,000), i.e. the size, flat in n; at 4x SESOI only 0.236 and 0.607. With a persistent forecast (AR 0.9, flip rate 0.144) the pass rate at SESOI rises with n (0.145, 0.411): whether REFUTED is reachable at all depends on the persistence of T1.2's injected structure, which PR-2.1's formula assumes away.
+FIX: Measure U1's floor (for Part 3's REFUTED and INCONCLUSIVE, an absence claim, and U5) under U1's test on the GROSS (before-cost) block return, with U1's alpha, Holm level, replication and lag rules: a null of no timing skill, whose 80%-power level can fall below SESOI_U1; U5 takes the test of the use case whose SESOI it takes. Keep the net test as U1's fit-for-purpose threshold. (fixes.json S2-1.)
+
+S2-2
+SEVERITY: MAJOR
+LOCATION: PR-2.4, E4's presence (line 362-365: "the lowest floor among T1.2's configurations on the dataset decides, the others reported"); PF-15's resolution.
+DEFECT: The rule makes E4 easier to REFUTE, in two ways. (a) The set it minimises over is T1.2's configurations on the dataset, which PR-3.2 and Part 9 extend with configurations the study never ran (the factorial's d 32 on N3's reference memory, every configuration whose share is judged), so E4 ("the study's criterion, tests or sample sizes cannot see it"; the plan's E4 row: "the floor through the actual protocol") can be refuted by the power of a design the study did not use. (b) The minimum of K Monte Carlo floors is selected on its own noise, and its unadjusted interval is read as if it were not: with every true floor exactly at SESOI, one of K two-sided 95% intervals lies at or below SESOI with probability 1 - 0.975^K (7.3% at K 3, 14.1% at K 6) against 2.5% for one pre-named floor. That is the winner's curse the plan's Part 1.2 names for PES's maximum ("biases verdicts toward REFUTED and against E4"), moved to the other side of the comparison. SUPPORTED (every floor above) is untouched, so the bias is one-sided.
+EVIDENCE: PR-2.4 line 362-365; PR-3.2 lines 413-416 (L5 adds configurations to T1.2); plan Part 1.2's E4 row and the "not their maximum" sentence (plan lines ~62-68).
+FIX: Minimise only over the study's own configurations as it ran them on that dataset (its carried rows for return targets, the positive control for U3; d 16, the eigen route, `previous`), with the minimum's interval widened by Bonferroni over the K configurations compared (K stated). (fixes.json S2-2.)
+
+S2-3
+SEVERITY: MAJOR
+LOCATION: PR-2.1, U3 bullet (line 302-304: "z the one-sided normal quantile at the Holm level PR-3.4 applies to the share (2.49 in all at an unadjusted 0.05)"); O-10.
+DEFECT: (a) Holm's level for a share is alpha / (k - j + 1), j the rank of the share's own p-value among the family's: it is set by the results. F_U3, and with it whether REFUTED, INCONCLUSIVE or NOT MEASURABLE is reachable, then depends on the other shares' outcomes, a value fixed only after results are seen. (b) The share whose SUPPORTED test has the largest p-value, the null-looking share that is the REFUTED candidate, is ranked last and gets alpha / 1: z 1.645, F_U3 = 2.49 SE, exactly the unadjusted floor O-10 says "would ease REFUTED". O-10's protection fails for the very shares it was meant for. (c) PR-2.4 says F for Part 3's REFUTED is the power of "that use case's own test as PR-1.3 states it ... never another"; U3's own test is the non-inferiority test of the QLIKE ratio, while PR-2.1 and PR-3.2 take F_U3 from Delta's contrast test: the two rules name different tests for the same F.
+EVIDENCE: PR-3.4 lines 432-434 (Holm by rank); PR-2.1 lines 300-304; PR-2.4 lines 357-360; PR-3.2 line 417.
+FIX: z at the Bonferroni level alpha / k, k the number of shares in U3's family (Holm's first-step level, fixed by k before any result); and PR-2.4 names PR-2.1's F_U3 as U3's floor for Part 3's verdicts. (fixes.json S2-3; part (c) is carried in the S2-1 entry, which names F_U3 as U3's floor in PR-2.4.)
+
+S2-4
+SEVERITY: MAJOR
+LOCATION: PR-5.4, E5's presence SUPPORTED (line 581: "below m_u on the pooled design at h (PR-3.2; the smallest over T1.2's configurations there)"); O-8.
+DEFECT: "The smallest over T1.2's configurations" includes configurations that do not respond to an effect of SESOI size (m_u's Monte Carlo interval reaching 0: high-dimensional readouts such as d 32 have the largest attenuation). PR-5.4 cites PR-3.2, whose rule for such an m_u is to use SESOI_u,h in its place. Read with that substitution, the minimum is non-monotone: the least responsive configuration turns the strictest bound into the loosest one, SESOI itself, and a fitted-kind null below SESOI then licenses "unpredictable", which PR-2.3 says it does not imply ("one below does not imply the converse"). Read without it, a near-zero or negative m_u closes the fitted-kind route, and almost every literature statistic is of fitted kind (PR-2.3). Either way the verdict turns on whichever configuration happens to be least responsive.
+EVIDENCE: PR-5.4 lines 577-583; PR-3.2 lines 409-411 (the substitution, stated for PR-3.3); PR-2.3 lines 332-336.
+FIX: The smallest over T1.2's configurations on the pooled design whose m_u has a Monte Carlo 95% interval above 0, never SESOI in its place; where none has, a fitted-kind effect does not meet this condition. (fixes.json S2-4.)
+
+S2-5
+SEVERITY: MAJOR
+LOCATION: PR-5.5, E5's share REFUTED branch (lines 596-598: "or when replicated, screened skill in classes 0 or 1 at h (PR-5.4's REFUTED condition) is skill the model fails to reach on the same target").
+DEFECT: "Fails to reach" has no test, statistic, interval or margin. Part 9 leaves "each comparison's test" to L5's pre-registration, which is written with L1's catalogue in hand (PR-0.2), so the rule that compares the model against the literature's effects would be chosen knowing those effects: the situation PR-0.4 forbids ("a threshold set later could be set knowing the effects it will judge"). The branch decides E5's share REFUTED by itself.
+EVIDENCE: PR-5.5 lines 596-598; PR-0.2; PR-0.4 lines 52-54; Part 9 line 759-760.
+FIX: Fix it here: the model fails to reach those effects when its one-sided 95% upper bound of theta+ on the pooled design at h (the same target) lies below the smaller of the effects' 95% lower bounds, each mapped by PR-2.3 and compared as its kind allows (a fitted-kind effect against the model's fitted theta+, a population-kind one only through the model's m_u at that level). (fixes.json S2-5.)
+
+S2-6
+SEVERITY: MAJOR
+LOCATION: PR-3.8, Part 10's calibration (line 451-453: "mean block length at least its dependence length, h for an h-session target: a floor, which PR-3.1's b, at least 2h, meets"); O-11 (left to this second look).
+DEFECT: The ratified floor equates the dependence length with h. For the volatility rows (U3), all at h 1, it admits a mean block of 1: i.i.d. resampling, which destroys the loss differential's dependence (ACF(1) up to 0.68, ACF(20) 0.06 to 0.13: PR-3.1), so the calibration would show a lag-7 Newey-West test at nominal size on data that cannot oversize it, while on the real series it is oversized: exactly the study's failure (positive control 20 of 20 at lag 7, 7 at lag 30). For return targets the floor of h keeps about 0.73 of an h-overlapping target's long-run variance (0.724, 0.731, 0.734 at h 5, 21, 63; 0.85 at 2h, 0.92 at 4h: s2 computation, matching PS-9), so the calibration runs on data less dependent than the data it licenses. Bind it.
+EVIDENCE: stationary-bootstrap capture sum_{|k|<h} (1 - 1/b)^|k| (h - |k|) / h^2 computed in-session; PR-3.1 lines 393-400.
+FIX: The calibration's block-bootstrapped loss differential uses PR-3.1's b, and the test must reject within Monte Carlo error of nominal at both b and 2b; list it as a departure (PR-0.7 (10)), since the plan's Part 10 says "at least ... h". (fixes.json S2-6, S2-6b.)
+
+S2-7
+SEVERITY: MAJOR
+LOCATION: PR-2.1, U1 bullet (lines 281-291: "rho = c / (2 m_h)"; "signs independent across blocks"); PR-1.3 rationale lines 229-234.
+DEFECT: SESOI_U1 is meant to be "the smallest effect that matters for" U1, yet U1's own threshold (a net-of-cost test on the forecasts as made, with their real turnover) is passed in expectation by effects well below it whenever the forecast's sign persists across blocks: a forecast whose sign changes on a fraction p of blocks breaks even at (c p / m_h)^2 = (2p)^2 SESOI_U1. The study's model is a memory readout over a theta-session window, persistent block to block at h 1 by construction; at p 0.144 (an AR(0.9) forecast) the break-even is 0.083 SESOI_U1, twelve times lower, and the s2 simulation shows U1's own test already passing 41% of the time at SESOI_U1 there (n 5,000). The rationale concedes the direction ("not conservative here ... biases verdicts toward absence") and fixes it at the independent-sign value although a result-free alternative exists: the sign-change rate of the oracle forecast of the structure T1.2 injects for the verdict, a property of the injected signal. Secondary, same direction: the ellipticity step assumes E|x|/sd(x) = E|y|/sd(y); for a near-Gaussian forecast and heavy-tailed returns the sign rule earns rho sd_y sqrt(2/pi), not rho m_h (for a Laplace target 1.13 rho m_h), so the break-even R2 is about 0.79 of the stated one.
+EVIDENCE: s2_u1_floor_check.py (phi 0.9 rows); PR-1.3 lines 229-234; PR-2.1 lines 281-291.
+FIX: SESOI_U1,h = (c p_h / m_h)^2, p_h the probability that the sign of the oracle forecast of the structure the verdict is judged on (T1.2's in-span structure unless L5 names another, PR-3.2) changes between consecutive h-blocks, fixed with that structure before any result; p_h = 1/2 (signs independent) where no structure applies (PR-2.4's E4 comparison, PR-5.4's literature effects). The illustration's i.i.d. Gaussian case keeps p_h = 1/2. (fixes.json S2-7a to S2-7e; the table row keeps its length under 512.)
+
+S2-8
+SEVERITY: MAJOR
+LOCATION: PR-3.3 REFUTED (line 425: "two one-sided tests reject at alpha 0.05, the 90% interval of Delta"); PR-3.4 (lines 431-434: the family covers "the SUPPORTED bounds" only).
+DEFECT: Multiplicity is controlled for one verdict and not the other. Within a use case the k shares (E0, E1, E3 and the interactions judged as joint shares, PR-7.5) are SUPPORTED only at Holm's level, while each is REFUTED by an unadjusted 5% TOST, so a family's chance of some false REFUTED reaches 1 - 0.95^k (30% at k 7, 40% at k 10) against at most 5% for some false SUPPORTED. S reads the family together ("E0, E1 and E3 explain nothing"), so the asymmetry biases the synthesis toward absence. O-10 adjusts U3's REFUTED floor for exactly this reason ("an unadjusted floor would ease REFUTED") but leaves the equivalence test itself unadjusted.
+EVIDENCE: PR-3.3 line 425; PR-3.4 lines 431-434; round-1 record O-10.
+FIX: REFUTED's two one-sided tests at Holm's level over the same family (each share's TOST p-value the larger of its two one-sided p-values; its interval at 1 - 2 alpha_j). (fixes.json S2-8.)
+
+S2-9
+SEVERITY: MINOR
+LOCATION: PR-2.4, E4's floor "under ... the study's protocol (A.6 on one dataset, its outcome as PR-3.9 computes it)" (lines 356-357); O-1.
+DEFECT: PR-3.9's outcome needs skill at the harness lag AND lag 15, a stricter and less powerful rule than the study ran (the harness lag alone, which PR-3.9 says "reproduces the study"). The floor of the stricter rule is higher, so E4 SUPPORTED ("the study could not see it") is eased by the very tightening O-1 adopted to make skill harder to show. Defensible as a size correction (lag 7 is oversized), but then it is a corrected protocol, not the study's, and the direction should be pinned.
+FIX: E4 SUPPORTED needs the floor's interval above SESOI under both PR-3.9's outcome and the harness-lag outcome alone; REFUTED is read on PR-3.9's outcome. (fixes.json S2-9.)
+
+S2-10
+SEVERITY: MINOR
+LOCATION: PR-3.2 (lines 405-406: "For a Delta averaged over cells (Part 7), m_u and F are averaged over the same cells with the same weights").
+DEFECT: A floor above T1.2's top level is censored (PR-3.6), and a mean containing a censored value is not a number, so the averaged F is uncomputable whenever one cell's floor is censored (likely for single-dataset return cells at h 1, whose fitted floors lie far above SESOI). A mean of per-cell floors is also not the floor of the averaged contrast, whose power is higher.
+FIX: A censored floor in any averaged cell makes the averaged F censored (at or above SESOI_u,h: NOT MEASURABLE unless SUPPORTED). (fixes.json S2-10.)
+
+S2-11
+SEVERITY: NIT
+LOCATION: PR-7.2 (lines 701-702: "on raw R2 one fold of the first, r2 -3.9e13 in the study's C.3, would decide any mean it entered").
+DEFECT: Stale reason. The outcome is theta+ (PR-7.3), which bounds every contrast, and O-2 keeps blow-up cells in the mean for that reason; the operative reason for keeping the anomaly cells out is the plan's E0 row ("Reported beside the share, not as it") and their being named before any run.
+FIX: Replace the parenthetical with that reason. (fixes.json S2-11.)
+
+S2-1 (addendum, same finding)
+The defect also closes E5's share for U1: PR-5.5 supports E5 only when "every predictor's floor is below SESOI_u,h", each floor taken under PR-2.4's test, so for U1 the "unpredictable" side is unreachable too. S2-1 and S2-7 must be applied together: under S2-7's exact break-even (p_h from the structure), the oracle's expected net return at SESOI_U1 is 0 for every structure, so without S2-1's gross-return test the impossibility holds for every structure, not only for independent signs; without S2-7, REFUTED becomes reachable for a persistent structure only because SESOI_U1 overstates its break-even.
+
+Verdicts on what round 1 rewrote (one word each):
+PS-1 U1 SESOI formula and table: sound (E[sign(x) y] = rho E|y| under ellipticity; Sheppard 0.64 and pi^2/4 = 2.47; table 0.0012, 0.00024, 0.000058, 0.000019 and 0.00044, 0.0022, 0.0089, 0.025, crossing near h 1.7, all recomputed) -- its USE is not (S2-1, S2-7).
+PS-2 theta+ and VARIANCE ONLY: sound (SUPPORTED's lower-bound condition keeps its size at the kink; m_u is on the same truncated scale).
+PS-3 A.6 flips beside: sound.
+PS-4 anomaly cells out: sound (NIT S2-11 on its stated reason).
+PS-5 U3's share: unsound as written (S2-3); the mapping r0 = R q, Delta theta = -q Delta R, is exact.
+PS-6 market_cap on implied shares: sound (implied factor = share factor; raw deviations 5.5% to 10.5%; share factors within 0.74%, recomputed).
+PF-1 PR-3.8 ratification: sound except the calibration floor (S2-6).
+PF-15 lowest floor: unsound (S2-2). O-1: sound (MINOR S2-9 on E4). O-2: sound. O-4: sound (m_U2 is the stricter margin wherever the floor condition can hold). O-6: sound. O-7: sound. O-8: unsound (S2-4). O-9: sound (but S2-5 on PR-5.5's other branch). O-10: unsound (S2-3). O-11: unsound as left; bind (S2-6).
+Counts: BLOCKER 1, MAJOR 7, MINOR 2, NIT 1.

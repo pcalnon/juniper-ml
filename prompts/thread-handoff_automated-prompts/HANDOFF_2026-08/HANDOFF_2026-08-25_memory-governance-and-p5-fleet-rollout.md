@@ -255,7 +255,7 @@ python3 util/memory_budget_check.py
 
 ## Note on length
 
-This document is ~1,900 words against the procedure's *"keep it under ~500"*. That rule is honoured
+This document is ~1,900 words against the procedure's *"keep it under ~500"*. That rule is honored
 by **14 of 117** archived handoffs (12%); the corpus median is 1,093 and this sits near it. The
 proportionate remedy is to amend the procedure to the observed working figure or add a gate —
 `tests/test_thread_handoff_archive.py` checks only the filename — not to compress this one.

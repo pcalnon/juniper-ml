@@ -82,7 +82,7 @@ wire forms. `notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md` and 
 Eight rulings are implemented — seven by juniper-data#395, and the regression #395 itself shipped
 by juniper-data#404 (§4). Twenty-five rows remain open, all but one ruled. Below they are grouped
 into the PRs that would implement them, in dependency order, with the file collisions that make
-several of them un-parallelisable.
+several of them un-parallelizable.
 
 ### 0.1 juniper-data — the ruled HTTP and contract work
 
@@ -94,7 +94,7 @@ its life DIRTY.
    change, and the largest. Ruled 2026-09-09: `allow_truncation` becomes `true | false | null`,
    with `null` (or omitted) deferring to the deployment, so a caller can refuse truncation even
    where the operator enabled it. **This reverses a deliberate, documented, test-pinned design**,
-   and the test whose name IS the old behaviour must be inverted rather than deleted:
+   and the test whose name IS the old behavior must be inverted rather than deleted:
    `juniper_data/tests/unit/test_csv_import_generator.py::test_request_cannot_opt_out_of_deployment_allow_truncation`.
    The half that survives is that an *omitted* flag still defers to the deployment. Also update:
    the `"A client cannot opt out of the operator's choice"` docstring in
@@ -164,7 +164,7 @@ sequence or expect a conflict on nearly every line either touches. The first dra
 document said they were independent.
 
 - **C-A · `APD-ECO-003`**, per-call timeout on the public methods of all three clients. **The three
-  are in three different states, and the first draft of this document generalised from one of
+  are in three different states, and the first draft of this document generalized from one of
   them.** juniper-data-client's transport is ready —
   `juniper_data_client/client.py:302` does `kwargs.setdefault("timeout", self.timeout)` — so only
   the public signatures are missing. juniper-cascor-client's is **not**:
@@ -583,7 +583,7 @@ argument at runtime are all refused in a worktree-isolated session — which is 
 juniper-data commands use absolute paths. Put every multi-line edit in a scratch script under
 `util/ad-hoc/` and run it by absolute path. That is also the ecosystem rule
 (`Juniper/AGENTS.md` § Cross-Project Conventions: `/tmp/` is prohibited as the home of any
-script that produces, modifies or analyses repository content), so the workaround and the
+script that produces, modifies or analyzes repository content), so the workaround and the
 convention agree.
 
 ### 5.14 The register crosscheck catches two things a close silently misses
@@ -646,8 +646,8 @@ cosmetic:
   `APD-DATA-052`; the register's §4.9 preamble had named the gap and nothing had closed it.
 - **Lanes A and B2 found this document's §5.5 trap was stale** — the `pre-commit` interpreter was
   repaired 2026-09-12.
-- Further corrections applied from round 1: C-A generalised one client's transport to all three
-  (§0.2); D-F was described as parallelisable with the route work when it collides with D-B in
+- Further corrections applied from round 1: C-A generalized one client's transport to all three
+  (§0.2); D-F was described as parallelizable with the route work when it collides with D-B in
   `storage/base.py` (§0.1); the register counts, the `equities` version in §1's verification block,
   and §2's changed-file list were all stale.
 
@@ -665,7 +665,7 @@ cosmetic:
   said how a PR is opened in a fleet where a local `git push` cannot land a mergeable commit
   (§5.6).
 - Both rounds also found the register carrying claims it could not support — an item said to
-  "belong to the canopy ledger" that no ledger row records, and a ruling that generalised one
+  "belong to the canopy ledger" that no ledger row records, and a ruling that generalized one
   client's transport to three. Both corrected in `notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md`.
 
 Record for both rounds: `reports/2026-09-15_round-39-consensus/`.
@@ -755,11 +755,11 @@ returns nothing. Verified rather than assumed.
 
 ### 9.3 Two things about X-C that a successor must not re-derive the hard way
 
-**No behavioural test can pin this, and one written to try would be vacuous.** `any(...)` and
+**No behavioral test can pin this, and one written to try would be vacuous.** `any(...)` and
 the flag loop return the same value for every input. That is not a gap in the testing — it is
 the reason the guard is a **source marker** in `juniper-ml/tests/test_service_fork_drift.py`.
 §5.3's trap ("a new test that passes on the first run is not yet evidence") has a sharper form
-here: a behavioural test would pass against **both** implementations, for ever.
+here: a behavioral test would pass against **both** implementations, for ever.
 
 **The guard was verified to be non-vacuous before it was committed**, which is the check §5.3
 actually asks for. Run against the local siblings it FAILS on juniper-cascor (absent markers
@@ -836,7 +836,7 @@ close, and the other four touches will not reveal one):
 
 **What the close does and does not assert.** It records that a number nobody had chosen now has
 an owner. It does **not** assert `1e11` is optimal — the owner was shown that the two populations
-overlap across any absolute bound, so this is a judgement, not a calculation — and it does not
+overlap across any absolute bound, so this is a judgment, not a calculation — and it does not
 extend past the 486-payload cache the bound was sited against. A future symbol with a genuine
 count above `1e11`, or a typo below it, reopens the question. Both rejected options and the
 reasoning are recorded at the row and in its §5.1 row, per §3's standing requirement that a
@@ -901,7 +901,7 @@ instruction, which does contain matching content; and **130 sibling worktrees** 
 | The `APD-DATA-047` close satisfies the protocol; the §2 prose counts are coherent | B2 | **UNVALIDATED** — instruments agree (`95/95/95`), but no independent party re-derived them |
 | The guard's two markers cannot be present in a still-short-circuiting file | B2 | **UNVALIDATED** — the guard may be defeatable |
 | No PR since 2026-09-15 implements a §0 item | A2 | **UNVALIDATED by a second party** — swept once, by the author |
-| `matched`-loop and `any()` are behaviourally identical for every input | B2 | **UNVALIDATED** — reasoned, not fuzzed |
+| `matched`-loop and `any()` are behaviorally identical for every input | B2 | **UNVALIDATED** — reasoned, not fuzzed |
 
 **Per §4 of the procedure this is not a completed review, and per §6 it must not be written up as
 one.** A successor should re-run the four failed lanes rather than inherit this section's

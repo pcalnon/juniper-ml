@@ -1,0 +1,257 @@
+[
+  {
+    "id": "F-1a",
+    "old": "fixed in the Phase-1 pre-registration (Part 10) before any T1.2 result is read:",
+    "new": "derived by a rule the Phase-1 pre-registration (Part 10) fixes before any L1 result is read, its values recorded in L5's pre-registration before any T1.2 result is read:"
+  },
+  {
+    "id": "F-1b",
+    "old": "the Overtoad sets the threshold |",
+    "new": "the Overtoad sets the threshold. Needed before L5's pre-registration is frozen: the Sharpe-ratio increment behind Part 1.2's economic SESOI |"
+  },
+  {
+    "id": "F-2a",
+    "old": "the rules, margins and tests for the evidence Phase 1 delivers -- E0 from LD, E1 from L0 and its N8, E5 from L1 -- and Part 1.2's SESOI are fixed earlier, in `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`, pushed and hashed before any LD, L0 or L1 result is read: this file is written in Phase 2, with those results in hand)",
+    "new": "the rules, margins and tests of E0, E1 and E5, whichever line delivers their evidence, and the rule that derives Part 1.2's SESOI are fixed earlier, in `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`, which passes its own review round (Part 4.5) and is pushed before any LD, L0 or L1 result is read, its sha256 a constant the LD, L0 and L1 scripts check and their outputs record; L5's own file is written in Phase 2, with those results in hand, and records the SESOI values that rule yields)"
+  },
+  {
+    "id": "F-2b",
+    "old": "the decision rule that maps L5's outcomes to each explanation's two verdicts (Part 1.2)",
+    "new": "the decision rule that maps L5's outcomes to the two verdicts of E2, E3, E4, E6 and E7 (Part 1.2)"
+  },
+  {
+    "id": "F-2c",
+    "old": "- LD, L0, L1 and L3 start together;",
+    "new": "- LD, L0, L1 and L3 start together, but no LD, L0 or L1 result is read before the Phase-1 pre-registration (Part 10) has passed its review round and is pushed;"
+  },
+  {
+    "id": "F-2d",
+    "old": "L5's pre-registration gets a round of\nits own before any L5 run.",
+    "new": "the Phase-1 pre-registration gets a round of\nits own before any LD, L0 or L1 result is read, and L5's before any L5 run."
+  },
+  {
+    "id": "F-2e",
+    "old": "L5's pre-registration round (two or more);",
+    "new": "the two pre-registrations' rounds (two or more lanes each);"
+  },
+  {
+    "id": "F-2f",
+    "old": "| Confirmation bias toward \"returns are unpredictable\" | the pre-registration (L5) and its own review round;",
+    "new": "| Confirmation bias toward \"returns are unpredictable\" | the two pre-registrations (Phase 1's, which holds E5's rules, and L5's), each with its own review round;"
+  },
+  {
+    "id": "F-2g",
+    "old": "the equivalence margins of\nL5's pre-registration?)",
+    "new": "the equivalence margins\npre-registered for it (Part 10)?)"
+  },
+  {
+    "id": "F-3a",
+    "old": "at a floor below the literature's effect size (the pooled design, or its oracle's bound)",
+    "new": "at a floor below the SESOI (the pooled design, or its oracle's bound)"
+  },
+  {
+    "id": "F-3b",
+    "old": "unless the pooled design brings the floor below the literature's effect size",
+    "new": "unless the pooled design brings the floor below the SESOI"
+  },
+  {
+    "id": "F-3c",
+    "old": "brings the floor below the literature's effect size, they are reported jointly",
+    "new": "brings the floor below the SESOI, they are reported jointly"
+  },
+  {
+    "id": "F-3d",
+    "old": "Each floor is compared with literature effects of the same kind (cross-sectional or market-wide).",
+    "new": "Each floor is compared with the SESOI of its own kind (cross-sectional or market-wide; Part 1.2)."
+  },
+  {
+    "id": "F-3e",
+    "old": "mapped to daily single-stock R2 with its setting distance stated",
+    "new": "mapped to daily single-stock R2 with its setting distance stated (on the pooled design, one per signal kind, cross-sectional and market-wide: Part 10)"
+  },
+  {
+    "id": "F-3f",
+    "old": "and that floor, set against the shrunk oracle's, is the measurement for E4 and E6.",
+    "new": "and that floor is the measurement for E4 (set against the SESOI, Part 1.2) and, set against the shrunk oracle's, for E6."
+  },
+  {
+    "id": "F-4a",
+    "old": "Expected share: some raw-input results; not the return null, which inputs without the affected columns show too",
+    "new": "Expected share: some raw-input results; on returns NOT MEASURABLE (prior: not the return null, which inputs without the affected columns show too)"
+  },
+  {
+    "id": "F-4b",
+    "old": "expected share on returns none",
+    "new": "expected share on returns NOT MEASURABLE (prior: none)"
+  },
+  {
+    "id": "F-4c",
+    "old": "Expected share on returns: none",
+    "new": "Expected share on returns: NOT MEASURABLE (prior: none)"
+  },
+  {
+    "id": "F-4d",
+    "old": "if no arm does, E5 and E4 gain, E2 and E6 lose, and E3 loses only for the information arm (iv) covers (inputs outside it stay untested)",
+    "new": "if no arm does, the null is read by Part 1.2's rules (NOT MEASURABLE where an arm's floor is above the SESOI, and no evidence on E2, since parity on returns carries none), and E3 can lose only for the information arm (iv) covers (inputs outside it stay untested)"
+  },
+  {
+    "id": "F-4e",
+    "old": "every hyperparameter tuned inside the training folds only |",
+    "new": "every hyperparameter tuned inside the training folds only, and each arm's floor stated |"
+  },
+  {
+    "id": "F-5a",
+    "old": "T1.2's pooled arms run in Phase 3, after G2; its arms on the study's datasets run in Phase 2 on the columns the study ran (that floor reads the study's null, defects included) and again on LD's corrected columns after G2.",
+    "new": "T1.2's pooled arms run in Phase 3; its arms on the study's datasets run in Phase 2, both after G2 (Part 4.2): once on the columns the study ran (that floor reads the study's null, defects included, and is never read for E3) and once on LD's ruled columns, the only run E3's share is read from."
+  },
+  {
+    "id": "F-5b",
+    "old": "(the study's F.1 and F.2 on volatility; T3.2's alignment contrast;",
+    "new": "(the study's F.1 and F.2 on volatility, as LD's recomputations restate them where a defective column entered them; T3.2's alignment contrast;"
+  },
+  {
+    "id": "F-6a",
+    "old": "an interior zero gap's handling recorded (`rollout_batch` drops the preceding observation, `rollout` refuses it)",
+    "new": "an interior zero gap's handling recorded (`rollout_batch` drops the preceding observation, `rollout` refuses it); a cell's grade (a (d, theta) on a dataset and input set), for gate G1 and N8, is the worst of its normwise grade and its per-column grades over the columns its inputs carry"
+  },
+  {
+    "id": "F-6b",
+    "old": "(round 1's leads: every d 24 and d 32 cell)",
+    "new": "(round 1's normwise leads: every d 24 and d 32 cell; N4's per-column grades may add others)"
+  },
+  {
+    "id": "F-6c",
+    "old": "By round 1's leads the eigen route is adequate at the default d 16",
+    "new": "By round 1's normwise leads the eigen route is adequate at the default d 16"
+  },
+  {
+    "id": "F-6d",
+    "old": "a memory error (E1, from d 17) is magnified",
+    "new": "a memory error (E1) is magnified"
+  },
+  {
+    "id": "F-7a",
+    "old": "they are crossed in a 2^k factorial on those cells (k <= 4, in process);",
+    "new": "they are crossed in a 2^k factorial on those cells (k <= 4, in process), which L5 runs in Phase 3 after gates G1 and G2, its factors, outcome, test and cell-selection rule fixed in the Phase-1 pre-registration and its numbers duplicated (Part 4.4);"
+  },
+  {
+    "id": "F-7b",
+    "old": "The study's results are each row's prior, and\neach row states its expected default before any line runs.",
+    "new": "Where two or more corrections act on the same cells, a share is the cause's main effect in Part 11's factorial, not its effect corrected alone from the study's baseline. The study's results are each row's prior, and\neach row states its expected default before any line runs."
+  },
+  {
+    "id": "F-7c",
+    "old": "(C3 and C4 may run the eigen route anywhere, as numerics evidence for J2;",
+    "new": "(C3 and C4 may run the eigen route anywhere, as numerics evidence for J2, and Part 11's factorial at its eigen-route level, where the memory is a factor;"
+  },
+  {
+    "id": "F-7d",
+    "old": "**Deliverable.** The pre-registration; `notes/JUNIPER_<date>_JUNIPER-RECURRENCE_LMU-KNOWN-OUTCOME-BENCHMARKS.md`;",
+    "new": "**Deliverable.** The pre-registration; `notes/JUNIPER_<date>_JUNIPER-RECURRENCE_LMU-KNOWN-OUTCOME-BENCHMARKS.md`, with Part 11's factorial, which L5 runs in Phase 3;"
+  },
+  {
+    "id": "F-8a",
+    "old": "a column is EXCLUDED where an LD1, LD2 or LD6 defect touches a train or eval block",
+    "new": "a column is EXCLUDED where an LD1, LD2, LD3 or LD6 defect touches a train or eval block"
+  },
+  {
+    "id": "F-8b",
+    "old": "a dataset is EXCLUDED where LD4 or LD5 fails;",
+    "new": "a dataset is EXCLUDED where LD3's checksum, LD4 or LD5 fails;"
+  },
+  {
+    "id": "F-8c",
+    "old": "so an absent corporate action shows only against the actions known for each ticker (LD1, LD7)",
+    "new": "so an absent corporate action shows only against the actions known for each ticker from other evidence (LD1's share-count steps for splits; LD4's `close` against `adj_close` returns for dividends and splits)"
+  },
+  {
+    "id": "F-9a",
+    "old": "Y-17 and Z-9 were merged by hand into the text X-8 and X-7 had\nrewritten.",
+    "new": "Y-17 and Z-9 were merged by hand into the text X-8 and X-7 had\nrewritten. The orchestrator then made ten editorial corrections (`tmp/reeval-design-r2/orchestrator_fixes.json`, O-1 to O-10): two table-pipe escapes in N3, Part 4.8's cost wording, R4's status in Parts 3.3 and 4.3, D-D's lens in Part 14.1 (X-14 (a)), the crossing-check script's path and the frozen copies' archive paths."
+  },
+  {
+    "id": "F-10",
+    "old": "above 0.1 for the raw carried rows",
+    "new": "above 0.1 for carried row (a) on raw inputs, the only carried row probed there"
+  },
+  {
+    "id": "F-11a",
+    "old": "rungs (1) to (3) are E3's and the solver's costs, (4) to (7) E2's",
+    "new": "rung (1) is O3's cost, credited as Part 11 says, rungs (2) and (3) E3's and the solver's, (4) to (7) E2's"
+  },
+  {
+    "id": "F-11b",
+    "old": "(N8's reference memory; the harness's `alignment: current` for O3)",
+    "new": "(N8's reference memory; the harness's `alignment: current` for O3, if L0 grades O3 a DEFECT: Part 11)"
+  },
+  {
+    "id": "F-11c",
+    "old": "O3 is credited to E1 if L0 grades it a DEFECT and to E3 otherwise, never to both.",
+    "new": "O3 is credited to E1 if L0 grades it a DEFECT and to E3 otherwise, a DELIBERATE-OMISSION included (E1's row passes other omissions to E2), never to both."
+  },
+  {
+    "id": "F-12",
+    "old": "This is E0's\nexplanatory share (Part 1.2).",
+    "new": "Their effect on an A.6 outcome on\nthe return target is E0's explanatory share (Part 1.2); the anomalies they explain are reported beside it."
+  },
+  {
+    "id": "F-13a",
+    "old": "at the study's d {1, 2, 3, 4, 6, 8, 12, 16, 24, 32} plus 48, 64 and 100 (the paper's d for section 3.1)",
+    "new": "at every d from 1 to 32 (the study's d among them; Part 3.3's crossings, R1's threshold at d 17 and the ADEQUATE gate near d 20, lie between its 16 and 24) plus 48, 64 and 100 (the paper's d for section 3.1)"
+  },
+  {
+    "id": "F-13b",
+    "old": "which the eigen route exceeds from d 17, while N3's ADEQUATE gate passes d 17 to 19",
+    "new": "which the eigen route exceeds from d 17 by a design-review probe (Part 3.3), while N3's ADEQUATE gate would pass d 17 to 19"
+  },
+  {
+    "id": "F-14a",
+    "old": "Measured: the R2 at 50% and 80% power per configuration, universe size and signal structure.",
+    "new": "Measured: the R2 at 50% and 80% power per configuration, universe size and signal structure, and the shrunk oracle's on the same configurations and datasets (E6's ratio)."
+  },
+  {
+    "id": "F-14b",
+    "old": "each also with a fixed-length rolling train window on the same eval blocks (E7).",
+    "new": "each also with a fixed-length rolling train window on the same eval blocks (E7's share), and Cochran's Q across folds on the pre-registered predictor's HAC-estimated coefficients (E7's presence)."
+  },
+  {
+    "id": "F-15",
+    "old": "on a configuration and dataset whose fitted-model floor (T1.2) is below that size; where the floor is above it, an unchanged result is NOT MEASURABLE, never REFUTED.",
+    "new": "on a configuration and dataset whose fitted-model floor (T1.2's R2 at 80% power, as \"floor\" means throughout) is measured and below that size; where the floor is above it or unmeasured, an unchanged result is NOT MEASURABLE, never REFUTED."
+  },
+  {
+    "id": "F-16a",
+    "old": "so before Phase 2 either the Overtoad extends Q1 to L5 or those baselines are written from numpy and scipy.optimize in the arc's scripts;",
+    "new": "so Q7 (Part 13) is put to the Overtoad before Phase 2: if yes, its default, L5 builds isolated environments on Q1's terms for those baselines and for T1.4's juniper-data at June's version; if no, the baselines are written from numpy and scipy.optimize in the arc's scripts and T1.4 is dropped with its reason;"
+  },
+  {
+    "id": "F-16b",
+    "old": "for the baselines JuniperCascor1 lacks (scikit-learn, LightGBM or XGBoost, arch, statsmodels, pandas: Part 4.4)?",
+    "new": "for the baselines JuniperCascor1 lacks (scikit-learn, LightGBM or XGBoost, arch, statsmodels, pandas: Part 4.4), and for T1.4's juniper-data at June's version (Part 10)?"
+  },
+  {
+    "id": "F-16c",
+    "old": "otherwise those baselines are written from numpy and scipy |",
+    "new": "otherwise those baselines are written from numpy and scipy, and T1.4 is dropped |"
+  },
+  {
+    "id": "F-17",
+    "old": "**Deliverable.** `notes/JUNIPER_<date>_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md`.",
+    "new": "**Deliverable.** `notes/JUNIPER_<date>_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md`. Its D4 rulings for L5 (the test for each comparison, nested or not, and the Newey-West lag set) are issued first, with their own lane of its result review, because L5's pre-registration waits for them (Part 4.2)."
+  },
+  {
+    "id": "F-18a",
+    "old": "Phase 0  design (this document) -> review round 1 -> corrections -> round 2 -> land, merge",
+    "new": "Phase 0  design (this document) -> review rounds 1 to 3, each with its corrections -> land, merge"
+  },
+  {
+    "id": "F-18b",
+    "old": "design review rounds 1 (four lanes, done) and 2 (two to four);",
+    "new": "design review rounds 1 (four lanes, done), 2 (three, done) and 3 (two);"
+  },
+  {
+    "id": "F-18c",
+    "old": "(gate G2: LD's rulings, L4's C1 to C4, L2's rulings)",
+    "new": "(gate G2, LD's rulings, for tier 3 and the pooled design; tiers 2 and 3 also after L4's C1 to C4)"
+  }
+]

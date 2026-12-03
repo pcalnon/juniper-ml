@@ -2,7 +2,7 @@
 
 > **Continue the cascor stop-fix / snapshot-lifecycle arc.** The stop-during-training defect is
 > **fully closed** — fixed (cascor#589), verified live on the deployed code (ml#1397), and the T6
-> campaign's over-claim corrected. What remains is a small, well-characterised tail: one clean doc
+> campaign's over-claim corrected. What remains is a small, well-characterized tail: one clean doc
 > fix, one diagnostic feature blocked behind a broken cursor PR, and a few settled/low-value items.
 > This handoff carries the whole open set. "§N" = a section of THIS document. The predecessor was
 > `prompts/thread-handoff_automated-prompts/HANDOFF_2026-08-25_cascor-stop-during-training-fixed-and-tail.md`.
@@ -35,7 +35,7 @@ listener sits on 8230–8259.
   warnings — idle stops. T6 proves the fix is HARMLESS on the idle path; it never exercised the
   defect path. The T6 owner (`t6 rebaseline [144e1d]`) **accepted the correction in full** and
   reworked their evidence/handoff/PR text.
-- **Landed ml#1397** (MERGED, squash `6c647d43`): §6.6 of the characterisation note, the T6 scan
+- **Landed ml#1397** (MERGED, squash `6c647d43`): §6.6 of the characterization note, the T6 scan
   tool, the repro's new `candidate_round` trigger + engine-log-signature block + safe
   `ALLOW_PEER_CASCOR` flag, and all evidence under `reports/stop-during-training-2026-08-25/`.
 - **Verified** the shipped shutdown unit tests pass on deployed code (`TestShutdown` +
@@ -70,7 +70,7 @@ has `meta.snapshot_counter = 65`, `best_value_loss = 0.0238`, and a **populated 
 (`train_loss`/`value_loss`/… shape `(65,)`). The archived 27,908 remain `0`/`inf`. The comment is
 accurate-for-the-archive but wrong as a general claim. Fix: reword to say the three fields are inert
 in the pre-`serializer 2.0.0` archive but live in current snapshots. Does not touch #1340's surface;
-does not change classifier behaviour (it reports `iterations_lower_bound` regardless). Low functional
+does not change classifier behavior (it reports `iterations_lower_bound` regardless). Low functional
 value, but correct and cheap.
 
 ### 3.2 Displacement guard — well-specified, but BLOCKED behind a broken cursor PR

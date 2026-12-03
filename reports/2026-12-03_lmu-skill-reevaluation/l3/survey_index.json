@@ -1,0 +1,1110 @@
+{
+ "activate": {
+  "activated_utc": "2026-12-03T14:17:56Z",
+  "blas": {
+   "numpy_build": {
+    "blas": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "blas",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    },
+    "lapack": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "lapack",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    }
+   },
+   "numpy_imported_before_activate": false,
+   "requested_threads": "1",
+   "runtime": [
+    {
+     "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+     "corename": "Zen",
+     "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+     "num_threads": 1,
+     "parallel": 1,
+     "symbol_prefix": "openblas_"
+    }
+   ]
+  },
+  "host": {
+   "logical_cpus": 16,
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+  },
+  "interpreter": {
+   "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "ignore_environment": 1,
+    "isolated": 1,
+    "no_user_site": 1
+   },
+   "gil_enabled": true,
+   "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+   "python": "3.14.7",
+   "sys_dont_write_bytecode": true
+  },
+  "modules_loaded": {
+   "juniper_data_client": [
+    "juniper_data_client",
+    "juniper_data_client.client",
+    "juniper_data_client.constants",
+    "juniper_data_client.contract",
+    "juniper_data_client.exceptions"
+   ],
+   "juniper_model_core": [
+    "juniper_model_core",
+    "juniper_model_core._metrics",
+    "juniper_model_core._version",
+    "juniper_model_core.crossval",
+    "juniper_model_core.crossval.executor",
+    "juniper_model_core.crossval.metrics",
+    "juniper_model_core.crossval.splits",
+    "juniper_model_core.events",
+    "juniper_model_core.interfaces",
+    "juniper_model_core.lifecycle",
+    "juniper_model_core.serialization",
+    "juniper_model_core.topology",
+    "juniper_model_core.validation"
+   ],
+   "juniper_recurrence": [
+    "juniper_recurrence",
+    "juniper_recurrence._folds",
+    "juniper_recurrence._readout",
+    "juniper_recurrence._version",
+    "juniper_recurrence.schemas"
+   ],
+   "juniper_recurrence_model": [
+    "juniper_recurrence_model",
+    "juniper_recurrence_model._readout_mlp",
+    "juniper_recurrence_model._version",
+    "juniper_recurrence_model.data",
+    "juniper_recurrence_model.model",
+    "juniper_recurrence_model.readouts",
+    "juniper_recurrence_model.units",
+    "juniper_recurrence_model.units.lmu_varstep"
+   ]
+  },
+  "packages": {
+   "numpy": "2.5.3",
+   "pyyaml": "6.0.3",
+   "scipy": "1.17.1",
+   "scipy_imported": false
+  },
+  "pinned_env": {
+   "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+   "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+   "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+   "manifest_built_utc": "2026-12-03T13:14:52Z",
+   "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+  },
+  "pins_verified": {
+   "app": {
+    "distribution": "juniper-recurrence",
+    "files_verified": 23,
+    "identical_to_wheel": true,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.8.1",
+    "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+   },
+   "data_client": {
+    "distribution": "juniper-data-client",
+    "files_verified": 5,
+    "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+    "validate_npz_contract": "juniper_data_client/contract.py",
+    "version": "0.6.0"
+   },
+   "harness": {
+    "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+    "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+   },
+   "model": {
+    "distribution": "juniper-recurrence-model",
+    "files_verified": 9,
+    "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+    "module_version": "0.6.0",
+    "pin_root": "tmp/reeval/pins/model",
+    "version": "0.6.0",
+    "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+   },
+   "model_core": {
+    "distribution": "juniper-model-core",
+    "files_verified": 18,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.3.2"
+   }
+  },
+  "prereg": null,
+  "thread_env": {
+   "GOTO_NUM_THREADS": null,
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "curl": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+ "generated_utc": "2026-12-03T14:18:03Z",
+ "maintenance_rule": "active: a release within 365 days of the fetch; slow: within 730 days; stale: none within 730 days",
+ "plan": {
+  "matches_written_against": true,
+  "path": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md",
+  "sha256": "7a63ae7521b144c4078f3014958f32d8e3388e81c39f5e92c740b642cc790e59",
+  "written_against_sha256": "7a63ae7521b144c4078f3014958f32d8e3388e81c39f5e92c740b642cc790e59"
+ },
+ "prereg": {
+  "checked": false,
+  "reason": "line L3 is not among the lines the Phase-1 pre-registration gates (its PR-8.1 names LD, L0 and L1); per the orchestrator's instruction of 2026-12-03 this script records the plan's sha256 and activate()'s record instead"
+ },
+ "script": {
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py",
+  "sha256": "c1201368372107bd15ae370c0f9ec262837fa7eebee39c7455a913d12b626007"
+ },
+ "source_files": [
+  {
+   "evidence": [
+    "def model_to_dot(",
+    "expand_nested=False,",
+    "expand_nested: whether to expand nested Functional models",
+    "from keras.src.models import functional",
+    "from keras.src.models import sequential",
+    "if isinstance(model, sequential.Sequential):",
+    "elif not isinstance(model, functional.Functional):",
+    "# Process nested functional and sequential models.",
+    "if expand_nested and isinstance(",
+    "layer, (functional.Functional, sequential.Sequential)",
+    "expand_nested,",
+    "if isinstance(model, sequential.Sequential):",
+    "if not expand_nested:",
+    "# Single Sequential case."
+   ],
+   "fetch": {
+    "bytes": 18237,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:18:02+00:00",
+    "fetched_utc_start": "2026-12-03T14:18:02+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/source__keras_plot_model.txt",
+    "sha256": "052f0b609cc9b17fc184208d504da19dcceb70ee5ebd050d84ffbbfb318188df",
+    "url": "https://raw.githubusercontent.com/keras-team/keras/master/keras/src/utils/model_visualization.py"
+   },
+   "label": "keras plot_model",
+   "question": "what expand_nested expands"
+  },
+  {
+   "evidence": [
+    "Netron supports ONNX, TensorFlow Lite, PyTorch, torch.export, ExecuTorch, TorchScript, TensorFlow, Core ML, OpenVINO, Keras, Caffe, Darknet, Safetensors and NumPy.",
+    "Netron has experimental support for MLIR, JAX, GGUF, RKNN, ncnn, MNN, PaddlePaddle and scikit-learn.",
+    "**Browser**: [**Start**](https://netron.app) the browser version.",
+    "**Python**: `pip install netron`, then run `netron [FILE]` or `netron.start('[FILE]')`.",
+    "Sample model files to download or open using the browser version:"
+   ],
+   "fetch": {
+    "bytes": 3338,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:18:03+00:00",
+    "fetched_utc_start": "2026-12-03T14:18:02+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/source__netron_formats.txt",
+    "sha256": "08048048e2c7a143f2f60ddaa48358194e7deb65d105265b489cd25c8258e7f3",
+    "url": "https://raw.githubusercontent.com/lutzroeder/netron/main/README.md"
+   },
+   "label": "netron formats",
+   "question": "which formats netron opens (NumPy among them?)"
+  }
+ ],
+ "tools": [
+  {
+   "fetch": {
+    "bytes": 123810,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:56+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:56+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__netron.json",
+    "sha256": "b38fad15356135a45e32d2cf4a527746e658767610d8439cbb0a48d6d0a388d4",
+    "url": "https://pypi.org/pypi/netron/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "netron",
+   "readme_evidence": [
+    "Netron supports ONNX, TensorFlow Lite, PyTorch, torch.export, ExecuTorch, TorchScript, TensorFlow, Core ML, OpenVINO, Keras, Caffe, Darknet, Safetensors and NumPy."
+   ],
+   "record": {
+    "days_since_latest_release": 5,
+    "first_release_utc": "2024-09-07T01:42:27.678605Z",
+    "largest_wheel_bytes_latest": 3758148,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2026-11-27T19:47:19.011424Z",
+    "latest_version": "9.3.8",
+    "license_classifiers": [],
+    "license_expression": null,
+    "license_field_first_line": "MIT",
+    "license_field_length": 3,
+    "n_releases_with_files": 148,
+    "n_runtime_requirements": 0,
+    "n_wheels_latest": 1,
+    "name": "netron",
+    "project_urls": {
+     "homepage": "https://github.com/lutzroeder/netron"
+    },
+    "releases_in_last_365_days": 59,
+    "releases_in_last_730_days": 131,
+    "requires_python": null,
+    "runtime_requirements": [],
+    "sdist_only_latest": false,
+    "summary": "Viewer for neural network, deep learning and machine learning models."
+   },
+   "role": "viewer of serialised model files"
+  },
+  {
+   "fetch": {
+    "bytes": 29103,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:57+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:56+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__torchview.json",
+    "sha256": "69b0760c2212d038124c103d3b0fd8c6b7d19370a5607645b53ef14ade5ad0e1",
+    "url": "https://pypi.org/pypi/torchview/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "torchview",
+   "readme_evidence": [
+    "First, you need to install graphviz,",
+    "pip install graphviz",
+    "apt-get install graphviz",
+    "choco install graphviz",
+    "brew install graphviz",
+    "from torchview import draw_graph",
+    "model_graph = draw_graph(model, input_size=(batch_size, 128), device='meta')",
+    "model_graph.visual_graph",
+    "def draw_graph(",
+    "save_graph: bool = False,",
+    "save_graph (bool):",
+    "from torchview import draw_graph"
+   ],
+   "record": {
+    "days_since_latest_release": 589,
+    "first_release_utc": "2022-11-08T22:53:39.691953Z",
+    "largest_wheel_bytes_latest": 26103,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2025-04-22T20:47:26.120688Z",
+    "latest_version": "0.2.7",
+    "license_classifiers": [
+     "License :: OSI Approved :: MIT License"
+    ],
+    "license_expression": null,
+    "license_field_first_line": null,
+    "license_field_length": 0,
+    "n_releases_with_files": 9,
+    "n_runtime_requirements": 1,
+    "n_wheels_latest": 1,
+    "name": "torchview",
+    "project_urls": {
+     "homepage": "https://github.com/mert-kurttutan/torchview",
+     "repository": "https://github.com/mert-kurttutan/torchview"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 1,
+    "requires_python": ">=3.8",
+    "runtime_requirements": [
+     "graphviz"
+    ],
+    "sdist_only_latest": false,
+    "summary": "Visualization of Pytorch Models"
+   },
+   "role": "graph tracer for torch modules"
+  },
+  {
+   "fetch": {
+    "bytes": 8241,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:57+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:57+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__torchviz.json",
+    "sha256": "d1b786652ecdb65527472fc8033620eaca2777ee4b831c54b618a2fd2ef8fa1c",
+    "url": "https://pypi.org/pypi/torchviz/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "torchviz",
+   "readme_evidence": [
+    "Install graphviz, e.g.:",
+    "brew install graphviz",
+    "Example usage of `make_dot`:",
+    "make_dot(y.mean(), params=dict(model.named_parameters()))",
+    "make_dot(y.mean(), params=dict(model.named_parameters()), show_attrs=True, show_saved=True)"
+   ],
+   "record": {
+    "days_since_latest_release": 731,
+    "first_release_utc": "2019-01-28T12:11:37.039677Z",
+    "largest_wheel_bytes_latest": 5708,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2024-12-02T02:46:52.838950Z",
+    "latest_version": "0.0.3",
+    "license_classifiers": [],
+    "license_expression": null,
+    "license_field_first_line": "BSD",
+    "license_field_length": 3,
+    "n_releases_with_files": 3,
+    "n_runtime_requirements": 2,
+    "n_wheels_latest": 1,
+    "name": "torchviz",
+    "project_urls": {
+     "Homepage": "https://github.com/pytorch/pytorchviz"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 0,
+    "requires_python": null,
+    "runtime_requirements": [
+     "graphviz",
+     "torch"
+    ],
+    "sdist_only_latest": false,
+    "summary": "A small package to create visualizations of PyTorch execution graphs"
+   },
+   "role": "autograd-graph tracer for torch"
+  },
+  {
+   "fetch": {
+    "bytes": 73108,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:57+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:57+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__torchinfo.json",
+    "sha256": "2f59147993f3a7d565d0dfc0912bdbe6cd4d362513a3e40c7672a757fd02b47a",
+    "url": "https://pypi.org/pypi/torchinfo/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "torchinfo",
+   "readme_evidence": [
+    "Torchinfo provides information complementary to what is provided by `print(your_model)` in PyTorch, similar to Tensorflow's `model.summary()` API to view the visualization of the model, which is helpful while debugging y",
+    "summary(model, input_size=(batch_size, 1, 28, 28))",
+    "Note: if you are using a Jupyter Notebook or Google Colab, `summary(model, ...)` must be the returned value of the cell.",
+    "If it is not, you should wrap the summary in a print(), e.g. `print(summary(model, ...))`.",
+    "def summary(",
+    "input_size: Optional[INPUT_SIZE_TYPE] = None,",
+    "NOTE: If neither input_data or input_size are provided, no forward pass through the",
+    "input_size (Sequence of Sizes):",
+    "input_data / input_size contains the batch dimension, which is used",
+    "\"input_size\",",
+    "If input_data / input_size are not provided, only \"num_params\" is used.",
+    "If you use input_size, torchinfo assumes your input uses FloatTensors."
+   ],
+   "record": {
+    "days_since_latest_release": 1298,
+    "first_release_utc": "2020-09-17T03:13:21.492141Z",
+    "largest_wheel_bytes_latest": 23377,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2023-05-14T19:23:24.141215Z",
+    "latest_version": "1.8.0",
+    "license_classifiers": [
+     "License :: OSI Approved :: MIT License"
+    ],
+    "license_expression": null,
+    "license_field_first_line": "MIT",
+    "license_field_length": 3,
+    "n_releases_with_files": 32,
+    "n_runtime_requirements": 0,
+    "n_wheels_latest": 1,
+    "name": "torchinfo",
+    "project_urls": {
+     "Homepage": "https://github.com/tyleryep/torchinfo"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 0,
+    "requires_python": ">=3.7",
+    "runtime_requirements": [],
+    "sdist_only_latest": false,
+    "summary": "Model summary in PyTorch, based off of the original torchsummary."
+   },
+   "role": "layer summary of a torch module"
+  },
+  {
+   "fetch": {
+    "bytes": 111664,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:57+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:57+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__tensorboard.json",
+    "sha256": "f3f9f9c3243bb3cd0dcc16bd7d25bdb32049c0a6f6061a14c4ac6f586d95c3c5",
+    "url": "https://pypi.org/pypi/tensorboard/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "tensorboard",
+   "readme_evidence": [
+    "TensorBoard is a suite of web applications for inspecting and understanding",
+    "your TensorFlow runs and graphs."
+   ],
+   "record": {
+    "days_since_latest_release": 0,
+    "first_release_utc": "2017-02-25T16:51:35.276980Z",
+    "largest_wheel_bytes_latest": 5557096,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2026-12-03T02:37:41.794290Z",
+    "latest_version": "2.22.0",
+    "license_classifiers": [
+     "License :: OSI Approved :: Apache Software License"
+    ],
+    "license_expression": null,
+    "license_field_first_line": "Apache 2.0",
+    "license_field_length": 10,
+    "n_releases_with_files": 63,
+    "n_runtime_requirements": 10,
+    "n_wheels_latest": 1,
+    "name": "tensorboard",
+    "project_urls": {
+     "Homepage": "https://github.com/tensorflow/tensorboard"
+    },
+    "releases_in_last_365_days": 2,
+    "releases_in_last_730_days": 4,
+    "requires_python": ">=3.9",
+    "runtime_requirements": [
+     "absl-py",
+     "grpcio",
+     "markdown",
+     "numpy",
+     "packaging",
+     "pillow",
+     "protobuf",
+     "setuptools",
+     "tensorboard-data-server",
+     "werkzeug"
+    ],
+    "sdist_only_latest": false,
+    "summary": "TensorBoard lets you watch Tensors Flow"
+   },
+   "role": "graph view of a traced torch / TensorFlow graph"
+  },
+  {
+   "fetch": {
+    "bytes": 159171,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:58+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:57+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__keras.json",
+    "sha256": "ba6f7ddc7c6845fc565e98a30c1a79877ca578ca2db1be4744eef8d03ae496e3",
+    "url": "https://pypi.org/pypi/keras/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "keras",
+   "readme_evidence": [
+    "Keras 3 is a multi-backend deep learning framework, with support for JAX, TensorFlow, PyTorch, and OpenVINO (for inference-only).",
+    "and the availability of easy-to-debug runtimes like PyTorch or JAX eager execution.",
+    "- **State-of-the-art performance**: By picking the backend that is the fastest for your model architecture (often JAX!),",
+    "2. Install backend package(s).",
+    "To use `keras`, you should also install the backend of choice: `tensorflow`, `jax`, or `torch`. Additionally,",
+    "The `openvino` backend is available with support for model inference only.",
+    "## Backend Compatibility Table",
+    "The following table lists the minimum supported versions of each backend for the latest stable release of Keras (v3.x):",
+    "| Backend    | Minimum Supported Version |",
+    "| TensorFlow | 2.16.1                    |",
+    "| JAX        | 0.4.20                    |",
+    "| PyTorch    | 2.1.0                     |"
+   ],
+   "record": {
+    "days_since_latest_release": 126,
+    "first_release_utc": "2015-10-11T01:21:00.754076Z",
+    "largest_wheel_bytes_latest": 2398595,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2026-07-29T18:20:12.345080Z",
+    "latest_version": "3.15.1",
+    "license_classifiers": [],
+    "license_expression": null,
+    "license_field_first_line": "Apache License 2.0",
+    "license_field_length": 18,
+    "n_releases_with_files": 124,
+    "n_runtime_requirements": 8,
+    "n_wheels_latest": 1,
+    "name": "keras",
+    "project_urls": {
+     "Home": "https://keras.io/",
+     "Repository": "https://github.com/keras-team/keras"
+    },
+    "releases_in_last_365_days": 11,
+    "releases_in_last_730_days": 21,
+    "requires_python": ">=3.11",
+    "runtime_requirements": [
+     "absl-py",
+     "h5py",
+     "ml-dtypes",
+     "namex",
+     "numpy",
+     "optree",
+     "packaging",
+     "rich"
+    ],
+    "sdist_only_latest": false,
+    "summary": "Multi-backend Keras"
+   },
+   "role": "plot_model (model plotting)"
+  },
+  {
+   "fetch": {
+    "bytes": 32295,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:58+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:58+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__keras-lmu.json",
+    "sha256": "ba0c8149599111e144ad515655bf6289c5ec7d1f9856eba349212539f65265fc",
+    "url": "https://pypi.org/pypi/keras-lmu/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "keras-lmu",
+   "readme_evidence": [
+    "- Added an ``input_d`` parameter to ``LMUCell``. This only needs to be specified",
+    "required in order to accurately set ``LMUCell.output_size``. (`#56`_)",
+    "- Fixed errors when setting non-default dtype on LMU layers. (`#52`_)",
+    "- Layers are registered with the Keras serialization system (no longer need to",
+    "- The ``keras_lmu.LMUFFT`` layer now supports ``memory_d > 1``. ``keras_lmu.LMU`` now",
+    "- The ``keras_lmu.LMUFFT`` layer can now use raw convolution internally (as opposed to",
+    "``tf.keras.layers.SimpleRNNCell`` or ``tf.keras.layers.LSTMCell``) or a feedforward",
+    "layer (like ``tf.keras.layers.Dense``) or ``None`` (to create a memory-only LMU).",
+    "to ``LMUCell``, which can be used to enable/disable connections between components",
+    "through a new ``memory_d`` parameter of ``LMUCell``. (`#22`_)",
+    "- Added ``dropout`` parameter to ``LMUCell`` (which applies dropout to the input)",
+    "- Renamed ``lmu.lmu`` module to ``lmu.layers``. (`#22`_)"
+   ],
+   "record": {
+    "days_since_latest_release": 376,
+    "first_release_utc": "2020-11-06T19:08:20.674790Z",
+    "largest_wheel_bytes_latest": 24337,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2025-11-21T20:06:49.378338Z",
+    "latest_version": "0.9.0",
+    "license_classifiers": [
+     "License :: Other/Proprietary License"
+    ],
+    "license_expression": null,
+    "license_field_first_line": "Proprietary",
+    "license_field_length": 11,
+    "n_releases_with_files": 10,
+    "n_runtime_requirements": 3,
+    "n_wheels_latest": 1,
+    "name": "keras-lmu",
+    "project_urls": {
+     "Homepage": "https://www.nengo.ai/keras-lmu"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 2,
+    "requires_python": ">=3.8",
+    "runtime_requirements": [
+     "packaging",
+     "scipy",
+     "tensorflow"
+    ],
+    "sdist_only_latest": false,
+    "summary": "Keras implementation of Legendre Memory Units"
+   },
+   "role": "the LMU as a Keras layer (K1)"
+  },
+  {
+   "fetch": {
+    "bytes": 94140,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:58+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:58+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__nengo.json",
+    "sha256": "b9a17ad09e7980a9f6d88b711907417dd5fee60d50d0be15115f4aa694a6aa58",
+    "url": "https://pypi.org/pypi/nengo/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "nengo",
+   "readme_evidence": [
+    "Nengo is a Python library for building and simulating",
+    "spiking and non-spiking neural simulations",
+    "drive robots, and even simulate your model",
+    "on a completely different neural simulator",
+    "showing how Nengo enables the creation and simulation of",
+    "To build the documentation yourself, `see the Developer Guide",
+    "- Made NengoCore available under the GPLv2 license. (`#1693`_)",
+    "- Removed ``simulator.ProbeDict`` alias; this was previously renamed to",
+    "``simulator.SimulationData``. (`#1649`_)",
+    "- Fixed an issue in which some simulators could not be reset due to signals",
+    "- Added the ``step_order`` attribute to ``nengo.Simulator``, which contains an",
+    "- Added the ``Tanh`` neuron type to simulate hyperbolic tangent neurons. (`#1609`_)"
+   ],
+   "record": {
+    "days_since_latest_release": 552,
+    "first_release_utc": "2015-01-16T05:28:31.282114Z",
+    "largest_wheel_bytes_latest": 542262,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2025-05-29T23:19:50.928759Z",
+    "latest_version": "4.1.0",
+    "license_classifiers": [
+     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+    ],
+    "license_expression": null,
+    "license_field_first_line": "GNU General Public License, version 2",
+    "license_field_length": 37,
+    "n_releases_with_files": 21,
+    "n_runtime_requirements": 1,
+    "n_wheels_latest": 1,
+    "name": "nengo",
+    "project_urls": {
+     "Homepage": "https://www.nengo.ai/nengo"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 1,
+    "requires_python": ">=3.8",
+    "runtime_requirements": [
+     "numpy"
+    ],
+    "sdist_only_latest": false,
+    "summary": "Tools for building and simulating large-scale neural models"
+   },
+   "role": "the simulator nengo-gui drives (K3)"
+  },
+  {
+   "fetch": {
+    "bytes": 40188,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:58+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:58+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__nengo-gui.json",
+    "sha256": "a338c1fa862fdd87e16ea4f96bfd077531412609d9945cfe125ebfd6c1f56ab6",
+    "url": "https://pypi.org/pypi/nengo-gui/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "nengo-gui",
+   "readme_evidence": [
+    "Nengo GUI is an HTML5-based interactive visualizer for",
+    "Nengo GUI is accessed through a web browser",
+    "you must first start the Nengo GUI server.",
+    "import nengo_gui",
+    "nengo_gui.GUI(__file__).start()",
+    "See the ``CONTRIBUTORS.rst`` and ``LICENSE.rst`` files for more information.",
+    "1. Open a terminal window and start the ``nengo`` server.",
+    "``test_whatever_the_test_concerns.py`` in ``nengo_gui/tests``",
+    "See ``nengo_gui/tests/test_example.py`` for examples tests.",
+    "- Made NengoGUI available under the GPLv2 license.",
+    "- Bugfix: Failure when opening browser from script",
+    "- Bugfix: Handle authentication when connecting to multiple servers"
+   ],
+   "record": {
+    "days_since_latest_release": 552,
+    "first_release_utc": "2018-03-23T18:21:16.058517Z",
+    "largest_wheel_bytes_latest": 852094,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2025-05-29T23:37:16.726226Z",
+    "latest_version": "0.6.0",
+    "license_classifiers": [
+     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)"
+    ],
+    "license_expression": null,
+    "license_field_first_line": "GNU General Public License, version 2",
+    "license_field_length": 37,
+    "n_releases_with_files": 21,
+    "n_runtime_requirements": 1,
+    "n_wheels_latest": 1,
+    "name": "nengo-gui",
+    "project_urls": {
+     "Homepage": "https://github.com/nengo/nengo-gui"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 1,
+    "requires_python": null,
+    "runtime_requirements": [
+     "nengo"
+    ],
+    "sdist_only_latest": false,
+    "summary": "Web-based GUI for building and visualizing Nengo models."
+   },
+   "role": "interactive network visualiser (K3 only)"
+  },
+  {
+   "fetch": {
+    "bytes": 15897,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:59+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:58+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__nengolib.json",
+    "sha256": "df81e0b3c0642759bd489d9d3aa587413291ae43972231e183262af23c0cce79",
+    "url": "https://pypi.org/pypi/nengolib/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "nengolib",
+   "readme_evidence": [
+    "- Added ``nengolib.synapses.LegendreDelay`` as an alternative to",
+    "``nengolib.synapses.PadeDelay`` -- it has an equivalent transfer function"
+   ],
+   "record": {
+    "days_since_latest_release": 2641,
+    "first_release_utc": "2017-06-07T22:23:44.302207Z",
+    "largest_wheel_bytes_latest": 117737,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2019-09-10T14:06:00.749948Z",
+    "latest_version": "0.5.2",
+    "license_classifiers": [
+     "License :: Free for non-commercial use"
+    ],
+    "license_expression": null,
+    "license_field_first_line": "Free for non-commercial use (see Nengo license)",
+    "license_field_length": 47,
+    "n_releases_with_files": 6,
+    "n_runtime_requirements": 3,
+    "n_wheels_latest": 1,
+    "name": "nengolib",
+    "project_urls": {
+     "Download": "https://github.com/arvoelke/nengolib/archive/v0.5.2.tar.gz",
+     "Homepage": "https://github.com/arvoelke/nengolib/"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 0,
+    "requires_python": "",
+    "runtime_requirements": [
+     "nengo",
+     "numpy",
+     "scipy"
+    ],
+    "sdist_only_latest": false,
+    "summary": "Tools for robust dynamics in Nengo"
+   },
+   "role": "delay networks / LMU tooling (K3)"
+  },
+  {
+   "fetch": {
+    "bytes": 99789,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:59+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:59+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__graphviz.json",
+    "sha256": "b25abd5686d279ad11a92666f59d52d41b5a853380f1914e4197249db595cea8",
+    "url": "https://pypi.org/pypi/graphviz/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "graphviz",
+   "readme_evidence": [
+    "This package facilitates the creation and rendering of graph descriptions in",
+    "retrieve its DOT source code string. Save the source code to a file and render",
+    "it with the Graphviz installation of your system.",
+    "Use the ``view`` option/method to directly inspect the resulting (PDF, PNG,",
+    "SVG, etc.) file with its default application. Graphs can also be rendered",
+    "Installation",
+    "This package runs under Python 3.9+, use pip_ to install:",
+    "$ pip install graphviz",
+    "To render the generated DOT source code, you also need to install Graphviz_",
+    "`installation procedure for Windows <upstream-windows_>`_).",
+    "Make sure that the directory containing the ``dot`` executable is on your",
+    "(sometimes done by the installer;"
+   ],
+   "record": {
+    "days_since_latest_release": 536,
+    "first_release_utc": "2014-01-12T17:41:47.472560Z",
+    "largest_wheel_bytes_latest": 47300,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2025-06-15T09:35:04.433569Z",
+    "latest_version": "0.21",
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "license_field_first_line": null,
+    "license_field_length": 0,
+    "n_releases_with_files": 59,
+    "n_runtime_requirements": 0,
+    "n_wheels_latest": 1,
+    "name": "graphviz",
+    "project_urls": {
+     "CI": "https://github.com/xflr6/graphviz/actions",
+     "Changelog": "https://graphviz.readthedocs.io/en/latest/changelog.html",
+     "Coverage": "https://codecov.io/gh/xflr6/graphviz",
+     "Documentation": "https://graphviz.readthedocs.io",
+     "Homepage": "https://github.com/xflr6/graphviz",
+     "Issue Tracker": "https://github.com/xflr6/graphviz/issues"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 1,
+    "requires_python": ">=3.9",
+    "runtime_requirements": [],
+    "sdist_only_latest": false,
+    "summary": "Simple Python interface for Graphviz"
+   },
+   "role": "Python writer of DOT that calls the dot binary"
+  },
+  {
+   "fetch": {
+    "bytes": 37882,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:17:59+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:59+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__pydot.json",
+    "sha256": "d01ee8b877e5697218c2b1c18f2a81548d7b111791172a1f32e0a59743216e85",
+    "url": "https://pypi.org/pypi/pydot/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "pydot",
+   "readme_evidence": [
+    "SPDX-FileCopyrightText: 2024 pydot contributors",
+    "# Pydot",
+    "`pydot` is a Python interface to Graphviz and its DOT language. You can use `pydot` to create, read, edit, and visualize graphs.",
+    "- It's made in pure Python, with only one dependency \u2013 pyparsing \u2013 other than Graphviz itself.",
+    "- It's compatible with `networkx`, which can convert its graphs to `pydot`.",
+    "To see what Graphviz is capable of, check the [Graphviz Gallery](https://graphviz.org/gallery/)!",
+    "- Python: The latest version of pydot supports Python 3.9+. It may work with Python 3.6-3.8, but we can't guarantee full support. If you're using one of these older versions, feel free to experiment, but we won't be able",
+    "- [`pyparsing`][pyparsing]: used only for *loading* DOT files, installed automatically during `pydot` installation.",
+    "- GraphViz: used to render graphs in a variety of formats, including PNG, SVG, PDF, and more.",
+    "pip install pydot",
+    "pip install git+https://github.com/pydot/pydot.git",
+    "git clone https://github.com/pydot/pydot"
+   ],
+   "record": {
+    "days_since_latest_release": 533,
+    "first_release_utc": "2008-02-14T22:40:50Z",
+    "largest_wheel_bytes_latest": 37087,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2025-06-17T20:09:55.250122Z",
+    "latest_version": "4.0.1",
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "license_field_first_line": null,
+    "license_field_length": 0,
+    "n_releases_with_files": 19,
+    "n_runtime_requirements": 1,
+    "n_wheels_latest": 1,
+    "name": "pydot",
+    "project_urls": {
+     "Bug Tracker": "https://github.com/pydot/pydot/issues",
+     "Changelog": "https://github.com/pydot/pydot/blob/main/ChangeLog",
+     "Homepage": "https://github.com/pydot/pydot"
+    },
+    "releases_in_last_365_days": 0,
+    "releases_in_last_730_days": 3,
+    "requires_python": ">=3.8",
+    "runtime_requirements": [
+     "pyparsing"
+    ],
+    "sdist_only_latest": false,
+    "summary": "Python interface to Graphviz's Dot"
+   },
+   "role": "Python DOT writer / parser"
+  },
+  {
+   "fetch": {
+    "bytes": 2499685,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:18:01+00:00",
+    "fetched_utc_start": "2026-12-03T14:17:59+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/pypi__matplotlib.json",
+    "sha256": "6eb1ddeb8f868a44ee9017e2228f2adbf86c55080b43279f38b4b1ffde79891a",
+    "url": "https://pypi.org/pypi/matplotlib/json"
+   },
+   "index": "PyPI JSON API",
+   "package": "matplotlib",
+   "readme_evidence": [
+    "Matplotlib is a comprehensive library for creating static, animated, and",
+    "interactive visualizations in Python.",
+    "Matplotlib produces publication-quality figures in a variety of hardcopy",
+    "formats and interactive environments across platforms. Matplotlib can be",
+    "If Matplotlib contributes to a project that leads to publication, please"
+   ],
+   "record": {
+    "days_since_latest_release": 82,
+    "first_release_utc": "2006-01-09T14:02:01Z",
+    "largest_wheel_bytes_latest": 10964946,
+    "latest_files_all_yanked": false,
+    "latest_release_utc": "2026-09-11T19:02:59.277416Z",
+    "latest_version": "3.11.2",
+    "license_classifiers": [
+     "License :: OSI Approved :: Python Software Foundation License"
+    ],
+    "license_expression": null,
+    "license_field_first_line": "License agreement for matplotlib versions 1.3.0 and later",
+    "license_field_length": 74656,
+    "n_releases_with_files": 115,
+    "n_runtime_requirements": 9,
+    "n_wheels_latest": 52,
+    "name": "matplotlib",
+    "project_urls": {
+     "Bug Tracker": "https://github.com/matplotlib/matplotlib/issues",
+     "Documentation": "https://matplotlib.org",
+     "Donate": "https://numfocus.org/donate-to-matplotlib",
+     "Download": "https://matplotlib.org/stable/install/index.html",
+     "Forum": "https://discourse.matplotlib.org/",
+     "Homepage": "https://matplotlib.org",
+     "Source Code": "https://github.com/matplotlib/matplotlib"
+    },
+    "releases_in_last_365_days": 7,
+    "releases_in_last_730_days": 14,
+    "requires_python": ">=3.11",
+    "runtime_requirements": [
+     "contourpy",
+     "cycler",
+     "fonttools",
+     "kiwisolver",
+     "numpy",
+     "packaging",
+     "pillow",
+     "pyparsing",
+     "python-dateutil"
+    ],
+    "sdist_only_latest": false,
+    "summary": "Python plotting package"
+   },
+   "role": "static plots of the dynamics"
+  },
+  {
+   "fetch": {
+    "bytes": 251403,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:18:01+00:00",
+    "fetched_utc_start": "2026-12-03T14:18:01+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/npm__mermaid-js__mermaid-cli.json",
+    "sha256": "4cf406c306e272e86e538eab0d4997dfc0840cb3335948bac2e9ed3ee6b9c21c",
+    "url": "https://registry.npmjs.org/@mermaid-js%2Fmermaid-cli"
+   },
+   "index": "npm registry",
+   "package": "@mermaid-js/mermaid-cli",
+   "record": {
+    "days_since_latest_release": 31,
+    "dependencies": [
+     "@fontsource-variable/recursive",
+     "@fontsource/open-sans",
+     "@fortawesome/fontawesome-free",
+     "@mermaid-js/mermaid-zenuml",
+     "chalk",
+     "commander",
+     "import-meta-resolve",
+     "katex",
+     "mermaid",
+     "p-limit"
+    ],
+    "description": "Command-line interface for mermaid",
+    "engines": {
+     "node": ">=22.13.0"
+    },
+    "latest_release_utc": "2026-11-02T13:27:29.227Z",
+    "latest_version": "12.2.0",
+    "license": "MIT",
+    "n_dependencies": 10,
+    "name": "@mermaid-js/mermaid-cli",
+    "peer_dependencies": {
+     "puppeteer": "^25.0.0"
+    }
+   },
+   "role": "renders Mermaid text to PNG / SVG / PDF (Node, headless Chromium)"
+  },
+  {
+   "fetch": {
+    "bytes": 99204,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:18:02+00:00",
+    "fetched_utc_start": "2026-12-03T14:18:01+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/gitlab__graphviz__releases.json",
+    "sha256": "b386b862394cb4512f4acf041b95b8a521979130c8f1f36ed66a58658cf37b3b",
+    "url": "https://gitlab.com/api/v4/projects/graphviz%2Fgraphviz/releases?per_page=5"
+   },
+   "fetch_project": {
+    "bytes": 1099,
+    "curl_returncode": 0,
+    "curl_stderr": "",
+    "fetched_utc_end": "2026-12-03T14:18:02+00:00",
+    "fetched_utc_start": "2026-12-03T14:18:02+00:00",
+    "http_code": "200",
+    "ok": true,
+    "raw_copy": "tmp/reeval/l3/index/gitlab__graphviz__project.json",
+    "sha256": "3d64666f67edf3790807414675697c190a7a05f6d7ae438e8e915b250faf447a",
+    "url": "https://gitlab.com/api/v4/projects/graphviz%2Fgraphviz?license=true"
+   },
+   "host_binary": "dot - graphviz version 14.1.2 (0)",
+   "index": "GitLab API",
+   "package": "graphviz/graphviz",
+   "record": {
+    "last_activity_at": "2026-12-03T13:45:19.185Z",
+    "latest_releases": [
+     {
+      "released_at": "2026-11-21T05:11:33.130Z",
+      "tag_name": "16.1.2"
+     },
+     {
+      "released_at": "2026-11-08T20:49:05.602Z",
+      "tag_name": "16.1.1"
+     },
+     {
+      "released_at": "2026-09-04T14:43:25.618Z",
+      "tag_name": "16.1.0"
+     },
+     {
+      "released_at": "2026-08-14T13:07:00.203Z",
+      "tag_name": "16.0.0"
+     },
+     {
+      "released_at": "2026-08-05T12:23:04.168Z",
+      "tag_name": "15.1.1"
+     }
+    ],
+    "license": "Eclipse Public License 2.0"
+   },
+   "role": "the Graphviz toolkit (the dot binary)"
+  }
+ ],
+ "usage": {
+  "cpu_seconds": 0.544,
+  "cpu_system_seconds": 0.095,
+  "cpu_user_seconds": 0.449,
+  "maxrss_kb": 76872,
+  "wall_seconds": 6.803
+ },
+ "user_agent": "pkg-index-reader/1.0",
+ "what": "package-index re-read for the L3 tool survey (plan Part 8): each tool's latest version, its release date, licence fields, runtime requirements and README evidence, as the index served them at the recorded UTC times"
+}

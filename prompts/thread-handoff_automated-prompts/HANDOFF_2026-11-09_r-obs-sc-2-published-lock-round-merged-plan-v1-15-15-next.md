@@ -32,7 +32,7 @@ Write plan v1.15.15 of `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-
 
 ## Remaining work, in order
 
-1. **Plan v1.15.15**: an ad-hoc writer modelled on `util/ad-hoc/2026-11-07_consolidated_plan_v1_15_14_juniper_ml_0_11_4_published.py` (anchor edits, idempotent, `--check`, no new line over 512 characters). Record:
+1. **Plan v1.15.15**: an ad-hoc writer modeled on `util/ad-hoc/2026-11-07_consolidated_plan_v1_15_14_juniper_ml_0_11_4_published.py` (anchor edits, idempotent, `--check`, no new line over 512 characters). Record:
    - P3-07 (ml#2523), the carry (ml#2524), the proposals (ml#2525, ml#2526) and the cuts.
    - Both gates' approval and publish times (above, the deployment-status times), and rounds 2 and 3's findings (from the 11-08 handoff).
    - The 00:24:20Z ruling, and the four lock PRs with their before/after.
@@ -65,7 +65,7 @@ Write plan v1.15.15 of `notes/JUNIPER_2026-10-04_JUNIPER-ECOSYSTEM_CONSOLIDATED-
 - **The CLAUDE.md injection fires on a plain `sed`/`cat` too**, not only on Read: reading cascor's `ci.yml` under `tmp/lr2/src/` pulled in its whole `AGENTS.md`. Use a script that prints only what you need.
 - **`safe_merge.py` can exit 0 without a `MERGED` line**: its armed auto-merge net merged recurrence#233 while it was re-syncing, so its own update-branch call got a 422. Read the PR's `state` yourself.
 - The sandbox refuses `for` loops and heredocs that mention `git`, `$VAR`-built `sed`/`python` programs, and complex pipelines. Write a script in `util/ad-hoc/`.
-- `grep` is ugrep and honours `.gitignore`, so a recursive grep skips `tmp/`; use `command grep`. Never type `\uXXXX` escapes through Write/Edit; build them with `chr()`.
+- `grep` is ugrep and honors `.gitignore`, so a recursive grep skips `tmp/`; use `command grep`. Never type `\uXXXX` escapes through Write/Edit; build them with `chr()`.
 - A whole-file upload from a stale tree reverts what merged since: re-resolve `main` against the tree's `.sha` just before `open_signed_pr.py`, then check the PR's files and its `+/-` counts.
 
 ## Verification commands

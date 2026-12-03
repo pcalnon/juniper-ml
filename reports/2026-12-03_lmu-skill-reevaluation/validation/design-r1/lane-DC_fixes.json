@@ -1,0 +1,207 @@
+[
+ {
+  "id": "DC-1",
+  "old": "measurements are consistent with five explanations, which are not mutually exclusive.",
+  "new": "measurements are consistent with six explanations (E0 to E5), which are not mutually exclusive."
+ },
+ {
+  "id": "DC-1",
+  "old": "| E1 | **Implementation defect**: the memory's mathematics, discretisation, numerics or drive timing are wrong |",
+  "new": "| E0 | **Data defect**: the datasets' columns or target are not what they claim (corporate actions, zero-filled fundamentals, vendor gaps, look-ahead), so measurements on them are confounded | a column or target that disagrees with its definition or source (for example `market_cap` stepping by the split factor at the first filing after a split; zero-filled share counts) | every audited column and the target consistent with definition and source (LD) | LD |\n| E1 | **Implementation defect**: the memory's mathematics, discretisation, numerics or drive timing are wrong |"
+ },
+ {
+  "id": "DC-1",
+  "old": "**Goals.**\n\n- G1. Establish whether juniper-recurrence's",
+  "new": "**Goals.**\n\n- G0. Establish whether the study's datasets are what their columns and target claim, and list every defect with\n  the study conclusions it touches (LD).\n- G1. Establish whether juniper-recurrence's"
+ },
+ {
+  "id": "DC-1",
+  "old": "- G6. Assign each of E1 to E5 a verdict with evidence",
+  "new": "- G6. Assign each of E0 to E5 a verdict with evidence"
+ },
+ {
+  "id": "DC-1",
+  "old": "of E1 to E5 a verdict of supported, refuted or undetermined",
+  "new": "of E0 to E5 a verdict of supported, refuted or undetermined"
+ },
+ {
+  "id": "DC-1",
+  "old": "The Overtoad's six lines, numbered as given (Appendix A), plus the synthesis that answers Part 1.2.",
+  "new": "The Overtoad's six lines, numbered as given (Appendix A), plus LD, a dataset audit this design adds because none of the\nsix inspects the data every measurement rests on (design review round 1, DC-1), and the synthesis that answers Part 1.2."
+ },
+ {
+  "id": "DC-1",
+  "old": "| L0 | Is the code the paper's LMU, clause by clause? |",
+  "new": "| LD | Are the study's datasets what their columns and target claim? | an audit note, an executable check script over the archived NPZs and cache, its outputs, an issue per defect | full: per-dataset checks LD1 to LD8 (Part 4A) | HIGH |\n| L0 | Is the code the paper's LMU, clause by clause? |"
+ },
+ {
+  "id": "DC-1",
+  "old": "Phase 1  L0 audit          L1 literature          L3 visualisation          (L4 environment build)",
+  "new": "Phase 1  LD data audit    L0 audit          L1 literature          L3 visualisation          (L4 environment build)"
+ },
+ {
+  "id": "DC-1",
+  "old": "- L0, L1 and L3 have no inputs from other lines and start together.",
+  "new": "- LD, L0, L1 and L3 have no inputs from other lines and start together. LD gates every measurement on the study's\n  datasets: L4's C3 and C5 and L5's tier 3 run only on datasets LD has passed, or with LD's defects corrected or\n  excluded and stated."
+ },
+ {
+  "id": "DC-1",
+  "old": "## 5. L0 -- Implementation audit against the seminal paper",
+  "new": "## 4A. LD -- Dataset audit (added by design review round 1, DC-1)\n\n**Question.** Are the study's datasets what their columns and target claim, and which of the study's conclusions does any\ndefect touch?\n\n**Why.** Every measurement of the study, and L4's C3 and C5 and L5's tier 3, ran or will run on these datasets, and none of\nthe six lines inspects them. Round 1 found, in the archived NPZs: `total_shares` and `market_cap` stepping by the split\nfactor at the first SEC filing after each split (AAPL x3.976 on 2020-10-30; NVDA x4.013 and x9.972; AMZN x20.0; GOOGL\nx19.85; NEE x4.0), because `market_cap = close * total_shares` multiplies a retroactively split-adjusted close by an\nas-filed share count (juniper-data `generator.py` line 1026); GOOGL's share count and market cap zero-filled for every\nwindow ending before 2016-02-11 in the six megacap5 2015-2022 datasets (`fundamentals_fill: zero`); and the study's\nunexplained C.3 mechanism 3 (fold 2 of AAPL 2017-2024 at look-back 64: a `total_shares` column at |z| 823) lying where\nAAPL's step enters that fold's eval block.\n\n**Sources.** The archived NPZs and equities cache (the study's binary archive, read in memory or extracted under `tmp/`,\nevery member's sha256 checked against `binaries_manifest.json`); each dataset's metadata (`data_quality`); juniper-data's\ngenerator at the version that minted them (0.17.1, the study's B.6), read, never changed.\n\n**Checks** (`util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py`; outputs under `reports/2026-12-03_lmu-skill-reevaluation/ld/`):\n\n| Check | What it tests | Pass |\n| --- | --- | --- |\n| LD1 | prices against fundamentals at every `split_ratio` != 0 date and at every row-to-row change of a fundamental by more than a factor of 1.5 | no step that a corporate action explains |\n| LD2 | zero, placeholder or forward-filled fundamentals, per ticker and date range | none, or each listed with its rows |\n| LD3 | each dataset's `data_quality` flags (`actions_present`, `shares_quality`) and its meta checksum against the registry | present and complete |\n| LD4 | the target recomputed from the cache CSVs (the log next-day close ratio: a price return, since `close` is not dividend-adjusted), its alignment with the window end, the ex-dividend days | equal to rounding; the price-return choice stated |\n| LD5 | the calendar: missing or duplicated sessions, the `dt` and `target_dt` distributions, holidays | every gap explained |\n| LD6 | point-in-time: `days_since_report` >= 0, the 52-week columns' warm-up (rolling `min_periods=1`), constant columns (`cost_basis`) | no future information in any row |\n| LD7 | levels that encode later corporate actions (a retroactively adjusted close, compared across the tickers of a pool) | listed, with the columns they reach |\n| LD8 | the universe's construction: how the tickers were chosen, and with what hindsight | stated |\n\n**Deliverable.** `notes/JUNIPER_<date>_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md`: each check's result per dataset;\neach defect with a juniper-data issue, reported to the adjacent arc first (R4 owns juniper-data's feature sets, Part 4.3);\nand the study conclusions each defect touches (at least C.3 mechanism 3, H3 and every raw-input row).\n\n**Result review (HIGH; two lanes).** (1) an independent implementation of LD1 to LD6 from the archive alone, diffed\nagainst the audit's; (2) attack every \"no defect\" verdict, defaulting to \"not shown\".\n\n---\n\n## 5. L0 -- Implementation audit against the seminal paper"
+ },
+ {
+  "id": "DC-1",
+  "old": "**Method.** An explanation ledger: E1 to E5, each with its verdict",
+  "new": "**Method.** An explanation ledger: E0 to E5, each with its verdict"
+ },
+ {
+  "id": "DC-2",
+  "old": "computing, irregular-sampling models, standard econometric baselines) are in scope for L1 and, as baselines, for L5.",
+  "new": "computing, irregular-sampling models, standard econometric baselines, general-purpose learners) are in scope for L1\n  and, as baselines, for L5 (T3.2, T3.4); the reframed targets are measured on the study's own arrays (T3.5), not only\n  read about."
+ },
+ {
+  "id": "DC-2",
+  "old": "**Method.** In process only (Part 4.3), through the study harness's building blocks",
+  "new": "**Tier 3b -- a model-agnostic ceiling and the reframed targets (the study's datasets, in process; added by design review\nround 1, DC-2).**\n\n| Id | Benchmark | Known outcome | Bears on |\n| --- | --- | --- | --- |\n| T3.4 | the study's folds and criterion on the return target: a ridge autoregression on lagged returns including the window's last day; a linear model and gradient-boosted trees on a standard engineered set (lagged returns 1 to 20, realised high-low range, volume change, distance to the 52-week high, day of week), every hyperparameter tuned inside the training folds only | no published value for this setting (L1, RQ8); read relatively: if no learner beats the train mean, E5 and E4 gain and E2 and E3 lose; if one does, E2 or E3 gains by its margin over the LMU | E2, E3, E5 |\n| T3.5 | the reframed targets from the existing arrays: per-date cross-sectionally demeaned returns on the five-ticker pools; 5- and 22-day forward returns (summed daily targets, folds embargoed by the horizon); the return's sign | each against T1.2's detection floor at its own sample size, so a null is read against what it could have detected | E5, E4 |\n\n**Method.** In process only (Part 4.3), through the study harness's building blocks"
+ },
+ {
+  "id": "DC-3",
+  "old": "  holiday gaps.",
+  "new": "  holiday gaps; and the finance literature's clock, trading time against calendar time (French and Roll 1986: return\n  variance accrues mainly while exchanges are open), which bears on J8."
+ },
+ {
+  "id": "DC-3",
+  "old": "  and their documented strengths and failure modes.",
+  "new": "  and their documented strengths and failure modes; for the readout, random-feature and kernel ridge return\n  prediction (Kelly, Malamud and Zhou 2024) and Nagel's 2025 account of what such a forecaster computes when features\n  outnumber training rows, the regime of the study's fold 0.\n- RQ8. Other approaches to this problem space beyond sequence models: penalised linear models and tree ensembles on\n  standard predictor sets (Gu, Kelly and Xiu 2020), simple linear baselines against complex forecasters (Zeng et al.\n  2023), pretrained time-series foundation models (Chronos, TimesFM), and forecasting-competition evidence on financial\n  targets (M6): reported out-of-sample results, their settings, and the evaluation pitfalls in each.\n- RQ9. How much published return predictability survives: out-of-sample and post-publication decay (McLean and Pontiff\n  2016), multiple-testing thresholds (Harvey, Liu and Zhu 2016), and the defects common in machine-learning\n  stock-prediction papers (look-ahead, survivorship, tuning on the test period, costs ignored): the screen a source\n  passes before it can support or refute E5."
+ },
+ {
+  "id": "DC-4",
+  "old": "Empirical finance and forecasting sources are found by the search, not\nassumed.",
+  "new": "Empirical finance and forecasting sources are found by the search, from\nverified roots that are entry points for snowballing, not assumed conclusions (each is re-verified under the claim\ndiscipline before it is cited): Welch and Goyal (RFS 21:1455-1508, 10.1093/rfs/hhm014) and its 2022 update (SSRN\n10.2139/ssrn.3929119); Campbell and Thompson (10.1093/rfs/hhm055); Rapach, Strauss and Zhou (RFS 23:821-862,\n10.1093/rfs/hhp063); Gu, Kelly and Xiu (RFS 33:2223-2273, 10.1093/rfs/hhaa009); Kelly, Malamud and Zhou (JF 79:459-503,\n10.1111/jofi.13298) and Nagel (NBER w34104, 2025); McLean and Pontiff (JF 71:5-32, 10.1111/jofi.12365); Harvey, Liu and\nZhu (RFS 29:5-68, 10.1093/rfs/hhv059); Hansen and Lunde (10.1002/jae.800); Corsi (10.1093/jjfinec/nbp001); Patton\n(J. Econometrics 160:246-256, 10.1016/j.jeconom.2010.03.034); Clark and West (J. Econometrics 138:291-311,\n10.1016/j.jeconom.2006.05.023); French and Roll (JFE 17(1):5-26); Jegadeesh (JF 45:881-898,\n10.1111/j.1540-6261.1990.tb05110.x); Lehmann (QJE 105(1), 10.2307/2937816); the M6 competition (IJF,\n10.1016/j.ijforecast.2024.11.002; arXiv 2310.13357); Zeng et al. (arXiv 2205.13504); Chronos (arXiv 2403.07815);\nTimesFM (arXiv 2310.10688); and, for RQ2, S4 (arXiv 2111.00396)."
+ },
+ {
+  "id": "DC-4",
+  "old": "Backward and forward snowballing from the LMU paper and the parallel-LMU paper.",
+  "new": "The engines also include the indexes where the finance and econometrics\nliterature lives (NBER, SSRN, RePEc/EconPapers) and Crossref or OpenAlex for metadata. Backward and forward snowballing\nfrom the LMU paper, the parallel-LMU paper and every root above, by Wohlin's procedure (10.1145/2601248.2601268), until\ntwo rounds add no eligible source (the stopping rule). Eligibility is fixed before searching: the setting (asset class,\nhorizon, universe, period), the evidence types admitted, and a methodological screen (look-ahead, survivorship, tuning on\nthe test period, costs ignored, the number of trials) that a source reporting return or volatility skill passes before\nits result can support or refute E5. The evidence matrix gains a setting-distance column, so a monthly or index-level\nresult is never carried to the daily single-stock setting unmarked. The log reports its counts in the PRISMA 2020 form\n(10.1136/bmj.n71)."
+ },
+ {
+  "id": "DC-5",
+  "old": "- A source enters the bibliography only after it has been fetched; the entry records its locator (arXiv id or DOI) and",
+  "new": "- A source enters the bibliography only after it has been fetched RAW: its bytes through curl or an API (arXiv,\n  Crossref, the publisher), never through a tool that returns a model's answer about the page (WebFetch, a search\n  engine's summary), which are for discovery only. The bytes' sha256 and a text extraction are kept under the\n  worktree's `tmp/` (not committed), and every claim carries a verbatim excerpt of at most 50 words. A script resolves\n  every arXiv id and DOI through the arXiv and Crossref APIs and fails on any mismatch of title, first author or year\n  (an exact match on the identifier, not the top hit of a title search), and fails when an excerpt does not occur in\n  its source's extraction (whitespace-normalised). The entry records its locator (arXiv id or DOI) and"
+ },
+ {
+  "id": "DC-5",
+  "old": "**Result review (MEDIUM-HIGH; two lanes).** (1) re-fetch every source carrying a numeric claim and a random third of",
+  "new": "**Result review (MEDIUM-HIGH; two lanes).** (1) re-fetch RAW, from its identifier alone and without the author's\nstored text, every source behind a numeric claim or a claim that S or L5 relies on, compare the excerpts, and a random\nthird of"
+ },
+ {
+  "id": "DC-5",
+  "old": "| A fabricated or misread citation in L1 or L2 | fetch-before-cite; the UNVERIFIED mark; a re-fetch lane |",
+  "new": "| A fabricated or misread citation in L1 or L2 | raw fetch-before-cite with sha256 and verbatim excerpts; a script that resolves every identifier exactly and finds every excerpt in its source; the UNVERIFIED mark; an independent raw re-fetch lane for every claim S or L5 relies on |"
+ },
+ {
+  "id": "DC-6",
+  "old": "A practice that would change a study verdict is recomputed from the study's\nevidence where the evidence allows (for example a nested-model test on the stored predictions), and that recomputation\nis a measurement, duplicated per Part 4.4.",
+  "new": "A practice that could change a study verdict is recomputed. The study stored\nno per-row predictions and no per-date losses (its records hold fold r2 and pooled summaries only), so a recomputation\n(a nested-model test such as Clark and West's, a model confidence set, the probability of backtest overfitting, an\neconomic metric) re-runs the study harness on the archived NPZs, first reproducing the stored fold r2 of every cell it\ntouches bit for bit. That recomputation is a measurement, duplicated per Part 4.4."
+ },
+ {
+  "id": "DC-6",
+  "old": "**Result review (MEDIUM; two lanes).** (1) re-derive each gap verdict from the study note and the code independently;",
+  "new": "**Result review (MEDIUM, three lanes; the third at HIGH rigor).** (1) re-derive each gap verdict from the study note and\nthe code independently;"
+ },
+ {
+  "id": "DC-6",
+  "old": "(2) attack each practice's standing (established, or one author's preference?) and its applicability to daily\nlarge-capitalisation data.",
+  "new": "(2) attack each practice's standing (established, or one author's preference?) and its applicability to daily\nlarge-capitalisation data; (3) re-run every recomputation from the archive in a clean shell, check the bit-exact\nreproduction of the stored fold r2 first, and compare the recomputed statistic."
+ },
+ {
+  "id": "DC-7",
+  "old": "| D1 Data and representation | stationarity, returns against levels, per-asset scaling, corporate actions, look-ahead and point-in-time data, survivorship |",
+  "new": "| D1 Data and representation | stationarity, returns against levels, per-asset scaling, corporate actions and the consistency of prices with fundamentals across them, price against total return, look-ahead and point-in-time data, survivorship, the clock (trading against calendar time), the predictor set |"
+ },
+ {
+  "id": "DC-7",
+  "old": "| D4 Metrics and tests | out-of-sample R2 against the historical mean, tests for nested models, Diebold-Mariano with its lag choice, model confidence sets, economic metrics |",
+  "new": "| D4 Metrics and tests | out-of-sample R2 against the historical mean, tests for nested models, Diebold-Mariano with its lag choice, model confidence sets, loss functions robust to an imperfect volatility proxy (Patton 2011), economic metrics (contested as a verdict on return forecasts: Kelly, Malamud and Zhou 2024 against Nagel 2025) |"
+ },
+ {
+  "id": "DC-7",
+  "old": "| D5 Multiple testing and selection | counting trials, data-snooping corrections, the probability of backtest overfitting |",
+  "new": "| D5 Multiple testing, selection and power | counting trials, data-snooping corrections, the probability of backtest overfitting, power and the minimum detectable effect, publication bias and post-publication decay of published predictors |"
+ },
+ {
+  "id": "DC-7",
+  "old": "| D6 Baselines | random walk, historical mean, autoregressions, standard volatility models, a linear model on the same features, rolling means |",
+  "new": "| D6 Baselines | random walk, historical mean, autoregressions, standard volatility models, a linear model on the same features, a non-linear learner (gradient-boosted trees) on the same features, rolling means, forecast combination and shrinkage toward the prevailing mean |"
+ },
+ {
+  "id": "DC-8",
+  "old": "| Q5 | May the synthesis recommend changing the study's skill criterion (its A.6)? | recommend only; the Overtoad rules |",
+  "new": "| Q5 | May the synthesis recommend changing the study's skill criterion (its A.6)? | recommend only; the Overtoad rules |\n| Q6 | What is the \"required\" skill of the Overtoad's prompt: which target, horizon, metric (statistical or economic) and threshold, for which use (a research claim, a risk forecast, a trading decision)? | S reports, for each reframing, the plausible effect size, the detection floor and both the statistical and the economic reading, and leaves the threshold to the Overtoad |"
+ },
+ {
+  "id": "DC-8",
+  "old": "- fix the representation at the source (its H.2 R4, now in the adjacent arc);",
+  "new": "- fix the representation at the source (its H.2 R4, now in the adjacent arc);\n- judge skill by what it is for: \"required\" is undefined (Part 13, Q6); harcot's purpose is results \"actionable to the\n  extent practicable\", and a forecast's economic value can disagree with its R2 in either direction (Kelly, Malamud and\n  Zhou 2024 against Nagel 2025; the M6 competition), so L1 and L2 assess both readings and S states which one each\n  verdict uses;"
+ },
+ {
+  "id": "DC-9",
+  "old": "| E3 | **Representation**: raw price levels, their scale, the time units or the exclusion of the window's last observation hide what signal exists |",
+  "new": "| E3 | **Representation and information set**: raw price levels, their scale, the time units, the exclusion of the window's last observation, or the information set itself (only the ticker's own price, volume and filing columns: no market, sector, cross-asset or calendar input) hide what signal exists |"
+ },
+ {
+  "id": "DC-10",
+  "old": "| V1 | the architecture: F features, F parallel memories of order d, the concatenation, the side channel, the readout, generated from `describe_topology()` |",
+  "new": "| V1 | the architecture: F features, F parallel memories of order d, the concatenation, the side channel, the readout, built from an instrumented forward pass that records each array's shape and checked against `describe_topology()` (`model.py` lines 256 to 281: three nodes and `d`, `theta`, `time_unit`, `n_features` and the readout kind only -- no per-feature memories, no concatenation, no side channel) |"
+ },
+ {
+  "id": "DC-10",
+  "old": "| V2 | the shifted Legendre basis and the delay-decoding kernels; for d = 12 it must reproduce the paper's Figure 1 |",
+  "new": "| V2 | the shifted Legendre basis of equation (3) (the paper's Figure 1, d = 12, shows only this basis, so matching it checks the plot, not the model) and, from the model's own discretised (A, B), the memory's response to an impulse decoded through equation (3) at several theta', compared numerically with the ideal delay (shared with N6) |"
+ },
+ {
+  "id": "DC-10",
+  "old": "| V6 | the readout's weights as a feature by Legendre-order heatmap for the study's selected configurations |",
+  "new": "| V6 | for linear readouts, the weights as a feature by Legendre-order heatmap; for RFF readouts (carried rows (a) to (c): `readouts.py` lines 335 to 407 fit the weights on 256 random features, not on memory columns), the mean absolute gradient of the prediction with respect to each standardised memory column over the eval rows |"
+ },
+ {
+  "id": "DC-11",
+  "old": "coverage (graph-tracing\ntools see only the torch readout)",
+  "new": "coverage (graph-tracing\ntools see only the optional torch MLP readout, which no study grid used, so nothing of any configuration the study ran;\nKeras `plot_model` draws keras-lmu's LMU layer as one node, since `expand_nested` expands only nested Functional models;\nNetron opens the serializer's `.npz` as arrays, not as a graph)"
+ },
+ {
+  "id": "DC-11",
+  "old": "L3 is exploratory\ntooling with no inference riding on it.",
+  "new": "L3 is exploratory\ntooling; the two figures that carry an inference (V4, shared with L0's N7, and V7, which T3.2's E3 argument uses) are\ndrawn from L0's and L5's outputs rather than recomputed; and LD, a measurement of the data, is specified to the check\nlike L0."
+ },
+ {
+  "id": "DC-12",
+  "old": "cascade-expressivity papers; the time-series introduction);",
+  "new": "cascade-expressivity papers; the time-series introduction; Stanley and Miikkulainen's NEAT paper; McGowan's 2010\nlaw-review iBrief on high-frequency trading, the set's only finance document -- each of the set's 14 PDFs gets a\ndisposition, in scope or out, with the reason);"
+ },
+ {
+  "id": "DC-13",
+  "old": "| T2.1 | Mackey-Glass in the paper's setup (section 3.3: time constant 17, 15 steps ahead) | NRMSE: LMU 0.054, LSTM 0.079, hybrid 0.050; the identity predictor about 1.623 and the zero predictor 1 (the paper's Table 2) | E2 |",
+  "new": "| T2.1 | Mackey-Glass in the paper's setup (section 3.3: time constant 17, 15 steps ahead), and the parallel-LMU paper's frozen-memory single layer (d = 40, theta = 50; arXiv 2102.11417, section 4.2), the published configuration nearest Juniper's | NRMSE: LMU 0.054, LSTM 0.079, hybrid 0.050; the identity predictor about 1.623 and the zero predictor 1 (the paper's Table 2); the authors' 2021 paper reports LSTM 0.059, LMU 0.049, hybrid 0.045 for the same architectures and 0.044 for the frozen-memory layer (its Table 3): the known outcome is that range, not one number | E2 |"
+ },
+ {
+  "id": "DC-14",
+  "old": "| T3.3 | short-term reversal in the cross-section of the study's universes | the published sign and size, set against T1.2's detection floor | E5, E4 |",
+  "new": "| T3.3 | short-term reversal: the lag-1 autocorrelation of each ticker's daily return, and the cross-sectional reversal on the five-ticker pools (AAPL alone has no cross-section) | the published sign; the published size comes from monthly or weekly decile portfolios over the whole market (Jegadeesh 1990; Lehmann 1990), not a five-stock daily cross-section, so it is stated as a setting-mismatched bound; set against T1.2's detection floor | E5, E4 |"
+ },
+ {
+  "id": "DC-15",
+  "old": "development, 8 of 8 confirmation and 9 of 12 held-out datasets (its F.1, G.2, G.4), but the LMU is",
+  "new": "development, 8 of 8 confirmation and 9 of 12 held-out datasets (its F.1, G.2, G.4) at the harness's Newey-West lag (7;\n  4 on the held-out partitions); at lag 15 it holds on 9 of 12 development datasets and, of the confirmation sets, only\n  on C3's four, which fails its A.6 two-of-C1-to-C3 rule (its F.1, G.2); and the LMU is"
+ },
+ {
+  "id": "DC-16",
+  "old": "`tmp/reeval-design-r<N>-<lane>/`",
+  "new": "`tmp/reeval-design-r<N>/lane-<lane>/`"
+ },
+ {
+  "id": "DC-17",
+  "old": "The study's own conclusions (its I.3) already point at four reframings, which this arc treats as hypotheses to",
+  "new": "The study's own conclusions (its I.3 and H.2) point at the first three reframings below; the others are this design's.\nThe arc treats them all as hypotheses to"
+ }
+]

@@ -30,7 +30,7 @@ Make the smallest correct change set that satisfies the task above, verified aga
 ## Key Deliverables & Requirements
 
 - The change set, landed as a **pull request** (never a direct merge), with a description of what changed and why.
-- {{!ACCEPTANCE: the measurable acceptance criteria -- the exact tests/lint that must pass, the files written, or an observable behaviour with an expected value; avoid adjective-only criteria like "works correctly".}}
+- {{!ACCEPTANCE: the measurable acceptance criteria -- the exact tests/lint that must pass, the files written, or an observable behavior with an expected value; avoid adjective-only criteria like "works correctly".}}
 
 ## Constraints
 

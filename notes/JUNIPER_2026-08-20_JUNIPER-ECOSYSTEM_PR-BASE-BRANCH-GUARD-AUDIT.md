@@ -706,7 +706,7 @@ empirically; the payload semantics are documented in the `github.event` definiti
 ```bash
 gh api graphql -f query='{repository(owner:"pcalnon",name:"juniper-cascor"){pullRequest(number:441){timelineItems(first:40,itemTypes:[BASE_REF_CHANGED_EVENT]){totalCount nodes{__typename}}}}}' \
   --jq '.data.repository.pullRequest.timelineItems | {totalCount, types: [.nodes[].__typename] | group_by(.) | map({t:.[0], n:length})}'
-# {"totalCount":37,"types":[]}       <- filter honoured on nodes; totalCount is unfiltered
+# {"totalCount":37,"types":[]}       <- filter honored on nodes; totalCount is unfiltered
 ```
 
 **What this reveals instead**: this fleet **does not retarget in place**. Its practice is close-and-reopen

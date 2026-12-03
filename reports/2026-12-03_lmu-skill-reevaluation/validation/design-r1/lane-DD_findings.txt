@@ -1,0 +1,360 @@
+LANE D-D -- design review round 1 -- factual re-probe, collisions, feasibility, consistency
+Frozen plan: tmp/reeval-design-r1/plan_v0_1_frozen.md sha256 a9efc7e58cd81f212dd00b132fa394ac6043a7436bbfffe9ebf62d1c27ca0fc4 (verified)
+Checked 2026-12-03T04:40Z onward against: the worktree, juniper-recurrence main f8536a1f (files + gh api), tag
+juniper-recurrence-model-v0.6.0 (gh api), JuniperCascor1's installed packages, the adjacent worktree (ls/find/cat only),
+the paper's extracted text, PyPI and GitHub (GET only).
+
+STATEMENT TABLE: 152 statements -- CONFIRMED 121, WRONG 29, UNVERIFIABLE 2
+(WRONG includes partly wrong, stale, incomplete and internally inconsistent; each names its finding.)
+
+   # | plan loc  | verdict      | statement || source checked || evidence
+----------------------------------------------------------------------------------------------------------------------
+   1 | hdr       | CONFIRMED    | predecessor note path exists || ls || notes/JUNIPER_2026-12-01_...SKILL-STUDY.md present
+   2 | hdr       | CONFIRMED    | juniper-ml#2751 merged 2026-12-02 || gh api pulls/2751 || merged_at 2026-12-02T14:28:52Z, squash 8213b72d
+   3 | hdr       | CONFIRMED    | handoff 1 path exists || ls || ...round1-corrections-and-landing.md present
+   4 | hdr       | CONFIRMED    | handoff 2 path exists || ls || ...lmu-followups-r1-r5-...md present
+   5 | hdr       | WRONG        | both handoffs are 'its' (the study's) handoffs || handoff 2 header lines 3-9 || handoff 2 opens the follow-ups arc (session e7ac04f4) after the study closed; DD-25 (NIT)
+   6 | hdr       | CONFIRMED    | adjacent session 89d7dff2 in worktree enchanted-jingling-mccarthy || ~/.claude/projects/<that worktree>/ || 89d7dff2-cb71-4bea-8c40-21a662b0159a.jsonl is that worktree's transcript
+   7 | hdr       | CONFIRMED    | adjacent session on R5 as of 2026-12-03 04:28Z || file mtimes in that worktree (host is UTC-6) || R5 files (experiment_stack.bash, both tests, tmp/r5/round2/) edited 04:33-04:45Z
+   8 | hdr       | CONFIRMED    | created 2026-12-03 (UTC) || tmp/reeval/RUNNING_LOG.md || plan v0.1 written 2026-12-03T04:40:06Z
+   9 | hdr       | CONFIRMED    | merge approval granted (Appendix A) || Appendix A item 3 || 'Merge approval granted for this work arc.'
+  10 | 1.1       | CONFIRMED    | the study's protocol is pre-registered (Part A) || study A || A.5, A.6 registered before the sweeps
+  11 | 1.1       | CONFIRMED    | instruments proven bit-exact against the service (Part B) || study B.1 || bit-exact at the service's BLAS thread count; <=5.3e-15 otherwise
+  12 | 1.1       | CONFIRMED    | two rounds of adversarial validation (Part J) || study J.1, J.2
+  13 | 1.1       | CONFIRMED    | 302 return-target configurations, 12 dev datasets, 3,624 cells || study I.1, G.1 || I.1 'Not one of the 3,624 (configuration, dataset) cells'
+  14 | 1.1       | CONFIRMED    | none shows skill by A.6; none has cv_r2 > 0 || study I.1
+  15 | 1.1       | CONFIRMED    | best ties the constant predictor (-0.0036068 vs -0.0036011) || study G.1, I.1
+  16 | 1.1       | CONFIRMED    | carried rows: skill on no confirmation set, no held-out partition || study G.2, G.4, I.1 || 0 of 8; 0 of 12
+  17 | 1.1       | CONFIRMED    | rff-ridge1 -0.0948 (D mean) -> -0.0036 at ridge 1e5 = the constant predictor || study C.1, I.1, B.4
+  18 | 1.1       | CONFIRMED    | |y| skill on 12/12 dev, 8/8 conf, 9/12 held-out (F.1, G.2, G.4) || study F.1, G.2, G.4, I.1
+  19 | 1.1       | CONFIRMED    | LMU indistinguishable from a rolling mean of |r| (F.2) || study F.2
+  20 | 1.1       | CONFIRMED    | per-ticker mean passes A.6 on every development pool (I.3 item 8) || study I.3.8, F.2 || 'pool' = the 8 five-ticker D datasets; on AAPL it is the train mean
+  21 | 1.1       | CONFIRMED    | oracle 80% at R2 0.006-0.025 (1 ticker), 0.0013-0.006 (5); fitted needs more || study F.1, I.1, I.3.2
+  22 | 1.2       | CONFIRMED    | Overtoad: skill 'missing or much lower than required' || Appendix A
+  23 | 1.2 E2    | WRONG        | 'fixed memory' is a departure from the paper's LMU || paper lines 150-151, 168-169; plan P9 || paper's experiments also fix A-bar, B-bar, theta; contradicts the plan's own P9; DD-9
+  24 | 1.3       | CONFIRMED    | Overtoad quote 'take a step back ... alternate perspectives' || Appendix A
+  25 | 1.3       | WRONG        | the study's I.3 points at four reframings || study I.3 || I.3 items 3, 4, 5 give three; the fourth (other model classes) is not in I.3; DD-10
+  26 | 1.3       | CONFIRMED    | I.3 item 3: demeaned returns, longer horizons, larger universes || study I.3.3
+  27 | 1.3       | CONFIRMED    | I.3 item 4: volatility against standard volatility models || study I.3.4
+  28 | 1.3       | CONFIRMED    | H.2 R4 = representation at the source, now in the adjacent arc || study H.2; handoff 2 goal table || juniper-data#560 open
+  29 | 2         | CONFIRMED    | Voelker, Kajic and Eliasmith (2019), NeurIPS || paper p.1
+  30 | 2         | CONFIRMED    | study evidence dir reports/2026-12-01_lmu-equities-skill-study/ exists || ls
+  31 | 2         | CONFIRMED    | adjacent arc owns the experiment interface until R5 lands || handoff 2
+  32 | 3.1       | CONFIRMED    | MODEL-DETAILED-DESIGN exists || ls
+  33 | 3.1       | CONFIRMED    | C1-C5 in its 0.5; C1 'first-principles implementation' || MDD 0.5
+  34 | 3.1       | CONFIRMED    | what the model is NOT in its 1.3 || MDD 1.3
+  35 | 3.1       | CONFIRMED    | ZOH and eigendecomposition in its 3.2, 3.3 || MDD 3.2, 3.3
+  36 | 3.1       | WRONG        | its 3.4 settles what is learned and what is fixed || MDD 3.4; WS4 plan 2 || 3.4: read-in 'Trained (linear projection)'; superseded 2026-06-15 by D-WS4-1; DD-1
+  37 | 3.1       | WRONG        | the table is the design record L0 cites (complete) || notes/; model.py lines 8-14 || omits JUNIPER_2026-06-15_...WS4-MODEL-BUILD-PLAN.md (D-WS4-1..3), which model.py cites; DD-1
+  38 | 3.1       | CONFIRMED    | RECURSE-DELTA-T: per-step gap is the discretization step (Approach C) || DELTA-T 8
+  39 | 3.1       | CONFIRMED    | acceptance bands ratified 2026-06-18 (OQ-14) || EVAL-DESIGN 6
+  40 | 3.1       | WRONG        | 'the delta-t-proof evaluation on synthetic tracks' || EVAL-DESIGN 2, 3 || the tracks are execution paths (C2 library, I2 app); datasets include equities_seq; DD-31 (NIT)
+  41 | 3.1       | CONFIRMED    | FINDINGS 3.2: the -50 catastrophe was an unregularized readout || EVAL-FINDINGS 3.2 || 'dominantly an unregularized-readout artifact'
+  42 | 3.1       | CONFIRMED    | FINDINGS 3.3, 3.4: the nonlinear-readout capacity instrument || EVAL-FINDINGS 3.3, 3.4
+  43 | 3.1       | CONFIRMED    | DP3: linear/RFF/MLP readouts; exact kernel ridge rejected || DP3 line 174
+  44 | 3.1       | WRONG        | FULL-AUDIT: code quality, tests, docs; not an audit against the paper || FULL-AUDIT 1, 2, 6 || scope includes model-core source; its 6 records the LMU math re-derived and rollout parity ~1e-13; DD-11
+  45 | 3.1       | CONFIRMED    | CV-BLOWUP: the crossval blow-up on equities || title
+  46 | 3.1       | CONFIRMED    | study Parts C-I: trends, R1/R2, alignment, scale-free, control, power || study C-I
+  47 | 3.1       | CONFIRMED    | verify_delta_t_reference_code.py is what lmu_varstep.py 26-31 cites || lmu_varstep.py 26-31
+  48 | 3.2       | CONFIRMED    | juniper-recurrence main at f8536a1f = origin/main || gh api commits/main; file hashes || remote main f8536a1f; primary files = main
+  49 | 3.2 O1    | CONFIRMED    | lmu_matrices lines 52-75 builds A, B by eq. (2) || code; probe d=1..64 || exact equality with an independent eq. (2), d=1..64
+  50 | 3.2 O2    | CONFIRMED    | step_matrices lines 119-127 || code
+  51 | 3.2 O2    | CONFIRMED    | rollout_batch lines 220-233 || code || the eigenbasis loop (def at 165, return at 234)
+  52 | 3.2 O2    | CONFIRMED    | one-time eigendecomposition of A || code line 112
+  53 | 3.2 O2    | CONFIRMED    | docstring lines 58-59: 'ill-conditioned for large d' || code
+  54 | 3.2 O2    | CONFIRMED    | nothing measures how ill-conditioned || model tests, notes grep || no cond()/expm test; MDD 3.6 and DELTA-T line 649 state a guardrail only
+  55 | 3.2 O2    | WRONG        | the study's d is 2 to 64 || study grids g00-g10 || grids hold d {1,2,3,4,6,8,12,16,24,32}; DD-4
+  56 | 3.2 O3    | CONFIRMED    | drive u[k-1] at lines 161, 232; ZOH convention lines 132-134 || code
+  57 | 3.2 O3    | CONFIRMED    | paper eq. (4): m_t = A-bar m_{t-1} + B-bar u_t || paper line 103
+  58 | 3.2 O3    | CONFIRMED    | = the study's A.2, H2, R3 || study A.2, A.5, H.2
+  59 | 3.2 O4    | CONFIRMED    | no h, no e_x/e_h/e_m, no W_x/W_h/W_m (eqs 6, 7) || paper 133, 147; code
+  60 | 3.2 O4    | CONFIRMED    | identity read-in at lines 170-172 || code
+  61 | 3.2 O4    | WRONG        | only the readout is trained, in closed form || _readout_mlp.py 139-150 || the mlp readout trains by Adam (<=200 epochs, early stopping); the study ran none; DD-7
+  62 | 3.2 O4    | WRONG        | design of record calls the identity read-in deliberate (MDD 3.4) || MDD 3.4; WS4 plan 2 || 3.4 says read-in trained; D-WS4-1 makes it deliberate; DD-1
+  63 | 3.2 O4    | WRONG        | LMU-0: kernels and e_h, e_m disabled, e_x = 1, identity || paper lines 196-201, 209 || only W_x, W_h disabled; W_m kept (500 params = 5 x 100); DD-8
+  64 | 3.2 O5    | CONFIRMED    | module docstring lines 22-24 says the read-in is trained || code 21-24
+  65 | 3.2 O5    | CONFIRMED    | rollout_batch docstring 170-172 calls it identity || code
+  66 | 3.2 O6    | CONFIRMED    | data-driven theta = median per-window elapsed time, model.py 176-183 || code
+  67 | 3.2 O6    | CONFIRMED    | paper: theta = T steps (3.1), theta = 4 steps (3.3) || paper 212-213, 331
+  68 | 3.2 O7    | CONFIRMED    | docstring lines 30-31 use pre-2026-07-04 note names || code vs notes/
+  69 | 4.1       | CONFIRMED    | the Overtoad's six lines numbered as given || Appendix A items 0-5
+  70 | 4.1       | CONFIRMED    | depth counts: 7 N-checks, 8 domains, 7 figures, 5 K, 6 C, 3 tiers || Parts 5-10
+  71 | 4.2       | WRONG        | L0, L1 and L3 have no inputs from other lines || Part 8 V4 'shared with N7' || V4 shares N7's table; DD-32 (NIT)
+  72 | 4.2       | WRONG        | Phase 2: L5 tier 1 after L0's N1 to N5 pass || Part 5 N3 row; lane probe || N3 has no pass, only a 1e-10 'finding' bar the probe exceeds at d 16 (1.2e-9); gate undefined; DD-5
+  73 | 4.3       | CONFIRMED    | adjacent arc: R5 interface, R1/R2 readouts, R3 alignment + schema, R4 data || handoff 2 table; study H.2
+  74 | 4.3       | CONFIRMED    | fenced files belong to that arc || adjacent worktree mtimes || run_suite.py, experiment_stack.bash, both tests edited there
+  75 | 4.3       | WRONG        | the fence (plus 'creates only new files') covers the collisions || JuniperCascor1 editable finder; adjacent tmp/r1r2 || read side open: runs import the primary juniper-recurrence tree; DD-2
+  76 | 4.3       | CONFIRMED    | juniper-recurrence-model 0.6.0 is the study's version || study A.2, B.6
+  77 | 4.3       | CONFIRMED    | B.6: source = tag v0.6.0 except one comment line || study B.6; gh api tag vs main || data.py:48 owner -> Overtoad; other 7 files equal
+  78 | 4.3       | CONFIRMED    | R1 to R3 will move main during this arc || handoff 2; adjacent tmp/r1r2 || R1/R2 edits staged in that worktree's tmp/r1r2; R2 PR body drafted
+  79 | 4.3       | UNVERIFIABLE | peers reachable by ListAgents name and [ref] || not testable from this lane
+  80 | 4.4       | CONFIRMED    | the study's A.7 and Part B discipline || study A.7, B
+  81 | 4.4       | WRONG        | the header util/ad-hoc/README.md 'requires' || README 'Conventions' || README: 'should declare'; DD-28 (NIT)
+  82 | 4.4       | CONFIRMED    | G5 = no /home/pcalnon literal || turing plan G5; REFERENCE.md || gate G-PATH, util/home_path_literal_check.py (unnamed in the plan: DD-28)
+  83 | 4.4       | CONFIRMED    | G-TMP = util/tmp_path_literal_check.py || --help
+  84 | 4.4       | CONFIRMED    | CodeQL prescreen at util/ad-hoc/2026-10-05_codeql_python_prescreen.py || file
+  85 | 4.4       | CONFIRMED    | environment script reusable for this arc || its argparse || --study-dir and --out required; no default into the study's evidence
+  86 | 4.4       | CONFIRMED    | JuniperCascor1 is the study's interpreter || study B.6 || Python 3.14.7, numpy 2.5.3; scipy 1.17.1 present for N3/K4
+  87 | 4.4       | CONFIRMED    | isolated venv under tmp/, built with uv || uv 0.11.8 present || feasible; uv-managed Python lives outside tmp/; DD-17
+  88 | 4.4       | CONFIRMED    | C1 respected by comparators in util/ad-hoc || MDD 0.5
+  89 | 4.4       | CONFIRMED    | archive policy in the study's README || README line 37 || 'Keep it out of git and out of public places'
+  90 | 4.5       | WRONG        | HIGH lines get two lanes, LOW one plus the re-probe || lane table || every line gets one substantive lane plus D-D; DD-13
+  91 | 4.5       | WRONG        | lane outputs in tmp/reeval-design-r<N>-<lane>/ || this round's brief || actual tmp/reeval-design-r1/lane-DD/; DD-27 (NIT)
+  92 | 4.5       | CONFIRMED    | round 2 of earlier arcs found defects introduced by round 1's fixes || study J.2 || e.g. 'J.1's no number changed', 'round-2 claims made before round 2'
+  93 | 4.5       | WRONG        | 'medium (L1, L2)' || Part 4.1, Part 6 || L1 is MEDIUM-HIGH; folded into DD-13
+  94 | 4.6       | CONFIRMED    | open_signed_pr.py opens branch, signed commit and PR || --help
+  95 | 4.6       | CONFIRMED    | push_signed_commit.py --expected-head <sha> adds commits || --help || one commit per call; full 40-char sha
+  96 | 4.6       | WRONG        | safe_merge.py --pr N --repo pcalnon/juniper-ml --merge-method squash --execute || source lines 159-160, 470, 1192-1193, 1233 || --repo is the bare name; builds pcalnon/pcalnon/juniper-ml; DD-3
+  97 | 4.6       | CONFIRMED    | read safe_merge's MERGED line || source lines 852, 1181
+  98 | 4.6       | CONFIRMED    | pre-commit on the files || both binaries || JuniperCascor1 4.6.0 and /opt/miniforge3/bin 4.5.1 both run
+  99 | 4.6       | CONFIRMED    | doc-link check with --exclude tmp || AGENTS.md
+ 100 | 5         | CONFIRMED    | the paper PDF path || ls; git ls-files || tracked
+ 101 | 5         | CONFIRMED    | the annotated copy exists and its annotations can be read || pypdf || tracked; 141 /Ink, 0 with text: DD-15 (method)
+ 102 | 5         | CONFIRMED    | pinned code files exist (model 5, app 2) || ls || the app's _readout.py is missing from the list: DD-14
+ 103 | 5 P1      | CONFIRMED    | eq. (1) theta m' = A m + B u, scalar u, m in R^d || paper 74-79
+ 104 | 5 P2      | CONFIRMED    | eq. (2), indices 0 to d-1 || paper 83-85
+ 105 | 5 P3      | CONFIRMED    | eq. (3): decoding via shifted Legendre || paper 88-94
+ 106 | 5 P4      | CONFIRMED    | eq. (4) and the drive's timing || paper 103
+ 107 | 5 P5      | CONFIRMED    | eq. (5): Euler, ZOH, step relative to theta || paper 104-112
+ 108 | 5 P6      | CONFIRMED    | error O(theta omega / d) || paper 118-119
+ 109 | 5 P7      | CONFIRMED    | eq. (6): the hidden state || paper 133
+ 110 | 5 P8      | CONFIRMED    | eq. (7): the encoders || paper 147
+ 111 | 5 P9      | CONFIRMED    | A-bar, B-bar, theta not trained in the experiments || paper 150-151, 168-169
+ 112 | 5 P10     | CONFIRMED    | initialization in section 3 || paper 165-173
+ 113 | 5 P11     | CONFIRMED    | training by backpropagation through time || paper abstract, 3 || Keras, Adam
+ 114 | 5 P12     | CONFIRMED    | d and theta per task in 3.1-3.3 || paper 207, 212, 267-271, 331
+ 115 | 5 P13     | CONFIRMED    | section 4: linear-nonlinear, d vs n, perturbation || paper 354-398 || omits Scalability: DD-33 (NIT)
+ 116 | 5 P14     | CONFIRMED    | stacking in 3.3 || paper 329 || 4 layers
+ 117 | 5 J4      | CONFIRMED    | _readout_index || model.py 127
+ 118 | 5 J5      | CONFIRMED    | target_dt side channel and bias || model.py 15-17, 154-159
+ 119 | 5 N2      | CONFIRMED    | (A,B) + decoder at theta'=theta = [d-1/d] Pade of e^{-theta s} || lane computation d=2,4,6 || max |H - Pade| <= 6e-16
+ 120 | 5 N5      | CONFIRMED    | an impulse at the last step never reaches the readout || code 157-162, 225-233
+ 121 | 5 N6      | WRONG        | pass: falls with d; agrees with docstring reference figures || verify script; MDD 3.7 || figures come from a delayed sinusoid and are ZOH-floor-flat in d; DD-12
+ 122 | 5 N7      | CONFIRMED    | links to C.3 mechanism 1 and R1 || study C.3, H.2
+ 123 | 5 Risks   | WRONG        | eigendecomposition may be fine at the defaults and fail elsewhere || lane probe || fails inside the study's range: d 24 ~7e-5, d 32 ~4e-2 relative memory error; DD-4
+ 124 | 6         | CONFIRMED    | Chilkuri and Eliasmith, arXiv 2102.11417 || tmp/reeval/papers/plmu2021.txt
+ 125 | 6         | WRONG        | the enumerated papers/ set || ls papers/ || omits Stanley's NEAT and McGowan's HFT papers; DD-20
+ 126 | 6         | CONFIRMED    | HiPPO / SSM line descends from the LMU || lmu_varstep.py line 11 (HiPPO-LegT)
+ 127 | 8         | CONFIRMED    | memory numpy; readouts numpy or optionally torch || model.py 26-27; _readout_mlp.py
+ 128 | 8         | CONFIRMED    | describe_topology() at model.py line 256 || code
+ 129 | 8 V2      | CONFIRMED    | the paper's Figure 1: shifted Legendre at d = 12 || paper 108
+ 130 | 9 K1      | CONFIRMED    | keras-lmu on PyPI || PyPI JSON || 0.9.0 (2025-11-21), tensorflow>=2.8.0
+ 131 | 9 K1      | WRONG        | repository nengo/keras-lmu || gh api || redirects to abr/keras-lmu (as does abr/neurips2019); DD-18
+ 132 | 9 K1      | CONFIRMED    | includes a parallel (feedforward) variant || abr/keras-lmu keras_lmu/layers.py || LMUFeedforward
+ 133 | 9 K2      | CONFIRMED    | state-spaces/s4 HiPPO transition matrices || src/models/hippo/hippo.py, transition.py
+ 134 | 9 K3      | WRONG        | nengo or nengolib Legendre delay network || code search || nengo core has none; nengolib.synapses.LegendreDelay (0.5.2, 2019); DD-19
+ 135 | 9 K4      | CONFIRMED    | scipy cont2discrete, expm || import in JuniperCascor1 || scipy 1.17.1
+ 136 | 9 Env     | WRONG        | TensorFlow may not support Python 3.14 || PyPI tensorflow, keras-lmu CHANGES || TF 2.22.0 has cp314; keras-lmu 0.9.0 declares TF 2.8-2.19 (cp39-cp312); DD-17
+ 137 | 9 C4      | CONFIRMED    | capacity task 3.1 (LMU-0); Figure 3 || paper 182-239
+ 138 | 9 C5      | CONFIRMED    | Mackey-Glass in the paper's setup (3.3) || paper 305-351
+ 139 | 9 C5      | CONFIRMED    | build_folds as the harness calls it || study A.3; app _folds.py:75
+ 140 | 10 T1.1   | CONFIRMED    | near-perfect when theta omega << d (3.1) || paper 232-233
+ 141 | 10 T1.2   | CONFIRMED    | cites the study's I.3 item 2 || study I.3.2
+ 142 | 10 T1.2   | WRONG        | R2 grid 0.0005-0.02 spans the detection curve || study F.1, I.1 || one-ticker oracle needs up to 0.025; DD-21
+ 143 | 10 T1.4   | CONFIRMED    | EVAL-DESIGN sections 2 and 3; OQ-14 bands || EVAL-DESIGN 2, 3, 6 || execution hazards: DD-6
+ 144 | 10 T2.1   | CONFIRMED    | MG time constant 17, 15 steps ahead || paper 315-316
+ 145 | 10 T2.1   | CONFIRMED    | NRMSE LMU 0.054, LSTM 0.079, hybrid 0.050 (Table 2) || paper Table 2
+ 146 | 10 T2.1   | WRONG        | identity ~1.623 and zero 1 are in Table 2 || paper 348-351 || they are in 3.3's text, not the table; DD-30 (NIT)
+ 147 | 10 T2.2   | CONFIRMED    | 97.15% for the trained LMU (3.2) || paper Table 1, 295
+ 148 | 10        | CONFIRMED    | harness bit-exact against the service (B.1) || study B.1 || at the service's thread count
+ 149 | 10        | WRONG        | synthetic NPZs follow the data contract (six keys, float32) || contract.py 1-68 || sequence kind needs dt/t (dt[:,0]==0); DD-16
+ 150 | App A     | UNVERIFIABLE | the prompt is verbatim || the owner's message is not visible to this lane
+ 151 | App A     | CONFIRMED    | paths named in the prompt exist || ls
+ 152 | whole     | WRONG        | cost (agents, CPU, sessions) is stated || plan || only C5's 'budget before running' and Q2's 'hours'; DD-22
+
+==============================================================================================================
+FINDINGS (severity: BLOCKER = a wrong fact that would misdirect execution, or a collision; MAJOR = a false claim;
+MINOR = imprecise in a way that changes an action; NIT). Fix text for every id is in fixes.json (43 entries).
+==============================================================================================================
+
+DD-1  BLOCKER  The design record says the read-in is TRAINED; the plan cites it as making the identity read-in deliberate.
+  Quoted: Part 3.1 "what is learned and what is fixed (its 3.4)"; Part 3.2 O4 "The design of record calls this deliberate
+  (MODEL-DETAILED-DESIGN 3.4)."
+  Evidence: notes/JUNIPER_2026-06-14_JUNIPER-RECURRENCE_MODEL-DETAILED-DESIGN.md 3.4, row "read-in (features -> drive u) |
+  **Trained** (linear projection)". The identity read-in was ratified the next day as D-WS4-1 in
+  notes/JUNIPER_2026-06-15_JUNIPER-RECURRENCE_WS4-MODEL-BUILD-PLAN.md 2 ("No trained read-in projection ... Only the readout
+  is trained"; a trained read-in is "the deferred increment 1(b)"), which model.py's module docstring (lines 8-14) cites and
+  Part 3.1 omits. That also answers O5: lmu_varstep.py's module docstring repeats the superseded 3.4.
+  Why BLOCKER: L0's ledger rows carry "the design-record citation that makes an omission deliberate" from Part 3.1. With 3.4
+  as the record, J3 (one memory per feature, identity drive) is either cited as deliberate on a document that says the
+  opposite, or classified UNDOCUMENTED-DEVIATION when it is ratified.
+  Fix: amend the 3.1 row, add a WS4-build-plan row (D-WS4-1..3, the citation for J3, J5 and O4), correct O4, give O5 the lead.
+
+DD-2  BLOCKER (collision)  The arc's in-process runs import the PRIMARY juniper-recurrence working tree, not the pin.
+  Quoted: Part 4.3 "audits a pinned source: the model as published in juniper-recurrence-model 0.6.0"; Part 4.4 "in-process
+  work uses /opt/miniforge3/envs/JuniperCascor1/bin/python".
+  Evidence: JuniperCascor1's __editable___juniper_recurrence_model_0_6_0_finder.py MAPPING = {'juniper_recurrence_model':
+  '<Juniper>/juniper-recurrence/juniper-recurrence-model/juniper_recurrence_model'}. The adjacent session (89d7dff2) has R1
+  edits to readouts.py, model.py and _readout_mlp.py and R2 edits to readouts.py prepared in scratch copies under its
+  tmp/r1r2/ (R2's PR body is drafted), and validated R2 with a sweep in the study harness's record format against a
+  patched model (tmp/r1r2/validate/: compare_r2.py, r2_service.jsonl). Once
+  R1 to R3 merge, any sync of the primary checkout silently changes the model under L0's N-checks, L4's model side and every
+  L5 run, mid-arc, while the audit text still reports the 0.6.0 pin. The app files the harness calls come from the
+  juniper-recurrence 0.8.1 wheel (today equal to the checkout) and are not pinned by the plan; R3 changes the app schema.
+  The fence (4.3) is write-side only ("edits no file that arc owns"); nothing covers this read side.
+  Fix (fixes.json DD-2): a "runs against that pin" bullet in 4.3 (sha256 check of the imported model, app and harness
+  files against the pin at every run start, refuse on mismatch, or an isolated venv with the 0.6.0 / 0.8.1 wheels; never
+  sync or reinstall the primary checkout or JuniperCascor1 without asking that session) and the Part 12 row.
+
+DD-3  BLOCKER (fails safe)  The merge command in Part 4.6 cannot work as written.
+  Quoted: "python3 -u util/safe_merge.py --pr N --repo pcalnon/juniper-ml --merge-method squash --execute".
+  Evidence: util/safe_merge.py lines 159-160 (DEFAULT_OWNER "pcalnon", DEFAULT_REPO "juniper-ml"), 1192-1193 ("--repo: repo
+  name", "--owner: repo owner"), 470 and 768 (gh ... --repo f"{owner}/{repo}"). The command addresses
+  pcalnon/pcalnon/juniper-ml, which gh reads as HOST/OWNER/REPO, so pr_state fails and the tool exits 3 without merging; and
+  timeout_for("pcalnon/juniper-ml") falls back to the 2,400 s default instead of juniper-ml's measured 2,800 s (line 334).
+  The R1-R5 handoff (line 92) reads "--repo <repo>"; the handoffs that fill it in pass a bare name (e.g.
+  HANDOFF_2026-11-23_... "--repo juniper-ml", HANDOFF_2026-10-19_... "--repo juniper-recurrence"), and no other document
+  in the worktree passes an owner-qualified --repo. Every line's landing uses this command.
+  Fix: "--repo juniper-ml", with the reason.
+
+DD-4  MAJOR  The study's d range is wrong, and the numerical cliff lies inside the real one.
+  Quoted: O2 "nothing measures how ill-conditioned at the study's d (2 to 64)"; Part 5 Risks "the eigendecomposition may be
+  fine at the defaults and fail elsewhere, so N3 sweeps beyond the study's operating point".
+  Evidence: the study's grids (reports/2026-12-01_lmu-equities-skill-study/grids/g00..g10) hold d in
+  {1, 2, 3, 4, 6, 8, 12, 16, 24, 32}: the range is 1 to 32 (C.2 "d 1 to 32"; F.2 reports d 32; E.2 reports d 24). This
+  lane's probe (probe_zoh_conditioning.py / .out in this directory, sha256 2753...dca4 / 9dc7...0364), which calls the
+  model's own step_matrices and rollout_batch and compares them with scipy expm of the augmented system at the study's
+  dt/theta (gaps 1 and 3 days, theta 44 and 91, the look-back 32 / 64 defaults):
+      d  8: cond(V) 3.4e3   max|dAbar| 2.8e-14  window-end memory error < 2e-13 relative
+      d 16: cond(V) 1.1e8   max|dAbar| 1.2e-9   window-end memory error ~2e-9 relative
+      d 24: cond(V) 4.0e12  max|dAbar| ~3.5e-5  window-end memory error 6e-5 to 8e-5 relative
+      d 32: cond(V) 8.5e14  max|dAbar| ~2e-2    window-end memory error 3.6% to 5.4% relative
+      d 64: cond(V) 9.9e15  max|dAbar| ~0.2     window-end memory error 19% to 36% relative
+  (one random 64-step input per cell; L0 must reproduce it on the study's own inputs). So the default d 16 already exceeds
+  N3's 1e-10 bar by 12x, and the study's d 24 and d 32 rows ran on a discretization that, on this probe's input, is off by
+  about 1e-4 and by several percent of the memory's scale. The docstring's
+  "Practical range ~4..64" and MDD 3.6's "Keep d <~ 64" are not supported numerically. This bears on E1, on the study's d
+  trends (C.2, E.2 and F.2's d 32 point), and on R1's threshold (const_guard at ~1e-8 of a feature's scale), which Part 4.3
+  says goes to the adjacent session first.
+  Fix: correct O2's range and add the probe's numbers as a lead; rewrite the Risks sentence. ACTION outside the text: L0
+  reproduces the probe as N3's first run, then the arc tells session 89d7dff2 (R1 is in progress in its tmp/r1r2/r1/).
+
+DD-5  MAJOR  The Phase 2 gate "L5 tier 1 (after L0's N1 to N5 pass)" is undefined for N3 and, read literally, never opens.
+  Evidence: N3's "Pass" cell is "the error and the conditioning tabulated; any element error above 1e-10 at the study's
+  (d, dt/theta) is a finding": no pass condition. Read as a pass bar, it fails at the default d 16 (1.2e-9, DD-4), which
+  would hold L5 tier 1 indefinitely.
+  Fix: gate on N1, N2, N4, N5 passing and on N3 fixing the usable d (a tolerance stated before the run), or run L5 tier 1
+  against an expm reference memory; state it in the diagram, the bullet and N3's row.
+
+DD-6  MAJOR (fence breach on execution)  T1.4 as written writes inside juniper-recurrence and reaches the network.
+  Quoted: T1.4 "the June delta-t-proof tracks and datasets ... on the pinned model".
+  Evidence: that harness is juniper-recurrence/bench/ (EVAL-DESIGN 7). bench/run_benchmark.py line 32 sets _RESULTS to
+  bench/results and lines 366-371 default --results-dir to it, "the committed baseline home", so a default run overwrites
+  tracked files in the fenced checkout (Part 4.3: "edits no file ... under juniper-recurrence/"); its datasets include a
+  "networked equities_seq" row (line 380); EVAL-DESIGN 7 allows I2 "TestClient or live URL" (the code uses TestClient,
+  app_e2e.py line 98).
+  Fix: run from a copy of bench/ with --results-dir under reports/2026-12-03_lmu-skill-reevaluation/l5/, bytecode writes
+  off, the equities_seq row skipped, I2 by TestClient only.
+
+DD-7  MINOR  O4 "only the readout is trained, in closed form": the torch mlp readout trains by Adam (_readout_mlp.py lines
+  71-78, 139-150: max_epochs 200, patience 20, early stopping). True of what the study ran (no grid names mlp), false of the
+  model L0 audits (J6), and at odds with Part 8's "(optionally) torch".
+
+DD-8  MINOR  O4's LMU-0 description: the paper (lines 196-201, 209) disables W_x and W_h and the e_h, e_m encoders, sets
+  e_x = 1 and an identity activation, and KEEPS W_m: its 500 parameters are W_m (n 5 x d 100), "a linear memory cell to a
+  linear output layer". "kernels ... disabled" reads as all three. It matters for J6/C4/T1.1, where W_m is the readout that
+  Juniper's linear readout corresponds to.
+
+DD-9  MINOR  E2 lists "fixed memory" among Juniper's departures from the paper; the paper's experiments do not train
+  A-bar, B-bar or theta either (lines 150-151, 168-169), as the plan's own P9 says.
+
+DD-10 MINOR  1.3: "The study's own conclusions (its I.3) already point at four reframings": I.3 gives three (items 3, 4, 5);
+  the fourth (the LMU as one model class among several) is the Overtoad's request, not I.3.
+
+DD-11 MINOR  3.1 describes the 2026-06-24 FULL-AUDIT as "(code quality, tests, documentation)". Its scope (2) includes
+  model-core source, and its 6 records "The LMU math is exactly correct and independently reproducible -- ZOH closed form,
+  eigenbasis factorization, expm1 small-z guard ... batched rollout matches the single-sequence oracle to ~1e-13", from
+  static reading (2: suites not re-executed). A "do not redo" table should carry that prior claim; N3 and N4 re-measure it
+  (and DD-4 already contradicts "exactly correct" at d >= 24).
+
+DD-12 MINOR  N6's pass clause mixes two tests. The docstring's reference figures (lmu_varstep.py 26-29) come from a delayed
+  SINUSOID (util/ad-hoc/verify_delta_t_reference_code.py lines 7, 163-167), and MDD 3.7 / DELTA-T line 704 record e_reg as
+  "ZOH-floor-limited ... increasing d past ~16 barely moves it", which conflicts with "falls with d" at that step. N6 as
+  written (band-limited noise) cannot "agree" with sinusoid figures.
+
+DD-13 MINOR  4.5's rigor arithmetic: L0 and L4 share D-A, L5 and S share D-B, L1, L2 and L3 share D-C, so every line gets
+  one substantive lane plus D-D. "High-rigor lines ... two lanes" and "low (L3) by one plus the re-probe" count the same
+  thing differently; and 4.5 calls L1 "medium" where 4.1 and Part 6 say MEDIUM-HIGH. Rigor differs only in result reviews.
+
+DD-14 MINOR  L0's sources omit the app's _readout.py (build_lmu_regressor at line 60 and readout_diagnostics at line 148 of
+  the installed juniper_recurrence 0.8.1), which turns the request into the model (readout spec, ridge/GCV, theta) and which
+  the study's harness calls (A.3). The app files are pinned by nothing in 4.3; they come from the 0.8.1 wheel (B.6).
+
+DD-15 MINOR  The annotated paper's annotations are 141 freehand /Ink strokes on 9 of 10 pages (65 on page 3, the
+  layer-design and initialization page), with no /Contents text (pypdf). "Its annotations are read" needs a method: render
+  each annotated page to an image and read the handwriting; keep the renders.
+
+DD-16 MINOR  Part 10's "follow the data contract (six keys, float32)": the six keys are the flat contract; every LMU dataset
+  is the 3-D sequence kind, which juniper_data_client.contract.validate_npz_contract checks for a dt or t channel with
+  dt[:, 0] == 0 (and optional target_dt, seq_lengths). A six-key NPZ either fails validation or, read directly, drops the
+  dt channel, and LMURegressor then falls back to a unit grid (model.py lines 147-149).
+
+DD-17 MINOR  K1's environment premise is outdated: tensorflow 2.22.0 (PyPI, 2026-11-30) ships cp314 wheels. The real
+  constraint is keras-lmu 0.9.0's declared "Compatible with TensorFlow 2.8 - 2.19" (CHANGES.rst), and TF 2.19.x wheels stop
+  at cp312, so the venv needs Python 3.12 or older with TF 2.19. Also: a uv venv has no pip (record "uv pip freeze"), and
+  uv's managed Pythons and cache live outside tmp/ unless redirected.
+
+DD-18 MINOR  K1's repository "nengo/keras-lmu" redirects to abr/keras-lmu, as does the paper's footnote-1 repository
+  abr/neurips2019. Its "paper" branch holds the paper's own notebooks experiments/capacity.ipynb, mackey-glass.ipynb,
+  psMNIST-standard.ipynb and psMNIST-phased-lstm.ipynb: the authoritative setup for C4, C5 (i), T2.1 and T2.2, which the
+  plan otherwise reconstructs from the paper's text (MG: "a parameterized version of the data set from the Deep Learning
+  Summer School (2015)").
+
+DD-19 MINOR  K3 "nengo or nengolib's Legendre delay network": nengo core has no Legendre delay (code search: 0 hits outside
+  CHANGES.rst); nengolib has nengolib.synapses.LegendreDelay, but its last release is 0.5.2 (2019-09-10, arvoelke/nengolib),
+  so it may not install on a current Python.
+
+DD-20 MINOR  L1's seed list describes "The Overtoad's papers/ set" but omits two of its papers: Stanley and Miikkulainen's
+  "Evolving Neural Networks through Augmenting Topologies" and McGowan's "The Rise of Computerized High Frequency Trading:
+  Use and Controversy", the folder's only finance source, while the plan says finance sources "are found by the search, not
+  assumed".
+
+DD-21 MINOR  T1.2's injected R2 range (0.0005 to 0.02) stops below the one-ticker oracle's full-scale 80% point (0.025,
+  I.1), and "a fitted model needs more"; the curve for the actual model cannot reach 80% on one ticker inside the grid.
+
+DD-22 MINOR  Cost is not stated: no count of agents, sessions, PRs or CPU, beyond C5's "CPU budget stated before running"
+  and Q2's "hours". From the plan itself: about 25 to 40 agent runs (4 + 2-4 design lanes; 16 result lanes plus K5's author;
+  second rounds as the study needed), 8 PRs, 5 or more sessions (one per phase), CPU dominated by T1.2's power curves and
+  C5's Keras training. Proposed 4.8 in fixes.json.
+
+DD-23 MINOR  The study's committed registries resolve today (44 of 44 paths: datasets.json 36, datasets_confirmation.json
+  8) only because they point into live run
+  directories under ~/.local/state/juniper-experiments/; the durable copy is the backup tarball with binaries_manifest.json
+  and util/ad-hoc/2026-12-01_lmu_equities_rehome.py (the study README's recipe). L5 and C5 (ii) should read the rehomed,
+  sha256-verified extraction.
+
+DD-24 MINOR  Part 12's "CPU contention with the adjacent arc's tests" understates it: that arc also runs in-process harness
+  sweeps (tmp/r1r2/validate/r2_service.jsonl, 1.3 MB, a grid over the 12 D datasets).
+
+DD-25 NIT  Header: "its handoffs" -- the second is the follow-ups arc's first handoff, not the study's.
+DD-26 NIT  4.3 "That arc (Part 0 header)": there is no Part 0; the header is unnumbered.
+DD-27 NIT  4.5's lane path "tmp/reeval-design-r<N>-<lane>/" differs from the layout in use, tmp/reeval-design-r1/lane-DD/.
+DD-28 NIT  4.4: util/ad-hoc/README.md says the header "should" be declared (not "requires"); G5 is named without its tool
+  (gate G-PATH, util/home_path_literal_check.py; turing bring-up plan, decision D12).
+DD-29 NIT  The fence pattern util/ad-hoc/2026-12-03_lmu_reeval_* fixes the date for a multi-session arc; the study dated
+  each script by its creation day (2026-12-01_*, 2026-12-02_*). L0's note phrase does not end in the doc type (-AUDIT), as
+  the naming convention asks of auditor-agent documents.
+DD-30 NIT  T2.1: the identity (~1.623) and zero (1) predictor NRMSEs are in section 3.3's text, not in Table 2.
+DD-31 NIT  3.1: the June evaluation's "tracks" are execution paths (C2 library, I2 app), not synthetic tracks.
+DD-32 NIT  4.2 says L3 has no inputs from other lines, but V4 is "shared with N7"; T2.1 and L4's C5 (i) are the same
+  Mackey-Glass runs with no stated owner.
+DD-33 NIT  P13 lists three of section 4's four characteristics (Scalability, d = 10,240, is missing).
+
+==============================================================================================================
+CONFIRMED WITHOUT FINDING (selected, the claims most likely to be doubted)
+==============================================================================================================
+- Every path the plan names exists, including both PDFs (tracked) and the study's evidence directory.
+- Every code locator in Part 3.2 holds at f8536a1f (= remote main; the primary checkout's model and app files are
+  byte-identical to main; the v0.6.0 tag differs only at data.py line 48, a comment), and model.py lines 127, 176-183, 256.
+- All headline study numbers in Part 1.1, re-derived from the study's I.1, C.1, F.1, F.2, G.1, G.2, G.4 and I.3.
+- All paper claims except DD-8 and DD-30; N2's premise checked numerically ([d-1/d] Pade to 6e-16).
+- open_signed_pr.py and push_signed_commit.py usage; G-TMP; the CodeQL prescreen; pre-commit; the environment script's
+  --out (no collision with the study's environment.json); scipy, torch and uv present in JuniperCascor1.
+- No CHANGELOG collision: the study's PR (#2751) touched no CHANGELOG.md, so "creates only new files" has precedent, while
+  the adjacent session is editing CHANGELOG.md, docs/REFERENCE.md and docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md.
+
+Rule compliance: this lane wrote only under tmp/reeval-design-r1/lane-DD/ (probe, its output, build_fixes.py,
+gen_findings.py, fixes.json, findings.txt, the patched preview). The model was imported read-only with -B (no bytecode
+written). No git against any other checkout (the harness refused one compound command that read juniper-recurrence/.git;
+nothing ran), no writes to the adjacent worktree, no services, suites or reaper, no package installs, no landing tool run
+beyond --help, nothing under /tmp, no environment dump, no owner identity sent anywhere (gh api and PyPI GETs only).

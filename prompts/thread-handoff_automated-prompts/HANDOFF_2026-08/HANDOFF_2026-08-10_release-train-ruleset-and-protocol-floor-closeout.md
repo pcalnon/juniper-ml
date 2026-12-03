@@ -7,8 +7,8 @@ PRs get corrected re-lands) always apply.
 ## Completed (this arc)
 
 - **On PyPI**: juniper-cascor **0.8.0** + juniper-cascor-protocol **0.2.0** (Gate-2 approved).
-- **ml#1053** — the "ceremony runs keep getting cancelled" mystery SOLVED and fixed. There was never a
-  canceller: the ceremony job's `timeout-minutes: 30` kills the run, and GitHub records that as
+- **ml#1053** — the "ceremony runs keep getting canceled" mystery SOLVED and fixed. There was never a
+  canceler: the ceremony job's `timeout-minutes: 30` kills the run, and GitHub records that as
   `conclusion: cancelled`. Root cause of the 30 min: `publish_run_status` matched the FIRST run whose
   tag matched, but a Release fires every publisher and the tag-guarded ones finish `completed/skipped`
   sharing the real run's `displayTitle` AND `headBranch`; a skipped run classifies `IN_PROGRESS`

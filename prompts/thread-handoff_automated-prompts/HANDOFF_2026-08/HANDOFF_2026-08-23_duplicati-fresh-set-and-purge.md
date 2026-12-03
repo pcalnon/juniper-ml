@@ -202,7 +202,7 @@ old archive's five intact restore points matter.
 
 - **NEVER run `Repair`** on the old job. With a database that disagrees with the archive it can
   re-upload volumes reconstructed *from the database* and delete remote volumes it does not
-  recognise. It is the UI's default suggestion, which is what makes it the likeliest mistake.
+  recognize. It is the UI's default suggestion, which is what makes it the likeliest mistake.
 - **NEVER `kill -9` Duplicati.** The Recreate's WAL was measured at **8.26 GB**; shutdown
   checkpointing takes many minutes. Use TERM, then wait — a shrinking `-wal` beside a growing
   `.sqlite` means it is working.

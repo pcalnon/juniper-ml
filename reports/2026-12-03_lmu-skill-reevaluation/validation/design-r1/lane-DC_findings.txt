@@ -1,0 +1,386 @@
+LANE D-C -- DESIGN REVIEW ROUND 1 -- coverage, alternatives and desk-research soundness
+Document under review: tmp/reeval-design-r1/plan_v0_1_frozen.md (sha256 a9efc7e58cd81f212dd00b132fa394ac6043a7436bbfffe9ebf62d1c27ca0fc4, re-checked at start)
+Lens: Part 1 (framing), Part 6 (L1), Part 7 (L2), Part 8 (L3), coverage of the owner's six lines, design depth.
+Date: 2026-12-02/03 (UTC). Reviewer: lane D-C. Default applied: "not shown" unless re-derived from a source read or fetched here.
+
+Probe scripts and raw outputs (all under tmp/reeval-design-r1/lane-DC/):
+  probe_split_consistency.py, probe_split_scan_all.py (+ .out), probe_zero_shares.py, probe_fold_blocks.py  -- read the study's binary archive IN MEMORY (tarfile), write nothing else
+  probe_pypi.py (+ .out)            -- raw PyPI JSON API
+  probe_biblio.py (+ *_arxiv.out, *_crossref{1,2,3}.out), probe_doi.py, probe_nber_abstract.py (+ probe_nber.out)  -- raw arXiv / Crossref / NBER responses, no summarizing model
+  probe_jsonl_keys.py               -- key census of the study's validation records
+Archive read (read-only): /home/pcalnon/Development/python/Juniper/backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz (sha256 pinned by the study's binaries_manifest.json)
+
+Severity counts: 1 BLOCKER, 6 MAJOR, 8 MINOR, 2 NIT.
+
+======================================================================================================================
+DC-1  BLOCKER  No line audits the datasets, and E1-E5 has no data explanation -- yet the study's own datasets carry
+               feature defects, one of which is the unexplained cause the study recorded as "mechanism 3"
+======================================================================================================================
+Claim / gap.
+  Part 1.2 (line 42): "The study's measurements are consistent with five explanations" -- E1 implementation, E2 capacity,
+  E3 representation, E4 power/protocol, E5 target. None is "the data are wrong".
+  Part 4.1 (lines 142-150): seven lines; none inspects dataset content. L0's sources (lines 266-267) are juniper-recurrence
+  files only ("`units/lmu_varstep.py`, `model.py`, `readouts.py`, `_readout_mlp.py`, `data.py`, ... `_folds.py` and
+  `routers/crossval.py`"); juniper-data's generator, which builds every feature, is in no line's scope. L2 grades the study
+  against "the note's section or the code's line" (line 398), not the data. L4 C3/C5 (lines 470-471) and L5 tier 3
+  (line 509: "on the study's datasets, in process") consume the datasets as given.
+Evidence (re-derived here from the archived NPZs; every number below is from the probes' stdout).
+  1. Split-inconsistent total_shares and market_cap. juniper-data builds `market_cap` as
+     `frame["market_cap"] = frame["close"] * frame["total_shares"]` (juniper-data generator.py:1026, checkout 3f6bda5),
+     with `close` from `yf.download(..., auto_adjust=False, actions=True, ...)` (generator.py:1107), which "leaves `close`
+     split-adjusted" (defaults.py:142), while `total_shares` is the as-FILED SEC count, joined on the filing date
+     (generator.py:925-1000). No split adjustment of share counts exists in the generator (grep for split/share
+     adjustment: no hit). Result in the study's data (probe_split_scan_all.py over all 44 archived NPZs; window-end rows;
+     columns: date, x total_shares, x market_cap, x close on the same row):
+       AAPL  split 2020-08-31 (4:1)   jump on 2020-10-30: x3.976 shares, x3.754 mcap, x0.944 close
+       NVDA  split 2021-07-20 (4:1)   jump on 2021-08-20: x4.013, x4.219, x1.051;  split 2024-06-10 (10:1): 2024-08-28 x9.972, x9.762
+       AMZN  split 2022-06-06 (20:1)  jump on 2022-07-29: x20.026, x22.101, x1.104
+       GOOGL split 2022-07-18 (20:1)  jump on 2022-07-27: x19.852, x21.372, x1.077
+       NEE   split 2020-10-27 (4:1)   jump on 2021-02-12: x4.002, x3.963, x0.990   (confirmation set C1)
+     e.g. megacap5_2017-2024_lb32: AMZN 2022-06-03 close=122.35 shares=5.0872e+08 mcap=6.2242e+10; 2022-08-03 close=139.52
+     shares=1.0188e+10 mcap=1.4214e+12. Between a split and the next filing, and for every row before the split, the
+     product of a split-adjusted price and an unadjusted count is off by the split factor.
+     Affected: 8 of the 12 development datasets (all four aapl, all four megacap5), 4 of the 8 confirmation datasets
+     (C1 x2 via NEE, C3 megacap5 x2), and every aapl/megacap5 look-back of the L1 axis. sector5 and C2 show no share jump.
+  2. Zero-filled fundamentals. GOOGL's total_shares and market_cap are exactly 0 for every window ending before
+     2016-02-11 in all six megacap5_2015-2022 datasets: measured at look-back 32, window ends 2015-02-18 .. 2016-02-10,
+     248 of 1,378 train windows, first non-zero 2016-02-11 (probe_zero_shares.py); the other look-backs' counts (24 to
+     272 window-end rows, probe_split_scan_all.out) are consistent with the same date. The registry shows why:
+     `"fundamentals_fill": "zero"` in 36 of 36 entries of reports/2026-12-01_lmu-equities-skill-study/datasets.json; the
+     generator itself calls such zeros "a value no listed" company has (generator.py:1008-1009).
+  3. The study's unexplained mechanism matches defect 1. Study C.3 item 3 (study note lines 359-362): "a `total_shares`
+     memory column (train std 1.7e6) reaches |z| 823 in eval" in fold 2 of AAPL 2017-2024 look-back 64, theta 21; the study
+     did not find the cause. probes/gcv_abstention_aapl2017lb64_d16_theta21.json: fold 2 n_train 695, max |z| 823.2 on
+     {'feature': 'total_shares', 'legendre_order': 15}, fold r2 -10.78. probe_fold_blocks.py on the same dataset: block 3
+     (fold 2's eval) = window ends 2020-04-09 .. 2021-04-12, and "total_shares x3.976 between window ends 20201029 and
+     20201030 (pool row 901)". The x4 jump lies inside fold 2's eval block, out of the training range.
+  4. It was visible before and not diagnosed: notes/JUNIPER_2026-10-04_JUNIPER-RECURRENCE_EQUITIES-CV-BLOWUP-INVESTIGATION.md
+     line 195 records AAPL "`total_shares` (coefficient of variation 0.62) is not near-constant" -- a buyback-only share
+     series does not vary like that; the x4 step does.
+  5. Same class as a leak juniper-data already ruled out: the generator's rule "no quantity that was not knowable at a
+     row's date may reach that row" (generator.py:955-956) removed `adj_close` because it encodes later dividends
+     (defaults.py:138-148). A retroactively split-adjusted `close`, and hence `market_cap`, is scaled by splits that happen
+     after the row (inference from yfinance's retroactive adjustment, not separately measured here).
+  6. The generator records, rather than refuses, incomplete upstream responses (two mints of one dataset id 85 s apart
+     differed, the second without AAPL's 2020-08-31 split; generator.py:879-886), so per-dataset data_quality flags are
+     part of any audit.
+Why BLOCKER. With no E0 and no data line, the synthesis must attribute every raw-input failure to E1-E5: the plan's
+  E3 ("raw price levels, their scale ...") would be "supported" by failures partly caused by corrupted columns, and S
+  would recommend representation or architecture changes for a data defect. That misattribution has already happened
+  once (C.3 mechanism 3, which motivates the adjacent arc's R1/R2 guards). L4 C3/C5 and L5 tier 3 would also compare
+  against "known outcomes" computed on these columns.
+Fix (text in fixes.json): add E0 (data defect) to Part 1.2 and G0 to Part 2; add line LD -- a dataset audit at FULL depth
+  and HIGH rigor, in Phase 1, gating L4 C3/C5 and L5 tier 3 -- covering, per archived dataset: price/fundamental consistency
+  at every split_ratio != 0 date and every |log change| > log 1.5 of a fundamental; zero/placeholder fundamentals; each
+  dataset's data_quality meta (actions_present, shares_quality); the target recomputed from the archived cache CSVs
+  (price return, not total return: `close` is not dividend-adjusted, defaults.py:142); the calendar and dt distribution;
+  days_since_report >= 0; the 52-week columns' warm-up (rolling min_periods=1); the universe's ex-post construction. Each
+  defect becomes a juniper-data issue, reported to the adjacent arc first (R4 owns juniper-data's feature sets; Part
+  4.3); the study's conclusions it touches are listed (C.3 mechanism 3, H3, every raw-input row). S's ledger becomes E0-E5.
+
+======================================================================================================================
+DC-2  MAJOR  Part 1.3 promises other model classes "as baselines, for L5"; Part 10 contains none, and nothing measures
+             whether ANY model has skill on the study's datasets
+======================================================================================================================
+Claim / gap. Part 1.3 (lines 62-63): "other approaches to the same problem space (state-space models, reservoir computing,
+  irregular-sampling models, standard econometric baselines) are in scope for L1 and, as baselines, for L5." Part 10's
+  tiers contain: T3.1 "returns against the historical mean" (the study's own comparison, re-tested), T3.2 HAR/GARCH
+  (volatility only), T3.3 reversal. No SSM, reservoir, irregular-sampling or general-purpose learner runs on the return
+  target. The study's I.3 item 3 reframings ("cross-sectionally demeaned (relative) returns, longer horizons") are
+  "evaluated against the literature (L1, L2) and the benchmarks (L5)" (line 57) but no benchmark measures them.
+Evidence. Part 10 tables (lines 495-515) read in full. Gu, Kelly and Xiu, RFS 33:2223-2273 (Crossref 10.1093/rfs/hhaa009,
+  abstract deposited): "We identify the best-performing methods (trees and neural networks) ... All methods agree on the same
+  set of dominant predictive signals, a set that includes variations on momentum, liquidity, and volatility." Separating
+  E2/E3 (this model, these inputs) from E5 (this target) needs a model-agnostic ceiling on the SAME folds; E5's support
+  test (line 51) uses the literature only, whose settings differ (DC-4).
+Fix (fixes.json): add a Tier 3b to L5 -- T3.4: a model-agnostic ceiling on the study's folds (ridge AR on lagged returns
+  INCLUDING the last day; a linear model and gradient-boosted trees on a standard engineered set: lagged returns 1-20,
+  realized range, volume change, distance to the 52-week high, day of week) -- and T3.5: the reframed targets computed
+  from the existing arrays (per-date cross-sectionally demeaned returns on the five-ticker pools; 5- and 22-day forward
+  returns by summing daily targets; sign), each with T1.2's detection floor at that sample size. Point 1.3's last bullet
+  at T3.2/T3.4. (L5 is lane D-B's; this is the coverage half.)
+
+======================================================================================================================
+DC-3  MAJOR  L1's research questions miss source classes that bear directly on the study -- including the literature of
+             the study's own readout (random-feature ridge return prediction) and its critique
+======================================================================================================================
+Claim / gap. RQ1-RQ7 (lines 333-344); RQ3 limits "other approaches" to "LMUs, state-space models and recurrent networks";
+  RQ7 frames random features only as a "fixed-feature temporal model". Missing, each verified here from a raw source:
+  a. RFF + ridge RETURN prediction, the study's own readout (256 features against 189 training windows in fold 0, study
+     A.2): Kelly, Malamud and Zhou, JF 79:459-503 (10.1111/jofi.13298; abstract via Crossref and NBER w30217 raw HTML):
+     "we theoretically prove that simple models severely understate return predictability compared to 'complex' models in
+     which the number of parameters exceeds the number of observations." Critique: Nagel 2025, NBER w34104 (raw HTML,
+     sha256 prefix 57c786afa8353b45): "when P >> T, the RFF-based forecast becomes a weighted average of the T training
+     sample returns ... essentially a momentum strategy ... a volatility-timed momentum strategy." A contested result
+     about exactly this readout class, and about whether R2 or economic value is the right verdict (DC-8).
+  b. ML in empirical asset pricing: Gu, Kelly and Xiu 2020 (above).
+  c. Forecasting-competition evidence on financial targets: M6, IJF 2025 (10.1016/j.ijforecast.2024.11.002; arXiv
+     2310.13357, abstract via arXiv API): 100 assets, live evaluation, relative performance, "the great difficulty associated
+     with trying to consistently outperform the market, the limited connection between submitted forecasts and investment
+     decisions".
+  d. Simple against complex forecasters: Zeng et al., arXiv 2205.13504 ("Are Transformers Effective for Time Series
+     Forecasting?").
+  e. Pretrained time-series foundation models: Chronos (arXiv 2403.07815), TimesFM (arXiv 2310.10688).
+  f. How much published predictability survives: McLean and Pontiff, JF 71:5-32 (10.1111/jofi.12365; abstract via
+     Crossref): "Portfolio returns are 26% lower out-of-sample and 58% lower post-publication"; Harvey, Liu and Zhu, RFS
+     29:5-68 (10.1093/rfs/hhv059).
+  g. The clock: French and Roll, JFE 17(1):5-26 (RePEc eee:jfinec:v:17:y:1986:i:1:p:5-26; abstract from the Caltech
+     record's raw HTML, sha256 prefix 4038adebe83721a4): "Asset prices are much more volatile during exchange trading
+     hours than during non-trading hours." This is the finance answer to J8 (calendar days, weekends counted as 3) and
+     belongs in RQ6, which asks only whether "Δt-aware models show gains".
+  h. RQ2's direct anchor: S4 (arXiv 2111.00396, abstract via arXiv API): "conditioning A with a low-rank correction,
+     allowing it to be diagonalized stably" -- the literature statement behind O2's ill-conditioning concern.
+Spot-checks of the plan's own literature statements: parallel LMU = arXiv 2102.11417 -- TRUE (arXiv API: "Parallelizing
+  Legendre Memory Unit Training", Chilkuri, Eliasmith, 2021-02-22; and tmp/reeval/papers/plmu2021.txt:14
+  "arXiv:2102.11417v2 [cs.LG] 10 May 2021"). "HiPPO and the state-space-model line descend from it" -- SUPPORTED: HiPPO
+  (arXiv 2008.07669) abstract: "our framework yields a short derivation of the recent Legendre Memory Unit (LMU) from first
+  principles"; S4's abstract builds on that SSM line.
+Fix (fixes.json): extend RQ6 and RQ7; add RQ8 (other approaches beyond sequence models, with competition evidence) and RQ9
+  (how much published predictability survives; the screen a source must pass before it bears on E5).
+
+======================================================================================================================
+DC-4  MAJOR  L1's search protocol cannot reach the finance literature reliably, has no eligibility or stopping rule, and
+             grades sources by venue rather than method -- so E5's refutation test can be met by a false positive
+======================================================================================================================
+Claim / gap. Line 353-355: "Engines: arXiv, Semantic Scholar ..., the Hugging Face papers index, and general web search
+  ... Backward and forward snowballing from the LMU paper and the parallel-LMU paper." Line 350-351: "Empirical finance and
+  forecasting sources are found by the search, not assumed." Line 365: graded "by evidence quality (peer-reviewed and
+  replicated, peer-reviewed, preprint, documentation, blog)". E5 (line 51) is refuted by "published, replicated skill in
+  this setting that the model fails to reach".
+Evidence.
+  - Every finance or econometrics source this review verified resolved through NBER, SSRN, RePEc/EconPapers or a journal
+    DOI (probe_biblio_crossref1.out, crossref2.out; probe_nber.out); the snowball roots are two ML papers whose citation
+    graphs are ML and neuromorphic. With no finance root, snowballing never enters that literature; keyword search on arXiv
+    and the HF index surfaces ML stock-prediction preprints first.
+  - McLean and Pontiff (above): published predictors lose 26% out of sample and 58% post-publication -- "published" is a
+    weak bar for E5.
+  - Setting match: the canonical out-of-sample R2 literature is monthly and index-level (Welch and Goyal, RFS 21:1455-1508,
+    10.1093/rfs/hhm014; Campbell and Thompson, 10.1093/rfs/hhm055) or monthly cross-sectional (Gu, Kelly and Xiu). E5 names
+    "next-day single-stock returns of large capitalization stocks"; a source in that exact setting may not exist, and
+    nothing in the protocol forbids transferring a monthly result to the daily one without saying so.
+  - No eligibility criteria and no stopping rule: "Full Literature Review" (Appendix A, line 606) has no definition of
+    done. Standard procedures exist (Wohlin 2014 snowballing guidelines, 10.1145/2601248.2601268; PRISMA 2020,
+    10.1136/bmj.n71 -- both resolved exactly via Crossref).
+Fix (fixes.json): add the finance indexes and Crossref/OpenAlex; verified finance roots for snowballing (roots, not
+  conclusions); eligibility fixed before searching; a stopping rule (two snowball rounds with no new eligible source); a
+  methodological screen (look-ahead, survivorship, tuning on the test period, costs, number of trials) before any result can
+  support or refute E5; a "setting distance" column in the evidence matrix; PRISMA-style counts in the log.
+
+======================================================================================================================
+DC-5  MAJOR  The claim discipline cannot stop a fabricated or misread citation: "fetched" is undefined, the agent's fetch
+             tool returns a model's summary, and the same agent writes and attests
+======================================================================================================================
+Claim / gap. Lines 358-365: "A source enters the bibliography only after it has been fetched"; "a number that cannot be
+  located in a fetched source is marked UNVERIFIED". Line 371-372 review: "re-fetch every source carrying a numeric claim
+  and a random third of the rest". Part 12 (line 555): "fetch-before-cite; the UNVERIFIED mark; a re-fetch lane".
+Evidence.
+  - The agent tool WebFetch, per its own description in this session: "Fetches a URL, converts the page to markdown, and
+    answers `prompt` against it using a small fast model." A "fetched" number is a second model's answer, not the page;
+    WebSearch likewise returned a prose summary in this review (French-Roll query) rather than the source text.
+  - The search log records "each query, engine, date, hits screened and entries kept" (line 355) -- no URL fetched, no
+    content hash, no excerpt -- so a reviewer cannot check a claim without redoing the fetch, and the re-fetch lane uses the
+    same summarizing tools (correlated errors).
+  - A mechanical title search is not enough either: Crossref's top hit for "The PRISMA 2020 statement: an updated guideline
+    ..." was a conference abstract (10.1016/j.jval.2020.04.1154), not the BMJ statement (10.1136/bmj.n71)
+    (probe_biblio_crossref3.out vs probe_doi.py). An exact match on title, authors, venue and year is needed.
+  - Qualitative claims (who found skill, which model wins, what a method computes -- e.g. Nagel's reading of RFF) drive E5
+    and S as much as numbers do; two thirds of them are never re-checked.
+Stronger control (what this lane did: raw PyPI/arXiv/Crossref/NBER/EconPapers bytes, sha256 recorded, verbatim quotes):
+  (1) raw capture only -- curl or an API, the bytes' sha256 and a text extraction kept under the worktree's tmp/ (not
+  committed: copyright), each claim with a verbatim excerpt of at most 50 words and its page or line; summarizing tools for
+  discovery only; (2) a script that resolves every arXiv id and DOI through the arXiv and Crossref APIs and fails on any
+  title/first-author/year mismatch, and that checks each excerpt occurs (whitespace-normalized) in its source's extraction;
+  (3) an independent lane re-fetches RAW, from the identifier alone, every source behind a numeric claim or a claim S or L5
+  relies on, and compares excerpts; a random third of the rest; (4) a claim with no verifiable excerpt is UNVERIFIED and
+  cannot enter S.
+Fix: fixes.json (claim discipline, review lane, Part 12 row).
+
+======================================================================================================================
+DC-6  MAJOR  L2's recompute rule rests on stored predictions that do not exist; its trigger is circular; no review lane
+             re-runs a recomputation
+======================================================================================================================
+Claim / gap. Lines 400-402: "A practice that would change a study verdict is recomputed from the study's evidence where the
+  evidence allows (for example a nested-model test on the stored predictions)". Lines 406-408 review lanes: re-derive gap
+  verdicts; attack practices' standing -- neither re-runs a recomputed number.
+Evidence. Key census of every results/*.jsonl.gz record (9 files, 4,960 records): the only prediction keys are
+  `result.pooled.pred_mean` and `result.pooled.pred_std_over_y_std`; per-row predictions are never stored (records hold
+  fold r2, pooled metrics, `dm_t_vs_trainmean`, `ic_per_fold`). validation/dm_lags.jsonl (40 records): keys acf1, acf20,
+  cfg, dataset, dm_t_by_lag, dm_t_rule, n_dates, r2_os_vs_trainmean, rule_lag, tags -- no per-date loss series. The
+  harness computes `rows["pred"]` in memory only (util/ad-hoc/2026-12-01_lmu_equities_harness.py:594-624; the DM statistic
+  is a plain squared-error differential against the train mean, Newey-West t, lines 614-622). So a Clark-West test
+  (J. Econometrics 138:291-311, 10.1016/j.jeconom.2006.05.023), a model confidence set, the probability of backtest
+  overfitting (which needs a per-period performance matrix for every configuration) or any economic metric needs a harness
+  re-run on the archived NPZs. That is feasible -- the archive exists with every member's sha256, and the harness is
+  deterministic (study B.1, 12 of 12; B.5) -- but it is a re-run, not a reading of stored evidence. "Would change a
+  verdict" cannot be known before the recomputation; the trigger has to be "could".
+Fix (fixes.json): restate the rule (could change; re-run from the archive after reproducing the stored fold r2 bit-exactly;
+  duplicated per 4.4) and add a third review lane that re-runs every recomputation from a clean shell.
+
+======================================================================================================================
+DC-7  MINOR  L2's eight domains miss practices that bear on this study, and mark none as contested
+======================================================================================================================
+Claim / gap. Lines 384-393 (D1-D8).
+Missing or under-specified:
+  - D4: loss functions robust to an imperfect volatility proxy -- Patton, J. Econometrics 160:246-256
+    (10.1016/j.jeconom.2010.03.034; abstract from EconPapers raw HTML, sha256 prefix ee44beabb7791923): "The use of a
+    conditionally unbiased, but imperfect, volatility proxy can lead to undesirable outcomes in standard methods for comparing
+    conditional variance forecasts." The study's positive control and T3.2 score |r| forecasts by MSE; GARCH emits a
+    variance, so the comparison's loss and scaling must be chosen under this result.
+  - D4: economic metrics are CONTESTED as a verdict on return forecasts (Kelly, Malamud and Zhou 2024 against Nagel 2025;
+    DC-3a), not an established complement.
+  - D5: power and the minimum detectable effect (the study's I.3 item 2 and E4 rest on it); publication bias and
+    post-publication decay (McLean and Pontiff 2016; Harvey, Liu and Zhu 2016).
+  - D6: forecast combination and shrinkage toward the prevailing mean (Rapach, Strauss and Zhou, RFS 23:821-862,
+    10.1093/rfs/hhp063; Campbell and Thompson's restrictions) -- the documented way return forecasts beat the historical
+    mean, relevant because the study's winner IS heavy shrinkage; a non-linear learner on the same features.
+  - D1: consistency of prices with fundamentals across corporate actions (DC-1), price against total return, the clock
+    (trading against calendar time; French and Roll 1986), the predictor set (Gu, Kelly and Xiu's dominant signals).
+  - Standing: the probability of backtest overfitting comes from one author group (Bailey, Borwein, López de Prado and Zhu,
+    SSRN 10.2139/ssrn.2326253, resolved); purging and embargo come from the same practitioner literature (UNVERIFIED
+    here: López de Prado 2018 was not fetched). The catalog should grade them "one group", not "textbook consensus".
+Fix: fixes.json (D1, D4, D5, D6 rows).
+
+======================================================================================================================
+DC-8  MAJOR  The framing never defines the "required" skill the owner's problem statement is measured against, and reduces
+             the economic perspective that requirement implies to one word in D4
+======================================================================================================================
+Claim / gap. Appendix A (line 594): "missing and/or much lower than required." Part 1.2 (line 41): "the demonstrated skill is
+  missing, or much lower than required." Part 2's success (lines 89-91), E4's "plausible effect size" (line 50) and S's
+  "next study's design" (line 538) never state what level, of what metric, at what horizon, for what use, would meet the
+  requirement. Part 13 asks nothing about it. Economic evaluation appears only as "economic metrics" in D4 (line 389).
+Evidence. No document read defines it: the study's A.1 defines skill as beating a constant predictor (study note lines
+  28-29); juniper-harcot's design (notes/JUNIPER_2026-11-10_JUNIPER-HARCOT_FIRST-PASS-EQUITIES-STUDY-RUNNER-DESIGN-AND-PLAN.md
+  §1, line 13) asks for "results that are actionable to the extent practicable" and puts "trading signals, backtests, P&L,
+  position sizing" out of scope for its first pass (line 21). The economic verdict can disagree with R2 in either direction
+  (Kelly, Malamud and Zhou; Nagel; M6's "limited connection between submitted forecasts and investment decisions"; DC-3).
+Fix (fixes.json): Q6 in Part 13 (what is "required": target, horizon, metric, threshold, use) with a default (S reports,
+  per reframing, the plausible effect size, the detection floor and both statistical and economic readings, and leaves the
+  threshold to the Overtoad); a Part 1.3 bullet for the economic perspective.
+
+======================================================================================================================
+DC-9  MINOR  E3 covers the representation of the given inputs, not the information set
+======================================================================================================================
+Claim / gap. E3 (line 49): "raw price levels, their scale, the time units or the exclusion of the window's last observation".
+Evidence. The inputs are 15 columns of the ticker's own prices, volume and SEC-derived counts (study A.2, note lines 47-50;
+  juniper-data defaults.py EQUITIES_FEATURE_COLUMNS). No market, sector, cross-asset, macro or calendar input exists; the
+  pools are five tickers treated as independent windows. The asset-pricing literature's dominant signals (momentum,
+  liquidity, volatility: Gu, Kelly and Xiu) and cross-asset information are outside what E3 can be "supported" or
+  "refuted" on.
+Fix: fixes.json (E3 row widened to the information set).
+
+======================================================================================================================
+DC-10 MINOR  Three of L3's seven figures are mis-specified: V1 cannot come from describe_topology(), V2's check is vacuous,
+             V6 is undefined for the study's selected rows
+======================================================================================================================
+Claim / gap. Lines 428-434.
+Evidence.
+  - V1 "generated from `describe_topology()`": juniper-recurrence-model model.py:256-281 returns three nodes ("input",
+    "memory", "output"), three edges (one recurrent self-edge) and meta {n_units: 0, task_type, theta, d, time_unit,
+    n_features, readout: {kind}}. No per-feature memories, no concatenation, no `target_dt` side channel, no readout width.
+    V1 as described would be hand-drawn, which the survey's own fidelity criterion (line 418: "does the tool trace the real
+    objects, or is it drawn by hand?") rates lowest.
+  - V2 "for d = 12 it must reproduce the paper's Figure 1": tmp/reeval/papers/lmu2019.txt:108 "Figure 1: Shifted Legendre
+    polynomials (d = 12)" -- the closed-form P_i of equation (3) over θ'/θ in [0, 1]. Matching it checks the plotting of a
+    formula, not the model's (A, B); it shows no delay-decoding kernel, so half of V2 has no reference at all.
+  - V6 "the readout's weights as a feature by Legendre-order heatmap for the study's selected configurations": carried rows
+    (a), (b), (c) are RFF (study G.1); readouts.py:335-407 fits the ridge weights on sqrt(2/D) cos(standardize(M) W + b),
+    256 random features -- there is no weight per (feature, Legendre order).
+Fix: fixes.json (V1: instrumented forward pass checked against describe_topology(); V2: the model's own impulse response
+  decoded through equation (3), compared numerically; V6: linear readouts only, plus a gradient-sensitivity map for RFF).
+
+======================================================================================================================
+DC-11 MINOR  L3's coverage criterion understates the problem, and "no inference riding on it" is not true of V4 and V7
+======================================================================================================================
+Claim / gap. Line 419: "coverage (graph-tracing tools see only the torch readout)"; line 421: "Keras `plot_model` (for L4's
+  comparator)"; Part 4.1 lines 154-155: "L3 is exploratory tooling with no inference riding on it".
+Evidence.
+  - torch is imported only by `_readout_mlp.py` (lazy, the `[torch]` extra); the memory, model.py and the linear and RFF
+    readouts import numpy only (grep of imports). No study grid uses the MLP readout (grep "mlp" over grids/*.json and
+    results/*.md: no match). So graph tracers (torchview, torchviz, torchinfo, TensorBoard add_graph) show NOTHING of any
+    configuration the study ran.
+  - Keras plot_model (keras/src/utils/model_visualization.py, raw GitHub): "expand_nested: whether to expand nested
+    Functional models into clusters" -- keras-lmu's LMU layer is drawn as a single node.
+  - Netron's README (raw GitHub): "Netron supports ... Safetensors and NumPy" -- it would open LMUSerializer's `.npz`
+    (model.py:292-296) as arrays, not as a graph.
+  - PyPI (raw JSON, 2026-12-03): netron 9.3.8 (2026-11-27); torchview 0.2.7 (2025-04-22); torchviz 0.0.3 (2024-12-02);
+    torchinfo 1.8.0 (2023-05-14, 3.5 years without a release); nengo-gui 0.6.0 (2025-05-29, GPL, interactive web GUI for
+    Nengo models -- relevant only to K3); hiddenlayer 0.3 (2020-04-24, not a candidate, correctly); tensorboard 2.22.0
+    (2026-12-03); pydot 4.0.1; graphviz 0.21; keras-lmu 0.9.0 (2025-11-21), license field "Proprietary"; nengolib 0.5.2
+    (2019-09-10, "Free for non-commercial use") -- the last two bear on L4's K1/K3 (lane D-A).
+  - V4 is "shared with N7" (line 431), an L0 check, and V7's equivalent FIR illustrates T3.2's E3 argument (line 514); both
+    carry inference.
+Fix: fixes.json (coverage criterion restated; Part 4.1 rationale: V4 and V7 are drawn from L0's and L5's outputs).
+  Design depth "light" is right for L3 once these are fixed.
+
+======================================================================================================================
+DC-12 MINOR  The seed corpus misdescribes the owner's papers/ set: two of its 14 PDFs are missing
+======================================================================================================================
+Claim / gap. Lines 346-350 enumerate "The Overtoad's `papers/` set (...)" as if complete.
+Evidence. `ls papers/`: 14 PDFs. The plan lists 12; missing: "Evolving Neural Networks through-stanley.ec02.pdf" (NEAT,
+  Stanley and Miikkulainen, MIT Press) and "The Rise of Computerized High Frequency Trading_ Use and Controve.pdf"
+  (pdftotext page 1: Michael J. McGowan, Duke Law & Technology Review iBrief, J.D. candidate 2011) -- the set's only finance
+  document. (The four .md files are UI notes, out of scope.)
+Fix: fixes.json (list both; every owner-supplied PDF gets a disposition, in or out of scope with the reason).
+
+======================================================================================================================
+DC-13 MINOR  (cross-lane, L1 -> L5) T2.1's "known outcome" rests on one paper; the authors' own later paper reports other
+             values for the same architectures and a closer configuration
+======================================================================================================================
+Claim / gap. Line 506: "NRMSE: LMU 0.054, LSTM 0.079, hybrid 0.050; ... (the paper's Table 2)".
+Evidence. The 2019 numbers are correct (lmu2019.txt:346-351, with the zero predictor 1 and the identity ~1.623). But
+  plmu2021.txt:344-350 (Chilkuri and Eliasmith, Table 3, Mackey-Glass): "LSTM 0.059, LMU 0.049, Hybrid 0.045, Our Model
+  0.044", where "Our Model" is a single frozen-memory layer (d = 40, θ = 50) plus a dense layer (lines 370-372) -- the
+  published configuration nearest Juniper's fixed-memory design; the same paper reports psMNIST 98.49 for it against the
+  LMU's 97.15 (Table 2, lines 347-352). This is the "conclusions resting on one paper" hazard L1's review attacks (line 372-373).
+Fix: fixes.json (T2.1 records both papers' values as the known range and adds the frozen-memory row).
+
+======================================================================================================================
+DC-14 MINOR  (cross-lane, L1 -> L5) T3.3's "published sign and size" does not exist for a five-stock daily cross-section
+======================================================================================================================
+Claim / gap. Line 515: "short-term reversal in the cross-section of the study's universes | the published sign and size".
+Evidence. Jegadeesh, JF 45:881-898 (10.1111/j.1540-6261.1990.tb05110.x; abstract via Crossref): "The negative first-order
+  serial correlation in monthly stock returns is highly significant ... The difference between the abnormal returns on the
+  extreme decile portfolios over the period 1934-1987 is 2.49 percent per month." Lehmann, QJE 105(1) (10.2307/2937816)
+  is weekly. The published size is for decile portfolios over the whole market at monthly or weekly horizons; the study's
+  universes have five stocks or one (AAPL has no cross-section).
+Fix: fixes.json (T3.3 reframed: per-ticker lag-1 autocorrelation plus the five-ticker cross-section, published size stated
+  as a setting-mismatched bound).
+
+======================================================================================================================
+DC-15 MINOR  Part 1.1 drops the study's own Newey-West caveat on the positive control, which E4 depends on
+======================================================================================================================
+Claim / gap. Lines 33-34: "shows skill on 12 of 12 development, 8 of 8 confirmation and 9 of 12 held-out datasets (its F.1,
+  G.2, G.4)".
+Evidence. Study F.1 (note lines 524-531) and G.2 (lines 675-676): at lag 15 the control passes on 9 of 12 development
+  datasets and, among the confirmation sets, only C3's four (C1 and C2: dm_t 1.65 to 1.72), so "by that lag it fails A.6's
+  two-of-C1-to-C3 rule"; the study's round 1 rated this a BLOCKER (its J.1 B1).
+Fix: fixes.json.
+
+======================================================================================================================
+DC-16 NIT  Part 4.5's lane output path is not the one this round uses
+======================================================================================================================
+Line 232-233: "`tmp/reeval-design-r<N>-<lane>/`"; this round writes `tmp/reeval-design-r1/lane-DC/` (and lane-DA, lane-DB
+  exist beside it). Fix: fixes.json.
+
+======================================================================================================================
+DC-17 NIT  Part 1.3 attributes four reframings to the study's I.3; the fourth is this design's
+======================================================================================================================
+Line 56: "The study's own conclusions (its I.3) already point at four reframings"; the third cites H.2 R4 and the fourth (the
+  LMU as one model class among several) appears in neither I.3 nor H.2 (study note lines 841-867, 769-781). Fix: fixes.json.
+
+======================================================================================================================
+COVERAGE OF THE OWNER'S SIX LINES AND OF "ALTERNATE PERSPECTIVES" (summary judgment)
+======================================================================================================================
+- Lines 0-5 each map to a line (L0-L5). "Take a step back and evaluate our approach" is answered only for the model, the
+  protocol and the literature: the DATA the approach ran on is unexamined (DC-1), and "alternate perspectives" stay
+  literature-only for everything except volatility (DC-2, DC-8, DC-9).
+- Perspectives present: task reframing (literature only), volatility, representation (adjacent arc), other model classes
+  (literature only). Missing: data audit; a model-agnostic ceiling; economic evaluation against a stated requirement;
+  information set; competition and foundation-model evidence; the finance clock.
+- Design depth (Part 4.1): L1 "full" is right but its protocol and discipline need DC-3 to DC-5; L2 "medium" is right for the
+  catalog but its recomputations are measurements and need a re-run lane (DC-6); L3 "light" is right once DC-10/DC-11 are
+  fixed; the missing LD needs "full" depth and HIGH rigor, because its errors propagate into every comparison on the
+  study's datasets.
+
+VERDICT: no as frozen -- yes-with-fixes. With DC-1 (a data-audit line and E0) and the six MAJOR fixes applied, the L1/L2/L3
+designs and the arc's coverage are fit to execute.

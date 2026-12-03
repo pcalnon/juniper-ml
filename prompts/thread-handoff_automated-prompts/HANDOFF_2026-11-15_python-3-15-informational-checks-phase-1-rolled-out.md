@@ -129,7 +129,7 @@ the same script, applied on branch `ci/python-3-15-green-legs`, is MERGED in eve
 How these PRs merged:
 - **None was merged by the session or its agents.** Auto-merge was armed from the `pcalnon` account (the owner's PR
   sweeper; see memory `reference_a_disarmed_pr_is_rearmed_by_an_unseen_actor_draft_it.md`). The same account
-  re-armed #2575 after the session had disarmed it to honour a peer's merge hold.
+  re-armed #2575 after the session had disarmed it to honor a peer's merge hold.
 - **harcot#23 merged before its checks finished.** That private repo enforces no rules. Its checks then passed on the
   merged head, and so did `main`.
 - **The squash merges reorder the commit trailers.** GitHub moves `Co-authored-by` into its own final paragraph.

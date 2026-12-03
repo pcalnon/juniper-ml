@@ -1,0 +1,555 @@
+LANE D-B -- statistics and experimental design -- design review round 1
+
+Document reviewed: tmp/reeval-design-r1/plan_v0_1_frozen.md (sha256 a9efc7e58cd81f212dd00b132fa394ac6043a7436bbfffe9ebf62d1c27ca0fc4,
+verified before and after the review). Scope: Part 1.2 (E1 to E5), Part 10 (L5), Part 11 (S), Part 4.4 (duplication).
+Sources re-derived: the study note (notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md, Parts A to J),
+its evidence (reports/2026-12-01_lmu-equities-skill-study/), its harness, the two papers (tmp/reeval/papers/), the June
+evaluation notes, juniper-recurrence/bench/, juniper-data's mackey_glass generator, and the LMU paper's own notebooks.
+
+VERDICT: yes-with-fixes. Not fit to execute as written (4 BLOCKERs). Fit once DB-1 to DB-7, DB-15 and DB-16 are
+applied and T2.1 is rebuilt as DB-4 says.
+
+Counts: 4 BLOCKER, 12 MAJOR, 4 MINOR, 1 NIT (21 findings). fixes.json: 21 edits, all verified to apply in order
+(each "old" occurs exactly once when reached) and to leave every table well-formed (probes/check_patched_tables.py).
+
+Probes (all in tmp/reeval-design-r1/lane-DB/probes/, outputs *.out beside them; 1 to 2 BLAS threads, each under 1 min):
+  fitted_power_probe.py      -> fitted_power_probe_retmin.out, _raw.out, _pool.out   (A.6 power of the FITTED model)
+  garch_r2_probe.py          -> garch_r2_probe.out                                   (T1.3's known outcome)
+  har_span_probe.py          -> har_span_probe.out                                   (T3.2's HAR-span claim)
+  mg_regen_probe.py          -> mg_regen_probe.out                                   (the paper's Mackey-Glass data)
+  mg_juniper_memory_probe.py -> mg_juniper_memory_probe.out                          (recall vs forecast)
+  target_outliers.py, input_jumps.py                                                 (data integrity; console, quoted below)
+  extract_ipynb_code.py on download-neurips2019-mg/mackey-glass.ipynb (sha256 c74ffe8c598670e343181ed8b6cafed9d369e5017cc8ff593a2a24e6f8fe9b52)
+     and download-neurips2019-capacity/capacity.ipynb (both read as JSON, never executed)
+  build_fixes.py -> ../fixes.json; check_patched_tables.py -> probes/plan_patched_check.md (a patched scratch copy)
+
+======================================================================================================================
+DB-1  BLOCKER  Part 1.2, E1 to E3: the "would support" criteria test whether a cause is PRESENT, not whether it
+               EXPLAINS the missing skill; the synthesis would mark E1 to E3 supported on evidence the study already
+               showed is not explanatory. E1's "would refute" can never be met.
+----------------------------------------------------------------------------------------------------------------------
+Claim (E1 support): "a clause of the paper the code gets wrong; a numeric disagreement with a known-good implementation
+  beyond tolerance"
+Claim (E2 support): "a paper-faithful LMU trained end to end beats Juniper's model on a known task, or on the study's
+  datasets, by more than noise"; (E2 refute) "parity on known tasks and on the study's datasets"
+Claim (E3 support): "a known-structure benchmark the model fails only because of the representation (for example a
+  volatility benchmark whose strongest term is the excluded last day)"
+Claim (E1 refute): "every paper clause FAITHFUL or a documented EXTENSION; agreement within tolerance"
+Evidence:
+- E1 is already "supported" before L0 runs. The study found implementation defects (its C.3: the linear/gcv path
+  blows up by 13 orders of magnitude, and "null_model does not abstain"; its H.2 R1, R2), and the plan's own O3 is a
+  code-against-equation-(4) difference (plan 3.2). The study also showed they do not explain the return null:
+  - the best configuration (rff ridge 1e5, untouched by C.3) ties the constant predictor (study G.1: -0.0036068
+    against -0.0036011);
+  - `const_guard` + `null_abstain` remove the blow-ups and leave every row below zero (E.1);
+  - reading the last observation does nothing that helps on returns (D: rff/1.0 -0.0948 -> -0.1033, rff/1000
+    -0.0040 -> -0.0040).
+- E2's "or ... a known task" lets a capacity gap on Mackey-Glass or psMNIST alone support E2. Those are high
+  signal-to-noise tasks. At the equities' signal level the study found the opposite constraint: "every change that
+  reduces the number of free directions ... moves cv_r2 toward the constant predictor" (study D). A trained LMU has
+  more free parameters, not fewer. E2's refutation "parity ... on the study's datasets" is guaranteed by the null
+  (every configuration ties the constant predictor), so it carries no information. "by more than noise" names no
+  margin and no test.
+- E3 is already "supported" on volatility: raw levels make linear/gcv fail on |r| (study F.1: -0.9341 raw against
+  +0.0772 `ret_range`). Scale-free inputs and `current` alignment gave no skill on returns (D).
+- E1's refutation is unreachable. P7, P8 and P11 (hidden state, encoders, BPTT) are deliberate omissions in the design
+  of record (plan 3.2 O4), and L0 has a DELIBERATE-OMISSION verdict class (Part 5), so "every clause FAITHFUL or a
+  documented EXTENSION" can never hold.
+Fix: two verdicts per explanation:
+  - presence: is the cause there?
+  - explanatory share: is the cause's measured or bounded effect on the A.6 outcome at or above the fitted model's
+    detection floor (T1.2)?
+  E1's refutation admits DELIBERATE-OMISSION (passed to E2). E2 is tested by equivalence tests with margins, on tasks
+  above both models' floors. Each row cites the study's prior. fixes.json DB-1 (rows E1, E2, E3).
+
+======================================================================================================================
+DB-2  BLOCKER  E4 and E5 have the same "would support" condition: no planned measurement separates them, and the
+               synthesis's recommendation depends on which one holds.
+----------------------------------------------------------------------------------------------------------------------
+Claim (E4): "the minimal R2 the actual model detects through the actual protocol exceeds the plausible effect size"
+Claim (E5): "the literature's out-of-sample R2 for this setting lies below the protocol's detection floor"
+Claim (E5 definition): "(near-)unpredictable at this horizon and universe size"
+Evidence:
+- E4's own description defines its "plausible effect size" as "effects of the size the literature makes plausible",
+  that is, the literature's out-of-sample R2. "floor > plausible" and "plausible < floor" are one inequality, so both
+  rows turn on it together.
+- Part 11's recommendations diverge on it: "the next study's design (target, data, protocol, criterion), following
+  from E4 and E5" means more data and tickers under E4, another target under E5. The arc would choose arbitrarily.
+- E5 is judged from the literature alone (both its criteria cite published results). "universe size" is a property of
+  the study's power, which is E4, not of the target.
+- DB-3's probe shows E4's inequality will hold whatever the literature says.
+Fix:
+- E4 means the effect exists but the study's design cannot see it. E5 means the target itself is (near-)unpredictable.
+- Separate them with a higher-power design reachable in process. The existing 2015-2022 NPZs of megacap5, sector5, C1
+  and C2 pool into 20 distinct tickers: four times a five-ticker pool's rows. The oracle floor falls roughly in
+  proportion if residuals were independent, less with cross-correlation.
+- On that pool, test standard predictors (historical mean, AR(1), short-term reversal, a linear model on returns: T3.1
+  and T3.3).
+- If no in-scope design brings the floor below the literature's effect size, report E4 and E5 jointly as "not
+  separable with this data", and recommend what is right under both.
+- Drop "universe size" from E5.
+fixes.json DB-2 (rows E4 and E5, plus a closing paragraph).
+
+======================================================================================================================
+DB-3  BLOCKER  Part 10's stated inference is invalid in both directions.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "If it does, the equities null is about the task or the protocol (E4, E5); if it does not, about the model or
+  its inputs (E1 to E3)."
+Evidence:
+- The known-outcome benchmarks have large effects: Mackey-Glass NRMSE 0.05 against 1, psMNIST 97%, GARCH |r| R2 about
+  0.1, delay reconstruction near-exact.
+  - Passing them does not exclude a cause that binds only at small effects.
+  - Failing one does not show that its mechanism operates at the equities' effect size.
+- What links them to the null is the model's detection floor on returns. Lane D-B measured it.
+  - Probe set-up (fitted_power_probe_*.out): a signal is injected into AAPL 2015-2022 look-back 64's real returns, as
+    a random direction of the configuration's own memory columns (theta fixed at 91). That is the best case for the
+    model. A.6 is scored through the harness's fast path, fold by fold.
+  - Raw inputs (the service's), linear ridge 1e4 and rff ridge 1e5 (carried row (a)): power 0 of 20 at R2 0.02 and
+    at R2 0.05; 3 of 20 and 2 of 20 at R2 0.10.
+  - `returns_min` inputs, linear ridge 1,000 and gcv: 0.70 and 0.50 at R2 0.02; 0.97 and 0.83 at R2 0.05; 0 of 30 at
+    R2 0.005.
+  - megacap5 2015-2022 look-back 64: raw linear ridge 1e4 has power 0.10 at R2 0.02 and 0.95 at 0.05; `returns_min`
+    has 0.50 at 0.02.
+  - At R2 0.005 on megacap5, the fitted model's median R2 against the train mean is negative (-0.0054 raw, -0.0034
+    returns). Estimation variance swamps a real signal.
+- So on returns the model and protocol detect nothing below roughly R2 0.02 to 0.1. Whatever L0, L4, T1.1, T1.3, T1.4
+  or tier 2 find, it reaches the null only through that floor.
+Fix: restate the question (fixes.json DB-3):
+  - the benchmarks calibrate the model's detection as a function of effect size and structure;
+  - the null bears on E1 to E3, E6 and E7 only above the fitted floor;
+  - the floor itself is the E4 and E7 measurement.
+
+======================================================================================================================
+DB-4  BLOCKER  T2.1's "known outcome" comes from a 15-step RECALL task, not a 15-step forecast. Whichever orientation
+               L5 runs, a comparison with 0.054 does not measure E2.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "| T2.1 | Mackey-Glass in the paper's setup (section 3.3: time constant 17, 15 steps ahead) | NRMSE: LMU 0.054,
+  LSTM 0.079, hybrid 0.050; the identity predictor about 1.623 and the zero predictor 1 (the paper's Table 2) | E2 |"
+Evidence:
+- The paper's code: github.com/abr/neurips2019, branch `paper`, experiments/mackey-glass.ipynb (downloaded, sha256
+  c74ffe8c...9b52, read as JSON, not executed).
+  - `generate_data` sets `Y = X[:, :-predict_length, :]` and `X = X[:, predict_length:, :]`, and returns
+    `(X[:cutoff], Y[:cutoff])`. `fit` calls `model.fit(train_X, train_Y, ...)`.
+  - So the input at step t is x[t+15] and the target is x[t]. For 4,985 of each sequence's 5,000 steps, the target is
+    a value the network saw 15 steps EARLIER.
+  - Its printed outputs are Table 2: "LSTM 7.940", "LMU 5.438", "Hybrid 5.049", "Baseline 162.274" (percent; the
+    baseline is test_X used as the prediction). Its training times, 20.34, 12.89 and 16.21 s per epoch, are Table 2's.
+- Lane D-B, on regenerated data (mg_juniper_memory_probe.out): Juniper's fixed memory (the harness's
+  `final_memory_block`) with a plain least-squares linear readout scores NRMSE:
+  - in the notebook's (recall) orientation: 0.0098 (L 32, d 8, theta 24), 0.0002 (L 32, d 16, theta 30) and 0.0039
+    (L 64, d 16, theta 60). That is 5 to 270 times better than the trained 4-layer LMU's 0.054;
+  - in the forecast orientation the plan states: 0.486, 0.481 and 0.393. That is 7 to 9 times worse.
+  Recall measures linear delay memory (the domain of T1.1, N6 and C4). A forecast has no published LMU number.
+- Rerun spread: Chilkuri and Eliasmith (tmp/reeval/papers/plmu2021.txt, their Table 3) reran the three models and got
+  LSTM 0.059, LMU 0.049 and Hybrid 0.045 (against 0.079, 0.054 and 0.050). Their frozen-memory single-layer model
+  (d 40, theta 50, dense layers), the configuration closest to Juniper's with an MLP readout, scores 0.044.
+- Obtainability: the notebook generates its own data.
+  - The generator is adapted from mila-iqia/summerschool2015 rnn_tutorial/synthetic.py: legacy RandomState(0), 10
+    Euler substeps per sample, tau 17, tanh(x - 1), the global mean removed, 128 x 5,115 steps, 100 steps of washout.
+  - Lane D-B's re-implementation (mg_regen_probe.out) gives the identity fingerprint 1.62228, against the notebook's
+    1.62274 (0.03%). The data is reproducible in distribution but not trajectory-exact: a chaotic recurrence amplifies
+    last-bit pow() differences between hosts.
+  - juniper-data's `mackey_glass` generator at its defaults is a different series: Euler at sample_dt 1, x0 0.5, no
+    tanh. Its identity NRMSE at horizon 15 is 1.596 (centered), with lag-15 autocorrelation -0.273. The June bench used
+    it at horizon 1 (EVALUATION-FINDINGS section 3: r2 0.9999).
+- In the same row: the identity (1.623) and zero (1) values are in section 3.3's text, not Table 2, which lists only
+  LSTM, LMU and Hybrid.
+What makes the comparison meaningful:
+  - The recall orientation reproduces Table 2 with K1, only to show that K1 runs as its authors intended.
+  - The E2 comparison runs in the forecast orientation:
+    - K1 in the paper's 4-layer configuration (n 49, d 4, theta 4, about 18k parameters) and in the parallel LMU's
+      single-layer one;
+    - against Juniper's linear, RFF and MLP readouts, with the MLP width matched to about 18k trainable parameters;
+    - (d, theta, L) chosen on a validation split (the notebook used validation_split 0.5);
+    - at least three seeds per model.
+Fix: fixes.json DB-4.
+
+======================================================================================================================
+DB-5  MAJOR  T1.2's R2 range cannot locate the detection floor it exists to find.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "a panel with an injected signal of known population R2 (0.0005 to 0.02)"
+Evidence:
+- The study's full-scale oracle reaches only 0.68 to 0.75 at R2 0.02 on one ticker (validation/validation-laneB/
+  s04_power.out); its 80% point is about 0.025.
+- The fitted model is far lower for the study's own carried configurations: 0 of 20 at 0.02 and at 0.05 on raw inputs,
+  and 0.10 on a pool at 0.02 (DB-3).
+- With 0.02 as the top level, the carried rows' curve is flat at zero, and the floor is bounded only from below.
+Fix:
+- Levels: 0, 0.001, 0.002, 0.005, 0.01, 0.02, 0.035, 0.05, 0.075, 0.1, 0.15 and 0.2. Extend them until each
+  configuration's power exceeds 0.9, or report the floor as "above the top level".
+- Fit a probit in sqrt(R2). The oracle's dm_t grows as sqrt(T R2), and s04's AAPL row is linear in sqrt(R2) on the
+  probit scale (slope about 18.5).
+- Report R2 at 50% and at 80% power, with a bootstrap interval.
+Text: the T1.2 specification in fixes.json DB-10.
+
+======================================================================================================================
+DB-6  MAJOR  T1.2's "known outcome" is the measurement itself. The outcomes that are known are not stated, and the
+             study words one of its bounds wrongly.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "| the detection-power curve of the actual model through the actual criterion: the study's I.3 item 2 |"
+Evidence: a known outcome must be something the run can fail. Three exist.
+  (i) An upper bound. The SHRUNK oracle (the study's s06) bounds a fitted model's power; the full-scale oracle does
+      not. In lane D-B's probe a ridge-shrunk fit beat the full-scale oracle on the same draws (`returns_min`, linear
+      ridge 1,000, AAPL): 0.70 against 0.57 at R2 0.02, and 0.97 against 0.83 at 0.05. The study's F.1 calls both
+      figures "upper bounds on any fitted model's power"; only its I.1 caveat ("the shrunk-oracle figures ... are the
+      binding ones") is right.
+  (ii) Size. At R2 0 the rejection rate must not exceed about 0.025 (one-sided t > 2). With the real returns as the
+      noise, every R2 = 0 repetition is the same deterministic run: in the probe all 30 were identical (R2 against the
+      train mean +0.0008, dm_t +0.19). The size cannot be measured without a null arm with resampled noise.
+  (iii) Reproduction. The new script's oracle arm, run on lane B's seed (20261201), must reproduce
+      `validation/validation-laneB/s04_power.json`. That ties T1.2's injection and criterion to the study's code.
+Fix: fixes.json DB-6 (the T1.2 row).
+
+======================================================================================================================
+DB-7  MAJOR  T1.2's signal, R2 definition, noise and configurations are unspecified, and each changes the curve
+             materially. Its bearing on E2 is wrong.
+----------------------------------------------------------------------------------------------------------------------
+Claims: "the signal linear in the window (in the memory's span), then non-linear"; "at the study's sample sizes and
+  folds"; bears on "E4, E2"
+Evidence:
+  (a) Persistence. A signal in the memory's span is a smooth function of up to theta days of inputs. On AAPL its lag-1
+      autocorrelation is +0.82 to +0.88 (probe), against 0 for the study's i.i.d. oracle signal. On the same dataset
+      the full oracle's power at R2 0.02 is 0.57 (returns-span signal), 0.75 (raw-span) and 0.75 (i.i.d., s04).
+  (b) R2 in a panel. The study's oracle scales the signal by the pooled eval-row sd (s04 line 88:
+      `s_sd = sig_y * np.sqrt(rho / (1.0 - rho))`), so each ticker's R2 differs with its volatility. On megacap5
+      2017-2024 the train sd per ticker runs from 0.018 to 0.031 (target_outliers.py), so per-ticker R2 differs by up
+      to 3x.
+  (c) Noise. Real returns give power conditional on the realized path. The one-ticker datasets are all AAPL (4 of 12;
+      study A.4), so "one ticker" means AAPL 2015-2024.
+  (d) Configuration. At R2 0.02 power runs from 0.00 (raw inputs, carried row (a)) to 0.70 (`returns_min`, linear
+      ridge 1,000). The plan names no configuration.
+  (e) O3. A signal on the window-end day's return lies outside the memory's span under `previous` alignment, so its
+      power is about 0 at any R2. That is a direct E3 test on the return target, at the plausible effect scale, and
+      T1.2 omits it.
+  (f) "then non-linear ... E2". Testing E2 needs the trained LMU fitted on every repetition (BPTT x 200 repetitions x
+      12 levels x the datasets), which is infeasible at Monte Carlo scale. The fitted-against-oracle gap T1.2 measures
+      is estimation variance (DB-14 b), which a trained LMU's extra parameters widen. Reading it as E2 inverts the
+      conclusion.
+Fix: the T1.2 specification block in fixes.json DB-10:
+  - injection into the real returns, reported per dataset, plus a block-bootstrap null arm;
+  - per-ticker R2;
+  - an i.i.d. signal and a memory-span signal;
+  - an O3 arm;
+  - the configurations named;
+  - bears on E4 and E7, and on E3 through its arms; not on E2.
+
+======================================================================================================================
+DB-8  MINOR  T1.2 states no repetition count, Monte Carlo error or compute budget.
+----------------------------------------------------------------------------------------------------------------------
+Evidence:
+- Monte Carlo error. The SE of a power p from N repetitions is sqrt(p (1 - p) / N): at most 0.035 at N = 200 (0.028 at
+  p 0.8), which is lane B's N.
+- Precision of the floor. s04's AAPL row reads 0.42 at 0.01, 0.73 at 0.02 and 0.98 at 0.05, a probit slope of about
+  18.5 per unit sqrt(R2). From 200 repetitions at levels bracketing the 80% point, SE(R2_80) is about 0.0016, about
+  6.5% relative.
+- Cost per repetition. The memory does not depend on the target, so with the harness's block cache a repetition is one
+  readout fit per fold. Measured per 5-fold cross-validation at 1 BLAS thread:
+  - AAPL look-back 64: 0.014 s (`returns_min`, linear ridge 1,000), 0.022 s (gcv), 0.033 s (raw, linear ridge 1e4),
+    0.131 s (raw, RFF 256, ridge 1e5);
+  - megacap5 look-back 64: 0.027 s and 0.161 s.
+- Total. 12 datasets x 12 levels x 200 repetitions x 5 configurations x 2 signal structures, plus the null arm, is
+  about 300,000 cross-validations. With RFF pools estimated at about 0.6 s each, that is of the order of 20 to 40 CPU
+  hours. The sweep path without the cache (0.7 to 8 s per cross-validation in the study's s1_ofat and g02 records)
+  would cost 10 to 100 times more.
+Fix: in fixes.json DB-10's specification block.
+
+======================================================================================================================
+DB-9  MAJOR  T1.3's "known outcome" depends on choices the plan leaves open, and it is not a usable target at the
+             study's sizes.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "| T1.3 | GARCH(1,1) returns with realistic parameters; target the absolute return | the optimal forecast's R2,
+  computed by simulation at large N | E2, E3 |"
+Evidence (garch_r2_probe.out; numpy, seeded):
+- Population R2 of E[|r| | past] for |r|:
+  - normal innovations, (alpha, beta) = (0.05, 0.94), (0.08, 0.90), (0.10, 0.85): 0.099, 0.104, 0.072;
+  - innovations t(6), t(5), t(5) at the same three settings: 0.116, 0.214, 0.104.
+- The same oracle scored as the study scores (pooled R2 against each fold's train mean; one ticker; 6 blocks, 5
+  expanding folds, a 64-row embargo; 300 series):
+  - means +0.107, +0.126, +0.075, +0.118, +0.128, +0.098;
+  - sds 0.068, 0.076, 0.032, 0.078, 0.085, 0.058;
+  - 90% ranges up to [+0.031, +0.274].
+  A large-N number cannot be the pass point for one study-sized realization.
+- The inputs are unstated, and the expected outcome depends on them:
+  - under symmetric innovations |r_t| is uncorrelated with every linear function of past signed returns, so signed
+    returns with a linear readout have R2 at most 0 (a free negative control);
+  - `absret` with a linear readout approximates the oracle;
+  - raw levels need price paths and 14 other features that GARCH does not generate.
+Fix: fixes.json DB-9, and the T1.3 specification in DB-10:
+  - parameters from QMLE fits to each study ticker's train partition, plus a grid; Student-t innovations;
+  - at least 200 series at the study's sizes;
+  - the model and the oracle scored on the same series, the outcome a paired ratio with an interval;
+  - input and readout cells enumerated, each with its expected outcome.
+
+======================================================================================================================
+DB-10  MAJOR  T1.4's bands are too loose to detect the regression it exists to find.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "| T1.4 | the June Δt-proof tracks and datasets (...) on the pinned model | the ratified acceptance bands (OQ-14) |
+  E1 (regression) |"
+Evidence:
+- The bands (EVALUATION-DESIGN section 6) are relative and wide:
+  - variable-Δt at least 25% lower RMSE than fixed-Δt (June measured +57%);
+  - the LMU "≥ the linear ridge baseline within fold noise";
+  - multi_sine within about 10%.
+  A model that lost half its Δt advantage, or most of its margin over linear ridge on irregular_sine (r2 0.988 against
+  0.902), would still pass.
+- The bands were acceptance criteria for a thesis, not reference values. June's recorded numbers are the reference
+  (EVALUATION-FINDINGS section 3: irregular_sine RMSE 0.153 / 0.358 / 0.445 / 0.440; multi_sine 0.000; mackey_glass
+  0.0025, r2 0.9999; full table in `juniper-recurrence/bench/results/REPORT.md`).
+- The datasets have moved since June (the val partition, decision 11, generator 3.0.0; `bench/datasets.py` now
+  composes the full view). Equal inputs must be shown before any number is compared.
+Fix: fixes.json DB-10.
+
+======================================================================================================================
+DB-11  MAJOR  T3.2: the cost of O3 cannot be identified from "a shortfall concentrated in the most recent lag", and
+              the study already measured it.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "The LMU's linear readout spans HAR-like kernels over its window, except the last day, which O3 excludes; a
+  shortfall concentrated in the most recent lag is evidence for E3"
+Evidence (har_span_probe.out: the impulse responses of the harness's `final_memory_block`, L 64, 1 day per step; a HAR
+kernel with equal daily, weekly and monthly weights):
+- Under the service's `previous` alignment the readout's kernel is identically zero at lag 1 (the plan's own N5). A
+  lag-1 shortfall is therefore guaranteed by construction and says nothing beyond O3's existence. The best HAR kernel
+  in the span has a relative L2 error of 0.92 at every (d, theta) tried; lag 1 holds 85% of the kernel's squared norm.
+- With the last day included (`current`), the error depends on (d, theta): 0.357 (d 4, theta 21), 0.065 (d 8, 21),
+  0.229 (d 8, 44), 0.061 (d 16, 44), 0.065 (d 16, 91), 0.015 (d 32, 91). At the study's volatility optimum (d 2 to 8;
+  F.2), a recent-lag shortfall is confounded with the basis's resolution (E2, L2 D7).
+- The skill cost of O3 on volatility is already measured: the study's F.2 (`current` raises cv_r2 by +0.010 to +0.030
+  and lowers `dm_t` on 12 of 12 datasets for `ret_range`) and H.2 R3.
+Fix: fixes.json DB-11:
+  - a 2 x 2: HAR with and without its 1-day term, against the LMU with `previous` and `current` alignment at d 4, 8
+    and 16;
+  - O3's cost read as a difference of differences, with F.2 as the prior and paired intervals;
+  - the per-ticker mean (the study's I.3 item 8) as a baseline on pools.
+
+======================================================================================================================
+DB-12  MAJOR  T3.1 names no model, duplicates L2, and its nested-model test answers a different question.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "| T3.1 | returns against the historical mean, with the nested-model test L2 rules on | the expected sign and size
+  from L1's RQ4 sources | E5, E4 |"
+Evidence:
+- The LMU against the historical mean is the study's A.6 question (302 configurations, G.1). Its recomputation under a
+  nested-model test is already L2's ("a nested-model test on the stored predictions", Part 7 Method).
+- A Clark-West-type test asks whether the larger model's population coefficients are non-zero. A.6's DM against the
+  train mean asks whether the fitted forecast beats the mean. A verdict "changed" by switching tests answers another
+  null and, unless pre-registered, is a rescue. Across 302 configurations it also needs multiplicity control.
+- "the expected sign and size from L1's RQ4 sources": the literature reports the target's predictability (E5) in its
+  own universes, horizons and metrics, not this model's.
+Fix: fixes.json DB-12:
+  - T3.1 tests standard predictors on the study's datasets and on the 20-ticker pool, as the E5 data test;
+  - the LMU recomputation stays with L2, with both tests reported.
+
+======================================================================================================================
+DB-13  MAJOR  T3.3 is ill-posed on the study's universes, and its "known" size and its floor are in other units.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "| T3.3 | short-term reversal in the cross-section of the study's universes | the published sign and size, set
+  against T1.2's detection floor | E5, E4 |"
+Evidence:
+- The AAPL datasets (4 of 12) have no cross-section.
+- A five-stock Spearman correlation on one date has a null sd of 1/sqrt(n - 1) = 0.5. Over about 1,265 dates the mean
+  IC's SE is therefore about 0.014, and 80% power needs a mean IC of about 0.04.
+- The classic reversal results are weekly or monthly portfolio spreads in broad universes, not a five-stock daily IC or
+  a per-stock R2, so "the published size" is not known for this setting.
+- T1.2's floor is an R2 through A.6. It is not commensurable with a cross-sectional IC.
+- The study already measured a time-series reversal sign: D (IC negative in 45 of 60 development folds) and, post hoc,
+  g10 (pooled IC negative on 8 of 8 confirmation sets), never with skill.
+Fix: fixes.json DB-13:
+  - run T3.3 on the 20-ticker pool, with its power stated in its own metric;
+  - state the known outcome in the same metric;
+  - cite the study's D and g10 as the prior.
+
+======================================================================================================================
+DB-14  MAJOR  The explanation set misses three plausible explanations, one of them with direct evidence. T1.2's
+              bearing on E2 is misattributed.
+----------------------------------------------------------------------------------------------------------------------
+Claim: Part 1.2's lead, "The study's measurements are consistent with five explanations", and E1 to E5 as the
+  complete set.
+(a) Input data integrity.
+  Evidence: input_jumps.py, run on megacap5_2017-2024_lb64 (the study's NPZ), reads every window-end row by ticker and
+  date.
+  - `total_shares` and `market_cap` jump by the split factor at the first filing after each split:
+    - AMZN x20.03 / x22.10, between 2022-07-28 and 2022-07-29;
+    - GOOGL x19.85 / x21.37, between 2022-07-26 and 2022-07-27;
+    - NVDA x4.01 / x4.22, between 2021-08-19 and 2021-08-20;
+    - AAPL x3.98 / x3.75, between 2020-10-29 and 2020-10-30.
+  - `close` is split-adjusted. Its largest day moves are x0.85 to x1.24, all on real market days (2020-03-16, AMZN
+    2022-04-29, NVDA 2023-05-25).
+  - Before each filing, `market_cap` is understated by the cumulative split factor. NVDA's minimum is 1.405e9: a close
+    of 2.387 (adjusted for the 2021 and 2024 splits) times 5.886e8 as-filed shares, about 40 times below its actual
+    value.
+  - A back-adjusted price level also encodes splits after the row's date, here after the dataset's own end date (the
+    2024 split, in a window ending 2024-01-01).
+  - Two unexplained study results are consistent with this:
+    - C.3 mechanism 3: a `total_shares` memory column at |z| 823 in eval, found on AAPL 2017-2024 look-back 64, whose
+      `total_shares` jumps x3.98 on 2020-10-30, inside fold 2's eval block;
+    - the megacap5 raw-input volatility failures that F.1 left unexplained (R2 -2.20 and -2.56).
+  - The target is clean: target_outliers.py finds the largest |y| at 0.14 to 0.22, all on real market days.
+  - No line measures the data. L2's D1 lists "corporate actions, look-ahead and point-in-time data" only as a practice
+    domain.
+  - This bears on E3 and on the volatility results more than on the return null (the scale-free return inputs exclude
+    these columns), so it needs a row of its own.
+(b) Estimation variance (dimension against sample).
+  - Evidence: the study's own D ("every change that reduces the number of free directions ... moves cv_r2 toward the
+    constant predictor"), and DB-3's probe: a signal of R2 0.005 lying in the memory's own span leaves the fitted
+    model below the train mean on megacap5.
+  - This is neither E2 (capacity: too little) nor E4 (the test's power). It predicts that a lower-dimensional model
+    beats the mean where this one cannot.
+  - T1.2's fitted-against-oracle gap measures it, yet the plan attributes T1.2 to "E4, E2".
+(c) Non-stationarity.
+  - The expanding folds average away a relation whose sign may drift.
+  - The study's reversal sign is fold-dependent: for `returns_min` it is negative in 45 of 60 development folds but in
+    only 19 of 40 confirmation folds.
+Fix:
+  - rows E6, E7 and E8 (fixes.json DB-2, appended to the table);
+  - the count in Part 1.2's lead (fixes.json DB-14);
+  - every "E1 to E5" in Part 2 (G6, Success), Part 4.1 (row S), Part 10 and Part 11 becomes "E1 to E8".
+
+======================================================================================================================
+DB-15  MAJOR  The multiple-testing plan and the pre-registration do not prevent post-hoc rescue.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "states, per benchmark: the dataset and its generator, the configurations, the metric, the expected outcome with
+  its tolerance and its source (a derivation or a published table), and which of E1 to E5 a pass or a fail bears on.
+  Its sha256 is recorded in this document before the first run."
+Evidence: the pre-registration is missing eight things.
+  (1) The decision rule from outcomes to verdicts, including what counts as inconclusive.
+  (2) The tests, their alpha and the multiplicity control across about nine benchmarks x configurations x 12 to 20
+      datasets. "k of 12" tallies run over datasets that share AAPL and 2017-2021 (study A.4: "D is far from 12
+      independent samples").
+  (3) The Newey-West lag rule.
+      - The study's round-1 BLOCKER B1 was a lag-dependent verdict: the positive control passed on 20 of 20 datasets
+        at lag 7, 13 at lag 15 and 7 at lag 30 (F.1).
+      - Its I.3 item 9 asks for several lags or a block bootstrap.
+      - Tier 3 reuses the DM test without a rule.
+      - Part 1.1 restates the control's 12/12, 8/8 and 9/12 without the lag caveat.
+  (4) Equivalence margins for every parity claim (E2's refutation, T3.2's "strong baselines").
+  (5) How configurations are chosen: fixed in advance, or tuned on a named validation split, never on the benchmark's
+      test data. T2.1 needs this most.
+  (6) Repetitions, seeds and a stopping rule.
+  (7) A deviation log and a commitment to report every run.
+  (8) Integrity.
+      - This document lands in Phase 0, so "recorded in this document" needs a later pull request.
+      - The timestamp should be a signed commit of the pre-registration, pushed before the first L5 run.
+      - Every L5 output should carry the pre-registration's sha256, and the scripts should refuse to run when it
+        differs.
+Fix: fixes.json DB-15.
+
+======================================================================================================================
+DB-16  MAJOR  As designed, the synthesis cannot reach discriminating verdicts. It will default to "everything
+              supported" or to "undetermined".
+----------------------------------------------------------------------------------------------------------------------
+Claim: "An explanation ledger: E1 to E5, each with its verdict (supported, refuted, undetermined) and the line
+  documents' sections behind it."
+Evidence:
+- Under the criteria as written:
+  - E1 is supported by any DEFECT, and the study's R1 and R2 already exist;
+  - E2 is supported by any known-task gap, or refuted by return-target parity, which the null guarantees;
+  - E3 is already supported on volatility;
+  - E4 and E5 move together (DB-2).
+- With the fitted floor at R2 0.02 to above 0.1 (DB-3), no return-target measurement can adjudicate E1 to E3 as
+  explanations of the null.
+- The verdict scale has no "present but not explanatory" class, no effect-size statement and no rule for conflicting
+  evidence.
+Fix: fixes.json DB-16:
+  - two verdicts per explanation;
+  - the pre-registered decision rule;
+  - the expected default, stated in advance.
+
+======================================================================================================================
+DB-17  MINOR  T1.1: one of its outcomes is a tautology, the other is unquantified, and the task is measured three
+              times.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "near-perfect when theta omega is well below d (paper section 3.1); the fitted readout at least as good as the
+  analytic one in sample"
+Evidence:
+- The analytic decoder of equation (3) is a linear map of the memory. An unregularized least-squares readout therefore
+  cannot do worse in sample, by construction. With ridge > 0 it can. Either way the clause is not a known outcome.
+- "near-perfect" is the paper's qualitative "near-perfectly, since θω = 10 ≪ d" (lmu2019.txt section 3.1). Its numbers
+  exist only as Figure 3.
+- The capacity notebook (abr/neurips2019 `paper`, experiments/capacity.ipynb, downloaded and read as JSON) prints no
+  MSE. It evaluates LMU-0 with epochs=0 (the Legendre initializer), theta = T - 0.5 ("nengolib/issues/169"), a
+  max-normalized nengo WhiteSignal (high 10 Hz), and the MSE after the first T steps.
+- The same task is L0's N6 and L4's C4.
+Fix: fixes.json DB-17:
+  - the known outcome is the analytic decoder's MSE, derived for the input's spectrum;
+  - the comparison is made out of sample;
+  - T1.1 is merged with N6.
+
+======================================================================================================================
+DB-18  MINOR  T2.2 cites the wrong comparator for Juniper's architecture and leaves classification unspecified.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "| T2.2 | permuted sequential MNIST (stretch; only if T1 and T2.1 leave the capacity question open) | the paper's
+  97.15% for the trained LMU (section 3.2) | E2 |"
+Evidence:
+- A linear readout of a fixed linear memory is a linear classifier on a linear compression of the 784 pixels. Its
+  reference is the paper's feed-forward baseline: 92.65% (Table 1, "how well we should expect a model to perform ...
+  supposing it linearly memorizes the input").
+- A frozen memory with trained dense layers (Juniper with an MLP readout) is the parallel LMU's configuration. It
+  scores 98.49% (plmu2021.txt Table 2; d 468, theta 784), above the trained LMU.
+- Juniper's model is a regressor (`build_lmu_regressor`), so the plan must say whether labels are regressed one-hot or
+  classified with a softmax.
+- The gate is vague.
+Fix: fixes.json DB-18.
+
+======================================================================================================================
+DB-19  MINOR  Part 4.4's duplication rule does not fit Monte Carlo or TensorFlow-trained numbers, and L5 re-measures
+              study results without saying what is new.
+----------------------------------------------------------------------------------------------------------------------
+Claim: "seeds are fixed and recorded; every headline number is computed twice by independent paths (two processes, two
+  implementations, or the harness and the model API) and compared exactly or within a stated tolerance;"
+Evidence:
+- Two processes on one seed prove determinism, not correctness.
+- On different seeds, a Monte Carlo number differs by its Monte Carlo error, and no tolerance for that is stated.
+- keras-lmu training on CPU is not bit-reproducible without op-determinism settings.
+- Re-measured without saying what is new:
+  - T3.2's alignment effect (the study's F.2 and H.2 R3);
+  - T3.3's reversal sign (D, g10);
+  - T1.1 (the same as N6 and C4);
+  - T3.1 (A.6, plus L2's recomputation);
+  - T1.4's mackey_glass row (horizon 1), beside T2.1.
+Fix: fixes.json DB-19, and a "new against the study" column in each tier table.
+
+======================================================================================================================
+DB-20  NIT
+----------------------------------------------------------------------------------------------------------------------
+(1) The table's "Lines" column omits L5 for E1, although T1.1 and T1.4 bear on E1. Fixed in DB-1's E1 row.
+(2) T2.1 attributes the identity and zero predictors to "the paper's Table 2". They are in section 3.3's text. Fixed
+    in DB-4.
+(3) Part 4.5 says lanes write to `tmp/reeval-design-r<N>-<lane>/`; this round uses `tmp/reeval-design-r1/lane-<id>/`.
+    fixes.json DB-20.
+(4) Outside this lane's parts: L3's V4 row (frozen line 431) puts unescaped pipes inside a code span ("`|exp(z)|`"),
+    which GitHub splits into extra cells. check_patched_tables.py counts 4 columns there against the header's 2. The
+    fix is "`\|exp(z)\|`" (fixes.json DB-20).
+
+======================================================================================================================
+DB-21  MINOR  The tier 2 and tier 3 comparisons have no minimum detectable difference and no negative control.
+----------------------------------------------------------------------------------------------------------------------
+Evidence:
+- Only T1.2 carries a power analysis.
+- The study could not tell the LMU from a rolling mean of |r| (F.2: a paired lead of +0.0071 cv_r2, positive on 7 of
+  12), so differences of that size are below its resolution.
+- T3.2's LMU-against-HAR and alignment differences, and T2.1's K1-against-Juniper difference, each need a minimum
+  detectable difference at their sizes before "parity" or "shortfall" is read.
+- No benchmark carries a known-null control through the full pipeline. Examples: the target permuted across dates
+  within folds (expected pass rate about the test's size); T1.3's cell with signed returns and a linear readout
+  (expected R2 at most 0).
+Fix: each benchmark's pre-registration entry states its minimum detectable difference and its negative control.
+
+======================================================================================================================
+RULE SLIPS
+- One write outside tmp/reeval-design-r1/lane-DB/. Importing the study harness with importlib (Python -I, without -B)
+  created or rewrote its bytecode cache:
+  util/ad-hoc/__pycache__/2026-12-01_lmu_equities_harness.cpython-314.pyc (mtime 2026-12-03 04:52:19Z, during my first
+  fitted_power_probe run).
+  - The file is gitignored (.gitignore: `__pycache__/`, `*.pyc`) and regenerable. I left it in place.
+  - Later runs that did not import the harness used -B.
+  - Two other new .pyc files predate my first harness import, and are not mine: juniper-recurrence-model's
+    data.cpython-314.pyc at 04:43:20Z and this worktree's util/__pycache__/open_signed_pr.cpython-314.pyc at
+    04:45:26Z.
+- No other slip:
+  - no git command was run;
+  - nothing was written under /tmp or /var/tmp;
+  - no environment variable or credential was printed;
+  - no service, stack or suite was started;
+  - no package was installed;
+  - the two GitHub notebooks were downloaded with curl (no identifying data sent), each into its own directory, and
+    read as JSON only;
+  - every probe stayed under a minute of CPU at 1 to 2 BLAS threads.

@@ -1,0 +1,117 @@
+DESIGN REVIEW ROUND 1 -- ORCHESTRATOR DECISIONS (2026-12-03, session 2423cb40)
+Plan under review: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md v0.1
+(frozen copy tmp/reeval-design-r1/plan_v0_1_frozen.md, sha256 a9efc7e58cd81f212dd00b132fa394ac6043a7436bbfffe9ebf62d1c27ca0fc4)
+Lanes: D-A numerics/faithfulness (16 findings), D-B statistics (21), D-C coverage (17), D-D factual re-probe (33).
+
+A. RE-DERIVED BY THE ORCHESTRATOR BEFORE ACCEPTANCE
+- DD-1: design record notes/JUNIPER_2026-06-14_JUNIPER-RECURRENCE_MODEL-DETAILED-DESIGN.md 3.4 says "read-in ... Trained
+  (linear projection)"; the identity read-in is D-WS4-1, ratified 2026-06-15 in
+  notes/JUNIPER_2026-06-15_JUNIPER-RECURRENCE_WS4-MODEL-BUILD-PLAN.md (line 59); model.py lines 8-14 cite it. CONFIRMED.
+- DD-2: JuniperCascor1 imports juniper_recurrence_model from the PRIMARY juniper-recurrence checkout (editable,
+  __editable__.juniper_recurrence_model-0.6.0.pth); juniper_recurrence (the app) is the 0.8.1 wheel. CONFIRMED.
+- DD-3: util/safe_merge.py --repo is a bare name (default juniper-ml), --owner default pcalnon. CONFIRMED.
+- DD-4 / DA-1: the study's grids use d in {1,2,3,4,6,8,12,16,24,32} (15 grid files). Eigen-route ZOH against scipy expm
+  of the augmented system (theta 44/91, gaps 1/3, 63 steps N(0,1)): relative window-end error d8 ~1e-13, d12 ~8e-12,
+  d16 ~2e-9, d24 6-8e-5, d32 3.6-5.4%, d64 19-36%; cond(V) 3.4e3, 6.0e5, 1.1e8, 4.0e12, 8.5e14, 9.9e15. CONFIRMED
+  (probe re-run). D-A's extended-precision figures (d48 relative error 3.2 to 36, etc.) are D-A's; L0 re-derives.
+- DC-1 / DB-14(data): juniper-data generator.py:985-993 joins SEC share counts as-of on `filed`, no split adjustment;
+  :1026 market_cap = close * total_shares; :1107 yf.download(auto_adjust=False) (close split-adjusted, defaults.py
+  138-146); :1029 fundamentals_fill "zero" fills 0.0; 36/36 study registry entries use "zero". Archive scan re-run:
+  AAPL x3.976/x3.754 2020-10-30; NEE x4.002/x3.963 2021-02-12; NVDA x4.013/x4.219 2021-08-20 and x9.972/x9.762
+  2024-08-28; AMZN x20.026/x22.101 2022-07-29; GOOGL x19.852/x21.372 2022-07-27; GOOGL shares <= 0 on 24 (lb256) to 272
+  (lb8) window-end rows per megacap5 2015-2022 dataset. CONFIRMED (tmp/reeval/ld/split_scan_all.out). The fold-2 /
+  "mechanism 3" link is D-C's and NOT yet re-derived: LD settles it.
+- DA-3 / DB-4: abr/keras-lmu branch `paper` experiments/mackey-glass.ipynb generate_data: Y = X[:, :-15], X = X[:, 15:]
+  (15-step RECALL); printed LSTM 7.940 / LMU 5.438 / Hybrid 5.049 / Baseline 162.274 (= 2019 Table 2). Branch
+  fix-mackey-glass commit 9e28b7f683 (2020-01-10, "Add bias to LMU and fix Mackey Glass experiment") swaps to
+  Y = X[:, 15:], X = X[:, :-15] (FORWARD); prints LSTM 5.872 / LMU 4.873 / Hybrid 4.473 / Baseline 162.400 (= 2021
+  parallel-LMU Table 3: 0.059 / 0.049 / 0.045, and the parallel LMU 0.044). CONFIRMED (tmp/reeval/ext/abr-fix-mg/).
+- DC-13: plmu2021.txt Table 3 values and the single-layer model (d 40, theta 50, dense 80, ~18k params, 500 epochs). CONFIRMED.
+
+B. ACTIONS ALREADY TAKEN
+- Owner rulings: Q1-Q3 approved 2026-12-03 ("defaults approved, continue", in reply to a message listing Q1-Q3's
+  defaults); Q4 and Q5 defaults stand as written.
+- Filed under Q3: juniper-data#562 (split-unadjusted total_shares/market_cap; GOOGL zero-fill) and
+  juniper-recurrence#248 (eigen-route ZOH accuracy vs d). The adjacent R1-R5 session was told both numbers: R1 cites
+  #248 (its ~1e-8 threshold is meaningless at d >= 24); R4 cites #562 and does not fix these two columns (R4 is the
+  scale-free price features). R5 (juniper-ml#2752) is not merged; the no-stacks hold stands until that session says so.
+
+C. DECISION: ACCEPT ALL FINDINGS OF ALL FOUR LANES, with these merges and resolutions
+1. Explanation ledger. E0 data integrity (DC-1, DB-14a); E1 implementation defect; E2 architectural capacity; E3
+   representation AND information set (DC-9); E4 evaluation power/protocol; E5 target predictability; E6 estimation
+   variance (DB-14b); E7 non-stationarity (DB-14c). Two verdicts per explanation (DB-1, DB-16): PRESENCE (is the cause
+   present?) and EXPLANATORY SHARE (how much of the missing skill it accounts for, judged against the detection floor),
+   with equivalence margins and the study's own results as the prior; the expected default verdicts are stated in
+   advance. E4 and E5 are separated by the pooled higher-power design (DB-2).
+2. New line LD "Dataset audit" (DC-1): full depth, HIGH rigor, Phase 1; it gates L4 C3/C5, L5 tier 3 and the pooled
+   design; checks LD1-LD8 as DC-1 lists; it owns juniper-data#562 (adds the full audit as a comment, settles the
+   mechanism-3 link) and files any further defect (after telling the adjacent arc).
+3. L0 per DA-1/2/9/10/11/12/13/15/16 and DD-11/12/14/15: N3 against an extended-precision reference with gates fixed
+   in advance (<= 1e-12 FAITHFUL, <= 1e-6 ADEQUATE, above that DEFECT), at the study's d values plus 48, 64, 100, and
+   the discarded imaginary part; N4 = the model's actual path against the reference per distinct gap, several
+   sequences/gaps, F > 1 channels, float32 inputs at the study's scales, zero gaps, normwise and signal-relative errors;
+   N5 through _memory_block/_readout_index with dt > 0 at the readout step, plus group delays; N6's criterion fixed
+   (the docstring figures are a sampling floor; omega's unit stated); N7 widened; NEW N8 recomputes the study's d >= 24
+   cells with a corrected (expm-route) memory. Ledger rows for: interior dt = 0 drop, time_unit "steps", readout
+   gather, "HiPPO-LegT" basis change, the "contraction" docstring claim. Sources add the WS4 build plan, the app's
+   _readout.py, the paper-branch code (K0), FULL-AUDIT section 6; the annotated PDF holds ink strokes only: render
+   pages and read the handwriting. verify_delta_t_reference_code.py is a regression record, not a reference. L0 extends
+   #248 rather than filing it.
+4. L4 per DA-2/4/5/6/7/8 and DD-17/18/19: K0 = the paper's code (abr/keras-lmu branch `paper` 16ff3d40, plus
+   fix-mackey-glass 9e28b7f6; read, not run, where DA-3 notes the include_bias bug); K1 = keras-lmu 0.9.0
+   (abr/keras-lmu; TF 2.8-2.19 => a Python <= 3.12 venv built with uv; record `uv pip freeze`; dtype float64; ABR
+   Open License, non-commercial: comparator only, no code copied into the repo); K2 = state-spaces/s4 ('lmu' is eq.
+   (2) retyped; 'legt' equals it under the DA-8 transform; torch, float32); K3 = nengolib 0.5.2 (Python <= 3.6, nengo
+   < 3: expected to be dropped; its PadeDelay is a second leg for N2); K4 = scipy; K5 = from-paper with a short
+   first-principles statement of both drive conventions. C1 is a transcription check only (N1 covers it). C2 with K1
+   in float64. C3 rewritten (exact one-step shift at constant gaps; real gaps only against K4/K5 and the harness's
+   `alignment: current`). C4 from the capacity notebook (both drives; theta = T - 0.5 and aligned; d 100 and d <= 16;
+   reproduce Figure 3 first as calibration; d 100 for the model is a numerics finding). C5 = an ablation ladder from K1
+   configured to match the model, adding one component at a time, with a stated CPU budget.
+5. L5 per DB-1..21, DA-3/14, DC-2/13/14, DD-6/21: T2.1 pinned to the FORWARD task (fix branch data generator and
+   numbers; 2019 Table 2 only as the recall-task memory check). T1.1 deduplicated against N6/C4. T1.2 rebuilt (range to
+   0.2; probit in sqrt(R2); resampled null arm; oracle arm reproducing
+   reports/2026-12-01_lmu-equities-skill-study/validation/validation-laneB/s04_power.json; signal in-span and
+   out-of-span with stated autocorrelation; noise; configurations incl. an O3 arm; Monte Carlo plan; cost). D-B's probe
+   (raw-input rows detect in-span R2 0.10 only 2-3/20) is a DESIGN-REVIEW OBSERVATION, not a finding. T1.3 paired on the
+   same simulated series, signed-return negative control. T1.4 against June's recorded numbers after proving the
+   datasets unchanged; run from a copy, --results-dir under reports/, no bytecode, equities_seq skipped. T3.1 names its
+   model and does not duplicate L2. T3.2 = a 2x2 (HAR with/without the 1-day term x the LMU's two alignments). T3.3 =
+   per-ticker lag-1 autocorrelation plus pools, units and SE stated, the published size a mismatched bound. NEW T3.4
+   model-agnostic ceiling (ridge AR including the last day; linear and gradient-boosted trees on a standard engineered
+   feature set, tuned inside training folds only). NEW T3.5 reframed targets (cross-sectionally demeaned; 5- and
+   22-day horizons; sign). NEW pooled 20-ticker design (megacap5 + sector5 + C1 + C2, 2015-2022 NPZs) separating E4
+   from E5, after LD rules on usable columns. The pre-registration fixes: decision rule, alpha and multiplicity control,
+   Newey-West lag rule, equivalence margins, configuration-selection rule, stopping rule, MDD, negative controls,
+   duplication rule for Monte Carlo and trained-network numbers, integrity (pushed and hashed before any run). Parameter
+   detail lives in L5's own pre-registration, which gets its own review round before any run; the plan states the
+   requirements, not every parameter.
+6. L1 per DC-3/4/5/12, DD-20: RQ6/RQ7 extended, RQ8 (approaches beyond sequence models; forecasting-competition
+   evidence), RQ9 (how much published predictability survives); engines add NBER, SSRN, RePEc and Crossref/OpenAlex;
+   snowballing also from verified finance entry points; eligibility fixed before searching; stopping rule (two rounds
+   add no eligible source); a methodological screen before any source bears on E5; a setting-distance column; PRISMA
+   2020 counts. Claim discipline: raw bytes fetched (not a summarizing tool), sha256 recorded, extracted text kept under
+   tmp/, a verbatim excerpt of at most 50 words per claim, a script that resolves every id exactly and fails when an
+   excerpt is absent from its source, and an independent re-fetch lane for every source behind a numeric claim or a
+   claim S or L5 relies on. All 14 PDFs in papers/ listed with a disposition.
+7. L2 per DC-6/7: domains extended; recomputation = re-run on the archived datasets, reproducing the stored fold r2 bit
+   for bit first (no predictions are stored); trigger "could change a verdict"; a third HIGH-rigor lane re-runs each
+   recomputation.
+8. L3 per DC-10/11, DB-20: V1 from an instrumented forward pass checked against describe_topology(); V2 = the model's
+   own impulse response decoded and compared numerically; V6 linear readouts plus a gradient-sensitivity map for RFF;
+   V4/V7 drawn from L0/L5 outputs; coverage criterion restated; PyPI and license facts per DC-11; escape the pipes in
+   V4's row.
+9. Arc mechanics: pins (DD-2): a pinned copy of the 0.6.0 model source under tmp/reeval/pins/, first on sys.path, plus
+   sha256 verification of the model, app (0.8.1 wheel) and harness files at every run start, refusing on mismatch;
+   PYTHONDONTWRITEBYTECODE=1 (both lanes' slips); never sync or reinstall the primary checkout or any env. Registries
+   rehomed onto a sha256-verified extraction of the archive (DD-23). safe_merge --repo juniper-ml (DD-3). A cost
+   section (DD-22). CPU contention includes the adjacent arc's harness sweeps (DD-24). Rigor counting and lane names
+   (DD-13, DD-27, DC-16). Phase gates defined (DD-5, DA-14). Part 1.1 restores the lag-15 caveat (DC-15). Q6 "what
+   skill is required" (DC-8) with default: S reports statistical and economic readings and the Overtoad sets the
+   threshold; Part 1.3 gains the economic perspective.
+10. New Part 3.3 "Discovered during the design review" listing #248, #562, the Mackey-Glass recall in the paper's code
+   (fixed by its authors 2020-01-10; the 2021 paper reports forward numbers), Figure 3's half-step misalignment, the
+   interior dt = 0 drop, time_unit "steps", the "contraction" docstring claim; each marked as a design-review
+   observation that its owning line re-derives.
+REJECTED: none. Each lane's rule slip (bytecode writes, two read-only git commands) is recorded; none changed a
+tracked file.

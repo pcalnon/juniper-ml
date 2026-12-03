@@ -1,0 +1,117 @@
+[
+  {
+    "id": "PT-1",
+    "old": "SESOI_U1,h = sin^2(pi c / (2 m_h)), the break-even R2",
+    "new": "SESOI_U1,h = (c / m_h)^2, the break-even R2"
+  },
+  {
+    "id": "PT-1",
+    "old": "| SESOI_U1,h (c = 10 bp) | 0.0119 | 0.0024 | 0.00057 | 0.00019 |",
+    "new": "| SESOI_U1,h (c = 10 bp) | 0.0048 | 0.00097 | 0.00023 | 0.000077 |"
+  },
+  {
+    "id": "PT-1",
+    "old": "They cross near h 5. At h 1, U1's SESOI lies inside the range the study's oracle could detect on one ticker (R2",
+    "new": "They cross near h 3 (3.3). At h 1, U1's SESOI (0.0048) lies below the R2 the study's oracle needs on one ticker (R2"
+  },
+  {
+    "id": "PT-1",
+    "old": "rho = sin(pi c / (2 m_h)), where m_h",
+    "new": "rho = c / m_h, where m_h"
+  },
+  {
+    "id": "PT-1",
+    "old": "a sign rule earns about m_h (2p - 1) per block before costs (treating |y_h| as independent of",
+    "new": "a sign rule earns exactly E[sign(f) y_h] = rho m_h per block before costs (y_h is rho (sigma_y / sigma_f) f plus a residual independent of f; the cruder m_h (2p - 1) = m_h (2/pi) arcsin(rho), which treats |y_h| as independent of"
+  },
+  {
+    "id": "PT-1",
+    "old": "agreement: an approximation, stated with each value), which breaks even at 2p - 1 = c / m_h; and rho^2 is the",
+    "new": "agreement, understates it by a factor of about 2/pi and would inflate the SESOI about 2.47 times), which breaks even at rho = c / m_h; and rho^2 is the"
+  },
+  {
+    "id": "PT-2",
+    "old": "persistent forecast (a conservative SESOI).",
+    "new": "persistent forecast and at least doubles them for a serially independent one, which changes position in at most half the blocks on average. The larger SESOI this gives is conservative for SUPPORTED and presence verdicts but makes PR-3.3's REFUTED, PR-2.4's absent and U5's fit-for-purpose easier to reach, and is stated as such with each value."
+  },
+  {
+    "id": "PT-3",
+    "old": "cross-validation leaves about 1,080 eval dates per ticker, so h 63 already leaves about 17 non-overlapping eval",
+    "new": "cross-validation leaves about 1,265 to 1,295 eval dates per ticker at look-backs 32 and 64 (five of the six equal blocks `walk_forward_folds` cuts from a pool of 1,522 to 1,554 windows; the study's A.6 counts these dates), so h 63 already leaves about 19 to 20 non-overlapping eval"
+  },
+  {
+    "id": "PT-4",
+    "old": "or on the pooled design's confirmation partition;",
+    "new": "or on a confirmation partition of the pooled design that L5's pre-registration defines before any pooled result is read (the plan's Part 10 defines none; the pooled design holds D's megacap5 and sector5 2015-2022 rows, so only its C1 and C2 tickers lie outside D, and none of its dates does);"
+  },
+  {
+    "id": "PT-5",
+    "old": "A step is a split-adjustment defect when its factor is within 5% of the reciprocal, or of the ratio, of a",
+    "new": "A step is a split-adjustment defect when its factor (for `market_cap`, its factor divided by the same rows' `close` ratio, since `market_cap` = `close` x `total_shares`, 0.17.1 `generator.py` line 922: the raw `market_cap` steps carry that day's return, AAPL x3.754, NVDA x4.219 in 2021, AMZN x22.101 and GOOGL x21.372, 5.5% to 10.5% from their splits' ratios) is within 5% of the reciprocal, or of the ratio, of a"
+  },
+  {
+    "id": "PT-6",
+    "old": "return difference above 1e-4 is present in",
+    "new": "return difference above 1e-5 (the archive's non-dividend differences reach 1.005e-6, NVDA 2015-06-17, while ten NVDA dividends from 2023-09-06 on, twelve cache rows over two files, differ by only 4.7e-5 to 9.2e-5) is present in"
+  },
+  {
+    "id": "PT-7",
+    "old": "placeholder bound), is a defect, listed with its rows.",
+    "new": "placeholder bound), is a defect, listed with its rows, as is a `days_since_report` of 0 on a row that no filing precedes (under `fundamentals_fill: zero` 0.17.1 zero-fills it on the same rows as the share count: `generator.py` lines 934 to 936)."
+  },
+  {
+    "id": "PT-8",
+    "old": "(no blow-up, by the study's definition)",
+    "new": "(no blow-up as PR-6.5 defines it; the study sets no threshold, and mechanism 3's fold scored -10.8)"
+  },
+  {
+    "id": "PT-9",
+    "old": "mechanism 2, can leave |z| above 10 without any defect).",
+    "new": "mechanism 2, can leave |z| above 10 without any defect: its d 2 probe reaches 71, 32 and 12 on `week52_low` and `days_since_week52_high` in folds 0, 1 and 3, though its largest, 86, is `market_cap` in fold 2, where AAPL's split step lies; `probes/gcv_abstention_aapl2017lb64_d2_thetaauto.json`)."
+  },
+  {
+    "id": "PT-10",
+    "old": "Folds are embargoed by h sessions, so no eval row's target overlaps a training row's target.",
+    "new": "Folds are embargoed by at least h sessions per ticker, max(look-back, h) (`build_folds`' default embargo is one look-back, and an explicit smaller one lets an eval window's inputs overlap a train window's; with `target_dt` the horizon's calendar span, its label-availability filter already drops every training row whose target reaches the first eval day), so no eval row's target overlaps a training row's target."
+  },
+  {
+    "id": "PT-11",
+    "old": "look-back 64, theta 21, linear/gcv;",
+    "new": "look-back 64, d 16, theta 21, linear/gcv;"
+  },
+  {
+    "id": "PT-11",
+    "old": "raw-input volatility cells). A factor",
+    "new": "raw-input volatility cells: megacap5 2015-2022 look-back 32, R2 -2.201, and megacap5 2017-2024 look-back 64, R2 -2.558, each linear/gcv, d 16, theta auto, `previous`, target |y|: the study's K26). A factor"
+  },
+  {
+    "id": "PT-12",
+    "old": "by PR-3.1's joint date-block bootstrap. Verdicts by Part 3.",
+    "new": "by PR-3.1's joint date-block bootstrap. Verdicts by Part 3. A cell with a fold r2 below -1 at any level enters by A.6 outcome and fold-r2 rank, as in PR-6.5, not by its mean contrast: the study measured row (d)'s readout, linear/gcv, at mean cv_r2 -31,642 on `logrel` with `previous`, -113,106 on `logrel` with `current` and -295,856 on raw inputs with `current` (its D)."
+  },
+  {
+    "id": "PT-13",
+    "old": "the S4 and S4b d grids g04 and g05),",
+    "new": "the S4 and S4b d grids g04 and g05; S1's linear/gcv d sweep in g01, whose d 1 to 6 means its C.3 quotes),"
+  },
+  {
+    "id": "PT-14",
+    "old": "and MSE on variance are the losses whose ranking",
+    "new": "and MSE on variance are two of the losses (Patton 2011's robust family) whose ranking"
+  },
+  {
+    "id": "PT-15",
+    "old": "confirmation, C4 read once, and the pooled design",
+    "new": "confirmation, C4 read once in this arc (the study has read C1 to C4 already, its G.2 to G.4, and four of C4's twelve partitions lie inside C3's pool, its A.4), and the pooled design"
+  },
+  {
+    "id": "PT-16",
+    "old": "two one-sided tests with margin m_u reject",
+    "new": "two one-sided tests with margin m_u (the plan's Part 1.2 asks for a margin below that change and a floor below the SESOI; this file sets both at the boundary) reject"
+  },
+  {
+    "id": "PT-17",
+    "old": "21, 42 and 63 (months).",
+    "new": "21, 42 and 63 (months); 21 replaces the 22-day horizon the plan's T3.5 says the grid includes (its lag probe was run at h 22), and the plan's next version aligns (PR-0.6)."
+  }
+]

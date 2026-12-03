@@ -105,7 +105,7 @@ gate lives in only one of them:
 `ENFORCED` plus the register edits.** Verify each step locally with `JUNIPER_DRIFT_TEST_FORCE_LOCAL=1`, because
 nothing in the fork repos' CI will.
 
-**The gate verifies a name, not a behaviour.** Its marker is the bare string `("FailedAuthThrottle",)` per fork
+**The gate verifies a name, not a behavior.** Its marker is the bare string `("FailedAuthThrottle",)` per fork
 (`:141-142`) — an `import` alone flips it green. A green `ENFORCED` gate does **not** mean the port is correct;
 the `record_failure` omission above would sail straight through it.
 

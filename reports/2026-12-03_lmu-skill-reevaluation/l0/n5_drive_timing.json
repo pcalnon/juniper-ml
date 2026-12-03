@@ -1,0 +1,526 @@
+{
+ "check": "N5",
+ "cpu_seconds": 2.8088379999999997,
+ "created_utc": "2026-12-03T18:47:59Z",
+ "decision_rules": [
+  "PR-6.3 N5 (exact): the state at the readout is exactly zero for a unit impulse at the readout step and non-zero for one at the step before; the gather equals an independent per-window, per-feature indexing of the same rollout_batch trajectory exactly (array_equal)",
+  "group delay of the theta' = theta decoder at constant unit gaps, theta in steps: closed form C (I - Abar)^-2 Bbar / C (I - Abar)^-1 Bbar under the model's drive (u[k-1] drives step k); equation (4)'s drive (u_t drives step t) is one step earlier; second path: direct summation of the impulse response (agreement within 1e-9 steps required); tabulated, not graded"
+ ],
+ "environment": {
+  "activated_utc": "2026-12-03T18:47:56Z",
+  "blas": {
+   "numpy_build": {
+    "blas": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "blas",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    },
+    "lapack": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "lapack",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    }
+   },
+   "numpy_imported_before_activate": false,
+   "requested_threads": "1",
+   "runtime": [
+    {
+     "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+     "corename": "Zen",
+     "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+     "num_threads": 1,
+     "parallel": 1,
+     "symbol_prefix": "openblas_"
+    }
+   ]
+  },
+  "host": {
+   "logical_cpus": 16,
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+  },
+  "interpreter": {
+   "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "ignore_environment": 1,
+    "isolated": 1,
+    "no_user_site": 1
+   },
+   "gil_enabled": true,
+   "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+   "python": "3.14.7",
+   "sys_dont_write_bytecode": true
+  },
+  "modules_loaded": {
+   "juniper_data_client": [
+    "juniper_data_client",
+    "juniper_data_client.client",
+    "juniper_data_client.constants",
+    "juniper_data_client.contract",
+    "juniper_data_client.exceptions"
+   ],
+   "juniper_model_core": [
+    "juniper_model_core",
+    "juniper_model_core._metrics",
+    "juniper_model_core._version",
+    "juniper_model_core.crossval",
+    "juniper_model_core.crossval.executor",
+    "juniper_model_core.crossval.metrics",
+    "juniper_model_core.crossval.splits",
+    "juniper_model_core.events",
+    "juniper_model_core.interfaces",
+    "juniper_model_core.lifecycle",
+    "juniper_model_core.serialization",
+    "juniper_model_core.topology",
+    "juniper_model_core.validation"
+   ],
+   "juniper_recurrence": [
+    "juniper_recurrence",
+    "juniper_recurrence._folds",
+    "juniper_recurrence._readout",
+    "juniper_recurrence._version",
+    "juniper_recurrence.schemas"
+   ],
+   "juniper_recurrence_model": [
+    "juniper_recurrence_model",
+    "juniper_recurrence_model._readout_mlp",
+    "juniper_recurrence_model._version",
+    "juniper_recurrence_model.data",
+    "juniper_recurrence_model.model",
+    "juniper_recurrence_model.readouts",
+    "juniper_recurrence_model.units",
+    "juniper_recurrence_model.units.lmu_varstep"
+   ]
+  },
+  "packages": {
+   "numpy": "2.5.3",
+   "pyyaml": "6.0.3",
+   "scipy": "1.17.1",
+   "scipy_imported": false
+  },
+  "pinned_env": {
+   "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+   "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+   "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+   "manifest_built_utc": "2026-12-03T13:14:52Z",
+   "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+  },
+  "pins_verified": {
+   "app": {
+    "distribution": "juniper-recurrence",
+    "files_verified": 23,
+    "identical_to_wheel": true,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.8.1",
+    "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+   },
+   "data_client": {
+    "distribution": "juniper-data-client",
+    "files_verified": 5,
+    "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+    "validate_npz_contract": "juniper_data_client/contract.py",
+    "version": "0.6.0"
+   },
+   "harness": {
+    "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+    "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+   },
+   "model": {
+    "distribution": "juniper-recurrence-model",
+    "files_verified": 9,
+    "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+    "module_version": "0.6.0",
+    "pin_root": "tmp/reeval/pins/model",
+    "version": "0.6.0",
+    "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+   },
+   "model_core": {
+    "distribution": "juniper-model-core",
+    "files_verified": 18,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.3.2"
+   }
+  },
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+  },
+  "thread_env": {
+   "GOTO_NUM_THREADS": null,
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "gates": {
+  "ADEQUATE": "<= 1e-06",
+  "DEFECT": "> 1e-06",
+  "FAITHFUL": "<= 1e-12",
+  "constant_column": "reference cross-window std < 1e-08 x the feature's mean |level| (reported, not graded)",
+  "source": "pre-registration PR-6.3 (the plan's Part 5)"
+ },
+ "packages_extra": {
+  "mpmath": "1.3.0",
+  "mpmath_backend": "python"
+ },
+ "prereg": {
+  "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+  "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+  "version": "v1.0"
+ },
+ "result": {
+  "gather": {
+   "mask": true,
+   "mask_with_empty_row": true,
+   "none": true,
+   "seq_lengths": true
+  },
+  "gather_pass": true,
+  "grade": "FAITHFUL",
+  "group_delay_paths_agree": true,
+  "group_delays": [
+   {
+    "d": 1,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 5.516655566126995,
+    "tau_eq4_drive_minus_theta": -0.48334443387300485,
+    "tau_eq4_drive_reference": 4.516655566126995,
+    "tau_model_drive_minus_theta": 0.5166555661269951,
+    "tau_model_drive_reference": 5.516655566126995,
+    "tau_model_step_matrices": 5.516655566126994,
+    "theta_steps": 5.0
+   },
+   {
+    "d": 2,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 5.467154442756716,
+    "tau_eq4_drive_minus_theta": -0.5328455572432889,
+    "tau_eq4_drive_reference": 4.467154442756711,
+    "tau_model_drive_minus_theta": 0.46715444275671114,
+    "tau_model_drive_reference": 5.467154442756711,
+    "tau_model_step_matrices": 5.467154442756711,
+    "theta_steps": 5.0
+   },
+   {
+    "d": 4,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 5.452833850186684,
+    "tau_eq4_drive_minus_theta": -0.5471661498133162,
+    "tau_eq4_drive_reference": 4.452833850186684,
+    "tau_model_drive_minus_theta": 0.45283385018668376,
+    "tau_model_drive_reference": 5.452833850186684,
+    "tau_model_step_matrices": 5.452833850186682,
+    "theta_steps": 5.0
+   },
+   {
+    "d": 8,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 5.537032402831918,
+    "tau_eq4_drive_minus_theta": -0.46296759716808467,
+    "tau_eq4_drive_reference": 4.537032402831915,
+    "tau_model_drive_minus_theta": 0.5370324028319153,
+    "tau_model_drive_reference": 5.537032402831915,
+    "tau_model_step_matrices": 5.537032402832414,
+    "theta_steps": 5.0
+   },
+   {
+    "d": 16,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 5.337828753786324,
+    "tau_eq4_drive_minus_theta": -0.6621712462136777,
+    "tau_eq4_drive_reference": 4.337828753786322,
+    "tau_model_drive_minus_theta": 0.33782875378632227,
+    "tau_model_drive_reference": 5.337828753786322,
+    "tau_model_step_matrices": 5.337828758781699,
+    "theta_steps": 5.0
+   },
+   {
+    "d": 1,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 10.50833194477505,
+    "tau_eq4_drive_minus_theta": -0.4916680552249506,
+    "tau_eq4_drive_reference": 9.50833194477505,
+    "tau_model_drive_minus_theta": 0.5083319447750494,
+    "tau_model_drive_reference": 10.50833194477505,
+    "tau_model_step_matrices": 10.508331944775042,
+    "theta_steps": 10.0
+   },
+   {
+    "d": 2,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 10.483394409956542,
+    "tau_eq4_drive_minus_theta": -0.5166055900434756,
+    "tau_eq4_drive_reference": 9.483394409956524,
+    "tau_model_drive_minus_theta": 0.4833944099565244,
+    "tau_model_drive_reference": 10.483394409956524,
+    "tau_model_step_matrices": 10.483394409956528,
+    "theta_steps": 10.0
+   },
+   {
+    "d": 4,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 10.469217390666758,
+    "tau_eq4_drive_minus_theta": -0.5307826093332402,
+    "tau_eq4_drive_reference": 9.46921739066676,
+    "tau_model_drive_minus_theta": 0.4692173906667598,
+    "tau_model_drive_reference": 10.46921739066676,
+    "tau_model_step_matrices": 10.469217390666758,
+    "theta_steps": 10.0
+   },
+   {
+    "d": 8,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 10.498477737049603,
+    "tau_eq4_drive_minus_theta": -0.5015222629503846,
+    "tau_eq4_drive_reference": 9.498477737049615,
+    "tau_model_drive_minus_theta": 0.4984777370496154,
+    "tau_model_drive_reference": 10.498477737049615,
+    "tau_model_step_matrices": 10.498477737050948,
+    "theta_steps": 10.0
+   },
+   {
+    "d": 16,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 10.551678043323253,
+    "tau_eq4_drive_minus_theta": -0.4483219566767396,
+    "tau_eq4_drive_reference": 9.55167804332326,
+    "tau_model_drive_minus_theta": 0.5516780433232604,
+    "tau_model_drive_reference": 10.55167804332326,
+    "tau_model_step_matrices": 10.551677992141421,
+    "theta_steps": 10.0
+   },
+   {
+    "d": 1,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 22.0038758292494,
+    "tau_eq4_drive_minus_theta": -0.4961241707506545,
+    "tau_eq4_drive_reference": 21.003875829249345,
+    "tau_model_drive_minus_theta": 0.5038758292493455,
+    "tau_model_drive_reference": 22.003875829249345,
+    "tau_model_step_matrices": 22.003875829249367,
+    "theta_steps": 21.5
+   },
+   {
+    "d": 2,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 21.992254210270804,
+    "tau_eq4_drive_minus_theta": -0.507745789729217,
+    "tau_eq4_drive_reference": 20.992254210270783,
+    "tau_model_drive_minus_theta": 0.492254210270783,
+    "tau_model_drive_reference": 21.992254210270783,
+    "tau_model_step_matrices": 21.992254210270797,
+    "theta_steps": 21.5
+   },
+   {
+    "d": 4,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 21.984755785581246,
+    "tau_eq4_drive_minus_theta": -0.5152442144187432,
+    "tau_eq4_drive_reference": 20.984755785581257,
+    "tau_model_drive_minus_theta": 0.48475578558125676,
+    "tau_model_drive_reference": 21.984755785581257,
+    "tau_model_step_matrices": 21.984755785581235,
+    "theta_steps": 21.5
+   },
+   {
+    "d": 8,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 21.97737406668442,
+    "tau_eq4_drive_minus_theta": -0.5226259333155703,
+    "tau_eq4_drive_reference": 20.97737406668443,
+    "tau_model_drive_minus_theta": 0.4773740666844297,
+    "tau_model_drive_reference": 21.97737406668443,
+    "tau_model_step_matrices": 21.977374066684803,
+    "theta_steps": 21.5
+   },
+   {
+    "d": 16,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 22.023173057111734,
+    "tau_eq4_drive_minus_theta": -0.476826942888259,
+    "tau_eq4_drive_reference": 21.02317305711174,
+    "tau_model_drive_minus_theta": 0.523173057111741,
+    "tau_model_drive_reference": 22.02317305711174,
+    "tau_model_step_matrices": 22.023173024262416,
+    "theta_steps": 21.5
+   },
+   {
+    "d": 1,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 44.50189392308953,
+    "tau_eq4_drive_minus_theta": -0.49810607691043174,
+    "tau_eq4_drive_reference": 43.50189392308957,
+    "tau_model_drive_minus_theta": 0.5018939230895683,
+    "tau_model_drive_reference": 44.50189392308957,
+    "tau_model_step_matrices": 44.501893923089646,
+    "theta_steps": 44.0
+   },
+   {
+    "d": 2,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 44.49621283859263,
+    "tau_eq4_drive_minus_theta": -0.5037871614074518,
+    "tau_eq4_drive_reference": 43.49621283859255,
+    "tau_model_drive_minus_theta": 0.49621283859254817,
+    "tau_model_drive_reference": 44.49621283859255,
+    "tau_model_step_matrices": 44.49621283859263,
+    "theta_steps": 44.0
+   },
+   {
+    "d": 4,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 44.49245461094619,
+    "tau_eq4_drive_minus_theta": -0.5075453890539592,
+    "tau_eq4_drive_reference": 43.49245461094604,
+    "tau_model_drive_minus_theta": 0.4924546109460408,
+    "tau_model_drive_reference": 44.49245461094604,
+    "tau_model_step_matrices": 44.49245461094621,
+    "theta_steps": 44.0
+   },
+   {
+    "d": 8,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 44.485876227090266,
+    "tau_eq4_drive_minus_theta": -0.5141237729097412,
+    "tau_eq4_drive_reference": 43.48587622709026,
+    "tau_model_drive_minus_theta": 0.4858762270902588,
+    "tau_model_drive_reference": 44.48587622709026,
+    "tau_model_step_matrices": 44.485876227086884,
+    "theta_steps": 44.0
+   },
+   {
+    "d": 16,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 44.495656702404546,
+    "tau_eq4_drive_minus_theta": -0.5043432975954616,
+    "tau_eq4_drive_reference": 43.49565670240454,
+    "tau_model_drive_minus_theta": 0.4956567024045384,
+    "tau_model_drive_reference": 44.49565670240454,
+    "tau_model_step_matrices": 44.495656522062454,
+    "theta_steps": 44.0
+   },
+   {
+    "d": 1,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 91.50091574907157,
+    "tau_eq4_drive_minus_theta": -0.499084250927325,
+    "tau_eq4_drive_reference": 90.50091574907267,
+    "tau_model_drive_minus_theta": 0.500915749072675,
+    "tau_model_drive_reference": 91.50091574907267,
+    "tau_model_step_matrices": 91.50091574907223,
+    "theta_steps": 91.0
+   },
+   {
+    "d": 2,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 91.4981685792633,
+    "tau_eq4_drive_minus_theta": -0.5018314207366927,
+    "tau_eq4_drive_reference": 90.49816857926331,
+    "tau_model_drive_minus_theta": 0.49816857926330727,
+    "tau_model_drive_reference": 91.49816857926331,
+    "tau_model_step_matrices": 91.49816857926321,
+    "theta_steps": 91.0
+   },
+   {
+    "d": 4,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 91.49634043121816,
+    "tau_eq4_drive_minus_theta": -0.5036595687820125,
+    "tau_eq4_drive_reference": 90.49634043121799,
+    "tau_model_drive_minus_theta": 0.49634043121798754,
+    "tau_model_drive_reference": 91.49634043121799,
+    "tau_model_step_matrices": 91.49634043122009,
+    "theta_steps": 91.0
+   },
+   {
+    "d": 8,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 91.4927915540579,
+    "tau_eq4_drive_minus_theta": -0.5072084459421831,
+    "tau_eq4_drive_reference": 90.49279155405782,
+    "tau_model_drive_minus_theta": 0.49279155405781694,
+    "tau_model_drive_reference": 91.49279155405782,
+    "tau_model_step_matrices": 91.49279155405848,
+    "theta_steps": 91.0
+   },
+   {
+    "d": 16,
+    "paths_agree_1e-9": true,
+    "tau_by_summation": 91.48896020221042,
+    "tau_eq4_drive_minus_theta": -0.5110397977893371,
+    "tau_eq4_drive_reference": 90.48896020221066,
+    "tau_model_drive_minus_theta": 0.48896020221066294,
+    "tau_model_drive_reference": 91.48896020221066,
+    "tau_model_step_matrices": 91.48895996937212,
+    "theta_steps": 91.0
+   }
+  ],
+  "pass": true,
+  "setup": {
+   "F": 2,
+   "L": 16,
+   "d": 8,
+   "n": 6,
+   "seed": 20261208,
+   "theta": 10.0
+  },
+  "timing_cases": {
+   "no_seq_lengths": {
+    "dt_at_readout_positive": true,
+    "impulse_at_readout_state_exactly_zero": true,
+    "impulse_one_step_before_nonzero_every_window": true,
+    "other_feature_untouched": true,
+    "readout_index": 15
+   },
+   "readout_mask": {
+    "dt_at_readout_positive": true,
+    "impulse_at_readout_state_exactly_zero": true,
+    "impulse_one_step_before_nonzero_every_window": true,
+    "last_true": [
+     4,
+     9,
+     6,
+     3,
+     6,
+     11
+    ]
+   },
+   "seq_lengths_padding": {
+    "dt_at_readout_positive": true,
+    "impulse_at_readout_state_exactly_zero": true,
+    "impulse_one_step_before_nonzero_every_window": true,
+    "seq_lengths": [
+     7,
+     6,
+     10,
+     14,
+     11,
+     9
+    ]
+   }
+  },
+  "timing_pass": true
+ },
+ "script": {
+  "hashed": "at module load (the code that ran)",
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py",
+  "sha256": "375805ba5b201c2b20499b20950a9fdb751f7afd5aacd38984cb542c89249eaf"
+ },
+ "what": "the drive's timing through LMURegressor._memory_block and _readout_index; the gather; DC group delays (P4, O3, J4)"
+}

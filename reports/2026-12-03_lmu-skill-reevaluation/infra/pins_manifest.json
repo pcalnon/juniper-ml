@@ -1,0 +1,149 @@
+{
+ "app": {
+  "distribution": "juniper-recurrence",
+  "files": {
+   "juniper_recurrence/__init__.py": "f0b19dc99d1fad70ad42ba7d782db92218557b6d950ce38c3cb2095ff07f4916",
+   "juniper_recurrence/_folds.py": "f3914da03f1b6d2fbcb0a5175d2620c88f69f070b0683e7111fb0bf88c95b948",
+   "juniper_recurrence/_readout.py": "222faa07bbd5a25167011b2e64ad63e58fab38e4d41e6d7f448f5ac53c5e2d90",
+   "juniper_recurrence/_version.py": "92f96973db953424ced169ebb5742ef48120def6fd7e778b3328fd47b75ea791",
+   "juniper_recurrence/app.py": "5a4cc0377b6459e52f797e5fa8260610c22415394c554232624dc136b420ac86",
+   "juniper_recurrence/data.py": "250cdd940471eca612e0a4f5956f62e65fac1119211a7de45fa7e0625e8792c5",
+   "juniper_recurrence/events.py": "11de19dbf193c534a20bdd9d32a45fc96b4f36c0e2eca68d5dc97dfcc191e481",
+   "juniper_recurrence/logging_config.py": "6edabd2176848e4b373021ff3b99143ab619e7ed251d3c8880787ec8788198db",
+   "juniper_recurrence/main.py": "75bc9be29c61440f569262502c35cb7ef4b6966b1d52daa37929fc3fd41d4a37",
+   "juniper_recurrence/metrics.py": "4d31599506b29bbc898f056bbbd670034ccc73185f1d6ecb26cb124f2466e8cf",
+   "juniper_recurrence/provenance.py": "1a30c93c417ad12c371c36961a6a8869e8495d88dbe8baceb2a2e62d1bfd1a30",
+   "juniper_recurrence/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "juniper_recurrence/routers/__init__.py": "4385548a4e698868050e2820a4703555a440af4ffe66a86157d74431bbeec695",
+   "juniper_recurrence/routers/_common.py": "89a5b34a69d3b85eb0b4b19439876ab58c944839af7c2ded6b43dbc6a2ca717c",
+   "juniper_recurrence/routers/crossval.py": "76188a38d2f42c25437932d9b56398e57b20fd9abe3cc7a20156053d755cfc44",
+   "juniper_recurrence/routers/dataset.py": "1702bb170b4239e5a271e9b69b685afb97cdf475878740005701129a961755c6",
+   "juniper_recurrence/routers/model.py": "d7ebed739ada208d66c9e2d8dcab9557aa25aa34c2e303d31129bcd368995ee7",
+   "juniper_recurrence/routers/predict.py": "eca045f2ac001f4fd35eb3bf05dbef36aa9b6971a484f2bcf8aa3801f20365c9",
+   "juniper_recurrence/routers/snapshots.py": "0a346646ce52e70777e2ee3b0e4083ef8d7abaa74fde62252a194b9dd2cb2404",
+   "juniper_recurrence/routers/training.py": "b2e7ae48e84315aa654db45894dcdf2b33c31f32f7a4ae889c93fc5f83ecc50e",
+   "juniper_recurrence/schemas.py": "402bf55e1def58e562c781ed93a03bfd16c3c9d1f4fd31cd170291132af61ccb",
+   "juniper_recurrence/settings.py": "620265b27ed46fd7c0085268528335185822cadfa1167332ff39b2ae224c353d",
+   "juniper_recurrence/state.py": "c50b4322cb54a6fdb282100b2f4a089390bd3b898cb1e48eb4d43dfe37ec0d9f"
+  },
+  "identical_to_wheel": true,
+  "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+  "version": "0.8.1",
+  "wheel": "juniper_recurrence-0.8.1-py3-none-any.whl",
+  "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+ },
+ "archive": {
+  "binaries_manifest": "reports/2026-12-01_lmu-equities-skill-study/binaries_manifest.json",
+  "binaries_manifest_sha256": "b9c99fcef66e67d41de7cc5981a3a06e230fc434ec96978688aeda892acf0898",
+  "committed_registries": {
+   "confirmation": "reports/2026-12-01_lmu-equities-skill-study/datasets_confirmation.json",
+   "datasets": "reports/2026-12-01_lmu-equities-skill-study/datasets.json"
+  },
+  "equities_cache": "tmp/reeval/archive/equities-cache",
+  "extraction_root": "tmp/reeval/archive",
+  "members": 104,
+  "path": "/home/pcalnon/Development/python/Juniper/backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz",
+  "rehomed_registries": {
+   "confirmation": "tmp/reeval/archive/datasets_confirmation.rehomed.json",
+   "datasets": "tmp/reeval/archive/datasets.rehomed.json"
+  },
+  "sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403"
+ },
+ "builder": {
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_setup_pins.py",
+  "sha256": "abf9f2fcc1945547e6f28ca4fad005ea1a71b17cb38ebb1460c1cdf47aeeb1c7"
+ },
+ "built_utc": "2026-12-03T13:14:52Z",
+ "data_client": {
+  "distribution": "juniper-data-client",
+  "files": {
+   "juniper_data_client/__init__.py": "8df76303dbb6810abc836eebee2485f1f34a6a538e01f11dce1e3911a15d3f29",
+   "juniper_data_client/client.py": "c4850450e2d5df9b19ae2f53fe5bdff0a3fe0d90017a6774190533e1487a314a",
+   "juniper_data_client/constants.py": "a4ad2eaf00c43d26fbbf6ddb3802d64eef42ac3d6b7bdc1603038213588b7fe2",
+   "juniper_data_client/contract.py": "5d80078ce29e428ade837a7db33290fc9461272c2be0e3d208bf8515316a48cd",
+   "juniper_data_client/exceptions.py": "03a85b55642615648dfc6150c17c545b4c0b036773f63318bddd97d290dc2ff7"
+  },
+  "located_by": "editable install (__editable___juniper_data_client_0_6_0_finder.py)",
+  "note": "the package's top-level modules (what `import juniper_data_client` loads; its testing/ subpackage is not imported)",
+  "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+  "validate_npz_contract": "juniper_data_client/contract.py",
+  "version": "0.6.0"
+ },
+ "harness": {
+  "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+  "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+ },
+ "interpreter": {
+  "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+  "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+  "purelib": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+  "python": "3.14.7"
+ },
+ "model": {
+  "distribution": "juniper-recurrence-model",
+  "files": {
+   "juniper_recurrence_model/__init__.py": "6a23256916594ddea864f32fb365a4ebafda25ea07669df12f032056dce28e9f",
+   "juniper_recurrence_model/_readout_mlp.py": "4bb99f82f841d3c3cb6716c9ef5d641cfe30691ad4e66271b9e6adbdfad5ab72",
+   "juniper_recurrence_model/_version.py": "cf28fa5e6943569098a31630f980bcd54a9299e9c9c99a1b3ba2e862c3d5eb1b",
+   "juniper_recurrence_model/data.py": "31f14876eb24d54757aa1eea57d7ecbe7aece497f82424667f40949a54ca1b7b",
+   "juniper_recurrence_model/model.py": "148e4125ae3a35f7e47042658acdbb6a26b56d4b3e360cab0eb8a974ac5c5ce5",
+   "juniper_recurrence_model/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "juniper_recurrence_model/readouts.py": "25628d4724bb9bf9eee9a8ce13c2983b00109ca58a2eef2d2519ac52c6dcd595",
+   "juniper_recurrence_model/units/__init__.py": "d222b20b36a0d67b2a7e0eddf050dac7abe970fddd639057bec812af8eabc2c4",
+   "juniper_recurrence_model/units/lmu_varstep.py": "fe834236d4168e1b059f7f60c817025803fca002d6142518b29cc7f526bc92ce"
+  },
+  "pin_root": "tmp/reeval/pins/model",
+  "version": "0.6.0",
+  "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+  "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+ },
+ "model_core": {
+  "distribution": "juniper-model-core",
+  "files": {
+   "juniper_model_core/__init__.py": "2e7ca45fa924e862b47b035b1b1c8c97d8bc9a4877058bb2ac0655b4bb32f2b1",
+   "juniper_model_core/_metrics.py": "623429857d1dbbe6df4bfa0bb140857b9ca90ddea706b4887c1059a57d8642af",
+   "juniper_model_core/_version.py": "c90eeebd5d3547dfeff800188db09472edf90641c18417553e967e9ca46c415b",
+   "juniper_model_core/conformance/__init__.py": "f5757c837fa7f7b49405a5258f0a967be3ddada53f5d258a9c7a7c7c2e577680",
+   "juniper_model_core/conformance/fixtures.py": "2d9beced127e6b745b3bfeda5a7ab321c02281b99e7a38a32706089adcc4e3b3",
+   "juniper_model_core/conformance/reference.py": "204f60111351e612258d019271217d0ab398f085a16716bac2f1459dc6e1f0ef",
+   "juniper_model_core/conformance/suite.py": "743eed079255cb44a0b178b2996b263ef2e405432e31f7c71f1643202ed639cf",
+   "juniper_model_core/crossval/__init__.py": "9f3070005ecb935985edc354aac04a548b36147b9a69f0c1979805d208ce45c8",
+   "juniper_model_core/crossval/executor.py": "4f88778e30af296551fb8f987af064d374f56daf1d338f9254f8d17ae29a7619",
+   "juniper_model_core/crossval/metrics.py": "92fcb8b440418975bfa361b23a7aab485b5fee82bed6e1f7b9c20cf421df5072",
+   "juniper_model_core/crossval/splits.py": "671f0b52d7d8d39fc4d29dd8a2103e5fa73d1e0f709895178fdb26246ede7f5f",
+   "juniper_model_core/events.py": "0c84b8612e92a5a8235ca9ebf0399cba7fce7726dd656b5dfea27c856ae259e2",
+   "juniper_model_core/interfaces.py": "1a9ffe45415146c481e3517aa6cd3ecdfd72c715544ccac965883d9f901b0d8e",
+   "juniper_model_core/lifecycle.py": "ee302bfe640a034bf684ba2243177a50aebdbfa2d1b1e87207aff822a02d5d55",
+   "juniper_model_core/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "juniper_model_core/serialization.py": "399ab889d5024f92de5ef1b2b77c0f165e2db8b9dfc09d9e8682964258d62047",
+   "juniper_model_core/topology.py": "d1bbddd3937e1ec9a3e30aecbdd8c480a4bf6ae7590ab5683087f733cf86a5c9",
+   "juniper_model_core/validation.py": "bbc969a3757d3f5e819c0e1c581f4b40e058b1183c954d24cdff428b77b96247"
+  },
+  "imported_by": "the model (model.py), the app (_folds.py) and the harness (code_fingerprint)",
+  "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+  "version": "0.3.2"
+ },
+ "numpy": "2.5.3",
+ "schema": 1,
+ "what": "Pins of the LMU skill-study reevaluation arc (plan Parts 4.3, 4.4). util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py verifies every sha256 here before importing anything and refuses on a mismatch. Paths of files inside the checkout are relative to its root.",
+ "wheels": [
+  {
+   "distribution": "juniper-recurrence-model",
+   "filename": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+   "pypi_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+   "pypi_upload_time": "2026-10-20T10:43:36.008306Z",
+   "sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+   "sha256_matches_pypi": true,
+   "version": "0.6.0"
+  },
+  {
+   "distribution": "juniper-recurrence",
+   "filename": "juniper_recurrence-0.8.1-py3-none-any.whl",
+   "pypi_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2",
+   "pypi_upload_time": "2026-11-06T09:35:42.728645Z",
+   "sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2",
+   "sha256_matches_pypi": true,
+   "version": "0.8.1"
+  }
+ ]
+}

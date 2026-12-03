@@ -32,7 +32,7 @@ archive of rounds 1 and 2: keep both).
      label it, and keep footnote (k).
    - **L-12** is applied already (the spelling tool splits on every non-letter; its fixture now finds 7 of 7).
    - §12 must record round 3 (counts per lane, the MAJOR, what changed) and the pre-launch pass fully (L-11, K-17).
-2. **Round 4.** K-1 is a MAJOR, so round 4 is owed after the fold. Two fresh lanes, briefs modelled on
+2. **Round 4.** K-1 is a MAJOR, so round 4 is owed after the fold. Two fresh lanes, briefs modeled on
    `W/tmp/phase-e/val-r3/lane-k/BRIEF.txt` and `lane-l/BRIEF.txt` and the rules file `W/tmp/phase-e/val-r3/RULES.txt` (copy to
    `val-r4/`, change the freeze name, hashes and paths). Lane 1 takes `diff -u val-r3/frozen_r3f.md val-r4/frozen_r4.md`; lane 2
    takes the whole document plus `A`'s diff against `origin/main`. Brief them to write `findings.txt` and `fixes.json`, never to
