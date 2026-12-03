@@ -433,6 +433,73 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`util/experiment_stack.bash` no longer hands one port to concurrent launchers, or tears a neighbor run down**
+  (juniper-ml#2752; R5 of the LMU x equities study). Four same-second suite cells were all given data port 8110 on
+  2026-12-02. The cause was the lock, not the allocator: the host's `/usr/bin/mkdir` is uutils coreutils 0.10.0, which
+  exits 0 when a concurrent creator wins between its `statx` pre-check and its `mkdir(2)` (proven by injecting ENOENT
+  into the pre-check with `strace`). `record_listener_pid` recorded the first listener `ss` named, without asking
+  whose it was: run `20261202T013550Z-6ce6`'s pidfile names `...-bbce`'s server, with a byte-identical cmdline. The
+  kill-by-port fallback killed the first listener `ss` named, checked only by uid.
+  - **The lock.** `create_lockdir` publishes each port lock whole, and never runs the `mkdir` binary. A private
+    staging dir gets the `owner` file (the run id) first, then one `renameat2(RENAME_NOREPLACE)` (`python3 -I -S`,
+    ctypes) moves it into place. So a lock never exists without its owner, and an empty lockdir left by a launcher
+    from before this fix is never replaced, as `os.rename` would replace it. Exit 3 means held; any other failure
+    says so (`cannot take the <svc> port lock`) instead of reading as an exhausted range, and `--up` requires
+    `python3`.
+  - **Releasing it.** Teardown deletes an `owner` file only when it names the run being torn down; a lock with none
+    (only a launcher from before this fix makes one) gets a bare `rmdir`. A lock another run holds, or one that is
+    not a lock it may remove (a symlink, an `owner` that is not a regular file or names no run, any other entry),
+    is left in place, logged, and listed under `ports_kept` in `teardown.json` instead of `ports_released`. A
+    repeated `--down`, or `--all-mine` over old runs, used to free every port its `ports.json` named, including
+    ports live runs held. In this fix's first version, a lock made by `os.mkdir` had no owner for under 1 ms, in
+    which a stale teardown took it for ownerless and deleted it under its new holder (review round 2).
+  - **Run identity.** `pid_is_this_runs` proves a process belongs to the run. Its cwd must be `RUN_DIR` (data,
+    recurrence and now the socat relays launch from it), or a run-scoped launch variable must name a path under it:
+    `JUNIPER_DATA_STORAGE_PATH`, `JUNIPER_CASCOR_SNAPSHOTS_DIR`, `JUNIPER_CASCOR_LOG_DIR` or
+    `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`. No other variable counts (bash exports `OLDPWD`), and a value counts only
+    when it is absolute with no `.` or `..` segment. Paths compare as spelled and physically. `--down` and
+    `--status` drop a trailing `/` from the run id and refuse anything that is not a plain name, or that is a
+    symlink in the run root; `--all-mine` skips symlinked entries.
+  - **Recording and teardown.**
+    - `record_listener_pid` records only a listener of this run, and fails the leg when no listener on the port is
+      this run's.
+    - `kill_verified_pid` kills only such a process, so neither the pidfile path, the port fallback (now every
+      listener on the port, not the first) nor `bridge_down` can stop another run's process.
+    - Relays are verified by that identity rather than by the cmdline `relay_up` reads right after `$!`. That read
+      races the exec chain: it often records nohup's cmdline, or an empty one read mid-exec. `relay_up` records the
+      relay's start time instead (`relays/<svc>.start`), which exec keeps, so a relay pid since reused by another
+      process is left alone.
+    - When the process a pidfile names outlives teardown (a refused kill, or a survivor of SIGKILL), the pidfile is
+      kept, `teardown.json` lists it under `not_stopped`, and `--down` exits 1 (`run_suite` records
+      `teardown_ok: false`). A service pid that now runs another cmdline and carries no identity of the run was
+      reused, and counts as stopped.
+  - **Evidence.** `util/experiments/run_suite.py` keeps the launcher's whole `--up` and `--down` output, on success
+    too. It goes to `RUN_DIR/logs/stack_{up,down}.log`, or to the cell's suite dir when `--up` failed before a run dir
+    existed. The registry row names the files (`stack_up_log`, and `stack_down_log` when `--down` ran). Nothing is
+    written through a symlink, and a character UTF-8 cannot encode is escaped rather than raised.
+  - **Pruning.** `util/experiments/list_runs.py` classifies a run whose `teardown.json` lists a survivor under
+    `not_stopped` as `not_stopped`, which `--prune` never removes. It used to count any teardown record as `down`.
+  - **Not fixed here.** A run that loses its port to a launcher outside the lock protocol (another lock root, or a
+    launcher from before this fix) can keep a server with no socket, which teardown cannot find and lists under
+    `services_stopped` (juniper-ml#2763).
+  - **Tests.**
+    - `tests/test_experiment_stack_script.py` puts a maximally non-exclusive `mkdir` shim first on PATH. Whatever
+      `mkdir` a runner has, a real collision needs two processes at the right instant; the shim makes it the only
+      case. Under that shim the pre-fix primitive hands each of three sequential launchers port 8110, while the fix
+      gives 8 concurrent launchers 8 ports.
+    - `TestLockPrimitive` pins the primitive's Python body by AST, because the concurrent arm catches a
+      check-then-create body only some of the time. Behavioral arms cover every release status, a lock from before
+      the fix, staging dirs, and a stale releaser looping against 25 real takes.
+    - `TestListenerOwnership` covers two runs on one port, the shape of `...-6ce6`'s pidfile, relays and their
+      start times, the identity keys, relative and `..` values, a trailing slash, a symlinked run root and run id,
+      run-id validation, lock owners and `ports_kept`. Its run ids are synthetic.
+    - `tests/test_run_suite.py` `StackLogTest` covers every transcript path, symlinks and an unencodable
+      transcript included.
+    - `tests/test_list_runs_classify_guards.py` covers the `not_stopped` state and `--prune`.
+    - `util/ad-hoc/2026-12-03_r5_port_race_mutation_check.py` kills 69 of 69 mutants.
+  - `GrafanaBridgeToggleTest` no longer writes into the operator's real run root
+    (`~/.local/state/juniper-experiments/STUBRUN/`).
+
 - **The local-main guard's refusals name a tool that exists in every repository.** The two hooks that
   `util/local_main_sync.py guard` installs told the reader to run `python3 util/local_main_sync.py status` (and
   `repair --apply`), a path only juniper-ml has. Installed in juniper-harcot, or any other Juniper repository, the
