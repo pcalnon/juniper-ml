@@ -369,7 +369,7 @@ pre-commit.
 
 ## 6. Method notes that earned their place
 
-- **The detector's bump has TWO inputs and neither is a judgement about your package.**
+- **The detector's bump has TWO inputs and neither is a judgment about your package.**
   `propose_semver` (`detect.py:820-828`) ORs a CHANGELOG-heading signal
   (`FEATURE_CATEGORIES = {"added","changed","deprecated"}`) with a commit-prefix signal
   (`"feat" in classes`). The heading half is why doc-tools scored `minor` off a `### Changed` whose
@@ -397,7 +397,7 @@ pre-commit.
   with CI green. Adopting a newly published version is a deliberate act nothing prompts.
 - **A range auto-adopts; a lockfile does not.** The same 0.1.2 needed no consumer floor bumps
   (`>=0.1.0,<0.2.0` resolves to newest at install) while 0.6.0 needed explicit lockfile refreshes.
-  Do not generalise one to the other.
+  Do not generalize one to the other.
 - **Mutation-test the guard, not just the fix.** ml#1478's four mutations each killed a distinct arm.
   The one worth copying is the **positive control**: a test asserting each editor actually MOVES the
   live file, because every other assertion in that suite is satisfied by an editor that does nothing.

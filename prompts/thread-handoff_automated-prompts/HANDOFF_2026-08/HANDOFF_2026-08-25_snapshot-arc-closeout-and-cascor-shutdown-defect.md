@@ -5,7 +5,7 @@
 
 **FIRST ACTION: land `ml#1357`** (all required contexts green — 17 required of 26 reported; `BEHIND`) — see §5, a plain merge will not work.
 ⚠ Its title reads *"…not a defect"*, which refers to the **SharedMemory design** being sound. The
-**shutdown behaviour** in §2 *is* a defect. Both are true; do not let the title mislead you.
+**shutdown behavior** in §2 *is* a defect. Both are true; do not let the title mislead you.
 
 **THEN §2** — but read §2.3 first. **The diagnosis is incomplete in a specific, named way**, and
 the obvious fix is probably the wrong one.
