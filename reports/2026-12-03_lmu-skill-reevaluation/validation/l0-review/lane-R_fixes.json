@@ -1,0 +1,218 @@
+[
+ {
+  "id": "R-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "`20ccc9d6ef5d70113da2fd8575c380f58ffb9c7aa32a4006a88cd3a935887f7e`",
+  "new": "`b6e5b82e013da865b6f6adafd684a60597e7a497ce64fd320336baf66f154d3f`"
+ },
+ {
+  "id": "R-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "changes three stated study comparisons and 13 group means",
+  "new": "changes two stated study comparisons (three under this line's reading of F.2's AAPL mean) and 13 group means"
+ },
+ {
+  "id": "R-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "no A.6 flip, no sign change, no d trend's argmax moves",
+  "new": "no A.6 flip, no cv_r2, pooled R2 or 12-dataset mean crosses 0 (F.2's 4-dataset AAPL mean does), no d trend's argmax moves"
+ },
+ {
+  "id": "R-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "mean is +0.0019 recomputed (the count, 2 of 4, unchanged);",
+  "new": "mean crosses 0, to +0.0019 recomputed, through one cell's rule-(c) change (`aapl_2017-2024_lb64`, -0.0565 to -0.0046); its count (2 of 4) and its drop from d 3 (+0.0499) are unchanged, so by PR-6.5 (b)'s test (count or direction) the statement holds: it is counted changed only under this line's reading (a (c)-style margin on a 4-dataset mean, which PR-6.5 does not state);"
+ },
+ {
+  "id": "R-1",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "changed: F.2's \"At d 32 AAPL drops to -0.0108\" (recomputed +0.0019);",
+  "new": "changed in value: F.2's \"At d 32 AAPL drops to -0.0108\" (recomputed +0.0019, through one cell's rule-(c) change; its count, 2 of 4, and its direction hold, so by the rule's count-or-direction test the statement stands);"
+ },
+ {
+  "id": "R-1",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "F.2's AAPL d 32 mean -0.0108 to +0.0019",
+  "new": "F.2's AAPL d 32 mean -0.0108 to +0.0019 (changed by this line's reading only: under PR-6.5 (b)'s count-or-direction test it holds)"
+ },
+ {
+  "id": "R-1",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "(F.2, E.2 and 13 group means)",
+  "new": "(E.2 and 13 group means; F.2's AAPL mean by this line's reading)"
+ },
+ {
+  "id": "R-2",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "practical range is d <= 19, or d <= 12 where",
+  "new": "practical range is d <= 18 (N4's roll-out is DEFECT from d 19; N3's step matrices pass to d 19), or d <= 12 on gaps without interior zeros (with them the constant channel reaches 1.4e-6 at d 8) where"
+ },
+ {
+  "id": "R-2",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "refuse d >= 20 until #248 is fixed.",
+  "new": "refuse d >= 19 until #248 is fixed."
+ },
+ {
+  "id": "R-3",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "a guard that refuses d >= 20 on the eigen route is the minimal change.",
+  "new": "a guard that refuses d >= 19 on the eigen route (N4: the roll-out is DEFECT normwise from d 19) is the minimal normwise change; it leaves the per-column DEFECTs of 89 d 16 cells, which only the real-arithmetic ZOH removes."
+ },
+ {
+  "id": "R-5",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "FAITHFUL to d 4 (2.7e-6 at d 20)",
+  "new": "FAITHFUL to d 4 (worst 4.5e-6 at d 20)"
+ },
+ {
+  "id": "R-5",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "(2.7e-6 at d 20, 1e-3 at d 24, 18% to 87% at d 28 to 32,",
+  "new": "(worst 4.5e-6 at d 20 and 1.4e-3 at d 24; 0.7% to 25% at d 28 and 1.6% to 88% at d 32,"
+ },
+ {
+  "id": "R-5",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "(2.7e-6 at d 20; 18% to 87% at d 28 to 32)",
+  "new": "(worst 4.5e-6 at d 20; 0.7% to 25% at d 28 and 1.6% to 88% at d 32)"
+ },
+ {
+  "id": "R-6",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "differs from `rollout_batch` by 7.6e-9 at d 16 and 0.19 at d 32.",
+  "new": "differs from `rollout_batch` by up to 3.8e-8 at d 16 and 1.06 at d 32 (7.6e-9 and 0.19 at theta 44 on irregular gaps)."
+ },
+ {
+  "id": "R-6",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "themselves differ by 7.6e-9 at d 16 and 0.19 at d 32.",
+  "new": "themselves differ by up to 3.8e-8 at d 16 and 1.06 at d 32."
+ },
+ {
+  "id": "R-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "on raw inputs at theta below the window\nspan or on fold 0's training rows;",
+  "new": "on raw inputs, 87 at theta below the\nwindow span and two at the data-driven theta (one on fold 0's training rows, one, `aapl_2015-2022_lb256`'s\n`cost_basis` column at 1.3e-6, on fold 1's);"
+ },
+ {
+  "id": "R-8",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "carry noise above 1e-6 of their spread at theta below the window span.",
+  "new": "carry noise above 1e-6 of their spread, 87 of them at theta below the window span (the other two at the data-driven theta)."
+ },
+ {
+  "id": "R-8",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "at theta below the window span or on fold 0's training rows. No 1e-8 guard sees them.",
+  "new": "87 of them at theta below the window span, the other two at the data-driven theta (one on fold 1's training rows). No 1e-8 guard sees them."
+ },
+ {
+  "id": "R-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "among them E.1's `null_abstain` at theta 5 (-3.3e11 to -0.42).",
+  "new": "among them E.1's `null_abstain` at theta 5 (-3.3e11 to -0.42), the only one that improves: the other eight are blow-up-dominated means that grow under the reference memory (S1's theta 5 row -3.3e11 to -1.1e27; the three multi-theta rows, about -1e12 as run, -4e23 to -5e24 recomputed), so the correct memory does not remove the C.3 blow-ups at theta 5 and 10."
+ },
+ {
+  "id": "R-9",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "(-3.3e11 as run, -0.42 recomputed).",
+  "new": "(-3.3e11 as run, -0.42 recomputed), the only one of the nine that improves; the other eight grow under the reference memory (S1's theta 5 row -3.3e11 to -1.1e27)."
+ },
+ {
+  "id": "R-9",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "recomputed); no A.6 outcome and no sign of cv_r2 changes.",
+  "new": "recomputed), the only one that improves: the other eight are blow-up-dominated means that grow under the reference memory (S1's theta 5 row -3.3e11 to -1.1e27), so fixing the memory alone does not remove them; no A.6 outcome and no sign of cv_r2 changes."
+ },
+ {
+  "id": "R-10",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "within PR-6.3's float tolerance)",
+  "new": "a per-weight measure: PR-6.3's float alternative is per coefficient, and per coefficient the theta' = 0 leg fails too, orders 1 to d-1 non-zero from d 5 and the order-d relative error above 1e-12 from d 9, 4.1e21 at d 64)"
+ },
+ {
+  "id": "R-11",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "reading lines 186 to 189 and 226 to 232",
+  "new": "reading `units/lmu_varstep.py` lines 186 to 189 and 226 to 232"
+ },
+ {
+  "id": "R-11",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "(lines 94 to 95)",
+  "new": "(`units/lmu_varstep.py` lines 94 to 95)"
+ },
+ {
+  "id": "R-11",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "(lines 26 to 29). Re-running",
+  "new": "(`units/lmu_varstep.py` lines 26 to 29). Re-running"
+ },
+ {
+  "id": "R-11",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "(lines 22 to 24). The",
+  "new": "(`units/lmu_varstep.py` lines 22 to 24). The"
+ },
+ {
+  "id": "R-11",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "(lines 236 to 243)",
+  "new": "(`units/lmu_varstep.py` lines 236 to 243)"
+ },
+ {
+  "id": "R-11",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "(lines 10 to 11 and 53)",
+  "new": "(`units/lmu_varstep.py` lines 10 to 11 and 53)"
+ },
+ {
+  "id": "R-11",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "holds u[k-1] over (t[k-1], t[k]] (line 132)",
+  "new": "holds u[k-1] over (t[k-1], t[k]] (units/lmu_varstep.py line 132)"
+ },
+ {
+  "id": "R-11",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "(lines 84 and 132 to 134)",
+  "new": "(units/lmu_varstep.py lines 84 and 132 to 134)"
+ },
+ {
+  "id": "R-11",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "J7a: theta is in the same units as dt (line 102)",
+  "new": "J7a: theta is in the same units as dt (units/lmu_varstep.py line 102)"
+ },
+ {
+  "id": "R-11",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "A zero gap is a no-op step (lines 186 to 187)",
+  "new": "A zero gap is a no-op step (units/lmu_varstep.py lines 186 to 187)"
+ },
+ {
+  "id": "R-11",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "where rollout refuses the same input (line 158)",
+  "new": "where rollout refuses the same input (units/lmu_varstep.py line 158)"
+ },
+ {
+  "id": "R-12",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "cell 2 line 60 (J7b, P12)",
+  "new": "cell 2 line 61 (0-based index 60; J7b, P12)"
+ },
+ {
+  "id": "R-12",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "cell 2 line 60 (P12)",
+  "new": "cell 2 line 61 (0-based index 60; P12)"
+ },
+ {
+  "id": "R-14",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "beat the pair on every d row\": 9 of 10.",
+  "new": "beat the pair on every d row\": 9 of 10 (13 of E.2's 20 rows; every theta row unchanged)."
+ }
+]
