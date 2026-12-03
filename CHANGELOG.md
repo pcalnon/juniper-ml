@@ -1008,10 +1008,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each worker that still held an unfinished one (`complete_task(..., success=False)`), and a stale-round task is refused,
   as juniper-cascor's own coordinator has done since its 0.8.0 (released 2026-08-10). Every service-core release from
   0.2.0 to 0.7.2 has the defect; no Juniper consumer imports `juniper_service_core.workers`.
-  - Not changed: `cancel_round()` still drops the round without releasing the workers that held its tasks (juniper-cascor
-    0.8.0 releases them there too). Not ported: `get_next_assignment` still ignores the registry's busy refusal, which
-    juniper-cascor has honored since its 0.6.0, so a worker released at a round boundary while still computing can be
-    handed two tasks of the new round.
+  - Ported afterwards, by ruling 53 (its entry below): `cancel_round()`'s release of the workers that held its tasks
+    (juniper-cascor 0.8.0 releases them there too), and `get_next_assignment`'s refusal of a busy worker, which
+    juniper-cascor has honored since its 0.6.0 and without which a worker released at a round boundary while still
+    computing was handed two tasks of the new round.
   - Pinned by `juniper-service-core/tests/test_coordinator_round_boundary.py` (10 tests): 7 fail without this change, 3
     are controls. `util/ad-hoc/2026-11-30_flood4_s19_r50_mutants.py` runs 6 mutants, one per fixed site, each killed;
     `util/ad-hoc/2026-11-29_flood4_s19_coordinator_stale_round_probe.py` reproduces the defect on a tree without the fix.
@@ -1021,6 +1021,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     its `MessageLoggerMiddleware` logs the `websocket.close` message with its code and reason.
   - `docs/REFERENCE.md` (0.6.92) and `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` (1.0.77) state what is now true. Details
     are in `juniper-service-core/CHANGELOG.md`; unreleased, first in the next juniper-service-core release, 0.8.0.
+
+- **`juniper-service-core`: a busy worker is refused a second task, and `cancel_round()` releases the workers that held
+  its tasks** (ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`: the
+  two "only make sense together"). `WorkerCoordinator.get_next_assignment` ignored `WorkerRegistry.assign_task`'s
+  `False`, so a worker the registry had busy could be handed a second task, which the registry never tracked; it now
+  asks the registry first and, on a refusal, leaves the task at the head of the queue, as juniper-cascor has since its
+  0.6.0. `cancel_round()` left each worker that still held one of its tasks busy for a task nothing tracked; it now
+  releases them with `complete_task(..., success=False)`, as juniper-cascor has since its 0.8.0. Either alone falls
+  short: the refusal alone leaves a worker that `cancel_round()` left busy without work, and the release alone lets a
+  worker released while it still computes be handed two tasks of the next round. Every service-core release from
+  0.2.0 to 0.7.2 lacks both; no Juniper consumer imports `juniper_service_core.workers`.
+  - Pinned by `juniper-service-core/tests/test_coordinator_busy_refusal_and_cancel_release.py` (9 tests): 6 fail without
+    this change, 3 are controls. Two drive the real `/ws/workers` handler on a scripted socket, and the `cancel_round()`
+    one fails with either fix alone. Eleven targeted mutants of the change are each killed by it.
+  - `docs/REFERENCE.md` (0.6.96) states what is now true. Details are in `juniper-service-core/CHANGELOG.md`; unreleased,
+    first in the next juniper-service-core release, 0.8.0.
 
 - **`juniper-service-core`: `AnomalyDetector` refuses a `duplicate_window` of 1 or 2** (ruling 52 in section 8 of
   `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Refuse window 1 or 2"). Such a
