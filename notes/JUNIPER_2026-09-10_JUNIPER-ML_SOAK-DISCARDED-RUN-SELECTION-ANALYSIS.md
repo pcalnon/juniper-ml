@@ -171,7 +171,7 @@ python3 util/ad-hoc/2026-09-10_soak_stopping_rule/discarded_run_census.py --self
 # §4's first table, over the scored corpus only
 python3 util/ad-hoc/2026-09-10_soak_stopping_rule/ledger_exposure_probe.py
 
-# the Wilson bounds in §4, from the repo's own analyser
+# the Wilson bounds in §4, from the repo's own analyzer
 python3 -c "import importlib.util,sys; s=importlib.util.spec_from_file_location('sl','util/soak_ledger.py'); m=importlib.util.module_from_spec(s); sys.modules['sl']=m; s.loader.exec_module(m); print(m.wilson(25,42), m.DECISION_BOUNDARY)"
 ```
 

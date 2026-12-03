@@ -1,0 +1,242 @@
+LDR-A -- LD result review, lane A (attack every "no defect", "pass" and USABLE verdict; default "not shown")
+Reviewed: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md (below "the note"), the LD scripts
+util/ad-hoc/2026-12-03_lmu_reeval_ld_*.py, reports/2026-12-03_lmu-skill-reevaluation/ld/, and the two issue drafts
+tmp/reeval/ld/issue_562_comment.md and tmp/reeval/ld/issue_equities_level_basis.md, against the plan's Part 5A
+(notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md) and the pre-registration v1.0
+(reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256 8f161232...) Part 4 and PR-0.7.
+Evidence scripts and outputs are in this directory (tmp/reeval-ld-review/lane-A/): a1_scan.py/.json,
+a2_seed.py/.json (+ seed_cases/), a3_pricescan.py/.json, a4_checksum.py/.json, a5_single_path.py/.json,
+a0_restore.py, a6_fixes.py (writes fixes.json; applied_preview__* show the files with every fix applied).
+
+====================================================================================================================
+INCIDENT (this lane's own; not a finding against line LD) -- read INCIDENT.txt
+- At 18:16:23Z the first version of a2_seed.py patched OUT_DIR on a second copy of the ld_common module instead of the
+  copy the checks script loads itself, so the line's path A wrote a one-dataset run (sector5_2015-2022_lb32, real
+  data) over 12 files of reports/2026-12-03_lmu-skill-reevaluation/ld/ (ld1..ld7, panels, defects, checks_summary
+  .json/.md, checks_outputs and their sidecars).
+- Repaired byte for byte by 18:25Z: a0_restore.py re-ran the line's unchanged path A into this lane with the original
+  activation and write times. Every regenerated file equals the original: ld1.json and defects.json against the full
+  sha256s recorded in rulings_and_corrections.json's provenance, the other ten against the note's Part 9 prefixes, and
+  checks_outputs.json's digest list against every file. The files were copied back and their mtimes reset (JSON files
+  to the nanosecond recorded before the incident; sidecars and checks_summary.md within about 1 ms). Afterwards every
+  ld/ sidecar and every Part 9 prefix verifies. No other file was touched. The seeding was then re-run safely, with a
+  guard that aborts if any file in ld/ changes.
+====================================================================================================================
+
+ID: LDR-A-1
+SEVERITY: MAJOR
+LOCATION: the note, lines 18-20 (Part 1, the answer) and line 78 (LD4 row); tmp/reeval/ld/issue_562_comment.md line
+  15; tmp/reeval/ld/issue_equities_level_basis.md lines 47-48
+DEFECT: The answer says the 44 datasets "are what their prices and target claim". What LD showed is that they are
+  what the generator makes of the archived cache. The bit-for-bit recomputation reads the same cache, so it checks
+  the generator's arithmetic (the plan's LD4 point). LD4's `adj_close` leg compares two vendor columns, one derived
+  from the other. OHLC consistency catches only internally inconsistent bars. A vendor price error present in
+  `close` and `adj_close` therefore passes every check, LD1 to LD6. No independent price source was consulted, so
+  the vendor's prices are "not shown". The level-basis draft's "not from corrupted data" overreaches the same way.
+EVIDENCE: a2_seed.json, case "LD4 on c2: vendor bad tick, PEP close and adj_close x1.5 on 2017-10-12, high raised".
+  A copy of c2_2015-2022_lb32 was re-minted from a mutated cache copy with path A's own validated recomputation.
+  Path A then gives 0 defects, ld3/ld4/ld5 pass, and the LD4 gate is open (bound 2.47e-7). The same error in `close`
+  alone is caught, but only as an LD3 "missing dividend" (a column ruling, not LD4's dataset exclusion). The real
+  cache gives partial comfort: a1_scan.json lists 12 file rows (8 distinct events) of daily close moves of 20% or
+  more, all known market moves (2020-03-12..16; NVDA 2016-11-11, 2018-11-16, 2023-05-25, 2025-01-27; ORCL
+  2020-03-13). Every reversal pattern lies in 2020-03-12..16. There are no zero-volume rows, no NaN, and every
+  overlapping pair of same-ticker files has close ratio exactly 1.
+FIX: fixes.json LDR-A-1 (the note's answer and LD4 row, the #562 comment, the level-basis draft).
+
+ID: LDR-A-2
+SEVERITY: MAJOR
+LOCATION: the note, line 40 (Part 1), lines 242-245 (Part 5.1), lines 325-326 (Part 6); issue_562_comment.md
+  lines 61-63
+DEFECT: PR-4.6 (binding) reads the A.6 outcomes beside E0's share from the carried rows "re-selected on D if the
+  correction changes D's ranking". The re-selection was not run: "beyond this line's brief". It is within the brief's
+  budget. G.1 selects by mean cv_r2 over D among 302 configurations, and the corrections move D means (row (d) by
+  +0.042). Yet Part 1 and the #562 comment state flatly "no A.6 outcome changes". That holds only for the rows as the
+  study selected them on the uncorrected data.
+EVIDENCE: the pre-registration's PR-4.6. The study's G.1 (notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-
+  SKILL-STUDY.md lines 626-650: "rank configurations by mean cv_r2"). recompute.json: 85 cross-validations in 241
+  worker CPU-seconds (2.8 s each), so 302 x 8 = 2,416 cross-validations take about 1.9 CPU-hours (3.4 by the note's
+  own estimate), against the brief's ~6. e0_carried_rows: row (d) D mean cv_r2 -0.2162 -> -0.1739.
+FIX: run the re-selection before E0's A.6 outcomes are reported, or log the deferral, with an owner, in
+  reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md. Qualify every "no A.6 outcome changes"
+  (fixes.json LDR-A-2, LDR-A-11).
+
+ID: LDR-A-3
+SEVERITY: MINOR
+LOCATION: the note, lines 295-296 (Part 5.2c), 320 (Part 6), 350 and 363-364 (Part 7)
+DEFECT: These statements are false by the line's own recompute.json:
+  - "No touched cell has R2 above 0 before or after".
+  - "Delta theta+ is exactly 0 on every carried cell, on D and on C".
+  - "every change is ... VARIANCE ONLY".
+  - "the corrections move variance only".
+  Two touched cells have R2 > 0, and theta+ changes on them. 11 of 36 touched cells move away from 0, which is not
+  "removing variance" in PR-3.3's sense. Magnitudes are negligible (far below SESOI_U2,1 = 0.00044), and no A.6 flip
+  results.
+EVIDENCE: recompute.json comparisons.e0_carried_rows. Row (a) aapl_2015-2022_lb32 goes from R2 +4.23e-7 to +7.91e-8
+  (Delta theta+ -3.44e-7); lb64 goes from +3.91e-7 to +3.83e-7 (-7.8e-9). D mean theta+ goes from 6.79e-8 to
+  3.85e-8. 25 touched cells move toward 0 and 11 away; the largest move away is row (c) megacap5_2015-2022_lb64,
+  -0.0621 to -0.0750.
+FIX: fixes.json LDR-A-3 (four spans), with LDR-A-2's Part 1 bullet.
+
+ID: LDR-A-4
+SEVERITY: MINOR
+LOCATION: the note, lines 355-357 (Part 7, the E3 evidence)
+DEFECT: "about 65% of the gap (1.011 to 0.355) was the data defects" is a share-like attribution. It is post hoc, on
+  development cells, and computed on a mean of cv_r2, which is unbounded and decided by blow-up folds (the failure
+  PR-7.4's bounded theta+ exists to avoid). Under PR-0.7 (15) and PR-3.1, E3's share is the factorial's INPUT main
+  effect on theta+, and LD's other recomputations "decide none". The arithmetic is right. Adding the placebo contrast
+  would raise, not lower, the figure (both placebo arms are worse than as-run).
+EVIDENCE: recompute_posthoc_f1raw.json per_dataset. megacap5_2015-2022_lb32 goes -2.635 to -0.091,
+  megacap5_2017-2024_lb64 -3.607 to -0.480, and aapl_2017-2024_lb64 -2.343 to -1.342. These three carry 6.67 of the
+  7.88 summed change. The placebo cv_r2 is -2.669 at lb32 and -0.684 at lb64.
+FIX: fixes.json LDR-A-4.
+
+ID: LDR-A-5
+SEVERITY: MINOR
+LOCATION: the note, line 78 (LD4 row); util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py lines 578-581 (D5), 652-655,
+  713, 731; util/ad-hoc/2026-12-03_lmu_reeval_ld_corrections.py line 184
+DEFECT: (a) D5's "decimal reading" pairs NVDA's p_min with a 1e-6 quantum set by the c2 HON, MRK and WMT files. Those
+  are the only files whose closes need 6 decimals, and there it is float32's resolution under non-terminating
+  adjustment factors. NVDA's own close needs 5 decimals. Applied to any one aapl or sector5 dataset's own files, the
+  same rule closes PR-4.2's gate. The gate outcome is robust only under the float32 reading (2.60e-7 at p_min). The
+  observed maximum, 1.005e-6, is below 5e-6 either way, so no verdict changes. (b) A closed gate cannot fail a
+  dataset. The script replaces LD4 with "not_run", and build_summary then sets ld4_pass True. The rulings read that as
+  "LD4 ... pass". Latent: it did not arise in the 44-dataset run.
+EVIDENCE: a1_scan.json: close round-trip decimals are 2 for 24 files, 4 for the 10 AAPL/AMZN/GOOGL/NEE files, 5 for the
+  3 NVDA files and 6 only for HON, MRK and WMT. a2_seed.json, path A on single datasets: sector5_2015-2022_lb32 gives a derived bound of 8.45e-4
+  and aapl_2017-2024_lb64 gives 7.5e-6, both with the gate closed and ld4_pass True. The "LD4: one stored target
+  +2e-6" seed is therefore NOT caught on sector5 (gate closed). The same seed on c2 (gate open) is caught (ld4_pass
+  False).
+FIX: fixes.json LDR-A-5 (note text). For any re-run, row["ld4_pass"] should be False when any ticker's LD4 is
+  "not_run". The script is not edited here, so its recorded sha256 stays that of the run.
+
+ID: LDR-A-6
+SEVERITY: MINOR
+LOCATION: the note, line 77 (LD3 row); util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py lines 475 and 730
+DEFECT: PR-4.2 requires "every split LD1 locates is present in split_ratio"; the plan's Part 5A says against other
+  evidence, i.e. the SEC share-count steps. The code compares only the cache's own split records with the NPZ, which
+  is the generator's arithmetic, and ld3_pass ignores even that list. A split the vendor left out of its action column
+  makes LD1's step "unruled" (listed, not a defect) and LD3 still passes, so the dataset would be all USABLE. In the
+  real data the verdict holds by another route, LD1's zero unruled steps; the note credits the NPZ comparison.
+EVIDENCE: a2_seed.json, case "split omitted": a copy of aapl_2017-2024_lb64 with AAPL's 2020-08-31 split_ratio zeroed
+  in the cache copy and re-minted. Path A gives 0 defects, ld3_pass True, and 2 unruled steps (x3.9764 on
+  2020-10-30). The unmodified control gives the 2 LD1 defects.
+FIX: fixes.json LDR-A-6.
+
+ID: LDR-A-7
+SEVERITY: MINOR
+LOCATION: the note, Part 7 (after line 339); the plan's Part 5A lines 457-459 and the LD brief name the source
+DEFECT: Line 195 of notes/JUNIPER_2026-10-04_JUNIPER-RECURRENCE_EQUITIES-CV-BLOWUP-INVESTIGATION.md (AAPL
+  total_shares coefficient of variation 0.62, "without a cause") is a named source of LD. The note never mentions it.
+EVIDENCE: a1_scan.json and an inline recount. On aapl_2015-2022_lb64 (the blow-up note's window and look-back), the
+  coefficient of variation of total_shares over every window step is 0.6197 as minted and 0.1088 with D-1's x4
+  correction before 2020-10-30 (last step only: 0.629 and 0.109). The 0.62 is D-1's step.
+FIX: fixes.json LDR-A-7.
+
+ID: LDR-A-8
+SEVERITY: MINOR
+LOCATION: the note, line 80 (LD6 row), lines 149-152 (Part 3.2), 353 and 359-360 (Part 7)
+DEFECT: (a) Part 7 omits touched conclusions: H2's alignment rows on D (S2's raw, window_z and logrel rows under
+  `current`), and F.2's raw and window_z rows under `current` (raw -0.934 to -11.70). All read the defective columns,
+  and Part 7 lists F.2 as untouched. (b) LD6 passes PR-4.2's row rule (no value from a later row), but the plan's
+  "no future information" is not shown for the 4,810 same-day filing rows. The archive has no acceptance times, and
+  `current` is the one alignment through which such a filing at a window's last row reaches the memory.
+EVIDENCE: The study note's Part D (S2 table; "-295,856 raw" under current) and its lines 573-579 (F.2). 0.17.1
+  generator.py lines 881-889: the as-of join on the filed date includes that date. a5_single_path.json: 4,810
+  same-day rows recounted from the NPZ windows alone.
+FIX: fixes.json LDR-A-8 (three spans).
+
+ID: LDR-A-9
+SEVERITY: MINOR
+LOCATION: the note, lines 128-129, 140-141, 144 (Part 3.2, LD7); issue_equities_level_basis.md lines 28-31
+DEFECT: (a) LD7 says HON's distributions scale its levels "by under 5% in all". That is the product of the recorded
+  ratios (1.049); HON's cached dividends imply 1.060. (b) "If it is a 1-for-2 reverse split, C2's HON levels are
+  double as-traded" does not hold for the archive: the cached levels are not doubled. C2 was minted 2026-12-02,
+  after the 2026-07-23 filing. Confidence is moderate: the probe compares the cache with the published as-traded
+  dividend amounts, not with the archive alone.
+EVIDENCE: a5_single_path.json ld7_dividend_probe. The published first-2015 dividend over the first cached 2015 dividend
+  is HON 1.0601. The same probe gives exactly AAPL 4.0, NVDA 40.0, WMT 3.0, NEE 4.0, MRK 1.048 (the recorded
+  distribution) and 1.000 for MSFT, PEP, KO, XOM, JNJ, CAT, HD, UNH and JPM. A vendor-applied 1-for-2 reverse split
+  would give about 0.52. A 0.0025-grid fit of all 28 HON dividends was inconclusive and is not relied on.
+FIX: fixes.json LDR-A-9 (five spans).
+
+ID: LDR-A-10
+SEVERITY: MINOR
+LOCATION: the note, lines 198-200 (Part 4, "Freeze") and line 387 (Part 9)
+DEFECT: The freeze holds, but its evidence lives only in gitignored tmp/: rulings_frozen.sha256,
+  note_at_rulings_freeze.md and pre_fix/. The committed rulings file (40cb07b4) was rewritten at 17:51:14Z, after the
+  first read at 17:50:27Z. The note names neither the frozen sha256 nor the pre-read rulings file, so the committed
+  record cannot show the freeze. tmp/reeval/ld/rows/, which PR-3.1's bootstrap needs, also lives only in this
+  worktree, which `git worktree remove` would delete.
+EVIDENCE:
+  - sha256(note_at_rulings_freeze.md) = fbb942fa..., equal to rulings_frozen.sha256 (written 17:46:40Z).
+  - That copy's Parts 1-4 and 5.1 equal the current note except the labelled post-freeze bullets and the 5.2 heading.
+  - pre_fix/rulings_and_corrections.json has sha256 c4de937c... and was written 17:42:54Z, matching the freeze record.
+    The committed one equals it except in its provenance block.
+  - rows/ was born 17:48:57Z; the first recompute activated 17:48:55Z and wrote 17:50:04Z.
+FIX: fixes.json LDR-A-10. Also commit note_at_rulings_freeze.md (no price data) beside the outputs with a sidecar,
+  and archive tmp/reeval/ld/rows/ outside the worktree before removing it (the retention ruling).
+
+ID: LDR-A-11
+SEVERITY: MINOR
+LOCATION: tmp/reeval/ld/issue_562_comment.md lines 56 and 61-63
+DEFECT: The public draft says F.1's failures "were mostly this issue", where the pre-registered verdict is PARTLY
+  EXPLAINED (PR-4.7). It also states "no A.6 outcome changes" and "The corrections remove variance" without
+  LDR-A-2's and LDR-A-3's qualifications.
+EVIDENCE: The note's Part 5.2(b) verdicts; recompute.json comparisons.cells f1raw pr47 (explained False, partly True).
+FIX: fixes.json LDR-A-11 (two spans).
+
+ID: LDR-A-12
+SEVERITY: NIT
+LOCATION: the note, line 68 (Part 3)
+DEFECT: The coverage statement does not say which NPZ keys are unchecked: `y_<split>` (the one-hot direction label)
+  and `observed_mask`. Neither is read by the model or the harness: the model fits `y_reg_<split>` under its "auto"
+  target, pinned data.py `_select_target`. observed_mask is all ones, GOOGL's zero-filled rows included. All 289,798
+  windows of all three partitions are covered.
+EVIDENCE: a1_scan.json npz_key_families, npz_windows_total; grep of the harness and the pinned model.
+FIX: fixes.json LDR-A-12.
+
+ID: LDR-A-13
+SEVERITY: NIT
+LOCATION: the note, line 77 (LD3 row)
+DEFECT: LD3's checksum leg compares the meta with the registry's copy of the same value, so it cannot bind the
+  archived arrays. The stronger check is available, and it passes.
+EVIDENCE: a4_checksum.json. 0.17.1's core/artifacts.py compute_checksum (sha256 of np.savez of the key-sorted
+  arrays) reproduces every meta's checksum from the archived arrays, 44 of 44, with the zip timestamp at the meta's
+  created_at second (UTC).
+FIX: fixes.json LDR-A-13.
+
+ID: LDR-A-14
+SEVERITY: NIT
+LOCATION: tmp/reeval/ld/issue_562_comment.md lines 37-38
+DEFECT: D-2's root cause is not stated. CIK 1652044 is the holding company that succeeded Google Inc. in October
+  2015, so Google Inc.'s 2015 share counts are not in the archived series. That is the fix juniper-data needs
+  (follow the predecessor registrant).
+EVIDENCE: the archive holds one SEC file per ticker (20); the GOOGL series starts 2016-02-11 (the note's Part 3.1);
+  the reorganisation date is public record.
+FIX: fixes.json LDR-A-14.
+
+ID: LDR-A-15
+SEVERITY: NIT
+LOCATION: the note, line 58 (Part 2); issue_562_comment.md line 9
+DEFECT: The note says path B "recounts every headline number"; it recounts 17. Several of the note's headline claims
+  are path A only: the stale runs, sessions on closures, first and last sessions, target_dt/dt, LD3's split presence
+  and ranges, the 3,865 ex-dividend target rows, the 4,810 same-day rows, and the warm-up and constant counts. Plan
+  Part 4.4 asks for two paths.
+EVIDENCE: rebuild.py's head dict (17 keys). a5_single_path.json recounts three of them from the NPZ windows alone, and
+  all are equal: same-day rows 4,810, zero-fill rows 1,674, and longest report-date run 95 sessions, so zero stale
+  runs.
+FIX: fixes.json LDR-A-15 (three spans).
+
+Re-derived and matched (no finding):
+- 289,798 windows over train/val/test; y_reg is (W,1).
+- All 44 metas copied, the copies equal to unchanged sources, no price data or personal field.
+- Every ld/ file free of price rows (a3_pricescan.json: the only cache-value hits are split ratios and theta 21).
+- Rulings follow PR-4.3 mechanically (598/44/18).
+- The placebo choice follows R2 and PR-7.1 at both look-backs.
+- PR-4.7's thresholds are as the pre-registration fixes them.
+- GOOGL's count is all classes (log10 8.8 to 10.1).
+- The cited 0.17.1 generator lines are correct.
+- LD8's study.yaml gives no selection rule, and all 20 tickers are in the snapshot.
+- The NYSE calendar 2015-2025 matches the exchange's holidays and closures.
+- The checks can fail: LD2 (placeholder, stale), LD3 (a dividend omitted from the action column), LD4 (target, with
+  the gate open), LD5 (a missing session) and LD6 (look-ahead) each catch their seeded defect.

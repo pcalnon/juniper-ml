@@ -1,0 +1,147 @@
+[
+  {
+    "id": "DA-1",
+    "old": "nothing measures how ill-conditioned at the study's `d` (2 to 64).",
+    "new": "nothing in the model's tests measures how\n  ill-conditioned (they compare `rollout_batch` with `rollout`, which share the same `V` and `Vinv`). The study ran\n  `d` in {1, 2, 3, 4, 6, 8, 12, 16, 24, 32} (its grids), not 2 to 64. Design review round 1 (lane D-A) measured,\n  for L0 to re-derive: cond2(V) 1.1e8 at d 16, 4.0e12 at 24, 8.5e14 at 32; the\n  eigen route's `Abar`, `Bbar` against an extended-precision `expm`: relative error 7e-10 to 5e-9 at d 16, 1e-5 to\n  2.4e-4 at 24, 1e-2 to 0.15 at 32, above 1 at 48; the memory read at the last step of 64-day equities-like windows:\n  5e-9 (d 16), 1.6e-4 (24), 0.10 (32) normwise; delay reconstruction 6x to 37x worse than the same mathematics through\n  `expm` from d 28. The study's d 24 and d 32 cells (S1, the F.2 d sweep, S4) ran on that memory."
+  },
+  {
+    "id": "DA-1",
+    "old": "the eigendecomposition may be fine at the defaults and fail elsewhere, so N3 sweeps beyond the",
+    "new": "the eigendecomposition is adequate at the default d 16 and fails from d 24 to 28 up (round 1's measurement, O2), so\nN3 sweeps beyond the"
+  },
+  {
+    "id": "DA-1",
+    "old": "| N3 | `step_matrices` against `scipy.linalg.expm` of the augmented system, d in {1, 2, 4, 8, 16, 32, 64}, dt/theta from 1e-4 to 10; the condition number of the eigenvector matrix | the error and the conditioning tabulated; any element error above 1e-10 at the study's (d, dt/theta) is a finding |",
+    "new": "| N3 | `step_matrices` against an extended-precision reference (`expm` of the augmented system in `np.longdouble` or `mpmath`; `scipy.linalg.expm` as a second leg, which itself loses relative accuracy at large d and dt/theta), d in {1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 100} (the study's values and the paper's 100), dt/theta from 1e-4 to 10; the condition number of the eigenvector matrix; the imaginary residue `.real` discards | normwise relative errors and the conditioning tabulated against gates fixed here, before running: <= 1e-12 FAITHFUL numerics, <= 1e-6 ADEQUATE, above 1e-6 at a study (d, dt/theta) a DEFECT whose skill relevance N8 measures (an absolute element threshold of 1e-10 flags d 16, where the error is harmless, and grades d 32, where it is not, the same) |"
+  },
+  {
+    "id": "DA-2",
+    "old": "| N4 | `rollout` against `rollout_batch` against step-by-step `expm` on random variable-gap sequences | trajectories within the N3 tolerance |",
+    "new": "| N4 | `rollout_batch` (the path the model uses) against a step-by-step reference with `Abar`, `Bbar` from N3's extended-precision `expm` per distinct gap, and against `rollout` (a consistency leg only: both share `V`, `Vinv`); n > 1 sequences with different gap patterns, F > 1 channels with distinct drives, float32-rounded inputs at the study's scales (levels near 150, a constant 28.69, a 2.5e12 market cap), zero gaps inside and after the valid steps | the normwise relative error of the state and its signal-relative error (cross-window std of the error over cross-window std of the state), each against N3's a-priori gates; no tolerance is taken from the errors of the system under test |"
+  },
+  {
+    "id": "DA-2",
+    "old": "| C2 | Ā, B̄ at fixed steps against K1's discretisation and K4 | within the tolerance N3 established |",
+    "new": "| C2 | Ā, B̄ at fixed steps against K1's discretisation (built with `dtype=\"float64\"`; Keras defaults to float32) and K4 | within N3's a-priori gates (not a tolerance taken from the errors N3 measures) |"
+  },
+  {
+    "id": "DA-3",
+    "old": "| T2.1 | Mackey-Glass in the paper's setup (section 3.3: time constant 17, 15 steps ahead) | NRMSE: LMU 0.054, LSTM 0.079, hybrid 0.050; the identity predictor about 1.623 and the zero predictor 1 (the paper's Table 2) | E2 |",
+    "new": "| T2.1 | Mackey-Glass, time constant 17, 15 steps ahead, generated as K0's `fix-mackey-glass` branch does (the `paper` branch's `generate_data` sets `Y = X[:, :-15]`, `X = X[:, 15:]`: 15-step delayed recall, not prediction, and its recorded outputs equal Table 2) | forward task: NRMSE LMU 0.0487, LSTM 0.0587, hybrid 0.0447, identity 1.624 (the fix branch's recorded outputs: an unpublished re-run, a reference rather than a peer-reviewed result); reversed task: Table 2's LMU 0.054, LSTM 0.079, hybrid 0.050, identity 1.623, usable only as a memory check; the zero predictor 1 by NRMSE's definition | E2 |"
+  },
+  {
+    "id": "DA-6",
+    "old": "| C5 | model level: the model's readouts against K1's trained LMU (and its parallel variant) on (i) Mackey-Glass in the paper's setup (section 3.3) and (ii) one study development dataset under the study's folds (`build_folds`, as the harness calls it) | measures E2: the cost of the deliberate omissions, with a CPU budget stated before running |",
+    "new": "| C5 | model level, as an ablation ladder on identical inputs (raw and scale-free) and identical folds: the model; K1 configured as the model (`memory_d` = F, `kernel_initializer=None`, no hidden cell, a linear head, float64; its drive and unit steps differ and are measured in C3); then one component at a time (a trained input encoder, a hidden cell, backpropagation through time, a trainable theta), and `LMUFeedforward`. Tasks: (i) Mackey-Glass forward prediction as T2.1 pins it (not the `paper` branch's reversed task, on which a fixed delay memory with a linear readout is near-ideal), re-cast as windows because the model is many-to-one (`model.py` lines 167 to 168); (ii) one study development dataset under the study's folds (`build_folds`, as the harness calls it) | each rung's change measures one omission (E2); drive timing (O3), unit steps against calendar gaps, and input scaling are held fixed or measured separately (E3). A CPU budget is stated before running (the fix branch's notebook ran on CPU at 5.3 to 6.0 s per epoch, up to 500 epochs) |"
+  },
+  {
+    "id": "DA-4",
+    "old": "| C4 | the paper's capacity task (section 3.1, LMU-0) with K1 and with the model | delay-reconstruction error within tolerance of each other and in line with the paper's Figure 3 |",
+    "new": "| C4 | the paper's capacity task as K0's `capacity.ipynb` sets it up (theta = 1, dt = 1/T, 10 Hz white noise normalised to max abs 1, 2.5 T steps, delays `linspace(0, T, 5)`, the eq.-(3) decoder untrained, MSE over steps T onward on the test half), T in {100, 1000}, with K1 and with the model, under eq. (4)'s drive and the model's, at the notebook's theta = T - 0.5 and at the aligned theta (T + 0.5 for eq. (4)'s drive, T - 0.5 for the model's); d = 100 (the paper's) and d <= 16 | K1 under eq. (4)'s drive at theta = T - 0.5 reproduces Figure 3 to within a stated factor (round 1's numpy re-derivation gave 7.7e-3, 1.1e-2, 1.5e-2, 1.9e-2 at T 100 against the figure's about 7e-3 to 1.9e-2: the rise with delay is that theta's one-step misalignment, and aligned the longest delay falls to 1.1e-4). The model's delay-0 error is O3's cost (2e-2 at T 100 for any theta); at d 100 the model's eigen route cannot compute the memory (39% to 73% error, round 1), a J2 finding, not a comparison |"
+  },
+  {
+    "id": "DA-5",
+    "old": "| C3 | memory trajectories on identical inputs (band-limited noise, steps, impulses, one real equities window per feature) at constant and at the real gaps | equal after aligning the drive timing; the one-step offset of O3 quantified |",
+    "new": "| C3 | memory trajectories on identical inputs (band-limited noise, steps, impulses, one real equities window per feature): at constant gaps against K1 (float64, `memory_d` = F, no input kernel, no hidden cell); at the real gaps against K4 and K5 only, since no K1, K2 or K3 path takes a per-step gap; each reference run under both drive conventions (the model's, and eq. (4)'s as the study harness's `alignment: current` implements it) | at constant gaps the model equals the eq.-(4) trajectory shifted one step; at the real gaps no shift aligns them (each sample is attached to a different gap; round 1 measured a relative difference of 1.0 on 1- and 3-day gaps), so the model is compared with the reference of its own convention, and the convention difference is reported as the DC group delay (theta + 0.5 against theta - 0.5 steps) and as the change in the state at the readout |"
+  },
+  {
+    "id": "DA-5",
+    "old": "| K5 | an implementation written from the paper alone by an agent that has not read the model | a tie-breaker when the others disagree |",
+    "new": "| K5 | an implementation written from the paper alone, plus a short first-principles statement of the two drive conventions on variable gaps (the paper has none), by an agent that has read neither the model nor its docstrings | a tie-breaker when the others disagree, and the only reference other than K4 at the real gaps |"
+  },
+  {
+    "id": "DA-7",
+    "old": "| K1 | the paper authors' Keras implementation (`keras-lmu` on PyPI, repository `nengo/keras-lmu`) | the maintained reference by the paper's group; reported to include a parallel (feedforward) variant |",
+    "new": "| K0 | the paper's own code: branch `paper` of `abr/keras-lmu` (`16ff3d40`, 2020-05-22; the paper's footnote URL `github.com/abr/neurips2019` now redirects to `abr/keras-lmu`): `lmu/lmu.py`, `experiments/capacity.ipynb`, `experiments/mackey-glass.ipynb`; and the unmerged branch `fix-mackey-glass` (`9e28b7f6`, 2020-01-10) | the code of record for the paper's numbers; read, not necessarily run (Keras 2, nengolib, nengo < 3). It departs from the text where C4, C5 and T2.1 depend on it: the capacity notebook sets theta = T - 0.5 (nengolib issue 169), and the Mackey-Glass `generate_data` swaps input and target (fixed on the later branch) |\n| K1 | the paper group's maintained Keras implementation (`keras-lmu` 0.9.0 of 2025-11-21 on PyPI; repository `abr/keras-lmu`, which `nengo/keras-lmu` redirects to) | `LMUCell`: eq. (2), ZOH by `tf.linalg.expm` at a fixed unit step, the drive `m_t = Abar m_{t-1} + Bbar u_t`; `LMUFeedforward`: the parallel variant (FFT or raw convolution with the impulse response; `raw` truncates it at `truncate_ir = 1e-4` by default); `memory_d` = F with `kernel_initializer=None` is the model's identity per-feature read-in. Declared compatible with TensorFlow 2.8 to 2.19. Licence: the ABR Open License (non-commercial research or small business; it covers patent rights): an installed comparator only, none of its code copied |"
+  },
+  {
+    "id": "DA-8",
+    "old": "| K2 | the HiPPO and S4 authors' code (repository `state-spaces/s4`, its HiPPO transition matrices) | an independent group's implementation of the LegT/LMU operator |",
+    "new": "| K2 | the HiPPO and S4 authors' code (repository `state-spaces/s4` at `e757cef5`, `src/models/hippo/hippo.py` `transition()`) | its `'lmu'` measure is eq. (2) transcribed, not derived independently; its `'legt'` measure is HiPPO's own derivation and equals the LMU's under an exact transform, `A_legt = 1/2 S A S^-1`, `B_legt = 1/2 S B`, `S = diag((-1)^i / sqrt(2i+1))` (theta = 2 in its step units; round 1 verified d = 1 to 64 to 4e-16). Matrices only: its transitions are float32 torch with bilinear but no ZOH (`zoh` raises `NotImplementedError`), and `hippo.py` imports torch and einops |"
+  },
+  {
+    "id": "DA-8",
+    "old": "| K3 | nengo or nengolib's Legendre delay network | the delay network the LMU is built on |",
+    "new": "| K3 | nengolib's `LegendreDelay` and `PadeDelay` (nengolib 0.5.2 of 2019-09-10: requires nengo < 3.0, classifiers Python 2.7 to 3.6; nengo core 4.1.0 has no Legendre delay, and its `LinearFilter` discretises with a vendored copy of scipy's `cont2discrete`, which is K4) | `LegendreDelay` is eq. (2) again (the same author); `PadeDelay`'s canonical realisation (`_proper_delay`) is an independent realisation of the same transfer function, a second leg for N2. Its source is read if it cannot be installed in an old-Python virtual environment |"
+  },
+  {
+    "id": "DA-8",
+    "old": "K1 may need TensorFlow, which may not support Python 3.14: an isolated virtual environment under the",
+    "new": "K1 needs TensorFlow 2.19 or older (keras-lmu 0.9.0's declared range), whose wheels stop at Python 3.12 (TensorFlow\n2.22.0 has Python 3.14 wheels but lies outside that range): an isolated virtual environment under the"
+  },
+  {
+    "id": "DA-8",
+    "old": "| C1 | `A`, `B` against K1, K2 (allowing for each one's documented scaling), K3, K5, d = 1 to 64 | equal after the documented rescaling |",
+    "new": "| C1 | `A`, `B` against K2's `'legt'` through the exact transform in K2's row, K3's `PadeDelay` through its transfer function, K1 and K5, d = 1 to 64 (K1's `_gen_AB`, K2's `'lmu'` and K3's `LegendreDelay` transcribe eq. (2), so agreement with them checks transcription only) | equal to 1e-15 relative after the stated transform; matrices compared, not spectra (the eigenvalues are ill-conditioned: the same operator's eigenvalues differ by 9e-8 at d 16 when computed from the two bases) |"
+  },
+  {
+    "id": "DA-9",
+    "old": "| N6 | delay reconstruction by equation (3) on band-limited white noise, sweeping theta omega / d | reconstruction error falls with d at fixed theta omega; agrees with the docstring's reference figures (`lmu_varstep.py` lines 26 to 29) |",
+    "new": "| N6 | delay reconstruction by equation (3) on band-limited white noise, omega in cycles per unit time (the paper's theta omega = 10 is 10 Hz over 1 s), sweeping theta omega / d at dt / theta <= 1e-3 so that the sampling floor (about omega dt / (2 sqrt 2), omega in radians) lies below the memory's error; truth = the delayed sample under the drive in use; the model's memory and the same mathematics through N3's `expm` | the reference's error falls with d at fixed theta omega; the model's equals it to within N3's gates up to a reported d (round 1: equal to 3 digits up to d 24, 6x worse at d 28, 14x to 37x at d 32). The docstring's figures (`lmu_varstep.py` lines 26 to 29) are not a reference: they come from a copy of the same algorithm and equal the sampling floor of their grid (0.035 for every d from 4 to 24) |"
+  },
+  {
+    "id": "DA-10",
+    "old": "| N2 | the transfer function of (A, B) with the decoder of equation (3) at theta' = theta, against the [d-1/d] Padé approximant of exp(-theta s) derived independently (tests P2 and P3 together) | coefficients equal to rounding |",
+    "new": "| N2 | the transfer function of (A, B) with the decoder at theta' = theta, against the [d-1/d] Padé approximant of exp(-theta s) derived independently (tests P2 and P3 together), with an independently written decoder and with the model's `decode_weights(1.0)`; and `decode_weights(0.0)` against 1 | equal in exact rational arithmetic for d = 1 to 64 (the Taylor moments `1^T A^-(k+1) B = -(-1)^k / k!` for k < 2d suffice: round 1 verified them, about 30 s in pure Python), or per-coefficient relative error <= 1e-12 in float64 (an absolute tolerance passes the high-order coefficients, 6.6e-127 at d 64, vacuously) |"
+  },
+  {
+    "id": "DA-11",
+    "old": "| N5 | the drive's timing: a unit impulse at the window's last step, then at the step before | memory at the readout zero for the first and non-zero for the second proves O3 |",
+    "new": "| N5 | the drive's timing, through the readout path (`LMURegressor._memory_block` and `_readout_index`): a unit impulse at the readout step, then at the step before, with `seq_lengths` absent and shorter than L (zero-gap padding), with a `readout_mask`, and dt > 0 at the readout step; the DC group delay of the theta' = theta decoder at constant gaps under the model's drive and under eq. (4)'s | the state at the readout exactly zero for the first impulse and non-zero for the second establishes the code half of O3 (the paper half rests on eq. (4) and on K0 and K1, which update m with u_t before the hidden state reads it); the group delays tabulated (round 1: theta + 0.5 steps for the model's drive, theta - 0.5 for eq. (4)'s) |"
+  },
+  {
+    "id": "DA-12",
+    "old": "| N7 | the study's operating point: the distribution of `dt` in the study's datasets, the theta defaults per look-back, `z = lambda dt / theta` per mode, and the modes whose `exp(z)` underflows or whose column is numerically constant | a table per (d, theta, look-back) used by the study; links to the study's C.3 mechanism 1 and R1 |",
+    "new": "| N7 | the study's operating point: the distribution of `dt` in the study's datasets, the theta of every cell (the data-driven default per look-back and the pinned 5 to 365 days), the study's d values {1, 2, 3, 4, 6, 8, 12, 16, 24, 32}, the input scale of each feature (raw levels up to about 1e12), `z = lambda dt / theta` per mode, N4's error at each, the columns that are numerically constant or numerically corrupted, and the declared `time_unit` (`steps` for every app-built model: `model.py` line 93's default, which the app never overrides, while equities `dt` and theta are calendar days) | a table per (d, theta, look-back) used by the study; links to the study's C.3 mechanism 1 and R1 (whose `const_guard` assumes a rounding floor near 1e-8 of the input scale, which the eigen route exceeds from d 24) |\n| N8 | the readout path and the impact: `_memory_block` (the gather, the reshape, `_readout_index` with `seq_lengths` and `readout_mask`) against per-window, per-feature `rollout` reads, including an interior zero gap (which `rollout_batch` treats as dropping the preceding observation and `rollout` refuses); then every study cell whose (d, theta) fails N3's or N4's gate recomputed with the reference memory (same folds, readouts and seeds, through the harness) | the gather exact; for the recomputed cells, the change in cv_r2, pooled R2 and `dm_t`, and whether any study statement changes (for example F.2's d trend, which ends at d 32) |"
+  },
+  {
+    "id": "DA-12",
+    "old": "full: a clause ledger and seven numeric checks",
+    "new": "full: a clause ledger and eight numeric checks"
+  },
+  {
+    "id": "DA-12",
+    "old": "re-run N1 to N7",
+    "new": "re-run N1 to N8"
+  },
+  {
+    "id": "DA-14",
+    "old": "- L5 tier 1 needs only the model and L0's checks of the memory (a benchmark on a wrong memory measures nothing); tiers",
+    "new": "- L5 tier 1 needs only the model and L0's checks of the memory (a benchmark on a wrong memory measures nothing). It\n  runs at the (d, theta) where N3 and N4 pass their a-priori gates, or with N3's reference memory where they do not\n  (round 1 measured the eigen route failing from d 24 to 28 up; N3 and N4 as first written had no pass rule); tiers"
+  },
+  {
+    "id": "DA-15",
+    "old": "regenerated, except where a line needs a number recomputed under a different test (L2, L5).",
+    "new": "regenerated, except where a line needs a number recomputed under a different test (L2, L5) or with a corrected\n  memory (L0's N8)."
+  },
+  {
+    "id": "DA-7",
+    "old": "recorded as out of scope); the design record",
+    "new": "recorded as out of scope); the paper's code of record (Part 9, K0), wherever the text is silent or the code departs\nfrom it; the design record"
+  },
+  {
+    "id": "DA-13",
+    "old": "the readout is trained, in closed form. The design of record calls this deliberate",
+    "new": "the readout is trained, in closed form for the linear and RFF readouts the study ran (the optional MLP readout trains\n  by Adam, `_readout_mlp.py` line 139). The design of record calls this deliberate"
+  },
+  {
+    "id": "DA-13",
+    "old": "closest configuration in the paper is its LMU-0 (section 3.1: kernels and the `e_h`, `e_m` encoders disabled,",
+    "new": "closest configuration in the paper is its LMU-0 (section 3.1: `W_x`, `W_h` and the `e_h`, `e_m` encoders disabled,\n  `W_m` kept as the readout and set to eq. (3)'s decoder, untrained for Figure 3; one scalar memory, so F > 1 features\n  correspond to F parallel LMU-0s, which the paper never ran;"
+  },
+  {
+    "id": "DA-13",
+    "old": "per task (section 3.1: theta = T steps; section 3.3: theta = 4 steps).",
+    "new": "per task (section 3.1: theta = T steps, though the paper's code sets T - 0.5 (Part 9, K0); section 3.2: theta = 784\n  steps; section 3.3: theta = 4 steps)."
+  },
+  {
+    "id": "DA-13",
+    "old": "- O7. The docstring's references (lines 30 to 31) name notes by their pre-2026-07-04 names.",
+    "new": "- O7. The docstring's references (lines 30 to 31) name notes by their pre-2026-07-04 names, as do `model.py` (lines 9\n  to 10) and `readouts.py` (line 6). Two docstring claims for L0 to test: the matrices are called \"HiPPO-LegT\" (lines\n  10 to 11 and 53), which holds only up to a diagonal change of basis and a factor 2 in theta (Part 9, K2); and `Abar`\n  is called \"a contraction\" (lines 93 to 95), which is false in the 2-norm for d >= 4 (round 1: the largest\n  ||expm(A h)||_2 over h is 1.15 at d 4, 1.60 at d 16, 1.92 at d 32)."
+  },
+  {
+    "id": "DA-16",
+    "old": "| `util/ad-hoc/verify_delta_t_reference_code.py` | the reference numerics the model's docstring cites (`lmu_varstep.py` lines 26 to 31) |",
+    "new": "| `util/ad-hoc/verify_delta_t_reference_code.py` | the reference numerics the model's docstring cites (`lmu_varstep.py` lines 26 to 31): a copy of the model's own algorithm (the same eigen route and drive), so a regression record, not an independent reference |"
+  }
+]

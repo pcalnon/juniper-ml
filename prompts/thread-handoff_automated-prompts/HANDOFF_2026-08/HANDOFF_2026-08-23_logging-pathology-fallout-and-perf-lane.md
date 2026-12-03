@@ -303,7 +303,7 @@ lane measures one tier, or it keeps two baselines.** This has not reached the §
 ### 4.9 TABLED — logging redesign (owner-raised, its own analysis)
 
 The owner has asked for an analysis of: a clean stream to stdout/stderr, richer sinks (formatted and
-colourised file output), **per-logger** levels settable via config file *and* environment variable,
+colorized file output), **per-logger** levels settable via config file *and* environment variable,
 and possibly streaming into an ELK/Kibana-style backend.
 
 **Deliberately not folded into F1.** F1 is a hot-path bug fix any redesign would have to make
@@ -330,7 +330,7 @@ Worth carrying in: the logger currently `open()`s the log file **per record**
 5. **Anchor log parsing on message TEXT, never `file.py: func:LINE`.** `phase_split.py` silently
    parsed nothing after #539 shifted `cascade_correlation.py` by ~90 lines.
 6. **Verify a guard by making it fail.** The F1 regression guard was proved by re-introducing
-   `getouterframes`; an untested guard is a vacuous check, and this arc shipped one (a localiser
+   `getouterframes`; an untested guard is a vacuous check, and this arc shipped one (a localizer
    comparing `uuid4()`s fired on 100% of pairs including identical ones).
 
 ---

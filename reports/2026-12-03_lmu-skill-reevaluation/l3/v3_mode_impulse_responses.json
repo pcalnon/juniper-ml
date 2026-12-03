@@ -1,0 +1,631 @@
+{
+ "activate": {
+  "activated_utc": "2026-12-03T14:18:03Z",
+  "blas": {
+   "numpy_build": {
+    "blas": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "blas",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    },
+    "lapack": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "lapack",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    }
+   },
+   "numpy_imported_before_activate": false,
+   "requested_threads": "1",
+   "runtime": [
+    {
+     "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+     "corename": "Zen",
+     "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+     "num_threads": 1,
+     "parallel": 1,
+     "symbol_prefix": "openblas_"
+    }
+   ]
+  },
+  "host": {
+   "logical_cpus": 16,
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+  },
+  "interpreter": {
+   "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "ignore_environment": 1,
+    "isolated": 1,
+    "no_user_site": 1
+   },
+   "gil_enabled": true,
+   "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+   "python": "3.14.7",
+   "sys_dont_write_bytecode": true
+  },
+  "modules_loaded": {
+   "juniper_data_client": [
+    "juniper_data_client",
+    "juniper_data_client.client",
+    "juniper_data_client.constants",
+    "juniper_data_client.contract",
+    "juniper_data_client.exceptions"
+   ],
+   "juniper_model_core": [
+    "juniper_model_core",
+    "juniper_model_core._metrics",
+    "juniper_model_core._version",
+    "juniper_model_core.crossval",
+    "juniper_model_core.crossval.executor",
+    "juniper_model_core.crossval.metrics",
+    "juniper_model_core.crossval.splits",
+    "juniper_model_core.events",
+    "juniper_model_core.interfaces",
+    "juniper_model_core.lifecycle",
+    "juniper_model_core.serialization",
+    "juniper_model_core.topology",
+    "juniper_model_core.validation"
+   ],
+   "juniper_recurrence": [
+    "juniper_recurrence",
+    "juniper_recurrence._folds",
+    "juniper_recurrence._readout",
+    "juniper_recurrence._version",
+    "juniper_recurrence.schemas"
+   ],
+   "juniper_recurrence_model": [
+    "juniper_recurrence_model",
+    "juniper_recurrence_model._readout_mlp",
+    "juniper_recurrence_model._version",
+    "juniper_recurrence_model.data",
+    "juniper_recurrence_model.model",
+    "juniper_recurrence_model.readouts",
+    "juniper_recurrence_model.units",
+    "juniper_recurrence_model.units.lmu_varstep"
+   ]
+  },
+  "packages": {
+   "numpy": "2.5.3",
+   "pyyaml": "6.0.3",
+   "scipy": "1.17.1",
+   "scipy_imported": false
+  },
+  "pinned_env": {
+   "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+   "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+   "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+   "manifest_built_utc": "2026-12-03T13:14:52Z",
+   "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+  },
+  "pins_verified": {
+   "app": {
+    "distribution": "juniper-recurrence",
+    "files_verified": 23,
+    "identical_to_wheel": true,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.8.1",
+    "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+   },
+   "data_client": {
+    "distribution": "juniper-data-client",
+    "files_verified": 5,
+    "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+    "validate_npz_contract": "juniper_data_client/contract.py",
+    "version": "0.6.0"
+   },
+   "harness": {
+    "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+    "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+   },
+   "model": {
+    "distribution": "juniper-recurrence-model",
+    "files_verified": 9,
+    "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+    "module_version": "0.6.0",
+    "pin_root": "tmp/reeval/pins/model",
+    "version": "0.6.0",
+    "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+   },
+   "model_core": {
+    "distribution": "juniper-model-core",
+    "files_verified": 18,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.3.2"
+   }
+  },
+  "prereg": null,
+  "thread_env": {
+   "GOTO_NUM_THREADS": null,
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "archive": {
+  "archive_sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403",
+  "members_verified": 104,
+  "registry_entries": {
+   "confirmation": 8,
+   "datasets": 36
+  },
+  "verified_utc": "2026-12-03T14:18:04Z"
+ },
+ "cancellation": {
+  "max_modal_amplitude_over_norm_B": 2951352.7202404463,
+  "norm_B": 73.86474125047755,
+  "state_norm_rel_diff_modal_sum_numpy_vs_expm_max_over_t": 1.7484528663678314e-09
+ },
+ "cancellation_reading": "every eigenmode decays within days, yet the state holds an impulse for about theta: the window lives in the cancellation of modal terms up to max_modal_amplitude_over_norm_B times the state's own size (cond(V) above), the mechanism behind juniper-recurrence#248's loss of accuracy as d grows",
+ "cases": [
+  {
+   "gap": 1.0,
+   "n_steps": 89,
+   "per_step_abs_exp_z": [
+    0.8629481733665068,
+    0.7761692893183206,
+    0.7217022342861703,
+    0.6842229933319682,
+    0.6579027495821771,
+    0.6398623433335408,
+    0.6285307021678372,
+    0.6230547872185509
+   ],
+   "state_rel_err_model_vs_expm": 2.500326211363902e-09,
+   "theta": 44.0,
+   "within_tolerance": true
+  },
+  {
+   "gap": 3.0,
+   "n_steps": 31,
+   "per_step_abs_exp_z": [
+    0.6426198573439142,
+    0.46759446861635584,
+    0.3759015785136291,
+    0.32032659235385813,
+    0.2847640128787622,
+    0.2619748838684134,
+    0.2483015840995366,
+    0.24186816613527515
+   ],
+   "state_rel_err_model_vs_expm": 2.7383561125211417e-09,
+   "theta": 44.0,
+   "within_tolerance": true
+  },
+  {
+   "gap": 1.0,
+   "n_steps": 183,
+   "per_step_abs_exp_z": [
+    0.9312098345263214,
+    0.8846920651874365,
+    0.8541099521516449,
+    0.8323679591516192,
+    0.8167293925680552,
+    0.8058229863224019,
+    0.798891015266333,
+    0.7955180696220404
+   ],
+   "state_rel_err_model_vs_expm": 2.4000185097792705e-09,
+   "theta": 91.0,
+   "within_tolerance": true
+  },
+  {
+   "gap": 3.0,
+   "n_steps": 62,
+   "per_step_abs_exp_z": [
+    0.8075002431381116,
+    0.6924308299974087,
+    0.623076464564853,
+    0.5766948364603981,
+    0.5447968100105245,
+    0.5232617083873033,
+    0.5098736995806123,
+    0.5034428141224361
+   ],
+   "state_rel_err_model_vs_expm": 2.5817688456413474e-09,
+   "theta": 91.0,
+   "within_tolerance": true
+  }
+ ],
+ "conjugate_pairs_sorted_slowest_first": [
+  {
+   "abs_im": 27.067410180245165,
+   "e_folding_days": {
+    "44": 6.784230886901392,
+    "91": 14.031022970636972
+   },
+   "e_folding_time_over_theta": 0.15418706561139528,
+   "modal_amplitude_norm_V_i_times_abs_Vinv_B_i": 780.8324239866531,
+   "re": -6.485628324494778
+  },
+  {
+   "abs_im": 22.847389503912357,
+   "e_folding_days": {
+    "44": 3.9465693510525215,
+    "91": 8.162222976040443
+   },
+   "e_folding_time_over_theta": 0.08969475797846639,
+   "modal_amplitude_norm_V_i_times_abs_Vinv_B_i": 38774.4530520097,
+   "re": -11.148923555154433
+  },
+  {
+   "abs_im": 19.051087358917957,
+   "e_folding_days": {
+    "44": 3.0661430552879363,
+    "91": 6.341341318890959
+   },
+   "e_folding_time_over_theta": 0.0696850694383622,
+   "modal_amplitude_norm_V_i_times_abs_Vinv_B_i": 643315.9070594903,
+   "re": -14.350276293898503
+  },
+  {
+   "abs_im": 15.442080892659442,
+   "e_folding_days": {
+    "44": 2.6352447055753507,
+    "91": 5.450165186530839
+   },
+   "e_folding_time_over_theta": 0.059891925126712514,
+   "modal_amplitude_norm_V_i_times_abs_Vinv_B_i": 5230462.780479388,
+   "re": -16.69674163727938
+  },
+  {
+   "abs_im": 11.935724977767443,
+   "e_folding_days": {
+    "44": 2.388355398042637,
+    "91": 4.939553209588182
+   },
+   "e_folding_time_over_theta": 0.054280804500969025,
+   "modal_amplitude_norm_V_i_times_abs_Vinv_B_i": 24786725.540173184,
+   "re": -18.422718844967523
+  },
+  {
+   "abs_im": 8.490344494121919,
+   "e_folding_days": {
+    "44": 2.2396305504495535,
+    "91": 4.631963183884303
+   },
+   "e_folding_time_over_theta": 0.05090069432839894,
+   "modal_amplitude_norm_V_i_times_abs_Vinv_B_i": 75116626.95720445,
+   "re": -19.64609742940327
+  },
+  {
+   "abs_im": 5.081295339899824,
+   "e_folding_days": {
+    "44": 2.153453353583874,
+    "91": 4.45373307218483
+   },
+   "e_folding_time_over_theta": 0.04894212167236077,
+   "modal_amplitude_norm_V_i_times_abs_Vinv_B_i": 153522358.29302025,
+   "re": -20.432297698379777
+  },
+  {
+   "abs_im": 1.6917163428815605,
+   "e_folding_days": {
+    "44": 2.1136250005795336,
+    "91": 4.371360796653127
+   },
+   "e_folding_time_over_theta": 0.04803693183135304,
+   "modal_amplitude_norm_V_i_times_abs_Vinv_B_i": 218000905.01945361,
+   "re": -20.817316216422338
+  }
+ ],
+ "d": 16,
+ "eigenvalue_check": {
+  "cond_V_numpy": 111973211.63088515,
+  "max_rel_diff_eigenvalues_model_lam_vs_mpmath40": 2.7023869056291817e-09,
+  "max_rel_diff_eigenvalues_numpy_vs_mpmath40": 2.7023869056291817e-09,
+  "max_rel_diff_modal_amplitude_numpy_vs_mpmath40": 1.4697583486964155e-08,
+  "tolerance": 1e-06,
+  "within_tolerance": true
+ },
+ "eigenvalues_A_d16_mpmath40": [
+  {
+   "im": -27.067410180245165,
+   "re": -6.485628324494778
+  },
+  {
+   "im": 27.067410180245165,
+   "re": -6.485628324494778
+  },
+  {
+   "im": -22.847389503912357,
+   "re": -11.148923555154433
+  },
+  {
+   "im": 22.847389503912357,
+   "re": -11.148923555154433
+  },
+  {
+   "im": -19.051087358917957,
+   "re": -14.350276293898503
+  },
+  {
+   "im": 19.051087358917957,
+   "re": -14.350276293898503
+  },
+  {
+   "im": -15.442080892659442,
+   "re": -16.69674163727938
+  },
+  {
+   "im": -11.935724977767443,
+   "re": -18.422718844967523
+  },
+  {
+   "im": 15.442080892659442,
+   "re": -16.69674163727938
+  },
+  {
+   "im": -8.490344494121919,
+   "re": -19.64609742940327
+  },
+  {
+   "im": 11.935724977767443,
+   "re": -18.422718844967523
+  },
+  {
+   "im": -5.081295339899824,
+   "re": -20.432297698379777
+  },
+  {
+   "im": -1.6917163428815605,
+   "re": -20.817316216422338
+  },
+  {
+   "im": 8.490344494121919,
+   "re": -19.64609742940327
+  },
+  {
+   "im": 1.6917163428815605,
+   "re": -20.817316216422338
+  },
+  {
+   "im": 5.081295339899824,
+   "re": -20.432297698379777
+  }
+ ],
+ "environment": {
+  "graphviz_dot": "dot - graphviz version 14.1.2 (0)",
+  "matplotlib": "3.10.9",
+  "matplotlib_backend": "Agg",
+  "mpmath": "1.3.0",
+  "numpy": "2.5.3",
+  "python": "3.14.7",
+  "scipy": "1.17.1"
+ },
+ "generated_utc": "2026-12-03T14:18:16Z",
+ "held_observation_weight": {
+  "44": {
+   "order0_gap3_over_gap1_at_common_days_3_to_theta": {
+    "max": 3.2902268488700823,
+    "min": 2.8216193614616425,
+    "n": 14
+   }
+  },
+  "91": {
+   "order0_gap3_over_gap1_at_common_days_3_to_theta": {
+    "max": 3.4872299908067474,
+    "min": 2.898213094169313,
+    "n": 30
+   }
+  }
+ },
+ "operating_points": {
+  "datasets": [
+   "aapl_2015-2022_lb32",
+   "aapl_2015-2022_lb64",
+   "aapl_2017-2024_lb32",
+   "aapl_2017-2024_lb64",
+   "megacap5_2015-2022_lb32",
+   "megacap5_2015-2022_lb64",
+   "megacap5_2017-2024_lb32",
+   "megacap5_2017-2024_lb64",
+   "sector5_2015-2022_lb32",
+   "sector5_2015-2022_lb64",
+   "sector5_2017-2024_lb32",
+   "sector5_2017-2024_lb64"
+  ],
+  "gap_counts_per_lookback_over_window_steps": {
+   "32": {
+    "1": 829752,
+    "2": 9548,
+    "3": 190454,
+    "4": 29051
+   },
+   "64": {
+    "1": 1651133,
+    "2": 19404,
+    "3": 379401,
+    "4": 57475
+   }
+  },
+  "gap_note": "counted over every window-step of every train|val pool (overlapping windows count a date's gap up to look-back times); the shares, not the counts, are the information",
+  "per_dataset": {
+   "aapl_2015-2022_lb32": {
+    "dataset_id": "equities_seq-6.0.0-3324ad10bb0e625e",
+    "fold_thetas": [
+     44.0,
+     44.0,
+     44.0,
+     44.0,
+     44.0
+    ],
+    "n_windows": 1554
+   },
+   "aapl_2015-2022_lb64": {
+    "dataset_id": "equities_seq-6.0.0-18493eb213667b63",
+    "fold_thetas": [
+     91.0,
+     91.0,
+     91.0,
+     91.0,
+     91.0
+    ],
+    "n_windows": 1522
+   },
+   "aapl_2017-2024_lb32": {
+    "dataset_id": "equities_seq-6.0.0-ad5bad06a266f639",
+    "fold_thetas": [
+     44.0,
+     44.0,
+     44.0,
+     44.0,
+     44.0
+    ],
+    "n_windows": 1551
+   },
+   "aapl_2017-2024_lb64": {
+    "dataset_id": "equities_seq-6.0.0-ce69b67f35387109",
+    "fold_thetas": [
+     91.0,
+     91.0,
+     91.0,
+     91.0,
+     91.0
+    ],
+    "n_windows": 1519
+   },
+   "megacap5_2015-2022_lb32": {
+    "dataset_id": "equities_seq-6.0.0-621b70d03768cbba",
+    "fold_thetas": [
+     44.0,
+     44.0,
+     44.0,
+     44.0,
+     44.0
+    ],
+    "n_windows": 7770
+   },
+   "megacap5_2015-2022_lb64": {
+    "dataset_id": "equities_seq-6.0.0-9c442a96228a3447",
+    "fold_thetas": [
+     91.0,
+     91.0,
+     91.0,
+     91.0,
+     91.0
+    ],
+    "n_windows": 7610
+   },
+   "megacap5_2017-2024_lb32": {
+    "dataset_id": "equities_seq-6.0.0-8c6471c36600c2ff",
+    "fold_thetas": [
+     44.0,
+     44.0,
+     44.0,
+     44.0,
+     44.0
+    ],
+    "n_windows": 7755
+   },
+   "megacap5_2017-2024_lb64": {
+    "dataset_id": "equities_seq-6.0.0-e125e7bb0fa4bf15",
+    "fold_thetas": [
+     91.0,
+     91.0,
+     91.0,
+     91.0,
+     91.0
+    ],
+    "n_windows": 7595
+   },
+   "sector5_2015-2022_lb32": {
+    "dataset_id": "equities_seq-6.0.0-4ce20c596eeed38f",
+    "fold_thetas": [
+     44.0,
+     44.0,
+     44.0,
+     44.0,
+     44.0
+    ],
+    "n_windows": 7770
+   },
+   "sector5_2015-2022_lb64": {
+    "dataset_id": "equities_seq-6.0.0-0e40fb7c26f619f5",
+    "fold_thetas": [
+     91.0,
+     91.0,
+     91.0,
+     91.0,
+     91.0
+    ],
+    "n_windows": 7610
+   },
+   "sector5_2017-2024_lb32": {
+    "dataset_id": "equities_seq-6.0.0-c72adcb113691780",
+    "fold_thetas": [
+     44.0,
+     44.0,
+     44.0,
+     44.0,
+     44.0
+    ],
+    "n_windows": 7755
+   },
+   "sector5_2017-2024_lb64": {
+    "dataset_id": "equities_seq-6.0.0-2fcc5758eef30357",
+    "fold_thetas": [
+     91.0,
+     91.0,
+     91.0,
+     91.0,
+     91.0
+    ],
+    "n_windows": 7595
+   }
+  },
+  "theta_counts_per_lookback": {
+   "32": {
+    "44": 30
+   },
+   "64": {
+    "91": 30
+   }
+  },
+  "theta_most_frequent_per_lookback": {
+   "32": 44.0,
+   "64": 91.0
+  }
+ },
+ "plan": {
+  "matches_written_against": true,
+  "path": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md",
+  "sha256": "7a63ae7521b144c4078f3014958f32d8e3388e81c39f5e92c740b642cc790e59",
+  "written_against_sha256": "7a63ae7521b144c4078f3014958f32d8e3388e81c39f5e92c740b642cc790e59"
+ },
+ "png": "v3_mode_impulse_responses.png",
+ "prereg": {
+  "checked": false,
+  "reason": "line L3 is not among the lines the Phase-1 pre-registration gates (its PR-8.1 names LD, L0 and L1); per the orchestrator's instruction of 2026-12-03 this script records the plan's sha256 and activate()'s record instead"
+ },
+ "reading": "an observation is held until the next one (zero-order hold of u[k-1] over (t[k-1], t[k]]), so before a 3-day gap it enters the memory with about three times the weight of a weekday observation",
+ "script": {
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py",
+  "sha256": "c1201368372107bd15ae370c0f9ec262837fa7eebee39c7455a913d12b626007"
+ },
+ "seeds": {
+  "none": "this figure uses no randomness"
+ },
+ "theta_source": "the most frequent fold-resolved theta per look-back (32, 64) over the 12 development datasets (decision rule 1); see operating_points",
+ "thetas": [
+  44.0,
+  91.0
+ ],
+ "what": "V3: each mode's impulse response at the study's theta values for gaps of 1 and 3 days: the eigenmodes of A (their contributions to the state) and the memory columns (Legendre orders)"
+}

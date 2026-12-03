@@ -68,13 +68,14 @@ import re
 import shlex
 import signal
 import subprocess
+import sys
 import tempfile
 import textwrap
 import time
 import unittest
 from pathlib import Path
 
-from tests.process_cleanup import force_kill
+from tests.process_cleanup import force_kill, is_running
 from tests.recurrence_env_fakes import (
     CUDA_BINDINGS_LINE,
     IMPORT_ERROR_LINE,
@@ -1160,7 +1161,17 @@ class TestAllocatePort(unittest.TestCase):
     def _run_allocate(self, *, lock_root: Path, busy_ports: "list[int]", low: int = 8110, high: int = 8112) -> subprocess.CompletedProcess:
         with tempfile.TemporaryDirectory() as tmp:
             stub_bin = _stage_stub_bin(Path(tmp), busy_ports=busy_ports)
-            harness = "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' "DRY_RUN=0\n" f'LOCK_ROOT="{lock_root}"\n' "HELD_LOCK_PORTS=()\n" 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' 'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("port_in_use") + _extract_experiment_fn("allocate_port") + f'allocate_port "juniper-data" {low} {high}\n' 'printf "PORT=%s\\n" "${ALLOCATED_PORT}"\n' 'printf "HELD=%s\\n" "${HELD_LOCK_PORTS[*]:-}"\n'
+            harness = (
+                "set -euo pipefail\n"
+                'SCRIPT_NAME="experiment_stack.bash"\n'
+                "DRY_RUN=0\n"
+                f'LOCK_ROOT="{lock_root}"\n'
+                "HELD_LOCK_PORTS=()\n"
+                'log() { echo "[${SCRIPT_NAME}] $*"; }\n'
+                'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("port_in_use") + _extract_experiment_fn("create_lockdir") + _extract_experiment_fn("release_lockdir") + _extract_experiment_fn("allocate_port") + f'allocate_port "juniper-data" {low} {high}\n'
+                'printf "PORT=%s\\n" "${ALLOCATED_PORT}"\n'
+                'printf "HELD=%s\\n" "${HELD_LOCK_PORTS[*]:-}"\n'
+            )
             env = RedactedEnv(os.environ)
             env["PATH"] = str(stub_bin) + os.pathsep + "/usr/bin:/bin"
             return subprocess.run(
@@ -1205,6 +1216,357 @@ class TestAllocatePort(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("no free juniper-data port in 8110-8112", result.stdout)
 
+    def test_the_lock_names_the_run_that_took_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            lock_root = Path(tmp) / "locks"
+            lock_root.mkdir()
+            with tempfile.TemporaryDirectory() as stubs:
+                stub_bin = _stage_stub_bin(Path(stubs), busy_ports=[])
+                harness = "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' "DRY_RUN=0\n" 'RUN_ID="20991231T000000Z-c003"\n' f'LOCK_ROOT="{lock_root}"\n' "HELD_LOCK_PORTS=()\n" 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' 'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("port_in_use") + _extract_experiment_fn("create_lockdir") + _extract_experiment_fn("release_lockdir") + _extract_experiment_fn("allocate_port") + 'allocate_port "juniper-data" 8110 8112\n'
+                env = RedactedEnv(os.environ)
+                env["PATH"] = str(stub_bin) + os.pathsep + "/usr/bin:/bin"
+                result = subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
+            self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+            self.assertEqual((lock_root / "8110.lock" / "owner").read_text(), "20991231T000000Z-c003\n", "release_lockdir needs the owner to tell this run's lock from another's")
+
+    def test_a_failing_lock_primitive_is_loud_and_not_reported_as_exhaustion(self) -> None:
+        """A primitive that cannot run must name itself, not read as "every port locked or in use"."""
+        with tempfile.TemporaryDirectory() as tmp:
+            missing_root = Path(tmp) / "no-such-lock-root"
+            result = self._run_allocate(lock_root=missing_root, busy_ports=[])
+            self.assertNotEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+            self.assertIn(f"cannot take the juniper-data port lock {missing_root}/8110.lock (create_lockdir exit 2", result.stdout)
+            self.assertIn("cannot create", result.stderr, msg="create_lockdir must say why on stderr")
+            self.assertNotIn("no free juniper-data port", result.stdout)
+            self.assertFalse(missing_root.exists(), "a failed allocation must create nothing")
+
+    def _allocate_as(self, *, lock_root: Path, busy_ports: "list[int]", run_id: str, path_first: "Path | None" = None) -> subprocess.CompletedProcess:
+        """``_run_allocate`` with a RUN_ID set, as every live ``--up`` has (so each lock it takes carries an owner)."""
+        with tempfile.TemporaryDirectory() as stubs:
+            stub_bin = _stage_stub_bin(Path(stubs), busy_ports=busy_ports)
+            harness = (
+                "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' "DRY_RUN=0\n" f'RUN_ID="{run_id}"\n' f'LOCK_ROOT="{lock_root}"\n' "HELD_LOCK_PORTS=()\n" 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' 'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("port_in_use") + _extract_experiment_fn("create_lockdir") + _extract_experiment_fn("release_lockdir") + _extract_experiment_fn("allocate_port") + 'allocate_port "juniper-data" 8110 8112\n' 'printf "PORT=%s\\n" "${ALLOCATED_PORT}"\n'
+            )
+            env = RedactedEnv(os.environ)
+            env["PATH"] = os.pathsep.join(([str(path_first)] if path_first else []) + [str(stub_bin), "/usr/bin", "/bin"])
+            return subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
+
+    def test_a_lock_taken_over_a_bound_port_is_released_when_it_has_an_owner(self) -> None:
+        """The live --up path always has a RUN_ID, so the lock carries an owner file; the release must name it."""
+        with tempfile.TemporaryDirectory() as tmp:
+            lock_root = Path(tmp) / "locks"
+            lock_root.mkdir()
+            result = self._allocate_as(lock_root=lock_root, busy_ports=[8110], run_id="20991231T000000Z-c004")
+            self.assertIn("PORT=8111", result.stdout, msg=result.stdout + result.stderr)
+            self.assertNotIn("left in place", result.stdout)
+            self.assertFalse((lock_root / "8110.lock").exists(), "a lock taken over a bound port must be released, owner file and all")
+
+    def test_a_primitive_that_crashes_is_loud_not_held(self) -> None:
+        """Exit 1 (an uncaught exception) must stop the allocation, exactly like 2: only 3 means held."""
+        with tempfile.TemporaryDirectory() as tmp:
+            lock_root = Path(tmp) / "locks"
+            lock_root.mkdir()
+            crash = Path(tmp) / "crash-bin"
+            crash.mkdir()
+            _write_stub(crash / "python3", "#!/bin/sh\nexit 1\n")
+            result = self._allocate_as(lock_root=lock_root, busy_ports=[], run_id="20991231T000000Z-c005", path_first=crash)
+            self.assertIn("(create_lockdir exit 1;", result.stdout, msg=result.stdout + result.stderr)
+            self.assertNotIn("no free juniper-data port", result.stdout)
+
+
+def _write_nonexclusive_mkdir_shim(shim_dir: Path) -> Path:
+    """A ``mkdir`` on PATH that succeeds whether or not the directory exists (juniper-ml#2752).
+
+    uutils coreutils 0.10.0 -- ``/usr/bin/mkdir`` on the dev host -- exits 0 when a concurrent
+    creator wins between its ``statx`` pre-check and its ``mkdir(2)``, but only inside that window;
+    GNU mkdir never does. Which one a CI runner has is not something to rely on, and either way a
+    collision needs two processes at the right instant. Running every call as ``mkdir -p`` makes the
+    worst case the ONLY case, on any host, every time. (Only -p itself is dropped, since uutils refuses a
+    repeated flag; every other option keeps its value, so ``-m 700 X`` makes X, not ./700.)
+    """
+    shim_dir.mkdir(parents=True, exist_ok=True)
+    _write_stub(
+        shim_dir / "mkdir",
+        '#!/bin/bash\nargs=()\nfor arg in "$@"; do case "$arg" in -p | --parents) ;; *) args+=("$arg") ;; esac; done\nexec /bin/mkdir -p "${args[@]}"\n',
+    )
+    return shim_dir
+
+
+class TestAllocatePortUnderANonExclusiveMkdir(unittest.TestCase):
+    """juniper-ml#2752: allocation must hold even when the ``mkdir`` binary is not exclusive.
+
+    Four same-second suite cells were all handed data port 8110 on the dev host, because its
+    uutils ``mkdir`` reports success to a launcher that loses the race for a lockdir. Every arm
+    here runs the LIVE ``allocate_port`` / ``create_lockdir`` bodies with the non-exclusive shim
+    first on PATH. The control arm runs the same harness with the pre-fix primitive (the ``mkdir``
+    binary as the lock) and must hand one port to every allocator: that is what proves the shim is
+    live, so the fixed arms cannot pass vacuously on a host whose ``mkdir`` happens to be GNU.
+    """
+
+    PRE_FIX_LOCK_CALL = 'mkdir "${lockdir}" 2>/dev/null || lock_rc=$?'
+    FIXED_LOCK_CALL = 'create_lockdir "${lockdir}" "${RUN_ID:-}" || lock_rc=$?'
+
+    def _harness(self, lock_root: Path, *, pre_fix: bool = False, barrier: "Path | None" = None) -> str:
+        allocate = _extract_experiment_fn("allocate_port")
+        self.assertIn(self.FIXED_LOCK_CALL, allocate, "the allocator's lock call moved; update the control arm with it")
+        if pre_fix:
+            allocate = allocate.replace(self.FIXED_LOCK_CALL, self.PRE_FIX_LOCK_CALL)
+        wait = f'while [[ ! -e "{barrier}" ]]; do sleep 0.01; done\n' if barrier else ""
+        return "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' "DRY_RUN=0\n" f'LOCK_ROOT="{lock_root}"\n' "HELD_LOCK_PORTS=()\n" 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' 'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("port_in_use") + _extract_experiment_fn("create_lockdir") + _extract_experiment_fn("release_lockdir") + allocate + wait + 'allocate_port "juniper-data" 8110 8139\n' 'printf "PORT=%s\\n" "${ALLOCATED_PORT}"\n'
+
+    def _env(self, root: Path) -> "dict[str, str]":
+        stub_bin = _stage_stub_bin(root, busy_ports=[])
+        shim = _write_nonexclusive_mkdir_shim(root / "mkdir-shim")
+        env = RedactedEnv(os.environ)
+        env["PATH"] = os.pathsep.join((str(shim), str(stub_bin), "/usr/bin", "/bin"))
+        return env
+
+    def _port_of(self, result: "subprocess.CompletedProcess | tuple[int, str, str]") -> str:
+        returncode, stdout, stderr = result if isinstance(result, tuple) else (result.returncode, result.stdout, result.stderr)
+        self.assertEqual(returncode, 0, msg=stdout + stderr)
+        match = re.search(r"^PORT=(\d+)$", stdout, flags=re.MULTILINE)
+        self.assertIsNotNone(match, msg=stdout + stderr)
+        return match.group(1)
+
+    def _sequential(self, root: Path, count: int, *, pre_fix: bool = False) -> "list[str]":
+        lock_root = root / "locks"
+        lock_root.mkdir(exist_ok=True)
+        env = self._env(root)
+        harness = self._harness(lock_root, pre_fix=pre_fix)
+        return [self._port_of(subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)) for _ in range(count)]
+
+    def _concurrent(self, root: Path, count: int, *, pre_fix: bool = False) -> "list[str]":
+        """Start ``count`` allocators, hold them at a barrier, release them together."""
+        lock_root = root / "locks"
+        lock_root.mkdir(exist_ok=True)
+        env = self._env(root)
+        barrier = root / "go"
+        harness = self._harness(lock_root, pre_fix=pre_fix, barrier=barrier)
+        procs = [subprocess.Popen(["/bin/bash", "-c", harness], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env) for _ in range(count)]
+        outputs = []
+        try:
+            time.sleep(0.5)
+            barrier.touch()
+            for proc in procs:
+                stdout, stderr = proc.communicate(timeout=SCRIPT_TIMEOUT_SECONDS)
+                outputs.append((proc.returncode, stdout, stderr))
+        finally:
+            for proc in procs:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait()
+        return [self._port_of(output) for output in outputs]
+
+    def test_the_shim_is_not_exclusive(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env = self._env(root)
+            target = root / "x.lock"
+            for attempt in (1, 2):
+                result = subprocess.run(["mkdir", str(target)], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
+                self.assertEqual(result.returncode, 0, msg=f"attempt {attempt}: the shim must succeed on an existing directory: {result.stderr}")
+
+    def test_control_the_pre_fix_primitive_hands_one_port_to_every_launcher(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(self._sequential(Path(tmp), 3, pre_fix=True), ["8110", "8110", "8110"], "the shim no longer reproduces juniper-ml#2752, so the arms below prove nothing")
+
+    def test_sequential_launchers_get_distinct_ports_and_hold_distinct_lockdirs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(self._sequential(root, 3), ["8110", "8111", "8112"])
+            self.assertEqual(sorted(p.name for p in (root / "locks").iterdir()), ["8110.lock", "8111.lock", "8112.lock"])
+
+    def test_concurrent_launchers_get_distinct_ports_and_hold_distinct_lockdirs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ports = self._concurrent(root, 8)
+            self.assertEqual(len(set(ports)), 8, f"two launchers were handed one port: {sorted(ports)}")
+            self.assertEqual({p.name for p in (root / "locks").iterdir()}, {f"{port}.lock" for port in ports}, "every allocator must hold its own lockdir")
+
+    def test_the_lock_never_runs_the_mkdir_binary(self) -> None:
+        allocate = _strip_comment_lines(_extract_experiment_fn("allocate_port"))
+        create = _extract_experiment_fn("create_lockdir")
+        program = re.search(r"python3 -I -S -c '(.*?)' \"\$1\"", create, flags=re.DOTALL)
+        self.assertIsNotNone(program, "create_lockdir must run one python3 -I -S -c program")
+        shell_part = _strip_comment_lines(create.replace(program.group(1), ""))
+        # Any spelling -- mkdir, /usr/bin/mkdir, \\mkdir, "mkdir", gnumkdir -- would hand the lock back to a binary.
+        for name, body in (("allocate_port", allocate), ("create_lockdir's shell part", shell_part)):
+            self.assertNotIn("mkdir", body, f"{name} must not run a mkdir binary (juniper-ml#2752)")
+        self.assertIn("RENAME_NOREPLACE", program.group(1), "the lock is published by a no-replace rename (TestLockPrimitive pins how)")
+        self.assertIn("python3 -I -S", create)
+
+    def test_a_live_up_requires_python3_before_it_allocates(self) -> None:
+        do_up = _strip_comment_lines(_extract_experiment_fn("do_up"))
+        self.assertIn("require_cmd python3", do_up)
+        self.assertLess(do_up.index("require_cmd python3"), do_up.index("allocate_port"))
+
+
+class TestLockPrimitive(unittest.TestCase):
+    """``create_lockdir`` / ``release_lockdir``: exit codes, the owner file, and the exclusivity the Python body must keep.
+
+    The concurrent arm above catches a non-exclusive primitive only some of the time (review: a uutils-style
+    "check, then treat EEXIST as success" body survived it 3 to 7 times in 10), and the stress arm below catches a
+    lock published before its owner only some of the time, so the body is also pinned here structurally: one
+    no-replace rename publishes a staging dir that already holds the owner, nothing else reaches the lock path,
+    and EEXIST from that rename means "held" and nothing else.
+    """
+
+    def _program(self) -> str:
+        body = _extract_experiment_fn("create_lockdir")
+        match = re.search(r"python3 -I -S -c '(.*?)' \"\$1\"", body, flags=re.DOTALL)
+        self.assertIsNotNone(match, "create_lockdir must run one python3 -I -S -c program")
+        return match.group(1)
+
+    def test_the_lock_is_published_whole_by_one_no_replace_rename(self) -> None:
+        import ast
+
+        tree = ast.parse(self._program())
+        calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)]
+        called = {ast.unparse(node.func) for node in calls}
+        # os.rename / os.replace replace an EMPTY directory, which is what a lock from before the fix is; mkdir publishes a
+        # lock before its owner exists (juniper-ml#2752 review, round 2); a probe of the path reopens the uutils race.
+        forbidden = {"os.mkdir", "os.makedirs", "os.rename", "os.replace", "os.renames", "shutil.move", "os.link", "os.symlink", "os.path.exists", "os.path.isdir", "os.path.lexists", "os.stat", "os.lstat", "os.access", "os.listdir", "os.scandir"}
+        self.assertFalse(called & forbidden, f"only the no-replace rename may reach the lock path: {sorted(called & forbidden)}")
+        renames = [node for node in calls if ast.unparse(node.func) == "renameat2"]
+        self.assertEqual(len(renames), 1, "exactly one rename publishes the lock")
+        self.assertEqual([ast.unparse(arg) for arg in renames[0].args], ["AT_FDCWD", "os.fsencode(staging)", "AT_FDCWD", "os.fsencode(path)", "RENAME_NOREPLACE"])
+        constants = {ast.unparse(node.targets[0]): ast.unparse(node.value) for node in tree.body if isinstance(node, ast.Assign)}
+        self.assertEqual(constants.get("(AT_FDCWD, RENAME_NOREPLACE)"), "(-100, 1)", "RENAME_NOREPLACE is 1; AT_FDCWD is -100")
+        owner_writes = [node for node in calls if ast.unparse(node.func) == "open"]
+        self.assertEqual([ast.unparse(node.args[0]) for node in owner_writes], ["os.path.join(staging, 'owner')"], "the owner file is written into the staging dir, never into the lock")
+        self.assertLess(owner_writes[0].lineno, renames[0].lineno, "the owner exists before the lock is published")
+        exits = {ast.unparse(node): node for node in calls if ast.unparse(node.func) == "sys.exit"}
+        branches = {ast.unparse(node.test): [ast.unparse(stmt) for stmt in node.body] for node in ast.walk(tree) if isinstance(node, ast.If)}
+        self.assertEqual(branches.get("renameat2(AT_FDCWD, os.fsencode(staging), AT_FDCWD, os.fsencode(path), RENAME_NOREPLACE) == 0"), ["sys.exit(0)"], "0 = this call published the lock")
+        self.assertEqual(branches.get("err == errno.EEXIST"), ["sys.exit(3)"], "EEXIST must mean 'held' (exit 3) and do nothing else")
+        self.assertEqual(sum(1 for node in calls if ast.unparse(node) == "sys.exit(0)"), 1, "no other path may report the lock as taken")
+        self.assertEqual(sum(1 for node in calls if ast.unparse(node) == "sys.exit(3)"), 1, "no other path may report the lock as held")
+        self.assertIn("sys.exit(2)", exits)
+
+    def _call(self, root: Path, line: str) -> subprocess.CompletedProcess:
+        harness = "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' f'LOCK_ROOT="{root}"\n' 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' + _extract_experiment_fn("create_lockdir") + _extract_experiment_fn("release_lockdir") + line
+        return subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=RedactedEnv(os.environ), timeout=SCRIPT_TIMEOUT_SECONDS)
+
+    def test_exit_codes_and_the_owner_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            check = 'rc=0; create_lockdir "$1" "$2" || rc=$?; echo "RC=${rc}"\n'
+            created = self._call(root, f'set -- "{root}/8110.lock" run-a\n' + check)
+            self.assertIn("RC=0", created.stdout, msg=created.stderr)
+            self.assertEqual((root / "8110.lock" / "owner").read_text(), "run-a\n")
+            held = self._call(root, f'set -- "{root}/8110.lock" run-b\n' + check)
+            self.assertIn("RC=3", held.stdout, msg=held.stderr)
+            self.assertEqual((root / "8110.lock" / "owner").read_text(), "run-a\n", "a held lock must not change owner")
+            failed = self._call(root, f'set -- "{root}/missing/8111.lock" run-a\n' + check)
+            self.assertIn("RC=2", failed.stdout)
+            self.assertIn("cannot create", failed.stderr)
+            unowned = self._call(root, f'set -- "{root}/8112.lock" ""\n' + check)
+            self.assertIn("RC=0", unowned.stdout)
+            self.assertFalse((root / "8112.lock" / "owner").exists(), "no owner given, no owner file")
+
+    def test_release_statuses_and_what_each_leaves(self) -> None:
+        """0 = no lock left (removed, or none), 4 = another run's (kept), 5 = not a lock it may remove (kept, logged)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "locks"
+            root.mkdir()
+            victim = Path(tmp) / "victim"
+            victim.mkdir()
+            (victim / "owner").write_text("run-a\n")  # names this run, so only the symlink check keeps it from being deleted
+            owners = {8110: "run-a\n", 8111: "run-b\n", 8114: "", 8115: "run-a\r\n", 8116: "run-a\n", 8120: "  run-a  \n"}
+            for port in (8110, 8111, 8112, 8114, 8115, 8116, 8117, 8119, 8120):
+                (root / f"{port}.lock").mkdir()
+            for port, text in owners.items():
+                (root / f"{port}.lock" / "owner").write_text(text)
+            (root / "8116.lock" / "stray").write_text("x\n")
+            (root / "8117.lock" / "owner").mkdir()
+            (root / "8118.lock").symlink_to(victim, target_is_directory=True)
+            (root / "8119.lock" / "owner").symlink_to(victim / "owner")
+            calls = "".join(f'rc=0; release_lockdir {port} run-a || rc=$?; echo "RC {port} ${{rc}}"\n' for port in range(8110, 8121))
+            result = self._call(root, calls)
+            self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+            rcs = dict(re.findall(r"^RC (\d+) (\d+)$", result.stdout, flags=re.MULTILINE))
+            expected = {"8110": "0", "8111": "4", "8112": "0", "8113": "0", "8114": "5", "8115": "0", "8116": "5", "8117": "5", "8118": "5", "8119": "5", "8120": "0"}
+            self.assertEqual(rcs, expected, msg=result.stdout)
+            self.assertFalse((root / "8110.lock").exists(), "this run's own lock goes")
+            self.assertEqual((root / "8111.lock" / "owner").read_text(), "run-b\n", "another run's lock stays")
+            self.assertIn("port 8111: its lock is held by run run-b, not run-a — left in place", result.stdout)
+            self.assertFalse((root / "8112.lock").exists(), "a lock with no owner file (a launcher from before the fix) goes, by a bare rmdir")
+            self.assertEqual((root / "8114.lock" / "owner").read_text(), "", "an owner file that names no run is never deleted: it is no proof the lock is ours")
+            self.assertIn("8114.lock/owner names no run — left in place", result.stdout)
+            self.assertFalse((root / "8115.lock").exists(), "a CRLF owner naming this run is this run's (a hand-edited file)")
+            self.assertFalse((root / "8120.lock").exists(), "so is one padded with spaces")
+            self.assertEqual(sorted(p.name for p in (root / "8116.lock").iterdir()), ["owner", "stray"], "a lock with a stray entry keeps its owner: emptied of it, it would read as ownerless")
+            self.assertIn("8116.lock holds 'stray', which no lock holds — left in place", result.stdout)
+            self.assertTrue((root / "8117.lock" / "owner").is_dir())
+            self.assertIn("8117.lock/owner is not a regular file — left in place", result.stdout)
+            self.assertTrue((root / "8118.lock").is_symlink(), "a symlinked lockdir is left alone")
+            self.assertEqual((victim / "owner").read_text(), "run-a\n", "nothing is deleted through a symlinked lockdir (review round 2, F4)")
+            self.assertIn("8118.lock is a symlink or not a directory, so not a lock — left in place", result.stdout)
+            self.assertTrue((root / "8119.lock" / "owner").is_symlink() and (victim / "owner").is_file(), "a symlinked owner is neither followed nor removed")
+            self.assertEqual(result.stderr, "", "reading a missing owner file must print nothing (the redirect order)")
+
+    @unittest.skipIf(os.geteuid() == 0, "root reads a 0000 file and writes into a 0500 directory")
+    def test_an_unreadable_owner_or_a_failed_removal_is_reported_and_kept(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "locks"
+            (root / "8110.lock").mkdir(parents=True)
+            (root / "8110.lock" / "owner").write_text("run-a\n")
+            (root / "8110.lock" / "owner").chmod(0)
+            unreadable = self._call(root, 'rc=0; release_lockdir 8110 run-a || rc=$?; echo "RC=${rc}"\n')
+            self.assertIn("RC=5", unreadable.stdout, msg=unreadable.stdout + unreadable.stderr)
+            self.assertIn("8110.lock/owner names no run — left in place", unreadable.stdout)
+            self.assertEqual(unreadable.stderr, "", "an owner that cannot be read must print nothing (the redirect order)")
+            (root / "8110.lock" / "owner").chmod(0o600)
+            root.chmod(0o500)
+            try:
+                stuck = self._call(root, 'rc=0; release_lockdir 8110 run-a || rc=$?; echo "RC=${rc}"\n')
+            finally:
+                root.chmod(0o700)
+            self.assertIn("RC=5", stuck.stdout, msg=stuck.stdout + stuck.stderr)
+            self.assertIn(f"port 8110: could not remove {root}/8110.lock — left in place", stuck.stdout)
+
+    def test_a_lock_taken_by_a_launcher_from_before_the_fix_is_held_never_replaced(self) -> None:
+        """Such a lock is an EMPTY directory, which os.rename would replace; the no-replace rename reports it held."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "8110.lock").mkdir()
+            result = self._call(root, f'rc=0; create_lockdir "{root}/8110.lock" run-a || rc=$?; echo "RC=${{rc}}"\n')
+            self.assertIn("RC=3", result.stdout, msg=result.stdout + result.stderr)
+            self.assertEqual(list((root / "8110.lock").iterdir()), [], "the older launcher's lock must stay exactly as it was")
+            self.assertEqual([p.name for p in root.iterdir()], ["8110.lock"], "a held lock leaves no staging dir behind")
+
+    def test_no_staging_dir_outlives_a_call(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            check = 'rc=0; create_lockdir "$1" "$2" || rc=$?; echo "RC=${rc}"\n'
+            for owner in ("run-a", "run-b", ""):
+                result = self._call(root, f'set -- "{root}/8110.lock" "{owner}"\n' + check)
+                self.assertRegex(result.stdout, r"RC=[03]\n", msg=result.stderr)
+            self.assertEqual([p.name for p in root.iterdir()], ["8110.lock"], "only the lock itself may remain")
+            self.assertEqual((root / "8110.lock" / "owner").read_text(), "run-a\n")
+
+    def test_a_stale_release_never_frees_a_lock_taken_at_that_instant(self) -> None:
+        """Review round 2 (F1): a lock made by os.mkdir had no owner for under 1 ms, and a stale --down that read it then
+        deleted it under its new holder (184 times in 200 with a looping releaser). Run that releaser against real takes."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stop = Path(tmp) / "stop"
+            loop = f'while [[ ! -e "{stop}" ]]; do release_lockdir 8110 run-stale >/dev/null || true; done &\nstale=$!\n'
+            rounds = 'taken=0; lost=0; failed=0\nfor i in $(seq 1 25); do\n    rc=0; create_lockdir "' + str(root) + '/8110.lock" run-live || rc=$?\n    if (( rc != 0 )); then failed=$((failed + 1)); continue; fi\n    taken=$((taken + 1)); sleep 0.05\n    holder="$(cat "' + str(root) + '/8110.lock/owner" 2>/dev/null || echo gone)"\n    [[ "${holder}" == run-live ]] || lost=$((lost + 1))\n    release_lockdir 8110 run-live || true\ndone\n'
+            tail = f'touch "{stop}"; wait "${{stale}}" || true\necho "TAKEN=${{taken}} LOST=${{lost}} FAILED=${{failed}}"\n'
+            result = self._call(root, loop + rounds + tail)
+            self.assertIn("TAKEN=25 LOST=0 FAILED=0", result.stdout, msg=result.stdout + result.stderr)
+
+    @unittest.skipIf(os.geteuid() == 0, "root writes into a 0500 directory")
+    def test_an_owner_that_cannot_be_recorded_fails_the_lock_and_removes_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            result = self._call(root, f'umask 0277\nrc=0; create_lockdir "{root}/8110.lock" run-a || rc=$?; echo "RC=${{rc}}"\n')
+            self.assertIn("RC=2", result.stdout, msg=result.stdout + result.stderr)
+            self.assertIn("cannot record the owner", result.stderr)
+            self.assertFalse((root / "8110.lock").exists(), "a lock whose owner could not be recorded must not be left behind")
+            self.assertEqual(list(root.iterdir()), [], "nor its staging dir (review round 2, F5: a cleanup that could not remove what it made)")
+
 
 class TestTeardownBehaviour(unittest.TestCase):
     """``--down`` behaviourally: pidfile FIRST, target file removed, locks released.
@@ -1212,11 +1574,15 @@ class TestTeardownBehaviour(unittest.TestCase):
     The stubbed ``ss`` reports NO listener, so the kill-by-port fallback is inert —
     the recorded process can only die through the pidfile path. That is the whole
     point of F-6 plus the plan's "kill by recorded pid first" rule.
+
+    Each stand-in service is started FROM its run dir, as data_up and recurrence_up start theirs:
+    teardown kills only a process whose cwd or run-scoped launch variables name the run's RUN_DIR
+    (juniper-ml#2752), so a ``sleep`` with no run identity would be (rightly) refused.
     """
 
-    def _spawn_detached(self) -> int:
+    def _spawn_detached(self, run_dir: Path) -> int:
         launcher = "setsid bash -c 'exec sleep 120' </dev/null >/dev/null 2>&1 & echo $!"
-        result = subprocess.run(["/bin/bash", "-c", launcher], capture_output=True, text=True, timeout=SCRIPT_TIMEOUT_SECONDS)
+        result = subprocess.run(["/bin/bash", "-c", launcher], capture_output=True, text=True, cwd=str(run_dir), timeout=SCRIPT_TIMEOUT_SECONDS)
         self.assertEqual(result.returncode, 0, msg=result.stderr)
         pid = int(result.stdout.strip().splitlines()[-1])
         time.sleep(0.2)
@@ -1269,7 +1635,7 @@ class TestTeardownBehaviour(unittest.TestCase):
                 + "\n"
             )
 
-            pid = self._spawn_detached()
+            pid = self._spawn_detached(run_dir)
             try:
                 (run_dir / "juniper-recurrence.pid").write_text(f"{pid}\n")
                 (run_dir / "juniper-recurrence.cmdline").write_text(self._proc_cmdline(pid))
@@ -1325,12 +1691,57 @@ class TestTeardownBehaviour(unittest.TestCase):
             run_root = root / "runs"
             run_dir = run_root / run_id
             run_dir.mkdir(parents=True)
-            (run_dir / "ports.json").write_text(json.dumps({"run_id": run_id, "data": None, "cascor": None, "recurrence": 8260}) + "\n")
+            (run_dir / "ports.json").write_text(json.dumps({"run_id": run_id, "data": None, "cascor": None, "recurrence": 8260}, indent=2) + "\n")  # indented, as the launcher writes it
 
-            pid = self._spawn_detached()
+            pid = self._spawn_detached(run_dir)
             try:
                 (run_dir / "juniper-recurrence.pid").write_text(f"{pid}\n")
-                # A pid-reuse forgery: the recorded cmdline does not match the live one.
+                # The recorded cmdline does not match the live one, but the live process runs from the run dir, so
+                # it is this run's own: the pid-reuse guard refuses it, and a process of the run's is left alive.
+                (run_dir / "juniper-recurrence.cmdline").write_text("some other process ")
+
+                stub_bin = _stage_stub_bin(root, busy_ports=[])
+                env = {
+                    "JUNIPER_EXP_RUN_ROOT": str(run_root),
+                    "JUNIPER_EXP_LOCK_ROOT": str(root / "locks"),
+                    "JUNIPER_EXP_DEPLOY_DIR": str(root / "deploy"),
+                    "PATH": str(stub_bin) + os.pathsep + "/usr/bin:/bin",
+                }
+                result = subprocess.run(
+                    ["/bin/bash", str(SCRIPT_PATH), "--down", run_id],
+                    capture_output=True,
+                    text=True,
+                    env=RedactedEnv(os.environ, **env),
+                    timeout=TEARDOWN_TIMEOUT_SECONDS,
+                )
+                # Refusing is right, and so is saying so: the service is reported NOT stopped (exit 1).
+                self.assertEqual(result.returncode, 1, msg=result.stderr + result.stdout)
+                self.assertIn("cmdline changed since launch", result.stdout)
+                self.assertIn(f"juniper-recurrence: NOT stopped — pid {pid} (its pidfile) is still alive", result.stdout)
+                self.assertIn("falling back to the recorded port 8260", result.stdout)
+                self.assertTrue(Path(f"/proc/{pid}").exists(), "a mismatched cmdline must NOT be killed")
+                self.assertEqual(json.loads((run_dir / "teardown.json").read_text())["not_stopped"], ["juniper-recurrence"])
+            finally:
+                self._force_kill(pid)
+
+    def test_a_reused_pid_that_is_not_this_runs_counts_as_gone(self) -> None:
+        """F-6's pid-reuse case: the pid now runs another cmdline and carries no identity of this run.
+
+        The recorded process is gone, so the refusal leaves nothing of the run's behind. Teardown says so and
+        succeeds, and the unrelated process lives on; reporting it NOT stopped would be a false alarm that a
+        repeated ``--down`` (or ``--all-mine``) would raise until that process exits.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_id = "20260730T000000Z-cafe"
+            run_root = root / "runs"
+            run_dir = run_root / run_id
+            run_dir.mkdir(parents=True)
+            (run_dir / "ports.json").write_text(json.dumps({"run_id": run_id, "data": None, "cascor": None, "recurrence": 8260}, indent=2) + "\n")  # indented, as the launcher writes it
+
+            pid = self._spawn_detached(root)  # NOT from the run dir: no identity of this run
+            try:
+                (run_dir / "juniper-recurrence.pid").write_text(f"{pid}\n")
                 (run_dir / "juniper-recurrence.cmdline").write_text("some other process ")
 
                 stub_bin = _stage_stub_bin(root, busy_ports=[])
@@ -1349,7 +1760,14 @@ class TestTeardownBehaviour(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode, 0, msg=result.stderr + result.stdout)
                 self.assertIn("cmdline changed since launch", result.stdout)
-                self.assertTrue(Path(f"/proc/{pid}").exists(), "a mismatched cmdline must NOT be killed")
+                self.assertIn(f"juniper-recurrence: pid {pid} now runs another process (not the recorded cmdline, not this run's) — the recorded process is gone", result.stdout)
+                self.assertNotIn("NOT stopped", result.stdout)
+                self.assertIn("falling back to the recorded port 8260", result.stdout)
+                self.assertTrue(Path(f"/proc/{pid}").exists(), "an unrelated process must never be killed")
+                self.assertFalse((run_dir / "juniper-recurrence.pid").exists(), "a pidfile naming a reused pid is cleared")
+                teardown = json.loads((run_dir / "teardown.json").read_text())
+                self.assertEqual(teardown["not_stopped"], [])
+                self.assertIn("juniper-recurrence", teardown["services_stopped"])
             finally:
                 self._force_kill(pid)
 
@@ -1358,7 +1776,9 @@ class TestTeardownBehaviour(unittest.TestCase):
 
         The sibling arm above stubs ``ss`` with no listener, so the fallback is inert.
         Here ``ss`` reports the live PID on the recorded port; ``stop_service`` must log
-        the refuse, then kill through the empty-cmdline port path (F-6 fallback).
+        the refuse, then kill through the empty-cmdline port path (F-6 fallback). The
+        listener runs from this run's dir, so the fallback can prove it is this run's own
+        (juniper-ml#2752); ``TestListenerOwnership`` holds the arms where it is not.
         """
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -1387,7 +1807,7 @@ class TestTeardownBehaviour(unittest.TestCase):
                 + "\n"
             )
 
-            pid = self._spawn_detached()
+            pid = self._spawn_detached(run_dir)
             try:
                 (run_dir / "juniper-recurrence.pid").write_text(f"{pid}\n")
                 (run_dir / "juniper-recurrence.cmdline").write_text("some other process ")
@@ -1444,6 +1864,28 @@ class TestTeardownBehaviour(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("no such run dir", result.stdout)
 
+    def test_a_fallback_killed_service_leaves_no_pidfile(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            run_id = "20260730T000000Z-fb07"
+            run_dir = root / "runs" / run_id
+            (run_dir / "logs").mkdir(parents=True)
+            (run_dir / "ports.json").write_text(json.dumps({"run_id": run_id, "data": None, "cascor": None, "recurrence": 8260}, indent=2) + "\n")  # indent=2: read_run_port is line-anchored
+            pid = self._spawn_detached(run_dir)
+            try:
+                (run_dir / "juniper-recurrence.pid").write_text(f"{pid}\n")
+                (run_dir / "juniper-recurrence.cmdline").write_text("some other process ")
+                stub_bin = root / "path-stubs"
+                stub_bin.mkdir()
+                _write_stub(stub_bin / "ss", f'#!/usr/bin/env bash\nfor a in "$@"; do case "$a" in *sport*) want="${{a##*:}}";; esac; done\nif [[ "${{want:-}}" == 8260 ]] && kill -0 {pid} 2>/dev/null; then echo "LISTEN 0 128 127.0.0.1:8260 0.0.0.0:* users:((\\"python\\",pid={pid},fd=3))"; fi\n')
+                env = {"JUNIPER_EXP_RUN_ROOT": str(root / "runs"), "JUNIPER_EXP_LOCK_ROOT": str(root / "locks"), "JUNIPER_EXP_DEPLOY_DIR": str(root / "deploy"), "JUNIPER_EXP_KILL_TIMEOUT": "5", "PATH": str(stub_bin) + os.pathsep + "/usr/bin:/bin"}
+                result = subprocess.run(["/bin/bash", str(SCRIPT_PATH), "--down", run_id], capture_output=True, text=True, env=RedactedEnv(os.environ, **env), timeout=TEARDOWN_TIMEOUT_SECONDS)
+                self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+                self.assertFalse((run_dir / "juniper-recurrence.pid").exists(), "a service the fallback stopped must not keep a pidfile naming its dead pid")
+                self.assertFalse((run_dir / "juniper-recurrence.cmdline").exists())
+            finally:
+                self._force_kill(pid)
+
 
 class TestTwoRunConcurrency(unittest.TestCase):
     """Wave 5.3: two concurrent runs are isolated — ``--down`` of one touches nothing of the other.
@@ -1453,11 +1895,15 @@ class TestTwoRunConcurrency(unittest.TestCase):
     pins the launcher's per-run scoping under two live runs: run A's teardown kills
     only A's recorded pid and releases only A's lockdirs/target file, leaving run B's
     pid alive and its lockdirs, pidfile, and target file intact.
+
+    Each run's stand-in service is started from its own run dir (see ``TestTeardownBehaviour``):
+    teardown kills only a process whose cwd or run-scoped launch variables name the run's RUN_DIR.
     """
 
-    def _spawn_detached(self) -> int:
+    def _spawn_detached(self, run_dir: Path) -> int:
         launcher = "setsid bash -c 'exec sleep 120' </dev/null >/dev/null 2>&1 & echo $!"
-        result = subprocess.run(["/bin/bash", "-c", launcher], capture_output=True, text=True, timeout=SCRIPT_TIMEOUT_SECONDS)
+        run_dir.mkdir(parents=True, exist_ok=True)
+        result = subprocess.run(["/bin/bash", "-c", launcher], capture_output=True, text=True, cwd=str(run_dir), timeout=SCRIPT_TIMEOUT_SECONDS)
         self.assertEqual(result.returncode, 0, msg=result.stderr)
         pid = int(result.stdout.strip().splitlines()[-1])
         time.sleep(0.2)
@@ -1515,8 +1961,8 @@ class TestTwoRunConcurrency(unittest.TestCase):
             run_a = "20260808T000000Z-aaaa"
             run_b = "20260808T000001Z-bbbb"
 
-            pid_a = self._spawn_detached()
-            pid_b = self._spawn_detached()
+            pid_a = self._spawn_detached(run_root / run_a)
+            pid_b = self._spawn_detached(run_root / run_b)
             try:
                 self._synthesize_run(run_root, lock_root, targets_dir, run_a, 8110, 8260, pid_a)
                 run_b_dir = self._synthesize_run(run_root, lock_root, targets_dir, run_b, 8111, 8261, pid_b)
@@ -1558,6 +2004,475 @@ class TestTwoRunConcurrency(unittest.TestCase):
             finally:
                 self._force_kill(pid_a)
                 self._force_kill(pid_b)
+
+
+# A Python double fork rather than bash: each stand-in gets exactly the environment and cwd its test
+# gives it. bash adds variables of its own (PWD, and OLDPWD after a cd), so a test of which variables
+# prove ownership could not control them.
+_DETACHED_SLEEP = "import os\npid = os.fork()\nif pid:\n    print(pid, flush=True)\n    os._exit(0)\nos.setsid()\nnull = os.open(os.devnull, os.O_RDWR)\nfor fd in (0, 1, 2):\n    os.dup2(null, fd)\nos.execvp('sleep', ['sleep', '120'])\n"
+
+
+def _spawn_run_stand_in(*, cwd: Path, env_extra: "dict[str, str] | None" = None) -> int:
+    """A detached ``sleep 120`` run from ``cwd`` with ``PATH`` plus ``env_extra`` as its environment (and the ``LC_CTYPE`` Python adds).
+
+    It stands in for one run's service as ``/proc`` shows it to ``pid_is_this_runs``. Returns once
+    the pid runs ``sleep`` (the fork's child execs it), so its cmdline, cwd and environment are final.
+    """
+    env = {"PATH": "/usr/bin:/bin", **(env_extra or {})}
+    result = subprocess.run([sys.executable, "-I", "-S", "-c", _DETACHED_SLEEP], capture_output=True, text=True, env=env, cwd=str(cwd), timeout=SCRIPT_TIMEOUT_SECONDS)
+    if result.returncode != 0:
+        raise AssertionError(f"could not spawn a stand-in: {result.stderr}")
+    pid = int(result.stdout.strip())
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        try:
+            if Path(f"/proc/{pid}/cmdline").read_bytes().startswith(b"sleep\0"):
+                return pid
+        except OSError:
+            break
+        time.sleep(0.02)
+    force_kill(pid)
+    raise AssertionError(f"stand-in {pid} never exec'd sleep")
+
+
+def _stage_listener_ss(stub_bin: Path, listeners_dir: Path) -> None:
+    """``ss`` stub: one LISTEN line per still-running pid in ``listeners_dir/<port>.pids``, in file order."""
+    _write_stub(
+        stub_bin / "ss",
+        textwrap.dedent(f"""\
+            #!/usr/bin/env bash
+            want=""
+            for arg in "$@"; do
+              case "$arg" in
+                *sport*) want="${{arg##*:}}" ;;
+              esac
+            done
+            [[ -n "$want" && -f "{listeners_dir}/$want.pids" ]] || exit 0
+            while read -r pid; do
+              [[ -n "$pid" ]] || continue
+              state="$(awk '/^State:/ {{print $2}}' "/proc/$pid/status" 2>/dev/null)"
+              [[ -n "$state" && "$state" != Z ]] || continue
+              echo "LISTEN 0 128 127.0.0.1:${{want}} 0.0.0.0:* users:((\\"python\\",pid=${{pid}},fd=3))"
+            done <"{listeners_dir}/$want.pids"
+            exit 0
+            """),
+    )
+
+
+class TestListenerOwnership(unittest.TestCase):
+    """juniper-ml#2752: only a process provably THIS run's is recorded as its listener, or killed.
+
+    Runs were handed one port for real on 2026-12-02: run ``...-6ce6``'s pidfile names run
+    ``...-bbce``'s server, and the old kill-by-port fallback killed the first listener ``ss`` named,
+    checked only by uid. Neither the port nor the cmdline -- byte-identical across the two runs --
+    can tell them apart; the run identity can: a cwd that IS the RUN_DIR, or a run-scoped
+    launch variable naming it. Each stand-in is a detached ``sleep`` with a chosen environment and cwd
+    (``_spawn_run_stand_in``), listed on a port, in a chosen order, by a stub ``ss``. The run ids are
+    synthetic, so a broken run-root override can never reach a real run.
+    """
+
+    RUN_ID = "20991231T000000Z-a001"
+    NEIGHBOR_ID = "20991231T000000Z-b002"
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.run_root = self.root / "runs"
+        self.run_dir = self.run_root / self.RUN_ID
+        self.neighbor_dir = self.run_root / self.NEIGHBOR_ID
+        for run_dir in (self.run_dir, self.neighbor_dir):
+            (run_dir / "data").mkdir(parents=True)
+            (run_dir / "logs").mkdir()
+        self.elsewhere = self.root / "elsewhere"
+        self.elsewhere.mkdir()
+        self.listeners = self.root / "listeners"
+        self.listeners.mkdir()
+        self.stub_bin = _stage_stub_bin(self.root, busy_ports=[])
+        _stage_listener_ss(self.stub_bin, self.listeners)
+
+    def _stand_in(self, *, cwd: Path, data_dir: "Path | None" = None, env: "dict[str, str] | None" = None) -> int:
+        env_extra = dict(env or {})
+        if data_dir is not None:
+            env_extra["JUNIPER_DATA_STORAGE_PATH"] = str(data_dir)
+        pid = _spawn_run_stand_in(cwd=cwd, env_extra=env_extra or None)
+        self.addCleanup(force_kill, pid)
+        return pid
+
+    def _ours_by_environment(self) -> int:
+        return self._stand_in(cwd=self.elsewhere, data_dir=self.run_dir / "data")
+
+    def _neighbors(self) -> int:
+        """The neighbor run's service: its own dir as cwd and in its environment, as data_up starts it."""
+        return self._stand_in(cwd=self.neighbor_dir, data_dir=self.neighbor_dir / "data")
+
+    def _listen(self, port: int, *pids: int) -> None:
+        (self.listeners / f"{port}.pids").write_text("".join(f"{pid}\n" for pid in pids))
+
+    def _record(self, *, run_dir: "Path | None" = None, port: int = 8110) -> subprocess.CompletedProcess:
+        harness = "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' f'RUN_DIR="{run_dir or self.run_dir}"\n' 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' + _extract_experiment_fn("port_listener_pids") + _extract_experiment_fn("proc_cmdline") + _extract_experiment_fn("pid_is_this_runs") + _extract_experiment_fn("record_listener_pid") + f'if record_listener_pid "juniper-data" {port}; then echo RECORDED; else echo REFUSED; fi\n'
+        env = RedactedEnv(os.environ)
+        env["PATH"] = str(self.stub_bin) + os.pathsep + "/usr/bin:/bin"
+        return subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
+
+    def _recorded_pid(self) -> "int | None":
+        pidfile = self.run_dir / "juniper-data.pid"
+        return int(pidfile.read_text().strip()) if pidfile.exists() else None
+
+    def _ports_json(self, data_port: int) -> None:
+        (self.run_dir / "ports.json").write_text(json.dumps({"run_id": self.RUN_ID, "data": data_port, "cascor": None, "recurrence": None, "data_url": f"http://127.0.0.1:{data_port}", "experiment": "two-runs-one-port", "grafana_bridge": False}, indent=2) + "\n")
+
+    def _down(self, run_id: "str | None" = None, *, expect_rc: int = 0, run_root: "Path | None" = None, cwd: "Path | None" = None) -> subprocess.CompletedProcess:
+        env = {
+            "JUNIPER_EXP_RUN_ROOT": str(run_root or self.run_root),
+            "JUNIPER_EXP_LOCK_ROOT": str(self.root / "locks"),
+            "JUNIPER_EXP_DEPLOY_DIR": str(self.root / "deploy"),
+            "JUNIPER_EXP_KILL_TIMEOUT": "5",
+            "PATH": str(self.stub_bin) + os.pathsep + "/usr/bin:/bin",
+        }
+        result = subprocess.run(["/bin/bash", str(SCRIPT_PATH), "--down", run_id or self.RUN_ID], capture_output=True, text=True, env=RedactedEnv(os.environ, **env), timeout=TEARDOWN_TIMEOUT_SECONDS, cwd=str(cwd) if cwd else None)
+        self.assertEqual(result.returncode, expect_rc, msg=result.stdout + result.stderr)
+        if expect_rc in (0, 1):
+            self.assertTrue((self.run_dir / "teardown.json").is_file(), msg=result.stdout)
+        return result
+
+    def _teardown_record(self) -> dict:
+        return json.loads((self.run_dir / "teardown.json").read_text())
+
+    @staticmethod
+    def _gone(pid: int) -> bool:
+        deadline = time.monotonic() + 6
+        while time.monotonic() < deadline:
+            if not is_running(pid):
+                return True
+            time.sleep(0.1)
+        return False
+
+    # --- record_listener_pid ---------------------------------------------------------------
+
+    def test_a_neighbors_listener_alone_is_refused_and_not_recorded(self) -> None:
+        neighbor = self._neighbors()
+        self._listen(8110, neighbor)
+        result = self._record()
+        self.assertIn("REFUSED", result.stdout, msg=result.stdout + result.stderr)
+        self.assertIn(f"listener pid {neighbor} on 8110 is NOT this run's", result.stdout)
+        self.assertIn("no listener on it is this run's — another process holds the port", result.stdout)
+        self.assertIsNone(self._recorded_pid(), "a neighbor run's listener must never be recorded as this run's")
+
+    def test_this_runs_listener_is_recorded_even_when_a_neighbors_is_listed_first(self) -> None:
+        neighbor, ours = self._neighbors(), self._ours_by_environment()
+        self._listen(8110, neighbor, ours)
+        result = self._record()
+        self.assertIn("RECORDED", result.stdout, msg=result.stdout + result.stderr)
+        self.assertEqual(self._recorded_pid(), ours, "the first listener ss names is not necessarily this run's")
+        self.assertEqual((self.run_dir / "juniper-data.cmdline").read_text(), "sleep 120 ")
+
+    def test_the_environment_alone_proves_ownership(self) -> None:
+        ours = self._ours_by_environment()
+        self._listen(8110, ours)
+        self.assertIn("RECORDED", self._record().stdout)
+        self.assertEqual(self._recorded_pid(), ours)
+
+    def test_the_cwd_alone_proves_ownership(self) -> None:
+        ours = self._stand_in(cwd=self.run_dir)
+        self._listen(8110, ours)
+        self.assertIn("RECORDED", self._record().stdout)
+        self.assertEqual(self._recorded_pid(), ours)
+
+    def test_a_run_dir_spelled_through_a_symlink_still_matches_the_physical_cwd(self) -> None:
+        link_root = self.root / "runs-link"
+        link_root.symlink_to(self.run_root, target_is_directory=True)
+        ours = self._stand_in(cwd=self.run_dir)
+        self._listen(8110, ours)
+        result = self._record(run_dir=link_root / self.RUN_ID)
+        self.assertIn("RECORDED", result.stdout, msg=result.stdout + result.stderr)
+        self.assertEqual(self._recorded_pid(), ours)
+
+    def test_a_dir_that_only_extends_the_run_dirs_name_is_not_this_run(self) -> None:
+        sibling = self.run_root / f"{self.RUN_ID}0"
+        (sibling / "data").mkdir(parents=True)
+        impostor = self._stand_in(cwd=sibling, data_dir=sibling / "data")
+        self._listen(8110, impostor)
+        self.assertIn("REFUSED", self._record().stdout)
+        self.assertIsNone(self._recorded_pid())
+
+    def test_no_listener_keeps_the_ss_error(self) -> None:
+        result = self._record()
+        self.assertIn("REFUSED", result.stdout)
+        self.assertIn("answered health on 8110 but no listener pid resolved via ss", result.stdout)
+
+    def test_a_run_path_under_any_other_variable_proves_nothing(self) -> None:
+        """Only the run-scoped launch variables count (review finding).
+
+        bash exports OLDPWD after a ``cd``, so a service launched from a shell sitting in this run's dir
+        carries the run dir there; a ``--shared-equities-cache`` can lie inside a run dir too. Neither says
+        which run launched the process.
+        """
+        foreign = self._stand_in(cwd=self.neighbor_dir, env={"OLDPWD": str(self.run_dir / "logs"), "JUNIPER_DATA_EQUITIES_CACHE_DIR": str(self.run_dir / "cache"), "JUNIPER_DATA_STORAGE_PATH": str(self.neighbor_dir / "data")})
+        self._listen(8110, foreign)
+        self.assertIn("REFUSED", self._record().stdout)
+        self.assertIsNone(self._recorded_pid())
+
+    def test_each_run_scoped_variable_alone_proves_ownership(self) -> None:
+        for key in ("JUNIPER_DATA_STORAGE_PATH", "JUNIPER_CASCOR_SNAPSHOTS_DIR", "JUNIPER_CASCOR_LOG_DIR", "JUNIPER_RECURRENCE_SNAPSHOTS_DIR"):
+            with self.subTest(key=key):
+                (self.run_dir / "juniper-data.pid").unlink(missing_ok=True)
+                ours = self._stand_in(cwd=self.elsewhere, env={key: str(self.run_dir / "snapshots") + "/"})
+                self._listen(8110, ours)
+                self.assertIn("RECORDED", self._record().stdout)
+                self.assertEqual(self._recorded_pid(), ours)
+
+    def test_every_leg_exports_a_run_scoped_variable(self) -> None:
+        """The run identity only works if each launch really carries it (cascor has no RUN_DIR cwd)."""
+        for fn_name, key in (("data_up", "JUNIPER_DATA_STORAGE_PATH"), ("cascor_up", "JUNIPER_CASCOR_SNAPSHOTS_DIR"), ("recurrence_up", "JUNIPER_RECURRENCE_SNAPSHOTS_DIR")):
+            body = _strip_comment_lines(_extract_experiment_fn(fn_name))
+            self.assertRegex(body, rf'{key}="\$\{{(RUN_DIR|snapshots_dir)\}}', msg=f"{fn_name} must launch with {key} under the RUN_DIR")
+            self.assertIn(key, _extract_experiment_fn("pid_is_this_runs"))
+
+    # --- --down (stop_service + kill_verified_pid) -----------------------------------------
+
+    def test_down_leaves_a_neighbors_listener_on_the_shared_port_alive(self) -> None:
+        """The 2026-12-02 shape: two runs on 8110, and the first teardown must not kill the second."""
+        neighbor = self._neighbors()
+        self._listen(8110, neighbor)
+        self._ports_json(8110)
+        out = self._down().stdout
+        self.assertIn("juniper-data: no pidfile recorded", out)
+        self.assertIn(f"juniper-data (by port 8110): pid {neighbor} is NOT this run's", out)
+        self.assertTrue(is_running(neighbor), "a neighbor's listener on a shared port must survive this run's teardown")
+
+    def test_down_kills_its_own_listener_and_spares_the_neighbors_on_one_port(self) -> None:
+        neighbor = self._neighbors()
+        ours = self._stand_in(cwd=self.run_dir, data_dir=self.run_dir / "data")
+        self._listen(8110, neighbor, ours)
+        self._ports_json(8110)
+        out = self._down().stdout
+        self.assertTrue(self._gone(ours), f"this run's own listener must be killed by port\n{out}")
+        self.assertTrue(is_running(neighbor), "the neighbor's listener must survive")
+
+    def test_a_pidfile_naming_a_neighbor_is_refused_and_reported_not_stopped(self) -> None:
+        """The shape of run ``...-6ce6``'s state: its pidfile names ``...-bbce``'s server, cmdline and all.
+
+        Refusing is right; reporting success would not be: ``--down`` exits 1 and the record says so.
+        """
+        neighbor = self._neighbors()
+        self._listen(8110, neighbor)
+        self._ports_json(8110)
+        (self.run_dir / "juniper-data.pid").write_text(f"{neighbor}\n")
+        (self.run_dir / "juniper-data.cmdline").write_text(Path(f"/proc/{neighbor}/cmdline").read_bytes().decode().replace("\0", " "))
+        out = self._down(expect_rc=1).stdout
+        self.assertIn(f"juniper-data: pid {neighbor} is NOT this run's", out)
+        self.assertIn("pidfile path refused — falling back to the recorded port 8110", out)
+        self.assertIn(f"juniper-data: NOT stopped — pid {neighbor} (its pidfile) is still alive", out)
+        self.assertTrue(is_running(neighbor), "a pidfile naming a neighbor must not kill it")
+        record = self._teardown_record()
+        self.assertEqual((record["services_stopped"], record["not_stopped"]), ([], ["juniper-data"]))
+        self.assertTrue((self.run_dir / "juniper-data.pid").exists(), "a refused pidfile is kept for the operator")
+
+    def test_a_relay_running_from_the_run_dir_is_stopped(self) -> None:
+        """relay_up launches socat from the RUN_DIR; that cwd, not its racy cmdline record, identifies it."""
+        relay = self._stand_in(cwd=self.run_dir)
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{relay}\n")
+        (self.run_dir / "relays" / "juniper-data.cmdline").write_text("nohup socat TCP-LISTEN:8110 ")  # the review's race
+        out = self._down().stdout
+        self.assertTrue(self._gone(relay), f"bridge_down must kill the run's relay\n{out}")
+        self.assertFalse((self.run_dir / "relays" / "juniper-data.pid").exists())
+
+    def test_a_relay_that_is_not_this_runs_is_refused_kept_and_reported(self) -> None:
+        relay = self._stand_in(cwd=self.elsewhere)
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{relay}\n")
+        out = self._down(expect_rc=1).stdout
+        self.assertTrue(is_running(relay))
+        self.assertIn("relay/juniper-data: NOT stopped", out)
+        self.assertTrue((self.run_dir / "relays" / "juniper-data.pid").exists(), "a refused relay's pidfile is kept, never silently dropped")
+        self.assertEqual(self._teardown_record()["not_stopped"], ["relay/juniper-data"])
+
+    def test_relay_up_launches_socat_from_the_run_dir(self) -> None:
+        stub = self.root / "relay-bin"
+        stub.mkdir()
+        _write_stub(stub / "socat", "#!/usr/bin/env bash\nexec sleep 120\n")
+        harness = "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' "DRY_RUN=0\n" f'RUN_DIR="{self.run_dir}"\n' f'LOG_DIR="{self.run_dir}/logs"\n' 'GATEWAY_IP="127.0.0.1"\n' 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' "announce() { :; }\n" 'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("ensure_dir") + _extract_experiment_fn("proc_cmdline") + _extract_experiment_fn("proc_starttime") + _extract_experiment_fn("relay_up") + "relay_up juniper-data 8110\n"
+        env = RedactedEnv(os.environ)
+        env["PATH"] = str(stub) + os.pathsep + "/usr/bin:/bin"
+        result = subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        relay = int((self.run_dir / "relays" / "juniper-data.pid").read_text().strip())
+        self.addCleanup(force_kill, relay)
+        for _ in range(50):
+            if Path(f"/proc/{relay}/cmdline").read_bytes().startswith(b"sleep"):
+                break
+            time.sleep(0.02)
+        self.assertEqual(os.readlink(f"/proc/{relay}/cwd"), str(self.run_dir.resolve()), "the relay's cwd is its run identity")
+
+    def test_a_trailing_slash_or_a_symlinked_root_at_down_still_finds_an_env_only_service(self) -> None:
+        """cascor runs from CASCOR_SRC_DIR, so only its launch env names the run: both spellings must match it."""
+        link_root = self.root / "runs-link"
+        link_root.symlink_to(self.run_root, target_is_directory=True)
+        (self.run_dir / "snapshots").mkdir()
+        for run_id, run_root in ((f"{self.RUN_ID}/", None), (self.RUN_ID, link_root)):
+            with self.subTest(run_id=run_id, run_root=run_root):
+                cascor = self._stand_in(cwd=self.elsewhere, env={"JUNIPER_CASCOR_SNAPSHOTS_DIR": str(self.run_dir / "snapshots"), "JUNIPER_CASCOR_LOG_DIR": str(self.run_dir / "logs")})
+                self._listen(8110, cascor)
+                self._ports_json(8110)
+                out = self._down(run_id, run_root=run_root).stdout
+                self.assertTrue(self._gone(cascor), f"the run's env-only service must be stopped\n{out}")
+
+    def test_run_ids_that_are_not_plain_names_are_refused(self) -> None:
+        for bad in ("../elsewhere", "a/b", "/", ".hidden"):
+            with self.subTest(run_id=bad):
+                result = self._down(bad, expect_rc=2)
+                self.assertIn("is not a run id", result.stdout)
+
+    def test_teardown_releases_only_its_own_and_unowned_locks(self) -> None:
+        """A lock owned by another run survives a --down that names its port (review finding: --all-mine, repeated --down)."""
+        locks = self.root / "locks"
+        (self.run_dir / "ports.json").write_text(json.dumps({"run_id": self.RUN_ID, "data": 8110, "cascor": 8230, "recurrence": 8260, "data_url": "http://127.0.0.1:8110", "experiment": "locks", "grafana_bridge": False}, indent=2) + "\n")
+        for port, owner in ((8110, self.NEIGHBOR_ID), (8230, self.RUN_ID), (8260, None)):
+            (locks / f"{port}.lock").mkdir(parents=True)
+            if owner:
+                (locks / f"{port}.lock" / "owner").write_text(owner + "\n")
+        out = self._down().stdout
+        self.assertTrue((locks / "8110.lock" / "owner").is_file(), "another run's lock must stay")
+        self.assertIn(f"port 8110: its lock is held by run {self.NEIGHBOR_ID}", out)
+        self.assertFalse((locks / "8230.lock").exists(), "this run's own lock is released")
+        self.assertFalse((locks / "8260.lock").exists(), "an unowned (older launcher's) lock is released as before")
+        record = self._teardown_record()
+        self.assertEqual((record["ports_released"], record["ports_kept"]), ([8230, 8260], [8110]), "a lock left in place is not one this run released (review round 2, F3)")
+
+    def test_a_symlinked_run_id_is_refused(self) -> None:
+        """``--down latest`` with runs/latest -> a run tore the run down under the link's name and kept its lock (F4)."""
+        own = self._stand_in(cwd=self.run_dir, data_dir=self.run_dir / "data")
+        self._ports_json(8110)
+        (self.run_dir / "juniper-data.pid").write_text(f"{own}\n")
+        (self.run_root / "latest").symlink_to(self.run_dir, target_is_directory=True)
+        result = self._down("latest", expect_rc=2)
+        self.assertIn("'latest' is a symlink in the run root, not a run dir", result.stdout)
+        self.assertTrue(is_running(own))
+        self.assertFalse((self.run_dir / "teardown.json").exists())
+
+    def test_all_mine_tears_a_run_down_once_not_again_through_a_symlink(self) -> None:
+        self._ports_json(8110)
+        (self.neighbor_dir / "ports.json").write_text(json.dumps({"run_id": self.NEIGHBOR_ID, "data": None, "cascor": None, "recurrence": None}) + "\n")
+        (self.run_root / "latest").symlink_to(self.run_dir, target_is_directory=True)
+        env = {"JUNIPER_EXP_RUN_ROOT": str(self.run_root), "JUNIPER_EXP_LOCK_ROOT": str(self.root / "locks"), "JUNIPER_EXP_DEPLOY_DIR": str(self.root / "deploy"), "JUNIPER_EXP_KILL_TIMEOUT": "5", "PATH": str(self.stub_bin) + os.pathsep + "/usr/bin:/bin"}
+        result = subprocess.run(["/bin/bash", str(SCRIPT_PATH), "--down", "--all-mine"], capture_output=True, text=True, env=RedactedEnv(os.environ, **env), timeout=TEARDOWN_TIMEOUT_SECONDS)
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        self.assertIn("Skipping latest: a symlink, not a run dir", result.stdout)
+        self.assertEqual(result.stdout.count(f"Tearing DOWN experiment run {self.RUN_ID}"), 1)
+        self.assertNotIn("Tearing DOWN experiment run latest", result.stdout)
+        self.assertEqual(self._teardown_record()["run_id"], self.RUN_ID, "the record must name the run, not the link")
+
+    def test_a_relay_pidfile_that_is_not_a_regular_file_is_skipped(self) -> None:
+        self._ports_json(8110)
+        (self.run_dir / "relays" / "juniper-data.pid").mkdir(parents=True)
+        out = self._down().stdout
+        self.assertIn("is a symlink or not a regular file, so no pidfile relay_up wrote — skipped", out)
+        self.assertEqual(self._teardown_record()["not_stopped"], [])
+
+    def test_a_relative_run_scoped_value_proves_nothing_even_from_inside_the_run_dir(self) -> None:
+        """F6: ``cd "data"`` from a --down run inside the RUN_DIR resolved a foreign listener's relative value into the run."""
+        foreign = self._stand_in(cwd=self.elsewhere, env={"JUNIPER_DATA_STORAGE_PATH": "data"})
+        self._listen(8110, foreign)
+        self._ports_json(8110)
+        out = self._down(cwd=self.run_dir).stdout
+        self.assertIn(f"pid {foreign} is NOT this run's", out)
+        self.assertTrue(is_running(foreign), "a relative value names no run")
+
+    def test_a_dotdot_value_naming_another_run_proves_nothing(self) -> None:
+        """F6: '<RUN_DIR>/../<other>/data' starts with RUN_DIR as spelled, but names the other run's data dir."""
+        neighbor = self._stand_in(cwd=self.neighbor_dir, env={"JUNIPER_DATA_STORAGE_PATH": f"{self.run_dir}/../{self.NEIGHBOR_ID}/data"})
+        self._listen(8110, neighbor)
+        self._ports_json(8110)
+        out = self._down().stdout
+        self.assertIn(f"pid {neighbor} is NOT this run's", out)
+        self.assertTrue(is_running(neighbor))
+
+    def test_a_relay_pid_reused_by_another_process_is_not_stopped(self) -> None:
+        """F7: a relay that died leaves its pid for reuse, by an operator's shell in the RUN_DIR, say; its start time differs."""
+        shell_like = self._stand_in(cwd=self.run_dir)
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{shell_like}\n")
+        (self.run_dir / "relays" / "juniper-data.start").write_text("1\n")
+        out = self._down().stdout
+        self.assertTrue(is_running(shell_like), f"a reused relay pid must not be killed\n{out}")
+        self.assertIn(f"relay/juniper-data: pid {shell_like} started after the relay did", out)
+        self.assertFalse((self.run_dir / "relays" / "juniper-data.pid").exists(), "the relay itself is gone, so its pidfile goes")
+        self.assertEqual(self._teardown_record()["not_stopped"], [])
+
+    def test_a_relay_with_its_recorded_start_time_is_stopped(self) -> None:
+        relay = self._stand_in(cwd=self.run_dir)
+        started = Path(f"/proc/{relay}/stat").read_text().rsplit(")", 1)[1].split()[19]
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{relay}\n")
+        (self.run_dir / "relays" / "juniper-data.start").write_text(f"{started}\n")
+        out = self._down().stdout
+        self.assertTrue(self._gone(relay), out)
+        self.assertFalse((self.run_dir / "relays" / "juniper-data.start").exists())
+
+    def test_all_mine_keeps_each_runs_refusals_in_its_own_record(self) -> None:
+        relay = self._stand_in(cwd=self.elsewhere)  # not this run's: a001's relay is refused
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{relay}\n")
+        (self.neighbor_dir / "ports.json").write_text(json.dumps({"run_id": self.NEIGHBOR_ID, "data": None, "cascor": None, "recurrence": None}) + "\n")
+        env = {"JUNIPER_EXP_RUN_ROOT": str(self.run_root), "JUNIPER_EXP_LOCK_ROOT": str(self.root / "locks"), "JUNIPER_EXP_DEPLOY_DIR": str(self.root / "deploy"), "JUNIPER_EXP_KILL_TIMEOUT": "5", "PATH": str(self.stub_bin) + os.pathsep + "/usr/bin:/bin"}
+        result = subprocess.run(["/bin/bash", str(SCRIPT_PATH), "--down", "--all-mine"], capture_output=True, text=True, env=RedactedEnv(os.environ, **env), timeout=TEARDOWN_TIMEOUT_SECONDS)
+        self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
+        self.assertEqual(self._teardown_record()["not_stopped"], ["relay/juniper-data"])
+        neighbor_record = json.loads((self.neighbor_dir / "teardown.json").read_text())
+        self.assertEqual(neighbor_record["not_stopped"], [], f"run {self.NEIGHBOR_ID} stopped everything it had; another run's refusal is not its own\n{result.stdout}")
+        self.assertIn(f"Teardown complete for {self.NEIGHBOR_ID}", result.stdout)
+
+    def test_a_listener_of_another_user_is_refused(self) -> None:
+        """pid 1 (init): another uid on any CI runner, so neither its cwd nor its environment can be read -- or prove anything."""
+        self._listen(8110, 1)
+        result = self._record()
+        self.assertIn("REFUSED", result.stdout, msg=result.stdout + result.stderr)
+        self.assertIsNone(self._recorded_pid())
+
+    def test_after_the_pidfile_kill_the_port_sweep_still_stops_the_runs_other_listeners(self) -> None:
+        primary = self._stand_in(cwd=self.run_dir, data_dir=self.run_dir / "data")
+        worker = self._stand_in(cwd=self.run_dir, data_dir=self.run_dir / "data")
+        self._listen(8110, primary, worker)
+        self._ports_json(8110)
+        (self.run_dir / "juniper-data.pid").write_text(f"{primary}\n")
+        (self.run_dir / "juniper-data.cmdline").write_text("sleep 120 ")
+        out = self._down().stdout
+        self.assertTrue(self._gone(primary), out)
+        self.assertTrue(self._gone(worker), f"the run's other listener on its own port must be swept too\n{out}")
+
+    def test_a_pidfile_without_a_cmdline_record_naming_a_neighbor_is_reported_not_stopped(self) -> None:
+        neighbor = self._neighbors()
+        self._ports_json(8110)
+        (self.run_dir / "juniper-data.pid").write_text(f"{neighbor}\n")
+        out = self._down(expect_rc=1).stdout
+        self.assertTrue(is_running(neighbor))
+        self.assertIn(f"juniper-data: NOT stopped — pid {neighbor} (its pidfile) is still alive", out)
+        self.assertTrue((self.run_dir / "juniper-data.pid").exists(), "without a cmdline record nothing proves reuse: keep the pidfile")
+
+    def test_relay_up_records_the_relay_itself_not_a_wrapper(self) -> None:
+        stub = self.root / "relay-bin"
+        stub.mkdir()
+        _write_stub(stub / "socat", "#!/usr/bin/env bash\nexec sleep 120\n")
+        harness = "set -euo pipefail\n" 'SCRIPT_NAME="experiment_stack.bash"\n' "DRY_RUN=0\n" f'RUN_DIR="{self.run_dir}"\n' f'LOG_DIR="{self.run_dir}/logs"\n' 'GATEWAY_IP="127.0.0.1"\n' 'log() { echo "[${SCRIPT_NAME}] $*"; }\n' "announce() { :; }\n" 'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("ensure_dir") + _extract_experiment_fn("proc_cmdline") + _extract_experiment_fn("proc_starttime") + _extract_experiment_fn("relay_up") + "relay_up juniper-data 8110\n"
+        env = RedactedEnv(os.environ)
+        env["PATH"] = str(stub) + os.pathsep + "/usr/bin:/bin"
+        result = subprocess.run(["/bin/bash", "-c", harness], capture_output=True, text=True, env=env, timeout=SCRIPT_TIMEOUT_SECONDS)
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        relay = int((self.run_dir / "relays" / "juniper-data.pid").read_text().strip())
+        self.addCleanup(force_kill, relay)
+        deadline = time.monotonic() + 5
+        while not Path(f"/proc/{relay}/cmdline").read_bytes().startswith(b"sleep\0") and time.monotonic() < deadline:
+            time.sleep(0.02)
+        self.assertTrue(Path(f"/proc/{relay}/cmdline").read_bytes().startswith(b"sleep\0"), "the recorded relay pid must BE the relay, not a wrapper around it (F-6)")
+        started = Path(f"/proc/{relay}/stat").read_text().rsplit(")", 1)[1].split()[19]
+        self.assertEqual((self.run_dir / "relays" / "juniper-data.start").read_text(), f"{started}\n", "bridge_down's pid-reuse guard needs the relay's own start time (review round 2, F7)")
 
 
 class TestStatus(unittest.TestCase):
@@ -1716,7 +2631,7 @@ class TestReleaseHeldLocksOnAllocateFail(unittest.TestCase):
                 "is_dry() { return 1; }\n"
                 f'LOCK_ROOT="{lock_root}"\n'
                 "HELD_LOCK_PORTS=()\n"
-                'ALLOCATED_PORT=""\n' + _extract_experiment_fn("port_in_use") + _extract_experiment_fn("allocate_port") + _extract_experiment_fn("release_held_locks") + "allocate_port juniper-data 8110 8110 || { release_held_locks; exit 1; }\n"
+                'ALLOCATED_PORT=""\n' + _extract_experiment_fn("port_in_use") + _extract_experiment_fn("create_lockdir") + _extract_experiment_fn("release_lockdir") + _extract_experiment_fn("allocate_port") + _extract_experiment_fn("release_held_locks") + "allocate_port juniper-data 8110 8110 || { release_held_locks; exit 1; }\n"
                 'printf "HELD_AFTER_DATA=%s\\n" "${HELD_LOCK_PORTS[*]:-}"\n'
                 "allocate_port juniper-cascor 8230 8259 || { release_held_locks; printf 'RELEASED\\n'; exit 1; }\n"
             )
@@ -2005,19 +2920,9 @@ class _LiveUpHarness(unittest.TestCase):
             'log() { echo "[${SCRIPT_NAME}] $*"; }\n'
             'banner() { echo ""; echo "[${SCRIPT_NAME}] === $* ==="; }\n'
             'announce() { echo "[${SCRIPT_NAME}] \\$ $*"; }\n'
-            'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n'
-            + _extract_experiment_fn("require_cmd")
-            + _extract_experiment_fn("ensure_dir")
-            + _extract_experiment_fn("env_bin")
-            + _extract_experiment_fn("require_env_bin")
-            + _extract_experiment_fn("console_script_python")
-            + _extract_experiment_fn("log_launch")
-            + _extract_experiment_fn("run_env_preflight")
-            + _extract_experiment_fn("port_listener_pid")
-            + _extract_experiment_fn("proc_cmdline")
-            + _extract_experiment_fn("wait_for_health")
-            + _extract_experiment_fn("record_listener_pid")
-            + _extract_experiment_fn("record_launch_env")
+            'is_dry() { [[ "${DRY_RUN}" == "1" ]]; }\n' + _extract_experiment_fn("require_cmd") + _extract_experiment_fn("ensure_dir") + _extract_experiment_fn("env_bin") + _extract_experiment_fn("require_env_bin") + _extract_experiment_fn("console_script_python") + _extract_experiment_fn("log_launch") + _extract_experiment_fn("run_env_preflight") + _extract_experiment_fn("port_listener_pid") + _extract_experiment_fn("port_listener_pids") + _extract_experiment_fn("proc_cmdline")
+            # juniper-ml#2752: record_listener_pid records only a listener provably this run's.
+            + _extract_experiment_fn("pid_is_this_runs") + _extract_experiment_fn("wait_for_health") + _extract_experiment_fn("record_listener_pid") + _extract_experiment_fn("record_launch_env")
             # W1.9: recurrence_up rewrites ports.json with its recurrence_launch record.
             + _extract_experiment_fn("json_number_or_null") + _extract_experiment_fn("json_string_or_null") + _extract_experiment_fn("recurrence_launch_json") + _extract_experiment_fn("render_ports_json") + _extract_experiment_fn("write_ports_json")
         )

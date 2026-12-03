@@ -68,7 +68,7 @@ The owner granted merge approval in session `1d83ae70`. **It does not carry over
    - R12A-03, R12B2-09 and R12B1-09: H-22 and Overview 2 name `acceptance.reasons`, `stats.json`, `summary.md`, the `error` field of `registry.jsonl`, the console reason and degraded lines, and `logs/run_experiment.log`, or point to that section's operator rule.
    - R12B1-07 and R12B2-08: XC-CRED's count search. A non-zero count settles the question, and a zero count leaves §12 open. S0.11's actor runs it before sitting item 6, over named directories.
    - Then the MINORs and NITs as each lane proposes them, the Round 12 section, the instruments, the drift (none to 18:22Z), the version, the Changed list, and round 13 marked pending.
-5. **Write `round12-reconciliation.md`**, modelled on round 11's. Record R12A-11's and R12A-12's corrections to round 11's record there, not in place.
+5. **Write `round12-reconciliation.md`**, modeled on round 11's. Record R12A-11's and R12A-12's corrections to round 11's record there, not in place.
 6. **Freeze and run round 13.** Run ID coverage, markdownlint and the structure check, and confirm no plan line is over 512. Take the v1.12.0 snapshots and diffs. Write round-13 briefs from round 12's, narrow, on round 12's corrections. Launch three lanes and reconcile. With no BLOCKER and no MAJOR, apply the MINORs and NITs and stop.
 7. **PR.**
    - Fill the drafts, and give CONSUMED banners to this file and the round-10 handoff (draft text in `banners-draft.md`).

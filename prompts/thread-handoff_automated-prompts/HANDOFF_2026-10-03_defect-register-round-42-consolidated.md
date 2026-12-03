@@ -210,7 +210,7 @@ There are two lanes. One successor should own both. If two sessions split them, 
   - It closes APD-ECO-014, canopy's half of APD-ECO-013 (`str` `compare_digest` at `security.py:115`, `:273` and `csrf.py:91` became bytes at `:137`, `:300` and `csrf.py:97`), and `canopy683-validation.md` LOW3/LOW4 (F-CANOPY-061/-062).
   - Report: `canopy685-implementation-report.md`. The anonymous rate-limiter 500 needs `rate_limit_enabled`, which is off by default.
   - Fold in the stale comment at canopy **`src/tests/unit/backend/test_cascor_service_adapter_gate_coverage.py:49-50`**: "in CI, where only the stub client is installed" is false, because CI installs the real one. [CHANGED SINCE HANDOFF: the sources gave the path without `backend/`; the text is still present, VERIFIED 2026-10-03 via the contents API.]
-  - Fold in any of owner calls (a)-(c) that change behaviour.
+  - Fold in any of owner calls (a)-(c) that change behavior.
 - **Item 4, the F table.** F1 was fixed by canopy#685; F8 (a `break` after `matched = True`) is killed by F3.
 
 | Item | Sev. | Where | Fix |
@@ -233,7 +233,7 @@ The line anchors in the table are [VERIFIED 2026-10-03] for F4, F5 (cascor `:31`
   - Locks pin `juniper-observability==0.4.0` / `juniper-service-core==0.7.0`: data `requirements.lock:88/:90`; cascor `requirements.lock:63/:65` and `requirements-cpu.lock:129/:133` (the image's lock, `Dockerfile:41-42`); canopy `requirements.lock:79/:81`. Also recurrence `juniper-recurrence/juniper-recurrence/requirements.lock:70/:74` [NOT RE-PROBED].
   - Caps: observability `<0.5.0` at canopy `pyproject.toml:109` (data `:100` and cascor `:80` have floors only), plus recurrence `:79` and its client `:41/:46` [NOT RE-PROBED]. service-core `<0.8.0` at data `:110`, cascor `:105` and canopy `:119`, plus recurrence `:51` and juniper-ml `pyproject.toml:94` (`[tools]`).
   - Order (`feedback_semver_beats_consumer_cap_2026-09-05.md`): a cap PR that a bump crosses lands BEFORE the Release; lock and floor PRs come after the wheel is on PyPI.
-  - Recurrence initialises no Sentry, so the frame-locals fix is moot there; it needs only the service-core release.
+  - Recurrence initializes no Sentry, so the frame-locals fix is moot there; it needs only the service-core release.
   - cascor#689 fixed only the CLI init (`main.py`), not the service path at `src/api/app.py:335`, which uses the shared `configure_sentry` and so needs the observability release.
   - Record why `surrogatepass` was chosen over `surrogateescape`, from `bytes-compare-…-validation.md`.
   - The release question's options, verbatim: (1) the owner prepares and cuts both releases; or (2) an agent opens version-bump and release-notes PRs at versions the owner names, and the owner cuts the Releases. Ask separately who opens the cap, lock and floor PRs. Never approve a deploy gate (`feedback_deploy_approvals_paul_manages.md`). Ask only after the juniper-ml F-PR validates: an earlier release ships F2's leak and F10's false sentence.
@@ -294,7 +294,7 @@ Re-verify every anchor at `main` first.
 - **Mutation-check:** delete EVERY `.encode("utf-8", "surrogatepass")` in a copy of each site file (two each in service-core, data and cascor; one in canopy) and confirm the guard fails.
 - **PR CI will not catch a premature marker.** `ci.yml:500` skips fork sites without siblings, so it fails the next weekly `docs-full-check` on `main` instead. Test with `JUNIPER_DRIFT_TEST_FORCE_LOCAL=1` against a SCRATCH ecosystem root: `git archive origin/main` of data, cascor and canopy, plus your tree at `<root>/juniper-ml`.
 - The same change:
-  - corrects `tests/test_service_fork_drift.py:205-209` ("no behavioural test can tell them apart", which the F3 spy refutes, since it kills F8);
+  - corrects `tests/test_service_fork_drift.py:205-209` ("no behavioral test can tell them apart", which the F3 spy refutes, since it kills F8);
   - cites APD-ECO-013, so it lands with or after the closes PR;
   - updates every guard count: `docs/REFERENCE.md` near L2977, the register near L240, L252, L1106 and L1751, and the §2.3 guard table.
 

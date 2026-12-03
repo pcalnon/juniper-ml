@@ -1,0 +1,626 @@
+{
+ "all_passed": true,
+ "blas": {
+  "numpy_build": {
+   "blas": {
+    "detection method": "pkgconfig",
+    "found": true,
+    "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+    "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+    "name": "blas",
+    "openblas configuration": "unknown",
+    "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+    "version": "3.9.0"
+   },
+   "lapack": {
+    "detection method": "pkgconfig",
+    "found": true,
+    "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+    "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+    "name": "lapack",
+    "openblas configuration": "unknown",
+    "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+    "version": "3.9.0"
+   }
+  },
+  "numpy_imported_before_activate": false,
+  "requested_threads": "1",
+  "runtime": [
+   {
+    "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+    "corename": "Zen",
+    "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+    "num_threads": 1,
+    "parallel": 1,
+    "symbol_prefix": "openblas_"
+   }
+  ]
+ },
+ "builder": {
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_setup_pins.py",
+  "sha256": "abf9f2fcc1945547e6f28ca4fad005ea1a71b17cb38ebb1460c1cdf47aeeb1c7"
+ },
+ "command": [
+  "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+  "-I",
+  "-B",
+  "util/ad-hoc/2026-12-03_lmu_reeval_setup_pins.py"
+ ],
+ "failures": [],
+ "finished_utc": "2026-12-03T13:16:31Z",
+ "host": {
+  "logical_cpus": 16,
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+ },
+ "interpreter": {
+  "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+  "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+  "flags": {
+   "dont_write_bytecode": 1,
+   "isolated": 1
+  },
+  "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+  "purelib": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+  "python": "3.14.7"
+ },
+ "packages": {
+  "PyYAML": "6.0.3",
+  "juniper-data-client": "0.6.0",
+  "juniper-model-core": "0.3.2",
+  "juniper-recurrence": "0.8.1",
+  "juniper-recurrence-model": "0.6.0",
+  "numpy": "2.5.3",
+  "pip": "26.2.1",
+  "scipy": "1.17.1"
+ },
+ "started_utc": "2026-12-03T13:14:47Z",
+ "steps": {
+  "a_pin": {
+   "files": {
+    "juniper_recurrence_model/__init__.py": "6a23256916594ddea864f32fb365a4ebafda25ea07669df12f032056dce28e9f",
+    "juniper_recurrence_model/_readout_mlp.py": "4bb99f82f841d3c3cb6716c9ef5d641cfe30691ad4e66271b9e6adbdfad5ab72",
+    "juniper_recurrence_model/_version.py": "cf28fa5e6943569098a31630f980bcd54a9299e9c9c99a1b3ba2e862c3d5eb1b",
+    "juniper_recurrence_model/data.py": "31f14876eb24d54757aa1eea57d7ecbe7aece497f82424667f40949a54ca1b7b",
+    "juniper_recurrence_model/model.py": "148e4125ae3a35f7e47042658acdbb6a26b56d4b3e360cab0eb8a974ac5c5ce5",
+    "juniper_recurrence_model/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "juniper_recurrence_model/readouts.py": "25628d4724bb9bf9eee9a8ce13c2983b00109ca58a2eef2d2519ac52c6dcd595",
+    "juniper_recurrence_model/units/__init__.py": "d222b20b36a0d67b2a7e0eddf050dac7abe970fddd639057bec812af8eabc2c4",
+    "juniper_recurrence_model/units/lmu_varstep.py": "fe834236d4168e1b059f7f60c817025803fca002d6142518b29cc7f526bc92ce"
+   },
+   "git_blob_sha1": {
+    "juniper_recurrence_model/__init__.py": "9b88d24e1b0a92a08edb5bb0ffc3e9053b6ef259",
+    "juniper_recurrence_model/_readout_mlp.py": "83688ef972164af0524092c898f9ba40bdce8d94",
+    "juniper_recurrence_model/_version.py": "7ae0b9e9f79cee8045f08c3e2a7da5afc729a5ea",
+    "juniper_recurrence_model/data.py": "c058e4386149900f2d55b65ccb35a914ef0067c8",
+    "juniper_recurrence_model/model.py": "aba1b7d5fb5bd8b9c2081e7b6c0be8dc30d3f228",
+    "juniper_recurrence_model/py.typed": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "juniper_recurrence_model/readouts.py": "a9722cc27f049bccae5024dfe41c9b210b36cc7a",
+    "juniper_recurrence_model/units/__init__.py": "3c77fcc146cc80ece7c5b46bf10614f25cbc2c27",
+    "juniper_recurrence_model/units/lmu_varstep.py": "7a2f0622cbecf737b71dd73f9a0797dc47806a9d"
+   },
+   "package_dir": "tmp/reeval/pins/model/juniper_recurrence_model",
+   "pin_root": "tmp/reeval/pins/model",
+   "status": "unpacked from the wheel",
+   "strays": []
+  },
+  "a_wheels": {
+   "app": {
+    "distribution": "juniper-recurrence",
+    "filename": "juniper_recurrence-0.8.1-py3-none-any.whl",
+    "pip_download": {
+     "command": [
+      "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "pip",
+      "download",
+      "--isolated",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--no-deps",
+      "--only-binary=:all:",
+      "--index-url",
+      "https://pypi.org/simple/",
+      "--dest",
+      "tmp/reeval/pins/wheels",
+      "juniper-recurrence==0.8.1"
+     ],
+     "returncode": 0,
+     "stderr_tail": [],
+     "stdout_tail": [
+      "Looking in indexes: https://pypi.org/simple/",
+      "Collecting juniper-recurrence==0.8.1",
+      "  Downloading juniper_recurrence-0.8.1-py3-none-any.whl.metadata (12 kB)",
+      "Downloading juniper_recurrence-0.8.1-py3-none-any.whl (69 kB)",
+      "Saved ./tmp/reeval/pins/wheels/juniper_recurrence-0.8.1-py3-none-any.whl",
+      "Successfully downloaded juniper-recurrence"
+     ]
+    },
+    "pypi_json": "https://pypi.org/pypi/juniper-recurrence/0.8.1/json",
+    "pypi_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2",
+    "pypi_upload_time": "2026-11-06T09:35:42.728645Z",
+    "pypi_url": "https://files.pythonhosted.org/packages/fd/28/5fb3d4de2ad34850fd44838077f2d5f685fdfb299414797b85a421a1f95f/juniper_recurrence-0.8.1-py3-none-any.whl",
+    "pypi_yanked": false,
+    "record_check": {
+     "members": 28,
+     "ok": true,
+     "problems": []
+    },
+    "sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2",
+    "sha256_matches_pypi": true,
+    "version": "0.8.1"
+   },
+   "dest": "tmp/reeval/pins/wheels",
+   "model": {
+    "distribution": "juniper-recurrence-model",
+    "filename": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "pip_download": {
+     "command": [
+      "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "pip",
+      "download",
+      "--isolated",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--no-deps",
+      "--only-binary=:all:",
+      "--index-url",
+      "https://pypi.org/simple/",
+      "--dest",
+      "tmp/reeval/pins/wheels",
+      "juniper-recurrence-model==0.6.0"
+     ],
+     "returncode": 0,
+     "stderr_tail": [],
+     "stdout_tail": [
+      "Looking in indexes: https://pypi.org/simple/",
+      "Collecting juniper-recurrence-model==0.6.0",
+      "  Downloading juniper_recurrence_model-0.6.0-py3-none-any.whl.metadata (9.1 kB)",
+      "Downloading juniper_recurrence_model-0.6.0-py3-none-any.whl (38 kB)",
+      "Saved ./tmp/reeval/pins/wheels/juniper_recurrence_model-0.6.0-py3-none-any.whl",
+      "Successfully downloaded juniper-recurrence-model"
+     ]
+    },
+    "pypi_json": "https://pypi.org/pypi/juniper-recurrence-model/0.6.0/json",
+    "pypi_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+    "pypi_upload_time": "2026-10-20T10:43:36.008306Z",
+    "pypi_url": "https://files.pythonhosted.org/packages/a7/f7/887cc56fab075d4e74b8742ae29bd0a85bb2c2c1b618c537bbe190d781b8/juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "pypi_yanked": false,
+    "record_check": {
+     "members": 13,
+     "ok": true,
+     "problems": []
+    },
+    "sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+    "sha256_matches_pypi": true,
+    "version": "0.6.0"
+   },
+   "pip": "26.2.1"
+  },
+  "b_app_vs_wheel": {
+   "byte_identical": true,
+   "differ": {},
+   "files_compared": 23,
+   "identical": [
+    "juniper_recurrence/__init__.py",
+    "juniper_recurrence/_folds.py",
+    "juniper_recurrence/_readout.py",
+    "juniper_recurrence/_version.py",
+    "juniper_recurrence/app.py",
+    "juniper_recurrence/data.py",
+    "juniper_recurrence/events.py",
+    "juniper_recurrence/logging_config.py",
+    "juniper_recurrence/main.py",
+    "juniper_recurrence/metrics.py",
+    "juniper_recurrence/provenance.py",
+    "juniper_recurrence/py.typed",
+    "juniper_recurrence/routers/__init__.py",
+    "juniper_recurrence/routers/_common.py",
+    "juniper_recurrence/routers/crossval.py",
+    "juniper_recurrence/routers/dataset.py",
+    "juniper_recurrence/routers/model.py",
+    "juniper_recurrence/routers/predict.py",
+    "juniper_recurrence/routers/snapshots.py",
+    "juniper_recurrence/routers/training.py",
+    "juniper_recurrence/schemas.py",
+    "juniper_recurrence/settings.py",
+    "juniper_recurrence/state.py"
+   ],
+   "installed_root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/juniper_recurrence",
+   "installed_version": "0.8.1",
+   "key_files": {
+    "juniper_recurrence/_folds.py": {
+     "identical": true,
+     "installed_sha256": "f3914da03f1b6d2fbcb0a5175d2620c88f69f070b0683e7111fb0bf88c95b948",
+     "wheel_sha256": "f3914da03f1b6d2fbcb0a5175d2620c88f69f070b0683e7111fb0bf88c95b948"
+    },
+    "juniper_recurrence/_readout.py": {
+     "identical": true,
+     "installed_sha256": "222faa07bbd5a25167011b2e64ad63e58fab38e4d41e6d7f448f5ac53c5e2d90",
+     "wheel_sha256": "222faa07bbd5a25167011b2e64ad63e58fab38e4d41e6d7f448f5ac53c5e2d90"
+    },
+    "juniper_recurrence/routers/crossval.py": {
+     "identical": true,
+     "installed_sha256": "76188a38d2f42c25437932d9b56398e57b20fd9abe3cc7a20156053d755cfc44",
+     "wheel_sha256": "76188a38d2f42c25437932d9b56398e57b20fd9abe3cc7a20156053d755cfc44"
+    }
+   },
+   "only_installed": [],
+   "only_wheel": [],
+   "py_files_compared": 22
+  },
+  "c_model_vs_primary": {
+   "byte_identical": false,
+   "differ": {
+    "juniper_recurrence_model/data.py": {
+     "bytes": [
+      21404,
+      21407
+     ],
+     "diff": [
+      "--- pin:juniper_recurrence_model/data.py",
+      "+++ primary:juniper_recurrence_model/data.py",
+      "@@ -48 +48 @@",
+      "-#: lives. ``\"auto\"`` is ruling R8's alternative, applied pending the owner's re-ruling. The plan",
+      "+#: lives. ``\"auto\"`` is ruling R8's alternative, applied pending the Overtoad's re-ruling. The plan"
+     ],
+     "diff_lines": 5,
+     "diff_truncated": false,
+     "lines_added": 1,
+     "lines_removed": 1
+    }
+   },
+   "directories_only_in_pin": [],
+   "directories_only_in_primary": [
+    "juniper_recurrence_model/models"
+   ],
+   "editable_finder": "__editable___juniper_recurrence_model_0_6_0_finder.py",
+   "files_compared": 9,
+   "identical": [
+    "juniper_recurrence_model/__init__.py",
+    "juniper_recurrence_model/_readout_mlp.py",
+    "juniper_recurrence_model/_version.py",
+    "juniper_recurrence_model/model.py",
+    "juniper_recurrence_model/py.typed",
+    "juniper_recurrence_model/readouts.py",
+    "juniper_recurrence_model/units/__init__.py",
+    "juniper_recurrence_model/units/lmu_varstep.py"
+   ],
+   "only_pin": [],
+   "only_primary": [],
+   "primary_checkout_head": {
+    "branch": "main",
+    "checkout": "/home/pcalnon/Development/python/Juniper/juniper-recurrence",
+    "commit": "f8536a1f3d452ecd0ef18fc990bd027e9ec5f913",
+    "read_from": "the .git files (no git command)"
+   },
+   "primary_package_dir": "/home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-model/juniper_recurrence_model"
+  },
+  "c_supplementary_github": {
+   "data_client_vs_study_commit": {
+    "checked": true,
+    "differ": {},
+    "identical": [
+     "__init__.py",
+     "client.py",
+     "constants.py",
+     "contract.py",
+     "exceptions.py",
+     "testing/__init__.py",
+     "testing/fake_client.py",
+     "testing/generators.py"
+    ],
+    "only_local": [],
+    "only_remote": [],
+    "prefix": "juniper_data_client/",
+    "ref": "861ae4354e4b3a038e02261f7b8c8b093fd86bf1",
+    "remote_py_files": 8,
+    "repo": "pcalnon/juniper-data-client",
+    "tree_truncated": false
+   },
+   "pin_vs_study_model_commit": {
+    "checked": true,
+    "differ": {
+     "data.py": {
+      "diff": [
+       "--- 1342ec72a9c59bcae48857aa3708b567b0b99f0f:data.py",
+       "+++ local:data.py",
+       "@@ -48 +48 @@",
+       "-#: lives. ``\"auto\"`` is ruling R8's alternative, applied pending the Overtoad's re-ruling. The plan",
+       "+#: lives. ``\"auto\"`` is ruling R8's alternative, applied pending the owner's re-ruling. The plan"
+      ],
+      "diff_lines": 5,
+      "diff_truncated": false,
+      "lines_added": 1,
+      "lines_removed": 1
+     }
+    },
+    "identical": [
+     "__init__.py",
+     "_readout_mlp.py",
+     "_version.py",
+     "model.py",
+     "readouts.py",
+     "units/__init__.py",
+     "units/lmu_varstep.py"
+    ],
+    "only_local": [],
+    "only_remote": [],
+    "prefix": "juniper-recurrence-model/juniper_recurrence_model/",
+    "ref": "1342ec72a9c59bcae48857aa3708b567b0b99f0f",
+    "remote_py_files": 8,
+    "repo": "pcalnon/juniper-recurrence",
+    "tree_truncated": false
+   },
+   "pin_vs_tag": {
+    "checked": true,
+    "differ": {},
+    "identical": [
+     "__init__.py",
+     "_readout_mlp.py",
+     "_version.py",
+     "data.py",
+     "model.py",
+     "readouts.py",
+     "units/__init__.py",
+     "units/lmu_varstep.py"
+    ],
+    "only_local": [],
+    "only_remote": [],
+    "prefix": "juniper-recurrence-model/juniper_recurrence_model/",
+    "ref": "juniper-recurrence-model-v0.6.0",
+    "remote_py_files": 8,
+    "repo": "pcalnon/juniper-recurrence",
+    "tree_truncated": false
+   },
+   "study_commits_from": "reports/2026-12-01_lmu-equities-skill-study/environment.json"
+  },
+  "d_archive": {
+   "archive": "/home/pcalnon/Development/python/Juniper/backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz",
+   "binaries_manifest": "reports/2026-12-01_lmu-equities-skill-study/binaries_manifest.json",
+   "binaries_manifest_sha256": "b9c99fcef66e67d41de7cc5981a3a06e230fc434ec96978688aeda892acf0898",
+   "extraction": {
+    "command": [
+     "tar",
+     "-xzmf",
+     "/home/pcalnon/Development/python/Juniper/backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz",
+     "-C",
+     "tmp/reeval/archive"
+    ],
+    "extracted_now": true,
+    "returncode": 0,
+    "root": "tmp/reeval/archive",
+    "stderr_tail": [],
+    "stdout_tail": [],
+    "tar_version": [
+     "tar (GNU tar) 1.35"
+    ]
+   },
+   "listing": {
+    "duplicates": [],
+    "members": 104,
+    "missing_from_archive": [],
+    "not_in_manifest": [],
+    "not_regular_files": [],
+    "unsafe_names": []
+   },
+   "members_verified": {
+    "bad": [],
+    "checked": 104,
+    "extra_files": [],
+    "ok": true
+   },
+   "rehome": {
+    "confirmation": {
+     "command": [
+      "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "-I",
+      "-B",
+      "util/ad-hoc/2026-12-01_lmu_equities_rehome.py",
+      "registry",
+      "--archive-root",
+      "tmp/reeval/archive",
+      "--manifest",
+      "reports/2026-12-01_lmu-equities-skill-study/binaries_manifest.json",
+      "--registry",
+      "reports/2026-12-01_lmu-equities-skill-study/datasets_confirmation.json",
+      "--out",
+      "tmp/reeval/archive/datasets_confirmation.rehomed.json"
+     ],
+     "committed": "reports/2026-12-01_lmu-equities-skill-study/datasets_confirmation.json",
+     "entries": 8,
+     "entries_committed": 8,
+     "paths_outside_or_missing": [],
+     "rehomed": "tmp/reeval/archive/datasets_confirmation.rehomed.json",
+     "returncode": 0,
+     "sha256": "76c0da0281ded4cdfdd24ab8788953b1dd530d93b0000686ca61df4a07a770d5",
+     "stderr_tail": [],
+     "stdout_tail": [
+      "8 dataset path(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive/datasets_confirmation.rehomed.json"
+     ]
+    },
+    "datasets": {
+     "command": [
+      "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "-I",
+      "-B",
+      "util/ad-hoc/2026-12-01_lmu_equities_rehome.py",
+      "registry",
+      "--archive-root",
+      "tmp/reeval/archive",
+      "--manifest",
+      "reports/2026-12-01_lmu-equities-skill-study/binaries_manifest.json",
+      "--registry",
+      "reports/2026-12-01_lmu-equities-skill-study/datasets.json",
+      "--out",
+      "tmp/reeval/archive/datasets.rehomed.json"
+     ],
+     "committed": "reports/2026-12-01_lmu-equities-skill-study/datasets.json",
+     "entries": 36,
+     "entries_committed": 36,
+     "paths_outside_or_missing": [],
+     "rehomed": "tmp/reeval/archive/datasets.rehomed.json",
+     "returncode": 0,
+     "sha256": "a90ac662c50f93049b08b7f7d01a6c99d9502d335b2a3d635efa18e201024f18",
+     "stderr_tail": [],
+     "stdout_tail": [
+      "36 dataset path(s) re-pointed into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive -> /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive/datasets.rehomed.json"
+     ]
+    }
+   },
+   "sec_cache": {
+    "files": 20,
+    "mtime_utc_range": [
+     "2026-12-03T13:14:52Z",
+     "2026-12-03T13:14:52Z"
+    ],
+    "trusted_by_juniper_data_until_utc": "2026-12-10T13:14:52Z"
+   },
+   "sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403",
+   "sha256_matches_manifest": true,
+   "sha256_prefix_expected": "6448748aa37d525a"
+  },
+  "e_manifest": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+   "sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
+   "written": true
+  },
+  "refusal_checks": {
+   "all_ok": true,
+   "checks": [
+    {
+     "check": "a juniper_recurrence_model already imported (simulated, no code imported)",
+     "expected": "refused",
+     "ok": true,
+     "outcome": "refused",
+     "snippet": "import types\nsys.modules['juniper_recurrence_model'] = types.ModuleType('juniper_recurrence_model')\nH.activate()",
+     "stderr_tail": [],
+     "stdout_tail": [
+      "REFUSED: juniper_recurrence_model is already imported (from None); activate() must run before anything imports juniper_recurrence_model"
+     ]
+    },
+    {
+     "check": "a pre-registration whose sha256 differs",
+     "expected": "refused",
+     "ok": true,
+     "outcome": "refused",
+     "snippet": "H.activate(prereg_path='util/ad-hoc/2026-12-01_lmu_equities_harness.py', prereg_sha256='0' * 64)",
+     "stderr_tail": [],
+     "stdout_tail": [
+      "REFUSED: pre-registration util/ad-hoc/2026-12-01_lmu_equities_harness.py has sha256 3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1, not the 0000000000000000000000000000000000000000000000000000000000000000 this run was written against: refusing"
+     ]
+    },
+    {
+     "check": "numpy loaded at 2 BLAS threads, 1 asked for",
+     "expected": "refused",
+     "ok": true,
+     "outcome": "refused",
+     "snippet": "os.environ['OPENBLAS_NUM_THREADS'] = os.environ['OMP_NUM_THREADS'] = '2'\nimport numpy\nH.activate(blas_threads='1')",
+     "stderr_tail": [],
+     "stdout_tail": [
+      "REFUSED: numpy was imported before activate(), with 2 thread(s) in /opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so, not the 1 asked for; set OMP_NUM_THREADS/OPENBLAS_NUM_THREADS/MKL_NUM_THREADS/NUMEXPR_NUM_THREADS/VECLIB_MAXIMUM_THREADS before numpy loads"
+     ]
+    },
+    {
+     "check": "load_harness() before activate()",
+     "expected": "refused",
+     "ok": true,
+     "outcome": "refused",
+     "snippet": "H.load_harness()",
+     "stderr_tail": [],
+     "stdout_tail": [
+      "REFUSED: call activate() before load_harness()"
+     ]
+    },
+    {
+     "check": "a module only the primary checkout has, imported after activate()",
+     "expected": "refused",
+     "ok": true,
+     "outcome": "refused",
+     "snippet": "H.activate()\ntry:\n    importlib.import_module('juniper_recurrence_model.models')\nexcept ModuleNotFoundError as exc:\n    raise H.PinError(f'guard: {exc}') from exc",
+     "stderr_tail": [],
+     "stdout_tail": [
+      "REFUSED: guard: juniper_recurrence_model.models is not in the pinned model under /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/pins/model; it is not imported from anywhere else"
+     ]
+    },
+    {
+     "check": "a pre-registration whose sha256 matches",
+     "expected": "accepted",
+     "ok": true,
+     "outcome": "accepted",
+     "snippet": "rec = H.activate(prereg_path='util/ad-hoc/2026-12-01_lmu_equities_harness.py', prereg_sha256=H.sha256_file(H.REPO / 'util/ad-hoc/2026-12-01_lmu_equities_harness.py'))\nprint('prereg', rec['prereg'])",
+     "stderr_tail": [],
+     "stdout_tail": [
+      "prereg {'path': 'util/ad-hoc/2026-12-01_lmu_equities_harness.py', 'sha256': '3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1'}",
+      "ACCEPTED"
+     ]
+    }
+   ]
+  },
+  "smoke_parity": {
+   "cells": [
+    {
+     "dataset": "megacap5_2017-2024_lb64",
+     "exact": true,
+     "fast_path_exact": true,
+     "label": "carried configuration (c), the baseline: rff readout, ridge 1.0, 256 features, median gamma, d 16, theta auto",
+     "slow_path_exact": true
+    },
+    {
+     "dataset": "sector5_2015-2022_lb64",
+     "exact": true,
+     "fast_path_exact": true,
+     "label": "carried configuration (d), the linear readout: ridge gcv, d 16, theta auto",
+     "slow_path_exact": true
+    }
+   ],
+   "guard_ok": true,
+   "guard_primary_only_names": [
+    "juniper_recurrence_model.models"
+   ],
+   "passed": true,
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/infra/smoke_parity.json",
+   "run": {
+    "command": [
+     "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+     "-I",
+     "-B",
+     "util/ad-hoc/2026-12-03_lmu_reeval_setup_pins.py",
+     "--smoke"
+    ],
+    "returncode": 0,
+    "stderr_tail": [
+     "GCV: the intercept-only model (GCV 0.000168513) beats every grid point (best 0.000169136 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling",
+     "GCV: the intercept-only model (GCV 0.000137692) beats every grid point (best 0.000138947 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling",
+     "GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid",
+     "GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid",
+     "GCV: the intercept-only model (GCV 0.000168513) beats every grid point (best 0.000169136 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling",
+     "GCV: the intercept-only model (GCV 0.000137692) beats every grid point (best 0.000138947 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling",
+     "GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid",
+     "GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid"
+    ],
+    "stdout_tail": [
+     "EXACT megacap5_2017-2024_lb64    fast=True slow=True carried configuration (c), the baseline: rff readout, ridge 1.0, 256 features, median gamma, d 16, theta auto",
+     "EXACT sector5_2015-2022_lb64     fast=True slow=True carried configuration (d), the linear readout: ridge gcv, d 16, theta auto",
+     "guard: every primary-only name refused (['juniper_recurrence_model.models'])",
+     "smoke parity: PASS -> reports/2026-12-03_lmu-skill-reevaluation/infra/smoke_parity.json"
+    ]
+   },
+   "sha256": "3ff2eae0afc37acc2364b815949829ae5b631060d307d4f931f228fdeab35810"
+  }
+ },
+ "thread_env_in_smoke": {
+  "GOTO_NUM_THREADS": null,
+  "MKL_NUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "VECLIB_MAXIMUM_THREADS": "1"
+ },
+ "what": "Setup of the LMU skill-study reevaluation arc's pinned environment (plan Parts 4.3 and 4.4): pinned model, verified app, verified archive extraction, rehomed registries, smoke parity."
+}

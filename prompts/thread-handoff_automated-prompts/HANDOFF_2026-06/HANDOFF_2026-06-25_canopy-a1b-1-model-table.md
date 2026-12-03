@@ -106,7 +106,7 @@ After A1b-1: model selection happens on the dedicated surface; the sidebar is a 
 
 ### A1b-2 — reactive reverse gate + degenerate states (NEXT slice)
 
-The bidirectional gate made reactive (§5.3): selecting a **dataset** live-greys the incompatible
+The bidirectional gate made reactive (§5.3): selecting a **dataset** live-grays the incompatible
 **models** in the table (pre-filtered on open) and annotates the sidebar summary ("3-D models only");
 degenerate states (§5.8: empty compatible-set message + recovery); an optional search box
 (label + family + category + tags, §5.2).

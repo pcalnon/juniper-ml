@@ -8,8 +8,10 @@ remaining blast-radius edges that were still untested on main:
   stream has an equivalent handler-level pin; the worker channel did not.
 * ``worker_stream_module.validate_worker_registration`` shape edges (non-string / pattern-invalid ``worker_id``, non-dict
   ``capabilities``, missing ``worker_id``) — only the missing-``capabilities`` handler arm was covered.
-* Heartbeat while the worker is still busy must NOT call dispatch (the idle guard at
-  ``reg.idle``) — otherwise a mid-task heartbeat double-assigns and corrupts ``active_task_id``.
+* Heartbeat while the worker is still busy must NOT dispatch a second task. The idle guard at
+  ``reg.idle`` skips the dispatch, and ``get_next_assignment`` also refuses a worker the registry has busy
+  (ruling 53), so the test pins the outcome (one ``task_assign``), which either keeps; with neither, a
+  mid-task heartbeat double-assigns.
 * Clean disconnect of a busy worker must requeue its sole in-flight task (the stale-heartbeat
   sweep already did; the stream ``finally`` did not).
 * Mid-result transport abort (expected-binary-got-text / oversize) must free the worker so the

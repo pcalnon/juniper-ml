@@ -1,0 +1,1525 @@
+{
+ "provenance": {
+  "script": "util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py",
+  "script_sha256": "9d32a0d52c3e6b81ba615cf93e94ffe5084a867e15fb07e62a15edbaf58ba699",
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+   "version": "v1.0"
+  },
+  "activate": {
+   "pinned_env": {
+    "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+    "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+    "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+    "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
+    "manifest_built_utc": "2026-12-03T13:14:52Z"
+   },
+   "activated_utc": "2026-12-03T17:36:40Z",
+   "pins_verified": {
+    "model": {
+     "distribution": "juniper-recurrence-model",
+     "version": "0.6.0",
+     "module_version": "0.6.0",
+     "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+     "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+     "pin_root": "tmp/reeval/pins/model",
+     "files_verified": 9,
+     "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py"
+    },
+    "app": {
+     "distribution": "juniper-recurrence",
+     "version": "0.8.1",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 23,
+     "identical_to_wheel": true,
+     "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+    },
+    "model_core": {
+     "distribution": "juniper-model-core",
+     "version": "0.3.2",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 18
+    },
+    "data_client": {
+     "distribution": "juniper-data-client",
+     "version": "0.6.0",
+     "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+     "files_verified": 5,
+     "validate_npz_contract": "juniper_data_client/contract.py"
+    },
+    "harness": {
+     "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+     "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+    }
+   },
+   "modules_loaded": {
+    "juniper_recurrence_model": [
+     "juniper_recurrence_model",
+     "juniper_recurrence_model._readout_mlp",
+     "juniper_recurrence_model._version",
+     "juniper_recurrence_model.data",
+     "juniper_recurrence_model.model",
+     "juniper_recurrence_model.readouts",
+     "juniper_recurrence_model.units",
+     "juniper_recurrence_model.units.lmu_varstep"
+    ],
+    "juniper_recurrence": [
+     "juniper_recurrence",
+     "juniper_recurrence._folds",
+     "juniper_recurrence._readout",
+     "juniper_recurrence._version",
+     "juniper_recurrence.schemas"
+    ],
+    "juniper_model_core": [
+     "juniper_model_core",
+     "juniper_model_core._metrics",
+     "juniper_model_core._version",
+     "juniper_model_core.crossval",
+     "juniper_model_core.crossval.executor",
+     "juniper_model_core.crossval.metrics",
+     "juniper_model_core.crossval.splits",
+     "juniper_model_core.events",
+     "juniper_model_core.interfaces",
+     "juniper_model_core.lifecycle",
+     "juniper_model_core.serialization",
+     "juniper_model_core.topology",
+     "juniper_model_core.validation"
+    ],
+    "juniper_data_client": [
+     "juniper_data_client",
+     "juniper_data_client.client",
+     "juniper_data_client.constants",
+     "juniper_data_client.contract",
+     "juniper_data_client.exceptions"
+    ]
+   },
+   "interpreter": {
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "python": "3.14.7",
+    "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+    "gil_enabled": true,
+    "flags": {
+     "isolated": 0,
+     "dont_write_bytecode": 1,
+     "ignore_environment": 0,
+     "no_user_site": 0
+    },
+    "sys_dont_write_bytecode": true
+   },
+   "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.17.1",
+    "scipy_imported": false,
+    "pyyaml": "6.0.3"
+   },
+   "blas": {
+    "requested_threads": "1",
+    "numpy_imported_before_activate": false,
+    "numpy_build": {
+     "blas": {
+      "name": "blas",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     },
+     "lapack": {
+      "name": "lapack",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     }
+    },
+    "runtime": [
+     {
+      "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+      "symbol_prefix": "openblas_",
+      "num_threads": 1,
+      "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+      "corename": "Zen",
+      "parallel": 1
+     }
+    ]
+   },
+   "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "GOTO_NUM_THREADS": null,
+    "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "host": {
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "logical_cpus": 16
+   },
+   "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+   }
+  },
+  "written_utc": "2026-12-03T17:36:51Z",
+  "calendar": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/ld/nyse_closures_2014_2026.json",
+   "sha256": "5bcd25f4369c69293d737bf7d419238d94f92858b49db4f63f5207556943069a"
+  },
+  "generator_files_sha256": {
+   "generators/equities/generator.py": "945913fdf2cf6e4aa3e9dc71e02bd41a14e9d4f6dfe922c171619128d63de7cd",
+   "generators/equities/defaults.py": "cc7cbc101433872b9d9572677a1af7c45a00a4ba9652c012683b0d8cc26fea51",
+   "generators/equities_seq/generator.py": "190a23ff524bcb2b5b833a036ecabaf06197c898834859b74c8960b30da08745",
+   "generators/_sequence.py": "c8fbb00e0b6cd349ef20d938a48e9eef12210008656e510730c2b73929d237b3",
+   "generators/equities/sp500_constituents.csv": "671c126668d94a755f8f1d9ed5f69c870c2894dbc1833bc104e19a8a7895d17b"
+  },
+  "archive_sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403",
+  "archive_members_verified": 104,
+  "metas_manifest_sha256": "1b42536117e5556e8f934f5cee7889d3595b6c6e685bb34cf933d7097f36bd0e"
+ },
+ "check": "LD2",
+ "results": {
+  "aapl_2015-2022_lb128": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2015-2022_lb16": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2015-2022_lb256": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2015-2022_lb32": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2015-2022_lb64": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2015-2022_lb8": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2017-2024_lb128": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2017-2024_lb16": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2017-2024_lb256": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2017-2024_lb32": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2017-2024_lb64": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "aapl_2017-2024_lb8": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "c1_2015-2022_lb32": {
+   "HD": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "KO": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NEE": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "ORCL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "UNH": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "c1_2015-2022_lb64": {
+   "HD": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "KO": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NEE": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "ORCL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "UNH": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "c2_2015-2022_lb32": {
+   "CSCO": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "HON": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MRK": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PEP": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "WMT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "c2_2015-2022_lb64": {
+   "CSCO": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "HON": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MRK": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PEP": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "WMT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2015-2022_lb128": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 279,
+    "mcap_le0": 279,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 279,
+    "zero_runs": [
+     [
+      "2015-01-02",
+      "2016-02-10",
+      279
+     ]
+    ],
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2015-2022_lb16": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 279,
+    "mcap_le0": 279,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 279,
+    "zero_runs": [
+     [
+      "2015-01-02",
+      "2016-02-10",
+      279
+     ]
+    ],
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2015-2022_lb256": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 279,
+    "mcap_le0": 279,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 279,
+    "zero_runs": [
+     [
+      "2015-01-02",
+      "2016-02-10",
+      279
+     ]
+    ],
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2015-2022_lb32": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 279,
+    "mcap_le0": 279,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 279,
+    "zero_runs": [
+     [
+      "2015-01-02",
+      "2016-02-10",
+      279
+     ]
+    ],
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2015-2022_lb64": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 279,
+    "mcap_le0": 279,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 279,
+    "zero_runs": [
+     [
+      "2015-01-02",
+      "2016-02-10",
+      279
+     ]
+    ],
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2015-2022_lb8": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 279,
+    "mcap_le0": 279,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 279,
+    "zero_runs": [
+     [
+      "2015-01-02",
+      "2016-02-10",
+      279
+     ]
+    ],
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2017-2024_lb128": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2017-2024_lb16": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2017-2024_lb256": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2017-2024_lb32": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2017-2024_lb64": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2017-2024_lb8": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2019-2026_lb32": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "megacap5_2019-2026_lb64": {
+   "AAPL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "AMZN": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "GOOGL": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "MSFT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "NVDA": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2015-2022_lb128": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2015-2022_lb16": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2015-2022_lb256": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2015-2022_lb32": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2015-2022_lb64": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2015-2022_lb8": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2017-2024_lb128": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2017-2024_lb16": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2017-2024_lb256": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2017-2024_lb32": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2017-2024_lb64": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2017-2024_lb8": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2019-2026_lb32": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  },
+  "sector5_2019-2026_lb64": {
+   "CAT": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JNJ": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "JPM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "PG": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   },
+   "XOM": {
+    "shares_le0": 0,
+    "mcap_le0": 0,
+    "placeholder_lt_1e5": 0,
+    "dsr0_no_filing": 0,
+    "stale_runs": []
+   }
+  }
+ }
+}

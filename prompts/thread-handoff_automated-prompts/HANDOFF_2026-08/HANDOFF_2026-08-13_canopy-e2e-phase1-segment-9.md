@@ -102,7 +102,7 @@ its tools are absent, use the drivers.
   Dash callbacks — 0 browser requests is EXPECTED, never score it a failure.** Prove them on the canopy
   server log (read by byte offset; the log is >100 MB) plus the browser's `_dash-update-component`.
 - **`dcc.Dropdown` renders as a Dash 3.x Radix select** — a `<button aria-haspopup="listbox">` with
-  options portalled to body as `[role=option]`, NOT react-select (`.Select-control` does not exist).
+  options portaled to body as `[role=option]`, NOT react-select (`.Select-control` does not exist).
   Match option names **exactly** or "Adam" also matches AdamW/NAdam/RAdam/Adamax. A global
   `[role=option]` query also picks up other open dropdowns' options.
 - **Presence of a component id in a `_dash-update-component` body proves nothing** — every fire of a
@@ -179,7 +179,7 @@ Getting it there took two non-obvious passes, both worth knowing:
    `required_signatures` (see the signing note below), not a gate and not a review.
 
 **⚠ THE LIVE CANOPY LEG PREDATES THIS FIX.** It started **Mon Aug 10 20:22:32**, so the running
-dashboard on 8051 still has the old `step`/default-substitution behaviour. Re-driving W3 against it will
+dashboard on 8051 still has the old `step`/default-substitution behavior. Re-driving W3 against it will
 reproduce F-CANOPY-017 exactly as recorded — that is stale code, not a regression. **Restart the canopy
 leg before treating any W3 re-run as evidence about current main.** Same class as the cascor leg above;
 `ps -o lstart` vs `git log` applies to every leg, not just cascor.

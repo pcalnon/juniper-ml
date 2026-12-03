@@ -31,7 +31,7 @@ rows a demo leg; item 26's second step waits on the owner's ruling (O17).
 - **The ledger's Phase 13** (`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`, 2026-10-19) does
   item 26's first step: every one of the 20 open findings checked against canopy's `docs/USER_MANUAL.md` at canopy
   `main` `571743db` (2026-10-17, the head after the v0.9.0 release), under §6.3 of
-  `notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md` (P1 = "breaks a documented behaviour")
+  `notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md` (P1 = "breaks a documented behavior")
   and the ledger's own precedents (F-CANOPY-056, F-CANOPY-057, F-CANOPY-064).
   - **Five re-ratings, P2 to P1**, each with a dated RE-RATED blockquote in its entry: F-CANOPY-012 (Patch Weights
     lists `output_weights`, entered as separated floats), F-CANOPY-013 (workflow step 6, confirm the edit from the
@@ -94,7 +94,7 @@ rows a demo leg; item 26's second step waits on the owner's ruling (O17).
    construction, so the evictions are the score. **T-apply needs its own design** (Phase 12, Instruments).
 4. **Item 26's second step**, once the owner rules (O17): every open finding not yet rated against canopy's
    `CHANGELOG.md` and the design plans for a promise, or, if the ruling counts it, a description of an internal
-   mechanism, of the behaviour it breaks. Of the findings Phase 11 named, F-CANOPY-065's rating is the one the ruling
+   mechanism, of the behavior it breaks. Of the findings Phase 11 named, F-CANOPY-065's rating is the one the ruling
    moves (every site that recorded F-CANOPY-057's stream as shipped is corrected or points at the correction); leads
    from round 1:
    `CHANGELOG.md:1436-1437` (`[0.8.0]`) for F-CANOPY-060 and `:2909` (`[0.6.0]`) for F-CANOPY-051 (ledger Phase 13,

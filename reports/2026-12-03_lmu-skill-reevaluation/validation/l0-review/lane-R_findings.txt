@@ -1,0 +1,213 @@
+L0 RESULT REVIEW -- LANE R (plan Part 5, review lane 2: re-probe every locator; re-run N1 to N8 from a clean shell)
+Lane L0R-R, worktree snug-conjuring-meteor, 2026-12-03 (UTC). Pre-registration v1.0 sha256 8f1612320afb... verified by
+activate() in every run. Scripts and outputs: tmp/reeval-l0-review/lane-R/ (scripts/, out/, scratch/, logs/). Fixes: fixes.json.
+
+WHAT WAS RE-DERIVED (all from a clean shell: env -i with PATH, lane-local HOME and TMPDIR, LANG, PYTHONDONTWRITEBYTECODE;
+pinned interpreter -I -B; activate() first; 1 OpenBLAS thread; at most 4 workers; outputs redirected into the lane by
+scripts/run_line.py, which runs the COMMITTED scripts byte for byte: checks 375805ba..., N8 63eb05ff..., hashes asserted)
+
+1. Locators. 240 of 240 structured locators in ledger.json MATCH (123 code: 117 pin, 5 app, 1 repo; 47 design; 53 paper;
+   14 K0; 3 HiPPO): every file's sha256 equals pins_manifest.json or the ledger's recorded input, every quote is at its
+   stated line exactly (scripts/b01_locators.py -> out/b01_locators.json). The paper text equals a fresh pdftotext -layout
+   extraction and all 53 paper quotes are on their stated pages (b02). K0's lmu.py and capacity.ipynb, fetched
+   independently at 16ff3d40 (the paper branch head), equal the line's copies byte for byte. 112 prose line references
+   (58 ledger, 19 note, 35 issue texts): every one holds the content claimed once read in its intended file; 11 are bare
+   references placed after another file's name (R-11) (b03).
+2. N1 to N7. N1, N2, N5, N6, N3-contraction, N3, N4 re-run in full: BIT-IDENTICAL to the committed outputs (every value
+   0 differences across 38,049 compared leaves; c01). n7-scan identical (cells, datasets, 276 points). N7 grading re-run for every cell at d != 16
+   (456 cells) and for every d 16 DEFECT cell plus every d 16 cell within 3x of the gate (98): all 554 identical to
+   cell_grades.json in every field (c03); n7_operating_points.json's datasets, all 388 z entries and 546 table rows
+   identical (c05). NOT re-run: the other 450 d 16 cells (all with worst ratio below 3.3e-7), for the CPU cap.
+   Every number in checks_summary.md, the note's section 6 and the issue texts checked against these outputs (c04):
+   correct except R-5, R-6, R-7, R-8, R-15.
+   Independent second paths (f01, different algorithms): N1 from equation (2) as integers; N3's reference by mpmath
+   eigendecomposition at 100 digits (not expm) reproduces the line's graded error EXACTLY at 9 points (d 16 to 32, grid
+   and study worsts); N5 through the public rollout_batch; the four decisive d 16 boundary cells re-graded with the
+   model's public rollout_batch against an extended-precision (longdouble) roll-out with this lane's matrices: worst
+   columns identical and ratios to 7-8 digits (1.02360e-6 and 1.03131e-6 DEFECT, 9.31828e-7 ADEQUATE, 0.0673211 DEFECT).
+   Gates: applied as PR-6.3 states in N1, N3, N4, N5, N7 and G1; every tolerance in the code paths comes from the
+   reference, the input or a pre-fixed constant, never from the model's error. Two gate notes: R-10 (N2), R-13 (N6).
+3. N8. Stratified sample of 65 of the 674 records (all 19 (file, block, d) strata; d 16 34, d 24 15, d 32 16; every d 16
+   DEFECT grid; forced: F.2's four AAPL d 32 cells, both clamp d 32 blow-up cells, the S4/S1 d 32 changed cells, the
+   theta 5 / 10 blow-up cells, the second path's multi-theta RFF cell, both rawvol records; rest drawn with seed
+   20261203; plan from this lane's own n7-scan: e03). FIRST reproduction: 65 of 65 reproduce the STORED fold r2 bit
+   for bit (hex) through the eigen route, every stored result key but seconds. THEN recomputation: 65 of 65 equal the
+   line's recomputed cv_r2, fold r2, pooled R2, dm_t (3 lags) and A.6 flags EXACTLY (e04). PR-6.5 re-applied by an
+   evaluator written from PR-6.5 / PR-3.9 and the study's text, over all 674 records (e02): same 42 changed cells (23 by
+   (c), 19 blow-up), 0 A.6 flips (skill recomputed from pooled R2 and dm_t: 21 skill cells both ways), 0 zero crossings
+   of cv_r2 / pooled R2 / 12-dataset means, 13 of 69 means changed (the same 13), every trend's argmax unchanged, no
+   stated consecutive-d sign change, F.2's dm_t statement unchanged (+2.81), E.2's clamp-trio range CHANGED (worst row
+   d 32, -316.7), E.2's every-d count CHANGED (9 of 10; 13 of the 20 rows: R-14). F.2's AAPL d 32 statement: NOT changed
+   by PR-6.5's text (R-1).
+4. G1 counts re-derived from cell_grades.json's stored values and PR-6.3's rule (never from the stored grade): 1,004 cells
+   (4,960 records), FAITHFUL 372 (960), ADEQUATE 495 (3,326), DEFECT 137 (674) = every d 24 and d 32 cell (48; normwise
+   2.1e-4 to 0.16) + 89 at d 16 (per column only; normwise median 6.4e-9, max 9.6e-9); 0 mismatches with the stored
+   grades (d01). The 1e-6 boundary is certified: the order-A/order-B reference uncertainty at every boundary cell's
+   worst column is about 1e-12 of the spread, 5+ orders below the distance to the gate (d02), and the independent
+   extended-precision path agrees (f01).
+CPU: 1.37 CPU-hours (per-task sums of single-threaded workers plus a worker-start estimate; budget stated before running:
+BUDGET.txt).
+
+FINDINGS
+
+ID: R-1
+SEVERITY: MINOR
+LOCATION: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md lines 29-30, 158-160,
+  205-206; reports/2026-12-03_lmu-skill-reevaluation/l0/checks_summary.md line 96; ledger (J2: ledger.md lines 370,
+  388, from util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py); util/ad-hoc/2026-12-03_lmu_reeval_l0_n8_recompute.py line
+  466; tmp/reeval/l0p/ISSUES_TO_FILE.md line 115.
+DEFECT: F.2's "At d 32 AAPL drops to -0.0108 (2 of 4 datasets > 0)" is reported as changed under PR-6.5. PR-6.5 (b)
+  changes a stated comparison only when it "changes its count or direction", and (c)'s margin and zero-crossing clauses
+  name a cell's cv_r2 and 12-dataset means. Here the count is unchanged (2 of 4) and so is the direction (a drop from
+  d 3's +0.0499; still below both pools, +0.107 and +0.113). The line's evaluate code marks it changed by applying (c)'s
+  margin to the 4-dataset AAPL mean (n8 script line 466), a test neither PR-6.5 nor DECISION_RULES.md states. By
+  PR-6.5's text two stated comparisons change (E.2's clamp-trio range; E.2's every-d count), not three. The note's
+  section 5 also says "F.2's AAPL d 32 mean -0.0108 to +0.0019, ... no sign change". No verdict or grade moves (J2 stays
+  HIGH on E.2 and the 13 means).
+EVIDENCE: scripts/e02_pr65.py output: "F.2 AAPL d 32: mean -0.0108 -> +0.0019 (n 4); count > 0: 2 -> 2; d 3 AAPL mean
+  +0.0499 (the drop from d 3 holds: True)"; the value crosses 0 through one cell's rule-(c) change
+  (g03_volatility_control_trends line 209, aapl_2017-2024_lb64: -0.0565 -> -0.0046).
+FIX: report the sign change as a value change beside the rule: "two stated comparisons (three under this line's
+  reading)", "no cv_r2, pooled R2 or 12-dataset mean crosses 0 (F.2's 4-dataset AAPL mean does)"; or declare the
+  4-dataset-mean reading as the line's operationalisation (and post hoc if decided after N8 ran). fixes.json R-1.
+
+ID: R-2
+SEVERITY: MINOR
+LOCATION: tmp/reeval/l0p/ISSUES_TO_FILE.md lines 241-243 (item 5, point 1).
+DEFECT: "the roll-out crosses 1e-6 at d 19 (N4) ... The current route's practical range is d <= 19, or d <= 12 where a
+  near-constant input's columns must stay within 1e-6 of their spread (N4). Suggested: ... or refuse d >= 20". N4 grades
+  d 19 DEFECT normwise (1.08e-6), so the range is d <= 18; per column N4 grades d 8 DEFECT (1.44e-6, constant channel,
+  interior-zero-gap pattern) while d 12 is 8.05e-7, so "d <= 12" holds only on gaps without interior zeros, which the
+  text does not say; "refuse d >= 20" admits d 19.
+EVIDENCE: out/n4_rollout.json (bit-identical to the committed one): per_d d 19 normwise 1.08e-6 DEFECT; d 8 per column
+  1.44e-6 (theta 21, zero_interior), 2.8e-7 without that pattern; d 12 8.05e-7.
+FIX: fixes.json R-2.
+
+ID: R-3
+SEVERITY: MINOR
+LOCATION: tmp/reeval/l0p/ISSUES_TO_FILE.md item 1, "Suggested fix" ("a guard that refuses d >= 20 on the eigen route is
+  the minimal change.").
+DEFECT: by the line's own checks a d >= 20 guard leaves d 19 (N4 normwise DEFECT, 1.08e-6) and the 89 d 16 cells that G1
+  grades DEFECT per column.
+EVIDENCE: out/n4_rollout.json; cell_grades.json (d01).
+FIX: fixes.json R-3 (d >= 19, and say it leaves the d 16 per-column DEFECTs).
+
+ID: R-4
+SEVERITY: MINOR
+LOCATION: the note, line 7 (Specification).
+DEFECT: cites the plan v0.6 with sha256 20ccc9d6ef5d..., which matches no version: the plan on disk (= commit 550682345)
+  is b6e5b82e013d...; ledger.json's inputs.cited_documents records b6e5b82e...; the two earlier committed versions hash
+  to 7a63ae7521b1... and e0fc5d653c06....
+EVIDENCE: sha256sum of the file and of git show 2feca0478 / 9f02381e5 (scratch/plan_*.md).
+FIX: fixes.json R-4.
+
+ID: R-5
+SEVERITY: MINOR
+LOCATION: the note line 180; checks_summary.md line 70; ledger P6 result (ledger.md line 190, from the ledger script line
+  283); ISSUES_TO_FILE.md line 96.
+DEFECT: "2.7e-6 at d 20" is one case (theta*omega 2, theta' = theta); the worst at d 20 is 4.45e-6 (theta*omega 8,
+  theta' = theta). "18% to 87% at d 28 to 32" is the theta' = theta range, whose top is 88.2% (theta*omega 4, d 32); the
+  full ranges are 0.74% to 24.6% at d 28 and 1.6% to 88.2% at d 32. Grades unchanged.
+EVIDENCE: scripts/c02_n6_rule.py and the per-case table (out/n6 bit-identical).
+FIX: fixes.json R-5 (checks_summary.md likewise, through tmp/reeval/l0n/checks_summary_body.md line 41).
+
+ID: R-6
+SEVERITY: MINOR
+LOCATION: checks_summary.md line 60; ISSUES_TO_FILE.md lines 91 and 365.
+DEFECT: "rollout differs from rollout_batch by 7.6e-9 at d 16 and 0.19 at d 32": both are the theta 44, irregular-gap
+  case; over N4's cases the difference reaches 3.8e-8 at d 16 and 1.06 at d 32 (theta 365, unit gaps).
+EVIDENCE: out/n4_rollout.json rows[].patterns[].rollout_consistency (c04).
+FIX: fixes.json R-6 (checks_summary.md likewise).
+
+ID: R-7
+SEVERITY: MINOR
+LOCATION: checks_summary.md line 59 ("N7's float64 procedure reproduces the exact per-column grading to four digits").
+DEFECT: on N4's 425 graded cases the procedure gives the exact grade every time, but its worst ratio differs from the
+  exact one by up to 0.71% where the ratio exceeds 1e-7 (5.8% above 1e-8, 100% near 1e-15): two digits, not four.
+  No cell grade is affected (the nearest d 16 cell is 2.4% from the gate).
+EVIDENCE: c04 output ("cases with exact worst ratio > 1e-7: 239, max rel diff 0.00708"; "grade agreement: 425 of 425").
+FIX: "reproduces the exact per-column grade in all 425 cases, its worst ratio within 0.7% wherever the ratio exceeds 1e-7".
+
+ID: R-8
+SEVERITY: MINOR
+LOCATION: the note lines 194-195; ISSUES_TO_FILE.md line 107 (item 1: "at theta below the window span") and line 157 (item
+  2: "at theta below the window span or on fold 0's training rows"); checks_summary.md G1 paragraph.
+DEFECT: of the 89 d 16 DEFECT cells, 87 have their worst column at theta below the dataset's median window span; two are at
+  the data-driven theta (equal to the span), one on fold 0 and one, aapl_2015-2022_lb256 (cost_basis order 7, fold 1's
+  training rows, 1.28e-6), on neither. The note's and item 2's disjunction fails for one cell, item 1's statement for two.
+EVIDENCE: scripts/c04_claims.py ("below span 87; fold 0 54; neither 1: aapl_2015-2022_lb256 ... fold1_train theta_eff 370
+  span 370").
+FIX: fixes.json R-8.
+
+ID: R-9
+SEVERITY: MINOR
+LOCATION: the note lines 210-211 and 325; ISSUES_TO_FILE.md item 1 (lines 118-120) and item 2 (lines 158-160);
+  checks_summary.md lines 103-104.
+DEFECT: the nine changed d 16 12-dataset means are described through the one that improves (E.1's null_abstain, theta 5:
+  -3.3e11 to -0.42). The other eight are blow-up-dominated means that GROW under the reference memory: S1's theta 5 row
+  -3.3e11 to -1.1e27, std_guard theta 5 -1.2e11 to -1.1e27, the theta 10 rows -4.2e11 / -4.4e11 to -4.0e13, the three
+  multi-theta rows -1.1e12..-6.1e12 to -4.1e23..-4.6e24, clamp-features -63.6 to -96.9. The correct memory does not remove
+  the C.3 blow-ups at theta 5 and 10; for most rows it enlarges them. Items 2 and 3 go to R1 and R2, whose readers would
+  infer the opposite.
+EVIDENCE: scripts/e02_pr65.py (the 13 changed means, identical to n8_recompute.json's changed_group_means).
+FIX: fixes.json R-9 (checks_summary.md likewise).
+
+ID: R-10
+SEVERITY: MINOR
+LOCATION: the note lines 135-138 (P3) and the question it flags in section 13.
+DEFECT: L0-N's post hoc reading of decode_weights(0.0) ("at most 2.3e-14 per weight") is called "within PR-6.3's float
+  tolerance". PR-6.3's float alternative is "a per-coefficient relative error of at most 1e-12", the theta' = 0 decoder
+  "checked at every order 0 to d". Per COEFFICIENT the model's theta' = 0 transfer function fails: orders 1 to d-1 are
+  non-zero (up to 2.6e-19; target exactly 0) from d 5, and the order-d relative error passes 1e-12 at d 9 (289 at d 32,
+  4.1e21 at d 64). The post hoc quantity is not PR-6.3's gate; under PR-6.3's float alternative the leg fails too, so
+  P3's DEFECT, LOW stands by both readings (this answers the review question the note flags).
+EVIDENCE: scripts/c06_gates.py (1), from n2's posthoc fields (re-run bit for bit).
+FIX: fixes.json R-10.
+
+ID: R-11
+SEVERITY: NIT
+LOCATION: ledger rows P4, J7, J10 (ledger.md; the ledger script's row text); the note line 309; ISSUES_TO_FILE.md item 5
+  (points 2, 3, 4, 6 and "Checked and correct").
+DEFECT: 11 bare line references follow another file's name (model.py, data.py, _readout_mlp.py) but mean
+  units/lmu_varstep.py: read as the named file they point at unrelated code (model.py 132 is a readout-mask line, data.py
+  186-187 a return statement, model.py 94-95 a ValueError). All hold the claimed content in lmu_varstep.py.
+EVIDENCE: scripts/b03_prose_refs.py (ledger, note, issues).
+FIX: prefix units/lmu_varstep.py: fixes.json R-11.
+
+ID: R-12
+SEVERITY: NIT
+LOCATION: the note lines 305 and 313; the ledger's k0nb locators.
+DEFECT: notebook line numbers are 0-based indices while code locators are 1-based, unstated: capacity.ipynb cell 2's
+  1-based line 60 is "order=units,"; the quoted theta line is 1-based line 61.
+EVIDENCE: dl/k0nb/capacity.ipynb (independent fetch at 16ff3d40, sha256 equal to the line's copy).
+FIX: fixes.json R-12 (or state the convention once).
+
+ID: R-13
+SEVERITY: NIT
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py lines 1239-1246 (run_n6); checks_summary.md lines 23, 70.
+DEFECT: (i) PR-6.3's "the reference's error falls with d" fails at 31 consecutive pairs; 30 lie within 1.5x the sampling
+  floor and are exempt only by DECISION_RULES.md's pre-stated rule, which "(1 pair)" does not mention. (ii) The code
+  exempts on the smaller-d error (a > 1.5 floor) where the rule words it on the larger error; same outcome here.
+EVIDENCE: scripts/c02_n6_rule.py, scripts/c06_gates.py (2).
+FIX: "1 pair beyond 1.5x the sampling floor (31 rising pairs in all; 30 within 1.5x the floor, exempt by the decision
+  rules)"; align the code's test with the rule on any re-run.
+
+ID: R-14
+SEVERITY: NIT
+LOCATION: the note line 208; checks_summary.md line 101; ledger J2 result.
+DEFECT: the study's statement is "beat the pair on 14 of the 20 rows (theta 21 to 91 and every d)"; recomputed it is 13 of
+  20 (only d 32 flips; all ten theta rows unchanged); the line reports only "9 of 10 d rows".
+EVIDENCE: scripts/e02_pr65.py, E.2 table.
+FIX: fixes.json R-14.
+
+ID: R-15
+SEVERITY: NIT
+LOCATION: checks_summary.md lines 19 and 51 ("'Practical range ~4..64' fails at every d from 20 to 64"); ISSUES_TO_FILE.md
+  line 75 ("fails from d 20 to 64").
+DEFECT: N3 tested d 20 to 32, 48 and 64 only.
+EVIDENCE: out/n3_step_matrices.json result.grid and practical_range_4_64_defect_d.
+FIX: "at every tested d from 20 to 64 (20 to 32, 48 and 64)".
+
+COUNTS: BLOCKER 0, MAJOR 0, MINOR 10 (R-1 to R-10), NIT 5 (R-11 to R-15).
+VERDICT: yes-with-fixes. Every re-run number reproduces exactly; G1's counts and N8's conclusions stand, except R-1's
+reading. The fixes correct reporting, not results.

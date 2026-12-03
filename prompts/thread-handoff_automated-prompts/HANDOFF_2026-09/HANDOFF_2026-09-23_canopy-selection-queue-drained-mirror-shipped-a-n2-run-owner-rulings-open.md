@@ -41,12 +41,12 @@ Continue the canopy selection-reachability arc:
 1. **Owner rulings.** Ask them first; they were put to the owner at the end of this session.
    1. **X8 + A-N9.**
       - juniper-data declares `equities_seq` `task_type="classification"`; canopy labels it `regression`.
-        `TestX8TaskTypeDivergenceIsDeliberate` pins that relabelling leaves the LMU **zero** datasets.
+        `TestX8TaskTypeDivergenceIsDeliberate` pins that relabeling leaves the LMU **zero** datasets.
       - The divergence is still inert: `GeneratorInfo` (juniper-data `core/models.py`) carries no `task_type`.
       - Options: keep the recorded divergence; a dual-target vocabulary (a set of task types); or change juniper-data's
         declaration.
       - A-N9: no `ModelSpec` accepts `structured`, and seeding such a generator now fails
-        `test_every_seeded_dataset_has_a_compatible_model` rather than greying out. `arc_agi` stays unseeded.
+        `test_every_seeded_dataset_has_a_compatible_model` rather than graying out. `arc_agi` stays unseeded.
    2. **X11, or whether to fix it.**
       - After a failed mount read, `_hydrate_selection_handler` leaves the summary at its seed, and
         `_model_summary_text` renders "Active: CasCor" whenever `_selection_is_live` is `None`.
@@ -92,7 +92,7 @@ Continue the canopy selection-reachability arc:
 5. **Carry forward, unchanged:**
    - The peer `canopy` claims on Y2 waves 2/3 and X10 lapse 2026-09-29T00:00Z, on the predecessor's terms.
    - Item 19, a juniper-data release that contains #421, is the owner's call. v0.15.0 lacks it.
-   - Y7's dropdown half is still open: no `aria-disabled` on greyed options, and the design never specified a fix.
+   - Y7's dropdown half is still open: no `aria-disabled` on grayed options, and the design never specified a fix.
 
 ### Key context
 

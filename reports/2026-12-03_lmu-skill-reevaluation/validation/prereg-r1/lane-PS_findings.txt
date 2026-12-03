@@ -1,0 +1,571 @@
+LANE PS -- statistical and decision-theoretic soundness -- review round 1 of the Phase-1 pre-registration
+==========================================================================================================
+
+Reviewed: [F] tmp/reeval-prereg-r1/prereg_v0_1_frozen.md (424 lines; line numbers below are [F]'s).
+Context:  [P] notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (v0.5)
+          [S] notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md
+          [Q] prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-skill-reevaluation-design-landed-phase1-preregistration-next.md
+              (section "Owner rulings on Q6 and Q7", verbatim)
+          [H] util/ad-hoc/2026-12-01_lmu_equities_harness.py (read only)
+Lane evidence (this directory): ps_checks.py -> ps_checks_out.txt / ps_checks_out.json (seeded); ps_check_vol_sensitivity.py;
+          ps_make_fixes.py -> fixes.json (56 entries, 35 findings); prereg_v0_1_with_PS_fixes.md = [F] with every entry
+          applied by util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict (APPLIED 56, OVERLAP 0).
+No LD, L0 or L1 result and no study data were read; every input is a number already printed in [F], [P] or [S].
+
+RE-DERIVED AND FOUND CORRECT (no finding):
+- TOST: two one-sided 5% tests <=> the two-sided 90% interval inside (-m, +m) ([F] PR-3.3, line 210-211).
+- SESOI_U2 algebra: DeltaS2 = R2 (1+S^2)/(1-R2) solves to R2 = DeltaS2/(1+S^2+DeltaS2); [F]'s illustrative values
+  0.00044 / 0.0022 / 0.0089 / 0.025 reproduce exactly (ps_checks section B). Assumptions are unstated (PS-35).
+- Sheppard p = 1/2 + arcsin(rho)/pi and its inverse rho = sin(pi (p - 1/2)); Pearson-Spearman rho = 2 sin(pi rho_s/6)
+  for the bivariate normal: correct as identities (their use on fitted statistics is PS-20).
+- [F]'s own SESOI_U1 formula reproduces its table (0.0119 / 0.0024 / 0.00057 / 0.00019): the arithmetic is right;
+  the derivation is not (PS-1).
+- Holm across correlated horizons is valid (step-down Bonferroni controls FWER under any dependence); it is
+  conservative, and its power cost must sit in the floor that licenses absence claims (PS-8).
+- E4's presence against SESOI (not PES) is not circular, and E5's literature rule does not read the study's data:
+  neither verdict decides the other ([F] PR-2.4, PR-5.4). Their biases are PS-20 to PS-22.
+- PR-4.6's "a single development cell's A.6 flip decides nothing" is sound; [F] contradicts it elsewhere (PS-18, PS-24).
+
+COUNTS: BLOCKER 6, MAJOR 17, MINOR 12, NIT 0.
+Dependencies among fixes: PS-3, PS-8, PS-18, PS-22 cite PR-3.8, which PS-17 adds. PS-4, PS-5, PS-7, PS-22 use theta+
+and r0, which PS-2's first entry defines. PS-5's U3 margin uses PS-12's QLIKE form. Apply those together or not at all.
+
+
+PS-1
+SEVERITY: BLOCKER
+LOCATION: PR-2.1 (lines 148-153); PR-1.3 U1 row SESOI cell (line 90); U1 rationale (lines 107-109); illustrative
+          table and text (lines 125, 128-130)
+DEFECT: SESOI_U1,h = sin^2(pi c/(2 m_h)) overstates the break-even R2 about 10-fold, and [F] labels the overstatement
+  "a conservative SESOI", which has the direction backwards. Two errors compound:
+  (i) Under [F]'s own bivariate-normal model the gross profit of a long/short sign rule is EXACTLY rho m_h:
+      E[y | x] is linear for any elliptical pair, so E[sign(x) y] = rho E|y|. [F]'s approximation m_h (2p - 1) =
+      (2/pi) arcsin(rho) m_h is about 0.64 of it, and it overstates the break-even R2 by pi^2/4 = 2.47 at the same
+      cost. [F] calls this an approximation but never states its direction.
+  (ii) "the break-even assumes one change per block" charges c every block. A forecast whose signs are independent
+      across blocks changes position on half of them (expected cost c/2 per block), and a persistent forecast less
+      often. That is a further factor of 4 in R2.
+  Net: the frozen value is 9.8-9.9 times the break-even R2 of a non-persistent sign rule, at every h.
+  Why "conservative" is wrong: [F] never uses a SESOI to grant a positive claim; U1's threshold tests net P&L
+  directly. It uses a SESOI only where a LARGER value makes "measured, and nothing there" easier: REFUTED's margin m_u
+  and its condition F <= SESOI (PR-3.3), E4's "absent" (PR-2.4), and U5's "fit for purpose" (PR-1.3). That is the
+  confirmation bias toward "unpredictable" which [P] Part 12 names as a risk.
+  Concrete consequence at h 1:
+  - The frozen 0.0119 lies inside the one-ticker oracle's 80%-power range (0.006 to 0.025, [S] I.1). On the
+    five-ticker pools, whose oracle floors are 0.0013 to 0.006, a fitted floor below 0.0119 is plausible, and with it
+    U1's REFUTED and INCONCLUSIVE verdicts on returns become reachable.
+  - The corrected value is 0.0012. It lies below even the five-ticker oracle's range (0.0013 to 0.006), so U1 at h 1
+    is NOT MEASURABLE on every design the study ran.
+  - U1 and U2 cross between h 1 and h 2, not "near h 5".
+EVIDENCE: ps_checks section A.
+  - Monte Carlo, 4e6 draws: E[sign(x) y]/E|y| = 0.0997 (normal) and 0.0996 (t5, elliptical) at rho 0.10, against
+    [F]'s 2p - 1 = 0.0634.
+  - Ratio of [F]'s value to the exact value: 2.46 with one change per block, 9.83 to 9.87 with independent signs,
+    for every h in the grid.
+  - Trading simulation at h 1 with costs on every change (flip rate 0.500):
+    - at [F]'s SESOI (rho 0.109) the rule nets +10.58 bp per block (se 0.13): far above break-even;
+    - at rho = c/(2 m_1) = 0.0348 (R2 0.00121) it nets +0.06 bp (se 0.13): break-even.
+  - Crossing with U2: h 5.26 ([F]), 3.35 (exact, one change per block), 1.67 (exact, independent signs).
+  - Corrected table: 0.0012 / 0.00024 / 0.000058 / 0.000019 at h 1 / 5 / 21 / 63.
+FIX: fixes.json PS-1 #1 to #5:
+  - SESOI_U1,h = (c/(2 m_h))^2, with the exact derivation and its two assumptions stated (ellipticity; signs
+    independent across blocks), and the value named an upper bound on the break-even R2;
+  - the rationale corrected ("not conservative here");
+  - the table and the crossing sentence corrected.
+  (An optional risk floor for the Overtoad is PS-27.)
+
+PS-2
+SEVERITY: BLOCKER
+LOCATION: PR-3.1 (lines 197-198); PR-3.3 SUPPORTED (lines 207-208)
+DEFECT: Delta is measured on raw pooled R2, so a correction that only REMOVES VARIANCE from a cell without skill
+  (R2 -0.16 -> -0.01) gives a large positive Delta with a tight interval, and PR-3.3 calls it SUPPORTED "in the
+  direction that restores skill" although no skill is restored. This is the very error the study's central result
+  warns against ([S] C.1: improving cv_r2 to the constant predictor "is entirely the removal of variance. It is not
+  skill"; the same study shows the archetype: ridge 1.0 -> 1e5 took cv_r2 from -0.0948 to -0.0036). It hits the
+  shares [P] expects to be NOT MEASURABLE on returns wherever a correction lowers variance:
+  - DATA, on a cell whose defective column blows the readout up: mechanism 3's fold 2 r2 goes from -10.8 to about 0
+    ([S] C.3);
+  - MEMORY at d 32: the eigen route's 3.6% to 5.4% error enters the standardised columns as noise ([P] Part 3.3);
+  - any INPUT or ALIGNMENT level that tames a linear/gcv blow-up.
+  Because PR-3.3 checks SUPPORTED before NOT MEASURABLE, the rule returns SUPPORTED in each case.
+EVIDENCE: ps_checks section E. Two no-signal forecasts on t5 returns (1,265 dates) score R2 -0.138 (as run) and
+  -0.016 (corrected). Delta = +0.122, one-sided 95% lower bound +0.086 (stationary bootstrap, b 7, B 2,000), so
+  SUPPORTED holds for every m_u (m_u <= SESOI <= 0.0119). On theta+ = max(R2, 0): Delta+ = 0, 90% interval [0, 0].
+FIX: fixes.json PS-2 #1 and #2.
+  - #1 defines theta and takes every contrast on its skill part theta+ = max(theta, 0). For volatility,
+    theta = 1 - r0, with r0 the model's mean QLIKE over the per-ticker train-mean variance forecast's: the volatility
+    counterpart of R2 against the train mean.
+  - #2 rewrites SUPPORTED on theta+ and reports variance-only changes as VARIANCE ONLY.
+  - REFUTED's two one-sided tests then run on theta+ as well.
+
+PS-3
+SEVERITY: BLOCKER
+LOCATION: PR-3.3 SUPPORTED, second branch (lines 208-209); PR-4.6 (lines 266-267, "decisive")
+DEFECT: "or the correction changes an A.6 confirmation outcome ... of a carried or re-selected row" makes a share
+  SUPPORTED with no use case, target, direction, size or noise allowance.
+  (i) It contradicts Q6 ([Q], verbatim: skill is "meeting or exceeding use-case specific, metric value thresholds").
+      A.6 is the study's criterion, not U1's, U2's or U3's, so one flip makes all three shares SUPPORTED, against
+      PR-3.4's verdict per use case.
+  (ii) It ignores the target. PR-7.2 crosses the positive control (target |y|) in the same factorial, so an A.6 flip
+      on volatility SUPPORTS the return use cases' shares.
+  (iii) It ignores direction. A correction that DESTROYS the positive control's confirmation counts as "explaining
+      missing skill". That row is close to the boundary: its eight confirmation sets' dm_t start at +2.12 at lag 7,
+      and C1's and C2's fall to 1.65-1.72 at lag 15 ([S] F.1, G.2).
+  (iv) A flip can be pure noise. A.6 thresholds a statistic, and for a near-constant row dm_t tests only the direction
+      of a tiny deviation: row (a) "passes on 9 of 12 at R2 +0.0001" ([S] F.1).
+EVIDENCE: [S] F.1, G.2; [F] PR-3.4, PR-7.2; [Q].
+FIX: fixes.json PS-3 #1 and #2. A.6 and fit-for-purpose flips are reported beside the verdict and decide nothing by
+  themselves; PR-4.6's "decisive" becomes "reported beside it".
+
+PS-4
+SEVERITY: BLOCKER
+LOCATION: PR-7.2 (lines 380-381); PR-7.4 (line 386). Contradicts PR-4.7 (line 270).
+DEFECT: A factor's main effect is the plain mean of per-cell contrasts on raw pooled R2 over "the selected cells", and
+  PR-7.2 includes the anomaly cells among them.
+  (i) Contradiction. PR-4.7 reports anomalies "beside the share, not as it", yet the main effect IS the share
+      (PR-3.1, PR-7.5).
+  (ii) Scale. The C.3 anomaly cell (AAPL 2017-2024, look-back 64, theta 21, linear/gcv) holds a fold at r2 -3.9e13 and
+      one at -10.8 ([S] C.3). Any factor touching it gives a contrast of order 1e12 or more, which outweighs a mean
+      over about 160 cells by ten orders of magnitude.
+  (iii) Catastrophic factor levels. Even without the anomaly cells, some levels of PR-7.1's factors blow up under
+      linear/gcv:
+      - `logrel` is "catastrophic under linear/gcv" ([S] I.2a, H3);
+      - `current` takes raw inputs from -0.934 to -11.70 and `logrel` from -1.51 to -1,002 on volatility ([S] F.2).
+      The linear/gcv rows (row (d) and the positive control) therefore decide INPUT's and ALIGNMENT's main effects
+      alone.
+  The verdict becomes a property of one cell's blow-up, not of the cause.
+EVIDENCE: [S] C.3, D, F.2, I.2a; [F] PR-4.7, PR-7.2, PR-7.4.
+FIX: fixes.json PS-4 #1 and #2.
+  - #1: the anomaly cells are crossed but enter no main effect; PR-4.7 reports them.
+  - #2: contrasts are taken on theta+ (PS-2), which is bounded in [0, 1), so no cell can dominate.
+
+PS-5
+SEVERITY: BLOCKER
+LOCATION: PR-2.1 SESOI_U3 (lines 157-158); PR-3.1 (line 198); PR-3.2 (lines 203-205); PR-3.3; PR-7.3 (line 384)
+DEFECT: U3's share verdicts cannot be computed.
+  (i) No component supplies m_U3. PR-3.2 needs "the change T1.3 measures ... for an injected effect of size
+      SESOI_U3". But T1.3 ([P] Part 10) simulates GARCH series and scores the model against the oracle; it injects no
+      effect of a stated size. T1.2 injects mean signals into returns only.
+  (ii) F cannot be compared with SESOI_U3. PR-3.3 compares F (T1.2's 80%-power level, an injected return R2) with
+      SESOI_U3 = 0.02 (a QLIKE ratio): the units differ. And T1.2 has no volatility arm, so F is "unmeasured" for U3.
+      REFUTED and INCONCLUSIVE are then unreachable on the one target where the study has signal: a verdict that can
+      never be falsified.
+  (iii) The statistic is inconsistent. PR-3.1 measures U3 by the QLIKE ratio, but PR-7.3 makes pooled R2 the outcome
+      of every factorial cell, the volatility rows included. The study's volatility fits forecast |y|, which is not a
+      variance forecast, and no conversion is stated.
+  (iv) PR-2.1's "counterpart ... calibrated by T1.3, not mapped by formula" is not a rule, yet PR-0.1(c) says [F]
+      fixes the rule for every SESOI, and PR-0.2 does not defer this one.
+EVIDENCE: [P] Part 10, rows T1.2 and T1.3; [F] PR-0.1, PR-0.2, PR-2.1, PR-3.1 to 3.3, PR-7.3.
+FIX: fixes.json PS-5 #1 and #2.
+  - #1 states SESOI_U3 in Part 3's units: delta_3 q, where q is the stronger baseline's mean QLIKE over the
+    train-mean forecast's. Then m_U3 = delta_3 q, and F_U3 = 2.49 x the bootstrap standard error of Delta (80% power
+    at one-sided alpha 0.05). The |y| R2 is reported only.
+  - #2 makes PR-7.3's outcome theta+ by target family and never pools the two families.
+  - Related entries: PS-7 carries PR-3.2's U3 clause, PS-12 the QLIKE form, floor and |y| conversion, PS-2 #1 theta.
+
+PS-6
+SEVERITY: BLOCKER
+LOCATION: PR-4.2 LD1 (lines 233-237)
+DEFECT: The 5% tolerance on a step's factor misses 4 of the 6 known juniper-data#562 `market_cap` steps. LD1 would
+  list them, not rule them defects, so `market_cap` stays USABLE where it is split-unadjusted.
+  - Why the test misses them: `market_cap` = close x total_shares, so its factor on the step's session is the split
+    ratio times that session's price move. The implied moves are large: -5.6% (AAPL 2020-10-30), +5.1% (NVDA
+    2021-08-20), +10.4% (AMZN 2022-07-29) and +7.7% (GOOGL 2022-07-27).
+  - Effect on E0: DATA's LD-ruled level keeps the defect, so E0's share is understated.
+  - Effect on T1.2: [P] Part 10 draws the in-span direction "only over columns LD has not found defective", and that
+    direction in raw coordinates is the market-cap column's. It would be drawn over a defective column.
+EVIDENCE: ps_checks section I, from [P] Part 3.3's numbers.
+  - Every total_shares step lies 0.05% to 0.74% from its split ratio, so LD1 rules all six.
+  - market_cap: x3.754 (6.15% off), x4.219 (5.48%), x22.101 (10.5%) and x21.372 (6.86%) are listed only; NEE (0.93%)
+    and NVDA 2024 (2.38%) are ruled.
+FIX: fixes.json PS-6 #1. For `market_cap`, LD1 tests the factor of `market_cap / close` (the implied share count).
+
+PS-7
+SEVERITY: MAJOR
+LOCATION: PR-3.2 (lines 203-205)
+DEFECT: m_u and F are under-defined. The open choices can be made after the data, and some yield degenerate margins:
+  (i) mean or median over T1.2's repetitions, and a change measured from what (an injected 0?);
+  (ii) which signal structure: i.i.d., in-span linear, non-linear, the O3 arm or the raw-against-scale-free arm. The
+       one with the largest m_u makes REFUTED easiest;
+  (iii) no averaging rule: a factorial Delta averages over configurations, datasets and factor levels, while m_u and
+       F are "on the same configuration and dataset";
+  (iv) degenerate margins. When the fitted model barely responds to an injection of SESOI size, m_u is about 0 or
+       negative within Monte Carlo error. This is the expected case at h 1, where SESOI_U2,1 = 0.00044, while
+       [P] Part 1.2 reports a median out-of-sample R2 of 0.0137 at an injected 0.02 against 0.0008 at 0. With m_u
+       near 0, "point estimate at least m_u" is void, so SUPPORTED reduces to a one-sided significance test, and the
+       TOST band collapses.
+EVIDENCE: [F] PR-3.2; [P] Part 1.2 and Part 10 (T1.2).
+FIX: fixes.json PS-7 #1.
+  - m_u = mean theta+ at an injected SESOI minus mean theta+ at an injected 0, on the cell's as-run configuration and
+    dataset, for the in-span linear structure unless L5's pre-registration names another before any T1.2 result;
+  - m_u and F are averaged over the same cells, with the same weights, as Delta;
+  - if m_u's Monte Carlo 95% interval reaches 0, SESOI replaces m_u and F counts as above SESOI;
+  - F is measured under the test PR-2.4 names; U3's m_u and F come from PR-2.1.
+
+PS-8
+SEVERITY: MAJOR
+LOCATION: PR-2.4 (line 184); PR-1.3 U2 and U5 rows (lines 91, 94); PR-3.3 REFUTED (lines 210-211)
+DEFECT: "F (T1.2, 80% power)" never says whose power.
+  - What T1.2 measures: detection by the study's A.6 criterion, on one dataset, at the harness's lag ([P] Part 10).
+  - What the claims actually use: U2's absence claim uses U2's test (Holm over the claim's comparisons, so alpha/8 at
+    Holm's first step across the 8 horizons; replication on two of three sets; lag at least h). Part 3's REFUTED uses
+    a TOST on Delta.
+  - Consequence: a floor measured under the more powerful A.6 test understates the floor of the test actually
+    applied. Absence and REFUTED claims are then licensed where the applied test does not have 80% power at SESOI.
+EVIDENCE: [F] PR-1.3 (U2: Holm and replication), PR-2.4; [P] Part 10, T1.2 ("detected" by A.6).
+FIX: fixes.json PS-8 #1 adds a bullet to PR-2.4. F is measured under the decision rule it is read for:
+  - for E4's presence, the study's protocol (A.6, at PS-17's lags);
+  - for absence and REFUTED, the use case's own test, with its Holm level, replication rule and lag floor.
+
+PS-9
+SEVERITY: MAJOR
+LOCATION: PR-3.1 (lines 201-202)
+DEFECT: "mean block length at least max(h, 7)" leaves the actual length free. A longer block widens the intervals and
+  a shorter one narrows them, so the verdict can be chosen after the data. The floor itself is also anti-conservative:
+  (i) Volatility. 7 is the lag the study's own round 1 rated a BLOCKER for the volatility control ([S] J.1 B1).
+      Across [S] F.1's lags its significance fell from 20 of 20 datasets (lag 7) to 13 (lag 15) to 7 (lag 30). In
+      two-component autoregressions fitted to that loss differential (ACF(1) 0.68; ACF(20) 0.06 to 0.13), a
+      stationary bootstrap with mean block 7 captures only 0.13 to 0.46 of the long-run variance (Bartlett lag 7: 0.11
+      to 0.40). U3 and positive-control intervals are therefore 1.5 to 2.8 times too narrow.
+  (ii) Overlapping targets. For an h-overlapping target, a mean block of h captures 2/e = 0.73 of the long-run
+      variance. For h 21 and T 1,080, the percentile one-sided 95% bound gives false positives at 0.12 with b = h and
+      0.10 with b = 2h, against a nominal 0.05 (Monte Carlo standard error 0.013).
+EVIDENCE: ps_checks section D (analytic Politis-Romano weights; Monte Carlo, 300 reps x 400 resamples);
+  ps_check_vol_sensitivity.py (slow roots 0.93 to 0.99).
+FIX: fixes.json PS-9 #1. The block length is set by rule, never chosen:
+  - b = max(2h, 15, b_PW), where b_PW is the Politis-White automatic choice on the as-run per-date loss differential,
+    computed before any corrected cell is read;
+  - the interval used is the wider of those at b and at 2b;
+  - B = 10,000 where Holm's tail needs it.
+  For horizon claims, PS-10's non-overlapping t-test stays decisive, since the bootstrap remains oversized at
+  b = 2h with T 1,080.
+
+PS-10
+SEVERITY: MAJOR
+LOCATION: PR-1.2e (lines 79-80)
+DEFECT: The floor "Newey-West lags of at least h" is too low for Bartlett weights, and L2's D4 may choose any lag
+  "within this floor", so the floor itself licenses an oversized test.
+  - Asymptotics: for an h-overlapping, MA(h-1) target, the Bartlett estimator at lag h converges to
+    1 - (h^2 - 1)/(3h(h + 1)), about 2/3 of the long-run variance. That inflates t about 1.22-fold, so a nominal
+    one-sided 5% test has asymptotic size 0.087 to 0.089.
+  - At T 1,080 (simulated): size 0.089 at h 21 and 0.113 at h 63 (bandwidth ratio b = 0.06, where fixed-b effects
+    add to the bias).
+  - Doubling the lag is not enough at h 63: 0.102 at lag 2h.
+  - Non-overlapping samples with t critical values are exact: 0.046 (h 21), 0.052 (h 63).
+EVIDENCE: ps_checks section C (closed form; Monte Carlo, 4,000 reps per cell).
+FIX: fixes.json PS-10 #1. Overlapping targets use one of:
+  - non-overlapping samples at a fixed offset, with t critical values;
+  - Bartlett lags of at least 2h with fixed-b critical values;
+  - PR-3.1's bootstrap.
+
+PS-11
+SEVERITY: MAJOR
+LOCATION: PR-1.3 U1 row, metric and threshold cells (line 90); U1 rationale (lines 104-106)
+DEFECT: (i) Demeaning by the fold's TRAIN mean does not remove drift.
+      - A rule's mean P&L is cov(s, y) + s_bar (mu_eval - m_train). Any forecast whose deviations lean one way earns
+        the gap between the eval and train drifts: raw-level models under trend-driven covariate shift ([S] C.3
+        mechanism 2), or a recursive-mean predictor (T3.1).
+      - Even on stationary returns, that gap is a fold-level random term the test does not see. A constant long
+        position passes the one-sided 5% test 8.2% of the time (theory: the t statistic's sd is 1.21).
+      - C1 and C2 share 2015-2022, so the gap is common to both: both pass at once 4.4% of the time, against 0.7% for
+        independent sets. A.6's two-of-three replication does not protect.
+      - [F]'s claim that the drift is "neither credited nor charged" is false.
+  (ii) Left free, so choosable after the data:
+      - the offset of the non-overlapping h-blocks (h possible choices);
+      - per-ticker against per-date-book aggregation (with cross-sectional correlation about 0.44 the test needs a
+        per-date book);
+      - how Holm combines with "two of C1 to C3", which gives three p-values per horizon;
+      - "the horizons tried", which lets the Holm family shrink after the fact;
+      - "at one look-back", which doubles the chances.
+EVIDENCE: ps_checks section F (20,000 reps; with eval-mean demeaning the false-positive rate is 0.000).
+FIX: fixes.json PS-11 #1 to #3:
+  - demean by each eval block's own mean, so any constant position earns exactly 0;
+  - a fixed block offset, and an equal-weight book per date;
+  - per horizon, the p-value is the second smallest of the three sets' p-values, at a declared look-back;
+  - Holm runs over all eight horizons;
+  - the rationale is corrected.
+
+PS-12
+SEVERITY: MAJOR
+LOCATION: PR-1.3 U3 row, metric and threshold cells (line 92)
+DEFECT: U3's metric is under-specified in six ways, each able to decide the verdict:
+  (i) "the mean QLIKE ratio" reads as a mean of per-row ratios, whose denominators approach 0. [P] T1.3 already
+      forbids per-series ratios.
+  (ii) The loss form is unfixed. In the common form log f + v/f, the loss is about -6.7 at daily scales, and a ratio
+       of negative means reads the better model as the worse (model -6.7458 against baseline -6.7367: the model is
+       better, yet the ratio is 1.0013 > 1). Only Patton's normalised form (non-negative) keeps a ratio's direction,
+       and the difference between models is identical in both forms.
+  (iii) A zero proxy makes the normalised loss infinite. A flat close (y_1 = 0) does occur: [H]'s pooled_metrics masks
+        y != 0 for exactly this reason.
+  (iv) "floored at a stated positive minimum" never states the minimum, though it decides how a linear readout's
+       negative variance forecasts are punished.
+  (v) The study's volatility fits forecast |y|, which is not a variance forecast, and no conversion is stated.
+  (vi) U1 has Holm across horizons; U3 has no multiplicity control at all.
+EVIDENCE: ps_checks section G; [H] pooled_metrics (nz = y != 0).
+FIX: fixes.json PS-12 #1 and #2:
+  - Patton's normalised form;
+  - rows with a zero proxy dropped for every model alike and counted;
+  - every forecast floored at 1% of its fold's per-ticker train-mean proxy;
+  - an |y| forecast g converted to k g^2, with k from the train fold;
+  - the statistic is a ratio of means;
+  - Holm over the eight horizons.
+
+PS-13
+SEVERITY: MAJOR
+LOCATION: PR-3.3 and PR-3.4 (lines 207, 215)
+DEFECT: No multiplicity control across share verdicts.
+  - Part 3 judges E0, E1 and E3 (and their interactions) per use case, each SUPPORTED on a one-sided 5% bound.
+  - With m_u near 0 at h 1 (PS-7), SUPPORTED is in effect a nominal 5% test per cause.
+  - Across four to six causes and interactions, the chance of at least one false SUPPORTED under the null reaches
+    19% to 26% (1 - 0.95^4 to 1 - 0.95^6, independent case).
+  - U2 ("rigorously validated research claims") itself demands Holm across a claim's primary comparisons ([F] PR-1.3),
+    and the shares S reports are such claims.
+FIX: fixes.json PS-13 #1. One Holm family per use case over the shares Part 3 judges, each bound at Holm's level.
+
+PS-14
+SEVERITY: MAJOR
+LOCATION: PR-3.1 (lines 198-200); PR-4.6 (line 266); PR-6.6 (lines 368-369)
+DEFECT: One share can receive several Deltas, with no rule to combine them:
+  - PR-3.1 uses the factorial main effect where Part 7 covers the cells, and the paired change "elsewhere";
+  - PR-4.6 measures E0's share "on the cells LD recomputes": any configuration on any touched dataset, beyond the
+    factorial's rows;
+  - PR-6.6 takes E1's share "from N8's recomputations and the factorial's MEMORY factor".
+  Several Deltas give several verdicts, PR-3.7 then reports the "conflicts" side by side, and the verdict S states is
+  chosen after reading them.
+FIX: fixes.json PS-14 #1 and #2. Each share has one decisive Delta: the factorial's main effect where the factorial
+  crosses the cause, otherwise the carried rows' paired change. Every other recomputation is reported beside it.
+
+PS-15
+SEVERITY: MAJOR
+LOCATION: PR-7.2 (lines 381-383); PR-7.4 (line 387)
+DEFECT: (i) [F] does not say whether a cell where a factor is dropped enters its main effect as a zero contrast or not
+      at all. The two give different estimates (dilution against a conditional mean), and either can be picked after
+      the data.
+  (ii) The FAITHFUL criterion (1e-12) keeps MEMORY in every d 16 cell, where the eigen route's error is about 2e-9
+      ([P] Part 3.3). Those contrasts are about 0. Averaged with the d 32 cells (3.6% to 5.4% memory error), they
+      halve MEMORY's main effect by dilution alone, pushing E1 toward REFUTED or INCONCLUSIVE. [P] Gate G1 already
+      accepts ADEQUATE cells as sound.
+FIX: fixes.json PS-15 #1 and #2:
+  - MEMORY is dropped where the cell is ADEQUATE or better (N3 and N4 on the cell's inputs);
+  - means run over the cells in which the factor acts, with their count stated.
+
+PS-16
+SEVERITY: MAJOR
+LOCATION: PR-7.1 (line 375); PR-7.5; PR-4.7 (lines 271-274)
+DEFECT: Where LD rules a column EXCLUDED, DATA's "corrected" level drops it. But dropping any raw column does two other
+  things:
+  - it removes free directions, which is E6's mechanism ([S] I.2: "fewer inputs: less variance");
+  - it removes a large-scale raw input, which is E3's mechanism.
+  DATA's contrast therefore credits E6 and E3 effects to E0 (PR-7.5). The same confound reaches PR-4.7's "explained"
+  rules: under linear/gcv, dropping any raw column could lift the megacap5 raw-input volatility failures (R2 -2.20 and
+  -2.56) toward 0.
+FIX: fixes.json PS-16 #1 to #3:
+  - a placebo arm drops the USABLE column with the nearest level-to-spread ratio;
+  - DATA's contrast is the ruled arm minus the placebo arm;
+  - PR-4.7's "explained" conditions must also hold against the placebo arm.
+
+PS-17
+SEVERITY: MAJOR
+LOCATION: PR-3.3, PR-4.6, PR-6.5(a): A.6 is read without a lag.
+DEFECT: The lag of A.6's dm_t was never fixed ([S] A.6, round 1: "The rule did not fix the lag"), and the positive
+  control's significance depends on it: 8 of 8 confirmation sets at lag 7, 4 at lag 15 ([S] F.1, G.2). The study's
+  round 1 rated that dependence a BLOCKER (J.1 B1). [F] reads A.6 outcomes in three decisive places without fixing a
+  lag, so the lag can be chosen after the data.
+FIX: fixes.json PS-17 #1 adds PR-3.8:
+  - dm_t is computed at the harness's lag and at lags 15 and 30;
+  - an outcome counts as skill only if it holds at all three;
+  - the lag-rule outcome is reported, for comparison with the study.
+
+PS-18
+SEVERITY: MAJOR
+LOCATION: PR-6.5 (lines 358-365)
+DEFECT: The statement-change rule both fires on noise and misses real changes.
+  (a) Fires on noise. Any recomputed cell's single-dataset A.6 flip counts. F.2's d 32 cells average dm_t 2.67, so
+      some sit near 2 and flip for immaterial changes. This contradicts PR-4.6.
+  (b) Fires on noise. "The sign of a difference between consecutive d values involving d 24 or d 32 changes" applies
+      to C.2's ridge-1.0 sweep, which [S] C.2 describes as "no monotone pattern". Those signs are noise and flip under
+      any perturbation, though no statement changes.
+  (c) Misses real changes. A cv_r2 or pooled R2 crossing 0 changes the study's headline statements ([S] C.1: "none
+      has cv_r2 > 0"; C.2: "approaches 0 from below and never crosses it"). Near the constant predictor (-0.0036) such
+      a crossing moves less than the 0.005 margin, so it would go unflagged.
+  Firing on noise grades the numerics defect HIGH (PR-6.2) by chance; the misses let a headline change pass unflagged.
+FIX: fixes.json PS-18 #1 to #3.
+
+PS-19
+SEVERITY: MAJOR
+LOCATION: PR-1.3 U2 row, threshold cell (line 91)
+DEFECT: (i) The null behind "R2 > 0 at one-sided alpha 0.05" is not fixed, and PR-0.2 leaves the test to L2/L5. A
+      nested-model test (Clark-West) can reject even where the fitted forecast's out-of-sample R2 is negative, as
+      [P] T3.1 notes, so the threshold's meaning would change with a test chosen later.
+  (ii) Absence is licensed by power plus non-rejection. For "rigorously validated" claims, absence needs an
+       equivalence test on the observed estimate.
+  (iii) "or on the pooled design's confirmation partition" names a partition no document defines: [P] Part 10's
+        pooled design pools the 2015-2022 cross-validation NPZs. The "or" also gives a claim two replication routes,
+        unadjusted.
+  (iv) The pooled design contains C1's and C2's tickers and dates, so a claim developed on it cannot be "replicated"
+       on C1 or C2.
+FIX: fixes.json PS-19 #1:
+  - the null is the fitted forecast's equal accuracy (Giacomini-White kind); a nested-model test is reported only;
+  - replication on C3's post-2023-12-27 rows or on held-out partitions, the route declared before any result;
+  - an equivalence result is required for absence.
+
+PS-20
+SEVERITY: MAJOR
+LOCATION: PR-2.3 (lines 174-178); PR-2.4, last bullet (lines 190-191)
+DEFECT: The maps are correct identities, but the inputs they receive are statistics of fitted models, while SESOI and
+  T1.2 speak of a population R2.
+  (i) Units are mixed. In expectation, a reported out-of-sample R2 <= the forecast's IC^2 <= the population R2.
+      Simulated, for 15 predictors on 1,000 rows: -0.0051, 0.0053 and (hit-rate map) 0.0065, against a population
+      0.01. Pooling them in one median, then reading "below SESOI" as absence, biases PES, E5 and S's "PES < SESOI"
+      sentence toward "would not matter".
+  (ii) The hit-rate map assumes a zero-mean target. Published hit rates are on drifting raw returns, where a no-skill
+       forecast scores above 1/2: the study's train-mean predictor scored 0.5261 ([S] C.1), which maps to R2 0.0067,
+       15 times SESOI_U2,1. This biases E5 toward REFUTED.
+  (iii) Cross-sectional ICs. For per-date ICs, (mean IC)^2 and mean(IC^2) differ by the IC's dispersion. And a
+        cross-sectional R2 is the R2 of the demeaned target, which carries only about 0.56 of a raw return's variance
+        here.
+EVIDENCE: ps_checks section H; [S] C.1.
+FIX: fixes.json PS-20 #1 to #4:
+  - every mapped value states its kind (fitted or population); a fitted-kind value below SESOI is read as "at most";
+  - a hit rate is mapped only when it is on a zero-mean target or reported with its base rate p0;
+  - cross-sectional ICs use (mean IC)^2 and the variance-share factor;
+  - S's PES sentence states the kind.
+
+PS-21
+SEVERITY: MAJOR
+LOCATION: PR-5.4 (lines 295-298); PR-2.2 (line 164)
+DEFECT: E5's presence rule is asymmetric and partly ill-defined:
+  (i) SUPPORTED needs two eligible effects, but REFUTED needs two INDEPENDENT ones. One author group can therefore
+      support "unpredictable" but cannot refute it: a bias toward unpredictable, the risk [P] Part 12 names.
+  (ii) "No source meeting the REFUTED condition" is undefined: REFUTED needs two sources, so no single source can meet
+       it.
+  (iii) A 95% upper bound "derivable from a reported ... t statistic": a Clark-West t tests population nesting, not
+        R2, so no R2 bound derives from it.
+  (iv) An upper bound of fitted kind below SESOI does not place the population effect below SESOI (PS-20).
+  (v) "One effect per source" is the source's headline specification, its best of several. That carries a winner's
+      curse into REFUTED.
+FIX: fixes.json PS-21 #1 and #2:
+  - SUPPORTED needs independence, symmetric with REFUTED;
+  - the excluding condition is defined per effect;
+  - bounds come from the same statistic only; a fitted-kind bound must lie below m_u;
+  - a headline's bounds are widened by Bonferroni over the number of specifications the source reports or bounds (S4).
+
+PS-22
+SEVERITY: MAJOR
+LOCATION: PR-5.5 (lines 303-306)
+DEFECT: E5's share rule is asymmetric.
+  - Supporting E5 needs non-rejection plus equivalence within m_u. Refuting it needs only a significant beat plus
+    replication, with no margin, so on the pooled design a practically negligible but significant effect refutes
+    "(near-)unpredictable".
+  - m_u is the LMU's (T1.2 runs the LMU's configurations), yet it is applied to AR(1), reversal and gradient-boosted
+    trees, whose attenuation differs.
+  - Holm on the superiority tests makes "failing" easier, which is the direction that supports E5.
+FIX: fixes.json PS-22 #1:
+  - each predictor is judged at its own floor and its own m_u;
+  - support by equivalence alone;
+  - refute only with a point estimate of at least m_u and a lower bound above 0 at Holm's level, replicated;
+  - otherwise INCONCLUSIVE, or NOT MEASURABLE.
+
+PS-23
+SEVERITY: MAJOR
+LOCATION: PR-0.4 (lines 38-41)
+DEFECT: The Overtoad's ratification of PR-1.3's values (c, the Sharpe increment, delta_3) has no deadline. L1's
+  catalogue of published effect sizes is read in Phase 1. If the values are ratified later, the thresholds can be set
+  knowing the effect sizes they will be compared with (PES; E5's SUPPORTED and REFUTED), which lets a verdict be
+  chosen after seeing data. "Nothing is read against a proposed value" does not prevent this.
+FIX: fixes.json PS-23 #1:
+  - ratify before v1.0 is pushed;
+  - otherwise the proposed values bind wherever L1's effects meet them;
+  - a later change applies only to comparisons not yet computed, labelled post hoc.
+
+PS-24
+SEVERITY: MINOR
+LOCATION: PR-3.1, PR-7.2 and PR-7.4 against PR-4.6
+DEFECT: The decisive Delta averages development cells. Row (a) and the positive control were selected on D (among 302
+  configurations and among the control's variants), so a contrast on D regresses toward their means and biases Delta
+  toward "the correction harms". PR-4.6's own reasoning says D cannot decide. The practical size is small, since row
+  (a) is nearly the constant predictor, but the principle is broken.
+FIX: fixes.json PS-24 #1: decide on C1 to C3, and report D beside.
+
+PS-25
+SEVERITY: MINOR
+LOCATION: PR-3.4 (lines 215-216)
+DEFECT: "U5's verdict is the stricter of U1's and U2's" is undefined: the four values have no order of strictness. A
+  smaller SESOI makes SUPPORTED easier and REFUTED harder, so the reader could pick either way.
+FIX: fixes.json PS-25 #1: compute U5's verdict by PR-3.3 with SESOI_U5,h.
+
+PS-26
+SEVERITY: MINOR
+LOCATION: PR-2.4, line 188
+DEFECT: "E5's presence uses both (PR-5.4)" contradicts PR-5.4's "The verdict does not depend on PES".
+FIX: fixes.json PS-26 #1.
+
+PS-27
+SEVERITY: MINOR
+LOCATION: PR-1.3 proposed parameter values (lines 96-97)
+DEFECT: (i) No short-borrow fee. At a typical 0.25% to 0.5% a year for general collateral (a reviewer's estimate,
+      not an L1-verified figure), a short held 63 sessions pays 6 to 13 bp, about c, so the long-horizon costs are
+      understated.
+  (ii) A break-even SESOI ignores risk. It falls to 0.00002 at h 63, below any floor the data can reach, so U1 and U5
+       are NOT MEASURABLE there by construction: indecisive by design, not by evidence.
+FIX: fixes.json PS-27 #1: note the omission, and offer the Overtoad an optional net-Sharpe floor on SESOI_U1.
+
+PS-28
+SEVERITY: MINOR
+LOCATION: PR-3.1 (lines 200-201)
+DEFECT: The joint bootstrap's frame is unspecified for cells with different date spans: D's 2015-2022 and 2017-2024
+  windows, C1 and C2 (2015-2022), and C3 (2019-2026).
+FIX: fixes.json PS-28 #1: the frame is the union of eval dates; each replicate scores every cell on the rows it holds.
+
+PS-29
+SEVERITY: MINOR
+LOCATION: PR-1.2e (line 78)
+DEFECT: "embargoed by h sessions" could shorten the study's look-back embargo (32 or 64) when h is smaller.
+FIX: fixes.json PS-29 #1: embargo by max(h, the look-back embargo).
+
+PS-30
+SEVERITY: MINOR
+LOCATION: PR-1.2a (line 68); PR-0.4
+DEFECT: The grid stops at 63 sessions, narrowing Q6's "single digit ... months" ([Q]; up to 189 sessions by [F]
+  PR-1.2a's own count). PR-0.4 asks
+  the Overtoad to ratify only PR-1.3's table, so this narrowing of an owner ruling would go unratified.
+FIX: fixes.json PS-30 #1.
+
+PS-31
+SEVERITY: MINOR
+LOCATION: PR-3.6 (lines 220-222)
+DEFECT: E6's ratio is undefined when either floor is censored above T1.2's top level, which [P] T1.2 allows ("the
+  floor reported as above the top level").
+FIX: fixes.json PS-31 #1.
+
+PS-32
+SEVERITY: MINOR
+LOCATION: PR-2.2 (line 172)
+DEFECT: (i) A PES at or below 0 cannot be injected, yet PR-2.4 injects "every PES".
+  (ii) Publication bias makes even the median of published effects an upper estimate, and [F] does not say so.
+FIX: fixes.json PS-32 #1.
+
+PS-33
+SEVERITY: MINOR
+LOCATION: PR-4.2 LD4 (lines 245-246)
+DEFECT: "except on ex-dividend rows" does not say how those rows are identified. If they are the rows the dataset's
+  own `dividend` column marks, a dividend missing from that column (an LD3 column defect) also fails LD4 and EXCLUDES
+  the whole dataset. A column-level defect would then become a dataset-level one.
+FIX: fixes.json PS-33 #1: identify ex-dividend rows by the close/adj_close difference above 1e-4 (LD3's definition).
+
+PS-34
+SEVERITY: MINOR
+LOCATION: PR-7.5 (line 390); PR-3.7
+DEFECT: (i) "Interactions are joint shares" has no verdict rule.
+  (ii) PR-3.7's "never averaged into a verdict" could be invoked against PR-7.4's pre-registered average.
+FIX: fixes.json PS-34 #1.
+
+PS-35
+SEVERITY: MINOR
+LOCATION: PR-2.1 SESOI_U2 (lines 154-156)
+DEFECT: The identity and the values are correct (re-derived), but the assumptions are unstated. They are:
+  - an investor who knows the conditional mean, so R2 is a population R2: consistent with T1.2's injected units;
+  - unlimited leverage and no costs;
+  - a constant conditional variance;
+  - independent non-overlapping bets.
+  Under these assumptions the value is a lower bound, which is conservative for an absence claim.
+FIX: fixes.json PS-35 #1.

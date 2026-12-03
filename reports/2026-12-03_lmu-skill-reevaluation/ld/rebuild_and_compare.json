@@ -1,0 +1,455 @@
+{
+ "provenance": {
+  "script": "util/ad-hoc/2026-12-03_lmu_reeval_ld_rebuild.py",
+  "script_sha256": "4c2061d1ee65697c1702993fcec6dcce6dba0b0ca5292f9b4438af0f61c214f7",
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+   "version": "v1.0"
+  },
+  "activate": {
+   "pinned_env": {
+    "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+    "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+    "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+    "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
+    "manifest_built_utc": "2026-12-03T13:14:52Z"
+   },
+   "activated_utc": "2026-12-03T17:39:31Z",
+   "pins_verified": {
+    "model": {
+     "distribution": "juniper-recurrence-model",
+     "version": "0.6.0",
+     "module_version": "0.6.0",
+     "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+     "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+     "pin_root": "tmp/reeval/pins/model",
+     "files_verified": 9,
+     "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py"
+    },
+    "app": {
+     "distribution": "juniper-recurrence",
+     "version": "0.8.1",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 23,
+     "identical_to_wheel": true,
+     "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+    },
+    "model_core": {
+     "distribution": "juniper-model-core",
+     "version": "0.3.2",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 18
+    },
+    "data_client": {
+     "distribution": "juniper-data-client",
+     "version": "0.6.0",
+     "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+     "files_verified": 5,
+     "validate_npz_contract": "juniper_data_client/contract.py"
+    },
+    "harness": {
+     "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+     "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+    }
+   },
+   "modules_loaded": {
+    "juniper_recurrence_model": [
+     "juniper_recurrence_model",
+     "juniper_recurrence_model._readout_mlp",
+     "juniper_recurrence_model._version",
+     "juniper_recurrence_model.data",
+     "juniper_recurrence_model.model",
+     "juniper_recurrence_model.readouts",
+     "juniper_recurrence_model.units",
+     "juniper_recurrence_model.units.lmu_varstep"
+    ],
+    "juniper_recurrence": [
+     "juniper_recurrence",
+     "juniper_recurrence._folds",
+     "juniper_recurrence._readout",
+     "juniper_recurrence._version",
+     "juniper_recurrence.schemas"
+    ],
+    "juniper_model_core": [
+     "juniper_model_core",
+     "juniper_model_core._metrics",
+     "juniper_model_core._version",
+     "juniper_model_core.crossval",
+     "juniper_model_core.crossval.executor",
+     "juniper_model_core.crossval.metrics",
+     "juniper_model_core.crossval.splits",
+     "juniper_model_core.events",
+     "juniper_model_core.interfaces",
+     "juniper_model_core.lifecycle",
+     "juniper_model_core.serialization",
+     "juniper_model_core.topology",
+     "juniper_model_core.validation"
+    ],
+    "juniper_data_client": [
+     "juniper_data_client",
+     "juniper_data_client.client",
+     "juniper_data_client.constants",
+     "juniper_data_client.contract",
+     "juniper_data_client.exceptions"
+    ]
+   },
+   "interpreter": {
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "python": "3.14.7",
+    "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+    "gil_enabled": true,
+    "flags": {
+     "isolated": 0,
+     "dont_write_bytecode": 1,
+     "ignore_environment": 0,
+     "no_user_site": 0
+    },
+    "sys_dont_write_bytecode": true
+   },
+   "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.17.1",
+    "scipy_imported": false,
+    "pyyaml": "6.0.3"
+   },
+   "blas": {
+    "requested_threads": "1",
+    "numpy_imported_before_activate": false,
+    "numpy_build": {
+     "blas": {
+      "name": "blas",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     },
+     "lapack": {
+      "name": "lapack",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     }
+    },
+    "runtime": [
+     {
+      "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+      "symbol_prefix": "openblas_",
+      "num_threads": 1,
+      "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+      "corename": "Zen",
+      "parallel": 1
+     }
+    ]
+   },
+   "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "GOTO_NUM_THREADS": null,
+    "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "host": {
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "logical_cpus": 16
+   },
+   "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+   }
+  },
+  "written_utc": "2026-12-03T17:39:55Z",
+  "archive_sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403"
+ },
+ "what": "path B: independent rebuild from the cache and recount of the headline numbers; compared with path A after both were computed",
+ "headline_b": {
+  "datasets": 44,
+  "ticker_dataset_pairs": 172,
+  "ld1_ruled_steps_total_shares": 60,
+  "ld1_ruled_steps_market_cap": 60,
+  "ld1_unruled_steps": 0,
+  "ld2_zero_share_rows": 1674,
+  "ld2_placeholder_rows": 0,
+  "ld3_exdiv_rows": 4038,
+  "ld3_exdiv_missing": 0,
+  "ld4_target_fail": 0,
+  "ld4_adj_fail_rows": 0,
+  "ld4_ohlc_violations": 0,
+  "ld5_unexplained_gaps": 0,
+  "ld5_duplicates": 0,
+  "ld6_dsr_negative": 0,
+  "ld6_recompute_mismatch_columns": 0,
+  "windows_inconsistent": 0
+ },
+ "ld4_target_max_abs_diff_b": 0.0,
+ "value_mismatches": [],
+ "comparison": {
+  "datasets": {
+   "path_a": 44,
+   "path_b": 44,
+   "equal": true
+  },
+  "ticker_dataset_pairs": {
+   "path_a": 172,
+   "path_b": 172,
+   "equal": true
+  },
+  "ld1_ruled_steps_total_shares": {
+   "path_a": 60,
+   "path_b": 60,
+   "equal": true
+  },
+  "ld1_ruled_steps_market_cap": {
+   "path_a": 60,
+   "path_b": 60,
+   "equal": true
+  },
+  "ld1_unruled_steps": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld2_zero_share_rows": {
+   "path_a": 1674,
+   "path_b": 1674,
+   "equal": true
+  },
+  "ld2_placeholder_rows": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld3_exdiv_rows": {
+   "path_a": 4038,
+   "path_b": 4038,
+   "equal": true
+  },
+  "ld3_exdiv_missing": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld4_target_fail": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld4_adj_fail_rows": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld4_ohlc_violations": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld5_unexplained_gaps": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld5_duplicates": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld6_dsr_negative": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld6_recompute_mismatch_columns": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "windows_inconsistent": {
+   "path_a": 0,
+   "path_b": 0,
+   "equal": true
+  },
+  "ld1_ruled_step_lists": {
+   "equal": true,
+   "n_a": 120,
+   "n_b": 120
+  },
+  "ld2_zero_runs": {
+   "equal": true,
+   "path_a": {
+    "megacap5_2015-2022_lb128": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb16": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb256": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb32": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb64": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb8": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    }
+   },
+   "path_b": {
+    "megacap5_2015-2022_lb128": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb16": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb256": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb32": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb64": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    },
+    "megacap5_2015-2022_lb8": {
+     "GOOGL": [
+      20150102,
+      20160210,
+      279
+     ]
+    }
+   }
+  }
+ },
+ "all_equal": true,
+ "ld7_volume_across_splits": [
+  {
+   "file": "AAPL_2015-01-01_2022-01-01",
+   "split_date": "2020-08-31",
+   "ratio": 4.0,
+   "median_volume_after_over_before": 1.0067454649494207
+  },
+  {
+   "file": "AAPL_2017-01-01_2024-01-01",
+   "split_date": "2020-08-31",
+   "ratio": 4.0,
+   "median_volume_after_over_before": 1.0067454649494207
+  },
+  {
+   "file": "AAPL_2019-01-01_2026-01-01",
+   "split_date": "2020-08-31",
+   "ratio": 4.0,
+   "median_volume_after_over_before": 1.0067454649494207
+  },
+  {
+   "file": "AMZN_2017-01-01_2024-01-01",
+   "split_date": "2022-06-06",
+   "ratio": 20.0,
+   "median_volume_after_over_before": 0.7271177528575781
+  },
+  {
+   "file": "AMZN_2019-01-01_2026-01-01",
+   "split_date": "2022-06-06",
+   "ratio": 20.0,
+   "median_volume_after_over_before": 0.7271177528575781
+  },
+  {
+   "file": "GOOGL_2017-01-01_2024-01-01",
+   "split_date": "2022-07-18",
+   "ratio": 20.0,
+   "median_volume_after_over_before": 0.8405788291264702
+  },
+  {
+   "file": "GOOGL_2019-01-01_2026-01-01",
+   "split_date": "2022-07-18",
+   "ratio": 20.0,
+   "median_volume_after_over_before": 0.8405788291264702
+  },
+  {
+   "file": "NEE_2015-01-01_2022-01-01",
+   "split_date": "2020-10-27",
+   "ratio": 4.0,
+   "median_volume_after_over_before": 1.0360718656135277
+  },
+  {
+   "file": "NVDA_2015-01-01_2022-01-01",
+   "split_date": "2021-07-20",
+   "ratio": 4.0,
+   "median_volume_after_over_before": 0.5086033301274345
+  },
+  {
+   "file": "NVDA_2017-01-01_2024-01-01",
+   "split_date": "2021-07-20",
+   "ratio": 4.0,
+   "median_volume_after_over_before": 0.5086033301274345
+  },
+  {
+   "file": "NVDA_2019-01-01_2026-01-01",
+   "split_date": "2021-07-20",
+   "ratio": 4.0,
+   "median_volume_after_over_before": 0.5086033301274345
+  },
+  {
+   "file": "NVDA_2019-01-01_2026-01-01",
+   "split_date": "2024-06-10",
+   "ratio": 10.0,
+   "median_volume_after_over_before": 0.6879362014284214
+  }
+ ]
+}

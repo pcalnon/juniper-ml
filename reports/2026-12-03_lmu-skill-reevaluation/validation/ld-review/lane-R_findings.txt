@@ -1,0 +1,120 @@
+LD result review -- lane R (re-run every recomputation, plan Part 5A lane 3), 2026-12-03
+Note under review: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md (the note)
+Pre-registration: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.0, sha256 8f161232...57e44ba
+
+RE-DERIVED, MATCHED (no defect; evidence in tmp/reeval-ld-review/lane-R/out/, each with a .sha256 sidecar)
+- Clean shell: env -i (PATH, LANG, PYTHONDONTWRITEBYTECODE=1, TMPDIR=lane tmpdir), activate() first, BLAS 1 thread
+  verified by activate(), 4 shell processes, no Python multiprocessing (scripts/run_lane_r.bash, run_extras.bash).
+- Independent of the line's scripts: cells read from the study's grids g06/g03 and probe file; touched datasets, split
+  steps and ratios found from the NPZs alone; correction from the SEC integers (float64, float32 cast); placebo picks,
+  stored-record index (all 10 result files), metrics, my own Newey-West and verdicts (scripts/lane_r_recompute.py).
+- Audit counts re-found (plan.json): 28 touched datasets, 60 ruled total_shares steps, 60 implied market_cap steps,
+  0 unruled, 1,674 pair-weighted zero rows, windows consistent everywhere.
+- Reproduction FIRST (repro.json): 45 of 45 as-run cells bit for bit against every stored copy (1 to 5 per cell, all in
+  s1_ofat/g02/g03/g06; cv_r2, pooled R2 and dm_t equal too); C.3: all 12 probe fields per fold equal, 823.2307838826213.
+- Recomputation (lane_r_recompute.json): all 98 cross-validations (85 + 13 post hoc) equal the line's recompute.json and
+  recompute_posthoc_f1raw.json: fold r2 bit for bit 98/98, cv_r2 and pooled R2 exact, dm_t/15/30 within 5.3e-16
+  relative, A.6 flags equal.
+- C.3 mechanism 3: the |z| 823 row (total_shares order 15) is the window 2020-08-04..2020-11-02 holding AAPL's step
+  2020-10-30 at row 63 of 64, inside fold 2's eval block (window ends 2020-04-09..2021-04-12); 63 eval windows straddle
+  the step; corrected, fold 2 r2 -10.7819 -> -0.2742 and the column's |z| 823.23 -> 3.83 (215-fold). EXPLAINED (PR-4.7).
+  The note's Part 5.2(a) table matches in every cell.
+- F.1: megacap5 2015-2022 lb32 -2.2008 -> -0.0175 ruled, placebo -2.2392 (fold 4 -12.975 -> -0.231, placebo -13.158),
+  1 - SSE(ruled)/SSE(placebo) = 0.686, R2 difference 2.222 >= 1.100; megacap5 2017-2024 lb64 -2.5578 -> -0.3281
+  (fold 3 -14.868 -> -1.476). Both PARTLY EXPLAINED under the line's reading and under the alternative (ruled >=
+  placebo/2). Fold-geometry claims (AAPL fold 4; NVDA fold 3, AAPL fold 2, AMZN/GOOGL fold 4) re-derived.
+- Corrections (extra_linecorr.json, plan.json): the line's corrected arrays equal my exact correction bit for bit on all
+  22 CORRECTED datasets (7,879,280 values changed); as-minted values are exactly float32(SEC integer) and
+  float32(close x integer); no LD1 step remains in total_shares or market_cap's implied count (largest remaining
+  row-to-row change x1.091, NVDA); largest pre-step deviation 0.738% (GOOGL) < 2%. A naive float32 rescale would
+  differ on 6,218 values (the x10/x20 splits): the line's correction is exact. PR-4.3 holds.
+- Placebo (PR-0.7 (11), PR-7.1): present for every recomputed cell whose ruling drops columns (f1raw lb32/lb64, rows
+  a/c/d lb32/lb64 on megacap5 2015-2022); my picks equal the line's (days_since_week52_high, volume, cost_basis;
+  ratios 0.745/0.704/1.531 vs 0.959/0.673/1.555 at lb32, same picks at lb64).
+- Carried rows: A.6 0 of 12 on D and 0 of 8 on C for (a), (c), (d), before and after, at the harness lag and lag 15;
+  confirmation rule unmet. Part 5.2(c)/(d) and Part 6 numbers match except as listed below. Part 9 sha256 prefixes match.
+- CPU: ~1,050 CPU-seconds in all (98 + 112 cross-validations, probes, checks), under 18 CPU-minutes.
+
+ID: R-1
+SEVERITY: MAJOR
+LOCATION: the note, lines 40, 288-289, 295-296, 320, 350, 363-364
+DEFECT: "VARIANCE ONLY" / "Delta theta+ is exactly 0 on every carried cell" / "No touched cell has R2 above 0 before or
+  after" are false. On row (a), two touched D cells have pooled R2 above 0 before and after: aapl_2015-2022_lb32
+  +4.23e-7 -> +7.91e-8 and aapl_2015-2022_lb64 +3.91e-7 -> +3.83e-7, so Delta theta+ = -3.44e-7 and -7.8e-9 there,
+  and D's mean theta+ is 6.79e-8 -> 3.85e-8, not "0, 0" (C: 1.29e-7 both, from one untouched dataset). PR-3.3's VARIANCE
+  ONLY covers only changes that move theta toward 0 from below. The line's own recompute.json
+  (comparisons.e0_carried_rows.a) and the study's selection.json ("datasets_r2os_positive": 2 for row (a)) show it.
+  No verdict changes: no cell gains skill, no A.6 outcome flips, and the magnitude is ~1e-3 of SESOI_U2,1 (0.00044).
+EVIDENCE: out/lane_r_recompute.json e0.a.D (touched_cells_r2_gt0, touched_delta_theta_plus, mean_theta_plus); printed by
+  scripts/inspect_compare.py; equal to reports/2026-12-03_lmu-skill-reevaluation/ld/recompute.json.
+FIX: fixes.json R-1a to R-1g (state the two cells, their theta+ loss, and the true mean theta+).
+
+ID: R-2
+SEVERITY: MINOR
+LOCATION: the note, lines 334-335 (Part 7, C.3)
+DEFECT: "Mechanism 2's largest |z| on the d 2 probe (86, market_cap, fold 2) lies on the same step; it was not
+  recomputed." The row is not on the step: its window (2020-11-20..2021-02-24) lies wholly after AAPL's 2020-10-30 step
+  (no share-count jump inside it); the |z| is D-1's post-step LEVEL shift (market_cap order 0). Recomputed here: the
+  d 2 probe reproduces bit for bit (12 fields x 5 folds), and with the correction fold 2 goes -10,096.5 -> -1.305
+  (|z| 85.7 -> 14.4, same GCV lambda 0.108), fold 3 -130.96 -> -7.33, fold 4 -10.70 -> -1.37; folds 0 and 1 (before
+  the step; fold 1 -178.8) unchanged. So the study's mechanism-2 magnitudes ("-11 to -10,100") are largely D-1, though
+  folds 1 to 4 all stay below -1, and C.3's blow-up claim stands.
+EVIDENCE: scripts/lane_r_extras.py d2probe -> out/extra_d2probe.json; scripts/inspect_d2.py.
+FIX: fixes.json R-2.
+
+ID: R-3
+SEVERITY: MINOR
+LOCATION: the note, lines 355-357 (Part 7, E3 evidence)
+DEFECT: "about 65% of the gap (1.011 to 0.355) was the data defects" takes megacap5 2015-2022's two dropped-column cells
+  as-run -> ruled, but PR-0.7 (11) and PR-7.1 define DATA's contrast there as ruled minus placebo. With that contrast the
+  mean change is 0.6965, 69% of the gap; the lb64 placebo arm alone moves cv_r2 -0.237 -> -0.684, so the as-run
+  baseline is not neutral. It is also a cv_r2 change on a volatility target (PR-3.1's U3 statistic is 1 - r0), so it can
+  only be reported beside E0's share.
+EVIDENCE: out/lane_r_recompute.json e0.f1raw.mean_cv_r2_change_with_placebo_contrast_where_dropped = 0.69649; per-dataset
+  rows printed by scripts/inspect_compare.py.
+FIX: fixes.json R-3.
+
+ID: R-4
+SEVERITY: MINOR
+LOCATION: the note, lines 325-326 (Part 6)
+DEFECT: The reason given for PR-4.6's re-selection mattering ("Corrections that change row (d)'s mean by 0.04 could
+  reorder configurations near it") is misdirected: (c) and (d) are fixed by A.6's definitions; only (a)/(b) are chosen
+  by rank, so only a configuration overtaking (a) changes a carried row. Bounded re-run here: D's ranks 2 to 8
+  (selection.json top_overall) on the 8 touched D datasets, as-run reproduced bit for bit, then with the rulings: the
+  order of ranks 1 to 8 is unchanged and (a) leads by 1.34e-5 (largest mover linear ridge 1e6, +1.2e-5, stays 4th).
+  Ranks 9+ trail (a) by at least 3.3e-4 and were not re-run.
+EVIDENCE: scripts/lane_r_extras.py resel/reselsum -> out/extra_resel.json (112 cross-validations).
+FIX: fixes.json R-4.
+
+ID: R-5
+SEVERITY: MINOR
+LOCATION: tmp/reeval/ld/issue_562_comment.md line 56
+DEFECT: "F.1's two megacap5 raw-input volatility failures were mostly this issue" uses a label PR-4.7 does not have; the
+  pre-registered verdict (and the note's) is PARTLY EXPLAINED (each rises past half the distance to 0, stays below 0).
+EVIDENCE: out/lane_r_recompute.json pr47 (explained false, partly true for both cells).
+FIX: fixes.json R-5.
+
+ID: R-6
+SEVERITY: NIT
+LOCATION: the note, line 321 (Part 6)
+DEFECT: "Delta mean pooled R2 on D: (a) +0.000000 ... On C: (a) +0.000000": the measured changes are -2.5e-8 (D) and
+  -5.9e-8 (C); the sign is wrong at the stated precision.
+EVIDENCE: out/lane_r_recompute.json e0.a.D/C mean_r2_vs_tm (equal to recompute.json).
+FIX: fixes.json R-6.
+
+ID: R-7
+SEVERITY: NIT
+LOCATION: the note, line 303 (Part 5.2(c))
+DEFECT: "row (a): about 1e-6" omits the sign: the ruled-minus-placebo R2 is -4.8e-7 (lb32) and -1.2e-6 (lb64).
+EVIDENCE: out/lane_r_recompute.json e0.a.placebo_contrast_r2.
+FIX: fixes.json R-7.
+
+ID: R-8
+SEVERITY: NIT
+LOCATION: the note, line 387 (Part 9); Part 4's citation of ld/rulings_and_corrections.json
+DEFECT: The committed rulings_and_corrections.json (40cb07b4) was rewritten at 17:51Z, after the first read at
+  17:50:27Z (tmp/reeval/ld/LD_LOG.md); the frozen-time file was c4de937c. Part 5.2 discloses a cosmetic re-run but Part
+  9 does not say the cited file postdates the read. Content risk nil: my independent derivation reproduces the rulings,
+  the corrections and the placebo picks.
+EVIDENCE: tmp/reeval/ld/LD_LOG.md (17:44Z, 17:46:40Z, 17:50:27Z, 17:51Z entries); out/plan.json.
+FIX: fixes.json R-8.

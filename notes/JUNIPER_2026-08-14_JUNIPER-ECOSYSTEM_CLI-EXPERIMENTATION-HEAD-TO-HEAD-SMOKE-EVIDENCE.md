@@ -165,7 +165,7 @@ util/ad-hoc/2026-08-14_fp13_verify_fix.bash <DEDICATED_SRC> \
     util/ad-hoc/2026-08-14_h2h_smoke_nrot1.yaml \
     <RUN_DIR>/h2h/cli-nrot1 <DATA_URL> 600 -- --no-plots
 
-# the equalisation check that matters
+# the equalization check that matters
 curl -s "<DATA_URL>/v1/datasets?limit=50"                    # expect ONE id per config, shared by both arms
 
 util/experiment_stack.bash --down <RUN_ID>

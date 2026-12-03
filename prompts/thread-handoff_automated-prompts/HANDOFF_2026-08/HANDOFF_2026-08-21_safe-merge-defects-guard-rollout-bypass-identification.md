@@ -129,7 +129,7 @@ all?"*
 **The gates were never the weak point.** Every defect was caught by one — CodeQL, markdownlint,
 the Memory Budget, the mergeability gate, mypy, two independent validators. The two real
 failures were talking *past* what a gate showed: a `-3` diffstat where `-2` was expected
-(a regex eating a blank line) that was noticed and rationalised, and a uniform 9-repo fan-out
+(a regex eating a blank line) that was noticed and rationalized, and a uniform 9-repo fan-out
 run without checking whether any repo had a constraint the others didn't (juniper-ml's
 `AGENTS.md` budget).
 

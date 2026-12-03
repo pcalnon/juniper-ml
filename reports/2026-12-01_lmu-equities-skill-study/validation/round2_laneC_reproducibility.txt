@@ -107,7 +107,7 @@ F5  MAJOR  -- section 2 (lines 127-139) and "Bit-exactness" (lines 249-258): onl
     Fix: R2C-07 (state it; give the copy step), R2C-25 (c001).
 
 F6  MINOR (MAJOR off the study host) -- section 5, README line 186 with the block at lines 93-94
-    Claim: "It honours `REG` and `REGC` from the environment." The README sets REG/REGC as plain shell assignments
+    Claim: "It honors `REG` and `REGC` from the environment." The README sets REG/REGC as plain shell assignments
     (lines 93-94), which a child `bash script` does not see.
     Evidence: s26b_export_demo.bash (prints set/unset only): "README style (REG=... on its own line): the child sees
       REG: unset; REGC: unset"; "after export: ... set". So a reader who set REG to the rehomed copy runs the script against

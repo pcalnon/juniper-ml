@@ -30,11 +30,11 @@ Done in session 12 (verified on GitHub):
   (a8f07b1d), juniper-cascor-client#205 (bed31af6), juniper-cascor-worker#237 (883be37b), juniper-canopy#842 (9b65990a),
   merged 22:07-22:28Z. Fix pass first (util/ad-hoc/2026-11-24_flood4_s12_r26_fixpass.py: the claims lens's 50 fixes incl.
   T2 option (a) and T9, the code lens's T1g and C1, five C1 test-plan bullets, data's "four files"; 67 applied, T1a-T1f
-  recognised as T3's duplicates), cross-checked against both lenses' fixed copies, re-proved in fresh clones with BOTH
+  recognized as T3's duplicates), cross-checked against both lenses' fixed copies, re-proved in fresh clones with BOTH
   session-11 harnesses (fixed pass; main fails exactly the 8 new; canopy#814's M1-M5 at session 11's counts; C1's V14/V15
   killed), pre-commit counts as the bodies say, secret scans clean (configs proven ACTIVE). cascor's and canopy's mains
   moved mid-session (cascor#780, canopy#841, files disjoint from the sets): opened on the new mains.
-- Push-time checks: the three clients green. data/cascor/canopy's runs were CANCELLED by Dependabot merges landing right
+- Push-time checks: the three clients green. data/cascor/canopy's runs were CANCELED by Dependabot merges landing right
   after ours; the newer mains carry our change and were green (data 8e08d209, cascor 5e3d9801); canopy ba1cb0d0 had 4 runs
   in progress at 01:48Z -> re-read.
 - Item 3: juniper-ml#2644 (branch chore/flood4-ruling26-helpers): session 11's 13 ruling-26 helpers + session 12's 4,
@@ -63,7 +63,7 @@ Remaining, in order:
    playful-scribbling-kite; never run util/remove_stale_worktrees.bash. Test the script ONLY on a synthetic fixture
    (repos + worktrees built under tmp/), two lenses (code, claims), land it on a signed PR, then give the Overtoad the
    exact commands: dry run, the report to read, then --execute. A README.md in the archive, as 2026-11-23's.
-3. Rulings 23, 27, 28 (none built): ruling 23's two service-core PRs ("WebSocket gaps beside N-4": an unserialisable
+3. Rulings 23, 27, 28 (none built): ruling 23's two service-core PRs ("WebSocket gaps beside N-4": an unserializable
    broadcast closes every socket, /ws/control crashes after a server close, a dropped socket's per-IP slot is freed
    before it has closed; "Lifecycle races beside N-2": a stop followed at once by a snapshot load, a leftover replay
    session's stop resetting a running run); ruling 27 (canopy: 124 unit tests in 38 files connect to :8100; mock the

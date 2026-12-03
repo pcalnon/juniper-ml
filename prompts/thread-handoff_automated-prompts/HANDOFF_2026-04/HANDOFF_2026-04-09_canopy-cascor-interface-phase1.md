@@ -55,7 +55,7 @@ implementations still return plain dicts rather than constructing TypedDict inst
 ### New Issues Identified by Prior Thread
 
 The prior thread's current-state verification agent identified **5 new issues** not
-previously catalogued. These should be triaged as part of Phase 1 scope decisions:
+previously cataloged. These should be triaged as part of Phase 1 scope decisions:
 
 1. **NEW-01** (LOW): `_normalize_metric` returns redundant nested+flat format;
    `_to_dashboard_metric` discards the nested portion. Cleanup opportunity.

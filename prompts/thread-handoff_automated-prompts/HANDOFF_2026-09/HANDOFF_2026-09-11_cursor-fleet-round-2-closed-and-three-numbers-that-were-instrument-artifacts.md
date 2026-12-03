@@ -85,7 +85,7 @@
 > the pre-fix module by `util/ad-hoc/2026-09-22_env_floor_full_mutation_matrix.py`.
 >
 > > **ml#2001's body says "5 + 2", and that was the unit error again — this time in a claim
-> > about rigour.** The 5 came from the original eight tests and the 2 from the residual pair
+> > about rigor.** The 5 came from the original eight tests and the 2 from the residual pair
 > > added later; they were *added together* instead of re-running the whole class against one
 > > baseline, so the work under-reported itself by two. §2a of the triage note says rows and
 > > guards must come from the same run; so must "how many tests pin this fix".

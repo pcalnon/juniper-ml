@@ -45,10 +45,12 @@ CHANGELOG = "CHANGELOG.md"
 CODE = ("juniper-doc-tools/juniper_doc_tools/check_doc_links.py", "juniper-doc-tools/tests/test_cross_file_anchors.py")
 
 README_OLD = "| Same-file anchors | `[text](#some-heading)` | heading exists in the file |\n"
+README_INTRO_OLD = "same-file heading anchors, cross-repo links into sibling repositories, and links into a parent\n"
+README_INTRO_NEW = "same-file heading anchors, heading anchors in other markdown files, cross-repo links into sibling\nrepositories, and links into a parent\n"
 README_NEW = README_OLD + (
     "| Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling"
     " repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line"
-    " anchor (`script.py#L10`), or into an ecosystem-root file is not checked |\n"
+    " anchor (`script.py#L10`), into a directory or into an ecosystem-root file is not checked |\n"
 )
 
 DT_OLD = "## [Unreleased]\n\n## [0.1.2] - 2026-08-30\n"
@@ -57,28 +59,31 @@ DT_NEW = (
     "### Changed\n\n"
     "- **An anchor into another markdown file is checked.** A link such as `other.md#some-heading` was checked for the\n"
     "  file only, so an anchor that named no heading passed. A census of the nine Juniper repositories on 2026-11-29\n"
-    "  (juniper-ml's `util/ad-hoc/2026-11-29_flood4_s19_cross_file_anchor_census.py`) found 1,146 such links, 4 of\n"
-    "  them broken; juniper-ml#2709, juniper-canopy#849 and juniper-data-client#276 fixed them. The target's headings\n"
+    "  (juniper-ml's `util/ad-hoc/2026-11-29_flood4_s19_cross_file_anchor_census.py`) found 1,061 such links (it\n"
+    "  printed 1,146: it read each AGENTS.md twice, once through its CLAUDE.md symlink), 4 of them broken;\n"
+    "  juniper-ml#2709, juniper-canopy#849 and juniper-data-client#276 fixed them. The target's headings\n"
     "  come from the function that checks same-file anchors, read once per target file per run. A sibling\n"
     "  repository's file is checked under `--cross-repo check` only. An anchor into a file that is not markdown (a\n"
     "  GitHub line anchor such as `script.py#L10`), into a directory or into an ecosystem-root file is not checked.\n"
     "  A link that passed 0.1.2 can therefore fail this version: a repository whose docs carry a broken cross-file\n"
     "  anchor fails its doc-links lane once that lane runs it. juniper-ml's Cursor flood-4 ruling 51 (2026-11-30;\n"
     "  section 8 of juniper-ml's " + REC + ").\n"
-    "  - **Tests**: `tests/test_cross_file_anchors.py` (14 cases). Against 0.1.2's checker 5 of them fail; the\n"
-    "    other 9 pin what does not change (a present heading, non-markdown targets, a missing file, same-file\n"
-    "    anchors, the verbose OK line, and the `skip` and `warn` modes, which read no sibling).\n\n"
+    "  - **Tests**: `tests/test_cross_file_anchors.py` (21 cases). Against 0.1.2's checker 10 of them fail; the\n"
+    "    other 11 pin what does not change (a present heading, non-markdown targets and directories, a missing\n"
+    "    file, same-file anchors, the verbose OK line, the `skip` and `warn` modes, which read no sibling, and an\n"
+    "    ecosystem-root target).\n\n"
     "## [0.1.2] - 2026-08-30\n"
 )
 
 ROOT_ENTRY = (
     "- **`juniper-doc-tools`: an anchor into another markdown file is checked** (ruling 51 in section 8 of\n"
     "  " + REC + ", \"Links, then the checker\"). `juniper-check-doc-links`\n"
-    "  checked a link such as `other.md#some-heading` for the file only, so 4 of the 1,146 such links in the nine\n"
-    "  Juniper repositories named no heading (fixed by juniper-ml#2709, juniper-canopy#849 and juniper-data-client#276).\n"
+    "  checked a link such as `other.md#some-heading` for the file only, so 4 of the 1,061 such links in the nine\n"
+    "  Juniper repositories named no heading (fixed by juniper-ml#2709, juniper-canopy#849 and juniper-data-client#276;\n"
+    "  the census printed 1,146, reading each AGENTS.md a second time through its CLAUDE.md symlink).\n"
     "  The target's headings now come from the function that checks same-file anchors; a sibling repository's file is\n"
     "  checked under `--cross-repo check` only, and an anchor into a non-markdown or ecosystem-root file is not checked.\n"
-    "  Pinned by `juniper-doc-tools/tests/test_cross_file_anchors.py` (14 cases, 5 failing without this change).\n"
+    "  Pinned by `juniper-doc-tools/tests/test_cross_file_anchors.py` (21 cases, 10 failing without this change).\n"
     "  Unreleased: the doc-links lanes install `juniper-doc-tools>=0.1.0,<0.2.0` from PyPI, so the change reaches a lane\n"
     "  only through a release, which, with each repository's move to it, is the Overtoad's (ruling 51).\n"
 )
@@ -112,7 +117,7 @@ def main() -> int:
     ap.add_argument("--out", required=True, type=Path)
     args = ap.parse_args()
     out = {
-        README: replace_once((args.base / README).read_text(encoding="utf-8"), README_OLD, README_NEW, README),
+        README: replace_once(replace_once((args.base / README).read_text(encoding="utf-8"), README_OLD, README_NEW, README), README_INTRO_OLD, README_INTRO_NEW, README),
         DT_CHANGELOG: replace_once((args.base / DT_CHANGELOG).read_text(encoding="utf-8"), DT_OLD, DT_NEW, DT_CHANGELOG),
         CHANGELOG: insert_end_of_unreleased_changed((args.base / CHANGELOG).read_text(encoding="utf-8")),
     }

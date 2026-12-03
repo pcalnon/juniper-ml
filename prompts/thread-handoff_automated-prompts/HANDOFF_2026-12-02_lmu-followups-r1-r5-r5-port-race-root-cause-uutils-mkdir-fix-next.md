@@ -14,7 +14,7 @@ Work through the study's five follow-ups, R5 first, each as its own reviewed, te
 
 | R | Issue | What |
 |---|---|---|
-| R5 | juniper-ml#2752 | `util/experiment_stack.bash --up` hands one port to concurrent launchers; a teardown then kills its neighbours |
+| R5 | juniper-ml#2752 | `util/experiment_stack.bash --up` hands one port to concurrent launchers; a teardown then kills its neighbors |
 | R2 | juniper-recurrence#246 | when GCV selects the null model, return the intercept-only fit (the docstring's promise) |
 | R1 | juniper-recurrence#245 | treat a memory column as constant when its train std is ~1e-8 of its feature's input scale |
 | R3 | juniper-recurrence#247 | opt-in input alignment so the readout sees the window's last observation (model + app schema + juniper-ml runner allowlist) |

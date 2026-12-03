@@ -18,7 +18,7 @@ protocol + terminal soak result:
 [`notes/JUNIPER_2026-08-20_JUNIPER-ML_POINTER-FOLLOW-SOAK-LEDGER.md`](../../../notes/JUNIPER_2026-08-20_JUNIPER-ML_POINTER-FOLLOW-SOAK-LEDGER.md)
 (§7 how to run a probe, §12 pilot + side-findings, §13 batch 2, §14 terminal result).
 
-**The soak is COMPLETE and the budget is hardened.** What remains is a prioritised
+**The soak is COMPLETE and the budget is hardened.** What remains is a prioritized
 backlog, not an interrupted task.
 
 ### Completed (8 PRs, all merged)

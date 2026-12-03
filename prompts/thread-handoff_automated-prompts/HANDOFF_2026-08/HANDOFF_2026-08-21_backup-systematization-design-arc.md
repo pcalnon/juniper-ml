@@ -202,7 +202,7 @@ than any tooling choice.
 
 ## 4. Constraints inherited from the snapshot ruling
 
-From the storage-convention design §2 — all six, quoted rather than summarised, because an earlier
+From the storage-convention design §2 — all six, quoted rather than summarized, because an earlier
 draft dropped two and misattributed a third:
 
 - **C-1** captured by the whole-tree offline backup. **C-2** restore = copy + extract → full
@@ -287,7 +287,7 @@ docker volume ls --format '{{.Name}}' | grep -i juniper | wc -l
 du -sh /opt/miniforge3/envs ~/.local/state/juniper-experiments ~/.config/Duplicati
 ```
 
-`du -h` reports **GiB**; figures above are converted to decimal GB where labelled. Counts move — the
+`du -h` reports **GiB**; figures above are converted to decimal GB where labeled. Counts move — the
 snapshot archive grew by one file during validation.
 
 ---

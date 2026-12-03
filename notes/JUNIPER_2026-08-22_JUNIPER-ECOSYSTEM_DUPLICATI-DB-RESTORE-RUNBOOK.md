@@ -100,7 +100,7 @@ stopping anything, so SQLite closes its WAL cleanly.
 
 ```bash
 pgrep -x duplicati                      # expect one pid (the :8300 user instance)
-# after the UI reports the task cancelled:
+# after the UI reports the task canceled:
 kill "$(pgrep -x duplicati | head -1)"  # TERM, not KILL -- let it checkpoint
 sleep 10
 pgrep -x duplicati || echo "stopped"

@@ -47,7 +47,7 @@ Call-site options: `notes/JUNIPER_2026-08-29_JUNIPER-CASCOR_LOGGING-CALL-SITE-MI
 ## The one thing to hold in mind
 
 **P0.2's gate opened P2 — and P2 cannot start.** §13.1 decision 1 of
-`notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md` pre-authorised a 10 %
+`notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md` pre-authorized a 10 %
 threshold; the measured share is **16.70 %**, so P2 runs. But **both** of P2's real steps say
 `depends on P0.4` in that file's §5 table, and **P0.4 — the envelope + marker harness — is
 unstarted**. Verified: no envelope test exists in `juniper-cascor`, and no marker inventory exists
@@ -105,7 +105,7 @@ P2.1 moves `frame`/`tsp` inside `_log_at_level`. The corpus says why: eager `cur
 >
 > **The test's own docstring (`:90-96`) warns against the obvious "fix":** it models the real
 > contract *"rather than calling `_frame_info` directly"*, because handing it the test method's own
-> frame reports unittest's `_callTestMethod` — *"right behaviour and a wrong test"*.
+> frame reports unittest's `_callTestMethod` — *"right behavior and a wrong test"*.
 >
 > So: make `_frame_info` walk two hops and both classes fail. **Pass `cls._frm().f_back` from
 > `_log_at_level` and leave `_frame_info` alone.** The SWOT in §5 of
@@ -135,7 +135,7 @@ Still unconverted:
 - **51 mechanical sites remain in the two hot files** — **40** refused by the hazard-5 screen
   (§4.1), **11** for other reasons (6 implicit string concatenation, 3 carrying `!r`, 2 carrying an
   `if`/`and` expression). Convertible is **0**: every safely-convertible hot-file site is done.
-- **236 mechanical sites outside** the two hot files (287 − 51). The owner authorised **hot files
+- **236 mechanical sites outside** the two hot files (287 − 51). The owner authorized **hot files
   only** on 2026-09-22, so widening needs a fresh ruling.
 - Re-derive with `util/ad-hoc/2026-09-22_p64_hot_file_convert.py --report` (hot files) and
   `util/ad-hoc/2026-09-09_p64_fstring_classify.py` (whole population); both read `origin/main` and
@@ -196,7 +196,7 @@ owner question is **moot**.
 
 | PR | what |
 | --- | --- |
-| **cascor#667** | `isEnabledFor` resolves through the memo `_filter_by_level` already used. **1,270 → 341 ns, 3.73×**, 132/132 behaviour cells identical. 3 regression tests pin the **mechanism**, not a wall-clock |
+| **cascor#667** | `isEnabledFor` resolves through the memo `_filter_by_level` already used. **1,270 → 341 ns, 3.73×**, 132/132 behavior cells identical. 3 regression tests pin the **mechanism**, not a wall-clock |
 | **cascor#670** | P1.4's wire half — hoisted guards + `%`-args at the three per-epoch sites in `_display_training_progress`, mirrored |
 | **cascor#675** | P6.4 hot files — 220 mechanical `%`-args conversions (41 + 179), plus a `conftest.py` stub fix |
 | **ml#1976** | predecessor validated: 5 corrections, the P1.4 measurement, roadmap §13.1 decisions 8–10 |

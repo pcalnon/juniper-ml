@@ -52,7 +52,7 @@ restated. Read it, then note
   retirement candidate. Both now derive from the job's `TargetURL`. **Grep `util/ad-hoc/` for
   `temp_backups/Yamaguchi` before trusting any other tool.**
 - **`grep -q` over a JSON list is an existential test.** My Tier-2 gate accepted "any candidate
-  VERIFIED" — 1 pass + 16 failures would have authorised deleting the last fallback. Now total.
+  VERIFIED" — 1 pass + 16 failures would have authorized deleting the last fallback. Now total.
 - **`git commit -m "…backticks…"` in DOUBLE quotes executes them.** A backticked
   `` `rsync -a --checksum` `` ran and silently ate the text from the message. **Use `-F <file>`.**
 - **`rsync --checksum` on an EMPTY destination decides nothing** and costs a full extra source

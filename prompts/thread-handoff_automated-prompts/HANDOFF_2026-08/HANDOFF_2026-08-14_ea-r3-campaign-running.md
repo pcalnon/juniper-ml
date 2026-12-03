@@ -54,10 +54,10 @@ in-flight record.
    bit-identical before, both iteration-bound at 12 units). Expect units to track the cap
    (4→4, 8→8, 16→16, 32→32) with `early_stopped`, not `max_iterations`.
 3. Read the GPU trace; state plainly whether #512 held across 12 cells.
-4. Evidence note + PR, modelled on
+4. Evidence note + PR, modeled on
    `notes/JUNIPER_2026-08-13_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-R2-EH-RERUN-EVIDENCE.md`.
 5. This also unblocks **R-5** — the service-vs-CLI comparison is meaningless until the unit
-   budget is equalised, which this campaign does.
+   budget is equalized, which this campaign does.
 
 If the run died mid-way: `run_suite.py --resume <SUITE_ID>` skips cells already terminal in
 `registry.jsonl`. Check for stale lockdirs under `/run/user/1000/juniper-experiments` and

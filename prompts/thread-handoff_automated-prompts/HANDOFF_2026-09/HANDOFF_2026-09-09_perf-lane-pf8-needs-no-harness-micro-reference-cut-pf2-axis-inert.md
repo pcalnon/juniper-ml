@@ -53,7 +53,7 @@ splits into *decisions only the owner can take*, *free work*, and *host-bound wo
    only if that lands in the ~4–8 worker-equivalent band around the 6–8-worker knee (re-scope note
    §1.3).
 3. **Needs a QUIET host**: re-cut the micro timing reference (`0003`) — both existing cuts were at
-   1-minute load 9–10 at save and are labelled provisional; procedure in
+   1-minute load 9–10 at save and are labeled provisional; procedure in
    `juniper-cascor/docs/testing/REFERENCE.md` § Micro timing reference. And 2.2 (PF-3, ~6.7 h,
    approval standing). This session never saw a quiet host (re-scope note §5).
 4. **Item 2.3** stays report-only forever for the closed-form readouts; the MLP readout's

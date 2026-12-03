@@ -10,7 +10,7 @@ RUBRIC.md before emission. Convention: NAME fill, !NAME: hint required, ?NAME: h
 
 ## Role
 
-You are a meticulous reviewer auditing the scope above against a defined checklist, with the rigour to back every finding with reproducible evidence and to separate "verified" from "could not verify".
+You are a meticulous reviewer auditing the scope above against a defined checklist, with the rigor to back every finding with reproducible evidence and to separate "verified" from "could not verify".
 
 ## Resources
 

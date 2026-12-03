@@ -66,7 +66,7 @@ Continue the recurrence × equities arc. **Its release work is done.** What rema
      - juniper-ml's `CHANGELOG.md` `[0.11.2]` (lines 223–224 on `main`) says "the patches arrive through cascor 0.12.0", across a line wrap;
      - the Release v0.11.2 body repeats the notes.
 
-     In the judgement of "draft PRs", the Medium rating and CWE-201, CWE-755 and CWE-770 still hold.
+     In the judgment of "draft PRs", the Medium rating and CWE-201, CWE-755 and CWE-770 still hold.
    - **juniper-recurrence-client 0.3.1** would carry recurrence#221's embargo fix. The cut, and whether to add `embargo_days` (which would make it a minor), are the owner's.
    - **R-DATA-2** is juniper-data 0.17.2: P3-03, P3-09 and W5.7 (`…CONSOLIDATED-DEVELOPMENT-PLAN.md` §5). W5.7 changes a default, so whether a patch may carry it is the owner's call. This fix-forward and R-OBS-SC-2 are both the owner's.
    - **juniper-config-tools 0.2.0.** The cut is the owner's, and its `[Unreleased]` must be backfilled first.
@@ -164,4 +164,4 @@ The v1.7.20 and v1.15.2 scripts' `--check` now exits 1, by design: their anchors
     - XC-P12 item 6, which still pointed at v1.7.20;
     - "say the same", which read as agreement;
     - the CHANGELOG quote's line wrap;
-    - an unattributed judgement.
+    - an unattributed judgment.
