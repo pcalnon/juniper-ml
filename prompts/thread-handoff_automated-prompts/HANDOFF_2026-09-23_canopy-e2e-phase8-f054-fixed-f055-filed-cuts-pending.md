@@ -29,7 +29,7 @@ Continue the canopy E2E validation arc from Phase 8 of the ledger,
     - Lane B's clean room on v2 and v3: `double_pause` UNDONE 3/3 on v2, HELD 3/3 on v3;
     - Lane A2's independent harness: v1 0/5, v2 5/5;
     - live checks: 14/14 clicks during playback on v2 and on v3;
-    - mutation check v3: 20/20 caught by behaviour.
+    - mutation check v3: 20/20 caught by behavior.
 - **F-CANOPY-055 FILED (P1, OPEN): the top status bar never applies.**
   - `update_unified_status_bar` rides the shared 1 Hz `fast-update-interval` with no `running=` guard, and
     every response is evicted. `2026-09-23_status_bar_apply_census.py` scored NEVER-APPLIES on two legs.

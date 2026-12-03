@@ -69,7 +69,7 @@ because that handoff stays in the archive and will be read again.
    unmergeable"), which contradicts its own **Completed** section — that one lists the five-blocker
    chain correctly, with the 30-context fleet-union first. The predecessor is internally inconsistent,
    not uniformly wrong; the Key-context bullet is the half to distrust.
-   *The generalised lesson is still right, and is the one to carry:* never apply a fleet-union list to a
+   *The generalized lesson is still right, and is the one to carry:* never apply a fleet-union list to a
    per-repo rule. `required_status_checks` names each repo's actual CI job names and `code_scanning`
    names the tools that repo actually uploads SARIF for; neither can be uniform. The other seven rules
    can and should stay uniform.

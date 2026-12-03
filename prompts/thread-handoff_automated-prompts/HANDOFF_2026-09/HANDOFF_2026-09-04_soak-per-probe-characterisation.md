@@ -1,4 +1,4 @@
-# HANDOFF 2026-09-04 — soak per-probe characterisation
+# HANDOFF 2026-09-04 — soak per-probe characterization
 
 **UNVERIFIED.** Written under context pressure at the owner's instruction; nothing
 below was re-checked before writing. Verify every number and state claim before
@@ -6,7 +6,7 @@ acting. Commands to do that are in *Verify first*.
 
 ## Immediate task
 
-Finish **per-probe characterisation** of the pointer-follow soak. Drive the
+Finish **per-probe characterization** of the pointer-follow soak. Drive the
 ambiguous probes toward n≈8–10 to resolve which stratum each belongs to.
 
 The pooled verdict is **BET-FAILING** (terminal), so

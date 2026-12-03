@@ -28,7 +28,7 @@ Nothing is owed unless the owner asks. The arc's own work is done; what remains 
 ## Remaining work (the owner's)
 
 1. **A juniper-cascor release** to ship juniper-cascor#731. Until one ships, `test_accuracy` has no source. The release train's traps are in memory `reference_release_train_ceremony_traps_2026-09-09.md`.
-2. **ml#2064**: carry the labelled final block into `stats.json`, so `test_*` columns, including `test_accuracy` when the block reads `test`, can be emitted (the owner's "test later", option C). It follows juniper-ml#2369.
+2. **ml#2064**: carry the labeled final block into `stats.json`, so `test_*` columns, including `test_accuracy` when the block reads `test`, can be emitted (the owner's "test later", option C). It follows juniper-ml#2369.
 3. **The open §4 rows** of `…FLOOD-3-DISPOSITION.md`, all found on 2026-10-26 except where noted:
    - juniper-cascor: `src/tests/test_memory_budget_check.py`'s 40 tests never run in CI (open).
    - juniper-data: `docs/REFERENCE.md`'s workflow table lists 10 of the 14 workflows (open, low).

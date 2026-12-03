@@ -92,7 +92,7 @@ step 4's check text (finding 33); `util/safe_merge.py`'s commit text (finding 37
 ### Traps found this session
 
 - **The rehome tool conflicts on ADJACENT lines** (`util/ad-hoc/2026-11-12_rehome_worktree_edits_on_new_main.py`, through
-  `git merge-file`), even when the neighbouring change is identical on both sides. For `CHANGELOG.md` (a newer entry at the
+  `git merge-file`), even when the neighboring change is identical on both sides. For `CHANGELOG.md` (a newer entry at the
   same spot) and the plan's "Still open" lines: save your copy, `git checkout --` the file, rehome, `diff` main's against yours,
   and restore yours only if the diff is exactly your hunk; for the CHANGELOG, re-insert your entry instead.
 - **`util/ad-hoc/2026-10-03_b2_mutation_check.py` mutates the working tree in place** (restored by sha256). Never run it beside

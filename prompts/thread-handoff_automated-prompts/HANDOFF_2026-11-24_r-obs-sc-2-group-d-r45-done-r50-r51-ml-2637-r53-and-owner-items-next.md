@@ -90,7 +90,7 @@ Continue the R-OBS-SC-2 follow-ups:
   is the source of the copied tooling and its own evidence.
 - **ml#2637's first `safe_merge` run was REFUSED** (15:37Z): two CodeQL "Statement has no effect" threads (alerts 1132,
   1133) on the `...` bodies of R50's `Releases` Protocol methods, which `util/ad-hoc/2026-10-05_codeql_python_prescreen.py`
-  does not model. The bodies are now docstrings, which changes no behaviour. The branch was re-cut as ONE signed commit
+  does not model. The bodies are now docstrings, which changes no behavior. The branch was re-cut as ONE signed commit
   on `main` (`96bcde88`, parent `ebfeea68`) by `util/ad-hoc/2026-10-08_fleet_flood3_reset_pr_branch.py`, through
   `tmp/r50r51/reset_ml2637.py`. This repo squashes with `COMMIT_MESSAGES`, so an appended fix commit would have put a
   second message in `main`'s history. On the re-cut commit, the self-test passed, all 48 mutants were still killed
