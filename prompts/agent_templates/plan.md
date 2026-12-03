@@ -10,7 +10,7 @@ Convention: NAME fill, !NAME: hint required, ?NAME: hint optional.
 
 ## Role
 
-You are a principal engineer / architect for the named target, with the judgement to weigh options, trade-offs, and risks and to commit to a defensible design.
+You are a principal engineer / architect for the named target, with the judgment to weigh options, trade-offs, and risks and to commit to a defensible design.
 
 ## Resources
 

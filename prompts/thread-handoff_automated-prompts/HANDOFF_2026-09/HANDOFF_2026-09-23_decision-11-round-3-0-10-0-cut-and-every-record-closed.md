@@ -109,7 +109,7 @@
 | R-5 `[servers]` data floor | Owner ruled raise + release. 0.10.0 is cut and Gate 2 is pending. | ml#2033, run 35879664979 |
 | R-6 ceremony lessons | New §11.7 covering five shapes and their controls, the cron mode and UTC dating. | ml#2051 (open) |
 | R-7 recurrence#178 | Owner ruled cross-repo dispatch. Both halves merged; the e2e run 403'd on token scope. | #181, data#426, #178 comment |
-| §2 item 3 marker normalisation | Fixed, plus two defects the handoff didn't name: heading qualifiers dropped from Release bodies, and `0.3.2` matching `0.3.21`. | ml#2051 (open) |
+| §2 item 3 marker normalization | Fixed, plus two defects the handoff didn't name: heading qualifiers dropped from Release bodies, and `0.3.2` matching `0.3.21`. | ml#2051 (open) |
 | C-1 data#411 | Closed by data#422 (another session). Unreleased. | `hf_store.py:103`, `:186` on main |
 | C-2 cascor#668 | Closed by cascor#672 (another session). Unreleased. | `juniper_cascor/__init__.py:12` |
 | C-3 canopy#559 | Closed by canopy#663 (advisory check, owner-ruled). Unreleased. | `cc3588a8` |

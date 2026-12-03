@@ -1,0 +1,132 @@
+[
+ {
+  "id": "T-2",
+  "old": "A share verdict takes one of three values: SUPPORTED, REFUTED or NOT MEASURABLE. REFUTED needs an equivalence result (two one-sided tests) whose margin is below the plausible effect size (the SESOI below), on a configuration and dataset whose fitted-model floor (T1.2) is below that size; where the floor is above it, an unchanged result is NOT MEASURABLE, never REFUTED.",
+  "new": "A share verdict takes one of four values: SUPPORTED, REFUTED, INCONCLUSIVE or NOT MEASURABLE. REFUTED needs an equivalence result (two one-sided tests) on the statistic the share is measured in, whose margin is below the change T1.2 measures in that statistic for an injected effect of the plausible effect size (the SESOI below) on the same configuration and dataset, not below the SESOI itself (a fitted model attenuates an effect: in round 1's probe, at an injected R2 of 0.02, `returns_min`'s median out-of-sample R2 was 0.0137 against 0.0008 at R2 0, and raw carried row (a)'s 0.0000 up to an injected 0.1), and a fitted-model floor (T1.2, for the signal structure the cause would hide) below that size; where the floor is above it, an unchanged result is NOT MEASURABLE, never REFUTED (each row's refuted branch is read through this rule; where the floor is below it and neither test passes, the share is INCONCLUSIVE)."
+ },
+ {
+  "id": "T-14",
+  "old": "(round 1's probe: fitted floors near R2 0.02 for `returns_min` and above 0.1 for the raw carried rows, on one ticker)",
+  "new": "(round 1's probe: fitted 80%-power floors between R2 0.02 and 0.05 for `returns_min`, P(skill) 0.70 and 0.50 at 0.02 for ridge 1,000 and gcv, and above 0.1 for carried row (a) and a ridge-1e4 linear readout on raw inputs, on one ticker)"
+ },
+ {
+  "id": "T-8b",
+  "old": "T3.2's alignment contrast; T3.4's arms (iii) and (iv))",
+  "new": "T3.2's alignment contrast unless L0 grades O3 a DEFECT, Part 11; T3.4's arms (iii) and (iv))"
+ },
+ {
+  "id": "T-3",
+  "old": "the fitted model's 80%-power R2 at least twice the shrunk oracle's on the same configuration and dataset (T1.2),",
+  "new": "the fitted model's 80%-power R2 at least twice the shrunk oracle's on the same configuration, dataset and in-span linear signal structure (T1.2; on the i.i.d. structure, which no fitted model can see, the ratio is unbounded by construction, and on the non-linear one a linear readout's ratio also carries E2),"
+ },
+ {
+  "id": "T-4",
+  "old": "a heterogeneity test across folds (Cochran's Q on each fold's HAC-estimated coefficient of a pre-registered predictor, for example `returns_min`'s reversal) rejects at the pre-registered alpha / it does not, at a stated power",
+  "new": "a heterogeneity test across folds (Cochran's Q on each fold's HAC-estimated coefficient of a pre-registered predictor, for example `returns_min`'s reversal, estimated on the disjoint eval blocks: on the nested expanding training windows, at the study's one-ticker fold sizes, Q's size falls from 0.059 to 0.004 and its power against a drift of 0.3 in the standardised coefficient from 0.53 to 0.11, a design-review probe) rejects at the pre-registered alpha / it does not, at power at least 0.8 against a pre-registered drift size (below that power, NOT MEASURABLE)"
+ },
+ {
+  "id": "T-1a",
+  "old": "fixed in the Phase-1 pre-registration (Part 10) before any T1.2 result is read: the largest effect an RQ9-screened source reports in the nearest setting, mapped to daily single-stock R2 with its setting distance stated, or, where none exists, an economic SESOI from Q6 (the R2 at which a mean-variance investor's squared Sharpe ratio rises by a stated amount; the increment is R2 / (1 - R2)).",
+  "new": "fixed by a rule the Phase-1 pre-registration (Part 10) states before any LD, L0 or L1 result is read: the setting-distance order, each metric's mapping to daily single-stock R2, and the statistic taken over the RQ9-screened effects in the nearest setting (not their maximum, which carries the winner's curse and biases verdicts toward REFUTED and against E4); its value is computed by that rule from L1's catalogue and recorded before any T1.2 result is read. Where no screened effect exists, an economic SESOI whose amount that file states (the R2 at which a mean-variance investor's squared Sharpe ratio rises by that amount; the increment is R2 (1 + S^2) / (1 - R2), about R2 / (1 - R2) for a daily Sharpe ratio S near 0), with Q6's ruling, which comes at S, reported beside it."
+ },
+ {
+  "id": "T-7a",
+  "old": "L5's T1.2 on the study's datasets (its raw-input and representation arms would otherwise read a defective column as\n  E3),",
+  "new": "L5's T1.2 arms on the study's datasets that are read for E3 or as corrected floors (its raw-input and representation arms would otherwise read a defective column as\n  E3; the as-run arms that read the study's null are read for nothing else: the pooled design),"
+ },
+ {
+  "id": "T-5a",
+  "old": "round 1's leads put the eigen route above N3's ADEQUATE gate from d 24, Part 3.3)",
+  "new": "the eigen route exceeds N3's ADEQUATE gate from d 20 on a level input and d 21 on N(0, 1) drive, Part 3.3 and N7)"
+ },
+ {
+  "id": "T-11",
+  "old": "(mpmath 1.3.0 is in JuniperCascor1; python backend, about 0.03 s per 32 x 32 product at 30 to 60 digits, so under 1 s at d 100)",
+  "new": "(mpmath 1.3.0 is in JuniperCascor1; python backend: one `mpmath.expm` of the augmented system at dt/theta = 10 took 0.1 s at d 8 and 1.8 s at d 32, and at d 100 it runs 53 products of 101 x 101 at 309 bits, about 1.2 s each, so about a minute at dt/theta = 10 there and minutes per d over the sweep)"
+ },
+ {
+  "id": "T-11b",
+  "old": "at dt/theta = 10 for d >= 8;",
+  "new": "at dt/theta = 10 for d >= 4 (eps / ||expm(10 A)|| is 2e-6 at d 4);"
+ },
+ {
+  "id": "T-5b",
+  "old": "at the study's d {1, 2, 3, 4, 6, 8, 12, 16, 24, 32} plus 48, 64 and 100 (the paper's d for section 3.1)",
+  "new": "at the study's d {1, 2, 3, 4, 6, 8, 12, 16, 24, 32}, every d from 17 to 23 (where the eigen route crosses 1e-8 and then the ADEQUATE gate: Part 3.3, N7), plus 48, 64 and 100 (the paper's d for section 3.1)"
+ },
+ {
+  "id": "T-6",
+  "old": "(a normwise error is magnified in a column by its level-to-spread ratio: about 3e3 for AAPL's `total_shares` within a pre-split fold, so a normwise 1e-6, ADEQUATE, is about 3e-3 there); a column whose reference cross-window std is below 1e-8 of its magnitude",
+  "new": "(a normwise error can be magnified in a column by up to its level-to-spread ratio, about 3e3 for AAPL's `total_shares` within a pre-split fold; a design-review probe on fold 2's training rows at theta 21 and d 16 measured about 50x, 2.2e-7 against a normwise 4.3e-9); a column whose reference cross-window std is below 1e-8 of its feature's scale (the input's mean absolute level, as R1's threshold is defined, not the column's own magnitude: the higher-order columns of a constant input are themselves near 0, and graded against their own magnitude `cost_basis`'s columns score 47 at theta 21 and d 16 and 120 at theta 5 and d 8, while against the feature's scale no column of AAPL 2017-2024 look-back 64 exceeds 1e-6 at d <= 16 at theta 5, 21 and 91 on its fold-0 and fold-2 training rows)"
+ },
+ {
+  "id": "T-5c",
+  "old": "By round 1's leads the eigen route is adequate at the default d 16 and above N3's\nADEQUATE gate from d 24 (Part 3.3; N6's reconstruction departs from d 28), so N3 covers every d the study ran and sweeps\nbeyond.",
+  "new": "The eigen route is adequate at the default d 16 and above N3's\nADEQUATE gate from d 20 to 21 (Part 3.3, N7; N6's reconstruction departs from d 28 by round 1's leads), so N3 covers every d the study ran, the crossing between, and\nbeyond."
+ },
+ {
+  "id": "T-16",
+  "old": "beside its NPZ in the run directory its registry\nentry names,",
+  "new": "in the run directory its registry\nentry names (beside the NPZ for the 32 entries under `~/.local/state/`; the 12 development datasets' NPZs are not in `<source_run>/data/`),"
+ },
+ {
+  "id": "T-12a",
+  "old": "every known split and dividend present in the action columns",
+  "new": "every known split and dividend present in the action columns (dividends known from the cache's `close` / `adj_close` steps, splits from the SEC share-count steps LD1 reads)"
+ },
+ {
+  "id": "T-12b",
+  "old": "(they may differ only on dividend and split rows)",
+  "new": "(both are split-adjusted, so they may differ only on ex-dividend rows, beyond a tolerance stated with the check: the archive's one other difference, 1.0e-6 on NVDA 2015-06-17, sits in megacap5 and the pooled design, which a strict reading of LD's dataset rule would exclude)"
+ },
+ {
+  "id": "T-9a",
+  "old": "(3) (2)'s memory block with its head trained by Adam on the same train-fold standardisation instead of the closed-form ridge (solver only); then K1 configured as (3) (`memory_d` = F, `kernel_initializer=None`, no hidden cell, a linear head on standardised memory, float64), which must match (3)'s predictions within a stated tolerance (an identity check, not a rung);",
+  "new": "(3) (2)'s memory block with its head trained by Adam on the same train-fold standardisation and the same ridge objective, to a stated convergence tolerance (solver only: it must equal (2) within that tolerance); (3') the same head under the paper's training regime (Adam on unpenalised MSE, the best-validation checkpoint: regularisation only, which on the study's data decides cv_r2, its D); then K1 configured as (3') (`memory_d` = F, `kernel_initializer=None`, no hidden cell, a linear head on standardised memory, float64), which must match (3')'s predictions within a stated tolerance (an identity check, not a rung);"
+ },
+ {
+  "id": "T-9b",
+  "old": "rungs (1) to (3) are E3's and the solver's costs, (4) to (7) E2's.",
+  "new": "rungs (1) to (3) are E3's and the solver's costs, (3') the regularisation regime's, (4) to (7) E2's, each trained under (3')'s regime."
+ },
+ {
+  "id": "T-13",
+  "old": "(each configuration's centred, block-bootstrapped loss differential)",
+  "new": "(each configuration's centred, block-bootstrapped loss differential, its mean block length at least the loss differential's dependence length, h for an h-day overlapping target, so that the calibration series is not less dependent than the real one)"
+ },
+ {
+  "id": "T-1b",
+  "old": "and Part 1.2's SESOI are fixed earlier, in",
+  "new": "and Part 1.2's SESOI rule (its value follows from L1 by that rule, before any T1.2 result is read) are fixed earlier, in"
+ },
+ {
+  "id": "T-15",
+  "old": "(200 repetitions cannot tell 0 from 0.025, and a fitted model is conservative under the null)",
+  "new": "(a fitted model is conservative under the null: round 1's probe rejected in none of its R2-0 repetitions)"
+ },
+ {
+  "id": "T-10a",
+  "old": "on June's datasets regenerated by June's generators: juniper-data at the version June recorded (0.7.x for its sections 3 and 3.1, `>=0.8.0` for 3.2: the findings note's section 6) in an isolated environment under `tmp/`,",
+  "new": "on June's datasets regenerated by the nearest recorded generators: juniper-data at tag `v0.7.0` for its sections 3 and 3.1 and `>=0.8.0` for 3.2 (the findings note's section 6 records `>=0.8.0` for 3.2 and only \"before 0.7.1 from a source install\" for 3.1; section 3's results, juniper-recurrence `d527ca36` of 2026-06-19T00:09Z, predate the `v0.7.0` tag's commit, 03:50Z, and its PyPI upload, 08:12Z, so no exact version is on record) in an isolated environment under `tmp/`,"
+ },
+ {
+  "id": "T-10b",
+  "old": "their equality with June's shown before any comparison;",
+  "new": "June recorded no dataset hash, so the regenerated datasets are matched to June's only by each dataset's `n_windows` and `theta` in `bench/results/*.json` at `d527ca36` and `c5b8527a`, before any comparison (a mismatch drops the row; a match is not proof of equality);"
+ },
+ {
+  "id": "T-8a",
+  "old": "(iii) a linear model and gradient-boosted trees on a standard engineered own-ticker set (lagged returns 1 to 20, realised high-low range, volume change, distance to the 52-week high, day of week: E3's representation); (iv) the same plus market and sector inputs built in process from the pooled design's other tickers on the same dates (equal-weighted 20-stock and pool returns, their lags 1 to 5: E3's information set);",
+  "new": "(iii) a linear model and gradient-boosted trees on a standard engineered own-ticker set built from days up to t - 1, as `previous` sees them (lagged returns 2 to 21, realised high-low range, volume change, distance to the 52-week high, day of week: E3's representation; with day t's return in it, the arm would also carry O3, whose credit Part 11 assigns by L0's grade); (iv) the same plus market and sector inputs built in process from the pooled design's other tickers on the same dates (equal-weighted 20-stock and pool returns, their lags 2 to 6: E3's information set); their day-t variants are read only against arm (i)'s with-last-day contrast;"
+ },
+ {
+  "id": "T-7b",
+  "old": "its arms on the study's datasets run in Phase 2 on the columns the study ran (that floor reads the study's null, defects included) and again on LD's corrected columns after G2.",
+  "new": "its arms on the study's datasets run in Phase 2 on the columns the study ran (that floor reads the study's null, defects included, and is read for E4 and E6 as the study ran, never for E3) and again on LD's corrected columns after G2 (the arms E3's share reads)."
+ },
+ {
+  "id": "T-17",
+  "old": "and the largest ratios sit on the share and market-cap columns juniper-data#562 corrupts (E0)",
+  "new": "and among the columns that are not constant the largest ratio sits on `total_shares`, which juniper-data#562 corrupts (E0; `market_cap` magnifies a memory error about as the price columns do, a design-review probe)"
+ }
+]

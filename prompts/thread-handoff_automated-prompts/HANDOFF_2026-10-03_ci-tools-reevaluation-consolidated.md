@@ -164,4 +164,4 @@ curl -s https://pypi.org/pypi/starlette/json | python3 -c "import json,sys; prin
 - Worktree `.claude/worktrees/jolly-wibbling-pearl`, branch `worktree-jolly-wibbling-pearl` at `d0582a21`, still exists [VERIFIED 2026-10-03: `git worktree list`]. Per the 09-24 handoff it holds only uncommitted copies of ml#2020's files (all merged in `b6580529`) [UNVERIFIED — from the 09-24 handoff]. Removal needs the owner's signal.
 - The 09-11 banner's note g worktree set (30 sibling worktrees under `Juniper/worktrees/` plus `.claude/worktrees/luminous-inventing-crystal` and `.claude/worktrees/tender-splashing-wigderson`, the
   first holding untracked files) still exists in part: both session worktrees and at least `worktrees/juniper-cascor-worker--docs--handoff-word-count--20260830-2339--44358bf0` [VERIFIED 2026-10-03:
-  `git worktree list`, `ls -d`]. Cleanup is owner-signalled; `worktree remove` deletes ignored files silently.
+  `git worktree list`, `ls -d`]. Cleanup is owner-signaled; `worktree remove` deletes ignored files silently.

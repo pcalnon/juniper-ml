@@ -176,7 +176,7 @@ that question and answered it wrong for the one module with a consumer. Worse, *
 asserted the defect as correct** (`test_docs_reachable_and_exempt`), so every source re-read
 confirmed it. Before writing "latent": name the consumers, check each one's **construction** path
 (a shared package can lack the gate its forks have), and grep the consumers' tests for one asserting
-the current behaviour.
+the current behavior.
 
 ### 5.2 The sandbox refuses shell STRUCTURE, not sibling paths
 
@@ -305,4 +305,4 @@ changed the plan.
    were right.
 10. **Everything else survived.** The facts lens returned **zero refutations across 41 checks** —
     every SHA, count, line number and version floor reproduced. Round 28 is reliable on facts; it
-    failed on judgement and on recipes.
+    failed on judgment and on recipes.

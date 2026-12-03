@@ -103,7 +103,7 @@ Continue the **juniper-ml performance lane**. This session did the following:
 
 - **Do not read a run's top-level `f1` / `roc_auc` as test figures.** `metrics_final.json`'s top
   level is the **validation** split, the one training early-stops on. The test figures are
-  `eval_metrics.final`, labelled `split == "test"`.
+  `eval_metrics.final`, labeled `split == "test"`.
 - **Do not read `seed_policy: fixed` repeats as seed variance.** Axis 3's passes were
   bit-identical. They prove determinism and load-insensitivity, nothing more.
 - **Do not claim a seed marginal from a suite.** The service exposes no network `random_seed`, so
@@ -221,7 +221,7 @@ JUNIPER_EXP_CASCOR_SRC_DIR=/home/pcalnon/Development/python/Juniper/worktrees/ju
 
 **Outside PRs this session**: juniper-data#432 was filed (an issue). A cascor branch,
 `ci-probe/d6-advisory-positive-control-20260923`, was pushed, run and **deleted**, and its run
-cancelled after the unit legs finished. Two cascor worktrees were created and **removed**: the
+canceled after the unit legs finished. Two cascor worktrees were created and **removed**: the
 probe worktree and the micro-cut worktree.
 
 ## 7. Retained state — do not delete

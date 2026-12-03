@@ -39,7 +39,7 @@ Each is written with an edit script under `util/ad-hoc/` that has `--check`, in 
   - Tests: 27 passed. The control (the new test on the old workflow) exits 1. ruff 0.15.2 is clean.
   - The 0.17.1 `workflow_dispatch`, run 41027844552, passed on both legs. canopy's `juniper-data Schema Drift` run 41027857909 and recurrence's bench run 41027858881 both succeeded. **So `CROSS_REPO_DISPATCH_TOKEN` covers canopy.**
 - **juniper-deploy#266 is merged** (08:41:07Z, `3070bd7e`): cascor 0.12.0 → 0.13.0 at `docker-compose.yml:233` / `:427` and `k8s/helm/juniper/values.yaml:120`.
-  - GHCR index `sha256:721417527c4f…`, with amd64 and arm64 both labelled revision `61a67c53` (`v0.13.0`).
+  - GHCR index `sha256:721417527c4f…`, with amd64 and arm64 both labeled revision `61a67c53` (`v0.13.0`).
   - The pulled image reports cascor 0.13.0, observability 0.4.1, service-core 0.7.1 and data-client 0.6.0, on Python 3.14.10.
   - `scripts/verify_published_images.py --fail-on-stale` exits 0; the control on the old pins exits 1.
   - CI was all green, the helm tests included. They cannot run in this sandbox (see the rules).

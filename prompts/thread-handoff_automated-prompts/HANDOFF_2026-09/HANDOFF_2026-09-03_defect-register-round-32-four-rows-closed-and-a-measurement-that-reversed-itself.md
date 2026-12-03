@@ -35,7 +35,7 @@ the fourth grouping to do so.
    anchors are dead and must be re-read first.** `total = len(filtered)` is `storage/base.py:537`
    (not `:504`) and the cursor path `:545-548` (not `:515`); data#313 shifted them **ten minutes
    after** ml#1539 recorded them as "re-verified". The substance holds: the whole filtered set is
-   materialised then sliced, **on the cursor path too** — so `APD-DATA-011`'s keyset work fixed
+   materialized then sliced, **on the cursor path too** — so `APD-DATA-011`'s keyset work fixed
    pagination's *correctness* half and left this *performance* half untouched. register:558 and
    :627-628 carry the same dead anchors and need correcting.
 4. **CORRECTED BY VALIDATION — the split is 14 parked / 4 UNPARKED, and this draft had it wrong.**
@@ -270,7 +270,7 @@ For the successor validating this document, attack in this order:
    the attributed PR number matches. Round 30 shipped pre-squash branch tips here.
 2. **§1's expected values** — re-derive all three independently; they must agree with each other.
 3. **§4's `arc_agi` claim** — the strongest claim in the document. Verify `(0, 900)` was real (the
-   pre-fix behaviour is reconstructable from data#318's diff) and that 1.30 s is reproducible.
+   pre-fix behavior is reconstructable from data#318's diff) and that 1.30 s is reproducible.
 4. **§3's precedent correction** — read register:674, :679, :984 and §6 of
    `notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md` yourself.
 5. **§0.4's "no unparked rows left"** — recount the park text for all 18 open ids. This lineage has
@@ -370,7 +370,7 @@ cascor#604 (`3af59bd`) recorded that cascor's fork implements service-core's
 `src/api/workers/coordinator.py:185`). It appeared in **no** register row, **no** handoff, and
 `tests/test_service_fork_drift.py` covers neither symbol (`grep -c` → 0). Recorded in the
 register's §2.3 as an explicitly unnumbered observation, with the reason it is invisible to the
-guard registry: the registry keys on named guards, and this drift is **same behaviour, different
+guard registry: the registry keys on named guards, and this drift is **same behavior, different
 public API**.
 
 ### Carried forward — not actioned, and each needs a decision or a session of its own

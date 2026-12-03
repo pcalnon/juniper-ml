@@ -166,7 +166,7 @@ read §3 below before quoting any figure.
   `run_suite.py:306-307`, `:352-359` (writes overrides, hard-codes its own budget); launcher exports
   nothing (`experiment_stack.bash:633`, `:647`); cascor `api/settings.py:142-144` projects
   `service:` only; `main.py:305-320` reads `dataset.params` + `training.params` only;
-  `parallelism/blas_threads.py` "do nothing" by policy; `api/__init__.py:14-16` honours
+  `parallelism/blas_threads.py` "do nothing" by policy; `api/__init__.py:14-16` honors
   `JUNIPER_CASCOR_BLAS_THREADS` if set. All 27 sweep run directories (21 reported cells), the 5
   baseline cells and the 7 PF-2 probe cells carry `thread_env` all-`null`. Probe note §4.1.
 - **The burst, narrowed not attributed**: `util/ad-hoc/2026-09-10_torch_thread_pin_probe.py` —

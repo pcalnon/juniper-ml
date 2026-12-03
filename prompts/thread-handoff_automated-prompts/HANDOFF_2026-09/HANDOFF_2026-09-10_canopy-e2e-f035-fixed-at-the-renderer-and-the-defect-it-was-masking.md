@@ -47,7 +47,7 @@ measured, or superseded. Along the way:
 - **Closed**:
   - F-CANOPY-048: the replay block's two-callback cycle; canopy#658.
   - F-CANOPY-052, closed on the row's own script, with its mechanism corrected.
-  - F-CANOPY-038, in behaviour.
+  - F-CANOPY-038, in behavior.
   - F-CASCOR-004: juniper-cascor#674.
 - **Filed, open**: F-CANOPY-054 (P2), unmasked by #658.
 - **Refuted before it shipped**: the first F-053 fix design, which would have re-broken F-CANOPY-027.
@@ -81,7 +81,7 @@ measured, or superseded. Along the way:
 | 5 | the 27–37 s full-history regression | **MEASURED**: the full refetch lands every **32.4 s** (p50, n=3) against about 5 s before #613, with the guarded lane cycling every 6.5 s. Recommendation, not taken: `FULL_HISTORY_POLL_TICK_MODULUS` → 1 |
 | 6 | the ~4–5 s re-enable overhead | **EXPLAINED BY MEASUREMENT.** It is the page's response-delivery latency: p50 5.09 s at idle against a ~30 ms network leg. A CPU profile shows the main thread 0.1% idle, 85% of it in dash-renderer's dispatch bookkeeping |
 | 7 | re-baseline after #614/#618 | **DONE by construction.** Every leg used on 09-10 and 09-11 is gone; everything was re-measured on `main` |
-| 8 | Phase 5 items 3/5/6/7/9 | 3 → the Candidate Metrics rows re-driven one tab per browser (F-053). 5 → the M-DATASET-17..26 owner question stands. 6 → retired: F-035 is closed on source + clean room, and the dispatch probe's verdict strings are quoted nowhere. 7 → **F-CANOPY-038 FIXED** in behaviour (1 carried + 10 `no_update` per 90 s; test gap stands). 9 → the M-TOPOLOGY-16 fade half is still owed |
+| 8 | Phase 5 items 3/5/6/7/9 | 3 → the Candidate Metrics rows re-driven one tab per browser (F-053). 5 → the M-DATASET-17..26 owner question stands. 6 → retired: F-035 is closed on source + clean room, and the dispatch probe's verdict strings are quoted nowhere. 7 → **F-CANOPY-038 FIXED** in behavior (1 carried + 10 `no_update` per 90 s; test gap stands). 9 → the M-TOPOLOGY-16 fade half is still owed |
 
 ### §0 PREFLIGHT is stale — what is true now
 
@@ -204,7 +204,7 @@ BLOCKED with a pattern that has **no trailing pipe**, or `C2.10-03`'s `BLOCKED (
 and you get 20.
 
 **What this session settled.** F-CANOPY-035's mechanism, read out of the shipped dash-renderer bundle
-(`dash_renderer.dev.js`, unminified in `JuniperCanopy1`, dash 4.2.0) rather than inferred from behaviour:
+(`dash_renderer.dev.js`, unminified in `JuniperCanopy1`, dash 4.2.0) rather than inferred from behavior:
 `:2698` discards a response whose callback has left `watched`; `:3027` evicts a `watched` entry the instant
 the same identity appears in `requested` (`concat(watched, requested)` grouped by `getUniqueIdentifier`,
 each group sliced `[0:-1]`, `requested` concatenated LAST). `getUniqueIdentifier` hashes **one callback's
@@ -391,7 +391,7 @@ they have landed before assuming the numbers here are the ones on `main`.
 
 **juniper-canopy** — `main` at `b792256` carries the F-CANOPY-035 fix. **#614 is the strand repair** that
 round-1 validation forced (a network-level fetch failure permanently disables the guarded Interval); check
-its state before reading `:8053`'s behaviour as final, since that leg predates it. The fix worktree
+its state before reading `:8053`'s behavior as final, since that leg predates it. The fix worktree
 `juniper-canopy--fix--f035-metrics-store-running-guard--20260910-0459--8cfb29ac` is clean at HEAD
 **`6f04da6e`** and **is serving `:8053`** — do not remove it while that leg runs. Its branch
 `fix/f035-metrics-store-running-guard` was deleted on merge. The strand repair has its own worktree,

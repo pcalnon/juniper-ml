@@ -39,7 +39,7 @@ Merge approval is not carried: ask before the first merge.
     the `[0.8.0]` watchdog entry.
   - **Review.** Three rounds, recorded in `reports/e2e-canopy-2026-09-02/consensus/2026-10-08_validator_reports_canopy731_pacer_rounds1-3.md`.
     The six lane reports there are condensed; the full texts are in this session's transcript. Round 3 changed no
-    behaviour-relevant conclusion, so the review ended.
+    behavior-relevant conclusion, so the review ended.
   - **Tests.**
     - The full canopy unit suite passed on commit 2: 6,819 passed, 0 failed.
     - Regression, integration and UI (33 passed, 1 xfail) passed.

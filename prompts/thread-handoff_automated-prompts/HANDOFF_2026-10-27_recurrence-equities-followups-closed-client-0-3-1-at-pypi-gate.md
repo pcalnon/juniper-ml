@@ -39,7 +39,7 @@ Continue the recurrence × equities arc:
      - the ceremony ran from a clean juniper-ml worktree at `ecc05079`;
      - Release `juniper-recurrence-client-v0.3.1` at 23:10:24Z, tag at `717f2a80`;
      - archive juniper-ml#2367 auto-merged (23:40:40Z, `edcbb024`);
-     - **publish run 40417898021**: TestPyPI OK (wheel and sdist at 23:21Z); `Publish to PyPI` is **waiting** at env `pypi` (id 16691727515). It is re-runnable until **2026-11-25 23:10Z** and cancelled on **2026-11-30 23:10Z**.
+     - **publish run 40417898021**: TestPyPI OK (wheel and sdist at 23:21Z); `Publish to PyPI` is **waiting** at env `pypi` (id 16691727515). It is re-runnable until **2026-11-25 23:10Z** and canceled on **2026-11-30 23:10Z**.
   5. **canopy#776: accept the post-swap Confirm change.** Merged 2026-10-27 00:44:30Z as `c7846b4e`, after its re-run CI went green (21/21). #735 and #736 are closed.
   6. **canopy#777: merge as designed, then dispatch once.** Merged 2026-10-27 01:08:22Z as `33619d6d`, and #737 is closed. The first `workflow_dispatch` on `main` (run 40430795877) passed: "no drift: 7 generators in 2 fixture(s) match juniper-data 0.17.1". It already covers #776's flat-`equities` snapshot.
 - **canopy#776** (Closes #735, #736; task-executor agent, finished in place after the agent hit the session limit):
@@ -66,7 +66,7 @@ Continue the recurrence × equities arc:
        - a new `run_suite.py --reaggregate` launches nothing;
        - a non-finite value fails any acceptance band;
        - `final_accuracy` is refused.
-     - **Still owed**: `test_accuracy` needs a juniper-cascor release (the owner's call; #731 is unreleased) AND ml#2064's labelled block.
+     - **Still owed**: `test_accuracy` needs a juniper-cascor release (the owner's call; #731 is unreleased) AND ml#2064's labeled block.
      - **Possibly stale**: `…CONSOLIDATED-DEVELOPMENT-PLAN.md` around lines 570 and 809 ("P5-11 (ml#2064) first"), and P6 OD-3 in `reports/2026-10-04_consolidated-development-plan/extraction-P6-perf.md:87`.
 2. **The owner's items.** Surface them; do not act on them.
    - **Approve juniper-recurrence-client 0.3.1's `pypi` gate** (run 40417898021; the deadlines are above). Then update the parent `Juniper/AGENTS.md` RELEASED paragraph, which names the client as "Unmoved … 0.3.0". That file is on this host only and unversioned.

@@ -78,7 +78,7 @@ All of them are single-lane. The report in the round-2 archive has the evidence 
     has an edge sum of 1.
   - Edge self-time gives **29.2 %**, which is Lane A3's STRICT bound.
   - Fix `…ROADMAP.md`'s decision-1 CORRECTION, `HANDOFF_2026-09-22_…` row 8, and §8.2's dissent
-    (close it in A3's favour). The gate's decision is unchanged.
+    (close it in A3's favor). The gate's decision is unchanged.
 - **B2 and B3: the P4 forward hazard is mis-stated.**
   - Under decision 5's A2-bind, `Logger.<level>` IS the default `BoundLogger`'s bound method
     (`util/ad-hoc/2026-09-10_p41_a2bind_prototype.py:128`). So cascor#680's

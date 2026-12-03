@@ -62,7 +62,7 @@ feedback_headless_merge_approval_policy.md: a handoff cannot carry it). Rulings 
       land.
    f. ml-propose. Tree .claude/worktrees/agent-a89a45162cee4b2e8, deliverables tmp/flood4r2/ml-propose/r2/. Lands after
       ml-tests.
-   g. ml-docs: build it after d (post-ml-code behaviour: ruling 15, strict fail-closed per ruling 16 with a quote-aware
+   g. ml-docs: build it after d (post-ml-code behavior: ruling 15, strict fail-closed per ruling 16 with a quote-aware
       follow-up planned, the effort ruling, #2470 and #2490 rewritten), validate, land.
 
    juniper-data:
@@ -124,7 +124,7 @@ The record (#2530) covers rulings 1-14 only. Rulings 15-17 go in the record-upda
 
 ## Traps (new this session)
 
-- **A batched API push can leave the final head with no Actions runs.** On #2530, ten `createCommitOnBranch` commits got runs only on intermediate heads, and those runs were cancelled. Fix: re-upload one file byte-identical with `util/push_signed_commit.py`. Check `actions/runs?head_sha=<final>` before arming a merge gate. See auto-memory `reference_github_pr_ci_trigger_traps.md` trap 5.
+- **A batched API push can leave the final head with no Actions runs.** On #2530, ten `createCommitOnBranch` commits got runs only on intermediate heads, and those runs were canceled. Fix: re-upload one file byte-identical with `util/push_signed_commit.py`. Check `actions/runs?head_sha=<final>` before arming a merge gate. See auto-memory `reference_github_pr_ci_trigger_traps.md` trap 5.
 - **CodeQL raises alerts the prescreen does not model:** a constant in a conditional, an unused global, and a module imported both ways. Each opens a review thread that blocks the merge until the code is fixed; the threads then auto-resolve.
 - **`TMPDIR` at 80 characters or more makes CPython multiprocessing silently use `/tmp`.** An N-1 builder pointed `TMPDIR` at its worktree and wrote to `/tmp/pymp-*`; it disclosed and cleaned up. Tell agents never to set `TMPDIR` to a worktree. The auto-memory `feedback_never_write_to_tmp_use_repo_tmp.md` already records this.
 - **Agents without isolation write helpers into the orchestrator's `util/ad-hoc/`.** Name them `2026-11-08_flood4r2_*`: the `flood4_` glob would ship them. M-1's five had to be renamed.

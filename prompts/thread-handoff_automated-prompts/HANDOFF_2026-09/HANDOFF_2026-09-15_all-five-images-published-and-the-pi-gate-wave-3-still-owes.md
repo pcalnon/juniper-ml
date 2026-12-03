@@ -195,7 +195,7 @@ there is no `py-modules` entry. See `project_canopy_wheel_omits_toplevel_modules
 Nothing above is wrong — canopy `0.8.0`'s **image** was verified and is fine — but the two artifacts
 of one Release have independent health, and **the container is exactly what hid this for four
 releases**: it runs from the source tree with `PYTHONPATH=/app/src`, so the missing modules resolve
-there and only there. Wave 3 pins images and is unaffected. Do not generalise "the image is
+there and only there. Wave 3 pins images and is unaffected. Do not generalize "the image is
 verified" into "the release is good", in either direction.
 
 ### Settle this before touching juniper-deploy
@@ -351,7 +351,7 @@ subagents unasked. Author-verified. Where that is strong and where it is not:
   merge confirmed against the API, never from an exit code.
 - **Strong (measured, not reasoned)**: the Wave 3 census — all 9 compose lines read, not sampled.
   The worker's empty ship-path diff — the full 23-file list read.
-- **Weaker**: the environment repair is verified by tool behaviour (`pre-commit`, `flake8`, a torch
+- **Weaker**: the environment repair is verified by tool behavior (`pre-commit`, `flake8`, a torch
   matmul, a CUDA probe), **not** by running cascor's suite, which has its own prerequisites. Three
   packages resolve from user site rather than the env.
 - **Weaker**: Docker Hub's limits are read off docs.docker.com, never exercised against an account.

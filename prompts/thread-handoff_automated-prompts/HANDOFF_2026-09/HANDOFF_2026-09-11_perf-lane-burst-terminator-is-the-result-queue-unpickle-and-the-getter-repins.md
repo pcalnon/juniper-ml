@@ -81,8 +81,8 @@ Successor to
 >
 > **Why it matters, narrowly.** The headline *"cascor#531's candidate-phase penalty does not
 > reproduce"* rests on candidate-phase **wall time** alone. Wall time is epochs × time-per-epoch,
-> so a flat wall is equally consistent with *no effect* and with *two effects cancelling* — and
-> cancelling is live, because the ruling's §1 records two channels moving oppositely (throughput
+> so a flat wall is equally consistent with *no effect* and with *two effects canceling* — and
+> canceling is live, because the ruling's §1 records two channels moving oppositely (throughput
 > 1.26× → 1.14×, epoch count 1.21× → 1.03×). The epoch-count channel is numerics-driven, so it
 > bears on result **identity**, not merely speed.
 >
@@ -212,7 +212,7 @@ decisions remain owner-gated, unchanged in substance.
    larger-payload route; its interposer alternative is an LD_PRELOAD-class native shim and is not
    S. The third is **not S** — `ptrace_scope` is 1 here and the arc's standing rule is not to
    modify juniper-cascor, so reading the ICV inside a live listener needs a new mechanism:
-   - **The exact rebuild path inside the worker payload that re-pins.** Localised to the
+   - **The exact rebuild path inside the worker payload that re-pins.** Localized to the
      `result_queue.get()` that unpickles the first `CandidateTrainingResult`; a plain
      `pickle.loads` of a 64² tensor does **not** reproduce it, so it is something about the real
      payload (size, or the storage-rebuild path for a tensor created in another process). Needs a
@@ -234,7 +234,7 @@ decisions remain owner-gated, unchanged in substance.
 - **Do not say the ICV drop "ends the burst".** Measured and refuted twice (the burst was over 2.90
   s / 3.49 s earlier). The true claim is the narrower one: the drop is why *later* passes do not
   burst.
-- **Do not generalise "a matmul re-pins"** from the sustained arm, or "unpickling re-pins" from the
+- **Do not generalize "a matmul re-pins"** from the sustained arm, or "unpickling re-pins" from the
   real payload — the one-shot matmul and the small-tensor unpickle both do **not**.
 - Do not quote this session's cores or ms as run-tier figures: the evidence files' own one-minute loads run 9.20–12.10, and the host was at 20.30 when the session opened. Quote the per-file figure, never a band. The
   discriminations are structural and load-insensitive; the magnitudes are not.
@@ -270,7 +270,7 @@ decisions remain owner-gated, unchanged in substance.
 - **The attribution note's §5 step 2 — its one INFERRED link — is now measured.** Constructor
   thread **2**, training thread created afterwards **16**. Also: *importing torch* pins the
   importing thread to **8**, so a fresh thread's 16 is libgomp's default, not torch's.
-- **The terminator, localised to one call.** ICV 16 at `_collect_training_results:before`, already
+- **The terminator, localized to one call.** ICV 16 at `_collect_training_results:before`, already
   **2** at the first `_validate_training_result:before`; between them the only thing that runs is
   `result_queue.get()`. Enclosing stack, as the reducer prints it: `train_candidates > _execute_candidate_training >
   _execute_parallel_training > _collect_worker_results > _collect_training_results >
@@ -324,7 +324,7 @@ interpretable**. Fix the checkpoint before quoting anything.
 - `~/.local/state/juniper-experiments/suites/pf8-icv-checkpoint-20260911/` — **4 files**:
   `getter-side-effect.json` (the two-arm proof), `icv-map.json` (nine op-class arms),
   `growth.json` (3 growth iterations, the canonical run), `growth-bisect.json` (2 iterations, the
-  deepest wrap set — the §3.5 localisation).
+  deepest wrap set — the §3.5 localization).
 
 ---
 

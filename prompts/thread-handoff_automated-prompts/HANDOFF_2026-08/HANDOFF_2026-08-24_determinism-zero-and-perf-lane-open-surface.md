@@ -66,7 +66,7 @@ does not exist. §8 has the working re-derive command.
 
 Two things that are **not** evidence, contrary to an earlier draft of this document:
 
-- **The exit code does not guard the correlation marker.** The analyser's stale-anchor `exit 2`
+- **The exit code does not guard the correlation marker.** The analyzer's stale-anchor `exit 2`
   covers only `span_s` / `cand_total_s` / `cand_epochs`, plus the global "no usable runs" path. A
   dead `RE_CORR` still prints `0/190 = 0.000` and exits 0 — betrayed only by `values/run=[0]`.
   Verified by monkeypatching each marker dead in turn. The correlation zero rests on the
@@ -104,7 +104,7 @@ quiet host:
 1. **1-second resolution.** Log timestamps carry no sub-second field, so every figure above is an
    integer count of seconds. The CLI span takes exactly **two** values (15 s ×12, 16 s ×8) and its
    reported sd of 0.5026246899500346 equals `sqrt(20/19 × 0.4 × 0.6)` to 16 digits — i.e. it is
-   precisely the quantisation of a near-constant span. **The CLI's "cv 3.3%" measures the clock, not
+   precisely the quantization of a near-constant span. **The CLI's "cv 3.3%" measures the clock, not
    the host.** The service arm (5 distinct values, 16–20 s) does carry real dispersion. Sizing a
    cap-4 CLI comparison needs sub-second timestamps that this instrument does not emit.
 2. **The arms ran as blocks, not interleaved** (service 00:37–00:50Z, then CLI 00:50–00:58Z) —
@@ -113,7 +113,7 @@ quiet host:
    190–250 s). **The cross-arm span delta (15.4 vs 17.4 s) is therefore not load-controlled.** Only
    the within-arm dispersions are.
 3. **Detectability ≠ cv.** At n=20 the cross-arm span difference resolves to ≈0.6 s (≈4% of the CLI
-   span) at 80% power — but per caveat 1 the underlying sd is a quantisation artefact anyway.
+   span) at 80% power — but per caveat 1 the underlying sd is a quantization artifact anyway.
 
 ### 1.3 NEW, and unexplained: the two arms still disagree with each other
 
@@ -125,7 +125,7 @@ now internally reproducible; they are not reproducible *against each other*.
 > not the same quantity: **the CLI arm runs with no validation split at all** — every in-loop record
 > reads `validate_training: Iteration N (no val data)` — so its 0.5550 is a *post-fit test-set*
 > accuracy from `SpiralProblem.evaluate`, while the service's 0.5700 is an *in-loop validation*
-> accuracy that also feeds patience and early stopping. The analyser's own docstring carries a
+> accuracy that also feeds patience and early stopping. The analyzer's own docstring carries a
 > "CROSS-ARM ACCURACY CAVEAT" forbidding exactly this comparison. `train` and `candidate epochs`
 > survive; `val` does not.
 
@@ -166,7 +166,7 @@ Each was a live hypothesis, tested and killed. Cheap to re-propose, expensive to
 | **The pool is created ONCE** for 16 rounds, not re-forked per iteration | residual note §4.4a |
 | **cProfile is the wrong instrument for timing** — it *destroys* the effect (9.2 ms/epoch gap reads 1.9 ms; per-call 0.944). Use `py-spy --native` | residual note §4.3b |
 | **BLAS thread count is not the driver** — `threads=1` does not fix determinism; `OMP=2` costs 1.016×. Revived once from 8 runs split 4/4, and died again | reproducibility note §3.8 |
-| **The arrival-order tie-break ("near-tie") is not the mechanism** — `_process_training_results` stable-sorts an arrival-ordered list and the pool completed in a different order on 28/28 pairs, yet **0** divergences localised to selection-given-equal-correlations. This is the first thing anyone proposes for §4.2 and §4.11; it is dead | reproducibility note §3.2 |
+| **The arrival-order tie-break ("near-tie") is not the mechanism** — `_process_training_results` stable-sorts an arrival-ordered list and the pool completed in a different order on 28/28 pairs, yet **0** divergences localized to selection-given-equal-correlations. This is the first thing anyone proposes for §4.2 and §4.11; it is dead | reproducibility note §3.2 |
 
 ### 1.7 The documents this handoff is shorthand for
 
@@ -257,7 +257,7 @@ explicit third argument.** The post-arc run used `determinism-n20-postarc`.
 Re-using an existing `OUT_ROOT` does **not** cleanly overwrite it, which is worse than loss:
 `provenance.json` is **truncated** (destroying the SHA that makes the old data interpretable) while
 `cli_arm.log` and `cli_load.jsonl` are **appended**, and the per-run trainer logs reuse the same
-`cli-NN/logs/`. The analyser merges rotated log siblings oldest-first, so it will parse **two builds
+`cli-NN/logs/`. The analyzer merges rotated log siblings oldest-first, so it will parse **two builds
 as one run** and emit a plausible, wrong fingerprint on the arc's headline question.
 
 **A campaign's SERVICE arm does NOT live in its `OUT_ROOT`.** `registry.jsonl` points at top-level
@@ -523,7 +523,7 @@ shipping a web stack in a trainer. **The import edge is still not traced** — t
   required-k); sweep roll-up `2026-08-22_h2h_sweep_ratios.py`.
 - **3-seed spread at cap 128** — still NOT MEASURED. As a task: copy
   `e-m-h2h-paired-cap64.yaml` to a cap-128 variant, 3 seeds × 2 arms via
-  `2026-08-21_h2h_paired_campaign.bash`, analyse with `_paired_ratio.py`. **Cost gate first**: a
+  `2026-08-21_h2h_paired_campaign.bash`, analyze with `_paired_ratio.py`. **Cost gate first**: a
   cap-64 CLI leg wrote a 637 MB trainer log (§6), so cap 128 may be log-bound rather than
   wall-bound. Extrapolate from §1.2 before committing the host; if the budget does not clear, say so
   and park it explicitly rather than carrying it to a fourth handoff unchanged.
@@ -593,7 +593,7 @@ the **only** item on the open surface with no tracker — cascor#568–573 cover
 ### 4.13 TABLED — logging redesign (cascor#573, owner-raised)
 
 **The owner decides timing. Do not start without them.** Scope as raised: a clean stream to
-stdout/stderr; richer sinks (formatted, colourised file output); **per-logger** levels settable via
+stdout/stderr; richer sinks (formatted, colorized file output); **per-logger** levels settable via
 config file *and* environment variable; possibly streaming to an ELK/Kibana backend.
 
 Deliberately **not** folded into #563: F1 was a hot-path bug fix any redesign would have to make
@@ -634,10 +634,10 @@ stdout unconditionally (which is why pytest summaries vanish locally, §6). Full
    the correlation marker, and `length_mismatch=0` is entailed by the zero it was offered as
    evidence for. **A reassuring list of reasons is not a check until each reason is tested.**
 9. **A timing figure is not a noise floor until you know the instrument's resolution.** §1.2's CLI
-   span looked like a 3.3% cv and is actually 1-second quantisation of a near-constant value — its
-   sd matches the quantisation formula to 16 digits.
+   span looked like a 3.3% cv and is actually 1-second quantization of a near-constant value — its
+   sd matches the quantization formula to 16 digits.
 10. **Never compare two fields across arms until you have confirmed they mean the same thing.** The
-    `val` column exists on both arms and means different things on each (§1.3); the analyser
+    `val` column exists on both arms and means different things on each (§1.3); the analyzer
     documents that caveat and an earlier draft published the delta anyway.
 
 ---

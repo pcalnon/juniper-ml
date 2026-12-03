@@ -26,7 +26,7 @@ REVERSED** (both P-1a and P-1b abandoned); **10 COLLAPSED** (no guard needed). P
 `shuffle_and_split` / `temporal_split_index` and are **index-disjoint by construction**.
 
 The arc's net effect on the partitioning mechanism was **zero code change**: it established the
-shipped behaviour was already correct, and that four proposed improvements (P-1a, P-1b, the guard,
+shipped behavior was already correct, and that four proposed improvements (P-1a, P-1b, the guard,
 the row-reuse gate) would each have made things worse or caught nothing.
 
 | PR | repo | what |
@@ -42,7 +42,7 @@ the row-reuse gate) would each have made things worse or caught nothing.
 | ml#1599 | juniper-ml | row-reuse gate dropped |
 | cascor#616 | juniper-cascor | inline test-partition ingress |
 | data#322 | juniper-data | seed defaults (#319) |
-| data#323 | juniper-data | normaliser fit scope (#314) |
+| data#323 | juniper-data | normalizer fit scope (#314) |
 | data#333 | juniper-data | circular import (#316) |
 | data#343 | juniper-data | Postgres model-derived schema (#320) |
 
@@ -83,7 +83,7 @@ artifact all five `*_full` arrays already have `_train`/`_test` siblings.
    When a property genuinely needs a subprocess (import cycles, import-time env resolution), add
    in-process tests for the same lines or the gate fails.
 3. **The sequence-safety waiver value is a WHITESPACE-SEPARATED SYMBOL LIST, not prose.** A
-   justification sentence is tokenised into words, matches nothing, and the screen still fails.
+   justification sentence is tokenized into words, matches nothing, and the screen still fails.
    Rationale goes in the commit BODY. See `reference-sequence-safety-local-repro` memory.
    Extract-and-derive trips it routinely even when capability increases.
 4. **A `# nosec` on a `return f"""` line lands INSIDE the string** and silently corrupts the

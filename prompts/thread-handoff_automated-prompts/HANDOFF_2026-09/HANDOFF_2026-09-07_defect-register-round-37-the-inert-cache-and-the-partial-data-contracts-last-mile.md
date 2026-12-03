@@ -153,7 +153,7 @@ open, 16 are parked; `-019` is the one unparked row and §0.4 says what actually
    from round 35's validation and still unactioned:
    - `EQUITIES_DEFAULT_USE_CACHE = True`, so **on a warm cache the generator never executes the
      empty-units guard and never reaches the rescue ladder** — the "451 → 463" and "≥28 of 37"
-     figures describe **cold-cache** behaviour only.
+     figures describe **cold-cache** behavior only.
    - A payload cached between 2026-06-03 and the truthy-empty fix would hold
      `{"units": {"shares": {}}}` and **permanently** short-circuit both rescue paths for that CIK.
      Latent on this machine (0 of 485 cached payloads are empty) but real.
@@ -168,7 +168,7 @@ open, 16 are parked; `-019` is the one unparked row and §0.4 says what actually
 
 11. **The other 16 open register rows are PARKED and need owner unparking before any session may
     action them.** That is the register's own operating rule, not a preference — do not action one
-    on your own judgement.
+    on your own judgment.
 
 12. **NEW, found validating this document — `equities_seq` binds no deployment defaults, and that
     poisons its cache key.** `bind_deployment_defaults` is defined only on `EquitiesGenerator`
@@ -338,7 +338,7 @@ the corrections were re-derived from source before being applied.** What they ch
 | "prefer fixing the OR" in §0.3 | **Withdrawn** — the OR is deliberate, documented in five places, and pinned by `test_request_cannot_opt_out_of_deployment_allow_truncation` |
 | "it also rides the WS training stream" | **Wrong for canopy's case** — `get_status()` reaches WS only in a one-shot at connect |
 | "Postgres already pushes down, so a LocalFS-shaped fix would regress it" | **Wrong method** — the pushdown is in `list_datasets`, not on the `/filter` path |
-| §0.7 "understated 0.638%" | **Direction inverted** — it is OVERSTATED, and 40 days is 1 of 3 episodes totalling 103 |
+| §0.7 "understated 0.638%" | **Direction inverted** — it is OVERSTATED, and 40 days is 1 of 3 episodes totaling 103 |
 | "0 of 485 tickers exempt" | **Wrong denominator** — 485 CIKs *with a payload*; the universe is 503/500 and 15 have none |
 | "114.8× / 92.9×" | **Unsupportable precision** — run-to-run spread is ~2× |
 | "zero non-test consumers ⇒ absent is cheap" | **Incomplete** — removal is a MAJOR bump on a published contract |

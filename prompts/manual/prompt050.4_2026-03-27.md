@@ -120,7 +120,7 @@ using multiple, appropriately specialized sub-agents:
 
 perform a detailed evaluation of both Phase 5 error investigation proposals
 evaluate the Phase 4, Phase 3, Phase 2, Phase 1, and Phase 0 proposals and analysis documents as needed
-analyse the Juniper Project code base as appropriate
+analyze the Juniper Project code base as appropriate
 
 consult the oracle to perform the following:
 
