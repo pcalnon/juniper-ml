@@ -1,0 +1,52 @@
+[
+  {
+    "id": "O-1",
+    "old": "|log10 ||expm(A dt/theta)|| |",
+    "new": "\\|log10 \\|\\|expm(A dt/theta)\\|\\| \\|"
+  },
+  {
+    "id": "O-2",
+    "old": "||[ΔĀ ΔB̄]|| / ||[Ā B̄]||",
+    "new": "\\|\\|[ΔĀ ΔB̄]\\|\\| / \\|\\|[Ā B̄]\\|\\|"
+  },
+  {
+    "id": "O-3",
+    "old": "T1.2 is the largest item, above\n  the 20 to 40 CPU hours lane D-B estimated for a smaller design, recomputed in its pre-registration (Part 10);",
+    "new": "T1.2 is the largest Monte Carlo item, above\n  the 20 to 40 CPU hours lane D-B estimated for a smaller design, recomputed in its pre-registration (Part 10);"
+  },
+  {
+    "id": "O-4",
+    "old": "and C5 (ii) adds its own: probably the largest item, so one epoch",
+    "new": "and C5 (ii) adds its own: possibly larger than T1.2, so one epoch"
+  },
+  {
+    "id": "O-5",
+    "old": "R4 cites #562 and leaves these columns unchanged",
+    "new": "R4 is to cite #562 (that session's recorded intent) and leaves these columns unchanged"
+  },
+  {
+    "id": "O-6",
+    "old": "juniper-data#562 (R4 cites it).",
+    "new": "juniper-data#562 (R4 is to cite it: that session's recorded intent)."
+  },
+  {
+    "id": "O-7",
+    "old": "every path, line number, symbol, number and quoted claim re-derived from source; collisions with the adjacent arc; cost (all;",
+    "new": "every path, line number, symbol, number and quoted claim in this document re-derived from source; collisions with the adjacent arc; cost (all;"
+  },
+  {
+    "id": "O-8",
+    "old": "`tmp/reeval/checks/crossing_d_model_route.py`",
+    "new": "`util/ad-hoc/2026-12-03_lmu_reeval_crossing_d_check.py`"
+  },
+  {
+    "id": "O-9",
+    "old": "Four lanes reviewed v0.1 (frozen as `tmp/reeval-design-r1/plan_v0_1_frozen.md`, sha256",
+    "new": "Four lanes reviewed v0.1 (frozen as `tmp/reeval-design-r1/plan_v0_1_frozen.md`, archived as\n`reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/plan_v0_1.md`, sha256"
+  },
+  {
+    "id": "O-10",
+    "old": "Three lanes reviewed v0.2 (frozen as `tmp/reeval-design-r2/plan_v0_2_frozen.md`, sha256",
+    "new": "Three lanes reviewed v0.2 (frozen as `tmp/reeval-design-r2/plan_v0_2_frozen.md`, archived as\n`reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/plan_v0_2.md`, sha256"
+  }
+]

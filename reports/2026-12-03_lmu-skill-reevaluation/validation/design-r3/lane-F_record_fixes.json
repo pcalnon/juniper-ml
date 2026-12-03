@@ -1,0 +1,62 @@
+[
+  {
+    "id": "F-9b",
+    "file": "tmp/reeval-design-r3/design_round2_record_frozen.md",
+    "old": "and v0.3 (round-2 corrections applied, 944\nlines, sha256 `590ab4266dc8c72c67632c4dc5e95cdf04ac5ce9aded65a749996fb2c056856c` when this record was written)",
+    "new": "and v0.3 (round-2 corrections and the orchestrator's ten corrections applied, 946\nlines, sha256 `a98eb0c79e537f2a7b19fedbe5b15eca2856568ac574d9cf9649d4d50c240140`, frozen for round 3 as `tmp/reeval-design-r3/plan_v0_3_frozen.md`; before the orchestrator's corrections 944 lines, sha256 `590ab4266dc8c72c67632c4dc5e95cdf04ac5ce9aded65a749996fb2c056856c`)"
+  },
+  {
+    "id": "F-9c",
+    "file": "tmp/reeval-design-r3/design_round2_record_frozen.md",
+    "old": "the two hand merges, `tmp/reeval-design-r2/merge_fixes.json`;",
+    "new": "the two hand merges, `tmp/reeval-design-r2/merge_fixes.json`; the orchestrator's ten corrections, `tmp/reeval-design-r2/orchestrator_fixes.json`;"
+  },
+  {
+    "id": "F-9d",
+    "file": "tmp/reeval-design-r3/design_round2_record_frozen.md",
+    "old": "v0.3 is that result plus four editorial changes: the status line, Q7 in Part 13 (it puts Z-27's question to the\nOvertoad), and Parts 14.2 and 14.3.",
+    "new": "v0.3 is that result plus four editorial changes (the status line, Q7 in Part 13, which puts Z-27's question to the\nOvertoad, and Parts 14.2 and 14.3) and then the orchestrator's ten corrections, O-1 to O-10 in\n`tmp/reeval-design-r2/orchestrator_fixes.json`: two table-pipe escapes in 5 N3; 4.8's cost wording (O-3, O-4); R4's\nstatus in 3.3 and 4.3 (O-5, O-6, completing Y-13); D-D's lens in 14.1 (O-7, X-14 (a)); the crossing-check script's\npath in 14.2 (O-8); the frozen copies' archive paths in 14.1 and 14.2 (O-9, O-10)."
+  },
+  {
+    "id": "F-9e",
+    "file": "tmp/reeval-design-r3/design_round2_record_frozen.md",
+    "old": "and its diff to\nv0.3 is exactly those four editorial changes.",
+    "new": "and its diff to\nv0.3 before the orchestrator's corrections is exactly those four editorial changes (round 3's lane F re-applied O-1 to\nO-10 to that file and obtained the frozen v0.3 byte for byte)."
+  },
+  {
+    "id": "F-9f",
+    "file": "tmp/reeval-design-r3/design_round2_record_frozen.md",
+    "old": "v0.3's Part 14.1 still lacks the\n  words: X-14 was record-only.",
+    "new": "The orchestrator's O-7 restored the\n  words in v0.3's Part 14.1."
+  },
+  {
+    "id": "F-9g",
+    "file": "tmp/reeval-design-r3/design_round2_record_frozen.md",
+    "old": "| none in v0.3 (record-only): the round-1 record (section 5) |",
+    "new": "| 14.1 (D-D's lens, by the orchestrator's O-7); the round-1 record (section 5) |"
+  },
+  {
+    "id": "F-9h",
+    "file": "tmp/reeval-design-r3/design_round2_record_frozen.md",
+    "old": "| 3.3 (#248 row); 4.3 (no-stacks and findings bullets); 14.1 Actions taken |",
+    "new": "| 3.3 (#248 row; the #562 row's R4 status by the orchestrator's O-5); 4.3 (no-stacks and findings bullets; R4's status by O-6); 14.1 Actions taken |"
+  },
+  {
+    "id": "F-19a",
+    "file": "tmp/reeval-design-r3/design_round1_record_frozen.md",
+    "old": "R1 cites #248 (its threshold of about 1e-8 is meaningless at\n  d >= 24); R4 cites #562 and does not fix those two columns (R4 is the scale-free price features). R5\n  (juniper-ml#2752) is not merged; the no-stacks hold stands until that session says so.",
+    "new": "R1 is to be re-checked against #248 (its threshold of\n  about 1e-8 was then put at d >= 24, d >= 17 since round 2's Z-29); R4 is to cite #562 and not fix those two\n  columns (R4 is the scale-free price features). The fix for R5's issue, juniper-ml#2752, had not landed; the no-stacks\n  hold stands until that session says so."
+  },
+  {
+    "id": "F-19b",
+    "file": "tmp/reeval-design-r3/design_round1_record_frozen.md",
+    "old": "- DC-1 with DB-14 (a): juniper-data `generator.py` lines 985 to 993",
+    "new": "- DC-1 with DB-14 (a): juniper-data `main`'s `generator.py` (the 0.17.1 wheel that minted the datasets has the same\n  statements at lines 881 to 889, 922, 1003 and 925: R2-Y's Y-2) lines 985 to 993"
+  },
+  {
+    "id": "F-19c",
+    "file": "tmp/reeval-design-r3/design_round1_record_frozen.md",
+    "old": "36 of 36 study\n  registry entries use it",
+    "new": "36 of 36 `datasets.json`\n  entries use it, 44 of 44 with `datasets_confirmation.json`: R2-Y's Y-2"
+  }
+]

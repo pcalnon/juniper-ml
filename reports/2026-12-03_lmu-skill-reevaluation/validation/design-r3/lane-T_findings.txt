@@ -1,0 +1,443 @@
+LANE R3-T -- DESIGN REVIEW ROUND 3 -- TECHNICAL SOUNDNESS AND FACTUAL ACCURACY OF v0.3's NEW AND CHANGED TEXT
+(refute by default; scope: the diff from v0.2 to v0.3 only)
+
+Document: tmp/reeval-design-r3/plan_v0_3_frozen.md (the frozen v0.3 of
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md), sha256
+a98eb0c79e537f2a7b19fedbe5b15eca2856568ac574d9cf9649d4d50c240140, verified; diffed against
+tmp/reeval-design-r2/plan_v0_2_frozen.md (sha256 4dbcdc4d...) into lane-T/v02_v03.diff (234 changed lines).
+"The plan" below is that v0.3; "the study" is notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md;
+"the June findings" is notes/JUNIPER_2026-06-18_JUNIPER-RECURRENCE_EVALUATION-FINDINGS.md; "the round-2 record" is
+tmp/reeval-design-r3/design_round2_record_frozen.md.
+Outputs (all under tmp/reeval-design-r3/lane-T/): findings.txt; fixes.json (26 edits for 17 findings, each "old" checked
+to occur exactly once in the frozen v0.3 and, applied in order, once in the text as it then stands, by build_fixes.py,
+which also writes the check copy plan_v0_3_with_T_fixes.md); probes/probe_t*.py with their .out; fetched/ (model files
+at tag juniper-recurrence-model-v0.6.0 and juniper-data generator.py / defaults.py at tag v0.17.1, via gh api GETs).
+Probes: /opt/miniforge3/envs/JuniperCascor1/bin/python -B, PYTHONDONTWRITEBYTECODE=1, OPENBLAS_NUM_THREADS=2 (scripts
+reading the archive or registries also -I), each under a minute of CPU; the binary archive
+backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz read in memory only. The model
+was imported from the primary juniper-recurrence checkout, whose lmu_varstep.py, readouts.py and model.py have the
+sha256 of the v0.6.0 tag (checked).
+
+COUNTS
+- Statements re-derived: 118 -- CONFIRMED 102, WRONG 14, UNVERIFIABLE 2.
+- Findings: 17 -- BLOCKER 0, MAJOR 10, MINOR 3, NIT 4.
+
+======================================================================================================================
+STATEMENT TABLE (plan location | statement | source checked | verdict | evidence)
+======================================================================================================================
+S1  1.2 verdicts | "round 1's probe: fitted floors near R2 0.02 for returns_min and above 0.1 for the raw carried rows" | tmp/reeval-design-r1/lane-DB/probes/fitted_power_probe_{retmin,raw}.out | WRONG | P(skill) 0.70 (ridge 1,000) / 0.50 (gcv) at 0.02, 0.97 / 0.83 at 0.05: 80%-power floors 0.02 to 0.05; of the two raw configurations only row (a) is a carried row (X-4's own correction) -> T-14
+S2  1.2 E3 | "the memory read at step L-1 holds u[0..L-2]" | lmu_varstep.py 161, 232 (drive u[k-1] at step k) | CONFIRMED |
+S3  1.2 E6 | "min(256, n) RFF features ... readouts.py line 391" | readouts.py 391 `d_out = min(self.n_features_out, n)` | CONFIRMED |
+S4  1.2 E6 | "189 to 1,263 ... one ticker and 945 to 6,315 on a five-ticker pool (its C.2)" | the study line 321 (C.2) | CONFIRMED |
+S5  1.2 SESOI | "the increment is R2 / (1 - R2)" | Campbell-Thompson: S*^2 = (S^2 + R2)/(1 - R2) | WRONG (approximation) | exact increment R2 (1 + S^2)/(1 - R2); equal only at S = 0, within 0.3% at a daily Sharpe ratio -> in T-1's fix
+S6  1.2 + 10 | SESOI = "the largest effect an RQ9-screened source reports", "fixed ... before any T1.2 result is read" (1.2) and "fixed earlier ... before any LD, L0 or L1 result is read" (10) | the plan's own text; Q6's row | WRONG (contradiction) | a value read from L1 cannot be fixed before L1 is read; Q6's default rules the threshold only after S -> T-1
+S7  3.1 | "model.py lines 8 to 18 cite them" | model.py 8-18 | CONFIRMED |
+S8  O2 | "tests/test_lmu_model.py lines 33 to 42 compare rollout_batch with rollout at d 12, rtol=1e-6" | test file 33-42 at the tag | CONFIRMED | (atol=1e-9 too)
+S9  O2 | "the two share V and Vinv" | lmu_varstep.py 119-127, 220-233 | CONFIRMED |
+S10 3.3 #248 | "4e-9 at d 16, 3e-8 at d 17, 4e-7 at d 19, 1e-6 at d 20" (level input, theta 44 and 91) | probe_t3_crossing.out | CONFIRMED | 4.2e-9, 3.2-3.3e-8, 3.6-4.3e-7, 1.2-1.3e-6
+S11 3.3 #248 | R1's threshold "meaningless at d >= 17" | probe_t3_crossing.out | CONFIRMED | crosses 1e-8 at d 17 on both inputs (3.3e-8 level, 1.3e-8 N(0,1))
+S12 3.3 #248 | "the study's grid jumps from 16 to 24" | the plan's O2 d list; the study | CONFIRMED |
+S13 3.3 #248 | "R1 is to be re-checked against #248 (the adjacent arc's handoff of 2026-12-03)" | .claude/worktrees/enchanted-jingling-mccarthy/prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-followups-r5-round2-land-fix-present-uutils-report-then-r2-r1-r3-r4.md line 137 | CONFIRMED |
+S14 3.3 #562 | the 0.17.1 wheel "equal to tag v0.17.1" | sha256 of JuniperData's (python3.14t) generator.py and defaults.py = the tag's | CONFIRMED |
+S15 3.3 #562 | as-of join "generator.py lines 881 to 889" | tag v0.17.1 | CONFIRMED |
+S16 3.3 #562 | market_cap "line 922" | tag | CONFIRMED |
+S17 3.3 #562 | close split-adjusted "line 1003" | tag (yf.download auto_adjust=False) | CONFIRMED |
+S18 3.3 #562 | "defaults.py lines 138 to 146" | tag | CONFIRMED |
+S19 3.3 #562 | fundamentals_fill zero "in 44 of 44 ... (36 ..., 8 ...)" | registries (probe_t4b_metas.out) | CONFIRMED |
+S20 3.3 #562 | zero fill "line 925" | tag | CONFIRMED |
+S21 3.3 #562 | main "still versioned 0.17.1 ... lines 985 to 993, 1026, 1107 and 1029" | primary juniper-data checkout (read only) | CONFIRMED |
+S22 3.3 #562 | "R4 is to cite #562 (that session's recorded intent)" | the adjacent handoff lines 81, 140 | CONFIRMED |
+S23 3.3 Fig. 3 | at the notebook's theta eq. (4)'s decoder "reads T - 1 steps back ... (aligned: theta = T + 0.5)" | probe_t1_numerics.out (c) | CONFIRMED | DC group delay theta - 0.5 under eq. (4), theta + 0.5 under the model's (98.99 / 99.99 at theta 99.5, d 12)
+S24 3.3 contraction | "docstring lines 94 to 95" | lmu_varstep.py 94-95 | CONFIRMED |
+S25 3.3 contraction | "false in the 2-norm for d >= 3" | probe_t1 (a) | CONFIRMED | max norm 1.0 at d 1, 2; 1.0889 at d 3
+S26 3.3 contraction | abscissa -1.0, -0.59, +0.65, +1.6, +130.4 | probe_t1 (a) | CONFIRMED | -1.0000, -0.5858, +0.6549, +1.6179, +130.3969
+S27 3.3 contraction | max ||expm(A h)||_2 1.09, 1.15, 1.35, 1.61, 1.91 | probe_t1 (a) | CONFIRMED | 1.0889, 1.1536, 1.3515, 1.6073, 1.9149
+S28 4.2 | G1/G2 "not Part 2's goals of the same names" | the plan Part 2 | CONFIRMED |
+S29 4.2 G1 | "T2.1's match ... is d 40 and T2.2's d 468" | tmp/reeval/papers/plmu2021.txt lines 320-321, 371-373 | CONFIRMED |
+S30 4.2 G1 | the eigen route "is a DEFECT" at d 40 and 468 | probe_t3 (DEFECT from d 20-21) | CONFIRMED |
+S31 4.2 G2 | positive control "8 of 8 confirmation sets at lag 7 and on 4 at lag 15" | the study lines 529, 675, 839 | CONFIRMED |
+S32 4.3 | "the fix for R5's issue, juniper-ml#2752, has not landed" | gh api issues/2752: open | CONFIRMED |
+S33 4.4 | "round 1 left three gitignored bytecode files, one in the primary juniper-recurrence checkout" | Part 14.1; util/__pycache__/open_signed_pr.cpython-314.pyc birth 2026-12-03 04:45:26Z | CONFIRMED |
+S34 4.4 | "-I ... ignores every PYTHON* variable" | sys.flags under -I with the variable set: dont_write_bytecode 0, ignore_environment 1 | CONFIRMED |
+S35 4.4 | lane Y "wrote one cache file into its own output directory that way" | the round-2 record (file since removed) | UNVERIFIABLE |
+S36 4.4 | "32 of the 44 entries under ~/.local/state/juniper-experiments/, the 12 development datasets under juniper-harcot's .../cells/" | probe_t4 / probe_t4b | CONFIRMED |
+S37 4.4 | scikit-learn, LightGBM, XGBoost, arch, statsmodels, pandas "absent" | importlib find_spec in JuniperCascor1 | CONFIRMED |
+S38 4.8 | "an editor run ... (round 1 used one)" | tmp/reeval-design-r1/editor/ exists | CONFIRMED (weak) |
+S39 4.8 | D-B's "20 to 40 CPU hours ... for a smaller design" | tmp/reeval-design-r1/lane-DB/findings.txt 250-251 | CONFIRMED |
+S40 4.8 | one 500-epoch run "takes 45 to 50 minutes" | 500 x 5.35-6.01 s = 44.6-50.1 min | CONFIRMED |
+S41 4.8 | the T2.1 / C5 (i) set "of the order of 15 CPU hours" | 18 runs x 44.6-50.1 min = 13.4-15.0 h (at the notebook's rate) | CONFIRMED |
+S42 5 J11 | "'Practical range ~4..64' for d (line 58" | lmu_varstep.py 58 | CONFIRMED |
+S43 5 J11 | "round 1's leads put the eigen route above N3's ADEQUATE gate from d 24" | probe_t3; the plan's own 3.3 (1e-6 at d 20) and N7 | WRONG | above the gate from d 20 (level, 1.2e-6) / d 21 (N(0,1), 4.2e-6) -> T-5
+S44 5 N2 | theta'=0 coefficients match 1 through order d-1, order d "-1/60 at d 3, -1/840 at d 4" | probe_t1 (b), exact rational | CONFIRMED | also -1/15120 at d 5, -1/259459200 at d 8
+S45 5 N3 | "mpmath 1.3.0 is in JuniperCascor1; python backend" | probe_t2 | CONFIRMED |
+S46 5 N3 | "about 0.03 s per 32 x 32 product at 30 to 60 digits, so under 1 s at d 100" | probe_t2_mpmath_cost.out; tmp/reeval-design-r2/lane-Z/probe_n3_reference.py | WRONG | the 0.03 s was timed on integer-entry matrices; a full-mantissa 33x33 product at dps 60 takes 0.05 s, a 101x101 at expm's working precision 1.17 s, and one expm at dt/theta 10 runs 53 such products at d 100 (about a minute; 1.8 s measured at d 32) -> T-11
+S47 5 N3 | ||expm(10 A)|| "6.5e-20 at d 8 and 1.2e-54 at d 100" | probe_t2 (mpmath at d 8: 6.5e-20; d 16, 32 agree with float64 to 3 digits); d 100 is round 2's float64 figure | CONFIRMED |
+S48 5 N3 | numpy.linalg and scipy.linalg.expm refuse longdouble | probe_t1 (d) | CONFIRMED |
+S49 5 N3 | longdouble cannot reach 1e-12 at dt/theta 10 "for d >= 8" | eps / ||expm(10A)|| = 2.0e-6 at d 4 (lane Z's probe) | CONFIRMED (understated: from d 4) | NIT in T-11's fix
+S50 5 N3 | ".real" at "lines 127 and 233" | lmu_varstep.py | CONFIRMED |
+S51 5 N4 | market caps "up to 3.1e12 on the development datasets and 5.0e12 on C3's megacap5" | archive in memory: 3.09e12, 5.03e12 | CONFIRMED |
+S52 5 N4 | magnification "about 3e3 for AAPL's total_shares within a pre-split fold, so a normwise 1e-6 ... is about 3e-3 there" | probe_t7d_per_feature.out | WRONG (as an error magnification) | level/spread 5.07e9/1.7e6 = 3.0e3 holds, but the measured worst total_shares column is 2.2e-7 at normwise 4.3e-9 (d 16, theta 21, fold 2's rows): about 50x -> T-6
+S53 5 N4 | week52_low over fold 0 at theta 5 to 21 (C.3 mechanism 1) | the study lines 350-352 | CONFIRMED |
+S54 5 N4 | a column "below 1e-8 of its magnitude" is reported numerically constant (catching the mechanism-1 case) | probe_t7b_n4_columns_theta.out | WRONG | a constant input's higher-order columns are near 0 in magnitude too, so the filter passes them: cost_basis graded 47 (theta 21, d 16), 120 (theta 5, d 8) -> T-6
+S55 5 N5 | rollout ".real ... at every step and rollout_batch once per output" | lmu_varstep.py 127, 161, 233 | CONFIRMED |
+S56 5 N5 | "about 1e-15 at d 4 to 2.6e-2 at d 32 in round 2's probe" | tmp/reeval-design-r2/lane-X/probe_n5_gather_exactness.out (9.84e-16, 2.57e-2) | CONFIRMED |
+S57 5 N6 | omega 2 rad/s, "util/ad-hoc/verify_delta_t_reference_code.py line 170" | line 170 `theta, omega = 1.0, 2.0` | CONFIRMED |
+S58 5 N6 | "6x to 8x worse at d 28, 14x to 37x at d 32" | lane D-A's figures (not re-run) | UNVERIFIABLE | consistent with Y-15's 6.3x to 7.5x
+S59 5 N7 | exceeds 1e-8 "from d 17, while N3's ADEQUATE gate passes d 17 to 19" | probe_t3 | CONFIRMED |
+S60 5 Risks | "above N3's ADEQUATE gate from d 24 ..., so N3 covers every d the study ran and sweeps beyond" | probe_t3; N3's grid | WRONG | the crossing (d 20-21) lies between N3's grid points 16 and 24 -> T-5
+S61 5A Sources | meta at "<source_run>/data/<dataset_id>.meta.json" | probe_t4b | CONFIRMED | 44 of 44
+S62 5A Sources | the meta "beside its NPZ" | probe_t4b | WRONG (12 of 44) | the 12 development datasets' NPZs are not in <source_run>/data/ -> T-16
+S63 5A Sources | metas "not in the archive" | archive listing: 44 npz, 40 csv, 20 shares json | CONFIRMED |
+S64 5A Sources | "the 0.17.1 wheel in JuniperData" | JuniperData lib/python3.14t juniper_data-0.17.1.dist-info | CONFIRMED |
+S65 5A LD1 | HON 2016-10-03 1.00533, 2018-10-01 1.011, 2018-10-29 1.032; MRK 2021-06-03 1.048 | probe_t5_archive.out | CONFIRMED |
+S66 5A LD1 | "a 3-for-2 split is exactly 1.5" | arithmetic | CONFIRMED |
+S67 5A LD3 | data_quality "records share-count problems only ...; there is no actions_present flag" | tag generator.py (no actions_present; build_data_quality_meta(unrescued, degraded, ...)) | CONFIRMED |
+S68 5A LD3 | absent action column set to 0.0 "(0.17.1 generator.py lines 793 to 798)" | tag 793-798 (799 also fillna) | CONFIRMED |
+S69 5A LD3 | the guard at "lines 879 to 890 on juniper-data main" came after 0.17.1 | main 879-890 (the F-P8 guard); absent at the tag | CONFIRMED |
+S70 5A LD3 | "Round 2 read all 44 metas: every data_quality null, every checksum equal" | probe_t4b (re-read) | CONFIRMED |
+S71 5A LD4 | close and adj_close "may differ only on dividend and split rows" | tag defaults.py 138-146 (both split-adjusted); tmp/reeval-design-r2/lane-Z/probe_ohlc.out | WRONG (in part) | they differ only on ex-dividend rows; one 1.0e-6 difference on a no-action row (NVDA 2015-06-17) -> T-12
+S72 6 RQ7 | "fold 0 (189 training windows: its A.2)" | the study line 54 (A.2) | CONFIRMED |
+S73 6 RQ7 | "readouts.py line 391, d_out = min(n_features_out, n)" | readouts.py 391 | CONFIRMED |
+S74 6 RQ7 | "the harness's prototype keeps the cap" | util/ad-hoc/2026-12-01_lmu_equities_harness.py 403 | CONFIRMED |
+S75 6 RQ7 | linear readout at d 16: "242 design columns (240 memory columns, target_dt and the bias)" | readouts.py 114-116 | CONFIRMED |
+S76 8 | expand_nested "expands only nested models, Functional or Sequential" | keras/src/utils/model_visualization.py 293-294 (gh api) | CONFIRMED |
+S77 8 V1 | describe_topology: 3 nodes, 3 edges incl. the self-edge, meta n_units 0 ... readout kind | model.py 256-281 | CONFIRMED |
+S78 8 V6 | "readouts.py lines 335 to 407 ... min(256, n) ... (line 391)" | readouts.py | CONFIRMED |
+S79 9 K0 | head 40df9279 (2020-01-10, three .hdf5), parent 9e28b7f6 (notebook and lmu.py) | gh api abr/keras-lmu | CONFIRMED |
+S80 9 K2 | transition.py float32 torch; AdaptiveTransition.zoh raises, lines 146-147 | gh api state-spaces/s4 @ e757cef5 | CONFIRMED |
+S81 9 C5 | keras-lmu options input_to_hidden, hidden_to_memory, memory_to_memory | gh api abr/keras-lmu keras_lmu/layers.py 129-131 | CONFIRMED |
+S82 10 pre-reg | "round 1's probe: P(skill) 0.00 at R2 0" | fitted_power_probe_retmin.out | CONFIRMED |
+S83 10 pre-reg | "a design-review probe: 0.002 for a two-parameter fit" | lane-Z/probe_overlap_size.out (h 1, lag 7) | CONFIRMED |
+S84 10 T1.2 | "12 datasets x 12 levels x 200 x 5 x 2 plus the null arm (about 300,000 ...; RFF on pools at about 0.6 s)" | lane-DB findings 250-251; 288,000 + 12,000 | CONFIRMED |
+S85 10 T1.2 | "200 repetitions cannot tell 0 from 0.025" | binomial: P(0 of 200 | 0.025) = 0.975^200 = 0.0063 | WRONG -> T-15
+S86 10 T1.2 | raw configs: 0 of 20 at 0.02 and 0.05; 2 (row (a)) or 3 of 20 at 0.10 | fitted_power_probe_raw.out | CONFIRMED |
+S87 10 T1.2 | returns_min at ridge 1,000 and gcv: 0.70 and 0.50 at R2 0.02 | fitted_power_probe_retmin.out | CONFIRMED |
+S88 10 T1.3 | oracle R2 "below 0.01 in 0.3% to 4.5% ..., at or below 0 in up to 0.7%" | lane-Z/probe_garch_ratio.out | CONFIRMED |
+S89 10 T1.4 | "juniper-data at the version June recorded (0.7.x for its sections 3 and 3.1, >=0.8.0 for 3.2: the findings note's section 6)" | the June findings section 6; PyPI juniper-data JSON; gh api | WRONG | section 6 records >=0.8.0 for 3.2 and only "before 0.7.1 from a source install" for 3.1, nothing for 3; section 3's bench commit d527ca36 (2026-06-19T00:09Z) predates the v0.7.0 tag commit (03:50Z) and its PyPI upload (08:12Z) -> T-10
+S90 10 T1.4 | "__editable__.juniper_data-0.14.0.pth, now 0.17.1 with generators at 3.0.0" | JuniperCascor1 site-packages; juniper-data pyproject 0.17.1; mackey_glass, irregular_sine VERSION 3.0.0 | CONFIRMED |
+S91 10 T1.4 | "file dates: its JSON 2026-08-08, its REPORT.md 2026-11-19" | mtimes; JSON last commit 213b29ea (2026-08-08) | CONFIRMED |
+S92 10 T1.4 | "their equality with June's shown before any comparison" | bench/results/*.json at d527ca36 (keys grid, models, n_windows, name, theta only) | WRONG (not executable) | June recorded no dataset hash -> T-10
+S93 10 T2.1 | "four LMU layers of 49 tanh units, memory_d 1, order 4, theta 4, ..., a bias, a linear output" | tmp/reeval/ext/abr-fix-mg/mackey-glass.ipynb cell 6 (read as JSON) | CONFIRMED | units 49, order 4, theta 4, include_bias=True, Dense linear (tanh is K0's default, not re-read)
+S94 10 T2.1 | "keras-lmu's defaults switch those connections off" | keras_lmu/layers.py 129-131 | CONFIRMED |
+S95 10 T2.1 | 64 sequences of 5,000 steps, validation_split 0.5, batch 32, 500 epochs, Adam defaults, best-validation checkpoint, data seed 0 | notebook cells 3, 4, 7 ("Train on 32 samples, validate on 32 samples") | CONFIRMED |
+S96 10 T2.1 | parallel-LMU layer "d 40, theta 50, 140 output units, an 80-unit dense layer" | plmu2021.txt 371-373 | CONFIRMED |
+S97 10 T2.1 | identity NRMSE "1.62400" | notebook output "Baseline 162.400" | CONFIRMED |
+S98 10 T2.1 | under previous "16 steps past its last input" | drive u[k-1] | CONFIRMED |
+S99 10 T3.2 | "-0.0024 to -0.0032 ... +0.0034 to +0.0091: opposite signs" | lane-Z/probe_har_o3.out | CONFIRMED |
+S100 10 T3.5 | lag 7 "4.5 times as often as lag 22, 0.018 against 0.004" | lane-Z/probe_overlap_size.out | CONFIRMED |
+S101 10 pooled | "pool into 20 distinct tickers" | archive: 20 caches for 2015-2022 | CONFIRMED |
+S102 10 pooled | "mean pairwise correlation of 0.44 ... (0.60 within megacap5)" | probe_t5_archive.out (re-derived: 0.442, 0.603) | CONFIRMED |
+S103 10 pooled | "0.32 to 0.89 ... 0.12 to 0.19" | lane-Z/probe_pooled_corr.out (not re-run) | CONFIRMED |
+S104 10 pooled | dm_t "sums the loss differential per date, as the harness does" | harness pooled_metrics 614-622 | CONFIRMED |
+S105 11 | "train std about 1.7e6 against a level near 5e9, the study's C.3 mechanism 3" | the study line 361; archive median 5.07e9 | CONFIRMED |
+S106 11 | "the largest ratios sit on the share and market-cap columns" | probe_t7d_per_feature.out | WRONG (in part) | total_shares magnifies most (2.2e-7); market_cap (4.1e-8) like the prices (4.3e-8) -> T-17
+S107 11 | "a memory error (E1, from d 17)" | probe_t3 (R1's 1e-8 crossing) | CONFIRMED |
+S108 13 | "Q6 was added by design review round 1 and Q7 by round 2" | round-1 and round-2 records | CONFIRMED |
+S109 14.1 | plan_v0_1.md archived, sha256 a9efc7e5... | reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/plan_v0_1.md | CONFIRMED |
+S110 14.1 | third pyc "created 04:45:26Z"; push_signed_commit.py line 100; D-D statement 95 | stat; util/push_signed_commit.py 100; tmp/reeval-design-r1/lane-DD/findings.txt row 95 | CONFIRMED |
+S111 14.2 | plan_v0_2.md archived, sha256 4dbcdc4d... | validation/frozen/plan_v0_2.md | CONFIRMED |
+S112 14.2 | the round-2 table (14/17/29; 0/3/5/6, 1/2/4/10, 1/11/15/2) | the round-2 record's per-finding labels | CONFIRMED |
+S113 14.2 | "83 of 87 applied ...; Y-16 and Z-14 skipped; Y-17 and Z-9 merged by hand" | tmp/reeval-design-r2/recorder/repro_step1.report.txt (83/2/2/0) | CONFIRMED |
+S114 14.2 | absent action columns "0.0 at lines 793 to 799" | tag 793-799 | CONFIRMED |
+S115 14.2 | Z-29: "4e-9 at d 16, 3e-8 at d 17 and 1e-6 at d 20" | probe_t3 | CONFIRMED |
+S116 14.2 | "Z-29's figures were added to juniper-recurrence#248 as a comment" | gh api: comment 2026-12-03T06:37:41Z | CONFIRMED |
+S117 14.2 | the adjacent session "recorded the correction in the handoff" | the adjacent handoff line 71 | CONFIRMED |
+S118 14.2 | "The full record is .../design_round2_record.md" | reports/2026-12-03_lmu-skill-reevaluation/validation/design_round2_record.md exists | CONFIRMED |
+
+======================================================================================================================
+FINDINGS
+======================================================================================================================
+
+T-1  MAJOR  Parts 1.2 and 10 (and 13, Q6): the SESOI cannot be fixed when and how the plan fixes it
+----------------------------------------------------------------------------------------------------------------------
+Quoted: Part 1.2 "a smallest effect size of interest (SESOI), fixed in the Phase-1 pre-registration (Part 10) before any
+T1.2 result is read: the largest effect an RQ9-screened source reports in the nearest setting, mapped to daily
+single-stock R2 ..., or, where none exists, an economic SESOI from Q6 (... the increment is R2 / (1 - R2))"; Part 10
+"the rules, margins and tests for the evidence Phase 1 delivers ... and Part 1.2's SESOI are fixed earlier, in
+`.../preregistration_phase1.md`, pushed and hashed before any LD, L0 or L1 result is read"; Q6's default "S reports ...;
+the Overtoad sets the threshold".
+Evidence: (a) The SESOI is defined as a value L1 produces (the largest screened effect) yet must sit in a file hashed
+before any L1 result is read -- impossible as a value, and as an unwritten "rule" it leaves the nearest-setting choice
+and the metric mapping to be made with L1's catalogue in hand: the forking path the Phase-1 file exists to close
+(round 2's Z-8). (b) The fallback "economic SESOI from Q6" depends on a ruling whose default comes only after S, the
+last phase. (c) Taking the MAXIMUM screened effect maximises the SESOI: every "floor below the SESOI" condition (Part
+1.2's REFUTED rule, E4's refutation) becomes easiest to meet, and the largest of several noisy published estimates is
+the one most inflated by selection (the winner's curse RQ9 itself names) -- a bias toward REFUTED shares and against
+E4, i.e. toward E5, the direction of Part 12's confirmation-bias risk. (d) The increment formula is exact only at a
+zero unconditional Sharpe ratio: S*^2 - S^2 = R2 (1 + S^2)/(1 - R2) (Campbell and Thompson 2008).
+Fix (T-1a, T-1b): the Phase-1 file states the RULE (setting-distance order, each metric's mapping to daily
+single-stock R2, the statistic taken over the screened effects -- not their maximum), the value is computed by it from
+L1's catalogue and recorded before any T1.2 result is read; the economic fallback's amount is stated in that file, with
+Q6's later ruling reported beside it; the increment written exactly.
+
+T-2  MAJOR  Part 1.2: the REFUTED rule compares an equivalence margin with a population effect size the measured
+statistic never reaches; and a fourth outcome is undefined
+----------------------------------------------------------------------------------------------------------------------
+Quoted: "A share verdict takes one of three values: SUPPORTED, REFUTED or NOT MEASURABLE. REFUTED needs an equivalence
+result (two one-sided tests) whose margin is below the plausible effect size (the SESOI below), on a configuration and
+dataset whose fitted-model floor (T1.2) is below that size".
+Evidence: the share is measured as a change in a fitted model's out-of-sample statistic (cv_r2, pooled R2), and a
+fitted model attenuates an injected effect. Round 1's probe (tmp/reeval-design-r1/lane-DB/probes/
+fitted_power_probe_retmin.out, _raw.out): at an injected R2 of 0.02 the `returns_min` ridge-1,000 configuration's
+median out-of-sample R2 is 0.0137 (0.0008 at R2 0), at 0.05 it is 0.0350; gcv 0.0126 and 0.0390; raw carried row (a)
+(RFF, ridge 1e5) stays at 0.0000 up to an injected 0.1. So with a SESOI of 0.05 (where that configuration's floor,
+0.02 to 0.05, is below it) a margin of 0.04 obeys the rule, yet a cause hiding an effect of exactly the SESOI moves the
+statistic by about 0.035 < 0.04: the TOST can declare equivalence, REFUTED, while a SESOI-sized cause is present. The
+margin must be set on the measured statistic, against T1.2's response to an injected SESOI-sized effect on the same
+configuration and dataset. Separately: with the floor below the SESOI and neither the support test nor the TOST
+passing, the share has no value among the three (NOT MEASURABLE is reserved for a floor above the SESOI); and "the
+fitted-model floor" does not say for which of T1.2's signal structures (see T-3). The rows' refuted branches (E0's "no
+outcome changes", E1's "unchanged", E3's "only above it", E7's "the two agree") are not equivalence results; they must be
+read through the paragraph's rule.
+Fix (T-2): four values (INCONCLUSIVE added); the margin on the measured statistic below T1.2's SESOI response; the
+floor for the signal structure the cause would hide; each row's refuted branch read through the rule.
+
+T-3  MAJOR  Part 1.2, E6: the floor ratio is present by construction on two of T1.2's three signal structures
+----------------------------------------------------------------------------------------------------------------------
+Quoted: E6 presence "the fitted model's 80%-power R2 at least twice the shrunk oracle's on the same configuration and
+dataset (T1.2), its bootstrap interval excluding 2 / at most 1.25 times it"; T1.2 "signal structures ...: i.i.d. (the
+study's oracle, outside the memory's span), in the span (...), then a non-linear function of the same columns";
+"Measured: the R2 at 50% and 80% power per configuration, universe size and signal structure".
+Evidence: an i.i.d. signal added to the target is independent of every input the model sees, so no fitted model can
+predict it: its power stays at or below the test's size at every level, its 80%-power R2 is "above the top level", and
+the ratio is unbounded -- E6 "present" by construction, although the deficit is information, not estimation variance
+(and the result coincides with E6's stated default, the confirmation-bias pattern of round 2's Z-6). On the
+non-linear structure a linear readout's ratio also carries E2 (capacity). E6's row names neither the structure nor
+excludes these. The in-span linear structure is the only one on which the shrunk oracle (train mean + 0.01 s, round
+1's probe line "oracle_shrunk") and the fitted model see the same information, so the ratio there isolates estimation.
+Fix (T-3): the ratio on the in-span linear structure, stating why the other two are excluded.
+
+T-4  MAJOR  Part 1.2, E7: Cochran's Q across the study's folds is unspecified where it matters and can refute E7
+vacuously
+----------------------------------------------------------------------------------------------------------------------
+Quoted: E7 presence "a heterogeneity test across folds (Cochran's Q on each fold's HAC-estimated coefficient of a
+pre-registered predictor, for example `returns_min`'s reversal) rejects at the pre-registered alpha / it does not, at a
+stated power".
+Evidence (probe_t6_cochran.out; the study's one-ticker fold geometry, expanding train 189/442/695/948/1201, eval blocks
+of 253; y = b_t x + e, 2,000 repetitions): estimated on the NESTED expanding training windows -- the natural reading of
+"each fold's coefficient" when a fold is a fit -- Q's size is 0.004 (nominal 0.05) and its power against a drift of
+0.30 in the standardised coefficient is 0.111; on the disjoint eval blocks the size is 0.059 and the power 0.525.
+Cochran's Q assumes independent estimates; nested windows violate it. Even on eval blocks one ticker's five blocks give
+power near 0.5 at a drift far larger than any daily reversal coefficient, so "it does not, at a stated power" lets E7
+be refuted at whatever low power is stated -- the vacuous-refutation failure round 2's Z-1 removed from the shares,
+here on a presence verdict.
+Fix (T-4): estimates on the disjoint eval blocks; refuted only at power >= 0.8 against a pre-registered drift size,
+NOT MEASURABLE below it.
+
+T-5  MAJOR  Part 5 (J11, N3, Risks): N3's d grid cannot locate the crossing the plan's own data place at d 20, and two
+passages still say d 24
+----------------------------------------------------------------------------------------------------------------------
+Quoted: J11 "round 1's leads put the eigen route above N3's ADEQUATE gate from d 24"; N3 "at the study's d {1, 2, 3, 4,
+6, 8, 12, 16, 24, 32} plus 48, 64 and 100"; Risks "By round 1's leads the eigen route is adequate at the default d 16
+and above N3's ADEQUATE gate from d 24 ..., so N3 covers every d the study ran and sweeps beyond"; against N7 "N3's
+ADEQUATE gate passes d 17 to 19" and Part 3.3 "1e-6 at d 20".
+Evidence (probe_t3_crossing.out; the model's rollout_batch against a scipy expm reference per gap, weekday calendar,
+64-step windows, theta 44 and 91): level input 4.2e-9 (d 16), 3.2-3.3e-8 (17), 3.6-4.3e-7 (19), 1.2-1.3e-6 (20),
+1.2e-5 (21); N(0, 1) drive 2.6-2.8e-9 (16), 1.3-1.4e-8 (17), 3.3-3.7e-7 (20), 4.2-4.3e-6 (21), 6.5-6.8e-5 (24, round 1's
+6e-5 to 8e-5). The ADEQUATE gate (1e-6) is crossed at d 20 to 21, between N3's grid points 16 and 24, so N3 as specified
+grades d 16 ADEQUATE and d 24 DEFECT and never sees d 17 to 23 -- yet J11 asks N3 to test "Practical range ~4..64" for
+every d, R1 is a service fix for every d, and #248's extension needs the boundary. The two "from d 24" passages
+contradict N7 and Part 3.3 in the same document.
+Fix (T-5a to T-5c): add every d from 17 to 23 to N3's grid; state the crossing (d 20 level, d 21 N(0, 1)) in J11 and
+the Risks. (E1's prior cell, "#248 at d >= 24", is v0.2 text and holds for the study's grid.)
+
+T-6  MAJOR  Part 5, N4: the numerically-constant filter, defined on a column's own magnitude, grades rounding noise
+as a DEFECT; and the stated magnification is not what a measurement shows
+----------------------------------------------------------------------------------------------------------------------
+Quoted: "(a normwise error is magnified in a column by its level-to-spread ratio: about 3e3 for AAPL's `total_shares`
+within a pre-split fold, so a normwise 1e-6, ADEQUATE, is about 3e-3 there); a column whose reference cross-window std
+is below 1e-8 of its magnitude (for example `week52_low` over AAPL 2017-2024's fold 0 at theta 5 to 21 ...) is
+reported as numerically constant (N7), not graded by a ratio of rounding noise to rounding noise".
+Evidence (AAPL 2017-2024 look-back 64 from the archive, window-end memory per feature and column, the model's
+rollout_batch against a scipy expm reference): a constant input's memory converges to [u, 0, ..., 0] once the window is
+several theta long, so its higher-order columns are near 0 in magnitude AND in spread; "below 1e-8 of ITS magnitude"
+then fails to flag them (their std/magnitude ratio is order 1) and they are graded. probe_t7b_n4_columns_theta.out
+(the 695 earliest windows, fold 2's training rows): `cost_basis` (constant 29.04 in every row) scores a signal-relative
+error of 3.4e-6 (d 8), 5.9e-3 (d 12), 47 (d 16) at theta 21 and 120 (d 8), 1.1e4 (d 12), 9.1e5 (d 16) at theta 5 --
+DEFECT at every d >= 8 at the study's small pinned theta, which would bar those cells under gate G1 or send them all to
+N8, and could credit mechanism 1 (a readout defect) to the memory's numerics. With the threshold on the FEATURE's scale
+(the input's mean absolute level, which is how Part 3.3 states R1's threshold) no column exceeds 1e-6 at d <= 16
+(probe_t7c_n4_feature_scale.out: worst 2.2e-7 at theta 21, 9.0e-7 at theta 5; probe_t7_n4_columns.out: 4.5e-8 at theta
+91). Separately, the level-to-spread ratio of 3e3 is right (5.07e9 / 1.7e6), but it is not the measured magnification:
+on the same rows at theta 21 and d 16 the worst `total_shares` column is 2.2e-7 against a normwise 4.3e-9, about 50x
+(probe_t7d_per_feature.out), so "a normwise 1e-6 is about 3e-3 there" overstates it about 60-fold.
+Fix (T-6): the filter on the feature's scale, with the measured cases; the magnification as "up to" the ratio, with the
+measured 50x.
+
+T-7  MAJOR  Parts 4.2 and 10 (the pooled design): which T1.2 run feeds E3's share is unstated, and the two passages
+disagree on whether the as-run arms wait for gate G2
+----------------------------------------------------------------------------------------------------------------------
+Quoted: Gate G2 "L5's T1.2 on the study's datasets (its raw-input and representation arms would otherwise read a
+defective column as E3) ... run only on datasets and columns LD has ruled on"; the diagram "tier 1 (gate G1; G2 for
+T1.2's study data)"; the pooled design "its arms on the study's datasets run in Phase 2 on the columns the study ran
+(that floor reads the study's null, defects included) and again on LD's corrected columns after G2"; E3's row "T1.2's
+O3 and raw-against-scale-free arms are calibrations ..., so they feed the share column".
+Evidence: the pooled passage runs the study-dataset arms on defective columns ("again ... after G2" places the first
+run outside G2), which is what G2 was widened to prevent (round 2's X-2). Both runs can be right -- the as-run floor is
+what reads the study's null -- but nothing says which run E3's share reads. If it reads the as-run raw-against-
+scale-free arm, the raw arm's power loss includes the defective columns' noise (the in-span signal is drawn only over
+non-defective columns, while the raw model still sees the defective ones), and E0's effect is credited to E3's share.
+Fix (T-7a, T-7b): G2 covers the arms read for E3 or as corrected floors; the as-run arms are read for E4 and E6 as the
+study ran, never for E3; E3's share reads the post-G2 run.
+
+T-8  MAJOR  Part 10, T3.4 (and Part 1.2, E3): arms (iii) and (iv) change two things against the LMU, and day t's
+signal would be credited to E3 whatever L0 grades O3
+----------------------------------------------------------------------------------------------------------------------
+Quoted: "arms that each change one thing against the LMU: (i) a ridge autoregression on the LMU's own inputs, with and
+without the window's last day (... and O3); ... (iii) ... (lagged returns 1 to 20, ...: E3's representation); (iv) the
+same plus market and sector inputs ... (equal-weighted 20-stock and pool returns, their lags 1 to 5: E3's information
+set)"; "an arm that beats the train mean where the LMU ties it credits the one explanation it changes"; Part 11 "O3 is
+credited to E1 if L0 grades it a DEFECT and to E3 otherwise, never to both"; E3's presence cites "T3.2's alignment
+contrast" unconditionally.
+Evidence: for the target r_{t+1}, lag 1 is r_t, which needs the window-end close; under `previous` the memory read at
+step L-1 holds u[0..L-2] (lmu_varstep.py 161, 232), so the LMU never sees day t (O3), as arm (i)'s own with/without
+split acknowledges. Arms (iii) and (iv) therefore change the representation (or information set) AND add day t. The
+best-documented daily single-stock effect, the one-day reversal, lives exactly in r_t, so a winning (iii) would be
+credited to E3's representation even when L0 grades O3 a DEFECT (E1) -- the double attribution Part 11's rule forbids,
+reintroduced through T3.4; E3's presence row has the same gap for T3.2's alignment contrast.
+Fix (T-8a, T-8b): (iii) and (iv) from days up to t - 1 (lags 2 to 21; market lags 2 to 6), their day-t variants read
+only against arm (i)'s with-last-day contrast; T3.2's alignment contrast counts for E3 only unless L0 grades O3 a
+DEFECT.
+
+T-9  MAJOR  Part 9, C5: rung (3)'s objective is unstated, so a regularisation change enters the ladder unlabelled
+----------------------------------------------------------------------------------------------------------------------
+Quoted: "(3) (2)'s memory block with its head trained by Adam on the same train-fold standardisation instead of the
+closed-form ridge (solver only); then K1 configured as (3) ..., which must match (3)'s predictions within a stated
+tolerance (an identity check, not a rung); then the paper's components one at a time: (4) ... (7)"; "rungs (1) to (3)
+are E3's and the solver's costs, (4) to (7) E2's".
+Evidence: "solver only" holds only if Adam minimises the same ridge objective to convergence (a convex problem, so (3)
+equals (2) and K1-as-(3) can match it within a tolerance). The paper's rungs (4) to (7) are trained as the paper trains
+(fix-mackey-glass notebook, cell 7: Adam on MSE, no penalty, 500 epochs, the best-validation checkpoint), so somewhere
+between (3) and (4) the regime changes from ridge to unpenalised early-stopped training, and the plan names no rung for
+it: either (3) is "Adam on unpenalised MSE" (then it is not solver only, and two Adam runs on a non-converged
+objective cannot be "matched within a tolerance"), or the change lands in rung (4) and is credited to the trained
+encoder, E2. On C5's task (ii), a study development dataset, the regularisation decides cv_r2 (the study's I.1 and D:
+the only improvement on returns was variance removal, -0.0948 to -0.0036 at ridge 1e5), so the unlabelled change can
+dominate rung (4) and decide E2's reading there.
+Fix (T-9a, T-9b): (3) the same ridge objective to a stated convergence tolerance; a labelled rung (3') for the paper's
+regime; K1 matched to (3'); rungs (4) to (7) under (3')'s regime.
+
+T-10  MAJOR  Part 10, T1.4: the precondition cannot be met as written
+----------------------------------------------------------------------------------------------------------------------
+Quoted: "on June's datasets regenerated by June's generators: juniper-data at the version June recorded (0.7.x for its
+sections 3 and 3.1, `>=0.8.0` for 3.2: the findings note's section 6) ...; their equality with June's shown before any
+comparison".
+Evidence: the June findings section 6 records `>=0.8.0` for 3.2, only "generated before 0.7.1 from a source install"
+for 3.1, and nothing for 3. Section 3's results are juniper-recurrence `d527ca36` (bench/results, 2026-06-19T00:09Z),
+which predates the juniper-data `v0.7.0` tag's commit (aca62cc2, 03:50Z) and its PyPI upload (08:12Z, pypi.org JSON):
+no released version is "the version June recorded" for sections 3 and 3.1. June's records hold no dataset hash: the
+bench JSONs at `d527ca36` carry only grid, models, n_windows, name and theta (checked for mackey_glass; the committed
+set likewise). "Their equality with June's shown" therefore has nothing to be shown against beyond n_windows and
+theta -- a necessary, not sufficient, check.
+Fix (T-10a, T-10b): tag v0.7.0 (3, 3.1) and >=0.8.0 (3.2) as the nearest recorded generators, with the dates; the
+datasets matched only by n_windows and theta at `d527ca36` and `c5b8527a`, a mismatch dropping the row, a match not
+called proof of equality.
+
+T-11  MINOR  Part 5, N3: the mpmath cost figure is wrong by about 60x per point at d 100 (feasible nonetheless)
+----------------------------------------------------------------------------------------------------------------------
+Quoted: "python backend, about 0.03 s per 32 x 32 product at 30 to 60 digits, so under 1 s at d 100"; "in which no
+scaling and squaring reaches 1e-12 relative accuracy at dt/theta = 10 for d >= 8".
+Evidence (probe_t2_mpmath_cost.out): the 0.03 s came from multiplying integer-entry matrices
+(tmp/reeval-design-r2/lane-Z/probe_n3_reference.py: `mpmath.matrix(A_of(d))`), whose short mantissas are cheap; a
+full-mantissa 33x33 product at dps 60 takes 0.05 s, a 101x101 product at the working precision mpmath.expm itself uses
+at d 100 (309 bits) 1.17 s. mpmath.expm (calculus.py 123-145: j = mag(||M||_inf) + 0.5 sqrt(prec) squarings, Taylor
+to the raised precision) runs 20+16 products at d 8 (0.1 s measured), 23+21 at d 32 (1.8 s measured) and 28+25 at d
+100 (about a minute) for the augmented system at dt/theta 10 under N3's precision rule. The rule itself works (mpmath
+at d 8, 16, 32 reproduces the float64 norms to three digits). The longdouble bound holds from d 4 (eps / ||expm(10A)||
+= 2.0e-6 there), not only d >= 8.
+Fix (T-11, T-11b).
+
+T-12  MINOR  Part 5A, LD3 and LD4: two pass criteria need a source and a tolerance, and a strict reading of LD's
+dataset rule would exclude megacap5 2015-2022
+----------------------------------------------------------------------------------------------------------------------
+Quoted: LD4 "the close return also cross-checked against the cache's `adj_close` return (they may differ only on
+dividend and split rows)"; LD3 pass "every known split and dividend present in the action columns"; the rulings "a
+dataset is EXCLUDED where LD4 or LD5 fails".
+Evidence: yf.download(..., auto_adjust=False) leaves `close` split-adjusted (tag v0.17.1 defaults.py 138-146), and
+`adj_close` is split- and dividend-adjusted, so the two returns differ only on ex-dividend rows. The archive holds one
+further difference, 1.0e-6 on NVDA 2015-06-17, a no-action row (tmp/reeval-design-r2/lane-Z/probe_ohlc.out); with no
+tolerance, LD4 fails there and the rule excludes megacap5 2015-2022, a quarter of the pooled design. "Known" splits and
+dividends need a named source; the cache itself supplies dividends (the close / adj_close steps) and the SEC share
+counts supply splits.
+Fix (T-12a, T-12b).
+
+T-13  MINOR  Part 10, the Newey-West calibration: the block length decides whether the calibration means anything
+----------------------------------------------------------------------------------------------------------------------
+Quoted: "the Newey-West machinery is calibrated separately on a mean-zero, dependence-preserving series (each
+configuration's centred, block-bootstrapped loss differential), whose rejection rate must lie within Monte Carlo error
+of nominal".
+Evidence: a stationary block bootstrap keeps dependence only up to about its mean block length; with blocks shorter
+than the loss differential's dependence (an h-day overlapping target makes it (h - 1)-dependent: T3.5, 0.018 against
+0.004 at h 22) the calibration series is less dependent than the real one and passes while the real test
+over-rejects. The block length is the one parameter that makes the check bind and is unstated.
+Fix (T-13): mean block length at least the dependence length (h for an h-day target).
+
+T-14  NIT  Part 1.2: the probe parenthetical
+----------------------------------------------------------------------------------------------------------------------
+Quoted: "(round 1's probe: fitted floors near R2 0.02 for `returns_min` and above 0.1 for the raw carried rows, on one
+ticker)". Evidence: S1 (floors 0.02 to 0.05; one of the two raw configurations is not a carried row, X-4's own
+correction in T1.2). Fix (T-14).
+
+T-15  NIT  Part 10, T1.2: "200 repetitions cannot tell 0 from 0.025"
+----------------------------------------------------------------------------------------------------------------------
+Evidence: P(0 rejections in 200 | p = 0.025) = 0.975^200 = 0.0063, so they can; the one-sided check is right for the
+other reason the sentence gives. Fix (T-15).
+
+T-16  NIT  Part 5A, Sources: the meta is "beside its NPZ" for 32 of 44 entries only
+----------------------------------------------------------------------------------------------------------------------
+Evidence: probe_t4b_metas.out: all 44 metas at `<source_run>/data/<dataset_id>.meta.json` (data_quality null and
+checksum equal in 44 of 44), but the 12 development datasets' NPZs are not in `<source_run>/data/`. Fix (T-16).
+
+T-17  NIT  Part 11: "the largest ratios sit on the share and market-cap columns"
+----------------------------------------------------------------------------------------------------------------------
+Evidence: probe_t7d_per_feature.out (d 16, theta 21, fold 2's rows): worst signal-relative error per feature
+total_shares 2.2e-7, week52_low 1.7e-7, week52_high 1.3e-7, market_cap 4.1e-8, close 4.3e-8: market_cap magnifies like
+the price columns. Fix (T-17).
+
+======================================================================================================================
+ATTACKED AND HELD (no finding)
+======================================================================================================================
+- The 2^k factorial (Part 11): well defined for k <= 4 corrections on the same cells; main effects averaged over the
+  other factors with interactions reported as joint shares is a functional-ANOVA decomposition (equal to the Shapley
+  split for k = 2); structural zeros (data correction on scale-free inputs that omit the defective columns) dilute a
+  main effect but the joint shares carry the rest. Cost is in process. Its stated mechanism (magnification by a
+  column's level-to-spread ratio) is qualitatively right, quantitatively overstated (T-6, T-17).
+- T3.2's HAR(lagged) contrast: HAR(lagged) is HAR shifted one day, the exact `previous` analogue; the difference of
+  differences then compares the value of day t to each model. Round 2's opposite-sign probe reproduced from its output.
+- The block-bootstrap negative control: resampling the target alone keeps its own dependence and breaks its link to
+  the inputs (which hold the original returns), a valid null; "at most the size" is right for fitted models (round 1:
+  0 of 20 at R2 0; round 2: 0.002).
+- T3.5's lag rule: an h-day overlapping target makes the loss differential (h - 1)-dependent; lags >= h or
+  non-overlapping samples, with a floor injected at the same overlap, is sound.
+- The pooled design's two arms: the probe's idiosyncratic/common contrast and the per-date summation match the harness;
+  correlations re-derived (0.442, 0.603). (An in-span "idiosyncratic" signal drawn from each ticker's own memory columns
+  is partly common, since those columns co-move; the i.i.d. arm is the clean one.)
+- T1.2's standardised in-span direction: standardising over the whole series defines the data-generating process only,
+  no leakage into the fitted readout; raw coordinates do put the direction on the market-cap columns.
+- T2.1's K1 mapping and protocol: every element checked against the fix branch's notebook (read as JSON, not run) and
+  keras-lmu's defaults; the identity fingerprint is printed as "Baseline 162.400" on the notebook's full test set (the
+  fingerprint must be computed on that set, not on T2.1's from-window-length scoring subset).
+- N2's exact statement, N5's rollout / rollout_batch reason, the contraction figures, the Figure 3 one-step
+  misalignment, every juniper-data 0.17.1 line citation, the registries and metas, the archive's spin-off ratios and
+  market-cap maxima: all re-derived and confirmed (statement table).
+
+======================================================================================================================
+RULE COMPLIANCE AND SLIPS
+======================================================================================================================
+- Writes: only under tmp/reeval-design-r3/lane-T/ (this file, fixes.json, build_fixes.py, the check copy, v02_v03.diff,
+  probes/, fetched/). Nothing under /tmp or /var/tmp; no tracked file, other checkout or worktree written.
+- No git command (gh api GETs only: juniper-recurrence and juniper-data contents, commits and issues; abr/keras-lmu;
+  state-spaces/s4; keras-team/keras); one anonymous GET to pypi.org's JSON API for juniper-data's release dates (no
+  credential, name or email sent). Read-only reads of the adjacent worktree's handoff and the primary checkouts.
+- No services, stacks, suites, reaper, KILL_WORKERS or installs; no notebook executed (read as JSON).
+- SLIP (no file written): one interpreter call ran `python -I -c` WITHOUT -B, deliberately, to show that -I disables
+  PYTHONDONTWRITEBYTECODE (it imported only builtins and site); a find for *.pyc newer than the v0.3 freeze across the
+  primary juniper-recurrence checkout, this worktree and JuniperCascor1's lib/python3.14 returns 0 files.
+- The harness refused one compound heredoc-plus-cd command before it ran; the script was then written with the Write
+  tool.
+- probe_t4_registry.out records a first, wrong meta-path guess (the NPZ's directory: 32 present, 12 absent);
+  probe_t4b_metas.out supersedes it (44 of 44 at <source_run>/data/).
+
+VERDICT: yes-with-fixes -- the 26 edits in fixes.json apply cleanly to the frozen v0.3; T-1 and T-2 must land before
+the Phase-1 pre-registration is written, T-5 and T-6 before L0 runs N3 and N4, the rest before the phases they sit in.
+None needs a redesign of the arc.
