@@ -25,7 +25,7 @@ Short forms: `EX/` = `reports/2026-10-04_consolidated-development-plan/`; `HO/` 
 ## Completed so far
 
 - **Round 12 reconciled → v1.12.0**, frozen 2026-10-08T22:56Z, sha256 `d7d07c3f8931b2122c6300a5c9f259055ee3f31607a3d15358bb81613b319b25`. All 45 findings were accepted (R12B1-05 in part), and every MAJOR was re-derived first. The predecessor handoff's "43 findings" was a miscount.
-- **`reports/2026-10-04_consolidated-development-plan/round12-reconciliation.md`** (sha256 `0631d4d8…`), modelled on round 11's, records R12A-11's and R12A-12's corrections to round 11's record.
+- **`reports/2026-10-04_consolidated-development-plan/round12-reconciliation.md`** (sha256 `0631d4d8…`), modeled on round 11's, records R12A-11's and R12A-12's corrections to round 11's record.
 - **The line read was redesigned:** it masks names too, prints KEY ranges as whole lines with an `offset=`, refuses by `lstat`, has widened openssl and `authorization` markers and counts hex keys and UUIDs. The read, the regression, the gate (docstring only) and the plan agree on it.
 - **New instruments**:
   - `util/ad-hoc/2026-10-08_line_read_mutation_run.py`, the mutation harness, takes `--mutants`, `--out` and `--workdir`;
@@ -104,7 +104,7 @@ Short forms: `EX/` = `reports/2026-10-04_consolidated-development-plan/`; `HO/` 
   - H-22 forbids pasting service bodies, logs or run records;
   - lane briefs forbid all of the above and every external send, and require slips.
 - **The command guard** refuses: loops; `$(…)`; unquoted variables; any command whose text pairs the scanner's tool name or `git show` with variables or heredocs; awk programs; and `git -C` into other worktrees. Use literal paths and separate commands, or the file tool for edits.
-- **Script placement**: any script that produces or analyses repository content goes in `util/ad-hoc/`, never `/tmp` (this session moved two there).
+- **Script placement**: any script that produces or analyzes repository content goes in `util/ad-hoc/`, never `/tmp` (this session moved two there).
 - **The regression's names check catches no mutant**: all pinning is in `contract_check`.
 
 ## Verify the starting state

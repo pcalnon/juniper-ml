@@ -210,7 +210,7 @@ by asking whether each reported atom is still present as a raw line.
   below the +605 a single documentation PR has already been measured to cost.
 - **`DEVELOPER_CHEATSHEET-ORIGINAL.md:22` got an ADDED header, not a recovered one.** The
   table has had a delimiter row and no header since its first commit; nothing was lost, so
-  nothing could be restored. This is the one judgement call in the PR and is flagged as such.
+  nothing could be restored. This is the one judgment call in the PR and is flagged as such.
 - **The generated agent-suite plan's lost command line was NOT invented.** Only the missing
   ` ```bash ` opener was restored; the first line of the command `3d9b69db` dropped is gone
   and is left gone.

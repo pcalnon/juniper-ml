@@ -134,7 +134,7 @@ are a matrix axis and `include` cells do not inherit the matrix. See §3 of this
 
 - **`timings.drive` — the RATIFIED metric — is NOT in `aggregate.csv`.** That file carries
   `wall_seconds` only. Pull `drive` from each run's `manifest.json` via `registry.jsonl`. A
-  successor who trusts the aggregate will silently analyse the metric this lane explicitly
+  successor who trusts the aggregate will silently analyze the metric this lane explicitly
   de-ratified, and nothing will flag it.
 - **`include` cells do NOT inherit `matrix`.** Putting a workload override in `matrix` while leaving
   repeats as `include` entries runs one cell at the override and the rest at the base — five cells
@@ -188,7 +188,7 @@ last four bullets below were recovered by adversarial validation.
   generator available, so nothing refuses. Exercising it now needs a deliberately withheld optional
   dependency: a test-fixture question, not a host-provisioning one.
 - **91 requirement title artifacts** — owner must choose the extraction rule. 81 were repaired
-  (ml#1511); the remaining 91 are truncated or field-label titles needing editorial judgement. §5 of
+  (ml#1511); the remaining 91 are truncated or field-label titles needing editorial judgment. §5 of
   the tail re-probe (`notes/JUNIPER_2026-08-29_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-TAIL-REPROBE.md`).
 - **The title-repair ACCEPTANCE GATE, which is work-destroying if dropped.** §5 of the tail re-probe
   (`notes/JUNIPER_2026-08-29_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-TAIL-REPROBE.md`) records that
