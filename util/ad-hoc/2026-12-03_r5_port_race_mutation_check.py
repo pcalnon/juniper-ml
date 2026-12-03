@@ -180,7 +180,7 @@ MUTATIONS = (
     Mutation("starttime-wrong-field", STACK, """    printf '%s' "${fields[19]:-}"\n""", """    printf '%s' "${fields[20]:-}"\n""", OWN),
     Mutation("survivor-classified-down", LISTER, '            return "not_stopped" if not_stopped else "down"\n', '            return "down"\n', CLASSIFY),
     Mutation("log-written-through-a-symlinked-dir", SUITE, ' and not run_dir.is_symlink() and not (run_dir / "logs").is_symlink():\n', ":\n", STACKLOG),
-    Mutation("log-file-symlink-followed", SUITE, "os.O_TRUNC | os.O_NOFOLLOW | os.O_CLOEXEC", "os.O_TRUNC | os.O_CLOEXEC", STACKLOG),
+    Mutation("log-file-symlink-followed", SUITE, "flags | os.O_NOFOLLOW, 0o600", "flags, 0o600", STACKLOG),
     Mutation("unencodable-transcript-dropped", SUITE, 'errors="backslashreplace"', 'errors="strict"', STACKLOG),
 )
 

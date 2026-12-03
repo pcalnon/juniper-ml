@@ -1157,8 +1157,8 @@ def _keep_stack_log(action: str, transcript: str, run_id: "str | None", cell_dir
         path = cell_dir / f"stack_{action}-{safe_id or datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}.log"
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_CLOEXEC, 0o644)
-        with open(fd, "w", encoding="utf-8", errors="backslashreplace") as handle:
+        # The opener adds O_NOFOLLOW to open()'s own flags; the file object owns the fd from the start.
+        with open(path, "w", encoding="utf-8", errors="backslashreplace", opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW, 0o600)) as handle:
             handle.write(transcript)
     except (OSError, ValueError) as exc:
         print(f"[suite] warning: could not keep the launcher's --{action} output at {path}: {exc}", file=sys.stderr, flush=True)
