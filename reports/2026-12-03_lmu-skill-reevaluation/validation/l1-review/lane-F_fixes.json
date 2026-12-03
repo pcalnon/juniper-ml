@@ -1,0 +1,134 @@
+[
+ {
+  "id": "L1F-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "it holds only to first order in R2 (L1's own derivation for a Gaussian predictor, not the source's):",
+  "new": "it holds only where both R2 and S_h^2 are small (L1's own derivation for a Gaussian predictor, not the source's): as R2 -> 0 the realised increment's ratio to the identity's tends to (1 - 3 S_h^2) / (1 + S_h^2), so the gap is set by the horizon's baseline Sharpe ratio, not by R2, and does not close at small R2;"
+ },
+ {
+  "id": "L1F-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "a seeded Monte Carlo agrees within 0.0004 absolute (`identity_check.json`; its standard error was not estimated).",
+  "new": "a seeded Monte Carlo (`identity_check.json`, n 4,000,000) lies within 1.9 of its own delta-method standard errors (0.00004 to 0.00027) of the closed form at every h, so it corroborates the ratio's departure from 1 at h 21 and 63 only: at h 1 and 5 its own ratios are 1.004 and 1.035."
+ },
+ {
+  "id": "L1F-6",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Every request carried the generic User-Agent `juniper-lit-review/1.0` and nothing identifying.",
+  "new": "Every request carried the User-Agent `juniper-lit-review/1.0` and no other header but Accept. That string names the\nproject, which the plan's Part 6 rules out (no query carries project details), so it was not generic; the scripts are to\nsend a neutral one before any further request."
+ },
+ {
+  "id": "L1F-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "correctly [fk2018: fk-acc-k10]. Both papers report the edge gone after 2010: every learner lost 14 to 25% a year after\n  costs in 2010-2015 [kdh2017: kdh-ens-k10-net-2010], and the LSTM is only \"able to keep capital approximately constant,\n  after transaction costs\" [fk2018: fk-c2].",
+  "new": "correctly [fk2018: fk-acc-k10]. Both papers report the after-cost profit gone after 2010, not the forecasts' edge: every\n  learner lost 14 to 25% a year after costs in 2010-2015 [kdh2017: kdh-ens-k10-net-2010], yet \"all our models still\n  produce positive mean returns prior to transaction costs\" there [kdh2017: kdh-c4], and the LSTM \"continues realizing\n  higher accuracy scores in almost all years and is able to keep capital approximately constant, after transaction\n  costs\" [fk2018: fk-c2], so its return before costs stayed positive."
+ },
+ {
+  "id": "L1F-14",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "A later intraday variant reports 0.64% a day before costs [gns2022: gns-c1].",
+  "new": "A later intraday variant reports 0.64% a day before costs for\n  its three-feature LSTM [gns2022: gns-c2], against 0.41% for the single-feature LSTM over its longer sample [gns2022:\n  gns-c1]."
+ },
+ {
+  "id": "L1F-5",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "per-date R2 (of IC^2), which PR-2.3 excludes, and the source fails RQ9's screen (two UNCLEAR grades).",
+  "new": "per-date R2 (of IC^2), which PR-2.3 excludes; the source passes RQ9's screen once its S3 is graded as gkx2020's\n  identical CRSP universe is (S4 its one UNCLEAR)."
+ },
+ {
+  "id": "L1F-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "are before costs, concentrated in extreme selections, and decayed to zero or below after costs by 2010-2015 in the two\n  class-0 papers;",
+  "new": "are before costs, concentrated in extreme selections, and decayed to zero or below after costs by 2010-2015 in the two\n  class-0 papers, while staying positive before costs [kdh2017: kdh-c4];"
+ },
+ {
+  "id": "L1F-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "PASS for gkx2020, fk2018, kdh2017; FAIL for ct2008 (S2 not\n  PASS), stockgpt2024 (two UNCLEAR), gns2022 (S5: before costs), wang2024lmu (S1), csv2023 and audrino2024 (S3: survivor\n  universes).",
+  "new": "PASS for gkx2020, kdh2017 and stockgpt2024 (S4 UNCLEAR\n  only; its S3 graded as gkx2020's identical CRSP universe is); FAIL for ct2008 (S2 not PASS), fk2018 (S1 UNCLEAR: its\n  dropout was set \"In initial experiments\" on data it does not name; S4 FAIL: values tried and dropped uncounted),\n  gns2022 (S1 and S3 UNCLEAR; S4 FAIL: \"several LSTM architectures\" tested, uncounted; its S5 is PASS, its Table 3\n  reporting returns after costs), wang2024lmu (S1), csv2023 and audrino2024 (S3: survivor universes)."
+ },
+ {
+  "id": "L1F-23",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "performed best in multiple random initializations\" on the test set [wang2024lmu: screen S1].",
+  "new": "performed best in multiple random initializations\" [wang2024lmu: screen S1], which with its 9:1 train-test split and no\n  validation split can only be the test set (its S3 and S4 are UNCLEAR as well)."
+ },
+ {
+  "id": "L1F-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "This supports the pre-registration's U3 metric (QLIKE, MSE beside it) for RV_h built from\n  daily returns.",
+  "new": "This supports ranking by the pre-registration's U3 metric (QLIKE, MSE beside it) for RV_h\n  built from daily returns, under Patton's condition that the proxy is conditionally unbiased. It does not make the\n  ratio margin delta_3 proxy-invariant (proxy noise adds the same loss to every forecast and pulls a ratio of mean losses\n  toward 1), and dropping the rows whose RV_h is 0 conditions on the proxy, outside that condition."
+ },
+ {
+  "id": "L1F-16",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "and beats short-memory models out of sample at one day,\n  one week and two weeks [corsi2009: corsi-c3].",
+  "new": "and beats short-memory models out of sample at one day,\n  one week and two weeks on USD/CHF, S&P 500 futures and T-Bond futures realized volatility (RMSE, MAE and\n  Mincer-Zarnowitz R2; no single stock), comparing similarly to an ARFIMA [corsi2009: corsi-c3]."
+ },
+ {
+  "id": "L1F-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "- ML against HAR on single US stocks: random forests cut one-day MSE by 9.9% against HAR on 29 DJIA stocks, 2001-2017,\n  with gains growing with the horizon [csv2023: csv-rf-mse-1d, csv-c1];",
+  "new": "- ML against HAR: random forests cut one-day MSE by 9.9% against HAR on 29 DJIA stocks, 2001-2017, only with an\n  expanded predictor set (its M_ALL: nine firm and macro predictors beside HAR's lags, implied volatility and VIX among\n  them); on HAR's own lags (M_HAR) \"the random forest is about equal in performance\" [csv2023: csv-rf-mse-1d, csv-c3],\n  and ML's gains grow with the horizon [csv2023: csv-c1];"
+ },
+ {
+  "id": "L1F-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "beat HAR across 1,445 stocks on QLIKE and MSE [audrino2024: audrino-c1, audrino-c2];",
+  "new": "beat HAR across 1,445 stocks on QLIKE and MSE when both use only realized volatility and VIX [audrino2024: audrino-c1,\n  audrino-c2];"
+ },
+ {
+  "id": "L1F-12",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "beat HAR as a class at 1, 5 and 22 days [brini2026: brini-c1],",
+  "new": "beat HAR as a class at 1, 5 and 22 days on 50 assets in equities, currencies and futures [brini2026: brini-c1],"
+ },
+ {
+  "id": "L1F-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| Random forest (CSV) | 29 DJIA stocks, 2001-2017 |",
+  "new": "| Random forest (CSV) | 29 DJIA stocks, 2001-2017, expanded predictor set (M_ALL; about equal to HAR on HAR's lags) |"
+ },
+ {
+  "id": "L1F-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Evidence on whether ML\n   beats HAR on single stocks conflicts [csv2023; audrino2024] and hinges on the fitting scheme.",
+  "new": "Evidence on whether ML\n   beats HAR on single stocks conflicts [csv2023; audrino2024] and hinges on the information set as much as the fitting\n   scheme: CSV's random-forest gain needs predictors beyond HAR's lags, and Audrino and Chassot's null holds when both\n   sides use realized volatility and VIX only."
+ },
+ {
+  "id": "L1F-5",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "class 1 at h 1, 2 (not mapped; screen FAIL)",
+  "new": "class 1 at h 1, 2 (not mapped; screened PASS)"
+ },
+ {
+  "id": "L1F-11",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "-- the regime of the study's fold 0 (the capped RFF readout at P = T; the linear\n  readout's 242 columns against 189 rows at d 16).",
+  "new": "-- the regime of the study's fold 0 for the capped RFF readout (P = T, the boundary itself); the linear readout's 242\n  columns against 189 rows at d 16 sit just above it (ratio 1.28), where the same page finds the risk \"composed of both\n  bias and variance\" [hmrt2022: hmrt-c2]."
+ },
+ {
+  "id": "L1F-13",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "One-layer linear models beat Transformer forecasters on nine long-horizon benchmarks by 20 to 50% [zeng2023: zeng-c1].",
+  "new": "One-layer linear models beat Transformer forecasters on all nine long-horizon benchmarks, often by 20 to 50% [zeng2023:\n  zeng-c1]."
+ },
+ {
+  "id": "L1F-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "- h 1 and 2: class 0 (fk-acc-k10, fk-net-2010-2015, kdh-ens-k10-net-2010; screened PASS; NOT mapped) and class 1\n  (stockgpt-fm-d; screen FAIL; NOT mapped).",
+  "new": "- h 1 and 2: class 0 (kdh-ens-k10-net-2010, screened PASS; fk-acc-k10 and fk-net-2010-2015, screen FAIL; none mapped)\n  and class 1 (stockgpt-fm-d; screened PASS; NOT mapped)."
+ },
+ {
+  "id": "L1F-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "2010-2015 [kdh2017; fk2018], which is not the same as a statistical null.",
+  "new": "2010-2015 [kdh2017; fk2018], which is not the same as a statistical null: the screened source reports its models'\n   returns before costs still positive there [kdh2017: kdh-c4], evidence against one."
+ },
+ {
+  "id": "L1F-20",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Only claims whose excerpt the\nverification script found on its stated page are used (PR-5.6).",
+  "new": "Only claims whose excerpt the\nverification script found on its stated page are used (PR-5.6); it matches after NFKC folding (ligatures, composed\naccents), unified dashes and quotes and a tolerated line-break hyphen, a little wider than the plan's\n\"whitespace-normalised\" (three excerpts need the NFKC step: ct-id2, lmu-c2, plmu-c1)."
+ }
+]
