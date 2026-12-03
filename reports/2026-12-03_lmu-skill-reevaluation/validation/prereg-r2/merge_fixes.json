@@ -1,0 +1,17 @@
+[
+  {
+    "id": "M-1 (S2-2 merged into F2's rewrite)",
+    "old": "structure; on each dataset the lowest floor among T1.2's LMU configurations as the study\n    ran them decides, the verdict given per dataset, and the configurations L5 adds (PR-3.2), the others and the floor\n    at the harness's lag alone reported) exceeds",
+    "new": "structure; on each dataset the lowest floor among the study's own configurations as it ran them (its carried rows\n    on return targets, the positive control on volatility targets) decides, the verdict given per dataset, its interval\n    widened by Bonferroni over the K configurations compared, K stated; the others, every configuration L5 adds to T1.2\n    (PR-3.2) and the floor at the harness's lag alone reported) exceeds"
+  },
+  {
+    "id": "M-2 (S2-6 merged into F2's rewrite)",
+    "old": "dependence length, h for an h-session target: a floor, met by PR-3.1's b, at least 2h, which is the length used,\n    computed by PR-3.1's rule before the calibration runs) and rejects there\n    within Monte Carlo error of nominal;",
+    "new": "dependence length, h for an h-session target: a floor, met by PR-3.1's b, at least 2h, computed by PR-3.1's rule\n    before the calibration runs; the calibration runs at b and again at 2b, because a block of only h keeps about 0.73\n    of an h-overlapping target's long-run variance: PR-0.7 (17)) and rejects there, at b and at 2b,\n    within Monte Carlo error of nominal;"
+  },
+  {
+    "id": "M-3 (S2-6b renumbered after F2's departures list)",
+    "old": "  - (16) E0's share is also judged for U3, on the factorial's volatility rows, where the plan's E0 row reads it on\n    the return target (PR-3.4, PR-4.6, PR-7.4).",
+    "new": "  - (16) E0's share is also judged for U3, on the factorial's volatility rows, where the plan's E0 row reads it on\n    the return target (PR-3.4, PR-4.6, PR-7.4);\n  - (17) the Newey-West calibration of the plan's Part 10 resamples at PR-3.1's b and at 2b, where the plan asks a mean\n    block length of at least the dependence length, h for an h-session target (PR-3.8)."
+  }
+]

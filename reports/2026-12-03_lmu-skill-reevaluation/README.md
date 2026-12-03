@@ -6,8 +6,32 @@ Evidence for the arc planned in
 [`notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md`](../../notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md),
 whose own evidence is [`reports/2026-12-01_lmu-equities-skill-study/`](../2026-12-01_lmu-equities-skill-study/).
 
-So far the arc has finished Phase 0 only: the design and its adversarial review. Each line of inquiry adds its own
-subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's Part 4.4 gives the rules).
+Phase 0 (the design and its adversarial review) is done. Phase 1 has its pre-registration and its pinned environment
+(below). Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
+Part 4.4 gives the rules).
+
+## The Phase-1 pre-registration
+
+| Path | What it is |
+| --- | --- |
+| `preregistration_phase1.md` | v1.0: the rules by which LD's, L0's and L1's evidence is read (E0, E1 and E5, the SESOI and the plausible effect size, N8's rule, the factorial), the ratification of the plan's Parts 1.2, 10 and 11, and the use case by horizon table of metrics and thresholds proposed under Q6 for the Overtoad to ratify |
+| `preregistration_phase1.sha256` | Its sha256, the constant every LD, L0 and L1 script checks (its PR-0.3, PR-8.1) |
+| `preregistration_phase1_log.md` | Its ratification and deviation log, kept outside the hashed file |
+| `validation/prereg_round1_record.md` | Review round 1: three lanes (PS statistics, PF fidelity and completeness, PT facts) on v0.1; 86 findings and the editor's merge into v0.2 |
+| `validation/prereg_round2_record.md` | The second look: two lanes (S2, F2) on v0.2; 32 findings and the merge into v1.0 |
+| `validation/frozen/prereg_v0_1.md`, `validation/frozen/prereg_v0_2.md` | The exact versions each round reviewed (sha256 prefixes `bf3d7d41`, `53afc9c1`) |
+| `validation/prereg-r1/`, `validation/prereg-r2/` | Each lane's findings and text fixes, the orchestrator's decisions (`DECISIONS.txt`), the editor's and the hand merges |
+
+## `infra/` -- the pinned environment every in-process run uses
+
+| File | What it is |
+| --- | --- |
+| `pins_manifest.json` | sha256 of the pinned juniper-recurrence-model 0.6.0 source (the PyPI wheel, equal to its tag), the installed juniper-recurrence 0.8.1 app files, the study harness, the data client's contract module, and the archive |
+| `setup_record.json` | How the pins and the archive extraction were built and checked (`util/ad-hoc/2026-12-03_lmu_reeval_setup_pins.py`) |
+| `smoke_parity.json` | Two stored study cells re-run under the pins: every fold r2 bit-identical at one BLAS thread |
+
+`util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py` puts the pinned model first on `sys.path` and refuses to run when any
+pinned file, or the pre-registration, differs from its recorded sha256 (the plan's Part 4.3).
 
 ## `validation/` -- the design review of the plan
 
@@ -40,5 +64,6 @@ the two committed scripts.
 
 - The study's binary archive (third-party price data). It lives outside git, at
   `Juniper/backups/2026-12-01_lmu-equities-skill-study/`.
-- Running services, experiment stacks or suites. None was used: the adjacent R1 to R5 arc holds the experiment
-  interface until juniper-ml#2752 is fixed. The plan's Part 4.3 covers this.
+- Running services, experiment stacks or suites. None was used: the adjacent R1 to R5 arc held the experiment
+  interface until juniper-ml#2752 was fixed (juniper-ml#2764, 2026-12-03), and this arc's measurements run in process
+  against the pins. The plan's Part 4.3 covers this.
