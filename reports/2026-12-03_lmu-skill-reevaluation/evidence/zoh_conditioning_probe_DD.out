@@ -1,0 +1,13 @@
+N1-style: model lmu_matrices == paper eq. (2) for d=1..64: True
+theta= 44.0 d= 8 cond(V)=3.4e+03 max|dAbar|=2.5e-14 max|dBbar|=2.8e-14 window-end memory err=8.1e-14 (rel 8.5e-14)
+theta= 44.0 d=12 cond(V)=6.0e+05 max|dAbar|=6.0e-12 max|dBbar|=6.4e-12 window-end memory err=8.9e-12 (rel 7.7e-12)
+theta= 44.0 d=16 cond(V)=1.1e+08 max|dAbar|=1.2e-09 max|dBbar|=1.3e-09 window-end memory err=2.9e-09 (rel 1.9e-09)
+theta= 44.0 d=24 cond(V)=4.0e+12 max|dAbar|=3.8e-05 max|dBbar|=6.4e-05 window-end memory err=1.2e-04 (rel 7.5e-05)
+theta= 44.0 d=32 cond(V)=8.5e+14 max|dAbar|=1.6e-02 max|dBbar|=4.1e-02 window-end memory err=6.8e-02 (rel 3.6e-02)
+theta= 44.0 d=64 cond(V)=9.9e+15 max|dAbar|=2.5e-01 max|dBbar|=2.2e-01 window-end memory err=3.2e-01 (rel 1.9e-01)
+theta= 91.0 d= 8 cond(V)=3.4e+03 max|dAbar|=2.8e-14 max|dBbar|=8.9e-15 window-end memory err=1.3e-13 (rel 1.7e-13)
+theta= 91.0 d=12 cond(V)=6.0e+05 max|dAbar|=6.3e-12 max|dBbar|=2.8e-12 window-end memory err=7.9e-12 (rel 8.7e-12)
+theta= 91.0 d=16 cond(V)=1.1e+08 max|dAbar|=1.2e-09 max|dBbar|=7.7e-10 window-end memory err=2.9e-09 (rel 2.4e-09)
+theta= 91.0 d=24 cond(V)=4.0e+12 max|dAbar|=3.3e-05 max|dBbar|=3.5e-05 window-end memory err=8.2e-05 (rel 6.2e-05)
+theta= 91.0 d=32 cond(V)=8.5e+14 max|dAbar|=2.0e-02 max|dBbar|=1.9e-02 window-end memory err=6.7e-02 (rel 5.4e-02)
+theta= 91.0 d=64 cond(V)=9.9e+15 max|dAbar|=1.8e-01 max|dBbar|=9.3e-02 window-end memory err=4.9e-01 (rel 3.6e-01)
