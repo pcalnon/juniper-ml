@@ -150,11 +150,11 @@ with no content edit and no risk.
   so G3 passes *by construction*. It rewrites relative links and **the order is
   load-bearing** — rationale at `:54-73`; running them out of order silently redirects
   every destination anchor back at the source.
-- **G3 caught two losses human judgement had already approved** (#1185, #1188). Trust
+- **G3 caught two losses human judgment had already approved** (#1185, #1188). Trust
   the gate over the instinct.
 - **Verify a merge's cumulative `origin/main..HEAD` delta, never the tip commit's.**
   #1183 reverted P3.2 through a *merge commit* while adding 7 copies of chat
-  transcript; its tip showed **+2 bytes**. The per-PR budget gate is the defence
+  transcript; its tip showed **+2 bytes**. The per-PR budget gate is the defense
   (base-tip comparison ⇒ over-ceiling + grew); **there is no post-merge size check**.
   `gh pr list` before opening anything.
 - **The budget ceiling is itself ungated.** Raising `ceiling_chars` in
@@ -233,6 +233,6 @@ Origin session ran problem investigation through full execution: 11 agents
 (2 fact-finders, 4 proposal authors, 3 validators, 2 synthesists), then 15 merged
 PRs. This handoff was audited by three independent validators before archiving —
 they found 1 CRITICAL + 2 FATAL and ~20 lesser defects in the first draft, including
-a bytes-labelled-as-chars figure that would have seeded sibling ceilings ~1,900 chars
-too high, and a stale-count line that authorised removing live worktrees. Handoffs
+a bytes-labeled-as-chars figure that would have seeded sibling ceilings ~1,900 chars
+too high, and a stale-count line that authorized removing live worktrees. Handoffs
 inherit errors across generations; validate the next one the same way.

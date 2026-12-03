@@ -137,7 +137,7 @@ on unresolved threads and reports that refusal as exit 1 — read the refusal, d
   cannot be pointed at a launcher-started listener. The `/proc/<pid>/task/` census needs no ptrace
   and is the instrument for a running service; py-spy is usable only as the *parent* of a
   deliberately-bursting process.
-- **The listener needs no juniper-data**: `POST /v1/training/start` materialises the in-process
+- **The listener needs no juniper-data**: `POST /v1/training/start` materializes the in-process
   `spiral` generator (`api/routes/training.py`, `_generate_spiral_data`), which is what makes the
   three-arm listener experiment a single-service, ~2-minute run.
 

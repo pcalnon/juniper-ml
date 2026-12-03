@@ -1,0 +1,217 @@
+[
+  {
+    "id": "DD-1",
+    "old": "what is learned and what is fixed (its 3.4) |",
+    "new": "what is learned and what is fixed (its 3.4, whose read-in row says \"Trained (linear projection)\": superseded for the read-in on 2026-06-15 by D-WS4-1, next row) |\n| `notes/JUNIPER_2026-06-15_JUNIPER-RECURRENCE_WS4-MODEL-BUILD-PLAN.md` | the ratified build decisions D-WS4-1 to D-WS4-3 (its 2): the per-feature identity read-in with only the readout trained (a trained read-in is the deferred increment 1(b)), `target_dt` as a linear readout feature, the standalone scope; the design-record citation for J3, J5 and O4's \"deliberate\" |"
+  },
+  {
+    "id": "DD-1",
+    "old": "The design of record calls this deliberate (MODEL-DETAILED-DESIGN 3.4).",
+    "new": "The design of record calls this deliberate in D-WS4-1 (`notes/JUNIPER_2026-06-15_JUNIPER-RECURRENCE_WS4-MODEL-BUILD-PLAN.md` 2, ratified 2026-06-15), which superseded MODEL-DETAILED-DESIGN 3.4's trained read-in."
+  },
+  {
+    "id": "DD-1",
+    "old": "One of them is wrong, or a trained read-in exists elsewhere.",
+    "new": "One of them is wrong, or a trained read-in exists elsewhere. Lead for L0: the module docstring repeats MODEL-DETAILED-DESIGN 3.4, which D-WS4-1 superseded (a trained read-in is the deferred increment 1(b)), so it is a candidate DOC-DEFECT."
+  },
+  {
+    "id": "DD-2",
+    "old": "this arc; the audit reports against its pin and lists the later deltas at the end;",
+    "new": "this arc; the audit reports against its pin and lists the later deltas at the end;\n- **runs against that pin, not against the primary checkout**: `JuniperCascor1` imports `juniper_recurrence_model` through an editable install mapped to the primary juniper-recurrence checkout (`__editable___juniper_recurrence_model_0_6_0_finder.py`), so R1 to R3 reach this arc's runs as soon as that checkout is synced. Every in-process run first compares the sha256 of each imported model file (from the module's `__file__`), of the app files it calls (juniper-recurrence 0.8.1, the installed wheel: `_folds.py`, `routers/crossval.py`, `_readout.py`) and of the study harness with the recorded pin, and refuses on a mismatch; or it runs in an isolated venv under `tmp/` holding the `juniper-recurrence-model==0.6.0` and `juniper-recurrence==0.8.1` wheels. This arc never syncs, edits or reinstalls the primary checkout or `JuniperCascor1`, and asks the adjacent session before either changes;"
+  },
+  {
+    "id": "DD-2",
+    "old": "| Collision with the adjacent arc | the file fence and the no-stack rule (Part 4.3); findings sent to that session first |",
+    "new": "| Collision with the adjacent arc | the file fence, the no-stack rule and the runtime pin check (Part 4.3); findings sent to that session first |"
+  },
+  {
+    "id": "DD-3",
+    "old": "`python3 -u util/safe_merge.py --pr N --repo pcalnon/juniper-ml --merge-method squash --execute`",
+    "new": "`python3 -u util/safe_merge.py --pr N --repo juniper-ml --merge-method squash --execute` (`--repo` takes the bare name: the tool prefixes `--owner`, default `pcalnon`, so `--repo pcalnon/juniper-ml` addresses `pcalnon/pcalnon/juniper-ml` and fails)"
+  },
+  {
+    "id": "DD-4",
+    "old": "nothing measures how ill-conditioned at the study's `d` (2 to 64).",
+    "new": "nothing measures how ill-conditioned at the study's `d` (1 to 32: {1, 2, 3, 4, 6, 8, 12, 16, 24, 32} across its grids). This review's lane D-D probe (`tmp/reeval-design-r1/lane-DD/probe_zoh_conditioning.py`; N3 reproduces it and L0 archives it) measured cond(V) 1.1e8, 4.0e12 and 8.5e14 at d 16, 24 and 32, and, on one random input, a window-end memory error against `expm` of about 2e-9, 7e-5 and 4e-2 of the memory's scale at the study's dt/theta."
+  },
+  {
+    "id": "DD-4",
+    "old": "the eigendecomposition may be fine at the defaults and fail elsewhere, so N3 sweeps beyond the",
+    "new": "the eigendecomposition is close to its limit at the default d 16 and, by the review probe (Part 3.2, O2), inaccurate inside the study's range at d 24 and 32, so N3 covers every d the study ran and also sweeps beyond the"
+  },
+  {
+    "id": "DD-5",
+    "old": "Phase 2  L4 comparisons    L2 practices + gaps    L5 tier 1 (after L0's N1 to N5 pass)",
+    "new": "Phase 2  L4 comparisons    L2 practices + gaps    L5 tier 1 (after N1, N2, N4, N5 pass and N3 fixes the usable d)"
+  },
+  {
+    "id": "DD-5",
+    "old": "- L5 tier 1 needs only the model and L0's checks of the memory (a benchmark on a wrong memory measures nothing); tiers",
+    "new": "- L5 tier 1 needs only the model and L0's checks of the memory (a benchmark on a wrong memory measures nothing). N3 tabulates rather than passes, so the gate is stated: L5 runs only at the d values whose window-end memory error N3 finds below a tolerance L0 fixes before running, or against an `expm` reference memory; tiers"
+  },
+  {
+    "id": "DD-5",
+    "old": "the error and the conditioning tabulated; any element error above 1e-10 at the study's (d, dt/theta) is a finding |",
+    "new": "the error and the conditioning tabulated for every d the study ran (1 to 32) and beyond; any element error above 1e-10 at the study's (d, dt/theta) is a finding (the review probe already reads 1.2e-9 at d 16); the d values whose window-end memory error exceeds the tolerance stated before the run are closed to L5 (Part 4.2) |"
+  },
+  {
+    "id": "DD-6",
+    "old": "| T1.4 | the June Δt-proof tracks and datasets (`notes/JUNIPER_2026-06-18_JUNIPER-RECURRENCE_EVALUATION-DESIGN.md` sections 2 and 3) on the pinned model |",
+    "new": "| T1.4 | the June Δt-proof tracks and datasets (`notes/JUNIPER_2026-06-18_JUNIPER-RECURRENCE_EVALUATION-DESIGN.md` sections 2 and 3) on the pinned model, run from a copy of juniper-recurrence's `bench/` with `--results-dir` under `reports/2026-12-03_lmu-skill-reevaluation/l5/` (the default overwrites the committed `bench/results/` inside the fenced checkout), bytecode writes off, the networked `equities_seq` row skipped, and I2 through TestClient only |"
+  },
+  {
+    "id": "DD-7",
+    "old": "the readout is trained, in closed form.",
+    "new": "the readout is trained: in closed form for `linear` and `rff` (all the study ran), and by Adam with early stopping for the optional torch `mlp` readout (`_readout_mlp.py`)."
+  },
+  {
+    "id": "DD-8",
+    "old": "(section 3.1: kernels and the `e_h`, `e_m` encoders disabled,",
+    "new": "(section 3.1: the kernels `W_x` and `W_h` and the `e_h`, `e_m` encoders disabled, `W_m` kept as the linear map from the d = 100 memory to the n = 5 outputs, its 500 parameters,"
+  },
+  {
+    "id": "DD-9",
+    "old": "Juniper's deliberate departures from the paper's LMU (fixed memory, identity per-feature drive, no hidden nonlinear state, no backpropagation through time, a readout at one step)",
+    "new": "Juniper's deliberate departures from the paper's LMU (identity per-feature drive, no hidden nonlinear state, no backpropagation through time, a readout at one step; the fixed memory is not one, since the paper's experiments do not train the memory or theta either, P9)"
+  },
+  {
+    "id": "DD-10",
+    "old": "The study's own conclusions (its I.3) already point at four reframings, which this arc treats as hypotheses to",
+    "new": "The study's own conclusions (its I.3 items 3 to 5) point at three reframings, and the Overtoad's request adds the fourth; this arc treats all four as hypotheses to"
+  },
+  {
+    "id": "DD-11",
+    "old": "| `notes/JUNIPER_2026-06-24_JUNIPER-RECURRENCE_FULL-AUDIT.md` | the repository audit of 2026-06-24 (code quality, tests, documentation), not an audit against the paper |",
+    "new": "| `notes/JUNIPER_2026-06-24_JUNIPER-RECURRENCE_FULL-AUDIT.md` | the repository audit of 2026-06-24 (model, app and client source, observability, tests, CI, documentation), grounded against the design corpus, not the paper; its 6 records the LMU math (ZOH closed form, eigenbasis, `expm1` guard) as re-derived and the batched rollout as matching the single-sequence oracle to about 1e-13, from static reading (its 2: no suite re-executed), which N3 and N4 re-measure rather than assume |"
+  },
+  {
+    "id": "DD-12",
+    "old": "| N6 | delay reconstruction by equation (3) on band-limited white noise, sweeping theta omega / d | reconstruction error falls with d at fixed theta omega; agrees with the docstring's reference figures (`lmu_varstep.py` lines 26 to 29) |",
+    "new": "| N6 | delay reconstruction by equation (3) on band-limited white noise, sweeping theta omega / d and dt / theta, plus the reference script's delayed-sinusoid case | reconstruction error falls with d at fixed theta omega down to the zero-order-hold floor (MODEL-DETAILED-DESIGN 3.7: nearly flat in d past 16 at the reference step); the sinusoid case reproduces the docstring's reference figures (`lmu_varstep.py` lines 26 to 29), which come from a delayed sinusoid, not from noise |"
+  },
+  {
+    "id": "DD-13",
+    "old": "High-rigor lines (L0, L4, L5) are covered by two lanes; medium (L1, L2) by two; low (L3) by one plus the re-probe.",
+    "new": "In this round every line gets one substantive lane plus the re-probe (D-D): L0 and L4 share D-A, L5 and S share D-B, L1, L2 and L3 share D-C. Rigor differs in the result reviews (HIGH three lanes, MEDIUM-HIGH and MEDIUM two, LOW one)."
+  },
+  {
+    "id": "DD-14",
+    "old": "where they shape what the model sees, the app's `_folds.py` and `routers/crossval.py`.",
+    "new": "where they shape what the model sees or is, the app's `_folds.py`, `routers/crossval.py` and `_readout.py` (`build_lmu_regressor`, `readout_diagnostics`), at juniper-recurrence 0.8.1, the wheel the study's harness imported (its B.6)."
+  },
+  {
+    "id": "DD-15",
+    "old": "its annotations are read and each is either addressed by a ledger row or recorded as out of scope)",
+    "new": "its annotations are read and each is either addressed by a ledger row or recorded as out of scope; they are 141 freehand `/Ink` strokes on 9 of its 10 pages, 65 on page 3, none carrying text, so each annotated page is rendered to an image and read, and the renders are kept with the evidence)"
+  },
+  {
+    "id": "DD-16",
+    "old": "follow the data contract (six keys, float32)",
+    "new": "follow the 3-D sequence contract that `juniper_data_client.contract.validate_npz_contract` checks, and pass it before use (float32 `X`, `y`, `y_reg` per partition; a `dt` or `t` channel with `dt[:, 0] == 0`; optional `target_dt` and `seq_lengths`; the six keys are the flat contract)"
+  },
+  {
+    "id": "DD-17",
+    "old": "**Environment.** K1 may need TensorFlow, which may not support Python 3.14: an isolated virtual environment under the",
+    "new": "**Environment.** K1 (keras-lmu 0.9.0) declares compatibility with TensorFlow 2.8 to 2.19, whose wheels stop at Python 3.12 (TensorFlow 2.22.0 ships Python 3.14 wheels but lies outside that range): an isolated virtual environment under the"
+  },
+  {
+    "id": "DD-17",
+    "old": "its `pip freeze` recorded; no conda environment changes.",
+    "new": "its `uv pip freeze` recorded (with uv's managed-Python and cache locations, which lie outside `tmp/` unless redirected); no conda environment changes."
+  },
+  {
+    "id": "DD-17",
+    "old": "| Heavy or unavailable reference dependencies (K1 on Python 3.14) |",
+    "new": "| Heavy or unavailable reference dependencies (K1 needs Python 3.12 or older for TensorFlow 2.19) |"
+  },
+  {
+    "id": "DD-18",
+    "old": "| K1 | the paper authors' Keras implementation (`keras-lmu` on PyPI, repository `nengo/keras-lmu`) |",
+    "new": "| K1 | the paper authors' Keras implementation (`keras-lmu` on PyPI, repository `abr/keras-lmu`, to which `nengo/keras-lmu` and the paper's footnote-1 repository `abr/neurips2019` redirect; its `paper` branch holds the paper's own notebooks `experiments/capacity.ipynb`, `mackey-glass.ipynb` and `psMNIST-*.ipynb`, the setup source for C4, C5 (i), T2.1 and T2.2) |"
+  },
+  {
+    "id": "DD-19",
+    "old": "| K3 | nengo or nengolib's Legendre delay network |",
+    "new": "| K3 | nengolib's Legendre delay network (`nengolib.synapses.LegendreDelay`; nengo core has none; last release 0.5.2 of 2019-09-10, so it may not install on a current Python) |"
+  },
+  {
+    "id": "DD-20",
+    "old": "cascade-expressivity papers; the time-series introduction);",
+    "new": "cascade-expressivity papers; the time-series introduction; Stanley and Miikkulainen's NEAT paper; McGowan on high-frequency trading, the folder's one finance source);"
+  },
+  {
+    "id": "DD-21",
+    "old": "a panel with an injected signal of known population R2 (0.0005 to 0.02)",
+    "new": "a panel with an injected signal of known population R2 (0.0005 to at least 0.05: the oracle alone needs up to 0.025 on one ticker for 80% detection, I.1, and a fitted model needs more)"
+  },
+  {
+    "id": "DD-22",
+    "old": "Each handoff is archived under `prompts/thread-handoff_automated-prompts/` and lands with the next pull request.",
+    "new": "Each handoff is archived under `prompts/thread-handoff_automated-prompts/` and lands with the next pull request.\n\n### 4.8 Cost (stated before any run)\n\n- Agents: design review 4 lanes in round 1 and 2 to 4 in round 2; result reviews 16 lanes (L0 3, L1 2, L2 2, L3 1, L4 3, L5 3, S 2) plus K5's author; a second round wherever a first finds a MAJOR, as the study needed: about 25 to 40 agent runs.\n- Pull requests: 8 (this plan, L0 to L5, the synthesis), each through CI (the juniper-ml budget in `util/safe_merge.py` is 2,800 s) and the CodeQL prescreen.\n- Sessions: one or more per phase (Part 4.2), so at least 5.\n- CPU: N1 to N7 and L3 take minutes; L4's environment build and C5's Keras training (up to 500 epochs per model, the paper's cap) get a budget before running (C5); L5's T1.2 power curves (sizes x repetitions x universes x folds, about 200 repetitions per size as the study's oracle used) are the largest item and get their budget in the pre-registration; T2.2 is hours and gated (Q2). Heavy runs go one at a time with capped threads (Part 12)."
+  },
+  {
+    "id": "DD-23",
+    "old": "**Method.** In process only (Part 4.3), through the study harness's building blocks where a benchmark uses the study's",
+    "new": "**Method.** In process only (Part 4.3), reading the study's NPZs from a sha256-verified extraction of its binary archive rehomed with `util/ad-hoc/2026-12-01_lmu_equities_rehome.py` (its README; the committed registries point into live run directories under `~/.local/state/juniper-experiments/`, which nothing protects), through the study harness's building blocks where a benchmark uses the study's"
+  },
+  {
+    "id": "DD-24",
+    "old": "| CPU contention with the adjacent arc's tests | capped thread counts; heavy runs one at a time |",
+    "new": "| CPU contention with the adjacent arc's tests and its in-process harness sweeps (it validates R1 to R3 against the study's prototypes) | capped thread counts; heavy runs one at a time, announced to that session |"
+  },
+  {
+    "id": "DD-25",
+    "old": "2026-12-02), cited below as \"the study\"; its handoffs",
+    "new": "2026-12-02), cited below as \"the study\"; its last handoff and the first handoff of its follow-ups arc, respectively,"
+  },
+  {
+    "id": "DD-26",
+    "old": "That arc (Part 0 header) changes",
+    "new": "That arc (this document's header) changes"
+  },
+  {
+    "id": "DD-27",
+    "old": "`tmp/reeval-design-r<N>-<lane>/`",
+    "new": "`tmp/reeval-design-r<N>/lane-<lane>/` (round 1: `tmp/reeval-design-r1/lane-DD/` and its siblings)"
+  },
+  {
+    "id": "DD-28",
+    "old": "with the file header `util/ad-hoc/README.md` requires, passes G5 (no",
+    "new": "with the file header `util/ad-hoc/README.md` asks for, passes G5 (gate G-PATH, `util/home_path_literal_check.py`: no"
+  },
+  {
+    "id": "DD-29",
+    "old": "scripts named `util/ad-hoc/2026-12-03_lmu_reeval_*`, evidence under",
+    "new": "scripts named `util/ad-hoc/<creation date>_lmu_reeval_*` (the study dated its 2026-12-02 scripts so), evidence under"
+  },
+  {
+    "id": "DD-29",
+    "old": "`notes/JUNIPER_<date>_JUNIPER-RECURRENCE_LMU-IMPLEMENTATION-AUDIT-VS-VOELKER-2019.md`",
+    "new": "`notes/JUNIPER_<date>_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md`"
+  },
+  {
+    "id": "DD-30",
+    "old": "NRMSE: LMU 0.054, LSTM 0.079, hybrid 0.050; the identity predictor about 1.623 and the zero predictor 1 (the paper's Table 2)",
+    "new": "NRMSE: LMU 0.054, LSTM 0.079, hybrid 0.050 (the paper's Table 2); the identity predictor about 1.623 and the zero predictor 1 (section 3.3's text beside the table)"
+  },
+  {
+    "id": "DD-31",
+    "old": "the Δt-proof evaluation on synthetic tracks with acceptance bands",
+    "new": "the Δt-proof evaluation (two execution tracks, the direct library C2 and the app I2, over synthetic datasets and an optional equities row) with acceptance bands"
+  },
+  {
+    "id": "DD-32",
+    "old": "- L0, L1 and L3 have no inputs from other lines and start together.",
+    "new": "- L0, L1 and L3 start together; L3's V4 uses N7's table when it exists and computes its own otherwise."
+  },
+  {
+    "id": "DD-32",
+    "old": "| T2.1 | Mackey-Glass in the paper's setup (section 3.3: time constant 17, 15 steps ahead) |",
+    "new": "| T2.1 | Mackey-Glass in the paper's setup (section 3.3: time constant 17, 15 steps ahead); the same runs as L4's C5 (i), made once and cited by both |"
+  },
+  {
+    "id": "DD-33",
+    "old": "| P13 | section 4's characteristics (linear-nonlinear processing; the d against n trade-off; the perturbation result) |",
+    "new": "| P13 | section 4's characteristics (linear-nonlinear processing; the d against n trade-off; optimality, uniqueness and the perturbation result; scalability to d = 10,240) |"
+  }
+]

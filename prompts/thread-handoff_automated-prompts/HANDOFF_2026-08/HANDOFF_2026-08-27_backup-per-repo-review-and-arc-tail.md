@@ -77,7 +77,7 @@ is literally `--exclude="data" `, and tar reads the pattern as `"data" ` — quo
 space — matching nothing.
 
 **Cause 2 — absolute paths.** `validate_exclude_dirs()` (`:174-188`) stores
-`realpath`-canonicalised **absolute** paths:
+`realpath`-canonicalized **absolute** paths:
 
 ```bash
 current_exclude_path="$(realpath "${current_exclude_dir}")"

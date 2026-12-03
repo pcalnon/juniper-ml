@@ -1,0 +1,12 @@
+[
+  {
+    "id": "Y-17m",
+    "old": "- every Python process runs with `PYTHONDONTWRITEBYTECODE=1` (round 1 left three gitignored bytecode files, one in\n  the primary juniper-recurrence checkout: Part 14.1);",
+    "new": "- every Python process runs with `PYTHONDONTWRITEBYTECODE=1` and `-B` (round 1 left three gitignored bytecode files, one\n  in the primary juniper-recurrence checkout: Part 14.1; `-I`, which reading fetched files calls for, ignores every\n  `PYTHON*` variable, so the variable alone does not stop a write: round 2's lane Y wrote one cache file into its own\n  output directory that way);"
+  },
+  {
+    "id": "Z-9m",
+    "old": "Phase 2  L4 comparisons   L2 practices + gaps   L5 pre-registration and its review, then tier 1 (gate G1; G2 for T1.2's study data)",
+    "new": "Phase 2  L4 comparisons   L2 practices + gaps -> L5 pre-registration (after L2's test rulings) and its review, then tier 1 (gate G1; G2 for T1.2's study data)"
+  }
+]

@@ -50,7 +50,7 @@ step-3 `3a`/`3b` split, updated by #492).
    `pending_tasks_count()` (which the step-3a `WorkerRegistryCollector` already consumes via its injected
    callable). The cascade-specific parts — **building** the task-assignment payload and **parsing +
    reducing** results (correlation-based candidate selection) — are **injected** behind a task-protocol /
-   result-reducer seam (the step-2 `CommandExecutor` analogue). cascor injects its cascade schema + reducer.
+   result-reducer seam (the step-2 `CommandExecutor` analog). cascor injects its cascade schema + reducer.
 2. **`/ws/workers` stream** — extract cascor `src/api/websocket/worker_stream.py` (384 lines) onto the
    step-2 `WebSocketManager` (registration handshake → `WorkerRegistry`, heartbeat, dispatch/collect
    transport). Add `"worker"` to `DEFAULT_WS_ENDPOINTS`. This is the module **deferred from step 2**.

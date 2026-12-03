@@ -132,7 +132,7 @@ ns per call, at the **disabled** level:
 | idiom | ns/call | note |
 | --- | --- | --- |
 | hoisted boolean local | **~10–60** | the floor |
-| `Logger.isEnabledFor()` alone | **~1,000–1,300** | **not memoised** |
+| `Logger.isEnabledFor()` alone | **~1,000–1,300** | **not memoized** |
 | the f-string alone | **~1,017** | tensor `.shape` + `.dtype` |
 | suppressed `verbose(CONST)` | **~1,353** | emit path, no interpolation |
 | suppressed `verbose(f"…")` | **~2,300–2,700** | **today's code at this site** |
@@ -248,7 +248,7 @@ there isn't" is.
 should route through the memo the emit path already uses. `logger.py:1098` calls
 `getLevelNumber(get_level())` → `_is_valid_level_name` → `_get_level_number`, doing `.upper()` twice
 and scanning an 8-entry dict twice, per call. `_filter_by_level` instead calls `_resolve_level_number`
-(`logger.py:526-543`) — two dict lookups. **#598 memoised the emit path and left the guard behind, so
+(`logger.py:526-543`) — two dict lookups. **#598 memoized the emit path and left the guard behind, so
 the guard is now slower than the filter it exists to skip.** Routing it through the same helper is a
 one-line change that collapses ~1,000–1,300 ns to roughly the cost of two dict lookups — and it makes
 *every* guarded site in the codebase cheaper, whichever idiom P1.4 picks.
@@ -263,7 +263,7 @@ signal this review produced:
 
 | both sides agree | |
 | --- | --- |
-| the un-memoised `isEnabledFor` is the **highest-value fix**, belongs to **no option**, and is ~one line | verified: `logger.py:1098` vs `_filter_by_level`'s `_resolve_level_number` at `:551-552` |
+| the un-memoized `isEnabledFor` is the **highest-value fix**, belongs to **no option**, and is ~one line | verified: `logger.py:1098` vs `_filter_by_level`'s `_resolve_level_number` at `:551-552` |
 | the eager `_frm()`/`_tsp()` is a second logger-internal defect dominating the suppressed floor | verified at `logger.py:620`, `:130-131` |
 | the byte-gate makes `_display_training_progress` the **wrong first site** | verified; see §0.0.5(b) |
 | the cheapest correct fix here is hoisting `_log_verbose` beside the existing hoists at `candidate_unit.py:595-596` | the PRO brief named this as its own biggest weakness |
@@ -283,7 +283,7 @@ sites**; the `isEnabledFor` memo governs **17 guard sites plus every guard P6.2/
 eager frame/timestamp governs **~874**. Roughly **1 : 6 : 290** — and the two larger ones are
 single-file fixes that are not started.
 
-**Synthesis.** Almost all of Option D's measured ~1,200–1,400 ns **is** the un-memoised guard. Fix
+**Synthesis.** Almost all of Option D's measured ~1,200–1,400 ns **is** the un-memoized guard. Fix
 `logger.py:1098` and every row of §0.0.4's ladder moves, so a ruling taken on today's numbers
 over-attributes to *idiom choice* what belongs to a one-line logger defect — memory
 `reference_instrument_answers_an_adjacent_question`. **Do the logger fix first, then re-measure, then
@@ -327,7 +327,7 @@ is not started, and §2 argues it needs an owner ruling first.
 
 1. ~~Ship the `isEnabledFor` memo fix first~~ — **DONE 2026-09-21,
    [cascor#667](https://github.com/pcalnon/juniper-cascor/pull/667)**. Measured **1,270 → 341 ns,
-   3.73×**, with all **132 cells** of the (configured level × probe level) behaviour table identical
+   3.73×**, with all **132 cells** of the (configured level × probe level) behavior table identical
    across an unfixed and a fixed checkout driven in separate subprocesses
    (`util/ad-hoc/2026-09-21_p14_isenabledfor_memo_verify.py`). Three regression tests added to
    `src/tests/unit/test_logger_level_state_reconciliation.py`, pinning the **mechanism** rather than
@@ -339,7 +339,7 @@ is not started, and §2 argues it needs an owner ruling first.
 
    **Ship the `isEnabledFor` memo fix first — it belongs to no option and unblocks a clean ruling.**
    `logger.py:1098` re-derives the configured level on every guard call while `_filter_by_level`
-   (`:551-552`) uses the memoised `_resolve_level_number` (`:526-543`). Route the guard through the
+   (`:551-552`) uses the memoized `_resolve_level_number` (`:526-543`). Route the guard through the
    same helper, preserving the `NOTSET` fallback. Both Lane B briefs independently named this the
    highest-value change available. **It moves every row of §0.0.4's ladder**, so ruling on today's
    numbers would attribute to idiom choice what belongs to this defect. Needs its own PR and its own
@@ -383,7 +383,7 @@ is not started, and §2 argues it needs an owner ruling first.
    (`src/candidate_unit/candidate_unit.py:728`). It is the innermost per-epoch loop and holds
    **three unguarded log calls evaluated on every epoch of every candidate regardless of level** —
    `debug` at `:730` and `:731`, `verbose` at `:742`. (Two further `debug` calls at `:734`/`:735`
-   sit inside a rare re-initialisation branch; the `info` at `:740` is already frequency-gated.)
+   sit inside a rare re-initialization branch; the `info` at `:740` is already frequency-gated.)
    Its sibling `_tensor_brief` (`:702`) already carries the measured evidence that f-string
    interpolation of tensors in this loop cost ~33 % of candidate-worker self time.
 4. Then: lint with the **pinned** tools (§5.3), open the PR from the existing branch, merge.
@@ -421,15 +421,15 @@ shipped in cascor#598.
 ### 0.3 P6.4 — still open, owner has seen the evidence and not ruled
 
 Decision 6 in §13.1 of `notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md`
-authorised P6.1–P6.3 and held P6.4. The owner asked for and received sample affected lines
+authorized P6.1–P6.3 and held P6.4. The owner asked for and received sample affected lines
 (2026-09-09, from `util/ad-hoc/2026-09-09_p64_fstring_classify.py` in `juniper-ml`) and has not
 ruled on the 507 mechanical `{name}` conversions. **Do not start P6.4.** Re-ask when convenient.
 
 ### 0.4 P0.1 / P0.2 — the post-merge corpus, which gates P2 and P3
 
 Unstarted, and on the critical path: decision 1 in §13.1 of
-`notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md` pre-authorised a **10 %**
-threshold — below it P2 is cancelled and recorded as cancelled. Nothing can measure that threshold
+`notes/JUNIPER_2026-09-02_JUNIPER-CASCOR_LOGGING-REDESIGN-ROADMAP.md` pre-authorized a **10 %**
+threshold — below it P2 is canceled and recorded as canceled. Nothing can measure that threshold
 until the corpus is re-baselined after the four merged Phase 1 PRs. §3.1 of that file carries the
 standing caveat that P0.2 must not promise the construction cost of discarded records.
 
@@ -585,7 +585,7 @@ handoff adds
    rebinds all nine. Measured faster than the status quo at every call site. The A2 **delegator**
    form was measured and rejected at **+146 ns** — my own estimate for it was +45 ns, i.e. 3×
    wrong, so measure rather than estimate here. Nothing lands until P1.1, which is now shipped.
-3. **Decision 6 → P6.1–P6.3 authorised, P6.4 held** (§0.3).
+3. **Decision 6 → P6.1–P6.3 authorized, P6.4 held** (§0.3).
 4. **P1.4 → option C, adopt** — the ruling §2 is about.
 
 ---

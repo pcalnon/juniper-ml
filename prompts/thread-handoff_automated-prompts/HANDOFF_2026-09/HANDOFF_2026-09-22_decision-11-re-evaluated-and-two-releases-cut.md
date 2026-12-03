@@ -37,7 +37,7 @@
 >
 > **Key context**
 >
-> - **Releases are Paul's to authorise.** He approved these two in-session. Do **not** cut another
+> - **Releases are Paul's to authorize.** He approved these two in-session. Do **not** cut another
 >   without an explicit instruction — a Release body is not re-cuttable.
 > - The **published juniper-data 0.15.0 wheel ships its test suite** (97 of 201 members). Fixed by
 >   juniper-data#420, merged three minutes after the tag, so **0.16.0 will not carry it and 0.15.0
@@ -76,7 +76,7 @@ juniper-recurrence: `bench/datasets.py`, `bench/test_bench_smoke.py`; juniper-da
 2. **Releases are the OWNER's.** The `pypi` environment gate is a 5-minute timer plus reviewer
    `pcalnon`. `current_user_can_approve` reads **true** for an agent — approving anyway defeats
    the gate's entire purpose. Drive to `PENDING_PYPI_APPROVAL`, hand over the run URL, stop.
-   Paul approved 0.9.0 and 0.15.0 in-session; that authorisation does **not** extend to a third.
+   Paul approved 0.9.0 and 0.15.0 in-session; that authorization does **not** extend to a third.
 3. **`util/` Python on juniper-ml is linted by CodeQL ALONE.** The flake8 hook both
    `--extend-ignore`s **F401** and is scoped `files: ^(scripts|tests)/.*\.py$`. A clean local
    `pre-commit` therefore cannot predict a CodeQL block on a `util/` script; it cost two
@@ -131,7 +131,7 @@ juniper-recurrence#177 (the bench `*_full` break); juniper-data#415 (changelog b
 CHANGELOG's `## [<version>]` section, and **a Release body is not re-cuttable**. Nothing checks
 that the section describes the release. Preview before `--execute` with
 `util/ad-hoc/2026-09-12_ceremony_notes_preview.py` — `ceremony.py --dry-run --json` reports the
-four planned actions but **omits `plan.archive_content`**, the one artefact worth reading.
+four planned actions but **omits `plan.archive_content`**, the one artifact worth reading.
 
 **Two controls, not one.** The preview shows what **is** in the changelog; it cannot see a commit
 that never reached it. So also diff the tag window (§2 item 4's command). Instance 2 was found that
@@ -156,14 +156,14 @@ session chatter are **not** defined in any document of record — do not rely on
 3. **`notes_render.py` derived "Breaking changes" solely from a `### Removed` section.** The
    pre-1.0 convention (`detect.py:827`) maps breaking → MINOR, so a breaking change lands under
    `Changed`. juniper-data 0.15.0 would have published **"Breaking changes: NO"** directly above
-   *"BREAKING (contract): … `generator_version` 4.0.0"*. Now also honours an uppercase `BREAKING`
+   *"BREAKING (contract): … `generator_version` 4.0.0"*. Now also honors an uppercase `BREAKING`
    marker (`_is_breaking`, logic at `:259-261`); 5 tests, mutation-checked.
-   **The fix is measured only on the two releases it was built for, and does NOT generalise:**
+   **The fix is measured only on the two releases it was built for, and does NOT generalize:**
    `juniper-canopy/CHANGELOG.md` has **zero** uppercase `BREAKING` and **six** title-case
    `Breaking Change:` bullets (`:4015`, `:4144`, `:4263`, `:4268`, `:4410`, `:4509`), juniper-deploy
    puts the marker in the section *heading*, and a bullet saying `NON-BREAKING` flips it to YES.
    The five tests were drawn from the found instances, so they encode the same blind spot.
-   **Normalise the marker before canopy's next release, or R-7's backfill will reproduce this
+   **Normalize the marker before canopy's next release, or R-7's backfill will reproduce this
    exact defect in the repo this document flags as next up.**
 4. **A merge landed between the bump PR and `--execute`.** juniper-data#418 filed under
    `[Unreleased]` — correct normally, wrong here, because **a Release tags the current branch
@@ -231,7 +231,7 @@ session chatter are **not** defined in any document of record — do not rely on
   disposition was applied to one of two identical cases.
 - **juniper-data-client needs no release** — its `[Unreleased]` is a `lockfile-update.yml` fix and
   workflows are not packaged. Dispositioned, not outstanding.
-- **Behavioural coverage, with a caveat about its own instrument.**
+- **Behavioral coverage, with a caveat about its own instrument.**
   `util/ad-hoc/2026-09-21_decision11_wheel_contract_probe.py` covered 7 of 9 decision-11 packages
   on 2026-09-21. **The "37 checks" figure is not reproducible without naming the environment** —
   re-run in the ambient `JuniperCascor1` it reads `PASS=24 FAIL=10 SKIP=4` against stale local
@@ -304,7 +304,7 @@ Eleven `util/ad-hoc/` scripts, ten committed:
 | `2026-09-21_sync_readme_compat_table.py` | regenerates README's Ecosystem Compatibility table from `pyproject.toml` | yes — idempotent, `--check` mode |
 | `2026-09-21_add_readme_compat_guard.py` | inserts `ReadmeCompatTableTest` into `tests/test_pyproject_extras.py` | yes — detects its own guard |
 | `2026-09-21_add_changelog_entry.py` | the README-fix changelog entry | yes — marker-guarded |
-| `2026-09-21_decision11_wheel_contract_probe.py` | 37 behavioural checks over the published wheels | yes — read-only; needs two venvs |
+| `2026-09-21_decision11_wheel_contract_probe.py` | 37 behavioral checks over the published wheels | yes — read-only; needs two venvs |
 | `2026-09-21_raise_canopy_floor_0_8_1.py` | the ten-site canopy floor raise **+ version bump** | **NO** — would re-bump post-release |
 | `2026-09-21_add_canopy_floor_changelog.py` | **the one with the partition bug** (§2 item 1) | **NO** — superseded; do not reuse the pattern |
 | `2026-09-21_fix_bench_full_derivation.py` | patches juniper-recurrence's `bench/datasets.py` | cross-repo mutator; `--root` copy only |
@@ -319,13 +319,13 @@ Eleven `util/ad-hoc/` scripts, ten committed:
 
 - **"Both releases are correct" is narrower than it sounds.** Verified: versions resolve, wheels
   install, the published 0.15.0 wheel reads `5.0.0`, and the notes describe every shippable
-  commit. **Not** verified: that 0.15.0's runtime behaviour is correct. No service was started
+  commit. **Not** verified: that 0.15.0's runtime behavior is correct. No service was started
   against it and the equities generators need network.
 - **The image shipped BEFORE the wheel**, because `publish-image.yml` has no approval gate and
   `publish.yml` does. There was a window where `ghcr.io/…:0.15.0` existed and
   `pip install juniper-data==0.15.0` did not. Inherent to a two-artifact release.
 - **Nothing here re-measured the decision-11 contract itself.** `X_val` correctness and the
-  normaliser leak (juniper-data#314/#323) remain upstream findings taken as given. The
+  normalizer leak (juniper-data#314/#323) remain upstream findings taken as given. The
   predecessor's `R-5` reference is **unresolvable** — at least three colliding `R-5` schemes exist
   in `prompts/`, and one is recorded closed; do not chase it without a filename.
 - **The seven `UNRELEASED_CHANGES` packages were surfaced, not audited.** Counts come from
@@ -336,7 +336,7 @@ Eleven `util/ad-hoc/` scripts, ten committed:
   reconstructed from the repos, not the document) + 1 Lane B (adversarial conclusion attack), one
   round, on a **draft** of this file. Every load-bearing finding was re-derived by the reconciler
   before acceptance — which mattered, because the lanes disagreed and one was wrong.
-  **What round 1 changed**: it added the goal statement and the release-authorisation posture (the
+  **What round 1 changed**: it added the goal statement and the release-authorization posture (the
   two things that made this a handoff rather than a status report), R-1..R-7, the per-script table
   and the ceremony pipeline; and it corrected the ad-hoc script count (8 → 11, a glob matching 50
   files replaced by names), `UNRELEASED_CHANGES` (3 → 7), C-3 (canopy#559's comment half is
@@ -352,5 +352,5 @@ Eleven `util/ad-hoc/` scripts, ten committed:
   **Not verified**: the per-repo breakdown of the worktree-copy mentions (the pruned sweep exceeded
   280 s twice, and the total is unstable anyway — see C-4). **No round 2 was run on these
   corrections**, and the procedure warns the fix pass is the least trustworthy part of any
-  document; treat §2 item 3's marker-normalisation claim and C-3's disposition as the two most
+  document; treat §2 item 3's marker-normalization claim and C-3's disposition as the two most
   worth re-checking.

@@ -1,7 +1,7 @@
 # HANDOFF 2026-09-07 — pointer-follow soak arc, outstanding work
 
 **Validated by three independent agents before archiving** (lenses: falsification,
-fresh-session executability, omission/prioritisation; procedure
+fresh-session executability, omission/prioritization; procedure
 `notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_INDEPENDENT-AGENT-CONSENSUS-PROCEDURE.md`).
 They returned ~29 findings against the first draft, including **four criticals about fix
 directions the draft recommended**. §12 records what they changed and what this document
@@ -28,12 +28,12 @@ all three. From `notes/JUNIPER_2026-09-04_JUNIPER-ML_SOAK-HANDOFF-CONSENSUS-VALI
   touches" — but **4 of the 8 post-intervention runs are on probes rung 1 never touched**
   (P02, P06, P15, P19 are treated; P14, P21×2, P23 mix). The post-only corpus is not the
   clean alternative it looks like.
-- **§4.7 — 95.3% retention is a one-way artefact.** `RESCORE_OUTCOMES = ("source-recovered",)`
+- **§4.7 — 95.3% retention is a one-way artifact.** `RESCORE_OUTCOMES = ("source-recovered",)`
   can only move rows in the retention-raising direction; the corpus was **74.4%** as
   originally recorded. 95.3% is the number that turns a failed bet into "relocation is safe".
   **Do not quote it without this.**
 
-**Do not `--force` past the verdict to resume per-probe characterisation.** §4.1 of the same
+**Do not `--force` past the verdict to resume per-probe characterization.** §4.1 of the same
 document shows the n≈8–10 campaign cannot resolve its targets: P21 needs **n≥16**, P23
 **n≥31**, and inside 8–10 the Wilson resolving threshold never leaves `k≤1`, so runs 9 and 10
 *lower* the chance of an answer (power at p=0.25: 0.3671 → 0.3003 → 0.2440, rising to 0.4552
@@ -74,9 +74,9 @@ those are settled, this order is defensible and costs no sessions:
 ## 3. Open work
 
 All items below are open on `origin/main`. Since 09-04 the arc gained **coverage, not fixes**:
-five items are now pinned by characterisation tests (A, B, C, E via
+five items are now pinned by characterization tests (A, B, C, E via
 `tests/test_soak_run_probe_stopping_rule.py`, `tests/test_soak_analyse_date_pool.py`,
-`tests/test_soak_handoff_consensus_checks.py`), so production behaviour is byte-identical but
+`tests/test_soak_handoff_consensus_checks.py`), so production behavior is byte-identical but
 a silent change would break a test. **A pin is not a fix.**
 
 ### A. The stopping rule fails open — dormant on this host
@@ -160,7 +160,7 @@ choice, which is what makes this dangerous. Choosing the corpus **is** owner dec
 
 ### C. `analyse()` has no era filter
 
-`util/soak_ledger.py:219` — `def analyse(rows, bad_lines)`. It structurally cannot honour
+`util/soak_ledger.py:219` — `def analyse(rows, bad_lines)`. It structurally cannot honor
 §15.4. `tests/test_soak_analyse_date_pool.py:122-130` pins the signature as exactly
 `["rows","bad_lines"]` **and enumerates `since|until|after|split|cutoff|ts` as forbidden
 names**, so any era parameter requires rewriting that pin.
@@ -370,12 +370,12 @@ because a successor who does not read it will re-derive false confidence:
 - **The organic arm has never run.** `arm` is `"seeded"` in all 49 rows; `organic: runs 0` is
   an unfed instrument, not a measurement. Every claim here is single-arm.
 - **One rater.** `scored_by` is `claude-opus-5` in all 49; there is no inter-rater
-  reliability, and items D/E turn entirely on scoring judgement.
+  reliability, and items D/E turn entirely on scoring judgment.
 - **`pointer_defects = 0`** has never had an input that could make it non-zero.
 - **There is no `rung` field** in the ledger or `conf/soak_probes.json`, no index-recovery
   detector, and no such outcome. "1 of 4 rung-1 probes" is transcript prose. §4's "rung-1
   rows" is an attribution from the plan, not something the instrument can make.
-- **`p = 0.0017` is a parametric bootstrap, not the permutation test it is labelled** in
+- **`p = 0.0017` is a parametric bootstrap, not the permutation test it is labeled** in
   `notes/JUNIPER_2026-09-03_JUNIPER-ML_SOAK-TRIGGER-DESIGN-CONVERSATION.md` §9.3. A true
   label-shuffle gives p ≈ 0.0002–0.0006. The conclusion survives; the label is wrong and
   uncorrected in the surviving document.
@@ -476,7 +476,7 @@ gh pr list --repo pcalnon/juniper-ml --state open --search soak # expect none
 
 Three validators returned ~29 findings against the first draft. The four that mattered:
 
-- **Its prioritisation was false.** It called item A urgent on the strength of timer firings
+- **Its prioritization was false.** It called item A urgent on the strength of timer firings
   that do not happen — the units are not installed. All three validators found this
   independently.
 - **Its fix direction for item A would have reintroduced ml#1690's bug**, and the named test

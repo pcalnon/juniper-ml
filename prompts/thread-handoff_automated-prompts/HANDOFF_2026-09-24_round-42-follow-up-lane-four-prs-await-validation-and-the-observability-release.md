@@ -92,7 +92,7 @@ Post-merge `main` CI is green on all six.
    | F4 | MEDIUM | cascor `src/tests/conftest.py` | After `import sysconfig` (line 37), set `SENTRY_SDK_DSN`, `JUNIPER_CASCOR_SENTRY_DSN` and `SENTRY_DSN` to `""`. Do not unset them: `load_dotenv` re-injects. Tests that `import main` start the REAL SDK. |
    | F5 | LOW | `_ENCODING_PROBES`: `juniper-service-core/tests/test_security.py:101` (main), data `juniper_data/tests/unit/test_security.py:34` (#440), cascor `src/tests/unit/api/test_api_security.py:31` (#689) | Add the surrogate PAIR as two code points, `chr(0xD83D) + chr(0xDD11)`. **Not U+1F511**, which all three already hold. The pair and U+1F511 collide under UTF-16-LE with `surrogatepass`, and that collision is what kills the mutant. The comment "only total AND injective" is false. Check the file with `od -c`: the Write, Edit and SendMessage paths turn a typed escape into U+1F511. Canopy is out of scope: its `NON_ASCII` (`:172`) is checked only against a fixed `"key1"`, so the pair is inert there. |
    | F6 | LOW | observability `tests/test_sentry.py` `_frames` | Add frames with `in_app: False` (the real frame is library code), plus one wire test with `in_app_exclude`. |
-   | F7 | LOW | cascor `test_main_sentry_no_local_variables.py` | Replace the AST match (`:33-35`) with a behavioural subprocess test: `get_client().options["include_local_variables"] is False`. This is a symbol loss, so waive it with `Allow-Symbol-Loss:` in a COMMIT body. |
+   | F7 | LOW | cascor `test_main_sentry_no_local_variables.py` | Replace the AST match (`:33-35`) with a behavioral subprocess test: `get_client().options["include_local_variables"] is False`. This is a symbol loss, so waive it with `Allow-Symbol-Loss:` in a COMMIT body. |
    | F9 | NIT | `juniper-service-core/CHANGELOG.md:58`; cascor#689's CHANGELOG and PR body | "rejected: ASGI close 4001, HTTP 403 on the wire". cascor squashes with `COMMIT_MESSAGES`, so #689's first commit message ("4001 close") reaches `main` anyway. Correct it in the fixup's commit body, and report it as residue. data#440 carries no such text. |
    | F10 | NIT | observability `CHANGELOG.md` | "Consumers inherit both on upgrade, with no code change" is false: every lock pins `==0.4.0`. |
 
@@ -116,7 +116,7 @@ Post-merge `main` CI is green on all six.
        2. this lane opens version-bump and release-notes PRs at versions the owner names, and the owner cuts the Releases.
      - Ask separately who opens the cap, lock and floor PRs (the lines are under "Release facts" below).
      - Never approve a deploy gate (`feedback_deploy_approvals_paul_manages.md`).
-   - **canopy#685's judgement calls:**
+   - **canopy#685's judgment calls:**
      - (a) An error that carries an HTTP status still passes its upstream text through. Making it type-only is a one-line change in `src/outbound_errors.py:57-61`.
      - (b) The key rule refuses a space or tab inside a key, which the clients would send.
      - (c) A blank `*_API_KEY_FILE` that shadows a real env var now sends no key.
@@ -137,7 +137,7 @@ Post-merge `main` CI is green on all six.
   - APD-ECO-013 stays open until data#440 and cascor#689 merge, #685's validation holds, and F2 and F3 are fixed (`…closes-pr-owed.md`, Appendix A, APD-ECO-013). F5–F10 go on its row as residue unless fixed first, so tell it which ones landed.
   - APD-ECO-014's condition is met; its validation is yours.
   - The three APD IDs are reserved, not yet filed.
-- **Its gate file.** The comment at `tests/test_service_fork_drift.py:205-209` says "no behavioural test can tell them apart", which the F3 spy refutes. It agreed (2026-09-25 00:21Z) to correct the comment with the `surrogatepass` marker.
+- **Its gate file.** The comment at `tests/test_service_fork_drift.py:205-209` says "no behavioral test can tell them apart", which the F3 spy refutes. It agreed (2026-09-25 00:21Z) to correct the comment with the `surrogatepass` marker.
 - **Archiving.** Its archiver byte-checks every file whose first line reads `<!-- Archived verbatim YYYY-MM-DD from subagent a<16 hex> of session <8 hex> (final message). -->`, followed by a blank line. Use that header, and send it the filenames. Four reports here are headed "(turn-ending report k of 5 …)"; skipping them is expected.
 - **File overlaps.** Both lanes upload WHOLE files.
   - Before every push, run `git fetch` and `git log <base>..origin/main -- <paths>`.

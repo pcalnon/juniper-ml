@@ -82,7 +82,7 @@ Memory:
 > immediately, so this changes no conclusion; it is recorded here so the next edit to that row
 > tightens the quote instead of propagating it.
 
-**No behavioural test can pin X-C, and one written to try is vacuous** — `any(...)` and the flag
+**No behavioral test can pin X-C, and one written to try is vacuous** — `any(...)` and the flag
 loop return the same value for every input. The instrument is a SOURCE marker, and it was verified
 to FAIL against the unported forks before being committed:
 `JUNIPER_DRIFT_TEST_FORCE_LOCAL=1 python3 -m unittest tests/test_service_fork_drift.py`.
@@ -146,7 +146,7 @@ become `bool | None = None`; the site logic becomes
    should be a *caller* right at all", and the **owner ruled it IS** (MEMORY.md index line for
    `project_partial_data_contract_arc_2026-09-05`). D-A implements that ruling. Say so in the PR,
    or the next reader will think the memory was ignored.
-3. **The test whose NAME is the old behaviour must be INVERTED, not deleted:**
+3. **The test whose NAME is the old behavior must be INVERTED, not deleted:**
    `juniper_data/tests/unit/test_csv_import_generator.py::test_request_cannot_opt_out_of_deployment_allow_truncation`.
    The half that survives: an *omitted* flag still defers to the deployment.
 
@@ -259,7 +259,7 @@ nobody attacked.
 
 **Lane A (measurement re-creation)** re-derived §5's whole block, §3's grounding and §1/§2's
 claims, and **verified every substantive one** — including by widening its own pathspec to prove
-"exactly three sites" was not an artefact, confirming the recurrence zero-hit ran over a
+"exactly three sites" was not an artifact, confirming the recurrence zero-hit ran over a
 non-empty 89-file corpus, and proving the `_FORK_REPOS` gate **by executing** a constructed
 `ForkSite("juniper-canopy", ...)` rather than by reading the assertion. It found four
 imprecisions, all now fixed; **one mattered** — §3 had inherited round 39 §0.1's implication that
@@ -301,7 +301,7 @@ also found the memory's line numbers (`:432`/`:462`) are **stale**, and §3's re
 ### What remains unattacked
 
 The canopy fail-closed mechanism, the register closes' protocol compliance, whether the guard's
-two markers are defeatable, behavioural equivalence of the two loops, and the PR census — listed
+two markers are defeatable, behavioral equivalence of the two loops, and the PR census — listed
 in round 39 §9.7, attacked by no surviving lane. **M-A (§2) was verified by Lane A but never
 adversarially attacked.** Re-run those lanes.
 
@@ -368,7 +368,7 @@ juniper-ml worktree `eager-seeking-milner`
 
 **The working tree is NOT clean, and an earlier draft of this section wrongly said it carried
 only this document.** It holds this document plus the session's `util/ad-hoc/` scripts
-(untracked), and a staged `notes/` tree. That staging is an artefact of
+(untracked), and a staged `notes/` tree. That staging is an artifact of
 `git checkout origin/main -- notes/`, which restages **every** notes file differing between this
 worktree's stale HEAD and `origin/main` — so files from unrelated arcs (the container-registry
 plan, the backup-tests note) appear staged. They are `origin/main` content, not uncommitted work

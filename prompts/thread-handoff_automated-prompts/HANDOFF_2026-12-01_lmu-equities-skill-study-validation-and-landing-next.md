@@ -25,7 +25,7 @@ documented and reproducible; note significant trends; trends should inform futur
   The harness is bit-exact against the service (note Part B).
 - Suites: `util/experiments/suites/lmu-equities/` (L1 look-back, C0 mint, C1 + C3 confirmation, three base configs).
 - Headline: no skill on next-day log returns (302 configs; best = constant predictor); positive control (|return|)
-  shows skill everywhere; GCV blow-up defect characterised; experiment_stack port race found (note G.3).
+  shows skill everywhere; GCV blow-up defect characterized; experiment_stack port race found (note G.3).
 - Round-1 adversarial validation LAUNCHED (4 lanes: numbers, conclusions/statistics, code, reproducibility);
   findings arrive as task notifications in session 75283d98 -- if that session is gone, re-run the round.
 
@@ -53,7 +53,7 @@ Corrections still to make in the note (each verified against the tables except w
 - D: worst S2 numbers are multitheta-linear-gcv (-1e12 to -6e12) and logrel+current (-113,106); the `current`
   blow-ups are NOT constant-column failures (guards do not move them) -- delete the "Part E shows these are the
   defect" sentence and the logrel "turns slow columns into constants" mechanism; say mechanism unmeasured;
-- D's reversal: "untested out of sample" (G carried no returns_min/ret_range row) -- or run it as a labelled
+- D's reversal: "untested out of sample" (G carried no returns_min/ret_range row) -- or run it as a labeled
   post-hoc check;
 - disclose overlap (A.4, G.2, G.4): C3 shares 67-68% of rows with D 2017-2024; D's megacap5/sector5 2017-2024 test
   partitions lie inside C3's pool; C1/C2 share D's period;
@@ -77,7 +77,7 @@ Corrections still to make in the note (each verified against the tables except w
    `util/ad-hoc/2026-12-01_lmu_equities_base_{2015-2022,2017-2024,2019-2026}.yaml`, repoint every suite's
    `base_config` to `../../../ad-hoc/<file>` (and C0's include `config:` keys), re-run the test, dry-run every suite,
    and say in the README that cell ids change with the move (run_suite hashes the relative base path) while the
-   materialised configs are byte-identical (`config_sha256`).
+   materialized configs are byte-identical (`config_sha256`).
 2. Apply the round-1 findings (re-derive each in source before accepting it), record them in Part J; run a round 2
    on the corrections (memory: round 2 finds the damage round 1's fixes did).
 3. CodeQL prescreen: `python3 util/ad-hoc/2026-10-05_codeql_python_prescreen.py util/ad-hoc/2026-12-01_lmu_equities_*.py`;

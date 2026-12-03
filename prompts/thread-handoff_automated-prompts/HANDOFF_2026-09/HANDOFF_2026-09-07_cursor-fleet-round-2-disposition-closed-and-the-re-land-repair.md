@@ -202,7 +202,7 @@ FILES OR GITHUB STATE** — **6 of the 15 are not queries**, and one of those cl
   **Corrected count**: three other documents carry four links to `#perf-lane-split-comparator`
   (`QUICK_START.md` ×1, `DOCUMENTATION_OVERVIEW.md` ×1, `DEVELOPER_CHEATSHEET` ×2);
   `REFERENCE.md` self-links five more times. My earlier "eight documents" was occurrences
-  relabelled as documents. **This decision is recorded ONLY here** — #1797's body argues a
+  relabeled as documents. **This decision is recorded ONLY here** — #1797's body argues a
   different reason — so a successor may reasonably reopen it. **`origin/main` carries the section
   TWICE, and #1814 does NOT fix that** — an earlier draft of this handoff said it did. #1814 is
   scoped to #1799's damage and removes 5 of main's 8 duplicated `##` sections; Perf-Lane Split

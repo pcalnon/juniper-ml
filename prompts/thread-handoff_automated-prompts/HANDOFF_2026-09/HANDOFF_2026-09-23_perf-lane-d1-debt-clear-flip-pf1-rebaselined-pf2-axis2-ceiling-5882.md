@@ -55,7 +55,7 @@ The owner rulings, recorded in §5 of the rulings, are final. Do **not** re-ask 
    - **Wall time is flat**: a median of 24.1 s at 250 points per spiral against 24.4 s at 5,800
      (×1.01). It is overhead-dominated.
    - **Training compute (`step_sum`) grows only ×1.31** over the 23× range, with log-log slopes
-     of −0.15 to 0.31 between neighbours.
+     of −0.15 to 0.31 between neighbors.
    - **No knee, so the owner's in-process follow-up does NOT fire** (the rulings §5, D4).
    - This holds at `spiral-smoke`'s budgets only (2 hidden units, `output_epochs` 50, and a
      budget-bound `step_count` of 8). A larger-budget workload is a different question.
@@ -183,7 +183,7 @@ python3 -m unittest -q tests.test_run_suite tests.test_experiment_suite_yamls
    thread auto-resolves as outdated.
 6. **A reducer that compares whole records needs its volatile fields excluded.** `timestamp`
    made four bit-identical runs read "DIFFER".
-7. **A behaviour "fix" to documented design gets reverted.** `run_suite --only`'s exit code
+7. **A behavior "fix" to documented design gets reverted.** `run_suite --only`'s exit code
    looked like a bug and is REFERENCE-documented design. Read the reference before changing a
    contract; this session changed the docstring instead.
 8. **`update-branch` on a CHANGELOG-heavy PR conflicts** whenever another PR inserts at the same

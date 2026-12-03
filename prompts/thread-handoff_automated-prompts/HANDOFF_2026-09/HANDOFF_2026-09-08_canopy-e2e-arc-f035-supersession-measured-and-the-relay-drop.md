@@ -92,7 +92,7 @@ perturbs the page it measures.
 (`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`) — six filed 09-08, one added 09-09 by the validation,
 and one of the six withdrawn the next day: **F-CASCOR-003** (every scalar HDF5 attribute restored as
 a NumPy scalar — `/resume` died at the first candidate phase; FIXED, cascor#632), **F-CASCOR-004** (a broadcast that cannot be
-serialised drops every training-stream subscriber silently, without a close frame; P1, OPEN — #632 removes today's trigger, not
+serialized drops every training-stream subscriber silently, without a close frame; P1, OPEN — #632 removes today's trigger, not
 the swallow-and-forget), **F-CANOPY-049** (canopy's relay reports that dead stream `healthy` indefinitely; P2, OPEN),
 **F-CANOPY-048** (the replay controls never apply — the whole panel sits in a 1 Hz retrigger loop with the metrics store; P2,
 OPEN; M-METRICS-11..16 FAIL), **F-E2E-008** (the `:8052` verify leg's control stream 403-looped since 09-04 and its pid file

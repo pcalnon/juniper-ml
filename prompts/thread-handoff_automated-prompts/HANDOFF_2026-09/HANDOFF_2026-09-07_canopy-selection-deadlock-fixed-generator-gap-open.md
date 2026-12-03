@@ -41,7 +41,7 @@ Plus `ml#1803`/`#1804` (merged) and `ml#1809` (**open when written — confirm i
    `equities_seq`** → 502. The other branch needs `RecurrenceBackend.stage_dataset`, which needs a
    staging endpoint on juniper-recurrence first. **Both are cross-repo and neither is filed.**
 3. **§12, iteration 2 — the generator gap.** The owner's stated primary goal. **Read §12 in full**;
-   its prerequisites are summarised below but not reproduced.
+   its prerequisites are summarized below but not reproduced.
 4. **§4.10 dataset-axis hydration + G7** — a real unshipped deliverable, not a dead PR. The shipped
    code names it: `dashboard_manager.py:3110` says *"Seeding that value honestly is model/dataset
    hydration, which the design sequences separately (§4.10)."* Consensus §7 hands over the
@@ -158,7 +158,7 @@ surfacing later as a 501 — so an empty-set state cannot be produced by stoppin
   code three commits old — this nearly produced a false browser result in this arc. Pull it first
   **and** grep the served source for your symbol. Note another session's stack may also be serving
   from it, so pulling changes code under a running service: check `ss -ltn` before you do.
-- **A fixed sleep is not a synchronisation primitive.** Three probes this arc reported the *opposite*
+- **A fixed sleep is not a synchronization primitive.** Three probes this arc reported the *opposite*
   of the truth. Poll with a deadline. Clicks need `locator.click({force: true})`; a first-run
   "Welcome to Juniper Canopy" modal covers the sidebar and `force` skips the hit-test, so hit-test
   with `document.elementFromPoint` before concluding a control is inert.
@@ -167,7 +167,7 @@ surfacing later as a 501 — so an empty-set state cannot be produced by stoppin
 - **`Allow-Symbol-Loss:` takes a list of bare symbols, never prose.** `--help`'s epilog documents
   the trailer itself; what it does *not* document is the kind-prefix vocabulary — `func:<name>` and
   `method:<Class>.<name>`. The value splits on `[,\s]+` (`symbol_loss_check.py:429`), so commas or
-  whitespace both work and commas are the documented form. A justification sentence tokenises into
+  whitespace both work and commas are the documented form. A justification sentence tokenizes into
   words, matches nothing, and still FAILS.
 - **The checker is NOT installed in `JuniperCanopy1`** (exit 127) — it resolves from `JuniperCascor1`.
   Run it by path before pushing:

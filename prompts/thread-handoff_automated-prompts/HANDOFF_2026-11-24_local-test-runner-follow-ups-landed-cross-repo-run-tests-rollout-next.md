@@ -9,7 +9,7 @@
 
 ## Goal
 
-Give each of the other nine active Juniper repos its own local test runner, modelled on juniper-ml's `util/run_tests.py`: one command
+Give each of the other nine active Juniper repos its own local test runner, modeled on juniper-ml's `util/run_tests.py`: one command
 that runs any subset of that repo's tests locally with the commands its CI runs, read from its workflows on every run. The nine are
 juniper-recurrence, juniper-data-client, juniper-cascor-client, juniper-cascor-worker, juniper-data, juniper-harcot (private),
 juniper-cascor, juniper-canopy and juniper-deploy. One signed PR per repo. Merge none without the Overtoad's explicit approval in

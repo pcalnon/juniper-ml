@@ -129,7 +129,7 @@ cross-check **79 / 79 / 79, AGREE**.
 > ## ⚠ READ §3.5 FIRST. Validation round 2 FALSIFIED finding 1 below and corrected three others.
 > The text of findings 1–4 is left standing **as written and as shipped**, because the same wrong
 > reasoning is in `notes/JUNIPER_2026-09-04_JUNIPER-DATA_EQUITIES-INGEST-SIZING-AND-FIELD-AVAILABILITY.md`
-> and `juniper-data/CHANGELOG.md` and has to be recognisable there. §3.5 is the correction.
+> and `juniper-data/CHANGELOG.md` and has to be recognizable there. §3.5 is the correction.
 
 **1. The unit belongs to the cost, not to the register.** One row, two halves, two different units,
 both right. `csv_import` bounds **bytes** (its input is a file). `equities` bounds **symbols**,
@@ -220,7 +220,7 @@ the juniper-data#314 leak this work cites.
 **NEW — the measurement path is not the code path.** `EQUITIES_DEFAULT_USE_CACHE = True`, and this
 machine holds **485 June-2026 shares payloads, all non-empty**. On a warm cache the generator
 **never executes the fixed guard and never reaches the rescue ladder**. "451 → 463" and "29 → 1"
-describe **cold-cache** behaviour only, and there is no cache version key or TTL, so cache and
+describe **cold-cache** behavior only, and there is no cache version key or TTL, so cache and
 endpoint can disagree indefinitely.
 
 **NEW — instrument provenance.** `2026-09-04_equities_sizing_matrix.py` claims its constants come
