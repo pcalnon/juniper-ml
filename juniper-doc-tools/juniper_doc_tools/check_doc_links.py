@@ -73,8 +73,9 @@ class ValidationResult:
             contributed at least one error. Counted at iteration time
             in :func:`validate_directory` -- do not try to derive it by
             parsing the error strings, because some error messages
-            prefix with the absolute path (broken anchors use the full
-            ``Path`` object) while others prefix with the path relative
+            prefix with the absolute path (a broken same-file anchor uses
+            the full ``Path`` object) while others, a broken anchor into
+            another file among them, prefix with the path relative
             to ``repo_root``, so a string-deduplication heuristic
             double-counts.
     """
@@ -270,6 +271,9 @@ def validate_file(
             to the "outside repository boundary" error path. Default is
             False (ecosystem-root links subject to ``cross_repo_mode``
             policy). See plan §3.4.1 / §8.4.
+        heading_cache: Optional run-wide cache of each link target's heading
+            anchors, keyed by resolved path (:func:`validate_directory` passes
+            one per run). With ``None`` a target is read again for every link.
 
     Returns:
         Tuple of (error message list, cross-repo links skipped/warned count).
@@ -368,7 +372,7 @@ def validate_file(
                     if target_path_xrepo.exists():
                         headings_there = _target_headings(target_path_xrepo, heading_cache) if anchor else None
                         if headings_there is not None and anchor not in headings_there:
-                            errors.append(f"  {rel_source}:{line_num}: broken anchor [{link_text}]({target}) -> heading #{anchor} not found in {repo_name}")
+                            errors.append(f"  {rel_source}:{line_num}: broken anchor [{link_text}]({target}) -> heading #{anchor} not found in {file_part}")
                         elif verbose:
                             print(f"  OK (cross-repo): {md_file}:{line_num} -> {file_part}")
                     else:

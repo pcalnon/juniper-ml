@@ -7,7 +7,8 @@
 **A zero-dependency markdown link validator (CLI + library) for documentation CI.**
 
 `juniper-doc-tools` checks that the links in your markdown actually resolve — relative file links,
-same-file heading anchors, cross-repo links into sibling repositories, and links into a parent
+same-file heading anchors, heading anchors in other markdown files, cross-repo links into sibling
+repositories, and links into a parent
 ecosystem directory. It ships the `juniper-check-doc-links` console script (also
 `python -m juniper_doc_tools`) and a `juniper_doc_tools` library API. It is **pure stdlib — no runtime
 dependencies** — so it installs into the slimmest CI image, and it is the single replacement for the
@@ -57,7 +58,7 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 |---|---|---|
 | Relative file links | `[text](path/to/file.md)` | target exists on disk |
 | Same-file anchors | `[text](#some-heading)` | heading exists in the file |
-| Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line anchor (`script.py#L10`), or into an ecosystem-root file is not checked |
+| Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line anchor (`script.py#L10`), into a directory or into an ecosystem-root file is not checked |
 | Cross-repo links | `../juniper-<repo>/path.md` | per the `--cross-repo {skip,warn,check}` policy |
 | Ecosystem-root links | `../../notes/…` | per `--cross-repo` (unless `--strict-repo-boundary`) |
 
