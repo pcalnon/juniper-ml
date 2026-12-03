@@ -1,0 +1,102 @@
+[
+ {
+  "id": "X-1",
+  "old": "the gather and reshape against per-window, per-feature `rollout` reads;",
+  "new": "the gather and reshape against an independent per-window, per-feature indexing of the same `rollout_batch` trajectory (per-feature `rollout` reads are N4's consistency leg, not a reference for the gather: `rollout` takes `.real` of its step matrices at every step and `rollout_batch` once per output, so the two differ, from about 1e-15 at d 4 to 2.6e-2 at d 32 in round 2's probe);"
+ },
+ {
+  "id": "X-2",
+  "old": "- **Gate G2 (measurements on the study's datasets).** The parts of L4's C3 and C5 that use the study's data, L5's tier\n  3 and the pooled design run only on datasets and columns LD has ruled on",
+  "new": "- **Gate G2 (measurements that rely on the study's columns).** The parts of L4's C3 and C5 that use the study's data,\n  L5's T1.2 on the study's datasets (its raw-input and representation arms would otherwise read a defective column as\n  E3), L5's tier 3 and the pooled design run only on datasets and columns LD has ruled on"
+ },
+ {
+  "id": "X-2",
+  "old": "| A data defect read as a property of the model | LD, and gate G2 on every measurement on the study's datasets (Part 4.2) |",
+  "new": "| A data defect read as a property of the model | LD, and gate G2 on every measurement that relies on the study's columns (Part 4.2: L4's C3 and C5, T1.2 on the study's datasets, tier 3, the pooled design); N8's and L2's recomputations reproduce the study's cells as run, and LD's rulings state which of their numbers a defect touches |"
+ },
+ {
+  "id": "X-3",
+  "old": "| Figure 3 carries a half-step misalignment (L4: C4; L5: T1.1) |",
+  "new": "| Figure 3 carries a one-step misalignment (L4: C4; L5: T1.1) |"
+ },
+ {
+  "id": "X-3",
+  "old": "so Figure 3's error rising with delay is that misalignment",
+  "new": "so at the notebook's theta equation (4)'s decoder reads T - 1 steps back, one step short of the delay T (aligned: theta = T + 0.5), and Figure 3's error rising with delay is that misalignment"
+ },
+ {
+  "id": "X-4",
+  "old": "the raw-input carried rows detected R2 0.02 and 0.05 0 times in 20 and 0.10 only 2 or 3 times in 20",
+  "new": "the two raw-input configurations probed, carried row (a) (RFF, ridge 1e5) and a linear readout at ridge 1e4 that is not a carried row, detected R2 0.02 and 0.05 0 times in 20 and 0.10 only 2 (row (a)) or 3 times in 20 (carried rows (c) and (d) were not probed on raw inputs)"
+ },
+ {
+  "id": "X-5",
+  "old": "(0.014 to 0.16 s per cross-validation at one BLAS thread in lane D-B's probe), of the order of 20 to 40 CPU hours",
+  "new": "(0.014 to 0.16 s per cross-validation at one BLAS thread in lane D-B's probe). Lane D-B's estimate, of the order of 20 to 40 CPU hours, counted 12 datasets x 12 levels x 200 repetitions x 5 configurations x 2 signal structures plus the null arm (about 300,000 cross-validations, RFF on pools at about 0.6 s each); the non-linear structure, the O3 and representation arms and the pooled design add to it, so the pre-registration recomputes the budget before the first run"
+ },
+ {
+  "id": "X-5",
+  "old": "T1.2 is the largest item, of\n  the order of 20 to 40 CPU hours (Part 10);",
+  "new": "T1.2 is the largest item, above\n  the 20 to 40 CPU hours lane D-B estimated for a smaller design, recomputed in its pre-registration (Part 10);"
+ },
+ {
+  "id": "X-6",
+  "old": "above 1e-6 at a (d, dt/theta) the study ran a DEFECT, whose skill relevance N8 measures.",
+  "new": "above 1e-6 a DEFECT, whose skill relevance N8 measures at a (d, dt/theta) the study ran; beyond those cells the grade also tests the docstring's \"Practical range ~4..64\" (J11)."
+ },
+ {
+  "id": "X-6",
+  "old": "\"Abar is a contraction\" (Part 3.3) and the trained read-in (O5).",
+  "new": "\"Abar is a contraction\" (Part 3.3), \"Practical range ~4..64\" for d (line 58; round 1's leads put the eigen route above N3's ADEQUATE gate from d 24, Part 3.3) and the trained read-in (O5)."
+ },
+ {
+  "id": "X-7",
+  "old": "Phase 1  LD data audit    L0 audit    L1 literature    L3 visualisation    (L4 environment build)\n            |                |            |\nPhase 2  L4 comparisons   L2 practices + gaps   L5 pre-registration and its review, then tier 1 (gate G1)",
+  "new": "Phase 1  L0 audit         L1 literature         LD data audit    L3 visualisation    (L4 environment build)\n            |                |\nPhase 2  L4 comparisons   L2 practices + gaps   L5 pre-registration and its review, then tier 1 (gate G1; G2 for T1.2's study data)"
+ },
+ {
+  "id": "X-7",
+  "old": "Phase 3  L5 tiers 2 and 3 and the pooled design (gate G2)",
+  "new": "Phase 3  L5 tiers 2 and 3 and the pooled design (gate G2: LD's rulings, L4's C1 to C4, L2's rulings)"
+ },
+ {
+  "id": "X-8",
+  "old": "D-D ran\nnone (the harness refused one compound command that would have read juniper-recurrence's `.git`).",
+  "new": "D-D reported\nnone (the harness refused one compound command that would have read juniper-recurrence's `.git`). A third gitignored\nfile, `util/__pycache__/open_signed_pr.cpython-314.pyc` in this worktree (created 04:45:26Z), which D-B reported as not\nits own, is unattributed: `util/push_signed_commit.py` imports `open_signed_pr` (its line 100), and D-D ran that tool's\n`--help` (its statement 95)."
+ },
+ {
+  "id": "X-8",
+  "old": "(two round-1 lanes wrote gitignored bytecode, one into\n  the primary juniper-recurrence checkout);",
+  "new": "(round 1 left three gitignored bytecode files, one in\n  the primary juniper-recurrence checkout: Part 14.1);"
+ },
+ {
+  "id": "X-9",
+  "old": "- **Gate G1 (L5 tier 1).** A benchmark on a wrong memory measures nothing.",
+  "new": "- **Gate G1 (L5 tier 1).** (Gates G1 and G2 are phase gates, not Part 2's goals of the same names.) A benchmark on a wrong memory measures nothing."
+ },
+ {
+  "id": "X-9",
+  "old": "The study's 2015-2022 NPZs of megacap5, sector5, C1 and C2 pool into 20 distinct tickers",
+  "new": "The study's 2015-2022 NPZs of megacap5, sector5 and its confirmation sets C1 and C2 (not L4's comparisons) pool into 20 distinct tickers"
+ },
+ {
+  "id": "X-10",
+  "old": "The eigen route is adequate at the default d 16 and fails from d\n24 to 28 up (Part 3.3), so N3 covers every d the study ran and sweeps beyond.",
+  "new": "By round 1's leads the eigen route is adequate at the default d 16 and above N3's\nADEQUATE gate from d 24 (Part 3.3; N6's reconstruction departs from d 28), so N3 covers every d the study ran and sweeps\nbeyond."
+ },
+ {
+  "id": "X-11",
+  "old": "L2 shares L1's corpus and cites\n  L1's entries.",
+  "new": "L2 shares L1's corpus and may start\n  with L1, its catalogue citing L1's entries."
+ },
+ {
+  "id": "X-12",
+  "old": "is pushed as a signed commit before the first L5 run, and every L5 output records its sha256; the L5 scripts\nrefuse to run when the file's sha256 differs.",
+  "new": "is pushed as a signed commit before the first L5 run, its sha256 recorded then (in the L5 note and as a constant the\nL5 scripts check); every L5 output records it, and the scripts refuse to run when the file's sha256 differs from it."
+ },
+ {
+  "id": "X-13",
+  "old": "second rounds where a first finds a\n  MAJOR: about 30 to 45 agent runs.",
+  "new": "second rounds where a first finds a\n  MAJOR: about 30 to 45 agent runs, plus an editor run wherever an agent applies a round's fixes (round 1 used one)."
+ }
+]
