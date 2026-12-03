@@ -385,6 +385,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     REFERENCE's sentence that a future seq "is trusted, not checked against `current_seq`" no longer holds and is
     replaced.
 
+- **The Cursor flood-4 disposition record runs to 2026-12-03: rulings 50–54 and what each produced.**
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` stopped at ruling 49 (juniper-ml#2690), so
+  the merged texts that cite rulings 50 to 54 "in section 8" pointed ahead of it.
+  - §8 adds rulings 50–54 (2026-11-30), each dated from its session's transcript, with its option labels verbatim and
+    its pull requests and merge commits: ruling 50's round-boundary port to juniper-service-core's coordinator
+    (juniper-ml#2723, the re-cut of #2715); ruling 51's four links (juniper-ml#2709, juniper-canopy#849 and
+    juniper-data-client#276) and its cross-file anchor check (juniper-ml#2735); ruling 52's three small items (#2723,
+    juniper-ml#2770, and juniper-ml#2733 with its lens's corrections in #2769) and its sub-item R52-Q1; ruling 53's
+    busy-worker refusal and `cancel_round()` release (juniper-ml#2773); and ruling 54's demo-backend race in
+    juniper-canopy (juniper-canopy#856), with its sub-items R54-Q2 and R54-Q3. Sessions 19 to 21's merge approvals are
+    recorded unnumbered.
+  - "Still open" on 2026-12-03 adds R54-Q3, the juniper-doc-tools release, the heading rules the cross-file check
+    inherits and ruling 53's two follow-ups; the juniper-service-core release now also carries rulings 50, 52 and 53's
+    fixes, and ruling 7's run has still not happened. §6 adds the traps sessions 19 to 21 met, §7 their helpers and §9
+    their pull requests and this update's; §5's tables are unchanged.
 - **The Cursor flood-4 disposition record closes the carriers' last follow-up.**
   `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` still listed one docs-carrier link as
   open (juniper-ml#2681).
