@@ -3,7 +3,7 @@
 Successor to
 [`HANDOFF_2026-08-24_t6-rebaseline-campaign.md`](HANDOFF_2026-08-24_t6-rebaseline-campaign.md)
 (as amended by the ml#1355 banners). That document remains **canonical** for T6's rationale (§1),
-the do-not-resume rule (§1.3), the budget table, the trap catalogue (§2), **its §0 decision
+the do-not-resume rule (§1.3), the budget table, the trap catalog (§2), **its §0 decision
 record** — L-2 in particular: the `max_epochs=2000 is set without output_epochs` manifest warning
 fires on **every E-A cell** and is expected noise, not a failure — **and its §4 merge-trap
 paragraph** (its SHAs and open-PR list are dead; its rules — `util/safe_merge.py` mandatory,

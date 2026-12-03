@@ -54,7 +54,7 @@ publish bench-equivalent timings through the service path (`/v1/train` already r
 **Do not conflate the lane with its thresholds.** §12.3/§12.4 threshold ratification is Paul's and
 is ml#1124's row; *running the scenarios* is engineering and is unowned. The plan is explicit that
 §12 is *"a design start, not a final design"* (plan `:897`) and that run-level baselines stay
-report-only until variance is characterised on this shared workstation.
+report-only until variance is characterized on this shared workstation.
 
 ---
 
@@ -92,7 +92,7 @@ in `tests/test_run_suite.py` beside the stall field.
 ### 3.2 Q-1 was answered "yes" and never implemented
 
 Plan `:524` reserves the file in the §6.4 RUN_DIR layout —
-`experiment.resolved.yaml           # PROPOSED: fully-materialised defaults (Q-1)` — and the
+`experiment.resolved.yaml           # PROPOSED: fully-materialized defaults (Q-1)` — and the
 Q-table (`:1140`) answers *"Yes — dumped from the live `Settings` object, not hand-reconstructed."*
 
 Nothing writes it. `experiment.resolved` appears in exactly two places repo-wide, **both in the
@@ -194,7 +194,7 @@ It was deliberately kept out of cascor#522 — that PR **added the scope note it
 explicit `max_epochs` should also re-budget the per-round passes is an open semantic question, not
 settled here"*. The constraint is that `max_epochs` is in the service's
 `TrainingLifecycleManager._FIT_KWARGS` (`src/api/lifecycle/manager.py:2067`, alongside `epochs`,
-`max_iterations`, `early_stopping`), so forwarding it **changes service behaviour and is
+`max_iterations`, `early_stopping`), so forwarding it **changes service behavior and is
 golden-suite-visible**. Decide the semantics before touching code.
 
 ### 5.2 L-4 — wider than the one key it was filed under
