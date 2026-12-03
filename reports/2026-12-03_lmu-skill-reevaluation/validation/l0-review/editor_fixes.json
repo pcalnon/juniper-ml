@@ -1,0 +1,444 @@
+{
+ "what": "The L0 result review's editor: how each lane fix was applied, merged or rejected, and the editor's own fixes.",
+ "applier": "util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py (each target from its v0.2 copy; the lanes' fixes in the order R, L, A, then the editor's; every fix's old text occurring exactly once)",
+ "lane_fix_tally": {
+  "applied_as_written": 59,
+  "merged": 30,
+  "rejected": 6,
+  "total": 95
+ },
+ "targets": {
+  "script": {
+   "target": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+   "split": "2026-12-03_lmu_reeval_l0p_ledger.py",
+   "skip": {
+    "L0R-L-1i": "REJECTED (G2: P3 stays DEFECT)",
+    "L0R-L-1j": "REJECTED (G2: P3 keeps grade LOW)",
+    "L0R-L-1k": "REJECTED (G2: P3 keeps its E1 routing)",
+    "L0R-L-1l": "REJECTED (G2); P3's decision records the review's ruling and lane L's dissent instead (ED-S-1)",
+    "L0R-A-4": "MERGED into L0R-L-3b's replacement (G4; NOT-FOUND after L0R-L-3b)"
+   },
+   "replace_new": {
+    "L0R-L-3b#1": "an UNDOCUMENTED-DEVIATION, not a DEFECT. Two statements could be read as claiming the standard LMU's timing: the module docstring (units/lmu_varstep.py lines 14 to 17: 'The only change needed for irregularly-sampled data is to evaluate them at the actual per-step gap') and the detailed design's section 3.2 (line 275, quoted for J1). Read so, they are the one basis for a DEFECT reading, under which PR-7.5 would credit the ALIGNMENT factor to E1 instead of E3. Both speak of Abar and Bbar ('them') and of what irregular sampling needs, not of which sample drives a step, and the documentation states the u[k-1] convention as the code's own (units/lmu_varstep.py lines 84 and 132 to 134), which PR-6.1's last sentence makes decisive: the verdict stands (result review, lanes L and A), and the counter-reading is recorded as the review's open question for S. The sentence is itself false, since the drive's pairing differs too (J11f).",
+    "L0R-L-4a#1": "the targets are listed in the issue draft). J11f (result review, lane L): 'The only change needed for irregularly-sampled data is to evaluate them at the actual per-step gap' (lines 14 to 17; detailed design section 3.2, line 275) is false: the drive's pairing differs from equation (4)'s too (P4). J11g (result review, lane L): rollout_batch's 'Channel f of sequence i evolves exactly as rollout would' (lines 170 to 171) is false at an interior zero gap, which rollout refuses (line 158) and rollout_batch skips (lines 186 to 189), and beyond rounding at large d (N4: up to 3.8e-8 at d 16 and 1.06 at d 32; row X4).\",",
+    "L0R-L-5c#1": "the result review (lane L) confirms that reading. The app repeats the claim and makes GCV the linear readout's default (settings.py lines 208 to 213). The defect is generic, not confined to C.3's fold: on study-shaped synthetic designs (15 channels, d 16, 189 and 1,000 training windows, a pure-noise target) all 12 linear GCV fits report null_model true at lambda 1e3 yet score train r2 0.063 to 0.207 and out-of-sample R2 -0.015 to -2.17 against the train mean, where an abstention scores about 0, while the RFF readout's null-model fits do abstain (train r2 at most 7e-4) (result review, lane L: its GCV check, whose outputs are archived as reports/2026-12-03_lmu-skill-reevaluation/validation/l0-review/lane-L_l0r_lane_l_gcv.json and lane-L_l0r_lane_l_gcv_summary.json).",
+    "L0R-A-5#2": "E1 short of SUPPORTED would be 'present, low relevance' while a DEFECT graded LOW stands (P3, and J7 since the result review; PR-6.4: a DEFECT exists, every DEFECT MEDIUM or LOW, neither SUPPORTED nor REFUTED), and UNDETERMINED only with no DEFECT left."
+   },
+   "editor": [
+    {
+     "id": "ED-S-1",
+     "why": "G2: P3 stays DEFECT, LOW; the ruling and lane L's dissent (L0R-L-1) recorded in the row",
+     "old": "is reported and not used; flagged for the result review.\"}],",
+     "new": "is reported and not used; flagged for the result review. Result review: DEFECT, LOW stands (lanes A and R: the pre-stated rules give DEFECT under both of N2's criteria, and PR-6.3's per-coefficient gate on the transfer function fails too, order d's relative error exceeding 1e-12 from d 9). Recorded dissent (lane L, L0R-L-1): FAITHFUL, because the per-weight deviation is at most 8.0e-15 (to d 32), PR-6.3 states its float64 alternative for N2 as a whole, and the exactness the rule demands of the theta' = 0 float decoder is stricter than float64 permits for it; the relevance is LOW either way.\"}],"
+    },
+    {
+     "id": "ED-S-2",
+     "why": "v0.2's open question on P6, answered (lane L agrees; lane A re-grounds: L0R-A-7)",
+     "old": "keeping FAITHFUL is decided after the result (POST HOC) and flagged for the result review.\"}],",
+     "new": "keeping FAITHFUL is decided after the result (POST HOC) and flagged for the result review. Result review: FAITHFUL stands, still POST HOC (lane L agrees; lane A re-grounds it as above).\"}],"
+    },
+    {
+     "id": "ED-S-3",
+     "why": "G5: E1's share has no factor that measures a readout defect; an amendment candidate for L5 (post hoc)",
+     "old": "\"routes\": \"E1 (PR-6.4: a DEFECT row graded HIGH makes E1's presence SUPPORTED)\",",
+     "new": "\"routes\": \"E1 (PR-6.4: a DEFECT row graded HIGH makes E1's presence SUPPORTED; no factor of PR-6.6, which measures the MEMORY and ALIGNMENT main effects, measures its share: adding the readout's correction, the intercept-only fit when GCV prefers it, as a factor or an arm is an amendment candidate for L5's pre-registration, post hoc, by the result review; the pre-registration is not edited)\","
+    },
+    {
+     "id": "ED-S-4",
+     "why": "R-9 / G6-G7 coherence: do not cite only the improving mean",
+     "old": "N8 moves E.1's null_abstain row at d 16, theta 5 from -3.3e11 as run to -0.42 with the reference memory (J2).",
+     "new": "N8 moves E.1's null_abstain row at d 16, theta 5 from -3.3e11 as run to -0.42 with the reference memory (J2), the only one of the nine moved d 16 means that improves: S1's theta 5 row without the prototype goes from -3.3e11 to -1.1e27 (result review)."
+    },
+    {
+     "id": "ED-S-5",
+     "why": "G3 consistency: J7 is a DEFECT graded LOW, routed to E1 as P3 is (every DEFECT row routes to E1)",
+     "old": "\"study\": [\"C.2 (theta)\", \"F.2 (theta)\"],\n        \"issue\": \"merged with line L3",
+     "new": "\"study\": [\"C.2 (theta)\", \"F.2 (theta)\"],\n        \"routes\": \"E1 (PR-6.4: a DEFECT graded LOW; the HIGH DEFECTs J2 and J6 decide E1's presence)\",\n        \"issue\": \"merged with line L3"
+    },
+    {
+     "id": "ED-S-6",
+     "why": "L0R-A-9 coherence: the row's evidence states why J10d, and so J10, is an UNDOCUMENTED-DEVIATION",
+     "old": "Each docstring states its behaviour; the padding is documented by the WS4 plan (section 4).",
+     "new": "Each docstring states its behaviour; the padding is documented by the WS4 plan (section 4), the interior zero gap by no design record, so J10d, and with it the row, is an UNDOCUMENTED-DEVIATION (result review, lane A)."
+    },
+    {
+     "id": "ED-S-7",
+     "why": "R-15 (ledger J11c): N3 tested d 20 to 32, 48 and 64 only",
+     "old": "N3 grades DEFECT at every d from 20 to 64 (N4 from d 19 normwise)",
+     "new": "N3 grades DEFECT at every tested d from 20 to 64 (20 to 32, 48 and 64; N4 from d 19 normwise)"
+    },
+    {
+     "id": "ED-S-8",
+     "why": "R-6 (ledger X4): 7.6e-9 and 0.19 are one case; the maxima are 3.8e-8 and 1.06",
+     "old": "N4 also finds rollout and rollout_batch differing by 7.6e-9 at d 16 and 0.19 at d 32.",
+     "new": "N4 also finds rollout and rollout_batch differing by up to 3.8e-8 at d 16 and 1.06 at d 32 (7.6e-9 and 0.19 at theta 44 on irregular gaps; result review, lane R)."
+    },
+    {
+     "id": "ED-S-9",
+     "why": "R-14, L0R-A-2 and G6 (ledger J2 result): the every-d count, where the blow-up happened, the means' direction",
+     "old": "E.2's clamp-trio worst row becomes d 32 at -316.7, so 'beat the pair on every d' holds on 9 of 10 rows; 13 of the affected 12-dataset means move beyond the margin;",
+     "new": "E.2's clamp-trio worst row becomes d 32 at -316.7 (the clamp readout's blow-up on the reference memory), so 'beat the pair on every d' holds on 9 of 10 d rows (13 of E.2's 20 rows; every theta row unchanged); 13 of the affected 12-dataset means move beyond the margin (12 worse on the reference memory, one better: E.1's null_abstain at theta 5);"
+    },
+    {
+     "id": "ED-S-10",
+     "why": "L0R-A-17 (no fixes.json entry): P13d states the large-d fallback's status",
+     "old": "\"note\": \"d limited to about 64 by the design record (sections 3.6, 7.2); the O(d) realisation and the named fallback are not implemented\"}",
+     "new": "\"note\": \"d limited to about 64 by the design record (sections 3.6, 7.2); the O(d) realisation is not implemented, and neither is the fallback section 3.6 names for larger d (Pade scaling-and-squaring of M dt, with a documented error bound): the record planned large-d support there rather than omitting it, so that gap is the code against the design record, outside the study's d (at most LOW; result review, lane A)\"}"
+    },
+    {
+     "id": "ED-S-11",
+     "why": "R-12: state the notebook locators' convention once (k0nb counts cell and line from 0)",
+     "old": "Both are kept under `tmp/reeval/l0p/ext/` with their sha256 in `ledger.json`.\",",
+     "new": "Both are kept under `tmp/reeval/l0p/ext/` with their sha256 in `ledger.json`. A notebook locator counts its cell and its line from 0 (capacity.ipynb's cell 2, line 60 is the third cell's 61st line); every other locator counts lines from 1.\","
+    },
+    {
+     "id": "ED-S-12",
+     "why": "question (a), answered by the review (lanes L and A); moot for presence",
+     "old": "{qa['why_not_now']} Flagged for the result review.\",",
+     "new": "{qa['why_not_now']} The result review concurs with the literal reading (lanes L and A); moot for presence, which J2 alone makes SUPPORTED.\","
+    },
+    {
+     "id": "ED-S-13",
+     "why": "question (b), answered by the review (lanes L and A); G5's share consequence",
+     "old": "under the operative reading J6 supports presence while its share has no estimand. Flagged for the result review.\",",
+     "new": "under the operative reading J6 supports presence while its share has no estimand. The result review concurs with the operative reading (lanes L and A) and adds the consequence for S: E1's share, as PR-6.6 measures it, covers J2's correction (MEMORY) only, so J6's share is NOT MEASURED unless a logged amendment adds the readout's correction (the intercept-only fit when GCV prefers it) as a factor or an arm, an amendment candidate for L5's pre-registration (post hoc; the pre-registration is not edited). Moot for presence, which J2 alone makes SUPPORTED.\","
+    },
+    {
+     "id": "ED-S-14",
+     "why": "ledger.md says where the review is recorded and how its changes are marked",
+     "old": "and every fact a decision rests on is asserted (`ledger.json`, `l0n`).\",",
+     "new": "and every fact a decision rests on is asserted (`ledger.json`, `l0n`). The L0 result review's accepted fixes (2026-12-03, three lanes) are applied: each text it changed names the lane ('result review, lane L', 'R' or 'A'), and the review is recorded in section 13 of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md`.\","
+    }
+   ]
+  },
+  "note": {
+   "target": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+   "split": "JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+   "skip": {
+    "L0R-L-1a": "REJECTED (G2: P3's table row stays DEFECT, LOW, E1)",
+    "L0R-L-1b": "REJECTED (G2: P3 stays DEFECT, LOW); the P3 bullet is L0R-A-6's span, merged with R-10 and the dissent",
+    "R-10": "MERGED into L0R-A-6's replacement (the P3 bullet)",
+    "R-1#3": "MERGED into ED-N-9 (section 6's rule (b) bullet, rewritten whole with R-14)",
+    "R-14": "MERGED into ED-N-9",
+    "R-9": "MERGED into ED-N-10 (section 6's rule (c) bullet, rewritten whole with L0R-A-12 per G6)",
+    "L0R-L-5a": "MERGED into ED-N-4 (the J6 bullet, rewritten whole per G5 with L0R-A-3 and L0R-A-11)",
+    "L0R-A-15": "MERGED into R-1#2's replacement",
+    "L0R-A-12": "MERGED into ED-N-10"
+   },
+   "replace_new": {
+    "R-1#2": "no A.6 flip, no cell's cv_r2 or pooled R2 and no 12-dataset mean changes sign (the AAPL four-dataset mean does), no d trend's argmax moves",
+    "R-12#1": "cell 2 (counted from 0), line 61 (index 60; J7b, P12)",
+    "R-12#2": "cell 2 (counted from 0), line 61 (index 60; P12)",
+    "L0R-L-1c#1": "P3 is decided strictly by its rule, with L0-N's post hoc\n  reading reported and not used; the result review keeps the rule's DEFECT, LOW, lane L dissenting (section 13).",
+    "L0R-L-1d#1": "P3, a DEFECT graded LOW on a P\n  row, blocks REFUTED too. The result review concurs with the literal reading (lanes L and A; section 13); it would\n  matter only if every ground of SUPPORTED were withdrawn.",
+    "L0R-L-1e#1": "Counts over P1 to J11: FAITHFUL 9, EXTENSION 4, DELIBERATE-OMISSION 4, UNDOCUMENTED-DEVIATION 3, DEFECT 4, DOC-DEFECT 1\n(after the result review, which made J7 a DEFECT and J10 an UNDOCUMENTED-DEVIATION; v0.2 counted EXTENSION 5,\nUNDOCUMENTED-DEVIATION 2, DEFECT 3 and DOC-DEFECT 2). P1, P5 and J9 are FAITHFUL in their mathematics: their numerics\nfail N3's and N4's gates at the study's d 24 and d 32 (J9 also per column in 89 d 16 cells), a failure counted once,\nin J2 (result review, lane A).",
+    "L0R-L-1f#1": "3. **LOW**: P3 (a per-weight rounding of at most 2.3e-14 in a decoder no prediction uses), J7 (J7c: the declared\n   `time_unit`, metadata only), J10 (J10d: no interior zero gap in the study's data).\n4. **NONE** (documentation): J11 (J11b, J11d, J11e, J11f, J11g), X1 to X4.",
+    "L0R-L-1g#1": "Every DEFECT has an issue: J2 (#248, item 1), J6 (#246 and #245, items 3 and 2), P3 (item 5), J7 (item 6).",
+    "L0R-L-1h#1": "| J11b, J11c, J11d, J11e, J11f, J11g, the readouts' docstrings (J6), P3 | no |",
+    "L0R-L-3#1": "- **P4** (UNDOCUMENTED-DEVIATION, HIGH, to E3): the model's step k adds u[k-1] (`units/lmu_varstep.py` lines 161 and\n  232), where equation (4), and K0's cell (`lmu/lmu.py` lines 193 to 202), add u_t; N5 measured it exactly (an impulse\n  at the readout step leaves the state 0; DC group delay theta + 0.5 steps against equation (4)'s theta - 0.5).\n  One sentence could ground a DEFECT reading: the module docstring's \"The only change needed for irregularly-sampled\n  data is to evaluate them at the actual per-step gap\" (`units/lmu_varstep.py` lines 14 to 17; the detailed design's\n  section 3.2 says the same). Read as claiming equation (4)'s update otherwise, it would make P4 a DEFECT, and PR-7.5\n  would then credit the factorial's ALIGNMENT to E1 instead of E3. The ledger reads it as concerning Abar and Bbar,\n  with the u[k-1] convention documented as the code's own (`units/lmu_varstep.py` lines 84 and 132 to 134), which\n  PR-6.1's last sentence makes decisive, so the verdict stays (result review, lanes L and A); the counter-reading is\n  the review's open question for S. The sentence is itself false, the drive's pairing differing too (J11f).",
+    "L0R-L-8#1": "  main effect (and ALIGNMENT's where credited), so a readout defect supports presence with no estimand for its share.\n  The result review concurs with the operative reading (lanes L and A) and adds the consequence for S: E1's share, as\n  PR-6.6 measures it, covers J2's correction (MEMORY) only, so a REFUTED share cannot be read as covering J6; J6's\n  share is NOT MEASURED unless a logged amendment adds the readout's correction (the intercept-only fit when GCV\n  prefers it) as a factor or an arm. That amendment is a candidate for L5's pre-registration, post hoc; the\n  pre-registration is not edited here.",
+    "L0R-A-6#1": "L0-N's post hoc reading (at most 2.3e-14 per weight), under which the row\n  would stay FAITHFUL, is reported and not used: it grades weights, while PR-6.3's float alternative grades the\n  transfer function's coefficients, which fail it too (orders 1 to d - 1 come out 2.6e-19 where they are exactly 0;\n  order d's relative error passes 1e-12 at d 9 and reaches 2.0e-10 at d 12 and 289 at d 32: N2's post hoc fields,\n  re-derived in exact arithmetic by the result review), so the pre-stated rules give DEFECT under both of N2's\n  criteria. The result review keeps DEFECT, LOW (lanes A and R). Lane L dissents (L0R-L-1): the per-weight deviation\n  is at most 8e-15 to d 32, the exactness the rule demands of this float decoder is stricter than float64 permits for\n  it, and the relevance is LOW either way.",
+    "L0R-A-5#1": "while P4\n  and P14 stand, E1 short of SUPPORTED could never be REFUTED: it would be \"present, low relevance\" while a DEFECT\n  graded LOW stands (P3, and J7 since the result review; PR-6.4: a DEFECT exists, every DEFECT is MEDIUM or LOW, and\n  neither SUPPORTED nor REFUTED holds), and UNDETERMINED only with no DEFECT left. Verdict now: SUPPORTED.",
+    "L0R-A-7#1": "the reference's error does not fall at one pair beyond 1.5x the sampling floor (theta omega 8, d 8 to 12; 30 more rising pairs lie within 1.5x the floor, exempt by L0-N's decision rules), a single noise realisation's (the exact LMU's expected error falls there, 0.899 to 0.814);"
+   },
+   "editor": [
+    {
+     "id": "ED-N-1",
+     "why": "status: v0.3, reviewed",
+     "old": "**Status**: v0.2, assembled: the clause ledger (rows P1 to P14, J1 to J11, X1 to X4; line L0-P) with every verdict and grade decided, the numeric checks N1 to N8 (line L0-N), E1's presence (PR-6.4) and the annotations' disposition. Awaiting the result review (section 13 is empty).",
+     "new": "**Status**: v0.3, reviewed: the clause ledger (rows P1 to P14, J1 to J11, X1 to X4; line L0-P) with every verdict and grade decided, the numeric checks N1 to N8 (line L0-N), E1's presence (PR-6.4) and the annotations' disposition, with the result review's accepted fixes applied (three lanes, HIGH rigor: section 13). v0.2 was the assembled draft the review read."
+    },
+    {
+     "id": "ED-N-2",
+     "why": "the issue texts were revised by the review",
+     "old": "- Issues: `tmp/reeval/l0p/ISSUES_TO_FILE.md` (seven entries consolidated from seven drafts; section 8).",
+     "new": "- Issues: `tmp/reeval/l0p/ISSUES_TO_FILE.md` (seven entries consolidated from seven drafts, revised by the result review; section 8)."
+    },
+    {
+     "id": "ED-N-3",
+     "why": "R-1 and G6 (the J2 bullet, not in R-1's fixes): two stated comparisons; the means' direction",
+     "old": "N8: three stated comparisons and 13 group means change;",
+     "new": "N8: two stated comparisons (three under L0-N's reading of F.2's AAPL mean) and 13 group\n  means change (12 worse on the reference memory, one better);"
+    },
+    {
+     "id": "ED-N-4",
+     "why": "G5 with L0R-L-5a, L0R-A-3 and L0R-A-11: J6's ground is J6b citing W5.9; J6c an EXTENSION; the generic check",
+     "old": "- **J6** (DEFECT, HIGH, to E1): when GCV's intercept-only value beats every grid point the code returns the ceiling-\n  lambda fit (`readouts.py` lines 193 to 205), where its documentation says the readout \"abstains as the null model\"\n  (`model.py` line 82; `readouts.py` lines 142 and 166); the study's C.3 measured -3.9e13 against -0.00017 for the\n  intercept-only fit. Its mechanism (J6c): a column constant up to rounding is standardised by its rounding noise\n  (`readouts.py` lines 128 and 131).",
+     "new": "- **J6** (DEFECT, HIGH, to E1): when GCV's intercept-only value beats every grid point the code returns the ceiling-\n  lambda fit (`readouts.py` lines 193 to 205), where its documentation says the readout \"abstains as the null model\"\n  (`model.py` line 82; `readouts.py` lines 142 and 166); the study's C.3 measured -3.9e13 against -0.00017 for the\n  intercept-only fit. The ground is J6b, by PR-6.1's first clause: the code implements W5.9's ratified \"the grid\n  ceiling is to be reported, not raised\" (`notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md`\n  line 268), but that record and the docstrings present the returned fit as the abstention, which out of support it\n  is not, so what the code returns, and not only a sentence, differs from its documentation (result review, lane A).\n  The app repeats the claim and makes GCV the linear readout's default (`juniper_recurrence/settings.py` lines 208\n  to 213). The defect is generic, not one fold's: on study-shaped synthetic designs (15 channels, d 16, 189 and 1,000\n  training windows, a pure-noise target) all 12 linear GCV fits report `null_model` at lambda 1e3 yet score train r2\n  0.063 to 0.207 and out-of-sample R2 -0.015 to -2.17, where an abstention scores about 0, while the RFF readout's\n  null-model fits do abstain (train r2 at most 7e-4) (result review, lane L). Its mechanism, J6c, is an EXTENSION,\n  not a DEFECT (result review, lane A): the documented train-fold standardisation replaces a std only when it is\n  exactly 0, so a column constant up to rounding is standardised by its rounding noise (`readouts.py` lines 128 and\n  131). No factor of PR-6.6 measures J6's share (section 7 (b))."
+    },
+    {
+     "id": "ED-N-5",
+     "why": "L0R-A-9: J10 is an UNDOCUMENTED-DEVIATION, LOW, to E3",
+     "old": "- **J10** (EXTENSION, LOW): an interior zero gap drops the preceding observation (N4), but no study dataset has one (N7).",
+     "new": "- **J10** (UNDOCUMENTED-DEVIATION, LOW, to E3, by the result review): an interior zero gap drops the preceding\n  observation (N4), a change of the drive that no design record documents (only `rollout_batch`'s docstring states\n  the no-op step: J10d); no study dataset has one (N7)."
+    },
+    {
+     "id": "ED-N-6",
+     "why": "R-1, R-14 and G6 (section 5's J2 entry)",
+     "old": "J2 (N8: F.2's AAPL d 32 mean -0.0108 to +0.0019, E.2's d 32 clamp rows\n   to about -317, 13 group means move;",
+     "new": "J2 (N8: E.2's d 32 clamp rows to about -317 and\n   its every-d count, 13 group means move, 12 of them worse, F.2's AAPL d 32 mean -0.0108 to +0.0019 with its\n   statement holding;"
+    },
+    {
+     "id": "ED-N-7",
+     "why": "R-10 and L0R-A-6 (the N2 row): the per-coefficient gate fails too",
+     "old": "FAILS from d 5 (POST HOC, L0-N's: 2.3e-14 per weight) | P3 DEFECT, LOW |",
+     "new": "FAILS from d 5 (POST HOC, L0-N's: 2.3e-14 per weight; per coefficient it fails PR-6.3's float alternative too: result review) | P3 DEFECT, LOW |"
+    },
+    {
+     "id": "ED-N-9",
+     "why": "G6 with R-1, R-14 and L0R-A-2: two stated comparisons change; F.2's AAPL statement holds",
+     "old": "- Changed (rule (b), stated comparisons): F.2's \"At d 32 AAPL drops to -0.0108 (2 of 4 datasets > 0)\": the AAPL d 32\n  mean is +0.0019 recomputed (the count, 2 of 4, unchanged); E.2's \"clamp + const_guard + null_abstain ranges from\n  -0.036 (d 24) to -40.65 (d 1)\": the worst row is now d 32 at -316.7 (two `sector5_2017-2024_lb32` cells blow up in\n  folds 3 and 4); E.2's \"all three together beat the pair on every d row\": 9 of 10.",
+     "new": "- Changed (rule (b), stated comparisons; two): E.2's \"clamp + const_guard + null_abstain ranges from -0.036 (d 24)\n  to -40.65 (d 1)\": the worst row is now d 32 at -316.7 (on the reference memory two `sector5_2017-2024_lb32` cells\n  blow up in folds 3 and 4, where the eigen-route memory the study ran gave -0.25 and -0.09; the two reference legs\n  agree to about 3e-12); E.2's \"all three together beat the pair on every d row\": 9 of 10 (13 of E.2's 20 rows;\n  every theta row unchanged).\n- Holds under rule (b), changed in value: F.2's \"At d 32 AAPL drops to -0.0108 (2 of 4 datasets > 0)\": the AAPL\n  d 32 mean crosses 0, to +0.0019 recomputed, through one cell's rule-(c) change (`aapl_2017-2024_lb64`, -0.0565 to\n  -0.0046); its count (2 of 4) and its drop from d 3 (+0.0499) are unchanged, so by PR-6.5 (b)'s test (count or\n  direction) the statement holds. L0-N counted it changed (three statements, as `n8_recompute.json` records) by\n  applying rule (c)'s margin to the 4-dataset mean, a test PR-6.5 does not state (result review, lane R)."
+    },
+    {
+     "id": "ED-N-10",
+     "why": "G6 with R-9 and L0R-A-12: every changed mean with its direction; the blow-up means reference-limited",
+     "old": "- Changed (rule (c), 12-dataset means beyond max(0.005, 0.1 |mean|)): 13 of the 69 affected means: S4's d 32 rows\n  (-0.060 to -0.070), S4b's d 32 rows (-0.095 and -0.041 to about -317), and 9 d 16 rows (theta sweep, multi-theta,\n  clamp-features), among them E.1's `null_abstain` at theta 5 (-3.3e11 to -0.42).",
+     "new": "- Changed (rule (c), 12-dataset means beyond max(0.005, 0.1 |mean|)): 13 of the 69 affected means, 12 of them worse\n  on the reference memory and one better. At d 32, all four worse: S4's two guard rows (`null_abstain`, alone and\n  with `const_guard`: -0.060 to -0.070 each) and S4b's two clamp rows (the clamp alone, -0.095 to -316.8; with\n  `const_guard` and `null_abstain`, -0.041 to -316.7). At d 16, eight of nine worse: S1's theta 5 and theta 10 rows\n  (-3.3e11 to -1.1e27; -4.2e11 to -4.0e13), `std_guard` at theta 5 and 10 (-1.2e11 to -1.1e27; -4.4e11 to -4.0e13),\n  the three multi-theta rows (-1.2e12 to -4.1e23, -6.1e12 to -4.6e24, -1.1e12 to -4.4e23) and clamp-features (-63.6\n  to -96.9); the one that improves is E.1's `null_abstain` at theta 5 (-3.3e11 to -0.42). Eleven of the 13 are\n  blow-up means (as run, recomputed or both), compared by difference although PR-6.5 judges blow-up cells by A.6\n  outcome and fold rank. No second path covered any of them; the one d 16 cell the second path did run differed\n  beyond its tolerance, so the nine d 16 recomputed values are reference-limited, while S4b's two rest on reference\n  legs that agree to about 3e-12. The correct memory does not remove the C.3 blow-ups at theta 5 and 10: for every\n  such row but `null_abstain`'s it enlarges them. The values a second path or the two reference legs confirm are\n  F.2's AAPL d 32 mean, E.2's two changes and S4's d 32 rows (result review: R-9, L0R-A-12)."
+    },
+    {
+     "id": "ED-N-11",
+     "why": "L0R-A-9 (J10 to E3) and G4 (P4's counter-reading: the review's open question for S)",
+     "old": "DELIBERATE-OMISSION rows go to E2 (P7, P8, P11, P13), as does P14; P4 goes to E3, whose ALIGNMENT factor it is\n(PR-7.5), since O3 is not graded a DEFECT.",
+     "new": "DELIBERATE-OMISSION rows go to E2 (P7, P8, P11, P13), as does P14; P4 goes to E3, whose ALIGNMENT factor it is\n(PR-7.5), since O3 is not graded a DEFECT, and so does J10 (a change of the drive at an interior zero gap, none in\nthe study's data). Whether the docstring's \"the only change\" sentence makes P4 a DEFECT, which would credit\nALIGNMENT to E1 (PR-7.5), is the result review's open question for S (section 4)."
+    },
+    {
+     "id": "ED-N-12",
+     "why": "L0R-A-14 and L0R-A-9: item 4 carries the interior zero gap (J10d)",
+     "old": "| 4 | comment on #247 (R3): the drive timing, measured and classified | P4 | R3 |",
+     "new": "| 4 | comment on #247 (R3): the drive timing, measured and classified, and the interior zero gap | P4, J10d | R3 |"
+    },
+    {
+     "id": "ED-N-13",
+     "why": "R-9, G7 coherence (section 11's R2 bullet): not only the improving mean",
+     "old": "`null_abstain` prototype ran on a corrupted memory (E.1's theta 5 row: -3.3e11 as run, -0.42 recomputed).",
+     "new": "`null_abstain` prototype ran on a corrupted memory (E.1's theta 5 row: -3.3e11 as run, -0.42 recomputed, the only\n  one of the nine moved d 16 means that improves; S1's theta 5 row without the prototype grows from -3.3e11 to\n  -1.1e27)."
+    },
+    {
+     "id": "ED-N-14",
+     "why": "G3, G4 and L0R-A-14 (section 11's R3 bullet)",
+     "old": "- **R3** (#247): the drive timing is confirmed exactly and classified as an UNDOCUMENTED-DEVIATION (not a DEFECT);\n  the `time_unit` and topology issue touches the app schema R3 changes.",
+     "new": "- **R3** (#247): the drive timing is confirmed exactly and classified as an UNDOCUMENTED-DEVIATION (not a DEFECT;\n  whether the docstring's \"the only change\" makes it one is the result review's open question for S); an opt-in\n  alignment would change which of two same-time observations an interior zero gap drops (J10; none in the study's\n  data); the `time_unit` and topology issue (J7, a DEFECT graded LOW) touches the app schema R3 changes."
+    }
+   ]
+  },
+  "issues": {
+   "target": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+   "split": "ISSUES_TO_FILE.md",
+   "skip": {
+    "R-9#2": "MERGED: L0R-A-1 rewrites the same bullet and carries R-9's content (G7)",
+    "L0R-A-13": "MERGED into R-2#1's replacement and ED-I-7 (G7: N4's grades)"
+   },
+   "replace_new": {
+    "R-2#1": "practical range is d <= 18 normwise (N4's roll-out is DEFECT from d 19; N3's step matrices pass to d 19), or, where",
+    "L0R-L-6b#1": "> 6. **\"The only change needed for irregularly-sampled data is to evaluate them at the *actual* per-step gap\"**\n>    (`units/lmu_varstep.py` lines 14 to 17; the design record's section 3.2 says the same). The drive's pairing differs\n>    from the paper's equation (4) too: step k adds u[k-1] where equation (4) adds u_k (#247). Suggested: name both.\n> 7. **`rollout_batch`: \"Channel ``f`` of sequence ``i`` evolves exactly as :meth:`rollout` would\"** (lines 170 to\n>    171). Not at an interior zero gap, which `rollout` refuses (line 158) and `rollout_batch` treats as a no-op that\n>    drops the preceding observation (lines 186 to 189); and not beyond rounding at large d (up to 3.8e-8 at d 16 and 1.06 at\n>    d 32, N4), since `rollout` takes `.real` of the step matrices at every step and `rollout_batch` once per output.\n>    Suggested: \"agrees with `rollout` for dt > 0, up to the eigen route's rounding (#248)\".\n> 8. **`readouts.py`: the RFF projection is \"data-independent ... fixed across folds\"** (lines 27 to 28 and 339).\n>    Its width min(256, n) (line 391) and its scale (the median heuristic, lines 319 to 332, which also draws from the\n>    same generator when n > 256) depend on the fold. \"Ridge is mandatory for this rung\" (line 343) is not enforced\n>    (ridge 0.0 reaches `lstsq`, line 405), and `gcv_at_edge_` / `null_model_` are initialised twice (lines 366 to\n>    369). No study cell ran the RFF readout without a penalty.\n>\n> **Code, minor (graded LOW: no regressor prediction uses it)**\n>\n> 9. **`decode_weights(0.0)` is not exactly (-1)^i from d 5**"
+   },
+   "editor": [
+    {
+     "id": "ED-I-1",
+     "why": "record the review's revision",
+     "old": "Consolidated by line L0-P on 2026-12-03 from seven drafts.",
+     "new": "Consolidated by line L0-P on 2026-12-03 from seven drafts, and revised by the L0 result review the same day\n(section 13 of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md`)."
+    },
+    {
+     "id": "ED-I-2",
+     "why": "L0R-A-9, L0R-A-14: item 4 carries J10d",
+     "old": "| 4 | comment on pcalnon/juniper-recurrence#247 (R3) | P4 (UNDOCUMENTED-DEVIATION, HIGH) | **R3** |",
+     "new": "| 4 | comment on pcalnon/juniper-recurrence#247 (R3) | P4 (UNDOCUMENTED-DEVIATION, HIGH); J10d (UNDOCUMENTED-DEVIATION, LOW) | **R3** |"
+    },
+    {
+     "id": "ED-I-3",
+     "why": "L0R-L-4, L0R-L-6: item 5's rows",
+     "old": "| J11b, J11d, J11e (DOC-DEFECT), J11c with #248, P3 (DEFECT, LOW) | no |",
+     "new": "| J11b, J11d, J11e, J11f, J11g (DOC-DEFECT), J11c with #248, P3 (DEFECT, LOW), the readouts' docstrings (J6) | no |"
+    },
+    {
+     "id": "ED-I-4",
+     "why": "G3: J7c is a DEFECT graded LOW",
+     "old": "| J7c (DOC-DEFECT) and line L3's topology finding |",
+     "new": "| J7c (DEFECT, LOW, since the result review) and line L3's topology finding |"
+    },
+    {
+     "id": "ED-I-5",
+     "why": "R-15 (item 1): N3 tested d 20 to 32, 48 and 64 only",
+     "old": "> The docstring's \"Practical range ~4..64\" (line 58) fails from d 20 to 64.",
+     "new": "> The docstring's \"Practical range ~4..64\" (line 58) fails at every tested d from 20 to 64 (20 to 32, 48 and 64)."
+    },
+    {
+     "id": "ED-I-6",
+     "why": "G7 (item 3): do not cite only the improving mean",
+     "old": "Recomputed with a reference memory, E.1's\n> `null_abstain` row at d 16, theta 5 moves from -3.3e11 (as run) to -0.42 (the reevaluation's check N8). The\n> prototype's measured effect at small theta therefore mixes the abstention with the memory's rounding; re-measure it\n> once #248 is fixed.",
+     "new": "Recomputed with a reference memory, E.1's\n> `null_abstain` row at d 16, theta 5 moves from -3.3e11 (as run) to -0.42 (the reevaluation's check N8). It is the\n> only one of the nine moved d 16 means that improves: as run it equalled the plain theta 5 row (both -3.3e11), which\n> grows to -1.1e27 on the reference memory, and the other seven get worse too. The prototype's measured effect at\n> small theta therefore mixes the abstention with the memory's rounding; re-measure it once #248 is fixed."
+    },
+    {
+     "id": "ED-I-7",
+     "why": "G7 with R-2 and L0R-A-13 (item 5 point 1): the per-column range by N4's grades",
+     "old": "1e-6 of their spread (N4). Suggested: state the measured range",
+     "new": "1e-6 of their spread, d <= 6 on every gap pattern N4 tested and d <= 12 on gaps without interior zeros (N4:\n>    the constant channel reaches 1.4e-6 at d 8 with interior zero gaps, 2.8e-7 without them; 8.1e-7 at d 12; 1.5e-3\n>    at d 16). Suggested: state the measured range"
+    }
+   ]
+  },
+  "body": {
+   "target": "tmp/reeval/l0n/checks_summary_body.md",
+   "split": null,
+   "skip": {},
+   "replace_new": {},
+   "editor": [
+    {
+     "id": "ED-B-0",
+     "why": "R-10, R-13, R-15 on the script-generated table and status, which stay as generated (the checks script is unchanged)",
+     "old": "## Headline numbers, each with its independent second path",
+     "new": "## Result review (2026-12-03)\n\nThe L0 result review (three lanes; section 13 of\n`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md`) corrected this body where\nits findings say so. The header and the table above are generated by the checks script, which is unchanged (its\nsha256, recorded in every output, still holds), so three cells stand as generated and are corrected here:\n\n- N2: the POST HOC per-weight reading is not PR-6.3's per-coefficient gate, which the theta' = 0 decoder fails too\n  (orders 1 to d - 1 at 2.6e-19 where exactly 0; order d's relative error above 1e-12 from d 9), so P3 stays\n  DEFECT, LOW (R-10, L0R-A-6).\n- N3: \"fails at d 20 to 64\" holds at every tested d (20 to 32, 48 and 64; R-15).\n- N6: \"(1 pair)\" is the one rising pair beyond 1.5x the sampling floor; there are 31 rising pairs, 30 of them within\n  1.5x the floor and exempt by `DECISION_RULES.md`'s pre-stated rule. The code tests the exemption on the smaller-d\n  error where the rule words it on the larger, with the same outcome here; to be aligned on any re-run (R-13).\n\nThe header's status predates the review.\n\n## Headline numbers, each with its independent second path"
+    },
+    {
+     "id": "ED-B-1",
+     "why": "R-15",
+     "old": "  fails at every d from 20 to 64. `n3_step_matrices.json`.",
+     "new": "  fails at every tested d from 20 to 64 (20 to 32, 48 and 64). `n3_step_matrices.json`."
+    },
+    {
+     "id": "ED-B-2",
+     "why": "R-7 and R-6",
+     "old": "  float64 procedure reproduces the exact per-column grading to four digits on the same windows. `rollout` differs\n  from `rollout_batch` by 7.6e-9 at d 16 and 0.19 at d 32 (consistency leg only).",
+     "new": "  float64 procedure reproduces the exact per-column grade in all 425 of N4's graded cases, its worst ratio within\n  0.7% wherever the ratio exceeds 1e-7 (two digits, not four: R-7). `rollout` differs from `rollout_batch` by up to\n  3.8e-8 at d 16 and 1.06 at d 32 (7.6e-9 and 0.19 at theta 44 on irregular gaps; R-6; consistency leg only)."
+    },
+    {
+     "id": "ED-B-3",
+     "why": "R-5, R-13 and L0R-A-7",
+     "old": "  FAITHFUL up to d 4 (2.7e-6 at d 20, 18% to 87% at d 28 to 32). The pre-stated \"reference error falls with d\" fails\n  at one pair: theta*omega 8, theta' = theta, d 8 to 12 (0.799 to 0.823), where the memory does not resolve the\n  signal at either d (reported as a failure of the pre-stated rule, not reinterpreted).",
+     "new": "  FAITHFUL up to d 4 (worst 4.5e-6 at d 20; 0.74% to 24.6% at d 28 and 1.6% to 88.2% at d 32: R-5). The pre-stated\n  \"reference error falls with d\" fails at one pair beyond 1.5x the sampling floor (31 rising pairs in all, 30 within\n  1.5x the floor and exempt by the decision rules: R-13): theta*omega 8, theta' = theta, d 8 to 12 (0.799 to 0.823),\n  where the memory does not resolve the signal at either d (reported as a failure of the pre-stated rule, not\n  reinterpreted). The exact LMU's expected error falls there (0.899 to 0.814), so the rise is the single noise\n  realisation's (L0R-A-7)."
+    },
+    {
+     "id": "ED-B-4",
+     "why": "R-8",
+     "old": "on raw inputs at theta below the window span or on fold-0 training rows,",
+     "new": "on raw inputs, 87 at theta below the window span and two at the data-driven theta (one on fold 0's\n  training rows, one, `aapl_2015-2022_lb256`'s `cost_basis` column at 1.3e-6, on fold 1's: R-8),"
+    },
+    {
+     "id": "ED-B-5",
+     "why": "R-1 (and G6)",
+     "old": "    4 unchanged; the pools +0.1068 and +0.1132 against +0.1051 and +0.1126);",
+     "new": "    4 unchanged; the pools +0.1068 and +0.1132 against +0.1051 and +0.1126). Counted changed here by applying rule\n    (c)'s margin to a 4-dataset mean, a test PR-6.5 does not state; under PR-6.5 (b)'s count-or-direction test the\n    statement holds, so two statements change, not three (R-1);"
+    },
+    {
+     "id": "ED-B-6",
+     "why": "R-14",
+     "old": "  - E.2 \"all three together beat the pair on ... every d\": 9 of 10 d rows (d 32 fails);",
+     "new": "  - E.2 \"all three together beat the pair on ... every d\": 9 of 10 d rows (d 32 fails; 13 of E.2's 20 rows, every\n    theta row unchanged: R-14);"
+    },
+    {
+     "id": "ED-B-7",
+     "why": "R-9, L0R-A-12 and G6: every changed mean with its direction",
+     "old": "  - (c) 13 of 69 affected 12-dataset means move beyond max(0.005, 0.1 |mean|): S4's d 32 rows (-0.060 to -0.070),\n    S4b's d 32 rows (-0.095 and -0.041 to about -317), and 9 d 16 rows (theta-sweep, multi-theta, clamp-features),\n    among them E.1's `null_abstain` at theta 5 (-3.3e11 to -0.42); 42 cells change (23 by (c), 19 by the blow-up rule).",
+     "new": "  - (c) 13 of 69 affected 12-dataset means move beyond max(0.005, 0.1 |mean|), 12 of them worse on the reference\n    memory: S4's two d 32 rows (-0.060 to -0.070 each), S4b's two d 32 rows (-0.095 and -0.041 to about -317), and\n    9 d 16 rows: S1's theta 5 and 10 rows (-3.3e11 to -1.1e27; -4.2e11 to -4.0e13), `std_guard` at theta 5 and 10\n    (-1.2e11 to -1.1e27; -4.4e11 to -4.0e13), the three multi-theta rows (-1.2e12 to -4.1e23, -6.1e12 to -4.6e24,\n    -1.1e12 to -4.4e23), clamp-features (-63.6 to -96.9) and, the one that improves, E.1's `null_abstain` at theta 5\n    (-3.3e11 to -0.42). Eleven are blow-up means; the nine d 16 ones had no second path and are reference-limited\n    (R-9, L0R-A-12). 42 cells change (23 by (c), 19 by the blow-up rule)."
+    }
+   ]
+  }
+ },
+ "note_polish": {
+  "applied_to": "the note after the targets' fixes and the table, header and section 13 step (ed_finalize_note.py)",
+  "fixes": [
+   {
+    "id": "ED-P-1",
+    "old": "those cells changes two stated study comparisons (three under this line's reading of F.2's AAPL mean) and 13 group means, but no A.6 outcome and no sign of cv_r2 (J2).\n",
+    "new": "those cells changes two stated study comparisons (three under this line's reading of F.2's AAPL mean) and 13 group\nmeans, but no A.6 outcome and no sign of cv_r2 (J2).\n",
+    "why": "re-wrap (Answer, in short)"
+   },
+   {
+    "id": "ED-P-2",
+    "old": "(244 locators, four of them added by the result review; a miss stops the run).",
+    "new": "(244 locators, four of them added by the result review; a\n  miss stops the run).",
+    "why": "re-wrap (section 3)"
+   },
+   {
+    "id": "ED-P-3",
+    "old": "N8: two stated comparisons (three under L0-N's reading of F.2's AAPL mean) and 13 group\n  means change (12 worse on the reference memory, one better);\n  no A.6 outcome, no sign of cv_r2. Its documented range \"~4..64\" (J11c) is false from d 20 and counted here.",
+    "new": "N8: two stated comparisons (three under L0-N's reading\n  of F.2's AAPL mean) and 13 group means change (12 worse on the reference memory, one better); no A.6 outcome, no\n  sign of cv_r2. Its documented range \"~4..64\" (J11c) is false from d 20 and counted here.",
+    "why": "re-wrap (section 4, J2)"
+   },
+   {
+    "id": "ED-P-4",
+    "old": "- **P3** (DEFECT, LOW): the model's float `decode_weights(0.0)` is not exactly the theta' = 0 decoder from d 5 (numpy's\n  Legendre evaluation rounds), so N2 did not pass and the pre-stated rule gives DEFECT, LOW (no study prediction uses\n  the decoder). L0-N's post hoc reading (at most 2.3e-14 per weight), under which the row\n  would stay FAITHFUL, is reported and not used: it grades weights, while PR-6.3's float alternative grades the\n  transfer function's coefficients, which fail it too (orders 1 to d - 1 come out 2.6e-19 where they are exactly 0;\n  order d's relative error passes 1e-12 at d 9 and reaches 2.0e-10 at d 12 and 289 at d 32: N2's post hoc fields,\n  re-derived in exact arithmetic by the result review), so the pre-stated rules give DEFECT under both of N2's\n  criteria. The result review keeps DEFECT, LOW (lanes A and R). Lane L dissents (L0R-L-1): the per-weight deviation\n  is at most 8e-15 to d 32, the exactness the rule demands of this float decoder is stricter than float64 permits for\n  it, and the relevance is LOW either way.",
+    "new": "- **P3** (DEFECT, LOW): the model's float `decode_weights(0.0)` is not exactly the theta' = 0 decoder from d 5 (numpy's\n  Legendre evaluation rounds), so N2 did not pass and the pre-stated rule gives DEFECT, LOW (no study prediction uses\n  the decoder). L0-N's post hoc reading (at most 2.3e-14 per weight), under which the row would stay FAITHFUL, is\n  reported and not used: it grades weights, while PR-6.3's float alternative grades the transfer function's\n  coefficients, which fail it too (orders 1 to d - 1 come out 2.6e-19 where they are exactly 0; order d's relative\n  error passes 1e-12 at d 9 and reaches 2.0e-10 at d 12 and 289 at d 32: N2's post hoc fields, re-derived in exact\n  arithmetic by the result review), so the pre-stated rules give DEFECT under both of N2's criteria. The result review\n  keeps DEFECT, LOW (lanes A and R). Lane L dissents (L0R-L-1): the per-weight deviation is at most 8e-15 to d 32, the\n  exactness the rule demands of this float decoder is stricter than float64 permits for it, and the relevance is LOW\n  either way.",
+    "why": "re-wrap (section 4, P3)"
+   },
+   {
+    "id": "ED-P-5",
+    "old": "- **J10** (UNDOCUMENTED-DEVIATION, LOW, to E3, by the result review): an interior zero gap drops the preceding\n  observation (N4), a change of the drive that no design record documents (only `rollout_batch`'s docstring states\n  the no-op step: J10d); no study dataset has one (N7).\n- **J7** (DEFECT, LOW, by the result review): every app-built model declares `time_unit` \"steps\" (J7c) while `dt` and\n  theta are calendar days. The value is emitted by code (`describe_topology()`'s meta, the serializer's meta) because\n  the app never passes the unit, against the model's docstring (`model.py` line 87) and the design record (section\n  6.1), so PR-6.1's DOC-DEFECT condition (the code is not wrong) fails. Metadata only: nothing the memory, readout or\n  drive uses changes.\n- **J11, X1 to X4**",
+    "new": "- **J11, X1 to X4**",
+    "why": "bullet order: J10 and J7 leave their v0.2 places (J7 joins the DEFECTs, J10 the UNDOCUMENTED-DEVIATIONs)"
+   },
+   {
+    "id": "ED-P-6",
+    "old": "  either way.\n- **P4**",
+    "new": "  either way.\n- **J7** (DEFECT, LOW, by the result review): every app-built model declares `time_unit` \"steps\" (J7c) while `dt` and\n  theta are calendar days. The value is emitted by code (`describe_topology()`'s meta, the serializer's meta) because\n  the app never passes the unit, against the model's docstring (`model.py` line 87) and the design record (section\n  6.1), so PR-6.1's DOC-DEFECT condition (the code is not wrong) fails. Metadata only: nothing the memory, readout or\n  drive uses changes.\n- **P4**",
+    "why": "bullet order: J7 after P3"
+   },
+   {
+    "id": "ED-P-7",
+    "old": "- **P14** (UNDOCUMENTED-DEVIATION, HIGH, to E2): one memory stage, no stacking, with no design-record citation.\n",
+    "new": "- **P14** (UNDOCUMENTED-DEVIATION, HIGH, to E2): one memory stage, no stacking, with no design-record citation.\n- **J10** (UNDOCUMENTED-DEVIATION, LOW, to E3, by the result review): an interior zero gap drops the preceding\n  observation (N4), a change of the drive that no design record documents (only `rollout_batch`'s docstring states\n  the no-op step: J10d); no study dataset has one (N7).\n",
+    "why": "bullet order: J10 after P14"
+   },
+   {
+    "id": "ED-P-8",
+    "old": "J2 (N8: E.2's d 32 clamp rows to about -317 and\n   its every-d count, 13 group means move, 12 of them worse, F.2's AAPL d 32 mean -0.0108 to +0.0019 with its\n   statement holding; no A.6 flip, no cell's cv_r2 or pooled R2 and no 12-dataset mean changes sign (the AAPL four-dataset mean does), no d trend's argmax moves); P4 (the study's Part D:\n   no help on returns; F.2: +0.010 to +0.030 cv_r2 on volatility); J3 in part (feature subsets, Part D).\n2. **HIGH, to be measured by L4 or L5**: P7, P8, P11, P13 (C5's ablation ladder, rungs 3 to 7),",
+    "new": "J2 (N8: E.2's d 32 clamp rows to about -317 and its every-d count, 13\n   group means move, 12 of them worse, F.2's AAPL d 32 mean -0.0108 to +0.0019 with its statement holding; no A.6\n   flip, no cell's cv_r2 or pooled R2 and no 12-dataset mean changes sign (the AAPL four-dataset mean does), no d\n   trend's argmax moves); P4 (the study's Part D: no help on returns; F.2: +0.010 to +0.030 cv_r2 on volatility); J3\n   in part (feature subsets, Part D).\n2. **HIGH, to be measured by L4 or L5**: P7, P8, P11, P13 (C5's ablation ladder, rungs 4 to 7),",
+    "why": "re-wrap (section 5, J2) and L0R-A-10 coherence: E2's rungs of C5 are 4 to 7"
+   },
+   {
+    "id": "ED-P-9",
+    "old": "`cost_basis` column at 1.3e-6, on fold 1's); their worst columns are `total_shares` (50 cells), `cost_basis` (29), `week52_low`\n(6) and `week52_high` (4), up to 0.067 of a column's spread.",
+    "new": "`cost_basis` column at 1.3e-6, on fold 1's); their worst columns are `total_shares` (50 cells), `cost_basis` (29),\n`week52_low` (6) and `week52_high` (4), up to 0.067 of a column's spread.",
+    "why": "re-wrap (section 6, G1 paragraph)"
+   },
+   {
+    "id": "ED-P-10",
+    "old": "open question for S (section 4). E1's share is not L0's to decide: it is the factorial's MEMORY main effect\n(PR-6.6), with N8's recomputations reported beside it.",
+    "new": "open question for S (section 4). E1's share is not L0's to decide:\nit is the factorial's MEMORY main effect (PR-6.6), with N8's recomputations reported beside it.",
+    "why": "re-wrap (section 7)"
+   },
+   {
+    "id": "ED-P-11",
+    "old": "123 are highlighter swipes over printed text, 15 are stylus taps (the 4 out-of-scope taps over no text, 11 inside highlighted passages), and 3 are other marks (a scribble over a\ncitation and two short marks); no stroke is taller than 31.7 pt, and nothing was illegible. A reading is therefore the\nprinted text a group highlights,",
+    "new": "123 are highlighter swipes over printed text, 15 are stylus taps (the 4 out-of-scope taps over no text, 11 inside\nhighlighted passages), and 3 are other marks (a scribble over a citation and two short marks); no stroke is taller\nthan 31.7 pt, and nothing was illegible. A reading is therefore the printed text a group highlights,",
+    "why": "re-wrap (section 9)"
+   },
+   {
+    "id": "ED-P-12",
+    "old": "| L0R-A-10 | MINOR | P4, P11 and P14 cite the wrong PR-6.2 clause or rungs | APPLIED |",
+    "new": "| L0R-A-10 | MINOR | P4, P11 and P14 cite the wrong PR-6.2 clause or rungs | APPLIED; section 5's rung range likewise |",
+    "why": "the record names section 5's rung fix under L0R-A-10"
+   }
+  ]
+ },
+ "issues_polish": {
+  "applied_to": "the issue texts after the targets' fixes",
+  "fixes": [
+   {
+    "id": "ED-IP-1",
+    "old": "Consolidated by line L0-P on 2026-12-03 from seven drafts, and revised by the L0 result review the same day\n(section 13 of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md`). Nothing here has been posted: the orchestrator posts each\nentry. No entry mentions a GitHub user.",
+    "new": "Consolidated by line L0-P on 2026-12-03 from seven drafts, and revised by the L0 result review the same day\n(section 13 of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md`). Nothing\nhere has been posted: the orchestrator posts each entry. No entry mentions a GitHub user.",
+    "why": "re-wrap"
+   },
+   {
+    "id": "ED-IP-2",
+    "old": ">    current route's practical range is d <= 18 normwise (N4's roll-out is DEFECT from d 19; N3's step matrices pass to d 19), or, where a near-constant input's columns must stay within\n>    1e-6 of their spread, d <= 6 on every gap pattern N4 tested and d <= 12 on gaps without interior zeros (N4:\n>    the constant channel reaches 1.4e-6 at d 8 with interior zero gaps, 2.8e-7 without them; 8.1e-7 at d 12; 1.5e-3\n>    at d 16). Suggested: state the measured range, or refuse d >= 19 until #248 is fixed.",
+    "new": ">    current route's practical range is d <= 18 normwise (N4's roll-out is DEFECT from d 19; N3's step matrices pass\n>    to d 19), or, where a near-constant input's columns must stay within 1e-6 of their spread, d <= 6 on every gap\n>    pattern N4 tested and d <= 12 on gaps without interior zeros (N4: the constant channel reaches 1.4e-6 at d 8 with\n>    interior zero gaps, 2.8e-7 without them; 8.1e-7 at d 12; 1.5e-3 at d 16). Suggested: state the measured range, or\n>    refuse d >= 19 until #248 is fixed.",
+    "why": "re-wrap"
+   }
+  ]
+ },
+ "note_gates": {
+  "applied_to": "the note after its polish, once the gates had run",
+  "fixes": [
+   {
+    "id": "ED-G-1",
+    "old": "- **Gates.** See `editor_output_verification.json` for the results.",
+    "new": "- **Gates.**\n  - The ledger script, the one L0 script that changed, passes G-TMP, G-PATH, the CodeQL prescreen (0 predicted\n    alerts) and pre-commit, which changed nothing. It and the other three L0 scripts pass the module-level\n    loop-variable check (0 found).\n  - The note passes pre-commit. It is outside G-TMP's and G-PATH's scope, and holds no system-temp or\n    home-directory literal.\n  - The configuration excludes `reports/`, so the archived files were checked directly: every JSON file parses,\n    and none holds a system-temp or home-directory literal (the apply log's paths are repo-relative).\n  - `editor_output_verification.json` records the output checks, all matching: the 10 L0-N outputs\n    `checks_summary.md` lists, the regenerated files against `ledger.json`'s provenance, and the 37 annotation\n    renders against `annotations.json`.",
+    "why": "the gates' results, after they ran"
+   }
+  ]
+ },
+ "note_finalize_step": "section 4's two tables replaced by the regenerated ledger fragment; the header's sha256 of the ledger script, ledger.md, ledger.json, disposition.md and checks_summary.md replaced by the regenerated files'; the locator count 240 -> 244; section 13's placeholder replaced by the validation record"
+}
