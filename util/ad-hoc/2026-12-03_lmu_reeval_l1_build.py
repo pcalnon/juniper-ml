@@ -97,7 +97,7 @@ def map_effect(effect: dict[str, Any]) -> dict[str, Any]:
         out.update(mapped=True, r2=value, r2_check=value, kind="FITTED", assumption="out-of-sample R2 against the historical mean, as reported")
     elif metric in ("pearson_ic", "mean_cs_pearson_ic"):
         r2 = value**2
-        out.update(mapped=True, r2=r2, r2_check=_bisect(lambda x: math.sqrt(x), abs(value), 0.0, 1.0), kind="FITTED", assumption="rho^2" + ("; (mean IC)^2 is the R2 of the cross-sectionally demeaned target" if metric.startswith("mean_cs") else ""))
+        out.update(mapped=True, r2=r2, r2_check=_bisect(math.sqrt, abs(value), 0.0, 1.0), kind="FITTED", assumption="rho^2" + ("; (mean IC)^2 is the R2 of the cross-sectionally demeaned target" if metric.startswith("mean_cs") else ""))
     elif metric in ("rank_ic", "mean_cs_rank_ic"):
         rho = 2.0 * math.sin(math.pi * value / 6.0)
         rho_check = _bisect(lambda r: (6.0 / math.pi) * math.asin(r / 2.0), value, -1.0, 1.0)
