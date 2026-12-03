@@ -89,7 +89,7 @@ checkable offline.
   waived with `Allow-Symbol-Loss: method:<Base>.__reduce__` in the branch's **single** commit, proven
   `WAIVED` locally before push, and verified surviving the squash into main.
 - **Both §2.3 base-URL drift rows are closed and struck through in place.** All three clients now
-  normalise **and** validate, including two hardenings from a **confirmed Cursor Automation review
+  normalize **and** validate, including two hardenings from a **confirmed Cursor Automation review
   finding** (§5.1). The only sibling-drift row left is idempotency, blocked on `APD-ECO-001`.
 - **Post-merge main-verify verified green on all three client repos through the final merges** —
   data-client at `1acd7380` and `1af5be13`, cascor-client at `619012b6`, recurrence at `edd5673a`
@@ -111,13 +111,13 @@ Re-derived by the §1 script; severity split by the same method.
 | `juniper-rclient` (in the recurrence monorepo) | 3 | R1 M2 | `-002` per-call timeout is the most actionable single item left |
 | `juniper-cascor` | 2 | M2 | `-003` (response_model on 46 routes — large); `-005` is an **owner decision** (§3.1) |
 | `juniper-data-client` | 1 | E1 | `-008` — kw-only migration, verify call sites first |
-| `juniper-ml` | 1 | M1 | `-001`, primer-flagged as judgement |
+| `juniper-ml` | 1 | M1 | `-001`, primer-flagged as judgment |
 
 ### 3.1 Parked on Paul's decisions — do not action unilaterally
 
 - **`APD-CASCOR-005`** — the register's §3 assessment shows the *primer contradicts itself* (body
   endorses the `any()` short-circuit at line 1029; appendix Q26 at 9463 demands the full loop).
-  Closing it means deciding which behaviour is intended and unifying three copies. The row is `M`,
+  Closing it means deciding which behavior is intended and unifying three copies. The row is `M`,
   Low-confidence, and the register's §6 confidence note lists it among "should be triaged before
   being actioned".
 - **The juniper-data REST group** (`-026`–`-033`, `-008`, `-017`, `-022`) — outstanding since the
@@ -173,14 +173,14 @@ review, not noise** — this one was a confirmed finding (below); fix; push; rep
 `addPullRequestReviewThreadReply` (the payload field is `comment` — asking for `thread` errors);
 then `resolveReviewThread`.
 
-**The finding itself is a class to check in any URL normaliser:** a case-sensitive
+**The finding itself is a class to check in any URL normalizer:** a case-sensitive
 `startswith(("http://", "https://"))` re-prefixes `HTTPS://host` into `http://HTTPS://host` —
 `scheme='http'`, `netloc='HTTPS:'` — a silent TLS downgrade that sends `X-API-Key` over HTTP to
 hostname `https`. And a `netloc`-truthiness guard passes userinfo-only authorities
 (`http://user:secret@`) that `parsed.hostname` (None) rejects. The flaw originated in the
 **reference implementation** (recurrence-client) and was being copied outward with every port — the
 §2.3 drift class operating in reverse. Fixed in all three clients (`url.lower().startswith`, guard
-on `hostname`); `urlparse` canonicalises the scheme on rebuild.
+on `hostname`); `urlparse` canonicalizes the scheme on rebuild.
 
 ### 5.2 safe_merge exits 0 without merging — RECURRED TWICE MORE; also non-FF after its resyncs
 
@@ -249,9 +249,9 @@ comments — anchor the pattern with `$`, or rely on commit-first restore instea
 - **Scope re-derivation out-ran the register three times**: 1 anchored raise site → 9 (`-002`); six
   drifted headers → nine in four values, below the register's own corrected floor (`-005`); "no mypy
   config" → no config *and* no execution, monorepo-wide, three packages (`RCLIENT-003`).
-- **All nine strict-mypy findings funnelled through one `-> Any` function** (`_parse_json`); typing
+- **All nine strict-mypy findings funneled through one `-> Any` function** (`_parse_json`); typing
   the source (a validated JSON-object parse with a typed error) beat nine casts and improved runtime
-  behaviour (`AttributeError` → typed error on non-object bodies).
+  behavior (`AttributeError` → typed error on non-object bodies).
 - **Vacuous-pass discipline for a NEW lint gate has two arms**: a planted error must fail the exact
   invocation, and the hook's `files:` regex must be proven to match the intended files and nothing
   else — a mis-scoped hook succeeds silently forever.
@@ -260,7 +260,7 @@ comments — anchor the pattern with `$`, or rely on commit-first restore instea
   fixes.
 - **A sibling-alignment convention faithfully propagates its reference implementation's flaws** — the
   `__reduce__` false rationale rode cclient#123's port; the case-sensitive scheme check rode every
-  port of the recurrence normaliser. When fixing the reference, sweep the ports; when fixing a port,
+  port of the recurrence normalizer. When fixing the reference, sweep the ports; when fixing a port,
   sweep the reference.
 - **Fleet/bot review threads deserve adversarial evaluation, not dismissal** — the Cursor finding was
   real, severity-relevant (TLS downgrade), and arrived from outside the port-review loop that had

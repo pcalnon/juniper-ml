@@ -89,7 +89,7 @@ FIRST:
    --landing-date and --ml-propose-pr). It needs TWO LENSES, a fix-up, then the landing. The tests lens (brief
    tmp/flood4/session7/briefs/L1_ml_tests_r2_tests_lens.txt) died after its mutation run and before writing any
    findings: partial work in tmp/flood4r2-val/ml-tests-r2-tests-lens-s7/ (PROGRESS.txt; mutants/results.json: 56 mutants, 44 killed,
-   7 "test fails (sound)", 3 "PASSES", 2 "SURVIVED" -- the last five are NOT analysed). The claims lens (brief
+   7 "test fails (sound)", 3 "PASSES", 2 "SURVIVED" -- the last five are NOT analyzed). The claims lens (brief
    L2_ml_tests_r2_claims_lens.txt) was never launched. Before merging, read the macOS job's log lines the carrier's
    REPORT.txt lists in its section 5. Then close its 18 drafts from manifest.json's "carried" table.
 4. ml-docs: brief tmp/flood4/session7/briefs/I2_ml_docs_finish.txt, never launched; the dead builder's tree is
