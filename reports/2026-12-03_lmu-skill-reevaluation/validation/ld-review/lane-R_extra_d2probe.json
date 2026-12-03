@@ -1,0 +1,677 @@
+{
+ "provenance": {
+  "script": "tmp/reeval-ld-review/lane-R/scripts/lane_r_recompute.py",
+  "script_sha256": "08e1c5079294f655dbae00a8fba97fe7fab3e815196770ed7874e36e535b7456",
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+   "version": "v1.0"
+  },
+  "activate": {
+   "pinned_env": {
+    "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+    "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+    "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+    "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
+    "manifest_built_utc": "2026-12-03T13:14:52Z"
+   },
+   "activated_utc": "2026-12-03T18:19:02Z",
+   "pins_verified": {
+    "model": {
+     "distribution": "juniper-recurrence-model",
+     "version": "0.6.0",
+     "module_version": "0.6.0",
+     "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+     "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+     "pin_root": "tmp/reeval/pins/model",
+     "files_verified": 9,
+     "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py"
+    },
+    "app": {
+     "distribution": "juniper-recurrence",
+     "version": "0.8.1",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 23,
+     "identical_to_wheel": true,
+     "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+    },
+    "model_core": {
+     "distribution": "juniper-model-core",
+     "version": "0.3.2",
+     "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+     "files_verified": 18
+    },
+    "data_client": {
+     "distribution": "juniper-data-client",
+     "version": "0.6.0",
+     "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+     "files_verified": 5,
+     "validate_npz_contract": "juniper_data_client/contract.py"
+    },
+    "harness": {
+     "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+     "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+    }
+   },
+   "modules_loaded": {
+    "juniper_recurrence_model": [
+     "juniper_recurrence_model",
+     "juniper_recurrence_model._readout_mlp",
+     "juniper_recurrence_model._version",
+     "juniper_recurrence_model.data",
+     "juniper_recurrence_model.model",
+     "juniper_recurrence_model.readouts",
+     "juniper_recurrence_model.units",
+     "juniper_recurrence_model.units.lmu_varstep"
+    ],
+    "juniper_recurrence": [
+     "juniper_recurrence",
+     "juniper_recurrence._folds",
+     "juniper_recurrence._readout",
+     "juniper_recurrence._version",
+     "juniper_recurrence.schemas"
+    ],
+    "juniper_model_core": [
+     "juniper_model_core",
+     "juniper_model_core._metrics",
+     "juniper_model_core._version",
+     "juniper_model_core.crossval",
+     "juniper_model_core.crossval.executor",
+     "juniper_model_core.crossval.metrics",
+     "juniper_model_core.crossval.splits",
+     "juniper_model_core.events",
+     "juniper_model_core.interfaces",
+     "juniper_model_core.lifecycle",
+     "juniper_model_core.serialization",
+     "juniper_model_core.topology",
+     "juniper_model_core.validation"
+    ],
+    "juniper_data_client": [
+     "juniper_data_client",
+     "juniper_data_client.client",
+     "juniper_data_client.constants",
+     "juniper_data_client.contract",
+     "juniper_data_client.exceptions"
+    ]
+   },
+   "interpreter": {
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "python": "3.14.7",
+    "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+    "gil_enabled": true,
+    "flags": {
+     "isolated": 0,
+     "dont_write_bytecode": 1,
+     "ignore_environment": 0,
+     "no_user_site": 0
+    },
+    "sys_dont_write_bytecode": true
+   },
+   "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.17.1",
+    "scipy_imported": false,
+    "pyyaml": "6.0.3"
+   },
+   "blas": {
+    "requested_threads": "1",
+    "numpy_imported_before_activate": false,
+    "numpy_build": {
+     "blas": {
+      "name": "blas",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     },
+     "lapack": {
+      "name": "lapack",
+      "found": true,
+      "version": "3.9.0",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+      "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+      "openblas configuration": "unknown",
+      "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+     }
+    },
+    "runtime": [
+     {
+      "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+      "symbol_prefix": "openblas_",
+      "num_threads": 1,
+      "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+      "corename": "Zen",
+      "parallel": 1
+     }
+    ]
+   },
+   "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "GOTO_NUM_THREADS": null,
+    "PYTHONDONTWRITEBYTECODE": "1"
+   },
+   "host": {
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "logical_cpus": 16
+   },
+   "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+   }
+  },
+  "written_utc": "2026-12-03T18:19:03Z"
+ },
+ "dataset": "aapl_2017-2024_lb64",
+ "cfg": {
+  "readout": "linear",
+  "ridge": "gcv",
+  "d": 2,
+  "theta": null
+ },
+ "probe_fields_equal": {
+  "n_train": true,
+  "theta": true,
+  "ridge_selected": true,
+  "gcv_at_edge": true,
+  "null_model": true,
+  "eval_r2_returned_fit": true,
+  "eval_r2_intercept_only": true,
+  "max_abs_eval_z": true,
+  "max_z_column": true,
+  "train_std_of_that_column": true,
+  "train_std_raw_of_that_column": true,
+  "max_abs_pred_minus_train_mean": true
+ },
+ "asrun": [
+  {
+   "fold": 0,
+   "n_train": 189,
+   "theta": 91.0,
+   "ridge_selected": 495.353520895918,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -0.09813422570146724,
+   "eval_r2_intercept_only": -0.0001716973124759047,
+   "max_abs_eval_z": 71.1014848673503,
+   "max_z_column": {
+    "feature": "week52_low",
+    "legendre_order": 0
+   },
+   "train_std_of_that_column": 0.11683837051180261,
+   "train_std_raw_of_that_column": 0.11683837051180265,
+   "max_abs_pred_minus_train_mean": 0.01138303476306529,
+   "eval_window_ends": [
+    "2018-04-06",
+    "2019-04-08"
+   ],
+   "ruled_steps_in_eval_span": [],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 12.367041499237247,
+     "order": 1,
+     "window_end": "2019-02-26",
+     "window_first_row": "2018-11-21",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 12.367041499237247,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 7.215590586975324,
+     "order": 0,
+     "window_end": "2018-11-01",
+     "window_first_row": "2018-08-03",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 7.215590586975324,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 442,
+   "theta": 91.0,
+   "ridge_selected": 0.00013664483492953258,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -178.7695272812741,
+   "eval_r2_intercept_only": -0.0019538971266650496,
+   "max_abs_eval_z": 32.442551166364744,
+   "max_z_column": {
+    "feature": "days_since_week52_high",
+    "legendre_order": 0
+   },
+   "train_std_of_that_column": 5.782746210907414,
+   "train_std_raw_of_that_column": 5.782746210907417,
+   "max_abs_pred_minus_train_mean": 0.6960014920761789,
+   "eval_window_ends": [
+    "2019-04-09",
+    "2020-04-08"
+   ],
+   "ruled_steps_in_eval_span": [],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 5.133865112456316,
+     "order": 1,
+     "window_end": "2020-03-02",
+     "window_first_row": "2019-11-27",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 5.133865112456316,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 5.637117704439681,
+     "order": 0,
+     "window_end": "2020-02-26",
+     "window_first_row": "2019-11-22",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 5.637117704439681,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 695,
+   "theta": 91.0,
+   "ridge_selected": 0.10811807510766078,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -10096.50538616709,
+   "eval_r2_intercept_only": -0.005680686493576115,
+   "max_abs_eval_z": 85.72504147859969,
+   "max_z_column": {
+    "feature": "market_cap",
+    "legendre_order": 0
+   },
+   "train_std_of_that_column": 21107785954.77854,
+   "train_std_raw_of_that_column": 21107785954.77854,
+   "max_abs_pred_minus_train_mean": 4.0766984056365745,
+   "eval_window_ends": [
+    "2020-04-09",
+    "2021-04-12"
+   ],
+   "ruled_steps_in_eval_span": [
+    "2020-10-30"
+   ],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 75.11271234834614,
+     "order": 1,
+     "window_end": "2020-12-11",
+     "window_first_row": "2020-09-14",
+     "window_contains_ts_step": true,
+     "jump_positions": [
+      34
+     ],
+     "jump_dates": [
+      "2020-10-30"
+     ],
+     "max_abs_eval_z_windows_without_jump": 48.43811386213771,
+     "n_eval_windows_with_jump": 63
+    },
+    "market_cap": {
+     "max_abs_eval_z": 85.72504147859969,
+     "order": 0,
+     "window_end": "2021-02-24",
+     "window_first_row": "2020-11-20",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 85.72504147859969,
+     "n_eval_windows_with_jump": 63
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "n_train": 948,
+   "theta": 91.0,
+   "ridge_selected": 0.0015973122800602556,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -130.957250099614,
+   "eval_r2_intercept_only": -0.0010464107345209417,
+   "max_abs_eval_z": 12.164865616127852,
+   "max_z_column": {
+    "feature": "week52_low",
+    "legendre_order": 0
+   },
+   "train_std_of_that_column": 5.936292174552449,
+   "train_std_raw_of_that_column": 5.93629217455244,
+   "max_abs_pred_minus_train_mean": 0.38766753356065253,
+   "eval_window_ends": [
+    "2021-04-13",
+    "2022-04-11"
+   ],
+   "ruled_steps_in_eval_span": [],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 8.539972980353836,
+     "order": 0,
+     "window_end": "2021-04-19",
+     "window_first_row": "2021-01-15",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 8.539972980353836,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 10.881311835128104,
+     "order": 0,
+     "window_end": "2022-02-22",
+     "window_first_row": "2021-11-19",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 10.881311835128104,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "n_train": 1201,
+   "theta": 91.0,
+   "ridge_selected": 4.7639380104013405e-05,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -10.695373159193345,
+   "eval_r2_intercept_only": -0.003913591285185536,
+   "max_abs_eval_z": 4.628968297228119,
+   "max_z_column": {
+    "feature": "days_since_week52_low",
+    "legendre_order": 1
+   },
+   "train_std_of_that_column": 23.15683340271145,
+   "train_std_raw_of_that_column": 23.156833402711438,
+   "max_abs_pred_minus_train_mean": 0.12416603838054484,
+   "eval_window_ends": [
+    "2022-04-12",
+    "2023-04-14"
+   ],
+   "ruled_steps_in_eval_span": [],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 1.848480621808062,
+     "order": 0,
+     "window_end": "2022-04-18",
+     "window_first_row": "2022-01-14",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 1.848480621808062,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 2.4523431922778935,
+     "order": 0,
+     "window_end": "2022-04-18",
+     "window_first_row": "2022-01-14",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 2.4523431922778935,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  }
+ ],
+ "corrected": [
+  {
+   "fold": 0,
+   "n_train": 189,
+   "theta": 91.0,
+   "ridge_selected": 495.353520895918,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -0.09813422570146724,
+   "eval_r2_intercept_only": -0.0001716973124759047,
+   "max_abs_eval_z": 71.1014848673503,
+   "max_z_column": {
+    "feature": "week52_low",
+    "legendre_order": 0
+   },
+   "train_std_of_that_column": 0.11683837051180261,
+   "train_std_raw_of_that_column": 0.11683837051180265,
+   "max_abs_pred_minus_train_mean": 0.01138303476306529,
+   "eval_window_ends": [
+    "2018-04-06",
+    "2019-04-08"
+   ],
+   "ruled_steps_in_eval_span": [],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 12.367041499237247,
+     "order": 1,
+     "window_end": "2019-02-26",
+     "window_first_row": "2018-11-21",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 12.367041499237247,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 7.215590586975324,
+     "order": 0,
+     "window_end": "2018-11-01",
+     "window_first_row": "2018-08-03",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 7.215590586975324,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "n_train": 442,
+   "theta": 91.0,
+   "ridge_selected": 0.00013664483492953258,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -178.7695272812741,
+   "eval_r2_intercept_only": -0.0019538971266650496,
+   "max_abs_eval_z": 32.442551166364744,
+   "max_z_column": {
+    "feature": "days_since_week52_high",
+    "legendre_order": 0
+   },
+   "train_std_of_that_column": 5.782746210907414,
+   "train_std_raw_of_that_column": 5.782746210907417,
+   "max_abs_pred_minus_train_mean": 0.6960014920761789,
+   "eval_window_ends": [
+    "2019-04-09",
+    "2020-04-08"
+   ],
+   "ruled_steps_in_eval_span": [],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 5.133865112456316,
+     "order": 1,
+     "window_end": "2020-03-02",
+     "window_first_row": "2019-11-27",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 5.133865112456316,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 5.637117704439681,
+     "order": 0,
+     "window_end": "2020-02-26",
+     "window_first_row": "2019-11-22",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 5.637117704439681,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "n_train": 695,
+   "theta": 91.0,
+   "ridge_selected": 0.10811807510766078,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -1.305263691562761,
+   "eval_r2_intercept_only": -0.005680686493576115,
+   "max_abs_eval_z": 14.444709690196344,
+   "max_z_column": {
+    "feature": "market_cap",
+    "legendre_order": 0
+   },
+   "train_std_of_that_column": 84431143819.11417,
+   "train_std_raw_of_that_column": 84431143819.11417,
+   "max_abs_pred_minus_train_mean": 0.05094153350943888,
+   "eval_window_ends": [
+    "2020-04-09",
+    "2021-04-12"
+   ],
+   "ruled_steps_in_eval_span": [
+    "2020-10-30"
+   ],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 3.5380080264879994,
+     "order": 1,
+     "window_end": "2021-03-01",
+     "window_first_row": "2020-11-25",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 3.5380080264879994,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 14.444709690196344,
+     "order": 0,
+     "window_end": "2021-02-24",
+     "window_first_row": "2020-11-20",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 14.444709690196344,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "n_train": 948,
+   "theta": 91.0,
+   "ridge_selected": 0.053556669177069076,
+   "gcv_at_edge": false,
+   "null_model": false,
+   "eval_r2_returned_fit": -7.332906378531385,
+   "eval_r2_intercept_only": -0.0010464107345209417,
+   "max_abs_eval_z": 12.164865616127852,
+   "max_z_column": {
+    "feature": "week52_low",
+    "legendre_order": 0
+   },
+   "train_std_of_that_column": 5.936292174552449,
+   "train_std_raw_of_that_column": 5.93629217455244,
+   "max_abs_pred_minus_train_mean": 0.07763684991229657,
+   "eval_window_ends": [
+    "2021-04-13",
+    "2022-04-11"
+   ],
+   "ruled_steps_in_eval_span": [],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 2.5625563338659707,
+     "order": 1,
+     "window_end": "2022-02-22",
+     "window_first_row": "2021-11-19",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 2.5625563338659707,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 5.1270137758793535,
+     "order": 0,
+     "window_end": "2022-02-22",
+     "window_first_row": "2021-11-19",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 5.1270137758793535,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "n_train": 1201,
+   "theta": 91.0,
+   "ridge_selected": 0.01314147362611758,
+   "gcv_at_edge": false,
+   "null_model": true,
+   "eval_r2_returned_fit": -1.3740402856320886,
+   "eval_r2_intercept_only": -0.003913591285185536,
+   "max_abs_eval_z": 4.628968297228119,
+   "max_z_column": {
+    "feature": "days_since_week52_low",
+    "legendre_order": 1
+   },
+   "train_std_of_that_column": 23.15683340271145,
+   "train_std_raw_of_that_column": 23.156833402711438,
+   "max_abs_pred_minus_train_mean": 0.04091966176377964,
+   "eval_window_ends": [
+    "2022-04-12",
+    "2023-04-14"
+   ],
+   "ruled_steps_in_eval_span": [],
+   "by_feature": {
+    "total_shares": {
+     "max_abs_eval_z": 2.5123965252153635,
+     "order": 1,
+     "window_end": "2023-02-27",
+     "window_first_row": "2022-11-23",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 2.5123965252153635,
+     "n_eval_windows_with_jump": 0
+    },
+    "market_cap": {
+     "max_abs_eval_z": 2.455155572471188,
+     "order": 0,
+     "window_end": "2022-04-18",
+     "window_first_row": "2022-01-14",
+     "window_contains_ts_step": false,
+     "jump_positions": [],
+     "jump_dates": [],
+     "max_abs_eval_z_windows_without_jump": 2.455155572471188,
+     "n_eval_windows_with_jump": 0
+    }
+   }
+  }
+ ]
+}

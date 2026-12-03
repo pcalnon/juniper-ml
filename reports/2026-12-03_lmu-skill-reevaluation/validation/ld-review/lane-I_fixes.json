@@ -1,0 +1,68 @@
+[
+ {
+  "id": "LDR-I-1",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py",
+  "old": "    return cmd_run(record, args.only)",
+  "new": "    if args.only:\n        # A partial run would replace the committed 44-dataset outputs and regenerate their sidecars (result review LDR-I-1).\n        raise SystemExit(\"--only writes a partial result set into the committed evidence directory (common.OUT_DIR); run it from a copy whose OUT_DIR points elsewhere\")\n    return cmd_run(record, args.only)"
+ },
+ {
+  "id": "LDR-I-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "is in `tmp/reeval/ld/LD_LOG.md`.",
+  "new": "is in `tmp/reeval/ld/LD_LOG.md`. Every LD script writes into this directory and regenerates each sidecar with its file, so a partial or seeded re-run replaces the evidence without any sidecar failing; it happened once during the result review (2026-12-03T18:16:23Z, a one-dataset seeded run, restored by 18:19:45Z). Verify every prefix above immediately before landing."
+ },
+ {
+  "id": "LDR-I-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "Zero placeholder counts (below 100,000) and zero stale runs over 130 sessions | `ld/ld2.json` |",
+  "new": "No positive count below 100,000 (the zero rows are D-2), and no report date carried over more than 130 sessions (D4). Read instead as one repeated value, NVDA's count is flat over 145 sessions (2021-08-20 to 2022-03-17, megacap5 2017-2024 and 2019-2026) and over 212 (2023-02-24 to 2023-12-27; 248, to 2024-02-20, in 2019-2026), but every filing inside those runs (2021-11-22; 2023-05-26, 2023-08-28 and 2023-11-21) was applied and re-reports the identical cover-page count, which NVDA rounds to 10 million shares: refreshed, not stale (listed) | `ld/ld2.json` |"
+ },
+ {
+  "id": "LDR-I-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "datasets: no share count was filed before 2016-02-11.",
+  "new": "datasets: the archived SEC series for Alphabet (CIK 1652044, `us-gaap:CommonStockSharesOutstanding`) holds no filing before 2016-02-11."
+ },
+ {
+  "id": "LDR-I-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "true `days_since_report` there is undefined.",
+  "new": "archive cannot give a `days_since_report` there."
+ },
+ {
+  "id": "LDR-I-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "Zero unruled steps | `ld/ld1.json` |",
+  "new": "Zero unruled steps: D3 assigns GOOGL's 0-to-positive change of 2016-02-11 (6 datasets x 2 columns), which PR-4.2's factor rule alone would list as an unruled step, to LD2's D-2 | `ld/ld1.json` |"
+ },
+ {
+  "id": "LDR-I-6",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "and no dividend recorded without that difference.",
+  "new": "and no dividend recorded without that difference from each file's second session on (a first session has no return: CSCO's and JPM's 2015-01-02 dividends, 8 pair-weighted rows, are present but cannot be confirmed this way)."
+ },
+ {
+  "id": "LDR-I-7",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "D5's derived bound is 4.37e-6 (decimal reading; 2.60e-7 as float32), at most 5e-6, so LD4 ran.",
+  "new": "D5's derived bound is 4.37e-6 (decimal reading; 2.60e-7 as float32), at most 5e-6, so LD4 ran. The two readings bracket the precision rather than derive it: the archive's own largest non-dividend difference (1.005e-6) exceeds the float32 bound, and NVDA 2015's closes (p_min) lie on a 1e-5 grid (cents / 40), so the decimal reading's 1e-6 comes from other files; the observed maximum is a fifth of 5e-6."
+ },
+ {
+  "id": "LDR-I-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "differ by at most 1.005e-6 off the 3,865 ex-dividend rows, so 0 rows fail.",
+  "new": "differ by at most 1.005e-6 off the 3,865 ex-dividend rows, so 0 rows fail; over every session pair a dataset uses, target row or not, the maximum is the same 1.005e-6."
+ },
+ {
+  "id": "LDR-I-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "(every file there carries its sha256 sidecar)",
+  "new": "(every JSON file there carries its sha256 sidecar; the 44 metas are hashed in `metas_manifest.json`, and `checks_summary.md` in `checks_outputs.json`)"
+ },
+ {
+  "id": "LDR-I-9",
+  "file": "tmp/reeval/ld/issue_562_comment.md",
+  "old": "file with its sha256 sidecar: `reports/2026-12-03_lmu-skill-reevaluation/ld/`.",
+  "new": "JSON file with its sha256 sidecar (the metas and the summary table are hashed in manifests there): `reports/2026-12-03_lmu-skill-reevaluation/ld/`."
+ }
+]

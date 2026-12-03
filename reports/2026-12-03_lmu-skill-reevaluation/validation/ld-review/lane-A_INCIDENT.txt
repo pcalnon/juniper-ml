@@ -1,0 +1,31 @@
+LDR-A incident record (2026-12-03, UTC from the host clock, local CST = UTC-6)
+
+What happened
+- 18:16:23Z: this lane's a2_seed.py (first version) meant to run line LD's path A (cmd_run of
+  util/ad-hoc/2026-12-03_lmu_reeval_ld_checks.py) on a seeded COPY of sector5_2015-2022_lb32 in this lane's directory.
+  It patched OUT_DIR and archive() on a separately loaded copy of the ld_common module, not on the module object the
+  checks script loads for itself, so cmd_run read the real archive and WROTE a one-dataset run (sector5_2015-2022_lb32,
+  unmodified data) over 12 of the line's files in reports/2026-12-03_lmu-skill-reevaluation/ld/: ld1.json .. ld7.json,
+  panels.json, defects.json, checks_summary.json, checks_outputs.json (each with its .sha256 sidecar) and
+  checks_summary.md. No other file was touched (metas_manifest.json, the calendar, rebuild_and_compare.json,
+  recompute*.json, rulings_and_corrections.json, metas/ kept their sha256 and mtimes). The overwritten state is kept
+  in incident_overwritten/ here.
+
+Repair (byte for byte)
+- a0_restore.py re-ran the line's unchanged path A on the real archive INTO THIS LANE (restore/), patching the module
+  object path A writes through, with the original activation time (2026-12-03T17:36:40Z, read from the original
+  checks_summary.json before the overwrite) and written_utc 2026-12-03T17:36:51Z.
+- Every regenerated file equals the original: ld1.json c9ac9446f214... and defects.json 381244e8daf6... equal the full
+  sha256s recorded in rulings_and_corrections.json's provenance; the other ten equal the prefixes in the audit note's
+  Part 9 (989eda4d 5670157c 76d91520 7d7e32e1 88a4cb69 e2075039 cf9df3fa 0dc1eb44 eeed50c2 99bb838e), and
+  checks_outputs.json's list of full digests equals every restored file. Sizes equal the listing taken at the start
+  of this review.
+- The 12 files and 11 sidecars were copied back, and their mtimes reset to the values recorded at the start of this
+  review (to the nanosecond for the 11 JSON files; the sidecars and checks_summary.md within about 1 ms, since
+  only the minute had been recorded for them).
+- After the repair: every .sha256 sidecar in ld/ verifies, and every Part 9 prefix of the audit note verifies.
+
+Consequence for the review
+- None for the line's evidence: the restored bytes are the originals. The line's freeze timeline (LD_LOG.md, the
+  outputs' written_utc) is unaffected; only the mtimes were briefly wrong and are restored.
+- The orchestrator should know that reports/.../ld/ was rewritten twice between about 18:16Z and 18:25Z.
