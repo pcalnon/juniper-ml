@@ -1,0 +1,472 @@
+LANE F2 -- fidelity, damage and facts of the v0.1 -> v0.2 rewrite
+Second-look review of the Phase-1 pre-registration (2026-12-03 UTC), blind to lane S
+=====================================================================================
+
+DOCUMENTS (every reference below names one of these)
+  V2      = tmp/reeval-prereg-r2/prereg_v0_2_frozen.md (774 lines, sha256 53afc9c137a03bb9...; byte-equal to the working
+            copy reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md and to the sha256 the record closes on)
+  V1      = reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v0_1.md (424 lines, sha256 bf3d7d41...)
+  RECORD  = reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_round1_record.md
+  R1DIR   = reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-r1/ (lane-PS/PF/PT findings and fixes,
+            DECISIONS.txt, editor_fixes.json; every copy sha256-equal to its tmp/reeval-prereg-r1/ original)
+  PLAN    = notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (v0.5)
+  HANDOFF = prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-skill-reevaluation-design-landed-phase1-preregistration-next.md
+  STUDY   = notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md
+  MANIFEST= reports/2026-12-01_lmu-equities-skill-study/binaries_manifest.json (member names only)
+
+METHOD (scripts and outputs in this directory; every Python run PYTHONDONTWRITEBYTECODE=1 JuniperCascor1 python -B)
+- f2_checks.py -> f2_checks_out.txt: re-applied the lanes' 146 entries to V1 in the order PF, PS, PT with the apply
+  script's semantics (APPLIED 102, NOT-FOUND 42 = PS 27 + PT 15, OVERLAP 2 = PS-15#2, PS-17#1; 640 lines, sha256
+  feb9f40f52e447e3..., equal to tmp/reeval-prereg-r1/dryrun_v0_2.md), then R1DIR/editor_fixes.json's 34 edits to that
+  dry run: APPLIED 34, output byte-equal to V2. The record's mechanics reproduce exactly.
+- f2_diffs.py -> f2_diffs_out.txt: for each lane entry, the words of its "new" text that V2 lacks (word-level).
+- f2_struct.py -> f2_struct_out.txt: table column counts, rule labels and references, unqualified Part references, and
+  the illustrative arithmetic (SESOI table, crossing, borrow fee, Bartlett shares, eval dates and blocks, LD1 factors).
+- v01_clauses_missing.txt: every V1 clause absent from V2, each read against the fix that removed it (no unintended
+  loss found).
+- f2_build_fixes.py -> fixes.json (19 entries) and record_fixes.json (7 entries): every "old" occurs exactly once, no
+  two overlap, and util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict applies all (APPLIED=19 and APPLIED=7,
+  OVERLAP=0); preview_*.md / strictcheck_*.md are the patched files, for reading only.
+- Read, beside the documents: the study's probes gcv_abstention_aapl2017lb64_{d2_thetaauto,d16_theta21}.json,
+  validation/corrections_check_round1.txt (K26), MANIFEST's member list, the installed juniper-recurrence 0.8.1
+  _folds.py (lines 70-110), and the installed juniper-data 0.17.1 generator.py (sha256 prefix 945913fd, lines 918-937
+  and 1001-1005, every line holding '@' filtered out); R1DIR/lane-PS_ps_checks.py section D (its 0.13-0.46 re-derived);
+  tmp/reeval-prereg-r1/dryrun_report.txt; a grep of tmp/reeval-prereg-r1/editor/build_record.py (no per-entry split
+  there). Existence only: tmp/reeval/RUNNING_LOG.md, s04_power.json,
+  infra/pins_manifest.json, util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py.
+- Not opened: tmp/reeval/ld/, tmp/reeval/l*/, reports/2026-12-03_lmu-skill-reevaluation/l*/, tmp/reeval/archive/ or
+  any dataset. No git write; no stack, suite, reaper or KILL_WORKERS; nothing written outside lane-F/. The harness
+  refused one compound command naming git before it ran (it was re-run without git). util/ad-hoc/__pycache__ holds a
+  harness .pyc dated 2026-12-02 22:52 local, older than this round and not written by this lane.
+
+=====================================================================================================================
+PART A -- CORRECTION FIDELITY: the 86 round-1 findings against V2
+=====================================================================================================================
+Assessment: CORRECT = V2 does what RECORD says and the fix removes the finding's defect; DEFECTIVE = the fix is in
+V2 but is formally overridden, incomplete, or introduced a new defect (the F2 finding named); MISSING = RECORD claims
+a change V2 lacks. "note" = a smaller F2 finding touches the fix without making it defective.
+
+| Id | Sev | RECORD verdict | F2 | Why (F2 finding) |
+| --- | --- | --- | --- | --- |
+| PS-1 | BLOCKER | APPLIED (D2) | CORRECT | (c/(2 m_h))^2, table, crossing h 1.668 and rationale re-derived |
+| PS-2 | BLOCKER | APPLIED (D4) | CORRECT | theta+ in PR-3.1, PR-3.3, PR-7.3, PR-7.4 |
+| PS-3 | BLOCKER | APPLIED | DEFECTIVE | rule right; the editor's new example omits that row (a)'s 9 of 12 is on the abs(y) volatility target (F2-9) |
+| PS-4 | BLOCKER | APPLIED (D5) | CORRECT | anomaly cells out of every main effect; theta+ |
+| PS-5 | BLOCKER | APPLIED (D7) | DEFECTIVE | U3's T1.2-free margin and floor are an unlisted departure, so PR-0.6 hands U3 back to T1.2; PR-2.4 contradicts F_U3 (F2-1) |
+| PS-6 | BLOCKER | APPLIED (D3) | CORRECT | factors re-derived: shares 0.05%-0.74%, raw market_cap 5.5%-10.5%, moves -5.6/+5.1/+10.4/+7.7% |
+| PS-7 | MAJOR | APPLIED | CORRECT | |
+| PS-8 | MAJOR | APPLIED | CORRECT | note: E4's two-lag protocol is unlisted (F2-3) |
+| PS-9 | MAJOR | APPLIED | CORRECT | 0.73 (= 2/e) and 0.13-0.46 re-derived; note: calibration block still free (F2-10) |
+| PS-10 | MAJOR | APPLIED | CORRECT | Bartlett 0.6825 (h 21), 0.6720 (h 63) re-derived; note: 1,080 unlabelled (F2-12) |
+| PS-11 | MAJOR | APPLIED | CORRECT | |
+| PS-12 | MAJOR | APPLIED | CORRECT | |
+| PS-13 | MAJOR | APPLIED | CORRECT | |
+| PS-14 | MAJOR | APPLIED | DEFECTIVE | "one Delta" while E1 (and E3) can be credited with two factors (F2-17) |
+| PS-15 | MAJOR | APPLIED | CORRECT | |
+| PS-16 | MAJOR | APPLIED | DEFECTIVE | placebo contrast departs from the plan's Part 11 and E0 row, unlisted (F2-2) |
+| PS-17 | MAJOR | MERGED (O-1) | CORRECT | note: lag 30 not decisive is unlisted (F2-3) |
+| PS-18 | MAJOR | APPLIED | DEFECTIVE | narrows the plan's N8 rule, unlisted (F2-2) |
+| PS-19 | MAJOR | APPLIED | CORRECT | note: 2021-12-29 uncited (F2-15) |
+| PS-20 | MAJOR | APPLIED | CORRECT | 0.5261 -> R2 0.0067 = 15.4 x 0.00044 re-derived |
+| PS-21 | MAJOR | APPLIED | CORRECT | |
+| PS-22 | MAJOR | APPLIED | DEFECTIVE | margin, replication and equivalence depart from the E5 row beyond (9), unlisted (F2-2) |
+| PS-23 | MAJOR | MERGED | CORRECT | |
+| PS-24 | MINOR | APPLIED | CORRECT | |
+| PS-25 | MINOR | MERGED | CORRECT | |
+| PS-26 | MINOR | MERGED | CORRECT | |
+| PS-27 | MINOR | APPLIED | CORRECT | 6.25 to 12.50 bp and 0.000019 re-derived |
+| PS-28 | MINOR | APPLIED | CORRECT | |
+| PS-29 | MINOR | MERGED | CORRECT | note: max(look-back, h) is unlisted against T3.5 (F2-3) |
+| PS-30 | MINOR | MERGED | CORRECT | |
+| PS-31 | MINOR | APPLIED | CORRECT | |
+| PS-32 | MINOR | APPLIED | CORRECT | |
+| PS-33 | MINOR | MERGED | CORRECT | |
+| PS-34 | MINOR | APPLIED | CORRECT | note: F2-17 |
+| PS-35 | MINOR | APPLIED | CORRECT | |
+| PF-1 | BLOCKER | APPLIED (D6) | DEFECTIVE | PR-3.8 ratifies E3's share row as written while PR-3.1/PR-7.5 decide E3's share by the factorial; E4's and E6's share rows named by nothing (F2-6) |
+| PF-2 | MAJOR | MERGED | CORRECT | |
+| PF-3 | MAJOR | APPLIED | CORRECT | |
+| PF-4 | MAJOR | APPLIED | CORRECT | |
+| PF-5 | MAJOR | MERGED | CORRECT | |
+| PF-6 | MAJOR | APPLIED | DEFECTIVE | its new SUPPORTED branches (L4, L5) overlap "present, low relevance" (F2-8) |
+| PF-7 | MAJOR | MERGED | CORRECT | branch kept; oracle bound listed as (9) |
+| PF-8 | MAJOR | SUPERSEDED | CORRECT | its E5 m_h clause kept |
+| PF-9 | MAJOR | APPLIED | CORRECT | Q6 quotations verbatim |
+| PF-10 | MAJOR | APPLIED | CORRECT | |
+| PF-11 | MAJOR | APPLIED in part | CORRECT | |
+| PF-12 | MAJOR | MERGED | CORRECT | |
+| PF-13 | MAJOR | APPLIED in part | CORRECT | |
+| PF-14 | MAJOR | SUPERSEDED | CORRECT | |
+| PF-15 | MAJOR | APPLIED | DEFECTIVE | "which dataset" still open; the lowest floor may be a configuration L5 adds (F2-7) |
+| PF-16 | MAJOR | APPLIED | CORRECT | |
+| PF-17 | MAJOR | APPLIED | CORRECT | |
+| PF-18 | MAJOR | APPLIED | DEFECTIVE | PR-0.7 omits at least eight departures; PR-0.6 is silent on PR-0.1(a)'s unnamed rules (F2-1 to F2-3, F2-16) |
+| PF-19 | MAJOR | MERGED | CORRECT | |
+| PF-20 | MINOR | APPLIED | DEFECTIVE | the plan's Part 10 "SESOI of its own kind" left unmapped, and PR-3.8 ratifies it as written (F2-4) |
+| PF-21 | MINOR | APPLIED | CORRECT | |
+| PF-22 | MINOR | APPLIED | CORRECT | both paths exist |
+| PF-23 | MINOR | APPLIED | CORRECT | |
+| PF-24 | MINOR | APPLIED | CORRECT | note: no rule if the deferred derivation exceeds 5e-6 (F2-11) |
+| PF-25 | MINOR | APPLIED | CORRECT | probe max eval z 823.2 (fold 2, total_shares) re-read; -10.8 per STUDY C.3 |
+| PF-26 | MINOR | APPLIED | CORRECT | F.2 quotations verbatim |
+| PF-27 | MINOR | APPLIED | CORRECT | note: PR-0.1(e)'s "Part 11's factorial" (F2-14) |
+| PF-28 | MINOR | APPLIED | CORRECT | build_folds lines 83-86 and 95-102 re-read; note F2-3 |
+| PF-29 | MINOR | APPLIED | CORRECT | |
+| PF-30 | MINOR | APPLIED | CORRECT | Delta(S^2) = 2 gamma Delta(CER) re-derived |
+| PF-31 | MINOR | APPLIED | CORRECT | |
+| PF-32 | MINOR | APPLIED | CORRECT | |
+| PF-33 | NIT | APPLIED | CORRECT | |
+| PF-34 | NIT | SUPERSEDED | CORRECT | 1,265 / 1,295 eval dates and 19 blocks at h 63 re-derived |
+| PT-1 | MAJOR | SUPERSEDED | CORRECT | |
+| PT-2 | MINOR | SUPERSEDED | CORRECT | |
+| PT-3 | MINOR | APPLIED | CORRECT | note: its pool sizes are an archive reading (F2-5) |
+| PT-4 | MAJOR | APPLIED (D8) | CORRECT | |
+| PT-5 | MAJOR | MERGED | CORRECT | |
+| PT-6 | MINOR | APPLIED | DEFECTIVE | 1e-5 was set on an archive reading that V2 does not disclose (F2-5) |
+| PT-7 | MINOR | APPLIED | CORRECT | generator.py lines 922 and 934 to 936 re-read |
+| PT-8 | MINOR | MERGED | CORRECT | |
+| PT-9 | NIT | APPLIED | CORRECT | probe 71.1, 32.4, 12.2 and 85.7 (market_cap, fold 2) re-read |
+| PT-10 | MINOR | MERGED | CORRECT | |
+| PT-11 | NIT | APPLIED | CORRECT | K26 -2.201 and -2.558 re-read |
+| PT-12 | MAJOR | SUPERSEDED | CORRECT | D's -31,642 / -113,106 / -295,856 re-read |
+| PT-13 | NIT | APPLIED | CORRECT | |
+| PT-14 | NIT | APPLIED | CORRECT | |
+| PT-15 | NIT | MERGED | CORRECT | |
+| PT-16 | NIT | APPLIED (O-7) | CORRECT | note: U3's margin sits at the boundary (F2-1) |
+| PT-17 | NIT | MERGED | CORRECT | |
+
+FIDELITY COUNTS: 86 findings -- CORRECT 74, DEFECTIVE 12, MISSING 0.
+  By lane: PS 29 / 6 / 0; PF 29 / 5 / 0; PT 16 / 1 / 0. By severity of the round-1 finding, DEFECTIVE: 3 BLOCKER
+  (PS-3, PS-5, PF-1), 7 MAJOR (PS-14, PS-16, PS-18, PS-22, PF-6, PF-15, PF-18), 2 MINOR (PF-20, PT-6). Every record
+  claim of a change is present in V2: no MISSING.
+
+=====================================================================================================================
+PART B -- FINDINGS (BLOCKER 1, MAJOR 4, MINOR 10, NIT 6; F2-18 to F2-21 are on RECORD, the rest on V2)
+=====================================================================================================================
+
+F2-1
+SEVERITY: BLOCKER
+LOCATION: PR-0.7 (V2 l.62-80) with PR-0.6 (l.59-61); PR-2.1 U3 bullet (l.299-307); PR-2.4 second bullet (l.356-360);
+          PR-3.3 REFUTED (l.425-427)
+DEFECT: U3's share rule (D7, PS-5) departs from the plan and PR-0.7 does not list it, so under V2's own PR-0.6 ("An
+  unlisted difference is an error: the plan governs until this file is corrected") the plan's rule governs U3 shares.
+  - The plan's Part 1.2 reads every share "against the fitted model's detection floor, T1.2", the "floor" being "T1.2's
+    R2 at 80% power, as "floor" means throughout", with a margin "below the change T1.2 measures ... not below the
+    SESOI itself".
+  - V2 takes m_U3 = delta_3 q (the SESOI in Part 3's units, so the margin is AT the SESOI) and F_U3 from the joint
+    bootstrap's standard error, not from T1.2 (PR-2.1).
+  - T1.2 has no volatility arm, so with the plan governing, U3's floor is unmeasured and every U3 share is SUPPORTED
+    or NOT MEASURABLE: exactly PS-5's BLOCKER ("REFUTED and INCONCLUSIVE are then unreachable on the one target where
+    the study has signal").
+  - V2 also contradicts itself: PR-2.4 says "F is T1.2's 80%-power level under the decision rule it is read for, never
+    another: ... for Part 3's REFUTED, that use case's own test", with no exception for U3, while PR-2.1 and PR-3.2 make
+    F_U3 a bootstrap quantity.
+EVIDENCE: PLAN l.51-53 (Part 1.2: "judged against the fitted model's detection floor, T1.2", "as "floor" means
+  throughout", "not below the SESOI itself"); V2 PR-0.6, PR-0.7 (1) to (9), PR-2.1 (l.299-307), PR-2.4 (l.356-360),
+  PR-3.2 ("For U3, m_U3 and F_U3 are PR-2.1's"); RECORD O-10, D7.
+FIX: fixes.json F2-1 #1 appends to PR-0.7 the departures F2-1 to F2-3 name ((10) is U3's; the entry also extends (9)
+  and adds (11) to (16), one entry because all append at the same place); F2-1 #2 adds "(for U3, F is PR-2.1's F_U3:
+  PR-0.7 (10))" to PR-2.4.
+
+F2-2
+SEVERITY: MAJOR
+LOCATION: PR-0.7; PR-7.1 and PR-4.7 (placebo arm); PR-6.5 (a) and (b); PR-5.5
+DEFECT: Three more round-1 MAJOR fixes depart from the plan's text and are unlisted, so PR-0.6 reverts each to the
+  defect it fixed:
+  - PS-16's placebo arm: where a column is dropped, "DATA's contrast is the ruled arm's minus the placebo arm's".
+    The plan's Part 11 crosses DATA as a two-level factor ("data corrected or not ... each share is the cause's main
+    effect"), and its E0 row reads "correcting or dropping the defect". Reverted, DATA again credits E6's and E3's
+    effects to E0.
+  - PS-18's N8 rule: a single dataset's A.6 flip, and a sign change between consecutive d, count only with (c)'s margin
+    (and a stated direction). The plan's N8 row lists the rule as "(an A.6 outcome flips; a d trend's sign or argmax
+    moves; ...)". Reverted, N8 again fires on noise and grades a numerics defect HIGH by chance.
+  - PS-22's E5 share: supported by equivalence (every upper bound below its m_u), refuted only by a beat of at least
+    m_u, replicated. The plan's E5 row reads "do not beat the train mean / they do"; a significant beat smaller than
+    m_u refutes there and supports here. PR-0.7 (9) lists only the oracle-bound floor.
+EVIDENCE: PLAN l.58 (E0 row), l.63 (E5 row), l.421 (N8 row), l.779 (Part 11); V2 PR-7.1 (l.689-692), PR-6.5 (l.656-678),
+  PR-5.5 (l.588-599), PR-0.7 (9).
+FIX: carried by fixes.json F2-1 #1: (9) extended, (11) placebo, (12) N8.
+
+F2-3
+SEVERITY: MINOR
+LOCATION: PR-0.7; PR-2.4 E4 floor (l.356-357); PR-3.9; PR-1.2e; PR-3.4 / PR-4.6 / PR-7.4; PR-3.2 (l.405-406)
+DEFECT: Smaller unlisted departures, each reverted by PR-0.6 as written:
+  - E4's floor is read under A.6 "as PR-3.9 computes it" (the harness's lag and lag 15); the plan's E4 row reads it
+    "through the actual protocol" (the study ran the harness's lag only), and lag 30 is computed but decides nothing
+    where the plan's Part 10 puts the verdict "at the most conservative" of several lags (O-1 chose this; PR-0.7 does
+    not say so).
+  - Folds are embargoed by max(look-back, h); the plan's T3.5 says "folds embargoed by the horizon" (for h below the
+    look-back the plan's text is PT-10's shortened embargo).
+  - E0's share is also judged for U3 on the factorial's volatility rows (PR-3.4, PR-4.6, PR-7.4); the plan's E0 row
+    reads E0's share "on the return target".
+  - Not a departure but a misalignment: PR-3.2 takes F for E3 "on LD's ruled columns for a corrected level" only, so
+    an INPUT contrast averaged over DATA's as-minted level reads the as-run floor for E3, which the plan's Part 10
+    forbids ("once on the columns the study ran ... read for E4 and E6 as the study ran, never for E3 ... and once on
+    LD's ruled columns, the only run E3's share is read from").
+EVIDENCE: PLAN l.62 (E4 row), l.710 (Part 10's lag rule), l.746 (T3.5), l.58 (E0 row), l.749 (pooled design);
+  RECORD O-1.
+FIX: fixes.json F2-1 #1 items (13), (14), (16); fixes.json F2-3 aligns PR-3.2 with the plan's Part 10.
+
+F2-4
+SEVERITY: MAJOR
+LOCATION: PR-3.8, fourth bullet (l.463-464: "each pooled-design floor compared with the SESOI of its own kind");
+          PR-0.7 (3)
+DEFECT: A term used two ways. PR-3.8 ratifies "as written" the plan's Part 10 sentence "Each floor is compared with the
+  SESOI of its own kind (cross-sectional or market-wide; Part 1.2)", written when the SESOI was the literature value
+  per kind.
+  In V2 a SESOI has no kind (SESOI_u,h, per use case: PR-2.1) and the per-kind value is PES_h,k, which "decides no
+  verdict except as PR-2.4 says". So the ratified sentence is either undefined or makes PES decisive. PR-0.7 (3)
+  maps only "the plausible effect size". The comparison is decisive where it matters most: which of the pooled
+  design's two floors (idiosyncratic arm, common arm) is "the floor" in PR-3.8's own E4/E5 "not separable" rule and in
+  E4's presence. The probe in the plan's Part 10 puts them far apart (detection at R2 0.002: 0.89 against 0.19 with
+  twenty tickers), so the reading can be chosen after the floors are seen.
+EVIDENCE: PLAN l.67 (SESOI "one per signal kind, cross-sectional and market-wide"), l.749; V2 PR-2.1, PR-2.2 (kinds
+  and arms), PR-2.4, PR-3.8, PR-0.7 (3).
+FIX: fixes.json F2-4 #1 extends PR-0.7 (3); F2-4 #2 states the reading in PR-3.8: SESOI_u,h set against the arm of the
+  matching kind (idiosyncratic for cross-sectional, common for market-wide), PES_h,k reported beside.
+
+F2-5
+SEVERITY: MAJOR
+LOCATION: PR-4.2 LD3 (l.503-507) and LD4 (l.509-512); PR-1.2a (l.102-103)
+DEFECT: Undisclosed provenance of a data-derived threshold. LD3's 1e-5 and its margins ("the archive's non-dividend
+  differences reach 1.005e-6, NVDA 2015-06-17, while ten NVDA dividends ... differ by only 4.7e-5 to 9.2e-5") were
+  measured by round-1 lane PT, which read the study's archive in memory before the push (RECORD section 8; lane PT's
+  sources list: "the study's binary archive ... read IN MEMORY"). That is the statistic LD3 thresholds and LD4's
+  `adj_close` leg tests, so 1e-5 was set knowing the classes it separates, and by PT's figures LD4's leg is already
+  known to pass at 5e-6 on every non-dividend row. RECORD discloses this (section 8, "open"); V2, the hashed document
+  that binds, does not: it presents the figures as "the archive's", with no timing or author, while PR-0.3 says "No LD,
+  L0 or L1 result is read before the push". The plan disclosed its own 1.0e-6 as a design-review reading (PLAN l.469);
+  V2 should do the same. Lesser, same source: PR-1.2a's pool sizes (1,522 to 1,554 windows) are PT's reading of the
+  archive's NPZs (PT-3's evidence: "archive NPZs: 2015-2022 pools 1,522 (lb64) and 1,554 (lb32)"), a dimension rather
+  than a check result.
+EVIDENCE: R1DIR/lane-PT_findings.txt l.20-21, 29-30, 75, 149-152, 292-300; RECORD l.275-277; V2 PR-0.3 (l.46), LD3,
+  LD4, PR-1.2a.
+FIX: fixes.json F2-5 #1 (LD3, disclosure text: "figures review round 1's lane PT measured by reading the study's archive
+  in memory before this file was pushed, PT-6, so 1e-5 was set knowing them and LD4's `adj_close` leg is already known
+  to pass at 5e-6 on every non-dividend row; LD3 recomputes both ranges and reports them beside its result"); F2-5 #2
+  (PR-1.2a, the pool sizes' source). The plan's next version should carry the same sentence (PR-0.3).
+
+F2-6
+SEVERITY: MAJOR
+LOCATION: PR-3.8 first bullet (l.450-451) against PR-3.1 (l.384-385), PR-3.4 and PR-7.5; Part 9
+DEFECT: (i) E3's share has two decisive rules. PR-3.8 ratifies "E2's, E3's and E7's presence and share rows" as
+  written, and the plan's E3 share row is a power-loss comparison ("the loss of power occurs at or below the plausible
+  effect size (L1) / only above it", fed by T1.2's O3 and raw-against-scale-free arms). PR-3.1 ("Each share has one
+  decisive Delta: where Part 7's factorial crosses the cause, its main effect there"), PR-3.4 and PR-7.5 ("INPUT
+  E3's") decide E3's share by Part 3 on the factorial. The two can disagree, and nothing says which decides: the fork
+  PS-14 closed for E0 and E1. The merge of PF-1b's list with PS-14 created it.
+  (ii) E4's and E6's share rows are named by no rule, so by PR-0.1(a) they do not bind, and Part 9 leaves "the decision
+  rules mapping L5's outcomes to the verdicts of ... E4, E6" to L5's file, written with LD, L0 and L1 in hand. E4's
+  share row ends "(which supports E5)": a rule that bears on L1's evidence, the exposure D6 was written to close.
+EVIDENCE: PLAN l.61 (E3 row), l.62 (E4 row), l.64 (E6 row); V2 PR-0.1(a), PR-3.1, PR-3.4, PR-3.8, PR-7.5, Part 9;
+  R1DIR/DECISIONS.txt D6.
+FIX: fixes.json F2-6 rewrites PR-3.8's first bullet (E2's and E7's rows, E3's presence row, E4's and E6's share rows;
+  E3's share Part 3's), with the departure listed as PR-0.7 (15) in F2-1 #1.
+
+F2-7
+SEVERITY: MINOR
+LOCATION: PR-2.4, E4's presence (l.361-365)
+DEFECT: PF-15's fix ("the lowest floor among T1.2's configurations on the dataset decides, the others reported")
+  closes "which configuration" and "which structure" but not "which dataset" (PF-15 (ii): "which configuration, structure
+  and dataset"), and after PR-3.2 and PR-5.5 T1.2's configurations include those L5 adds: d 32 on N3's reference memory,
+  which the study never ran, and E5's standard predictors on the pooled design, which are not the LMU. The lowest of
+  those floors would decide E4, easing E4's REFUTED with a configuration whose null the study never measured, against
+  D9 (RECORD section 8 leaves this open).
+EVIDENCE: V2 PR-2.4, PR-3.2 (l.412-413), PR-5.5; R1DIR/lane-PF_findings.txt PF-15; RECORD l.280-281; DECISIONS D9.
+FIX: fixes.json F2-7: on each dataset the lowest floor among T1.2's LMU configurations as the study ran them decides,
+  the verdict per dataset, the configurations L5 adds and the harness-lag-only floor reported.
+
+F2-8
+SEVERITY: MINOR
+LOCATION: PR-6.4 (l.646-652)
+DEFECT: E1's presence values overlap. "Reported as "present, low relevance" when the only DEFECTs are graded MEDIUM or
+  LOW" can hold together with (a) SUPPORTED through PF-6's new branches (an L4 comparison beyond N3's gates, or an L5
+  regression check failing) while every ledger DEFECT is MEDIUM, and (b) REFUTED, which allows DEFECTs graded LOW (the
+  plan's row: "no DEFECT graded above LOW"): a J-row DEFECT graded LOW with every P row FAITHFUL gives both. (b) is in
+  V1 already; (a) is new in V2.
+EVIDENCE: V2 PR-6.4; V1 PR-6.4 (l.350-354); PLAN l.59.
+FIX: fixes.json F2-8: "present, low relevance" when at least one DEFECT exists, every DEFECT is graded MEDIUM or LOW,
+  and neither SUPPORTED nor REFUTED holds.
+
+F2-9
+SEVERITY: MINOR
+LOCATION: PR-3.3 SUPPORTED (l.423-424)
+DEFECT: "(the study's row (a) passed A.6 on 9 of 12 D datasets at R2 +0.0001: its F.1)" omits that this is row (a)'s
+  configuration on the VOLATILITY target |y| with raw inputs (STUDY F.1, l.560-562: "The carried rows (c) and (d) on
+  raw inputs show skill on 0 and 1 of the 12 D datasets. Row (a) passes on 9 of 12 at R2 +0.0001", under "The raw
+  inputs can carry volatility skill"). On returns row (a) is "0 of 12" (STUDY G.1) and nothing passed A.6 (C.1, I.1),
+  so as written the example contradicts the study's headline. The editor rewrote PS-3#1's "passed `dm_t` > 2" into
+  this without an O-n, and RECORD counts PS-3 as plain APPLIED.
+EVIDENCE: STUDY l.546-562, l.646, l.791-798; R1DIR/lane-PS_fixes.json PS-3 #1.
+FIX: fixes.json F2-9; record_fixes.json F2-18 #2 notes the rewording in PS-3's row.
+
+F2-10
+SEVERITY: MINOR
+LOCATION: PR-3.8, Newey-West calibration (l.455-458); RECORD O-11 (open for this round)
+DEFECT: The calibration's mean block length is bounded below only ("at least its dependence length, h ...: a floor,
+  which PR-3.1's b, at least 2h, meets"), so L5 can choose it after seeing whether the machinery "rejects within Monte
+  Carlo error of nominal": the free-length fork PS-9 closed for PR-3.1. Binding it to PR-3.1's b satisfies the plan's
+  "at least" and is no departure.
+EVIDENCE: V2 PR-3.1 (b rule), PR-3.8; PLAN l.715; R1DIR/lane-PS_findings.txt PS-9; RECORD O-11.
+FIX: fixes.json F2-10.
+
+F2-11
+SEVERITY: MINOR
+LOCATION: PR-4.2 LD4 (l.512-514)
+DEFECT: The 5e-6 tolerance is fixed, its derivation deferred to "with the check before it runs", and nothing says what
+  happens if the derivation (the cache's stored precision at its smallest split-adjusted price) gives more than 5e-6.
+  An LD4 failure EXCLUDES the dataset (PR-4.3), cascading into the pooled design (PF-24's own concern for OHLC).
+EVIDENCE: V2 LD4, PR-4.3; R1DIR/lane-PF_findings.txt PF-24.
+FIX: fixes.json F2-11: LD4 does not run until a new version (PR-0.5) states a larger derived bound.
+
+F2-12
+SEVERITY: NIT
+LOCATION: PR-1.2e (l.125-126)
+DEFECT: "0.09 (h 21) to 0.11 (h 63) at 1,080 dates" sits beside PR-1.2a's 1,265 to 1,295 with no note that 1,080 is
+  v0.1's wrong count, at which PS-10 simulated (RECORD section 8 says so; V2 does not).
+FIX: fixes.json F2-12.
+
+F2-13
+SEVERITY: NIT
+LOCATION: PR-1.3 U1 and U3 thresholds; PR-2.4 ("its Holm level over the eight horizons"); PR-1.2a
+DEFECT: The Holm families are fixed at "all eight horizons" while PR-0.4 and PR-1.2a leave the grid's upper end to the
+  Overtoad and let added horizons "run after the grid under the same rules": an added horizon's place in the family
+  is unstated.
+FIX: fixes.json F2-13.
+
+F2-14
+SEVERITY: NIT
+LOCATION: PR-0.1(e) (l.31)
+DEFECT: "(e) Part 11's factorial" is the plan's Part 11 (this file has none) but is unqualified, against PF-27's
+  convention, which V2 follows everywhere else.
+FIX: fixes.json F2-14.
+
+F2-15
+SEVERITY: NIT
+LOCATION: PR-1.3 U2 threshold (l.161-162)
+DEFECT: "(the dates after their pools, ending 2021-12-29)" carries no source. Re-derived (Part C): it holds, from STUDY
+  A.4 by inference, not from a direct statement; the pools end about 176 sessions earlier, not on 2021-12-29.
+FIX: fixes.json F2-15 cites A.4.
+
+F2-16
+SEVERITY: MINOR
+LOCATION: PR-0.6 (l.59-61) against PR-0.1(a) (l.23-25)
+DEFECT: PR-0.1(a): "a decision rule of those Parts [the plan's 1.2, 10, 11] that none of them names does not bind".
+  PR-0.6: "An unlisted difference is an error: the plan governs". For a rule of those Parts that V2 replaces without
+  naming it in (a)'s list (for example T3.5's lag and embargo rules, replaced by PR-1.2e, which (a) does not list),
+  one says the plan's rule does not bind, the other that it governs. Which applies decides whether PR-0.7 must list
+  every such replacement.
+FIX: fixes.json F2-16: such a rule does not bind, so replacing it is no difference (PR-0.7 still lists those already
+  there, which is harmless).
+
+F2-17
+SEVERITY: MINOR
+LOCATION: PR-6.6 (l.679-681), PR-3.1 (l.384), PR-7.5 (l.728-731)
+DEFECT: "E1's share follows Part 3 on one Delta ...: the factorial's MEMORY main effect and, where PR-7.5 credits it
+  to E1, its ALIGNMENT main effect": two main effects, one Delta. E3 can likewise hold INPUT and ALIGNMENT. Whether a
+  two-factor cause gets one share per factor, a sum, or the larger is unstated, and so is its count in PR-3.4's Holm
+  family; PR-7.5's interaction rule ("the larger of its two causes' m_u ... credited to neither cause alone") also
+  misfires when both factors belong to one cause.
+FIX: fixes.json F2-17: one share per factor, each judged by Part 3 and each in PR-3.4's family.
+
+F2-18 (RECORD)
+SEVERITY: MINOR
+LOCATION: RECORD section 2 ("The 146 entries"); section 3, PS-3's row
+DEFECT: "APPLIED 69 (the entry's text stands, rewrapped or renumbered at most)" is not true of every entry it counts:
+  PS-3's verdict is plain APPLIED although PS-3#1's example was rewritten (F2-9); PT-6#1's parenthetical was moved;
+  PS-27#1 "restructured" (RECORD's own words). The split is listed nowhere per entry, so it cannot be re-derived. A
+  mechanical proxy (superseded entries aside; verbatim, or at least 95% of the entry's words in V2 in runs of four or
+  more) also gives 69, but PF 39, PS 25, PT 5 against RECORD's PF 37, PS 26, PT 6. Every other count re-derives:
+  PS 35, PF 34, PT 17; 7 BLOCKER, 39 MAJOR, 31 MINOR, 9 NIT; finding verdicts 61 / 2 / 17 / 6; entries PF 67, PS 56,
+  PT 23 = 146 with by-lane sums 37+24+6, 26+30+0, 6+8+9; dry run 102 / 42 / 2 and the editor's 34 byte-exact.
+FIX: record_fixes.json F2-18 #1 (the definition and the proxy count) and #2 (PS-3's row).
+
+F2-19 (RECORD)
+SEVERITY: NIT
+LOCATION: RECORD section 2 ("Files written ... the eight `prereg-r1/` copies"); section 8, last bullet
+DEFECT: Stale: R1DIR now holds nine files; editor_fixes.json was copied there at 08:34 local, after RECORD (08:32), its
+  sha256 7658212e... equal to the scratch copy, while section 8 says it is "scratch, not archived".
+FIX: record_fixes.json F2-19 #1 and #2.
+
+F2-20 (RECORD)
+SEVERITY: MINOR
+LOCATION: RECORD section 8, first bullet (l.275-277)
+DEFECT: The provenance item is incomplete: PR-1.2a's pool sizes come from the same archive reading (PT-3), PT also read
+  tmp/reeval/ld/split_scan_all.out (lane PT's sources list), and the reading settles LD4's `adj_close` leg on
+  non-dividend rows. It also does not say that V2 itself is silent (F2-5).
+FIX: record_fixes.json F2-20.
+
+F2-21 (RECORD)
+SEVERITY: NIT
+LOCATION: RECORD O-4 (l.239-240), O-7 (l.248)
+DEFECT: O-4 calls m_U2 "the smaller" margin than PS-19's "T1.2's mean fitted R2 at an injected SESOI_U2,h"; that is not
+  generally so (m_U2 is a difference of means of theta+, PS-19's a mean of R2, which can be negative). O-7 calls E4's
+  "at or below" "this file's rule, not Part 1.2's"; E4's presence row is the plan's Part 1.2's ("the floor is already
+  below that size"), a difference only at equality.
+FIX: record_fixes.json F2-21 #1 and #2.
+
+=====================================================================================================================
+PART C -- FACTS IN NEW OR CHANGED TEXT, RE-DERIVED (the brief's item 4)
+=====================================================================================================================
+- Illustrative SESOI table (V2 l.248-251), m_h = 0.018 sqrt(2/pi) sqrt(h) = 0.014362 sqrt(h), c = 0.001:
+  U1 = (c / (2 m_h))^2 = 0.0012120 / h: 0.0012120, 0.00024241, 0.000057716, 0.000019239 (V2: 0.0012, 0.00024, 0.000058,
+  0.000019). U2 = 0.11 h/252 / (1 + 0.25 h/252 + 0.11 h/252): 0.00043589, 0.0021671, 0.0088997, 0.025229 (V2: 0.00044,
+  0.0022, 0.0089, 0.025). Crossing by bisection h 1.6683 ("near h 1.7"); h 2: U1 0.00060602 < U2 0.00087053, so
+  SESOI_U5 is U2's at h 1 and U1's from h 2. v0.1's sin^2 form gave 0.011915 (9.83 x); (c / m_h)^2 0.0048481 (4 x).
+  CONFIRMED.
+- The oracle sentence: STUDY F.1 l.541-542 and I.1 l.807-811: "about 0.006 (shrunk) to 0.025 (full scale) on one
+  ticker; about 0.0013 to 0.006 on a five-ticker pool"; 0.0012 < 0.0013, "narrowly". "a fitted model needs more (its
+  I.3 item 2)": I.1 l.809-810 says it, citing I.3 item 2. CONFIRMED.
+- 2021-12-29: STUDY A.4 l.93-94 gives C1's and C2's window ends "to 2021-12-29, the same as D's 2015-2022 datasets" for
+  the NPZs' rows, and l.97 gives the 2017-2024 test partitions as "2023-04-18 to 2023-12-27", i.e. the test partition
+  is each NPZ's final block, ending two sessions before its cache's last session (2023-12-29); 2021-12-29 is two
+  sessions before 2021-12-31 likewise. MANIFEST holds only member names (caches named <TICKER>_2015-01-01_2022-01-01.csv
+  and so on) and no row dates: consistent, not confirming. So the held-out test partitions end 2021-12-29 (V2's claim:
+  CONFIRMED by inference, uncited: F2-15); the cross-validation pools do NOT (about 176 sessions earlier, by G.4's 176-
+  date partitions and A.4's C3 pool end 2025-04-16); V2 does not claim they do. PF-11's untaken "the pooled design's
+  last window end (2021-12-29)" would have been wrong for pools.
+- LD3's 1e-5: see F2-5. RECORD discloses (section 8); V2 does not; proposed disclosure in fixes.json F2-5 #1.
+- Every other number, quotation and path in changed text re-derived: PR-1.2a 1,265/1,295 = 5 x 253 / 5 x 259 (pools
+  1,522 / 1,554 // 6), 19 blocks = 4 x 4 + 3; PR-1.2e Bartlett shares 0.6825 / 0.6720; PR-1.2e's build_folds facts
+  (_folds.py l.83-86 default embargo = look-back and the warning, l.97-102 the label filter on target_dt); PR-1.3's 6.25
+  to 12.5 bp; PR-2.3's 0.0067 and "fifteen times"; PR-3.1's 0.73 (2/e; 0.724-0.734 at h 5-63) and 0.13-0.46 (slow roots
+  0.93-0.99, ACF(20) 0.06-0.13), ACF(1) "up to 0.68", "20 of 20 ... 7 at lag 30" (F.1 l.525-530); C.1's quotation;
+  PR-3.9's lags 7 and 4 (A.6 l.130-131) and J.1 B1 (l.911); LD1's factors and percentages; generator.py l.922 and
+  l.934-936; PR-4.7's probe values and path; PR-7.2's K26 values and C.3's -3.9e13 (fold 0, theta 21: l.354, 364-365);
+  PR-7.4's D and F.2 values (l.389, 414-415, 578-579); F.2's three quotations (l.585-589, 619-620); PR-8.2's paths
+  (exist). All CONFIRMED except F2-9's omission.
+
+=====================================================================================================================
+PART D -- THE DEPARTURES LIST AND PRECEDENCE (the brief's item 3)
+=====================================================================================================================
+PR-0.7's nine items are each accurate against the plan (re-read: T3.5 l.746, E4 row l.62, Part 1.2 l.67, E0/E1 rows
+l.58-59, E1 row, T3.5, T3.1 l.742, E5 row l.63). Missing, by comparing the plan's Parts 1.2, 5, 5A, 6, 10 and 11 with V2:
+U3's margin and floor (F2-1); the placebo contrast, the N8 narrowing and E5's margin/replication/equivalence (F2-2);
+E4's two-lag floor and lag 30, the embargo, E0's U3 share (F2-3); E3's decisive share rule (F2-6). No departure in
+Parts 5A or 6 was found beyond operationalisations (LD1's 1.2/5%/130 rule, LD2's stale rule, RQ9's screen on nulls,
+which the plan's own E5 row implies). PR-0.6 matches PR-0.7 only once these are added and once its relation to
+PR-0.1(a)'s unnamed rules is stated (F2-16).
+
+=====================================================================================================================
+PART E -- DAMAGE CHECK (the brief's item 2)
+=====================================================================================================================
+- Tables: V2's three tables keep their column counts (2, 7 and 5; no row mismatched, no bare pipe in a cell); the 1.3
+  rows are 324 to 510 characters (V1's 566 to 709 failed MD013). RECORD's four tables are consistent too.
+- Rule references: every PR-x.y cited is defined, except PR-1.2 and PR-1.3, which are section numbers, as in V1;
+  every "PR-0.7 (n)" points to the right item.
+- V1 clauses lost: 115 of 425 V1 clauses are not verbatim in V2; each was read against the fix that rewrote it; none
+  was lost by accident (v01_clauses_missing.txt).
+- Contradictions introduced by the merge: F2-1 (PR-2.4 against PR-2.1), F2-6 (PR-3.8 against PR-3.1), F2-8 (PR-6.4),
+  F2-17 (PR-6.6 against PR-3.1). Terms used two ways: F2-4 ("SESOI of its own kind"); "floor" (T1.2's and F_U3: F2-1).
+- Cosmetic only: three lines the editor did not rewrap exceed 120 characters (l.104 129, l.165 123, l.417 138).
+
+=====================================================================================================================
+PART F -- REFUTATION ATTEMPTS THAT FAILED (checked, found right)
+=====================================================================================================================
+- RECORD's mechanics: the dry run and the editor's 34 edits reproduce V2 byte for byte (Method).
+- RECORD's counts (F2-18 lists them), O-1 to O-14 each with a reason, and every "Where v0.2 changed" cell sampled
+  (PS-3, PS-13, PS-19, PF-1, PF-6, PF-18, PF-27, PT-9) points at text that changed.
+- The PR-2.1 derivation (elliptical E[sign(x) y] = rho E|y|; pi^2/4 = 2.47; 2/pi = 0.64), the SESOI_U2 identity, U3's
+  delta_3 q translation (non-inferiority L/L_b <= 1 + delta_3 is theta >= 1 - q - delta_3 q), z + 0.84 = 2.49 at 0.05.
+- PR-0.7's nine items, PR-0.4's list of the plan's v0.5 changes (PLAN Part 14.4), the Q6 quotations, Part 9 against
+  PF-18's list.

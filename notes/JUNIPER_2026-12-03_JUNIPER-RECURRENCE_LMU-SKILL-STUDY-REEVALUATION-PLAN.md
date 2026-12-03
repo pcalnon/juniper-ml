@@ -4,7 +4,7 @@
 2026-12-01 skill study)
 **Author**: Paul Calnon
 **Created**: 2026-12-03 (UTC)
-**Status**: v0.5 -- the design of record for Phase 1: v0.4, after three rounds of design review (Part 14), with the Overtoad's rulings on Q6 and Q7 recorded (Part 13; Part 14.4 lists what they changed). The statistical decision rules in Parts 1.2, 10 and 11 bind only as ratified by the Phase-1 pre-registration's own review round (Part 10), which precedes reading any LD, L0 or L1 result. Nothing in Parts 5 to 11 has been executed.
+**Status**: v0.6 -- the design of record for Phase 1: v0.4, after three rounds of design review (Part 14), with the Overtoad's rulings on Q6 and Q7 recorded (Part 13; Part 14.4 lists what they changed) and the Phase-1 pre-registration v1.0 recorded (Part 14.5). The statistical decision rules in Parts 1.2, 10 and 11 bind only as ratified by the Phase-1 pre-registration's own review round (Part 10), which precedes reading any LD, L0 or L1 result. Nothing in Parts 5 to 11 has been executed.
 **Predecessor**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md` (juniper-ml#2751, merged
 2026-12-02), cited below as "the study"; the study's last handoff,
 `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-02_lmu-equities-skill-study-round1-corrections-and-landing.md`,
@@ -952,6 +952,21 @@ round of its own: the source of the smallest effect of interest and per-use-case
 horizon grid and the real trading calendar (Part 10), the use-case order (Part 11) and Q7's phases (Parts 4.2, 4.3 and
 4.4). The Phase-1 pre-registration's review round, which ratifies Parts 1.2, 10 and 11 before they bind, reviews these
 changes with it.
+
+### 14.5 The Phase-1 pre-registration (v0.6, 2026-12-03)
+
+`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md` v1.0, sha256
+`8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`, after review round 1 (three lanes, 86 findings,
+`reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_round1_record.md`) and a second look (two lanes, 32
+findings, `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_round2_record.md`). It ratifies the decision
+rules of Parts 1.2, 10 and 11 and governs where its PR-0.7 lists a departure from this plan's text (seventeen, among
+them: E4's presence is judged against SESOI_u,h, not "the plausible effect size (L1)"; an A.6 change decides no share
+by itself; U3's margin and floor come from its own bootstrap, T1.2 having no volatility arm). Among the rules it adds
+where this plan said nothing: U1's SESOI is the cost break-even (c / (2 m_h))^2, and share contrasts on return targets
+take theta+ = max(theta, 0), so variance removed below the train mean is never a share. Its ratification and deviation
+log is
+`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`. Its use case by horizon table (Q6) awaits
+the Overtoad's ratification; nothing is read against it until then.
 
 ---
 

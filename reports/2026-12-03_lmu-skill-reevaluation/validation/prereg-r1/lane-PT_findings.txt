@@ -1,0 +1,405 @@
+LANE PT -- factual re-probe and arithmetic -- Phase-1 pre-registration review, round 1 (2026-12-03)
+====================================================================================================
+
+Document under review: tmp/reeval-prereg-r1/prereg_v0_1_frozen.md (424 lines, sha256 bf3d7d417054398d...; byte-equal
+to the working draft reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md). Not edited.
+
+Sources read (read-only):
+- the study, notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md ("study" below, line numbers L#);
+- the plan, notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md v0.5 ("plan", P#; landed
+  on this branch as 9f02381e5, juniper-ml#2761, during this review; line numbers unchanged from the working copy read);
+- the Q6/Q7 handoff, prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-skill-reevaluation-design-landed-phase1-preregistration-next.md (H#);
+- the study harness util/ad-hoc/2026-12-01_lmu_equities_harness.py (HN#);
+- installed juniper_recurrence 0.8.1 _folds.py (F#) and juniper_model_core crossval/splits.py (splits.py:#) in
+  JuniperCascor1;
+- juniper-data 0.17.1 generator: the installed wheel in JuniperData, .../juniper_data/generators/equities/generator.py
+  (G#), sha256 prefix 945913fd, identical to tmp/reeval/ld/generator_v0_17_1.py (same prefix, same 1,379 lines);
+  defaults.py (D#), params.py, generators/_sequence.py;
+- the study evidence: validation/dm_lags.jsonl, validation/corrections_check_round1.txt (K26), grids g01/g03/g04/
+  g05/g06, probes/gcv_abstention_aapl2017lb64_{d16_theta21,d2_thetaauto}.json, util/ad-hoc/2026-12-01_lmu_equities_base_2015-2022.yaml;
+- the study's binary archive (backups/2026-12-01_lmu-equities-skill-study/lmu-equities-skill-study-binaries.tar.gz),
+  read IN MEMORY only after its sha256 matched binaries_manifest.json (6448748a...) and every member's sha256 matched;
+  nothing extracted to disk, no price data written anywhere;
+- tmp/reeval/ld/split_scan_all.out (the plan's Part 3.3 scan).
+
+Lane scripts and outputs (all in tmp/reeval-prereg-r1/lane-PT/; every Python run was
+`PYTHONDONTWRITEBYTECODE=1 /opt/miniforge3/envs/JuniperCascor1/bin/python -B`):
+- pt_arithmetic.py -> pt_arithmetic.out: SESOI table, crossing, Monte Carlo of the sign rule's gross return, Sheppard,
+  rank-correlation conversion, Campbell-Thompson algebra, float32 bound, 823/10, Newey-West lags, block counts;
+- pt_cache_checks.py -> pt_cache_checks.out: per-NPZ pool/eval sizes; per cache file close vs adj_close return
+  differences, dividends below 1e-4, split_ratio events, daily return sd;
+- pt_split_gaps.py -> pt_split_gaps.out: split-to-step session gaps and the 5% rule per column;
+- pt_max_logret.py -> pt_max_logret.out: largest |daily log return| in the caches;
+- pt_grids.py (stdout only): the d sweeps of grids g01, g03, g04, g05;
+- pt_build_fixes.py -> fixes.json, proven to apply: every "old" occurs exactly once, no two overlap, and the arc's
+  util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py --strict applies all 23 entries (APPLIED=23, OVERLAP=0) into
+  prereg_with_PT_fixes.md (a lane-local preview, not a deliverable).
+
+Rule slips: none. Two read-only grep calls naming tmp/reeval/ld/generator_v0_17_1.py were refused by the privacy plugin
+(that file holds an address); the byte-identical installed wheel file was read instead, with any line holding '@'
+filtered out of every output. No write outside the lane directory, no git write, no stack, suite or reaper.
+
+COUNTS
+------
+Statements checked: 137 -- CONFIRMED 115, WRONG 20, UNVERIFIABLE 2.
+Findings: 17 -- BLOCKER 0, MAJOR 4 (PT-1, PT-4, PT-5, PT-12), MINOR 6 (PT-2, PT-3, PT-6, PT-7, PT-8, PT-10),
+NIT 7 (PT-9, PT-11, PT-13, PT-14, PT-15, PT-16, PT-17). fixes.json: 23 entries for the 17 findings.
+Verdict: yes-with-fixes.
+
+====================================================================================================
+PART A -- STATEMENT LEDGER  (S# | location | statement | source checked | verdict [finding])
+====================================================================================================
+
+Header and Part 0
+S1   | header      | the frozen file is the draft under review | sha256 of both files equal | CONFIRMED
+S2   | l.7         | plan path exists, v0.5 | plan P7 "Status: v0.5"; landed 9f02381e5 (#2761) | CONFIRMED
+S3   | l.9         | study path exists | file present | CONFIRMED
+S4   | l.10        | Q1-Q3, Q6, Q7 are the plan's Part 13 rulings | P817-832 | CONFIRMED
+S5   | l.11        | Q6 and Q7 verbatim in the named handoff | H56-76 ("Owner rulings on Q6 and Q7 ... Verbatim") | CONFIRMED
+S6   | PR-0.1(a)   | the plan's status line: Parts 1.2, 10, 11 bind only as ratified | P7 | CONFIRMED
+S7   | PR-0.1(b)   | E0, E1, E5 rules, margins, tests are this file's | P718 | CONFIRMED
+S8   | PR-0.1(c)   | the SESOI/plausible-effect rule is this file's | P67, P718 | CONFIRMED
+S9   | PR-0.1(d)   | N8's statement-change rule is fixed here | P421 (N8 pass column) | CONFIRMED
+S10  | PR-0.1(e)   | the factorial's factors, cells, outcome, test are fixed here | P779 | CONFIRMED
+S11  | PR-0.1(f)   | the horizon grid is fixed here | P718, P746 | CONFIRMED
+S12  | PR-0.1      | Q6's use-case-by-horizon table is proposed here for ratification | P67, P718, P831 | CONFIRMED
+S13  | PR-0.2      | L5's file is written in Phase 2 with results in hand; lag sets after L2's D4 rulings | P718, P221, P610 | CONFIRMED
+S14  | PR-0.3/8.1  | LD/L0/L1 scripts hold this file's sha256, refuse on mismatch, record it | P718 | CONFIRMED
+
+Part 1
+S15  | 1.1         | the five use cases are Q6's words, in Q6's order | H69-74 (capitalisation normalised; Q6 says "approximate, decreasing order") | CONFIRMED
+S16  | PR-1.2a     | 1, 2, 3 days; 5, 10 weeks; 21, 42, 63 months | arithmetic (21 sessions ~ 1 month) | CONFIRMED
+S16b | PR-1.2a     | the grid is the one the plan describes | P746: "the grid, which includes the 5- and 22-day horizons, is fixed in the Phase-1 pre-registration"; this grid has 21, not 22 | WRONG [PT-17]
+S17  | PR-1.2a     | Q6: higher priority to shorter intervals | H68 | CONFIRMED
+S18  | PR-1.2a     | single-digit months reach 189 sessions | 9 x 21 = 189 | CONFIRMED
+S19  | PR-1.2a     | "about 1,080 eval dates per ticker" over a 2015-2022 dataset | dm_lags.jsonl n_dates 1,265 / 1,269 / 1,295; archive NPZs: 2015-2022 pools 1,522 (lb64) and 1,554 (lb32) windows per ticker, splits.py:111 fold_size = n // 6, five blocks evaluated -> 1,265 to 1,295; fold 0 = 253 - 64 = 189 (study A.2) confirms the block | WRONG [PT-3]
+S20  | PR-1.2a     | "h 63 ... about 17 non-overlapping eval blocks per ticker" | 1,265-1,295 / 63 = 20; 19 with PR-1.2b's drop of the pool's last h-1 rows (pt_arithmetic.out section 8) | WRONG [PT-3]
+S21  | PR-1.2b     | y_1(t) = log(close_{t+1} / close_t) | G1304-1322 (float64, cast to float32); study A.2 L45-47 | CONFIRMED
+S22  | PR-1.2b     | `close` is not dividend-adjusted | G1003 auto_adjust=False; D138-146 | CONFIRMED
+S23  | PR-1.2b     | y_h(t) = log(close_{t+h} / close_t) | telescoping sum | CONFIRMED
+S24  | PR-1.2c     | |y_1| is the study's positive-control target | g06 block posctl-vol target "abs"; HN275-276 | CONFIRMED
+S25  | PR-1.2d     | Q6 names continuous equities data with inconsistent sampling rates as primary | H67 | CONFIRMED
+S26  | PR-1.2d     | each row's `target_dt` is the calendar span of its horizon | _sequence.py 147 (next session ordinal minus window end) for h 1 | CONFIRMED
+S27  | PR-1.2e     | "Folds are embargoed by h sessions" prevents target overlap | logic holds, but build_folds' embargo defaults to one look-back (F83) and an explicit smaller one only warns that inputs overlap (F84-86); its label filter (F102) already uses target_dt | WRONG as a specification [PT-10]
+S28  | PR-1.2e     | Newey-West lags of at least h, or one row in h | P746 (T3.5) | CONFIRMED
+S29  | 1.3 U1      | A.6's replication rule: two of C1 to C3 at one look-back | study L121 | CONFIRMED
+S30  | 1.3 U2      | the study's pooled R2 is R2 against the fold's train mean | study L72-73 (r2os, Campbell-Thompson) | CONFIRMED
+S31  | 1.3 U2      | the recursive historical mean is T3.1's | P742 | CONFIRMED
+S32  | 1.3 U2      | "the pooled design's confirmation partition" | P748-750 define the pooled design and no confirmation partition; this file defines none | UNVERIFIABLE [PT-4]
+S33  | 1.3 U3      | HAR 1/5/22 and GARCH(1,1) baselines on the same folds (T3.2) | P743 | CONFIRMED
+S34  | 1.3 U4      | L0's N1-N8, L4's C1-C6, L5's T1.1-T2.2 exist; plan Parts 5, 9, 10 are L0, L4, L5 | P412-421, P681-688, P724-736 | CONFIRMED
+S35  | 1.3 U5      | C4 is a study dataset set | study A.4 L88 | CONFIRMED
+S36  | 1.3 U1 col  | SESOI_U1,h = sin^2(pi c / (2 m_h)) is the break-even R2 | exact Gaussian break-even is (c / m_h)^2 (S53) | WRONG [PT-1]
+S37  | 1.3 U2 col  | SESOI_U2,h = DeltaS2_h / (1 + S_h^2 + DeltaS2_h) | algebra from P67's identity | CONFIRMED
+S38  | params      | 0.50 -> 0.60 gives Delta(S_a^2) = 0.11 | 0.36 - 0.25 | CONFIRMED
+S39  | rationale   | "the study's best row is the train mean: its C.1" | study L304-307 ("the train-mean predictor, or nearly"), G.1 L651 ("in all but name") | CONFIRMED
+S40  | rationale   | one change per block "overstates costs for a persistent forecast (a conservative SESOI)" | a serially independent sign forecast changes position in at most half the blocks; a larger SESOI eases REFUTED (PR-3.3), absent (PR-2.4) and U5's fit-for-purpose | WRONG in part [PT-2]
+S41  | rationale   | U2's SESOI is Part 1.2's former economic fallback | P67 | CONFIRMED
+S42  | rationale   | QLIKE and MSE on variance are "the losses" a noisy proxy does not distort | Patton (2011)'s robust class is a family containing both (the plan cites Patton, P590) | WRONG (overstated) [PT-14]
+S43  | magnitudes  | daily sd 1.8% (illustrative) | archive caches: AAPL 1.89%; 20-ticker median 1.62% (KO 1.19% to NVDA 3.07%) | CONFIRMED
+S44  | magnitudes  | m_h = sigma_h sqrt(2/pi), sigma_h = sigma_1 sqrt(h) | Gaussian mean absolute deviation | CONFIRMED
+S45  | table       | SESOI_U1,h 0.0119 / 0.0024 / 0.00057 / 0.00019 | reproduce the stated formula (0.011915, 0.0023905, 0.00056953, 0.00018987); exact break-even 0.0048 / 0.00097 / 0.00023 / 0.000077 | WRONG (follows PT-1) [PT-1]
+S46  | table       | SESOI_U2,h 0.00044 / 0.0022 / 0.0089 / 0.025 | 0.00043589, 0.0021671, 0.0088997, 0.025229 | CONFIRMED
+S47  | table text  | U1's SESOI falls with h, U2's rises | table and exact values alike | CONFIRMED
+S48  | table text  | "They cross near h 5" | 5.25 under the stated formula, 3.34 under the exact one (pt_arithmetic.out section 2) | WRONG (follows PT-1) [PT-1]
+S49  | table text  | at h 1 U1's SESOI lies inside the oracle's 80%-power range (0.006 to 0.025) | 0.0119 is inside; the exact 0.0048 lies below it | WRONG (follows PT-1) [PT-1]
+S50  | table text  | I.1: oracle 80% power at R2 0.006 to 0.025 on one ticker | study L539-542 (F.1), L807-809 (I.1) | CONFIRMED
+S51  | 1.4         | the pooled design is 20 tickers (the plan's Part 10) | P748 | CONFIRMED
+S52  | 1.4         | "C4 read once" (with D, C1 to C3 as fresh roles) | study G.4 (L717-737) already read C4; G.2 and g10 read C1-C3; A.4 L97-98: four C4 partitions scored inside C3 first | WRONG (omits the prior reads) [PT-15]
+
+Part 2
+S53  | PR-2.1      | "a sign rule earns about m_h (2p - 1) per block" | for zero-mean bivariate normal (f, y), y = rho (sy/sf) f + independent residual, so E[sign(f) y] = rho m_h exactly; m_h (2p - 1) = m_h (2/pi) arcsin(rho) is 0.637x of it at small rho; Monte Carlo n = 4e6: rho 0.05 -> MC 7.28e-4, rho m 7.18e-4, prereg 4.57e-4 (pt_arithmetic.out section 3) | WRONG [PT-1]
+S54  | PR-2.1      | break-even 2p - 1 = c / m_h, i.e. rho = sin(pi c / (2 m_h)) | exact: rho = c / m_h; SESOI ratio 2.458 at h 1 to 2.467 at h 63 | WRONG [PT-1]
+S55  | PR-2.1      | Sheppard: p = 1/2 + arcsin(rho)/pi | Monte Carlo hit rates match to 3e-4 | CONFIRMED
+S56  | PR-2.1      | rho^2 is the optimal linear forecast's R2 | bivariate normal | CONFIRMED
+S57  | PR-2.1      | S_h = 0.50 sqrt(h/252), DeltaS2_h = 0.11 h/252 | i.i.d. scaling of the proposed S_a 0.50 -> 0.60 | CONFIRMED
+S58  | PR-2.1      | the plan's identity DeltaS2 = R2 (1 + S^2) / (1 - R2), solved for R2 | P67; Campbell-Thompson S*^2 = (S^2 + R2)/(1 - R2); numeric round trip exact | CONFIRMED
+S59  | PR-2.1      | SESOI values recorded in L5's pre-registration before any T1.2 result | P67 | CONFIRMED
+S60  | PR-2.1      | U3's counterpart calibrated by T1.3 (|r| target) | P728 | CONFIRMED
+S61  | PR-2.2      | RQ9's screen is PR-5.2's | P520-523, P544-545 | CONFIRMED
+S62  | PR-2.2      | "Never the maximum" | P67 (winner's curse) | CONFIRMED
+S63  | PR-2.3      | rank IC: rho = 2 sin(pi rho_s / 6) (bivariate normal) | Monte Carlo n = 4e5, three rho values | CONFIRMED
+S64  | PR-2.3      | hit rate: rho = sin(pi (p - 1/2)) | Sheppard inverted | CONFIRMED
+S65  | PR-2.3      | Pearson IC -> rho^2, an upper bound on a fitted R2 | population identity | CONFIRMED
+S66  | PR-2.4      | the plan's E4 row says "plausible effect size (L1)" | P62 | CONFIRMED
+S67  | PR-2.4      | T1.2's grid (R2 0 to at least 0.2) | P727 | CONFIRMED
+
+Part 3
+S68  | PR-3.1      | the development datasets share dates (A.4) | study L82-83 | CONFIRMED
+S69  | PR-3.1      | 7 is the study's Newey-West lag on its pools | study L130; HN583; dm_lags rule_lag 7 at T 1,265-1,295 (floor 7.03-7.07) | CONFIRMED
+S70  | PR-3.2      | the study's cells all use the next-day target | g01/g03/g06 targets y or abs(y) | CONFIRMED
+S71  | PR-3.2/3.3  | "ratifying Part 1.2": margin m_u, floor at or below SESOI | P53: "whose margin is below the change T1.2 measures", floor "measured and below that size" | WRONG (fidelity) [PT-16]
+S72  | PR-3.3      | SUPPORTED's A.6 confirmation outcome = consistent skill on two of C1-C3 at one look-back | study L121 | CONFIRMED
+S73  | PR-3.3      | TOST at alpha 0.05 <=> 90% interval inside (-m, +m) | standard | CONFIRMED
+S74  | PR-3.3      | INCONCLUSIVE / NOT MEASURABLE as Part 1.2 | P53 | CONFIRMED
+S75  | PR-3.6      | E6's ratio rule (2; 1.25) "as written" | P64 | CONFIRMED
+S76  | PR-3.7      | conflicts reported, not averaged (Part 11) | P775 | CONFIRMED
+
+Part 4
+S77  | PR-4.1      | LD7 and LD8 never fail; caveats to S | P478 | CONFIRMED
+S78  | LD1         | a step is a factor of at least 1.2 | P466 | CONFIRMED
+S79  | LD1         | the 5% split-factor test classifies the share-count steps | total_shares steps 3.976, 4.002, 4.013, 20.026, 19.852, 9.972: all within 0.7% | CONFIRMED
+S80  | LD1         | ... and classifies a fundamental column's split steps (market_cap included) | market_cap steps 3.754 (AAPL), 4.219 (NVDA 2021), 22.101 (AMZN), 21.372 (GOOGL) lie 6.2%, 5.5%, 10.5%, 6.9% from their ratios (x_mcap = x_shares x x_close; split_scan_all.out; pt_split_gaps.out) | WRONG [PT-5]
+S81  | LD1         | 130 sessions covers the filing lag | split-to-step gaps 7 (GOOGL) to 74 (NEE) sessions | CONFIRMED
+S82  | LD1         | HON and MRK record spin-offs as fractional splits | cache: HON 2016-10-03 1.00533, 2018-10-01 1.011, 2018-10-29 1.032; MRK 2021-06-03 1.048; no other ticker has one | CONFIRMED
+S83  | LD2         | 100,000 is juniper-data's placeholder bound | G92 `_SHARES_ABSOLUTE_FLOOR = 100_000.0`, applied G1176 | CONFIRMED
+S84  | LD2         | share counts at or below 0 occur | split_scan_all.out: GOOGL <= 0 on 24 to 272 window-end rows of megacap5 2015-2022 | CONFIRMED
+S85  | LD2         | LD2 covers the zero-filled fundamentals (the plan's LD2: "zero, placeholder or forward-filled fundamentals") | G934-936 zero-fills `days_since_report` on the rows no filing precedes; LD2 here names only shares and market cap | WRONG (incomplete) [PT-7]
+S86  | LD3         | checksum vs registry | P468 | CONFIRMED
+S87  | LD3         | a 1e-4 return-difference threshold shows every dividend | ten NVDA dividends from 2023-09-06 on (twelve cache rows in two files) differ by 4.7e-5 to 9.2e-5; non-dividend differences reach only 1.005e-6 | WRONG (coverage) [PT-6]
+S88  | LD4         | target recomputed from the cache within 1e-6 | G1304-1322: float64 then float32 cast | CONFIRMED
+S89  | LD4         | float32 stores |x| < 0.3 to within about 2e-8 | max error 1.49e-8; archive max |daily log return| 0.2609 (NVDA 2016-11-11) | CONFIRMED
+S90  | LD4         | close vs adj_close log returns within 5e-6 off ex-dividend rows | archive: max 1.005e-6 (NVDA 2015-06-17, the plan's 1.0e-6), all other rows <= 9.6e-7 | CONFIRMED
+S91  | LD6         | `days_since_report` >= 0 is the point-in-time test | G834-840 (a negative age is the look-ahead leak) | CONFIRMED
+S92  | LD6         | 52-week warm-up = fewer than 252 sessions | D48 (252); G804-805 rolling(min_periods=1); the study's base config keeps the default | CONFIRMED
+S93  | LD6         | `cost_basis` is a constant column | D23 purchase_date 2000-01-03 precedes every window, so the basis is the first row's close | CONFIRMED
+S94  | PR-4.3      | rulings = the plan's Part 5A | P478 (verbatim) | CONFIRMED
+S95  | PR-4.4      | each touched cell first reproduced bit for bit | P476, P608 | CONFIRMED
+S96  | PR-4.5      | E0 presence rule = the plan's E0 row | P58 | CONFIRMED
+S97  | PR-4.6      | the study ran 302 configurations on D; only C corrects | study L632, L124 | CONFIRMED
+S98  | PR-4.7      | C.3 mechanism 3 is fold 2, a `total_shares` column at |z| 823 | probe d16_theta21 fold 2: total_shares order 15, |z| 823.2, r2 -10.78; study L359-362 | CONFIRMED
+S99  | PR-4.7      | "fold r2 at least -1 (no blow-up, by the study's definition)" | the study gives no threshold (grep "below -1": none); -1 is the plan's N8 (P421) and this file's PR-6.5 | WRONG [PT-8]
+S100 | PR-4.7      | 82.3 = 823 / 10 | arithmetic (probe: 823.2 -> 82.32) | CONFIRMED
+S101 | PR-4.7      | mechanism 2 can leave |z| > 10 without any defect | probe d2_thetaauto: 71.1 week52_low (fold 0), 32.4 days_since_week52_high (fold 1), 12.2 week52_low (fold 3); its maximum 85.7 is market_cap in fold 2 (the #562 step) | CONFIRMED (imprecise) [PT-9]
+S102 | PR-4.7      | F.1's megacap5 raw-input volatility R2 -2.20 and -2.56 | study L547-548 (F.1); K26: megacap5 2015-2022 lb32 -2.201, megacap5 2017-2024 lb64 -2.558; restated in the plan's E0 row P58 | CONFIRMED
+
+Part 5
+S103 | PR-5.2      | S1-S5 are the plan's screen items | P544-545 | CONFIRMED
+S104 | PR-5.4      | E5 concerns return targets | P63 | CONFIRMED
+S105 | PR-5.5      | T3.1, T3.3, T3.4 are E5's share predictors | P63 | CONFIRMED
+S106 | PR-5.6      | claim discipline = the plan's Part 6 (raw fetch, sha256, 50-word excerpt, resolver, UNVERIFIED, PRISMA 2020, two-round stop) | P546, P553-561 | CONFIRMED
+
+Part 6
+S107 | PR-6.1      | six verdict classes | P403 | CONFIRMED
+S108 | PR-6.2      | four relevance grades | P405 | CONFIRMED
+S109 | PR-6.3      | N1-N7 gates as the plan's Part 5 | P414-420 | CONFIRMED
+S110 | PR-6.4      | "the plan's Part 11 credits O3" | P779 | CONFIRMED
+S111 | PR-6.4      | UNDOCUMENTED-DEVIATION rows go to E2/E3 (the plan's E1 refuted branch required every clause FAITHFUL, EXTENSION or DELIBERATE-OMISSION, P59) | stated as a deliberate change in PR-6.4 | CONFIRMED
+S112 | PR-6.5      | each cell first reproduced through the eigen route | P421 | CONFIRMED
+S113 | PR-6.5(b)   | C.2's d sweep is at RFF ridge 1.0 on returns | g01 block d-rff-r1, d 1..32 | CONFIRMED
+S114 | PR-6.5(b)   | F.2's d sweep on volatility | g03 block vol-d, d 1..32 (absret_range, current, linear/gcv) | CONFIRMED
+S115 | PR-6.5(b)   | the S4/S4b d grids are g04 and g05 | g04 guard-d-linear-gcv, g05 clamp-d-linear-gcv, d 1..32; study Part E L430 | CONFIRMED
+S115b | PR-6.5(b)  | the list names the d trends the study states | omits S1's linear/gcv d sweep (g01 d-linear-gcv, d 1..32), whose d 1-6 means C.3 quotes (L344-345) and E.1's service column carries | WRONG (incomplete) [PT-13]
+S116 | PR-6.5(b)   | quote "d 16 scores below the best of d 2 to 8 on 12 of 12 datasets" | study L585-586 (verbatim) | CONFIRMED
+S117 | PR-6.5(b)   | quote "`dm_t` falls from +3.86 at d 1 to +2.67 at d 32" | study L589 (verbatim) | CONFIRMED
+S118 | PR-6.5      | a C.3 blow-up is a fold r2 below -1 | P421 (the plan's definition) | CONFIRMED
+
+Part 7
+S119 | PR-7.1      | DATA, MEMORY, INPUT, ALIGNMENT are the plan's four corrections | P779 | CONFIRMED
+S120 | PR-7.1      | `logrel` and `ret_range` are harness modes | HN238-257 | CONFIRMED
+S121 | PR-7.1      | `logrel` is scale-free | HN238-250: prices as log ratios to the last close, volume to the window mean, shares and market cap to their last value, dividend over close, day counts / 252; `split_ratio` kept raw | CONFIRMED
+S122 | PR-7.1      | alignment `previous` / `current` as the harness implements | HN435-440, HN461-465, HN687-688 | CONFIRMED
+S123 | PR-7.2      | carried rows (a), (c), (d) and the control (`ret_range`, `current`, linear/gcv, |y|) | g06 blocks a-best-service, c-baseline, d-linear-gcv, posctl-vol | CONFIRMED
+S124 | PR-7.2      | "at its own d (16)" | g06: d 16 in every block | CONFIRMED
+S125 | PR-7.2      | (a) and the control at d 32 | the study never ran either at d 32 (g01's d sweeps are RFF ridge 1.0 and linear/gcv; g03's is absret_range): new cells with no stored fold r2 | CONFIRMED (note only)
+S126 | PR-7.2      | mechanism-3 cell: AAPL 2017-2024, lb 64, theta 21, linear/gcv | probe gcv_abstention_aapl2017lb64_d16_theta21.json (d 16, unstated in the rule) | CONFIRMED [PT-11]
+S127 | PR-7.2      | "F.1's two megacap5 raw-input volatility cells" | not named in the study's text; K26 names them | UNVERIFIABLE as written [PT-11]
+S128 | PR-7.4      | a factor's main effect is the mean of its level contrast over the selected cells | row (d)'s levels are measured blow-ups: linear/gcv logrel -31,642 (previous), -113,106 (current), raw/current -295,856 (study D L389, L415) | WRONG (the rule ignores them) [PT-12]
+S129 | PR-7.5      | credit rule = Part 11 | P779 | CONFIRMED
+S130 | PR-7.6      | Phase 3 after G1 and G2; duplicated per Part 4.4 | P779 | CONFIRMED
+
+Part 8 and Part 9
+S131 | PR-8.2      | util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py | EXISTS, untracked, written 07:05 local by a concurrent agent; loads pins_manifest.json (its line 88); not reviewed further | CONFIRMED (in progress)
+S132 | PR-8.2      | reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json | EXISTS, untracked, 07:10 local (with util/ad-hoc/2026-12-03_lmu_reeval_setup_pins.py and tmp/reeval/pins/) | CONFIRMED (in progress)
+S133 | PR-8.2      | "the plan's Part 4.3" | P241-250 describe the pin and its sha256 checks; neither file is named there (names are new here) | CONFIRMED
+S134 | PR-8.2      | PYTHONDONTWRITEBYTECODE=1 and -B | P263-266 | CONFIRMED
+S135 | Part 9      | the items left to L5's pre-registration | P707-718 | CONFIRMED
+
+Not in the document (checked because the brief named them): the 7-day SEC cache (G138 `_SHARES_CACHE_TTL_DAYS = 7`)
+and `fundamentals_fill` (zero in the study's base config; G925, G936) do not appear in the frozen file; the second
+bears on PT-7.
+
+Tally: 137 statements (S1-S135 plus S16b and S115b), counted from the verdict labels above: CONFIRMED 115 (three of
+them with a precision or note: S101 [PT-9], S125, S126 [PT-11]), WRONG 20 (S16b, S19, S20, S27, S36, S40, S42, S45,
+S48, S49, S52, S53, S54, S71, S80, S85, S87, S99, S115b, S128; S45, S48 and S49 follow from PT-1's formula),
+UNVERIFIABLE 2 (S32, S127).
+
+====================================================================================================
+PART B -- FINDINGS
+====================================================================================================
+
+PT-1  MAJOR
+LOCATION  PR-1.3 table, U1 SESOI column (l.90); magnitudes table and text (l.125, l.129-130); PR-2.1 (l.148-153)
+ERROR     The U1 break-even rests on "a sign rule earns about m_h (2p - 1) per block ... (treating |y_h| as
+          independent of agreement)". Under the bivariate-normal model the same paragraph assumes, |y_h| is not
+          independent of agreement, and the exact gross return is E[sign(f) y_h] = rho m_h (y_h = rho (sy/sf) f plus a
+          residual independent of f, so E[sign(f) y_h] = rho E|y_h|). m_h (2p - 1) = m_h (2/pi) arcsin(rho) is only
+          0.637 of it at small rho. The approximation is unnecessary and biased: it inflates the break-even rho by
+          pi/2 and SESOI_U1 by 2.46 (h 1) to 2.47 (h 63). Consequences in the text: the U1 row of the table
+          (0.0119/0.0024/0.00057/0.00019 should be 0.0048/0.00097/0.00023/0.000077), the crossing (5.25 -> 3.34),
+          and "At h 1, U1's SESOI lies inside the range the study's oracle could detect" (0.0048 lies BELOW the
+          oracle's 80%-power range 0.006 to 0.025). SESOI_U5 = min(U1, U2) becomes U1's at h 5 (U2's in the draft) and is
+          2.47 times smaller wherever it is U1's (h 5 up).
+          Every U1 margin m_u, every F <= SESOI test and E4's presence for U1 inherit the factor.
+EVIDENCE  pt_arithmetic.out sections 1-3: Monte Carlo (n = 4e6, seed 20261203) E[sign(f) y] = 2.946e-4 / 7.281e-4 /
+          1.580e-3 / 2.864e-3 at rho 0.02 / 0.05 / 0.109 / 0.2 against rho m = 2.872e-4 / 7.181e-4 / 1.568e-3 /
+          2.872e-3 and the prereg's m(2p - 1) = 1.829e-4 / 4.573e-4 / 1.000e-3 / 1.841e-3. Sheppard's p itself is
+          right (MC hit 0.5351 vs 0.5348 at rho 0.109).
+FIX       SESOI_U1,h = (c / m_h)^2 (rho = c / m_h); state the exact gross return; correct the table row, the crossing
+          (near h 3) and the oracle sentence (fixes.json PT-1, six entries).
+
+PT-2  MINOR
+LOCATION  1.3 rationale, U1 (l.108-109)
+ERROR     "the break-even assumes one change per block, which overstates costs for a persistent forecast (a
+          conservative SESOI)": the expected change rate of ANY serially independent sign forecast is 2q(1 - q) <= 1/2
+          per block, so the assumption doubles costs even with no persistence. And a larger SESOI is conservative only
+          for SUPPORTED and presence: under this file's own rules it makes PR-3.3's REFUTED (F <= SESOI; TOST margin m_u
+          grows with SESOI), PR-2.4's "absent" and U5's fit-for-purpose easier. With PT-1 the exact break-even at
+          half a change per block would be 0.0012 at h 1, ten times the draft's 0.0119.
+EVIDENCE  pt_arithmetic.out section 3 (U1_exact at 1/2 change per block); PR-2.4 l.184-186; PR-3.3 l.210-211.
+FIX       fixes.json PT-2 (one entry): say so, and state the direction with each value.
+
+PT-3  MINOR
+LOCATION  PR-1.2a (l.66-68)
+ERROR     "an expanding cross-validation leaves about 1,080 eval dates per ticker, so h 63 already leaves about 17
+          non-overlapping eval blocks": 1,080 is 5/6 x 1,295, which treats the study's "1,265 to 1,295 dates" (its
+          A.6) as pool sizes. They are the EVAL dates (dm_t's T): walk_forward_folds cuts the pool into 6 equal
+          blocks and evaluates 5 (splits.py:111, :119), the 2015-2022 pools hold 1,522 (lb64) and 1,554 (lb32) windows per
+          ticker, and fold 0's 189 training windows = 253 - 64 confirm the 253-date block. At h 63 that is 20 blocks
+          (19 if the pool's last 62 rows are dropped by PR-1.2b). The 63 cap's rationale survives; the numbers do not.
+EVIDENCE  validation/dm_lags.jsonl n_dates (1,265 aapl lb64; 1,269 pools lb64; 1,295 lb32); pt_cache_checks.out NPZ
+          lines (pool/ticker 1,522 and 1,554; eval/ticker 1,265 and 1,295; 1,105 to 1,315 over look-backs 256 to 8);
+          pt_arithmetic.out section 8.
+FIX       fixes.json PT-3 (one entry).
+
+PT-4  MAJOR
+LOCATION  PR-1.3 table, U2 threshold (l.91)
+ERROR     "replicated on at least two of C1 to C3 at one look-back or on the pooled design's confirmation
+          partition": neither the plan (P748-750, the pooled design: megacap5, sector5, C1 and C2 2015-2022, 20
+          tickers) nor this file defines a confirmation partition of the pooled design. An undefined alternative
+          branch of a replication rule is a forking path the pre-registration exists to close. Note also that the
+          pooled design holds D's megacap5 and sector5 2015-2022 rows: only its C1 and C2 tickers lie outside D, and
+          none of its dates does (D spans 2015-2023), so no partition of it is a fresh period.
+EVIDENCE  plan P748-750; study A.4 L79-99.
+FIX       fixes.json PT-4 (one entry): defer its definition to L5's file, before any pooled result is read, and state
+          the overlap; or delete the branch.
+
+PT-5  MAJOR
+LOCATION  PR-4.2 LD1 (l.236-237)
+ERROR     "A step is a split-adjustment defect when its factor is within 5% of the reciprocal, or of the ratio, of a
+          split": applied to `market_cap` (a fundamental column, LD2 names it), the raw step factor is the share
+          step times that day's close ratio (market_cap = close x total_shares, G922). Four of the six #562 split
+          events fall outside 5%: AAPL x3.754 (6.2% from 4), NVDA 2021 x4.219 (5.5%), AMZN x22.101 (10.5% from 20),
+          GOOGL x21.372 (6.9%). Under PR-4.2 they are "other steps ... listed, not ruled defects", so PR-4.3 would rule
+          `market_cap` USABLE on AAPL, NVDA, AMZN and GOOGL datasets, the DATA factor would not correct it, and E0's
+          share would miss it, though `market_cap` carries the study's mechanism-2 maximum (|z| 85.7, fold 2,
+          probe d2_thetaauto). The total_shares steps all pass (within 0.0-0.7%).
+EVIDENCE  tmp/reeval/ld/split_scan_all.out (x_shares, x_mcap, x_close per step; x_mcap = x_shares x x_close);
+          pt_split_gaps.out; G922.
+FIX       fixes.json PT-5 (one entry): divide market_cap's factor by the same rows' close ratio (i.e. test the
+          implied share count) before the 5% test.
+
+PT-6  MINOR
+LOCATION  PR-4.2 LD3 (l.242)
+ERROR     "every dividend shown by a `close` against `adj_close` return difference above 1e-4": ten NVDA dividends
+          (2023-09-06 to 2025-12-04; twelve cache rows across NVDA_2017-2024 and NVDA_2019-2026) differ by only 4.7e-5
+          to 9.2e-5, so LD3 cannot see whether those are present (they sit in D megacap5 2017-2024's test partition
+          and in C3). Non-dividend rows differ by at most 1.005e-6 (NVDA 2015-06-17), so 1e-5 separates the two
+          classes by a factor of 10 on each side, where 1e-4 does not.
+EVIDENCE  pt_cache_checks.out ("dividend with |dret| <= 1e-4" lines; "nondiv max|dret|").
+FIX       fixes.json PT-6 (one entry): threshold 1e-5, with the measured margins.
+
+PT-7  MINOR
+LOCATION  PR-4.2 LD2 (l.238-240)
+ERROR     LD2's tolerances list only share counts and market caps at or below 0 (or shares below 100,000). Under the
+          study's `fundamentals_fill: zero` (its base config), 0.17.1 also zero-fills `days_since_report` on every
+          row no filing precedes (G934-936), the same rows whose shares are zero-filled (GOOGL, 24 to 272 window-end
+          rows per megacap5 2015-2022 dataset). The plan's LD2 covers "zero, placeholder or forward-filled
+          fundamentals" (P467); LD6's ">= 0" test passes those zeros, so nothing flags them.
+EVIDENCE  G925, G934-936; util/ad-hoc/2026-12-01_lmu_equities_base_2015-2022.yaml (fundamentals_fill: zero);
+          split_scan_all.out.
+FIX       fixes.json PT-7 (one entry).
+
+PT-8  MINOR
+LOCATION  PR-4.7 (l.271)
+ERROR     "fold 2's r2 is at least -1 (no blow-up, by the study's definition)": the study defines no blow-up
+          threshold (it calls -10.8 one of its three mechanisms and describes cv_r2 -11.70 as "sinks", F.2 L578-579);
+          "a fold r2 below -1" is the plan's N8 (P421) and this file's PR-6.5.
+EVIDENCE  grep of the study for "below -1": none; P421.
+FIX       fixes.json PT-8 (one entry).
+
+PT-9  NIT (statement confirmed; precision)
+LOCATION  PR-4.7 (l.272-273)
+ERROR     "trend-driven covariate shift, the study's mechanism 2, can leave |z| above 10 without any defect" is
+          true, but the study's own headline for mechanism 2 ("|z| 5 to 86", C.3 L356) has its 86 on `market_cap` in
+          fold 2, the #562-defective column at AAPL's split step; the defect-free cases are folds 0, 1, 3 (71, 32, 12
+          on week52_low and days_since_week52_high). Citing "mechanism 2" without that invites the wrong example.
+EVIDENCE  probes/gcv_abstention_aapl2017lb64_d2_thetaauto.json, per-fold max_abs_eval_z and max_z_column.
+FIX       fixes.json PT-9 (one entry).
+
+PT-10 MINOR
+LOCATION  PR-1.2e (l.78)
+ERROR     "Folds are embargoed by h sessions": build_folds' embargo is in windows per ticker and defaults to one
+          look-back (F83); an explicit smaller embargo is honoured with a WARNING that "an eval window's history can
+          overlap a train window's" (F84-86). For h below the look-back (h 1 to 21 at look-back 32, h 1 to 42 at 64) an
+          embargo OF h would lower the default and reopen that input overlap. The target-overlap property the
+          sentence wants needs at least h (max(look-back, h)); with `target_dt` set to the horizon's calendar span
+          (PR-1.2d), build_folds' label-availability filter (F102) already drops every training row whose target
+          reaches the first eval day.
+EVIDENCE  _folds.py lines 83-86, 95-103.
+FIX       fixes.json PT-10 (one entry).
+
+PT-11 NIT
+LOCATION  PR-7.2 (l.380-381)
+ERROR     The anomaly cells are under-specified: mechanism 3's d (16) is not stated, and "F.1's two megacap5
+          raw-input volatility cells" are not named (the study's text says only "the worst -2.20 and -2.56 on
+          megacap5"). K26 names them: megacap5 2015-2022 look-back 32 (R2 -2.201) and megacap5 2017-2024 look-back 64
+          (R2 -2.558), linear/gcv, d 16, theta auto, previous, target |y|.
+EVIDENCE  probes/gcv_abstention_aapl2017lb64_d16_theta21.json; validation/corrections_check_round1.txt K26 (l.318-319).
+FIX       fixes.json PT-11 (two entries).
+
+PT-12 MAJOR
+LOCATION  PR-7.1 (l.375-377) with PR-7.4 (l.386-388)
+ERROR     The factorial's INPUT (raw vs `logrel`) and ALIGNMENT (previous vs current) contrasts for carried row (d),
+          linear/gcv, sit on measured blow-ups: mean cv_r2 -31,642 for `logrel`/previous, -113,106 for
+          `logrel`/current and -295,856 for raw/current, against -0.2162 as run (study D L389, L415, L420; F.2 L578-579
+          shows the same on |y|). PR-7.4's main effect is a MEAN of level contrasts over the selected cells, so row
+          (d)'s 1e4-1e5 contrasts would dominate E3's (INPUT) and E1/E3's (ALIGNMENT) main effects across every row
+          and dataset, and PR-3.3's verdict would read a GCV pathology as the cause's effect. PR-6.5 already treats
+          fold r2 below -1 by rank order for N8; PR-7.4 has no such rule. (Design call for the orchestrator; the
+          fact is the study's.)
+EVIDENCE  study L386-389, L414-422; PR-7.3's primary outcome, pooled R2 against the train mean, is a ratio of summed
+          squared errors (harness pooled_metrics, HN594-604), so a blown-up fold dominates it as it dominates cv_r2.
+FIX       fixes.json PT-12 (one entry): blow-up cells enter by A.6 outcome and fold-r2 rank, as in PR-6.5, with the
+          study's values cited.
+
+PT-13 NIT
+LOCATION  PR-6.5(b) (l.359-360)
+ERROR     The enumeration of the study's d trends omits S1's linear/gcv d sweep (g01 block d-linear-gcv, d 1..32,
+          eigen route at d 24 and 32), whose d 1-6 means C.3 quotes (-83, -248, -434, -348) and E.1's service column
+          carries. (c) would still catch its cells; (b) as written does not test its argmax or signs.
+EVIDENCE  pt_grids.py output (g01 blocks d-rff-r1 and d-linear-gcv); study L343-345, L444-455.
+FIX       fixes.json PT-13 (one entry).
+
+PT-14 NIT
+LOCATION  1.3 rationale, U3 (l.114-115)
+ERROR     "QLIKE and MSE on variance are the losses whose ranking a noisy variance proxy does not distort": Patton
+          (2011) characterises a robust FAMILY of losses, of which MSE and QLIKE are two members.
+FIX       fixes.json PT-14 (one entry).
+
+PT-15 NIT
+LOCATION  1.4 (l.134-135)
+ERROR     "C1 to C3 for confirmation, C4 read once" reads as if these were fresh. The study has read all of them
+          (G.2 to G.4; g10 post hoc), and four of C4's twelve partitions were scored inside C3's pool before C4's
+          "read once" (A.4 L97-98).
+FIX       fixes.json PT-15 (one entry).
+
+PT-16 NIT
+LOCATION  PR-3.3 REFUTED (l.210-211), under "ratifying Part 1.2"
+ERROR     The plan's Part 1.2 (P53) asks for an equivalence margin BELOW the change T1.2 measures, and a floor below
+          the SESOI; this file sets the margin at m_u and the floor "at or below". A ratification that moves a bound
+          to the boundary should say so.
+FIX       fixes.json PT-16 (one entry) records the difference; alternatively set the margin strictly below m_u.
+
+PT-17 NIT
+LOCATION  PR-1.2a (l.64)
+ERROR     The plan's T3.5 (P746) says the grid "includes the 5- and 22-day horizons" and cites its lag probe at h 22;
+          this grid has 21. Under PR-0.6 this file governs, but the change should be stated so the plan's next
+          version aligns.
+FIX       fixes.json PT-17 (one entry).
+
+Arithmetic and formulae confirmed with no finding (for the record): U2's table and formula; Sheppard's orthant
+formula; rho = 2 sin(pi rho_s / 6); rho = sin(pi (p - 1/2)); DeltaS2 = R2 (1 + S^2)/(1 - R2) solved for R2
+(Campbell-Thompson); 0.60^2 - 0.50^2 = 0.11; the float32 bound (1.49e-8 for |x| < 0.3; data max 0.261); 823/10 =
+82.3; Newey-West lag floor(4 (T/100)^(2/9)) = 7 at T 1,265-1,295 and 4 at T 176; 189 = 9 x 21; LD4's 5e-6 against
+the archive (max 1.005e-6); LD1's 130-session window (max gap 74); juniper-data 0.17.1's 100,000-share floor.

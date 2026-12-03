@@ -1,0 +1,82 @@
+[
+  {
+    "id": "S2-1",
+    "old": "its replication rule, its lag rule), since a power measured for one test does not license an absence claim made",
+    "new": "its replication rule, its lag rule; for U1, whose own test's null boundary is the break-even SESOI_U1,h itself, where it passes at about its size, so that its floor cannot fall below SESOI_U1,h, the same test on the gross, before-cost block return; for U5, the test of the use case whose SESOI_U5,h it takes; for U3, PR-2.1's F_U3), since a power measured for one test does not license an absence claim made"
+  },
+  {
+    "id": "S2-2",
+    "old": "structure; the lowest floor among T1.2's configurations on the dataset decides, the others reported) exceeds",
+    "new": "structure; the lowest floor among the study's own configurations as it ran them on the dataset (its carried rows on return targets, the positive control on volatility targets) decides, its interval widened by Bonferroni over the K configurations compared, K stated; the others, and every configuration L5 adds to T1.2, reported) exceeds"
+  },
+  {
+    "id": "S2-9",
+    "old": "SESOI_u,h with its bootstrap interval above it; REFUTED when the interval lies at or below it; otherwise",
+    "new": "SESOI_u,h with its bootstrap interval above it under PR-3.9's outcome and under the harness-lag outcome alone; REFUTED when the interval, under PR-3.9's outcome, lies at or below it; otherwise"
+  },
+  {
+    "id": "S2-3",
+    "old": "z the one-sided normal quantile at the Holm level PR-3.4 applies to the share (2.49 in all\n    at an unadjusted 0.05)",
+    "new": "z the one-sided normal quantile at the Bonferroni level alpha / k, k the number of shares in U3's family (PR-3.4;\n    Holm's first-step level, fixed by k before any result and never by the share's rank, which would give the\n    last-ranked share, the REFUTED candidate, alpha itself: 2.49 at an unadjusted 0.05)"
+  },
+  {
+    "id": "S2-4",
+    "old": "below m_u on the pooled design at h (PR-3.2; the smallest over T1.2's configurations there), a well-powered null",
+    "new": "below m_u on the pooled design at h (PR-3.2; the smallest over T1.2's configurations there whose m_u has a Monte Carlo 95% interval above 0, never SESOI_u,h in its place: where none has, no fitted-kind effect meets this condition), a well-powered null"
+  },
+  {
+    "id": "S2-5",
+    "old": "the same target (the plan's E5 row). Otherwise INCONCLUSIVE, or NOT MEASURABLE where a floor is at or above",
+    "new": "the same target (the plan's E5 row): the model's one-sided 95% upper bound of theta+ on the pooled design at h lies below the smaller of those effects' 95% lower bounds, mapped by PR-2.3, a fitted-kind effect compared with the model's theta+ and a population-kind one with T1.2's mean theta+ for the model at that injected level. Otherwise INCONCLUSIVE, or NOT MEASURABLE where a floor is at or above"
+  },
+  {
+    "id": "S2-6",
+    "old": "(mean block length at least its\n    dependence length, h for an h-session target: a floor, which PR-3.1's b, at least 2h, meets) and rejects there\n    within Monte Carlo error of nominal;",
+    "new": "(mean block length PR-3.1's b, and again 2b, where the plan asks at least its dependence length, h for an\n    h-session target: a block of h keeps about 0.73 of an h-overlapping target's long-run variance, and at h 1 on the\n    volatility rows it is i.i.d. resampling, on which no Newey-West lag is oversized: PR-0.7 (10)) and rejects there,\n    at b and at 2b, within Monte Carlo error of nominal;"
+  },
+  {
+    "id": "S2-6b",
+    "old": "where the plan's E5 row admits the pooled design's floor or its oracle's bound (PR-5.5).",
+    "new": "where the plan's E5 row admits the pooled design's floor or its oracle's bound (PR-5.5);\n  - (10) the Newey-West calibration of the plan's Part 10 resamples at PR-3.1's b and 2b, where the plan asks a mean\n    block length of at least the dependence length, h for an h-session target (PR-3.8)."
+  },
+  {
+    "id": "S2-7a",
+    "old": "SESOI_U1,h = rho^2 with rho = c / (2 m_h), where m_h is",
+    "new": "SESOI_U1,h = rho^2 with rho = c p_h / m_h, p_h the probability that the sign of the oracle forecast of the structure the verdict is judged on (T1.2's in-span structure unless L5's pre-registration names another: PR-3.2) changes between consecutive h-blocks, fixed with that structure before any result, and 1/2 where no structure applies (E4's comparison, PR-5.4's literature effects: rho = c / (2 m_h)); m_h is"
+  },
+  {
+    "id": "S2-7b",
+    "old": "optimal linear forecast's R2. Assumptions stated with each value: ellipticity, and signs independent across\n    blocks. A persistent forecast breaks even lower still, so the value is an upper bound on the break-even R2; one\n    change per block would quadruple it, and a larger SESOI biases verdicts toward absence (PR-1.3's rationale).",
+    "new": "optimal linear forecast's R2; a forecast whose sign changes on a fraction p_h of blocks pays c p_h per block and\n    breaks even at rho m_h = c p_h, so independent signs (p_h 1/2) give c/2 and a persistent forecast breaks even\n    lower (at p_h 0.144, (2 p_h)^2 = 0.083 of the independent-sign value). Assumptions stated with each value:\n    ellipticity (for a near-Gaussian forecast and heavier-tailed returns the rule earns rho sd(y_h) sqrt(2/pi), more\n    than rho m_h, so the value overstates the break-even R2 somewhat), and p_h (PR-1.3's rationale)."
+  },
+  {
+    "id": "S2-7c",
+    "old": "The break-even assumes a change on half the blocks, the expected turnover of a forecast whose signs are independent\n  across blocks, rather than one change per block. A persistent forecast changes position less often and breaks even\n  lower still, so the SESOI is an upper bound on the break-even R2, and it is not conservative here: a larger SESOI\n  biases verdicts toward absence, since every use this file makes of a SESOI (REFUTED's margin and floor, E4's\n  REFUTED, U5's measurability) is easier to pass with a larger one, which is why one change per block, four times the\n  value, is not used.",
+    "new": "The break-even uses the sign-change rate p_h of the oracle forecast of the structure a verdict is judged on\n  (PR-2.1), a property of the injected signal fixed before any result, and a change on half the blocks (independent\n  signs) only where no structure applies, never one change per block. A SESOI above the break-even is not\n  conservative here: a larger SESOI biases verdicts toward absence, since every use this file makes of a SESOI\n  (REFUTED's margin and floor, E4's REFUTED, U5's measurability) is easier to pass with a larger one, and a memory\n  readout over a theta-session window is persistent block to block at short h, where independent signs would\n  overstate its break-even many times."
+  },
+  {
+    "id": "S2-7d",
+    "old": "SESOI_U1,h = (c / (2 m_h))^2, the break-even R2 (PR-2.1)",
+    "new": "SESOI_U1,h = (c p_h / m_h)^2, the break-even R2 (PR-2.1)"
+  },
+  {
+    "id": "S2-7e",
+    "old": "| SESOI_U1,h (c = 10 bp) |",
+    "new": "| SESOI_U1,h (c = 10 bp, p_h = 1/2) |"
+  },
+  {
+    "id": "S2-8",
+    "old": "two one-sided tests reject at alpha 0.05, the 90% interval of Delta (on theta+) lying within",
+    "new": "two one-sided tests reject at Holm's level over the family PR-3.4 names (each share's TOST p-value the larger of its two one-sided p-values; alpha 0.05 for a share alone in its family), the 1 - 2 alpha_j interval of Delta (on theta+) lying within"
+  },
+  {
+    "id": "S2-10",
+    "old": "(Part 7), m_u and F are averaged over the same cells with the same weights.",
+    "new": "(Part 7), m_u and F are averaged over the same cells with the same weights, a censored floor (above T1.2's top level, PR-3.6) in any of them making the averaged F censored, at or above SESOI_u,h."
+  },
+  {
+    "id": "S2-11",
+    "old": "(on raw R2 one fold of\n  the first, r2 -3.9e13 in the study's C.3, would decide any mean it entered)",
+    "new": "(the plan's E0 row: \"Reported beside the share, not as it\";\n  they are named before any run, so leaving them out depends on no result of this arc)"
+  }
+]

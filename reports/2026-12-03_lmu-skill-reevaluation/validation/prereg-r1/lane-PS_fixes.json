@@ -1,0 +1,282 @@
+[
+ {
+  "id": "PS-1",
+  "old": "SESOI_U1,h = sin^2(pi c / (2 m_h)), the break-even R2 (PR-2.1)",
+  "new": "SESOI_U1,h = (c / (2 m_h))^2, the break-even R2 of a sign rule whose signs are independent across blocks (PR-2.1)"
+ },
+ {
+  "id": "PS-1",
+  "old": "Costs are\n  charged on every position change, and the break-even assumes one change per block, which overstates costs for a\n  persistent forecast (a conservative SESOI).",
+  "new": "Costs are\n  charged on every position change; the break-even assumes a change on half the blocks (a forecast whose signs are\n  independent across blocks). A persistent forecast changes less often and breaks even lower, so the SESOI is an upper\n  bound on the break-even R2, which is not conservative here: every use this file makes of a SESOI (REFUTED's margin\n  and floor, E4's absence, U5's measurability) is easier to pass with a larger one."
+ },
+ {
+  "id": "PS-1",
+  "old": "| SESOI_U1,h (c = 10 bp) | 0.0119 | 0.0024 | 0.00057 | 0.00019 |",
+  "new": "| SESOI_U1,h (c = 10 bp) | 0.0012 | 0.00024 | 0.000058 | 0.000019 |"
+ },
+ {
+  "id": "PS-1",
+  "old": "They cross near h 5. At h 1, U1's SESOI lies inside the range the study's oracle could detect on one ticker (R2\n  0.006 to 0.025 at 80% power: its I.1).",
+  "new": "They cross between h 1 and h 2. At h 1, U1's SESOI lies below the range the study's oracle detects at 80% power on\n  one ticker (R2 0.006 to 0.025: its I.1) and on a five-ticker pool (0.0013 to 0.006), so a U1 verdict at h 1 on any\n  design the study ran is NOT MEASURABLE by construction."
+ },
+ {
+  "id": "PS-1",
+  "old": "  - SESOI_U1,h = rho^2 with rho = sin(pi c / (2 m_h)), where m_h is the mean absolute deviation of y_h from its fold\n    train mean over the eval rows, pooled over the dataset's tickers. Derivation: for a zero-mean bivariate normal\n    forecast and target with correlation rho, the sign agreement rate is p = 1/2 + arcsin(rho)/pi (Sheppard's\n    formula); a sign rule earns about m_h (2p - 1) per block before costs (treating |y_h| as independent of\n    agreement: an approximation, stated with each value), which breaks even at 2p - 1 = c / m_h; and rho^2 is the\n    optimal linear forecast's R2.",
+  "new": "  - SESOI_U1,h = rho^2 with rho = c / (2 m_h), where m_h is the mean absolute deviation of y_h from the mean U1's\n    metric demeans by (PR-1.3), over the eval rows, pooled over the dataset's tickers. Derivation: for a forecast and\n    target whose joint distribution is elliptical (the bivariate normal included) with correlation rho, E[y | x] is\n    linear in x, so a long/short rule on the forecast's sign earns exactly rho m_h per block before costs\n    (E[sign(x) y] = rho E|y|; treating |y_h| as independent of agreement would give (2/pi) arcsin(rho) m_h, about 0.64\n    of it, and overstate the break-even R2 by about pi^2/4 = 2.47); a rule whose signs are independent across blocks\n    changes position on half of them, paying c/2 per block, and breaks even at rho m_h = c/2; rho^2 is the optimal\n    linear forecast's R2. Assumptions stated with each value: ellipticity, and signs independent across blocks (a\n    persistent forecast breaks even lower, so the value is an upper bound on the break-even R2)."
+ },
+ {
+  "id": "PS-2",
+  "old": "Delta is the cause's effect on a statistic theta: pooled\n  R2 against the train mean per cell on return targets (U1, U2), the QLIKE ratio on volatility targets (U3).",
+  "new": "Delta is the cause's effect on a statistic theta: pooled\n  R2 against the train mean per cell on return targets (U1, U2); on volatility targets (U3), theta = 1 - r0, r0 the\n  ratio of the model's mean QLIKE loss to that of the per-ticker train-mean variance forecast (PR-1.3's third\n  baseline, the volatility counterpart of the train mean) on the same rows. Each enters as its skill part,\n  theta+ = max(theta, 0), before any contrast is taken, so that a correction that only removes variance from a cell\n  without skill (theta at or below 0 before and after) contributes 0 however large its change in theta (PR-3.3)."
+ },
+ {
+  "id": "PS-2",
+  "old": "SUPPORTED: the one-sided 95% lower bound of Delta, in the direction that restores skill, exceeds 0 and the point\n    estimate is at least m_u;",
+  "new": "SUPPORTED: the one-sided 95% lower bound of Delta (on theta+, PR-3.1), in the direction that restores skill,\n    exceeds 0 and the point estimate is at least m_u. A change that only moves theta toward 0 from below (variance\n    removed: the study's C.1, \"it is entirely the removal of variance. It is not skill\") is 0 on theta+ and is\n    reported beside the verdict as VARIANCE ONLY;"
+ },
+ {
+  "id": "PS-3",
+  "old": " or the correction changes an A.6 confirmation outcome (consistent skill on two of C1 to\n    C3 at one look-back) of a carried or re-selected row.",
+  "new": " a change in an A.6 confirmation outcome (consistent skill on two of C1 to C3 at one\n    look-back, PR-3.8), or in the use case's own fit-for-purpose outcome (PR-1.3), of a carried or re-selected row is\n    reported beside the verdict and decides nothing by itself: A.6 is no use case's threshold (Q6), a flip has no\n    direction, target or size, and near the boundary it is a draw of noise (the study's row (a) passed `dm_t` > 2 at\n    R2 +0.0001, its F.1)."
+ },
+ {
+  "id": "PS-3",
+  "old": "The decisive A.6 outcomes are the\n  carried rows'",
+  "new": "The A.6 outcomes reported beside\n  it (PR-3.3) are the carried rows'"
+ },
+ {
+  "id": "PS-4",
+  "old": "plus the anomaly cells (C.3 mechanism 3: AAPL 2017-2024, look-back 64, theta 21, linear/gcv; F.1's two megacap5\n  raw-input volatility cells).",
+  "new": "plus the anomaly cells (C.3 mechanism 3: AAPL 2017-2024, look-back 64, theta 21, linear/gcv; F.1's two megacap5\n  raw-input volatility cells), which are crossed but enter no main effect: PR-4.7 reports them beside the share, not as\n  it, and one fold of the first scored r2 -3.9e13 (the study's C.3), so it would decide any mean it entered."
+ },
+ {
+  "id": "PS-4",
+  "old": "is the mean over the selected cells of its level contrast,",
+  "new": "is the mean over the selected cells of its level contrast on theta+ (PR-3.1),\n  which is bounded, so that no catastrophic cell decides it (C.3's linear/gcv blow-ups; under linear/gcv the study\n  found `logrel` catastrophic, its H3, and `current` taking raw inputs from -0.934 to -11.70 cv_r2 on volatility, its\n  F.2: both are PR-7.1 levels),"
+ },
+ {
+  "id": "PS-5",
+  "old": "  - SESOI_U3 = delta_3 (a QLIKE ratio); its counterpart in the |y| R2 statistic of the study's positive control is\n    calibrated by T1.3, not mapped by formula.",
+  "new": "  - SESOI_U3 = delta_3 on the ratio of mean QLIKE losses (PR-1.3). In Part 3's statistic (theta = 1 - r0, PR-3.1) it\n    is the change delta_3 q, q the stronger baseline's (HAR's or GARCH(1,1)'s) mean QLIKE over the train-mean\n    forecast's on the same rows. So m_U3 = delta_3 q, with no attenuation map (theta is the fitted model's own loss\n    ratio, not an injected population effect), and U3's floor F_U3 is the change in theta that Part 3's test detects\n    at 80% power (2.49 times the joint bootstrap's standard error of Delta, one-sided alpha 0.05), compared with\n    delta_3 q wherever Part 3 compares F with SESOI_U3. T1.2 injects no volatility signal and T1.3 injects no effect of\n    a stated size, so neither can supply them. The |y| R2 of the study's positive control is reported beside, as\n    T1.3 calibrates it, and decides no U3 verdict."
+ },
+ {
+  "id": "PS-5",
+  "old": "- **PR-7.3 Outcome.** Pooled R2 against the train mean per cell (primary); cv_r2, `dm_t` and the A.6 outcome\n  (reported).",
+  "new": "- **PR-7.3 Outcome.** theta+ per cell (PR-3.1, primary): pooled R2 against the train mean on the return-target rows;\n  1 - r0 on the positive-control and other volatility rows, whose |y| forecasts enter QLIKE as PR-1.3 converts them;\n  return-target and volatility rows never enter one mean. cv_r2, R2 on |y|, `dm_t` and the A.6 outcome are reported."
+ },
+ {
+  "id": "PS-6",
+  "old": "split recorded for that ticker in the cache within the 130 sessions before it (the filing lag).",
+  "new": "split recorded for that ticker in the cache within the 130 sessions before it (the filing lag). For `market_cap`\n    the factor tested is that of `market_cap / close` (the implied share count; `close` is split-adjusted), because\n    the step's session also carries that session's price move into `market_cap`: the plan's Part 3.3 steps x3.754,\n    x4.219, x22.101 and x21.372 (AAPL, NVDA 2021, AMZN, GOOGL) lie 5.5% to 10.5% from their splits' 4, 4, 20 and\n    20 (implied moves -5.6%, +5.1%, +10.4%, +7.7%), so the 5% test alone would list, not rule, four of\n    juniper-data#562's six `market_cap` steps."
+ },
+ {
+  "id": "PS-7",
+  "old": "- **PR-3.2 The margin.** m_u is the change T1.2 measures in theta (T1.3 for U3) for an injected effect of size\n  SESOI_u,h on the same configuration and dataset (h = 1 for the study's cells, which all use the next-day target).\n  F is the fitted-model floor for the signal structure the cause would hide.",
+  "new": "- **PR-3.2 The margin.** For U1 and U2, m_u is T1.2's mean of theta+ over its repetitions at an injected effect of\n  size SESOI_u,h minus its mean at an injected 0, on the cell's as-run configuration and dataset (h = 1 for the\n  study's cells, which all use the next-day target), for the in-span linear structure unless L5's pre-registration\n  names another for the cause before any T1.2 result is read; for a Delta averaged over cells (Part 7), m_u and F are\n  averaged over the same cells with the same weights. Where m_u's Monte Carlo 95% interval reaches 0 (the fitted\n  model does not respond to an effect of that size), PR-3.3 uses SESOI_u,h in place of m_u and takes F as above\n  SESOI_u,h. F is the fitted-model floor (T1.2, 80% power, under the test PR-2.4 names) for that structure,\n  configuration and dataset. For U3, m_U3 and F_U3 are PR-2.1's."
+ },
+ {
+  "id": "PS-8",
+  "old": "  - E4's presence, per use case: present for u at h when the fitted-model floor F_h (T1.2, 80% power) exceeds",
+  "new": "  - F is T1.2's 80%-power level under the decision rule it is read for, never another: for E4's presence, the study's\n    protocol (A.6 on one dataset, PR-3.8); for a use case's absence claim (PR-1.3) and for Part 3's REFUTED, that use\n    case's own test as PR-1.3 states it (its alpha, its Holm level over the eight horizons, its replication rule, its\n    lag floor), since a power measured for one test does not license an absence claim made with a less powerful one;\n  - E4's presence, per use case: present for u at h when the fitted-model floor F_h (T1.2, 80% power) exceeds"
+ },
+ {
+  "id": "PS-9",
+  "old": "with mean block length at least\n  max(h, 7) (7 is the study's Newey-West lag on its pools), B = 2,000, percentile intervals.",
+  "new": "with a mean block length fixed by\n  rule, not chosen: b = max(2h, 15, b_PW), b_PW being Politis and White's automatic choice (with its 2009\n  correction) on the per-date loss differential of the as-run cells, computed before any corrected cell is read; the\n  interval used is the wider of those at b and at 2b. B = 2,000 (10,000 where a Holm level, PR-3.4, needs a tail\n  beyond the 1st percentile), percentile intervals. A mean block of h captures about 0.73 of an h-overlapping target's\n  long-run variance, and a block of 7 only 0.13 to 0.46 of a loss differential with the study's volatility\n  autocorrelation (two-component autoregressions fitted to its F.1: ACF(1) up to 0.68, ACF(20) 0.06 to 0.13), the\n  dependence that took the positive control from 20 of 20 datasets at lag 7 to 7 at lag 30."
+ },
+ {
+  "id": "PS-10",
+  "old": "Every HAC inference on an overlapping target uses Newey-West lags of at least h, or non-overlapping samples (one row\n  in h).",
+  "new": "Every HAC inference on an overlapping target uses non-overlapping samples (one row in h, the blocks starting at\n  each fold's first eval row) with Student t critical values on the number of blocks, or Newey-West (Bartlett) lags of\n  at least 2h with fixed-b critical values (Kiefer and Vogelsang 2005), or PR-3.1's bootstrap. At lag h alone the\n  Bartlett estimator converges to about 2/3 of an h-overlapping target's long-run variance: a one-sided 5% test has\n  asymptotic size 0.09, and 0.09 (h 21) to 0.11 (h 63) at 1,080 dates (this review's simulation; non-overlapping t:\n  0.05)."
+ },
+ {
+  "id": "PS-11",
+  "old": "on returns demeaned by the fold's train mean, the mean net-of-cost return per non-overlapping h-block of a long/short rule on the sign of the forecast's deviation from that mean; costs c per round trip on every position change",
+  "new": "on returns demeaned by their eval block's own mean (per ticker and fold: a property of the target, not of the forecast, so any constant position earns exactly zero and only timing is credited), the mean net-of-cost return per non-overlapping h-block (the blocks starting at each fold's first eval row) of a long/short rule on the sign of the forecast's deviation from the fold's train mean, summed per block over an equal-weight book of the dataset's tickers; costs c per round trip on every position change"
+ },
+ {
+  "id": "PS-11",
+  "old": "that mean > 0 at one-sided alpha 0.05 on at least two of C1 to C3 at one look-back (the study's replication rule, A.6), Holm across the horizons tried",
+  "new": "that mean > 0 at one-sided alpha 0.05 on at least two of C1 to C3 at one look-back (the study's replication rule, A.6): per horizon, the claim's p-value is the second smallest of the three sets' p-values at the look-back L5's pre-registration declares (both look-backs enter the family if both are tried), and Holm runs over all eight horizons of the grid, reported or not"
+ },
+ {
+  "id": "PS-11",
+  "old": "The\n  returns are demeaned by the train mean so that the drift is neither credited nor charged: in a rising market an\n  always-positive forecast would \"earn\" the drift without any skill",
+  "new": "The\n  returns are demeaned by each eval block's own mean so that the drift is neither credited nor charged. Demeaned by\n  the train mean instead, any forecast whose deviations lean one way earns the gap between the eval and train drifts:\n  on stationary returns a constant long position passes the one-sided 5% test 8.2% of the time, and on C1 and C2,\n  which share 2015-2022, both at once 4.4% of the time against 0.7% for independent sets (this review's\n  simulation). In a rising market an always-positive forecast would \"earn\" the drift without any skill"
+ },
+ {
+  "id": "PS-12",
+  "old": "QLIKE loss (MSE on variance beside it); forecasts floored at a stated positive minimum",
+  "new": "QLIKE loss in Patton's normalised form, L = v/f - log(v/f) - 1 for proxy v and variance forecast f, which is non-negative, so a ratio of means keeps its direction (the form log f + v/f is negative at daily scales, where such a ratio reads the better model as the worse); rows whose proxy is 0 (a flat close: L is infinite) are dropped for every model alike and counted; every forecast, the baselines' included, floored at 1% of its fold's per-ticker train-mean proxy; a forecast g of the absolute return enters as k g^2, k the fold's train mean of y_1^2 over its train mean of g^2; MSE on variance beside it"
+ },
+ {
+  "id": "PS-12",
+  "old": "the one-sided 95% upper bound of the mean QLIKE ratio (model over baseline) below 1 + delta_3",
+  "new": "the one-sided 95% upper bound of the ratio of mean QLIKE losses (the model's mean over the baseline's, on the same rows; never a mean of per-row ratios, whose denominators approach 0) below 1 + delta_3, Holm over the grid's eight horizons as for U1"
+ },
+ {
+  "id": "PS-13",
+  "old": "Each share verdict is given for U1 and U2 (or U3 for volatility), in Q6's order.",
+  "new": "Each share verdict is given for U1 and U2 (or U3 for volatility), in Q6's order.\n  Within a use case, the SUPPORTED bounds of every share Part 3 judges (E0, E1, E3 and their interactions) form one\n  family, each taken at Holm's level (the bootstrap quantile at alpha / (k - j + 1) for the j-th smallest of k\n  p-values): at h 1, where m_u is near 0 (SESOI_U2,1 is 0.00044), SUPPORTED is otherwise a nominal 5% significance\n  test per cause."
+ },
+ {
+  "id": "PS-14",
+  "old": "Where\n  Part 7's factorial covers the cells, Delta is the cause's main effect there; elsewhere it is the paired change from\n  the study's cells to the corrected cells.",
+  "new": "Each\n  share has one decisive Delta: where Part 7's factorial crosses the cause, its main effect there; otherwise the\n  paired change from the study's cells to the corrected cells on the carried rows' cells. Every other recomputation\n  (LD's beyond the factorial, PR-4.4; N8's, PR-6.5) is reported beside it with its interval and decides no share."
+ },
+ {
+  "id": "PS-14",
+  "old": "- **PR-6.6 E1's share** follows Part 3, from N8's recomputations and the factorial's MEMORY factor (Part 7), judged\n  against T1.2's floors in S.",
+  "new": "- **PR-6.6 E1's share** follows Part 3 on one Delta, the factorial's MEMORY main effect (Part 7; ALIGNMENT's too, if\n  PR-7.5 credits it to E1); N8's recomputations (PR-6.5) are reported beside it and decide no share; judged against\n  T1.2's floors in S."
+ },
+ {
+  "id": "PS-15",
+  "old": "A factor whose two levels give a cell identical inputs (DATA where LD rules every column\n  the cell uses USABLE; MEMORY where both routes are within N3's FAITHFUL gate on the cell's inputs) is dropped for\n  that cell, and the cell's k is stated.",
+  "new": "A factor that cannot act in a cell is dropped for that cell, and the cell's k is stated:\n  DATA where LD rules every column the cell uses USABLE; MEMORY where the cell's eigen route is graded ADEQUATE or\n  better by N3 and N4 on the cell's inputs (Gate G1 already accepts such cells; at d 16 the eigen route's normwise\n  error is near 2e-9, the plan's Part 3.3, above FAITHFUL's 1e-12, so the FAITHFUL test would keep MEMORY there and\n  its near-zero contrasts would halve MEMORY's main effect by dilution alone)."
+ },
+ {
+  "id": "PS-15",
+  "old": "averaged over the other factors' levels;",
+  "new": "averaged over the other factors' levels present in the cell, the mean running only over the cells in\n  which the factor acts (a cell where it is dropped is listed and does not enter; the count of cells is stated);"
+ },
+ {
+  "id": "PS-16",
+  "old": "DATA (as minted; LD-ruled: corrected or dropped columns);",
+  "new": "DATA (as minted; LD-ruled: corrected or dropped columns; where a\n  column is dropped, a placebo arm drops instead the USABLE column of the nearest level-to-spread ratio on the cell's\n  train folds, and DATA's contrast is the ruled arm's minus the placebo arm's, since dropping any raw column also\n  removes free directions, E6, and a large-scale input, E3);"
+ },
+ {
+  "id": "PS-16",
+  "old": "the largest eval |z| of the\n  `total_shares` memory columns falls by at least a factor of 10",
+  "new": "the largest eval |z| of the\n  `total_shares` memory columns falls by at least a factor of 10 (where the ruling drops the column, PR-7.1's placebo\n  arm must leave fold 2's r2 below -1)"
+ },
+ {
+  "id": "PS-16",
+  "old": "corrected R2 against the train mean exceeds 0, and partly explained when it rises by at least half the distance to 0.",
+  "new": "corrected R2 against the train mean exceeds 0, and partly explained when it rises by at least half the distance to 0;\n  where the correction drops a column, each condition must also hold of the ruled arm against PR-7.1's placebo arm\n  (dropping a clean raw column also removes variance under linear/gcv)."
+ },
+ {
+  "id": "PS-17",
+  "old": "never averaged into a verdict (the plan's\n  Part 11).",
+  "new": "never averaged into a verdict (the plan's\n  Part 11).\n- **PR-3.8 A.6 outcomes.** Wherever this file reads an A.6 outcome (PR-3.3, PR-4.6, PR-6.5), `dm_t` is computed at the\n  harness's lag rule (7 on the pools, 4 on a 176-date partition) and at lags 15 and 30, and an outcome counts as skill\n  only when it holds at all three; the lag-rule outcome alone reproduces the study and is reported beside it (the\n  study's J.1 B1 and I.3 item 9: its positive control held at lag 7 on 8 of 8 confirmation sets, at lag 15 on 4)."
+ },
+ {
+  "id": "PS-18",
+  "old": "  - (a) an A.6 outcome of any recomputed cell flips;",
+  "new": "  - (a) an A.6 confirmation outcome (two of C1 to C3 at one look-back, PR-3.8) of a recomputed row flips; a single\n    dataset's flip changes a stated count only when that cell also moves by (c)'s margin (PR-4.6's reason: near the\n    boundary `dm_t` crosses 2 for changes no rule would call material, and F.2's d 32 cells average `dm_t` 2.67);"
+ },
+ {
+  "id": "PS-18",
+  "old": "or the sign of a difference between\n    consecutive d values involving d 24 or d 32 changes;",
+  "new": "or the sign of a difference between\n    consecutive d values involving d 24 or d 32 changes, where the study states that difference's direction and the\n    as-run and recomputed differences each exceed (c)'s margin (C.2's ridge-1.0 sweep is stated as \"no monotone\n    pattern\": its consecutive differences are noise, and their signs carry no statement);"
+ },
+ {
+  "id": "PS-18",
+  "old": "  - (c) a cell's cv_r2, or a 12-dataset mean, moves by more than max(0.005, 0.1 |cv_r2 as run|); pooled R2 against\n    the train mean likewise.",
+  "new": "  - (c) a cell's cv_r2, or a 12-dataset mean, moves by more than max(0.005, 0.1 |cv_r2 as run|); pooled R2 against\n    the train mean likewise; or any cv_r2, pooled R2 or 12-dataset mean crosses 0, reported with its size (the study's\n    \"none has cv_r2 > 0\" and \"approaches 0 from below and never crosses it\": its C.1, C.2 and I.1)."
+ },
+ {
+  "id": "PS-19",
+  "old": "R2 > 0 at one-sided alpha 0.05, family-wise (Holm) across the claim's pre-registered primary comparisons, replicated on at least two of C1 to C3 at one look-back or on the pooled design's confirmation partition; a claim of absence additionally needs a fitted-model floor (T1.2, 80% power) at or below SESOI_U2,h",
+  "new": "R2 > 0 at one-sided alpha 0.05 against the null that the fitted forecast is no more accurate than the train mean (a test of the forecasts as made, of Giacomini and White's kind; a nested-model test such as Clark and West's asks whether population coefficients are non-zero, is reported beside it and never decides this threshold), family-wise (Holm) across the claim's pre-registered primary comparisons, replicated on at least two of C1 to C3 at one look-back (a claim developed on the pooled design, which holds C1's and C2's tickers and dates, is replicated only on C3's rows after 2023-12-27 or on held-out partitions read once; the route is declared before any result, and the plan defines no pooled confirmation partition); a claim of absence additionally needs a fitted-model floor (T1.2, 80% power, under this test) at or below SESOI_U2,h and an equivalence result: R2's one-sided 95% upper bound below T1.2's mean fitted R2 at an injected SESOI_U2,h"
+ },
+ {
+  "id": "PS-20",
+  "old": "- **PR-2.3 Mappings to the R2 of a return target** (closed-form identities only; each value states its assumption):",
+  "new": "- **PR-2.3 Mappings to the R2 of a return target** (closed-form identities only; each value states its assumption and\n  its kind). A mapped statistic of a fitted model's forecasts is of FITTED kind and, in expectation, lies below the\n  population R2 that SESOI and T1.2's levels are stated in (reported out-of-sample R2 <= the forecast's IC^2 <= the\n  population R2: -0.005 and 0.0053 against 0.01 for 15 predictors on 1,000 rows, this review's simulation). A\n  fitted-kind value at or above a SESOI implies the population effect reaches it; one below does not imply the\n  converse, and is read as \"at most\" (PR-2.4, PR-5.4):"
+ },
+ {
+  "id": "PS-20",
+  "old": "  - a Pearson information coefficient rho: rho^2 (the optimal linear forecast's R2, an upper bound on a fitted one's);",
+  "new": "  - a Pearson information coefficient rho: rho^2 (the R2 of the fitted forecast optimally rescaled: an upper bound on\n    that forecast's own R2, of fitted kind); for a mean of per-date cross-sectional ICs, (mean IC)^2, never the mean of\n    IC^2, as the R2 of the cross-sectionally demeaned target (kind k cross-sectional), multiplied by the target's\n    idiosyncratic share of variance (about 0.56 at the pooled design's mean pairwise correlation 0.44) before it meets\n    a raw-return SESOI;"
+ },
+ {
+  "id": "PS-20",
+  "old": "  - a directional hit rate p on a zero-mean target: rho = sin(pi (p - 1/2)), then squared;",
+  "new": "  - a directional hit rate p on a zero-mean target: rho = sin(pi (p - 1/2)), then squared. A reported hit rate is on\n    a zero-mean target only if the source demeaned it, or reports its constant forecast's hit rate p0 on the same rows\n    (then p - p0 + 1/2 is mapped, an approximation stated with the value); otherwise it is not mapped: on the study's\n    drifting target its no-skill train-mean predictor scored 0.5261 (its C.1), which would map to R2 0.0067, fifteen\n    times SESOI_U2,1;"
+ },
+ {
+  "id": "PS-20",
+  "old": "  - S reports for each (u, h) whether PES_h,k < SESOI_u,h: the literature's typical effect would not meet the use\n    case's threshold.",
+  "new": "  - S reports for each (u, h) whether PES_h,k < SESOI_u,h, with PES's kind (PR-2.3): for a population-kind PES, the\n    literature's typical effect would not meet the use case's threshold; for a fitted-kind PES, only that the\n    literature's fitted models' effects did not."
+ },
+ {
+  "id": "PS-21",
+  "old": "  - SUPPORTED for (u, h): at least two eligible screened effects in setting classes 0 or 1 at h; their median below\n    SESOI_u,h; at least one of them with a 95% upper bound, reported or derivable from a reported standard error or t\n    statistic, below SESOI_u,h (a well-powered null relative to the use case); and no source meeting the REFUTED\n    condition;",
+  "new": "  - SUPPORTED for (u, h): at least two independent (PR-5.3) eligible screened effects in setting classes 0 or 1 at h,\n    the standard REFUTED asks; their median below SESOI_u,h; at least one of them with a 95% upper bound, reported or\n    derivable from a reported standard error or t statistic of that same statistic (never a nested-model test's t,\n    which tests another null), below SESOI_u,h if it is of population kind and below m_u (PR-3.2) if it is of fitted\n    kind (PR-2.3) (a well-powered null relative to the use case); and no eligible effect in classes 0 or 1 at h with a\n    95% lower bound above 0 and a point estimate at or above SESOI_u,h;"
+ },
+ {
+  "id": "PS-21",
+  "old": "specification, or the median over its reported specifications if it names no headline.",
+  "new": "specification, or the median over its reported specifications if it names no headline. A headline chosen among\n    several specifications enters PR-5.4's REFUTED condition only with its bounds widened by Bonferroni over the number\n    of specifications the source reports or bounds (S4), since a source's best of several carries the winner's curse\n    that PES's median avoids across sources."
+ },
+ {
+  "id": "PS-22",
+  "old": "at a floor at or below SESOI_u,h, the standard\n  predictors of T3.1, T3.3 and T3.4 failing to beat the train mean (each one-sided test failing at Holm-adjusted alpha\n  0.05 across them) with equivalence inside m_u supports it; a predictor that beats it and replicates (two of C1 to C3\n  at one look-back) refutes it.",
+  "new": "each standard predictor of T3.1, T3.3 and T3.4\n  is judged at its own floor and its own m_u (T1.2 run for that predictor, PR-3.2), never the LMU's. They support E5\n  when every predictor's floor is at or below SESOI_u,h and every predictor's one-sided 95% upper bound of theta+ lies\n  below its m_u (equivalence decides; no failed superiority test is needed, and Holm, which makes failing easier, has\n  no part in it); a predictor refutes E5 when its one-sided 95% lower bound, at Holm's level across the predictors,\n  exceeds 0 with a point estimate at least its m_u, replicated (two of C1 to C3 at one look-back, PR-3.8), the same\n  practical margin supporting asks; otherwise INCONCLUSIVE, or NOT MEASURABLE where a floor exceeds SESOI_u,h."
+ },
+ {
+  "id": "PS-23",
+  "old": "The Overtoad ratifies PR-1.3's table.",
+  "new": "The Overtoad ratifies PR-1.3's table before v1.0 is pushed; a value\n  still open at the push binds as proposed wherever L1's effect sizes meet it (PES, E5), and a later change applies\n  only to comparisons not yet computed, labelled post hoc (PR-0.5) for every L1 effect already catalogued: L1's\n  catalogue is read in Phase 1, before the thresholds it is judged by could otherwise be set."
+ },
+ {
+  "id": "PS-24",
+  "old": "  by PR-3.1's joint date-block bootstrap. Verdicts by Part 3.",
+  "new": "  by PR-3.1's joint date-block bootstrap. Verdicts by Part 3, on the confirmation cells (C1 to C3); the development\n  cells' contrasts are reported beside them, since row (a) and the positive control were chosen on D (among 302\n  configurations and among its variants) and a contrast on the cells that selected them regresses toward their means\n  (PR-4.6's reason)."
+ },
+ {
+  "id": "PS-25",
+  "old": "U5's\n  verdict is the stricter of U1's and U2's (its SESOI is their minimum).",
+  "new": "U5's\n  verdict is computed by PR-3.3 with SESOI_U5,h (the smaller of U1's and U2's), not chosen between their verdicts: the\n  four values have no order of strictness, and a smaller SESOI makes SUPPORTED easier and REFUTED harder."
+ },
+ {
+  "id": "PS-26",
+  "old": "  - E5's presence uses both (PR-5.4);",
+  "new": "  - E5's presence uses SESOI_u,h only (PR-5.4); PES is reported beside it;"
+ },
+ {
+  "id": "PS-27",
+  "old": "US large capitalisation stocks; the economic increment of U2",
+  "new": "US large capitalisation stocks (no short-borrow fee: at a typical 0.25% to 0.5% a year for general collateral, a short\nheld 63 sessions pays 6 to 13 bp, about c, so U1's long horizons understate costs); for the Overtoad's choice, a floor on\nSESOI_U1,h at the R2 whose net annualised Sharpe ratio reaches a stated level (the break-even alone falls to 0.00002 at\nh 63, below any floor the study's data can reach, so U1 and U5 would be NOT MEASURABLE there by construction); the\neconomic increment of U2"
+ },
+ {
+  "id": "PS-28",
+  "old": "applied\n  jointly to all cells (the development datasets share dates; the study's A.4),",
+  "new": "applied\n  jointly to all cells (the development datasets share dates; the study's A.4) over one frame, the union of the cells'\n  eval dates in calendar order, each replicate scoring every cell on the rows it holds at the drawn dates (a cell's\n  replicate size varies with its share of the frame: D's two windows, C1 and C2's 2015-2022 and C3's later dates),"
+ },
+ {
+  "id": "PS-29",
+  "old": "Folds are embargoed by h sessions, so no eval row's target overlaps a training row's target.",
+  "new": "Folds are embargoed by max(h, the study's look-back embargo) sessions, so no eval row's target overlaps a training\n  row's target and the study's own embargo is never shortened."
+ },
+ {
+  "id": "PS-30",
+  "old": "  blocks per ticker. Horizons beyond 63 enter only as a logged deviation (PR-0.5).",
+  "new": "  blocks per ticker. Horizons beyond 63 enter only as a logged deviation (PR-0.5). The grid narrows Q6's \"single digit\n  months\" (up to 189 sessions) to three, so the Overtoad ratifies it with PR-1.3's table (PR-0.4)."
+ },
+ {
+  "id": "PS-31",
+  "old": "with the interval excluding 1.25; otherwise INCONCLUSIVE.",
+  "new": "with the interval excluding 1.25; otherwise INCONCLUSIVE. Where a floor lies above T1.2's top level (censored), the\n  ratio is a bound: present when the shrunk oracle's floor is measured and the fitted model's is censored at a level\n  at least twice it; otherwise, with either floor censored, NOT MEASURABLE."
+ },
+ {
+  "id": "PS-32",
+  "old": "Effects at or below zero enter as reported. Never the maximum.",
+  "new": "Effects at or below zero enter as reported (a PES at or below 0 is\n    reported as such, and T1.2 injects no level for it). Never the maximum. Published effects are selected for\n    significance, so even this median is an upper estimate of a setting's typical effect; S says so wherever it\n    reports PES."
+ },
+ {
+  "id": "PS-33",
+  "old": "The `close` and `adj_close` log returns differ by at most 5e-6 except on\n    ex-dividend rows.",
+  "new": "The `close` and `adj_close` log returns differ by at most 5e-6 except on\n    ex-dividend rows, which are the rows where that difference exceeds 1e-4 (LD3's definition), not the rows the\n    dataset's own `dividend` column marks (else a dividend missing from that column, an LD3 column defect, would also\n    fail LD4 and exclude the whole dataset); a difference between 5e-6 and 1e-4 fails LD4."
+ },
+ {
+  "id": "PS-34",
+  "old": "otherwise, never both. Interactions are joint shares.",
+  "new": "otherwise, never both. Interactions are joint shares, each judged by Part 3 on its own contrast with the larger of\n  its two causes' m_u and credited to neither cause alone; PR-3.7's rule against averaging applies across lines and\n  estimands, not to PR-7.4's pre-registered average over cells."
+ },
+ {
+  "id": "PS-35",
+  "old": "the formula is used here as an identity, not as a literature claim.",
+  "new": "the formula is used here as an identity, not as a literature claim. Its\n    assumptions, stated with each value: a mean-variance investor who knows the conditional mean (R2 is a population\n    R2, the unit T1.2 injects in), unlimited leverage and no costs, a constant conditional variance, and independent\n    non-overlapping h-session bets (S^2 and DeltaS2 scale with h/252). Costs and leverage limits raise the R2 a real\n    investor needs, so the value is a lower bound: conservative for an absence or measurability claim."
+ }
+]

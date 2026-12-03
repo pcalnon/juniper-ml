@@ -1,0 +1,97 @@
+[
+ {
+  "id": "F2-1",
+  "old": "where the plan's E5 row admits the pooled design's floor or its oracle's bound (PR-5.5).",
+  "new": "where the plan's E5 row admits the pooled design's floor or its oracle's bound; and it is supported by equivalence\n    (every predictor's upper bound below its m_u) and refuted only by a beat of at least m_u, replicated, where that\n    row reads \"do not beat the train mean / they do\" (PR-5.5);\n  - (10) U3's shares take their margin and floor from PR-2.1 (m_U3 = delta_3 q; F_U3 from the joint bootstrap's\n    standard error), not from T1.2, which has no volatility arm, where the plan's Part 1.2 reads every share against\n    T1.2's floor, the meaning it gives \"floor\" throughout, and a margin below the change T1.2 measures (PR-2.1,\n    PR-2.4, PR-3.3);\n  - (11) where LD's ruling drops a column, DATA's contrast is the ruled arm's minus a placebo arm's (PR-7.1; PR-4.7\n    likewise), not the two-level main effect of the plan's Part 11 or its E0 row's \"correcting or dropping the\n    defect\";\n  - (12) N8's statement-change rule (PR-6.5) counts a single dataset's A.6 flip, or a sign change between consecutive\n    d, only with (c)'s margin (a sign change also only where the study states its direction), and adds zero\n    crossings, where the plan's N8 row lists \"an A.6 outcome flips; a d trend's sign or argmax moves\";\n  - (13) E4's floor is read under A.6 as PR-3.9 computes it (the harness's lag and lag 15), the floor at the\n    harness's lag alone reported beside, where the plan's E4 row reads it \"through the actual protocol\"; and lag 30\n    decides nothing (PR-3.9), where the plan's Part 10 puts a verdict at the most conservative of several lags\n    (PR-2.4);\n  - (14) folds are embargoed by max(look-back, h) sessions, where the plan's T3.5 embargoes them \"by the horizon\"\n    (PR-1.2e);\n  - (15) E3's share is Part 3's verdict on the factorial's INPUT main effect (and ALIGNMENT's, where PR-7.5 credits\n    it), its row's power-loss comparison (T1.2's raw-against-scale-free and O3 arms against SESOI_u,h) reported\n    beside, where the plan's E3 row reads the share from that comparison (PR-3.8, PR-7.5);\n  - (16) E0's share is also judged for U3, on the factorial's volatility rows, where the plan's E0 row reads it on\n    the return target (PR-3.4, PR-4.6, PR-7.4)."
+ },
+ {
+  "id": "F2-1",
+  "old": "absence claim made\n    with a less powerful one;",
+  "new": "absence claim made\n    with a less powerful one (for U3, F is PR-2.1's F_U3: PR-0.7 (10));"
+ },
+ {
+  "id": "F2-4",
+  "old": "PES_h,k is this\n    file's literature value (Part 2);",
+  "new": "PES_h,k is this\n    file's literature value (Part 2), and the plan's Part 10's \"SESOI of its own kind\" is SESOI_u,h set against the\n    pooled-design arm of that kind (PR-3.8);"
+ },
+ {
+  "id": "F2-4",
+  "old": "each pooled-design floor\n    compared with the SESOI of its own kind;",
+  "new": "each pooled-design floor\n    compared with the SESOI of its own kind (SESOI_u,h set against the arm of that kind: the idiosyncratic arm for\n    cross-sectional effects, the common arm for market-wide ones, each arm's floor also reported against the PES_h,k\n    of its kind, which decides nothing: PR-2.2, PR-2.4);"
+ },
+ {
+  "id": "F2-6",
+  "old": "  - E2's, E3's and E7's presence and share rows; their margins, E7's alpha and its drift size are L5's (this file's\n    Part 9);",
+  "new": "  - E2's and E7's presence and share rows, E3's presence row, and E4's and E6's share rows (E3's share is Part 3's:\n    PR-0.7 (15)); their margins, E7's alpha and its drift size are L5's (this file's Part 9);"
+ },
+ {
+  "id": "F2-5",
+  "old": "differ by only 4.7e-5 to 9.2e-5). A missing action is a defect of\n    that column.",
+  "new": "differ by only 4.7e-5 to 9.2e-5: figures review round 1's lane PT measured by\n    reading the study's archive in memory before this file was pushed, PT-6, so 1e-5 was set knowing them and LD4's\n    `adj_close` leg is already known to pass at 5e-6 on every non-dividend row; LD3 recomputes both ranges and reports\n    them beside its result). A missing action is a defect of that column."
+ },
+ {
+  "id": "F2-5",
+  "old": "the study's A.6 counts these dates)",
+  "new": "the study's A.6 counts these dates; the pool sizes were\n  read from the archive's NPZs by review round 1's lane PT, PT-3)"
+ },
+ {
+  "id": "F2-7",
+  "old": "the lowest floor among T1.2's configurations on the dataset decides, the others reported",
+  "new": "on each dataset the lowest floor among T1.2's LMU configurations as the study\n    ran them decides, the verdict given per dataset, and the configurations L5 adds (PR-3.2), the others and the floor\n    at the harness's lag alone reported"
+ },
+ {
+  "id": "F2-8",
+  "old": "Reported as \"present, low relevance\" when the only DEFECTs are graded\n  MEDIUM or LOW. REFUTED when every paper-clause row (P1 to P14) is FAITHFUL, EXTENSION or DELIBERATE-OMISSION, no",
+  "new": "Reported as \"present, low relevance\" when at least one\n  DEFECT exists, every DEFECT is graded MEDIUM or LOW, and neither SUPPORTED nor REFUTED holds. REFUTED when every\n  paper-clause row (P1 to P14) is FAITHFUL, EXTENSION or DELIBERATE-OMISSION, no"
+ },
+ {
+  "id": "F2-9",
+  "old": "(the study's row (a) passed A.6 on\n    9 of 12 D datasets at R2 +0.0001: its F.1)",
+  "new": "(the study's row (a), on the volatility\n    target |y| with raw inputs, passed A.6 on 9 of 12 D datasets at R2 +0.0001: its F.1)"
+ },
+ {
+  "id": "F2-10",
+  "old": "(mean block length at least its\n    dependence length, h for an h-session target: a floor, which PR-3.1's b, at least 2h, meets)",
+  "new": "(mean block length at least its\n    dependence length, h for an h-session target: a floor, met by PR-3.1's b, at least 2h, which is the length used,\n    computed by PR-3.1's rule before the calibration runs)"
+ },
+ {
+  "id": "F2-11",
+  "old": "The 5e-6\n    tolerance's derivation (the cache's stored precision at its smallest split-adjusted price) is written with the\n    check before it runs.",
+  "new": "The 5e-6\n    tolerance's derivation (the cache's stored precision at its smallest split-adjusted price) is written with the\n    check before it runs; if it gives a bound above 5e-6, LD4 does not run until a new version (PR-0.5) states the\n    derived bound."
+ },
+ {
+  "id": "F2-12",
+  "old": "at 1,080\n  dates (review round 1's simulation, PS-10; non-overlapping t: 0.05)",
+  "new": "at 1,080\n  dates (review round 1's simulation, PS-10, run at v0.1's date count; PR-1.2a's are 1,265 to 1,295; non-overlapping\n  t: 0.05)"
+ },
+ {
+  "id": "F2-13",
+  "old": "them, run after the grid under the same rules; any other change is a logged deviation (PR-0.5).",
+  "new": "them, run after the grid under the same rules, and the Holm families PR-1.3 and PR-2.4 take over \"the eight\n  horizons\" then count them too; any other change is a logged deviation (PR-0.5)."
+ },
+ {
+  "id": "F2-14",
+  "old": "  - (e) Part 11's factorial:",
+  "new": "  - (e) the plan's Part 11's factorial:"
+ },
+ {
+  "id": "F2-15",
+  "old": "(the dates after their pools, ending 2021-12-29)",
+  "new": "(the dates after their pools, ending 2021-12-29, the 2015-2022\n  datasets' last window end: the study's A.4)"
+ },
+ {
+  "id": "F2-3",
+  "old": "and E3 (on LD's ruled columns for a corrected level) unless",
+  "new": "and E3 (on LD's ruled columns for a corrected level, and for E3 at either DATA level: the plan's Part 10 reads\n  E3's share only from T1.2's run on LD's ruled columns) unless"
+ },
+ {
+  "id": "F2-16",
+  "old": "An unlisted difference is an error: the plan governs\n  until this file is corrected.",
+  "new": "An unlisted difference is an error: the plan governs\n  until this file is corrected. A decision rule of the plan's Parts 1.2, 10 and 11 that no rule here names does not\n  bind (PR-0.1(a)), so a rule here that replaces it is no difference."
+ },
+ {
+  "id": "F2-17",
+  "old": "ALIGNMENT is E1's if L0 grades O3 a DEFECT and E3's\n  otherwise, never both.",
+  "new": "ALIGNMENT is E1's if L0 grades O3 a DEFECT and E3's\n  otherwise, never both; a cause credited with two factors has one share per factor, each judged by Part 3 on its\n  own main effect and each in PR-3.4's family (PR-3.1's one decisive Delta, and PR-6.6's, is per factor)."
+ }
+]
