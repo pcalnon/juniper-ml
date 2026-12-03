@@ -152,7 +152,7 @@ Evidence:
 - **Workloads.** No smoke-test or amd64-image-validation workload (D1, plan :235) is defined in juniper-k8s, juniper-ml or juniper-deploy.
   - juniper-k8s has no toleration at all. In juniper-ml, only the plan, the agent file and its contract test (:85) name the taint.
   - The Juniper chart defaults every service to `tolerations: []` (`juniper-deploy/k8s/helm/juniper/values.yaml:94` data, `:194` cascor, `:275` canopy, `:353` worker). That keeps the chart off the node, as D1 intends.
-- **Longhorn.** "Keep the Mac VM out of storage" (primer :621). "The Mac VM stays unlabelled, so it gets no disk and no replicas." (:628).
+- **Longhorn.** "Keep the Mac VM out of storage" (primer :621). "The Mac VM stays unlabeled, so it gets no disk and no replicas." (:628).
   - The label loop names `<server>` and `<pi-01>` to `<pi-08>` only (:629), and the install sets `defaultSettings.createDefaultDiskLabeledNodes=true` (:634).
   - The primer lists "the Longhorn disk-label setting" as VERIFY (:1055), and Longhorn's documentation is not on kubernetes.io, so this audit does not check the setting's behavior.
 - **Upstream.** No upstream page arrived (Sources).

@@ -61,7 +61,7 @@ cites the other), aimed at what round 2's corrections changed; R3-F also reviewe
      the meaning of "floor" (merge 1).
   3. T-1a#1 into F-1a's and F-3e's text (1.2, the paragraph after the table). F-1a's timing kept (the rule fixed in
      the Phase-1 pre-registration before any L1 result is read; the values recorded in L5's pre-registration before
-     any T1.2 result is read), with T-1a's "computed by that rule from L1's catalogue"; T-1a's content of the rule (the
+     any T1.2 result is read), with T-1a's "computed by that rule from L1's catalog"; T-1a's content of the rule (the
      setting-distance order, each metric's mapping to daily single-stock R2, and the statistic taken over the screened
      effects, not their maximum) replaced "the largest effect an RQ9-screened source reports"; F-3e's one SESOI per
      signal kind kept; T-1a's exact increment, R2 (1 + S^2) / (1 - R2), replaced R2 / (1 - R2), without its "about
@@ -75,7 +75,7 @@ cites the other), aimed at what round 2's corrections changed; R3-F also reviewe
      N7; "the crossing between") with F-6c's "normwise" kept, as "By the normwise leads"; "round 1's" stays where T-5c
      moved it, on N6's d 28, since the d 20 to 21 crossing is a design-review probe's, not round 1's.
   6. T-9b#1 into F-11a's text (9 C5, pass column). F-11a's attribution of rungs (1) to (3) kept; T-9b's "(3') the
-     regularisation regime's" and "each trained under (3')'s regime" added.
+     regularization regime's" and "each trained under (3')'s regime" added.
   7. T-1b#1 (10 Pre-registration; F-2a's text). No change: F-2a's text fixes "the rule that derives Part 1.2's SESOI"
      in the Phase-1 file, and L5's file, pushed before the first L5 run, "records the SESOI values that rule yields":
      T-1b's point.
@@ -99,7 +99,7 @@ cites the other), aimed at what round 2's corrections changed; R3-F also reviewe
   `5147a2a164ac4723bd486b098ebc10e77317757d5e6f9d52c34369e53ab5b87a` (built by
   `tmp/reeval-design-r3/editor/build_v0_4.py`, every edit's text found exactly once).
 - Records. Lane F's 10 record fixes (`record_fixes.json`, each naming the frozen copy it was written against) were
-  applied in order to the current records, which equalled those copies: F-19a to F-19c to the round-1 record (section
+  applied in order to the current records, which equaled those copies: F-19a to F-19c to the round-1 record (section
   1: the DC-1 re-derivation, `main`'s line numbers beside the 0.17.1 wheel's and 44 of 44 registry entries; Actions
   taken, R1's, R4's and R5's status), F-9b to F-9h to the round-2 record (the header's v0.3 sha256 and line count, the
   Inputs, the Application paragraph, section 5 (a), and X-14's and Y-13's rows: the orchestrator's O-1 to O-10). Every
@@ -163,7 +163,7 @@ Rule slip: none (section 1).
 | T-6 | MAJOR | N4's numerically-constant filter, defined on a column's own magnitude, graded rounding noise as a DEFECT (`cost_basis` 47 at theta 21 and d 16), and the stated magnification, about 3e3, was not what a measurement shows (about 50x) | ACCEPTED | 5 N4 |
 | T-7 | MAJOR | Which T1.2 run feeds E3's share was unstated, and gate G2 and the pooled design disagreed on whether the as-run arms wait for G2 | ACCEPTED | 4.2 gate G2 (T-7a); 10 (the pooled design: T-7b merged by hand into F-5a's text) |
 | T-8 | MAJOR | T3.4's arms (iii) and (iv) changed two things against the LMU (the representation or information set, and day t's return), so day t's signal would be credited to E3 whatever L0 grades O3; E3's presence had the same gap for T3.2's alignment contrast | ACCEPTED | 10 T3.4 (arms (iii) and (iv) from days up to t - 1); 1.2 E3 (presence) |
-| T-9 | MAJOR | C5's rung (3) objective was unstated, so a change of regularisation regime entered the ladder unlabelled and could be credited to E2 | ACCEPTED | 9 C5 (rungs (3) and (3'), K1 matched to (3'); pass column: T-9b merged by hand into F-11a's text) |
+| T-9 | MAJOR | C5's rung (3) objective was unstated, so a change of regularization regime entered the ladder unlabeled and could be credited to E2 | ACCEPTED | 9 C5 (rungs (3) and (3'), K1 matched to (3'); pass column: T-9b merged by hand into F-11a's text) |
 | T-10 | MAJOR | T1.4's precondition could not be met as written: no released juniper-data version is June's for sections 3 and 3.1, and June recorded no dataset hash to show equality against | ACCEPTED | 10 T1.4 |
 | T-11 | MINOR | N3's mpmath cost figure was about 60x low per point at d 100 (feasible nonetheless), and the longdouble bound holds from d 4, not only from d 8 | ACCEPTED | 5 N3 |
 | T-12 | MINOR | LD3's and LD4's pass criteria needed a source and a tolerance, and a strict reading of LD's dataset rule would exclude megacap5 2015-2022 over a 1.0e-6 difference | ACCEPTED | 5A LD3 (pass), LD4 |
