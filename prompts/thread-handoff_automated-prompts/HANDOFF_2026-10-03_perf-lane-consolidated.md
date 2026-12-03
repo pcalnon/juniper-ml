@@ -68,7 +68,7 @@ Continue the **juniper-ml performance lane** (PF-1..PF-8 suites, owner decisions
 
 ## Dependencies on other paths
 
-- **P3 (defect register)**: APD-ML-002..006 live in its register and need its owner ruling; juniper-data#432 is the register lane's to assign an `APD-DATA-*` id — still OPEN, 0 comments, unlabelled `[VERIFIED 2026-10-03: gh issue view]`. This lane has nothing left on #432, but PF-2 axis 2's 5,882 ceiling is caused by it: if #432 is fixed so the additive val+test sizing stops overflowing `MAX_POINTS`, the axis-2 ceiling note (re-spec §1) must be revisited.
+- **P3 (defect register)**: APD-ML-002..006 live in its register and need its owner ruling; juniper-data#432 is the register lane's to assign an `APD-DATA-*` id — still OPEN, 0 comments, unlabeled `[VERIFIED 2026-10-03: gh issue view]`. This lane has nothing left on #432, but PF-2 axis 2's 5,882 ceiling is caused by it: if #432 is fixed so the additive val+test sizing stops overflowing `MAX_POINTS`, the axis-2 ceiling note (re-spec §1) must be revisited.
 - **P4 (release & distribution)**: the D1 flip (cascor#683) is on cascor `main` only — the latest cascor release is still **v0.11.0 (2026-09-09)** `[VERIFIED 2026-10-03: gh release list]`, so no published wheel/image carries the BLAS-2 default yet. When the next cascor release ships, service containers that export no BLAS vars (juniper-deploy's compose sets none — `[NOT RE-PROBED — from HANDOFF_2026-09-23_…, validated by receipt]`) will run BLAS 2-wide. Worth a release-notes line.
 - **Canopy (P2)**: PF-2 axis 1's field must not break canopy's live tiles (`metrics_panel.py:1652`, also `:1887` reads `metrics_data[-1]`) — an additive field on `training_step` is safe; a new row kind is not.
 - **P10 / CI tooling**: none required. The structure-screen arc (ml#2000) is closed; see Dispositioned.
@@ -140,13 +140,13 @@ Line numbers were probed 2026-09-22; `run_suite.py` was rewritten again by ml#20
 - **APD-ML-006 `present` fallback** (`stats_summary.py:340`, unchanged `[VERIFIED 2026-10-03]`) is production-unreachable but test-pinned — **do not delete**; the item is the latent coupling (a disk re-render tool would make every guard validated in ml#2001 live at once).
 - Standing decision from that handoff: **do not sweep the remaining falsy guards by count**; the bar is in-file evidence via `util/ad-hoc/2026-09-22_falsy_guard_next_batch.py`. Its
   two genuine candidates are still present: `run_experiment.py:397` and `stats_summary.py:274` `[VERIFIED 2026-10-03: sed]`. Take a floor from ONE tool, never by adding across two.
-  `run_suite.py`'s `doc`-reading guards need nothing (gated at `load_suite`) — but ml#2002 added `or {}` sites (incl. a materialised-cell `yaml.safe_load(...) or {}`) that sweep
+  `run_suite.py`'s `doc`-reading guards need nothing (gated at `load_suite`) — but ml#2002 added `or {}` sites (incl. a materialized-cell `yaml.safe_load(...) or {}`) that sweep
   never covered; re-take the sweep before quoting that ruling.
 
 ### D. Carried items — substance `[NOT RE-PROBED — from HANDOFF_2026-09-22_perf-lane-d2-…, receipt-validated]` unless tagged
 
 - **Three ICV residuals** (`notes/JUNIPER_2026-09-11_JUNIPER-ECOSYSTEM_PERF-LANE-PF8-BURST-TERMINATOR-AND-ICV-INSTRUMENT.md` §7): (1) the exact rebuild path in the worker payload
-  that re-pins — localised to the `result_queue.get()` unpickling the first `CandidateTrainingResult`; a plain 64² `pickle.loads` does not reproduce; needs a larger/shared-memory
+  that re-pins — localized to the `result_queue.get()` unpickling the first `CandidateTrainingResult`; a plain 64² `pickle.loads` does not reproduce; needs a larger/shared-memory
   arm or an `omp_set_num_threads` interposer; (2) why the re-pin is op-shape dependent (512² one-shot no, 1500² sustained yes); (3) the listener has never been measured with this
   instrument (`ptrace_scope`=1; standing rule not to modify cascor → needs a new mechanism).
 - **PF-5/6/7** (`notes/JUNIPER_2026-09-02_JUNIPER-ECOSYSTEM_PERF-LANE-P2-PLAN.md` item 2.3): never executed; REPORT-ONLY forever (`make_baseline` refuses them). Carve-out: "recurrence exposes no work-done counter" is FALSE for the MLP readout (`_readout_mlp.py:77,150` maintains `n_epochs_`); `docs/REFERENCE.md` and the P2 plan still state the unqualified version.
@@ -156,7 +156,7 @@ Line numbers were probed 2026-09-22; `run_suite.py` was rewritten again by ml#20
   `util/ad-hoc/2026-08-29_requirements_title_artifact_scan.py --check` exit 1, 91 artifacts, all visited by a repair pass `[VERIFIED 2026-10-03]`; 163 of 172 broken titles were
   produced BY a repair pass, so owner must choose the extraction rule before any repair. Also: `JR-ML-OBS-003` (`status: designed` `[VERIFIED 2026-10-03]`); R-1's second clause
   (cascor must not report `succeeded` with zero installable candidates); F-P4-7; E-C's 0.10/0.20 rows at cap 128; W-12/Q-7; F-P1-2; G-16's refusal half; and the owner's standing
-  rider on the withdrawn 0.5% threshold ("come back and verify after this gate goes live") — decide and record honoured vs retired.
+  rider on the withdrawn 0.5% threshold ("come back and verify after this gate goes live") — decide and record honored vs retired.
 - **D6 tree-sensitivity question**: the D6 reference is tree-sensitive by construction (fires on any cascor change moving candidate numerics); only 2 of 4 budgets (100, 200 → 68) are emergent. The recount (item 3) is what informs this.
 - **Optional: why `thread16` first diverges at candidate phase 20** (one candidate 1450→1442) — an untested hypothesis in
   `notes/JUNIPER_2026-09-23_JUNIPER-ECOSYSTEM_PERF-LANE-D1-EPOCH-COUNT-DEBT.md` `:91`/`:111` `[VERIFIED 2026-10-03: sed]`.

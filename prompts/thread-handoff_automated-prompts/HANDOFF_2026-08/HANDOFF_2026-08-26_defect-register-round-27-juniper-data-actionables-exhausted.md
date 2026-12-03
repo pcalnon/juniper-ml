@@ -194,13 +194,13 @@ Re-derived by the §1 script; per-repo splits re-derived the same way.
 
 | Repository | Open | Note |
 |---|---:|---|
-| `juniper-data` | 16 | 11 in the REST-redesign group **now recorded in the register's §4.1 note** (`-026`–`-033`, `-008`, `-017`, `-022`); `-005` + `-024` coupled (§3.2 question A); `-016` (streaming materialises — seven `DatasetStore` backends), `-018`/`-019` (async-job / pagination design) |
+| `juniper-data` | 16 | 11 in the REST-redesign group **now recorded in the register's §4.1 note** (`-026`–`-033`, `-008`, `-017`, `-022`); `-005` + `-024` coupled (§3.2 question A); `-016` (streaming materializes — seven `DatasetStore` backends), `-018`/`-019` (async-job / pagination design) |
 | Cross-client `APD-ECO-*` | 7 | decision-shaped; `-001` unlocks `CCLIENT-001`; `-004` owns the `RCLIENT-004` proposal (§3.2 question B — now in the register); `-007` owns `CCLIENT-012`'s removal date (reciprocal pointer now in §4.8) |
 | `juniper-service-core` | 7 | **all latent** (`.websocket.*` / `workers/`, no consumer) — still do not fix as live |
 | `juniper-cascor` | 2 | `-003` (`response_model` on 46 of 47 routes — large but mechanical, §3.2 item 1); `-005` **owner decision** (primer self-contradiction, unchanged) |
 | `juniper-cascor-client` | 2 | `-001` (blocked on `APD-ECO-001`), `-008` (envelope sniffing — design-shaped) |
 | `juniper-recurrence-client` | 2 | `-004` (proposal, §3.2 question B), `-005` (three-name identity — owner-flavored, Low conf) |
-| `juniper-ml` | 1 | `-001` — primer-flagged as judgement; the register's own note says do not action before the release-train question |
+| `juniper-ml` | 1 | `-001` — primer-flagged as judgment; the register's own note says do not action before the release-train question |
 | `juniper-data-client` | 0 | swept |
 | `juniper-observability` | 0 | swept (4/4 FIXED) |
 
@@ -212,7 +212,7 @@ tasks — `CCLIENT-001`'s §5.1 row says "blocked on `APD-ECO-001`'s owner decis
 (owns `CCLIENT-012`'s removal date — §4.4 marker + §4.8 note); `APD-ECO-004` ↔ `APD-RCLIENT-004`
 (question B below — §4.6 + §4.8 notes). Cite the register's notes for those four, not the handoff
 chain. **`APD-CASCOR-005` is parked by this handoff lineage only** — the register's §3 entry says
-"unify the three and decide deliberately" and §6 lists it as a judgement call, but nothing there routes
+"unify the three and decide deliberately" and §6 lists it as a judgment call, but nothing there routes
 it to the owner; keep carrying it here (or add a §4.3 note in the next register PR).
 
 ### 3.2 Most actionable next, in order — and the owner questions, verbatim
@@ -449,7 +449,7 @@ round-25's traps, the editable-install remedy, the other-session-worktree rule, 
 unrooted grep paths, Question A/B refinements — all applied).
 
 **Round 2 — NOT COMPLETED.** Three fresh agents (facts, executability/safety, consequence/
-prioritisation) were launched against the corrected draft with the brief "the fix pass is the least
+prioritization) were launched against the corrected draft with the brief "the fix pass is the least
 trustworthy part"; **all three terminated on an API usage-credit error before reporting.** The
 corrections in §1 (freeze rule and tells), §3.1, §3.2 items 1–3, §4 (header date, main-verify gate,
 BEHIND remedy, body-file), §5 intro, §5.5–§5.7 and §7 are therefore **unvalidated**. The round-2
