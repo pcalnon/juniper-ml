@@ -531,7 +531,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `#5-author-side-jr-id-tagging-in-notes`; the heading's anchor is `#5-author-side-jr-id-tagging-in-notes-source-docs`.
   - `util/ad-hoc/2026-11-29_flood4_s19_cross_file_anchor_census.py` found them. It counts links into another
     file's heading with the checker's own heading-to-anchor function and checks each anchor. On 2026-11-29 it found
-    1,146 such links across the nine Juniper repositories, 4 of them broken: these two, and one each in juniper-canopy
+    1,061 such links across the nine Juniper repositories (it printed 1,146, reading each AGENTS.md a second
+    time through its CLAUDE.md symlink), 4 of them broken: these two, and one each in juniper-canopy
     (juniper-canopy#849) and juniper-data-client (juniper-data-client#276). The ruling's juniper-doc-tools change, which
     makes the checker test such anchors, follows these.
 
