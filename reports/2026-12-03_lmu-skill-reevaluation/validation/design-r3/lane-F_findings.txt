@@ -1,0 +1,312 @@
+LANE R3-F -- design review round 3 -- fidelity, damage and consistency of the v0.2 -> v0.3 changes, and the two records
+=======================================================================================================================
+
+Paths are relative to the worktree W = juniper-ml/.claude/worktrees/snug-conjuring-meteor.
+
+Under review: tmp/reeval-design-r3/plan_v0_3_frozen.md (sha256 a98eb0c79e537f2a7b19fedbe5b15eca2856568ac574d9cf9649d4d50c240140,
+verified at start and by work/build_fixes.py at the end; byte-identical to the plan note in notes/ and to
+reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/plan_v0_3.md), diffed against tmp/reeval-design-r2/plan_v0_2_frozen.md
+(work/v02_v03.diff, 30 hunks); tmp/reeval-design-r3/design_round1_record_frozen.md and design_round2_record_frozen.md
+(each byte-identical to its landing copy under reports/2026-12-03_lmu-skill-reevaluation/validation/).
+Inputs read: the three round-2 lanes' findings.txt and fixes.json; merge_fixes.json; orchestrator_fixes.json; the four
+intermediate v0.3 files and the recorder's reproduction under tmp/reeval-design-r2/; tmp/reeval/RUNNING_LOG.md; the study
+note (G.1, for the carried rows); the 0.17.1 juniper-data wheel in JuniperData (generators/equities/defaults.py,
+generator.py), read only.
+
+Files in tmp/reeval-design-r3/lane-F/:
+  findings.txt          this record
+  fixes.json            51 edits to the frozen v0.3 (F-1 to F-18)
+  record_fixes.json     10 edits to the two frozen records (F-9, F-19), each with a "file" key
+  work/build_fixes.py   builds both JSON files; proves every "old" occurs exactly once in its frozen file and once at its
+                        turn when applied in order; checks every markdown table keeps a constant pipe count (19 tables in
+                        the plan, 4 and 6 in the records: all consistent after the edits)
+  work/apply_check.py   re-applies a fix list to a file and compares with a target (used for the provenance check, F-9)
+  work/plan_v0_3_with_F_fixes.md, work/design_round*_record_frozen_with_F_fixes.md   composition checks only
+  work/v02_v03.diff     the diff reviewed
+
+SUMMARY
+- 19 findings: 0 BLOCKER, 9 MAJOR (F-1 to F-9), 8 MINOR (F-10 to F-17), 2 NIT (F-18, F-19).
+- Round-2 fidelity: all 60 findings have text in v0.3 where the round-2 record says (every "Where v0.3 changed" pointer
+  checked). 44 are addressed as their lane intended and correctly. 16 are present but defective, incomplete, or undone by
+  another lane's fix written blind to it: X-2 (F-5), X-7 (F-18), Z-1 (F-4, F-10), Z-2 (F-3), Z-3 (F-7), Z-4 (F-14),
+  Z-5 (F-12), Z-6 (F-5), Z-8 (F-1, F-2), Z-9 (F-17), Z-11 (F-8), Z-16 (F-6), Z-17 (F-11), Z-21 (F-16), Z-22 (F-3, F-5),
+  Z-29 (F-13). None is missing. The pattern: lane Z's 41 edits introduced new machinery (three-valued shares, SESOI, a
+  second pre-registration, a factorial, per-column grades) whose consequences were not carried into the Parts that state
+  the same rule elsewhere, and two blind lanes gave opposite instructions for T1.2 on the study's data (X-2 against Z-22).
+- Provenance: v0.3 = v0.2 + 83 lane edits + 2 hand merges (= plan_v0_3_candidate2.md, reproduced by the recorder) + 4
+  editorial changes (= plan_v0_3_pre_orchestrator_fixes.md, sha256 590ab426..., 944 lines) + the orchestrator's O-1 to
+  O-10 (re-applied here: equal to the frozen v0.3 byte for byte). The round-2 record and Part 14.2 omit the last step
+  (F-9).
+- Records: every count in both records re-derived and true (60 = 14 + 17 + 29; 2/16/24/18; X 0/3/5/6, Y 1/2/4/10,
+  Z 1/11/15/2; 87 fix entries = 20 + 26 + 41; R2-Y's 212 = 181 + 23 + 8 by recount; 83 APPLIED, 2 SKIPPED, 2 NOT-FOUND
+  in the recorder's report). The round-1 record's post-round-2 edits match X-14 (a) to (d) and X-8 exactly. False in the
+  round-2 record against the frozen v0.3: its v0.3 sha256 and line count, "its diff to v0.3 is exactly those four
+  editorial changes", "v0.3's Part 14.1 still lacks the words", and X-14's "none in v0.3" (F-9).
+
+CHECKED AND NOT FINDINGS (a later round need not re-open them)
+- The two hand merges (Y-17m, Z-9m) carry both lanes' text with nothing dropped; the diagram's bars still run L0 to L4
+  and L1 to L2 (columns 12 and 29) and into Phase 3 (12, 29, 51).
+- Numbers transcribed from the lanes into v0.3 match their sources: Y-4's 1.09/1.15/1.35/1.61/1.91 and -0.59; Y-5's
+  -1/60 and -1/840 (= Z-14's -1.19e-3); Z-22's 0.44/0.60/0.32/0.89/0.12/0.19; Z-23's signs and ranges; Z-24's 0.3% to
+  4.5% and 0.7%; Z-26's 0.018/0.004 and 4.5x; Z-29's 4e-9/3e-8/4e-7/1e-6 (= probe_crossing_d.out and
+  evidence/crossing_d_check.out); X-1's 1e-15 to 2.6e-2; E6's 945 to 6,315 (5 x 189, 5 x 1,263).
+- The 0.17.1 generator lines the plan and the round-2 record cite (793-798 comment and loop, 799 fillna, 881-889, 922,
+  925, 1003) are as stated in the wheel's copy; no `.pyc` newer than v0.2's freeze exists in JuniperCascor1's
+  lib/python3.14, the primary juniper-recurrence checkout or this worktree (the round-2 record's R2-Z statement holds).
+- Carried rows (a) and (b) are one configuration (study G.1 table: "(a) = (b) rff, ridge 1e5"), so X-4's "carried rows
+  (c) and (d) were not probed on raw inputs" is complete.
+- X-1's N5 fix makes G1 attainable (the gather is compared with the same trajectory); Z-15's mpmath reference is
+  consistent with N3's gates; all 19 plan tables are well formed in v0.3.
+
+FINDINGS
+========
+
+F-1  MAJOR  The SESOI cannot be fixed where and when the plan says: its value is an L1 result, the file that must hold it
+            is hashed before any L1 result is read, and its fallback waits for a Q6 ruling the plan schedules for the end.
+  Quoted: Part 1.2 (line 66), "\"The plausible effect size\" in every row is a smallest effect size of interest (SESOI),
+  fixed in the Phase-1 pre-registration (Part 10) before any T1.2 result is read: the largest effect an RQ9-screened
+  source reports in the nearest setting, ... or, where none exists, an economic SESOI from Q6 (the R2 at which a
+  mean-variance investor's squared Sharpe ratio rises by a stated amount; ...)"; Part 10 (line 695), "... and Part 1.2's
+  SESOI are fixed earlier, in `.../preregistration_phase1.md`, pushed and hashed before any LD, L0 or L1 result is
+  read"; Q6 (line 799), "S reports ... the Overtoad sets the threshold".
+  Evidence: RQ9's screen is L1's (Part 6), so "the largest effect an RQ9-screened source reports" exists only after L1
+  has results; Part 10 requires the file holding it to be pushed and hashed before any L1 result is read. Both cannot
+  hold. The fallback's "stated amount" comes "from Q6", whose only default leaves the threshold to the Overtoad at S
+  (Phase 4), while the SESOI must exist before T1.2 (Phase 2). The fallback is the likely branch: Z-2's own evidence is
+  that the daily single-stock large-cap literature is thin. As written, either the Phase-1 file cannot be completed, or
+  E4's presence and every REFUTED share wait for Phase 4. Introduced by Z-2 and Z-8 (same lane, two fixes).
+  Fix (F-1a, F-1b; F-2a carries the Part 10 half): the Phase-1 file fixes the rule that derives the SESOI; L5's
+  pre-registration, written in Phase 2 with L1 in hand and hashed before tier 1, records its values; Q6 asks for the
+  Sharpe-ratio increment before L5's pre-registration is frozen.
+
+F-2  MAJOR  The Phase-1 pre-registration has no place in the phase plan, no review round, no hash check and no cost, so
+            Part 12's guard against confirmation bias no longer covers E5; and Parts 10 and 11 split the two files'
+            rules differently.
+  Quoted: Part 12 (line 774), "| Confirmation bias toward \"returns are unpredictable\" | the pre-registration (L5) and
+  its own review round; ..."; Part 4.5 (line 291), "L5's pre-registration gets a round of its own before any L5 run";
+  Part 4.8 (line 318), "L5's pre-registration round (two or more)"; Part 4.2 (line 208), "LD, L0, L1 and L3 start
+  together"; Part 10 (lines 694 to 695), "the decision rule that maps L5's outcomes to each explanation's two verdicts
+  ... (the rules, margins and tests for the evidence Phase 1 delivers -- E0 from LD, E1 from L0 and its N8, E5 from L1
+  -- ... are fixed earlier ...)"; Part 11 (line 750), "The pre-registered decision rules (Phase 1's for E0, E1 and E5;
+  L5's for the rest)"; Part 1.2 (lines 51 to 52), "the equivalence margins of L5's pre-registration".
+  Evidence: the Phase-1 pre-registration is mentioned only in Parts 1.2, 5 (N8), 10 and 11. No Part 4 text schedules it,
+  gives it a review round or counts it, no line owns it, and nothing checks its hash (X-12's lesson, applied to L5's file in v0.3, was not
+  applied to the new one). E5, "returns are unpredictable", is exactly the explanation Part 12's row guards, and its
+  rules now live in the unreviewed file. Part 11 gives Phase 1's file all of E0, E1 and E5; Part 10 gives it only the
+  Phase-1 evidence and gives L5's file "each explanation's" verdicts from L5's outcomes, so E1 (T1.1, T1.4) and E5
+  (T3.1, T3.3, T3.4) get two pre-registered rules with no precedence: a forking path the file exists to close.
+  Fix (F-2a to F-2g): Part 10 states the split as Part 11 does (E0, E1 and E5 whole in Phase 1's file; L5's file for
+  E2, E3, E4, E6, E7), and gives the Phase-1 file a review round and a hash constant its scripts check; Part 4.2 reads
+  no LD, L0 or L1 result before it is pushed; Parts 4.5, 4.8 and 12 name both files; Part 1.2 points at "the margins
+  pre-registered for it".
+
+F-3  MAJOR  Z-2's SESOI was not carried into E5's row, the E4/E5 joint rule or the pooled design, which still use "the
+            literature's effect size", undefined in the case Z-2 says is likely.
+  Quoted: E5 share (line 62), "at a floor below the literature's effect size (the pooled design, or its oracle's
+  bound)"; E5 default, "unless the pooled design brings the floor below the literature's effect size"; Part 1.2 (lines 66
+  to 67), "If no design reachable in process brings the floor below the literature's effect size, they are reported
+  jointly as not separable"; the pooled design (line 726), "Each floor is compared with literature effects of the same
+  kind (cross-sectional or market-wide)"; Part 10's question (line 682), "that floor, set against the shrunk oracle's, is
+  the measurement for E4 and E6".
+  Evidence: Part 1.2 now says the SESOI is "the plausible effect size", with an economic fallback "where none exists",
+  and that E4 is judged against it "never against a literature value of zero". But E5's share, the rule that decides
+  whether E4 and E5 are reported jointly (the arc's central separation, "only the pooled design ... separates them"),
+  and the pooled design's comparison still read a literature value. With no eligible source (E5 UNDETERMINED), those
+  three are undecidable while E4's presence is decided on the economic SESOI: two yardsticks for one separation. The
+  pooled design compares two kinds of floor (idiosyncratic, common) with kind-matched literature, while the SESOI is one
+  daily single-stock R2. Part 10's question still judges E4 against the shrunk oracle.
+  Fix (F-3a to F-3f): "the SESOI" in all four places; one SESOI per signal kind on the pooled design; E4 against the
+  SESOI and E6 against the shrunk oracle in Part 10's question.
+
+F-4  MAJOR  Z-1's three-valued rule (a BLOCKER in round 2) was not carried into the rows' expected defaults or into T3.4's
+            reading, which still read a return null as refuting causes it cannot see.
+  Quoted: Part 1.2 (line 52), "where the floor is above it, an unchanged result is NOT MEASURABLE, never REFUTED. On
+  returns that is the expected state for E0, E1, E3 and E7"; against E0's default (line 57), "Expected share: some
+  raw-input results; not the return null, which inputs without the affected columns show too"; E1's (line 58),
+  "expected share on returns none"; E3's (line 60), "Expected share on returns: none"; T3.4 (line 722), "if no arm does,
+  E5 and E4 gain, E2 and E6 lose, and E3 loses only for the information arm (iv) covers"; E2's row (line 59), "On returns
+  every model ties the constant predictor, so parity there carries no information".
+  Evidence: Z-1's evidence named these very defaults ("expected share on returns none") as how the design "confirms its
+  priors by construction". The paragraph now says the expected state is NOT MEASURABLE while three rows still state
+  "none", and Part 11 reads "each verdict ... against Part 1.2's stated default": an unmeasured share would be reported as
+  matching "none". T3.4's reading (rewritten in v0.3 by Z-7) has E2 and E6 "lose" on a return null whatever the arms'
+  floors (T3.4 states none), contradicting E2's own row and the general rule.
+  Fix (F-4a to F-4e): the three defaults read "on returns NOT MEASURABLE (prior: ...)"; T3.4's null is read by Part 1.2's
+  rules (NOT MEASURABLE above the SESOI, no evidence on E2), and each arm's floor is stated.
+
+F-5  MAJOR  T1.2 on the study's datasets: gate G2 and the pooled design give opposite instructions, and E3 can still be read
+            from defective columns (X-2's intent undone by Z-22 and Z-6, written blind to it).
+  Quoted: gate G2 (lines 213 to 215), "L5's T1.2 on the study's datasets (its raw-input and representation arms would
+  otherwise read a defective column as E3), ... run only on datasets and columns LD has ruled on"; the diagram (line
+  202), "then tier 1 (gate G1; G2 for T1.2's study data)"; the pooled design (line 726), "its arms on the study's
+  datasets run in Phase 2 on the columns the study ran (that floor reads the study's null, defects included) and again
+  on LD's corrected columns after G2"; E3 presence (line 60), "(the study's F.1 and F.2 on volatility; ...)" and "T1.2's
+  O3 and raw-against-scale-free arms are calibrations, not presence evidence ..., so they feed the share column".
+  Evidence: "and again ... after G2" places the first run before G2, which the gate and the diagram forbid. Neither text
+  says which run E3 is read from; since Z-6 routes T1.2's representation arm into E3's share, the defects-included run
+  reads E0 as E3: the confound DC-1 was a BLOCKER for and X-2 was written to close. Likewise E3's presence now cites the
+  study's F.1 on volatility, whose raw rows carry `total_shares` and `market_cap` (juniper-data#562) and include the
+  megacap5 failures E0's own row lists as E0 candidates (R2 -2.20, -2.56).
+  Fix (F-5a, F-5b): both study-dataset runs after G2 (the gate's "ruled on (passed, corrected or excluded, each stated)"
+  admits the defects-included run), that run never read for E3, E3's share read only from LD's ruled columns, and F.1
+  and F.2 counted for E3's presence as LD's recomputations restate them.
+
+F-6  MAJOR  N4 now grades each memory column against N3's gates, but gate G1 and N8 use one grade per cell and nothing
+            says how the two combine; by the plan's own figures the default d 16 grades DEFECT per column on raw inputs.
+  Quoted: N4 (line 394), "the normwise relative error of the state and, per feature and per memory column ..., its
+  signal-relative error ..., each against N3's gates (a normwise error is magnified in a column by its level-to-spread
+  ratio: about 3e3 for AAPL's `total_shares` within a pre-split fold, so a normwise 1e-6, ADEQUATE, is about 3e-3
+  there)"; G1 (lines 210 to 211), "N3 and N4 grade every (d, theta) ...; every run of the model whose result is read for
+  E2 to E7 ... uses cells graded ADEQUATE or better, or N3's reference memory elsewhere"; N8 (line 398), "every study cell
+  whose (d, theta) N3 or N4 grades DEFECT (round 1's leads: every d 24 and d 32 cell)"; Part 5 Risks (line 413), "By
+  round 1's leads the eigen route is adequate at the default d 16"; Part 11 (line 752), "a memory error (E1, from d 17)".
+  Evidence: N4's own sentence calls one state ADEQUATE (normwise) and, per column, 3e-3, a DEFECT under the same gates.
+  At d 16 Part 3.3's 2e-9 and Z-29's 4e-9 times the stated 3e3 give 6e-6 to 1.2e-5 per column, above the 1e-6 gate, so
+  under per-column grading the study's carried rows (raw inputs, d 16) need N3's reference memory for every T1.2 and
+  tier-3 run and N8 grows beyond d 24 and 32; under normwise grading Z-16's per-column grade gates nothing. G1 cannot be
+  decided until the plan chooses, and three Parts assume the normwise answer without saying so. A grade also depends on
+  the dataset and inputs, not on (d, theta) alone.
+  Fix (F-6a to F-6d): a cell's grade, for G1 and N8, is the worst of its normwise and per-column grades over the columns
+  its inputs carry (Z-16's stated intent: "the error that matters is per column"); N8's and the Risks' "round 1's leads"
+  become "normwise leads"; Part 11 drops "from d 17", which is R1's normwise threshold, not where E1 starts. (If the cost
+  is unwanted, the alternative is to gate G1 on the normwise grade and leave per-column grades to N8 and E1: the
+  Overtoad's choice, but one must be written.)
+
+F-7  MAJOR  Part 11's 2^k factorial, which now defines the shares, has no line, phase, pre-registration or duplication,
+            contradicts Part 1.2's one-at-a-time share criteria, and cannot run under gate G1.
+  Quoted: Part 11 (line 752), "Causes that act on the same cells are not credited one at a time from the study's
+  baseline ... they are crossed in a 2^k factorial on those cells (k <= 4, in process); each share is the cause's main
+  effect averaged over the other factors"; E0 share (line 57), "correcting or dropping the defect changes an A.6 outcome
+  on the return target"; E1 share (line 58), "correcting it in process ... changes an A.6 or known-outcome result";
+  G1 (line 211), "every run of the model whose result is read for E2 to E7 ... uses cells graded ADEQUATE or better, or
+  N3's reference memory elsewhere"; Part 11's result review (line 764), "(MEDIUM; two lanes). (1) traceability ...;
+  (2) the conclusions attacked".
+  Evidence: the factorial is a measurement placed in S (Phase 4), whose review has no re-run lane (Part 4.4 requires
+  every headline number computed twice) and whose rules are in neither pre-registration; Part 1.2's rows define each
+  share as the effect of one correction from the study's baseline, the estimand Part 11 rejects. The factorial's
+  eigen-route level at DEFECT cells, averaged into E3's main effect, is exactly what G1 forbids for E2 to E7.
+  Fix (F-7a to F-7d): L5 runs the factorial in Phase 3 after G1 and G2 (Part 10 names it among L5's deliverables), its design fixed in the Phase-1 pre-registration
+  (E0's and E1's rules live there) and its numbers duplicated; Part 1.2 says a share is the factorial main effect where
+  corrections overlap; G1 exempts the factorial's eigen-route level.
+
+F-8  MAJOR  An LD3 failure (a silently zero-filled action column, round 2's BLOCKER class) has no ruling and falls to
+            USABLE; and LD3's reference for dividends points at checks that cannot supply one.
+  Quoted: LD's rulings (line 455), "a column is EXCLUDED where an LD1, LD2 or LD6 defect touches a train or eval block
+  and no exact in-process correction exists, CORRECTED where one exists and passes its own check, USABLE otherwise; a
+  dataset is EXCLUDED where LD4 or LD5 fails"; LD3 (line 445), "an absent corporate action shows only against the actions
+  known for each ticker (LD1, LD7)" and its pass, "every known split and dividend present in the action columns".
+  Evidence: `dividend` and `split_ratio` are default feature columns at the minting version (0.17.1 wheel,
+  generators/equities/defaults.py lines 127, 150 and 151), so a zero-filled action column is a corrupted model input.
+  LD3 finds it, but Z-11's rules (written blind to Y-1's LD3) name only LD1, LD2 and LD6 for columns and LD4 and LD5 for
+  datasets, so the column is ruled USABLE and G2 opens on it. LD1 enumerates `split_ratio` != 0 dates from the column in
+  question (and catches splits only through share-count steps); LD7 lists retroactive adjustments; neither reveals a
+  dividend. LD4's new `adj_close` cross-check does (the cache has `adj_close`: Z-13's probe).
+  Fix (F-8a to F-8c): LD3 in the column rule and its checksum in the dataset rule; LD3's reference named as LD1's share
+  steps and LD4's close-against-`adj_close` returns.
+
+F-9  MAJOR  The round-2 record, and Part 14.2, misstate how v0.3 was produced: the orchestrator's ten corrections are in
+            the frozen v0.3 and in neither account.
+  Quoted: design_round2_record_frozen.md, header, "v0.3 (round-2 corrections applied, 944 lines, sha256
+  `590ab4266dc8...` when this record was written)"; section 1, "v0.3 is that result plus four editorial changes ... its
+  diff to v0.3 is exactly those four editorial changes"; section 5 (a), "v0.3's Part 14.1 still lacks the words: X-14
+  was record-only"; X-14's row, "none in v0.3 (record-only)"; plan Part 14.2 (lines 862 to 865) names the lane edits and
+  hand merges only.
+  Evidence: sha256 590ab426... (944 lines) is tmp/reeval-design-r2/plan_v0_3_pre_orchestrator_fixes.md; re-applying
+  orchestrator_fixes.json (O-1 to O-10) to it gives the frozen v0.3 (a98eb0c7..., 946 lines) byte for byte
+  (work/apply_check.py: EQUAL). O-7 put "in this document" back into Part 14.1's D-D lens, so 5 (a) and X-14's pointer
+  are false of the version round 3 reviews and that will land; O-3 to O-6 change meaning (4.8's cost claims, R4's status
+  in 3.3 and 4.3, completing Y-13) and are attributed to no finding. The record's Inputs omit orchestrator_fixes.json,
+  though the evidence README lists it. A record whose job is "what changed" (Part 4.5) is wrong about ten changes.
+  Fix: F-9a in fixes.json (Part 14.2 names O-1 to O-10); F-9b to F-9h in record_fixes.json (header, inputs,
+  application paragraph, 5 (a), X-14's and Y-13's pointers).
+
+F-10  MINOR  Part 1.2 re-states as fact what X-4 corrected in T1.2.
+  Quoted: Part 1.2 (line 52), "(round 1's probe: fitted floors near R2 0.02 for `returns_min` and above 0.1 for the raw
+  carried rows, on one ticker)"; T1.2 (line 704), "the two raw-input configurations probed, carried row (a) ... and a
+  linear readout at ridge 1e4 that is not a carried row ... (carried rows (c) and (d) were not probed on raw inputs)".
+  Evidence: Z-1's text (blind to X-4) generalises one carried row to all; the two Parts now disagree, and the sentence
+  props the expected NOT MEASURABLE state.
+  Fix (F-10): "above 0.1 for carried row (a) on raw inputs, the only carried row probed there".
+
+F-11  MINOR  O3's attribution is stated three ways.
+  Quoted: C5 pass (line 664), "rungs (1) to (3) are E3's and the solver's costs" (rung (1) is the drive, O3); E1 share
+  (line 58), "(N8's reference memory; the harness's `alignment: current` for O3)"; Part 11 (line 752), "O3 is credited
+  to E1 if L0 grades it a DEFECT and to E3 otherwise, never to both"; E1 presence (line 58), "DELIBERATE-OMISSION (the
+  last passed to E2)".
+  Evidence: C5 gives O3 to E3 unconditionally and E1's share to E1 unconditionally; Part 11 conditions both on L0's
+  grade. If L0 grades the documented u[k-1] convention a DELIBERATE-OMISSION (a likely verdict), E1's row passes it to
+  E2 while Part 11 gives it to E3.
+  Fix (F-11a to F-11c): C5's rung (1) and E1's share defer to Part 11; Part 11 says a DELIBERATE-OMISSION goes to E3.
+
+F-12  MINOR  Part 5A still calls the anomaly recomputations E0's explanatory share, which Z-5 removed from Part 1.2.
+  Quoted: Part 5A (line 454), "first C.3 mechanism 3 ... and the megacap5 raw-input volatility rows. This is E0's
+  explanatory share (Part 1.2)"; E0 share (line 57), "Reported beside the share, not as it: the recorded anomalies".
+  Fix (F-12): the recomputations' effect on an A.6 outcome on the return target is the share; the anomalies are
+  reported beside it.
+
+F-13  MINOR  N3's d grid skips 17 to 23, so L0 cannot re-derive the crossings Part 3.3 and N7 state (and that were sent to
+             the adjacent session for R1); N7 states a probe's result as N3's.
+  Quoted: N3 (line 393), "at the study's d {1, 2, 3, 4, 6, 8, 12, 16, 24, 32} plus 48, 64 and 100"; N7 (line 397),
+  "which the eigen route exceeds from d 17, while N3's ADEQUATE gate passes d 17 to 19"; Part 3.3 (line 162), "3e-8 at
+  d 17, 4e-7 at d 19, 1e-6 at d 20"; Part 3.3's preamble, "the line named re-derives each".
+  Fix (F-13a, F-13b): N3 at every d from 1 to 32 (by Part 5's own mpmath timing, 0.03 s per 32 x 32 product, seconds
+  per expm, so Part 4.8's "minutes" holds); N7 attributes the crossing to the design-review probe.
+
+F-14  MINOR  E6's and E7's new presence tests (Z-4) have no measurement in any line.
+  Quoted: E6 (line 63), "the fitted model's 80%-power R2 at least twice the shrunk oracle's on the same configuration
+  and dataset (T1.2)"; T1.2's "Measured:" (line 704) lists the fitted model's power only (its oracle arm reproduces the
+  full-scale s04); E7 (line 64), "Cochran's Q on each fold's HAC-estimated coefficient of a pre-registered predictor";
+  no T-row or L2 practice computes it.
+  Fix (F-14a, F-14b): T1.2 measures the shrunk oracle's power on the same configurations and datasets; T3.1 adds
+  Cochran's Q for E7's presence.
+
+F-15  MINOR  "The floor" in the three-valued rule has no power level, and an unmeasured floor gets no verdict.
+  Quoted: Part 1.2 (line 52), "on a configuration and dataset whose fitted-model floor (T1.2) is below that size; where
+  the floor is above it, an unchanged result is NOT MEASURABLE".
+  Evidence: T1.2 yields the R2 at 50% and at 80% power; choosing after the fact is a forking path inside the rule meant
+  to close one. T1.2 measures floors for its listed configurations only, so most of N8's and LD's cells have none, and
+  the rule is silent there.
+  Fix (F-15): the floor is T1.2's R2 at 80% power throughout; unmeasured floors are NOT MEASURABLE.
+
+F-16  MINOR  T1.4's isolated juniper-data environment (Z-21) is covered by no ruling, and Q7's default contradicts Part
+             4.4's fallback.
+  Quoted: T1.4 (line 706), "juniper-data at the version June recorded (0.7.x ...) in an isolated environment under
+  `tmp/`"; Q1 (line 794), "May L4 build ..."; Q7 (line 800), "for the baselines JuniperCascor1 lacks (...)? | default
+  until ruled, and needed before Phase 2: yes"; Part 4.4 (line 276), "so before Phase 2 either the Overtoad extends Q1 to
+  L5 or those baselines are written from numpy and scipy.optimize".
+  Evidence: Q1 is L4's; Q7 asks about baseline packages; T1.4 needs neither and has no numpy fallback. Unruled by Phase
+  2, Part 4.4 says numpy and Q7 says yes.
+  Fix (F-16a to F-16c): Part 4.4 defers to Q7 and names T1.4; Q7's question and its "otherwise" include T1.4.
+
+F-17  MINOR  The new L2 -> pre-registration edge (Z-9) has no source: Part 7 defines no "rulings on the tests".
+  Quoted: Part 4.2 (line 216), "L2's rulings on the tests ... come before L5's pre-registration is frozen"; Part 7's
+  deliverable (line 587) and method (a catalogue and a gap analysis).
+  Fix (F-17): L2's deliverable issues its D4 rulings for L5 first, with their own review lane.
+
+F-18  NIT  Round 3 is absent from Phase 0 and Part 4.8, which still lists round 2 as "two to four" lanes; Phase 3's
+           label (X-7) defines G2 as three things the G2 bullet does not.
+  Quoted: line 199, "-> round 2 -> land, merge"; line 318, "2 (two to four)"; line 204, "(gate G2: LD's rulings, L4's C1
+  to C4, L2's rulings)" (the bullet: G2 is LD's rulings; C1 to C4 an extra wait; L2's rulings precede the
+  pre-registration).
+  Fix (F-18a to F-18c).
+
+F-19  NIT  The round-1 record keeps statements v0.3 corrected.
+  Quoted: design_round1_record_frozen.md, Actions taken, "R1 cites #248 (its threshold of about 1e-8 is meaningless at
+  d >= 24); R4 cites #562 ...; R5 (juniper-ml#2752) is not merged"; the DC-1 re-derivation, "lines 985 to 993 ... 36 of
+  36 study registry entries use it".
+  Evidence: Y-13 (no R1 change cites #248; #2752 is an issue), Z-29 (d >= 17), Y-2 (those are `main`'s lines; 44 of 44).
+  Fix (F-19a to F-19c in record_fixes.json).
+
+RULE COMPLIANCE (this lane)
+- Wrote only under tmp/reeval-design-r3/lane-F/ (the files listed above). No edit to the plan, the records or any
+  tracked file; nothing under /tmp or /var/tmp.
+- No git command. Every Python process ran with `-B` and PYTHONDONTWRITEBYTECODE=1 (never `-I`, so the variable was
+  live); `find` shows no __pycache__ in this lane's directory. Read-only `find`, `sed` and `grep` against JuniperData's
+  site-packages, JuniperCascor1's lib/python3.14 and the primary juniper-recurrence checkout; nothing imported from them.
+- No service, stack, suite, reaper, chop_all or KILL_WORKERS; no package installed; no environment variable or
+  credential printed; nothing sent to any external service. No slip to report.
+
+VERDICT: yes-with-fixes. v0.3 carries round 2's 60 findings, but 16 imperfectly, and its new statistical machinery does
+not yet read the same way across Parts 1.2, 4.2, 10 and 11 (F-1 to F-7); LD's rulings would pass the defect class round
+2 rated a BLOCKER (F-8); and the round-2 record misstates v0.3's provenance (F-9). fixes.json (51 edits) and
+record_fixes.json (10) apply in order to the frozen files and leave every table well formed.
