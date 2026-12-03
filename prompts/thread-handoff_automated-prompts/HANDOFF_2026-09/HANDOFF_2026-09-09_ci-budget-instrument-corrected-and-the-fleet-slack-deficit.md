@@ -67,12 +67,12 @@ PREFLIGHT -- every figure below decays within days; re-measure before acting on 
     # sibling whose local origin/main disagrees with GitHub; without it `slack` reports that
     # sibling as unmeasurable. ~2,700 REST calls, several minutes.
     # Exit 0 = no probe refused. It is NOT "every row was measured": each probe prints what it
-    # set aside (unhealthy, incomplete and unmeasurable heads; cancelled runs' unreadable logs),
+    # set aside (unhealthy, incomplete and unmeasurable heads; canceled runs' unreadable logs),
     # so read those counts. 2 = a probe refused, named on the UNMEASURABLE line, or the --json
     # pre-check refused the path -- never read it as clean. 1 = a crash. If the script is ABSENT,
     # stop: python exits 2 on a missing file too, and that is not a probe result.
     # Sandbox: a worktree-isolated session refuses any command it cannot show stays in the
-    # worktree -- a judgement, not a fixed list. Refused this arc: heredocs (with "git" in the
+    # worktree -- a judgment, not a fixed list. Refused this arc: heredocs (with "git" in the
     # text, a .github/ path included, and once a python heredoc with none), $(...), <(...),
     # running a script through `bash`, and loops that run gh over a variable. Plain pipes, plain
     # redirects and `cd <this worktree> && git ...` ran. So put anything non-trivial in a script
@@ -272,7 +272,7 @@ MEASUREMENT TRAPS THIS RE-EVALUATION PAID FOR
   - A 30-head window moves with every merge: juniper-ml's p90 read 910, 857, 733 and 680 within
     hours on 2026-09-22/23. Quote a figure with its window, or not at all.
   - Stamp a probe's figures with the moment IT enumerated, never the moment you read the output:
-    the soak re-read was labelled 00:50 for data enumerated at 00:33, and four clean runs fell
+    the soak re-read was labeled 00:50 for data enumerated at 00:33, and four clean runs fell
     in the gap. Under `all`, the run's `measured_at` is its START; a later probe enumerates
     minutes after it, so use that probe's own time -- printed as `[<probe>] started`, and kept
     in the JSON under `probe_started_at`.
@@ -547,7 +547,7 @@ Briefed on the corrections, it found:
    two others (`util/ad-hoc/2026-08-28_p5_cut.py:65`,
    `util/ad-hoc/2026-08-26_p5_promote_ready.py:64`) and documented at `util/ad-hoc/README.md:132`,
    which says **"Size from `max`, NEVER from p90"**. I had re-sized on p90 — dropping worker and
-   exempting ml, the same self-serving exemption round 1 condemned, relabelled *consistent*.
+   exempting ml, the same self-serving exemption round 1 condemned, relabeled *consistent*.
    **A correct predicate over an incomplete file set**, believed because it agreed with a
    reviewer.
 2. **The original "five" was the right count with the wrong membership** — it listed deploy
@@ -713,8 +713,8 @@ Notes on the rows that need more than a cell:
    workflow run started by a later event. Two examples:
    - **canopy#653** read 33,299 s for a pass that failed at 10:08 UTC and had two jobs re-run at
      19:01.
-   - **recurrence#175** read 9,886 s. Two run sets fired 1 s apart, concurrency cancelled part of
-     one, and four aggregators failed. The cancelled pre-commit run was re-run 2.7 h later, and
+   - **recurrence#175** read 9,886 s. Two run sets fired 1 s apart, concurrency canceled part of
+     one, and four aggregators failed. The canceled pre-commit run was re-run 2.7 h later, and
      the PR merged 4 s after it passed.
 
    The **`first-pass` instrument** replaces it. It takes each required context's first
@@ -739,7 +739,7 @@ Notes on the rows that need more than a cell:
 4. **The advisory soak is not ready to promote, and two of its mechanisms were broken.**
    - **What it saw.** It has run on every juniper-ml PR head since ml#1955 wired it (2026-09-18
      00:37 UTC). At the census (2026-09-22, before 21:22 UTC): 191 soak check-runs (a run's
-     re-attempts each add one). 12 logs are unreadable, all of them runs cancelled by
+     re-attempts each add one). 12 logs are unreadable, all of them runs canceled by
      concurrency. 17 changed no markdown. 162 examined
      367 files on 57 distinct PRs: 50 merged, 6 open, and #1971, closed without merging. (A
      first census read a thirteenth log as unreadable; it was transient, and on retry that run
@@ -751,8 +751,8 @@ Notes on the rows that need more than a cell:
      flagged at their final head, and only #1969's finding was true, so a required version
      would have wrongly blocked 7 of the 57 PRs. Neither check has a waiver.
    - **Re-read 2026-09-23 00:33 UTC: one more false finding.** (The probe's own `measured_at`;
-     it was first labelled 00:50, the time it was read, and round 3 caught that.) 210 soak
-     check-runs; 13 unreadable, all cancelled; 19 changed no markdown; 178 examined 429 files on
+     it was first labeled 00:50, the time it was read, and round 3 caught that.) 210 soak
+     check-runs; 13 unreadable, all canceled; 19 changed no markdown; 178 examined 429 files on
      62 PRs (56 merged, 5 open, 1 closed). ml#2024 renamed `### F. Dropped by THIS document and
      restored 2026-09-22 by a peer re-probe` in place, to `### F. Found by a peer re-probe,
      2026-09-22 — mostly dropped by THIS document, not all of it`, and C4 read it as LOST at the
@@ -964,7 +964,7 @@ it ran, so these landed in a follow-up PR:
   fixed: the window prints under each row, and the JSON lists every sampled PR.
 - **The PREFLIGHT** kept a pre-merge clause that could no longer be reached, allowed a prefix
   assignment of `S` that aborts, omitted a second exit-2 source, and presented the sandbox's
-  refusals as fixed rules rather than a judgement.
+  refusals as fixed rules rather than a judgment.
 - **The watcher** split a PROBE-ERROR over two lines, the first taken by the waiter's budget
   announcement, and let a later TIMEOUT downgrade an earlier PROBE-ERROR's exit 2 to 1. The
   second predates ml#2017.
@@ -1108,8 +1108,8 @@ waiter tests. It then reported against itself, and each lone finding was re-deri
   measurement one, since all three lanes agree on the numbers. It is recorded as OWNER
   DECISION 2.
 - **recurrence#175.** B2 read it as "no failure", while A1 and A2 read it as a failed and
-  cancelled first pass. The Actions API settles it: `CI — pre-commit` run 35643700110,
-  attempt 1 cancelled, attempt 2 started by the owner at 21:59:28 UTC, merge at 22:00:33.
+  canceled first pass. The Actions API settles it: `CI — pre-commit` run 35643700110,
+  attempt 1 canceled, attempt 2 started by the owner at 21:59:28 UTC, merge at 22:00:33.
 
 **De-escalator.** The span figures were reproduced end to end by different instruments. Round
 1's A2 (`util/ad-hoc/2026-09-22_ci-budget-reeval-consensus/laneA2/span_all_attempts.py`, over
@@ -1147,7 +1147,7 @@ found a tenth finding, ml#2024, adjudicated false.
 **During round 3**, the owner committed CodeQL's unused-import fix to the round-2 lane script
 (`6f17aea5`) and merged ml#2017 at 2026-09-23 01:17 UTC (`7b226ca0`), with every required check
 green and this subsection still reading "in progress". The PREFLIGHT's landing gate was not
-honoured; its round-3 record and fixes therefore came in a follow-up PR.
+honored; its round-3 record and fixes therefore came in a follow-up PR.
 
 **Round 3 — three agents, briefed on the round-2 corrections only, against `f0b3cc73`.**
 
@@ -1208,7 +1208,7 @@ in a follow-up PR if it has merged.
 - that the first-pass rule is the right statistic rather than a defensible one. Queue-free
   spans would size differently, and that is OWNER DECISION 2;
 - that the owner's SHIP ruling settles that question: it covers the three raises only;
-- that the soak's false-positive rate generalises beyond five days and 62 PRs;
+- that the soak's false-positive rate generalizes beyond five days and 62 PRs;
 - that CI's soak screened only each PR's own markdown: its base can lag, and the ten findings
   stand because each is on a file its own PR changed, not because the base was right;
 - the backtest's 2026-09-16 date, which rests on ml#1955's word alone;
