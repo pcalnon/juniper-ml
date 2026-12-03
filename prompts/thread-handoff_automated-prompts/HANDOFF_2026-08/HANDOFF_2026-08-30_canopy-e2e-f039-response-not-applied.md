@@ -53,7 +53,7 @@ short-circuit correctly does not fire. Tools: `util/ad-hoc/e2e_f039_rebuild_inst
 
 **Ruled out by measurement, do not re-run:** duplicate store instance (1 occurrence of every id on all
 three tabs, with three control ids to catch a self-measuring probe); duplicate/detached graph element;
-hidden pane; plotly uninitialised; `RESET_COMPONENT_STATE`.
+hidden pane; plotly uninitialized; `RESET_COMPONENT_STATE`.
 
 **The metrics store is a different defect.** Its client copy never advances at all — `[]` on all 79
 samples while the server offers 155,392 B. That killed F-038's hypothesis (i) and explains F-035, whose
@@ -97,7 +97,7 @@ arc has already paid for three times.
 2. **The alternative that fits the same evidence.** A pure dash-renderer apply failure explains
    "computed correctly, never applied" without supersession. The only manipulation that discriminates
    them (disabling `tabpoll-topology`, traces 0 -> 181) is itself n=1. **Instrument dash-renderer's
-   application of the 8-output response** — the ledger localised there and it has never been run.
+   application of the 8-output response** — the ledger localized there and it has never been run.
    Prefer this to (1) if you can only do one: it is diagnostic rather than confirmatory.
 3. **canopy#537 shipped and does NOT fix F-039** (census 0 of 2 on a leg built from it, with the caveats
    above). It fixed a real dead guard. **F-CANOPY-037's deferred regression stands**: new-unit detection

@@ -46,7 +46,7 @@ are done.
    `juniper_cascor_client/client.py:142` — **a different repo**; canopy holds no `Session` of its
    own. Options: inject a session-per-thread client through the existing seam
    `CascorServiceAdapter(client=...)` (`cascor_service_adapter.py:494`), or fix upstream. Decide
-   and record which. Rationale: the blocked loop currently serialises a non-thread-safe `Session`
+   and record which. Rationale: the blocked loop currently serializes a non-thread-safe `Session`
    at concurrency 1, and offloading removes that accidental protection (design §5.2, C5).
 4. **Write the three missing design tests** (§6): **T-A2** (≥3 concurrent drivers against a
    **2.0 s bounded** stub; assert `/v1/health/live` max latency **< 500 ms**), **T-A3** (T-A2's
@@ -114,7 +114,7 @@ only. If you touch the gate, do not reintroduce cross-site matching.
   Black-hole listener for the hung-upstream case:
   `juniper-ml/util/ad-hoc/2026-09-03_blackhole_listener.py`.
 - **Test-harness constraint** (design §6): `asyncio.to_thread` exposes no shutdown seam and a hung
-  thread blocked `asyncio.run` finalisation past 40 s under pytest. **Bound your stubs.** New tests
+  thread blocked `asyncio.run` finalization past 40 s under pytest. **Bound your stubs.** New tests
   must live in `src/tests/unit/` or `src/tests/regression/` and must not be marked `slow`, or the
   coverage gate will not see them.
 

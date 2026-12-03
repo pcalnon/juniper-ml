@@ -136,7 +136,7 @@ demands it, escalate the ordering to Paul rather than deciding unilaterally.
   `livecards`). The f031 probes live in scratch (`/tmp` — volatile; key numbers are in this handoff and
   PR #517's body). Evidence logs under `/tmp/juniper-e2e/` do not survive reboots.
 - **The experimental-functions flag is cascor-process state** — a cascor restart resets it to false (boot
-  behaviour, not the fixed echo bug). Runs on a trained network shrink to ~15–35 s; restart the cascor leg
+  behavior, not the fixed echo bug). Runs on a trained network shrink to ~15–35 s; restart the cascor leg
   (`e2e_cascor_leg_restart.bash`, with `JUNIPER_E2E_PROJECT_DIR`) for full-length runs.
 - Matrix deltas this session beyond the closures: C2.7-10 + C2.10-02 → `PASS (re-validated @ 5f2e905)`,
   M-METRICS-31/-32 → `PASS (re-validated @ 04f06ff)`.

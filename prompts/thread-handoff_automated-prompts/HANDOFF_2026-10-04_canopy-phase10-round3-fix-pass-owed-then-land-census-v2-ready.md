@@ -56,7 +56,7 @@ before the first merge.
        (e.g. restart canopy mid-run with the tab reconnecting inside 5 s).
      - Phase 1's cluster DOES hold a mostly hidden Accuracy marker: two junction pixels are about 70% `#28a745`,
        at about 98.6%. Rewrite the header ("one Accuracy point after the run in both archived captures, mostly
-       hidden in Phase 1's") and the body's pixel sentence. The exact-colour counts are 0/7/7; within a colour
+       hidden in Phase 1's") and the body's pixel sentence. The exact-color counts are 0/7/7; within a color
        distance of 20 they are 0/11/8. W1-09 stays FAIL.
      - Round 2's record says "(both lanes)" for "could not have failed". Only Lane 10-R2B said so, about a W14
        cascor restart; Lane 10-R2A disagreed.
@@ -69,7 +69,7 @@ before the first merge.
      - Run the rating drive on UNFIXED `main` before item 18's fix, since a fixed build cannot show P1.
      - W8 step 13 is a no-op unless the recurrence leg is up (`--with-recurrence`; `settings.py:262`,
        `main.py:4086-4089`).
-     - Phase 1's Accuracy point is hidden under the ROC-AUC and Recall markers. Its exact-colour counts are
+     - Phase 1's Accuracy point is hidden under the ROC-AUC and Recall markers. Its exact-color counts are
        0/7/7.
      - F-057 is still called P1 as current state in its Severity bullet and in Phase 9's item 15.
      - F-065's condition was not carried into 4 places (:9794, :9814, :9834, :10343).
