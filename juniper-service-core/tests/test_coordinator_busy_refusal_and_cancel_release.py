@@ -198,9 +198,11 @@ def test_a_worker_that_left_after_the_registry_check_is_refused_without_consumin
     """The refusal's other half: the registry also refuses a worker that is no longer registered.
 
     The check ahead of the pop (CONC-10) refuses a worker that is already gone, so the control above never reaches
-    ``assign_task``. Between that check and the assignment the stream's ``finally`` or the stale-heartbeat sweep can
-    deregister the worker, the window juniper-cascor's commit names: the task must go back to the head of the queue,
-    not to a worker that no longer exists, and not be lost.
+    ``assign_task``. Nothing in the package deregisters a worker between that check and the assignment: the
+    stale-heartbeat sweep deregisters under the coordinator's lock, which this call holds throughout, and the stream's
+    ``finally`` runs on the coroutine that dispatches to that worker. A caller that deregisters outside that lock could,
+    and the registry refuses an unknown worker by contract, so the test pins the outcome: the task goes back to the
+    head of the queue, not to a worker that no longer exists, and is not lost.
     """
     registry = _LeavesBeforeTheAssignment()
     registry.register("w1", {})

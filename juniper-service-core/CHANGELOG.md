@@ -569,7 +569,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     the coordinator, for naming more than `_MAX_ATTACHMENTS` attachments or for attachments adding up to more
     than `_MAX_TOTAL_BINARY_SIZE` bytes, does not free the worker, so that dispatch now sends it nothing: the
     worker and its task wait for the reassignment sweep (`task_reassignment_timeout`, 120 s by default), where
-    before it was handed a second task. juniper-cascor's manifest-size refusal behaves the same.
+    before it was handed a second task. So does a result `submit_result` cannot match to the task the worker holds
+    (one with no `task_id`, for instance: `Result for unknown task`). juniper-cascor's manifest-size refusal behaves
+    the same; it has no aggregate-size check.
   - **Tests**: `tests/test_coordinator_busy_refusal_and_cancel_release.py` (9 tests). Four follow
     juniper-cascor's own (the busy refusal, an unknown worker refused without consuming a task, a worker
     that finished its task taking the next, and `cancel_round()` freeing its worker), two pin the release
