@@ -1,0 +1,416 @@
+{
+ "activation": {
+  "activated_utc": "2026-12-03T13:14:52Z",
+  "blas": {
+   "numpy_build": {
+    "blas": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "blas",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    },
+    "lapack": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "lapack",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    }
+   },
+   "numpy_imported_before_activate": false,
+   "requested_threads": "1",
+   "runtime": [
+    {
+     "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+     "corename": "Zen",
+     "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+     "num_threads": 1,
+     "parallel": 1,
+     "symbol_prefix": "openblas_"
+    }
+   ]
+  },
+  "host": {
+   "logical_cpus": 16,
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+  },
+  "interpreter": {
+   "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "ignore_environment": 1,
+    "isolated": 1,
+    "no_user_site": 1
+   },
+   "gil_enabled": true,
+   "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+   "python": "3.14.7",
+   "sys_dont_write_bytecode": true
+  },
+  "modules_loaded": {
+   "juniper_data_client": [
+    "juniper_data_client",
+    "juniper_data_client.client",
+    "juniper_data_client.constants",
+    "juniper_data_client.contract",
+    "juniper_data_client.exceptions"
+   ],
+   "juniper_model_core": [
+    "juniper_model_core",
+    "juniper_model_core._metrics",
+    "juniper_model_core._version",
+    "juniper_model_core.crossval",
+    "juniper_model_core.crossval.executor",
+    "juniper_model_core.crossval.metrics",
+    "juniper_model_core.crossval.splits",
+    "juniper_model_core.events",
+    "juniper_model_core.interfaces",
+    "juniper_model_core.lifecycle",
+    "juniper_model_core.serialization",
+    "juniper_model_core.topology",
+    "juniper_model_core.validation"
+   ],
+   "juniper_recurrence": [
+    "juniper_recurrence",
+    "juniper_recurrence._folds",
+    "juniper_recurrence._readout",
+    "juniper_recurrence._version",
+    "juniper_recurrence.schemas"
+   ],
+   "juniper_recurrence_model": [
+    "juniper_recurrence_model",
+    "juniper_recurrence_model._readout_mlp",
+    "juniper_recurrence_model._version",
+    "juniper_recurrence_model.data",
+    "juniper_recurrence_model.model",
+    "juniper_recurrence_model.readouts",
+    "juniper_recurrence_model.units",
+    "juniper_recurrence_model.units.lmu_varstep"
+   ]
+  },
+  "packages": {
+   "numpy": "2.5.3",
+   "pyyaml": "6.0.3",
+   "scipy": "1.17.1",
+   "scipy_imported": false
+  },
+  "pinned_env": {
+   "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+   "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+   "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+   "manifest_built_utc": "2026-12-03T13:14:52Z",
+   "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+  },
+  "pins_verified": {
+   "app": {
+    "distribution": "juniper-recurrence",
+    "files_verified": 23,
+    "identical_to_wheel": true,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.8.1",
+    "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+   },
+   "data_client": {
+    "distribution": "juniper-data-client",
+    "files_verified": 5,
+    "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+    "validate_npz_contract": "juniper_data_client/contract.py",
+    "version": "0.6.0"
+   },
+   "harness": {
+    "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+    "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+   },
+   "model": {
+    "distribution": "juniper-recurrence-model",
+    "files_verified": 9,
+    "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+    "module_version": "0.6.0",
+    "pin_root": "tmp/reeval/pins/model",
+    "version": "0.6.0",
+    "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+   },
+   "model_core": {
+    "distribution": "juniper-model-core",
+    "files_verified": 18,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.3.2"
+   }
+  },
+  "prereg": null,
+  "thread_env": {
+   "GOTO_NUM_THREADS": null,
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "archive": {
+  "archive_root": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive",
+  "archive_sha256": "6448748aa37d525a130b8c639d2afbf93b6f3a394487df77e5047e834919f403",
+  "binaries_manifest": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/reports/2026-12-01_lmu-equities-skill-study/binaries_manifest.json",
+  "confirmation_registry": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive/datasets_confirmation.rehomed.json",
+  "datasets_dir": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive/datasets",
+  "datasets_registry": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive/datasets.rehomed.json",
+  "equities_cache": "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/archive/equities-cache",
+  "members_verified": 104,
+  "registry_entries": {
+   "confirmation": 8,
+   "datasets": 36
+  },
+  "verified_utc": "2026-12-03T13:14:52Z"
+ },
+ "blas_threads": "1",
+ "cells": [
+  {
+   "cfg": {
+    "d": 16,
+    "readout": "rff",
+    "rff_features": 256,
+    "rff_gamma": "median",
+    "ridge": 1.0,
+    "theta": null
+   },
+   "dataset": "megacap5_2017-2024_lb64",
+   "exact": true,
+   "fast_path": {
+    "differing_folds": [],
+    "differing_result_keys": [],
+    "exact": true,
+    "fold_r2": [
+     -0.04428733773864857,
+     -0.14425411899350493,
+     -0.022291344038607885,
+     -0.1239921656215186,
+     -0.058991988732155276
+    ],
+    "fold_r2_hex": [
+     "-0x1.6acd4766dc620p-5",
+     "-0x1.276eb41b1f880p-3",
+     "-0x1.6d38ac684d180p-6",
+     "-0x1.fbdf3584dfcc0p-4",
+     "-0x1.e3432aca94560p-5"
+    ],
+    "how": "harness._worker(task), the sweep's task runner (run_crossval with fast=True)",
+    "max_abs_diff": 0.0,
+    "result_identical_except_seconds": true,
+    "seconds": 3.205
+   },
+   "input": {
+    "checksum": "0062cc36744456b27444d1d54efa43795a249e0a54a4326bcb1190777a12b3f2",
+    "checksum_matches_stored_record": true,
+    "npz": "tmp/reeval/archive/datasets/megacap5_2017-2024_lb64__equities_seq-6.0.0-e125e7bb0fa4bf15.npz",
+    "npz_sha256": "273fac9913cff941e5cc06d3de23b33ac3c583d23077992f49084292a0288228",
+    "npz_sha256_matches_registry": true,
+    "registry": "tmp/reeval/archive/datasets.rehomed.json",
+    "task_id_recomputed_matches": true
+   },
+   "label": "carried configuration (c), the baseline: rff readout, ridge 1.0, 256 features, median gamma, d 16, theta auto",
+   "slow_path": {
+    "diagnostics_equal": true,
+    "differing_folds": [],
+    "exact": true,
+    "fold_r2": [
+     -0.04428733773864857,
+     -0.14425411899350493,
+     -0.022291344038607885,
+     -0.1239921656215186,
+     -0.058991988732155276
+    ],
+    "fold_r2_hex": [
+     "-0x1.6acd4766dc620p-5",
+     "-0x1.276eb41b1f880p-3",
+     "-0x1.6d38ac684d180p-6",
+     "-0x1.fbdf3584dfcc0p-4",
+     "-0x1.e3432aca94560p-5"
+    ],
+    "how": "harness.run_crossval(load_arrays(npz), cfg): the model's own LMURegressor.fit / predict (rollout_batch) on every fold",
+    "max_abs_diff": 0.0,
+    "seconds": 45.437,
+    "train_metrics_equal": true
+   },
+   "stored": {
+    "blas_threads": [
+     "1"
+    ],
+    "blocks": [
+     "rff-ridge"
+    ],
+    "copies": 1,
+    "copies_agree": true,
+    "cv_r2": -0.07876339102488705,
+    "file": "reports/2026-12-01_lmu-equities-skill-study/results/s1_ofat.jsonl.gz",
+    "finished_at": [
+     "2026-12-02T00:35:30Z"
+    ],
+    "fold_r2": [
+     -0.04428733773864857,
+     -0.14425411899350493,
+     -0.022291344038607885,
+     -0.1239921656215186,
+     -0.058991988732155276
+    ],
+    "fold_r2_hex": [
+     "-0x1.6acd4766dc620p-5",
+     "-0x1.276eb41b1f880p-3",
+     "-0x1.6d38ac684d180p-6",
+     "-0x1.fbdf3584dfcc0p-4",
+     "-0x1.e3432aca94560p-5"
+    ],
+    "harness_sha256": [
+     "49845794e4e1862a3ecd89e97f9dce072677d4d1f4a03cd937d2b9849859d86d"
+    ],
+    "numpy": [
+     "2.5.3"
+    ],
+    "python": [
+     "3.14.7"
+    ],
+    "task_id": "fd0180a52e91b8ff"
+   }
+  },
+  {
+   "cfg": {
+    "d": 16,
+    "readout": "linear",
+    "ridge": "gcv",
+    "theta": null
+   },
+   "dataset": "sector5_2015-2022_lb64",
+   "exact": true,
+   "fast_path": {
+    "differing_folds": [],
+    "differing_result_keys": [],
+    "exact": true,
+    "fold_r2": [
+     -4.0332987462827905,
+     -0.06694389222037156,
+     -0.016623183235980443,
+     -0.013007072868692182,
+     -0.04143339711354388
+    ],
+    "fold_r2_hex": [
+     "-0x1.022191109212ap+2",
+     "-0x1.1233c23c0e1c0p-4",
+     "-0x1.105aaf16a7240p-6",
+     "-0x1.aa373c4b3a780p-7",
+     "-0x1.536c21b213440p-5"
+    ],
+    "how": "harness._worker(task), the sweep's task runner (run_crossval with fast=True)",
+    "max_abs_diff": 0.0,
+    "result_identical_except_seconds": true,
+    "seconds": 2.877
+   },
+   "input": {
+    "checksum": "2edbc1b777935f9212d3f662e74ca4d7a99b59f3c35f94145aa2c0dd4e7961bb",
+    "checksum_matches_stored_record": true,
+    "npz": "tmp/reeval/archive/datasets/sector5_2015-2022_lb64__equities_seq-6.0.0-0e40fb7c26f619f5.npz",
+    "npz_sha256": "9acdb06150c4e3ec4cfed92747a93a4d5a058065cfda8f7a2a8287718153f4de",
+    "npz_sha256_matches_registry": true,
+    "registry": "tmp/reeval/archive/datasets.rehomed.json",
+    "task_id_recomputed_matches": true
+   },
+   "label": "carried configuration (d), the linear readout: ridge gcv, d 16, theta auto",
+   "slow_path": {
+    "diagnostics_equal": true,
+    "differing_folds": [],
+    "exact": true,
+    "fold_r2": [
+     -4.0332987462827905,
+     -0.06694389222037156,
+     -0.016623183235980443,
+     -0.013007072868692182,
+     -0.04143339711354388
+    ],
+    "fold_r2_hex": [
+     "-0x1.022191109212ap+2",
+     "-0x1.1233c23c0e1c0p-4",
+     "-0x1.105aaf16a7240p-6",
+     "-0x1.aa373c4b3a780p-7",
+     "-0x1.536c21b213440p-5"
+    ],
+    "how": "harness.run_crossval(load_arrays(npz), cfg): the model's own LMURegressor.fit / predict (rollout_batch) on every fold",
+    "max_abs_diff": 0.0,
+    "seconds": 45.372,
+    "train_metrics_equal": true
+   },
+   "stored": {
+    "blas_threads": [
+     "1"
+    ],
+    "blocks": [
+     "linear-ridge",
+     "d-linear-gcv"
+    ],
+    "copies": 2,
+    "copies_agree": true,
+    "cv_r2": -0.8342612583442758,
+    "file": "reports/2026-12-01_lmu-equities-skill-study/results/s1_ofat.jsonl.gz",
+    "finished_at": [
+     "2026-12-02T00:45:52Z",
+     "2026-12-02T00:46:00Z"
+    ],
+    "fold_r2": [
+     -4.0332987462827905,
+     -0.06694389222037156,
+     -0.016623183235980443,
+     -0.013007072868692182,
+     -0.04143339711354388
+    ],
+    "fold_r2_hex": [
+     "-0x1.022191109212ap+2",
+     "-0x1.1233c23c0e1c0p-4",
+     "-0x1.105aaf16a7240p-6",
+     "-0x1.aa373c4b3a780p-7",
+     "-0x1.536c21b213440p-5"
+    ],
+    "harness_sha256": [
+     "450efe2a472d8c8eaa6fad9b8cdb8af35ad3f7bc21ee96206df7d385f74936d3"
+    ],
+    "numpy": [
+     "2.5.3"
+    ],
+    "python": [
+     "3.14.7"
+    ],
+    "task_id": "2981dec7ff2a8e29"
+   }
+  }
+ ],
+ "created_utc": "2026-12-03T13:16:29Z",
+ "criterion": "PASS only if every fold r2 of both cells, on the fast path (the sweep's task runner, which wrote the stored values) and on the slow path (the model's own fit / predict), is bit-identical to the stored value. No tolerance.",
+ "guard": {
+  "all_refused": true,
+  "checked": true,
+  "primary_only_names": [
+   "juniper_recurrence_model.models"
+  ],
+  "primary_root": "/home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-model",
+  "results": {
+   "juniper_recurrence_model.models": {
+    "editable_finder_would_resolve": [
+     "/home/pcalnon/Development/python/Juniper/juniper-recurrence/juniper-recurrence-model/juniper_recurrence_model/models"
+    ],
+    "error": "ModuleNotFoundError: juniper_recurrence_model.models is not in the pinned model under /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor/tmp/reeval/pins/model; it is not imported from anywhere else",
+    "refused": true
+   }
+  }
+ },
+ "guard_ok": true,
+ "harness_module_file": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+ "pass": true,
+ "what": "Smoke parity of the pinned environment: two stored study cells (study note G.1's carried configurations (c) and (d), on development datasets) re-run through the study harness's own functions under util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py, on the archive's verified NPZs."
+}

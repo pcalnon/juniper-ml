@@ -1,0 +1,86 @@
+[
+ {
+  "id": "R-1a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "- On the carried rows, the corrections remove variance only: no cell gains skill and no A.6 outcome changes.",
+  "new": "- On the carried rows no cell gains skill and no A.6 outcome changes. Every change is VARIANCE ONLY except on row\n  (a)'s two aapl 2015-2022 cells, whose R2 is barely above 0 before and after (+4.2e-7 to +7.9e-8 at look-back 32,\n  +3.9e-7 to +3.8e-7 at 64): there the corrections remove a trace of theta+ (-3.4e-7 and -7.8e-9) and add none."
+ },
+ {
+  "id": "R-1b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "| (a) rff, ridge 1e5 | D (12) | -0.00361, -0.00361 | -0.000007, -0.000007 | 0, 0 | 0 of 12, 0 of 12 |",
+  "new": "| (a) rff, ridge 1e5 | D (12) | -0.00361, -0.00361 | -0.000007, -0.000007 | 6.8e-8, 3.9e-8 | 0 of 12, 0 of 12 |"
+ },
+ {
+  "id": "R-1c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "| (a) | C (8) | -0.00198, -0.00198 | -0.000009, -0.000009 | 0, 0 | 0 of 8, 0 of 8 |",
+  "new": "| (a) | C (8) | -0.00198, -0.00198 | -0.000009, -0.000009 | 1.3e-7, 1.3e-7 (one untouched dataset) | 0 of 8, 0 of 8 |"
+ },
+ {
+  "id": "R-1d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "- **No touched cell has R2 above 0 before or after**, so every change is a change of theta on the negative side:\n  VARIANCE ONLY (PR-3.3).",
+  "new": "- **No touched cell gains skill.** Every change but two is a change of theta on the negative side: VARIANCE ONLY\n  (PR-3.3). The two are row (a) on aapl 2015-2022, whose R2 is above 0 before and after (+4.23e-7 to +7.91e-8 at\n  look-back 32, +3.91e-7 to +3.83e-7 at 64): Delta theta+ is -3.4e-7 and -7.8e-9 there, and D's mean theta+ goes\n  from 6.8e-8 to 3.9e-8. A trace of theta+ is removed and none is added, about 1e-3 of SESOI_U2,1 (0.00044)."
+ },
+ {
+  "id": "R-1e",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "  - Delta theta+ is exactly 0 on every carried cell, on D and on C.",
+  "new": "  - Delta theta+ is 0 on every carried cell on C, and on D on all but two: row (a) on aapl 2015-2022, -3.4e-7\n    (look-back 32) and -7.8e-9 (64), where R2 is barely above 0 before and after."
+ },
+ {
+  "id": "R-1f",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "(Part 5.2c: variance only);",
+  "new": "(Part 5.2c: variance only, but for a trace of theta+ removed on row (a)'s two aapl 2015-2022 cells);"
+ },
+ {
+  "id": "R-1g",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "the corrections move variance\n  only, and no carried row gains skill.",
+  "new": "the corrections move variance\n  (and remove a trace of theta+ on two row (a) cells), and no carried row gains skill."
+ },
+ {
+  "id": "R-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "Mechanism 2's largest \\|z\\| on the\n  d 2 probe (86, `market_cap`, fold 2) lies on the same step; it was not recomputed.",
+  "new": "Mechanism 2's largest \\|z\\| on the\n  d 2 probe (86, `market_cap` order 0, fold 2) is D-1's post-step level: its eval window (2020-11-20 to 2021-02-24)\n  lies wholly after AAPL's step. Recomputed by the result review (lane R, post hoc; `tmp/reeval-ld-review/lane-R/out/extra_d2probe.json`,\n  uncommitted): with the correction that fold scores -1.31, not -10,097 (\\|z\\| 14.4), and folds 3 and 4 score\n  -7.33 and -1.37, not -131 and -10.7; folds 0 and 1 (before the step; fold 1 -179) are unchanged. So mechanism 2's\n  magnitudes are largely D-1, though every fold 1 to 4 stays below -1."
+ },
+ {
+  "id": "R-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "about 65% of the gap (1.011 to 0.355)\n  was the data defects.",
+  "new": "the rulings close about 65% of the gap (1.011\n  to 0.355), or 69% if megacap5 2015-2022's two cells are measured against their placebo arms, as PR-0.7 (11)\n  defines DATA's contrast where a column is dropped (the look-back 64 placebo arm alone moves cv_r2 from -0.237\n  to -0.684). It is a cv_r2 change on a volatility target, reported beside E0's share, not as it (PR-3.1)."
+ },
+ {
+  "id": "R-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "Corrections that change row (d)'s mean by 0.04 could reorder\n  configurations near it. Row (a), the constant predictor in all but name, moved by under 1e-6.",
+  "new": "Rows (c) and (d) are fixed by A.6's definitions;\n  only (a) and (b) are chosen by rank, so only a configuration that overtakes (a) would change a carried row. Row\n  (a), the constant predictor in all but name, moved by under 1e-6. The result review (lane R, `tmp/reeval-ld-review/lane-R/out/extra_resel.json`,\n  uncommitted) re-ran D's ranks 2 to 8 on the 8 touched D datasets (as-run reproduced bit for bit): with the\n  rulings, ranks 1 to 8 keep their order and (a) leads by 1.34e-5. Ranks 9 and below trail (a) by at least 3.3e-4\n  and were not re-run."
+ },
+ {
+  "id": "R-6",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "Delta mean pooled R2 on D: (a) +0.000000, (c) +0.0065, (d) +0.0545. On C: (a) +0.000000, (c) -0.00005,",
+  "new": "Delta mean pooled R2 on D: (a) -0.00000003, (c) +0.0065, (d) +0.0545. On C: (a) -0.00000006, (c) -0.00005,"
+ },
+ {
+  "id": "R-7",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "  - row (a): about 1e-6.",
+  "new": "  - row (a): -4.8e-7 and -1.2e-6."
+ },
+ {
+  "id": "R-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "| `rulings_and_corrections.json` | `40cb07b4` | `..._ld_corrections.py` |",
+  "new": "| `rulings_and_corrections.json` | `40cb07b4` | `..._ld_corrections.py` (re-run at 17:51Z, after the first read, for a cosmetic fix; payload equal to the frozen-time `c4de937c`) |"
+ },
+ {
+  "id": "R-5",
+  "file": "tmp/reeval/ld/issue_562_comment.md",
+  "old": "- **F.1's two megacap5 raw-input volatility failures were mostly this issue:**",
+  "new": "- **F.1's two megacap5 raw-input volatility failures are partly explained by this issue** (the pre-registration's\n  PR-4.7: each rises past half the distance to 0 but stays below 0):"
+ }
+]

@@ -1,0 +1,188 @@
+[
+ {
+  "id": "LDR-A-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "The study's 44 datasets are what their prices and target claim: every target, every calendar gap, every OHLC row\nand every one of the 15 feature columns was recomputed from the archived cache and matched bit for bit, by two\nindependent paths. Two defects",
+  "new": "The study's 44 datasets are what juniper-data 0.17.1 makes of the archived cache: every target, every calendar gap,\nevery OHLC row and every one of the 15 feature columns was recomputed from that cache and matched bit for bit, by two\nindependent paths. That shows the generator's arithmetic, not the vendor's prices: LD4's `adj_close` leg compares two\ncolumns the vendor derives one from the other, so a price error present in both passes LD1 to LD6 (a seeded x1.5\none-day error in a copy of a c2 dataset does; Part 10, lane A), and no independent price source was consulted. A scan\nof the 40 cache files for daily moves of 20% or more finds 8 distinct events, all known market moves (March 2020;\nNVDA's earnings of 2016-11-11, 2018-11-16 and 2023-05-25; 2025-01-27), and no reversal outside March 2020. Two defects"
+ },
+ {
+  "id": "LDR-A-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "on the 3,865 ex-dividend rows it is lower by the dividend yield | `ld/ld4.json` |",
+  "new": "on the 3,865 ex-dividend rows it is lower by the dividend yield. Both legs read the vendor's own columns, so neither can see a price error common to `close` and `adj_close` (Part 1) | `ld/ld4.json` |"
+ },
+ {
+  "id": "LDR-A-5",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "D5's derived bound is 4.37e-6 (decimal reading; 2.60e-7 as float32), at most 5e-6, so LD4 ran.",
+  "new": "D5's derived bound is 4.37e-6 (decimal reading; 2.60e-7 as float32), at most 5e-6, so LD4 ran. The decimal reading's 1e-6 quantum is set by c2's HON, MRK and WMT files, the only ones whose closes need 6 decimals (their non-terminating adjustment factors make that float32's resolution, not a vendor quantum); the file holding p_min (NVDA) needs 5. Applied to one dataset's own files the rule gives 8.45e-4 (sector5 2015-2022) or 7.5e-6 (aapl 2017-2024) and would close the gate; the float32 reading at p_min opens it for every file, and the largest non-dividend difference, 1.005e-6, is below 5e-6 either way. A closed gate would still read `ld4_pass` true in `checks_summary.json` (a latent defect of the checks script; it did not arise)."
+ },
+ {
+  "id": "LDR-A-13",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "Each `checksum` equals the registry's, each `data_quality` is null and each set of params equals the registry's.",
+  "new": "Each `checksum` equals the registry's, each `data_quality` is null and each set of params equals the registry's. Each `checksum` also reproduces from the archived arrays by 0.17.1's `compute_checksum` (all 44; Part 10, lane A), which binds the arrays to the meta, not only the meta to the registry."
+ },
+ {
+  "id": "LDR-A-6",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "Every LD1 split is present in the NPZ's `split_ratio`.",
+  "new": "Every LD1 split is present in the NPZ's `split_ratio`; that comparison reads the cache's own split records, so a split the vendor left out of its action column would pass it (a seeded omission of AAPL's 2020-08-31 split leaves LD1's step unruled and every check passing; Part 10, lane A). What shows that no split is missing is LD1's zero unruled steps: every share-count step of 1.2 or more inside a window has its recorded split."
+ },
+ {
+  "id": "LDR-A-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "4,810 pair-weighted rows with a same-day filing (Part 3.2) | `ld/ld6.json` |",
+  "new": "4,810 pair-weighted rows with a same-day filing (Part 3.2), causal by date only: the archive holds no acceptance times, so whether those filings preceded the close, which the plan's \"no future information\" needs under `current` alignment, is not shown | `ld/ld6.json` |"
+ },
+ {
+  "id": "LDR-A-12",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "All 44 datasets were checked; 172 (dataset, ticker) pairs.",
+  "new": "All 44 datasets were checked; 172 (dataset, ticker) pairs, every window of all three partitions (289,798). Two NPZ\nkeys are not checked because no study cell reads them: `y_<split>`, the one-hot direction label (the model fits\n`y_reg`), and `observed_mask`, which is all ones, GOOGL's zero-filled rows included."
+ },
+ {
+  "id": "LDR-A-15",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "recounts every headline number, and reads path A's",
+  "new": "recounts 17 headline counts, and reads path A's"
+ },
+ {
+  "id": "LDR-A-15",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "  (`ld/rebuild_and_compare.json`).\n- **Decision rules",
+  "new": "  (`ld/rebuild_and_compare.json`). Path A alone gives the stale runs, the sessions on closures, the first and last\n  sessions, `target_dt` and `dt`, LD3's split presence and ranges, the ex-dividend target rows, the same-day filing\n  rows and the warm-up and constant counts; the review recounted the stale runs, the same-day rows and the zero-fill\n  rows from the NPZ windows alone, and they are equal (Part 10, lane A).\n- **Decision rules"
+ },
+ {
+  "id": "LDR-A-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "  - HON's and MRK's distributions scale their earlier price levels too, by 1.0053 to 1.048 per event, and so\n    `market_cap`, by under 5% in all.",
+  "new": "  - HON's and MRK's distributions scale their earlier price levels too, by 1.0053 to 1.048 per event, and so\n    `market_cap`: 4.8% for MRK and 4.9% for HON from the recorded events. HON's first cached 2015 dividend against its\n    published amount implies 1.060 in all, so about 1.1% of HON's adjustment comes from no recorded event (the same\n    probe gives exactly 4, 40, 3, 4 and 1.048 for AAPL, NVDA, WMT, NEE and MRK; Part 10, lane A)."
+ },
+ {
+  "id": "LDR-A-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "The archive cannot say why; if it is a 1-for-2\n    reverse split, C2's HON levels are double as-traded.",
+  "new": "The archive cannot say why, but C2's HON levels\n    are not doubled: that dividend probe gives 1.060, where a 1-for-2 reverse split the vendor applied would give\n    about 0.52 (C2 was minted on 2026-12-02, after that filing)."
+ },
+ {
+  "id": "LDR-A-9",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "WMT x1/3 (and HON x2 if that event was a reverse split) in C2.",
+  "new": "WMT x1/3 in C2; HON's is also low there by the 1.1% that no recorded event explains."
+ },
+ {
+  "id": "LDR-A-10",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "at that moment is in `tmp/reeval/ld/rulings_frozen.sha256`, and that version is kept byte for byte as\n`tmp/reeval/ld/note_at_rulings_freeze.md`.",
+  "new": "at that moment (2026-12-03T17:46:40Z) is `fbb942fa462df90b0cfb95ae45ddd80c4994f64c061efdd5515901f581368154`,\nrecorded in `tmp/reeval/ld/rulings_frozen.sha256`; that version is kept byte for byte as\n`tmp/reeval/ld/note_at_rulings_freeze.md`. The rulings it froze are `ld/rulings_and_corrections.json` as written at\n17:42:54Z (sha256 `c4de937ccc51...`). The committed copy (`40cb07b4`) was rewritten at 17:51:14Z, after the first\nread, by a cosmetic script fix, and equals it except in its provenance block. These two `tmp/` files and the per-row\noutputs in `tmp/reeval/ld/rows/` are outside git and inside this worktree: they must be archived before it is\nremoved (the retention ruling)."
+ },
+ {
+  "id": "LDR-A-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "- **No touched cell has R2 above 0 before or after**, so every change is a change of theta on the negative side:\n  VARIANCE ONLY (PR-3.3). The A.6 outcome",
+  "new": "- **No touched cell gains skill.** Two touched cells have R2 above 0, both row (a) on aapl 2015-2022: +4.2e-7 to\n  +7.9e-8 at look-back 32 and +3.9e-7 to +3.8e-7 at 64, so theta+ falls by 3.4e-7 and 7.8e-9 there; every other\n  touched cell is negative before and after. Of the 36 touched cells, 25 move toward 0 (VARIANCE ONLY, PR-3.3) and 11\n  away from it (largest: row (c) on megacap5 2015-2022 look-back 64, -0.0621 to -0.0750). The A.6 outcome"
+ },
+ {
+  "id": "LDR-A-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "- On the carried rows, the corrections remove variance only: no cell gains skill and no A.6 outcome changes.",
+  "new": "- On the carried rows as the study selected them, no cell gains skill (theta+ moves by under 4e-7) and no A.6 outcome\n  changes; 25 of the 36 touched cells move toward 0 and 11 away from it. PR-4.6's re-selection on D has not run\n  (Part 6), so these are not yet the A.6 outcomes PR-4.6 reports beside E0's share."
+ },
+ {
+  "id": "LDR-A-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "  - Delta theta+ is exactly 0 on every carried cell, on D and on C.",
+  "new": "  - Delta theta+ is 0 on every carried cell but two: row (a) on aapl 2015-2022, -3.4e-7 at look-back 32 and -7.8e-9 at\n    64 (D's mean theta+ 6.8e-8 to 3.9e-8). On C it is exactly 0."
+ },
+ {
+  "id": "LDR-A-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "  configurations near it. Row (a), the constant predictor in all but name, moved by under 1e-6.",
+  "new": "  configurations near it. Row (a), the constant predictor in all but name, moved by under 1e-6. The run fits the\n  brief's budget (about 2,400 cross-validations at Part 5.2's 2.8 CPU-seconds each: about 2 CPU-hours), and PR-4.6\n  binds: until it runs, or its deferral is logged in\n  `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md` with an owner, the A.6 outcomes above\n  are those of rows selected on the uncorrected data."
+ },
+ {
+  "id": "LDR-A-7",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "  were scored on D with D-1 present; their effect on mechanism 3's fold is partly a data effect. They were not\n  recomputed.",
+  "new": "  were scored on D with D-1 present; their effect on mechanism 3's fold is partly a data effect. They were not\n  recomputed.\n- **The 2026-10-04 blow-up note's unexplained figure.** Line 195 of\n  `notes/JUNIPER_2026-10-04_JUNIPER-RECURRENCE_EQUITIES-CV-BLOWUP-INVESTIGATION.md` records AAPL's `total_shares`\n  coefficient of variation, 0.62 (AAPL 2015-2022, look-back 64), without a cause. It is D-1: on aapl 2015-2022\n  look-back 64 the column's coefficient of variation is 0.620 over every window step as minted and 0.109 with the\n  split correction (Part 10, lane A)."
+ },
+ {
+  "id": "LDR-A-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "(Part 5.2c: variance only);",
+  "new": "(Part 5.2c: no skill gained);"
+ },
+ {
+  "id": "LDR-A-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "  - F.1's raw-input rows (Part 5.2b and 5.2d);",
+  "new": "  - F.1's raw-input rows (Part 5.2b and 5.2d), and F.2's rows under `current` on raw inputs (-0.934 to -11.70) and\n    on `window_z`;\n  - H2's alignment rows on D (S2's raw, `window_z` and `logrel` rows under `current`; raw -295,856 at linear/gcv).\n    `current` is also the one alignment through which a same-day filing at a window's last row (4,810 rows,\n    Part 3.2) reaches the memory;"
+ },
+ {
+  "id": "LDR-A-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "(quoted by the plan's E3 row), becomes -0.2777 against +0.0772 with the rulings applied (post hoc): about 65% of the gap (1.011 to 0.355)\n  was the data defects.",
+  "new": "(quoted by the plan's E3 row), becomes -0.2777 against +0.0772 with the rulings applied (post hoc, development\n  cells). That is a change in a mean of cv_r2, which is unbounded: three cells with blow-up folds carry 6.67 of the\n  7.88 summed change (megacap5 2015-2022 look-back 32, megacap5 2017-2024 look-back 64, aapl 2017-2024 look-back 64).\n  It is reported, not read as a share: E3's share is the factorial's INPUT main effect on theta+ (PR-0.7 (15)), and\n  E0's waits for T1.2 (Part 6)."
+ },
+ {
+  "id": "LDR-A-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "and F.2's trends\n    (`absret_range`): their inputs are OHLC returns only;",
+  "new": "and F.2's `absret_range`\n    trends (not its raw and `window_z` rows): their inputs are OHLC returns only;"
+ },
+ {
+  "id": "LDR-A-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-EQUITIES-DATASET-AUDIT.md",
+  "old": "is consistent with Part 5.2(c): the corrections move variance\n  only, and no carried row gains skill.",
+  "new": "is consistent with Part 5.2(c): no carried row, as the study\n  selected them, gains skill (theta+ moves by under 4e-7 anywhere); PR-4.6's re-selection has not run (Part 6)."
+ },
+ {
+  "id": "LDR-A-15",
+  "file": "tmp/reeval/ld/issue_562_comment.md",
+  "old": "Every headline number was computed by two independent implementations, which agree exactly.",
+  "new": "The headline counts were computed by two independent implementations, which agree exactly."
+ },
+ {
+  "id": "LDR-A-1",
+  "file": "tmp/reeval/ld/issue_562_comment.md",
+  "old": "and the generator's arithmetic is reproduced exactly.",
+  "new": "and the generator's arithmetic is reproduced exactly. The cache's prices themselves were not checked against an\nindependent source."
+ },
+ {
+  "id": "LDR-A-14",
+  "file": "tmp/reeval/ld/issue_562_comment.md",
+  "old": "has facts only under `us-gaap:CommonStockSharesOutstanding`, starting with the 10-K filed 2016-02-11, and",
+  "new": "has facts only under `us-gaap:CommonStockSharesOutstanding`, starting with the 10-K filed 2016-02-11 (CIK\n   1652044 is the holding company that succeeded Google Inc. in October 2015, so Google Inc.'s 2015 filings are not in\n   this series), and"
+ },
+ {
+  "id": "LDR-A-11",
+  "file": "tmp/reeval/ld/issue_562_comment.md",
+  "old": "- **F.1's two megacap5 raw-input volatility failures were mostly this issue:**",
+  "new": "- **F.1's two megacap5 raw-input volatility failures are partly explained by this issue** (the pre-registration's\n  PR-4.7 term: each rises more than half way to 0 and stays below it):"
+ },
+ {
+  "id": "LDR-A-11",
+  "file": "tmp/reeval/ld/issue_562_comment.md",
+  "old": "- **The return target: no change in kind.** The carried configurations gain no skill anywhere, and no A.6 outcome\n  changes. The corrections remove variance: the linear/gcv row's mean pooled R2 goes from -0.161 to -0.106 on the\n  development set.",
+  "new": "- **The return target: no change in kind.** The carried configurations, as the study selected them, gain no skill\n  anywhere, and no A.6 outcome changes; their re-selection on the corrected data (the pre-registration's PR-4.6) has\n  not run yet. Most changes move toward 0 (25 of 36 touched cells): the linear/gcv row's mean pooled R2 goes from\n  -0.161 to -0.106 on the development set."
+ },
+ {
+  "id": "LDR-A-9",
+  "file": "tmp/reeval/ld/issue_equities_level_basis.md",
+  "old": "If that is a 1-for-2 reverse split, HON's\n    2015-2021 levels are double as-traded.",
+  "new": "The archived levels are not doubled (HON's\n    first cached 2015 dividend against its published amount implies a factor of 1.060, not about 0.52), so the\n    vendor applied no reverse split to them."
+ },
+ {
+  "id": "LDR-A-9",
+  "file": "tmp/reeval/ld/issue_equities_level_basis.md",
+  "old": "(under 5% in total for HON).",
+  "new": "(4.9% for HON from the recorded events; HON's cached dividends imply 6.0% in all, so about 1.1% comes from no\n  recorded event)."
+ },
+ {
+  "id": "LDR-A-1",
+  "file": "tmp/reeval/ld/issue_equities_level_basis.md",
+  "old": "come from the adjustment conventions, not from corrupted data.",
+  "new": "are those of the adjustment conventions as the generator applies them. The cache's prices themselves were not\nchecked against an independent source."
+ }
+]

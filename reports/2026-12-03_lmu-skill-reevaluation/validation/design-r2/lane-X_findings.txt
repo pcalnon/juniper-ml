@@ -172,7 +172,7 @@ X-10  NIT  Part 5's Risks cites Part 3.3 for "28", which Part 3.3 does not conta
   Fix (fixes.json X-10).
 
 X-11  NIT  Amputation: v0.1's permission for L2 to start with L1 was dropped, with no decision recorded.
-  Quoted: v0.1 Part 4.2, "L2 shares L1's corpus; it may start with L1 but its catalogue cites L1's bibliography
+  Quoted: v0.1 Part 4.2, "L2 shares L1's corpus; it may start with L1 but its catalog cites L1's bibliography
   entries."; v0.2, "L2 shares L1's corpus and cites L1's entries."
   Evidence: no finding, DECISIONS.txt item or editorial resolution removes it; both versions' diagrams put L2 in Phase 2.
   Fix (fixes.json X-11).

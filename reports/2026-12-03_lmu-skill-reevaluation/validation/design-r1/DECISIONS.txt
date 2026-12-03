@@ -90,7 +90,7 @@ C. DECISION: ACCEPT ALL FINDINGS OF ALL FOUR LANES, with these merges and resolu
    evidence), RQ9 (how much published predictability survives); engines add NBER, SSRN, RePEc and Crossref/OpenAlex;
    snowballing also from verified finance entry points; eligibility fixed before searching; stopping rule (two rounds
    add no eligible source); a methodological screen before any source bears on E5; a setting-distance column; PRISMA
-   2020 counts. Claim discipline: raw bytes fetched (not a summarising tool), sha256 recorded, extracted text kept under
+   2020 counts. Claim discipline: raw bytes fetched (not a summarizing tool), sha256 recorded, extracted text kept under
    tmp/, a verbatim excerpt of at most 50 words per claim, a script that resolves every id exactly and fails when an
    excerpt is absent from its source, and an independent re-fetch lane for every source behind a numeric claim or a
    claim S or L5 relies on. All 14 PDFs in papers/ listed with a disposition.
@@ -99,7 +99,7 @@ C. DECISION: ACCEPT ALL FINDINGS OF ALL FOUR LANES, with these merges and resolu
    recomputation.
 8. L3 per DC-10/11, DB-20: V1 from an instrumented forward pass checked against describe_topology(); V2 = the model's
    own impulse response decoded and compared numerically; V6 linear readouts plus a gradient-sensitivity map for RFF;
-   V4/V7 drawn from L0/L5 outputs; coverage criterion restated; PyPI and licence facts per DC-11; escape the pipes in
+   V4/V7 drawn from L0/L5 outputs; coverage criterion restated; PyPI and license facts per DC-11; escape the pipes in
    V4's row.
 9. Arc mechanics: pins (DD-2): a pinned copy of the 0.6.0 model source under tmp/reeval/pins/, first on sys.path, plus
    sha256 verification of the model, app (0.8.1 wheel) and harness files at every run start, refusing on mismatch;

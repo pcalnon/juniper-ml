@@ -1,0 +1,229 @@
+L0 result review, lane L0R-A (attack every verdict class and skill-relevance grade, defaulting to "not shown")
+Pre-registration v1.0 sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba (verified).
+Lane outputs (this directory): lane_a_rederive.py (p3.json, n3.log; activate() recorded in p3.json), lane_a_n6_fast.py
+(n6_fast.json), lane_a_ink.py (ink_census.json, renders/), lane_a_build_fixes.py (fixes.json), annotated_bbox.html.
+Abbreviations: NOTE = notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md;
+LEDGER = reports/2026-12-03_lmu-skill-reevaluation/l0/ledger.md; SCRIPT = util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py;
+ISSUES = tmp/reeval/l0p/ISSUES_TO_FILE.md; N8 = reports/2026-12-03_lmu-skill-reevaluation/l0/n8_recompute.json.
+
+Re-derived and matched (no finding): N3 at nine of the study's own (d, dt, theta) points against an mpmath expm of the
+augmented system at 60 digits (convergence at 90: 1e-61): d 24 5.6e-5 to 2.4e-4 and d 32 0.023 to 0.105 (DEFECT), d 16
+1.6e-9 to 2.7e-9 (ADEQUATE), cond(V) 1.1e8 / 4.0e12 / 8.5e14 (n3.log); PR-6.4's SUPPORTED therefore stands on its numeric-
+check ground independently of every row verdict attacked below. N8: 0 A.6 differences, 0 cv_r2 and 0 pooled-R2 crossings
+over all 674 records (blow-up cells included), 0 crossings among the 69 12-dataset means, every argmax unchanged, 42
+changed cells split 23 / 19, 507 / 167 by rule. Annotations: 141 strokes, 123 swipes / 15 taps / 3 other, tallest 31.66
+pt, 28 groups at the 7 pt join with the disposition's boxes (42 at 3 pt, 23 at 12 pt); twelve groups rendered and read
+(p01-g02, p02-g02, p02-g04, p03-g06, p03-g08, p03-g09, p05-g02, p06-g02, p07-g01, p07-g02, p08-g01, p10-g01): every reading
+matches. PR-6.4 (b): J6 is a ledger row and a Juniper item, and PR-6.4's "a ledger row is a DEFECT graded HIGH" and the
+plan's E1 presence column ("a paper clause or Juniper item (J1 to J11) the code gets wrong, graded HIGH") carry no
+memory-only qualifier: the operative reading is the text's; the verdict does not change under either reading (J2 and
+N3 at the study's points suffice). PR-6.4 (a): the literal reading is the text's (PR-0.7 (6) exempts only DOC-DEFECT rows);
+the verdict does not change; but see L0R-A-5 for the fallback the line states.
+
+ID: L0R-A-1
+SEVERITY: MAJOR
+LOCATION: ISSUES lines 158 to 160 (item 2, comment on #245, R1, "Consequence measured"); NOTE lines 322 to 323 (section 11, R1)
+DEFECT: The R1 comment cites, as the measured consequence, "9 of the study's 12-dataset means" moving, and only the one
+  that improved (E.1's null_abstain at theta 5, -3.3e11 to -0.42). It omits what N8 shows about R1 itself: R1's own
+  prototype rows in the guard grid (const_guard 1e-8, alone and with null_abstain) are unchanged by the reference memory
+  at every theta, while the unguarded service rows blow up on the reference memory too, and further; eight of the nine
+  moved means got WORSE. Read as written, the comment implies the eigen route's rounding causes the blow-ups R1 guards
+  against and that #248's fix would remove them; N8 shows the opposite, which bears directly on R1's decision.
+EVIDENCE: N8 result.group_means_c (lane listing): guard-theta-linear-gcv const_guard theta 5 -1.087 -> -1.087, const_guard +
+  null_abstain theta 5 -0.426 -> -0.426, theta 10 -18.54 -> -18.54 and -17.96 -> -17.96, theta 63 -1.387 / -0.0789 unchanged;
+  s1_ofat theta-linear-gcv (service) theta 5 -3.289e11 -> -1.125e27, theta 10 -4.227e11 -> -4.023e13; std_guard theta 5
+  -1.189e11 -> -1.125e27; multitheta-linear-gcv x3 -1.1e12..-6.1e12 -> -4.1e23..-4.6e24; clamp-features (adds const_guard)
+  -63.55 -> -96.93; only null_abstain theta 5 improved (-3.289e11 -> -0.4234). R1 = const_guard (the study's E.1: "a memory
+  column is constant when its train std is at most 1e-8 of its FEATURE's largest input"; harness const_columns).
+FIX: fixes.json L0R-A-1 (ISSUES item 2 bullet rewritten; NOTE section 11 R1 bullet extended).
+
+ID: L0R-A-2
+SEVERITY: MAJOR
+LOCATION: ISSUES lines 116 to 117 (item 1, comment on #248)
+DEFECT: "two sector5_2017-2024_lb32 cells blow up in folds 3 and 4, to -1.3e4 and -6.1e3, on a memory the eigen route had
+  corrupted by 15% normwise" attributes the blow-up to the eigen-route memory. It happened on the reference (correct)
+  memory; on the eigen route the study ran, those folds scored -0.25 and -0.09. checks_summary.md states it correctly ("the
+  blow-up is the clamp readout's on the correct memory"); the issue text inverts it.
+EVIDENCE: N8 cells g05_clamp clamp-d-linear-gcv lines 632 and 656 (sector5_2017-2024_lb32, d 32): fold_r2_as_run
+  [-0.038, -0.039, -0.030, -0.2522, -0.09099], fold_r2_recomputed [-0.035, -0.041, -0.029, -1.287e4, -6136].
+FIX: fixes.json L0R-A-2.
+
+ID: L0R-A-3
+SEVERITY: MINOR
+LOCATION: SCRIPT line 497 (J6c sub-item); LEDGER line 475
+DEFECT: J6c is graded DEFECT, but none of PR-6.1's DEFECT clauses is shown. _standardize_fit's documentation says
+  "Zero-variance columns get std=1 (no NaN)" and its guard comment gives the purpose ("a constant column would otherwise
+  yield 0/0 -> NaN"); the code (std = np.where(std > 0.0, std, 1.0)) does exactly that. No document claims near-constant
+  columns are treated as constant, the paper has no standardisation, and no numeric gate applies to it. The study itself
+  frames it as a mechanism ("_standardize_fit replaces a std only when it is exactly 0", its C.3). It is the documented
+  train-fold standardisation (DP-3's mandatory per-column standardisation; W5.8 (B)) acting on a near-constant column: an
+  EXTENSION whose consequence drives J6b's measured blow-up. Row J6 stays DEFECT on J6b; E1 is unchanged.
+EVIDENCE: pinned readouts.py lines 127 to 132; study note line 352; DP-3 note line 140.
+FIX: fixes.json L0R-A-3 (J6c verdict EXTENSION, with the reason). The pr64() summary then lists J6's DEFECT sub-item as J6b only.
+
+ID: L0R-A-4
+SEVERITY: MINOR (flagged: the verdict decides PR-7.5's credit of the ALIGNMENT factor)
+LOCATION: SCRIPT line 251 (P4 evidence); LEDGER line 146; ISSUES lines 212 to 213 (item 4)
+DEFECT: P4's UNDOCUMENTED-DEVIATION rests on "no document claims equation (4)'s timing". Two statements a reader can take
+  as such a claim are not weighed: the module docstring (pinned lmu_varstep.py lines 14 to 19: "Standard LMU implementations
+  bake the discrete Abar/Bbar as constants for one fixed step. The only change needed for irregularly-sampled data is to
+  evaluate them at the actual per-step gap") and the detailed design's section 3.2 line 275 ("the only change for irregular
+  sampling is to evaluate them at the actual gap"), which the ledger itself quotes for J1. If they claim the standard LMU's
+  behaviour for the update, PR-6.1's DEFECT clause applies, and PR-7.5 then credits ALIGNMENT to E1, not E3.
+EVIDENCE: the reading the text supports: both statements speak of Abar and Bbar ("them") and of what irregular sampling
+  needs, not of which sample drives a step; line 132 states the drive as the code's own convention ("Zero-order-hold
+  convention: u[k-1] is held ..."), which PR-6.1's last sentence makes an UNDOCUMENTED-DEVIATION. The verdict stands on that
+  stricter reading, but its ground must quote and rule on the statements, and the ruling should be ratified, given PR-7.5.
+FIX: fixes.json L0R-A-4 (SCRIPT P4 evidence; ISSUES item 4 sentence).
+
+ID: L0R-A-5
+SEVERITY: MINOR
+LOCATION: NOTE lines 231 to 233 (section 7 (a), literal reading); LEDGER line 60; SCRIPT lines 1018 and 1022
+DEFECT: The line states that, while P4 and P14 stand, E1 short of SUPPORTED "would be UNDETERMINED", and the ledger adds "(as
+  it would be for P3, a DEFECT graded LOW on a P row)". PR-6.4: "Reported as 'present, low relevance' when at least one DEFECT
+  exists, every DEFECT is graded MEDIUM or LOW, and neither SUPPORTED nor REFUTED holds." With P3 a DEFECT graded LOW (and
+  REFUTED blocked by P3, P4, P14), the fallback is "present, low relevance", not UNDETERMINED; UNDETERMINED needs no DEFECT
+  at all (for example P3 FAITHFUL under L0-N's post hoc reading). So P3's flagged verdict decides the fallback, which the
+  line does not say. The script hard-codes the error: pr64() computes verdict = "SUPPORTED" if supported_by else
+  "UNDETERMINED", so it can never emit PR-6.4's other values. The current verdict (SUPPORTED) is unaffected.
+EVIDENCE: preregistration_phase1.md PR-6.4 (lines 692 to 702 of the file); SCRIPT line 1018.
+FIX: fixes.json L0R-A-5 (NOTE sentence; SCRIPT text at line 1022; SCRIPT line 1018 replaced by PR-6.4's four-way rule, with
+  REFUTED left undecided at L0 because it also needs L4's C1 to C3 and L5's T1.1 and T1.4). The patched script compiles.
+
+ID: L0R-A-6
+SEVERITY: MINOR
+LOCATION: NOTE lines 135 to 138 (P3 bullet); LEDGER line 121; SCRIPT line 236; ISSUES line 277 (item 5, point 6)
+DEFECT: P3's decision (DEFECT, LOW, by the pre-stated rule) is right, but the post hoc reading is described as "within
+  PR-6.3's float tolerance (if a weight counts as a coefficient)". PR-6.3's float alternative is "a per-coefficient relative
+  error of at most 1e-12", the coefficients being the transfer function's (N2's own rule 1 defines h_k = -C A^-(k+1) B);
+  on those the model's float decode_weights(0.0) fails too: orders 1 to d - 1 come out 2.6e-19 where they are exactly 0
+  (relative error unbounded) and order d's relative error is 2.2e-15 (d 5), 2.0e-10 (d 12), 6.3e-8 (d 16), 4.5e-3 (d 24) and
+  289 (d 32). So the pre-stated rules give DEFECT under both of N2's criteria; the post hoc FAITHFUL needs a per-weight
+  criterion PR-6.3 does not state. Item 5's "(decode_weights(1.0) is within 6e-16)" compares a per-coefficient figure with
+  a per-weight one (per weight, decode_weights(1.0) errs by up to 2.3e-14 as well: N2 posthoc theta1_model_max_rel_weight_error).
+EVIDENCE: p3.json / p3.log (exact rational transfer-function coefficients of the model's float weights, d 3 to 32): every
+  value equals L0-N's posthoc fields in n2_transfer_function.json to the last digit; first inexact weight index 4 (d 5).
+FIX: fixes.json L0R-A-6 (NOTE, SCRIPT, ISSUES).
+
+ID: L0R-A-7
+SEVERITY: MINOR
+LOCATION: SCRIPT line 283 (P6 decision); LEDGER line 191; NOTE line 180 (N6 row)
+DEFECT: P6's post hoc FAITHFUL is justified by "it concerns the reference, which is the paper's own mathematics computed
+  accurately". The failed pair is not the paper's mathematics: the exact LMU's expected reconstruction error on the same
+  flat band falls strictly with d there. The measured rise (0.799 to 0.823) is the single noise realisation's (one seed,
+  a two-unit scoring window), i.e. N6's design. Which reading the pre-stated rules support: PR-6.1 classifies the code; the
+  code equals the reference within ADEQUATE at both d, so no class but FAITHFUL is available; the POST HOC label stays,
+  because the line's rule named no outcome for a failed first condition.
+EVIDENCE: n6_fast.json: expected NRMSE at theta*omega 8 (cycles), rho 1: d 4 0.955, 8 0.899, 10 0.863, 12 0.814, 14 0.776,
+  16 0.730, 20 0.606, 24 0.289, by complex solves with equation (2)'s A, B and by the [d-1/d] Pade closed form (agree to
+  <= 8e-12 in H). At theta*omega 4 likewise monotone (0.901 ... 2.9e-10).
+FIX: fixes.json L0R-A-7 (SCRIPT decision; NOTE N6 row).
+
+ID: L0R-A-8
+SEVERITY: MINOR
+LOCATION: LEDGER lines 74, 157, 524 (P1, P5, J9); SCRIPT the P1 and P5 evidence and line 548
+DEFECT: PR-6.1's FAITHFUL is "the code computes what the clause states, within the numeric gates". P1 and P5 (check N3) and
+  J9 (N4) fail their gates at the study's d 24 and d 32 (and J9 per column in 89 d 16 cells); the rows say only "the
+  numerics are graded in J2". Counting the failure once in J2 is reasonable, but the rows must say so, as J11c does
+  ("J2's DEFECT ... counted in J2, not again here"); as written the summary's FAITHFUL overstates what is shown.
+EVIDENCE: n3_step_matrices.json (DEFECT from d 20; re-derived at study points, n3.log); cell_grades.json (89 d 16 per-column DEFECT).
+FIX: fixes.json L0R-A-8 (P1 and P5 evidence and J9 reasoning record the qualification). No verdict change.
+
+ID: L0R-A-9
+SEVERITY: MINOR
+LOCATION: SCRIPT lines 558 and 565 (J10, J10d); LEDGER lines 538, 563; NOTE lines 105, 117, 147, 164 (tables and counts)
+DEFECT: J10d (an interior zero gap drops the earlier of two same-time observations) is graded EXTENSION, which PR-6.1 grants
+  only when "the design record documents it". Neither the detailed design nor the WS4 plan mentions an interior zero gap
+  (WS4 section 4, the row's citation, covers dt[:,0] and padding only); only rollout_batch's docstring (lines 186 to 188)
+  states the no-op step. Not wrong by its own documentation, no design-record citation: an UNDOCUMENTED-DEVIATION, LOW
+  (no study window holds one, N7), routed to E3 by PR-6.4 (it changes the drive). Row J10 follows (worst sub-item, the
+  ledger's convention). No effect on E1.
+EVIDENCE: command grep for zero gap / dt == 0 / no-op / interior in both design-record notes: no match except WS4 line 130 (predict's dt=1 default).
+FIX: fixes.json L0R-A-9 (SCRIPT J10d and J10 row, with routes E3). The NOTE's tables and counts must be regenerated with
+  it (EXTENSION 4, UNDOCUMENTED-DEVIATION 3; J10 "Routes to" E3; section 5's LOW list).
+
+ID: L0R-A-10
+SEVERITY: MINOR
+LOCATION: SCRIPT lines 255 (P4), 354 (P11), 403 (P14); LEDGER lines 127, 265, 338
+DEFECT: Three grade grounds misstate PR-6.2 or the plan, though every grade stands. P11: "L4's C5 ladder measures it for E2:
+  rungs 3 and 3' ..."; the plan's C5 credits rung (3) to the solver and (3') to the regularization regime, "(4) to (7) E2's",
+  and says "Backpropagation through time is not a rung": clause 3 holds through rungs 4 to 7 only. P14: HIGH on clause 1, a
+  counterfactual asserted without measurement ("a paper-faithful configuration ... changes the model's outputs at every
+  operating point"), while clause 3 is met and unstated: the plan's T2.1 must run K1 "in the paper's 4-layer configuration"
+  against the model's readouts, for E2. P4: cites clause 3, which concerns omissions; P4 is a changed drive (clause 1 alone,
+  measured by N5, carries HIGH).
+EVIDENCE: plan Part 9 C5 row and Part 10 T2.1 row (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md); PR-6.2.
+FIX: fixes.json L0R-A-10.
+
+ID: L0R-A-11
+SEVERITY: MINOR
+LOCATION: SCRIPT line 492 (J6 evidence); LEDGER line 466
+DEFECT: J6b's DEFECT evidence does not cite the design record the code implements: W5.9 ("the grid ceiling is to be reported,
+  not raised", notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md line 268;
+  accepted by the Overtoad 2026-10-18). Without it the competing reading (the code does what the ratified design says, only
+  the docstring's "is an abstention" is false: a DOC-DEFECT, NONE) is not ruled out, and under it J6 would support no
+  presence. DEFECT survives because W5.9's own record (line 407: "GCV selects the null model ... (train r2 ~ 0)") and the
+  docstrings present the returned fit AS the abstention, which out of support it is not (the study's C.3 mechanisms 1 and 3,
+  -3.9e13 and -10.8 against the intercept-only -0.00017 and -0.0057), so the returned predictions, not only a sentence, are
+  other than documented. The study's own phrasing (its line 366: "that holds only while the standardized features stay
+  bounded") should be weighed in the row.
+EVIDENCE: pinned readouts.py lines 139 to 142, 163 to 167, 202; model.py line 82; the 2026-10-03 plan lines 268, 407, 685.
+FIX: fixes.json L0R-A-11.
+
+ID: L0R-A-12
+SEVERITY: MINOR
+LOCATION: NOTE lines 209 to 211 (section 6, N8 rule (c)); NOTE line 30 and section 1's "13 group means"
+DEFECT: The 13 changed 12-dataset means are reported as statement changes without saying that 11 of them are blow-up means
+  (as run, recomputed or both), compared by difference although PR-6.5 compares blow-up CELLS by A.6 outcome and fold rank,
+  not by a cv_r2 difference, and that none of them was covered by N8's second path (the one d 16 cell it did run differed
+  beyond tolerance, its legs 6.4e-8 apart on a near-constant column). The recomputed values of those means (to -1.1e27) are
+  reference-limited. The changes a second path or the two reference legs confirm are F.2's AAPL statement (d 32, varying
+  inputs; second path 2.2e-16 on the AAPL d 24 and d 32 cells it ran), E.2's two (legs ~3e-12) and S4's d 32 rows. J2's HIGH
+  stands on clause 1 alone and on those.
+EVIDENCE: N8 result.changed_group_means and second_path_duplicate (3 rows: multitheta-rff d 16 outside tolerance, vol-d d 24 and d 32 within).
+FIX: fixes.json L0R-A-12.
+
+ID: L0R-A-13
+SEVERITY: MINOR
+LOCATION: ISSUES lines 242 to 243 (item 5, point 1)
+DEFECT: "or d <= 12 where a near-constant input's columns must stay within 1e-6 of their spread (N4)" is false: N4's per-column
+  grade is DEFECT at d 8 (1.4e-6, the constant channel at theta 21), ADEQUATE at d 12 (8.1e-7) and DEFECT from d 16. The range
+  where every graded column passes is d <= 6.
+EVIDENCE: n4_rollout.json result.per_d (first_d_per_column_defect 8).
+FIX: fixes.json L0R-A-13.
+
+ID: L0R-A-14
+SEVERITY: MINOR
+LOCATION: ISSUES lines 211 to 216 (item 4, comment on #247, R3)
+DEFECT: Missing for R3: the interior-zero-gap behaviour is a consequence of the drive convention that R3's opt-in alignment
+  changes. rollout_batch's dt == 0 no-op ignores that step's drive, so under the current drive an interior zero gap drops the
+  earlier of two same-time observations; under the harness's alignment: current (a one-row shift, harness lines 435 to 440)
+  it would drop the later one. checks_summary.md's "For the adjacent arc" lists it for R3; the R3 comment does not.
+EVIDENCE: pinned lmu_varstep.py lines 186 to 188 and 232; harness aligned_input (lines 435 to 440); n4_rollout.json; N7 (none in the study's data).
+FIX: fixes.json L0R-A-14.
+
+ID: L0R-A-15
+SEVERITY: NIT
+LOCATION: NOTE lines 159 to 160 (section 5, J2)
+DEFECT: "no A.6 flip, no sign change" directly after "F.2's AAPL d 32 mean -0.0108 to +0.0019", a sign change of a stated
+  four-dataset mean (driven by aapl_2017-2024_lb64, -0.0565 -> -0.0046). True of cells, pooled R2 and 12-dataset means only.
+EVIDENCE: N8 statements[1]; cells vol-d d 32 AAPL.
+FIX: fixes.json L0R-A-15.
+
+ID: L0R-A-16
+SEVERITY: NIT
+LOCATION: NOTE line 283 (section 9)
+DEFECT: "15 are stylus taps over no text": 11 of the 15 taps overlap printed words (for example p02 taps over '[38]', p03 over
+  'kernels.', p07 over 'O(1/p).'); only the 4 out-of-scope taps lie over no text. disposition.md's own wording is accurate.
+EVIDENCE: pdftotext -bbox of the annotated copy (annotated_bbox.html) against pypdf tap boxes (this lane's command record).
+FIX: fixes.json L0R-A-16.
+
+ID: L0R-A-17
+SEVERITY: NIT
+LOCATION: SCRIPT line 386 (P13d); LEDGER line 334
+DEFECT: P13d is DELIBERATE-OMISSION "d limited to about 64 by the design record (sections 3.6, 7.2)", but section 3.6 also names
+  a fallback for larger d ("Pade scaling-and-squaring of M dt ... with a documented error bound"), so the record planned
+  large-d support rather than omitting it; the unimplemented fallback is a code-against-design-record gap the row mentions
+  but does not classify. Outside the study's d, so at most LOW; no verdict that matters changes.
+EVIDENCE: notes/JUNIPER_2026-06-14_JUNIPER-RECURRENCE_MODEL-DETAILED-DESIGN.md line 356.
+FIX: state the fallback's status in P13d's note (no fixes.json entry).

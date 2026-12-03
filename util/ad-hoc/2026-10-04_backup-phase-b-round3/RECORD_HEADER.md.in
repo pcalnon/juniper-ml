@@ -57,7 +57,7 @@ plus one lane on each executor PR that landed separately (ml#2114 for B6, ml#211
 
 | Lens | Brief |
 | --- | --- |
-| A — option names, product behaviour, unit directives | re-probe every option and directive in the 2.4.0.0 source, the installed assemblies and this host's systemd |
+| A — option names, product behavior, unit directives | re-probe every option and directive in the 2.4.0.0 source, the installed assemblies and this host's systemd |
 | B — consequence | grant the facts; walk the §6.4 checklist with the artifacts in hand and find the step that damages the sole copy, re-locks the database, or leaves the server unreachable |
 | C — run the things | dry-run the installer, the re-key script and the password-init helper against scratch trees, with mutations, and re-run the design's reproduction |
 | PR lanes — ml#2114, ml#2115 | each executor PR against its own claims |
@@ -97,7 +97,7 @@ findings, 30 are fixed, 7 only in part, and 1 fixed but wrong (see "What round 3
 Two lanes ran on the fix-forward's first draft (local commit `663443e8`), launched together:
 
 - **F1 — product fidelity.** Re-derived the export flow from the 2.4.0.0 tag and drove the real CLI against a
-  model server. 0 BLOCKER, 2 DEFECT, 6 NIT; the client's wire behaviour was not refuted.
+  model server. 0 BLOCKER, 2 DEFECT, 6 NIT; the client's wire behavior was not refuted.
 - **F2 — consequences.** Callers, exit codes, host facts, its own mutations, and the concurrent fleet PRs.
   0 BLOCKER, 3 DEFECT, 8 NIT; the code was not refuted.
 
@@ -243,7 +243,7 @@ A's D-1 and C's DEFECT-1 are the same defect.
 
 All folded in on 2026-10-08 by the same three lanes, resumed. The highlights:
 
-- wrapper 2.4.0 honours an empty mount override, and both of its lists are pinned against a vendored copy of the
+- wrapper 2.4.0 honors an empty mount override, and both of its lists are pinned against a vendored copy of the
   product's option table;
 - step 10 ends with a restart, so the queue is rebuilt from the edited job (verified in the source), then an
   `export` read-back;

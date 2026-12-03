@@ -1,0 +1,27 @@
+%% V1  LMURegressor (juniper-recurrence-model 0.6.0, pinned), generated from an instrumented fit of fold 4 of aapl_2017-2024_lb64
+flowchart TB
+  subgraph input["node input (frozen)"]
+    X["X (n, 64, 15)"]
+    DT["dt (n, 64): calendar-day gaps"]
+    TDT["target_dt (n,)"]
+  end
+  subgraph memory["node memory (frozen, recurrent)"]
+    MEM["15 parallel Legendre memories, d = 16, theta = 91 days"]
+    TRAJ["trajectory (n, 64, 15, 16)"]
+    M["gather step T-1, concat: M (n, 240)"]
+  end
+  subgraph output["node output (trained)"]
+    STD["standardise M (train-fold mean, std)"]
+    LIN["linear/gcv: coef (242, 1)"]
+    PHI["rff: phi (n, 256), W (240, 256)"]
+    BETA["rff: beta (258, 1)"]
+    Y["y_hat (n, 1)"]
+  end
+  X -->|identity read-in| MEM
+  MEM -->|"m_k = Abar m_k-1 + Bbar u_k-1"| MEM
+  DT -.-> MEM
+  MEM --> TRAJ --> M --> STD
+  STD --> LIN --> Y
+  STD --> PHI --> BETA --> Y
+  TDT -.->|side channel| LIN
+  TDT -.-> BETA

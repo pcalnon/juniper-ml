@@ -1120,7 +1120,7 @@ The design's `usr/local/lib/duplicati/duplicati-wrapper.bash` header block curre
 ```
 # Unknown options: this wrapper does NOT validate option names against the server's own list.
 # A --option line in .env that the server does not know is passed through, and 2.4.0.0 exits
-# on an unrecognised server option rather than ignoring it -- so a typo in .env is a start
+# on an unrecognized server option rather than ignoring it -- so a typo in .env is a start
 # failure, not a silent misconfiguration. That is the intended direction (fail closed), but it
 # means .env is part of the start path and a bad line takes the service down: change it with
 # --print-command first. (Lane B2 C6.)

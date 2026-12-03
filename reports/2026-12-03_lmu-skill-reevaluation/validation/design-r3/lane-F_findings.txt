@@ -224,7 +224,7 @@ F-10  MINOR  Part 1.2 re-states as fact what X-4 corrected in T1.2.
   Quoted: Part 1.2 (line 52), "(round 1's probe: fitted floors near R2 0.02 for `returns_min` and above 0.1 for the raw
   carried rows, on one ticker)"; T1.2 (line 704), "the two raw-input configurations probed, carried row (a) ... and a
   linear readout at ridge 1e4 that is not a carried row ... (carried rows (c) and (d) were not probed on raw inputs)".
-  Evidence: Z-1's text (blind to X-4) generalises one carried row to all; the two Parts now disagree, and the sentence
+  Evidence: Z-1's text (blind to X-4) generalizes one carried row to all; the two Parts now disagree, and the sentence
   props the expected NOT MEASURABLE state.
   Fix (F-10): "above 0.1 for carried row (a) on raw inputs, the only carried row probed there".
 
@@ -280,7 +280,7 @@ F-16  MINOR  T1.4's isolated juniper-data environment (Z-21) is covered by no ru
 
 F-17  MINOR  The new L2 -> pre-registration edge (Z-9) has no source: Part 7 defines no "rulings on the tests".
   Quoted: Part 4.2 (line 216), "L2's rulings on the tests ... come before L5's pre-registration is frozen"; Part 7's
-  deliverable (line 587) and method (a catalogue and a gap analysis).
+  deliverable (line 587) and method (a catalog and a gap analysis).
   Fix (F-17): L2's deliverable issues its D4 rulings for L5 first, with their own review lane.
 
 F-18  NIT  Round 3 is absent from Phase 0 and Part 4.8, which still lists round 2 as "two to four" lanes; Phase 3's

@@ -1,0 +1,37 @@
+[
+ {
+  "id": "F2-18",
+  "old": "APPLIED 69 (the entry's text stands, rewrapped or renumbered at most); MERGED by hand 62 (its",
+  "new": "APPLIED 69 (the entry's text stands, rewrapped, renumbered or with a label, citation or example edited at\n  most; the split is the editor's and is not listed per entry: a near-verbatim count, superseded entries aside and\n  at least 95% of an entry's words in v0.2 in runs of four or more, also gives 69, but PF 39, PS 25 and PT 5);\n  MERGED by hand 62 (its"
+ },
+ {
+  "id": "F2-18",
+  "old": "APPLIED: A.6 and fit-for-purpose flips reported beside the verdict, deciding nothing; the departure listed |",
+  "new": "APPLIED: A.6 and fit-for-purpose flips reported beside the verdict, deciding nothing; the departure listed; its example reworded by the editor (row (a)'s 9 of 12 is on the volatility target, which v0.2 does not say) |"
+ },
+ {
+  "id": "F2-19",
+  "old": "the eight\n  `prereg-r1/` copies, this record, the dry run's output and report, and scratch under `tmp/reeval-prereg-r1/editor/`.",
+  "new": "the eight\n  `prereg-r1/` copies (a ninth, `editor_fixes.json`, was added there after this record was written), this record,\n  the dry run's output and report, and scratch under `tmp/reeval-prereg-r1/editor/`."
+ },
+ {
+  "id": "F2-19",
+  "old": "- The editor's `editor_fixes.json` and builders are scratch, not archived; archive them with the lanes' files if\n  wanted.",
+  "new": "- The editor's `editor_fixes.json` is archived as `validation/prereg-r1/editor_fixes.json` (sha256 `7658212ede0692a9...`,\n  equal to the scratch copy); its builders are scratch, not archived."
+ },
+ {
+  "id": "F2-20",
+  "old": "come from that reading. Whether that is an LD result read\n  before the push (PR-0.3), as the plan's own 1.0e-6 figure was a design-review reading, is open; PT-6 is kept.",
+  "new": "come from that reading, as do PR-1.2a's pool sizes (1,522 to 1,554\n  windows: PT-3); PT also read `tmp/reeval/ld/split_scan_all.out` (the plan's Part 3.3 scan). The reading also\n  settles LD4's `adj_close` leg on non-dividend rows (none exceeds 1.005e-6, under its 5e-6). Whether that is an LD\n  result read before the push (PR-0.3), as the plan's own 1.0e-6 figure was a design-review reading, is open; PT-6\n  is kept, and v0.2 does not disclose the reading in LD3 itself."
+ },
+ {
+  "id": "F2-21",
+  "old": "at SESOI: one margin with Part 3, and the smaller.",
+  "new": "at SESOI: one margin with Part 3 (not always the smaller: PS-19's mean fitted R2 at SESOI can be negative, where\n  no absence could be shown)."
+ },
+ {
+  "id": "F2-21",
+  "old": "U2's absence floor, U5's and E4's keep \"at or below\": they are this file's rules, not Part 1.2's.",
+  "new": "U2's absence floor and U5's keep \"at or below\": they are this file's rules, not Part 1.2's; E4's REFUTED keeps it\n  too, though E4's presence row is the plan's Part 1.2's (\"already below\"), a difference only at equality."
+ }
+]
