@@ -430,6 +430,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `util/ad-hoc/2026-11-24_flood4_s11_{dependabot_scan_read,apply_fixes}.py`,
     `util/ad-hoc/2026-11-24_flood4_s11_val_claims_{dialogs,prs,timecheck,fixcheck}.py` and
     `util/ad-hoc/2026-11-24_flood4_s11_val_doc_{checks,fixcheck}.py`.
+- **`juniper-doc-tools`: an anchor into another markdown file is checked** (ruling 51 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Links, then the checker"). `juniper-check-doc-links`
+  checked a link such as `other.md#some-heading` for the file only, so 4 of the 1,061 such links in the nine
+  Juniper repositories named no heading (fixed by juniper-ml#2709, juniper-canopy#849 and juniper-data-client#276;
+  the census printed 1,146, reading each AGENTS.md a second time through its CLAUDE.md symlink).
+  The target's headings now come from the function that checks same-file anchors; a sibling repository's file is
+  checked under `--cross-repo check` only, and an anchor into a non-markdown or ecosystem-root file is not checked.
+  Pinned by `juniper-doc-tools/tests/test_cross_file_anchors.py` (21 cases, 10 failing without this change).
+  Unreleased: the doc-links lanes install `juniper-doc-tools>=0.1.0,<0.2.0` from PyPI, so the change reaches a lane
+  only through a release, which, with each repository's move to it, is the Overtoad's (ruling 51).
 
 ### Fixed
 
@@ -521,7 +531,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `#5-author-side-jr-id-tagging-in-notes`; the heading's anchor is `#5-author-side-jr-id-tagging-in-notes-source-docs`.
   - `util/ad-hoc/2026-11-29_flood4_s19_cross_file_anchor_census.py` found them. It counts links into another
     file's heading with the checker's own heading-to-anchor function and checks each anchor. On 2026-11-29 it found
-    1,146 such links across the nine Juniper repositories, 4 of them broken: these two, and one each in juniper-canopy
+    1,061 such links across the nine Juniper repositories (it printed 1,146, reading each AGENTS.md a second
+    time through its CLAUDE.md symlink), 4 of them broken: these two, and one each in juniper-canopy
     (juniper-canopy#849) and juniper-data-client (juniper-data-client#276). The ruling's juniper-doc-tools change, which
     makes the checker test such anchors, follows these.
 
