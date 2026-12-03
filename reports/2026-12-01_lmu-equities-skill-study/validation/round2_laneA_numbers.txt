@@ -39,7 +39,7 @@ MAJOR
    H.2 R4: "RFF at ridge 1,000 already gets the level of volatility from raw inputs, but ranks days wrongly out of
    sample (pooled IC < 0 on 8 of 8 confirmation sets), where the scale-free row's IC is +0.43".
    I.2: "on raw inputs RFF at ridge 1,000 gets the level right but not the ranking".
-   REFUTED. The negative pooled IC is the between-fold artefact the note itself describes in C.2 and G.2, not a
+   REFUTED. The negative pooled IC is the between-fold artifact the note itself describes in C.2 and G.2, not a
    ranking failure, and the row ranks days the RIGHT way within folds:
    - `python3 s07_rawvol_ic.py` (g10 records' ic_per_fold; null_reference_ticker_*.json train_mean.pooled):
        c1_2015-2022_lb32   rawvol pooled IC -0.0723, train-mean predictor's -0.1108, rawvol within-fold mean +0.0625
@@ -187,7 +187,7 @@ MINOR
     12.95x". J.1 row A13: round 1 added grid g00e's 28 records. B.1's fast-path row now reads "67 records ... 67 of 67
     identical; median speed-up 10.7x" (s08_partB.py: records 67, median 10.68x). The row's numbers changed. (The first
     version itself is not archived, so the exact old wording is UNVERIFIED; the change of the evidence the row
-    summarises is not.)
+    summarizes is not.)
     Fix: R2-12.
 
 13. MINOR -- Status line; README lines 5-7.
@@ -220,7 +220,7 @@ MINOR
     The paragraph's in-sample evidence is the within-fold IC (45 of 60). Out of sample the same statistic is negative
     in fewer than half the folds for returns_min (the C1/C2 negativity sits mostly in one fold, e.g. c1 lb64
     [0.014, 0.023, 0.032, -0.237, 0.03]). "Holds out of sample" rests on the pooled IC, which C.2 calls mostly a
-    between-fold artefact. Holds for ret_range (28/40; 8 of 8 datasets negative by mean), weak for returns_min.
+    between-fold artifact. Holds for ret_range (28/40; 8 of 8 datasets negative by mean), weak for returns_min.
     Fix: R2-15.
 
 16. MINOR -- Part C header ("S1: the knobs the service exposes"); C.2 bandwidth bullet; I.2 bandwidth row.
@@ -236,7 +236,7 @@ MINOR
     target)".
     Evidence: ridge 0 was measured only for absret_range / current on |y| (s06_partF.py: linear ridge 0.0 +0.0555).
     On scale-free inputs under linear/gcv: logrel -31642.3 (previous), returns/current -208059 (return target) and
-    -181,659 (volatility), logrel/current -113106 (s04_partD.py, s06_partF.py). Over-generalised.
+    -181,659 (volatility), logrel/current -113106 (s04_partD.py, s06_partF.py). Over-generalized.
     Fix: R2-17.
 
 18. MINOR -- Part D "worst numbers" paragraph: "These are not the C.3 constant-column failures, as the first version

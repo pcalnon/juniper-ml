@@ -1,0 +1,715 @@
+{
+ "check": "N1",
+ "cpu_seconds": 0.13446599999999997,
+ "created_utc": "2026-12-03T18:47:31Z",
+ "decision_rules": [
+  "exact equality of every entry (PR-6.3); the paper's integers compared with the model's float64 entries as exact rationals",
+  "second path: the same equation as vectorised index-grid arithmetic, compared exactly with the model and with the first path"
+ ],
+ "environment": {
+  "activated_utc": "2026-12-03T18:47:31Z",
+  "blas": {
+   "numpy_build": {
+    "blas": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "blas",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    },
+    "lapack": {
+     "detection method": "pkgconfig",
+     "found": true,
+     "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+     "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+     "name": "lapack",
+     "openblas configuration": "unknown",
+     "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+     "version": "3.9.0"
+    }
+   },
+   "numpy_imported_before_activate": false,
+   "requested_threads": "1",
+   "runtime": [
+    {
+     "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+     "corename": "Zen",
+     "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+     "num_threads": 1,
+     "parallel": 1,
+     "symbol_prefix": "openblas_"
+    }
+   ]
+  },
+  "host": {
+   "logical_cpus": 16,
+   "machine": "x86_64",
+   "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43"
+  },
+  "interpreter": {
+   "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+   "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+   "flags": {
+    "dont_write_bytecode": 1,
+    "ignore_environment": 1,
+    "isolated": 1,
+    "no_user_site": 1
+   },
+   "gil_enabled": true,
+   "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+   "python": "3.14.7",
+   "sys_dont_write_bytecode": true
+  },
+  "modules_loaded": {
+   "juniper_data_client": [
+    "juniper_data_client",
+    "juniper_data_client.client",
+    "juniper_data_client.constants",
+    "juniper_data_client.contract",
+    "juniper_data_client.exceptions"
+   ],
+   "juniper_model_core": [
+    "juniper_model_core",
+    "juniper_model_core._metrics",
+    "juniper_model_core._version",
+    "juniper_model_core.crossval",
+    "juniper_model_core.crossval.executor",
+    "juniper_model_core.crossval.metrics",
+    "juniper_model_core.crossval.splits",
+    "juniper_model_core.events",
+    "juniper_model_core.interfaces",
+    "juniper_model_core.lifecycle",
+    "juniper_model_core.serialization",
+    "juniper_model_core.topology",
+    "juniper_model_core.validation"
+   ],
+   "juniper_recurrence": [
+    "juniper_recurrence",
+    "juniper_recurrence._folds",
+    "juniper_recurrence._readout",
+    "juniper_recurrence._version",
+    "juniper_recurrence.schemas"
+   ],
+   "juniper_recurrence_model": [
+    "juniper_recurrence_model",
+    "juniper_recurrence_model._readout_mlp",
+    "juniper_recurrence_model._version",
+    "juniper_recurrence_model.data",
+    "juniper_recurrence_model.model",
+    "juniper_recurrence_model.readouts",
+    "juniper_recurrence_model.units",
+    "juniper_recurrence_model.units.lmu_varstep"
+   ]
+  },
+  "packages": {
+   "numpy": "2.5.3",
+   "pyyaml": "6.0.3",
+   "scipy": "1.17.1",
+   "scipy_imported": false
+  },
+  "pinned_env": {
+   "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+   "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+   "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+   "manifest_built_utc": "2026-12-03T13:14:52Z",
+   "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f"
+  },
+  "pins_verified": {
+   "app": {
+    "distribution": "juniper-recurrence",
+    "files_verified": 23,
+    "identical_to_wheel": true,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.8.1",
+    "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+   },
+   "data_client": {
+    "distribution": "juniper-data-client",
+    "files_verified": 5,
+    "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+    "validate_npz_contract": "juniper_data_client/contract.py",
+    "version": "0.6.0"
+   },
+   "harness": {
+    "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+    "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+   },
+   "model": {
+    "distribution": "juniper-recurrence-model",
+    "files_verified": 9,
+    "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+    "module_version": "0.6.0",
+    "pin_root": "tmp/reeval/pins/model",
+    "version": "0.6.0",
+    "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+    "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+   },
+   "model_core": {
+    "distribution": "juniper-model-core",
+    "files_verified": 18,
+    "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+    "version": "0.3.2"
+   }
+  },
+  "prereg": {
+   "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+   "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+  },
+  "thread_env": {
+   "GOTO_NUM_THREADS": null,
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "PYTHONDONTWRITEBYTECODE": "1",
+   "VECLIB_MAXIMUM_THREADS": "1"
+  }
+ },
+ "gates": {
+  "ADEQUATE": "<= 1e-06",
+  "DEFECT": "> 1e-06",
+  "FAITHFUL": "<= 1e-12",
+  "constant_column": "reference cross-window std < 1e-08 x the feature's mean |level| (reported, not graded)",
+  "source": "pre-registration PR-6.3 (the plan's Part 5)"
+ },
+ "packages_extra": {
+  "mpmath": "1.3.0",
+  "mpmath_backend": "python"
+ },
+ "prereg": {
+  "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+  "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+  "version": "v1.0"
+ },
+ "result": {
+  "d_range": [
+   1,
+   64
+  ],
+  "grade": "FAITHFUL",
+  "pass": true,
+  "rows": [
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 1,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 2,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 3,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 4,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 5,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 6,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 7,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 8,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 9,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 10,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 11,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 12,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 13,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 14,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 15,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 16,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 17,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 18,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 19,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 20,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 21,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 22,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 23,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 24,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 25,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 26,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 27,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 28,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 29,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 30,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 31,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 32,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 33,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 34,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 35,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 36,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 37,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 38,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 39,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 40,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 41,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 42,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 43,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 44,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 45,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 46,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 47,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 48,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 49,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 50,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 51,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 52,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 53,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 54,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 55,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 56,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 57,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 58,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 59,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 60,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 61,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 62,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 63,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   },
+   {
+    "A_exact_equal": true,
+    "B_exact_equal": true,
+    "d": 64,
+    "dtype": "float64",
+    "paths_agree": true,
+    "second_path_equal": true
+   }
+  ]
+ },
+ "script": {
+  "hashed": "at module load (the code that ran)",
+  "path": "util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py",
+  "sha256": "375805ba5b201c2b20499b20950a9fdb751f7afd5aacd38984cb542c89249eaf"
+ },
+ "what": "lmu_matrices(d) against equation (2) written independently, d 1 to 64 (P2, O1)"
+}

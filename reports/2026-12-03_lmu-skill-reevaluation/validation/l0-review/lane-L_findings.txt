@@ -1,0 +1,197 @@
+L0 RESULT REVIEW -- LANE L0R-L (the independent ledger; the plan's Part 5 review lane 1)
+
+Lane ledger: tmp/reeval-l0-review/lane-L/ledger_lane_L.md, frozen 2026-12-03T19:39:22Z, sha256
+3808fa4e4980ed86a18d6b554bbc5307994f3b2dc9759c9d9f20ea9b372257cb (FREEZE.txt, with the sha256 of every lane script and
+output), written from the paper, the pinned code (all 9 model files and 4 app files sha256-verified against
+reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json) and the three design notes the plan's Part 5 names,
+BEFORE the line's ledger, note, disposition, outputs, scripts or issue texts were opened. Disclosure: the brief's two
+questions named P4 and P14 as UNDOCUMENTED-DEVIATION and J6 as a readout DEFECT; nothing else of the line's was known.
+Lane checks (C1 to C5 in the ledger; post-freeze: l0r_lane_l_p3_decoder.py) ran under JuniperCascor1 python -B at one
+BLAS thread on synthetic inputs only.
+
+======================================================================================================================
+ROW-BY-ROW DIFF (lane ledger against reports/2026-12-03_lmu-skill-reevaluation/l0/ledger.json)
+======================================================================================================================
+Same verdict and grade class (21 of 25): P1 P2 P5 P6 P9 P10 P12 J4 (FAITHFUL); P4 P14 (UNDOCUMENTED-DEVIATION, HIGH);
+P7 P8 P11 P13 (DELIBERATE-OMISSION, HIGH); J1 J3 J5 J8 (EXTENSION, HIGH); J2 (DEFECT, HIGH); J6 (DEFECT, HIGH: the same
+defect, the line's J6b); J11 (DOC-DEFECT, NONE). Grade notation only: on FAITHFUL rows the line writes "n/a", the lane
+NONE; both defensible (PR-6.2 grades "the difference", which a FAITHFUL row lacks; the plan's deliverable ranks only
+non-FAITHFUL rows). No consequence.
+
+Differences, and which side is right:
+- P3: line DEFECT, LOW; lane FAITHFUL. LANE (finding L0R-L-1): the line's N2 rule withheld from the theta' = 0 float
+  decoder the float64 alternative PR-6.3 states for all of N2; the deviation is a few ulps.
+- J7: line DOC-DEFECT, NONE; lane DEFECT, LOW. LANE (finding L0R-L-2): the false "steps" is emitted by code.
+- J9: line FAITHFUL (n/a); lane UNDOCUMENTED-DEVIATION, HIGH. LINE: the code applies no input scale and the paper
+  prescribes none (eq. (1) is linear in u); raw levels are the study's input choice (E3, the factorial's INPUT factor),
+  the scale's numerics are J2's per column, and the identity read-in that passes scale through is P8's. The lane's
+  ledger conflated the study's inputs with the code. Routing is the same in substance (E3).
+- J10: line EXTENSION, LOW; lane DOC-DEFECT, NONE. LINE for the computation (the exact ZOH of a zero-length interval,
+  documented by the docstrings and, for padding, WS4 section 4; no interior zero gap in the study's data, N7). The
+  lane's DOC-DEFECT was rollout_batch's equivalence claim, which belongs in J11 and is absent from the line's ledger
+  (finding L0R-L-4).
+- J11a (sub-item): lane called "HiPPO-LegT" documentation only, from a recollection of the S4 code (not fetched); the
+  line quotes Gu et al. 2020 Theorem 1 and Appendix D.1, whose formula equals -A/theta of the LMU exactly (lane's own
+  algebra on the quoted formula). LINE.
+- Numbers, not verdicts: the lane's C2 (joint action ||[dAbar dBbar]||_2 / ||[Abar Bbar]||_2, dt/theta 1/365 to 3/5)
+  has d 20 ADEQUATE (at most 5.6e-7) where the line's N3 (per-matrix maximum, Frobenius, dt/theta 1e-4 to 10) has DEFECT
+  from d 20: two PR-6.3-admissible metrics over different ranges. Both grade every study d 24 and d 32 point DEFECT,
+  which is what decides J2 and E1; the lane's window-end check C3 also crosses at d 20 (1.35e-6 normwise).
+- The note's open question P6 (post hoc FAITHFUL): AGREE with the line. The rule's failed first condition concerns the
+  reference (the paper's mathematics computed accurately), not the code, so it cannot make the code other than
+  FAITHFUL; the lane's frozen ledger also had P6 FAITHFUL.
+
+======================================================================================================================
+THE TWO QUESTIONS (PR-6.4's text)
+======================================================================================================================
+(a) Do UNDOCUMENTED-DEVIATION rows (P4, P14) rule out E1's REFUTED? YES. REFUTED requires "every paper-clause row (P1
+    to P14) [to be] FAITHFUL, EXTENSION or DELIBERATE-OMISSION"; PR-0.7 (6) exempts DOC-DEFECT rows only, and the plan's
+    E1 row enumerates the same three classes. The routing sentence ("None of them supports E1's presence") speaks to
+    support only. So UD rows cannot support presence but do block REFUTED, leaving UNDETERMINED short of SUPPORTED. The
+    lane re-derived both classifications: P14 has no design-record citation (none of the three notes mentions stacking);
+    P4's documentation states the u[k-1] convention as the code's own (lmu_varstep.py lines 84, 132-134), which PR-6.1's
+    last sentence makes UD, not DEFECT (but see L0R-L-3). Moot now: E1 is SUPPORTED on grounds neither touches.
+(b) Does J6, a readout DEFECT, count for E1's presence, given PR-6.6 measures E1's share only on MEMORY and ALIGNMENT?
+    YES for presence: PR-6.4's test is "a ledger row is a DEFECT graded HIGH", and the plan's presence column reads "a
+    paper clause or Juniper item (J1 to J11) the code gets wrong, graded HIGH by L0"; the two agree, so PR-0.6 raises
+    no precedence question, and the E1 title describes the explanation without stating a criterion. PR-6.6 governs the
+    SHARE only, and there no factor of PR-7.1 carries J6's correction (ALIGNMENT is E3's: O3 is not a DEFECT, PR-7.5),
+    so E1's measured share speaks for J2 alone (finding L0R-L-8). Moot for presence: J2 and the N3/N4 grades at the
+    study's d 24 and d 32 points each make E1 SUPPORTED by themselves (lane C2, C3 re-derive both).
+
+======================================================================================================================
+FINDINGS
+======================================================================================================================
+
+ID: L0R-L-1
+SEVERITY: MINOR
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py lines 228-242 (row P3; rendered into
+  reports/2026-12-03_lmu-skill-reevaluation/l0/ledger.md and ledger.json); the note
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md lines 68-69, 84, 117, 135-138,
+  164, 241-243, 274, 278; N2's decision rules in reports/2026-12-03_lmu-skill-reevaluation/l0/n2_transfer_function.json
+DEFECT: P3 is a DEFECT (LOW) only because N2's pre-stated rule 3 demands exactness of the model's float theta' = 0
+  decoder, while rule 2 grants decode_weights(1.0) PR-6.3's float64 alternative. PR-6.3 states that alternative for N2
+  as a whole ("equality in exact rational arithmetic for d 1 to 64, or a per-coefficient relative error of at most
+  1e-12 in float64; the theta' = 0 decoder checked at every order 0 to d"), so rule 3 is stricter than the binding gate.
+  The deviation is a few ulps in a function no study prediction uses, yet as a P-row DEFECT it alone bars E1's REFUTED
+  (PR-6.4); the ledger lists P3 in pr_6_4.p_rows_not_faithful_extension_or_omission. The note flags the choice for this
+  review.
+EVIDENCE: lane check l0r_lane_l_p3_decoder.py -> l0r_lane_l_p3_decoder.json: decode_weights(0.0) is bit-exact to d 4
+  and then off by at most 8.0e-15 (d 32); with those float weights taken exactly, the transfer function's coefficients
+  at orders 0 to d-1 differ from the exact ones by at most 2.6e-19 (order 0 = 1); the exact order-d coefficient
+  (-1.5e-15 at d 12, -1.6e-22 at d 16, -4.1e-54 at d 32) is moved by the weights' rounding 1.7e-4 of its size at d 12
+  and 1,662 times its size at d 16, so from d 16 no float64 evaluation can show it non-zero: the "exact" criterion tests
+  float64, not the code. The line's own n2 posthoc agrees (2.3e-14 per weight; 2.6e-19 at orders 1 to d-1). Lane C1:
+  the paper's mathematics passes exactly (2d Pade moments for d 1-24 and 32; 1 + O(s^d) at rho 0), and decode_weights
+  matches eq. (3)'s binomial form to 2.3e-14 at d 64.
+FIX: P3 -> FAITHFUL (grade n/a; no routing): fixes L0R-L-1a to L0R-L-1l (the note; the ledger script, then re-run it to
+  regenerate ledger.md and ledger.json); the rounding stays in issue item 5 as code hygiene (L0R-L-6b).
+
+ID: L0R-L-2
+SEVERITY: MINOR
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py lines 506-524 (row J7); the note lines 102, 148-151, 164-165,
+  278
+DEFECT: J7 is graded a DOC-DEFECT (NONE), but the false time_unit "steps" is emitted by code: describe_topology()'s meta
+  (model.py line 275) and the serializer's meta (line 317), because the app never passes the unit (_readout.py lines
+  112, 120, 136). That contradicts the model's own docstring ("Declared real-time unit of ``dt`` / ``theta``", model.py
+  line 87) and the design record the row itself cites (detailed design section 6.1, line 445: "`time_unit` declared once
+  in `meta.json` (e.g. `"calendar_days"`)"). PR-6.1's DOC-DEFECT requires "the code is not wrong"; here the code is the
+  thing that is wrong. The class matters for the defect list (the plan's deliverable gives each DEFECT an issue).
+EVIDENCE: the pinned model.py lines 86-87, 93, 275, 317; app _readout.py lines 111-112, 120, 136 (no time_unit); design
+  line 445; the line's N7 confirms "steps" on every app-built model.
+FIX: J7 -> DEFECT, graded LOW (computed metadata: no number the memory, readout or drive uses changes): fixes L0R-L-2a to
+  L0R-L-2e with L0R-L-1e to L0R-L-1g. Issue item 6 already carries the defect; no issue-text change needed.
+
+ID: L0R-L-3
+SEVERITY: MINOR
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py line 251 (row P4: "(no document claims equation (4)'s
+  timing)"); the note lines 139-141 (the P4 bullet)
+DEFECT: The P4 row says no document claims equation (4)'s timing. It overlooks units/lmu_varstep.py lines 14-17
+  ("Standard LMU implementations bake the discrete Abar/Bbar as constants for one fixed step. The only change needed for
+  irregularly-sampled data is to evaluate them at the actual per-step gap dt_k") and detailed design section 3.2 (line
+  275, which the line cites as J1's design record). Read as claiming that the standard update is otherwise unchanged,
+  that sentence is the one textual basis for grading P4 a DEFECT, the reading under which PR-7.5 credits the factorial's
+  ALIGNMENT to E1 instead of E3. The UD verdict stands: the sentence concerns Abar and Bbar, and the documentation states
+  the u[k-1] convention as the code's own (lines 84, 132-134), which PR-6.1's last sentence makes decisive. But the row
+  that decides ALIGNMENT's credit must answer the counter-reading, and the sentence is itself false (the pairing differs
+  too), an unrecorded DOC-DEFECT.
+EVIDENCE: pinned lmu_varstep.py lines 14-17, 84, 132-134, 161, 232; design lines 270, 275, 340; lane C3(c): an impulse at
+  the readout step leaves the state there exactly 0; lane C3(b): eq. (4)'s pairing changes the d 16 readout memory by
+  2.9e-2 to 4.3e-2 normwise and 0.48 to 1.22 of a column's cross-window std (median).
+FIX: L0R-L-3 (note) and L0R-L-3b (script); the sentence recorded as J11f (L0R-L-4a to L0R-L-4d) and in issue item 5
+  point 6 (L0R-L-6b).
+
+ID: L0R-L-4
+SEVERITY: MINOR
+LOCATION: tmp/reeval/pins/model/juniper_recurrence_model/units/lmu_varstep.py lines 170-171; ledger rows J10, J11, X4;
+  tmp/reeval/l0p/ISSUES_TO_FILE.md item 5
+DEFECT: rollout_batch's docstring says "Channel ``f`` of sequence ``i`` evolves exactly as :meth:`rollout` would for the
+  1-D drive". That is false at an interior zero gap (rollout refuses dt <= 0 at lines 158-159; rollout_batch treats
+  dt == 0 as a no-op that drops the preceding observation, lines 186-189 and 226-232) and beyond rounding at large d
+  (the line's own N4, quoted in X4: 7.6e-9 at d 16, 0.19 at d 32). Neither J10, J11 nor X4 records it: the ledger has no
+  occurrence of the claim.
+EVIDENCE: pinned lines 158-159, 170-171, 186-189; ledger.json row X4 (the N4 differences); zero occurrences of "exactly
+  as" or "rollout would" in ledger.json.
+FIX: add sub-item J11g (DOC-DEFECT, NONE) with the locator at line 170, and issue item 5 point 7: fixes L0R-L-4a to
+  L0R-L-4d, L0R-L-2b and L0R-L-6b.
+
+ID: L0R-L-5
+SEVERITY: MINOR
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py lines 486-504 (row J6: "checks": [], the code list at line
+  489, the evidence); the note lines 130-134; tmp/reeval/l0p/ISSUES_TO_FILE.md item 3
+DEFECT: J6's DEFECT has no L0 check of its own. Its evidence is one study cell (the C.3 fold) and an N8 row, so the row
+  cannot say whether the defect is generic or an artefact of that fold. Nor does it cite the app's settings.py lines
+  208-212, which repeat the false claim ("abstains instead (-0.195, lambda at the grid ceiling, ``null_model: true``)")
+  as the reason GCV is the linear readout's default (line 213): it is the reason the defect sits at the default.
+EVIDENCE: lane check l0r_lane_l_gcv.py -> l0r_lane_l_gcv.json and l0r_lane_l_gcv_summary.json, on study-shaped designs
+  (15 channels including collinear levels, d 16, theta 21 and 91, 189 and 1,000 training windows, a pure-noise target,
+  so the null model is right). LinearReadout(ridge="gcv") reports null_model_ True in 12 of 12 fits at lambda 1e3, yet
+  train r^2 is 0.063 to 0.207, the prediction spread 0.14 to 0.23 of the target's std and out-of-sample R^2 -0.015 to
+  -2.17 (-0.51 to -2.17 at 189 windows, theta 21), where an abstention scores about 0. RFFReadout's 5 null-model fits do
+  abstain (train r^2 <= 7e-4, spread <= 2e-3), so the fault is what _gcv_select returns at the ceiling for the
+  standardised linear block. settings.py lines 208-213 (installed 0.8.1; sha256 in the pins manifest).
+FIX: L0R-L-5a (note), L0R-L-5b and L0R-L-5c (script: locators settings.py 210 and 213; the generic evidence), and
+  L0R-L-5d (issue item 3). Archive l0r_lane_l_gcv.py and its outputs with the review (under util/ad-hoc/ and the
+  reevaluation's reports/ validation directory), and name it in J6's "checks".
+
+ID: L0R-L-6
+SEVERITY: NIT
+LOCATION: tmp/reeval/pins/model/juniper_recurrence_model/readouts.py lines 27-28, 339, 343, 366-369; ledger row J6;
+  tmp/reeval/l0p/ISSUES_TO_FILE.md item 5
+DEFECT: Three readout docstring statements the code does not bear out are unrecorded:
+  - the RFF projection is "data-independent ... fixed across folds": its width min(256, n) (line 391) and its scale gamma
+    (the median heuristic on the fold's data, lines 319-332, whose rng.choice at line 326 also advances the generator
+    before W is drawn when n > 256) depend on the fold;
+  - "Ridge is mandatory for this rung" (line 343) is not enforced: ridge 0.0 reaches lstsq at line 405;
+  - gcv_at_edge_ and null_model_ are initialised twice (lines 366-369).
+  None matters for skill: no study cell ran RFF without a penalty, and no fitted weights leak across folds.
+EVIDENCE: the pinned lines cited; ledger.json has no occurrence of "fixed across folds", "data-independent" or
+  "mandatory".
+FIX: issue item 5, point 8 and the title (L0R-L-6a, L0R-L-6b).
+
+ID: L0R-L-7
+SEVERITY: NIT
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py line 580 (row J11's evidence) -> ledger.md line 593 and
+  ledger.json row J11
+DEFECT: J11's evidence still reads "J11c: the 'Practical range ~4..64' is tested by N3 and N4 (pending)", while its
+  sub-item J11c and the note (section 4) record the result: false from d 20, counted in J2's DEFECT.
+EVIDENCE: ledger.md line 593; ledger.json row J11, sub-item J11c (verdict "J2's DEFECT").
+FIX: L0R-L-7.
+
+ID: L0R-L-8
+SEVERITY: MINOR
+LOCATION: the note lines 249-257 (section 7, question (b))
+DEFECT: Question (b) is left "Flagged for the result review" without stating its consequence for S. Under the operative
+  reading J6 counts for presence, but PR-6.6's share is the factorial's MEMORY main effect (and ALIGNMENT's only where O3
+  is a DEFECT, which it is not), so no estimand covers J6's correction. An E1 share judged REFUTED or INCONCLUSIVE on
+  MEMORY would then be read as speaking for every E1 defect, when it speaks for J2 alone.
+EVIDENCE: PR-6.4 ("SUPPORTED when a ledger row is a DEFECT graded HIGH"); PR-6.6; PR-7.1 (factors DATA, MEMORY, INPUT,
+  ALIGNMENT); PR-7.5; the plan's E1 presence column ("a paper clause or Juniper item (J1 to J11) the code gets wrong,
+  graded HIGH by L0").
+FIX: L0R-L-8: record the review's concurrence, and require S to report J6's share as NOT MEASURED unless a logged
+  amendment (the pre-registration's Part 10) adds the readout's correction (the intercept-only fit when GCV prefers it)
+  as a factor or an arm.
+
+Counts: BLOCKER 0, MAJOR 0, MINOR 6, NIT 2. fixes.json: 31 entries; each "old" verified to occur exactly once, with no
+overlaps within a file, and the edited ledger script verified to compile (l0r_lane_l_build_fixes.py).
+VERDICT: yes-with-fixes.

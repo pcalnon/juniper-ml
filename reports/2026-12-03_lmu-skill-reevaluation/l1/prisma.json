@@ -1,0 +1,415 @@
+{
+  "e5_evidence_by_h": {
+    "1": {
+      "any_lower_bound_above_zero": false,
+      "eligible": [],
+      "independent_groups": 0,
+      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+    },
+    "10": {
+      "any_lower_bound_above_zero": false,
+      "eligible": [],
+      "independent_groups": 0,
+      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+    },
+    "2": {
+      "any_lower_bound_above_zero": false,
+      "eligible": [],
+      "independent_groups": 0,
+      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+    },
+    "21": {
+      "any_lower_bound_above_zero": false,
+      "eligible": [],
+      "independent_groups": 0,
+      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+    },
+    "3": {
+      "any_lower_bound_above_zero": false,
+      "eligible": [],
+      "independent_groups": 0,
+      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+    },
+    "42": {
+      "any_lower_bound_above_zero": false,
+      "eligible": [],
+      "independent_groups": 0,
+      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+    },
+    "5": {
+      "any_lower_bound_above_zero": false,
+      "eligible": [],
+      "independent_groups": 0,
+      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+    },
+    "63": {
+      "any_lower_bound_above_zero": false,
+      "eligible": [],
+      "independent_groups": 0,
+      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+    }
+  },
+  "eligibility_and_inclusion": {
+    "effects_catalogued": 11,
+    "effects_mapped": 1,
+    "not_screened_bearing_on_e5": [
+      "wg2008"
+    ],
+    "not_screened_rq5": [
+      "brini2026",
+      "corsi2009",
+      "hl2005",
+      "hl2005_abstract",
+      "patton2011",
+      "tsiakas2004"
+    ],
+    "screen_pass": 3,
+    "sources_bearing_on_e5": 9,
+    "sources_catalogued": 39,
+    "sources_screened_by_rq9": 10
+  },
+  "full_text_assessment": {
+    "note": "none of the retrieved reports left out of the catalogue was excluded on merit; part 2 classifies them (the result review's L1C-8)",
+    "reports_catalogued": 39,
+    "reports_retrieved_not_catalogued": {
+      "caltech_fr_landing": "a landing page for French and Roll (1986), not the report",
+      "chan1994": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "chronos2024": "a root the plan names (RQ8), retrieved and not catalogued",
+      "gpz2025": "an RQ4 setting (daily US large-cap statistical arbitrage) whose statistic, a portfolio Sharpe ratio, does not map: to be catalogued, not mapped (L1C-8)",
+      "hippo_train2022": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "jiang2021survey": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "kilic2026": "an RQ5 study (econometric against ML forecasts of realized volatility), never catalogued (L1C-7)",
+      "llt2026": "an RQ4 setting (daily US stocks) whose statistics do not map as reported (an adjusted R2 with firm and date fixed effects; long-short Sharpe ratios): to be catalogued, not mapped (L1C-8)",
+      "lssl2021": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "mandal2026": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "ngrc2021": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "pollok2025": "an RQ5 study (firm-level daily realized variance against its benchmark), never catalogued (L1C-7)",
+      "qrc2026": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "rnc2024": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "s4d2022": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
+      "timesfm2024": "a root the plan names (RQ8), retrieved and not catalogued",
+      "zhang2023": "an RQ5 study (neural networks against HAR-type baselines on pooled US stocks), never catalogued (L1C-7)"
+    }
+  },
+  "identification": {
+    "database_and_register_searches": {
+      "queries": 25,
+      "records": 318
+    },
+    "other_methods": {
+      "roots": [
+        {
+          "raw_key": "lmu2019",
+          "root": "Voelker, Kajic and Eliasmith 2019 (the LMU paper)",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "plmu2021",
+          "root": "Chilkuri and Eliasmith 2021 (the parallel LMU)",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "wg2004",
+          "root": "Welch and Goyal 2008",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": null,
+          "root": "Goyal, Welch and Zafirov (the update)",
+          "status": "not sought"
+        },
+        {
+          "raw_key": "ct2005",
+          "root": "Campbell and Thompson 2008",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": null,
+          "root": "Rapach, Strauss and Zhou 2010",
+          "status": "not sought"
+        },
+        {
+          "raw_key": "gkx2018",
+          "root": "Gu, Kelly and Xiu 2020",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "kmz2022",
+          "root": "Kelly, Malamud and Zhou 2024",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "nagel2025",
+          "root": "Nagel 2025",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "mp2016",
+          "root": "McLean and Pontiff 2016",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "hlz2014",
+          "root": "Harvey, Liu and Zhu 2016",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "hl2001",
+          "root": "Hansen and Lunde 2005",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "corsi2009",
+          "root": "Corsi 2009",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "patton2011",
+          "root": "Patton 2011",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "cw2005",
+          "root": "Clark and West",
+          "status": "sought, not retrieved"
+        },
+        {
+          "raw_key": "fr1986",
+          "root": "French and Roll 1986",
+          "status": "sought, not retrieved"
+        },
+        {
+          "raw_key": null,
+          "root": "Jegadeesh 1990",
+          "status": "not sought"
+        },
+        {
+          "raw_key": null,
+          "root": "Lehmann 1990",
+          "status": "not sought"
+        },
+        {
+          "raw_key": "m6_2023",
+          "root": "the M6 competition",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "zeng2023",
+          "root": "Zeng et al. 2023",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "chronos2024",
+          "root": "Chronos",
+          "status": "retrieved raw"
+        },
+        {
+          "raw_key": "timesfm2024",
+          "root": "TimesFM",
+          "status": "retrieved raw"
+        }
+      ],
+      "roots_named_by_the_plan": 22,
+      "roots_retrieved_raw": 16,
+      "seed_corpus_pdfs_in_papers": 14
+    }
+  },
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "retrieval": {
+    "reports_not_retrieved": [
+      "bbpz2014",
+      "cw2005",
+      "fr1986",
+      "hl2005",
+      "kim2013",
+      "prisma2020"
+    ],
+    "reports_retrieved_raw": 56,
+    "reports_sought": 62
+  },
+  "review_part": "PART 1 of line L1's review (the note's status line and its Part 9): part 2 must extend the catalogue before any E5 verdict or PES value is computed",
+  "screening": {
+    "duplicates_removed_before_screening": 30,
+    "excluded_at_screening_by_reason": {
+      "E-ASSET": 21,
+      "E-HORIZON": 2,
+      "E-NOOOS": 12,
+      "E-PRIORITY": 72,
+      "E-SUPERSEDED": 1,
+      "E-TOPIC": 120,
+      "E-TYPE": 15
+    },
+    "kept_at_screening": 45,
+    "method": "duplicates removed before counting: decisions are one record when they share identifiers, a normalised title or a kept key; a record kept by any query counts as kept, otherwise as excluded under its first decision's reason (the result review's L1F-19, L1C-13)",
+    "records_kept_and_excluded_or_kept_under_two_keys": [
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "bartram2021review",
+            "reason": null,
+            "tag": "rq4_oa4"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-PRIORITY",
+            "tag": "sb1_gkx_fwd"
+          }
+        ],
+        "keys": [
+          "bartram2021review"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "hxz2017",
+            "reason": null,
+            "tag": "rq9_oa1"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-DUP",
+            "tag": "rq9_oa1"
+          }
+        ],
+        "keys": [
+          "hxz2017"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "tsiakas2008",
+            "reason": null,
+            "tag": "rq6_oa1"
+          },
+          {
+            "decision": "kept",
+            "key": "tsiakas2004",
+            "reason": null,
+            "tag": "rq6_oa2"
+          }
+        ],
+        "keys": [
+          "tsiakas2004",
+          "tsiakas2008"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "cfc2022",
+            "reason": null,
+            "tag": "rq1_lmu_title"
+          },
+          {
+            "decision": "kept",
+            "key": "cfc2022",
+            "reason": null,
+            "tag": "sb1_lmu_fwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-TOPIC",
+            "tag": "sb1_lmu_fwd_all"
+          }
+        ],
+        "keys": [
+          "cfc2022"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "hippo2020",
+            "reason": null,
+            "tag": "sb1_lmu_fwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-TOPIC",
+            "tag": "sb1_lmu_fwd_all"
+          }
+        ],
+        "keys": [
+          "hippo2020"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "s4d2022",
+            "reason": null,
+            "tag": "sb1_lmu_fwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-TOPIC",
+            "tag": "sb1_lmu_fwd_all"
+          }
+        ],
+        "keys": [
+          "s4d2022"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "hippo_train2022",
+            "reason": null,
+            "tag": "sb1_lmu_fwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-TOPIC",
+            "tag": "sb1_lmu_fwd_all"
+          }
+        ],
+        "keys": [
+          "hippo_train2022"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "ssm_survey2025",
+            "reason": null,
+            "tag": "sb1_lmu_fwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-TOPIC",
+            "tag": "sb1_lmu_fwd_all"
+          }
+        ],
+        "keys": [
+          "ssm_survey2025"
+        ]
+      }
+    ],
+    "records_returned_by_the_screened_queries": 318,
+    "records_screened_title_level": 288
+  },
+  "standard": "PRISMA 2020 flow counts (the statement itself was not fetchable raw: HTTP 403; see the note)",
+  "stopping_rule": "NOT MET: snowballing was run for a bounded number of rounds under the budget (see the note's search section); the PR-5.6 rule (two rounds adding no eligible source) was not reached",
+  "utc": "2026-12-03T19:06:32Z"
+}

@@ -38,7 +38,7 @@ Agent: general-purpose, run 2026-12-02 from session 75283d98; scripts and output
    null model at the ceiling, r2 -10.8, `total_shares` |z| 823, train std 1.7e6); const_guard leaves megacap5
    2017-2024 lb64 fold 0 at -2.0e6; "well scaled (max eval |z| 5 to 86)" is wrong (86 sigma is out of support); the
    0.1-0.2 ratios are in no stored file.
-10. NIT -- pooled IC of a near-constant row is a between-fold artefact (the train-mean predictor scores -0.028 to
+10. NIT -- pooled IC of a near-constant row is a between-fold artifact (the train-mean predictor scores -0.028 to
     +0.019 on returns, -0.13 on AAPL |y|); H1 and H3 are never adjudicated (RFF width and d contradict H1); the
     control variant was chosen on D, so it does not "select nothing"; "skill on C3" is undefined with two universes;
     row (d) is not "near-null"; "no trend" for d / theta / look-back on returns was measured only at ridge 1.0.

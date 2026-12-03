@@ -1,0 +1,571 @@
+LANE PF -- fidelity, completeness and executability
+Review round 1 of the Phase-1 pre-registration, v0.1 (2026-12-03 UTC)
+
+DOCUMENTS (every reference below names one of these by its short name)
+  PREREG   = tmp/reeval-prereg-r1/prereg_v0_1_frozen.md (under review; 424 lines; not edited)
+  PLAN     = notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (v0.5, the worktree copy)
+  HANDOFF  = prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-skill-reevaluation-design-landed-phase1-preregistration-next.md
+  STUDY    = notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md
+  HARNESS  = util/ad-hoc/2026-12-01_lmu_equities_harness.py
+  MANIFEST = reports/2026-12-01_lmu-equities-skill-study/binaries_manifest.json
+  FIXES    = tmp/reeval-prereg-r1/lane-PF/fixes.json (67 entries; each "old" occurs exactly once in PREREG, no two
+             overlap, all 67 apply in order; checked mechanically, in memory)
+
+METHOD
+- The requirements were re-derived from the sources, not from PREREG's own account. PLAN was searched for every
+  mention of pre-registration, Phase-1, "fixed in", "fixes", SESOI, margin and "ratif", and its Parts 1.2, 4.2, 4.5,
+  5, 5A, 6, 10, 11, 13 and 14 were read in full. HANDOFF was read for the verbatim Q6 and Q7 and for "Remaining"
+  item 2. STUDY was read for A.2, A.4, A.6, C.1, C.3, D, E, F.1, F.2, G.1, G.4 and I.1.
+- Executability was checked against HARNESS (input modes, alignment, metrics, rows kept), MANIFEST's member names
+  (the archive holds 44 NPZs, 40 OHLCV CSVs and 20 SEC share JSONs) and the paths in PR-8.2.
+- No LD, L0 or L1 check was run. Reading the archive's data now would read a Phase-1 result before the push. Only
+  MANIFEST's member names were read. PF-2 rests on PLAN Part 3.3's recorded figures.
+- One Monte Carlo was run (PF-8): 4e6 synthetic bivariate-normal pairs, in memory.
+- Python: /opt/miniforge3/envs/JuniperCascor1/bin/python -B with PYTHONDONTWRITEBYTECODE=1. Nothing was written
+  outside tmp/reeval-prereg-r1/lane-PF/.
+
+=====================================================================================================================
+PART A -- COMPLETENESS CHECKLIST: what PLAN and HANDOFF require the Phase-1 pre-registration to fix or propose
+=====================================================================================================================
+ #  Requirement (source)                                                              Status    Where in PREREG
+ 1  Ratify PLAN Part 1.2's statistical decision rules before they bind                PARTIAL   Part 3, PR-2.4, PR-3.5,
+    (PLAN:7, 946, 953; HANDOFF:143)                                                             PR-3.6, PR-4.5, PR-5.4,
+                                                                                                PR-6.4. E2/E3/E7 only by
+                                                                                                PR-3.5's blanket. The E4/E5
+                                                                                                joint rule and the
+                                                                                                expected-default rule are
+                                                                                                absent (PF-1)
+ 2  Ratify PLAN Part 10's statistical decision rules (PLAN:7; HANDOFF:143)            MISSING   only the grid (PR-1.2a) and
+                                                                                                T3.5's lag rule (PR-1.2e)
+                                                                                                (PF-1)
+ 3  Ratify PLAN Part 11's rules: factorial, O3 credit, conflicts, use-case order      COVERED   Part 7, PR-3.7, PR-3.4
+ 4  Factorial: factors, outcome, test, cell-selection rule (PLAN:779)                 COVERED   PR-7.1-7.4 (defects: PF-13,
+                                                                                                PF-14, PF-19)
+ 5  SESOI derivation rule per use case and horizon, from Q6's thresholds              COVERED   PR-1.3, PR-2.1 (U1 formula
+    (PLAN:67, 718, 831; HANDOFF:80-83, 141)                                                     wrong: PF-8)
+ 6  Literature value's rule: setting-distance order; each metric mapped to daily      PARTIAL   PR-2.2, PR-2.3 (PF-30;
+    single-stock R2; the statistic, never the max; one value per signal kind                    PR-0.7 (5) in FIXES)
+    (cross-sectional, market-wide) on the pooled design (PLAN:67)
+ 7  How a verdict uses the threshold SESOI and the literature value; per use case     COVERED   PR-2.4, PR-3.4
+    (PLAN:67)                                                                                   (contradiction: PF-17)
+ 8  E4's presence judged against the SESOI, never a literature zero (PLAN:67)         COVERED   PR-2.4
+ 9  E5's presence: well-powered OOS nulls; no eligible source -> UNDETERMINED         COVERED   PR-5.4 (asymmetric: PF-17)
+    (PLAN:63, 67)
+10  E5's share rule (PLAN:63, 718)                                                    PARTIAL   PR-5.5 (a branch is
+                                                                                                missing: PF-7)
+11  E0's rules for every line that delivers its evidence: LD and L2's D1              PARTIAL   Part 4 (L2's D1 is absent:
+    (PLAN:58, 718)                                                                              PF-6)
+12  E1's rules for every line that delivers its evidence: L0, L4 (C1-C3),             PARTIAL   Part 6 covers L0 only;
+    L5 (T1.1, T1.4) (PLAN:59, 718)                                                              REFUTED changed (PF-6)
+13  N8's statement-change rule: A.6 flip, d-trend sign or argmax, cv_r2 margin,       COVERED   PR-6.5 (gaps: PF-26)
+    blow-up cells by A.6 and fold rank (PLAN:421)
+14  N3 and N4 gates (HANDOFF:142; PLAN Part 5)                                        COVERED   PR-6.3
+15  L0's verdict classes and skill-relevance grades (PLAN Part 5, Method 1)          COVERED   PR-6.1, PR-6.2 (gaps: PF-16)
+16  LD's tolerances and rulings, fixed before any recomputation is read               COVERED   PR-4.2, PR-4.3 (PF-2,
+    (PLAN:466-478)                                                                              PF-24)
+17  E6's ratios (PLAN:64)                                                             COVERED   PR-3.6
+18  The horizon grid, fixed, and including the 5- and 22-day horizons                 PARTIAL   PR-1.2a (no 22; its status
+    (PLAN:718, 746; HANDOFF:93-95)                                                              is ambiguous: PF-3)
+19  T3.5's lag rule with the grid (HANDOFF:95)                                        COVERED   PR-1.2e
+20  Propose the use case by horizon table for the Overtoad (PLAN:718, 831;            COVERED   PR-1.3
+    HANDOFF:142)
+21  The thresholds' numbers come from L1's sources and each use case's economics,    PARTIAL   PR-1.3 (PF-10)
+    with the reasoning written down (HANDOFF:105)
+22  Each metric and threshold fixed before any result is read against it; the        COVERED   PR-0.4
+    Overtoad's changes recorded first (PLAN:831; HANDOFF:97-98)
+23  The use-case order orders S's verdicts and recommendations (HANDOFF:91;           COVERED   PR-1.1, PR-3.4
+    PLAN:776-779)
+24  The real trading calendar is kept in every equities benchmark (HANDOFF:106-108)   COVERED   PR-1.2d, §1.4
+25  Own review round; pushed as a signed commit; sha256 recorded before any LD, L0    COVERED   PR-0.3, PR-0.4
+    or L1 result is read (PLAN:210, 315, 718; HANDOFF:144)
+26  The sha256 is a constant the LD, L0 and L1 scripts check and their outputs        COVERED   PR-0.3, PR-8.1 (conflicts
+    record (PLAN:718)                                                                           with the log: PF-4)
+27  Q6: "prediction accuracy across various time intervals" (HANDOFF:64)            PARTIAL   PR-1.3: U1 thresholds an
+                                                                                                economic value, unflagged
+                                                                                                (PF-9)
+28  Q6: "maximize ... above the minimum, acceptable threshold" (HANDOFF:62)           PARTIAL   only "reported as" (PF-9)
+29  Q6: horizons of "single digit days, weeks, and months" (HANDOFF:65)            PARTIAL   capped at 63 sessions,
+                                                                                                decided here (PF-3)
+30  Q6: "higher priority given to shorter time intervals" (HANDOFF:68)                PARTIAL   order only; Holm weights
+                                                                                                the horizons alike (PF-9)
+31  Q6: use-case-specific, "fit for purpose" thresholds (HANDOFF:66)                COVERED   PR-1.3
+32  Q6: continuous equities data with inconsistent sampling rates (HANDOFF:67)        COVERED   PR-1.2d, §1.4
+33  Q6: the use cases and their order (HANDOFF:69-74)                                 COVERED   §1.1
+34  PLAN 1.2: where two or more corrections act on the same cells, a share is the     PARTIAL   PR-3.1 uses the single
+    cause's main effect in the factorial (PLAN:53)                                              change outside the
+                                                                                                factorial (PF-19)
+35  The round reviews PLAN v0.5's Q6 and Q7 changes (PLAN:953, Part 14.4)             MISSING   PR-0.4 omits them (PF-3)
+36  Q7's phases, where Phase-1 runs touch them (the environment) (HANDOFF:121-132;    PARTIAL   PR-8.2 names an unreviewed
+    PLAN:283-299)                                                                               helper and no Q7 phase
+                                                                                                (PF-22)
+
+COUNTS: 36 items -- COVERED 21, PARTIAL 13, MISSING 2.
+
+=====================================================================================================================
+PART B -- FINDINGS (BLOCKER 1, MAJOR 18, MINOR 13, NIT 2)
+=====================================================================================================================
+
+PF-1  BLOCKER
+LOCATION  PR-0.1(a) (PREREG:20-21); Part 3 / PR-3.5 (PREREG:195, 218-219); Part 9 (PREREG:409-416)
+DEFECT    PR-0.1(a) says this file fixes "the decision rules of the plan's Parts 1.2, 10 and 11, which bind only as
+          ratified here". No rule of PLAN Part 10 is ratified except the grid and T3.5's lag rule.
+          - Part 10's statistical decision rules are neither ratified nor deferred by name: a negative control's pass
+            rate at most the test's size; the Newey-West calibration on a dependence-preserving loss differential;
+            T1.2's known outcomes (fitted power at most the shrunk oracle's; the null arm at most nominal plus three
+            Monte Carlo SE; the oracle arm reproducing s04_power.json); T1.3's ratio of mean R2, never a mean of
+            per-series ratios; T2.1's paired outcome with TOST-powered seeds; T3.4's arm-by-arm reading; each pooled
+            floor against the SESOI of its own kind; no level or repetition added after a result is read.
+          - PR-0.2 defers only "the test ..., the Monte Carlo design, the parameters".
+          Part 1.2's non-row rules are missing too:
+          - the E4/E5 rule ("reported jointly as not separable with this data") appears nowhere in PREREG;
+          - E2's, E3's and E7's rows are reached only by PR-3.5's "follow each row ... as Parts 4 to 6 make them
+            computable", and Parts 4 to 6 make none of them computable;
+          - the expected-default rule is absent.
+          By PLAN's status line these rules then do not bind. L5's Phase-2 pre-registration, written with LD, L0, L1
+          and L2 results in hand, could change them post hoc: the exposure this file exists to close.
+EVIDENCE  PLAN:7 (status line); PLAN:946, 953; HANDOFF:143 ("It also ratifies the statistical decision rules of
+          Parts 1.2, 10 and 11, which bind only once ratified"); PLAN:54, 67-70 (E4/E5 joint); PLAN:715, 727, 728,
+          735, 745, 749 (the Part 10 rules listed)
+FIX       FIXES PF-1: PR-0.1(a) names the rules it ratifies; a decision rule of those Parts that none of them names
+          does not bind. FIXES PF-1b: a new PR-3.8 lists the rules of Parts 1.2 and 10 ratified as written, with their
+          values, tests and lag sets left to L5. PF-1b also carries PF-11's PR-3.9.
+
+PF-2  MAJOR
+LOCATION  PR-4.2 LD1 (PREREG:233-237); PR-4.3 CORRECTED (PREREG:256-257)
+DEFECT    A step is a split defect only when its factor is within 5% of the split ratio. `market_cap` = close x
+          total_shares, so its step at the first post-split filing also carries that session's price return. Of
+          PLAN Part 3.3's six recorded steps, four `market_cap` steps fall outside 5%:
+          - AAPL x3.754 against 4 (6.2%);
+          - NVDA x4.219 (5.5%);
+          - AMZN x22.101 against 20 (10.5%);
+          - GOOGL x21.372 (6.9%).
+          Only NEE x3.963 and NVDA-2024 x9.762 pass. The `total_shares` steps (x3.976, x4.013, x20.026, x19.852) all
+          pass. So LD1 would "list, not rule" the four known `market_cap` defects. Unless LD2 catches them (GOOGL's
+          zero rows only), `market_cap` is ruled USABLE for AAPL, NVDA and AMZN, and the DATA factor's corrected level
+          (PR-7.1) keeps the defect. PR-4.3's 2%-of-the-next-filing check has the same blind spot: a filing reports
+          shares, not market capitalisation.
+EVIDENCE  PLAN:165 (Part 3.3's step factors); STUDY:48-50 (A.2: total shares and market cap are inputs)
+FIX       FIXES PF-2: a share-derived column is tested on its implied share count (market_cap / close), is defective
+          wherever its share count is, and has its correction checked on the implied count.
+
+PF-3  MAJOR
+LOCATION  §1.2 heading and PR-1.2a (PREREG:62-68); "Proposed parameter values" (PREREG:96-99); PR-0.4 (PREREG:38);
+          PR-0.1(f) (PREREG:28)
+DEFECT    (i)   PLAN says the grid "includes the 5- and 22-day horizons". PR-1.2a has 21, 42 and 63, no 22, and the
+                change is unflagged. Under PR-0.6 a silent change binds.
+          (ii)  The grid is headed "(fixed)" and listed in PR-0.1(f), yet "Proposed parameter values (the Overtoad's
+                to set)" ends with "the grid of PR-1.2a". That leaves two readings of who fixes it.
+          (iii) PR-0.4 gives the round Parts 2 to 8 and the Overtoad PR-1.3. Part 1.2 (grid, targets, calendar),
+                Part 1.4 (datasets) and Parts 0 and 9 therefore have no ratifier.
+          (iv)  The cap at 63 sessions narrows Q6's "single digit ... months" (up to 189 sessions). PR-1.2a states
+                this, but decides it itself.
+          (v)   PLAN Part 14.4 says this round "reviews these changes with it" (v0.5's Q6 and Q7 consequences).
+                PR-0.4 does not include them.
+EVIDENCE  PLAN:746; HANDOFF:93 ("today 5 and 22 days"); HANDOFF:65; PLAN:953; PREREG:28-29, 38, 62, 96-99
+FIX       FIXES PF-3: PR-0.4. The round ratifies Parts 0 to 9 except PR-1.3 and reviews PLAN's v0.5 changes. The
+          Overtoad ratifies PR-1.3, its values and the grid's upper end.
+          FIXES PF-3b: the heading.
+          FIXES PF-3c: 21 is flagged against 22 and listed in the new PR-0.7.
+          FIXES PF-3d: the cap is proposed to the Overtoad.
+          FIXES PF-9b: the parameter list names only the grid's upper end.
+
+PF-4  MAJOR
+LOCATION  PR-0.3 (PREREG:34-37); PR-0.4 (40-41); PR-0.5 (42-44); PR-8.1 (398-399); Part 10 (420-424)
+DEFECT    The scripts hold "this file's v1.0 sha256" and refuse "when this file's sha256 differs". But PR-0.4 records
+          the Overtoad's changes in Part 10 of this same file, and PR-0.5 makes every change a new version. The first
+          ratification recorded, which PR-1.3 makes certain during Phase 1, leaves three outcomes, none provided for:
+          - every LD, L0 and L1 script refuses to run;
+          - the constants are updated, which the file does not provide for;
+          - a stale v1.0 copy is checked, which defeats the check.
+          "The arc's running log" is unnamed. The hash mechanism itself is sound: the hash lives outside the file.
+EVIDENCE  PREREG:34-44, 398-399, 420-424; PLAN:718; HANDOFF:177 (tmp/reeval/RUNNING_LOG.md)
+FIX       FIXES PF-4 and PF-4b:
+          - the log is kept in preregistration_phase1_log.md beside the file, outside the hashed bytes;
+          - a script holds the sha256 of the version it was written against and records the version;
+          - an amendment to Parts 0 to 9 moves every constant to the new sha256 in the same pull request;
+          - the running log is named.
+
+PF-5  MAJOR
+LOCATION  PR-3.3 SUPPORTED (PREREG:207-209); PR-3.1 (197-202); PR-4.6 (266-269); PR-6.6 (368-369)
+DEFECT    SUPPORTED's first branch needs only Delta, a change in pooled R2 against the train mean, with its lower
+          bound above 0 and its point estimate at least m_u. A correction that removes variance from a cell far below
+          the train mean can clear that while the cell stays below zero. Examples: carried row (c) at -0.0733, row (d)
+          at -0.1605, F.1's raw rows at -2.20 and -2.56. Such a cell would be read as "the cause accounts for the
+          missing skill".
+          PLAN and STUDY separate exactly these: "the only improvement is the removal of variance"; "entirely the
+          removal of variance. It is not skill". PLAN's E0 and E1 share rows read an A.6 change. The rule biases E0's
+          and E1's shares toward SUPPORTED, against PLAN's stated defaults ("on returns NOT MEASURABLE").
+EVIDENCE  PLAN:31-32, 58-59; STUDY:307 (C.1), 644-649 (G.1: rows (c), (d)), 548 (F.1)
+FIX       FIXES PF-5: for an R2 statistic, Delta+ = the change in max(theta, 0). A rise below the train mean's level is
+          reported as Delta, never as a share. Listed in PR-0.7 (4).
+
+PF-6  MAJOR
+LOCATION  PR-6.4 (PREREG:350-354); PR-6.6 (368-369); PR-4.1 (229-231)
+DEFECT    PLAN fixes E1's rules here "whichever line delivers their evidence"; E1's lines are L0, L4 and L5 (T1.1,
+          T1.4), and E0's are LD and L2 (D1). PR-6.4 reads only L0's ledger, N3 and N4.
+          (i)   PLAN's presence branch "or a disagreement with a reference beyond N3's gates" (L4's C1 to C3) is
+                missing, as is how a T1.1 or T1.4 failure bears.
+          (ii)  PLAN's REFUTED needs "every clause FAITHFUL, EXTENSION or DELIBERATE-OMISSION". PR-6.4 lets
+                UNDOCUMENTED-DEVIATION (and DOC-DEFECT) rows pass, unflagged.
+          (iii) "Go to E2 or E3" leaves the routing open. PLAN passes omissions to E2, and O3 by its grade.
+          (iv)  PR-6.6 omits two things: the ALIGNMENT credit PR-7.5 gives E1 when O3 is a DEFECT, and PLAN's
+                "known-outcome result ... by more than its pre-registered margin".
+          (v)   L2's D1 has no rule for E0.
+EVIDENCE  PLAN:58-59 (E0 and E1 rows and their "Lines" cells), PLAN:718, PLAN:685 (C3), 726 (T1.1), 729 (T1.4)
+FIX       FIXES PF-6: presence from L4 and L5.
+          FIXES PF-6b: REFUTED restored to PLAN's condition, with the DOC-DEFECT exemption listed in PR-0.7 (6), and
+          the routing named.
+          FIXES PF-6c: PR-6.6.
+          FIXES PF-6d: L2's D1 bears on E0 through LD's checks.
+
+PF-7  MAJOR
+LOCATION  PR-5.5 (PREREG:303-306)
+DEFECT    PLAN's E5 share is refuted when standard predictors beat the train mean "or the model fails to reach
+          published, replicated skill in this setting". PR-5.5 drops that branch, and PLAN's "(the pooled design, or
+          its oracle's bound)" floor, unflagged. It also applies "equivalence inside m_u", an R2 margin, to T3.3,
+          whose statistic is a rank IC "in its own metric".
+EVIDENCE  PLAN:63; PLAN:744
+FIX       FIXES PF-7 (and PF-15b names the floor).
+
+PF-8  MAJOR
+LOCATION  PR-1.3 U1 row (PREREG:90); PR-2.1 (148-153); Magnitudes (120-130)
+DEFECT    PR-2.1 derives U1's break-even with Sheppard's formula, "treating |y_h| as independent of agreement". Under
+          the bivariate normal PR-2.1 itself assumes, the gross return is known exactly and is larger:
+          y = rho (sd_y/sd_f) f + e gives E[sign(f) y] = rho sd_y sqrt(2/pi) = rho E|y|.
+          So the break-even is rho = c / m_h, and SESOI_U1,h = (c / m_h)^2.
+          The approximation m_h (2/pi) arcsin(rho) understates the gross by about pi/2, so sin^2(pi c / (2 m_h))
+          overstates the SESOI by about pi^2/4 = 2.47:
+            h 1   0.0048    (stated 0.0119)
+            h 5   0.00097   (stated 0.0024)
+            h 21  0.00023   (stated 0.00057)
+            h 63  0.000077  (stated 0.00019)
+          Two stated conclusions change:
+          - U1 and U2 cross between h 3 and 4, not "near h 5";
+          - U1's h-1 SESOI lies below the study's one-ticker oracle range (0.006 to 0.025), not "inside" it.
+          A larger SESOI makes three verdicts easier or harder in the same direction: REFUTED (PR-3.3 needs F <= SESOI)
+          and E5 SUPPORTED (PR-5.4) become easier, and E4 present becomes harder. That is the bias toward REFUTED and
+          against E4 that PLAN's "never the maximum" rule guards against.
+EVIDENCE  PREREG:148-153; PLAN:67; STUDY:541-542 (I.1 / F.1 oracle range); Monte Carlo, 4e6 synthetic pairs: at
+          rho 0.05, 0.07 and 0.11, E[sign(f) y] equals rho E|y| within MC error and is 1.55 to 1.59 times
+          m (2p - 1)
+FIX       FIXES PF-8, PF-8b, PF-8c, PF-8d (the formula, the table, the two sentences, the derivation; E5's m_h).
+
+PF-9  MAJOR
+LOCATION  PR-1.3 (PREREG:82-130); §1.1 (52-60)
+DEFECT    The table is correctly marked PROPOSED, but it departs from Q6's words in six places without saying so to
+          the Overtoad who ratifies it.
+          (i)   Q6's metric is "prediction accuracy". U1 thresholds an economic value (a net-of-cost return); the hit
+                rate is only reported.
+          (ii)  "Maximize ... above the minimum, acceptable threshold" becomes a "reported as" column. No rule
+                maximises.
+          (iii) "Higher priority given to shorter time intervals" becomes the running and reporting order. U1's "Holm
+                across the horizons tried" weighs the horizons alike, and "tried" leaves the family open: an untried
+                horizon escapes the correction.
+          (iv)  U2's threshold is in substance A.6 carried to every horizon, with SESOI_U2 entering only claims of
+                absence. A.6 is the criterion Q6 was ruled to replace (HANDOFF:80-83).
+          (v)   "Human supervised" is not addressed.
+          (vi)  U5 is read as the evaluation's own power.
+          Q6's "approximate" order is also rendered as strict.
+          Each reading may be right, but none is the owner's word, and the Overtoad sees a departure only if it is
+          named.
+EVIDENCE  HANDOFF:62-74 (Q6 verbatim), 80-83, 96-104 (candidate metrics, "not rulings")
+FIX       FIXES PF-9: the Holm family is the grid's horizons.
+          FIXES PF-9b: a list of where the table departs from Q6's words, with the alternative each time.
+
+PF-10  MAJOR
+LOCATION  "Proposed parameter values" (PREREG:96-99); Rationale (101-119)
+DEFECT    HANDOFF requires "The thresholds' numbers come from L1's sources and each use case's economics, with the
+          reasoning written down".
+          - c = 10 bp has one clause of reasoning.
+          - The Sharpe increment 0.50 -> 0.60 and delta_3 = 0.02 have none.
+          - No source is named or scheduled; only PR-2.1's identity goes to L1.
+          L1 runs after the push, so the file must also say how sourcing these values from L1 avoids reading E5
+          evidence before ratification.
+EVIDENCE  HANDOFF:105; PREREG:96-99, 155-156
+FIX       FIXES PF-9b: reasoning for each value, checked under L1's claim discipline before ratification. Cost and
+          Sharpe-ratio sources are not E5 or PES evidence.
+
+PF-11  MAJOR
+LOCATION  PR-1.3 U2 row (PREREG:91); PR-3.3 (207-209); PR-4.6 (266-269); PR-6.5(a) (358)
+DEFECT    (i)   U2's "or on the pooled design's confirmation partition" names something that does not exist. The
+                pooled design pools megacap5, sector5, C1 and C2 for 2015-2022, so it has no confirmation set, and C1
+                and C2 cannot confirm a pooled claim.
+          (ii)  "Two of C1 to C3" decides four rules, but C3 holds two universes and STUDY left "skill on C3" with two
+                readings.
+          (iii) A.6 needs dm_t > 2.0 at a Newey-West lag the study "did not fix". The positive control passes at lag 7
+                and fails at lag 15 on C1 and C2, so the lag alone can make or unmake a flip in PR-3.3, PR-4.6 and
+                PR-6.5(a).
+EVIDENCE  PLAN:748; STUDY:120-131 (A.6 and its round-1 notes), 524-531 (F.1), 675-676 (G.2)
+FIX       FIXES PF-11: a pooled claim replicates on both C3 universes after the pooled design's last date.
+          FIXES PF-1b (PR-3.9): A.6 is computed at the as-run lag and at lag 15, a flip counting only at both; C3
+          needs both universes.
+
+PF-12  MAJOR
+LOCATION  PR-1.3 U3 row (PREREG:92)
+DEFECT    QLIKE is given no form, and "the mean QLIKE ratio (model over baseline) below 1 + delta_3" depends on it.
+          - In the common unnormalised form, ln F + RV/F, daily losses are negative (ln of about 3e-4 is about -8).
+            A worse model then has a ratio below 1 and passes: the rule inverts.
+          - The normalised form, RV/F - ln(RV/F) - 1, is non-negative but infinite where RV = 0, a zero return.
+          - "Mean QLIKE ratio" also reads as a mean of per-row ratios, which PLAN forbids for T1.3.
+          - "A stated positive minimum" is never stated.
+EVIDENCE  PREREG:92, 114-116; PLAN:728 ("never a mean of per-series ratios")
+FIX       FIXES PF-12, PF-12b.
+
+PF-13  MAJOR
+LOCATION  PR-7.1 (PREREG:375-377); PR-7.4 (386-388)
+DEFECT    Crossing INPUT and ALIGNMENT on carried row (d) (linear/gcv) and on the positive control reproduces the
+          study's catastrophes:
+          - linear/gcv: -295,856 on raw/current, -31,642 on logrel/previous, -113,106 on logrel/current (STUDY D);
+          - the positive control: -11.70 on raw/current (F.2).
+          A mean of level contrasts in pooled R2 (PR-7.4) is then decided by those cells. PR-6.5 has a blow-up rule
+          for N8; Part 7 has none.
+          `logrel` is the scale-free level although STUDY found it worse than raw at linear/1000. Its reason is not
+          written: it keeps all 15 columns, so DATA's correction reaches it (HARNESS:238-250).
+EVIDENCE  STUDY:386, 389, 414-416, 578-579; HARNESS:238-250
+FIX       FIXES PF-13: logrel's reason.
+          FIXES PF-13b: blow-up cells compared by A.6 and fold rank, counted and kept out of the mean; means taken
+          per target kind.
+
+PF-14  MAJOR
+LOCATION  PR-3.1 (PREREG:197-199); PR-2.1 (157-158); PR-7.3 (384-385); PR-7.4
+DEFECT    PR-3.1 sets U3's statistic to "the QLIKE ratio on volatility targets". But the study's volatility cells,
+          which LD and the factorial recompute (the positive control and F.1's raw rows), forecast |y|, not a
+          variance, so QLIKE is undefined there. Meanwhile:
+          - PR-7.3 makes pooled R2 the outcome of every factorial cell;
+          - PR-2.1 says the |y| R2 counterpart is "calibrated by T1.3".
+          That leaves two readings of U3's share on the study's cells. PR-7.4's "mean over the selected cells" would
+          also average return and |y| contrasts.
+EVIDENCE  STUDY:502-507 (target |y|); PREREG:157-158, 384
+FIX       FIXES PF-14, PF-13b.
+
+PF-15  MAJOR
+LOCATION  PR-3.2 (PREREG:203-205); PR-2.4 E4 (184-186); PR-7.2 (378-383)
+DEFECT    (i)  m_u is "the change T1.2 measures ... on the same configuration and dataset". T1.2's configurations are
+               the carried rows at their own d 16, returns_min at linear ridge 1,000, and the volatility control's
+               readout. Not among them:
+               - the factorial's d 32 level, where MEMORY's effect lives;
+               - N8's sweep cells;
+               - LD's anomaly cells.
+               There m_u and F are unmeasured, so E1's share is NOT MEASURABLE by construction unless an A.6 flip
+               occurs. PR-3.3 does not say what its first branch does with an unmeasured m_u.
+          (ii) "F ... for the signal structure the cause would hide" leaves the structure (i.i.d., in-span,
+               non-linear, O3, representation) to be chosen after the floors are seen. E4's F_h has the same gap:
+               which configuration, structure and dataset.
+EVIDENCE  PLAN:727 (T1.2's configurations and structures), PLAN:53; PREREG:184, 203-205
+FIX       FIXES PF-15: E4's F_h.
+          FIXES PF-15b: the structure for each cause; the unmeasured case; L5 adds the d 32 configurations.
+
+PF-16  MAJOR
+LOCATION  PR-6.1 DEFECT (PREREG:325-326); PR-6.2 (328-335)
+DEFECT    (i)   PR-6.2's quantities are "the memory, the readout's inputs or the drive timing". A readout (J6)
+                difference changes predictions, not those, so a readout DEFECT grades LOW at most, and E1's presence
+                ("DEFECT graded HIGH") cannot see it. An example is the GCV path's non-abstention: STUDY C.3 measures
+                -3.9e13 where the docstring promises abstention. PLAN's E1 row covers "a paper clause or Juniper item
+                (J1 to J11)".
+          (ii)  A change in (FAITHFUL, ADEQUATE] outside the study's points but inside the documented range fits
+                neither MEDIUM nor LOW.
+          (iii) DEFECT includes "other than ... the paper's mathematics states for the configuration it claims",
+                which overlaps UNDOCUMENTED-DEVIATION. O3 (a documented ZOH convention against the paper's equation
+                (4) drive) can then be read either way, and PR-7.5 credits ALIGNMENT to E1 or E3 by exactly that
+                grade.
+EVIDENCE  STUDY:364-367; PLAN:59, 151 (O3), 393-400 (J items)
+FIX       FIXES PF-16, PF-16b, PF-16c.
+
+PF-17  MAJOR
+LOCATION  PR-5.2 (PREREG:284-291); PR-5.4 (294-302); PR-2.4 (188); PR-2.1 (148-149)
+DEFECT    (i)   SUPPORTED ("unpredictable") needs two eligible effects, not necessarily independent; REFUTED needs two
+                independent ones. The asymmetry favours "returns are unpredictable", the bias PLAN's Risks table
+                assigns this file to guard.
+          (ii)  PR-5.2 screens only "a source reporting return or volatility skill", so the nulls SUPPORTED rests on
+                are unscreened. PLAN's E5 row requires sources "that pass RQ9's screen".
+          (iii) "No source meeting the REFUTED condition" is ill-formed: the condition needs two sources.
+          (iv)  SESOI_U1 needs m_h "pooled over the dataset's tickers"; E5 has no dataset.
+          (v)   PR-2.4 says "E5's presence uses both", but PR-5.4 says "The verdict does not depend on PES".
+          (vi)  S5's "not required of a statistical claim" leaves NOT APPLICABLE uncounted.
+EVIDENCE  PLAN:63, 802
+FIX       FIXES PF-17, PF-17b to PF-17e; PF-8d (E5's m_h).
+
+PF-18  MAJOR
+LOCATION  PR-0.6 (PREREG:45-46); PR-0.2 (30-33); Part 9 (409-416)
+DEFECT    "Where this file and the plan differ, this file governs" makes every unflagged difference binding, and
+          several are unflagged: PF-3 (22), PF-6 (REFUTED), PF-7 (the missing branch), PF-19 (crediting), PF-30
+          (kinds).
+          Part 9, introduced as what L5's file "must fix", omits items PLAN Part 10 requires of it:
+          - each comparison's minimum detectable difference;
+          - configurations fixed in advance or chosen on a named validation split;
+          - the joint analysis of overlapping datasets;
+          - the Newey-West calibration;
+          - the duplication rule;
+          - the report-every-run commitment.
+          Under PR-0.6, the shorter list reads as dropping them.
+EVIDENCE  PLAN:707-720; PREREG:30-33, 45-46, 409-416
+FIX       FIXES PF-18 and PF-18c: Part 9 adds to PLAN Part 10's list and never replaces it.
+          FIXES PF-18b: precedence only where the new PR-0.7 lists the difference, with the departures this review
+          judged deliberate.
+
+PF-19  MAJOR
+LOCATION  PR-3.1 (PREREG:199-200); PR-6.6 (368-369)
+DEFECT    PLAN: "Where two or more corrections act on the same cells, a share is the cause's main effect in Part
+          11's factorial, not its effect corrected alone from the study's baseline". PREREG departs in two places:
+          - PR-3.1 uses "the paired change from the study's cells to the corrected cells" outside the factorial;
+          - PR-6.6 feeds N8's single-correction recomputations to E1's share.
+          N8's d 24 and d 32 raw-input cells also carry LD's data corrections, and PR-7.2's factorial does not hold
+          them. "The corrected cells" also leaves open whether one correction or all are applied.
+EVIDENCE  PLAN:53, 779
+FIX       FIXES PF-19.
+
+PF-20  MINOR
+LOCATION  Part 2 introduction (PREREG:142-144)
+DEFECT    PLAN uses "the plausible effect size" as SESOI: "the plausible effect size (the SESOI below)" in its 1.2,
+          and in the E3, E4 and E6 rows. PREREG names its literature value PES, "plausible effect size". PR-2.4
+          settles shares and E4, but E3's and E6's rows are read in PLAN's words, and either reading is open.
+EVIDENCE  PLAN:53, 61-64, 67
+FIX       FIXES PF-20; PR-0.7 (3) in PF-18b.
+
+PF-21  MINOR
+LOCATION  PR-4.4 (PREREG:261-263); PR-6.5 (355-357)
+DEFECT    PR-3.1's date-block bootstrap needs the per-date losses of both the as-run and the corrected cells. The
+          study stored none, and neither LD's runs nor N8's are required to keep them; PR-7.3 requires it only of the
+          factorial.
+EVIDENCE  PLAN:605; HARNESS:742-768 (the rows are held in memory)
+FIX       FIXES PF-21, PF-21b.
+
+PF-22  MINOR
+LOCATION  PR-8.2 (PREREG:400-403)
+DEFECT    PR-8.2 attributes util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py and
+          reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json to "the plan's Part 4.3".
+          - PLAN names neither: grep of PLAN and HANDOFF for "pinned_env", "pins_manifest" and "infra/" finds nothing.
+          - PLAN Part 4.3 describes the mechanism: a pinned 0.6.0 copy under tmp/reeval/pins/ first on sys.path, and
+            sha256 checks of the model files, of the 0.8.1 wheel's _folds.py, routers/crossval.py and _readout.py,
+            and of the harness.
+          - The helper is being written concurrently and is outside this review, so binding scripts to it binds them
+            to unreviewed behaviour unless the checks are stated here.
+          - Q7's phases (Phase A on JuniperCascor1; Phase C's move after parity) are absent.
+EVIDENCE  PLAN:241-250, 283-299; HANDOFF:121-132, 153-156
+FIX       FIXES PF-22.
+
+PF-23  MINOR
+LOCATION  PR-8.3 (PREREG:404-405)
+DEFECT    "No line reads another line's results before this file is pushed" admits a line reading its own results.
+          PR-0.3 and PLAN forbid reading any LD, L0 or L1 result.
+EVIDENCE  PREREG:37; PLAN:210
+FIX       FIXES PF-23.
+
+PF-24  MINOR
+LOCATION  PR-4.2 LD4 (PREREG:244-247); LD5 (248-249)
+DEFECT    PR-4.2 says "every threshold is fixed here", but four are not:
+          - "Ex-dividend rows" is undefined, and circular with LD3's 1e-4 test.
+          - 5e-6 is underived. It sits just above PLAN's one known non-dividend difference (NVDA 2015-06-17,
+            1.0e-6): the kind of data-derived tolerance PLAN forbids for L0.
+          - The OHLC inequalities have no tolerance, though the cache stores rounded split-adjusted prices. A failure
+            EXCLUDES the dataset (PR-4.3), which would cascade into the pooled design.
+          - LD5's "recorded exchange closure" names no calendar, and JuniperCascor1 has neither pandas nor a calendar
+            package.
+EVIDENCE  PLAN:409-410, 469, 282
+FIX       FIXES PF-24, PF-24b.
+
+PF-25  MINOR
+LOCATION  PR-4.7 (PREREG:271-275); PR-7.2 (381)
+DEFECT    "(no blow-up, by the study's definition)": STUDY gives no numeric definition; "a fold r2 below -1" is
+          PLAN's N8 row. The |z| criterion is undefined when the correction drops `total_shares`. The anomaly cell's
+          d (16) is unstated.
+EVIDENCE  STUDY:341-369; PLAN:421
+FIX       FIXES PF-25, PF-25b.
+
+PF-26  MINOR
+LOCATION  PR-6.5 (PREREG:359-367)
+DEFECT    (i)   The fold-rank comparison for blow-up cells has no change criterion.
+          (ii)  (b)'s sign rule covers only consecutive d involving 24 or 32, although N4's per-column grades may add
+                other d to N8 (PLAN's N8 row).
+          (iii) The F.2 quotes read as exhaustive, but F.2 states another d 32 count: "At d 32 AAPL drops to -0.0108
+                (2 of 4 datasets > 0)".
+EVIDENCE  PLAN:421; STUDY:619-620
+FIX       FIXES PF-26, PF-26b, PF-26c.
+
+PF-27  MINOR
+LOCATION  PREREG:30, 40, 42, 113, 182, 195, 219
+DEFECT    This file's §1.2 (grid), Part 9 (L5's list) and Part 10 (log) share their numbers with PLAN's Part 1.2
+          (the explanations), Part 9 (L4) and Part 10 (L5). The unqualified "Part 1.2" at lines 113, 182, 195 and 219
+          means PLAN's; the "Part 9" and "Part 10" at lines 30, 40 and 42 mean this file's.
+FIX       FIXES PF-27, PF-27b, PF-27c, PF-27d; PF-18 for Part 9.
+
+PF-28  MINOR
+LOCATION  PR-1.2e (PREREG:78); PR-1.3 U1 metric (90)
+DEFECT    "Embargoed by h sessions" can be read as replacing the harness's default one-look-back embargo where h is
+          below the look-back. The U1 rule's non-overlapping h-blocks have no stated offset; there are h phases, with
+          different results.
+EVIDENCE  STUDY:51-55 (A.2)
+FIX       FIXES PF-28, PF-28b.
+
+PF-29  MINOR
+LOCATION  §1.4 (PREREG:134-136)
+DEFECT    "C4 read once": the study already read C4 once (G.4), and four of its twelve partitions lie inside C3's
+          pool (A.4). Any use here is a second reading.
+EVIDENCE  STUDY:88, 97-99, 717-737
+FIX       FIXES PF-29.
+
+PF-30  MINOR
+LOCATION  PR-2.2 (PREREG:160-173); PR-2.3 (174-181)
+DEFECT    - No rule assigns a source's effect to a kind k.
+          - PLAN asks for one value per kind, "cross-sectional and market-wide", on the pooled design; "own-ticker
+            time series" is added unflagged.
+          - Class 3 has no horizon tolerance, yet PR-2.3 admits effects only "within its class's tolerance".
+          - The Sharpe/utility mapping needs the baseline S, and a utility increment needs the risk aversion, before
+            the identity applies.
+EVIDENCE  PLAN:67, 749
+FIX       FIXES PF-30, PF-30b, PF-30c; PR-0.7 (5) in PF-18b.
+
+PF-31  MINOR
+LOCATION  PR-3.4 (PREREG:215-216)
+DEFECT    "U5's verdict is the stricter of U1's and U2's" is undefined over four values. With SESOI_U5 = min, the
+          verdict can be computed directly.
+FIX       FIXES PF-31.
+
+PF-32  MINOR
+LOCATION  PR-5.1 (PREREG:280-283)
+DEFECT    "Other asset classes are catalogued for RQ5 and RQ7 only" shuts out non-equity financial series from RQ3
+          ("financial time series"), RQ6 and RQ8. No book is admissible, though L2, which shares L1's corpus, grades
+          "textbook consensus".
+EVIDENCE  PLAN:502-519, 596-598
+FIX       FIXES PF-32, PF-32b.
+
+PF-33  NIT
+LOCATION  PR-7.2 (378); PR-2.4 (184-186); PR-3.6 (220-222)
+DEFECT    The carried rows are cited without STUDY's G.1, and without saying that (b) is (a). E4's and E6's presence
+          use "present/absent" where PLAN's rows and PR-4.5, PR-5.4 and PR-6.4 use SUPPORTED/REFUTED.
+FIX       FIXES PF-33 (G.1). For the labels, use SUPPORTED, REFUTED and INCONCLUSIVE in PR-2.4 and PR-3.6 (no FIXES
+          entry).
+
+PF-34  NIT
+LOCATION  PR-1.2a (PREREG:66-68)
+DEFECT    "About 1,080 eval dates ... about 17 blocks": the pools hold 1,265 to 1,295 dates, so five of six blocks
+          are 1,054 to 1,079. With blocks starting inside each fold's eval block of about 211 to 216 dates, h 63
+          gives about 15.
+EVIDENCE  STUDY:51-55, 130
+FIX       Inside FIXES PF-3d.
+
+=====================================================================================================================
+PART C -- REFUTATION ATTEMPTS THAT FAILED (checked and found right)
+=====================================================================================================================
+- The SESOI_U2 identity and its values are exact: DeltaS2 = R2 (1 + S^2) / (1 - R2) solved for R2 gives
+  0.00044, 0.0022, 0.0089 and 0.025.
+- PR-2.3's mappings are right: rank IC (rho = 2 sin(pi rho_s / 6)) and hit rate (rho = sin(pi (p - 1/2))).
+- The study details PREREG cites check out:
+  - A.6 and the carried rows' configurations (G.1);
+  - the 302 configurations;
+  - I.1's 0.006 to 0.025;
+  - the lag 7 on the pools;
+  - C.3 mechanism 3 (|z| 823, so 82.3) and mechanism 2 (|z| up to 86);
+  - F.1's -2.20 and -2.56;
+  - F.2's two quotes, verbatim.
+- The harness offers `logrel`, `ret_range`, `current`, r2_os_vs_trainmean and per-row predictions, so PR-7.1 and
+  PR-7.3 can run.
+- The archive holds SEC share files, so LD2's "later filing" and LD6's point-in-time recomputation can be computed.
+- PR-0.3's hash lives outside the file, so the hash is not self-referential.
+- The use-case names and their order match Q6 verbatim.
+
+RULE SLIPS: none.
+- No bytecode written: -B and PYTHONDONTWRITEBYTECODE=1 on every run.
+- No git write; no stack, suite or reaper.
+- Nothing written outside lane-PF/.
+- tmp/reeval/ not touched.

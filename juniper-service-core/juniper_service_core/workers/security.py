@@ -199,8 +199,8 @@ class AnomalyDetector:
     configures them at construction.
 
     ``duplicate_window`` of 1 or 2 raises :class:`ValueError`: the duplicate-score check needs three
-    scores in its window, so such a window could never flag. A window of 0 keeps every result the worker
-    has sent, and one of 3 or more keeps that many.
+    scores in its window, so such a window could never flag. A window of 0 keeps every result recorded for the
+    worker, and one of 3 or more keeps the last that many.
     """
 
     def __init__(

@@ -1,0 +1,53 @@
+Phase-1 pre-registration, review round 1 -- orchestrator decisions for the v0.2 editor (2026-12-03)
+
+Lanes: PS (statistics) 35 findings / 56 fixes; PF (fidelity, completeness) 34 / 67; PT (facts, arithmetic) 17 / 23.
+7 BLOCKERs: PF-1, PS-1 to PS-6. Every lane's verdict: yes-with-fixes.
+
+D1. Every finding is accepted unless it conflicts with another lane's fix or with a decision below. A conflict is
+    resolved by these decisions; any conflict they do not cover is resolved by D9 and listed in the record.
+
+D2. U1's SESOI: adopt PS-1. Under the file's own bivariate-normal model the sign rule earns exactly rho m_h (orchestrator
+    re-derived: E[sign(f) y] = rho sigma_y sqrt(2/pi) = rho m_h), and a rule whose signs are independent changes
+    position with probability 1/2 per block, so expected cost per block is c/2 and SESOI_U1,h = (c / (2 m_h))^2.
+    State that a persistent forecast changes position less often, so the true break-even is lower still, and that a
+    larger SESOI biases verdicts toward "absent" (REFUTED easier, E4 harder), which is why the expected-turnover value of
+    an independent sign process is used rather than one change per block (PT-1 and PF-8's (c/m_h)^2 is superseded).
+    Recompute the illustrative table, the U1/U2 crossing sentence and the oracle-range sentence (PT-1, PF-8, PS-1 all
+    touch them).
+
+D3. LD1 and market_cap (PT-5, PF-2, PS-6): take the most rigorous fix. It must classify every known split step of the
+    plan's Part 3.3 as a defect -- total_shares AND market_cap: AAPL x3.976 / x3.754 (2020-10-30), NEE x4.002 / x3.963,
+    NVDA x4.013 / x4.219 and x9.972 / x9.762, AMZN x20.026 / x22.101, GOOGL x19.852 / x21.372 -- without ruling ordinary
+    price moves defects (e.g. test market_cap's row-to-row factor divided by that row's close ratio, which equals the
+    implied share-count factor, or rule market_cap with the total_shares column it is computed from, generator line
+    922). Keep distributions (HON, MRK) out.
+
+D4. The share rule (PS-2, PF-5): contrasts on return targets use theta+ = max(theta, 0), so a correction that only
+    removes variance below the train mean is never SUPPORTED (the study's C.1: -0.09 to -0.0036 was variance removal,
+    not skill). Make the volatility analogue consistent (D7).
+
+D5. The factorial (PS-4, PT-12): the anomaly cells are excluded from the main-effect means and reported beside them
+    (PR-4.7). State exactly how a cell with a fold r2 below -1 enters (theta+ maps a blow-up to 0; if a lane proposed a
+    rank or cap rule as well, keep the one that is consistent with theta+ and say why).
+
+D6. PF-1: this file ratifies, as written and listed, the decision rules of the plan's Part 10 that L5's own file must
+    not change (and the E4/E5 joint "not separable" rule of Part 1.2), so that no rule bearing on Phase-1 evidence can
+    move after LD, L0 or L1 results are read. Use PF's PR-3.8 (or its equivalent) and PR-0.7 (the list of deliberate
+    departures from the plan).
+
+D7. U3's share verdicts (PS-5): make them computable in one set of units -- statistic, margin source and floor -- or,
+    where only L5's design can supply the calibration (an injected volatility signal), state that U3 share verdicts
+    are NOT MEASURABLE until L5's pre-registration defines that calibration within this file's rule, and say which rule
+    it must follow. No ambiguity may remain.
+
+D8. PT-4 (the pooled design's "confirmation partition"): define it consistently with the plan's Part 10 pooled design
+    (for example its members' held-out test partitions, read once), or drop the clause; prefer defining it.
+
+D9. Where a lane leaves "a design call for the orchestrator", or two fixes conflict and D2 to D8 do not decide, apply the
+    choice that does not bias verdicts toward "absent" or REFUTED and that keeps every rule computable from evidence
+    the lines will actually have; record it in the record as an orchestrator decision (O-n), for the second-look round.
+
+D10. Mechanics: PR numbers stay stable (new rules take new numbers at the end of their Part); the Version line becomes
+    "v0.2 -- DRAFT after review round 1; a second look at the rewritten rules precedes v1.0"; the Part 10 deviation log
+    stays empty (the file is not yet pushed); the record names every finding with its verdict (APPLIED, MERGED into X,
+    SUPERSEDED by X, REJECTED with reason) and the section of v0.2 that changed.

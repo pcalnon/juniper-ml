@@ -235,7 +235,7 @@ cell ids (below), so its tables differ in every `cell_id`; it also runs C3 at na
 measured). `run_suite` hashes the suite's
 `base_config` string (the relative reference as written, not the resolved path) into each cell id, so round 1's move of the base configs changed every id.
 `service/cell_id_mapping_base_move.json` maps the archived runs' ids to today's (69 ids). The overrides are unchanged;
-the materialised configs differ only in `experiment.name`, which embeds the cell id.
+the materialized configs differ only in `experiment.name`, which embeds the cell id.
 
 ### 8. Probes (note C.3, E.1; all BYTE)
 
@@ -284,7 +284,7 @@ bit-exactness on another CPU was not tested.
 - the C1 rerun, 12 of 12 at native threads.
 
 A run-root suite's manifests carry `cell_id: null`. The harness then names a run by the cell directory of its
-materialised config (round 2), so `--cells` selects run-root cells. `parity_l1_blas2.jsonl` and
+materialized config (round 2), so `--cells` selects run-root cells. `parity_l1_blas2.jsonl` and
 `validation/parity_confirmation_service_threads.jsonl` predate that fix: their records say `juniper-experiments`, and
 each record's `run` maps to its cell through the suite's `registry.jsonl`.
 

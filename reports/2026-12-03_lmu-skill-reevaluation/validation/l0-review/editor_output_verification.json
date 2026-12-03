@@ -1,0 +1,97 @@
+{
+ "what": "The L0 result review's output check: L0-N's outputs against checks_summary.md, the regenerated files against ledger.json's provenance, the annotation renders against annotations.json.",
+ "checked_utc": "2026-12-03T20:23:48Z",
+ "l0n_outputs_listed_in_checks_summary": {
+  "n": 10,
+  "all_match": true,
+  "files": {
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n1_matrices.json": {
+    "listed": "5223dc80777a50462fd7fa9d272b4c22291cc4bded724c611f9e4c9447056eea",
+    "now": "5223dc80777a50462fd7fa9d272b4c22291cc4bded724c611f9e4c9447056eea",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n2_transfer_function.json": {
+    "listed": "c63e33de26b13292d750f59b540664347af0f454f76ee27c0ebb1c6bcba6f683",
+    "now": "c63e33de26b13292d750f59b540664347af0f454f76ee27c0ebb1c6bcba6f683",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n3_step_matrices.json": {
+    "listed": "640bde58507d54f34aa6a71a2e004d3c2850c95b4a26c48742a2fbe5bf1fcde9",
+    "now": "640bde58507d54f34aa6a71a2e004d3c2850c95b4a26c48742a2fbe5bf1fcde9",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n3_contraction.json": {
+    "listed": "1595cedf695934b406ff3859b819a2e34544885c55b6877f587ed74e6403f00a",
+    "now": "1595cedf695934b406ff3859b819a2e34544885c55b6877f587ed74e6403f00a",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n4_rollout.json": {
+    "listed": "dec0a2666f74ff813a42eb8bceb1c7fc191afa4a295abf1550247bae1efd6c1a",
+    "now": "dec0a2666f74ff813a42eb8bceb1c7fc191afa4a295abf1550247bae1efd6c1a",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n5_drive_timing.json": {
+    "listed": "1d9a6ac3664e7dc5eb89e6fd2b4b66bb2815995e1e1c779157a211ebbe14d3ac",
+    "now": "1d9a6ac3664e7dc5eb89e6fd2b4b66bb2815995e1e1c779157a211ebbe14d3ac",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n6_delay_reconstruction.json": {
+    "listed": "1af36b8c91908762af90baa2eedc1a11fac611d2ef00090dc00b6130318a1a9d",
+    "now": "1af36b8c91908762af90baa2eedc1a11fac611d2ef00090dc00b6130318a1a9d",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n7_operating_points.json": {
+    "listed": "a1c9775396787747184aed6d1ac3e5b7091896e3975511e25d7c90bde6de16b6",
+    "now": "a1c9775396787747184aed6d1ac3e5b7091896e3975511e25d7c90bde6de16b6",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/cell_grades.json": {
+    "listed": "1317b7fc8eff209c341dd409f3a5d410c54b7f5c79c4f351f86f0d1f4d54f4c4",
+    "now": "1317b7fc8eff209c341dd409f3a5d410c54b7f5c79c4f351f86f0d1f4d54f4c4",
+    "ok": true
+   },
+   "reports/2026-12-03_lmu-skill-reevaluation/l0/n8_recompute.json": {
+    "listed": "23f523a554b7888c0022fd1e395278bffe5f289a11cd0f475abeacb91586a40f",
+    "now": "23f523a554b7888c0022fd1e395278bffe5f289a11cd0f475abeacb91586a40f",
+    "ok": true
+   }
+  }
+ },
+ "ledger_provenance": {
+  "ledger.json's script sha256 = the script now": true,
+  "ledger.json's checks_summary.md sha256 = the file now": true,
+  "ledger.json's L0-N output hashes = the files now": true,
+  "ledger.json's outputs (ledger.md, disposition.md, fragment) = the files now": true
+ },
+ "annotation_renders": {
+  "png_files": 37,
+  "with_sha256_in_annotations_json": 37,
+  "all_match": true,
+  "latest_png_mtime_utc": "2026-12-03T18:09:26Z"
+ },
+ "regenerated_sha256": {
+  "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py": "e0c958fc5554a08be3451dec41c4abcd4ac5a27db5df13cf9658f1e6458b8be7",
+  "reports/2026-12-03_lmu-skill-reevaluation/l0/ledger.md": "c46031383003f5c8196adc641676eb070921a3797de0a067cb99aed0d2e34124",
+  "reports/2026-12-03_lmu-skill-reevaluation/l0/ledger.json": "15da8ce6f4f8f62deab67362be2c84c122af29cc4fe33afacb1069813bb46170",
+  "reports/2026-12-03_lmu-skill-reevaluation/l0/annotations/disposition.md": "a16b2ca8ae4c45db2c6d6b4d3b156db4d13da5f8212a6701667f1f630b30c04d",
+  "reports/2026-12-03_lmu-skill-reevaluation/l0/checks_summary.md": "e1ccfdccb821d7578a24dcd612ff4a4d4fda3fd5a34a990e546b41792523092d"
+ },
+ "at_the_check": {
+  "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md": "8a092c387d7c3ff7035af57bc5e3d3ab8a6ca5a3ef37d0939a584589e23927a6",
+  "tmp/reeval/l0p/ISSUES_TO_FILE.md": "122cd329e4d65cdadc6481f61a750eef365e589e1f4bd51a7eadaa3c72bd8c40"
+ },
+ "archive": {
+  "editor_apply_log.txt": "4c463ac26cc658070d7ac418544a7bfafb77ec718aff4976d357c9ac6d7af133",
+  "editor_fixes.json": "406358008665f565c73a13ab701615e0b99f63e276db07dfeb0f5167f39d644a",
+  "lane-A_findings.txt": "79bc669190ad07bb1b8417a8404e65eb47ab2ce304a96a580bad6f3f89286c9e",
+  "lane-A_fixes.json": "f126b56e8d7e1e160f0955e2e86f5a31c7c55bb9dd776c9e6c5ad841e69c636a",
+  "lane-L_FREEZE.txt": "8a086aabe98a9c8db60e113b17c202ecea6ed0f5d16ac6f110c80a553cb786f1",
+  "lane-L_findings.txt": "79c412c47161e297ea2378600b45fd5ddbb46197711204041e40fa4c09ca9dc4",
+  "lane-L_fixes.json": "15cdeeb09e941c4b09bebf1bf810860e616ef26983aa43cccdb0cb78a3b80b4f",
+  "lane-L_l0r_lane_l_gcv.json": "470697ab231e99b41e296109b6fcf7f04860f82baacf72992c2fb504a7e041fe",
+  "lane-L_l0r_lane_l_gcv_summary.json": "bd71726724ec178a524e6c0fa0f28274ff0cbd61b38c46db596bdd27674fb8b1",
+  "lane-L_ledger_lane_L.md": "3808fa4e4980ed86a18d6b554bbc5307994f3b2dc9759c9d9f20ea9b372257cb",
+  "lane-R_findings.txt": "b76b0909c495026f4c42cc1bdae824bf0474a1345d5dfa19194139b67d83e876",
+  "lane-R_fixes.json": "83b227b2659ea87576fd514dad42c427d14d1681e20cdbc5a54cacaa065c1e1a"
+ }
+}

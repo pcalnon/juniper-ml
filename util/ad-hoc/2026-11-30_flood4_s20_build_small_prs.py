@@ -43,7 +43,7 @@ once, or the script stops before writing anything. Prints the version it stamped
 
 Usage
 -----
-    python3 util/ad-hoc/2026-11-30_flood4_s19_build_small_prs.py --pr window --base DIR --code DIR --out DIR [--date YYYY-MM-DD]
+    python3 util/ad-hoc/2026-11-30_flood4_s20_build_small_prs.py --pr window --base DIR --code DIR --out DIR [--date YYYY-MM-DD]
 """
 
 from __future__ import annotations
@@ -140,8 +140,12 @@ def build_macos(base: Path, date: str) -> tuple[dict[str, str], str]:
     ci = (base / ci_rel).read_text(encoding="utf-8")
     out[ci_rel] = replace_once(ci, "\n        host_state_probe host_state_check\n", "\n        host_state_probe host_state_check host_state_gate_boundaries\n", ci_rel)
     ch = (base / "CHANGELOG.md").read_text(encoding="utf-8")
-    ch = insert_before(ch, "\n## [0.11.5] - 2026-11-13\n", "\n- **ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too** (ruling 52 in section 8 of\n  " + REC + ", \"Add the suite to macOS\"). The\n  suite pins `util/host_state_check.py`'s two exact bounds (G-TOOLS kubectl at exactly `max_minor_skew`, G-NET at\n  exactly `min_mbps`), and that script's own suite already ran on macOS; this one ran only in the Linux regression step.\n  The flood-4 tests carrier that landed it (juniper-ml#2517, carrying draft #2459) asked in its manifest whether a\n  follow-up should add it here (`open_questions[4]` of `reports/2026-11-08_flood4-disposition/manifest_juniper-ml_tests.json`),\n  and no ruling answered until this one. `tests/test_ci_host_tooling_macos.py`'s `SUITES` gains it, so the gate still compares the two lists:\n  with only one of them changed, it fails. `docs/REFERENCE.md` (" + new + ") says so.\n", "CHANGELOG.md")
-    out["CHANGELOG.md"] = ch
+    unreleased, sep, released = ch.partition("\n## [0.11.5] - 2026-11-13\n")
+    if not sep:
+        raise SystemExit("CHANGELOG.md: the [0.11.5] heading was not found")
+    # The entry ends [Unreleased]'s ### Added, where juniper-ml#2581 put ruling 24's: before [Unreleased]'s ### Changed.
+    ch = insert_before(unreleased, "\n### Changed\n", "\n- **ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too** (ruling 52 in section 8 of\n  " + REC + ", \"Add the suite to macOS\"). The\n  suite pins `util/host_state_check.py`'s two exact bounds (G-TOOLS kubectl at exactly `max_minor_skew`, G-NET at\n  exactly `min_mbps`), and that script's own suite already ran on macOS; this one ran only in the Linux regression step.\n  The flood-4 tests carrier that landed it (juniper-ml#2517, carrying draft #2459) asked in its manifest whether a\n  follow-up should add it here (`open_questions[4]` of\n  `reports/2026-11-08_flood4-disposition/manifest_juniper-ml_tests.json`), and no ruling answered until this one.\n  `tests/test_ci_host_tooling_macos.py`'s `SUITES` gains it, so the gate still compares the two lists: with only one of\n  them changed, it fails. `docs/REFERENCE.md` (" + new + ") says so.\n", "CHANGELOG.md")
+    out["CHANGELOG.md"] = ch + sep + released
     return out, new
 
 

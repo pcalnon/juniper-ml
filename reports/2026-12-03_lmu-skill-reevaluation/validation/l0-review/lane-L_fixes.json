@@ -1,0 +1,188 @@
+[
+ {
+  "id": "L0R-L-1a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "units/lmu_varstep.py:240 | DEFECT | LOW | E1 | N2 |",
+  "new": "units/lmu_varstep.py:240 | FAITHFUL | n/a | - | N2 |"
+ },
+ {
+  "id": "L0R-L-1b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "- **P3** (DEFECT, LOW): the model's float `decode_weights(0.0)` is not exactly the theta' = 0 decoder from d 5 (numpy's\n  Legendre evaluation rounds), so N2 did not pass and the pre-stated rule gives DEFECT, LOW (no study prediction uses\n  the decoder). L0-N's post hoc reading (at most 2.3e-14 per weight, within PR-6.3's float tolerance), under which the\n  row would stay FAITHFUL, is reported and not used: flagged for the result review.",
+  "new": "- **P3** (FAITHFUL, by the result review): the model's float `decode_weights(0.0)` is not exactly (-1)^i from d 5\n  (numpy's Legendre evaluation rounds, by at most 2.3e-14 per weight), and the pre-stated rule, which demanded\n  exactness of the theta' = 0 float decoder while granting `decode_weights(1.0)` PR-6.3's float64 alternative, gave\n  DEFECT, LOW. PR-6.3's N2 admits that alternative for the whole check: applied per weight it passes (2.3e-14 against\n  1e-12), the paper's mathematics passes exactly, and the residue at the decoder's zero-valued orders (at most 2.6e-19\n  against an order-0 value of 1) is float64's floor. The rounding stays in item 5 as code hygiene, not a defect."
+ },
+ {
+  "id": "L0R-L-1c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "P3 is decided strictly by its rule, with L0-N's post hoc\n  reading reported and not used.",
+  "new": "P3 was decided strictly by its rule, with L0-N's post hoc\n  reading reported and not used; the result review rules it FAITHFUL under PR-6.3 (section 4)."
+ },
+ {
+  "id": "L0R-L-1d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "The same holds for P3, a DEFECT\n  graded LOW on a P row. Flagged for the result review; it would matter only if the review withdrew every ground of\n  SUPPORTED.",
+  "new": "(P3, a DEFECT graded LOW on a P row in\n  v0.2, would also have held it; the result review rules P3 FAITHFUL.) The result review (lane L) concurs with the\n  literal reading; it would matter only if every ground of SUPPORTED were withdrawn."
+ },
+ {
+  "id": "L0R-L-1e",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "Counts over P1 to J11: FAITHFUL 9, EXTENSION 5, DELIBERATE-OMISSION 4, UNDOCUMENTED-DEVIATION 2, DEFECT 3, DOC-DEFECT 2.",
+  "new": "Counts over P1 to J11: FAITHFUL 10, EXTENSION 5, DELIBERATE-OMISSION 4, UNDOCUMENTED-DEVIATION 2, DEFECT 3, DOC-DEFECT 1."
+ },
+ {
+  "id": "L0R-L-1f",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "3. **LOW**: P3 (a 2.3e-14 rounding in a decoder no prediction uses), J10 (no interior zero gap in the study's data).\n4. **NONE** (documentation): J7 (J7c), J11 (J11b, J11d, J11e), X1 to X4.",
+  "new": "3. **LOW**: J7 (J7c: the declared `time_unit`, metadata only), J10 (no interior zero gap in the study's data).\n4. **NONE** (documentation): J11 (J11b, J11d, J11e, J11f, J11g), X1 to X4."
+ },
+ {
+  "id": "L0R-L-1g",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "Every DEFECT has an issue: J2 (#248, item 1), J6 (#246 and #245, items 3 and 2), P3 (item 5).",
+  "new": "Every DEFECT has an issue: J2 (#248, item 1), J6 (#246 and #245, items 3 and 2), J7 (item 6)."
+ },
+ {
+  "id": "L0R-L-1h",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "| J11b, J11c, J11d, J11e, P3 | no |",
+  "new": "| J11b, J11c, J11d, J11e, J11f, J11g, J6 (RFF docstrings), P3 (hygiene) | no |"
+ },
+ {
+  "id": "L0R-L-2a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "juniper_recurrence/_readout.py:112 | DOC-DEFECT | NONE | - | N7 |",
+  "new": "juniper_recurrence/_readout.py:112 | DEFECT | LOW | - | N7 |"
+ },
+ {
+  "id": "L0R-L-2b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "- **J7, J11, X1 to X4** (DOC-DEFECT, NONE): the declared `time_unit` \"steps\" (J7c); \"Abar is a contraction\" (J11b,\n  X2); the read-in \"is trained\" (J11d, X3); five stale note paths (J11e); the design record's \"O(d/sqrt(m))\n  delay-approximation error bound\" (X1); the prior audit's \"exactly correct\" (X4). J11a, \"the HiPPO-LegT operator (Gu\n  et al. 2020)\", is true of the paper it cites.",
+  "new": "- **J7** (DEFECT, LOW, by the result review): every app-built model declares `time_unit` \"steps\" (J7c) while `dt` and\n  theta are calendar days. The value is emitted by code (`describe_topology()`'s meta, the serializer's meta) because\n  the app never passes the unit, against the model's docstring (`model.py` line 87) and the design record (section\n  6.1), so PR-6.1's DOC-DEFECT condition (the code is not wrong) fails. Metadata only: nothing the memory, readout or\n  drive uses changes.\n- **J11, X1 to X4** (DOC-DEFECT, NONE): \"Abar is a contraction\" (J11b, X2); the read-in \"is trained\" (J11d, X3);\n  five stale note paths (J11e); \"the only change\" from standard LMUs is the per-step gap (J11f: the drive's pairing\n  differs too, P4); `rollout_batch` \"evolves exactly as rollout would\" (J11g: not at an interior zero gap, and not\n  beyond rounding at large d, N4); the design record's \"O(d/sqrt(m)) delay-approximation error bound\" (X1); the\n  prior audit's \"exactly correct\" (X4). J11a, \"the HiPPO-LegT operator (Gu et al. 2020)\", is true of the paper it\n  cites."
+ },
+ {
+  "id": "L0R-L-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "- **P4** (UNDOCUMENTED-DEVIATION, HIGH, to E3): the model's step k adds u[k-1] (`units/lmu_varstep.py` lines 161 and\n  232), where equation (4), and K0's cell (`lmu/lmu.py` lines 193 to 202), add u_t; N5 measured it exactly (an impulse\n  at the readout step leaves the state 0; DC group delay theta + 0.5 steps against equation (4)'s theta - 0.5).",
+  "new": "- **P4** (UNDOCUMENTED-DEVIATION, HIGH, to E3): the model's step k adds u[k-1] (`units/lmu_varstep.py` lines 161 and\n  232), where equation (4), and K0's cell (`lmu/lmu.py` lines 193 to 202), add u_t; N5 measured it exactly (an impulse\n  at the readout step leaves the state 0; DC group delay theta + 0.5 steps against equation (4)'s theta - 0.5).\n  The docstring's and design record's \"the only change ... is to evaluate them at the actual per-step gap\"\n  (`units/lmu_varstep.py` lines 14 to 17; detailed design section 3.2) could be read as claiming equation (4)'s\n  update otherwise, which would make P4 a DEFECT and credit ALIGNMENT to E1 (PR-7.5); it concerns Abar and Bbar, and\n  the documentation states the u[k-1] convention as the code's own (lines 84 and 132 to 134), which PR-6.1's last\n  sentence makes decisive. That sentence is itself false (J11f)."
+ },
+ {
+  "id": "L0R-L-5a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "intercept-only fit. Its mechanism (J6c): a column constant up to rounding is standardised by its rounding noise\n  (`readouts.py` lines 128 and 131).",
+  "new": "intercept-only fit. Its mechanism (J6c): a column constant up to rounding is standardised by its rounding noise\n  (`readouts.py` lines 128 and 131). The app repeats the claim and makes GCV the linear readout's default\n  (`juniper_recurrence/settings.py` lines 208 to 213). The defect is generic: on study-shaped synthetic designs (15\n  channels, d 16, 189 and 1,000 training windows, a pure-noise target) all 12 linear GCV fits report `null_model` at\n  lambda 1e3 yet score train r2 0.063 to 0.207 and out-of-sample R2 -0.015 to -2.17, where an abstention scores\n  about 0; the RFF readout's null-model fits do abstain (train r2 at most 7e-4) (result review, lane L)."
+ },
+ {
+  "id": "L0R-L-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md",
+  "old": "  main effect (and ALIGNMENT's where credited), so a readout defect supports presence with no estimand for its share.\n  Flagged for the result review.",
+  "new": "  main effect (and ALIGNMENT's where credited), so a readout defect supports presence with no estimand for its share.\n  The result review (lane L) concurs with the operative reading, and adds\n  the consequence for S: E1's share, as PR-6.6 measures it, covers J2's correction (MEMORY) only, so a REFUTED share\n  cannot be read as covering J6; J6's share is NOT MEASURED unless a logged amendment adds the readout's correction\n  (the intercept-only fit when GCV prefers it) as a factor or arm."
+ },
+ {
+  "id": "L0R-L-1i",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "        \"design\": [],\n        \"verdict\": \"DEFECT\",",
+  "new": "        \"design\": [],\n        \"verdict\": \"FAITHFUL\","
+ },
+ {
+  "id": "L0R-L-1j",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "        \"grade\": \"LOW\",\n        \"grade_reasoning\": \"By the rule fixed before N2's result: a difference in what the code computes that enters no study cell's prediction (PR-6.2's LOW).\",",
+  "new": "        \"grade\": \"n/a\",\n        \"grade_reasoning\": \"FAITHFUL by the result review (lane L): PR-6.3's N2 admits its float64 alternative for the whole check, which the pre-stated rule granted decode_weights(1.0) but not decode_weights(0.0); per weight the model's decoder is within 2.3e-14 of the exact one (L0-N's post hoc reading), the paper's mathematics passes exactly, and the residue at the theta' = 0 decoder's zero-valued orders (at most 2.6e-19 against an order-0 value of 1) is float64's floor, not the code's.\","
+ },
+ {
+  "id": "L0R-L-1k",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "        \"routes\": \"E1 (PR-6.4: a DEFECT graded LOW; the HIGH DEFECTs J2 and J6 decide E1's presence)\",\n",
+  "new": ""
+ },
+ {
+  "id": "L0R-L-1l",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "is reported and not used; flagged for the result review.\"}],",
+  "new": "is reported and not used; flagged for the result review. Result review (lane L): FAITHFUL, by PR-6.3's float64 alternative read per weight (see the grade reasoning).\"}],"
+ },
+ {
+  "id": "L0R-L-2c",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "doc(RELNOTES, 69, \"data-driven `theta` default (median per-window elapsed time)\")],\n        \"verdict\": \"DOC-DEFECT\",",
+  "new": "doc(RELNOTES, 69, \"data-driven `theta` default (median per-window elapsed time)\")],\n        \"verdict\": \"DEFECT\","
+ },
+ {
+  "id": "L0R-L-2d",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "\"verdict\": \"DOC-DEFECT\", \"note\": \"model.py lines 87, 93, 275; _readout.py lines 112, 120, 136;",
+  "new": "\"verdict\": \"DEFECT\", \"note\": \"model.py lines 87, 93, 275; _readout.py lines 112, 120, 136;"
+ },
+ {
+  "id": "L0R-L-2e",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "        \"grade\": \"NONE\",\n        \"grade_reasoning\": \"J7c is documentation (declared metadata) only: PR-6.2's NONE. J7a and J7b are FAITHFUL.\",",
+  "new": "        \"grade\": \"LOW\",\n        \"grade_reasoning\": \"J7c is a DEFECT by the result review (lane L): the false declaration is emitted by code (describe_topology()'s meta, model.py line 275; the serializer's meta) because the app never passes the unit, against the model's docstring (model.py line 87) and the design record (detailed design section 6.1), so PR-6.1's DOC-DEFECT condition (the code is not wrong) fails. LOW: computed metadata, no number the memory, readout or drive uses changes (PR-6.2's LOW). J7a and J7b are FAITHFUL.\","
+ },
+ {
+  "id": "L0R-L-3b",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "an UNDOCUMENTED-DEVIATION, not a DEFECT (no document claims equation (4)'s timing).",
+  "new": "an UNDOCUMENTED-DEVIATION, not a DEFECT. The docstring's and design record's 'the only change ... is to evaluate them at the actual per-step gap' (lmu_varstep.py lines 14 to 17; detailed design section 3.2, line 275) could be read as claiming equation (4)'s update otherwise, which would make this a DEFECT and credit ALIGNMENT to E1 (PR-7.5); it concerns Abar and Bbar, and the documentation states the u[k-1] convention as the code's own (lines 84 and 132 to 134), which PR-6.1's last sentence makes decisive (result review, lane L). That sentence is itself false (J11f)."
+ },
+ {
+  "id": "L0R-L-7",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "J11c: the 'Practical range ~4..64' is tested by N3 and N4 (pending).",
+  "new": "J11c: the 'Practical range ~4..64' is false (N3 grades DEFECT from d 20, N4 from d 19): the code fails a gate inside its documented range, so the claim is counted in J2's DEFECT."
+ },
+ {
+  "id": "L0R-L-4a",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "the targets are listed in the issue draft).\",",
+  "new": "the targets are listed in the issue draft). J11f (result review, lane L): 'The only change needed for irregularly-sampled data is to evaluate them at the actual per-step gap' (lines 14 to 17; detailed design section 3.2, line 275) is false: the drive's pairing differs from equation (4)'s too (P4). J11g (result review, lane L): rollout_batch's 'Channel f of sequence i evolves exactly as rollout would' (lines 170 to 171) is false at an interior zero gap, which rollout refuses (line 158) and rollout_batch skips (lines 186 to 189), and beyond rounding at large d (N4: 7.6e-9 at d 16, 0.19 at d 32; row X4).\","
+ },
+ {
+  "id": "L0R-L-4b",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "            {\"id\": \"J11e\", \"item\": \"five note references by pre-2026-07-04 names\", \"verdict\": \"DOC-DEFECT\", \"note\": \"lmu_varstep.py lines 30, 31; model.py lines 9, 10; readouts.py line 6; _readout_mlp.py lines 8, 9\"},",
+  "new": "            {\"id\": \"J11e\", \"item\": \"five note references by pre-2026-07-04 names\", \"verdict\": \"DOC-DEFECT\", \"note\": \"lmu_varstep.py lines 30, 31; model.py lines 9, 10; readouts.py line 6; _readout_mlp.py lines 8, 9\"},\n            {\"id\": \"J11f\", \"item\": \"'The only change needed ... is to evaluate them at the actual per-step gap'\", \"verdict\": \"DOC-DEFECT\", \"note\": \"lmu_varstep.py lines 14 to 17; detailed design section 3.2 line 275; the drive pairing differs from equation (4) too (P4); result review, lane L\"},\n            {\"id\": \"J11g\", \"item\": \"rollout_batch: 'evolves exactly as rollout would'\", \"verdict\": \"DOC-DEFECT\", \"note\": \"lmu_varstep.py lines 170 to 171; false at an interior zero gap (rollout refuses it, line 158) and beyond rounding at large d (N4, row X4); result review, lane L\"},"
+ },
+ {
+  "id": "L0R-L-4c",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "pin(\"_readout_mlp.py\", 9, \"``notes/JUNIPER_DECISIONS_RATIFIED_2026-06-23.md``\")],",
+  "new": "pin(\"_readout_mlp.py\", 9, \"``notes/JUNIPER_DECISIONS_RATIFIED_2026-06-23.md``\"), pin(VARSTEP, 15, \"The only change needed for\"), pin(VARSTEP, 170, \"evolves exactly as :meth:`rollout`\")],"
+ },
+ {
+  "id": "L0R-L-4d",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "Documentation only (PR-6.2's NONE) for J11b, J11d and J11e;",
+  "new": "Documentation only (PR-6.2's NONE) for J11b, J11d, J11e, J11f and J11g;"
+ },
+ {
+  "id": "L0R-L-5b",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "pin(\"readouts.py\", 391, \"d_out = min(self.n_features_out, n)\"), pin(\"_readout_mlp.py\", 139, \"opt = torch.optim.Adam(net.parameters(), lr=self.lr, weight_decay=self.weight_decay)\")],",
+  "new": "pin(\"readouts.py\", 391, \"d_out = min(self.n_features_out, n)\"), pin(\"_readout_mlp.py\", 139, \"opt = torch.optim.Adam(net.parameters(), lr=self.lr, weight_decay=self.weight_decay)\"), app(\"settings.py\", 210, \"abstains instead (-0.195, lambda at the grid ceiling,\"), app(\"settings.py\", 213, 'default_ridge: float | Literal[\"gcv\"] = \"gcv\"')],"
+ },
+ {
+  "id": "L0R-L-5c",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l0p_ledger.py",
+  "old": "the result review should confirm that reading.",
+  "new": "the result review (lane L) confirms that reading. The app repeats the claim and makes GCV the linear readout's default (settings.py lines 208 to 213). The defect is generic, not confined to C.3's fold: on study-shaped synthetic designs (15 channels, d 16, 189 and 1,000 training windows, a pure-noise target) all 12 linear GCV fits report null_model true at lambda 1e3 yet score train r2 0.063 to 0.207 and out-of-sample R2 -0.015 to -2.17 against the train mean, where an abstention scores about 0, while the RFF readout's null-model fits do abstain (train r2 at most 7e-4) (result review, lane L: l0r_lane_l_gcv.py)."
+ },
+ {
+  "id": "L0R-L-5d",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "> on the same fold). Its mechanism there is the standardisation of a column constant up to rounding (#245).\n",
+  "new": "> on the same fold). Its mechanism there is the standardisation of a column constant up to rounding (#245).\n>\n> The claim is repeated in the app (`juniper_recurrence/settings.py` lines 208 to 212: GCV \"abstains instead (-0.195,\n> lambda at the grid ceiling, `null_model: true`)\"), which is why GCV is the linear readout's default (line 213). The\n> defect is not confined to that fold: on study-shaped synthetic designs (15 input channels, d 16, 189 and 1,000\n> training windows, a pure-noise target) all 12 linear GCV fits report `null_model` true at lambda 1e3, yet score\n> train r² 0.063 to 0.207 and out-of-sample R² -0.015 to -2.17 against the train mean, where an abstention scores\n> about 0; the RFF readout's null-model fits do abstain (train r² at most 7e-4).\n"
+ },
+ {
+  "id": "L0R-L-6a",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "**Title**: `lmu_varstep` and `model` docstrings: statements the code does not bear out",
+  "new": "**Title**: `lmu_varstep`, `model` and `readouts` docstrings: statements the code does not bear out"
+ },
+ {
+  "id": "L0R-L-6b",
+  "file": "tmp/reeval/l0p/ISSUES_TO_FILE.md",
+  "old": "> **Code, minor (graded LOW: no regressor prediction uses it)**\n>\n> 6. **`decode_weights(0.0)` is not exactly (-1)^i from d 5**",
+  "new": "> 6. **\"The only change needed for irregularly-sampled data is to evaluate them at the *actual* per-step gap\"**\n>    (`units/lmu_varstep.py` lines 14 to 17; the design record's section 3.2 says the same). The drive's pairing differs\n>    from the paper's equation (4) too: step k adds u[k-1] where equation (4) adds u_k (#247). Suggested: name both.\n> 7. **`rollout_batch`: \"Channel ``f`` of sequence ``i`` evolves exactly as :meth:`rollout` would\"** (lines 170 to\n>    171). Not at an interior zero gap, which `rollout` refuses (line 158) and `rollout_batch` treats as a no-op that\n>    drops the preceding observation (lines 186 to 189); and not beyond rounding at large d (7.6e-9 at d 16, 0.19 at\n>    d 32), since `rollout` takes `.real` of the step matrices at every step and `rollout_batch` once per output.\n>    Suggested: \"agrees with `rollout` for dt > 0, up to the eigen route's rounding (#248)\".\n> 8. **`readouts.py`: the RFF projection is \"data-independent ... fixed across folds\"** (lines 27 to 28 and 339).\n>    Its width min(256, n) (line 391) and its scale (the median heuristic, lines 319 to 332, which also draws from the\n>    same generator when n > 256) depend on the fold. \"Ridge is mandatory for this rung\" (line 343) is not enforced\n>    (ridge 0.0 reaches `lstsq`, line 405), and `gcv_at_edge_` / `null_model_` are initialised twice (lines 366 to\n>    369). No study cell ran the RFF readout without a penalty.\n>\n> **Code hygiene (not a defect: per weight within PR-6.3's float64 tolerance; no regressor prediction uses it)**\n>\n> 9. **`decode_weights(0.0)` is not exactly (-1)^i from d 5**"
+ }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "id": "L1C-3a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Priority 1 (RQ4, RQ9, RQ5, RQ6) and priority 3 (the\nidentities) are complete as far as the sources reachable raw allow;",
+  "new": "Priority 3 (the identities) is complete. Priority 1\n(RQ4, RQ9, RQ5, RQ6) is NOT: 17 of the 46 distinct records kept for full-text assessment were never sought (at least\nseven with an open raw route), Welch and Goyal's effects were not extracted, and the result review found eligible class-0\nsources outside the catalogue (Parts 1.2, 5, 6 and 8);"
+ },
+ {
+  "id": "L1C-12",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Semantic Scholar was not used (no key; its public pool was not needed).",
+  "new": "Semantic Scholar was not used (no key; its public pool was not needed).\nThree departures from `protocol.md` and the plan's Part 6, recorded by the result review: Semantic Scholar, which both\nname (the protocol: \"where it answers without a key\"; its public endpoint answers), and the plan's Hugging Face papers\nindex and NBER, SSRN and RePEc searches were not used for discovery; the title-level code E-PRIORITY (74 records) is not\nin `protocol.md` but only in the fetch script, last modified after the searches; and the protocol's \"full text for every\nkept hit that can be fetched raw\" was not kept (Part 1.2)."
+ },
+ {
+  "id": "L1C-13b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 14 PDFs; roots by identifier |",
+  "new": "| 14 PDFs; roots by identifier (count not recorded) |"
+ },
+ {
+  "id": "L1C-13",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| Records screened at title level | 318 (25 of them duplicates across queries) |",
+  "new": "| Records screened at title level | 318 (25 of them duplicates across queries, screened again rather than removed first, so about 20 of the exclusions below are repeat decisions) |"
+ },
+ {
+  "id": "L1C-3b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| Kept for full-text assessment | 49 |",
+  "new": "| Kept for full-text assessment | 49 (46 distinct); 17 of the 46 were never sought for retrieval (budget), so they were not assessed and not excluded on merit: han2021, becker2018, fieberg2022, tobek2019, babiak2026, daul2022, zou2022survey, bartram2021review, cz2022, jkl1994, tsiakas2008, cfc2022, ssm_survey2025, dss2022, lru2023, film2022, wang2023stock (`protocol.md` Part 4 asked for every kept hit that can be fetched raw; OpenAlex lists an open route for at least seven) |"
+ },
+ {
+  "id": "L1C-3c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "the uncited remainder of each forward set (268 Fischer and Krauss citers, 118 GKX citers, 90\nLMU citers); backward snowballing from every other root.",
+  "new": "the unscreened citers: each forward set was a keyword-filtered subset of the\ncitations (283 of Fischer and Krauss's 4,063 OpenAlex citers, 133 of GKX's 3,843, 47 plus 105 of the LMU paper's 322), so\nabout 4,048, 3,828 and 260 citers went unscreened, not 268, 118 and 90; forward snowballing from the parallel-LMU paper and\nfrom every finance root the plan names except GKX (Welch and Goyal's and Campbell and Thompson's citers hold the\nindex-level literature that PR-2.2's classes 2 and 3 need: Part 5); backward snowballing from every other root; and the\nplan's named roots Jegadeesh (1990) and Lehmann (1990), dropped at title level inside the Fischer and Krauss references\n(E-NOOOS and E-TOPIC; E-TOPIC does not fit a weekly-reversal study of individual stocks) and never fetched."
+ },
+ {
+  "id": "L1C-2b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "PR+R: the market-level out-of-sample null.",
+  "new": "PR+R: the market-level out-of-sample null. It was not screened, and its\nper-predictor monthly results (the working paper's Table 1 gives each predictor's and the prevailing mean's out-of-sample\nRMSE, hence the out-of-sample R2 exactly) were not extracted (budget), so it enters no PES cell although PR-5.1 admits\nindex effects."
+ },
+ {
+  "id": "L1C-6",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "and the source fails RQ9's screen (two UNCLEAR grades).",
+  "new": "and the source fails RQ9's screen (two UNCLEAR grades). One of them\n  is S3, for not mentioning delisting returns; gkx2020's fetched text does not mention them either and grades S3 PASS on\n  the same CRSP common-stock universe. Graded alike, StockGPT passes with one UNCLEAR, which changes no mapping."
+ },
+ {
+  "id": "L1C-10",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "PR-2.3 maps only R2 against the historical mean, so GKX's effects are catalogued, not mapped (Part 7, item 1).",
+  "new": "PR-2.3 maps only R2 against the historical mean, so GKX's effects are catalogued, not mapped (Part 7, item 1).\n  What GKX report converts to a bound, not a value: where the historical mean is the worse benchmark, R2 against it\n  exceeds R2 against zero by identity, while \"roughly three percentage points\" is approximate, full-sample and not given\n  for the top 1,000 (taken at face value it puts NN3 near 3.4% a month). The gap is the noise of per-stock historical\n  means, GKX's reason for benchmarking against zero; it depends on each history's length, so it would not carry over\n  unchanged to the study's per-ticker train means."
+ },
+ {
+  "id": "L1C-4a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "decayed to zero or below after costs by 2010-2015 in the two\n  class-0 papers;",
+  "new": "decayed to zero or below after costs by 2010-2015 in the two\n  class-0 papers, which share an author (Krauss), a design and a sample, so they are one author group's evidence under\n  PR-5.3, not a replication. Outside this catalogue (Part 6), Becker and Leschinski (2018) report daily sign\n  predictability on the 1996 DJIA stocks over 2004-2017 with alphas significant after transaction costs, and Avramov,\n  Cheng and Metzker (10.1287/mnsc.2022.4449) find machine-learning profits concentrated in difficult-to-arbitrage stocks,\n  attenuated once microcaps and distressed stocks are excluded;"
+ },
+ {
+  "id": "L1C-4b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "The two class-0 daily papers show the same pattern in time (Part 3, RQ4).",
+  "new": "The two class-0 daily papers, one author group, show the same pattern in time (Part 3, RQ4); an\n  independent pre-registered blinded test outside the catalogue (Dehkordi et al. 2026, arXiv 2611.03985) shows a news\n  signal's IC with the move after the open falling from 0.054 in validation to 0.010 on S&P 500 stocks (Part 6)."
+ },
+ {
+  "id": "L1C-5",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "S3 (survivor universes), which matters less for volatility than for returns but is recorded.",
+  "new": "S3 (survivor universes), which matters less for volatility than for returns but is recorded. corsi2009, hl2005,\n  hl2005_abstract and brini2026, whose volatility effects and nulls this Part also uses, were not screened (`screen_result`\n  NOT SCREENED), though PR-5.2 covers every source reporting a return or volatility effect, skill or a null."
+ },
+ {
+  "id": "L1C-7b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "QLIKE ratio between HAR and GARCH(1,1) on daily-return proxies, so delta_3 is not yet checked against one (Part 7).",
+  "new": "QLIKE ratio between HAR and GARCH(1,1) on daily-return proxies, so delta_3 is not yet checked against one (Part 7).\n  Equity comparisons of GARCH-family and HAR-family forecasts were not searched for (index-level ones were deprioritised\n  in rq5_oa2); candidates at discovery level: Brownlees, Engle and Kelly (10.21314/jor.2012.237), Hansen, Huang and Shek\n  (10.1002/jae.1234), Bollerslev, Patton and Quaedvlieg (10.1016/j.jeconom.2015.10.007)."
+ },
+ {
+  "id": "L1C-11",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "result and mapping. In summary:",
+  "new": "result and mapping. PR-2.2 admits one effect per source per (h, kind), but the tables carry two for gkx2020 (all\nstocks, top 1,000) and two for fk2018 at the same (h, kind): harmless while none maps, but the build must keep one (the\nheadline, at its nearest class) before any does. In summary:"
+ },
+ {
+  "id": "L1C-2",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "- So no (h, kind) cell holds a mapped, screened effect: by PR-2.2's rule PES_h,k is UNDETERMINED in every cell on this\n  catalogue.",
+  "new": "- So no (h, kind) cell holds a mapped, screened effect: by PR-2.2's rule PES_h,k is UNDETERMINED in every cell on this\n  catalogue. For the market-wide kind at h 10 to 63 that is an artefact of coverage, not of PR-2.3: PR-2.2 pools outward\n  to classes 2 and 3, and the line left those unassessed (74 title-level E-PRIORITY records; Welch and Goyal's effects\n  not extracted; the Goyal, Welch and Zafirov update, open at the publisher, not attempted; no forward snowballing from\n  Welch and Goyal or Campbell and Thompson). Index sources from at least two independent author groups report the\n  out-of-sample R2 against the historical mean that PR-2.3 maps as reported: Neely, Rapach, Tu and Zhou\n  (10.20955/wp.2010.008; monthly; macro and price-based technical predictors) and Ferreira and Santa-Clara\n  (10.3386/w14571; 0.68% to 1.55% monthly), both open and read raw by the result review; Rapach, Ringgenberg and Zhou\n  (10.1016/j.jfineco.2016.03.004), Dong, Li, Rapach and Zhou (10.1111/jofi.13099) and Kelly and Pruitt\n  (10.1111/jofi.12060) at discovery level. PES_21 and PES_42 of the market-wide kind are probably determinable once they\n  are catalogued and screened (S2 will decide several)."
+ },
+ {
+  "id": "L1C-1",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "or PR-2.3 gains a mapping for the statistics this literature reports\n(Part 7, item 1).",
+  "new": "or PR-2.3 gains a mapping for the statistics this literature reports\n(Part 7, item 1). That holds for this catalogue only. The result review (lane L1R-C) read raw two eligible class-0\nsources at h 1 and 2 outside it, from independent author groups, each with a statistic PR-2.3 maps. Becker and\nLeschinski (2018), Hannover Economics Discussion Paper 624 (kept at screening as `becker2018`, never sought): the 30 DJIA\nstocks of 1 January 1996, delisted ones kept until their series end; variables chosen on 1996-2003; out of sample\n2004-2017; a daily sign hit rate of 51.99% (logistic regression, the best of six classifiers) against 50.86% for the\nalways-up forecast on the same rows (Table 3, DM 2.14), which p - p0 + 1/2 maps to R2 0.0013 (fitted, own-ticker; the\nsix classifiers' median maps to about 0.00001). Dehkordi et al. (2026), arXiv 2611.03985: point-in-time S&P 500 news\nevents, a hash-frozen plan, a blinded January-July 2026 test; the primary model's mean daily Spearman IC with the move\nafter the open, the only target that starts after its 09:15 reading, is 0.010 (t = 0.82; Table 3), mapped to R2 0.00011\n(fitted, cross-sectional; 0.00006 raw-return equivalent); its close-to-close 0.020 includes the overnight move. With\nboth, E5 at h 1 and 2 is no longer UNDETERMINED by construction: its verdict would turn on the ratified SESOI_u,h and\non m_u. Neither is catalogued or verified under PR-5.6 here; both must be before E5 is computed."
+ },
+ {
+  "id": "L1C-14",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "`tmp/reeval/l1/proposed_prereg_note.txt` for the orchestrator; L1 changes no rule.",
+  "new": "`tmp/reeval/l1/proposed_prereg_note.txt` for the orchestrator; L1 changes no rule.\n   Neither amendment is needed for PR-2.2 or PR-5.4 to be computable: as written they compute UNDETERMINED, and a bound\n   is not a value, so the first could enter PR-5.4's REFUTED clause but not PES's median. What computability does need\n   once mapped hit rates or ICs enter (Part 6) is a sign convention (PR-2.3 squares the mapped correlation, so a\n   specification worse than its constant forecast maps to a positive R2, against PR-2.2's \"Effects at or below zero\n   enter as reported\") and a statement of whether PR-5.4's 95% bounds are one- or two-sided. Adopted now, any of these\n   is post hoc for every effect already catalogued (PR-0.4, PR-0.5)."
+ },
+ {
+  "id": "L1C-4c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "2010-2015 [kdh2017; fk2018], which is not the same as a statistical null.",
+  "new": "2010-2015 [kdh2017; fk2018], one author group's evidence (Krauss is on both), which is not the same as a\n   statistical null; and the class-0 sources outside the catalogue (Part 6) include one reporting daily sign\n   predictability that survives transaction costs over 2004-2017."
+ },
+ {
+  "id": "L1C-7a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "beats HAR on single stocks conflicts [csv2023; audrino2024] and hinges on the fitting scheme.",
+  "new": "beats HAR on single stocks conflicts [csv2023; audrino2024] and hinges on the fitting scheme. Two cautions: the\n   asymmetric-GARCH candidate rests on one unscreened abstract sentence about one stock [hl2005_abstract], and three\n   fetched ML-volatility studies were never catalogued, with no reason recorded (Zhang et al., arXiv 2202.08962, which\n   reports neural networks beating HAR-type baselines out of sample on pooled US stocks; Kilic, FEDS 2025-061r1; Pollok,\n   arXiv 2506.07928), so the balance of that evidence is not yet assessed."
+ },
+ {
+  "id": "L1C-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "- Fetched but not catalogued (no claim used):",
+  "new": "- Fetched but not catalogued (no claim used; no exclusion reason is recorded for any of them, which PRISMA 2020's\n  \"reports excluded, with reasons\" asks for; Lopez-Lira and Tang's daily regressions carry firm and date fixed effects,\n  so their adjusted R2 is not a forecast R2):"
+ },
+ {
+  "id": "L1C-3d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "- Snowballing: round 1 only; the stopping rule was not met (Part 1.3).",
+  "new": "- Snowballing: round 1 only; the stopping rule was not met (Part 1.3).\n- Kept at screening and never sought (budget): the 17 records listed in Part 1.2.\n- Identified by the result review (lane L1R-C) and not in the catalogue; read raw by the review where so marked, otherwise\n  at discovery level. RQ4: Becker and Leschinski (2018, raw) and Dehkordi et al. (2026, arXiv 2611.03985, raw), Part 6;\n  Wolff and Echterling (10.1002/for.3021; weekly; S&P 500 historical constituents; a cross-sectional-median target);\n  Jiang, Kelly and Xiu (10.1111/jofi.13268); Avramov, Cheng and Metzker (10.1287/mnsc.2022.4449). Index level (PES's\n  market-wide kind): Part 5. RQ6: Nelson (10.2307/2938260; non-trading days in EGARCH), Barclay, Litzenberger and\n  Warner (10.1093/rfs/3.2.233), Jones, Kaul and Lipson (10.1016/0304-405X(94)90032-9, kept as `jkl1994`), Tsiakas\n  (10.1016/j.jbankfin.2007.03.008, kept as `tsiakas2008`). RQ9: Chen and Zimmermann (10.1093/rapstu/raz011) and Jacobs\n  and Mueller (10.1016/j.jfineco.2019.06.004), counter-evidence beside jkp2023; Chordia, Goyal and Saretto\n  (10.1093/rfs/hhaa018); Chen and Velikov (10.1017/s0022109022000874, kept as `cz2022`); on machine-learning defects,\n  Glasserman and Lin (10.3905/jfds.2023.1.143) and Arnott, Harvey and Markowitz (10.3905/jfds.2019.1.064). RQ3:\n  state-space models on stock data exist (e.g. arXiv 2402.18959)."
+ }
+]

@@ -40,8 +40,8 @@ All paths relative to `/home/pcalnon/Development/python/Juniper/`.
   `.../units/lmu_varstep.py`, `.../readouts.py`; juniper-recurrence-model 0.6.0). Each of the F input features drives
   its own order-`d` Legendre memory with the same fixed `A`, `B` and `theta`; the readout sees the memory state at
   the window's last step, `M` of width `F*d`, plus a linear `target_dt` column and a bias. Only the readout is
-  trained: `linear` (min-norm at ridge 0, standardised ridge otherwise, or closed-form GCV over
-  `logspace(-6, 3, 60)`), `rff` (standardise, random Fourier features, ridge or GCV) or `mlp` (torch).
+  trained: `linear` (min-norm at ridge 0, standardized ridge otherwise, or closed-form GCV over
+  `logspace(-6, 3, 60)`), `rff` (standardize, random Fourier features, ridge or GCV) or `mlp` (torch).
 - **The memory read excludes the window's last observation.** `VariableStepLMUMemory.rollout_batch` integrates
   `u[k-1]` over `(t[k-1], t[k]]`, so the state read at step `L-1` holds `u[0..L-2]`; row `L-1`, the window-end
   day whose close defines the target `log(close[i+1] / close[i])`, never reaches the readout.
@@ -72,7 +72,7 @@ All paths relative to `/home/pcalnon/Development/python/Juniper/`.
 3. **Extra metrics** (harness only; the service reports the first): `cv_r2`; pooled out-of-sample R2 against
    each fold's train mean (`r2os`, Campbell-Thompson); pooled Pearson and Spearman correlation (`ic`); sign hit
    rate against the train-mean predictor's; a Diebold-Mariano t of the squared-error differential against the
-   train mean, summed per date and Newey-West corrected (`dm_t`; positive favours the model).
+   train mean, summed per date and Newey-West corrected (`dm_t`; positive favors the model).
 
 ### A.4 Datasets
 
@@ -100,7 +100,7 @@ All paths relative to `/home/pcalnon/Development/python/Juniper/`.
 
 ### A.5 Hypotheses (registered before the sweeps)
 
-- **H1 -- variance dominates.** cv_r2 rises with readout regularisation (ridge up, RFF width and bandwidth
+- **H1 -- variance dominates.** cv_r2 rises with readout regularization (ridge up, RFF width and bandwidth
   down, `d` down) toward the constant predictor's level and stops there; no amount of shrinkage alone makes
   cv_r2 > 0 on D.
 - **H2 -- the dropped last observation matters.** Reading the memory after the last row (`alignment: current`)
@@ -187,7 +187,7 @@ harness at 2 threads, fold r2 and diagnostics alike (`parity_l1_blas2.jsonl`). L
 ### B.4 The constant-predictor reference
 
 `cv_r2` scores each fold against the eval fold's own mean, so even the train-mean predictor scores below zero. Its
-level is the floor any fully regularised readout converges to (`results/null_reference_dev.json`, harness `null`
+level is the floor any fully regularized readout converges to (`results/null_reference_dev.json`, harness `null`
 subcommand):
 
 | Target                                          | train-mean predictor, mean cv_r2 over the 12 D datasets | zero predictor |
@@ -290,7 +290,7 @@ the 12 D datasets unless it says otherwise.
 
 **None of the 1,140 distinct (configuration, dataset) cells shows skill by the A.6 criterion; none has cv_r2 > 0 or
 `dm_t` > 2.** Eighteen cells have pooled R2 against the train mean > 0, all with `dm_t` > 0, at most +0.0015 and
-+1.60 (`validation/corrections_check_round1.txt`, K3). The best rows are the most regularised ones, and they sit at
++1.60 (`validation/corrections_check_round1.txt`, K3). The best rows are the most regularized ones, and they sit at
 the constant predictor's level (B.4: -0.00360):
 
 | Row                                         | mean cv_r2                  | pooled R2 vs train mean     | IC               | hit rate (train-mean predictor's) |
@@ -301,7 +301,7 @@ the constant predictor's level (B.4: -0.00360):
 | rff, ridge gcv (the harcot winner)          | -0.0234                     | -0.0156                     | -0.0053          | 0.5130                            |
 | linear, ridge gcv                           | -0.2162                     | -0.1605                     | +0.0135          | 0.4978                            |
 
-The heavily regularised rows are the train-mean predictor, or nearly. At RFF ridge 3e4 and 1e5 the hit rate equals
+The heavily regularized rows are the train-mean predictor, or nearly. At RFF ridge 3e4 and 1e5 the hit rate equals
 the train mean's on every dataset, as it does when every prediction has the train mean's sign. At RFF ridge 1e4 it differs on
 2 datasets and at linear ridge 1e6 on 5 (K4), so those rows are near the constant predictor, not at it. Improving
 cv_r2 from -0.09 to -0.0036 is real and reproducible, and it is entirely the removal of variance. It is not skill.
@@ -335,7 +335,7 @@ cv_r2 from -0.09 to -0.0036 is real and reproducible, and it is entirely the rem
   look-backs 8 to 256 and the six universe-windows, no consistent direction (`service/l1_service_tables.md`).
 - **IC never leaves noise.** Every row's mean pooled IC is within +-0.03. The single-ticker standard error of one IC
   is about 0.028 at 1,265 rows; five-ticker about 0.013 if tickers were independent, which they are not. For a
-  near-constant row the pooled IC is mostly a between-fold artefact: the train-mean predictor itself scores pooled
+  near-constant row the pooled IC is mostly a between-fold artifact: the train-mean predictor itself scores pooled
   IC -0.021 to +0.017 on the return target on D (-0.028 to +0.019 with the confirmation sets; K12).
 
 ### C.3 A defect: the linear readout's GCV path can blow up by 13 orders of magnitude
@@ -347,7 +347,7 @@ d 3, -348 at d 6, and down to -6.5e11 at theta 21. The probe
 AAPL 2017-2024 at look-back 64. It shows two mechanisms there, and a third that round 1 found in the same files
 (`validation/corrections_check_round1.txt`, K22):
 
-1. **Rounding-noise standardisation.** Fold 0 trains on 189 windows from early 2017, when AAPL set no new 52-week
+1. **Rounding-noise standardization.** Fold 0 trains on 189 windows from early 2017, when AAPL set no new 52-week
    low. `week52_low` is constant at 28.69 over that fold, so its memory columns vary only by rounding: train std
    6.4e-12 (theta 5), 1.9e-11 (theta 10), 2.1e-9 (theta 21). `_standardize_fit` replaces a std only when it is
    exactly 0, so eval rows where the feature moves land 4e9 to 2e10 sigma out of support. Even at the GCV grid's
@@ -363,7 +363,7 @@ AAPL 2017-2024 at look-back 64. It shows two mechanisms there, and a third that 
 
 And **"null_model" does not abstain.** In fold 0 at theta 21, GCV reports `null_model: true` -- the intercept-only
 fit beats every grid point -- and the service still returns the lambda = 1,000 fit, scoring -3.9e13. The model's
-docstring says the fit "abstains at the ceiling"; that holds only while the standardised features stay bounded,
+docstring says the fit "abstains at the ceiling"; that holds only while the standardized features stay bounded,
 which mechanisms 1 and 3 break. RFF never blows up this way because `cos` bounds its features: the same
 out-of-support rows become noise instead of a 1e13 extrapolation. Part E measures four prototype fixes. How
 general the three mechanisms are beyond this one dataset was not measured.
@@ -374,7 +374,7 @@ general the three mechanisms are beyond this one dataset was not measured.
 
 Grid `grids/g02_prototypes.json`; results `results/g02_prototypes.jsonl.gz` (1,104 records, 0 errors); tables
 `results/s2_prototypes_tables.md`; figure `figures/s2_return_prototypes.png`. None of these rows can be run by the
-service today. Four readouts span S1's regularisation range: linear/gcv, linear/1000, rff/1.0, rff/1000.
+service today. Four readouts span S1's regularization range: linear/gcv, linear/1000, rff/1.0, rff/1000.
 
 **None of the 912 return-target records (792 distinct cells) has cv_r2 > 0 or `dm_t` > 2** (the other 192 of the 1,104
 are the positive control: Part F). Twelve cells have R2 against the train mean > 0, at most +0.00075 with `dm_t` at
@@ -437,7 +437,7 @@ megacap5, B.1):
 - `const_guard`: a memory column is constant when its train std is at most 1e-8 of its FEATURE's largest input
   magnitude; such columns are held at their train mean in fit and predict;
 - `null_abstain`: when GCV selects the null model, return the intercept-only fit (what the docstring promises);
-- `clamp`: every standardised input column is held to its training-fold range at predict time.
+- `clamp`: every standardized input column is held to its training-fold range at predict time.
 
 ### E.1 What each one does (mean cv_r2 over the 12 D datasets; the service's value from S1 first)
 
@@ -552,7 +552,7 @@ RFF at ridge 1,000 on the raw inputs.
 
 - On D it has R2 against the train mean > 0 on 12 of 12 datasets and skill on 10 of 12.
 - On the confirmation sets it has R2 > 0 on 8 of 8 and skill on 5 of 8. Its pooled IC there is negative on all 8
-  (-0.209 to -0.003), but that is the between-fold artefact of C.2: the train-mean predictor's own pooled IC on the
+  (-0.209 to -0.003), but that is the between-fold artifact of C.2: the train-mean predictor's own pooled IC on the
   same datasets is lower still (-0.220 to -0.056). Within folds the row ranks days the right way: its IC is positive
   in 36 of 40 confirmation folds (dataset means +0.041 to +0.134; on D, 52 of 60 folds). Its mean cv_r2 (-0.071) is
   above the train-mean predictor's (-0.075). Its R2 is small (+0.0003 to +0.0101), below a memoryless own-ticker
@@ -678,7 +678,7 @@ caveats:
   D's period. C confirms across tickers (C1, C2) and, for C3's rows after 2023, across time; it is not a fresh
   period for C1 and C2.
 
-For a near-constant row such as (a), the pooled IC column is mostly a between-fold artefact (C.2).
+For a near-constant row such as (a), the pooled IC column is mostly a between-fold artifact (C.2).
 
 ### G.3 The same cells through the service, and a defect in the experiment interface
 
@@ -696,7 +696,7 @@ Suites `util/experiments/suites/lmu-equities/c1-confirmation-2015-2022.yaml` (C1
   - all 12 cells of the run were given data port 8110;
   - pairs shared recurrence port 8260 or 8261, including cells launched a second apart (`c010` / `c011` on
     8260);
-  - the first cell of each group to finish tore down the shared services under its neighbours. Teardowns came at
+  - the first cell of each group to finish tore down the shared services under its neighbors. Teardowns came at
     01:36:08-09Z, 01:36:27Z, 01:36:44-45Z and 01:37:03-04Z, 17 to 19 s after launch;
   - only `c006` and `c007` (launched at 01:36:09Z on recurrence ports 8261 and 8262) completed.
 
@@ -748,7 +748,7 @@ a first reading.
   live at `util/ad-hoc/2026-12-01_lmu_equities_base_{2015-2022,2017-2024,2019-2026}.yaml`. The CI gate
   `tests/test_experiment_suite_yamls.py` loads every YAML under `util/experiments/suites/` as a suite, and these
   are experiment configs. The move changed every cell id (`run_suite` hashes the base path into it) and nothing
-  else: the materialised configs differ only in `experiment.name`, which embeds the cell id
+  else: the materialized configs differ only in `experiment.name`, which embeds the cell id
   (`service/cell_id_mapping_base_move.json`, 69 ids).
 - **The harness** `util/ad-hoc/2026-12-01_lmu_equities_harness.py`: an in-process replica of `/v1/crossval` and of
   `/v1/train` + `/v1/predict`, bit-exact against the service (Part B), plus eight architecture and readout
@@ -768,7 +768,7 @@ a first reading.
 
 ### H.2 Changes the measurements support (not made in this arc)
 
-Each changes a published package's behaviour or request schema and the runner's YAML allowlist
+Each changes a published package's behavior or request schema and the runner's YAML allowlist
 (`util/experiments/run_experiment.py`), so each belongs in its own reviewed change, not in a study's PR.
 
 | # | Where | Change | Measured case |
@@ -833,7 +833,7 @@ RFF bandwidth or more RFF features as a route to skill (C.2).
 
 | Hypothesis | Verdict | Evidence |
 | --- | --- | --- |
-| H1 -- variance dominates: cv_r2 rises with regularisation toward the constant predictor and stops there | **Supported in its conclusion, not in every shape.** No amount of shrinkage makes cv_r2 > 0 on D (0 of 1,140 S1 cells), and ridge (both readouts) and RFF bandwidth behave as predicted. RFF width is a bump, not monotone. `d` shows no monotone trend at ridge 1.0 | C.1, C.2 |
+| H1 -- variance dominates: cv_r2 rises with regularization toward the constant predictor and stops there | **Supported in its conclusion, not in every shape.** No amount of shrinkage makes cv_r2 > 0 on D (0 of 1,140 S1 cells), and ridge (both readouts) and RFF bandwidth behave as predicted. RFF width is a bump, not monotone. `d` shows no monotone trend at ridge 1.0 | C.1, C.2 |
 | H2 -- reading the last observation changes pooled IC measurably | **Not supported on returns** (IC moves within noise). On volatility it raises cv_r2 and R2 for four scale-free inputs and lowers `dm_t` for three of them (`window_z`'s rises), and it sinks raw, `returns` and `logrel` under linear/gcv | D, F.2 |
 | H3 -- scale-free inputs improve cv_r2 over raw at the same readout, most on the five-ticker pools | **Mixed; contradicted for "most on the pools".** `returns_min`, `ret_range` and `window_z` beat raw at linear/1000 and rff/1.0 (at linear/1000 `returns_min` gains +0.234 on AAPL against +0.071 and +0.037 on the pools). `logrel`, one of the two inputs H3 names, is worse than raw at linear/1000 on all three universes (D mean -0.372 against -0.128) and catastrophic under linear/gcv; `returns`, the other, makes both pools worse at rff/1.0. On returns no input reaches skill. On volatility under linear/gcv the return-based inputs (`returns`, `ret_range`, `absret`, `absret_range`) take skill from 1 of 12 D datasets to 9 to 12 | D (K25), F.1 |
 | H4 -- a positive control is detectable | **Supported at the harness's Newey-West lag** (lag 7: 12 of 12 D, 8 of 8 C; lag 4: 9 of 12 held-out). At lag 15: 9 of 12 D, and on C only C3 | F.1, G.2, G.4 |
@@ -917,7 +917,7 @@ the text claimed about them, added measurements, and fixed code and evidence.
 | B7 | Headline the A.6 criterion; 30 cells have R2 > 0 and `dm_t` > 0 | confirmed (K3) | C.1, I.1 |
 | B8 | The clamp text (= A1) | confirmed | E.1 |
 | B9 | C.3 / E.1 claim more than the probe shows; a third failure mode; 86 sigma is out of support | confirmed (K22) | C.3, E.1 |
-| B10 | Pooled IC artefact; H1 to H4 never adjudicated; control chosen on D; "skill on C3"; row (d) not near-null; return trends only at ridge 1.0 | confirmed (K12, K25) | A.6, C.2, G.1, G.2, I.2, I.2a, I.3 |
+| B10 | Pooled IC artifact; H1 to H4 never adjudicated; control chosen on D; "skill on C3"; row (d) not near-null; return trends only at ridge 1.0 | confirmed (K12, K25) | A.6, C.2, G.1, G.2, I.2, I.2a, I.3 |
 
 **Lane C -- code** (1 MAJOR, 2 MINOR, 2 NIT, 1 outside the lane; no harness bug changes a number in the text):
 
@@ -970,7 +970,7 @@ the eleventh version, which re-ran the checks listed in B.5.
 
 | # | Finding | Verdict | What changed |
 |---|---|---|---|
-| A2-1 MAJOR | RFF at ridge 1,000 on raw inputs does not "get the level right but not the ranking": its negative pooled IC is the between-fold artefact (the train mean scores lower still), within folds it ranks days the right way (36 of 40 confirmation folds), and its R2 is small | confirmed | F.1, H.2 R4, I.2 |
+| A2-1 MAJOR | RFF at ridge 1,000 on raw inputs does not "get the level right but not the ranking": its negative pooled IC is the between-fold artifact (the train mean scores lower still), within folds it ranks days the right way (36 of 40 confirmation folds), and its R2 is small | confirmed | F.1, H.2 R4, I.2 |
 | A2-2 MAJOR | H3's own inputs do not support it: `logrel` is worse than raw at linear/1000 on all three universes (-0.372 against -0.128); `returns` makes both pools worse at rff/1.0 | confirmed | D table, I.2a H3 |
 | MINOR | the held-out control used lag 4, not 7; `window_z`'s `dm_t` rises under `current` and raw inputs collapse; R3's "no effect on returns"; F.1's attribution to megacap5; I.2's theta and universe cells; ten harness versions, not nine; which recompute tested the fixes; archived lane scripts that do not run where they are; J.1's "no number changed"; the round-2 claims made before round 2; the direction of the power bound; the reversal within folds (19 and 28 of 40); the bandwidth multiple is a prototype; E.2's "scale-free inputs are sane"; the guards do act on the several-window rows (-6.07e12 -> -3,930) | confirmed | A.4, B.5, C header, C.2, D, E.2, F.1, F.2, G.4, H.2, I.1 to I.3, J.1; `validation/README.md` |
 | NIT | 15 wording and precision points (date ranges per look-back, an uptick in `dm_t`, the dataset count behind a range, a checksum prefix, launches per second, C0's cross-validated control cell, ...) | confirmed | where each points |
@@ -983,7 +983,7 @@ the eleventh version, which re-ran the checks listed in B.5.
 | B2-1 MAJOR | `..._rerun_late_evidence.bash` exits 0 when a comparison fails (`cmp A B && echo` does not trip `set -e`) | confirmed (also lane C) | each `cmp` stands alone; re-run, `validation/rerun_late_evidence.txt` |
 | B2-2 MAJOR | `..._service_tables.py` reads `cfg["protocol"]`, a key the harness never writes, so round 1's protocol pairing did nothing | confirmed; no committed table affected | it reads the top-level protocol keys; the three tables regenerate byte-identically |
 | B2-3 MAJOR | `--pack-cells` adds `cells/` twice (156 members against 155) | confirmed | fixed; a re-pack of each committed tarball reproduces every member (name, type, size, content, mtime, owner) of all five |
-| MINOR | the packer drops hidden files and can replace a complete tarball with a partial one; run-root cells all labelled `juniper-experiments`; `parity` trusts a lone NPZ without the manifest and skips runs silently; a resume can mix BLAS thread counts or sources, and `--repeat` bypassed the check; `compare_results` kept one copy of a repeated task and crashed on an error record; `git status` in other checkouts takes their index lock; the duplicate summary reads an uncompared pair as 0; K17 crashed on that None; archived scripts' paths; the 141 recompute's version | confirmed | fixed in the harness (B.5), `..._archive_evidence.py`, `..._compare_results.py` (which also reads holdout records and fails on an extra task), `..._service_tables.py`, `..._environment.py`, `..._note_corrections_check.py`; `validation/README.md`; the 141 recompute re-run with the committed harness, its version recorded (B.5) |
+| MINOR | the packer drops hidden files and can replace a complete tarball with a partial one; run-root cells all labeled `juniper-experiments`; `parity` trusts a lone NPZ without the manifest and skips runs silently; a resume can mix BLAS thread counts or sources, and `--repeat` bypassed the check; `compare_results` kept one copy of a repeated task and crashed on an error record; `git status` in other checkouts takes their index lock; the duplicate summary reads an uncompared pair as 0; K17 crashed on that None; archived scripts' paths; the 141 recompute's version | confirmed | fixed in the harness (B.5), `..._archive_evidence.py`, `..._compare_results.py` (which also reads holdout records and fails on an extra task), `..._service_tables.py`, `..._environment.py`, `..._note_corrections_check.py`; `validation/README.md`; the 141 recompute re-run with the committed harness, its version recorded (B.5) |
 | NIT | README holdout fingerprint; g10's gzip level; three leftover "about 1e-15" statements; the console table showing one model per cell; outputs that append; g10 covering 36 look-backs; smaller notes (the `--clip` help, the port-race wording, two registry layouts the study never had) | confirmed | README (the g10 scope included); the C3 and C0 suite comments; `..._environment.py` (`environment.json` keeps the note text it was recorded with); the plots script's `--clip` help; the four suites' port-race wording (K16: in C1's first run `c008` took data port 8110 at 01:36:27Z while `c006` and `c007`, launched 18 s earlier, held it); the registry layouts need no change |
 
 **Lane C -- reproducibility** (5 MAJOR, 10 MINOR, 9 NIT; on the study host every claim it re-ran reproduced, figures included):

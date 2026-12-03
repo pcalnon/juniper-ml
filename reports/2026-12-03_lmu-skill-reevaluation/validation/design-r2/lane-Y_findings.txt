@@ -52,7 +52,7 @@ S030 | 3.1 | CONFIRMED | design record 3.4 read-in row "Trained (linear projecti
 S031 | 3.1 | CONFIRMED | WS4 plan its 2; D-WS4-1 at line 59; increment 1(b); target_dt readout feature; standalone || WS4 lines 57-66; model.py 15-18 || as stated
 S032 | 3.1 | CONFIRMED | model.py lines 8 to 14 cite D-WS4-1 to D-WS4-3 || model.py 8-18 || line 8 names all three; the D-WS4-2/-3 bullets are lines 15-18 (NIT, Y-14)
 S033 | 3.1 | CONFIRMED | June evaluation: tracks C2 (library) and I2 (app), synthetic datasets + optional equities row; bands OQ-14 ratified 2026-06-18 || EVALUATION-DESIGN lines 7, 13-16, 37-49, 94 || as stated
-S034 | 3.1 | CONFIRMED | findings 3.2: the -50 catastrophe was an unregularised readout; 3.3, 3.4 capacity instrument || EVALUATION-FINDINGS lines 94-117, 135, 169 || "dominantly an unregularized-readout artifact"
+S034 | 3.1 | CONFIRMED | findings 3.2: the -50 catastrophe was an unregularized readout; 3.3, 3.4 capacity instrument || EVALUATION-FINDINGS lines 94-117, 135, 169 || "dominantly an unregularized-readout artifact"
 S035 | 3.1 | CONFIRMED | full audit: its 6 records the math re-derived and batched rollout ~1e-13; its 2 static, suites not re-executed || FULL-AUDIT lines 19, 53-54, 221-225 || as stated
 S036 | 3.1 | CONFIRMED | verify_delta_t_reference_code.py is what lmu_varstep.py lines 26-31 cite; a copy of the same eigen route and drive || lmu_varstep.py 26-31; script lines 34-60 || same step_matrices, u[k-1] drive
 S037 | 3.2 | CONFIRMED | read from main at f8536a1f, equal to origin/main || gh api branches/main; blob comparison, 63 files || main is still f8536a1f; 63/63 equal
@@ -74,7 +74,7 @@ S052 | 3.3 | CONFIRMED | cond(V) 3.4e3, 6.0e5, 1.1e8, 4.0e12, 8.5e14, 9.9e15 || 
 S053 | 3.3 | CONFIRMED | lane D-A's extended-precision 1.6e-4 (d 24), 0.10 (d 32) on equities-like windows || lane-DA/probe_n4_rollout_error.out || 1.59e-4-1.76e-4; 0.088-0.101
 S054 | 3.3 | CONFIRMED | d 24 and 32 cells in the C.2 and F.2 d sweeps and grids g04, g05 || grids g01, g03, g04, g05 || all four contain 24 and 32
 S055 | 3.3 | CONFIRMED | R1's threshold about 1e-8 of a feature's scale || study H.2 R1, E || as stated
-S056 | 3.3 | WRONG | "R1 cites #248" || adjacent handoff lines 71, 129; GitHub #248/#245 timelines || no R1 artefact exists; the handoff plans to "re-check its design against #248" (NIT, Y-13)
+S056 | 3.3 | WRONG | "R1 cites #248" || adjacent handoff lines 71, 129; GitHub #248/#245 timelines || no R1 artifact exists; the handoff plans to "re-check its design against #248" (NIT, Y-13)
 S057 | 3.3 | WRONG | SEC as-of join, no split adjustment: generator.py lines 985-993 || 0.17.1 wheel (= tag v0.17.1) vs primary (= main) || true on main; at the minting version the join is lines 881-889 (Y-2)
 S058 | 3.3 | WRONG | market_cap = close * total_shares at line 1026 || same || main 1026; 0.17.1 line 922 (Y-2)
 S059 | 3.3 | WRONG | close split-adjusted at line 1107 (defaults.py 138-146) || same || main 1107, 0.17.1 line 1003; defaults.py 138-146 holds in both (Y-2)
@@ -98,7 +98,7 @@ S076 | 3.3 | CONFIRMED | time_unit "steps" by model.py line 93; nothing under ju
 S077 | 3.3 | CONFIRMED | "Abar is a contraction" at docstring lines 93 to 95 || lmu_varstep.py || the claim is lines 94-95 (NIT, in Y-4)
 S078 | 3.3 | WRONG | false in the 2-norm "for d >= 4" || own probe (scripts/probe_contraction_refine.py) || d 3: abscissa +0.655, max norm 1.0889; d 1, 2 contractions; so d >= 3 (Y-4)
 S079 | 3.3 | CONFIRMED | numerical abscissa +1.6 (d 4) to +130.4 (d 32) || own probe || +1.6179, +130.3969
-S080 | 3.3 | WRONG | max_h ||expm(A h)||_2: 1.15, 1.35, 1.60, 1.92 || own probe (bounded optimiser) || 1.1536, 1.3515, 1.6073, 1.9149: 1.61 and 1.91 (D-A's coarse grid gave 1.603 and 1.915) (Y-4)
+S080 | 3.3 | WRONG | max_h ||expm(A h)||_2: 1.15, 1.35, 1.60, 1.92 || own probe (bounded optimizer) || 1.1536, 1.3515, 1.6073, 1.9149: 1.61 and 1.91 (D-A's coarse grid gave 1.603 and 1.915) (Y-4)
 S081 | 3.3 | CONFIRMED | every eigenvalue's real part negative || own probe || max Re -3.21 (d 4) to -8.70 (d 32)
 S082 | 4.1 | CONFIRMED | counts: LD 8 checks, L0 8 checks, L1 9 RQs, L2 8 domains, L3 7 figures, L4 6 refs and 6 comparisons || plan body || consistent
 S083 | 4.3 | CONFIRMED | R5 #2752 interface, R1/R2 readouts, R3 alignment + schema, R4 feature sets || study H.2; issues #245-#247, #2752 || titles match
@@ -167,7 +167,7 @@ S145 | 8 | CONFIRMED | graph tracers see only the torch MLP readout, which no st
 S146 | 8 | WRONG | expand_nested "expands only nested Functional models" || keras model_visualization.py 293-294 || Functional or Sequential; the LMU layer is still one node (NIT, Y-10)
 S147 | 8 | CONFIRMED | Netron opens the serializer's .npz (model.py 292-296) || model.py || LMUSerializer
 S148 | 8 | CONFIRMED | netron 9.3.8 (2026-11-27), torchview 0.2.7 (2025-04-22), torchviz 0.0.3 (2024-12-02), torchinfo 1.8.0 (2023-05-14), nengo-gui 0.6.0 (2025-05-29, GPL), tensorboard 2.22.0 (2026-12-03), pydot 4.0.1, graphviz 0.21 || PyPI JSON || all match
-S149 | 8 | CONFIRMED | licence fields keras-lmu "Proprietary", nengolib "Free for non-commercial use" || PyPI JSON || as stated
+S149 | 8 | CONFIRMED | license fields keras-lmu "Proprietary", nengolib "Free for non-commercial use" || PyPI JSON || as stated
 S150 | 8 V2 | CONFIRMED | the paper's Figure 1 (d = 12) shows only the basis || lmu2019.txt 108 || caption
 S151 | 8 V6 | WRONG | readouts.py 335-407 "fit the weights on 256 random features" || readouts.py 391 || min(256, n) (Y-3)
 S152 | 9 K0 | CONFIRMED | branch paper 16ff3d40, 2020-05-22; footnote URL github.com/abr/neurips2019 resolves to abr/keras-lmu || gh api; lmu2019.txt 178 || committer date 2020-05-22
@@ -208,7 +208,7 @@ S186 | 10 T1.2 | CONFIRMED | returns_min at linear ridge 1,000 and gcv: 0.70 and
 S187 | 10 T1.3 | CONFIRMED | D-B: means 0.075-0.128, sds 0.03-0.085; population 0.07-0.21 || lane-DB 264-269 || as stated
 S188 | 10 T1.4 | CONFIRMED | evaluation design sections 2, 3; bench --results-dir; default overwrites bench/results/; networked equities_seq; I2 via TestClient || design headings; run_benchmark.py 4-6, 358-391; app_e2e.py || as stated
 S189 | 10 T1.4 | CONFIRMED | June passed the 25% band at 57% || EVALUATION-FINDINGS line 208 || "+57%"
-S190 | 10 T2.1 | CONFIRMED | juniper-data's mackey_glass is a different series || juniper-data mackey_glass generator vs notebook generate_data || Euler at sample_dt, no tanh vs 10 substeps, tanh(x-1), centred
+S190 | 10 T2.1 | CONFIRMED | juniper-data's mackey_glass is a different series || juniper-data mackey_glass generator vs notebook generate_data || Euler at sample_dt, no tanh vs 10 substeps, tanh(x-1), centered
 S191 | 10 T2.1 | CONFIRMED | forward 0.0587/0.0487/0.0447/1.624; Table 3 0.059/0.049/0.045 and 0.044 || fix notebook; plmu2021.txt || as stated
 S192 | 10 T2.1 | CONFIRMED | recall: Table 2 0.054/0.079/0.050; section 3.3 identity 1.623 || lmu2019.txt 346-351 || as stated
 S193 | 10 T2.1 | CONFIRMED | the paper's 4-layer configuration; the parallel-LMU frozen-memory single layer || plmu2021.txt 362-370, 541 || as stated
@@ -290,7 +290,7 @@ Quoted: RQ7 "Nagel's 2025 account of what it computes when features outnumber tr
 Evidence: readouts.py line 391 (pinned = f8536a1f = v0.6.0): `d_out = min(self.n_features_out, n)  # cap D to the fold
   size`; the harness prototype ScaledGammaRFFReadout keeps it (harness line 403); the app builds
   RFFReadoutSpec(n_features_out=256) (_readout.py 115-116). In fold 0 of a single-ticker look-back-64 pool (189 windows,
-  A.2) the RFF readout has 189 features: P = T, never P > T. A.2 says nothing about 256 features. The over-parameterised
+  A.2) the RFF readout has 189 features: P = T, never P > T. A.2 says nothing about 256 features. The over-parameterized
   design is the linear readout's: 242 columns (240 memory + target_dt + bias) against 189 rows (CV-blowup note line 195,
   "rank 226 / 242"). E6's window range is one ticker's only; the five-ticker folds hold 945 to 6,315 (study C.2, K6).
 Why MAJOR: RQ7 frames L1's reading of Kelly-Malamud-Zhou and Nagel (the "features outnumber rows" regime) on a regime the
@@ -301,7 +301,7 @@ Fix (Y-3a, Y-3b, Y-3c).
 Y-4  MINOR  "Abar is a contraction" fails from d 3, not d 4, and two of the four maxima are misrounded.
 Quoted: "\"Abar is a contraction\" (docstring lines 93 to 95) is false in the 2-norm for d >= 4 ... the largest
   ||expm(A h)||_2 over h is 1.15 (d 4), 1.35 (8), 1.60 (16), 1.92 (32)".
-Evidence (scripts/probe_contraction_refine.py, bounded optimiser on h): d 1 abscissa -1.0, d 2 -0.586 (contractions);
+Evidence (scripts/probe_contraction_refine.py, bounded optimizer on h): d 1 abscissa -1.0, d 2 -0.586 (contractions);
   d 3 abscissa +0.655, max norm 1.0889 at h 0.209; d 4 1.1536; d 8 1.3515; d 16 1.6073; d 32 1.9149. D-A's grid gave
   1.603 and 1.915, the source of "1.60" and "1.92". The study ran d 3 (g01, g03, g04, g05), at dt/theta near 0.2
   (theta 5 to 21 days, gaps 1 to 4). The docstring sentence is lines 94-95 (93 is the expm1 sentence).
@@ -311,7 +311,7 @@ Y-5  MINOR  N2's gate for decode_weights(0.0) is far weaker than the exact fact.
 Quoted: "the theta' = 0 decoder matches 1 to second order for d >= 3, not exactly".
 Evidence (exact rational arithmetic, scripts/probe_n2_theta0.py): w_i = P_i(-1) = (-1)^i gives a transfer function equal
   to 1 + O(s^d) for every d 1 to 16, 24 and 32: Taylor orders 0 to d-1 exact, order d not (-1, -1/6, -1/60, -1/840,
-  -1/15120 for d 1 to 5). A "second order" gate passes a decoder or realisation wrong in orders 3 to d-1.
+  -1/15120 for d 1 to 5). A "second order" gate passes a decoder or realization wrong in orders 3 to d-1.
 Fix (Y-5): gate on all d orders.
 
 Y-6  MINOR  The registries do not all point under ~/.local/state/juniper-experiments/.
