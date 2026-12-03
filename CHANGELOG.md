@@ -1017,7 +1017,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   window could never flag duplicate scores, since the check needs three scores in it; it was accepted silently. It now
   raises `ValueError`; a window of 0 or of 3 or more behaves as before, and so does a negative one, which never flags
   either and which the ruling does not cover. Pinned by
-  `juniper-service-core/tests/test_anomaly_detector_window_refusal.py` (8 cases, 2 failing without this change).
+  `juniper-service-core/tests/test_anomaly_detector_window_refusal.py` (9 cases, 2 failing without this change).
   `docs/REFERENCE.md` (0.6.93) says so. Unreleased; first in the next juniper-service-core release, 0.8.0.
 
 ## [0.11.5] - 2026-11-13
