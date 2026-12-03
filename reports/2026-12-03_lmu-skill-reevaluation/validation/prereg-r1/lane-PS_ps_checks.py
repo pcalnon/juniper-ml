@@ -258,7 +258,7 @@ n_rep = 20000
 rej_train, rej_both = 0, 0
 rej_eval = 0
 rho_pool = 0.44
-for r in range(n_rep):
+for _ in range(n_rep):
     # two disjoint five-ticker pools over the same dates (C1 and C2 share 2015-2022): equal-weight portfolios
     mkt = rng.standard_normal(P)
     pools = []
