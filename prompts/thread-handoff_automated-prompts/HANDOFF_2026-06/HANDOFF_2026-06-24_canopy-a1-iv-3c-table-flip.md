@@ -10,7 +10,7 @@
 left off. That handoff scoped A1-iv (picker + runtime backend swap) + A1-deploy; **this thread
 shipped iv-1, iv-2, A1-deploy GAP-B, defect #8, iv-3a, and iv-3b — six merged PRs** — so the
 recurrence/LMU model is now selectable, the backend swaps at runtime, and the sidebar dataset gate
-greys incompatible datasets. What remains is **iv-3c** (the last A1a sub-slice: dataset-ref →
+grays incompatible datasets. What remains is **iv-3c** (the last A1a sub-slice: dataset-ref →
 start_training), then **iv-4** (A1b facet table), **iv-5** (flip recurrence→live), and **defect
 #7**. Use this file as the opening prompt for a fresh thread, per the mandatory thread-handoff
 policy.
@@ -56,7 +56,7 @@ policy.
 | **iv-3a** | canopy #393 | Sidebar model picker (`nn-model-dropdown` + `model-selection-store` + summary) → POSTs `/api/model/select` + mirrors `execution` into `model-class-store`. `model_options()` / `DEFAULT_MODEL_KEY`. |
 | **iv-3b** | canopy #394 | 3-D `equities_seq` `DatasetTypeSpec` seed (so `compatible_datasets(recurrence)` is non-empty) + `dataset_reason()` / `gated_dataset_options()` + the sidebar dataset-gate callback (disable-with-reason + conflict-snap, D5). `model-selection-store` reconciled to hold the model key. |
 
-**Net:** recurrence is selectable (picker → backend swap), and the dataset dropdown greys
+**Net:** recurrence is selectable (picker → backend swap), and the dataset dropdown grays
 incompatible datasets per the selected model. **It is not yet trainable from the UI** — the start
 button never forwards the dataset-ref. That is iv-3c.
 
@@ -101,7 +101,7 @@ The full-width searchable/faceted model table (design D7/§5.2; OQ-1 lean = a **
 `dash_table.DataTable` vs custom). Row-per-model with facets (category / status / tags / task-fit),
 search across label + family + category + tags, lifecycle-status presentation (D8), compatibility
 reason cells. **Upgrades / replaces the iv-3a minimal sidebar picker** (keep the sidebar
-"Model: X ▸ change" summary that opens the surface). The reverse gate (dataset → models greying)
+"Model: X ▸ change" summary that opens the surface). The reverse gate (dataset → models graying)
 belongs here.
 
 ### iv-5 — flip recurrence.status coming_soon → live

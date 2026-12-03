@@ -406,7 +406,7 @@ cascor leg. The GPU box is shared — prove a process descends from *your* leg b
 - **`scrollIntoView` does not apply before a `getBoundingClientRect` in the same `page.evaluate`.**
 - **Read id lists from source, never a DOM prefix** (`[id^="sidebar-"]` returned 20; `SIDEBAR_SECTION_IDS` is
   exactly 14).
-- **Dropdowns are Dash 3.x Radix selects** — `<button aria-haspopup="listbox">` with options portalled to
+- **Dropdowns are Dash 3.x Radix selects** — `<button aria-haspopup="listbox">` with options portaled to
   `body` as `[role=option]`. Scope by the trigger's `aria-controls`; match labels exactly ("Network
   Evolution", not "Evolution"; "Adam" also matches AdamW/NAdam/RAdam/Adamax).
 - **Slider commit rules differ by `updatemode`.** In-metrics replay slider (`metrics_panel.py:369`) is
@@ -416,7 +416,7 @@ cascor leg. The GPU box is shared — prove a process descends from *your* leg b
   (`decision_boundary.py:100`) declares **none**, so it is Dash-default `mouseup`. Check before you score.
 - **Dismiss `#welcome-modal` after any reload** — and note `#welcome-modal` *is* the `.modal-dialog`.
 
-### Judgement
+### Judgment
 
 - **A first-pass anomaly on this dashboard is more often the instrument or a documented race than a new
   defect.** Four plausible findings have dissolved on re-check: the "stuck" multi-candidate sub-group

@@ -6,7 +6,7 @@
 
 **Host**: the Linux host.
 
-**Why the session stopped**: context length. The session ran about nine hours of wall-clock, with a six-hour gap when the account ran out of usage credits, and the harness began signalling context summarisation. Nothing is blocked.
+**Why the session stopped**: context length. The session ran about nine hours of wall-clock, with a six-hour gap when the account ran out of usage credits, and the harness began signaling context summarization. Nothing is blocked.
 
 **The running log is newer than this file.** `tmp/flood4/session5/STATE_S5.txt` in the orchestrator worktree has one dated entry per event. Read its tail before anything else: entries after 09:15Z describe what this handoff calls "in flight".
 

@@ -111,7 +111,7 @@ The four owner rulings of 2026-09-24 are implemented and merged. What remains:
      the owner's gate.** #437 (X8) is **not** in 0.16.0; it ships in the next release. *(Corrected 2026-09-24. This
      line said no `v0.16.0` tag or Release existed and that 0.16.0 contained #437. Both were already false when this
      handoff was written, because the Release was published at 08:52Z.)*
-   - Y7's dropdown half: no `aria-disabled` on greyed options.
+   - Y7's dropdown half: no `aria-disabled` on grayed options.
    - A-N2 observations: O2–O5 (2026-09-23 handoff, item 4), plus **O9** above.
 
 ### Traps

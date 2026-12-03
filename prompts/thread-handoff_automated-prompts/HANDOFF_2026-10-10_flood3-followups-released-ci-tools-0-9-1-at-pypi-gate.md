@@ -93,7 +93,7 @@ Two follow-ons need an owner decision and have not been requested:
      - The stale-docs bundle in the §4 row "stale on `main`, outside every PR". It includes the `--params` claims in `run_experiment.py`.
    - juniper-data and juniper-data-client: the `pr-budget-alarm.yml` header claims a `jq` failure only warns.
    - juniper-data:
-     - The Quality Gate passes when an optional lane is cancelled.
+     - The Quality Gate passes when an optional lane is canceled.
      - `docs/DEVELOPER_CHEATSHEET.md` links `../AGENTS.md#adding-new-generators`, which has moved.
      - `docs/ci_cd/CICD_MANUAL.md:458` says CodeQL does not block.
      - `docs/DEVELOPER_CHEATSHEET.md:313`'s workflow list omits `sequence-safety.yml` and `main-verify.yml`.

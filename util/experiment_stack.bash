@@ -22,8 +22,15 @@
 #   * No repo .env is ever created, edited, or deleted; all per-run config is process env
 #     (hazard H-3 — cascor loads .env from CWD).
 #   * juniper-canopy is never started, and 8050 / 8051 are never used.
-#   * Teardown kills ONLY pids this run recorded (or the listener on a port this run
-#     recorded), and never deletes artifacts/.
+#   * Teardown kills ONLY processes that are provably this run's own (pid_is_this_runs:
+#     a cwd that is the RUN_DIR, or a run-scoped launch variable naming it), reached
+#     through a pidfile or a port this run recorded; it never deletes artifacts/, and
+#     says so (exit 1, teardown.json not_stopped) when a pidfile's process outlives it.
+#   * Port locks are taken by an atomic no-replace rename, never the mkdir binary
+#     (create_lockdir): uutils mkdir is not exclusive under concurrency (juniper-ml#2752).
+#     Each lock appears with an owner file naming its run already inside, and teardown
+#     releases a lock only when its owner file names the run, or when it has no owner
+#     file at all (only a launcher from before that fix makes those).
 #
 # Flags (exactly one action, plus options):
 #   --up                 Allocate ports, launch data -> cascor -> recurrence (health-gated).
@@ -260,6 +267,10 @@ EQUITIES_CACHE_DIR=""
 
 HELD_LOCK_PORTS=()
 SCRAPE_TARGETS=()
+# What teardown_run could not stop: a pidfile's process still alive after a refused kill (a reused pid excepted,
+# see stop_service), or a survivor of SIGKILL. Reported in teardown.json and turned into a non-zero exit, so a
+# refusal is never a silent success (juniper-ml#2752 review).
+NOT_STOPPED=()
 
 
 ###########################################################################################################################################################################################################
@@ -443,6 +454,15 @@ port_listener_pid() {
     printf '%s' "${out}"
 }
 
+# PIDs of EVERY process holding a LISTEN socket on a TCP port, one per line, first-seen order,
+# no duplicates (empty if nothing / ss unavailable). More than one is possible -- forked workers
+# share one socket, SO_REUSEPORT servers share a port, and a relay listens on the run's port
+# number at the gateway address -- so teardown must judge each, not just the first.
+port_listener_pids() {
+    local port="$1"
+    ss -tlnpH "sport = :${port}" 2>/dev/null | grep -oE 'pid=[0-9]+' | cut -d= -f2 | awk '!seen[$0]++' || true
+}
+
 # True when anything at all is listening on the port (no pid privileges required).
 port_in_use() {
     local port="$1" out
@@ -450,19 +470,154 @@ port_in_use() {
     [[ -n "${out}" ]]
 }
 
+# Take a port lock EXCLUSIVELY: `create_lockdir LOCKDIR [OWNER]`. Exit 0 = created, so the lock is
+# ours; 3 = something already exists at LOCKDIR, so another launcher holds it; anything else = the
+# primitive itself failed (stderr says why; 2 = an OSError such as a missing lock root, 127 = no
+# python3). 3, not 1: Python exits 1 for an uncaught exception too, and that must never read as "held".
+#
+# Deliberately NOT the mkdir binary. On this host /usr/bin/mkdir is uutils coreutils 0.10.0,
+# which stats the path first and, when the mkdir(2) that follows fails with EEXIST, stats it
+# again and exits 0 because the path is a directory. Every launcher that passes the pre-check
+# while another is creating the lock therefore "creates" it too: four same-second suite cells
+# were all handed data port 8110 that way (juniper-ml#2752; proven by injecting ENOENT into the
+# pre-check with strace).
+#
+# The lock is published WHOLE: a private staging dir beside it gets the owner file (OWNER, the run
+# id) first, and one renameat2(RENAME_NOREPLACE) then moves it to LOCKDIR, failing with EEXIST if
+# anything is there, so exactly one caller gets 0. Nothing looks at LOCKDIR before that call. A lock
+# therefore never exists without its owner: when os.mkdir made the lock and the owner file followed,
+# a stale teardown that read the lock in between took it for an ownerless one and deleted it under
+# its new holder (juniper-ml#2752 review, round 2). os.rename would not do: it replaces an EMPTY
+# directory, which is what a lock taken by a launcher from before that fix is. A failure removes the
+# staging dir, so a failed lock never blocks a port; a staging dir left by a killed call is named
+# .<port>.lock.<random> and blocks nothing. The lock stays a DIRECTORY, so the dry run's -d probe
+# sees it and a launcher from before the fix finds it existing.
+# -I -S: no user site, no PYTHON* variables, no cwd on sys.path, no site import.
+create_lockdir() {
+    python3 -I -S -c 'import ctypes, errno, os, sys, tempfile
+path, owner = sys.argv[1], sys.argv[2]
+parent, name = os.path.split(path)
+try:
+    staging = tempfile.mkdtemp(prefix="." + name + ".", dir=parent or ".")
+except OSError as exc:
+    sys.stderr.write("cannot create %s: %s\n" % (path, exc.strerror))
+    sys.exit(2)
+
+
+def discard():
+    try:
+        os.unlink(os.path.join(staging, "owner"))
+    except FileNotFoundError:
+        pass
+    except OSError as exc:
+        sys.stderr.write("cannot remove %s/owner: %s\n" % (staging, exc.strerror))
+    try:
+        os.rmdir(staging)
+    except OSError as exc:
+        sys.stderr.write("cannot remove %s: %s\n" % (staging, exc.strerror))
+
+
+if owner:
+    try:
+        with open(os.path.join(staging, "owner"), "x") as handle:
+            handle.write(owner + "\n")
+    except OSError as exc:
+        sys.stderr.write("cannot record the owner of %s: %s\n" % (path, exc.strerror))
+        discard()
+        sys.exit(2)
+try:
+    renameat2 = ctypes.CDLL(None, use_errno=True).renameat2
+except AttributeError:
+    sys.stderr.write("cannot create %s: this C library has no renameat2\n" % path)
+    discard()
+    sys.exit(2)
+renameat2.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint)
+AT_FDCWD, RENAME_NOREPLACE = -100, 1
+if renameat2(AT_FDCWD, os.fsencode(staging), AT_FDCWD, os.fsencode(path), RENAME_NOREPLACE) == 0:
+    sys.exit(0)
+err = ctypes.get_errno()
+discard()
+if err == errno.EEXIST:
+    sys.exit(3)
+sys.stderr.write("cannot create %s: %s\n" % (path, os.strerror(err)))
+sys.exit(2)' "$1" "${2:-}"
+}
+
+# Release a port lock: `release_lockdir PORT OWNER`. Returns 0 when no lock is left at the path (this
+# call removed it, or none was there), 4 when its owner file names another run, and 5 when it is not a
+# lock this function may remove, or the removal failed. 4 and 5 leave it in place and log why.
+#
+# The owner check: without it a second --down of a torn-down run, or --all-mine over old runs, freed
+# every port its ports.json named, including ports live runs had since taken (juniper-ml#2752 review).
+# An owner file is deleted only when it names OWNER. Every lock create_lockdir takes for a live --up
+# names its run, so a lock with no owner file was taken by a launcher from before that fix; it gets a
+# bare rmdir, which fails, and leaves the lock, if anything appeared in it meanwhile. Two teardowns of
+# ONE run at the same instant can still race each other here; nothing runs two.
+# 5 covers a lockdir that is a symlink or no directory, an owner entry that is not a regular file or
+# names no run, and any entry besides owner: deleting through a symlink, or emptying a lock of its
+# owner and then failing to remove it, would leave a lock that every later teardown takes for ownerless.
+release_lockdir() {
+    local port="$1" owner="$2" lockdir="${LOCK_ROOT}/${1}.lock" holder="" entry
+    if [[ ! -e "${lockdir}" && ! -L "${lockdir}" ]]; then return 0; fi
+    if [[ -L "${lockdir}" || ! -d "${lockdir}" ]]; then
+        log "port ${port}: ${lockdir} is a symlink or not a directory, so not a lock — left in place"
+        return 5
+    fi
+    for entry in "${lockdir}"/* "${lockdir}"/.[!.]* "${lockdir}"/..?*; do
+        [[ -e "${entry}" || -L "${entry}" ]] || continue
+        if [[ "${entry##*/}" != "owner" ]]; then
+            log "port ${port}: ${lockdir} holds '${entry##*/}', which no lock holds — left in place"
+            return 5
+        fi
+    done
+    if [[ -e "${lockdir}/owner" || -L "${lockdir}/owner" ]]; then
+        if [[ -L "${lockdir}/owner" || ! -f "${lockdir}/owner" ]]; then
+            log "port ${port}: ${lockdir}/owner is not a regular file — left in place"
+            return 5
+        fi
+        { IFS= read -r holder <"${lockdir}/owner"; } 2>/dev/null || true
+        # A hand-edited owner may carry a CR (CRLF) or padding; a run id never does.
+        holder="${holder#"${holder%%[![:space:]]*}"}"
+        holder="${holder%"${holder##*[![:space:]]}"}"
+        if [[ -z "${holder}" ]]; then
+            log "port ${port}: ${lockdir}/owner names no run — left in place"
+            return 5
+        fi
+        if [[ "${holder}" != "${owner}" ]]; then
+            log "port ${port}: its lock is held by run ${holder}, not ${owner:-this run} — left in place"
+            return 4
+        fi
+        rm -f "${lockdir}/owner" 2>/dev/null || true
+    fi
+    if ! rmdir "${lockdir}" 2>/dev/null; then
+        log "port ${port}: could not remove ${lockdir} — left in place"
+        return 5
+    fi
+    return 0
+}
+
 # Allocate the first free port in [min,max] and hold its lockdir for the run.
 #
 # Sets the global ALLOCATED_PORT (rather than printing) so the HELD_LOCK_PORTS append is
 # not lost to a command-substitution subshell.
 #
-# `mkdir` is atomic, so the lockdir SERIALISES experiment launchers against each other.
-# It cannot serialise us against a third party that is not participating in the protocol:
-# a foreign process may still bind the port between our `ss` probe and the service's own
-# bind. That residual race is deliberately NOT papered over — it surfaces as the service's
-# own bind failure, which the health gate turns into a loud timeout (plan H-1).
+# create_lockdir is exclusive, so the lockdir SERIALIZES experiment launchers that share the
+# lock root and carry juniper-ml#2752's fix against each other. It cannot serialize us against a
+# party outside that protocol (a launcher with another lock root, one from before the fix, or a
+# foreign process): it may still bind the port between our `ss` probe and the service's own bind.
+# That residual race is deliberately NOT papered over, but it is not always loud either. The other
+# party's server can answer our health gate, so the race surfaces as record_listener_pid's refusal
+# of a listener that is not this run's, failing the leg. Our own server may then live on with no
+# socket (uvloop swallows a listen() that fails after bind()), out of teardown's reach: it holds no
+# pidfile and no listener (juniper-ml#2763). Only when nothing answers does the health gate's
+# timeout name the bind failure (plan H-1).
+#
+# A lock primitive that FAILS (as opposed to finding the lock held) ends the allocation loudly:
+# skipping on, as a bare `mkdir … 2>/dev/null` did, would report every port "locked or in use"
+# and hide the real cause.
 ALLOCATED_PORT=""
 allocate_port() {
-    local svc="$1" min="$2" max="$3" port lockdir
+    local svc="$1" min="$2" max="$3" port lockdir lock_rc
     ALLOCATED_PORT=""
     port="${min}"
     while (( port <= max )); do
@@ -474,13 +629,20 @@ allocate_port() {
                 ALLOCATED_PORT="${port}"
                 return 0
             fi
-        elif mkdir "${lockdir}" 2>/dev/null; then
-            if port_in_use "${port}"; then
-                rmdir "${lockdir}" 2>/dev/null || true
-            else
-                HELD_LOCK_PORTS+=("${port}")
-                ALLOCATED_PORT="${port}"
-                return 0
+        else
+            lock_rc=0
+            create_lockdir "${lockdir}" "${RUN_ID:-}" || lock_rc=$?
+            if (( lock_rc == 0 )); then
+                if port_in_use "${port}"; then
+                    release_lockdir "${port}" "${RUN_ID:-}" || true
+                else
+                    HELD_LOCK_PORTS+=("${port}")
+                    ALLOCATED_PORT="${port}"
+                    return 0
+                fi
+            elif (( lock_rc != 3 )); then
+                log "ERROR: cannot take the ${svc} port lock ${lockdir} (create_lockdir exit ${lock_rc}; 2 = see its message above, 127 = no python3 on PATH) — not allocating"
+                return 1
             fi
         fi
         port=$(( port + 1 ))
@@ -492,16 +654,17 @@ allocate_port() {
 release_port_lock() {
     local port="$1"
     [[ -n "${port}" ]] || return 0
-    announce "rmdir ${LOCK_ROOT}/${port}.lock   # release the port lock"
+    announce "rmdir ${LOCK_ROOT}/${port}.lock   # release the port lock, unless its owner file names another run"
     if is_dry; then return 0; fi
-    rmdir "${LOCK_ROOT}/${port}.lock" 2>/dev/null || true
+    release_lockdir "${port}" "${TARGET_RUN_ID}"
 }
 
+# release_lockdir logs any lock it leaves; under set -e its status must not end the caller's cleanup.
 release_held_locks() {
     local port
     for port in "${HELD_LOCK_PORTS[@]:-}"; do
         [[ -n "${port}" ]] || continue
-        rmdir "${LOCK_ROOT}/${port}.lock" 2>/dev/null || true
+        release_lockdir "${port}" "${RUN_ID:-}" || true
     done
     HELD_LOCK_PORTS=()
 }
@@ -513,6 +676,64 @@ release_held_locks() {
 proc_cmdline() {
     local pid="$1"
     tr '\0' ' ' <"/proc/${pid}/cmdline" 2>/dev/null || true
+}
+
+# PID's start time (clock ticks after boot, field 22 of /proc/PID/stat), or nothing. A pid and its start
+# time name one process for good: exec (nohup -> socat) keeps both, while a reused pid starts later.
+# The fields are counted after the last ')', since the command name (field 2) may hold spaces.
+proc_starttime() {
+    local pid="$1" stat=""
+    local -a fields=()
+    [[ "${pid}" =~ ^[0-9]+$ ]] || return 0
+    stat="$(cat "/proc/${pid}/stat" 2>/dev/null || true)"
+    [[ "${stat}" == *") "* ]] || return 0
+    read -r -a fields <<<"${stat##*) }"
+    printf '%s' "${fields[19]:-}"
+}
+
+# True when PID is provably a process THIS run launched (juniper-ml#2752). Two run identities count:
+#   * its cwd IS the RUN_DIR: data_up, recurrence_up and relay_up launch from it;
+#   * one of the RUN-SCOPED launch variables below names a path at or under the RUN_DIR. Every leg sets
+#     at least one (cascor runs from CASCOR_SRC_DIR, so it relies on these). Only these keys: OLDPWD, or a
+#     --shared-equities-cache path that happens to lie in some run dir, says nothing about who launched it.
+# A worker a service forks inherits both. The cmdline cannot make this call: two runs handed one port
+# record byte-identical cmdlines, so when one run's pidfile named its neighbor's server (main recorded the
+# first listener `ss` named), the verified kill path could not tell the two apart.
+# Paths are compared as spelled (trailing slashes dropped) and physically (`pwd -P`), so a RUN_DIR
+# reached through a symlink, or a `--down ID/` typed with a slash, still matches. A variable counts only
+# when its value is absolute and has no . or .. segment. Reads /proc, like the rest of this script
+# (Linux only).
+pid_is_this_runs() {
+    local pid="$1" run_dir="${RUN_DIR%/}" physical="" cwd="" entry key value resolved
+    local -a keys=(JUNIPER_DATA_STORAGE_PATH JUNIPER_CASCOR_SNAPSHOTS_DIR JUNIPER_CASCOR_LOG_DIR JUNIPER_RECURRENCE_SNAPSHOTS_DIR)
+    [[ "${pid}" =~ ^[0-9]+$ && -n "${run_dir}" ]] || return 1
+    physical="$(cd "${run_dir}" 2>/dev/null && pwd -P || true)"
+    cwd="$(readlink "/proc/${pid}/cwd" 2>/dev/null || true)"
+    if [[ -n "${cwd}" && ( "${cwd}" == "${run_dir}" || "${cwd}" == "${physical:-${run_dir}}" ) ]]; then
+        return 0
+    fi
+    [[ -r "/proc/${pid}/environ" ]] || return 1
+    while IFS= read -r -d '' entry || [[ -n "${entry}" ]]; do
+        key="${entry%%=*}"
+        [[ " ${keys[*]} " == *" ${key} "* ]] || continue
+        value="${entry#*=}"
+        # Only an absolute path with no . or .. segment counts. A relative value names a path only from its own process's
+        # cwd, never from this one's; "<RUN_DIR>/../<other run>/data" starts with RUN_DIR as spelled but names the other run.
+        [[ "${value}" == /* ]] || continue
+        case "${value}/" in
+            */./* | */../*) continue ;;
+        esac
+        case "${value}" in
+            "${run_dir}" | "${run_dir}"/*) return 0 ;;
+        esac
+        if [[ -n "${physical}" ]]; then
+            resolved="$(cd "${value}" 2>/dev/null && pwd -P || true)"
+            case "${resolved}" in
+                "${physical}" | "${physical}"/*) return 0 ;;
+            esac
+        fi
+    done 2>/dev/null <"/proc/${pid}/environ"
+    return 1
 }
 
 # Poll a health URL until 200 or timeout (live mode only).
@@ -569,11 +790,28 @@ wait_for_health() {
 # signal while the servers lived on. So the launcher never records `$!` for a service; it
 # asks `ss -tlnpH "sport = :<port>"` who actually owns the listening socket, and stores the
 # process' cmdline alongside so teardown can prove identity before it kills anything.
+#
+# Only a listener that is provably THIS run's (pid_is_this_runs) is recorded. The first listener
+# `ss` names need not be: run 20261202T013550Z-6ce6, handed a neighbor's port, recorded the
+# neighbor's server, and its verified pidfile path would then kill that neighbor, whose cmdline
+# matched byte for byte (juniper-ml#2752). A port answering health with no listener of ours
+# fails the leg instead.
 record_listener_pid() {
-    local svc="$1" port="$2" pid
-    pid="$(port_listener_pid "${port}")"
-    if [[ -z "${pid}" ]]; then
+    local svc="$1" port="$2" pid="" candidate found=0
+    for candidate in $(port_listener_pids "${port}"); do
+        found=1
+        if pid_is_this_runs "${candidate}"; then
+            pid="${candidate}"
+            break
+        fi
+        log "${svc}: listener pid ${candidate} on ${port} is NOT this run's (neither its cwd nor a run-scoped launch variable names ${RUN_DIR}) — not recording it"
+    done
+    if (( found == 0 )); then
         log "ERROR: ${svc} answered health on ${port} but no listener pid resolved via ss"
+        return 1
+    fi
+    if [[ -z "${pid}" ]]; then
+        log "ERROR: ${svc} answered health on ${port}, but no listener on it is this run's — another process holds the port; refusing to record it"
         return 1
     fi
     printf '%s\n' "${pid}" >"${RUN_DIR}/${svc}.pid"
@@ -604,9 +842,14 @@ terminate_pid() {
     return 0
 }
 
-# Kill a pid only if it is alive, owned by the current user, and still running the exact
-# cmdline recorded at launch (pid-reuse guard). Returns 1 when it refuses, so the caller
-# can fall back to the recorded port.
+# Kill a pid only if it is alive, owned by the current user, still running the cmdline recorded at
+# launch when one was (pid-reuse guard; "" skips that comparison), and provably THIS run's
+# (pid_is_this_runs). Returns 1 when it refuses, so the caller can fall back to the recorded port.
+#
+# The run-ownership check is what a matching cmdline cannot provide: a pidfile written before
+# juniper-ml#2752's fix can name a neighbor run's service on a shared port, with a cmdline that
+# matches byte for byte. Every process this launcher starts carries a run identity, relays included
+# (relay_up launches socat from the RUN_DIR), so nothing it started is exempt.
 kill_verified_pid() {
     local pid="$1" label="$2" recorded="$3" owner live
     if [[ ! "${pid}" =~ ^[0-9]+$ ]]; then
@@ -625,6 +868,10 @@ kill_verified_pid() {
     live="$(proc_cmdline "${pid}")"
     if [[ -n "${recorded}" && "${live}" != "${recorded}" ]]; then
         log "${label}: pid ${pid} cmdline changed since launch — refusing to kill (pid reuse)"
+        return 1
+    fi
+    if ! pid_is_this_runs "${pid}"; then
+        log "${label}: pid ${pid} is NOT this run's (neither its cwd nor a run-scoped launch variable names ${RUN_DIR}) — refusing to kill it; another run or process owns it"
         return 1
     fi
     terminate_pid "${pid}" "${label}"
@@ -848,7 +1095,8 @@ data_up() {
             nohup env "${gil_env[@]}" "${python_bin}" -m juniper_data --host 127.0.0.1 --port "${DATA_PORT}" >"${LOG_DIR}/juniper-data.log" 2>&1 &
     )
     # No `$!` here on purpose — F-6. The pid is resolved from the listener below.
-    # The liveness pattern carries this run's port so it can never match a sibling run.
+    # The liveness pattern carries this run's port, so it matches no sibling run on another port. It cannot tell
+    # runs handed ONE port apart (juniper-ml#2752); record_listener_pid's ownership check does.
     wait_for_health "juniper-data" "http://127.0.0.1:${DATA_PORT}/v1/health" "${HEALTH_TIMEOUT}" "-m juniper_data .*--port ${DATA_PORT}" || return 1
     record_listener_pid "juniper-data" "${DATA_PORT}" || return 1
 }
@@ -1074,17 +1322,24 @@ discover_gateway_ip() {
 }
 
 relay_up() {
-    local svc="$1" port="$2"
-    announce "socat \"TCP-LISTEN:${port},bind=${GATEWAY_IP},fork,reuseaddr\" \"TCP:127.0.0.1:${port}\"   # ${svc} relay -> ${RUN_DIR}/relays/${svc}.pid"
+    local svc="$1" port="$2" pid
+    announce "cd ${RUN_DIR} && socat \"TCP-LISTEN:${port},bind=${GATEWAY_IP},fork,reuseaddr\" \"TCP:127.0.0.1:${port}\"   # ${svc} relay -> ${RUN_DIR}/relays/${svc}.pid"
     if is_dry; then return 0; fi
     ensure_dir "${RUN_DIR}/relays"
-    # socat is exec'd directly (no `cd &&` subshell), so `$!` IS the relay process here —
-    # the F-6 wrapper-pid class does not apply. The relay also never binds 127.0.0.1, so
+    # The subshell `exec`s nohup, which execs socat, so `$!` IS the relay process here -- the F-6
+    # wrapper-pid class does not apply. The relay also never binds 127.0.0.1, so
     # `ss -tlnpH "sport = :<port>"` could not disambiguate it from the app anyway.
-    nohup socat "TCP-LISTEN:${port},bind=${GATEWAY_IP},fork,reuseaddr" "TCP:127.0.0.1:${port}" >"${LOG_DIR}/relay-${svc}.log" 2>&1 &
-    printf '%s\n' "$!" >"${RUN_DIR}/relays/${svc}.pid"
-    proc_cmdline "$!" >"${RUN_DIR}/relays/${svc}.cmdline"
-    log "${svc}: relay pid $(cat "${RUN_DIR}/relays/${svc}.pid") on ${GATEWAY_IP}:${port}"
+    # It runs FROM THE RUN_DIR: that cwd is the run identity teardown checks before it kills anything
+    # (pid_is_this_runs; juniper-ml#2752).
+    (cd "${RUN_DIR}" && exec nohup socat "TCP-LISTEN:${port},bind=${GATEWAY_IP},fork,reuseaddr" "TCP:127.0.0.1:${port}") >"${LOG_DIR}/relay-${svc}.log" 2>&1 &
+    pid="$!"
+    printf '%s\n' "${pid}" >"${RUN_DIR}/relays/${svc}.pid"
+    # The relay's start time, bridge_down's pid-reuse guard. Unlike the cmdline, it is final at fork.
+    printf '%s\n' "$(proc_starttime "${pid}")" >"${RUN_DIR}/relays/${svc}.start"
+    # Evidence only. Read this early, it often records nohup's cmdline, or an empty one read mid-exec, so
+    # bridge_down verifies the relay by its run identity and start time, not by this.
+    proc_cmdline "${pid}" >"${RUN_DIR}/relays/${svc}.cmdline"
+    log "${svc}: relay pid ${pid} on ${GATEWAY_IP}:${port}"
 }
 
 # The §7.2 target file: one entry per scraped service, four labels, run-scoped.
@@ -1143,21 +1398,40 @@ bridge_up() {
 }
 
 bridge_down() {
-    local pidfile svc pid recorded
+    local pidfile svc pid started live
     announce "rm -f ${TARGETS_DIR}/${TARGET_RUN_ID}.json   # stop scraping this run"
     if ! is_dry; then
         rm -f "${TARGETS_DIR}/${TARGET_RUN_ID}.json" || true
     fi
     [[ -d "${RUN_DIR}/relays" ]] || return 0
     for pidfile in "${RUN_DIR}"/relays/*.pid; do
-        [[ -e "${pidfile}" ]] || continue
+        [[ -e "${pidfile}" || -L "${pidfile}" ]] || continue
         svc="$(basename "${pidfile}" .pid)"
         announce "kill \$(cat ${pidfile})   # ${svc} relay"
         if is_dry; then continue; fi
+        if [[ -L "${pidfile}" || ! -f "${pidfile}" ]]; then
+            log "relay/${svc}: ${pidfile} is a symlink or not a regular file, so no pidfile relay_up wrote — skipped"
+            continue
+        fi
         pid="$(cat "${pidfile}" 2>/dev/null || true)"
-        recorded="$(cat "${RUN_DIR}/relays/${svc}.cmdline" 2>/dev/null || true)"
-        kill_verified_pid "${pid}" "relay/${svc}" "${recorded}" || true
-        rm -f "${pidfile}" "${RUN_DIR}/relays/${svc}.cmdline" || true
+        # A relay that died before teardown leaves its pid free for reuse, by an operator's shell in the RUN_DIR, say,
+        # which the run-identity check below would take for the relay. The start time relay_up recorded tells them apart.
+        # A relay from before juniper-ml#2752's fix has no record, and is judged by its run identity alone.
+        started="$(cat "${RUN_DIR}/relays/${svc}.start" 2>/dev/null || true)"
+        live="$(proc_starttime "${pid}")"
+        if [[ -n "${started}" && -n "${live}" && "${live}" != "${started}" ]]; then
+            log "relay/${svc}: pid ${pid} started after the relay did (start time ${live}, not ${started}) — the relay is gone and its pid was reused; not stopping it"
+            rm -f "${pidfile}" "${RUN_DIR}/relays/${svc}.cmdline" "${RUN_DIR}/relays/${svc}.start" || true
+            continue
+        fi
+        # By run identity (it runs from the RUN_DIR), not by the cmdline relay_up read right after `$!`.
+        # A refusal keeps the pidfile and is reported, never silently dropped.
+        if kill_verified_pid "${pid}" "relay/${svc}" ""; then
+            rm -f "${pidfile}" "${RUN_DIR}/relays/${svc}.cmdline" "${RUN_DIR}/relays/${svc}.start" || true
+        else
+            log "relay/${svc}: NOT stopped — kept ${pidfile}"
+            NOT_STOPPED+=("relay/${svc}")
+        fi
     done
 }
 
@@ -1179,6 +1453,8 @@ do_up() {
     if ! is_dry; then
         require_cmd ss
         require_cmd curl
+        # create_lockdir's exclusive mkdir (juniper-ml#2752).
+        require_cmd python3
         ensure_dir "${RUN_ROOT}"
         ensure_dir "${LOCK_ROOT}"
     fi
@@ -1254,7 +1530,7 @@ do_up() {
         log "ERROR: bring-up failed — tearing the partial run back down (logs kept under ${LOG_DIR})"
         if ! is_dry; then
             TARGET_RUN_ID="${RUN_ID}"
-            teardown_run "${RUN_ID}"
+            teardown_run "${RUN_ID}" || true
         fi
         return 1
     fi
@@ -1266,7 +1542,7 @@ do_up() {
             log "ERROR: grafana bridge failed — tearing the run back down (logs kept under ${LOG_DIR})"
             if ! is_dry; then
                 TARGET_RUN_ID="${RUN_ID}"
-                teardown_run "${RUN_ID}"
+                teardown_run "${RUN_ID}" || true
             fi
             return 1
         fi
@@ -1288,11 +1564,19 @@ do_up() {
 # Action: --down
 ###########################################################################################################################################################################################################
 # Stop one service: recorded pid FIRST (verified), then kill-by-port as a fallback that is
-# confined to the port this run recorded.
+# confined to the port this run recorded. Both go through kill_verified_pid, so both kill only a
+# process that is provably this run's own (pid_is_this_runs); a listener on that port that is not
+# is logged and left alive. Before juniper-ml#2752's fix, a run handed a neighbor's port could hold
+# a pidfile naming the neighbor's server, and the fallback killed the first listener `ss` named,
+# checked only by uid: either path could tear the neighbor down mid-cell.
+#
+# Returns 1 when the process its pidfile names is still alive afterwards (the kill was refused, or it
+# survived SIGKILL): teardown_run then reports the service as NOT stopped instead of stopped. A pid since
+# reused (another cmdline, and no identity of this run) is not that process, so it counts as stopped.
 stop_service() {
     local svc="$1" port="$2"
     local pidfile="${RUN_DIR}/${svc}.pid"
-    local pid recorded fallback_pid
+    local pid="" recorded="" fallback_pid
     if [[ -f "${pidfile}" ]]; then
         pid="$(cat "${pidfile}" 2>/dev/null || true)"
         recorded="$(cat "${RUN_DIR}/${svc}.cmdline" 2>/dev/null || true)"
@@ -1300,6 +1584,7 @@ stop_service() {
         if ! is_dry; then
             if kill_verified_pid "${pid}" "${svc}" "${recorded}"; then
                 rm -f "${pidfile}" "${RUN_DIR}/${svc}.cmdline" || true
+                pid=""
             else
                 log "${svc}: pidfile path refused — falling back to the recorded port ${port:-none}"
             fi
@@ -1308,20 +1593,39 @@ stop_service() {
         log "${svc}: no pidfile recorded"
     fi
 
-    [[ -n "${port}" ]] || return 0
-    announce "kill \$(ss -tlnpH \"sport = :${port}\" | grep -oE 'pid=[0-9]+' | cut -d= -f2)   # ${svc}: fallback, ONLY this run's recorded port"
+    if [[ -n "${port}" ]]; then
+        announce "kill <each listener on :${port} whose cwd or run-scoped launch env names ${RUN_DIR}>   # ${svc}: fallback, ONLY this run's recorded port, ONLY this run's own listeners"
+        if is_dry; then return 0; fi
+        # Every listener, not just the first (see port_listener_pids); kill_verified_pid refuses any not this run's.
+        for fallback_pid in $(port_listener_pids "${port}"); do
+            kill_verified_pid "${fallback_pid}" "${svc} (by port ${port})" "" || true
+        done
+        if port_in_use "${port}"; then
+            log "WARNING: ${svc}: port ${port} still has a listener after teardown — inspect it before reusing the range"
+        fi
+    fi
     if is_dry; then return 0; fi
-    fallback_pid="$(port_listener_pid "${port}")"
-    if [[ -n "${fallback_pid}" ]]; then
-        kill_verified_pid "${fallback_pid}" "${svc} (by port ${port})" "" || true
+    # The fallback may have stopped the process the pidfile names (a refused cmdline, then killed as this run's own listener).
+    if [[ "${pid}" =~ ^[0-9]+$ ]] && kill -0 "${pid}" 2>/dev/null; then
+        # Still alive. A pid that now runs another cmdline AND carries no identity of this run was reused (the
+        # F-6 pid-reuse case): the recorded process is gone, so it is no failure.
+        # A neighbor's process with the recorded cmdline (the shape of ...-6ce6's pidfile), or one of this run's
+        # own that could not be stopped, is reported.
+        if [[ -n "${recorded}" && "$(proc_cmdline "${pid}")" != "${recorded}" ]] && ! pid_is_this_runs "${pid}"; then
+            log "${svc}: pid ${pid} now runs another process (not the recorded cmdline, not this run's) — the recorded process is gone"
+        else
+            log "${svc}: NOT stopped — pid ${pid} (its pidfile) is still alive; kept ${pidfile}"
+            return 1
+        fi
     fi
-    if port_in_use "${port}"; then
-        log "WARNING: ${svc}: port ${port} still has a listener after teardown — inspect it before reusing the range"
-    fi
+    rm -f "${pidfile}" "${RUN_DIR}/${svc}.cmdline" 2>/dev/null || true
+    return 0
 }
 
+# ports_released: the run's ports whose lock no longer exists (this teardown removed it, or it was already gone).
+# ports_kept: those whose lock release_lockdir left in place (another run holds it, or it is no lock it may remove).
 write_teardown_json() {
-    local stopped="$1" ports="$2"
+    local stopped="$1" ports="$2" not_stopped="${3:-}" kept="${4:-}"
     if is_dry; then return 0; fi
     [[ -d "${RUN_DIR}" ]] || return 0
     cat >"${RUN_DIR}/teardown.json" <<TEARDOWN
@@ -1329,7 +1633,9 @@ write_teardown_json() {
   "run_id": "${TARGET_RUN_ID}",
   "torn_down_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "services_stopped": [${stopped}],
+  "not_stopped": [${not_stopped}],
   "ports_released": [${ports}],
+  "ports_kept": [${kept}],
   "target_file_removed": "${TARGETS_DIR}/${TARGET_RUN_ID}.json",
   "artifacts_kept": "${RUN_DIR}/artifacts"
 }
@@ -1337,8 +1643,9 @@ TEARDOWN
 }
 
 teardown_run() {
-    local run_id="$1" ports_file data_port cascor_port recurrence_port stopped=() released=()
+    local run_id="$1" ports_file data_port cascor_port recurrence_port stopped=() released=() kept=() svc svc_port
     TARGET_RUN_ID="${run_id}"
+    NOT_STOPPED=()
     RUN_DIR="${RUN_ROOT}/${run_id}"
     LOG_DIR="${RUN_DIR}/logs"
     ports_file="${RUN_DIR}/ports.json"
@@ -1358,28 +1665,44 @@ teardown_run() {
     # Relays + target file first: stop publishing before the endpoints disappear.
     bridge_down
 
-    # Reverse of bring-up order: recurrence -> cascor -> data.
-    if [[ -n "${recurrence_port}" || -f "${RUN_DIR}/juniper-recurrence.pid" ]]; then
-        stop_service "juniper-recurrence" "${recurrence_port}"
-        stopped+=("\"juniper-recurrence\"")
-    fi
-    if [[ -n "${cascor_port}" || -f "${RUN_DIR}/juniper-cascor.pid" ]]; then
-        stop_service "juniper-cascor" "${cascor_port}"
-        stopped+=("\"juniper-cascor\"")
-    fi
-    if [[ -n "${data_port}" || -f "${RUN_DIR}/juniper-data.pid" ]]; then
-        stop_service "juniper-data" "${data_port}"
-        stopped+=("\"juniper-data\"")
-    fi
-
-    local port
-    for port in "${data_port}" "${cascor_port}" "${recurrence_port}"; do
-        [[ -n "${port}" ]] || continue
-        release_port_lock "${port}"
-        released+=("${port}")
+    # Reverse of bring-up order: recurrence -> cascor -> data. A service whose pidfile still names a
+    # live process afterwards is NOT stopped, and says so (stop_service).
+    for svc in juniper-recurrence juniper-cascor juniper-data; do
+        case "${svc}" in
+            juniper-recurrence) svc_port="${recurrence_port}" ;;
+            juniper-cascor) svc_port="${cascor_port}" ;;
+            *) svc_port="${data_port}" ;;
+        esac
+        [[ -n "${svc_port}" || -f "${RUN_DIR}/${svc}.pid" ]] || continue
+        if stop_service "${svc}" "${svc_port}"; then
+            stopped+=("\"${svc}\"")
+        else
+            NOT_STOPPED+=("${svc}")
+        fi
     done
 
-    write_teardown_json "$(join_by , "${stopped[@]:-}")" "$(join_by , "${released[@]:-}")"
+    # A lock left in place (release_lockdir 4 or 5, logged there) is not one this run released: it goes to ports_kept.
+    local port lock_rc
+    for port in "${data_port}" "${cascor_port}" "${recurrence_port}"; do
+        [[ -n "${port}" ]] || continue
+        lock_rc=0
+        release_port_lock "${port}" || lock_rc=$?
+        if (( lock_rc == 0 )); then
+            released+=("${port}")
+        else
+            kept+=("${port}")
+        fi
+    done
+
+    local quoted=() item
+    for item in "${NOT_STOPPED[@]:-}"; do
+        if [[ -n "${item}" ]]; then quoted+=("\"${item}\""); fi
+    done
+    write_teardown_json "$(join_by , "${stopped[@]:-}")" "$(join_by , "${released[@]:-}")" "$(join_by , "${quoted[@]:-}")" "$(join_by , "${kept[@]:-}")"
+    if (( ${#quoted[@]} > 0 )); then
+        log "ERROR: teardown of ${run_id} did not stop ${#quoted[@]} pidfile process(es): ${NOT_STOPPED[*]} (see the NOT stopped lines above; their pidfiles are kept)"
+        return 1
+    fi
     log "Teardown complete for ${run_id}; artifacts kept at ${RUN_DIR}/artifacts (never deleted)"
 }
 
@@ -1404,6 +1727,11 @@ do_down() {
             [[ -d "${run_dir}" ]] || continue
             run_id="$(basename "${run_dir}")"
             [[ "${run_id}" == .* ]] && continue
+            # The glob's trailing slash matches a symlink to a dir too: its target is a run of its own, torn down by name.
+            if [[ -L "${run_dir%/}" ]]; then
+                log "Skipping ${run_id}: a symlink, not a run dir"
+                continue
+            fi
             teardown_run "${run_id}" || rc=1
         done
         return "${rc}"
@@ -1588,6 +1916,23 @@ if [[ "${ACTION}" == "down" ]]; then
     if (( ALL_MINE == 1 )) && [[ -n "${TARGET_RUN_ID}" ]]; then
         log "ERROR: --down takes a RUN_ID or --all-mine, not both"
         usage
+        exit 2
+    fi
+fi
+
+# A RUN_ID names a directory directly under the run root: a trailing slash (shell completion adds one)
+# is dropped, and anything that is not a plain name is refused, so RUN_DIR is spelled one way only
+# (pid_is_this_runs compares paths) and can never point outside the run root.
+if [[ -n "${TARGET_RUN_ID}" ]]; then
+    while [[ "${TARGET_RUN_ID}" == */ ]]; do TARGET_RUN_ID="${TARGET_RUN_ID%/}"; done
+    if [[ ! "${TARGET_RUN_ID}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+        log "ERROR: '${TARGET_RUN_ID}' is not a run id (a plain name such as 20261202T013550Z-6ce6, no '/')"
+        exit 2
+    fi
+    # A symlink (runs/latest, say) would tear its target down under the link's name: the target's lock "held by run
+    # <target>, not latest" and kept, its target file left, its teardown.json mislabeled. Name the run itself.
+    if [[ -L "${RUN_ROOT}/${TARGET_RUN_ID}" ]]; then
+        log "ERROR: '${TARGET_RUN_ID}' is a symlink in the run root, not a run dir; give the run id it points to"
         exit 2
     fi
 fi

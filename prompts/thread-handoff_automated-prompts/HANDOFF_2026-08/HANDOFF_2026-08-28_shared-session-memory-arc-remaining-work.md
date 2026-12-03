@@ -250,7 +250,7 @@ retracted "~47"). The two criticals: item B originally told the reader to write 
 the repo's `prompt-validator` custom agent (rubric R1–R5; anchor re-probe) returned **FAIL, 1 major /
 6 minor** — the major was introduced by round 1's fix: a "re-raise at 22,000 bytes" trigger this
 session invented, stated under owner decisions against the owner's recorded "nears the 24.4 KB read
-limit" — now quoted verbatim and the figure re-labelled a proposal; an adversarial fact-checker
+limit" — now quoted verbatim and the figure re-labeled a proposal; an adversarial fact-checker
 0 / 3 / 10 (the "Closed" line conflated worktree convergence with the settings asymmetry — split;
 G3 exit codes; window-dependence of cascor's max commit; UTC merge stamps); a fresh-session
 procedure audit 0 / 4 / 12 (the dup-guard said the cut session owned item B; G3's single `--dest`

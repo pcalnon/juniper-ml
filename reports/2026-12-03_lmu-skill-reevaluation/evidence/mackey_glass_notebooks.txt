@@ -1,0 +1,19 @@
+Mackey-Glass in the LMU paper's own code (re-derived by the orchestrator, 2026-12-03; plan Part 3.3)
+
+Source: repository abr/keras-lmu (formerly abr/neurips2019, the paper's footnote link), notebook
+experiments/mackey-glass.ipynb, read as JSON (never run).
+
+Branch 'paper' (head 16ff3d40): generate_data(...) sets
+    Y = X[:, :-predict_length, :]
+    X = X[:, predict_length:, :]      (predict_length = 15)
+  so the target at step t is the series 15 steps BEFORE the input at t: a 15-step recall, not a forecast.
+  Printed NRMSE x100: LSTM 7.940, LMU 5.438, Hybrid 5.049, Baseline 162.274 (= the 2019 paper's Table 2).
+
+Branch 'fix-mackey-glass' (commit 9e28b7f683, 2020-01-10, "Add bias to LMU and fix Mackey Glass experiment";
+the branch head 40df9279eb only adds trained .hdf5 models): generate_data(...) sets
+    Y = X[:, predict_length:, :]
+    X = X[:, :-predict_length, :]
+  a true 15-step forecast.
+  Printed NRMSE x100: LSTM 5.872, LMU 4.873, Hybrid 4.473, Baseline 162.400
+  (= Chilkuri and Eliasmith 2021, arXiv 2102.11417, Table 3: LSTM 0.059, LMU 0.049, Hybrid 0.045; their single-layer
+  model on the untrained memory: 0.044).

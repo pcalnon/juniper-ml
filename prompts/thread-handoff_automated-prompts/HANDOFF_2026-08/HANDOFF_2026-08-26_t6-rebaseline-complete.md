@@ -3,7 +3,7 @@
 Successor to
 [`HANDOFF_2026-08-25_t6-rebaseline-window-held-not-launched.md`](HANDOFF_2026-08-25_t6-rebaseline-window-held-not-launched.md)
 (and, through it, the 2026-08-24 document that remains canonical for T6's rationale and trap
-catalogue). **T6 is closed.** This document records what shipped, the two things the campaign
+catalog). **T6 is closed.** This document records what shipped, the two things the campaign
 found that are *not* closed, the peer-hold ledger (all released), and the arc's remaining
 unowned tail so a successor does not re-derive it. Anchors move — locate by pattern.
 
@@ -56,7 +56,7 @@ bringing the isolated trio up for F-CANOPY-005), `defect register [d2a423]`, `ca
 predecessor names had already gone stale — **re-resolve names with `ListAgents` before every
 announcement**. Nothing is owed to any peer.
 
-## 3. Traps added by this session (additive to the 2026-24/25 catalogues)
+## 3. Traps added by this session (additive to the 2026-24/25 catalogs)
 
 - **`ps %CPU` is a lifetime average.** An idle `duplicati-server` read 45% (live 0.0%) and would
   have held the drain gate shut ~35 h; that, not real load, blocked all of 2026-08-25 after 14:14.

@@ -37,7 +37,7 @@ on 2026-08-14 and agree:
 
 They meet on a shared anchor — ml#1093's control arm *is* E-A's c004 at val 0.595, exactly the
 8-unit point of E-I's curve. **F-5's first two hypotheses are both true and its third is false**:
-budget ceiling yes, parameterisation difference yes, genuine service-tier limitation **no**. The
+budget ceiling yes, parameterization difference yes, genuine service-tier limitation **no**. The
 derived number neither produces alone is a **~16x capacity ratio** — 8 units for `n_rotations` 1.0
 vs 128 for 3.0. Full pool-8 curve: 4u .545 / 8u .595 / 16u .610 / 32u .735 / 64u .945 / 128u .995.
 
@@ -128,7 +128,7 @@ memory.
 
 - **`JUNIPER_EXP_PROJECT_DIR=/home/pcalnon/Development/python/Juniper` is load-bearing** in a
   worktree — without it `base_config` resolves under `.claude/worktrees/juniper-cascor/...` and
-  every cell fails to materialise. Use the **JuniperCascor1** python
+  every cell fails to materialize. Use the **JuniperCascor1** python
   (`/opt/miniforge3/envs/JuniperCascor1/bin/python`, has matplotlib) and
   `JUNIPER_EXP_HEALTH_TIMEOUT=180`.
 - A **live isolated E2E stack** is up and healthy: cascor `:8202`, data `:8101`, canopy `:8051`.

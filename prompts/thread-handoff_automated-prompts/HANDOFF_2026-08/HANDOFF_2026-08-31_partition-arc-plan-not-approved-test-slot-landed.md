@@ -93,8 +93,8 @@ full before acting** — §3 and §4 here are pointers, not substitutes.
 5. **Owner-timed and unblocked**: cascor#573 items 3–4 (per-logger levels; optional ELK export —
    scoped in the logging design and its call-site analysis, §8); **F-3a**, the swallowed-pytest
    investigation the logging design deferred to its own document; **V-3**, measuring what CLI early
-   stopping changes (owner decision 5 makes it mandatory, and it is a behavioural change to an arm
-   that was previously unregularised); and cascor#550, #530, #578, #590, #602.
+   stopping changes (owner decision 5 makes it mandatory, and it is a behavioral change to an arm
+   that was previously unregularized); and cascor#550, #530, #578, #590, #602.
 6. **The predecessor's inherited deferred list — carried, NOT closed.** From the 2026-08-26 handoff
    §3 row 6 (itself inherited from 2026-08-24 §4.8 via 2026-08-25 §5), unchanged: cap-series
    re-measure post-F1 (now cheap — a cap-16 k=4 paired campaign runs ~11 min end to end); cap-128
@@ -137,10 +137,10 @@ full before acting** — §3 and §4 here are pointers, not substitutes.
 1. **juniper-data owns the split.** cascor consumes; it may fall back to `X_test` only behind an
    explicit switch. Legacy gaps are repaired by juniper-data via generation or re-partitioning,
    **not** by cascor sub-splitting.
-2. **`train` does not shrink.** The requested training count is honoured literally; `eval`/`test`
-   are *additional* generated points. Default `100/40/30` → 1000/400/300 (normalised 59/23/18 —
+2. **`train` does not shrink.** The requested training count is honored literally; `eval`/`test`
+   are *additional* generated points. Default `100/40/30` → 1000/400/300 (normalized 59/23/18 —
    derived, not configured). **Adjustable** by switch / env / config, **or forced** when no
-   generator or generator specs exist, or the data is not synthesisable (design §6.3) — that carve-up
+   generator or generator specs exist, or the data is not synthesizable (design §6.3) — that carve-up
    path is required for the real-data suites, so do not implement additive sizing without it.
 3. **Legacy artifacts without the eval partition: a gated choice, never a silent default** — fill
    synthetically / continue with recorded warning / back to dataset config / cancel. **Headless
@@ -304,7 +304,7 @@ Written per `notes/JUNIPER_2026-02-23_JUNIPER-ML_THREAD-HANDOFF-PROCEDURE.md`, v
 
 **Sizing**: medium uncertainty × high criticality (a successor acts on it unread) → 2 Lane A +
 2 Lane B, escalated to **3 Lane A + 2 Lane B across two iterations**. Escalators applied: this
-handoff is written by the session whose work it summarises, so the self-serving-framing lens is
+handoff is written by the session whose work it summarizes, so the self-serving-framing lens is
 mandatory rather than optional; and iteration 1 surfaced an **inverted owner decision**, a
 terminate-blocking class under §4.
 

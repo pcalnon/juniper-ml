@@ -238,7 +238,7 @@ df -i /tmp | tail -1
 - **cascor shortfall messages.** The flag-off 422 is no longer shown as a shortfall (#688). A juniper-data 400 for a bad param still was. cascor#690 (merged unvalidated) fixes that by keying on "Re-submit with allow_truncation=true". It also makes `_as_bool_stance` parse a string exactly as juniper-data's pydantic model does (pydantic-core's `str_as_bool`); the old reader read `"f"` and `"n"` as true.
 - **Auto-start binds wholesale** (`cascor686-fixup-implementation-report.md` item 2; `pending-items-snapshot-2026-09-24T1110Z.md:40`).
 - **`current_dataset` after a partial inline start** names the fetch, as the mixed-provenance ruling intends (`reports/2026-09-24_defect-register-round-42/owner-rulings-verbatim.md`); canopy reads only `.dataset_type`. Record, no row.
-- **canopy#683 item 3** is a disclosed behaviour change: a whitespace-only env key makes `/docs` answer 200.
+- **canopy#683 item 3** is a disclosed behavior change: a whitespace-only env key makes `/docs` answer 200.
 - **A retire condition met.** juniper-canopy's `util/ad-hoc/2026-09-23_blank_api_key_warning_mutation_check.py` has met its condition. Record only: retiring an ad-hoc script is the owner's decision.
 - **Already recorded:** cascor#678's stale squash message (register, about L1616).
 - **F9's residue:** cascor squashes with `COMMIT_MESSAGES`, so #689's commit message ("4001 close") reached `main` in `b9484fef`.
@@ -278,7 +278,7 @@ Ask each as a question with its options (yes or no where none are listed), and r
     2. an agent opens version-bump and release-notes PRs at versions the owner names, and the owner cuts the Releases.
   - Ask separately who opens the cap, lock and floor PRs (Appendix D, "Release facts").
   - Never approve a deploy gate (`feedback_deploy_approvals_paul_manages.md`).
-- **[F] canopy#685's judgement calls** (each can change Work 3's fix-forward):
+- **[F] canopy#685's judgment calls** (each can change Work 3's fix-forward):
   - (a) An error that carries an HTTP status still passes its upstream text through. Making it type-only is a one-line change in `src/outbound_errors.py:57-61`.
   - (b) The key rule refuses a space or tab inside a key, which the clients would send.
   - (c) A blank `*_API_KEY_FILE` that shadows a real env var now sends no key.
@@ -428,7 +428,7 @@ Lane R's branch owns juniper-data's `http_cache.py`, `routes/datasets.py`, `stor
   - `canopy683-validation.md`'s LOW3 and LOW4 (F-CANOPY-061/-062).
 - **Report:** `canopy685-implementation-report.md`.
 - The #685 worktree lacks the two probe-script commits, so validate `dc5ea02e` from a fresh tree.
-- Fold into the fix-forward the stale comment at canopy `test_cascor_service_adapter_gate_coverage.py:49-50` (it says CI installs only the stub cascor client; it installs the real one), and any of the owner's calls (a)-(c) that change behaviour (Appendix B).
+- Fold into the fix-forward the stale comment at canopy `test_cascor_service_adapter_gate_coverage.py:49-50` (it says CI installs only the stub cascor client; it installs the real one), and any of the owner's calls (a)-(c) that change behavior (Appendix B).
 
 **Item 3: cascor#689 (`97341680`) and data#440 (`0bee089e`),** both from branch `fix/bytes-compare-no-500`, were VALIDATED before they merged (cascor#689 as `b9484fef` at 01:56:52Z, data#440 as `26491531` at 01:57:38Z):
 - 0 failures over U+0000–U+10FFFF;
@@ -444,7 +444,7 @@ Lane R's branch owns juniper-data's `http_cache.py`, `routes/datasets.py`, `stor
 | F4 | MEDIUM | cascor `src/tests/conftest.py` | After `import sysconfig` (line 37), set `SENTRY_SDK_DSN`, `JUNIPER_CASCOR_SENTRY_DSN` and `SENTRY_DSN` to `""`. Do not unset them: `load_dotenv` re-injects. |
 | F5 | LOW | `_ENCODING_PROBES` in service-core `tests/test_security.py:101`, data `juniper_data/tests/unit/test_security.py:34` (#440) and cascor `src/tests/unit/api/test_api_security.py:31` (#689) | Add the surrogate PAIR as two code points, `chr(0xD83D) + chr(0xDD11)`, NOT U+1F511, which all three hold. The two collide under UTF-16-LE with `surrogatepass`, which is what kills the mutant. The "only total AND injective" comment is false. Check the file with `od -c`: the Write, Edit and SendMessage paths turn a typed escape into U+1F511. Canopy is out of scope: its `NON_ASCII` (`:172`) is checked only against a fixed `"key1"`, so the pair is inert there. Source: `bytes-compare-…-validation.md:63-64`, `:131`. |
 | F6 | LOW | observability `tests/test_sentry.py` `_frames` | Add frames with `in_app: False` (the real frame is library code), plus one wire test with `in_app_exclude`. |
-| F7 | LOW | cascor `test_main_sentry_no_local_variables.py` | Its AST test matches only the spelling `sentry_sdk.init`. Replace the AST match (`:33-35`) with a behavioural subprocess test: `get_client().options["include_local_variables"] is False`. This is a symbol loss: put `Allow-Symbol-Loss:` in a COMMIT body. |
+| F7 | LOW | cascor `test_main_sentry_no_local_variables.py` | Its AST test matches only the spelling `sentry_sdk.init`. Replace the AST match (`:33-35`) with a behavioral subprocess test: `get_client().options["include_local_variables"] is False`. This is a symbol loss: put `Allow-Symbol-Loss:` in a COMMIT body. |
 | F9 | NIT | `juniper-service-core/CHANGELOG.md:57-58`; cascor's `CHANGELOG.md` (from #689) and #689's PR body | Write "rejected: ASGI close 4001, HTTP 403 on the wire", in the new cascor PR and its commit body; PATCH #689's body. data#440 carried no such text. |
 | F10 | NIT | observability `CHANGELOG.md` | "Consumers inherit both on upgrade, with no code change" is false: every lock pins `==0.4.0`. |
 
@@ -457,7 +457,7 @@ Lane R's branch owns juniper-data's `http_cache.py`, `routes/datasets.py`, `stor
 - **Caps:**
   - observability `<0.5.0`: canopy `pyproject.toml:109`, recurrence `:79` and its client `:41/:46` (the recurrence ones in optional extras);
   - service-core `<0.8.0`: data `:110`, cascor `:105`, canopy `:119`, recurrence `:51`, juniper-ml `pyproject.toml:94` (`[tools]`).
-- **Recurrence initialises no Sentry,** so for it the frame-locals fix is moot; it needs the service-core release.
+- **Recurrence initializes no Sentry,** so for it the frame-locals fix is moot; it needs the service-core release.
 - cascor#689 fixes only cascor's CLI init (`main.py`), not the service path at `src/api/app.py:335`, which goes through the shared `configure_sentry`.
 - **Order** (`feedback_semver_beats_consumer_cap_2026-09-05.md`): a cap PR that a bump crosses lands BEFORE the Release. The lock and floor PRs come after the wheel is on PyPI.
 - Record why `surrogatepass` was chosen over `surrogateescape`, from `bytes-compare-…-validation.md`.
@@ -473,7 +473,7 @@ Measured by `handoff-2fba4397-round{1,2}-laneF-reprobe.md` at the PR heads (`0be
 - **Mutation-check the guard:** delete EVERY `.encode("utf-8", "surrogatepass")` in a copy of each site file (two each in service-core, data#440 and cascor#689; one in canopy, `:52`), and confirm the guard fails. The matcher is a substring test, so deleting only the first call leaves the marker in place.
 - **PR CI will not catch a premature marker.** `ci.yml:500` runs the file but skips every fork site without siblings, so a premature marker merges green and fails the next weekly `docs-full-check` on `main`. Test with `JUNIPER_DRIFT_TEST_FORCE_LOCAL=1` against a SCRATCH ecosystem root (11 OK today). The test walks up to the ecosystem root, and the shared juniper-data, juniper-cascor and juniper-canopy checkouts lag `origin/main`, so build the root: `git -C <clone> fetch origin main`, then `git -C <clone> archive origin/main | tar -x -C <root>/<repo>` for data, cascor and canopy, with your tree at `<root>/juniper-ml`.
 - **The same change:**
-  - corrects `tests/test_service_fork_drift.py:205-209`, "no behavioural test can tell them apart", which the F3 spy refutes: it counts `compare_digest` calls, so it kills F8 (a `break` after `matched = True`), which survives every suite today;
+  - corrects `tests/test_service_fork_drift.py:205-209`, "no behavioral test can tell them apart", which the F3 spy refutes: it counts `compare_digest` calls, so it kills F8 (a `break` after `matched = True`), which survives every suite today;
   - cites APD-ECO-013, so it lands with or after the closes PR;
   - updates every guard count: juniper-ml `docs/REFERENCE.md` about L2977, and the register about L240, L252, L1106 and L1751, plus its §2.3 guard table.
 
@@ -525,7 +525,7 @@ The owner's go-ahead is required by `feedback_worktree_cleanup_only_on_explicit_
 - **juniper-ml#2088** (`5af9d722`): from `ml2080-round1-laneA-reprobe.md` / `-laneB-refute.md`.
   - It was validated in two rounds before its PR opened, and its four reports shipped with it. Round 2's MEDIUM was a regression round 1's own fix introduced: a lone surrogate turned the primer toy's 422 into a plain-text 500. It is fixed, and so is the same class in the toy's list route.
   - At its head: harness 62/62; mutation check 12/12; probe 27/27; register 136 rows | 100 fixed | 36 open, AGREE. On the pre-merge primer (`c061a99f`) the probe differs in 25 cases under CPython 3.13.13, and 24 under 3.14.2.
-  - Post-merge main verification and CodeQL passed, and the symbol screen honours its `Allow-Symbol-Loss` waiver.
+  - Post-merge main verification and CodeQL passed, and the symbol screen honors its `Allow-Symbol-Loss` waiver.
 - **juniper-ml#2081** (`7e8c7ff9`): the probe scripts of session `8f86dec2`'s lanes, off tmpfs.
 - **juniper-data#438** (`0f0f7e0e`): #428's round-3 follow-ups.
 - **juniper-cascor#688** (`7f4a7213`): #678's follow-up, carrying the owner's ruling "Keep while fetched splits stay (Recommended)". It supersedes #686: #687 conflicted, and the signing path cannot create the merge commit that would resolve that.
@@ -536,7 +536,7 @@ The owner's go-ahead is required by `feedback_worktree_cleanup_only_on_explicit_
 - **Merged by the owner's sweeper while this file was being validated (2026-09-25):**
   - **juniper-cascor#689** (`b9484fef`, 01:56:52Z) and **juniper-data#440** (`26491531`, 01:57:38Z), both validated before they merged.
   - **juniper-cascor#690** (`0fbb447a`, 02:06:36Z), **UNVALIDATED** (Work 2). The owner's account merged `main` into it (`81154187`) and armed it at 01:57Z.
-  - Post-merge CI is green on data `26491531` and on cascor `0fbb447a` (02:16:38Z), which contains `b9484fef`. #690's push cancelled `b9484fef`'s own run.
+  - Post-merge CI is green on data `26491531` and on cascor `0fbb447a` (02:16:38Z), which contains `b9484fef`. #690's push canceled `b9484fef`'s own run.
 
 ## Appendix I: where each source item lives
 

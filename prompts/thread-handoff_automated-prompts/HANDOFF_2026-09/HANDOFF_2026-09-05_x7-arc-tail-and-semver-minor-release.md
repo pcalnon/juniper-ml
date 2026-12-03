@@ -12,7 +12,7 @@ What remains is a release-versioning correction plus two follow-ons that depend 
 ---
 
 Continue the **X7 arc tail**. The remediation itself is done and merged; the outstanding
-work is a **release-versioning correction the owner has decided**, its two dependants, and
+work is a **release-versioning correction the owner has decided**, its two dependents, and
 one deferred item.
 
 ### The decision that drives this handoff
@@ -27,7 +27,7 @@ dependency at `<0.8.0`**, so a `0.8.0` release would be excluded by the very con
 release exists to serve. That cap is now the thing to change, not the version.
 
 **This is a two-part change and both parts must land before the Release is cut**, or
-canopy cannot install the artefact:
+canopy cannot install the artifact:
 
 1. **juniper-cascor-client** — bump `0.7.1` → `0.8.0`.
 2. **juniper-canopy** — widen the cap so `0.8.0` is admissible.

@@ -31,7 +31,7 @@ functions*, and no single offset recovered the set.
 | ml#1144 → ml#1164 | juniper-ml | D-A demotion, then its **retraction** (§4) |
 | ml#1150 / ml#1172 | juniper-ml | ecosystem port registry; S-5 answer recorded |
 | ml#1181 | juniper-ml | cross-repo reference sweep preserved in `util/ad-hoc/` |
-| deploy#183 / #186 | juniper-deploy | `PROMETHEUS_HOST_PORT`; monitoring tier honours `BIND_HOST` |
+| deploy#183 / #186 | juniper-deploy | `PROMETHEUS_HOST_PORT`; monitoring tier honors `BIND_HOST` |
 | cascor **`5f15a45`** | juniper-cascor | **optimizer restore fixed** — faithful class, state, lr. *(Landed on main via merge `cb8a30e`; `git show cb8a30e` shows the WRONG diff — use `5f15a45`.)* |
 | cascor#534 | juniper-cascor | logger creates its dir on demand; `.gitignore` stops ignoring the snapshots package |
 | cascor#536 | juniper-cascor | model constants re-extracted; **drift gate made to actually fire** |
@@ -42,7 +42,7 @@ functions*, and no single offset recovered the set.
 ## 2. Open work — in the owner's stated priority order
 
 > **The owner's order overrides the design's own sequencing.** The design
-> (`SNAPSHOT-LIFECYCLE-MANAGEMENT-DESIGN.md` §8) and the prioritisation note put **D-B** in
+> (`SNAPSHOT-LIFECYCLE-MANAGEMENT-DESIGN.md` §8) and the prioritization note put **D-B** in
 > Tier 1 ahead of everything and list no R3 item at all. The owner's 2026-08-19 instruction is
 > R3 → S-1/S-2 → D-B, and **that governs**. Do not "correct" back to the design's order.
 
@@ -168,7 +168,7 @@ Both are in the design's **§9** open-questions table.
   would make the fix structural, at the cost of changing default paths for both tiers.
 - **S-2 — is the March–April 2026 cohort of retained research value?** 27,005 files (exact),
   96.9% of the frozen census denominator. The **retention decision** is not answerable until
-  the design's **§6.2 (Phase 2) index** exists and can characterise what those files are — that
+  the design's **§6.2 (Phase 2) index** exists and can characterize what those files are — that
   ordering is the point of the design. **But running the census is not blocked**:
   `util/ad-hoc/2026-08-16_snapshot_archive_census.py` (`--census` / `--sample`) is read-only,
   has no delete path, and is the cheapest progress available.
@@ -185,7 +185,7 @@ A **corrupt** snapshot is reported as **`404 Not Found`**, fusing *pick another 
 of the reason string in `manager.py` at `:4584`, `:4628`, `:4704`).
 
 > **CORRECTION — a claim in the earlier documents is FALSE.** ml#1144, ml#1164, the design doc
-> (§4.2) and the prioritisation note all state that *"`load_network` has no production callers"*
+> (§4.2) and the prioritization note all state that *"`load_network` has no production callers"*
 > and that *"a fix applied only to `load_network` would change nothing."* **Both are wrong, and
 > inverted.** `load_network` (`snapshot_serializer.py:877`) is the live loader:
 > `_load_snapshot_to_network` (`manager.py:4504`) calls it at **`:4523`**, and
@@ -223,7 +223,7 @@ Three retractions (items 1-3) plus two process lessons (items 4-5). Each retract
 **correct mechanism paired with a wrong consequence** — the mechanism checked out, the "so
 what" did not.
 
-1. **One file is not a cohort.** The snapshot census first generalised from the single oldest
+1. **One file is not a cohort.** The snapshot census first generalized from the single oldest
    file — an Oct-2025 husk — and would have declared 97% of the archive dead, making an
    aggressive sweep look justified. A stratified sample showed **88/89 valid**.
 2. **"I checked the consumers" is not "I checked all the consumers."** D-A was demoted to
@@ -232,13 +232,13 @@ what" did not.
    restored network **"cannot start training directly"**. Independent friendly and adversarial
    reviews both refuted the demotion; the defect was in fact destroying optimizer state on
    every load→save cycle.
-3. **Grep the behaviour, not the token.** "The model package has neither override" came from
-   grepping the *variable name* `_PROJECT_LOG_DIR_OVERRIDE`. The model honoured
+3. **Grep the behavior, not the token.** "The model package has neither override" came from
+   grepping the *variable name* `_PROJECT_LOG_DIR_OVERRIDE`. The model honored
    `JUNIPER_CASCOR_LOG_DIR` via a differently-named bare `or`. Only W-6 was genuinely absent.
 4. **Never truncate a sweep — it cost this arc twice.** The first reference sweep piped through
    `head -50` and hid a cross-repo reference in juniper-canopy. The *same mistake*, `head -12`,
    produced the false "`load_network` has no production callers" claim in §2.3 — which then
-   propagated into two merged PRs, the design doc and the prioritisation note before a
+   propagated into two merged PRs, the design doc and the prioritization note before a
    validator caught it. Use
    `util/ad-hoc/2026-08-19_ecosystem_reference_sweep.bash`, which prints full per-group counts
    for exactly this reason, **before any move or rename**. It turned a confident two-constant
@@ -301,7 +301,7 @@ can omit the `=== N passed ===` summary — key on the **exit code**.
   top-down reader hits it twice before reaching the current one. §4.2's `load_network` claim is
   **false** (§2.3 above).
 - **`notes/JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_PERF-LANE-PHASING-AND-WORK-PRIORITISATION.md`** —
-  companion prioritisation note; carries the same false `load_network` claim.
+  companion prioritization note; carries the same false `load_network` claim.
 - **`notes/JUNIPER_2026-05-01_JUNIPER-ECOSYSTEM_PHASE-6E-SPRINT-B-DESIGN.md` §2.1/§2.3** — the
   restore/retrain/resume verb contract that `load_snapshot` (`manager.py:4556`) and
   `resume_from_snapshot` (`:4703`) cite as spec.

@@ -39,7 +39,7 @@ unless stated otherwise.**
 2. **Free — Wave 4 item 4.3, and do it BEFORE 4.1.** Re-scope PF-8 against the headroom sweep first:
    §8.4 of
    [`JUNIPER_2026-09-02_JUNIPER-ECOSYSTEM_PF1-INSTRUMENT-RESOLUTION-AND-HEADROOM-SWEEP.md`](../../../notes/JUNIPER_2026-09-02_JUNIPER-ECOSYSTEM_PF1-INSTRUMENT-RESOLUTION-AND-HEADROOM-SWEEP.md)
-   already answers the neighbouring question ("is contention real"), so PF-8 may be narrower than
+   already answers the neighboring question ("is contention real"), so PF-8 may be narrower than
    Wave 4 assumes — or redundant. **Answer that before building 4.1's harness.**
 3. **Free — item 2.4 is UNBLOCKED** by the 2.5 ruling. It *establishes* a cascor micro timing
    reference; it does not build a gate. `baselines/baseline_20260526.json` holds 10 entries with
@@ -186,7 +186,7 @@ pinned next to the numbers in the sweep note.
     host-load-sensitive — re-measure before quoting any of them.) The other four micro files are
     genuinely fixed.
   - **Therefore an unexamined option exists**: a work-style **exact-match** gate on
-    `epochs_completed` for the candidate micro-benchmarks — the micro analogue of the run tier's
+    `epochs_completed` for the candidate micro-benchmarks — the micro analog of the run tier's
     split gate. It was foreclosed by reasoning that is wrong, not by evidence. **Owner call**; do not
     treat "PF-4 report-only" as having settled it.
 - **0.5 — `xor-staged.yaml` sets both epoch keys to 200** (`cascor#629`, MERGED).
@@ -402,7 +402,7 @@ cheap. From §0/§0.1/§4 of
   **W-12/Q-7** (csv_import corpus), **F-P1-2** (Grafana render), **G-16's refusal half now
   untestable in `JuniperData`**.
 - **The owner's standing rider on the withdrawn 0.5% threshold** — *"come back and verify after this
-  gate goes live"* — is neither honoured nor retired. Speed is now structurally ungated, so it is
+  gate goes live"* — is neither honored nor retired. Speed is now structurally ungated, so it is
   arguably moot; **decide and record which.**
 
 **Cross-repo — re-probed 2026-09-07 and WORSE than recorded.** juniper-recurrence pins

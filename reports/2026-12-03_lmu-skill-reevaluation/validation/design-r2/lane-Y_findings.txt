@@ -1,0 +1,405 @@
+LANE R2-Y -- DESIGN REVIEW ROUND 2 -- factual re-probe of every statement NEW or CHANGED in v0.2
+Document under review: tmp/reeval-design-r2/plan_v0_2_frozen.md (sha256 4dbcdc4d7364523f9b24fecebd0417b4f8d0f3478f1724599e0677cc96309268,
+re-checked at start and at end). Diffed against tmp/reeval-design-r1/plan_v0_1_frozen.md (sha256 a9efc7e5...ca0fc4) at
+sentence level (scripts/sentdiff.py -> new_units.txt: 598 of 1,058 units new or changed). Default: "not shown" unless
+re-derived here from the source.
+
+Sources read (all read-only): juniper-recurrence primary checkout (equal to GitHub main f8536a1f for all 63 files of the
+model package, model tests, app and bench/, by git blob hash computed in Python; scripts/blobcmp.py); the 0.6.0 tag tree
+and the tag...f8536a1f comparison (gh api); the JuniperCascor1 install (editable finder, the 0.8.1 app wheel); juniper-data
+primary checkout (generator.py = GitHub main, blob 39335b4e) AND the 0.17.1 wheel in JuniperData (generator.py = tag
+v0.17.1, blob e21e47d4); the study note and its evidence; the study's binary archive (read in memory only); the 44 dataset
+meta files beside the registries' source runs; round-1 lane outputs and the round-1 record; the adjacent arc's 2026-12-03
+handoff (read only); papers/ (pypdf) and tmp/reeval/papers/*.txt; GitHub (gh api GETs): abr/keras-lmu (branches paper,
+fix-mackey-glass, tag v0.9.0), state-spaces/s4 at e757cef5, nengo/nengo v4.1.0, arvoelke/nengolib v0.5.2,
+keras-team/keras, pcalnon issues; PyPI JSON (generic User-Agent); arXiv API; Crossref.
+Probe scripts and outputs: tmp/reeval-design-r2/lane-Y/scripts/*.py, lane-Y/out_*.txt; downloads in lane-Y/dl-*/ (read as
+text or JSON, never run).
+
+======================================================================================================================
+STATEMENT TABLE (id | plan loc | VERDICT | statement || source checked || evidence)
+======================================================================================================================
+S001 | 14.1/hdr | CONFIRMED | v0.1 frozen sha256 a9efc7e5... || sha256sum || equal
+S002 | hdr | CONFIRMED | the two handoffs named; "the study's last", "first of its follow-ups arc" || prompts/thread-handoff_automated-prompts/ || both exist; no later study handoff; the follow-ups one is the first of that arc here
+S003 | hdr | CONFIRMED | adjacent arc: session 89d7dff2, worktree enchanted-jingling-mccarthy, on R5 || adjacent HANDOFF_2026-12-03_...md lines 1-6 || written by 89d7dff2 in that worktree; R5 fix staged (the 04:28Z time itself not checkable)
+S004 | 1.1 | CONFIRMED | 302 configs x 12 dev datasets = 3,624 cells; none skill by A.6; none cv_r2 > 0 || study I.1, G.1 || as stated
+S005 | 1.1 | CONFIRMED | best -0.0036068 vs constant -0.0036011 || study G.1 || as stated
+S006 | 1.1 | CONFIRMED | carried rows: skill on no confirmation set and no held-out partition || study G.2, G.4 || 0 of 8, 0 of 12
+S007 | 1.1 | CONFIRMED | -0.0948 (dev mean) to -0.0036 at ridge 1e5 || study I.1, C.1 || as stated
+S008 | 1.1 | CONFIRMED | |r| skill 12/12 dev, 8/8 conf, 9/12 held-out at lag 7 (4 on held-out) || study F.1, G.2, G.4, A.6 || as stated
+S009 | 1.1 | CONFIRMED | at lag 15: 9 of 12 dev; of C only C3's four; fails two-of-C1-to-C3 || study F.1, G.2 || as stated
+S010 | 1.1 | CONFIRMED | round 1 rated the lag dependence a BLOCKER (J.1 B1) || study J.1 lane B table || "B1 BLOCKER ... lag 7, not robustly"
+S011 | 1.1 | CONFIRMED | LMU indistinguishable from a rolling mean of |r| (F.2) || study F.2 || as stated
+S012 | 1.1 | CONFIRMED | a per-ticker mean passes on every development pool (I.3 item 8) || study I.3 item 8, F.2 || "every D pool"
+S013 | 1.1 | CONFIRMED | oracle 80% power at R2 0.006-0.025 (one ticker), 0.0013-0.006 (pool) || study F.1, I.1 || as stated
+S014 | 1.2 E0 | CONFIRMED | megacap5 raw-input volatility failures left unexplained by F.1, R2 -2.20 and -2.56 || study F.1 || "worst -2.20 and -2.56 on megacap5 ... not measured"
+S015 | 1.2 E2 | CONFIRMED | the paper's experiments train neither the memory nor theta || lmu2019.txt lines 150-151 || "(A, B, theta) may be trained ... we do not require this in our experiments"
+S016 | 1.2 E2 | CONFIRMED | parallel-LMU Tables 2 and 3: 98.49% vs 97.15%; 0.044 vs 0.049 || plmu2021.txt lines 342-352 || as stated
+S017 | 1.2 E3 | CONFIRMED | F.1: -0.9341 raw vs +0.0772 ret_range (linear/gcv) || study F.1 table || as stated
+S018 | 1.2 E3 | CONFIRMED | current adds +0.010 to +0.030 cv_r2 on volatility (F.2) || study F.2 || as stated
+S019 | 1.2 E3 | CONFIRMED | inputs: only own price, volume and filing columns; no market/sector/cross-asset/calendar input || study A.2; 0.17.1 defaults.py EQUITIES_FEATURE_COLUMNS || 15 own-ticker columns
+S020 | 1.2 E4 | CONFIRMED | a design-review probe found a fitted model's floor far higher than the oracle's || lane-DB findings 103-115 || 0 of 20 raw at R2 0.05
+S021 | 1.2 E6 | WRONG | free directions "15 x d memory columns, or 256 RFF features" || readouts.py line 391; harness line 403 || RFF uses min(256, n) features: 189 in a 189-window fold (Y-3)
+S022 | 1.2 E6 | WRONG | "189 to 1,263 training windows per fold" (as the study's range) || study C.2 (K6) || one ticker only; five-ticker pools 945 to 6,315 (Y-3)
+S023 | 1.2 E6 | CONFIRMED | study D: every change reducing free directions moves cv_r2 toward the constant predictor || study D || as stated
+S024 | 1.2 E7 | CONFIRMED | returns_min reversal: negative in 45 of 60 dev folds, 19 of 40 confirmation folds || study D || as stated
+S025 | 1.3 | CONFIRMED | I.3 items 3 to 5; item 5 is H.2 R4 || study I.3 || as stated
+S026 | 1.3 | CONFIRMED | harcot design section 1: results "actionable to the extent practicable" || juniper-harcot notes/...RUNNER-DESIGN-AND-PLAN.md line 13 (section 1) || verbatim
+S027 | 1.3, D4 | UNVERIFIABLE | KMZ 2024 against Nagel 2025; M6; economic value can disagree with R2 either way || not fetched (L1's job) || identifiers in the round-1 record annex
+S028 | 3.1 | CONFIRMED | design record 0.5: C1 to C5, C1 "First-principles implementation" || MODEL-DETAILED-DESIGN lines 107-115 || as stated
+S029 | 3.1 | CONFIRMED | design record 1.3 (NOT), 3.2 (ZOH), 3.3 (eigendecomposition) || headings lines 145, 265, 277 || as stated
+S030 | 3.1 | CONFIRMED | design record 3.4 read-in row "Trained (linear projection)" || line 297 || verbatim
+S031 | 3.1 | CONFIRMED | WS4 plan its 2; D-WS4-1 at line 59; increment 1(b); target_dt readout feature; standalone || WS4 lines 57-66; model.py 15-18 || as stated
+S032 | 3.1 | CONFIRMED | model.py lines 8 to 14 cite D-WS4-1 to D-WS4-3 || model.py 8-18 || line 8 names all three; the D-WS4-2/-3 bullets are lines 15-18 (NIT, Y-14)
+S033 | 3.1 | CONFIRMED | June evaluation: tracks C2 (library) and I2 (app), synthetic datasets + optional equities row; bands OQ-14 ratified 2026-06-18 || EVALUATION-DESIGN lines 7, 13-16, 37-49, 94 || as stated
+S034 | 3.1 | CONFIRMED | findings 3.2: the -50 catastrophe was an unregularised readout; 3.3, 3.4 capacity instrument || EVALUATION-FINDINGS lines 94-117, 135, 169 || "dominantly an unregularized-readout artifact"
+S035 | 3.1 | CONFIRMED | full audit: its 6 records the math re-derived and batched rollout ~1e-13; its 2 static, suites not re-executed || FULL-AUDIT lines 19, 53-54, 221-225 || as stated
+S036 | 3.1 | CONFIRMED | verify_delta_t_reference_code.py is what lmu_varstep.py lines 26-31 cite; a copy of the same eigen route and drive || lmu_varstep.py 26-31; script lines 34-60 || same step_matrices, u[k-1] drive
+S037 | 3.2 | CONFIRMED | read from main at f8536a1f, equal to origin/main || gh api branches/main; blob comparison, 63 files || main is still f8536a1f; 63/63 equal
+S038 | 3.2 O1 | CONFIRMED | lmu_matrices lines 52 to 75, equation (2) || lmu_varstep.py || as stated
+S039 | 3.2 O2 | CONFIRMED | step_matrices 119-127; rollout_batch 220-233; eig 112-117 || lmu_varstep.py || as stated
+S040 | 3.2 O2 | CONFIRMED | docstring lines 58-59 "becomes ill-conditioned for large d" || lmu_varstep.py || verbatim
+S041 | 3.2 O2 | WRONG | tests/test_lmu_model.py "lines 33 to 37 compare rollout_batch with rollout" || test file || the test spans 33-42; the rollout() comparison is at 41-42 (NIT, Y-12)
+S042 | 3.2 O2 | CONFIRMED | the study ran d in {1, 2, 3, 4, 6, 8, 12, 16, 24, 32} || 15 grid files (scripts/grid_ds.py) || union exactly that set
+S043 | 3.2 O3 | CONFIRMED | drive u[k-1] (lines 161, 232); docstring ZOH convention lines 132-134 || lmu_varstep.py || as stated
+S044 | 3.2 O3 | CONFIRMED | paper equation (4) m_t = Abar m_{t-1} + Bbar u_t || lmu2019.txt; K0 lmu.py call() || u_t built from x_t, then m updated
+S045 | 3.2 O4 | CONFIRMED | identity read-in (lines 170-172); MLP by Adam (_readout_mlp.py 139-150) || files || 139 Adam, 149 opt.step()
+S046 | 3.2 O4 | CONFIRMED | LMU-0: W_x, W_h, e_h, e_m disabled, e_x = 1, identity f; 500 parameters, d 100 -> n 5; untrained for Figure 3 || lmu2019.txt 196-224; capacity.ipynb make_lmu, epochs=0 || as stated
+S047 | 3.2 O5 | CONFIRMED | module docstring (22-24) says the read-in is trained; model.py 12-14 "no trained projection" || files || as stated
+S048 | 3.2 O6 | CONFIRMED | data-driven theta = median per-window elapsed time (model.py 176-183) || model.py || as stated
+S049 | 3.2 O6 | CONFIRMED | paper 3.1 theta = T steps (code T - 0.5); 3.2 theta 784; 3.3 theta 4 || lmu2019.txt 215-216, 271, 331; capacity.ipynb || as stated
+S050 | 3.2 O7 | CONFIRMED | old note names at lmu_varstep.py 30-31, model.py 9-10, readouts.py 6 || files || as stated
+S051 | 3.3 | CONFIRMED | #248 window-end relative error ~1e-13 (d8), 8e-12 (12), 2e-9 (16), 6e-5-8e-5 (24), 3.6-5.4% (32), 19-36% (64) || own probe (scripts/probe_numerics.py; 4 combos x 5 seeds) || 4e-14-1.7e-13, 3.7e-12-1.5e-11, 1.7e-9-4.1e-9, 3.9e-5-1.0e-4, 2.7-5.0%, 13-27%: same magnitudes, seed-dependent ranges
+S052 | 3.3 | CONFIRMED | cond(V) 3.4e3, 6.0e5, 1.1e8, 4.0e12, 8.5e14, 9.9e15 || own probe || 3.38e3, 6.04e5, 1.12e8, 4.04e12, 8.54e14, 9.88e15
+S053 | 3.3 | CONFIRMED | lane D-A's extended-precision 1.6e-4 (d 24), 0.10 (d 32) on equities-like windows || lane-DA/probe_n4_rollout_error.out || 1.59e-4-1.76e-4; 0.088-0.101
+S054 | 3.3 | CONFIRMED | d 24 and 32 cells in the C.2 and F.2 d sweeps and grids g04, g05 || grids g01, g03, g04, g05 || all four contain 24 and 32
+S055 | 3.3 | CONFIRMED | R1's threshold about 1e-8 of a feature's scale || study H.2 R1, E || as stated
+S056 | 3.3 | WRONG | "R1 cites #248" || adjacent handoff lines 71, 129; GitHub #248/#245 timelines || no R1 artefact exists; the handoff plans to "re-check its design against #248" (NIT, Y-13)
+S057 | 3.3 | WRONG | SEC as-of join, no split adjustment: generator.py lines 985-993 || 0.17.1 wheel (= tag v0.17.1) vs primary (= main) || true on main; at the minting version the join is lines 881-889 (Y-2)
+S058 | 3.3 | WRONG | market_cap = close * total_shares at line 1026 || same || main 1026; 0.17.1 line 922 (Y-2)
+S059 | 3.3 | WRONG | close split-adjusted at line 1107 (defaults.py 138-146) || same || main 1107, 0.17.1 line 1003; defaults.py 138-146 holds in both (Y-2)
+S060 | 3.3 | WRONG | fundamentals_fill "zero" in 36 of 36 study registry entries || datasets.json, datasets_confirmation.json || 44 of 44 (36 + 8) (Y-2)
+S061 | 3.3 | WRONG | zero fill at line 1029 || same || main 1029; 0.17.1 line 925 (Y-2)
+S062 | 3.3 | CONFIRMED | steps: AAPL x3.976/x3.754 (2020-10-30), NEE x4.002/x3.963 (2021-02-12), NVDA x4.013/x4.219 (2021-08-20), x9.972/x9.762 (2024-08-28), AMZN x20.026/x22.101 (2022-07-29), GOOGL x19.852/x21.372 (2022-07-27) || archive, in memory (scripts/probe_archive_steps.py) || all six exact; no other >1.5x step
+S063 | 3.3 | CONFIRMED | GOOGL shares <= 0 on 24 (lb 256) to 272 (lb 8) window-end rows per megacap5 2015-2022 dataset || same probe || 24, 152, 216, 248, 264, 272
+S064 | 3.3 | CONFIRMED | mechanism 3: total_shares column |z| 823, fold 2, AAPL 2017-2024, look-back 64 || study C.3 || as stated
+S065 | 3.3 | CONFIRMED | D-C places it on AAPL's step inside fold 2's eval block || lane-DC findings 52-56; model-core walk_forward_folds || fold_size 1519 // 6 = 253, fold 2 evaluates pool rows 759-1011; the step is pool row 901 (2020-10-30)
+S066 | 3.3 | CONFIRMED | R4 cites #562 and leaves the columns unchanged || adjacent handoff line 73 || "R4 cites it and does not fix it" (recorded intent)
+S067 | 3.3 | CONFIRMED | paper branch 16ff3d40: Y = X[:, :-15], X = X[:, 15:] || fetched notebook, generate_data || predict_length 15; target precedes input
+S068 | 3.3 | CONFIRMED | its printed NRMSE are Table 2's || notebook cell 14 output; lmu2019.txt 346-351 || 7.940/5.438/5.049/162.274 = 0.079/0.054/0.050/1.623
+S069 | 3.3 | CONFIRMED | fix 2020-01-10, fix-mackey-glass, 9e28b7f683, "Add bias to LMU and fix Mackey Glass experiment", unmerged || gh api commits; compare || no common ancestor with paper or main
+S070 | 3.3 | CONFIRMED | the forward task's printed NRMSE are the parallel-LMU paper's Table 3 || fix notebook cell 15; plmu2021.txt 347-350 || 5.872/4.873/4.473 -> 0.059/0.049/0.045
+S071 | 3.3 | CONFIRMED | fixed Legendre memory + LS readout: 0.0002-0.0098 recall, 0.39-0.49 forward (lane D-B) || lane-DB findings 139-141 || attribution correct
+S072 | 3.3 | CONFIRMED | capacity notebook theta = T - 0.5 ("nengolib/issues/169"); text: T steps || capacity.ipynb make_lmu; lmu2019.txt 215-216 || verbatim comment
+S073 | 3.3 | CONFIRMED | DC group delay theta - 0.5 (equation (4)'s drive), theta + 0.5 (model's) || lane-DA/probe_timing_group_delay.out; ZOH half-step argument || e.g. theta 20: 19.48 / 20.48
+S074 | 3.3 | CONFIRMED | D-A, T 100: 7.7e-3 to 1.9e-2 at the notebook's theta; 1.1e-4 at the longest delay aligned || lane-DA/probe_c4_capacity_timing.out || as stated
+S075 | 3.3 | CONFIRMED | rollout_batch: dt = 0 a no-op (186-189, 226-232), dropping the observation before it; rollout refuses (158-159) || lmu_varstep.py || u[k-1] gets zero gain at a zero-gap step k
+S076 | 3.3 | CONFIRMED | time_unit "steps" by model.py line 93; nothing under juniper_recurrence/ overrides || model.py 93; 0.8.1 wheel and checkout app grep || 0 hits
+S077 | 3.3 | CONFIRMED | "Abar is a contraction" at docstring lines 93 to 95 || lmu_varstep.py || the claim is lines 94-95 (NIT, in Y-4)
+S078 | 3.3 | WRONG | false in the 2-norm "for d >= 4" || own probe (scripts/probe_contraction_refine.py) || d 3: abscissa +0.655, max norm 1.0889; d 1, 2 contractions; so d >= 3 (Y-4)
+S079 | 3.3 | CONFIRMED | numerical abscissa +1.6 (d 4) to +130.4 (d 32) || own probe || +1.6179, +130.3969
+S080 | 3.3 | WRONG | max_h ||expm(A h)||_2: 1.15, 1.35, 1.60, 1.92 || own probe (bounded optimiser) || 1.1536, 1.3515, 1.6073, 1.9149: 1.61 and 1.91 (D-A's coarse grid gave 1.603 and 1.915) (Y-4)
+S081 | 3.3 | CONFIRMED | every eigenvalue's real part negative || own probe || max Re -3.21 (d 4) to -8.70 (d 32)
+S082 | 4.1 | CONFIRMED | counts: LD 8 checks, L0 8 checks, L1 9 RQs, L2 8 domains, L3 7 figures, L4 6 refs and 6 comparisons || plan body || consistent
+S083 | 4.3 | CONFIRMED | R5 #2752 interface, R1/R2 readouts, R3 alignment + schema, R4 feature sets || study H.2; issues #245-#247, #2752 || titles match
+S084 | 4.3 | CONFIRMED | the five fenced files exist || ls || all five present
+S085 | 4.3 | CONFIRMED | "R5 is not merged" || gh api issues/2752 (an issue, open); adjacent handoff || substance true; #2752 is an issue, the fix is staged unpushed (NIT, Y-13)
+S086 | 4.3 | CONFIRMED | B.6: the source ran equals tag v0.6.0 but for one comment line || study B.6 || as stated
+S087 | 4.3 | CONFIRMED | f8536a1f is 28 commits on; only data.py differs in the model package, by one line || gh compare tag...f8536a1f; blob compare || ahead_by 28; data.py +1 -1 only
+S088 | 4.3 | CONFIRMED | JuniperCascor1 imports the model from the primary checkout (__editable__.juniper_recurrence_model-0.6.0.pth) || editable finder MAPPING || points at the primary checkout
+S089 | 4.3 | CONFIRMED | installed juniper-recurrence 0.8.1 wheel: _folds.py, routers/crossval.py, _readout.py || site-packages || present; build_lmu_regressor, readout_diagnostics defined
+S090 | 4.4 | CONFIRMED | G5 (gate G-PATH, util/home_path_literal_check.py); G-TMP; CodeQL prescreen path || files || docstring "task G5, gate G-PATH"
+S091 | 4.4 | WRONG | PYTHONDONTWRITEBYTECODE=1 on every process stops the bytecode writes (the rule's implied effect) || interpreter flags || under -I the variable is ignored (dont_write_bytecode 0); -B needed (Y-17)
+S092 | 4.4 | CONFIRMED | two round-1 lanes wrote bytecode, one into the primary checkout || lane-DA 368-372, lane-DB 537-539; mtimes || data.cpython-314.pyc 22:43:20; harness pyc 22:52:19
+S093 | 4.4 | CONFIRMED | util/ad-hoc/2026-12-01_lmu_equities_environment.py; _rehome.py; README describes rehome; binaries_manifest.json || files; README lines 13-14, 50-63 || 104 members: 44 NPZ + 60 cache files (= archive listing)
+S094 | 4.4 | WRONG | the committed registries point into live run directories under ~/.local/state/juniper-experiments/ || both registries || 32 of 44 there; 12 under juniper-harcot reports/studies/first-readout-sweep-20261118T010315Z/cells/ (Y-6)
+S095 | 4.4 | CONFIRMED | third-party price data never committed (README policy) || README line 37 || as stated
+S096 | 4.5 | CONFIRMED | round-1 lane-to-line mapping; DC-1 created LD || round-1 record; lane-DC findings || as stated
+S097 | 4.6 | CONFIRMED | safe_merge --repo bare name; --owner default pcalnon; pcalnon/pcalnon/juniper-ml || util/safe_merge.py 159-160, 1192-1193, f"{owner}/{repo}" || as stated
+S098 | 4.8 | CONFIRMED | juniper-ml CI budget 2,800 s in util/safe_merge.py || line 334 || as stated
+S099 | 4.8 | CONFIRMED | 9 pull requests; at least 5 sessions; result-review lane counts match Part 4.5 rigor || plan || consistent
+S100 | 4.8 | CONFIRMED | round 1's probes each under a minute || lane-DB line 555; lane-DA "total 1.2s" || as stated
+S101 | 4.8 | CONFIRMED | 0.7 to 8 s per cross-validation on the sweep path || lane-DB findings 251-252 (from s1_ofat and g02 records) || attribution correct
+S102 | 4.8 | CONFIRMED | fix-mackey-glass notebook 5.35 to 6.01 s per epoch on CPU || fix notebook: CUDA_VISIBLE_DEVICES = '-1'; 32 steps x ms/step || means over 500 epochs: LMU 5.31, hybrid 5.68, LSTM 5.98 (within 1%)
+S103 | 4.8 | CONFIRMED | the paper trains up to 500 epochs || lmu2019.txt line 175 || "until convergence or 500 epochs"
+S104 | 5 | CONFIRMED | annotated copy: 141 /Ink strokes on 9 of 10 pages, 65 on page 3, no text || pypdf census (scripts/probe_annots.py) || 141; page 9 none; /Contents 0
+S105 | 5 | CONFIRMED | app files from the 0.8.1 wheel the harness imported (B.6) || study B.6 || as stated
+S106 | 5 P6 | CONFIRMED | approximation error O(theta omega / d) || lmu2019.txt 118-119 || verbatim
+S107 | 5 P9 | CONFIRMED | Abar, Bbar, theta not trained in the experiments || lmu2019.txt 150-151 || as S015
+S108 | 5 P13 | CONFIRMED | scalability to d = 10,240 || lmu2019.txt 391-394 || as stated
+S109 | 5 J11 | CONFIRMED | "HiPPO-LegT" at lmu_varstep.py lines 10-11 and 53 || file || as stated
+S110 | 5 J11 | CONFIRMED | true only up to a diagonal change of basis and a factor 2 in theta || analytic, from hippo.py's 'legt' || S A S^-1 = -R_i R_j where(i<j, (-1)^(i-j), 1) = 2 A_legt; S B = R = 2 B_legt
+S111 | 5 N2 | CONFIRMED | 1^T A^-(k+1) B = -(-1)^k / k! for k < 2d || own exact probe d 1 to 32 (1.6 s) || exact for k < 2d, fails at k = 2d
+S112 | 5 N2 | CONFIRMED | high-order coefficient 6.6e-127 at d 64 || (d-1)!/(2d-1)! || 6.581e-127
+S113 | 5 N2 | CONFIRMED | the theta' = 0 decoder matches 1 to second order for d >= 3, not exactly || own exact probe (scripts/probe_n2_theta0.py) || true but far weaker than the fact: 1 + O(s^d) for every d (MINOR, Y-5)
+S114 | 5 N3 | CONFIRMED | d 100 is the paper's d for section 3.1; .real at lines 127 and 233 || lmu2019.txt 202-203; lmu_varstep.py || as stated
+S115 | 5 N4 | WRONG | the study's scales include "a 2.5e12 market cap" (as the top scale) || archive (scripts/probe_mcap_by_set.py) || D up to 3.09e12 (AAPL); C3 megacap5 5.03e12 (NVDA) (NIT, Y-7); 28.69 and levels near 150 fine
+S116 | 5 N5 | CONFIRMED | group delays theta +/- 0.5 (round 1) || as S073 || as stated
+S117 | 5 N6 | CONFIRMED | paper theta omega = 10 is 10 Hz over theta = 1 s || lmu2019.txt 190-191, 232 || as stated
+S118 | 5 N6 | CONFIRMED | "the docstring's omega is 2 rad/s" || docstring states none; the cited script line 170 sets omega 2.0 || it is the cited script's omega (NIT, Y-15)
+S119 | 5 N6 | CONFIRMED | sampling floor about omega dt / (2 sqrt 2) || half-step shift of a unit sine: RMS = omega (dt/2)/sqrt 2 || 0.0355 on the script's grid
+S120 | 5 N6 | CONFIRMED | round 1: 3 digits to d 24, 6x worse at d 28, 14x-37x at d 32 || lane-DA/probe_n6_numerics.out || d 28: 6.3x and 7.5x (NIT: 6x to 8x, Y-15)
+S121 | 5 N6 | CONFIRMED | docstring figures (lines 26-29) equal the grid's sampling floor, 0.035 for every d from 4 to 24 || own probe (scripts/probe_n6_floor.py) || 0.0346 to 0.0364 at d 4 to 24
+S122 | 5 N7 | CONFIRMED | pinned theta 5 to 365 days || study C.2 || as stated
+S123 | 5 N7 | WRONG | input scale "up to a market cap near 2.5e12" || archive || 3.09e12 (D), 5.03e12 (C3) (NIT, Y-7)
+S124 | 5 N8 | CONFIRMED | the C.2 and F.2 d trends end at d 32 || study C.2, F.2 || as stated
+S125 | 5 risks | CONFIRMED | adequate at the default d 16; fails from d 24 to 28 up || app settings default_d 16; model d=16; D-A N3 table || 5e-9 at d 16; 2.4e-4 at d 24
+S126 | 5A | CONFIRMED | binaries_manifest.json pins each member's sha256; registries in the same directory || README 13-14; ls || as stated
+S127 | 5A | CONFIRMED | minting version 0.17.1 (B.6) || study B.6; JuniperData juniper_data-0.17.1.dist-info || as stated
+S128 | 5A | CONFIRMED | CV-blowup note line 195: AAPL total_shares coefficient of variation 0.62, no cause || note lines 32, 195 || AAPL 2015-2022 lb 64; "(coefficient of variation 0.62) is not near-constant"
+S129 | 5A LD3 | WRONG | data_quality flags (actions_present, shares_quality); "the generator records, rather than refuses, incomplete upstream responses: generator.py lines 879 to 886" || 0.17.1 wheel generator.py; the 44 metas || at 0.17.1: no actions_present anywhere; absent action columns set to 0.0 silently (lines 793-798); data_quality null in all 44 metas; the guard exists only on main (BLOCKER, Y-1)
+S130 | 5A | WRONG | "each dataset's data_quality meta" listed among the archive-side sources || archive listing; registries; run dirs || the metas are not in the archive; only in the 44 run directories (Y-1)
+S131 | 5A LD4 | CONFIRMED | target = log next-day close ratio, a price return (close not dividend-adjusted) || study A.2; 0.17.1 defaults.py 138-146 || as stated
+S132 | 5A LD6 | CONFIRMED | 52-week columns rolling min_periods=1; cost_basis constant || 0.17.1 generator.py 804-805, 976; CV-blowup note line 195 || purchase_date 2000-01-03 precedes every row
+S133 | 6 RQ2 | CONFIRMED | S4 = arXiv 2111.00396 || arXiv API || "Efficiently Modeling Long Sequences with Structured State Spaces"
+S134 | 6 RQ6 | UNVERIFIABLE | French and Roll 1986: return variance accrues mainly while exchanges are open || not fetched || L1's job
+S135 | 6 RQ7 | WRONG | "features outnumber training rows, as in the study's fold 0 (256 features, 189 training windows: its A.2)" || readouts.py 391; harness 403; study A.2 || RFF features = min(256, 189) = 189 = rows; A.2 states 189 windows, not 256 features (MAJOR, Y-3)
+S136 | 6 RQ7-9 | UNVERIFIABLE | author-year literature citations (KMZ 2024, Nagel 2025, Gu-Kelly-Xiu 2020, Zeng 2023, McLean-Pontiff 2016, Harvey-Liu-Zhu 2016) || not fetched || identifiers listed in the round-1 record annex
+S137 | 6 | CONFIRMED | all 14 PDFs in papers/ and the named list; McGowan's iBrief the only finance document || ls papers/; pypdf page 1 || 14 PDFs; author Michael J. McGowan
+S138 | 6 | CONFIRMED | parallel LMU arXiv 2102.11417; HiPPO arXiv 2008.07669 || arXiv API || titles and first authors match
+S139 | 6 | CONFIRMED | Wohlin DOI 10.1145/2601248.2601268; PRISMA 2020 DOI 10.1136/bmj.n71 || Crossref || both resolve to the named works
+S140 | 6 | CONFIRMED | identifiers listed in the round-1 record || design_round1_record.md lines 241-256 || annex present
+S141 | 6 | CONFIRMED | Crossref's title-search top hit for PRISMA 2020 was a conference abstract || lane-DC/probe_biblio_crossref3.out || PNS154, Value in Health 2020
+S142 | 7 | CONFIRMED | the study stored no per-row predictions or per-date losses || s1_ofat and g02 record keys || fold and pooled summaries only
+S143 | 8 | CONFIRMED | describe_topology() at model.py line 256 || file || as stated
+S144 | 8 V1 | WRONG | lines 256-281 hold "three nodes, and d, theta, time_unit, n_features and the readout kind only" || model.py 256-281 || also three edges (one a recurrent self-edge), model_type, n_units 0, task_type (NIT, Y-11)
+S145 | 8 | CONFIRMED | graph tracers see only the torch MLP readout, which no study grid used || grids (no "mlp") || as stated
+S146 | 8 | WRONG | expand_nested "expands only nested Functional models" || keras model_visualization.py 293-294 || Functional or Sequential; the LMU layer is still one node (NIT, Y-10)
+S147 | 8 | CONFIRMED | Netron opens the serializer's .npz (model.py 292-296) || model.py || LMUSerializer
+S148 | 8 | CONFIRMED | netron 9.3.8 (2026-11-27), torchview 0.2.7 (2025-04-22), torchviz 0.0.3 (2024-12-02), torchinfo 1.8.0 (2023-05-14), nengo-gui 0.6.0 (2025-05-29, GPL), tensorboard 2.22.0 (2026-12-03), pydot 4.0.1, graphviz 0.21 || PyPI JSON || all match
+S149 | 8 | CONFIRMED | licence fields keras-lmu "Proprietary", nengolib "Free for non-commercial use" || PyPI JSON || as stated
+S150 | 8 V2 | CONFIRMED | the paper's Figure 1 (d = 12) shows only the basis || lmu2019.txt 108 || caption
+S151 | 8 V6 | WRONG | readouts.py 335-407 "fit the weights on 256 random features" || readouts.py 391 || min(256, n) (Y-3)
+S152 | 9 K0 | CONFIRMED | branch paper 16ff3d40, 2020-05-22; footnote URL github.com/abr/neurips2019 resolves to abr/keras-lmu || gh api; lmu2019.txt 178 || committer date 2020-05-22
+S153 | 9 K0 | CONFIRMED | files lmu/lmu.py, capacity.ipynb, mackey-glass.ipynb || git tree via gh api || present
+S154 | 9 K0 | CONFIRMED | fix-mackey-glass (9e28b7f6, 2020-01-10), unmerged || gh api || 9e28b7f6 is on it, but the head is 40df9279 (3 .hdf5 models only) (NIT, Y-8)
+S155 | 9 K0 | CONFIRMED | needs Keras 2, nengolib, nengo < 3 || setup.py at 16ff3d40 || keras>=2.2.4, nengolib>=0.5.1, nengo<3.0 (and tensorflow<2)
+S156 | 9 K0 | CONFIRMED | fix branch lmu.py parses "... + self.bias if self.include_bias else 0" as (... + bias) if include_bias else 0 || lmu.py@9e28b7f6 208-212; default include_bias=False (line 74) || the notebook passes include_bias=True, so its outputs are unaffected
+S157 | 9 K1 | CONFIRMED | keras-lmu 0.9.0 on PyPI 2025-11-21; nengo/keras-lmu redirects to abr/keras-lmu || PyPI; gh api || as stated
+S158 | 9 K1 | CONFIRMED | LMUCell: equation (2) (_gen_AB), ZOH by tf.linalg.expm at unit step, drive u_t || layers.py@v0.9.0 226-275, 366-425 || as stated
+S159 | 9 K1 | CONFIRMED | LMUFeedforward FFT or raw; truncate_ir 1e-4 default || layers.py 837-864 || as stated
+S160 | 9 K1 | CONFIRMED | memory_d = F with kernel_initializer=None gives the identity per-feature read-in || layers.py 303-314, 380-381 || input dimension must equal memory_d
+S161 | 9 K1 | CONFIRMED | compatible with TensorFlow 2.8 to 2.19 || CHANGES.rst@v0.9.0 line 25 || "Compatible with TensorFlow 2.8 - 2.19" (PyPI metadata only floors >=2.8.0)
+S162 | 9 K1 | CONFIRMED | ABR Open License: non-commercial research or small entities; covers patent rights || LICENSE.rst@v0.9.0 || as stated
+S163 | 9 K2 | CONFIRMED | s4 at e757cef5, src/models/hippo/hippo.py transition(); 'lmu' = equation (2) retyped || gh api; hippo.py 21-70 || as stated
+S164 | 9 K2 | CONFIRMED | 'legt' = LMU under A_legt = 1/2 S A S^-1, B_legt = 1/2 S B, S = diag((-1)^i/sqrt(2i+1)); theta = 2; round 1 to 4e-16 || analytic; lane-DA/probe_c1_legt_transform.out || 4.24e-16
+S165 | 9 K2 | CONFIRMED | float32 torch, bilinear, zoh raises NotImplementedError; hippo.py imports torch and einops || transition.py 129, 146-147, 248-249; hippo.py 3-8 || true of transition.py, not hippo.py (NIT, Y-9)
+S166 | 9 K3 | CONFIRMED | nengolib 0.5.2 (2019-09-10; nengo < 3.0; Python 2.7 and 3.4-3.6); LegendreDelay, PadeDelay, _proper_delay || PyPI; analog.py@v0.5.2 277, 379, 475 || as stated
+S167 | 9 K3 | CONFIRMED | nengo 4.1.0 has no Legendre delay; LinearFilter uses a vendored scipy cont2discrete || synapses.py, utils/filter_design.py @v4.1.0 || "borrowed from SciPy"
+S168 | 9 K4 | CONFIRMED | round 1: <= 1.1e-12 for dt/theta <= 1 at d <= 64; loses accuracy at dt/theta = 10 || lane-DA/probe_n3_conditioning.out (scripts/parse_da_n3.py) || worst 1.02e-12; 3.1e-7 at d 64, h 10
+S169 | 9 env | CONFIRMED | TF 2.19 wheels stop at Python 3.12; TF 2.22.0 (2026-11-30) has 3.14 wheels || PyPI JSON || cp39-cp312; 2.22.0 cp310-cp314
+S170 | 9 C1 | CONFIRMED | eigenvalues from the two bases differ by 9e-8 at d 16 || lane-DA/probe_c1_legt_transform.out || 8.96e-8
+S171 | 9 C3 | CONFIRMED | harness lines 26-29 and 435-440 implement alignment current || harness || aligned_input at 435-440
+S172 | 9 C3 | CONFIRMED | round 1: relative difference 1.0 on 1- and 3-day gaps || lane-DA/probe_misc.out || 1.02
+S173 | 9 C4 | CONFIRMED | capacity setup: theta 1, dt 1/T, 10 Hz noise / max abs, 2.5 T steps, linspace(0, T, 5), MSE from step T on the test half || capacity.ipynb data_sets() and run() || as stated
+S174 | 9 C4 | CONFIRMED | round 1: delay-0 error 2e-2 at T 100 for any theta; d 100 39% to 73% normwise || lane-DA probe_c4, probe_d100 || 2.0e-2; 0.388-0.729
+S175 | 9 C5 | CONFIRMED | model.py lines 167-168: many-to-one || model.py || NotImplementedError for 3-D y
+S176 | 10 | CONFIRMED | the study's A.4: "D is far from 12 independent samples" || study A.4 line 82 || verbatim
+S177 | 10 T1.2 | CONFIRMED | the one-ticker datasets are all AAPL || study A.4; registries || as stated
+S178 | 10 T1.2 | CONFIRMED | in-span signal lag-1 autocorrelation about 0.85 on AAPL || lane-DB findings 210-211 || +0.82 to +0.88
+S179 | 10 T1.2 | CONFIRMED | 200 repetitions: MC SE at most 0.035 || sqrt(0.25/200) || 0.0354
+S180 | 10 T1.2 | CONFIRMED | the oracle's dm_t grows as sqrt(T R2) || derivation: E d = R2 s^2, sd d ~ 2 sqrt(R2) s^2 || t ~ sqrt(T R2)/2 at small R2
+S181 | 10 T1.2 | CONFIRMED | 0.014 to 0.16 s per cross-validation at one BLAS thread (D-B) || lane-DB 246-249 || 0.014 to 0.161
+S182 | 10 T1.2 | CONFIRMED | study s06; a ridge-shrunk fit beat the full oracle, 0.70 vs 0.57 at R2 0.02 || lane-DB 193; validation-laneB/s06_* || as stated
+S183 | 10 T1.2 | CONFIRMED | nominal size about 0.025 for one-sided t > 2 || P(Z > 2) || 0.0228
+S184 | 10 T1.2 | CONFIRMED | validation-laneB/s04_power.json exists || ls || present
+S185 | 10 T1.2 | WRONG | "the raw-input carried rows detected ..." || lane-DB 107-108 || the two raw rows were linear ridge 1e4 (not carried) and carried row (a); the numbers are right (NIT, Y-16)
+S186 | 10 T1.2 | CONFIRMED | returns_min at linear ridge 1,000 and gcv: 0.70 and 0.50 at R2 0.02 || lane-DB 109 || as stated
+S187 | 10 T1.3 | CONFIRMED | D-B: means 0.075-0.128, sds 0.03-0.085; population 0.07-0.21 || lane-DB 264-269 || as stated
+S188 | 10 T1.4 | CONFIRMED | evaluation design sections 2, 3; bench --results-dir; default overwrites bench/results/; networked equities_seq; I2 via TestClient || design headings; run_benchmark.py 4-6, 358-391; app_e2e.py || as stated
+S189 | 10 T1.4 | CONFIRMED | June passed the 25% band at 57% || EVALUATION-FINDINGS line 208 || "+57%"
+S190 | 10 T2.1 | CONFIRMED | juniper-data's mackey_glass is a different series || juniper-data mackey_glass generator vs notebook generate_data || Euler at sample_dt, no tanh vs 10 substeps, tanh(x-1), centred
+S191 | 10 T2.1 | CONFIRMED | forward 0.0587/0.0487/0.0447/1.624; Table 3 0.059/0.049/0.045 and 0.044 || fix notebook; plmu2021.txt || as stated
+S192 | 10 T2.1 | CONFIRMED | recall: Table 2 0.054/0.079/0.050; section 3.3 identity 1.623 || lmu2019.txt 346-351 || as stated
+S193 | 10 T2.1 | CONFIRMED | the paper's 4-layer configuration; the parallel-LMU frozen-memory single layer || plmu2021.txt 362-370, 541 || as stated
+S194 | 10 T2.2 | CONFIRMED | FF baseline 92.65% (Table 1), a linear map of the 784 pixels || lmu2019.txt 280-291 || "projects the flattened input sequence to a softmax output layer"
+S195 | 10 T2.2 | CONFIRMED | 98.49% (parallel LMU, frozen memory, trained dense layers; its Table 2); 97.15% (section 3.2) || plmu2021.txt 74-77, 350-352 || as stated
+S196 | 10 T3.2 | CONFIRMED | HAR kernel relative error 0.36 at d 4, 0.06 at d 16 under current (D-B) || lane-DB/probes/har_span_probe.out || 0.357; 0.061 and 0.065
+S197 | 10 T3.3 | CONFIRMED | five stocks: mean daily rank IC SE about 0.014 over about 1,265 dates || Var(Spearman, n 5) = 1/4 || 0.5/sqrt(1265) = 0.0141
+S198 | 10 T3.3 | UNVERIFIABLE | Jegadeesh 1990 (monthly), Lehmann 1990 (weekly) decile portfolios || not fetched || L1's job
+S199 | 10 | CONFIRMED | pooled design: megacap5, sector5, C1, C2 2015-2022 = 20 distinct tickers || study A.4; archive cache files || 20 distinct; no replacement tickers used
+S200 | 10 | CONFIRMED | validate_npz_contract checks dt[:, 0] == 0; flat keys drop dt; unit-grid fallback || contract.py 13, 166; model.py 147-149 || as stated
+S201 | 13 | UNVERIFIABLE | Q1-Q3 ruled 2026-12-03, "defaults approved, continue" || the owner's message is not visible to this lane || --
+S202 | 13 | CONFIRMED | filed juniper-recurrence#248 and juniper-data#562 || gh api || both open, created 2026-12-03 05:12-05:13Z
+S203 | 14.1 | CONFIRMED | per-lane counts D-A 16 (1/7/7/1), D-B 21 (4/11/5/1), D-C 17 (1/6/8/2), D-D 33 (3/3/18/9); totals 87 (9/27/38/13) || lane findings.txt headers (scripts/count_findings.py) || all match
+S204 | 14.1 | CONFIRMED | D-D: 152 statements, 121 / 29 / 2 || lane-DD findings line 7 || as stated
+S205 | 14.1 | CONFIRMED | D-B's summary line: 12 MAJOR, 4 MINOR || lane-DB findings || "Counts: 4 BLOCKER, 12 MAJOR, 4 MINOR, 1 NIT"
+S206 | 14.1 | CONFIRMED | D-A, D-B, D-C verdict yes-with-fixes || lane findings || D-C: "no as frozen -- yes-with-fixes"
+S207 | 14.1 | UNVERIFIABLE | D-D's verdict yes-with-fixes || lane-DD findings.txt has no verdict line; only the round-1 record says so || --
+S208 | 14.1 | CONFIRMED | dry run: 14 not found, 2 overlapping || design_round1_record.md lines 33-36 (citing RUNNING_LOG 05:15:13Z) || as stated
+S209 | 14.1 | CONFIRMED | rule slips: the two bytecode files || lane-DA, lane-DB findings; mtimes || as stated
+S210 | 14.1 | UNVERIFIABLE | D-C ran two read-only git commands on juniper-data; D-D ran none || not recorded in the lanes' findings files || --
+S211 | 14.1 | WRONG | "R1 cites #248; R4 cites #562 ...; R5 (juniper-ml#2752) is not merged" || adjacent handoff; gh api || R1 is only to be re-checked; R4 citation is recorded intent; #2752 is an issue (NIT, Y-13)
+S212 | App A | UNVERIFIABLE | the prompt is verbatim || not visible to this lane || --
+
+Tally (counted from the table rows by grep): 212 statements -- CONFIRMED 181, WRONG 23, UNVERIFIABLE 8. Some CONFIRMED
+rows carry a NIT (S032, S077, S085, S118, S120, S154, S165), and one CONFIRMED row a MINOR (S113: true but understated).
+
+======================================================================================================================
+FINDINGS
+======================================================================================================================
+
+Y-1  BLOCKER  LD3 describes code the study's datasets were not minted with: at the minting version (juniper-data 0.17.1)
+              there is no `actions_present` flag, an absent action column is zero-filled with no record, and the dataset
+              metas are not in the archive.
+Quoted: "| LD3 | each dataset's `data_quality` flags (`actions_present`, `shares_quality`) and its meta checksum against the
+  registry (the generator records, rather than refuses, incomplete upstream responses: `generator.py` lines 879 to 886) |
+  present and complete |"; and Sources: "each dataset's `data_quality` meta and the registries".
+Evidence:
+- The JuniperData wheel that minted every dataset (study B.6) is juniper-data 0.17.1; its generator.py has blob e21e47d4,
+  equal to GitHub tag v0.17.1. The primary juniper-data checkout's generator.py has blob 39335b4e, equal to GitHub main
+  (later code; pyproject still says 0.17.1). Lines 879-886 are on main (the "F-P8 GUARD (W5.7)" comment; "records and
+  warns rather than refuses" is line 889).
+- In 0.17.1, `actions_present` occurs 0 times (main: 7). Lines 793-798 of 0.17.1: "yfinance omits the action columns
+  entirely ... absent means 'none happened', which is 0.0, not missing" -- an absent dividend/split column is set to 0.0
+  with no record. This is exactly the failure the 2026-10-04 CV-blowup note recorded (two mints of one dataset_id, the
+  second with an all-zero dividend column and no 2020-08-31 AAPL split), and 0.17.1 cannot flag it.
+- 0.17.1's `data_quality` (build_data_quality_meta, lines 574-670) records share-count problems only, None when none.
+- Round 2 read all 44 metas (scripts/probe_metas.py): each lives only at <source_run>/data/<dataset_id>.meta.json in a
+  run directory (32 under ~/.local/state/juniper-experiments/, 12 under juniper-harcot reports/studies/...); none is in the
+  binary archive (104 members: 44 NPZ, 40 OHLCV CSV, 20 SEC JSON). All 44: data_quality null, checksum equal to the
+  registry's, generator_version 6.0.0.
+Why BLOCKER: LD3's pass criterion ("present and complete") cannot be met or failed meaningfully: the flag never exists,
+  and the parenthetical tells LD that an absent record means a complete response, which at 0.17.1 is false. Read as
+  written, LD would pass datasets with silently zero-filled action columns -- the E0 defect class LD exists to find --
+  and it would rely on files Part 4.4 forbids relying on (the unprotected run directories) without archiving them.
+Fix (fixes.json Y-1a, Y-1b): restate LD3 for 0.17.1 (checksum and data_quality only; no actions_present; absent actions
+  zero-filled silently, lines 793-798; the guard is later, on main) with a pass criterion against the corporate actions
+  known per ticker (LD1, LD7); Sources: the metas are beside each NPZ in the run directories, not in the archive, and LD
+  copies the 44 into its evidence with their sha256 first.
+
+Y-2  MAJOR  Part 3.3's #562 line numbers are juniper-data main's, not the minting version's, which LD is told to read;
+            and the zero fill is in 44 of 44 registry entries, not 36 of 36.
+Quoted: "(`generator.py` lines 985 to 993) ... (line 1026) ... (line 1107; `defaults.py` lines 138 to 146);
+  `fundamentals_fill: "zero"`, in 36 of 36 study registry entries, fills 0.0 (line 1029)"; and 5A Sources: "juniper-data's
+  generator at the minting version (0.17.1, the study's B.6), read, never changed".
+Evidence: in the 0.17.1 wheel (= tag v0.17.1) the same statements are at lines 881-889 (as-of join on `filed`), 922
+  (market_cap), 925 (fillna(0.0) under "zero") and 1003 (yf.download(auto_adjust=False, actions=True)); defaults.py
+  138-146 is the same comment in both. The round-1 record shows the orchestrator re-derived these lines on the primary
+  checkout (= main). datasets.json has 36 entries with "zero" and datasets_confirmation.json 8 more: 44 of 44. The facts
+  themselves (no split adjustment, close split-adjusted, zero fill) hold in both versions and are confirmed by the archive
+  scan (S062, S063 exact).
+Fix (Y-2a, Y-2b): cite 0.17.1's lines with main's in parentheses; say 44 of 44; pin LD's read to the 0.17.1 wheel (= tag
+  v0.17.1) and say the primary checkout is main.
+
+Y-3  MAJOR  The RFF readout caps its feature count at the fold's training rows, so "256 features against 189 training
+            windows" (RQ7), "256 RFF features" (E6) and "256 random features" (V6) are false where n < 256.
+Quoted: RQ7 "Nagel's 2025 account of what it computes when features outnumber training rows, as in the study's fold 0
+  (256 features, 189 training windows: its A.2)"; E6 "(15 x d memory columns, or 256 RFF features) against 189 to 1,263
+  training windows per fold"; V6 "`readouts.py` lines 335 to 407 fit the weights on 256 random features".
+Evidence: readouts.py line 391 (pinned = f8536a1f = v0.6.0): `d_out = min(self.n_features_out, n)  # cap D to the fold
+  size`; the harness prototype ScaledGammaRFFReadout keeps it (harness line 403); the app builds
+  RFFReadoutSpec(n_features_out=256) (_readout.py 115-116). In fold 0 of a single-ticker look-back-64 pool (189 windows,
+  A.2) the RFF readout has 189 features: P = T, never P > T. A.2 says nothing about 256 features. The over-parameterised
+  design is the linear readout's: 242 columns (240 memory + target_dt + bias) against 189 rows (CV-blowup note line 195,
+  "rank 226 / 242"). E6's window range is one ticker's only; the five-ticker folds hold 945 to 6,315 (study C.2, K6).
+Why MAJOR: RQ7 frames L1's reading of Kelly-Malamud-Zhou and Nagel (the "features outnumber rows" regime) on a regime the
+  study's RFF readout never entered; E6 and V6 restate the wrong count. (It also bears on the study's C.2 claim that the
+  RFF-width peaks lie below the p = n threshold: every width >= 189 is capped to p = n in AAPL's fold 0 -- for L2.)
+Fix (Y-3a, Y-3b, Y-3c).
+
+Y-4  MINOR  "Abar is a contraction" fails from d 3, not d 4, and two of the four maxima are misrounded.
+Quoted: "\"Abar is a contraction\" (docstring lines 93 to 95) is false in the 2-norm for d >= 4 ... the largest
+  ||expm(A h)||_2 over h is 1.15 (d 4), 1.35 (8), 1.60 (16), 1.92 (32)".
+Evidence (scripts/probe_contraction_refine.py, bounded optimiser on h): d 1 abscissa -1.0, d 2 -0.586 (contractions);
+  d 3 abscissa +0.655, max norm 1.0889 at h 0.209; d 4 1.1536; d 8 1.3515; d 16 1.6073; d 32 1.9149. D-A's grid gave
+  1.603 and 1.915, the source of "1.60" and "1.92". The study ran d 3 (g01, g03, g04, g05), at dt/theta near 0.2
+  (theta 5 to 21 days, gaps 1 to 4). The docstring sentence is lines 94-95 (93 is the expm1 sentence).
+Fix (Y-4).
+
+Y-5  MINOR  N2's gate for decode_weights(0.0) is far weaker than the exact fact.
+Quoted: "the theta' = 0 decoder matches 1 to second order for d >= 3, not exactly".
+Evidence (exact rational arithmetic, scripts/probe_n2_theta0.py): w_i = P_i(-1) = (-1)^i gives a transfer function equal
+  to 1 + O(s^d) for every d 1 to 16, 24 and 32: Taylor orders 0 to d-1 exact, order d not (-1, -1/6, -1/60, -1/840,
+  -1/15120 for d 1 to 5). A "second order" gate passes a decoder or realisation wrong in orders 3 to d-1.
+Fix (Y-5): gate on all d orders.
+
+Y-6  MINOR  The registries do not all point under ~/.local/state/juniper-experiments/.
+Quoted: "the committed registries, which point into unprotected live run directories under
+  `~/.local/state/juniper-experiments/`".
+Evidence: 32 of 44 entries do; the 12 development datasets point into juniper-harcot's
+  reports/studies/first-readout-sweep-20261118T010315Z/cells/ (all 44 paths exist). Both kinds hold the dataset metas
+  LD3 needs (Y-1).
+Fix (Y-6).
+
+Y-17 MINOR  The bytecode rule does not stop bytecode under -I.
+Quoted: "every Python process runs with `PYTHONDONTWRITEBYTECODE=1`".
+Evidence: `PYTHONDONTWRITEBYTECODE=1 python -I -c 'import sys; print(sys.flags.dont_write_bytecode)'` prints 0; with
+  -I -B, 1. Isolated mode ignores every PYTHON* variable, and -I is what reading fetched files calls for (L1, L4's
+  notebooks). This lane wrote one cache file that way, into its own output directory (removed; see rule slips).
+Fix (Y-17): require -B as well.
+
+Y-7  NIT  The market-cap scale is understated.
+Quoted: N4 "(levels near 150, a constant 28.69, a 2.5e12 market cap)"; N7 "(raw levels, up to a market cap near
+  2.5e12)".
+Evidence (archive): max market_cap 3.09e12 on the development datasets (AAPL), 5.03e12 on C3's megacap5 (NVDA). The
+  memory is linear, so relative errors do not depend on the scale; NIT.
+Fix (Y-7a, Y-7b).
+
+Y-8  NIT  K0's fix-branch id is not the branch head.
+Quoted: "the unmerged branch `fix-mackey-glass` (`9e28b7f6`, 2020-01-10)".
+Evidence: head 40df9279 ("Add trained Mackey Glass models", 2020-01-10 18:43:13Z) adds only three .hdf5 files; its parent
+  9e28b7f6 (18:42:47Z) changes the notebook and lmu.py. "Version and commit are verified and recorded before use" should
+  record both.
+Fix (Y-8).
+
+Y-9  NIT  K2's float32/bilinear/zoh facts are in transition.py, not the cited hippo.py.
+Evidence: src/models/hippo/transition.py@e757cef5: AdaptiveTransition.bilinear line 129, zoh raises NotImplementedError at
+  146-147 (no subclass overrides it), torch.float at 248-249; hippo.py has none of these (its imports are true).
+Fix (Y-9).
+
+Y-10 NIT  Keras expand_nested also expands nested Sequential models.
+Evidence: keras/src/utils/model_visualization.py 293-294: isinstance(layer, (functional.Functional,
+  sequential.Sequential)). The conclusion (the LMU layer is one node) stands.
+Fix (Y-10).
+
+Y-11 NIT  describe_topology() carries more than the plan lists.
+Evidence: model.py 256-281: model_type "lmu", three nodes, three edges (memory->memory recurrent), meta n_units 0,
+  task_type, theta, d, time_unit, n_features, readout kind.
+Fix (Y-11).
+
+Y-12 NIT  O2's test locator.
+Evidence: test_batched_rollout_matches_single_seq_oracle spans lines 33-42; the rollout() comparison is lines 41-42; it
+  runs d 12, rtol 1e-6.
+Fix (Y-12).
+
+Y-13 NIT  Adjacent-arc status wording.
+Quoted: Part 3.3 "R1 cites #248"; 4.3 "(R1 cites it)", "(R5 is not merged ...)"; 14.1 "R1 cites #248; R4 cites #562
+  ...; R5 (juniper-ml#2752) is not merged".
+Evidence: #2752 is an issue (open); the R5 fix is staged and uncommitted in the adjacent worktree (its 2026-12-03 handoff
+  line 6). No R1 change exists; the handoff says "Re-check its design against #248" (line 129). It records "R4 cites it
+  and does not fix it" (line 73) as intent. GitHub shows no cross-reference to #248 or #562.
+Fix (Y-13a to Y-13d).
+
+Y-14 NIT  model.py cites D-WS4-1 to D-WS4-3 on lines 8 to 18, not 8 to 14 (line 8 names all three; bullets 12-18).
+Fix (Y-14).
+
+Y-15 NIT  N6: the docstring states no omega (2 rad/s is the cited script's, line 170); D-A's d 28 factor is 6.3x to 7.5x.
+Fix (Y-15a, Y-15b).
+
+Y-16 NIT  T1.2's "raw-input carried rows": lane D-B's two raw configurations were linear ridge 1e4 (not a carried row)
+  and carried row (a), RFF ridge 1e5 (lane-DB findings 107-108). The counts quoted are right.
+Fix (Y-16).
+
+Not findings (checked, confirmed, worth recording): the Part 3.3 #562 archive figures reproduce exactly (S062, S063);
+D-C's fold-2 placement matches model-core's walk_forward_folds (S065); every number in the Mackey-Glass and capacity
+rows matches the notebooks fetched at 16ff3d40 and 9e28b7f6 (S067-S074, S173); the parallel-LMU and LMU paper numbers
+(S016, S191-S195); the pin facts (S037, S086-S089); all L3 package-index figures (S148-S149); K1 to K4 (S157-S169);
+the annotated PDF census (S104); Part 14.1's counts (S203-S206, S208).
+
+Counts: 212 statements -- CONFIRMED 181, WRONG 23, UNVERIFIABLE 8. Findings: 17 -- 1 BLOCKER (Y-1), 2 MAJOR (Y-2, Y-3),
+4 MINOR (Y-4, Y-5, Y-6, Y-17), 10 NIT (Y-7 to Y-16). fixes.json: 26 edits (ids Y-1a ... Y-17); each "old" occurs exactly
+once in the frozen v0.2 and once at its turn, and the file re-applies to an identical result (scripts/build_fixes.py;
+preview: plan_v0_2_with_Y_fixes.preview.md).
+
+Verdict: yes-with-fixes. Y-1 must be applied before LD is designed in detail or run; Y-2 and Y-3 before LD and L1 start.
+
+RULE SLIPS (this lane)
+- One bytecode file: running my probes with `python -I` made Python ignore PYTHONDONTWRITEBYTECODE=1, and importlib
+  wrote lane-Y/scripts/__pycache__/probe_n2_exact.cpython-314.pyc (inside this lane's own output directory). Removed;
+  every later run used -I -B. Nothing was written in the primary juniper-recurrence checkout (its __pycache__ files were
+  already current; no file newer than 2026-12-02 23:52 local) nor in the environment's site-packages.
+- No git command was run (GitHub state was read with gh api GETs only); the harness refused four compound commands (two
+  because a grep pattern or an Accept header contained the string "git"), each re-issued as plain commands. No write outside lane-Y/; nothing under /tmp or /var/tmp; no
+  service, stack or suite started; no package installed; no environment variable printed; downloaded notebooks were read
+  as JSON, never run.

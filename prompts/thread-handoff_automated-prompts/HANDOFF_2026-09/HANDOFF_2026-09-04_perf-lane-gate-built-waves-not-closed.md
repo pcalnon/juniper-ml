@@ -23,7 +23,7 @@ with a PROCESS check, not only ports:
 `pgrep -c -x sha256sum` and
 `ps -eo pid,cmd --no-headers | grep -E "run_suite|contention_load|headroom_sweep" | grep -v grep`.
 
-`origin/main` was `d5969022` when this was finalised (`63ca9306` at first draft; it moved repeatedly
+`origin/main` was `d5969022` when this was finalized (`63ca9306` at first draft; it moved repeatedly
 during validation and the determinism fix) — **re-check it, do not branch from a recorded sha.**
 
 ---
@@ -173,7 +173,7 @@ unless stated otherwise.**
      `{early_stopped 254, None 46, no_candidate 35, below_threshold 21, max_iterations 14}`; all 15
      driver-stopped runs carry `completion_reason=None`. My test passed **only because the fixture
      stuffed the string into the wrong field** — a vacuous pass, of exactly the class §5 of this
-     document catalogues.
+     document catalogs.
   2. **The candidate side fails OPEN on a mixed set.** `read_run_metrics` builds the reason set as
      `{... for r in rows if r.get("completion_reason")}`, dropping null-reason cells *before*
      uniqueness. So `4× early_stopped + 1× None` reads as a single branch and is compared. Only an
@@ -291,7 +291,7 @@ of the tail re-probe
   **W-12/Q-7** (csv_import corpus), **F-P1-2** (Grafana render), **G-16's refusal half now
   untestable in `JuniperData`**.
 - **The owner's standing rider on the withdrawn 0.5% threshold** — *"come back and verify after this
-  gate goes live"* (§7 of the loaded-and-bridged results) — is neither honoured nor retired. Speed
+  gate goes live"* (§7 of the loaded-and-bridged results) — is neither honored nor retired. Speed
   is now structurally ungated, so it is arguably moot; decide and record which.
 
 **Cross-repo, still true**: juniper-recurrence pins `juniper-data>=0.9.0,<0.12.0` (0.12.0 shipped

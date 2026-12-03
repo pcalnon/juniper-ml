@@ -1,0 +1,207 @@
+[
+ {
+  "id": "Z-1",
+  "old": "A cause can be present and explain nothing.",
+  "new": "A cause can be present and explain nothing. A share verdict takes one of three values: SUPPORTED, REFUTED or NOT MEASURABLE. REFUTED needs an equivalence result (two one-sided tests) whose margin is below the plausible effect size (the SESOI below), on a configuration and dataset whose fitted-model floor (T1.2) is below that size; where the floor is above it, an unchanged result is NOT MEASURABLE, never REFUTED. On returns that is the expected state for E0, E1, E3 and E7, as E2's row already says for E2 (round 1's probe: fitted floors near R2 0.02 for `returns_min` and above 0.1 for the raw carried rows, on one ticker)."
+ },
+ {
+  "id": "Z-2",
+  "old": "E4 and E5 share a symptom, a null at the study's power; only the pooled design (Part 10) separates them.",
+  "new": "E4 and E5 share a symptom, a null at the study's power; only the pooled design (Part 10) separates them. \"The plausible effect size\" in every row is a smallest effect size of interest (SESOI), fixed in the Phase-1 pre-registration (Part 10) before any T1.2 result is read: the largest effect an RQ9-screened source reports in the nearest setting, mapped to daily single-stock R2 with its setting distance stated, or, where none exists, an economic SESOI from Q6 (the R2 at which a mean-variance investor's squared Sharpe ratio rises by a stated amount; the increment is R2 / (1 - R2)). E4's presence is judged against the SESOI, never against a literature value of zero, so E5's verdict cannot decide E4's. E5's presence needs well-powered out-of-sample nulls in or near the setting; an absence of eligible sources leaves it UNDETERMINED, not supported."
+ },
+ {
+  "id": "Z-2",
+  "old": "L1's sources that pass RQ9's screen report no replicated out-of-sample skill in this setting / they report replicated skill",
+  "new": "L1's sources that pass RQ9's screen report well-powered out-of-sample nulls in or near this setting (no eligible source: UNDETERMINED) / they report replicated skill"
+ },
+ {
+  "id": "Z-3",
+  "old": "or economic (Part 13, Q6). Then the recommendations, each with its expected effect, cost and owner:",
+  "new": "or economic (Part 13, Q6). Causes that act on the same cells are not credited one at a time from the study's baseline: once a readout standardises a column, a memory error (E1, from d 17) is magnified by that column's level-to-spread ratio, which raw levels make large (E3; AAPL's `total_shares` within a pre-split fold: train std about 1.7e6 against a level near 5e9, the study's C.3 mechanism 3), and the largest ratios sit on the share and market-cap columns juniper-data#562 corrupts (E0). Where two or more corrections apply to a cell (data corrected or not, reference memory or eigen route, raw or scale-free inputs, `previous` or `current` alignment), they are crossed in a 2^k factorial on those cells (k <= 4, in process); each share is the cause's main effect averaged over the other factors, and the interactions are reported as joint shares. O3 is credited to E1 if L0 grades it a DEFECT and to E3 otherwise, never to both. Then the recommendations, each with its expected effect, cost and owner:"
+ },
+ {
+  "id": "Z-4",
+  "old": "the fitted model's floor far above the shrunk oracle's (T1.2) / close to it",
+  "new": "the fitted model's 80%-power R2 at least twice the shrunk oracle's on the same configuration and dataset (T1.2), its bootstrap interval excluding 2 / at most 1.25 times it, the interval excluding 1.25 (between: inconclusive; the ratios fixed in the pre-registration)"
+ },
+ {
+  "id": "Z-4",
+  "old": "per-fold estimates differ beyond chance / they are homogeneous",
+  "new": "a heterogeneity test across folds (Cochran's Q on each fold's HAC-estimated coefficient of a pre-registered predictor, for example `returns_min`'s reversal) rejects at the pre-registered alpha / it does not, at a stated power"
+ },
+ {
+  "id": "Z-5",
+  "old": "correcting or dropping the defect changes an A.6 outcome or explains a recorded anomaly (first: the study's C.3 mechanism 3, and the megacap5 raw-input volatility failures its F.1 left unexplained, R2 -2.20 and -2.56) / no outcome changes",
+  "new": "correcting or dropping the defect changes an A.6 outcome on the return target / no outcome changes (NOT MEASURABLE where the floor is above the SESOI). Reported beside the share, not as it: the recorded anomalies the defect explains (first: the study's C.3 mechanism 3, and the megacap5 raw-input volatility failures its F.1 left unexplained, R2 -2.20 and -2.56)"
+ },
+ {
+  "id": "Z-6",
+  "old": "an injected signal detected under one representation and missed under another at the same R2 (T1.2's arms: a signal on the window-end day's return under `previous` against `current` alignment; raw against scale-free inputs), or a learner on a wider feature set beating the train mean where the LMU does not (T3.4) / equal power across representations at every R2 tested, and no such learner",
+  "new": "on the study's data, a representation or information-set change moves an A.6 outcome or cv_r2 beyond its margin on a target above the floor (the study's F.1 and F.2 on volatility; T3.2's alignment contrast; T3.4's arms (iii) and (iv)) / no such change at a floor below the SESOI. T1.2's O3 and raw-against-scale-free arms are calibrations, not presence evidence (a signal on the window-end day's return is invisible under `previous` by construction: the memory read at step L-1 holds u[0..L-2]), so they feed the share column"
+ },
+ {
+  "id": "Z-7",
+  "old": "a ridge autoregression on lagged returns including the window's last day; a linear model and gradient-boosted trees on a standard engineered set (lagged returns 1 to 20, realised high-low range, volume change, distance to the 52-week high, day of week), every hyperparameter tuned inside the training folds only",
+  "new": "arms that each change one thing against the LMU: (i) a ridge autoregression on the LMU's own inputs, with and without the window's last day (same information, linear, few parameters: E6, and O3); (ii) gradient-boosted trees on the LMU's own memory block (same representation, non-linear: E2); (iii) a linear model and gradient-boosted trees on a standard engineered own-ticker set (lagged returns 1 to 20, realised high-low range, volume change, distance to the 52-week high, day of week: E3's representation); (iv) the same plus market and sector inputs built in process from the pooled design's other tickers on the same dates (equal-weighted 20-stock and pool returns, their lags 1 to 5: E3's information set); every hyperparameter tuned inside the training folds only"
+ },
+ {
+  "id": "Z-7",
+  "old": "no published value for this setting (L1, RQ8); read relatively: if no learner beats the train mean, E5 and E4 gain and E2 and E3 lose; if one does, E2, E3 or E6 gains by its margin over the LMU",
+  "new": "no published value for this setting (L1, RQ8); read relatively, arm by arm: an arm that beats the train mean where the LMU ties it credits the one explanation it changes, by its margin; if no arm does, E5 and E4 gain, E2 and E6 lose, and E3 loses only for the information arm (iv) covers (inputs outside it stay untested)"
+ },
+ {
+  "id": "Z-8",
+  "old": "the decision rule that maps the outcomes to each explanation's two verdicts (Part 1.2), including\nwhat is inconclusive;",
+  "new": "the decision rule that maps L5's outcomes to each explanation's two verdicts (Part 1.2), including\nwhat is inconclusive (the rules, margins and tests for the evidence Phase 1 delivers -- E0 from LD, E1 from L0 and its N8, E5 from L1 -- and Part 1.2's SESOI are fixed earlier, in `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`, pushed and hashed before any LD, L0 or L1 result is read: this file is written in Phase 2, with those results in hand);"
+ },
+ {
+  "id": "Z-8",
+  "old": "L5's pre-registered decision rule maps the results to both;",
+  "new": "The pre-registered decision rules (Phase 1's for E0, E1 and E5; L5's for the rest) map the results to both;"
+ },
+ {
+  "id": "Z-8",
+  "old": "the change in cv_r2, pooled R2 and `dm_t` per cell, and whether any study statement changes (for example the C.2 and F.2 d trends, which end at d 32)",
+  "new": "first each cell reproduced bit for bit through the eigen route (as LD and L2 do), then recomputed with the reference memory: the change in cv_r2, pooled R2 and `dm_t` per cell, and whether any study statement changes (for example the C.2 and F.2 d trends, which end at d 32), judged by a rule the Phase-1 pre-registration fixes before any N8 number is read (an A.6 outcome flips; a d trend's sign or argmax moves; a cell's cv_r2 moves by more than a stated margin); cells with a C.3 blow-up (a fold r2 below -1) are compared by A.6 outcome and fold rank, not by cv_r2 difference"
+ },
+ {
+  "id": "Z-9",
+  "old": "Tiers 2 and 3 also wait for L4's C1 to C4 and for L2's rulings on the tests (for example Diebold-Mariano\n  against a nested-model test).",
+  "new": "Tiers 2 and 3 also wait for L4's C1 to C4. L2's rulings on the tests (for example Diebold-Mariano\n  against a nested-model test, and the Newey-West lag set) come before L5's pre-registration is frozen, not beside it: that file fixes the test, alpha and lag rule of every tier before tier 1 runs, and T1.2's floor is measured under the test tiers 2 and 3 will use (the study's positive control held on 8 of 8 confirmation sets at lag 7 and on 4 at lag 15)."
+ },
+ {
+  "id": "Z-9",
+  "old": "Phase 2  L4 comparisons   L2 practices + gaps   L5 pre-registration and its review, then tier 1 (gate G1)",
+  "new": "Phase 2  L4 comparisons   L2 practices + gaps -> L5 pre-registration (after L2's test rulings) and its review, then tier 1 (gate G1)"
+ },
+ {
+  "id": "Z-10",
+  "old": "in the span (a random direction of the configuration's own memory columns, lag-1 autocorrelation about 0.85 on AAPL)",
+  "new": "in the span (a random direction of the configuration's own memory columns, standardised over the whole series and drawn only over columns LD has not found defective -- in raw coordinates the direction is the market-cap column's, which carries juniper-data#562's steps --, lag-1 autocorrelation about 0.85 on AAPL)"
+ },
+ {
+  "id": "Z-11",
+  "old": "LD then rules each dataset and column usable, corrected or excluded, opening gate G2",
+  "new": "LD then rules each dataset and column usable, corrected or excluded, by rules written into the LD note before any recomputation is read (a column is EXCLUDED where an LD1, LD2 or LD6 defect touches a train or eval block and no exact in-process correction exists, CORRECTED where one exists and passes its own check, USABLE otherwise; a dataset is EXCLUDED where LD4 or LD5 fails; LD7's and LD8's items cannot fail and go to S as caveats), opening gate G2"
+ },
+ {
+  "id": "Z-12",
+  "old": "prices against fundamentals at every `split_ratio` != 0 date and at every row-to-row change of a fundamental by more than a factor of 1.5",
+  "new": "prices against fundamentals at every `split_ratio` != 0 date, each classified first as a split or a distribution (the archived caches record spin-offs as fractional splits: HON 2016-10-03 1.00533, 2018-10-01 1.011, 2018-10-29 1.032; MRK 2021-06-03 1.048; a share count is never scaled by a distribution's ratio, since price and share adjustment factors differ there), and at every row-to-row change of a fundamental by a factor of 1.2 or more (a 3-for-2 split is exactly 1.5)"
+ },
+ {
+  "id": "Z-13",
+  "old": "the target recomputed from the cache CSVs (the log next-day close ratio: a price return, since `close` is not dividend-adjusted), its alignment with the window end, the ex-dividend days",
+  "new": "the target recomputed from the cache CSVs (the log next-day close ratio: a price return, since `close` is not dividend-adjusted), its alignment with the window end, the ex-dividend days; since a recomputation from the same cache checks the generator's arithmetic and not the vendor's prices, the close return also cross-checked against the cache's `adj_close` return (they may differ only on dividend and split rows) and OHLC consistency (high >= max(open, close), low <= min(open, close), positive prices and volume)"
+ },
+ {
+  "id": "Z-14",
+  "old": "the theta' = 0 decoder matches 1 to second order for d >= 3, not exactly",
+  "new": "the theta' = 0 decoder matches 1 exactly through Taylor moment d - 1 and not at moment d (d 4: -1.19e-3; d 8: -3.85e-9), for every d; a second-order criterion would test only decoder weights 0 to 2, since A^-(k+1) B is supported on indices 0 to k"
+ },
+ {
+  "id": "Z-15",
+  "old": "`expm` of the augmented system in `np.longdouble` or `mpmath`; `scipy.linalg.expm` as a second leg, which loses relative accuracy at dt/theta = 10",
+  "new": "`mpmath.expm` of the augmented system (mpmath 1.3.0 is in JuniperCascor1; python backend, about 0.03 s per 32 x 32 product at 30 to 60 digits, so under 1 s at d 100), its precision set per (d, dt/theta) to at least 20 digits beyond |log10 ||expm(A dt/theta)|| | (that norm is 6.5e-20 at d 8 and 1.2e-54 at d 100 for dt/theta = 10); not `np.longdouble`, which numpy.linalg and scipy.linalg.expm refuse and in which no scaling and squaring reaches 1e-12 relative accuracy at dt/theta = 10 for d >= 8; `scipy.linalg.expm` as a second leg, which loses relative accuracy at dt/theta = 10. Where Ā underflows, the gate grades the step's action, ||[ΔĀ ΔB̄]|| / ||[Ā B̄]||, not Ā's own relative error"
+ },
+ {
+  "id": "Z-16",
+  "old": "the normwise relative error of the state and its signal-relative error (cross-window std of the error over cross-window std of the state), each against N3's gates",
+  "new": "the normwise relative error of the state and, per feature and per memory column (the readouts standardise each column), its signal-relative error (cross-window std of the error over cross-window std of the reference state), each against N3's gates (a normwise error is magnified in a column by its level-to-spread ratio: about 3e3 for AAPL's `total_shares` within a pre-split fold, so a normwise 1e-6, ADEQUATE, is about 3e-3 there); a column whose reference cross-window std is below 1e-8 of its magnitude (for example `week52_low` over AAPL 2017-2024's fold 0 at theta 5 to 21, the study's C.3 mechanism 1) is reported as numerically constant (N7), not graded by a ratio of rounding noise to rounding noise"
+ },
+ {
+  "id": "Z-17",
+  "old": "the model; K1 configured as the model (`memory_d` = F, `kernel_initializer=None`, no hidden cell, a linear head, float64; its drive and unit step differ and are measured in C3); then one component at a time (a trained input encoder, a hidden cell, backpropagation through time, a trainable theta); and `LMUFeedforward`, labelled as what it is (no hidden-to-memory or memory-to-memory connection)",
+  "new": "(0) the model; (1) the model under the harness's `alignment: current` (drive only); (2) (1) on a unit step with theta in steps (step convention only); (3) (2)'s memory block with its head trained by Adam on the same train-fold standardisation instead of the closed-form ridge (solver only); then K1 configured as (3) (`memory_d` = F, `kernel_initializer=None`, no hidden cell, a linear head on standardised memory, float64), which must match (3)'s predictions within a stated tolerance (an identity check, not a rung); then the paper's components one at a time: (4) a trained input encoder (`memory_d` = F); (5) a tanh hidden cell reading the memory, with `input_to_hidden` (W_x, W_h, W_m); (6) `hidden_to_memory` (e_h); (7) `memory_to_memory` (e_m), which is the paper's LMU. Backpropagation through time is not a rung (every trained parameter upstream of the memory already trains through it), and a trainable theta is an extension beyond the paper (P9), reported apart; `LMUFeedforward`, labelled as what it is (no hidden-to-memory or memory-to-memory connection)"
+ },
+ {
+  "id": "Z-17",
+  "old": "each rung's change measures one omission; drive timing, unit steps against calendar gaps, and input scaling are held fixed or measured separately (E3). A CPU budget is stated before running (Part 4.8)",
+  "new": "each rung's change measures one difference, conditional on the rungs below it (the order is fixed in the pre-registration and reported); rungs (1) to (3) are E3's and the solver's costs, (4) to (7) E2's. A CPU budget is stated before running (Part 4.8)"
+ },
+ {
+  "id": "Z-18",
+  "old": "C5's and T2.1's Keras training gets a budget before running (the\n  `fix-mackey-glass` notebook ran at 5.35 to 6.01 s per epoch on CPU; the paper trains up to 500 epochs)",
+  "new": "C5's and T2.1's Keras training gets a budget before running (the\n  `fix-mackey-glass` notebook ran at 5.35 to 6.01 s per epoch on CPU; the paper trains up to 500 epochs). At that rate one 500-epoch Mackey-Glass run takes 45 to 50 minutes (unmeasured for TensorFlow 2.19 in float64, likely slower), so the shared T2.1 / C5 (i) set (two K1 configurations and C5's rungs (4) to (7), three seeds each) is of the order of 15 CPU hours before any configuration search, and C5 (ii) adds its own: probably the largest item, so one epoch of each configuration is timed and the budget written down before Phase 2 is scheduled"
+ },
+ {
+  "id": "Z-19",
+  "old": "N1, N2 and N5 pass; N3 and N4 grade every\n  (d, theta) against Part 5's gates; tier 1 runs only at cells graded ADEQUATE or better, or with N3's reference\n  memory elsewhere;",
+  "new": "N1, N2 and N5 pass; N3 and N4 grade every\n  (d, theta) against Part 5's gates; every run of the model whose result is read for E2 to E7 (L5's tiers 1 to 3 and L4's C5) uses cells graded ADEQUATE or better, or N3's reference\n  memory elsewhere (C3 and C4 may run the eigen route anywhere, as numerics evidence for J2; T2.1's match to the parallel-LMU layer is d 40 and T2.2's d 468, where the eigen route is a DEFECT: a readout fitted there would lose to K1 for a numerics reason, E1, and be read as E2);"
+ },
+ {
+  "id": "Z-20",
+  "old": "K1 in the paper's 4-layer configuration and in the parallel-LMU paper's frozen-memory single layer, against the model's linear, RFF and MLP readouts (the MLP matched in trainable parameters), configurations chosen on a validation split, at least three seeds each",
+  "new": "K1 in the paper's 4-layer configuration, mapped explicitly (four LMU layers of 49 tanh units, `memory_d` 1, `order` 4, `theta` 4, `hidden_to_memory`, `memory_to_memory` and `input_to_hidden` on, a bias, a linear output; keras-lmu's defaults switch those connections off) and trained by the notebook's protocol (64 training sequences of 5,000 steps, `validation_split` 0.5, batch 32, 500 epochs, Adam defaults, the best-validation checkpoint, data seed 0), and in the parallel-LMU paper's frozen-memory single layer (d 40, theta 50, 140 output units, an 80-unit dense layer), against the model's linear, RFF and MLP readouts (the MLP matched in trainable parameters), the model under both `alignment: previous` (as served: 16 steps past its last input) and `current` (E2 is read from `current`; their difference is O3's), at d 40 on N3's reference memory (Gate G1), configurations chosen on a validation split, at least three seeds each; every model scored on the same targets (each test sequence's steps from the model's window length on, K1's predictions at those steps), NRMSE over the flattened targets normalised by their root mean square"
+ },
+ {
+  "id": "Z-20",
+  "old": "the outcome is the paired K1-against-model difference, set against the seeds' spread",
+  "new": "the outcome is the paired K1-against-model difference, set against the seeds' spread, with as many seeds as a two-one-sided-tests power calculation needs for the pre-registered margin (three is the floor); reproduction tolerances stated before the run (the generator accepted when its identity NRMSE equals 1.62400 to five digits; K1's forward LMU within a stated factor of 0.0487, a single unseeded run of K0's code, not K1's)"
+ },
+ {
+  "id": "Z-21",
+  "old": "after showing the regenerated datasets equal June's (they have moved since: the val partition, decision 11, generator 3.0.0)",
+  "new": "on June's datasets regenerated by June's generators: juniper-data at the version June recorded (0.7.x for its sections 3 and 3.1, `>=0.8.0` for 3.2: the findings note's section 6) in an isolated environment under `tmp/`, never the primary juniper-data checkout that JuniperCascor1 imports editable (`__editable__.juniper_data-0.14.0.pth`, now 0.17.1 with generators at 3.0.0, R4's to change, and outside Part 4.3's pin check); their equality with June's shown before any comparison; the bench's `lmu_var_d32` rows on N3's reference memory or dropped (Gate G1)"
+ },
+ {
+  "id": "Z-21",
+  "old": "June's recorded values (`notes/JUNIPER_2026-06-18_JUNIPER-RECURRENCE_EVALUATION-FINDINGS.md` section 3; `bench/results/REPORT.md`) within a tolerance stated before the run",
+  "new": "June's recorded values (`notes/JUNIPER_2026-06-18_JUNIPER-RECURRENCE_EVALUATION-FINDINGS.md` section 3) within a tolerance stated before the run; the committed `bench/results/` is a later set (file dates: its JSON 2026-08-08, its REPORT.md 2026-11-19, which carries DP-3 rows June lacked), compared separately if at all"
+ },
+ {
+  "id": "Z-22",
+  "old": "pool into 20 distinct tickers, four\ntimes a five-ticker pool's rows (the oracle's floor falls roughly in proportion if residuals are independent, less\nwith cross-correlation).",
+  "new": "pool into 20 distinct tickers, four\ntimes a five-ticker pool's rows. How far the floor falls depends on the injected signal's cross-sectional structure, so T1.2 runs two arms there: an idiosyncratic signal (independent across tickers) and a common one (identical across tickers). The 20 tickers' daily returns have a mean pairwise correlation of 0.44 in 2015-2022 (0.60 within megacap5); with them as noise, a design-review probe found an oracle's per-date-summed detection rate at R2 0.002 rising from 0.32 (five tickers) to 0.89 (twenty) for an idiosyncratic signal and only from 0.12 to 0.19 for a common one. Each floor is compared with literature effects of the same kind (cross-sectional or market-wide). The pooled design's benchmark is the per-ticker fold train mean beside the pooled one (the study's I.3 item 8), its inputs are scale-free (raw levels differ across the 20 tickers by orders of magnitude), and its `dm_t` sums the loss differential per date, as the harness does. T1.2's pooled arms run in Phase 3, after G2; its arms on the study's datasets run in Phase 2 on the columns the study ran (that floor reads the study's null, defects included) and again on LD's corrected columns after G2."
+ },
+ {
+  "id": "Z-23",
+  "old": "heterogeneous-autoregressive averages of \\|r\\| (1, 5 and 22 days) with and without the 1-day term, against the LMU with `previous` and `current` alignment at d 4, 8 and 16;",
+  "new": "heterogeneous-autoregressive averages of \\|r\\| (1, 5 and 22 days) built from days up to t (HAR full) and from days up to t - 1 (HAR lagged: day t removed from every average, as `previous` removes it from the memory), against the LMU with `previous` and `current` alignment at d 4, 8 and 16;"
+ },
+ {
+  "id": "Z-23",
+  "old": "O3's cost is HAR(full) minus HAR(without the 1-day term), compared with LMU(current) minus LMU(previous) (the study's prior: +0.010 to +0.030 cv_r2, its F.2), as a difference of differences with paired intervals. HAR(without the 1-day term) minus LMU(previous) is the basis's resolution, not O3: under `previous` the LMU's kernel is zero at lag 1 by construction,",
+  "new": "O3's cost is HAR(full) minus HAR(lagged), compared with LMU(current) minus LMU(previous) (the study's prior: +0.010 to +0.030 cv_r2, its F.2), as a difference of differences with paired intervals. HAR without its 1-day term is not the `previous` analogue: day t stays in its 5- and 22-day averages, so HAR(full) minus it measures the daily coefficient, not day t's information (a design-review probe on GARCH(1,1)-t(5) series at the study's size found it at -0.0024 to -0.0032 out-of-sample R2 while HAR(full) minus HAR(lagged) was +0.0034 to +0.0091: opposite signs). HAR(lagged) minus LMU(previous) is the basis's resolution at equal information: under `previous` the LMU's kernel is zero at lag 1 by construction,"
+ },
+ {
+  "id": "Z-24",
+  "old": "the outcome is the paired ratio of the model's R2 to the oracle's, with an interval",
+  "new": "the outcome is the ratio of the model's mean R2 to the oracle's over the same series, with a paired (series-resampling) bootstrap interval, and the paired difference beside it; never a mean of per-series ratios (a design-review probe found the oracle's own out-of-sample R2 below 0.01 in 0.3% to 4.5% of series, and at or below 0 in up to 0.7%)"
+ },
+ {
+  "id": "Z-25",
+  "old": "a negative control\ncarried through the full pipeline (for example the target permuted across dates within folds, whose pass rate should\nbe about the test's size);",
+  "new": "a negative control\ncarried through the full pipeline (for example the target replaced by a stationary block bootstrap of itself within folds; a permutation across dates destroys the serial dependence the Newey-West correction exists for), whose pass rate is at most the test's size, not about it: a fitted model under the null scores below the train mean in expectation, so its pass rate falls well below nominal (round 1's probe: P(skill) 0.00 at R2 0; a design-review probe: 0.002 for a two-parameter fit), and the Newey-West machinery is calibrated separately on a mean-zero, dependence-preserving series (each configuration's centred, block-bootstrapped loss differential), whose rejection rate must lie within Monte Carlo error of nominal;"
+ },
+ {
+  "id": "Z-25",
+  "old": "the null arm's rejection rate within Monte Carlo error of the criterion's nominal size (about 0.025 for one-sided t > 2)",
+  "new": "the null arm's rejection rate at most the criterion's nominal size (about 0.025 for one-sided t > 2) plus three Monte Carlo standard errors, a one-sided check (200 repetitions cannot tell 0 from 0.025, and a fitted model is conservative under the null)"
+ },
+ {
+  "id": "Z-26",
+  "old": "5- and 22-day forward returns (summed daily targets, folds embargoed by the horizon); the return's sign",
+  "new": "5- and 22-day forward returns (summed daily targets, folds embargoed by the horizon), tested with Newey-West lags of at least the horizon or on non-overlapping samples (the overlap makes the loss differential MA(h - 1); at h 22 a design-review probe found the study's lag 7 rejecting a no-skill fit 4.5 times as often as lag 22, 0.018 against 0.004), each against a floor injected with the same overlap; the return's sign, scored by hit rate against the majority class with its own test, not by R2"
+ },
+ {
+  "id": "Z-27",
+  "old": "a\n  reference implementation that needs other packages gets an isolated virtual environment under the worktree's `tmp/`\n  (Part 13, Q1) and never changes a conda environment;",
+  "new": "a\n  reference implementation that needs other packages gets an isolated virtual environment under the worktree's `tmp/`\n  (Part 13, Q1) and never changes a conda environment. L5's baselines need packages JuniperCascor1 lacks (scikit-learn, LightGBM, XGBoost, arch, statsmodels and pandas are absent: T1.3's and T3.2's GARCH QMLE, T3.4's gradient-boosted trees), and Q1's ruling covers L4's environments, so before Phase 2 either the Overtoad extends Q1 to L5 or those baselines are written from numpy and scipy.optimize in the arc's scripts;"
+ },
+ {
+  "id": "Z-28",
+  "old": "standard return predictors (historical mean, AR(1) on own returns, short-term reversal, a linear model on returns) against the fold train mean",
+  "new": "standard return predictors (the historical mean updated recursively through each eval date, which differs from the fold's fixed train mean, and per ticker on pools; AR(1) on own returns; short-term reversal; a linear model on returns) against the fold train mean"
+ },
+ {
+  "id": "Z-29",
+  "old": "R1's constant-column threshold (about 1e-8 of a feature's scale) is meaningless at d >= 24",
+  "new": "R1's constant-column threshold (about 1e-8 of a feature's scale) is meaningless at d >= 17 (a design-review probe on a level input, theta 44 and 91: 4e-9 at d 16, 3e-8 at d 17, 4e-7 at d 19, 1e-6 at d 20; the study's grid jumps from 16 to 24)"
+ },
+ {
+  "id": "Z-29",
+  "old": "which the eigen route exceeds from d 24",
+  "new": "which the eigen route exceeds from d 17, while N3's ADEQUATE gate passes d 17 to 19; the adjacent session's R1 is told"
+ }
+]

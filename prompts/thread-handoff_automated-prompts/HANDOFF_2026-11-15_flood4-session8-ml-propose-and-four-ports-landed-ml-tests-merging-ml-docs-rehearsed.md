@@ -58,7 +58,7 @@ In flight at this checkpoint:
    config = `tmp/flood4/session8/gitleaks_builtin_rules_only.toml`), stage texts, open with
    `util/ad-hoc/2026-11-09_flood4r2_land_open_pr.py` (plain python3), read the Security job with
    `util/ad-hoc/2026-11-14_flood4r2_s8_watch_run_job.py --jobs-only`, then safe_merge.
-6. **Owed after-merge reads**: juniper-cascor's push run 43678172961 (cancelled by a repository_dispatch run; a re-run was
+6. **Owed after-merge reads**: juniper-cascor's push run 43678172961 (canceled by a repository_dispatch run; a re-run was
    queued for its self-test count); the first Dependabot PR on juniper-data-client (none since #260), juniper-cascor-client,
    juniper-cascor, juniper-cascor-worker; the first Scheduled Tests run on juniper-data after `22a59e58` (collect 130).
 
@@ -77,7 +77,7 @@ Key context:
   WITHOUT `tmp/flood4/session8/runenv.bash`; keep it for test and screen runs.
 - **The ml-docs screens tool probes its OWN repository** (`REPO = Path(__file__).parents[2]`): run the landing tree's copy.
 - **A repository_dispatch run cancels an in-progress push run** on juniper-cascor (concurrency group); gitleaks-action's
-  licence lookup can fail on a GitHub 5xx ("missing gitleaks license"): re-run the failed job.
+  license lookup can fail on a GitHub 5xx ("missing gitleaks license"): re-run the failed job.
 - Host python3 is the system 3.14.4 without the env's packages; use runenv.bash / python3.14 of JuniperCascor1.
 
 ## Verification commands

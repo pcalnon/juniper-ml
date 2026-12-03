@@ -88,7 +88,7 @@ approaches fail and one of them fails *silently*:
 > Add `--extra-index-url https://download.pytorch.org/whl/cpu` to **L29**, and pin torch to
 > a `+cpu` local version. `requirements-cpu.lock` lines 8-20 already carry the exact
 > regeneration recipe (`uv pip compile … --extra-index-url … --override torch==X.Y.Z+cpu
-> --no-emit-package torch`); the lock honours it at compile time and the **Dockerfile does
+> --no-emit-package torch`); the lock honors it at compile time and the **Dockerfile does
 > not** at install time. That mismatch is the whole bug.
 
 Two approaches that look right and are not:
@@ -282,7 +282,7 @@ disk/bandwidth as well as RAM; **OQ-4** a versioned stack manifest.
   in both branches. Use two `if`-gated steps.
 - **A 401 from GHCR proves nothing about visibility.** Every GHCR repo returns 401 to a bare
   GET, public or private (`astral-sh/uv` does). The discriminating instrument is whether an
-  **anonymous token** is issued *and honoured* — see Verification.
+  **anonymous token** is issued *and honored* — see Verification.
 - **`conda run -n JuniperCanopy1`, never the env's binary path.** The direct path skips the
   hooks stripping `rust_mudgeon` LIBTORCH; `import torch` then dies on
   `undefined symbol: _PyObject_NextNotImplemented` and cascades into **101 failures across
@@ -363,7 +363,7 @@ the published image was built from — those are different facts.
 **The local `juniper-cascor-worker` checkout is 2 commits behind and still contains the
 pre-#173 workflow**, which will mislead anyone reading it directly. `git fetch` first.
 
-**Leave every worktree alone** — cleanup is a separate, owner-signalled step, and
+**Leave every worktree alone** — cleanup is a separate, owner-signaled step, and
 `worktree remove` deletes ignored files silently. Listed for orientation only. Three arc
 worktrees remain (all clean, all with merged PRs), plus two older worker worktrees from
 earlier arcs (`--docs--handoff-word-count--…`, `--fix--mv-screened-base--…`).
@@ -382,7 +382,7 @@ juniper-cascor-worker, and both remotes are still on GitHub.
 Item 1 lands in **juniper-cascor-worker**; Wave 2 lands in **four further repos** — none of
 them juniper-ml, so juniper-ml's `AGENTS.md` is not the loaded guidance for any of it. Read
 each target repo's own `AGENTS.md`, and follow
-`notes/JUNIPER_2026-03-02_JUNIPER-ML_WORKTREE-SETUP-PROCEDURE.md` for the centralised
+`notes/JUNIPER_2026-03-02_JUNIPER-ML_WORKTREE-SETUP-PROCEDURE.md` for the centralized
 worktree location and the `<repo>--<branch>--<YYYYMMDD-HHMM>--<sha8>` naming. PR base must
 be the default branch — a required check enforces it.
 

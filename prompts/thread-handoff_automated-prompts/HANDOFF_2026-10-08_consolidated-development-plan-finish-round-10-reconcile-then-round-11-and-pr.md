@@ -64,7 +64,7 @@ The owner granted merge approval in session `1d83ae70`. **It does not carry over
    - R10B2-18/-19/-20/-21/-23/-24 (Appendix B rows 23 and 25; P1's Wave 2 lane; L279 and L293; the L391 and L1033 fleet bullets; R-DATA carries data#454; XC-CLEAN: the cleanup tool's empty lost-commit list);
    - also L693 (what round 9 actually covered).
    - Then: the Validation record's Round 10 section and "Round 11 pending"; instruments (the read widened, the census fixed); Changed list; header v1.10.0.
-2. Write `reports/…/round10-reconciliation.md`, modelled on `round9-reconciliation.md`. Record R10A-13's corrections to round 9's record there, not in place. Run `util/ad-hoc/2026-10-05_archive_report_headers.py` on the three round-10 lane reports.
+2. Write `reports/…/round10-reconciliation.md`, modeled on `round9-reconciliation.md`. Record R10A-13's corrections to round 9's record there, not in place. Run `util/ad-hoc/2026-10-05_archive_report_headers.py` on the three round-10 lane reports.
 3. Verify:
    - the full regression; FP40 (`…/scratchpad/round6/a1/cases/FP40`; expect v6's 49 keys);
    - probe mode (32/3/31/0);

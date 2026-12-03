@@ -70,7 +70,7 @@ the owner grants it in YOUR session.
    - Added since: R5-F5 (ml: `tests/test_publish_testpypi_verify.py:477` asserts the template's lag-error text, beside
      R4-1); ml `publish.yml` adopts the template's exact lag-error text (fix pass 3); the checker needs `--repo`.
    - data#547 MERGED (20:39:16Z, `2ad7b7b5`): data's test has 2 renamed docstring lines; build on data `main`.
-   - Per PR: fresh clone (`2026-11-15_publish_port_clone.py`), writer modelled on the 11-15 port writer, tests, the
+   - Per PR: fresh clone (`2026-11-15_publish_port_clone.py`), writer modeled on the 11-15 port writer, tests, the
      gate, `run_open_signed_pr.py` (dry-run first), `readback_branch.py`, the 11-23 checker on the fetched head, an
      independent review, CI, merge with approval. Commit body: `Allow-Symbol-Loss:
      TestFindReleaseRun.test_the_newest_release_run_that_still_holds_the_artifact_is_found`. An `AGENTS.md` edit's

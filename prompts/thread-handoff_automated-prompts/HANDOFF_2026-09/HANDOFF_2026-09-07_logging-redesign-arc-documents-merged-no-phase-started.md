@@ -94,7 +94,7 @@ Continue the **juniper-cascor logging redesign** ([cascor#573](https://github.co
 
 | # | the question | what it gates | answer |
 | --- | --- | --- | --- |
-| 1 | **Does P2 run at all?** Pre-authorise "drop P2 if the logging share is below X %" | all of P2; lets P0 close cleanly | open |
+| 1 | **Does P2 run at all?** Pre-authorize "drop P2 if the logging share is below X %" | all of P2; lets P0 close cleanly | open |
 | 2 | **P3.2's default** — console sink on or off? Roadmap recommends **on by default, off in the harness profile**. A *policy* switch, **not** runtime detection | all of P3.2 | open |
 | 3 | **P5.1** — upstream / keep / **narrow the fork (recommended)** | P3.1 and P3.3 | open |
 | 4 | **P0.6 / mirror** — is `juniper-cascor-model`'s logger backported in Wave 2, or frozen? | every P1 and P4 edit carries an undefined obligation to a second tree **and a published package** until answered | open |
@@ -122,7 +122,7 @@ which has drifted — anchor on the `print(f"+{_console_message(...)}")` text).
 | --- | --- |
 | Implementation | **none** — zero phases started |
 | cascor `src/log_config/`, `src/candidate_unit/`, `src/tests/conftest.py`, `src/api/observability.py` | **untouched** across the 12 commits `70edfc4..origin/main` |
-| Documents | all four on ml `main`; only header-format normalisation and the addition of ROADMAP §13.1 since the merge |
+| Documents | all four on ml `main`; only header-format normalization and the addition of ROADMAP §13.1 since the merge |
 
 **Volatile — re-measure, do not trust:**
 
@@ -202,13 +202,13 @@ cap-64 figure is **not** established as being in this bucket.
   propagation), so prefer a **cascor-side** golden over the formatter strings in all three locations; (e) CI
   wiring in the same PR — juniper-ml's test list is hand-maintained and `tests/test_ci_test_wiring_drift.py`
   fails otherwise.
-- **P0.5 — characterise the stubbed emit path.** Pure code read. **The fixture stubs three seams, not one**:
+- **P0.5 — characterize the stubbed emit path.** Pure code read. **The fixture stubs three seams, not one**:
   `src/tests/conftest.py:871-935`, `_cache_logging_system`, autouse + session scope —
   `CascadeCorrelationNetwork._init_logging_system` → `_fast_init_logging_system` (`:892`);
   `CandidateUnit.__init__` **and** `__setstate__` → `self.logger = _noop_logger` (`:898`, `:914`);
   `Logger._log_at_level` → no-op (`:921-927`). **The `CandidateUnit` seam is the one that matters most** — the
   eight guard sites are `self.logger.isEnabledFor(...)`, so with `_noop_logger` in place **no test exercises
-  them**. Characterising only the third seam produces a false all-clear. Deliverable: a per-phase table of
+  them**. Characterizing only the third seam produces a false all-clear. Deliverable: a per-phase table of
   invalidated acceptance criteria — agree with the owner whether it lands as a ROADMAP §3 subsection or its own
   notes document.
 - **P5.1 — adjudicate the fork.** This *is* decision 3, so **produce the adjudication and its recommendation; do
@@ -218,7 +218,7 @@ cap-64 figure is **not** established as being in this bucket.
   `Logger.__init__:768` tests, which decides whether Path B attaches a second handler to the same file. The
   affected suite is `src/tests/unit/test_api_observability.py:89,:97,:114`, all asserting `len(root.handlers) ==
   2`.
-- **Decision 7's investigation** — authorised. See §3.
+- **Decision 7's investigation** — authorized. See §3.
 
 **Also unblocked, but needing a slot or a decision:**
 
@@ -229,8 +229,8 @@ cap-64 figure is **not** established as being in this bucket.
   prepared for the pre-#598 cell to be **unreconstructable**: `logfix-verify/` holds only `prof/`, no config or
   manifest, and `grep -rln 'logfix'` across juniper-ml returns nothing. If so, say so explicitly rather than
   comparing a known cell to an unknown one.
-- **P6.1** (delete `src/cascade_correlation/backups/`) — `depends on: —`, and worth **472 sites / ~24 %** of the migration surface at zero behavioural risk. But it is **not free** (§10 trap 2) and it sits under decision 6, so confirm it is separable before starting.
-- **P1.1 / P1.2** — `depends on: —`. Unblocked but **deprioritised and serialised**: P1 is L not M, its edits contend with P4.3 across four byte-gated trees, and it delivers no observable change. P1.2's target is specific — `cascor_constants/constants.py:534-541` is **canonical and imported** by `logger.py:92-93`, so **keep it**; re-derive the agreeing duplicate at `logger.py:233-242`; only `profiling/logging_utils.py:250-251` contradicts.
+- **P6.1** (delete `src/cascade_correlation/backups/`) — `depends on: —`, and worth **472 sites / ~24 %** of the migration surface at zero behavioral risk. But it is **not free** (§10 trap 2) and it sits under decision 6, so confirm it is separable before starting.
+- **P1.1 / P1.2** — `depends on: —`. Unblocked but **deprioritized and serialized**: P1 is L not M, its edits contend with P4.3 across four byte-gated trees, and it delivers no observable change. P1.2's target is specific — `cascor_constants/constants.py:534-541` is **canonical and imported** by `logger.py:92-93`, so **keep it**; re-derive the agreeing duplicate at `logger.py:233-242`; only `profiling/logging_utils.py:250-251` contradicts.
 
 **Genuinely blocked:** P2 (may not *land* without P0.4 green per P2-G1; whether it runs at all is decision 1, sized by P0.2) · P3.1 (P0.4, P2, P5.1) · **P3.3 (P0.3, P3.1, P5.1 — note P0.3, a live-stack step)** · P3.4 (P3.3) · P4.1–P4.3 (**P1.1 only**, and they may run parallel to P3) · P4.4 (P4.2 **and P3.4**) · P6.2–P6.4 (P0.4, P1, P2, and decision 6).
 
@@ -289,7 +289,7 @@ Reproduced from ROADMAP §1 and §12 so "remaining work" is not read as "everyth
    the run root.
 2. **The byte-gate covers four trees, not one file.**
    `juniper-cascor/juniper-cascor-model/tests/test_drift.py:27` — `_EXTRACTED_DIRS = ("candidate_unit", "utils",
-   "log_config", "cascor_constants")`, `_NORMALIZED_DIVERGENCE` now empty. **Serialise all work in those four
+   "log_config", "cascor_constants")`, `_NORMALIZED_DIVERGENCE` now empty. **Serialize all work in those four
    trees.** The single exception is `log_config/logger/logger.py`, on `_INTENTIONAL_DIVERGENCE` (`:31`) — it must
    **NOT** be mirrored, and a reverse guard fails if the copies become identical. Also: pre-commit's black covers
    `src/` only, so it reformats one side of a byte-gated pair — **re-sync after the final pre-commit run.**

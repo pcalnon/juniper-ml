@@ -60,7 +60,7 @@ Every 3.15 leg on every repo's `main` reported `every step passed on Python 3.15
 - the three nightly lanes' 06:00Z runs, which predate the fixes. Their next runs are 2026-11-16 ~06:00Z.
 
 cascor's `main` run on `4a440ce1` shows a `cancelled` 3.15 leg with a warning: it was superseded by later runs on
-the same SHA, not failed. The newest run (`7802aef5`) passes every step. Read the newest run, never a cancelled one.
+the same SHA, not failed. The newest run (`7802aef5`) passes every step. Read the newest run, never a canceled one.
 
 ## Remaining work
 

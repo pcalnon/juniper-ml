@@ -41,7 +41,7 @@ Four qualifications bind, all from
   verdict exists **only because of the pooling §15.4 forbids**. §15.4 also says the four
   rung-1 probes are the only ones it touches — yet **4 of the 8 post-intervention runs are
   on probes rung 1 never touched**.
-- **§4.7 — 95.3% retention is a one-way artefact.** `RESCORE_OUTCOMES = ("source-recovered",)`
+- **§4.7 — 95.3% retention is a one-way artifact.** `RESCORE_OUTCOMES = ("source-recovered",)`
   can only raise it; the corpus was **74.4%** as originally recorded. Never quote 95.3% bare.
 - **§4.1 — the n≈8–10 campaign cannot resolve its targets.** P23 needs n≥31. Inside 8–10 the
   Wilson resolving threshold never leaves `k≤1`, so runs 9 and 10 *lower* the chance of an
@@ -159,7 +159,7 @@ runs with no `--force`** — because that slice's `IN-PROGRESS` fires on an **OR
 before any test. **Choosing the corpus IS owner
 decision §6.3.**
 
-`util/soak_ledger.py` `analyse(rows, bad_lines)` structurally cannot honour §15.4, and
+`util/soak_ledger.py` `analyse(rows, bad_lines)` structurally cannot honor §15.4, and
 `tests/test_soak_analyse_date_pool.py` pins the signature as exactly `["rows","bad_lines"]`
 **and enumerates `since|until|after|split|cutoff|ts` as forbidden**. Building an era
 parameter is inert until a caller passes it, so "fix C" either ships nothing or *is* §6.3.
@@ -172,7 +172,7 @@ parameter is inert until a caller passes it, so "fix C" either ships nothing or 
 FOLLOW as "opened the destination, **grepped it**, or otherwise read it" and scores from the
 tool log — inputs **and** results. The capability exists, unwired, in
 `util/ad-hoc/2026-08-21_soak_probe_evidence.py`. Adding it changes the standard, so it is
-§6.1's neighbourhood, not a plumbing fix.
+§6.1's neighborhood, not a plumbing fix.
 
 ### E. Two retrieval standards — evidence RECOVERED, standard still unratified
 
@@ -206,7 +206,7 @@ That is a schema change, not a data edit.
 > `util/soak_run_probe.py`, i.e. on the automated scoring path, and it is what produced the
 > original **51.2%** headline (true figure **55.8%**). An explicitly qualified path now
 > outranks the cwd in both directions, and `tests/test_soak_run_probe.py` pins both.
-> **Generalise it:** when a check has a specific signal and a contextual one, the specific
+> **Generalize it:** when a check has a specific signal and a contextual one, the specific
 > signal must be consulted first, or the fix trades a false positive for a false negative.
 
 ### F′. NEW — the ledger is an unscreened answer sheet (hazard real, exposure smaller than first stated)
@@ -268,7 +268,7 @@ is an unrelated fleet-docs consolidation), and every `status` prints the instruc
 ### J. `docs/REFERENCE.md` — DONE this session (ml#1857)
 
 Verdict block, era table, per-probe intervals, the retrieval-channel description, two further
-copies in the utility reference, the operator loop, and the `p = 0.0017` mislabelling. The
+copies in the utility reference, the operator loop, and the `p = 0.0017` mislabeling. The
 file now matches `util/soak_ledger.py status` exactly.
 
 ### K. `AGENTS.md` lists 9 of the 12 soak suites
@@ -326,23 +326,23 @@ a figure from an uncommitted draft that the shipped, seeded tool does not produc
 
 What survives is the heterogeneity test, which partitions nothing and is calibrated (p roughly
 uniform on synthetic null data), giving **0 hits in 200,000 shuffles** against the design
-conversation's mislabelled `0.0017`. **Quote that as a floor with its draw count, not as a
+conversation's mislabeled `0.0017`. **Quote that as a floor with its draw count, not as a
 measurement**: `permutation_p` returns `(hits+1)/(draws+1)`, so 200,000 draws floors at
 ≈5e-6 and the default 20,000 floors at 5e-5 — an order of magnitude apart for the same data.
 
 **Testing any new predictor needs NEW probe ids.** Registry rule 1 in `conf/soak_probes.json`
 freezes the 15: *"Add a new probe with a new id; never edit a run one."* That is a registry
-change — §6.1's neighbourhood.
+change — §6.1's neighborhood.
 
 ## 5. What this evidence CANNOT support
 
 - **The organic arm has never run.** `arm` is `"seeded"` in all 49 rows. Every claim is single-arm.
 - **One rater.** `scored_by` is `claude-opus-5` in all 49; no inter-rater reliability, and items
-  D/E turn on scoring judgement. The mechanism re-audit replaces prose judgement with
+  D/E turn on scoring judgment. The mechanism re-audit replaces prose judgment with
   mechanical classification, **not** with a second rater — the classification *rules* are still
-  one judgement.
+  one judgment.
 - **`pointer_defects = 0`** has never had an input that could make it non-zero.
-- **`p = 0.0017` is still mislabelled where it lives.** `docs/REFERENCE.md` now flags it, but
+- **`p = 0.0017` is still mislabeled where it lives.** `docs/REFERENCE.md` now flags it, but
   the source — `notes/JUNIPER_2026-09-03_JUNIPER-ML_SOAK-TRIGGER-DESIGN-CONVERSATION.md:423`
   — still reads `permutation p-value = 0.0017` uncorrected. It is a parametric bootstrap.
   **Fixing that document is unclaimed work**; §3.J's "DONE" covers only the reference.
@@ -530,7 +530,7 @@ silently dropped rather than got wrong.
 | era figures gone — **neither era is terminal**; the verdict exists only via the pooling §15.4 forbids | §0 |
 | two owner decisions missing: **which standard binds**, and **whether the leak invalidates its runs** | §6.7, §6.8 |
 | `…SOAK-SESSION-ROLE-AUTOMATION-ANALYSIS.md` dropped, taking the **model confound** with it | §5, §8 |
-| `p = 0.0017` still mislabelled at its source; §3.J read as if fixed | §5 |
+| `p = 0.0017` still mislabeled at its source; §3.J read as if fixed | §5 |
 | the wired-path code-hardening follow-up reframed as a *standard* question | §3.F′ |
 | supersession warning on the 09-04 handoff; five dropped traps; the closed-PR note | §7, §8 |
 | two contradictory "Residual uncertainty" paragraphs | one removed |
@@ -553,7 +553,7 @@ predicts.** Fifteen findings; the load-bearing ones:
 
 **Two reviewers explicitly could not reproduce one thing each**, and both are recorded rather
 than dropped: ml#1854's transient `mergeState=BLOCKED` is unrecoverable post-merge (the commit
-message is the only witness), and the ml#1690-bug behaviour on an empty ledger cannot be
+message is the only witness), and the ml#1690-bug behavior on an empty ledger cannot be
 exercised without moving the live ledger, so it is reasoned from the code path only.
 
 **Residual uncertainty.** The mechanism classification is one rater's rules applied
@@ -566,5 +566,5 @@ floor. **Item A's fix is still unwritten.** No probe was run and the ledger was 
 in producing this document.
 
 *(A second, pre-validation copy of this paragraph stood here and contradicted the one above
-on how the binding was verified. It was a fix-pass artefact — exactly the failure §4 of the
+on how the binding was verified. It was a fix-pass artifact — exactly the failure §4 of the
 consensus procedure predicts — and was removed when a reviewer flagged it.)*

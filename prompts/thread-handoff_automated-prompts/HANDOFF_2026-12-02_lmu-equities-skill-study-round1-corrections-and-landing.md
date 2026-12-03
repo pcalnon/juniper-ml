@@ -52,7 +52,7 @@ granted"): apply round 1's corrections to the note, rewrite the README recipe, r
     passes (26 OK).
   - L1, C0 and C3 are `mode: sequential`, with comments.
   - Header NITs and the L1 look-back-256 comment are fixed (all six lb256 cells have 4 folds).
-  - `service/cell_id_mapping_base_move.json`: all 69 ids changed, overrides unchanged. Materialised configs differ
+  - `service/cell_id_mapping_base_move.json`: all 69 ids changed, overrides unchanged. Materialized configs differ
     only in `experiment.name`, which embeds the cell id -- say exactly that.
 - **Evidence**:
   - `reports/.../.gitignore` re-includes `*.tar.gz` and `*.log`; `git status --ignored` now shows nothing there.
@@ -77,7 +77,7 @@ granted"): apply round 1's corrections to the note, rewrite the README recipe, r
   - **Meaning:** a ticker-only model passes A.6 on |y| on 8/8 D panels, 4/4 C3 and one C2 set. F.2's "panels carry
     the skill" must be split into this level effect and the rest. The positive control (+0.11 to +0.26, and AAPL
     too) is not a level effect.
-- **Post-hoc g10** (labelled post-hoc; `grids/g10_posthoc.json`, `results/g10_posthoc_{dev,confirm}.jsonl.gz`):
+- **Post-hoc g10** (labeled post-hoc; `grids/g10_posthoc.json`, `results/g10_posthoc_{dev,confirm}.jsonl.gz`):
   - `rawvol-rff-1000` (raw inputs, target |y|):
     - dev: R2 > 0 on 12/12, skill 10/12;
     - confirmation: R2 > 0 on 8/8, skill 5/8, cv_r2 mean -0.0711, pooled IC negative on all 8;

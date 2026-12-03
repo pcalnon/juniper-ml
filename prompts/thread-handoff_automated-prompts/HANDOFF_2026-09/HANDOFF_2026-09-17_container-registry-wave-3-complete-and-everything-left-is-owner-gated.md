@@ -116,7 +116,7 @@ Neither was visible from reading. Both are in the plan and in
    path silently broken. `docker compose --profile test up` was a no-op for six months, through a
    later edit to the same file, because nothing asserted the suite was runnable.
 2. **The build context holds `secrets/` with eight live credential files, and there was no
-   `.dockerignore`.** Docker does **not** honour `.gitignore`. Nothing had leaked, but that context
+   `.dockerignore`.** Docker does **not** honor `.gitignore`. Nothing had leaked, but that context
    was about to be published publicly. **Check the other repos before their next image change.**
 
 ### Still owner-gated — do NOT start these unprompted
@@ -161,7 +161,7 @@ Neither was visible from reading. Both are in the plan and in
   bump must precede the Release because `publish-image.yml` stamps `APP_VERSION` from AGENTS.md
   into `org.opencontainers.image.version` (observed reading `0.2.1`); the compose `image:` must
   follow the Release because the D-1 gate correctly refuses an unpublished ref.
-- **`global.imageRegistry` is a BITNAMI convention** that a bundled subchart also honours. Setting
+- **`global.imageRegistry` is a BITNAMI convention** that a bundled subchart also honors. Setting
   it rewrote redis to `ghcr.io/pcalnon/bitnami/redis:...` and `helm template` produced **no output
   at all**. Set the per-block `registry:` instead.
 - **`safe_merge.py` exit 0 ≠ merged**, in **two** distinct shapes this arc. (a) `REFUSED …
@@ -174,7 +174,7 @@ Neither was visible from reading. Both are in the plan and in
   re-check `autoMergeRequest` — an armed net can quietly become `NONE`.**
 - **An archived handoff on `main` was corrupted by a PR whose title described other work.**
   juniper-ml#1954 — *"fix(handoff): update handoff document to clarify Wave 3's status"* — had a
-  one-line diff that spliced call-centre boilerplate into the middle of a sentence in
+  one-line diff that spliced call-center boilerplate into the middle of a sentence in
   `HANDOFF_2026-09-15_all-five-images-published-and-the-pi-gate-wave-3-still-owes.md`, landing
   mid-word. It passed every required check, because **nothing in CI inspects prose for relevance to
   its own commit message**. Reverted in juniper-ml#1961 by restoring the file as of `cd36afef`
@@ -284,7 +284,7 @@ subagents unasked. Author-verified. Where that is strong and where it is not:
   the required exit code. The contract check — proven to fail against the actual broken image.
   > *Re-probe 2026-09-21: the "six negative controls" figure is **not re-derivable from the repo**.
   > `juniper-deploy/tests/test_published_image_refs.py` holds **five** `def test_` functions with no
-  > parametrisation, of which roughly two read as refusal tests. They may have been run
+  > parametrization, of which roughly two read as refusal tests. They may have been run
   > interactively and never preserved as code. Treat the number as unverified, not as evidence.*
 - **Strong (measured, not reasoned)**: the 51/269 suite split, confirmed from both sides (host
   `264 passed, 51 deselected`; image collects exactly 51).
@@ -395,7 +395,7 @@ because it is weaker than the one claimed.**
   `site-packages/juniper_data/tests/` — not the "202" one lane reported nor the "22" a concurrent
   session's memory records.*
 - **What actually keeps secrets out is `.gitignore` + CI building from `actions/checkout`, which
-  materialises tracked files only.** Not the allowlist, and not `.dockerignore`.
+  materializes tracked files only.** Not the allowlist, and not `.dockerignore`.
 
 **The finding that proves it — 766 snapshot files carrying plaintext authkeys, one pattern away
 from a release-tagged image:**

@@ -17,7 +17,7 @@ written as "the prior handoff's §3" or given a path in the table below.
 |---|---|
 | **§6.4 — the retention policy this handoff is about** | `notes/JUNIPER_2026-08-16_JUNIPER-ECOSYSTEM_SNAPSHOT-LIFECYCLE-MANAGEMENT-DESIGN.md` § "6.4 Phase 4 — Retention policy" |
 | Stage-1 findings (root causes, §7.1 counters) | `notes/JUNIPER_2026-08-22_JUNIPER-ECOSYSTEM_SNAPSHOT-CLASSIFICATION-STAGE-1-FINDINGS.md` |
-| S-2 cohort characterisation | `notes/JUNIPER_2026-08-22_JUNIPER-CASCOR_S2-COHORT-CHARACTERISATION.md` |
+| S-2 cohort characterization | `notes/JUNIPER_2026-08-22_JUNIPER-CASCOR_S2-COHORT-CHARACTERISATION.md` |
 | Predecessor handoff (its §2.4 scheme, §3 item list, §3.2/§3.4 owner prose) | [`HANDOFF_2026-08-22_snapshot-classification-and-metadata-reconstruction.md`](HANDOFF_2026-08-22_snapshot-classification-and-metadata-reconstruction.md) |
 
 **Root-cause taxonomy** (used as bare letters below; cohort letter == cause letter):
@@ -83,7 +83,7 @@ attribute to more than one dataset (§3 item 5). "21 networks" is wrong.
 ### 2.2 ⚠ The prior handoff's §2.3 premise did not survive measurement
 
 It offered zero-hidden-nodes as a *prima facie* signal that a network "could not perform normal
-cascor operations", flagged as a deliberate overgeneralisation. **It does not hold.** 380 of
+cascor operations", flagged as a deliberate overgeneralization. **It does not hold.** 380 of
 15,927 were loaded and trained: **380 trained, 0 failed.** Rule of three → 95% upper bound on
 the dysfunctional rate ~0.8% (≤ ~126 archive-wide, plausibly zero). Category 2 (*fails to
 train*) is **empty**. They are under-trained, not broken.
@@ -94,7 +94,7 @@ train*) is **empty**. They are under-trained, not broken.
    cohort where deletion loses nothing not already lost.
 2. **Does attribution count as §6.4 "named"?** §6.4 defines *named/pinned* as "referenced by an
    evidence note, a suite registry, or an explicit keep-mark". Attribution is **statistical
-   inference from behaviour** — none of those three. Unresolved; do not assume keep.
+   inference from behavior** — none of those three. Unresolved; do not assume keep.
 3. Is a compressed/encrypted archive via `util/juniper-backup.bash` (note the **hyphen**; the
    prior handoff's §3 item 4 wrote `juniper_backup.bash`) a sufficient safeguard before removal?
 
@@ -118,7 +118,7 @@ existing tools has a delete path; each has an AST test enforcing that.
    provisional.**
 3. **`/dev/shm` leak** — the OPT-5 SharedMemory class (cascor#60/#61) is not fully closed;
    orphaned runs leave segments behind. ⚠ **Time-sensitive and previously misreported**: it was
-   8–9 `juniper_train_*` segments totalling **~283–316 KB** (not "32 MB" — that was the whole
+   8–9 `juniper_train_*` segments totaling **~283–316 KB** (not "32 MB" — that was the whole
    tmpfs `Used` column). Re-measure with `du -ch /dev/shm/juniper_train_*`, never `df`.
 4. **Attribution instability** — five networks attribute to more than one dataset at different
    growth stages: `2537e0f0` (circles 4 / xor 2 / **moon 1** — three datasets), `846587fb`
@@ -183,7 +183,7 @@ measurement nobody took. Closed in **cascor#574**, which also fixed a second def
 exposed — the helper's own debug log f-stringed `patience_counter` unconditionally, so an
 absent counter raised `AttributeError` and a **good snapshot reported as `SNAPSHOT_CORRUPT`**.
 
-Generalisable: **a missing key is a question you can ask; a fabricated default is an answer you
+Generalizable: **a missing key is a question you can ask; a fabricated default is an answer you
 cannot check.** And a write-side guard is only half — check the read side too.
 
 ### 4.4 ⚠ "Can it train?" is about PROCESS, not outcome

@@ -41,7 +41,7 @@ Use this file as the opening prompt for a fresh thread, per the mandatory thread
    - [`JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md`](../../../notes/JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md)
      — **the A1 selection-UI design (A1-iv's spec).** Paul chose a **DEDICATED full-width
      model-surface table** (not a sidebar dropdown) for 10–20+ models+variants; multi-axis
-     capability predicate (ndim + temporal; task_type inert); label-suffix reasons on greyed
+     capability predicate (ndim + temporal; task_type inert); label-suffix reasons on grayed
      options; swappable conflict policy; inline ✕; status-enum registry.
    - [`JUNIPER_2026-06-23_JUNIPER-CANOPY_A1-III-DASHBOARD-INTEGRATION-SCOPE.md`](../../../notes/JUNIPER_2026-06-23_JUNIPER-CANOPY_A1-III-DASHBOARD-INTEGRATION-SCOPE.md)
      — the A1-iii scope; its "Boundary" section defines exactly what was deferred to A1-iv.
@@ -80,7 +80,7 @@ like the b1/b2 split this thread):
 1. **The model-selection surface** — the dedicated full-width model table from
    `JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md` (A1): a row per model
    (`model_registry.MODELS`), capability predicate gating (recurrence needs `input_ndim={3}`
-   + `requires_dt` 3-D datasets; greyed with a label-suffix reason when incompatible with the
+   + `requires_dt` 3-D datasets; grayed with a label-suffix reason when incompatible with the
    selected dataset), `status`-enum presentation (`live`/`coming_soon`/…), inline ✕, the
    `nn_model` selection mirrored to a store. **May sub-split A1a (sidebar gate + summary +
    minimal picker) → A1b (full facet table)** per the design.
@@ -94,7 +94,7 @@ like the b1/b2 split this thread):
    nn_model=<selected>)`, `await initialize()`, re-seed `training_state`). The lifespan already
    has a `recurrence` `training_state` branch (A1-iii-a, `main.py:~237`). **Decide: full
    re-create vs a multiplexing backend** (the enabler doc D5 says no multiplexer needed for two
-   models — favour re-create).
+   models — favor re-create).
 
 3. **Wire the dataset-ref from the UI into `start_training`.** A1-iii-a built the *route-side*
    plumbing (the `/api/train/start` body + `/ws/control` forwarding); A1-iv must **supply the
