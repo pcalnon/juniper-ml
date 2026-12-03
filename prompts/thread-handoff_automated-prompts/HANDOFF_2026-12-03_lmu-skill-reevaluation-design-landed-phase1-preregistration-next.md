@@ -3,6 +3,8 @@
 **Written**: 2026-12-03 (UTC) by session `2423cb40` ("LMU Recurrence Model Equities Skill Study Reevaluation"),
 worktree `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/snug-conjuring-meteor`.
 **Landed by**: juniper-ml#2758 (this handoff is in it).
+**Updated**: 2026-12-03 (UTC) by the same session. The Overtoad's rulings on Q6 and Q7 are integrated ("Owner rulings
+on Q6 and Q7", below). The plan's Part 13 does not record them yet: that is the first remaining step.
 **Merge approval**: granted by the Overtoad for this arc (prompt of 2026-12-03, verbatim in the plan's Appendix A).
 **Plan of record**: `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md` (v0.4).
 **Evidence and review records**: `reports/2026-12-03_lmu-skill-reevaluation/` (its `README.md` indexes them).
@@ -41,7 +43,7 @@ on explanatory share (plan Part 1.2).
     - The authors fixed it on 2020-01-10 (`abr/keras-lmu` branch `fix-mackey-glass`).
     - The forward numbers are the 2021 parallel-LMU paper's Table 3: `reports/.../evidence/mackey_glass_notebooks.txt`.
 - **Owner rulings**: Q1 to Q3 approved ("defaults approved, continue"). Q4 and Q5 run on their defaults. Q6 and Q7
-  are open, with defaults (below).
+  were RULED on 2026-12-03, after the plan landed: verbatim and consequences in the next section.
 - **Adjacent R1 to R5 arc** (peer `lmu-followups-r1-r5-r5-port-race-root-cause-uutils-mkdir-fix-next`).
   - Told about #248 (R1's threshold fails from d 17; R1 is to re-derive the crossing before choosing a threshold) and
     about #562 (R4 is to cite it and does not change those columns).
@@ -51,21 +53,100 @@ on explanatory share (plan Part 1.2).
     `prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-03_lmu-followups-r5-round2-land-fix-present-uutils-report-then-r2-r1-r3-r4.md`
     (in that arc's worktree `enchanted-jingling-mccarthy`). Find its current name with ListAgents before messaging.
 
+## Owner rulings on Q6 and Q7 (2026-12-03)
+
+### Verbatim
+
+```text
+6. Specification of Requirements:
+    - Skill Level: The intention is to maximize, to the extent practicable, the equities dataset prediction accuracy above the minimum, acceptable threshold for each use-case.
+    - Skill Constraints:
+      - Metric: skill effectiveness based on prediction accuracy across various time intervals.
+      - Horizon: skill effectiveness calculated for various time intervals--on the order of single digit days, weeks, and months.
+      - Threshold: skill effectiveness evaluated with success thresholds based on meeting a use-case-specific, "fit for purpose" criterion.
+      - Datasets: skill effectiveness measured primarily against continuous equities data with inconsistent sampling rates.
+      - Target: skill effectiveness determined by meeting or exceeding use-case specific, metric value thresholds, for specified datasets, accross applicable time horizons, with higher priority given to shorter time intervals.
+    - Skill Use-Cases: Required Skills are needed for the following use-cases, in approximate, decreasing order of priority:
+      - Making "Human Supervised" Trading Decisions
+      - Making and Supporting Rigorously Validated Research Claims
+      - Risk Forecasts for Equity Positions
+      - Model Architecture and Operation Validation
+      - Model Performance Evaluation
+7. Ultimately, the juniper-recurrence should have its own Conda environment (as juniper-harcot already does). Scikit-learn, statsmodels, arch, LightGBM, and any other required libraries, packages, or toolsets should be included in the juniper-recurrence conda environment. If temporary work-arounds are needed to avoid blockers and preserve momentum for the LMU Recurrence Model Equities Skill Study, we can employ a phased approach with intermediate steps as necessary.
+```
+
+### What Q6 changes
+
+- **The criterion.** "Skill" is no longer one test. Under the study's A.6, skill meant beating a constant predictor on
+  the next-day return. Now it means meeting or exceeding a use-case-specific, fit-for-purpose threshold, for specified
+  datasets, across horizons, and maximising accuracy above that threshold where practicable. This also settles plan
+  Part 1.2's SESOI fallback: the smallest effect of interest for each use case comes from that use case's threshold.
+- **Use cases, in the Overtoad's priority order:**
+  1. human-supervised trading decisions;
+  2. rigorously validated research claims;
+  3. risk forecasts for equity positions;
+  4. model architecture and operation validation;
+  5. model performance evaluation.
+
+  The synthesis (S) orders its verdicts and recommendations by this list.
+- **Horizons.** Single-digit days, weeks and months, with shorter horizons first. The study measured the next day only.
+  - L5's reframed targets (T3.5, today 5 and 22 days) and the pooled design widen to a horizon grid that covers days,
+    weeks and months.
+  - The grid is fixed in the pre-registration, with T3.5's lag rule for overlapping targets.
+- **Metric.** "Prediction accuracy across various time intervals" is not yet a computable metric. The pre-registration
+  proposes, per use case, the concrete metrics and their thresholds, as a use-case by horizon table for the Overtoad to
+  ratify. A metric or threshold is fixed before any result is read against it.
+  - Candidate metrics, not rulings:
+    - trading decisions: directional hit rate and economic value net of costs;
+    - research claims: out-of-sample R2 against the historical mean, with multiple-testing control at a stated power;
+    - risk forecasts: a volatility-forecast loss that stays valid under a noisy proxy, against HAR and GARCH;
+    - architecture validation: the known-outcome benchmarks of L4 and L5;
+    - performance evaluation: the full panel.
+  - The thresholds' numbers come from L1's sources and each use case's economics, with the reasoning written down.
+- **Datasets.** The Overtoad named continuous equities data with inconsistent sampling rates as the primary condition.
+  So the real trading calendar (weekend and holiday gaps) stays in every equities benchmark rather than being
+  regularised. The model's Δt handling (L0's J1 and J8; L1's RQ6) is central, not a side issue.
+
+### What Q7 changes (a phased approach, as the Overtoad allowed)
+
+- **Target state.** juniper-recurrence gets its own conda environment, as juniper-harcot has.
+  - The spec lives in the juniper-recurrence repo, mirroring `juniper-harcot/conf/conda_environment.yaml` (name
+    `JuniperHarcot`, `python=3.14`). The name `JuniperRecurrence` is suggested for consistency; the Overtoad may rename it.
+  - It carries the model's and the app's dependencies, plus scikit-learn, statsmodels, arch, LightGBM and whatever else
+    the arc needs (pandas, mpmath).
+  - Both juniper-recurrence packages require Python >= 3.12. Check on the day of the build that conda-forge has
+    LightGBM and arch for the chosen Python.
+  - `juniper-recurrence/AGENTS.md` (line 155) says today that no dedicated on-host conda environment carries the app's
+    dependencies; the spec's PR updates it.
+- **Phase A (now; keeps momentum).** Model work stays on `JuniperCascor1`, which reproduces the study bit for bit.
+  Where a baseline needs a package that environment lacks before the new one exists, an isolated virtual environment
+  under `tmp/` on Q1's terms bridges the gap. No conda environment is changed in this phase.
+- **Phase B (in parallel with Phase 1; needed before Phase 2's L5 baselines).**
+  - Write the spec in juniper-recurrence as a small PR. Tell the adjacent R1-R4 session first: juniper-recurrence is
+    where R1 to R3 edit, and plan Part 4.3 fences that repo.
+  - Then create the environment on the host and record its package versions.
+  - The parent `Juniper/AGENTS.md` conda table is unversioned and edited by the Overtoad: tell the Overtoad, do not edit it.
+- **Phase C.** Move the arc's runs to the new environment only after its numerics reproduce the study's stored values,
+  as the study's own parity checks (its B.1 and B.5) did: bit-exact, or with every difference documented. A different
+  numpy or BLAS can change digits.
+
 ## Remaining, in order (plan Part 4.2)
 
-1. **Ask the Overtoad Q6 and Q7 early** (plan Part 13).
-   - Q6: what skill is "required". The SESOI's economic fallback needs an amount before L5's pre-registration freezes.
-   - Q7: isolated virtual environments for L5's baselines and T1.4's old juniper-data. Needed before Phase 2.
-   - Release waiting peers before asking: an owner dialog blocks the session.
+1. **Record the Q6 and Q7 rulings in the plan.** In Part 13, mark both RULED and point to this handoff for the verbatim
+   text. Carry Q6's consequences into Parts 1.2, 10 and 11 (the SESOI source, the horizon grid, the use-case order) and
+   Q7's phases into Parts 4.4 and 13. Land it as a small PR of its own, or as the first commit of the pre-registration's
+   PR.
 2. **The Phase-1 pre-registration** (plan Part 10).
-   - It fixes the rules that LD's, L0's (incl. N8) and L1's evidence will be read by: the SESOI derivation rule, the
-     share-verdict rules and the N3/N4 gates.
+   - It fixes the rules that LD's, L0's (incl. N8) and L1's evidence will be read by: the SESOI derivation rule (now per
+     use case, from Q6), the share-verdict rules and the N3/N4 gates.
+   - It proposes the use case by horizon table of metrics and thresholds (Q6) for the Overtoad to ratify.
    - It also ratifies the statistical decision rules of Parts 1.2, 10 and 11, which bind only once ratified.
    - Its own review round, then push it and record its sha256 BEFORE any LD, L0 or L1 result is read.
 3. **Phase 1, in parallel**: LD (dataset audit; owns #562), L0 (audit; extends #248), L1 (literature; raw-capture claim
-   discipline), L3 (visualisation), and L4's environment build (Q1).
+   discipline), L3 (visualisation), L4's environment build (Q1), and Q7's Phase B (the juniper-recurrence conda
+   environment).
    - Each line gets its own result review (HIGH = 3 lanes; L1 2; L3 1), its own PR, and a merge.
-4. **Phases 2 to 4** per the plan.
+4. **Phases 2 to 4** per the plan, the shorter horizons first (Q6).
 
 ## Key context
 
