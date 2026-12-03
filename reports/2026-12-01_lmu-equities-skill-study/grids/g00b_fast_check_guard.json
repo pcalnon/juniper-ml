@@ -1,0 +1,12 @@
+{
+  "description": "fast-path vs slow-path identity check for the std_guard / null_abstain prototypes, on the dataset whose fold 0 blows up (aapl 2017-2024, look-back 64)",
+  "datasets": ["aapl_2017-2024_lb64"],
+  "blocks": [
+    {"name": "guard-linear", "base": {"readout": "linear", "ridge": "gcv", "d": 16, "theta": 10.0},
+     "axes": {"proto": [{"std_guard": 1e-8}, {"null_abstain": true}, {"std_guard": 1e-8, "null_abstain": true}]}},
+    {"name": "guard-rff", "base": {"readout": "rff", "ridge": "gcv", "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null},
+     "axes": {"proto": [{"std_guard": 1e-8}, {"std_guard": 1e-8, "null_abstain": true}]}},
+    {"name": "guard-rff-fixed-gamma", "base": {"readout": "rff", "ridge": 1.0, "rff_features": 128, "rff_gamma": 0.05, "d": 8, "theta": 30.0},
+     "axes": {"proto": [{"std_guard": 1e-8}]}}
+  ]
+}

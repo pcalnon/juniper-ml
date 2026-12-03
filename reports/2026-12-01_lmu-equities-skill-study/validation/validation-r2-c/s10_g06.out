@@ -1,0 +1,46 @@
+start 2026-12-02T10:00:04Z harness 28b8f6a3000d
++ sweep g06_confirmation (workers 10)
+40 task(s) to run (0 already done) with 10 worker(s)
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000140906) beats every grid point (best 0.000141226 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000118955) beats every grid point (best 0.00011962 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000134065) beats every grid point (best 0.000134417 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000138454) beats every grid point (best 0.000138599 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000141566) beats every grid point (best 0.000142274 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0001166) beats every grid point (best 0.000117488 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000133258) beats every grid point (best 0.000134241 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000135481) beats every grid point (best 0.000136669 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+[10/40] c2_2015-2022_lb32 cv_r2=-0.00375 r2os=-0.00002 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0}
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000125395) beats every grid point (best 0.000125874 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00014227) beats every grid point (best 0.000143024 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000140814) beats every grid point (best 0.000141659 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00024479) beats every grid point (best 0.000245582 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+[20/40] megacap5_2019-2026_lb32 cv_r2=-0.07061 r2os=-0.05887 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 1.0, "theta": null}
+GCV: the intercept-only model (GCV 0.000556299) beats every grid point (best 0.000560376 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000482632) beats every grid point (best 0.000485465 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.00058014) beats every grid point (best 0.000582605 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV: the intercept-only model (GCV 0.000125729) beats every grid point (best 0.000126575 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000535681) beats every grid point (best 0.000539042 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000144169) beats every grid point (best 0.000145759 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.0001404) beats every grid point (best 0.000141381 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000142643) beats every grid point (best 0.000143232 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000254062) beats every grid point (best 0.00025655 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+[30/40] sector5_2019-2026_lb32 cv_r2=-0.00069 r2os=+0.00000 {"d": 16, "readout": "rff", "rff_features": 256, "rff_gamma": "median", "ridge": 100000.0}
+GCV: the intercept-only model (GCV 0.000582716) beats every grid point (best 0.000593022 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000492731) beats every grid point (best 0.000499253 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000586203) beats every grid point (best 0.000592743 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000323488) beats every grid point (best 0.000323572 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000549493) beats every grid point (best 0.000554761 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV: the intercept-only model (GCV 0.000152057) beats every grid point (best 0.000153256 at lambda=1000); the optimum lies beyond the grid ceiling 1000 and the fit abstains at the ceiling
+GCV selected lambda=1e-06 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+GCV selected lambda=1000 at the edge of the grid [1e-06, 1000]; the optimum may lie off the grid
+[40/40] sector5_2019-2026_lb64 cv_r2=-0.31482 r2os=-0.24696 {"d": 16, "readout": "linear", "ridge": "gcv", "theta": null}
+sweep: 0 error(s)
+g06 sweep exit 0  10:00:34Z
++ compare g06
+reports/2026-12-01_lmu-equities-skill-study/results/g06_confirmation.jsonl.gz: committed 32, fresh 32, compared 32, differ 0, missing 0; harness fresh ['28b8f6a3000d'], committed ['3de20adbc921']
+g06 compare exit 0
+end 2026-12-02T10:00:34Z

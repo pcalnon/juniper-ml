@@ -1,0 +1,3 @@
+live suites: 74 runs; fixed cell id == registry cell id for 74; fixed NPZ pick == committed pick for 74 (differences: [])
+harcot store: 36 runs; fixed cell id and NPZ pick unchanged for 36
+P5 single foreign NPZ: committed pick equities_seq-6.0.0-caa6b50a1e487e31.npz; fixed pick None

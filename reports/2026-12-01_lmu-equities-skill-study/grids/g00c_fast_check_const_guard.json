@@ -1,0 +1,10 @@
+{
+  "description": "fast-path vs slow-path identity check for the const_guard prototype (feature-scale-aware constant-column guard), alone and combined with alignment, multi-theta, null_abstain and the RFF readout, on the dataset whose fold 0 blows up",
+  "datasets": ["aapl_2017-2024_lb64"],
+  "blocks": [
+    {"name": "cg-linear", "base": {"readout": "linear", "ridge": "gcv", "d": 16, "theta": 10.0},
+     "axes": {"proto": [{"const_guard": 1e-8}, {"const_guard": 1e-8, "null_abstain": true}, {"const_guard": 1e-8, "alignment": "current"}, {"const_guard": 1e-8, "theta_multipliers": [0.25, 1.0]}]}},
+    {"name": "cg-rff", "base": {"readout": "rff", "ridge": "gcv", "rff_features": 256, "rff_gamma": "median", "d": 16, "theta": null},
+     "axes": {"proto": [{"const_guard": 1e-8}]}}
+  ]
+}

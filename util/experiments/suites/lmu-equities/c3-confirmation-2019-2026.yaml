@@ -1,0 +1,43 @@
+# C3 confirmation through the service -- the frozen selection of the study note's section G.1, on the
+# pre-registered confirmation set C3: megacap5 and sector5 over 2019-2026 (look-backs 32 and 64).
+#
+# Study note: notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md
+#
+# The three service-supported rows of reports/2026-12-01_lmu-equities-skill-study/grids/g06_confirmation.json:
+# (a) the selected best (rff, ridge 1e5), (c) the baseline (rff, ridge 1.0), (d) linear/gcv. Each `train` row is a
+# whole block, so a linear row carries no RFF knob (the service refuses rff_features / rff_gamma on readout=linear).
+# The harness measured the same 12 cells (results/g06_confirmation.jsonl.gz); this suite is the duplicate measurement
+# through the experiment interface.
+#
+# Run:
+#   python3 util/experiments/run_suite.py --suite util/experiments/suites/lmu-equities/c3-confirmation-2019-2026.yaml \
+#       --shared-equities-cache "$HOME/.local/state/juniper-harcot/equities-cache"
+schema_version: 1
+suite:
+  name: lmu-equities-c3-confirmation-2019-2026
+  description: "LMU x equities: confirmation of the frozen selection on C3 (megacap5, sector5, 2019-2026) through the service"
+  app: recurrence
+  base_config:
+    - ../../../ad-hoc/2026-12-01_lmu_equities_base_2019-2026.yaml
+  seed_policy: fixed
+execution:
+  # Sequential since 2026-12-02 (round-1 lane D #8). The archived run of this suite was parallel x4 (2026-12-02T01:37:04Z); the
+  # experiment_stack port race (study note, section G.3) can give cells that run at the same time one data port.
+  # In it cells c001 and c002 shared data port 8110 (lane D); both succeeded and agree with the harness within 2.2e-16; all 12 cells agree within 6.9e-13 (note G.3). Sequential cells cannot race. The service then runs with native BLAS threads instead of nproc //
+  # (2 x max_parallel) = 2: an rff cell moves by ULPs (at most 5.3e-15), a linear/gcv cell by up to 6.9e-13 (c011, 1 vs 2 threads; note B.1).
+  mode: sequential
+  max_parallel: 1
+  continue_on_failure: true
+  per_run_timeout_seconds: 5400
+matrix:
+  dataset.params.symbols:
+    - [AAPL, MSFT, GOOGL, AMZN, NVDA]
+    - [JPM, XOM, JNJ, PG, CAT]
+  dataset.params.lookback: [32, 64]
+  train:
+    - {d: 16, theta: null, readout: rff, ridge: 100000.0, rff_features: 256, rff_gamma: median}
+    - {d: 16, theta: null, readout: rff, ridge: 1.0, rff_features: 256, rff_gamma: median}
+    - {d: 16, theta: null, readout: linear, ridge: gcv}
+outputs:
+  suite_dir: null
+  aggregate: [csv, markdown]

@@ -1,0 +1,5 @@
+lmu-equities-l1-lookback-dat c000-c66863a6 dataset equities_seq-6.0.0-edc519de0e86a01c -> archive member datasets/aapl_2015-2022_lb8__equities_seq-6.0.0-edc519de0e86a01c.npz
+lmu-equities-l1-lookback-dat c009-9da27951 dataset equities_seq-6.0.0-9c442a96228a3447 -> archive member datasets/megacap5_2015-2022_lb64__equities_seq-6.0.0-9c442a96228a3447.npz
+lmu-equities-l1-lookback-dat c035-552167b0 dataset equities_seq-6.0.0-0c732d7226389b53 -> archive member datasets/sector5_2017-2024_lb256__equities_seq-6.0.0-0c732d7226389b53.npz
+lmu-equities-c3-confirmation c001-4aaec7fd dataset equities_seq-6.0.0-575f38d6def06c2c -> archive member datasets/megacap5_2019-2026_lb32__equities_seq-6.0.0-575f38d6def06c2c.npz
+lmu-equities-c3-confirmation c011-22e905af dataset equities_seq-6.0.0-f841adec173d5ccb -> archive member datasets/sector5_2019-2026_lb64__equities_seq-6.0.0-f841adec173d5ccb.npz

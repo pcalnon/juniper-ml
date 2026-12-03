@@ -1,0 +1,149 @@
+GROUP of 2 service member: True
+    {'d': 16, 'readout': 'rff', 'rff_features': 256, 'ridge': 1.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'rff', 'rff_features': 256, 'ridge': 1.0} {'gamma_scale': 1.0} | guards whose removal leaves an identical twin: []
+GROUP of 2 service member: True
+    {'d': 16, 'readout': 'rff', 'rff_features': 256, 'ridge': 100.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'rff', 'rff_features': 256, 'ridge': 100.0} {'gamma_scale': 1.0} | guards whose removal leaves an identical twin: []
+GROUP of 2 service member: True
+    {'d': 16, 'readout': 'rff', 'rff_features': 256, 'ridge': 1000.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'rff', 'rff_features': 256, 'ridge': 1000.0} {'theta_multipliers': [1.0]} | guards whose removal leaves an identical twin: []
+GROUP of 2 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 1.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 1.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 10.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 10.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 100.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 100.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 1000.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 1000.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 3 service member: True
+    {'d': 1, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 1, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 1, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 12, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 12, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 12, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 126.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 126.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 126.0} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 182.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 182.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 182.0} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 42.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 42.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 42.0} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 365.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 365.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 365.0} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 273.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 273.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 273.0} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 63.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 63.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 63.0} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 2 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 10000.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 10000.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 3 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 91.0} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 91.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 91.0} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 4 service member: True
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv'} {'theta_multipliers': [1.0]} | guards whose removal leaves an identical twin: []
+GROUP of 3 service member: True
+    {'d': 2, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 2, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 2, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 3, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 3, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 3, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 4, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 4, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 4, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 6, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 6, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 6, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 8, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 8, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 8, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 24, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 24, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 24, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 3 service member: True
+    {'d': 32, 'readout': 'linear', 'ridge': 'gcv'} {} | guards whose removal leaves an identical twin: []
+    {'d': 32, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: ['const_guard']
+    {'d': 32, 'readout': 'linear', 'ridge': 'gcv'} {'std_guard': 1e-08} | guards whose removal leaves an identical twin: ['std_guard']
+GROUP of 2 service member: False
+    {'d': 1, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 1, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 12, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 12, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 126.0} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 126.0} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 182.0} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 182.0} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 273.0} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 273.0} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 365.0} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 365.0} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 42.0} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 42.0} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 63.0} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 63.0} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 91.0} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv', 'theta': 91.0} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 2, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 2, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 16, 'readout': 'rff', 'rff_features': 256, 'ridge': 1.0} {'const_guard': 1e-08} | guards whose removal leaves an identical twin: []
+    {'d': 16, 'readout': 'rff', 'rff_features': 256, 'ridge': 1.0} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['null_abstain']
+GROUP of 2 service member: False
+    {'d': 3, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 3, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 4, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 4, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 6, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 6, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 24, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 24, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 8, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 8, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+GROUP of 2 service member: False
+    {'d': 32, 'readout': 'linear', 'ridge': 'gcv'} {'null_abstain': True} | guards whose removal leaves an identical twin: []
+    {'d': 32, 'readout': 'linear', 'ridge': 'gcv'} {'const_guard': 1e-08, 'null_abstain': True} | guards whose removal leaves an identical twin: ['const_guard']
+configs beyond the first of each group: 61
+guard-removal pairs available: inert {'std_guard': 17, 'const_guard': 39, 'null_abstain': 1} active {'null_abstain': 41, 'const_guard': 8, 'std_guard': 3}

@@ -1,0 +1,3 @@
+first archive run: exit 0; cells.tar.gz files: 10
+re-run after one run dir was pruned: exit 0; cells.tar.gz files now: 5: ['c000-aaaa']
+    stdout tail: copied 6 text file(s) into /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-b/fx_archive/study

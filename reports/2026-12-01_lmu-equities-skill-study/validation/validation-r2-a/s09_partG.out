@@ -1,0 +1,29 @@
+sha256 results/selection.json: fb8ae144...d3cf31
+sha256 grids/g06_confirmation.json: eed0c0a0...91db1c
+selection.json: n return 302 service 81 posctl 20 conflicts 0 best overall {'d': 16, 'n_folds': 5, 'readout': 'rff', 'rff_features': 256, 'rff_gamma': 'median', 'ridge': 100000.0, 'scheme': 'expanding'} -0.0036068096301487516 best service -0.0036068096301487516
+
+== G.2 (g06): records 40 ok 40 blas threads Counter({'1': 40})
+  posctl-vol      n 8 cv +0.0843 R2 +0.203998 (+0.131608..+0.236800) IC +0.4270 dm +3.316 (+2.124..+5.768) skill 8 R2>0 8
+  c-baseline      n 8 cv -0.0727 R2 -0.055098 (-0.091465..-0.034117) IC -0.0066 dm -7.878 (-9.056..-5.734) skill 0 R2>0 0
+  d-linear-gcv    n 8 cv -0.1296 R2 -0.092449 (-0.246962..-0.020282) IC +0.0143 dm -5.422 (-8.102..-2.658) skill 0 R2>0 0
+  b-best-overall  n 8 cv -0.0020 R2 -0.000009 (-0.000016..+0.000001) IC +0.0001 dm -0.867 (-1.424..+0.103) skill 0 R2>0 1
+  a-best-service  n 8 cv -0.0020 R2 -0.000009 (-0.000016..+0.000001) IC +0.0001 dm -0.867 (-1.424..+0.103) skill 0 R2>0 1
+  (a) and (b) bit-identical: True
+  n_dates / nw lag of g06 records: [((1295, 7), 10), ((1269, 7), 10), ((1293, 7), 10), ((1265, 7), 10)]
+
+== G.4 (g07): records 48 keys ['dataset', 'checksum', 'cfg', 'tags', 'result', 'fingerprint'] result keys ['test_metrics', 'pooled', 'n_train', 'n_test', 'diagnostics', 'train_metrics']
+  a-best-service  n 12 test r2 -0.0029..-0.0000  R2 -0.000034..+0.000030  dm -2.15..+0.53  skill 0  lags [4] n_dates [176]
+  c-baseline      n 12 test r2 -0.9172..-0.0630  R2 -0.911620..-0.060839  dm -6.88..-2.24  skill 0  lags [4] n_dates [176]
+  d-linear-gcv    n 12 test r2 -1.6092..-0.0255  R2 -1.601636..-0.023475  dm -7.96..-1.69  skill 0  lags [4] n_dates [176]
+  posctl-vol      n 12 test r2 -0.1079..+0.1237  R2 -0.028362..+0.221654  dm -0.61..+4.71  skill 9  lags [4] n_dates [176]
+     no skill: aapl_2015-2022_lb32 R2 +0.0086 dm +0.167
+     no skill: aapl_2015-2022_lb64 R2 -0.0284 dm -0.609
+     no skill: megacap5_2017-2024_lb32 R2 +0.0422 dm +1.961
+  test partition sizes: [('aapl_2015-2022_lb32', 176, 176), ('aapl_2015-2022_lb64', 176, 176), ('aapl_2017-2024_lb32', 176, 176), ('aapl_2017-2024_lb64', 176, 176), ('megacap5_2015-2022_lb32', 880, 176), ('megacap5_2015-2022_lb64', 880, 176), ('megacap5_2017-2024_lb32', 880, 176), ('megacap5_2017-2024_lb64', 880, 176), ('sector5_2015-2022_lb32', 880, 176), ('sector5_2015-2022_lb64', 880, 176), ('sector5_2017-2024_lb32', 880, 176), ('sector5_2017-2024_lb64', 880, 176)]
+  g07 blas threads: Counter({'1': 48})
+
+== timing: when were g06 and g07 written? (record time fields, console logs, file mtimes)
+  g06_confirmation.jsonl.gz: time-like keys []; fingerprint keys ['harness_version', 'harness_sha256', 'juniper_recurrence_model', 'juniper_recurrence', 'juniper_model_core', 'numpy', 'python', 'source_tree_sha256', 'blas_threads']
+  g07_holdout_dev.jsonl.gz: time-like keys []; fingerprint keys ['harness_version', 'harness_sha256', 'juniper_recurrence_model', 'juniper_recurrence', 'juniper_model_core', 'numpy', 'python', 'source_tree_sha256', 'blas_threads']
+  g10_posthoc_dev.jsonl.gz: time-like keys []; fingerprint keys ['harness_version', 'harness_sha256', 'juniper_recurrence_model', 'juniper_recurrence', 'juniper_model_core', 'numpy', 'python', 'source_tree_sha256', 'blas_threads']
+  g07 console log head: ['aapl_2015-2022_lb32        a-best-service   test r2=-0.00290 r2_vs_trainmean=+0.00002 ic=0.017 dm_t=0.38 hit=0.5455/0.5455', 'aapl_2015-2022_lb64        a-best-service   test r2=-0.00268 r2_vs_trainmean=+0.00001 ic=0.0069 dm_t=0.37 hit=0.5455/0.5455', 'aapl_2017-2024_lb32        a-best-service   test r2=-0.00065 r2_vs_trainmean=+0.00000 ic=-0.0057 dm_t=0.01 hit=0.5429/0.5429', 'aapl_2017-2024_lb64        a-best-service   test r2=-0.00054 r2_vs_trainmean=+0.00001 ic=0.0335 dm_t=0.53 hit=0.5429/0.5429', 'megacap5_2015-2022_lb32    a-best-service   test r2=-0.00046 r2_vs_trainmean=-0.00003 ic=-0.0237 dm_t=-0.45 hit=0.5353/0.5353']

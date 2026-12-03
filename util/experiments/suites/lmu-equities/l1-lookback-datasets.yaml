@@ -1,0 +1,48 @@
+# L1 -- look-back sweep through the service, at the baseline model (the harcot `rff-ridge1` row).
+#
+# Study note: notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md
+#
+# Two jobs in one suite:
+#   1. it mints, through the experiment interface, every dataset the in-process sweeps need for the look-back axis
+#      (3 universes x 2 windows x 6 look-backs = 36 datasets); the study's harness registers them from the run dirs;
+#   2. every cell is also a service measurement of the baseline model on its dataset, which the harness must
+#      reproduce exactly (`parity`). The 12 cells at look-back 32 and 64 repeat stored harcot cells
+#      (first-readout-sweep-20261118T010315Z, rff-ridge1 rows): same dataset request, same model, same crossval
+#      request -- a second, independent service measurement of each.
+#
+# Run (shared equities cache = the one the stored harcot studies used, so no symbol-window is fetched again):
+#   python3 util/experiments/run_suite.py --suite util/experiments/suites/lmu-equities/l1-lookback-datasets.yaml \
+#       --shared-equities-cache "$HOME/.local/state/juniper-harcot/equities-cache"
+#
+# Look-back 256 leaves fold 0 with no training window (embargo 256 exceeds what precedes the first eval fold), so
+# all six look-back-256 cells -- single-ticker and five-ticker pools alike -- cross-validate on four folds; the
+# response's `folding.n_folds` says how many.
+schema_version: 1
+suite:
+  name: lmu-equities-l1-lookback-datasets
+  description: "LMU x equities: look-back sweep (8..256) x 3 universes x 2 windows at the baseline rff/ridge 1.0/256/median/d16 model"
+  app: recurrence
+  base_config:
+    - ../../../ad-hoc/2026-12-01_lmu_equities_base_2015-2022.yaml
+    - ../../../ad-hoc/2026-12-01_lmu_equities_base_2017-2024.yaml
+  seed_policy: fixed
+execution:
+  # Sequential since 2026-12-02 (round-1 lane D #8). The archived run of this suite was parallel x4 (2026-12-02T00:33:43Z); the
+  # experiment_stack port race (study note, section G.3) can give cells that run at the same time one data port.
+  # Its 36 cells show no shared port (lane D), and every minted dataset matches its checksum. Sequential cells cannot race. The service then runs with native BLAS threads instead of nproc //
+  # (2 x max_parallel) = 2: results move by ULPs (about 1e-15), not more (note Part B).
+  mode: sequential
+  max_parallel: 1
+  continue_on_failure: true
+  # Above the cells' worst-case driver budget: health waits (180) + dataset (600) + train, predict, crossval and
+  # save_model at 900 s each (3600) = 4380 s.
+  per_run_timeout_seconds: 5400
+matrix:
+  dataset.params.symbols:
+    - [AAPL]
+    - [AAPL, MSFT, GOOGL, AMZN, NVDA]
+    - [JPM, XOM, JNJ, PG, CAT]
+  dataset.params.lookback: [8, 16, 32, 64, 128, 256]
+outputs:
+  suite_dir: null
+  aggregate: [csv, markdown]

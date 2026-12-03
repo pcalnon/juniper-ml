@@ -1,0 +1,47 @@
+=== section 4: selection
+select --top 12 exit 0
+selection.json --top 12: BYTE
+select default --top exit 0
+default --top: differs (as the README says)
+=== section 4: g06 emit (X substituted)
+g06 emit exit 0
+g06_confirmation.json: BYTE
+eed0c0a04543a4e06efb3f5e59396ec8e5784c134afdbc976f4f7232b691db1c  /home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/streamed-gathering-pretzel/tmp/validation-r2-c/g06root/g06_confirmation.json
+--- g06 emit variant: the .gz inputs (README: not BYTE)
+from .gz: differs (as the README says)
+from .gz, equal apart from description: True
+=== section 6: tables
+s1 exit 0
+s2 exit 0
+s3 exit 0
+s3u exit 0
+s4 exit 0
+s4b exit 0
+g06t exit 0
+s1_ofat_tables.md: BYTE
+s2_prototypes_tables.md: BYTE
+s3_volatility_tables.md: BYTE
+s3_volatility_tables_by_universe.md: BYTE
+s4_guard_tables.md: BYTE
+s4b_clamp_tables.md: BYTE
+g06_confirmation_tables.md: BYTE
+=== section 7: service tables from the rehomed archived suites
+l1 exit 0
+l1_service_tables.md (stdout): BYTE
+c3 exit 0
+c1 exit 0
+l1_service_tables.json: not BYTE (expected: paths differ)
+CONTENT-identical: tmp/validation-r2-c/service/l1_service_tables.json vs reports/2026-12-01_lmu-equities-skill-study/service/l1_service_tables.json (cells 36, duplicates 12, harness_comparison 0)
+l1_service_tables content exit 0
+c3_confirmation_service_tables.json: not BYTE (expected: paths differ)
+CONTENT-identical: tmp/validation-r2-c/service/c3_confirmation_service_tables.json vs reports/2026-12-01_lmu-equities-skill-study/service/c3_confirmation_service_tables.json (cells 12, duplicates 0, harness_comparison 12)
+c3_confirmation_service_tables content exit 0
+c1_confirmation_service_tables.json: not BYTE (expected: paths differ)
+CONTENT-identical: tmp/validation-r2-c/service/c1_confirmation_service_tables.json vs reports/2026-12-01_lmu-equities-skill-study/service/c1_confirmation_service_tables.json (cells 12, duplicates 0, harness_comparison 12)
+c1_confirmation_service_tables content exit 0
+--- L1 service table WITHOUT the harcot store (what another host gets)
+l1 (no harcot) exit 0
+DIFFERS: tmp/validation-r2-c/service/l1_service_tables_noharcot.json vs reports/2026-12-01_lmu-equities-skill-study/service/l1_service_tables.json
+  duplicates: fresh 0 rows, committed 12 rows
+l1 (no harcot) content exit 1
+end 2026-12-02T10:01:42Z

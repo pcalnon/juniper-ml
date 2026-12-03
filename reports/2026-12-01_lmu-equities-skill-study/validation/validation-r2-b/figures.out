@@ -1,0 +1,8 @@
+wrote tmp/validation-r2-b/figures/s1_rff_knobs.png
+wrote tmp/validation-r2-b/figures/s1_linear_knobs.png
+wrote tmp/validation-r2-b/figures/s2_return_prototypes.png
+wrote tmp/validation-r2-b/figures/s3_volatility_trends.png
+s1_rff_knobs.png: BYTE-identical
+s1_linear_knobs.png: BYTE-identical
+s2_return_prototypes.png: BYTE-identical
+s3_volatility_trends.png: BYTE-identical

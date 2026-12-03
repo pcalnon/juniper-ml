@@ -1,0 +1,110 @@
+records 1104 errors 0 distinct tids 1104
+grid cells 1104 missing 0
+return cells 912 control cells 192
+return cells cv>0: 0 ; dm>2: 0 ; r2os>0: 12
+== align-linear-gcv
+   {"proto.alignment": "previous"} n=12 cv=-0.216175 wins=0 r2os=-0.160506 ic=+0.01346 hit=0.4978 hitB=0.5261 dm=-5.125 [-7.42,-3.27] dm>2=0 skill=0
+   {"proto.alignment": "current"} n=12 cv=-295856 wins=0 r2os=-208763 ic=+0.00907 hit=0.4981 hitB=0.5261 dm=-5.399 [-7.92,-2.19] dm>2=0 skill=0
+== align-linear-1000
+   {"proto.alignment": "previous"} n=12 cv=-0.12835 wins=0 r2os=-0.120195 ic=+0.01320 hit=0.4980 hitB=0.5261 dm=-4.751 [-6.97,-3.27] dm>2=0 skill=0
+   {"proto.alignment": "current"} n=12 cv=-0.13322 wins=0 r2os=-0.124236 ic=-0.00233 hit=0.4965 hitB=0.5261 dm=-5.270 [-6.78,-3.59] dm>2=0 skill=0
+== align-rff-1
+   {"proto.alignment": "previous"} n=12 cv=-0.0947667 wins=0 r2os=-0.0732804 ic=+0.00272 hit=0.5014 hitB=0.5261 dm=-6.411 [-8.23,-3.48] dm>2=0 skill=0
+   {"proto.alignment": "current"} n=12 cv=-0.1033 wins=0 r2os=-0.0828133 ic=-0.01222 hit=0.4992 hitB=0.5261 dm=-7.444 [-10.67,-4.97] dm>2=0 skill=0
+== align-rff-1000
+   {"proto.alignment": "previous"} n=12 cv=-0.00400048 wins=0 r2os=-0.000415801 ic=-0.01075 hit=0.5252 hitB=0.5261 dm=-0.860 [-1.77,-0.11] dm>2=0 skill=0
+   {"proto.alignment": "current"} n=12 cv=-0.00402517 wins=0 r2os=-0.000444658 ic=-0.01147 hit=0.5257 hitB=0.5261 dm=-0.924 [-1.85,-0.06] dm>2=0 skill=0
+== feat-linear-gcv
+   {"proto.alignment": "previous", "proto.features": "raw"} n=12 cv=-0.216175 wins=0 r2os=-0.160506 ic=+0.01346 hit=0.4978 hitB=0.5261 dm=-5.125 [-7.42,-3.27] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "raw"} n=12 cv=-295856 wins=0 r2os=-208763 ic=+0.00907 hit=0.4981 hitB=0.5261 dm=-5.399 [-7.92,-2.19] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "window_z"} n=12 cv=-0.0504392 wins=0 r2os=-0.0372521 ic=+0.00073 hit=0.5034 hitB=0.5261 dm=-4.474 [-6.26,-2.54] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "window_z"} n=12 cv=-1792.14 wins=0 r2os=-1454.04 ic=-0.00523 hit=0.5044 hitB=0.5261 dm=-5.242 [-7.67,-3.07] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "logrel"} n=12 cv=-31642.3 wins=0 r2os=-26412.1 ic=+0.00987 hit=0.4959 hitB=0.5261 dm=-4.469 [-7.60,-1.68] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "logrel"} n=12 cv=-113106 wins=0 r2os=-77065.7 ic=+0.00447 hit=0.4975 hitB=0.5261 dm=-4.534 [-7.73,-1.63] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "returns"} n=12 cv=-0.0959418 wins=0 r2os=-0.0693595 ic=-0.01190 hit=0.4967 hitB=0.5261 dm=-4.608 [-6.30,-2.94] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "returns"} n=12 cv=-208059 wins=0 r2os=-111668 ic=+0.00043 hit=0.5030 hitB=0.5261 dm=-4.669 [-6.59,-2.26] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "returns_min"} n=12 cv=-0.0205386 wins=0 r2os=-0.0147363 ic=-0.02576 hit=0.5112 hitB=0.5261 dm=-2.621 [-4.13,+0.19] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "returns_min"} n=12 cv=-0.022024 wins=0 r2os=-0.0153925 ic=-0.01965 hit=0.5111 hitB=0.5261 dm=-2.567 [-3.87,-0.54] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "ret_range"} n=12 cv=-0.0270594 wins=0 r2os=-0.0206144 ic=-0.02000 hit=0.5058 hitB=0.5261 dm=-2.985 [-4.42,-1.15] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "ret_range"} n=12 cv=-0.0443356 wins=0 r2os=-0.0277002 ic=-0.01586 hit=0.5077 hitB=0.5261 dm=-3.318 [-4.79,-1.70] dm>2=0 skill=0
+== feat-linear-1000
+   {"proto.alignment": "previous", "proto.features": "raw"} n=12 cv=-0.12835 wins=0 r2os=-0.120195 ic=+0.01320 hit=0.4980 hitB=0.5261 dm=-4.751 [-6.97,-3.27] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "raw"} n=12 cv=-0.13322 wins=0 r2os=-0.124236 ic=-0.00233 hit=0.4965 hitB=0.5261 dm=-5.270 [-6.78,-3.59] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "window_z"} n=12 cv=-0.0504392 wins=0 r2os=-0.0372521 ic=+0.00073 hit=0.5034 hitB=0.5261 dm=-4.474 [-6.26,-2.54] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "window_z"} n=12 cv=-0.053453 wins=0 r2os=-0.0396202 ic=-0.00487 hit=0.5051 hitB=0.5261 dm=-4.958 [-6.91,-2.76] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "logrel"} n=12 cv=-0.371668 wins=0 r2os=-0.408999 ic=+0.01814 hit=0.4947 hitB=0.5261 dm=-3.245 [-6.20,-1.80] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "logrel"} n=12 cv=-0.289275 wins=0 r2os=-0.305028 ic=+0.00152 hit=0.4955 hitB=0.5261 dm=-3.490 [-6.21,-1.93] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "returns"} n=12 cv=-0.0634126 wins=0 r2os=-0.0504479 ic=-0.01300 hit=0.4971 hitB=0.5261 dm=-4.268 [-5.37,-2.94] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "returns"} n=12 cv=-0.069874 wins=0 r2os=-0.0537421 ic=-0.00321 hit=0.5031 hitB=0.5261 dm=-4.014 [-5.59,-2.66] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "returns_min"} n=12 cv=-0.0141469 wins=0 r2os=-0.00968427 ic=-0.02500 hit=0.5124 hitB=0.5261 dm=-2.361 [-4.04,+0.19] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "returns_min"} n=12 cv=-0.0145437 wins=0 r2os=-0.00999524 ic=-0.01777 hit=0.5112 hitB=0.5261 dm=-2.137 [-3.72,-0.10] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "ret_range"} n=12 cv=-0.0212124 wins=0 r2os=-0.0159724 ic=-0.01929 hit=0.5071 hitB=0.5261 dm=-2.685 [-3.53,-1.15] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "ret_range"} n=12 cv=-0.0220506 wins=0 r2os=-0.0165873 ic=-0.01740 hit=0.5086 hitB=0.5261 dm=-2.703 [-4.19,-1.43] dm>2=0 skill=0
+== feat-rff-1
+   {"proto.alignment": "previous", "proto.features": "raw"} n=12 cv=-0.0947667 wins=0 r2os=-0.0732804 ic=+0.00272 hit=0.5014 hitB=0.5261 dm=-6.411 [-8.23,-3.48] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "raw"} n=12 cv=-0.1033 wins=0 r2os=-0.0828133 ic=-0.01222 hit=0.4992 hitB=0.5261 dm=-7.444 [-10.67,-4.97] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "window_z"} n=12 cv=-0.0595319 wins=0 r2os=-0.0431932 ic=-0.00797 hit=0.5015 hitB=0.5261 dm=-6.087 [-7.57,-3.70] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "window_z"} n=12 cv=-0.0568324 wins=0 r2os=-0.0402068 ic=-0.00462 hit=0.5044 hitB=0.5261 dm=-6.031 [-8.29,-2.52] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "logrel"} n=12 cv=-0.089397 wins=0 r2os=-0.0698522 ic=-0.00195 hit=0.4976 hitB=0.5261 dm=-6.241 [-9.12,-3.58] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "logrel"} n=12 cv=-0.0964325 wins=0 r2os=-0.0761057 ic=-0.01070 hit=0.4983 hitB=0.5261 dm=-6.681 [-8.91,-4.78] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "returns"} n=12 cv=-0.0875737 wins=0 r2os=-0.0646148 ic=+0.00023 hit=0.5058 hitB=0.5261 dm=-5.790 [-8.81,-4.22] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "returns"} n=12 cv=-0.0952866 wins=0 r2os=-0.0747043 ic=-0.00050 hit=0.5068 hitB=0.5261 dm=-6.442 [-8.28,-3.61] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "returns_min"} n=12 cv=-0.0556042 wins=0 r2os=-0.0452326 ic=+0.00460 hit=0.5077 hitB=0.5261 dm=-4.028 [-6.01,-2.49] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "returns_min"} n=12 cv=-0.0675912 wins=0 r2os=-0.0548847 ic=+0.00601 hit=0.5086 hitB=0.5261 dm=-3.932 [-4.66,-2.77] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "ret_range"} n=12 cv=-0.0659146 wins=0 r2os=-0.0516712 ic=+0.00628 hit=0.5032 hitB=0.5261 dm=-4.898 [-7.41,-2.18] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "ret_range"} n=12 cv=-0.0827441 wins=0 r2os=-0.0665668 ic=-0.00353 hit=0.5032 hitB=0.5261 dm=-4.818 [-6.55,-3.45] dm>2=0 skill=0
+== feat-rff-1000
+   {"proto.alignment": "previous", "proto.features": "raw"} n=12 cv=-0.00400048 wins=0 r2os=-0.000415801 ic=-0.01075 hit=0.5252 hitB=0.5261 dm=-0.860 [-1.77,-0.11] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "raw"} n=12 cv=-0.00402517 wins=0 r2os=-0.000444658 ic=-0.01147 hit=0.5257 hitB=0.5261 dm=-0.924 [-1.85,-0.06] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "window_z"} n=12 cv=-0.00394617 wins=0 r2os=-0.000382487 ic=-0.01102 hit=0.5253 hitB=0.5261 dm=-0.797 [-1.33,+0.02] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "window_z"} n=12 cv=-0.00396027 wins=0 r2os=-0.000397252 ic=-0.01139 hit=0.5252 hitB=0.5261 dm=-0.823 [-1.52,-0.05] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "logrel"} n=12 cv=-0.00397749 wins=0 r2os=-0.000408292 ic=-0.01100 hit=0.5256 hitB=0.5261 dm=-0.833 [-1.45,+0.03] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "logrel"} n=12 cv=-0.0039922 wins=0 r2os=-0.00043404 ic=-0.01164 hit=0.5256 hitB=0.5261 dm=-0.881 [-1.46,-0.11] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "returns"} n=12 cv=-0.00404176 wins=0 r2os=-0.00047028 ic=-0.01299 hit=0.5251 hitB=0.5261 dm=-0.980 [-2.08,+0.02] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "returns"} n=12 cv=-0.00397085 wins=0 r2os=-0.000423568 ic=-0.01155 hit=0.5251 hitB=0.5261 dm=-0.867 [-1.56,+0.16] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "returns_min"} n=12 cv=-0.00402883 wins=0 r2os=-0.000402439 ic=-0.01112 hit=0.5260 hitB=0.5261 dm=-0.791 [-1.87,+0.28] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "returns_min"} n=12 cv=-0.00400558 wins=0 r2os=-0.000426564 ic=-0.01085 hit=0.5264 hitB=0.5261 dm=-0.772 [-1.47,-0.03] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "ret_range"} n=12 cv=-0.00404072 wins=0 r2os=-0.000425883 ic=-0.01147 hit=0.5256 hitB=0.5261 dm=-0.853 [-2.09,+0.03] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "ret_range"} n=12 cv=-0.00403262 wins=0 r2os=-0.000440276 ic=-0.01096 hit=0.5262 hitB=0.5261 dm=-0.872 [-1.58,-0.11] dm>2=0 skill=0
+== multitheta-linear-gcv
+   {"proto.theta_multipliers": [1.0]} n=12 cv=-0.216175 wins=0 r2os=-0.160506 ic=+0.01346 hit=0.4978 hitB=0.5261 dm=-5.125 [-7.42,-3.27] dm>2=0 skill=0
+   {"proto.theta_multipliers": [0.25, 1.0]} n=12 cv=-1.03482e+12 wins=0 r2os=-8.43229e+11 ic=+0.01731 hit=0.4950 hitB=0.5261 dm=-3.955 [-9.40,-1.26] dm>2=0 skill=0
+   {"proto.theta_multipliers": [0.1, 0.33, 1.0]} n=12 cv=-6.06941e+12 wins=0 r2os=-4.94572e+12 ic=+0.01979 hit=0.4940 hitB=0.5261 dm=-3.845 [-7.89,-1.27] dm>2=0 skill=0
+   {"proto.theta_multipliers": [0.05, 0.2, 1.0]} n=12 cv=-1.23862e+12 wins=0 r2os=-1.0093e+12 ic=+0.01722 hit=0.4955 hitB=0.5261 dm=-3.714 [-8.55,-1.31] dm>2=0 skill=0
+   {"proto.theta_multipliers": [0.05, 0.2, 1.0, 3.0]} n=12 cv=-1.14583e+12 wins=0 r2os=-9.33688e+11 ic=+0.01724 hit=0.4942 hitB=0.5261 dm=-3.920 [-8.97,-1.33] dm>2=0 skill=0
+== multitheta-rff-1000
+   {"proto.theta_multipliers": [1.0]} n=12 cv=-0.00400048 wins=0 r2os=-0.000415801 ic=-0.01075 hit=0.5252 hitB=0.5261 dm=-0.860 [-1.77,-0.11] dm>2=0 skill=0
+   {"proto.theta_multipliers": [0.25, 1.0]} n=12 cv=-0.00392423 wins=0 r2os=-0.000360816 ic=-0.01010 hit=0.5250 hitB=0.5261 dm=-0.763 [-1.45,-0.04] dm>2=0 skill=0
+   {"proto.theta_multipliers": [0.1, 0.33, 1.0]} n=12 cv=-0.00390494 wins=0 r2os=-0.000364221 ic=-0.01071 hit=0.5254 hitB=0.5261 dm=-0.776 [-1.58,+0.18] dm>2=0 skill=0
+   {"proto.theta_multipliers": [0.05, 0.2, 1.0]} n=12 cv=-0.00395515 wins=0 r2os=-0.000406682 ic=-0.01160 hit=0.5253 hitB=0.5261 dm=-0.854 [-1.55,+0.13] dm>2=0 skill=0
+   {"proto.theta_multipliers": [0.05, 0.2, 1.0, 3.0]} n=12 cv=-0.00393691 wins=0 r2os=-0.000378842 ic=-0.01052 hit=0.5251 hitB=0.5261 dm=-0.799 [-1.57,+0.17] dm>2=0 skill=0
+== subset-linear-gcv
+   {"proto.feature_subset": [3]} n=12 cv=-0.0273799 wins=0 r2os=-0.0175298 ic=-0.00778 hit=0.5054 hitB=0.5261 dm=-3.329 [-4.90,-0.71] dm>2=0 skill=0
+   {"proto.feature_subset": [0, 1, 2, 3]} n=12 cv=-0.0648435 wins=0 r2os=-0.0496613 ic=-0.00451 hit=0.4971 hitB=0.5261 dm=-4.516 [-6.31,-1.22] dm>2=0 skill=0
+   {"proto.feature_subset": [0, 1, 2, 3, 4]} n=12 cv=-0.0742873 wins=0 r2os=-0.0537866 ic=-0.00308 hit=0.4950 hitB=0.5261 dm=-4.807 [-6.43,-1.49] dm>2=0 skill=0
+   {"proto.feature_subset": [0, 1, 2, 3, 4, 5, 6, 12, 13]} n=12 cv=-0.150691 wins=0 r2os=-0.0964118 ic=-0.00007 hit=0.4977 hitB=0.5261 dm=-5.449 [-7.11,-2.65] dm>2=0 skill=0
+   {"proto.feature_subset": null} n=12 cv=-0.216175 wins=0 r2os=-0.160506 ic=+0.01346 hit=0.4978 hitB=0.5261 dm=-5.125 [-7.42,-3.27] dm>2=0 skill=0
+== subset-rff-1000
+   {"proto.feature_subset": [3]} n=12 cv=-0.00406514 wins=0 r2os=-0.000445448 ic=-0.01018 hit=0.5253 hitB=0.5261 dm=-0.878 [-1.53,-0.37] dm>2=0 skill=0
+   {"proto.feature_subset": [0, 1, 2, 3]} n=12 cv=-0.00405894 wins=0 r2os=-0.000451298 ic=-0.01014 hit=0.5254 hitB=0.5261 dm=-0.902 [-1.73,-0.37] dm>2=0 skill=0
+   {"proto.feature_subset": [0, 1, 2, 3, 4]} n=12 cv=-0.00406273 wins=0 r2os=-0.000463006 ic=-0.01142 hit=0.5245 hitB=0.5261 dm=-0.920 [-1.53,-0.25] dm>2=0 skill=0
+   {"proto.feature_subset": [0, 1, 2, 3, 4, 5, 6, 12, 13]} n=12 cv=-0.00399604 wins=0 r2os=-0.000418417 ic=-0.01051 hit=0.5253 hitB=0.5261 dm=-0.858 [-1.47,-0.09] dm>2=0 skill=0
+   {"proto.feature_subset": null} n=12 cv=-0.00400048 wins=0 r2os=-0.000415801 ic=-0.01075 hit=0.5252 hitB=0.5261 dm=-0.860 [-1.77,-0.11] dm>2=0 skill=0
+== posctl-abs-linear-gcv
+   {"proto.alignment": "previous", "proto.features": "raw"} n=12 cv=-0.934106 wins=1 r2os=-0.570826 ic=+0.17982 hit=0.9765 hitB=1.0000 dm=-0.929 [-4.09,+2.28] dm>2=1 skill=1
+   {"proto.alignment": "current", "proto.features": "raw"} n=12 cv=-11.6997 wins=1 r2os=-18.4912 ic=+0.19519 hit=0.9717 hitB=1.0000 dm=-0.955 [-4.07,+2.14] dm>2=2 skill=2
+   {"proto.alignment": "previous", "proto.features": "logrel"} n=12 cv=-1.51253 wins=2 r2os=-1.18118 ic=+0.16763 hit=0.9832 hitB=1.0000 dm=-0.799 [-4.56,+2.31] dm>2=3 skill=3
+   {"proto.alignment": "current", "proto.features": "logrel"} n=12 cv=-1001.86 wins=2 r2os=-1631.9 ic=+0.19288 hit=0.9777 hitB=1.0000 dm=-0.606 [-3.19,+2.48] dm>2=3 skill=3
+   {"proto.alignment": "previous", "proto.features": "returns"} n=12 cv=-0.0830817 wins=6 r2os=+0.0415676 ic=+0.29164 hit=0.9922 hitB=1.0000 dm=+1.880 [-3.40,+3.32] dm>2=9 skill=9
+   {"proto.alignment": "current", "proto.features": "returns"} n=12 cv=-181659 wins=6 r2os=-147707 ic=+0.30771 hit=0.9843 hitB=1.0000 dm=+1.724 [-2.71,+2.95] dm>2=9 skill=9
+   {"proto.alignment": "previous", "proto.features": "ret_range"} n=12 cv=+0.077162 wins=12 r2os=+0.174024 ic=+0.37902 hit=1.0000 hitB=1.0000 dm=+3.193 [+2.66,+4.51] dm>2=12 skill=12
+   {"proto.alignment": "current", "proto.features": "ret_range"} n=12 cv=+0.0870801 wins=12 r2os=+0.190817 ic=+0.40274 hit=0.9999 hitB=1.0000 dm=+2.968 [+2.33,+4.25] dm>2=12 skill=12
+== posctl-abs-rff-gcv
+   {"proto.alignment": "previous", "proto.features": "raw"} n=12 cv=-0.157825 wins=0 r2os=-0.00273671 ic=+0.15628 hit=0.9943 hitB=1.0000 dm=+0.083 [-3.02,+1.92] dm>2=0 skill=0
+   {"proto.alignment": "current", "proto.features": "raw"} n=12 cv=-0.160397 wins=1 r2os=+0.000536066 ic=+0.17218 hit=0.9953 hitB=1.0000 dm=+0.194 [-3.60,+1.89] dm>2=0 skill=0
+   {"proto.alignment": "previous", "proto.features": "logrel"} n=12 cv=-0.108049 wins=2 r2os=+0.0375878 ic=+0.19078 hit=0.9988 hitB=1.0000 dm=+1.027 [-2.95,+2.38] dm>2=5 skill=5
+   {"proto.alignment": "current", "proto.features": "logrel"} n=12 cv=-0.10547 wins=2 r2os=+0.039765 ic=+0.19614 hit=0.9989 hitB=1.0000 dm=+1.158 [-3.57,+2.47] dm>2=4 skill=4
+   {"proto.alignment": "previous", "proto.features": "returns"} n=12 cv=-0.0497457 wins=3 r2os=+0.0565949 ic=+0.21511 hit=0.9974 hitB=1.0000 dm=+1.662 [-2.59,+2.81] dm>2=8 skill=8
+   {"proto.alignment": "current", "proto.features": "returns"} n=12 cv=-0.0728707 wins=4 r2os=+0.0488223 ic=+0.21753 hit=0.9941 hitB=1.0000 dm=+1.089 [-3.37,+2.96] dm>2=6 skill=6
+   {"proto.alignment": "previous", "proto.features": "ret_range"} n=12 cv=-0.0217059 wins=6 r2os=+0.0720182 ic=+0.24737 hit=0.9983 hitB=1.0000 dm=+1.850 [-1.53,+3.28] dm>2=9 skill=9
+   {"proto.alignment": "current", "proto.features": "ret_range"} n=12 cv=-0.0132924 wins=5 r2os=+0.0757413 ic=+0.26167 hit=0.9961 hitB=1.0000 dm=+2.214 [-0.56,+3.74] dm>2=8 skill=8

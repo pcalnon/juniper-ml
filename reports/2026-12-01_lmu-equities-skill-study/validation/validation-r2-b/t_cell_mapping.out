@@ -1,0 +1,9 @@
+c0-confirmation-mint: 9 cells; new ids + overrides = run_suite's expansion: True; old ids = archived registry: {'lmu-equities-c0-confirmation-mint-20261202T004245Z': True}; materialised vs archived differing keys: {'experiment.name': 9}
+    e.g. experiment.name: new 'lmu-equities-c0-confirmation-mint-c000-4fa76753' vs archived 'lmu-equities-c0-confirmation-mint-c000-7850b548'
+c1-confirmation-2015-2022: 12 cells; new ids + overrides = run_suite's expansion: True; old ids = archived registry: {'lmu-equities-c1-confirmation-2015-2022-20261202T013550Z': True, 'lmu-equities-c1-confirmation-2015-2022-20261202T014235Z': True}; materialised vs archived differing keys: {'experiment.name': 24}
+    e.g. experiment.name: new 'lmu-equities-c1-confirmation-2015-2022-c000-4e9f3b91' vs archived 'lmu-equities-c1-confirmation-2015-2022-c000-c393e8bd'
+c3-confirmation-2019-2026: 12 cells; new ids + overrides = run_suite's expansion: True; old ids = archived registry: {'lmu-equities-c3-confirmation-2019-2026-20261202T013704Z': True}; materialised vs archived differing keys: {'experiment.name': 12}
+    e.g. experiment.name: new 'lmu-equities-c3-confirmation-2019-2026-c000-879da528' vs archived 'lmu-equities-c3-confirmation-2019-2026-c000-9909e092'
+l1-lookback-datasets: 36 cells; new ids + overrides = run_suite's expansion: True; old ids = archived registry: {'lmu-equities-l1-lookback-datasets-20261202T003343Z': True}; materialised vs archived differing keys: {'experiment.name': 36}
+    e.g. experiment.name: new 'lmu-equities-l1-lookback-datasets-c000-48624d99' vs archived 'lmu-equities-l1-lookback-datasets-c000-c66863a6'
+total ids in the mapping: 69

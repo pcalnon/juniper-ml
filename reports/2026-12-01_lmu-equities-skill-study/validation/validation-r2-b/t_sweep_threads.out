@@ -1,0 +1,9 @@
+--- first config at 1 BLAS thread: exit 0
+    1 task(s) to run (0 already done) with 1 worker(s)
+    [1/1] aapl_2015-2022_lb8 cv_r2=-76.85272 r2os=-109.66263 {"d": 4, "readout": "linear", "ridge": "gcv", "theta": null}
+    sweep: 0 error(s)
+--- resume at 2 BLAS threads, adding the second config: exit 0
+    1 task(s) to run (1 already done) with 1 worker(s)
+    [1/1] aapl_2015-2022_lb8 cv_r2=-46.30110 r2os=-66.08835 {"d": 6, "readout": "linear", "ridge": "gcv", "theta": null}
+    sweep: 0 error(s)
+    out.jsonl: 2 records; blas_threads per record ['1', '2']; harness shas ['28b8f6a3', '28b8f6a3']

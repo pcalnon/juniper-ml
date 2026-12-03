@@ -1,0 +1,32 @@
+
+return rows with features returns_min / ret_range: pooled IC vs mean WITHIN-fold IC (mean over 12 datasets)
+  linear/1000.0 ret_range current              pooled IC -0.0174  within-fold IC -0.0138  datasets with within-fold IC<0 7/12  folds IC<0 36/60
+  linear/1000.0 ret_range previous             pooled IC -0.0193  within-fold IC -0.0170  datasets with within-fold IC<0 10/12  folds IC<0 41/60
+  linear/1000.0 returns_min current            pooled IC -0.0178  within-fold IC -0.0195  datasets with within-fold IC<0 10/12  folds IC<0 41/60
+  linear/1000.0 returns_min previous           pooled IC -0.0250  within-fold IC -0.0231  datasets with within-fold IC<0 10/12  folds IC<0 45/60
+  linear/gcv ret_range current                 pooled IC -0.0159  within-fold IC -0.0151  datasets with within-fold IC<0 7/12  folds IC<0 38/60
+  linear/gcv ret_range previous                pooled IC -0.0200  within-fold IC -0.0188  datasets with within-fold IC<0 10/12  folds IC<0 41/60
+  linear/gcv returns_min current               pooled IC -0.0197  within-fold IC -0.0209  datasets with within-fold IC<0 10/12  folds IC<0 42/60
+  linear/gcv returns_min previous              pooled IC -0.0258  within-fold IC -0.0244  datasets with within-fold IC<0 10/12  folds IC<0 45/60
+  rff/1.0 ret_range current                    pooled IC -0.0035  within-fold IC -0.0041  datasets with within-fold IC<0 7/12  folds IC<0 34/60
+  rff/1.0 ret_range previous                   pooled IC +0.0063  within-fold IC +0.0016  datasets with within-fold IC<0 7/12  folds IC<0 31/60
+  rff/1.0 returns_min current                  pooled IC +0.0060  within-fold IC +0.0034  datasets with within-fold IC<0 5/12  folds IC<0 27/60
+  rff/1.0 returns_min previous                 pooled IC +0.0046  within-fold IC +0.0006  datasets with within-fold IC<0 5/12  folds IC<0 31/60
+  rff/1000.0 ret_range current                 pooled IC -0.0110  within-fold IC -0.0063  datasets with within-fold IC<0 8/12  folds IC<0 36/60
+  rff/1000.0 ret_range previous                pooled IC -0.0115  within-fold IC -0.0078  datasets with within-fold IC<0 9/12  folds IC<0 40/60
+  rff/1000.0 returns_min current               pooled IC -0.0108  within-fold IC -0.0039  datasets with within-fold IC<0 7/12  folds IC<0 34/60
+  rff/1000.0 returns_min previous              pooled IC -0.0111  within-fold IC -0.0071  datasets with within-fold IC<0 8/12  folds IC<0 39/60
+
+|y| raw inputs, linear/gcv, previous (F.1 raw row): per-dataset pooled IC and within-fold IC
+  aapl_2015-2022_lb32        pooled IC +0.179  within-fold IC +0.201  R2os -0.149
+  aapl_2015-2022_lb64        pooled IC +0.159  within-fold IC +0.222  R2os -0.284
+  aapl_2017-2024_lb32        pooled IC +0.065  within-fold IC +0.119  R2os -0.423
+  aapl_2017-2024_lb64        pooled IC +0.052  within-fold IC +0.146  R2os -1.36
+  megacap5_2015-2022_lb32    pooled IC +0.077  within-fold IC +0.191  R2os -2.2
+  megacap5_2015-2022_lb64    pooled IC +0.201  within-fold IC +0.223  R2os -0.131
+  megacap5_2017-2024_lb32    pooled IC +0.176  within-fold IC +0.212  R2os -0.16
+  megacap5_2017-2024_lb64    pooled IC +0.044  within-fold IC +0.114  R2os -2.56
+  sector5_2015-2022_lb32     pooled IC +0.410  within-fold IC +0.280  R2os +0.183
+  sector5_2015-2022_lb64     pooled IC +0.266  within-fold IC +0.253  R2os +0.048
+  sector5_2017-2024_lb32     pooled IC +0.278  within-fold IC +0.282  R2os +0.103
+  sector5_2017-2024_lb64     pooled IC +0.250  within-fold IC +0.244  R2os +0.0765
