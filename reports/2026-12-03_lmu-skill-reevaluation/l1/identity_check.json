@@ -1,0 +1,69 @@
+{
+  "assumption": "x ~ N(0, v), eps ~ N(0, 1), R2 = v/(v+1), S^2 = mu^2/(v+1); weights (mu + x)/(gamma sigma_eps^2), gamma cancels in the Sharpe ratio",
+  "limit_note": "as R2 -> 0 the realised increment's ratio to the identity's tends to (1 - 3 S_h^2)/(1 + S_h^2): the gap is set by the horizon's baseline Sharpe ratio, not by R2 (checked against the ratio at R2 = 1e-6 to 1e-4)",
+  "n": 4000000,
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "rows": [
+    {
+      "R2": 0.00044,
+      "S_h": 0.031497039417435604,
+      "ct_increment": 0.00044063038530604273,
+      "h": 1,
+      "monte_carlo_se_delta_method": 3.782534284354677e-05,
+      "monte_carlo_z_against_closed_form": 0.10527393694681389,
+      "ratio_at_r2_1e-6": 0.9960336927630576,
+      "ratio_limit_as_r2_to_0": 0.9960356788899901,
+      "ratio_monte_carlo_to_ct": 1.00419873381314,
+      "ratio_realised_to_ct": 0.9951616294955667,
+      "realised_increment_closed_form": 0.0004384984522464209,
+      "realised_increment_monte_carlo": 0.0004424804750039241
+    },
+    {
+      "R2": 0.0022,
+      "S_h": 0.07042952122737638,
+      "ct_increment": 0.0022157874307603713,
+      "h": 5,
+      "monte_carlo_se_delta_method": 8.460237679200127e-05,
+      "monte_carlo_z_against_closed_form": 1.5477159208391287,
+      "ratio_at_r2_1e-6": 0.9802547324770313,
+      "ratio_limit_as_r2_to_0": 0.9802566633761106,
+      "ratio_monte_carlo_to_ct": 1.0350986302225176,
+      "ratio_realised_to_ct": 0.9760043129229211,
+      "realised_increment_closed_form": 0.0021626180889425207,
+      "realised_increment_monte_carlo": 0.002293558534444332
+    },
+    {
+      "R2": 0.0089,
+      "S_h": 0.14433756729740643,
+      "ct_increment": 0.009167002993307104,
+      "h": 21,
+      "monte_carlo_se_delta_method": 0.00016713257725050606,
+      "monte_carlo_z_against_closed_form": 1.880411275969117,
+      "ratio_at_r2_1e-6": 0.9183656326448401,
+      "ratio_limit_as_r2_to_0": 0.9183673469387755,
+      "ratio_monte_carlo_to_ct": 0.9372872293303435,
+      "ratio_realised_to_ct": 0.9030036163465703,
+      "realised_increment_closed_form": 0.00827783685401615,
+      "realised_increment_monte_carlo": 0.00859211483685978
+    },
+    {
+      "R2": 0.025,
+      "S_h": 0.25,
+      "ct_increment": 0.027243589743589744,
+      "h": 63,
+      "monte_carlo_se_delta_method": 0.00026806560303117567,
+      "monte_carlo_z_against_closed_form": -1.2499757486887235,
+      "ratio_at_r2_1e-6": 0.7647047058834321,
+      "ratio_limit_as_r2_to_0": 0.7647058823529411,
+      "ratio_monte_carlo_to_ct": 0.721509432998306,
+      "ratio_realised_to_ct": 0.7338086749851456,
+      "realised_increment_closed_form": 0.01999158249158249,
+      "realised_increment_monte_carlo": 0.019656506988735903
+    }
+  ],
+  "seed": 20261203
+}

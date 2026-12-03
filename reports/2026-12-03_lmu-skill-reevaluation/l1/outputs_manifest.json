@@ -1,0 +1,26 @@
+{
+  "environment": {
+    "executable": "python",
+    "flags": {
+      "dont_write_bytecode": true,
+      "isolated": 1
+    },
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "python": "3.14.7"
+  },
+  "mapping_check": "closed form against bisection, tolerance 1e-12",
+  "outputs_sha256": {
+    "catalogue.json": "7a2aeb0becd20c7d247310893ee03677c13f25f3fc64897fd9fe7699c8532e3b",
+    "effects_tables.md": "84a2bef20761d303a0b0d128d93a79d8bd9e246e909b354defeea68667fc1c13",
+    "identity_check.json": "f521b9860437220a4233440b4b41cfff2c44ee35a64a7472bd6390a242e4cc30",
+    "prisma.json": "1218c6d7c07082fd8645ee2c2a2d5d18710dca4cc78dfffc0c5dc7396e503714",
+    "search_log.jsonl": "abd06c10a53c4df14de7aa89715fa0ac6e968bf0720d26287e16cd95d10408a7"
+  },
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "seeds": "identity_check.json's Monte Carlo: numpy default_rng(20261203), n 4,000,000 per row; nothing else is random",
+  "utc": "2026-12-03T19:06:35Z"
+}

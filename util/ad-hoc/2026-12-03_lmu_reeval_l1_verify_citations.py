@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""
+Verify every citation of line L1's catalogue: identifiers resolved exactly, raw bytes and extractions, every excerpt.
+
+Project: juniper-ml
+Sub-Project: ad-hoc tooling
+Author: Paul Calnon
+Created: 2026-12-03
+Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L1: plan Part 6 "Claim discipline"; PR-5.6)
+Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
+Related: util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py; util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py;
+         reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json (input), verify_report.txt and
+         verify_results.json (outputs); notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md
+
+Run with ``python -I -B`` (the extractions are untrusted data). Checks, each PASS or FAIL:
+
+  R  the raw bytes under tmp/reeval/l1/raw/<raw_key>/ came from a fetch (not a local copy), their sha256 equals the
+     catalogue's and the fetch record's, and pdftotext re-run on them reproduces the stored extraction byte for byte;
+  I  every arXiv id through the arXiv API and every DOI through Crossref: the title (tags, case, accents and
+     punctuation ignored), the first author's family name and the year (arXiv: first version; Crossref: the
+     identifier's declared basis, ``issued`` unless stated) equal the catalogue's exactly; an identifier that does not
+     resolve fails;
+  E  every excerpt (claims, effects, screen grades, table cells) has at most 50 words and occurs, whitespace-normalised
+     (NFKC, unified dashes and quotes; a line-break hyphen tolerated and reported), in the extraction on its stated PDF
+     page (or running onto the next page).
+
+``locate KEY TEXT`` prints the page(s) of TEXT in a raw key's extraction (used while writing the catalogue).
+A failing claim is UNVERIFIED: verify_results.json lists it, and the build script keeps it out of every synthesis table.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import sys
+import urllib.parse
+import xml.etree.ElementTree as ET  # nosec B405 -- arXiv API Atom responses fetched over HTTPS
+from pathlib import Path
+from typing import Any
+
+_COMMON = Path(__file__).resolve().with_name("2026-12-03_lmu_reeval_l1_common.py")
+
+
+def load_common() -> Any:
+    """Load the shared helpers by path (the ad-hoc directory is not a package)."""
+    spec = importlib.util.spec_from_file_location("lmu_reeval_l1_common", _COMMON)
+    if spec is None or spec.loader is None:
+        raise SystemExit(f"cannot load {_COMMON}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+C = load_common()
+ATOM = "{http://www.w3.org/2005/Atom}"
+CACHE = C.L1_TMP / "verify_cache"
+SCRATCH = C.L1_TMP / "verify_scratch"
+
+
+def pages_of(key: str) -> list[str]:
+    """The stored extraction of a raw key, split into PDF pages (pdftotext ends each page with a form feed)."""
+    return (C.RAW / key / "text.txt").read_text(encoding="utf-8", errors="replace").split("\f")
+
+
+def find_pages(pages: list[str], excerpt: str) -> tuple[list[int], str]:
+    """1-based pages whose text (alone, or joined with the next page) contains the excerpt; and the mode that matched."""
+    for mode in ("plain", "dehyphenated"):
+        dehy = mode == "dehyphenated"
+        target = C.normalise(excerpt, dehyphenate=dehy)
+        hits = []
+        for i, page in enumerate(pages):
+            joined = page + " " + (pages[i + 1] if i + 1 < len(pages) else "")
+            if target in C.normalise(page, dehyphenate=dehy):
+                hits.append(i + 1)
+            elif target in C.normalise(joined, dehyphenate=dehy) and target not in C.normalise(pages[i + 1] if i + 1 < len(pages) else "", dehyphenate=dehy):
+                hits.append(i + 1)
+        if hits:
+            return hits, mode
+    return [], "absent"
+
+
+def _cached_get(name: str, url: str, live: bool) -> dict[str, Any]:
+    path = CACHE / name
+    if path.exists() and not live:
+        return {"status": 200, "body": path.read_bytes(), "cached": True}
+    result = C.http_get(url)
+    if result["status"] == 200:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(result["body"])
+    return {"status": result["status"], "body": result["body"], "cached": False}
+
+
+def resolve_arxiv(ident: str, live: bool) -> dict[str, Any]:
+    """Title, first author and first-version year of an arXiv id, from the arXiv API."""
+    base = ident.split("v")[0] if "v" in ident and ident.replace(".", "").split("v")[0].isdigit() else ident
+    got = _cached_get(f"arxiv_{base.replace('/', '_')}.xml", "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"id_list": base}), live)
+    root = ET.fromstring(got["body"])  # nosec B314 -- arXiv API Atom response
+    entries = root.findall(f"{ATOM}entry")
+    if got["status"] != 200 or not entries or entries[0].findtext(f"{ATOM}title") in (None, "Error"):
+        return {"ok": False, "why": f"arXiv id {ident} did not resolve"}
+    e = entries[0]
+    authors = [a.findtext(f"{ATOM}name") or "" for a in e.findall(f"{ATOM}author")]
+    return {"ok": True, "title": " ".join((e.findtext(f"{ATOM}title") or "").split()), "first_author": authors[0] if authors else "", "year": int((e.findtext(f"{ATOM}published") or "0")[:4]), "cached": got["cached"]}
+
+
+def resolve_doi(doi: str, basis: str, live: bool) -> dict[str, Any]:
+    """Title (with subtitle), first author's family name and the year on the declared basis, from Crossref."""
+    got = _cached_get("crossref_" + doi.replace("/", "_").replace(":", "_") + ".json", "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/:()"), live)
+    if got["status"] != 200:
+        return {"ok": False, "why": f"DOI {doi} did not resolve (HTTP {got['status']})"}
+    m = json.loads(got["body"])["message"]
+    title = " ".join((m.get("title") or [""])[0].split())
+    subtitle = " ".join((m.get("subtitle") or [""])[0].split()) if m.get("subtitle") else ""
+    first = (m.get("author") or [{}])[0]
+    parts = (m.get(basis) or {}).get("date-parts") or [[None]]
+    return {"ok": True, "title": title, "subtitle": subtitle, "first_author": first.get("family") or first.get("name") or "", "year": parts[0][0], "cached": got["cached"]}
+
+
+def check_identifier(ident: dict[str, Any], live: bool) -> tuple[bool, str]:
+    kind, value = ident["type"], ident["value"]
+    if kind == "arxiv":
+        got = resolve_arxiv(value, live)
+    elif kind == "doi":
+        got = resolve_doi(value, ident.get("year_basis", "issued"), live)
+    else:
+        return True, f"{kind} {value}: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+    if not got["ok"]:
+        return False, got["why"]
+    want_title = C.norm_title(ident["title"])
+    titles = {C.norm_title(got["title"])}
+    if got.get("subtitle"):
+        titles.add(C.norm_title(got["title"] + " " + got["subtitle"]))
+    problems = []
+    if want_title not in titles:
+        problems.append(f"title {got['title']!r} != {ident['title']!r}")
+    have_author = C.norm_name(got["first_author"])
+    want_author = C.norm_name(ident["first_author"])
+    if not (have_author == want_author or (kind == "arxiv" and (have_author.endswith(" " + want_author) or have_author == want_author))):
+        problems.append(f"first author {got['first_author']!r} != {ident['first_author']!r}")
+    if got["year"] != ident["year"]:
+        problems.append(f"year {got['year']} != {ident['year']}")
+    where = " (cached response)" if got.get("cached") else ""
+    if problems:
+        return False, f"{kind} {value}: " + "; ".join(problems) + where
+    return True, f"{kind} {value}: title, first author and year match{where}"
+
+
+def iter_excerpts(source: dict[str, Any]):
+    """Every (label, excerpt, page) a source carries: claims, effects (excerpt and table cells) and screen grades."""
+    for claim in source.get("claims", []):
+        yield f"claim {claim['id']}", claim["excerpt"], claim["page"]
+    for effect in source.get("effects", []):
+        yield f"effect {effect['id']}", effect["excerpt"], effect["page"]
+        if effect.get("table_cells"):
+            yield f"effect {effect['id']} table cells", effect["table_cells"], effect.get("table_page", effect["page"])
+    for grade, item in sorted((source.get("screen") or {}).items()):
+        if isinstance(item, dict) and item.get("excerpt"):
+            yield f"screen {grade}", item["excerpt"], item["page"]
+
+
+def verify(catalogue: dict[str, Any], live: bool) -> tuple[list[str], dict[str, Any]]:
+    lines: list[str] = []
+    results: dict[str, Any] = {"sources": {}, "unverified": []}
+    for source in catalogue["sources"]:
+        key, raw_key = source["key"], source["raw_key"]
+        res: dict[str, Any] = {"raw": None, "identifiers": [], "excerpts": {}}
+        meta_path = C.RAW / raw_key / "meta.json"
+        if not meta_path.exists():
+            res["raw"] = "FAIL: no fetch record"
+        else:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            src_path = C.REPO / meta["source"] if meta.get("origin") == "fetch" else None
+            if src_path is None:
+                res["raw"] = "FAIL: not a raw fetch (local copy)"
+            else:
+                digest = C.sha256_file(src_path)
+                ok = digest == meta["sha256"] == source["raw_sha256"]
+                regen = SCRATCH / raw_key / "text.txt"
+                regen.parent.mkdir(parents=True, exist_ok=True)
+                if src_path.suffix == ".pdf":
+                    C.pdf_to_text(src_path, regen)
+                else:
+                    regen.write_text(C.html_to_text(src_path.read_bytes()), encoding="utf-8")
+                same_text = C.sha256_file(regen) == C.sha256_file(C.RAW / raw_key / "text.txt")
+                res["raw"] = ("PASS" if ok and same_text else "FAIL") + f": sha256 {digest[:16]} (catalogue {source['raw_sha256'][:16]}), extraction reproduced: {same_text}"
+        lines.append(f"[{key}] R {res['raw']}")
+        for ident in source["identifiers"]:
+            ok, msg = check_identifier(ident, live)
+            res["identifiers"].append(("PASS: " if ok else "FAIL: ") + msg)
+            lines.append(f"[{key}] I {'PASS' if ok else 'FAIL'} {msg}")
+        pages = pages_of(raw_key) if (C.RAW / raw_key / "text.txt").exists() else []
+        for label, excerpt, page in iter_excerpts(source):
+            words = C.word_count(excerpt)
+            hits, mode = find_pages(pages, excerpt)
+            ok = words <= 50 and page in hits
+            why = f"{words} words; found on page(s) {hits or 'none'} ({mode}); stated page {page}"
+            res["excerpts"][label] = ("PASS: " if ok else "FAIL: ") + why
+            lines.append(f"[{key}] E {'PASS' if ok else 'FAIL'} {label}: {why}")
+            if not ok:
+                results["unverified"].append({"source": key, "item": label, "why": why})
+        id_fail = any(r.startswith("FAIL") for r in res["identifiers"])
+        if id_fail or not str(res["raw"]).startswith("PASS"):
+            results["unverified"].append({"source": key, "item": "source", "why": "identifier or raw-bytes check failed"})
+        results["sources"][key] = res
+    return lines, results
+
+
+def fill_pages(keys: list[str]) -> int:
+    """Draft helper: give every excerpt without a page the first page it occurs on; report the ones not found."""
+    missing = 0
+    (C.L1_TMP / "cat").mkdir(parents=True, exist_ok=True)
+    for draft in sorted((C.L1_TMP / "draft").glob("*.json")):
+        if keys and draft.stem not in keys:
+            continue
+        path = C.L1_TMP / "cat" / draft.name
+        source = json.loads(draft.read_text(encoding="utf-8"))
+        pages = pages_of(source["raw_key"])
+        items = list(source.get("claims", [])) + list(source.get("effects", [])) + [v for v in (source.get("screen") or {}).values() if isinstance(v, dict)]
+        for item in items:
+            for field, page_field in (("excerpt", "page"), ("table_cells", "table_page")):
+                if not item.get(field) or item.get(page_field):
+                    continue
+                hits, mode = find_pages(pages, item[field])
+                if hits:
+                    item[page_field] = hits[0]
+                    if len(hits) > 1 or mode != "plain":
+                        print(f"{path.stem}: {item.get('id', '?')} {field}: pages {hits} ({mode}); took {hits[0]}")
+                else:
+                    missing += 1
+                    print(f"{path.stem}: NOT FOUND {item.get('id', '?')} {field}: {item[field][:90]}")
+                if C.word_count(item[field]) > 50:
+                    print(f"{path.stem}: TOO LONG {item.get('id', '?')} {field}: {C.word_count(item[field])} words")
+        path.write_text(json.dumps(source, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 1 if missing else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    prereg = C.check_prereg()
+    parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("locate")
+    p.add_argument("key")
+    p.add_argument("text")
+    p = sub.add_parser("fillpages", help="set the page of every excerpt in the draft entries (tmp/reeval/l1/cat/*.json) that has none")
+    p.add_argument("keys", nargs="*")
+    p = sub.add_parser("run")
+    p.add_argument("--catalogue", default=str(C.OUT / "catalogue.json"))
+    p.add_argument("--live", action="store_true", help="re-query every identifier instead of using cached API responses")
+    args = parser.parse_args(argv)
+    if args.cmd == "locate":
+        hits, mode = find_pages(pages_of(args.key), args.text)
+        print(f"{args.key}: pages {hits} ({mode}); {C.word_count(args.text)} words")
+        return 0 if hits else 1
+    if args.cmd == "fillpages":
+        return fill_pages(args.keys)
+    catalogue = json.loads(Path(args.catalogue).read_text(encoding="utf-8"))
+    lines, results = verify(catalogue, args.live)
+    n_fail = sum(1 for line in lines if " FAIL" in line.split("]", 1)[1][:6])
+    header = [
+        "L1 citation verification (util/ad-hoc/2026-12-03_lmu_reeval_l1_verify_citations.py)",
+        f"UTC: {C.utc_now()}",
+        f"pre-registration: {prereg['path']} {prereg['version']} sha256 {prereg['sha256']}",
+        f"catalogue: {C.rel(Path(args.catalogue))} sha256 {C.sha256_file(Path(args.catalogue))}",
+        f"identifier responses: {'live' if args.live else 'cached where present (tmp/reeval/l1/verify_cache), live otherwise'}",
+        f"checks: {len(lines)}; FAIL: {n_fail}; UNVERIFIED items: {len(results['unverified'])}",
+        "",
+    ]
+    report = "\n".join(header + lines) + "\n"
+    C.OUT.mkdir(parents=True, exist_ok=True)
+    (C.OUT / "verify_report.txt").write_text(report, encoding="utf-8")
+    results.update({"prereg": prereg, "utc": C.utc_now(), "n_checks": len(lines), "n_fail": n_fail, "catalogue_sha256": C.sha256_file(Path(args.catalogue))})
+    C.write_json(C.OUT / "verify_results.json", results)
+    print("\n".join(header[:6]))
+    for line in lines:
+        if " FAIL" in line.split("]", 1)[1][:6]:
+            print(line)
+    return 1 if n_fail else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
