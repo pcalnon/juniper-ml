@@ -57,7 +57,7 @@ pre-registered decision rule maps the results to both; conflicting results are r
 "correcting it in process (N8's reference memory; the harness's `alignment: current` for O3) changes an A.6 or
 known-outcome result"; E3 presence "(T1.2's arms: a signal on the window-end day's return under `previous` against
 `current` alignment; ...)".
-Evidence: (a) the corrections act on the same cells and are not additive. Once a readout standardises a column, a
+Evidence: (a) the corrections act on the same cells and are not additive. Once a readout standardizes a column, a
 memory error is magnified by that column's level-to-spread ratio. probe_shares_ratio.out: in the archived AAPL
 2017-2024 look-back-64 NPZ, `total_shares` (feature 7) has a median level 5.07e9; the study's C.3 mechanism 3 gives its
 memory column a train std of 1.7e6 within a pre-split fold, a ratio near 3e3 -- and those share and market-cap columns
@@ -105,7 +105,7 @@ scale-free inputs)".
 Evidence: under `previous` the state read at step L-1 holds u[0..L-2] (lmu_varstep.py lines 161 and 232; study A.2), so
 a signal placed on the window-end day's return is invisible by construction and its power stays at the test's size,
 while `current` sees it: the arm always "detects under one and misses under another". A signal built from returns
-likewise favours scale-free inputs by construction. The arms calibrate a power cost; they are not evidence that the
+likewise favors scale-free inputs by construction. The arms calibrate a power cost; they are not evidence that the
 study's data hold signal there.
 Fix (Z-6): presence from real-data contrasts (the study's F.1/F.2 on volatility, T3.2's alignment contrast, T3.4's arms
 (iii) and (iv) of Z-7); T1.2's O3 and representation arms feed the share column.
@@ -114,7 +114,7 @@ Fix (Z-6): presence from real-data contrasts (the study's F.1/F.2 on volatility,
 Z-7  MAJOR  Part 10, T3.4: an own-ticker feature set cannot test E3's information set, and one outcome is credited to
 three explanations
 ----------------------------------------------------------------------------------------------------------------------
-Quoted: "a linear model and gradient-boosted trees on a standard engineered set (lagged returns 1 to 20, realised
+Quoted: "a linear model and gradient-boosted trees on a standard engineered set (lagged returns 1 to 20, realized
 high-low range, volume change, distance to the 52-week high, day of week)"; "if no learner beats the train mean, E5 and
 E4 gain and E2 and E3 lose; if one does, E2, E3 or E6 gains by its margin over the LMU".
 Evidence: E3 (Part 1.2) includes "the information set itself (only the ticker's own price, volume and filing columns:
@@ -171,9 +171,9 @@ AAPL)".
 Evidence: in raw coordinates a random direction over the raw carried rows' 240 columns is the market-cap and share
 columns' (probe_shares_ratio.out: market cap median 2.9e11, shares 5.1e9, prices near 64), and those columns carry
 juniper-data#562's x3.75 to x22.1 steps: the "known" signal becomes a step function at filing dates. Round 1's probe
-standardised the columns (fitted_power_probe.py line 4); the plan does not say so. T1.2's arms on the study's datasets
+standardized the columns (fitted_power_probe.py line 4); the plan does not say so. T1.2's arms on the study's datasets
 are gated by G1 only, so they run on columns LD may later exclude.
-Fix (Z-10, and Z-22's text): standardise over the whole series, draw only over columns LD has not found defective;
+Fix (Z-10, and Z-22's text): standardize over the whole series, draw only over columns LD has not found defective;
 T1.2's study-dataset arms run in Phase 2 on the study's columns as run (that floor reads the study's null) and again on
 LD's corrected columns after G2; its pooled arms run after G2.
 
@@ -232,7 +232,7 @@ at d 24, inside N2's 1e-12; np.poly's characteristic coefficients are within 1.0
 Fix (Z-14): "matches 1 exactly through Taylor moment d - 1 and not at moment d".
 
 ======================================================================================================================
-Z-15  MINOR  Part 5, N3: the longdouble reference is not realisable; mpmath is, at small cost
+Z-15  MINOR  Part 5, N3: the longdouble reference is not realizable; mpmath is, at small cost
 ----------------------------------------------------------------------------------------------------------------------
 Quoted: N3 "an extended-precision reference (`expm` of the augmented system in `np.longdouble` or `mpmath`;
 `scipy.linalg.expm` as a second leg, which loses relative accuracy at dt/theta = 10)".
@@ -252,7 +252,7 @@ Z-16  MINOR  Part 5, N4: the signal-relative error must be per column, and it is
 ----------------------------------------------------------------------------------------------------------------------
 Quoted: N4 "the normwise relative error of the state and its signal-relative error (cross-window std of the error over
 cross-window std of the state), each against N3's gates".
-Evidence: the readouts standardise each memory column (readouts.py lines 127-132, 274-276, 387-388), so the error that
+Evidence: the readouts standardize each memory column (readouts.py lines 127-132, 274-276, 387-388), so the error that
 matters is per column. probe_n4_columns.out: for wandering level inputs (a price near 150 and a market cap near 2.5e12
 on a weekday calendar, theta 91) the per-column maximum is within 1 to 3 times the normwise error (d 16: 4.3e-9 against
 9.5e-9; d 24: 1.4e-4 against 4.3e-4), so normwise is a fair proxy there. It is not for near-constant columns: the
@@ -273,8 +273,8 @@ head, float64; its drive and unit step differ and are measured in C3); then one 
 encoder, a hidden cell, backpropagation through time, a trainable theta)"; pass "each rung's change measures one
 omission; drive timing, unit steps against calendar gaps, and input scaling are held fixed or measured separately".
 Evidence: (a) the first step changes at least four things: the drive (equation (4) against u[k-1]), the step (unit
-steps against calendar gaps), the solver (a gradient-trained linear head against closed-form standardised ridge/GCV,
-readouts.py 262-279) and the scaling (K1 has no standardisation; a linear head trained by Adam on raw levels up to 2.5e12
+steps against calendar gaps), the solver (a gradient-trained linear head against closed-form standardized ridge/GCV,
+readouts.py 262-279) and the scaling (K1 has no standardization; a linear head trained by Adam on raw levels up to 2.5e12
 does not train without one, which is itself a further change). C3 measures the state difference, not the outcome, so
 "measured in C3" does not hold them fixed. (b) "Backpropagation through time" is not a separable component: a trained
 input encoder upstream of the memory already trains through its time steps (LMUFeedforward's convolution is the same
@@ -284,7 +284,7 @@ two), and none is a rung, so the top of the ladder is not the paper's LMU that E
 theta is not an omission: P9 says the paper trains neither Ā, B̄ nor theta. (e) Rungs do not commute; the order is
 unstated.
 Fix (Z-17, two edits): rungs (1) drive only (`alignment: current`), (2) step only, (3) solver only (Adam on the same
-standardisation), an identity check that K1-as-(3) reproduces (3), then (4) trained encoder, (5) hidden cell with
+standardization), an identity check that K1-as-(3) reproduces (3), then (4) trained encoder, (5) hidden cell with
 input_to_hidden, (6) hidden_to_memory, (7) memory_to_memory = the paper's LMU; BPTT is not a rung; trainable theta
 reported apart as an extension; the order fixed in the pre-registration.
 
@@ -327,7 +327,7 @@ configuration" is four LMU layers of 49 units, order 4, theta 4, a bias (include
 e_m and W_x, W_h, W_m; keras-lmu 0.9.0 switches `hidden_to_memory`, `memory_to_memory` and `input_to_hidden` off by
 default, so an unmapped K1 is a different network. (b) The authors' protocol: 128 sequences of 5,000 steps split 64/64,
 `validation_split` 0.5 of the 64 (32 train, 32 validation), batch 32, 500 epochs, Adam defaults, the best-validation
-checkpoint, data seed 0, model initialisation unseeded; NRMSE = nengolib nrmse over every flattened test step,
+checkpoint, data seed 0, model initialization unseeded; NRMSE = nengolib nrmse over every flattened test step,
 warm-up steps included. The model is many-to-one on windows, so unless both are scored on the same (sequence, step)
 targets the "paired" difference is not paired. (c) Under the model's `previous` drive its last input is x_{t-1}, so it
 forecasts 16 steps past its data against K1's 15: the K1-against-model difference then contains O3's cost (E1/E3), not
@@ -390,7 +390,7 @@ expanding folds, |r_{t+1}| target): HAR(full) minus HAR(no daily term) averages 
 out-of-sample R2, while HAR(full) minus HAR(lagged: every average from days up to t-1) averages +0.0034, +0.0045 and
 +0.0091 -- opposite signs. Compared with LMU(current) minus LMU(previous) in a difference of differences, the plan's
 contrast would misstate O3's cost and could flip its sign. The "basis's resolution" comparison has the same flaw.
-Fix (Z-23, two edits): HAR(lagged) as the `previous` analogue; O3's cost = HAR(full) - HAR(lagged) against LMU(current) -
+Fix (Z-23, two edits): HAR(lagged) as the `previous` analog; O3's cost = HAR(full) - HAR(lagged) against LMU(current) -
 LMU(previous); the basis's resolution = HAR(lagged) - LMU(previous).
 
 ======================================================================================================================
@@ -416,7 +416,7 @@ With 200 repetitions, "within Monte Carlo error of 0.025" accepts anything from 
 only gross over-rejection and cannot test the Newey-West machinery. A permutation across dates also removes the serial
 dependence (volatility clustering, persistent forecasts) whose under-correction the study's J.1 B1 was about.
 Fix (Z-25, two edits): a block-bootstrap negative control with a one-sided expectation ("at most"); a separate
-calibration of the NW machinery on each configuration's centred, block-bootstrapped loss differential, which must sit
+calibration of the NW machinery on each configuration's centered, block-bootstrapped loss differential, which must sit
 within Monte Carlo error of nominal.
 
 ======================================================================================================================
@@ -476,7 +476,7 @@ ATTACKED AND HELD (no finding)
 - The pin mechanism works: the editable finder for juniper_recurrence_model is appended to sys.meta_path, after the
   path finder, so a sys.path-first pinned copy wins, and the sha256 check backs it.
 - The oracle's dm_t grows as sqrt(T R2)/2 (analytic; matches s04_power.json's mean t, e.g. 0.41 at R2 0.0005 on AAPL).
-- The extended-precision reference is realisable (mpmath, Z-15), and every run is in process, so the order executes
+- The extended-precision reference is realizable (mpmath, Z-15), and every run is in process, so the order executes
   under the adjacent arc's no-stack hold (T1.4's TestClient included) once Z-21 is applied.
 
 RULE SLIPS: none known. No git command; no write outside tmp/reeval-design-r2/lane-Z/; nothing under /tmp or /var/tmp;

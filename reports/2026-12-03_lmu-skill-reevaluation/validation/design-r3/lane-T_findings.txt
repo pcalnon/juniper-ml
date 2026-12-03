@@ -158,16 +158,16 @@ single-stock R2 ..., or, where none exists, an economic SESOI from Q6 (... the i
 the Overtoad sets the threshold".
 Evidence: (a) The SESOI is defined as a value L1 produces (the largest screened effect) yet must sit in a file hashed
 before any L1 result is read -- impossible as a value, and as an unwritten "rule" it leaves the nearest-setting choice
-and the metric mapping to be made with L1's catalogue in hand: the forking path the Phase-1 file exists to close
+and the metric mapping to be made with L1's catalog in hand: the forking path the Phase-1 file exists to close
 (round 2's Z-8). (b) The fallback "economic SESOI from Q6" depends on a ruling whose default comes only after S, the
-last phase. (c) Taking the MAXIMUM screened effect maximises the SESOI: every "floor below the SESOI" condition (Part
+last phase. (c) Taking the MAXIMUM screened effect maximizes the SESOI: every "floor below the SESOI" condition (Part
 1.2's REFUTED rule, E4's refutation) becomes easiest to meet, and the largest of several noisy published estimates is
 the one most inflated by selection (the winner's curse RQ9 itself names) -- a bias toward REFUTED shares and against
 E4, i.e. toward E5, the direction of Part 12's confirmation-bias risk. (d) The increment formula is exact only at a
 zero unconditional Sharpe ratio: S*^2 - S^2 = R2 (1 + S^2)/(1 - R2) (Campbell and Thompson 2008).
 Fix (T-1a, T-1b): the Phase-1 file states the RULE (setting-distance order, each metric's mapping to daily
 single-stock R2, the statistic taken over the screened effects -- not their maximum), the value is computed by it from
-L1's catalogue and recorded before any T1.2 result is read; the economic fallback's amount is stated in that file, with
+L1's catalog and recorded before any T1.2 result is read; the economic fallback's amount is stated in that file, with
 Q6's later ruling reported beside it; the increment written exactly.
 
 T-2  MAJOR  Part 1.2: the REFUTED rule compares an equivalence margin with a population effect size the measured
@@ -216,7 +216,7 @@ stated power".
 Evidence (probe_t6_cochran.out; the study's one-ticker fold geometry, expanding train 189/442/695/948/1201, eval blocks
 of 253; y = b_t x + e, 2,000 repetitions): estimated on the NESTED expanding training windows -- the natural reading of
 "each fold's coefficient" when a fold is a fit -- Q's size is 0.004 (nominal 0.05) and its power against a drift of
-0.30 in the standardised coefficient is 0.111; on the disjoint eval blocks the size is 0.059 and the power 0.525.
+0.30 in the standardized coefficient is 0.111; on the disjoint eval blocks the size is 0.059 and the power 0.525.
 Cochran's Q assumes independent estimates; nested windows violate it. Even on eval blocks one ticker's five blocks give
 power near 0.5 at a drift far larger than any daily reversal coefficient, so "it does not, at a stated power" lets E7
 be refuted at whatever low power is stated -- the vacuous-refutation failure round 2's Z-1 removed from the shares,
@@ -299,22 +299,22 @@ Fix (T-8a, T-8b): (iii) and (iv) from days up to t - 1 (lags 2 to 21; market lag
 only against arm (i)'s with-last-day contrast; T3.2's alignment contrast counts for E3 only unless L0 grades O3 a
 DEFECT.
 
-T-9  MAJOR  Part 9, C5: rung (3)'s objective is unstated, so a regularisation change enters the ladder unlabelled
+T-9  MAJOR  Part 9, C5: rung (3)'s objective is unstated, so a regularization change enters the ladder unlabeled
 ----------------------------------------------------------------------------------------------------------------------
-Quoted: "(3) (2)'s memory block with its head trained by Adam on the same train-fold standardisation instead of the
+Quoted: "(3) (2)'s memory block with its head trained by Adam on the same train-fold standardization instead of the
 closed-form ridge (solver only); then K1 configured as (3) ..., which must match (3)'s predictions within a stated
 tolerance (an identity check, not a rung); then the paper's components one at a time: (4) ... (7)"; "rungs (1) to (3)
 are E3's and the solver's costs, (4) to (7) E2's".
-Evidence: "solver only" holds only if Adam minimises the same ridge objective to convergence (a convex problem, so (3)
+Evidence: "solver only" holds only if Adam minimizes the same ridge objective to convergence (a convex problem, so (3)
 equals (2) and K1-as-(3) can match it within a tolerance). The paper's rungs (4) to (7) are trained as the paper trains
 (fix-mackey-glass notebook, cell 7: Adam on MSE, no penalty, 500 epochs, the best-validation checkpoint), so somewhere
-between (3) and (4) the regime changes from ridge to unpenalised early-stopped training, and the plan names no rung for
-it: either (3) is "Adam on unpenalised MSE" (then it is not solver only, and two Adam runs on a non-converged
+between (3) and (4) the regime changes from ridge to unpenalized early-stopped training, and the plan names no rung for
+it: either (3) is "Adam on unpenalized MSE" (then it is not solver only, and two Adam runs on a non-converged
 objective cannot be "matched within a tolerance"), or the change lands in rung (4) and is credited to the trained
-encoder, E2. On C5's task (ii), a study development dataset, the regularisation decides cv_r2 (the study's I.1 and D:
-the only improvement on returns was variance removal, -0.0948 to -0.0036 at ridge 1e5), so the unlabelled change can
+encoder, E2. On C5's task (ii), a study development dataset, the regularization decides cv_r2 (the study's I.1 and D:
+the only improvement on returns was variance removal, -0.0948 to -0.0036 at ridge 1e5), so the unlabeled change can
 dominate rung (4) and decide E2's reading there.
-Fix (T-9a, T-9b): (3) the same ridge objective to a stated convergence tolerance; a labelled rung (3') for the paper's
+Fix (T-9a, T-9b): (3) the same ridge objective to a stated convergence tolerance; a labeled rung (3') for the paper's
 regime; K1 matched to (3'); rungs (4) to (7) under (3')'s regime.
 
 T-10  MAJOR  Part 10, T1.4: the precondition cannot be met as written
@@ -364,7 +364,7 @@ Fix (T-12a, T-12b).
 T-13  MINOR  Part 10, the Newey-West calibration: the block length decides whether the calibration means anything
 ----------------------------------------------------------------------------------------------------------------------
 Quoted: "the Newey-West machinery is calibrated separately on a mean-zero, dependence-preserving series (each
-configuration's centred, block-bootstrapped loss differential), whose rejection rate must lie within Monte Carlo error
+configuration's centered, block-bootstrapped loss differential), whose rejection rate must lie within Monte Carlo error
 of nominal".
 Evidence: a stationary block bootstrap keeps dependence only up to about its mean block length; with blocks shorter
 than the loss differential's dependence (an h-day overlapping target makes it (h - 1)-dependent: T3.5, 0.018 against
@@ -402,7 +402,7 @@ ATTACKED AND HELD (no finding)
   split for k = 2); structural zeros (data correction on scale-free inputs that omit the defective columns) dilute a
   main effect but the joint shares carry the rest. Cost is in process. Its stated mechanism (magnification by a
   column's level-to-spread ratio) is qualitatively right, quantitatively overstated (T-6, T-17).
-- T3.2's HAR(lagged) contrast: HAR(lagged) is HAR shifted one day, the exact `previous` analogue; the difference of
+- T3.2's HAR(lagged) contrast: HAR(lagged) is HAR shifted one day, the exact `previous` analog; the difference of
   differences then compares the value of day t to each model. Round 2's opposite-sign probe reproduced from its output.
 - The block-bootstrap negative control: resampling the target alone keeps its own dependence and breaks its link to
   the inputs (which hold the original returns), a valid null; "at most the size" is right for fitted models (round 1:
@@ -412,7 +412,7 @@ ATTACKED AND HELD (no finding)
 - The pooled design's two arms: the probe's idiosyncratic/common contrast and the per-date summation match the harness;
   correlations re-derived (0.442, 0.603). (An in-span "idiosyncratic" signal drawn from each ticker's own memory columns
   is partly common, since those columns co-move; the i.i.d. arm is the clean one.)
-- T1.2's standardised in-span direction: standardising over the whole series defines the data-generating process only,
+- T1.2's standardized in-span direction: standardizing over the whole series defines the data-generating process only,
   no leakage into the fitted readout; raw coordinates do put the direction on the market-cap columns.
 - T2.1's K1 mapping and protocol: every element checked against the fix branch's notebook (read as JSON, not run) and
   keras-lmu's defaults; the identity fingerprint is printed as "Baseline 162.400" on the notebook's full test set (the

@@ -46,10 +46,10 @@ STATEMENT TABLE: 152 statements -- CONFIRMED 121, WRONG 29, UNVERIFIABLE 2
   35 | 3.1       | CONFIRMED    | ZOH and eigendecomposition in its 3.2, 3.3 || MDD 3.2, 3.3
   36 | 3.1       | WRONG        | its 3.4 settles what is learned and what is fixed || MDD 3.4; WS4 plan 2 || 3.4: read-in 'Trained (linear projection)'; superseded 2026-06-15 by D-WS4-1; DD-1
   37 | 3.1       | WRONG        | the table is the design record L0 cites (complete) || notes/; model.py lines 8-14 || omits JUNIPER_2026-06-15_...WS4-MODEL-BUILD-PLAN.md (D-WS4-1..3), which model.py cites; DD-1
-  38 | 3.1       | CONFIRMED    | RECURSE-DELTA-T: per-step gap is the discretisation step (Approach C) || DELTA-T 8
+  38 | 3.1       | CONFIRMED    | RECURSE-DELTA-T: per-step gap is the discretization step (Approach C) || DELTA-T 8
   39 | 3.1       | CONFIRMED    | acceptance bands ratified 2026-06-18 (OQ-14) || EVAL-DESIGN 6
   40 | 3.1       | WRONG        | 'the delta-t-proof evaluation on synthetic tracks' || EVAL-DESIGN 2, 3 || the tracks are execution paths (C2 library, I2 app); datasets include equities_seq; DD-31 (NIT)
-  41 | 3.1       | CONFIRMED    | FINDINGS 3.2: the -50 catastrophe was an unregularised readout || EVAL-FINDINGS 3.2 || 'dominantly an unregularized-readout artifact'
+  41 | 3.1       | CONFIRMED    | FINDINGS 3.2: the -50 catastrophe was an unregularized readout || EVAL-FINDINGS 3.2 || 'dominantly an unregularized-readout artifact'
   42 | 3.1       | CONFIRMED    | FINDINGS 3.3, 3.4: the nonlinear-readout capacity instrument || EVAL-FINDINGS 3.3, 3.4
   43 | 3.1       | CONFIRMED    | DP3: linear/RFF/MLP readouts; exact kernel ridge rejected || DP3 line 174
   44 | 3.1       | WRONG        | FULL-AUDIT: code quality, tests, docs; not an audit against the paper || FULL-AUDIT 1, 2, 6 || scope includes model-core source; its 6 records the LMU math re-derived and rollout parity ~1e-13; DD-11
@@ -120,7 +120,7 @@ STATEMENT TABLE: 152 statements -- CONFIRMED 121, WRONG 29, UNVERIFIABLE 2
  109 | 5 P7      | CONFIRMED    | eq. (6): the hidden state || paper 133
  110 | 5 P8      | CONFIRMED    | eq. (7): the encoders || paper 147
  111 | 5 P9      | CONFIRMED    | A-bar, B-bar, theta not trained in the experiments || paper 150-151, 168-169
- 112 | 5 P10     | CONFIRMED    | initialisation in section 3 || paper 165-173
+ 112 | 5 P10     | CONFIRMED    | initialization in section 3 || paper 165-173
  113 | 5 P11     | CONFIRMED    | training by backpropagation through time || paper abstract, 3 || Keras, Adam
  114 | 5 P12     | CONFIRMED    | d and theta per task in 3.1-3.3 || paper 207, 212, 267-271, 331
  115 | 5 P13     | CONFIRMED    | section 4: linear-nonlinear, d vs n, perturbation || paper 354-398 || omits Scalability: DD-33 (NIT)
@@ -221,7 +221,7 @@ DD-4  MAJOR  The study's d range is wrong, and the numerical cliff lies inside t
       d 32: cond(V) 8.5e14  max|dAbar| ~2e-2    window-end memory error 3.6% to 5.4% relative
       d 64: cond(V) 9.9e15  max|dAbar| ~0.2     window-end memory error 19% to 36% relative
   (one random 64-step input per cell; L0 must reproduce it on the study's own inputs). So the default d 16 already exceeds
-  N3's 1e-10 bar by 12x, and the study's d 24 and d 32 rows ran on a discretisation that, on this probe's input, is off by
+  N3's 1e-10 bar by 12x, and the study's d 24 and d 32 rows ran on a discretization that, on this probe's input, is off by
   about 1e-4 and by several percent of the memory's scale. The docstring's
   "Practical range ~4..64" and MDD 3.6's "Keep d <~ 64" are not supported numerically. This bears on E1, on the study's d
   trends (C.2, E.2 and F.2's d 32 point), and on R1's threshold (const_guard at ~1e-8 of a feature's scale), which Part 4.3
@@ -281,7 +281,7 @@ DD-14 MINOR  L0's sources omit the app's _readout.py (build_lmu_regressor at lin
   the study's harness calls (A.3). The app files are pinned by nothing in 4.3; they come from the 0.8.1 wheel (B.6).
 
 DD-15 MINOR  The annotated paper's annotations are 141 freehand /Ink strokes on 9 of 10 pages (65 on page 3, the
-  layer-design and initialisation page), with no /Contents text (pypdf). "Its annotations are read" needs a method: render
+  layer-design and initialization page), with no /Contents text (pypdf). "Its annotations are read" needs a method: render
   each annotated page to an image and read the handwriting; keep the renders.
 
 DD-16 MINOR  Part 10's "follow the data contract (six keys, float32)": the six keys are the flat contract; every LMU dataset

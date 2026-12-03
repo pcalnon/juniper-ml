@@ -93,7 +93,7 @@ dataset difference between the two quoted numbers.
 
 `util/ad-hoc/2026-08-13_spiral_service_vs_cli_compare.py` reimplemented cascor's
 `SpiralProblem._make_coords` / `generate_n_spiral_dataset` legacy family — and its own header
-annotates those sources *"both deprecated in favour of the service"*. It concluded:
+annotates those sources *"both deprecated in favor of the service"*. It concluded:
 
 > **1.** Different generators, not one problem measured twice. […] the CLI uses the legacy
 > family (sqrt radii, r = theta, UNIFORM noise).

@@ -559,32 +559,32 @@ but it is why no ratio is quoted to more than three significant figures.
 ## 7. Reproduction
 
 ```bash
-# 0. invariants, BEFORE the GPU-hours — materialises every cell through run_suite's own code and
+# 0. invariants, BEFORE the GPU-hours — materializes every cell through run_suite's own code and
 #    asserts the seed derivation, the max_epochs/output_epochs pairing, that no unmapped key moves
 #    one arm only, and that max_iterations clears the cap.
 python util/ad-hoc/2026-08-16_h2h_preflight.py
 
 # 1. the SERVICE arm (per cap). JUNIPER_EXP_PROJECT_DIR is load-bearing from a worktree: without
-#    it base_config resolves under .claude/worktrees/juniper-cascor/... and no cell materialises.
+#    it base_config resolves under .claude/worktrees/juniper-cascor/... and no cell materializes.
 export JUNIPER_EXP_PROJECT_DIR=/home/pcalnon/Development/python/Juniper JUNIPER_EXP_HEALTH_TIMEOUT=180
 python util/experiments/run_suite.py --suite util/experiments/suites/p4/e-j-h2h-wide-cap64.yaml
 python util/ad-hoc/2026-08-10_ea_aggregate_clean.py --suite e-j-h2h-wide-cap64 --expect 3
 
 # 2. the DIRECT-CLI arm over the SAME generated cells, from a dedicated cascor checkout at the
 #    same SHA. One stack for the whole suite: the dataset listing it prints before teardown is the
-#    equalisation evidence.
+#    equalization evidence.
 util/ad-hoc/2026-08-16_h2h_cli_campaign.bash \
     <SUITE_DIR> <CLI_ROOT> \
     /home/pcalnon/Development/python/Juniper/worktrees/juniper-cascor--exp--h2h-wide--20260816-0755--3909d275/src
 
-# 3. the INIT CONTROL -- the only cell where both arms share a network initialisation
+# 3. the INIT CONTROL -- the only cell where both arms share a network initialization
 util/ad-hoc/2026-08-16_h2h_init_control.bash <CLI_ROOT> <CASCOR_SRC>
 
-# 4. both arms into one table, with the equalisation checks re-run as assertions
+# 4. both arms into one table, with the equalization checks re-run as assertions
 python util/ad-hoc/2026-08-16_h2h_collect.py --suite-dir <CAP64_SUITE_DIR> --suite-dir <CAP128_SUITE_DIR> \
                                              --suite-dir <INIT42_SUITE_DIR> --cli-root <CLI_ROOT>
 
-# 5. localise any wall-clock difference to a phase before attributing it to anything
+# 5. localize any wall-clock difference to a phase before attributing it to anything
 python util/ad-hoc/2026-08-16_h2h_phase_split.py <SERVICE_RUN_DIR>/logs <CLI_ARM_DIR>/logs
 ```
 
