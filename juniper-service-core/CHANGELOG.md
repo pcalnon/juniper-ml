@@ -514,14 +514,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Result for unknown task`. `pending_tasks_count()` counts the current round's tasks, completed ones
   included, and its docstring now says so; so do the pending-tasks gauge's HELP text, `workers/metrics.py`'s
   module docstring and `WorkerRegistryCollector`'s, which said "in-flight".
-  - **Unchanged.** `cancel_round()` still drops the round without releasing the workers that held its
-    tasks; juniper-cascor's copy releases them (also its 0.8.0). The duplicate check, the ownership
-    checks and their order are as before, with the round check between the task lookup and ownership,
-    where juniper-cascor has it.
-  - **Not ported.** juniper-cascor's `get_next_assignment` refuses a busy worker (its 0.6.0); this one still
-    ignores `assign_task`'s `False`. A worker released at a round boundary while still computing can therefore be
-    handed two tasks of the new round: one on its next heartbeat, and one by the dispatch that follows its late,
-    refused result.
+  - **Unchanged.** The duplicate check, the ownership checks and their order are as before, with the round
+    check between the task lookup and ownership, where juniper-cascor has it.
+  - **Ported afterwards, by ruling 53** (its entry below): juniper-cascor's `cancel_round()` release of the
+    workers that held its tasks (also its 0.8.0), and its `get_next_assignment` refusal of a busy worker (its
+    0.6.0). Without the refusal, a worker released at a round boundary while still computing was handed two
+    tasks of the new round: one on its next heartbeat, and one by the dispatch that follows its late, refused
+    result.
   - **Tests**: `tests/test_coordinator_round_boundary.py` (10 tests). Five follow juniper-cascor's own
     (the prior-round clear, the release, idle workers left alone, the stale-result refusal and the
     lingering-task defense), four are the routes of juniper-ml's
@@ -540,6 +539,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with its code and reason among them (read in uvicorn 0.49.0 and 0.46.0). The third of the docstring's
   "Three reasons this stays as it is" is now the posture's cost, stated with that condition, not a
   reason for it. No code changed.
+
+- **A busy worker is refused a second task, and `cancel_round()` releases the workers that held its tasks**
+  (ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`,
+  2026-11-30: "Let's port cascor's cancel_round release together with its busy-worker refusal since the two only
+  make sense together"; ruling 50's code lens had measured both). Two juniper-cascor fixes, ported together.
+  Every release that ships the coordinator lacks both, 0.2.0 through 0.7.2.
+  - **The busy-worker refusal** (juniper-cascor 0.6.0). `get_next_assignment` marked the task assigned and
+    then called `WorkerRegistry.assign_task`, ignoring its `False`, so a worker the registry had busy with one
+    task could be handed a second, which the registry never tracked. It now asks the registry first. On a
+    refusal the task goes back to the head of the queue untouched, nothing is built for it, and the call
+    returns `None`.
+  - **The `cancel_round()` release** (juniper-cascor 0.8.0). `cancel_round()`, and `shutdown()`, which calls
+    it, dropped the round's tasks but left each worker that held an unfinished one busy in the registry, for a
+    task nothing tracked. It now names those workers before the drop and releases them after, with
+    `complete_task(..., success=False)` (the task was abandoned, not completed), as a new round's
+    `submit_tasks` does since ruling 50.
+  - **Why together.** The refusal alone leaves a worker that `cancel_round()` left busy without work: its
+    registry slot still holds a task nothing tracks, so each dispatch refuses it (measured through the
+    `/ws/workers` handler: no task of the next round after its late result and two more heartbeats). The
+    release alone lets a worker released while it still computes the dropped task be handed two tasks of the
+    next round, one on its heartbeat and one by the dispatch after its late, refused result, of which the
+    registry tracks one (measured: two `task_assign` frames, after a round boundary and after a
+    `cancel_round()`). With both, it is handed one task of the next round in each.
+  - **Unchanged.** `websocket/worker_stream.py`: the heartbeat's idle guard stays, and the dispatch after a
+    result now gets `None` for a worker the registry has busy; juniper-cascor's stream has the same two
+    dispatch points. A worker released while it still computes can still be handed one task of the next round
+    before it finishes the dropped one, as under juniper-cascor. A result the stream refuses before it reaches
+    the coordinator, for naming more than `_MAX_ATTACHMENTS` attachments or for attachments adding up to more
+    than `_MAX_TOTAL_BINARY_SIZE` bytes, does not free the worker, so that dispatch now sends it nothing: the
+    worker and its task wait for the reassignment sweep (`task_reassignment_timeout`, 120 s by default), where
+    before it was handed a second task. So does a result `submit_result` cannot match to the task the worker holds
+    (one with no `task_id`, for instance: `Result for unknown task`). juniper-cascor's manifest-size refusal behaves
+    the same; it has no aggregate-size check.
+  - **Tests**: `tests/test_coordinator_busy_refusal_and_cancel_release.py` (9 tests). Four follow
+    juniper-cascor's own (the busy refusal, an unknown worker refused without consuming a task, a worker
+    that finished its task taking the next, and `cancel_round()` freeing its worker), two pin the release
+    further (every holder released, counted in `tasks_failed`; idle workers and finished tasks left alone),
+    one pins the refusal's other half (a worker that leaves between the registry check and the assignment is
+    refused, and its task goes back to the head of the queue), and two drive the real `/ws/workers` handler on
+    a scripted socket through a round boundary and through a `cancel_round()`. Against the previous
+    `coordinator.py` 6 of them fail; the other 3 are controls: an unknown worker, a worker that finished its
+    task, and idle workers and finished tasks at a cancel. With the refusal alone 3 fail, and with the release
+    alone 4; the `cancel_round()` scenario fails under each.
+    `tests/test_worker_stream_edges.py`'s docstring no longer says that without the idle guard a mid-task
+    heartbeat is handed a second task: the refusal now prevents that too.
 
 - **`AnomalyDetector` refuses a `duplicate_window` of 1 or 2** (ruling 52 in section 8 of
   `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Refuse window 1 or 2"). The
