@@ -47,7 +47,7 @@ Also already fixed, and load-bearing here:
 - **juniper-cascor#517** — the direct CLI hung after training under an interactive matplotlib
   backend (`--no-plots` + a backend guard). Before it, **no completed direct-CLI run existed**.
 - **juniper-cascor#522** — the direct CLI ignored the configured output-epoch budget (finding
-  L-1). **A pre-#522 checkout is not budget-equalised.**
+  L-1). **A pre-#522 checkout is not budget-equalized.**
 - **juniper-cascor#514** — made the *configured* `candidate_patience` /
   `candidate_convergence_threshold` actually reach the candidate pool for the first time. For
   `spiral-baseline.yaml` the effect is candidate patience 50 → 100, because that file sets
@@ -60,8 +60,8 @@ Also already fixed, and load-bearing here:
 > configs set only `patience: 50` and never set `candidate_patience`, which fell through to the
 > module default **50** on both paths.
 > **Leave `candidate_patience` unset** so both arms take the same module default — the
-> omit-what-the-CLI-cannot-map rule in §3. Setting it in the shared config would be honoured by the
-> service arm and ignored by the CLI arm, de-equalising the very knob #514 is about. If a
+> omit-what-the-CLI-cannot-map rule in §3. Setting it in the shared config would be honored by the
+> service arm and ignored by the CLI arm, de-equalizing the very knob #514 is about. If a
 > non-default candidate patience is genuinely wanted, this comparison is **not available** until
 > `_W11_TRAINING_KEY_MAP` carries the key — say so rather than running it.
 
@@ -105,7 +105,7 @@ anchor that lets both campaigns be read on one axis.
 The smoke head-to-head ran at a **2-unit cap**, where the hard arm is floored near chance by
 design. 64 and 128 are where the curve is steep and then decelerating into its ceiling — the only
 region where a *small* path gap could still hide. The smoke note's §6 says so: "it does not bound
-a small one, and it says nothing about behaviour at the 64–128-unit budgets where E-I found the
+a small one, and it says nothing about behavior at the 64–128-unit budgets where E-I found the
 interesting capacity curve."
 
 ### 2.2 The three methodology fixes — the substance
@@ -126,7 +126,7 @@ one.
 `JUNIPER_CASCOR_LOG_DIR=$RUN_DIR/logs`, so the service arm's cascor writes a **per-run** log
 rather than the checkout-shared one. That depends on juniper-cascor#523, which **merged on 2026-08-15** and is on cascor `origin/main`
 (`3909d27`) — but was **not** in the local checkout at `3857d1e`, where the export is silently
-ignored and the log falls back to `<checkout>/logs/juniper_cascor.log`. So the behaviour turns on
+ignored and the log falls back to `<checkout>/logs/juniper_cascor.log`. So the behavior turns on
 which cascor you pin, and simply pulling changes it. **Check, do not assume.** With #523 the
 service arm gets a per-run log (which also removes the §4 shared-checkout rotation hazard for that
 arm); without it, both arms share the checkout log and the §4 trap applies to both. The CLI arm is
@@ -173,7 +173,7 @@ resolution the design achieves. Do not claim a gap smaller than it.
 > (`cascade_correlation.py:667`), which resolves to `_PROJECT_RANDOM_SEED = 42`, and **nothing the
 > driver sends can reach it** — `TrainingParams` has no seed field, the start body is only
 > `{start_fresh, epochs?, params}`, and `create_simple_config` receives no seed. With
-> `start_fresh: true`, every service replicate re-seeds to the same 42 and initialises an identical
+> `start_fresh: true`, every service replicate re-seeds to the same 42 and initializes an identical
 > network.
 > **Consequence:** the service spread bounds *data-draw* variance; the CLI spread bounds
 > *data-draw + init* variance. Report the two spreads **separately**, record this asymmetry as a
@@ -203,13 +203,13 @@ hours and answer nothing. Do **not** run it.
 
 **Pool is 8, not 4.** Copy the smoke configs' *structure*, but not their `candidate_pool_size: 4`.
 E-A settled that pool raises candidate correlation but not accuracy, so sweeping pool would
-re-measure a closed question, and 8 is what the interesting region was characterised at.
+re-measure a closed question, and 8 is what the interesting region was characterized at.
 
 **Caps are 64 and 128.**
 
 **Design:** 2 caps × 2 paths × 3 seeds = **12 runs**.
 
-> **You cannot both equalise the paths and land on E-I's curve. Choose equalisation.**
+> **You cannot both equalize the paths and land on E-I's curve. Choose equalization.**
 > E-I's cells inherited `spiral-baseline.yaml`, whose budgets are far larger than the smoke pair's:
 > `max_epochs` 2000 vs 100, `candidate_epochs` 500 vs 50, `patience` 200 vs 50, plus
 > `candidate_patience: 100`. E-I's matrix overrode only `max_hidden_units`, `candidate_pool_size`,
@@ -218,7 +218,7 @@ re-measure a closed question, and 8 is what the interesting region was character
 > `candidate_patience: 100`, which the CLI **cannot receive** (§1), so the two arms would differ on
 > a candidate knob and the head-to-head would be invalid.
 > **This campaign's purpose is the path comparison, not extending the capacity curve.** So
-> equalise: leave `candidate_patience` unset and set the remaining budget knobs explicitly and
+> equalize: leave `candidate_patience` unset and set the remaining budget knobs explicitly and
 > identically for both arms. Two consequences to state plainly in the write-up:
 > **(1)** the absolute accuracies will **not** sit on §2.1's curve — that curve is a *targeting*
 > rationale (it identified 64–128 as the interesting region), not a comparison baseline; and
@@ -257,20 +257,20 @@ holds `suite_dir` / `aggregate`. Do not confuse them.
 > `fp13_verify_fix.bash` takes a single config path with nothing connecting it to the suite, so
 > you must hand the **CLI** arm that same generated cell file — not the hand-written base. Feeding
 > it the base would silently give every CLI replicate one seed while the service arm varied, which
-> is exactly the comparison this campaign exists to avoid. The §4 equalisation check catches it
+> is exactly the comparison this campaign exists to avoid. The §4 equalization check catches it
 > after the fact; catching it beforehand is cheaper.
 
 | key                                                               | file       | why                                                                                                                                                                                                      |
 |-------------------------------------------------------------------|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `dataset.params.n_rotations` = 3.0, set **explicitly**            | run config | the only dataset knob that differs between paths by default (CLI `_SPIRAL_PROBLEM_NUM_ROTATIONS = 1` vs service baseline 3.0). Leaving it implicit is what invalidated the historical numbers.           |
 | `algorithm` / `radius` **omitted**                                | run config | the CLI's `_W11_DATASET_KEY_MAP` carries neither, so it *cannot* send them. Omitting makes equality **structural** rather than an assumption about juniper-data's defaults.                              |
-| `training.params.candidate_pool_size` = **8**                     | run config | the value the interesting region was characterised at, and E-A settled that sweeping pool re-measures a closed question (§2.3). The smoke pair used 4.                                                   |
+| `training.params.candidate_pool_size` = **8**                     | run config | the value the interesting region was characterized at, and E-A settled that sweeping pool re-measures a closed question (§2.3). The smoke pair used 4.                                                   |
 |                                                                   |            | Note this alone does **not** make results E-I-comparable — see the §2.3 callout.                                                                                                                         |
 | `training.params.max_hidden_units` = 64 / 128                     | run config | the axis under test.                                                                                                                                                                                     |
 | `training.params.max_iterations` ≥ largest cap (**128**)          | run config | growth adds one unit per iteration, so a lower value stops growth before the cap binds — the R-3 defect in a new costume. See the two caveats after this table.                                          |
 | `candidate_patience` **unset**                                    | run config | see the §1 callout — the CLI cannot receive it. This is why you must not inherit `spiral-baseline.yaml`, which sets it to 100 (§2.3).                                                                    |
 | `max_epochs`, `candidate_epochs`, `patience` — set **explicitly** | run config | the smoke pair carries 100 / 50 / 50; `spiral-baseline` (what E-I inherited) carries 2000 / 500 / 200. Whichever you pick, pick it **deliberately and identically for both arms**, and record it         |
-|                                                                   |            | — leaving them at the smoke values silently makes every per-pass budget 4–20× smaller than the runs behind §2.1's numbers. All three are in the CLI's `_W11_TRAINING_KEY_MAP`, so both arms honour them. |
+|                                                                   |            | — leaving them at the smoke values silently makes every per-pass budget 4–20× smaller than the runs behind §2.1's numbers. All three are in the CLI's `_W11_TRAINING_KEY_MAP`, so both arms honor them. |
 | `outputs.max_wall_seconds` **explicit**                           | run config | the driver's Q-2 budget is what actually ends a run. Unset silently inherits `spiral-baseline`'s 3600 s — the E-I budget trap. E-I used **14400**.                                                       |
 | `outputs.plots: []`                                               | run config | the CLI renders no plot files, so service-side plotting would add client work to one side of a wall-clock comparison.                                                                                    |
 | `suite.seed_policy`                                               | suite      | `per_cell` recommended; see §2.2b. `fixed` + copying E-I gives identical replicates.                                                                                                                     |
@@ -282,9 +282,9 @@ holds `suite_dir` / `aggregate`. Do not confuse them.
 1. **`max_iterations` is CLI-unmappable too — but unlike `candidate_patience`, setting it is
    correct here.** It is absent from `_W11_TRAINING_KEY_MAP`
    (`juniper-cascor/src/main.py:238-249`), so it binds only the **service** arm; the CLI's growth
-   is bounded by `max_hidden_units` alone. That is *equalising*, not de-equalising: it makes the
+   is bounded by `max_hidden_units` alone. That is *equalizing*, not de-equalizing: it makes the
    service stop growing at the same place the CLI already does. `candidate_patience` is the
-   opposite case — setting it would change candidate behaviour on one arm only. The test is
+   opposite case — setting it would change candidate behavior on one arm only. The test is
    whether the key makes the two paths behave the *same* or *differently*. Confirm it worked by
    checking `units == max_hidden_units` on both arms.
 2. **Do not cite `derive_epochs_cap` as the reason the cap binds.** It computes
@@ -318,7 +318,7 @@ Precedent for a wide-budget suite, including its budget reasoning:
 
 - **`JUNIPER_EXP_PROJECT_DIR=/home/pcalnon/Development/python/Juniper` is load-bearing** when
   running suites from a worktree. Without it `base_config` resolves to a non-existent
-  `.claude/worktrees/juniper-cascor/…` and **every cell fails to materialise**.
+  `.claude/worktrees/juniper-cascor/…` and **every cell fails to materialize**.
 - Use the **JuniperCascor1** python (matplotlib present) and `JUNIPER_EXP_HEALTH_TIMEOUT=180` (the
   stack default is 90, too short for a cold start). Only `JuniperCascor1` and
   `JuniperCascor-DEPRECATED` exist; any instruction naming a plain `JuniperCascor` is stale.
@@ -335,7 +335,7 @@ Precedent for a wide-budget suite, including its budget reasoning:
 - **Reading cap-bound cells**: a cap-bound cell reports `early_stopped`, the same reason as
   patience-exhausted and accuracy-target cells. **The units column disambiguates** —
   `units == max_hidden_units` means the cap bound.
-- **Verify equalisation rather than asserting it.** juniper-data dataset IDs are content-addressed,
+- **Verify equalization rather than asserting it.** juniper-data dataset IDs are content-addressed,
   so what must hold is that **the two paths of a given replicate resolve to the same id**. That is
   the check that matters. The *total* is **one id per distinct derived seed**. With the
   recommended structure — **two** 3-cell suites, one per cap — `cell["index"]` restarts at 0 for
@@ -367,7 +367,7 @@ of the three 30-slot ranges plus its lockdirs, which starves the next campaign.
 
 One evidence note,
 `notes/JUNIPER_<YYYY-MM-DD>_JUNIPER-ECOSYSTEM_CLI-EXPERIMENTATION-WIDE-BUDGET-HEAD-TO-HEAD-EVIDENCE.md`,
-modelled on the smoke note's structure — design, equalisation *proven*, results, what it settles,
+modeled on the smoke note's structure — design, equalization *proven*, results, what it settles,
 **honest limits**, reproduction, disposition. Plus the run-config and suite YAMLs under `util/`.
 
 **Attest teardown in the note**, as the smoke run did: 0 listeners across 8110-8139 / 8230-8259 /

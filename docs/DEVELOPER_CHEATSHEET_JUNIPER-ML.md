@@ -970,6 +970,8 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Driver exit `2` csv_import `422` | Source over 128 MiB without opt-in, or cascor tried to stage csv_import. [CSV Import Byte Cap](REFERENCE.md#csv-import-byte-cap). |
 | csv_import `FileNotFoundError` on `--up` | `JUNIPER_DATA_IMPORT_DIR` default is `/data/imports`. Export a real on-host directory; `file_path` is relative to it. |
 | Experiment `pidfile path refused` | Pid-reuse refuse → kill-by-port on the recorded port only; WARNING means inspect `ss` before reuse (open #923). |
+| Experiment `… is NOT this run's` | Another run or process holds the port (a launcher with another lock root, or one from before the juniper-ml#2752 fix); teardown kills only processes whose cwd or run-scoped launch variables name this `RUN_DIR`. If this run's `--up` failed on it, the run's own server may still be running with no socket, and teardown cannot see it: look for processes whose cwd or launch variables name the `RUN_DIR` (juniper-ml#2763). |
+| Experiment `--down` exits 1, `NOT stopped` | A pidfile's process outlived teardown (its kill was refused, or it survived SIGKILL); the pidfile is kept and `teardown.json` lists it under `not_stopped`. |
 | In-use probe reports every tree `IN USE` | That was the first-run failure mode — the probe's own argv. WEAK cmdline must not set the exit code; only cwd/open-fd is STRONG. |
 | In-use probe `CAUTION` / `review` | A process names the path in argv but is not sitting in the tree. Glance; do not treat as `REFUSE`. |
 | In-use probe exit 2 | No worktree arguments — it printed usage. The cwd-only liveness probe exits 0 on the same misuse. |

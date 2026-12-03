@@ -85,7 +85,7 @@ juniper-ml's floors + 0.8.0; the documentation that records the released version
 | juniper-recurrence | #158 | **juniper-recurrence-model 0.3.0** bump |
 | juniper-recurrence | #161 | **juniper-recurrence-client 0.3.0** bump + sub-package `AGENTS.md` header |
 | juniper-ml | #1829 | straggler S-2 (`crossval/splits.py` docstring) + two release-train helpers |
-| juniper-ml | #1847 | the six notes-archive files in one exempt PR (auto-merge armed); #1838–#1842 and #1844 closed in its favour |
+| juniper-ml | #1847 | the six notes-archive files in one exempt PR (auto-merge armed); #1838–#1842 and #1844 closed in its favor |
 
 Also merged (07:41Z, after the table was first written): juniper-recurrence#159 — app
 `juniper-recurrence-model` ceilings `<0.4.0` (dependencies, `[torch]`, `[bench-torch]`); it went BEHIND
@@ -205,7 +205,7 @@ wheel is stale. `detect` will offer it as a patch. Also UNRELEASED per `detect` 
   canopy `__init__.py` fallbacks; canopy `resolve_app_version()` and `juniper_canopy/__init__.py`;
   recurrence-client's sub-package `AGENTS.md`. `2026-09-08_bump_version_carriers.py` prepares them with
   an exact-count guard.
-- **The ceremony gate reads the newest COMPLETED main run**; a concurrency-cancelled run halts it. Wait
+- **The ceremony gate reads the newest COMPLETED main run**; a concurrency-canceled run halts it. Wait
   for the merge commit's own run. juniper-data's `ci.yml` never runs on push to main (gate passes on a
   weeks-old success).
 - **The ceremony monitor died on a transient API timeout AFTER cutting juniper-data's Release** (exit 2).
@@ -393,7 +393,7 @@ and a dropped item read identically in a summary, so each was re-derived from so
 - juniper-data#422, **merged 2026-09-23 06:22Z as `ce436819`**, closing #411. It conforms the stores:
   - three partitions, no `*_full`, `VERSION 3.0.0`;
   - ids via `generate_dataset_id`, with the marker `"unshuffled"` in place of a null seed;
-  - train-only normalisation (decision 7), found by grounding the spec (its F-2);
+  - train-only normalization (decision 7), found by grounding the spec (its F-2);
   - plain-JSON parameters, and ratios validated before any download.
 
   It was reviewed in two adversarial rounds plus a consumer-graph lane, and CI passed 22 required
@@ -532,6 +532,6 @@ curl -s https://pypi.org/pypi/juniper-cascor/json | python3 -c "import sys,json;
   logic, and its enforcement of canonical JSON and the dtype allowlist, exist only as prose. Its OQs
   are the owner's, and are not ripe until v2.
 - **"Merged" is not "released".** #422, #663, cascor#672 and ml#2033 are on `main` only. Until the
-  owner cuts releases, PyPI serves the behaviour this §10 calls fixed.
+  owner cuts releases, PyPI serves the behavior this §10 calls fixed.
 - **"Released" in 10.1 means "on PyPI"** (HTTP 200 and upload time). Nothing here re-verified the
-  behaviour of those wheels. The successor's §8.5 did that for seven of the nine.
+  behavior of those wheels. The successor's §8.5 did that for seven of the nine.

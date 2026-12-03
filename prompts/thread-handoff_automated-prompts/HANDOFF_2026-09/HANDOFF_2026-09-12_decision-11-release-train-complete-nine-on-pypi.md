@@ -69,7 +69,7 @@ and this file. Sibling: `juniper-recurrence/juniper-recurrence/{pyproject.toml,C
 | juniper-canopy | 0.7.0 | juniper-model-core | 0.3.2 |
 | | | **juniper-ml** | **0.8.0** |
 
-`detect` reads `UP_TO_DATE` for all nine. Verification is behavioural, from a clean venv, not the
+`detect` reads `UP_TO_DATE` for all nine. Verification is behavioral, from a clean venv, not the
 checkout — `util/ad-hoc/2026-09-10_verify_published_wheels.py`.
 
 **Merged this session (12)**: ml#1865 (straggler currency), #1873 (model-core 0.3.2 bump), #1874 /
@@ -148,7 +148,7 @@ python3 util/release_train/detect.py --repo-root . --ecosystem-root /home/pcalno
 # PyPI truth -- all nine must be 200:
 curl -s -o /dev/null -w '%{http_code}\n' https://pypi.org/pypi/juniper-ml/0.8.0/json
 curl -s -o /dev/null -w '%{http_code}\n' https://pypi.org/pypi/juniper-model-core/0.3.2/json
-# Behavioural, from the PUBLISHED wheels (the only check that distinguishes repo from deployment):
+# Behavioral, from the PUBLISHED wheels (the only check that distinguishes repo from deployment):
 python3 -m venv /tmp/v && /tmp/v/bin/pip install -q "juniper-ml[clients,tools,recurrence]==0.8.0"
 /tmp/v/bin/python util/ad-hoc/2026-09-10_verify_published_wheels.py   # expect ALL ... PASSED
 ```
@@ -165,12 +165,12 @@ worktrees under `Juniper/worktrees/` were left alone, as before.
 
 ## 7. What this evidence cannot support
 
-- **The behavioural verification covers two packages, not nine.** `derive_full_split` (recurrence-model
+- **The behavioral verification covers two packages, not nine.** `derive_full_split` (recurrence-model
   0.3.0) and `NPZ_SPLITS` (data-client 0.5.0) were exercised on real arrays; the other seven were
   verified by *resolution* (the floors resolve, the wheels install) and by reading published metadata
   — not by running their code.
 - **Nothing here re-measured the decision-11 CONTRACT itself.** This arc released what earlier arcs
-  built; `X_val` correctness, R-5, and the normaliser leak are all upstream findings taken as given.
+  built; `X_val` correctness, R-5, and the normalizer leak are all upstream findings taken as given.
 - **The "four days" figure for model-core's staleness** is from ml#1829's merge date to 0.3.2's
   release, not from the moment the docstring became wrong.
 
@@ -324,24 +324,24 @@ class by reading `importlib.metadata`.
 
 ### 8.5 §7 L-1 is now substantially CLOSED
 
-§7 conceded "the behavioural verification covers two packages, not nine". A Lane A pass entering
+§7 conceded "the behavioral verification covers two packages, not nine". A Lane A pass entering
 from the published wheels closed most of that gap:
 `util/ad-hoc/2026-09-21_decision11_wheel_contract_probe.py` (new) runs **37 import-guarded checks**
 against wheels installed into clean venvs — **19 PASS / 0 FAIL** in a
 `juniper-ml[clients,tools,recurrence]==0.8.0` venv and **24 PASS / 0 FAIL** in a servers venv
-(the split is required: `[servers]` is not in the meta-package install). Skips are labelled and
+(the split is required: `[servers]` is not in the meta-package install). Skips are labeled and
 counted, never silently passed. The wheel's own shipped suites were also run: 155 passed across
 `test_val_emission_guards` / `test_partition_sizing` / `test_meta_dispatch` / `test_split` /
 `test_normaliser_fit_scope`, plus 25 in `test_hf_store`.
 
-**Now verified BEHAVIOURALLY (7 of 9)**: juniper-ml, juniper-model-core, juniper-data,
+**Now verified BEHAVIORALLY (7 of 9)**: juniper-ml, juniper-model-core, juniper-data,
 juniper-data-client, juniper-cascor, juniper-recurrence, juniper-recurrence-model. Highlights:
 cascor's `_resolve_validation_split` exercised on all three §6.1 rules — rule 3 refuses **even
 with `JUNIPER_CASCOR_ALLOW_MISSING_VALIDATION_SPLIT=true`**; `data_provider` tolerates a legacy
 `_full`, requires it never, and forbids it never; juniper-data's full `POST /v1/datasets` →
 `GET /artifact` roundtrip through the real ASGI app served exactly six keys at
 `generator_version=3.0.0`, validated by data-client 0.5.0.
-**Still NOT behaviourally verified (2 of 9)**: `juniper-canopy` **0.7.0** — its wheel is
+**Still NOT behaviorally verified (2 of 9)**: `juniper-canopy` **0.7.0** — its wheel is
 unimportable (N-3), so only inspection was possible, and 0.8.1 was exercised instead; and
 `juniper-recurrence-client` 0.3.0 — import and signature only, since a request needs a live
 service. Also unverified: the **producer** side of the equities entity-major exception (those
@@ -359,7 +359,7 @@ re-derived by the reconciler before being written here.
 times, from three entry points (reconciler via wheel download; omission hunt via the doc chain;
 wheel lane via `import backend.service_backend` failing). **N-2** twice. **N-5** twice (omission
 hunt from the enforcement surface, wheel lane from executing the store).
-**Dissent not resolved in the reporters' favour, recorded per §5.3** — every one re-derived by
+**Dissent not resolved in the reporters' favor, recorded per §5.3** — every one re-derived by
 the reconciler before being written or rejected:
 
 - The omission hunt called `test_val_emission_guards.py`'s `>= 3` assert "subsumed and dead" and
@@ -392,7 +392,7 @@ decision-11 contract itself; §7's L-2 and L-3 stand unchanged.
 | --- | --- |
 | **N-1** bench `*_full` break | **FIXED, MERGED** — juniper-recurrence#177. Root cause ticketed as juniper-recurrence#178. |
 | **N-2** juniper-data unreleased majors | **TICKETED** — juniper-data#410. Owner-gated: the release ceremony is not an agent's to cut. |
-| **N-3** canopy floor admits an unimportable wheel | **OWNER RULED 2026-09-21: raise to `>=0.8.1`** — juniper-ml#1991, with the `0.9.0` bump the version-labelled compatibility matrix requires. Leaves juniper-ml `BUMPED_NOT_RELEASED`; the Release is the owner's. |
+| **N-3** canopy floor admits an unimportable wheel | **OWNER RULED 2026-09-21: raise to `>=0.8.1`** — juniper-ml#1991, with the `0.9.0` bump the version-labeled compatibility matrix requires. Leaves juniper-ml `BUMPED_NOT_RELEASED`; the Release is the owner's. |
 | **N-4** README pin table stale on PyPI | **FIXED, MERGED** — juniper-ml#1972. |
 | **N-5** hf/kaggle stores | **TICKETED** — juniper-data#411. The product decision it carries is still open. |
 | **N-6** cascor `__version__` drift | **TICKETED** — juniper-cascor#668. |

@@ -15,7 +15,7 @@ I have been working through the v7 roadmap's Configuration (§20) and API/Protoc
 ## Completed in this session
 
 - **CFG-16** (canopy PR #312): consolidate `CASCOR_DEMO_MODE` + `CASCOR_SERVICE_URL` onto Settings fields (no deprecation timeline change — Settings validators already deprecated).
-- **v7 §2.2 status pass** (juniper-ml #317): swept all 15 remaining §20/§21 items, catalogued 7 newly-discovered-shipped + 5 confirmed-TODO + 5 ambiguous.
+- **v7 §2.2 status pass** (juniper-ml #317): swept all 15 remaining §20/§21 items, cataloged 7 newly-discovered-shipped + 5 confirmed-TODO + 5 ambiguous.
 - **CFG-06** full arc — 10 PRs across 4 repos + 1 PyPI release:
   - Design doc (cascor-worker #84)
   - juniper-config-tools migration plan (juniper-ml #318)

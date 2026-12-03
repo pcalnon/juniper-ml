@@ -169,7 +169,7 @@ DB-restore runbook stays WITHDRAWN.
   removed; volumes stay until an explicit compact.
 - **`sqlite3` CLI and `/usr/local/lib/duplicati/` do not exist** on this host (§2 items 7, 2A).
 - **The server ignores `pagesize` on `/backup/<id>/log`** (always 5 entries); tools cut
-  client-side. `yamaguchi_census.py --runs N` now honours N.
+  client-side. `yamaguchi_census.py --runs N` now honors N.
 - `_yamaguchi_drill/drill-20260825-183412/` is drill 2's `--select-only` preview (no
   `results.json`) — not a failed drill.
 - Drill 2 staged >20 GB in its tempdir at peak; keep `--run-root` on the scratch fs.

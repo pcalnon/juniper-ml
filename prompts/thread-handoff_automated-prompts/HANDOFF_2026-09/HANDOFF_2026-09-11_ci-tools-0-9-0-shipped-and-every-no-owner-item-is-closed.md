@@ -821,7 +821,7 @@ where it is not:
   > comments, and the floor pass changed cascor's `test_sequence_safety_retired.py` (+23/−6). ml#1897
   > also added `util/ad-hoc/` helpers.
 - **Weaker**: the claim that a floor bump is "inert because pip resolves newest" is reasoning about
-  pip's behaviour, not an observation of a CI run installing 0.9.0. The next green CI run in any of the
+  pip's behavior, not an observation of a CI run installing 0.9.0. The next green CI run in any of the
   nine repos settles it — check one before relying on it.
 - **Weaker**: the two `lockfile-update.yml` signing conversions (cascor-client, data-client) have
   **never executed**, exactly as the predecessor flagged for worker/cascor. The trigger needs a

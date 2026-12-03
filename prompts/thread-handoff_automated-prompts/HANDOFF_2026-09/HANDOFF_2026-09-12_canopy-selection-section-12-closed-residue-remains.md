@@ -26,7 +26,7 @@ This document is still this arc's live handoff — nothing after 2026-09-12 supe
 | 3 | X10 / X11 | **OPEN and WIDER** — see new item **N3**. |
 | 4 | Y1 / Y2 | **Y1 CLOSED** (canopy#633; `recurrence_backend.py:408`). **Y2 OPEN**, and four *more* methods are missing — see **N1**. |
 | 5 | ∥ packaging | **OPEN, mechanism corrected.** `yfinance` is absent from `juniper-data/requirements.lock` because the lock is compiled `--extra api --extra observability --extra mnist` (its header line 2) and `yfinance` lives in the `equities` extra (`juniper-data/pyproject.toml:51`). Not a forgotten pin — a lock-scope decision. |
-| 6 | §4.3 residue | **CORRECTED 2026-09-21 — half of this is already done, and my first pass repeated the predecessor's error.** The accessibility half is **SHIPPED**: `dashboard_manager.py:1418` renders the gate notice as `html.Div(id="dataset-gate-notice", role="status", **{"aria-live": "polite"})`, and `:1413-1417` records why that mechanism and not `aria-describedby` — Y7 measured zero aria-* attributes, dash 4.2.0's dropdown emits no `aria-disabled`, so a greyed option's gate is invisible to assistive technology and a detached toast would have been worse than rendering inline. **"`aria-describedby` 0 occurrences" is a true count and a false conclusion**; I verified the number without checking the claim, which is `reference_partial_read_generalisation` committed inside a document warning about it. What remains of item 6 is the D5 label only — see item 7, which is the same knot. |
+| 6 | §4.3 residue | **CORRECTED 2026-09-21 — half of this is already done, and my first pass repeated the predecessor's error.** The accessibility half is **SHIPPED**: `dashboard_manager.py:1418` renders the gate notice as `html.Div(id="dataset-gate-notice", role="status", **{"aria-live": "polite"})`, and `:1413-1417` records why that mechanism and not `aria-describedby` — Y7 measured zero aria-* attributes, dash 4.2.0's dropdown emits no `aria-disabled`, so a grayed option's gate is invisible to assistive technology and a detached toast would have been worse than rendering inline. **"`aria-describedby` 0 occurrences" is a true count and a false conclusion**; I verified the number without checking the claim, which is `reference_partial_read_generalisation` committed inside a document warning about it. What remains of item 6 is the D5 label only — see item 7, which is the same knot. |
 | 7 | Record OQ-6 answered | **OPEN — and items 6 and 7 are ONE item.** `dashboard_manager.py:2909` asserts the snap is "(dataset-primary conflict policy, D5)". D5 does not say that. `JUNIPER_2026-06-17_JUNIPER-CANOPY_MODEL-DATASET-SELECTION-DESIGN.md:55` defines D5 as *"Conflict rule is a swappable policy… The default policy (dataset-primary vs model-primary) is **chosen after the A1 spike / first real use**"*, and `:305` files that choice as **OQ-6**. So the code cites D5 for a decision D5 explicitly defers, the implementation has since made that choice in fact (dataset-primary), and both design records still say it is open. Ratifying dataset-primary is an owner call; recording that the implementation already took it is not. Either way the code's citation should point at OQ-6's resolution rather than at D5. |
 | 8 | `arc_agi` is a DECISION | **CLOSED.** §12.9 of the design doc adjudicated VR-1…VR-8 (juniper-ml#1923); canopy#623 → **canopy#625** shipped it. The registry expresses a single rank; a rank-flipping knob is withheld, not described. |
 | 9 | "the signed-commit helper has FOUR copies" | **MISSTATED — do not action as written.** A canonical helper *is* already promoted: `util/open_signed_pr.py:117` `create_signed_commit`, with a hermetic test at `tests/test_open_signed_pr.py`. All four ad-hoc files **reuse** it (`import open_signed_pr as osp`, or an `importlib` path-load) rather than duplicating it, and one self-declares as a promotion candidate. The fourth path is `util/ad-hoc/push_signed_commit.py`, **not** `util/push_signed_commit.py`. What remains is consolidating four thin *drivers* — a much smaller job than "promote one, retire three". |
@@ -65,7 +65,7 @@ This document is still this arc's live handoff — nothing after 2026-09-12 supe
   500 every five seconds for the life of the page, invisible to the client.
 - **N2 — §12.4's own acceptance criterion was never met.** §12.4 requires generate → **stage** →
   train → **render**, per seed. §12.6/§12.7 record direct library calls only (`LMURegressor.fit`
-  in-process; generate → NPZ → `CascadeCorrelationNetwork.fit`). **No seed has ever travelled
+  in-process; generate → NPZ → `CascadeCorrelationNetwork.fit`). **No seed has ever traveled
   canopy's `_apply_dataset_handler` → `/api/stage_dataset` → Start path, and none has been rendered.**
   The 09-08 predecessor carried this caveat ("No training run has ever been started"); this document
   dropped it while declaring §12 closed.
@@ -156,7 +156,7 @@ N0 was done first only because it was cheap and already proven — not because i
 | **N8** | **PR open — canopy#647.** The floor admitted `juniper-data-client>=0.4.1` while decision 11's contract shipped in 0.5.0; the lock already sat at 0.5.0, so the gap was between what the lock tests and what published metadata lets a consumer install. Verified from the published wheel. Also retires a comment in `demo_mode.py` whose justification ("absent from the pinned / published client (0.4.x)") is now false in both halves — canopy#559's first half. |
 | **N4 / N9** | **PR open — canopy#648.** Both are stale claims the registry makes about juniper-data, not functional defects. The equities evidence was measured at generator `3.0.0`; it is now `5.0.0` and the default matrix is **15 columns, not 16**. The `task_type` vocabulary has been three values since juniper-data#402 added `structured`. |
 | **11** | **CLOSED as asked — juniper-data#409.** The equities-defaults question is filed upstream with the defaults read from source today (`fundamentals_fill="nan"`, `normalize_features=False`, `regression_target="next_close"`, the last non-stationary by its own field description) and the two consumer measurements cited to their origin rather than re-measured. Awaiting an owner ruling; no change proposed, because a silent default change is the class that produced the 4.0.0 → 5.0.0 bump. |
-| **N3** | Diagnosis corrected above. Not started — its fix needs a rendering rule for an open vocabulary, which is a UI judgement rather than a mechanical repair. |
+| **N3** | Diagnosis corrected above. Not started — its fix needs a rendering rule for an open vocabulary, which is a UI judgment rather than a mechanical repair. |
 | **N7** | Deliberately not built. canopy's CI does not install the juniper-data service package, so a registry-vs-upstream drift test would either skip in CI — vacuous exactly where it is needed — or require a new install in that lane. A design question, not a comment fix. |
 
 Still unstarted: **N2** (needs the real stack — a different kind of work from the rest), **N5**,
@@ -252,7 +252,7 @@ under `util/ad-hoc/`), and **ml#1893** (the memory-index compaction helpers).
    cascor meta and zero LMU state **while reporting success**.
 5. **∥ packaging** — `yfinance` is still absent from `juniper-data/requirements.lock` (verified).
    This is now more load-bearing, not less: `equities` is seeded, so it and `equities_seq` are
-   both greyed in the container. canopy#622 at least makes that greying say what to install.
+   both grayed in the container. canopy#622 at least makes that graying say what to install.
 6. **§4.3 residue** — `dashboard_manager.py` still labels the model-driven snap *"(dataset-primary
    conflict policy, D5)"*; `aria-describedby` (Y7) has never shipped (0 occurrences).
 7. **Record that OQ-6 is answered** — the design still says *"OQ-6 remains open"* (N7, line 81)
@@ -284,7 +284,7 @@ consumers — `_resolve_oneshot_start_body_handler` (gated on `model_class == "o
 `dataset_ref_from_staged` — **both recurrence**, while its docstring called the registry "the
 single source of truth". Any rank-2 seed needing any parameter would have hit it.
 
-**Fixing it needed BOTH halves**, and this generalises: `_apply_dataset_handler` seeds the payload
+**Fixing it needed BOTH halves**, and this generalizes: `_apply_dataset_handler` seeds the payload
 from the registry (so an unrendered key like the `symbols` **array** can travel), *and*
 `apply_seeded_defaults` seeds the **rendered controls** — because otherwise a key that is both
 seeded and rendered is posted back at its **schema** default on the next Apply, silently undoing
@@ -296,7 +296,7 @@ payload passes a unit test of the payload and still breaks in the browser on the
 - **A defect can live in `X_train` ONLY.** `equities_seq` was 9.1% non-finite in train and
   **entirely clean** in val and test, so any check sampling the held-out splits saw a healthy
   dataset. Check every partition by name.
-- **Accuracy can be blind to the defect.** `equities` unnormalised gives a first-pass loss of
+- **Accuracy can be blind to the defect.** `equities` unnormalized gives a first-pass loss of
   **5.83e+21** vs **0.2511** — but train top-1 is ~0.52 either way. Only the loss magnitude shows it.
 - **Check the instrument before the claim.** My first census contradicted §12.1's Δt table; the
   census was wrong (`dt[:, 0]` is a 0.0 no-previous-step sentinel). My first CasCor fit reported

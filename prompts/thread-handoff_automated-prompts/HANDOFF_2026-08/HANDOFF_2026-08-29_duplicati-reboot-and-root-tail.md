@@ -133,7 +133,7 @@ branch. Land it before starting anything else.
    way to make this change — reproduces the restart trap (note §2) that cost this arc a full
    session. **Edit the active line in place; never activate the commented one.** `ss -ltn` shows
    `LISTEN *:8300` so narrowing the bind is measurable, but `ufw` is active, so this is
-   defence-in-depth rather than closing live exposure — it is genuinely the least urgent item here.
+   defense-in-depth rather than closing live exposure — it is genuinely the least urgent item here.
    Restart only with `ActiveTask: null`. Ask Paul before editing.
 
    Two things that change what this item actually *is*: the server DB **already stores

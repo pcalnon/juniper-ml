@@ -30,7 +30,7 @@ Done in session 11 (verified on GitHub):
 - R55 = flood-4 ruling 48: juniper-ml#2631 MERGED 13:06:28Z as 9a9ef3fb (the compatibility paragraph states the rule
   ReferenceCompatibilityMatrixTest enforces; one test pins it; mutation-checked). [007878] (R-OBS-SC-2) told.
 - The owed Dependabot reads: done from the scan logs (ml#2598, data-client#265, cascor-client#200, data#546/#549; data#544's
-  Dependabot run was cancelled by a lockfile commit). All eight ported repos read on a Dependabot event.
+  Dependabot run was canceled by a lockfile commit). All eight ported repos read on a Dependabot event.
 - Cheatsheet item: no change (docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md:1297's "1.3.0" is still true of guard 1.4.0, probed).
 - Provenance: sessions 5-9's 383 helpers and 10 handoffs are on main; session 10's 16 ride #2635.
 - R54, the record update: juniper-ml#2635 (branch docs/flood4-record-rulings-15-48): notes/JUNIPER_2026-11-06_JUNIPER-
@@ -62,7 +62,7 @@ Remaining, in order:
    main). Inventory and plan first; scale suggests showing the Overtoad the plan. humming-stargazing-papert holds round 2's
    triage + sessions 1-9's logs: archive it last.
 5. The other 2026-11-12 follow-ups (transcript f2b4e7c3, STATE_S6.txt:51-90): ruling 23's two service-core PRs ("WebSocket
-   gaps beside N-4": an unserialisable broadcast closes every socket, /ws/control's post-close crash, the per-IP slot
+   gaps beside N-4": an unserializable broadcast closes every socket, /ws/control's post-close crash, the per-IP slot
    freed early; "Lifecycle races beside N-2": stop-then-LOAD, a leftover replay session's stop resets a running run);
    ruling 27 (canopy: 124 unit tests in 38 files connect to :8100; mock the data client at startup, add 8100 to the
    guard); ruling 28 (canopy's load-sensitive test_relay_cascade_add_does_not_block_the_loop). Build, two lenses, land.
@@ -80,7 +80,7 @@ Remaining, in order:
   chmod literals before upload.
 - **safe_merge**: its thread probe failed open from #2606 until #2632 (c93914a7); `--timeout` above 3300 s is clamped.
 - **Subagents cannot write a findings .md** (the harness refuses): ask for findings.txt + fixes.json.
-- `STATE.txt:308`'s "~03:00Z" for rulings 15-17 is local time labelled Z (the transcript has 09:15:39Z).
+- `STATE.txt:308`'s "~03:00Z" for rulings 15-17 is local time labeled Z (the transcript has 09:15:39Z).
 
 ## Verification commands
 
@@ -97,7 +97,7 @@ ls tmp/flood4/session11/r26/   # REVERIFY.txt REPORT.txt, six repo dirs, val_cod
 ## Git status
 
 - Orchestrator worktree: branch `worktree-hidden-scribbling-toast`, HEAD `0a7c602c` (= main after #2635; reset there after
-  checking the tracked files equalled main). No tracked edits. Untracked: this handoff (until its own PR lands), ruling
+  checking the tracked files equaled main). No tracked edits. Untracked: this handoff (until its own PR lands), ruling
   26's 13 helpers (item 3), and the ignored `tmp/flood4/session11/`.
 - Ruling 26's clones live under `tmp/flood4/session11/r26/clones/` and the validators' under `r26/val_*/`; nothing pushed.
 - `curious-plotting-hummingbird` is DO NOT SWEEP; never run `util/remove_stale_worktrees.bash`; never touch a primary.

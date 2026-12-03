@@ -185,7 +185,7 @@ basis, not a regression.
 
 Local `main` is clean in every primary checkout. **No local branch was ever pushed**: every remote
 commit in this session was created through the GitHub API and is GitHub-signed. Worktrees created this
-session — leave them alone; cleanup is a separate, owner-signalled step, and `worktree remove` deletes
+session — leave them alone; cleanup is a separate, owner-signaled step, and `worktree remove` deletes
 ignored files silently:
 
 ```
@@ -252,7 +252,7 @@ here as author-verified only, and note where that verification is weakest:
 - **Strong (executed, both directions)**: the 6g fix — pre-fix and post-fix modules both run against the
   real juniper-recurrence checkout, and the blast radius measured across all 9 repos with
   `.github/workflows/`. The two lock round-trips — the worker's reproduces `main`'s committed CPU lock
-  **byte-identically**, cascor's reproduces all 53 pins with only the annotation-path normalisation
+  **byte-identically**, cascor's reproduces all 53 pins with only the annotation-path normalization
   differing. The 6e image — **built locally**, census `torch=absent distributions=36 cuda_stack=0`,
   imports and entrypoint OK. Both refusal paths of the new workflow step, exercised by hand. Every new
   guard **mutation-checked**: reverting `ci.yml` fails both new CI tests; restoring

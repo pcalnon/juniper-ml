@@ -1,0 +1,32 @@
+[
+  {
+    "id": "O3-1",
+    "old": "for dividends and splits). Round 2 read all 44 metas",
+    "new": "for dividends; both columns are split-adjusted). Round 2 read all 44 metas"
+  },
+  {
+    "id": "O3-2",
+    "old": "N1 to N7 and L3 take minutes (round 1's probes each ran in under a minute)",
+    "new": "N1, N2, N4 to N7 and L3 take minutes (round 1's probes each ran in under a minute); N3's mpmath sweep takes about a minute per point at d 100 (round 3's T-11)"
+  },
+  {
+    "id": "O3-3",
+    "old": "and for T1.4's juniper-data at June's version;",
+    "new": "and for T1.4's juniper-data at June's source (no version is on record: T1.4);"
+  },
+  {
+    "id": "O3-4",
+    "old": "and for T1.4's juniper-data at June's version (Part 10)?",
+    "new": "and for T1.4's juniper-data at June's source (no version is on record: Part 10, T1.4)?"
+  },
+  {
+    "id": "O3-5",
+    "old": "from d 20 on a level input and d 21 on N(0, 1) drive, Part 3.3 and N7)",
+    "new": "from d 20 on a level input, Part 3.3 and N7, and from d 21 on N(0, 1) drive, round 3's T-5)"
+  },
+  {
+    "id": "O3-6",
+    "old": "ADEQUATE gate from d 20 to 21 (Part 3.3, N7; N6's reconstruction",
+    "new": "ADEQUATE gate from d 20 to 21 (Part 3.3 and N7 for d 20, round 3's T-5 for d 21; N6's reconstruction"
+  }
+]

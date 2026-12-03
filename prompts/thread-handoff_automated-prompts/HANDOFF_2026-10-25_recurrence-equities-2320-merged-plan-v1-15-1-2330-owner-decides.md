@@ -21,7 +21,7 @@ This session (turing session 11, "recurrence equities" [42fe25], started from th
 - **Item 2, juniper-ml#2210, landed as juniper-ml#2320** (squash `f7a1442d`, 2026-10-25T18:12:16Z).
   - `run_suite` refuses a suite (exit 2, before the first `--up`) when `per_run_timeout_seconds` does not exceed a cell's worst-case driver budget.
   - The new `run_experiment.worst_case_budget` computes that budget. It sums the health waits (2×90), dataset creation, the wall budget for every wall-bounded phase and `save_model` (the larger of `max_wall` and 60 + 600). Recurrence's predict and crossval each get a fresh `max_wall`. On cascor it adds the 30 s teardown settle and `snapshot_at_end`'s 120 s.
-  - The rule is strict `>` with no extra margin. The check sits in `main` after materialisation, not in `load_suite` (the D5 precedent).
+  - The rule is strict `>` with no extra margin. The check sits in `main` after materialization, not in `load_suite` (the D5 precedent).
   - The nine recurrence suites moved 1200/1800 → 4500, against a 3900 s worst case. The 20 cascor suites already cleared theirs; the tightest are pf2-axis2 and pf3, at 2330 vs 2400.
   - `util/ad-hoc/2026-10-25_driver_budget_survey.py --project-dir <Juniper root>` reproduces the survey.
   - The post-merge re-check passed on `main` `c86a5e5e`, and `util/ad-hoc/2026-10-25_apply_driver_budget_docs.py --check` is clean there.

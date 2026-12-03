@@ -265,7 +265,9 @@ class GrafanaBridgeToggleTest(unittest.TestCase):
             cell_yaml = root / "cell.yaml"
             cell_yaml.write_text(BASE_CONFIG)
             cell = {"cell_id": "c000-aaaa1111", "index": 0, "name": None, "overrides": {}}
-            row = run_suite.execute_cell(cell, cell_yaml, "cascor", 60.0, launcher, driver, sys.executable)
+            # The stub driver writes into the run dir: keep it out of the operator's real run root.
+            with unittest.mock.patch.object(run_suite, "DEFAULT_RUN_ROOT", root / "runroot"):
+                row = run_suite.execute_cell(cell, cell_yaml, "cascor", 60.0, launcher, driver, sys.executable)
             self.assertIn("grafana_bridge", row, "the registry row must record whether the bridge was on")
         finally:
             os.environ.pop("ARGV_LOG", None)
@@ -310,7 +312,8 @@ class GrafanaBridgeToggleTest(unittest.TestCase):
             cell_yaml = root / "cell.yaml"
             cell_yaml.write_text(BASE_CONFIG)
             cell = {"cell_id": "c000-aaaa1111", "index": 0, "name": None, "overrides": {}}
-            return run_suite.execute_cell(cell, cell_yaml, "cascor", 60.0, launcher, driver, sys.executable)
+            with unittest.mock.patch.object(run_suite, "DEFAULT_RUN_ROOT", root / "runroot"):
+                return run_suite.execute_cell(cell, cell_yaml, "cascor", 60.0, launcher, driver, sys.executable)
         finally:
             os.environ.pop("ARGV_LOG", None)
             if saved is None:
@@ -2141,3 +2144,187 @@ class ExecuteCellTimeoutTest(unittest.TestCase):
         self.assertTrue(row["teardown_ok"])
         self.assertEqual(len(list(markers.glob("down-*"))), 1, "the stack is still torn down")
         self.assertNotIn("timed_out", run_suite.COMPLETE_OUTCOMES, "--resume runs the cell again")
+
+
+class StackLogTest(unittest.TestCase):
+    """juniper-ml#2752: the launcher's full ``--up`` and ``--down`` output is kept, on every path.
+
+    ``execute_cell`` captured both and kept a 500-character tail of ``--up``, and only on failure. When
+    four cells shared data port 8110, no "allocated juniper-data port" line survived anywhere. This stub
+    launcher behaves like the real one where it matters: it prints the start banner before it allocates,
+    makes the run dir under the run root, and writes to stdout AND stderr.
+    """
+
+    RUN_ID = "20261203T000000Z-ab12"
+    CELL_ID = "c000-aaaa1111"
+
+    def _launcher(self, root: Path, run_root: Path, up: str) -> Path:
+        """``up``: ok | fail-after-run-dir | fail-before-run-dir | crash (no banner) | unsafe-id | unsafe-id-inner | dotdot-id | logs-is-a-file | loud."""
+        launcher = root / "stub_launcher.bash"
+        launcher.write_text(
+            "#!/usr/bin/env bash\n"
+            f'RUN_ID="{self.RUN_ID}"\n'
+            f'MODE="{up}"\n'
+            f'RUN_ROOT="{run_root}"\n'
+            'if [[ "$1" == "--up" ]]; then\n'
+            '  if [[ "$MODE" == crash ]]; then echo "stack: boom before any banner" >&2; exit 2; fi\n'
+            '  if [[ "$MODE" == unsafe-id ]]; then RUN_ID="../../escaped"; fi\n'
+            '  if [[ "$MODE" == unsafe-id-inner ]]; then RUN_ID="x/../../escaped"; fi\n'
+            '  if [[ "$MODE" == dotdot-id ]]; then RUN_ID=".."; fi\n'
+            '  echo "[experiment_stack.bash] === Bringing UP experiment run $RUN_ID ==="\n'
+            '  if [[ "$MODE" == fail-before-run-dir || "$MODE" == unsafe-id* || "$MODE" == dotdot-id ]]; then echo "[experiment_stack.bash] ERROR: no free juniper-data port in 8110-8139 (all locked or in use)"; exit 1; fi\n'
+            '  if [[ "$MODE" == logs-is-a-file ]]; then mkdir -p "$RUN_ROOT/$RUN_ID"; : >"$RUN_ROOT/$RUN_ID/logs"; else mkdir -p "$RUN_ROOT/$RUN_ID/logs"; fi\n'
+            '  echo "[experiment_stack.bash] allocated juniper-data port 8110 (range 8110-8139)"\n'
+            '  echo "stack: a warning on stderr" >&2\n'
+            '  if [[ "$MODE" == fail-after-run-dir ]]; then echo "[experiment_stack.bash] ERROR: bring-up failed — tearing the partial run back down"; exit 1; fi\n'
+            '  if [[ "$MODE" == loud ]]; then for i in $(seq 1 20000); do echo "line $i of a loud bring-up"; done; fi\n'
+            '  echo "[experiment_stack.bash] === Experiment run $RUN_ID is up ==="\n'
+            "  exit 0\n"
+            "fi\n"
+            'if [[ "$1" == "--down" ]]; then echo "[experiment_stack.bash] Teardown complete for $2"; echo "stack: down stderr" >&2; exit 0; fi\n'
+            "exit 2\n"
+        )
+        launcher.chmod(launcher.stat().st_mode | stat.S_IEXEC)
+        return launcher
+
+    def _execute(self, up: str = "ok") -> "tuple[dict, Path, Path, str]":
+        """Run one cell; returns (row, run root, cell dir, execute_cell's stderr)."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        run_root = root / "runroot"
+        run_root.mkdir()
+        launcher = self._launcher(root, run_root, up)
+        driver = root / "stub_driver.py"
+        _write_stub_driver(driver)
+        cell_dir = root / "suite" / "cells" / self.CELL_ID
+        cell_dir.mkdir(parents=True)
+        cell_yaml = cell_dir / "experiment.yaml"
+        cell_yaml.write_text(BASE_CONFIG)
+        cell = {"cell_id": self.CELL_ID, "index": 0, "name": None, "overrides": {}}
+        err = io.StringIO()
+        with unittest.mock.patch.object(run_suite, "DEFAULT_RUN_ROOT", run_root), redirect_stderr(err):
+            row = run_suite.execute_cell(cell, cell_yaml, "cascor", 60.0, launcher, driver, sys.executable)
+        return row, run_root, cell_dir, err.getvalue()
+
+    def test_a_succeeded_cell_keeps_both_transcripts_in_its_run_dir(self) -> None:
+        row, run_root, _cell_dir, _err = self._execute("ok")
+        self.assertEqual(row["outcome"], "succeeded", msg=row)
+        logs = run_root / self.RUN_ID / "logs"
+        self.assertEqual(row["stack_up_log"], str(logs / "stack_up.log"))
+        self.assertEqual(row["stack_down_log"], str(logs / "stack_down.log"))
+        up = (logs / "stack_up.log").read_text()
+        for needle in ("$ /bin/bash ", " --up --cascor --config ", "exit 0\n", "--- stdout ---\n", "allocated juniper-data port 8110", "--- stderr ---\nstack: a warning on stderr\n"):
+            self.assertIn(needle, up)
+        down = (logs / "stack_down.log").read_text()
+        for needle in (f" --down {self.RUN_ID}\n", "exit 0\n", f"Teardown complete for {self.RUN_ID}", "--- stderr ---\nstack: down stderr\n"):
+            self.assertIn(needle, down)
+
+    def test_an_up_that_failed_after_making_its_run_dir_keeps_it_there(self) -> None:
+        row, run_root, _cell_dir, _err = self._execute("fail-after-run-dir")
+        self.assertIsNone(row["run_id"], "a failed --up still records no run id")
+        self.assertIn("launcher --up failed (exit 1)", row["error"])
+        up_log = run_root / self.RUN_ID / "logs" / "stack_up.log"
+        self.assertEqual(row["stack_up_log"], str(up_log))
+        self.assertIn("allocated juniper-data port 8110", up_log.read_text(), "the line #2752 had no copy of")
+        self.assertIn("bring-up failed", up_log.read_text())
+        self.assertNotIn("stack_down_log", row, "no --down runs without a run id")
+
+    def test_an_up_that_failed_before_making_a_run_dir_keeps_it_in_the_cell_dir(self) -> None:
+        row, run_root, cell_dir, _err = self._execute("fail-before-run-dir")
+        up_log = cell_dir / f"stack_up-{self.RUN_ID}.log"
+        self.assertEqual(row["stack_up_log"], str(up_log))
+        self.assertIn("ERROR: no free juniper-data port in 8110-8139", up_log.read_text())
+        self.assertFalse((run_root / self.RUN_ID).exists(), "keeping evidence must not create a run dir the launcher never made")
+
+    def test_an_up_that_named_no_run_keeps_it_under_a_utc_stamp(self) -> None:
+        row, _run_root, cell_dir, _err = self._execute("crash")
+        up_log = Path(row["stack_up_log"])
+        self.assertEqual(up_log.parent, cell_dir)
+        self.assertRegex(up_log.name, r"^stack_up-\d{8}T\d{12}Z\.log$")
+        self.assertIn("exit 2\n", up_log.read_text())
+        self.assertIn("stack: boom before any banner", up_log.read_text())
+
+    def test_a_run_id_that_is_not_a_plain_name_never_becomes_a_path(self) -> None:
+        # ``x/../../escaped`` starts with a legal character, so only a whole-id match refuses it (review finding).
+        for mode in ("unsafe-id", "unsafe-id-inner", "dotdot-id"):
+            with self.subTest(mode=mode):
+                row, _run_root, cell_dir, _err = self._execute(mode)
+                up_log = Path(row["stack_up_log"])
+                self.assertEqual(up_log.parent, cell_dir)
+                self.assertRegex(up_log.name, r"^stack_up-\d{8}T\d{12}Z\.log$")
+                self.assertEqual(sorted(p.name for p in cell_dir.iterdir()), sorted(["experiment.yaml", up_log.name]), "nothing may be written anywhere a ../ id points")
+                self.assertEqual(sorted(p.name for p in cell_dir.parent.iterdir()), [cell_dir.name], "nor beside the cell dir")
+
+    def test_the_whole_transcript_is_kept_not_a_tail(self) -> None:
+        """A tail would drop the early lines -- the "allocated juniper-data port" line #2752 needed sits near the top."""
+        row, _run_root, _cell_dir, _err = self._execute("loud")
+        up = Path(row["stack_up_log"]).read_text()
+        self.assertIn("$ /bin/bash ", up)
+        self.assertIn("line 1 of a loud bring-up\n", up)
+        self.assertIn("line 20000 of a loud bring-up\n", up)
+
+    def _roots(self) -> "tuple[Path, Path, Path]":
+        """A scratch root, an empty run root inside it, and a cell dir: (root, run root, cell dir)."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / "runroot").mkdir()
+        (root / "cell").mkdir()
+        return root, root / "runroot", root / "cell"
+
+    def _call_keep(self, run_root: Path, cell_dir: Path, transcript: str = "the transcript\n") -> "tuple[str | None, str]":
+        """``_keep_stack_log("up", ...)`` for RUN_ID, called directly: (its result, its stderr)."""
+        err = io.StringIO()
+        with unittest.mock.patch.object(run_suite, "DEFAULT_RUN_ROOT", run_root), redirect_stderr(err):
+            kept = run_suite._keep_stack_log("up", transcript, self.RUN_ID, cell_dir)
+        return kept, err.getvalue()
+
+    def test_a_symlinked_logs_dir_is_not_written_through(self) -> None:
+        """Review round 2 (F10): a logs/ that is a symlink to another run's logs/ had that run's stack_up.log overwritten."""
+        root, run_root, cell_dir = self._roots()
+        victim_logs = root / "victim" / "logs"
+        victim_logs.mkdir(parents=True)
+        (victim_logs / "stack_up.log").write_text("the victim's own transcript\n")
+        (run_root / self.RUN_ID).mkdir()
+        (run_root / self.RUN_ID / "logs").symlink_to(victim_logs, target_is_directory=True)
+        kept, _err = self._call_keep(run_root, cell_dir)
+        self.assertEqual(kept, str(cell_dir / f"stack_up-{self.RUN_ID}.log"), "a symlinked logs/ sends the transcript to the cell dir")
+        self.assertEqual((victim_logs / "stack_up.log").read_text(), "the victim's own transcript\n")
+        self.assertEqual(Path(kept).read_text(), "the transcript\n")
+
+    def test_a_symlinked_run_dir_is_not_written_through(self) -> None:
+        root, run_root, cell_dir = self._roots()
+        victim = root / "victim-run"
+        (victim / "logs").mkdir(parents=True)
+        (run_root / self.RUN_ID).symlink_to(victim, target_is_directory=True)
+        kept, _err = self._call_keep(run_root, cell_dir)
+        self.assertEqual(Path(kept).parent, cell_dir)
+        self.assertEqual(list((victim / "logs").iterdir()), [])
+
+    def test_a_symlinked_log_file_is_refused_not_followed(self) -> None:
+        root, run_root, cell_dir = self._roots()
+        unrelated = root / "unrelated.txt"
+        unrelated.write_text("not a log\n")
+        (run_root / self.RUN_ID / "logs").mkdir(parents=True)
+        (run_root / self.RUN_ID / "logs" / "stack_up.log").symlink_to(unrelated)
+        kept, err = self._call_keep(run_root, cell_dir)
+        self.assertIsNone(kept)
+        self.assertIn("could not keep the launcher's --up output", err)
+        self.assertEqual(unrelated.read_text(), "not a log\n", "O_NOFOLLOW: nothing is written through the link")
+
+    def test_a_transcript_utf8_cannot_encode_is_escaped_not_raised(self) -> None:
+        """A non-UTF-8 byte in a path reaches the transcript as a lone surrogate; it used to escape `except OSError`."""
+        run_root, cell_dir = self._roots()[1:]
+        (run_root / self.RUN_ID / "logs").mkdir(parents=True)
+        kept, err = self._call_keep(run_root, cell_dir, "$ /bin/bash /suite/caf\udcff/stack.bash --up\nexit 1\n")
+        self.assertEqual(err, "")
+        self.assertIn("caf\\udcff/stack.bash", Path(kept).read_text(encoding="utf-8"))
+
+    def test_evidence_that_cannot_be_written_never_decides_the_outcome(self) -> None:
+        row, _run_root, _cell_dir, err = self._execute("logs-is-a-file")
+        self.assertEqual(row["outcome"], "succeeded", msg=row)
+        self.assertIsNone(row["stack_up_log"])
+        self.assertIsNone(row["stack_down_log"])
+        self.assertIn("could not keep the launcher's --up output", err)
+        self.assertIn("could not keep the launcher's --down output", err)

@@ -204,7 +204,7 @@ All under `util/ad-hoc/`, all on `main`. **Read the docstring first — each sta
    is always a dict is not evidence of care; it was a second instance of the same defect,
    and the reachable one.
 4. **Adding figures from two runs is the unit error, even when the figures are about
-   rigour.** "5 + 2 mutation-checked" was 5 of the original eight plus 2 added later;
+   rigor.** "5 + 2 mutation-checked" was 5 of the original eight plus 2 added later;
    one run over the whole class says **9 pin the fix, 3 are controls**.
 5. **A denominator drifts while an invariant holds.** `ZERO` was stable; the path total
    moved 1084 → 1119 → 1127 in a week. Quote the invariant, re-run for the total.
@@ -233,7 +233,7 @@ All under `util/ad-hoc/`, all on `main`. **Read the docstring first — each sta
   > **ml#2002 (`f8ffaa48`) rewrote this file after that sweep was taken**, adding 195
   > lines and three new `or {}` sites — `:446` (`overrides or {}`), `:645`
   > (`**(runtime_env or {})`) and `:950` (`yaml.safe_load(path.read_text()) or {}`).
-  > `:950` parses a **materialised cell YAML**, a different object `load_suite`'s gates
+  > `:950` parses a **materialized cell YAML**, a different object `load_suite`'s gates
   > never see, so the sweep above no longer covers the whole file. The CONCLUSION still
   > holds — the new `runtime_block_env` raises `SuiteError` on a non-mapping — but the
   > JUSTIFICATION does not, and a successor re-deriving it will find the sweep falls
@@ -418,7 +418,7 @@ which are not `SuiteError` paths); anything else escapes
 by `--help` via `description=__doc__` at `:860`. **The collision is exact.**
 > **CORRECTED 2026-09-22: "it lives only there" was FALSE.** `docs/REFERENCE.md:5136`
 > carries *"### Resume, `--only`, and exit codes"* with a three-row table at `:5142-5146`
-> whose `2` reads *"Suite YAML / `--only` / `--resume` dir / **materialise validation**"* —
+> whose `2` reads *"Suite YAML / `--only` / `--resume` dir / **materialize validation**"* —
 > precisely the promise `expand_cells` breaks, on the surface operators actually read.
 > **The defect is BIGGER than first filed and a fix must repair both surfaces.**
 > (`docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md:41-53` genuinely does not restate them for

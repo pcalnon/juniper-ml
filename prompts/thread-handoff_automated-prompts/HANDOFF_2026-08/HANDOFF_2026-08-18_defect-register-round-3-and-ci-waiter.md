@@ -48,7 +48,7 @@ git -C ../juniper-data log --oneline -1 && git -C ../juniper-cascor log --onelin
   ml#1156 lands. Do not treat any single number as the invariant — read the
   register's §2 Status paragraph instead, which states the counts in words.
 - `grep -c 'status=KNOWN_GAP,'` — expect it to **print `0`** and **exit 1**. That exit code is grep
-  signalling "no matches", not a failure; it will abort a `set -e` wrapper. Note the **trailing
+  signaling "no matches", not a failure; it will abort a `set -e` wrapper. Note the **trailing
   comma**: a bare `grep -c status=KNOWN_GAP` prints `1`, matching a docstring sentence describing the
   mechanism, not a guard row.
 - The `FORCE_LOCAL` unittest must report **6 tests, 0 skipped**. Two different conditions skip the
@@ -264,7 +264,7 @@ What is still true after it:
   `fastapi`, `.health`, and a `TYPE_CHECKING`-only `starlette` symbol — never `.websocket` / `.workers`.
 - **cascor's copy is still stricter for the six security controls** — it reads them as hard attributes
   (`control_stream.py:116-118`, `:144`, `:159-160`, `:424-425`), so a typo raises `AttributeError`,
-  which beats a WARNING. Consolidation now trades strictness for reach: a **judgement call**, no longer
+  which beats a WARNING. Consolidation now trades strictness for reach: a **judgment call**, no longer
   a straight regression. **Scope that precisely — cascor is not uniformly stricter.** Its heartbeat and
   idle tunables use its own defaulted-getattr helper `_numeric_setting`, and its **resume** tunable uses
   a bare inline `getattr` (`training_stream.py:246`), deliberately, to stop non-`Settings` test doubles
@@ -304,7 +304,7 @@ synthetic ecosystem root (`eco/{juniper-ml,juniper-data,juniper-cascor}`) with t
 there with no env override. (A synthetic root exists at this session's `scratchpad/eco/`; it dies
 with the session, so rebuild rather than depend on it.)
 
-**Markers verify the presence of a source string, not a behaviour.** Both promotions this round
+**Markers verify the presence of a source string, not a behavior.** Both promotions this round
 strengthened their marker to a pair, for **different** reasons:
 
 - `pre-auth-throttle` — the second marker (`record_failure`) pins the half that is easy to omit; a
@@ -313,7 +313,7 @@ strengthened their marker to a pair, for **different** reasons:
   (neither fork's `security.py` contained a strip beforehand) but **not specific to it**: any unrelated
   strip later added to that module would flip the guard green with the filter still absent.
 
-A green `ENFORCED` is a structural proxy; behavioural coverage lives in each fork's own suite.
+A green `ENFORCED` is a structural proxy; behavioral coverage lives in each fork's own suite.
 
 ---
 
@@ -379,7 +379,7 @@ A green `ENFORCED` is a structural proxy; behavioural coverage lives in each for
   negative control, not re-reading the sentence, is what caught it.
 - **Assume this document has errors too.** Three independent validators reviewed it before it was
   archived and found real defects, including **two inherited from the predecessor without checking** (a
-  worktree that no longer exists; an over-generalised claim about cascor's `_numeric_setting`) and
+  worktree that no longer exists; an over-generalized claim about cascor's `_numeric_setting`) and
   several self-introduced. That is the documented density in this lineage. Verify before you rely.
 
 ---

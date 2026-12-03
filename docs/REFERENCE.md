@@ -4628,14 +4628,38 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     so a reaped sandbox cannot destroy results, H-15); everything (pidfiles, `logs/`, `relays/`, `config/`, `env/launch.env`, `data/`, `equities-cache/`,
     `artifacts/{plots,results}/`, `ports.json`, `teardown.json`) lives inside it. `JuniperProject.pid` is never read or written; no repo `.env` is ever written (all per-run
     config is process env, H-3), and operator ports 8100/8200/8201/8210/8050 are never touched.
-  - Ports (§9.3): first free port in data `8110-8139` / cascor `8230-8259` / recurrence `8260-8289`, claimed by an atomic `mkdir "$LOCK_ROOT/<port>.lock"`
+  - Ports (§9.3): first free port in data `8110-8139` / cascor `8230-8259` / recurrence `8260-8289`, claimed by an exclusive `create_lockdir "$LOCK_ROOT/<port>.lock"`
     (`JUNIPER_EXP_LOCK_ROOT`, default `${XDG_RUNTIME_DIR}/juniper-experiments`, else juniper-ml's primary `tmp/juniper-experiments`) plus an `ss` probe, released at teardown. The lockdir serializes experiment launchers
-    against each other; the residual race vs a non-participating binder is deliberately left to surface as the service's own bind failure through the health gate (H-1).
+    that share a lock root and carry the juniper-ml#2752 fix. A binder outside that protocol (a launcher with another lock root, such as a caller with `XDG_RUNTIME_DIR` unset; one from before the fix; a foreign process)
+    can still take the port first. When nothing answers, the health gate's timeout names the service's bind failure (H-1). When the other binder answers the health gate, `record_listener_pid` refuses its
+    listener and the leg fails, and the run's own server can live on with no socket (uvloop swallows the failed `listen()`), out of teardown's reach (juniper-ml#2763).
+    `create_lockdir` publishes the lock **whole**, and **never with the `mkdir` binary**: a private staging dir beside the lock gets the `owner` file (the run id), then one `renameat2(RENAME_NOREPLACE)`
+    (`python3 -I -S`, ctypes) moves it to `<port>.lock`, failing with EEXIST if anything is there. The host's uutils coreutils 0.10.0 `mkdir` exits 0 when a concurrent creator wins between its `statx`
+    pre-check and its `mkdir(2)`, which handed four same-second suite cells data port 8110 (juniper-ml#2752). A lock made by `os.mkdir` has no owner for an instant, in which a stale teardown took it for
+    ownerless and deleted it under its new holder (review round 2), and `os.rename` would replace an empty lockdir, which is what a launcher from before the fix leaves. Exit 3 = held (not 1,
+    which an uncaught Python exception also gives); any other failure ends the allocation with `cannot take the <svc> port lock` instead of reading as `no free <svc> port in
+    <min>-<max> (all locked or in use)`. `--up` requires `python3` on `PATH`. Teardown deletes an `owner` file only when it names the run being torn down; a lock with no `owner` file (only a launcher from
+    before the fix makes one) gets a bare `rmdir`. A lock another run holds, or one that is not a lock it may remove (a symlink, an `owner` that is not a regular file or names no run, any other entry), is
+    left in place and logged, and `teardown.json` lists its port under `ports_kept` instead of `ports_released`. So a repeated `--down`, or `--all-mine` over old runs, cannot free a port whose lock names a
+    live run. A launcher from before the fix still races (its `mkdir` can be handed a lock it lost), so every checkout or worktree that runs suites must carry the fix.
   - **F-6 pid rule (binding)**: `$!` after `( cd … && nohup <server> … & )` is the backgrounded **subshell**, not the server, so no `*_up` records it. Each service's pidfile
     is written by `record_listener_pid` from `ss -tlnpH "sport = :<port>"` **after** the health gate, with the process cmdline stored alongside; teardown kills pidfile-first
-    and only after proving the pid is alive, owned by the current uid, and still running the recorded cmdline (SIGTERM then bounded SIGKILL). If the pidfile path refuses
-    (pid-gone/wrong-uid/cmdline-mismatch), `stop_service` logs `pidfile path refused — falling back to the recorded port <N>` and kills via `ss` only on that run's
-    recorded port. `artifacts/` is never deleted.
+    and only after proving the pid is alive, owned by the current uid, still running the recorded cmdline, and this run's (SIGTERM then bounded SIGKILL). If the pidfile
+    path refuses (wrong uid, cmdline mismatch, or not this run's; a pid already gone counts as stopped), `stop_service` logs `pidfile path refused — falling back to the recorded
+    port <N>` and kills via `ss` only on that run's recorded port. `artifacts/` is never deleted.
+  - **Run-ownership rule (juniper-ml#2752)**: `record_listener_pid` records, and teardown (pidfile, port fallback and relays alike) kills, only a process that is provably
+    **this run's**. `pid_is_this_runs` requires a cwd that is `$RUN_DIR` (data, recurrence and the socat relays launch from it), or one of the run-scoped launch variables naming a
+    path at or under it: data `JUNIPER_DATA_STORAGE_PATH`, cascor `JUNIPER_CASCOR_SNAPSHOTS_DIR` / `JUNIPER_CASCOR_LOG_DIR` (cascor runs from `CASCOR_SRC_DIR`), recurrence
+    `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`. No other variable counts (bash exports `OLDPWD` after a `cd`), and a value counts only when it is absolute with no `.` or `..` segment. Paths compare as
+    spelled and physically, and `--down` / `--status` refuse a run id that is not a plain name (a trailing `/` is dropped) or is a symlink in the run root; `--all-mine` skips symlinked entries. A relay is
+    also checked against the start time `relay_up` recorded in `relays/<svc>.start`: a pid that started later was reused (by an operator's shell in the run dir, say), and is left alone. The cmdline cannot decide ownership: two runs on one port record byte-identical cmdlines, and on 2026-12-02
+    `20261202T013550Z-6ce6`'s pidfile named `...-bbce`'s server. A foreign process is logged (`is NOT this run's`) and left alive, and a port that answers health with no
+    listener of ours fails the leg. When the process a pidfile names outlives teardown (its kill was refused, or it survived SIGKILL), teardown keeps the pidfile, lists the
+    service or relay under `not_stopped` in `teardown.json` and exits 1, so `run_suite` records `teardown_ok: false`. The exception is a service pid that now runs another
+    cmdline and carries no identity of the run: it was reused, the recorded process is gone, and the service counts as stopped. Teardown finds processes only through
+    pidfiles and the recorded ports' listeners, so a server of the run's own that holds no listening socket and was never recorded is not stopped, and `teardown.json`
+    still lists its service under `services_stopped` (as it lists one that never launched): run `...-6ce6`'s own juniper-data outlived its teardown that way. juniper-ml#2763
+    tracks a teardown sweep by run identity.
   - Partial-failure teardown: `do_up` writes `ports.json` before any `*_up`; on `failed=1` it logs
     `bring-up failed — tearing the partial run back down` and calls `teardown_run` (live only; not `--dry-run`), keeping `logs/` + `artifacts/` and releasing lockdirs.
   - **Recurrence service env + launch record** (W1.10 / W1.9 of `notes/JUNIPER_2026-10-03_JUNIPER-RECURRENCE_EQUITIES-END-TO-END-AUDIT-AND-DEVELOPMENT-PLAN.md`): `recurrence_up` exports
@@ -5606,7 +5630,7 @@ Optional flags on `--up`:
 
 `RUN_ID=<UTC yyyymmddThhmmssZ>-<4 hex>` under `JUNIPER_EXP_RUN_ROOT` (default `~/.local/state/juniper-experiments` — under `$HOME`, **not** `/tmp`, so a reaped sandbox cannot destroy results). Everything for the run lives inside `$RUN_DIR`: pidfiles + recorded cmdlines, `logs/`, `relays/`, `config/`, `env/launch.env`, `data/`, `equities-cache/`, `snapshots/`, `artifacts/{plots,results}/`, `ports.json`, `teardown.json`.
 
-Port locks use atomic `mkdir "$LOCK_ROOT/<port>.lock"` (`JUNIPER_EXP_LOCK_ROOT`, default `${XDG_RUNTIME_DIR}/juniper-experiments`, else juniper-ml's primary `tmp/juniper-experiments`) plus an `ss` probe. The lockdir serializes experiment launchers against each other; a foreign binder can still race — that surfaces as the service's own bind failure through the health gate.
+Port locks use an exclusive `create_lockdir "$LOCK_ROOT/<port>.lock"` (`JUNIPER_EXP_LOCK_ROOT`, default `${XDG_RUNTIME_DIR}/juniper-experiments`, else juniper-ml's primary `tmp/juniper-experiments`) plus an `ss` probe. The lockdir serializes experiment launchers that share a lock root and carry the juniper-ml#2752 fix; a binder outside that protocol can still race. That surfaces as the service's own bind failure through the health gate, or, when the other binder answers that gate, as `record_listener_pid` refusing a listener that is not this run's, after which the run's own server may outlive teardown unseen (juniper-ml#2763). `create_lockdir` publishes each lock with its `owner` file (the run id) already inside, by one `renameat2(RENAME_NOREPLACE)` of a private staging dir, never with the `mkdir` binary: uutils `mkdir` (the host's `/usr/bin/mkdir`) is not exclusive under concurrency (juniper-ml#2752). Teardown deletes an `owner` file only when it names the run; a lock with none (only a launcher from before the fix makes one) gets a bare `rmdir`, and every other lock is left in place and listed under `ports_kept` in `teardown.json`.
 
 #### Shared equities cache (W5.6, opt-in)
 
@@ -5751,7 +5775,9 @@ Gate: `tests/test_recurrence_operation_identity_and_dataset_budget.py` (`SaveMod
 
 `$!` after `( cd … && nohup <server> … & )` is the backgrounded **subshell**, not the server. No `*_up` records `$!`. After the health gate, `record_listener_pid` writes the listener from `ss -tlnpH "sport = :<port>"` plus the process cmdline. Teardown kills pidfile-first only after proving the pid is alive, owned by the current uid, and still running the recorded cmdline (sending SIGTERM, then a bounded SIGKILL).
 
-If the pidfile path refuses (pid gone, wrong uid, or cmdline no longer matches — the pid-reuse class), `stop_service` logs `pidfile path refused — falling back to the recorded port <N>` and kills via `ss` **only** on that run's recorded port. A listener still present after both attempts logs a WARNING. `artifacts/` is never deleted.
+If the pidfile path refuses (wrong uid, or cmdline no longer matches — the pid-reuse class — or the pid is not this run's; a pid already gone counts as stopped), `stop_service` logs `pidfile path refused — falling back to the recorded port <N>` and kills via `ss` **only** on that run's recorded port, and only those of its listeners that are this run's own. A listener still present after both attempts logs a WARNING. `artifacts/` is never deleted.
+
+Both paths, `bridge_down`'s relays, and `record_listener_pid` accept a process only when `pid_is_this_runs` proves it belongs to the run: a cwd that is `$RUN_DIR`, or a run-scoped launch variable (`JUNIPER_DATA_STORAGE_PATH`, `JUNIPER_CASCOR_SNAPSHOTS_DIR`, `JUNIPER_CASCOR_LOG_DIR`, `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`) naming a path at or under it (see the run-ownership rule in the Experiment Stack summary above). Two runs handed one port record byte-identical cmdlines, so when one run's pidfile named its neighbor's server (main recorded the first listener `ss` named), a cmdline match could not tell the two apart (juniper-ml#2752). A foreign process is logged as `is NOT this run's` and left alive. A pidfile whose process outlives teardown (a refused kill, or a survivor of SIGKILL; a reused pid excepted) is kept, appears under `not_stopped` in `teardown.json`, and makes `--down` exit 1.
 
 #### Partial-failure teardown (`do_up` → `teardown_run`)
 
@@ -5841,7 +5867,7 @@ The driver half is `run_experiment.py`, `run_suite.py` and `recurrence_up`, belo
 
 How the experiment tooling keeps to that (F-CON3):
 
-- `util/experiment_stack.bash --up --recurrence` starts a **private** service per run, on the first free port in **8260–8289**. A port is taken with an atomic `mkdir "$JUNIPER_EXP_LOCK_ROOT/<port>.lock"` plus an `ss` probe, so two concurrent `--up`s never get the same one, and `--down` releases it.
+- `util/experiment_stack.bash --up --recurrence` starts a **private** service per run, on the first free port in **8260–8289**. A port is taken with an exclusive `create_lockdir "$JUNIPER_EXP_LOCK_ROOT/<port>.lock"` (an atomic no-replace rename that publishes the lock with its owner inside; the host's uutils `mkdir` binary is not exclusive and once handed four concurrent cells one data port, juniper-ml#2752) plus an `ss` probe, so two concurrent `--up`s that share a lock root never get the same one, and `--down` releases it.
 - Every other listener sits outside that range. The service's own default port is **8210**; Compose publishes it on host **8211**, and `util/isolated_stack.bash --with-recurrence` also defaults to **8211**. canopy has no default recurrence URL: with `JUNIPER_CANOPY_RECURRENCE_SERVICE_URL` (or `RECURRENCE_SERVICE_URL`) unset, recurrence is unconfigured, and in Compose the value is `http://juniper-recurrence:8210`. canopy and a CLI suite therefore share a service only when someone points one at the other's listener.
 - `run_experiment.py --recurrence-url` is how that happens by hand. Pointed at a shared listener, the driver shares its lock and its model with every other caller, canopy included. Give each caller its own `--up` instead. If they do share one, `expect_operation_id` (below) turns a silently wrong prediction into a refused one, and the busy `409` names the holder; neither makes sharing safe.
 
@@ -6124,6 +6150,7 @@ Default run root is `$JUNIPER_EXP_RUN_ROOT` (falls back to `~/.local/state/junip
 Each cell writes:
 
 - `$SUITE_DIR/cells/<cell_id>/experiment.yaml` — materialized, driver-validated YAML
+- `$RUN_DIR/logs/stack_up.log` and `stack_down.log` — the launcher's whole `--up` / `--down` output (argv, exit code, stdout, stderr), kept on success and failure alike (juniper-ml#2752). An `--up` that failed before its run dir existed, or named no run, leaves `$SUITE_DIR/cells/<cell_id>/stack_up-<run_id or UTC time>.log` instead. The row records the paths as `stack_up_log` and, when `--down` ran, `stack_down_log` (`null` when the write failed; that never changes the cell's outcome).
 - `$SUITE_DIR/registry.jsonl` — append-only per-cell row (lock-safe under parallel)
 - `$JUNIPER_EXP_RUN_ROOT/index.jsonl` — `{suite_id, cell_id, run_id, outcome, run_dir}` (the suite's own index, not a directory-truth listing)
 - `$SUITE_DIR/suite_manifest.json`, `aggregate.csv`, `REPORT.md`
@@ -6175,6 +6202,12 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 | Worktree can't find cascor `src/` | Set `JUNIPER_EXP_PROJECT_DIR` to the real ecosystem root. |
 | Teardown killed the wrong process / left orphans | Pre-F-6 `$!` class — confirm pidfiles came from `record_listener_pid` (post-health `ss`), not shell `$!`. |
 | Log says `pidfile path refused — falling back to the recorded port` | Pid reuse / cmdline mismatch refused the pidfile kill; port fallback should still stop **this run's** listener. If WARNING persists, inspect `ss -tlnpH "sport = :<port>"` before reuse. |
+| Log says `… is NOT this run's` or `no listener on it is this run's` | Another run or process holds this run's port; the launcher records and kills only processes whose cwd or run-scoped launch variables name this run's `RUN_DIR` (juniper-ml#2752), so it left that one alive. Find its owner with `readlink /proc/<N>/cwd` and `tr '\0' '\n' </proc/<N>/environ \| grep juniper-experiments` (the filter matters: process environments here hold API tokens). Two experiment runs on one port usually means a lock root that is not shared (e.g. `XDG_RUNTIME_DIR` unset in one caller), or a launcher from before juniper-ml#2752's fix. When `no listener on it is this run's` failed this run's `--up`, the run's own server may still be running with no socket, which teardown cannot see: find it the same way, by a cwd or launch variable naming this `RUN_DIR`, and stop it by hand (juniper-ml#2763). |
+| `--down` exits 1 with `NOT stopped` (and `not_stopped` in `teardown.json`) | The process a pidfile names is still alive: its kill was refused (another run's process, or one of this run's that no longer runs the recorded cmdline) or it survived SIGKILL. Its pidfile is kept; read the lines above the summary to see which, then stop this run's own processes by hand. |
+| `port <N>: its lock is held by run <id> … left in place` | Teardown found another run's `owner` file in that port's lockdir, so it did not free a port a live run holds. Expected on a repeated `--down` or `--all-mine`. `teardown.json` lists the port under `ports_kept`. |
+| `port <N>: … left in place` saying the lockdir is a symlink or not a directory, holds another entry, or has an `owner` that is not a regular file or names no run; or `could not remove …` | Teardown would not, or could not, remove that lock: it cannot prove the lock is this run's, or the `rmdir` failed. Nothing was deleted through a symlink. The port is under `ports_kept`, and every launcher skips it until the lockdir is gone: check that no run holds the port (`ss -tlnp 'sport = :<N>'`), then remove the lockdir by hand. |
+| `relay/<svc>: pid <N> started after the relay did … not stopping it` | The relay died before teardown and its pid now belongs to another process (its start time differs from the one `relay_up` recorded in `relays/<svc>.start`). Nothing to do: the relay is gone, and the process using its pid was left alone. |
+| `--up` says `cannot take the <svc> port lock … (create_lockdir exit N)` | The lock primitive failed, not the range: `127` = no `python3` on `PATH`; `2` = the lock root is missing or unwritable, the owner file could not be written, or the C library has no `renameat2` (stderr says why). Exit 3 means "held" and only moves on to the next port. |
 | `--status` says UNSCRAPED | Expected without `--grafana-bridge`; opt in only when `socat` + deploy `prometheus/targets/` are available. |
 | Driver exit `2` on YAML | Unknown block/key, missing `experiment.seed`, or rule-6 infra key — see stderr. |
 | Driver exit `2` `POST /v1/datasets rejected (422)` on csv_import | Source over the 128 MiB cap without opt-in — [CSV Import Byte Cap](#csv-import-byte-cap). |

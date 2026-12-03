@@ -146,7 +146,7 @@ forks, each fork about 0.65M tokens.
 - **A `SUBLINES` line over about 501 characters** makes a pass line over 512: move a clause to the item's
   continuation line (round 33's PR body draft).
 - **The worktree guard** refuses `cd`, compound commands mixing `$(…)` or loops with git, and `bash -n` in a compound:
-  one plain command per call. The host's `grep` is ugrep (complexity limits, honours `.gitignore`): use `command grep`.
+  one plain command per call. The host's `grep` is ugrep (complexity limits, honors `.gitignore`): use `command grep`.
 - **MEMORY.md** is about 20.4 KB (target 20 KB, not the hook's 17.1): retire entries into hubs, never strip hooks.
 
 ## Owner questions still open

@@ -51,7 +51,7 @@ before any review round.
 2. **File the findings two peer arcs handed over on 2026-09-24**, as a new ledger phase, through the consensus
    procedure. Re-derive each before filing; decline or withdraw with a reason.
 
-   **(a) From the defect-register arc (round 42).** Its §4.9 routes canopy behaviour to this ledger. **Ids
+   **(a) From the defect-register arc (round 42).** Its §4.9 routes canopy behavior to this ledger. **Ids
    F-CANOPY-060 to -062 are RESERVED for these and were given to that arc to cite**; use them, or mark one
    WITHDRAWN if re-derivation refutes it:
    - **F-CANOPY-060** (NIT/LOW, pre-existing, no owner yet): the dataset-shortfall prompt drops juniper-data's

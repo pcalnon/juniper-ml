@@ -106,7 +106,7 @@ discharged: the override exists, but see 2.2.
 there.
 
 This was **deliberately not lifted** in ml#1120, and the reason is the task: the override exists,
-but `run_suite` cannot verify the **installed** cascor honours it. Against a pre-#523 cascor the
+but `run_suite` cannot verify the **installed** cascor honors it. Against a pre-#523 cascor the
 export is silently ignored and parallel cells race the shared log exactly as before, **with no
 signal** — a silent return of the evidence-destruction bug.
 
@@ -191,7 +191,7 @@ The predecessor described the E2E stack as actively training at 7/10 units; that
 (steam/slack/gnome, 5-66 MiB) — **no training compute**. It does not return empty; do not read a
 non-empty list as contention.
 
-### 4.1 `JuniperCascor1` + a stale checkout: NEITHER tier honours Q-6 today — version equality is not a drift check
+### 4.1 `JuniperCascor1` + a stale checkout: NEITHER tier honors Q-6 today — version equality is not a drift check
 
 This is the trap worth carrying forward. `importlib.metadata.version('juniper-cascor')` reports
 **0.9.0**, pyproject says **0.9.0**, so `test_version_matches_pyproject` passes and the env looks
@@ -211,10 +211,10 @@ checkout-shared log. So a direct-CLI run resolving through that shadowed module 
 
 **Scope this precisely, and mind the second condition.** The shadow defeats only the **import-time
 constants** tier: both service helpers read the env *before* the constants import, so a **service**
-still honours the override — **but only when launched from a checkout carrying #523**, because those
+still honors the override — **but only when launched from a checkout carrying #523**, because those
 helpers live in the checkout, not site-packages. At `3857d1e` (where the primary cascor checkout sat
 when this was written, §7) `_resolve_log_dir` has no `os.environ.get` at all and goes straight to the
-constants import. So on this host as configured, *neither* path honours Q-6 until the checkout is
+constants import. So on this host as configured, *neither* path honors Q-6 until the checkout is
 synced. `experiment_stack.bash`'s `cascor_up` launches from `CASCOR_SRC_DIR`, so **syncing the checkout
 fixes both paths** for normal invocations: CWD precedes site-packages on `sys.path`, so an import
 rooted in `src/` (which is where the direct CLI and the §6 pytest both run) resolves to the checkout

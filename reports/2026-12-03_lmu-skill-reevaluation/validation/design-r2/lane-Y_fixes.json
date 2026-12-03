@@ -1,0 +1,132 @@
+[
+ {
+  "id": "Y-3a",
+  "old": "**Estimation variance**: the readout's free directions (15 x d memory columns, or 256 RFF features) against 189 to 1,263 training windows per fold swamp any signal of plausible size",
+  "new": "**Estimation variance**: the readout's free directions (15 x d memory columns, or min(256, n) RFF features, since the RFF readout caps its feature count at the fold's n training windows: `readouts.py` line 391) against 189 to 1,263 training windows per fold on one ticker and 945 to 6,315 on a five-ticker pool (its C.2) swamp any signal of plausible size"
+ },
+ {
+  "id": "Y-14",
+  "old": "`model.py` lines 8 to 14 cite them.",
+  "new": "`model.py` lines 8 to 18 cite them."
+ },
+ {
+  "id": "Y-12",
+  "old": "(`tests/test_lmu_model.py` lines 33 to 37 compare `rollout_batch` with `rollout`, which share `V` and `Vinv`)",
+  "new": "(`tests/test_lmu_model.py` lines 33 to 42 compare `rollout_batch` with `rollout` at d 12, `rtol=1e-6`, and the two share `V` and `Vinv`)"
+ },
+ {
+  "id": "Y-13a",
+  "old": "R1 cites #248; L0 extends it.",
+  "new": "R1 is to be re-checked against #248 (the adjacent arc's handoff of 2026-12-03); L0 extends it."
+ },
+ {
+  "id": "Y-2a",
+  "old": "juniper-data joins SEC share counts as-of on their `filed` date with no split adjustment (`generator.py` lines 985 to 993) and sets `market_cap = close * total_shares` (line 1026) with `close` split-adjusted (line 1107; `defaults.py` lines 138 to 146); `fundamentals_fill: \"zero\"`, in 36 of 36 study registry entries, fills 0.0 (line 1029).",
+  "new": "juniper-data 0.17.1, the wheel that minted the study's datasets (its B.6; equal to tag `v0.17.1`), joins SEC share counts as-of on their `filed` date with no split adjustment (`generator.py` lines 881 to 889) and sets `market_cap = close * total_shares` (line 922) with `close` split-adjusted (line 1003; `defaults.py` lines 138 to 146); `fundamentals_fill: \"zero\"`, in 44 of 44 study registry entries (36 in `datasets.json`, 8 in `datasets_confirmation.json`), fills 0.0 (line 925). juniper-data `main`, which the primary checkout holds (later code, still versioned 0.17.1), has the same statements at lines 985 to 993, 1026, 1107 and 1029."
+ },
+ {
+  "id": "Y-4",
+  "old": "| \"Abar is a contraction\" (docstring lines 93 to 95) is false in the 2-norm for d >= 4 (L0: J11) | The numerical abscissa of `A` runs from +1.6 at d 4 to +130.4 at d 32, and the largest \\|\\|expm(A h)\\|\\|_2 over h is 1.15 (d 4), 1.35 (8), 1.60 (16), 1.92 (32); every eigenvalue's real part is negative, so stability holds. |",
+  "new": "| \"Abar is a contraction\" (docstring lines 94 to 95) is false in the 2-norm for d >= 3 (L0: J11) | The numerical abscissa of `A` is negative at d 1 and 2 (-1.0 and -0.59; contractions there) and runs from +0.65 at d 3 and +1.6 at d 4 to +130.4 at d 32, and the largest \\|\\|expm(A h)\\|\\|_2 over h is 1.09 (d 3), 1.15 (4), 1.35 (8), 1.61 (16), 1.91 (32); every eigenvalue's real part is negative, so stability holds. |"
+ },
+ {
+  "id": "Y-13b",
+  "old": "(R5 is not merged, and the no-stacks hold stands until\n  that session lifts it)",
+  "new": "(the fix for R5's issue, juniper-ml#2752, has not landed, and the no-stacks hold stands until\n  that session lifts it)"
+ },
+ {
+  "id": "Y-13d",
+  "old": "(R1 cites it)",
+  "new": "(R1 is to be re-checked against it)"
+ },
+ {
+  "id": "Y-17",
+  "old": "- every Python process runs with `PYTHONDONTWRITEBYTECODE=1` (two round-1 lanes wrote gitignored bytecode, one into\n  the primary juniper-recurrence checkout);",
+  "new": "- every Python process runs with `PYTHONDONTWRITEBYTECODE=1` and `-B` (two round-1 lanes wrote gitignored bytecode, one\n  into the primary juniper-recurrence checkout; `-I`, which reading fetched files calls for, ignores every `PYTHON*`\n  variable, so the variable alone does not stop a write: round 2's lane Y wrote one cache file into its own output\n  directory that way);"
+ },
+ {
+  "id": "Y-6",
+  "old": "which point\n  into unprotected live run directories under `~/.local/state/juniper-experiments/`;",
+  "new": "which point\n  into unprotected live run directories (32 of the 44 entries under `~/.local/state/juniper-experiments/`, the 12\n  development datasets under juniper-harcot's `reports/studies/first-readout-sweep-20261118T010315Z/cells/`);"
+ },
+ {
+  "id": "Y-5",
+  "old": "the theta' = 0 decoder matches 1 to second order for d >= 3, not exactly",
+  "new": "the theta' = 0 decoder equals 1 + O(s^d) for every d: its Taylor coefficients of orders 0 to d - 1 match 1 exactly and that of order d does not (-1/60 at d 3, -1/840 at d 4), so all d orders are checked, not only the second"
+ },
+ {
+  "id": "Y-7a",
+  "old": "(levels near 150, a constant 28.69, a 2.5e12 market cap)",
+  "new": "(levels near 150, a constant 28.69, market caps up to 3.1e12 on the development datasets and 5.0e12 on C3's megacap5)"
+ },
+ {
+  "id": "Y-15a",
+  "old": "the docstring's omega is 2 rad/s",
+  "new": "the docstring's figures use omega = 2 rad/s, the cited script's (`util/ad-hoc/verify_delta_t_reference_code.py` line 170)"
+ },
+ {
+  "id": "Y-15b",
+  "old": "6x worse at d 28, 14x to 37x at d 32",
+  "new": "6x to 8x worse at d 28, 14x to 37x at d 32"
+ },
+ {
+  "id": "Y-7b",
+  "old": "each feature's input scale (raw levels, up to a market cap near 2.5e12)",
+  "new": "each feature's input scale (raw levels, up to a market cap of 3.1e12 on the development datasets and 5.0e12 on C3's megacap5)"
+ },
+ {
+  "id": "Y-1b",
+  "old": "each dataset's `data_quality` meta and the\nregistries (`datasets.json`, `datasets_confirmation.json`, same directory);",
+  "new": "each dataset's meta (`<source_run>/data/<dataset_id>.meta.json`, beside its NPZ in the run directory its registry\nentry names, and not in the archive: LD copies the 44 into its evidence with their sha256 before relying on them) and the\nregistries (`datasets.json`, `datasets_confirmation.json`, same directory);"
+ },
+ {
+  "id": "Y-2b",
+  "old": "juniper-data's generator at the minting\nversion (0.17.1, the study's B.6), read, never changed;",
+  "new": "juniper-data's generator at the minting\nversion (the 0.17.1 wheel in `JuniperData`, equal to tag `v0.17.1`, the study's B.6; not the primary checkout, which is\n`main`, later code still versioned 0.17.1), read, never changed;"
+ },
+ {
+  "id": "Y-1a",
+  "old": "| LD3 | each dataset's `data_quality` flags (`actions_present`, `shares_quality`) and its meta checksum against the registry (the generator records, rather than refuses, incomplete upstream responses: `generator.py` lines 879 to 886) | present and complete |",
+  "new": "| LD3 | each dataset's meta against the registry: its `checksum` and its `data_quality`. At the minting version, 0.17.1, `data_quality` records share-count problems only and is null when there are none; there is no `actions_present` flag, and an absent `dividend` or `split_ratio` column is set to 0.0 without any record (0.17.1 `generator.py` lines 793 to 798). The record-rather-than-refuse guard (`generator.py` lines 879 to 890 on juniper-data `main`) came after 0.17.1, so an absent corporate action shows only against the actions known for each ticker (LD1, LD7). Round 2 read all 44 metas: every `data_quality` null, every `checksum` equal to the registry's | every meta present, its checksum equal to the registry's; every known split and dividend present in the action columns |"
+ },
+ {
+  "id": "Y-3b",
+  "old": "and Nagel's 2025 account of what it computes when features outnumber training rows, as in the study's fold 0 (256\n  features, 189 training windows: its A.2).",
+  "new": "and Nagel's 2025 account of what it computes when features approach or outnumber training rows. In the study's fold 0\n  (189 training windows: its A.2) the RFF readout's 256 requested features are capped at the fold's rows (`readouts.py`\n  line 391, `d_out = min(n_features_out, n)`; the harness's prototype keeps the cap), so P equals T there and never\n  exceeds it, while the linear readout at d 16 has 242 design columns (240 memory columns, `target_dt` and the bias)\n  against 189 rows."
+ },
+ {
+  "id": "Y-10",
+  "old": "(`expand_nested` expands only\nnested Functional models)",
+  "new": "(`expand_nested` expands only\nnested models, Functional or Sequential, and the LMU is a layer)"
+ },
+ {
+  "id": "Y-11",
+  "old": "(`model.py` lines 256 to 281: three nodes, and `d`, `theta`, `time_unit`, `n_features` and the readout kind only)",
+  "new": "(`model.py` lines 256 to 281: three nodes and three edges, one of them the memory's recurrent self-edge, and a meta of `n_units` 0, `task_type`, `theta`, `d`, `time_unit`, `n_features` and the readout kind only)"
+ },
+ {
+  "id": "Y-3c",
+  "old": "`readouts.py` lines 335 to 407 fit the weights on 256 random features, not on memory columns",
+  "new": "`readouts.py` lines 335 to 407 fit the weights on min(256, n) random features, n being the fold's training windows (line 391), not on memory columns"
+ },
+ {
+  "id": "Y-8",
+  "old": "and the unmerged branch `fix-mackey-glass` (`9e28b7f6`, 2020-01-10)",
+  "new": "and the unmerged branch `fix-mackey-glass` (head `40df9279`, 2020-01-10, which only adds three trained `.hdf5` models; the notebook and `lmu.py` fix is its parent `9e28b7f6`, the same day)"
+ },
+ {
+  "id": "Y-9",
+  "old": "Matrices only: its transitions are float32 torch with bilinear but no ZOH (`zoh` raises `NotImplementedError`), and `hippo.py` imports torch and einops",
+  "new": "Matrices only: its transition classes (`src/models/hippo/transition.py`) are float32 torch with bilinear but no ZOH (`AdaptiveTransition.zoh` raises `NotImplementedError`, lines 146 to 147), and `hippo.py` imports torch and einops"
+ },
+ {
+  "id": "Y-16",
+  "old": "the raw-input carried rows detected R2 0.02 and 0.05 0 times in 20 and 0.10 only 2 or 3 times in 20",
+  "new": "the raw-input rows (linear ridge 1e4, and carried row (a), RFF ridge 1e5) detected R2 0.02 and 0.05 0 times in 20 and 0.10 only 2 or 3 times in 20"
+ },
+ {
+  "id": "Y-13c",
+  "old": "R1 cites #248; R4 cites #562 and does not change those two\ncolumns; R5 (juniper-ml#2752) is not merged, and the no-stacks hold stands.",
+  "new": "R1 is to be re-checked against #248; R4 is to cite #562 and does not change those two\ncolumns (that session's handoff of 2026-12-03); the fix for R5's issue, juniper-ml#2752, has not landed, and the no-stacks\nhold stands."
+ }
+]

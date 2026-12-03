@@ -91,7 +91,7 @@ Nothing is owed unless the owner asks. What remains:
       - `HANDOFF_…owner-calls-open.md` item 5 kept it while that session lived, and the 2026-10-30 ruling did not name it.
       - On the owner's signal, preserve its `tmp/` first, then apply the gates. The 2026-10-30 ruling kept evidence only, without regenerable parts; whether that applies here is the owner's call.
    5. **Three open low items, in two rows of `…FLOOD-3-DISPOSITION.md` §4** (the juniper-data row and the new cascor row). A session may fix them on the owner's word.
-      - juniper-data's `make coverage` does not run CI's per-file gate (a behaviour change).
+      - juniper-data's `make coverage` does not run CI's per-file gate (a behavior change).
       - juniper-data's `.github/workflows/agents-md-touch-up.yml:80` pins `actions/checkout@v7.0.1` by tag. Pinning it also means editing `docs/ci_cd/CICD_REFERENCE.md:256`, which names the exception; the pin table at `:260` already holds the SHA.
       - juniper-cascor's upload comment in `.github/workflows/ci.yml` ("165 of 165 uploads succeeded over 200 runs") and `util/ad-hoc/2026-10-27_bandit_sarif_upload_survey.py`'s docstring rest on the blind step-conclusion measure. The fix is a comment and a docstring, plus, if wanted, a failure count read from the check run's error annotations.
    6. **Promote claim-backing scripts?** This is carried from `HANDOFF_…owner-calls-open.md`. No list exists: neither ledger marks a script as claim-backing.

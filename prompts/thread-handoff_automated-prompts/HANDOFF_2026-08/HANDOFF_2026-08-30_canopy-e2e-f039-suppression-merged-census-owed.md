@@ -69,7 +69,7 @@ only time the panel matters. An idle census certifies that as FIXED.
   **stack** ran from (`--canopy-src` / `$CANOPY_SRC_DIR`, else primary), because a fix under test normally
   lives in a worktree while the primary sits on main. No census in this arc ever recorded its build.
 - `topology_growth` derives from per-session server truth and **says so, in the artifact and on stdout**,
-  when `hidden_units` never moved. A static-topology census is now self-labelling.
+  when `hidden_units` never moved. A static-topology census is now self-labeling.
 
 So: bring the stack up, **start a training run**, then census at N>=11 with `--canopy-src` pointed at
 whatever build you are testing.
@@ -80,8 +80,8 @@ whatever build you are testing.
   run (`util/ad-hoc/e2e_f039_renderer_apply.py`) and its result is in the ledger: 7 responses, 5,556
   actions, 126 naming the graph, **none carrying the figure**, lifecycle complete with exact itempaths.
   Following that item buys a measurement the ledger already holds.
-- **F-CASCOR-002 was P2 in its header and P1 in its own UPGRADE section.** Synchronised to P1 (a
-  synchronisation, not a new judgement) and filed as juniper-cascor#602. Triage counts moved accordingly.
+- **F-CASCOR-002 was P2 in its header and P1 in its own UPGRADE section.** Synchronized to P1 (a
+  synchronization, not a new judgment) and filed as juniper-cascor#602. Triage counts moved accordingly.
 
 ## Remaining work
 

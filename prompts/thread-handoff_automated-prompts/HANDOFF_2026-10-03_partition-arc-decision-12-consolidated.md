@@ -152,7 +152,7 @@ closing keywords, safe_merge exit 0, a release cut under an open PR, and freezin
   - aim at least one lane at identity, versioning and legality;
   - record the findings in a new section, and do not re-edit the frozen text (`notes/JUNIPER_2026-08-30_JUNIPER-ECOSYSTEM_PARTITION-IMPLEMENTATION-PLAN.md` §9 precedent);
   - after a lane reports, re-read live state;
-  - archive every lane report verbatim. Round 3 of the three PRs (lane D) was **not archived**; its findings exist only as summarised in H-0924. Those findings were: #434 MERGE, #431 MERGE-WITH-FIXES, #212 MERGE `[UNVERIFIED — from H-0924, which was not validated]`.
+  - archive every lane report verbatim. Round 3 of the three PRs (lane D) was **not archived**; its findings exist only as summarized in H-0924. Those findings were: #434 MERGE, #431 MERGE-WITH-FIXES, #212 MERGE `[UNVERIFIED — from H-0924, which was not validated]`.
 - **Mirror rulings and round outcomes on juniper-data#423.** Round 2's outcome is posted there, and v3's must be posted too.
 
 ### #434 residue (item 2)
@@ -241,7 +241,7 @@ python3 util/ad-hoc/2026-09-23_partition_provenance_v2_citation_check.py | tail 
 | Rival-implementation check: look for an open or just-merged PR on the same issue before starting and again before merging | H-0923 §4 | A standing practice, carried into the traps | — |
 | `docs/REFERENCE.md` and plan §10 updates once #422 merged | H-0909 §10.5 | Done in juniper-ml#2043 | H-0909 §10.5 `[NOT RE-PROBED — from HANDOFF_2026-09-09_…md, validated by its §10.7 consensus]` |
 | V-2 | H-0909 §10.4 | Measured 2026-08-29 (+0.0088, 95 % CI [−0.0136, +0.0311]); only V-3 is owed | `notes/JUNIPER_2026-08-29_JUNIPER-ECOSYSTEM_GATED-MEASUREMENTS-RESULTS.md` `[NOT RE-PROBED — from HANDOFF_2026-09-09_…md §10.4, validated by consensus]` |
-| juniper-data-client#213 (dispatch runs cancelled by receivers' pushes) | H-0924 Completed | Correction posted; the issue is still OPEN with no work item. Carried in item 5 as "no owner" | GraphQL `[VERIFIED 2026-10-03]` |
+| juniper-data-client#213 (dispatch runs canceled by receivers' pushes) | H-0924 Completed | Correction posted; the issue is still OPEN with no work item. Carried in item 5 as "no owner" | GraphQL `[VERIFIED 2026-10-03]` |
 
 ## Git state
 

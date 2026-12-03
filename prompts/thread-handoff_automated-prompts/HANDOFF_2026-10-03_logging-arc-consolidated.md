@@ -105,7 +105,7 @@ Continue the juniper-cascor logging redesign
 
 | # | Finding | Fix target |
 | --- | --- | --- |
-| B1 | 28.25 % is a weighting defect. `util/ad-hoc/2026-09-23_p02_matcher_adequacy_check.py` weights builtins by pstats caller-edge CALL counts, which are degenerate in some profiles: `worker-1443178-df56f058.prof` has an edge sum of 1. Edge self-time gives **29.2 %** (≈10.80 s), which is A3's STRICT bound, not a looser one. The gate's decision is unchanged. | `…ROADMAP.md` decision-1 CORRECTION (:718, :723–725); `HANDOFF_2026-09-22_…` row 8; close §8.2's dissent in A3's favour |
+| B1 | 28.25 % is a weighting defect. `util/ad-hoc/2026-09-23_p02_matcher_adequacy_check.py` weights builtins by pstats caller-edge CALL counts, which are degenerate in some profiles: `worker-1443178-df56f058.prof` has an edge sum of 1. Edge self-time gives **29.2 %** (≈10.80 s), which is A3's STRICT bound, not a looser one. The gate's decision is unchanged. | `…ROADMAP.md` decision-1 CORRECTION (:718, :723–725); `HANDOFF_2026-09-22_…` row 8; close §8.2's dissent in A3's favor |
 | B2 + B3 | Under decision 5's A2-bind, `Logger.<level>` IS the default `BoundLogger`'s bound method (`util/ad-hoc/2026-09-10_p41_a2bind_prototype.py:128`), so #680's `test_path_a_resolves_the_real_caller` WOULD catch an extra hop. New obligation: **P4.1 keeps that test green without editing its expectations**, whether or not P2.1 ships first. Optional extra below. | `…ROADMAP.md` §5 P2.1(c) CORRECTION (:351–354), P4.1 ADDED block (:498, :502–504); `HANDOFF_2026-09-22_…` §8.2 (:461–464) |
 | B4 | The 35 live markers come from **14** consumer scripts; 18 is the number of files with any anchor | `…ROADMAP.md:197`; `…RECONCILIATION.md:465`; row 21 |
 | B5 | "Phase 1 complete" overstates it: #670's per-level test gap and #679 remain | row 13; zebra's decision-10 UPDATE |
@@ -150,12 +150,12 @@ Continue the juniper-cascor logging redesign
 - 5.5: a probe must not reconstruct the code under test. P0.4(d)(i) was exactly such a constants check;
 - 5.9: `git grep -E '(?:…)'` returns empty silently.
 
-**Owner rulings in force** (`…ROADMAP.md` §13.1) [UNVERIFIED — summarised from `HANDOFF_2026-09-24_logging-arc-p04-merged-finish-round-2-then-p21.md`, not validated; only decision 6's text was re-read]:
+**Owner rulings in force** (`…ROADMAP.md` §13.1) [UNVERIFIED — summarized from `HANDOFF_2026-09-24_logging-arc-p04-merged-finish-round-2-then-p21.md`, not validated; only decision 6's text was re-read]:
 
 - decision 1: P2 runs, because the gate cleared 10 %;
 - decision 4: converge the mirror;
 - decision 5: A2-bind;
-- decision 6 UPDATE, quoted from `…ROADMAP.md:793–797`: "**P6.4 RULED, hot files ONLY.** The owner authorised `%`-args conversion in `candidate_unit.py` and `cascade_correlation.py`; shipped as cascor#675, 220 sites. … **widening needs a fresh ruling.**" [VERIFIED 2026-10-03: `sed -n 790,800p`];
+- decision 6 UPDATE, quoted from `…ROADMAP.md:793–797`: "**P6.4 RULED, hot files ONLY.** The owner authorized `%`-args conversion in `candidate_unit.py` and `cascade_correlation.py`; shipped as cascor#675, 220 sites. … **widening needs a fresh ruling.**" [VERIFIED 2026-10-03: `sed -n 790,800p`];
 - decision 7;
 - decision 10: P1.4 → hoisted guard + `%`-args, not `log_if_enabled`.
 - Merge approval was granted for the 2026-09-23 session only, so **treat it as expired**.

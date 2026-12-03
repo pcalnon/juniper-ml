@@ -16,7 +16,7 @@ do not arm auto-merge on your own initiative):
 | PR | what | state at handoff |
 |---|---|---|
 | **cascor#589** (`fix/shutdown-joins-training-before-sigterm-exit`, base `d2d1069`) | the fix: `TrainingLifecycleManager.shutdown()` joins training (3 s bound) and releases the pool + shared memory explicitly; lifespan awaits it via `asyncio.to_thread` | **MERGED 2026-08-26 07:13Z** (merge commit `67d7ea35`, head `1ba34482` — includes the docstring correction from the factual review). **Update 02:5x CDT 08-26:** the primary checkout was advanced to `67d7ea35` by another actor before the T6 launch, so it is the SHA the campaign pinned — **the fix is already live in the running services**; no post-completion pull is needed (§3.2). |
-| **ml `docs/shm-leak-mechanism-corrected-sigterm-reraise`** (the PR that carries this handoff — opened together with it, so its number is only knowable from `gh pr list`) | §6.5 correction to the characterisation note + the probe, the repro script, three evidence reports, and this handoff | OPEN once this file is visible on GitHub; if you are reading it from a worktree and `gh pr list --repo pcalnon/juniper-ml` shows no such branch, the PR was never opened and these seven files exist nowhere else — open it (§6) |
+| **ml `docs/shm-leak-mechanism-corrected-sigterm-reraise`** (the PR that carries this handoff — opened together with it, so its number is only knowable from `gh pr list`) | §6.5 correction to the characterization note + the probe, the repro script, three evidence reports, and this handoff | OPEN once this file is visible on GitHub; if you are reading it from a worktree and `gh pr list --repo pcalnon/juniper-ml` shows no such branch, the PR was never opened and these seven files exist nowhere else — open it (§6) |
 
 Merge mechanics are the predecessor's §5 (auto-merge preconditions, never `update-branch` the moment
 a PR goes BEHIND, compare `.base.sha`, waiters get killed). Both `--auto` preconditions were
@@ -50,7 +50,7 @@ The predecessor asked *"why did the existing interrupt not fire?"* and offered t
   original signal handlers when `serve()` returns and then `signal.raise_signal()`s every captured
   signal. Python leaves SIGTERM at `SIG_DFL`, so the kernel terminates the process **within
   milliseconds of the lifespan's shutdown stanza returning — no `atexit`, no interpreter
-  finalisation, no thread joins**. (The SIGTERM→death latency is ~0.2 s, almost all of it
+  finalization, no thread joins**. (The SIGTERM→death latency is ~0.2 s, almost all of it
   uvicorn's own shutdown tick *before* the stanza; the probe's thread was last seen ~1 ms before
   the stanza's mark, never after.) SIGINT is the only stop probed that unwinds normally (Python's
   handler raises `KeyboardInterrupt`); no other signal was tested.
@@ -72,7 +72,7 @@ The predecessor asked *"why did the existing interrupt not fire?"* and offered t
   excludes the hang.
 - The cooperative interrupt (`_handle_event` → `_check_for_interrupt` → `TrainingInterrupted`)
   is sound; it simply never got the milliseconds it needed. **No engine change was required**, and
-  the characterisation note's §6.4 item 2 (= the predecessor's §2.4 step 2: a stop check in
+  the characterization note's §6.4 item 2 (= the predecessor's §2.4 step 2: a stop check in
   `train_output_layer`) is unnecessary. The predecessor's §2.3 candidates 1–2 were refuted by
   code, so nobody re-derives them: (1) `_run_training` drives
   `self.model.fit(…, on_event=self._handle_event)` — the sink is wired; (2) the `_stop_event` at
@@ -135,7 +135,7 @@ waiting on a distributed round).
 Tests: `TestShutdown` gains four tests (join-before-return; bounded + still-releases when the fit
 ignores the stop, constant patched to 0.2 s; releases when idle; a failing hook does not mask the
 next). `test_app_startup_tasks.py` gains a source guard for the `to_thread` line;
-`test_api_app.py` gains a behavioural test (no running loop visible inside `shutdown()`).
+`test_api_app.py` gains a behavioral test (no running loop visible inside `shutdown()`).
 **Fail-first was proven**: the four fail against the original body on the specific assertions
 (`shutdown() returned with the training future still running`; hooks called 0 times).
 
@@ -260,7 +260,7 @@ it then.
    appeared during the window and the list may name ITS pending block — do not `rm`. The script
    never removes anything itself. (This guard was added after the cold-successor review; the two
    archived runs predate it but were verified peer-free by hand — no host cascor process existed
-   and the deploy stack is containerised.)
+   and the deploy stack is containerized.)
 8. **`open_signed_pr.py --dry-run` prints the base sha it will pin** — ml `main` moved from
    `45c2f4fc` to `1ac6e767` during this session; re-run the staleness guard
    (`git diff --stat origin/main -- <path>`) immediately before the real call.
@@ -281,7 +281,7 @@ gh pr list --repo pcalnon/juniper-cascor --state open    # #584 collision check
 ls -1 /dev/shm | grep -c '^juniper_train_'   # 10 at handoff
 ls -1 /dev/shm | grep -c '^sem.mp-'          # 90 at handoff
 
-# uvicorn behaviour (3 s, no GPU, ports 18991-18993)
+# uvicorn behavior (3 s, no GPU, ports 18991-18993)
 $PY "$WT/util/ad-hoc/uvicorn_sigterm_atexit_probe.py"
 
 # the live repro / fix verifier (GPU, ~1 min; refuses over a T6 listener on 8230-8259)
@@ -345,7 +345,7 @@ adversarial SOP), against the draft as first written:
 |---|---|---|
 | **amputation** (a fork with the session's full context) | **2 blockers, 9 major, 8 minor.** The handoff file itself was missing from the ml PR's file list (it would have existed nowhere once the worktree was cleaned); PR numbers were placeholders; "verified live" overstated what an isolated, output-phase-only repro showed; the fix cannot reach the host until the primary checkout is pulled, which the T6 agreement forbids mid-campaign; a new ledger pair was attributed to one cause when three are possible; the rsync recipe as abbreviated would have copied the protected snapshot archive into `/tmp`; the scratch trees are ephemeral and were the only copy of the full repro logs; the predecessor's §5–§8 and the ml#1340 collision had been dropped; the budget claim omitted the liveness join. | all 19 |
 | **cold successor** (fresh agent, executed §5 read-only) | **1 blocker, 1 major, 8 minor.** The blocker was real and in the *script*, not the prose: `shm_created_by_run.txt` was a raw before/after diff of all of `/dev/shm`, so a peer cascor's entries could be mis-attributed and then `rm`'d by the residue step — fixed with a cwd-keyed peer-cascor guard (refuse at start, re-check at end, `leak_lists_safe_to_remove` in the report) plus prefix filtering. The major: the patched tree had no stated durable location or rebuild recipe (now §5/§6). Minors: two "§6.4" mis-citations, the #584 overlap overstated (only `manager.py`, hunks far apart, no test-file overlap), the fleet audit is empty as scoped (zero `atexit` hits in data/canopy/recurrence), absolute ledger counts vs "one new pair", the 08-24 evidence file not named. It verified every number in §1's table, the git state, uvicorn 0.46.0, `allow_auto_merge` on both repos, and reproduced the sandbox trap (§4.3) verbatim. | all 10 |
-| **factual re-probe** (fresh agent, re-derived every number from the sources; 94 tool calls) | **3 wrong, 11 softer.** Wrong: "~0.2 s *after the stanza returns*" (the 0.2 s is SIGTERM→death; death follows the stanza within ms — the same error sat in #589's docstring and the memory note, both corrected); "the predecessor's §6.4 item 2" (it is the characterisation note's §6.4 / the predecessor's §2.4); "the fleet runs 0.46.0" (0.40 / 0.46 / 0.49 across host envs, 0.52.4 in every lockfile). Softer: the "+1.5 s" escalation is 1 s + 0.5 s *per stuck worker*, not a bound; "real GPU training" is unverifiable from the logs; the 8259 tripwire bound comes only from the T6 owner's message; trap 3's trigger list was wrong in detail; the fail-first run was not archived (now `reports/…/fail_first_unfixed_shutdown_tests.log`); the unit count is a dot-count from a `-qq` run. It independently re-ran the probe and the fail-first tests, confirmed every repro number byte-for-byte against the run dirs, and confirmed the fix diff matches §2 exactly. | all 14 |
+| **factual re-probe** (fresh agent, re-derived every number from the sources; 94 tool calls) | **3 wrong, 11 softer.** Wrong: "~0.2 s *after the stanza returns*" (the 0.2 s is SIGTERM→death; death follows the stanza within ms — the same error sat in #589's docstring and the memory note, both corrected); "the predecessor's §6.4 item 2" (it is the characterization note's §6.4 / the predecessor's §2.4); "the fleet runs 0.46.0" (0.40 / 0.46 / 0.49 across host envs, 0.52.4 in every lockfile). Softer: the "+1.5 s" escalation is 1 s + 0.5 s *per stuck worker*, not a bound; "real GPU training" is unverifiable from the logs; the 8259 tripwire bound comes only from the T6 owner's message; trap 3's trigger list was wrong in detail; the fail-first run was not archived (now `reports/…/fail_first_unfixed_shutdown_tests.log`); the unit count is a dot-count from a `-qq` run. It independently re-ran the probe and the fail-first tests, confirmed every repro number byte-for-byte against the run dirs, and confirmed the fix diff matches §2 exactly. | all 14 |
 
 Three lessons this round: (1) the only BLOCKER that could have damaged something was in a
 *script*, and only the lens that executed the document found it — prose review would not have;
