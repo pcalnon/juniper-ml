@@ -197,10 +197,10 @@ the procedure working rather than redundancy.
 
 **Lane A (measurement re-creation)** confirmed all seven claims it was given and **refuted one
 sub-claim by execution**: "No `dataset_id` churn … *and it mints no artifact at all*." The churn
-half survives — 12/12 non-`false` rows hash byte-identically, measured by materialising
+half survives — 12/12 non-`false` rows hash byte-identically, measured by materializing
 `origin/main`'s source into a separate tree. The trailing clause does not: with an **under-cap,
 complete** source, deployment ON and explicit `false`, both versions *succeed* with **different
-ids**, because the flag is hashed even when behaviourally inert. It appeared in four places, all
+ids**, because the flag is hashed even when behaviorally inert. It appeared in four places, all
 corrected. Lane A also caught **its own** instrument being non-discriminating first — `csv_import`
 binds `get_settings` at module scope, so patching `juniper_data.api.settings.get_settings` never
 reached it and every csv row silently scored deployment-off.

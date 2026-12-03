@@ -34,7 +34,7 @@ Done in session 15 (verified on GitHub):
   Both of ruling 23's PRs are on main (#2664, #2671). Its 20 helper copies in S were proven equal to main's blobs and
   removed; S fast-forwarded 966cdb13 -> 06783316.
 - r28 (ruling 28, canopy relay test) BUILT: tmp/flood4/session14/r28/final/ (2 files: src/tests/regression/
-  test_x7_sites_outside_main_gate.py, CHANGELOG.md; base 60880efc). Artefact, not a real stall (gen-2 GC passes);
+  test_x7_sites_outside_main_gate.py, CHANGELOG.md; base 60880efc). Artifact, not a real stall (gen-2 GC passes);
   the 4 site tests now assert WHERE the call runs.
 
 In flight when session 15 ended (they write to disk; they die if session 15's process is closed):

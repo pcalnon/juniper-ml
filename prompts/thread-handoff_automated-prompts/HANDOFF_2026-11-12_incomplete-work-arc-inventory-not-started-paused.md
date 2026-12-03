@@ -54,7 +54,7 @@ All of it. The owner paused this arc to save tokens, so plan the reading before 
   - An arc whose last handoff is months old and unfinished is still incomplete, so the filed months count.
 - **Sizes rule out reading everything.**
   - The 134 root handoffs total 2.18 MB, about 16 KB each. The 223 filed ones were not measured.
-  - `notes/` has 317 top-level `.md` files totalling 15.7 MB, about 50 KB each, and 681 `.md` files when its 14 subdirectories are counted.
+  - `notes/` has 317 top-level `.md` files totaling 15.7 MB, about 50 KB each, and 681 `.md` files when its 14 subdirectories are counted.
   - Read heads whole, and notes documents by their headers.
 - **Supersession is mostly written in prose.**
   - Of the 134 root handoffs, 30 have a line that starts `**Supersedes**` and 95 mention "supersede" somewhere. The graph therefore needs the cited handoff names too.

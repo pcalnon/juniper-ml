@@ -67,7 +67,7 @@ A1 is **NOT mainly a selection-UI problem; it is an execution-paradigm mismatch.
   metrics; suppress cascade-only panels via model-class metadata (the `model_registry` `status` /
   capability fields). This is the D1-A core.
 - **A1-iv — the A1 selection UI.** The dedicated full-width model surface / table + sidebar gate +
-  compact summary + reason-suffix on greyed options + inline ✕ + the `nn_model` backend mirror
+  compact summary + reason-suffix on grayed options + inline ✕ + the `nn_model` backend mirror
   (`..._MODEL_DATASET_SELECTION_DESIGN_2026-06-17.md` A1). May sub-split A1a (sidebar gate + summary +
   minimal picker) → A1b (full facet table).
 - **A1-deploy — juniper-deploy recurrence service (PAUL-GATED).** Standard add:

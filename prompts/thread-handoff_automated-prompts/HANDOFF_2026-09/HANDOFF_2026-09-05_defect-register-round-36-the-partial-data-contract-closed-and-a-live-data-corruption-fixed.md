@@ -30,14 +30,14 @@ own §2 note records 16 of the 17 open rows as *parked*. The single unparked row
    `juniper_canopy/` (which holds only `__init__.py`); the dataset paths are `src/dataset_schema.py`,
    `src/main.py`, and the flows pinned by `src/tests/integration/test_apply_dataset_flow.py`.
 3. **`APD-DATA-019` is the one unparked register row, and it needs an owner decision before code.**
-   `total = len(filtered)` (`juniper-data/juniper_data/storage/base.py:537`) materialises the whole
+   `total = len(filtered)` (`juniper-data/juniper_data/storage/base.py:537`) materializes the whole
    filtered set per page — **including on the cursor path** (`:545-548`), so `APD-DATA-011`'s keyset
    pagination did not touch it. The register's own assessment says a real fix needs a storage index
    **plus making `total` estimated, cached or absent** — the last being a **response-shape change for
    existing clients**. Do not start until the owner rules on `total`.
 4. **`juniper-data#378` is OPEN, GREEN, and deliberately UNMERGED pending the owner's
    re-confirmation.** See §2 — its second half has a blast radius wider than the decision that
-   authorised it.
+   authorized it.
 5. **Carried from round 35, still unbuilt in cascor** (all filed in cascor#624's PR body): the
    annotation does not reach `get_metrics()` / `/v1/metrics`; `--allow-truncated-datasets` is
    **inert on `main.py`'s own run path** (its only consumer lives in the service process, and
@@ -80,7 +80,7 @@ cross-check **79 / 79 / 79, AGREE**. Unchanged from round 35 — see the note ab
 ### 2.1 Why data#378 is held rather than merged
 
 Its `CommonStockSharesIssued` rung is self-contained. Its **other** half — `fundamentals_fill`
-default `"zero"` → `"nan"` — was authorised on the framing *"an unfillable fundamental reads as
+default `"zero"` → `"nan"` — was authorized on the framing *"an unfillable fundamental reads as
 missing"*. Building it surfaced a wider radius than that framing implies, and the owner was asked to
 re-confirm:
 
@@ -89,7 +89,7 @@ re-confirm:
   `total_shares`, `market_cap` and `days_since_report` for **every** symbol.
 * **`equities_seq` windows are no longer finite.** A test asserted `np.isfinite(X_train).all()`;
   that property is now false by default, and `equities_seq` feeds the **recurrence tier**. The
-  assertion was rewritten to what it actually guarded (normalisation introduces no non-finite
+  assertion was rewritten to what it actually guarded (normalization introduces no non-finite
   values), not deleted.
 * **juniper-cascor has NO NaN guard on ingested dataset arrays.** Its only `torch.isfinite` covers
   weight patching, not `_artifact_to_tensors`. A NaN dataset reaches training as a NaN **loss**, not

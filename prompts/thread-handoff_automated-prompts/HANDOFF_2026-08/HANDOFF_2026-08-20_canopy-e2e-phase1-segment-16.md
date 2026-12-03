@@ -251,7 +251,7 @@ Four rules for the status column (the filler mechanically enforces only the firs
   **INERT on `dbc.Switch`**; `dbc.Checkbox` needs the tracker idiom above.
 - **Re-query an element id immediately before clicking, and retry** — panels that rebuild on an interval
   detach nodes between query and click.
-- **Radix selects**: `<button aria-haspopup="listbox">` with options portalled to `body` as `[role=option]`.
+- **Radix selects**: `<button aria-haspopup="listbox">` with options portaled to `body` as `[role=option]`.
   Scope by the trigger's `aria-controls`; **match labels exactly** — the activation list contains both
   `Sigmoid` and `sigmoid`.
 
@@ -270,7 +270,7 @@ Four rules for the status column (the filler mechanically enforces only the firs
 - **Clientside callbacks emit no `_dash-update-component` traffic** — 0 wire hits for the interval-disable
   Outputs (`:3213-3226`) is expected, not a miss.
 
-### Judgement
+### Judgment
 
 - **A first-pass anomaly is more often the instrument or a documented race than a new defect.** Segment 15
   avoided filing **three** wrong findings by re-checking: a "missing store" (stores render no DOM), a "broken

@@ -84,7 +84,7 @@ the status bar or topology counters.
 - **The cascor leg pins `#513`.** Supervisor **2830431** / child **2830469**, booted `2026-08-14 03:52:46` —
   while cascor **#514** ("thread candidate patience and convergence to the pool") merged `04:57:03` and
   **#516** at `15:37:23`. Both are absent from the running leg. `ps -o lstart -p <pid>` vs `git log` before
-  attributing ANY observed behaviour.
+  attributing ANY observed behavior.
 - **OPEN QUESTION (F-CASCOR-003b): the candidate pool was still resident after a clean stop** — forkserver +
   15 × 116 MiB at +90 s with `fsm_status` STOPPED, ancestry walked to this arc's own cascor child. **Not**
   recordable against current cascor main for the version reason above. **To settle: restart the cascor leg

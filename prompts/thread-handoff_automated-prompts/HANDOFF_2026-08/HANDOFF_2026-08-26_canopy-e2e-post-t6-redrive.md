@@ -62,7 +62,7 @@ docs + code canopy worktrees were removed this session).
 4. **The `f031` driver step** is still owed at a stack window (its probes were lost to `/tmp`).
 5. **Matrix EXPECTED-text truth-up for M-NETWORK-EDITOR-05 / -10** — D-0 is fixed, so their "Currently
    always 'No topology loaded.'" / "empty dropdown today" expected-result text is now stale; the rows read
-   PASS but the *content* needs updating to the real topology/populated-dropdown behaviour. (A matrix
+   PASS but the *content* needs updating to the real topology/populated-dropdown behavior. (A matrix
    content edit, not a rescore.)
 6. **The open-P2 owner decision** (fixed-vs-deferred): -001, -012, -013, -015, -018, -026, -028, -032,
    -033, -034, -036, F-CASCOR-002. Suggested fix-now: -013/-015/-018/-026/-028/-032/-034/-036; defer

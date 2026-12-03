@@ -19,7 +19,7 @@ ones (ml#1373).
 *[Four-lens pass run 2026-08-26 by the continuation session `p5 ports, session split`: a second
 attempt with eight refuting agents (four per sibling handoff) died on the same API session limit, so
 the four lenses were run in sequence by one session against primary sources. Corrections are
-annotated in place as *[…]* and summarised under "Validation — four-lens pass (2026-08-26)".]*
+annotated in place as *[…]* and summarized under "Validation — four-lens pass (2026-08-26)".]*
 
 ---
 
@@ -229,7 +229,7 @@ procedure to the observed working figure or add a gate — not compress this one
 Run by the continuation session (`p5 ports, session split`) against primary sources, one session
 running the four lenses in sequence: eight refuting agents (four per sibling handoff) were launched
 first and all died on the API session limit before reporting — the same failure recorded at the top.
-Corrections are annotated in place as *[…]* and summarised here.
+Corrections are annotated in place as *[…]* and summarized here.
 
 **Findings**
 

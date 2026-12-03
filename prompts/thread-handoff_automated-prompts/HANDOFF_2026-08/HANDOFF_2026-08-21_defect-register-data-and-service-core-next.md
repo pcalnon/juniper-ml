@@ -246,7 +246,7 @@ reaches the response branch and which deliberately uses **409** instead.
 - **A test fixture can hide a defect the same way broken machinery can** (new this session,
   `APD-CCLIENT-002`). Every pre-existing test of the dead 503 branch mounted
   `HTTPAdapter(max_retries=0)` first, so the branch **had passing coverage that exercised it under a
-  configuration production never uses.** Generalise: when a defect is described as unreachable in
+  configuration production never uses.** Generalize: when a defect is described as unreachable in
   production, check whether its tests reach it by removing the very mechanism that makes it
   unreachable.
 - **Compare a tool's error SET against baseline, not its count.** A shared `**kwargs` dict for typed

@@ -32,7 +32,7 @@ Citations are `file:NNN`. Line numbers drift constantly in `manager.py` / `snaps
 | ml#1218              | juniper-ml     | probe fix (D-E had broken its own evidence tool)                  |
 | ml#1238 + ml#1244    | juniper-ml     | **§6.2 index + query**, and the `dataset_id` join                 |
 | cascor#558           | juniper-cascor | test suite no longer leaks snapshots into the archive             |
-| ml#1247              | juniper-ml     | **S-2 cohort characterisation** (findings, no policy)             |
+| ml#1247              | juniper-ml     | **S-2 cohort characterization** (findings, no policy)             |
 
 ---
 
@@ -67,11 +67,11 @@ two recoverable attributes**: a lower bound on iterations, and a network accurac
 ### 2.3 Zero hidden nodes as a prima facie signal
 
 Zero hidden nodes is a *prima facie* indication the network could not perform normal cascor
-operations. **The owner flags this as a deliberate overgeneralisation** — useful if we accept that
+operations. **The owner flags this as a deliberate overgeneralization** — useful if we accept that
 the interesting networks are those that operated well enough to grow.
 
 To go deeper: **load the no-hidden-node snapshots and initiate standard training.** At that point
-current training performance becomes the only truly interesting attribute, and its behaviour fills
+current training performance becomes the only truly interesting attribute, and its behavior fills
 in the missing metadata. A snapshot that then fails to train belongs to a different subset —
 dysfunctional networks.
 
@@ -234,7 +234,7 @@ python "$JUNIPER/juniper-ml/util/snapshot_index.py" --scan
 python "$JUNIPER/juniper-ml/util/snapshot_index.py" --stats
 python "$JUNIPER/juniper-ml/util/snapshot_index.py" --experiment E --cell-id C --resolve-datasets
 
-# the S-2 characterisation (reads the index, not the snapshots)
+# the S-2 characterization (reads the index, not the snapshots)
 python "$JUNIPER/juniper-ml/util/ad-hoc/2026-08-22_s2_cohort_characterisation.py"
 
 # cascor gates that must stay green for any snapshot-path change

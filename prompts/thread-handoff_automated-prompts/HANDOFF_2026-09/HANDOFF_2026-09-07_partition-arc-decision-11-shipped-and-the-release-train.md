@@ -48,7 +48,7 @@ filename on every citation, because more than one document is cited):
 3. **cascor's val refusal is TWO rules and only one is overridable.** `_resolve_validation_split`
    (`juniper-cascor/src/api/lifecycle/manager.py:3618`): rule 3 at **`:3649`** — neither val nor
    test — is **NOT overridable** ("no switch re-enables it", docstring `:3634-3636`). Rule 2 —
-   val absent, test present — raises at **`:3657`** and honours
+   val absent, test present — raises at **`:3657`** and honors
    `JUNIPER_CASCOR_ALLOW_MISSING_VALIDATION_SPLIT`; `:3658` is the message string, which is what a
    grep returns. **Both rules are reachable only from `_reload_dataset`** (`:3885`, via `:4004`) and
    `app.py:532` — the inline-data path `routes/training.py` → `start_training(X_val=None)` **bypasses
@@ -175,7 +175,7 @@ diagnosed the failure this replaces: *"a correct predicate over an incomplete si
 | --- | --- | --- |
 | **S-6** | **juniper-canopy `src/demo_mode.py:2019-2027` `_install_sequence_dataset`** | **THE ONE THAT BITES.** Reads `X_full` → falls back to `X_train`; same for `dt_full`, `y_full`. #589's patch has three hunks and does not touch it. Post-#369 no artifact carries `X_full`, so **every sequence install is train-only while the code claims whole-dataset** — `n_windows`, `lookback`, `n_features`, `windows_*` and histograms whose comment says "over ALL windows" all derive from it. Silent; nothing errors. |
 | S-1 | juniper-data `storage/hf_store.py:145-146`, `storage/kaggle_store.py:242-243` | Two-way cut (`:107-109` / `:209-211`), write `*_full`, **no `X_val`**, and hardcode `generator_version="1.0.0"` (`:119` / `:218`) — never bumped, so R-1 is live there. **Zero callers outside the storage package and tests**, so library-only, not a service path. Whether these should partition at all is a product decision. |
-| S-2 | juniper-ml `juniper-model-core/…/crossval/splits.py:6`, **published 0.3.1** | Docstring asserts D-CV-4's void premise ("folds are derived client-side from the `*_full` arrays"). Behaviour fixed by #150; the published text is not. |
+| S-2 | juniper-ml `juniper-model-core/…/crossval/splits.py:6`, **published 0.3.1** | Docstring asserts D-CV-4's void premise ("folds are derived client-side from the `*_full` arrays"). Behavior fixed by #150; the published text is not. |
 | S-3 | juniper-data-client `docs/REFERENCE.md:639`, `:738`, `:746` | Say `NPZ_SPLITS=(…,"full")`; the constant is a 3-tuple. `:51` is already correct — internal drift. |
 | S-4 | juniper-canopy `docs/demo/DEMO_MODE_REFERENCE.md:375` | "validates NPZ payload (`X_full`, `y_full`…)" — stale; code is right. |
 | S-5a | juniper-recurrence **subdirectory** `juniper-recurrence/README.md:48` | `_full` in the crossval row. **The predecessor was right about this; the first draft wrongly refuted it — PREFLIGHT 2.** |
@@ -243,7 +243,7 @@ ZERO published releases.**
   **juniper-data-client's `[Unreleased]` still asserts** *"`NPZ_SPLITS` becomes
   `("train","val","test","full")`; `"full"` is deliberately retained"* — falsified by its own #190 in
   the same unreleased window.
-- **V-3 is an unmeasured behavioural change riding inside the cascor release.** Design `:386-388`:
+- **V-3 is an unmeasured behavioral change riding inside the cascor release.** Design `:386-388`:
   *"CLI early stopping changes CLI results … Measure it rather than assuming it is benign."* Plan
   `:186` homes it to Chunk 6; Chunk 6 shipped the plumbing and **nobody took the measurement**.
   Either measure before cutting 0.11.0, or say so in the release notes.
@@ -266,7 +266,7 @@ current and §§2–7 are pre-review.
 | **R-9** | MEDIUM | undisposed |
 | **S-5** (plan) | OPEN (`:27`) | undisposed |
 | **S-7** (plan) | filed as **juniper-canopy#559** | **still OPEN**; its subject is live — `demo_mode.py:1904-1907` still justifies the rank probe with a claim #559 says is false in production |
-| **Chunk 5** | data: §6.2 generate-shortfall + non-synthesisable exclusion | **not shipped**, and `:185`'s consequence column reads *"Chunk 8's option 0 has no backend"* — **Chunk 8 SHIPPED** (canopy#586). A shipped UI option with no backend. |
+| **Chunk 5** | data: §6.2 generate-shortfall + non-synthesizable exclusion | **not shipped**, and `:185`'s consequence column reads *"Chunk 8's option 0 has no backend"* — **Chunk 8 SHIPPED** (canopy#586). A shipped UI option with no backend. |
 | **Chunk 7** | re-baseline (decision 4) + §7 snapshot provenance + `plots_cascor.py` + `snapshot_attribute.py` | **half shipped** — #1805 did the last two (`:155`). The **re-baseline and snapshot partition provenance are untouched**, and their consequence column reads *"Pre/post results silently comparable when they are not"* — across a `val` addition, a `*_full` removal and two `generator_version` bumps. |
 | **Decision 12** | adopted 2026-09-03, schema *described not specified* | `partition_provenance` returns **zero hits** repo-wide in juniper-data, juniper-data-client and juniper-cascor (validated instrument: the same query shape returns 13/6/3 for known-present terms). No code has moved. |
 | **Decision 5** | *"the CLI gains `eval` and early stopping"* (design `:371`) | **UNIMPLEMENTED.** `juniper-cascor/src/main.py` has zero `X_val`/`x_val`/`val_x`; the gate is service-only. Decision 12 is the only unimplemented member of the §9.2 **contract** set — it is not the only unimplemented decision. |
@@ -476,7 +476,7 @@ consensus procedure predicts ("the fix pass is the least trustworthy part of any
 | 1 | *"`juniper-recurrence/README.md` does NOT mention `_full` — the predecessor's claim is refuted"* | **WRONG, and it wrongly discredited the predecessor.** The path is ambiguous; the draft greped the repo root, the predecessor meant the subdirectory. Two further sites went with it, one a **published docstring**. |
 | 2 | `manager.py:3649` and `:3658` both overridable | **WRONG.** `:3649` (rule 3) is not overridable; the overridable raise is `:3657`. |
 | 3 | Release table of three repos | **INCOMPLETE.** Eight trains across six repos; data-client (96 ahead) is the predecessor's named *blocker*; juniper-recurrence is three packages. |
-| 4 | *"latest release object is `-v0.1.4`"* | **FALSE** — an artefact of `releases/latest` sorting by semver, not date. |
+| 4 | *"latest release object is `-v0.1.4`"* | **FALSE** — an artifact of `releases/latest` sorting by semver, not date. |
 | 5 | juniper-ml floors `:30, :48, :67-69` | **INCOMPLETE** — omitted `:47` and **`:49` (`juniper-data>=0.6.0`)**, the producer half. |
 | 6 | (absent) | **S-6**: canopy renders sequence datasets **train-only** post-#369, silently. Highest-cost finding. |
 | 7 | (absent) | canopy is the **second** consumer of the row-order asymmetry and has **no** reordering. |
@@ -490,7 +490,7 @@ consensus procedure predicts ("the fix pass is the least trustworthy part of any
 | 15 | §4: "bump floors → regenerate lockfiles" as two phases | **Splitting them reddens the repo.** The gate compiles against the lock, so a merged floor with a stale pin is unsatisfiable and every later PR fails (cascor#237 / canopy#250). Same PR, always. |
 | 16 | §1: "six PRs, 2026-09-06" | **Eight PRs, 09-05 → 09-06** — four merged on the 5th. A date-filtered log loses half the arc. |
 | 17 | §1: "decision 12 is the only unimplemented decision" | **Decision 5 is too** — cascor's CLI has zero `X_val`. 12 is the only unimplemented member of the *contract* set. |
-| 18 | §6: `Allow-Symbol-Loss` "must be the final trailer paragraph" | **FALSE** — it is a `re.MULTILINE` match over raw commit bodies, position-independent. The draft generalised git's trailer rule onto a tool that never consults it. |
+| 18 | §6: `Allow-Symbol-Loss` "must be the final trailer paragraph" | **FALSE** — it is a `re.MULTILINE` match over raw commit bodies, position-independent. The draft generalized git's trailer rule onto a tool that never consults it. |
 | 19 | header vs §0.3 | The parent `AGENTS.md` was listed as CHANGED while still carrying the unqualified "cascor refuses". **Fixed this round**, in the file itself. |
 
 **Round 2 was not run as a separate pool.** Corrections 12–19 came from Lane B and were each

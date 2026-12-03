@@ -136,7 +136,7 @@ Fix: `backoff_jitter=DEFAULT_BACKOFF_JITTER` on all three `Retry` sites. urllib3
 so it is matched to `DEFAULT_BACKOFF_FACTOR` (0.5 in all three). **`backoff_jitter` arrived in
 urllib3 2.0.0** (upstream #2952) and all three already pinned `urllib3>=2.0.0` — checked against the
 upstream `CHANGES.rst`, because a higher floor would have turned a one-line fix into a fleet
-dependency decision. Decisive pin is **behavioural**: 200 sampled backoffs must differ (200 distinct
+dependency decision. Decisive pin is **behavioral**: 200 sampled backoffs must differ (200 distinct
 with jitter, exactly 1 without). recurrence-client had no retry-policy suite; one was created.
 
 **`APD-DATA-005` + `-024` — three options, two of them one keystroke apart.** `EXEMPT_PATHS` already
@@ -181,7 +181,7 @@ not this document.**
 
 ### 3.2 Most actionable next — all design-shaped
 
-1. **`APD-DATA-016`** (R) — `download_artifact` materialises the whole body; true streaming needs a
+1. **`APD-DATA-016`** (R) — `download_artifact` materializes the whole body; true streaming needs a
    chunk-yielding method on the `DatasetStore` ABC across **seven** backends (`local_fs` can stream;
    `memory`/`redis_store`/`postgres_store`/`cached`/`hf_store`/`kaggle_store` would fake it).
    **JuniperData** env; run pytest from the worktree root (`pythonpath = ["."]`).
@@ -337,13 +337,13 @@ the register is the hottest file in juniper-ml.
 ## 8. Validation of this document
 
 **NOT VALIDATED.** No adversarial round has been run against this draft. Run three REFUTE-mode
-lenses before trusting it — facts/git, executability/safety, consequence/prioritisation — and a
+lenses before trusting it — facts/git, executability/safety, consequence/prioritization — and a
 second round over whatever the first changes, because the correction pass is historically the least
 trustworthy part.
 
 Specific things to attack: the §2 merge SHAs and counts; the §3 per-repo split (re-derive, do not
 read); §1's freeze tell (the `/proc` scan is new this round — **run it**); the claim that the
-service-core rows are still latent; §3.2's judgement that nothing cheap remains — **round 27 made
+service-core rows are still latent; §3.2's judgment that nothing cheap remains — **round 27 made
 that claim and was wrong**, so treat it as the primary target; and whether the `EXEMPT_PATHS` gap is
 genuinely latent in both repos rather than live in one.
 

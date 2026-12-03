@@ -174,7 +174,7 @@ Gate every live check on canopy's `/v1/health` reporting `demo_mode:false` **and
 **Know which code you are testing.** The last live segment ran canopy `d11bfcd` and a cascor leg pinning
 `#513`. Both have moved (canopy `f90420e`, cascor `3857d1e` / `#522` at the time of writing). Record the SHAs
 you actually launch, and check `ps -o lstart -p <pid>` against `git log` before attributing any observed
-behaviour to a finding — otherwise you are comparing against code the arc never ran.
+behavior to a finding — otherwise you are comparing against code the arc never ran.
 
 ## Recording verdicts
 
@@ -270,7 +270,7 @@ sessions — prove a process descends from *your* leg before killing anything.
 - **Read id lists from source, never from a DOM prefix** (`[id^="sidebar-"]` returned 20; `SIDEBAR_SECTION_IDS`
   is exactly 14).
 - **Dropdowns are Dash 3.x Radix selects**, not react-select: a `<button aria-haspopup="listbox">` with options
-  portalled to `body` as `[role=option]`. Scope options by the trigger's `aria-controls`, and match labels
+  portaled to `body` as `[role=option]`. Scope options by the trigger's `aria-controls`, and match labels
   exactly ("Network Evolution", not "Evolution"; "Adam" also matches AdamW/NAdam/RAdam/Adamax).
 - **A component id appearing in a `_dash-update-component` body proves nothing.** These callbacks carry many
   Inputs and States, and every fire names all of them; only the carried *value* is evidence.

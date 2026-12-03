@@ -41,7 +41,7 @@ says why the attempt to claim otherwise was withdrawn.
    or rewire the path* and that is still owed a ruling.
    **One correction was needed on review before that PR merged**, and it is the reusable part: the
    PR explained the flag's inertness by saying `main.py` trains an in-process spiral problem,
-   synthesised locally, that never contacts juniper-data. `main.py` health-checks `/v1/health` and
+   synthesized locally, that never contacts juniper-data. `main.py` health-checks `/v1/health` and
    refuses to start when the service is unreachable. The true reason is that the generator is
    hardcoded `spiral`, which juniper-data always delivers in full and which is not truncatable. A
    test had pinned the wrong wording by asserting the phrase "two-spiral" appeared in the warning;
@@ -71,7 +71,7 @@ says why the attempt to claim otherwise was withdrawn.
      constant-true guard. It survives only *inside the route, above the bind*. And canopy sends an
      explicit `allow_truncation: false` on every equities stage from the schema default, so a
      presence guard would read an untouched default as a deliberate refusal — the exact
-     serialised-defaults hazard `csv_import/generator.py`'s own comment gives as the reason
+     serialized-defaults hazard `csv_import/generator.py`'s own comment gives as the reason
      `model_fields_set` cannot carry this. juniper-data's OR is deliberate and test-pinned. The
      question is privilege, not mechanism, and the mechanism is harder than this round claimed.
    - **The three look-ahead paths in `equities`** — register rows `APD-DATA-041` (`adj_close`),
@@ -223,8 +223,8 @@ unnecessary, and the PR's own history shows two ordinary `Merge branch 'main'` c
 clearing the state the doctrine said they could not. **Re-apply on `main`'s file and push; if it is
 still DIRTY, read the conflict before inventing a mechanism.**
 Related and also wrong as written: "a force-update alone may fire no CI". On this PR the
-force-update fired all seven contexts; four were then cancelled by concurrency when the next push
-superseded them 21 seconds later. Cancelled is not "did not fire" — read the conclusions, not the
+force-update fired all seven contexts; four were then canceled by concurrency when the next push
+superseded them 21 seconds later. Canceled is not "did not fire" — read the conclusions, not the
 count.
 
 ### 5.3 cascor's `juniper-cascor-model` drift test — and how this arc fell into it

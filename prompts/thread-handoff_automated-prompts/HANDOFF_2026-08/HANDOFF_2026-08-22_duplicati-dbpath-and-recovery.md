@@ -71,7 +71,7 @@ shows no "Next scheduled run".
 
 - **NEVER run `Repair`.** With a database that disagrees with the archive, Repair re-uploads
   dlist/dindex volumes reconstructed *from the database* and can delete remote volumes it does not
-  recognise. It is the UI's default suggestion, which makes it the likeliest mistake.
+  recognize. It is the UI's default suggestion, which makes it the likeliest mistake.
 - **NEVER `kill -9` Duplicati.** The live WAL is **8.26 GB**; shutdown checkpointing takes many
   minutes. `kill` (TERM), then wait in a loop; a shrinking `-wal` with a growing `.sqlite` means it is
   working.
@@ -212,7 +212,7 @@ Started 2026-08-21 ~18:20. Still running at time of writing (~21 h).
 ## 10. Method note
 
 **This handoff has NOT been through multi-agent validation** — written under context pressure at the
-owner's instruction to prioritise completion. Every factual claim in §1, §2, §4, §5 and §7 was
+owner's instruction to prioritize completion. Every factual claim in §1, §2, §4, §5 and §7 was
 verified directly by command; treat §9 as less certain.
 
 The predecessor runbook *was* validated, and that is the only reason its false premise was caught

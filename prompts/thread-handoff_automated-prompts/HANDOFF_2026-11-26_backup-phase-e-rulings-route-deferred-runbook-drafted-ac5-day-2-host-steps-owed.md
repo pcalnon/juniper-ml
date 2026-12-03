@@ -70,7 +70,7 @@ lines; the session checks read-only and names each next command with its expecte
   read and 1.5-3 MB/s write, a seek-bound load. Both clamscans ended without a summary line (logs `~/.clamtk/history/Nov-24-2026.log`
   last written 12:31 CST on 11-25 -- that scan ran about 30 h -- and `Nov-25-2026.log` 12:40 CST); no OOM or systemd-oomd kill is
   recorded and none was running at 19:25 CST; asked the Overtoad whether they stopped them: **not answered**. The disk stayed busy
-  for hours after they ended, so clamscan is not the only competitor; the idle-class mechanism (mq-deadline ageing) still fits
+  for hours after they ended, so clamscan is not the only competitor; the idle-class mechanism (mq-deadline aging) still fits
   the ruled remedy.
 - **Dropbox facts (ruling 1)**: the 11-17 boot's helper, from the journal: `pkexec … /bin/sh -c 'chown -h -R -- "$1" "$2"; chmod -R -- "u+$3" "$2"; echo Done' sh 1000 /mnt/Backups/Ubuntu/Dropbox rwX`
   -- one recursive re-own of the whole Dropbox root, no per-tree scope. No Dropbox polkit action is installed; the generic

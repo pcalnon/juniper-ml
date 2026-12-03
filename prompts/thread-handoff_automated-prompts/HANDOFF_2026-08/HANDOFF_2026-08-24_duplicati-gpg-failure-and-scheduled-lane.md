@@ -241,7 +241,7 @@ Run them in parallel if useful; the only real coupling is I/O contention.
 
 7. **Recreate disposition** — user chose **defer**. ⚠ **13 queued tasks (IDs 6–18) sit behind it**
    (task 5), and Duplicati exposes **no dequeue verb** — `task/{id}/stop` and `/abort` return 200
-   and leave the task queued. **The hazard materialises if the Recreate ever COMPLETES**: it
+   and leave the task queued. **The hazard materializes if the Recreate ever COMPLETES**: it
    would rebuild a DB consistent with the destination, let pre-flight pass, and release 13
    backups against the damaged archive. Open question from the runbook, still unanswered: *why
    did Recreate take the `dblock` path when 2,682 `dindex` files are present?* A future Recreate
@@ -283,7 +283,7 @@ Run them in parallel if useful; the only real coupling is I/O contention.
 ## 5. Standing prohibitions — all binding
 
 - **NEVER run `Repair`** on the old job (id 2). It can re-upload volumes reconstructed from the
-  database and delete remote volumes it does not recognise. It is the UI's default suggestion.
+  database and delete remote volumes it does not recognize. It is the UI's default suggestion.
 - **NEVER `kill -9` Duplicati.** TERM, then wait. **Diagnostic while waiting: a shrinking `-wal`
   beside a growing `.sqlite` means it is working** — that is how you tell "safely finishing" from
   "actually hung" without escalating. The old job's WAL was measured at 8.26 GB and takes many

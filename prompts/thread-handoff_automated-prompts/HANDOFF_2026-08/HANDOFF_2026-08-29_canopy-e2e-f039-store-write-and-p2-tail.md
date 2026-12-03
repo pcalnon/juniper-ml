@@ -67,7 +67,7 @@ probe (item 3) the leading hypothesis rather than one option among six.
 > probe log, saw `cur_len=75`, and wrote "permanently the 75-byte empty default … never advances, not
 > once" into the ledger, the matrix, this handoff and canopy#537's test docstring. The same file's last 11
 > lines said otherwise. All four are corrected; `report` now prints the distinct `cur_len` values so that
-> generalisation cannot recur silently. (#537 is still OPEN, so that fourth correction has not reached any
+> generalization cannot recur silently. (#537 is still OPEN, so that fourth correction has not reached any
 > default branch yet.)
 
 Evidence: `reports/e2e/20260828T132533Z/f039_evidence/topoprobe_store_comparison.log` (35 lines;
@@ -99,7 +99,7 @@ separates none of them:
 
 F-CANOPY-035's corroboration is weak for a separate reason: its "globally empty (`len 0`) on both tabs"
 came from `e2e_p1wave_redrive.py --step storeprobe`, the **client-side store read this arc has ruled
-inadmissible** (see Traps), and the entry attributed it to F-004 congestion / instrument artefact — it was
+inadmissible** (see Traps), and the entry attributed it to F-004 congestion / instrument artifact — it was
 not filed "for want of an explanation". Item 2's server-side probe is the only admissible test.
 
 **Net: F-035 / F-038 / F-039 may be one defect or three. Work them as one investigation only until item 2
@@ -156,7 +156,7 @@ separates them.**
    **Its CI history is genuinely ambiguous and an earlier draft got it wrong in both directions.**
    `UI Sub-suite (Playwright)` failed on **both attempts** at head `5598974`; I called that a flake, the
    re-run refuted me, and I wrote "do not call it a flake". Then the same suite **passed** at head
-   `f212f72` — a **docstring-only** change to the test file, behaviourally identical. Two failures then a
+   `f212f72` — a **docstring-only** change to the test file, behaviorally identical. Two failures then a
    pass on an equivalent tree is evidence *for* intermittency after all. At handoff the current head
    `cf68bcc3` is OPEN / `BLOCKED` (behind) with 12 SUCCESS and no failures, checks still running.
    **Read the current run before deciding anything.**
@@ -232,7 +232,7 @@ to *closing* a PR and to removing any worktree.
 
 ## Traps this session paid for
 
-- **Read the WHOLE instrument output before you generalise from it.** The most expensive error of the arc:
+- **Read the WHOLE instrument output before you generalize from it.** The most expensive error of the arc:
   the probe log's first four lines say `cur_len=75`, and "permanently empty, never advances, not once"
   went from there into four documents — while the same file's last eleven lines said `cur_len=7059`.
   Nothing about the instrument was wrong; the reading stopped early, and every downstream document quoted
@@ -252,7 +252,7 @@ to *closing* a PR and to removing any worktree.
   hazards in a file containing 4; and the `*.log` gitignore rule that made a "harvested" evidence file
   untracked while `git status` read clean.
 - **`dcc.Graph(id=X)` renders a WRAPPER.** The plotly instance is on an inner `.js-plotly-plot`; reading
-  `_fullLayout` off the id-bearing element reports "plotly never initialised" for a healthy graph.
+  `_fullLayout` off the id-bearing element reports "plotly never initialized" for a healthy graph.
   Resolve it as `e2e_f027_redrive.fig_info` does.
 - **Substring-matching an id in redux actions is not "an action about that component"** — `SET_PATHS`
   fires ~45x/min with a 534 KB payload naming every id in the app.
@@ -308,7 +308,7 @@ section); they will send bullet 1 for review before it lands. Figures of record,
 doc-about-doc mass is **27,687 chars = the sum of seven discrete non-contiguous sections** (not a span —
 measuring it as a range double-counts). cascor = Tier A, nine sections; cascor-worker#164 and deploy#197
 are already MERGED. **Correction already sent:** my "already cost a P0/P1" rationale for promoting the
-Dash `no_update`-chaining trap (`dashboard_manager.py:3869`, labelled CRITICAL, silent, **absent from
+Dash `no_update`-chaining trap (`dashboard_manager.py:3869`, labeled CRITICAL, silent, **absent from
 AGENTS.md**) was **unsourced** — the ledger records the nearest tested sibling as *"Plausible, and wrong …
 Reverted"*, and F-027's real cause was the 12-slot pool. It is promoted on the CRITICAL-label +
 silent-failure + absent-from-AGENTS.md basis only.

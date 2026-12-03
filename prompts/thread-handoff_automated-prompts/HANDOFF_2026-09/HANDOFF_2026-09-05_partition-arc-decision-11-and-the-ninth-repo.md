@@ -35,7 +35,7 @@ Every one of them cost this document an error.
    juniper-canopy#589 and cascor's `required_keys` relaxation are in."* Two of those three are now
    in; **cascor's is not.** This session **disarmed it**. If it is armed again, disarm it again until
    §5 ships: `gh pr merge --disable-auto 369 --repo pcalnon/juniper-data`.
-3. **Read #369's CI before analysing it.** `gh pr checks 369 --repo pcalnon/juniper-data`. It is
+3. **Read #369's CI before analyzing it.** `gh pr checks 369 --repo pcalnon/juniper-data`. It is
    **RED** and tells you in one line what §3.0 took a page to infer.
 4. **Nothing in this document is a quotation about merge order.** Neither
    `notes/JUNIPER_2026-08-29_JUNIPER-ECOSYSTEM_TRAIN-EVAL-TEST-PARTITION-DESIGN.md` nor
@@ -312,8 +312,8 @@ before editing.
   `_generate_spiral_dataset_local` (`:1045`) — deprecated, `np.random.seed(42)`, 4π, 2 classes. **The
   genuine fallback delta is `n_rotations` and `algorithm`, not "every dataset knob"**: the happy path
   already hardcodes `n_spirals` and `noise`. The real damage an earlier revision missed is that the
-  fallback skips the [-1,1] normalisation and never sets `network._input_min`/`_input_max`, so the
-  decision boundary renders with absent normalisation parameters.
+  fallback skips the [-1,1] normalization and never sets `network._input_min`/`_input_max`, so the
+  decision boundary renders with absent normalization parameters.
 - `_install_sequence_dataset` still falls back to `*_train` (`origin/main` `:2002`, `:2008`, `:2028`),
   making `n_windows`, `windows_X`, `windows_y`, `lookback` and `n_features` **all** train-only while
   an inline comment claims whole-dataset.
@@ -368,7 +368,7 @@ and invisible without `--integration`.
 outstanding. Genuinely remaining: `equities_seq/generator.py:209` (§3.0a), the two stores, and
 `test_val_emission_guards.py:127`.
 
-- **Fixed by #369**: `csv_import/generator.py:71,89,93,102-103` (`:89` was the empty-train normaliser
+- **Fixed by #369**: `csv_import/generator.py:71,89,93,102-103` (`:89` was the empty-train normalizer
   fallback — and fitting on `X_train` *is* juniper-data#314's shipped remedy, now CLOSED);
   `delay_product/generator.py:89-91` and `equities/generator.py:336` (both drop `"full"`);
   `api/routes/datasets.py:963-968` (re-pointed at `train`; `core/meta.py:109-120` was the
@@ -519,10 +519,10 @@ trustworthy part of any document"):
 
 | # | what the fix pass broke |
 | --- | --- |
-| 1 | Asserted three times that #369 is "deliberately NOT armed". **It was armed**, at 18:44:02Z, against its own commit body. Worse, correction #6 filed that claim in a table newly labelled *"stable, safe to rely on"* — armed-ness is the most volatile field on a PR. |
+| 1 | Asserted three times that #369 is "deliberately NOT armed". **It was armed**, at 18:44:02Z, against its own commit body. Worse, correction #6 filed that claim in a table newly labeled *"stable, safe to rely on"* — armed-ness is the most volatile field on a PR. |
 | 2 | Added the four §9.6.4 issues as "filed and unstarted" by transcribing status from the design document instead of GitHub. **All four closed 2026-09-03/04**, before this handoff was written — and §6 quoted #314's shipped remedy while calling it unstarted. |
 | 3 | Attributed the merge order to §9.5.4's back-compat clause as though quoting it. That clause is about **tolerance**; neither design nor plan contains the word "merge" (0 hits in both). |
-| 4 | Cured the stale-checkout class in cascor (§5, re-derived via `gh api`) and left its sibling in canopy (§4) uncured and unlabelled. |
+| 4 | Cured the stale-checkout class in cascor (§5, re-derived via `gh api`) and left its sibling in canopy (§4) uncured and unlabeled. |
 
 Round 2 also: corrected §3.4's blast radius from a superseded 26/5 to **39/7**; showed §5 is a
 key-set relaxation **and** an arity change, where "not a key-set relaxation" would ship a half-fix;

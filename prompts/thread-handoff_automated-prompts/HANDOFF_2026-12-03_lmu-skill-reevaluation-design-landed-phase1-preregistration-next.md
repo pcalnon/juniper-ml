@@ -18,7 +18,7 @@ adversarial agents at the plan's stated rigor, landed and merged:
 - L0, an implementation audit against Voelker, Kajić and Eliasmith (2019);
 - L1, a literature review;
 - L2, best practices and gap analysis;
-- L3, topology visualisation;
+- L3, topology visualization;
 - L4, known-good implementations;
 - L5, known-outcome benchmarks.
 
@@ -79,7 +79,7 @@ on explanatory share (plan Part 1.2).
 
 - **The criterion.** "Skill" is no longer one test. Under the study's A.6, skill meant beating a constant predictor on
   the next-day return. Now it means meeting or exceeding a use-case-specific, fit-for-purpose threshold, for specified
-  datasets, across horizons, and maximising accuracy above that threshold where practicable. This also settles plan
+  datasets, across horizons, and maximizing accuracy above that threshold where practicable. This also settles plan
   Part 1.2's SESOI fallback: the smallest effect of interest for each use case comes from that use case's threshold.
 - **Use cases, in the Overtoad's priority order:**
   1. human-supervised trading decisions;
@@ -105,7 +105,7 @@ on explanatory share (plan Part 1.2).
   - The thresholds' numbers come from L1's sources and each use case's economics, with the reasoning written down.
 - **Datasets.** The Overtoad named continuous equities data with inconsistent sampling rates as the primary condition.
   So the real trading calendar (weekend and holiday gaps) stays in every equities benchmark rather than being
-  regularised. The model's Δt handling (L0's J1 and J8; L1's RQ6) is central, not a side issue.
+  regularized. The model's Δt handling (L0's J1 and J8; L1's RQ6) is central, not a side issue.
 
 ### What Q7 changes (a phased approach, as the Overtoad allowed)
 
@@ -143,7 +143,7 @@ on explanatory share (plan Part 1.2).
    - It also ratifies the statistical decision rules of Parts 1.2, 10 and 11, which bind only once ratified.
    - Its own review round, then push it and record its sha256 BEFORE any LD, L0 or L1 result is read.
 3. **Phase 1, in parallel**: LD (dataset audit; owns #562), L0 (audit; extends #248), L1 (literature; raw-capture claim
-   discipline), L3 (visualisation), L4's environment build (Q1), and Q7's Phase B (the juniper-recurrence conda
+   discipline), L3 (visualization), L4's environment build (Q1), and Q7's Phase B (the juniper-recurrence conda
    environment).
    - Each line gets its own result review (HIGH = 3 lanes; L1 2; L3 1), its own PR, and a merge.
 4. **Phases 2 to 4** per the plan, the shorter horizons first (Q6).

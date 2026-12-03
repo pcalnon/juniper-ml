@@ -13,7 +13,7 @@ defect seen through two lenses)** — every one applied before archiving. The cl
 routings that existed only in this lineage and not in the register (§3.1, §5.3), a stale count
 inside the register's own Status block (§4), an unexecutable constraint (the T6 caveat had no
 check a fresh thread could run — §1), an amputated environment requirement and two amputated
-standing rules from the predecessor (§3.2), local clock times labelled UTC, and a merge SHA
+standing rules from the predecessor (§3.2), local clock times labeled UTC, and a merge SHA
 written as "pending" after the merge had already landed.
 
 **Disposition of the predecessor.** Its §1 mechanics still hold (standalone commands, the
@@ -119,13 +119,13 @@ Re-derived by the §1 script; per-repo splits re-derived the same way.
 
 | Repository | Open | Note |
 |---|---:|---|
-| `juniper-data` | 18 | 11 routed to the REST-redesign decision by the handoff lineage (`-026`–`-033`, `-008`, `-017`, `-022` — see §3.1 for what the register itself records); remainder: `-005` (securitySchemes) + `-024` (openapi.json deletion) — coupled, see §3.2; `-016` (streaming materialises); `-018`/`-019` (async-job / pagination design); `-023` (operation_id); `-025` (content-type split) |
+| `juniper-data` | 18 | 11 routed to the REST-redesign decision by the handoff lineage (`-026`–`-033`, `-008`, `-017`, `-022` — see §3.1 for what the register itself records); remainder: `-005` (securitySchemes) + `-024` (openapi.json deletion) — coupled, see §3.2; `-016` (streaming materializes); `-018`/`-019` (async-job / pagination design); `-023` (operation_id); `-025` (content-type split) |
 | Cross-client `APD-ECO-*` | 7 | decision-shaped; `-001` unlocks `CCLIENT-001`; `-004` now also owns the `RCLIENT-004` proposal (§3.2 — handoff routing, not yet recorded in the register); `-007` carries `CCLIENT-012`'s removal-date half (recorded in place) |
 | `juniper-service-core` | 7 | **all latent** (`.websocket.*` / `workers/`, no consumer) — still do not fix as live |
 | `juniper-cascor-client` | 2 | `-001` (blocked on `APD-ECO-001`), `-008` (envelope sniffing — design-shaped) |
 | `juniper-rclient` | 2 | `-004` (proposal in §3.2), `-005` (three-name identity — owner-flavored, Low conf) |
 | `juniper-cascor` | 2 | `-003` (response_model on 46 routes — large); `-005` **owner decision** (primer self-contradiction, unchanged) |
-| `juniper-ml` | 1 | `-001` — primer-flagged as judgement |
+| `juniper-ml` | 1 | `-001` — primer-flagged as judgment |
 | `juniper-data-client` | 0 | swept |
 | `juniper-observability` | 0 | swept (4/4 FIXED) |
 

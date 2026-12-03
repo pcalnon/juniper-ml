@@ -175,7 +175,7 @@ leaving **766 `.h5` files, each carrying a plaintext 32-byte multiprocessing aut
   `scripts/verify_published_images.py` now asks the currency question it never asked, which is why
   it ran green throughout the three days canopy's pin was stale.
   **Advisory by default** — a `::warning::` and exit 0 — with `--fail-on-stale` for a scheduled job
-  and `--no-currency` to restore the old behaviour. Existence and currency have different blast
+  and `--no-currency` to restore the old behavior. Existence and currency have different blast
   radii: a missing ref breaks `up` for everyone, a stale one ships an older but working stack, so
   failing by default would block every unrelated PR the moment any upstream release landed. A test
   pins that policy so it cannot drift.
@@ -319,7 +319,7 @@ Lane B attacked the conclusions on opposing briefs (actionability; amputation an
 | Staleness-preflight and push-safety sat **outside** the block the reader is told to paste | CRITICAL |
 | Claimed almost nothing was startable; **three items were**, and are now named first | CRITICAL |
 | "22 test files" for juniper-data — `docker pull` progress counted as data; real figure **190** | MAJOR |
-| OQ-2/OQ-4 labelled owner-gated while described as needing neither Pi nor credential — the gate is an **owner ruling** | MAJOR |
+| OQ-2/OQ-4 labeled owner-gated while described as needing neither Pi nor credential — the gate is an **owner ruling** | MAJOR |
 | Cross-repo `git` refusal in a worktree session undocumented | MAJOR |
 
 **Two agent claims were themselves wrong and were re-probed rather than accepted**: that cascor's
