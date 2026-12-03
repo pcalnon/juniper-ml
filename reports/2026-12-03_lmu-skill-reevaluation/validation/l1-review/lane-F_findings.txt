@@ -1,0 +1,394 @@
+L1 result review, lane L1R-F (independent raw re-fetch) -- findings
+====================================================================
+Reviewed: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md ("the note") and
+reports/2026-12-03_lmu-skill-reevaluation/l1/ (catalogue.json, effects_tables.md, identity_check.json, verify_report.txt,
+search_log.jsonl, prisma.json, protocol.md, papers_disposition.md), against the plan's Part 6
+(notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md) and the pre-registration
+(reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.0: PR-0.7, PR-2.2, PR-2.3, PR-5.1 to PR-5.6).
+UTC 2026-12-03. Nothing under tmp/reeval/ was opened.
+
+Method. Each source resolved from its identifier alone (arXiv API; Crossref; the NBER paper number; hdl.handle.net for the
+EconStor handles; the recorded URL where the identifier is a URL), fetched raw with curl and the User-Agent
+"lit-review-check/1.0" (no other identifying header, no e-mail), extracted with pdftotext (plain), pages split on form
+feed. Scripts: tmp/reeval-l1-review/lane-F/scripts/ (fetch.py, check_excerpts.py, compare_meta.py,
+identity_check_review.py, check_my_evidence.py, build_fixes.py). Raw bytes: tmp/reeval-l1-review/lane-F/raw/<key>/.
+Logs: fetch_log.jsonl, sha_table.txt, excerpt_check.txt, meta_compare.txt, identity_check_review.txt,
+my_evidence_check.txt (all in the lane directory).
+
+Selection (selection.txt). Mandatory (36): every source with an effect, an identity, a numeric claim, or a claim S or L5
+relies on (ct2008 fk2018 gkx2020 kdh2017 stockgpt2024 csv2023 xu2010 patton2011 corsi2009 hl2005 hl2005_abstract
+audrino2024 brini2026 hlz2016 hxz2020 mp2016 kmz2024 nagel2025 nmv2016 plmu2021 wang2024lmu gns2022 m6_2023 zeng2023
+kong2026bias jkp2023 hmrt2022 tsiakas2004 s4_2022 grud2018 latentode2019 mtan2021 seft2020 hawkes2017 wg2008 lmu2019).
+Remaining (3): hippo2020 nm2015 rc2009; seed 7919, random.Random(7919).sample(sorted(remaining), 1) -> rc2009. The other
+two were then fetched as well (beyond the draw), so all 39 catalogued sources were re-fetched.
+
+What holds (no finding):
+- Identity: 39/39 titles, first authors and years match the arXiv API or Crossref (Crossref's "Goval" for 10.3386/w10483
+  is also on the NBER PDF's cover; Crossref double-escapes the Data Intelligence ampersand), and every published DOI's
+  journal, volume, issue and pages match the citations.
+- Bytes: 37/39 byte-identical to catalogue raw_sha256; fk2018 and kdh2017 differ only by EconStor's per-download stamp,
+  their text extractions are identical (L1F-21).
+- Excerpts: 110 checked (claims, effects, table cells, screen excerpts): 107 occur whitespace-normalised on the stated
+  page; 3 only after NFKC folding (L1F-20); 0 absent.
+- Sheppard: Xu et al. arXiv 1011.2009 p6 eq. (9), P2(Z1,Z2) = 1/4 (1 + (2/pi) sin^-1 rho12), "usually called Sheppard's
+  theorem", earlier Stieltjes (rendered page). Rank-to-Pearson: p7 Lemma 2 eqs. (16)-(17), E(r_S) -> (6/pi) sin^-1(rho/2),
+  attributed to Moran. Both as the note states.
+- Campbell and Thompson (NBER w11468, sha256 bba16755042748ef78237588c2b8d62a4c97e9a8696397ca09f626aeb226c5e4)
+  p11 eqs. (4)-(8) as the note states; Table 1 p25: the first R-squared block is Panel D (it equals Table 2's column,
+  which Table 2's note sources from Panel D, and dominates Panel C's); median of its 15 values 0.249% (earnings-price);
+  S2 UNCLEAR is right (no publication lag stated for earnings or book values).
+- Patton: Definition 1 p6; "amongst nine loss functions ... only the MSE and the QLIKE loss functions lead to ... a
+  necessary condition" p15; squared returns p8; noisy proxy p10. GKX Table 1 (0.40, 0.70, -3.46), Section 2.1's
+  three-point remark, S1-S3; KDH sub-period figures; PLMU Tables 2-3; S4 eq. (2) is LegS and Lemma 3.2 as stated;
+  hl2005 WP and published abstract as stated; all RQ6, RQ9 and RQ1 claims checked read as the line reads them, except below.
+- identity_check.json: the closed form is exact (my own derivation and an 80-node Gauss-Hermite quadrature agree to 1e-16)
+  and the Monte Carlo reproduces bit for bit; the reading of it is the issue (L1F-1, L1F-8).
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-1
+SEVERITY: MAJOR
+LOCATION: note Part 3, "Identities (priority 3)" table, row 1, Status cell; its reading of identity_check.json.
+DEFECT: The precision says the squared-Sharpe identity, read as the realised Sharpe^2 of the timing strategy, "holds only
+  to first order in R2". It does not hold at first order in R2. With x ~ N(0, v), eps ~ N(0, 1) (identity_check's model),
+  d(realised increment)/dR2 at R2 = 0 is (1 - 3 S^2), against the identity's (1 + S^2); as R2 -> 0 the ratio tends to
+  (1 - 3 S_h^2)/(1 + S_h^2) = 0.996, 0.980, 0.918, 0.765 at h 1, 5, 21, 63. Most of the gap (0.235 of 0.266 at h 63) is
+  set by the horizon's baseline Sharpe ratio, not by R2, and it does not close at small R2. The cell's numbers are right
+  (0.9952, 0.9760, 0.9030, 0.7338 reproduced); the mechanism is wrong, and it is the mechanism L5 needs when it fixes
+  SESOI_U2,h (the correction grows with S_h, i.e. with h). Robustness check: the unconditionally efficient managed strategy
+  (Ferson-Siegel, max Sharpe^2 = zeta/(1 - zeta), zeta = E[z^2/(1+z^2)]) gives 0.995, 0.976, 0.907, 0.762, so the direction
+  and size do not hinge on Campbell and Thompson's weights. Campbell and Thompson state the right condition for their own
+  approximation.
+EVIDENCE: ct2008 NBER w11468, my fetch sha256 bba16755042748ef78237588c2b8d62a4c97e9a8696397ca09f626aeb226c5e4 (= catalogue),
+  p11: "which is always larger than R2 /γ, and is close to R2 /γ when the time interval is short and R2 and S 2 are both
+  small." Derivation and numbers: identity_check_review.txt (ratio, ratio_limit_R2_to_0, ferson_siegel_ratio).
+FIX: fixes.json L1F-1 (rewrite the clause: "holds only where both R2 and S_h^2 are small ... tends to
+  (1 - 3 S_h^2)/(1 + S_h^2) ... does not close at small R2").
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-2
+SEVERITY: MAJOR
+LOCATION: catalogue.json fk2018.screen S1 (PASS) and S4 (UNCLEAR), screen_result PASS; note RQ9 "The screen's outcome"
+  bullet and Part 5 "h 1 and 2" bullet; effects_tables.md rows of fk-acc-k10 and fk-net-2010-2015.
+DEFECT: S1 is graded PASS, but protocol.md S1 PASS requires that "the text states hyperparameters were chosen without the
+  evaluation period". Fischer and Krauss set the LSTM's dropout "In initial experiments" on data they never name, and the
+  line's own S4 reason concedes "how the LSTM topology was chosen is not stated". S1 is UNCLEAR, so fk2018 fails RQ9's
+  screen (S1 must be PASS). The same footnote says higher dropout values were tried and dropped, uncounted: the
+  protocol's S4 FAIL. The S1 excerpt the catalogue cites (mean and standard deviation from the training set) concerns
+  scaling look-ahead, not hyperparameter choice. E5 and PES are unchanged (its effects are not mapped), but the note's
+  screened-PASS statements about fk2018 are wrong, and Part 7 item 2 leans on it as screened evidence.
+EVIDENCE: fk2018 (EconStor handle 10419/157808 -> .../886576210.pdf), my bytes sha256
+  bc4a2fe7a6e85fadc476b0f70d21cd4a618ca3862631704120dab6d0470b5ea7, text sha256 = catalogue text_sha256 1414e94c...;
+  p13, footnote 6: "In initial experiments, we have come to the conclusion that our LSTM networks react sensitive to
+  higher values, so we opt for only slight dropout regularization."
+FIX: in the source entry the build reads (tmp/reeval/l1/cat/fk2018.json): S1 UNCLEAR (that excerpt, p13), S4 FAIL
+  (values tried and dropped, uncounted); rebuild (screen_result FAIL). Note: fixes.json L1F-2 (RQ9 outcome list, which
+  also carries L1F-5 and L1F-7; Part 5 h 1 and 2). PRISMA's "screened / passing 9 / 3" stays 3 together with L1F-5.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-3
+SEVERITY: MAJOR
+LOCATION: note RQ4 first bullet ("Both papers report the edge gone after 2010"), RQ4 "What is expected to win", Part 7
+  item 2.
+DEFECT: Misread. Both papers report the AFTER-COST profit gone in 2010-2015, not the forecasts' edge. Krauss, Do and Huck
+  state that in that sub-period all models still earn positive mean returns before costs ("some structure is detected");
+  Fischer and Krauss's LSTM "continues realizing higher accuracy scores in almost all years" and keeps capital constant
+  only after costs, so its return before costs stayed positive. For E5, a statistical-skill question, this is evidence
+  against a statistical null, which the synthesis omits; Part 7 item 2 cites the two papers as decay only.
+EVIDENCE: kdh2017 (EconStor handle 10419/130166 -> .../856307327.pdf), my bytes sha256
+  8811bf0e8793f05d2947d58290529e25508cc7a9582d90a18c416eff64e13722, text sha256 = catalogue's (53255df1...); p21, Section
+  5.3: "This assumption is corroborated by the fact that all our models still produce positive mean returns prior to
+  transaction costs. As such, some structure is detected, but the effects are not large enough to construct a profitable
+  strategy." fk2018 (sha256 above) p22: "By contrast, the LSTM continues realizing higher accuracy scores in almost all
+  years and is able to keep capital approximately constant, after transaction costs."
+FIX: add catalogue claim kdh-c4 (the p21 excerpt above, 38 words, locator Section 5.3, rq RQ9) to
+  tmp/reeval/l1/cat/kdh2017.json; re-run verify and build; then fixes.json L1F-3 (three entries, citing kdh-c4).
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-4
+SEVERITY: MAJOR
+LOCATION: catalogue.json csv2023 effect csv-rf-mse-1d (data, value_text); note RQ5 "ML against HAR" bullet, Part 4
+  evidence-matrix row "Random forest (CSV)", Part 7 item 4.
+DEFECT: Setting misread (PR-5.6: a numeric claim carries its setting). The random forest's 9.9% MSE cut is Table 3, the
+  dataset M_ALL: HAR's lags plus nine firm and macro predictors (implied volatility, VIX, momentum, announcements, ...).
+  On HAR's own lags (M_HAR, Table 2) "the random forest is about equal in performance". The note sets the 9.9% against
+  Audrino and Chassot's null, which holds "when both rely solely on realized volatility and VIX", and concludes the
+  conflict "hinges on the fitting scheme"; the information set differs too, and Audrino and Chassot attribute CSV's
+  random-forest gain to it. L5 (T3.2, U3) reads this implication when it picks baselines.
+EVIDENCE: csv2023 (Aarhus accepted manuscript), my fetch sha256
+  b5b77c4dd7112cd48f89c9d8a73f5fcbed9bb3c56cc1e9afbaff223e5af5555c (= catalogue); p16: "The regression trees are also
+  inferior to HAR, especially bagging, whereas the random forest is about equal in performance."; p19: "Turning next to
+  Table 3, we show the corresponding results for MALL . Here, the supplemental exogenous predictors from Table 1 appear in
+  the information set."; p15: "We select a total of nine other key variables that are arguably important predictors of
+  future volatility." audrino2024 arXiv 2406.08041v1 sha256
+  cf662652225152c6e8cf3c0022e9258e5962aa4dd07506c3c23529781893e3d8 (= catalogue), p10: "find that RFs only outperform the
+  HAR model when the information set is expanded to include firm characteristics and macroeconomic variables as
+  additional features."
+FIX: tmp/reeval/l1/cat/csv2023.json: name the information set (M_ALL) in csv-rf-mse-1d's data and value_text; add claim
+  csv-c3 (the p16 sentence, 19 words, Section 4.1); rebuild. Note: fixes.json L1F-4 (four entries).
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-5
+SEVERITY: MAJOR
+LOCATION: catalogue.json stockgpt2024.screen S3 (UNCLEAR), screen_result "FAIL (more than one UNCLEAR)"; note RQ4 second
+  bullet, RQ9 outcome list, Part 4 row "StockGPT", Part 5 h 1 and 2; effects_tables.md.
+DEFECT: S3 is graded against gkx2020's standard. Both use the same CRSP universe (all NYSE/AMEX/NASDAQ common stocks, each in
+  the sample while it trades: protocol S3's first PASS branch, "a universe fixed ex ante from information available at each
+  date"), and neither text mentions delisting returns ("delist" occurs in neither extraction). gkx2020 is PASS ("firms
+  enter and leave as they did"), stockgpt2024 UNCLEAR ("delisting returns are not mentioned"). Graded alike,
+  stockgpt2024 has one UNCLEAR (S4) and passes the screen. E5 unchanged (its effects are not mapped).
+EVIDENCE: stockgpt2024 arXiv 2404.05101v3, my fetch sha256
+  dbc3b3cc97b8c6bc30196afbceb8a8607376162fdc9769f8c303d4b7d02b8abf (= catalogue), p9: "As standard in asset pricing
+  research, I include only common stocks with a share code of 10 or 11 traded on three main exchanges NYSE, AMEX and
+  NASDAQ." gkx2020 NBER w25398 sha256 cf4ebd0a103c7714235c8e464e060c96f9f7332c4e82b2219f2560767d928c66 (= catalogue), p25:
+  "We obtain monthly total individual equity returns from CRSP for all firms listed in the NYSE, AMEX, and NASDAQ."
+FIX: tmp/reeval/l1/cat/stockgpt2024.json S3 PASS with gkx2020's reason; rebuild. Note: fixes.json L1F-5 (RQ4 bullet,
+  Part 4 row) and the L1F-2 entries (RQ9 list, Part 5). If the orchestrator instead requires delisting returns for PASS,
+  grade gkx2020's S3 UNCLEAR (it still passes with one UNCLEAR); either way one of the two grades changes.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-6
+SEVERITY: MAJOR
+LOCATION: note Part 1.1 ("Every request carried the generic User-Agent `juniper-lit-review/1.0` and nothing
+  identifying"); util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py line 47.
+DEFECT: The User-Agent sent with every request (arXiv, Crossref, OpenAlex, NBER, publishers) names the project. The plan's
+  Part 6 rules that out ("No query carries the Overtoad's name, email or project details"), and so does the module's own
+  docstring ("no name, e-mail address or project detail in any request"). The note records it as generic and
+  non-identifying.
+EVIDENCE: util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py:47 USER_AGENT = "juniper-lit-review/1.0"; :115
+  headers = {"User-Agent": USER_AGENT} (Accept the only other header; no mailto parameter anywhere in the three scripts).
+FIX: set USER_AGENT to a neutral string (e.g. "lit-review-check/1.0") before any further live request (the verify script
+  resolves uncached identifiers live); correct the note: fixes.json L1F-6.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-7
+SEVERITY: MINOR
+LOCATION: catalogue.json gns2022.screen (S1 PASS, S3 PASS, S4 UNCLEAR, S5 FAIL); note RQ9 outcome list
+  ("gns2022 (S5: before costs)").
+DEFECT: Four of five grades contradict the text. S5: the paper reports after-cost metrics at 0.05% a half-turn (Table 3),
+  so S5 is PASS, the basis on which fk2018 and kdh2017 were graded PASS. S1: hyperparameters were tuned on unnamed data
+  (footnote 4; "highest accuracy" is its reported metric): UNCLEAR at best. S4: "several LSTM architectures" tested,
+  uncounted (footnote 5): the protocol's S4 FAIL. S3: the grade cites the benchmark papers' design, but the paper's own
+  rule keeps constituents of the last training day "having complete historical data available at the end of each study
+  period", which may drop stocks delisted inside the trading year: UNCLEAR. The screen still FAILs, on S4 and S1, not S5.
+EVIDENCE: gns2022 arXiv 2004.10178v2, my fetch sha256 b4839dfb67d9f560f43c61d1cdc1466501357be0c89826c1598ad18ea0c647ee
+  (= catalogue); p8: "Table 3: Average performance metrics of daily returns after transaction cost"; p6: "Each long and
+  short transaction are subjected to 0.05% slippage cost on each half-turn"; p6 fn 4: "Our empirical study from
+  hyperparameter tuning suggests that forests with maximum depth of 10 give the highest accuracy."; p6 fn 5: "We tested
+  several values for the amount of cells, as well as several LSTM architectures. They only marginally influence the
+  empirical results."; p3: "having complete historical data available at the end of each study period i."; p3 fn 3: "We
+  include stock prices of all S&P500 constituents at the last day of the training data."
+FIX: tmp/reeval/l1/cat/gns2022.json: S1 UNCLEAR, S3 UNCLEAR, S4 FAIL, S5 PASS with these excerpts; rebuild. Note: the
+  L1F-2 fixes.json entry (RQ9 outcome list).
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-8
+SEVERITY: MINOR
+LOCATION: note Identities row 1 ("a seeded Monte Carlo agrees within 0.0004 absolute ... its standard error was not
+  estimated"); identity_check.json.
+DEFECT: The Monte Carlo (reproduced exactly: default_rng(20261203), one generator, x then eps per row) has delta-method
+  standard errors 0.000038, 0.000084, 0.000166, 0.000269; its deviations from the closed form are 0.1, 1.6, 1.9 and -1.2
+  of them. It corroborates the ratio's departure from 1 at h 21 and 63 only: at h 1 and 5 its own ratios are 1.004 and
+  1.035, on the other side of 1 from the closed form's 0.995 and 0.976. A 0.0004 tolerance equals the h 1 increment.
+EVIDENCE: identity_check_review.txt (mc_se, mc_z, mc_ratio; "one_rng_x_then_eps" reproduces the four values to the last
+  digit).
+FIX: fixes.json L1F-8; optionally have the build record the standard errors in identity_check.json.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-9
+SEVERITY: MINOR
+LOCATION: note RQ5 "Losses" bullet ("This supports the pre-registration's U3 metric ...").
+DEFECT: Patton's result concerns rankings by expected loss under a conditionally unbiased proxy (his A1). It does not make
+  the pre-registration's margin (delta_3 on the ratio of mean QLIKE losses) proxy-invariant: proxy noise adds the same
+  loss to every forecast (-E ln RV_h for the normalised QLIKE, Var RV_h for MSE), pulling a ratio of means toward 1, so the
+  2% margin is easier to meet the noisier the proxy (RV_1 = y_1^2 is the noisiest). And PR-1.3 drops rows whose RV_h is 0,
+  which conditions on the proxy, outside A1. "Supports" needs that scope.
+EVIDENCE: patton2011 (UTS QFRC RP 175), my fetch sha256 d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444
+  (= catalogue); p6 Definition 1 (ranking "by expected loss"); p15, Section 3: "... which is a necessary condition for a
+  loss function to be robust to noise in the volatility proxy", followed by assumption A1, E_t-1[proxy] = sigma_t^2.
+  Pre-registration "U3 metric" (rows with RV_h = 0 dropped).
+FIX: fixes.json L1F-9; pass the ratio-margin point to the orchestrator for L5 and PR-1.3.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-10
+SEVERITY: MINOR
+LOCATION: catalogue.json kmz2024.eligibility ("its R2 effects are negative and its claim is economic ... not as an E5
+  effect"); kmz2024 has no effects.
+DEFECT: (a) Misread: the paper's headline shrunk models have positive out-of-sample R2 (Table 1, nonlinear z = 10^3:
+  0.6%, 0.5%, 0.3% at T = 12, 60, 120; its text says "1% per month"; "For large z, the R2 is almost everywhere positive");
+  the negative R2 is the ridgeless and lightly shrunk fits'. (b) It is an equity-index source with an out-of-sample
+  evaluation (PR-5.1), market-wide, class 2 at h 21 and 42, class 3 at h 10 and 63, and its information ratio against
+  the market is a Sharpe-ratio increment, a PR-2.3 branch. PES uses classes 2 and 3, so "not an E5 effect" is not a reason
+  to leave it unscreened. Outcome unchanged: no costs are stated (S5 FAIL for the economic effect), and its R2 is on a
+  volatility-standardised target with a no-intercept forecast, not "against the historical mean". (c) For the
+  orchestrator: through the Sharpe branch (market plus timing strategy, DeltaS^2 = IR^2) the linear z = 10^3 strategy's IR
+  of 0.33 maps to a monthly R2 near 0.9% for any plausible market Sharpe, while its reported out-of-sample R2 is -3.8%; the
+  branch's output is not a fitted forecast's R2, which bears on PR-2.3's FITTED label for it.
+EVIDENCE: kmz2024 NBER w30217, my fetch sha256 6b4d5ae7fb77e2900ee50a2e264873316e825d427ba8eb4454d1b3565be41e71
+  (= catalogue); p49, Table 1: "Nonlinear z = 103 0.6% 0.47 4.5 0.31 2.9 0.26 2.5 1.2 2.5"; p44: "For large z, the R2 is
+  almost everywhere positive for all training windows."; p50: "In Panel A, the out-of-sample R2 is 1% per month, with a
+  Sharpe ratio of 0.46 with an information ratio of 0.31 versus the market."
+FIX: tmp/reeval/l1/cat/kmz2024.json: correct the eligibility reason; record the R2 and IR effects (market-wide, monthly),
+  map or refuse each with its PR-2.3 reason, screen them (S5 FAIL); rebuild. Raise (c) with the orchestrator.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-11
+SEVERITY: MINOR
+LOCATION: note RQ7 first bullet ("below the interpolation boundary the risk is pure variance ... the regime of the
+  study's fold 0 (...; the linear readout's 242 columns against 189 rows at d 16)").
+DEFECT: 242 columns against 189 rows is ABOVE the interpolation boundary (ratio 1.28), the overparametrised side, where
+  Hastie et al. find the risk made of bias and variance; only the capped RFF readout (P = T) sits at the boundary.
+EVIDENCE: hmrt2022 arXiv 1903.08560v5, my fetch sha256 b671592188609aae4a4b99bfeb6505dcd8fadffb8916126a71570e2d0b658814
+  (= catalogue), p4: "In contrast, in the overparametrized regime (γ > 1), the risk is composed of both bias and variance"
+  (the sentence after hmrt-c1's excerpt).
+FIX: add claim hmrt-c2 (that sentence, 18 words, p4, Section 2); fixes.json L1F-11.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-12
+SEVERITY: MINOR
+LOCATION: note RQ5 bullet headed "ML against HAR on single US stocks" (Brini et al.).
+DEFECT: Brini et al.'s 50 assets are equities, currencies and futures, not single US stocks; the setting is lost.
+EVIDENCE: brini2026 arXiv 2607.05291v2, my fetch sha256 b43611809d8d164525632b8081045b4f2ad6627dc16f5c05d419d098e9a22f49
+  (= catalogue), p1: "We forecast the realized volatility of 50 assets in equities, currencies and futures from the VOLARE
+  dataset one, five and 22 days ahead".
+FIX: fixes.json L1F-12 (the bullet's heading is changed in the first L1F-4 entry).
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-13
+SEVERITY: MINOR
+LOCATION: note RQ8 second bullet ("beat Transformer forecasters on nine long-horizon benchmarks by 20 to 50%").
+DEFECT: The source says "in all cases, and often by a large margin (20% ∼ 50%)"; the note turns "often" into "always".
+EVIDENCE: zeng2023 arXiv 2205.13504v3, my fetch sha256 97abddd1821cc72942c8d7ddde7e99466bb91f1bddc37c2b54e0e97be7b5be1b
+  (= catalogue), p2: "LTSF-Linear outperforms existing complex Transformerbased models in all cases, and often by a large
+  margin (20% ∼ 50%)."
+FIX: fixes.json L1F-13.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-14
+SEVERITY: MINOR
+LOCATION: note RQ4 first bullet ("A later intraday variant reports 0.64% a day before costs [gns2022: gns-c1]").
+DEFECT: gns-c1's excerpt carries 0.41% and 0.39% (the single-feature benchmarks), not 0.64%; the 0.64% sentence is only the
+  S5 screen excerpt, so the numeric claim cites an entry that does not hold it (PR-5.6).
+EVIDENCE: gns2022 (sha256 above, L1F-7) p1: "Our empirical results show that the multi-feature setting provides a daily
+  return, prior to transaction costs, of 0.64% using LSTM networks, and 0.54% using random forests."
+FIX: add claim gns-c2 (that sentence, 26 words, p1, Abstract); fixes.json L1F-14.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-15
+SEVERITY: MINOR
+LOCATION: catalogue.json fk2018 effect fk-net-2010-2015 (excerpt); effects_tables.md.
+DEFECT: The effect is the LSTM's ("keeps capital approximately constant"), but its excerpt is the random forest's sentence.
+EVIDENCE: fk2018 (sha256 above, L1F-2) p22: "The random forest loses its edge, and destroys more than 1 USD in value, based
+  on an average investment of 1 USD per day." against p22: "By contrast, the LSTM continues realizing higher accuracy
+  scores in almost all years and is able to keep capital approximately constant, after transaction costs."
+FIX: tmp/reeval/l1/cat/fk2018.json: use the LSTM sentence (24 words, p22) as fk-net-2010-2015's excerpt; rebuild.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-16
+SEVERITY: MINOR
+LOCATION: catalogue.json corsi2009 claim corsi-c3 (text); note RQ5 "Baselines" bullet.
+DEFECT: The out-of-sample claim carries no setting (PR-5.6): the series are USD/CHF, S&P 500 futures and T-Bond futures
+  (no single stock), scored by RMSE, MAE and Mincer-Zarnowitz R2, with HAR comparable to an ARFIMA.
+EVIDENCE: corsi2009, my fetch sha256 18c305635feefc152a0522791de67677b5db037dd10958a09134c7d55cf222e5 (= catalogue), p18
+  (Table 5 caption): "and HAR(3) models for USD/CHF exchange data, S&P500 Futures, and T-Bond Futures." and
+  "Performance measures are the root mean square error (RMSE), the mean absolute error (MAE), and the R2 of the
+  Mincer–Zarnowitz regressions."
+FIX: tmp/reeval/l1/cat/corsi2009.json corsi-c3 text adds the series and metrics; fixes.json L1F-16.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-17
+SEVERITY: MINOR
+LOCATION: catalogue.json kdh2017 effect kdh-ens-k10-net-2010 and fk2018 effect fk-net-2010-2015 (mapping.reason "no
+  numeric value"); effects_tables.md.
+DEFECT: PR-2.3 refusals recorded with the wrong reason or not at all. kdh-ens-k10-net-2010 carries numbers (-14% to -25%
+  p.a.); its PR-2.3 reason is that a portfolio return after costs has none of PR-2.3's forms. The long-short Sharpe ratios
+  both papers report (fk-c1: 5.8 before costs) are refused only implicitly; the Sharpe-increment branch does not apply to
+  a cross-sectional long-short portfolio of 20 positions from about 500 stocks (no single-asset baseline S at the horizon;
+  breadth), and the record should say so, since a reader can otherwise push 5.8 through the identity.
+EVIDENCE: kdh2017 (sha256 above, L1F-3) p21: "All base learners and the ensemble produce negative annualized returns ranging
+  between -14 and -25 percent p.a. after transaction costs."
+FIX: tmp/reeval/l1/cat/kdh2017.json and fk2018.json: state the PR-2.3 reason for each refusal, and a refusal line for the
+  long-short Sharpe ratios; rebuild.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-18
+SEVERITY: MINOR
+LOCATION: catalogue.json stockgpt2024 effects stockgpt-fm-d and stockgpt-fm-20d (kinds; value_text); effects_tables.md.
+DEFECT: Kind assigned unlike fk2018's. StockGPT's predictors are a stock's own past returns, used to rank stocks on a date
+  and scored cross-sectionally; fk2018's are the same type and are given own-ticker and cross-sectional, and PR-2.3 puts a
+  mean of per-date cross-sectional ICs in kind cross-sectional. StockGPT gets own-ticker only. The statistic is also the
+  mean of per-date ADJUSTED R2 (immaterial at 3,000 to 4,000 stocks a day).
+EVIDENCE: stockgpt2024 (sha256 above, L1F-5) p10: "The slope bt and regression adjusted Rt2 are then averaged across all
+  trading days in the test sample."
+FIX: tmp/reeval/l1/cat/stockgpt2024.json: add kind cross-sectional (kind_reason as fk2018's), "adjusted R2" in
+  value_text; rebuild (effects_tables.md gains the cross-sectional rows).
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-19
+SEVERITY: MINOR
+LOCATION: prisma.json (screening); note Part 1.2 PRISMA table ("Records screened ... 318 (25 of them duplicates)", "Kept
+  for full-text assessment 49", exclusions by reason).
+DEFECT: Duplicates are carried through screening and counted as outcomes: 25 duplicates among the 318 screened, but only 2
+  excluded as E-DUP. search_log.jsonl's kept lists hold 49 keys, 46 distinct (zhang2023, cfc2022 and xu2010 kept twice),
+  and at least 19 excluded titles recur, so the per-reason exclusions and the kept count over-count. PRISMA 2020 removes
+  duplicates before screening.
+EVIDENCE: search_log.jsonl tallies (hits_screened 318; exclusion sum 269; kept 49, distinct 46; 19 repeated excluded
+  titles); prisma.json duplicates_among_screened 25 against E-DUP 2.
+FIX: de-duplicate before screening in util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py; report identified 318, duplicates
+  removed 25, screened 293, exclusions by reason on distinct records, kept 46; update the note's Part 1.2 table.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-20
+SEVERITY: NIT
+LOCATION: note line 29 (claim discipline); protocol.md Part 5; plan Part 6 ("whitespace-normalised").
+DEFECT: Three excerpts occur only after NFKC folding, not after whitespace normalisation alone: ct-id2 ("difference"
+  against the extraction's ff ligature), lmu-c2 and plmu-c1 (precomposed A-macron against A plus a combining macron). The
+  verifier folds NFKC, dashes, quotes and a line-break hyphen (common.py normalise), slightly wider than the stated rule,
+  and its report labels them "(plain)".
+EVIDENCE: excerpt_check.txt (LOOSE-ONLY rows; NFKC-equal for all three).
+FIX: fixes.json L1F-20 (state the matching rule actually applied).
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-21
+SEVERITY: NIT
+LOCATION: catalogue.json fk2018 and kdh2017 raw_sha256; verify_report.txt "R PASS: sha256" for both.
+DEFECT: EconStor stamps each download (an Apache FOP cover page with that download's CreationDate), so the catalogue's
+  raw_sha256 (caf25e8c..., 6f30bef0...) cannot be reproduced from the URL; the verify report's byte check rests on the
+  cached copy. The text extraction is stable.
+EVIDENCE: my bytes sha256 bc4a2fe7a6e85fadc476b0f70d21cd4a618ca3862631704120dab6d0470b5ea7 (fk2018) and
+  8811bf0e8793f05d2947d58290529e25508cc7a9582d90a18c416eff64e13722 (kdh2017); pdfinfo CreationDate = my download time; text
+  sha256 equal to catalogue text_sha256 for both.
+FIX: record in catalogue.json (fetched_version) that EconStor bytes are stamped per download and that text_sha256 is the
+  reproducible identity.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-22
+SEVERITY: NIT
+LOCATION: catalogue.json ct2008 claim ct-c1 (excerpt).
+DEFECT: The excerpt stops mid-sentence ("... The out-of-sample") and holds neither "beat the historical average" nor "small",
+  the claim's content. The note does not cite ct-c1.
+EVIDENCE: ct2008 (sha256 above, L1F-1) p2: "forecasting variables with significant forecasting power insample generally have
+  a better out-of-sample performance than a forecast based on the historical average return, once sensible restrictions
+  are imposed on the signs of coefficients and return forecasts. The out-of-sample predictive power is small, but we find
+  that it is economically meaningful." (49 words)
+FIX: use that excerpt for ct-c1 in tmp/reeval/l1/cat/ct2008.json; rebuild.
+
+--------------------------------------------------------------------------------------------------------------------
+L1F-23
+SEVERITY: NIT
+LOCATION: note RQ9 "Defects" bullet ("... on the test set [wang2024lmu: screen S1]").
+DEFECT: "on the test set" is not in the text; it follows from the 9:1 train-test split with no validation split. State the
+  inference; the screen fails regardless (S3 and S4 UNCLEAR).
+EVIDENCE: wang2024lmu (SciEngine PDF), my fetch sha256 921cfb84a569c0ff109443ffbc13d2e20f24172d92b1b57b7a30d35e51a8e09a
+  (= catalogue), p10: "We divided the training and testing sets using a 9:1 ratio." and "In the experiment, we chose the
+  best performing result, which means we chose the model parameter value that performed best in multiple random
+  initializations." (The DOI landing page is a JavaScript application with no PDF link; the recorded URL was used.)
+FIX: fixes.json L1F-23.
+
+--------------------------------------------------------------------------------------------------------------------
+Counts: BLOCKER 0, MAJOR 6 (L1F-1 to L1F-6), MINOR 13 (L1F-7 to L1F-19), NIT 4 (L1F-20 to L1F-23).
+fixes.json: 22 entries, all on the note; each "old" occurs exactly once, none overlap, and they apply in sequence
+(preview: fixes.json.applied_preview.md). Entries citing kdh-c4, gns-c2, csv-c3 and hmrt-c2 need those claims added to
+tmp/reeval/l1/cat/ and verified first. Catalogue-side fixes are stated per finding (catalogue.json is generated from
+tmp/reeval/l1/cat/ by util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py, so they are not in fixes.json).
+E5 and PES outcomes are unchanged by every finding: no class-0 or class-1 effect becomes mappable.
+Verdict: yes-with-fixes.
