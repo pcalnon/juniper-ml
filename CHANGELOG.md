@@ -270,6 +270,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     (`util/ad-hoc/2026-11-24_flood4_s11_r55_mutation_check.py`). The suite's Test Suite Reference entry now names both
     checks.
 
+- **ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too** (ruling 52 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Add the suite to macOS"). The
+  suite pins `util/host_state_check.py`'s two exact bounds (G-TOOLS kubectl at exactly `max_minor_skew`, G-NET at
+  exactly `min_mbps`), and that script's own suite already ran on macOS; this one ran only in the Linux regression step.
+  The flood-4 tests carrier that landed it (juniper-ml#2517, carrying draft #2459) asked in its manifest whether a
+  follow-up should add it here (`open_questions[4]` of
+  `reports/2026-11-08_flood4-disposition/manifest_juniper-ml_tests.json`), and no ruling answered until this one.
+  `tests/test_ci_host_tooling_macos.py`'s `SUITES` gains it, so the gate still compares the two lists: with only one of
+  them changed, it fails. `docs/REFERENCE.md` (0.6.95) says so.
+
 ### Changed
 
 - **`conf/python_versions.yaml`'s juniper-ml recipe runs `util/run_tests.py regression`.**
