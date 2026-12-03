@@ -1,0 +1,223 @@
+L1 citation verification (util/ad-hoc/2026-12-03_lmu_reeval_l1_verify_citations.py)
+UTC: 2026-12-03T19:06:49Z
+pre-registration: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.0 sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba
+catalogue: reports/2026-12-03_lmu-skill-reevaluation/l1/catalogue.json sha256 7a2aeb0becd20c7d247310893ee03677c13f25f3fc64897fd9fe7699c8532e3b
+identifier responses: cached where present (tmp/reeval/l1/verify_cache), live otherwise
+checks: 216; FAIL: 0; UNVERIFIED items: 0
+
+[ct2008] R PASS: sha256 bba16755042748ef (catalogue bba16755042748ef), extraction reproduced: True
+[ct2008] I PASS doi 10.1093/rfs/hhm055: title, first author and year match (cached response)
+[ct2008] I PASS doi 10.3386/w11468: title, first author and year match (cached response)
+[ct2008] E PASS claim ct-c1: 49 words; found on page(s) [2] (plain); stated page 2
+[ct2008] E PASS claim ct-id1: 11 words; found on page(s) [11] (plain); stated page 11
+[ct2008] E PASS claim ct-id2: 24 words; found on page(s) [11] (plain); stated page 11
+[ct2008] E PASS claim ct-id3: 25 words; found on page(s) [11] (plain); stated page 11
+[ct2008] E PASS claim ct-id4: 22 words; found on page(s) [11] (plain); stated page 11
+[ct2008] E PASS claim ct-c2: 9 words; found on page(s) [26] (plain); stated page 26
+[ct2008] E PASS effect ct-panelD-median-m: 22 words; found on page(s) [11] (plain); stated page 11
+[ct2008] E PASS effect ct-panelD-median-m table cells: 17 words; found on page(s) [25, 26] (plain); stated page 25
+[fk2018] R PASS: sha256 caf25e8c04927e1f (catalogue caf25e8c04927e1f), extraction reproduced: True
+[fk2018] I PASS doi 10.1016/j.ejor.2017.11.054: title, first author and year match (cached response)
+[fk2018] I PASS url https://www.econstor.eu/bitstream/10419/157808/1/886576210.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[fk2018] E PASS claim fk-c1: 26 words; found on page(s) [3] (plain); stated page 3
+[fk2018] E PASS claim fk-c2: 24 words; found on page(s) [22] (plain); stated page 22
+[fk2018] E PASS effect fk-acc-k10: 21 words; found on page(s) [17] (plain); stated page 17
+[fk2018] E PASS effect fk-net-2010-2015: 24 words; found on page(s) [22] (plain); stated page 22
+[fk2018] E PASS screen S1: 26 words; found on page(s) [13] (plain); stated page 13
+[fk2018] E PASS screen S2: 16 words; found on page(s) [14] (plain); stated page 14
+[fk2018] E PASS screen S3: 25 words; found on page(s) [6] (plain); stated page 6
+[fk2018] E PASS screen S4: 26 words; found on page(s) [13] (plain); stated page 13
+[fk2018] E PASS screen S5: 15 words; found on page(s) [15] (plain); stated page 15
+[gkx2020] R PASS: sha256 cf4ebd0a103c7714 (catalogue cf4ebd0a103c7714), extraction reproduced: True
+[gkx2020] I PASS doi 10.1093/rfs/hhaa009: title, first author and year match (cached response)
+[gkx2020] I PASS doi 10.3386/w25398: title, first author and year match (cached response)
+[gkx2020] E PASS claim gkx-c1: 47 words; found on page(s) [23] (plain); stated page 23
+[gkx2020] E PASS claim gkx-c2: 19 words; found on page(s) [23] (plain); stated page 23
+[gkx2020] E PASS claim gkx-c3: 18 words; found on page(s) [29] (plain); stated page 29
+[gkx2020] E PASS claim gkx-c4: 3 words; found on page(s) [27] (plain); stated page 27
+[gkx2020] E PASS effect gkx-nn3-all-m: 13 words; found on page(s) [28] (plain); stated page 28
+[gkx2020] E PASS effect gkx-nn3-all-m table cells: 6 words; found on page(s) [27] (plain); stated page 27
+[gkx2020] E PASS effect gkx-nn3-top1000-m: 31 words; found on page(s) [29] (plain); stated page 29
+[gkx2020] E PASS effect gkx-nn3-top1000-m table cells: 6 words; found on page(s) [27] (plain); stated page 27
+[gkx2020] E PASS screen S1: 35 words; found on page(s) [26] (plain); stated page 26
+[gkx2020] E PASS screen S2: 32 words; found on page(s) [25] (plain); stated page 25
+[gkx2020] E PASS screen S3: 20 words; found on page(s) [25] (plain); stated page 25
+[hlz2016] R PASS: sha256 15387ff6505c7eaf (catalogue 15387ff6505c7eaf), extraction reproduced: True
+[hlz2016] I PASS doi 10.1093/rfs/hhv059: title, first author and year match (cached response)
+[hlz2016] I PASS doi 10.3386/w20592: title, first author and year match (cached response)
+[hlz2016] E PASS claim hlz-c1: 24 words; found on page(s) [2] (plain); stated page 2
+[hlz2016] E PASS claim hlz-c2: 13 words; found on page(s) [2] (plain); stated page 2
+[hxz2020] R PASS: sha256 8d00169a4cf6b489 (catalogue 8d00169a4cf6b489), extraction reproduced: True
+[hxz2020] I PASS doi 10.1093/rfs/hhy131: title, first author and year match (cached response)
+[hxz2020] I PASS doi 10.3386/w23394: title, first author and year match (cached response)
+[hxz2020] E PASS claim hxz-c1: 44 words; found on page(s) [2] (plain); stated page 2
+[hxz2020] E PASS claim hxz-c2: 15 words; found on page(s) [2] (plain); stated page 2
+[xu2010] R PASS: sha256 4537a00c985f3a07 (catalogue 4537a00c985f3a07), extraction reproduced: True
+[xu2010] I PASS arxiv 1011.2009: title, first author and year match (cached response)
+[xu2010] E PASS claim xu-id1: 20 words; found on page(s) [6] (plain); stated page 6
+[xu2010] E PASS claim xu-id2: 18 words; found on page(s) [7] (plain); stated page 7
+[jkp2023] R PASS: sha256 95807b0cc26262da (catalogue 95807b0cc26262da), extraction reproduced: True
+[jkp2023] I PASS doi 10.1111/jofi.13249: title, first author and year match (cached response)
+[jkp2023] I PASS doi 10.3386/w28432: title, first author and year match (cached response)
+[jkp2023] E PASS claim jkp-c1: 39 words; found on page(s) [2] (plain); stated page 2
+[kdh2017] R PASS: sha256 6f30bef0a002e6ff (catalogue 6f30bef0a002e6ff), extraction reproduced: True
+[kdh2017] I PASS doi 10.1016/j.ejor.2016.10.031: title, first author and year match (cached response)
+[kdh2017] I PASS url https://www.econstor.eu/bitstream/10419/130166/1/856307327.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[kdh2017] E PASS claim kdh-c1: 23 words; found on page(s) [3] (plain); stated page 3
+[kdh2017] E PASS claim kdh-c2: 37 words; found on page(s) [20] (plain); stated page 20
+[kdh2017] E PASS claim kdh-c3: 20 words; found on page(s) [20] (plain); stated page 20
+[kdh2017] E PASS claim kdh-c4: 38 words; found on page(s) [21] (plain); stated page 21
+[kdh2017] E PASS effect kdh-ens-k10-net-2010: 35 words; found on page(s) [21] (plain); stated page 21
+[kdh2017] E PASS screen S1: 16 words; found on page(s) [11] (plain); stated page 11
+[kdh2017] E PASS screen S2: 6 words; found on page(s) [3] (plain); stated page 3
+[kdh2017] E PASS screen S3: 8 words; found on page(s) [3] (plain); stated page 3
+[kdh2017] E PASS screen S5: 15 words; found on page(s) [15] (plain); stated page 15
+[kmz2024] R PASS: sha256 6b4d5ae7fb77e290 (catalogue 6b4d5ae7fb77e290), extraction reproduced: True
+[kmz2024] I PASS doi 10.1111/jofi.13298: title, first author and year match (cached response)
+[kmz2024] I PASS doi 10.3386/w30217: title, first author and year match (cached response)
+[kmz2024] E PASS claim kmz-c1: 29 words; found on page(s) [2] (plain); stated page 2
+[kmz2024] E PASS claim kmz-c2: 38 words; found on page(s) [8] (plain); stated page 8
+[kmz2024] E PASS claim kmz-c3: 29 words; found on page(s) [6] (plain); stated page 6
+[kmz2024] E PASS claim kmz-c4: 15 words; found on page(s) [41] (plain); stated page 41
+[kmz2024] E PASS effect kmz-nl-r2-m: 25 words; found on page(s) [50] (plain); stated page 50
+[kmz2024] E PASS effect kmz-nl-r2-m table cells: 13 words; found on page(s) [49] (plain); stated page 49
+[kmz2024] E PASS effect kmz-nl-ir-m: 25 words; found on page(s) [50] (plain); stated page 50
+[kmz2024] E PASS effect kmz-nl-ir-m table cells: 13 words; found on page(s) [49] (plain); stated page 49
+[lmu2019] R PASS: sha256 a7e5fd5a6db60f0d (catalogue a7e5fd5a6db60f0d), extraction reproduced: True
+[lmu2019] I PASS url https://proceedings.neurips.cc/paper_files/paper/2019/file/952285b9b7e7a1be5aa7849f32ffff05-Paper.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[lmu2019] E PASS claim lmu-c1: 26 words; found on page(s) [2] (plain); stated page 2
+[lmu2019] E PASS claim lmu-c2: 47 words; found on page(s) [3] (plain); stated page 3
+[hippo2020] R PASS: sha256 c207f881aa09c2b8 (catalogue c207f881aa09c2b8), extraction reproduced: True
+[hippo2020] I PASS arxiv 2008.07669: title, first author and year match (cached response)
+[hippo2020] E PASS claim hippo-c1: 15 words; found on page(s) [1] (plain); stated page 1
+[hippo2020] E PASS claim hippo-c2: 17 words; found on page(s) [4] (plain); stated page 4
+[s4_2022] R PASS: sha256 872b4ef302312d04 (catalogue 872b4ef302312d04), extraction reproduced: True
+[s4_2022] I PASS arxiv 2111.00396: title, first author and year match (cached response)
+[s4_2022] E PASS claim s4-c1: 13 words; found on page(s) [5] (plain); stated page 5
+[s4_2022] E PASS claim s4-c2: 25 words; found on page(s) [5] (plain); stated page 5
+[plmu2021] R PASS: sha256 8ecc35a70c4e4a7e (catalogue 8ecc35a70c4e4a7e), extraction reproduced: True
+[plmu2021] I PASS arxiv 2102.11417: title, first author and year match (cached response)
+[plmu2021] E PASS claim plmu-c1: 23 words; found on page(s) [4] (plain); stated page 4
+[plmu2021] E PASS claim plmu-c2: 11 words; found on page(s) [6] (plain); stated page 6
+[plmu2021] E PASS claim plmu-c3: 9 words; found on page(s) [6] (plain); stated page 6
+[mp2016] R PASS: sha256 dda200d819c3091d (catalogue dda200d819c3091d), extraction reproduced: True
+[mp2016] I PASS doi 10.1111/jofi.12365: title, first author and year match (cached response)
+[mp2016] E PASS claim mp-c1: 27 words; found on page(s) [1] (plain); stated page 1
+[mp2016] E PASS claim mp-c2: 22 words; found on page(s) [1] (plain); stated page 1
+[mp2016] E PASS claim mp-c3: 10 words; found on page(s) [1] (plain); stated page 1
+[nagel2025] R PASS: sha256 0254d3ca96b0083f (catalogue 0254d3ca96b0083f), extraction reproduced: True
+[nagel2025] I PASS doi 10.3386/w34104: title, first author and year match (cached response)
+[nagel2025] E PASS claim nagel-c1: 38 words; found on page(s) [2] (plain); stated page 2
+[nagel2025] E PASS claim nagel-c2: 32 words; found on page(s) [2] (plain); stated page 2
+[nagel2025] E PASS claim nagel-c3: 24 words; found on page(s) [2] (plain); stated page 2
+[nagel2025] E PASS claim nagel-c4: 36 words; found on page(s) [3] (plain); stated page 3
+[nm2015] R PASS: sha256 fddcf105603ca338 (catalogue fddcf105603ca338), extraction reproduced: True
+[nm2015] I PASS doi 10.3386/w21329: title, first author and year match (cached response)
+[nm2015] E PASS claim nm-c1: 27 words; found on page(s) [2] (plain); stated page 2
+[nmv2016] R PASS: sha256 694db41db44968d1 (catalogue 694db41db44968d1), extraction reproduced: True
+[nmv2016] I PASS doi 10.1093/rfs/hhv063: title, first author and year match (cached response)
+[nmv2016] I PASS doi 10.3386/w20721: title, first author and year match (cached response)
+[nmv2016] E PASS claim nmv-c1: 37 words; found on page(s) [2] (plain); stated page 2
+[wang2024lmu] R PASS: sha256 921cfb84a569c0ff (catalogue 921cfb84a569c0ff), extraction reproduced: True
+[wang2024lmu] I PASS doi 10.3724/2096-7004.di.2024.0017: title, first author and year match (cached response)
+[wang2024lmu] E PASS claim wang-c1: 31 words; found on page(s) [1] (plain); stated page 1
+[wang2024lmu] E PASS claim wang-c2: 42 words; found on page(s) [10] (plain); stated page 10
+[wang2024lmu] E PASS screen S1: 24 words; found on page(s) [10] (plain); stated page 10
+[gns2022] R PASS: sha256 b4839dfb67d9f560 (catalogue b4839dfb67d9f560), extraction reproduced: True
+[gns2022] I PASS arxiv 2004.10178: title, first author and year match (cached response)
+[gns2022] E PASS claim gns-c1: 17 words; found on page(s) [1] (plain); stated page 1
+[gns2022] E PASS claim gns-c2: 26 words; found on page(s) [1] (plain); stated page 1
+[gns2022] E PASS screen S1: 18 words; found on page(s) [6] (plain); stated page 6
+[gns2022] E PASS screen S3: 13 words; found on page(s) [3] (plain); stated page 3
+[gns2022] E PASS screen S4: 22 words; found on page(s) [6] (plain); stated page 6
+[gns2022] E PASS screen S5: 14 words; found on page(s) [6] (plain); stated page 6
+[wg2008] R PASS: sha256 d35077872f900671 (catalogue d35077872f900671), extraction reproduced: True
+[wg2008] I PASS doi 10.1093/rfs/hhm014: title, first author and year match (cached response)
+[wg2008] I PASS doi 10.3386/w10483: title, first author and year match (cached response)
+[wg2008] E PASS claim wg-c1: 34 words; found on page(s) [2] (plain); stated page 2
+[tsiakas2004] R PASS: sha256 5191c6aba17fda79 (catalogue 5191c6aba17fda79), extraction reproduced: True
+[tsiakas2004] I PASS url http://repec.org/esAUSM04/up.6497.1077824066.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[tsiakas2004] E PASS claim tsiakas-c1: 17 words; found on page(s) [1, 2] (plain); stated page 1
+[tsiakas2004] E PASS claim tsiakas-c2: 22 words; found on page(s) [1, 2] (plain); stated page 1
+[hmrt2022] R PASS: sha256 b671592188609aae (catalogue b671592188609aae), extraction reproduced: True
+[hmrt2022] I PASS arxiv 1903.08560: title, first author and year match (cached response)
+[hmrt2022] E PASS claim hmrt-c1: 15 words; found on page(s) [4] (plain); stated page 4
+[hmrt2022] E PASS claim hmrt-c2: 18 words; found on page(s) [4] (plain); stated page 4
+[rc2009] R PASS: sha256 2d09f2f7ae66161d (catalogue 2d09f2f7ae66161d), extraction reproduced: True
+[rc2009] I PASS doi 10.1016/j.cosrev.2009.03.005: title, first author and year match (cached response)
+[rc2009] I PASS url https://www.ai.rug.nl/minds/uploads/2261_LukoseviciusJaeger09.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[rc2009] E PASS claim rc-c1: 18 words; found on page(s) [1] (plain); stated page 1
+[brini2026] R PASS: sha256 b43611809d8d1645 (catalogue b43611809d8d1645), extraction reproduced: True
+[brini2026] I PASS arxiv 2607.05291: title, first author and year match (cached response)
+[brini2026] E PASS claim brini-c1: 44 words; found on page(s) [1] (plain); stated page 1
+[brini2026] E PASS claim brini-c2: 28 words; found on page(s) [1] (plain); stated page 1
+[m6_2023] R PASS: sha256 13c92bb86033c174 (catalogue 13c92bb86033c174), extraction reproduced: True
+[m6_2023] I PASS arxiv 2310.13357: title, first author and year match (cached response)
+[m6_2023] E PASS claim m6-c1: 42 words; found on page(s) [1] (plain); stated page 1
+[m6_2023] E PASS claim m6-c2: 11 words; found on page(s) [4] (plain); stated page 4
+[m6_2023] E PASS claim m6-c3: 14 words; found on page(s) [16] (plain); stated page 16
+[zeng2023] R PASS: sha256 97abddd1821cc729 (catalogue 97abddd1821cc729), extraction reproduced: True
+[zeng2023] I PASS arxiv 2205.13504: title, first author and year match (cached response)
+[zeng2023] E PASS claim zeng-c1: 18 words; found on page(s) [2] (plain); stated page 2
+[kong2026bias] R PASS: sha256 3160af596a2706bb (catalogue 3160af596a2706bb), extraction reproduced: True
+[kong2026bias] I PASS arxiv 2602.14233: title, first author and year match (cached response)
+[kong2026bias] E PASS claim kong-c1: 29 words; found on page(s) [2] (plain); stated page 2
+[kong2026bias] E PASS claim kong-c2: 15 words; found on page(s) [2] (plain); stated page 2
+[grud2018] R PASS: sha256 cc2bb89fde8ee3d9 (catalogue cc2bb89fde8ee3d9), extraction reproduced: True
+[grud2018] I PASS arxiv 1606.01865: title, first author and year match (cached response)
+[grud2018] E PASS claim grud-c1: 18 words; found on page(s) [1] (plain); stated page 1
+[hawkes2017] R PASS: sha256 b9afa5898a37ad3a (catalogue b9afa5898a37ad3a), extraction reproduced: True
+[hawkes2017] I PASS arxiv 1612.09328: title, first author and year match (cached response)
+[hawkes2017] E PASS claim hawkes-c1: 24 words; found on page(s) [9] (plain); stated page 9
+[latentode2019] R PASS: sha256 b8405e684da02cad (catalogue b8405e684da02cad), extraction reproduced: True
+[latentode2019] I PASS arxiv 1907.03907: title, first author and year match (cached response)
+[latentode2019] E PASS claim latentode-c1: 8 words; found on page(s) [4, 21] (plain); stated page 4
+[mtan2021] R PASS: sha256 b0a4ca9b9724df3a (catalogue b0a4ca9b9724df3a), extraction reproduced: True
+[mtan2021] I PASS arxiv 2101.10318: title, first author and year match (cached response)
+[mtan2021] E PASS claim mtan-c1: 13 words; found on page(s) [7] (plain); stated page 7
+[seft2020] R PASS: sha256 b0e9ac77ee5afda9 (catalogue b0e9ac77ee5afda9), extraction reproduced: True
+[seft2020] I PASS arxiv 1909.12064: title, first author and year match (cached response)
+[seft2020] E PASS claim seft-c1: 13 words; found on page(s) [6] (plain); stated page 6
+[stockgpt2024] R PASS: sha256 dbc3b3cc97b8c6bc (catalogue dbc3b3cc97b8c6bc), extraction reproduced: True
+[stockgpt2024] I PASS arxiv 2404.05101: title, first author and year match (cached response)
+[stockgpt2024] E PASS claim stockgpt-c1: 22 words; found on page(s) [4] (plain); stated page 4
+[stockgpt2024] E PASS effect stockgpt-fm-d: 19 words; found on page(s) [10] (plain); stated page 10
+[stockgpt2024] E PASS effect stockgpt-fm-20d: 19 words; found on page(s) [13] (plain); stated page 13
+[stockgpt2024] E PASS screen S1: 25 words; found on page(s) [9] (plain); stated page 9
+[stockgpt2024] E PASS screen S3: 28 words; found on page(s) [9] (plain); stated page 9
+[stockgpt2024] E PASS screen S5: 14 words; found on page(s) [11] (plain); stated page 11
+[audrino2024] R PASS: sha256 cf662652225152c6 (catalogue cf662652225152c6), extraction reproduced: True
+[audrino2024] I PASS arxiv 2406.08041: title, first author and year match (cached response)
+[audrino2024] E PASS claim audrino-c1: 24 words; found on page(s) [1] (plain); stated page 1
+[audrino2024] E PASS claim audrino-c2: 29 words; found on page(s) [1] (plain); stated page 1
+[audrino2024] E PASS screen S3: 21 words; found on page(s) [7] (plain); stated page 7
+[corsi2009] R PASS: sha256 18c305635feefc15 (catalogue 18c305635feefc15), extraction reproduced: True
+[corsi2009] I PASS doi 10.1093/jjfinec/nbp001: title, first author and year match (cached response)
+[corsi2009] E PASS claim corsi-c1: 36 words; found on page(s) [1] (plain); stated page 1
+[corsi2009] E PASS claim corsi-c2: 15 words; found on page(s) [15] (plain); stated page 15
+[corsi2009] E PASS claim corsi-c3: 28 words; found on page(s) [18] (plain); stated page 18
+[csv2023] R PASS: sha256 b5b77c4dd7112cd4 (catalogue b5b77c4dd7112cd4), extraction reproduced: True
+[csv2023] I PASS doi 10.1093/jjfinec/nbac020: title, first author and year match (cached response)
+[csv2023] I PASS url https://pure.au.dk/ws/files/414118629/A_machine_learning_approach_to_volatility_forecasting_2023_AM.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[csv2023] E PASS claim csv-c1: 32 words; found on page(s) [2] (plain); stated page 2
+[csv2023] E PASS claim csv-c3: 19 words; found on page(s) [16] (plain); stated page 16
+[csv2023] E PASS effect csv-rf-mse-1d: 17 words; found on page(s) [19] (plain); stated page 19
+[csv2023] E PASS screen S1: 7 words; found on page(s) [2] (plain); stated page 2
+[csv2023] E PASS screen S3: 27 words; found on page(s) [13] (plain); stated page 13
+[hl2005] R PASS: sha256 e845233625f4388f (catalogue e845233625f4388f), extraction reproduced: True
+[hl2005] I PASS doi 10.1002/jae.800: title, first author and year match (cached response)
+[hl2005] I PASS url https://www.bauer.uh.edu/rsusmel/phd/HansenLunde_Garch.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[hl2005] E PASS claim hl-c1: 20 words; found on page(s) [2] (plain); stated page 2
+[hl2005] E PASS claim hl-c2: 15 words; found on page(s) [2] (plain); stated page 2
+[hl2005_abstract] R PASS: sha256 ec77668c6620bf16 (catalogue ec77668c6620bf16), extraction reproduced: True
+[hl2005_abstract] I PASS doi 10.1002/jae.800: title, first author and year match (cached response)
+[hl2005_abstract] I PASS url https://econpapers.repec.org/RePEc:jae:japmet:v:20:y:2005:i:7:p:873-889: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[hl2005_abstract] E PASS claim hl-c3: 39 words; found on page(s) [1] (plain); stated page 1
+[patton2011] R PASS: sha256 d5c29cd74be1f811 (catalogue d5c29cd74be1f811), extraction reproduced: True
+[patton2011] I PASS doi 10.1016/j.jeconom.2010.03.034: title, first author and year match (cached response)
+[patton2011] I PASS url https://www.uts.edu.au/sites/default/files/qfr-archive-02/QFR-rp175.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)
+[patton2011] E PASS claim patton-c1: 36 words; found on page(s) [6] (plain); stated page 6
+[patton2011] E PASS claim patton-c2: 8 words; found on page(s) [15] (plain); stated page 15
+[patton2011] E PASS claim patton-c3: 10 words; found on page(s) [15] (plain); stated page 15
+[patton2011] E PASS claim patton-c4: 17 words; found on page(s) [8] (plain); stated page 8
+[patton2011] E PASS claim patton-c5: 17 words; found on page(s) [10] (plain); stated page 10
