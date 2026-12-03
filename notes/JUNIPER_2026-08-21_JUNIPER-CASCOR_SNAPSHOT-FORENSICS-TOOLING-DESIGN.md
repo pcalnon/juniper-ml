@@ -114,7 +114,7 @@ Each requirement below traces to something this arc actually hit, not to a hypot
 every number in §2.
 
 It is the wrong long-term home on two counts: it is explicitly marked ad-hoc with a *"Retire when:
-the warn-and-continue behaviour is decided and fixed"* clause (that condition is now being met),
+the warn-and-continue behavior is decided and fixed"* clause (that condition is now being met),
 and it lives in **juniper-ml** while the artifacts it inspects belong to **juniper-cascor**.
 
 Two candidate destinations:

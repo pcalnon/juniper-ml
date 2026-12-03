@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 `reports/2026-11-29_run-tests-engine-gap-survey/findings.txt` (§ 1, the 0.10.1 list of § 4). No
 `RepoSpec` field, public name or `__all__` entry is added; the new helpers are private.
 
-- **G1: `exit_rule()` reads the initialised rc-capture**: `rc=0`; `CMD || rc=$?`; any number of
+- **G1: `exit_rule()` reads the initialized rc-capture**: `rc=0`; `CMD || rc=$?`; any number of
   `if [ "${rc}" -eq N ]; then ... fi` blocks; `exit "${rc}"`. It is CMD, accepting each N whose block
   exits 0; a block that only reports (its echo lines are dropped already) accepts nothing.
   juniper-data's `slow-tests` step is this shape, and 0.10.0 refused it, so every juniper-data

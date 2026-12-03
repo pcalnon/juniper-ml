@@ -48,7 +48,7 @@ the handoff; the literal `_ROUND3_` in the plan's Validation record; and the emp
 - Never write anything under `/tmp` (nor `/var/tmp`); scratch goes in `tmp/s30dd287a/review3/scratch/`.
 - No git command that changes state; edit nothing; never run `remove_worktrees.bash --execute`.
 - Network: read-only GETs only. Never send a secret, token, email address or other personal detail anywhere.
-- The host's `grep` is ugrep and honours `.gitignore`: use `/usr/bin/grep`. Inside `xargs`, write plain `grep`.
+- The host's `grep` is ugrep and honors `.gitignore`: use `/usr/bin/grep`. Inside `xargs`, write plain `grep`.
 - Cite a time only when a tool printed it.
 
 ## Output

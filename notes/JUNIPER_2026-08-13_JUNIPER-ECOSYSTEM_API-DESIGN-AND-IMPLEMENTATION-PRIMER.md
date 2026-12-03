@@ -1531,7 +1531,7 @@ def backoff_delay(attempt: int, base: float = 0.5, cap: float = 30.0) -> float:
     """Full-jitter exponential backoff for retry attempt ``attempt`` (0-indexed).
 
     Returns a delay uniformly distributed in ``[0, min(cap, base * 2 ** attempt)]``.
-    The randomisation is the point: deterministic backoff phase-locks every client
+    The randomization is the point: deterministic backoff phase-locks every client
     onto one retry schedule, so a shared failure spikes at each backoff boundary.
     """
     ceiling = min(cap, base * (2**attempt))
@@ -2746,7 +2746,7 @@ def full_jitter_delay(attempt: int, policy: RetryPolicy, rng: random.Random) -> 
     """Full-jitter exponential backoff. ``attempt`` is 1-based.
 
     The delay is uniform over ``[0, ceiling]`` rather than ``ceiling`` itself.
-    Equal-jitter and no-jitter schemes leave clients synchronised: every client
+    Equal-jitter and no-jitter schemes leave clients synchronized: every client
     that failed at T retries at T+base, re-colliding forever. Spreading each
     client uniformly across the whole window is what actually breaks the
     thundering herd, and it is strictly better than exponential-only backoff.
@@ -2770,7 +2770,7 @@ async def submit_job(
 
     The key is generated **once**, outside the retry loop. That is the entire
     point: every attempt is the same logical submission, so the server can
-    recognise attempts 2..N as duplicates of attempt 1 and replay rather than
+    recognize attempts 2..N as duplicates of attempt 1 and replay rather than
     re-execute. Generating a key per attempt would be indistinguishable from
     having no key at all.
 
@@ -2863,7 +2863,7 @@ class RecordingSleeper:
 
 
 class LossyResponseProxy:
-    """ASGI wrapper modelling a gateway that loses the response *after* the origin
+    """ASGI wrapper modeling a gateway that loses the response *after* the origin
     server has already committed the side effect.
 
     This is the failure that makes naive retries dangerous: the client sees 503
@@ -3142,7 +3142,7 @@ async def test_transport_errors_are_retried_under_the_same_key() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# 5. Backoff maths, tested directly -- no sleeping
+# 5. Backoff math, tested directly -- no sleeping
 # --------------------------------------------------------------------------- #
 def test_full_jitter_delay_is_bounded_increasing_and_capped() -> None:
     policy = RetryPolicy(base_delay=0.5, max_delay=4.0)
@@ -5430,7 +5430,7 @@ MAX_PAGE_SIZE: Final = 100
 class ProblemException(Exception):
     """Raised by route code; rendered by a single registered handler.
 
-    Centralising the rendering is what keeps every error path it covers the same shape,
+    Centralizing the rendering is what keeps every error path it covers the same shape,
     including the validation errors FastAPI generates on your behalf (not its 404, 405 or body-parse 400).
     """
 
@@ -5833,7 +5833,7 @@ async def test_recreating_the_same_dataset_is_idempotent() -> None:
         second = await client.post("/v1/datasets", json=SPIRAL)
 
     assert first.status_code == 201
-    assert second.status_code == 200  # already existed -- a distinction worth signalling
+    assert second.status_code == 200  # already existed -- a distinction worth signaling
     assert first.json()["id"] == second.json()["id"]
     assert first.headers["etag"] == '"' + hashlib.sha256(first.content).hexdigest()[:32] + '"' == second.headers["etag"] == '"' + hashlib.sha256(second.content).hexdigest()[:32] + '"'  # each tag is its own body's digest
     assert len(app.state.datasets) == 1
@@ -6008,7 +6008,7 @@ async def test_patch_without_if_match_is_428() -> None:
 
 @pytest.mark.asyncio
 async def test_weak_validator_is_rejected_by_if_match() -> None:
-    """If-Match requires the strong comparison: a weak tag must not authorise a write."""
+    """If-Match requires the strong comparison: a weak tag must not authorize a write."""
     app = create_app()
     async with client_for(app) as client:
         dataset_id = (await client.post("/v1/datasets", json=SPIRAL)).json()["id"]
@@ -6327,7 +6327,7 @@ extra and these helpers will simply raise at call time". The four collector help
 opposite outcome (`juniper_cascor_client/observability.py:52-55`): `ImportError` returns `None`, the
 caller checks for `None` (`:109-111`), and the package emits its structured warning without the metric.
 The docstring makes this the contract (`observability.py:10-13`): consumers skipping the extra "still
-get the structured log line and all validation behaviour; they just don't get the metric."
+get the structured log line and all validation behavior; they just don't get the metric."
 
 The tradeoff is early-and-clear against importable-at-all. A module-top guard fails at import with a
 traceback pointing at your package — the best possible diagnostic — but fails even for the consumer
@@ -7410,7 +7410,7 @@ permanent tax into a plan.
 The alias is one flavor: warned, dated, loud. The other is `juniper_cascor_client/ws_client.py:249` —
 a silent opt-out flag, `auto_pong: bool = True`, documented in the `CascorTrainingStream` class
 docstring (`:219-242`, the relevant passage at `:224-230`): pings
-are now answered automatically, and "Pass `auto_pong=False` to restore the legacy behaviour where ping
+are now answered automatically, and "Pass `auto_pong=False` to restore the legacy behavior where ping
 frames are yielded to the consumer, which must then reply itself... or be closed by the server ~40s
 after connect". No warning fires either way, and no removal is stated.
 
@@ -8477,7 +8477,7 @@ class RetryPolicy:
     base_delay: float = 0.1
     max_delay: float = 10.0
     retry_statuses: frozenset[int] = frozenset({429, 500, 502, 503, 504})
-    #: A server can ask for an unbounded wait; honouring it literally would let one
+    #: A server can ask for an unbounded wait; honoring it literally would let one
     #: bad deployment park every worker in the fleet for a day.
     max_retry_after: float = 60.0
 
@@ -8485,7 +8485,7 @@ class RetryPolicy:
         """Idempotent methods always; others only behind an idempotency key.
 
         This is the whole rule. An idempotency key is a *promise from the server*
-        that a duplicate is recognised and replayed, which is exactly the
+        that a duplicate is recognized and replayed, which is exactly the
         guarantee ``POST`` lacks by default. Without a key, a retried POST is a
         coin flip on whether the first attempt already committed.
         """
@@ -8707,7 +8707,7 @@ class JuniperClient:
         """Full-jitter exponential backoff, overridden by a (capped) ``Retry-After``.
 
         Full jitter -- uniform over ``[0, ceiling]`` rather than exactly
-        ``ceiling`` -- is what actually de-synchronises a fleet. Plain exponential
+        ``ceiling`` -- is what actually de-synchronizes a fleet. Plain exponential
         backoff keeps every client that failed at the same instant colliding at
         every subsequent step.
         """
@@ -8889,7 +8889,7 @@ def client_for(
     **kwargs: Any,
 ) -> JuniperClient:
     async def instant_sleep(_: float) -> None:
-        """Never actually wait: the backoff maths is tested separately."""
+        """Never actually wait: the backoff math is tested separately."""
 
     return JuniperClient(
         base_url="http://test",

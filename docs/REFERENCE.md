@@ -6815,7 +6815,7 @@ This is **not** a replacement for the per-run launcher, **not** `list_runs.py` (
 # Preview expansion + the exact --up / drive / --down lines (writes nothing)
 python util/experiments/run_suite.py --suite util/experiments/suites/p4/e-a-cascor-budget-sweep.yaml --dry-run
 
-# Live suite (honours JUNIPER_EXP_RUN_ROOT; default ~/.local/state/juniper-experiments)
+# Live suite (honors JUNIPER_EXP_RUN_ROOT; default ~/.local/state/juniper-experiments)
 python util/experiments/run_suite.py --suite path/to/suite.yaml
 
 # Resume: skip cells whose registry outcome is already succeeded
