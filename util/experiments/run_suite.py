@@ -86,6 +86,7 @@ import json
 import math
 import os
 import re
+import shlex
 import subprocess
 import sys
 import threading
@@ -109,6 +110,11 @@ DEFAULT_DRIVER = Path(__file__).resolve().parent / "run_experiment.py"
 DEFAULT_RUN_ROOT = Path(os.environ.get("JUNIPER_EXP_RUN_ROOT", str(Path.home() / ".local" / "state" / "juniper-experiments")))
 
 RUN_ID_BANNER = re.compile(r"Experiment run (\S+) is up")
+# The launcher prints this before it allocates anything, so a FAILED --up still names its run (and
+# the partial run dir, when it got as far as making one).
+RUN_ID_START_BANNER = re.compile(r"Bringing UP experiment run (\S+) ===")
+# What a run id may be before it becomes part of a path: the launcher's <UTC stamp>-<hex>, a test stub's.
+_SAFE_RUN_ID = re.compile(r"[0-9A-Za-z][0-9A-Za-z._-]*")
 
 SUITE_KEYS = frozenset({"schema_version", "suite", "execution", "matrix", "include", "exclude", "outputs", "acceptance"})
 # W5.4 (F-D3 / F-SCI4): acceptance bands. A band names one headline metric (a column `_headline_metrics`
@@ -1121,6 +1127,45 @@ def apply_acceptance(row: dict, bands: "list[dict]") -> None:
         row["error"] = "acceptance: " + _acceptance_summary(report_misses)
 
 
+def _stack_transcript(argv: "list[str]", proc: subprocess.CompletedProcess) -> str:
+    """One launcher call, whole: the argv it ran, its exit code, all of stdout, all of stderr."""
+    return f"$ {shlex.join(argv)}\nexit {proc.returncode}\n--- stdout ---\n{proc.stdout or ''}--- stderr ---\n{proc.stderr or ''}"
+
+
+def _keep_stack_log(action: str, transcript: str, run_id: "str | None", cell_dir: Path) -> "str | None":
+    """Keep a launcher call's full output beside the run's other evidence; return where, or None.
+
+    ``execute_cell`` captures ``--up`` and ``--down`` and used to keep a 500-character tail of
+    ``--up``, and only on failure. When four suite cells shared one data port (juniper-ml#2752), no
+    "allocated juniper-data port" line survived anywhere; only each run's ``ports.json`` and the
+    services' own logs witnessed it. The transcript now goes to ``<run_dir>/logs/stack_<action>.log`` whenever the run dir
+    exists, and otherwise -- an ``--up`` that failed before making one, or named no run -- to
+    ``stack_<action>-<run id or UTC time>.log`` in the cell's suite directory, so a re-run of the cell
+    adds a file instead of overwriting one. Keeping evidence never decides a cell's outcome: a write
+    that fails is reported on stderr and returns None.
+
+    Nothing is written THROUGH a symlink (juniper-ml#2752 review, round 2). The launcher makes no symlinked
+    run dir or ``logs/``, so either one sends the transcript to the cell's directory instead of into whatever
+    it points at, and the file itself is opened with O_NOFOLLOW. A character UTF-8 cannot encode, such as
+    a non-UTF-8 path byte decoded with surrogateescape, is written as a backslash escape, never raised.
+    """
+    safe_id = run_id if run_id and _SAFE_RUN_ID.fullmatch(run_id) else None
+    run_dir = DEFAULT_RUN_ROOT / safe_id if safe_id else None
+    if run_dir is not None and run_dir.is_dir() and not run_dir.is_symlink() and not (run_dir / "logs").is_symlink():
+        path = run_dir / "logs" / f"stack_{action}.log"
+    else:
+        path = cell_dir / f"stack_{action}-{safe_id or datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')}.log"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_CLOEXEC, 0o644)
+        with open(fd, "w", encoding="utf-8", errors="backslashreplace") as handle:
+            handle.write(transcript)
+    except (OSError, ValueError) as exc:
+        print(f"[suite] warning: could not keep the launcher's --{action} output at {path}: {exc}", file=sys.stderr, flush=True)
+        return None
+    return str(path)
+
+
 def execute_cell(
     cell: dict,
     cell_yaml: Path,
@@ -1182,6 +1227,9 @@ def execute_cell(
     driver's dataset-create budget (W1.5, F-D5), on the same omit-when-unset rule. ``service_env``
     is ``recurrence_data_timeout_env``'s result: it joins the environment ``--up`` (and the driver)
     get, and the row records it as ``service_env``.
+
+    The launcher's full ``--up`` and ``--down`` output is kept on every path (``_keep_stack_log``),
+    and the row names where: ``stack_up_log`` and ``stack_down_log``.
     """
     started = time.time()
     # D-C: the suite is the only layer that knows the cell id, and the launcher passes
@@ -1215,6 +1263,8 @@ def execute_cell(
     row = {"cell_id": cell["cell_id"], "name": cell["name"], "overrides": cell["overrides"], "config_sha256": hashlib.sha256(cell_yaml.read_bytes()).hexdigest(), "run_id": None, "outcome": "failed", "exit_code": None, "error": None, "thread_budget": dict(extra_env) if extra_env else None, "runtime_env": dict(runtime_env) if runtime_env else None, "service_env": dict(service_env) if service_env else None, "grafana_bridge": bridge, "shared_equities_cache": shared_equities_cache or None}
     up = subprocess.run(up_args, capture_output=True, text=True, timeout=max(timeout, 300), env=env)
     match = RUN_ID_BANNER.search(up.stdout + up.stderr)
+    up_banner = match or RUN_ID_START_BANNER.search(up.stdout + up.stderr)
+    row["stack_up_log"] = _keep_stack_log("up", _stack_transcript(up_args, up), up_banner.group(1) if up_banner else None, cell_yaml.parent)
     if up.returncode != 0 or not match:
         row["error"] = f"launcher --up failed (exit {up.returncode}): {(up.stderr or up.stdout)[-500:]}"
         row["wall_seconds"] = round(time.time() - started, 3)
@@ -1256,8 +1306,10 @@ def execute_cell(
         row["metrics"] = _headline_metrics(run_dir)
         row["run_dir"] = str(run_dir)
     finally:
-        down = subprocess.run(["/bin/bash", str(launcher), "--down", run_id], capture_output=True, text=True, timeout=300, env=env)
+        down_args = ["/bin/bash", str(launcher), "--down", run_id]
+        down = subprocess.run(down_args, capture_output=True, text=True, timeout=300, env=env)
         row["teardown_ok"] = down.returncode == 0
+        row["stack_down_log"] = _keep_stack_log("down", _stack_transcript(down_args, down), run_id, cell_yaml.parent)
         row["wall_seconds"] = round(time.time() - started, 3)
     return row
 
