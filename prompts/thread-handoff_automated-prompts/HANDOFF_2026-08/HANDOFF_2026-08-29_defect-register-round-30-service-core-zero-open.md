@@ -30,7 +30,7 @@ at the top and its own §17 said to fix that; this does.
    tests/test_pyproject_extras.py, AGENTS.md, plus README.md, docs/QUICK_START.md,
    docs/REFERENCE.md. docs/REFERENCE.md needs two edits: the inline table, and a separate
    "Extras Reference" table whose distribution and specifier sit in different columns, which a
-   combined-string substitution silently misses. Generalise apply_pin_edits_agents_table to
+   combined-string substitution silently misses. Generalize apply_pin_edits_agents_table to
    README/QUICK_START, add a split-column editor for REFERENCE, and pin it in
    tests/test_release_train_propose.py.
 3. Successor — 22 open rows; the cheap ones are named in §3, and this time they were audited.
@@ -106,7 +106,7 @@ Register 66 → 74 fixed, 30 → 22 open. Seven rows closed:
 | `APD-ECO-006` | dclient#178 / cclient#145 / rec#138 | `b6cbb323` / `7f39b890` / `9791adb9` |
 
 juniper-service-core is the first repository in the register with ZERO open rows. Three of its
-sixteen closed as decisions, not code: -007 (disclosure), -016 (won't-fix — the behaviour is
+sixteen closed as decisions, not code: -007 (disclosure), -016 (won't-fix — the behavior is
 RFC-conformant and the obvious "fix" is a regression), -013 (docstring, name deliberately
 unchanged). Closed, not waived; each records its reasoning at the code.
 
@@ -128,7 +128,7 @@ notes archived (ml#1464). Consumer ceilings raised to <0.7.0 in cascor#596, data
 
 APD-ECO-003 is the best remaining candidate and its facts are verified (two independent agents,
 2026-08-29). All three of its register anchors are dead (data `client.py:248` → URL
-normalisation; cascor `:363` → a docstring; recurrence `:217` → a docstring). Real state:
+normalization; cascor `:363` → a docstring; recurrence `:217` → a docstring). Real state:
 APD-RCLIENT-002 shipped a per-call timeout override on recurrence-client but only on `train` and
 `crossval` — `predict` and ~8 other public methods have none; juniper-data-client's `_request` is
 private and no public method accepts `timeout` or `**kwargs`, so a consumer cannot set one at
@@ -149,7 +149,7 @@ Status paragraph (counts in words + running ID list + "leaving N open" + "all N 
 and the header **Last Updated**. Then a whole-file `grep -n 'APD-<ID>'`.
 
 **FIXED is the machine-readable token — never invent a second marker.** A won't-fix is still a
-close. Marking APD-SVCCORE-016 as `**CLOSED (…)**` desynchronised the counts instantly (grep 73 vs
+close. Marking APD-SVCCORE-016 as `**CLOSED (…)**` desynchronized the counts instantly (grep 73 vs
 script 72) because `register_open_set.py` keys on `**FIXED`. The precedent already existed:
 APD-SVCCORE-007 reads `**FIXED (ml#1303, disclosure — the constraint itself stands by design)**`.
 The three-way count check is what caught it.
@@ -228,7 +228,7 @@ more natural thing to write and re-trips the alert.
 
 ## 6. Method notes that earned their place
 
-- A mutation that survives is not evidence until you have checked it changes behaviour. Moving
+- A mutation that survives is not evidence until you have checked it changes behavior. Moving
   APD-SVCCORE-001's cardinality check to the top of the loop body survived — correctly, because
   that position still runs before the first `receive()`. Moving it after the receive killed the arm
   precisely on the un-consumed-queue assertion while the error frame still fired. Recorded as an
@@ -359,6 +359,6 @@ KNOWN_GAP); §5.2's signing hazard, reproduced end to end; §5.1 claims 1-4 (cla
 holds for a main session but is **false in subagent threads**, where cwd resets every call); §5.5's
 `type()` equivalence, proven by execution; §5.6's `delete_branch_on_merge`; all 14 PRs merged with no
 cross-arc misattribution; the ceiling bumps; 0.6.0 on PyPI; the sibling lock/floor state; §3's
-10+3=13 routing; and §9 item 2's §4.2 defence, with the consumer graph independently re-derived.
+10+3=13 routing; and §9 item 2's §4.2 defense, with the consumer graph independently re-derived.
 
 Measured length: **2,646 words**, 295 lines.
