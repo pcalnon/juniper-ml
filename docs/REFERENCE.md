@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.110
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -4126,6 +4126,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   Also pins that SPEED cannot fail the gate at any magnitude (a 10× slowdown with matching work still PASSes), that a one-step `step_count` difference is enough, that a waiver cannot override a refusal, that a whitespace-only `--accept-work-change` is not a reason, and that the renderer does not claim a waiver that had no effect.
   `util/` is outside pre-commit Python hooks, so this unittest **is** the gate. Operator surface: [Perf-Lane Split Comparator](#perf-lane-split-comparator).
 - `tests/test_list_runs.py` -- Hermetic tests for `util/experiments/list_runs.py` (Wave 7.2). Pins convention-name recognition, `down` / `stale` / `up?` classification (including a dead pid with a recorded cmdline → `stale`), cell enumeration, `--older-than` JSON filtering, and the prune safety contract: `--prune` without `--yes` (or under `--dry-run`) removes nothing; a live recorded pid is never pruned. Synthetic `RUN_ROOT` only. Operator surface: [Run lister / pruner](#run-lister--pruner-list_runspy).
+  The survivor state is not in this suite. `tests/test_list_runs_classify_guards.py` pins a non-empty `not_stopped` list as `not_stopped` (never pruned) and an empty list as `down` (prunable even with a live recorded pid).
 - `tests/test_experiment_config_schemas.py` -- Wave 3.5 drift gate (§10.6 row 3): walks the sibling checkouts' `conf/experiments/*.yaml` (cascor Wave 3.2, recurrence Wave 3.4) and asserts each loads through the driver's §5.6 `load_config` AND that every `service:` key names a real app `Settings` field --
   extracted statically via AST (cascor `Settings`; recurrence `Settings` + the in-repo service-core `SettingsBase`), so no torch-heavy app import is needed. Cross-repo walk gated like `test_doc_tools_drift.py` (`GITHUB_ACTIONS=true` or `JUNIPER_DRIFT_TEST_FORCE_LOCAL=1`; sibling-absent skips loudly); the AST-extractor self-check always runs.
 - `tests/test_experiment_suite_yamls.py` -- Drift gate (R-6) over the shipped suites in `util/experiments/suites/**`: `load_suite` plus oversize-stall / wall-pin / timeout-ordering, the last against each cell's worst-case driver budget since juniper-ml#2210 ([§ Suite timeout budget](#suite-timeout-budget)). Operator surface: [P4 Campaign Suites](#p4-campaign-suites).
@@ -4170,7 +4171,10 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
 - `tests/test_run_suite_acceptance.py` -- W5.4 (F-D3 / F-SCI4): the suite `acceptance:` facility and the R5 band on the E-H row. The schema (a list of `{metric, min, max, mode}` bands on the suite or on an `include` row; every malformed shape refuses the suite at load, before a launch); the comparator over the W0.4 headline keys with inclusive bounds and `0.0` a value; R6's outcomes -- `cv_r2 = -18081` is `failed` under `gate` (exit 1) and `flagged` under `report` (exit 0), an absent metric follows the mode and is not `degraded`, a degraded cell keeps its outcome with the bands recorded; row scoping (the irregular-sine control's `cv_r2 0.975` fails `+0.5` only under a suite-level band); `flagged` is complete for `--resume` and the exit code; the `acceptance` column is LAST in `aggregate.csv` and the REPORT table, with a `## Acceptance bands` section; bands do not enter the cell id; the shipped E-H suite carries `cv_r2 in [-1.0, 0.5]` and `cv_r2_std <= 0.5`, both `gate`, on the equities row only. Hermetic (stub launcher + driver through the `JUNIPER_SUITE_*` seams).
   APD-ML-002 (`CascorBandMetricsTest` / `NonFiniteBandValueTest` / `CascorSuiteLoopAcceptanceTest`): `ACCEPTANCE_METRICS` is stated literally and as the union of the column tables plus the pending names (none since juniper-ml#2064, which gave `test_accuracy` its column); `final_accuracy` is refused with its reason (exit 2 through `main`); a `test_accuracy` band no longer warns, and a pending name still warns once before any launch; a cascor `val_accuracy` band gives `pass` / `fail`, never `absent`, end to end through a stub driver writing stats with the real writer; NaN and ±inf fail `min`, `max` and two-sided bands, and a huge int does not overflow.
   juniper-ml#2064, end to end: a `test_accuracy` gate band passes a cell whose final evaluation scored `test` and reads `absent` (so fails) on one whose final block scored `validation`, although that block's accuracy would pass; on cells with no final evaluation it reads `absent`.
-- `tests/test_list_runs_classify_guards.py` -- The `list_runs` classification guards the happy-path suite never reaches -- the arms that REFUSE to classify, which a well-formed run never enters.
+- `tests/test_list_runs_classify_guards.py` -- Classification and prune guards past the happy-path states.
+  A `teardown.json` object with a non-empty `not_stopped` list is `not_stopped`, and `--prune --yes` prints `SKIP (its teardown left a process running)` and leaves the directory.
+  An empty list is `down` and is pruned even when a recorded pid is still alive. Unreadable JSON, or a value that is not an object, counts as no record, so the pidfiles decide (`up?` or `stale`).
+  `--state up` matches only `up?`; `--state down` and `--state stale` do not include each other.
 - `tests/test_register_close_protocol.py` -- The defect-register operator pair that #1648/#1717 cannot see: the close protocol itself, distinct from the open-set reader and the status crosscheck.
 - `tests/test_stats_summary_render.py` -- `summary.md` scrape-honesty line collection: which lines the renderer must emit, the conditional class-distribution line, the reason sub-bullet, and `present`/`written` key precedence.
 - `tests/test_stats_summary_git_and_confirmed.py` -- The `summary.md` scrape tri-state and git provenance the producer suite cannot see -- `confirmed` None-is-not-False, the N/A fallback, unavailable git, clean-head, and a decreasing count that must not mint a poll sample. Independent sibling of `test_stats_summary_render.py`; see its header for why both were kept.
@@ -4655,7 +4659,8 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     also checked against the start time `relay_up` recorded in `relays/<svc>.start`: a pid that started later was reused (by an operator's shell in the run dir, say), and is left alone. The cmdline cannot decide ownership: two runs on one port record byte-identical cmdlines, and on 2026-12-02
     `20261202T013550Z-6ce6`'s pidfile named `...-bbce`'s server. A foreign process is logged (`is NOT this run's`) and left alive, and a port that answers health with no
     listener of ours fails the leg. When the process a pidfile names outlives teardown (its kill was refused, or it survived SIGKILL), teardown keeps the pidfile, lists the
-    service or relay under `not_stopped` in `teardown.json` and exits 1, so `run_suite` records `teardown_ok: false`. The exception is a service pid that now runs another
+    service or relay under `not_stopped` in `teardown.json` and exits 1, so `run_suite` records `teardown_ok: false`.
+    `list_runs.py` classifies that run `not_stopped` and will not prune it ([Run lister / pruner](#run-lister--pruner-list_runspy)). The exception is a service pid that now runs another
     cmdline and carries no identity of the run: it was reused, the recorded process is gone, and the service counts as stopped. Teardown finds processes only through
     pidfiles and the recorded ports' listeners, so a server of the run's own that holds no listening socket and was never recorded is not stopped, and `teardown.json`
     still lists its service under `services_stopped` (as it lists one that never launched): run `...-6ce6`'s own juniper-data outlived its teardown that way. juniper-ml#2763
@@ -4751,7 +4756,10 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
   - Refuses failed / unmeasured / broken work invariant / `validation_warnings`. `--accept-warnings` is recorded.
   - juniper-ml#1613 also refuses mixed workloads and stores `workload_fingerprint`. Never called from `run_suite.py` / `run_experiment.py`.
   - Tests: `tests/test_make_baseline.py`. Operator surface: [Perf-lane metrics and baselines](#perf-lane-metrics-and-baselines).
-- `util/experiments/list_runs.py` -- Safety-gated lister / pruner for experiment `RUN_DIR`s (Wave 7.2, plan §13.3). Directory-truth: scans convention-named children of `--run-root`; does **not** read `run_suite`'s `index.jsonl` and does **not** honor `JUNIPER_EXP_RUN_ROOT` (pass `--run-root`). States `down` / `up?` / `stale`; `--prune` deletes only `down`/`stale` and only with `--yes` (never under `--dry-run`; never `up?`). Distinct from `--down`, which keeps `artifacts/`. Tests: `tests/test_list_runs.py`. Operator surface: [Run lister / pruner](#run-lister--pruner-list_runspy).
+- `util/experiments/list_runs.py` -- Safety-gated lister / pruner for experiment `RUN_DIR`s (Wave 7.2, plan §13.3). Directory-truth: scans convention-named children of `--run-root`; does **not** read `run_suite`'s `index.jsonl` and does **not** honor `JUNIPER_EXP_RUN_ROOT` (pass `--run-root`).
+  States `down` / `not_stopped` / `up?` / `stale`. A truthy `teardown.json` field `not_stopped` is `not_stopped` and is never pruned; an empty or absent one is `down` even when a recorded pid is live.
+  `--prune` deletes only `down`/`stale`, and only with `--yes` (never under `--dry-run`). `--state not_stopped` lists survivors and, with `--prune`, deletes nothing. Distinct from `--down`, which keeps `artifacts/`.
+  Tests: `tests/test_list_runs.py`, `tests/test_list_runs_classify_guards.py`. Operator surface: [Run lister / pruner](#run-lister--pruner-list_runspy).
 - `util/snapshot_index.py` -- Read-only archive index + query (design §6.2). `--scan` is append-only over `root/*.h5`; `--verify` opts into cascor's own verifier; `dataset_id` is a query-time join on `JUNIPER_EXP_RUN_ROOT`. No `--prune`. Tests: `tests/test_snapshot_index.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
 - `util/snapshot_classify.py` -- Staged two-axis classifier over the index (handoff §2.4). `--stage load` uses cascor's loader; `--stage train` is unimplemented and refuses without a scratch `JUNIPER_CASCOR_SNAPSHOTS_DIR`; `--write` refuses `--sample`. Tests: `tests/test_snapshot_classify.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
 - `util/snapshot_backfill.py` -- Consolidates index + classification + attribution into one labeled record (handoff §3.4). Population claims stay in their own bucket; run identity is never invented. Tests: `tests/test_snapshot_backfill.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
@@ -6035,33 +6043,43 @@ There is **no `--force`**. Overwriting a tag in place is the one operation reten
 | Target directory already exists | Supersede by name |
 ### Run lister / pruner (`list_runs.py`)
 
-`util/experiments/list_runs.py` is the Wave 7.2 safety-gated lister for experiment `RUN_DIR`s (CLI experimentation plan §13.3). It is **directory-truth**: it scans convention-named children of `--run-root` and never reads `run_suite.py`'s append-only `index.jsonl` (Wave 7.1 does write that file). `--down` stops services and keeps `artifacts/`; `--prune --yes` deletes the whole directory.
+`util/experiments/list_runs.py` is the Wave 7.2 safety-gated lister for experiment `RUN_DIR`s (CLI experimentation plan §13.3). It is **directory-truth**: it scans convention-named children of `--run-root` and never reads `run_suite.py`'s append-only `index.jsonl` (Wave 7.1 does write that file). `--down` stops services and keeps `artifacts/`. `--prune --yes` deletes the whole directory of a `down` or `stale` run, and never a `not_stopped` or `up?` run (juniper-ml#2764).
 
 ```bash
 python util/experiments/list_runs.py
 python util/experiments/list_runs.py --json --state down
+python util/experiments/list_runs.py --json --state not_stopped
 python util/experiments/list_runs.py --older-than 7 --state stale
 python util/experiments/list_runs.py --prune --older-than 7 --dry-run
-python util/experiments/list_runs.py --prune --older-than 7 --yes   # destructive
+python util/experiments/list_runs.py --prune --older-than 7 --yes   # destructive; skips not_stopped and up?
 ```
 
 `--run-root` defaults to `~/.local/state/juniper-experiments`. Unlike the launcher and `run_suite.py`, this tool **does not** read `JUNIPER_EXP_RUN_ROOT` — pass `--run-root "$JUNIPER_EXP_RUN_ROOT"` when you overrode the default.
 
 A directory is a run only when its name matches `<UTC yyyymmddThhmmssZ>-<4 hex>` (the launcher's `RUN_ID`). Everything else — `suites/`, `index.jsonl`, soak probe dirs, ad-hoc folders — is ignored.
 
+Classification reads `teardown.json` first. The launcher writes `not_stopped` as a JSON array of the pidfile processes that outlived `--down`: `juniper-data`, `juniper-cascor`, `juniper-recurrence`, or `relay/<svc>`. The lister does not require an array. After a missing, null, or empty value is read as empty, any truthy value — a non-empty array, a non-empty string, or an object — is the state `not_stopped`.
+
+A string or an object is the same fact as a list: a survivor was recorded. Ignoring either and falling through to the pidfiles would classify a live matching pid as `up?` and a dead one as `stale`, and `--prune` may delete `stale`.
+
 | State | Meaning |
 |-------|---------|
-| `down` | `teardown.json` present (checked first) |
-| `up?` | no teardown, and at least one `*.pid` whose pid is alive **and** still running the sibling `*.cmdline` (F-6, read-only here) |
-| `stale` | no teardown and no live recorded pid (crash, reap, or dead pidfile) |
+| `not_stopped` | `teardown.json` is a JSON object and `not_stopped` is truthy. The launcher kept that process's pidfile. |
+| `down` | `teardown.json` is a JSON object and `not_stopped` is missing, null, or empty. A live `*.pid` does not change this, and the run is prunable. |
+| `up?` | no usable teardown record, and at least one `*.pid` whose pid is alive **and** still running the sibling `*.cmdline` (F-6, read-only here) |
+| `stale` | no usable teardown record and no live recorded pid (crash, reap, dead pidfile, or a pid now running something else) |
 
-`--state up` matches the tentative `up?` label. A malformed pidfile or missing `.cmdline` is skipped; if none qualify, the run is `stale`. A dead pid with a recorded cmdline is `stale` (pinned).
+A file that is not a JSON object — unreadable, invalid JSON, or a bare array — counts as no record, and the pidfiles decide. `--state` is `up`, `down`, `not_stopped`, `stale`, or `all` (the default). `--state up` is the only choice that is renamed: it matches the label `up?`. Every other choice matches that label exactly, so `--state not_stopped` lists survivors and does not list finished `down` runs. It is not an alias of `down`.
 
-`--prune` removes only `down` / `stale` rows that also match `--older-than` (when given). `up?` always prints `SKIP (live recorded pid)` and is never removed, even with `--yes`. `--prune` without `--yes`, or any `--dry-run`, prints `WOULD PRUNE` and deletes nothing. `main()` returns `0` on every successful invocation; argparse misuse is exit `2`.
+A malformed pidfile or a missing `.cmdline` is skipped; if none qualify, the run is `stale`. A dead pid with a recorded cmdline is `stale`.
 
-`--json` emits `{run_root, runs, pruned}`. Each row carries `run_id`, `created_utc`, `state`, `experiment` / `ports` from `ports.json` (`data` / `cascor` / `recurrence` only), `cells` (relative paths with `manifest.json` one or two levels down), `has_root_manifest`, and `path`. `--older-than` drops rows whose `created_utc` is missing.
+`--prune` deletes only rows that remain after `--state` and `--older-than` **and** whose state is `down` or `stale`. `not_stopped` and `up?` are never in that allowlist, even with `--yes`. A survivor that is still in the set prints `SKIP (its teardown left a process running): <run_id>`. A live `up?` run prints `SKIP (live recorded pid): <run_id>`.
 
-Coverage: `tests/test_list_runs.py` (hermetic `RUN_ROOT` fixtures; no live launcher state).
+`--state not_stopped --prune --yes` therefore removes nothing: each survivor is skipped, and every `down` or `stale` run the filter excluded stays on disk. Stop the leftover process, re-run `--down` until `not_stopped` is empty (the run is then `down`), and prune with `--state down`. `--prune` without `--yes`, or any `--dry-run`, prints `WOULD PRUNE` for the `down` / `stale` candidates and deletes nothing. `main()` returns `0` on every successful invocation; argparse misuse is exit `2`.
+
+`--json` emits `{run_root, runs, pruned}`. Each row carries `run_id`, `created_utc`, `state`, `experiment` / `ports` from `ports.json` (`data` / `cascor` / `recurrence` only), `cells` (relative paths with `manifest.json` one or two levels down), `has_root_manifest`, and `path`. `--older-than` drops rows whose `created_utc` is missing. With `--prune`, the `WOULD PRUNE` / `PRUNED` / `SKIP` lines are printed before that JSON object.
+
+Coverage: `tests/test_list_runs.py` (hermetic `RUN_ROOT` fixtures; no live launcher state) and `tests/test_list_runs_classify_guards.py` (a non-empty `not_stopped` list stays `not_stopped` and is not pruned; an empty list is `down` even with a live pid).
 ### Suite driver
 
 `util/experiments/run_suite.py` expands a suite YAML into cells, then for each cell runs `--up` → `run_experiment.py` → `--down`. It is the Wave 7.1 / 7.5 multi-run layer (plan §13.1 / §13.2). Coverage: `tests/test_run_suite.py`. Shipped suites live under `util/experiments/suites/**` and must pass the R-6 load gate (`tests/test_experiment_suite_yamls.py`).
@@ -6206,7 +6224,7 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 | Teardown killed the wrong process / left orphans | Pre-F-6 `$!` class — confirm pidfiles came from `record_listener_pid` (post-health `ss`), not shell `$!`. |
 | Log says `pidfile path refused — falling back to the recorded port` | Pid reuse / cmdline mismatch refused the pidfile kill; port fallback should still stop **this run's** listener. If WARNING persists, inspect `ss -tlnpH "sport = :<port>"` before reuse. |
 | Log says `… is NOT this run's` or `no listener on it is this run's` | Another run or process holds this run's port; the launcher records and kills only processes whose cwd or run-scoped launch variables name this run's `RUN_DIR` (juniper-ml#2752), so it left that one alive. Find its owner with `readlink /proc/<N>/cwd` and `tr '\0' '\n' </proc/<N>/environ \| grep juniper-experiments` (the filter matters: process environments here hold API tokens). Two experiment runs on one port usually means a lock root that is not shared (e.g. `XDG_RUNTIME_DIR` unset in one caller), or a launcher from before juniper-ml#2752's fix. When `no listener on it is this run's` failed this run's `--up`, the run's own server may still be running with no socket, which teardown cannot see: find it the same way, by a cwd or launch variable naming this `RUN_DIR`, and stop it by hand (juniper-ml#2763). |
-| `--down` exits 1 with `NOT stopped` (and `not_stopped` in `teardown.json`) | The process a pidfile names is still alive: its kill was refused (another run's process, or one of this run's that no longer runs the recorded cmdline) or it survived SIGKILL. Its pidfile is kept; read the lines above the summary to see which, then stop this run's own processes by hand. |
+| `--down` exits 1 with `NOT stopped` (and `not_stopped` in `teardown.json`) | The process a pidfile names is still alive: its kill was refused (another run's process, or one of this run's that no longer runs the recorded cmdline) or it survived SIGKILL. Its pidfile is kept; read the lines above the summary to see which, then stop this run's own processes by hand. `list_runs.py --state not_stopped` lists the run, and `--prune` will not delete it. |
 | `port <N>: its lock is held by run <id> … left in place` | Teardown found another run's `owner` file in that port's lockdir, so it did not free a port a live run holds. Expected on a repeated `--down` or `--all-mine`. `teardown.json` lists the port under `ports_kept`. |
 | `port <N>: … left in place` saying the lockdir is a symlink or not a directory, holds another entry, or has an `owner` that is not a regular file or names no run; or `could not remove …` | Teardown would not, or could not, remove that lock: it cannot prove the lock is this run's, or the `rmdir` failed. Nothing was deleted through a symlink. The port is under `ports_kept`, and every launcher skips it until the lockdir is gone: check that no run holds the port (`ss -tlnp 'sport = :<N>'`), then remove the lockdir by hand. |
 | `relay/<svc>: pid <N> started after the relay did … not stopping it` | The relay died before teardown and its pid now belongs to another process (its start time differs from the one `relay_up` recorded in `relays/<svc>.start`). Nothing to do: the relay is gone, and the process using its pid was left alone. |
@@ -6220,7 +6238,8 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 | `--down` deleted results | `--down` must keep `artifacts/`. If results are gone, you either pointed at the wrong `RUN_ROOT` or ran `list_runs.py --prune --yes` (that path deletes the whole `RUN_DIR`). |
 | `list_runs.py` shows `No experiment runs` but the stack wrote a RUN_DIR | Default `--run-root` ignores `JUNIPER_EXP_RUN_ROOT`. Pass `--run-root` to the overridden root. Non-convention names (soak probes, `suites/`) are invisible by design. |
 | `WOULD PRUNE (missing --yes)` / `--dry-run` | Expected — nothing was removed. Destructive prune needs `--prune --yes` without `--dry-run`. |
-| `SKIP (live recorded pid)` after `--prune --yes` | The run classified `up?` (F-6 pid+cmdline still match). `--down` it first; do not delete a live listener by hand from this tool. |
+| `SKIP (live recorded pid)` after `--prune --yes` | The run classified `up?` (F-6 pid+cmdline still match). `--down` it first; do not delete a live listener by hand from this tool. A torn-down run whose `not_stopped` is empty is `down`, not `up?`, and this skip does not apply. |
+| `SKIP (its teardown left a process running)` | The run is `not_stopped`. `--prune` will not delete it, including `--state not_stopped --prune --yes`, which also leaves every `down` or `stale` run that filter did not list. Stop the process named in `teardown.json`, re-run `--down` until `not_stopped` is empty, then prune `--state down`. |
 | `--up` exited `0` but a listener remains / the next `--up` starves | OR-list false-green class — confirm the `\|\| return 1` pins (`rg -n 'wait_for_health.*\|\| return 1' util/experiment_stack.bash`). Run `--down <RUN_ID>`, then clear any stale `$JUNIPER_EXP_LOCK_ROOT/<port>.lock`. |
 | `grafana bridge failed — tearing the run back down` | Expected when `--grafana-bridge` cannot preflight `socat` / `docker`, relay, or write the target file after the services are healthy — the run is already torn down. Install the tools or omit the flag. |
 | Port range exhausted after a failed `--config` | Staging aborted after `allocate_port` and before `ports.json`, so `--down` cannot release the lockdirs (open #979). Clear `*.lock` under `JUNIPER_EXP_LOCK_ROOT` only once no live listener holds the port. |
@@ -10066,6 +10085,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.110 | 2026-12-04 | Run lister / pruner (juniper-ml#2764, already on `main`): a truthy `teardown.json` `not_stopped` is that state. `--state not_stopped` lists those runs and is not an alias of `down`. `--prune` never deletes them, including with that filter, which also leaves the excluded `down` and `stale` runs. An empty or absent field is `down` even with a live pid. A non-object `teardown.json` is no record. Skipped 0.6.98–0.6.109 (in-flight docs PRs). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10669,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.110
 **Maintainer:** Paul Calnon
