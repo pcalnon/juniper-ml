@@ -384,6 +384,11 @@ class WorkerCoordinator:
         Called by the WebSocket handler when a worker is ready for work. The cascade-specific wire
         encoding is delegated to :meth:`WorkerTaskProtocol.build_assignment`.
 
+        The registry tracks one active task per worker and is asked first (``assign_task``). It refuses
+        a worker that is busy with another task, or no longer registered: the task then goes back to the
+        front of the queue, keeping its place, nothing is assigned or built, and the call returns
+        ``None``. This is juniper-cascor's busy-worker refusal (its 0.6.0).
+
         Returns:
             ``(json_message, binary_frames)`` to send to the worker, or ``None``.
         """
@@ -401,10 +406,17 @@ class WorkerCoordinator:
             if task is None:
                 return None
 
+            # Confirm with the registry FIRST: it keeps one active task per worker, and ``assign_task``
+            # returns False for a busy or unknown worker. Ignoring that refusal handed a busy worker a
+            # second task the registry never tracked. On a refusal the task returns to the head of the
+            # queue untouched, so the next idle worker takes it in its old place.
+            if not self._registry.assign_task(worker_id, task_id):
+                self._unassigned_tasks.insert(0, task_id)
+                logger.debug("Refusing assignment of task %s to worker %s (busy or unregistered)", task.task_id, worker_id)
+                return None
             # Assign to the worker (state mutation is generic; the wire encoding is injected).
             task.assigned_worker_id = worker_id
             task.dispatched_at = time.time()
-            self._registry.assign_task(worker_id, task_id)
 
             msg, frames = self._protocol.build_assignment(task)
             logger.debug("Assigned task %s to worker %s", task_id, worker_id)
@@ -568,8 +580,20 @@ class WorkerCoordinator:
             return len(self._pending_tasks)
 
     def cancel_round(self) -> None:
-        """Cancel the current round and clear all pending tasks."""
+        """Cancel the current round and clear all pending tasks.
+
+        Each worker still holding an unfinished task of the round is named before the tasks are dropped
+        and released after, with ``complete_task(..., success=False)`` (the task was abandoned, not
+        completed). Without the release the registry would keep the worker busy for a task nothing
+        tracks any more: :meth:`get_next_assignment`, which refuses a busy worker, would hand it
+        nothing, and ``_check_task_timeouts`` could not reclaim it, since the task is gone. This is
+        juniper-cascor's ``cancel_round`` release (its 0.8.0). :meth:`shutdown` cancels the round the
+        same way.
+        """
         with self._lock:
+            # Capture the workers holding an unfinished task of this round BEFORE the maps are dropped;
+            # afterwards nothing would name them.
+            busy_worker_ids = [task.assigned_worker_id for task in self._pending_tasks.values() if task.assigned_worker_id is not None and not task.completed]
             self._pending_tasks.clear()
             self._unassigned_tasks.clear()
             self._results.clear()
@@ -577,6 +601,8 @@ class WorkerCoordinator:
             self._current_round_id = None
             self._current_round_task_count = 0
             self._results_ready.set()  # Unblock any waiting collector.
+            for worker_id in busy_worker_ids:
+                self._registry.complete_task(worker_id, success=False)
             logger.info("Current round cancelled")
 
     def shutdown(self) -> None:

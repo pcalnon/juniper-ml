@@ -2547,7 +2547,7 @@
   category: OBS
   status: shipped
   priority: P1
-  brief: Define and catalogue 5 user-facing and 8 internal-supporting SLO/SLI targets for the Juniper observability stack.
+  brief: Define and catalog 5 user-facing and 8 internal-supporting SLO/SLI targets for the Juniper observability stack.
   merged_count: 1
   notes: "SLO targets are provisional pending 30-day soak (\xA72.6). Burn-rate alerting uses\nMulti-Window Multi-Burn-Rate pattern. Several forward-references to R5.3/R5.4 designs."
   sources:
@@ -21340,7 +21340,7 @@
   priority: P3
   brief: AGENTS.md must document current project structure, components, security, dependencies (15+ entries for components).
   merged_count: 1
-  notes: D-001 through D-050 catalogued. 5 CRITICAL issues (version, security, line length, directory, middleware).
+  notes: D-001 through D-050 cataloged. 5 CRITICAL issues (version, security, line length, directory, middleware).
   sources:
   - path: /home/pcalnon/Development/python/Juniper/juniper-data/notes/AGENTS_MD_DRIFT_ANALYSIS.md
     line_start: 45

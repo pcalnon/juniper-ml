@@ -270,6 +270,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     (`util/ad-hoc/2026-11-24_flood4_s11_r55_mutation_check.py`). The suite's Test Suite Reference entry now names both
     checks.
 
+- **ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too** (ruling 52 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Add the suite to macOS"). The
+  suite pins `util/host_state_check.py`'s two exact bounds (G-TOOLS kubectl at exactly `max_minor_skew`, G-NET at
+  exactly `min_mbps`), and that script's own suite already ran on macOS; this one ran only in the Linux regression step.
+  The flood-4 tests carrier that landed it (juniper-ml#2517, carrying draft #2459) asked in its manifest whether a
+  follow-up should add it here (`open_questions[4]` of
+  `reports/2026-11-08_flood4-disposition/manifest_juniper-ml_tests.json`), and no ruling answered until this one.
+  `tests/test_ci_host_tooling_macos.py`'s `SUITES` gains it, so the gate still compares the two lists: with only one of
+  them changed, it fails. `docs/REFERENCE.md` (0.6.95) says so.
+
 ### Changed
 
 - **`conf/python_versions.yaml`'s juniper-ml recipe runs `util/run_tests.py regression`.**
@@ -375,6 +385,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     REFERENCE's sentence that a future seq "is trusted, not checked against `current_seq`" no longer holds and is
     replaced.
 
+- **The Cursor flood-4 disposition record runs to 2026-12-03: rulings 50–54 and what each produced.**
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` stopped at ruling 49 (juniper-ml#2690), so
+  the merged texts that cite rulings 50 to 54 "in section 8" pointed ahead of it.
+  - §8 adds rulings 50–54 (2026-11-30), each dated from its session's transcript, with its option labels verbatim and
+    its pull requests and merge commits: ruling 50's round-boundary port to juniper-service-core's coordinator
+    (juniper-ml#2723, the re-cut of #2715); ruling 51's four links (juniper-ml#2709, juniper-canopy#849 and
+    juniper-data-client#276) and its cross-file anchor check (juniper-ml#2735); ruling 52's three small items (#2723,
+    juniper-ml#2770, and juniper-ml#2733 with its lens's corrections in #2769) and its sub-item R52-Q1; ruling 53's
+    busy-worker refusal and `cancel_round()` release (juniper-ml#2773); and ruling 54's demo-backend race in
+    juniper-canopy (juniper-canopy#856), with its sub-items R54-Q2 and R54-Q3. Sessions 19 to 21's merge approvals are
+    recorded unnumbered.
+  - "Still open" on 2026-12-03 adds R54-Q3, the juniper-doc-tools release, the heading rules the cross-file check
+    inherits and ruling 53's two follow-ups; the juniper-service-core release now also carries rulings 50, 52 and 53's
+    fixes, and ruling 7's run has still not happened. §6 adds the traps sessions 19 to 21 met, §7 their helpers and §9
+    their pull requests and this update's; §5's tables are unchanged.
 - **The Cursor flood-4 disposition record closes the carriers' last follow-up.**
   `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md` still listed one docs-carrier link as
   open (juniper-ml#2681).
@@ -430,8 +455,85 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `util/ad-hoc/2026-11-24_flood4_s11_{dependabot_scan_read,apply_fixes}.py`,
     `util/ad-hoc/2026-11-24_flood4_s11_val_claims_{dialogs,prs,timecheck,fixcheck}.py` and
     `util/ad-hoc/2026-11-24_flood4_s11_val_doc_{checks,fixcheck}.py`.
+- **`juniper-doc-tools`: an anchor into another markdown file is checked** (ruling 51 in section 8 of
+  `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Links, then the checker"). `juniper-check-doc-links`
+  checked a link such as `other.md#some-heading` for the file only, so 4 of the 1,061 such links in the nine
+  Juniper repositories named no heading (fixed by juniper-ml#2709, juniper-canopy#849 and juniper-data-client#276;
+  the census printed 1,146, reading each AGENTS.md a second time through its CLAUDE.md symlink).
+  The target's headings now come from the function that checks same-file anchors; a sibling repository's file is
+  checked under `--cross-repo check` only, and an anchor into a non-markdown or ecosystem-root file is not checked.
+  Pinned by `juniper-doc-tools/tests/test_cross_file_anchors.py` (21 cases, 10 failing without this change).
+  Unreleased: the doc-links lanes install `juniper-doc-tools>=0.1.0,<0.2.0` from PyPI, so the change reaches a lane
+  only through a release, which, with each repository's move to it, is the Overtoad's (ruling 51).
 
 ### Fixed
+
+- **`util/experiment_stack.bash` no longer hands one port to concurrent launchers, or tears a neighbor run down**
+  (juniper-ml#2752; R5 of the LMU x equities study). Four same-second suite cells were all given data port 8110 on
+  2026-12-02. The cause was the lock, not the allocator: the host's `/usr/bin/mkdir` is uutils coreutils 0.10.0, which
+  exits 0 when a concurrent creator wins between its `statx` pre-check and its `mkdir(2)` (proven by injecting ENOENT
+  into the pre-check with `strace`). `record_listener_pid` recorded the first listener `ss` named, without asking
+  whose it was: run `20261202T013550Z-6ce6`'s pidfile names `...-bbce`'s server, with a byte-identical cmdline. The
+  kill-by-port fallback killed the first listener `ss` named, checked only by uid.
+  - **The lock.** `create_lockdir` publishes each port lock whole, and never runs the `mkdir` binary. A private
+    staging dir gets the `owner` file (the run id) first, then one `renameat2(RENAME_NOREPLACE)` (`python3 -I -S`,
+    ctypes) moves it into place. So a lock never exists without its owner, and an empty lockdir left by a launcher
+    from before this fix is never replaced, as `os.rename` would replace it. Exit 3 means held; any other failure
+    says so (`cannot take the <svc> port lock`) instead of reading as an exhausted range, and `--up` requires
+    `python3`.
+  - **Releasing it.** Teardown deletes an `owner` file only when it names the run being torn down; a lock with none
+    (only a launcher from before this fix makes one) gets a bare `rmdir`. A lock another run holds, or one that is
+    not a lock it may remove (a symlink, an `owner` that is not a regular file or names no run, any other entry),
+    is left in place, logged, and listed under `ports_kept` in `teardown.json` instead of `ports_released`. A
+    repeated `--down`, or `--all-mine` over old runs, used to free every port its `ports.json` named, including
+    ports live runs held. In this fix's first version, a lock made by `os.mkdir` had no owner for under 1 ms, in
+    which a stale teardown took it for ownerless and deleted it under its new holder (review round 2).
+  - **Run identity.** `pid_is_this_runs` proves a process belongs to the run. Its cwd must be `RUN_DIR` (data,
+    recurrence and now the socat relays launch from it), or a run-scoped launch variable must name a path under it:
+    `JUNIPER_DATA_STORAGE_PATH`, `JUNIPER_CASCOR_SNAPSHOTS_DIR`, `JUNIPER_CASCOR_LOG_DIR` or
+    `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`. No other variable counts (bash exports `OLDPWD`), and a value counts only
+    when it is absolute with no `.` or `..` segment. Paths compare as spelled and physically. `--down` and
+    `--status` drop a trailing `/` from the run id and refuse anything that is not a plain name, or that is a
+    symlink in the run root; `--all-mine` skips symlinked entries.
+  - **Recording and teardown.**
+    - `record_listener_pid` records only a listener of this run, and fails the leg when no listener on the port is
+      this run's.
+    - `kill_verified_pid` kills only such a process, so neither the pidfile path, the port fallback (now every
+      listener on the port, not the first) nor `bridge_down` can stop another run's process.
+    - Relays are verified by that identity rather than by the cmdline `relay_up` reads right after `$!`. That read
+      races the exec chain: it often records nohup's cmdline, or an empty one read mid-exec. `relay_up` records the
+      relay's start time instead (`relays/<svc>.start`), which exec keeps, so a relay pid since reused by another
+      process is left alone.
+    - When the process a pidfile names outlives teardown (a refused kill, or a survivor of SIGKILL), the pidfile is
+      kept, `teardown.json` lists it under `not_stopped`, and `--down` exits 1 (`run_suite` records
+      `teardown_ok: false`). A service pid that now runs another cmdline and carries no identity of the run was
+      reused, and counts as stopped.
+  - **Evidence.** `util/experiments/run_suite.py` keeps the launcher's whole `--up` and `--down` output, on success
+    too. It goes to `RUN_DIR/logs/stack_{up,down}.log`, or to the cell's suite dir when `--up` failed before a run dir
+    existed. The registry row names the files (`stack_up_log`, and `stack_down_log` when `--down` ran). Nothing is
+    written through a symlink, and a character UTF-8 cannot encode is escaped rather than raised.
+  - **Pruning.** `util/experiments/list_runs.py` classifies a run whose `teardown.json` lists a survivor under
+    `not_stopped` as `not_stopped`, which `--prune` never removes. It used to count any teardown record as `down`.
+  - **Not fixed here.** A run that loses its port to a launcher outside the lock protocol (another lock root, or a
+    launcher from before this fix) can keep a server with no socket, which teardown cannot find and lists under
+    `services_stopped` (juniper-ml#2763).
+  - **Tests.**
+    - `tests/test_experiment_stack_script.py` puts a maximally non-exclusive `mkdir` shim first on PATH. Whatever
+      `mkdir` a runner has, a real collision needs two processes at the right instant; the shim makes it the only
+      case. Under that shim the pre-fix primitive hands each of three sequential launchers port 8110, while the fix
+      gives 8 concurrent launchers 8 ports.
+    - `TestLockPrimitive` pins the primitive's Python body by AST, because the concurrent arm catches a
+      check-then-create body only some of the time. Behavioral arms cover every release status, a lock from before
+      the fix, staging dirs, and a stale releaser looping against 25 real takes.
+    - `TestListenerOwnership` covers two runs on one port, the shape of `...-6ce6`'s pidfile, relays and their
+      start times, the identity keys, relative and `..` values, a trailing slash, a symlinked run root and run id,
+      run-id validation, lock owners and `ports_kept`. Its run ids are synthetic.
+    - `tests/test_run_suite.py` `StackLogTest` covers every transcript path, symlinks and an unencodable
+      transcript included.
+    - `tests/test_list_runs_classify_guards.py` covers the `not_stopped` state and `--prune`.
+    - `util/ad-hoc/2026-12-03_r5_port_race_mutation_check.py` kills 69 of 69 mutants.
+  - `GrafanaBridgeToggleTest` no longer writes into the operator's real run root
+    (`~/.local/state/juniper-experiments/STUBRUN/`).
 
 - **The local-main guard's refusals name a tool that exists in every repository.** The two hooks that
   `util/local_main_sync.py guard` installs told the reader to run `python3 util/local_main_sync.py status` (and
@@ -454,7 +556,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `#5-author-side-jr-id-tagging-in-notes`; the heading's anchor is `#5-author-side-jr-id-tagging-in-notes-source-docs`.
   - `util/ad-hoc/2026-11-29_flood4_s19_cross_file_anchor_census.py` found them. It counts links into another
     file's heading with the checker's own heading-to-anchor function and checks each anchor. On 2026-11-29 it found
-    1,146 such links across the nine Juniper repositories, 4 of them broken: these two, and one each in juniper-canopy
+    1,061 such links across the nine Juniper repositories (it printed 1,146, reading each AGENTS.md a second
+    time through its CLAUDE.md symlink), 4 of them broken: these two, and one each in juniper-canopy
     (juniper-canopy#849) and juniper-data-client (juniper-data-client#276). The ruling's juniper-doc-tools change, which
     makes the checker test such anchors, follows these.
 
@@ -920,10 +1023,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each worker that still held an unfinished one (`complete_task(..., success=False)`), and a stale-round task is refused,
   as juniper-cascor's own coordinator has done since its 0.8.0 (released 2026-08-10). Every service-core release from
   0.2.0 to 0.7.2 has the defect; no Juniper consumer imports `juniper_service_core.workers`.
-  - Not changed: `cancel_round()` still drops the round without releasing the workers that held its tasks (juniper-cascor
-    0.8.0 releases them there too). Not ported: `get_next_assignment` still ignores the registry's busy refusal, which
-    juniper-cascor has honored since its 0.6.0, so a worker released at a round boundary while still computing can be
-    handed two tasks of the new round.
+  - Ported afterwards, by ruling 53 (its entry below): `cancel_round()`'s release of the workers that held its tasks
+    (juniper-cascor 0.8.0 releases them there too), and `get_next_assignment`'s refusal of a busy worker, which
+    juniper-cascor has honored since its 0.6.0 and without which a worker released at a round boundary while still
+    computing was handed two tasks of the new round.
   - Pinned by `juniper-service-core/tests/test_coordinator_round_boundary.py` (10 tests): 7 fail without this change, 3
     are controls. `util/ad-hoc/2026-11-30_flood4_s19_r50_mutants.py` runs 6 mutants, one per fixed site, each killed;
     `util/ad-hoc/2026-11-29_flood4_s19_coordinator_stale_round_probe.py` reproduces the defect on a tree without the fix.
@@ -934,12 +1037,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `docs/REFERENCE.md` (0.6.92) and `docs/DEVELOPER_CHEATSHEET_JUNIPER-ML.md` (1.0.77) state what is now true. Details
     are in `juniper-service-core/CHANGELOG.md`; unreleased, first in the next juniper-service-core release, 0.8.0.
 
+- **`juniper-service-core`: a busy worker is refused a second task, and `cancel_round()` releases the workers that held
+  its tasks** (ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`: the
+  two "only make sense together"). `WorkerCoordinator.get_next_assignment` ignored `WorkerRegistry.assign_task`'s
+  `False`, so a worker the registry had busy could be handed a second task, which the registry never tracked; it now
+  asks the registry first and, on a refusal, leaves the task at the head of the queue, as juniper-cascor has since its
+  0.6.0. `cancel_round()` left each worker that still held one of its tasks busy for a task nothing tracked; it now
+  releases them with `complete_task(..., success=False)`, as juniper-cascor has since its 0.8.0. Either alone falls
+  short: the refusal alone leaves a worker that `cancel_round()` left busy without work, and the release alone lets a
+  worker released while it still computes be handed two tasks of the next round. Every service-core release from
+  0.2.0 to 0.7.2 lacks both; no Juniper consumer imports `juniper_service_core.workers`.
+  - Pinned by `juniper-service-core/tests/test_coordinator_busy_refusal_and_cancel_release.py` (9 tests): 6 fail without
+    this change, 3 are controls. Two drive the real `/ws/workers` handler on a scripted socket, and the `cancel_round()`
+    one fails with either fix alone. Eleven targeted mutants of the change are each killed by it.
+  - `docs/REFERENCE.md` (0.6.96) states what is now true. Details are in `juniper-service-core/CHANGELOG.md`; unreleased,
+    first in the next juniper-service-core release, 0.8.0.
+
 - **`juniper-service-core`: `AnomalyDetector` refuses a `duplicate_window` of 1 or 2** (ruling 52 in section 8 of
   `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`, "Refuse window 1 or 2"). Such a
   window could never flag duplicate scores, since the check needs three scores in it; it was accepted silently. It now
   raises `ValueError`; a window of 0 or of 3 or more behaves as before, and so does a negative one, which never flags
   either and which the ruling does not cover. Pinned by
-  `juniper-service-core/tests/test_anomaly_detector_window_refusal.py` (8 cases, 2 failing without this change).
+  `juniper-service-core/tests/test_anomaly_detector_window_refusal.py` (9 cases, 2 failing without this change).
   `docs/REFERENCE.md` (0.6.93) says so. Unreleased; first in the next juniper-service-core release, 0.8.0.
 
 ## [0.11.5] - 2026-11-13

@@ -884,7 +884,7 @@ The contract's own text (`util/systemd/duplicati-env.contract:30`) says a commen
 Correction: match any line (commented or not) with `(export\s+)?[A-Z0-9_]*(KEY|PASSPHRASE|PASSWORD|CREDENTIAL|TOKEN)[A-Z0-9_]*\s*=\s*<non-placeholder>` and any `--[a-z-]*(key|password|passphrase)=<value>` option line; the stage script's `SECRET_SHAPED` (`2026-09-22_stage_design_artifacts.py:84-92`) is the pattern to reuse.
 
 **C-4. The suite is not hermetic for the installer: three tests read real host paths, the first-install test will FAIL on the production host once the installer has run, and the "drift path" the module docstring claims to rehearse is unreachable.**
-Where: `tests/test_duplicati_wrapper_contract.py:18-20` ("every input is written into a temporary directory the test owns"), `:11-13` ("the never-blessed, drift and behaviour-change paths each get a `--dry-run` rehearsal"), `:137` (asserts `would: install -m 0640 … /etc/duplicati/env`); installer `:48` (`ENV_DST=/etc/duplicati/env`, not overridable), `:166` (`[[ -e "${ENV_DST}" ]]`), `:135` (sha256 of the real `${dst}`), `:43-51` (all DSTs hardcoded).
+Where: `tests/test_duplicati_wrapper_contract.py:18-20` ("every input is written into a temporary directory the test owns"), `:11-13` ("the never-blessed, drift and behavior-change paths each get a `--dry-run` rehearsal"), `:137` (asserts `would: install -m 0640 … /etc/duplicati/env`); installer `:48` (`ENV_DST=/etc/duplicati/env`, not overridable), `:166` (`[[ -e "${ENV_DST}" ]]`), `:135` (sha256 of the real `${dst}`), `:43-51` (all DSTs hardcoded).
 Evidence:
 ```
 # host state (stat only): /etc/default/duplicati EXISTS (duplicati:duplicati 404 B) and both snapshot units exist under /etc/systemd/system
