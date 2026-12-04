@@ -137,6 +137,28 @@ wheel, or a `--check-lock` lock pin, below a floor), `2` (usage error — no
 not-installed floor is a soft note unless `--strict` is given. Every floor (OK
 and drifted alike) is listed — no silent truncation.
 
+### Which installed copy is compared
+
+The same `juniper-*` distribution can show up more than once: two
+`site-packages` directories, an editable install beside a wheel, or a leftover
+`dist-info` from a failed upgrade. The check keeps the **lowest** version.
+Import finds the first copy on the path, not the newest, so reporting the
+highest would hide the copy that can load (the 2026-06-26 incident). Path
+order does not change which copy is kept.
+
+Ordering is PEP 440 (`packaging.version.Version`), not a string compare:
+
+| Versions | Result |
+|---|---|
+| `0.9.0` and `0.10.0` | `0.9.0` is lower. A string compare says `0.10.0` is lower, so a `>=0.10.0` floor would read OK while `0.9.0` is still installed. |
+| `0.10` and `0.10.0`; `1.0` and `1.0.0` | The same release. Neither is lower. A string compare treats the shorter form as older. |
+| `1.0.0a1` and `1.0.0` | The pre-release is lower. A string compare treats the final release as older. |
+| Either string is not a PEP 440 version | Both sides fall back to a string compare. The two are never compared across types. |
+
+`util/env_floor_drift_check.py` in juniper-ml is a different checker. It keeps
+the **highest** copy. A `BELOW_FLOOR` from this command, while a newer copy of
+the same distribution is also installed, means the older copy is still present.
+
 ## Per-file coverage gate (`juniper-coverage-gap-map`)
 
 Parse a `coverage json` (coverage.py / pytest-cov `--cov-report=json`) and map

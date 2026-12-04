@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.98
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -1607,6 +1607,14 @@ When an env (or repeated `--site-packages`) yields several `site-packages` dirs,
 
 Coverage: juniper-ml#796 (`ResolveSiteDirsTest` — precedence + exit-2 reasons) and #802 (`InstalledVersionsTest` — highest-across-dirs / malformed skip), both merged 2026-07-27. Structural CI gate: `tests/test_env_floor_drift_check.py` (synthetic dist-info only; real-env scan is host-manual). `MalformedOperatorInputGuardTest` in that file pins the degrade-to-exit-2 cases below.
 
+#### Shared checker keeps the lowest copy
+
+`juniper-env-drift-check` (`juniper-ci-tools`, `juniper_ci_tools.env_drift_check.installed_juniper_versions`) is a different tool. It keeps the **lowest** installed copy of a `juniper-*` distribution, in either path order. Import loads the first copy on the path, not the newest, so a higher copy must not hide a lower one (the 2026-06-26 incident).
+
+Ordering is PEP 440 (`packaging.version.Version`). `0.9.0` is below `0.10.0`. A string compare says the opposite, and a `>=0.10.0` floor would then read OK while `0.9.0` is installed. `0.10` and `0.10.0` are the same release, as are `1.0` and `1.0.0`. `1.0.0a1` is below `1.0.0`. An unparseable operand falls back to a string compare on both sides. Same-width ordering (`0.4.0` below `0.4.1`) is what `juniper-ci-tools/tests/test_env_drift_check.py` (`VersionLtTest`, `InstalledVersionsTest`) already pins; those pairs do not catch a string compare.
+
+Operator detail: [juniper-ci-tools README — Which installed copy is compared](../juniper-ci-tools/README.md#which-installed-copy-is-compared).
+
 #### Malformed operator input
 
 Both inputs are typed by hand: the target repo's `pyproject.toml`, and
@@ -1650,7 +1658,8 @@ Troubleshooting:
 | Exit `2`: `no conda env maps to '…' in ecosystem.yaml` | Target `[project].name` has no `used_by` entry — pass `--env` / `--site-packages`, or add the mapping. Or the file degraded to an empty map: `conda_envs` is a list, the document is a list, the bytes are not UTF-8, PyYAML is missing, the YAML does not parse, or the env's key is an unquoted `NO` / a number. See [Malformed operator input](#malformed-operator-input). |
 | Exit `2`: `no juniper-* version floors declared`, and `dependencies` looks set | `dependencies` is not a list of requirement strings, `project` is not a table, or `pyproject.toml` does not parse. A bad extra alone does not do this when `dependencies` itself declares a juniper `>=` floor. |
 | Extras missing from the report; `dependencies` floors still enforced | Expected when `optional-dependencies` is not a table of lists. Fix the extra; the `dependencies` floors are still the requirement. |
-| Unexpected `BELOW_FLOOR` after a partial upgrade | Multi-interpreter env may still have an older site-packages tree — the tool reports the **highest** installed version; upgrade every tree or remove the stale one. |
+| Unexpected `BELOW_FLOOR` after a partial upgrade (`util/env_floor_drift_check.py`) | A multi-interpreter env may still have an older site-packages tree. This script reports the **highest** installed version; upgrade every tree or remove the stale one. |
+| `juniper-env-drift-check` reports `BELOW_FLOOR` while a newer copy is also installed | Expected. The shared checker keeps the **lowest** copy, by PEP 440, so `0.9.0` is not hidden by `0.10.0`. Remove or upgrade the older copy. See [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy). |
 | `MISSING` but `pip show` works | Checker reads `METADATA` on disk under the resolved dirs only — confirm `--env` / `--site-packages` matches the interpreter you inspected. |
 | Floor / editable green, `import torch` still fails | Those checkers never import torch. Classify the ABI/`_C` layout with [Conda Env Torch Shadow Diagnostic](#conda-env-torch-shadow-diagnostic-p-5). |
 
@@ -4372,7 +4381,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
   - Live `--fix` actions (juniper-ml#802 coverage): `run_fix` marks `FIXED` on successful `pip install -e <canonical> --no-deps --force-reinstall`; `OSError` / `CalledProcessError` become `action=ERROR` (stderr truncated to 500 chars) without aborting later plan items; after a non-dry run, `main` re-scans so exit `1` still reflects remaining orphans. Operator surface: `docs/REFERENCE.md` Editable Install Drift Check + cheatsheet tip.
 - `util/env_floor_drift_check.py` -- Floor-drift checker (gap I-2): reads each installed `juniper-*` version from its `*.dist-info/METADATA` and compares to the target repo's `pyproject.toml` floors -> `OK` / `BELOW_FLOOR` / `MISSING` -- the below-floor plain-wheel case the pins/editable checkers miss. Env selection is data-driven (`--site-packages`/`--env`/`ecosystem.yaml`); exit 1 on `BELOW_FLOOR` (`--strict` also `MISSING`); `--json`; structural CI gate. Tests: `tests/test_env_floor_drift_check.py`.
   - `resolve_site_dirs` precedence: `--site-packages` → `--env` → `ecosystem.yaml` `used_by` for `[project].name`; unresolved paths exit 2 with the reason string (never invent an env name). A truthy non-mapping in either hand-authored file degrades the same way (`_mapping`); it does not traceback. Operator surface: [Environment Floor Drift Check](#environment-floor-drift-check) ([Malformed operator input](#malformed-operator-input)).
-  - Multi-site / multi-interpreter: `installed_juniper_versions` keeps the **highest** version across site-packages dirs; malformed / unreadable `METADATA` and non-`juniper-*` are skipped. Coverage: #796 / #802, both merged 2026-07-27.
+  - Multi-site / multi-interpreter: `installed_juniper_versions` keeps the **highest** version across site-packages dirs; malformed / unreadable `METADATA` and non-`juniper-*` are skipped. Coverage: #796 / #802, both merged 2026-07-27. The shared `juniper-env-drift-check` keeps the **lowest** copy (PEP 440); see [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy).
 - `util/check_conda_env_torch.bash` -- Classifies a conda env's `import torch` / `torch._C` layout (P-5). Exit 0 healthy / 1 missing env / 2 free-threaded shadow / 3 other import fail / 4 namespace-package `_C` (May-7 regular-3.14 wheel class, or imported `_C` has no `__file__`). Does **not** rebuild. `JUNIPER_CONDA_DIR` default `/opt/miniforge3`. Tests: `tests/test_check_conda_env_torch.py`. Operator surface: [Conda Env Torch Shadow Diagnostic](#conda-env-torch-shadow-diagnostic-p-5).
 - `util/release_train/` -- PyPI release-train tooling (release-train plan §12). `registry.yaml`: the data-driven 18-package / 8-repo registry (§4.1). `detect.py`: the per-package "needs a PyPI deploy?" engine (§4.2/4.3, Phase 1, report-only) -- PyPI truth vs declared version, tag-matched diff base, `gh compare` (`--local-git` fallback past the 300-file cap), and a substantive-hunk SHIP filter discounting the notes-rename comment/docstring/link class; report-only, exit 0/1/2.
   - SHIP / SemVer edges: whitespace + pure comment deletion discounted; pure code deletion ships; `local_git_compare` A/D/R/**C** of a `.py` module is inherently substantive (no blob compare); Keep-a-Changelog `Security` → patch, `Changed`/`feat!`/`BREAKING CHANGE` → minor pre-1.0. Operator tables: release-train operator runbook §3.1.
@@ -10066,6 +10075,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.98  | 2026-12-04 | The shared floor checker keeps the lowest installed copy (PEP 440). [Environment Floor Drift Check](#environment-floor-drift-check) gains [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy): `juniper-env-drift-check` reports `0.9.0` when `0.10.0` is also installed, so a string compare cannot hide a `>=0.10.0` floor; `util/env_floor_drift_check.py` still keeps the highest. One troubleshooting row names that script; another covers the shared checker's `BELOW_FLOOR`. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10659,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.98
 **Maintainer:** Paul Calnon
