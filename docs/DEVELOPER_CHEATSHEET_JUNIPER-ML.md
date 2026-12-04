@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.77
-**Date**: 2026-11-30
+**Version**: 1.0.78
+**Date**: 2026-12-04
 **Project**: juniper-ml
 
 ---
@@ -882,7 +882,9 @@ Tip: `/ws/training` resume is continuous through the seq just before the buffer 
 
 Tip: a `/ws/control` or `/ws/workers` text frame of exactly **65536** characters is delivered (`len` of the decoded string). One more character closes control **1009** `Message too large` (next frame unread, rate limiter uncharged) or worker registration **4005**; the worker message loop reports the error and stays open.
 
-`/ws/training` does not measure text length. A binary frame of exactly 100 MiB passes the per-frame check (a result's attachments must total at most 100 MiB); stock uvicorn closes the connection with 1009 at `ws_max_size` (16 MiB) first. See [REFERENCE — a frame of 65536 characters](REFERENCE.md#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
+`/ws/training` does not measure text length. A binary frame of exactly 100 MiB passes the per-frame check (a result's attachments must total at most 100 MiB); stock uvicorn closes the connection with 1009 at `ws_max_size` (16 MiB) first.
+
+A declaration of 33 names, a sum over 100 MiB, or a result with no `task_id` or a `task_id` of no task leaves that task assigned and the next dispatch sends nothing. One frame the handler refuses as `Binary frame too large` frees the worker. See [REFERENCE — a frame of 65536 characters](REFERENCE.md#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
 
 Tip: a worker task assigned for exactly `task_reassignment_timeout` (default **120s**) stays assigned. Any larger age requeues on the next health sweep (default every **10s**, and only after `start_monitor()`). The worker stays registered and is not canceled; its next idle heartbeat can receive the same task. A log line of `120.0s` is already over. See [REFERENCE — reassignment timeout](REFERENCE.md#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned).
 
@@ -1300,6 +1302,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-11-30
-**Version:** 1.0.77
+**Last Updated:** 2026-12-04
+**Version:** 1.0.78
 **Maintainer:** Paul Calnon
