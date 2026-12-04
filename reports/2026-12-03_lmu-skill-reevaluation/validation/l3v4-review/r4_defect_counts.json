@@ -1,0 +1,207 @@
+{
+ "by_d": {
+  "1": {
+   "defect_cell_rows": 0,
+   "defect_here_points": 0,
+   "defect_here_rows": 0,
+   "points": 13,
+   "rows": 96
+  },
+  "12": {
+   "defect_cell_rows": 0,
+   "defect_here_points": 0,
+   "defect_here_rows": 0,
+   "points": 2,
+   "rows": 24
+  },
+  "16": {
+   "defect_cell_rows": 182,
+   "defect_here_points": 19,
+   "defect_here_rows": 121,
+   "points": 39,
+   "rows": 674
+  },
+  "2": {
+   "defect_cell_rows": 0,
+   "defect_here_points": 0,
+   "defect_here_rows": 0,
+   "points": 2,
+   "rows": 24
+  },
+  "24": {
+   "defect_cell_rows": 24,
+   "defect_here_points": 2,
+   "defect_here_rows": 24,
+   "points": 2,
+   "rows": 24
+  },
+  "3": {
+   "defect_cell_rows": 0,
+   "defect_here_points": 0,
+   "defect_here_rows": 0,
+   "points": 2,
+   "rows": 24
+  },
+  "32": {
+   "defect_cell_rows": 24,
+   "defect_here_points": 2,
+   "defect_here_rows": 24,
+   "points": 2,
+   "rows": 24
+  },
+  "4": {
+   "defect_cell_rows": 0,
+   "defect_here_points": 0,
+   "defect_here_rows": 0,
+   "points": 2,
+   "rows": 24
+  },
+  "6": {
+   "defect_cell_rows": 0,
+   "defect_here_points": 0,
+   "defect_here_rows": 0,
+   "points": 2,
+   "rows": 24
+  },
+  "8": {
+   "defect_cell_rows": 0,
+   "defect_here_points": 0,
+   "defect_here_rows": 0,
+   "points": 31,
+   "rows": 282
+  }
+ },
+ "cell_grades_by_d": {
+  "1": {
+   "FAITHFUL": 96
+  },
+  "12": {
+   "ADEQUATE": 24
+  },
+  "16": {
+   "ADEQUATE": 459,
+   "DEFECT": 89
+  },
+  "2": {
+   "FAITHFUL": 24
+  },
+  "24": {
+   "DEFECT": 24
+  },
+  "3": {
+   "FAITHFUL": 24
+  },
+  "32": {
+   "DEFECT": 24
+  },
+  "4": {
+   "FAITHFUL": 24
+  },
+  "6": {
+   "FAITHFUL": 24
+  },
+  "8": {
+   "ADEQUATE": 12,
+   "FAITHFUL": 180
+  }
+ },
+ "cells_sharing_one_row": [
+  {
+   "identities_with_several_cells": [
+    [
+     "aapl_2015-2022_lb64",
+     "crossval",
+     "{\"alignment\": \"current\", \"feature_subset\": null, \"features\": \"absret_range\", \"theta_multipliers\": null}"
+    ],
+    [
+     "aapl_2017-2024_lb64",
+     "crossval",
+     "{\"alignment\": \"current\", \"feature_subset\": null, \"features\": \"absret_range\", \"theta_multipliers\": null}"
+    ],
+    [
+     "megacap5_2015-2022_lb64",
+     "crossval",
+     "{\"alignment\": \"current\", \"feature_subset\": null, \"features\": \"absret_range\", \"theta_multipliers\": null}"
+    ],
+    [
+     "megacap5_2017-2024_lb64",
+     "crossval",
+     "{\"alignment\": \"current\", \"feature_subset\": null, \"features\": \"absret_range\", \"theta_multipliers\": null}"
+    ],
+    [
+     "sector5_2015-2022_lb64",
+     "crossval",
+     "{\"alignment\": \"current\", \"feature_subset\": null, \"features\": \"absret_range\", \"theta_multipliers\": null}"
+    ],
+    [
+     "sector5_2017-2024_lb64",
+     "crossval",
+     "{\"alignment\": \"current\", \"feature_subset\": null, \"features\": \"absret_range\", \"theta_multipliers\": null}"
+    ]
+   ],
+   "point": [
+    8,
+    91.0,
+    64
+   ]
+  },
+  {
+   "identities_with_several_cells": [
+    [
+     "aapl_2015-2022_lb64",
+     "crossval",
+     "{\"alignment\": \"previous\", \"feature_subset\": null, \"features\": \"raw\", \"theta_multipliers\": null}"
+    ],
+    [
+     "aapl_2017-2024_lb64",
+     "crossval",
+     "{\"alignment\": \"previous\", \"feature_subset\": null, \"features\": \"raw\", \"theta_multipliers\": null}"
+    ],
+    [
+     "megacap5_2015-2022_lb64",
+     "crossval",
+     "{\"alignment\": \"previous\", \"feature_subset\": null, \"features\": \"raw\", \"theta_multipliers\": null}"
+    ],
+    [
+     "megacap5_2017-2024_lb64",
+     "crossval",
+     "{\"alignment\": \"previous\", \"feature_subset\": null, \"features\": \"raw\", \"theta_multipliers\": null}"
+    ],
+    [
+     "sector5_2015-2022_lb64",
+     "crossval",
+     "{\"alignment\": \"previous\", \"feature_subset\": null, \"features\": \"raw\", \"theta_multipliers\": null}"
+    ],
+    [
+     "sector5_2017-2024_lb64",
+     "crossval",
+     "{\"alignment\": \"previous\", \"feature_subset\": null, \"features\": \"raw\", \"theta_multipliers\": null}"
+    ]
+   ],
+   "point": [
+    16,
+    91.0,
+    64
+   ]
+  }
+ ],
+ "dead_point_d16_theta2.2_lb32": {
+  "n_defect_cell": 12,
+  "n_defect_cell_cg": 12,
+  "n_defect_here": 12,
+  "n_rows": 12
+ },
+ "defect_cell_count_mismatch_points": [],
+ "graded_cells_path3": 1004,
+ "membership_or_duplicate_problems": [],
+ "n_rows_total": 1220,
+ "n_tables": 97,
+ "points_only_in_cell_grades": [],
+ "pr63_regrade_failures": [],
+ "row_cell_grade_mismatches": [],
+ "totals": {
+  "defect_here_points": 23,
+  "defect_here_rows": 169
+ },
+ "v4_json_per_point_mismatches": []
+}

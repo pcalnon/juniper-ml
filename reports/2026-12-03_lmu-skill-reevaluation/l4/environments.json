@@ -1,0 +1,2886 @@
+{
+  "schema": "lmu-reeval-l4-environments/1",
+  "what": "line L4 step 0: the isolated reference environments and sources of plan Part 9 (K0 to K4); no comparison was run",
+  "started_utc": "2026-12-04T01:55:14Z",
+  "finished_utc": "2026-12-04T02:10:41Z",
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "script": {
+    "path": "util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py",
+    "sha256": "3806a8775da32e83ffd4b17863536fcf33277330ccf3cfe1587f3a57112fb3cc"
+  },
+  "specification": {
+    "tmp/reeval/briefs/L4_ENV.md": "f5553ab6adc5f33d9e8494e9a32562fa29db4583e09909bc6ed128e7f642eb67",
+    "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md": "b6e5b82e013da865b6f6adafd684a60597e7a497ce64fd320336baf66f154d3f"
+  },
+  "notes": [
+    "keras-lmu 0.9.0 declares only tensorflow>=2.8.0 (requires_dist); the 2.8 to 2.19 range is its changelog's line for 0.9.0 in its PyPI description, so the build imposed tensorflow<2.20 itself. Its Python classifiers stop at 3.11; TensorFlow 2.19 has cp312 wheels and the plan asks for Python 3.12",
+    "K1 installs the standard tensorflow wheel (built with CUDA), not tensorflow-cpu, because keras-lmu's requirement names tensorflow; it is CPU only because no CUDA library is installed in the environment (no nvidia-* package) or registered with the host's loader, and every run sets CUDA_VISIBLE_DEVICES=-1; the smoke test lists the CPU as the only device",
+    "K2: torch and its dependencies come from the PyTorch CPU index (its setuptools lags PyPI's); einops, numpy and scipy from PyPI. transition.py is not importable alone (it imports src.models.hippo.hippo and src.models.functional.toeplitz); it is fetched to be read",
+    "K3 was expected to be dropped but installs, imports and constructs PadeDelay and LegendreDelay (theta 1, order 4) on CPython 3.8.20, the oldest minor uv 0.11.8 provides (none older than 3.8.2); Python 3.8, numpy 1.24.4 and scipy 1.10.1 all lie outside nengolib's 2019 classifiers (2.7, 3.4 to 3.6), so its numerical correctness here is not established by the smoke test",
+    "uv 0.11.8 downloads managed Pythons from releases.astral.sh by default, outside the hosts this line may contact; UV_PYTHON_INSTALL_MIRROR sent the two downloads to python-build-standalone's GitHub releases (uv checks each archive's sha256 against its built-in list)"
+  ],
+  "orchestrator": {
+    "python": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+    "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "uv": {
+    "binary": "/opt/miniforge3/envs/JuniperCascor1/bin/uv",
+    "version": "uv 0.11.8 (x86_64-unknown-linux-gnu)",
+    "python_install_dir": "tmp/reeval/l4/uv/python",
+    "cache_dir": "tmp/reeval/l4/uv/cache",
+    "python_bin_dir": "tmp/reeval/l4/uv/bin (unused: every install ran with --no-bin)",
+    "settings": {
+      "UV_NO_CONFIG": "1",
+      "UV_PYTHON_INSTALL_BIN": "0",
+      "UV_PYTHON_INSTALL_MIRROR": "https://github.com/astral-sh/python-build-standalone/releases/download",
+      "UV_PYTHON_DOWNLOADS": "manual",
+      "UV_PYTHON_PREFERENCE": "only-managed",
+      "UV_CONCURRENT_DOWNLOADS": "4",
+      "UV_CONCURRENT_INSTALLS": "4",
+      "UV_CONCURRENT_BUILDS": "1"
+    },
+    "home": "tmp/reeval/l4/home (a sandbox: no configuration, no netrc)",
+    "pythons": {
+      "3.12.13": {
+        "key": "cpython-3.12.13-linux-x86_64-gnu",
+        "interpreter": "tmp/reeval/l4/uv/python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12",
+        "uv_python_find": "tmp/reeval/l4/uv/python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12",
+        "uv_python_find_resolved": "tmp/reeval/l4/uv/python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12",
+        "download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260414/cpython-3.12.13%2B20260414-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+      },
+      "3.8.20": {
+        "key": "cpython-3.8.20-linux-x86_64-gnu",
+        "interpreter": "tmp/reeval/l4/uv/python/cpython-3.8.20-linux-x86_64-gnu/bin/python3.8",
+        "uv_python_find": "tmp/reeval/l4/uv/python/cpython-3.8.20-linux-x86_64-gnu/bin/python3.8",
+        "uv_python_find_resolved": "tmp/reeval/l4/uv/python/cpython-3.8.20-linux-x86_64-gnu/bin/python3.8",
+        "download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+      }
+    }
+  },
+  "run_settings": {
+    "interpreter_flags": "-I -B",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "TF_NUM_INTRAOP_THREADS": "1",
+      "TF_NUM_INTEROP_THREADS": "1",
+      "TF_CPP_MIN_LOG_LEVEL": "2",
+      "TF_ENABLE_ONEDNN_OPTS": "0",
+      "CUDA_VISIBLE_DEVICES": "-1"
+    },
+    "seed": 20261204
+  },
+  "network": {
+    "hosts": [
+      "pypi.org",
+      "files.pythonhosted.org",
+      "download.pytorch.org",
+      "api.github.com",
+      "raw.githubusercontent.com",
+      "github.com (python-build-standalone release assets, through UV_PYTHON_INSTALL_MIRROR)"
+    ],
+    "user_agent_own_requests": "ref-fetch/1.0",
+    "user_agent_uv": "uv's own (uv/0.11.8 plus its linehaul metadata: OS name and version, kernel release, CPU, Python version); uv 0.11.8 has no setting that drops it; no credential, configuration, owner or project detail was sent"
+  },
+  "environments": {
+    "l4-k1": {
+      "ref": "K1",
+      "status": "installed",
+      "drop_reason": null,
+      "venv": "tmp/reeval/venvs/l4-k1",
+      "python": {
+        "version": "3.12.13",
+        "key": "cpython-3.12.13-linux-x86_64-gnu",
+        "interpreter_base": "tmp/reeval/l4/uv/python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12",
+        "download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260414/cpython-3.12.13%2B20260414-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "sys_version": "3.12.13 (main, Apr 14 2026, 14:29:00) [Clang 22.1.3 ]",
+        "version_info": [
+          3,
+          12,
+          13
+        ],
+        "implementation": "CPython",
+        "build": [
+          "main",
+          "Apr 14 2026 14:29:00"
+        ],
+        "compiler": "Clang 22.1.3 ",
+        "platform": "linux-x86_64",
+        "executable": "tmp/reeval/venvs/l4-k1/bin/python",
+        "base_prefix": "tmp/reeval/l4/uv/python/cpython-3.12.13-linux-x86_64-gnu",
+        "pyvenv_cfg": [
+          "home = tmp/reeval/l4/uv/python/cpython-3.12-linux-x86_64-gnu/bin",
+          "implementation = CPython",
+          "uv = 0.11.8",
+          "version_info = 3.12.13",
+          "include-system-site-packages = false"
+        ]
+      },
+      "groups": [
+        {
+          "index": "https://pypi.org/simple",
+          "requirements": [
+            "keras-lmu==0.9.0",
+            "tensorflow>=2.8,<2.20",
+            "numpy",
+            "scipy"
+          ],
+          "extra_args": [],
+          "returncode": 0,
+          "packages": {
+            "absl-py": "2.5.1",
+            "astunparse": "1.6.3",
+            "certifi": "2026.11.20",
+            "charset-normalizer": "3.5.3",
+            "flatbuffers": "25.12.19",
+            "gast": "0.7.0",
+            "google-pasta": "0.2.0",
+            "grpcio": "1.86.0",
+            "h5py": "3.16.0",
+            "idna": "3.21",
+            "keras": "3.16.0",
+            "keras-lmu": "0.9.0",
+            "libclang": "18.1.1",
+            "markdown": "3.11.4",
+            "markdown-it-py": "4.3.0",
+            "markupsafe": "3.0.4",
+            "mdurl": "0.1.2",
+            "ml-dtypes": "0.7.0",
+            "namex": "0.1.0",
+            "numpy": "2.1.3",
+            "opt-einsum": "3.4.0",
+            "optree": "0.20.0",
+            "packaging": "26.4",
+            "protobuf": "5.29.6",
+            "pygments": "2.21.0",
+            "requests": "2.34.2",
+            "rich": "15.0.0",
+            "scipy": "1.18.1",
+            "setuptools": "84.2.1",
+            "six": "1.17.0",
+            "tensorboard": "2.19.0",
+            "tensorboard-data-server": "0.7.2",
+            "tensorflow": "2.19.1",
+            "termcolor": "3.3.0",
+            "typing-extensions": "4.16.0",
+            "urllib3": "2.8.0",
+            "werkzeug": "3.1.9",
+            "wheel": "0.48.0",
+            "wrapt": "2.5.2"
+          },
+          "stderr_tail": []
+        }
+      ],
+      "freeze_file": "freeze_l4-k1.txt",
+      "freeze_sha256": "95836db283b0453a358e87e4fcd548f21343a6257f38dcece108eb84c37fd1a4",
+      "packages": {
+        "absl-py": "2.5.1",
+        "astunparse": "1.6.3",
+        "certifi": "2026.11.20",
+        "charset-normalizer": "3.5.3",
+        "flatbuffers": "25.12.19",
+        "gast": "0.7.0",
+        "google-pasta": "0.2.0",
+        "grpcio": "1.86.0",
+        "h5py": "3.16.0",
+        "idna": "3.21",
+        "keras": "3.16.0",
+        "keras-lmu": "0.9.0",
+        "libclang": "18.1.1",
+        "markdown": "3.11.4",
+        "markdown-it-py": "4.3.0",
+        "markupsafe": "3.0.4",
+        "mdurl": "0.1.2",
+        "ml-dtypes": "0.7.0",
+        "namex": "0.1.0",
+        "numpy": "2.1.3",
+        "opt-einsum": "3.4.0",
+        "optree": "0.20.0",
+        "packaging": "26.4",
+        "protobuf": "5.29.6",
+        "pygments": "2.21.0",
+        "requests": "2.34.2",
+        "rich": "15.0.0",
+        "scipy": "1.18.1",
+        "setuptools": "84.2.1",
+        "six": "1.17.0",
+        "tensorboard": "2.19.0",
+        "tensorboard-data-server": "0.7.2",
+        "tensorflow": "2.19.1",
+        "termcolor": "3.3.0",
+        "typing-extensions": "4.16.0",
+        "urllib3": "2.8.0",
+        "werkzeug": "3.1.9",
+        "wheel": "0.48.0",
+        "wrapt": "2.5.2"
+      },
+      "versions_two_paths": {
+        "agree": true,
+        "differ": [],
+        "count": 39
+      },
+      "pip_check": {
+        "returncode": 0,
+        "output": [
+          "Using Python 3.12.13 environment at: tmp/reeval/venvs/l4-k1",
+          "Checked 39 packages in 2ms",
+          "All installed packages are compatible"
+        ]
+      },
+      "licenses": {
+        "keras-lmu": {
+          "version": "0.9.0",
+          "license": "Proprietary",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: Other/Proprietary License"
+          ],
+          "license_files_count": 1,
+          "license_files_first3": [
+            {
+              "file": "keras_lmu-0.9.0.dist-info/licenses/LICENSE.rst",
+              "sha256": "6e66d5b273b7c3b5bff2725b7da4e4b510daac004229117a884fcaa866a2e6fb",
+              "title": "KerasLMU license"
+            }
+          ]
+        },
+        "tensorflow": {
+          "version": "2.19.1",
+          "license": "Apache 2.0",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: OSI Approved :: Apache Software License"
+          ],
+          "license_files_count": 0,
+          "license_files_first3": []
+        },
+        "keras": {
+          "version": "3.16.0",
+          "license": "Apache License 2.0",
+          "license_expression": null,
+          "license_classifiers": [],
+          "license_files_count": 0,
+          "license_files_first3": []
+        },
+        "numpy": {
+          "version": "2.1.3",
+          "license": "Copyright (c) 2005-2024, NumPy Developers.",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_files_count": 1,
+          "license_files_first3": [
+            {
+              "file": "numpy-2.1.3.dist-info/LICENSE.txt",
+              "sha256": "c002bd26de7dc7aa464250a0de063d58fe55974452e4389e5c21c350a820bf06",
+              "title": "Copyright (c) 2005-2024, NumPy Developers."
+            }
+          ]
+        },
+        "scipy": {
+          "version": "1.18.1",
+          "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_files_count": 1,
+          "license_files_first3": [
+            {
+              "file": "scipy-1.18.1.dist-info/LICENSE.txt",
+              "sha256": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea",
+              "title": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+            }
+          ]
+        }
+      },
+      "smoke": {
+        "returncode": 0,
+        "versions": {
+          "keras-lmu": "0.9.0",
+          "tensorflow": "2.19.1",
+          "keras": "3.16.0",
+          "numpy": "2.1.3",
+          "scipy": "1.18.1"
+        },
+        "keras_backend": "tensorflow",
+        "floatx": "float32",
+        "tf_built_with_cuda": true,
+        "physical_devices": [
+          "CPU"
+        ],
+        "seed": 20261204,
+        "lmucell": {
+          "config": {
+            "memory_d": 1,
+            "order": 4,
+            "theta": 4.0,
+            "hidden_cell": null,
+            "kernel_initializer": null,
+            "discretizer": "zoh",
+            "dtype": "float64",
+            "wrapper": "keras.layers.RNN(return_sequences=True)"
+          },
+          "input_shape": [
+            2,
+            12,
+            1
+          ],
+          "output_shape": [
+            2,
+            12,
+            4
+          ],
+          "output_dtype": "float64",
+          "finite": true,
+          "output_sha256": "399b2cc7759cbb87ed9034e8222c72d9918e9f45a5fa8b9b043e3ee44610a91b"
+        },
+        "lmufeedforward": {
+          "config": {
+            "memory_d": 1,
+            "order": 4,
+            "theta": 4.0,
+            "hidden_cell": null,
+            "kernel_initializer": null,
+            "return_sequences": true,
+            "conv_mode": "fft",
+            "truncate_ir": 0.0001,
+            "dtype": "float64"
+          },
+          "input_shape": [
+            2,
+            12,
+            1
+          ],
+          "output_shape": [
+            2,
+            12,
+            4
+          ],
+          "output_dtype": "float64",
+          "finite": true,
+          "output_sha256": "9517bb0c90df67c19dc156ce7cdd00b943c58a26eff3ab7384b97c857a412c8e"
+        },
+        "gen_AB": {
+          "theta": 4.0,
+          "discretizer": "zoh",
+          "orders": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "by_order": {
+            "1": {
+              "_base_A": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  1
+                ],
+                "sha256": "e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440",
+                "values": [
+                  [
+                    -1.0
+                  ]
+                ]
+              },
+              "_base_B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  1
+                ],
+                "sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712",
+                "values": [
+                  [
+                    1.0
+                  ]
+                ]
+              },
+              "A": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  1
+                ],
+                "sha256": "15fa57fb7ec8bafd2d109ed51e9b3a681371d2c9226d71af51205964bb2621a8",
+                "values": [
+                  [
+                    0.7788007830714049
+                  ]
+                ]
+              },
+              "B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  1
+                ],
+                "sha256": "cd9bb32ebaa43eb91757e96bf37b8113f97fe487fc14dcd3575c11966dae846c",
+                "values": [
+                  [
+                    0.22119921692859512
+                  ]
+                ]
+              }
+            },
+            "2": {
+              "_base_A": {
+                "dtype": "float64",
+                "shape": [
+                  2,
+                  2
+                ],
+                "sha256": "309aedd9e38b00c721a6711fad81077d6257dedbe56d5884a821690b67f5496c",
+                "values": [
+                  [
+                    -1.0,
+                    3.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0
+                  ]
+                ]
+              },
+              "_base_B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  2
+                ],
+                "sha256": "33411ac72c6b0090470efc0c647050fd423fdc83a04e3700f9d568ff38059521",
+                "values": [
+                  [
+                    1.0,
+                    -3.0
+                  ]
+                ]
+              },
+              "A": {
+                "dtype": "float64",
+                "shape": [
+                  2,
+                  2
+                ],
+                "sha256": "b019247eda350be1db9051f81b951bab42c32baa7c0a2aeb5832f797125b0879",
+                "values": [
+                  [
+                    0.7175090648125051,
+                    0.44548000875764915
+                  ],
+                  [
+                    -0.1484933362525497,
+                    0.42052239230740557
+                  ]
+                ]
+              },
+              "B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  2
+                ],
+                "sha256": "6e6420dcbc53717d759473ff474b62033224291c3d9f8dc5cada5a09e8239dd6",
+                "values": [
+                  [
+                    0.28249093518749496,
+                    -0.4454800087576491
+                  ]
+                ]
+              }
+            },
+            "3": {
+              "_base_A": {
+                "dtype": "float64",
+                "shape": [
+                  3,
+                  3
+                ],
+                "sha256": "f41a203ec10a563ca2bcceb4768e9f22f7dca23d7ef563e166a8e18e258827d0",
+                "values": [
+                  [
+                    -1.0,
+                    3.0,
+                    -5.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    5.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0
+                  ]
+                ]
+              },
+              "_base_B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  3
+                ],
+                "sha256": "1c0848d608ee57fe00ad93a43bb9f59774147234971534850c28d819c1c8f4e0",
+                "values": [
+                  [
+                    1.0,
+                    -3.0,
+                    5.0
+                  ]
+                ]
+              },
+              "A": {
+                "dtype": "float64",
+                "shape": [
+                  3,
+                  3
+                ],
+                "sha256": "e797a18202d577950ee0d41c5ba52611e1de9876e973f09ba27f5ffb44136232",
+                "values": [
+                  [
+                    0.7633232082362607,
+                    0.6159092600882459,
+                    -0.32352002518967704
+                  ],
+                  [
+                    -0.20530308669608194,
+                    0.21211795318594984,
+                    0.4641191068478235
+                  ],
+                  [
+                    -0.0647040050379354,
+                    -0.2784714641086941,
+                    0.16706939210496696
+                  ]
+                ]
+              },
+              "B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  3
+                ],
+                "sha256": "e691f48d2cee3e97407fbc648f3edf817e3e6d79c9aba2a44c0a2cd91df4570d",
+                "values": [
+                  [
+                    0.23667679176373962,
+                    -0.6159092600882456,
+                    0.323520025189677
+                  ]
+                ]
+              }
+            },
+            "4": {
+              "_base_A": {
+                "dtype": "float64",
+                "shape": [
+                  4,
+                  4
+                ],
+                "sha256": "9ae6b9d9e5c961be4dd016fadbdc1b8d500ca607f91ea8bcf43c746de958793f",
+                "values": [
+                  [
+                    -1.0,
+                    3.0,
+                    -5.0,
+                    7.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    5.0,
+                    -7.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    7.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0
+                  ]
+                ]
+              },
+              "_base_B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  4
+                ],
+                "sha256": "d14be3557f5a76f089b43c250c50fe6b5c3fa7fcb02e6eb124fc3d25dae65165",
+                "values": [
+                  [
+                    1.0,
+                    -3.0,
+                    5.0,
+                    -7.0
+                  ]
+                ]
+              },
+              "A": {
+                "dtype": "float64",
+                "shape": [
+                  4,
+                  4
+                ],
+                "sha256": "48a4d4b9e6c72c5a7c733511ba6e207406664deadcc736221036fe5eb4b74afe",
+                "values": [
+                  [
+                    0.7551303081921897,
+                    0.5741702374714025,
+                    -0.46759920306798713,
+                    0.01829987160285041
+                  ],
+                  [
+                    -0.1913900791571342,
+                    0.2744799113343842,
+                    0.6563750148532854,
+                    -0.10920544484461209
+                  ],
+                  [
+                    -0.0935198406135974,
+                    -0.39382500891197125,
+                    -0.14631695822876897,
+                    0.36532254700998806
+                  ],
+                  [
+                    -0.0026142673718357414,
+                    -0.04680233350483374,
+                    -0.2609446764357058,
+                    0.005422273362324699
+                  ]
+                ]
+              },
+              "B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  4
+                ],
+                "sha256": "e5c1a1126fdabc55f4b2034d9607b232d1aa8b44b96b56ca2257a51efd02a182",
+                "values": [
+                  [
+                    0.2448696918078104,
+                    -0.5741702374714025,
+                    0.4675992030679871,
+                    -0.018299871602850428
+                  ]
+                ]
+              }
+            },
+            "5": {
+              "_base_A": {
+                "dtype": "float64",
+                "shape": [
+                  5,
+                  5
+                ],
+                "sha256": "f201e719eceb4febd9e85a878f17bd3791c85b5c12d81f3b96604470829042ab",
+                "values": [
+                  [
+                    -1.0,
+                    3.0,
+                    -5.0,
+                    7.0,
+                    -9.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    5.0,
+                    -7.0,
+                    9.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    7.0,
+                    -9.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    9.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0
+                  ]
+                ]
+              },
+              "_base_B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  5
+                ],
+                "sha256": "21ad2ce90e58b694b9412bdb90022d6d8e39342066354a0a2a85342f3e0a3bab",
+                "values": [
+                  [
+                    1.0,
+                    -3.0,
+                    5.0,
+                    -7.0,
+                    9.0
+                  ]
+                ]
+              },
+              "A": {
+                "dtype": "float64",
+                "shape": [
+                  5,
+                  5
+                ],
+                "sha256": "a96f559458364f7736275da44cd88d2b98abf5bf27014959aa85b8ba70cc8d76",
+                "values": [
+                  [
+                    0.7428799377845001,
+                    0.5392790245556526,
+                    -0.5125326908941663,
+                    0.01660100128855188,
+                    0.2008599552520166
+                  ],
+                  [
+                    -0.17975967485188415,
+                    0.30610745140768053,
+                    0.6899207941333999,
+                    -0.14142531227316457,
+                    -0.17617061083358676
+                  ],
+                  [
+                    -0.10250653817883323,
+                    -0.41395247648004,
+                    -0.14581439136941485,
+                    0.48927701471312074,
+                    0.0815255701904172
+                  ],
+                  [
+                    -0.0023715716126502667,
+                    -0.0606108481170705,
+                    -0.3494835819379434,
+                    -0.3325316870817001,
+                    0.2186049545434772
+                  ],
+                  [
+                    0.022317772805779613,
+                    0.05872353694452895,
+                    0.045291983439120664,
+                    -0.17002607575603787,
+                    -0.08098004113524514
+                  ]
+                ]
+              },
+              "B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  5
+                ],
+                "sha256": "984cdccc405fbd150db32da150a1df9cf2096eb1fe09660fefb2d04c450d309e",
+                "values": [
+                  [
+                    0.2571200622154999,
+                    -0.5392790245556522,
+                    0.5125326908941661,
+                    -0.016601001288551798,
+                    -0.20085995525201666
+                  ]
+                ]
+              }
+            },
+            "6": {
+              "_base_A": {
+                "dtype": "float64",
+                "shape": [
+                  6,
+                  6
+                ],
+                "sha256": "5ba07eb401a9a8a35a1cd20cd3e9014f0c5aea3e6ef12caf28eeed784bd5f388",
+                "values": [
+                  [
+                    -1.0,
+                    3.0,
+                    -5.0,
+                    7.0,
+                    -9.0,
+                    11.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    5.0,
+                    -7.0,
+                    9.0,
+                    -11.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    7.0,
+                    -9.0,
+                    11.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    9.0,
+                    -11.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    11.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    -11.0
+                  ]
+                ]
+              },
+              "_base_B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  6
+                ],
+                "sha256": "d7f3bfceae5bef5650c9a850d1ef030bb2a50a68c18312b13e8e584953e8003f",
+                "values": [
+                  [
+                    1.0,
+                    -3.0,
+                    5.0,
+                    -7.0,
+                    9.0,
+                    -11.0
+                  ]
+                ]
+              },
+              "A": {
+                "dtype": "float64",
+                "shape": [
+                  6,
+                  6
+                ],
+                "sha256": "87f43fd2a8a76200c0ba565c0d7d6fb58b02297912c12ac4bf5802bbe8d1ae2c",
+                "values": [
+                  [
+                    0.749169364645736,
+                    0.5617829543707552,
+                    -0.46322358474690617,
+                    0.1063913249234506,
+                    0.3272468996989215,
+                    -0.18360443599277032
+                  ],
+                  [
+                    -0.18726098479025177,
+                    0.280031127224362,
+                    0.6352858088338078,
+                    -0.2353968085060452,
+                    -0.29535682663259216,
+                    0.20327389026300466
+                  ],
+                  [
+                    -0.09264471694938119,
+                    -0.3811714853002845,
+                    -0.08230811101995276,
+                    0.5860150857679326,
+                    0.17092421948823813,
+                    -0.22661837782887542
+                  ],
+                  [
+                    -0.015198760703350103,
+                    -0.10088434650259087,
+                    -0.41858220411995184,
+                    -0.41266281924168624,
+                    0.2262337310459396,
+                    0.1952234364201128
+                  ],
+                  [
+                    0.03636076663321349,
+                    0.09845227554419737,
+                    0.09495789971568784,
+                    -0.17595956859128636,
+                    -0.3659716956571562,
+                    0.07357428666611904
+                  ],
+                  [
+                    0.016691312362979126,
+                    0.0554383337080922,
+                    0.10300835355857973,
+                    0.12423309590370817,
+                    -0.06019714363591555,
+                    -0.11055111560112779
+                  ]
+                ]
+              },
+              "B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  6
+                ],
+                "sha256": "cc668d413ec3be63f8a639c8b415c98a255cbd50258fdf1f78889449a8bede40",
+                "values": [
+                  [
+                    0.2508306353542638,
+                    -0.5617829543707551,
+                    0.46322358474690606,
+                    -0.10639132492345055,
+                    -0.3272468996989214,
+                    0.18360443599277027
+                  ]
+                ]
+              }
+            },
+            "7": {
+              "_base_A": {
+                "dtype": "float64",
+                "shape": [
+                  7,
+                  7
+                ],
+                "sha256": "80012cf245d39ed099e4c57d5e28c717a6523e953409c7e3378481f05e00eecc",
+                "values": [
+                  [
+                    -1.0,
+                    3.0,
+                    -5.0,
+                    7.0,
+                    -9.0,
+                    11.0,
+                    -13.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    5.0,
+                    -7.0,
+                    9.0,
+                    -11.0,
+                    13.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    7.0,
+                    -9.0,
+                    11.0,
+                    -13.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    9.0,
+                    -11.0,
+                    13.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    11.0,
+                    -13.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    -11.0,
+                    13.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    -11.0,
+                    -13.0
+                  ]
+                ]
+              },
+              "_base_B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  7
+                ],
+                "sha256": "6f669224bc447ecd95949d6f0d900f7b9f9898611ffd49a8c1cb51424a710cfd",
+                "values": [
+                  [
+                    1.0,
+                    -3.0,
+                    5.0,
+                    -7.0,
+                    9.0,
+                    -11.0,
+                    13.0
+                  ]
+                ]
+              },
+              "A": {
+                "dtype": "float64",
+                "shape": [
+                  7,
+                  7
+                ],
+                "sha256": "624183292f09c83956f4f83d41a6b49ea0e7305ac8bd356743ff5cb64695a011",
+                "values": [
+                  [
+                    0.7543424754592881,
+                    0.5758050491401858,
+                    -0.44620414207559556,
+                    0.11206140860326569,
+                    0.29282257552557844,
+                    -0.301040517695363,
+                    0.00044870264822949486
+                  ],
+                  [
+                    -0.19193501638006188,
+                    0.26777825473422145,
+                    0.6221303857980478,
+                    -0.23383807874344906,
+                    -0.24944648307748135,
+                    0.33354184383210184,
+                    -0.0277815068503917
+                  ],
+                  [
+                    -0.08924082841511909,
+                    -0.3732782314788289,
+                    -0.07820956787989569,
+                    0.5684884677745884,
+                    0.10164029865534495,
+                    -0.3777782284223817,
+                    0.08500354309150962
+                  ],
+                  [
+                    -0.01600877265760941,
+                    -0.10021631946147824,
+                    -0.40606319126756335,
+                    -0.3685144792096477,
+                    0.32833408474570996,
+                    0.35731500599859317,
+                    -0.1668052129862085
+                  ],
+                  [
+                    0.032535841725064255,
+                    0.08314882769249385,
+                    0.056466832586302744,
+                    -0.2553709548022188,
+                    -0.49425645709886207,
+                    -0.03258908201220455,
+                    0.22256762802811061
+                  ],
+                  [
+                    0.027367319790487548,
+                    0.09096595740875509,
+                    0.17171737655562813,
+                    0.22738227654455936,
+                    0.026663794373621937,
+                    -0.29102673204280705,
+                    -0.039383726417292264
+                  ],
+                  [
+                    3.4515588325352185e-05,
+                    0.006411116965475021,
+                    0.0326936704198114,
+                    0.08981819160795837,
+                    0.15408528094253812,
+                    0.0333246915838627,
+                    -0.10178379559855912
+                  ]
+                ]
+              },
+              "B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  7
+                ],
+                "sha256": "892c234a26ef2a8835da1d6070ba99077e13e0fda715580c35ce0013243ab591",
+                "values": [
+                  [
+                    0.24565752454071166,
+                    -0.5758050491401858,
+                    0.4462041420755954,
+                    -0.11206140860326591,
+                    -0.29282257552557867,
+                    0.30104051769536294,
+                    -0.0004487026482295209
+                  ]
+                ]
+              }
+            },
+            "8": {
+              "_base_A": {
+                "dtype": "float64",
+                "shape": [
+                  8,
+                  8
+                ],
+                "sha256": "3623f88663f5085845fb2fc0af257d65a42d08c77114e408cb6da506ebbc3a1e",
+                "values": [
+                  [
+                    -1.0,
+                    3.0,
+                    -5.0,
+                    7.0,
+                    -9.0,
+                    11.0,
+                    -13.0,
+                    15.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    5.0,
+                    -7.0,
+                    9.0,
+                    -11.0,
+                    13.0,
+                    -15.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    7.0,
+                    -9.0,
+                    11.0,
+                    -13.0,
+                    15.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    9.0,
+                    -11.0,
+                    13.0,
+                    -15.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    11.0,
+                    -13.0,
+                    15.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    -11.0,
+                    13.0,
+                    -15.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    -11.0,
+                    -13.0,
+                    15.0
+                  ],
+                  [
+                    -1.0,
+                    -3.0,
+                    -5.0,
+                    -7.0,
+                    -9.0,
+                    -11.0,
+                    -13.0,
+                    -15.0
+                  ]
+                ]
+              },
+              "_base_B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  8
+                ],
+                "sha256": "e518f52f81fb7566f54a7f81d502bcd6283fdf34c43b174a59c0a2c85035c35b",
+                "values": [
+                  [
+                    1.0,
+                    -3.0,
+                    5.0,
+                    -7.0,
+                    9.0,
+                    -11.0,
+                    13.0,
+                    -15.0
+                  ]
+                ]
+              },
+              "A": {
+                "dtype": "float64",
+                "shape": [
+                  8,
+                  8
+                ],
+                "sha256": "04e36ff5e5b1a4da96169e79c48d51fcd0f2eb9aa41c369b465536b81051197a",
+                "values": [
+                  [
+                    0.7495050015712567,
+                    0.5601171864017842,
+                    -0.4758338721037919,
+                    0.06534869779197267,
+                    0.23093704228351403,
+                    -0.3598834165096442,
+                    -0.002243396321477603,
+                    0.15151499238164712
+                  ],
+                  [
+                    -0.18670572880059472,
+                    0.28455458959023106,
+                    0.6532040726483906,
+                    -0.18617514357756595,
+                    -0.18888483979936857,
+                    0.38571565682228515,
+                    -0.04057427739878178,
+                    -0.14158656183734342
+                  ],
+                  [
+                    -0.09516677442075834,
+                    -0.39192244358903433,
+                    -0.11148993526603242,
+                    0.5202327546474633,
+                    0.0459525159026352,
+                    -0.41348173499176616,
+                    0.13126909517934177,
+                    0.1138343852298442
+                  ],
+                  [
+                    -0.009335528255996081,
+                    -0.07978934724752818,
+                    -0.37159482474818806,
+                    -0.3231942543450626,
+                    0.37065622812689525,
+                    0.3607567187932332,
+                    -0.2664653156534722,
+                    -0.05315365323021257
+                  ],
+                  [
+                    0.025659671364834893,
+                    0.0629616132664561,
+                    0.025529175501463858,
+                    -0.28828817743202967,
+                    -0.5068141958563029,
+                    0.018287766253671532,
+                    0.3856465907673166,
+                    -0.05445197675766294
+                  ],
+                  [
+                    0.03271667422814948,
+                    0.10519517913335051,
+                    0.18794624317807554,
+                    0.22957245741387566,
+                    -0.014962717843912995,
+                    -0.4130435783635196,
+                    -0.21883141175496137,
+                    0.18116126201563953
+                  ],
+                  [
+                    -0.00017256894780596057,
+                    0.009363294784334307,
+                    0.05048811353051614,
+                    0.14348132381340803,
+                    0.26698610130044986,
+                    0.1851650407157365,
+                    -0.16024857974100543,
+                    -0.10676542532859724
+                  ],
+                  [
+                    -0.010100999492109816,
+                    -0.028317312367468643,
+                    -0.03794479507661472,
+                    -0.024805038174099226,
+                    0.032671186054597776,
+                    0.13285159214480244,
+                    0.09253003528478426,
+                    -0.07161735301015017
+                  ]
+                ]
+              },
+              "B": {
+                "dtype": "float64",
+                "shape": [
+                  1,
+                  8
+                ],
+                "sha256": "f0e41b758ff84c88a32ef710829f10ebf48961cd02bd503d52a417177b1a9a6a",
+                "values": [
+                  [
+                    0.2504949984287427,
+                    -0.5601171864017843,
+                    0.4758338721037917,
+                    -0.06534869779197255,
+                    -0.23093704228351383,
+                    0.3598834165096441,
+                    0.002243396321477492,
+                    -0.15151499238164717
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "started_utc": "2026-12-04T02:09:16Z",
+        "finished_utc": "2026-12-04T02:09:46Z",
+        "ok": true,
+        "digests": {
+          "lmucell": "399b2cc7759cbb87ed9034e8222c72d9918e9f45a5fa8b9b043e3ee44610a91b",
+          "lmufeedforward": "9517bb0c90df67c19dc156ce7cdd00b943c58a26eff3ab7384b97c857a412c8e",
+          "gen_AB[1]._base_A": "e77817b649821c634355a917817c1224a360514b1244fe09e832bac4e8ea4440",
+          "gen_AB[1]._base_B": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712",
+          "gen_AB[1].A": "15fa57fb7ec8bafd2d109ed51e9b3a681371d2c9226d71af51205964bb2621a8",
+          "gen_AB[1].B": "cd9bb32ebaa43eb91757e96bf37b8113f97fe487fc14dcd3575c11966dae846c",
+          "gen_AB[2]._base_A": "309aedd9e38b00c721a6711fad81077d6257dedbe56d5884a821690b67f5496c",
+          "gen_AB[2]._base_B": "33411ac72c6b0090470efc0c647050fd423fdc83a04e3700f9d568ff38059521",
+          "gen_AB[2].A": "b019247eda350be1db9051f81b951bab42c32baa7c0a2aeb5832f797125b0879",
+          "gen_AB[2].B": "6e6420dcbc53717d759473ff474b62033224291c3d9f8dc5cada5a09e8239dd6",
+          "gen_AB[3]._base_A": "f41a203ec10a563ca2bcceb4768e9f22f7dca23d7ef563e166a8e18e258827d0",
+          "gen_AB[3]._base_B": "1c0848d608ee57fe00ad93a43bb9f59774147234971534850c28d819c1c8f4e0",
+          "gen_AB[3].A": "e797a18202d577950ee0d41c5ba52611e1de9876e973f09ba27f5ffb44136232",
+          "gen_AB[3].B": "e691f48d2cee3e97407fbc648f3edf817e3e6d79c9aba2a44c0a2cd91df4570d",
+          "gen_AB[4]._base_A": "9ae6b9d9e5c961be4dd016fadbdc1b8d500ca607f91ea8bcf43c746de958793f",
+          "gen_AB[4]._base_B": "d14be3557f5a76f089b43c250c50fe6b5c3fa7fcb02e6eb124fc3d25dae65165",
+          "gen_AB[4].A": "48a4d4b9e6c72c5a7c733511ba6e207406664deadcc736221036fe5eb4b74afe",
+          "gen_AB[4].B": "e5c1a1126fdabc55f4b2034d9607b232d1aa8b44b96b56ca2257a51efd02a182",
+          "gen_AB[5]._base_A": "f201e719eceb4febd9e85a878f17bd3791c85b5c12d81f3b96604470829042ab",
+          "gen_AB[5]._base_B": "21ad2ce90e58b694b9412bdb90022d6d8e39342066354a0a2a85342f3e0a3bab",
+          "gen_AB[5].A": "a96f559458364f7736275da44cd88d2b98abf5bf27014959aa85b8ba70cc8d76",
+          "gen_AB[5].B": "984cdccc405fbd150db32da150a1df9cf2096eb1fe09660fefb2d04c450d309e",
+          "gen_AB[6]._base_A": "5ba07eb401a9a8a35a1cd20cd3e9014f0c5aea3e6ef12caf28eeed784bd5f388",
+          "gen_AB[6]._base_B": "d7f3bfceae5bef5650c9a850d1ef030bb2a50a68c18312b13e8e584953e8003f",
+          "gen_AB[6].A": "87f43fd2a8a76200c0ba565c0d7d6fb58b02297912c12ac4bf5802bbe8d1ae2c",
+          "gen_AB[6].B": "cc668d413ec3be63f8a639c8b415c98a255cbd50258fdf1f78889449a8bede40",
+          "gen_AB[7]._base_A": "80012cf245d39ed099e4c57d5e28c717a6523e953409c7e3378481f05e00eecc",
+          "gen_AB[7]._base_B": "6f669224bc447ecd95949d6f0d900f7b9f9898611ffd49a8c1cb51424a710cfd",
+          "gen_AB[7].A": "624183292f09c83956f4f83d41a6b49ea0e7305ac8bd356743ff5cb64695a011",
+          "gen_AB[7].B": "892c234a26ef2a8835da1d6070ba99077e13e0fda715580c35ce0013243ab591",
+          "gen_AB[8]._base_A": "3623f88663f5085845fb2fc0af257d65a42d08c77114e408cb6da506ebbc3a1e",
+          "gen_AB[8]._base_B": "e518f52f81fb7566f54a7f81d502bcd6283fdf34c43b174a59c0a2c85035c35b",
+          "gen_AB[8].A": "04e36ff5e5b1a4da96169e79c48d51fcd0f2eb9aa41c369b465536b81051197a",
+          "gen_AB[8].B": "f0e41b758ff84c88a32ef710829f10ebf48961cd02bd503d52a417177b1a9a6a"
+        }
+      },
+      "k4_scipy": {
+        "returncode": 0,
+        "scipy": "1.18.1",
+        "scipy_dist": "1.18.1",
+        "numpy": "2.1.3",
+        "numpy_dist": "2.1.3",
+        "cont2discrete": {
+          "qualname": "scipy.signal._lti_conversion.cont2discrete",
+          "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/scipy/signal/_lti_conversion.py",
+          "sha256": "e8afdfe57ff98eecba1ba86eda585c6f76365e5f28d2971d9a48b3e7b77e0251"
+        },
+        "expm": {
+          "qualname": "scipy.linalg._matfuncs.expm",
+          "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/scipy/linalg/_matfuncs.py",
+          "sha256": "72da5780b458ecf9f78fd75662fa28c95cb14b66c4faf1327891be009830a1b6"
+        }
+      }
+    },
+    "l4-k2": {
+      "ref": "K2",
+      "status": "installed",
+      "drop_reason": null,
+      "venv": "tmp/reeval/venvs/l4-k2",
+      "python": {
+        "version": "3.12.13",
+        "key": "cpython-3.12.13-linux-x86_64-gnu",
+        "interpreter_base": "tmp/reeval/l4/uv/python/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12",
+        "download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260414/cpython-3.12.13%2B20260414-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "sys_version": "3.12.13 (main, Apr 14 2026, 14:29:00) [Clang 22.1.3 ]",
+        "version_info": [
+          3,
+          12,
+          13
+        ],
+        "implementation": "CPython",
+        "build": [
+          "main",
+          "Apr 14 2026 14:29:00"
+        ],
+        "compiler": "Clang 22.1.3 ",
+        "platform": "linux-x86_64",
+        "executable": "tmp/reeval/venvs/l4-k2/bin/python",
+        "base_prefix": "tmp/reeval/l4/uv/python/cpython-3.12.13-linux-x86_64-gnu",
+        "pyvenv_cfg": [
+          "home = tmp/reeval/l4/uv/python/cpython-3.12-linux-x86_64-gnu/bin",
+          "implementation = CPython",
+          "uv = 0.11.8",
+          "version_info = 3.12.13",
+          "include-system-site-packages = false"
+        ]
+      },
+      "groups": [
+        {
+          "index": "https://download.pytorch.org/whl/cpu",
+          "requirements": [
+            "torch"
+          ],
+          "extra_args": [],
+          "returncode": 0,
+          "packages": {
+            "filelock": "4.2.4",
+            "fsspec": "2026.9.0",
+            "jinja2": "3.1.6",
+            "markupsafe": "3.0.3",
+            "mpmath": "1.3.0",
+            "networkx": "3.7",
+            "setuptools": "78.1.0",
+            "sympy": "1.14.0",
+            "torch": "2.15.0+cpu",
+            "typing-extensions": "4.16.0"
+          },
+          "stderr_tail": []
+        },
+        {
+          "index": "https://pypi.org/simple",
+          "requirements": [
+            "einops",
+            "numpy",
+            "scipy"
+          ],
+          "extra_args": [],
+          "returncode": 0,
+          "packages": {
+            "einops": "0.8.2",
+            "numpy": "2.5.5",
+            "scipy": "1.18.1"
+          },
+          "stderr_tail": []
+        }
+      ],
+      "freeze_file": "freeze_l4-k2.txt",
+      "freeze_sha256": "d9cf2955384170477b2d2909dc0e3c883cbd9d6729f12918b9a308ec947fe5b5",
+      "packages": {
+        "einops": "0.8.2",
+        "filelock": "4.2.4",
+        "fsspec": "2026.9.0",
+        "jinja2": "3.1.6",
+        "markupsafe": "3.0.3",
+        "mpmath": "1.3.0",
+        "networkx": "3.7",
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "setuptools": "78.1.0",
+        "sympy": "1.14.0",
+        "torch": "2.15.0+cpu",
+        "typing-extensions": "4.16.0"
+      },
+      "versions_two_paths": {
+        "agree": true,
+        "differ": [],
+        "count": 13
+      },
+      "pip_check": {
+        "returncode": 0,
+        "output": [
+          "Using Python 3.12.13 environment at: tmp/reeval/venvs/l4-k2",
+          "Checked 13 packages in 0.70ms",
+          "All installed packages are compatible"
+        ]
+      },
+      "licenses": {
+        "torch": {
+          "version": "2.15.0+cpu",
+          "license": "",
+          "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+          "license_classifiers": [],
+          "license_files_count": 61,
+          "license_files_first3": [
+            {
+              "file": "torch-2.15.0+cpu.dist-info/licenses/LICENSE",
+              "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+              "title": "From PyTorch:"
+            },
+            {
+              "file": "torch-2.15.0+cpu.dist-info/licenses/third_party/FP16/LICENSE",
+              "sha256": "17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf",
+              "title": "The MIT License (MIT)"
+            },
+            {
+              "file": "torch-2.15.0+cpu.dist-info/licenses/third_party/FXdiv/LICENSE",
+              "sha256": "7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3",
+              "title": "The MIT License (MIT)"
+            }
+          ]
+        },
+        "einops": {
+          "version": "0.8.2",
+          "license": "MIT",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_files_count": 1,
+          "license_files_first3": [
+            {
+              "file": "einops-0.8.2.dist-info/licenses/LICENSE",
+              "sha256": "30d984364296f51ffaecad4b01ee127e95250c5068918d4b66fc96206723e434",
+              "title": "MIT License"
+            }
+          ]
+        },
+        "numpy": {
+          "version": "2.5.5",
+          "license": "",
+          "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+          "license_classifiers": [],
+          "license_files_count": 17,
+          "license_files_first3": [
+            {
+              "file": "numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+              "sha256": "8c3433f4b8b93e30a2b54a376ef8d0576a3e1e8d14b14eb288da0a75e0c99627",
+              "title": "Copyright (c) 2005-2025, NumPy Developers."
+            },
+            {
+              "file": "numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+              "sha256": "fbc539f47d0cf83bc61378080fb873d5c14630126cacbfe754035c3926daa5ec",
+              "title": "zlib License"
+            },
+            {
+              "file": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+              "sha256": "3f2c1ffa76383a55ae0aac01c9737cd70050dff63e1f026694fbe9d662573c98",
+              "title": "BSD Zero Clause License"
+            }
+          ]
+        },
+        "scipy": {
+          "version": "1.18.1",
+          "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_files_count": 1,
+          "license_files_first3": [
+            {
+              "file": "scipy-1.18.1.dist-info/LICENSE.txt",
+              "sha256": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea",
+              "title": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+            }
+          ]
+        }
+      },
+      "smoke": {
+        "returncode": 0,
+        "versions": {
+          "torch": "2.15.0+cpu",
+          "einops": "0.8.2",
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        },
+        "torch_threads": 1,
+        "cuda_available": false,
+        "hippo_sha256": "d947076e3bc29d4c72c159c235eeacb76eb7daad03cd6571b632d9ab502500ed",
+        "transition": {
+          "legt": {
+            "N": 8,
+            "A": {
+              "dtype": "float64",
+              "shape": [
+                8,
+                8
+              ],
+              "sha256": "5ca1771b19b6279d5163306f0fa1964f176ea4d1126d5fd947f54f58b409ec38",
+              "values": [
+                [
+                  -0.5,
+                  0.8660254037844386,
+                  -1.118033988749895,
+                  1.3228756555322954,
+                  -1.5,
+                  1.6583123951777,
+                  -1.8027756377319946,
+                  1.9364916731037085
+                ],
+                [
+                  -0.8660254037844386,
+                  -1.4999999999999998,
+                  1.9364916731037085,
+                  -2.29128784747792,
+                  2.598076211353316,
+                  -2.8722813232690143,
+                  3.1224989991991987,
+                  -3.3541019662496843
+                ],
+                [
+                  -1.118033988749895,
+                  -1.9364916731037085,
+                  -2.5000000000000004,
+                  2.9580398915498085,
+                  -3.3541019662496847,
+                  3.7080992435478315,
+                  -4.031128874149275,
+                  4.330127018922194
+                ],
+                [
+                  -1.3228756555322954,
+                  -2.29128784747792,
+                  -2.9580398915498085,
+                  -3.5000000000000004,
+                  3.968626966596886,
+                  -4.387482193696061,
+                  4.769696007084728,
+                  -5.1234753829798
+                ],
+                [
+                  -1.5,
+                  -2.598076211353316,
+                  -3.3541019662496847,
+                  -3.968626966596886,
+                  -4.5,
+                  4.9749371855331,
+                  -5.4083269131959835,
+                  5.809475019311126
+                ],
+                [
+                  -1.6583123951777,
+                  -2.8722813232690143,
+                  -3.7080992435478315,
+                  -4.387482193696061,
+                  -4.9749371855331,
+                  -5.5,
+                  5.979130371550698,
+                  -6.422616289332565
+                ],
+                [
+                  -1.8027756377319946,
+                  -3.1224989991991987,
+                  -4.031128874149275,
+                  -4.769696007084728,
+                  -5.4083269131959835,
+                  -5.979130371550698,
+                  -6.499999999999999,
+                  6.98212002188447
+                ],
+                [
+                  -1.9364916731037085,
+                  -3.3541019662496843,
+                  -4.330127018922194,
+                  -5.1234753829798,
+                  -5.809475019311126,
+                  -6.422616289332565,
+                  -6.98212002188447,
+                  -7.500000000000001
+                ]
+              ]
+            },
+            "B": {
+              "dtype": "float64",
+              "shape": [
+                8,
+                1
+              ],
+              "sha256": "5b3f3d1d97867cb34e5d04b9da950fcd9522af6f80230c6c9d12dea294875bf0",
+              "values": [
+                [
+                  0.5
+                ],
+                [
+                  0.8660254037844386
+                ],
+                [
+                  1.118033988749895
+                ],
+                [
+                  1.3228756555322954
+                ],
+                [
+                  1.5
+                ],
+                [
+                  1.6583123951777
+                ],
+                [
+                  1.8027756377319946
+                ],
+                [
+                  1.9364916731037085
+                ]
+              ]
+            }
+          },
+          "lmu": {
+            "N": 8,
+            "A": {
+              "dtype": "float64",
+              "shape": [
+                8,
+                8
+              ],
+              "sha256": "5b42f08eacaf4d89002de887ff3096d5e3632c709d2298a3f9ac286879987e08",
+              "values": [
+                [
+                  -1.0,
+                  -1.0,
+                  -1.0,
+                  -1.0,
+                  -1.0,
+                  -1.0,
+                  -1.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  -3.0,
+                  -3.0,
+                  -3.0,
+                  -3.0,
+                  -3.0,
+                  -3.0,
+                  -3.0
+                ],
+                [
+                  -5.0,
+                  5.0,
+                  -5.0,
+                  -5.0,
+                  -5.0,
+                  -5.0,
+                  -5.0,
+                  -5.0
+                ],
+                [
+                  7.0,
+                  -7.0,
+                  7.0,
+                  -7.0,
+                  -7.0,
+                  -7.0,
+                  -7.0,
+                  -7.0
+                ],
+                [
+                  -9.0,
+                  9.0,
+                  -9.0,
+                  9.0,
+                  -9.0,
+                  -9.0,
+                  -9.0,
+                  -9.0
+                ],
+                [
+                  11.0,
+                  -11.0,
+                  11.0,
+                  -11.0,
+                  11.0,
+                  -11.0,
+                  -11.0,
+                  -11.0
+                ],
+                [
+                  -13.0,
+                  13.0,
+                  -13.0,
+                  13.0,
+                  -13.0,
+                  13.0,
+                  -13.0,
+                  -13.0
+                ],
+                [
+                  15.0,
+                  -15.0,
+                  15.0,
+                  -15.0,
+                  15.0,
+                  -15.0,
+                  15.0,
+                  -15.0
+                ]
+              ]
+            },
+            "B": {
+              "dtype": "float64",
+              "shape": [
+                8,
+                1
+              ],
+              "sha256": "e518f52f81fb7566f54a7f81d502bcd6283fdf34c43b174a59c0a2c85035c35b",
+              "values": [
+                [
+                  1.0
+                ],
+                [
+                  -3.0
+                ],
+                [
+                  5.0
+                ],
+                [
+                  -7.0
+                ],
+                [
+                  9.0
+                ],
+                [
+                  -11.0
+                ],
+                [
+                  13.0
+                ],
+                [
+                  -15.0
+                ]
+              ]
+            }
+          }
+        },
+        "started_utc": "2026-12-04T02:09:46Z",
+        "finished_utc": "2026-12-04T02:10:00Z",
+        "ok": true,
+        "digests": {
+          "legt.A": "5ca1771b19b6279d5163306f0fa1964f176ea4d1126d5fd947f54f58b409ec38",
+          "legt.B": "5b3f3d1d97867cb34e5d04b9da950fcd9522af6f80230c6c9d12dea294875bf0",
+          "lmu.A": "5b42f08eacaf4d89002de887ff3096d5e3632c709d2298a3f9ac286879987e08",
+          "lmu.B": "e518f52f81fb7566f54a7f81d502bcd6283fdf34c43b174a59c0a2c85035c35b"
+        }
+      },
+      "k4_scipy": {
+        "returncode": 0,
+        "scipy": "1.18.1",
+        "scipy_dist": "1.18.1",
+        "numpy": "2.5.5",
+        "numpy_dist": "2.5.5",
+        "cont2discrete": {
+          "qualname": "scipy.signal._lti_conversion.cont2discrete",
+          "file": "tmp/reeval/venvs/l4-k2/lib/python3.12/site-packages/scipy/signal/_lti_conversion.py",
+          "sha256": "e8afdfe57ff98eecba1ba86eda585c6f76365e5f28d2971d9a48b3e7b77e0251"
+        },
+        "expm": {
+          "qualname": "scipy.linalg._matfuncs.expm",
+          "file": "tmp/reeval/venvs/l4-k2/lib/python3.12/site-packages/scipy/linalg/_matfuncs.py",
+          "sha256": "72da5780b458ecf9f78fd75662fa28c95cb14b66c4faf1327891be009830a1b6"
+        }
+      }
+    },
+    "l4-k3": {
+      "ref": "K3",
+      "status": "installed",
+      "drop_reason": null,
+      "venv": "tmp/reeval/venvs/l4-k3",
+      "python": {
+        "version": "3.8.20",
+        "key": "cpython-3.8.20-linux-x86_64-gnu",
+        "interpreter_base": "tmp/reeval/l4/uv/python/cpython-3.8.20-linux-x86_64-gnu/bin/python3.8",
+        "download_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20241002/cpython-3.8.20%2B20241002-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+        "sys_version": "3.8.20 (default, Oct  2 2024, 16:34:12) \n[Clang 18.1.8 ]",
+        "version_info": [
+          3,
+          8,
+          20
+        ],
+        "implementation": "CPython",
+        "build": [
+          "default",
+          "Oct  2 2024 16:34:12"
+        ],
+        "compiler": "Clang 18.1.8 ",
+        "platform": "linux-x86_64",
+        "executable": "tmp/reeval/venvs/l4-k3/bin/python",
+        "base_prefix": "tmp/reeval/l4/uv/python/cpython-3.8-linux-x86_64-gnu",
+        "pyvenv_cfg": [
+          "home = tmp/reeval/l4/uv/python/cpython-3.8-linux-x86_64-gnu/bin",
+          "implementation = CPython",
+          "uv = 0.11.8",
+          "version_info = 3.8.20",
+          "include-system-site-packages = false"
+        ]
+      },
+      "groups": [
+        {
+          "index": "https://pypi.org/simple",
+          "requirements": [
+            "nengolib==0.5.2"
+          ],
+          "extra_args": [],
+          "returncode": 0,
+          "packages": {
+            "nengo": "2.8.0",
+            "nengolib": "0.5.2",
+            "numpy": "1.24.4",
+            "scipy": "1.10.1"
+          },
+          "stderr_tail": []
+        }
+      ],
+      "freeze_file": "freeze_l4-k3.txt",
+      "freeze_sha256": "bd97e55abe5567a3f4173522a15cac4f9354daa49086843c178e591a39f803f7",
+      "packages": {
+        "nengo": "2.8.0",
+        "nengolib": "0.5.2",
+        "numpy": "1.24.4",
+        "scipy": "1.10.1"
+      },
+      "versions_two_paths": {
+        "agree": true,
+        "differ": [],
+        "count": 4
+      },
+      "pip_check": {
+        "returncode": 0,
+        "output": [
+          "Using Python 3.8.20 environment at: tmp/reeval/venvs/l4-k3",
+          "Checked 4 packages in 0.48ms",
+          "All installed packages are compatible"
+        ]
+      },
+      "licenses": {
+        "nengolib": {
+          "version": "0.5.2",
+          "license": "Free for non-commercial use (see Nengo license)",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: Free for non-commercial use"
+          ],
+          "license_files_count": 0,
+          "license_files_first3": []
+        },
+        "nengo": {
+          "version": "2.8.0",
+          "license": "Free for non-commercial use",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: Free for non-commercial use"
+          ],
+          "license_files_count": 0,
+          "license_files_first3": []
+        },
+        "numpy": {
+          "version": "1.24.4",
+          "license": "BSD-3-Clause",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_files_count": 2,
+          "license_files_first3": [
+            {
+              "file": "numpy-1.24.4.dist-info/LICENSE.txt",
+              "sha256": "01376151d4645efbadf8aa1badc575ebf0b35db1fae4545604d545f5c9b32fde",
+              "title": "Copyright (c) 2005-2022, NumPy Developers."
+            },
+            {
+              "file": "numpy-1.24.4.dist-info/LICENSES_bundled.txt",
+              "sha256": "572237b9b267fe755d82a28e213f69176bd56afa162a5a641b37a06e300728d1",
+              "title": "The NumPy repository and source distributions bundle several libraries that are"
+            }
+          ]
+        },
+        "scipy": {
+          "version": "1.10.1",
+          "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003-2022, SciPy Developers.",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: OSI Approved :: BSD License"
+          ],
+          "license_files_count": 1,
+          "license_files_first3": [
+            {
+              "file": "scipy-1.10.1.dist-info/LICENSE.txt",
+              "sha256": "b0bee686337185909e3ab6b1ce3173576df5b8ad838d881411e01d55441d81bc",
+              "title": "Copyright (c) 2001-2002 Enthought, Inc. 2003-2022, SciPy Developers."
+            }
+          ]
+        }
+      },
+      "smoke": {
+        "returncode": 0,
+        "versions": {
+          "nengolib": "0.5.2",
+          "nengo": "2.8.0",
+          "numpy": "1.24.4",
+          "scipy": "1.10.1"
+        },
+        "import_ok": true,
+        "imported": [
+          "nengolib.synapses.analog.PadeDelay",
+          "nengolib.synapses.analog.LegendreDelay"
+        ],
+        "constructs": {
+          "PadeDelay": {
+            "ok": true,
+            "args": "theta=1.0, order=4",
+            "type": "LinearSystem"
+          },
+          "LegendreDelay": {
+            "ok": true,
+            "args": "theta=1.0, order=4",
+            "type": "LinearSystem"
+          }
+        },
+        "started_utc": "2026-12-04T02:10:00Z",
+        "finished_utc": "2026-12-04T02:10:04Z",
+        "ok": true,
+        "digests": {
+          "returncode": 0,
+          "import_ok": true,
+          "constructs": {
+            "PadeDelay": true,
+            "LegendreDelay": true
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "started_utc": "2026-12-04T02:09:10Z",
+    "user_agent": "ref-fetch/1.0",
+    "sources": [
+      {
+        "ref": "K0",
+        "repo": "abr/keras-lmu",
+        "requested": "16ff3d40",
+        "sha": "16ff3d403afda4e857f99136a4a2b832d61eff87",
+        "author_date": "2019-12-13T06:57:14Z",
+        "committer_date": "2020-05-22T15:58:36Z",
+        "parents": [
+          "c3621671464583f467bea0a6554ba955da6ddd5a"
+        ],
+        "message_first_line": "Include explicit instruction to clone submodules",
+        "branch": {
+          "name": "paper",
+          "head": "16ff3d403afda4e857f99136a4a2b832d61eff87",
+          "head_is_requested_commit": true
+        },
+        "tree_truncated": false,
+        "files": [
+          {
+            "path": "lmu/lmu.py",
+            "url": "https://raw.githubusercontent.com/abr/keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+            "is_license": false,
+            "local": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/lmu/lmu.py",
+            "bytes": 21852,
+            "sha256": "144c49c9ee02bd3aaf2c38b08a3bea5732f7994759eb1a22324f8f631246865b",
+            "git_blob_sha1": "33970312c8f321b6f7db77daba292176ea7b05f5",
+            "tree_blob_sha1": "33970312c8f321b6f7db77daba292176ea7b05f5",
+            "matches_commit_tree": true,
+            "module_imports": [
+              "nengolib.signal",
+              "nengolib.synapses",
+              "numpy",
+              "keras",
+              "keras",
+              "keras.initializers",
+              "keras.layers"
+            ]
+          },
+          {
+            "path": "experiments/capacity.ipynb",
+            "url": "https://raw.githubusercontent.com/abr/keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+            "is_license": false,
+            "local": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/capacity.ipynb",
+            "bytes": 297488,
+            "sha256": "8277d6e810fb86cea5dfe8e2d937139558a1a3a49b1bef0bb1d43fe89c501866",
+            "git_blob_sha1": "353b26c0a664914ff7e084199632ec22562434d6",
+            "tree_blob_sha1": "353b26c0a664914ff7e084199632ec22562434d6",
+            "matches_commit_tree": true
+          },
+          {
+            "path": "experiments/mackey-glass.ipynb",
+            "url": "https://raw.githubusercontent.com/abr/keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+            "is_license": false,
+            "local": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/experiments/mackey-glass.ipynb",
+            "bytes": 900036,
+            "sha256": "c74ffe8c598670e343181ed8b6cafed9d369e5017cc8ff593a2a24e6f8fe9b52",
+            "git_blob_sha1": "faecd83428a8e7baacbf5fb239411cc264f23680",
+            "tree_blob_sha1": "faecd83428a8e7baacbf5fb239411cc264f23680",
+            "matches_commit_tree": true
+          },
+          {
+            "path": "LICENSE.rst",
+            "url": "https://raw.githubusercontent.com/abr/keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/LICENSE.rst",
+            "is_license": true,
+            "local": "tmp/reeval/l4/sources/abr_keras-lmu/16ff3d403afda4e857f99136a4a2b832d61eff87/LICENSE.rst",
+            "bytes": 1054,
+            "sha256": "75d9e87769317713c906b29718b1ab1bb8494c927f2c300ad2355c7e550d25eb",
+            "git_blob_sha1": "7b5fb8d58e40952ce6bb775c4027d0bc4854c006",
+            "tree_blob_sha1": "7b5fb8d58e40952ce6bb775c4027d0bc4854c006",
+            "matches_commit_tree": true,
+            "title": "Nengo-LMU license"
+          }
+        ]
+      },
+      {
+        "ref": "K0",
+        "repo": "abr/keras-lmu",
+        "requested": "9e28b7f6",
+        "sha": "9e28b7f6834a691d3ca6b5c7ed0653f36fe27503",
+        "author_date": "2020-01-10T18:42:47Z",
+        "committer_date": "2020-01-10T18:42:47Z",
+        "parents": [
+          "1f3c2e529f4a89920033ef3cce39656528e50906"
+        ],
+        "message_first_line": "Add bias to LMU and fix Mackey Glass experiment",
+        "branch_parent_of": {
+          "name": "fix-mackey-glass",
+          "head": "40df9279ebbe8aa42bac747afa0885fe0fc97d25",
+          "head_matches_expected_prefix": true,
+          "expected_head_prefix": "40df9279",
+          "head_parents": [
+            "9e28b7f6834a691d3ca6b5c7ed0653f36fe27503"
+          ],
+          "requested_commit_is_head_parent": true
+        },
+        "tree_truncated": false,
+        "files": [
+          {
+            "path": "lmu/lmu.py",
+            "url": "https://raw.githubusercontent.com/abr/keras-lmu/9e28b7f6834a691d3ca6b5c7ed0653f36fe27503/lmu/lmu.py",
+            "is_license": false,
+            "local": "tmp/reeval/l4/sources/abr_keras-lmu/9e28b7f6834a691d3ca6b5c7ed0653f36fe27503/lmu/lmu.py",
+            "bytes": 22196,
+            "sha256": "9fd94bffa3cc70cb20ee910f7b85efeea89e9910801bb26c44f913269d87676c",
+            "git_blob_sha1": "3a5b8c71b027a1c69cb4ddd101a587b8f5010b64",
+            "tree_blob_sha1": "3a5b8c71b027a1c69cb4ddd101a587b8f5010b64",
+            "matches_commit_tree": true,
+            "module_imports": [
+              "nengolib.signal",
+              "nengolib.synapses",
+              "numpy",
+              "keras",
+              "keras",
+              "keras.initializers",
+              "keras.layers"
+            ]
+          },
+          {
+            "path": "experiments/capacity.ipynb",
+            "url": "https://raw.githubusercontent.com/abr/keras-lmu/9e28b7f6834a691d3ca6b5c7ed0653f36fe27503/experiments/capacity.ipynb",
+            "is_license": false,
+            "local": "tmp/reeval/l4/sources/abr_keras-lmu/9e28b7f6834a691d3ca6b5c7ed0653f36fe27503/experiments/capacity.ipynb",
+            "bytes": 297488,
+            "sha256": "8277d6e810fb86cea5dfe8e2d937139558a1a3a49b1bef0bb1d43fe89c501866",
+            "git_blob_sha1": "353b26c0a664914ff7e084199632ec22562434d6",
+            "tree_blob_sha1": "353b26c0a664914ff7e084199632ec22562434d6",
+            "matches_commit_tree": true
+          },
+          {
+            "path": "experiments/mackey-glass.ipynb",
+            "url": "https://raw.githubusercontent.com/abr/keras-lmu/9e28b7f6834a691d3ca6b5c7ed0653f36fe27503/experiments/mackey-glass.ipynb",
+            "is_license": false,
+            "local": "tmp/reeval/l4/sources/abr_keras-lmu/9e28b7f6834a691d3ca6b5c7ed0653f36fe27503/experiments/mackey-glass.ipynb",
+            "bytes": 829621,
+            "sha256": "eb188d553107ee9e711dc91bc2f25b735d84799689c8177fb46f0b452bde7010",
+            "git_blob_sha1": "81f6aa0b04b4f768ae025a983f9f41c46599a34e",
+            "tree_blob_sha1": "81f6aa0b04b4f768ae025a983f9f41c46599a34e",
+            "matches_commit_tree": true
+          },
+          {
+            "path": "LICENSE.rst",
+            "url": "https://raw.githubusercontent.com/abr/keras-lmu/9e28b7f6834a691d3ca6b5c7ed0653f36fe27503/LICENSE.rst",
+            "is_license": true,
+            "local": "tmp/reeval/l4/sources/abr_keras-lmu/9e28b7f6834a691d3ca6b5c7ed0653f36fe27503/LICENSE.rst",
+            "bytes": 1054,
+            "sha256": "75d9e87769317713c906b29718b1ab1bb8494c927f2c300ad2355c7e550d25eb",
+            "git_blob_sha1": "7b5fb8d58e40952ce6bb775c4027d0bc4854c006",
+            "tree_blob_sha1": "7b5fb8d58e40952ce6bb775c4027d0bc4854c006",
+            "matches_commit_tree": true,
+            "title": "Nengo-LMU license"
+          }
+        ]
+      },
+      {
+        "ref": "K2",
+        "repo": "state-spaces/s4",
+        "requested": "e757cef5",
+        "sha": "e757cef57d89e448c413de7325ed5601aceaac13",
+        "author_date": "2024-02-21T20:08:10Z",
+        "committer_date": "2024-02-21T20:08:10Z",
+        "parents": [
+          "35cc2425115700c1b808008779c59148f764a17c"
+        ],
+        "message_first_line": "Fix 'backend' usage in DPLR kernel",
+        "tree_truncated": false,
+        "files": [
+          {
+            "path": "src/models/hippo/hippo.py",
+            "url": "https://raw.githubusercontent.com/state-spaces/s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+            "is_license": false,
+            "local": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/hippo.py",
+            "bytes": 10649,
+            "sha256": "d947076e3bc29d4c72c159c235eeacb76eb7daad03cd6571b632d9ab502500ed",
+            "git_blob_sha1": "24d11d9cd13a060531d1123ba8e9e8e4d1e6423f",
+            "tree_blob_sha1": "24d11d9cd13a060531d1123ba8e9e8e4d1e6423f",
+            "matches_commit_tree": true,
+            "module_imports": [
+              "torch",
+              "torch.nn",
+              "torch.nn.functional",
+              "numpy",
+              "scipy",
+              "einops"
+            ]
+          },
+          {
+            "path": "src/models/hippo/transition.py",
+            "url": "https://raw.githubusercontent.com/state-spaces/s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+            "is_license": false,
+            "local": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/src/models/hippo/transition.py",
+            "bytes": 23567,
+            "sha256": "fb020deaaaf01f297c65e6710f9f5f611394cd8e56ca9e2b1bc0621c6f332e57",
+            "git_blob_sha1": "1a81ef72620f8408e5dc4dba8d0c0939de0aa5da",
+            "tree_blob_sha1": "1a81ef72620f8408e5dc4dba8d0c0939de0aa5da",
+            "matches_commit_tree": true,
+            "module_imports": [
+              "torch",
+              "torch.nn",
+              "torch.nn.functional",
+              "numpy",
+              "scipy",
+              "einops",
+              "src.models.hippo.hippo",
+              "src.models.functional.toeplitz"
+            ]
+          },
+          {
+            "path": "LICENSE",
+            "url": "https://raw.githubusercontent.com/state-spaces/s4/e757cef57d89e448c413de7325ed5601aceaac13/LICENSE",
+            "is_license": true,
+            "local": "tmp/reeval/l4/sources/state-spaces_s4/e757cef57d89e448c413de7325ed5601aceaac13/LICENSE",
+            "bytes": 11357,
+            "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+            "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+            "tree_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+            "matches_commit_tree": true,
+            "title": "Apache License"
+          }
+        ]
+      }
+    ],
+    "pypi": {
+      "keras-lmu 0.9.0": {
+        "url": "https://pypi.org/pypi/keras-lmu/0.9.0/json",
+        "requires_dist": [
+          "packaging>=20.9",
+          "scipy>=1.0.0",
+          "tensorflow>=2.8.0"
+        ],
+        "requires_python": ">=3.8",
+        "classifiers": [
+          "License :: Other/Proprietary License",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.8",
+          "Programming Language :: Python :: 3.9"
+        ],
+        "license": "Proprietary",
+        "changelog_compatibility_line": "*Compatible with TensorFlow 2.8 - 2.19*",
+        "files": [
+          {
+            "filename": "keras_lmu-0.9.0-py3-none-any.whl",
+            "sha256": "2a531ba95c0dc1e7095c64bc934ef3553a9d929694e2b7f3b0bcba11ca4bcffb",
+            "upload_time": "2025-11-21T20:06:49.378338Z"
+          },
+          {
+            "filename": "keras_lmu-0.9.0.tar.gz",
+            "sha256": "8df0bf7ca4f64d83599cf51dc808606e524f0820a30dd522552467501daeccb6",
+            "upload_time": "2025-11-21T20:06:50.824510Z"
+          }
+        ]
+      },
+      "nengolib 0.5.2": {
+        "url": "https://pypi.org/pypi/nengolib/0.5.2/json",
+        "requires_dist": [
+          "nengo (<3.0,>=2.2.0)",
+          "numpy (>=1.13)",
+          "scipy (>=0.19.0)"
+        ],
+        "requires_python": "",
+        "classifiers": [
+          "License :: Free for non-commercial use",
+          "Programming Language :: Python :: 2.7",
+          "Programming Language :: Python :: 3.4",
+          "Programming Language :: Python :: 3.5",
+          "Programming Language :: Python :: 3.6"
+        ],
+        "license": "Free for non-commercial use (see Nengo license)",
+        "changelog_compatibility_line": null,
+        "files": [
+          {
+            "filename": "nengolib-0.5.2-py2.py3-none-any.whl",
+            "sha256": "3d3566d27e6263111a987ee3bd8372ec60417453c03b1e0276c5e95b39ae5831",
+            "upload_time": "2019-09-10T14:06:00.749948Z"
+          },
+          {
+            "filename": "nengolib-0.5.2.tar.gz",
+            "sha256": "62705dd0b71c0f5bf7209e5067358dea976dcd1944680899defa518f04f4508f",
+            "upload_time": "2019-09-10T14:06:10.779782Z"
+          }
+        ]
+      },
+      "nengo 2.8.0": {
+        "url": "https://pypi.org/pypi/nengo/2.8.0/json",
+        "requires_dist": [
+          "numpy (>=1.8)"
+        ],
+        "requires_python": "",
+        "classifiers": [
+          "License :: Free for non-commercial use",
+          "Programming Language :: Python :: 2.7",
+          "Programming Language :: Python :: 3.4",
+          "Programming Language :: Python :: 3.5",
+          "Programming Language :: Python :: 3.6"
+        ],
+        "license": "Free for non-commercial use",
+        "changelog_compatibility_line": null,
+        "files": [
+          {
+            "filename": "nengo-2.8.0-py2.py3-none-any.whl",
+            "sha256": "072fc5d5de236e92df544c24402661090f091b43fae49cfa313aac5240745c6d",
+            "upload_time": "2018-06-09T23:53:01.161450Z"
+          },
+          {
+            "filename": "nengo-2.8.0.tar.gz",
+            "sha256": "0d76e9cc96a28b123511fd7d0a8cac947e621d972ee01038abed7fed25728c16",
+            "upload_time": "2018-06-09T23:53:09.862859Z"
+          }
+        ]
+      },
+      "tensorflow": {
+        "2.19.x": [
+          "2.19.0rc0",
+          "2.19.0",
+          "2.19.1"
+        ],
+        "newest_stable_in_range": "2.19.1",
+        "above_range": [
+          "2.20.0rc0",
+          "2.20.0",
+          "2.21.0rc0",
+          "2.21.0rc1",
+          "2.21.0",
+          "2.22.0rc0",
+          "2.22.0rc1",
+          "2.22.0"
+        ]
+      }
+    },
+    "finished_utc": "2026-12-04T02:09:16Z"
+  },
+  "k4": {
+    "reference": "scipy.signal.cont2discrete (method zoh) and scipy.linalg.expm",
+    "juniper_cascor1": {
+      "interpreter": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "in_process_after_activate": {
+        "pin_check": {
+          "ok": true,
+          "record": {
+            "pinned_env": {
+              "helper": "util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py",
+              "helper_sha256": "5831849a65fca4d63e69eb54a32753fe4f962d356d67b3bbc0f0c119f9240116",
+              "manifest": "reports/2026-12-03_lmu-skill-reevaluation/infra/pins_manifest.json",
+              "manifest_sha256": "4e6838b873c09198832c838cdd9dd15d9c396cade30f4166d02d93693ab9eb8f",
+              "manifest_built_utc": "2026-12-03T13:14:52Z"
+            },
+            "activated_utc": "2026-12-04T02:10:30Z",
+            "pins_verified": {
+              "model": {
+                "distribution": "juniper-recurrence-model",
+                "version": "0.6.0",
+                "module_version": "0.6.0",
+                "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+                "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e",
+                "pin_root": "tmp/reeval/pins/model",
+                "files_verified": 9,
+                "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py"
+              },
+              "app": {
+                "distribution": "juniper-recurrence",
+                "version": "0.8.1",
+                "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+                "files_verified": 23,
+                "identical_to_wheel": true,
+                "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+              },
+              "model_core": {
+                "distribution": "juniper-model-core",
+                "version": "0.3.2",
+                "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+                "files_verified": 18
+              },
+              "data_client": {
+                "distribution": "juniper-data-client",
+                "version": "0.6.0",
+                "root": "~/Development/python/Juniper/juniper-data-client",
+                "files_verified": 5,
+                "validate_npz_contract": "juniper_data_client/contract.py"
+              },
+              "harness": {
+                "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+                "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+              }
+            },
+            "modules_loaded": {
+              "juniper_recurrence_model": [
+                "juniper_recurrence_model",
+                "juniper_recurrence_model._readout_mlp",
+                "juniper_recurrence_model._version",
+                "juniper_recurrence_model.data",
+                "juniper_recurrence_model.model",
+                "juniper_recurrence_model.readouts",
+                "juniper_recurrence_model.units",
+                "juniper_recurrence_model.units.lmu_varstep"
+              ],
+              "juniper_recurrence": [
+                "juniper_recurrence",
+                "juniper_recurrence._folds",
+                "juniper_recurrence._readout",
+                "juniper_recurrence._version",
+                "juniper_recurrence.schemas"
+              ],
+              "juniper_model_core": [
+                "juniper_model_core",
+                "juniper_model_core._metrics",
+                "juniper_model_core._version",
+                "juniper_model_core.crossval",
+                "juniper_model_core.crossval.executor",
+                "juniper_model_core.crossval.metrics",
+                "juniper_model_core.crossval.splits",
+                "juniper_model_core.events",
+                "juniper_model_core.interfaces",
+                "juniper_model_core.lifecycle",
+                "juniper_model_core.serialization",
+                "juniper_model_core.topology",
+                "juniper_model_core.validation"
+              ],
+              "juniper_data_client": [
+                "juniper_data_client",
+                "juniper_data_client.client",
+                "juniper_data_client.constants",
+                "juniper_data_client.contract",
+                "juniper_data_client.exceptions"
+              ]
+            },
+            "interpreter": {
+              "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+              "python": "3.14.7",
+              "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+              "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+              "gil_enabled": true,
+              "flags": {
+                "isolated": 1,
+                "dont_write_bytecode": 1,
+                "ignore_environment": 1,
+                "no_user_site": 1
+              },
+              "sys_dont_write_bytecode": true
+            },
+            "packages": {
+              "numpy": "2.5.3",
+              "scipy": "1.17.1",
+              "scipy_imported": false,
+              "pyyaml": "6.0.3"
+            },
+            "blas": {
+              "requested_threads": "1",
+              "numpy_imported_before_activate": false,
+              "numpy_build": {
+                "blas": {
+                  "name": "blas",
+                  "found": true,
+                  "version": "3.9.0",
+                  "detection method": "pkgconfig",
+                  "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+                  "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+                  "openblas configuration": "unknown",
+                  "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+                },
+                "lapack": {
+                  "name": "lapack",
+                  "found": true,
+                  "version": "3.9.0",
+                  "detection method": "pkgconfig",
+                  "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+                  "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+                  "openblas configuration": "unknown",
+                  "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig"
+                }
+              },
+              "runtime": [
+                {
+                  "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+                  "symbol_prefix": "openblas_",
+                  "num_threads": 1,
+                  "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+                  "corename": "Zen",
+                  "parallel": 1
+                }
+              ]
+            },
+            "thread_env": {
+              "OMP_NUM_THREADS": "1",
+              "OPENBLAS_NUM_THREADS": "1",
+              "MKL_NUM_THREADS": "1",
+              "NUMEXPR_NUM_THREADS": "1",
+              "VECLIB_MAXIMUM_THREADS": "1",
+              "GOTO_NUM_THREADS": null,
+              "PYTHONDONTWRITEBYTECODE": "1"
+            },
+            "host": {
+              "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+              "machine": "x86_64",
+              "logical_cpus": 16
+            },
+            "prereg": {
+              "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+              "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+            }
+          }
+        },
+        "scipy": {
+          "scipy": "1.17.1",
+          "scipy_dist": "1.17.1",
+          "numpy": "2.5.3",
+          "license": {
+            "license_expression": null,
+            "license_classifiers": [
+              "License :: OSI Approved :: BSD License"
+            ],
+            "license_first_line": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+          },
+          "cont2discrete": {
+            "qualname": "scipy.signal._lti_conversion.cont2discrete",
+            "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+            "sha256": "c354a51594aff54f93e44335f81e80e850df459984c1ec32ad61d29ab8cf647b"
+          },
+          "expm": {
+            "qualname": "scipy.linalg._matfuncs.expm",
+            "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/linalg/_matfuncs.py",
+            "sha256": "900f88e8b40900f6b7f7c08142b2919792101907af91a62ea6e400b7ed01e42b"
+          }
+        }
+      },
+      "subprocess_isolated": {
+        "returncode": 0,
+        "scipy": "1.17.1",
+        "scipy_dist": "1.17.1",
+        "numpy": "2.5.3",
+        "numpy_dist": "2.5.3",
+        "cont2discrete": {
+          "qualname": "scipy.signal._lti_conversion.cont2discrete",
+          "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/signal/_lti_conversion.py",
+          "sha256": "c354a51594aff54f93e44335f81e80e850df459984c1ec32ad61d29ab8cf647b"
+        },
+        "expm": {
+          "qualname": "scipy.linalg._matfuncs.expm",
+          "file": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages/scipy/linalg/_matfuncs.py",
+          "sha256": "900f88e8b40900f6b7f7c08142b2919792101907af91a62ea6e400b7ed01e42b"
+        }
+      },
+      "two_paths_agree": {
+        "scipy": true,
+        "scipy_dist": true,
+        "numpy": true,
+        "cont2discrete": true,
+        "expm": true
+      }
+    },
+    "l4-k1": {
+      "returncode": 0,
+      "scipy": "1.18.1",
+      "scipy_dist": "1.18.1",
+      "numpy": "2.1.3",
+      "numpy_dist": "2.1.3",
+      "cont2discrete": {
+        "qualname": "scipy.signal._lti_conversion.cont2discrete",
+        "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/scipy/signal/_lti_conversion.py",
+        "sha256": "e8afdfe57ff98eecba1ba86eda585c6f76365e5f28d2971d9a48b3e7b77e0251"
+      },
+      "expm": {
+        "qualname": "scipy.linalg._matfuncs.expm",
+        "file": "tmp/reeval/venvs/l4-k1/lib/python3.12/site-packages/scipy/linalg/_matfuncs.py",
+        "sha256": "72da5780b458ecf9f78fd75662fa28c95cb14b66c4faf1327891be009830a1b6"
+      }
+    },
+    "l4-k2": {
+      "returncode": 0,
+      "scipy": "1.18.1",
+      "scipy_dist": "1.18.1",
+      "numpy": "2.5.5",
+      "numpy_dist": "2.5.5",
+      "cont2discrete": {
+        "qualname": "scipy.signal._lti_conversion.cont2discrete",
+        "file": "tmp/reeval/venvs/l4-k2/lib/python3.12/site-packages/scipy/signal/_lti_conversion.py",
+        "sha256": "e8afdfe57ff98eecba1ba86eda585c6f76365e5f28d2971d9a48b3e7b77e0251"
+      },
+      "expm": {
+        "qualname": "scipy.linalg._matfuncs.expm",
+        "file": "tmp/reeval/venvs/l4-k2/lib/python3.12/site-packages/scipy/linalg/_matfuncs.py",
+        "sha256": "72da5780b458ecf9f78fd75662fa28c95cb14b66c4faf1327891be009830a1b6"
+      }
+    }
+  },
+  "licenses": {
+    "K0": {
+      "terms": "Nengo-LMU license (Applied Brain Research, 2019; LICENSE.rst at both fetched commits): proprietary; use, copying, sharing and derivative works for non-commercial purposes only, with the notice kept; commercial use needs a license bought from ABR. Fetched to tmp/ to be read, not run; nothing of it is copied into this repository",
+      "repository_files": [
+        {
+          "repo": "abr/keras-lmu",
+          "commit": "16ff3d403afda4e857f99136a4a2b832d61eff87",
+          "file": "LICENSE.rst",
+          "title": "Nengo-LMU license",
+          "sha256": "75d9e87769317713c906b29718b1ab1bb8494c927f2c300ad2355c7e550d25eb"
+        },
+        {
+          "repo": "abr/keras-lmu",
+          "commit": "9e28b7f6834a691d3ca6b5c7ed0653f36fe27503",
+          "file": "LICENSE.rst",
+          "title": "Nengo-LMU license",
+          "sha256": "75d9e87769317713c906b29718b1ab1bb8494c927f2c300ad2355c7e550d25eb"
+        }
+      ]
+    },
+    "K1": {
+      "terms": "KerasLMU license, the Applied Brain Research Open License (2019-2025; the wheel's licenses/LICENSE.rst, metadata 'Proprietary'): use, patent rights included, only for non-commercial research or by an entity with annual income under one million US dollars; no sublicensing. An installed comparator only: nothing of its code is copied into this repository",
+      "package_metadata": {
+        "version": "0.9.0",
+        "license": "Proprietary",
+        "license_expression": null,
+        "license_classifiers": [
+          "License :: Other/Proprietary License"
+        ],
+        "license_files_count": 1,
+        "license_files_first3": [
+          {
+            "file": "keras_lmu-0.9.0.dist-info/licenses/LICENSE.rst",
+            "sha256": "6e66d5b273b7c3b5bff2725b7da4e4b510daac004229117a884fcaa866a2e6fb",
+            "title": "KerasLMU license"
+          }
+        ]
+      },
+      "pypi": "Proprietary"
+    },
+    "K2": {
+      "terms": "Apache License 2.0 (LICENSE at state-spaces/s4's fetched commit); the environment's torch and einops carry their own (metadata below)",
+      "repository_files": [
+        {
+          "repo": "state-spaces/s4",
+          "commit": "e757cef57d89e448c413de7325ed5601aceaac13",
+          "file": "LICENSE",
+          "title": "Apache License",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "package_metadata": {
+        "torch": {
+          "version": "2.15.0+cpu",
+          "license": "",
+          "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+          "license_classifiers": [],
+          "license_files_count": 61,
+          "license_files_first3": [
+            {
+              "file": "torch-2.15.0+cpu.dist-info/licenses/LICENSE",
+              "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+              "title": "From PyTorch:"
+            },
+            {
+              "file": "torch-2.15.0+cpu.dist-info/licenses/third_party/FP16/LICENSE",
+              "sha256": "17e4f539024be2749ee729d1e2f01d24cef12ece8c9bf18e91a4349be29c80bf",
+              "title": "The MIT License (MIT)"
+            },
+            {
+              "file": "torch-2.15.0+cpu.dist-info/licenses/third_party/FXdiv/LICENSE",
+              "sha256": "7cac00006125b1486a27e4801ed66357236e984c540bd323945ab7b66b078ec3",
+              "title": "The MIT License (MIT)"
+            }
+          ]
+        },
+        "einops": {
+          "version": "0.8.2",
+          "license": "MIT",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: OSI Approved :: MIT License"
+          ],
+          "license_files_count": 1,
+          "license_files_first3": [
+            {
+              "file": "einops-0.8.2.dist-info/licenses/LICENSE",
+              "sha256": "30d984364296f51ffaecad4b01ee127e95250c5068918d4b66fc96206723e434",
+              "title": "MIT License"
+            }
+          ]
+        }
+      }
+    },
+    "K3": {
+      "terms": "nengolib 0.5.2: 'Free for non-commercial use (see Nengo license)'; nengo 2.8.0: 'Free for non-commercial use' (package metadata; neither wheel ships a license file)",
+      "package_metadata": {
+        "nengolib": {
+          "version": "0.5.2",
+          "license": "Free for non-commercial use (see Nengo license)",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: Free for non-commercial use"
+          ],
+          "license_files_count": 0,
+          "license_files_first3": []
+        },
+        "nengo": {
+          "version": "2.8.0",
+          "license": "Free for non-commercial use",
+          "license_expression": null,
+          "license_classifiers": [
+            "License :: Free for non-commercial use"
+          ],
+          "license_files_count": 0,
+          "license_files_first3": []
+        }
+      },
+      "pypi": {
+        "nengolib": "Free for non-commercial use (see Nengo license)",
+        "nengo": "Free for non-commercial use"
+      }
+    },
+    "K4": {
+      "terms": "scipy: BSD (package metadata), in JuniperCascor1 and in K1's environment",
+      "juniper_cascor1": {
+        "license_expression": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: BSD License"
+        ],
+        "license_first_line": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+      },
+      "l4-k1": {
+        "version": "1.18.1",
+        "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+        "license_expression": null,
+        "license_classifiers": [
+          "License :: OSI Approved :: BSD License"
+        ],
+        "license_files_count": 1,
+        "license_files_first3": [
+          {
+            "file": "scipy-1.18.1.dist-info/LICENSE.txt",
+            "sha256": "17e7db9ffa4913121fa2df484633a362456a482da736c99db4711a98473770ea",
+            "title": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+          }
+        ]
+      }
+    }
+  },
+  "disk": {
+    "unit": "bytes of allocated blocks",
+    "parts": {
+      "venv l4-k1": {
+        "path": "tmp/reeval/venvs/l4-k1",
+        "du": 2165895168,
+        "walk": 2165895168,
+        "agree": true
+      },
+      "venv l4-k2": {
+        "path": "tmp/reeval/venvs/l4-k2",
+        "du": 1009639424,
+        "walk": 1009639424,
+        "agree": true
+      },
+      "venv l4-k3": {
+        "path": "tmp/reeval/venvs/l4-k3",
+        "du": 176529408,
+        "walk": 176529408,
+        "agree": true
+      },
+      "uv managed Pythons": {
+        "path": "tmp/reeval/l4/uv/python",
+        "du": 179576832,
+        "walk": 179576832,
+        "agree": true
+      },
+      "uv cache": {
+        "path": "tmp/reeval/l4/uv/cache",
+        "du": 3261263872,
+        "walk": 3261263872,
+        "agree": true
+      },
+      "sources": {
+        "path": "tmp/reeval/l4/sources",
+        "du": 2490368,
+        "walk": 2490368,
+        "agree": true
+      }
+    },
+    "total_distinct": {
+      "paths": [
+        "tmp/reeval/venvs/l4-k1",
+        "tmp/reeval/venvs/l4-k2",
+        "tmp/reeval/venvs/l4-k3",
+        "tmp/reeval/l4"
+      ],
+      "du": 3469766656,
+      "walk": 3469766656,
+      "agree": true,
+      "gib": 3.231
+    },
+    "note": "uv hard-links installed files to its cache (same file system), so each venv's own figure counts files the cache also holds; the total counts every inode once"
+  },
+  "outputs": {
+    "freeze_l4-k1.txt": "95836db283b0453a358e87e4fcd548f21343a6257f38dcece108eb84c37fd1a4",
+    "freeze_l4-k2.txt": "d9cf2955384170477b2d2909dc0e3c883cbd9d6729f12918b9a308ec947fe5b5",
+    "freeze_l4-k3.txt": "bd97e55abe5567a3f4173522a15cac4f9354daa49086843c178e591a39f803f7"
+  }
+}

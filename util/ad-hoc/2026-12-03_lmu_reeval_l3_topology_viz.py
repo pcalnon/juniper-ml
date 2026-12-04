@@ -29,8 +29,15 @@ Subcommands
              * V3  each mode's impulse response at the study's theta values for gaps of 1 and 3 days: the eigenmodes
                    of A and the memory columns (Legendre orders), the model's rollout against a scipy.linalg.expm
                    reference;
-             * V4  the dead-mode map, drawn ONLY from L0's N7 JSON (reports/2026-12-03_lmu-skill-reevaluation/l0/);
-                   PENDING when that table does not exist or its shape is not recognised;
+             * V4  the dead-mode map, drawn from L0's N7 table (reports/2026-12-03_lmu-skill-reevaluation/l0/
+                   n7_operating_points.json, its 97 (d, theta, look-back) tables, sha256-verified): the eigenvalues
+                   of A per d, and per operating point and gap the fastest mode's |exp(z)| and the fraction of modes
+                   dead within one gap (Re z < ln 2^-53, N7's threshold) and across the window span, beside the
+                   number of that point's study cells N7 graded DEFECT. z comes from the pinned model's own numpy
+                   eigenvalues and is checked against N7's stored summary at every table and against exact
+                   eigenvalues (mpmath, 50 digits, certified at 100 digits and by the characteristic polynomial's
+                   roots); the DEFECT counts are checked against cell_grades.json. Rewritten on 2026-12-04: the
+                   first plotter read a guessed shape. Its decision rules: tmp/reeval/l3v4/decision_rules.md;
              * V5  the memory trajectories of every feature over one real equities window (states scaled per feature;
                    no input value or state is written to any file, only hashes, identifiers, dates and gap counts);
              * V6  linear readout weights as a feature by Legendre-order heatmap, and for RFF readouts the mean absolute
@@ -40,6 +47,11 @@ Subcommands
 
              The decision rules (dataset, window, cells, tolerances) were written before any figure was computed; they
              are stated in this line's note.
+
+             ``--only FIGURE [FIGURE ...]`` (V1 to V6) draws only those figures and updates manifest.json in place:
+             their entries and their outputs are replaced, every other entry and file stays as it is, and the run
+             hashes every other file of the directory before and after and records the comparison in each updated
+             entry (``partial_run``). ``figures --only V4`` redraws V4 alone.
 ``index``    Re-reads the package index for every tool the survey names (PyPI's JSON API, the npm registry for
              mermaid-cli, GitLab's API for the Graphviz toolkit, two source files on GitHub for claims no index carries)
              with curl and a generic User-Agent; records each fetch's UTC time, HTTP status and sha256, and writes
@@ -50,12 +62,13 @@ Subcommands
              determinism_check.json (written by ``compare --out``) are not compared.
 
 Every output records the plan's sha256 (line L3 is not gated by the Phase-1 pre-registration, whose PR-8.1 names LD,
-L0 and L1; the orchestrator's instruction for L3 is to record the plan's sha256 instead) and activate()'s record.
+L0 and L1; the orchestrator's instruction for L3 is to record the plan's sha256 instead) and activate()'s record. V4
+also checks the Phase-1 pre-registration's sha256 (v1.0), refuses to run on a mismatch, and records it.
 
 Run from the checkout root, at one BLAS thread (activate()'s default):
 
     PYTHONDONTWRITEBYTECODE=1 /opt/miniforge3/envs/JuniperCascor1/bin/python -I -B \
-        util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py figures
+        util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py figures [--only V4]
 """
 
 from __future__ import annotations
@@ -67,12 +80,14 @@ import hashlib
 import importlib.util
 import json
 import math
+import operator
 import platform
 import re
 import resource
 import shutil
 import subprocess
 import sys
+import textwrap
 import time
 from collections import Counter
 from datetime import datetime, timezone
@@ -1483,97 +1498,673 @@ def v6_figure(ctx: Ctx, arrays: dict[str, Any], meta_ds: dict[str, Any], cells: 
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# V4: the dead-mode map, drawn from L0's N7 table only
+# V4: the dead-mode map, drawn from L0's N7 table (n7_operating_points.json, read in its real shape)
 # --------------------------------------------------------------------------------------------------------------------
 
-#: The shape this plotter reads (L0's brief asks N7 to "write it as JSON too" without fixing keys, so the keys are an
-#: assumption, matched loosely): somewhere in the file, a list of operating-point records, each with ``d``, ``theta``,
-#: optionally a look-back (``lookback`` / ``look_back`` / ``lb``) and per-mode data under ``modes`` (a list of records
-#: with an eigenvalue ``lambda_re`` / ``lambda_im`` (or ``re`` / ``im``) and ``abs_exp_z`` keyed by gap) or as parallel
-#: lists ``lambda_re``, ``lambda_im`` and ``abs_exp_z`` (a dict gap -> list). Anything else: PENDING, with the reason.
-N7_SHAPE_DOC = "a list of operating-point records with d, theta, an optional look-back, and per mode an eigenvalue (lambda_re, lambda_im) and |exp(z)| per gap (abs_exp_z: {gap: value}); see N7_SHAPE_DOC in the script"
+#: N7, read by its exact path. ``result.tables`` holds one table per (d, theta, look-back) the study used, each with
+#: ``z_per_mode`` (per gap dt: re_z_min, re_z_max, abs_im_z_max, n_modes_decayed_within_step, n_modes) and ``rows`` (per
+#: study cell: cell_grade, the normwise and per-column grades at that point, constant and defect columns);
+#: ``result.datasets`` holds each dataset's dt values and window spans. V4 refuses unless the sha256 is the L0 note's.
+N7_JSON = L0_DIR / "n7_operating_points.json"
+N7_SHA256 = "a1c9775396787747184aed6d1ac3e5b7091896e3975511e25d7c90bde6de16b6"
+N7_TABLES_EXPECTED = 97
+#: Gate G1's cell grades: the second path for V4's DEFECT counts (sha256 as the L0 note records it).
+CELL_GRADES_JSON = L0_DIR / "cell_grades.json"
+CELL_GRADES_SHA256 = "1317b7fc8eff209c341dd409f3a5d410c54b7f5c79c4f351f86f0d1f4d54f4c4"
+D16_DEFECT_CELLS_EXPECTED = 89
+#: The Phase-1 pre-registration (v1.0). V4 checks and records it and refuses on a mismatch; V1 to V6 keep ``PREREG``.
+PREREG_PATH = REEVAL / "preregistration_phase1.md"
+PREREG_VERSION = "v1.0"
+PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+#: V4's decision rules, written before any V4 value (scratch, gitignored; the line note carries the durable copy).
+V4_RULES = REPO / "tmp" / "reeval" / "l3v4" / "decision_rules.md"
+V4_RULES_SHA256 = "4769f40ff8937cb88bbdf5332e72680d75831a17e93a44b95cdeb7a9b669b5f5"
+#: N7's "decayed within a step" threshold on Re z, written as N7 writes it: |exp(z)| below 2^-53, the unit roundoff.
+DEAD_RE_Z = math.log(2.0**-53)
+#: The per-gap summary N7 stores, compared with this script's at a relative tolerance (exact where N7's value is 0).
+Z_KEYS = ("re_z_min", "re_z_max", "abs_im_z_max")
+N7_REL_TOL = 1e-12
+#: The exact eigenvalues: their digits, the certifying digits, and the agreement both certifications must reach.
+REF_DPS = 50
+CERT_DPS = 100
+REF_AGREE_TOL = 1e-25
+#: PR-6.3's gates, to re-derive the grades N7 stores.
+PR63_FAITHFUL = 1e-12
+PR63_ADEQUATE = 1e-6
+#: The splits a row's memory runs on, by the row's kind (N7: crossval pools trainval; holdout runs train and test).
+SPLITS_BY_KIND = {"crossval": ("trainval",), "holdout": ("train", "test")}
+#: Ink and color (the dataviz reference palette): text inks, hairlines, slot 1, the blue sequential ramp for the dead
+#: fraction, status critical for DEFECT, a neutral fill for the bar background and for an absent gap.
+INK = "#191919"
+INK_2 = "#666666"
+HAIRLINE = "#c2c2c2"
+GRID = "#e7e7e7"
+SLOT1 = "#257de0"
+BLUE_RAMP = ("#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e")
+CRITICAL = "#dc3c3d"
+BAR_BG = "#d9d9d9"
+ABSENT = "#efefef"
+V4_DPI = 100
 
 
-def _n7_rows(doc: Any) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-
-    def visit(node: Any) -> None:
-        if isinstance(node, dict):
-            if "d" in node and "theta" in node and ("modes" in node or "abs_exp_z" in node or "lambda_re" in node):
-                rows.append(node)
-                return
-            for value in node.values():
-                visit(value)
-        elif isinstance(node, list):
-            for value in node:
-                visit(value)
-
-    visit(doc)
-    parsed = []
-    for row in rows:
-        modes = []
-        if isinstance(row.get("modes"), list):
-            for m in row["modes"]:
-                re_l = m.get("lambda_re", m.get("re"))
-                im_l = m.get("lambda_im", m.get("im", 0.0))
-                if re_l is None:
-                    continue
-                modes.append({"re": float(re_l), "im": float(im_l), "abs_exp_z": {str(k): float(v) for k, v in (m.get("abs_exp_z") or {}).items()}})
-        elif isinstance(row.get("lambda_re"), list):
-            ims = row.get("lambda_im") or [0.0] * len(row["lambda_re"])
-            table = row.get("abs_exp_z") or {}
-            for i, (re_l, im_l) in enumerate(zip(row["lambda_re"], ims)):
-                modes.append({"re": float(re_l), "im": float(im_l), "abs_exp_z": {str(g): float(v[i]) for g, v in table.items() if isinstance(v, list) and i < len(v)}})
-        if modes:
-            lookback = row.get("lookback", row.get("look_back", row.get("lb")))
-            parsed.append({"d": int(row["d"]), "theta": float(row["theta"]), "lookback": lookback, "modes": modes})
-    return parsed
+def check_prereg() -> dict[str, Any]:
+    """The Phase-1 pre-registration against the sha256 V4 was written against: refuses on a mismatch (COMMON_RULES)."""
+    actual = sha256_file(PREREG_PATH) if PREREG_PATH.is_file() else None
+    if actual != PREREG_SHA256:
+        raise SystemExit(f"{rel(PREREG_PATH)} has sha256 {actual}, not the {PREREG_SHA256} ({PREREG_VERSION}) V4 was written against: refusing")
+    return {"checked": True, "path": rel(PREREG_PATH), "version": PREREG_VERSION, "sha256": actual}
 
 
-def v4_figure(ctx: Ctx) -> dict[str, Any]:
+def load_verified_json(path: Path, expected_sha256: str) -> tuple[Any, str]:
+    """A JSON input whose sha256 must be the recorded one; V4 refuses otherwise."""
+    actual = sha256_file(path) if path.is_file() else None
+    if actual != expected_sha256:
+        raise SystemExit(f"{rel(path)} has sha256 {actual}, not the recorded {expected_sha256}: refusing to draw V4")
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh), actual
+
+
+def pr63_grade(value: Any) -> str | None:
+    """PR-6.3's gate on one error value, as L0 applies it (a missing or non-finite value has no grade)."""
+    if value is None or not math.isfinite(value):
+        return None
+    if value <= PR63_FAITHFUL:
+        return "FAITHFUL"
+    return "ADEQUATE" if value <= PR63_ADEQUATE else "DEFECT"
+
+
+def grade_here(row: dict[str, Any]) -> str | None:
+    """A row's grade at its table's point: the worse of N7's stored normwise and per-column grades (None ignored)."""
+    order = {"FAITHFUL": 0, "ADEQUATE": 1, "DEFECT": 2}
+    present = [g for g in (row["normwise_grade"], row["per_column_grade"]) if g is not None]
+    return max(present, key=order.__getitem__) if present else None
+
+
+def cell_identity(rec: dict[str, Any]) -> str:
+    """(dataset, kind, input set): how N7 keys a row within a table, and a cell of cell_grades.json maps onto one."""
+    return json.dumps([rec["dataset"], rec["kind"], rec["input_set"]], sort_keys=True)
+
+
+def rel_close(value: float, ref: float, tol: float) -> bool:
+    return value == ref if ref == 0 else abs(value - ref) <= tol * abs(ref)
+
+
+def rel_diff(value: float, ref: float) -> float:
+    if ref == 0:
+        return 0.0 if value == 0 else math.inf
+    return abs(value - ref) / abs(ref)
+
+
+def charpoly_exact(a: list[list[int]]) -> list[int]:
+    """The characteristic polynomial of an integer matrix, highest degree first, by Faddeev-LeVerrier in exact integers
+    (M_k = A M_(k-1) + c_(k-1) I, c_k = -tr(A M_k) / k; every division is checked to be exact)."""
+    d = len(a)
+    m = [[0] * d for _ in range(d)]
+    coeffs = [1]
+    for k in range(1, d + 1):
+        m = [[sum(a[i][t] * m[t][j] for t in range(d)) + (coeffs[-1] if i == j else 0) for j in range(d)] for i in range(d)]
+        trace = sum(sum(a[i][t] * m[t][i] for t in range(d)) for i in range(d))
+        if trace % k:
+            raise SystemExit(f"Faddeev-LeVerrier at d {d}: tr(A M_{k}) = {trace} is not divisible by {k}")
+        coeffs.append(-trace // k)
+    return coeffs
+
+
+def mp_eigenvalues(mpm: Any, a: list[list[int]]) -> list[Any]:
+    """mpmath's eigenvalues of an integer matrix at the current precision, as mpc (for a 1 x 1 matrix mpmath.eig
+    returns a tuple, eigenvectors included, whatever is asked)."""
+    found = mpm.eig(mpm.matrix(a), left=False, right=False)
+    return [mpm.mpc(e) for e in (found[0] if isinstance(found, tuple) else found)]
+
+
+def match_order(np: Any, base: Any, other: Any) -> Any:
+    """order[i] is the index in ``other`` matched to base[i], by minimum total |base_i - other_j| (scipy's assignment)."""
+    from scipy.optimize import linear_sum_assignment
+
+    rows, cols = linear_sum_assignment(np.abs(np.asarray(base)[:, None] - np.asarray(other)[None, :]))
+    order = np.empty(len(rows), dtype=int)
+    order[rows] = cols
+    return order
+
+
+def v4_eigen(ctx: Ctx, d: int) -> dict[str, Any]:
+    """Path A, the pinned model's own eigenvalues (numpy's, of the A the model builds), and path B, the exact ones (the
+    paper's equation (2) in integers, mpmath at REF_DPS digits), certified at CERT_DPS digits and by the roots of A's
+    exact characteristic polynomial. The exact eigenvalues are returned in path A's mode order."""
+    np = ctx.np
+    mpm = ctx.mpmath
+    a_model = ctx.lmu_matrices(d)[0]
+    a_paper = lmu_ab_from_paper(d)[0]
+    lam = np.linalg.eig(a_model)[0]  # the call VariableStepLMUMemory.__init__ makes
+    lam_memory = ctx.VS(d, 1.0).lam
+    with mpm.workdps(REF_DPS):
+        ref_raw = mp_eigenvalues(mpm, a_paper)
+    with mpm.workdps(CERT_DPS):
+        cert_raw = mp_eigenvalues(mpm, a_paper)
+    coeffs = charpoly_exact(a_paper)
+    roots_raw: list[Any] | None = None
+    roots_note: Any = None
+    with mpm.workdps(REF_DPS):
+        try:
+            found, estimate = mpm.polyroots(coeffs, maxsteps=2000, extraprec=600, error=True)
+            roots_raw, roots_note = [mpm.mpc(r) for r in found], float(estimate)
+        except mpm.libmp.NoConvergence as exc:  # reported, not hidden: the 100-digit certification then stands alone
+            roots_note = f"no convergence: {exc}"
+    lam_c = np.asarray(lam, dtype=complex)
+    order = match_order(np, lam_c, np.array([complex(e) for e in ref_raw]))
+    ref = [ref_raw[j] for j in order]
+
+    def max_rel_dev(other: list[Any], dps: int) -> float:
+        """max_i |other_j(i) - ref_i| / |ref_i| at ``dps`` digits, ``other`` matched to ``ref`` by minimum distance."""
+        pick = match_order(np, np.array([complex(x) for x in ref]), np.array([complex(y) for y in other]))
+        with mpm.workdps(dps):
+            return max(float(abs(mpm.mpc(other[j]) - mpm.mpc(x)) / abs(mpm.mpc(x))) for x, j in zip(ref, pick))
+
+    cert_dev = max_rel_dev(cert_raw, CERT_DPS + 20)
+    roots_dev = max_rel_dev(roots_raw, REF_DPS + 20) if roots_raw is not None else None
+    with mpm.workdps(REF_DPS + 20):
+        rel_err = [float(abs(mpm.mpc(complex(x)) - r) / abs(r)) for x, r in zip(lam_c, ref)]
+        err_re = [float(abs(mpm.mpf(float(x.real)) - r.real)) for x, r in zip(lam_c, ref)]
+        err_im = [float(abs(mpm.mpf(float(x.imag)) - r.imag)) for x, r in zip(lam_c, ref)]
+    with mpm.workdps(REF_DPS):
+        ref_text = [[mpm.nstr(r.real, 30), mpm.nstr(r.imag, 30)] for r in ref]
+    ref_c = np.array([complex(r) for r in ref])
+    record = {
+        "a_model_equals_equation_2": bool(np.array_equal(a_model, np.asarray(a_paper, dtype=float))),
+        "numpy_equals_memory_lam_bit_for_bit": bool(lam.dtype == lam_memory.dtype and lam.tobytes() == lam_memory.tobytes()),
+        "numpy_eigenvalues": [[float(z.real), float(z.imag)] for z in lam_c],
+        "exact_eigenvalues_50_digits": ref_text,
+        "numpy_rel_err_per_mode": rel_err,
+        "numpy_max_rel_err": max(rel_err),
+        "numpy_max_abs_err_re": max(err_re),
+        "numpy_max_abs_err_im": max(err_im),
+        "re_lambda_min": {"numpy": float(lam_c.real.min()), "exact": float(ref_c.real.min())},
+        "re_lambda_max": {"numpy": float(lam_c.real.max()), "exact": float(ref_c.real.max())},
+        "abs_im_lambda_max": {"numpy": float(np.abs(lam_c.imag).max()), "exact": float(np.abs(ref_c.imag).max())},
+        "certification": {
+            "max_rel_dev_100_digits_vs_50": cert_dev,
+            "max_rel_dev_charpoly_roots_vs_50": roots_dev,
+            "polyroots_error_estimate_or_note": roots_note,
+            "charpoly_largest_coefficient_digits": len(str(max(abs(c) for c in coeffs))),
+            "tolerance": REF_AGREE_TOL,
+            "pass": bool(cert_dev <= REF_AGREE_TOL and (roots_dev is None or roots_dev <= REF_AGREE_TOL)),
+        },
+    }
+    return {"lam": lam, "lam_c": lam_c, "ref": ref, "ref_c": ref_c, "record": record}
+
+
+def v4_compute(ctx: Ctx) -> dict[str, Any]:
+    """Every number V4 draws or states, each with its second path (decision rules: V4_RULES)."""
+    np = ctx.np
+    mpm = ctx.mpmath
+    ln10 = math.log(10.0)
+    n7, n7_sha = load_verified_json(N7_JSON, N7_SHA256)
+    grades_doc, grades_sha = load_verified_json(CELL_GRADES_JSON, CELL_GRADES_SHA256)
+    result = n7["result"]
+    datasets = result["datasets"]
+    tables = sorted(result["tables"], key=operator.itemgetter("d", "theta", "lookback"))
+    keys = [(t["d"], t["theta"], t["lookback"]) for t in tables]
+    # C1: structure
+    c1_problems: list[dict[str, Any]] = []
+    if len(tables) != N7_TABLES_EXPECTED or result.get("n_tables") != len(tables):
+        c1_problems.append({"problem": "table count", "n_tables": len(tables), "declared": result.get("n_tables"), "expected": N7_TABLES_EXPECTED})
+    if len(set(keys)) != len(keys):
+        c1_problems.append({"problem": "duplicate (d, theta, look-back) keys"})
+    n_gap_entries = n_ratio_exact = 0
+    for t, key in zip(tables, keys):
+        from_datasets = sorted({v for r in t["rows"] for s in datasets.get(r["dataset"], {}).get("splits", {}).values() for v in s["dt_values"] if v > 0})
+        listed = [z["dt"] for z in t["z_per_mode"]]
+        if listed != from_datasets:
+            c1_problems.append({"table": key, "problem": "dt list", "listed": listed, "from_datasets": from_datasets})
+        for z in t["z_per_mode"]:
+            n_gap_entries += 1
+            ratio = z["dt"] / t["theta"]
+            n_ratio_exact += int(z["dt_over_theta"] == ratio)
+            if not rel_close(z["dt_over_theta"], ratio, N7_REL_TOL) or z["n_modes"] != t["d"]:
+                c1_problems.append({"table": key, "dt": z["dt"], "problem": "dt_over_theta or n_modes", "dt_over_theta": z["dt_over_theta"], "n_modes": z["n_modes"]})
+    # the eigenvalues: path A (the model's numpy) and path B (exact), per d
+    d_values = sorted({t["d"] for t in tables})
+    eig = {d: v4_eigen(ctx, d) for d in d_values}
+    with mpm.workdps(REF_DPS):
+        dead_exact = -53 * mpm.log(2)
+    # the second path for the DEFECT counts: every cell of cell_grades.json mapped onto its (d, theta_eff, look-back)
+    mapped: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for cell in grades_doc["result"]["cells"]:
+        mults = cell["input_set"]["theta_multipliers"]
+        effs = sorted({float(th) * m if mults is not None else float(th) for th in set(cell["thetas_per_fold"]) for m in (mults or [1.0])})
+        for eff in effs:
+            mapped.setdefault((cell["d"], eff, cell["lookback"]), []).append(cell)
+    points: list[dict[str, Any]] = []
+    c3_fail: list[dict[str, Any]] = []
+    c3n_fail: list[dict[str, Any]] = []
+    c6_fail: list[dict[str, Any]] = []
+    c7_fail: list[dict[str, Any]] = []
+    grade_fail: list[dict[str, Any]] = []
+    c3_max = dict.fromkeys(Z_KEYS, 0.0)
+    exact_vs_numpy_max = dict.fromkeys(Z_KEYS, 0.0)
+    exact_vs_numpy_by_d: dict[str, dict[str, float]] = {str(d): dict.fromkeys(Z_KEYS, 0.0) for d in d_values}
+    n_rows_total = 0
+    for t, key in zip(tables, keys):
+        d, theta, lookback = key
+        lam, ref = eig[d]["lam"], eig[d]["ref"]
+        gaps_out = []
+        for z in t["z_per_mode"]:
+            g = z["dt"]
+            zz = lam * (g / theta)  # the model's own z (VariableStepLMUMemory.step_matrices; N7 writes the same)
+            mine = {"re_z_min": float(zz.real.min()), "re_z_max": float(zz.real.max()), "abs_im_z_max": float(np.abs(zz.imag).max()), "n_modes_decayed_within_step": int(np.sum(zz.real < DEAD_RE_Z))}
+            diffs = {k: rel_diff(mine[k], z[k]) for k in Z_KEYS}
+            for k in Z_KEYS:
+                c3_max[k] = max(c3_max[k], diffs[k])
+            if not all(rel_close(mine[k], z[k], N7_REL_TOL) for k in Z_KEYS):
+                c3_fail.append({"point": key, "dt": g, "mine": {k: mine[k] for k in Z_KEYS}, "n7": {k: z[k] for k in Z_KEYS}})
+            if mine["n_modes_decayed_within_step"] != z["n_modes_decayed_within_step"]:
+                c3n_fail.append({"point": key, "dt": g, "mine": mine["n_modes_decayed_within_step"], "n7": z["n_modes_decayed_within_step"]})
+            with mpm.workdps(REF_DPS):
+                q = mpm.mpf(g / theta)
+                re_exact = [r.real * q for r in ref]
+                exact = {"re_z_min": float(min(re_exact)), "re_z_max": float(max(re_exact)), "abs_im_z_max": float(max(abs(r.imag) * q for r in ref)), "n_modes_decayed_within_step": sum(1 for x in re_exact if x < dead_exact)}
+            for k in Z_KEYS:
+                exact_vs_numpy_max[k] = max(exact_vs_numpy_max[k], rel_diff(mine[k], exact[k]))
+                exact_vs_numpy_by_d[str(d)][k] = max(exact_vs_numpy_by_d[str(d)][k], rel_diff(mine[k], exact[k]))
+            if exact["n_modes_decayed_within_step"] != mine["n_modes_decayed_within_step"]:
+                c6_fail.append({"point": key, "dt": g, "criterion": "one gap", "numpy": mine["n_modes_decayed_within_step"], "exact": exact["n_modes_decayed_within_step"]})
+            gaps_out.append({"dt": g, "dt_over_theta": g / theta, **mine, "fraction_dead": mine["n_modes_decayed_within_step"] / d, "log10_min_abs_exp_z": mine["re_z_min"] / ln10, "n7": {k: z[k] for k in (*Z_KEYS, "n_modes_decayed_within_step", "n_modes", "dt_over_theta")}, "rel_diff_vs_n7": diffs, "exact_eigenvalues": exact})
+        # the second criterion: dead across the table's median window span T (descriptive)
+        pairs = sorted({(r["dataset"], s) for r in t["rows"] for s in SPLITS_BY_KIND.get(r["kind"], ())})
+        present = [(ds, s) for ds, s in pairs if s in datasets.get(ds, {}).get("splits", {})]
+        spans = [datasets[ds]["splits"][s]["window_elapsed_days"]["median"] for ds, s in present]
+        span: dict[str, Any] = {"n_dataset_splits": len(pairs), "missing": [list(p) for p in pairs if p not in present], "median_days": None, "n_dead": None}
+        if spans:
+            t_med, t_lo, t_hi = float(np.median(spans)), float(min(spans)), float(max(spans))
+            n_med = int(np.sum((lam * (t_med / theta)).real < DEAD_RE_Z))
+            with mpm.workdps(REF_DPS):
+                q = mpm.mpf(t_med / theta)
+                n_med_exact = sum(1 for r in ref if r.real * q < dead_exact)
+            if n_med_exact != n_med:
+                c6_fail.append({"point": key, "criterion": "window span", "numpy": n_med, "exact": n_med_exact})
+            span.update({"median_days": t_med, "min_days": t_lo, "max_days": t_hi, "span_over_theta": t_med / theta, "n_dead": n_med, "fraction_dead": n_med / d, "n_dead_exact_eigenvalues": n_med_exact, "n_dead_at_min_span": int(np.sum((lam * (t_lo / theta)).real < DEAD_RE_Z)), "n_dead_at_max_span": int(np.sum((lam * (t_hi / theta)).real < DEAD_RE_Z)), "fastest_mode_decades": -float(eig[d]["lam_c"].real.min()) * (t_med / theta) / ln10})
+        # DEFECT counts: N7's rows (path 1) and cell_grades.json (path 2)
+        rows = t["rows"]
+        n_rows_total += len(rows)
+        here = [grade_here(r) for r in rows]
+        n_def_here = here.count("DEFECT")
+        n_def_cell = sum(1 for r in rows if r["cell_grade"] == "DEFECT")
+        for r in rows:
+            if pr63_grade(r["normwise_max"]) != r["normwise_grade"] or pr63_grade(r["per_column_worst"]) != r["per_column_grade"]:
+                grade_fail.append({"point": key, "row": cell_identity(r), "normwise": [r["normwise_max"], r["normwise_grade"]], "per_column": [r["per_column_worst"], r["per_column_grade"]]})
+        cg_cells = mapped.get(key, [])
+        n7_ids = [cell_identity(r) for r in rows]
+        cg_ids = [cell_identity(c) for c in cg_cells]
+        n_def_cell_cg = sum(1 for c in cg_cells if c["grade"] == "DEFECT")
+        merged = len(cg_ids) - len(set(cg_ids))
+        if n_def_cell_cg != n_def_cell or set(n7_ids) != set(cg_ids) or len(set(n7_ids)) != len(n7_ids):
+            c7_fail.append({"point": key, "n7_rows": len(n7_ids), "cell_grades_cells": len(cg_ids), "cells_sharing_a_row": merged, "defect_cells_n7": n_def_cell, "defect_cells_cell_grades": n_def_cell_cg, "only_in_n7": sorted(set(n7_ids) - set(cg_ids)), "only_in_cell_grades": sorted(set(cg_ids) - set(n7_ids))})
+        points.append({"d": d, "theta": theta, "lookback": lookback, "time_unit_declared": t.get("time_unit_declared"), "time_unit_of_dt_and_theta": t.get("time_unit_of_dt_and_theta"), "gaps": gaps_out, "span": span, "n_rows": len(rows), "n_defect_here": n_def_here, "n_defect_cell": n_def_cell, "n_defect_cell_from_cell_grades": n_def_cell_cg, "cells_sharing_a_row": merged, "defect_rows_here": sorted(f"{r['dataset']} {r['kind']} {r['input_set']['features']}/{r['input_set']['alignment']}" + (f" x{r['input_set']['theta_multipliers']}" if r["input_set"]["theta_multipliers"] else "") for r, gr in zip(rows, here) if gr == "DEFECT")})
+    keys_only_cell_grades = sorted(set(mapped) - set(keys))
+    keys_only_n7 = sorted(set(keys) - set(mapped))
+    by_d_cells: dict[str, dict[str, int]] = {}
+    for cell in grades_doc["result"]["cells"]:
+        slot = by_d_cells.setdefault(str(cell["d"]), {})
+        slot[cell["grade"]] = slot.get(cell["grade"], 0) + 1
+    d16_defect_cells = by_d_cells.get("16", {}).get("DEFECT", 0)
+    gaps_all = sorted({g["dt"] for p in points for g in p["gaps"]})
+    n_pairs = sum(len(p["gaps"]) for p in points)
+    eig_records = {str(d): eig[d]["record"] for d in d_values}
+    c2_per_d = {str(d): {"a_equals_equation_2": eig[d]["record"]["a_model_equals_equation_2"], "numpy_equals_memory_lam": eig[d]["record"]["numpy_equals_memory_lam_bit_for_bit"]} for d in d_values}
+    c4_per_d = {str(d): eig[d]["record"]["certification"] for d in d_values}
+    c5_per_d = {str(d): eig[d]["record"]["numpy_max_rel_err"] for d in d_values}
+    first_above = {str(level): next((d for d in d_values if eig[d]["record"]["numpy_max_rel_err"] > level), None) for level in (1e-12, 1e-6)}
+    checks = [
+        {"id": "C0", "what": "sha256 of N7, cell_grades.json and the Phase-1 pre-registration (V4 refuses to run otherwise)", "tolerance": "exact", "n7": n7_sha, "cell_grades": grades_sha, "pass": True},
+        {"id": "C1", "what": "N7's structure: 97 tables with distinct (d, theta, look-back) keys; each table's dt list equals every dt > 0 of every split of its rows' datasets in N7's result.datasets; dt_over_theta equals dt / theta; n_modes equals d", "tolerance": "exact (dt_over_theta: relative 1e-12)", "n_tables": len(tables), "n_gap_entries": n_gap_entries, "dt_over_theta_bit_equal": n_ratio_exact, "problems": c1_problems, "pass": not c1_problems},
+        {"id": "C2", "what": "the pinned model's A (lmu_matrices) equals the paper's equation (2) exactly, and numpy's eigenvalues of it equal VariableStepLMUMemory(d, 1.0).lam bit for bit", "tolerance": "exact", "per_d": c2_per_d, "pass": all(v["a_equals_equation_2"] and v["numpy_equals_memory_lam"] for v in c2_per_d.values())},
+        {"id": "C3", "what": "path A (z = lambda dt / theta from the pinned model's numpy eigenvalues) against N7's stored re_z_min, re_z_max and abs_im_z_max at every (operating point, gap)", "tolerance": f"relative {N7_REL_TOL:g} (exact where N7's value is 0)", "n_compared": n_pairs, "n_failed": len(c3_fail), "max_rel_diff": c3_max, "failures": c3_fail, "pass": not c3_fail},
+        {"id": "C3n", "what": "the same pairs: n_modes_decayed_within_step (Re z < ln 2^-53)", "tolerance": "exact", "n_compared": n_pairs, "n_failed": len(c3n_fail), "failures": c3n_fail, "pass": not c3n_fail},
+        {"id": "C4", "what": "the exact eigenvalues (equation (2) in integers; mpmath.eig at 50 digits): agreement with mpmath.eig at 100 digits and with mpmath.polyroots (50 digits) of A's exact characteristic polynomial (Faddeev-LeVerrier in integers)", "tolerance": f"relative {REF_AGREE_TOL:g}", "per_d": c4_per_d, "pass": all(v["pass"] for v in c4_per_d.values())},
+        {"id": "C5", "what": "numpy's eigenvalues (the model's) against the exact ones: max_i |lambda_np - lambda| / |lambda| per d (stated, not gated)", "tolerance": None, "per_d": c5_per_d, "first_d_above": first_above, "pass": None},
+        {"id": "C6", "what": "the dead counts from the exact eigenvalues against path A's: every (operating point, gap) within one gap, and every operating point across its median window span", "tolerance": "exact", "n_compared": n_pairs + sum(1 for p in points if p["span"]["n_dead"] is not None), "n_failed": len(c6_fail), "failures": c6_fail, "max_rel_diff_z_summary_numpy_vs_exact": exact_vs_numpy_max, "max_rel_diff_z_summary_numpy_vs_exact_by_d": exact_vs_numpy_by_d, "pass": not c6_fail},
+        {"id": "C7", "what": "DEFECT counts: per operating point, N7's rows with cell_grade DEFECT against the cells of cell_grades.json (grade DEFECT) that map to it (d, fold theta x multiplier, look-back), the two row sets equal; N7's stored normwise_grade and per_column_grade re-derived from normwise_max and per_column_worst with PR-6.3's gates; cell_grades.json's DEFECT cells at d 16", "tolerance": "exact", "points_failed": c7_fail, "keys_only_in_cell_grades": [list(k) for k in keys_only_cell_grades], "keys_only_in_n7": [list(k) for k in keys_only_n7], "rows_checked": n_rows_total, "grade_rederivation_failures": grade_fail, "cell_grades_by_d": by_d_cells, "d16_defect_cells": d16_defect_cells, "d16_defect_cells_expected": D16_DEFECT_CELLS_EXPECTED, "pass": not c7_fail and not keys_only_cell_grades and not keys_only_n7 and not grade_fail and d16_defect_cells == D16_DEFECT_CELLS_EXPECTED},
+    ]
+    by_id = {c["id"]: c for c in checks}
+    findings: list[str] = []
+    if c1_problems:
+        findings.append(f"C1: N7's tables disagree with N7's own datasets in {len(c1_problems)} place(s) (checks.C1.problems)")
+    if not by_id["C2"]["pass"]:
+        findings.append("C2: the pinned model's A or eigenvalues are not what N7's code took them to be (checks.C2.per_d)")
+    if c3_fail:
+        findings.append(f"C3: N7's stored z summary differs from the pinned model's beyond {N7_REL_TOL:g} at {len(c3_fail)} of {n_pairs} (point, gap) pairs (checks.C3.failures)")
+    if c3n_fail:
+        findings.append(f"C3n: N7's dead count differs from the pinned model's at {len(c3n_fail)} of {n_pairs} pairs (checks.C3n.failures)")
+    if not by_id["C4"]["pass"]:
+        findings.append("C4: the exact eigenvalues are not certified at every d, so C5 and C6 are reference-limited there (checks.C4.per_d)")
+    if c6_fail:
+        findings.append(f"C6: numpy's (the model's, N7's) eigenvalue error changes a dead count at {len(c6_fail)} place(s) (checks.C6.failures)")
+    if not by_id["C7"]["pass"]:
+        findings.append("C7: N7's DEFECT rows or grades disagree with cell_grades.json or PR-6.3's gates (checks.C7)")
+
+    def summarize(sub: list[dict[str, Any]]) -> dict[str, Any]:
+        pairs_sub = [g for p in sub for g in p["gaps"]]
+        spans_sub = [p for p in sub if p["span"]["n_dead"] is not None]
+        return {
+            "n_points": len(sub),
+            "n_pairs": len(pairs_sub),
+            "n_pairs_with_a_dead_mode": sum(1 for g in pairs_sub if g["n_modes_decayed_within_step"] > 0),
+            "n_points_with_a_dead_mode": sum(1 for p in sub if any(g["n_modes_decayed_within_step"] > 0 for g in p["gaps"])),
+            "max_fraction_dead": max((g["fraction_dead"] for g in pairs_sub), default=0.0),
+            "max_fastest_mode_decades_per_gap": max((-g["re_z_min"] / ln10 for g in pairs_sub), default=0.0),
+            "n_points_with_a_mode_dead_across_span": sum(1 for p in spans_sub if p["span"]["n_dead"] > 0),
+            "max_fraction_dead_across_span": max((p["span"]["fraction_dead"] for p in spans_sub), default=0.0),
+            "n_rows": sum(p["n_rows"] for p in sub),
+            "n_rows_defect_here": sum(p["n_defect_here"] for p in sub),
+            "n_rows_defect_as_cell": sum(p["n_defect_cell"] for p in sub),
+            "n_points_with_defect_here": sum(1 for p in sub if p["n_defect_here"] > 0),
+            "n_points_with_defect_here_and_a_dead_mode": sum(1 for p in sub if p["n_defect_here"] > 0 and any(g["n_modes_decayed_within_step"] > 0 for g in p["gaps"])),
+            "n_points_with_defect_here_and_a_mode_dead_across_span": sum(1 for p in sub if p["n_defect_here"] > 0 and (p["span"]["n_dead"] or 0) > 0),
+        }
+
+    one_gap_dead = [{"d": p["d"], "theta": p["theta"], "lookback": p["lookback"], "dt": g["dt"], "n_dead": g["n_modes_decayed_within_step"], "n_dead_exact_eigenvalues": g["exact_eigenvalues"]["n_modes_decayed_within_step"], "n_modes": p["d"], "n_rows": p["n_rows"], "n_defect_here": p["n_defect_here"]} for p in points for g in p["gaps"] if g["n_modes_decayed_within_step"] or g["exact_eigenvalues"]["n_modes_decayed_within_step"]]
+    headline = {"one_gap_dead_pairs": one_gap_dead, "all": summarize(points), "by_d": {str(d): summarize([p for p in points if p["d"] == d]) for d in d_values}, "numpy_eigenvalue_max_rel_err_by_d": c5_per_d, "gaps_days": gaps_all}
+    return {"points": points, "eig": eig, "eig_records": eig_records, "d_values": d_values, "gaps": gaps_all, "n_pairs": n_pairs, "checks": checks, "findings": findings, "headline": headline, "n7": {"path": rel(N7_JSON), "sha256": n7_sha, "n_tables": len(tables), "time_unit_check": result.get("time_unit_check")}, "cell_grades": {"path": rel(CELL_GRADES_JSON), "sha256": grades_sha}}
+
+
+def v4_summary_lines(comp: dict[str, Any]) -> list[str]:
+    """The figure's check panel: every line computed from ``comp`` (nothing typed in by hand)."""
+    by_id = {c["id"]: c for c in comp["checks"]}
+    head = comp["headline"]
+    every = head["all"]
+
+    def verdict(check: dict[str, Any]) -> str:
+        return "pass" if check["pass"] else "FAIL (a finding)"
+
+    c4 = by_id["C4"]["per_d"].values()
+    worst_cert = max(v["max_rel_dev_100_digits_vs_50"] for v in c4)
+    roots = [v["max_rel_dev_charpoly_roots_vs_50"] for v in c4 if v["max_rel_dev_charpoly_roots_vs_50"] is not None]
+    c5 = by_id["C5"]
+    errs = ", ".join(f"d {d} {e:.1e}" for d, e in c5["per_d"].items() if int(d) >= 12)
+    lines = [
+        f"N7: {comp['n7']['n_tables']} operating points (d, theta, look-back), {comp['n_pairs']} (point, gap) pairs, gaps {', '.join(f'{g:g}' for g in comp['gaps'])} days; sha256 {comp['n7']['sha256'][:12]}.",
+        f"C1 structure (dt lists, dt/theta, n_modes against N7's own datasets): {verdict(by_id['C1'])}.",
+        f"C2 the model's A is equation (2) exactly; its numpy eigenvalues are VariableStepLMUMemory's bit for bit: {verdict(by_id['C2'])}.",
+        f"C3 z = lambda dt/theta from the pinned model against N7's re_z_min, re_z_max, |Im z| max: {by_id['C3']['n_compared'] - by_id['C3']['n_failed']}/{by_id['C3']['n_compared']} pairs within 1e-12 (largest relative difference {max(by_id['C3']['max_rel_diff'].values()):.1e}); dead counts equal at {by_id['C3n']['n_compared'] - by_id['C3n']['n_failed']}/{by_id['C3n']['n_compared']}.",
+        f"C4 exact eigenvalues (equation (2) in integers, mpmath, 50 digits): 100-digit run within {worst_cert:.0e}" + (f", characteristic-polynomial roots within {max(roots):.0e}" if roots else "") + f" (tolerance 1e-25): {verdict(by_id['C4'])}.",
+        f"C5 numpy's eigenvalues against the exact ones, max relative error: {errs}; above 1e-12 from d {c5['first_d_above']['1e-12']}, above 1e-6 from d {c5['first_d_above']['1e-06']}.",
+        f"C6 dead counts from the exact eigenvalues equal numpy's at {by_id['C6']['n_compared'] - by_id['C6']['n_failed']}/{by_id['C6']['n_compared']} (pairs, and points across the span): {verdict(by_id['C6'])}" + (": " + "; ".join(f"d {f['point'][0]}, theta {f['point'][1]:g}, lb {f['point'][2]}" + (f", dt {f['dt']:g}" if "dt" in f else ", across the span") + f", exact {f['exact']} against numpy's {f['numpy']}" for f in by_id["C6"]["failures"][:4]) + " (marked * in (e)); numpy's fastest mode is off by " + ", ".join(f"{v['re_z_min']:.1e} at d {d}" for d, v in by_id["C6"]["max_rel_diff_z_summary_numpy_vs_exact_by_d"].items() if v["re_z_min"] > 1e-6) + "." if by_id["C6"]["failures"] else "."),
+        f"C7 DEFECT counts against cell_grades.json at {comp['n7']['n_tables'] - len(by_id['C7']['points_failed'])}/{comp['n7']['n_tables']} points; N7's grades re-derived at {by_id['C7']['rows_checked'] - len(by_id['C7']['grade_rederivation_failures'])}/{by_id['C7']['rows_checked']} rows; {by_id['C7']['d16_defect_cells']} DEFECT cells at d 16: {verdict(by_id['C7'])}.",
+        f"Dead within one gap: {every['n_pairs_with_a_dead_mode']} of {every['n_pairs']} pairs, at {every['n_points_with_a_dead_mode']} of {every['n_points']} points" + (" (" + "; ".join(f"d {q['d']}, theta {q['theta']:g}, lb {q['lookback']}, dt {q['dt']:g}: {q['n_dead']} of {q['n_modes']} modes, exact {q['n_dead_exact_eigenvalues']}; {q['n_defect_here']} of its {q['n_rows']} cells DEFECT" for q in head["one_gap_dead_pairs"][:5]) + ")" if head["one_gap_dead_pairs"] else "") + f"; across the window span: {every['n_points_with_a_mode_dead_across_span']} points.",
+    ]
+    for d, s in head["by_d"].items():
+        if s["n_rows_defect_here"] or s["n_rows_defect_as_cell"]:
+            lines.append(f"d {d}: {s['n_points']} points; fastest mode at most {s['max_fastest_mode_decades_per_gap']:.1f} decades per gap (dead: {-DEAD_RE_Z / math.log(10.0):.2f}); {s['n_points_with_a_mode_dead_across_span']} points with a mode dead across the span; DEFECT rows here {s['n_rows_defect_here']} at {s['n_points_with_defect_here']} points ({s['n_points_with_defect_here_and_a_mode_dead_across_span']} of them with a mode dead across the span).")
+    return lines
+
+
+def v4_draw(ctx: Ctx, comp: dict[str, Any]) -> Any:
+    """One figure: (a) the eigenvalues per d, (b) numpy's eigenvalue error, (c) the fastest mode's decay at every
+    operating point against the dead threshold, (d) to (f) one row per operating point: the fastest mode's |exp(z)|
+    per gap, the fraction of modes dead per gap and across the window span, and N7's DEFECT cells; and the checks."""
+    import matplotlib
+    from matplotlib.cm import ScalarMappable
+    from matplotlib.colors import LinearSegmentedColormap, Normalize
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
     np = ctx.np
     plt = ctx.plt
-    candidates = sorted(p for p in L0_DIR.rglob("*.json") if "n7" in p.name.lower()) if L0_DIR.is_dir() else []
-    if not candidates:
-        return {"status": "PENDING", "reason": f"no N7 JSON under {rel(L0_DIR)} when the figures were generated", "expected_shape": N7_SHAPE_DOC}
-    source = candidates[0]
-    with open(source, encoding="utf-8") as fh:
-        rows = _n7_rows(json.load(fh))
-    if not rows:
-        return {"status": "PENDING", "reason": f"{rel(source)} exists but no operating-point records of the expected shape were found", "source": rel(source), "source_sha256": sha256_file(source), "expected_shape": N7_SHAPE_DOC}
-    gaps = sorted({g for r in rows for m in r["modes"] for g in m["abs_exp_z"]}, key=float)
-    labels = [f"d {r['d']}, theta {r['theta']:g}" + (f", lb {r['lookback']}" if r["lookback"] is not None else "") for r in rows]
-    fig, axes = plt.subplots(1, 1 + max(1, len(gaps[:2])), figsize=(13.0, 0.32 * len(rows) + 3.0), constrained_layout=True)
-    ax = axes[0]
-    for d in sorted({r["d"] for r in rows}):
-        r0 = next(r for r in rows if r["d"] == d)
-        ax.scatter([m["re"] for m in r0["modes"]], [m["im"] for m in r0["modes"]], s=10, label=f"d {d}")
-    ax.set_xlabel("Re(lambda)")
-    ax.set_ylabel("Im(lambda)")
-    ax.set_title("eigenvalues of A (from N7)")
-    ax.legend(fontsize=7)
-    for gi, gap in enumerate(gaps[:2]):
-        ax = axes[1 + gi]
-        width = max(len(r["modes"]) for r in rows)
-        grid = np.full((len(rows), width), np.nan)
-        for ri, r in enumerate(rows):
-            ordered = sorted(r["modes"], key=lambda m: -m["re"])
-            for mi, m in enumerate(ordered):
-                value = m["abs_exp_z"].get(gap)
-                if value is not None and value > 0:
-                    grid[ri, mi] = math.log10(value)
-        img = ax.imshow(grid, aspect="auto", cmap="magma", interpolation="nearest")
-        ax.set_yticks(range(len(rows)))
-        ax.set_yticklabels(labels if gi == 0 else [], fontsize=6.5)
-        ax.set_xlabel("mode (slowest first)")
-        ax.set_title(f"log10 |exp(z)| per step, gap {gap} (from N7)")
-        fig.colorbar(img, ax=ax, shrink=0.8)
-    fig.suptitle(f"V4  dead-mode map, drawn from {rel(source)}", fontsize=10)
-    png = ctx.save_png(fig, "v4_dead_mode_map.png", dpi=90)
-    out = ctx.record("V4: the dead-mode map (eigenvalues of A and |exp(z)| per mode at the study's operating points), drawn from L0's N7 table")
-    out.update({"source": rel(source), "source_sha256": sha256_file(source), "rows_parsed": len(rows), "gaps": gaps, "png": png.name})
+    pts = comp["points"]
+    gaps = comp["gaps"]
+    d_values = comp["d_values"]
+    n = len(pts)
+    ln10 = math.log(10.0)
+    dead_decades = -DEAD_RE_Z / ln10
+    row_in, top_in, bottom_in, width = 0.135, 1.75, 1.3, 16.0
+    body = n * row_in
+    height = body + top_in + bottom_in
+    top = bottom_in + body
+    fig = plt.figure(figsize=(width, height))
+
+    def axes_at(x0: float, y0: float, w: float, h: float) -> Any:
+        """An axes placed in inches from the figure's lower left corner."""
+        return fig.add_axes((x0 / width, y0 / height, w / width, h / height))
+
+    def fig_text(x: float, y: float, text: str, **kw: Any) -> None:
+        fig.text(x / width, y / height, text, **{"color": INK, "ha": "left", "va": "center", **kw})
+
+    fig_text(0.6, height - 0.34, "V4  The dead-mode map: the eigenvalues of A and each mode's decay per gap, |exp(z)|, at the study's operating points (L0's N7 table), beside N7's DEFECT cells", fontsize=11, fontweight="bold")
+    fig_text(0.6, height - 0.62, "z = lambda dt / theta from the pinned model's own numpy eigenvalues of A (dt and theta in calendar days, so z is dimensionless); every count is checked against N7 and against exact eigenvalues.", fontsize=7.5, color=INK_2)
+    fig_text(0.6, height - 0.80, f"A mode is dead within one gap when |exp(z)| < 2^-53 (N7's threshold: {dead_decades:.2f} decades of decay). Rules fixed before any value was computed (decision_rules.md, sha256 {V4_RULES_SHA256[:12]}).", fontsize=7.5, color=INK_2)
+    # (a) eigenvalues, one small panel per d
+    ncols, cell_w, cell_h, gap_w, gap_h = 5, 0.82, 0.8, 0.245, 0.42
+    nrows_a = math.ceil(len(d_values) / ncols)
+    fig_text(0.6, top + 0.16, "(a) eigenvalues lambda of A: dots, numpy's (the model's own, used below); rings, exact (50 digits)", fontsize=8)
+    a_top = top - 0.12
+    for k, d in enumerate(d_values):
+        r, c = divmod(k, ncols)
+        ax = axes_at(0.62 + c * (cell_w + gap_w), a_top - (r + 1) * cell_h - r * gap_h, cell_w, cell_h)
+        lam_c, ref_c = comp["eig"][d]["lam_c"], comp["eig"][d]["ref_c"]
+        ax.axhline(0.0, color=GRID, lw=0.6, zorder=1)
+        ax.scatter(ref_c.real, ref_c.imag, s=22, facecolors="none", edgecolors=INK, linewidths=0.6, zorder=2)
+        ax.scatter(lam_c.real, lam_c.imag, s=6, color=SLOT1, linewidths=0, zorder=3)
+        lo = float(min(ref_c.real.min(), lam_c.real.min()))
+        im = float(max(np.abs(ref_c.imag).max(), np.abs(lam_c.imag).max()))
+        ax.set_xlim(lo * 1.12, max(0.0, -0.08 * lo))
+        ax.set_ylim(-(im * 1.18 if im > 0 else 1.0), im * 1.18 if im > 0 else 1.0)
+        ax.set_title(f"d {d}", fontsize=7, pad=2, color=INK)
+        ax.tick_params(labelsize=5.2, length=1.5, pad=1, colors=INK_2)
+        ax.locator_params(nbins=3)
+        if k == ncols * (nrows_a - 1):
+            ax.set_xlabel("Re lambda", fontsize=6, labelpad=1, color=INK_2)
+            ax.set_ylabel("Im lambda", fontsize=6, labelpad=1, color=INK_2)
+    # (b) numpy's eigenvalue error per d
+    b_top = a_top - nrows_a * cell_h - (nrows_a - 1) * gap_h - 0.62
+    b_h = 1.6
+    ax_b = axes_at(1.0, b_top - b_h, 4.5, b_h)
+    xs = np.arange(len(d_values))
+    errs = np.array([comp["eig"][d]["record"]["numpy_max_rel_err"] for d in d_values])
+    floor = 1e-17
+    shown = np.maximum(errs, floor)
+    ax_b.grid(axis="y", color=GRID, lw=0.6, zorder=0)
+    for level in (1e-12, 1e-6):
+        ax_b.axhline(level, color=INK_2, lw=0.8, ls="--", zorder=1)
+        ax_b.text(xs[-1] + 0.4, level, f"{level:.0e}", fontsize=6, color=INK_2, va="center", ha="left")
+    ax_b.semilogy(xs, shown, color=SLOT1, lw=2, marker="o", ms=4.5, markeredgecolor="#ffffff", markeredgewidth=1.0, solid_capstyle="round", zorder=3)
+    for i in np.nonzero(errs == 0)[0]:
+        ax_b.annotate("0", (xs[i], floor), textcoords="offset points", xytext=(0, 5), ha="center", fontsize=6, color=INK_2)
+    ax_b.annotate(f"{errs[-1]:.1e}", (xs[-1], shown[-1]), textcoords="offset points", xytext=(-7, -3), ha="right", va="center", fontsize=6.5, color=INK)
+    ax_b.set_xticks(xs)
+    ax_b.set_xticklabels([str(d) for d in d_values])
+    ax_b.set_xlim(-0.5, len(d_values) + 0.3)
+    ax_b.set_xlabel("d", fontsize=7, color=INK_2, labelpad=1)
+    ax_b.set_ylabel("max relative error", fontsize=7, color=INK_2)
+    ax_b.tick_params(labelsize=6, colors=INK_2)
+    ax_b.set_title("(b) numpy's eigenvalues against the exact ones: max_i |lambda_np - lambda| / |lambda|", fontsize=8, loc="left", color=INK)
+    # (c) the fastest mode's decay per gap (dots) and across the window span (rings), per d
+    c_top = b_top - b_h - 0.62
+    c_h = 0.24 * len(d_values) + 0.5
+    ax_c = axes_at(1.0, c_top - c_h, 4.5, c_h)
+    xs_all = [dead_decades]
+    for k, d in enumerate(d_values):
+        gx = [-g["re_z_min"] / ln10 for p in pts if p["d"] == d for g in p["gaps"]]
+        sx = [p["span"]["fastest_mode_decades"] for p in pts if p["d"] == d and p["span"]["n_dead"] is not None]
+        xs_all += gx + sx
+        ax_c.scatter(gx, [k - 0.17] * len(gx), s=13, color=SLOT1, edgecolors="#ffffff", linewidths=0.5, zorder=3)
+        ax_c.scatter(sx, [k + 0.17] * len(sx), s=13, facecolors="none", edgecolors=INK, linewidths=0.7, zorder=3)
+    lo_x, hi_x = min(xs_all) / 2.0, max(xs_all) * 2.0
+    ax_c.axvspan(dead_decades, hi_x, color=INK, alpha=0.06, lw=0, zorder=0)
+    ax_c.axvline(dead_decades, color=INK, lw=0.9, ls="--", zorder=1)
+    ax_c.text(dead_decades * 1.12, -1.1, "dead: |exp(z)| < 2^-53", fontsize=6, color=INK, va="center", ha="left")
+    ax_c.set_xscale("log")
+    ax_c.set_xlim(lo_x, hi_x)
+    ax_c.set_ylim(len(d_values) - 0.5, -1.7)
+    ax_c.set_yticks(range(len(d_values)))
+    ax_c.set_yticklabels([f"d {d}" for d in d_values])
+    ax_c.grid(axis="x", color=GRID, lw=0.6, zorder=0)
+    ax_c.tick_params(labelsize=6, colors=INK_2)
+    ax_c.set_xlabel("decades the fastest mode decays, -log10 |exp(z)| = -min Re z / ln 10", fontsize=7, color=INK_2)
+    ax_c.set_title("(c) the fastest mode's decay at every operating point", fontsize=8, loc="left", color=INK)
+    ax_c.legend(handles=[Line2D([], [], ls="none", marker="o", ms=4.5, color=SLOT1, markeredgecolor="#ffffff", label="per gap dt (one step)"), Line2D([], [], ls="none", marker="o", ms=4.5, markerfacecolor="none", markeredgecolor=INK, label="across the median window span")], fontsize=6, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2, frameon=False)
+    # the checks, as computed
+    g_top = c_top - c_h - 0.62
+    fig_text(0.6, g_top, "Checks (each number by two paths) and what the map shows", fontsize=8, fontweight="bold", va="top")
+    y = g_top - 0.24
+    for line in v4_summary_lines(comp):
+        wrapped = textwrap.wrap(line, width=104)
+        fig_text(0.62, y, "\n".join(wrapped), fontsize=6.3, va="top", linespacing=1.25)
+        y -= 0.112 * len(wrapped) + 0.07
+    # (d) to (f): one row per operating point
+    cw = 0.36
+    x_d = 7.95
+    x_e = x_d + cw * len(gaps) + 0.3
+    x_f = x_e + cw * (len(gaps) + 1) + 0.35
+    w_f = width - 0.75 - x_f
+    ax_d = axes_at(x_d, bottom_in, cw * len(gaps), body)
+    ax_e = axes_at(x_e, bottom_in, cw * (len(gaps) + 1), body)
+    ax_f = axes_at(x_f, bottom_in, w_f, body)
+    m_fast = np.full((n, len(gaps)), np.nan)
+    m_dead = np.full((n, len(gaps) + 1), np.nan)
+    counts = np.zeros((n, len(gaps) + 1), dtype=int)
+    for i, p in enumerate(pts):
+        for g in p["gaps"]:
+            j = gaps.index(g["dt"])
+            m_fast[i, j] = g["log10_min_abs_exp_z"]
+            m_dead[i, j] = g["fraction_dead"]
+            counts[i, j] = g["n_modes_decayed_within_step"]
+        if p["span"]["n_dead"] is not None:
+            m_dead[i, -1] = p["span"]["fraction_dead"]
+            counts[i, -1] = p["span"]["n_dead"]
+    cmap_fast = matplotlib.colormaps["Oranges_r"].copy()
+    cmap_fast.set_under(INK)
+    cmap_fast.set_bad(ABSENT)
+    norm_fast = Normalize(vmin=DEAD_RE_Z / ln10, vmax=0.0)
+    cmap_dead = LinearSegmentedColormap.from_list("v4_dead_fraction", BLUE_RAMP)
+    cmap_dead.set_under("#ffffff")
+    cmap_dead.set_bad(ABSENT)
+    norm_dead = Normalize(vmin=1e-9, vmax=1.0)
+    ax_d.imshow(m_fast, aspect="auto", cmap=cmap_fast, norm=norm_fast, interpolation="nearest")
+    ax_e.imshow(m_dead, aspect="auto", cmap=cmap_dead, norm=norm_dead, interpolation="nearest")
+    differs = np.zeros(counts.shape, dtype=bool)  # C6: the exact eigenvalues give another count (marked *)
+    for i, p in enumerate(pts):
+        for g in p["gaps"]:
+            differs[i, gaps.index(g["dt"])] = g["exact_eigenvalues"]["n_modes_decayed_within_step"] != g["n_modes_decayed_within_step"]
+        if p["span"]["n_dead"] is not None:
+            differs[i, -1] = p["span"]["n_dead_exact_eigenvalues"] != p["span"]["n_dead"]
+    for i, j in zip(*np.nonzero((counts > 0) | differs)):
+        frac = m_dead[i, j]
+        ax_e.text(j, i, f"{counts[i, j]}/{pts[i]['d']}" + ("*" if differs[i, j] else ""), ha="center", va="center", fontsize=5.0, color="#ffffff" if frac > 0.45 else INK)
+    ax_e.axvline(len(gaps) - 0.5, color="#ffffff", lw=3.0, zorder=4)
+    ys = np.arange(n)
+    n_rows = np.array([p["n_rows"] for p in pts])
+    here = np.array([p["n_defect_here"] for p in pts])
+    cell = np.array([p["n_defect_cell"] for p in pts])
+    xmax = float(n_rows.max())
+    cap = 60.0 if xmax > 60.0 else xmax * 1.1  # a longer gray bar is cut at the cap and prints its total
+    ax_f.grid(axis="x", color=GRID, lw=0.6, zorder=0)
+    ax_f.barh(ys, np.minimum(n_rows, cap), height=0.7, color=BAR_BG, edgecolor="none", zorder=2)
+    for i in np.nonzero(n_rows > cap)[0]:
+        ax_f.text(cap * 0.985, i, f"{n_rows[i]} (bar cut)", va="center", ha="right", fontsize=5.6, color=INK, zorder=5)
+    ax_f.barh(ys, here, height=0.7, color=CRITICAL, edgecolor="none", zorder=3)
+    sel = cell > 0
+    ax_f.scatter(cell[sel], ys[sel], marker="|", s=48, color=INK, linewidths=1.1, zorder=4)
+    for i in np.nonzero(here)[0]:
+        ax_f.text(min(float(n_rows[i]), cap) + 0.012 * cap, i, f"{here[i]}", va="center", ha="left", fontsize=5.6, color=INK)
+    ax_f.set_xlim(0.0, cap * 1.08)
+    for ax in (ax_d, ax_e, ax_f):
+        ax.set_ylim(n - 0.5, -0.5)
+        ax.xaxis.tick_top()
+        ax.xaxis.set_label_position("top")
+        ax.tick_params(axis="x", labelsize=6, colors=INK_2, length=2, pad=1)
+        for i in range(1, n):
+            ax.axhline(i - 0.5, color="#ffffff" if ax is ax_d else GRID, lw=0.35, zorder=1 if ax is ax_f else 5)
+    ax_d.set_xticks(range(len(gaps)))
+    ax_d.set_xticklabels([f"{g:g}" for g in gaps])
+    ax_d.set_xlabel("gap dt (days)", fontsize=6.5, color=INK_2, labelpad=2)
+    ax_e.set_xticks(range(len(gaps) + 1))
+    ax_e.set_xticklabels([f"{g:g}" for g in gaps] + ["span"])
+    ax_e.set_xlabel("gap dt (days); window span", fontsize=6.5, color=INK_2, labelpad=2)
+    ax_f.set_xlabel("study cells at the point (N7 rows)", fontsize=6.5, color=INK_2, labelpad=2)
+    ax_d.set_yticks(ys)
+    ax_d.set_yticklabels([f"theta {p['theta']:g}, lb {p['lookback']}" for p in pts], fontsize=6.0, color=INK)
+    ax_d.tick_params(axis="y", length=0, pad=3)
+    ax_e.set_yticks([])
+    ax_f.set_yticks([])
+    for ax in (ax_d, ax_e, ax_f):
+        for side in ("right", "bottom", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["top"].set_color(HAIRLINE)
+    title_y = top + 0.56
+    fig_text(x_d, title_y, "(d) fastest mode:\nlog10 |exp(z)| per gap", fontsize=7.5)
+    fig_text(x_e, title_y, "(e) modes dead (k/d):\nwithin one gap; across the span", fontsize=7.5)
+    fig_text(x_f, title_y, "(f) N7's DEFECT cells at the point", fontsize=7.5)
+    groups: list[list[int]] = []
+    for i, p in enumerate(pts):
+        if groups and groups[-1][0] == p["d"]:
+            groups[-1][2] = i
+        else:
+            groups.append([p["d"], i, i])
+    for d, i0, i1 in groups:
+        y_mid = top - (i0 + i1 + 1) / 2.0 * row_in
+        fig_text(6.3, y_mid, f"d {d}", fontsize=7.5, fontweight="bold")
+        if i0 > 0:
+            y_line = top - i0 * row_in
+            fig.add_artist(Line2D([6.25 / width, (x_f + w_f) / width], [y_line / height, y_line / height], color=INK_2, lw=0.7, zorder=6))
+    # the color scales and the bar legend
+    cax_fast = axes_at(x_d, 0.62, cw * len(gaps), 0.09)
+    cb_fast = fig.colorbar(ScalarMappable(norm=norm_fast, cmap=cmap_fast), cax=cax_fast, orientation="horizontal", extend="min")
+    cb_fast.set_ticks([0, -5, -10, -15])
+    cb_fast.ax.tick_params(labelsize=5.5, colors=INK_2, length=2)
+    cb_fast.set_label("log10 |exp(z)|, fastest mode;\ndark end: dead (below 2^-53)", fontsize=6, color=INK_2)
+    cax_dead = axes_at(x_e, 0.62, cw * (len(gaps) + 1), 0.09)
+    cb_dead = fig.colorbar(ScalarMappable(norm=norm_dead, cmap=cmap_dead), cax=cax_dead, orientation="horizontal")
+    cb_dead.set_ticks([0.25, 0.5, 0.75, 1.0])
+    cb_dead.ax.tick_params(labelsize=5.5, colors=INK_2, length=2)
+    cb_dead.set_label("fraction of modes dead; white: none;\nlight gray: gap absent at that point", fontsize=6, color=INK_2)
+    fig.legend(handles=[Patch(facecolor=BAR_BG, label=f"cells (N7 rows) at the point (a bar over {cap:g} is cut; its total printed)"), Patch(facecolor=CRITICAL, label="DEFECT at this point (number printed)"), Line2D([], [], ls="none", marker="|", ms=8, markeredgewidth=1.2, color=INK, label="DEFECT as a cell (its worst point)")], loc="lower left", bbox_to_anchor=(x_f / width, 0.08 / height), fontsize=6, frameon=False)
+    return fig
+
+
+def v4_figure(ctx: Ctx, prereg_check: dict[str, Any]) -> dict[str, Any]:
+    t_cpu = time.process_time()
+    comp = v4_compute(ctx)
+    png = ctx.save_png(v4_draw(ctx, comp), "v4_dead_mode_map.png", dpi=V4_DPI)
+    png_bytes = png.stat().st_size
+    rules_present = V4_RULES.is_file()
+    out = ctx.record("V4: the dead-mode map: the eigenvalues of A and each mode's |exp(z)| per gap at the study's operating points (N7's 97 tables), from the pinned model's own eigenvalues, checked against N7 and against exact eigenvalues, beside N7's DEFECT cells")
+    out["prereg"] = prereg_check
+    out.update(
+        {
+            "decision_rules": {"path": rel(V4_RULES), "sha256_written_against": V4_RULES_SHA256, "present": rules_present, "sha256": sha256_file(V4_RULES) if rules_present else None, "durable_copy": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md, section 2, decision rule (8)"},
+            "sources": {"n7": comp["n7"], "cell_grades": comp["cell_grades"]},
+            "definitions": {
+                "z": "lambda * (dt / theta), lambda = numpy.linalg.eig(lmu_matrices(d)[0])[0], the pinned model's own (VariableStepLMUMemory.__init__ and step_matrices); dt and theta in calendar days (N7's time_unit_of_dt_and_theta), so z is dimensionless and the declared time_unit 'steps' does not enter",
+                "dead_within_one_gap": f"Re z < math.log(2.0**-53) = {DEAD_RE_Z!r}: |exp(z)| below the unit roundoff (N7's 'decayed within a step')",
+                "dead_across_window_span": "Re(lambda * (T / theta)) < math.log(2.0**-53), T the median over the distinct (dataset, split) pairs of the point's rows (crossval: trainval; holdout: train and test) of N7's window_elapsed_days.median (descriptive only)",
+                "defect_here": "a row whose worse of N7's stored normwise_grade and per_column_grade at this point is DEFECT",
+                "defect_as_cell": "a row whose N7 cell_grade (the cell's grade over all its points) is DEFECT",
+                "exact_eigenvalues": f"mpmath.eig at {REF_DPS} digits of equation (2) in integers (lmu_ab_from_paper), matched to numpy's by minimum total distance",
+            },
+            "thresholds": {"dead_re_z": DEAD_RE_Z, "dead_decades": -DEAD_RE_Z / math.log(10.0)},
+            "eigenvalues": comp["eig_records"],
+            "operating_points": comp["points"],
+            "headline": comp["headline"],
+            "checks": comp["checks"],
+            "findings": comp["findings"],
+            "figure_text": v4_summary_lines(comp),
+            "png": {"name": png.name, "sha256": sha256_file(png), "bytes": png_bytes, "under_400kb": png_bytes <= PNG_MAX_BYTES},
+            "cpu_seconds": round(time.process_time() - t_cpu, 3),
+        }
+    )
     ctx.save_json("v4_dead_mode_map.json", out)
-    return {"status": "DONE", "png": png.name, "source": rel(source), "source_sha256": out["source_sha256"]}
+    gated = [c for c in comp["checks"] if c["pass"] is not None]
+    return {
+        "status": "DONE",
+        "png": png.name,
+        "json": "v4_dead_mode_map.json",
+        "source": comp["n7"]["path"],
+        "source_sha256": comp["n7"]["sha256"],
+        "checks": {c["id"]: c["pass"] for c in comp["checks"]},
+        "all_gated_checks_pass": all(c["pass"] for c in gated) and png_bytes <= PNG_MAX_BYTES,
+        "findings": comp["findings"],
+        "headline": {"dead_within_one_gap_pairs": comp["headline"]["all"]["n_pairs_with_a_dead_mode"], "pairs": comp["headline"]["all"]["n_pairs"], "points_with_a_mode_dead_across_span": comp["headline"]["all"]["n_points_with_a_mode_dead_across_span"], "numpy_eigenvalue_max_rel_err_by_d": comp["headline"]["numpy_eigenvalue_max_rel_err_by_d"]},
+    }
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -1581,10 +2172,46 @@ def v4_figure(ctx: Ctx) -> dict[str, Any]:
 # --------------------------------------------------------------------------------------------------------------------
 
 
+#: The figures ``figures`` draws (V7 stays PENDING until Phase 2); ``--only`` selects among them.
+FIGURES = ("V1", "V2", "V3", "V4", "V5", "V6")
+
+
+def hash_files(directory: Path) -> dict[str, str]:
+    """sha256 of every file directly in ``directory``."""
+    return {p.name: sha256_file(p) for p in sorted(directory.iterdir()) if p.is_file()}
+
+
+def update_manifest(path: Path, ctx: Ctx, status: dict[str, Any], selected: list[str], oversize: dict[str, int], t0: float, before: dict[str, str]) -> dict[str, Any]:
+    """``figures --only``: replace the selected figures' entries, and the outputs they wrote, in an existing manifest;
+    every other key and value stays as it was (the manifest round-trips byte for byte through ``write_json``). Every
+    other file of the directory is hashed before the run and again before this write, and must be unchanged."""
+    with open(path, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    written = {p.name: {"sha256": sha256_file(p), "bytes": p.stat().st_size} for p in sorted(ctx.outputs)}
+    after = hash_files(path.parent)
+    others = sorted(name for name in set(before) | set(after) if name not in written and name != path.name)
+    changed = [name for name in others if before.get(name) != after.get(name)]
+    run = {"subcommand": "figures --only " + " ".join(selected), "generated_utc": utc_now(), "script": {"path": rel(__file__), "sha256": sha256_file(__file__)}, "usage": usage_record(t0), "other_files_unchanged": {"files": others, "changed": changed, "pass": not changed}}
+    for name in selected:
+        manifest["figures"][name] = {**status[name], "partial_run": run}
+    manifest["outputs"].update(written)
+    over = {name: size for name, size in (manifest.get("png_over_400kb") or {}).items() if name not in written}
+    over.update(oversize)
+    manifest["png_over_400kb"] = over
+    write_json(path, manifest)
+    return manifest
+
+
 def cmd_figures(args: argparse.Namespace) -> int:
     t0 = time.time()
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+    selected = [name for name in FIGURES if args.only is None or name in args.only]
+    path = out_dir / "manifest.json"
+    if args.only is not None and not path.is_file():
+        raise SystemExit(f"--only updates {rel(path)} in place, and it does not exist: run figures without --only first")
+    prereg_check = check_prereg() if "V4" in selected else None  # V4 refuses before any work on a mismatch
+    before = hash_files(out_dir) if args.only is not None else {}
     pinned = load_pinned_env()
     activation = pinned.activate(blas_threads="1")  # before anything imports numpy, the model or the harness
     ctx = Ctx(out_dir, pinned, activation)
@@ -1592,27 +2219,38 @@ def cmd_figures(args: argparse.Namespace) -> int:
 
     logging.getLogger("juniper_recurrence_model.readouts").setLevel(logging.ERROR)  # GCV edge warnings: recorded in the JSON instead
     status: dict[str, Any] = {}
-    ops = operating_points(ctx)
-    status["V2"] = v2_figure(ctx, ops["_chosen"])
-    status["V3"] = v3_figure(ctx, ops)
-    arrays, meta_ds = load_dataset(ctx, CELL_DATASET)
-    cells = {}
-    for key, label, want in CARRIED:
-        stored, task_ids = stored_s1_record(CELL_DATASET, want)
-        if stored is None:
-            raise SystemExit(f"no unique stored S1 record for carried row ({key}) {label} on {CELL_DATASET}")
-        cells[key] = {"label": label, "cfg": stored["cfg"], "stored": stored, "task_ids": task_ids}
-    status["V1"] = v1_figure(ctx, arrays, meta_ds, cells)
-    status["V5"] = v5_figure(ctx, arrays, meta_ds, cells["d"])
-    status["V6"] = v6_figure(ctx, arrays, meta_ds, cells)
-    status["V4"] = v4_figure(ctx)
-    status["V7"] = {"status": "PENDING", "reason": "V7 is drawn from L5's T3.2 fits (Phase 2), which do not exist yet"}
+    if "V2" in selected or "V3" in selected:
+        ops = operating_points(ctx)
+        if "V2" in selected:
+            status["V2"] = v2_figure(ctx, ops["_chosen"])
+        if "V3" in selected:
+            status["V3"] = v3_figure(ctx, ops)
+    if {"V1", "V5", "V6"} & set(selected):
+        arrays, meta_ds = load_dataset(ctx, CELL_DATASET)
+        cells = {}
+        for key, label, want in CARRIED:
+            stored, task_ids = stored_s1_record(CELL_DATASET, want)
+            if stored is None:
+                raise SystemExit(f"no unique stored S1 record for carried row ({key}) {label} on {CELL_DATASET}")
+            cells[key] = {"label": label, "cfg": stored["cfg"], "stored": stored, "task_ids": task_ids}
+        if "V1" in selected:
+            status["V1"] = v1_figure(ctx, arrays, meta_ds, cells)
+        if "V5" in selected:
+            status["V5"] = v5_figure(ctx, arrays, meta_ds, cells["d"])
+        if "V6" in selected:
+            status["V6"] = v6_figure(ctx, arrays, meta_ds, cells)
+    if "V4" in selected:
+        status["V4"] = v4_figure(ctx, prereg_check)
     oversize = {p.name: p.stat().st_size for p in ctx.outputs if p.suffix == ".png" and p.stat().st_size > PNG_MAX_BYTES}
-    manifest = ctx.record("L3 figure manifest: every output's sha256, each figure's status and headline checks")
-    manifest.update({"out_dir": rel(out_dir), "figures": status, "png_over_400kb": oversize, "outputs": {p.name: {"sha256": sha256_file(p), "bytes": p.stat().st_size} for p in sorted(ctx.outputs)}, "usage": usage_record(t0), "decision_rules": "written before any figure was computed; stated in notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md"})
-    path = out_dir / "manifest.json"
-    write_json(path, manifest)
-    print(json.dumps({"manifest": rel(path), "sha256": sha256_file(path), "status": {k: v["status"] for k, v in status.items()}, "png_over_400kb": oversize, "usage": manifest["usage"]}, indent=1))
+    if args.only is None:
+        status["V7"] = {"status": "PENDING", "reason": "V7 is drawn from L5's T3.2 fits (Phase 2), which do not exist yet"}
+        manifest = ctx.record("L3 figure manifest: every output's sha256, each figure's status and headline checks")
+        manifest.update({"out_dir": rel(out_dir), "figures": status, "png_over_400kb": oversize, "outputs": {p.name: {"sha256": sha256_file(p), "bytes": p.stat().st_size} for p in sorted(ctx.outputs)}, "usage": usage_record(t0), "decision_rules": "written before any figure was computed; stated in notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md"})
+        write_json(path, manifest)
+    else:
+        manifest = update_manifest(path, ctx, status, selected, oversize, t0, before)
+    usage = manifest["usage"] if args.only is None else manifest["figures"][selected[0]]["partial_run"]["usage"]
+    print(json.dumps({"manifest": rel(path), "sha256": sha256_file(path), "status": {k: v["status"] for k, v in status.items()}, "png_over_400kb": oversize, "usage": usage}, indent=1))
     return 0 if not oversize else 1
 
 
@@ -1672,6 +2310,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     fig = sub.add_parser("figures", help="compute V1 to V7 under the pins and write PNG + JSON")
     fig.add_argument("--out-dir", default=str(OUT_DEFAULT), help="output directory (default: the committed l3/ evidence directory)")
+    fig.add_argument("--only", nargs="+", choices=FIGURES, default=None, metavar="FIGURE", help="draw only these figures (V1 to V6) and update manifest.json in place; every other output and manifest entry stays as it is (V4 alone: --only V4)")
     idx = sub.add_parser("index", help="re-read the package index for the survey's tools with curl")
     idx.add_argument("--out-dir", default=str(OUT_DEFAULT), help="where survey_index.json goes")
     cmp_parser = sub.add_parser("compare", help="compare two output directories (volatile keys ignored)")

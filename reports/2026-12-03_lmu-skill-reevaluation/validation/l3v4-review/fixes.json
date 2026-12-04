@@ -1,0 +1,62 @@
+[
+ {
+  "id": "L3V4R-1",
+  "file": "tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md",
+  "old": "> **The eigenvalues themselves are inaccurate from d 24; at d 32 the fastest mode's real part is 21% off.**",
+  "new": "> **The eigenvalues themselves are inaccurate at the study's d 24 and d 32 (only the d the study ran were measured); at d 32 the fastest mode's real part is 21% off.**"
+ },
+ {
+  "id": "L3V4R-2",
+  "file": "tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md",
+  "old": "-50.74 against the exact -42.05: the exact fast modes cluster between Re -40 and -42, and numpy spreads them out to\n> -50.7. The model's",
+  "new": "-50.74 against the exact -42.05. The exact spectrum's eight fastest conjugate pairs lie between Re -42.05 and -36.32;\n> in their place, numpy's spectrum has three pairs beyond them (-43.00, -47.94 and -50.74), one at -37.08 and four\n> bunched between -35.27 and -35.21, where the exact spectrum has none. The model's"
+ },
+ {
+  "id": "L3V4R-2",
+  "file": "tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md",
+  "old": "14 of 32 modes fall below 2^-53 over the span with the exact eigenvalues, 8 with numpy's.",
+  "new": "14 of 32 modes fall below 2^-53 over the span with the exact eigenvalues, 8 with numpy's (there the threshold is\n> Re lambda < -36.74: seven exact pairs lie below it, but only four of numpy's, whose four bunched pairs sit just above\n> it)."
+ },
+ {
+  "id": "L3V4R-7",
+  "file": "tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md",
+  "old": "The study's d 24\n> and d 32 cells are already DEFECT by N3 and N4 (L0's J2) and were recomputed by N8,",
+  "new": "Every study cell at\n> d 24 and d 32 is already graded DEFECT (gate G1, `reports/2026-12-03_lmu-skill-reevaluation/l0/cell_grades.json`;\n> N3 and N4 grade the memory DEFECT at those d; L0's J2) and was recomputed by N8,"
+ },
+ {
+  "id": "L3V4R-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md",
+  "old": "Line L3 is not gated by `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`.",
+  "new": "Line L3 is not gated by `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md`, except V4: since 2026-12-04 `figures` checks that file's sha256 (v1.0) whenever it draws V4, a full run included, and refuses on a mismatch before drawing any figure."
+ },
+ {
+  "id": "L3V4R-6",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md",
+  "old": "the point's study cells (N7 rows), with those N7 graded DEFECT at the point and those DEFECT as a cell.",
+  "new": "the point's study cells (N7 rows; at theta 91, look-back 64, six d 8 rows and six d 16 rows each hold two cells, the configured and the data-driven theta 91, none DEFECT), with those N7 graded DEFECT at the point and those DEFECT as a cell."
+ },
+ {
+  "id": "L3V4R-10",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md",
+  "old": "proposed comment for juniper-recurrence#248 in `tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md`)",
+  "new": "proposed as a comment on juniper-recurrence#248, drafted in `tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md`, gitignored: cite the posted comment once it exists)"
+ },
+ {
+  "id": "L3V4R-10",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md",
+  "old": "A second `figures --only V4` run redraws the PNG byte for byte,",
+  "new": "A second `figures --only V4` run redraws the PNG byte for byte (the C8 to C10 reports are gitignored scratch: `tmp/reeval/l3v4/check_C8_rerun.json`, `check_C9_untouched.json`, `check_C10_full_as_written.json` and `check_C10_full_posthoc_drop_plan_sha.json`),"
+ },
+ {
+  "id": "L3V4R-8",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md",
+  "old": "this item is its durable copy.",
+  "new": "this item is its durable copy (the record's section 0 lists what was read before it was written, on which no rule depends: section 6 of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md`, `reports/2026-12-03_lmu-skill-reevaluation/l0/checks_summary.md`, this note's V3 row, the N7 row of `notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md` and N7's code in `util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py`)."
+ },
+ {
+  "id": "L3V4R-3",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md",
+  "old": "the C6 marks (`*`) in (e); and, after the first full run,",
+  "new": "the C6 marks (`*`) in (e); the text panel's C6 line, extended with its list of failures and numpy's fastest-mode error by d, and its \"Dead within one gap\" line, extended with the pair's details and its cells' DEFECT share (with (b)'s label moved); and, after the first full run,"
+ }
+]
