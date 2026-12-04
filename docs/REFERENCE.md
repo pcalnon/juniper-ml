@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.104
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -72,6 +72,7 @@
 - [Shared-Package CI Workflows](#shared-package-ci-workflows)
 - [F-CANOPY-037 Render Census](#f-canopy-037-render-census)
 - [Docs Full Check](#docs-full-check)
+- [Whitespace in a heading](#whitespace-in-a-heading)
 - [Defect Register Close Protocol](#defect-register-close-protocol)
 - [Scheduled Security Scan and Lockfile Update](#scheduled-security-scan-and-lockfile-update)
 - [Equities Symbol Cap](#equities-symbol-cap)
@@ -8508,6 +8509,28 @@ When adding a publishing sibling: register it in `util/release_train/registry.ya
 
 ---
 
+## Whitespace in a heading
+
+`juniper-check-doc-links` treats a line as a heading when `_extract_headings` matches `^(#{1,6})\s+(.+)$` in [`juniper-doc-tools/juniper_doc_tools/check_doc_links.py`](../juniper-doc-tools/juniper_doc_tools/check_doc_links.py). That match runs on the raw line. `_heading_to_anchor` then strips and lowercases the text, applies NFKD, drops every character that is not a Unicode word character, whitespace, or a hyphen, and turns each remaining whitespace character into one hyphen. The marker and the id both use Python's `\s`.
+
+NFKD runs only on the heading text, after the marker has matched. It decomposes U+00A0, a non-breaking space, into a normal space. It leaves a tab as a tab, and it leaves U+1680, the Ogham space mark, as U+1680. U+1680 is still whitespace, so the id step turns it into one hyphen.
+
+| Line | Id |
+|---|---|
+| `#`, then U+00A0, then `Present heading` | `present-heading` |
+| `## Left`, a tab, then `right` | `left-right` |
+| `## Left`, U+1680, then `right` | `left-right` |
+| `## Left`, U+00A0, then `right` | `left-right` |
+| `##`, then U+1680, then `Ogham marker` | `ogham-marker` |
+
+The fragment is compared as written. `#left-right` matches the tab row and the U+1680 row. A fragment that still contains the tab is missing. `#leftright` is missing for the U+1680 row. U+00A0 between the words is the same id as a normal space, because NFKD already folded it.
+
+[`juniper-doc-tools/tests/test_cross_file_anchors.py`](../juniper-doc-tools/tests/test_cross_file_anchors.py) separates words with a normal space (`## Present heading`, `## Section one`). Replacing the id step's `\s` with a literal space still builds those ids. It leaves a tab in the id, and it leaves U+1680 in the id. A class limited to a space and a tab, in that substitution or in the class that keeps whitespace, still builds those ids and the tab id, and it deletes U+1680, so the id is `leftright`. A marker limited to a space and a tab still accepts the tab after the hashes. It misses U+00A0 and U+1680 there, so `#present-heading` and `#ogham-marker` are missing.
+
+The package README states the same whitespace: [Whitespace in a heading](../juniper-doc-tools/README.md#whitespace-in-a-heading).
+
+---
+
 ## Defect Register Close Protocol
 
 Closing a row in [`notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md`](../notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md) is four touches plus a whole-file read, not a table edit. Two ad-hoc scripts re-derive counts; they are **not** interchangeable.
@@ -10066,6 +10089,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.104 | 2026-12-04 | [Whitespace in a heading](#whitespace-in-a-heading): the doc-link checker's marker and heading id both use Python's `\s`. A non-breaking space after the hashes is a heading. A tab or U+1680 between words is one hyphen. NFKD folds a non-breaking space inside the words into a normal space first. A space-and-tab class deletes U+1680, so the id is `leftright`. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10673,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.104
 **Maintainer:** Paul Calnon

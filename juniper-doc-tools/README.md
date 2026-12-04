@@ -62,6 +62,22 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 | Cross-repo links | `../juniper-<repo>/path.md` | per the `--cross-repo {skip,warn,check}` policy |
 | Ecosystem-root links | `../../notes/…` | per `--cross-repo` (unless `--strict-repo-boundary`) |
 
+### Whitespace in a heading
+
+The marker and the id both use Python's `\s`. The marker match runs on the raw line, before NFKD. A non-breaking space after the hashes is a heading: `#`, then U+00A0, then `Present heading`, is `present-heading`. U+1680 in that same place is `ogham-marker`.
+
+NFKD decomposes a non-breaking space inside the words into a normal space. It leaves a tab and U+1680 unchanged, and each of those becomes one hyphen.
+
+| Heading text | Id |
+|---|---|
+| `Left`, a tab, `right` | `left-right` |
+| `Left`, U+1680, `right` | `left-right` |
+| `Left`, U+00A0, `right` | `left-right` |
+
+`#left-right` matches the tab row and the U+1680 row. A fragment that still contains the tab does not. `#leftright` does not match the U+1680 heading.
+
+The error text and the narrower classes are in [Whitespace in a heading](../docs/REFERENCE.md#whitespace-in-a-heading).
+
 External URLs (`http`, `https`, `mailto`) and embedded images are skipped.
 
 ## Status
