@@ -1738,6 +1738,10 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_rebase_guard.py: the pre-rebase hook judges a named branch ($2), including a
+          # refs/heads/ prefix, refuses a rebase it cannot count, and both hooks bypass only for the value 1.
+          # The throwaway repositories are the local-main suite's. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_rebase_guard.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
