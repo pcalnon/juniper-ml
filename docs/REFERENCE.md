@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.103
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -72,6 +72,7 @@
 - [Shared-Package CI Workflows](#shared-package-ci-workflows)
 - [F-CANOPY-037 Render Census](#f-canopy-037-render-census)
 - [Docs Full Check](#docs-full-check)
+- [Destination whitespace](#destination-whitespace)
 - [Defect Register Close Protocol](#defect-register-close-protocol)
 - [Scheduled Security Scan and Lockfile Update](#scheduled-security-scan-and-lockfile-update)
 - [Equities Symbol Cap](#equities-symbol-cap)
@@ -8508,6 +8509,40 @@ When adding a publishing sibling: register it in `util/release_train/registry.ya
 
 ---
 
+## Destination whitespace
+
+`juniper-check-doc-links` reads an inline link as `[text](destination)` (`_LINK_PATTERN` in [`juniper-doc-tools/juniper_doc_tools/check_doc_links.py`](../juniper-doc-tools/juniper_doc_tools/check_doc_links.py)). The pattern is `](` with nothing between the brackets, so `[text] (file.md)` is not a link. `validate_file` then sets `target = match.group(2).strip()` before it splits off a `#` fragment and before `CROSS_REPO_PATTERN` classifies a sibling path. Leading and trailing whitespace is not part of the path or the fragment.
+
+`str.strip()` removes every character for which `str.isspace()` is true. These four are stripped from either end, including several of them together:
+
+| Destination as written | Path the checker uses | Fragment |
+|---|---|---|
+| ` target.md#present-heading ` | `target.md` | `present-heading` |
+| a tab, then `../juniper-data/docs/api.md#endpoints` | `../juniper-data/docs/api.md` | `endpoints` |
+| a non-breaking space (`U+00A0`) around `target.md#present-heading` | `target.md` | `present-heading` |
+| a carriage return around `target.md#present-heading` | `target.md` | `present-heading` |
+| ` #present-heading ` | the same file | `present-heading` |
+
+A missing fragment is still reported. `[bad]( target.md#absent )` prints `heading #absent not found in target.md`. The message shows the stripped destination. With `--cross-repo skip`, the tabbed sibling path increments the skipped count and is not a missing file. In `check` mode with no ecosystem root, that stripped path still matches the cross-repo pattern and then falls through to `link resolves outside repository boundary`.
+
+`[ok]( https://example.com/x )` is an external URL after the strip, and it is skipped. The same is true of `mailto:` and `ftp://`.
+
+These stay in the destination. The checker then judges that text:
+
+| Written between the parentheses | Result |
+|---|---|
+| `target .md#present-heading` | `file not found`. A space in the middle is part of the path. |
+| `<target.md#present-heading>` | `file not found`. Angle brackets stay in the path. |
+| `target.md#present-heading "title"` | the fragment is `present-heading "title"`, which is missing |
+| `   ` | empty, and with no fragment the checker reports nothing |
+| `#Present-heading` with spaces around it | `broken anchor #Present-heading`. The fragment is compared as written. |
+
+[`juniper-doc-tools/tests/test_cross_file_anchors.py`](../juniper-doc-tools/tests/test_cross_file_anchors.py) and `juniper-doc-tools/tests/test_check_doc_links.py` write every destination flush against the parentheses. Removing the strip leaves both suites green: ` target.md` is a missing file, so the absent heading is never reported, and a leading tab makes a sibling path miss `CROSS_REPO_PATTERN`, so it is reported as a broken file link. `juniper-doc-tools/tests/test_link_destination_whitespace.py` pins the spaced cross-file anchor and the tabbed sibling path. Replacing `str.strip()` with `strip(" ")` still fails the tab case, because a tab is whitespace and a space-only strip leaves it.
+
+The package README states the same rule: [Destination whitespace](../juniper-doc-tools/README.md#destination-whitespace).
+
+---
+
 ## Defect Register Close Protocol
 
 Closing a row in [`notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md`](../notes/JUNIPER_2026-08-14_JUNIPER-ECOSYSTEM_DEFECT-REGISTER.md) is four touches plus a whole-file read, not a table edit. Two ad-hoc scripts re-derive counts; they are **not** interchangeable.
@@ -10066,6 +10101,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.103 | 2026-12-04 | [Destination whitespace](#destination-whitespace): the doc-link checker strips leading and trailing whitespace from a link destination before the fragment split and the cross-repo classification. `[ok]( target.md#present-heading )` names that file and that heading. A tab before a sibling path is still a cross-repo link. A space in the middle of the path stays. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10685,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.103
 **Maintainer:** Paul Calnon

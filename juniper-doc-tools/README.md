@@ -64,6 +64,16 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 
 External URLs (`http`, `https`, `mailto`) and embedded images are skipped.
 
+### Destination whitespace
+
+Whitespace between the parentheses and the destination is not part of the path or the fragment. `validate_file` applies `str.strip()` before it splits on `#` and before it classifies a cross-repo link. The characters removed are those for which Python's `str.isspace()` is true. A space, a tab, a carriage return, and a non-breaking space (`U+00A0`) are among them.
+
+`[ok]( target.md#present-heading )` names `target.md` and the fragment `present-heading`. A tab before `../juniper-data/docs/api.md` is still a cross-repo link. With `--cross-repo skip`, that link is counted as skipped and is not reported as a missing file.
+
+A space in the middle of the path stays in the path. Angle brackets stay in the path. A quoted title stays on the fragment, so `target.md#present-heading "title"` is the fragment `present-heading "title"`. The pattern requires `](` with nothing between the brackets, so `[text] (file.md)` is not a link. After the strip, the fragment is compared as written: `#Present-heading` does not match the id `present-heading`.
+
+A destination that is only whitespace becomes empty. With no fragment, the checker reports nothing for it. An external URL with surrounding whitespace is still skipped. The error text names the stripped destination. The bounds are in [Destination whitespace](../docs/REFERENCE.md#destination-whitespace).
+
 ## Status
 
 **Live** on PyPI, published independently of the meta-package on `juniper-doc-tools-v*` tags. Adopted
