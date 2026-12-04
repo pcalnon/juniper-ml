@@ -1,0 +1,297 @@
+  File: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md
+335:<<<<<<< HEAD
+4649:<<<<<<< HEAD
+4872:<<<<<<< HEAD
+8598:<<<<<<< HEAD
+9524:<<<<<<< HEAD
+9534:<<<<<<< HEAD
+10648:<<<<<<< HEAD
+13423:<<<<<<< HEAD
+13459:<<<<<<< HEAD
+13503:<<<<<<< HEAD
+13551:<<<<<<< HEAD
+13593:<<<<<<< HEAD
+13960:<<<<<<< HEAD
+14038:<<<<<<< HEAD
+14226:<<<<<<< HEAD
+14314:<<<<<<< HEAD
+14420:<<<<<<< HEAD
+14434:<<<<<<< HEAD
+14527:<<<<<<< HEAD
+19509:<<<<<<< HEAD
+19522:<<<<<<< HEAD
+19741:<<<<<<< HEAD
+19794:<<<<<<< HEAD
+19878:<<<<<<< HEAD
+  File: prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_INDEX_consolidated-development-paths.md
+26:<<<<<<< HEAD
+  File: prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-03_canopy-consolidated.md
+555:<<<<<<< HEAD
+  File: prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-10_canopy-phase12-round11-next.md
+3:<<<<<<< HEAD
+4:<<<<<<< HEAD
+14:<<<<<<< HEAD
+  File: prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-10_canopy-phase12-round8-next.md
+6:<<<<<<< HEAD
+7:<<<<<<< HEAD
+17:<<<<<<< HEAD
+  File: prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-21_canopy-items-34-20-done-canopy762-763-phase16-owed.md
+4:<<<<<<< HEAD
+  File: prompts/thread-handoff_automated-prompts/HANDOFF_2026-10-25_canopy-phase16-linux-host-checks-recorded-items-35-37-next.md
+5:<<<<<<< HEAD
+80:<<<<<<< HEAD
+106:<<<<<<< HEAD
+128:<<<<<<< HEAD
+162:<<<<<<< HEAD
+877:<<<<<<< HEAD
+900:<<<<<<< HEAD
+976:<<<<<<< HEAD
+993:<<<<<<< HEAD
+1121:<<<<<<< HEAD
+1182:<<<<<<< HEAD
+  File: reports/e2e-canopy-2026-09-02/drafts/phase12_pr_body_draft.md
+1:<<<<<<< HEAD
+2:<<<<<<< HEAD
+10:<<<<<<< HEAD
+  File: reports/e2e-canopy-2026-09-02/pacer-merged-live/README.md
+3:<<<<<<< HEAD
+4:<<<<<<< HEAD
+  File: reports/e2e-canopy-2026-09-02/phase16-port/README.md
+12:<<<<<<< HEAD
+13:<<<<<<< HEAD
+87:<<<<<<< HEAD
+  File: reports/e2e-canopy-2026-09-02/phase16-port/relocation_25c5c887_to_afed03f0.jsonl
+12:<<<<<<< HEAD
+13:<<<<<<< HEAD
+32:<<<<<<< HEAD
+46:<<<<<<< HEAD
+47:<<<<<<< HEAD
+56:<<<<<<< HEAD
+71:<<<<<<< HEAD
+72:<<<<<<< HEAD
+88:<<<<<<< HEAD
+89:<<<<<<< HEAD
+97:<<<<<<< HEAD
+108:<<<<<<< HEAD
+109:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r1_a2_extract.py
+1:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r1_b2_extract.py
+1:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r1_b2_extract_files.py
+1:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r2_b_cx.py
+1:<<<<<<< HEAD
+17:<<<<<<< HEAD
+18:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r2_b_extract.py
+1:<<<<<<< HEAD
+16:<<<<<<< HEAD
+17:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r2_b_mirror.py
+1:<<<<<<< HEAD
+17:<<<<<<< HEAD
+18:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r2_b_release_scan.py
+1:<<<<<<< HEAD
+18:<<<<<<< HEAD
+19:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r3_b_extract_probes.py
+1:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_a_extract.py
+1:<<<<<<< HEAD
+23:<<<<<<< HEAD
+24:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_a_extract_canopy.py
+1:<<<<<<< HEAD
+23:<<<<<<< HEAD
+24:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_a_pair_run.py
+1:<<<<<<< HEAD
+25:<<<<<<< HEAD
+26:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_a_prescreen_all.py
+1:<<<<<<< HEAD
+25:<<<<<<< HEAD
+26:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_a_r3b_copies.py
+1:<<<<<<< HEAD
+20:<<<<<<< HEAD
+21:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_a_rebuild_r2.py
+1:<<<<<<< HEAD
+24:<<<<<<< HEAD
+25:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_a_rebuild_r3.py
+1:<<<<<<< HEAD
+28:<<<<<<< HEAD
+29:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_a_unarchived.py
+1:<<<<<<< HEAD
+22:<<<<<<< HEAD
+23:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_b_extract.py
+1:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_b_extract_census.py
+1:<<<<<<< HEAD
+18:<<<<<<< HEAD
+19:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r4_b_prescreen_lanes.py
+1:<<<<<<< HEAD
+20:<<<<<<< HEAD
+21:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_a_extract_canopy.py
+1:<<<<<<< HEAD
+21:<<<<<<< HEAD
+22:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_a_extract_ml.py
+1:<<<<<<< HEAD
+21:<<<<<<< HEAD
+22:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_a_prescreen_changed.py
+1:<<<<<<< HEAD
+21:<<<<<<< HEAD
+22:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_cadence_stats.py
+2:<<<<<<< HEAD
+20:<<<<<<< HEAD
+21:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_census_props.py
+2:<<<<<<< HEAD
+21:<<<<<<< HEAD
+22:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_census_req.py
+2:<<<<<<< HEAD
+21:<<<<<<< HEAD
+22:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_extract.py
+2:<<<<<<< HEAD
+21:<<<<<<< HEAD
+22:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_extract2.py
+2:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_extract_canopy.py
+2:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_peek_cadence.py
+2:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_peek_census.py
+2:<<<<<<< HEAD
+22:<<<<<<< HEAD
+23:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_prescreen_r4.py
+2:<<<<<<< HEAD
+20:<<<<<<< HEAD
+21:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_replay.py
+2:<<<<<<< HEAD
+21:<<<<<<< HEAD
+22:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r5_b_triage_run.py
+2:<<<<<<< HEAD
+20:<<<<<<< HEAD
+21:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r6_a_cmp_archive.py
+1:<<<<<<< HEAD
+22:<<<<<<< HEAD
+23:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r6_a_lane_file_census.py
+1:<<<<<<< HEAD
+25:<<<<<<< HEAD
+26:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r6_a_prescreen_changed.py
+1:<<<<<<< HEAD
+23:<<<<<<< HEAD
+24:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r6_b_cgrep.py
+2:<<<<<<< HEAD
+28:<<<<<<< HEAD
+29:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r7_a_canopy_blobs.py
+1:<<<<<<< HEAD
+19:<<<<<<< HEAD
+20:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r7_a_cmp_archived.py
+1:<<<<<<< HEAD
+22:<<<<<<< HEAD
+23:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r7_a_cmp_transcripts.py
+1:<<<<<<< HEAD
+23:<<<<<<< HEAD
+24:<<<<<<< HEAD
+  File: util/ad-hoc/2026-10-10_phase12_r7_a_extract.py
+1:<<<<<<< HEAD
+18:<<<<<<< HEAD
+19:<<<<<<< HEAD
+File: util/ad-hoc/2026-10-10_phase12_r7_a_extract_evidence.py
+File: util/ad-hoc/2026-10-10_phase12_r7_a_lane_census.py
+File: util/ad-hoc/2026-10-10_phase12_r7_a_pair_runs.py
+File: util/ad-hoc/2026-10-10_phase12_r7_a_prescreen_changed.py
+File: util/ad-hoc/2026-10-10_phase12_r7_b_canopy_extract.py
+File: util/ad-hoc/2026-10-10_phase12_r7_b_census_probe.py
+File: util/ad-hoc/2026-10-10_phase12_r7_b_extract.py
+File: util/ad-hoc/2026-10-10_phase12_r7_b_f055_probe.py
+File: util/ad-hoc/2026-10-10_phase12_r7_b_mc07_probe.py
+File: util/ad-hoc/2026-10-10_phase12_r8_a_canopy_extract.py
+File: util/ad-hoc/2026-10-10_phase12_r8_a_cmp_reports.py
+File: util/ad-hoc/2026-10-10_phase12_r8_a_dir_census.py
+File: util/ad-hoc/2026-10-10_phase12_r8_a_extract.py
+File: util/ad-hoc/2026-10-10_phase12_r8_a_find_tool_runs.py
+File: util/ad-hoc/2026-10-10_phase12_r8_a_lane_census.py
+File: util/ad-hoc/2026-10-10_phase12_r8_a_pair_r7.py
+File: util/ad-hoc/2026-10-10_phase12_r8_b_canopy_extract.py
+File: util/ad-hoc/2026-10-10_phase12_r8_b_demo_epoch_rate.py
+File: util/ad-hoc/2026-10-10_phase12_r8_b_extract.py
+File: util/ad-hoc/2026-10-10_phase12_r9_a_canopy_extract.py
+File: util/ad-hoc/2026-10-10_phase12_r9_a_cmp_archive.py
+File: util/ad-hoc/2026-10-10_phase12_r9_a_cmp_reports_r8.py
+File: util/ad-hoc/2026-10-10_phase12_r9_a_lane_census.py
+File: util/ad-hoc/2026-10-10_phase12_r9_a_lane_census_v2.py
+File: util/ad-hoc/2026-10-10_phase12_r9_a_prescreen_changed.py
+File: util/ad-hoc/2026-10-10_phase12_r9_b_extract.py
+File: util/ad-hoc/2026-10-10_phase12_r9_b_inj.py
+File: util/ad-hoc/2026-10-10_phase12_r9_b_latency_json.py
+File: util/ad-hoc/2026-10-10_phase12_r9_b_phase9.py
+File: util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py
+File: util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py
+File: util/ad-hoc/2026-10-24_phase16_r1_a_probes_p02_port_source_check.py
+File: util/ad-hoc/2026-10-24_phase16_r1_a_probes_p06_allow_arm.py
+File: util/ad-hoc/2026-10-24_phase16_r1_a_probes_p09_injection_figures.py
+File: util/ad-hoc/2026-10-24_phase16_r1_a_probes_p11_full_cadence.py
+File: util/ad-hoc/2026-10-24_phase16_r1_a_probes_p19_latency_values.py
+File: util/ad-hoc/2026-10-24_phase16_r1_a_probes_p23_sentence_align.py
+File: util/ad-hoc/2026-10-24_phase16_r1_b_probe_landing_census.py
+File: util/ad-hoc/2026-10-24_phase16_r1_b_probe_relocation_tally.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check1_categories.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check1_landing.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check2_headers.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check2_markdown.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check3_census_windows.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check3_figures.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check4_refs.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check5_port_source.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check5_reloc_content.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check6_basic_hooks.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check6_email_context.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check6_home_path.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check6_md_links.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check6_secrets.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_check6_symbol_loss.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_extract_changed.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_run_home_path_checker.py
+File: util/ad-hoc/2026-10-24_phase16_r1_c_run_prescreen.py

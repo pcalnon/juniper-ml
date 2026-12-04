@@ -9,13 +9,9 @@
 {"file": "dashboard_manager.py", "old": [520, 523], "rev": "25c5c887", "context": "efore `:593`; round 1, Lane 12-B2); - `_PACED_POLLS` (`:520-523`) registers both paced polls: the F-027 poller census counts", "path": "src/frontend/dashboard_manager.py", "new": [520, 523], "status": "UNCHANGED"}
 {"file": "dashboard_manager.py", "old": [464, 506], "rev": "25c5c887", "context": ".disabled`. The comment above `_METRICS_STORE_REQUEST` (`:464-506`) records the design and its one disclosed cost.", "path": "src/frontend/dashboard_manager.py", "new": [464, 506], "status": "UNCHANGED"}
 {"file": "test_poll_gating.py", "old": [254, 256], "rev": "25c5c887", "context": "_gating.py`, and \"the apply clamp alone\" survives only in `test_poll_gating.py:254-256`, in the docstring's retraction of it (Lane 12-A1). `test_po", "path": "src/tests/unit/frontend/test_poll_gating.py", "new": [254, 256], "status": "UNCHANGED"}
-<<<<<<< HEAD
-<<<<<<< HEAD
 {"file": "test_poll_gating.py", "old": [228, 230], "rev": "25c5c887", "context": "now asserts that `METRICS_STORE_STRAND_TIMEOUT_MS` is gone (`:228-230`). The watchdog's comment is replaced by a note that it is", "path": "src/tests/unit/frontend/test_poll_gating.py", "new": [228, 230], "status": "UNCHANGED"}
 {"file": "dashboard_manager.py", "old": [2645, 2645], "rev": "25c5c887", "context": "watchdog's comment is replaced by a note that it is gone (`dashboard_manager.py:2645`). The CHANGELOG's `[Unreleased]` `### Fixed` entry carrie", "path": "src/frontend/dashboard_manager.py", "new": [2647, 2647], "status": "MOVED"}
 {"file": "CHANGELOG.md", "old": [244, 252], "rev": "25c5c887", "context": "rries the correction to the `[0.8.0]` watchdog description (`CHANGELOG.md:244-252`).", "path": "CHANGELOG.md", "new": [333, 341], "status": "MOVED"}
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 {"file": null, "old": [8053, 8053], "rev": "25c5c887", "status": "PORT", "context": "he demo legs (08:32–08:39) and the parent's F-058 census on `:8053` (08:39–09:04), under a higher load, 4.53 before and 6.61 af"}
 {"file": null, "old": [8052, 8052], "rev": "25c5c887", "status": "PORT", "context": "ch served exactly its HEAD, read back off `/v1/health`: - `:8052` the merge and `:8053` the parent, each reading the trio's c"}
 {"file": null, "old": [8053, 8053], "rev": "25c5c887", "status": "PORT", "context": "HEAD, read back off `/v1/health`: - `:8052` the merge and `:8053` the parent, each reading the trio's cascor `:8202` and data"}
@@ -29,11 +25,6 @@
 {"file": null, "old": [8052, 8052], "rev": "25c5c887", "status": "PORT", "context": "- **F-CANOPY-058's census v2, twice, on `:8052`**, unchanged through `2026-10-08_f058_census_v2_on_pacer_le"}
 {"file": null, "old": [8053, 8053], "rev": "25c5c887", "status": "PORT", "context": "minutes into run 1; Lane 12-B1); and once on the parent's `:8053`, through the census itself, in round 1 of this phase's re"}
 {"file": null, "old": [8058, 8058], "rev": "25c5c887", "status": "PORT", "context": "the latency drive loaded its page and started training on `:8058`, so the 34–37 s top of the range is partly that concurren"}
-<<<<<<< HEAD
-=======
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 {"file": "dash_renderer.dev.js", "old": [925, 937], "rev": ":966", "context": ".0 releases a `running=` guard only from `completeJob()` (`dash_renderer.dev.js:925-937`, called at `:966`, `:970`, `:979` and `:983`), which a reje", "status": "SKIPPED"}
 {"file": "dash_renderer.dev.js", "old": [966, 966], "rev": "25c5c887", "context": "completeJob()` (`dash_renderer.dev.js:925-937`, called at `:966`, `:970`, `:979` and `:983`), which a rejected `fetch` never", "status": "SKIPPED"}
 {"file": "dash_renderer.dev.js", "old": [970, 970], "rev": "25c5c887", "context": "Job()` (`dash_renderer.dev.js:925-937`, called at `:966`, `:970`, `:979` and `:983`), which a rejected `fetch` never reach", "status": "SKIPPED"}
@@ -43,21 +34,12 @@
 {"file": "dash_renderer.dev.js", "old": [1363, 1449], "rev": "25c5c887", "context": "reaches (`handleError`, `:987-998`; the outer error path, `:1363-1449`, dispatches no release). `:1038` and `:1113` are the webs", "status": "SKIPPED"}
 {"file": "dash_renderer.dev.js", "old": [1038, 1038], "rev": "25c5c887", "context": "the outer error path, `:1363-1449`, dispatches no release). `:1038` and `:1113` are the websocket transport's releases, which", "status": "SKIPPED"}
 {"file": "dash_renderer.dev.js", "old": [1113, 1113], "rev": "25c5c887", "context": "ror path, `:1363-1449`, dispatches no release). `:1038` and `:1113` are the websocket transport's releases, which canopy neve", "status": "SKIPPED"}
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 {"file": null, "old": [8053, 8053], "rev": "25c5c887", "status": "PORT", "context": "eg its bar applied nothing anyway (F-CANOPY-055's census on `:8053`; round 4, Lane 12-R4A); on a page where the parent's bar"}
 {"file": null, "old": [474, 474], "rev": "4f69524b", "status": "NOFILE", "context": "writes the never-tab-gated lane `clamped` on any change (`:474`, `:2491` at `4f69524b`), and a display-mode change re-reque"}
 {"file": null, "old": [2491, 2491], "rev": "4f69524b", "status": "NOFILE", "context": "the never-tab-gated lane `clamped` on any change (`:474`, `:2491` at `4f69524b`), and a display-mode change re-requests throu"}
 {"file": null, "old": [4762, 4762], "rev": "25c5c887", "status": "NOFILE", "context": "ode change re-requests through the feeder's second Input (`:4762`). On the merge these do not help, since the pacer answers `"}
 {"file": null, "old": [588, 588], "rev": "25c5c887", "status": "NOFILE", "context": "younger than the bound, before it considers a mode change (`:588` at `25c5c887`), so only the bound or a reload recovers it"}
 {"file": null, "old": [2893, 2900], "rev": "25c5c887", "status": "NOFILE", "context": "-selection of the live model, rebuilds the tab container (`:2893-2900`); a same-backend selection is accepted even during training"}
-<<<<<<< HEAD
-=======
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 {"file": "main.py", "old": [4180, 4183], "rev": "25c5c887", "context": "same-backend selection is accepted even during training (`main.py:4180-4183`), a change of backend is refused then (`:4185-4190`), and a", "status": "UNCHANGED", "new": [4180, 4183]}
 {"file": "main.py", "old": [4185, 4190], "rev": "25c5c887", "context": "(`main.py:4180-4183`), a change of backend is refused then (`:4185-4190`), and a failed selection changes nothing (`dashboard_mana", "status": "UNCHANGED", "new": [4185, 4190]}
 {"file": "dashboard_manager.py", "old": [3638, 3644], "rev": "25c5c887", "context": "n (`:4185-4190`), and a failed selection changes nothing (`dashboard_manager.py:3638-3644`). The rebuild re-requests the feeder (`:494-498`) and its p", "path": "src/frontend/dashboard_manager.py", "new": [3640, 3646], "status": "MOVED"}
@@ -68,14 +50,7 @@
 {"file": "dashboard_manager.py", "old": [4943, 4952], "rev": "25c5c887", "context": "refills the view with only the points after the selection (`:4943-4952`), on either commit and whatever the pacer's state (F-CANO", "path": "src/frontend/dashboard_manager.py", "new": [4945, 4954], "status": "MOVED"}
 {"file": "dashboard_manager.py", "old": [575, 575], "rev": "25c5c887", "context": "o request unacknowledged, the rebuilt pacer asks at once (`:575`, `:588-595`), and, without a live stream, the view refill", "path": "src/frontend/dashboard_manager.py", "new": [575, 575], "status": "UNCHANGED"}
 {"file": "dashboard_manager.py", "old": [588, 595], "rev": "25c5c887", "context": "est unacknowledged, the rebuilt pacer asks at once (`:575`, `:588-595`), and, without a live stream, the view refills within a r", "path": "src/frontend/dashboard_manager.py", "new": [588, 595], "status": "UNCHANGED"}
-<<<<<<< HEAD
-<<<<<<< HEAD
 {"file": null, "old": [8053, 8053], "rev": "25c5c887", "status": "PORT", "context": "parent's bar applied nothing (F-CANOPY-055's census on `:8053`, 0 of 118; round 3, Lane 12-R3B)."}
-=======
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
-=======
-{"file": null, "old": [8053, 8053], "rev": "25c5c887", "status": "PORT", "context": "parent's bar applied nothing (F-CANOPY-055's census on `:8053`, 0 of 118; round 3, Lane 12-R3B)."}
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 {"file": "dashboard_manager.py", "old": [587, 587], "rev": "25c5c887", "context": "from the source, not driven:** the bound is at most 120 s (`dashboard_manager.py:587` at `25c5c887`), so a failure can hold a lane that long; o", "path": "src/frontend/dashboard_manager.py", "new": [587, 587], "status": "UNCHANGED"}
 {"file": "dashboard_manager.py", "old": [588, 588], "rev": "25c5c887", "context": "ver sooner: a display-mode change waits behind the bound (`:588`); a tab switch or an Apply's end only re-enables an Interva", "path": "src/frontend/dashboard_manager.py", "new": [588, 588], "status": "UNCHANGED"}
 {"file": "dash_renderer.dev.js", "old": [3113, 3136], "rev": "25c5c887", "context": "eeder's initial call while the pacer answers `no_update` (`dash_renderer.dev.js:3113-3136`), and, on a page without a live metrics stream, leaves the", "status": "SKIPPED"}
@@ -85,36 +60,19 @@
 {"file": "dashboard_manager.py", "old": [7713, 7721], "rev": "25c5c887", "context": "t, which the code colours by latency, not by run state (`dashboard_manager.py:7713-7721`), and which read 4–8 ms, green, on the measured legs, so no", "path": "src/frontend/dashboard_manager.py", "new": [7720, 7728], "status": "MOVED"}
 {"file": "dashboard_manager.py", "old": [588, 588], "rev": "25c5c887", "context": "hold, a display-mode change, which waits behind the bound (`:588`), or a model selection, which leaves the lane to wait i", "path": "src/frontend/dashboard_manager.py", "new": [588, 588], "status": "UNCHANGED"}
 {"file": "dashboard_manager.py", "old": [504, 506], "rev": "25c5c887", "context": "ound 7, Lane 12-R7B). That canopy#731 discloses the cost (`:504-506`, and its unshipped `[Unreleased]` CHANGELOG entry) settles", "path": "src/frontend/dashboard_manager.py", "new": [504, 506], "status": "UNCHANGED"}
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 {"file": null, "old": [171, 172], "rev": "25c5c887", "status": "NOFILE", "context": "`, unchanged by canopy#731, and the same text in 0.8.1 at `:171-172` and `:276`): under \"Update Intervals\", \"**Fast Updates** (1"}
 {"file": null, "old": [276, 276], "rev": "25c5c887", "status": "NOFILE", "context": "canopy#731, and the same text in 0.8.1 at `:171-172` and `:276`): under \"Update Intervals\", \"**Fast Updates** (1 second): S"}
 {"file": null, "old": [175, 175], "rev": "25c5c887", "status": "NOFILE", "context": "dates** (1 second): Status indicators, training metrics\" (`:175`) and \"**Slow Updates** (5 seconds): Network topology, decis"}
 {"file": null, "old": [176, 176], "rev": "25c5c887", "status": "NOFILE", "context": "seconds): Network topology, decision boundaries, dataset\" (`:176`); under the Training Metrics tab, \"**Real-time Updates**"}
 {"file": null, "old": [321, 321], "rev": "25c5c887", "status": "NOFILE", "context": "ated every second (REST + WebSocket-assisted buffering)\" (`:321`). The manual and the demo quick start also claim \"<100ms la"}
-<<<<<<< HEAD
-=======
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 {"file": "docs/USER_MANUAL.md", "old": [39, 39], "rev": "25c5c887", "context": "start also claim \"<100ms latency\" for WebSocket updates (`docs/USER_MANUAL.md:39`, `:1445`; `docs/demo/DEMO_MODE_QUICK_START.md:59`). The man", "path": "docs/USER_MANUAL.md", "new": [39, 39], "status": "UNCHANGED"}
 {"file": "docs/USER_MANUAL.md", "old": [1445, 1445], "rev": "25c5c887", "context": "latency\" for WebSocket updates (`docs/USER_MANUAL.md:39`, `:1445`; `docs/demo/DEMO_MODE_QUICK_START.md:59`). The manual also", "path": "docs/USER_MANUAL.md", "new": [1449, 1449], "status": "MOVED"}
 {"file": "docs/demo/DEMO_MODE_QUICK_START.md", "old": [59, 59], "rev": "25c5c887", "context": "for WebSocket updates (`docs/USER_MANUAL.md:39`, `:1445`; `docs/demo/DEMO_MODE_QUICK_START.md:59`). The manual also gives the System Status dot run-state c", "status": "UNCHANGED", "new": [59, 59]}
 {"file": "docs/demo/DEMO_MODE_QUICK_START.md", "old": [157, 162], "rev": "25c5c887", "context": "dot run-state colours, Active, Training, Standby and Error (`:157-162`), where the code colours it by latency, green under 100 m", "status": "UNCHANGED", "new": [157, 162]}
 {"file": "dashboard_manager.py", "old": [7713, 7721], "rev": "25c5c887", "context": "nge under 500 ms, and red above that or on a failed poll (`dashboard_manager.py:7713-7721`, `:7431`), and no code draws Standby (round 10, Lane 12-R10", "path": "src/frontend/dashboard_manager.py", "new": [7720, 7728], "status": "MOVED"}
 {"file": "dashboard_manager.py", "old": [7431, 7431], "rev": "25c5c887", "context": "at or on a failed poll (`dashboard_manager.py:7713-7721`, `:7431`), and no code draws Standby (round 10, Lane 12-R10B).", "path": "src/frontend/dashboard_manager.py", "new": [7438, 7438], "status": "MOVED"}
-<<<<<<< HEAD
-<<<<<<< HEAD
 {"file": null, "old": [168, 168], "rev": "25c5c887", "status": "NOFILE", "context": "dge, which the manual counts among the status indicators (`:168`), is clientside, the contract's \"immediate\" class (Lane 12-"}
 {"file": null, "old": [321, 321], "rev": "25c5c887", "status": "NOFILE", "context": "istory refetches). During training the window view, the one `:321` describes, is fed by the stream, drained on the 1 s fas"}
-=======
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
-=======
-{"file": null, "old": [168, 168], "rev": "25c5c887", "status": "NOFILE", "context": "dge, which the manual counts among the status indicators (`:168`), is clientside, the contract's \"immediate\" class (Lane 12-"}
-{"file": null, "old": [321, 321], "rev": "25c5c887", "status": "NOFILE", "context": "istory refetches). During training the window view, the one `:321` describes, is fed by the stream, drained on the 1 s fas"}
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 {"file": "dashboard_manager.py", "old": [4597, 4610], "rev": "25c5c887", "context": "cribes, is fed by the stream, drained on the 1 s fast tick (`dashboard_manager.py:4597-4610`, `:4943-4952`), with the REST fetch skipped while the s", "path": "src/frontend/dashboard_manager.py", "new": [4599, 4612], "status": "MOVED"}
 {"file": "dashboard_manager.py", "old": [4943, 4952], "rev": "25c5c887", "context": "on the 1 s fast tick (`dashboard_manager.py:4597-4610`, `:4943-4952`), with the REST fetch skipped while the stream is live (`:8", "path": "src/frontend/dashboard_manager.py", "new": [4945, 4954], "status": "MOVED"}
 {"file": "dashboard_manager.py", "old": [8107, 8108], "rev": "25c5c887", "context": "52`), with the REST fetch skipped while the stream is live (`:8107-8108`), and its charts are extended clientside from the same", "path": "src/frontend/dashboard_manager.py", "new": [8114, 8115], "status": "MOVED"}
@@ -162,9 +120,37 @@
 {"file": "dashboard_manager.py", "old": [3748, 3750], "rev": "25c5c887", "context": "at `v0.8.1`), as 0.7.0's and 0.8.0's do (`:3527-3529` and `:3748-3750` at their tags; round 2, Lane 12-R2B), so on a page that slo", "path": "src/frontend/dashboard_manager.py", "new": [3750, 3752], "status": "MOVED"}
 {"file": "dashboard_manager.py", "old": [2550, 2550], "rev": "4f69524b", "context": "ricsStoreDisabledSince` inside its own clientside function (`dashboard_manager.py:2550` at `4f69524b`), before the dispatch the shim wraps, so", "status": "SKIPPED"}
 {"file": "dashboard_manager.py", "old": [446, 446], "rev": "25c5c887", "context": "- **Item 11** stands: `dashboard_manager.py:446` at `25c5c887` still says \"the lowest-priority callbacks\".", "path": "src/frontend/dashboard_manager.py", "new": [446, 446], "status": "UNCHANGED"}
-{"file": "main.py", "old": [4180, 4183], "rev": "25c5c887", "context": "page (a same-backend selection is accepted during training, `main.py:4180-4183`), which by the source evicts any request in flight and,", "status": "UNCHANGED", "new": [4180, 4183]}
-{"file": "dashboard_manager.py", "old": [494, 498], "rev": "25c5c887", "context": "ANGELOG entry say that path costs at most one response (`dashboard_manager.py:494-498`, `:4895-4898`; `CHANGELOG.md:225-227`; F-CANOPY-058's S", "path": "src/frontend/dashboard_manager.py", "new": [494, 498], "status": "UNCHANGED"}
-{"file": "dashboard_manager.py", "old": [4895, 4898], "rev": "25c5c887", "context": "costs at most one response (`dashboard_manager.py:494-498`, `:4895-4898`; `CHANGELOG.md:225-227`; F-CANOPY-058's Status; round 3", "path": "src/frontend/dashboard_manager.py", "new": [4897, 4900], "status": "MOVED"}
+{"file": "main.py", "old": [4180, 4183], "rev": "25c5c887", "context": "page (a same-backend select# Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
+# ---------------------------------------------------------------------------
+# ARCHIVED VERBATIM, 2026-10-10: a probe from round 5 of the canopy E2E ledger's Phase 12 validation.
+# Source: a tmpfs scratch directory, lane12R5A.a1GyI5/bin/extract_ml.py
+# Written by Lane 12-R5A (measurement re-creation, on round 4's corrections), a review lane (a subagent), not by the orchestrator.
+# Project: juniper-ml / Sub-Project: ad-hoc tooling / Author: Paul Calnon
+# Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (owner policy 2026-08-25)
+# Related: notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md, Phase 12;
+#   reports/e2e-canopy-2026-09-02/consensus/2026-10-10_validator_reports_phase12_round5.md
+# Everything below this block is the lane's file, unmodified.
+# ---------------------------------------------------------------------------
+"""Extract juniper-ml blobs from the session worktree (read-only `git show rev:path`) into a scratch directory."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+S = Path(__file__).resolve().parent.parent
+env = dict(os.environ)
+env["TMPDIR"] = str(S)
+rev, outdir = sys.argv[1], Path(sys.argv[2])
+outdir.mkdir(parents=True, exist_ok=True)
+for p in sys.argv[3:]:
+    r = subprocess.run(["git", "-C", WT, "show", f"{rev}:{p}"], capture_output=True, env=env)
+    if r.returncode:
+        print("MISSING", p, r.stderr.decode().strip())
+        continue
+    (outdir / Path(p).name).write_bytes(r.stdout)
+    print("ok", rev, p, len(r.stdout))
+response (`dashboard_manager.py:494-498`, `:4895-4898`; `CHANGELOG.md:225-227`; F-CANOPY-058's Status; round 3", "path": "src/frontend/dashboard_manager.py", "new": [4897, 4900], "status": "MOVED"}
 {"file": "CHANGELOG.md", "old": [225, 227], "rev": "25c5c887", "context": "response (`dashboard_manager.py:494-498`, `:4895-4898`; `CHANGELOG.md:225-227`; F-CANOPY-058's Status; round 3, Lane 12-R3A; rounds 4 and", "path": "CHANGELOG.md", "new": [314, 316], "status": "MOVED"}
 {"file": "metrics_panel.py", "old": [1003, 1143], "rev": "25c5c887", "context": "store and on the charts the stream extends clientside (`metrics_panel.py:1003-1143`), and the manual's 5 s Slow Updates (F-CANOPY-070; rounds 5", "status": "UNCHANGED", "new": [1003, 1143]}
 {"file": "docs/USER_MANUAL.md", "old": [39, 39], "rev": "25c5c887", "context": "tore updated every second\" and \"<100ms latency\" claims (`docs/USER_MANUAL.md:39`, `:173-176`, `:321`, `:1445` at `25c5c887`, the manual unch", "path": "docs/USER_MANUAL.md", "new": [39, 39], "status": "UNCHANGED"}

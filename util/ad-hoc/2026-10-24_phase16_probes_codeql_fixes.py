@@ -55,6 +55,7 @@ each fixes and the forms each refuses.
     python3 util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --round r1 [--check]
     python3 util/ad-hoc/2026-10-24_phase16_probes_codeql_fixes.py --self-test
 """
+
 import argparse
 import re
 import subprocess
@@ -115,22 +116,21 @@ def fix_open_line(line, used):
         start = m.start()
         lp = m.end() - 1
         rp = close_paren(line, lp)
-        args = line[lp + 1:rp]
-        after = line[rp + 1:]
+        args = line[lp + 1 : rp]
+        after = line[rp + 1 :]
         before = line[:start]
         if after.startswith(".read()"):
             used.add("_p16_read")
-            line = before + f"_p16_read({args})" + after[len(".read()"):]
+            line = before + f"_p16_read({args})" + after[len(".read()") :]
         elif after.startswith(".write("):
             wl = rp + 1 + len(".write")
             wr = close_paren(line, wl)
-            data = line[wl + 1:wr]
+            data = line[wl + 1 : wr]
             used.add("_p16_write")
-            line = before + f"_p16_write({data}, {args})" + line[wr + 1:]
+            line = before + f"_p16_write({data}, {args})" + line[wr + 1 :]
         elif before.endswith("json.load(") and after.startswith(")"):
             used.add("_p16_read")
             line = before[: -len("json.load(")] + f"json.loads(_p16_read({args}))" + after[1:]
-<<<<<<< HEAD
         elif (before.rstrip().endswith(" in") or before.endswith("enumerate(")) and not after.lstrip().startswith((".", "[")):
             used.add("_p16_lines")
             line = before + f"_p16_lines({args})" + after
@@ -147,21 +147,12 @@ def comment_lone_pass(lines, i):
     else:
         raise ValueError(f"line {i + 1}: no lone pass after the except to comment")
     lines[j] = lines[j].rstrip() + "  # deliberately ignored"
-=======
-        else:
-            used.add("_p16_lines")
-            line = before + f"_p16_lines({args})" + after
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 
 def fix_file(path, alerts):
     text = path.read_text(encoding="utf-8")
     lines = text.split("\n")
-<<<<<<< HEAD
     used, notes, dropped, renamed = set(), [], [], []
-=======
-    used, notes = set(), []
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
     for name in HELPERS:
         if re.search(rf"^def {name}\(", text, re.M):
             raise ValueError(f"already defines {name}")
@@ -181,20 +172,14 @@ def fix_file(path, alerts):
             names = [x.strip() for x in m.group(2).split(",")]
             if mod not in names:
                 raise ValueError(f"line {n}: {mod} not on the line")
-<<<<<<< HEAD
             original = lines[i].strip()
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
             names.remove(mod)
             if names:
                 lines[i] = f"{m.group(1)}import {', '.join(names)}"
             else:
                 lines[i] = None
             notes.append("import")
-<<<<<<< HEAD
             dropped.append(f"{mod} (from `{original}`)")
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
         elif rule == "unused-global":
             name = re.search(r"module-level (\w+) never read", msg).group(1)
             new = re.sub(rf"^(\s*){name}(\s*=)", rf"\1_{name}\2", lines[i], count=1)
@@ -202,7 +187,6 @@ def fix_file(path, alerts):
                 raise ValueError(f"line {n}: binding of {name} not found")
             lines[i] = new
             notes.append("global")
-<<<<<<< HEAD
             renamed.append(name)
         elif rule == "unused-local":
             name = re.match(r"(\w+) bound in", msg).group(1)
@@ -218,8 +202,6 @@ def fix_file(path, alerts):
         elif rule == "empty-except":
             comment_lone_pass(lines, i)
             notes.append("except")
-=======
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
         else:
             raise ValueError(f"line {n}: rule {rule} not handled")
     lines = [ln for ln in lines if ln is not None]
@@ -230,11 +212,10 @@ def fix_file(path, alerts):
         block = ["", "", f"# Helpers added by util/ad-hoc/{Path(__file__).name}: each opens its file in a with block."]
         for name in sorted(used):
             block += HELPERS[name].rstrip("\n").split("\n") + [""]
-        lines[last + 1:last + 1] = block
+        lines[last + 1 : last + 1] = block
     # Amend the archive header (its first comment block) with one line.
     for j, ln in enumerate(lines[:8]):
         if ln.startswith("# Paths and ports inside are the lane's own."):
-<<<<<<< HEAD
             parts = [f"{notes.count('open')} open() closed"]
             if "except" in notes:
                 parts.append(f"{notes.count('except')} empty except commented")
@@ -243,15 +224,10 @@ def fix_file(path, alerts):
             if renamed:
                 parts.append("renamed: " + ", ".join(f"{n} -> _{n}" for n in sorted(renamed)))
             lines.insert(j + 1, f"# CodeQL fixes by util/ad-hoc/{Path(__file__).name}: " + "; ".join(parts) + ".")
-=======
-            counts = {k: notes.count(k) for k in ("open", "import", "global")}
-            lines.insert(j + 1, f"# CodeQL fixes by util/ad-hoc/{Path(__file__).name}: {counts['open']} open() closed, {counts['import']} unused import(s), {counts['global']} unread global(s) renamed.")
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
             break
     return "\n".join(lines)
 
 
-<<<<<<< HEAD
 def self_test():
     """Known answers for fix_open_line: the forms it fixes, and the forms it must refuse."""
     fixed = [
@@ -334,14 +310,6 @@ def main():
     # Any date prefix from 2026-10 to 2026-12: round 1's probes, and round 2's, were archived as 2026-10-24_, later
     # rounds' on their own day, round 20's as 2026-10-30_, which the earlier 2026-10-2[0-9]_ pattern missed.
     files = sorted(HERE.glob(f"2026-1[0-2]-[0-3][0-9]_phase16_{args.round}_*.py"))
-=======
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--round", required=True, help="r1, r2, ...")
-    ap.add_argument("--check", action="store_true")
-    args = ap.parse_args()
-    files = sorted(HERE.glob(f"2026-10-24_phase16_{args.round}_*.py"))
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
     alerts = prescreen(files)
     by_file = {}
     for a in alerts:

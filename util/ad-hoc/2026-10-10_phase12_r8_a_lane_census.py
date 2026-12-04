@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-<<<<<<< HEAD
 # Rewritten 2026-10-24 for gate G5 (decision D12) by util/ad-hoc/2026-10-24_phase16_home_path_literal_rewrite.py: its home-directory path constants derive from Path.home(); --reverse restores the archived text.
-=======
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
 # ---------------------------------------------------------------------------
 # ARCHIVED VERBATIM, 2026-10-10: a probe from round 8 of the canopy E2E ledger's Phase 12 validation.
 # Source: a tmpfs scratch directory, lane12R8A.KEhEbh/bin/lane_census.py
@@ -29,26 +26,11 @@ import hashlib
 import os
 import subprocess
 import sys
-<<<<<<< HEAD
-<<<<<<< HEAD
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 BASE = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
 ML = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 CAN = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
-=======
-
-BASE = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
-ML = "/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
-CAN = "/home/pcalnon/Development/python/Juniper/juniper-canopy"
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
-=======
-from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
-
-BASE = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad"
-ML = str(Path.home() / "Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke")
-CAN = str(Path.home() / "Development/python/Juniper/juniper-canopy")
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 ARCH = {
     "lane12R7A.5JjGiQ": ["bin/canopy_blobs.py", "bin/cmp_archived.py", "bin/cmp_transcripts.py", "bin/extract.py", "bin/extract_evidence.py", "bin/headers.py", "bin/lane_census.py", "bin/lines.py", "bin/own_counts.py", "bin/pair_runs.py", "bin/prescreen_changed.py", "bin/report_lengths.py"],
     "lane12R7B.YMiD9P": ["canopy_extract.py", "census_probe.py", "extract.py", "f055_probe.py", "f055_values.py", "inj_probe.py", "mc07_probe.py", "mentions.py", "replay.py", "show.py"],

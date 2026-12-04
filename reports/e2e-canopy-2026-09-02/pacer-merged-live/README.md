@@ -1,23 +1,11 @@
 # Live checks of canopy#731 on its merge (F-CANOPY-055, -058, -068) — 2026-10-10
 
-<<<<<<< HEAD
-<<<<<<< HEAD
 > **2026-10-23:** this README was written for the Linux host's local Phase 12, which never landed. On `main` these
 > files are the evidence of Phase 16 of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`, and the
 > numbering moved: "the ledger's Phase 12" below is that ledger's Phase 16, its F-CANOPY-069 to -072 are F-CANOPY-070
 > to -073 there (that ledger's F-CANOPY-069 is a different finding). Phase 16's "The local names, mapped" has the
 > table.
 
-=======
->>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
-=======
-> **2026-10-23:** this README was written for the Linux host's local Phase 12, which never landed. On `main` these
-> files are the evidence of Phase 16 of `notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`, and the
-> numbering moved: "the ledger's Phase 12" below is that ledger's Phase 16, its F-CANOPY-069 to -072 are F-CANOPY-070
-> to -073 there (that ledger's F-CANOPY-069 is a different finding), and its items 27, 28 and 29 are done (canopy
-> 0.9.0), item 35 and item 36. Phase 16's "The local names, mapped" has the table.
-
->>>>>>> 432ac21a5 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 canopy#731 merged on 2026-10-09 as `25c5c887`. The live checks before the merge (`../pacer-live/`) served the
 branch, never the merge: two runs on an uncommitted tree recorded by no hash, one on commit 2's tree and one on
 `2689a207`. These run on the merge itself, and on its first parent `4f69524b` as the control, so each A/B pair
@@ -30,12 +18,12 @@ differs by canopy#731 alone. The F-058 census on `:8052` had no parent run besid
 Each leg is `util/ad-hoc/2026-09-04_canopy_verify_instance.bash`, launched from a clean, detached canopy worktree,
 so the commit it stamps and serves on `/v1/health` is the worktree's HEAD with no uncommitted change.
 
-| port | serves | worktree | backends | used for |
-|---|---|---|---|---|
-| `:8052` | `25c5c887` (the merge) | `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887` | the trio's cascor `:8202` and data `:8101`, read only | the F-058 census twice, the F-055 census, failure injection, full-mode cadence |
-| `:8053` | `4f69524b` (its parent) | `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b` | the same | the controls of each; the F-058 census's only in round 1 of the ledger's review |
-| `:8058` | `25c5c887` | the merge's worktree | demo mode; both service URLs pointed at nothing (`:9`) | the allow-arm drive |
-| `:8059` | `4f69524b` | the parent's worktree | the same | its control |
+| port    | serves                  | worktree                                                            | backends                                               | used for                                                                        |
+|---------|-------------------------|---------------------------------------------------------------------|--------------------------------------------------------|---------------------------------------------------------------------------------|
+| `:8052` | `25c5c887` (the merge)  | `juniper-canopy--verify--pacer-731-merged--20261010-0600--25c5c887` | the trio's cascor `:8202` and data `:8101`, read only  | the F-058 census twice, the F-055 census, failure injection, full-mode cadence  |
+| `:8053` | `4f69524b` (its parent) | `juniper-canopy--control--pre-731-main--20261010-0600--4f69524b`    | the same                                               | the controls of each; the F-058 census's only in round 1 of the ledger's review |
+| `:8058` | `25c5c887`              | the merge's worktree                                                | demo mode; both service URLs pointed at nothing (`:9`) | the allow-arm drive                                                             |
+| `:8059` | `4f69524b`              | the parent's worktree                                               | the same                                               | its control                                                                     |
 
 - **What each leg serves, by its wiring.** Each leg's `_dash-dependencies` was captured from the leg itself
   (`2026-10-10_leg*_dash_dependencies_*.json`). `util/ad-hoc/2026-10-08_compare_canopy_wiring.py` finds `:8052`'s
@@ -145,11 +133,11 @@ tail of its `*.log.txt`.
 Read with `util/ad-hoc/2026-10-10_pacer_census_totals.py` (the census's own fold) and the release trace,
 `util/ad-hoc/2026-10-05_f058_census_v2_release_trace.py`.
 
-| run | file | served (`/v1/health`) | scored windows: evicted / resolved | whole transcript: answered / evicted / open at close | median cycle by window | in flight from `watched`: median / max | release trace | 1-min load before / after |
-|---|---|---|---|---|---|---|---|---|
-| 1 | `f058-census-25c5c887-run1.json` | `25c5c887` | 0 / 287 | 304 / 0 / 1 | 4.3–5.4 s | 3.7 / 5.3 s | 0 `running=` releases; the lane disabled once, 62.2 s, under the Apply clamp | 2.08 / 3.63 |
-| 2 | `f058-census-25c5c887-run2.json` | `25c5c887` | 0 / 286 | 303 / 0 / 0 | 4.4–4.9 s | 3.5 / 5.4 s | 0 `running=` releases; the lane disabled once, 61.2 s, under the Apply clamp | 4.71 / 4.05 |
-| parent control (round 1 of the ledger's review) | `f058-census-4f69524b-control.json` | `4f69524b` | 20 / 269 | 263 / 20 / 1 | 5.1–5.5 s | 3.0 / 4.7 s | 275 releases: 255 own, 20 late, each under its evicted request's successor; 285 disabled episodes, median 2.9 s; 7 watchdog fires | 4.53 / 6.61 |
+| run                                             | file                                | served (`/v1/health`) | scored windows: evicted / resolved | whole transcript: answered / evicted / open at close | median cycle by window | in flight from `watched`: median / max | release trace                                                                                                                     | 1-min load before / after |
+|-------------------------------------------------|-------------------------------------|-----------------------|------------------------------------|------------------------------------------------------|------------------------|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|---------------------------|
+| 1                                               | `f058-census-25c5c887-run1.json`    | `25c5c887`            | 0 / 287                            | 304 / 0 / 1                                          | 4.3–5.4 s              | 3.7 / 5.3 s                            | 0 `running=` releases; the lane disabled once, 62.2 s, under the Apply clamp                                                      | 2.08 / 3.63               |
+| 2                                               | `f058-census-25c5c887-run2.json`    | `25c5c887`            | 0 / 286                            | 303 / 0 / 0                                          | 4.4–4.9 s              | 3.5 / 5.4 s                            | 0 `running=` releases; the lane disabled once, 61.2 s, under the Apply clamp                                                      | 4.71 / 4.05               |
+| parent control (round 1 of the ledger's review) | `f058-census-4f69524b-control.json` | `4f69524b`            | 20 / 269                           | 263 / 20 / 1                                         | 5.1–5.5 s              | 3.0 / 4.7 s                            | 275 releases: 255 own, 20 late, each under its evicted request's successor; 285 disabled episodes, median 2.9 s; 7 watchdog fires | 4.53 / 6.61               |
 
 - **Verdicts, by the census's fixed rule**, the same in both runs: baseline CLEAN; T-gate, T-tab and T-mode NO-EFFECT, as
   predicted, since their TOOK predicates look for what the pacer no longer does; T-apply MISSED. The census held
@@ -179,10 +167,10 @@ Read with `util/ad-hoc/2026-10-10_pacer_census_totals.py` (the census's own fold
 `util/ad-hoc/2026-10-10_pacer_merged_f055_census_pair.bash`: the census unchanged, GPU, Training Metrics, a 45 s
 settle and a 150 s window, one browser at a time, the merge first.
 
-| file | serves | verdict | requests / responses | watched / executed | latency changes | wire latency median (range) | the bar |
-|---|---|---|---|---|---|---|---|
-| `2026-10-10_status_bar_apply_census_merge_25c5c887.json` | `25c5c887` | **APPLIES** | 31 / 31 | 32 / 31 | 19 | 1.71 s (0.49–3.22) | the server's state: `Completed — early stopped`, epoch 76 |
-| `2026-10-10_status_bar_apply_census_parent_4f69524b.json` | `4f69524b` | **NEVER-APPLIES** | 116 / 116 | 118 / 0 | 0 | 1.10 s (0.21–2.15) | its layout defaults: `Stopped`, `0`, no latency |
+| file                                                      | serves     | verdict           | requests / responses | watched / executed | latency changes | wire latency median (range) | the bar                                                   |
+|-----------------------------------------------------------|------------|-------------------|----------------------|--------------------|-----------------|-----------------------------|-----------------------------------------------------------|
+| `2026-10-10_status_bar_apply_census_merge_25c5c887.json`  | `25c5c887` | **APPLIES**       | 31 / 31              | 32 / 31            | 19              | 1.71 s (0.49–3.22)          | the server's state: `Completed — early stopped`, epoch 76 |
+| `2026-10-10_status_bar_apply_census_parent_4f69524b.json` | `4f69524b` | **NEVER-APPLIES** | 116 / 116            | 118 / 0            | 0               | 1.10 s (0.21–2.15)          | its layout defaults: `Stopped`, `0`, no latency           |
 
 The parent's 1 s lane made almost four times the requests and applied none, as on canopy `main` in Phase 8 and
 on the branch's control leg (`../pacer-live/`, where `main` was asserted, not stamped). Here the control is stamped
@@ -194,10 +182,10 @@ on the branch's control leg (`../pacer-live/`, where `main` was asserted, not st
 `--latency-ms 2500`, 90 s with the flag on and the demo run live, then 60 s after the stop. The merge's leg ran
 06:36–06:39 and the parent's 06:39–06:42, while the first failure-injection run drove `:8052` and `:8053`.
 
-| leg | serves | ALLOW | DENY | BAR | status-bar round trips finished before the page closed: n, median (range) |
-|---|---|---|---|---|---|
-| `:8058` | `25c5c887` | **LANDS**, first enabled 35.0 s into the window, enabled at 54 of 84 samples, through its end | **RETURNS**, 10.5 s after the stop | **APPLIES**: `Running` from 3.3 s, then `Stopped` after the stop | 7, 12.9 s (4.5–29.5) |
-| `:8059` | `4f69524b` | **NEVER**: disabled at all 85 samples, the run live and the flag on at each | N/A | **FROZEN** at its layout default, `Stopped`, step `0` | 65, 29.6 s (4.6–54.6) |
+| leg     | serves     | ALLOW                                                                                         | DENY                               | BAR                                                              | status-bar round trips finished before the page closed: n, median (range) |
+|---------|------------|-----------------------------------------------------------------------------------------------|------------------------------------|------------------------------------------------------------------|---------------------------------------------------------------------------|
+| `:8058` | `25c5c887` | **LANDS**, first enabled 35.0 s into the window, enabled at 54 of 84 samples, through its end | **RETURNS**, 10.5 s after the stop | **APPLIES**: `Running` from 3.3 s, then `Stopped` after the stop | 7, 12.9 s (4.5–29.5)                                                      |
+| `:8059` | `4f69524b` | **NEVER**: disabled at all 85 samples, the run live and the flag on at each                   | N/A                                | **FROZEN** at its layout default, `Stopped`, step `0`            | 65, 29.6 s (4.6–54.6)                                                     |
 
 - **The regime held on both legs, and was harsher than the setting.** Each round trip is Playwright's
   `responseEnd`, from the fetch's start to the response's end. Every one was far above the 2.5 s the emulation
@@ -222,16 +210,16 @@ on the branch's control leg (`../pacer-live/`, where `main` was asserted, not st
 `2026-10-10_failure_injection.json`, from `util/ad-hoc/2026-10-10_pacer_failure_injection.py`, run 1: the default
 schedule, the merge 06:35–06:41 and the parent 06:41–06:46.
 
-| leg | lane / failure | verdict | gap to the lane's next request | that request | stale bound read off the page |
-|---|---|---|---|---|---|
-| merge | metrics / 500 | AS-PREDICTED | 34.1 s | `stale`, then `tick`s | 34.0 s (3 × 11.3 s) |
-| merge | status / 500 | AS-PREDICTED | 37.1 s | `stale`, then `tick`s | 36.4 s (3 × 12.1 s) |
-| merge | metrics / abort | AS-PREDICTED | 35.2 s | `stale`, then `tick`s | 34.0 s |
-| merge | status / abort | AS-PREDICTED | 36.9 s | `stale`, then `tick`s | 36.4 s |
-| parent | metrics / 500 | DIFFERS (3.3 s against < 3 s) | 3.3 s | `n_intervals` 12, the next | — |
-| parent | status / 500 | AS-PREDICTED | 1.4 s | the next tick | — |
-| parent | metrics / abort | DIFFERS (7.1 s against 30–41 s) | 7.1 s | `n_intervals` 35, the next | — |
-| parent | status / abort | AS-PREDICTED | 0.9 s | the next tick | — |
+| leg    | lane / failure  | verdict                         | gap to the lane's next request | that request               | stale bound read off the page |
+|--------|-----------------|---------------------------------|--------------------------------|----------------------------|-------------------------------|
+| merge  | metrics / 500   | AS-PREDICTED                    | 34.1 s                         | `stale`, then `tick`s      | 34.0 s (3 × 11.3 s)           |
+| merge  | status / 500    | AS-PREDICTED                    | 37.1 s                         | `stale`, then `tick`s      | 36.4 s (3 × 12.1 s)           |
+| merge  | metrics / abort | AS-PREDICTED                    | 35.2 s                         | `stale`, then `tick`s      | 34.0 s                        |
+| merge  | status / abort  | AS-PREDICTED                    | 36.9 s                         | `stale`, then `tick`s      | 36.4 s                        |
+| parent | metrics / 500   | DIFFERS (3.3 s against < 3 s)   | 3.3 s                          | `n_intervals` 12, the next | —                             |
+| parent | status / 500    | AS-PREDICTED                    | 1.4 s                          | the next tick              | —                             |
+| parent | metrics / abort | DIFFERS (7.1 s against 30–41 s) | 7.1 s                          | `n_intervals` 35, the next | —                             |
+| parent | status / abort  | AS-PREDICTED                    | 0.9 s                          | the next tick              | —                             |
 
 - **On the merge every failure cost the stale bound**, and the bound was above its 30 s floor. It is three times
   the longest round trip the page had measured on that poll since it loaded: 11.3 s and 12.1 s here, both set in
@@ -254,14 +242,14 @@ schedule, the merge 06:35–06:41 and the parent 06:41–06:46.
 `2026-10-10_failure_injection_run2_shim.json` (`--shim --schedule metrics/abort,metrics/abort,metrics/abort,metrics/500,metrics/500`),
 the merge 06:48–06:54 and the parent 06:54–07:00, while the demo legs' short censuses ran (below).
 
-| leg | failure | verdict | gap | what the shim recorded between the failure and the next request |
-|---|---|---|---|---|
-| merge | abort ×3 | AS-PREDICTED ×3 | 31.4, 30.1, 30.1 s | nothing: no change of the lane's `disabled`, no fire; each next request a `stale` re-issue, the page's bound at its 30.0 s floor |
-| merge | 500 ×2 | AS-PREDICTED ×2 | 31.7, 31.1 s | the same |
-| parent | abort 1 | DIFFERS (22.8 s against 30–41 s) | 22.8 s | the lane held disabled from the request's dispatch until a watchdog fire at 20.5 s; the next request 2.3 s after the fire |
-| parent | abort 2 | AS-PREDICTED | 37.5 s | held disabled until a fire at 35.1 s; next request 2.4 s after it |
-| parent | abort 3 | AS-PREDICTED | 40.5 s | held disabled until a fire at 38.2 s; next request 2.3 s after it |
-| parent | 500 ×2 | DIFFERS ×2 (3.9 s and 3.1 s against < 3 s) | 3.9, 3.1 s | the guard released 1.1 s and 1.3 s after the failure, when the page processed the 500 (`completeJob()`); no fire |
+| leg    | failure  | verdict                                    | gap                | what the shim recorded between the failure and the next request                                                                  |
+|--------|----------|--------------------------------------------|--------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| merge  | abort ×3 | AS-PREDICTED ×3                            | 31.4, 30.1, 30.1 s | nothing: no change of the lane's `disabled`, no fire; each next request a `stale` re-issue, the page's bound at its 30.0 s floor |
+| merge  | 500 ×2   | AS-PREDICTED ×2                            | 31.7, 31.1 s       | the same                                                                                                                         |
+| parent | abort 1  | DIFFERS (22.8 s against 30–41 s)           | 22.8 s             | the lane held disabled from the request's dispatch until a watchdog fire at 20.5 s; the next request 2.3 s after the fire        |
+| parent | abort 2  | AS-PREDICTED                               | 37.5 s             | held disabled until a fire at 35.1 s; next request 2.4 s after it                                                                |
+| parent | abort 3  | AS-PREDICTED                               | 40.5 s             | held disabled until a fire at 38.2 s; next request 2.3 s after it                                                                |
+| parent | 500 ×2   | DIFFERS ×2 (3.9 s and 3.1 s against < 3 s) | 3.9, 3.1 s         | the guard released 1.1 s and 1.3 s after the failure, when the page processed the 500 (`completeJob()`); no fire                 |
 
 - **On a page left alone, the parent's network failures are recovered only by the watchdog, at a time its clock
   decides.** Each abort left the lane disabled, with no change of `disabled`, until the watchdog's fire. On the HTTP
@@ -298,12 +286,12 @@ the merge 06:48–06:54 and the parent 06:54–07:00, while the demo legs' short
 display mode set to `full` for 150 s; the merge 07:02–07:05 and the parent 07:05–07:08, while the parent's demo
 census ran. A request is predicted to fetch by the handler's own gate (the modulus on `seq` or `n_intervals`).
 
-| leg | lane cycle, median (range) | round trip, predicted fetches: median (range) | round trip, predicted skips | full refetch every, median (range), n | verdict |
-|---|---|---|---|---|---|
-| merge | 4.98 s (3.41–6.50), n 29 | 29.4 ms (28.3–39.0), n 7 | 10.2 ms (7.4–11.6), n 23 | **24.0 s** (22.5–27.7), 5 | canopy's "5–10 s" **DOES-NOT-HOLD** |
-| parent | 5.22 s (2.36–6.86), n 31 | 39.1 ms (36.5–42.6), n 7 | 11.0 ms (9.0–20.6), n 25 | 26.8 s (12.9–29.2), 5 | reported |
-| merge, demo leg training (round 1) | 1.85 s (0.83–4.96), n 79 | 2.06 s (0.18–3.57), n 17 | 0.48 s (0.04–1.98), n 63 | **9.5 s** (7.0–11.9), 15 | canopy's "5–10 s" **HOLDS** |
-| parent, demo leg training (round 1) | 2.45 s (1.37–7.05), n 54 | 3.23 s (0.23–5.80), n 11 | 0.84 s (0.30–2.25), n 44 | 13.4 s (12.0–17.1), 9 | reported |
+| leg                                 | lane cycle, median (range) | round trip, predicted fetches: median (range) | round trip, predicted skips | full refetch every, median (range), n | verdict                             |
+|-------------------------------------|----------------------------|-----------------------------------------------|-----------------------------|---------------------------------------|-------------------------------------|
+| merge                               | 4.98 s (3.41–6.50), n 29   | 29.4 ms (28.3–39.0), n 7                      | 10.2 ms (7.4–11.6), n 23    | **24.0 s** (22.5–27.7), 5             | canopy's "5–10 s" **DOES-NOT-HOLD** |
+| parent                              | 5.22 s (2.36–6.86), n 31   | 39.1 ms (36.5–42.6), n 7                      | 11.0 ms (9.0–20.6), n 25    | 26.8 s (12.9–29.2), 5                 | reported                            |
+| merge, demo leg training (round 1)  | 1.85 s (0.83–4.96), n 79   | 2.06 s (0.18–3.57), n 17                      | 0.48 s (0.04–1.98), n 63    | **9.5 s** (7.0–11.9), 15              | canopy's "5–10 s" **HOLDS**         |
+| parent, demo leg training (round 1) | 2.45 s (1.37–7.05), n 54   | 3.23 s (0.23–5.80), n 11                      | 0.84 s (0.30–2.25), n 44    | 13.4 s (12.0–17.1), 9                 | reported                            |
 
 - **The round trips support the classification on the trio's legs.** They are Chromium's own network timing.
   Every predicted fetch took 28–43 ms and every predicted skip 7–21 ms on the two legs, and the two ranges do not
@@ -331,10 +319,10 @@ census ran. A request is predicted to fetch by the handler's own gate (the modul
 each trigger 60 s and idle 120 s, on each demo leg while it trained, the merge 06:48–06:59 and the parent
 06:59–07:11.
 
-| leg | scored windows: evicted / resolved | whole transcript: answered / evicted | median cycle by window | in flight: median / max | release trace | answers with props |
-|---|---|---|---|---|---|---|
-| merge | 0 / 246 | 381 / 0 | 1.27–1.44 s | 0.64 / 2.86 s | no release; one disabled episode, 61.7 s, the Apply clamp | all (each carries its ack) |
-| parent | 1 / 241 | 356 / 1 | 1.68–2.13 s | 0.58 / 2.10 s | 354 releases, 353 own; one late (below); 356 disabled episodes, median 569 ms | none (every answer `no_update`) |
+| leg    | scored windows: evicted / resolved | whole transcript: answered / evicted | median cycle by window | in flight: median / max | release trace                                                                 | answers with props              |
+|--------|------------------------------------|--------------------------------------|------------------------|-------------------------|-------------------------------------------------------------------------------|---------------------------------|
+| merge  | 0 / 246                            | 381 / 0                              | 1.27–1.44 s            | 0.64 / 2.86 s           | no release; one disabled episode, 61.7 s, the Apply clamp                     | all (each carries its ack)      |
+| parent | 1 / 241                            | 356 / 1                              | 1.68–2.13 s            | 0.58 / 2.10 s           | 354 releases, 353 own; one late (below); 356 disabled episodes, median 569 ms | none (every answer `no_update`) |
 
 - **The stream was live.** `util/ad-hoc/2026-10-10_ws_liveness_probe.py`, on a fresh page on each demo leg with its
   training restarted (07:11–07:12), read `ws-liveness-store`'s `metrics_live` true at 17 of 17 and 16 of 16 readings
