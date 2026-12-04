@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.96
+**Version:** 0.6.99
 **Status:** Active
-**Last Updated:** 2026-12-03
+**Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -8177,11 +8177,22 @@ Ad-hoc inventory: [`util/ad-hoc/README.md`](../util/ad-hoc/README.md) § X7 off-
 
 ## Canopy E2E Topology Step Order and Blast-Radius IDs
 
-Operator contract for re-driving the canopy topology block without treating a harness artifact as a regression, and without re-deriving a claim about the walkthrough IDs that has already been refuted once. Triggered by [juniper-ml#1695](https://github.com/pcalnon/juniper-ml/pull/1695), which filed **F-E2E-007** and then **withdrew it the same day** after an independent-consensus review; F-CANOPY-037 remains **OPEN**.
+Operator contract for re-driving the canopy topology block without treating a harness artifact as a regression, and without re-deriving a claim about the walkthrough IDs that has already been refuted once. Triggered by [juniper-ml#1695](https://github.com/pcalnon/juniper-ml/pull/1695), which filed **F-E2E-007** and then **withdrew it the same day** after an independent-consensus review. That withdrawal does not close F-CANOPY-037. The ledger closed the finding on 2026-09-05, and triage prints it **FIXED**.
 
 Distinct from the F-037 **render census** ([F-CANOPY-037 Render Census](#f-canopy-037-render-census)), the topology **scorer predicates** ([Canopy E2E Topology Driver](#canopy-e2e-topology-driver)), and finding-triage **dispositions** ([Canopy E2E Finding Triage](#canopy-e2e-finding-triage), including `WITHDRAWN`).
 
-Verified against `origin/main` `d69c9a73`: `util/ad-hoc/e2e_seg17_topology_driver.py`, `util/ad-hoc/e2e_finding_triage.py`, `reports/e2e/*/statuses.tsv`, and [`notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md`](../notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-FRONTEND-VALIDATION-PLAN.md). F-CANOPY-037 is **OPEN** on main and stays open — #1695 no longer closes it. Do not copy that PR's earlier pass counts: the single combined drive scored 15 PASS / 1 INDETERMINATE, with the 16th PASS coming from a separate control run.
+Verified against `origin/main` `2b1748eb`: `util/ad-hoc/e2e_seg17_topology_driver.py`,
+`util/ad-hoc/e2e_finding_triage.py`,
+[`notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md`](../notes/JUNIPER_2026-08-09_JUNIPER-CANOPY_E2E-VALIDATION-EVIDENCE.md)
+(the F-CANOPY-037 header and the 2026-09-05 close),
+`util/ad-hoc/2026-09-05_f037_growth_trigger_probe.py`, and
+`reports/e2e-canopy-2026-09-02/transcripts/2026-09-05_f037_growth_1.txt` plus
+`2026-09-05_f037_growth_2.txt`. Triage prints `FIXED  P0/P1  F-CANOPY-037`.
+The header's `mechanism FIXED canopy#531` sits before the nested `**CLOSED 2026-09-05**`.
+The header regex stops at that inner `**`, so the disposition parser sees `FIXED` and never sees `CLOSED`.
+`CLOSED` is not a disposition token (`tests/test_e2e_finding_triage_nested_bold.py`).
+#1695 does not close the finding. Do not copy that PR's earlier pass counts: the single combined
+drive scored 15 PASS / 1 INDETERMINATE, with the 16th PASS coming from a separate control run.
 
 ### `topostate` first, or alone
 
@@ -8246,12 +8257,30 @@ defects, so do not trust them un-checked:
 | `M-TOPOLOGY-18 / W4-15` | W4-15 is the modebar camera export = **M-TOPOLOGY-14**; M-18 has no W4 step |
 | `M-TOPOLOGY-08 / W1-14` | **Structurally false** — W1-14 compares the *top status bar* against the topology counts; `counts()` never reads the top bar, and the two surfaces are *designed* to diverge under the depth filter |
 
-**F-CANOPY-037 stays OPEN.** Its fix was an `Input` → `State` demotion, so cascade growth now reaches
-the rebuild through exactly one Input, `ws-cascade-add-buffer`. The 2026-09-04 re-drive produced **zero
-cascade adds** on a `COMPLETED` 40/40 fixture, so the trigger the fix created is undriven. Step coverage
-is 9 of 20, not "most". M-TOPOLOGY-11 (select-mode drag) and M-TOPOLOGY-16 (cascade add) stay BLOCKED —
-the latter on a fixture the arc *deliberately* saturated on 2026-09-02 to preserve the 2/40/2/944
-baseline, which is a reversible decision rather than an independent cause.
+**F-CANOPY-037 is closed.** The fix is an `Input` → `State` demotion, so cascade growth reaches the
+rebuild through exactly one Input, `ws-cascade-add-buffer`. The 2026-09-04 re-drive on a completed
+40/40 fixture produced zero cascade adds, and that day's disposition left the finding open. On
+2026-09-05 `util/ad-hoc/2026-09-05_f037_growth_trigger_probe.py` drove the trigger against canopy
+`94220f0`. The probe does not inject the buffer with `setProps`. It watches a real growth run.
+
+| Run | Transcript | Server growth | Buffer | DOM hidden count |
+|-----|------------|---------------|--------|------------------|
+| 1 | `reports/e2e-canopy-2026-09-02/transcripts/2026-09-05_f037_growth_1.txt` | 40 → 44 at t=18.4 s | not polled | 44 at t=44.4 s |
+| 2 | `reports/e2e-canopy-2026-09-02/transcripts/2026-09-05_f037_growth_2.txt` | 44 → 48 at t=17.6 s | `gen` 0 → 6, `events=1`, at t=17.6 s | 48 at t=70.8 s; end `2 / 48 / 2 / 1324` |
+
+Run 2's rebuild wrote `network-visualizer-graph.figure` at t=65.3 s. The lag from server growth to
+the DOM count is the F-CANOPY-004 latency question. F-CANOPY-037 recorded absence: 0 rebuild POSTs
+in 9 of 11 sessions. Residuals in the ledger: two growth events, run 1 did not poll the buffer, and
+a 4-unit jump at the 5 s poll can cover several adds. Run 2 ends with `buffer_writes: 0`. That
+counter watches `/_dash-update-component` responses. The buffer is a clientside callback
+(`dashboard_manager.py` at the canopy revision the ledger cites) and emits none. The shared fixture
+is now hidden 48 and `2/48/2/1324`. Rows that quote `2/40/2/944` were measured on the old fixture.
+
+In [`notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-CLICK-BY-CLICK-TEST-MATRIX.md`](../notes/JUNIPER_2026-08-08_JUNIPER-CANOPY_E2E-CLICK-BY-CLICK-TEST-MATRIX.md),
+M-TOPOLOGY-16's status cell is **PASS**. The cell says the 2026-09-08 PASS covers the ACTIVE half
+only (fade-on-select not driven). M-TOPOLOGY-11's status cell is **BLOCKED** (box / lasso select).
+The matrix's earlier "Still BLOCKED (2)" note names both rows. The -16 bullet under it is marked
+superseded on 2026-09-05, and the status cell is the current row.
 
 > **The durable tell, worth more than the facts above.** A non-existence claim that has to *spell* the
 > identifier in order to deny it has already refuted itself. The literal token `W1-13` had never appeared
@@ -8274,6 +8303,7 @@ python3 util/ad-hoc/e2e_finding_triage.py --open-only   # still prints full tota
 |---------|-------------|
 | M-TOPOLOGY-18 `INDETERMINATE` after a combined `--step` | An earlier step visited Weight Matrix. Re-drive `--step topostate` alone. |
 | "The `W4-*` IDs don't exist" | They do — matrix §4, 17 numbered steps. F-E2E-007 made this claim and was withdrawn. Grep `### W4`, not `W4-09`. |
+| "F-CANOPY-037 is still OPEN" | That is the 2026-09-04 disposition. The 2026-09-05 growth probe drove `ws-cascade-add-buffer`. Triage prints `FIXED`. |
 | Triage invents a P0/P1 from a bookkeeping note | First severity token in the header won. Rewrite the prose; keep one priority in the parenthetical. |
 | Triage prints `WITHDR`, or a withdrawn finding still looks open | `WITHDRAWN` in the last 170 characters prints `WITHDR` and leaves the open counts. The same word earlier in a long header does nothing. `FIXED` / `HEALED` in that tail wins, then `ACCEPTED`. |
 | Driver docstring lists `W4-*` / `W1-12..14` as matrix rows | **Correct — leave it.** They are matrix §4 steps. `STEPS` is what is *implemented*; the docstring is what is *specified*. |
@@ -10052,6 +10082,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.94  | 2026-12-03 | Corrections to the refusal of a `duplicate_window` of 1 or 2 (0.6.93), from the code lens of ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`: the Duplicate window paragraph of § Worker Result Anomaly Detector says the refusal is unreleased (fixed on `main`; first in the next juniper-service-core release, 0.8.0; 0.7.2 and earlier accept such a window silently), and the section's gate line names `test_anomaly_detector_window_refusal.py`. |
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
+| 0.6.99  | 2026-12-04 | Canopy E2E topology step order: F-CANOPY-037 is FIXED in triage. The 2026-09-04 re-drive left it open because `ws-cascade-add-buffer` was undriven; the 2026-09-05 growth transcripts drove it (40→44, 44→48). The header's `mechanism FIXED` precedes nested `**CLOSED 2026-09-05**`. The overview ledger row matches. Passes unmerged juniper-ml#2794 (0.6.98). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10634,6 +10665,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-03
-**Version:** 0.6.96
+**Last Updated:** 2026-12-04
+**Version:** 0.6.99
 **Maintainer:** Paul Calnon
