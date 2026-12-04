@@ -33,6 +33,20 @@ Part 4.4 gives the rules).
 `util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py` puts the pinned model first on `sys.path` and refuses to run when any
 pinned file, or the pre-registration, differs from its recorded sha256 (the plan's Part 4.3).
 
+`q7_juniper_recurrence_env/` records the `JuniperRecurrence` conda environment the Overtoad's Q7 ruling asked for
+(Phase B), created on the host on 2026-12-04 from the spec merged as juniper-recurrence#254 (`conf/conda_environment.yaml`,
+copied here): `conda list` (plain and `--explicit`) and `pip freeze`. The repository's three packages are not
+installed in it; nothing runs from it until Phase C reproduces the study's numbers there.
+
+## `l4/` -- line L4, the reference environments (step 0)
+
+`environments.json`, one `freeze_l4-k<n>.txt` per environment and `SHA256SUMS` record the isolated environments line
+L4 compares against (the plan's Part 9; owner ruling Q1: uv virtual environments under the worktree's `tmp/`, no conda
+change): K1, keras-lmu 0.9.0 on TensorFlow 2.19.1 at Python 3.12; K2, the HiPPO and S4 matrices code (`state-spaces/s4`
+at `e757cef5`) with torch on CPU; K3, nengolib 0.5.2 at Python 3.8 (it runs, but outside its declared Pythons). K0, the
+paper's own code, was fetched and is read, not run. `util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py --verify --smoke`
+checks them against this record, and `--rebuild` recreates them. No comparison has run yet.
+
 ## `ld/` -- line LD, the dataset audit
 
 The evidence of
