@@ -57,10 +57,31 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 | Link class | Example | Check |
 |---|---|---|
 | Relative file links | `[text](path/to/file.md)` | target exists on disk |
-| Same-file anchors | `[text](#some-heading)` | heading exists in the file |
-| Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line anchor (`script.py#L10`), into a directory or into an ecosystem-root file is not checked |
+| Same-file anchors | `[text](#some-heading)` | fragment equals an id from a [heading marker](#heading-markers) in the file |
+| Cross-file anchors | `[text](other.md#some-heading)` | fragment equals an id from a [heading marker](#heading-markers) in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line anchor (`script.py#L10`), into a directory or into an ecosystem-root file is not checked |
 | Cross-repo links | `../juniper-<repo>/path.md` | per the `--cross-repo {skip,warn,check}` policy |
 | Ecosystem-root links | `../../notes/…` | per `--cross-repo` (unless `--strict-repo-boundary`) |
+
+### Heading markers
+
+A heading the checker can link is one to six `#` at the start of the line, then whitespace, then the text. The separator is Python's `\s`: a space, a tab, or a non-breaking space. The fragment has to equal the id exactly: `#Real-heading` does not match `real-heading`.
+
+| Line | Id |
+|---|---|
+| `###### Real heading` | `real-heading` |
+| `##`, a tab, then `Tabbed heading` | `tabbed-heading` |
+
+These lines add no id:
+
+- `####### Not a heading` (seven hashes are ordinary text)
+- `##No space` (no whitespace after the marker)
+- `  ## Indented` (the hashes are not at column 0)
+- `##` or `## ` (no heading text)
+- a setext heading (a title line, then `===` or `---`)
+
+`## Heading ##` is `heading`. The closing hashes are heading text, and the id drops them. A heading line inside a code fence is still an id. A link written inside a fence is not checked.
+
+Same-file links and links into another `.md` or `.markdown` file use this set. The error text and the bounds are in [Heading markers](../docs/REFERENCE.md#heading-markers).
 
 External URLs (`http`, `https`, `mailto`) and embedded images are skipped.
 
