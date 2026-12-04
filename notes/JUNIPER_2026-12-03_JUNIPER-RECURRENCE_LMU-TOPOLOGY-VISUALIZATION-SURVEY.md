@@ -151,4 +151,7 @@ and its eigenvalue, DEFECT-count and d 32 re-derivations (scripts and outputs) a
   - L3V4R-9: the output-check script now records the pre-registration's path, version and sha256.
   - Deferred to V4's next redraw (each changes the PNG and its hashes): L3V4R-5, the figure's text claiming more
     two-path checking than it has, and its never-used absent-gap legend.
+  - The guessed-shape reader `_n7_rows` and its shape string `N7_SHAPE_DOC` were removed with it, on purpose: the new
+    reader replaces them. The removal is waived for the sequence-safety screen by an `Allow-Symbol-Loss` commit
+    trailer (`func:_n7_rows` and `const:N7_SHAPE_DOC`).
 - **Verdict**: yes, with the fixes above.
