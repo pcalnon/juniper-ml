@@ -67,7 +67,7 @@ S13  | PR-0.2      | L5's file is written in Phase 2 with results in hand; lag s
 S14  | PR-0.3/8.1  | LD/L0/L1 scripts hold this file's sha256, refuse on mismatch, record it | P718 | CONFIRMED
 
 Part 1
-S15  | 1.1         | the five use cases are Q6's words, in Q6's order | H69-74 (capitalisation normalised; Q6 says "approximate, decreasing order") | CONFIRMED
+S15  | 1.1         | the five use cases are Q6's words, in Q6's order | H69-74 (capitalization normalized; Q6 says "approximate, decreasing order") | CONFIRMED
 S16  | PR-1.2a     | 1, 2, 3 days; 5, 10 weeks; 21, 42, 63 months | arithmetic (21 sessions ~ 1 month) | CONFIRMED
 S16b | PR-1.2a     | the grid is the one the plan describes | P746: "the grid, which includes the 5- and 22-day horizons, is fixed in the Phase-1 pre-registration"; this grid has 21, not 22 | WRONG [PT-17]
 S17  | PR-1.2a     | Q6: higher priority to shorter intervals | H68 | CONFIRMED
@@ -330,7 +330,7 @@ FIX       fixes.json PT-9 (one entry).
 PT-10 MINOR
 LOCATION  PR-1.2e (l.78)
 ERROR     "Folds are embargoed by h sessions": build_folds' embargo is in windows per ticker and defaults to one
-          look-back (F83); an explicit smaller embargo is honoured with a WARNING that "an eval window's history can
+          look-back (F83); an explicit smaller embargo is honored with a WARNING that "an eval window's history can
           overlap a train window's" (F84-86). For h below the look-back (h 1 to 21 at look-back 32, h 1 to 42 at 64) an
           embargo OF h would lower the default and reopen that input overlap. The target-overlap property the
           sentence wants needs at least h (max(look-back, h)); with `target_dt` set to the horizon's calendar span
@@ -374,7 +374,7 @@ FIX       fixes.json PT-13 (one entry).
 PT-14 NIT
 LOCATION  1.3 rationale, U3 (l.114-115)
 ERROR     "QLIKE and MSE on variance are the losses whose ranking a noisy variance proxy does not distort": Patton
-          (2011) characterises a robust FAMILY of losses, of which MSE and QLIKE are two members.
+          (2011) characterizes a robust FAMILY of losses, of which MSE and QLIKE are two members.
 FIX       fixes.json PT-14 (one entry).
 
 PT-15 NIT
