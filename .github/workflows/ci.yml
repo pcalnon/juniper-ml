@@ -1118,6 +1118,11 @@ jobs:
           # Documented in AGENTS.md but never wired into this job until R-6 -- so the stall_seconds
           # passthrough the P4 suites now depend on was itself ungated.
           python3 -m unittest -v tests/test_run_suite.py
+          # tests/test_stack_log_file_mode.py: the launcher transcript _keep_stack_log
+          # creates is mode 0600 (juniper-ml#2764, CodeQL py/overly-permissive-file).
+          # The location suite never reads the mode, and the check forces umask 0 so a
+          # wider create cannot hide behind the process mask.
+          python3 -m unittest -v tests/test_stack_log_file_mode.py
           # tests/test_per_run_timeout_boundary.py: juniper-ml#2210's ceiling is strict.
           # A per_run_timeout_seconds equal to a cell's worst-case budget is refused
           # (`>` not `>=`), because at equality the subprocess kill still lands before
