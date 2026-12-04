@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.98
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -6153,7 +6153,9 @@ Default run root is `$JUNIPER_EXP_RUN_ROOT` (falls back to `~/.local/state/junip
 Each cell writes:
 
 - `$SUITE_DIR/cells/<cell_id>/experiment.yaml` — materialized, driver-validated YAML
-- `$RUN_DIR/logs/stack_up.log` and `stack_down.log` — the launcher's whole `--up` / `--down` output (argv, exit code, stdout, stderr), kept on success and failure alike (juniper-ml#2752). An `--up` that failed before its run dir existed, or named no run, leaves `$SUITE_DIR/cells/<cell_id>/stack_up-<run_id or UTC time>.log` instead. The row records the paths as `stack_up_log` and, when `--down` ran, `stack_down_log` (`null` when the write failed; that never changes the cell's outcome).
+- `$RUN_DIR/logs/stack_up.log` and `stack_down.log` — the launcher's whole `--up` / `--down` output (argv, exit code, stdout, stderr), kept on success and failure alike (juniper-ml#2752). `_keep_stack_log` creates the file mode `0600` (juniper-ml#2764, CodeQL `py/overly-permissive-file`). The process umask can clear bits and cannot grant any, so group and other never receive permission. The `logs/` directory uses `mkdir`'s default mode, `0777` masked by that umask.
+  An `--up` that failed before its run dir existed, named no run, or whose run dir or `logs/` is a symlink, leaves `$SUITE_DIR/cells/<cell_id>/stack_up-<run_id or UTC time>.log`. `--down` follows the same rule (`stack_down-<run_id or UTC time>.log`).
+  The log path is opened with `O_NOFOLLOW`. A symlink at the log file is refused: stderr prints `[suite] warning: could not keep the launcher's --<action> output at <path>: <error>`, and the row field is `null`. A failed write leaves the cell's outcome unchanged. The row records the paths as `stack_up_log` and, when `--down` ran, `stack_down_log`.
 - `$SUITE_DIR/registry.jsonl` — append-only per-cell row (lock-safe under parallel)
 - `$JUNIPER_EXP_RUN_ROOT/index.jsonl` — `{suite_id, cell_id, run_id, outcome, run_dir}` (the suite's own index, not a directory-truth listing)
 - `$SUITE_DIR/suite_manifest.json`, `aggregate.csv`, `REPORT.md`
@@ -6200,6 +6202,7 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 |---------|-------------|
 | Misuse exit `2` on `--up` | Need exactly one action and at least one of `--cascor` / `--recurrence`. |
 | Health timeout mid-`--up` | Inspect `$RUN_DIR/logs/`; cold recurrence often needs the default `90s` — raise `JUNIPER_EXP_HEALTH_TIMEOUT` only after fixing the service. Partial bring-up should already have called `teardown_run` (see above). |
+| `stack_up_log` is null, or `stack_up.log` is missing from `$RUN_DIR/logs/` | The transcript is mode `0600`, so another account on the host cannot read it. A symlinked run dir or `logs/` puts `stack_<action>-<id>.log` in the cell dir. A symlink at the log file, or a `logs/` that is not a directory, leaves the field `null` and prints `could not keep the launcher's --<action> output` on stderr. The cell outcome does not change. See [Paths, resume, and outputs](#paths-resume-and-outputs). |
 | `bring-up failed — tearing the partial run back down` | Expected on a failed `*_up` leg — `do_up` auto-tears down. Check `$RUN_DIR/logs/` + `teardown.json`; confirm port locks released under `JUNIPER_EXP_LOCK_ROOT` before retrying. |
 | `ENV PREFLIGHT REFUSED: <n> finding(s)` on the recurrence leg | The env `serve` would run from is stale (W0.2; the F-E1 shape). Read the `FINDING:` lines in stdout or `$RUN_DIR/logs/launch.log` and repair the env (plan W0.1). `--skip-env-preflight` / `JUNIPER_EXP_SKIP_ENV_PREFLIGHT=1` serves anyway, loudly — expect `/v1/crossval` to 422. |
 | Worktree can't find cascor `src/` | Set `JUNIPER_EXP_PROJECT_DIR` to the real ecosystem root. |
@@ -6900,7 +6903,7 @@ When `outputs.suite_dir` is set, that path is the suite dir and `--resume` is on
 
 `--reaggregate SUITE_DIR` is **not** a resume. It re-renders `aggregate.csv` + `REPORT.md` from what the suite dir already holds and launches nothing, where `--resume` re-runs every cell that is not complete -- on the run corpus of 2026-10-26, 29 of the 116 cascor suites have such a cell. Its exit code follows the table above.
 
-Each executed cell appends `SUITE_DIR/registry.jsonl` and `$JUNIPER_EXP_RUN_ROOT/index.jsonl`. `list_runs.py` does **not** read that index — it scans `RUN_DIR` names.
+Each executed cell appends `SUITE_DIR/registry.jsonl` and `$JUNIPER_EXP_RUN_ROOT/index.jsonl`. `list_runs.py` does **not** read that index — it scans `RUN_DIR` names. Each `--up` and `--down` also keeps its full transcript. Where that file lands, the `0600` create mode, and the rule that a symlink is not followed are in [Paths, resume, and outputs](#paths-resume-and-outputs).
 
 ### Grafana bridge and snapshot provenance
 
@@ -10066,6 +10069,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.98  | 2026-12-04 | The suite driver's launcher transcript (`stack_up.log` / `stack_down.log`, and the cell-dir fallback) is created mode `0600` (juniper-ml#2764). [Paths, resume, and outputs](#paths-resume-and-outputs) states the mode, that the process umask cannot add group or other bits, and that a symlink is not followed; one troubleshooting row covers a null `stack_up_log`. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10653,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.98
 **Maintainer:** Paul Calnon

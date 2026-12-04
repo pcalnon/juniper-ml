@@ -509,9 +509,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
       `teardown_ok: false`). A service pid that now runs another cmdline and carries no identity of the run was
       reused, and counts as stopped.
   - **Evidence.** `util/experiments/run_suite.py` keeps the launcher's whole `--up` and `--down` output, on success
-    too. It goes to `RUN_DIR/logs/stack_{up,down}.log`, or to the cell's suite dir when `--up` failed before a run dir
-    existed. The registry row names the files (`stack_up_log`, and `stack_down_log` when `--down` ran). Nothing is
-    written through a symlink, and a character UTF-8 cannot encode is escaped rather than raised.
+    too, in a file created mode `0600` (the process umask can clear bits and cannot add any). It goes to
+    `RUN_DIR/logs/stack_{up,down}.log`, or to the cell's suite dir when `--up` failed before a run dir existed, or the
+    run dir or its `logs/` is a symlink. The registry row names the files (`stack_up_log`, and `stack_down_log` when
+    `--down` ran). Nothing is written through a symlink (the log path is opened with `O_NOFOLLOW`), and a character
+    UTF-8 cannot encode is escaped rather than raised.
   - **Pruning.** `util/experiments/list_runs.py` classifies a run whose `teardown.json` lists a survivor under
     `not_stopped` as `not_stopped`, which `--prune` never removes. It used to count any teardown record as `down`.
   - **Not fixed here.** A run that loses its port to a launcher outside the lock protocol (another lock root, or a
