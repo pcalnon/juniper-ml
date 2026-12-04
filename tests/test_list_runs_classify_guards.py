@@ -116,6 +116,19 @@ class ClassifyGuardTest(unittest.TestCase):
             (run / "teardown.json").write_text(json.dumps({"run_id": run.name, "not_stopped": []}))
             self.assertEqual(list_runs.classify(run), "down")
 
+    def test_a_truthy_not_stopped_that_is_not_a_list_stays_not_stopped(self) -> None:
+        """The launcher writes a list. Any other truthy value is the same fact: a survivor.
+
+        Requiring a list would drop a string or an object through to the pidfiles. A live pid is
+        recorded here, so that fall-through cannot pass as ``not_stopped`` — it would be ``up?``.
+        """
+        for value in ("juniper-data", {"juniper-data": 1}):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp, _LiveProc() as proc:
+                run = _mk_run(Path(tmp), "20260801T000013Z-aeae")
+                (run / "teardown.json").write_text(json.dumps({"run_id": run.name, "not_stopped": value}))
+                _record_pid(run, proc, name="juniper-data")
+                self.assertEqual(list_runs.classify(run), "not_stopped")
+
     def test_an_unreadable_teardown_record_counts_as_none(self) -> None:
         """Then the recorded pids decide: a live one keeps the run ``up?`` (unprunable), as if no record were there."""
         for text in ("{not-json", "[1, 2]"):
@@ -232,6 +245,21 @@ class StateFilterTest(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertEqual([r["run_id"] for r in out["runs"]], ["20200101T000001Z-bbbb"])
 
+    def test_state_not_stopped_matches_only_a_survivor(self) -> None:
+        """juniper-ml#2764 added the choice. ``up`` is the only state renamed on the way in (``up`` → ``up?``)."""
+        with tempfile.TemporaryDirectory() as tmp, _LiveProc() as proc:
+            root = Path(tmp)
+            _mk_run(root, "20200101T000000Z-aaaa", torn_down=True)
+            _mk_run(root, "20200101T000001Z-bbbb")
+            live = _mk_run(root, "20200101T000002Z-cccc")
+            _record_pid(live, proc)
+            kept = _mk_run(root, "20200101T000003Z-dddd")
+            (kept / "teardown.json").write_text(json.dumps({"run_id": kept.name, "not_stopped": ["juniper-data"]}))
+            rc, out = self._run("--run-root", str(root), "--json", "--state", "not_stopped")
+            self.assertEqual(rc, 0)
+            self.assertEqual([r["run_id"] for r in out["runs"]], [kept.name])
+            self.assertEqual(out["runs"][0]["state"], "not_stopped")
+
 
 class PruneGuardTest(unittest.TestCase):
     def _run(self, *argv: str) -> tuple[int, str]:
@@ -250,6 +278,25 @@ class PruneGuardTest(unittest.TestCase):
             self.assertFalse(down.exists(), "torn-down run must prune even if a leftover pid is live")
             self.assertIn("PRUNED:", out)
             self.assertNotIn("SKIP (live recorded pid)", out)
+
+    def test_prune_with_state_not_stopped_removes_nothing(self) -> None:
+        """Selecting the survivor state does not make it prunable, and does not prune the runs it hid.
+
+        ``--state`` narrows the rows first. ``not_stopped`` is still absent from the delete allowlist,
+        so the survivor stays, and a ``down`` run the filter excluded stays too. The field is a string
+        here, the non-list arm classified above.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            kept = _mk_run(root, "20200101T000000Z-aaaa")
+            (kept / "teardown.json").write_text(json.dumps({"run_id": kept.name, "not_stopped": "juniper-data"}))
+            down = _mk_run(root, "20200101T000001Z-bbbb", torn_down=True)
+            rc, out = self._run("--run-root", str(root), "--state", "not_stopped", "--prune", "--older-than", "1", "--yes")
+            self.assertEqual(rc, 0)
+            self.assertTrue(kept.is_dir(), out)
+            self.assertTrue(down.is_dir(), out)
+            self.assertIn(f"SKIP (its teardown left a process running): {kept.name}", out)
+            self.assertNotIn("PRUNED:", out)
 
     def test_recycled_pid_is_prunable(self) -> None:
         with tempfile.TemporaryDirectory() as tmp, _LiveProc() as proc:
