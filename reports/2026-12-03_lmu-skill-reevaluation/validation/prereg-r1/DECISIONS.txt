@@ -24,7 +24,7 @@ D3. LD1 and market_cap (PT-5, PF-2, PS-6): take the most rigorous fix. It must c
 
 D4. The share rule (PS-2, PF-5): contrasts on return targets use theta+ = max(theta, 0), so a correction that only
     removes variance below the train mean is never SUPPORTED (the study's C.1: -0.09 to -0.0036 was variance removal,
-    not skill). Make the volatility analogue consistent (D7).
+    not skill). Make the volatility analog consistent (D7).
 
 D5. The factorial (PS-4, PT-12): the anomaly cells are excluded from the main-effect means and reported beside them
     (PR-4.7). State exactly how a cell with a fold r2 below -1 enters (theta+ maps a blow-up to 0; if a lane proposed a
