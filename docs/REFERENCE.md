@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.112
+**Version:** 0.6.113
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -1613,6 +1613,12 @@ Coverage: juniper-ml#796 (`ResolveSiteDirsTest` — precedence + exit-2 reasons)
 
 Ordering is PEP 440 (`packaging.version.Version`). `0.9.0` is below `0.10.0`. A string compare says the opposite, and a `>=0.10.0` floor would then read OK while `0.9.0` is installed. `0.10` and `0.10.0` are the same release, as are `1.0` and `1.0.0`. `1.0.0a1` is below `1.0.0`. An unparseable operand falls back to a string compare on both sides. Same-width ordering (`0.4.0` below `0.4.1`) is what `juniper-ci-tools/tests/test_env_drift_check.py` (`VersionLtTest`, `InstalledVersionsTest`) already pins; those pairs do not catch a string compare.
 
+A pre-release stays the copy the floor sees. `1.0.0a1` beside `1.0.0` keeps `1.0.0a1` in either path order, so a `>=1.0.0` floor stays `BELOW_FLOOR`. A string compare says `"1.0.0" < "1.0.0a1"`, keeps the final, and would read OK.
+
+A post-release is the other direction. `1.0.0.post1` is above `1.0.0`, so the final stays the lowest, and a `>=1.0.0.post1` floor stays `BELOW_FLOOR` while `1.0.0` is installed. A string compare orders that pair the same way (`"1.0.0" < "1.0.0.post1"`). Preferring the longer string keeps the post-release and would read OK.
+
+A compare that keeps only the leading numeric release treats `1.0.0a1`, `1.0.0`, and `1.0.0.post1` as equal and keeps whichever copy it saw first. `util/env_floor_drift_check.py` still keeps the highest copy, so these lowest-copy results do not apply to it.
+
 Operator detail: [juniper-ci-tools README — Which installed copy is compared](../juniper-ci-tools/README.md#which-installed-copy-is-compared).
 
 #### Malformed operator input
@@ -1660,6 +1666,8 @@ Troubleshooting:
 | Extras missing from the report; `dependencies` floors still enforced | Expected when `optional-dependencies` is not a table of lists. Fix the extra; the `dependencies` floors are still the requirement. |
 | Unexpected `BELOW_FLOOR` after a partial upgrade (`util/env_floor_drift_check.py`) | A multi-interpreter env may still have an older site-packages tree. This script reports the **highest** installed version; upgrade every tree or remove the stale one. |
 | `juniper-env-drift-check` reports `BELOW_FLOOR` while a newer copy is also installed | Expected. The shared checker keeps the **lowest** copy, by PEP 440, so `0.9.0` is not hidden by `0.10.0`. Remove or upgrade the older copy. See [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy). |
+| `juniper-env-drift-check` reports `BELOW_FLOOR` on a `>=1.0.0` floor while `1.0.0` is installed | A pre-release copy (`1.0.0a1`) is also installed, and the shared checker keeps it, in either path order. A string compare would have reported OK. Remove or upgrade the pre-release. |
+| `juniper-env-drift-check` reports `BELOW_FLOOR` on a `>=1.0.0.post1` floor while `1.0.0.post1` is installed | The final `1.0.0` is also installed and is the lower copy. Preferring the longer string would have reported OK. Remove or upgrade the final. |
 | `MISSING` but `pip show` works | Checker reads `METADATA` on disk under the resolved dirs only — confirm `--env` / `--site-packages` matches the interpreter you inspected. |
 | Floor / editable green, `import torch` still fails | Those checkers never import torch. Classify the ABI/`_C` layout with [Conda Env Torch Shadow Diagnostic](#conda-env-torch-shadow-diagnostic-p-5). |
 
@@ -10076,6 +10084,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
 | 0.6.112 | 2026-12-04 | The shared floor checker keeps the lowest installed copy (PEP 440). [Environment Floor Drift Check](#environment-floor-drift-check) gains [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy): `juniper-env-drift-check` reports `0.9.0` when `0.10.0` is also installed, so a string compare cannot hide a `>=0.10.0` floor; `util/env_floor_drift_check.py` still keeps the highest. One troubleshooting row names that script; another covers the shared checker's `BELOW_FLOOR`. Skipped 0.6.98–0.6.111 (in-flight docs PRs). |
+| 0.6.113 | 2026-12-04 | A pre-release stays the lowest copy, and a post-release does not. [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy): `1.0.0a1` beside `1.0.0` keeps the pre-release, so a `>=1.0.0` floor stays `BELOW_FLOOR`. `1.0.0.post1` stays above, so a `>=1.0.0.post1` floor stays `BELOW_FLOOR` while `1.0.0` is installed. `util/env_floor_drift_check.py` still keeps the highest. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10659,5 +10668,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.112
+**Version:** 0.6.113
 **Maintainer:** Paul Calnon

@@ -1,6 +1,6 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.80
+**Version**: 1.0.81
 **Date**: 2026-12-04
 **Project**: juniper-ml
 
@@ -1276,7 +1276,7 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 - [Replay speed, range, and a paused completion](REFERENCE.md#replay-speed-range-and-a-paused-completion) -- shared replay clamps speed to [-10, 10]; below 0.1 the index stays; a fit that returns while paused settles COMPLETED (unreleased; 0.7.2 and earlier stay wedged, PAUSED and then STARTED after a resume, until stop or reset); a start while a stopped run's fit is still running is a 409 (unreleased; 0.7.2 and earlier run it beside that fit)
 - [Conda Env Torch Shadow](REFERENCE.md#conda-env-torch-shadow-diagnostic-p-5) -- exit **2** is P-5 free-threaded; exit **4** is May-7 wheel layout
 - [Environment Floor Drift — Malformed Input](REFERENCE.md#malformed-operator-input) -- a truthy non-mapping exits 2 with a reason; a bad extra does not drop `dependencies` floors
-- [Environment Floor Drift — lowest copy](REFERENCE.md#shared-checker-keeps-the-lowest-copy) -- `juniper-env-drift-check` keeps the lowest installed copy (PEP 440); `util/env_floor_drift_check.py` keeps the highest
+- [Environment Floor Drift — lowest copy](REFERENCE.md#shared-checker-keeps-the-lowest-copy) -- `juniper-env-drift-check` keeps the lowest installed copy (PEP 440). `1.0.0a1` stays below `1.0.0` (a `>=1.0.0` floor stays `BELOW_FLOOR`). `1.0.0.post1` stays above (a `>=1.0.0.post1` floor stays `BELOW_FLOOR` while `1.0.0` is installed). `util/env_floor_drift_check.py` keeps the highest
 - [MEMORY.md Index Check](REFERENCE.md#memorymd-index-check) -- local `MEMORY.md` gate; hook-not-line; CI cannot see `~/.claude`
 - [Canopy E2E Topology Driver](REFERENCE.md#canopy-e2e-topology-driver) -- `e2e_seg17_topology_driver.py`; `STEPS` is the authority; M-06/M-07/M-12 can PASS the easier half
 - [Juniper Project-Tree Backup](REFERENCE.md#juniper-project-tree-backup) -- per-repo `.tbz2.gpg` (restore `-xjf`); not the Duplicati `$HOME` lane
@@ -1302,5 +1302,5 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 1.0.80
+**Version:** 1.0.81
 **Maintainer:** Paul Calnon
