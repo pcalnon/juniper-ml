@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.113
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -3570,6 +3570,24 @@ A selector that names nothing is a usage error (exit 2) that suggests the closes
 - **Past failures.** CI's step runs under `bash -e` and stops at the first failing suite; here every selected job runs and every failure is reported. `-x` restores stop-at-first-failure.
 - **Parallel runs re-run failures alone.** With `-j` above 1, each job that failed or timed out is run again, alone, once the others are done. One that passes then is `RERUN-PASS`: listed in the summary, and the run still exits 0. It means interference from a concurrent job, or a flaky test, and CI runs one suite at a time.
 
+#### What a workflow variable becomes
+
+`expand` (`juniper-ci-tools/juniper_ci_tools/run_tests.py`) writes a workflow `env:` value into a command line before the engine splits the line and runs the words with no shell. It replaces `$NAME`, `${NAME}` and `${{ env.NAME }}` when the rules below allow that value. A `$` that remains in a command the engine runs is refused by name with exit 2 ([Statuses and exit codes](#statuses-and-exit-codes)).
+
+Unquoted, the value is substituted only when every character is in the plain-word class `A-Za-z0-9._,:/@%+=-` (`_SAFE_VALUE`). The class includes `=`, `.`, `/` and `-`. `pip install $PIN` with `PIN=numpy==2.0` becomes the one argument `numpy==2.0`. `pip install $SRC` with `SRC=juniper-ci-tools/tests` becomes the one argument `juniper-ci-tools/tests`.
+
+A `*` is outside the class, so `pip install $GLOB` and `pip install ${GLOB}` with `GLOB=pkg*` stay as written. A space, `<` and `>` are outside it too: `pip install $CMP` with `CMP=juniper-ci-tools>=0.9.0,<0.11.0` stays `pip install $CMP`.
+
+Inside double quotes the value is substituted unless it contains `"`, `\`, `$`, a backtick or a newline (`_DOUBLE_QUOTE_UNSAFE`). `pip install "$GLOB"` becomes the argument `pkg*`. `pip install "$CMP"` becomes the argument `juniper-ci-tools>=0.9.0,<0.11.0`. The engine starts no shell, so those characters are the argument and a `*` matches nothing in the workspace.
+
+An empty string is a known value, and it is substituted. `x $EMPTY y` and `x ${EMPTY} y` become the two words `x` and `y`. A value only CI knows is stored as `None` (a secret, the matrix, a step output). A name the map does not hold is the same case. `x $UNKNOWN y` and `x $MISSING y` stay as written, and the run exits 2.
+
+The unbraced form reads the whole name of letters, digits and underscores (`_SHELL_VAR`). `$FLOORx` is the variable `FLOORx`. With only `FLOOR` set, `x $FLOORx` stays as written and exits 2. `${FLOOR}x` is the value of `FLOOR` plus the character `x`, so `FLOOR=80` becomes the argument `80x`.
+
+`${{ env.NAME }}` is substituted inside single quotes as well: CI replaces it before bash reads the line. `x '${{ env.FLOOR }}'` with `FLOOR=80` becomes the argument `80`. A single-quoted `$NAME` is left as written. `pytest '$FLOOR'` still holds a `$` after the quotes are removed, so the engine refuses it.
+
+`juniper-ci-tools/tests/test_run_tests.py` pins a digit (`FLOOR=80` in `$FLOOR`, `${FLOOR}` and `${{ env.FLOOR }}`), a value with a space, a value only CI knows, and a pin that contains `<` and `>` (substituted only inside double quotes, the shape of canopy's `CI_TOOLS_PIN`).
+
 #### Statuses and exit codes
 
 | Status | Meaning |
@@ -3584,7 +3602,9 @@ A selector that names nothing is a usage error (exit 2) that suggests the closes
 
 Exit **0** every selected job passed (`RERUN-PASS` included) / **1** a failure or timeout / **2** usage or configuration: an unknown selector, a workflow line it cannot run without a shell / **3** nothing failed, but a job was `UNAVAILABLE` / **5** no test ran: `-k`, or a narrowed selection, matched nothing anywhere (the verdict says which) / **130** interrupted.
 
-A workflow command that needs a shell (an operator such as `&&` or `|`, a `$VARIABLE` the workflow does not set, `cd`, `FOO=1 cmd`) is refused by name with exit 2. The engine runs CI's commands without a shell, so such a change has to be written in a shape it reads, or teach `juniper-ci-tools/juniper_ci_tools/run_tests.py` the new shape in the same PR (other repos then need the next juniper-ci-tools release). `tests/test_run_tests.py` fails in the PR that makes it.
+A workflow command that needs a shell is refused by name with exit 2: an operator such as `&&` or `|`, a `$VARIABLE` left behind by [What a workflow variable becomes](#what-a-workflow-variable-becomes), `cd`, or `FOO=1 cmd`.
+
+The engine runs CI's commands without a shell, so such a change has to be written in a shape it reads, or teach `juniper-ci-tools/juniper_ci_tools/run_tests.py` the new shape in the same PR (other repos then need the next juniper-ci-tools release). `tests/test_run_tests.py` fails in the PR that makes it.
 
 #### Output and records
 
@@ -4296,6 +4316,8 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   A workflow change the runner cannot read therefore fails in the PR that makes it. Every option `--help` lists must appear in this document's section. PyYAML only.
 
   The engine's own suite moved with it, on 2026-11-26, to `juniper-ci-tools/tests/test_run_tests.py`, which `ci-ci-tools.yml` runs: 93 tests, in-process, on three fake checkouts of the shapes the ecosystem's specs take (juniper-ml's, juniper-data-client's and juniper-recurrence's). It covers selection, the exit codes, timeouts and process-group kills, the parallel re-run, `-k`, `--failed`, `--changed`, the child environment, the preflight and the report routing that this suite's fake checkout used to cover, and the strategies' own rules. `util/ad-hoc/2026-11-26_run_tests_engine_mutation_check.py` kills all 41 of its mutants.
+
+  What `expand` writes into a command, and what it leaves for the exit-2 refusal, is [What a workflow variable becomes](#what-a-workflow-variable-becomes).
 - `tests/test_local_main_sync.py` -- `util/local_main_sync.py` and the hooks it installs from `util/git_hooks/`, on throwaway repositories: a bare origin, a clone that plays GitHub (a pull request lands as one commit), and the checkout under test with `pull.rebase=true`. Git runs with the global and system config shut out and a ceiling above the temporary root.
   - It replays both halves of the 2026-11-29 incident. An add-then-revert pair on `main` becomes a lone revert once the add lands upstream. A merged pull request branch, then deleted, becomes a lone deletion once the pull request lands. `status` names the upstream commit each would undo.
   - `status`: level, behind and diverged; `--no-fetch` in either position; `=` and `M` marks; an empty net change, and a change a pull request already landed, both reported as losing nothing; an upstream-only change never blamed on the local commits; an add; a conflict; a missing `origin/main` and a directory outside any repository exit 2.
@@ -10066,6 +10088,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.113 | 2026-12-04 | [Running tests locally](#running-tests-locally) gains [What a workflow variable becomes](#what-a-workflow-variable-becomes): unquoted, `expand` writes a value only when every character is in `A-Za-z0-9._,:/@%+=-`; inside double quotes, anything but a quote, a backslash, `$`, a backtick and a newline, as one argument; an empty value is written; a value only CI knows is left; `$FLOORx` is the name `FLOORx`. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10672,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.113
 **Maintainer:** Paul Calnon
