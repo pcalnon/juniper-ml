@@ -285,9 +285,78 @@
    "status": "DONE"
   },
   "V4": {
-   "expected_shape": "a list of operating-point records with d, theta, an optional look-back, and per mode an eigenvalue (lambda_re, lambda_im) and |exp(z)| per gap (abs_exp_z: {gap: value}); see N7_SHAPE_DOC in the script",
-   "reason": "no N7 JSON under reports/2026-12-03_lmu-skill-reevaluation/l0 when the figures were generated",
-   "status": "PENDING"
+   "all_gated_checks_pass": false,
+   "checks": {
+    "C0": true,
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C3n": true,
+    "C4": true,
+    "C5": null,
+    "C6": false,
+    "C7": true
+   },
+   "findings": [
+    "C6: numpy's (the model's, N7's) eigenvalue error changes a dead count at 2 place(s) (checks.C6.failures)"
+   ],
+   "headline": {
+    "dead_within_one_gap_pairs": 1,
+    "numpy_eigenvalue_max_rel_err_by_d": {
+     "1": 0.0,
+     "12": 2.0351030144294497e-11,
+     "16": 2.7023869049082433e-09,
+     "2": 3.9466559686298855e-17,
+     "24": 0.0001307025718663686,
+     "3": 1.2189236357228013e-15,
+     "32": 0.21070493085775707,
+     "4": 2.1694592119205613e-15,
+     "6": 4.460756621546318e-14,
+     "8": 7.587106748627812e-14
+    },
+    "pairs": 388,
+    "points_with_a_mode_dead_across_span": 34
+   },
+   "json": "v4_dead_mode_map.json",
+   "partial_run": {
+    "generated_utc": "2026-12-04T00:51:21Z",
+    "other_files_unchanged": {
+     "changed": [],
+     "files": [
+      "determinism_check.json",
+      "survey_index.json",
+      "v1_architecture.dot",
+      "v1_architecture.json",
+      "v1_architecture.mmd",
+      "v1_architecture.png",
+      "v2_basis_and_delay.json",
+      "v2_basis_and_delay.png",
+      "v3_mode_impulse_responses.json",
+      "v3_mode_impulse_responses.png",
+      "v5_memory_trajectories.json",
+      "v5_memory_trajectories.png",
+      "v6_readout_weights.json",
+      "v6_readout_weights.png"
+     ],
+     "pass": true
+    },
+    "script": {
+     "path": "util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py",
+     "sha256": "ea07ec3f5f1e18616121cde7412e0f23570e5616f34bfb1f86f69ff251cd0a4f"
+    },
+    "subcommand": "figures --only V4",
+    "usage": {
+     "cpu_seconds": 19.811,
+     "cpu_system_seconds": 0.538,
+     "cpu_user_seconds": 19.273,
+     "maxrss_kb": 221320,
+     "wall_seconds": 19.718
+    }
+   },
+   "png": "v4_dead_mode_map.png",
+   "source": "reports/2026-12-03_lmu-skill-reevaluation/l0/n7_operating_points.json",
+   "source_sha256": "a1c9775396787747184aed6d1ac3e5b7091896e3975511e25d7c90bde6de16b6",
+   "status": "DONE"
   },
   "V5": {
    "checks": {
@@ -434,6 +503,14 @@
   "v3_mode_impulse_responses.png": {
    "bytes": 57201,
    "sha256": "078c067d17930a6cb77bde15d9b24adf7d3c8da0d2e51c3dc513d195934a922e"
+  },
+  "v4_dead_mode_map.json": {
+   "bytes": 455835,
+   "sha256": "5147f8d0ba49918f7e6ac6b04875a58ea6f28c93e712fb7442a77e98821c8e5c"
+  },
+  "v4_dead_mode_map.png": {
+   "bytes": 115279,
+   "sha256": "16b62a79a444aee3452881d5f5dcc673ffd52b4150de5b4d1c8496bceb970c5d"
   },
   "v5_memory_trajectories.json": {
    "bytes": 11395,
