@@ -1,0 +1,185 @@
+Lane R -- result review of figure V4 (line L3 follow-up), LMU skill-study reevaluation arc
+Brief: tmp/reeval/briefs/L3V4_REVIEW.md. Reviewed 2026-12-04 (UTC) against worktree HEAD 2a62abbc (origin/main 8341ef27
+holds the same l3/ tree, script and notes). Lane directory: tmp/reeval-l3v4-review/lane-R/ (LOG.md has one UTC line per
+step). Counts: BLOCKER 0, MAJOR 0, MINOR 4, NIT 6. Verdict: yes-with-fixes.
+
+Abbreviations: SCRIPT = util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py; NOTE =
+notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md; COMMENT =
+tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md; V4JSON = reports/2026-12-03_lmu-skill-reevaluation/l3/v4_dead_mode_map.json.
+
+======================================================================================================================
+RE-DERIVATION RECORD (what was re-derived, by which method, and whether it matched; not findings)
+======================================================================================================================
+R1  Re-run. `figures --only V4 --out-dir tmp/reeval-l3v4-review/lane-R/rerun_from_main`, started from MAIN's l3/ state
+    (V4 PENDING; manifest from `git show origin/main:`), not from the line's outputs (r2_prepare_rerun.py; 22.3 CPU s).
+    PNG byte-identical to the line's (sha256 16b62a79...970c5d); V4JSON equal but for activated_utc, verified_utc,
+    cpu_seconds, generated_utc; manifest equal but for partial_run times/usage and the JSON's hash; the 14 other files
+    untouched. MATCH. (r2b_compare_rerun.json, rerun_from_main.log)
+R2  Committed l3/ vs origin/main (r1_l3_vs_main.py): all 14 non-V4 files identical (PNGs by their LFS pointer oid and
+    size); manifest.json differs only under figures.V4 and the two new outputs entries, and its text without them is
+    identical; every recorded output hash equals the file on disk. MATCH. (r1_l3_vs_main.json)
+R3  Exact eigenvalues, by methods the line did not use (r3_eigen_and_counts.py, 13.9 CPU s): A's characteristic
+    polynomial three ways -- the closed-form denominator of the [d-1/d] Pade approximant of exp(-s), sympy's exact
+    charpoly, and Bareiss determinants of xI - A at x = 0..d with exact interpolation -- identical at all 21 d tested
+    (1-6, 8, 10, 12, 14, 16-24, 28, 32); its roots by an own Aberth-Ehrlich iteration (60 digits, circle seeds) and
+    Newton at 200 digits, CERTIFIED by exact rational evaluation of p and p' at each root (disks d|p|/|p'|, pairwise
+    disjoint: one root each; relative radius <= 9.2e-185 at d 32); root sum = trace, product = det. The line's stored
+    30-digit exact values agree within 2.9e-30 (storage-limited). MATCH.
+R4  numpy's error (pinned model's VariableStepLMUMemory(d, theta).lam after activate(), one BLAS thread; bit-equal to
+    the line's stored numpy eigenvalues at every d): max relative error identical under min-sum matching, bottleneck
+    matching (the smallest max any pairing allows) and nearest-exact-value: d 8 7.59e-14, d 12 2.04e-11, d 16 2.70e-9,
+    d 24 1.31e-4, d 32 0.2107. d 32 fastest mode: numpy -50.735, exact -42.048. MATCH. Also measured (not in V4):
+    d 17 8.5e-9, d 18 4.7e-8, d 19 8.4e-8, d 20 9.2e-7, d 21 4.3e-6, d 22 1.0e-5, d 23 4.4e-5, d 28 5.2e-2.
+R5  C6: dead within one gap, numpy against exact, equal at 388/388 pairs (with float and with exact-rational dt/theta);
+    across the window span (T recomputed: median over the rows' distinct (dataset, split) of window_elapsed_days.median)
+    the counts differ only at (32, 44, 32) and (32, 91, 64): numpy 8, exact 14, T/theta exactly 1.0; nearest exact
+    real parts to the threshold -36.74: -37.81 (below) and -36.32 (above), so not a knife edge. MATCH.
+R6  N7's stored per-gap summaries at ALL 97 tables / 388 pairs (all 39 d 16 tables included), recomputed through the
+    model's own step_matrices expression (lam * (dt / self.theta) of VariableStepLMUMemory(d, theta)): re_z_min,
+    re_z_max, abs_im_z_max and dt_over_theta bit-equal, n_modes = d, dead counts equal; the one dead pair is
+    (16, 2.2, 32) dt 4, 4 of 16, re_z_min -37.85 (16.44 decades). Every table's gap list is [1, 2, 3, 4], each gap
+    present in the rows' own splits (r6_gap_sets.json). MATCH.
+R7  DEFECT counts per point against cell_grades.json ROW BY ROW (r4_defect_counts.py): membership equal at 97/97, every
+    N7 row's cell_grade equals its cell's grade, a third mapping path (L0-N's n7_graded.json window sets) agrees; all
+    1,220 rows re-graded with PR-6.3's gates; per-point n_rows / DEFECT here / DEFECT as a cell equal V4JSON at 97/97;
+    169 DEFECT-here rows at 23 points; d 16: 121 rows at 19 points, 17 of them with a mode dead across the span (the
+    other two: theta 63, lb 64 and theta 370, lb 256; r7_cross.json); the dead pair's 12 rows all DEFECT; 89 DEFECT cells
+    at d 16; every d 24 and d 32 cell DEFECT; d 8's 15 span-dead points carry no DEFECT row. MATCH.
+R8  Gates on both scripts: G-TMP and home-path PASS, CodeQL prescreen 0, unused module loop variables 0, no
+    `lambda x: f(x)`, flake8 F/E9 clean, no implicit string concatenation in a list/tuple/set (own checker r8, self-
+    tested on known positives), no trailing whitespace, final newline, AST parses, no debug statements. black, isort,
+    flake8 and bandit hooks are scoped to scripts/ and tests/ (.pre-commit-config.yaml), so not applicable. PNG
+    115,279 bytes. American spelling in all new text (the one British form on a changed note line, "standardised",
+    is pre-existing rule (5) text).
+R9  Full-run code path (read, not run): the diff touches only the docstring, two imports, the V4 section, the driver
+    and argparse; V1-V3, V5, V6 code is unchanged and called in the same order with the same arguments; V4 still runs
+    last and uses mpmath.workdps contexts. Only new effect on V1-V3/V5/V6: the pre-registration check (L3V4R-4).
+R10 Figure judged at full resolution (crops/): legible at 97 points (13.5 px rows, 6 pt labels; the d 16 rows read as
+    well as any); the panels (e) span column and (f) bars equal V4JSON point by point for d 8 and d 16; no label claims a
+    mechanism; plan Part 8's "|exp(z)| per mode" is met through the brief's allowed equivalent (fastest mode's |exp(z)|
+    per gap plus the fraction dead), which the note states.
+
+======================================================================================================================
+FINDINGS
+======================================================================================================================
+ID: L3V4R-1
+SEVERITY: MINOR
+LOCATION: tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md:14 (the comment's bold headline)
+DEFECT: "The eigenvalues themselves are inaccurate from d 24" states a threshold V4 never measured. V4 computed numpy's
+  eigenvalue error only at the d the study ran, so nothing between d 16 (2.7e-9) and d 24 (1.3e-4) was measured. Measured
+  here: 9.2e-7 at d 20, 4.3e-6 at d 21, 1.0e-5 at d 22, 4.4e-5 at d 23; numpy's eigenvalue error passes PR-6.3's 1e-6
+  gate between d 20 and d 21. On #248, whose subject is the d at which accuracy is lost (L0's N3: DEFECT from d 20),
+  "from d 24" reads as a measured onset and misleads.
+EVIDENCE: tmp/reeval-l3v4-review/lane-R/r3_eigen_and_counts.py -> r3_eigen_and_counts.json (eigen.<d>.
+  numpy_max_rel_err_minsum_matching / _bottleneck_matching), r3.log.
+FIX: fixes.json L3V4R-1: scope the headline to "the study's d 24 and d 32 (only the d the study ran were measured)".
+
+ID: L3V4R-2
+SEVERITY: MINOR
+LOCATION: tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md:21-23 and 28-29
+DEFECT: The d 32 narrative ("the exact fast modes cluster between Re -40 and -42, and numpy spreads them out to -50.7")
+  points the wrong way: spreading the fast modes out would add dead modes, yet numpy has fewer (8 against 14). The exact
+  spectrum's eight fastest conjugate pairs lie between Re -42.05 and -36.32; in their place numpy's has three pairs
+  beyond them (-43.00, -47.94, -50.74), one at -37.08 and four bunched at -35.27 to -35.21, where the exact spectrum has
+  none. At span / theta 1.0 the threshold is Re lambda < -36.74: seven exact pairs lie below it, four of numpy's; the
+  count falls because four of numpy's pairs sit just above it. "Between -40 and -42" also covers only the five fastest
+  pairs; the seven dead ones reach -37.81. The numbers -50.74, -42.05, 14 and 8 are right.
+EVIDENCE: r5_d32_pairs.py -> r5_d32_pairs.json (pairs by minimum total distance and set-level counts, from V4JSON's
+  values, whose exact ones R3 certified within 2.9e-30); r3_eigen_and_counts.json eigen.32.exact_re_sorted /
+  numpy_re_sorted and span_margins_at_differences.
+FIX: fixes.json L3V4R-2 (two entries: the set-level description, and the threshold sentence after "8 with numpy's").
+
+ID: L3V4R-3
+SEVERITY: MINOR
+LOCATION: NOTE:64 (rule (8): "A text panel stating every check was in the code before any value. Post hoc (after the
+  first drawing): ...")
+DEFECT: The post hoc list is incomplete. After the first values (00:37:42Z; tmp/reeval/l3v4/LOG.md step 5d "summary
+  lines"), the text panel's C6 line gained its list of failures and "numpy's fastest mode is off by 1.0e-05 at d 24,
+  2.1e-01 at d 32" (new `exact_vs_numpy_by_d`), and its "Dead within one gap" line gained the pair's details including
+  "12 of its 12 cells DEFECT" (new `one_gap_dead`); (b)'s annotation also moved. None changes a count, but V4's own
+  rules (decision_rules.md section 8) require such changes labelled post hoc, and the proposed #248 text's section 2
+  quotes the post hoc statistic.
+EVIDENCE: tmp/reeval-l3v4-review/lane-R/v4_draft_vs_final.diff: tmp/reeval/l3v4/v4_block.py.txt (written 00:35Z, before
+  any value) against the final V4 section (SCRIPT lines 1501-2175).
+FIX: fixes.json L3V4R-3: add the two text-panel extensions and the moved label to rule (8)'s post hoc list.
+
+ID: L3V4R-4
+SEVERITY: MINOR
+LOCATION: SCRIPT:2209-2213 (`selected = [...]`; `prereg_check = check_prereg() if "V4" in selected else None`) and
+  :1550-1555; NOTE:9 (Provenance: "Line L3 is not gated by ...preregistration_phase1.md") and NOTE:64 (rule (8))
+DEFECT: A full `figures` run selects V4, so it now checks the pre-registration first and raises SystemExit on a mismatch
+  before drawing V1-V3, V5 or V6, which L3 deliberately left ungated. PR-1.3 is still PROPOSED, so the file is expected
+  to move. The note's Provenance line still says L3 is not gated, and rule (8) speaks of V4 only. (Workaround exists:
+  `figures --only V1 V2 V3 V5 V6`.)
+EVIDENCE: the lines cited; COMMON_RULES_S2.md ("Its PR-1.3 (the Q6 table) is still PROPOSED").
+FIX: fixes.json L3V4R-4 (state it in the Provenance line). Alternative in code: in a full run, record V4 as REFUSED
+  with the reason and draw the other figures.
+
+ID: L3V4R-5
+SEVERITY: NIT
+LOCATION: SCRIPT:1933 (subtitle "every count is checked against N7 and against exact eigenvalues"), :2007 ("Checks (each
+  number by two paths)"), :1890 with :1816 (C5 "above 1e-12 from d 12, above 1e-6 from d 24"), :2119 ("light gray: gap
+  absent at that point"); the PNG
+DEFECT: The figure's text claims more than it checks: the window-span counts have no N7 counterpart (exact eigenvalues
+  only), and the DEFECT-here counts and the span T rest on one path (N7's stored grades, re-derived from N7's stored
+  errors). "From d 12" / "from d 24" are firsts among the study's d only (2.8e-12 at d 10, 4.3e-6 at d 21). The (e)
+  legend's absent-gap shade never occurs: all 97 tables have gaps 1 to 4.
+EVIDENCE: r3_eigen_and_counts.json (d 10, d 21); r6_gap_sets.json (one distinct gap list over 97 tables);
+  crops/left_text.png, crops/bottom_legend.png.
+FIX: only at the next V4 redraw (it changes the PNG, V4JSON, the manifest's V4 entry and the note's script sha256, so
+  it is not in fixes.json): "every within-gap count is checked against N7, and every count against exact eigenvalues";
+  "Checks and what the map shows"; "... from d 24 among the study's d"; drop or qualify the absent-gap legend.
+
+ID: L3V4R-6
+SEVERITY: NIT
+LOCATION: NOTE:59 (V4 row, "the point's study cells (N7 rows)"); figure panel (f) legend "cells (N7 rows) at the point"
+DEFECT: At (d 8, theta 91, lb 64) and (d 16, theta 91, lb 64) six N7 rows each hold two study cells (configured theta 91
+  and data-driven theta 91, same grade: FAITHFUL at d 8, ADEQUATE at d 16), so the bar counts six fewer cells than
+  cell_grades.json maps there (178 rows, 184 cells at d 16). No DEFECT count changes.
+EVIDENCE: r4_defect_counts.json ("cells_sharing_one_row"); V4JSON operating_points[].cells_sharing_a_row (6 at both).
+FIX: fixes.json L3V4R-6.
+
+ID: L3V4R-7
+SEVERITY: NIT
+LOCATION: tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md:29-30
+DEFECT: "The study's d 24 and d 32 cells are already DEFECT by N3 and N4": the cells are graded by gate G1
+  (cell_grades.json: 24 of 24 at d 24 and 24 of 24 at d 32 DEFECT); N3 and N4 grade the memory at those d.
+EVIDENCE: r4_defect_counts.json ("cell_grades_by_d"); notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-
+  IMPLEMENTATION-AUDIT.md section 6 (rows N3, N4, G1).
+FIX: fixes.json L3V4R-7.
+
+ID: L3V4R-8
+SEVERITY: NIT
+LOCATION: NOTE:64 (rule (8): "this item is its durable copy.")
+DEFECT: The durable copy drops the record's section 0 (what was read before the rules were written), which is lost when
+  the gitignored tmp/ is cleared.
+EVIDENCE: tmp/reeval/l3v4/decision_rules.md section 0; tmp/reeval/l3v4/LOG.md step 2b.
+FIX: fixes.json L3V4R-8.
+
+ID: L3V4R-9
+SEVERITY: NIT
+LOCATION: util/ad-hoc/2026-12-04_lmu_reeval_l3_v4_output_checks.py:125 (`finish`)
+DEFECT: The new check script neither holds nor records the pre-registration's sha256 (nor the plan's, which L3 records
+  instead), against COMMON_RULES.md ("Every script you write holds that sha256 as a constant ... and records it"). Its
+  reports are scratch, so the impact is low.
+EVIDENCE: the file has no prereg or plan constant; its reports (tmp/reeval/l3v4/check_C*.json) carry neither.
+FIX: add the pre-registration path, version and sha256 as constants and record {path, version, sha256, matches} in
+  finish()'s report (refusing is optional: it reads no study data). Code; not in fixes.json.
+
+ID: L3V4R-10
+SEVERITY: NIT
+LOCATION: NOTE:59 (V4 row)
+DEFECT: The row cites the gitignored draft tmp/reeval/l3v4/PROPOSED_ISSUE_TEXT.md as where the #248 comment is, and
+  states C8 to C10's results without naming their reports (also gitignored scratch).
+EVIDENCE: the row; tmp/reeval/l3v4/check_C8_rerun.json, check_C9_untouched.json, check_C10_full_as_written.json,
+  check_C10_full_posthoc_drop_plan_sha.json.
+FIX: fixes.json L3V4R-10 (two entries); replace the draft's path with the posted comment's link once it exists.
+
+======================================================================================================================
+Lane files: LOG.md, r1_l3_vs_main.py/.json, r2_prepare_rerun.py/.json, rerun_from_main/ (+ .log), r2b_compare_rerun.py/
+.json, r3_eigen_and_counts.py/.json (+ r3.log), r4_defect_counts.py/.json, r5_d32_pairs.py/.json, r6_gap_sets.py/.json,
+r7_cross.py/.json, r8_implicit_concat.py (+ r8_selftest_input.txt), r9_make_fixes.py, fixes.json, v4_draft_vs_final.diff,
+v4_section_final.py.txt, l3_script_vs_main.diff, note_vs_main.diff, note_main.md.txt, plan_v4row_v05/06.txt, crops/.
+CPU: about 4 minutes in all (a first r3 run, stopped after 3.2 CPU minutes when its Aberth stage stagnated below the
+attainable accuracy and its certificate dropped the mantissa's sign, both fixed before the run of record; the rerun
+22.3 s; r3 of record 13.9 s; the rest under 10 s); at most 2 processes at once.
