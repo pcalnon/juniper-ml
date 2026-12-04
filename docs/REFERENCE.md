@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.109
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -90,6 +90,7 @@
 - [Required-Context Ruleset Writer](#required-context-ruleset-writer)
 - [Ruleset Scope Guard](#ruleset-scope-guard)
 - [Sibling Packages](#sibling-packages)
+- [A plain-text TSV is invisible to spelling verify](#a-plain-text-tsv-is-invisible-to-spelling-verify)
 - [Version History](#version-history)
 - [Build and Release](#build-and-release)
 - [Flood-Remediation CI Gates](#flood-remediation-ci-gates)
@@ -9996,6 +9997,92 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 
 ---
 
+## A plain-text TSV is invisible to spelling verify
+
+The British-to-American sweep is `util/ad-hoc/2026-11-28_british_spelling_sweep.py`. `verify` proves a working-tree diff against a base is mapped respellings only. The diff it reads is `git diff --word-diff=porcelain --word-diff-regex=[A-Za-z0-9_#-]+` with the pathspec `*.md`, `*.markdown`, `*.txt`. A `.tsv` is outside that pathspec. A clean `verify` says nothing about `reports/e2e/<run>/statuses.tsv`.
+
+The comparison is the working tree against `--base` (default `HEAD`). On a clean checkout of a commit that already contains the respellings, that diff is empty and `verify` exits 0. Pass the commit the sweep started from. The same default applies to the column check below.
+
+### Naming a TSV with `--plain-text`
+
+`scan` and `apply` convert tracked `*.md` and `*.markdown` files, plus every path `--plain-text` names. `tracked_plain_texts` accepts a tracked regular file (`100644` or `100755`) outside any `tmp/` directory. It does not look at the suffix. The help text says a text file of any type (`.txt`, `.tsv`, `.md.in`).
+
+Each named file is split into lines and passed through `layout_of`, the same CommonMark-shaped layout as a Markdown document.
+A `statuses.tsv` row does not start with `|` (`TABLE_ROW_RE`) and is not blank, so consecutive rows stay one paragraph, and an inline span can cross a line end inside it (`paragraph_end`).
+A double quote that opens on one row can close on a later row.
+The decisions file records four such words in `reports/e2e/20260811T010700Z/statuses.tsv`: two `behaviour`, one `portalled`, and one `labelled`.
+That last word sits outside the UI string's own quotes; the cross-row quote is what marked it quoted.
+Decision rows settle them.
+
+The tool records an open hole with no instance in the follow-up's review: a lone backtick in a `--plain-text` TSV can pair across rows the same way and put a row's notes inside a code span. A code span is an excluded context, so `rule_decision` keeps the word, and the review list does not include `ctx == "code"`. The British word stays, and `review.tsv` does not show it. Read the notes column after a TSV apply.
+
+Do not pass a `.json` file to `--plain-text`. The document list is tracked Markdown plus the paths you name. The Overtoad's ruling of 2026-12-04 leaves agent prose inside `.json` as data.
+
+### The column check
+
+`verify` cannot see the TSV, so `util/ad-hoc/2026-12-04_british_spelling_sweep_tsv_column_check.py` compares each named TSV with `git show BASE:path`. It loads the sweep module beside itself and uses that module's `load_mapping`, `WORD_RE` (`[A-Za-z]+`) and `match_case`.
+
+A file passes when all of these hold:
+
+- `git show BASE:path` succeeds. Otherwise the report says `not in <ref>`.
+- The line count is unchanged.
+- Line 1, the header, is byte-identical and contains `--column` (default `notes`). The column index is that header split on tabs.
+- A changed line has the same number of tab-separated fields.
+- Every field except that column is byte-identical. A change in `row_id`, `status` or `screenshots` is `changed outside notes`.
+- The named column differs only where a British word became its mapped American form in the same case (`match_case`). The two fields must contain the same number of letter-runs, in the same order, and every non-letter character, including tabs and quotes, must match.
+
+```bash
+python3 util/ad-hoc/2026-12-04_british_spelling_sweep_tsv_column_check.py \
+  --gb-dict PATH/dictionary_en-GB_to_en-US.txt \
+  --base <commit-the-sweep-started-from> \
+  --column notes \
+  reports/e2e/<run>/statuses.tsv
+```
+
+`--gb-dict` is codespell's `dictionary_en-GB_to_en-US.txt`, the same file `verify` requires. Name every changed document TSV: `git diff --name-only BASE -- '*.tsv'`, then leave out the sweep's own lists, `util/ad-hoc/2026-11-28_british_spelling_sweep_decisions.tsv` and `util/ad-hoc/2026-11-29_british_spelling_sweep_pinned.tsv`. A path you omit is not checked. The script finds the checkout as the grandparent of its own file, so it has to stay at `util/ad-hoc/`.
+
+Exit **0** when every change is explained. Exit **1** when any is not: the report prints `UNEXPLAINED` lines and `unexplained changes: N`. Exit **2** when argparse rejects the invocation (`--gb-dict` is required, and at least one TSV is required). The summary line is the total respelling count, the file count, and each distinct British-to-American pair with its count.
+
+A passing check proves placement and form. It does not prove the word was prose. A respelling inside a quoted UI string, an element id, or quoted tool output in the named column still passes. A person still reads each change. The four words above are the record of that read for one file.
+
+### Who reads `statuses.tsv`
+
+`util/ad-hoc/e2e_matrix_fill.py` keeps `row_id` and `status` from the TSV (`row_id` mapped to the stripped status).
+`util/ad-hoc/e2e_row_coverage.py` takes the first tab field as the row id.
+`util/ad-hoc/e2e_append_statuses.py` writes `row_id`, `status`, `notes` and `screenshots`, and matches an existing row with `split("\t", 1)[0]`.
+The notes text it writes comes from the JSON input, not from the cell already in the file.
+A notes-only respelling does not move a row's status or change which row those three tools select.
+
+### Rulings of 2026-12-04
+
+The sweep's module docstring records the rulings a later run still applies:
+
+- A verbatim quotation of a pinned juniper-ml document converts in the quoting file. The pinned file stays byte-identical (`--pinned`).
+- A planned pull-request title written in a code span converts when a `--decisions` row says convert. That row overrides the code-span context. The same override covers a table row that quotes the title.
+- The agent-written `notes` column of `reports/e2e/<run>/statuses.tsv` converts. Name each file with `--plain-text`, then run the column check against the pre-sweep commit.
+- Agent prose inside `.json` stays data.
+
+`EXTRA_WORDS` gained `annualised`, `maximiser`, `initialisers`, `overparametrised` and `operationalisations` in that follow-up. `SUSPECT_ALLOW` gained `familywise` and the surnames `mueller` and `halling`. A later scan uses those lists.
+
+### Operator pitfalls
+
+| What you see | What it is |
+|--------------|------------|
+| `verify` exits 0 while a `statuses.tsv` changed | Its pathspec is `*.md`, `*.markdown`, `*.txt`. Run the column check on every changed document TSV |
+| `verify` or the column check exits 0 and reports 0 respellings | `--base` defaulted to `HEAD`, and the working tree matches that commit. Pass the commit the sweep started from |
+| Notes words were classified as quotations | `--plain-text` lays the TSV out as one Markdown paragraph, so a double quote can pair across rows. `reports/e2e/20260811T010700Z/statuses.tsv` is the instance |
+| The column check exits 0 and a UI string in notes was respelled | The check does not read context. It accepts any mapped respelling in the named column |
+| `not in <base>` | That path is not a blob at `BASE`. Paths are repository-root relative |
+| `the header changed` | Line 1 must be byte-identical. A new or renamed column fails the file before any notes word is accepted |
+| `changed outside notes` | `row_id`, `status`, `screenshots`, or any other column moved. The default `--column` is `notes` |
+| A British word in notes survived, and `review.tsv` has no row for it | Open hole the tool records: a lone backtick can pair across TSV rows. A code span is excluded, so the word is kept and is not listed |
+
+Source: `util/ad-hoc/2026-11-28_british_spelling_sweep.py` (`verify`'s pathspec, `tracked_plain_texts`, `layout_of`, `paragraph_end`, `TABLE_ROW_RE`, `rule_decision`, `EXTRA_WORDS`, `SUSPECT_ALLOW`, and the rulings in the module docstring) and `util/ad-hoc/2026-12-04_british_spelling_sweep_tsv_column_check.py` (`field_respellings`, `check_file`, `main`).
+The four cross-row quotations are rows in `util/ad-hoc/2026-11-28_british_spelling_sweep_decisions.tsv` for `reports/e2e/20260811T010700Z/statuses.tsv`.
+The readers are `util/ad-hoc/e2e_matrix_fill.py`, `util/ad-hoc/e2e_row_coverage.py` and `util/ad-hoc/e2e_append_statuses.py`.
+
+---
+
 ## Version History
 
 > **Four version numbers below are claimed twice** — `0.6.19`, `0.6.27`, `0.6.40` and
@@ -10066,6 +10153,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.109 | 2026-12-04 | A `--plain-text` TSV is invisible to the spelling sweep's `verify` (pathspec `*.md`, `*.markdown`, `*.txt`). [A plain-text TSV is invisible to spelling verify](#a-plain-text-tsv-is-invisible-to-spelling-verify) says to pass the pre-sweep commit, how a quote pairs across `statuses.tsv` rows, and what `util/ad-hoc/2026-12-04_british_spelling_sweep_tsv_column_check.py` proves (one column, mapped respellings only) and what it does not (that the word was prose). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10737,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.109
 **Maintainer:** Paul Calnon
