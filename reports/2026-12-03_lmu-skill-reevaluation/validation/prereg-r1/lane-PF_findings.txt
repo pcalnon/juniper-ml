@@ -143,7 +143,7 @@ DEFECT    A step is a split defect only when its factor is within 5% of the spli
           pass. So LD1 would "list, not rule" the four known `market_cap` defects. Unless LD2 catches them (GOOGL's
           zero rows only), `market_cap` is ruled USABLE for AAPL, NVDA and AMZN, and the DATA factor's corrected level
           (PR-7.1) keeps the defect. PR-4.3's 2%-of-the-next-filing check has the same blind spot: a filing reports
-          shares, not market capitalisation.
+          shares, not market capitalization.
 EVIDENCE  PLAN:165 (Part 3.3's step factors); STUDY:48-50 (A.2: total shares and market cap are inputs)
 FIX       FIXES PF-2: a share-derived column is tested on its implied share count (market_cap / close), is defective
           wherever its share count is, and has its correction checked on the implied count.
@@ -257,7 +257,7 @@ DEFECT    The table is correctly marked PROPOSED, but it departs from Q6's words
           (i)   Q6's metric is "prediction accuracy". U1 thresholds an economic value (a net-of-cost return); the hit
                 rate is only reported.
           (ii)  "Maximize ... above the minimum, acceptable threshold" becomes a "reported as" column. No rule
-                maximises.
+                maximizes.
           (iii) "Higher priority given to shorter time intervals" becomes the running and reporting order. U1's "Holm
                 across the horizons tried" weighs the horizons alike, and "tried" leaves the family open: an untried
                 horizon escapes the correction.
@@ -303,9 +303,9 @@ FIX       FIXES PF-11: a pooled claim replicates on both C3 universes after the 
 PF-12  MAJOR
 LOCATION  PR-1.3 U3 row (PREREG:92)
 DEFECT    QLIKE is given no form, and "the mean QLIKE ratio (model over baseline) below 1 + delta_3" depends on it.
-          - In the common unnormalised form, ln F + RV/F, daily losses are negative (ln of about 3e-4 is about -8).
+          - In the common unnormalized form, ln F + RV/F, daily losses are negative (ln of about 3e-4 is about -8).
             A worse model then has a ratio below 1 and passes: the rule inverts.
-          - The normalised form, RV/F - ln(RV/F) - 1, is non-negative but infinite where RV = 0, a zero return.
+          - The normalized form, RV/F - ln(RV/F) - 1, is non-negative but infinite where RV = 0, a zero return.
           - "Mean QLIKE ratio" also reads as a mean of per-row ratios, which PLAN forbids for T1.3.
           - "A stated positive minimum" is never stated.
 EVIDENCE  PREREG:92, 114-116; PLAN:728 ("never a mean of per-series ratios")
@@ -374,7 +374,7 @@ FIX       FIXES PF-16, PF-16b, PF-16c.
 PF-17  MAJOR
 LOCATION  PR-5.2 (PREREG:284-291); PR-5.4 (294-302); PR-2.4 (188); PR-2.1 (148-149)
 DEFECT    (i)   SUPPORTED ("unpredictable") needs two eligible effects, not necessarily independent; REFUTED needs two
-                independent ones. The asymmetry favours "returns are unpredictable", the bias PLAN's Risks table
+                independent ones. The asymmetry favors "returns are unpredictable", the bias PLAN's Risks table
                 assigns this file to guard.
           (ii)  PR-5.2 screens only "a source reporting return or volatility skill", so the nulls SUPPORTED rests on
                 are unscreened. PLAN's E5 row requires sources "that pass RQ9's screen".
@@ -439,7 +439,7 @@ DEFECT    PR-8.2 attributes util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py and
             sha256 checks of the model files, of the 0.8.1 wheel's _folds.py, routers/crossval.py and _readout.py,
             and of the harness.
           - The helper is being written concurrently and is outside this review, so binding scripts to it binds them
-            to unreviewed behaviour unless the checks are stated here.
+            to unreviewed behavior unless the checks are stated here.
           - Q7's phases (Phase A on JuniperCascor1; Phase C's move after parity) are absent.
 EVIDENCE  PLAN:241-250, 283-299; HANDOFF:121-132, 153-156
 FIX       FIXES PF-22.
@@ -523,7 +523,7 @@ FIX       FIXES PF-31.
 
 PF-32  MINOR
 LOCATION  PR-5.1 (PREREG:280-283)
-DEFECT    "Other asset classes are catalogued for RQ5 and RQ7 only" shuts out non-equity financial series from RQ3
+DEFECT    "Other asset classes are cataloged for RQ5 and RQ7 only" shuts out non-equity financial series from RQ3
           ("financial time series"), RQ6 and RQ8. No book is admissible, though L2, which shares L1's corpus, grades
           "textbook consensus".
 EVIDENCE  PLAN:502-519, 596-598
