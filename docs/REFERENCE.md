@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.96
+**Version:** 0.6.98
 **Status:** Active
-**Last Updated:** 2026-12-03
+**Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -5425,6 +5425,11 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
   One more character is over: control acks `Message too large` and closes **1009** without reading another frame and without spending a rate-limit token; worker registration closes **4005**; the worker message loop sends the error and keeps the socket. `/ws/training` does not measure text length.
   Operator surface: [A WebSocket text frame that fills 65536 characters is delivered](#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
 - **Task reassignment is a strict greater-than** — `_check_task_timeouts` requeues only when `(now - dispatched_at) > task_reassignment_timeout` (default 120s). Equality stays assigned. The sweep is every `health_check_interval` (default 10s) after `start_monitor()`, and it does not cancel the socket. See [A task assigned for exactly the reassignment timeout stays assigned](#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned).
+- **A refused result keeps its task** — three returns from `_handle_task_result` do not call `release_worker_tasks`. The worker stays busy, `tasks_failed` does not move, and the `_try_dispatch_task` that follows sends nothing.
+  More than `_MAX_ATTACHMENTS` (32) names is `Too many binary attachments`, before any binary `receive()`. A sum over `_MAX_TOTAL_BINARY_SIZE` is `Binary attachments exceed total size limit`.
+  No `task_id`, or a `task_id` of no task, returns from `submit_result` before `parse_result` (log `Result for unknown task`) and the handler sends `result_ack` status `rejected`. The task stays until the reassignment sweep (default 120 s), a new round, or `cancel_round()`.
+  One frame over `_MAX_BINARY_SIZE`, or text where a binary frame was expected, does call `release_worker_tasks(..., free_worker=True)`, so that dispatch can assign. A `parse_result` of `None` for a task this worker owns frees the worker and requeues that task.
+  Operator surface: [A WebSocket text frame that fills 65536 characters is delivered](#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
 - **WS tunables are declared, not implicit** — `websocket/tunables.py` holds all eleven settings fields the WebSocket handlers read, each with its default and a `security` flag. Six are security controls: the Origin allowlist, the control-endpoint kill switch, the control rate limit, and the three handshake-cooldown parameters. Call sites pass only a name; the default lives in the registry.
   - The `getattr`-based decoupling is deliberate and kept — the shared package still never imports a consuming service's settings class. What changes is that a miss which looks like a misspelling now logs a WARNING naming both spellings, instead of silently reverting a security control to a library default forever (`ws_control_rate_limit_per_second` vs `..._per_sec`).
   - `resolve()` on an undeclared name raises rather than defaulting; `audit(settings)` is the boot-time counterpart, reporting defaulted security controls and suspected typos. Closes APD-SVCCORE-003 / -010. `tests/test_ws_tunables.py` pins the pre-refactor defaults byte-for-byte and source-scans both handlers so registry and call sites cannot drift.
@@ -9715,11 +9720,15 @@ Binary attachments on `/ws/workers` use the same `>` test, on `len(bytes)`:
 
 | Check | Admitted | Over the cap |
 |-------|----------|--------------|
-| One frame | `len == 104857600` (`100 * 1024 * 1024`) is kept and can be submitted | One more byte: `Binary frame too large`, and `release_worker_tasks(..., free_worker=True)` runs |
-| Sum of one result | `total == 104857600` is submitted. `_MAX_TOTAL_BINARY_SIZE` equals the per-frame cap and is a separate constant | One byte over: `Binary attachments exceed total size limit`. That return leaves the task assigned |
-| Declared names | Exactly **32** attachments are received | **33** is `Too many binary attachments` before the first binary `receive()` |
+| One frame | `len == 104857600` (`100 * 1024 * 1024`) is kept and can be submitted | One more byte: `Binary frame too large`, and `release_worker_tasks(..., free_worker=True)` runs, so the dispatch that follows can assign |
+| Sum of one result | `total == 104857600` is submitted. `_MAX_TOTAL_BINARY_SIZE` equals the per-frame cap and is a separate constant | One byte over: `Binary attachments exceed total size limit`. That return does not free the worker: the task stays assigned, `tasks_failed` does not move, and the dispatch that follows sends nothing |
+| Declared names | Exactly **32** attachments are received | **33** is `Too many binary attachments` before the first binary `receive()`. That return does not free the worker either |
 
 On a stock uvicorn the per-frame 100 MiB check never fires: the server has already closed the connection (**1009**) on any frame over 16 MiB. The 100 MiB total still can: a result may declare 32 attachments, and seven of 16 MiB exceed it. The per-frame allocation that can actually happen is `ws_max_size`.
+
+The name-count and sum returns are not that per-frame path. Neither calls `release_worker_tasks`. `tasks_failed` does not move, and the `_try_dispatch_task` after `_handle_task_result` sends nothing, until the reassignment sweep (default 120 s), a new round's `submit_tasks`, or `cancel_round()`.
+
+A result `submit_result` cannot match is the same hold, with a different reply. No `task_id`, or a `task_id` of no task, returns before `parse_result` (the log is `Result for unknown task`) and the handler sends `result_ack` with status `rejected`. A `parse_result` of `None` for a task this worker owns is not that path: `complete_task(..., success=False)` frees the worker and appends the task to `_unassigned_tasks`, so the dispatch that follows can assign.
 
 Shipped tests pin the control over-cap close (`"x" * (65536 + 1)` → 1009) and that a second over-cap frame is never read (`test_recv_loop_rejects_oversized_message`, `test_oversized_frame_cannot_be_repeated_on_one_connection` in `juniper-service-core/tests/test_websocket_control_stream.py`). They do not pin the equality arm; `juniper-service-core/tests/test_ws_frame_exact_cap.py` does: a 65536-character control command, pong, registration and heartbeat are each handled, and one character more closes the control channel or the registration, or is refused on an open worker connection, which stays up.
 
@@ -9801,6 +9810,7 @@ Control receives rejects malformed/non-object JSON with close **1003** rather th
 | Worker TLS "enabled" but presents no chain | Half-config — `TLSConfig` raises `ValueError` when only one of `cert_file` / `key_file` is set; supply both. |
 | One noisy IP throttles authenticated clients | Expected only for unauthenticated traffic — `RateLimiter` keys authenticated requests as `key:<api_key>`, so confirm the caller is actually sending `X-API-Key`. |
 | Two `task_assign` frames while the first task runs | A mid-task heartbeat must ack without dispatching — confirm the idle guard. Four things free a worker that is still computing. Three let its next heartbeat pass that guard: a timeout sweep (the row for another `task_assign` after a timeout warning), a new round's `submit_tasks`, which releases each worker still holding an unfinished task of the previous round, and `cancel_round()`, which releases each worker holding an unfinished task of its round. The fourth is a mid-result transport abort (expected-binary-got-text / oversize): `release_worker_tasks(..., free_worker=True)` requeues whatever unfinished task the worker holds and frees it, even when the aborted result was a late one for a dropped task, so the dispatch right after it hands the worker the next task while it still holds the requeued one. Otherwise the dispatch that follows the worker's late, refused result sends nothing while it holds the new task, since `get_next_assignment` refuses a worker the registry has busy. juniper-service-core 0.7.2 and earlier ignore `assign_task`'s `False` there and can send a third, leaving the worker two tasks of which the registry tracks one. |
+| Worker stays on its task after `Too many binary attachments`, `Binary attachments exceed total size limit`, or `result_ack` `rejected` | Expected. Those returns do not call `release_worker_tasks`, and `tasks_failed` does not move. The next dispatch sends nothing until the reassignment sweep (default 120 s), a new round, or `cancel_round()`. A per-frame oversize, text where bytes were expected, or `parse_result` of `None` on an owned task does free the worker. |
 | GPU or last-task duration stays hot after the worker went idle | The heartbeat omitted the field or sent JSON `null`. A reported `0` replaces the prior reading. [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites). |
 | Registry still lists a worker aged exactly one timeout (the idle count already omits it) | `is_alive` is strict `<`. That worker is in `get_stale_workers`. The health monitor deregisters it; `get_next_assignment` can still hand it a task until that sweep. |
 | p50 is missing and there is no malformed-snapshot log | The duration window has fewer than two samples. One sample is not a percentile. |
@@ -10052,6 +10062,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.94  | 2026-12-03 | Corrections to the refusal of a `duplicate_window` of 1 or 2 (0.6.93), from the code lens of ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`: the Duplicate window paragraph of § Worker Result Anomaly Detector says the refusal is unreleased (fixed on `main`; first in the next juniper-service-core release, 0.8.0; 0.7.2 and earlier accept such a window silently), and the section's gate line names `test_anomaly_detector_window_refusal.py`. |
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
+| 0.6.98  | 2026-12-04 | A refused result keeps its task (already on `main`, ruling 53). The frame table's name-count and sum cells say those returns do not free the worker. § Shared Service-Core Contracts gains that bullet, and one troubleshooting row names the three replies. A per-frame oversize, text where bytes were expected, and a `parse_result` of `None` for an owned task do free the worker. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10634,6 +10645,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-03
-**Version:** 0.6.96
+**Last Updated:** 2026-12-04
+**Version:** 0.6.98
 **Maintainer:** Paul Calnon
