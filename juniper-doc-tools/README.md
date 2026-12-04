@@ -66,9 +66,9 @@ External URLs (`http`, `https`, `mailto`) and embedded images are skipped.
 
 ### Destination whitespace
 
-Whitespace between the parentheses and the destination is not part of the path or the fragment. `validate_file` applies `str.strip()` before it splits on `#` and before it classifies a cross-repo link. The characters removed are those for which Python's `str.isspace()` is true. A space, a tab, a carriage return, and a non-breaking space (`U+00A0`) are among them.
+Whitespace between the parentheses and the destination is not part of the path or the fragment. `validate_file` applies `str.strip()` before it splits on `#` and before it classifies a cross-repo link. The characters removed are those for which Python's `str.isspace()` is true. A space, a tab, and a non-breaking space (`U+00A0`) are among them. A carriage return, line feed, vertical tab, or form feed inside the parentheses is a line break: the file is split into lines first, the pattern does not match, and the checker reports nothing because it never read a link.
 
-`[ok]( target.md#present-heading )` names `target.md` and the fragment `present-heading`. A tab before `../juniper-data/docs/api.md` is still a cross-repo link. With `--cross-repo skip`, that link is counted as skipped and is not reported as a missing file.
+`[ok]( target.md#present-heading )` names `target.md` and the fragment `present-heading`. A tab before `../juniper-data/docs/api.md` is still a cross-repo link. With `--cross-repo skip`, that link is counted as skipped. In `check` mode with no ecosystem root, that link from a file at the repository root is `link resolves outside repository boundary`. From a file in `docs/` or in `juniper-doc-tools/`, one `../` stays inside the repository and the message is `file not found`.
 
 A space in the middle of the path stays in the path. Angle brackets stay in the path. A quoted title stays on the fragment, so `target.md#present-heading "title"` is the fragment `present-heading "title"`. The pattern requires `](` with nothing between the brackets, so `[text] (file.md)` is not a link. After the strip, the fragment is compared as written: `#Present-heading` does not match the id `present-heading`.
 
