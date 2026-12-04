@@ -58,11 +58,25 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 |---|---|---|
 | Relative file links | `[text](path/to/file.md)` | target exists on disk |
 | Same-file anchors | `[text](#some-heading)` | heading exists in the file |
-| Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line anchor (`script.py#L10`), into a directory or into an ecosystem-root file is not checked |
+| Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown is left alone, including a scanned `.rst` or `.txt` file, a GitHub line anchor (`script.py#L10`), a directory, or an ecosystem-root file |
 | Cross-repo links | `../juniper-<repo>/path.md` | per the `--cross-repo {skip,warn,check}` policy |
 | Ecosystem-root links | `../../notes/…` | per `--cross-repo` (unless `--strict-repo-boundary`) |
 
 External URLs (`http`, `https`, `mailto`) and embedded images are skipped.
+
+### Anchors into `.rst` and `.txt`
+
+The directory scan reads `.md`, `.markdown`, `.rst`, and `.txt`. A heading check reads `.md` and `.markdown` only.
+An anchor into an existing `.rst` or `.txt` file is accepted once the file exists. A reStructuredText section title,
+and a markdown heading inside that file, stay out of the check. `[rst](guide.rst#install)` is clean when `guide.rst`
+exists. A missing file is `file not found`, and the report keeps the fragment:
+`broken link [gone](gone.rst#install) -> file not found`.
+
+A same-file anchor is a heading check in every scanned file. `[text](#install)` inside the `.rst` file is
+`broken anchor #install (heading not found)` when the only `Install` is a section title, and it is clean when the
+file contains `# Install`. The four scan suffixes are matched as written, so `GUIDE.RST` is not scanned.
+
+Detail, with the result table: [Anchors into scanned `.rst` and `.txt` files](../docs/REFERENCE.md#anchors-into-scanned-rst-and-txt-files).
 
 ## Status
 
