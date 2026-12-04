@@ -445,6 +445,73 @@ class GuardInstallTests(GitWorld):
         self.assertIn("update hook", proc.stdout)
         self.assertEqual(stale.read_bytes(), (HOOK_SOURCES / "pre-rebase").read_bytes())
 
+    def test_a_byte_identical_hook_without_the_execute_bit_is_not_installed(self) -> None:
+        """Git skips a hook that is not executable, so a copy that lost +x is stale, not current.
+
+        ``guard --apply`` writes each hook 0755, and the install test only checks that file. Dropping the
+        ``os.X_OK`` check in ``hook_state`` leaves this copy reported as current: the plan never says
+        ``update hook``, ``--apply`` does not restore the bit, and a commit on main still succeeds.
+        """
+        for name in HOOK_NAMES:
+            dest = self.hooks() / name
+            dest.write_bytes((HOOK_SOURCES / name).read_bytes())
+            dest.chmod(0o644)
+        status = self.tool("status")
+        for name in HOOK_NAMES:
+            self.assertIn(f"hook {name} stale", status.stdout)
+        self.write(self.work, "slipped.txt", "slipped\n")
+        self.git(self.work, "add", "slipped.txt")
+        slipped = self.git(self.work, "commit", "-q", "-m", "slipped past a non-executable hook")
+        self.assertEqual(slipped.returncode, 0, slipped.stderr)
+        plan = self.tool("guard")
+        self.assert_tool(plan, 0)
+        for name in HOOK_NAMES:
+            self.assertIn(f"update hook {self.hooks() / name}", plan.stdout)
+        self.assertIn("Dry run: nothing was changed", plan.stdout)
+        for name in HOOK_NAMES:
+            self.assertEqual((self.hooks() / name).stat().st_mode & 0o111, 0)
+        applied = self.tool("guard", "--apply")
+        self.assert_tool(applied, 0)
+        for name in HOOK_NAMES:
+            installed = self.hooks() / name
+            self.assertEqual(installed.read_bytes(), (HOOK_SOURCES / name).read_bytes())
+            self.assertTrue(os.access(installed, os.X_OK), name)
+            self.assertFalse(installed.is_symlink(), name)
+        head = self.sha(self.work, "main")
+        self.write(self.work, "blocked.txt", "blocked\n")
+        self.git(self.work, "add", "blocked.txt")
+        refused = self.git(self.work, "commit", "-q", "-m", "blocked", check=False)
+        self.assertNotEqual(refused.returncode, 0, refused.stderr)
+        self.assertIn("refusing to commit on 'main'", refused.stderr)
+        self.assertEqual(self.sha(self.work, "main"), head)
+
+    def test_a_symlink_to_an_executable_copy_of_the_hook_is_foreign(self) -> None:
+        """A symlink is foreign before the byte compare, even when its target is the current hook and executable.
+
+        ``os.access`` and ``read_bytes`` follow the link. Without the ``is_symlink`` check both hooks here are
+        current, so ``guard --apply`` sets the config and leaves the link to be retargeted later.
+        """
+        target = self.root / "prepare-commit-msg.real"
+        target.write_bytes((HOOK_SOURCES / "prepare-commit-msg").read_bytes())
+        target.chmod(0o755)
+        link = self.hooks() / "prepare-commit-msg"
+        link.symlink_to(target)
+        sibling = self.hooks() / "pre-rebase"
+        sibling.write_bytes((HOOK_SOURCES / "pre-rebase").read_bytes())
+        sibling.chmod(0o755)
+        sibling_bytes = sibling.read_bytes()
+        proc = self.tool("guard", "--apply")
+        self.assert_tool(proc, 1)
+        self.assertIn("REFUSED: nothing was changed.", proc.stdout)
+        self.assertIn(f"{link} already exists and is not one this tool installed", proc.stdout)
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(os.readlink(link), str(target))
+        self.assertEqual(sibling.read_bytes(), sibling_bytes)
+        self.assertEqual(sibling.stat().st_mode & 0o777, 0o755)
+        self.assertIsNone(self.config("branch.main.rebase"))
+        self.assertIsNone(self.config("branch.main.mergeoptions"))
+        self.assertIn("hook prepare-commit-msg foreign", self.tool("status").stdout)
+
     def test_a_conflicting_setting_refuses_and_nothing_is_changed(self) -> None:
         self.git(self.work, "config", "branch.main.mergeoptions", "--no-ff")
         proc = self.tool("guard", "--apply")
