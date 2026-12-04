@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.96
+**Version:** 0.6.98
 **Status:** Active
-**Last Updated:** 2026-12-03
+**Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -3567,8 +3567,49 @@ A selector that names nothing is a usage error (exit 2) that suggests the closes
   - Measured on the Linux workstation on 2026-11-23, in `JuniperCascor1`: without it, four of the six packages imported from releases in site-packages and two from the **primary** checkout's editable installs. A plain `python -m pytest` in a worktree tested other code.
   - The coverage data and the JSON report go to the run directory, because `coverage.json` is not gitignored.
 - **It installs nothing.** The preflight checks each lane's requirements against the interpreter and prints the `pip install` command for what is missing. For the `unittest` lane they are ci.yml's `Install test dependencies`; for a package lane, its `pyproject.toml` dependencies plus the extras its workflow installs (an extra that names the package itself pulls in the extras it names). A `pip install -r FILE` adds the file's requirement lines. A missing requirement is a warning, not a refusal: a suite that needs it fails or skips, and the summary counts the skips. Two kinds are never asked of the interpreter nor put in the install command, and each is a warning too: one that still names a variable only CI knows (`unchecked`), and a juniper-ci-tools range that could downgrade or remove the running engine (`pinned`). The line says where to move the workflow's pin, or, for a `!=` hole around the engine, to install a newer release the range admits. A juniper-ci-tools range above the engine is checked and offered like any other requirement, since installing it upgrades the engine.
+  The bounds that produce that note are [A juniper-ci-tools pin the preflight withholds](#a-juniper-ci-tools-pin-the-preflight-withholds).
 - **Past failures.** CI's step runs under `bash -e` and stops at the first failing suite; here every selected job runs and every failure is reported. `-x` restores stop-at-first-failure.
 - **Parallel runs re-run failures alone.** With `-j` above 1, each job that failed or timed out is run again, alone, once the others are done. One that passes then is `RERUN-PASS`: listed in the summary, and the run still exits 0. It means interference from a concurrent job, or a flaky test, and CI runs one suite at a time.
+
+#### A juniper-ci-tools pin the preflight withholds
+
+`_engine_pin_note` in `juniper-ci-tools/juniper_ci_tools/run_tests.py` decides whether the preflight may offer a workflow pin of `juniper-ci-tools`, this engine's own distribution.
+The first release with `run_tests` is 0.10.0 (`_FIRST_ENGINE_RELEASE`).
+A plain release is compared zero-padded, so `0.10` and `0.10.0` are the same release.
+A specifier the check cannot read (a pre-release, a local version, `===`, or `~=` with no dot) is left unjudged, and so is an engine version it cannot read (`unknown`, `0.10.1.dev0`).
+A marker after `;` does not change the range.
+
+The note is empty, and the pin may be installed, when the running release is inside the range, or when every release the range admits is newer.
+Installing that newer-only range upgrades the engine.
+A readable pin of this distribution that is neither of those is `pinned`: the lane warns, the interpreter is not asked, and the install command leaves it out.
+
+An inclusive bound includes the release it names.
+While the engine is 0.10.0, these may be installed: `juniper-ci-tools<=0.10.0`, `<=0.10`, `>=0.10.0,<=0.10.0`, `~=0.10.0,<=0.10.0`, and `==0.10.0`.
+`>0.10.0,<=0.10.0` admits no release.
+Its note is `a range that excludes this engine (0.10.0)`, and it says to move the pin to `juniper-ci-tools>=0.10.0,<0.11.0`.
+
+`a range with no run_tests engine` means an upper bound strictly under 0.10.0.
+That is `<0.10.0` or `<0.10`, a `<=` below 0.10.0, an exact `==` below 0.10.0, or a prefix below 0.10 (`==0.9.*`, `~=0.9.0`).
+A `<=` bound equal to 0.10.0 still admits 0.10.0, which has the engine.
+While the engine is 0.10.1, `<=0.10.0` and `<=0.10` produce `a range that excludes this engine (0.10.1)`.
+`<0.10.0` and `<0.10` produce `a range with no run_tests engine (this engine is 0.10.1)`.
+Both say to move the pin to the running engine's minor range, `juniper-ci-tools>=0.10.0,<0.11.0`.
+
+A compatible release drops its last component.
+`~=0.11.0` means at least 0.11.0 and the `0.11` prefix, so it admits 0.11.2 and may be installed while the engine is 0.11.2.
+`==0.11.*` is that same prefix.
+While the engine is 0.10.1, `~=0.10.0` may be installed, because 0.10.1 is inside that minor.
+`~=0.10.0` and `==0.10.*` stop before 0.11.
+On an 0.11.2 engine both produce `a range that excludes this engine (0.11.2)`, and the note says to move the pin to `juniper-ci-tools>=0.11.0,<0.12.0`.
+Installing either would put 0.10.x in place of the 0.11 engine.
+`~=0.10` drops the minor instead, so its prefix is `0.*`.
+It admits 0.11.2 and may be installed while the engine is 0.11.2.
+
+A range that admits an older release and a newer one, and excludes the engine (a `!=` hole), stays `pinned`.
+Its note says to install a newer release the range admits, and leaves the workflow pin where it is.
+
+The wide ranges are `test_a_requirement_the_engine_neither_checks_nor_offers` in `juniper-ci-tools/tests/test_run_tests.py`.
+The inclusive bound, the `<=` bound at 0.10.0, and the compatible-release prefix are `_clause_admits` and `_has_no_engine`, beside `_engine_pin_note`.
 
 #### Statuses and exit codes
 
@@ -4548,7 +4589,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     - Each step runs in its own process group, which is killed on a timeout (900 s by default), Ctrl-C or SIGTERM, and when the step leaves processes behind.
     - The children get the D-Bus guard against desktop alerts, no `DISPLAY`, `PYTHONPATH` or `PYTHONHOME`, and a `TMPDIR` that is never the system temp directory.
     - Package lanes run with `PYTHONPATH` naming this checkout's editable directories; the preflight refuses one that would import from elsewhere. Their coverage files go to the run directory.
-  - **What it installs.** Nothing. The preflight prints the `pip install` command for whatever is missing.
+  - **What it installs.** Nothing. The preflight prints the `pip install` command for whatever is missing. A withheld `juniper-ci-tools` pin is [A juniper-ci-tools pin the preflight withholds](#a-juniper-ci-tools-pin-the-preflight-withholds).
   - **What it writes.** Each step's log, `summary.json` and `summary.txt` under `<primary checkout>/tmp/run-tests/<checkout name>/<UTC stamp>/`, never pruned.
   - **Exit codes.** 0 passed, 1 failed, 2 usage, 3 unavailable, 5 no test ran, 130 interrupted.
   - **Measured** on 2026-11-23: 269 jobs in 5m32s at `-j 8` on the Linux workstation; the five local-only failures and their causes are in [Running tests locally](#running-tests-locally).
@@ -10052,6 +10093,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.94  | 2026-12-03 | Corrections to the refusal of a `duplicate_window` of 1 or 2 (0.6.93), from the code lens of ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`: the Duplicate window paragraph of § Worker Result Anomaly Detector says the refusal is unreleased (fixed on `main`; first in the next juniper-service-core release, 0.8.0; 0.7.2 and earlier accept such a window silently), and the section's gate line names `test_anomaly_detector_window_refusal.py`. |
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
+| 0.6.98  | 2026-12-04 | [Running tests locally](#running-tests-locally) gains [A juniper-ci-tools pin the preflight withholds](#a-juniper-ci-tools-pin-the-preflight-withholds): an inclusive bound includes the release it names, a `<=` at 0.10.0 still admits the first engine release, and `~=X.Y.Z` stops at the next minor so an 0.11 engine is withheld from `~=0.10.0` and `==0.10.*`. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10634,6 +10676,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-03
-**Version:** 0.6.96
+**Last Updated:** 2026-12-04
+**Version:** 0.6.98
 **Maintainer:** Paul Calnon
