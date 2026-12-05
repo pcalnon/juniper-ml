@@ -122,8 +122,8 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.sha(self.work, "main"), upstream)
         self.assertTrue(self.backups())
 
-    def test_a_removed_worktree_that_had_main_checked_out_is_moved_with_update_ref(self) -> None:
-        """The list still says ``branch refs/heads/main`` after the directory is deleted. reset cannot run there."""
+    def test_a_removed_worktree_that_had_main_checked_out_is_refused_until_pruned(self) -> None:
+        """The list still says ``branch refs/heads/main`` after the directory is deleted. That is also what a move looks like, so the ref stays until prune."""
         local = self.local_commit("local.txt", "local\n", "local only")
         upstream = self.land("upstream.txt", "upstream\n", "upstream only")
         self.git(self.work, "fetch", "-q", "origin")
@@ -131,13 +131,54 @@ class RebaseRepairTests(GitWorld):
         linked = self.root / "linked"
         self.git(self.work, "worktree", "add", "-q", str(linked), "main")
         shutil.rmtree(linked)
+        refused = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(refused, 1)
+        self.assertIn("REFUSED:", refused.stdout)
+        self.assertIn(str(linked), refused.stdout)
+        self.assertIn("git worktree prune", refused.stdout)
+        self.assertNotIn("update-ref", refused.stdout)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.git(self.work, "worktree", "prune")
         proc = self.tool("repair", "--apply", "--no-fetch")
         self.assert_tool(proc, 0)
-        self.assertIn("its directory is gone", proc.stdout)
         self.assertIn("git update-ref", proc.stdout)
         self.assertNotIn("reset --keep origin/main", proc.stdout)
         self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
         self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue(self.backups())
+
+    def test_a_moved_worktree_that_has_main_checked_out_is_not_updated_underneath(self) -> None:
+        """``mv`` keeps the checkout. ``update-ref`` would stage a revert of upstream there; repair must refuse."""
+        local = self.local_commit("upstream.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.root / "linked"
+        moved = self.root / "linked-moved"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        shutil.move(linked, moved)
+        self.assertIn("prunable", self.git(self.work, "worktree", "list", "--porcelain").stdout)
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("REFUSED:", dry.stdout)
+        self.assertIn(str(linked), dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertEqual(self.git(moved, "status", "--short").stdout.strip(), "")
+        self.assertEqual((moved / "upstream.txt").read_text(), "local\n")
+        self.git(self.work, "worktree", "repair", str(moved))
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("reset --keep", proc.stdout)
+        self.assertNotIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
+        self.assertEqual(self.git(moved, "status", "--short").stdout.strip(), "")
+        self.assertEqual((moved / "upstream.txt").read_text(), "upstream\n")
         self.assertTrue(self.backups())
 
     def test_a_removed_worktree_rebasing_main_is_still_refused(self) -> None:

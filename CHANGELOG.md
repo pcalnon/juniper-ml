@@ -19,8 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   raised `FileNotFoundError`, so `status` and `repair` exited 2 whenever `main` was not checked out as a branch.
   The per-worktree git dir is now read from `worktrees/<id>/` when the directory is gone, so a removed worktree that
   is mid-rebase of `main` is still refused and a removed detached worktree that is not rebasing `main` no longer
-  blocks repair. A removed worktree that still shows `branch refs/heads/main` and has no operation in progress is
-  leveled with `update-ref` (`reset --keep` cannot run in a directory that is gone). `GIT_DIR` / `GIT_WORK_TREE` /
+  blocks repair. A worktree the list still shows as `branch refs/heads/main` whose directory is not there is refused
+  (`mv` leaves that checkout live, and `update-ref` would stage a revert of upstream in it). Prune a deleted one, or
+  `git worktree repair` a moved one, and re-run. `GIT_DIR` / `GIT_WORK_TREE` /
   `GIT_COMMON_DIR` are ignored for this lookup: with `GIT_DIR` pointed at the primary git dir, `repair --apply`
   moved `refs/heads/main` while a linked worktree was still rebasing it.
 
