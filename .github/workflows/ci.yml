@@ -1738,6 +1738,11 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_spelling_sweep_verify.py: util/ad-hoc/2026-11-28_british_spelling_sweep.py verify, on a
+          # throwaway repository. A mapped respelling in *.md, *.markdown and *.txt is explained, and only against
+          # the commit the diff names; a .tsv edit is outside the pathspec; wrong case, a changed digit and a deleted
+          # word are unexplained; a --pinned file stays unexplained when its edit is a mapped respelling. Stdlib only; git.
+          python3 -m unittest -v tests/test_spelling_sweep_verify.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
