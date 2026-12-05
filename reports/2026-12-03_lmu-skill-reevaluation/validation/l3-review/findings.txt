@@ -1,4 +1,4 @@
-L3 RESULT REVIEW (LOW rigor, one lane) -- line L3, topology visualisation, LMU skill-study reevaluation arc
+L3 RESULT REVIEW (LOW rigor, one lane) -- line L3, topology visualization, LMU skill-study reevaluation arc
 Reviewed: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md (v0.1, 71 lines),
 util/ad-hoc/2026-12-03_lmu_reeval_l3_topology_viz.py (sha256 c1201368...626007),
 reports/2026-12-03_lmu-skill-reevaluation/l3/ (15 files; the 12 that manifest.json lists match its sha256; survey_index.json
@@ -47,7 +47,7 @@ CHECKS THAT PASSED (no finding)
     bisected 10.33..11.83 / 21.37..24.47.
   * N6: not compared (L0 outputs not read, by instruction; none existed when L3 ran).
 - Tool claims. Own fetch, 2026-12-03 14:44:51Z..14:45:01Z: curl, User-Agent "pkg-index-check/1.0", PyPI JSON API x13,
-  npm registry, GitLab API x2, and 2 raw GitHub source files; every one HTTP 200. Every version, release date, licence
+  npm registry, GitLab API x2, and 2 raw GitHub source files; every one HTTP 200. Every version, release date, license
   field / expression / classifier, maintenance class (active <= 365 d, slow <= 730 d, stale beyond), runtime
   requirement count, wheel size, the Keras expand_nested source lines and netron's README format list and CLI line
   agree with the note. Values: torchview 0.2.7 2025-04-22 MIT-classifier slow; torchviz 0.0.3 2024-12-02 BSD stale
@@ -211,7 +211,7 @@ DEFECT: Two assumptions in the V4 plotter.
   - It finds N7 only as a .json file under l0/ whose name contains "n7" (the first in sorted order). Neither L0's
     brief (tmp/reeval/briefs/L0N.md: "write it as JSON too", no name, no keys) nor the note says so. A differently
     named N7 table leaves V4 PENDING with the reason "no N7 JSON", silently.
-  - Malformed but recognised records raise instead of returning PENDING, as the docstring promises ("Anything else:
+  - Malformed but recognized records raise instead of returning PENDING, as the docstring promises ("Anything else:
     PENDING"). Examples: a non-numeric gap key (sorted(..., key=float) in v4_figure) or a non-numeric lambda. V4 runs
     after V1-V6 and before the manifest is written, so such a file aborts `figures` with no manifest.json.
 EVIDENCE: Code reading; L0N.md lines 30-33.
