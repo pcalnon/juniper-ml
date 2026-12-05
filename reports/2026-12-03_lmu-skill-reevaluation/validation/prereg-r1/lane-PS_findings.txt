@@ -84,7 +84,7 @@ DEFECT: Delta is measured on raw pooled R2, so a correction that only REMOVES VA
   shares [P] expects to be NOT MEASURABLE on returns wherever a correction lowers variance:
   - DATA, on a cell whose defective column blows the readout up: mechanism 3's fold 2 r2 goes from -10.8 to about 0
     ([S] C.3);
-  - MEMORY at d 32: the eigen route's 3.6% to 5.4% error enters the standardised columns as noise ([P] Part 3.3);
+  - MEMORY at d 32: the eigen route's 3.6% to 5.4% error enters the standardized columns as noise ([P] Part 3.3);
   - any INPUT or ALIGNMENT level that tames a linear/gcv blow-up.
   Because PR-3.3 checks SUPPORTED before NOT MEASURABLE, the rule returns SUPPORTED in each case.
 EVIDENCE: ps_checks section E. Two no-signal forecasts on t5 returns (1,265 dates) score R2 -0.138 (as run) and
@@ -292,9 +292,9 @@ DEFECT: U3's metric is under-specified in six ways, each able to decide the verd
       forbids per-series ratios.
   (ii) The loss form is unfixed. In the common form log f + v/f, the loss is about -6.7 at daily scales, and a ratio
        of negative means reads the better model as the worse (model -6.7458 against baseline -6.7367: the model is
-       better, yet the ratio is 1.0013 > 1). Only Patton's normalised form (non-negative) keeps a ratio's direction,
+       better, yet the ratio is 1.0013 > 1). Only Patton's normalized form (non-negative) keeps a ratio's direction,
        and the difference between models is identical in both forms.
-  (iii) A zero proxy makes the normalised loss infinite. A flat close (y_1 = 0) does occur: [H]'s pooled_metrics masks
+  (iii) A zero proxy makes the normalized loss infinite. A flat close (y_1 = 0) does occur: [H]'s pooled_metrics masks
         y != 0 for exactly this reason.
   (iv) "floored at a stated positive minimum" never states the minimum, though it decides how a linear readout's
        negative variance forecasts are punished.
@@ -302,7 +302,7 @@ DEFECT: U3's metric is under-specified in six ways, each able to decide the verd
   (vi) U1 has Holm across horizons; U3 has no multiplicity control at all.
 EVIDENCE: ps_checks section G; [H] pooled_metrics (nz = y != 0).
 FIX: fixes.json PS-12 #1 and #2:
-  - Patton's normalised form;
+  - Patton's normalized form;
   - rows with a zero proxy dropped for every model alike and counted;
   - every forecast floored at 1% of its fold's per-ticker train-mean proxy;
   - an |y| forecast g converted to k g^2, with k from the train fold;
@@ -469,13 +469,13 @@ PS-23
 SEVERITY: MAJOR
 LOCATION: PR-0.4 (lines 38-41)
 DEFECT: The Overtoad's ratification of PR-1.3's values (c, the Sharpe increment, delta_3) has no deadline. L1's
-  catalogue of published effect sizes is read in Phase 1. If the values are ratified later, the thresholds can be set
+  catalog of published effect sizes is read in Phase 1. If the values are ratified later, the thresholds can be set
   knowing the effect sizes they will be compared with (PES; E5's SUPPORTED and REFUTED), which lets a verdict be
   chosen after seeing data. "Nothing is read against a proposed value" does not prevent this.
 FIX: fixes.json PS-23 #1:
   - ratify before v1.0 is pushed;
   - otherwise the proposed values bind wherever L1's effects meet them;
-  - a later change applies only to comparisons not yet computed, labelled post hoc.
+  - a later change applies only to comparisons not yet computed, labeled post hoc.
 
 PS-24
 SEVERITY: MINOR
