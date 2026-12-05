@@ -13,7 +13,11 @@ repair levels main with ``update-ref`` and leaves that worktree alone.
 A detached worktree whose directory has been removed stays in ``git worktree list`` until prune. The
 lookup must not die on that path, and must still refuse when the removed worktree is the one rebasing
 main (its ``head-name`` remains under the common git dir). An inherited ``GIT_DIR`` names one git dir;
-the lookup ignores it, or a rebase in another worktree is invisible and ``update-ref`` moves main.
+the lookup ignores it, or a rebase in another worktree is invisible and ``update-ref`` moves main. The repair
+commands ignore it too, or ``merge --ff-only`` fast-forwards the branch that git dir has checked out.
+
+A directory created again at a registered checkout of main, inside the clone and with no ``.git`` file, is refused.
+``reset`` or ``merge`` there walks up into the clone and moves the branch checked out there.
 
 ``git worktree list`` also drops a worktree whose ``gitdir`` file is missing, empty, or unreadable. The
 rebase marker remains under the common git dir. Repair must still refuse, or ``update-ref`` moves main
@@ -254,6 +258,99 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.sha(self.work, "main"), upstream)
         self.assertNotEqual(self.sha(self.work, "main"), local)
         self.assertEqual(self.sha(self.work, "HEAD"), self.sha(self.work, "topic"))
+        self.assertTrue(self.backups())
+
+    def test_a_recreated_main_checkout_inside_the_clone_does_not_reset_the_enclosing_branch(self) -> None:
+        """The directory exists again, with no ``.git``, so git would walk up into the primary checkout."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        self.write(self.work, "precious.txt", "topic only\n")
+        self.commit_all(self.work, "precious topic")
+        topic = self.sha(self.work, "HEAD")
+        linked = self.work / ".worktrees" / "inside"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        shutil.rmtree(linked)
+        linked.mkdir(parents=True)
+        self.assertFalse((linked / ".git").exists())
+        self.assertIn(str(linked), self.git(self.work, "worktree", "list", "--porcelain").stdout)
+        for args in (("repair", "--no-fetch"), ("repair", "--apply", "--no-fetch")):
+            proc = self.tool(*args)
+            self.assert_tool(proc, 1)
+            self.assertIn("has no .git file", proc.stdout)
+            self.assertIn("Nothing was changed", proc.stdout)
+            self.assertNotIn("update-ref", proc.stdout)
+            self.assertNotIn("reset --keep", proc.stdout)
+            self.assertNotIn("merge --ff-only", proc.stdout)
+            self.assertNotIn("Plan:", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic, "the topic commit must stay on the branch, not only in the reflog")
+        self.assertTrue((self.work / "precious.txt").is_file())
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertNotEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.backups(), [])
+
+    def test_a_recreated_main_checkout_inside_the_clone_is_not_fast_forwarded_onto_another_branch(self) -> None:
+        """Only-behind takes ``merge --ff-only``. The same empty directory must not fast-forward ``topic``."""
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        local = self.sha(self.work, "main")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        topic = self.sha(self.work, "HEAD")
+        linked = self.work / ".worktrees" / "inside"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        shutil.rmtree(linked)
+        linked.mkdir(parents=True)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 1)
+        self.assertIn("has no .git file", proc.stdout)
+        self.assertNotIn("merge --ff-only", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertNotEqual(self.sha(self.work, "HEAD"), upstream)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertFalse((self.work / "upstream.txt").exists())
+        self.assertEqual(self.backups(), [])
+
+    def test_an_inherited_git_dir_does_not_fast_forward_the_primary_branch(self) -> None:
+        """``GIT_DIR`` pointing at the primary git dir used to make ``merge --ff-only`` move ``topic``."""
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        topic = self.sha(self.work, "HEAD")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        primary = self.git(self.work, "rev-parse", "--absolute-git-dir").stdout.strip()
+        proc = self.tool("repair", "--apply", "--no-fetch", extra={"GIT_DIR": primary})
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {linked} merge --ff-only origin/main", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic, "topic stays; GIT_DIR must not retarget the fast-forward")
+        self.assertNotEqual(self.sha(self.work, "HEAD"), upstream)
+        self.assertFalse((self.work / "upstream.txt").exists())
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.sha(linked, "HEAD"), upstream)
+        self.assertEqual(self.git(linked, "status", "--porcelain=v1").stdout, "")
+        self.assertEqual(self.backups(), [])
+
+    def test_a_linked_worktree_inside_the_clone_still_resets_main(self) -> None:
+        """A real ``.git`` file inside the clone is the main checkout. ``reset --keep`` runs there, not on ``topic``."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        topic = self.sha(self.work, "HEAD")
+        linked = self.work / ".worktrees" / "inside"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        self.assertTrue((linked / ".git").is_file())
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {linked} reset --keep origin/main", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertNotEqual(self.sha(self.work, "main"), local)
+        self.assertTrue((self.work / "local.txt").is_file())
+        self.assertEqual(self.sha(linked, "HEAD"), upstream)
+        self.assertTrue((linked / "upstream.txt").is_file())
+        self.assertFalse((linked / "local.txt").exists())
         self.assertTrue(self.backups())
 
     def test_a_linked_worktree_with_a_readable_gitdir_still_resets_main(self) -> None:
