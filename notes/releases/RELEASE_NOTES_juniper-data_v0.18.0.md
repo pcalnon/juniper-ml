@@ -1,24 +1,24 @@
-# juniper-data v0.18.0 – :lock: SECURITY PATCH RELEASE
+# juniper-data v0.18.0 – :lock: SECURITY RELEASE (MINOR)
 
 **Release Date:** 2026-12-05
-**Release Type:** Security Patch
-**Priority:** [PRIORITY_LEVEL]
+**Release Type:** MINOR (security-bearing)
+**Priority:** High: upgrade every juniper-data deployment that reports to Sentry (`JUNIPER_DATA_SENTRY_DSN` set)
 **Package Affected:** juniper-data
 
 ---
 
-This is a security-bearing release of `juniper-data` v0.18.0. It carries a `Security` Keep-a-Changelog category and was drafted by the release-train from the security template; complete the advisory details (CWE, advisory URL, affected versions) before the ceremony.
+This is a security-bearing minor release of `juniper-data` v0.18.0. Its image moves from `juniper-observability` 0.4.1 to 0.4.4, and its `[api]` extra now floors `juniper-observability>=0.4.3` and `juniper-service-core>=0.7.2`. Since 0.4.2, `configure_sentry`, which the service calls at startup, scrubs Sentry transactions as well as error events, redacts the request's parsed cookies and filters four more credential headers. Under 0.4.1, which the 0.17.1 image installs, once `JUNIPER_DATA_SENTRY_DSN` was set, a request's `Sec-WebSocket-Protocol`, `X-CSRF-Token` and `X-XSRF-Token` headers reached Sentry in every error event and transaction, whatever `send_pii` said. With `JUNIPER_DATA_SENTRY_SEND_PII` on (opt-in, off by default), every sampled transaction also carried the raw `X-API-Key`, and a cookie under any name the SDK's denylist lacks reached events and transactions alike. A deployment with no Sentry DSN sent nothing to Sentry. Not fixed here, and left by juniper-observability 0.4.4's notes for 0.4.5 (R-OBS-SC-3) to decide: with a DSN set, a client address in a `Forwarded`, `X-Client-IP`, `CF-Connecting-IP`, `True-Client-IP` or `X-Cluster-Client-IP` header reaches error events and sampled transactions (spans, on sentry-sdk 3.x) raw, whatever `send_pii` says, and a Sentry Log carries a log record's `extra` fields raw. Where sentry-sdk 2.x is installed (the image installs 3.0.2), a request-body field whose name the SDK's denylist lacks is sent raw too. The release's other `Security` entries harden CI's Gitleaks scans and change nothing that ships. It also changes a default: an `equities` or `equities_seq` request that loses some of the symbols it names now gets 422, where 0.17.1 minted a dataset without them (`### Changed`).
 
 ---
 
-## Security Impact ([SEVERITY])
+## Security Impact (Medium)
 
 | Attribute | Value |
 | --------- | ----- |
 | **Package** | `juniper-data` |
 | **Fixed in** | 0.18.0 |
-| **Vulnerability class** | [VULNERABILITY_CLASS] ([CWE_ID]) |
-| **Advisory** | [DEPENDABOT_ALERT_URL] |
+| **Vulnerability class** | Fixed by juniper-observability 0.4.2, which this release's image supersedes (it installs 0.4.4) and its `[api]` extra floors past (`>=0.4.3`): sensitive information sent to an external service ([CWE-201](https://cwe.mitre.org/data/definitions/201.html)) |
+| **Advisory** | None. Internal findings, fixed in juniper-observability 0.4.2, which its own notes rate Medium: round-42 finding F2 (2026-09-24) and the validation of consolidated-plan item P3-07 (2026-11-08); there is no CVE or Dependabot alert |
 
 ---
 
