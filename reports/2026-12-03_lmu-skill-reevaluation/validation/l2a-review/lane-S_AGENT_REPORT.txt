@@ -1,0 +1,17 @@
+Lane S (sources and standing), L2 part A review: 2 BLOCKER, 7 MAJOR, 12 MINOR, 3 NIT (tmp/reeval-l2r/lane-S/findings.txt; 38 note fixes in fixes.json, each span unique, none overlapping).
+
+Re-derived: 12 of 12 sources re-fetched byte-identical; 65 of 65 excerpts found (56 by two extractors, the 9 scan excerpts read by eye), 8 locators wrong; 21 of 21 identifiers resolve (the note says 25); 9 of 9 L1 claims stand. An open copy of Clark and McCracken (2001) exists (Boston College RePEc); none for the other three.
+
+Most important:
+- S-1 BLOCKER: D4 suspends U1's pre-registered verdict ("decides nothing" until amended); only the Overtoad can.
+- S-2 BLOCKER: "the method level fails every admitted route" is false. Bartlett at b = 1 (admitted by PR-1.2e, untried; KV Table I) gives worst cells 0.095 to 0.128 against 0.38 to 0.70; my re-implementation reproduces the line's failing routes.
+- S-3: the forecast-level reading is GW's conditional null (3), but the note cites gw-c2, whose full sentence describes the population-level approach; the reversal of DR-10 ("decides nothing") is undisclosed.
+- S-4: R1's and U1's blocks overlap at fold boundaries (62 of 63 sessions at h 63; 24 blocks against PR-1.2a's 19). On in-fold blocks R1 sizes 0.033 to 0.050, against 0.050 to 0.070.
+- S-5: D4.0 and D4.1 say the ruling rests on the failed method-level series.
+- S-6: PR-1.3's U1 bias is systematic for reversal-leaning forecasts (0.31 to 0.55 for the 20-ticker book); forward demeaning removes it, but is mis-stated on drift and checked on the light readout only.
+- S-7, S-8: D4.8's calibrated-critical-value fallback lies outside PR-1.2e; R3 was never run at the forecast level, and is oversized where run.
+- The 5 bp change touches only U1's net-of-cost rates; no ruling changes. The ranges 0.38 to 0.70 (every route tried) and 0.38 to 0.57 (DR-3's choice) are both right.
+
+P1: sound-with-changes. P2: sound-with-changes (restate it as a choice between two admissible readings, with each one's sizes).
+Overall: yes-with-fixes; S-1 and S-2 block landing.
+CPU: about 8.5 CPU-minutes, at most 2 processes.
