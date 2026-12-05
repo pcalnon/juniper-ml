@@ -1,0 +1,30 @@
+davolio2002__control               exit 0 checks 5 FAIL 0 UNVERIFIED 0 | expect 0 FAIL
+davolio2002__wrong_excerpt         exit 1 checks 5 FAIL 1 UNVERIFIED 1 | expect 1 E FAIL
+    [davolio2002] E FAIL claim q6-dav-c2: 31 words; found on page(s) none (absent); stated page 3
+davolio2002__wrong_year            exit 1 checks 5 FAIL 1 UNVERIFIED 1 | expect 1 I FAIL
+    [davolio2002] I FAIL doi 10.1016/s0304-405x(02)00206-4: year 2002 != 2003 (cached response)
+davolio2002__wrong_author          exit 1 checks 5 FAIL 1 UNVERIFIED 1 | expect 1 I FAIL
+    [davolio2002] I FAIL doi 10.1016/s0304-405x(02)00206-4: first author 'D’Avolio' != 'Smithson' (cached response)
+davolio2002__citation_year         exit 0 checks 5 FAIL 0 UNVERIFIED 0 | expect GAP if 0 FAIL: the citation is not checked
+davolio2002__wrong_page            exit 1 checks 5 FAIL 1 UNVERIFIED 1 | expect 1 E FAIL
+    [davolio2002] E FAIL claim q6-dav-c1: 31 words; found on page(s) [3] (plain); stated page 4
+brini2026__control                 exit 0 checks 11 FAIL 0 UNVERIFIED 0 | expect 0 FAIL
+brini2026__wrong_excerpt           exit 1 checks 11 FAIL 1 UNVERIFIED 1 | expect 1 E FAIL
+    [brini2026] E FAIL claim q6-brini-c3: 36 words; found on page(s) none (absent); stated page 17
+brini2026__wrong_year              exit 1 checks 11 FAIL 1 UNVERIFIED 1 | expect 1 I FAIL
+    [brini2026] I FAIL arxiv 2607.05291: year 2026 != 2027 (cached response)
+brini2026__wrong_author            exit 1 checks 11 FAIL 1 UNVERIFIED 1 | expect 1 I FAIL
+    [brini2026] I FAIL arxiv 2607.05291: first author 'Alessio Brini' != 'Smithson' (cached response)
+brini2026__citation_year           exit 0 checks 11 FAIL 0 UNVERIFIED 0 | expect GAP if 0 FAIL: the citation is not checked
+brini2026__wrong_page              exit 1 checks 11 FAIL 1 UNVERIFIED 1 | expect 1 E FAIL
+    [brini2026] E FAIL claim brini-c1: 44 words; found on page(s) [1] (plain); stated page 2
+becker2018__control                exit 0 checks 20 FAIL 0 UNVERIFIED 0 | expect 0 FAIL
+becker2018__wrong_excerpt          exit 1 checks 20 FAIL 1 UNVERIFIED 1 | expect 1 E FAIL
+    [becker2018] E FAIL claim bl-c1: 34 words; found on page(s) none (absent); stated page 1
+becker2018__url_wrong_year         exit 0 checks 20 FAIL 0 UNVERIFIED 0 | expect GAP if 0 FAIL: URL identifiers are never resolved
+becker2018__url_wrong_author       exit 0 checks 20 FAIL 0 UNVERIFIED 0 | expect GAP if 0 FAIL
+becker2018__citation_year          exit 0 checks 20 FAIL 0 UNVERIFIED 0 | expect GAP if 0 FAIL: the citation is not checked
+becker2018__wrong_page             exit 1 checks 20 FAIL 1 UNVERIFIED 1 | expect 1 E FAIL
+    [becker2018] E FAIL claim bl-c1: 34 words; found on page(s) [1] (plain); stated page 2
+run:catalogue_wrong_sha            exit 1 checks 5 FAIL 1 UNVERIFIED 1 | expect 1 R FAIL (run path; the check path copies the sha256 from meta.json)
+    [davolio2002] R FAIL: sha256 3c3112b52a4e60f5 (catalogue 0000000000000000), extraction reproduced: True

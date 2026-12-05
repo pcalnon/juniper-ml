@@ -1,0 +1,74 @@
+[
+  {
+    "id": "L1PL-1a",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "Which reading binds is a\npost hoc question for the Overtoad (PR-0.5; Part 7, item 1); the counts below give both, as part 2 did for the\namendment candidates.",
+    "new": "The Overtoad ruled at\n2026-12-04T07:21:04Z that the per-claim reading binds (post hoc, PR-0.5; Part 7, item 1); the catalog keeps the\nper-source grades until part 3 regrades it (Part 9, item 1), and the counts below give both, as part 2 did for the\namendment candidates."
+  },
+  {
+    "id": "L1PL-1b",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "recorded** (status line; Part 7, items 1 and 8; Part 9)",
+    "new": "recorded** (status line; Part 5; Part 7, items 1 and 8; Part 9)"
+  },
+  {
+    "id": "L1PL-2a",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "\"Not assessed by priority\" (`E-PRIORITY`) counts records left unread under the budget, not records excluded on\nmerit.",
+    "new": "Part 1's column gives the counts part 1 reported on 2026-12-03. With the title normalization fixed at landing\n(Validation record, \"Landing edits\"), one of its pairs (TFDNet) is a duplicate too, so 287 of the 1,647 records were\nfirst screened in part 1.\n\n\"Not assessed by priority\" (`E-PRIORITY`) counts records left unread under the budget, not records excluded on\nmerit."
+  },
+  {
+    "id": "L1PL-2b",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "first screened in part 2 1,361 to 1,360 (Part 1.2). No kept, cataloged, eligible or",
+    "new": "first screened in part 2 1,361 to 1,360 (Part 1.2). The TFDNet pair lies within part 1's own queries\n  (`sb1_lmu_fwd2`, `sb1_lmu_fwd_all`), so part 1's counts, recomputed with the fixed function, would read 31\n  duplicates, 287 records screened and 242 excluded (off topic 119); Part 1.2's first column keeps the counts part 1\n  reported. `search_log.jsonl` now flags each pair's later record as a repeat (`repeats_of_earlier_records` 15 to 16\n  in `sb1_lmu_fwd_all`, 5 to 6 in `sb2_plmu2021_fwd`). No kept, cataloged, eligible or"
+  },
+  {
+    "id": "L1PL-3a",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "before any PES value or E5 verdict is computed: have that question ruled; seek",
+    "new": "before any PES value or E5 verdict is computed: have that question ruled (ruled per claim at 2026-12-04T07:21:04Z;\n  Part 9, item 1 now regrades the catalog to it); seek"
+  },
+  {
+    "id": "L1PL-3b",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "**What goes back to the Overtoad as logged amendments**",
+    "new": "**What went back to the Overtoad as logged amendments**"
+  },
+  {
+    "id": "L1PL-4",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "no convertible\n  or undecided hit.",
+    "new": "no convertible\n  or undecided hit. The archived `lane-C2_findings.txt` and `lane-F2_findings.txt` (`validation/l1-review-p2/`) had\n  their prose spellings converted the same way (nine words and one); file names and quoted program output are unchanged."
+  },
+  {
+    "id": "L1PL-5",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "(line L2's note, D4.9, found the pattern in its twin)",
+    "new": "(line L2's note,\n  `notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md`, which lands with L2 part A,\n  D4.9, found the pattern in its twin)"
+  },
+  {
+    "id": "L1PL-6",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "checked by one lane before landing (below). None changes a",
+    "new": "checked by one lane before landing. None changes a"
+  },
+  {
+    "id": "L1PL-7a",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "names are read back (`catalogue.json`,",
+    "new": "names are read back, apart from their timestamps and the hashes that cover them (`catalogue.json`,"
+  },
+  {
+    "id": "L1PL-7b",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "read 11 citation keys written after a field named `key` or `raw_key` as credentials: 26 findings in\n  this line's files.",
+    "new": "read 11 citation keys as credentials: 26 findings in this line's files, 25 after a field named `key` or\n  `raw_key` and one after the word \"keys\" in prose."
+  },
+  {
+    "id": "L1PL-8",
+    "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+    "old": "items (g), (h), (i) and (l) are the Overtoad's.",
+    "new": "items (g), (h), (i) and (l), and proposal (m) (C2-10), are the Overtoad's."
+  }
+]
