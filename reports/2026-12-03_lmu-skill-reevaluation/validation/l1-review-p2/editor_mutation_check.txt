@@ -1,0 +1,29 @@
+Mutation test of the repaired verify script (part 2 result review editor, in process, cached identifier responses; nothing written under reports/)
+becker2018__control                    FAIL 0 | expect 0 FAIL
+becker2018__citation_year_1900s        FAIL 1 | expect 1 I FAIL
+    [becker2018] I FAIL citation year 1918 against the identifiers' years [2018]
+becker2018__citation_year_minus1       FAIL 1 | expect 1 I FAIL
+    [becker2018] I FAIL citation year 2017 against the identifiers' years [2018]
+davolio2002__control                   FAIL 0 | expect 0 FAIL
+davolio2002__citation_year_1900s       FAIL 1 | expect 1 I FAIL
+    [davolio2002] I FAIL citation year 1902 against the identifiers' years [2002]
+davolio2002__citation_year_minus1      FAIL 1 | expect 1 I FAIL
+    [davolio2002] I FAIL citation year 2001 against the identifiers' years [2002]
+brini2026__control                     FAIL 0 | expect 0 FAIL
+brini2026__citation_year_1900s         FAIL 1 | expect 1 I FAIL
+    [brini2026] I FAIL citation year 1926 against the identifiers' years [2026]
+brini2026__citation_year_minus1        FAIL 1 | expect 1 I FAIL
+    [brini2026] I FAIL citation year 2025 against the identifiers' years [2026]
+dkr2025__control                       FAIL 0 | expect 0 FAIL
+dkr2025__citation_year_1900s           FAIL 1 | expect 1 I FAIL
+    [dkr2025] I FAIL citation year 1925 against the identifiers' years [2025]
+dkr2025__citation_year_minus1          FAIL 1 | expect 1 I FAIL
+    [dkr2025] I FAIL citation year 2024 against the identifiers' years [2025]
+becker2018__url_wrong_year             FAIL 1 | expect 1 I FAIL
+    [becker2018] I FAIL first page check: the URL identifier's year 2019 (the page's date: January 12, 2018) not on page 1
+becker2018__url_wrong_author           FAIL 1 | expect 1 I FAIL
+    [becker2018] I FAIL first page check: the URL identifier's first_author not on page 1
+becker2018__fpc_wrong_author           FAIL 1 | expect 1 I FAIL
+    [becker2018] I FAIL first page check: first_author not on page 1
+becker2018__no_fpc                     FAIL 1 | expect 1 I FAIL
+    [becker2018] I FAIL no DOI or arXiv id, and no first_page_check recorded
