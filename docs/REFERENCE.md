@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.116
+**Version:** 0.6.117
 **Status:** Active
 **Last Updated:** 2026-12-05
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -10130,7 +10130,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.112 | 2026-12-04 | The shared floor checker keeps the lowest installed copy (PEP 440). [Environment Floor Drift Check](#environment-floor-drift-check) gains [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy): `juniper-env-drift-check` reports `0.9.0` when `0.10.0` is also installed, so a string compare cannot hide a `>=0.10.0` floor; `util/env_floor_drift_check.py` still keeps the highest. One troubleshooting row names that script; another covers the shared checker's `BELOW_FLOOR`. Skipped 0.6.98–0.6.111 (in-flight docs PRs). |
 | 0.6.114 | 2026-12-04 | A pre-release stays the lowest copy, and a post-release does not. [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy): `1.0.0a1` beside `1.0.0` keeps the pre-release, so a `>=1.0.0` floor stays `BELOW_FLOOR`. `1.0.0.post1` stays above, so a `>=1.0.0.post1` floor stays `BELOW_FLOOR` while `1.0.0` is installed. `util/env_floor_drift_check.py` still keeps the highest. Skipped 0.6.113 (in-flight docs PR). |
 | 0.6.115 | 2026-12-05 | PEP 503 names are one distribution. [A non-canonical name is still that distribution](#a-non-canonical-name-is-still-that-distribution): `juniper-env-drift-check` folds case, `_`, and `.` on the floor, the lock pin, and the installed `Name`. `Juniper_Data` at `0.1.0` against `juniper-data>=0.5.0` is `BELOW_FLOOR`. An unfolded name is a soft miss and exits 0. The local script does not fold `.`. |
-| 0.6.116 | 2026-12-05 | A queue id with no pending task is dropped. [A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped): `get_next_assignment` leaves that id popped, returns `None`, and assigns the task behind it on a later idle call. Putting the id back stalls the queue. A Shared Service-Core Contracts bullet, one troubleshooting row, and a cheatsheet tip. |
+| 0.6.117 | 2026-12-05 | A queue id with no pending task is dropped. [A queue id with no task is dropped](#a-queue-id-with-no-task-is-dropped): `get_next_assignment` leaves that id popped, returns `None`, and assigns the task behind it on a later idle call. Putting the id back stalls the queue. A Shared Service-Core Contracts bullet, one troubleshooting row, and a cheatsheet tip. Skipped 0.6.116 (in-flight docs PR). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10714,5 +10714,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-05
-**Version:** 0.6.116
+**Version:** 0.6.117
 **Maintainer:** Paul Calnon
