@@ -1749,6 +1749,11 @@ jobs:
           # is created. The listed path is not a directory, so treating that failure as empty would update-ref.
           # Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_unreadable_gitdir.py
+          # tests/test_local_main_behind_move_back.py: an only-behind main whose listed checkout was moved,
+          # then moved back onto the registered path (not git worktree repair), fast-forwards with
+          # merge --ff-only in that checkout. reset --keep is the ahead path. update-ref would leave the
+          # restored checkout's index as a staged revert. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_behind_move_back.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
