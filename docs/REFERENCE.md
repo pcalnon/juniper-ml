@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.114
+**Version:** 0.6.115
 **Status:** Active
-**Last Updated:** 2026-12-04
+**Last Updated:** 2026-12-05
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -1603,7 +1603,9 @@ python util/env_floor_drift_check.py --repo-root .
 
 #### Multi-site / multi-interpreter versions
 
-When an env (or repeated `--site-packages`) yields several `site-packages` dirs, `installed_juniper_versions` keeps the **highest** version across them. A later lower wheel must not clobber an earlier higher one (false `BELOW_FLOOR`). Underscore dist names normalize to kebab-case; malformed / unreadable `METADATA` and non-`juniper-*` dists are skipped.
+When an env (or repeated `--site-packages`) yields several `site-packages` dirs, `installed_juniper_versions` keeps the **highest** version across them. A later lower wheel must not clobber an earlier higher one (false `BELOW_FLOOR`).
+
+`normalize` lowercases and replaces each `_` with `-`. A `.` stays, so `JUNIPER.DATA` is not a `juniper-*` name here, and a run of separators is not collapsed (`Juniper__Data` is `juniper--data`). Malformed / unreadable `METADATA` and non-`juniper-*` dists are skipped. The shared checker folds `.` as well; see [A non-canonical name is still that distribution](#a-non-canonical-name-is-still-that-distribution).
 
 Coverage: juniper-ml#796 (`ResolveSiteDirsTest` — precedence + exit-2 reasons) and #802 (`InstalledVersionsTest` — highest-across-dirs / malformed skip), both merged 2026-07-27. Structural CI gate: `tests/test_env_floor_drift_check.py` (synthetic dist-info only; real-env scan is host-manual). `MalformedOperatorInputGuardTest` in that file pins the degrade-to-exit-2 cases below.
 
@@ -1620,6 +1622,20 @@ A post-release is the other direction. `1.0.0.post1` is above `1.0.0`, so the fi
 A compare that keeps only the leading numeric release treats `1.0.0a1`, `1.0.0`, and `1.0.0.post1` as equal and keeps whichever copy it saw first. `util/env_floor_drift_check.py` still keeps the highest copy, so these lowest-copy results do not apply to it.
 
 Operator detail: [juniper-ci-tools README — Which installed copy is compared](../juniper-ci-tools/README.md#which-installed-copy-is-compared).
+
+#### A non-canonical name is still that distribution
+
+`juniper-env-drift-check` folds each name with `packaging.utils.canonicalize_name` (PEP 503) in three places, before the `juniper-` prefix check and before the compare: the floor (`parse_floors`, from the requirement string), the lock pin (`parse_lock_pins`), and the installed distribution (`installed_juniper_versions`, from `METADATA` `Name`). A run of `-`, `_`, or `.` becomes one `-`, and the name is lowercased. The report prints the folded name.
+
+`Juniper_Data`, `JUNIPER.DATA`, and `juniper-data` are one project. A floor `Juniper_Data>=0.5.0` against a lock pin `juniper-data==0.1.0` is `BELOW_FLOOR`, and the pin is present. A lock pin `JUNIPER.DATA==0.1.0` against `juniper-data>=0.5.0` is `BELOW_FLOOR`. An installed `Name: Juniper_Data` at `0.1.0` against that floor is `BELOW_FLOOR`, and the package is not `MISSING`.
+
+The same folds accept a copy that meets the floor. `Juniper_Service_Core>=0.7.0` with lock `juniper-service-core==0.7.2` is lock `OK`. `JUNIPER.CASCOR==0.9.0` against `juniper-cascor>=0.5.0` is lock `OK`. Installed `Name: Juniper.Observability` at `0.4.2` against `juniper-observability>=0.4.0` is `OK`.
+
+`MISSING` and lock `ABSENT` stay soft unless `--strict`, so the command exits 0. A pin left unfolded does not match the folded floor, and that row is `ABSENT`. An installed `Name` left unfolded is `MISSING`. A below-floor copy then reads as a clean run.
+
+`util/env_floor_drift_check.py` uses `normalize`: lowercase, and each `_` becomes `-`. A `.` stays, so `JUNIPER.DATA` is `juniper.data` and is not a `juniper-*` name for that script. A run of separators is not collapsed, so `Juniper__Data` is `juniper--data`.
+
+Operator detail: [juniper-ci-tools README — A non-canonical name is still that distribution](../juniper-ci-tools/README.md#a-non-canonical-name-is-still-that-distribution).
 
 #### Malformed operator input
 
@@ -1668,7 +1684,10 @@ Troubleshooting:
 | `juniper-env-drift-check` reports `BELOW_FLOOR` while a newer copy is also installed | Expected. The shared checker keeps the **lowest** copy, by PEP 440, so `0.9.0` is not hidden by `0.10.0`. Remove or upgrade the older copy. See [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy). |
 | `juniper-env-drift-check` reports `BELOW_FLOOR` on a `>=1.0.0` floor while `1.0.0` is installed | A pre-release copy (`1.0.0a1`) is also installed, and the shared checker keeps it, in either path order. A string compare would have reported OK. Remove or upgrade the pre-release. |
 | `juniper-env-drift-check` reports `BELOW_FLOOR` on a `>=1.0.0.post1` floor while `1.0.0.post1` is installed | The final `1.0.0` is also installed and is the lower copy. Preferring the longer string would have reported OK. Remove or upgrade the final. |
-| `MISSING` but `pip show` works | Checker reads `METADATA` on disk under the resolved dirs only — confirm `--env` / `--site-packages` matches the interpreter you inspected. |
+| The report names `juniper-data` when the floor is `Juniper_Data`, the lock pin is `JUNIPER.DATA`, or the dist-info `Name` is `Juniper_Data` | Expected for `juniper-env-drift-check`. PEP 503 folds case, `_`, and `.` to one name before the compare. A `0.1.0` copy against `juniper-data>=0.5.0` is `BELOW_FLOOR`. See [A non-canonical name is still that distribution](#a-non-canonical-name-is-still-that-distribution). |
+| `juniper-env-drift-check` exits 0 with `MISSING` or lock `ABSENT`, and the wheel or pin below the floor uses a different case, `_`, or `.` | The fold on that surface is not in effect. Both statuses are soft without `--strict`, so the command exits 0. The live checker folds the floor, the lock pin, and the installed `Name`. |
+| `util/env_floor_drift_check.py` ignores a floor or a wheel written `JUNIPER.DATA` | That script's `normalize` leaves `.` in place, so `juniper.data` does not start with `juniper-`. Rewrite the name with hyphens, or run `juniper-env-drift-check`, which folds the dot. |
+| `MISSING` but `pip show` works | Checker reads `METADATA` on disk under the resolved dirs only — confirm `--env` / `--site-packages` matches the interpreter you inspected. A dotted `Name` on `util/env_floor_drift_check.py` is skipped before this row; see the `JUNIPER.DATA` row above. |
 | Floor / editable green, `import torch` still fails | Those checkers never import torch. Classify the ABI/`_C` layout with [Conda Env Torch Shadow Diagnostic](#conda-env-torch-shadow-diagnostic-p-5). |
 
 ---
@@ -10085,6 +10104,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
 | 0.6.112 | 2026-12-04 | The shared floor checker keeps the lowest installed copy (PEP 440). [Environment Floor Drift Check](#environment-floor-drift-check) gains [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy): `juniper-env-drift-check` reports `0.9.0` when `0.10.0` is also installed, so a string compare cannot hide a `>=0.10.0` floor; `util/env_floor_drift_check.py` still keeps the highest. One troubleshooting row names that script; another covers the shared checker's `BELOW_FLOOR`. Skipped 0.6.98–0.6.111 (in-flight docs PRs). |
 | 0.6.114 | 2026-12-04 | A pre-release stays the lowest copy, and a post-release does not. [Shared checker keeps the lowest copy](#shared-checker-keeps-the-lowest-copy): `1.0.0a1` beside `1.0.0` keeps the pre-release, so a `>=1.0.0` floor stays `BELOW_FLOOR`. `1.0.0.post1` stays above, so a `>=1.0.0.post1` floor stays `BELOW_FLOOR` while `1.0.0` is installed. `util/env_floor_drift_check.py` still keeps the highest. Skipped 0.6.113 (in-flight docs PR). |
+| 0.6.115 | 2026-12-05 | PEP 503 names are one distribution. [A non-canonical name is still that distribution](#a-non-canonical-name-is-still-that-distribution): `juniper-env-drift-check` folds case, `_`, and `.` on the floor, the lock pin, and the installed `Name`. `Juniper_Data` at `0.1.0` against `juniper-data>=0.5.0` is `BELOW_FLOOR`. An unfolded name is a soft miss and exits 0. The local script does not fold `.`. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10667,6 +10687,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-04
-**Version:** 0.6.114
+**Last Updated:** 2026-12-05
+**Version:** 0.6.115
 **Maintainer:** Paul Calnon

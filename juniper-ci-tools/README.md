@@ -162,6 +162,37 @@ A compare that keeps only the leading numeric release treats `1.0.0a1`, `1.0.0`,
 the **highest** copy. A `BELOW_FLOOR` from this command, while a newer copy of
 the same distribution is also installed, means the older copy is still present.
 
+### A non-canonical name is still that distribution
+
+`parse_floors`, `parse_lock_pins`, and `installed_juniper_versions` each fold
+the distribution name with `packaging.utils.canonicalize_name` (PEP 503) before
+the `juniper-` prefix check and before the compare. A run of `-`, `_`, or `.`
+becomes a single `-`, and the name is lowercased. The report prints that folded
+name.
+
+`Juniper_Data`, `JUNIPER.DATA`, and `juniper-data` are one project.
+`Juniper.Cascor` is `juniper-cascor`.
+
+| Written as | Verdict |
+|---|---|
+| Floor `Juniper_Data>=0.5.0`, lock pin `juniper-data==0.1.0` | `BELOW_FLOOR` on `juniper-data`. The pin is present. |
+| Lock pin `JUNIPER.DATA==0.1.0`, floor `juniper-data>=0.5.0` | `BELOW_FLOOR`. The folded pin is `juniper-data==0.1.0`. |
+| Installed `Name: Juniper_Data` at `0.1.0`, floor `juniper-data>=0.5.0` | `BELOW_FLOOR`. The package is installed, so the row is not `MISSING`. |
+| Floor `Juniper_Service_Core>=0.7.0`, lock `juniper-service-core==0.7.2` | Lock `OK`. |
+| Lock `JUNIPER.CASCOR==0.9.0`, floor `juniper-cascor>=0.5.0` | Lock `OK`. |
+| Installed `Name: Juniper.Observability` at `0.4.2`, floor `juniper-observability>=0.4.0` | `OK`. |
+
+`MISSING` and lock `ABSENT` are soft unless `--strict`, so the command exits 0.
+A lock pin left unfolded does not match the folded floor, and that row is
+`ABSENT`. An installed `Name` left unfolded is `MISSING`. A below-floor copy
+then reads as a clean run.
+
+`util/env_floor_drift_check.py` folds less. Its `normalize` lowercases and
+replaces each `_` with `-`. A `.` stays, so `JUNIPER.DATA` becomes
+`juniper.data` and is not a `juniper-*` name for that script. A run of
+separators is not collapsed, so `Juniper__Data` becomes `juniper--data`, which
+does not match `juniper-data`.
+
 ## Per-file coverage gate (`juniper-coverage-gap-map`)
 
 Parse a `coverage json` (coverage.py / pytest-cov `--cov-report=json`) and map

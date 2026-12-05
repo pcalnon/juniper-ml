@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.81
-**Date**: 2026-12-04
+**Version**: 1.0.82
+**Date**: 2026-12-05
 **Project**: juniper-ml
 
 ---
@@ -769,6 +769,8 @@ Post-[#782](https://github.com/pcalnon/juniper-ml/pull/782), invalid/zero interv
 
 Tip: `python util/env_floor_drift_check.py --repo-root PATH [--env NAME|--site-packages DIR]` — precedence is `--site-packages` then `--env` then `ecosystem.yaml` `used_by`; exit `2` means resolution failed (not a floor finding). Multi-site keeps the **highest** installed version. The shared `juniper-env-drift-check` keeps the **lowest** copy instead (PEP 440: `0.9.0` is below `0.10.0`; a string compare hides it). Coverage: [#796](https://github.com/pcalnon/juniper-ml/pull/796) / [#802](https://github.com/pcalnon/juniper-ml/pull/802). Full contract: [REFERENCE — Environment Floor Drift](REFERENCE.md#environment-floor-drift-check) ([lowest copy](REFERENCE.md#shared-checker-keeps-the-lowest-copy)).
 
+Tip: `juniper-env-drift-check` treats `Juniper_Data`, `JUNIPER.DATA`, and `juniper-data` as one distribution (PEP 503), in the floor, the lock pin, and the installed `Name`. A `0.1.0` copy under any of those spellings against `juniper-data>=0.5.0` is `BELOW_FLOOR`. `MISSING` and lock `ABSENT` are soft, so an unfolded name exits 0. The local script does not fold `.`. See [REFERENCE — A non-canonical name](REFERENCE.md#a-non-canonical-name-is-still-that-distribution).
+
 Tip: malformed input in that YAML or in `pyproject.toml` (`conda_envs` as a list, non-UTF-8 bytes, an unquoted `NO:` key, `project` as an array) is the same exit 2, not a traceback (juniper-ml#2001). A bad extra does not drop floors declared in `dependencies`. See [Malformed operator input](REFERENCE.md#malformed-operator-input).
 
 Tip: `util/check_conda_env_torch.bash ENV` classifies `import torch` / `torch._C` — it does not rebuild. Exit **2** is P-5 free-threaded (`cp*t` + regular wheel); exit **4** is the May-7 regular-3.14 wheel-layout class. A free-threaded **warning** with exit 0 is not a failure. Floor/editable can stay green because they never import torch. See [REFERENCE — Conda Env Torch Shadow](REFERENCE.md#conda-env-torch-shadow-diagnostic-p-5).
@@ -1277,6 +1279,7 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 - [Conda Env Torch Shadow](REFERENCE.md#conda-env-torch-shadow-diagnostic-p-5) -- exit **2** is P-5 free-threaded; exit **4** is May-7 wheel layout
 - [Environment Floor Drift — Malformed Input](REFERENCE.md#malformed-operator-input) -- a truthy non-mapping exits 2 with a reason; a bad extra does not drop `dependencies` floors
 - [Environment Floor Drift — lowest copy](REFERENCE.md#shared-checker-keeps-the-lowest-copy) -- `juniper-env-drift-check` keeps the lowest installed copy (PEP 440). `1.0.0a1` stays below `1.0.0` (a `>=1.0.0` floor stays `BELOW_FLOOR`). `1.0.0.post1` stays above (a `>=1.0.0.post1` floor stays `BELOW_FLOOR` while `1.0.0` is installed). `util/env_floor_drift_check.py` keeps the highest
+- [Environment Floor Drift — non-canonical name](REFERENCE.md#a-non-canonical-name-is-still-that-distribution) -- `Juniper_Data`, `JUNIPER.DATA`, and `juniper-data` are one distribution for `juniper-env-drift-check`. An unfolded name is a soft `MISSING` or `ABSENT` and exits 0. The local script does not fold `.`
 - [MEMORY.md Index Check](REFERENCE.md#memorymd-index-check) -- local `MEMORY.md` gate; hook-not-line; CI cannot see `~/.claude`
 - [Canopy E2E Topology Driver](REFERENCE.md#canopy-e2e-topology-driver) -- `e2e_seg17_topology_driver.py`; `STEPS` is the authority; M-06/M-07/M-12 can PASS the easier half
 - [Juniper Project-Tree Backup](REFERENCE.md#juniper-project-tree-backup) -- per-repo `.tbz2.gpg` (restore `-xjf`); not the Duplicati `$HOME` lane
