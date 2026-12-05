@@ -20,7 +20,7 @@ L1C-1
 SEVERITY: MAJOR
 LOCATION: the note's Part 6 and Status line; prisma.json "e5_evidence_by_h"; effects_tables.md, second table
 DEFECT: E5's evidence table says "none at any h", and Part 6 says every (u, h) "would be UNDETERMINED whatever SESOI is
-ratified". At h 1 and 2 that comes from the catalogue's coverage, not from the literature. Two eligible class-0 sources
+ratified". At h 1 and 2 that comes from the catalog's coverage, not from the literature. Two eligible class-0 sources
 exist, from independent author groups, and each reports a statistic PR-2.3 maps. The line kept the first at screening
 and never fetched it; its narrow arXiv query missed the second.
 EVIDENCE:
@@ -57,7 +57,7 @@ EVIDENCE:
  changed by these two alone, since each kind still lacks three effects.
 FIX:
  - Text: fixes.json L1C-1 (Part 6).
- - Process: catalogue and screen both under PR-5.6 before L5's pre-registration computes E5.
+ - Process: catalog and screen both under PR-5.6 before L5's pre-registration computes E5.
  - Record (a)'s headline as a best of six classifiers, with its bounds Bonferroni-widened for REFUTED (PR-2.2).
  - Enter (b) on its after-open target only.
  - Also assess Wolff and Echterling (2023), 10.1002/for.3021 (SSRN 3607845): weekly, S&P 500 historical constituents
@@ -71,7 +71,7 @@ LOCATION: the note's Part 5 ("PES_h,k is UNDETERMINED in every cell"), Part 7 it
 wg2008; prisma.json E-PRIORITY
 DEFECT: For the market-wide kind at h 10 to 63, "UNDETERMINED" comes from coverage, not from PR-2.3, yet the note blames
 PR-2.3 ("PR-2.3 maps none of them, which empties classes 0 and 1"). PR-2.2 pools outward to classes 2 and 3 when
-classes 0 and 1 are empty. Those are exactly the classes the line deprioritised. It also did not extract Welch and
+classes 0 and 1 are empty. Those are exactly the classes the line deprioritized. It also did not extract Welch and
 Goyal's effects, and did not attempt the plan's named root, the Goyal, Welch and Zafirov update.
 EVIDENCE:
  - Welch and Goyal (catalogue.json wg2008):
@@ -105,7 +105,7 @@ EVIDENCE:
    market-wide kind are probably determinable (three effects from two groups), subject to each source's S2 grade.
 FIX:
  - Text: fixes.json L1C-2 (Part 5) and L1C-2b (Part 2).
- - Process: screen wg2008 and extract its monthly effects; fetch Goyal-Welch-Zafirov; catalogue the class-2 sources
+ - Process: screen wg2008 and extract its monthly effects; fetch Goyal-Welch-Zafirov; catalog the class-2 sources
    above before L5's pre-registration fixes PES.
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -160,7 +160,7 @@ EVIDENCE:
      significant after transaction costs.
    - Avramov, Cheng and Metzker (2023), 10.1287/mnsc.2022.4449. Abstract: deep-learning profits come from
      difficult-to-arbitrage stocks, and excluding microcaps or distressed stocks "considerably attenuates profitability".
-     This bears directly on large capitalisation.
+     This bears directly on large capitalization.
    - Dehkordi et al. (2026; L1C-1): an independent, pre-registered, blinded test. The primary model's IC with the move
      after the open fell from 0.054 in validation to 0.010.
 FIX: fixes.json L1C-4a, L1C-4b and L1C-4c.
@@ -215,12 +215,12 @@ DEFECT: The RQ5 conclusion "conflicts [csv2023; audrino2024]" rests on two paper
 dropped with no recorded reason. delta_3's "no source here reports a QLIKE ratio" reflects a class of sources that was
 never searched.
 EVIDENCE:
- - Fetched (tmp/reeval/l1/raw/) and never catalogued:
+ - Fetched (tmp/reeval/l1/raw/) and never cataloged:
    - zhang2023 (arXiv 2202.08962; J. Financial Econometrics): neural networks give "superior out-of-sample forecasts over
      a strong set of traditional baselines that only rely on past daily RVs", on pooled US stocks.
    - kilic2026 (FEDS 2025-061r1): econometric against ML forecasts of realized volatility.
    - pollok2025 (arXiv 2506.07928): firm-level daily realized variance, "Can Anything Beat The Benchmark?".
- - rq5_oa2 deprioritised index-level QLIKE comparisons.
+ - rq5_oa2 deprioritized index-level QLIKE comparisons.
  - Found at discovery level, not fetched:
    - Brownlees, Engle and Kelly (10.21314/jor.2012.237): an ARCH-class comparison over several horizons on equity indices.
    - Hansen, Huang and Shek (10.1002/jae.1234): Realized GARCH against GARCH on DJIA stocks.
@@ -230,8 +230,8 @@ FIX: fixes.json L1C-7a and L1C-7b.
 ------------------------------------------------------------------------------------------------------------------------
 L1C-8
 SEVERITY: MINOR
-LOCATION: the note's Part 8 ("Fetched but not catalogued"); prisma.json
-DEFECT: 17 reports were retrieved raw and left out of the catalogue with no exclusion reason. PRISMA 2020 asks for
+LOCATION: the note's Part 8 ("Fetched but not cataloged"); prisma.json
+DEFECT: 17 reports were retrieved raw and left out of the catalog with no exclusion reason. PRISMA 2020 asks for
 "reports excluded, with reasons", and prisma.json has no full-text stage.
 EVIDENCE:
  - llt2026 (Lopez-Lira and Tang, arXiv 2304.07619): daily US stocks. tmp/reeval/l1/raw/llt2026/text.txt lines 1895-1897
@@ -239,7 +239,7 @@ EVIDENCE:
    statistics are Sharpe ratios of long-short portfolios.
  - gpz2025 (Guijarro-Ordonez, Pelger and Zanotti, arXiv 2106.04028): daily statistical arbitrage on US large-cap stocks.
    Its statistic is a portfolio Sharpe ratio, not a single-stock timing increment.
- - Both are class-0 or class-1 RQ4 settings, and each would be "catalogued, not mapped" with a reason.
+ - Both are class-0 or class-1 RQ4 settings, and each would be "cataloged, not mapped" with a reason.
  - The same applies to zhang2023, kilic2026 and pollok2025 (L1C-7), chronos2024 and timesfm2024.
 FIX: fixes.json L1C-8. Record a full-text exclusion reason for each.
 
@@ -336,24 +336,24 @@ FIX: fixes.json L1C-13 and L1C-13b.
 L1C-14
 SEVERITY: MINOR
 LOCATION: tmp/reeval/l1/proposed_prereg_note.txt; the note's Part 7 item 1
-DEFECT: The proposals are correctly labelled post hoc. None is needed for the rules to be computable, and two things that
+DEFECT: The proposals are correctly labeled post hoc. None is needed for the rules to be computable, and two things that
 computability does need are not raised.
 EVIDENCE:
  - As written, PR-2.2 and PR-5.4 can be computed; they give UNDETERMINED.
  - Observation 1's bound would let GKX's R2 against zero enter only as a lower bound. That works in PR-5.4's REFUTED
    clause but not in PES's median, since a bound is not a value. With one author group it decides nothing.
  - Observation 2 clarifies how PR-2.1 is read. Observation 3 binds no rule.
- - Adopting any of them now would be post hoc for every effect already catalogued (PR-0.4, PR-0.5) and must be labelled so.
+ - Adopting any of them now would be post hoc for every effect already cataloged (PR-0.4, PR-0.5) and must be labeled so.
  - Once L1C-1's sources enter, computability needs two things:
    (a) A sign convention. PR-2.3 squares the mapped correlation, so a specification worse than its constant forecast maps
        to a positive R2. Becker and Leschinski's neural network (50.51% against 50.86%) would. That contradicts PR-2.2's
        "Effects at or below zero enter as reported".
    (b) Whether PR-5.4's "95% lower bound" and "95% upper bound" are one-sided or two-sided. A t between 1.65 and 1.96
        clears 0 only one-sided.
-FIX: fixes.json L1C-14 (Part 7 item 1). The proposals file is outside fixes.json's scope: add (a) and (b) there, labelled
+FIX: fixes.json L1C-14 (Part 7 item 1). The proposals file is outside fixes.json's scope: add (a) and (b) there, labeled
 post hoc.
 
 ------------------------------------------------------------------------------------------------------------------------
 Verdict: yes-with-fixes. The 21 text fixes make the note's scope and attributions honest. One condition goes beyond the
-text: no E5 verdict and no PES value may be computed from this catalogue until L1C-1's two class-0 sources and L1C-2's
-class-2 index sources have been catalogued and screened under PR-5.6.
+text: no E5 verdict and no PES value may be computed from this catalog until L1C-1's two class-0 sources and L1C-2's
+class-2 index sources have been cataloged and screened under PR-5.6.
