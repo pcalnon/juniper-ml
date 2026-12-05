@@ -99,9 +99,12 @@ Which hooks git 2.53.0 runs, measured on throwaway repositories:
 All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) replays both halves of the incident.
 
 - **`util/local_main_sync.py status`** (read-only, the default) fetches origin's `main` and reports a diverged
-  `main`. It lists each local-only commit: `+` for a change `origin/main` lacks, `=` for one a pull request already
-  landed, `M` for a merge. It shows what landing them would do to `origin/main`'s files and names the upstream
-  commit that last changed each one. For the incident it names #2701 and #2705. The effect comes from
+  `main`. The list shows at most 40 local-only commits (`LIST_LIMIT`), the newest, oldest first: `+` for a change
+  `origin/main` lacks, `=` for one a pull request already landed, `M` for a merge. One past the cap prints
+  `... N older commit(s) not shown` above the list and omits the oldest subjects. At exactly 40 every subject is
+  listed. It shows what landing the local commits would do to `origin/main`'s files. That report is the net of
+  every local-only commit, so a subject the list hides still counts in it, and it names the upstream commit that
+  last changed each file. For the incident it names #2701 and #2705. The effect comes from
   `git merge-tree --write-tree origin/main main`, not from comparing the two trees. Once #2712 landed, a tree
   comparison on the real primary blamed the local commits for reverting #2712's `CHANGELOG.md` change, which they
   never touched.
