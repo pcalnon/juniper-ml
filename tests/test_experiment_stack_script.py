@@ -2404,6 +2404,76 @@ class TestListenerOwnership(unittest.TestCase):
         self.assertFalse((self.run_dir / "relays" / "juniper-data.pid").exists(), "the relay itself is gone, so its pidfile goes")
         self.assertEqual(self._teardown_record()["not_stopped"], [])
 
+    def _spawn_with_comm(self, comm: bytes) -> int:
+        """A detached sleeper whose ``/proc`` comm is ``comm``, run from this run's directory.
+
+        ``exec`` would replace the comm with the new program's name, so the process stays the
+        interpreter and sleeps. A comm with a space and a ``)`` is what makes ``/proc/PID/stat``
+        ambiguous: the command name is field 2, and it is wrapped in parentheses.
+        """
+        script = "import ctypes, os, time\npid = os.fork()\nif pid:\n    print(pid, flush=True)\n    os._exit(0)\nos.setsid()\nlibc = ctypes.CDLL('libc.so.6', use_errno=True)\n" f"if libc.prctl(15, {comm!r}, 0, 0, 0) != 0:\n    os._exit(1)\n" "null = os.open(os.devnull, os.O_RDWR)\nfor fd in (0, 1, 2):\n    os.dup2(null, fd)\ntime.sleep(120)\n"
+        result = subprocess.run([sys.executable, "-I", "-S", "-c", script], capture_output=True, text=True, cwd=str(self.run_dir), env={"PATH": "/usr/bin:/bin"}, timeout=SCRIPT_TIMEOUT_SECONDS)
+        if result.returncode != 0:
+            raise AssertionError(f"could not spawn a named stand-in: {result.stderr}")
+        pid = int(result.stdout.strip())
+        self.addCleanup(force_kill, pid)
+        deadline = time.monotonic() + 5
+        needle = b"(" + comm + b")"
+        while time.monotonic() < deadline:
+            try:
+                if needle in Path(f"/proc/{pid}/stat").read_bytes():
+                    return pid
+            except OSError:
+                break
+            time.sleep(0.02)
+        raise AssertionError(f"stand-in {pid} never took comm {comm!r}")
+
+    @staticmethod
+    def _starttime_after_last_paren(pid: int) -> str:
+        """Clock-tick start time: field 22, counted after the command name's closing parenthesis."""
+        stat = Path(f"/proc/{pid}/stat").read_text()
+        return stat.rsplit(")", 1)[1].split()[19]
+
+    def test_a_parenthesis_in_the_command_name_does_not_hide_a_reused_relay_pid(self) -> None:
+        """``proc_starttime`` counts after the last ``)``. ``a b) c`` has an earlier one, and a space.
+
+        The first ``)`` and a split of the whole line each read a different number. An empty reading
+        skips the reuse guard, and this process's cwd is the run dir, so ``kill_verified_pid`` would
+        then stop it. The recorded start is 1, which is neither of those wrong readings nor the real
+        start time, so only the real one refuses the kill and is the time the log names.
+        """
+        pid = self._spawn_with_comm(b"a b) c")
+        stat = Path(f"/proc/{pid}/stat").read_text()
+        real = self._starttime_after_last_paren(pid)
+        self.assertNotEqual(real, "1", "the recorded stand-in start must not be the process's real start time")
+        self.assertNotEqual(stat.split(") ", 1)[1].split()[19], real, "the first ')' must not be the command name's closer, or this test pins nothing")
+        self.assertNotEqual(stat.split()[21], real, "a whole-line split must not land on field 22, or this test pins nothing")
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{pid}\n")
+        (self.run_dir / "relays" / "juniper-data.start").write_text("1\n")
+        out = self._down().stdout
+        self.assertTrue(is_running(pid), f"a reused pid whose command name holds a parenthesis must not be killed\n{out}")
+        self.assertIn(f"relay/juniper-data: pid {pid} started after the relay did (start time {real}, not 1)", out)
+        self.assertFalse((self.run_dir / "relays" / "juniper-data.pid").exists(), "the relay itself is gone, so its pidfile goes")
+        self.assertEqual(self._teardown_record()["not_stopped"], [])
+
+    def test_a_relay_whose_command_name_holds_a_parenthesis_is_stopped_at_its_real_start_time(self) -> None:
+        """The same command name, recorded at the real start time, is the relay and is stopped.
+
+        A reading from the first ``)`` or from a whole-line split differs from that recorded time, so
+        the reuse guard would spare the relay.
+        """
+        pid = self._spawn_with_comm(b"a b) c")
+        real = self._starttime_after_last_paren(pid)
+        self._ports_json(8110)
+        (self.run_dir / "relays").mkdir()
+        (self.run_dir / "relays" / "juniper-data.pid").write_text(f"{pid}\n")
+        (self.run_dir / "relays" / "juniper-data.start").write_text(f"{real}\n")
+        out = self._down().stdout
+        self.assertTrue(self._gone(pid), f"the relay must be stopped when the recorded start time is the real one\n{out}")
+        self.assertFalse((self.run_dir / "relays" / "juniper-data.start").exists())
+
     def test_a_relay_with_its_recorded_start_time_is_stopped(self) -> None:
         relay = self._stand_in(cwd=self.run_dir)
         started = Path(f"/proc/{relay}/stat").read_text().rsplit(")", 1)[1].split()[19]
