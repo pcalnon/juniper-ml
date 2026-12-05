@@ -123,7 +123,17 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   leveled with `update-ref` (`reset --keep` cannot run there). The git-dir lookup ignores `GIT_DIR`,
   `GIT_WORK_TREE`, and `GIT_COMMON_DIR`, so an inherited `GIT_DIR` pointing at the primary git dir does not hide
   a rebase of `main` in another worktree. A worktree the list still records as `branch refs/heads/main` whose
-  git dir cannot be read is refused, and the ref stays. Operator wording:
+  git dir cannot be read is refused, and the ref stays. A `gitdir` that is not valid UTF-8 stays on that list.
+  A missing file, an empty file, or mode `000` does not: `git worktree list` omits the worktree, and the first
+  line says `not checked out in any worktree`, including when the directory is still on disk. Repair reads
+  `head-name` from `<common-git-dir>/worktrees/<id>/` anyway. When that text is `refs/heads/main` and local
+  `main` is ahead of or behind `origin/main`, a dry run and `repair --apply` both exit 1, leave the ref and
+  the rebase directory where they are, and create no backup. The line names the admin directory:
+  `REFUSED: <common-git-dir>/worktrees/<id> has an operation in progress (rebase-merge) on main. Finish or abort it, then re-run. Nothing was changed.`
+  (`rebase-apply` when that is the directory present.) A `head-name` that cannot be read is refused with the
+  line that says the rebase of `main` could not be ruled out. A rebase whose `head-name` is another branch,
+  and a dropped worktree with no rebase marker, are leveled with `update-ref`. When the two refs are the same
+  commit, repair exits 0 with `LEVEL` before it reads the registry and leaves the rebase. Operator wording:
   [§ Utility Script Reference](../docs/REFERENCE.md#utility-script-reference).
 - **`guard --apply`** installs `util/git_hooks/prepare-commit-msg` and `util/git_hooks/pre-rebase` into the
   hooks directory and sets `branch.main.rebase=false` and `branch.main.mergeoptions=--ff-only`. `pull.rebase=true`
