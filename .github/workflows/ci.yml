@@ -1738,6 +1738,10 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_commit_window.py: status lists at most LIST_LIMIT (40) local-only commits.
+          # The window is the newest ones, oldest first, and one past the cap hides the oldest and says so.
+          # The existing suite never reaches the cap. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_commit_window.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
