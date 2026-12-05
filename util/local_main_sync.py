@@ -29,8 +29,10 @@ last changed each one, and reports whether the guard is installed.
 ``repair`` levels local main with origin/main. When main holds local-only commits it first keeps them on a new
 branch, ``backup/main-<UTC time>``, then runs ``git reset --keep origin/main`` in the checkout that has main
 checked out (``git update-ref`` when none has). ``--keep`` leaves untracked files and edits to files the reset does
-not touch alone, and refuses, changing nothing, when an edited or untracked file is in its way. When main is only
-behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and changes nothing.
+not touch alone, and refuses, changing nothing, when an edited or untracked file is in its way, or when a merge,
+cherry-pick, revert, bisect or rebase is in progress there. A rebase of main detaches that checkout; it still
+counts, so the ref is not moved underneath the rebase. When main is only behind, it fast-forwards and makes no
+backup. Without ``--apply`` it prints the plan and changes nothing.
 
 ``guard`` installs the two hooks in ``util/git_hooks/`` into the repository's hooks directory (``core.hooksPath``
 when that is set) and sets ``branch.main.rebase=false`` and ``branch.main.mergeoptions=--ff-only``, so that ``git
@@ -138,13 +140,65 @@ class Snapshot:
     merged: bool = True  # effects come from a merge of the two (False: a plain comparison of their trees)
 
 
-def main_checkout(git: Git) -> Path | None:
-    """The worktree that has main checked out, if any (git lets only one)."""
+def _worktree_blocks(text: str) -> list[tuple[Path, str | None]]:
+    """``(path, branch)`` per worktree. ``branch`` is None when that worktree is detached."""
+    blocks: list[tuple[Path, str | None]] = []
     path: Path | None = None
-    for line in git.out("worktree", "list", "--porcelain").splitlines():
+    branch: str | None = None
+    seen = False
+
+    def flush() -> None:
+        nonlocal path, branch, seen
+        if seen and path is not None:
+            blocks.append((path, branch))
+        path, branch, seen = None, None, False
+
+    for line in text.splitlines():
+        if line == "":
+            flush()
+            continue
         if line.startswith("worktree "):
+            if seen:
+                flush()
             path = Path(line[len("worktree ") :])
-        elif line == f"branch {LOCAL_REF}":
+            seen = True
+        elif line.startswith("branch "):
+            branch = line[len("branch ") :]
+    flush()
+    return blocks
+
+
+def _rebase_head_name(git: Git, checkout: Path) -> str | None:
+    """The branch a rebase in ``checkout`` is replaying, or None when no rebase is in progress.
+
+    Both backends record it in ``head-name`` (``refs/heads/main``). A rebase detaches HEAD, so the
+    worktree list no longer carries ``branch refs/heads/main``.
+    """
+    gitdir = Path(git.out("rev-parse", "--absolute-git-dir", cwd=checkout))
+    for name in ("rebase-merge", "rebase-apply"):
+        try:
+            text = (gitdir / name / "head-name").read_text(encoding="utf-8")
+        except OSError:
+            continue
+        stripped = text.strip()
+        if stripped:
+            return stripped
+    return None
+
+
+def main_checkout(git: Git) -> Path | None:
+    """The worktree that has main checked out, if any (git lets only one).
+
+    A rebase of main detaches that worktree. Its ``head-name`` still names main, and that worktree is
+    the checkout: otherwise ``repair`` would report main checked out nowhere and move the ref with
+    ``update-ref`` while the rebase was still running.
+    """
+    blocks = _worktree_blocks(git.out("worktree", "list", "--porcelain"))
+    for path, branch in blocks:
+        if branch == LOCAL_REF:
+            return path
+    for path, branch in blocks:
+        if branch is None and _rebase_head_name(git, path) == LOCAL_REF:
             return path
     return None
 
