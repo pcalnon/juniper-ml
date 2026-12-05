@@ -3811,6 +3811,7 @@ python3 -m unittest -v tests/test_soak_ledger_status_token.py
 python3 -m unittest -v tests/test_soak_analyse_date_pool.py
 python3 -m unittest -v tests/test_run_suite_gate_metrics.py
 python3 -m unittest -v tests/test_list_runs_classify_guards.py
+python3 -m unittest -v tests/test_list_runs_symlink_target.py
 python3 -m unittest -v tests/test_register_close_protocol.py
 python3 -m unittest -v tests/test_stats_summary_render.py
 python3 -m unittest -v tests/test_stats_summary_git_and_confirmed.py
@@ -4171,6 +4172,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   APD-ML-002 (`CascorBandMetricsTest` / `NonFiniteBandValueTest` / `CascorSuiteLoopAcceptanceTest`): `ACCEPTANCE_METRICS` is stated literally and as the union of the column tables plus the pending names (none since juniper-ml#2064, which gave `test_accuracy` its column); `final_accuracy` is refused with its reason (exit 2 through `main`); a `test_accuracy` band no longer warns, and a pending name still warns once before any launch; a cascor `val_accuracy` band gives `pass` / `fail`, never `absent`, end to end through a stub driver writing stats with the real writer; NaN and ±inf fail `min`, `max` and two-sided bands, and a huge int does not overflow.
   juniper-ml#2064, end to end: a `test_accuracy` gate band passes a cell whose final evaluation scored `test` and reads `absent` (so fails) on one whose final block scored `validation`, although that block's accuracy would pass; on cells with no final evaluation it reads `absent`.
 - `tests/test_list_runs_classify_guards.py` -- The `list_runs` classification guards the happy-path suite never reaches -- the arms that REFUSE to classify, which a well-formed run never enters.
+- `tests/test_list_runs_symlink_target.py` -- `--prune --yes` must not delete the directory a symlinked run id names. A real `down` run that sorts first is still removed. Resolving the link before `rmtree` deletes a directory outside the run root; the classify-guards suite plants only real directories, so that change stays green there.
 - `tests/test_register_close_protocol.py` -- The defect-register operator pair that #1648/#1717 cannot see: the close protocol itself, distinct from the open-set reader and the status crosscheck.
 - `tests/test_stats_summary_render.py` -- `summary.md` scrape-honesty line collection: which lines the renderer must emit, the conditional class-distribution line, the reason sub-bullet, and `present`/`written` key precedence.
 - `tests/test_stats_summary_git_and_confirmed.py` -- The `summary.md` scrape tri-state and git provenance the producer suite cannot see -- `confirmed` None-is-not-False, the N/A fallback, unavailable git, clean-head, and a decreasing count that must not mint a poll sample. Independent sibling of `test_stats_summary_render.py`; see its header for why both were kept.
