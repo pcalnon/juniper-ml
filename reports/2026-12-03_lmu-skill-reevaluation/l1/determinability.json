@@ -1,0 +1,2991 @@
+{
+  "bonferroni": {
+    "bl-logit-hr-d": {
+      "k": 6,
+      "reason": "the best of six classifiers by the out-of-sample hit rate (headline_reason): widened over 6"
+    },
+    "dk-layafin-ic-id": {
+      "k": 1,
+      "reason": "the pre-registered primary instrument, fixed on validation data before the blinded test: not chosen among the test's results, so not widened"
+    }
+  },
+  "c_unadopted_alternative_adds": {
+    "per_claim|with_computed": [],
+    "per_claim|without_computed": [],
+    "per_source|with_computed": [],
+    "per_source|without_computed": []
+  },
+  "headline_alternative": {
+    "becker2018": "bl-median6-hr-d"
+  },
+  "note": "counts only: no median, no PES value, no E5 verdict (PR-0.4); U1 and U2 see the same evidence",
+  "pes_by_h_kind": {
+    "10|cross-sectional": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mw2019"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "10|market-wide": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mw2019"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "10|own-ticker": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "1|cross-sectional": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "1|market-wide": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "1|own-ticker": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mandal2026"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "21|cross-sectional": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mw2019"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "21|market-wide": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mw2019"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "21|own-ticker": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "2|cross-sectional": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "2|market-wide": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "2|own-ticker": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mandal2026"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "3|cross-sectional": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "3|market-wide": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "3|own-ticker": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mandal2026"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "42|cross-sectional": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mw2019"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "42|market-wide": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mw2019"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "42|own-ticker": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "5|cross-sectional": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "5|market-wide": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "5|own-ticker": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    },
+    "63|cross-sectional": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mw2019"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "63|market-wide": {
+      "class": null,
+      "effects": 1,
+      "groups": 1,
+      "sources": [
+        "mw2019"
+      ],
+      "state": "UNDETERMINED"
+    },
+    "63|own-ticker": {
+      "class": null,
+      "effects": 0,
+      "groups": 0,
+      "sources": [],
+      "state": "UNDETERMINED"
+    }
+  },
+  "pr54_by_h": {
+    "1": {
+      "effects": [
+        {
+          "bonferroni_k": 1,
+          "bonferroni_reason": "not a headline chosen among several",
+          "class": 0,
+          "computed_from_reported": true,
+          "effect": "mandal-r2hm-pooled-d",
+          "sign_before_squaring": "positive or zero",
+          "source": "mandal2026",
+          "t_reason": "no standard error, t or interval of the same statistic reported",
+          "t_same_statistic": null
+        }
+      ],
+      "eligible": [
+        "mandal-r2hm-pooled-d"
+      ],
+      "independent_groups": 1,
+      "lower_bound_above_0": {
+        "a": 0,
+        "a_bonf": 0,
+        "ab": 0,
+        "ab_bonf": 0,
+        "b": 0,
+        "b_bonf": 0,
+        "ruled": 0,
+        "ruled_bonf": 0,
+        "v1.0": 0,
+        "v1.0_bonf": 0
+      },
+      "negative_before_squaring": 0,
+      "with_bounds": 0
+    },
+    "10": {
+      "effects": [],
+      "eligible": [],
+      "independent_groups": 0,
+      "lower_bound_above_0": {
+        "a": 0,
+        "a_bonf": 0,
+        "ab": 0,
+        "ab_bonf": 0,
+        "b": 0,
+        "b_bonf": 0,
+        "ruled": 0,
+        "ruled_bonf": 0,
+        "v1.0": 0,
+        "v1.0_bonf": 0
+      },
+      "negative_before_squaring": 0,
+      "with_bounds": 0
+    },
+    "2": {
+      "effects": [
+        {
+          "bonferroni_k": 1,
+          "bonferroni_reason": "not a headline chosen among several",
+          "class": 0,
+          "computed_from_reported": true,
+          "effect": "mandal-r2hm-pooled-d",
+          "sign_before_squaring": "positive or zero",
+          "source": "mandal2026",
+          "t_reason": "no standard error, t or interval of the same statistic reported",
+          "t_same_statistic": null
+        }
+      ],
+      "eligible": [
+        "mandal-r2hm-pooled-d"
+      ],
+      "independent_groups": 1,
+      "lower_bound_above_0": {
+        "a": 0,
+        "a_bonf": 0,
+        "ab": 0,
+        "ab_bonf": 0,
+        "b": 0,
+        "b_bonf": 0,
+        "ruled": 0,
+        "ruled_bonf": 0,
+        "v1.0": 0,
+        "v1.0_bonf": 0
+      },
+      "negative_before_squaring": 0,
+      "with_bounds": 0
+    },
+    "21": {
+      "effects": [
+        {
+          "bonferroni_k": 1,
+          "bonferroni_reason": "not a headline chosen among several",
+          "class": 0,
+          "computed_from_reported": false,
+          "effect": "mw-r2-rx-1m",
+          "sign_before_squaring": "positive or zero",
+          "source": "mw2019",
+          "t_reason": "no standard error, t or interval of the same statistic reported",
+          "t_same_statistic": null
+        }
+      ],
+      "eligible": [
+        "mw-r2-rx-1m"
+      ],
+      "independent_groups": 1,
+      "lower_bound_above_0": {
+        "a": 0,
+        "a_bonf": 0,
+        "ab": 0,
+        "ab_bonf": 0,
+        "b": 0,
+        "b_bonf": 0,
+        "ruled": 0,
+        "ruled_bonf": 0,
+        "v1.0": 0,
+        "v1.0_bonf": 0
+      },
+      "negative_before_squaring": 0,
+      "with_bounds": 0
+    },
+    "3": {
+      "effects": [],
+      "eligible": [],
+      "independent_groups": 0,
+      "lower_bound_above_0": {
+        "a": 0,
+        "a_bonf": 0,
+        "ab": 0,
+        "ab_bonf": 0,
+        "b": 0,
+        "b_bonf": 0,
+        "ruled": 0,
+        "ruled_bonf": 0,
+        "v1.0": 0,
+        "v1.0_bonf": 0
+      },
+      "negative_before_squaring": 0,
+      "with_bounds": 0
+    },
+    "42": {
+      "effects": [
+        {
+          "bonferroni_k": 1,
+          "bonferroni_reason": "not a headline chosen among several",
+          "class": 0,
+          "computed_from_reported": false,
+          "effect": "mw-r2-rx-1m",
+          "sign_before_squaring": "positive or zero",
+          "source": "mw2019",
+          "t_reason": "no standard error, t or interval of the same statistic reported",
+          "t_same_statistic": null
+        }
+      ],
+      "eligible": [
+        "mw-r2-rx-1m"
+      ],
+      "independent_groups": 1,
+      "lower_bound_above_0": {
+        "a": 0,
+        "a_bonf": 0,
+        "ab": 0,
+        "ab_bonf": 0,
+        "b": 0,
+        "b_bonf": 0,
+        "ruled": 0,
+        "ruled_bonf": 0,
+        "v1.0": 0,
+        "v1.0_bonf": 0
+      },
+      "negative_before_squaring": 0,
+      "with_bounds": 0
+    },
+    "5": {
+      "effects": [],
+      "eligible": [],
+      "independent_groups": 0,
+      "lower_bound_above_0": {
+        "a": 0,
+        "a_bonf": 0,
+        "ab": 0,
+        "ab_bonf": 0,
+        "b": 0,
+        "b_bonf": 0,
+        "ruled": 0,
+        "ruled_bonf": 0,
+        "v1.0": 0,
+        "v1.0_bonf": 0
+      },
+      "negative_before_squaring": 0,
+      "with_bounds": 0
+    },
+    "63": {
+      "effects": [
+        {
+          "bonferroni_k": 1,
+          "bonferroni_reason": "not a headline chosen among several",
+          "class": 0,
+          "computed_from_reported": false,
+          "effect": "mw-r2-rx-3m",
+          "sign_before_squaring": "positive or zero",
+          "source": "mw2019",
+          "t_reason": "no standard error, t or interval of the same statistic reported",
+          "t_same_statistic": null
+        }
+      ],
+      "eligible": [
+        "mw-r2-rx-3m"
+      ],
+      "independent_groups": 1,
+      "lower_bound_above_0": {
+        "a": 0,
+        "a_bonf": 0,
+        "ab": 0,
+        "ab_bonf": 0,
+        "b": 0,
+        "b_bonf": 0,
+        "ruled": 0,
+        "ruled_bonf": 0,
+        "v1.0": 0,
+        "v1.0_bonf": 0
+      },
+      "negative_before_squaring": 0,
+      "with_bounds": 0
+    }
+  },
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "primary_scenario": "per_source|with_computed: the screen as PR-5.2's pass rule reads it, applied to every source, and the line's reading of 'as reported'; every other scenario is reported beside it",
+  "readings": {
+    "per_claim": "S1 and S5 graded per counted claim and S2 per specification (screen_per_claim where a grade differs): the post hoc alternative put to the Overtoad",
+    "per_source": "PR-5.2 graded per source (the catalogue's screen): the reading its pass rule gives ('A source ... passes'); applied to every source"
+  },
+  "rulings": "2026-12-04T01:35:00Z (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md): (a) signed mapping, (b) one-sided 95% bounds, (c) information ratios not mapped; the v1.0 text's counts are kept beside ('v1.0' keys) as a record",
+  "scenarios": {
+    "per_claim|with_computed": {
+      "computed_from_reported_included": true,
+      "pes_by_h_kind": {
+        "10|cross-sectional": {
+          "class": null,
+          "effects": 2,
+          "groups": 2,
+          "sources": [
+            "mw2019",
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "10|market-wide": {
+          "class": 3,
+          "effects": 4,
+          "groups": 4,
+          "sources": [
+            "ct2008",
+            "mw2019",
+            "rrz2016",
+            "wg2008"
+          ]
+        },
+        "10|own-ticker": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "1|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "1|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "becker2018"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "1|own-ticker": {
+          "class": null,
+          "effects": 2,
+          "groups": 2,
+          "sources": [
+            "becker2018",
+            "mandal2026"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|market-wide": {
+          "class": 2,
+          "effects": 4,
+          "groups": 4,
+          "sources": [
+            "ct2008",
+            "mw2019",
+            "rrz2016",
+            "wg2008"
+          ]
+        },
+        "21|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "2|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "2|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "becker2018"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "2|own-ticker": {
+          "class": 2,
+          "effects": 3,
+          "groups": 3,
+          "sources": [
+            "becker2018",
+            "mandal2026",
+            "we2023"
+          ]
+        },
+        "3|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "3|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "becker2018"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "3|own-ticker": {
+          "class": 2,
+          "effects": 3,
+          "groups": 3,
+          "sources": [
+            "becker2018",
+            "mandal2026",
+            "we2023"
+          ]
+        },
+        "42|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "42|market-wide": {
+          "class": 2,
+          "effects": 4,
+          "groups": 4,
+          "sources": [
+            "ct2008",
+            "mw2019",
+            "rrz2016",
+            "wg2008"
+          ]
+        },
+        "42|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "5|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|own-ticker": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "63|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "63|market-wide": {
+          "class": 3,
+          "effects": 4,
+          "groups": 4,
+          "sources": [
+            "ct2008",
+            "mw2019",
+            "rrz2016",
+            "wg2008"
+          ]
+        },
+        "63|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        }
+      },
+      "pr54_by_h": {
+        "1": {
+          "effects": [
+            {
+              "bonferroni_k": 6,
+              "bonferroni_reason": "the best of six classifiers by the out-of-sample hit rate (headline_reason): widened over 6",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "bl-logit-hr-d",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": false,
+                "ab": true,
+                "ab_bonf": false,
+                "b": true,
+                "b_bonf": false,
+                "v1.0": true,
+                "v1.0_bonf": false
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "becker2018",
+              "t_reason": "t of the same statistic, as reported",
+              "t_same_statistic": 2.14
+            },
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": true,
+              "effect": "mandal-r2hm-pooled-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "mandal2026",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "bl-logit-hr-d",
+            "mandal-r2hm-pooled-d"
+          ],
+          "independent_groups": 2,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 0,
+            "ab": 1,
+            "ab_bonf": 0,
+            "b": 1,
+            "b_bonf": 0,
+            "ruled": 1,
+            "ruled_bonf": 0,
+            "v1.0": 1,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "10": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "2": {
+          "effects": [
+            {
+              "bonferroni_k": 6,
+              "bonferroni_reason": "the best of six classifiers by the out-of-sample hit rate (headline_reason): widened over 6",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "bl-logit-hr-d",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": false,
+                "ab": true,
+                "ab_bonf": false,
+                "b": true,
+                "b_bonf": false,
+                "v1.0": true,
+                "v1.0_bonf": false
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "becker2018",
+              "t_reason": "t of the same statistic, as reported",
+              "t_same_statistic": 2.14
+            },
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": true,
+              "effect": "mandal-r2hm-pooled-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "mandal2026",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "bl-logit-hr-d",
+            "mandal-r2hm-pooled-d"
+          ],
+          "independent_groups": 2,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 0,
+            "ab": 1,
+            "ab_bonf": 0,
+            "b": 1,
+            "b_bonf": 0,
+            "ruled": 1,
+            "ruled_bonf": 0,
+            "v1.0": 1,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "21": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "3": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "42": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "5": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "63": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-3m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-3m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        }
+      },
+      "reading": "per_claim"
+    },
+    "per_claim|with_computed|becker_median": {
+      "computed_from_reported_included": true,
+      "headline_alternative": {
+        "becker2018": "bl-median6-hr-d"
+      },
+      "pr54_by_h": {
+        "1": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "bl-median6-hr-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "becker2018",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            },
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": true,
+              "effect": "mandal-r2hm-pooled-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "mandal2026",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "bl-median6-hr-d",
+            "mandal-r2hm-pooled-d"
+          ],
+          "independent_groups": 2,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "10": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "2": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "bl-median6-hr-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "becker2018",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            },
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": true,
+              "effect": "mandal-r2hm-pooled-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "mandal2026",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "bl-median6-hr-d",
+            "mandal-r2hm-pooled-d"
+          ],
+          "independent_groups": 2,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "21": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "3": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "42": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "5": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "63": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-3m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-3m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        }
+      },
+      "reading": "per_claim"
+    },
+    "per_claim|without_computed": {
+      "computed_from_reported_included": false,
+      "pes_by_h_kind": {
+        "10|cross-sectional": {
+          "class": null,
+          "effects": 2,
+          "groups": 2,
+          "sources": [
+            "mw2019",
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "10|market-wide": {
+          "class": 3,
+          "effects": 3,
+          "groups": 3,
+          "sources": [
+            "ct2008",
+            "mw2019",
+            "rrz2016"
+          ]
+        },
+        "10|own-ticker": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "1|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "1|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "becker2018"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "1|own-ticker": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "becker2018"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|market-wide": {
+          "class": 2,
+          "effects": 3,
+          "groups": 3,
+          "sources": [
+            "ct2008",
+            "mw2019",
+            "rrz2016"
+          ]
+        },
+        "21|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "2|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "2|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "becker2018"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "2|own-ticker": {
+          "class": null,
+          "effects": 2,
+          "groups": 2,
+          "sources": [
+            "becker2018",
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "3|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "3|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "becker2018"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "3|own-ticker": {
+          "class": null,
+          "effects": 2,
+          "groups": 2,
+          "sources": [
+            "becker2018",
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "42|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "42|market-wide": {
+          "class": 2,
+          "effects": 3,
+          "groups": 3,
+          "sources": [
+            "ct2008",
+            "mw2019",
+            "rrz2016"
+          ]
+        },
+        "42|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "5|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|own-ticker": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "we2023"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "63|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "63|market-wide": {
+          "class": 3,
+          "effects": 3,
+          "groups": 3,
+          "sources": [
+            "ct2008",
+            "mw2019",
+            "rrz2016"
+          ]
+        },
+        "63|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        }
+      },
+      "pr54_by_h": {
+        "1": {
+          "effects": [
+            {
+              "bonferroni_k": 6,
+              "bonferroni_reason": "the best of six classifiers by the out-of-sample hit rate (headline_reason): widened over 6",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "bl-logit-hr-d",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": false,
+                "ab": true,
+                "ab_bonf": false,
+                "b": true,
+                "b_bonf": false,
+                "v1.0": true,
+                "v1.0_bonf": false
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "becker2018",
+              "t_reason": "t of the same statistic, as reported",
+              "t_same_statistic": 2.14
+            }
+          ],
+          "eligible": [
+            "bl-logit-hr-d"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 0,
+            "ab": 1,
+            "ab_bonf": 0,
+            "b": 1,
+            "b_bonf": 0,
+            "ruled": 1,
+            "ruled_bonf": 0,
+            "v1.0": 1,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "10": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "2": {
+          "effects": [
+            {
+              "bonferroni_k": 6,
+              "bonferroni_reason": "the best of six classifiers by the out-of-sample hit rate (headline_reason): widened over 6",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "bl-logit-hr-d",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": false,
+                "ab": true,
+                "ab_bonf": false,
+                "b": true,
+                "b_bonf": false,
+                "v1.0": true,
+                "v1.0_bonf": false
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "becker2018",
+              "t_reason": "t of the same statistic, as reported",
+              "t_same_statistic": 2.14
+            }
+          ],
+          "eligible": [
+            "bl-logit-hr-d"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 0,
+            "ab": 1,
+            "ab_bonf": 0,
+            "b": 1,
+            "b_bonf": 0,
+            "ruled": 1,
+            "ruled_bonf": 0,
+            "v1.0": 1,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "21": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "3": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "42": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "5": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "63": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-3m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-3m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        }
+      },
+      "reading": "per_claim"
+    },
+    "per_claim|without_computed|becker_median": {
+      "computed_from_reported_included": false,
+      "headline_alternative": {
+        "becker2018": "bl-median6-hr-d"
+      },
+      "pr54_by_h": {
+        "1": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "bl-median6-hr-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "becker2018",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "bl-median6-hr-d"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "10": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "2": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "bl-median6-hr-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "becker2018",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "bl-median6-hr-d"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "21": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "3": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "42": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "5": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "we-acc-median-w",
+              "lower_bound_above_0": {
+                "a": true,
+                "a_bonf": true,
+                "ab": true,
+                "ab_bonf": true,
+                "b": true,
+                "b_bonf": true,
+                "v1.0": true,
+                "v1.0_bonf": true
+              },
+              "sign_before_squaring": "positive or zero",
+              "source": "we2023",
+              "t_reason": "a one-sided p below 0.001: t at least this",
+              "t_same_statistic": 3.090232306167813
+            }
+          ],
+          "eligible": [
+            "we-acc-median-w"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 1,
+            "a_bonf": 1,
+            "ab": 1,
+            "ab_bonf": 1,
+            "b": 1,
+            "b_bonf": 1,
+            "ruled": 1,
+            "ruled_bonf": 1,
+            "v1.0": 1,
+            "v1.0_bonf": 1
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 1
+        },
+        "63": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-3m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-3m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        }
+      },
+      "reading": "per_claim"
+    },
+    "per_source|with_computed": {
+      "computed_from_reported_included": true,
+      "pes_by_h_kind": {
+        "10|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "10|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "10|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "1|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "1|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "1|own-ticker": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mandal2026"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "2|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "2|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "2|own-ticker": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mandal2026"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "3|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "3|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "3|own-ticker": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mandal2026"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "42|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "42|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "42|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "63|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "63|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "63|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        }
+      },
+      "pr54_by_h": {
+        "1": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": true,
+              "effect": "mandal-r2hm-pooled-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "mandal2026",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mandal-r2hm-pooled-d"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "10": {
+          "effects": [],
+          "eligible": [],
+          "independent_groups": 0,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "2": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": true,
+              "effect": "mandal-r2hm-pooled-d",
+              "sign_before_squaring": "positive or zero",
+              "source": "mandal2026",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mandal-r2hm-pooled-d"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "21": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "3": {
+          "effects": [],
+          "eligible": [],
+          "independent_groups": 0,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "42": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "5": {
+          "effects": [],
+          "eligible": [],
+          "independent_groups": 0,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "63": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-3m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-3m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        }
+      },
+      "reading": "per_source"
+    },
+    "per_source|without_computed": {
+      "computed_from_reported_included": false,
+      "pes_by_h_kind": {
+        "10|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "10|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "10|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "1|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "1|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "1|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "21|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "21|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "2|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "2|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "2|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "3|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "3|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "3|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "42|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "42|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "42|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|cross-sectional": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|market-wide": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "5|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        },
+        "63|cross-sectional": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "63|market-wide": {
+          "class": null,
+          "effects": 1,
+          "groups": 1,
+          "sources": [
+            "mw2019"
+          ],
+          "state": "UNDETERMINED"
+        },
+        "63|own-ticker": {
+          "class": null,
+          "effects": 0,
+          "groups": 0,
+          "sources": [],
+          "state": "UNDETERMINED"
+        }
+      },
+      "pr54_by_h": {
+        "1": {
+          "effects": [],
+          "eligible": [],
+          "independent_groups": 0,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "10": {
+          "effects": [],
+          "eligible": [],
+          "independent_groups": 0,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "2": {
+          "effects": [],
+          "eligible": [],
+          "independent_groups": 0,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "21": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "3": {
+          "effects": [],
+          "eligible": [],
+          "independent_groups": 0,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "42": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-1m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-1m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "5": {
+          "effects": [],
+          "eligible": [],
+          "independent_groups": 0,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        },
+        "63": {
+          "effects": [
+            {
+              "bonferroni_k": 1,
+              "bonferroni_reason": "not a headline chosen among several",
+              "class": 0,
+              "computed_from_reported": false,
+              "effect": "mw-r2-rx-3m",
+              "sign_before_squaring": "positive or zero",
+              "source": "mw2019",
+              "t_reason": "no standard error, t or interval of the same statistic reported",
+              "t_same_statistic": null
+            }
+          ],
+          "eligible": [
+            "mw-r2-rx-3m"
+          ],
+          "independent_groups": 1,
+          "lower_bound_above_0": {
+            "a": 0,
+            "a_bonf": 0,
+            "ab": 0,
+            "ab_bonf": 0,
+            "b": 0,
+            "b_bonf": 0,
+            "ruled": 0,
+            "ruled_bonf": 0,
+            "v1.0": 0,
+            "v1.0_bonf": 0
+          },
+          "negative_before_squaring": 0,
+          "with_bounds": 0
+        }
+      },
+      "reading": "per_source"
+    }
+  },
+  "utc": "2026-12-05T07:41:36Z",
+  "z": {
+    "one_sided": 1.6448536269514722,
+    "two_sided": 1.959963984540054
+  }
+}

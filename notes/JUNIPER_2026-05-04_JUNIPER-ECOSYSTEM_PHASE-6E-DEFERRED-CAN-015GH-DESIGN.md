@@ -463,7 +463,7 @@ hit a trigger.
 | g-2 | cascor | `feat(replay): wire weight cache into _ReplaySession + extend control response (CAN-015g)` | `lifecycle/manager.py`, `routes/snapshots.py`, route schemas | cascor #184 → #189 (retarget) ✅ |
 | g-3 | cascor | `feat(replay): emit weight payloads on sample-boundary events (CAN-015g)` | `lifecycle/monitor.py`, replay driver thread | cascor #187 → #190 (retarget) ✅ into a stacked base — **not on `main`** (correction 2026-10-19; F-CANOPY-057) |
 | g-4 | canopy | `feat(replay): consume weight payloads in decision-boundary + network-evolution (CAN-015g)` | `replay_player_panel.py`, `decision_boundary.py`, `network_evolution.py`, dashboard wiring | canopy #220 (buffer/badge/snap) + canopy #222 (g-7: renderers) ✅ |
-| g-5 | both | `docs(snapshot): schema v2 migration notes + interpolation behaviour FAQ` | docs + small README updates | cascor #196 (g-5a) + canopy #221 (g-5b) ✅ |
+| g-5 | both | `docs(snapshot): schema v2 migration notes + interpolation behavior FAQ` | docs + small README updates | cascor #196 (g-5a) + canopy #221 (g-5b) ✅ |
 | g-6 | cascor | `feat(training): capture per-sample weight history during training (CAN-015g)` | `lifecycle/manager.py` training loop, `lifecycle/monitor.py` epoch hook, `cascade_correlation.py` cascade-add hook, `cascade_correlation_config.py` two new tunables | cascor #191 ✅ |
 
 Order is dependency-driven: g-1 lands the file format, g-2 wires
@@ -675,7 +675,7 @@ permitted_commands = {
 
 | PR | Repo | Title | Touches | Shipped as |
 |---|---|---|---|---|
-| h-0 | cascor | `refactor(network): extract _install_hidden_unit helper (no behaviour change) (CAN-015h prep)` | `cascade_correlation.py`, fixed-seed bit-identity test | cascor #198 ✅ |
+| h-0 | cascor | `refactor(network): extract _install_hidden_unit helper (no behavior change) (CAN-015h prep)` | `cascade_correlation.py`, fixed-seed bit-identity test | cascor #198 ✅ |
 | h-1 | cascor | `feat(network): PATCH /v1/network/weights with shape + NaN validation (CAN-015h)` | `routes/network.py`, FSM extension, optimizer state zero-out | cascor #199 ✅ |
 | h-2 | cascor | `feat(network): POST /v1/network/hidden-units with cascade rebuild (CAN-015h)` | `routes/network.py`, `cascade_correlation.py` (uses h-0) | cascor #200 ✅ |
 | h-3 | cascor | `feat(network): DELETE /v1/network/hidden-units/{idx} with cascade rebuild (CAN-015h)` | same as h-2 | cascor #201 ✅ |
@@ -691,7 +691,7 @@ mutation-endpoint surface is naturally more granular.
 
 | Risk | Severity | Mitigation |
 |---|---|---|
-| h-0's "no behaviour change" assertion is wrong | High | Bit-identity test on a fixed-seed 50-epoch run: pre-refactor and post-refactor `network.history["train_loss"]` arrays must be `np.array_equal`. Block merge on diff. |
+| h-0's "no behavior change" assertion is wrong | High | Bit-identity test on a fixed-seed 50-epoch run: pre-refactor and post-refactor `network.history["train_loss"]` arrays must be `np.array_equal`. Block merge on diff. |
 | Optimizer rebuild after add/remove unit corrupts subsequent training | Med | Round-trip integration test: snapshot → restore → add unit → re-snapshot → resume training → verify training converges. (Won't cover all edge cases but catches the most common regressions.) |
 | User patches weights to NaN via float64 → float32 cast | Low | Reject any cast that loses precision (use `np.allclose(orig, cast.astype(orig.dtype), atol=0)`); 422 with explicit message. |
 | Topology mutation under concurrent training requests | Low | FSM enforces `Investigating` exclusively — can't reach mutation endpoints from `Started`. Add a unit test that verifies 409 from every other FSM state. |
