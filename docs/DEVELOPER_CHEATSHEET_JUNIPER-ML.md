@@ -1,7 +1,7 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.77
-**Date**: 2026-11-30
+**Version**: 1.0.78
+**Date**: 2026-12-04
 **Project**: juniper-ml
 
 ---
@@ -962,6 +962,7 @@ Tip: Phase 2 exit is "every P0 and P1 closed or explicitly deferred". Run `pytho
 | Dataset driver import dies with `_PyObject_NextNotImplemented` | Prefix `LD_LIBRARY_PATH=`. Not a Playwright failure. |
 | Experiment `--up` misuse / exit `2` | Need one action + `--cascor` and/or `--recurrence`. |
 | Experiment health timeout | Check `$RUN_DIR/logs/`; default wait is `90s` (cold recurrence). Set `JUNIPER_EXP_PROJECT_DIR` in worktrees. |
+| Suite `stack_up.log` unreadable, or missing from `$RUN_DIR/logs/` | Created mode `0600`. A symlinked run dir or `logs/` writes `stack_<action>-<id>.log` in the cell dir; a symlink at the log file leaves `stack_up_log` null and does not change the cell outcome. [REFERENCE — Paths, resume, and outputs](REFERENCE.md#paths-resume-and-outputs). |
 | Default `equities` create hangs / 30 s client timeout | The data service's `JUNIPER_DATA_EQUITIES_MAX_SYMBOLS` was raised, so an omitted `symbols` fans out over all 503 S&P names again (~34 min). Set `dataset.params.symbols`. At the default ceiling (14) the same request is refused at once with a 422, unless truncation is allowed. `max_symbols` only lowers the cap, and an over-cap list is refused or, with `allow_truncation`, cut and annotated — never sliced silently (juniper-data#354). See [REFERENCE — Equities Symbol Cap](REFERENCE.md#equities-symbol-cap). |
 | Experiment `bring-up failed` / partial stack | `do_up` already ran `teardown_run` — read `teardown.json` + logs; confirm lockdirs gone before retry. |
 | Suite report only useful number is `wall_seconds` | Pre-#1643 artifact — re-run on current `run_suite`; `wall_seconds` is de-ratified (~5% Grafana-bridge move). |
@@ -1300,6 +1301,6 @@ python3 util/host_state_check.py --host turing --section G-TOOLS --section G-MEM
 
 ---
 
-**Last Updated:** 2026-11-30
-**Version:** 1.0.77
+**Last Updated:** 2026-12-04
+**Version:** 1.0.78
 **Maintainer:** Paul Calnon
