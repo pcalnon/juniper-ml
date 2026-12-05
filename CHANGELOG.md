@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`util/local_main_sync.py` `repair` refuses a rebase of `main`.** A rebase detaches HEAD, so the worktree
+  list no longer says `branch refs/heads/main` and repair treated `main` as checked out nowhere. `repair --apply`
+  then moved `refs/heads/main` with `update-ref` while `rebase-merge` or `rebase-apply` was still running.
+  The checkout lookup now reads that rebase's `head-name`, and the existing in-progress refusal runs. A plain
+  detach, and a rebase of another branch, still level `main` with `update-ref`.
+
 ### Added
 
 - **`util/local_main_sync.py` keeps a checkout's local `main` a mirror of `origin/main`.** On 2026-11-29 the
