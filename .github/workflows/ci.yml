@@ -1118,6 +1118,10 @@ jobs:
           # Documented in AGENTS.md but never wired into this job until R-6 -- so the stall_seconds
           # passthrough the P4 suites now depend on was itself ungated.
           python3 -m unittest -v tests/test_run_suite.py
+          # tests/test_stack_log_missing_logs_dir.py: _keep_stack_log creates logs/ under a
+          # real run dir that does not have one yet. StackLogTest always mkdir's logs/
+          # first, so deleting that mkdir stays green there and this call returns None.
+          python3 -m unittest -v tests/test_stack_log_missing_logs_dir.py
           # tests/test_per_run_timeout_boundary.py: juniper-ml#2210's ceiling is strict.
           # A per_run_timeout_seconds equal to a cell's worst-case budget is refused
           # (`>` not `>=`), because at equality the subprocess kill still lands before
