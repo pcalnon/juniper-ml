@@ -1749,6 +1749,11 @@ jobs:
           # is created. The listed path is not a directory, so treating that failure as empty would update-ref.
           # Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_unreadable_gitdir.py
+          # tests/test_local_main_placeholder_checkout.py: repair must not update-ref main when the
+          # registered path is an empty directory recreated after mv (is_dir is true, reset cannot run
+          # there, and the moved checkout still has the branch). The refusal for a path that is actually
+          # gone must say not to prune a moved worktree: prune deletes its admin directory. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_placeholder_checkout.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
