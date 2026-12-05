@@ -1,0 +1,463 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 1,
+      "mine": 1.0133540637884526,
+      "pass": true,
+      "rel_diff": 1.3147108963766028e-15,
+      "series": "white",
+      "statsmodels": 1.0133540637884513,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 7,
+      "mine": 1.1073457174741281,
+      "pass": true,
+      "rel_diff": 1.4036377347632955e-15,
+      "series": "white",
+      "statsmodels": 1.1073457174741266,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 15,
+      "mine": 1.2093818281798088,
+      "pass": true,
+      "rel_diff": 1.836017374754357e-15,
+      "series": "white",
+      "statsmodels": 1.2093818281798066,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 47,
+      "mine": 1.521162683788699,
+      "pass": true,
+      "rel_diff": 1.0217922455236395e-15,
+      "series": "white",
+      "statsmodels": 1.5211626837886973,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 126,
+      "mine": 1.5368480431419187,
+      "pass": true,
+      "rel_diff": 2.1672078047913482e-15,
+      "series": "white",
+      "statsmodels": 1.5368480431419154,
+      "tol": 1e-09
+    },
+    {
+      "arch": 1.464276978163256,
+      "check": "Politis-White stationary block length vs arch optimal_block_length",
+      "mine": 1.4642769781632565,
+      "pass": true,
+      "rel_diff": 3.032822454171986e-16,
+      "series": "white",
+      "tol": 0.1
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 1,
+      "mine": 2.0556479627509234,
+      "pass": true,
+      "rel_diff": 1.2962021257446368e-15,
+      "series": "ar1_0.5",
+      "statsmodels": 2.0556479627509208,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 7,
+      "mine": 3.5538907113551907,
+      "pass": true,
+      "rel_diff": 1.6244618073382926e-15,
+      "series": "ar1_0.5",
+      "statsmodels": 3.553890711355185,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 15,
+      "mine": 4.005575055482358,
+      "pass": true,
+      "rel_diff": 1.3304133474935032e-15,
+      "series": "ar1_0.5",
+      "statsmodels": 4.005575055482352,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 47,
+      "mine": 4.4434455694138,
+      "pass": true,
+      "rel_diff": 9.994253398914693e-16,
+      "series": "ar1_0.5",
+      "statsmodels": 4.443445569413796,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 126,
+      "mine": 4.053398441120233,
+      "pass": true,
+      "rel_diff": 1.5338361200392212e-15,
+      "series": "ar1_0.5",
+      "statsmodels": 4.053398441120227,
+      "tol": 1e-09
+    },
+    {
+      "arch": 12.831594064107492,
+      "check": "Politis-White stationary block length vs arch optimal_block_length",
+      "mine": 12.190333805777167,
+      "pass": true,
+      "rel_diff": 0.04997510481757344,
+      "series": "ar1_0.5",
+      "tol": 0.1
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 1,
+      "mine": 10.909809772767925,
+      "pass": true,
+      "rel_diff": 1.3025758479010207e-15,
+      "series": "ar1_0.9",
+      "statsmodels": 10.909809772767911,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 7,
+      "mine": 35.918089003903226,
+      "pass": true,
+      "rel_diff": 1.582584720880638e-15,
+      "series": "ar1_0.9",
+      "statsmodels": 35.91808900390317,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 15,
+      "mine": 57.837511695283695,
+      "pass": true,
+      "rel_diff": 1.7199215542069365e-15,
+      "series": "ar1_0.9",
+      "statsmodels": 57.837511695283595,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 47,
+      "mine": 94.1526706449644,
+      "pass": true,
+      "rel_diff": 1.3584074839374576e-15,
+      "series": "ar1_0.9",
+      "statsmodels": 94.15267064496427,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 126,
+      "mine": 97.98910423779654,
+      "pass": true,
+      "rel_diff": 8.701490737612383e-16,
+      "series": "ar1_0.9",
+      "statsmodels": 97.98910423779645,
+      "tol": 1e-09
+    },
+    {
+      "arch": 46.13092465898687,
+      "check": "Politis-White stationary block length vs arch optimal_block_length",
+      "mine": 46.130924658986864,
+      "pass": true,
+      "rel_diff": 1.5402742108740231e-16,
+      "series": "ar1_0.9",
+      "tol": 0.1
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 1,
+      "mine": 50.61221673641346,
+      "pass": true,
+      "rel_diff": 1.5442852728752023e-15,
+      "series": "ma20",
+      "statsmodels": 50.61221673641338,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 7,
+      "mine": 186.2209613360313,
+      "pass": true,
+      "rel_diff": 1.2209886245455575e-15,
+      "series": "ma20",
+      "statsmodels": 186.22096133603108,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 15,
+      "mine": 329.97892725141315,
+      "pass": true,
+      "rel_diff": 1.0335827078587724e-15,
+      "series": "ma20",
+      "statsmodels": 329.9789272514128,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 47,
+      "mine": 595.4991220840484,
+      "pass": true,
+      "rel_diff": 9.545508423568292e-16,
+      "series": "ma20",
+      "statsmodels": 595.4991220840478,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 126,
+      "mine": 642.3243073580664,
+      "pass": true,
+      "rel_diff": 1.2389502544665286e-15,
+      "series": "ma20",
+      "statsmodels": 642.3243073580657,
+      "tol": 1e-09
+    },
+    {
+      "arch": 50.736867498979734,
+      "check": "Politis-White stationary block length vs arch optimal_block_length",
+      "mine": 50.736867498979734,
+      "pass": true,
+      "rel_diff": 0.0,
+      "series": "ma20",
+      "tol": 0.1
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 1,
+      "mine": 0.9231568472196471,
+      "pass": true,
+      "rel_diff": 1.4431649763122027e-15,
+      "series": "garch",
+      "statsmodels": 0.9231568472196457,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 7,
+      "mine": 1.012839283589217,
+      "pass": true,
+      "rel_diff": 1.3153791042039844e-15,
+      "series": "garch",
+      "statsmodels": 1.0128392835892157,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 15,
+      "mine": 1.0727142692737452,
+      "pass": true,
+      "rel_diff": 1.6559459403881073e-15,
+      "series": "garch",
+      "statsmodels": 1.0727142692737435,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 47,
+      "mine": 0.6327437712791917,
+      "pass": true,
+      "rel_diff": 1.5791553667017537e-15,
+      "series": "garch",
+      "statsmodels": 0.6327437712791907,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 126,
+      "mine": 0.5728738456290022,
+      "pass": true,
+      "rel_diff": 2.7131841440040336e-15,
+      "series": "garch",
+      "statsmodels": 0.5728738456290007,
+      "tol": 1e-09
+    },
+    {
+      "arch": 2.732652266508124,
+      "check": "Politis-White stationary block length vs arch optimal_block_length",
+      "mine": 2.732652266508124,
+      "pass": true,
+      "rel_diff": 0.0,
+      "series": "garch",
+      "tol": 0.1
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 1,
+      "mine": 0.32200300444601426,
+      "pass": true,
+      "rel_diff": 1.3791461685709752e-15,
+      "series": "lossdiff",
+      "statsmodels": 0.3220030044460138,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 7,
+      "mine": 0.3838400303365854,
+      "pass": true,
+      "rel_diff": 1.3015848311684078e-15,
+      "series": "lossdiff",
+      "statsmodels": 0.3838400303365849,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 15,
+      "mine": 0.4679056404882715,
+      "pass": true,
+      "rel_diff": 1.6609248745679335e-15,
+      "series": "lossdiff",
+      "statsmodels": 0.4679056404882707,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 47,
+      "mine": 0.48824847613120603,
+      "pass": true,
+      "rel_diff": 1.5917225659272047e-15,
+      "series": "lossdiff",
+      "statsmodels": 0.48824847613120526,
+      "tol": 1e-09
+    },
+    {
+      "check": "Bartlett long-run variance vs statsmodels cov_hac",
+      "lag": 126,
+      "mine": 0.6775274280413328,
+      "pass": true,
+      "rel_diff": 1.6386392324141138e-15,
+      "series": "lossdiff",
+      "statsmodels": 0.6775274280413317,
+      "tol": 1e-09
+    },
+    {
+      "arch": 2.1949322555505595,
+      "check": "Politis-White stationary block length vs arch optimal_block_length",
+      "mine": 2.1949322555505595,
+      "pass": true,
+      "rel_diff": 0.0,
+      "series": "lossdiff",
+      "tol": 0.1
+    },
+    {
+      "b": 15.0,
+      "check": "stationary bootstrap sd of resampled means vs arch StationaryBootstrap",
+      "pass": true,
+      "ratio": 1.0018075243295703,
+      "sd_arch": 0.03213638368178271,
+      "sd_mine": 0.03219447097715194,
+      "series": "white",
+      "tol_ratio": 0.042426406871192854
+    },
+    {
+      "b": 42.0,
+      "check": "stationary bootstrap sd of resampled means vs arch StationaryBootstrap",
+      "pass": true,
+      "ratio": 1.0028327100609644,
+      "sd_arch": 0.0341910118129376,
+      "sd_mine": 0.03428786503609466,
+      "series": "white",
+      "tol_ratio": 0.042426406871192854
+    },
+    {
+      "b": 15.0,
+      "check": "stationary bootstrap sd of resampled means vs arch StationaryBootstrap",
+      "pass": true,
+      "ratio": 0.9974334423471256,
+      "sd_arch": 0.05651469883460217,
+      "sd_mine": 0.056369650601808326,
+      "series": "ar1_0.5",
+      "tol_ratio": 0.042426406871192854
+    },
+    {
+      "b": 42.0,
+      "check": "stationary bootstrap sd of resampled means vs arch StationaryBootstrap",
+      "pass": true,
+      "ratio": 1.0035860530862095,
+      "sd_arch": 0.05870176898467158,
+      "sd_mine": 0.058912276644505025,
+      "series": "ar1_0.5",
+      "tol_ratio": 0.042426406871192854
+    },
+    {
+      "b": 15.0,
+      "check": "stationary bootstrap sd of resampled means vs arch StationaryBootstrap",
+      "pass": true,
+      "ratio": 1.004484176595158,
+      "sd_arch": 0.5715807931213166,
+      "sd_mine": 0.5741438623360731,
+      "series": "ma20",
+      "tol_ratio": 0.042426406871192854
+    },
+    {
+      "b": 42.0,
+      "check": "stationary bootstrap sd of resampled means vs arch StationaryBootstrap",
+      "pass": true,
+      "ratio": 1.002595717568522,
+      "sd_arch": 0.6739868250247317,
+      "sd_mine": 0.6757363044674009,
+      "series": "ma20",
+      "tol_ratio": 0.042426406871192854
+    },
+    {
+      "abs_diff": 0.009000000000000008,
+      "arch": 0.539,
+      "arch_first_eliminated": "2",
+      "case": "equal",
+      "check": "MCS first p-value (T_max) vs arch MCS",
+      "mine": 0.53,
+      "mine_first_eliminated": 2,
+      "pass": true,
+      "tol": 0.03
+    },
+    {
+      "abs_diff": 0.0,
+      "arch": 0.0,
+      "arch_first_eliminated": "3",
+      "case": "one_worse",
+      "check": "MCS first p-value (T_max) vs arch MCS",
+      "mine": 0.0,
+      "mine_first_eliminated": 3,
+      "pass": true,
+      "tol": 0.03
+    },
+    {
+      "arch_alpha": 0.07328051194966216,
+      "arch_beta": 0.9093089018892575,
+      "arch_nu": 4.477846222328461,
+      "check": "GARCH(1,1)-t ML fit vs arch arch_model",
+      "mine_alpha": 0.07801043566583576,
+      "mine_beta": 0.9061926506316618,
+      "mine_nu": 4.333783040754302,
+      "pass": true
+    }
+  ],
+  "packages": {
+    "arch": "9.0.0",
+    "numpy": "2.5.5",
+    "statsmodels": "0.15.0"
+  },
+  "part": "venv",
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "wall_seconds": 7.836515188217163
+}

@@ -1,0 +1,187 @@
+{
+  "activation": {
+    "activated_utc": "2026-12-05T09:05:18Z",
+    "blas": {
+      "numpy_build": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+          "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+          "name": "blas",
+          "openblas configuration": "unknown",
+          "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+          "version": "3.9.0"
+        },
+        "lapack": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+          "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+          "name": "lapack",
+          "openblas configuration": "unknown",
+          "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+          "version": "3.9.0"
+        }
+      },
+      "numpy_imported_before_activate": false,
+      "requested_threads": "1",
+      "runtime": [
+        {
+          "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+          "corename": "Zen",
+          "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+          "num_threads": 1,
+          "parallel": 1,
+          "symbol_prefix": "openblas_"
+        }
+      ]
+    },
+    "interpreter": {
+      "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+      "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "flags": {
+        "dont_write_bytecode": 1,
+        "ignore_environment": 0,
+        "isolated": 0,
+        "no_user_site": 0
+      },
+      "gil_enabled": true,
+      "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+      "python": "3.14.7",
+      "sys_dont_write_bytecode": true
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "scipy_imported": false
+    },
+    "pins_verified": {
+      "app": {
+        "distribution": "juniper-recurrence",
+        "files_verified": 23,
+        "identical_to_wheel": true,
+        "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+        "version": "0.8.1",
+        "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+      },
+      "data_client": {
+        "distribution": "juniper-data-client",
+        "files_verified": 5,
+        "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+        "validate_npz_contract": "juniper_data_client/contract.py",
+        "version": "0.6.0"
+      },
+      "harness": {
+        "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+        "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+      },
+      "model": {
+        "distribution": "juniper-recurrence-model",
+        "files_verified": 9,
+        "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+        "module_version": "0.6.0",
+        "pin_root": "tmp/reeval/pins/model",
+        "version": "0.6.0",
+        "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+        "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+      },
+      "model_core": {
+        "distribution": "juniper-model-core",
+        "files_verified": 18,
+        "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+        "version": "0.3.2"
+      }
+    },
+    "prereg": {
+      "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+      "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+    },
+    "thread_env": {
+      "GOTO_NUM_THREADS": null,
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "all_pass": true,
+  "checks": [
+    {
+      "check": "fixed-b table, whole",
+      "cpu_seconds": 24.715257019,
+      "draws": 100000,
+      "pass": true,
+      "reason": "identical"
+    },
+    {
+      "check": "returns run A, t1_lb64, chunk 0",
+      "cpu_seconds": 14.504220746999998,
+      "pass": true,
+      "raw_records": "tmp/reeval/l2/sim/returns_runA_rev1.json",
+      "reason": "identical",
+      "records": 400
+    },
+    {
+      "check": "returns run B, t1_lb32, chunk 0",
+      "cpu_seconds": 13.989902993999998,
+      "pass": true,
+      "raw_records": "tmp/reeval/l2/sim/returns_runB_rev1.json",
+      "reason": "identical",
+      "records": 400
+    },
+    {
+      "check": "returns run B, t5_lb64, chunk 0",
+      "cpu_seconds": 15.771828795999994,
+      "pass": true,
+      "raw_records": "tmp/reeval/l2/sim/returns_runB_rev1.json",
+      "reason": "identical",
+      "records": 400
+    },
+    {
+      "check": "returns run A, t20_lb64, chunk 0",
+      "cpu_seconds": 18.826535305999997,
+      "pass": true,
+      "raw_records": "tmp/reeval/l2/sim/returns_runA_rev1.json",
+      "reason": "identical",
+      "records": 400
+    },
+    {
+      "check": "vol run A, garch, chunk 0",
+      "cpu_seconds": 5.479610889999989,
+      "pass": true,
+      "raw_records": "tmp/reeval/l2/sim/vol_runA_rev1.json",
+      "reason": "identical",
+      "records": 25
+    },
+    {
+      "check": "vol run A, sv, chunk 0",
+      "cpu_seconds": 2.5501268940000017,
+      "pass": true,
+      "raw_records": "tmp/reeval/l2/sim/vol_runA_rev1.json",
+      "reason": "identical",
+      "records": 25
+    },
+    {
+      "check": "mcs run A, whole (summary)",
+      "cpu_seconds": 82.861631023,
+      "pass": true,
+      "reason": "identical",
+      "reps": 1000
+    }
+  ],
+  "not_recomputed": "the calibration run (sims/calibration_centers.json; the result review's lane R recomputed it exactly) and the volatility-truth run (sims/vol_truth.json); the line's U1 probe (sims/u1probe_run*.json), whose code no edit touched",
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "scripts_sha256_at_check": {
+    "2026-12-04_lmu_reeval_l2_common.py": "6f75a1db21fb678557bcdefc04db5ab45107619fc245a11d12b55253e8c7891a",
+    "2026-12-04_lmu_reeval_l2_size_sims.py": "ceba655e0a33af3ea3985408f7c929daec087b97639f55e2c1fafe201c5a5e16",
+    "2026-12-04_lmu_reeval_l2_stats.py": "cba45516f9e47343b4bba5eec642fdf0115b2d609c476d5c21d16b27d7fe8bcf"
+  }
+}
