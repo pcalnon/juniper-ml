@@ -1738,6 +1738,10 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_guard_bypass_exact.py: JUNIPER_ALLOW_COMMIT_ON_MAIN bypasses both hooks only
+          # when it is the string 1. true, yes, 01 and a trailing space still refuse a commit on main and a
+          # rebase of a diverged main; exact 1 still lets that rebase through. Same throwaway repos. Stdlib only.
+          python3 -m unittest -v tests/test_local_main_guard_bypass_exact.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
