@@ -36,9 +36,12 @@ removed (its ``head-name`` is still under the common git dir) and when ``GIT_DIR
 (that variable names one git dir and would otherwise hide the rebase). It also remains true when ``git worktree
 list`` drops the worktree because its ``gitdir`` file is missing, empty, or unreadable: ``head-name`` is still
 read from ``worktrees/<id>/``. A worktree the list still records as having main checked out, whose
-directory is not there, is refused: ``mv`` (unlike ``git worktree move``) leaves that checkout live at the
-new path, and ``update-ref`` would make its index a staged revert of upstream. Move it back with
-``git worktree repair``, or prune it if it was deleted, then re-run.
+path is not that worktree, is refused. The directory may be gone (``mv``, unlike ``git worktree move``,
+leaves the checkout live at the new path, and ``update-ref`` would make its index a staged revert of
+upstream) or a directory may be there that git does not see as the toplevel (the ``.git`` gitfile was
+removed, or the path was recreated). ``reset --keep`` in that directory walks up into the enclosing
+checkout and moves whatever branch is checked out there. Move a worktree back with ``git worktree
+repair``, or prune it if it was deleted, then re-run.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -471,6 +474,25 @@ def diverged_report(snap: Snapshot) -> list[str]:
     return lines
 
 
+def _path_is_worktree_toplevel(checkout: Path) -> bool:
+    """True when git treats ``checkout`` itself as the toplevel.
+
+    A registered path can still be a directory after the worktree is gone: the ``.git`` gitfile was
+    removed, or the directory was removed and created again. ``reset`` and ``merge`` then walk up to the
+    enclosing checkout and move whatever branch is checked out there. Location variables are ignored, the
+    same way the rebase lookup ignores them.
+    """
+    if not checkout.is_dir():
+        return False
+    top = _git_stdout(checkout, "rev-parse", "--show-toplevel")
+    if not top:
+        return False
+    try:
+        return os.path.samefile(top, checkout)
+    except OSError:
+        return False
+
+
 def operations_in_progress(git: Git, checkout: Path) -> list[str] | None:
     """Markers in ``checkout``'s git dir, or None when that git dir cannot be read.
 
@@ -511,13 +533,14 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
         if busy:
             print(f"REFUSED: {checkout} has an operation in progress ({', '.join(busy)}). Finish or abort it, then re-run. Nothing was changed.")
             return 1
-        if not checkout.is_dir():
+        if not _path_is_worktree_toplevel(checkout):
             # Still listed (`branch refs/heads/main`, often `prunable`) after the directory was removed or
-            # moved with mv. The admin dir still has this checkout's index and a HEAD of refs/heads/main.
-            # update-ref would move the branch under that index, so the next commit in the moved worktree
-            # records a revert of upstream. A deleted directory is indistinguishable from here: prune it
-            # (or repair a move) and re-run, which then levels main.
-            print(f"REFUSED: {checkout} is registered with main checked out, but that directory is not there. If you moved the worktree, `git worktree repair` in its new location and re-run; if you deleted it, `git worktree prune` and re-run. Nothing was changed.")
+            # moved with mv, and when a directory is there but is not that worktree. The admin dir still
+            # has this checkout's index and a HEAD of refs/heads/main, so update-ref would stage a revert
+            # in a moved worktree. reset --keep in a directory git does not see as the toplevel walks up
+            # to the enclosing checkout and moves that branch. Prune a deleted worktree, or repair a move,
+            # and re-run, which then levels main.
+            print(f"REFUSED: {checkout} is registered with main checked out, but that path is not the worktree. If you moved it, `git worktree repair` in its new location and re-run; if you deleted it, `git worktree prune` and re-run. Nothing was changed.")
             return 1
     # A linked rebase of main can be absent from the worktree list (its gitdir file is missing, empty, or
     # unreadable) while worktrees/<id>/rebase-merge still names main. The per-checkout check above never sees it.
