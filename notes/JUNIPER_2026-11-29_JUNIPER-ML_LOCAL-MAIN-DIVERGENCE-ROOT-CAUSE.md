@@ -123,7 +123,19 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   leveled with `update-ref` (`reset --keep` cannot run there). The git-dir lookup ignores `GIT_DIR`,
   `GIT_WORK_TREE`, and `GIT_COMMON_DIR`, so an inherited `GIT_DIR` pointing at the primary git dir does not hide
   a rebase of `main` in another worktree. A worktree the list still records as `branch refs/heads/main` whose
-  git dir cannot be read is refused, and the ref stays. Operator wording:
+  git dir cannot be read is refused, and the ref stays. `git worktree list` also omits a linked worktree when
+  `worktrees/<id>/gitdir` is missing, empty, or mode `000`, while the directory is still on disk and `HEAD` is
+  `ref: refs/heads/main` (a clean checkout, or a merge stopped before commit). The first line says
+  `not checked out in any worktree`. When local `main` is ahead of or behind `origin/main`, a dry run and
+  `repair --apply` both exit 1, leave the ref where that checkout has it, and create no backup. The line names
+  the admin directory:
+  `REFUSED: <common-git-dir>/worktrees/<id> has main checked out, but its gitdir file is missing, empty, or unreadable, so git worktree list omitted it. Nothing was changed.`
+  `update-ref` would stage a revert of upstream, and the next commit would record the deletion. Do not
+  `git worktree prune` that checkout: an empty `gitdir` file makes prune delete the admin directory, and the
+  checkout stops being a repository. Restore the file (one line, the absolute path of the checkout's `.git`
+  file) and re-run. A dropped worktree whose `HEAD` names another branch is still leveled with `update-ref`.
+  A readable `gitdir` that has `main` checked out is still `reset --keep`. When the two refs are the same
+  commit, repair exits 0 with `LEVEL` before it reads the registry. Operator wording:
   [§ Utility Script Reference](../docs/REFERENCE.md#utility-script-reference).
 - **`guard --apply`** installs `util/git_hooks/prepare-commit-msg` and `util/git_hooks/pre-rebase` into the
   hooks directory and sets `branch.main.rebase=false` and `branch.main.mergeoptions=--ff-only`. `pull.rebase=true`
