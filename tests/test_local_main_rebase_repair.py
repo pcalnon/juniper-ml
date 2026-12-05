@@ -14,14 +14,19 @@ A detached worktree whose directory has been removed stays in ``git worktree lis
 lookup must not die on that path, and must still refuse when the removed worktree is the one rebasing
 main (its ``head-name`` remains under the common git dir). An inherited ``GIT_DIR`` names one git dir;
 the lookup ignores it, or a rebase in another worktree is invisible and ``update-ref`` moves main.
+
+A directory recreated at that path inside the clone has no ``.git`` file, so ``git rev-parse`` walks up
+to the clone and would hide ``worktrees/<id>/rebase-merge``. A ``gitdir`` file that stores a relative
+path has to match the absolute checkout path as well, or the same refusal is skipped.
 """
 
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 
-from tests.test_local_main_sync import GitWorld
+from tests.test_local_main_sync import GitWorld, load_tool
 
 
 class RebaseRepairTests(GitWorld):
@@ -172,6 +177,70 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.sha(self.work, "main"), local)
         self.assertEqual(self.backups(), [])
         self.assertIn("<<<<<<<", (linked / "upstream.txt").read_text())
+
+    def test_a_recreated_directory_inside_the_clone_does_not_hide_a_rebase_of_main(self) -> None:
+        """The recreated directory is inside the clone, so rev-parse reports the clone's git dir."""
+        local = self._conflict()
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.work / ".worktrees" / "inside"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        self._rebase_stops_in(linked)
+        gitdir = Path(self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip())
+        shutil.rmtree(linked)
+        linked.mkdir(parents=True)
+        walked = self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip()
+        self.assertTrue(os.path.samefile(walked, self.work / ".git"))
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn(str(linked), dry.stdout)
+        self.assertIn("an operation in progress (rebase-merge)", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertTrue((gitdir / "rebase-merge").is_dir())
+
+    def test_a_recreated_detached_worktree_inside_the_clone_still_levels_main(self) -> None:
+        """Ignoring the walked-up git dir must not refuse a directory that is not rebasing main."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        stale = self.work / ".worktrees" / "stale"
+        self.git(self.work, "worktree", "add", "--detach", "-q", str(stale), "HEAD")
+        shutil.rmtree(stale)
+        stale.mkdir(parents=True)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("not checked out in any worktree", proc.stdout)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue(self.backups())
+
+    def test_a_relative_gitdir_file_still_matches_the_absolute_checkout(self) -> None:
+        """``git worktree list`` prints an absolute path when ``gitdir`` stores a relative one (git 2.48+)."""
+        local = self._conflict()
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        self._rebase_stops_in(linked)
+        gitdir = Path(self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip())
+        gitdir_file = gitdir / "gitdir"
+        target = Path(gitdir_file.read_text().strip())
+        gitdir_file.write_text(os.path.relpath(target, gitdir_file.parent) + "\n")
+        tool = load_tool()
+        found = tool._admin_gitdir(tool.Git(self.work), linked)
+        self.assertEqual(found, gitdir)
+        shutil.rmtree(linked)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 1)
+        self.assertIn("an operation in progress (rebase-merge)", proc.stdout)
+        self.assertNotIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertTrue((gitdir / "rebase-merge").is_dir())
 
     def _rebase_stops_in(self, repo: Path) -> None:
         proc = self.git(repo, "rebase", "origin/main", check=False)

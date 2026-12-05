@@ -23,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   leveled with `update-ref` (`reset --keep` cannot run in a directory that is gone). `GIT_DIR` / `GIT_WORK_TREE` /
   `GIT_COMMON_DIR` are ignored for this lookup: with `GIT_DIR` pointed at the primary git dir, `repair --apply`
   moved `refs/heads/main` while a linked worktree was still rebasing it.
+- **A recreated worktree directory inside the clone does not hide that rebase, and a relative `gitdir` still matches.**
+  Deleting the directory and creating it again (no `.git` file) leaves it registered. `git rev-parse` from that
+  path walks up to the clone, so the lookup treated the rebase as absent and `repair --apply` moved
+  `refs/heads/main` while `worktrees/<id>/rebase-merge` was still running. `rebase --continue` then failed its
+  compare-and-swap and left the replay only on a detached HEAD. The lookup ignores a rev-parse result that is
+  not this checkout's `.git` and reads `worktrees/<id>/` instead. A `gitdir` file that stores a path relative
+  to that directory still matches the absolute checkout path `git worktree list` prints.
 
 ### Added
 

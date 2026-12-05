@@ -32,9 +32,11 @@ checked out (``git update-ref`` when none has). ``--keep`` leaves untracked file
 not touch alone, and refuses, changing nothing, when an edited or untracked file is in its way, or when a merge,
 cherry-pick, revert, bisect or rebase is in progress there. A rebase of main detaches that checkout; it still
 counts, so the ref is not moved underneath the rebase. That remains true when the worktree directory has been
-removed (its ``head-name`` is still under the common git dir) and when ``GIT_DIR`` is set in the environment
-(that variable names one git dir and would otherwise hide the rebase). A removed worktree that still has main
-checked out, with nothing in progress, has no directory to reset, so the ref is moved with ``update-ref``.
+removed (its ``head-name`` is still under the common git dir), when that directory has been recreated with no
+``.git`` file (``git rev-parse`` would otherwise walk up to the clone and hide the rebase), and when ``GIT_DIR``
+is set in the environment (that variable names one git dir and would otherwise hide the rebase). A ``gitdir``
+file that stores a relative path still matches the absolute checkout path. A removed worktree that still has
+main checked out, with nothing in progress, has no directory to reset, so the ref is moved with ``update-ref``.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -215,19 +217,60 @@ def _admin_gitdir(git: Git, checkout: Path) -> Path | None:
         return None
     for child in children:
         try:
-            recorded = os.path.normpath((child / "gitdir").read_text(encoding="utf-8").strip())
+            raw = (child / "gitdir").read_text(encoding="utf-8").strip()
         except (OSError, UnicodeDecodeError):
             continue
-        if recorded == wanted:
+        if not raw:
+            continue
+        # Absolute on every git that does not opt into relative worktree links. A relative
+        # gitdir is stored relative to this directory; `git worktree list` still prints the
+        # absolute checkout path, so the same file has to match both spellings.
+        candidates = [os.path.normpath(raw)]
+        if not Path(raw).is_absolute():
+            candidates.append(os.path.normpath(str(child / raw)))
+        if wanted in candidates:
             return child
     return None
+
+
+def _dotgit_names_gitdir(checkout: Path, gitdir: Path) -> bool:
+    """True when ``checkout/.git`` is ``gitdir`` itself, not a parent repository found by walking up.
+
+    ``git rev-parse`` walks upward when ``.git`` is missing or is an empty directory. A linked worktree
+    recreated at its old path, inside the clone, then looks like that clone, and the rebase state under
+    ``worktrees/<id>/`` is invisible.
+    """
+    dotgit = checkout / ".git"
+    try:
+        if dotgit.is_dir():
+            return os.path.samefile(dotgit, gitdir)
+        if not dotgit.is_file():
+            return False
+        lines = dotgit.read_text(encoding="utf-8", errors="replace").splitlines()
+        if not lines:
+            return False
+        text = lines[0].strip()
+        marker = "gitdir:"
+        if not text.startswith(marker):
+            return False
+        recorded = text[len(marker):].strip()
+        if not recorded:
+            return False
+        recorded_path = Path(recorded)
+        if not recorded_path.is_absolute():
+            recorded_path = checkout / recorded_path
+        return recorded_path.exists() and os.path.samefile(recorded_path, gitdir)
+    except OSError:
+        return False
 
 
 def _checkout_gitdir(git: Git, checkout: Path) -> Path | None:
     """The git dir that holds ``checkout``'s rebase state, or None when it cannot be found."""
     text = _git_stdout(checkout, "rev-parse", "--absolute-git-dir")
     if text:
-        return Path(text)
+        found = Path(text)
+        if _dotgit_names_gitdir(checkout, found):
+            return found
     return _admin_gitdir(git, checkout)
 
 
