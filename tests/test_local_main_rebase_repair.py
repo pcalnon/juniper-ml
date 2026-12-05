@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""A rebase of main detaches HEAD, and repair must still refuse it.
+
+``repair`` refuses an operation in progress only in the checkout ``main_checkout`` returns. A rebase's
+worktree list says ``detached``, not ``branch refs/heads/main``, so before the lookup also read
+``rebase-merge/head-name`` and ``rebase-apply/head-name`` the tool reported main checked out nowhere
+and ``git update-ref`` moved ``refs/heads/main`` while the rebase was still running. ``IN_PROGRESS``
+already names both directories; the refusal never reached them.
+
+A plain ``git switch --detach``, and a rebase of some other branch, are still "checked out nowhere":
+repair levels main with ``update-ref`` and leaves that worktree alone.
+
+A detached worktree whose directory has been removed stays in ``git worktree list`` until prune. The
+lookup must not die on that path, and must still refuse when the removed worktree is the one rebasing
+main (its ``head-name`` remains under the common git dir). An inherited ``GIT_DIR`` names one git dir;
+the lookup ignores it, or a rebase in another worktree is invisible and ``update-ref`` moves main.
+
+A directory recreated at that path inside the clone has no ``.git`` file, so ``git rev-parse`` walks up
+to the clone and would hide ``worktrees/<id>/rebase-merge``. A ``gitdir`` file that stores a relative
+path has to match the absolute checkout path as well, or the same refusal is skipped.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+from pathlib import Path
+
+from tests.test_local_main_sync import GitWorld, load_tool
+
+
+class RebaseRepairTests(GitWorld):
+    """``repair`` during a rebase, on the same throwaway origin/seed/work fixture."""
+
+    def _conflict(self) -> str:
+        """One local commit and one upstream commit that both add ``upstream.txt``. Returns the local sha."""
+        local = self.local_commit("upstream.txt", "local\n", "local only")
+        self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        return local
+
+    def _rebase_stops(self, *args: str) -> None:
+        proc = self.git(self.work, "rebase", *args, "origin/main", check=False)
+        self.assertNotEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("CONFLICT", proc.stdout + proc.stderr)
+
+    def _assert_refused(self, local: str, marker: str) -> None:
+        self.assertTrue((self.work / ".git" / marker).is_dir())
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("checked out in ", dry.stdout)
+        self.assertNotIn("not checked out in any worktree", dry.stdout)
+        self.assertIn(f"an operation in progress ({marker})", dry.stdout)
+        self.assertIn("Nothing was changed", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertIn(f"an operation in progress ({marker})", applied.stdout)
+        self.assertEqual(self.sha(self.work, "main"), local, "main's ref must stay where the rebase started it")
+        self.assertEqual(self.backups(), [])
+        self.assertTrue((self.work / ".git" / marker).is_dir(), "the rebase is left for its owner to finish or abort")
+        self.assertIn("<<<<<<<", (self.work / "upstream.txt").read_text())
+
+    def test_a_merge_backend_rebase_of_main_is_refused(self) -> None:
+        local = self._conflict()
+        self._rebase_stops()
+        self.assertEqual((self.work / ".git" / "rebase-merge" / "head-name").read_text().strip(), "refs/heads/main")
+        self._assert_refused(local, "rebase-merge")
+
+    def test_an_apply_backend_rebase_of_main_is_refused(self) -> None:
+        local = self._conflict()
+        self._rebase_stops("--apply")
+        self.assertEqual((self.work / ".git" / "rebase-apply" / "head-name").read_text().strip(), "refs/heads/main")
+        self._assert_refused(local, "rebase-apply")
+
+    def test_a_plain_detach_still_moves_main_with_update_ref(self) -> None:
+        """Not every detached HEAD is a rebase of main. This one has no ``head-name`` at all."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "--detach", "-q")
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("not checked out in any worktree", proc.stdout)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), local, "the detached HEAD stays where it was")
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue(self.backups())
+
+    def test_a_rebase_of_another_branch_does_not_hold_main(self) -> None:
+        """``head-name`` is ``refs/heads/topic``. Repair still levels main and leaves the rebase."""
+        local = self._conflict()
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        self._rebase_stops()
+        self.assertEqual((self.work / ".git" / "rebase-merge" / "head-name").read_text().strip(), "refs/heads/topic")
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("not checked out in any worktree", proc.stdout)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), self.sha(self.work, "origin/main"))
+        self.assertNotEqual(self.sha(self.work, "main"), local)
+        self.assertTrue((self.work / ".git" / "rebase-merge").is_dir())
+        self.assertIn("<<<<<<<", (self.work / "upstream.txt").read_text())
+
+    def test_a_deleted_detached_worktree_does_not_block_repair(self) -> None:
+        """``git -C`` on a removed path raises FileNotFoundError. Status and repair must still run."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        stale = self.root / "stale"
+        self.git(self.work, "worktree", "add", "--detach", "-q", str(stale), "HEAD")
+        shutil.rmtree(stale)
+        status = self.tool("status", "--no-fetch")
+        self.assert_tool(status, 1)
+        self.assertIn("not checked out in any worktree", status.stdout)
+        self.assertNotIn("No such file or directory", status.stderr)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("not checked out in any worktree", proc.stdout)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue(self.backups())
+
+    def test_a_removed_worktree_that_had_main_checked_out_is_moved_with_update_ref(self) -> None:
+        """The list still says ``branch refs/heads/main`` after the directory is deleted. reset cannot run there."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        shutil.rmtree(linked)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("its directory is gone", proc.stdout)
+        self.assertIn("git update-ref", proc.stdout)
+        self.assertNotIn("reset --keep origin/main", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue(self.backups())
+
+    def test_a_removed_worktree_rebasing_main_is_still_refused(self) -> None:
+        """Deleting the directory does not delete ``worktrees/<id>/rebase-merge/head-name``."""
+        local = self._conflict()
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        self._rebase_stops_in(linked)
+        gitdir = Path(self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip())
+        shutil.rmtree(linked)
+        self.assertEqual((gitdir / "rebase-merge" / "head-name").read_text().strip(), "refs/heads/main")
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn(str(linked), dry.stdout)
+        self.assertIn("an operation in progress (rebase-merge)", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertTrue((gitdir / "rebase-merge").is_dir())
+
+    def test_an_inherited_git_dir_does_not_hide_a_linked_rebase_of_main(self) -> None:
+        """``GIT_DIR`` pointing at the primary git dir used to make the linked rebase invisible."""
+        local = self._conflict()
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        self._rebase_stops_in(linked)
+        primary = self.git(self.work, "rev-parse", "--absolute-git-dir").stdout.strip()
+        proc = self.tool("repair", "--apply", "--no-fetch", extra={"GIT_DIR": primary})
+        self.assert_tool(proc, 1)
+        self.assertIn("an operation in progress (rebase-merge)", proc.stdout)
+        self.assertNotIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertIn("<<<<<<<", (linked / "upstream.txt").read_text())
+
+    def test_a_recreated_directory_inside_the_clone_does_not_hide_a_rebase_of_main(self) -> None:
+        """The recreated directory is inside the clone, so rev-parse reports the clone's git dir."""
+        local = self._conflict()
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.work / ".worktrees" / "inside"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        self._rebase_stops_in(linked)
+        gitdir = Path(self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip())
+        shutil.rmtree(linked)
+        linked.mkdir(parents=True)
+        walked = self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip()
+        self.assertTrue(os.path.samefile(walked, self.work / ".git"))
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn(str(linked), dry.stdout)
+        self.assertIn("an operation in progress (rebase-merge)", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertTrue((gitdir / "rebase-merge").is_dir())
+
+    def test_a_recreated_detached_worktree_inside_the_clone_still_levels_main(self) -> None:
+        """Ignoring the walked-up git dir must not refuse a directory that is not rebasing main."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        stale = self.work / ".worktrees" / "stale"
+        self.git(self.work, "worktree", "add", "--detach", "-q", str(stale), "HEAD")
+        shutil.rmtree(stale)
+        stale.mkdir(parents=True)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("not checked out in any worktree", proc.stdout)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue(self.backups())
+
+    def test_a_relative_gitdir_file_still_matches_the_absolute_checkout(self) -> None:
+        """``git worktree list`` prints an absolute path when ``gitdir`` stores a relative one (git 2.48+)."""
+        local = self._conflict()
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        self._rebase_stops_in(linked)
+        gitdir = Path(self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip())
+        gitdir_file = gitdir / "gitdir"
+        target = Path(gitdir_file.read_text().strip())
+        gitdir_file.write_text(os.path.relpath(target, gitdir_file.parent) + "\n")
+        tool = load_tool()
+        found = tool._admin_gitdir(tool.Git(self.work), linked)
+        self.assertEqual(found, gitdir)
+        shutil.rmtree(linked)
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 1)
+        self.assertIn("an operation in progress (rebase-merge)", proc.stdout)
+        self.assertNotIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertTrue((gitdir / "rebase-merge").is_dir())
+
+    def _rebase_stops_in(self, repo: Path) -> None:
+        proc = self.git(repo, "rebase", "origin/main", check=False)
+        self.assertNotEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("CONFLICT", proc.stdout + proc.stderr)
+
+
+if __name__ == "__main__":
+    import unittest
+
+    unittest.main()
