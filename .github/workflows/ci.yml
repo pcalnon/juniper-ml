@@ -1749,6 +1749,13 @@ jobs:
           # is created. The listed path is not a directory, so treating that failure as empty would update-ref.
           # Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_unreadable_gitdir.py
+          # tests/test_local_main_level_and_behind.py: the registry scan runs only when local main
+          # and origin/main differ. An already-level main exits 0 with LEVEL before that scan, so a
+          # dropped worktree whose HEAD is still refs/heads/main does not refuse it. The same drop
+          # when main is only behind exits 1: no fast-forward and no update-ref. The diverged suites
+          # take the backup path and would stay green if the scan were skipped whenever ahead is 0.
+          # Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_level_and_behind.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
