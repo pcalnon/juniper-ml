@@ -19,7 +19,11 @@ commands ignore it too, or ``merge --ff-only`` fast-forwards the branch that git
 A directory created again at a registered checkout of main, inside the clone and with no ``.git`` file, is refused.
 ``reset`` or ``merge`` there walks up into the clone and moves the branch checked out there. An empty ``.git``
 directory is not a repository, so git walks up the same way. A ``.git`` file that names the enclosing git dir
-keeps this path as the toplevel while ``HEAD`` is still the enclosing branch. Both are refused.
+keeps this path as the toplevel while ``HEAD`` is still the enclosing branch. A ``.git`` symlink to that git dir
+is refused the same way. ``HEAD`` being ``refs/heads/main`` is not enough on its own: a bare git dir has no work
+tree, so ``show-toplevel`` fails, and a repository whose ``core.worktree`` is a different directory reports that
+path. Both are refused. A checkout registered under a symlink path, whose ``show-toplevel`` is the real path,
+still resets, because ``realpath`` makes the two the same directory.
 
 ``git worktree list`` also drops a worktree whose ``gitdir`` file is missing, empty, or unreadable. The
 rebase marker remains under the common git dir. Repair must still refuse, or ``update-ref`` moves main
@@ -370,6 +374,120 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.sha(self.work, "main"), local)
         self.assertNotEqual(self.sha(self.work, "main"), upstream)
         self.assertEqual(self.backups(), [])
+
+    def _topic_over_recreated_main(self) -> tuple[str, str, str, Path]:
+        """Diverged main, primary on ``topic``, and the registered checkout of main recreated empty."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        self.write(self.work, "precious.txt", "topic only\n")
+        self.commit_all(self.work, "precious topic")
+        topic = self.sha(self.work, "HEAD")
+        linked = self.work / ".worktrees" / "inside"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        shutil.rmtree(linked)
+        linked.mkdir(parents=True)
+        return local, upstream, topic, linked
+
+    def _assert_not_this_checkout(self, local: str, upstream: str, topic: str) -> None:
+        for args in (("repair", "--no-fetch"), ("repair", "--apply", "--no-fetch")):
+            proc = self.tool(*args)
+            self.assert_tool(proc, 1)
+            self.assertIn("do not use that directory as a checkout of main", proc.stdout)
+            self.assertIn("Nothing was changed", proc.stdout)
+            self.assertNotIn("reset --keep", proc.stdout)
+            self.assertNotIn("merge --ff-only", proc.stdout)
+            self.assertNotIn("Plan:", proc.stdout)
+            self.assertNotIn("Traceback", proc.stderr)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic, "the topic commit must stay on the branch, not only in the reflog")
+        self.assertTrue((self.work / "precious.txt").is_file())
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertNotEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.backups(), [])
+
+    def test_a_symlink_to_the_enclosing_git_dir_does_not_reset_that_branch(self) -> None:
+        """A ``.git`` symlink names the primary git dir. ``HEAD`` is ``topic``, the same as a gitfile."""
+        local, upstream, topic, linked = self._topic_over_recreated_main()
+        primary = self.git(self.work, "rev-parse", "--absolute-git-dir").stdout.strip()
+        (linked / ".git").symlink_to(primary)
+        self.assertTrue((linked / ".git").is_symlink())
+        self.assertEqual(self.git(linked, "symbolic-ref", "--quiet", "HEAD").stdout.strip(), "refs/heads/topic")
+        self._assert_not_this_checkout(local, upstream, topic)
+
+    def test_a_work_tree_elsewhere_is_not_this_checkout_of_main(self) -> None:
+        """``HEAD`` is main, and ``show-toplevel`` is another directory. The realpath check is what refuses."""
+        local, upstream, topic, linked = self._topic_over_recreated_main()
+        other = self.root / "other"
+        self.git(self.root, "init", "-q", "-b", "main", str(other))
+        self.identify(other)
+        self.write(other, "other.txt", "other\n")
+        self.commit_all(other, "other")
+        other_main = self.sha(other, "HEAD")
+        other_git = self.git(other, "rev-parse", "--absolute-git-dir").stdout.strip()
+        elsewhere = self.root / "elsewhere"
+        elsewhere.mkdir()
+        (elsewhere / "marker.txt").write_text("keep\n")
+        self.git(other, "config", "core.worktree", str(elsewhere))
+        (linked / ".git").write_text(f"gitdir: {other_git}\n")
+        self.assertEqual(self.git(linked, "symbolic-ref", "--quiet", "HEAD").stdout.strip(), "refs/heads/main")
+        toplevel = self.git(linked, "rev-parse", "--path-format=absolute", "--show-toplevel").stdout.strip()
+        self.assertEqual(os.path.realpath(toplevel), os.path.realpath(elsewhere))
+        self.assertNotEqual(os.path.realpath(toplevel), os.path.realpath(linked))
+        self._assert_not_this_checkout(local, upstream, topic)
+        self.assertEqual(self.sha(other, "HEAD"), other_main)
+        self.assertEqual((elsewhere / "marker.txt").read_text(), "keep\n")
+
+    def test_a_bare_git_dir_is_not_a_checkout_of_main(self) -> None:
+        """``HEAD`` is main, and ``show-toplevel`` fails. An empty toplevel must refuse, not raise."""
+        local, upstream, topic, linked = self._topic_over_recreated_main()
+        bare = self.root / "bare.git"
+        self.git(self.root, "init", "-q", "--bare", "-b", "main", str(bare))
+        (linked / ".git").write_text(f"gitdir: {bare}\n")
+        self.assertEqual(self.git(linked, "symbolic-ref", "--quiet", "HEAD").stdout.strip(), "refs/heads/main")
+        top = self.git(linked, "rev-parse", "--path-format=absolute", "--show-toplevel", check=False)
+        self.assertNotEqual(top.returncode, 0)
+        self.assertEqual(top.stdout.strip(), "")
+        self._assert_not_this_checkout(local, upstream, topic)
+        unborn = self.git(bare, "rev-parse", "--verify", "--quiet", "refs/heads/main", check=False)
+        self.assertNotEqual(unborn.returncode, 0)
+        self.assertEqual(unborn.stdout.strip(), "")
+
+    def test_a_symlinked_checkout_path_still_resets_main(self) -> None:
+        """The list records the symlink path and ``show-toplevel`` is the real path. ``realpath`` still resets."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        self.write(self.work, "precious.txt", "topic only\n")
+        self.commit_all(self.work, "precious topic")
+        topic = self.sha(self.work, "HEAD")
+        real = self.root / "real"
+        real.mkdir()
+        checkout = real / "wt"
+        self.git(self.work, "worktree", "add", "-q", str(checkout), "main")
+        alias = self.root / "alias"
+        alias.symlink_to(real)
+        listed = alias / "wt"
+        gitdir = Path(self.git(checkout, "rev-parse", "--absolute-git-dir").stdout.strip())
+        (gitdir / "gitdir").write_text(f"{listed / '.git'}\n")
+        porcelain = self.git(self.work, "worktree", "list", "--porcelain").stdout
+        self.assertIn(f"worktree {listed}\n", porcelain)
+        self.assertEqual(self.git(listed, "symbolic-ref", "--quiet", "HEAD").stdout.strip(), "refs/heads/main")
+        toplevel = self.git(listed, "rev-parse", "--path-format=absolute", "--show-toplevel").stdout.strip()
+        self.assertEqual(os.path.realpath(toplevel), os.path.realpath(listed))
+        self.assertNotEqual(os.path.normpath(toplevel), os.path.normpath(listed))
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {listed} reset --keep origin/main", proc.stdout)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertTrue((self.work / "precious.txt").is_file())
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertNotEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.sha(listed, "HEAD"), upstream)
+        self.assertTrue((listed / "upstream.txt").is_file())
+        self.assertFalse((listed / "local.txt").exists())
+        self.assertTrue(self.backups())
 
     def test_an_inherited_git_dir_does_not_fast_forward_the_primary_branch(self) -> None:
         """``GIT_DIR`` pointing at the primary git dir used to make ``merge --ff-only`` move ``topic``."""
