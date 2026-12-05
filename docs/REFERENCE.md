@@ -3672,6 +3672,7 @@ python3 -m unittest -v tests/test_juniper_backup_tier2_lane.py
 python3 -m unittest -v tests/test_juniper_backup_tier3_lane.py
 python3 -m unittest -v tests/test_editable_install_drift_check.py
 python3 -m unittest -v tests/test_env_floor_drift_check.py
+python3 -m unittest -v tests/test_env_floor_name_fold.py
 python3 -m unittest -v tests/test_env_drift_check.py
 python3 -m unittest -v tests/test_env_drift_check_drift.py
 python3 -m unittest -v tests/test_release_train_registry.py
@@ -3970,6 +3971,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
 - `tests/test_env_floor_drift_check.py` -- Tests for `util/env_floor_drift_check.py` (I-2): floor parsing (juniper-* `>=` bound; skips non-juniper/floorless/self-ref; dedup-highest), numeric version compare (`0.10.0 > 0.9.0`), OK/BELOW_FLOOR/MISSING classification, exit codes (0/1/2, `--strict`), `--json` -- via a synthetic site-packages fixture (no real pip/conda); also asserts no hardcoded env name. Sole gate (`util/` not lint-gated); real-env scan is manual-verify.
   - `MalformedOperatorInputGuardTest` (juniper-ml#2001): a truthy non-mapping, non-UTF-8 bytes, or a non-string env key degrades instead of raising (one case end-to-end at exit 2), and a bad extra still keeps floors declared in `dependencies`.
   - #796 added `ResolveSiteDirsTest` (`--site-packages` wins, `--env` expand, ecosystem `used_by`, exit-2 reasons). #802 added `InstalledVersionsTest` (highest-across-dirs, malformed/unreadable skip, underscore normalize). Both merged 2026-07-27.
+- `tests/test_env_floor_name_fold.py` -- `util/env_floor_drift_check.py` keeps a dot and a doubled separator, so `JUNIPER.DATA` and `Juniper__Data` are not `juniper-data`: a 0.1.0 wheel is `MISSING` (exit 0) and a dotted floor is exit 2. `Juniper_Data` still folds: 0.1.0 is `BELOW_FLOOR` and 0.9.0 is `OK`.
 - `tests/test_workflow_script_paths.py` -- Lint test: every `python <path.py>` / `bash <path.bash>` invocation in `.github/workflows/*.yml` must reference a path that exists in the repo. Cross-repo paths (`juniper-X/...`) are skipped as runtime-resolved. Catches the failure class that broke 3 juniper-X CIs on 2026-05-18.
 - The sequence-safety screen unit tests (symbol + docs: `LOST`/`WEAKENED`/`DUPLICATED`, SF3 masking pin, relocation WARN, heading / `>=N`-run FAIL, both trailer escapes + wildcard, `--min-run`, the `--scope` glob engine, exit codes 0/1/2) moved to `juniper-ci-tools/tests/` with the package migration (rollout W3); they run under the dedicated `CI -- juniper-ci-tools` workflow. juniper-ml's `tests/test_ci_tools_drift.py` carries the anti-resurrection guard + the two new screen-pin drift checks.
 - `tests/test_doc_tools_drift.py` -- Lint test (plan §5.1) for `juniper-doc-tools` pins. Extracts the `juniper-doc-tools>=X,<Y` pin from juniper-ml's own workflows and each cloned consumer repo's `ci.yml`, then asserts the range still admits the current version (read from `juniper-doc-tools/pyproject.toml`). Soft-warns on pins more than 2 minors behind; hard-fails when the upper bound excludes current.
