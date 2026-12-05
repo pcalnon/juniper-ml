@@ -13,8 +13,12 @@ FILENAME="./bla1.txt"
 # OUTFILE="./bla3.txt"
 # OUTFILE="./bla4.txt"
 # OUTFILE="./bla5.txt"
-OUTFILE="./bla6.txt"
+# OUTFILE="./bla6.txt"
 # OUTFILE="./bla7.txt"
+# OUTFILE="./bla8.txt"
+# OUTFILE="./bla9.txt"
+# OUTFILE="./bla10.txt"
+OUTFILE="./bla11.txt"
 
 
 ######################################################################################################################################################################################################

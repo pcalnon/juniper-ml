@@ -54,7 +54,6 @@ QUALIFIER = re.compile(r"^[^;)]{0,40}?\bat\s+`([^`]+)`")
 # The arc's service ports: the trio (8051, 8101, 8202) and the verify legs (8052, 8053, 8058, 8059).
 KNOWN_PORTS = {8051, 8052, 8053, 8058, 8059, 8101, 8202}
 
-
 def parse_diff(text):
     """Return {path: [(old_start, old_len, new_start, new_len), ...]} from a -U0 diff."""
     hunks, cur = {}, None
