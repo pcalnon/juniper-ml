@@ -25,7 +25,9 @@ index as a staged revert of upstream. The next commit records that revert. A dro
 ``branch refs/heads/main`` after the directory was moved or deleted is refused: ``mv`` leaves a live
 checkout, and ``update-ref`` would stage a revert of upstream there. ``git worktree repair`` in the moved
 directory lets a later repair ``reset --keep`` there. After ``git worktree prune``, repair levels a deleted
-one with ``update-ref``.
+one with ``update-ref``. A registered path that exists but is not that worktree (its gitfile was removed, or
+the worktree was moved and a new directory created there) is refused: ``reset --keep`` would walk up into the
+parent repository and move whichever branch is checked out there.
 """
 
 from __future__ import annotations
@@ -311,6 +313,73 @@ class RebaseRepairTests(GitWorld):
         self.assertTrue((moved / "upstream.txt").is_file())
         self.assertFalse((moved / "local.txt").exists())
         self.assertTrue(self.backups())
+
+    def _topic_and_nested_main(self) -> tuple[str, str, str, Path]:
+        """Primary on ``topic`` with its own commit; ``main`` checked out in ``work/nested-wt``."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        self.write(self.work, "topic-only.txt", "precious topic\n")
+        self.commit_all(self.work, "topic commit")
+        topic = self.sha(self.work, "HEAD")
+        nested = self.work / "nested-wt"
+        self.git(self.work, "worktree", "add", "-q", str(nested), "main")
+        return local, topic, self.sha(self.work, "origin/main"), nested
+
+    def test_a_nested_worktree_that_has_main_still_resets_there(self) -> None:
+        """The walk-up guard must not refuse a real nested checkout of main."""
+        local, topic, upstream, nested = self._topic_and_nested_main()
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {nested} reset --keep origin/main", proc.stdout)
+        self.assertNotIn("not that worktree", proc.stdout)
+        self.assertEqual(self.sha(nested, "HEAD"), upstream)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertNotEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.sha(self.work, "topic"), topic, "the primary's branch must stay")
+        self.assertEqual((self.work / "topic-only.txt").read_text(), "precious topic\n")
+        self.assertTrue((nested / "upstream.txt").is_file())
+        self.assertFalse((nested / "local.txt").exists())
+        self.assertTrue(self.backups())
+
+    def test_a_nested_worktree_whose_gitfile_was_removed_does_not_reset_the_parent(self) -> None:
+        """``reset --keep`` in a directory with no gitfile walks up and moves the parent branch."""
+        local, topic, upstream, nested = self._topic_and_nested_main()
+        (nested / ".git").unlink()
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("not that worktree", dry.stdout)
+        self.assertIn("Nothing was changed", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        self.assertNotIn("reset --keep", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local, "main's ref must stay")
+        self.assertNotEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.sha(self.work, "topic"), topic, "the parent branch must not be reset to origin/main")
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertEqual((self.work / "topic-only.txt").read_text(), "precious topic\n")
+        self.assertEqual(self.git(self.work, "status", "--porcelain=v1", "--untracked-files=no").stdout, "")
+        self.assertEqual(self.backups(), [])
+
+    def test_a_recreated_directory_at_a_moved_nested_worktree_does_not_reset_the_parent(self) -> None:
+        """``mv`` plus a new directory at the old path is not the worktree. Prune is not the advice."""
+        local, topic, _upstream, nested = self._topic_and_nested_main()
+        moved = self.root / "nested-moved"
+        nested.rename(moved)
+        nested.mkdir()
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertIn("not that worktree", applied.stdout)
+        self.assertNotIn("git worktree prune", applied.stdout)
+        self.assertNotIn("update-ref", applied.stdout)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.sha(self.work, "topic"), topic)
+        self.assertEqual((self.work / "topic-only.txt").read_text(), "precious topic\n")
+        self.assertEqual(self.git(moved, "status", "--porcelain=v1").stdout, "")
+        self.assertEqual(self.sha(moved, "HEAD"), local, "the moved checkout still has main")
+        self.assertEqual(self.backups(), [])
 
     def test_an_inherited_git_dir_does_not_hide_a_linked_rebase_of_main(self) -> None:
         """``GIT_DIR`` pointing at the primary git dir used to make the linked rebase invisible."""

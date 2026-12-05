@@ -43,6 +43,9 @@ than ``git worktree move``) leaves a live checkout at the new path, and ``update
 there. ``git worktree prune`` deletes the admin directory, so that moved checkout stops being a repository.
 Run ``git worktree repair`` in the moved directory, or move it back, then re-run; repair then levels it with
 ``reset --keep``. A directory that was deleted is leveled with ``update-ref`` only after ``git worktree prune``.
+A directory that is still registered, but is not itself that worktree (its gitfile was removed, or a new
+directory was created at the old path), is refused too: ``reset`` and ``merge`` would walk up into a parent
+repository and move that repository's current branch.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -237,6 +240,30 @@ def _checkout_gitdir(git: Git, checkout: Path) -> Path | None:
     if text:
         return Path(text)
     return _admin_gitdir(git, checkout)
+
+
+def _same_path(left: str | Path, right: str | Path) -> bool:
+    """True when both paths name the same directory."""
+    try:
+        return os.path.samefile(left, right)
+    except OSError:
+        return os.path.normpath(str(left)) == os.path.normpath(str(right))
+
+
+def _checkout_is_registered_worktree(git: Git, checkout: Path) -> bool:
+    """True when ``checkout`` is a worktree of this repository, not a parent found by walking up.
+
+    ``git reset`` and ``git merge`` run with ``cwd`` set to the registered path. A directory that is
+    listed with main checked out, but has no ``.git`` of its own, is still a directory: the gitfile was
+    removed, or the worktree was moved and a new directory created at the old path. Git then walks up
+    to a parent repository and moves that repository's current branch.
+    """
+    top = _git_stdout(checkout, "rev-parse", "--path-format=absolute", "--show-toplevel")
+    common = _git_stdout(checkout, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    ours = _git_stdout(git.cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if not top or not common or not ours:
+        return False
+    return _same_path(top, checkout) and _same_path(common, ours)
 
 
 def _rebase_head_name(git: Git, checkout: Path) -> str | None:
@@ -552,6 +579,15 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
                 "If you moved it, run `git worktree repair` in the moved directory (or move it back), then re-run. "
                 "Do not prune a moved worktree: `git worktree prune` deletes its admin directory and it stops being a repository. "
                 "If you deleted it, `git worktree prune` drops the registration, then re-run. Nothing was changed."
+            )
+            return 1
+        if not _checkout_is_registered_worktree(git, checkout):
+            # The path exists, but it is not the worktree the list names. reset --keep and
+            # merge --ff-only would walk up into a parent repository and move its current branch.
+            print(
+                f"REFUSED: {checkout} is registered with main checked out, but that directory is not that worktree. "
+                "Resetting it would walk up into another repository and move that repository's current branch. "
+                "Nothing was changed."
             )
             return 1
     # A linked worktree can be absent from the worktree list (its gitdir file is missing, empty, or
