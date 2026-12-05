@@ -1738,6 +1738,11 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_rebase_repair.py: repair --apply while main is being rebased. A rebase detaches
+          # HEAD, so the worktree list no longer says branch refs/heads/main; both backends record the branch in
+          # head-name. The refusal must run for rebase-merge and rebase-apply, and must not run for a plain
+          # detach or a rebase of another branch (those still level main with update-ref). Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_rebase_repair.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests

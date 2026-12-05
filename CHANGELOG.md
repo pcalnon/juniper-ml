@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`util/local_main_sync.py` `repair` refuses a rebase of `main`.** A rebase detaches HEAD, so the worktree
+  list no longer says `branch refs/heads/main` and repair treated `main` as checked out nowhere. `repair --apply`
+  then moved `refs/heads/main` with `update-ref` while `rebase-merge` or `rebase-apply` was still running.
+  The checkout lookup now reads that rebase's `head-name`, and the existing in-progress refusal runs. A plain
+  detach, and a rebase of another branch, still level `main` with `update-ref`.
+- **That lookup no longer crashes on a removed detached worktree, and an inherited `GIT_DIR` cannot hide the rebase.**
+  `git worktree list` keeps a worktree whose directory was deleted until `git worktree prune`. Entering that path
+  raised `FileNotFoundError`, so `status` and `repair` exited 2 whenever `main` was not checked out as a branch.
+  The per-worktree git dir is now read from `worktrees/<id>/` when the directory is gone, so a removed worktree that
+  is mid-rebase of `main` is still refused and a removed detached worktree that is not rebasing `main` no longer
+  blocks repair. A removed worktree that still shows `branch refs/heads/main` and has no operation in progress is
+  leveled with `update-ref` (`reset --keep` cannot run in a directory that is gone). `GIT_DIR` / `GIT_WORK_TREE` /
+  `GIT_COMMON_DIR` are ignored for this lookup: with `GIT_DIR` pointed at the primary git dir, `repair --apply`
+  moved `refs/heads/main` while a linked worktree was still rebasing it.
+
 ### Added
 
 - **`util/local_main_sync.py` keeps a checkout's local `main` a mirror of `origin/main`.** On 2026-11-29 the
