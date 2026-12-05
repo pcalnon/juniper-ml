@@ -388,6 +388,11 @@ jobs:
           # floors. Structural gate only (ubuntu CI has no conda env); a real-env
           # scan is a documented manual-verify step. util/ is not pre-commit-gated.
           python3 -m unittest -v tests/test_env_floor_drift_check.py
+          # tests/test_env_floor_metadata_header.py: Name and Version are read only
+          # until the first blank line of METADATA. A Version or Name in the
+          # description must not reclassify the install. The existing floor suite
+          # writes that body as the word "body", so it stays green if the stop goes.
+          python3 -m unittest -v tests/test_env_floor_metadata_header.py
           # tests/test_env_drift_check.py: dogfoods the SHARED juniper-ci-tools
           # env-floor-drift console script (juniper-env-drift-check, plan §10.1) end
           # to end against synthetic site-packages + pyproject + requirements.lock

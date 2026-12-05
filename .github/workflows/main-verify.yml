@@ -419,6 +419,7 @@ jobs:
           python3 -m unittest -v tests/test_duplicati_scheduled_backup.py
           python3 -m unittest -v tests/test_editable_install_drift_check.py
           python3 -m unittest -v tests/test_env_floor_drift_check.py
+          python3 -m unittest -v tests/test_env_floor_metadata_header.py
           python3 -m unittest -v tests/test_env_drift_check.py
           python3 -m unittest -v tests/test_env_drift_check_drift.py
           python3 -m unittest -v tests/test_release_train_registry.py
