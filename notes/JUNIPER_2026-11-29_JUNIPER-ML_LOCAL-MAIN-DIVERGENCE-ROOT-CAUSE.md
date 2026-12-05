@@ -119,8 +119,10 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   with `update-ref` and leaves that worktree alone. A linked worktree whose directory was removed stays listed
   until `git worktree prune`. `head-name` is then read from `<common-git-dir>/worktrees/<id>/`, so a removed
   worktree that is mid-rebase of `main` is still refused, and `status` and `repair` no longer exit 2 on the
-  missing path. A removed worktree that still shows `branch refs/heads/main`, with nothing in progress, is
-  leveled with `update-ref` (`reset --keep` cannot run there). The git-dir lookup ignores `GIT_DIR`,
+  missing path. A registration that still shows `branch refs/heads/main` after the directory was moved or
+  deleted is refused: `mv` leaves a live checkout, and `update-ref` would leave its index as a staged revert of
+  upstream. `git worktree repair` in the moved directory, then `repair --apply`, levels it with `reset --keep`.
+  A deleted directory is leveled with `update-ref` only after `git worktree prune`. The git-dir lookup ignores `GIT_DIR`,
   `GIT_WORK_TREE`, and `GIT_COMMON_DIR`, so an inherited `GIT_DIR` pointing at the primary git dir does not hide
   a rebase of `main` in another worktree. A worktree the list still records as `branch refs/heads/main` whose
   git dir cannot be read is refused, and the ref stays. Operator wording:
