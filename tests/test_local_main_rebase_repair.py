@@ -21,7 +21,11 @@ and ``git rebase --continue`` cannot lock it. The same drop while that worktree'
 ``ref: refs/heads/main`` must also refuse: the checkout is still on main, and moving the ref leaves its
 index as a staged revert of upstream. The next commit records that revert. A dropped worktree whose
 ``HEAD`` names another branch is still leveled with ``update-ref``. A linked worktree with a readable
-``gitdir`` that has main checked out is leveled with ``reset --keep``.
+``gitdir`` that has main checked out is leveled with ``reset --keep``. A registration that still says
+``branch refs/heads/main`` after the directory was moved or deleted is refused: ``mv`` leaves a live
+checkout, and ``update-ref`` would stage a revert of upstream there. ``git worktree repair`` in the moved
+directory lets a later repair ``reset --keep`` there. After ``git worktree prune``, repair levels a deleted
+one with ``update-ref``.
 """
 
 from __future__ import annotations
@@ -126,8 +130,8 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.sha(self.work, "main"), upstream)
         self.assertTrue(self.backups())
 
-    def test_a_removed_worktree_that_had_main_checked_out_is_moved_with_update_ref(self) -> None:
-        """The list still says ``branch refs/heads/main`` after the directory is deleted. reset cannot run there."""
+    def test_a_removed_worktree_that_had_main_checked_out_is_refused_until_pruned(self) -> None:
+        """Deleting the directory looks the same as moving it. The ref stays until prune drops the registration."""
         local = self.local_commit("local.txt", "local\n", "local only")
         upstream = self.land("upstream.txt", "upstream\n", "upstream only")
         self.git(self.work, "fetch", "-q", "origin")
@@ -135,10 +139,17 @@ class RebaseRepairTests(GitWorld):
         linked = self.root / "linked"
         self.git(self.work, "worktree", "add", "-q", str(linked), "main")
         shutil.rmtree(linked)
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("that directory is gone", dry.stdout)
+        self.assertIn("Nothing was changed", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.git(self.work, "worktree", "prune")
         proc = self.tool("repair", "--apply", "--no-fetch")
         self.assert_tool(proc, 0)
-        self.assertIn("its directory is gone", proc.stdout)
-        self.assertIn("git update-ref", proc.stdout)
+        self.assertIn("update-ref", proc.stdout)
         self.assertNotIn("reset --keep origin/main", proc.stdout)
         self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
         self.assertEqual(self.sha(self.work, "main"), upstream)
@@ -270,6 +281,36 @@ class RebaseRepairTests(GitWorld):
         self.assertTrue(self.backups())
         self.assertTrue((linked / "upstream.txt").is_file())
         self.assertFalse((linked / "local.txt").exists())
+
+    def test_a_moved_worktree_that_has_main_checked_out_is_refused(self) -> None:
+        """``mv`` keeps a live checkout whose ``HEAD`` is main. ``update-ref`` would stage a revert there."""
+        local, upstream, linked, _gitdir = self._diverge_onto_linked_main()
+        moved = self.root / "linked-moved"
+        linked.rename(moved)
+        listed = self.git(self.work, "worktree", "list", "--porcelain").stdout
+        self.assertIn(str(linked), listed)
+        self.assertNotIn(str(moved), listed)
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("that directory is gone", dry.stdout)
+        self.assertIn("Nothing was changed", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local, "main's ref must stay; the moved checkout still has it")
+        self.assertNotEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.backups(), [])
+        self.assertEqual(self.git(moved, "status", "--porcelain=v1").stdout, "")
+        self.git(moved, "worktree", "repair")
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {moved} reset --keep origin/main", proc.stdout)
+        self.assertEqual(self.sha(moved, "HEAD"), upstream)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.git(moved, "status", "--porcelain=v1").stdout, "")
+        self.assertTrue((moved / "upstream.txt").is_file())
+        self.assertFalse((moved / "local.txt").exists())
+        self.assertTrue(self.backups())
 
     def test_an_inherited_git_dir_does_not_hide_a_linked_rebase_of_main(self) -> None:
         """``GIT_DIR`` pointing at the primary git dir used to make the linked rebase invisible."""

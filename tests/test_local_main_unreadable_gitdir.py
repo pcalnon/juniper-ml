@@ -3,8 +3,8 @@
 
 ``repair`` treats ``operations_in_progress`` returning None as a refusal. None means the git dir
 was not read, not that nothing is in progress. The removed-directory suite reads a readable
-``worktrees/<id>/gitdir`` and then levels main with ``update-ref``. This suite is the other
-branch: the worktree list still says ``branch refs/heads/main``, and that file cannot be decoded,
+``worktrees/<id>/gitdir``. This suite is the other branch: the worktree list still says
+``branch refs/heads/main``, and that file cannot be decoded,
 so neither ``rev-parse`` nor the admin lookup can name the git dir.
 
 Git still prints the registration when the file is not valid UTF-8. A mode ``000`` ``gitdir`` file
@@ -12,8 +12,9 @@ does not: git omits the worktree, and repair would then report main checked out 
 fixture keeps the ``branch`` line, which is what the refusal is about.
 
 The listed path is not a directory. Dropping the None check, or treating None as an empty marker
-list, falls through to the missing-directory plan and ``update-ref`` moves main. Both a dry run
-and ``--apply`` must refuse, leave main where it is, and create no backup.
+list, used to fall through to ``update-ref``. The missing-directory path now refuses too, and this
+refusal is the one that names the unreadable git dir. Both a dry run and ``--apply`` must refuse,
+leave main where it is, and create no backup.
 """
 
 from __future__ import annotations

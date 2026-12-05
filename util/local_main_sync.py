@@ -37,9 +37,12 @@ removed (its ``head-name`` is still under the common git dir) and when ``GIT_DIR
 list`` drops the worktree because its ``gitdir`` file is missing, empty, or unreadable: ``head-name`` is still
 read from ``worktrees/<id>/``, and so is a ``HEAD`` of ``ref: refs/heads/main``. That checkout is still on main
 (a merge or cherry-pick leaves it there too). ``update-ref`` would move the branch under it, and the next commit
-would record the old index against ``origin/main``, deleting files upstream had added. A removed worktree that
-is still listed and has main checked out, with nothing in progress, has no directory to reset, so the ref is
-moved with ``update-ref``.
+would record the old index against ``origin/main``, deleting files upstream had added. A worktree that is
+still listed with main checked out, but whose directory is gone, is refused for the same reason: ``mv`` (rather
+than ``git worktree move``) leaves a live checkout at the new path, and ``update-ref`` would stage that revert
+there. ``git worktree prune`` deletes the admin directory, so that moved checkout stops being a repository.
+Run ``git worktree repair`` in the moved directory, or move it back, then re-run; repair then levels it with
+``reset --keep``. A directory that was deleted is leveled with ``update-ref`` only after ``git worktree prune``.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -538,10 +541,19 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
             print(f"REFUSED: {checkout} has an operation in progress ({', '.join(busy)}). Finish or abort it, then re-run. Nothing was changed.")
             return 1
         if not checkout.is_dir():
-            # Still listed (`branch refs/heads/main`, often `prunable`) after the directory was removed.
-            # reset --keep cannot run there. Nothing is in progress, so move the ref the way an absent checkout does.
-            print(f"Note: {checkout} is registered but its directory is gone, so main's ref will be moved with update-ref. `git worktree prune` drops the registration.")
-            checkout = None
+            # Still listed (`branch refs/heads/main`, often `prunable`) after the directory was removed or
+            # moved. reset --keep cannot run at the registered path. update-ref is not safe either: `mv`
+            # leaves a live checkout whose HEAD is still main, and moving the ref makes its index a staged
+            # revert of upstream. prune deletes that admin directory, so the moved checkout stops being a
+            # repository. A deleted directory is leveled only after the user prunes it.
+            print(
+                f"REFUSED: {checkout} is registered with main checked out, but that directory is gone. "
+                "A moved worktree still has the branch, and moving the ref would leave its index as a staged revert of upstream. "
+                "If you moved it, run `git worktree repair` in the moved directory (or move it back), then re-run. "
+                "Do not prune a moved worktree: `git worktree prune` deletes its admin directory and it stops being a repository. "
+                "If you deleted it, `git worktree prune` drops the registration, then re-run. Nothing was changed."
+            )
+            return 1
     # A linked worktree can be absent from the worktree list (its gitdir file is missing, empty, or
     # unreadable) while it is still rebasing main, or still has main checked out. The per-checkout check
     # above never sees it, and update-ref would move the branch underneath it.
