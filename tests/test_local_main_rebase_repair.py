@@ -14,6 +14,10 @@ A detached worktree whose directory has been removed stays in ``git worktree lis
 lookup must not die on that path, and must still refuse when the removed worktree is the one rebasing
 main (its ``head-name`` remains under the common git dir). An inherited ``GIT_DIR`` names one git dir;
 the lookup ignores it, or a rebase in another worktree is invisible and ``update-ref`` moves main.
+
+``git worktree list`` also drops a worktree whose ``gitdir`` file is missing, empty, or unreadable. The
+rebase marker remains under the common git dir. Repair must still refuse, or ``update-ref`` moves main
+and ``git rebase --continue`` cannot lock it.
 """
 
 from __future__ import annotations
@@ -156,6 +160,30 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.sha(self.work, "main"), local)
         self.assertEqual(self.backups(), [])
         self.assertTrue((gitdir / "rebase-merge").is_dir())
+
+    def test_a_truncated_gitdir_file_does_not_hide_a_rebase_of_main(self) -> None:
+        """An empty ``gitdir`` file makes ``git worktree list`` omit the worktree. The rebase stays on disk."""
+        local = self._conflict()
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        self._rebase_stops_in(linked)
+        gitdir = Path(self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip())
+        (gitdir / "gitdir").write_bytes(b"")
+        self.assertNotIn(str(linked), self.git(self.work, "worktree", "list", "--porcelain").stdout)
+        self.assertEqual((gitdir / "rebase-merge" / "head-name").read_text().strip(), "refs/heads/main")
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("REFUSED:", dry.stdout)
+        self.assertIn("an operation in progress (rebase-merge)", dry.stdout)
+        self.assertIn("Nothing was changed", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local, "main's ref must stay where the rebase started it")
+        self.assertEqual(self.backups(), [])
+        self.assertTrue((gitdir / "rebase-merge").is_dir())
+        self.assertIn("<<<<<<<", (linked / "upstream.txt").read_text())
 
     def test_an_inherited_git_dir_does_not_hide_a_linked_rebase_of_main(self) -> None:
         """``GIT_DIR`` pointing at the primary git dir used to make the linked rebase invisible."""
