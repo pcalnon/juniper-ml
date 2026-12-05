@@ -1743,6 +1743,12 @@ jobs:
           # head-name. The refusal must run for rebase-merge and rebase-apply, and must not run for a plain
           # detach or a rebase of another branch (those still level main with update-ref). Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_rebase_repair.py
+          # tests/test_local_main_unreadable_gitdir.py: repair must refuse when the worktree list still says
+          # branch refs/heads/main but the per-worktree gitdir file cannot be decoded. None from the git-dir
+          # lookup is not "nothing in progress": a dry run and --apply both exit 1, main stays, and no backup
+          # is created. The listed path is not a directory, so treating that failure as empty would update-ref.
+          # Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_unreadable_gitdir.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
