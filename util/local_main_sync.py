@@ -37,9 +37,12 @@ removed (its ``head-name`` is still under the common git dir) and when ``GIT_DIR
 list`` drops the worktree because its ``gitdir`` file is missing, empty, or unreadable: ``head-name`` is still
 read from ``worktrees/<id>/``, and so is a ``HEAD`` of ``ref: refs/heads/main``. That checkout is still on main
 (a merge or cherry-pick leaves it there too). ``update-ref`` would move the branch under it, and the next commit
-would record the old index against ``origin/main``, deleting files upstream had added. A removed worktree that
-is still listed and has main checked out, with nothing in progress, has no directory to reset, so the ref is
-moved with ``update-ref``.
+would record the old index against ``origin/main``, deleting files upstream had added. A removed worktree that is still listed and has main checked out is refused, even when nothing is in
+progress. A move and a deletion look the same to ``git worktree list``: the registered path is gone and the
+entry is ``prunable``. Moving the ref would stage a revert of upstream in a checkout that was moved, and the
+next commit would record that deletion. ``git worktree prune`` is safe only after a real deletion. Prune of a
+moved checkout deletes the admin directory, and ``git status`` there then exits 128. After prune of a deleted
+checkout, main is checked out nowhere and the ref is moved with ``update-ref``.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -539,9 +542,17 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
             return 1
         if not checkout.is_dir():
             # Still listed (`branch refs/heads/main`, often `prunable`) after the directory was removed.
-            # reset --keep cannot run there. Nothing is in progress, so move the ref the way an absent checkout does.
-            print(f"Note: {checkout} is registered but its directory is gone, so main's ref will be moved with update-ref. `git worktree prune` drops the registration.")
-            checkout = None
+            # A move with `mv` looks the same and leaves a live checkout at the new path. Moving the ref
+            # would stage a revert of upstream there. Prune of that checkout deletes the admin directory.
+            print(
+                f"REFUSED: {checkout} is registered as having main checked out, but that directory is not there. "
+                "Moving the ref would stage a revert of upstream in a checkout that was moved, and the next commit would record that deletion. "
+                "If you moved the checkout, move it back or run `git worktree repair` inside it, then re-run. "
+                "Do not `git worktree prune` a checkout you moved: prune deletes its admin directory and the checkout stops being a repository. "
+                "If you deleted it, `git worktree prune` drops the registration; re-run repair after that. "
+                "Nothing was changed."
+            )
+            return 1
     # A linked worktree can be absent from the worktree list (its gitdir file is missing, empty, or
     # unreadable) while it is still rebasing main, or still has main checked out. The per-checkout check
     # above never sees it, and update-ref would move the branch underneath it.

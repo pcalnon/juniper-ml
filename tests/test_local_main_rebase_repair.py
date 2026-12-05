@@ -22,6 +22,11 @@ and ``git rebase --continue`` cannot lock it. The same drop while that worktree'
 index as a staged revert of upstream. The next commit records that revert. A dropped worktree whose
 ``HEAD`` names another branch is still leveled with ``update-ref``. A linked worktree with a readable
 ``gitdir`` that has main checked out is leveled with ``reset --keep``.
+
+A worktree the list still records as ``branch refs/heads/main`` whose directory is not there is refused.
+``mv`` of that checkout leaves it working at the new path, and moving the ref would stage a revert of
+upstream there. ``git worktree prune`` of a moved checkout deletes its admin directory. Prune is the
+step that follows a real deletion; repair then levels main with ``update-ref``.
 """
 
 from __future__ import annotations
@@ -126,8 +131,8 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.sha(self.work, "main"), upstream)
         self.assertTrue(self.backups())
 
-    def test_a_removed_worktree_that_had_main_checked_out_is_moved_with_update_ref(self) -> None:
-        """The list still says ``branch refs/heads/main`` after the directory is deleted. reset cannot run there."""
+    def test_a_removed_worktree_that_had_main_checked_out_is_refused_until_prune(self) -> None:
+        """The list still says ``branch refs/heads/main`` after the directory is deleted. The ref stays until prune."""
         local = self.local_commit("local.txt", "local\n", "local only")
         upstream = self.land("upstream.txt", "upstream\n", "upstream only")
         self.git(self.work, "fetch", "-q", "origin")
@@ -135,14 +140,41 @@ class RebaseRepairTests(GitWorld):
         linked = self.root / "linked"
         self.git(self.work, "worktree", "add", "-q", str(linked), "main")
         shutil.rmtree(linked)
+        refused = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(refused, 1)
+        self.assertIn("that directory is not there", refused.stdout)
+        self.assertIn("Nothing was changed", refused.stdout)
+        self.assertNotIn("update-ref", refused.stdout)
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.git(self.work, "worktree", "prune")
         proc = self.tool("repair", "--apply", "--no-fetch")
         self.assert_tool(proc, 0)
-        self.assertIn("its directory is gone", proc.stdout)
+        self.assertIn("not checked out in any worktree", proc.stdout)
         self.assertIn("git update-ref", proc.stdout)
         self.assertNotIn("reset --keep origin/main", proc.stdout)
         self.assertEqual(self.sha(self.work, "HEAD"), local, "the topic checkout stays where it was")
         self.assertEqual(self.sha(self.work, "main"), upstream)
         self.assertTrue(self.backups())
+
+    def test_a_moved_worktree_that_has_main_checked_out_is_refused(self) -> None:
+        """``mv`` leaves the checkout working. Moving main would stage a deletion of the upstream file."""
+        local, _upstream, linked, _gitdir = self._diverge_onto_linked_main()
+        moved = self.root / "moved"
+        shutil.move(linked, moved)
+        self.assertEqual(self.git(moved, "status", "--porcelain=v1").stdout, "")
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn(str(linked), dry.stdout)
+        self.assertIn("that directory is not there", dry.stdout)
+        self.assertIn("Do not `git worktree prune` a checkout you moved", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local, "main's ref must stay; the moved checkout still has it")
+        self.assertEqual(self.backups(), [])
+        self.assertEqual(self.git(moved, "status", "--porcelain=v1").stdout, "", "the moved checkout must not gain a staged revert")
+        self.assertEqual(self.git(moved, "rev-parse", "--abbrev-ref", "HEAD").stdout.strip(), "main")
 
     def test_a_removed_worktree_rebasing_main_is_still_refused(self) -> None:
         """Deleting the directory does not delete ``worktrees/<id>/rebase-merge/head-name``."""
