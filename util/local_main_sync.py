@@ -39,7 +39,11 @@ read from ``worktrees/<id>/``, and so is a ``HEAD`` of ``ref: refs/heads/main``.
 (a merge or cherry-pick leaves it there too). ``update-ref`` would move the branch under it, and the next commit
 would record the old index against ``origin/main``, deleting files upstream had added. A removed worktree that
 is still listed and has main checked out, with nothing in progress, has no directory to reset, so the ref is
-moved with ``update-ref``.
+moved with ``update-ref``. A directory created again at that registered path, with no ``.git`` file, is refused:
+``reset`` or ``merge`` there would walk up into the enclosing repository and move whatever branch is checked out
+there. ``GIT_DIR``, ``GIT_WORK_TREE`` and ``GIT_COMMON_DIR`` are ignored for every command, not only the lookup.
+Left set, they name one git dir, so the same ``reset`` or ``merge`` would move that dir's branch instead of the
+checkout that has main.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -99,13 +103,18 @@ class GitError(Exception):
 
 
 class Git:
-    """Runs git in one directory, inheriting the caller's environment (its signing, hooks and remotes)."""
+    """Runs git in one directory. Signing, hooks and remotes are inherited; a ``GIT_DIR`` from the environment is not."""
 
     def __init__(self, cwd: Path) -> None:
         self.cwd = cwd
 
     def run(self, *args: str, cwd: Path | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
-        proc = subprocess.run(["git", *args], cwd=cwd or self.cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        # GIT_DIR names one git dir for every command in the process. Left set, ``reset`` and ``merge``
+        # move whichever branch that dir has checked out, not the worktree ``--repo`` selected.
+        env = os.environ.copy()
+        for key in LOCATION_ENV:
+            env.pop(key, None)
+        proc = subprocess.run(["git", *args], cwd=cwd or self.cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if check and proc.returncode != 0:
             words = (proc.stderr or proc.stdout).strip()
             raise GitError(f"`git {' '.join(args)}` failed (exit {proc.returncode}): {words}")
@@ -530,6 +539,12 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
         return 0
     checkout = snap.checkout
     if checkout is not None:
+        # The path can exist again after the worktree directory was removed and created empty. It stays
+        # registered as main. git, started there, walks up to the enclosing repository and resets that
+        # checkout's branch. A real worktree has a ``.git`` file or directory, and does not walk up.
+        if checkout.is_dir() and not (checkout / ".git").exists():
+            print(f"REFUSED: {checkout} is registered as having main checked out, but that directory has no .git file, so a reset or merge there would run in the enclosing repository and move the branch checked out there. Nothing was changed.")
+            return 1
         busy = operations_in_progress(git, checkout)
         if busy is None:
             print(f"REFUSED: {checkout} is registered as a worktree but its git dir could not be read, so an in-progress rebase of main could not be ruled out. Nothing was changed.")

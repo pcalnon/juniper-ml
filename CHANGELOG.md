@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`util/local_main_sync.py` `repair` does not move the branch of the enclosing checkout.** A linked worktree that has `main` checked out stays registered after its directory is removed and created again with no `.git` file. `repair --apply` ran `git reset --keep` or `git merge --ff-only` in that directory. Git walks up, so the command moved the branch checked out in the enclosing repository (a topic branch's commits left only in the reflog) and left `main` where it was. A dry run and `--apply` now exit 1 before any ref changes. The same commands also ignore `GIT_DIR`, `GIT_WORK_TREE` and `GIT_COMMON_DIR`: with `GIT_DIR` pointed at the primary git dir, `merge --ff-only` fast-forwarded the primary's branch instead of the worktree that has `main`.
 - **`util/local_main_sync.py` `repair` refuses a rebase of `main`.** A rebase detaches HEAD, so the worktree
   list no longer says `branch refs/heads/main` and repair treated `main` as checked out nowhere. `repair --apply`
   then moved `refs/heads/main` with `update-ref` while `rebase-merge` or `rebase-apply` was still running.
