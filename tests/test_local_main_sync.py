@@ -123,8 +123,8 @@ class GitWorld(unittest.TestCase):
         ahead, behind = self.git(self.work, "rev-list", "--left-right", "--count", "main...origin/main").stdout.split()
         return int(ahead), int(behind)
 
-    def tool(self, *args: str, repo: Path | None = None) -> subprocess.CompletedProcess:
-        return subprocess.run([sys.executable, str(TOOL), "--repo", str(repo or self.work), *args], cwd=self.root, env=self.env, capture_output=True, text=True)
+    def tool(self, *args: str, repo: Path | None = None, extra: dict | None = None) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(TOOL), "--repo", str(repo or self.work), *args], cwd=self.root, env=dict(self.env, **(extra or {})), capture_output=True, text=True)
 
     def backups(self) -> list[str]:
         return self.git(self.work, "for-each-ref", "--format=%(refname:short) %(objectname)", "refs/heads/backup/").stdout.split("\n")[:-1]

@@ -29,8 +29,14 @@ last changed each one, and reports whether the guard is installed.
 ``repair`` levels local main with origin/main. When main holds local-only commits it first keeps them on a new
 branch, ``backup/main-<UTC time>``, then runs ``git reset --keep origin/main`` in the checkout that has main
 checked out (``git update-ref`` when none has). ``--keep`` leaves untracked files and edits to files the reset does
-not touch alone, and refuses, changing nothing, when an edited or untracked file is in its way. When main is only
-behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and changes nothing.
+not touch alone, and refuses, changing nothing, when an edited or untracked file is in its way, or when a merge,
+cherry-pick, revert, bisect or rebase is in progress there. A rebase of main detaches that checkout; it still
+counts, so the ref is not moved underneath the rebase. That remains true when the worktree directory has been
+removed (its ``head-name`` is still under the common git dir) and when ``GIT_DIR`` is set in the environment
+(that variable names one git dir and would otherwise hide the rebase). A removed worktree that still has main
+checked out, with nothing in progress, has no directory to reset, so the ref is moved with ``update-ref``.
+When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
+changes nothing.
 
 ``guard`` installs the two hooks in ``util/git_hooks/`` into the repository's hooks directory (``core.hooksPath``
 when that is set) and sets ``branch.main.rebase=false`` and ``branch.main.mergeoptions=--ff-only``, so that ``git
@@ -65,6 +71,9 @@ HOOK_NAMES = ("prepare-commit-msg", "pre-rebase")
 MARKER = b"juniper-local-main-guard"
 GUARD_CONFIG = (("branch.main.rebase", "false"), ("branch.main.mergeoptions", "--ff-only"))
 IN_PROGRESS = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply", "BISECT_LOG")
+# An inherited GIT_DIR names one worktree. Left set, a rev-parse in another worktree reads that git dir
+# and a rebase of main running there is invisible, so repair moves the ref underneath it.
+LOCATION_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR")
 LIST_LIMIT = 40
 TOOL = "python3 util/local_main_sync.py"
 
@@ -138,13 +147,125 @@ class Snapshot:
     merged: bool = True  # effects come from a merge of the two (False: a plain comparison of their trees)
 
 
-def main_checkout(git: Git) -> Path | None:
-    """The worktree that has main checked out, if any (git lets only one)."""
+def _worktree_blocks(text: str) -> list[tuple[Path, str | None]]:
+    """``(path, branch)`` per worktree. ``branch`` is None when that worktree is detached."""
+    blocks: list[tuple[Path, str | None]] = []
     path: Path | None = None
-    for line in git.out("worktree", "list", "--porcelain").splitlines():
+    branch: str | None = None
+    seen = False
+
+    def flush() -> None:
+        nonlocal path, branch, seen
+        if seen and path is not None:
+            blocks.append((path, branch))
+        path, branch, seen = None, None, False
+
+    for line in text.splitlines():
+        if line == "":
+            flush()
+            continue
         if line.startswith("worktree "):
+            if seen:
+                flush()
             path = Path(line[len("worktree ") :])
-        elif line == f"branch {LOCAL_REF}":
+            seen = True
+        elif line.startswith("branch "):
+            branch = line[len("branch ") :]
+    flush()
+    return blocks
+
+
+def _git_stdout(cwd: Path, *args: str) -> str | None:
+    """Stdout of git in ``cwd``, or None when that directory cannot be used.
+
+    Repository-location variables are removed for this one command. ``subprocess`` raises
+    ``FileNotFoundError`` when ``cwd`` does not exist, which is how a removed worktree stays listed
+    until ``git worktree prune``.
+    """
+    if not cwd.is_dir():
+        return None
+    env = os.environ.copy()
+    for key in LOCATION_ENV:
+        env.pop(key, None)
+    try:
+        proc = subprocess.run(["git", *args], cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.strip()
+
+
+def _admin_gitdir(git: Git, checkout: Path) -> Path | None:
+    """The per-worktree git dir recorded for ``checkout``, found without entering it.
+
+    ``<common>/worktrees/<id>/gitdir`` holds ``<checkout>/.git``. A rebase's ``head-name`` lives in that
+    directory after the worktree directory itself is gone.
+    """
+    common = _git_stdout(git.cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if not common:
+        return None
+    registry = Path(common) / "worktrees"
+    if not registry.is_dir():
+        return None
+    wanted = os.path.normpath(str(checkout / ".git"))
+    try:
+        children = list(registry.iterdir())
+    except OSError:
+        return None
+    for child in children:
+        try:
+            recorded = os.path.normpath((child / "gitdir").read_text(encoding="utf-8").strip())
+        except (OSError, UnicodeDecodeError):
+            continue
+        if recorded == wanted:
+            return child
+    return None
+
+
+def _checkout_gitdir(git: Git, checkout: Path) -> Path | None:
+    """The git dir that holds ``checkout``'s rebase state, or None when it cannot be found."""
+    text = _git_stdout(checkout, "rev-parse", "--absolute-git-dir")
+    if text:
+        return Path(text)
+    return _admin_gitdir(git, checkout)
+
+
+def _rebase_head_name(git: Git, checkout: Path) -> str | None:
+    """The branch a rebase in ``checkout`` is replaying, or None when no rebase is in progress.
+
+    Both backends record it in ``head-name`` (``refs/heads/main``). A rebase detaches HEAD, so the
+    worktree list no longer carries ``branch refs/heads/main``. The worktree directory may already
+    have been removed; the file is read from the per-worktree git dir either way.
+    """
+    gitdir = _checkout_gitdir(git, checkout)
+    if gitdir is None:
+        return None
+    for name in ("rebase-merge", "rebase-apply"):
+        try:
+            text = (gitdir / name / "head-name").read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        stripped = text.strip()
+        if stripped:
+            return stripped
+    return None
+
+
+def main_checkout(git: Git) -> Path | None:
+    """The worktree that has main checked out, if any (git lets only one).
+
+    A rebase of main detaches that worktree. Its ``head-name`` still names main, and that worktree is
+    the checkout: otherwise ``repair`` would report main checked out nowhere and move the ref with
+    ``update-ref`` while the rebase was still running. A removed worktree directory and an inherited
+    ``GIT_DIR`` do not change that.
+    """
+    blocks = _worktree_blocks(git.out("worktree", "list", "--porcelain"))
+    for path, branch in blocks:
+        if branch == LOCAL_REF:
+            return path
+    for path, branch in blocks:
+        if branch is None and _rebase_head_name(git, path) == LOCAL_REF:
             return path
     return None
 
@@ -310,8 +431,14 @@ def diverged_report(snap: Snapshot) -> list[str]:
     return lines
 
 
-def operations_in_progress(git: Git, checkout: Path) -> list[str]:
-    gitdir = Path(git.out("rev-parse", "--absolute-git-dir", cwd=checkout))
+def operations_in_progress(git: Git, checkout: Path) -> list[str] | None:
+    """Markers in ``checkout``'s git dir, or None when that git dir cannot be read.
+
+    None is not "nothing in progress": the caller must not move ``main`` without having looked.
+    """
+    gitdir = _checkout_gitdir(git, checkout)
+    if gitdir is None:
+        return None
     return [name for name in IN_PROGRESS if (gitdir / name).exists()]
 
 
@@ -338,9 +465,17 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
     checkout = snap.checkout
     if checkout is not None:
         busy = operations_in_progress(git, checkout)
+        if busy is None:
+            print(f"REFUSED: {checkout} is registered as a worktree but its git dir could not be read, so an in-progress rebase of main could not be ruled out. Nothing was changed.")
+            return 1
         if busy:
             print(f"REFUSED: {checkout} has an operation in progress ({', '.join(busy)}). Finish or abort it, then re-run. Nothing was changed.")
             return 1
+        if not checkout.is_dir():
+            # Still listed (`branch refs/heads/main`, often `prunable`) after the directory was removed.
+            # reset --keep cannot run there. Nothing is in progress, so move the ref the way an absent checkout does.
+            print(f"Note: {checkout} is registered but its directory is gone, so main's ref will be moved with update-ref. `git worktree prune` drops the registration.")
+            checkout = None
     backup = backup_branch(git, dt.datetime.now(dt.UTC)) if snap.ahead else None
     plan = []
     if backup:
