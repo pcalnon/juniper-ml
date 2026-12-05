@@ -1,0 +1,258 @@
+L1 PART 2 RESULT REVIEW -- LANE F2 (raw re-fetch from identifiers alone; claim fidelity; verify-script mutation test)
+Pre-registration v1.0 sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba (checked by the copied verify
+script). Lane directory: tmp/reeval-l1-review-p2/lane-F2/. UTC 2026-12-04. Read-only on the repository; nothing written
+outside this lane; no /tmp; generic User-Agent lit-review/1.0; >= 3.2 s per host (6.5 s arXiv).
+
+SCOPE AND RE-DERIVATION (details: refetch_summary.tsv, work/check_results.json, work/ids_results.json, LOG.md)
+- Mandatory set, 41 sources: all 17 part-A (Q6) sources (q6_values_check.json); the 15 sources whose effects part 2
+  added (babiak2026, dehkordi2026, fieberg2022, fsc2011, gpz2025, kp2013, lehmann1990, llt2026, mandal2026, wg2008,
+  kilic2026, pollok2025, zhang2023, mw2019, rahimikia2025); 9 sources whose new claims report a result number (film2022,
+  jkx2023, cfc2022, chenzimm2020, ahm2019, fallahgoul2025, fjellstrom2022, buczynski2021, lmulang2021). Rule: a numeric
+  claim reports a result value (R2, IC, hit rate, Sharpe, loss, cost, fee, test statistic, accuracy, a count of results);
+  claims whose only numbers are setting values (sample sizes, dates) went to the random pool.
+- Random third of the 23 other new sources: seed 20261204, random.Random(seed).sample(sorted(pool), 8)
+  (work/random_draw.json): abdl2003, chronos2024, coudenhove2026, elsayed2021, finmamba2026, hippolegs_num2026, mm2022rf,
+  s4d2022.
+- Routes, from identifiers only (never the line's stored URL or bytes): arXiv ids with the stated version (20); NBER
+  report numbers -> NBER PDF path (9); Springer/Nature DOIs -> publisher PDF path (3); FEDS and St. Louis Fed DOIs ->
+  doi.org landing -> its PDF link, or OpenAlex's oa_url (4; FRASER timed out three times for nrtz2014); OpenAlex
+  locations (rrz2016, patton2011, we2023, mw2019); EconStor handle (becker2018); NBER conference number (dkr2025).
+  Where the DOI was closed or blocked and OpenAlex listed only SSRN or dead CiteSeerX copies (hagstromer2021,
+  davolio2002, fim2012, kp2013, bek2011 appendix, ahm2019, jkx2023), a title web search found the copy; for those the
+  route is independent of the line's record but often lands on the same host (stated per source in refetch_summary.tsv).
+  Extra versions fetched for comparison: davolio2002 NBER w8494, kp2013 EPFL copy, mw2019 LSE DP760, fim2012 AQR page.
+- Results: 49 sources re-fetched; raw bytes equal to the line's for 47 (becker2018: EconStor copy with a cover page;
+  we2023: EconStor's per-download stamp, extraction identical). Identifiers: all 63 DOI and arXiv identifiers resolve
+  live (Crossref, arXiv API) to the cataloged title, first author and year on the stated basis; the two URL-only
+  sources (becker2018, dkr2025) match on their first pages (title, authors, date). Excerpts: 359 of 359 occur in this
+  lane's own pdftotext extractions under its own normalizer (strict NFKC + whitespace for all but four, which need the
+  dash/quote/line-break-hyphen step); 341 on the stated page, becker2018's 18 one page later because of EconStor's cover.
+- Numbers and settings checked against the tables themselves (layout extraction): every Q6 number; the effects of
+  becker2018, mandal2026, we2023, mw2019, fsc2011, kp2013, lehmann1990, wg2008 (all 15 R2_OS recomputed, median -0.435%
+  confirmed), nrtz2014 (31 values, median 0.11% confirmed), rrz2016, babiak2026, dehkordi2026, llt2026, pollok2025,
+  zhang2023, kilic2026; the numeric claims of the 9 numeric-claim sources. All match except where a finding says.
+- Mutation test of the repaired verify script: see F2-8. The FAIL counter now counts every planted failure.
+- Not done here (lane F1's lens): coverage, selection and the stopping rule; the determinability counts' logic (I
+  verified only the numbers that feed them: becker2018, mandal2026, we2023, mw2019 values and test statistics).
+- No PES value or E5 verdict computed by part 2 was found in the material reviewed (q6 check and its sources included).
+
+FINDINGS
+
+ID: F2-1
+SEVERITY: MAJOR
+LOCATION: catalog rrz2016 claim rrz-c5 (text); util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py (market_sharpe: rrz2016
+  setting/statistic, range, reading) and its outputs q6_values_check.md/.json; note Part 7 item 8 (the market-Sharpe bullet,
+  lines 723-726) and Part 9 item 1.
+DEFECT: The excerpt "The buy-and-hold portfolio produces Sharpe ratios between 0.39 and 0.46 at each horizon." is about
+  the 2007:01-2014:12 subperiod, not 1990-2014. Part A reports "0.39 to 0.46 over 1990-2014" and reads "0.50 matches only
+  the 1987-2016 S&P 500 and is about 0.1 above ... the 1990-2014 range". Over 1990-2014 Table 7's buy-and-hold row is
+  0.50, 0.48, 0.52, 0.45 (h = 1, 3, 6, 12), so 0.50 lies INSIDE both modern 25- to 30-year windows (1987-2016: 0.51;
+  1990-2014: 0.45-0.52). HIGH holds only against the century-long samples (0.374 for 1871-2003; 0.42 for 1926-2015).
+EVIDENCE: raw/rrz2016/source.pdf sha256 d9314e87b2580a3897ca0b481841c6200580518e8941345a2f8aa181f3c548a4 (equal to the
+  line's). Table 7 (layout): "Buy and hold 0.50 0.48 0.52 0.45 | 0.53 0.50 0.59 0.48 | 0.46 0.43 0.42 0.39" under the
+  column groups 1990:01-2014:12, 1990:01-2006:12, 2007:01-2014:12. The sentence sits in the paragraph that opens "For
+  the latter period, the prevailing mean generates Sharpe ratios between 0.19 and 0.40" (p. 14), the latter period being
+  2007:01-2014:12. Verifiable excerpts (this lane's find, p. 14): that sentence; and the h = 1, 1990-2014 column in reading
+  order "0.39 0.11 0.12 0.36 0.31 0.28 0.33 0.20 0.45 0.38 0.33 0.41 −0.02 0.46 0.36 0.66 0.50" (prevailing mean, DP to
+  INFL, SII, buy and hold).
+FIX: fixes.json F2-1a, F2-1b, F2-1c, F2-1e (script), F2-1d (note). Catalog (cat/ entry of rrz2016, then rebuild):
+  rrz-c5 text -> "2007-2014 (the subperiod with the Global Financial Crisis): the buy-and-hold S&P 500 portfolio's
+  annualized Sharpe ratios are 0.39 to 0.46 across the four rebalancing horizons."; add rrz-c5b (excerpt "For the latter
+  period, the prevailing mean generates Sharpe ratios between 0.19 and 0.40, and the predictors from the literature often
+  produce Sharpe ratios in this range.", page 14, locator "Section 4, discussion of Table 7 (the 2007:01-2014:12
+  columns)", rq Q6) and rrz-c5c (excerpt "0.39 0.11 0.12 0.36 0.31 0.28 0.33 0.20 0.45 0.38 0.33 0.41 −0.02 0.46 0.36
+  0.66 0.50", page 14, locator "Table 7, column h = 1, 1990:01-2014:12: prevailing mean, DP to INFL, SII, buy and hold
+  (0.50); the row reads 0.50, 0.48, 0.52, 0.45 on the page layout", rq Q6). Re-run q6check, verify, build; send the
+  corrected market-Sharpe reading to the Overtoad, not the current one.
+
+ID: F2-2
+SEVERITY: MAJOR
+LOCATION: q6check short_borrow_fee (dd2014 statistic, verdict, range, reading) and outputs; note Part 7 item 8 (borrow
+  fee bullet, lines 719-722) and Part 9 item 1.
+DEFECT: Verdict SUPPORTED does not follow from the sources. "Below 31 bp in each of the eight cheapest deciles" is decile
+  8's value; the same Table 2 gives deciles 1-8 averages of 3, 9, 11, 12, 13, 15, 19 and 31 bp (decile 1 holds the
+  largest stocks, mean capitalization 15.33 billion dollars), so the typical realized general-collateral fee in 2004-2012
+  is about 0.1% to 0.2%, beside D'Avolio's 0.17% value-weighted (2000-2001). Only Markit's indicative fee, which DKR
+  describe as rounded into buckets "such as 37.5 bps and 25 bps" until 2018 (with the mode at times 50 bp in 2016),
+  reaches 0.25% to 0.375%; DKR do not call those buckets the typical general-collateral fee. Against realized loan fees
+  the proposed "typical 0.25% to 0.5%" is HIGH, and a 63-session short costs about 1 to 4 bp, not 4 to 9 bp.
+EVIDENCE: raw/dd2014/source.pdf sha256 3429596a8844fa0f889835ee379c92fcde6bfd9cd65d6e5a05d29cfa7702c4f6 (equal). Table 2
+  Panel A (layout), Short Fee (bps): "1 (Cheap) 336 3 ... 2 336 9 ... 3 336 11 ... 4 336 12 ... 5 336 13 ... 6 336 15 ...
+  7 336 19 ... 8 336 31 ... 9 336 75 ... 10 (Expensive) 336 568", mktcap ($ bil) 15.33 in decile 1. Reading-order
+  excerpt that verifies on page 45: "3 9 11 12 13 15 19 31 75 568". raw/dkr2025 sha256 ab7c210f... (equal): the bucket
+  sentence follows "the mode of the fee distribution sometimes increases to 50 bps" (p. 55).
+FIX: fixes.json F2-2a to F2-2e (script), F2-2d (note). Catalog: add dd2014 claim q6-dd-c4 (excerpt "3 9 11 12 13 15 19 31
+  75 568", page 45, locator "Table 2, Panel A, column Short Fee (bps), deciles 1 (cheap) to 10 (expensive)", text
+  "Average annual shorting fee by fee decile, January 2004 to October 2012: 3, 9, 11, 12, 13, 15, 19, 31, 75 and 568 bp;
+  decile 1, the cheapest, holds the largest stocks on average.", rq Q6). The Overtoad should receive "HIGH against
+  realized fees" for this reviewer estimate (it sets no part of c, so nothing binding moves).
+
+ID: F2-3
+SEVERITY: MAJOR
+LOCATION: catalog bek2011 claim q6-bek-c9 (text); q6check delta_3 (verdict, range, reading, bek2011 claims list) and
+  outputs; note Part 7 item 8 (delta_3 bullet, lines 733-741) and Part 9 item 1.
+DEFECT: (i) q6-bek-c9's text "under the squared-return proxy the models do not significantly outperform one another"
+  misreads the source: the sentence ("Squared returns favor TARCH while realized volatility selects EGARCH. The
+  discrepancy should not be overstated, however, as the methods do not significantly outperform each other.") compares
+  TARCH with EGARCH, under either proxy. The same appendix tests each model against GARCH(1,1): Table 6 marks TGARCH,
+  EGARCH, APARCH and NGARCH significantly better than GARCH(1,1) at 1% at one day under BOTH proxies, and the text says
+  "Asymmetric specifications provide lower out-of-sample losses, especially over one day and one week." So the 2.7% to
+  3.2% QLIKE gaps on squared returns were told apart over 2001-2008. (ii) The HIGH verdict contradicts the check's own
+  scale and range: HIGH means above what the sources report for the setting, yet the range gives 3% to 4% between close
+  competitors on daily squared returns, and 2% lies below that. The "7% to 10% on realized variance" is L1's inference
+  from one index, one period and three of the five rows (with APARCH and NGARCH the compression is 20% to 35%, so about
+  6% to 10%), not a figure a source reports. (iii) The Overtoad's ruling (d) (delta_3 stated on the ratio after the
+  proxy's measured noise floor is removed) answers the compression that HIGH rests on; on noise-removed or
+  realized-variance ratios the sources give 0% to 3% between close HAR variants (Brini) and 11% to 15% between symmetric
+  and asymmetric GARCH (BEK), so 2% is SUPPORTED at the strict end. (iv) zhang2023, cataloged in part 2, is the setting
+  closest to U3 (93 large S&P 500 stocks, July 2015 to June 2021, one-day QLIKE on realized variance: HAR-D 0.190 per
+  stock and pooled, 0.180 with market features, a 5% gap) and was not used (see F2-10).
+EVIDENCE: raw/bek2011/source.pdf sha256 20c765e9160242828bcec89d42d5cef0f2433e8e1dea333ff6df454359807eb5 (equal).
+  Table 6 (layout, p. 16): "QLL r2 GARCH 1.462 ... TGARCH 1.415 (***) ... EGARCH 1.420 (***) ... APARCH 1.417 (***) ...
+  NGARCH 1.422 (***) ... HIS 1.518; QLL rv GARCH 0.273 ... TGARCH 0.243 (***) EGARCH 0.234 (***) APARCH 0.249 (***)
+  NGARCH 0.244 (***) HIS 0.314". Caption (p. 16): "Asterisks beneath GARCH models losses denote the significance of a
+  Diebold-Mariano test under the null of equal or inferior predictive ability with respect to the GARCH model". In reading
+  order the stars are grouped after the table, so their placement is read from pdftotext -layout (as the line did for
+  babiak2026). Compression shares: TGARCH 29.2%, EGARCH 20.1%, APARCH 35.0%, NGARCH 25.8%, HIS 25.5%.
+FIX: fixes.json F2-3a, F2-3b, F2-3f (script), F2-3c, F2-3d, F2-3e (note). Catalog (cat/ entry of bek2011): q6-bek-c9 text ->
+  "TARCH (best under squared returns) and EGARCH (best under realized variance) do not significantly outperform each
+  other; both proxies rank the asymmetric models above GARCH(1,1)."; add q6-bek-c10 (excerpt "Asymmetric specifications
+  provide lower out-of-sample losses, especially over one day and one week.", page 6, locator "Section 4 (model
+  comparison)") and q6-bek-c11 (excerpt "Asterisks beneath GARCH models losses denote the significance of a
+  Diebold-Mariano test under the null of equal or inferior predictive ability with respect to the GARCH model", page 16,
+  locator "Table 6 caption; the stars beneath TGARCH, EGARCH, APARCH and NGARCH at 1d are *** under QLL r2 and QLL rv,
+  read from the page layout").
+
+ID: F2-4
+SEVERITY: MAJOR
+LOCATION: q6check value c (verdict, reading; hagstromer2021 statistic) and outputs; note Part 7 item 8 (c bullet, lines
+  712-718) and Part 9 item 1.
+DEFECT: PR-1.3 defines c as "half-spread, commission and impact at small size" for a human-supervised trader. The
+  sources give spread-only round trips at small size (2.7-3.2 bp S&P 500, one week of 2015; about 3 bp DJIA stocks to
+  2017; NYSE mode 5 bp in 2014) and institutional round trips with commissions and large-size impact (17-22 bp,
+  1998-2011). No source prices commission at small size, as the check itself says, so the sources bracket c without
+  placing it; HIGH follows only for the spread component (10 bp is HIGH for the total only if a small trade's commission
+  is below about 5-7 bp a round trip). By the check's scale ("UNSOURCEABLE: no raw-fetched source reports the setting")
+  the total is UNSOURCEABLE. Also: Hagstromer's 3.22/2.73 bp are dollar-weighted across stocks as well as within each
+  stock, and exclude the first and last five minutes of the day and block trades; "averaged over stocks" misdescribes the
+  weighting (stock-level midpoint percentiles: median 3.02, 95th 7.78 bp).
+EVIDENCE: raw/hagstromer2021/source.pdf sha256 a9e6a6b1... (equal; HEC copy, v. September 25, 2019). Table 1 note:
+  "The mean reported for all the measures above is also dollar-weighted across stocks"; Section 3.2: "the mean across
+  stocks is in turn dollar volume-weighted across stocks"; Table 1 note on excluded trades. FIM Table II Panel A (layout)
+  confirms 10.04/8.28/17.79 (NYSE-AMEX IS) and 11.21 (large-cap MI, all regions). The q6 reading: "No source here covers
+  2018 to 2024 or names commissions at small size".
+FIX: fixes.json F2-4a, F2-4b, F2-4c (script), F2-4d, F2-3e (note).
+
+ID: F2-5
+SEVERITY: MINOR
+LOCATION: q6check market_sharpe, we2023 setting/statistic; note Part 7 item 8 ("0.40 over 2002-2021, the window nearest
+  the study's").
+DEFECT: we2023's "Sharpe p.a." is return p.a. over volatility p.a. with no risk-free rate subtracted, so its 0.40 for the
+  S&P 500 is not the excess-return Sharpe ratio 0.50 stands for (the index return 6.60% in Table 4 against 6.4% in the
+  text also suggests a price return).
+EVIDENCE: raw/we2023 (EconStor; extraction identical to the line's). Table 4 Panel A (layout): "Market (S&P500) 6.60%
+  16.70% 0.40"; 6.60/16.70 = 0.395; likewise 1/N 11.1/19.3 = 0.575 (0.57), Ridge 19.4/25.1 = 0.773 (0.77).
+FIX: fixes.json F2-5a (script) and the we2023 sentence in F2-1d (note).
+
+ID: F2-6
+SEVERITY: MINOR
+LOCATION: q6check delta_3, patton2011 setting.
+DEFECT: The Table 4 comparison runs January 1994 to December 2003 (the first 272 observations start RiskMetrics); the
+  setting says January 1993 to December 2003.
+EVIDENCE: raw/patton2011 sha256 d5c29cd7... (equal). Table 4 note: "for IBM over the period January 1994 to December
+  2003"; b = -2 (QLIKE) row: 1.94, 2.21*, 2.73*, 2.41* (column assignment confirmed).
+FIX: fixes.json F2-6a.
+
+ID: F2-7
+SEVERITY: MINOR
+LOCATION: q6check delta_3, brini2026 setting/statistic.
+DEFECT: Table 6's figures are "the mean across assets of the per-asset QLIKE ratio", not the ratio of pooled mean losses
+  that U3's threshold uses; "this HAR" in q6-brini-c3 is the regression HAR of footnote 10; the setting omits the period
+  and that the 40 equities are US large caps surviving 2015-2026 (the out-of-sample window is 1,764 days at h 1).
+EVIDENCE: raw/brini2026 sha256 b4361180... (equal). Table 6 caption (p. 17); Section 4: "For the equity sample (2,786
+  days), a 1,000-day window leaves 1,786 daily forecasts per model ... 1,764 forecasts per asset at h = 1"; QLIKE is
+  Patton's normalized form (eq. 9).
+FIX: fixes.json F2-7a.
+
+ID: F2-8
+SEVERITY: MINOR
+LOCATION: util/ad-hoc/2026-12-03_lmu_reeval_l1_verify_citations.py (check_identifier, check_entries).
+DEFECT: The repaired FAIL counter works, but three gaps remain. (a) URL-type identifiers pass the I check unresolved
+  ("not an arXiv id or DOI ... no registry to resolve" is printed as PASS), although becker2018's URL identifier carries
+  title, first_author and year fields that are never compared; becker2018 and dkr2025 have no DOI or arXiv id at all. (b)
+  The citation string's year is never compared with the identifiers. (c) The check subcommand copies raw_sha256 from
+  meta.json, so it cannot see a catalog/meta mismatch (run can).
+EVIDENCE: mutation test on COPIES (mut/verify_copy.py and mut/2026-12-03_lmu_reeval_l1_common.py repointed at this lane;
+  copies of three catalog entries; results mut/results.txt and mut/results.json). Controls (davolio2002, brini2026,
+  becker2018): 0 FAIL. Wrong excerpt: 1 E FAIL in each of the three. Wrong year: 1 I FAIL (DOI davolio2002, arXiv
+  brini2026). Wrong first author: 1 I FAIL (both). Wrong page: 1 E FAIL (all three). Wrong raw_sha256 through run: 1 R
+  FAIL. Not caught (0 FAIL): wrong year and wrong first author planted in becker2018's URL identifier; a wrong citation
+  year in all three entries. Copies' sha256 before patching equal the worktree's (common 9bb0740e..., verify
+  32b4f643...).
+FIX: in check_identifier, report a URL-only identifier as "I SKIP" and count skips in the header; for a source with no
+  DOI or arXiv id, require a recorded first-page check (title, first author, date) in the entry. This lane's re-fetch
+  supplies it for the two part-2 cases: becker2018 (EconStor handle 10419/200636: "Directional predictability of daily
+  stock returns", Becker and Leschinski, "This version: January 12, 2018") and dkr2025 (NBER conference f228879:
+  "Inefficiencies in the Securities Lending Market", Daniel, Klos and Rottke, October 28, 2025). Optionally compare the
+  citation's year with the identifier years (online and print years both allowed).
+
+ID: F2-9
+SEVERITY: MINOR
+LOCATION: q6check sharpe_increment reading; note Part 7 item 8 (0.10 rise bullet).
+DEFECT: The reading does not state that all four sources concern monthly timing of the market index (not single stocks
+  at 1 to 63 sessions) and that none states a minimum rise an investor acts on: Campbell and Thompson's "economically
+  meaningful" and Neely et al.'s "economically significant" describe reported R2 values. The verdict reads them as the
+  smallest rises named, which is defensible but should be said. (Numbers verified: CT 0.108 and 0.374, the 0.25% e/p
+  example and "about 1% per year" at risk aversion 3; NRTZ "statistic near 0.5% is economically significant"; MM Table 2
+  "Original Sharpe 0.42" and the 25% rise; GKX 0.51 to 0.71 by the Campbell-Thompson formula and 0.77, "The economic
+  gains from machine learning forecasts are large".)
+FIX: fixes.json F2-9a (script).
+
+ID: F2-10
+SEVERITY: MINOR
+LOCATION: q6check delta_3 sources.
+DEFECT: zhang2023 (cataloged in part 2, RQ5) is the volatility source closest to U3's setting and part A does not use it.
+EVIDENCE: raw/zhang2023 sha256 458f3a67... (equal). Table 3 Panel A, 1-day QLIKE: HAR-D Single 0.190, Universal 0.190,
+  Augmented 0.180; OLS Augmented 0.178. Verifiable excerpts (this lane's find): "HAR-D Single Universal Augmented 1.013
+  1.021 0.995" (p. 21); "0.270 0.270 0.262 0.190 0.191 0.186 0.269 0.269 0.257 0.190 0.190 0.180" (p. 21); "The average
+  reduction in QLIKE of Augmented compared to Single is 0.031, -0.005, 0.004, 0.010 over 10-min, 30-min, 65-min, and
+  1-day, respectively." (p. 20).
+FIX: fixes.json F2-10a (script). Catalog (cat/ entry of zhang2023): add q6-zhang-c1 (the "average reduction" excerpt,
+  page 20, locator "Section 6.2", text "HAR-D's QLIKE falls by 0.010 at one day when trained with market features
+  (Augmented against Single).") and q6-zhang-c2 (the 12-number excerpt, page 21, locator "Table 3, Panel A, HAR-D rows
+  Single, Universal, Augmented: 65-min MSE and QLIKE, then 1-day MSE and QLIKE, column-major", text "One-day QLIKE:
+  HAR-D 0.190 (Single), 0.190 (Universal), 0.180 (Augmented)."), both rq Q6, before re-running q6check.
+
+ID: F2-11
+SEVERITY: NIT
+LOCATION: catalog kilic2026 fetched_version.
+DEFECT: The fetched r1 PDF is titled "Linear and nonlinear econometric models against machine learning models: realized
+  volatility prediction", while the DOI's registered title (cataloged) is "Linear and Nonlinear Econometric Models versus
+  Machine-Learning Models: Evidence from Realized-Volatility Forecasting". The DOI resolves exactly; the document's own
+  title differs.
+EVIDENCE: raw/kilic2026 (federalreserve.gov 2025061r1pap.pdf; raw equal to the line's), first page.
+FIX: add to fetched_version: "the PDF's own title differs from the DOI's registered title: ...".
+
+ID: F2-12
+SEVERITY: NIT
+LOCATION: q6check value c range ("NYSE-AMEX and large caps").
+DEFECT: FIM's large-cap market impact (11.21 bp) is across all 19 markets (Table II sorts size by the portfolio's
+  benchmark, not by country); only the NYSE-AMEX column is US.
+EVIDENCE: raw/fim2012 sha256 3435c54c... (equal). Table II note and Panel A columns "U.S. Nyse-Amex | U.S. Nasdaq |
+  INT | Large Cap | Small Cap ...".
+FIX: fixes.json F2-12a.
+
+CONFIRMED WITHOUT DEFECT (selection): bl-logit-hr-d (51.99 vs 50.86, DM 2.14**, one-sided) and the six-classifier median
+50.97; mandal2026 Table 2 pooled MSEs and the five R2 (AR(1) 0.003606 median); we2023 Table 2 (nine models 50.43% to
+50.81%, median 50.61%, all ***); mw2019 Table IX Panel A (RX_i,t 1.40 and 4.97; S&P500_t 0.09 and 0.79); fsc2011 (16
+values, median 1.23%); kp2013 Table I (0.44, 0.60, 0.76); lehmann1990 Table 1 row One (0.0179, t 41.07, 1,276 weeks);
+wg2008 Table 1 Panel A (sign convention of DeltaRMSE confirmed; all 15 R2_OS recomputed); nrtz2014 (PC-ALL 1.79%, median
+of 31 0.11%); rrz2016 Table 5 (1.94%, 6.54%); babiak2026 Table 1 Panel A (LSTM 1.6%, pairing confirmed on the layout);
+dehkordi2026 Table 3 (0.010, t 0.82); llt2026 (34 bp a day, Sharpe 2.97 and 1.66 before costs); pollok2025 Table 2;
+zhang2023 Table 3; kilic2026 Table 10 Panel D (2.5 / 0.0 / 62.5); FIM Table II; DD Table 2 aside (F2-2); BEK aside (F2-3).
+
+ORDER OF OPERATIONS FOR THE FIXES: add the new claims (rrz-c5b, rrz-c5c, q6-dd-c4, q6-bek-c10, q6-bek-c11, q6-zhang-c1,
+q6-zhang-c2) and the two changed claim texts (rrz-c5, q6-bek-c9) to the cat/ entries; apply fixes.json; re-run q6check
+(--require-verified), the whole-catalog verify, the build; regenerate SHA256SUMS and outputs_manifest.json; log the
+corrected part-A verdicts for the Overtoad as the ruling of 2026-12-04T01:35:00Z requires ("anything it contradicts goes
+back to the Overtoad as a logged amendment").
