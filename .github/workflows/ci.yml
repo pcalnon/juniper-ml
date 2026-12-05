@@ -1738,6 +1738,10 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_hook_directory.py: a directory occupying a hook name is foreign.
+          # status says so, and guard --apply refuses before writing either hook. The guard suite
+          # plants only regular files. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_hook_directory.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
