@@ -169,7 +169,7 @@ DEFECT: The freeze holds, but its evidence lives only in gitignored tmp/: ruling
   worktree, which `git worktree remove` would delete.
 EVIDENCE:
   - sha256(note_at_rulings_freeze.md) = fbb942fa..., equal to rulings_frozen.sha256 (written 17:46:40Z).
-  - That copy's Parts 1-4 and 5.1 equal the current note except the labelled post-freeze bullets and the 5.2 heading.
+  - That copy's Parts 1-4 and 5.1 equal the current note except the labeled post-freeze bullets and the 5.2 heading.
   - pre_fix/rulings_and_corrections.json has sha256 c4de937c... and was written 17:42:54Z, matching the freeze record.
     The committed one equals it except in its provenance block.
   - rows/ was born 17:48:57Z; the first recompute activated 17:48:55Z and wrote 17:50:04Z.
@@ -212,7 +212,7 @@ DEFECT: D-2's root cause is not stated. CIK 1652044 is the holding company that 
   2015, so Google Inc.'s 2015 share counts are not in the archived series. That is the fix juniper-data needs
   (follow the predecessor registrant).
 EVIDENCE: the archive holds one SEC file per ticker (20); the GOOGL series starts 2016-02-11 (the note's Part 3.1);
-  the reorganisation date is public record.
+  the reorganization date is public record.
 FIX: fixes.json LDR-A-14.
 
 ID: LDR-A-15

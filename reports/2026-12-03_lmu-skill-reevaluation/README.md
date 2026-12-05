@@ -76,7 +76,7 @@ reviewer's exact-eigenvalue, DEFECT-count and d 32 re-derivations.
 
 The evidence of
 [`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`](../../notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md):
-the protocol (written before the first search), the search log and PRISMA counts, the catalogue (every source fetched
+the protocol (written before the first search), the search log and PRISMA counts, the catalog (every source fetched
 raw, its sha256, excerpts of at most 50 words, the screen grades and the mapped effects), the effects tables, the
 identity check and the verify report. Raw source texts stay outside git. Part 1 computes no plausible effect size and no
 E5 verdict; the note's Part 9 lists what part 2 must do first. Its result review (two lanes) is in `validation/l1-review/`.

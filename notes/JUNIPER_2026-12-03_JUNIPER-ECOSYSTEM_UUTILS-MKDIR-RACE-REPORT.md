@@ -194,7 +194,7 @@ Review lane V2 measured higher rates at 05:15Z: 43 and 39 of 50.
   - The nearest is #15329 (open): "cp --remove-destination opens a file that appears after the removal".
   - Its fix, PR #15330 ("cp: create removed destinations exclusively"), sets `create_exclusive = initial_dest_metadata.is_none() || dest_removed`. A destination that was absent at the check is then created with `O_EXCL`, which would also close the no-clobber race.
   - #15330 is open (since 2026-10-14, last updated 2026-11-20, `mergeable_state` dirty: it needs a rebase). Its description and tests cover `--remove-destination` only.
-- **Upstream asks contributors not to link GNU source code**, for licensing reasons (a contributor on #7791). The drafts in Appendices B and C describe GNU's observable behaviour only.
+- **Upstream asks contributors not to link GNU source code**, for licensing reasons (a contributor on #7791). The drafts in Appendices B and C describe GNU's observable behavior only.
 
 **Exposure**:
 - **Ubuntu 26.04**: `coreutils-from` 0.0.0~ubuntu25 links `/usr/bin/cp` to `gnucp` and `/usr/bin/mv` to `gnumv`, so `PATH` `cp` and `mv` are not affected. Only a direct call to `/usr/lib/cargo/bin/coreutils/{cp,mv}` is.
@@ -207,7 +207,7 @@ Review lane V2 measured higher rates at 05:15Z: 43 and 39 of 50.
   - In run `20261202T013550Z` of the C1 confirmation suite (parallel x4), all 12 cells were handed data port 8110. The first four were launched in the same second, 01:35:50Z. Pairs also shared recurrence ports 8260 and 8261.
   - 10 of 12 cells failed (`degraded`, `failed`, `torn_down_early`).
   - Evidence: each run's `ports.json` in `reports/2026-12-01_lmu-equities-skill-study/service/suites/lmu-equities-c1-confirmation-2015-2022-20261202T013550Z/cells.tar.gz`.
-  - The `mkdir` race is how concurrent launches were all granted one port lock. The first cell of each group to finish then tore down services its neighbours were using.
+  - The `mkdir` race is how concurrent launches were all granted one port lock. The first cell of each group to finish then tore down services its neighbors were using.
 - **Fix**: juniper-ml#2764, merged 2026-12-03T14:12:03Z as `ae931cfe`.
   - `create_lockdir` (`util/experiment_stack.bash`) publishes each port lock whole. A private staging directory receives the `owner` file (the run id), then one `renameat2(RENAME_NOREPLACE)` moves it into place, failing with `EEXIST` if anything is there. No coreutils binary is involved.
   - Its tests put a deliberately non-exclusive `mkdir` first on `PATH`.
