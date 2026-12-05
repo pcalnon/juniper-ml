@@ -1,6 +1,6 @@
 # Developer Cheatsheet — juniper-ml
 
-**Version**: 1.0.82
+**Version**: 1.0.83
 **Date**: 2026-12-05
 **Project**: juniper-ml
 
@@ -887,6 +887,8 @@ Tip: a `/ws/control` or `/ws/workers` text frame of exactly **65536** characters
 `/ws/training` does not measure text length. A binary frame of exactly 100 MiB passes the per-frame check (a result's attachments must total at most 100 MiB); stock uvicorn closes the connection with 1009 at `ws_max_size` (16 MiB) first. See [REFERENCE — a frame of 65536 characters](REFERENCE.md#a-websocket-text-frame-that-fills-65536-characters-is-delivered).
 
 Tip: a worker task assigned for exactly `task_reassignment_timeout` (default **120s**) stays assigned. Any larger age requeues on the next health sweep (default every **10s**, and only after `start_monitor()`). The worker stays registered and is not canceled; its next idle heartbeat can receive the same task. A log line of `120.0s` is already over. See [REFERENCE — reassignment timeout](REFERENCE.md#a-task-assigned-for-exactly-the-reassignment-timeout-stays-assigned).
+
+Tip: a queue id with no pending task is dropped. `get_next_assignment` returns `None` for that call and does not assign the task behind it; the next idle dispatch does. Putting the unknown id back, as a busy refusal puts a real task back, stalls the queue. A busy refusal logs at DEBUG; this return does not. See [REFERENCE — a queue id with no task](REFERENCE.md#a-queue-id-with-no-task-is-dropped).
 
 Tip: REST client `base_url` on GitHub-main data/cascor/recurrence clients is normalized (case-insensitive scheme, `hostname` required, trailing `/v1` stripped). `HTTPS://host` on an older wheel silently becomes `http://HTTPS://host`. Cascor WS streams stay rstrip-only. Host cascor is `:8201`, constructor default is `:8200`. See [REFERENCE — HTTP Client Base-URL](REFERENCE.md#http-client-base-url-contract).
 
