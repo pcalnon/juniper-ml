@@ -10,11 +10,14 @@
   },
   "mapping_check": "closed form against bisection, tolerance 1e-12",
   "outputs_sha256": {
-    "catalogue.json": "7a2aeb0becd20c7d247310893ee03677c13f25f3fc64897fd9fe7699c8532e3b",
-    "effects_tables.md": "84a2bef20761d303a0b0d128d93a79d8bd9e246e909b354defeea68667fc1c13",
+    "catalogue.json": "ee9012f319d7884ed8cbe88763ecf8ce2f9741cf2bda8071cea77bbb7b3354f1",
+    "determinability.json": "75dd5c61760a0517f469eb18b57c40a00d71a4a7a66a2409ac358afa69d4b515",
+    "effects_tables.md": "151ce4c059f0e0e2f428d01e29104c71199d93d2a19b885ea1cc91d9d2f4248a",
     "identity_check.json": "f521b9860437220a4233440b4b41cfff2c44ee35a64a7472bd6390a242e4cc30",
-    "prisma.json": "1218c6d7c07082fd8645ee2c2a2d5d18710dca4cc78dfffc0c5dc7396e503714",
-    "search_log.jsonl": "abd06c10a53c4df14de7aa89715fa0ac6e968bf0720d26287e16cd95d10408a7"
+    "prisma.json": "1a3061e3a79164cf6d34f4d20afdc110249eee446dcccab0eb52547eb9687aaa",
+    "q6_values_check.json": "3c93807fedc83c4d2ee2b03757d68980ca242186ca93996098c08933eaf08dc9",
+    "q6_values_check.md": "a1ec58b12b3340267dbceed9b4b349dd4d3868a2edd28c860668b581d703c443",
+    "search_log.jsonl": "05de97c8b970e7fb97d813135e1373a3921866ea4554b8349b80b72bfbb2900e"
   },
   "prereg": {
     "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
@@ -22,5 +25,5 @@
     "version": "v1.0"
   },
   "seeds": "identity_check.json's Monte Carlo: numpy default_rng(20261203), n 4,000,000 per row; nothing else is random",
-  "utc": "2026-12-03T19:06:35Z"
+  "utc": "2026-12-05T07:41:36Z"
 }

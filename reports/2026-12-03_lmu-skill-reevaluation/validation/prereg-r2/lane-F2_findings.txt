@@ -57,7 +57,7 @@ a change V2 lacks. "note" = a smaller F2 finding touches the fix without making 
 | PS-7 | MAJOR | APPLIED | CORRECT | |
 | PS-8 | MAJOR | APPLIED | CORRECT | note: E4's two-lag protocol is unlisted (F2-3) |
 | PS-9 | MAJOR | APPLIED | CORRECT | 0.73 (= 2/e) and 0.13-0.46 re-derived; note: calibration block still free (F2-10) |
-| PS-10 | MAJOR | APPLIED | CORRECT | Bartlett 0.6825 (h 21), 0.6720 (h 63) re-derived; note: 1,080 unlabelled (F2-12) |
+| PS-10 | MAJOR | APPLIED | CORRECT | Bartlett 0.6825 (h 21), 0.6720 (h 63) re-derived; note: 1,080 unlabeled (F2-12) |
 | PS-11 | MAJOR | APPLIED | CORRECT | |
 | PS-12 | MAJOR | APPLIED | CORRECT | |
 | PS-13 | MAJOR | APPLIED | CORRECT | |
@@ -443,7 +443,7 @@ PR-0.7's nine items are each accurate against the plan (re-read: T3.5 l.746, E4 
 l.58-59, E1 row, T3.5, T3.1 l.742, E5 row l.63). Missing, by comparing the plan's Parts 1.2, 5, 5A, 6, 10 and 11 with V2:
 U3's margin and floor (F2-1); the placebo contrast, the N8 narrowing and E5's margin/replication/equivalence (F2-2);
 E4's two-lag floor and lag 30, the embargo, E0's U3 share (F2-3); E3's decisive share rule (F2-6). No departure in
-Parts 5A or 6 was found beyond operationalisations (LD1's 1.2/5%/130 rule, LD2's stale rule, RQ9's screen on nulls,
+Parts 5A or 6 was found beyond operationalizations (LD1's 1.2/5%/130 rule, LD2's stale rule, RQ9's screen on nulls,
 which the plan's own E5 row implies). PR-0.6 matches PR-0.7 only once these are added and once its relation to
 PR-0.1(a)'s unnamed rules is stated (F2-16).
 
