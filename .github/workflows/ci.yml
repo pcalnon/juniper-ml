@@ -1749,6 +1749,11 @@ jobs:
           # is created. The listed path is not a directory, so treating that failure as empty would update-ref.
           # Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_unreadable_gitdir.py
+          # tests/test_local_main_level_gone_checkout.py: a level main returns before the gone-directory
+          # check, so a moved checkout of a level main is not a refusal. Moving that directory back onto
+          # the registered path (not git worktree repair) lets the next repair --apply reset --keep there.
+          # Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_level_gone_checkout.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
