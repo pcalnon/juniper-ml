@@ -41,7 +41,10 @@ would record the old index against ``origin/main``, deleting files upstream had 
 is still listed and has main checked out, with nothing in progress, has no directory to reset, so the ref is
 moved with ``update-ref``. A directory created again at that registered path, with no ``.git`` file, is refused:
 ``reset`` or ``merge`` there would walk up into the enclosing repository and move whatever branch is checked out
-there. ``GIT_DIR``, ``GIT_WORK_TREE`` and ``GIT_COMMON_DIR`` are ignored for every command, not only the lookup.
+there. An empty ``.git`` directory is not a repository, so git walks up the same way. A ``.git`` file or symlink
+that names the enclosing git dir keeps this path as the toplevel while ``HEAD`` is still the enclosing branch.
+Reset or merge runs only when ``HEAD`` there is ``refs/heads/main`` and the toplevel is that directory.
+``GIT_DIR``, ``GIT_WORK_TREE`` and ``GIT_COMMON_DIR`` are ignored for every command, not only the lookup.
 Left set, they name one git dir, so the same ``reset`` or ``merge`` would move that dir's branch instead of the
 checkout that has main.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
@@ -506,6 +509,23 @@ def diverged_report(snap: Snapshot) -> list[str]:
     return lines
 
 
+def _git_runs_in_this_main(checkout: Path) -> bool:
+    """True when git, started in ``checkout``, would move that directory's checkout of main.
+
+    ``(checkout / ".git").exists()`` is not enough. An empty ``.git`` directory is not a repository,
+    so discovery walks up to the enclosing checkout and ``HEAD`` is whatever branch is checked out
+    there. A ``.git`` file or symlink that names the enclosing git dir keeps this path as the toplevel
+    and still uses that enclosing ``HEAD``. ``reset`` or ``merge`` then moves the enclosing branch and
+    leaves ``main`` where it is.
+    """
+    if _git_stdout(checkout, "symbolic-ref", "--quiet", "HEAD") != LOCAL_REF:
+        return False
+    toplevel = _git_stdout(checkout, "rev-parse", "--path-format=absolute", "--show-toplevel")
+    if not toplevel:
+        return False
+    return os.path.realpath(toplevel) == os.path.realpath(checkout)
+
+
 def operations_in_progress(git: Git, checkout: Path) -> list[str] | None:
     """Markers in ``checkout``'s git dir, or None when that git dir cannot be read.
 
@@ -557,6 +577,11 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
             # reset --keep cannot run there. Nothing is in progress, so move the ref the way an absent checkout does.
             print(f"Note: {checkout} is registered but its directory is gone, so main's ref will be moved with update-ref. `git worktree prune` drops the registration.")
             checkout = None
+        elif not _git_runs_in_this_main(checkout):
+            # Exists, and not busy, but git would not move this directory's main. An empty ``.git`` walks up.
+            # A gitfile or symlink to the enclosing git dir keeps this path as the toplevel and uses that HEAD.
+            print(f"REFUSED: {checkout} is registered as having main checked out, but git commands there do not use that directory as a checkout of main, so a reset or merge would move the branch checked out in the enclosing repository. Nothing was changed.")
+            return 1
     # A linked worktree can be absent from the worktree list (its gitdir file is missing, empty, or
     # unreadable) while it is still rebasing main, or still has main checked out. The per-checkout check
     # above never sees it, and update-ref would move the branch underneath it.
