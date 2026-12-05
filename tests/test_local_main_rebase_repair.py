@@ -181,6 +181,78 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual((moved / "upstream.txt").read_text(), "upstream\n")
         self.assertTrue(self.backups())
 
+    def _diverge_with_main_linked_inside(self) -> tuple[str, str, Path, str]:
+        """Primary is on ``topic``. ``main`` is checked out under ``.claude/worktrees/``, inside that checkout.
+
+        Returns the local main sha, the upstream sha, the linked path, and the topic sha.
+        """
+        local = self.local_commit("upstream.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        self.write(self.work, "topic.txt", "topic\n")
+        self.commit_all(self.work, "topic only")
+        topic = self.sha(self.work, "HEAD")
+        linked = self.work / ".claude" / "worktrees" / "linked"
+        linked.parent.mkdir(parents=True)
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        return local, upstream, linked, topic
+
+    def test_an_in_repo_worktree_with_main_is_reset_in_that_worktree(self) -> None:
+        """The toplevel check must not refuse a linked checkout that really is the worktree."""
+        local, upstream, linked, topic = self._diverge_with_main_linked_inside()
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("reset --keep", proc.stdout)
+        self.assertNotIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertNotEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.sha(self.work, "topic"), topic, "the enclosing branch stays where it was")
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertEqual((self.work / "topic.txt").read_text(), "topic\n")
+        self.assertEqual((linked / "upstream.txt").read_text(), "upstream\n")
+        self.assertTrue(self.backups())
+
+    def test_a_recreated_in_repo_worktree_path_does_not_reset_the_enclosing_branch(self) -> None:
+        """``mv`` plus a new directory at the old path is not the worktree. ``reset --keep`` would move ``topic``."""
+        local, _upstream, linked, topic = self._diverge_with_main_linked_inside()
+        moved = self.root / "linked-moved"
+        shutil.move(linked, moved)
+        linked.mkdir(parents=True)
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("REFUSED:", dry.stdout)
+        self.assertIn(str(linked), dry.stdout)
+        self.assertIn("git worktree prune", dry.stdout)
+        self.assertNotIn("reset --keep", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "topic"), topic)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertEqual((self.work / "topic.txt").read_text(), "topic\n")
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertEqual((moved / "upstream.txt").read_text(), "local\n")
+        self.assertEqual(self.git(moved, "status", "--short").stdout.strip(), "")
+
+    def test_a_removed_gitfile_does_not_reset_the_enclosing_branch(self) -> None:
+        """The directory is still there. Without the gitfile, ``reset --keep`` walks up and moves ``topic``."""
+        local, _upstream, linked, topic = self._diverge_with_main_linked_inside()
+        (linked / ".git").unlink()
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertIn("REFUSED:", applied.stdout)
+        self.assertIn(str(linked), applied.stdout)
+        self.assertNotIn("reset --keep", applied.stdout)
+        self.assertNotIn("update-ref", applied.stdout)
+        self.assertEqual(self.sha(self.work, "topic"), topic)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertEqual((self.work / "topic.txt").read_text(), "topic\n")
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.backups(), [])
+        self.assertEqual((linked / "upstream.txt").read_text(), "local\n")
+
     def test_a_removed_worktree_rebasing_main_is_still_refused(self) -> None:
         """Deleting the directory does not delete ``worktrees/<id>/rebase-merge/head-name``."""
         local = self._conflict()
