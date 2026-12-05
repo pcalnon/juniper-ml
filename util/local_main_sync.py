@@ -35,8 +35,11 @@ counts, so the ref is not moved underneath the rebase. That remains true when th
 removed (its ``head-name`` is still under the common git dir) and when ``GIT_DIR`` is set in the environment
 (that variable names one git dir and would otherwise hide the rebase). It also remains true when ``git worktree
 list`` drops the worktree because its ``gitdir`` file is missing, empty, or unreadable: ``head-name`` is still
-read from ``worktrees/<id>/``. A removed worktree that still has main
-checked out, with nothing in progress, has no directory to reset, so the ref is moved with ``update-ref``.
+read from ``worktrees/<id>/``, and so is a ``HEAD`` of ``ref: refs/heads/main``. That checkout is still on main
+(a merge or cherry-pick leaves it there too). ``update-ref`` would move the branch under it, and the next commit
+would record the old index against ``origin/main``, deleting files upstream had added. A removed worktree that
+is still listed and has main checked out, with nothing in progress, has no directory to reset, so the ref is
+moved with ``update-ref``.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -254,13 +257,28 @@ def _rebase_head_name(git: Git, checkout: Path) -> str | None:
     return None
 
 
-def _rebase_hold_in_registry(git: Git) -> str | None:
-    """A refusal reason when a linked worktree is rebasing main outside ``git worktree list``.
+def _gitdir_record_hidden(child: Path) -> bool:
+    """True when ``git worktree list`` drops this linked worktree.
 
-    Git omits a worktree whose ``gitdir`` file is missing, empty, or unreadable. The rebase marker stays
-    under ``<common>/worktrees/<id>/``. ``main_checkout`` then reports main checked out nowhere, and
-    ``repair`` would ``update-ref`` it. ``git rebase --continue`` fails to lock ``refs/heads/main`` and the
-    replay exists only on a detached HEAD. None means no such hold was found.
+    Git omits a worktree whose ``gitdir`` file is missing, empty, or unreadable. A readable file stays
+    listed even when the path it names is already gone, and that case is handled with the worktree list.
+    """
+    try:
+        recorded = (child / "gitdir").read_bytes()
+    except OSError:
+        return True
+    return not recorded.strip()
+
+
+def _worktree_registry_hold(git: Git) -> str | None:
+    """A refusal reason when a linked worktree holds main outside ``git worktree list``.
+
+    Git omits a worktree whose ``gitdir`` file is missing, empty, or unreadable. The admin directory
+    remains under ``<common>/worktrees/<id>/``. ``main_checkout`` then reports main checked out nowhere,
+    and ``repair`` would ``update-ref`` it. Two holds live in that directory: a rebase whose ``head-name``
+    is main (``git rebase --continue`` then cannot lock the ref), and a ``HEAD`` of ``ref: refs/heads/main``
+    (the checkout is still on the branch, so the old index becomes a staged revert of upstream and the
+    next commit records it). None means no such hold was found.
     """
     common = _git_stdout(git.cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")
     if not common:
@@ -287,6 +305,16 @@ def _rebase_hold_in_registry(git: Git) -> str | None:
                 return f"{child} has {name} but its head-name could not be read, so an in-progress rebase of main could not be ruled out. Nothing was changed."
             if text == LOCAL_REF:
                 return f"{child} has an operation in progress ({name}) on main. Finish or abort it, then re-run. Nothing was changed."
+        if not _gitdir_record_hidden(child):
+            continue
+        try:
+            head = (child / "HEAD").read_text(encoding="utf-8").strip()
+        except FileNotFoundError:
+            continue
+        except (OSError, UnicodeDecodeError):
+            return f"{child} is missing from the worktree list and its HEAD could not be read, so a checkout of main could not be ruled out. Nothing was changed."
+        if head == f"ref: {LOCAL_REF}":
+            return f"{child} has main checked out, but its gitdir file is missing, empty, or unreadable, so git worktree list omitted it. Nothing was changed."
     return None
 
 
@@ -514,9 +542,10 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
             # reset --keep cannot run there. Nothing is in progress, so move the ref the way an absent checkout does.
             print(f"Note: {checkout} is registered but its directory is gone, so main's ref will be moved with update-ref. `git worktree prune` drops the registration.")
             checkout = None
-    # A linked rebase of main can be absent from the worktree list (its gitdir file is missing, empty, or
-    # unreadable) while worktrees/<id>/rebase-merge still names main. The per-checkout check above never sees it.
-    hold = _rebase_hold_in_registry(git)
+    # A linked worktree can be absent from the worktree list (its gitdir file is missing, empty, or
+    # unreadable) while it is still rebasing main, or still has main checked out. The per-checkout check
+    # above never sees it, and update-ref would move the branch underneath it.
+    hold = _worktree_registry_hold(git)
     if hold is not None:
         print(f"REFUSED: {hold}")
         return 1
