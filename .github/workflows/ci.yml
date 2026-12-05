@@ -1738,6 +1738,11 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_hook_state_and_fetch.py: a hook whose bytes match but which is not
+          # executable is stale (git will not run it, so a commit on main lands until guard --apply
+          # rewrites the mode). A symlink to the real hook is foreign and blocks the install. A failed
+          # fetch of a stale origin/main that is level with local main exits 2, not LEVEL. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_hook_state_and_fetch.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
