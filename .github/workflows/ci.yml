@@ -1749,6 +1749,13 @@ jobs:
           # is created. The listed path is not a directory, so treating that failure as empty would update-ref.
           # Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_unreadable_gitdir.py
+          # tests/test_local_main_unlisted_checkout.py: repair must refuse when a linked worktree's gitdir
+          # file no longer names the checkout. A missing gitdir drops it while HEAD is still main. A gitdir of
+          # only spaces stays listed with a blank path, which parses as "." and must not be reset. An
+          # undecodable or unreadable HEAD refuses rather than update-ref. A missing HEAD, and a HEAD of
+          # refs/heads/mainline, still level main. A conflicted merge on a dropped checkout is left in place.
+          # Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_unlisted_checkout.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
