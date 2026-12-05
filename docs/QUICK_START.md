@@ -2,9 +2,9 @@
 
 ## Install Juniper Packages with juniper-ml
 
-**Version:** 0.3.46
+**Version:** 0.3.47
 **Status:** Active
-**Last Updated:** 2026-11-15
+**Last Updated:** 2026-12-05
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -180,7 +180,7 @@ REST `base_url` is normalized at construction on GitHub-main of the three HTTP c
 - [Canopy E2E Finding Triage](REFERENCE.md#canopy-e2e-finding-triage) -- header-only P0/P1 open-count; ACCEPTED is a third disposition; WITHDRAWN (`WITHDR`) is a fourth; always exits 0
 - [Suite Report Gate Inputs](REFERENCE.md#suite-report-gate-inputs) -- `run_suite` `aggregate.csv` / `REPORT.md` carry `step_count` + mean step; `--compare-baseline` is reporting only (P2 1.4 / #1643)
 - [Suite Report Gate Inputs](REFERENCE.md#suite-report-gate-inputs) -- `run_suite` `aggregate.csv` / `REPORT.md` carry `step_count` + mean step; `--compare-baseline` is reporting only (P2 1.4 / #1643)
-- [Run lister / pruner](REFERENCE.md#run-lister--pruner-list_runspy) -- `list_runs.py` directory-truth scan; `--prune` deletes the `RUN_DIR`, `--down` keeps `artifacts/`
+- [Run lister / pruner](REFERENCE.md#run-lister--pruner-list_runspy) -- `list_runs.py` directory-truth scan; `--prune` deletes a real `RUN_DIR`; a `down` or `stale` symlinked run id raises and leaves the directory it names; `--down` keeps `artifacts/`
 - [Suite Driver](REFERENCE.md#suite-driver) -- multi-cell `run_suite.py` (expansion, resume, cascor parallel floor, Grafana env toggle)
 - [Recurrence Degraded Outcome and Headline Metrics](REFERENCE.md#recurrence-degraded-outcome-and-headline-metrics) -- a lost enabled phase is `degraded` (suite exit 1); r² columns read nested `stats.recurrence`
 - [An empty stats.json is not a missing file](REFERENCE.md#an-empty-statsjson-is-not-a-missing-file) -- `aggregate` prints a readable object's headline, including `{}`, and prints the registry's recorded metrics when the file is missing or not a JSON object
@@ -229,6 +229,6 @@ REST `base_url` is normalized at construction on GitHub-main of the three HTTP c
 
 ---
 
-**Last Updated:** 2026-11-15
-**Version:** 0.3.46
+**Last Updated:** 2026-12-05
+**Version:** 0.3.47
 **Status:** Active
