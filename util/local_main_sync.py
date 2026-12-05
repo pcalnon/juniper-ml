@@ -43,6 +43,9 @@ than ``git worktree move``) leaves a live checkout at the new path, and ``update
 there. ``git worktree prune`` deletes the admin directory, so that moved checkout stops being a repository.
 Run ``git worktree repair`` in the moved directory, or move it back, then re-run; repair then levels it with
 ``reset --keep``. A directory that was deleted is leveled with ``update-ref`` only after ``git worktree prune``.
+The same refusal applies when that path exists again but is not a worktree (no ``.git`` file or directory).
+``git reset`` and ``git merge`` there walk up to the enclosing repository and move whatever branch is checked
+out there. Those commits are not the local ``main`` commits the backup branch keeps.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -500,6 +503,17 @@ def diverged_report(snap: Snapshot) -> list[str]:
     return lines
 
 
+def _checkout_is_worktree(checkout: Path) -> bool:
+    """True when ``checkout`` has its own ``.git``, so git will not walk up to an enclosing repository.
+
+    A linked worktree's ``.git`` is a file and the primary's is a directory. A registered path that was
+    removed and then created again has neither. ``git reset`` and ``git merge`` in that directory change
+    the enclosing checkout's current branch.
+    """
+    marker = checkout / ".git"
+    return marker.is_symlink() or marker.is_file() or marker.is_dir()
+
+
 def operations_in_progress(git: Git, checkout: Path) -> list[str] | None:
     """Markers in ``checkout``'s git dir, or None when that git dir cannot be read.
 
@@ -552,6 +566,20 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
                 "If you moved it, run `git worktree repair` in the moved directory (or move it back), then re-run. "
                 "Do not prune a moved worktree: `git worktree prune` deletes its admin directory and it stops being a repository. "
                 "If you deleted it, `git worktree prune` drops the registration, then re-run. Nothing was changed."
+            )
+            return 1
+        if not _checkout_is_worktree(checkout):
+            # The path is a directory, but not the worktree: `mv` plus a later mkdir, or a deleted
+            # checkout whose path was created again. reset and merge walk up to the enclosing
+            # repository and move whatever branch is checked out there. That branch's commits are not
+            # on the backup this repair is about to create, and main itself stays where it was.
+            print(
+                f"REFUSED: {checkout} is registered with main checked out, but that directory is not a worktree. "
+                "It has no .git file, so git reset or git merge there would change the enclosing repository's current branch. "
+                "This is what a moved worktree looks like once the old path exists again. "
+                "Run `git worktree repair` in the real checkout (or move it back), then re-run. "
+                "Do not prune a moved worktree: `git worktree prune` deletes its admin directory and it stops being a repository. "
+                "Nothing was changed."
             )
             return 1
     # A linked worktree can be absent from the worktree list (its gitdir file is missing, empty, or

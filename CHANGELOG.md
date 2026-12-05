@@ -22,7 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   blocks repair. A registration that still shows `branch refs/heads/main` after the directory was moved or deleted
   is refused: `mv` leaves a live checkout, and `update-ref` would leave its index as a staged revert of upstream.
   `git worktree repair` in the moved directory, then `repair --apply`, levels it with `reset --keep`. A deleted
-  directory is leveled with `update-ref` only after `git worktree prune`. `GIT_DIR` / `GIT_WORK_TREE` /
+  directory is leveled with `update-ref` only after `git worktree prune`. A registered path that exists again
+  but has no `.git` file is refused too: `git reset` or `git merge` there would change the enclosing
+  repository's current branch, and those commits are not kept on the backup branch. `GIT_DIR` / `GIT_WORK_TREE` /
   `GIT_COMMON_DIR` are ignored for this lookup: with `GIT_DIR` pointed at the primary git dir, `repair --apply`
   moved `refs/heads/main` while a linked worktree was still rebasing it.
 

@@ -25,7 +25,9 @@ index as a staged revert of upstream. The next commit records that revert. A dro
 ``branch refs/heads/main`` after the directory was moved or deleted is refused: ``mv`` leaves a live
 checkout, and ``update-ref`` would stage a revert of upstream there. ``git worktree repair`` in the moved
 directory lets a later repair ``reset --keep`` there. After ``git worktree prune``, repair levels a deleted
-one with ``update-ref``.
+one with ``update-ref``. A registered path that exists again but has no ``.git`` file is refused too:
+``git reset`` there walks up to the enclosing repository and moves whatever branch is checked out there.
+A nested worktree that still has its ``.git`` file is leveled with ``reset --keep``.
 """
 
 from __future__ import annotations
@@ -311,6 +313,68 @@ class RebaseRepairTests(GitWorld):
         self.assertTrue((moved / "upstream.txt").is_file())
         self.assertFalse((moved / "local.txt").exists())
         self.assertTrue(self.backups())
+
+    def test_a_nested_worktree_that_has_main_checked_out_still_resets_there(self) -> None:
+        """A real ``.git`` file inside the clone is that worktree. reset must not touch the primary's branch."""
+        local, upstream, inside, topic = self._diverge_onto_nested_main()
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {inside} reset --keep origin/main", proc.stdout)
+        self.assertEqual(self.sha(inside, "HEAD"), upstream)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.sha(self.work, "topic"), topic)
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertTrue((self.work / "topic.txt").is_file())
+        self.assertTrue((inside / "upstream.txt").is_file())
+        self.assertFalse((inside / "local.txt").exists())
+
+    def test_a_recreated_nested_directory_does_not_reset_the_enclosing_branch(self) -> None:
+        """The old path is a directory again, with no ``.git`` file. reset would move ``topic`` to origin/main."""
+        local, upstream, inside, topic = self._diverge_onto_nested_main()
+        moved = self.root / "inside-moved"
+        inside.rename(moved)
+        inside.mkdir()
+        self.assertIn(str(inside), self.git(self.work, "worktree", "list", "--porcelain").stdout)
+        self.assertFalse((inside / ".git").exists())
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("not a worktree", dry.stdout)
+        self.assertIn("Nothing was changed", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        self.assertNotIn("reset --keep", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "topic"), topic, "the enclosing branch must stay; reset walks up to it")
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertTrue((self.work / "topic.txt").is_file())
+        self.assertEqual(self.sha(self.work, "main"), local)
+        self.assertNotEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.backups(), [])
+        self.assertEqual(self.git(moved, "status", "--porcelain=v1").stdout, "")
+        self.git(moved, "worktree", "repair")
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {moved} reset --keep origin/main", proc.stdout)
+        self.assertEqual(self.sha(moved, "HEAD"), upstream)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.sha(self.work, "topic"), topic)
+        self.assertTrue((self.work / "topic.txt").is_file())
+        self.assertTrue((moved / "upstream.txt").is_file())
+        self.assertFalse((moved / "local.txt").exists())
+        self.assertTrue(self.backups())
+
+    def _diverge_onto_nested_main(self) -> tuple[str, str, Path, str]:
+        """Local main diverged, primary on ``topic`` with its own commit, ``main`` checked out inside the clone."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        self.write(self.work, "topic.txt", "topic\n")
+        self.commit_all(self.work, "topic only")
+        topic = self.sha(self.work, "HEAD")
+        inside = self.work / ".worktrees" / "inside"
+        self.git(self.work, "worktree", "add", "-q", str(inside), "main")
+        return local, upstream, inside, topic
 
     def test_an_inherited_git_dir_does_not_hide_a_linked_rebase_of_main(self) -> None:
         """``GIT_DIR`` pointing at the primary git dir used to make the linked rebase invisible."""
