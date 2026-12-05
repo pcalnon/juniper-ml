@@ -498,6 +498,8 @@ jobs:
           python3 -m unittest -v tests/test_claude_agent_guard_sign_edges.py
           python3 -m unittest -v tests/test_configure_commit_signing.py
           python3 -m unittest -v tests/test_cascor_eval_zero_and_enabled.py
+          # The pre-rebase hook judges a named branch, and both hooks bypass only for the value 1.
+          python3 -m unittest -v tests/test_local_main_rebase_guard.py
 
       - name: Run bash regression tests
         if: steps.changes.outputs.run == 'true'
