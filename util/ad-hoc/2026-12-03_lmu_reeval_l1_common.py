@@ -23,6 +23,7 @@ request, a minimum interval per host kept across processes, no login, no cookies
 from __future__ import annotations
 
 import datetime as _dt
+import fcntl
 import hashlib
 import html
 import json
@@ -48,8 +49,9 @@ OUT = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "l1"
 # project; the raw/*/meta.json records keep what was sent. Changed by the result review (finding L1F-6).
 USER_AGENT = "lit-review/1.0"
 RATE_FILE = L1_TMP / "rate_state.json"
-# Minimum seconds between two requests to one host (arXiv asks for 3 s; the others are conservative).
-MIN_INTERVAL = {"export.arxiv.org": 3.2, "arxiv.org": 3.2, "api.semanticscholar.org": 3.5, "api.crossref.org": 1.0, "api.openalex.org": 1.0}
+# Minimum seconds between two requests to one host (arXiv asks for 3 s; part 2 raised its API to 6 s after "Rate
+# exceeded" answers while four processes shared it; the others are conservative).
+MIN_INTERVAL = {"export.arxiv.org": 6.0, "arxiv.org": 4.0, "api.semanticscholar.org": 3.5, "api.crossref.org": 1.0, "api.openalex.org": 1.0}
 DEFAULT_INTERVAL = 2.0
 
 
@@ -93,20 +95,29 @@ def check_prereg() -> dict[str, str]:
 
 
 def _rate_wait(host: str) -> None:
-    """Sleep until this host's minimum interval has passed since the last request from any L1 process."""
+    """Sleep until this host's minimum interval has passed since the last request from any L1 process.
+
+    Part 2 (2026-12-04) runs several processes at once, so the read-sleep-write cycle holds an exclusive ``flock`` on
+    a lock file beside the state file: two processes can no longer both read the same last-request time and send
+    together. (A ``mkdir`` lock is not used: on this host it is not exclusive.)"""
     interval = MIN_INTERVAL.get(host, DEFAULT_INTERVAL)
-    state: dict[str, float] = {}
-    if RATE_FILE.exists():
-        try:
-            state = json.loads(RATE_FILE.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            state = {}
-    wait = state.get(host, 0.0) + interval - time.time()
-    if wait > 0:
-        time.sleep(wait)
-    state[host] = time.time()
     RATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-    RATE_FILE.write_text(json.dumps(state), encoding="utf-8")
+    with open(RATE_FILE.with_suffix(".lock"), "a", encoding="utf-8") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            state: dict[str, float] = {}
+            if RATE_FILE.exists():
+                try:
+                    state = json.loads(RATE_FILE.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    state = {}
+            wait = state.get(host, 0.0) + interval - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            state[host] = time.time()
+            RATE_FILE.write_text(json.dumps(state), encoding="utf-8")
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
 
 
 def http_get(url: str, accept: str | None = None, timeout: float = 90.0, retries: int = 2) -> dict[str, Any]:
@@ -169,7 +180,12 @@ def normalise(text: str, dehyphenate: bool = False) -> str:
 
 def norm_title(text: str) -> str:
     """A title compared across APIs: HTML entities decoded until stable (Crossref double-escapes some, for example
-    '&amp;amp;'), tags stripped, case folded, accents and punctuation dropped."""
+    '&amp;amp;'), tags stripped, dashes and quotes unified, case folded, accents and punctuation dropped.
+
+    Dashes and quotes are unified BEFORE non-ASCII characters are dropped (session 3, 2026-12-05): dropping first glued
+    the words around a non-ASCII dash ("Time–Frequency" became "timefrequency" while "Time-Frequency" became "time
+    frequency"), so the build's duplicate detection missed two pairs of records (the L2 note's D4.9 found the pattern
+    in its twin)."""
     text = text or ""
     for _ in range(4):
         decoded = html.unescape(text)
@@ -177,6 +193,7 @@ def norm_title(text: str) -> str:
             break
         text = decoded
     text = re.sub(r"<[^>]+>", " ", text)
+    text = text.translate(_DASHES).translate(_QUOTES)
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").casefold()
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
@@ -191,6 +208,18 @@ def norm_name(text: str) -> str:
 def word_count(text: str) -> int:
     """Words in an excerpt (whitespace-separated tokens)."""
     return len(text.split())
+
+
+# Output field names (session 3, 2026-12-05). The per-source entries under tmp/reeval/l1/cat/ name a source's citation key
+# `key` and its raw fetch's key `raw_key`; the committed outputs (catalogue.json, q6_values_check.json) name them
+# `source_id` and `raw_id`, because the repository's secret scanner (gitleaks' generic-api-key rule) reads a citation key
+# written after a field named "key" as a credential.
+OUTPUT_FIELD_NAMES = {"key": "source_id", "raw_key": "raw_id"}
+
+
+def output_fields(entry: dict[str, Any]) -> dict[str, Any]:
+    """A per-source entry with the output field names (OUTPUT_FIELD_NAMES); every other field unchanged."""
+    return {OUTPUT_FIELD_NAMES.get(name, name): value for name, value in entry.items()}
 
 
 def write_json(path: Path, obj: Any) -> str:
