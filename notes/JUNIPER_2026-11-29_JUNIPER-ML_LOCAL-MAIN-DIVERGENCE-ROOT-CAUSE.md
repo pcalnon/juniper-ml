@@ -122,11 +122,14 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   missing path. A registration that still shows `branch refs/heads/main` after the directory was moved or
   deleted is refused. Porcelain keeps the old path (`prunable gitdir file points to non-existent location`) and
   the first line still says `checked out in` that path. A dry run and `repair --apply` both exit 1, whether
-  `main` is ahead or only behind, leave the ref where it is, and create no backup. `mv` leaves a live checkout.
-  `git worktree move` does not: it updates the registration, and repair then runs `reset --keep` in the new path.
+  `main` is ahead or only behind, leave the ref where it is, and create no backup. `status` does not print the
+  refusal: a BEHIND main still exits 0 and suggests a fast-forward. `mv` leaves a live checkout.
+  `git worktree move` does not hit the refusal: it updates the registration. `git worktree repair` in the moved
+  directory prints `repair: gitdir incorrect: <common-git-dir>/worktrees/<id>/gitdir` and the list then names
+  the new path; moving the directory back does the same. The re-run is `reset --keep` when `main` is ahead and
+  `merge --ff-only` when it is only behind.
   `update-ref` under the moved checkout would stage an add of each local-only file and a delete of each file
-  upstream added, and the next commit would record that deletion. `git worktree repair` in the moved directory,
-  or moving the directory back onto the registered path, then `repair --apply`, levels it with `reset --keep`.
+  upstream added, and the next commit would record that deletion.
   Do not `git worktree prune` a moved worktree. On git 2.43 that prints
   `Removing worktrees/<id>: gitdir file points to non-existent location`, deletes the admin directory, and
   `git status` in the moved checkout exits 128 (`fatal: not a git repository`). Prune is for a directory that
