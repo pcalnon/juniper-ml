@@ -29,7 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   gitfile was removed, or whose directory was moved and replaced by a new directory, is still listed as
   `branch refs/heads/main`. `git reset --keep` then walked up into the primary and moved whichever branch was
   checked out there (the topic commit left the branch and its file was deleted) while `refs/heads/main` stayed
-  put and the command exited 2. A dry run and `--apply` now exit 1 before any backup.
+  put and the command exited 2. A dry run and `--apply` now exit 1 before any backup. An inherited
+  `GIT_DIR` pointed at the primary made `merge --ff-only` fast-forward that branch and leave `main` behind;
+  repair's git commands now ignore `GIT_DIR`, `GIT_WORK_TREE` and `GIT_COMMON_DIR`.
 
 ### Added
 

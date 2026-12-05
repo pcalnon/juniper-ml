@@ -105,13 +105,20 @@ class GitError(Exception):
 
 
 class Git:
-    """Runs git in one directory, inheriting the caller's environment (its signing, hooks and remotes)."""
+    """Runs git in one directory, inheriting the caller's environment (its signing, hooks and remotes).
+
+    ``GIT_DIR``, ``GIT_WORK_TREE`` and ``GIT_COMMON_DIR`` are removed. Left set, they name one
+    worktree, and ``reset`` or ``merge`` in another checkout moves that worktree's branch instead.
+    """
 
     def __init__(self, cwd: Path) -> None:
         self.cwd = cwd
 
     def run(self, *args: str, cwd: Path | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
-        proc = subprocess.run(["git", *args], cwd=cwd or self.cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        env = os.environ.copy()
+        for key in LOCATION_ENV:
+            env.pop(key, None)
+        proc = subprocess.run(["git", *args], cwd=cwd or self.cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if check and proc.returncode != 0:
             words = (proc.stderr or proc.stdout).strip()
             raise GitError(f"`git {' '.join(args)}` failed (exit {proc.returncode}): {words}")

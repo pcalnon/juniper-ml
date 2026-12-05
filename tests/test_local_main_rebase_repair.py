@@ -381,6 +381,26 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.sha(moved, "HEAD"), local, "the moved checkout still has main")
         self.assertEqual(self.backups(), [])
 
+    def test_an_inherited_git_dir_fast_forwards_the_linked_checkout_not_the_primary(self) -> None:
+        """``GIT_DIR`` pointed at the primary used to make ``merge --ff-only`` move ``topic``."""
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        topic = self.sha(self.work, "HEAD")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        primary_git = self.git(self.work, "rev-parse", "--absolute-git-dir").stdout.strip()
+        proc = self.tool("repair", "--apply", "--no-fetch", extra={"GIT_DIR": primary_git})
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {linked} merge --ff-only origin/main", proc.stdout)
+        self.assertEqual(self.sha(self.work, "topic"), topic, "the primary branch must stay")
+        self.assertEqual(self.sha(self.work, "HEAD"), topic)
+        self.assertEqual(self.sha(linked, "HEAD"), upstream)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue((linked / "upstream.txt").is_file())
+        self.assertFalse((self.work / "upstream.txt").exists())
+        self.assertEqual(self.backups(), [])
+
     def test_an_inherited_git_dir_does_not_hide_a_linked_rebase_of_main(self) -> None:
         """``GIT_DIR`` pointing at the primary git dir used to make the linked rebase invisible."""
         local = self._conflict()
