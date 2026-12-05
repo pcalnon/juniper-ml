@@ -28,7 +28,7 @@ Later the same day, answering part 3's reviews:
     GitHub title; convert every other one, another repository's documents included.
 
 Scope is chosen explicitly, as the Overtoad's 2026-10-26 ruling on counting scripts requires: the files are the
-TRACKED Markdown files that `git ls-files` lists (and each tracked .txt document --plain-text names), so the
+TRACKED Markdown files that `git ls-files` lists (and each tracked text file --plain-text names), so the
 gitignored tmp/ directory is excluded by construction, and
 any path under tmp/ is refused by name as well. Tracked SYMLINKS are skipped (CLAUDE.md is a link to AGENTS.md, and
 nine notes/legacy/ links dangle), so no text is counted twice and no link target is rewritten through a link.
@@ -156,9 +156,10 @@ applied the rule, and the note now says so.
 
 The closing rescan (2026-12-03) ran every area at once, with --plain-text for every tracked .txt document that holds
 agent findings, a review or a decisions record (tool output keeps: transcripts, probes, rendered page text and
-byte-for-byte captures of `git log`; .json and .tsv data files stay data). It also named, the same way, one Markdown
-template the tool's *.md pattern cannot see: util/ad-hoc/2026-10-04_backup-phase-b-round3/RECORD_HEADER.md.in, the
-header a script reassembles the Phase B record from, which part 2's conversion of the record had left behind. It added
+byte-for-byte captures of `git log`; .json data files stay data, and the rescan kept the notes column of the e2e
+statuses.tsv files as data too, a reading the Overtoad reversed on 2026-12-04, below). It also named, the same way,
+one Markdown template the tool's *.md pattern cannot see: util/ad-hoc/2026-10-04_backup-phase-b-round3/RECORD_HEADER.md.in,
+the header a script reassembles the Phase B record from, which part 2's conversion of the record had left behind. It added
 EXTRA_WORDS' last seven forms, corrected six decision rows that parts 1 and 2 kept under the earlier reading of
 quotations (a docstring, a comment or another repository's document now converts), converted the comments and
 docstrings in parts 1 and 2's code fences, and added the documents later records pin to --pinned.
@@ -171,6 +172,30 @@ names (three named the wrong file, now corrected). With no instance in any area:
 plural noun when its object has no determiner ("the probe analyses 14 runs"); WORD_RE splits a word at an invisible
 character (a soft hyphen, a zero-width space) or a ligature, so no hit is found; and a word inside math
 (`$\\text{...}$`) reads as an identifier.
+
+The Overtoad's rulings of 2026-12-04, answering the closing rescan's three stated readings and one question:
+  * a verbatim quotation of a pinned juniper-ml document converts, like any juniper-ml document, while the pinned
+    document itself stays byte-identical;
+  * a planned PR title a design wrote in a code span converts, and so does a row quoting it: a --decisions row
+    overrides the code-span context (the CAN-015GH design's three);
+  * the agent-written notes column of reports/e2e/<run>/statuses.tsv converts (--plain-text names each file);
+  * agent prose inside .json files stays data ("Only the .tsv notes").
+The follow-up that applied them (2026-12-04) also converted the LMU reevaluation's documents written after the
+closing rescan, named its eleven new lane-findings and decisions .txt files, and added to --pinned the sixteen of its
+records that later records pin. A --plain-text file is laid out as Markdown whatever its type, so a TSV's rows form one
+block and a double quote pairs across rows (four hits in one statuses.tsv, settled by decision rows); and verify reads
+only .md, .markdown and .txt files, so util/ad-hoc/2026-12-04_british_spelling_sweep_tsv_column_check.py checks the
+TSVs instead, field by field, proving every conversion sits in the notes column.
+
+Still open after the follow-up's two reviews (2026-12-04). One shape had an instance: a bare identifier written after
+its module's file name ("common.py normalise", in the L1 review's lane F findings) reads as prose; its decision row
+keeps it. With no instance in any area: a backslash escape beside a word (an escaped bracket or asterisk) leaves the
+backslash in the chunk, so the word reads as an identifier; any ALL-CAPS hyphen- or underscore-joined compound reads
+as a printed label, with no check that code prints it; a table cell holding "cancelled" alone reads as GitHub's literal
+whatever its column means; KNOWN_CODE_PHRASES match anywhere, a prose heading included; in a --plain-text TSV a lone
+backtick pairs across rows and hides a row's notes in a code span, a silent twin of the cross-row quote pairing, since
+apply never lists a code-span hit; and a reference-style link's label converts where the link is used while its
+definition stays masked, which would break the link.
 """
 
 from __future__ import annotations
@@ -241,6 +266,10 @@ EXTRA_WORDS = {
     # Found by the closing rescan's misses review: SUSPECT_ALLOW hid it (a generic JSON unmarshaller in notes/legacy/;
     # codespell maps marshalled and marshalling the same way). paralyse and catalyse left SUSPECT_ALLOW with it.
     "unmarshaller": "unmarshaler",
+    # Found by the follow-up's suspects pass (2026-12-04), in the LMU reevaluation's Phase-1 notes, records and lane
+    # findings; maximiser and initialisers sit only in pinned records, which keep them.
+    "annualised": "annualized", "maximiser": "maximizer", "initialisers": "initializers",
+    "overparametrised": "overparametrized", "operationalisations": "operationalizations",
 }
 # Entries of codespell's dictionary that are wrong, applied over it (EXTRA_WORDS only fills gaps).
 MAPPING_OVERRIDES = {"practises": "practices"}  # codespell 2.4.1 maps it to "practiced"
@@ -365,7 +394,7 @@ SUSPECT_ALLOW = set(
     stroller milled miller grilled nulled analyse rogue rogues vogue league plague vague tongue
     intrigue fatigue epilogue goller folling executionpromise
     advisable inadvisable revisable exercisable comprisable improvisable macabre timbre
-    disable raisable extant documants normwise snowballing respelling""".split()  # documants: a typo for documents, not a British form
+    disable raisable extant documants normwise snowballing respelling familywise mueller halling""".split()  # documants: a typo for documents, not a British form; mueller, halling: surnames
 )
 # -ant and -ence words are listed as suspects only beside their American counterpart (dependant/dependent).
 COUNTERPART_ENDINGS = (("ant", "ent"), ("ants", "ents"), ("ence", "ense"), ("ences", "enses"))
@@ -2072,7 +2101,7 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--decisions", type=Path, help="TSV of per-hit overrides (path, line_key, word, occurrence, decision, reason)")
         p.add_argument("--sibling-root", type=Path, action="append", default=[], help="another checkout to read, never write: a source a quotation may copy, and (scan) a home of links to moved anchors")
         p.add_argument("--pinned", type=Path, help="TSV of documents to leave byte-identical (path, pinned_by): their exact bytes are pinned elsewhere")
-        p.add_argument("--plain-text", action="append", default=[], help="a tracked plain-text document (.txt) to read as a document too (repeatable)")
+        p.add_argument("--plain-text", action="append", default=[], help="a tracked text file of any type (.txt, .tsv, .md.in) to read as a Markdown document too (repeatable)")
         if name == "apply":
             p.add_argument("--dry-run", action="store_true", help="write the reports, change no document")
             p.add_argument("--require-decided", action="store_true", help="fail when any hit is UNDECIDED (a quotation or review word no rule or --decisions row settles)")
