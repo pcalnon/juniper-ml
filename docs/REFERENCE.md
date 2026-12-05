@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.101
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -72,6 +72,7 @@
 - [Shared-Package CI Workflows](#shared-package-ci-workflows)
 - [F-CANOPY-037 Render Census](#f-canopy-037-render-census)
 - [Docs Full Check](#docs-full-check)
+- [Heading anchors](#heading-anchors)
 - [Defect Register Close Protocol](#defect-register-close-protocol)
 - [Scheduled Security Scan and Lockfile Update](#scheduled-security-scan-and-lockfile-update)
 - [Equities Symbol Cap](#equities-symbol-cap)
@@ -8492,6 +8493,8 @@ Weekly (Monday 06:00 UTC) + `workflow_dispatch` workflow [`.github/workflows/doc
 4. The matching `juniper-ci-tools` pin + dep-docs integration screens.
 5. `util/validate_claude_yaml_access.bash` in `JUNIPER_ROOT` mode (see [Claude.yml Access Validation](#claudeyml-access-validation)).
 
+Step 1 accepts a heading fragment when it equals the id in [Heading anchors](#heading-anchors).
+
 ### `ECOSYSTEM_REPOS` lockstep
 
 `env.ECOSYSTEM_REPOS` is the clone list, and its membership must equal the registry's publishing repos minus `juniper-ml` (already the workflow checkout) plus `juniper-deploy` (a doc / `claude.yml` consumer with no PyPI package, deliberately absent from the release-train registry). Omitting a sibling silently drops it from every weekly cross-repo screen — the historical `juniper-recurrence` gap. Gate: `tests/test_docs_full_check_ecosystem.py`.
@@ -8505,6 +8508,35 @@ When adding a publishing sibling: register it in `util/release_train/registry.ya
 ### Archive-guard `merge_group` short-circuit
 
 `ci.yml`'s `release-train-archive-guard` is a required merge-queue context, so it runs on `pull_request` **and** `merge_group`. On `merge_group`, there is no `github.base_ref`, so the job short-circuits to a green notice before any checkout or base-ref work, and every real work step stays `if: github.event_name == 'pull_request'`. It remains ABSENT from Quality Gate `needs:` so its skip on push cannot paint `push:main` red. Gate: `tests/test_archive_guard_workflow.py` (classifier behavior stays in `tests/test_release_train_archive_guard.py`).
+
+---
+
+## Heading anchors
+
+`juniper-check-doc-links` compares a link fragment to the id `_heading_to_anchor` builds in [`juniper-doc-tools/juniper_doc_tools/check_doc_links.py`](../juniper-doc-tools/juniper_doc_tools/check_doc_links.py). A same-file fragment in any file the checker scans uses that id. A fragment into another file is checked only when the target is `.md` or `.markdown`. An anchor into any other file, such as `script.py#L10`, is left alone.
+
+The fragment is compared as written. `#café`, `#Cafe`, and `#caf%C3%A9` are reported missing for a heading whose id is `cafe`.
+
+The id is built in this order:
+
+1. Strip the heading and lowercase it.
+2. Normalize with NFKD, then drop every character that is not a Unicode word character, whitespace, or a hyphen. A combining mark left by NFKD drops in that pass, so `Café` is `cafe` and `Ångström` is `angstrom`. A letter NFKD does not split stays, so `Straße` is `straße` and `øl` is `øl`. An underscore stays. An ampersand, a backtick, and a period drop.
+3. Turn each whitespace character into one hyphen. A removed character between two spaces leaves both, so both become hyphens. A hyphen in the middle stays, including a run of them. Nothing collapses `--` into `-`.
+4. Strip hyphens from either end.
+
+| Heading text | Id | Reported missing |
+|---|---|---|
+| `Café` | `cafe` | `#café`, `#Cafe` |
+| `- Warning -` | `warning` | `#-warning`, `#warning-`, `#--warning--` |
+| `Left -- right` | `left----right` | `#left-right` |
+| `Design & the model` | `design--the-model` | `#design-the-model` |
+| `` `predict_merge.py` operator contract `` | `predict_mergepy-operator-contract` | `#predict_merge.py-operator-contract` |
+
+The hashes are the first characters on the line. `  ## Café` adds no id. Extraction does not look at fences, so a heading line inside a fence is still an id. The link scan does skip a fence, so a link written there is not checked. A second heading with the same text keeps the same id. `#dup` matches both copies. `#dup-1` is reported missing.
+
+A same-file miss prints `<absolute path>:<line>: broken anchor #<fragment> (heading not found)`. A cross-file miss prints `<relative path>:<line>: broken anchor [<text>](<target>) -> heading #<fragment> not found in <file>`.
+
+`juniper-doc-tools/tests/test_cross_file_anchors.py` uses ASCII headings with a single space and no hyphen at either end. Deleting the NFKD step, deleting the final `strip("-")`, or collapsing a run of hyphens leaves that suite green and reports a link written to the id above as broken. The package README states the same id: [Heading anchors](../juniper-doc-tools/README.md#heading-anchors).
 
 ---
 
@@ -10066,6 +10098,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.101 | 2026-12-04 | [Heading anchors](#heading-anchors): the doc-link checker lowercases, NFKD-folds, drops non-word characters, turns each whitespace character into a hyphen, and strips hyphens at either end. `Café` is `cafe`. `- Warning -` is `warning`. `Left -- right` is `left----right`. An underscore stays. A repeated heading has no `-1` suffix. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10682,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.101
 **Maintainer:** Paul Calnon
