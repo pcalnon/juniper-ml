@@ -61,8 +61,37 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 | Cross-file anchors | `[text](other.md#some-heading)` | heading exists in the target markdown file (a sibling repository's under `--cross-repo check` only); an anchor into a file that is not markdown, such as a GitHub line anchor (`script.py#L10`), into a directory or into an ecosystem-root file is not checked |
 | Cross-repo links | `../juniper-<repo>/path.md` | per the `--cross-repo {skip,warn,check}` policy |
 | Ecosystem-root links | `../../notes/…` | per `--cross-repo` (unless `--strict-repo-boundary`) |
+| Relative images | `![plot](images/plot.png)`, `![](images/plot.png)` | the image file exists; an empty alt text is still a link |
 
-External URLs (`http`, `https`, `mailto`) and embedded images are skipped.
+### Relative images
+
+A markdown image is a relative file link. The matcher is `[text](target)`, and the `!` sits outside the brackets, so
+`![plot](images/plot.png)` and `![](images/plot.png)` are both checked. An empty alt text is still a link. A missing
+file is `file not found`, and the report drops the `!`:
+
+- `broken link [](images/missing.png) -> file not found`
+- `broken link [plot](images/also-missing.png) -> file not found`
+
+A file that is present produces no error. The path is resolved like any other relative link: beside the markdown
+file, or from the repository root. Surrounding whitespace is removed first. A fragment on an image
+(`images/present.png#L1`) is not a heading check: the file still has to exist, and a missing file is reported
+with the fragment still in the destination. An image under `../juniper-<repo>/` follows `--cross-repo`.
+
+These forms are unread, so a missing file there does not fail the run:
+
+- `http://`, `https://`, `mailto:`, and `ftp://`
+- a `data:` URI, including `![img](data:image/png;base64,...)`
+- a protocol-relative `//host/...` link
+- an HTML `<img>`
+- a reference-style image (`![alt][id]` with a `[id]: path` definition)
+- an image inside a fence or inline code
+- a reStructuredText directive (`.. image::`, `.. figure::`), including in a scanned `.rst` file
+- `![]()` and `![]( )`: the first does not match, and the second strips to an empty path, so neither reports an error
+
+A quoted title and angle brackets stay in the path. `![ok](images/present.png "title")` and
+`![](<images/present.png>)` are `file not found` even when `images/present.png` exists.
+
+Detail, with the table of results: [Relative images](../docs/REFERENCE.md#relative-images).
 
 ## Status
 
