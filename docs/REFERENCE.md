@@ -3782,6 +3782,7 @@ python3 -m unittest -v tests/test_experiment_config_schemas.py
 python3 -m unittest -v tests/test_run_suite.py
 python3 -m unittest -v tests/test_per_run_timeout_boundary.py
 python3 -m unittest -v tests/test_list_runs.py
+python3 -m unittest -v tests/test_list_runs_symlink_prune_stops.py
 python3 -m unittest -v tests/test_snapshot_index.py
 python3 -m unittest -v tests/test_snapshot_classify.py
 python3 -m unittest -v tests/test_snapshot_attribute.py
@@ -4126,6 +4127,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   Also pins that SPEED cannot fail the gate at any magnitude (a 10× slowdown with matching work still PASSes), that a one-step `step_count` difference is enough, that a waiver cannot override a refusal, that a whitespace-only `--accept-work-change` is not a reason, and that the renderer does not claim a waiver that had no effect.
   `util/` is outside pre-commit Python hooks, so this unittest **is** the gate. Operator surface: [Perf-Lane Split Comparator](#perf-lane-split-comparator).
 - `tests/test_list_runs.py` -- Hermetic tests for `util/experiments/list_runs.py` (Wave 7.2). Pins convention-name recognition, `down` / `stale` / `up?` classification (including a dead pid with a recorded cmdline → `stale`), cell enumeration, `--older-than` JSON filtering, and the prune safety contract: `--prune` without `--yes` (or under `--dry-run`) removes nothing; a live recorded pid is never pruned. Synthetic `RUN_ROOT` only. Operator surface: [Run lister / pruner](#run-lister--pruner-list_runspy).
+- `tests/test_list_runs_symlink_prune_stops.py` -- `--prune --yes` raises `OSError: Cannot call rmtree on a symbolic link` on a symlinked run id and does not reach a later `down` directory, the following `SKIP` lines, or `--json`. `ignore_errors=True` swallows that refusal and deletes the later directory; the happy-path suite plants only real directories, so that change stays green there. A `not_stopped` symlink is skipped and a later `down` run is still removed. A dangling symlink and a symlink to a file are not rows.
 - `tests/test_experiment_config_schemas.py` -- Wave 3.5 drift gate (§10.6 row 3): walks the sibling checkouts' `conf/experiments/*.yaml` (cascor Wave 3.2, recurrence Wave 3.4) and asserts each loads through the driver's §5.6 `load_config` AND that every `service:` key names a real app `Settings` field --
   extracted statically via AST (cascor `Settings`; recurrence `Settings` + the in-repo service-core `SettingsBase`), so no torch-heavy app import is needed. Cross-repo walk gated like `test_doc_tools_drift.py` (`GITHUB_ACTIONS=true` or `JUNIPER_DRIFT_TEST_FORCE_LOCAL=1`; sibling-absent skips loudly); the AST-extractor self-check always runs.
 - `tests/test_experiment_suite_yamls.py` -- Drift gate (R-6) over the shipped suites in `util/experiments/suites/**`: `load_suite` plus oversize-stall / wall-pin / timeout-ordering, the last against each cell's worst-case driver budget since juniper-ml#2210 ([§ Suite timeout budget](#suite-timeout-budget)). Operator surface: [P4 Campaign Suites](#p4-campaign-suites).
