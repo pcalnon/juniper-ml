@@ -1,0 +1,359 @@
+LANE C2 -- result review of line L1 part 2 (coverage, selection, screening consistency, counts)
+Reviewer lane: C2. Written 2026-12-04 (UTC). Common brief: tmp/reeval/briefs/L1P2_REVIEW_COMMON.md.
+Under review: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md (v0.3,
+uncommitted) and reports/2026-12-03_lmu-skill-reevaluation/l1/ (catalogue.json, search_log.jsonl, prisma.json,
+determinability.json, effects_tables.md, q6_values_check.*), with the line's scratch tmp/reeval/l1/ read only.
+Everything this lane wrote is under tmp/reeval-l1-review-p2/lane-C2/: scripts/ (c2_net.py: searches and raw fetches,
+UA lit-review/1.0, >= 3 s per host, 6.5 s for arXiv; c2_counts.py; c2_prisma.py; c2_citecheck.py; c2_make_fixes.py),
+out/ (counts_scenarios.txt and .json, prisma_rederived.json, citecheck.json, screen_grid.txt, effects_dump.txt),
+search/ (16 logged queries, queries.jsonl), raw/ (re-fetched bytes, sha256, pdftotext) and raw_attempts.jsonl.
+
+RE-DERIVED (independent code; all matched unless a finding says otherwise)
+- PRISMA, title level (out/prisma_rederived.json): with my own record identity (any one shared DOI, arXiv id without
+  version or OpenAlex id, a normalized title, or a kept key) I get the build's numbers exactly: 65 queries (40 part 2),
+  1,988 records returned, 339 duplicates, 1,649 records screened, 132 kept, 1,517 excluded with the same split by code
+  (E-TOPIC 685, E-NOOOS 369, E-PRIORITY 169, E-SUPERSEDED 121, E-TYPE 93, E-ASSET 58, E-DUP 16, E-HORIZON 6), 1,361
+  first screened in part 2 with 85 kept; search_log.jsonl agrees with every screen file (0 mismatches).
+- Snowballing and stopping rule: 26 round-2 queries summing to 1,479 decisions; 6 priority-2 OpenAlex searches summing
+  to 170; 4 arXiv queries logged unscreened with HTTP 429; 41 kept keys never sought (my recount: 41, with the build's
+  route mapping of dangl2012 to dh2012); every one of round 2's 12 "eligible additions" carries an sb2_* found_by.
+  PR-5.6's rule is NOT MET, as stated: honest (see C2-5 and C2-6 for what the note leaves out).
+- Determinability (out/counts_scenarios.txt, scenario A): an independent implementation of PR-5.2's screen from the S1
+  to S5 grades, protocol.md's classes, PR-2.3's admitted metrics, "one effect per source" (headline, then nearest class)
+  and author groups reproduces all 24 PES cells and all 8 PR-5.4 rows of determinability.json: 0 mismatches. The
+  note's Part 5 and Part 6 tables match it. Under the Overtoad's ruled conventions (a) to (c): (a) and (b) change no
+  eligibility, (c) "not mapped" equals v1.0, so the PES column stands; the binding PR-5.4 bound counts are the note's
+  "(a)+(b)" column (one-sided z 1.645; Bonferroni k 6 one-sided z 2.394 > Becker and Leschinski's 2.14; Wolff and
+  Echterling's one-sided p < 0.001 gives t >= 3.09). Re-derived: 1 at h 1, 2 (0 widened); 1 at h 3, 5, 10; 0 at 21-63.
+- Citations (out/citecheck.json): 93 cataloged keys cited in the note; every cited claim and effect id exists in its
+  entry; verify_results.json lists no UNVERIFIED item.
+- Raw re-fetches (sha256): becker2018 f59d70ec6f0fa4cfa2b4dec81358dda0141fcd6cbaacb61cf69680a4ecaca711 and its text
+  3ba8a877... both equal the catalog's; fieberg2022 9fc0aed7c2a0053bd9e90d46ea9e3f951726979a302c5fab84f26fb8f04767dc
+  equals the catalog's; we2023 raw f2f2a715... differs by EconStor's download stamp as documented, its text
+  fcff12f306bc69203afb40c65e5dde455749f365a7d44433206515709f2c28d5 equals the catalog's text_sha256.
+- Discipline: no PES value, no median across sources and no comparison of an effect with a SESOI or Q6 value anywhere
+  in the note, the outputs or the four scripts; the medians present are within-source (PR-2.2's rule). One verdict-form
+  phrase in effects_tables.md: C2-13.
+
+Severity counts: BLOCKER 0, MAJOR 5, MINOR 11, NIT 4.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-1
+SEVERITY: MAJOR
+LOCATION: catalogue.json we2023 screen.S5 (UNCLEAR) against fieberg2022 screen.S5 (FAIL); note status line (lines 11-13),
+  Part 5 table row "2 and 3 | own-ticker", Part 6 row "3, 5, 10".
+DEFECT: Like sources graded unlike on S5, and the unlike grade decides the note's headline count. Wolff and Echterling
+  make their economic claims (portfolio returns, Sharpe ratios, alphas; "substantial and significant outperformance")
+  before costs and report only break-even costs; Fieberg et al. make theirs before costs and report only turnover. B3
+  graded Fieberg S5 FAIL; B5 graded Wolff and Echterling S5 UNCLEAR, a grade protocol.md Part 2 gives S5 no branch for
+  (UNCLEAR is "not stated"; here the claim is stated, before costs: "FAIL if the economic claim is made before costs
+  only"). Every other source with before-cost economic claims is FAIL (rrz2016, kp2013, fsc2011, kmz2024, llt2026,
+  finmamba2026, fjellstrom2022, rahimikia2025, pollok2025, kilic2026). With one UNCLEAR allowed, the UNCLEAR is what
+  lets we2023 pass.
+EVIDENCE: we2023 re-fetched (text sha256 above), p. 13: "The BTCs range from 5 (PCA) to 21 (ENet) basis points." and
+  "capitalizing on ML models requires efficient trading with low transaction costs, preferably below 5 basis points of
+  the trading volume." (no net-of-cost return anywhere: grep "net of|after cost|after transaction" finds none).
+  fieberg2022 re-fetched (sha256 9fc0aed7...), p. 27: "any good-faith estimate of transaction costs would probably be
+  wrong. We consider the average monthly turnover of the spread portfolios". out/counts_scenarios.txt, scenario C
+  (we2023 S5 FAIL, all else as cataloged): own-ticker UNDETERMINED at every h (h 2 and 3: 2 effects, becker2018 and
+  mandal2026); PR-5.4: 2 eligible at h 1, 2, NONE at h 3, 5, 10, 1 at 21-63; cross-sectional h 10: 1 effect.
+FIX: Grade we2023 S5 FAIL with Fieberg's reason pattern ("economic claims before costs; break-even costs reported
+  instead of a net-of-cost result"), rebuild, and rewrite the status line, Part 5's table, Part 6's table, Part 7 item 2
+  and Part 9 item 2 from the rebuilt determinability.json. If the line keeps UNCLEAR, record it as a judgment for the
+  Overtoad with both counts. fixes.json C2-1, C2-2b and C2-3a state the alternative counts in the note either way (if
+  the catalog is regraded, recast C2-2b's S5 bullet as the record of the earlier UNCLEAR).
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-2
+SEVERITY: MAJOR
+LOCATION: note Part 6, "Two choices before the Overtoad move these counts:" (lines 632-637); status line (lines 11-13);
+  tmp/reeval/l1/proposed_prereg_note.txt item (h); catalogue.json mandal2026 effect mandal-r2hm-pooled-d, becker2018
+  effects bl-logit-hr-d (headline) and bl-median6-hr-d.
+DEFECT: Part 6 says two choices (items (i), (g)) move the PR-5.4 counts. Two more move both PR-5.4's and PES's counts
+  and are not named. (1) Item (h): the line itself proposes that PR-2.3's "out-of-sample R2 against the historical
+  mean ... as reported" be widened to "reported, or computed exactly from reported losses", i.e. it treats Mandal's
+  R2 (L1's arithmetic on reported MSEs) as outside the v1.0 text, yet counts it as eligible "under v1.0". Read as the
+  line's own item (h) reads v1.0, Mandal is not mapped: one eligible effect at h 1 and 2 (PR-5.4's two-group
+  precondition then holds at NO h) and the own-ticker kind UNDETERMINED at h 2 and 3 (scenario B). (2) Becker and
+  Leschinski's "headline": the source names no pre-specified headline; it calls the logistic regression the best
+  performer after reading the 2004-2017 hit rates (its own S1 reason says so). PR-2.2 takes "the source's headline ...
+  or the median over its reported specifications if it names no headline"; the line recorded the median
+  (bl-median6-hr-d: 50.97% against 50.86%, no bound) "only if the logistic regression is not accepted as the source's
+  headline" and then counts the best of six. With the median, the PR-5.4 bound count at h 1 and 2 is 0 under every
+  convention. Neither choice appears among Part 6's movers or in Part 9.
+EVIDENCE: out/counts_scenarios.txt scenario B ((h) not admitted: own-ticker 2 effects at h 2 and 3, UNDETERMINED;
+  PR-5.4 1 source at h 1 and 2) and scenario F (with C2-3's per-source grades: no eligible effect at h 1 to 10).
+  becker2018 re-fetched, p. 14: "analysis for the best performing classifier later on in Section 5"; p. 19: "In the
+  last section we found that on average logistic regression produces better forecasts than the other classification
+  methods considered"; p. 28: "Table 7: Performance measures for the trading strategy based on the logistic forecasts".
+FIX: fixes.json C2-1 (status line), C2-2a and C2-2b (Part 6's list of movers); Part 9 item 1 (C2-15c) names them.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-3
+SEVERITY: MAJOR
+LOCATION: note Part 5 (lines 604-609: "Their counts under that reading are not computed"); proposed_prereg_note item
+  (k); catalogue.json screens of becker2018 (S1), rrz2016 (S2, S5), gkx2020 (S5), kmz2024 (S5), nrtz2014, wg2008,
+  ct2008, kp2013, fsc2011, babiak2026 (S2), fieberg2022, llt2026 (S5).
+DEFECT: The brief asks whether the per-source versus per-claim question decides any kind. It decides both kinds that
+  matter, and the line's own grades mix the two readings. Per claim: becker2018 S1 PASS though its trading claims use a
+  classifier chosen on the test period (the protocol: "FAIL: tuning, model choice or variable selection on the reported
+  test period"; wang2024lmu got S1 FAIL for the same pattern); rrz2016 S2 PASS "the recorded effects rest on the
+  short-interest index alone"; gkx2020 S5 NOT APPLICABLE "the Sharpe ratios are before costs (not used here)". Per
+  source: rrz2016, kp2013, fsc2011, fieberg2022, llt2026 and kmz2024 FAIL S5 on economic side claims although their
+  counted effects are statistical; nrtz2014, wg2008, ct2008, kp2013, fsc2011, babiak2026 S2 UNCLEAR on predictors
+  their counted effects do (or need not) use (wg2008's own reason: "read per specification, 11 of the 13 single
+  predictors ... state or need no lag"; nrtz2014's: PC-TECH "would have S2 PASS"). Consistent readings give:
+  per source (becker2018 S1 FAIL, we2023 S5 FAIL, rrz2016 S2 UNCLEAR, gkx2020 S5 FAIL): own-ticker UNDETERMINED at
+  every h; PR-5.4 eligible only Mandal (h 1, 2) and Martin and Wagner (h 21-63). Per claim with S2 per specification:
+  wg2008, ct2008 and rrz2016 join mw2019 and the market-wide kind is DETERMINABLE at class 2 at h 21 and 42 and at
+  class 3 at h 10 and 63 (4 effects, 4 author groups; 5 effects with nrtz2014's PC-TECH; still determinable with 3 if
+  wg2008's computed R2 is excluded under (h)); own-ticker unchanged. The note computes counts for candidates (a) to (c),
+  equally post hoc, but not for this, which moves more.
+EVIDENCE: out/counts_scenarios.txt scenarios E, F, G, H, I; out/screen_grid.txt; the S2 and S5 reasons quoted are the
+  catalog's own (printed in this lane's session; catalogue.json screen.*.reason).
+FIX: fixes.json C2-3a (Part 5), C2-2b (Part 6, the mixed grading named), C2-1 (status line). Recommended: decide one
+  granularity for S1, S2 and S5 (item (k)) before v1.1, regrade, rebuild.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-4
+SEVERITY: MAJOR
+LOCATION: note Part 1.2, lines 116-117 ("part 2 assigned it to no record") and table row "Excluded at screening";
+  tmp/reeval/l1/search/screen_sb2_*.json, screen_p2c_*.json, screen_p2b1_*.json.
+DEFECT: False statement about what was not reached. Part 2 assigned E-PRIORITY (counted as "not reached, not as
+  excluded on merit") 99 times in 18 part-2 queries; 97 of the 169 E-PRIORITY records are first decided by part 2 (72 by
+  part 1). Worker C also used it beyond the code's definition ("by its title the setting is at best class 2 or 3 ...
+  or the statistic is unlikely to map (a price level)"): sb2_gns2022_fwd's note reads "S&P 500 stock-selection,
+  single-market, sector and price-level studies E-PRIORITY", applied to "S&P 500 stock selection using machine learning
+  classifiers: A look into the changing role of factors" (Caparrini, Arroyo and Escayola Mansilla, RIBAF 2024,
+  10.1016/j.ribaf.2024.102336, a class-0 setting by title; its OpenAlex abstract suggests a portfolio statistic, so
+  probably unmapped), while C kept Basak et al. on the same kind of title ("full text decides"); and 13 titles in the
+  Welch-Goyal and Campbell-Thompson forward sets, among them index return-predictability studies (e.g. "Reconciling the
+  Return Predictability Evidence", "Has oil price predicted stock returns for over a century?", "Stock return
+  forecasting: Some new evidence", "Four centuries of return predictability"), the market-wide kind's candidate
+  evidence.
+EVIDENCE: scripts/c2_prisma.py, printed line "E-PRIORITY records by the part of their first decision, and decisions:
+  {'part1': 72, 'part2': 97, 'part2_decisions': 99, 'part1_decisions': 74}"; per-query counts (part 2):
+  sb2_gns2022_fwd 15, p2c_rq3_oa_mamba 17, sb2_gns2022_bwd 10, sb2_ct2008_fwd 9, sb2_kdh2017_fwd 9,
+  sb2_wang2024lmu_bwd 7, sb2_gkx2020_bwd 5, sb2_wg2008_fwd 4, p2b1_becker_cr 4, p2b1_jegadeesh 4, p2c_rq3_oa_ssm 4, others
+  1 to 3. OpenAlex lookup c2_e5_sp500_selection_ribaf (W4393219664; abstract via the API).
+FIX: fixes.json C2-4a and C2-4b; Part 9 item 3 (C2-5) lists the 97 among what remains.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-5
+SEVERITY: MAJOR
+LOCATION: note Part 9 items 2 and 3 (lines 804-807); Part 5 row "10 to 63 | market-wide | UNDETERMINED: at most 1
+  effect (mw2019)"; prisma.json screening.kept_at_screening_never_sought.
+DEFECT: Part 9 understates what decides the market-wide kind. Of the 41 kept records never sought, ten are, by their
+  titles and the line's own screen notes ("Kept: market-return predictability out of sample (Kelly-Jiang 2014; Jiang,
+  Lee, Martin and Zhou 2019; Martin 2017; Pettenuzzo, Timmermann and Valkanov 2014; Elliott, Gargano and Timmermann
+  2013; Li, Ng and Swaminathan 2013)" in screen_sb2_wg2008_fwd.json), studies of market-return predictability out of
+  sample: kj2014, jlmz2019, martin2017, ptv2014, egt2013, lns2013, rsz2013 (Rapach, Strauss and Zhou 2013, JF),
+  hjtz2015, cp2009, cenesizoglu2012. Several use price-, option- or text-based inputs (Martin 2017's SVIX; Kelly and
+  Jiang's tail risk; Jiang et al.'s filings), so S2 need not fail as the Goyal-Welch-data sources did. Two more bear on
+  part A's proxy-noise question (abm2004, Andersen, Bollerslev and Meddahi, "Analytical evaluation of volatility
+  forecasts"; hl2006, Hansen and Lunde, "Consistent ranking of volatility models"). Part 9 ranks the 29 reports "for
+  whoever has library access" first and lists these only as "the 41 kept records never sought", without saying that the
+  market-wide UNDETERMINED (and part A's proxy-noise gap) rests on them. My three attempts to read one of them raw were
+  refused (OUP 403 for martin2017; BYU 403 for jlmz2019), so whether they pass the screen is not shown; the point is
+  that the cell's state is coverage-limited, which the note does not say.
+EVIDENCE: titles and DOIs from tmp/reeval/l1/search/screen_sb2_{wg2008,ct2008,gkx2020,kmz2024,patton2011,hl2005}_*.json
+  (printed in this lane's session); raw_attempts.jsonl (martin2017, jlmz2019: 403).
+FIX: fixes.json C2-5 (Part 9 item 3). Suggest moving item 3 above item 2 in Part 9's priority order.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-6
+SEVERITY: MINOR
+LOCATION: note Part 1.3 (lines 134-148) and Part 9.
+DEFECT: Round 2 is incomplete beyond the 34 kept-not-reached records, and the note does not say so: backward
+  snowballing from five retrieved roots was not run (Welch and Goyal, Campbell and Thompson, Lehmann, Chronos, TimesFM;
+  part 1's Part 1.3 listed "backward snowballing from every other root" as not reached), forward sets were run from 5 of
+  the 17 retrieved roots only, and the keyword-filtered forward sets left 1,535 (Welch and Goyal, filter "out-of-sample
+  equity premium") and 1,134 (Campbell and Thompson) citers MATCHING the filter unscreened. Part 1.3 gives the totals
+  of unscreened citers but not which seeds were skipped; Part 9 mentions only round 3.
+EVIDENCE: search_log.jsonl tags sb2_*_bwd (17) and sb2_*_fwd (9); no sb2_wg2008_bwd, sb2_ct2008_bwd,
+  sb2_lehmann1990_*, sb2_chronos*, sb2_timesfm*; C's SUMMARY.txt filter counts.
+FIX: fixes.json C2-6 (Part 1.3) and C2-5 (Part 9 item 3).
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-7
+SEVERITY: MINOR
+LOCATION: note RQ5 (lines 414-420), Part 7 item 8 (delta_3), Part 8 "The Q6 check's gaps", Part 9 item 4;
+  q6_values_check.md delta_3; prisma.json q6_stream.queries.
+DEFECT: The "no HAR-against-GARCH(1,1) QLIKE comparison on the same daily data" gap is a search gap. Part A logged three
+  queries, all on spread estimators, and no search for delta_3 at all. My first OpenAlex query (c2_q6_har_garch_qlike,
+  "HAR GARCH realized volatility forecast comparison QLIKE") returns at rank 1 Kourtis, Markellos and Symeonidis
+  (2016), "An International Comparison of Implied, Realized, and GARCH Volatility Forecasts", J. Futures Markets,
+  10.1002/fut.21792, open at UEA: HAR against GJR-GARCH(1,1) (not the plain GARCH(1,1)) by RMSE and QLIKE on 13
+  equity indexes, 2000-2012, at 1, 5 and 22 days, HAR best at one day. Its QLIKE is the log form (log F + RV/F), so the
+  model differences carry over to Patton's normalized form but a ratio needs the mean of log RV, which it does not
+  report. Not cataloged by this lane.
+EVIDENCE: raw/kourtis2016 sha256 1885058a5f8cbe7e56dabf3cc96d437139c51ac9c168f2a18a3e18b97ae5ce0a; p. 1 (abstract):
+  "At the daily horizon, the Heterogeneous Autoregressive model offers the most accurate predictions while an implied
+  volatility model that corrects for the volatility risk premium is superior at the monthly horizon."; p. 11: "the
+  root mean squared error (RMSE) and the quasi-likelihood (QLIKE)"; p. 24 (Table note): "the GJR-GARCH(1,1) model
+  (GJR), and, the Heterogeneous Autoregressive (HAR) model". Table 6 (1 day, QLIKE): S&P 500 GJR -3.787 against HAR
+  -3.798; DJIA -3.805 against -3.808; NASDAQ -3.743 against -3.818.
+FIX: fixes.json C2-7 (Part 8) and C2-7b (Part 9 item 4); catalog it (claims and excerpts) in the next pass, and log a
+  delta_3 search in the q6 stream.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-8
+SEVERITY: MINOR
+LOCATION: note Part 7 item 8 (c bullet: "No source here covers 2018 to 2024"), Part 8, q6_values_check.md c.
+DEFECT: The c check's stated gap (2018 to 2024; commissions at small size) is a search gap. One OpenAlex query
+  (c2_q6_retail_costs) returns at ranks 1 to 3: Dyhrberg, Shkilko and Werner (2025), "The retail execution quality
+  landscape", JFE, 10.1016/j.jfineco.2025.104051; Schwarz, Barber, Huang, Jorion and Odean (2025), "The 'Actual
+  Retail Price' of Equity Trades", JF, 10.1111/jofi.13467 (both open per OpenAlex; Wiley refused this client, 403);
+  Huang, Jorion, Lee and Schwarz (2024), FEDS 2024-080, fetched raw. The FEDS paper: $100 market orders at seven
+  retail accounts, December 2021 to May 2023, commission-free at all but IBKR Pro; broker-level average effective over
+  quoted spread 0.093 (TD Ameritrade) to 0.527 (IBKR Lite). Its stocks are random across size bins, not large caps
+  only, so it bounds the spread component's share, not a bp level for megacaps; it supports c HIGH and fills the
+  commission part of PR-1.3's setting (zero since late 2019 at most retail brokers).
+EVIDENCE: raw/huang2024feds sha256 7af1bca0385fe23eb689629a168bfb8dc1575fef2433e8d0b48679c71541ef0a; p. 4: "Further,
+  most retail brokers eliminated commissions in late 2019."; p. 5: "the period from December 21, 2021, to May 31,
+  2023."; p. 16: "All accounts except IBKR Pro charge zero commission."; Table 3, column (1) Broker-level E/Q:
+  0.322, 0.142, 0.527, 0.421, 0.229, 0.093.
+FIX: fixes.json C2-7 (Part 8) and C2-7b (Part 9 item 4). Catalog the FEDS paper (and the JF and JFE articles if a route
+  opens) in the q6 stream; the c amendment the ruling requires should cite them.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-9
+SEVERITY: MINOR
+LOCATION: prisma.json retrieval and full_text_assessment; util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py NOT_THE_REPORT;
+  note Part 1.2 rows "Reports sought / retrieved" and "Reports assessed in full text".
+DEFECT: tobek2019's only fetch is an HTML repository landing page (raw key tobek2019_landing,
+  https://www.repository.cam.ac.uk/items/82a0f1d4-...), yet the build counts it as a retrieved report assessed in full
+  text (FT-TYPE: "a PhD thesis (the Apollo repository record gives Type: Thesis, PhD)"), while it lists five other
+  fetched files that are not the report (four landing pages and acm2023's slide summary) in NOT_THE_REPORT. Counted alike: 94 retrieved, 30 not
+  retrieved (or the record excluded at title level on its type), and 5 full-text exclusions, all FT-TOPIC.
+EVIDENCE: tmp/reeval/l1/raw/attempts.jsonl (kind html, final_url the Apollo item page); build NOT_THE_REPORT (line 459).
+FIX: add tobek2019_landing to NOT_THE_REPORT (or reclassify the record E-TYPE at screening) and rebuild; meanwhile
+  fixes.json C2-9 discloses it.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-10
+SEVERITY: MINOR
+LOCATION: tmp/reeval/l1/search/screen_sb2_*.json, screen_p2c_*.json; part2/fulltext_decisions.jsonl (B3); catalog
+  buczynski2021; prisma.json excluded_at_screening_by_reason E-TYPE 93.
+DEFECT: Reviews were handled three ways across workers. C excluded at least 32 review or survey titles as E-TYPE
+  ("publication type not admitted: blog, vendor or news material; or a thesis/abstract only"), though PR-5.1 admits
+  peer-reviewed articles and preprints whatever their genre; B3 excluded four reviews in full text as FT-TOPIC ("on
+  reading bears on no RQ"), though each bears on an RQ (it adds nothing new); C cataloged one review, buczynski2021,
+  and counts it among round 2's 12 eligible additions. The PRISMA E-TYPE count mixes inadmissible types with reviews.
+  No count of eligible effects changes; the stopping rule stays NOT MET with 11 additions.
+EVIDENCE: lane session listing (title regex survey|review|overview|bibliometric): part 2: E-TYPE 32, E-TOPIC 12, kept 1.
+FIX: one code for reviews (for example a "discovery only" reason) applied by every process; fixes.json C2-7b names the
+  gap in Part 9.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-11
+SEVERITY: MINOR
+LOCATION: catalog screens of dehkordi2026 (S2 UNCLEAR), brini2026 (S1 UNCLEAR), goel2025rv (S1, S2 PASS),
+  rahimikia2025 (S1, S2 PASS); proposed_prereg_note item (i).
+DEFECT: The same concern, a pretrained model whose training data may overlap the test period, is graded under S2 for
+  Dehkordi et al., under S1 for Brini et al., and not at all for Goel et al. (fine-tuned TimesFM) and Rahimikia et al.
+  (zero-shot foundation models). Graded as Brini et al., goel2025rv's screen (PASS) would fail. No E5 or PES count
+  moves (volatility, or already FAIL), but item (i) as written covers only language models.
+EVIDENCE: catalogue.json screen reasons (dehkordi2026 S2; brini2026 S1: "pretraining may overlap the test period";
+  goel2025rv S2: "realized measures observed up to the forecast date").
+FIX: fixes.json C2-2b extends Part 6's item (i) bullet; widen item (i) to every pretrained model.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-12
+SEVERITY: MINOR
+LOCATION: catalogue.json becker2018 effects bl-logit-hr-d and bl-median6-hr-d, "kinds": ["own-ticker"].
+DEFECT: PR-2.2: "a specification enters every kind its predictors belong to". The entry's own kind_reason names
+  "market-level inputs (S&P 500 return, VIX, yield curve)", yet the kinds omit market-wide, while mw2019 enters
+  market-wide on its SVIX_t^2. No determinability cell changes (market-wide at h 1 to 3 would hold one effect).
+EVIDENCE: catalogue.json becker2018 kind_reason (quoted above).
+FIX: add "market-wide" to both becker2018 effects' kinds and rebuild (catalog instruction; no span fix).
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-13
+SEVERITY: MINOR
+LOCATION: effects_tables.md, section "Evidence PR-5.4 needs per use case and horizon" (column "any 95% lower bound > 0
+  reported" and column "note"); util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py lines 265 and 280.
+DEFECT: (1) The column reads "no" at h 1, 2, 3, 5 and 10 while determinability.json and the note's Part 6 count one
+  effect with a lower bound above 0 at each (derived from a t): two committed outputs disagree on the same count. (2)
+  The note column states "neither SUPPORTED nor REFUTED can hold" (and part 1's "UNDETERMINED by PR-5.4"): that is an
+  E5 verdict (UNDETERMINED) per (u, h), SESOI-free but a verdict, which the brief forbids, and it rests on coverage
+  (C2-5) and grading (C2-1 to C2-3).
+EVIDENCE: effects_tables.md lines 199-206 against determinability.json pr54_by_h[*].lower_bound_above_0.
+FIX: fixes.json C2-13a and C2-13b (the build's strings); rebuild.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-14
+SEVERITY: MINOR
+LOCATION: note status line (lines 14-15).
+DEFECT: "29 reports could not be retrieved without SSRN, a login or a challenge page" overstates: Part 1.2 itself says the
+  routes are recorded for 25; of the other four, cw2005 failed on one read timeout at the Kansas City Fed and kim2013 on
+  a DNS failure (raw/attempts.jsonl), and dh2012's open copy failed TLS verification (Part 8). My one retry of the
+  cw2005 URL also failed (status -1), so the count stands; the wording does not.
+EVIDENCE: tmp/reeval/l1/raw/attempts.jsonl lines for cw2005, kim2013, bbpz2014, prisma2020; raw_attempts.jsonl (lane).
+FIX: fixes.json C2-14.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-15
+SEVERITY: MINOR
+LOCATION: note status line (lines 15-17), Part 5 table header and the paragraph under it, Part 7 item 1, Part 9 item 1.
+DEFECT: Written before the Overtoad's 2026-12-04T01:35:00Z rulings (reports/2026-12-03_lmu-skill-reevaluation/
+  preregistration_phase1_log.md): PR-1.3's values now bind as proposed and candidates (a) to (d) are adopted, the text
+  to change in v1.1. The note still calls the Q6 values unratified and the candidates pending; its "candidate (c)"
+  column is the UNADOPTED alternative (information ratios mapped), and Part 9 item 1 does not list what the ruling
+  leaves open: part A's HIGH verdicts (c, the market Sharpe ratio, the 0.10 rise, delta_3 at short h) contradict
+  now-binding values and, by the ruling's own words, come back as logged amendments before any result is read against
+  them. The counts themselves stand under (a) to (c) as ruled (re-derived above).
+EVIDENCE: preregistration_phase1_log.md rows dated 2026-12-04T01:35:00Z.
+FIX: fixes.json C2-14 (status line), C2-15a, C2-15b (Part 5), C2-15c (Part 9 item 1). Part 7 item 1 should also be
+  recast as "adopted" in the editor's pass (no span given: it is long and overlaps nothing else in fixes.json).
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-16
+SEVERITY: MINOR
+LOCATION: note Part 8 "Unscreened sources the synthesis uses"; catalog m6_2023 (screen_result NOT SCREENED).
+DEFECT: The list omits m6_2023, whose claims the RQ8 synthesis uses (m6-c1 to m6-c3: live forecasting skill and
+  investment performance on 100 assets), a source "reporting a return ... effect, skill or a null" within PR-5.2's
+  scope and screened by neither part. (chronos2024, timesfm2024, film2022, zeng2023 and elsayed2021 report skill on
+  general or exchange-rate benchmarks: arguably outside the return-effect scope, as their eligibility reasons say.)
+EVIDENCE: out/citecheck.json "cited_not_screened"; catalog m6_2023 eligibility reason.
+FIX: fixes.json C2-16; screen m6_2023 in the next pass.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-17
+SEVERITY: NIT
+LOCATION: note Part 2, "Indexes" bullet (lines 215-216).
+DEFECT: "`wg2008` now carries its 15 monthly per-predictor effects": the catalog holds one effect (wg-median15-m); the
+  15 rows sit under per_specification, and statistics_not_mapped says they are not effects.
+EVIDENCE: catalogue.json wg2008 effects (1) and statistics_not_mapped[0].
+FIX: fixes.json C2-17.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-18
+SEVERITY: NIT
+LOCATION: note Part 1.2 row "Kept for full-text assessment"; prisma.json kept_at_screening_never_sought (abm2005).
+DEFECT: abm2005 (Andersen, Bollerslev and Meddahi 2005) is counted among the 41 never sought, while part A sought it
+  (raw keys abm2005 and abm2005_landing [this archived copy, 2026-12-05: "and" replaces the reviewer's comma, which the repository's leak scanner misread]; Part 8: "could not be retrieved"). Consistent with keeping the Q6 stream out of
+  the review's counts, but the note should say so.
+EVIDENCE: prisma.json; build Q6_EXTRA_RAW_KEYS; note Part 8.
+FIX: fixes.json C2-18.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-19
+SEVERITY: NIT
+LOCATION: q6_values_check.md summary table and q6_values_check.json values[delta_3].verdict ("HIGH").
+DEFECT: The one-word verdict reads HIGH; the reading and the note (Part 7 item 8, Part 9 item 1) say "HIGH at short h on
+  a daily-return proxy, SUPPORTED on a realized-variance proxy". A reader of the table alone gets the stronger verdict.
+EVIDENCE: q6_values_check.json values[4].verdict and .reading.
+FIX: in util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py, make the delta_3 verdict string the split one and regenerate.
+
+------------------------------------------------------------------------------------------------------------------------
+ID: C2-20
+SEVERITY: NIT
+LOCATION: catalogue.json wg2008 wg-median15-m and fsc2011 fsc-sop-median16-m ("headline": true on a median);
+  build determinability() Bonferroni k ("k = e['n_specs'] if e.get('headline') and isinstance(e.get('n_specs'), int)").
+DEFECT: B1 marks a median headline when the source names none (its SUMMARY.txt item (4)). The build then widens any
+  such "headline" by n_specs (k 15 for wg2008), which PR-2.2 reserves for a headline CHOSEN among specifications, not a
+  median. Inert today (both fail the screen; neither has a bound) but it would bite under the per-claim reading (C2-3).
+EVIDENCE: catalogue.json; build source line 400.
+FIX: mark medians headline false with median_of_specs true (as becker2018, nrtz2014 and kp2013 do), or exempt
+  median_of_specs from widening in the build.
