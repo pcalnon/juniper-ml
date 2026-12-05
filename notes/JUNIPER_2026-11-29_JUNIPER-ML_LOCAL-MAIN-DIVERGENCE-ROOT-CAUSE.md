@@ -109,6 +109,22 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   `git reset --keep origin/main` in the checkout that has `main` checked out, which keeps untracked files and
   unrelated edits, and refuses, changing nothing, when an edit or untracked file is in its way. A `main` that is
   only behind is fast-forwarded instead.
+  A later constraint on that repair: a rebase of `main` detaches the checkout, and `git worktree list --porcelain`
+  says `detached`. Both backends still record the branch in `head-name` (`rebase-merge/head-name` or
+  `rebase-apply/head-name`, the text `refs/heads/main`). Repair treats that worktree as the checkout that has
+  `main`. When local `main` is ahead of or behind `origin/main`, a dry run and `repair --apply` both exit 1,
+  leave `refs/heads/main` and the rebase directory where they are, and create no backup branch. When the two are
+  the same commit, repair exits 0 with `LEVEL` and leaves the rebase. A plain `git switch --detach` writes no
+  `head-name`. A rebase whose `head-name` is another branch is that other branch. In both, repair levels `main`
+  with `update-ref` and leaves that worktree alone. A linked worktree whose directory was removed stays listed
+  until `git worktree prune`. `head-name` is then read from `<common-git-dir>/worktrees/<id>/`, so a removed
+  worktree that is mid-rebase of `main` is still refused, and `status` and `repair` no longer exit 2 on the
+  missing path. A removed worktree that still shows `branch refs/heads/main`, with nothing in progress, is
+  leveled with `update-ref` (`reset --keep` cannot run there). The git-dir lookup ignores `GIT_DIR`,
+  `GIT_WORK_TREE`, and `GIT_COMMON_DIR`, so an inherited `GIT_DIR` pointing at the primary git dir does not hide
+  a rebase of `main` in another worktree. A worktree the list still records as `branch refs/heads/main` whose
+  git dir cannot be read is refused, and the ref stays. Operator wording:
+  [§ Utility Script Reference](../docs/REFERENCE.md#utility-script-reference).
 - **`guard --apply`** installs `util/git_hooks/prepare-commit-msg` and `util/git_hooks/pre-rebase` into the
   hooks directory and sets `branch.main.rebase=false` and `branch.main.mergeoptions=--ff-only`. `pull.rebase=true`
   stays for every other branch. It refuses a hook that is not its own, or a setting that holds another value.
