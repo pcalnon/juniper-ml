@@ -41,8 +41,9 @@ would record the old index against ``origin/main``, deleting files upstream had 
 still listed with main checked out, but whose directory is gone, is refused for the same reason: ``mv`` (rather
 than ``git worktree move``) leaves a live checkout at the new path, and ``update-ref`` would stage that revert
 there. ``git worktree prune`` deletes the admin directory, so that moved checkout stops being a repository.
-Run ``git worktree repair`` in the moved directory, or move it back, then re-run; repair then levels it with
-``reset --keep``. A directory that was deleted is leveled with ``update-ref`` only after ``git worktree prune``.
+Run ``git worktree repair`` in the moved directory, or move it back, then re-run. An ahead main is then leveled
+with ``reset --keep``; an only-behind main fast-forwards with ``merge --ff-only``. A directory that was deleted
+is leveled with ``update-ref`` only after ``git worktree prune``.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 

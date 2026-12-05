@@ -120,9 +120,29 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   until `git worktree prune`. `head-name` is then read from `<common-git-dir>/worktrees/<id>/`, so a removed
   worktree that is mid-rebase of `main` is still refused, and `status` and `repair` no longer exit 2 on the
   missing path. A registration that still shows `branch refs/heads/main` after the directory was moved or
-  deleted is refused: `mv` leaves a live checkout, and `update-ref` would leave its index as a staged revert of
-  upstream. `git worktree repair` in the moved directory, then `repair --apply`, levels it with `reset --keep`.
-  A deleted directory is leveled with `update-ref` only after `git worktree prune`. The git-dir lookup ignores `GIT_DIR`,
+  deleted is refused. Porcelain keeps the old path (`prunable gitdir file points to non-existent location`) and
+  the first line still says `checked out in` that path. A dry run and `repair --apply` both exit 1, whether
+  `main` is ahead or only behind, leave the ref where it is, and create no backup. The refusal is one line. It
+  starts `REFUSED: <path> is registered with main checked out, but that directory is gone.` and continues: a
+  moved worktree still has the branch, and moving the ref would leave its index as a staged revert of upstream;
+  if you moved it, run `git worktree repair` in the moved directory (or move it back), then re-run; do not prune
+  a moved worktree, because `git worktree prune` deletes its admin directory and it stops being a repository; if
+  you deleted it, `git worktree prune` drops the registration, then re-run. It ends `Nothing was changed.`
+  `status` does not print that line. A DIVERGED main exits 1. A BEHIND main exits 0 and suggests a fast-forward
+  or `repair --apply`, which then refuses. `mv` leaves a live checkout. `git worktree move` does not hit the
+  refusal: it updates the registration. `git worktree repair` with no arguments, run in the moved directory,
+  writes `repair: gitdir incorrect: <common-git-dir>/worktrees/<id>/gitdir` on stderr, and the list then names
+  the new path. Moving the directory back does not print that line; the list already names the registered path.
+  The re-run is `reset --keep` when `main` is ahead and `merge --ff-only` when it is only behind.
+  `update-ref` under the moved checkout would stage an add of each local-only file, a delete of each file only
+  upstream added, and a modification of a file the local commits changed. The next commit would record that,
+  including the deletion. Do not `git worktree prune` a moved worktree. On git 2.43 the prune is silent and
+  deletes the admin directory; `git worktree prune -v` prints
+  `Removing worktrees/<id>: gitdir file points to non-existent location` on stderr. Either way, `git status` in
+  the moved checkout exits 128 (`fatal: not a git repository: <common-git-dir>/worktrees/<id>`). Prune is for a
+  directory that was deleted; the repair after that prune is `update-ref`, and the first line is then
+  `not checked out in any worktree`. When the two refs are already the same commit, repair exits 0 with `LEVEL`
+  and does not print the refusal; the first line still names the missing path. The git-dir lookup ignores `GIT_DIR`,
   `GIT_WORK_TREE`, and `GIT_COMMON_DIR`, so an inherited `GIT_DIR` pointing at the primary git dir does not hide
   a rebase of `main` in another worktree. A worktree the list still records as `branch refs/heads/main` whose
   git dir cannot be read is refused, and the ref stays. Operator wording:
