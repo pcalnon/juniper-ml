@@ -10626,6 +10626,7 @@ The duplicate flag needs every score still in the window to format as the same `
 - An older different score blocks the flag until it ages out. At a window of 0 nothing ages out, so it blocks the flag until `clear_worker` drops the row. With `duplicate_window=3`, the series `0.10`, `0.50`, `0.50` does not flag; the next `0.50` drops `0.10` and flags. `total_results` is then `3`, the retained window.
 - A later different score clears the flag on that result.
 - The message is `duplicate_scores: 1/<n> unique (hash=<8 hex>)`. `<n>` is how many scores are still in the window (3 through `duplicate_window`, for a window of 3 or more). The hash is the first 8 hex characters of SHA-256 over `str(sorted(raw_scores))`, not over the six-decimal text, so two windows that print as one score can carry different hashes.
+- A NaN score is not stale and not perfect, and a NaN duration is not fast. `not (score <= bound)` would call that NaN perfect, and `not (duration >= bound)` would call it fast; both agree with the strict comparisons on every finite value the other tests send. Three NaN scores print `nan` and flag. A check that keeps only scores equal to themselves drops every NaN (`nan != nan`) and leaves that worker clean. Infinity is past the perfect bound.
 
 ### What the warning does
 
@@ -10642,7 +10643,7 @@ Both lines log at WARNING. `check_result` logs `ANOMALY: worker=<id> task=<id> a
 | `total_results` stuck at 10 | The default window keeps the last 10 |
 | The result was accepted | Expected. The detector only warns |
 
-Gate, all under `juniper-service-core/tests/`: `test_t2_workers.py` (`test_anomaly_detector_flags_and_passes`, `test_anomaly_detector_duplicate_scores`); `test_workers_coverage.py` (`test_anomaly_detector_trims_history_to_duplicate_window`, `test_anomaly_detector_clear_worker`, `test_submit_result_logs_anomaly_but_still_accepts`); `test_t2_worker_coordinator.py` (`test_anomaly_detector_skipped_when_score_is_none`); `test_anomaly_detector_edges.py` (the strict bounds and the six-decimal duplicate window); `test_submit_result_anomaly_accepts.py` (the missing-duration and zero-score submit paths); `test_anomaly_detector_window_refusal.py` (a window of 1 or 2 is refused; built past the refusal, it never flags; a negative window stays accepted and never flags).
+Gate, all under `juniper-service-core/tests/`: `test_t2_workers.py` (`test_anomaly_detector_flags_and_passes`, `test_anomaly_detector_duplicate_scores`); `test_workers_coverage.py` (`test_anomaly_detector_trims_history_to_duplicate_window`, `test_anomaly_detector_clear_worker`, `test_submit_result_logs_anomaly_but_still_accepts`); `test_t2_worker_coordinator.py` (`test_anomaly_detector_skipped_when_score_is_none`); `test_anomaly_detector_edges.py` (the strict bounds and the six-decimal duplicate window); `test_submit_result_anomaly_accepts.py` (the missing-duration and zero-score submit paths); `test_anomaly_detector_window_refusal.py` (a window of 1 or 2 is refused; built past the refusal, it never flags; a negative window stays accepted and never flags). `test_anomaly_detector_nonfinite.py` pins a NaN score and a NaN duration (neither is fast, perfect, or stale) and three NaN scores as one duplicate.
 
 Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordinator.py` `submit_result`.
 
