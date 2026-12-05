@@ -43,7 +43,11 @@ than ``git worktree move``) leaves a live checkout at the new path, and ``update
 there. ``git worktree prune`` deletes the admin directory, so that moved checkout stops being a repository.
 Run ``git worktree repair`` in the moved directory, or move it back, then re-run. An ahead main is then leveled
 with ``reset --keep``; an only-behind main fast-forwards with ``merge --ff-only``. A directory that was deleted
-is leveled with ``update-ref`` only after ``git worktree prune``.
+is leveled with ``update-ref`` only after ``git worktree prune``. A directory at the registered path that is
+not a worktree of this repository is refused too. It may have no ``.git`` entry, so ``reset`` or ``merge``
+walks up into the enclosing checkout, or it may be a different clone whose ``.git`` is its own. Either way
+the command moves that checkout's current branch, and those commits are not the local ``main`` commits the
+backup branch keeps.
 When main is only behind, it fast-forwards and makes no backup. Without ``--apply`` it prints the plan and
 changes nothing.
 
@@ -501,6 +505,28 @@ def diverged_report(snap: Snapshot) -> list[str]:
     return lines
 
 
+def _checkout_is_this_repository(git: Git, checkout: Path) -> bool:
+    """True when ``checkout`` is a worktree of this repository and git will not walk up out of it.
+
+    The worktree list keeps a path after that directory is removed. Creating the path again, either as an
+    empty directory or as a different clone, leaves the list saying ``branch refs/heads/main``. ``reset``
+    and ``merge`` then run in whatever repository git finds there. The backup this repair creates keeps
+    only this repository's local main.
+    """
+    marker = checkout / ".git"
+    if not (marker.is_symlink() or marker.is_file() or marker.is_dir()):
+        return False
+    top = _git_stdout(checkout, "rev-parse", "--path-format=absolute", "--show-toplevel")
+    common = _git_stdout(checkout, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    ours = _git_stdout(git.cwd, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if not top or not common or not ours:
+        return False
+    try:
+        return os.path.samefile(top, checkout) and os.path.samefile(common, ours)
+    except OSError:
+        return False
+
+
 def operations_in_progress(git: Git, checkout: Path) -> list[str] | None:
     """Markers in ``checkout``'s git dir, or None when that git dir cannot be read.
 
@@ -553,6 +579,20 @@ def cmd_repair(git: Git, args: argparse.Namespace) -> int:
                 "If you moved it, run `git worktree repair` in the moved directory (or move it back), then re-run. "
                 "Do not prune a moved worktree: `git worktree prune` deletes its admin directory and it stops being a repository. "
                 "If you deleted it, `git worktree prune` drops the registration, then re-run. Nothing was changed."
+            )
+            return 1
+        if not _checkout_is_this_repository(git, checkout):
+            # The path is a directory again, but it is not this worktree. An empty directory makes git walk
+            # up into the enclosing checkout. A different clone at the same path has its own .git, so
+            # show-toplevel matches the path and reset --keep moves that clone's current branch. The
+            # commits it drops are not on the backup created below, and this repository's main stays put.
+            print(
+                f"REFUSED: {checkout} is registered with main checked out, but that directory is not a worktree of this repository. "
+                "It has no .git entry, or its git dir belongs to a different clone, so git reset or git merge there would move that checkout's current branch. "
+                "Those commits are not kept on the backup. "
+                "If you moved this worktree, run `git worktree repair` in the moved directory (or move it back), then re-run. "
+                "Do not prune a moved worktree: `git worktree prune` deletes its admin directory and it stops being a repository. "
+                "Nothing was changed."
             )
             return 1
     # A linked worktree can be absent from the worktree list (its gitdir file is missing, empty, or

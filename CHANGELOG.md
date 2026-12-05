@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`util/local_main_sync.py` `repair` does not reset a different repository sitting at a registered checkout of `main`.**
+  After `mv` or a delete, `git worktree list` still says `branch refs/heads/main` at the old path. Creating that
+  path again as another clone makes the path exist, so the missing-directory refusal does not run, and
+  `repair --apply` ran `git reset --keep origin/main` there. That moved the other clone's current branch and
+  deleted commits that were not on the backup (which keeps only this repository's local `main`). A dry run and
+  `--apply` now exit 1. The same refusal covers a directory with no `.git` entry, where `reset` or `merge`
+  would walk up and move the enclosing checkout's branch. A real worktree of this repository, including one
+  nested inside the clone, is still leveled with `reset --keep`.
 - **`util/local_main_sync.py` `repair` refuses a rebase of `main`.** A rebase detaches HEAD, so the worktree
   list no longer says `branch refs/heads/main` and repair treated `main` as checked out nowhere. `repair --apply`
   then moved `refs/heads/main` with `update-ref` while `rebase-merge` or `rebase-apply` was still running.
