@@ -20,7 +20,8 @@ row.
 
 This tests that candidate without the browser. It takes the lane's measured timeline (the ``after`` of each
 change's innermost record, as the release trace reads it; it refuses a transcript whose innermost records do not
-alternate) and runs canopy's watchdog function, verbatim
+alternate, or whose changes a walk of the records in push order reads differently, item 24's repair, made in
+round 1 of Phase 12's review) and runs canopy's watchdog function, verbatim
 in logic (``dashboard_manager.py:2527-2546`` at ``60ae1870``), on samples every ``P`` ms starting at phase
 ``phi``, for every ``phi`` in ``[0, P)`` at ``--step`` ms, and for several periods ``P``:
 
@@ -73,6 +74,25 @@ def lane_timeline(lane_log):
     for t, _i, after in inner:
         by_t[t] = after
     return sorted(by_t.items())
+
+
+def push_order_differences(lane_log):
+    """Records on which a walk of the lane records in PUSH order and the type selection disagree, plus an order check.
+
+    The release trace's ``push_order_walk`` and ``push_order_differences`` explain: a record whose ``before`` equals
+    the state so far is a change, any other re-logs one, and the walk reads no type, so it finds a disable and an
+    enable carried only by non-thunk records, which leave no alternation break (item 24's repair, made in round 1 of
+    Phase 12's review; round 3 of Phase 11's, Lane 11-R3B, found this file blind to them).
+    """
+    walk, state = [], lane_log[0][1] if lane_log else None
+    for i, (_t, before, after, _types) in enumerate(lane_log):
+        if before == state:
+            walk.append(i)
+            state = after
+    typed = [i for _t, i in sorted((t, i) for i, (t, _b, _a, types) in enumerate(lane_log) if types in ("", "SET_LAYOUT"))]
+    both = set(walk) & set(typed)
+    order_same = [i for i in walk if i in both] == [i for i in typed if i in both]
+    return len(set(walk) ^ set(typed)) + (0 if order_same else 1)
 
 
 def clamp_windows(gate_log):
@@ -138,8 +158,13 @@ def main() -> int:
     if breaks:
         # A lane change logged only by a non-thunk record would be missing from the timeline (round 2 of Phase 11's
         # review, Lane 11-R2B), and every replayed fire would rest on a timeline with holes in it. A disable and the
-        # enable after it, both logged only so, leave no break and are not caught here (round 3, Lane 11-R3B).
+        # enable after it, both logged only so, leave no break (round 3, Lane 11-R3B); the push-order check below
+        # catches them.
         print(f"!! {breaks} alternation breaks in the innermost lane records: the timeline is incomplete; refusing", file=sys.stderr)
+        return 2
+    diffs = push_order_differences(raw["lane"])
+    if diffs:
+        print(f"!! {diffs} differences between the push-order walk and the type selection: the timeline is incomplete or backdated; refusing", file=sys.stderr)
         return 2
     timeline = lane_timeline(raw["lane"])
     clamps = clamp_windows(raw["gate"])
