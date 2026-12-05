@@ -3,7 +3,7 @@ C2.1-01	PASS	store flip true, glyph 🌙→☀️, html.dark-mode added, body bg
 C2.1-02	PASS	theme persists across reload (store=true, class present); glyph desync on mount → F-CANOPY-001 (not a row expectation)	C2.1-02__reload-glyph-desync.png
 C2.1-03	PASS	welcome modal opened on first visit (fresh profile), fired after params-init	C2.1-03__open.png
 C2.1-04	PASS	Get Started click → localStorage juniper_canopy_welcomed="1", modal closed; reload → no reopen	—
-C2.4-01	PASS	initial layout children "WS: --", backgroundColor #6c757d grey (verified via /dashboard/_dash-layout JSON)	—
+C2.4-01	PASS	initial layout children "WS: --", backgroundColor #6c757d gray (verified via /dashboard/_dash-layout JSON)	—
 C2.4-03	PASS	"WS: Connected" bg rgb(40,167,69) #28a745 on healthy stack; recovery-verified twice	C2.4-03__recovered.png,C2.4-03__recovered2.png
 C2.4-06	PASS	"WS: Reconnecting" bg rgb(255,193,7) #ffc107 rendered during 6s-delayed reconnect induction (client closed/reconnecting attempts:1)	C2.4-07__down-state.png
 C2.4-07	PASS	"WS: Offline" bg rgb(220,53,69) #dc3545 rendered during pre-connect window (t=+806ms..~11s after reload); also text-probed at +6.3s on an earlier load	C2.4-07__offline-red.png
