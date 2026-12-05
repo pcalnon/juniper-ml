@@ -1,0 +1,158 @@
+[
+ {
+  "id": "F2-4a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "dollar-weighted per stock, averaged over stocks: 3.22 bp from the midpoint, 2.73 bp from the micro-price; a round trip at the spread pays one effective spread\"",
+  "new": "dollar-weighted across each stock's trades and again across stocks (Table 1 note), trades in the first and last five minutes of the day and block trades excluded: 3.22 bp from the midpoint, 2.73 bp from the micro-price (stock-level midpoint percentiles: median 3.02, 95th 7.78 bp); a round trip at the spread pays one effective spread; no commission\""
+ },
+ {
+  "id": "F2-4b",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"verdict\": \"HIGH\",\n        \"range\": \"round trip at small size (spread only)",
+  "new": "\"verdict\": \"UNSOURCEABLE as PR-1.3 defines c (no source prices commission at small size); HIGH on the spread component alone\",\n        \"range\": \"round trip at small size (spread only)"
+ },
+ {
+  "id": "F2-4c",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"reading\": \"10 bp is about three times the 2015 S&P 500 round trip and the DJIA stocks' recent spread, and twice the 2014 NYSE mode, so it is conservative for the small-size trading PR-1.3 describes;",
+  "new": "\"reading\": \"The spread component alone is 3 to 5 bp a round trip, so 10 bp is HIGH for it: about three times the 2015 S&P 500 round trip and the DJIA stocks' recent spread, and twice the 2014 NYSE mode. PR-1.3's c also includes commission at small size, which no source here prices, so the sources bracket c (spread-only round trips below, institutional round trips above) without placing it: 10 bp is HIGH only if a small trade's commission is below about 5 to 7 bp a round trip;"
+ },
+ {
+  "id": "F2-2a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"statistic\": \"average fee below 31 to 32 bp a year in each of the eight cheapest deciles (80% of stocks)\"",
+  "new": "\"statistic\": \"average fee per fee-sorted decile, deciles 1 to 8: 3, 9, 11, 12, 13, 15, 19 and 31 bp a year (Table 2, Panel A; decile 1 holds the largest stocks on average, mean capitalization 15.33 billion dollars); 'below 31 bp' is decile 8's value, not a typical fee\""
+ },
+ {
+  "id": "F2-2b",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"verdict\": \"SUPPORTED\",\n        \"range\": \"general-collateral fees of 0.17% (value-weighted, 2000-2001) to about 0.31% (the eight cheapest deciles' upper bound, 2004-2012) and indicative-fee buckets of 0.25% to 0.375% (2010-2018), with a mode of 0.50% at times in 2016\",",
+  "new": "\"verdict\": \"HIGH against realized loan fees (only Markit's indicative fee reaches the range)\",\n        \"range\": \"realized general-collateral fees of about 0.03% to 0.19% (fee deciles 1 to 7, 2004-2012; 0.31% in decile 8) and 0.17% (value-weighted, 2000-2001); Markit indicative fees rounded into buckets such as 0.25% and 0.375% until 2018, the distribution's mode at times 0.50% in 2016\","
+ },
+ {
+  "id": "F2-2c",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"reading\": \"The lower half of 0.25% to 0.5% matches the general-collateral evidence; 0.5% is reached only as a 2016 mode, so a typical value is 0.17% to 0.375%, which over a 63-session short costs about 4 to 9 bp, not PR-1.3's 6 to 13 bp. PR-1.3's conclusion that the fee is of the order of c at h 63 holds at 0.25% to 0.375% (6 to 9 bp).",
+  "new": "\"reading\": \"Realized general-collateral loan fees sit below 0.25%: 0.17% value-weighted in 2000-2001 and 0.03% to 0.19% across the seven cheapest fee deciles in 2004-2012 (decile 8: 0.31%). Only Markit's indicative fee, a rounded estimate, reaches 0.25% to 0.375%, and 0.5% only as a 2016 mode. A 63-session short therefore costs about 1 to 4 bp at realized fees (6 to 9 bp at the indicative buckets), not PR-1.3's 6 to 13 bp, so PR-1.3's conclusion that the fee is of the order of c at h 63 holds only at the indicative level."
+ },
+ {
+  "id": "F2-1a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"setting\": \"S&P 500, 1990 to 2014, buy-and-hold at the paper's four rebalancing horizons\", \"statistic\": \"annualized Sharpe ratios 0.39 to 0.46\"",
+  "new": "\"setting\": \"S&P 500, buy-and-hold at the paper's four rebalancing horizons; the excerpt's 0.39 to 0.46 is the 2007-2014 subperiod (the Global Financial Crisis); Table 7 gives 0.45 to 0.52 over 1990-2014 and 0.48 to 0.59 over 1990-2006\", \"statistic\": \"annualized Sharpe ratios 0.39 to 0.46 (2007-2014)\""
+ },
+ {
+  "id": "F2-5a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"setting\": \"the S&P 500 index as the benchmark of a stock-picking study, weekly, out of sample 2002 to 2021\", \"statistic\": \"annualized Sharpe ratio 0.40\"",
+  "new": "\"setting\": \"the S&P 500 index as the benchmark of a stock-picking study, weekly, out of sample 2002 to 2021; the source's Sharpe ratio is return p.a. over volatility p.a. with no risk-free rate subtracted (Table 4: 6.60% over 16.70%)\", \"statistic\": \"annualized return-to-volatility ratio 0.40 (not an excess-return Sharpe ratio)\""
+ },
+ {
+  "id": "F2-1b",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"range\": \"0.37 (1871-2003) and 0.42 (1926-2015) over the long samples; 0.39 to 0.46 over 1990-2014, 0.40 over 2002-2021 and 0.51 over 1987-2016 (S&P 500)\",",
+  "new": "\"range\": \"0.37 (1871-2003) and 0.42 (1926-2015) over the century-long samples; 0.51 over 1987-2016 and 0.45 to 0.52 over 1990-2014 (S&P 500; 0.39 to 0.46 in 2007-2014); 0.40 over 2002-2021 is a return-to-volatility ratio without the risk-free rate\","
+ },
+ {
+  "id": "F2-1c",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"reading\": \"0.50 matches only the 1987-2016 S&P 500 and is about 0.1 above the century-long samples, the 1990-2014 range and the 2002-2021 window that overlaps the study.",
+  "new": "\"reading\": \"0.50 is about 0.1 above the century-long samples (0.37, 0.42), the long-run setting PR-1.3 names, and inside the 25- to 30-year S&P 500 windows ending in 2014 and 2016 (0.45 to 0.52); the 2002-2021 figure (0.40) is not an excess-return Sharpe ratio. HIGH holds against the century-long samples only."
+ },
+ {
+  "id": "F2-9a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "A larger Delta(S^2) raises SESOI_U2,h, which makes absence easier to conclude (PR-1.3's rationale on larger SESOIs).\",",
+  "new": "A larger Delta(S^2) raises SESOI_U2,h, which makes absence easier to conclude (PR-1.3's rationale on larger SESOIs). All four sources concern timing the market index at a monthly horizon, not single stocks at 1 to 63 sessions, and none states a minimum rise an investor acts on: 'economically meaningful' and 'economically significant' describe the reported R2, so they are read here as the smallest rises the sources name, not as thresholds.\","
+ },
+ {
+  "id": "F2-3a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"verdict\": \"HIGH\",\n        \"range\": \"between close competitors, 0% to 3% on a realized-variance proxy (HAR variants) and 3% to 4% on daily squared returns (GARCH variants);",
+  "new": "\"verdict\": \"SUPPORTED on realized-variance and noise-floor-removed ratios (ruling (d)); on the raw daily-squared-return ratio a caution, not a verdict\",\n        \"range\": \"between close competitors, 0% to 3% on a realized-variance proxy (HAR variants) and 3% to 4% on daily squared returns (GARCH variants: the four asymmetric models 2.7% to 3.2% below GARCH(1,1), each significant at 1% at one day in BEK's Table 6; the 60-day historical variance 3.8% above);"
+ },
+ {
+  "id": "F2-3b",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "the same pair of models shows 20% to 29% of its realized-variance difference (BEK, one index and period), so a 2% margin on that proxy admits a model about 7% to 10% worse on realized variance: permissive at short h, as the result review's L1F-9 argued.",
+  "new": "the same pair of models shows 20% to 35% of its realized-variance difference (BEK, one index and period, the four asymmetric models and the 60-day historical variance), so a 2% margin on that proxy corresponds to about 6% to 10% on realized variance: L1's inference, not a figure a source reports. BEK's Table 6 marks the four asymmetric models' 2.7% to 3.2% gains over GARCH(1,1) on squared returns as significant at 1%, so gaps of that size were told apart there, and 2% lies below them. The Overtoad's ruling (d) states delta_3 on the ratio after the proxy's measured noise floor is removed, which answers the compression L1F-9 named; on such ratios the realized-variance figures are the guide, and 2% sits at the close-competitor end (Brini; and zhang2023's HAR-D variants on 93 large S&P 500 stocks, 2015-2021, 0% to 5% apart at one day)."
+ },
+ {
+  "id": "F2-6a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"setting\": \"IBM, daily conditional variance, January 1993 to December 2003; RiskMetrics against a 60-day rolling window\"",
+  "new": "\"setting\": \"IBM, daily conditional variance; data January 1993 to December 2003, the comparison January 1994 to December 2003 (Table 4 note; the first 272 observations start RiskMetrics); RiskMetrics against a 60-day rolling window\""
+ },
+ {
+  "id": "F2-7a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"setting\": \"50 assets (40 equities, 5 currencies, 5 futures), daily realized variance from 5-minute returns, h 1, 5 and 22\", \"statistic\": \"mean QLIKE ratios:",
+  "new": "\"setting\": \"50 assets (40 US large-capitalization stocks with complete 2015-2026 data, 5 currency pairs and 5 futures from 2009), daily realized variance from 5-minute returns, point-in-time targets at h 1, 5 and 22; equities' out-of-sample window 1,764 days at h 1\", \"statistic\": \"means over the 50 assets of per-asset QLIKE ratios (Table 6; not a ratio of pooled mean losses), HAR-J and HAR-RS against the regression HAR of footnote 10:"
+ },
+ {
+  "id": "F2-4d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "   - c = 10 bp a round trip: **HIGH** for the small-size setting PR-1.3 states. S&P 500 stocks' effective spread, a\n     round trip at small size, averaged 3.22 bp from the midpoint (2.73 bp from the micro-price) in a December 2015\n     week [hagstromer2021: q6-hag-c2]; the DJIA stocks' relative bid-ask spread fell from about 5 bp in 2004 to about\n     3 bp in the years to 2017 [becker2018: bl-c5]; NYSE effective spreads had a mode near 5 bp in 2014 [cz2022:\n",
+  "new": "   - c = 10 bp a round trip: **UNSOURCEABLE as defined, HIGH on the spread component alone**: PR-1.3's c includes\n     commission at small size, which no source here prices. S&P 500 stocks' effective spread, a round trip at small\n     size, averaged 3.22 bp from the midpoint (2.73 bp from the micro-price), dollar-weighted across stocks, in a\n     December 2015 week [hagstromer2021: q6-hag-c2]; the DJIA stocks' relative bid-ask spread fell from about 5 bp\n     in 2004 to about 3 bp in the years to 2017 [becker2018: bl-c5]; NYSE effective spreads had a mode near 5 bp in\n     2014 [cz2022:\n"
+ },
+ {
+  "id": "F2-2d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "   - The general-collateral borrow fee, 0.25% to 0.5% a year: **SUPPORTED** at its lower end. 17 bp value-weighted in\n     2000-2001 [davolio2002: q6-dav-c2], below 31 bp in each of the cheapest eight fee deciles in 2004-2012 [dd2014:\n     q6-dd-c3], and indicative-fee buckets of 25 and 37.5 bp until 2018 [dkr2025: q6-dkr-c4], with a mode of 50 bp at\n     times in 2016 [dkr2025: q6-dkr-c3]. A 63-session short pays about 4 to 9 bp, not 6 to 13.",
+  "new": "   - The general-collateral borrow fee, 0.25% to 0.5% a year: **HIGH against realized loan fees**. 17 bp\n     value-weighted in 2000-2001 [davolio2002: q6-dav-c2]; in 2004-2012 the fee-sorted deciles 1 to 8 average 3, 9,\n     11, 12, 13, 15, 19 and 31 bp, so the source's \"below 31 bp\" is decile 8's value [dd2014: q6-dd-c3, q6-dd-c4].\n     Only Markit's indicative fee, rounded into buckets such as 25 and 37.5 bp until 2018 [dkr2025: q6-dkr-c4], with\n     a mode of 50 bp at times in 2016 [dkr2025: q6-dkr-c3], reaches the range. A 63-session short pays about 1 to 4 bp\n     at realized fees (6 to 9 bp at the indicative buckets), not 6 to 13."
+ },
+ {
+  "id": "F2-1d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "0.39 to 0.46 for the S&P 500 over\n     1990-2014 [rrz2016: rrz-c5] and 0.40 over 2002-2021, the window nearest the study's [we2023: we-c4]. It matches\n     only the S&P 500's 0.51 of 1987-2016 [gkx2020: q6-gkx-c1].",
+  "new": "0.39 to 0.46 for the S&P 500 in\n     2007-2014 and 0.45 to 0.52 over 1990-2014 [rrz2016: rrz-c5, rrz-c5b, rrz-c5c]; 0.51 over 1987-2016 [gkx2020: q6-gkx-c1].\n     So 0.50 lies inside the 25- to 30-year windows ending in 2014 and 2016 and about 0.1 above the century-long\n     samples; HIGH holds against the latter only. The 0.40 for 2002-2021 [we2023: we-c4] is a return-to-volatility\n     ratio without the risk-free rate, not an excess-return Sharpe ratio."
+ },
+ {
+  "id": "F2-3c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "   - delta_3 = 0.02: **HIGH at short h on a daily-return proxy, SUPPORTED on a realized-variance proxy**. On",
+  "new": "   - delta_3 = 0.02: **SUPPORTED on realized-variance and noise-floor-removed ratios (ruling (d)); a caution, not a\n     verdict, on the raw daily-return-proxy ratio**. On"
+ },
+ {
+  "id": "F2-3d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "That is\n     20% to 29% of the realized-variance difference (L1's arithmetic), so a 2% margin on U3's h-1 proxy (RV_1 =\n     y_1^2) admits a model about 7% to 10% worse on realized variance. The proxy's additive noise term, QL under\n     squared returns minus QL under realized variance, is near-constant across models (1.17 to 1.20). That is the\n",
+  "new": "That is\n     20% to 35% of the realized-variance difference across the four asymmetric models and HIS (L1's arithmetic), so a\n     2% margin on U3's h-1 proxy (RV_1 = y_1^2) corresponds to about 6% to 10% on realized variance; but BEK's Table 6\n     marks each asymmetric model's 2.7% to 3.2% gain over GARCH(1,1) on squared returns as significant at 1%, so gaps\n     of that size were told apart, and ruling (d) puts delta_3 on the ratio with the proxy's noise floor removed.\n     The proxy's additive noise term, QL under squared returns minus QL under realized variance, is near-constant across\n     models (1.17 to 1.20). That is the\n"
+ },
+ {
+  "id": "F2-3e",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "   cataloged sources (8 new), each excerpt verified, each derived number computed twice. Verdicts: c = 10 bp HIGH;\n   the borrow fee SUPPORTED at 0.25% to 0.375%; the market Sharpe ratio 0.50 HIGH; the 0.10 rise HIGH; delta_3 = 0.02\n   HIGH at short h on a daily-return proxy, SUPPORTED on realized variance.",
+  "new": "   cataloged sources (8 new), each excerpt verified, each derived number computed twice. Verdicts, as corrected by\n   the part-2 result review: c = 10 bp UNSOURCEABLE as defined (HIGH on the spread component alone); the borrow fee\n   HIGH against realized fees; the market Sharpe ratio 0.50 HIGH against the century-long samples only; the 0.10 rise\n   HIGH; delta_3 = 0.02 SUPPORTED on realized-variance and noise-floor-removed ratios."
+ },
+ {
+  "id": "F2-1e",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "{\"key\": \"rrz2016\", \"claims\": [\"rrz-c5\"],",
+  "new": "{\"key\": \"rrz2016\", \"claims\": [\"rrz-c5\", \"rrz-c5b\", \"rrz-c5c\"],"
+ },
+ {
+  "id": "F2-2e",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "{\"key\": \"dd2014\", \"claims\": [\"q6-dd-c1\", \"q6-dd-c2\", \"q6-dd-c3\"],",
+  "new": "{\"key\": \"dd2014\", \"claims\": [\"q6-dd-c1\", \"q6-dd-c2\", \"q6-dd-c3\", \"q6-dd-c4\"],"
+ },
+ {
+  "id": "F2-3f",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"q6-bek-c8\", \"q6-bek-c9\"],",
+  "new": "\"q6-bek-c8\", \"q6-bek-c9\", \"q6-bek-c10\", \"q6-bek-c11\"],"
+ },
+ {
+  "id": "F2-10a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "\"statistic\": \"QLIKE Diebold-Mariano-West t 1.94 with the daily-squared-return proxy (significant at 10%), significant at 5% with each intraday realized-variance proxy\"},",
+  "new": "\"statistic\": \"QLIKE Diebold-Mariano-West t 1.94 with the daily-squared-return proxy (significant at 10%), significant at 5% with each intraday realized-variance proxy\"},\n            {\"key\": \"zhang2023\", \"claims\": [\"q6-zhang-c1\", \"q6-zhang-c2\"], \"setting\": \"93 of the 100 largest S&P 500 stocks with data over 2011-2021 (survivors), daily realized variance from intraday prices, test July 2015 to June 2021, one day ahead\", \"statistic\": \"mean QLIKE at one day: HAR-D fitted per stock 0.190, pooled ('Universal') 0.190, pooled with market features ('Augmented') 0.180, a 5% gap between close HAR variants (Table 3, Panel A)\"},"
+ },
+ {
+  "id": "F2-12a",
+  "file": "util/ad-hoc/2026-12-04_lmu_reeval_l1_q6check.py",
+  "old": "(two one-way trades, NYSE-AMEX and large caps)",
+  "new": "(two one-way trades: NYSE-AMEX, and large caps across all 19 markets)"
+ }
+]
