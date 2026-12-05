@@ -3811,6 +3811,7 @@ python3 -m unittest -v tests/test_soak_ledger_status_token.py
 python3 -m unittest -v tests/test_soak_analyse_date_pool.py
 python3 -m unittest -v tests/test_run_suite_gate_metrics.py
 python3 -m unittest -v tests/test_list_runs_classify_guards.py
+python3 -m unittest -v tests/test_list_runs_missing_timestamp.py
 python3 -m unittest -v tests/test_register_close_protocol.py
 python3 -m unittest -v tests/test_stats_summary_render.py
 python3 -m unittest -v tests/test_stats_summary_git_and_confirmed.py
@@ -4171,6 +4172,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   APD-ML-002 (`CascorBandMetricsTest` / `NonFiniteBandValueTest` / `CascorSuiteLoopAcceptanceTest`): `ACCEPTANCE_METRICS` is stated literally and as the union of the column tables plus the pending names (none since juniper-ml#2064, which gave `test_accuracy` its column); `final_accuracy` is refused with its reason (exit 2 through `main`); a `test_accuracy` band no longer warns, and a pending name still warns once before any launch; a cascor `val_accuracy` band gives `pass` / `fail`, never `absent`, end to end through a stub driver writing stats with the real writer; NaN and ±inf fail `min`, `max` and two-sided bands, and a huge int does not overflow.
   juniper-ml#2064, end to end: a `test_accuracy` gate band passes a cell whose final evaluation scored `test` and reads `absent` (so fails) on one whose final block scored `validation`, although that block's accuracy would pass; on cells with no final evaluation it reads `absent`.
 - `tests/test_list_runs_classify_guards.py` -- The `list_runs` classification guards the happy-path suite never reaches -- the arms that REFUSE to classify, which a well-formed run never enters.
+- `tests/test_list_runs_missing_timestamp.py` -- A run id that matches the launcher pattern but is not a calendar date has no `created_utc`, so `--older-than --prune --yes` leaves it. 29 February 2024 is a real old run and is removed. The happy-path suite plants only valid dates, so treating a missing timestamp as old enough stays green there.
 - `tests/test_register_close_protocol.py` -- The defect-register operator pair that #1648/#1717 cannot see: the close protocol itself, distinct from the open-set reader and the status crosscheck.
 - `tests/test_stats_summary_render.py` -- `summary.md` scrape-honesty line collection: which lines the renderer must emit, the conditional class-distribution line, the reason sub-bullet, and `present`/`written` key precedence.
 - `tests/test_stats_summary_git_and_confirmed.py` -- The `summary.md` scrape tri-state and git provenance the producer suite cannot see -- `confirmed` None-is-not-False, the N/A fallback, unavailable git, clean-head, and a decreasing count that must not mint a poll sample. Independent sibling of `test_stats_summary_render.py`; see its header for why both were kept.
@@ -6061,7 +6063,7 @@ A directory is a run only when its name matches `<UTC yyyymmddThhmmssZ>-<4 hex>`
 
 `--json` emits `{run_root, runs, pruned}`. Each row carries `run_id`, `created_utc`, `state`, `experiment` / `ports` from `ports.json` (`data` / `cascor` / `recurrence` only), `cells` (relative paths with `manifest.json` one or two levels down), `has_root_manifest`, and `path`. `--older-than` drops rows whose `created_utc` is missing.
 
-Coverage: `tests/test_list_runs.py` (hermetic `RUN_ROOT` fixtures; no live launcher state).
+Coverage: `tests/test_list_runs.py` and `tests/test_list_runs_missing_timestamp.py` (hermetic `RUN_ROOT` fixtures; no live launcher state). An impossible calendar date has no `created_utc`, so `--older-than` leaves that directory; 29 February 2024 is pruned.
 ### Suite driver
 
 `util/experiments/run_suite.py` expands a suite YAML into cells, then for each cell runs `--up` → `run_experiment.py` → `--down`. It is the Wave 7.1 / 7.5 multi-run layer (plan §13.1 / §13.2). Coverage: `tests/test_run_suite.py`. Shipped suites live under `util/experiments/suites/**` and must pass the R-6 load gate (`tests/test_experiment_suite_yamls.py`).
