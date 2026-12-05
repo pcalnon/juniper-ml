@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.107
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -90,6 +90,7 @@
 - [Required-Context Ruleset Writer](#required-context-ruleset-writer)
 - [Ruleset Scope Guard](#ruleset-scope-guard)
 - [Sibling Packages](#sibling-packages)
+- [Anchors into scanned `.rst` and `.txt` files](#anchors-into-scanned-rst-and-txt-files)
 - [Version History](#version-history)
 - [Build and Release](#build-and-release)
 - [Flood-Remediation CI Gates](#flood-remediation-ci-gates)
@@ -9996,6 +9997,26 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 
 ---
 
+## Anchors into scanned `.rst` and `.txt` files
+
+`validate_directory` scans `.md`, `.markdown`, `.rst`, and `.txt` (`_DOC_EXTENSIONS`). `_target_headings` reads headings from `.md` and `.markdown` only (`_MARKDOWN_SUFFIXES`). An anchor whose target is an existing `.rst` or `.txt` file is accepted once that file exists. `_target_headings` returns before reading the file, so a reStructuredText section title and a markdown heading inside it both stay out of the incoming check.
+
+| Link | Target on disk | Result |
+|---|---|---|
+| `[rst](../guide.rst#install)` | `guide.rst` opens with the section title `Install` over a line of `=`, and later contains `# Install` | no error |
+| `[txt](../notes.txt#install)` | `notes.txt` opens with `# install` | no error |
+| `[md](real.md#install)` | `real.md` has no markdown heading whose id is `install` | `broken anchor [md](real.md#install) -> heading #install not found in real.md` |
+| `[gone](../gone.rst#install)` | no such file | `broken link [gone](../gone.rst#install) -> file not found` |
+| `[gonetxt](../gone.txt#install)` | no such file | `broken link [gonetxt](../gone.txt#install) -> file not found` |
+
+The missing-file line keeps the destination it checked, fragment included. The scan matches the four suffixes as written, so `GUIDE.RST` and `notes.TXT` stay out of the scan.
+
+A same-file anchor is a heading check in every scanned suffix. `validate_file` extracts markdown headings from the file it is reading. In an `.rst` file, `[text](#install)` is `broken anchor #install (heading not found)` when the only `Install` is a section title, and it is clean when the file contains `# Install`. In a `.txt` file, `[text](#install)` is clean when the file contains `# install`.
+
+Source: `juniper-doc-tools/juniper_doc_tools/check_doc_links.py` (`_DOC_EXTENSIONS`, `_MARKDOWN_SUFFIXES`, `_target_headings`, the same-file branch and the `file not found` line in `validate_file`). The regression pin is [juniper-ml#2821](https://github.com/pcalnon/juniper-ml/pull/2821).
+
+---
+
 ## Version History
 
 > **Four version numbers below are claimed twice** — `0.6.19`, `0.6.27`, `0.6.40` and
@@ -10066,6 +10087,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.107 | 2026-12-04 | Anchors into a scanned `.rst` or `.txt` file are accepted once the file exists. Heading checks read `.md` and `.markdown` only. A missing file is `file not found` with the fragment kept. A same-file markdown heading in either scanned suffix is checked. `GUIDE.RST` and `notes.TXT` stay out of the scan. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10671,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.107
 **Maintainer:** Paul Calnon
