@@ -120,9 +120,19 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   until `git worktree prune`. `head-name` is then read from `<common-git-dir>/worktrees/<id>/`, so a removed
   worktree that is mid-rebase of `main` is still refused, and `status` and `repair` no longer exit 2 on the
   missing path. A registration that still shows `branch refs/heads/main` after the directory was moved or
-  deleted is refused: `mv` leaves a live checkout, and `update-ref` would leave its index as a staged revert of
-  upstream. `git worktree repair` in the moved directory, then `repair --apply`, levels it with `reset --keep`.
-  A deleted directory is leveled with `update-ref` only after `git worktree prune`. The git-dir lookup ignores `GIT_DIR`,
+  deleted is refused. Porcelain keeps the old path (`prunable gitdir file points to non-existent location`) and
+  the first line still says `checked out in` that path. A dry run and `repair --apply` both exit 1, whether
+  `main` is ahead or only behind, leave the ref where it is, and create no backup. `mv` leaves a live checkout.
+  `git worktree move` does not: it updates the registration, and repair then runs `reset --keep` in the new path.
+  `update-ref` under the moved checkout would stage an add of each local-only file and a delete of each file
+  upstream added, and the next commit would record that deletion. `git worktree repair` in the moved directory,
+  or moving the directory back onto the registered path, then `repair --apply`, levels it with `reset --keep`.
+  Do not `git worktree prune` a moved worktree. On git 2.43 that prints
+  `Removing worktrees/<id>: gitdir file points to non-existent location`, deletes the admin directory, and
+  `git status` in the moved checkout exits 128 (`fatal: not a git repository`). Prune is for a directory that
+  was deleted; the repair after that prune is `update-ref`, and the first line is then `not checked out in any
+  worktree`. When the two refs are already the same commit, repair exits 0 with `LEVEL` and does not print the
+  refusal. The git-dir lookup ignores `GIT_DIR`,
   `GIT_WORK_TREE`, and `GIT_COMMON_DIR`, so an inherited `GIT_DIR` pointing at the primary git dir does not hide
   a rebase of `main` in another worktree. A worktree the list still records as `branch refs/heads/main` whose
   git dir cannot be read is refused, and the ref stays. Operator wording:
