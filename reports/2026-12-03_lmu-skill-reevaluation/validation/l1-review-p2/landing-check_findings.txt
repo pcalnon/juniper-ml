@@ -1,0 +1,178 @@
+Lane L1PL: landing-edit fidelity check of line L1 part 2 (MEDIUM rigor), 2026-12-05 (UTC)
+Worktree at origin/main 1ec9ea11. Every claim was re-derived from files and read-only git. Scripts, outputs and the log
+are in tmp/reeval-l1p2-landing/. Fixes are in fixes.json (12 spans, all in the L1 note: each old span occurs once, no
+two overlap; with all of them applied the note scans clean under the pinned scanner and has 0 convert or undecided
+spelling hits).
+
+Counts: 0 BLOCKER, 1 MAJOR, 4 MINOR, 6 NIT.
+
+ID: L1PL-1
+SEVERITY: MAJOR
+LOCATION: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md, Part 5,
+  "The screen's grading unit" paragraph, lines 663-664; the landing subsection's first bullet (line 1224).
+DEFECT: The note still calls item (k) open. Part 5 says "Which reading binds is a post hoc question for the Overtoad
+  (PR-0.5; Part 7, item 1)". The Overtoad ruled per claim at 2026-12-04T07:21:04Z. The landing edits changed the same
+  phrase in the status line (edit 2) but not this one. Claim 1(c) is REFUTED. The landing bullet's list of edited
+  places ("status line; Part 7, items 1 and 8; Part 9") also leaves Part 5 out.
+EVIDENCE: v0.4 (tmp/reeval/s3_note/local.md) has "post hoc question for the Overtoad" twice (status line and Part 5,
+  its line 660); v0.5 has it once, at line 664 (whitespace-collapsed search: note/LOG). The session-2 handoff
+  (prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-04_lmu-reeval-s2-v4-q7-landed-l1p2-scan-blocked-l2d4-review-prereg-v1-1-next.md,
+  line 64) told the landing to fix both: "it twice calls the screen unit 'a post hoc question for the Overtoad'".
+  The ruling row: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md, line 15.
+FIX: fixes.json L1PL-1a (Part 5 states the ruling and that the catalog keeps the per-source grades until part 3
+  regrades it) and L1PL-1b (the landing bullet names Part 5). Text only; no rebuild.
+
+ID: L1PL-2
+SEVERITY: MINOR
+LOCATION: the note's Part 1.2 table (lines 134-136) and the landing subsection's norm_title bullet (lines 1239-1247);
+  reports/2026-12-03_lmu-skill-reevaluation/l1/search_log.jsonl, records 22 and 45.
+DEFECT: The fix's effect is not fully recorded, and the claim "nothing else moves" is REFUTED in two ways.
+  (i) The TFDNet pair lies inside part 1's own queries (decisions 180 in sb1_lmu_fwd2 and 215 in sb1_lmu_fwd_all). With
+  the fixed function, part 1's own counts become 31 duplicates (from 30), 287 records screened (from 288), 242
+  excluded (from 243) and off topic 119 (from 120). The table's "Part 1 (2026-12-03)" column keeps 30 / 288 / 243, so
+  its two columns no longer agree: 1,647 - 1,360 = 287 records were first screened in part 1, against the column's
+  288. Before the fix they agreed (1,649 - 1,361 = 288).
+  (ii) search_log.jsonl changed, which none of the exceptions covers. Each pair's later record now carries
+  "repeat_of_an_earlier_record": true, and repeats_of_earlier_records moves from 15 to 16 in sb1_lmu_fwd_all and from 5
+  to 6 in sb2_plmu2021_fwd.
+  The four cumulative PRISMA moves and the two pairs re-derive exactly. No kept, cataloged, eligible, determinability
+  or verify count moves.
+EVIDENCE: outputs/norm_title_effect.json (this lane's own union-find over tmp/reeval/l1/search/queries.jsonl and
+  screen_*.json, the build's grouping rule, the pre-fix and the live norm_title, and a third, independent
+  normalization). The old function gives 339 / 1,649 / 1,517 / 685 / 1,361 and the new one 341 / 1,647 / 1,515 / 683
+  / 1,360. Part 1 alone gives 30 / 288 / 243 (old) and 31 / 287 / 242 (new). The independent normalization adds no
+  third pair. outputs/search_log_diff.txt and outputs/compare_pre_vs_now.txt.
+FIX: fixes.json L1PL-2a (one sentence under the table: part 1's column is as part 1 reported it, and 287 of the 1,647
+  were first screened in part 1) and L1PL-2b (the landing bullet names the part-1 pair, the recomputed part-1 counts
+  and the search_log.jsonl change). The part-1 column itself stays as reported.
+
+ID: L1PL-3
+SEVERITY: MINOR
+LOCATION: the note's Validation record, "Result review, part 2", bullet "What a part 3 must do" (line 1209); Part 7,
+  item 8, "What goes back to the Overtoad as logged amendments" (line 899).
+DEFECT: The bullet summarizes Part 9 as "have that question ruled". Part 9 now starts "Regrade the catalog to the
+  ruled reading", so the summary still lists the ruled question (k) as a to-do. Edit 15 annotated the bullet before it
+  ("The question left to the Overtoad") but not this one. In Part 7, item 8, "What goes back" is still present tense
+  directly before "The outcome" of 07:21:04Z. That is a smaller issue.
+EVIDENCE: lines 1203 and 1209 of the note. The "Decisions the editor took" bullet (lines 1153-1154: "the question goes
+  to the Overtoad") is the editor's decision as it was made and is left as written.
+FIX: fixes.json L1PL-3a (annotate the bullet with the ruling) and L1PL-3b ("What went back").
+
+ID: L1PL-4
+SEVERITY: MINOR
+LOCATION: the landing subsection, "Output field names" and "Spelling" bullets (lines 1229-1238, 1248-1250).
+DEFECT: The landing record discloses only one change to the archived review files ("in the archived
+  lane-C2_findings.txt one comma is replaced"). It omits the ten spelling conversions in the archived lane files: nine
+  in lane-C2_findings.txt (lines 31, 32, 33, 113, 236, 251, 313, 318 and 325) and one in lane-F2_findings.txt (line
+  256). The conversions themselves are correct: each is in prose. "catalogue.json" and the verify script's printed
+  "(catalogue ...)" output in lane-F2_mutation_results.txt are kept.
+EVIDENCE: diff of validation/l1-review-p2/lane-C2_findings.txt and lane-F2_findings.txt against
+  tmp/reeval-l1-review-p2/lane-C2/findings.txt and lane-F2/findings.txt. The other five archived files are
+  byte-identical to the review's originals or to session 2's copies (sha256 in LOG.md).
+FIX: fixes.json L1PL-4 (the Spelling bullet names the two archived files and the counts).
+
+ID: L1PL-5
+SEVERITY: MINOR
+LOCATION: the landing subsection, norm_title bullet, line 1241 ("line L2's note, D4.9"); also the norm_title docstring
+  in util/ad-hoc/2026-12-03_lmu_reeval_l1_common.py ("the L2 note's D4.9").
+DEFECT: The note cites a document by role only. COMMON_RULES.md requires every cited document to be named by filename.
+  The L2 note is also not on main: it is untracked and lands later, with L2 part A.
+EVIDENCE: notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md, D4.9 (its line
+  159), describes the dash defect in L1's twin. That file is untracked.
+FIX: fixes.json L1PL-5 (the note). The docstring may stay as written, since a code comment is provenance.
+
+ID: L1PL-6
+SEVERITY: NIT
+LOCATION: the landing subsection's opening sentence (line 1221).
+DEFECT: "checked by one lane before landing (below)" points to a record that does not exist. The subsection ends with
+  its Spelling bullet.
+EVIDENCE: lines 1219-1250 of the note.
+FIX: fixes.json L1PL-6 drops "(below)". Alternatively, add this lane's record (counts and verdict) below and keep the
+  word. If this lane's files are archived under validation/, the README's l1/ section can name them.
+
+ID: L1PL-7
+SEVERITY: NIT
+LOCATION: the landing subsection, "Output field names" bullet (lines 1230 and 1237).
+DEFECT: Two statements are imprecise.
+  (a) "the outputs are identical once the old names are read back". They also differ in their timestamps (utc
+  fields; q6_values_check.md's "Generated ... at" line) and in the hash q6_values_check.json records for the
+  regenerated Markdown.
+  (b) The 26 findings are described as citation keys "written after a field named key or raw_key". One of the 26, in
+  lane-C2_findings.txt line 335, followed the word "keys" in prose.
+EVIDENCE: outputs/compare_pre_vs_now.txt. l1p2_scan_summary.txt: 26 generic-api-key findings over 11 distinct keys
+  (catalogue.json 16, q6_values_check.json 5, q6check.py 2, review2_edits.py 2, lane-C2 1).
+FIX: fixes.json L1PL-7a and L1PL-7b.
+
+ID: L1PL-8
+SEVERITY: NIT
+LOCATION: the note's Part 9 closing sentence, "Outside L1" (lines 1011-1012).
+DEFECT: The new sentence lists the open items as (g), (h), (i) and (l). Proposal (m) is also open: reviews coded three
+  ways, C2-10, accepted as proposal (m) in the Validation record's table at line 1191. The session-2 handoff carries
+  (m) in the one question still to be asked.
+EVIDENCE: tmp/reeval/l1/proposed_prereg_note.txt, item (m); the note's line 1191.
+FIX: fixes.json L1PL-8.
+
+ID: L1PL-9
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/README.md, l1/ section.
+DEFECT: The README is not only the saved copy's l1/ hunk with main's "catalog". It also adds a clause, "; the Overtoad
+  ruled per claim on 2026-12-04", which is not in tmp/reeval/README_with_l1p2_l4_q7.md. The clause is accurate: the
+  log's row is at 07:21:04Z on 2026-12-04. The orchestrator's script docstring says it added the clause. Claim 4's
+  "only its l1/ section changed" holds: nothing outside l1/ changed against main. The README lints clean under the
+  pinned markdownlint.
+EVIDENCE: diff of the README against the saved copy (lines 79 and 85-87).
+FIX: none needed; mention the clause if the landing record lists the README's edits.
+
+ID: L1PL-10
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l1/prisma.json "review_part" ("the note v0.3"), from
+  util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py line 768.
+DEFECT: The rebuilt prisma.json still names the note's version as v0.3. The note is v0.5. This predates session 3:
+  the pre-rename copy says v0.3 too.
+EVIDENCE: prisma.json review_part; the build's line 768.
+FIX: optional. Change the build's string, then rebuild (prisma.json, SHA256SUMS, outputs_manifest.json). Not put in
+  fixes.json, because it needs a rebuild.
+
+ID: L1PL-11
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l1/q6_values_check.md (line 3) and q6_values_check.json "status".
+DEFECT: These files were regenerated at 2026-12-05T06:54:19Z, after the 07:21:04Z ruling. They still say that
+  anything the check contradicts "goes back to the Overtoad as a logged amendment". They do not mention that it went
+  back and that c and U2's values changed. The outcome is recorded in the note's Part 7, item 8, and in the log.
+EVIDENCE: q6_values_check.md line 3; q6check.py's build() status and render_md() header.
+FIX: optional. Add one clause naming the 07:21:04Z outcome to q6check.py's status and header, then re-run q6check and
+  the build's hash records. Not put in fixes.json, because it needs regeneration.
+
+Re-derived and matched (no finding):
+- 1(a) v0.5 against v0.4, word by word. There are 70 hunks. 29 are #2832's part-1 spelling conversions; each was
+  attributed by its 7-word window in base.md and main.md. The other 41 all fall inside the 15 claimed edits or the
+  landing subsection. Each edit's old span occurs once in v0.4 and its new span once in v0.5, and blank lines go from 96
+  to 99 (the subsection's 3). The merge reproduces byte for byte: `git merge-file -p` gives 15 conflicts, equal to
+  merged.md, and this lane's own LOCAL resolution equals resolved.md. Main's side of every conflict block differs
+  from base only in spelling.
+- 1(b) #2832 made 68 conversions in part 1. 39 align unchanged in v0.5; the other 29 sit in spans v0.4 rewrote, and
+  none of those spans has the British form. The draft-hits helper finds 6 keep (all code), 0 convert and 0 undecided
+  in v0.5. The codespell dictionary matches its wheel's RECORD hash.
+- 1(c) Both quotations from the 07:21:04Z rows are verbatim (whitespace collapsed). Apart from L1PL-1 and L1PL-3,
+  nothing calls (f) or (k) open, and c = 10 bp, 0.50 and 0.60 appear only as what part A or part 1 checked.
+- 1(d) The note has no Markdown links. Nothing in this repository's docs or in 4 sibling repositories links to an
+  anchor in it, and its only new heading is "Landing edits". The docs deletion screen (juniper-ci-tools), run on main's
+  note against v0.5, gives 19 WARN and 0 FAIL.
+- 2: After mapping source_id and raw_id back, the outputs equal the pre-rename copies except for timestamps, the
+  hashes of changed files and the four PRISMA counts. search_log.jsonl is the exception (L1PL-2). Every hash recorded
+  in SHA256SUMS, outputs_manifest.json, verify_results.json, verify_report.txt and q6_values_check.json matches its
+  file. Every reader of the two outputs in util/, reports/, tests/, notes/, docs/, scripts/, conf/, .github/ and the
+  sub-packages was changed or never read the names. The rest read the internal tmp/reeval/l1/cat/ entries, which keep
+  key and raw_key. review2_edits.py's constants evaluate equal before and after (KOURTIS, HUANG). q6check.py's VALUES
+  equal the old ones once source_id is mapped back. No top-level symbol of main's three tracked scripts is lost.
+- 5: Matched, apart from the disclosure gap in L1PL-4.
+- 6: The scanner is v8.24.3 (pre-commit's database: repotw5tescj at v8.24.3) and the config equals main's. A copy of
+  the 27 files gives no finding. Session 2's tmp/reeval/l1p2_scan/ gives 26 generic-api-key findings on 11 distinct
+  citation keys, all in L1 files. The note with this lane's fixes applied also gives none.
+- 7: The verify run here (network blocked, outputs repointed into this lane) reports 874 checks, 0 FAIL, 0 UNVERIFIED
+  and 34 SKIP. Its report equals the worktree's apart from the UTC line, and its results apart from utc.
+- Hygiene of the 27 files: Python and JSON parse, no trailing whitespace, single final newline. tmp/home path literal
+  checks, the CodeQL prescreen and the module loop-variable check pass.
+
+Verdict: land-with-fixes. Apply L1PL-1 before landing. L1PL-2 to L1PL-5 are text-only fixes to the note and should go
+in the same commit. The NITs are optional.
