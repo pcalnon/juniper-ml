@@ -1755,6 +1755,12 @@ jobs:
           # and a marker with no head-name do not; a topic marker checked before an apply-backend hold of
           # main still refuses; an unreadable worktrees/ directory refuses. Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_registry_hold.py
+          # tests/test_local_main_missing_checkout.py: repair when the worktree list still says
+          # branch refs/heads/main and that path is not a directory. A main that is only behind is
+          # refused (no fast-forward, no update-ref). A regular file at the registered path is the
+          # same refusal. A symlink there that points at the moved checkout is leveled with
+          # reset --keep. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_missing_checkout.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
