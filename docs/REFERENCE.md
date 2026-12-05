@@ -3910,6 +3910,7 @@ python3 -m unittest -v tests/test_python_version_check.py
 python3 -m unittest -v tests/test_python_version_matrix_drift.py
 python3 -m unittest -v tests/test_run_tests.py
 python3 -m unittest -v tests/test_local_main_sync.py
+python3 -m unittest -v tests/test_local_main_repair_in_progress.py
 bash scripts/test_resume_file_safety.bash
 # doc-link validator regression tests live in juniper-doc-tools/tests/
 # and run under the dedicated `CI -- juniper-doc-tools` workflow.
@@ -4304,6 +4305,7 @@ Review catch on [juniper-ml#1612](https://github.com/pcalnon/juniper-ml/pull/161
   - The installed hooks refuse commit (and `--no-verify`), amend, revert (`git reset --merge` backs it out), cherry-pick and a merge commit, a plain pull and an explicit `--rebase` of a diverged `main`. They let through topic branches, a detached HEAD, a fast-forward pull, a rebase of a `main` that is only behind, a topic rebase (while `main` itself holds a local commit) and the bypass. Each refusal names the tool in place when the checkout has `util/local_main_sync.py`, and juniper-ml's copy with `--repo .` when it does not, for both hooks. A fast-forward `git merge` runs no hook at all, and `status` catches it (the guard's one gap).
 
   Stdlib only; needs `git` and `sh`. `util/ad-hoc/2026-11-30_local_main_sync_mutation_check.py` runs a control, then 35 mutants of the tool and both hooks: all 35 were killed on 2026-11-30, the last four flipping each hook's tool lookup. A first list left three alive (a `pre-rebase` refusing every rebase of `main`, one guarding every branch, and `guard --remove` printing one plan while running another), which two tests and a refactor closed: `guard` now runs exactly the action list it prints.
+- `tests/test_local_main_repair_in_progress.py` -- `repair --apply` while `main` stays checked out and a cherry-pick (`CHERRY_PICK_HEAD`), a revert (`REVERT_HEAD`), or a bisect (`BISECT_LOG`) is unfinished. Each refuses, leaves `main` and the operation where they were, and creates no backup branch. The conflicted-merge case stays in `tests/test_local_main_sync.py`. Same throwaway repositories and git isolation as that suite. Stdlib only; needs `git`.
 - `scripts/test.bash` -- Manual end-to-end harness for session create/resume launcher flows
 - `scripts/test_resume_file_safety.bash` -- Regression script ensuring invalid `--resume <file.txt>` input does not delete the source file
 
