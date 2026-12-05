@@ -1738,6 +1738,11 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_repair_in_progress.py: repair --apply while main stays checked out and a
+          # cherry-pick (CHERRY_PICK_HEAD), a revert (REVERT_HEAD), or a bisect (BISECT_LOG) is unfinished.
+          # The merge case lives in test_local_main_sync.py. Each of these three must refuse, leave main and
+          # the operation where they were, and create no backup branch. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_repair_in_progress.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
