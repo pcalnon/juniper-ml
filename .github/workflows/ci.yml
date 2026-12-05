@@ -1738,6 +1738,10 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_hook_form.py: a byte-identical local-main hook that is not executable is
+          # updated, and a symlink is foreign even when it points at the real hook or at nothing. Dropping
+          # either check leaves tests/test_local_main_sync.py green. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_hook_form.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
