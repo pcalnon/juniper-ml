@@ -152,8 +152,11 @@ Ordering is PEP 440 (`packaging.version.Version`), not a string compare:
 |---|---|
 | `0.9.0` and `0.10.0` | `0.9.0` is lower. A string compare says `0.10.0` is lower, so a `>=0.10.0` floor would read OK while `0.9.0` is still installed. |
 | `0.10` and `0.10.0`; `1.0` and `1.0.0` | The same release. Neither is lower. A string compare treats the shorter form as older. |
-| `1.0.0a1` and `1.0.0` | The pre-release is lower. A string compare treats the final release as older. |
+| `1.0.0a1` and `1.0.0` | The pre-release is lower, in either path order. A `>=1.0.0` floor stays `BELOW_FLOOR` while both are installed. A string compare says `"1.0.0" < "1.0.0a1"`, keeps the final, and would read OK. |
+| `1.0.0` and `1.0.0.post1` | The post-release is higher, so `1.0.0` stays the lowest, in either path order. A `>=1.0.0.post1` floor stays `BELOW_FLOOR` while the final is installed. A string compare orders this pair the same way. Preferring the longer string keeps the post-release and would read OK. |
 | Either string is not a PEP 440 version | Both sides fall back to a string compare. The two are never compared across types. |
+
+A compare that keeps only the leading numeric release treats `1.0.0a1`, `1.0.0`, and `1.0.0.post1` as the same version, so the first copy seen is kept. This checker does not do that.
 
 `util/env_floor_drift_check.py` in juniper-ml is a different checker. It keeps
 the **highest** copy. A `BELOW_FLOOR` from this command, while a newer copy of
