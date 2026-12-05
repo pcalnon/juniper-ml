@@ -2,7 +2,7 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.102
 **Status:** Active
 **Last Updated:** 2026-12-04
 **Project:** Juniper - Meta-Package for PyPI Distribution
@@ -75,6 +75,7 @@
 - [Defect Register Close Protocol](#defect-register-close-protocol)
 - [Scheduled Security Scan and Lockfile Update](#scheduled-security-scan-and-lockfile-update)
 - [Equities Symbol Cap](#equities-symbol-cap)
+- [Heading markers](#heading-markers)
 - [Equities Dataset Id Does Not Pin Array Content](#equities-dataset-id-does-not-pin-array-content)
 - [Recurrence Equities Crossval Instruments](#recurrence-equities-crossval-instruments)
 - [Lane A3 checks](#lane-a3-checks)
@@ -8569,6 +8570,44 @@ Parked rows stay OPEN (no `` `**FIXED` ``). All three park shapes in the registe
 
 ---
 
+## Heading markers
+
+`juniper-check-doc-links` builds its heading set in `_extract_headings` ([`juniper-doc-tools/juniper_doc_tools/check_doc_links.py`](../juniper-doc-tools/juniper_doc_tools/check_doc_links.py)). A line is a heading only when it matches `^(#{1,6})\s+(.+)$`: one to six `#` characters, then whitespace, then the heading text, and the hashes are the first characters on the line. A same-file fragment is checked against that set. A fragment into another file is checked against it only when the target is `.md` or `.markdown`. An anchor into any other file, such as `script.py#L10`, is left alone.
+
+The fragment is compared as written. `#Real-heading` is missing when the id is `real-heading`.
+
+The text after the whitespace is the heading. `_heading_to_anchor` strips it, lowercases it, applies NFKD, drops every character that is not a Unicode word character, whitespace, or a hyphen, turns each remaining whitespace character into one hyphen, and strips hyphens from either end. Closing hashes are part of that text and drop with the other punctuation, so `## Heading ##` is `heading`.
+
+The separator is Python's `\s` on that line. A space and a tab count, and so does a non-breaking space.
+
+| Line | Id |
+|---|---|
+| `# Heading` | `heading` |
+| `###### Real heading` | `real-heading` |
+| `##` then a tab, then `Tabbed heading` | `tabbed-heading` |
+
+These lines add no id:
+
+| Line | What a reader might write | Result |
+|---|---|---|
+| `####### Not a heading` | `#not-a-heading` | missing; seven hashes are ordinary text |
+| `##No space` | `#no-space` | missing; the marker is glued to the words |
+| `  ## Indented` | `#indented` | missing; the hashes are not at column 0 |
+| `##` or `## ` | — | missing; there is no heading text |
+| a title line, then `===` or `---` | the title's id | missing; a setext heading is not in the set |
+
+CommonMark and GitHub also treat one to six hashes followed by whitespace as a heading. A seventh hash is ordinary text there too, and a marker with no whitespace after it is not a heading. A level-6 heading is a heading. A tab after the marker counts.
+
+Extraction reads every line, including a line inside a code fence, so a fenced `## Inside fence` is `inside-fence`. The link scan skips a fence, so a link written there is not checked.
+
+A same-file miss prints `<absolute path>:<line>: broken anchor #<fragment> (heading not found)`. A cross-file miss prints `<relative path>:<line>: broken anchor [<text>](<target>) -> heading #<fragment> not found in <file>`.
+
+[`juniper-doc-tools/tests/test_cross_file_anchors.py`](../juniper-doc-tools/tests/test_cross_file_anchors.py) writes `#`, `##`, and `###` with a space after the marker. Widening the marker to any number of hashes, cutting it off at five, allowing zero spaces, or requiring a literal space all leave that suite green. `juniper-doc-tools/tests/test_heading_marker_bounds.py` pins the four boundaries: a level-6 heading, a seventh hash, a glued marker, and a tab.
+
+The package README states the same marker: [Heading markers](../juniper-doc-tools/README.md#heading-markers).
+
+---
+
 ## Scheduled Security Scan and Lockfile Update
 
 Operator contract for the two Monday-scheduled workflows that keep dependency hygiene unattended. Both are distinct from the per-PR `ci.yml` `security` / `dependency-docs` jobs.
@@ -10066,6 +10105,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.102 | 2026-12-04 | [Heading markers](#heading-markers): the doc-link checker accepts a heading only when the line starts with one to six hashes and then whitespace. `###### Real heading` is `real-heading`. A tab counts. Seven hashes, a marker glued to the words, an indented marker, and a setext heading add no id. |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10649,5 +10689,5 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 ---
 
 **Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Version:** 0.6.102
 **Maintainer:** Paul Calnon
