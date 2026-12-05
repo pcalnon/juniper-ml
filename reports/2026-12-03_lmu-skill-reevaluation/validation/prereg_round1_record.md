@@ -69,7 +69,7 @@ finding's text, 6 SUPERSEDED (PF-8, PF-14, PF-34, PT-1, PT-2, PT-12), 0 REJECTED
     row's factor divided by its `close` ratio) for the step and for the 5% test, and defective wherever its share
     count is; all six of the plan's Part 3.3 steps ruled in both columns (implied factors within 0.74% of the split
     ratios), no price move a step, distributions out.
-  - D4: every contrast on theta+ = max(theta, 0) (PS-2 with PF-5); the volatility analogue theta = 1 - r0 (D7).
+  - D4: every contrast on theta+ = max(theta, 0) (PS-2 with PF-5); the volatility analog theta = 1 - r0 (D7).
   - D5: the anomaly cells out of every main effect and reported by PR-4.7 (PS-4); blow-up cells by O-2.
   - D6: PF-1b's PR-3.8 lists the plan's Part 10 rules and Part 1.2's joint E4/E5 rule, ratified as written; PS-17's
     A.6 rule, also numbered PR-3.8, merged into PF-1b's PR-3.9; PS-3's, PS-8's, PS-18's and PS-22's references to it
@@ -113,7 +113,7 @@ finding's text, 6 SUPERSEDED (PF-8, PF-14, PF-34, PT-1, PT-2, PT-12), 0 REJECTED
 | PS-9 | MAJOR | The bootstrap's block length is free, and its floor (7) captures 0.13 to 0.46 of the volatility differential's long-run variance | APPLIED: b = max(2h, 15, b_PW), the wider of the b and 2b intervals; PR-3.8's calibration block annotated (O-11) | PR-3.1, PR-3.8 |
 | PS-10 | MAJOR | Newey-West lags of at least h give one-sided size 0.09 to 0.11 on h-overlapping targets | APPLIED: non-overlapping t, Bartlett lags of at least 2h with fixed-b, or the bootstrap; listed as a departure | PR-1.2e, PR-0.7 (7) |
 | PS-11 | MAJOR | Demeaning by the train mean credits the eval-train drift gap (a constant long passes 8.2%); offset, aggregation, Holm family and look-back left free | APPLIED, PF-9 and PF-28b merged: eval-block demeaning, fixed offset, equal-weight book, second-smallest p-value, Holm over all eight horizons | PR-1.3 (U1 metric and threshold), rationale U1 |
-| PS-12 | MAJOR | U3's QLIKE form, ratio, zero proxies, floor, absolute-return conversion and multiplicity unstated | APPLIED, PF-12 merged: Patton's normalised form, ratio of means, zero-proxy rows dropped, floor at 1% of the train-mean proxy (O-3), k g^2, Holm | PR-1.3 (U3 metric and threshold) |
+| PS-12 | MAJOR | U3's QLIKE form, ratio, zero proxies, floor, absolute-return conversion and multiplicity unstated | APPLIED, PF-12 merged: Patton's normalized form, ratio of means, zero-proxy rows dropped, floor at 1% of the train-mean proxy (O-3), k g^2, Holm | PR-1.3 (U3 metric and threshold) |
 | PS-13 | MAJOR | No multiplicity control over the shares judged within a use case (19% to 26% familywise with m_u near 0) | APPLIED: one Holm family per use case | PR-3.4, PR-3.3 |
 | PS-14 | MAJOR | One share can receive several Deltas (factorial, paired change, LD's and N8's recomputations), chosen after reading | APPLIED, PF-19 (PR-3.1) and PF-6c (PR-6.6, O-5) merged; PR-4.6 aligned (O-14) | PR-3.1, PR-4.6, PR-6.6 |
 | PS-15 | MAJOR | A dropped factor's cells enter the mean undefined, and the FAITHFUL test keeps MEMORY at d 16, halving its effect by dilution | APPLIED (#2 an OVERLAP inside PF-13b's text, read and kept): MEMORY dropped at ADEQUATE; means over the cells where the factor acts | PR-7.2, PR-7.4 |
@@ -152,10 +152,10 @@ finding's text, 6 SUPERSEDED (PF-8, PF-14, PF-34, PT-1, PT-2, PT-12), 0 REJECTED
 | PF-6 | MAJOR | E1's rules read only L0; REFUTED weakened; routing open; ALIGNMENT and known outcomes missing from E1's share; L2's D1 absent | APPLIED; PF-6c merged with PS-14#2 (O-5) | PR-4.1, PR-6.4, PR-6.6 |
 | PF-7 | MAJOR | E5's share drops the plan's "fails to reach published, replicated skill" branch and its oracle-bound floor | MERGED into PS-22: the branch kept; the oracle-bound floor reported, not used (O-9) | PR-5.5, PR-0.7 (9) |
 | PF-8 | MAJOR | U1's break-even uses Sheppard's approximation; the exact value is (c / m_h)^2 | SUPERSEDED by D2 (PS-1's (c / (2 m_h))^2: independent signs change position on half the blocks); its E5 m_h clause kept | PR-2.1, 1.3 |
-| PF-9 | MAJOR | The table departs from Q6's words unflagged: metric, maximisation, priority, U2 as A.6, supervision, U5 | APPLIED: the departures listed under the table; its Holm family merged into PS-11's U1 threshold | 1.3 notes, PR-1.3 (U1 threshold) |
+| PF-9 | MAJOR | The table departs from Q6's words unflagged: metric, maximization, priority, U2 as A.6, supervision, U5 | APPLIED: the departures listed under the table; its Holm family merged into PS-11's U1 threshold | 1.3 notes, PR-1.3 (U1 threshold) |
 | PF-10 | MAJOR | The proposed values carry no reasoning or sources | APPLIED (through PF-9b) | 1.3 Reasoning for the proposed values |
 | PF-11 | MAJOR | The pooled design has no confirmation partition; C3 holds two universes; A.6's lag is unfixed | APPLIED in part: (ii) and (iii) in PR-3.9, with PS-17 (O-1); (i) SUPERSEDED by D8 (O-4) | PR-1.3 (U2 threshold), PR-3.9 |
-| PF-12 | MAJOR | QLIKE's form unstated (the unnormalised ratio inverts); zero proxies; per-row ratios; the floor | MERGED into PS-12 (the floor: O-3) | PR-1.3 (U3 metric and threshold) |
+| PF-12 | MAJOR | QLIKE's form unstated (the unnormalized ratio inverts); zero proxies; per-row ratios; the floor | MERGED into PS-12 (the floor: O-3) | PR-1.3 (U3 metric and threshold) |
 | PF-13 | MAJOR | Crossing INPUT and ALIGNMENT on linear/gcv rows reproduces the study's blow-ups; logrel's reason unwritten | APPLIED in part: logrel's reason; its blow-up rule (out of the mean) SUPERSEDED by D5 (O-2) | PR-7.1, PR-7.4 |
 | PF-14 | MAJOR | QLIKE is undefined on the study's absolute-return cells, leaving two readings of U3's share | SUPERSEDED by D7 (PS-5: those forecasts converted to variance and judged on QLIKE; their R2 reported) | PR-3.1 |
 | PF-15 | MAJOR | m_u and F unmeasured off T1.2's configurations; the signal structure and E4's configuration free | APPLIED in PR-2.4; PF-15b merged with PS-7 (O-6), its E5 oracle-bound clause not taken (O-9) | PR-2.4, PR-3.2 |
