@@ -72,14 +72,19 @@ Its result review (one lane) is in `validation/l3-review/`: findings, fixes, and
 computation and V6 ablation. V4's own review (one lane) is in `validation/l3v4-review/`: findings, fixes, and the
 reviewer's exact-eigenvalue, DEFECT-count and d 32 re-derivations.
 
-## `l1/` -- line L1, the literature review (part 1)
+## `l1/` -- line L1, the literature review (parts 1 and 2)
 
 The evidence of
 [`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`](../../notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md):
 the protocol (written before the first search), the search log and PRISMA counts, the catalog (every source fetched
 raw, its sha256, excerpts of at most 50 words, the screen grades and the mapped effects), the effects tables, the
-identity check and the verify report. Raw source texts stay outside git. Part 1 computes no plausible effect size and no
-E5 verdict; the note's Part 9 lists what part 2 must do first. Its result review (two lanes) is in `validation/l1-review/`.
+identity check and the verify report. Raw source texts stay outside git. Part 2 (2026-12-04) adds the sources part 1's
+review found missing, a second snowballing round, the check of the pre-registration's proposed Q6 values against
+sources (`q6_values_check.md` and `.json`) and the determinability counts (`determinability.json`: whether each
+plausible effect size and each E5 row could be computed, counts only, under both readings of the screen's grading
+unit; the Overtoad ruled per claim on 2026-12-04). Neither part computes a plausible effect size or an E5 verdict; the
+note's Part 9 lists what a part 3 must do first. The result reviews (two lanes each) are in `validation/l1-review/`
+(part 1) and `validation/l1-review-p2/` (part 2).
 
 ## `l0/` -- line L0, the implementation audit
 
