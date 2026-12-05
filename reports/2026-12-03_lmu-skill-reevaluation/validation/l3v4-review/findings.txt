@@ -97,7 +97,7 @@ DEFECT: The post hoc list is incomplete. After the first values (00:37:42Z; tmp/
   lines"), the text panel's C6 line gained its list of failures and "numpy's fastest mode is off by 1.0e-05 at d 24,
   2.1e-01 at d 32" (new `exact_vs_numpy_by_d`), and its "Dead within one gap" line gained the pair's details including
   "12 of its 12 cells DEFECT" (new `one_gap_dead`); (b)'s annotation also moved. None changes a count, but V4's own
-  rules (decision_rules.md section 8) require such changes labelled post hoc, and the proposed #248 text's section 2
+  rules (decision_rules.md section 8) require such changes labeled post hoc, and the proposed #248 text's section 2
   quotes the post hoc statistic.
 EVIDENCE: tmp/reeval-l3v4-review/lane-R/v4_draft_vs_final.diff: tmp/reeval/l3v4/v4_block.py.txt (written 00:35Z, before
   any value) against the final V4 section (SCRIPT lines 1501-2175).
