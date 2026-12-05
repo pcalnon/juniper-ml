@@ -1749,6 +1749,12 @@ jobs:
           # is created. The listed path is not a directory, so treating that failure as empty would update-ref.
           # Stdlib only; git.
           python3 -m unittest -v tests/test_local_main_unreadable_gitdir.py
+          # tests/test_local_main_registry_hold.py: the scan of worktrees/<id> after git worktree list has
+          # dropped a linked worktree. A missing or unreadable gitdir, and an apply-backend rebase, still
+          # refuse; an unreadable or undecodable head-name refuses rather than update-ref; a topic marker
+          # and a marker with no head-name do not; a topic marker checked before an apply-backend hold of
+          # main still refuses; an unreadable worktrees/ directory refuses. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_registry_hold.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
