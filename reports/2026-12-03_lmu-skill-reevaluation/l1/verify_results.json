@@ -1,6 +1,6 @@
 {
-  "catalogue_sha256": "7a2aeb0becd20c7d247310893ee03677c13f25f3fc64897fd9fe7699c8532e3b",
-  "n_checks": 216,
+  "catalogue_sha256": "ee9012f319d7884ed8cbe88763ecf8ce2f9741cf2bda8071cea77bbb7b3354f1",
+  "n_checks": 874,
   "n_fail": 0,
   "prereg": {
     "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
@@ -8,37 +8,221 @@
     "version": "v1.0"
   },
   "sources": {
+    "abdl2003": {
+      "excerpts": {
+        "claim abdl-c1": "PASS: 25 words; found on page(s) [5] (plain); stated page 5",
+        "claim abdl-c2": "PASS: 16 words; found on page(s) [24] (plain); stated page 24",
+        "screen S1": "PASS: 15 words; found on page(s) [15] (plain); stated page 15"
+      },
+      "identifiers": [
+        "PASS: doi 10.1111/1468-0262.00418: title, first author and year match (cached response)",
+        "PASS: doi 10.3386/w8160: title, first author and year match (cached response)",
+        "PASS: citation year 2003 against the identifiers' years [2001, 2003]"
+      ],
+      "raw": "PASS: sha256 a14e0e5de7e8b13b (catalogue a14e0e5de7e8b13b), extraction reproduced: True"
+    },
+    "ahm2019": {
+      "excerpts": {
+        "claim ahm-c1": "PASS: 40 words; found on page(s) [6] (plain); stated page 6",
+        "claim ahm-c2": "PASS: 35 words; found on page(s) [1] (plain); stated page 1",
+        "claim ahm-c3": "PASS: 18 words; found on page(s) [7] (plain); stated page 7",
+        "claim ahm-c4": "PASS: 30 words; found on page(s) [7] (plain); stated page 7"
+      },
+      "identifiers": [
+        "PASS: doi 10.3905/jfds.2019.1.064: title, first author and year match (cached response)",
+        "SKIP: url https://people.duke.edu/~charvey/Research/Published_Papers/P138_A_backtesting_protocol.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2019 against the identifiers' years [2019]"
+      ],
+      "raw": "PASS: sha256 e2136f113d01161f (catalogue e2136f113d01161f), extraction reproduced: True"
+    },
     "audrino2024": {
       "excerpts": {
         "claim audrino-c1": "PASS: 24 words; found on page(s) [1] (plain); stated page 1",
         "claim audrino-c2": "PASS: 29 words; found on page(s) [1] (plain); stated page 1",
-        "screen S3": "PASS: 21 words; found on page(s) [7] (plain); stated page 7"
+        "screen S3": "PASS: 21 words; found on page(s) [7] (plain); stated page 7",
+        "screen S5": "PASS: 13 words; found on page(s) [16] (plain); stated page 16"
       },
       "identifiers": [
-        "PASS: arxiv 2406.08041: title, first author and year match (cached response)"
+        "PASS: arxiv 2406.08041: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2024]"
       ],
       "raw": "PASS: sha256 cf662652225152c6 (catalogue cf662652225152c6), extraction reproduced: True"
+    },
+    "babiak2026": {
+      "excerpts": {
+        "claim babiak-c1": "PASS: 29 words; found on page(s) [4] (plain); stated page 4",
+        "claim babiak-c2": "PASS: 29 words; found on page(s) [21] (plain); stated page 21",
+        "claim babiak-c3": "PASS: 16 words; found on page(s) [21] (plain); stated page 21",
+        "claim babiak-c4": "PASS: 17 words; found on page(s) [22] (plain); stated page 22",
+        "claim babiak-c5": "PASS: 11 words; found on page(s) [15] (plain); stated page 15",
+        "effect babiak-lstm-r2q-m": "PASS: 20 words; found on page(s) [21] (plain); stated page 21",
+        "effect babiak-lstm-r2q-m table cells": "PASS: 18 words; found on page(s) [21] (plain); stated page 21",
+        "screen S1": "PASS: 22 words; found on page(s) [12] (plain); stated page 12",
+        "screen S2": "PASS: 21 words; found on page(s) [20] (plain); stated page 20",
+        "screen S4": "PASS: 15 words; found on page(s) [13] (plain); stated page 13",
+        "screen S5": "PASS: 17 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2009.03394: title, first author and year match (cached response)",
+        "PASS: doi 10.1016/j.jempfin.2026.101705: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2020, 2026]"
+      ],
+      "raw": "PASS: sha256 f8e1ea296420e1ed (catalogue f8e1ea296420e1ed), extraction reproduced: True"
+    },
+    "becker2018": {
+      "excerpts": {
+        "claim bl-c1": "PASS: 34 words; found on page(s) [1] (plain); stated page 1",
+        "claim bl-c2": "PASS: 28 words; found on page(s) [1] (plain); stated page 1",
+        "claim bl-c3": "PASS: 17 words; found on page(s) [17] (plain); stated page 17",
+        "claim bl-c4": "PASS: 25 words; found on page(s) [16] (plain); stated page 16",
+        "claim bl-c5": "PASS: 29 words; found on page(s) [27] (plain); stated page 27",
+        "claim bl-c5b": "PASS: 12 words; found on page(s) [27] (plain); stated page 27",
+        "claim bl-c6": "PASS: 12 words; found on page(s) [27] (plain); stated page 27",
+        "claim bl-c7": "PASS: 21 words; found on page(s) [28] (plain); stated page 28",
+        "claim bl-c8": "PASS: 40 words; found on page(s) [5] (plain); stated page 5",
+        "effect bl-logit-hr-d": "PASS: 40 words; found on page(s) [16] (plain); stated page 16",
+        "effect bl-logit-hr-d table cells": "PASS: 17 words; found on page(s) [15] (plain); stated page 15",
+        "effect bl-median6-hr-d": "PASS: 25 words; found on page(s) [15] (plain); stated page 15",
+        "effect bl-median6-hr-d table cells": "PASS: 25 words; found on page(s) [15] (plain); stated page 15",
+        "screen S1": "PASS: 27 words; found on page(s) [14] (plain); stated page 14",
+        "screen S2": "PASS: 27 words; found on page(s) [9] (plain); stated page 9",
+        "screen S3": "PASS: 44 words; found on page(s) [5] (plain); stated page 5",
+        "screen S4": "PASS: 16 words; found on page(s) [15] (plain); stated page 15",
+        "screen S5": "PASS: 16 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "SKIP: url http://diskussionspapiere.wiwi.uni-hannover.de/pdf_bib/dp-624.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: first page check: first_author 'Becker', date 'January 12, 2018' and the title on page 1, and every URL identifier's recorded title, first author and year agree with it",
+        "PASS: citation year 2018 against the identifiers' years [2018]"
+      ],
+      "raw": "PASS: sha256 f59d70ec6f0fa4cf (catalogue f59d70ec6f0fa4cf), extraction reproduced: True"
+    },
+    "bek2011": {
+      "excerpts": {
+        "claim q6-bek-c1": "PASS: 27 words; found on page(s) [2] (plain); stated page 2",
+        "claim q6-bek-c10": "PASS: 13 words; found on page(s) [6] (plain); stated page 6",
+        "claim q6-bek-c11": "PASS: 27 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-bek-c12": "PASS: 12 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-bek-c13": "PASS: 12 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-bek-c2": "PASS: 15 words; found on page(s) [2] (plain); stated page 2",
+        "claim q6-bek-c3": "PASS: 30 words; found on page(s) [2] (plain); stated page 2",
+        "claim q6-bek-c4": "PASS: 14 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-bek-c5": "PASS: 13 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-bek-c6": "PASS: 25 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-bek-c7": "PASS: 24 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-bek-c8": "PASS: 6 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-bek-c9": "PASS: 25 words; found on page(s) [6] (plain); stated page 6"
+      },
+      "identifiers": [
+        "PASS: doi 10.21314/jor.2012.237: title, first author and year match (cached response)",
+        "SKIP: url https://ctbrownlees.github.io/docs/volfor-appendix.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2011 against the identifiers' years [2011]"
+      ],
+      "raw": "PASS: sha256 20c765e916024282 (catalogue 20c765e916024282), extraction reproduced: True"
     },
     "brini2026": {
       "excerpts": {
         "claim brini-c1": "PASS: 44 words; found on page(s) [1] (plain); stated page 1",
-        "claim brini-c2": "PASS: 28 words; found on page(s) [1] (plain); stated page 1"
+        "claim brini-c2": "PASS: 28 words; found on page(s) [1] (plain); stated page 1",
+        "claim q6-brini-c3": "PASS: 36 words; found on page(s) [17] (plain); stated page 17",
+        "claim q6-brini-c4": "PASS: 17 words; found on page(s) [17] (plain); stated page 17",
+        "claim q6-brini-c5": "PASS: 13 words; found on page(s) [7] (plain); stated page 7",
+        "screen S1": "PASS: 22 words; found on page(s) [12] (plain); stated page 12",
+        "screen S2": "PASS: 14 words; found on page(s) [10] (plain); stated page 10",
+        "screen S3": "PASS: 27 words; found on page(s) [7] (plain); stated page 7",
+        "screen S4": "PASS: 13 words; found on page(s) [3] (plain); stated page 3",
+        "screen S5": "PASS: 10 words; found on page(s) [27] (plain); stated page 27"
       },
       "identifiers": [
-        "PASS: arxiv 2607.05291: title, first author and year match (cached response)"
+        "PASS: arxiv 2607.05291: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2026]"
       ],
       "raw": "PASS: sha256 b43611809d8d1645 (catalogue b43611809d8d1645), extraction reproduced: True"
+    },
+    "buczynski2021": {
+      "excerpts": {
+        "claim buczynski-c1": "PASS: 26 words; found on page(s) [13] (plain); stated page 13",
+        "claim buczynski-c2": "PASS: 24 words; found on page(s) [11] (plain); stated page 11",
+        "claim buczynski-c3": "PASS: 35 words; found on page(s) [12] (plain); stated page 12"
+      },
+      "identifiers": [
+        "PASS: doi 10.1007/s41060-021-00245-5: title, first author and year match (cached response)",
+        "PASS: citation year 2021 against the identifiers' years [2021]"
+      ],
+      "raw": "PASS: sha256 40b14fc92bb2be90 (catalogue 40b14fc92bb2be90), extraction reproduced: True"
+    },
+    "cfc2022": {
+      "excerpts": {
+        "claim cfc-c1": "PASS: 9 words; found on page(s) [5] (plain); stated page 5",
+        "claim cfc-c2": "PASS: 21 words; found on page(s) [6] (plain); stated page 6"
+      },
+      "identifiers": [
+        "PASS: doi 10.1038/s42256-022-00556-7: title, first author and year match (cached response)",
+        "PASS: citation year 2022 against the identifiers' years [2022]"
+      ],
+      "raw": "PASS: sha256 1b48bc871992ff37 (catalogue 1b48bc871992ff37), extraction reproduced: True"
+    },
+    "chan1994": {
+      "excerpts": {
+        "claim chan-c1": "PASS: 42 words; found on page(s) [2] (plain); stated page 2"
+      },
+      "identifiers": [
+        "PASS: doi 10.3386/w4743: title, first author and year match (cached response)",
+        "PASS: citation year 1994 against the identifiers' years [1994]"
+      ],
+      "raw": "PASS: sha256 679190b288e526da (catalogue 679190b288e526da), extraction reproduced: True"
+    },
+    "chenzimm2020": {
+      "excerpts": {
+        "claim chenzimm-c1": "PASS: 31 words; found on page(s) [2] (plain); stated page 2",
+        "claim chenzimm-c2": "PASS: 26 words; found on page(s) [2] (plain); stated page 2",
+        "claim chenzimm-c3": "PASS: 33 words; found on page(s) [6] (plain); stated page 6",
+        "claim chenzimm-c4": "PASS: 21 words; found on page(s) [6] (plain); stated page 6",
+        "screen S2": "PASS: 21 words; found on page(s) [46] (plain); stated page 46",
+        "screen S3": "PASS: 14 words; found on page(s) [46] (plain); stated page 46"
+      },
+      "identifiers": [
+        "PASS: doi 10.1093/rapstu/raz011: title, first author and year match (cached response)",
+        "PASS: doi 10.17016/FEDS.2018.033: title, first author and year match (cached response)",
+        "PASS: citation year 2020 against the identifiers' years [2018, 2019, 2020]"
+      ],
+      "raw": "PASS: sha256 06356d061f834c6c (catalogue 06356d061f834c6c), extraction reproduced: True"
+    },
+    "chronos2024": {
+      "excerpts": {
+        "claim chronos-c1": "PASS: 45 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2403.07815: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2024]"
+      ],
+      "raw": "PASS: sha256 46fb566d9e70ea63 (catalogue 46fb566d9e70ea63), extraction reproduced: True"
     },
     "corsi2009": {
       "excerpts": {
         "claim corsi-c1": "PASS: 36 words; found on page(s) [1] (plain); stated page 1",
         "claim corsi-c2": "PASS: 15 words; found on page(s) [15] (plain); stated page 15",
-        "claim corsi-c3": "PASS: 28 words; found on page(s) [18] (plain); stated page 18"
+        "claim corsi-c3": "PASS: 28 words; found on page(s) [18] (plain); stated page 18",
+        "screen S1": "PASS: 22 words; found on page(s) [17] (plain); stated page 17",
+        "screen S3": "PASS: 12 words; found on page(s) [13] (plain); stated page 13"
       },
       "identifiers": [
-        "PASS: doi 10.1093/jjfinec/nbp001: title, first author and year match (cached response)"
+        "PASS: doi 10.1093/jjfinec/nbp001: title, first author and year match (cached response)",
+        "SKIP: citation year 2009 against the identifiers' years [2008]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 18c305635feefc15 (catalogue 18c305635feefc15), extraction reproduced: True"
+    },
+    "coudenhove2026": {
+      "excerpts": {
+        "claim coud-c1": "PASS: 22 words; found on page(s) [1] (plain); stated page 1",
+        "claim coud-c2": "PASS: 25 words; found on page(s) [2] (plain); stated page 2",
+        "claim coud-c3": "PASS: 26 words; found on page(s) [26] (plain); stated page 26"
+      },
+      "identifiers": [
+        "PASS: arxiv 2602.19802: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2026]"
+      ],
+      "raw": "PASS: sha256 eca18d6274e50c00 (catalogue eca18d6274e50c00), extraction reproduced: True"
     },
     "csv2023": {
       "excerpts": {
@@ -50,7 +234,8 @@
       },
       "identifiers": [
         "PASS: doi 10.1093/jjfinec/nbac020: title, first author and year match (cached response)",
-        "PASS: url https://pure.au.dk/ws/files/414118629/A_machine_learning_approach_to_volatility_forecasting_2023_AM.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url https://pure.au.dk/ws/files/414118629/A_machine_learning_approach_to_volatility_forecasting_2023_AM.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2023 against the identifiers' years [2022, 2023]"
       ],
       "raw": "PASS: sha256 b5b77c4dd7112cd4 (catalogue b5b77c4dd7112cd4), extraction reproduced: True"
     },
@@ -62,14 +247,209 @@
         "claim ct-id2": "PASS: 24 words; found on page(s) [11] (plain); stated page 11",
         "claim ct-id3": "PASS: 25 words; found on page(s) [11] (plain); stated page 11",
         "claim ct-id4": "PASS: 22 words; found on page(s) [11] (plain); stated page 11",
+        "claim q6-ct-c1": "PASS: 22 words; found on page(s) [11] (plain); stated page 11",
+        "claim q6-ct-c2": "PASS: 44 words; found on page(s) [12] (plain); stated page 12",
         "effect ct-panelD-median-m": "PASS: 22 words; found on page(s) [11] (plain); stated page 11",
-        "effect ct-panelD-median-m table cells": "PASS: 17 words; found on page(s) [25, 26] (plain); stated page 25"
+        "effect ct-panelD-median-m table cells": "PASS: 17 words; found on page(s) [25, 26] (plain); stated page 25",
+        "screen S5": "PASS: 14 words; found on page(s) [13] (plain); stated page 13",
+        "screen per claim S2": "PASS: 18 words; found on page(s) [6] (plain); stated page 6"
       },
       "identifiers": [
         "PASS: doi 10.1093/rfs/hhm055: title, first author and year match (cached response)",
-        "PASS: doi 10.3386/w11468: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w11468: title, first author and year match (cached response)",
+        "PASS: citation year 2008 against the identifiers' years [2005, 2007, 2008]"
       ],
       "raw": "PASS: sha256 bba16755042748ef (catalogue bba16755042748ef), extraction reproduced: True"
+    },
+    "cz2022": {
+      "excerpts": {
+        "claim q6-cz-c1": "PASS: 20 words; found on page(s) [19] (plain); stated page 19",
+        "claim q6-cz-c2": "PASS: 26 words; found on page(s) [19] (plain); stated page 19",
+        "claim q6-cz-c3": "PASS: 16 words; found on page(s) [3] (plain); stated page 3",
+        "claim q6-cz-c4": "PASS: 17 words; found on page(s) [12] (plain); stated page 12",
+        "claim q6-cz-c5": "PASS: 20 words; found on page(s) [70] (plain); stated page 70"
+      },
+      "identifiers": [
+        "PASS: doi 10.1017/s0022109022000874: title, first author and year match (cached response)",
+        "PASS: doi 10.17016/FEDS.2020.039: title, first author and year match (cached response)",
+        "PASS: citation year 2023 against the identifiers' years [2020, 2022, 2023]"
+      ],
+      "raw": "PASS: sha256 fc2b69280ad19593 (catalogue fc2b69280ad19593), extraction reproduced: True"
+    },
+    "davolio2002": {
+      "excerpts": {
+        "claim q6-dav-c1": "PASS: 31 words; found on page(s) [3] (plain); stated page 3",
+        "claim q6-dav-c2": "PASS: 31 words; found on page(s) [3] (plain); stated page 3",
+        "claim q6-dav-c3": "PASS: 15 words; found on page(s) [3] (plain); stated page 3"
+      },
+      "identifiers": [
+        "PASS: doi 10.1016/s0304-405x(02)00206-4: title, first author and year match (cached response)",
+        "PASS: citation year 2002 against the identifiers' years [2002]"
+      ],
+      "raw": "PASS: sha256 3c3112b52a4e60f5 (catalogue 3c3112b52a4e60f5), extraction reproduced: True"
+    },
+    "dd2014": {
+      "excerpts": {
+        "claim q6-dd-c1": "PASS: 27 words; found on page(s) [4] (plain); stated page 4",
+        "claim q6-dd-c2": "PASS: 22 words; found on page(s) [4] (plain); stated page 4",
+        "claim q6-dd-c3": "PASS: 21 words; found on page(s) [12] (plain); stated page 12",
+        "claim q6-dd-c4": "PASS: 10 words; found on page(s) [45] (plain); stated page 45",
+        "claim q6-dd-c5": "PASS: 24 words; found on page(s) [9] (plain); stated page 9",
+        "claim q6-dd-c6": "PASS: 15 words; found on page(s) [45] (plain); stated page 45"
+      },
+      "identifiers": [
+        "PASS: doi 10.3386/w20282: title, first author and year match (cached response)",
+        "PASS: citation year 2014 against the identifiers' years [2014]"
+      ],
+      "raw": "PASS: sha256 3429596a8844fa0f (catalogue 3429596a8844fa0f), extraction reproduced: True"
+    },
+    "dehkordi2026": {
+      "excerpts": {
+        "claim dk-c1": "PASS: 28 words; found on page(s) [1] (plain); stated page 1",
+        "claim dk-c2": "PASS: 37 words; found on page(s) [12] (plain); stated page 12",
+        "claim dk-c3": "PASS: 32 words; found on page(s) [12] (plain); stated page 12",
+        "claim dk-c4": "PASS: 25 words; found on page(s) [10] (plain); stated page 10",
+        "claim dk-c5": "PASS: 41 words; found on page(s) [9] (plain); stated page 9",
+        "claim dk-c6": "PASS: 40 words; found on page(s) [18] (plain); stated page 18",
+        "claim dk-c7": "PASS: 22 words; found on page(s) [20] (plain); stated page 20",
+        "claim dk-c8": "PASS: 12 words; found on page(s) [5] (plain); stated page 5",
+        "claim dk-c9": "PASS: 28 words; found on page(s) [18] (plain); stated page 18",
+        "effect dk-layafin-ic-id": "PASS: 37 words; found on page(s) [12] (plain); stated page 12",
+        "effect dk-layafin-ic-id table cells": "PASS: 12 words; found on page(s) [13] (plain); stated page 13",
+        "screen S1": "PASS: 22 words; found on page(s) [1] (plain); stated page 1",
+        "screen S2": "PASS: 40 words; found on page(s) [18] (plain); stated page 18",
+        "screen S3": "PASS: 37 words; found on page(s) [5] (plain); stated page 5",
+        "screen S4": "PASS: 14 words; found on page(s) [5] (plain); stated page 5",
+        "screen S5": "PASS: 19 words; found on page(s) [19] (plain); stated page 19"
+      },
+      "identifiers": [
+        "PASS: arxiv 2611.03985: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2026]"
+      ],
+      "raw": "PASS: sha256 3a99b50e1865e9d0 (catalogue 3a99b50e1865e9d0), extraction reproduced: True"
+    },
+    "dkr2025": {
+      "excerpts": {
+        "claim q6-dkr-c1": "PASS: 27 words; found on page(s) [4] (plain); stated page 4",
+        "claim q6-dkr-c2": "PASS: 17 words; found on page(s) [4] (plain); stated page 4",
+        "claim q6-dkr-c3": "PASS: 27 words; found on page(s) [55] (plain); stated page 55",
+        "claim q6-dkr-c4": "PASS: 32 words; found on page(s) [55] (plain); stated page 55",
+        "claim q6-dkr-c5": "PASS: 5 words; found on page(s) [21, 22, 23, 24, 50, 55, 61] (plain); stated page 55"
+      },
+      "identifiers": [
+        "SKIP: url https://conference.nber.org/conf_papers/f228879.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: first page check: first_author 'Daniel', date 'October 28, 2025' and the title on page 1, and every URL identifier's recorded title, first author and year agree with it",
+        "PASS: citation year 2025 against the identifiers' years [2025]"
+      ],
+      "raw": "PASS: sha256 ab7c210fb8aa9afc (catalogue ab7c210fb8aa9afc), extraction reproduced: True"
+    },
+    "dss2022": {
+      "excerpts": {
+        "claim dss-c1": "PASS: 26 words; found on page(s) [2] (plain); stated page 2",
+        "claim dss-c2": "PASS: 11 words; found on page(s) [2] (plain); stated page 2",
+        "claim dss-c3": "PASS: 34 words; found on page(s) [3] (plain); stated page 3"
+      },
+      "identifiers": [
+        "PASS: arxiv 2203.14343: title, first author and year match (cached response)",
+        "PASS: citation year 2022 against the identifiers' years [2022]"
+      ],
+      "raw": "PASS: sha256 f9f801804effac6e (catalogue f9f801804effac6e), extraction reproduced: True"
+    },
+    "elsayed2021": {
+      "excerpts": {
+        "claim elsayed-c1": "PASS: 28 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2101.02118: title, first author and year match (cached response)",
+        "PASS: citation year 2021 against the identifiers' years [2021]"
+      ],
+      "raw": "PASS: sha256 e8607a294a600bf8 (catalogue e8607a294a600bf8), extraction reproduced: True"
+    },
+    "fallahgoul2025": {
+      "excerpts": {
+        "claim fallahgoul-c1": "PASS: 24 words; found on page(s) [1] (plain); stated page 1",
+        "claim fallahgoul-c2": "PASS: 34 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2506.03780: title, first author and year match (cached response)",
+        "PASS: citation year 2025 against the identifiers' years [2025]"
+      ],
+      "raw": "PASS: sha256 e354198220e6dc8a (catalogue e354198220e6dc8a), extraction reproduced: True"
+    },
+    "fieberg2022": {
+      "excerpts": {
+        "claim fieberg-c1": "PASS: 27 words; found on page(s) [15] (plain); stated page 15",
+        "claim fieberg-c2": "PASS: 15 words; found on page(s) [17] (plain); stated page 17",
+        "effect fieberg-r2zero-all-m": "PASS: 40 words; found on page(s) [19] (plain); stated page 19",
+        "effect fieberg-r2zero-all-m table cells": "PASS: 17 words; found on page(s) [19] (plain); stated page 19",
+        "screen S1": "PASS: 27 words; found on page(s) [14] (plain); stated page 14",
+        "screen S2": "PASS: 21 words; found on page(s) [18] (plain); stated page 18",
+        "screen S3": "PASS: 22 words; found on page(s) [17] (plain); stated page 17",
+        "screen S5": "PASS: 11 words; found on page(s) [27] (plain); stated page 27"
+      },
+      "identifiers": [
+        "PASS: doi 10.1007/s00291-022-00693-w: title, first author and year match (cached response)",
+        "PASS: citation year 2023 against the identifiers' years [2022, 2023]"
+      ],
+      "raw": "PASS: sha256 9fc0aed7c2a0053b (catalogue 9fc0aed7c2a0053b), extraction reproduced: True"
+    },
+    "film2022": {
+      "excerpts": {
+        "claim film-c1": "PASS: 12 words; found on page(s) [5] (plain); stated page 5",
+        "claim film-c2": "PASS: 25 words; found on page(s) [2] (plain); stated page 2",
+        "claim film-c3": "PASS: 36 words; found on page(s) [6] (plain); stated page 6",
+        "claim film-c4": "PASS: 13 words; found on page(s) [16] (plain); stated page 16",
+        "claim film-c5": "PASS: 28 words; found on page(s) [6] (plain); stated page 6"
+      },
+      "identifiers": [
+        "PASS: arxiv 2205.08897: title, first author and year match (cached response)",
+        "PASS: citation year 2022 against the identifiers' years [2022]"
+      ],
+      "raw": "PASS: sha256 418819f016fa5e8c (catalogue 418819f016fa5e8c), extraction reproduced: True"
+    },
+    "fim2012": {
+      "excerpts": {
+        "claim q6-fim-c1": "PASS: 39 words; found on page(s) [1] (plain); stated page 1",
+        "claim q6-fim-c2": "PASS: 16 words; found on page(s) [10] (plain); stated page 10",
+        "claim q6-fim-c3": "PASS: 8 words; found on page(s) [10] (plain); stated page 10",
+        "claim q6-fim-c4": "PASS: 19 words; found on page(s) [15] (plain); stated page 15",
+        "claim q6-fim-c5": "PASS: 23 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-fim-c6": "PASS: 27 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-fim-c7": "PASS: 15 words; found on page(s) [38] (plain); stated page 38",
+        "claim q6-fim-c8": "PASS: 15 words; found on page(s) [10] (plain); stated page 10"
+      },
+      "identifiers": [
+        "PASS: doi 10.2139/ssrn.2294498: title, first author and year match (cached response)",
+        "SKIP: url https://conference.nber.org/conf_papers/f68262/f68262.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2012 against the identifiers' years [2012]"
+      ],
+      "raw": "PASS: sha256 3435c54ca58bf36e (catalogue 3435c54ca58bf36e), extraction reproduced: True"
+    },
+    "finmamba2026": {
+      "excerpts": {
+        "claim finmamba-c1": "PASS: 33 words; found on page(s) [6] (plain); stated page 6",
+        "claim finmamba-c2": "PASS: 25 words; found on page(s) [12] (plain); stated page 12",
+        "screen S1": "PASS: 25 words; found on page(s) [12] (plain); stated page 12",
+        "screen S5": "PASS: 10 words; found on page(s) [7] (plain); stated page 7"
+      },
+      "identifiers": [
+        "PASS: arxiv 2502.06707: title, first author and year match (cached response)",
+        "SKIP: citation year 2026 against the identifiers' years [2025]: a later venue or volume year, or no year to compare, which no registry here records"
+      ],
+      "raw": "PASS: sha256 d85ef033b3135d76 (catalogue d85ef033b3135d76), extraction reproduced: True"
+    },
+    "fjellstrom2022": {
+      "excerpts": {
+        "claim fjell-c1": "PASS: 16 words; found on page(s) [8] (plain); stated page 8",
+        "claim fjell-c2": "PASS: 16 words; found on page(s) [5] (plain); stated page 5",
+        "screen S1": "PASS: 11 words; found on page(s) [7] (plain); stated page 7",
+        "screen S3": "PASS: 12 words; found on page(s) [5] (plain); stated page 5"
+      },
+      "identifiers": [
+        "PASS: arxiv 2201.08218: title, first author and year match (cached response)",
+        "PASS: citation year 2022 against the identifiers' years [2022]"
+      ],
+      "raw": "PASS: sha256 f5e47d58d27c4f63 (catalogue f5e47d58d27c4f63), extraction reproduced: True"
     },
     "fk2018": {
       "excerpts": {
@@ -85,9 +465,49 @@
       },
       "identifiers": [
         "PASS: doi 10.1016/j.ejor.2017.11.054: title, first author and year match (cached response)",
-        "PASS: url https://www.econstor.eu/bitstream/10419/157808/1/886576210.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url https://www.econstor.eu/bitstream/10419/157808/1/886576210.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2018 against the identifiers' years [2018]"
       ],
       "raw": "PASS: sha256 caf25e8c04927e1f (catalogue caf25e8c04927e1f), extraction reproduced: True"
+    },
+    "fsc2011": {
+      "excerpts": {
+        "claim fsc-c1": "PASS: 30 words; found on page(s) [2] (plain); stated page 2",
+        "claim fsc-c2": "PASS: 34 words; found on page(s) [2] (plain); stated page 2",
+        "claim fsc-c3": "PASS: 24 words; found on page(s) [12] (plain); stated page 12",
+        "claim fsc-c3b": "PASS: 18 words; found on page(s) [4] (plain); stated page 4",
+        "claim fsc-c4": "PASS: 19 words; found on page(s) [12] (plain); stated page 12",
+        "claim fsc-c5": "PASS: 22 words; found on page(s) [12] (plain); stated page 12",
+        "claim fsc-c6": "PASS: 29 words; found on page(s) [11] (plain); stated page 11",
+        "claim fsc-c7": "PASS: 15 words; found on page(s) [10] (plain); stated page 10",
+        "claim fsc-t2b": "PASS: 32 words; found on page(s) [24] (plain); stated page 24",
+        "claim fsc-t2c": "PASS: 33 words; found on page(s) [24] (plain); stated page 24",
+        "claim fsc-t2d": "PASS: 28 words; found on page(s) [24] (plain); stated page 24",
+        "effect fsc-sop-median16-m": "PASS: 24 words; found on page(s) [12] (plain); stated page 12",
+        "effect fsc-sop-median16-m table cells": "PASS: 37 words; found on page(s) [24] (plain); stated page 24",
+        "screen S1": "PASS: 33 words; found on page(s) [7] (plain); stated page 7",
+        "screen S2": "PASS: 12 words; found on page(s) [11] (plain); stated page 11",
+        "screen S5": "PASS: 34 words; found on page(s) [2] (plain); stated page 2"
+      },
+      "identifiers": [
+        "PASS: doi 10.1016/j.jfineco.2011.02.003: title, first author and year match (cached response)",
+        "PASS: doi 10.3386/w14571: title, first author and year match (cached response)",
+        "PASS: citation year 2011 against the identifiers' years [2008, 2011]"
+      ],
+      "raw": "PASS: sha256 248492389efa823d (catalogue 248492389efa823d), extraction reproduced: True"
+    },
+    "gallicchio2024rmn": {
+      "excerpts": {
+        "claim rmn-c1": "PASS: 15 words; found on page(s) [3] (plain); stated page 3",
+        "claim rmn-c2": "PASS: 42 words; found on page(s) [2] (plain); stated page 2",
+        "claim rmn-c3": "PASS: 24 words; found on page(s) [5] (plain); stated page 5"
+      },
+      "identifiers": [
+        "SKIP: url https://www.esann.org/sites/default/files/proceedings/2024/ES2024-117.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: first page check: first_author 'Gallicchio', date 'October 2024' and the title on page 1, and every URL identifier's recorded title, first author and year agree with it",
+        "PASS: citation year 2024 against the identifiers' years [2024]"
+      ],
+      "raw": "PASS: sha256 513aae609bf0373a (catalogue 513aae609bf0373a), extraction reproduced: True"
     },
     "gkx2020": {
       "excerpts": {
@@ -95,19 +515,39 @@
         "claim gkx-c2": "PASS: 19 words; found on page(s) [23] (plain); stated page 23",
         "claim gkx-c3": "PASS: 18 words; found on page(s) [29] (plain); stated page 29",
         "claim gkx-c4": "PASS: 3 words; found on page(s) [27] (plain); stated page 27",
+        "claim q6-gkx-c1": "PASS: 32 words; found on page(s) [41] (plain); stated page 41",
+        "claim q6-gkx-c2": "PASS: 23 words; found on page(s) [7] (plain); stated page 7",
         "effect gkx-nn3-all-m": "PASS: 13 words; found on page(s) [28] (plain); stated page 28",
         "effect gkx-nn3-all-m table cells": "PASS: 6 words; found on page(s) [27] (plain); stated page 27",
         "effect gkx-nn3-top1000-m": "PASS: 31 words; found on page(s) [29] (plain); stated page 29",
         "effect gkx-nn3-top1000-m table cells": "PASS: 6 words; found on page(s) [27] (plain); stated page 27",
         "screen S1": "PASS: 35 words; found on page(s) [26] (plain); stated page 26",
         "screen S2": "PASS: 32 words; found on page(s) [25] (plain); stated page 25",
-        "screen S3": "PASS: 20 words; found on page(s) [25] (plain); stated page 25"
+        "screen S3": "PASS: 20 words; found on page(s) [25] (plain); stated page 25",
+        "screen S5": "PASS: 23 words; found on page(s) [7] (plain); stated page 7"
       },
       "identifiers": [
         "PASS: doi 10.1093/rfs/hhaa009: title, first author and year match (cached response)",
-        "PASS: doi 10.3386/w25398: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w25398: title, first author and year match (cached response)",
+        "PASS: citation year 2020 against the identifiers' years [2018, 2020]"
       ],
       "raw": "PASS: sha256 cf4ebd0a103c7714 (catalogue cf4ebd0a103c7714), extraction reproduced: True"
+    },
+    "gl2023": {
+      "excerpts": {
+        "claim gl-c1": "PASS: 26 words; found on page(s) [1] (plain); stated page 1",
+        "claim gl-c2": "PASS: 32 words; found on page(s) [1] (plain); stated page 1",
+        "claim gl-c3": "PASS: 28 words; found on page(s) [1] (plain); stated page 1",
+        "screen S1": "PASS: 31 words; found on page(s) [4] (plain); stated page 4",
+        "screen S2": "PASS: 28 words; found on page(s) [4] (plain); stated page 4",
+        "screen S5": "PASS: 28 words; found on page(s) [5] (plain); stated page 5"
+      },
+      "identifiers": [
+        "PASS: doi 10.3905/jfds.2023.1.143: title, first author and year match (cached response)",
+        "PASS: arxiv 2309.17322: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2023, 2024]"
+      ],
+      "raw": "PASS: sha256 dfc8bb5981886467 (catalogue dfc8bb5981886467), extraction reproduced: True"
     },
     "gns2022": {
       "excerpts": {
@@ -119,25 +559,71 @@
         "screen S5": "PASS: 14 words; found on page(s) [6] (plain); stated page 6"
       },
       "identifiers": [
-        "PASS: arxiv 2004.10178: title, first author and year match (cached response)"
+        "PASS: arxiv 2004.10178: title, first author and year match (cached response)",
+        "SKIP: citation year 2022 against the identifiers' years [2020]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 b4839dfb67d9f560 (catalogue b4839dfb67d9f560), extraction reproduced: True"
+    },
+    "goel2025rv": {
+      "excerpts": {
+        "claim goel-c1": "PASS: 34 words; found on page(s) [1] (plain); stated page 1",
+        "claim goel-c2": "PASS: 23 words; found on page(s) [3] (plain); stated page 3",
+        "screen S1": "PASS: 35 words; found on page(s) [10] (plain); stated page 10",
+        "screen S3": "PASS: 20 words; found on page(s) [7] (plain); stated page 7"
+      },
+      "identifiers": [
+        "PASS: arxiv 2505.11163: title, first author and year match (cached response)",
+        "PASS: citation year 2025 against the identifiers' years [2025]"
+      ],
+      "raw": "PASS: sha256 aa0ee2f439934b14 (catalogue aa0ee2f439934b14), extraction reproduced: True"
+    },
+    "gpz2025": {
+      "excerpts": {
+        "claim gpz-c1": "PASS: 27 words; found on page(s) [4] (plain); stated page 4",
+        "claim gpz-c2": "PASS: 13 words; found on page(s) [37] (plain); stated page 37",
+        "effect gpz-sharpe-d": "PASS: 18 words; found on page(s) [5] (plain); stated page 5",
+        "screen S1": "PASS: 12 words; found on page(s) [18] (plain); stated page 18",
+        "screen S3": "PASS: 25 words; found on page(s) [22] (plain); stated page 22",
+        "screen S5": "PASS: 11 words; found on page(s) [36] (plain); stated page 36"
+      },
+      "identifiers": [
+        "PASS: arxiv 2106.04028: title, first author and year match (cached response)",
+        "PASS: doi 10.1287/mnsc.2022.03132: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2021, 2026]"
+      ],
+      "raw": "PASS: sha256 8047afe58367193c (catalogue 8047afe58367193c), extraction reproduced: True"
     },
     "grud2018": {
       "excerpts": {
         "claim grud-c1": "PASS: 18 words; found on page(s) [1] (plain); stated page 1"
       },
       "identifiers": [
-        "PASS: arxiv 1606.01865: title, first author and year match (cached response)"
+        "PASS: arxiv 1606.01865: title, first author and year match (cached response)",
+        "SKIP: citation year 2018 against the identifiers' years [2016]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 cc2bb89fde8ee3d9 (catalogue cc2bb89fde8ee3d9), extraction reproduced: True"
+    },
+    "hagstromer2021": {
+      "excerpts": {
+        "claim q6-hag-c1": "PASS: 26 words; found on page(s) [4] (plain); stated page 4",
+        "claim q6-hag-c2": "PASS: 31 words; found on page(s) [5] (plain); stated page 5",
+        "claim q6-hag-c3": "PASS: 13 words; found on page(s) [18] (plain); stated page 18",
+        "claim q6-hag-c4": "PASS: 18 words; found on page(s) [18] (plain); stated page 18"
+      },
+      "identifiers": [
+        "PASS: doi 10.1016/j.jfineco.2021.04.018: title, first author and year match (cached response)",
+        "SKIP: url https://www.hec.edu/sites/default/files/documents/overestEspr-v12.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2021 against the identifiers' years [2021]"
+      ],
+      "raw": "PASS: sha256 a9e6a6b1761eebb4 (catalogue a9e6a6b1761eebb4), extraction reproduced: True"
     },
     "hawkes2017": {
       "excerpts": {
         "claim hawkes-c1": "PASS: 24 words; found on page(s) [9] (plain); stated page 9"
       },
       "identifiers": [
-        "PASS: arxiv 1612.09328: title, first author and year match (cached response)"
+        "PASS: arxiv 1612.09328: title, first author and year match (cached response)",
+        "SKIP: citation year 2017 against the identifiers' years [2016]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 b9afa5898a37ad3a (catalogue b9afa5898a37ad3a), extraction reproduced: True"
     },
@@ -147,28 +633,58 @@
         "claim hippo-c2": "PASS: 17 words; found on page(s) [4] (plain); stated page 4"
       },
       "identifiers": [
-        "PASS: arxiv 2008.07669: title, first author and year match (cached response)"
+        "PASS: arxiv 2008.07669: title, first author and year match (cached response)",
+        "PASS: citation year 2020 against the identifiers' years [2020]"
       ],
       "raw": "PASS: sha256 c207f881aa09c2b8 (catalogue c207f881aa09c2b8), extraction reproduced: True"
+    },
+    "hippo_train2022": {
+      "excerpts": {
+        "claim htyh-c1": "PASS: 26 words; found on page(s) [5] (plain); stated page 5",
+        "claim htyh-c2": "PASS: 25 words; found on page(s) [6] (plain); stated page 6"
+      },
+      "identifiers": [
+        "PASS: arxiv 2206.12037: title, first author and year match (cached response)",
+        "SKIP: citation year 2023 against the identifiers' years [2022]: a later venue or volume year, or no year to compare, which no registry here records"
+      ],
+      "raw": "PASS: sha256 c0bc0b5929e295df (catalogue c0bc0b5929e295df), extraction reproduced: True"
+    },
+    "hippolegs_num2026": {
+      "excerpts": {
+        "claim hlegs-c1": "PASS: 22 words; found on page(s) [1] (plain); stated page 1",
+        "claim hlegs-c2": "PASS: 15 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2412.08595: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2024]"
+      ],
+      "raw": "PASS: sha256 8f8e1c0bcd13c60a (catalogue 8f8e1c0bcd13c60a), extraction reproduced: True"
     },
     "hl2005": {
       "excerpts": {
         "claim hl-c1": "PASS: 20 words; found on page(s) [2] (plain); stated page 2",
-        "claim hl-c2": "PASS: 15 words; found on page(s) [2] (plain); stated page 2"
+        "claim hl-c2": "PASS: 15 words; found on page(s) [2] (plain); stated page 2",
+        "screen S1": "PASS: 11 words; found on page(s) [5] (plain); stated page 5",
+        "screen S3": "PASS: 28 words; found on page(s) [9] (plain); stated page 9",
+        "screen S4": "PASS: 17 words; found on page(s) [2] (plain); stated page 2"
       },
       "identifiers": [
         "PASS: doi 10.1002/jae.800: title, first author and year match (cached response)",
-        "PASS: url https://www.bauer.uh.edu/rsusmel/phd/HansenLunde_Garch.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url https://www.bauer.uh.edu/rsusmel/phd/HansenLunde_Garch.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2005 against the identifiers' years [2005]"
       ],
       "raw": "PASS: sha256 e845233625f4388f (catalogue e845233625f4388f), extraction reproduced: True"
     },
     "hl2005_abstract": {
       "excerpts": {
-        "claim hl-c3": "PASS: 39 words; found on page(s) [1] (plain); stated page 1"
+        "claim hl-c3": "PASS: 39 words; found on page(s) [1] (plain); stated page 1",
+        "screen S1": "PASS: 27 words; found on page(s) [1] (plain); stated page 1",
+        "screen S4": "PASS: 20 words; found on page(s) [1] (plain); stated page 1"
       },
       "identifiers": [
         "PASS: doi 10.1002/jae.800: title, first author and year match (cached response)",
-        "PASS: url https://econpapers.repec.org/RePEc:jae:japmet:v:20:y:2005:i:7:p:873-889: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url https://econpapers.repec.org/RePEc:jae:japmet:v:20:y:2005:i:7:p:873-889: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2005 against the identifiers' years [2005]"
       ],
       "raw": "PASS: sha256 ec77668c6620bf16 (catalogue ec77668c6620bf16), extraction reproduced: True"
     },
@@ -179,7 +695,8 @@
       },
       "identifiers": [
         "PASS: doi 10.1093/rfs/hhv059: title, first author and year match (cached response)",
-        "PASS: doi 10.3386/w20592: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w20592: title, first author and year match (cached response)",
+        "PASS: citation year 2016 against the identifiers' years [2014, 2015, 2016]"
       ],
       "raw": "PASS: sha256 15387ff6505c7eaf (catalogue 15387ff6505c7eaf), extraction reproduced: True"
     },
@@ -189,9 +706,37 @@
         "claim hmrt-c2": "PASS: 18 words; found on page(s) [4] (plain); stated page 4"
       },
       "identifiers": [
-        "PASS: arxiv 1903.08560: title, first author and year match (cached response)"
+        "PASS: arxiv 1903.08560: title, first author and year match (cached response)",
+        "SKIP: citation year 2022 against the identifiers' years [2019]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 b671592188609aae (catalogue b671592188609aae), extraction reproduced: True"
+    },
+    "huang2024feds": {
+      "excerpts": {
+        "claim q6-hjls-c1": "PASS: 9 words; found on page(s) [4] (plain); stated page 4",
+        "claim q6-hjls-c2": "PASS: 25 words; found on page(s) [5] (plain); stated page 5",
+        "claim q6-hjls-c3": "PASS: 8 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-hjls-c4": "PASS: 30 words; found on page(s) [16] (plain); stated page 16",
+        "claim q6-hjls-c5": "PASS: 20 words; found on page(s) [17] (plain); stated page 17",
+        "claim q6-hjls-c6": "PASS: 25 words; found on page(s) [5] (plain); stated page 5",
+        "claim q6-hjls-c7": "PASS: 16 words; found on page(s) [61] (plain); stated page 61",
+        "claim q6-hjls-c8": "PASS: 27 words; found on page(s) [26] (plain); stated page 26"
+      },
+      "identifiers": [
+        "PASS: doi 10.17016/feds.2024.080: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2024]"
+      ],
+      "raw": "PASS: sha256 7af1bca0385fe23e (catalogue 7af1bca0385fe23e), extraction reproduced: True"
+    },
+    "huang2026pretrained": {
+      "excerpts": {
+        "claim huang-c1": "PASS: 24 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: doi 10.3934/qfe.2026028: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2026]"
+      ],
+      "raw": "PASS: sha256 3827ac2606588e52 (catalogue 3827ac2606588e52), extraction reproduced: True"
     },
     "hxz2020": {
       "excerpts": {
@@ -200,7 +745,8 @@
       },
       "identifiers": [
         "PASS: doi 10.1093/rfs/hhy131: title, first author and year match (cached response)",
-        "PASS: doi 10.3386/w23394: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w23394: title, first author and year match (cached response)",
+        "PASS: citation year 2020 against the identifiers' years [2017, 2018, 2020]"
       ],
       "raw": "PASS: sha256 8d00169a4cf6b489 (catalogue 8d00169a4cf6b489), extraction reproduced: True"
     },
@@ -210,9 +756,30 @@
       },
       "identifiers": [
         "PASS: doi 10.1111/jofi.13249: title, first author and year match (cached response)",
-        "PASS: doi 10.3386/w28432: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w28432: title, first author and year match (cached response)",
+        "PASS: citation year 2023 against the identifiers' years [2021, 2023]"
       ],
       "raw": "PASS: sha256 95807b0cc26262da (catalogue 95807b0cc26262da), extraction reproduced: True"
+    },
+    "jkx2023": {
+      "excerpts": {
+        "claim jkx-c1": "PASS: 24 words; found on page(s) [3] (plain); stated page 3",
+        "claim jkx-c2": "PASS: 20 words; found on page(s) [22] (plain); stated page 22",
+        "claim jkx-c3": "PASS: 29 words; found on page(s) [22] (plain); stated page 22",
+        "claim jkx-c4": "PASS: 26 words; found on page(s) [4] (plain); stated page 4",
+        "claim jkx-c5": "PASS: 28 words; found on page(s) [31] (plain); stated page 31",
+        "screen S1": "PASS: 47 words; found on page(s) [14] (plain); stated page 14",
+        "screen S2": "PASS: 25 words; found on page(s) [14] (plain); stated page 14",
+        "screen S3": "PASS: 16 words; found on page(s) [14] (plain); stated page 14",
+        "screen S4": "PASS: 10 words; found on page(s) [14] (plain); stated page 14",
+        "screen S5": "PASS: 20 words; found on page(s) [22] (plain); stated page 22"
+      },
+      "identifiers": [
+        "PASS: doi 10.1111/jofi.13268: title, first author and year match (cached response)",
+        "SKIP: url https://economics.yale.edu/sites/default/files/2023-11/The%20Journal%20of%20Finance%20-%202023%20-%20JIANG%20-%20Re%25E2%2580%2590%20Imag%20in%20ing%20Price%20Trends_0.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2023 against the identifiers' years [2023]"
+      ],
+      "raw": "PASS: sha256 534c580c875e9266 (catalogue 534c580c875e9266), extraction reproduced: True"
     },
     "kdh2017": {
       "excerpts": {
@@ -228,9 +795,28 @@
       },
       "identifiers": [
         "PASS: doi 10.1016/j.ejor.2016.10.031: title, first author and year match (cached response)",
-        "PASS: url https://www.econstor.eu/bitstream/10419/130166/1/856307327.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url https://www.econstor.eu/bitstream/10419/130166/1/856307327.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2017 against the identifiers' years [2017]"
       ],
       "raw": "PASS: sha256 6f30bef0a002e6ff (catalogue 6f30bef0a002e6ff), extraction reproduced: True"
+    },
+    "kilic2026": {
+      "excerpts": {
+        "claim kilic-c1": "PASS: 15 words; found on page(s) [2] (plain); stated page 2",
+        "claim kilic-c2": "PASS: 12 words; found on page(s) [41] (plain); stated page 41",
+        "claim kilic-c3": "PASS: 11 words; found on page(s) [5] (plain); stated page 5",
+        "claim kilic-c4": "PASS: 13 words; found on page(s) [63] (plain); stated page 63",
+        "effect kilic-bestml-vs-har-qlike-1d": "PASS: 31 words; found on page(s) [43] (plain); stated page 43",
+        "effect kilic-bestml-vs-har-qlike-1d table cells": "PASS: 6 words; found on page(s) [42] (plain); stated page 42",
+        "screen S1": "PASS: 24 words; found on page(s) [15] (plain); stated page 15",
+        "screen S3": "PASS: 11 words; found on page(s) [21] (plain); stated page 21",
+        "screen S4": "PASS: 21 words; found on page(s) [2] (plain); stated page 2"
+      },
+      "identifiers": [
+        "PASS: doi 10.17016/feds.2025.061r1: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2026]"
+      ],
+      "raw": "PASS: sha256 243bae4a9c1b60c0 (catalogue 243bae4a9c1b60c0), extraction reproduced: True"
     },
     "kmz2024": {
       "excerpts": {
@@ -245,7 +831,8 @@
       },
       "identifiers": [
         "PASS: doi 10.1111/jofi.13298: title, first author and year match (cached response)",
-        "PASS: doi 10.3386/w30217: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w30217: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2022, 2023, 2024]"
       ],
       "raw": "PASS: sha256 6b4d5ae7fb77e290 (catalogue 6b4d5ae7fb77e290), extraction reproduced: True"
     },
@@ -255,18 +842,100 @@
         "claim kong-c2": "PASS: 15 words; found on page(s) [2] (plain); stated page 2"
       },
       "identifiers": [
-        "PASS: arxiv 2602.14233: title, first author and year match (cached response)"
+        "PASS: arxiv 2602.14233: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2026]"
       ],
       "raw": "PASS: sha256 3160af596a2706bb (catalogue 3160af596a2706bb), extraction reproduced: True"
+    },
+    "kourtis2016": {
+      "excerpts": {
+        "claim q6-kms-c1": "PASS: 31 words; found on page(s) [1] (plain); stated page 1",
+        "claim q6-kms-c10": "PASS: 13 words; found on page(s) [32] (plain); stated page 32",
+        "claim q6-kms-c11": "PASS: 14 words; found on page(s) [32, 93, 96] (plain); stated page 32",
+        "claim q6-kms-c2": "PASS: 19 words; found on page(s) [4] (plain); stated page 4",
+        "claim q6-kms-c3": "PASS: 21 words; found on page(s) [4] (plain); stated page 4",
+        "claim q6-kms-c4": "PASS: 21 words; found on page(s) [5] (plain); stated page 5",
+        "claim q6-kms-c5": "PASS: 23 words; found on page(s) [11] (plain); stated page 11",
+        "claim q6-kms-c6": "PASS: 31 words; found on page(s) [12] (plain); stated page 12",
+        "claim q6-kms-c7": "PASS: 15 words; found on page(s) [32, 33, 43, 44, 56, 57, 58, 69, 70, 71, 93, 94, 95, 96, 97, 98] (plain); stated page 32",
+        "claim q6-kms-c8": "PASS: 30 words; found on page(s) [32, 33, 34, 36, 43, 44, 93, 94, 95, 96, 97, 98] (plain); stated page 32",
+        "claim q6-kms-c9": "PASS: 21 words; found on page(s) [32, 33, 34, 35, 36, 37, 43, 44, 45, 56, 57, 58, 93, 94, 95, 96, 97, 98] (plain); stated page 32"
+      },
+      "identifiers": [
+        "PASS: doi 10.1002/fut.21792: title, first author and year match (cached response)",
+        "SKIP: url https://ueaeprints.uea.ac.uk/id/eprint/58088/1/An_International_Comparison_of_Implied_Realized_and_GARCH_Volatility_Forecasts.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2016 against the identifiers' years [2016]"
+      ],
+      "raw": "PASS: sha256 1885058a5f8cbe7e (catalogue 1885058a5f8cbe7e), extraction reproduced: True"
+    },
+    "kp2013": {
+      "excerpts": {
+        "claim kp-c1": "PASS: 25 words; found on page(s) [17] (plain); stated page 17",
+        "claim kp-c2": "PASS: 23 words; found on page(s) [20, 23] (plain); stated page 20",
+        "claim kp-c3": "PASS: 25 words; found on page(s) [20, 36] (plain); stated page 20",
+        "claim kp-c4": "PASS: 18 words; found on page(s) [21] (plain); stated page 21",
+        "effect kp-median3-m": "PASS: 6 words; found on page(s) [20] (plain); stated page 20",
+        "effect kp-median3-m table cells": "PASS: 5 words; found on page(s) [20] (plain); stated page 20",
+        "effect kp-pls100-m": "PASS: 39 words; found on page(s) [3] (plain); stated page 3",
+        "effect kp-pls100-m table cells": "PASS: 6 words; found on page(s) [20] (plain); stated page 20",
+        "screen S1": "PASS: 21 words; found on page(s) [15] (plain); stated page 15",
+        "screen S2": "PASS: 10 words; found on page(s) [18] (plain); stated page 18",
+        "screen S5": "PASS: 13 words; found on page(s) [21] (plain); stated page 21"
+      },
+      "identifiers": [
+        "PASS: doi 10.1111/jofi.12060: title, first author and year match (cached response)",
+        "SKIP: url https://www.aqr.com/-/media/AQR/Documents/AQR-Insight-Award/2012/Market-Expectations.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2013 against the identifiers' years [2013]"
+      ],
+      "raw": "PASS: sha256 15a5679f792650a9 (catalogue 15a5679f792650a9), extraction reproduced: True"
     },
     "latentode2019": {
       "excerpts": {
         "claim latentode-c1": "PASS: 8 words; found on page(s) [4, 21] (plain); stated page 4"
       },
       "identifiers": [
-        "PASS: arxiv 1907.03907: title, first author and year match (cached response)"
+        "PASS: arxiv 1907.03907: title, first author and year match (cached response)",
+        "PASS: citation year 2019 against the identifiers' years [2019]"
       ],
       "raw": "PASS: sha256 b8405e684da02cad (catalogue b8405e684da02cad), extraction reproduced: True"
+    },
+    "lehmann1990": {
+      "excerpts": {
+        "claim leh-c1": "PASS: 31 words; found on page(s) [2] (plain); stated page 2",
+        "claim leh-c2": "PASS: 27 words; found on page(s) [2] (plain); stated page 2",
+        "claim leh-c3": "PASS: 24 words; found on page(s) [19] (plain); stated page 19",
+        "claim leh-c4": "PASS: 25 words; found on page(s) [19] (plain); stated page 19",
+        "claim leh-c5": "PASS: 19 words; found on page(s) [25] (plain); stated page 25",
+        "claim leh-c5b": "PASS: 20 words; found on page(s) [24] (plain); stated page 24",
+        "effect leh-pA-1wk-w": "PASS: 6 words; found on page(s) [28] (plain); stated page 28",
+        "effect leh-pA-1wk-w table cells": "PASS: 6 words; found on page(s) [28] (plain); stated page 28",
+        "screen S1": "PASS: 13 words; found on page(s) [14] (plain); stated page 14",
+        "screen S3": "PASS: 47 words; found on page(s) [14] (plain); stated page 14",
+        "screen S5": "PASS: 27 words; found on page(s) [2] (plain); stated page 2"
+      },
+      "identifiers": [
+        "PASS: doi 10.2307/2937816: title, first author and year match (cached response)",
+        "PASS: doi 10.3386/w2533: title, first author and year match (cached response)",
+        "PASS: citation year 1990 against the identifiers' years [1988, 1990]"
+      ],
+      "raw": "PASS: sha256 45ac479977e50a8b (catalogue 45ac479977e50a8b), extraction reproduced: True"
+    },
+    "llt2026": {
+      "excerpts": {
+        "claim llt-c1": "PASS: 12 words; found on page(s) [13] (plain); stated page 13",
+        "claim llt-c2": "PASS: 8 words; found on page(s) [52, 53] (plain); stated page 52",
+        "effect llt-gpt4-ls-d": "PASS: 24 words; found on page(s) [3] (plain); stated page 3",
+        "screen S1": "PASS: 15 words; found on page(s) [13] (plain); stated page 13",
+        "screen S2": "PASS: 18 words; found on page(s) [14] (plain); stated page 14",
+        "screen S3": "PASS: 23 words; found on page(s) [13] (plain); stated page 13",
+        "screen S5": "PASS: 8 words; found on page(s) [19] (plain); stated page 19"
+      },
+      "identifiers": [
+        "PASS: arxiv 2304.07619: title, first author and year match (cached response)",
+        "PASS: doi 10.1016/j.jfineco.2026.104335: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2023, 2026]"
+      ],
+      "raw": "PASS: sha256 a410e809cfffc39b (catalogue a410e809cfffc39b), extraction reproduced: True"
     },
     "lmu2019": {
       "excerpts": {
@@ -274,9 +943,45 @@
         "claim lmu-c2": "PASS: 47 words; found on page(s) [3] (plain); stated page 3"
       },
       "identifiers": [
-        "PASS: url https://proceedings.neurips.cc/paper_files/paper/2019/file/952285b9b7e7a1be5aa7849f32ffff05-Paper.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url https://proceedings.neurips.cc/paper_files/paper/2019/file/952285b9b7e7a1be5aa7849f32ffff05-Paper.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: first page check: first_author 'Voelker' and the title on page 1, and every URL identifier's recorded title, first author and year agree with it",
+        "SKIP: citation year 2019 against the identifiers' years none: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 a7e5fd5a6db60f0d (catalogue a7e5fd5a6db60f0d), extraction reproduced: True"
+    },
+    "lmulang2021": {
+      "excerpts": {
+        "claim lmulang-c1": "PASS: 12 words; found on page(s) [2] (plain); stated page 2",
+        "claim lmulang-c2": "PASS: 21 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2110.02402: title, first author and year match (cached response)",
+        "PASS: citation year 2021 against the identifiers' years [2021]"
+      ],
+      "raw": "PASS: sha256 ab2bd1f27a49d470 (catalogue ab2bd1f27a49d470), extraction reproduced: True"
+    },
+    "lru2023": {
+      "excerpts": {
+        "claim lru-c1": "PASS: 31 words; found on page(s) [1] (plain); stated page 1",
+        "claim lru-c2": "PASS: 18 words; found on page(s) [1] (plain); stated page 1",
+        "claim lru-c3": "PASS: 17 words; found on page(s) [4] (plain); stated page 4"
+      },
+      "identifiers": [
+        "PASS: arxiv 2303.06349: title, first author and year match (cached response)",
+        "PASS: citation year 2023 against the identifiers' years [2023]"
+      ],
+      "raw": "PASS: sha256 a8dfb548ccbe0d89 (catalogue a8dfb548ccbe0d89), extraction reproduced: True"
+    },
+    "lssl2021": {
+      "excerpts": {
+        "claim lssl-c1": "PASS: 21 words; found on page(s) [16] (plain); stated page 16",
+        "claim lssl-c2": "PASS: 18 words; found on page(s) [10] (plain); stated page 10"
+      },
+      "identifiers": [
+        "PASS: arxiv 2110.13985: title, first author and year match (cached response)",
+        "PASS: citation year 2021 against the identifiers' years [2021]"
+      ],
+      "raw": "PASS: sha256 d7a79e0e08df3aaa (catalogue d7a79e0e08df3aaa), extraction reproduced: True"
     },
     "m6_2023": {
       "excerpts": {
@@ -285,9 +990,54 @@
         "claim m6-c3": "PASS: 14 words; found on page(s) [16] (plain); stated page 16"
       },
       "identifiers": [
-        "PASS: arxiv 2310.13357: title, first author and year match (cached response)"
+        "PASS: arxiv 2310.13357: title, first author and year match (cached response)",
+        "PASS: citation year 2023 against the identifiers' years [2023]"
       ],
       "raw": "PASS: sha256 13c92bb86033c174 (catalogue 13c92bb86033c174), extraction reproduced: True"
+    },
+    "mandal2026": {
+      "excerpts": {
+        "claim mandal-c1": "PASS: 17 words; found on page(s) [7] (plain); stated page 7",
+        "claim mandal-c2": "PASS: 12 words; found on page(s) [5] (plain); stated page 5",
+        "effect mandal-r2hm-pooled-d": "PASS: 19 words; found on page(s) [1] (plain); stated page 1",
+        "effect mandal-r2hm-pooled-d table cells": "PASS: 29 words; found on page(s) [6] (plain); stated page 6",
+        "screen S1": "PASS: 19 words; found on page(s) [1] (plain); stated page 1",
+        "screen S2": "PASS: 26 words; found on page(s) [1] (plain); stated page 1",
+        "screen S3": "PASS: 13 words; found on page(s) [1] (plain); stated page 1",
+        "screen S5": "PASS: 20 words; found on page(s) [4] (plain); stated page 4"
+      },
+      "identifiers": [
+        "PASS: arxiv 2611.40394: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2026]"
+      ],
+      "raw": "PASS: sha256 e8320cad4394e817 (catalogue e8320cad4394e817), extraction reproduced: True"
+    },
+    "mm2017": {
+      "excerpts": {
+        "claim q6-mm-c1": "PASS: 19 words; found on page(s) [7] (plain); stated page 7",
+        "claim q6-mm-c2": "PASS: 6 words; found on page(s) [33] (plain); stated page 33",
+        "claim q6-mm-c3": "PASS: 15 words; found on page(s) [32] (plain); stated page 32",
+        "claim q6-mm-c4": "PASS: 26 words; found on page(s) [3] (plain); stated page 3",
+        "claim q6-mm-c5": "PASS: 13 words; found on page(s) [3] (plain); stated page 3"
+      },
+      "identifiers": [
+        "PASS: doi 10.1111/jofi.12513: title, first author and year match (cached response)",
+        "PASS: doi 10.3386/w22208: title, first author and year match (cached response)",
+        "PASS: citation year 2017 against the identifiers' years [2016, 2017]"
+      ],
+      "raw": "PASS: sha256 be1ea92102e1394e (catalogue be1ea92102e1394e), extraction reproduced: True"
+    },
+    "mm2022rf": {
+      "excerpts": {
+        "claim mm-c1": "PASS: 31 words; found on page(s) [1] (plain); stated page 1",
+        "claim mm-c2": "PASS: 32 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 1908.05355: title, first author and year match (cached response)",
+        "PASS: doi 10.1002/cpa.22008: title, first author and year match (cached response)",
+        "PASS: citation year 2022 against the identifiers' years [2019, 2021, 2022]"
+      ],
+      "raw": "PASS: sha256 d69796c99ca1e283 (catalogue d69796c99ca1e283), extraction reproduced: True"
     },
     "mp2016": {
       "excerpts": {
@@ -296,7 +1046,8 @@
         "claim mp-c3": "PASS: 10 words; found on page(s) [1] (plain); stated page 1"
       },
       "identifiers": [
-        "PASS: doi 10.1111/jofi.12365: title, first author and year match (cached response)"
+        "PASS: doi 10.1111/jofi.12365: title, first author and year match (cached response)",
+        "PASS: citation year 2016 against the identifiers' years [2016]"
       ],
       "raw": "PASS: sha256 dda200d819c3091d (catalogue dda200d819c3091d), extraction reproduced: True"
     },
@@ -305,9 +1056,33 @@
         "claim mtan-c1": "PASS: 13 words; found on page(s) [7] (plain); stated page 7"
       },
       "identifiers": [
-        "PASS: arxiv 2101.10318: title, first author and year match (cached response)"
+        "PASS: arxiv 2101.10318: title, first author and year match (cached response)",
+        "PASS: citation year 2021 against the identifiers' years [2021]"
       ],
       "raw": "PASS: sha256 b0a4ca9b9724df3a (catalogue b0a4ca9b9724df3a), extraction reproduced: True"
+    },
+    "mw2019": {
+      "excerpts": {
+        "claim mw-c1": "PASS: 15 words; found on page(s) [54, 55, 63] (plain); stated page 54",
+        "claim mw-c2": "PASS: 18 words; found on page(s) [30] (plain); stated page 30",
+        "effect mw-r2-mkt-1m": "PASS: 15 words; found on page(s) [54, 55, 63] (plain); stated page 54",
+        "effect mw-r2-mkt-1m table cells": "PASS: 13 words; found on page(s) [54] (plain); stated page 54",
+        "effect mw-r2-mkt-3m": "PASS: 15 words; found on page(s) [54, 55, 63] (plain); stated page 54",
+        "effect mw-r2-mkt-3m table cells": "PASS: 13 words; found on page(s) [54] (plain); stated page 54",
+        "effect mw-r2-rx-1m": "PASS: 15 words; found on page(s) [54, 55, 63] (plain); stated page 54",
+        "effect mw-r2-rx-1m table cells": "PASS: 27 words; found on page(s) [54] (plain); stated page 54",
+        "effect mw-r2-rx-3m": "PASS: 15 words; found on page(s) [54, 55, 63] (plain); stated page 54",
+        "effect mw-r2-rx-3m table cells": "PASS: 27 words; found on page(s) [54] (plain); stated page 54",
+        "screen S1": "PASS: 24 words; found on page(s) [29] (plain); stated page 29",
+        "screen S2": "PASS: 35 words; found on page(s) [16] (plain); stated page 16",
+        "screen S3": "PASS: 29 words; found on page(s) [20] (plain); stated page 20"
+      },
+      "identifiers": [
+        "PASS: doi 10.1111/jofi.12778: title, first author and year match (cached response)",
+        "SKIP: url https://eprints.lse.ac.uk/90158/1/Martin_Expected%20return_2018.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2019 against the identifiers' years [2019]"
+      ],
+      "raw": "PASS: sha256 ada283cde160d113 (catalogue ada283cde160d113), extraction reproduced: True"
     },
     "nagel2025": {
       "excerpts": {
@@ -317,28 +1092,69 @@
         "claim nagel-c4": "PASS: 36 words; found on page(s) [3] (plain); stated page 3"
       },
       "identifiers": [
-        "PASS: doi 10.3386/w34104: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w34104: title, first author and year match (cached response)",
+        "PASS: citation year 2025 against the identifiers' years [2025]"
       ],
       "raw": "PASS: sha256 0254d3ca96b0083f (catalogue 0254d3ca96b0083f), extraction reproduced: True"
+    },
+    "ngrc2021": {
+      "excerpts": {
+        "claim ngrc-c1": "PASS: 23 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2106.07688: title, first author and year match (cached response)",
+        "PASS: citation year 2021 against the identifiers' years [2021]"
+      ],
+      "raw": "PASS: sha256 02bc953456fc3e10 (catalogue 02bc953456fc3e10), extraction reproduced: True"
     },
     "nm2015": {
       "excerpts": {
         "claim nm-c1": "PASS: 27 words; found on page(s) [2] (plain); stated page 2"
       },
       "identifiers": [
-        "PASS: doi 10.3386/w21329: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w21329: title, first author and year match (cached response)",
+        "PASS: citation year 2015 against the identifiers' years [2015]"
       ],
       "raw": "PASS: sha256 fddcf105603ca338 (catalogue fddcf105603ca338), extraction reproduced: True"
     },
     "nmv2016": {
       "excerpts": {
-        "claim nmv-c1": "PASS: 37 words; found on page(s) [2] (plain); stated page 2"
+        "claim nmv-c1": "PASS: 37 words; found on page(s) [2] (plain); stated page 2",
+        "claim q6-nmv-c2": "PASS: 31 words; found on page(s) [7] (plain); stated page 7"
       },
       "identifiers": [
         "PASS: doi 10.1093/rfs/hhv063: title, first author and year match (cached response)",
-        "PASS: doi 10.3386/w20721: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w20721: title, first author and year match (cached response)",
+        "PASS: citation year 2016 against the identifiers' years [2014, 2015, 2016]"
       ],
       "raw": "PASS: sha256 694db41db44968d1 (catalogue 694db41db44968d1), extraction reproduced: True"
+    },
+    "nrtz2014": {
+      "excerpts": {
+        "claim nrtz-c1": "PASS: 16 words; found on page(s) [25] (plain); stated page 25",
+        "claim nrtz-c2": "PASS: 10 words; found on page(s) [22] (plain); stated page 22",
+        "claim nrtz-c3": "PASS: 24 words; found on page(s) [9] (plain); stated page 9",
+        "claim nrtz-c4": "PASS: 8 words; found on page(s) [39] (plain); stated page 39",
+        "claim nrtz-c4b": "PASS: 6 words; found on page(s) [39] (plain); stated page 39",
+        "claim nrtz-c5": "PASS: 22 words; found on page(s) [21] (plain); stated page 21",
+        "claim nrtz-c6": "PASS: 21 words; found on page(s) [29] (plain); stated page 29",
+        "claim nrtz-c7": "PASS: 26 words; found on page(s) [8] (plain); stated page 8",
+        "claim q6-nrtz-c1": "PASS: 10 words; found on page(s) [22] (plain); stated page 22",
+        "claim q6-nrtz-c2": "PASS: 35 words; found on page(s) [27] (plain); stated page 27",
+        "effect nrtz-median31-m": "PASS: 14 words; found on page(s) [39] (plain); stated page 39",
+        "effect nrtz-median31-m table cells": "PASS: 14 words; found on page(s) [39] (plain); stated page 39",
+        "effect nrtz-pcall-m": "PASS: 16 words; found on page(s) [25] (plain); stated page 25",
+        "effect nrtz-pcall-m table cells": "PASS: 8 words; found on page(s) [39] (plain); stated page 39",
+        "screen S1": "PASS: 12 words; found on page(s) [22] (plain); stated page 22",
+        "screen S2": "PASS: 16 words; found on page(s) [9] (plain); stated page 9",
+        "screen S5": "PASS: 9 words; found on page(s) [41] (plain); stated page 41"
+      },
+      "identifiers": [
+        "PASS: doi 10.1287/mnsc.2013.1838: title, first author and year match (cached response)",
+        "PASS: doi 10.20955/wp.2010.008: title, first author and year match (cached response)",
+        "PASS: citation year 2014 against the identifiers' years [2010, 2014]"
+      ],
+      "raw": "PASS: sha256 e94d2f8bc2b354be (catalogue e94d2f8bc2b354be), extraction reproduced: True"
     },
     "patton2011": {
       "excerpts": {
@@ -346,11 +1162,15 @@
         "claim patton-c2": "PASS: 8 words; found on page(s) [15] (plain); stated page 15",
         "claim patton-c3": "PASS: 10 words; found on page(s) [15] (plain); stated page 15",
         "claim patton-c4": "PASS: 17 words; found on page(s) [8] (plain); stated page 8",
-        "claim patton-c5": "PASS: 17 words; found on page(s) [10] (plain); stated page 10"
+        "claim patton-c5": "PASS: 17 words; found on page(s) [10] (plain); stated page 10",
+        "claim q6-patton-c6": "PASS: 15 words; found on page(s) [18] (plain); stated page 18",
+        "claim q6-patton-c7": "PASS: 8 words; found on page(s) [34] (plain); stated page 34",
+        "claim q6-patton-c8": "PASS: 32 words; found on page(s) [19] (plain); stated page 19"
       },
       "identifiers": [
         "PASS: doi 10.1016/j.jeconom.2010.03.034: title, first author and year match (cached response)",
-        "PASS: url https://www.uts.edu.au/sites/default/files/qfr-archive-02/QFR-rp175.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url https://www.uts.edu.au/sites/default/files/qfr-archive-02/QFR-rp175.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2011 against the identifiers' years [2011]"
       ],
       "raw": "PASS: sha256 d5c29cd74be1f811 (catalogue d5c29cd74be1f811), extraction reproduced: True"
     },
@@ -361,9 +1181,58 @@
         "claim plmu-c3": "PASS: 9 words; found on page(s) [6] (plain); stated page 6"
       },
       "identifiers": [
-        "PASS: arxiv 2102.11417: title, first author and year match (cached response)"
+        "PASS: arxiv 2102.11417: title, first author and year match (cached response)",
+        "PASS: citation year 2021 against the identifiers' years [2021]"
       ],
       "raw": "PASS: sha256 8ecc35a70c4e4a7e (catalogue 8ecc35a70c4e4a7e), extraction reproduced: True"
+    },
+    "pollok2025": {
+      "excerpts": {
+        "claim pollok-c1": "PASS: 25 words; found on page(s) [4] (plain); stated page 4",
+        "claim pollok-c2": "PASS: 18 words; found on page(s) [4] (plain); stated page 4",
+        "claim pollok-c3": "PASS: 14 words; found on page(s) [16] (plain); stated page 16",
+        "effect pollok-lasso-vs-har-qlike-1d": "PASS: 22 words; found on page(s) [33] (plain); stated page 33",
+        "effect pollok-lasso-vs-har-qlike-1d table cells": "PASS: 20 words; found on page(s) [33] (plain); stated page 33",
+        "screen S1": "PASS: 30 words; found on page(s) [22] (plain); stated page 22",
+        "screen S2": "PASS: 27 words; found on page(s) [15] (plain); stated page 15",
+        "screen S3": "PASS: 20 words; found on page(s) [15] (plain); stated page 15",
+        "screen S5": "PASS: 17 words; found on page(s) [5] (plain); stated page 5"
+      },
+      "identifiers": [
+        "PASS: arxiv 2506.07928: title, first author and year match (cached response)",
+        "PASS: citation year 2025 against the identifiers' years [2025]"
+      ],
+      "raw": "PASS: sha256 4a66f075d3e5b387 (catalogue 4a66f075d3e5b387), extraction reproduced: True"
+    },
+    "qrc2026": {
+      "excerpts": {
+        "claim qrc-c1": "PASS: 19 words; found on page(s) [1] (plain); stated page 1",
+        "claim qrc-c2": "PASS: 19 words; found on page(s) [8] (plain); stated page 8",
+        "claim qrc-c3": "PASS: 10 words; found on page(s) [10] (plain); stated page 10",
+        "claim qrc-c4": "PASS: 16 words; found on page(s) [10] (plain); stated page 10",
+        "screen S1": "PASS: 26 words; found on page(s) [11] (plain); stated page 11"
+      },
+      "identifiers": [
+        "PASS: arxiv 2505.13933: title, first author and year match (cached response)",
+        "PASS: doi 10.1103/rbj7-4wnq: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2025, 2026]"
+      ],
+      "raw": "PASS: sha256 e921e02eb4e30a35 (catalogue e921e02eb4e30a35), extraction reproduced: True"
+    },
+    "rahimikia2025": {
+      "excerpts": {
+        "claim rahimikia-c1": "PASS: 13 words; found on page(s) [1] (plain); stated page 1",
+        "effect rahimikia-catboost-r2-d": "PASS: 21 words; found on page(s) [4] (plain); stated page 4",
+        "effect rahimikia-chronos-r2-d": "PASS: 12 words; found on page(s) [4] (plain); stated page 4",
+        "screen S1": "PASS: 24 words; found on page(s) [21] (plain); stated page 21",
+        "screen S3": "PASS: 16 words; found on page(s) [18] (plain); stated page 18",
+        "screen S5": "PASS: 19 words; found on page(s) [4] (plain); stated page 4"
+      },
+      "identifiers": [
+        "PASS: arxiv 2511.18578: title, first author and year match (cached response)",
+        "PASS: citation year 2025 against the identifiers' years [2025]"
+      ],
+      "raw": "PASS: sha256 da6675c56b1b37a5 (catalogue da6675c56b1b37a5), extraction reproduced: True"
     },
     "rc2009": {
       "excerpts": {
@@ -371,9 +1240,33 @@
       },
       "identifiers": [
         "PASS: doi 10.1016/j.cosrev.2009.03.005: title, first author and year match (cached response)",
-        "PASS: url https://www.ai.rug.nl/minds/uploads/2261_LukoseviciusJaeger09.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url https://www.ai.rug.nl/minds/uploads/2261_LukoseviciusJaeger09.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2009 against the identifiers' years [2009]"
       ],
       "raw": "PASS: sha256 2d09f2f7ae66161d (catalogue 2d09f2f7ae66161d), extraction reproduced: True"
+    },
+    "rrz2016": {
+      "excerpts": {
+        "claim rrz-c1": "PASS: 38 words; found on page(s) [1] (plain); stated page 1",
+        "claim rrz-c2": "PASS: 29 words; found on page(s) [10] (plain); stated page 10",
+        "claim rrz-c3": "PASS: 13 words; found on page(s) [4] (plain); stated page 4",
+        "claim rrz-c4": "PASS: 26 words; found on page(s) [10] (plain); stated page 10",
+        "claim rrz-c5": "PASS: 13 words; found on page(s) [14] (plain); stated page 14",
+        "claim rrz-c5b": "PASS: 27 words; found on page(s) [14] (plain); stated page 14",
+        "claim rrz-c5c": "PASS: 17 words; found on page(s) [14] (plain); stated page 14",
+        "claim rrz-c6": "PASS: 15 words; found on page(s) [6, 9, 13, 14] (plain); stated page 9",
+        "effect rrz-sii-m": "PASS: 21 words; found on page(s) [10] (plain); stated page 10",
+        "effect rrz-sii-m table cells": "PASS: 15 words; found on page(s) [9] (plain); stated page 9",
+        "effect rrz-sii-q": "PASS: 18 words; found on page(s) [2] (plain); stated page 2",
+        "effect rrz-sii-q table cells": "PASS: 15 words; found on page(s) [9] (plain); stated page 9",
+        "screen S1": "PASS: 28 words; found on page(s) [9] (plain); stated page 9",
+        "screen S5": "PASS: 19 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: doi 10.1016/j.jfineco.2016.03.004: title, first author and year match (cached response)",
+        "PASS: citation year 2016 against the identifiers' years [2016]"
+      ],
+      "raw": "PASS: sha256 d9314e87b2580a38 (catalogue d9314e87b2580a38), extraction reproduced: True"
     },
     "s4_2022": {
       "excerpts": {
@@ -381,16 +1274,42 @@
         "claim s4-c2": "PASS: 25 words; found on page(s) [5] (plain); stated page 5"
       },
       "identifiers": [
-        "PASS: arxiv 2111.00396: title, first author and year match (cached response)"
+        "PASS: arxiv 2111.00396: title, first author and year match (cached response)",
+        "SKIP: citation year 2022 against the identifiers' years [2021]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 872b4ef302312d04 (catalogue 872b4ef302312d04), extraction reproduced: True"
+    },
+    "s4d2022": {
+      "excerpts": {
+        "claim s4d-c1": "PASS: 28 words; found on page(s) [4] (plain); stated page 4",
+        "claim s4d-c2": "PASS: 13 words; found on page(s) [4] (plain); stated page 4",
+        "claim s4d-c3": "PASS: 18 words; found on page(s) [13] (plain); stated page 13",
+        "claim s4d-c4": "PASS: 26 words; found on page(s) [13] (plain); stated page 13"
+      },
+      "identifiers": [
+        "PASS: arxiv 2206.11893: title, first author and year match (cached response)",
+        "PASS: citation year 2022 against the identifiers' years [2022]"
+      ],
+      "raw": "PASS: sha256 0aae53890cbd2511 (catalogue 0aae53890cbd2511), extraction reproduced: True"
+    },
+    "s5_2023": {
+      "excerpts": {
+        "claim s5-c1": "PASS: 23 words; found on page(s) [3] (plain); stated page 3",
+        "claim s5-c2": "PASS: 17 words; found on page(s) [5] (plain); stated page 5"
+      },
+      "identifiers": [
+        "PASS: arxiv 2208.04933: title, first author and year match (cached response)",
+        "SKIP: citation year 2023 against the identifiers' years [2022]: a later venue or volume year, or no year to compare, which no registry here records"
+      ],
+      "raw": "PASS: sha256 e0a2d0ed83933892 (catalogue e0a2d0ed83933892), extraction reproduced: True"
     },
     "seft2020": {
       "excerpts": {
         "claim seft-c1": "PASS: 13 words; found on page(s) [6] (plain); stated page 6"
       },
       "identifiers": [
-        "PASS: arxiv 1909.12064: title, first author and year match (cached response)"
+        "PASS: arxiv 1909.12064: title, first author and year match (cached response)",
+        "SKIP: citation year 2020 against the identifiers' years [2019]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 b0e9ac77ee5afda9 (catalogue b0e9ac77ee5afda9), extraction reproduced: True"
     },
@@ -404,9 +1323,20 @@
         "screen S5": "PASS: 14 words; found on page(s) [11] (plain); stated page 11"
       },
       "identifiers": [
-        "PASS: arxiv 2404.05101: title, first author and year match (cached response)"
+        "PASS: arxiv 2404.05101: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2024]"
       ],
       "raw": "PASS: sha256 dbc3b3cc97b8c6bc (catalogue dbc3b3cc97b8c6bc), extraction reproduced: True"
+    },
+    "timesfm2024": {
+      "excerpts": {
+        "claim timesfm-c1": "PASS: 31 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2310.10688: title, first author and year match (cached response)",
+        "SKIP: citation year 2024 against the identifiers' years [2023]: a later venue or volume year, or no year to compare, which no registry here records"
+      ],
+      "raw": "PASS: sha256 3969aae97301f830 (catalogue 3969aae97301f830), extraction reproduced: True"
     },
     "tsiakas2004": {
       "excerpts": {
@@ -414,9 +1344,22 @@
         "claim tsiakas-c2": "PASS: 22 words; found on page(s) [1, 2] (plain); stated page 1"
       },
       "identifiers": [
-        "PASS: url http://repec.org/esAUSM04/up.6497.1077824066.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve)"
+        "SKIP: url http://repec.org/esAUSM04/up.6497.1077824066.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: first page check: first_author 'Tsiakas', date 'July 1, 2004' and the title on page 1, and every URL identifier's recorded title, first author and year agree with it",
+        "PASS: citation year 2004 against the identifiers' years [2004]"
       ],
       "raw": "PASS: sha256 5191c6aba17fda79 (catalogue 5191c6aba17fda79), extraction reproduced: True"
+    },
+    "wan2026collapse": {
+      "excerpts": {
+        "claim wan-c1": "PASS: 27 words; found on page(s) [1] (plain); stated page 1",
+        "claim wan-c2": "PASS: 23 words; found on page(s) [1] (plain); stated page 1"
+      },
+      "identifiers": [
+        "PASS: arxiv 2608.14106: title, first author and year match (cached response)",
+        "PASS: citation year 2026 against the identifiers' years [2026]"
+      ],
+      "raw": "PASS: sha256 79ea6c216b58f4bf (catalogue 79ea6c216b58f4bf), extraction reproduced: True"
     },
     "wang2024lmu": {
       "excerpts": {
@@ -425,17 +1368,57 @@
         "screen S1": "PASS: 24 words; found on page(s) [10] (plain); stated page 10"
       },
       "identifiers": [
-        "PASS: doi 10.3724/2096-7004.di.2024.0017: title, first author and year match (cached response)"
+        "PASS: doi 10.3724/2096-7004.di.2024.0017: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2024, 2025]"
       ],
       "raw": "PASS: sha256 921cfb84a569c0ff (catalogue 921cfb84a569c0ff), extraction reproduced: True"
     },
+    "we2023": {
+      "excerpts": {
+        "claim we-c1": "PASS: 22 words; found on page(s) [2] (plain); stated page 2",
+        "claim we-c2": "PASS: 23 words; found on page(s) [9] (plain); stated page 9",
+        "claim we-c3": "PASS: 22 words; found on page(s) [9] (plain); stated page 9",
+        "claim we-c4": "PASS: 48 words; found on page(s) [12] (plain); stated page 12",
+        "claim we-c5": "PASS: 21 words; found on page(s) [13] (plain); stated page 13",
+        "effect we-acc-median-w": "PASS: 31 words; found on page(s) [9] (plain); stated page 9",
+        "effect we-acc-median-w table cells": "PASS: 4 words; found on page(s) [9] (plain); stated page 9",
+        "screen S1": "PASS: 26 words; found on page(s) [5] (plain); stated page 5",
+        "screen S2": "PASS: 13 words; found on page(s) [4] (plain); stated page 4",
+        "screen S3": "PASS: 37 words; found on page(s) [5] (plain); stated page 5",
+        "screen S5": "PASS: 11 words; found on page(s) [13] (plain); stated page 13"
+      },
+      "identifiers": [
+        "PASS: doi 10.1002/for.3021: title, first author and year match (cached response)",
+        "SKIP: url https://www.econstor.eu/bitstream/10419/288242/1/FOR_FOR3021.pdf: not an arXiv id or DOI (URL and sha256 recorded; no registry to resolve, nothing checked)",
+        "PASS: citation year 2024 against the identifiers' years [2023, 2024]"
+      ],
+      "raw": "PASS: sha256 729f046eef6d449a (catalogue 729f046eef6d449a), extraction reproduced: True"
+    },
     "wg2008": {
       "excerpts": {
-        "claim wg-c1": "PASS: 34 words; found on page(s) [2] (plain); stated page 2"
+        "claim wg-c1": "PASS: 34 words; found on page(s) [2] (plain); stated page 2",
+        "claim wg-c10": "PASS: 4 words; found on page(s) [26] (plain); stated page 26",
+        "claim wg-c11": "PASS: 4 words; found on page(s) [26] (plain); stated page 26",
+        "claim wg-c12": "PASS: 13 words; found on page(s) [26] (plain); stated page 26",
+        "claim wg-c13": "PASS: 10 words; found on page(s) [26, 29, 35, 42] (plain); stated page 26",
+        "claim wg-c2": "PASS: 48 words; found on page(s) [12] (plain); stated page 12",
+        "claim wg-c3": "PASS: 26 words; found on page(s) [6] (plain); stated page 6",
+        "claim wg-c4": "PASS: 22 words; found on page(s) [8] (plain); stated page 8",
+        "claim wg-c5": "PASS: 22 words; found on page(s) [8] (plain); stated page 8",
+        "claim wg-c6": "PASS: 26 words; found on page(s) [6] (plain); stated page 6",
+        "claim wg-c7": "PASS: 12 words; found on page(s) [5] (plain); stated page 5",
+        "claim wg-c8": "PASS: 25 words; found on page(s) [26, 29, 32, 35, 37, 38, 42, 45] (plain); stated page 26",
+        "claim wg-c9": "PASS: 13 words; found on page(s) [26, 27, 28, 35, 36, 42, 43, 44] (plain); stated page 26",
+        "effect wg-median15-m": "PASS: 13 words; found on page(s) [26] (plain); stated page 26",
+        "effect wg-median15-m table cells": "PASS: 13 words; found on page(s) [26] (plain); stated page 26",
+        "screen S1": "PASS: 27 words; found on page(s) [4] (plain); stated page 4",
+        "screen S2": "PASS: 22 words; found on page(s) [8] (plain); stated page 8",
+        "screen S5": "PASS: 12 words; found on page(s) [5] (plain); stated page 5"
       },
       "identifiers": [
         "PASS: doi 10.1093/rfs/hhm014: title, first author and year match (cached response)",
-        "PASS: doi 10.3386/w10483: title, first author and year match (cached response)"
+        "PASS: doi 10.3386/w10483: title, first author and year match (cached response)",
+        "PASS: citation year 2008 against the identifiers' years [2004, 2007, 2008]"
       ],
       "raw": "PASS: sha256 d35077872f900671 (catalogue d35077872f900671), extraction reproduced: True"
     },
@@ -445,20 +1428,55 @@
         "claim xu-id2": "PASS: 18 words; found on page(s) [7] (plain); stated page 7"
       },
       "identifiers": [
-        "PASS: arxiv 1011.2009: title, first author and year match (cached response)"
+        "PASS: arxiv 1011.2009: title, first author and year match (cached response)",
+        "PASS: citation year 2010 against the identifiers' years [2010]"
       ],
       "raw": "PASS: sha256 4537a00c985f3a07 (catalogue 4537a00c985f3a07), extraction reproduced: True"
+    },
+    "yu2024robust": {
+      "excerpts": {
+        "claim yu-c1": "PASS: 14 words; found on page(s) [2] (plain); stated page 2",
+        "claim yu-c2": "PASS: 41 words; found on page(s) [2] (plain); stated page 2",
+        "claim yu-c3": "PASS: 14 words; found on page(s) [8] (plain); stated page 8"
+      },
+      "identifiers": [
+        "PASS: arxiv 2310.01698: title, first author and year match (cached response)",
+        "PASS: citation year 2023 against the identifiers' years [2023]"
+      ],
+      "raw": "PASS: sha256 15c347de1a13b610 (catalogue 15c347de1a13b610), extraction reproduced: True"
     },
     "zeng2023": {
       "excerpts": {
         "claim zeng-c1": "PASS: 18 words; found on page(s) [2] (plain); stated page 2"
       },
       "identifiers": [
-        "PASS: arxiv 2205.13504: title, first author and year match (cached response)"
+        "PASS: arxiv 2205.13504: title, first author and year match (cached response)",
+        "SKIP: citation year 2023 against the identifiers' years [2022]: a later venue or volume year, or no year to compare, which no registry here records"
       ],
       "raw": "PASS: sha256 97abddd1821cc729 (catalogue 97abddd1821cc729), extraction reproduced: True"
+    },
+    "zhang2023": {
+      "excerpts": {
+        "claim q6-zhang-c1": "PASS: 22 words; found on page(s) [20] (plain); stated page 20",
+        "claim zhang-c1": "PASS: 25 words; found on page(s) [1] (plain); stated page 1",
+        "claim zhang-c2": "PASS: 12 words; found on page(s) [22] (plain); stated page 22",
+        "claim zhang-c3": "PASS: 28 words; found on page(s) [21] (plain); stated page 21",
+        "claim zhang-c4": "PASS: 13 words; found on page(s) [20] (plain); stated page 20",
+        "effect zhang-qlike-1d": "PASS: 12 words; found on page(s) [22] (plain); stated page 22",
+        "effect zhang-qlike-1d table cells": "PASS: 14 words; found on page(s) [21] (plain); stated page 21",
+        "screen S1": "PASS: 21 words; found on page(s) [19] (plain); stated page 19",
+        "screen S3": "PASS: 22 words; found on page(s) [6] (plain); stated page 6",
+        "screen S4": "PASS: 16 words; found on page(s) [21, 27, 31, 33] (plain); stated page 21",
+        "screen S5": "PASS: 12 words; found on page(s) [19] (plain); stated page 19"
+      },
+      "identifiers": [
+        "PASS: arxiv 2202.08962: title, first author and year match (cached response)",
+        "PASS: doi 10.1093/jjfinec/nbad005: title, first author and year match (cached response)",
+        "PASS: citation year 2024 against the identifiers' years [2022, 2023, 2024]"
+      ],
+      "raw": "PASS: sha256 458f3a679731d28b (catalogue 458f3a679731d28b), extraction reproduced: True"
     }
   },
   "unverified": [],
-  "utc": "2026-12-03T19:06:49Z"
+  "utc": "2026-12-05T07:42:23Z"
 }
