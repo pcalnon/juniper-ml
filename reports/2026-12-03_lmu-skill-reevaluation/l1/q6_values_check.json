@@ -1,0 +1,1298 @@
+{
+  "derived": {
+    "v1": {
+      "becker_round_trip_2004_bp": 5.0,
+      "becker_round_trip_recent_bp": 3.0,
+      "chen_velikov_round_trip_nyse_mean_bp": 16.0,
+      "chen_velikov_round_trip_nyse_mode_bp": 5.0,
+      "fim_round_trip_all_is_mean_bp": 26.0,
+      "fim_round_trip_large_cap_mi_mean_bp": 22.42,
+      "fim_round_trip_nyse_amex_is_mean_bp": 20.08,
+      "fim_round_trip_nyse_amex_is_median_bp": 16.56,
+      "hagstromer_round_trip_microprice_bp": 2.73,
+      "hagstromer_round_trip_midpoint_bp": 3.22,
+      "proposed_over_becker_recent": 3.3333333333333335,
+      "proposed_over_fim_nyse_amex_mean": 0.4980079681274901,
+      "proposed_over_hagstromer_midpoint": 3.105590062111801,
+      "proposed_over_nyse_mode": 2.0
+    },
+    "v2": {
+      "cost_63_sessions_bp_davolio_gc_vw_mean": 4.25,
+      "cost_63_sessions_bp_dd_decile_1_3bp": 0.7499999999999999,
+      "cost_63_sessions_bp_dd_decile_7_19bp": 4.75,
+      "cost_63_sessions_bp_dd_decile_8_31bp": 7.75,
+      "cost_63_sessions_bp_dkr_bucket_25bp": 6.25,
+      "cost_63_sessions_bp_dkr_bucket_37_5bp": 9.375,
+      "cost_63_sessions_bp_dkr_mode_2016_50bp": 12.5
+    },
+    "v3": {
+      "ct_annualized_from_monthly_0_108": 0.37412297443487746,
+      "delta_s2_for_rise_0_10_from_0_374": 0.08479999999999999,
+      "delta_s2_for_rise_0_10_from_0_42": 0.09400000000000006,
+      "delta_s2_for_rise_0_10_from_0_50": 0.10999999999999999
+    },
+    "v4": {
+      "ct_ep_average_return_rise_gamma3_pct_a_year": 1.0141994987468672,
+      "ct_ep_r2_0_25pct_from_0_374": {
+        "delta_s2_annual": 0.030425984962406012,
+        "rise": 0.03866508857373957,
+        "sharpe_after": 0.41278806300861703,
+        "sharpe_before": 0.37412297443487746
+      },
+      "ct_ep_r2_0_25pct_from_0_50": {
+        "delta_s2_annual": 0.030425984962406012,
+        "rise": 0.029552627188654368,
+        "sharpe_after": 0.5295526271886544,
+        "sharpe_before": 0.5
+      },
+      "gkx_rise_formula": 0.19999999999999996,
+      "gkx_rise_strategy": 0.26,
+      "mm_rise_25pct_of_0_42": 0.105,
+      "nrtz_r2_0_5pct_from_0_374": {
+        "delta_s2_annual": 0.06100486432160804,
+        "rise": 0.07417699692538038,
+        "sharpe_after": 0.44829997136025784,
+        "sharpe_before": 0.37412297443487746
+      },
+      "nrtz_r2_0_5pct_from_0_50": {
+        "delta_s2_annual": 0.06100486432160804,
+        "rise": 0.057678100988023395,
+        "sharpe_after": 0.5576781009880234,
+        "sharpe_before": 0.5
+      },
+      "proposal_average_return_rise_gamma3_pct_a_year": 3.6666666666666665,
+      "proposal_delta_cer_pct_a_year_gamma3": 1.8333333333333333,
+      "proposal_delta_cer_pct_a_year_gamma5": 1.1,
+      "proposal_over_ct_ep_delta_s2": 3.615330781761534,
+      "proposal_over_nrtz_delta_s2": 1.8031349011793112
+    },
+    "v5": {
+      "bek_ql_r2_minus_ql_rv_1d": {
+        "APARCH": 1.1680000000000001,
+        "EGARCH": 1.186,
+        "GARCH": 1.189,
+        "HIS": 1.204,
+        "NGARCH": 1.178,
+        "TGARCH": 1.1720000000000002
+      },
+      "bek_r2_difference_as_share_of_rv_difference": {
+        "APARCH": 0.35011969904240686,
+        "EGARCH": 0.20109439124486989,
+        "HIS": 0.2550465449934942,
+        "NGARCH": 0.2575593188357945,
+        "TGARCH": 0.2925444596443225
+      },
+      "bek_ratio_to_garch_1d": {
+        "r2": {
+          "APARCH": 0.9692202462380302,
+          "EGARCH": 0.9712722298221614,
+          "HIS": 1.0383036935704515,
+          "NGARCH": 0.9726402188782489,
+          "TGARCH": 0.9678522571819426
+        },
+        "rv": {
+          "APARCH": 0.9120879120879121,
+          "EGARCH": 0.8571428571428571,
+          "HIS": 1.15018315018315,
+          "NGARCH": 0.8937728937728937,
+          "TGARCH": 0.8901098901098901
+        }
+      },
+      "kms_gjr_minus_har_qlike_1d": {
+        "AEX": 0.03699999999999992,
+        "CAC 40": 0.03000000000000025,
+        "DAX": 0.017999999999999794,
+        "DJIA": 0.0029999999999996696,
+        "EURO STOXX 50": 0.015000000000000124,
+        "FTSE 100": 0.051000000000000156,
+        "HANG SENG": 0.11699999999999999,
+        "KOSPI": 0.06899999999999995,
+        "NASDAQ": 0.07500000000000018,
+        "NIKKEI 225": 0.09899999999999975,
+        "RUSSELL 2000": 0.07099999999999973,
+        "S&P 500": 0.01100000000000012,
+        "SMI": 0.03399999999999981
+      },
+      "kms_gjr_minus_har_qlike_1d_min_median_max": [
+        0.0029999999999996696,
+        0.03699999999999992,
+        0.11699999999999999
+      ],
+      "margin_0_02_on_r2_as_rv_difference_range": [
+        0.057123321123321254,
+        0.09945578231292525
+      ],
+      "zhang_har_d_augmented_over_single_qlike_1d": 0.9473684210526315
+    }
+  },
+  "environment": {
+    "executable": "python",
+    "flags": {
+      "dont_write_bytecode": true,
+      "isolated": 1
+    },
+    "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.43",
+    "python": "3.14.7"
+  },
+  "outputs_sha256": {
+    "q6_values_check.md": "a1ec58b12b3340267dbceed9b4b349dd4d3868a2edd28c860668b581d703c443"
+  },
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "seeds": "none: nothing is random",
+  "status": "PR-1.3's values, ratified by the Overtoad at 2026-12-04T01:35:00Z before this check was read, checked against sources as PR-1.3 asks; anything the check contradicts goes back to the Overtoad as a logged amendment before any result is read against it. Nothing here is a SESOI, a PES value or an E5 verdict (PR-0.4); the verdicts are L1's reading for the Overtoad, corrected by part 2's result review",
+  "utc": "2026-12-05T07:41:35Z",
+  "values": [
+    {
+      "id": "c",
+      "proposed": "c = 10 basis points per round trip (5 per side): half-spread, commission and impact at small size, liquid US large-capitalization stocks, a period overlapping 2015 to 2024",
+      "range": "spread component, a round trip at small size: about 3 bp for DJIA stocks in the years to 2017 (5 bp in 2004), 2.7 to 3.2 bp for S&P 500 stocks (December 2015) and about 5 bp at the 2014 NYSE mode (16 bp at the NYSE mean, small stocks included); retail $100 market orders, December 2021 to May 2023, paid 9% to 53% of the quoted spread on average by broker (every stock size); commission at small size: zero at most retail brokers from late 2019, unpriced by any source before; with institutional-size impact and commissions, 1998-2011: about 17 to 22 bp (two one-way trades: NYSE-AMEX, and large caps across all 19 markets)",
+      "reading": "PR-1.3 defines c as a round trip's half-spreads, commission and impact at small size. The spread component is 3 to 5 bp a round trip in 2014-2017, so 10 bp is HIGH for it: about three times the 2015 S&P 500 round trip and the DJIA stocks' recent spread, and twice the 2014 NYSE mode. Commission at small size is zero at most retail brokers from late 2019 (the FEDS paper's seven accounts, all but IBKR Pro, 2021-2023), and the effective spread prices a small trade without the impact of a large one (Novy-Marx and Velikov), so from late 2019 c's total at small size is the spread component alone: 10 bp is HIGH there too, on the 2014-2017 spread levels (no source here gives the large-cap spread in bp after 2017; the FEDS paper's retail orders, in stocks of every size, paid only part of the quoted spread). Before late 2019 no source prices commission at small size, so the total is UNSOURCEABLE for 2015-2019: 10 bp is HIGH only if such a commission was below about 5 to 7 bp a round trip. Against institutional round trips of 1998-2011, which include impact at large size and an earlier, costlier period, 10 bp is LOW (half of 17 to 22 bp). The study's megacap universes trade at the tight end of these ranges. A larger c raises SESOI_U1,h, which PR-1.3's own rationale says biases verdicts toward absence. Two retail-cost sources the part-2 result review named, Dyhrberg, Shkilko and Werner (2025) and Schwarz et al. (2025), refused this client (HTTP 403) and are not used.",
+      "sources": [
+        {
+          "citation": "Hagströmer, B. (2021). Bias in the effective bid-ask spread. Journal of Financial Economics 142(1):314-337. Working paper version of September 25, 2019.",
+          "claims": [
+            {
+              "claim": "q6-hag-c1",
+              "excerpt": "My main empirical evaluation is based on a one-week sample (December 7 – 11, 2015) of trades and quotes in the S&P 500 index constituent stocks.",
+              "locator": "Section 1 (Introduction)",
+              "page": 4,
+              "text": "Sample: every trade and quote of the S&P 500 constituents in one week, December 7 to 11, 2015."
+            },
+            {
+              "claim": "q6-hag-c2",
+              "excerpt": "I find that the micro-price effective spread, which I use as benchmark in my evaluation, averages 2.73 basis points (bps) for the sample stocks. The midpoint effective spread is 3.22 bps.",
+              "locator": "Section 1 (Introduction)",
+              "page": 5,
+              "text": "The S&P 500 stocks' average effective spread was 3.22 bp measured from the midpoint (2.73 bp from the micro-price, the paper's benchmark)."
+            },
+            {
+              "claim": "q6-hag-c3",
+              "excerpt": "spread is twice the relative spread between the trade price and the midpoint",
+              "locator": "Table 1 note",
+              "page": 18,
+              "text": "The effective spread is the full spread: twice the relative distance between the trade price and the midpoint, so a round trip at it costs one effective spread."
+            },
+            {
+              "claim": "q6-hag-c4",
+              "excerpt": "The effective spread is measured for each stock as the dollar-weighted average across all trades in the sample",
+              "locator": "Table 1 note",
+              "page": 18,
+              "text": "Each stock's effective spread is dollar-weighted across its trades."
+            }
+          ],
+          "fetched_version": "working paper, version of September 25, 2019 (the published JFE article may differ)",
+          "identifiers": [
+            {
+              "role": "published version (JFE; open at the publisher, which refused the raw fetch: HTTP 403)",
+              "type": "doi",
+              "value": "10.1016/j.jfineco.2021.04.018"
+            },
+            {
+              "role": "fetched version: the working paper of September 25, 2019 (version 12), a seminar copy hosted by HEC Paris",
+              "type": "url",
+              "value": "https://www.hec.edu/sites/default/files/documents/overestEspr-v12.pdf"
+            }
+          ],
+          "raw_id": "hagstromer2019wp",
+          "setting": "S&P 500 constituents (506 stocks), every trade, December 7 to 11, 2015 (one week); TAQ-type trade and quote data",
+          "source_id": "hagstromer2021",
+          "statistic": "effective spread (a full spread: twice the trade's distance from the midpoint), dollar-weighted across each stock's trades and again across stocks (Table 1 note), trades in the first and last five minutes of the day and block trades excluded: 3.22 bp from the midpoint, 2.73 bp from the micro-price (stock-level midpoint percentiles: median 3.02, 95th 7.78 bp); a round trip at the spread pays one effective spread; no commission"
+        },
+        {
+          "citation": "Chen, A. Y. and Velikov, M. (2023). Zeroing In on the Expected Returns of Anomalies. Journal of Financial and Quantitative Analysis 58(3):968-1004 (online 2022). Working paper: Finance and Economics Discussion Series 2020-039, Federal Reserve Board.",
+          "claims": [
+            {
+              "claim": "q6-cz-c1",
+              "excerpt": "NYSE spreads (dotted line) display a mode at around 5 basis points, consistent with the tiny spread implied by decimalization.",
+              "locator": "Section 3 (discussion of Figure 4)",
+              "page": 19,
+              "text": "In 2014 the effective spreads of NYSE stocks had a mode near 5 basis points (effective spreads from TAQ, all NYSE stocks)."
+            },
+            {
+              "claim": "q6-cz-c2",
+              "excerpt": "As a result, the mean spread paid by anomaly strategies in 2014 is 67 bps, more than 4 times the average NYSE spread of 16 bps.",
+              "locator": "Section 3 (discussion of Figure 4)",
+              "page": 19,
+              "text": "The average NYSE effective spread in 2014 was 16 basis points (an equal-weighted mean over NYSE stocks, small ones included)."
+            },
+            {
+              "claim": "q6-cz-c3",
+              "excerpt": "reduce portfolio payoffs by half of the effective bidask spread whenever a portfolio weight is adjusted",
+              "locator": "Introduction (Figure 1 discussion)",
+              "page": 3,
+              "text": "The paper charges half of the effective bid-ask spread at each change of a portfolio weight, so a round trip (entry and exit) pays one full effective spread."
+            },
+            {
+              "claim": "q6-cz-c4",
+              "excerpt": "Our HF data provide a mostly continuous history of transactions on the NYSE and AMEX from 1983-2016.",
+              "locator": "Section 2.2",
+              "page": 12,
+              "text": "The high-frequency spread data cover NYSE and AMEX transactions from 1983 to 2016."
+            },
+            {
+              "claim": "q6-cz-c5",
+              "excerpt": "We compare the effective spreads paid by academic implementations with those of all stocks, NYSE stocks, and Russell 2000 stocks.",
+              "locator": "Figure 4 caption",
+              "page": 70,
+              "text": "Figure 4 compares the 2014 effective-spread distributions of all stocks, NYSE stocks and Russell 2000 stocks."
+            }
+          ],
+          "fetched_version": "FEDS working paper 2020-039 (the published JFQA article may differ)",
+          "identifiers": [
+            {
+              "role": "published version (JFQA; open at the publisher, which refused the raw fetch: HTTP 403)",
+              "type": "doi",
+              "value": "10.1017/s0022109022000874"
+            },
+            {
+              "role": "fetched version: FEDS 2020-039 (Federal Reserve Board)",
+              "type": "doi",
+              "value": "10.17016/FEDS.2020.039"
+            }
+          ],
+          "raw_id": "cz2020feds",
+          "setting": "NYSE stocks (all sizes), stock-months of 2014, effective spreads from TAQ (high-frequency data 1983-2016)",
+          "source_id": "cz2022",
+          "statistic": "effective spread distribution in 2014: mode about 5 bp, mean 16 bp; the paper charges half the spread per weight change, so a round trip pays one spread"
+        },
+        {
+          "citation": "Frazzini, A., Israel, R. and Moskowitz, T. J. (2012). Trading Costs of Asset Pricing Anomalies. Working paper, draft of December 5, 2012 (later revised as 'Trading Costs', 2018).",
+          "claims": [
+            {
+              "claim": "q6-fim-c1",
+              "excerpt": "Using nearly a trillion dollars of live trading data from a large institutional money manager across 19 developed equity markets over the period 1998 to 2011, we measure the real-world transactions costs and price impact function facing an arbitrageur",
+              "locator": "Abstract",
+              "page": 1,
+              "text": "Data: about a trillion dollars of one institutional manager's live trades in 19 developed equity markets, 1998-2011."
+            },
+            {
+              "claim": "q6-fim-c2",
+              "excerpt": "The final dataset contains 5,310,387 distinct orders covering 9,128 stocks between August 1998 and December 2011",
+              "locator": "Section 2 (data)",
+              "page": 10,
+              "text": "5,310,387 orders in 9,128 stocks, August 1998 to December 2011."
+            },
+            {
+              "claim": "q6-fim-c3",
+              "excerpt": "The execution prices are time-stamped and incorporate commissions.",
+              "locator": "Section 2 (data)",
+              "page": 10,
+              "text": "Execution prices include commissions, so the cost measures include them."
+            },
+            {
+              "claim": "q6-fim-c4",
+              "excerpt": "the mean market impact measure is 12.18 basis points and the mean implementation shortfall measure is 13 basis points.",
+              "locator": "Section 3, Table II Panel A",
+              "page": 15,
+              "text": "Across all trades the mean market impact is 12.18 bp and the mean implementation shortfall 13 bp per trade (one way)."
+            },
+            {
+              "claim": "q6-fim-c5",
+              "excerpt": "The average large cap stock trade generates 11.21 basis points of market impact costs compared to 21.27 basis points for small cap stocks.",
+              "locator": "Section 3, Table II Panel A",
+              "page": 16,
+              "text": "Large-cap trades: mean market impact 11.21 bp per trade, against 21.27 bp for small caps."
+            },
+            {
+              "claim": "q6-fim-c6",
+              "excerpt": "costs of trading on the NYSE appear smaller than on NASDAQ or in international markets, which makes sense since the NYSE contains larger and more liquid firms.",
+              "locator": "Section 3, Table II Panel A",
+              "page": 16,
+              "text": "NYSE trades cost less than NASDAQ or international trades."
+            },
+            {
+              "claim": "q6-fim-c7",
+              "excerpt": "IS mean IS median IS vw-mean 13.00 # 10.34 # 20.20 # 10.04 8.28 17.79",
+              "locator": "Table II, Panel A (full sample 1998-2011), implementation shortfall rows",
+              "page": 38,
+              "text": "Implementation shortfall per trade (one way), Table II Panel A: all trades mean 13.00, median 10.34, value-weighted mean 20.20 bp; NYSE-AMEX trades (the second column group, the smallest costs, as the text says) mean 10.04, median 8.28, value-weighted mean 17.79 bp."
+            },
+            {
+              "claim": "q6-fim-c8",
+              "excerpt": "Large cap (as defined by the Russell 1000 or MSCI) comprises the bulk of trades",
+              "locator": "Section 2 (data)",
+              "page": 10,
+              "text": "Large cap means Russell 1000 or MSCI constituents, which make up most of the trades."
+            }
+          ],
+          "fetched_version": "the 2012 conference draft. The 2018 revision ('Trading Costs', SSRN 3229719: 21 markets, 1998-2016) was not read: its AQR link returned a three-page summary, not the paper (raw key fim2018, not catalogued), and SSRN is not used",
+          "identifiers": [
+            {
+              "role": "the SSRN record of this working paper (not fetched: SSRN is not used)",
+              "type": "doi",
+              "value": "10.2139/ssrn.2294498"
+            },
+            {
+              "role": "fetched version: the December 5, 2012 draft posted for an NBER conference (68 pages)",
+              "type": "url",
+              "value": "https://conference.nber.org/conf_papers/f68262/f68262.pdf"
+            }
+          ],
+          "raw_id": "fim2018nber",
+          "setting": "one institutional manager's live trades, 19 developed markets, August 1998 to December 2011, institutional order sizes; commissions included",
+          "source_id": "fim2012",
+          "statistic": "per trade (one way): implementation shortfall NYSE-AMEX mean 10.04, median 8.28 bp; market impact of large-cap (Russell 1000 or MSCI) trades mean 11.21 bp; all trades IS mean 13.00 bp"
+        },
+        {
+          "citation": "Novy-Marx, R. and Velikov, M. (2016). A Taxonomy of Anomalies and Their Trading Costs. Review of Financial Studies 29(1):104-147.",
+          "claims": [
+            {
+              "claim": "q6-nmv-c2",
+              "excerpt": "The effective bid/ask spread has limitations. It does not account for the price impact of large trades, and should thus be interpreted as the costs faced by a small liquidity demander.",
+              "locator": "Section 2 (transaction cost estimates)",
+              "page": 7,
+              "text": "An effective spread prices a small liquidity demander's trade, not the price impact of a large one."
+            }
+          ],
+          "fetched_version": "NBER Working Paper 20721 (2014)",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription)",
+              "type": "doi",
+              "value": "10.1093/rfs/hhv063"
+            },
+            {
+              "role": "fetched version: NBER Working Paper 20721",
+              "type": "doi",
+              "value": "10.3386/w20721"
+            }
+          ],
+          "raw_id": "nmv2014",
+          "setting": "methodological: what an effective spread measures",
+          "source_id": "nmv2016",
+          "statistic": "the effective spread is a small liquidity demander's cost, without the price impact of large trades"
+        },
+        {
+          "citation": "Becker, J. and Leschinski, C. (2018). Directional Predictability of Daily Stock Returns. Hannover Economic Papers (HEP) No. 624, Leibniz University Hannover (version of January 12, 2018).",
+          "claims": [
+            {
+              "claim": "bl-c5",
+              "excerpt": "The figure reveals that the average level of transaction costs is decreasing from around 0.05 percent in the beginning of the period to about 0.03 percent in recent years.",
+              "locator": "Section 4.5, Figure 4",
+              "page": 27,
+              "text": "Costs are the stocks' relative bid-ask spreads, averaging about 0.05% early in 2004-2017 and about 0.03% in recent years; short-selling costs are ignored."
+            }
+          ],
+          "fetched_version": "Hannover Economic Papers DP 624, version of January 12, 2018 (working paper); its raw sha256 equals the result review's lane C fetch (f59d70ec...)",
+          "identifiers": [
+            {
+              "role": "fetched version: Hannover Economic Papers DP 624 (RePEc han:dpaper:dp-624; EconStor handle 10419/200636; OpenAlex W2900321929); no DOI; no published version found (OpenAlex and Crossref, queries p2b1_becker_title and p2b1_becker_cr)",
+              "type": "url",
+              "value": "http://diskussionspapiere.wiwi.uni-hannover.de/pdf_bib/dp-624.pdf"
+            }
+          ],
+          "raw_id": "becker2018",
+          "setting": "the 30 DJIA stocks of January 1996, 2004 to 2017; the costs the paper charges its trading strategies",
+          "source_id": "becker2018",
+          "statistic": "the stocks' average relative bid-ask spread, about 0.05% early in the period and about 0.03% in recent years (a full quoted spread, so a round trip at it costs 3 to 5 bp)"
+        },
+        {
+          "citation": "Huang, X., Jorion, P., Lee, J. and Schwarz, C. (2024). Who is Minding the Store? Order Routing and Competition in Retail Trade Execution. Finance and Economics Discussion Series 2024-080, Board of Governors of the Federal Reserve System (version of July 20, 2024).",
+          "claims": [
+            {
+              "claim": "q6-hjls-c1",
+              "excerpt": "Further, most retail brokers eliminated commissions in late 2019.",
+              "locator": "Section 1 (Introduction)",
+              "page": 4,
+              "text": "Most retail brokers stopped charging commissions in late 2019."
+            },
+            {
+              "claim": "q6-hjls-c2",
+              "excerpt": "We generated a total of approximately 150,000 trades, equivalent to $22.4 million in notional, over the period from December 21, 2021, to May 31, 2023.",
+              "locator": "Section 1 (Introduction)",
+              "page": 5,
+              "text": "About 150,000 trades ($22.4 million in all) placed from December 21, 2021 to May 31, 2023."
+            },
+            {
+              "claim": "q6-hjls-c3",
+              "excerpt": "All accounts except IBKR Pro charge zero commission.",
+              "locator": "Section 3.1 (Trading experiment)",
+              "page": 16,
+              "text": "Of the seven retail accounts (E*Trade, Fidelity, IBKR Pro and Lite, Robinhood, Schwab, TD Ameritrade), all but IBKR Pro charge no commission."
+            },
+            {
+              "claim": "q6-hjls-c4",
+              "excerpt": "we place round-trip “market” orders for 128 stocks, randomly selected from each of 128 bins sorted on four dimensions – market capitalization, daily volatility, daily share turnover, and stock price.",
+              "locator": "Section 3.1 (Trading experiment)",
+              "page": 16,
+              "text": "The trades are round-trip market orders in 128 stocks drawn at random from bins of market capitalization, volatility, turnover and price: stocks of every size, not large caps only."
+            },
+            {
+              "claim": "q6-hjls-c5",
+              "excerpt": "size is $100, with a minimum order size of a full share, so most of these trades are odd lots.",
+              "locator": "Section 3.1 (the sentence begins 'Our order target' on the previous page)",
+              "page": 17,
+              "text": "The order size is $100 (at least one share): small trades, mostly odd lots."
+            },
+            {
+              "claim": "q6-hjls-c6",
+              "excerpt": "Measuring execution costs as effective spreads divided by quoted NBBO spreads (E/Q), we find significant and persistent differences in costs across wholesalers for each broker.",
+              "locator": "Section 1 (Introduction)",
+              "page": 5,
+              "text": "Execution cost is measured as the effective spread over the quoted NBBO spread (E/Q)."
+            },
+            {
+              "claim": "q6-hjls-c7",
+              "excerpt": "E*Trade Broker-level E/Q 0.322 Fidelity 0.142 IBKR Lite 0.527 Robinhood 0.421 Schwab 0.229 TD Ameritrade 0.093",
+              "locator": "Table 3, column (1)",
+              "page": 61,
+              "text": "Broker-level average E/Q, December 2021 to May 2023: E*Trade 0.322, Fidelity 0.142, IBKR Lite 0.527, Robinhood 0.421, Schwab 0.229, TD Ameritrade 0.093: retail market orders paid 9% to 53% of the quoted spread on average."
+            },
+            {
+              "claim": "q6-hjls-c8",
+              "excerpt": "Recall that E/Q=+1 is the worst possible pricing and that E/Q=−1 is the best, with the latter meaning buying at the bid and selling at the ask.",
+              "locator": "Section 4.2.1",
+              "page": 26,
+              "text": "E/Q of +1 is a fill at the quotes (the worst), -1 buying at the bid and selling at the ask (the best)."
+            }
+          ],
+          "fetched_version": "FEDS working paper 2024-080, version of July 20, 2024 (not peer reviewed)",
+          "identifiers": [
+            {
+              "role": "the FEDS working paper, fetched from federalreserve.gov",
+              "type": "doi",
+              "value": "10.17016/feds.2024.080"
+            }
+          ],
+          "raw_id": "huang2024feds",
+          "setting": "about 150,000 round-trip $100 market orders (mostly odd lots) at seven retail accounts, December 21, 2021 to May 31, 2023, in 128 stocks drawn at random from size, volatility, turnover and price bins (every size, not large caps only); a FEDS working paper, not peer reviewed",
+          "source_id": "huang2024feds",
+          "statistic": "commission zero at every account but IBKR Pro (most retail brokers stopped charging commissions in late 2019); the effective spread paid averaged 0.093 to 0.527 of the quoted NBBO spread by broker (E/Q, Table 3): no bp level"
+        }
+      ],
+      "verdict": "HIGH for small trades (spread 3 to 5 bp a round trip, 2014-2017; commission zero at most retail brokers from late 2019); the total UNSOURCEABLE before late 2019 (commission at small size unpriced); LOW against institutional round trips (17 to 22 bp, 1998-2011)"
+    },
+    {
+      "id": "short_borrow_fee",
+      "proposed": "a short-borrow fee for general-collateral stocks of a typical 0.25% to 0.5% a year (a reviewer's estimate; PR-1.3 sets no fee in c)",
+      "range": "realized general-collateral fees of about 0.03% to 0.19% (fee deciles 1 to 7, 2004-2012; 0.31% in decile 8) and 0.17% (value-weighted, 2000-2001); Markit indicative fees rounded into buckets such as 0.25% and 0.375% until 2018, the distribution's mode at times 0.50% in 2016",
+      "reading": "Realized general-collateral loan fees sit below 0.25%: 0.17% value-weighted in 2000-2001 and 0.03% to 0.19% across the seven cheapest fee deciles in 2004-2012 (decile 8: 0.31%). Only Markit's indicative fee, a rounded estimate, reaches 0.25% to 0.375%, and 0.5% only as a 2016 mode. A 63-session short therefore costs about 1 to 5 bp at realized fees (0.75 bp in decile 1 to 4.75 bp in decile 7; 6 to 9 bp at the indicative buckets), not PR-1.3's 6 to 13 bp, so PR-1.3's conclusion that the fee is of the order of c at h 63 holds only at the indicative level. Large-capitalization names are general collateral (D'Avolio).",
+      "sources": [
+        {
+          "citation": "D'Avolio, G. (2002). The market for borrowing stock. Journal of Financial Economics 66(2-3):271-306.",
+          "claims": [
+            {
+              "claim": "q6-dav-c1",
+              "excerpt": "Eighteen months of data (April 2000 through September 2001) from a large ﬁnancial institution provide detailed information on loan supply, variation in fees, and the incidence and nature of lender recall.",
+              "locator": "Section 1 (Introduction)",
+              "page": 3,
+              "text": "Data: 18 months (April 2000 to September 2001) of one large lending institution's loans."
+            },
+            {
+              "claim": "q6-dav-c2",
+              "excerpt": "Ninety-one percent of the stocks lent out in the sample cost less than 1% per annum to borrow. These ‘‘general collateral’’ stocks have a value-weighted mean fee of 17 basis points.",
+              "locator": "Section 1 (Introduction), key findings",
+              "page": 3,
+              "text": "91% of lent stocks were general collateral (fee below 1% a year), with a value-weighted mean fee of 17 bp a year."
+            },
+            {
+              "claim": "q6-dav-c3",
+              "excerpt": "S&P 500 constituents, provided in excess supply by indexing lenders, are almost always general collateral.",
+              "locator": "Section 1 (Introduction), key findings",
+              "page": 3,
+              "text": "S&P 500 constituents are almost always general collateral."
+            }
+          ],
+          "fetched_version": "the published article (JFE 66, 2002), a third-party faculty copy; the publisher's copy was not attempted (subscription)",
+          "identifiers": [
+            {
+              "role": "fetched version: the published article (a copy on a faculty reading-list site, johnhcochrane.com)",
+              "type": "doi",
+              "value": "10.1016/s0304-405x(02)00206-4"
+            }
+          ],
+          "raw_id": "davolio2002jfe",
+          "setting": "one large lending institution's loans of US stocks, April 2000 to September 2001",
+          "source_id": "davolio2002",
+          "statistic": "general collateral (fee below 1%): 91% of lent stocks, value-weighted mean fee 17 bp a year; S&P 500 constituents almost always general collateral"
+        },
+        {
+          "citation": "Drechsler, I. and Drechsler, Q. F. (2014). The Shorting Premium and Asset Pricing Anomalies. NBER Working Paper 20282.",
+          "claims": [
+            {
+              "claim": "q6-dd-c1",
+              "excerpt": "For each of the top eight deciles the average shorting fee is below 32 bps per annum, indicating that 80% of stocks are quite cheap to short.",
+              "locator": "Section 1 (Introduction)",
+              "page": 4,
+              "text": "Sorted monthly by fee, each of the eight cheapest deciles (80% of stocks) has an average shorting fee below 32 bp a year."
+            },
+            {
+              "claim": "q6-dd-c2",
+              "excerpt": "covers over 95% of US equities in the CRSP database. Moreover, compared to earlier studies our sample is quite long, spanning 2004-2012",
+              "locator": "Section 1 (Introduction)",
+              "page": 4,
+              "text": "The lending data cover over 95% of US equities in CRSP, 2004 to 2012."
+            },
+            {
+              "claim": "q6-dd-c3",
+              "excerpt": "Short fees are low for most stocks. They are below 31 bps on average for each of the first eight deciles.",
+              "locator": "Section 3, Table 2",
+              "page": 12,
+              "text": "Table 2: the average fee is below 31 bp in each of the first eight deciles."
+            },
+            {
+              "claim": "q6-dd-c4",
+              "excerpt": "3 9 11 12 13 15 19 31 75 568",
+              "locator": "Table 2, Panel A, column Short Fee (bps), deciles 1 (cheap) to 10 (expensive)",
+              "page": 45,
+              "text": "Average annual shorting fee by fee decile, January 2004 to October 2012: 3, 9, 11, 12, 13, 15, 19, 31, 75 and 568 bp (equal-weighted within deciles); decile 1, the cheapest, holds the largest stocks on average (mean capitalization 15.33 billion dollars on the page layout), so 'below 31 bp' is decile 8's value, not a typical fee."
+            },
+            {
+              "claim": "q6-dd-c5",
+              "excerpt": "MSF collects self-reported data on the actual (as opposed to quoted) rates on security loans from over 100 participants in the securities lending market.",
+              "locator": "Section 2 (Data)",
+              "page": 9,
+              "text": "The fees are actual loan rates reported by lenders (Markit Securities Finance), not quoted or indicative fees."
+            },
+            {
+              "claim": "q6-dd-c6",
+              "excerpt": "Only stocks above the tenth percentile of both market capitalization and share price are included.",
+              "locator": "Table 2 caption",
+              "page": 45,
+              "text": "Table 2's deciles exclude the smallest and lowest-priced stocks."
+            }
+          ],
+          "fetched_version": "NBER Working Paper 20282 (2014)",
+          "identifiers": [
+            {
+              "role": "fetched version: NBER Working Paper 20282",
+              "type": "doi",
+              "value": "10.3386/w20282"
+            }
+          ],
+          "raw_id": "dd2014",
+          "setting": "a multi-lender database (Markit Securities Finance: actual loan rates, not quoted ones) covering over 95% of US equities in CRSP, 2004 to 2012, monthly fee deciles of stocks above the tenth percentile of size and price",
+          "source_id": "dd2014",
+          "statistic": "average fee per fee-sorted decile, deciles 1 to 8: 3, 9, 11, 12, 13, 15, 19 and 31 bp a year (Table 2, Panel A; decile 1 holds the largest stocks on average, mean capitalization 15.33 billion dollars); 'below 31 bp' is decile 8's value, not a typical fee"
+        },
+        {
+          "citation": "Daniel, K., Klos, A. and Rottke, S. (2025). Inefficiencies in the Securities Lending Market. Preliminary draft, October 28, 2025 (posted for an NBER conference).",
+          "claims": [
+            {
+              "claim": "q6-dkr-c1",
+              "excerpt": "the majority of US common stocks on NYSE, AMEX and NASDAQ today have a borrow cost that is at (or close to) the general collateral (GC) rate",
+              "locator": "Section 1",
+              "page": 4,
+              "text": "Most US common stocks still borrow at or near the general-collateral rate."
+            },
+            {
+              "claim": "q6-dkr-c2",
+              "excerpt": "during the 2024:01–2025:06 period, 68% of the 1.445 million observations had an annualized fee lower than 1%.",
+              "locator": "Section 1",
+              "page": 4,
+              "text": "In January 2024 to June 2025, 68% of stock-day observations had an annualized fee below 1%."
+            },
+            {
+              "claim": "q6-dkr-c3",
+              "excerpt": "in 2016, when the mode of the fee distribution sometimes increases to 50 bps and a large number of stocks gets allocated to the [0.5-1) portfolio temporarily.",
+              "locator": "Appendix A.2, discussion of Figure A.6",
+              "page": 55,
+              "text": "In 2016 the mode of the indicative-fee distribution sometimes rose to 50 bp a year."
+            },
+            {
+              "claim": "q6-dkr-c4",
+              "excerpt": "This probably relates to Markit calculating the Indicative Fee in a way that results in relatively coarse buckets of rounded fee levels (such as 37.5 bps and 25 bps) up until 2018.",
+              "locator": "Appendix A.2, discussion of Figure A.6",
+              "page": 55,
+              "text": "Until 2018 Markit's indicative fee fell in coarse rounded buckets such as 25 bp and 37.5 bp a year."
+            },
+            {
+              "claim": "q6-dkr-c5",
+              "excerpt": "The sample period is 2010:01–2025:06.",
+              "locator": "Figure A.6 caption",
+              "page": 55,
+              "text": "The fee-sorted portfolios' sample runs from January 2010 to June 2025."
+            }
+          ],
+          "fetched_version": "preliminary draft of October 28, 2025; not peer reviewed; found by a web search for D'Avolio (2002)",
+          "identifiers": [
+            {
+              "role": "fetched version: the preliminary draft of October 28, 2025 (no DOI)",
+              "type": "url",
+              "value": "https://conference.nber.org/conf_papers/f228879.pdf"
+            }
+          ],
+          "raw_id": "nberconf228879",
+          "setting": "Markit indicative fees, US common stocks, January 2010 to June 2025 (a preliminary draft, not peer reviewed)",
+          "source_id": "dkr2025",
+          "statistic": "most stocks at or near the general-collateral rate; indicative fees in coarse buckets of 25 and 37.5 bp until 2018; the mode sometimes 50 bp in 2016; 68% of 2024-2025 observations below 1%"
+        }
+      ],
+      "verdict": "HIGH against realized loan fees (0.17%, 2000-2001; 0.03% to 0.19% in fee deciles 1 to 7, 2004-2012); reached only by Markit's indicative-fee buckets (0.25% and 0.375%, 2010-2018)"
+    },
+    {
+      "id": "market_sharpe",
+      "proposed": "0.50 as the order of a broad equity market's long-run annualized Sharpe ratio",
+      "range": "0.37 (1871-2003) and 0.42 (1926-2015) over the century-long samples; 0.51 over 1987-2016 and 0.45 to 0.52 over 1990-2014 (S&P 500; 0.39 to 0.46 in 2007-2014); 0.40 over 2002-2021 is a return-to-volatility ratio without the risk-free rate",
+      "reading": "0.50 is about 0.1 above the century-long samples (0.37, 0.42), the long-run setting PR-1.3 names, and inside the 25- to 30-year S&P 500 windows ending in 2014 and 2016 (0.45 to 0.52); the 2002-2021 figure (0.40) is not an excess-return Sharpe ratio. HIGH holds against the century-long samples only. Within PR-2.1 the baseline enters SESOI_U2,h through S_h^2 in the denominator (small at h <= 63) and through Delta(S^2) when the rise is fixed in Sharpe units: +0.10 from 0.42 gives Delta(S^2) 0.094, not 0.11.",
+      "sources": [
+        {
+          "citation": "Campbell, J. Y. and Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average? Review of Financial Studies 21(4):1509-1531.",
+          "claims": [
+            {
+              "claim": "q6-ct-c1",
+              "excerpt": "In our monthly data since 1871, the monthly Sharpe ratio for stocks is 0.108, corresponding to an annual Sharpe ratio of 0.374.",
+              "locator": "Section 3 (economic significance)",
+              "page": 11,
+              "text": "US stocks, monthly data since 1871 (CRSP from 1927): monthly Sharpe ratio 0.108, annualized 0.374."
+            }
+          ],
+          "fetched_version": "NBER Working Paper 11468 (2005; the published title differs; its tables may differ)",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription)",
+              "type": "doi",
+              "value": "10.1093/rfs/hhm055"
+            },
+            {
+              "role": "fetched version: NBER Working Paper 11468",
+              "type": "doi",
+              "value": "10.3386/w11468"
+            }
+          ],
+          "raw_id": "ct2005",
+          "setting": "US stock market (S&P series, CRSP total returns from 1927), monthly data 1871 to 2003; the paper's regressions forecast the S&P 500's excess return, and the risk-free rate is not restated beside the Sharpe ratio",
+          "source_id": "ct2008",
+          "statistic": "monthly Sharpe ratio 0.108, annualized 0.374 (x sqrt 12)"
+        },
+        {
+          "citation": "Moreira, A. and Muir, T. (2017). Volatility-Managed Portfolios. Journal of Finance 72(4):1611-1644. Working paper: NBER Working Paper 22208 (2016).",
+          "claims": [
+            {
+              "claim": "q6-mm-c1",
+              "excerpt": "We use both daily and monthly factors from Ken French’s website on Mkt, SMB, HML, Mom, RMW, and CMA.",
+              "locator": "Section 1 (data description)",
+              "page": 7,
+              "text": "Data: daily and monthly factors from Ken French's website, Mkt among them (the market's excess return; the paper does not restate the risk-free rate)."
+            },
+            {
+              "claim": "q6-mm-c2",
+              "excerpt": "Original Sharpe Appraisal Ratio 0.42 0.33",
+              "locator": "Table 2, Panel A, column (1) Mkt",
+              "page": 33,
+              "text": "Table 2, Panel A, column Mkt (full sample, monthly 1926-2015): the market's own annualized Sharpe ratio is 0.42; the volatility-managed market's appraisal ratio 0.33."
+            },
+            {
+              "claim": "q6-mm-c3",
+              "excerpt": "The data is monthly and the sample is 1926-2015 for Mkt, SMB, HML, and Mom,",
+              "locator": "Table 1 note",
+              "page": 32,
+              "text": "The sample is monthly, 1926-2015, for the market factor."
+            }
+          ],
+          "fetched_version": "NBER Working Paper 22208 (2016; the published article may differ)",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription)",
+              "type": "doi",
+              "value": "10.1111/jofi.12513"
+            },
+            {
+              "role": "fetched version: NBER Working Paper 22208",
+              "type": "doi",
+              "value": "10.3386/w22208"
+            }
+          ],
+          "raw_id": "mm2016",
+          "setting": "the Fama-French market factor Mkt (from Ken French's website; an excess return, the risk-free rate not restated in the paper), monthly, 1926 to 2015",
+          "source_id": "mm2017",
+          "statistic": "annualized Sharpe ratio 0.42"
+        },
+        {
+          "citation": "Gu, S., Kelly, B. and Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. Review of Financial Studies 33(5):2223-2273.",
+          "claims": [
+            {
+              "claim": "q6-gkx-c1",
+              "excerpt": "For example, the buy-and-hold Sharpe ratio of the S&P 500, which is 0.51 in our 30-year out-of-sample period, can be improved to 0.71 by a market-timer exploiting forecasts from the NN3 model.",
+              "locator": "Section 2.4 (portfolio forecasts)",
+              "page": 41,
+              "text": "The S&P 500's buy-and-hold annualized Sharpe ratio is 0.51 over the 30-year out-of-sample period (1987-2016); through Campbell and Thompson's formula NN3's forecasts raise it to 0.71."
+            }
+          ],
+          "fetched_version": "NBER Working Paper 25398 (2018); the published article's tables may differ",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription)",
+              "type": "doi",
+              "value": "10.1093/rfs/hhaa009"
+            },
+            {
+              "role": "fetched version: NBER Working Paper 25398",
+              "type": "doi",
+              "value": "10.3386/w25398"
+            }
+          ],
+          "raw_id": "gkx2018",
+          "setting": "S&P 500, monthly, the 30-year out-of-sample period 1987 to 2016 (the paper's risk-free proxy is the Treasury-bill rate, stated for its stock returns)",
+          "source_id": "gkx2020",
+          "statistic": "buy-and-hold annualized Sharpe ratio 0.51"
+        },
+        {
+          "citation": "Rapach, D. E., Ringgenberg, M. C. and Zhou, G. (2016). Short interest and aggregate stock returns. Journal of Financial Economics 121(1):46-65.",
+          "claims": [
+            {
+              "claim": "rrz-c5",
+              "excerpt": "The buy-and-hold portfolio produces Sharpe ratios between 0.39 and 0.46 at each horizon.",
+              "locator": "Section 4, discussion of Table 7 (the 2007:01-2014:12 period)",
+              "page": 14,
+              "text": "2007-2014 (the subperiod with the Global Financial Crisis): the buy-and-hold S&P 500 portfolio's annualized Sharpe ratios are 0.39 to 0.46 across the four rebalancing horizons."
+            },
+            {
+              "claim": "rrz-c5b",
+              "excerpt": "For the latter period, the prevailing mean generates Sharpe ratios between 0.19 and 0.40, and the predictors from the literature often produce Sharpe ratios in this range.",
+              "locator": "Section 4, discussion of Table 7 (the 2007:01-2014:12 columns)",
+              "page": 14,
+              "text": "The paragraph's subject is the latter of Table 7's two subperiods, 2007-2014: there the prevailing mean's Sharpe ratios run from 0.19 to 0.40 (so the buy-and-hold sentence of rrz-c5 is about 2007-2014 too)."
+            },
+            {
+              "claim": "rrz-c5c",
+              "excerpt": "0.39 0.11 0.12 0.36 0.31 0.28 0.33 0.20 0.45 0.38 0.33 0.41 −0.02 0.46 0.36 0.66 0.50",
+              "locator": "Table 7, column h = 1, 1990:01-2014:12: prevailing mean, DP to INFL, SII, buy and hold (0.50); the rows read from the page layout (pdftotext -layout)",
+              "page": 14,
+              "text": "Table 7, 1990-2014, h = 1: prevailing mean 0.39, the 14 popular predictors -0.02 to 0.46, SII 0.66, buy and hold 0.50. On the page layout the buy-and-hold row reads 0.50, 0.48, 0.52 and 0.45 (h = 1, 3, 6, 12) over 1990-2014, 0.53, 0.50, 0.59 and 0.48 over 1990-2006, and 0.46, 0.43, 0.42 and 0.39 over 2007-2014; the ratios are annualized for an investor allocating between equities and risk-free bills."
+            }
+          ],
+          "fetched_version": "the published JFE article (typeset PDF, Journal of Financial Economics 121 (2016) 46-65), from the open copy OpenAlex lists (down.aefweb.net, file w716.pdf)",
+          "identifiers": [
+            {
+              "role": "published version: fetched as the typeset JFE PDF that OpenAlex and RePEc list at down.aefweb.net (WorkingPapers/w716.pdf); the publisher's own copy was not fetched",
+              "type": "doi",
+              "value": "10.1016/j.jfineco.2016.03.004"
+            }
+          ],
+          "raw_id": "rrz2016_wp",
+          "setting": "S&P 500, buy-and-hold at the paper's four rebalancing horizons; the excerpt's 0.39 to 0.46 is the 2007-2014 subperiod (the Global Financial Crisis); Table 7 gives 0.45 to 0.52 over 1990-2014 and 0.48 to 0.59 over 1990-2006",
+          "source_id": "rrz2016",
+          "statistic": "annualized Sharpe ratios 0.39 to 0.46 (2007-2014)"
+        },
+        {
+          "citation": "Wolff, D. and Echterling, F. (2024). Stock picking with machine learning. Journal of Forecasting 43(1):81-102 (online 2023).",
+          "claims": [
+            {
+              "claim": "we-c4",
+              "excerpt": "we find that the ensemble model achieves the highest Sharpe ratios of 0.84 (portfolio size of 50), 0.79 (portfolio size of 100), and 0.73 (portfolio size of 200), substantially outperforming the equally weighted benchmark portfolio, which yields a Sharpe ratio of 0.57 and the S&P500 index of 0.40.",
+              "locator": "Section 4.2",
+              "page": 12,
+              "text": "Before costs, the ensemble's 50-stock portfolio has a Sharpe ratio of 0.84 against 0.57 for the equally weighted benchmark and 0.40 for the S&P 500, 2002-2021."
+            }
+          ],
+          "fetched_version": "the published article (Journal of Forecasting 43(1):81-102, open access under CC BY 4.0), EconStor's copy; EconStor stamps each download (a cover page carrying that download's creation date), so raw_sha256 is this copy's and cannot be reproduced from the URL: text_sha256 is the reproducible identity",
+          "identifiers": [
+            {
+              "role": "published version (fetched: the publisher's article PDF, as deposited on EconStor under CC BY 4.0)",
+              "type": "doi",
+              "value": "10.1002/for.3021"
+            },
+            {
+              "role": "fetched copy: EconStor handle 10419/288242 (the Wiley PDF link refused with HTTP 403; the TU Darmstadt repository served a script page)",
+              "type": "url",
+              "value": "https://www.econstor.eu/bitstream/10419/288242/1/FOR_FOR3021.pdf"
+            }
+          ],
+          "raw_id": "we2023",
+          "setting": "the S&P 500 index as the benchmark of a stock-picking study, weekly, out of sample 2002 to 2021; the source's Sharpe ratio is return p.a. over volatility p.a. with no risk-free rate subtracted (Table 4: 6.60% over 16.70%)",
+          "source_id": "we2023",
+          "statistic": "annualized return-to-volatility ratio 0.40 (not an excess-return Sharpe ratio)"
+        }
+      ],
+      "verdict": "HIGH against the century-long samples (0.37, 1871-2003; 0.42, 1926-2015); SUPPORTED for the 25- to 30-year S&P 500 windows ending in 2014 and 2016 (0.45 to 0.52)"
+    },
+    {
+      "id": "sharpe_increment",
+      "proposed": "a rise of 0.10 in the annualized Sharpe ratio (0.50 to 0.60, Delta(S^2) = 0.11 a year) as the smallest rise a mean-variance investor is proposed to act on",
+      "range": "the smallest rises the sources call economically meaningful or significant: monthly R2 of 0.25% to 0.5%, which by Campbell and Thompson's identity are Delta(S^2) of 0.030 to 0.061 a year, a Sharpe-ratio rise of 0.04 to 0.07 from 0.374 (0.03 to 0.06 from 0.50); rises the sources call substantial or large: 0.10 to 0.26",
+      "reading": "0.50 to 0.60 sits inside the range of rises the literature reports and praises, at its lower end, but it is about 1.8 to 3.6 times (in Delta(S^2)) the smallest rise the predictability literature calls economically meaningful. In certainty-equivalent terms the proposal is 1.8% a year at relative risk aversion 3 (1.1% at 5); Campbell and Thompson's meaningful example is about 1% a year of average return at 3, half that in certainty equivalent. The Kandel and Stambaugh working paper (NBER w4997) was retrieved but has no text layer, so it is not used. A larger Delta(S^2) raises SESOI_U2,h, which makes absence easier to conclude (PR-1.3's rationale on larger SESOIs). All four sources concern timing the market index at a monthly horizon, not single stocks at 1 to 63 sessions, and none states a minimum rise an investor acts on: 'economically meaningful' and 'economically significant' describe the reported R2, so they are read here as the smallest rises the sources name, not as thresholds.",
+      "sources": [
+        {
+          "citation": "Campbell, J. Y. and Thompson, S. B. (2008). Predicting Excess Stock Returns Out of Sample: Can Anything Beat the Historical Average? Review of Financial Studies 21(4):1509-1531.",
+          "claims": [
+            {
+              "claim": "ct-c1",
+              "excerpt": "forecasting variables with significant forecasting power insample generally have a better out-of-sample performance than a forecast based on the historical average return, once sensible restrictions are imposed on the signs of coefficients and return forecasts. The out-of-sample predictive power is small, but we find that it is economically meaningful.",
+              "locator": "Abstract",
+              "page": 2,
+              "text": "Restricted predictive regressions beat the historical average out of sample; the explanatory power is small."
+            },
+            {
+              "claim": "q6-ct-c2",
+              "excerpt": "The absolute increase in portfolio return depends on risk aversion, but is about 25 basis points per month or 3% per year for an investor with unit risk aversion, and about 1% per year for an investor with a risk aversion coefficient of three.",
+              "locator": "Section 3 (economic significance)",
+              "page": 12,
+              "text": "The earnings-price ratio's monthly out-of-sample R2 of 0.25% (Panel D), which the paper calls economically meaningful, raises a mean-variance investor's average portfolio return by about 1% a year at a relative risk aversion of three."
+            }
+          ],
+          "fetched_version": "NBER Working Paper 11468 (2005; the published title differs; its tables may differ)",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription)",
+              "type": "doi",
+              "value": "10.1093/rfs/hhm055"
+            },
+            {
+              "role": "fetched version: NBER Working Paper 11468",
+              "type": "doi",
+              "value": "10.3386/w11468"
+            }
+          ],
+          "raw_id": "ct2005",
+          "setting": "US stock market, monthly, 1927-2003 out of sample, mean-variance investor",
+          "source_id": "ct2008",
+          "statistic": "a monthly out-of-sample R2 of 0.25% (the earnings-price ratio) is called economically meaningful: about 1% a year more average return at relative risk aversion 3"
+        },
+        {
+          "citation": "Neely, C. J., Rapach, D. E., Tu, J. and Zhou, G. (2014). Forecasting the Equity Risk Premium: The Role of Technical Indicators. Management Science 60(7):1772-1791.",
+          "claims": [
+            {
+              "claim": "q6-nrtz-c1",
+              "excerpt": "statistic near 0.5% is economically significant (Campbell and Thompson 2008).",
+              "locator": "Section 4 (out-of-sample results)",
+              "page": 22,
+              "text": "Following Campbell and Thompson, a monthly out-of-sample R2 near 0.5% is called economically significant."
+            },
+            {
+              "claim": "q6-nrtz-c2",
+              "excerpt": "so that it can be interpreted as the annual percentage portfolio management fee that an investor would be willing to pay to have access to the predictive regression forecast instead of the historical average forecast.",
+              "locator": "Section 5 (asset allocation)",
+              "page": 27,
+              "text": "The annualized certainty-equivalent gain is read as the management fee an investor would pay for the forecast."
+            }
+          ],
+          "fetched_version": "St. Louis Fed Working Paper 2010-008H (revision date August 2013, dated August 3, 2013 inside); the published article may differ in detail. Its raw sha256 equals the result review's lane C fetch (e94d2f8b...)",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: the only open route OpenAlex lists besides SSRN, the Singapore Management University repository, returned a 212-byte HTML page; SSRN is not used)",
+              "type": "doi",
+              "value": "10.1287/mnsc.2013.1838"
+            },
+            {
+              "role": "fetched version: Federal Reserve Bank of St. Louis Working Paper 2010-008H, revision of August 2013 (after the referees; its cover names the Management Science article as the published version)",
+              "type": "doi",
+              "value": "10.20955/wp.2010.008"
+            }
+          ],
+          "raw_id": "nrtz2010_wp",
+          "setting": "US equity risk premium, monthly, 1966-2011 out of sample",
+          "source_id": "nrtz2014",
+          "statistic": "a monthly out-of-sample R2 near 0.5% is called economically significant (after Campbell and Thompson); certainty-equivalent gains are read as an annual management fee"
+        },
+        {
+          "citation": "Moreira, A. and Muir, T. (2017). Volatility-Managed Portfolios. Journal of Finance 72(4):1611-1644. Working paper: NBER Working Paper 22208 (2016).",
+          "claims": [
+            {
+              "claim": "q6-mm-c4",
+              "excerpt": "For the market portfolio our strategy produces an alpha of 4.9%, an Appraisal ratio of 0.33, and an overall 25% increase in the buy-and-hold Sharpe ratio.",
+              "locator": "Section 1 (Introduction)",
+              "page": 3,
+              "text": "Volatility timing raises the market's buy-and-hold Sharpe ratio by 25% (appraisal ratio 0.33), which the authors call substantial."
+            },
+            {
+              "claim": "q6-mm-c5",
+              "excerpt": "Annualized alphas and Sharpe ratios with respect to the original factors are substantial.",
+              "locator": "Section 1 (Introduction)",
+              "page": 3,
+              "text": "The authors call these Sharpe-ratio gains substantial."
+            }
+          ],
+          "fetched_version": "NBER Working Paper 22208 (2016; the published article may differ)",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription)",
+              "type": "doi",
+              "value": "10.1111/jofi.12513"
+            },
+            {
+              "role": "fetched version: NBER Working Paper 22208",
+              "type": "doi",
+              "value": "10.3386/w22208"
+            }
+          ],
+          "raw_id": "mm2016",
+          "setting": "US market, monthly 1926-2015, volatility timing",
+          "source_id": "mm2017",
+          "statistic": "a 25% rise in the market's Sharpe ratio (0.42 to about 0.52), called substantial"
+        },
+        {
+          "citation": "Gu, S., Kelly, B. and Xiu, D. (2020). Empirical Asset Pricing via Machine Learning. Review of Financial Studies 33(5):2223-2273.",
+          "claims": [
+            {
+              "claim": "q6-gkx-c1",
+              "excerpt": "For example, the buy-and-hold Sharpe ratio of the S&P 500, which is 0.51 in our 30-year out-of-sample period, can be improved to 0.71 by a market-timer exploiting forecasts from the NN3 model.",
+              "locator": "Section 2.4 (portfolio forecasts)",
+              "page": 41,
+              "text": "The S&P 500's buy-and-hold annualized Sharpe ratio is 0.51 over the 30-year out-of-sample period (1987-2016); through Campbell and Thompson's formula NN3's forecasts raise it to 0.71."
+            },
+            {
+              "claim": "q6-gkx-c2",
+              "excerpt": "enjoys a 26 percentage point increase in annualized out-of-sample Sharpe ratio, to 0.77, relative to the 0.51 Sharpe ratio of a buy-and-hold investor.",
+              "locator": "Section 1 (Introduction)",
+              "page": 7,
+              "text": "Timing the S&P 500 with NN3 forecasts lifts the out-of-sample Sharpe ratio by 0.26, to 0.77, which the paper calls a large economic gain."
+            }
+          ],
+          "fetched_version": "NBER Working Paper 25398 (2018); the published article's tables may differ",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription)",
+              "type": "doi",
+              "value": "10.1093/rfs/hhaa009"
+            },
+            {
+              "role": "fetched version: NBER Working Paper 25398",
+              "type": "doi",
+              "value": "10.3386/w25398"
+            }
+          ],
+          "raw_id": "gkx2018",
+          "setting": "S&P 500 timing with neural-network forecasts, 1987-2016",
+          "source_id": "gkx2020",
+          "statistic": "a rise of 0.20 (Campbell-Thompson formula, 0.51 to 0.71) or 0.26 (trading strategy, to 0.77), called large"
+        }
+      ],
+      "verdict": "HIGH against the smallest rises the sources call economically meaningful or significant (annualized Sharpe-ratio rises of 0.03 to 0.07; monthly market-index timing, 1927-2011); inside, at the lower end, the rises they call substantial or large (0.10 to 0.26)"
+    },
+    {
+      "id": "delta_3",
+      "proposed": "delta_3 = 0.02, a 2% margin on the ratio of mean QLIKE losses against HAR and GARCH(1,1)",
+      "range": "between close competitors, 0% to 3% on a realized-variance proxy (HAR variants, 40 US large caps among 50 assets, 2015-2026) and 5% (HAR-D variants on 93 large S&P 500 stocks, 2015-2021), and 3% to 4% on daily squared returns (GARCH variants: the four asymmetric models 2.7% to 3.2% below GARCH(1,1), each significant at 1% at one day in BEK's Table 6; the 60-day historical variance 3.8% above; S&P 500, 2001-2008); between a weaker and a stronger model, 5% to 19% (regression HAR against Log-HAR) and 9% to 14% (GARCH(1,1) against the four asymmetric models) on realized variance; HAR against GJR-GARCH(1,1) on 13 indexes, 2000-2012: a mean-QLIKE difference of 0.003 to 0.117 (log form, on realized volatility), not a ratio",
+      "reading": "On realized-variance proxies 2% is the order of the differences between close competitors, so the margin would be SUPPORTED there. On a daily squared-return proxy, which is U3's at h 1 (RV_1 = y_1^2), the same pair of models shows 20% to 35% of its realized-variance difference (BEK, one index and period, the four asymmetric models and the 60-day historical variance), so a 2% margin on that proxy corresponds to about 6% to 10% on realized variance: L1's inference, not a figure a source reports. BEK's Table 6 marks the four asymmetric models' 2.7% to 3.2% gains over GARCH(1,1) on squared returns as significant at 1%, so gaps of that size were told apart there, and 2% lies below them. The Overtoad's ruling (d) states delta_3 on the ratio after the proxy's measured noise floor is removed, which answers the compression L1F-9 named; on such ratios the realized-variance figures are the guide, and 2% sits at the close-competitor end (Brini; and zhang2023's HAR-D variants on 93 large S&P 500 stocks, 2015-2021, 0% to 5% apart at one day). The additive part of the loss is near-constant across models (QL with r2 minus QL with rv: 1.17 to 1.20), the mechanism L1F-9 names. The one source here that compares HAR with a GARCH-family model by QLIKE on the same daily data, Kourtis, Markellos and Symeonidis (13 indexes, 2000-2012), finds HAR best in every market and GJR-GARCH(1,1) significantly worse in all 13 at one day, by 0.003 to 0.117 in mean QLIKE; but its QLIKE is the log form on realized volatility, so its differences carry over to Patton's normalized form while a ratio would need the mean of log RV, which it does not report, and its GARCH is the asymmetric GJR, not the GARCH(1,1) U3 names. No source here gives a QLIKE ratio between HAR and GARCH(1,1) itself. At long h, where RV_h averages many squared returns, the realized-variance figures are the closer guide.",
+      "sources": [
+        {
+          "citation": "Brownlees, C., Engle, R. and Kelly, B. (2011). A practical guide to volatility forecasting through calm and storm. Journal of Risk 14(2):3-22. Online Appendix (author-hosted).",
+          "claims": [
+            {
+              "claim": "q6-bek-c1",
+              "excerpt": "Our test assets are eighteen domestic and international equity indices, nine sectoral equity indices, and ten exchange rates. We forecast from one day to one month ahead.",
+              "locator": "Summary of Empirical Design",
+              "page": 2,
+              "text": "Test assets: 18 equity indices, 9 sector indices and 10 exchange rates; horizons from one day to one month."
+            },
+            {
+              "claim": "q6-bek-c2",
+              "excerpt": "Our data begins in 1990 and we use an out-of-sample interval spanning 2001 to 2008.",
+              "locator": "Summary of Empirical Design",
+              "page": 2,
+              "text": "Data from 1990; out-of-sample period 2001 to 2008."
+            },
+            {
+              "claim": "q6-bek-c3",
+              "excerpt": "Our forecast accuracy comparisons are based on squared returns for our full set of test assets. For the S&P 500 index we also use realized volatility to make our assessments",
+              "locator": "Summary of Empirical Design",
+              "page": 2,
+              "text": "Proxies: daily squared returns for every asset; for the S&P 500, realized volatility from high-frequency data as well."
+            },
+            {
+              "claim": "q6-bek-c4",
+              "excerpt": "Table 6: S&P 500 volatility prediction comparison of GARCH models from 2001 to 2008.",
+              "locator": "Table 6 caption",
+              "page": 16,
+              "text": "Table 6 compares the GARCH-family models on the S&P 500 out of sample, 2001 to 2008."
+            },
+            {
+              "claim": "q6-bek-c5",
+              "excerpt": "r2 rv r2 rv Model Horizon 1d 1w 2w 3w 1m GARCH 1.462",
+              "locator": "Table 6, column heads and first row",
+              "page": 16,
+              "text": "Table 6's panels are QL with the squared-return proxy (r2), QL with realized variance (rv), then MSE with r2 and rv; the first rows give QL at 1 day to 1 month for GARCH(1,1) 1.462 to 1.645, TGARCH 1.415 to 1.624 and EGARCH 1.420 to 1.684 (proxy r2)."
+            },
+            {
+              "claim": "q6-bek-c6",
+              "excerpt": "Model Horizon 1d 1w 2w 3w 1m GARCH 1.462 1.481 1.520 1.574 1.645 TGARCH 1.415 1.442 1.478 1.547 1.624 EGARCH 1.420 1.458 1.505 1.592 1.684",
+              "locator": "Table 6, panel QL with proxy r2",
+              "page": 16,
+              "text": "QL loss, squared-return proxy, 1 day to 1 month: GARCH 1.462 to 1.645; TGARCH 1.415 to 1.624; EGARCH 1.420 to 1.684."
+            },
+            {
+              "claim": "q6-bek-c7",
+              "excerpt": "HIS 1.518 1.541 1.577 1.626 1.692 GARCH 0.273 0.310 0.343 0.373 0.414 TGARCH 0.243 0.289 0.328 0.368 0.415 EGARCH 0.234 0.282 0.320 0.365 0.413",
+              "locator": "Table 6, end of panel QL r2 and start of panel QL rv",
+              "page": 16,
+              "text": "The r2 panel's last row (60-day historical variance, HIS) 1.518 at 1 day; then the QL panel with the realized-variance proxy: GARCH 0.273, TGARCH 0.243, EGARCH 0.234 at 1 day."
+            },
+            {
+              "claim": "q6-bek-c8",
+              "excerpt": "HIS 0.314 0.337 0.360 0.385 0.420",
+              "locator": "Table 6, panel QL rv, last row",
+              "page": 16,
+              "text": "QL with the realized-variance proxy, 60-day historical variance (HIS): 0.314 at 1 day."
+            },
+            {
+              "claim": "q6-bek-c9",
+              "excerpt": "Squared returns favor TARCH while realized volatility selects EGARCH. The discrepancy should not be overstated, however, as the methods do not significantly outperform each other.",
+              "locator": "Section 4 (model comparison)",
+              "page": 6,
+              "text": "TARCH (best under squared returns) and EGARCH (best under realized variance) do not significantly outperform each other; both proxies rank the asymmetric models above GARCH(1,1)."
+            },
+            {
+              "claim": "q6-bek-c10",
+              "excerpt": "Asymmetric specifications provide lower out-of-sample losses, especially over one day and one week.",
+              "locator": "Section 4 (model comparison)",
+              "page": 6,
+              "text": "The asymmetric GARCH models have lower out-of-sample losses than GARCH(1,1), above all at one day and one week."
+            },
+            {
+              "claim": "q6-bek-c11",
+              "excerpt": "Asterisks beneath GARCH models losses denote the significance of a Diebold-Mariano test under the null of equal or inferior predictive ability with respect to the GARCH model",
+              "locator": "Table 6 caption; the stars beneath TGARCH, EGARCH, APARCH and NGARCH at 1d are *** under QLL r2 and QLL rv, read from the page layout (pdftotext -layout)",
+              "page": 16,
+              "text": "Table 6's stars test each model against GARCH(1,1) (a Diebold-Mariano test, null: equal or inferior predictive ability); on the page layout, TGARCH, EGARCH, APARCH and NGARCH carry *** at one day under both QL panels (squared returns and realized variance)."
+            },
+            {
+              "claim": "q6-bek-c12",
+              "excerpt": "APARCH 1.417 1.446 1.485 1.557 1.633 NGARCH 1.422 1.459 1.498 1.574 1.659",
+              "locator": "Table 6, panel QL with proxy r2, rows APARCH and NGARCH",
+              "page": 16,
+              "text": "QL loss, squared-return proxy, 1 day to 1 month: APARCH 1.417 to 1.633; NGARCH 1.422 to 1.659 (GARCH(1,1): 1.462 at one day)."
+            },
+            {
+              "claim": "q6-bek-c13",
+              "excerpt": "APARCH 0.249 0.299 0.340 0.385 0.435 NGARCH 0.244 0.296 0.337 0.380 0.432",
+              "locator": "Table 6, panel QL with proxy rv, rows APARCH and NGARCH",
+              "page": 16,
+              "text": "QL loss, realized-variance proxy, 1 day to 1 month: APARCH 0.249 to 0.435; NGARCH 0.244 to 0.432 (GARCH(1,1): 0.273 at one day)."
+            }
+          ],
+          "fetched_version": "the Online Appendix only (author-hosted); the main article's text was not retrieved raw",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription; the institutional repository's handle refused, HTTP 403)",
+              "type": "doi",
+              "value": "10.21314/jor.2012.237"
+            },
+            {
+              "role": "fetched version: the authors' Online Appendix, which restates the design and carries the S&P 500 model-comparison tables",
+              "type": "url",
+              "value": "https://ctbrownlees.github.io/docs/volfor-appendix.pdf"
+            }
+          ],
+          "raw_id": "bek2011_appendix",
+          "setting": "S&P 500, daily, out of sample 2001-2008, GARCH-family models and 60-day historical variance, one day ahead; QL (QLIKE) under two proxies, daily squared returns (r2) and realized variance (rv)",
+          "source_id": "bek2011",
+          "statistic": "QL ratio to GARCH(1,1): TGARCH 0.968, EGARCH 0.971, APARCH 0.969, NGARCH 0.973, HIS 1.038 with r2; 0.890, 0.857, 0.912, 0.894 and 1.150 with rv; each asymmetric model significantly below GARCH(1,1) at 1% under both proxies (Table 6's stars)"
+        },
+        {
+          "citation": "Brini, A. et al. (2026). Forecasting Realized Volatility with Time Series Foundation Models: A Comparison with Econometric Benchmarks. arXiv 2607.05291 (v2).",
+          "claims": [
+            {
+              "claim": "q6-brini-c3",
+              "excerpt": "Relative to this HAR, HAR-J and HAR-RS are within three percent at every horizon, while HARQ falls behind it at every horizon, by about seven percent at the daily horizon and less at the longer ones.",
+              "locator": "Section 5 (Table 6 discussion)",
+              "page": 17,
+              "text": "Against the regression HAR on 50 assets (5-minute realized variance), HAR-J and HAR-RS stay within 3% in mean QLIKE ratio at every horizon; HARQ falls about 7% behind at one day, less at longer horizons."
+            },
+            {
+              "claim": "q6-brini-c4",
+              "excerpt": "has loss ratios to Log-HAR of 1.187, 1.137, and 1.049 at h = 1, 5, and 22.",
+              "locator": "footnote 10",
+              "page": 17,
+              "text": "A HAR fitted by linear regression on realized variance has mean QLIKE ratios to the Log-HAR of 1.187, 1.137 and 1.049 at h 1, 5 and 22."
+            },
+            {
+              "claim": "q6-brini-c5",
+              "excerpt": "Table 1: Descriptive statistics for daily realized variance measured at the 5-minute frequency.",
+              "locator": "Table 1 caption",
+              "page": 7,
+              "text": "The proxy is daily realized variance measured from 5-minute returns."
+            }
+          ],
+          "fetched_version": "arXiv 2607.05291v2",
+          "identifiers": [
+            {
+              "role": "fetched version (v2)",
+              "type": "arxiv",
+              "value": "2607.05291"
+            }
+          ],
+          "raw_id": "brini2026",
+          "setting": "50 assets (40 US large-capitalization stocks, named in Section 3, with complete 2015-2026 data; 5 currency pairs and 5 futures with longer histories), daily realized variance from 5-minute returns, point-in-time targets at h 1, 5 and 22; equities' out-of-sample window 1,764 days at h 1",
+          "source_id": "brini2026",
+          "statistic": "means over the 50 assets of per-asset QLIKE ratios (Table 6; not a ratio of pooled mean losses), HAR-J and HAR-RS against the regression HAR of footnote 10: HAR-J and HAR-RS within 3% of HAR at every horizon; HARQ about 7% behind at one day; regression HAR against Log-HAR 1.187, 1.137 and 1.049"
+        },
+        {
+          "citation": "Patton, A. J. (2011). Volatility forecast comparison using imperfect volatility proxies. Journal of Econometrics 160(1):246-256.",
+          "claims": [
+            {
+              "claim": "q6-patton-c6",
+              "excerpt": "using data from the TAQ database over the period from January 1993 to December 2003.",
+              "locator": "Section 4",
+              "page": 18,
+              "text": "The empirical application forecasts IBM's daily conditional variance, January 1993 to December 2003 (TAQ data)."
+            },
+            {
+              "claim": "q6-patton-c7",
+              "excerpt": "Daily squared return -1.58 -0.59 1.30 1.94 -0.17",
+              "locator": "Table 4, row 'Daily squared return'",
+              "page": 34,
+              "text": "Table 4, the daily-squared-return proxy row: Diebold-Mariano-West t statistics of the rolling-window against the RiskMetrics forecasts for b = 1, 0 (MSE), -1, -2 (QLIKE) and -5: the QLIKE t is 1.94."
+            },
+            {
+              "claim": "q6-patton-c8",
+              "excerpt": "the difference is significant at the 0.05 level using 65-minute, 15-minute and 5-minute realised variances as the volatility proxy, and significant at the 0.10 level using daily squared returns as the proxy.",
+              "locator": "Section 4, discussion of Table 4",
+              "page": 19,
+              "text": "The same QLIKE comparison is significant at 5% with intraday realized-variance proxies and only at 10% with daily squared returns: the noisier proxy weakens the comparison."
+            }
+          ],
+          "fetched_version": "working paper of 13 April 2006 (QFRC Research Paper 175); the published article may differ",
+          "identifiers": [
+            {
+              "role": "published version (not fetched: subscription)",
+              "type": "doi",
+              "value": "10.1016/j.jeconom.2010.03.034"
+            },
+            {
+              "role": "fetched version: UTS Quantitative Finance Research Centre Research Paper 175 (April 2006)",
+              "type": "url",
+              "value": "https://www.uts.edu.au/sites/default/files/qfr-archive-02/QFR-rp175.pdf"
+            }
+          ],
+          "raw_id": "patton2011",
+          "setting": "IBM, daily conditional variance; data January 1993 to December 2003, the comparison January 1994 to December 2003 (Table 4 note; the first 272 observations start RiskMetrics); RiskMetrics against a 60-day rolling window",
+          "source_id": "patton2011",
+          "statistic": "QLIKE Diebold-Mariano-West t 1.94 with the daily-squared-return proxy (significant at 10%), significant at 5% with each intraday realized-variance proxy"
+        },
+        {
+          "citation": "Zhang, C., Zhang, Y., Cucuringu, M. and Qian, Z. (2024). Volatility Forecasting with Machine Learning and Intraday Commonality. Journal of Financial Econometrics 22(2):492-530 (online 2023; arXiv 2202.08962).",
+          "claims": [
+            {
+              "claim": "q6-zhang-c1",
+              "excerpt": "The average reduction in QLIKE of Augmented compared to Single is 0.031, -0.005, 0.004, 0.010 over 10-min, 30-min, 65-min, and 1-day, respectively.",
+              "locator": "Section 6.2 (the HAR-D paragraph)",
+              "page": 20,
+              "text": "HAR-D's QLIKE falls by 0.010 at one day when trained with market features (Augmented against Single)."
+            },
+            {
+              "claim": "zhang-c3",
+              "excerpt": "HAR-D Single Universal Augmented 1.013 1.021 0.995 0.484 0.518 0.453 0.332 0.333 0.323 0.222 0.230 0.227 0.270 0.270 0.262 0.190 0.191 0.186 0.269 0.269 0.257 0.190 0.190 0.180",
+              "locator": "Table 3, Panel A, HAR-D rows (column-major in the extraction: each triple is one column, Single, Universal, Augmented; the last two triples are the 1-day MSE and QLIKE; read against the page layout, pdftotext -layout)",
+              "page": 21,
+              "text": "HAR-D fitted per stock (Single) at one day: MSE 0.269, QLIKE 0.190; HAR-D with pooled and market features (Augmented): 0.257 and 0.180."
+            }
+          ],
+          "fetched_version": "arXiv 2202.08962v2 (2023-02-24); the Journal of Financial Econometrics article (2024) may differ",
+          "identifiers": [
+            {
+              "role": "fetched version: arXiv 2202.08962v2 (2023-02-24)",
+              "type": "arxiv",
+              "value": "2202.08962"
+            },
+            {
+              "role": "published version (not fetched)",
+              "type": "doi",
+              "value": "10.1093/jjfinec/nbad005"
+            }
+          ],
+          "raw_id": "zhang2023",
+          "setting": "93 of the 100 largest S&P 500 stocks with data over 2011-2021 (survivors), daily realized variance from intraday prices, test July 2015 to June 2021, one day ahead",
+          "source_id": "zhang2023",
+          "statistic": "mean QLIKE at one day: HAR-D fitted per stock 0.190, pooled ('Universal') 0.190, pooled with market features ('Augmented') 0.180, a 5% gap between close HAR variants (Table 3, Panel A; zhang-c3 holds the twelve HAR-D numbers F2-10 named)"
+        },
+        {
+          "citation": "Kourtis, A., Markellos, R. N. and Symeonidis, L. (2016). An International Comparison of Implied, Realized, and GARCH Volatility Forecasts. Journal of Futures Markets 36(12):1164-1193. Authors' manuscript (UEA repository).",
+          "claims": [
+            {
+              "claim": "q6-kms-c1",
+              "excerpt": "At the daily horizon, the Heterogeneous Autoregressive model offers the most accurate predictions while an implied volatility model that corrects for the volatility risk premium is superior at the monthly horizon.",
+              "locator": "Abstract",
+              "page": 1,
+              "text": "On 13 equity indexes from 10 countries, HAR gives the most accurate one-day forecasts of realized volatility."
+            },
+            {
+              "claim": "q6-kms-c2",
+              "excerpt": "Second, we use a daily realized volatility series for each equity index, constructed from equally spaced 5-min intraday returns.",
+              "locator": "Section 2.1 (Data)",
+              "page": 4,
+              "text": "The proxy is daily realized volatility from 5-minute returns (the Oxford-Man Realized Library)."
+            },
+            {
+              "claim": "q6-kms-c3",
+              "excerpt": "Our sample spans the period from January 3, 2000 to October 26, 2012, although for some markets the sample is shorter.",
+              "locator": "Section 2.1 (Data)",
+              "page": 4,
+              "text": "Sample: January 3, 2000 to October 26, 2012 (shorter for some markets)."
+            },
+            {
+              "claim": "q6-kms-c4",
+              "excerpt": "The realized volatility estimator for day t is then defined as the square root of the sum of squared intraday returns",
+              "locator": "Section 2.2.1, equation (1)",
+              "page": 5,
+              "text": "The target is realized VOLATILITY, the square root of the summed squared intraday returns, not realized variance."
+            },
+            {
+              "claim": "q6-kms-c5",
+              "excerpt": "RMSE is a popular choice in empirical applications while QLIKE is known to be robust to noise in the volatility proxy (Patton, 2011).",
+              "locator": "Section 4, equations (8) and (9)",
+              "page": 11,
+              "text": "Losses: RMSE and QLIKE; QLIKE is the log form, the mean of log F + RV/F over the forecasts (equation 9), cited as robust to proxy noise."
+            },
+            {
+              "claim": "q6-kms-c6",
+              "excerpt": "Starting with Table 6, we observe that HAR is clearly the best performing model at the daily horizon. All models are inferior to the HAR model, according to both performance criteria.",
+              "locator": "Section 4, discussion of Table 6",
+              "page": 12,
+              "text": "At one day HAR is the best model in every market, and every other model is worse by both losses."
+            },
+            {
+              "claim": "q6-kms-c7",
+              "excerpt": "Out-of-sample forecasts for GJR and HAR are obtained using a rolling window of 800 observations.",
+              "locator": "Table 6 caption",
+              "page": 32,
+              "text": "GJR-GARCH(1,1) and HAR are re-estimated on a rolling window of 800 daily observations."
+            },
+            {
+              "claim": "q6-kms-c8",
+              "excerpt": "One (two) asterisk shows that the indicated model is inferior to the best model (i.e. has significantly higher forecasts errors) using a Diebold-Mariano test at the 10% (5%) significance level.",
+              "locator": "Table 6 caption",
+              "page": 32,
+              "text": "A star marks a model significantly worse than the market's best model by a Diebold-Mariano test (one star 10%, two stars 5%)."
+            },
+            {
+              "claim": "q6-kms-c9",
+              "excerpt": "AEX CAC 40 DAX DJIA EURO STOXX 50 FTSE 100 HANG SENG KOSPI NIKKEI 225 NASDAQ RUSSELL 2000 SMI S&P 500",
+              "locator": "Table 6, column heads",
+              "page": 32,
+              "text": "Table 6's market order (the columns of each row in the extraction)."
+            },
+            {
+              "claim": "q6-kms-c10",
+              "excerpt": "-3.734** -3.655** -3.600** -3.805** -3.590** -3.917** -3.723** -3.638** -3.685** -3.743** -3.446** -3.870** -3.787**",
+              "locator": "Table 6, Panel B (QLIKE), column GJR (the GJR-GARCH(1,1) model)",
+              "page": 32,
+              "text": "One-day mean QLIKE of GJR-GARCH(1,1), AEX to S&P 500 in Table 6's order: -3.734 to -3.446, each two-starred (significantly worse than HAR at 5%); S&P 500 -3.787, DJIA -3.805, NASDAQ -3.743."
+            },
+            {
+              "claim": "q6-kms-c11",
+              "excerpt": "HAR -3.771 -3.685 -3.618 -3.808 -3.605 -3.968 -3.840 -3.707 -3.784 -3.818 -3.517 -3.904 -3.798",
+              "locator": "Table 6, Panel B (QLIKE), column HAR",
+              "page": 32,
+              "text": "One-day mean QLIKE of HAR in the same order: S&P 500 -3.798, DJIA -3.808, NASDAQ -3.818; HAR is lowest in every market."
+            }
+          ],
+          "fetched_version": "the authors' manuscript from the UEA repository (its title omits the published title's serial comma); the published article may differ",
+          "identifiers": [
+            {
+              "role": "published version (Journal of Futures Markets); not fetched",
+              "type": "doi",
+              "value": "10.1002/fut.21792"
+            },
+            {
+              "role": "fetched version: the authors' manuscript in the UEA repository (OpenAlex lists it as the submitted version), 99 pages with the appendix tables",
+              "type": "url",
+              "value": "https://ueaeprints.uea.ac.uk/id/eprint/58088/1/An_International_Comparison_of_Implied_Realized_and_GARCH_Volatility_Forecasts.pdf"
+            }
+          ],
+          "raw_id": "kourtis2016",
+          "setting": "13 equity indexes from 10 countries, January 2000 to October 2012 (shorter for some), daily realized VOLATILITY from 5-minute returns (Oxford-Man library), rolling 800-day windows, one day ahead; QLIKE in the log form (mean of log F + RV/F) on volatility, not variance",
+          "source_id": "kourtis2016",
+          "statistic": "mean one-day QLIKE, GJR-GARCH(1,1) minus HAR: 0.003 (DJIA) to 0.117 (Hang Seng), 0.011 for the S&P 500; HAR best in every market and GJR-GARCH(1,1) significantly worse at 5% in all 13; no ratio in Patton's normalized form (it needs the mean of log RV, not reported)"
+        }
+      ],
+      "verdict": "SUPPORTED on realized-variance and noise-floor-removed ratios (ruling (d)): close competitors differ by 0% to 5% (HAR variants, 2015-2026 and 2015-2021); on the raw daily-squared-return ratio at short h a caution, not a verdict"
+    }
+  ],
+  "verdict_scale": "SUPPORTED: the sources' range contains the value at its typical level; LOW or HIGH: the value lies below or above what the sources report for the setting PR-1.3 states; UNSOURCEABLE: no raw-fetched source reports the setting. Where the sources disagree by setting (a period, a sample window, a trade size), a verdict names the setting it holds for (part 2's result review, decision E2)",
+  "verify_required": true
+}
