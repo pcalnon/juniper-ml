@@ -1,0 +1,142 @@
+L2 part A source verification, 2026-12-05T08:57:12Z
+pre-registration reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md v1.0 sha256 8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba
+
+[PASS] dm1995: raw a071dcc079fb98ed2799f9b619c75cbcacc8bc93a65cd79ffe62fe72d1212190 text ddbbd54749c3de6d468fddb6ea42c0687419e017aad948ce536d08f79830e7c3
+    [PASS] title page shows 'Comparing Predictive Accuracy'
+    [PASS] doi 10.3386/t0169 (fetched version): 'Comparing Predictive Accuracy' / Diebold / {'published-online': 1994, 'published': 1994, 'issued': 1994, 'created': 2016}
+    [PASS] doi 10.1080/07350015.1995.10524599 (published version (metadata only)): 'Comparing Predictive Accuracy' / Diebold / {'published-print': 1995, 'published': 1995, 'issued': 1995, 'created': 2012}
+    [PASS] dm-c1 (Section 2.1 (OCR of the NBER scan); 13 words; exact)
+    [PASS] dm-c2 (Section 2.1 (OCR); 19 words; exact)
+    [PASS] dm-c3 (Section 2.1 (OCR); 26 words; exact)
+    [PASS] dm-c4 (Section 2.1 (OCR); 47 words; exact)
+[PASS] diebold2015: raw e586732ea4c3a195440dd5e4502e73f86f0d42240b9dd92c2b63c29669d947cc text 429c8b81566d9327cc0d79add13d76ca9027c3e01b5e555d65233d2099c9e47d
+    [PASS] title page shows 'Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold-Mariano Tests'
+    [PASS] doi 10.3386/w18391 (fetched version): 'Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold-Mariano Tests' / Diebold / {'published-online': 2012, 'published': 2012, 'issued': 2012, 'created': 2012}
+    [PASS] doi 10.1080/07350015.2014.983236 (published version (metadata only)): 'Comparing Predictive Accuracy, Twenty Years Later: A Personal Perspective on the Use and Abuse of Diebold–Mariano Tests' / Diebold / {'published-print': 2015, 'published-online': 2015, 'published': 2015, 'issued': 2015, 'created': 2015}
+    [PASS] db-c1 (Section 2, 'Forecast Comparisons', its opening sentence; 9 words; exact)
+    [PASS] db-c2 (Section 2, 'The DM Perspective, Assumption DM, and the DM Statistic'; 14 words; exact)
+    [PASS] db-c3 (Section 2, before equation (1); 10 words; exact)
+    [PASS] db-c4 (Section 2, after equation (2); 21 words; exact)
+    [PASS] db-c5 (Section 2, after equation (2); 16 words; exact)
+    [PASS] db-c6 (Section 3.1; 25 words; exact)
+[PASS] hlw2017: raw 6e2280eb9ee0908b5e4b59d3ca00d9f9ae6763168e83be791585a763dd25e3ce text 0d9b065640fbf25de87ea0cfb756b78846ce5e23839db4db11e507b5b60dbc2a
+    [PASS] title page shows 'Forecast evaluation tests and negative long-run variance estimates in small samples'
+    [PASS] doi 10.1016/j.ijforecast.2017.05.001 (published version (metadata only)): 'Forecast evaluation tests and negative long-run variance estimates in small samples' / Harvey / {'published-print': 2017, 'published': 2017, 'issued': 2017, 'created': 2017}
+    [PASS] hlw-c1 (Section 1 (introduction); 27 words; exact)
+    [PASS] hlw-c2 (Section 4, 'Adjusted Diebold-Mariano-type tests'; 26 words; exact)
+    [PASS] hlw-c3 (Section 4; 40 words; exact)
+    [PASS] hlw-c4 (Section 4 (the Bartlett hybrid, MDM_B; the omitted object is the Bartlett estimator); 9 words; exact)
+    [PASS] hlw-c5 (Section 2, after equation (2) (the omitted symbol is t with T - 1 degrees of freedom); 17 words; exact)
+    [PASS] hlw-c6 (Section 2, before equation (2); 25 words; exact)
+    [PASS] hlw-c7 (Section 7, 'Impact of model parameter estimation uncertainty'; 45 words; exact)
+    [PASS] hlw-c8 (Section 8, 'Conclusion'; 36 words; exact)
+    [PASS] hlw-c9 (Section 8, 'Conclusion'; 41 words; exact)
+[NOT FETCHED] hln1997: not fetched: no open copy was found (nor by the result review: OpenAlex closed, IDEAS links only the publisher); its correction is stated by hlw2017 (hlw-c5, hlw-c6) and named by ci2020 (ci-c7)
+    [PASS] doi 10.1016/S0169-2070(96)00719-4 (published version (metadata only; content through hlw2017 and ci2020)): 'Testing the equality of prediction mean squared errors' / Harvey / {'published-print': 1997, 'published': 1997, 'issued': 1997, 'created': 2003}
+[PASS] ci2020: raw a4807fdb48b5a57f6db8c66a5a2a9bad905d81258cca7e930fa010299ccfc57f text af5af0192cb3bd5fabb7df7f7b6d683b14a35d8df366d094bfee17147ec3b75e
+    [PASS] title page shows 'Comparing predictive accuracy in small samples using fixed-smoothing asymptotics'
+    [PASS] doi 10.1002/jae.2756 (fetched version): 'Comparing predictive accuracy in small samples using fixed‐smoothing asymptotics' / Coroneo / {'published-print': 2020, 'published-online': 2020, 'published': 2020, 'issued': 2020, 'created': 2020}
+    [PASS] ci-c1 (Section 4.1, 'Fixed-b asymptotics' (the cubic's coefficients for the Bartlett kernel, attributed to Kiefer and Vogelsang 2005); 44 words; exact)
+    [PASS] ci-c2 (Section 4.1; 31 words; exact)
+    [PASS] ci-c3 (Section 5 (Monte Carlo), bandwidths; 21 words; exact)
+    [PASS] ci-c4 (Section 5 (Monte Carlo), Figure 1 discussion; 34 words; exact)
+    [PASS] ci-c5 (Section 1 (introduction); 18 words; exact)
+    [PASS] ci-c6 (Section 1 (introduction); 35 words; exact)
+    [PASS] ci-c7 (Section 1 (introduction; the sentence reports Harvey, Leybourne and Whitehouse 2017); 25 words; exact)
+[PASS] llsw2018: raw 8175998586eb78737eaafd6e1053d708a213d5bed31cd749a630a41c71131b6f text a512a6d255a85af2efa917c6d84fbabe843317100bb96ecaad7380495a6478b4
+    [PASS] title page shows 'HAR Inference: Recommendations for Practice'
+    [PASS] doi 10.1080/07350015.2018.1506926 (published version (metadata only)): 'HAR Inference: Recommendations for Practice' / Lazarus / {'published-print': 2018, 'published-online': 2018, 'published': 2018, 'issued': 2018, 'created': 2018}
+    [PASS] llsw-c1 (Abstract; 19 words; exact)
+    [PASS] llsw-c2 (Abstract; 35 words; exact)
+    [PASS] llsw-c3 (Section 1 (introduction); 18 words; exact)
+    [PASS] llsw-c4 (Section 1 (introduction); 10 words; exact)
+    [PASS] llsw-c5 (Section 1 (introduction); 18 words; exact)
+    [PASS] llsw-c6 (Abstract; 35 words; exact)
+    [PASS] llsw-c7 (Section 1 (introduction); 20 words; exact)
+[PASS] gw2006: raw 712ea4b631759231a36a7c6680131a4ce65d1500da5ebb7135e56989d85be2df text 772861ef898802a2a881f4291c128ded1c061810be18211af5fb1aa1c6e2974c
+    [PASS] title page shows 'Tests of Conditional Predictive Ability'
+    [PASS] doi 10.1111/j.1468-0262.2006.00718.x (published version (metadata only)): 'Tests of Conditional Predictive Ability' / Giacomini / {'published-print': 2006, 'published': 2006, 'issued': 2006, 'created': 2006}
+    [PASS] gw-c1 (Section 3.2, comment 2 on Theorem 1; 24 words; exact)
+    [PASS] gw-c2 (Section 3.2.1, 'Null hypothesis' (the sentence begins before the page break, 'The standard unconditional approach to predictive ability', and ends 'replaced with its probability limit'); 16 words; exact)
+    [PASS] gw-c3 (Section 2.2, 'Estimation uncertainty'; 32 words; exact)
+    [PASS] gw-c4 (Section 1 (introduction); 11 words; exact)
+    [PASS] gw-c5 (Section 2.2, 'Estimation uncertainty'; 21 words; exact)
+    [PASS] gw-c6 (Section 1 (introduction); 14 words; exact)
+    [PASS] gw-c7 (Section 3.2, comment 4 on Theorem 1; 32 words; exact)
+    [PASS] gw-c8 (Section 2.3; 21 words; exact)
+    [PASS] gw-c9 (Section 2, 'Unconditional and conditional approaches to predictive ability testing' (before Section 2.1); 23 words; exact)
+[PASS] hln2011: raw b5dd0093353aff69d4877804410da68d59869703749403b02ab636b93491be98 text 3bebc7034dfa191203c33b6b671f486e2de4803e6608da1610bdb448c0798327
+    [PASS] title page shows 'The Model Confidence Set'
+    [PASS] doi 10.3982/ECTA5771 (fetched version): 'The Model Confidence Set' /  / {'published-online': 2011, 'published': 2011, 'issued': 2011, 'created': 2011}
+    [PASS] mcs-c1 (Abstract; 24 words; exact)
+    [PASS] mcs-c2 (Abstract; 29 words; exact)
+    [PASS] mcs-c3 (Section 2, comment on Assumption 1; 18 words; exact)
+    [PASS] mcs-c4 (Section 1.2; 19 words; exact)
+[PASS] kv2005: raw 3c73702215d03a4cd9a14d4b8d7743021a9928e369bf9af41293dbfb5b5a4356 text 71b3aaa38e51ca8e32fcaa495003f61083b7d6a1ab176d977eff1a6942cc3d60
+    [PASS] title page shows 'A New Asymptotic Theory for Heteroskedasticity-Autocorrelation Robust Tests'
+    [PASS] doi 10.1017/S0266466605050565 (published version (metadata only)): 'A NEW ASYMPTOTIC THEORY FOR HETEROSKEDASTICITY-AUTOCORRELATION ROBUST TESTS' / Kiefer / {'published-print': 2005, 'published-online': 2005, 'published': 2005, 'issued': 2005, 'created': 2005}
+    [PASS] kv-c1 (Abstract; 25 words; exact)
+    [PASS] kv-c2 (Abstract; 14 words; exact)
+    [PASS] kv-c3 (Section 3.3, 'Asymptotic Critical Values'; 17 words; exact)
+    [PASS] kv-c4 (Table I (Bartlett kernel), rows b 0.02 to 0.1; 40 words; exact)
+    [PASS] kv-c5 (Table I (Bartlett kernel), rows b 0.12 to 0.2; 25 words; exact)
+    [PASS] kv-c6 (Table I (Bartlett kernel), rows b 0.22 and 0.24; 10 words; exact)
+    [PASS] kv-c7 (Section 3.3, 'Asymptotic Critical Values' (the omitted symbols are 'b = M/T be used'); 17 words; exact)
+    [PASS] kv-c8 (Table I (Bartlett kernel), rows b 0.48 to 0.52; 15 words; exact)
+    [PASS] kv-c9 (Table I (Bartlett kernel), rows b 0.98 and 1.0, and the table's note; 20 words; exact)
+[NOT FETCHED] west1996: not fetched: the EconWPA copy listed for it (9410002) served a different paper (West and Wilcox, on instrumental-variables estimators), set aside under raw/_discarded/; no other open copy was found; its content enters only as later sources state it
+    [PASS] doi 10.2307/2171956 (published version (metadata only)): 'Asymptotic Inference about Predictive Ability' / West / {'published-print': 1996, 'published': 1996, 'issued': 1996, 'created': 2006}
+[PASS] nw1987: raw c93e71c778d5a84065aedd40c94ead23e4a2e68ee0b05938bb361fc7e97a8017 text ff4a44fad76032027bb08b5de635c1a2dc378b14f0c215156261eadfce9a3360
+    [PASS] title page shows 'A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix'
+    [PASS] doi 10.3386/t0055 (fetched version): 'A Simple, Positive Semi-Definite, Heteroskedasticity and AutocorrelationConsistent Covariance Matrix' / Newey / {'published-online': 1986, 'published': 1986, 'issued': 1986, 'created': 2016}
+    [PASS] doi 10.2307/1913610 (published version (metadata only)): 'A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix' / Newey / {'published-print': 1987, 'published': 1987, 'issued': 1987, 'created': 2006}
+    [PASS] nw87-c1 (Abstract (OCR of the NBER scan); 8 words; exact)
+[PASS] nw1994: raw 79487ed04cb2dc0ee7008aeaa4d966d31cef16eb9b85cb3957c2ea6bf0cb692e text a8db5ed4108d161619fb96917ca34f3cfabad5dbfd5cde8a4eb69d3674ff8324
+    [PASS] title page shows 'Automatic Lag Selection in Covariance Matrix Estimation'
+    [PASS] doi 10.3386/t0144 (fetched version (its title page lists Kenneth D. West first and is dated September 1993; Crossref's record for NBER's DOI gives 1995, the year basis checked here)): 'Automatic Lag Selection in Covariance Matrix Estimation' / West / {'published-online': 1995, 'published': 1995, 'issued': 1995, 'created': 2016}
+    [PASS] doi 10.2307/2297912 (published version (metadata only)): 'Automatic Lag Selection in Covariance Matrix Estimation' / Newey / {'published-print': 1994, 'published': 1994, 'issued': 1994, 'created': 2006}
+    [PASS] nw94-c1 (Section II, the recommended procedure, equation (2-2) (OCR; read n = [4(T/100)^(2/9)]); 3 words; exact)
+    [PASS] nw94-c2 (Section II (OCR); 13 words; exact)
+    [PASS] nw94-c3 (Section II (OCR; read m = [parameter x T^(1/3)]); 13 words; nospace (OCR))
+    [PASS] nw94-c4 (Section II (OCR); 21 words; exact)
+[NOT FETCHED] andrews1991: not fetched: the Cowles Foundation's copy of Discussion Paper 877R now redirects to a site search, and Yale EliScholar's PDF answered HTTP 403 (2026-12-04); cited for no claim
+    [PASS] doi 10.2307/2938229 (published version (metadata only)): 'Heteroskedasticity and Autocorrelation Consistent Covariance Matrix Estimation' / Andrews / {'published-print': 1991, 'published': 1991, 'issued': 1991, 'created': 2006}
+[PASS] cm2001: raw d5e737530ea2f4cd4b2fecae4b2d0a73642eeb6d1ed0c72a4a60f85e346ae58b text 34a5b5168acf7580aff8cbc17607464b246fac91053341a4f5b116ac60c8b8d2
+    [PASS] title page shows 'Tests of equal forecast accuracy and encompassing for nested models'
+    [PASS] doi 10.1016/S0304-4076(01)00071-9 (published version (metadata only)): 'Tests of equal forecast accuracy and encompassing for nested models' / Clark / {'published-print': 2001, 'published': 2001, 'issued': 2001, 'created': 2002}
+    [PASS] cm-c1 (Section 1 (introduction), the second of its four Monte Carlo results; 17 words; exact)
+    [PASS] cm-c2 (Section 2, 'General Environment', after Assumption 4; 14 words; exact)
+    [PASS] cm-c3 (Section 3, 'Tests' (before Section 3.1); 29 words; exact)
+    [PASS] cm-c4 (Section 4.2, 'Size Results'; 38 words; exact)
+[PASS] cw2007: raw 69d6c6c90399b12ebc33bf683b564506745f95943a57cefac9ebddf4ffa90362 text 4c2ddcc5eb121217c1dc5294658fad1458649126eeffa5dfb15847fe96ea3535
+    [PASS] title page shows 'Approximately Normal Tests for Equal Predictive Accuracy in Nested Models'
+    [PASS] doi 10.3386/t0326 (fetched version (its title page lists Todd E. Clark first; Crossref's and NBER's records list Kenneth D. West first, the basis checked here)): 'Approximately Normal Tests for Equal Predictive Accuracy in Nested Models' / West / {'published-online': 2006, 'published': 2006, 'issued': 2006, 'created': 2016}
+    [PASS] doi 10.1016/j.jeconom.2006.05.023 (published version (metadata only)): 'Approximately normal tests for equal predictive accuracy in nested models' / Clark / {'published-print': 2007, 'published': 2007, 'issued': 2007, 'created': 2006}
+    [PASS] cw-c1 (Abstract; 26 words; exact)
+    [PASS] cw-c2 (Abstract; 35 words; exact)
+    [PASS] cw-c3 (Section 1 (introduction); 17 words; exact)
+    [PASS] cw-c4 (Section 1 (introduction); 16 words; exact)
+    [PASS] cw-c5 (Section 1 (introduction); 19 words; exact)
+    [PASS] cw-c6 (Section 4, after equation (4.4); 21 words; exact)
+    [PASS] cw-c7 (Section 1 (introduction); 24 words; exact)
+[PASS] patton2011_l2: raw d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444 text 54e3416f927a1670d2c44c7ea87f6294c97c159a594ded91972ab17bfa1afbaa
+    [PASS] title page shows 'Volatility forecast comparison using imperfect volatility proxies'
+    L1 patton2011 raw sha256 d5c29cd74be1f811f4ca8870638610b39d40130476956aeb34fefe53c4228444: IDENTICAL bytes
+    [PASS] doi 10.1016/j.jeconom.2010.03.034 (published version (metadata only)): 'Volatility forecast comparison using imperfect volatility proxies' / Patton / {'published-print': 2011, 'published': 2011, 'issued': 2011, 'created': 2010}
+    [PASS] pat-c9 (Section 2, its opening (before Section 2.1); 47 words; exact)
+    [PASS] pat-c10 (Section 2, its opening (before Section 2.1); 15 words; exact)
+    [PASS] pat-c11 (Section 3, after Proposition 4; 27 words; exact)
+    [PASS] pat-c12 (Proposition 4 (ii); 10 words; exact)
+    [PASS] pat-c13 (Section 2, its opening (before Section 2.1); 39 words; exact)
+[PASS] L1 patton2011:patton-c1 cited by key (L1's own verification governs it)
+[PASS] L1 patton2011:patton-c2 cited by key (L1's own verification governs it)
+[PASS] L1 patton2011:patton-c3 cited by key (L1's own verification governs it)
+[PASS] L1 patton2011:patton-c5 cited by key (L1's own verification governs it)
+[PASS] L1 kmz2024:kmz-c2 cited by key (L1's own verification governs it)
+[PASS] L1 kmz2024:kmz-c3 cited by key (L1's own verification governs it)
+[PASS] L1 nagel2025:nagel-c1 cited by key (L1's own verification governs it)
+[PASS] L1 nagel2025:nagel-c2 cited by key (L1's own verification governs it)
+[PASS] L1 nagel2025:nagel-c3 cited by key (L1's own verification governs it)
+
+failures: 0
+sources_catalog.json sha256 f28639643a48e2433d8ef54d1135fd0bd2b803b248c0209397154322712c2621
