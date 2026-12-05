@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.120
 **Status:** Active
-**Last Updated:** 2026-12-04
+**Last Updated:** 2026-12-05
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -4751,7 +4751,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
   - Refuses failed / unmeasured / broken work invariant / `validation_warnings`. `--accept-warnings` is recorded.
   - juniper-ml#1613 also refuses mixed workloads and stores `workload_fingerprint`. Never called from `run_suite.py` / `run_experiment.py`.
   - Tests: `tests/test_make_baseline.py`. Operator surface: [Perf-lane metrics and baselines](#perf-lane-metrics-and-baselines).
-- `util/experiments/list_runs.py` -- Safety-gated lister / pruner for experiment `RUN_DIR`s (Wave 7.2, plan §13.3). Directory-truth: scans convention-named children of `--run-root`; does **not** read `run_suite`'s `index.jsonl` and does **not** honor `JUNIPER_EXP_RUN_ROOT` (pass `--run-root`). States `down` / `up?` / `stale`; `--prune` deletes only `down`/`stale` and only with `--yes` (never under `--dry-run`; never `up?`). Distinct from `--down`, which keeps `artifacts/`. Tests: `tests/test_list_runs.py`. Operator surface: [Run lister / pruner](#run-lister--pruner-list_runspy).
+- `util/experiments/list_runs.py` -- Safety-gated lister / pruner for experiment `RUN_DIR`s (Wave 7.2, plan §13.3). Directory-truth: scans convention-named children of `--run-root`; does **not** read `run_suite`'s `index.jsonl` and does **not** honor `JUNIPER_EXP_RUN_ROOT` (pass `--run-root`). States `down` / `up?` / `stale`; `--prune` deletes only `down`/`stale` and only with `--yes` (never under `--dry-run`; never `up?`). A symlinked run id is listed; when its state is `down` or `stale`, `--prune --yes` raises from `shutil.rmtree` on that link and leaves the directory it names. Distinct from `--down`, which keeps `artifacts/`. Tests: `tests/test_list_runs.py`. Operator surface: [Run lister / pruner](#run-lister--pruner-list_runspy).
 - `util/snapshot_index.py` -- Read-only archive index + query (design §6.2). `--scan` is append-only over `root/*.h5`; `--verify` opts into cascor's own verifier; `dataset_id` is a query-time join on `JUNIPER_EXP_RUN_ROOT`. No `--prune`. Tests: `tests/test_snapshot_index.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
 - `util/snapshot_classify.py` -- Staged two-axis classifier over the index (handoff §2.4). `--stage load` uses cascor's loader; `--stage train` is unimplemented and refuses without a scratch `JUNIPER_CASCOR_SNAPSHOTS_DIR`; `--write` refuses `--sample`. Tests: `tests/test_snapshot_classify.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
 - `util/snapshot_backfill.py` -- Consolidates index + classification + attribution into one labeled record (handoff §3.4). Population claims stay in their own bucket; run identity is never invented. Tests: `tests/test_snapshot_backfill.py`. Operator surface: [Snapshot Sidecar Chain](#snapshot-sidecar-chain).
@@ -6035,7 +6035,7 @@ There is **no `--force`**. Overwriting a tag in place is the one operation reten
 | Target directory already exists | Supersede by name |
 ### Run lister / pruner (`list_runs.py`)
 
-`util/experiments/list_runs.py` is the Wave 7.2 safety-gated lister for experiment `RUN_DIR`s (CLI experimentation plan §13.3). It is **directory-truth**: it scans convention-named children of `--run-root` and never reads `run_suite.py`'s append-only `index.jsonl` (Wave 7.1 does write that file). `--down` stops services and keeps `artifacts/`; `--prune --yes` deletes the whole directory.
+`util/experiments/list_runs.py` is the Wave 7.2 safety-gated lister for experiment `RUN_DIR`s (CLI experimentation plan §13.3). It is **directory-truth**: it scans convention-named children of `--run-root` and never reads `run_suite.py`'s append-only `index.jsonl` (Wave 7.1 does write that file). `--down` stops services and keeps `artifacts/`; `--prune --yes` deletes a real run directory. A symlinked run id whose state is `down` or `stale` makes that call raise; the paragraph after the prune rules says what survives.
 
 ```bash
 python util/experiments/list_runs.py
@@ -6047,7 +6047,7 @@ python util/experiments/list_runs.py --prune --older-than 7 --yes   # destructiv
 
 `--run-root` defaults to `~/.local/state/juniper-experiments`. Unlike the launcher and `run_suite.py`, this tool **does not** read `JUNIPER_EXP_RUN_ROOT` — pass `--run-root "$JUNIPER_EXP_RUN_ROOT"` when you overrode the default.
 
-A directory is a run only when its name matches `<UTC yyyymmddThhmmssZ>-<4 hex>` (the launcher's `RUN_ID`). Everything else — `suites/`, `index.jsonl`, soak probe dirs, ad-hoc folders — is ignored.
+A child is a run only when its name matches `<UTC yyyymmddThhmmssZ>-<4 hex>` (the launcher's `RUN_ID`) and `Path.is_dir` is true, which includes a symlink to a directory. Everything else — `suites/`, `index.jsonl`, soak probe dirs, ad-hoc folders, a dangling symlink, a symlink to a file — is ignored.
 
 | State | Meaning |
 |-------|---------|
@@ -6058,6 +6058,8 @@ A directory is a run only when its name matches `<UTC yyyymmddThhmmssZ>-<4 hex>`
 `--state up` matches the tentative `up?` label. A malformed pidfile or missing `.cmdline` is skipped; if none qualify, the run is `stale`. A dead pid with a recorded cmdline is `stale` (pinned).
 
 `--prune` removes only `down` / `stale` rows that also match `--older-than` (when given). `up?` always prints `SKIP (live recorded pid)` and is never removed, even with `--yes`. `--prune` without `--yes`, or any `--dry-run`, prints `WOULD PRUNE` and deletes nothing. `main()` returns `0` on every successful invocation; argparse misuse is exit `2`.
+
+A convention-named symlink to a directory is still a row. `scan` uses `Path.is_dir`, which follows the link, and stores that symlink as `path`. Classification reads `teardown.json` and pidfiles through the link. When the row's state is `down` or `stale`, `--prune` without `--yes` and any `--dry-run` print `WOULD PRUNE` and delete nothing. `--prune --yes` passes that same `path` to `shutil.rmtree`. On Python 3.12 that call raises `OSError: Cannot call rmtree on a symbolic link` and leaves the symlink and the directory it names in place, including a directory outside `--run-root`. The exception is not caught, so this invocation does not return `0`. Removal walks run ids in sorted order, so a real `down` or `stale` directory earlier in that order is already gone, a later candidate is not reached, the `SKIP` lines after the removal loop are not printed, and `--json` is not printed. A row in any other state is never passed to `rmtree`. A dangling symlink, and a symlink to a file, fail `Path.is_dir`, so `scan` ignores them. Resolving `path` before `rmtree` deletes the named directory. `tests/test_list_runs.py` and `tests/test_list_runs_classify_guards.py` plant only real directories, so they stay green after that resolve. The launcher refuses to operate on this name: `--down` and `--status` exit 2 with `ERROR: '<id>' is a symlink in the run root, not a run dir; give the run id it points to`, and `--all-mine` logs `Skipping <id>: a symlink, not a run dir` and leaves the entry.
 
 `--json` emits `{run_root, runs, pruned}`. Each row carries `run_id`, `created_utc`, `state`, `experiment` / `ports` from `ports.json` (`data` / `cascor` / `recurrence` only), `cells` (relative paths with `manifest.json` one or two levels down), `has_root_manifest`, and `path`. `--older-than` drops rows whose `created_utc` is missing.
 
@@ -6219,7 +6221,8 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 | Missing correlation / empty plot | Correlation is only in the driver's `metrics_series.csv` (not `/v1/metrics/history`). A `/metrics` 404 degrades sampling (G-3), not the run. |
 | `--down` deleted results | `--down` must keep `artifacts/`. If results are gone, you either pointed at the wrong `RUN_ROOT` or ran `list_runs.py --prune --yes` (that path deletes the whole `RUN_DIR`). |
 | `list_runs.py` shows `No experiment runs` but the stack wrote a RUN_DIR | Default `--run-root` ignores `JUNIPER_EXP_RUN_ROOT`. Pass `--run-root` to the overridden root. Non-convention names (soak probes, `suites/`) are invisible by design. |
-| `WOULD PRUNE (missing --yes)` / `--dry-run` | Expected — nothing was removed. Destructive prune needs `--prune --yes` without `--dry-run`. |
+| `WOULD PRUNE (missing --yes)` / `--dry-run` | Expected — nothing was removed. Destructive prune needs `--prune --yes` without `--dry-run`. A symlink in that preview still raises once `--yes` reaches it. |
+| `--prune --yes` raises `Cannot call rmtree on a symbolic link` | A convention-named child of `--run-root` is a symlink whose state is `down` or `stale`. The directory it names is still there. Candidate directories earlier in run-id order are already removed; later candidates were not reached, and `--json` was not printed. Remove the symlink entry and leave the directory it names. Do not resolve `path` before deleting. `util/experiment_stack.bash` exits 2 for this name on `--down` / `--status`, and `--all-mine` skips it. |
 | `SKIP (live recorded pid)` after `--prune --yes` | The run classified `up?` (F-6 pid+cmdline still match). `--down` it first; do not delete a live listener by hand from this tool. |
 | `--up` exited `0` but a listener remains / the next `--up` starves | OR-list false-green class — confirm the `\|\| return 1` pins (`rg -n 'wait_for_health.*\|\| return 1' util/experiment_stack.bash`). Run `--down <RUN_ID>`, then clear any stale `$JUNIPER_EXP_LOCK_ROOT/<port>.lock`. |
 | `grafana bridge failed — tearing the run back down` | Expected when `--grafana-bridge` cannot preflight `socat` / `docker`, relay, or write the target file after the services are healthy — the run is already torn down. Install the tools or omit the flag. |
@@ -10066,6 +10069,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.120 | 2026-12-05 | Run lister / pruner: a convention-named symlink to a directory is listed (`Path.is_dir` follows it; `path` is the link). `--prune --yes` raises `OSError: Cannot call rmtree on a symbolic link` on Python 3.12 and leaves that directory, including one outside `--run-root`. Earlier `down`/`stale` directories in run-id order are already removed; later candidates, the following `SKIP` lines, and `--json` are not reached. `--dry-run` and a missing `--yes` only print `WOULD PRUNE`. Resolving `path` before `rmtree` deletes the named directory, and `tests/test_list_runs.py` plus `tests/test_list_runs_classify_guards.py` plant only real directories. The launcher exits 2 for this name on `--down` / `--status`, and `--all-mine` skips it. Skipped 0.6.98–0.6.119 (in-flight docs PRs). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
@@ -10648,6 +10652,6 @@ Source: `workers/security.py` `AnomalyDetector.check_result` and `workers/coordi
 
 ---
 
-**Last Updated:** 2026-12-04
-**Version:** 0.6.97
+**Last Updated:** 2026-12-05
+**Version:** 0.6.120
 **Maintainer:** Paul Calnon
