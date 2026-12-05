@@ -1457,6 +1457,10 @@ jobs:
           # same port on another host, is set aside; the model probe is `python -c` from / with no -s. No live
           # services.
           python3 -m unittest -v tests/test_recurrence_launch_record_edges.py
+          # tests/test_recurrence_data_timeout_fraction.py: the data-timeout bounds the 300.5 / 0 / 1e3 cases do not
+          # pin. 0.5 and 0.50 are announced and recorded as JSON numbers. 300.5.1, 0.5.0 and 00.5 are refused before
+          # serve is announced. Extracted recurrence_up on a dry run; no live services.
+          python3 -m unittest -v tests/test_recurrence_data_timeout_fraction.py
           # tests/test_save_model_recorded_cli_contract.py: the W1.9 recorded save_model re-run (the path a real
           # --up takes, not the PATH fallback). Pins that the probe and the train process both see the run's
           # JUNIPER_DATA_URL and an empty LD_LIBRARY_PATH, that numeric zero hyperparameters are forwarded and None
