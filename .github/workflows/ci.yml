@@ -1738,6 +1738,11 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_repair_stops.py: repair --apply must not level main when the backup
+          # branch cannot be created; an only-behind main checked out nowhere is update-ref, not a
+          # fast-forward of the current branch; a fast-forward that would overwrite a local edit
+          # refuses and moves nothing. Same throwaway repos as test_local_main_sync.py. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_repair_stops.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
