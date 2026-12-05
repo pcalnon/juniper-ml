@@ -1738,6 +1738,12 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_rename_and_binary.py: a rename in landing_effects is a delete plus an
+          # add, and the next file keeps its own line counts (--no-renames; a rename record is three
+          # fields). A binary overwrite keeps git's '-' numstat, so status still names the upstream
+          # file a repair would replace. The text-only cases in test_local_main_sync.py stay green if
+          # either of those is dropped. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_rename_and_binary.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
