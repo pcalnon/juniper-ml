@@ -1,216 +1,240 @@
 {
+  "determinability": "determinability.json (counts only)",
   "e5_evidence_by_h": {
     "1": {
       "any_lower_bound_above_zero": false,
-      "eligible": [],
-      "independent_groups": 0,
-      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+      "eligible": [
+        "mandal-r2hm-pooled-d"
+      ],
+      "independent_groups": 1,
+      "note": "fewer than two independent author groups on this catalog (PR-5.4's two-group precondition unmet: a count, not a verdict)"
     },
     "10": {
       "any_lower_bound_above_zero": false,
       "eligible": [],
       "independent_groups": 0,
-      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+      "note": "no eligible source on this catalog (a count)"
     },
     "2": {
       "any_lower_bound_above_zero": false,
-      "eligible": [],
-      "independent_groups": 0,
-      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+      "eligible": [
+        "mandal-r2hm-pooled-d"
+      ],
+      "independent_groups": 1,
+      "note": "fewer than two independent author groups on this catalog (PR-5.4's two-group precondition unmet: a count, not a verdict)"
     },
     "21": {
       "any_lower_bound_above_zero": false,
-      "eligible": [],
-      "independent_groups": 0,
-      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+      "eligible": [
+        "mw-r2-rx-1m"
+      ],
+      "independent_groups": 1,
+      "note": "fewer than two independent author groups on this catalog (PR-5.4's two-group precondition unmet: a count, not a verdict)"
     },
     "3": {
       "any_lower_bound_above_zero": false,
       "eligible": [],
       "independent_groups": 0,
-      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+      "note": "no eligible source on this catalog (a count)"
     },
     "42": {
       "any_lower_bound_above_zero": false,
-      "eligible": [],
-      "independent_groups": 0,
-      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+      "eligible": [
+        "mw-r2-rx-1m"
+      ],
+      "independent_groups": 1,
+      "note": "fewer than two independent author groups on this catalog (PR-5.4's two-group precondition unmet: a count, not a verdict)"
     },
     "5": {
       "any_lower_bound_above_zero": false,
       "eligible": [],
       "independent_groups": 0,
-      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+      "note": "no eligible source on this catalog (a count)"
     },
     "63": {
       "any_lower_bound_above_zero": false,
-      "eligible": [],
-      "independent_groups": 0,
-      "note": "UNDETERMINED by PR-5.4 (no eligible source)"
+      "eligible": [
+        "mw-r2-rx-3m"
+      ],
+      "independent_groups": 1,
+      "note": "fewer than two independent author groups on this catalog (PR-5.4's two-group precondition unmet: a count, not a verdict)"
     }
   },
   "eligibility_and_inclusion": {
-    "effects_catalogued": 11,
-    "effects_mapped": 1,
-    "not_screened_bearing_on_e5": [
-      "wg2008"
-    ],
+    "effects_catalogued": 38,
+    "effects_mapped": 19,
+    "not_screened_bearing_on_e5": [],
     "not_screened_rq5": [
-      "brini2026",
-      "corsi2009",
-      "hl2005",
-      "hl2005_abstract",
       "patton2011",
       "tsiakas2004"
     ],
-    "screen_pass": 3,
-    "sources_bearing_on_e5": 9,
-    "sources_catalogued": 39,
-    "sources_screened_by_rq9": 10
+    "screen_pass": 12,
+    "screen_pass_per_claim": 23,
+    "screen_reading": "screen_pass grades per source (the catalogue's screen; PR-5.2's pass rule); screen_pass_per_claim reads S1 and S5 per counted claim and S2 per specification (screen_per_claim): the part-2 result review's decision E3",
+    "sources_bearing_on_e5": 27,
+    "sources_catalogued": 89,
+    "sources_screened_by_rq9": 41
   },
   "full_text_assessment": {
-    "note": "none of the retrieved reports left out of the catalogue was excluded on merit; part 2 classifies them (the result review's L1C-8)",
-    "reports_catalogued": 39,
-    "reports_retrieved_not_catalogued": {
-      "caltech_fr_landing": "a landing page for French and Roll (1986), not the report",
-      "chan1994": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "chronos2024": "a root the plan names (RQ8), retrieved and not catalogued",
-      "gpz2025": "an RQ4 setting (daily US large-cap statistical arbitrage) whose statistic, a portfolio Sharpe ratio, does not map: to be catalogued, not mapped (L1C-8)",
-      "hippo_train2022": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "jiang2021survey": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "kilic2026": "an RQ5 study (econometric against ML forecasts of realized volatility), never catalogued (L1C-7)",
-      "llt2026": "an RQ4 setting (daily US stocks) whose statistics do not map as reported (an adjusted R2 with firm and date fixed effects; long-short Sharpe ratios): to be catalogued, not mapped (L1C-8)",
-      "lssl2021": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "mandal2026": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "ngrc2021": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "pollok2025": "an RQ5 study (firm-level daily realized variance against its benchmark), never catalogued (L1C-7)",
-      "qrc2026": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "rnc2024": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "s4d2022": "retrieved, not assessed (budget); no exclusion reason: to be classified in part 2",
-      "timesfm2024": "a root the plan names (RQ8), retrieved and not catalogued",
-      "zhang2023": "an RQ5 study (neural networks against HAR-type baselines on pooled US stocks), never catalogued (L1C-7)"
-    }
+    "excluded_by_code": {
+      "FT-TOPIC": 5
+    },
+    "note": "part 2 classified the reports part 1 retrieved and left uncatalogued (the result review's L1C-8): each is catalogued or excluded with an FT code (tmp/reeval/l1/part2/fulltext_decisions.jsonl); a report still listed as not assessed was not reached",
+    "reports_catalogued": 89,
+    "reports_excluded_with_reasons": {
+      "bartram2021review": {
+        "by": "B3",
+        "code": "FT-TOPIC",
+        "reason": "a review of machine learning for portfolio management: no out-of-sample result of its own; its overfitting discussion adds nothing the RQ9 primary sources do not carry; used for discovery only"
+      },
+      "jiang2021survey": {
+        "by": "B3",
+        "code": "FT-TOPIC",
+        "reason": "a review: no primary result of its own and no claim the synthesis needs; used for discovery only"
+      },
+      "rnc2024": {
+        "by": "B3",
+        "code": "FT-TOPIC",
+        "reason": "a fetched copy of a seed-corpus PDF that papers_disposition.md dispositions OUT (expressivity theory of recurrent cascades answers no RQ of this arc)"
+      },
+      "ssm_survey2025": {
+        "by": "B3",
+        "code": "FT-TOPIC",
+        "reason": "a review: its LMU and HiPPO statements restate primary sources already catalogued (lmu2019, hippo2020, s4_2022, dss2022, lru2023) and it names no financial application; used for discovery only"
+      },
+      "zou2022survey": {
+        "by": "B3",
+        "code": "FT-TOPIC",
+        "reason": "a review: no primary result of its own, no analysis of evaluation defects (look-ahead, survivorship, costs are not discussed) and no LMU or state-space-model study among those it covers; used for discovery only"
+      }
+    },
+    "reports_retrieved_not_assessed": {}
   },
   "identification": {
     "database_and_register_searches": {
-      "queries": 25,
-      "records": 318
+      "of_which_part2": {
+        "queries": 40,
+        "records": 1670
+      },
+      "queries": 65,
+      "records": 1988
     },
     "other_methods": {
+      "named_by_the_result_review_or_kept_unsought_in_part1": "sought by identifier in part 2 (fulltext_decisions and not_retrieved records, origins named-by-review and part1-kept)",
       "roots": [
         {
-          "raw_key": "lmu2019",
+          "report": "lmu2019",
           "root": "Voelker, Kajic and Eliasmith 2019 (the LMU paper)",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "plmu2021",
+          "report": "plmu2021",
           "root": "Chilkuri and Eliasmith 2021 (the parallel LMU)",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "wg2004",
+          "report": "wg2008",
           "root": "Welch and Goyal 2008",
           "status": "retrieved raw"
         },
         {
-          "raw_key": null,
+          "report": "gwz2024",
           "root": "Goyal, Welch and Zafirov (the update)",
-          "status": "not sought"
+          "status": "sought, not retrieved"
         },
         {
-          "raw_key": "ct2005",
+          "report": "ct2008",
           "root": "Campbell and Thompson 2008",
           "status": "retrieved raw"
         },
         {
-          "raw_key": null,
+          "report": "rsz2010",
           "root": "Rapach, Strauss and Zhou 2010",
-          "status": "not sought"
+          "status": "sought, not retrieved"
         },
         {
-          "raw_key": "gkx2018",
+          "report": "gkx2020",
           "root": "Gu, Kelly and Xiu 2020",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "kmz2022",
+          "report": "kmz2024",
           "root": "Kelly, Malamud and Zhou 2024",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "nagel2025",
+          "report": "nagel2025",
           "root": "Nagel 2025",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "mp2016",
+          "report": "mp2016",
           "root": "McLean and Pontiff 2016",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "hlz2014",
+          "report": "hlz2016",
           "root": "Harvey, Liu and Zhu 2016",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "hl2001",
+          "report": "hl2005",
           "root": "Hansen and Lunde 2005",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "corsi2009",
+          "report": "corsi2009",
           "root": "Corsi 2009",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "patton2011",
+          "report": "patton2011",
           "root": "Patton 2011",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "cw2005",
+          "report": "cw2005",
           "root": "Clark and West",
           "status": "sought, not retrieved"
         },
         {
-          "raw_key": "fr1986",
+          "report": "fr1986",
           "root": "French and Roll 1986",
           "status": "sought, not retrieved"
         },
         {
-          "raw_key": null,
+          "report": "jegadeesh1990",
           "root": "Jegadeesh 1990",
-          "status": "not sought"
+          "status": "sought, not retrieved"
         },
         {
-          "raw_key": null,
+          "report": "lehmann1990",
           "root": "Lehmann 1990",
-          "status": "not sought"
+          "status": "retrieved raw"
         },
         {
-          "raw_key": "m6_2023",
+          "report": "m6_2023",
           "root": "the M6 competition",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "zeng2023",
+          "report": "zeng2023",
           "root": "Zeng et al. 2023",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "chronos2024",
+          "report": "chronos2024",
           "root": "Chronos",
           "status": "retrieved raw"
         },
         {
-          "raw_key": "timesfm2024",
+          "report": "timesfm2024",
           "root": "TimesFM",
           "status": "retrieved raw"
         }
       ],
       "roots_named_by_the_plan": 22,
-      "roots_retrieved_raw": 16,
+      "roots_retrieved_raw": 17,
       "seed_corpus_pdfs_in_papers": 14
     }
   },
@@ -219,32 +243,218 @@
     "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
     "version": "v1.0"
   },
-  "retrieval": {
-    "reports_not_retrieved": [
-      "bbpz2014",
-      "cw2005",
-      "fr1986",
-      "hl2005",
-      "kim2013",
-      "prisma2020"
+  "q6_stream": {
+    "note": "the Q6 parameter check (part A; q6_values_check.json): catalogued and verified like every source, never E5 or PES evidence, outside the review's counts",
+    "queries": [
+      {
+        "engine": "openalex",
+        "hits_returned": 8,
+        "query": "effective bid-ask spread estimation open high low close prices",
+        "tag": "q6_spread_ohlc",
+        "utc": "2026-12-04T00:22:20Z"
+      },
+      {
+        "engine": "openalex",
+        "hits_returned": 6,
+        "query": "low-frequency measures effective spreads equity foreign exchange",
+        "tag": "q6_spread_lf",
+        "utc": "2026-12-04T00:22:22Z"
+      },
+      {
+        "engine": "openalex",
+        "hits_returned": 5,
+        "query": "bias in the effective bid-ask spread",
+        "tag": "q6_spread_bias",
+        "utc": "2026-12-04T00:22:24Z"
+      },
+      {
+        "engine": "openalex",
+        "hits_returned": 15,
+        "query": "HAR GARCH realized volatility forecast comparison QLIKE",
+        "tag": "q6_delta3_har_garch_qlike",
+        "utc": "2026-12-04T02:53:36Z"
+      },
+      {
+        "engine": "openalex",
+        "hits_returned": 15,
+        "query": "retail order execution costs price improvement effective spread US stocks",
+        "tag": "q6_c_retail_costs",
+        "utc": "2026-12-04T02:53:37Z"
+      }
     ],
-    "reports_retrieved_raw": 56,
-    "reports_sought": 62
+    "raw_keys": [
+      "abm2005",
+      "abm2005_landing",
+      "bek2011",
+      "bek2011_appendix",
+      "bek2011_landing",
+      "bpq2015wp",
+      "bpq2016",
+      "cochrane1999",
+      "cz2020feds",
+      "cz2022",
+      "davolio2002",
+      "davolio2002jfe",
+      "dd2014",
+      "dsw2025",
+      "fim2018",
+      "fim2018nber",
+      "hagstromer2019wp",
+      "hagstromer2021",
+      "huang2024feds",
+      "kourtis2016",
+      "ks1995",
+      "mm2016",
+      "nberconf228879",
+      "schwarz2025arp"
+    ],
+    "sources_catalogued": [
+      "bek2011",
+      "cz2022",
+      "davolio2002",
+      "dd2014",
+      "dkr2025",
+      "fim2012",
+      "hagstromer2021",
+      "huang2024feds",
+      "kourtis2016",
+      "mm2017"
+    ]
   },
-  "review_part": "PART 1 of line L1's review (the note's status line and its Part 9): part 2 must extend the catalogue before any E5 verdict or PES value is computed",
+  "retrieval": {
+    "of_which_no_open_route": [
+      "acm2023",
+      "basak2019",
+      "blw1990",
+      "buncic2025",
+      "cartea2025",
+      "cgs2020",
+      "daul2022",
+      "dh2012",
+      "dlrz2022",
+      "fr1986",
+      "gwz2024",
+      "han2021",
+      "jegadeesh1990",
+      "jkl1994",
+      "jm2020",
+      "kmz2025understanding",
+      "lee2025mamba",
+      "makridakis2020m4",
+      "marconi2026",
+      "nelson1991",
+      "rsz2010",
+      "tsiakas2008jbf",
+      "voelker2018",
+      "wang2023stock",
+      "zhang2023lssm"
+    ],
+    "published_versions_not_retrieved_working_paper_cataloged": [
+      "fsc2011",
+      "lehmann1990",
+      "nrtz2014"
+    ],
+    "reports_not_retrieved": [
+      "acm2023",
+      "basak2019",
+      "bbpz2014",
+      "blw1990",
+      "buncic2025",
+      "cartea2025",
+      "cgs2020",
+      "cw2005",
+      "daul2022",
+      "dh2012",
+      "dlrz2022",
+      "fr1986",
+      "gwz2024",
+      "han2021",
+      "jegadeesh1990",
+      "jkl1994",
+      "jm2020",
+      "kim2013",
+      "kmz2025understanding",
+      "lee2025mamba",
+      "makridakis2020m4",
+      "marconi2026",
+      "nelson1991",
+      "prisma2020",
+      "rsz2010",
+      "tobek2019",
+      "tsiakas2008jbf",
+      "voelker2018",
+      "wang2023stock",
+      "zhang2023lssm"
+    ],
+    "reports_retrieved_raw": 94,
+    "reports_sought": 124
+  },
+  "review_part": "PARTS 1 AND 2 of line L1's review (the note v0.3): part 1 on 2026-12-03, part 2 from 2026-12-04T00:15Z; the Q6 parameter check's searches and sources are outside these counts (q6_stream)",
   "screening": {
-    "duplicates_removed_before_screening": 30,
+    "duplicates_removed_before_screening": 341,
     "excluded_at_screening_by_reason": {
-      "E-ASSET": 21,
-      "E-HORIZON": 2,
-      "E-NOOOS": 12,
-      "E-PRIORITY": 72,
-      "E-SUPERSEDED": 1,
-      "E-TOPIC": 120,
-      "E-TYPE": 15
+      "E-ASSET": 58,
+      "E-DUP": 16,
+      "E-HORIZON": 6,
+      "E-NOOOS": 369,
+      "E-PRIORITY": 169,
+      "E-SUPERSEDED": 121,
+      "E-TOPIC": 683,
+      "E-TYPE": 93
     },
-    "kept_at_screening": 45,
+    "kept_at_screening": 132,
+    "kept_at_screening_never_sought": {
+      "count": 41,
+      "keys": [
+        "ab1998",
+        "abhyankar2012",
+        "abm2004",
+        "abm2005",
+        "bollerslev2018risk",
+        "bs2012",
+        "cenesizoglu2012",
+        "cheng2021",
+        "chordia2014",
+        "cp2009",
+        "dejong2019",
+        "dnx2024",
+        "egt2013",
+        "fflmu2021",
+        "fg2007",
+        "grigoryeva2015",
+        "hjtz2015",
+        "hl2006",
+        "hsu2016",
+        "ht2012",
+        "inubushi2017",
+        "jaeger2004",
+        "jayachandira2026",
+        "jheng2026",
+        "jlmz2019",
+        "kj2014",
+        "kronos2026",
+        "laniewski2025",
+        "liang2026blockdiag",
+        "lmuformer2024",
+        "lns2013",
+        "loudon2000",
+        "martin2017",
+        "martin2022",
+        "mehrabian2025",
+        "partington2004",
+        "ptv2014",
+        "rahimi2007",
+        "rsz2013",
+        "sarkar2026ldn",
+        "yu2025hope"
+      ],
+      "note": "not reached (budget), not excluded on merit"
+    },
     "method": "duplicates removed before counting: decisions are one record when they share identifiers, a normalised title or a kept key; a record kept by any query counts as kept, otherwise as excluded under its first decision's reason (the result review's L1F-19, L1C-13)",
+    "of_which_first_screened_in_part2": {
+      "kept": 85,
+      "records": 1360
+    },
     "records_kept_and_excluded_or_kept_under_two_keys": [
       {
         "decisions": [
@@ -308,6 +518,55 @@
         "decisions": [
           {
             "decision": "kept",
+            "key": "lmu2019",
+            "reason": null,
+            "tag": "rq1_lmu_title"
+          },
+          {
+            "decision": "kept",
+            "key": "lmu2019",
+            "reason": null,
+            "tag": "sb2_hippo2020_bwd"
+          },
+          {
+            "decision": "kept",
+            "key": "lmu2019",
+            "reason": null,
+            "tag": "sb2_s4_bwd"
+          },
+          {
+            "decision": "kept",
+            "key": "lmu2019",
+            "reason": null,
+            "tag": "sb2_wang2024lmu_bwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-DUP",
+            "tag": "sb2_plmu2021_bwd"
+          },
+          {
+            "decision": "kept",
+            "key": "lmu2019",
+            "reason": null,
+            "tag": "p2c_rq1_oa_ldn"
+          },
+          {
+            "decision": "kept",
+            "key": "lmu2019",
+            "reason": null,
+            "tag": "p2c_rq1_oa_lmu"
+          }
+        ],
+        "keys": [
+          "lmu2019"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
             "key": "cfc2022",
             "reason": null,
             "tag": "rq1_lmu_title"
@@ -323,6 +582,18 @@
             "key": null,
             "reason": "E-TOPIC",
             "tag": "sb1_lmu_fwd_all"
+          },
+          {
+            "decision": "kept",
+            "key": "cfc2022",
+            "reason": null,
+            "tag": "sb2_hippo2020_fwd"
+          },
+          {
+            "decision": "kept",
+            "key": "cfc2022",
+            "reason": null,
+            "tag": "sb2_s4_fwd_legendre"
           }
         ],
         "keys": [
@@ -342,6 +613,24 @@
             "key": null,
             "reason": "E-TOPIC",
             "tag": "sb1_lmu_fwd_all"
+          },
+          {
+            "decision": "kept",
+            "key": "hippo2020",
+            "reason": null,
+            "tag": "sb2_s4_bwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-DUP",
+            "tag": "sb2_plmu2021_bwd"
+          },
+          {
+            "decision": "kept",
+            "key": "hippo2020",
+            "reason": null,
+            "tag": "p2c_rq1_oa_lmu"
           }
         ],
         "keys": [
@@ -361,6 +650,24 @@
             "key": null,
             "reason": "E-TOPIC",
             "tag": "sb1_lmu_fwd_all"
+          },
+          {
+            "decision": "kept",
+            "key": "s4d2022",
+            "reason": null,
+            "tag": "sb2_s4_bwd"
+          },
+          {
+            "decision": "kept",
+            "key": "s4d2022",
+            "reason": null,
+            "tag": "sb2_hippo2020_fwd"
+          },
+          {
+            "decision": "kept",
+            "key": "s4d2022",
+            "reason": null,
+            "tag": "sb2_s4_fwd_legendre"
           }
         ],
         "keys": [
@@ -380,6 +687,24 @@
             "key": null,
             "reason": "E-TOPIC",
             "tag": "sb1_lmu_fwd_all"
+          },
+          {
+            "decision": "kept",
+            "key": "hippo_train2022",
+            "reason": null,
+            "tag": "sb2_s4_bwd"
+          },
+          {
+            "decision": "kept",
+            "key": "hippo_train2022",
+            "reason": null,
+            "tag": "sb2_hippo2020_fwd"
+          },
+          {
+            "decision": "kept",
+            "key": "hippo_train2022",
+            "reason": null,
+            "tag": "sb2_s4_fwd_legendre"
           }
         ],
         "keys": [
@@ -404,12 +729,825 @@
         "keys": [
           "ssm_survey2025"
         ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-TOPIC",
+            "tag": "sb1_lmu_fwd_all"
+          },
+          {
+            "decision": "kept",
+            "key": "yu2024robust",
+            "reason": null,
+            "tag": "sb2_hippo2020_fwd"
+          }
+        ],
+        "keys": [
+          "yu2024robust"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-NOOOS",
+            "tag": "sb1_fk_bwd"
+          },
+          {
+            "decision": "kept",
+            "key": "jegadeesh1990",
+            "reason": null,
+            "tag": "sb2_hlz2016_bwd"
+          }
+        ],
+        "keys": [
+          "jegadeesh1990"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "fsc2011",
+            "reason": null,
+            "tag": "sb2_wg2008_fwd"
+          },
+          {
+            "decision": "kept",
+            "key": "fsc2011",
+            "reason": null,
+            "tag": "sb2_ct2008_fwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-SUPERSEDED",
+            "tag": "p2b1_fsc_cr"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-SUPERSEDED",
+            "tag": "p2b1_fsc_cr"
+          },
+          {
+            "decision": "kept",
+            "key": "fsc2011",
+            "reason": null,
+            "tag": "p2b1_fsc_cr"
+          }
+        ],
+        "keys": [
+          "fsc2011"
+        ]
+      },
+      {
+        "decisions": [
+          {
+            "decision": "kept",
+            "key": "lns2013",
+            "reason": null,
+            "tag": "sb2_wg2008_fwd"
+          },
+          {
+            "decision": "excluded",
+            "key": null,
+            "reason": "E-DUP",
+            "tag": "sb2_ct2008_fwd"
+          }
+        ],
+        "keys": [
+          "lns2013"
+        ]
       }
     ],
-    "records_returned_by_the_screened_queries": 318,
-    "records_screened_title_level": 288
+    "records_returned_by_the_screened_queries": 1988,
+    "records_screened_title_level": 1647
+  },
+  "snowballing_rounds": {
+    "by": "fork C (L1 part 2, item C)",
+    "failed_queries_logged_unscreened": [
+      "p2c_rq1_ax_lmu",
+      "p2c_rq1_ax_lmu2",
+      "p2c_rq2_ax_hippo",
+      "p2c_rq3_ax_ssm"
+    ],
+    "priority2_searches": {
+      "full_text": {
+        "catalogued": [
+          "finmamba2026",
+          "gallicchio2024rmn",
+          "goel2025rv",
+          "huang2026pretrained",
+          "rahimikia2025",
+          "wan2026collapse"
+        ],
+        "kept_not_assessed_budget": [
+          "fflmu2021",
+          "jayachandira2026",
+          "jheng2026",
+          "kronos2026",
+          "laniewski2025",
+          "mehrabian2025"
+        ],
+        "not_retrieved": [
+          "lee2025mamba",
+          "marconi2026"
+        ]
+      },
+      "kept_new_records_owned_by_C": 14,
+      "queries": 6,
+      "records_screened": 170
+    },
+    "procedure": "Wohlin (10.1145/2601248.2601268): each round snowballs backward (OpenAlex referenced_works) and forward (OpenAlex cites:) from the previous round's included papers; roots round 1 did not reach were added to round 2, as the note Part 1.3 and the brief ask",
+    "queries_detail": [
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 30,
+        "kept": [
+          "ab1998",
+          "abdl2003",
+          "fg2007"
+        ],
+        "query": "references of W2146134639 (A Simple Approximate Long-Memory Model of Realized Volatility)",
+        "tag": "sb2_corsi2009_bwd",
+        "utc": "2026-12-04T00:22:08Z"
+      },
+      {
+        "all_citers_openalex": 3304,
+        "engine": "openalex-citations",
+        "filter": "cites:W1789808336",
+        "hits_screened": 50,
+        "kept": [
+          "gkx2020",
+          "hjtz2015",
+          "jlmz2019",
+          "mm2017",
+          "dangl2012",
+          "kp2013",
+          "fsc2011",
+          "martin2017",
+          "cp2009",
+          "bollerslev2018risk",
+          "gkx2020",
+          "egt2013",
+          "hsu2016",
+          "mw2019",
+          "martin2022",
+          "ht2012"
+        ],
+        "matching_filter": 1184,
+        "query": "works citing W1789808336 matching 'out-of-sample stock return predictability'",
+        "tag": "sb2_ct2008_fwd",
+        "unscreened_citers": 3254,
+        "utc": "2026-12-04T00:29:18Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 105,
+        "kept": [
+          "wg2008",
+          "ct2008",
+          "rsz2013",
+          "kp2013",
+          "hlz2016"
+        ],
+        "query": "references of W4205539948 (Empirical Asset Pricing via Machine Learning)",
+        "tag": "sb2_gkx2020_bwd",
+        "utc": "2026-12-04T00:22:29Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 26,
+        "kept": [
+          "kdh2017",
+          "fk2017",
+          "basak2019"
+        ],
+        "query": "references of W3017500765 (Forecasting directional movements of stock prices for intraday trading using LSTM and random forests)",
+        "tag": "sb2_gns2022_bwd",
+        "utc": "2026-12-04T00:21:40Z"
+      },
+      {
+        "all_citers_openalex": 272,
+        "engine": "openalex-citations",
+        "filter": "cites:W3017500765",
+        "hits_screened": 30,
+        "kept": [],
+        "matching_filter": 208,
+        "query": "works citing W3017500765 matching 'stock'",
+        "tag": "sb2_gns2022_fwd",
+        "unscreened_citers": 242,
+        "utc": "2026-12-04T00:29:20Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 67,
+        "kept": [
+          "jaeger2004",
+          "voelker2018",
+          "lmu2019"
+        ],
+        "query": "references of W3064840847 (HiPPO: Recurrent Memory with Optimal Polynomial Projections)",
+        "tag": "sb2_hippo2020_bwd",
+        "utc": "2026-12-04T00:21:43Z"
+      },
+      {
+        "all_citers_openalex": 1083,
+        "engine": "openalex-citations",
+        "filter": "cites:W3064840847",
+        "hits_screened": 60,
+        "kept": [
+          "s4_2022",
+          "s5_2023",
+          "lssl2021",
+          "s4d2022",
+          "dss2022",
+          "lru2023",
+          "film2022",
+          "cfc2022",
+          "hippo_train2022",
+          "plmu2021",
+          "lmuformer2024",
+          "yu2024robust",
+          "yu2025hope"
+        ],
+        "matching_filter": 143,
+        "query": "works citing W3064840847 matching 'Legendre'",
+        "tag": "sb2_hippo2020_fwd",
+        "unscreened_citers": 1023,
+        "utc": "2026-12-04T00:29:22Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 39,
+        "kept": [
+          "fr1986",
+          "ab1998",
+          "loudon2000",
+          "hl2006"
+        ],
+        "query": "references of W3122175640 (A forecast comparison of volatility models: does anything beat a GARCH(1,1)?)",
+        "tag": "sb2_hl2005_bwd",
+        "utc": "2026-12-04T00:22:06Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 406,
+        "kept": [
+          "jegadeesh1990",
+          "wg2008",
+          "bs2012",
+          "chordia2014",
+          "mp2016"
+        ],
+        "query": "references of W4211170237 (… and the Cross-Section of Expected Returns)",
+        "tag": "sb2_hlz2016_bwd",
+        "utc": "2026-12-04T00:22:04Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 51,
+        "kept": [],
+        "query": "references of W2342352817 (Deep neural networks, gradient-boosted trees, random forests: Statistical arbitrage on the S&P 500)",
+        "tag": "sb2_kdh2017_bwd",
+        "utc": "2026-12-04T00:21:38Z"
+      },
+      {
+        "all_citers_openalex": 1072,
+        "engine": "openalex-citations",
+        "filter": "cites:W2342352817",
+        "hits_screened": 30,
+        "kept": [
+          "fk2017",
+          "gns2022",
+          "buczynski2021",
+          "fjellstrom2022"
+        ],
+        "matching_filter": 341,
+        "query": "works citing W2342352817 matching 'daily stock returns'",
+        "tag": "sb2_kdh2017_fwd",
+        "unscreened_citers": 1042,
+        "utc": "2026-12-04T00:29:19Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 51,
+        "kept": [
+          "wg2008",
+          "ct2008",
+          "rahimi2007",
+          "rsz2010",
+          "cenesizoglu2012",
+          "abhyankar2012",
+          "kp2013",
+          "gkx2020",
+          "dlrz2022",
+          "martin2022",
+          "mm2022rf",
+          "hmrt2022",
+          "gwz2024"
+        ],
+        "query": "references of W4389490991 (The Virtue of Complexity in Return Prediction)",
+        "tag": "sb2_kmz2024_bwd",
+        "utc": "2026-12-04T00:22:14Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 31,
+        "kept": [
+          "grigoryeva2015",
+          "voelker2018",
+          "inubushi2017",
+          "dejong2019"
+        ],
+        "query": "references of W2970783931 (Legendre Memory Units: Continuous-Time Representation in Recurrent Neural Networks)",
+        "tag": "sb2_lmu2019_bwd",
+        "utc": "2026-12-04T00:21:49Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 59,
+        "kept": [
+          "hl2005",
+          "bollerslev2018risk",
+          "makridakis2020m4",
+          "cheng2021"
+        ],
+        "query": "references of W4404843835 (The M6 forecasting competition: Bridging the gap between forecasting and investment decisions)",
+        "tag": "sb2_m6_bwd",
+        "utc": "2026-12-04T00:22:19Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 55,
+        "kept": [
+          "wg2008",
+          "hlz2016",
+          "chordia2014"
+        ],
+        "query": "references of W2182051792 (Does Academic Research Destroy Stock Return Predictability?)",
+        "tag": "sb2_mp2016_bwd",
+        "utc": "2026-12-04T00:21:54Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 28,
+        "kept": [
+          "wg2008",
+          "gkx2020",
+          "martin2022",
+          "hmrt2022",
+          "kmz2024",
+          "dnx2024",
+          "fallahgoul2025",
+          "buncic2025",
+          "cartea2025",
+          "kmz2025understanding"
+        ],
+        "query": "references of W4413148652 (Seemingly Virtuous Complexity in Return Prediction)",
+        "tag": "sb2_nagel2025_bwd",
+        "utc": "2026-12-04T00:22:16Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 55,
+        "kept": [
+          "ab1998",
+          "abdl2003",
+          "abm2004",
+          "abm2005",
+          "hl2005",
+          "hl2006"
+        ],
+        "query": "references of W1545599178 (Volatility forecast comparison using imperfect volatility proxies)",
+        "tag": "sb2_patton2011_bwd",
+        "utc": "2026-12-04T00:22:11Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 30,
+        "kept": [
+          "partington2004",
+          "voelker2018"
+        ],
+        "query": "references of W3130765241 (Parallelizing Legendre Memory Unit Training)",
+        "tag": "sb2_plmu2021_bwd",
+        "utc": "2026-12-04T00:21:51Z"
+      },
+      {
+        "all_citers_openalex": 58,
+        "engine": "openalex-citations",
+        "filter": "cites:W3130765241",
+        "hits_screened": 54,
+        "kept": [
+          "s4_2022",
+          "s5_2023",
+          "lssl2021",
+          "lmuformer2024",
+          "lmulang2021",
+          "zhang2023lssm",
+          "coudenhove2026",
+          "sarkar2026ldn",
+          "hippolegs_num2026",
+          "liang2026blockdiag"
+        ],
+        "matching_filter": 54,
+        "query": "works citing W3130765241",
+        "tag": "sb2_plmu2021_fwd",
+        "unscreened_citers": 4,
+        "utc": "2026-12-04T00:29:16Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 39,
+        "kept": [
+          "lmu2019",
+          "hippo2020",
+          "plmu2021",
+          "s4d2022",
+          "hippo_train2022"
+        ],
+        "query": "references of W3209374680 (Efficiently Modeling Long Sequences with Structured State Spaces)",
+        "tag": "sb2_s4_bwd",
+        "utc": "2026-12-04T00:21:45Z"
+      },
+      {
+        "all_citers_openalex": 5250,
+        "engine": "openalex-citations",
+        "filter": "cites:W3209374680",
+        "hits_screened": 40,
+        "kept": [
+          "s5_2023",
+          "s4d2022",
+          "dss2022",
+          "lru2023",
+          "film2022",
+          "cfc2022",
+          "hippo_train2022"
+        ],
+        "matching_filter": 184,
+        "query": "works citing W3209374680 matching 'Legendre'",
+        "tag": "sb2_s4_fwd_legendre",
+        "unscreened_citers": 5210,
+        "utc": "2026-12-04T00:29:23Z"
+      },
+      {
+        "all_citers_openalex": 5250,
+        "engine": "openalex-citations",
+        "filter": "cites:W3209374680",
+        "hits_screened": 40,
+        "kept": [],
+        "matching_filter": 224,
+        "query": "works citing W3209374680 matching 'stock'",
+        "tag": "sb2_s4_fwd_stock",
+        "unscreened_citers": 5210,
+        "utc": "2026-12-04T00:29:23Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 27,
+        "kept": [
+          "lmu2019"
+        ],
+        "query": "references of W4402152405 (Stock Trend Prediction based on Wide & Deep Asymmetrical Bidirectional Legendre Memory Units)",
+        "tag": "sb2_wang2024lmu_bwd",
+        "utc": "2026-12-04T00:21:47Z"
+      },
+      {
+        "all_citers_openalex": 1,
+        "engine": "openalex-citations",
+        "filter": "cites:W4402152405",
+        "hits_screened": 1,
+        "kept": [],
+        "matching_filter": 1,
+        "query": "works citing W4402152405",
+        "tag": "sb2_wang2024lmu_fwd",
+        "unscreened_citers": 0,
+        "utc": "2026-12-04T00:29:24Z"
+      },
+      {
+        "all_citers_openalex": 4402,
+        "engine": "openalex-citations",
+        "filter": "cites:W2144570112",
+        "hits_screened": 50,
+        "kept": [
+          "gkx2020",
+          "ct2008",
+          "hlz2016",
+          "rsz2010",
+          "nrtz2014",
+          "kj2014",
+          "jlmz2019",
+          "dangl2012",
+          "fsc2011",
+          "martin2017",
+          "gwz2024",
+          "ptv2014",
+          "gkx2020",
+          "egt2013",
+          "mw2019",
+          "lns2013",
+          "cenesizoglu2012"
+        ],
+        "matching_filter": 1585,
+        "query": "works citing W2144570112 matching 'out-of-sample equity premium'",
+        "tag": "sb2_wg2008_fwd",
+        "unscreened_citers": 4352,
+        "utc": "2026-12-04T00:29:18Z"
+      },
+      {
+        "engine": "openalex-references",
+        "filter": "",
+        "hits_screened": 25,
+        "kept": [
+          "elsayed2021"
+        ],
+        "query": "references of W4382203079 (Are Transformers Effective for Time Series Forecasting?)",
+        "tag": "sb2_zeng2023_bwd",
+        "utc": "2026-12-04T00:22:23Z"
+      },
+      {
+        "engine": "openalex",
+        "filter": "",
+        "hits_screened": 20,
+        "kept": [
+          "sarkar2026ldn",
+          "lmu2019"
+        ],
+        "query": "Legendre delay network",
+        "tag": "p2c_rq1_oa_ldn",
+        "utc": "2026-12-04T00:33:46Z"
+      },
+      {
+        "engine": "openalex",
+        "filter": "title_and_abstract.search:legendre memory",
+        "hits_screened": 50,
+        "kept": [
+          "plmu2021",
+          "lmu2019",
+          "fflmu2021",
+          "lmuformer2024",
+          "wang2024lmu",
+          "film2022",
+          "hippo2020",
+          "zhang2023lssm",
+          "lmulang2021",
+          "gallicchio2024rmn"
+        ],
+        "query": "Legendre memory unit",
+        "tag": "p2c_rq1_oa_lmu",
+        "utc": "2026-12-04T01:00:34Z"
+      },
+      {
+        "engine": "openalex",
+        "filter": "title.search:mamba",
+        "hits_screened": 25,
+        "kept": [
+          "mehrabian2025",
+          "finmamba2026",
+          "lee2025mamba"
+        ],
+        "query": "stock",
+        "tag": "p2c_rq3_oa_mamba",
+        "utc": "2026-12-04T00:37:54Z"
+      },
+      {
+        "engine": "openalex",
+        "filter": "title.search:state space model",
+        "hits_screened": 25,
+        "kept": [],
+        "query": "stock return prediction",
+        "tag": "p2c_rq3_oa_ssm",
+        "utc": "2026-12-04T00:37:55Z"
+      },
+      {
+        "engine": "openalex",
+        "filter": "title.search:foundation model",
+        "hits_screened": 25,
+        "kept": [
+          "wan2026collapse",
+          "laniewski2025",
+          "marconi2026",
+          "kronos2026",
+          "rahimikia2025",
+          "brini2026"
+        ],
+        "query": "stock returns forecasting",
+        "tag": "p2c_rq8_oa_tsfm",
+        "utc": "2026-12-04T00:37:56Z"
+      },
+      {
+        "engine": "openalex",
+        "filter": "",
+        "hits_screened": 25,
+        "kept": [
+          "laniewski2025",
+          "jheng2026",
+          "goel2025rv",
+          "jayachandira2026",
+          "marconi2026",
+          "wan2026collapse",
+          "huang2026pretrained"
+        ],
+        "query": "zero-shot stock return forecasting Chronos TimesFM",
+        "tag": "p2c_rq8_oa_zeroshot",
+        "utc": "2026-12-04T00:37:57Z"
+      }
+    ],
+    "rounds": [
+      {
+        "added_any_eligible": true,
+        "eligible_sources_added": [
+          "kdh2017",
+          "gns2022",
+          "hippo2020",
+          "s4_2022",
+          "wang2024lmu"
+        ],
+        "round": 1,
+        "seeds": [
+          "lmu2019 (forward)",
+          "fk2018 (forward and backward)",
+          "gkx2020 (forward)"
+        ],
+        "source": "part 1 (search_log tags sb1_*)"
+      },
+      {
+        "added_any_eligible": true,
+        "eligible_sources_added": [
+          "abdl2003",
+          "buczynski2021",
+          "coudenhove2026",
+          "elsayed2021",
+          "fallahgoul2025",
+          "fjellstrom2022",
+          "hippolegs_num2026",
+          "lmulang2021",
+          "mm2022rf",
+          "mw2019",
+          "s5_2023",
+          "yu2024robust"
+        ],
+        "full_text": {
+          "catalogued": [
+            "abdl2003",
+            "buczynski2021",
+            "coudenhove2026",
+            "elsayed2021",
+            "fallahgoul2025",
+            "fjellstrom2022",
+            "hippolegs_num2026",
+            "lmulang2021",
+            "mm2022rf",
+            "mw2019",
+            "s5_2023",
+            "yu2024robust"
+          ],
+          "kept_not_assessed_budget": [
+            "abhyankar2012",
+            "abm2004",
+            "abm2005",
+            "bollerslev2018risk",
+            "bs2012",
+            "cenesizoglu2012",
+            "cheng2021",
+            "chordia2014",
+            "cp2009",
+            "dejong2019",
+            "dnx2024",
+            "egt2013",
+            "fg2007",
+            "grigoryeva2015",
+            "hjtz2015",
+            "hl2006",
+            "hsu2016",
+            "ht2012",
+            "inubushi2017",
+            "jaeger2004",
+            "jlmz2019",
+            "kj2014",
+            "liang2026blockdiag",
+            "lmuformer2024",
+            "lns2013",
+            "loudon2000",
+            "martin2017",
+            "martin2022",
+            "partington2004",
+            "ptv2014",
+            "rahimi2007",
+            "rsz2013",
+            "sarkar2026ldn",
+            "yu2025hope"
+          ],
+          "not_retrieved": [
+            "basak2019",
+            "buncic2025",
+            "cartea2025",
+            "fr1986",
+            "kmz2025understanding",
+            "makridakis2020m4",
+            "voelker2018",
+            "zhang2023lssm"
+          ]
+        },
+        "kept_distinct_keys": 86,
+        "kept_new_records_owned_by_C": 54,
+        "kept_repeats_or_owned_by_other_processes": [
+          "ab1998",
+          "cfc2022",
+          "ct2008",
+          "dangl2012",
+          "dlrz2022",
+          "dss2022",
+          "film2022",
+          "fk2017",
+          "fsc2011",
+          "gkx2020",
+          "gns2022",
+          "gwz2024",
+          "hippo2020",
+          "hippo_train2022",
+          "hl2005",
+          "hlz2016",
+          "hmrt2022",
+          "jegadeesh1990",
+          "kdh2017",
+          "kmz2024",
+          "kp2013",
+          "lmu2019",
+          "lru2023",
+          "lssl2021",
+          "mm2017",
+          "mp2016",
+          "nrtz2014",
+          "plmu2021",
+          "rsz2010",
+          "s4_2022",
+          "s4d2022",
+          "wg2008"
+        ],
+        "queries": 26,
+        "records_screened_title_level_decisions": 1479,
+        "round": 2,
+        "seeds": {
+          "roots_not_reached_backward": [
+            "lmu2019",
+            "plmu2021",
+            "mp2016",
+            "hlz2016",
+            "hl2005",
+            "corsi2009",
+            "patton2011",
+            "kmz2024",
+            "nagel2025",
+            "m6_2023",
+            "zeng2023",
+            "gkx2020"
+          ],
+          "roots_not_reached_forward": [
+            "plmu2021 (all OpenAlex citers)",
+            "wg2008 (keyword-filtered)",
+            "ct2008 (keyword-filtered)"
+          ],
+          "round_1_additions_backward_and_forward": [
+            "kdh2017",
+            "gns2022",
+            "hippo2020",
+            "s4_2022",
+            "wang2024lmu"
+          ]
+        }
+      },
+      {
+        "round": 3,
+        "status": "NOT RUN (budget): its seeds would be round 2's eligible additions above and the other part-2 processes' new entries"
+      }
+    ],
+    "stopping_rule": "NOT MET: round 2 added eligible sources and round 3 was not run (budget); PR-5.6 needs two consecutive rounds adding no eligible source",
+    "utc": "2026-12-04T01:01:56Z"
   },
   "standard": "PRISMA 2020 flow counts (the statement itself was not fetchable raw: HTTP 403; see the note)",
-  "stopping_rule": "NOT MET: snowballing was run for a bounded number of rounds under the budget (see the note's search section); the PR-5.6 rule (two rounds adding no eligible source) was not reached",
-  "utc": "2026-12-03T19:06:32Z"
+  "stopping_rule": "NOT MET: the rounds run are in snowballing_rounds; PR-5.6 asks for two consecutive rounds adding no eligible source",
+  "utc": "2026-12-05T07:41:35Z"
 }
