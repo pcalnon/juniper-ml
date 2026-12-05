@@ -17,7 +17,11 @@ the lookup ignores it, or a rebase in another worktree is invisible and ``update
 
 ``git worktree list`` also drops a worktree whose ``gitdir`` file is missing, empty, or unreadable. The
 rebase marker remains under the common git dir. Repair must still refuse, or ``update-ref`` moves main
-and ``git rebase --continue`` cannot lock it.
+and ``git rebase --continue`` cannot lock it. The same drop while that worktree's ``HEAD`` is
+``ref: refs/heads/main`` must also refuse: the checkout is still on main, and moving the ref leaves its
+index as a staged revert of upstream. The next commit records that revert. A dropped worktree whose
+``HEAD`` names another branch is still leveled with ``update-ref``. A linked worktree with a readable
+``gitdir`` that has main checked out is leveled with ``reset --keep``.
 """
 
 from __future__ import annotations
@@ -184,6 +188,88 @@ class RebaseRepairTests(GitWorld):
         self.assertEqual(self.backups(), [])
         self.assertTrue((gitdir / "rebase-merge").is_dir())
         self.assertIn("<<<<<<<", (linked / "upstream.txt").read_text())
+
+    def _diverge_onto_linked_main(self) -> tuple[str, str, Path, Path]:
+        """Local main diverged, primary on ``topic``, ``main`` checked out in a linked worktree."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        linked = self.root / "linked"
+        self.git(self.work, "worktree", "add", "-q", str(linked), "main")
+        gitdir = Path(self.git(linked, "rev-parse", "--absolute-git-dir").stdout.strip())
+        return local, upstream, linked, gitdir
+
+    def test_a_truncated_gitdir_file_does_not_hide_a_checkout_of_main(self) -> None:
+        """An empty ``gitdir`` file drops the worktree. ``HEAD`` still says main, so the ref must not move."""
+        local, upstream, linked, gitdir = self._diverge_onto_linked_main()
+        (gitdir / "gitdir").write_bytes(b"")
+        self.assertNotIn(str(linked), self.git(self.work, "worktree", "list", "--porcelain").stdout)
+        self.assertEqual((gitdir / "HEAD").read_text().strip(), "ref: refs/heads/main")
+        dry = self.tool("repair", "--no-fetch")
+        self.assert_tool(dry, 1)
+        self.assertIn("has main checked out", dry.stdout)
+        self.assertIn("Nothing was changed", dry.stdout)
+        self.assertNotIn("update-ref", dry.stdout)
+        applied = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(applied, 1)
+        self.assertEqual(self.sha(self.work, "main"), local, "main's ref must stay; the checkout still has it")
+        self.assertNotEqual(self.sha(self.work, "main"), upstream)
+        self.assertEqual(self.backups(), [])
+        self.assertEqual(self.git(linked, "status", "--porcelain=v1").stdout, "")
+
+    def test_an_unreadable_gitdir_file_does_not_hide_a_checkout_of_main(self) -> None:
+        """Mode 000 on ``gitdir`` also drops the worktree. Prune would delete the live admin dir."""
+        local, _upstream, linked, gitdir = self._diverge_onto_linked_main()
+        record = gitdir / "gitdir"
+        record.chmod(0)
+        try:
+            self.assertNotIn(str(linked), self.git(self.work, "worktree", "list", "--porcelain").stdout)
+            applied = self.tool("repair", "--apply", "--no-fetch")
+            self.assert_tool(applied, 1)
+            self.assertIn("has main checked out", applied.stdout)
+            self.assertNotIn("update-ref", applied.stdout)
+            self.assertEqual(self.sha(self.work, "main"), local)
+            self.assertEqual(self.backups(), [])
+            self.assertEqual(self.git(linked, "status", "--porcelain=v1").stdout, "")
+        finally:
+            record.chmod(0o644)
+
+    def test_an_unlisted_worktree_on_another_branch_still_moves_main(self) -> None:
+        """A dropped worktree whose ``HEAD`` is not main does not hold the ref."""
+        local = self.local_commit("local.txt", "local\n", "local only")
+        upstream = self.land("upstream.txt", "upstream\n", "upstream only")
+        self.git(self.work, "fetch", "-q", "origin")
+        self.git(self.work, "switch", "-q", "-c", "topic")
+        self.git(self.work, "branch", "side")
+        side = self.root / "side"
+        self.git(self.work, "worktree", "add", "-q", str(side), "side")
+        side_gitdir = Path(self.git(side, "rev-parse", "--absolute-git-dir").stdout.strip())
+        (side_gitdir / "gitdir").write_bytes(b"")
+        self.assertNotIn(str(side), self.git(self.work, "worktree", "list", "--porcelain").stdout)
+        self.assertEqual((side_gitdir / "HEAD").read_text().strip(), "ref: refs/heads/side")
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn("update-ref", proc.stdout)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertNotEqual(self.sha(self.work, "main"), local)
+        self.assertEqual(self.sha(self.work, "HEAD"), self.sha(self.work, "topic"))
+        self.assertTrue(self.backups())
+
+    def test_a_linked_worktree_with_a_readable_gitdir_still_resets_main(self) -> None:
+        """The registry check must not refuse a listed checkout of main. ``reset --keep`` runs there."""
+        _local, upstream, linked, gitdir = self._diverge_onto_linked_main()
+        self.assertIn(str(linked), self.git(self.work, "worktree", "list", "--porcelain").stdout)
+        self.assertTrue((gitdir / "gitdir").read_bytes().strip())
+        proc = self.tool("repair", "--apply", "--no-fetch")
+        self.assert_tool(proc, 0)
+        self.assertIn(f"git -C {linked} reset --keep origin/main", proc.stdout)
+        self.assertNotIn("has main checked out, but its gitdir", proc.stdout)
+        self.assertEqual(self.sha(linked, "HEAD"), upstream)
+        self.assertEqual(self.sha(self.work, "main"), upstream)
+        self.assertTrue(self.backups())
+        self.assertTrue((linked / "upstream.txt").is_file())
+        self.assertFalse((linked / "local.txt").exists())
 
     def test_an_inherited_git_dir_does_not_hide_a_linked_rebase_of_main(self) -> None:
         """``GIT_DIR`` pointing at the primary git dir used to make the linked rebase invisible."""
