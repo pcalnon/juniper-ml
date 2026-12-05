@@ -128,6 +128,14 @@ All three pieces are in juniper-ml; `tests/test_local_main_sync.py` (49 tests) r
   if you moved it, run `git worktree repair` in the moved directory (or move it back), then re-run; do not prune
   a moved worktree, because `git worktree prune` deletes its admin directory and it stops being a repository; if
   you deleted it, `git worktree prune` drops the registration, then re-run. It ends `Nothing was changed.`
+  A directory at that path that is not a worktree of this repository is a second refusal. It has no `.git`
+  entry, or it is a different clone (its git common dir is not this one). Once the path exists, porcelain
+  drops the `prunable` line and still says `branch refs/heads/main`. `reset --keep` in the other clone moves
+  that clone's current branch to `origin/main` and the commits it drops are not on the backup. An empty
+  directory makes `reset` walk up into the enclosing checkout and move whatever branch is checked out there.
+  A dry run and `repair --apply` both exit 1. The line starts `REFUSED: <path> is registered with main checked
+  out, but that directory is not a worktree of this repository.` `git worktree repair` in the moved worktree,
+  then re-run, levels that worktree and leaves the other clone alone.
   `status` does not print that line. A DIVERGED main exits 1. A BEHIND main exits 0 and suggests a fast-forward
   or `repair --apply`, which then refuses. `mv` leaves a live checkout. `git worktree move` does not hit the
   refusal: it updates the registration. `git worktree repair` with no arguments, run in the moved directory,
