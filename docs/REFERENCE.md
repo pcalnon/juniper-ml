@@ -2,9 +2,9 @@
 
 ## juniper-ml Technical Reference
 
-**Version:** 0.6.97
+**Version:** 0.6.115
 **Status:** Active
-**Last Updated:** 2026-12-04
+**Last Updated:** 2026-12-05
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -4652,7 +4652,7 @@ Relocated verbatim from `AGENTS.md` (P3 of the shared-session-memory plan) so it
     path at or under it: data `JUNIPER_DATA_STORAGE_PATH`, cascor `JUNIPER_CASCOR_SNAPSHOTS_DIR` / `JUNIPER_CASCOR_LOG_DIR` (cascor runs from `CASCOR_SRC_DIR`), recurrence
     `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`. No other variable counts (bash exports `OLDPWD` after a `cd`), and a value counts only when it is absolute with no `.` or `..` segment. Paths compare as
     spelled and physically, and `--down` / `--status` refuse a run id that is not a plain name (a trailing `/` is dropped) or is a symlink in the run root; `--all-mine` skips symlinked entries. A relay is
-    also checked against the start time `relay_up` recorded in `relays/<svc>.start`: a pid that started later was reused (by an operator's shell in the run dir, say), and is left alone. The cmdline cannot decide ownership: two runs on one port record byte-identical cmdlines, and on 2026-12-02
+    also checked against the start time `relay_up` recorded in `relays/<svc>.start`: a pid that started later was reused (by an operator's shell in the run dir, say), and is left alone. The reading is field 22 of `/proc/<pid>/stat`, counted after the command name's last `)` ([The relay start time](#the-relay-start-time)). The cmdline cannot decide ownership: two runs on one port record byte-identical cmdlines, and on 2026-12-02
     `20261202T013550Z-6ce6`'s pidfile named `...-bbce`'s server. A foreign process is logged (`is NOT this run's`) and left alive, and a port that answers health with no
     listener of ours fails the leg. When the process a pidfile names outlives teardown (its kill was refused, or it survived SIGKILL), teardown keeps the pidfile, lists the
     service or relay under `not_stopped` in `teardown.json` and exits 1, so `run_suite` records `teardown_ok: false`. The exception is a service pid that now runs another
@@ -5782,6 +5782,33 @@ If the pidfile path refuses (wrong uid, or cmdline no longer matches — the pid
 
 Both paths, `bridge_down`'s relays, and `record_listener_pid` accept a process only when `pid_is_this_runs` proves it belongs to the run: a cwd that is `$RUN_DIR`, or a run-scoped launch variable (`JUNIPER_DATA_STORAGE_PATH`, `JUNIPER_CASCOR_SNAPSHOTS_DIR`, `JUNIPER_CASCOR_LOG_DIR`, `JUNIPER_RECURRENCE_SNAPSHOTS_DIR`) naming a path at or under it (see the run-ownership rule in the Experiment Stack summary above). Two runs handed one port record byte-identical cmdlines, so when one run's pidfile named its neighbor's server (main recorded the first listener `ss` named), a cmdline match could not tell the two apart (juniper-ml#2752). A foreign process is logged as `is NOT this run's` and left alive. A pidfile whose process outlives teardown (a refused kill, or a survivor of SIGKILL; a reused pid excepted) is kept, appears under `not_stopped` in `teardown.json`, and makes `--down` exit 1.
 
+#### The relay start time
+
+`relay_up` writes `proc_starttime` to `relays/<svc>.start` in the same moment it records the pid. The value is field 22 of `/proc/<pid>/stat`, clock ticks since boot. `exec` keeps that field, so a reading taken while the process is still `nohup` is the reading `socat` has afterward. The cmdline file beside it is evidence only: the early read often holds `nohup`'s line, or is empty mid-exec, and `bridge_down` calls `kill_verified_pid` with an empty recorded cmdline.
+
+The command name is field 2. The kernel wraps it in parentheses, and the name may contain spaces and `)`. `proc_starttime` in `util/experiment_stack.bash` accepts a decimal pid whose stat line contains `) `, strips through the last `) ` (`${stat##*) }`), and prints index 19 of what remains. That index is field 22. A non-decimal pid, a line with no `) `, or a remainder with no index 19 prints nothing.
+
+`bridge_down` compares the file with a fresh reading only when both strings are non-empty. Different strings take the reused-pid path: the log is `relay/<svc>: pid <N> started after the relay did (start time <live>, not <recorded>) — the relay is gone and its pid was reused; not stopping it`, the process is left running, and the pidfile, the cmdline file and the `.start` file are removed. The relay is omitted from `not_stopped`.
+
+A relay with no `.start` file (one from before juniper-ml#2752) skips the comparison and is judged by run identity alone. Equal strings, and an empty live reading, take the relay path: `kill_verified_pid` runs. A refusal keeps the pidfile, logs `relay/<svc>: NOT stopped — kept <pidfile>`, and lists `relay/<svc>` under `not_stopped`.
+
+An empty live reading skips the reuse comparison. The cmdline comparison is skipped as well, and `kill_verified_pid` stops a process this user owns whose cwd is `$RUN_DIR`.
+
+`relay_up` and `bridge_down` call the same function, so a command name that makes every split agree hides a parser that uses a different split. These four measured lines are the constraint. `0` is that line's `itrealvalue` (field 21). `1` is that line's `num_threads` (field 20) on a one-thread process.
+
+| Command name | Stat text | Last `) `, index 19 | First `) `, index 19 | Whole line, index 21 |
+| --- | --- | --- | --- | --- |
+| `python3` | `(python3)` | start time | same start time | same start time |
+| `a b` | `(a b)` | start time | same start time | `0` |
+| `a)b` | `(a)b)` | start time | same start time | same start time |
+| `a b) c` | `(a b) c)` | start time | `0` | `1` |
+
+`a)b` contains a `)` with no space after it, so a split on `) ` still ends at the wrapper and all three readings are the start time. `a b` has a space and no extra `) `: the first and last `) ` both return the start time, and a whole-line split reads `0`. `a b) c` has a space and a `) `: the three readings are three numbers.
+
+Equal strings take the relay path, including when both sides are the same shifted field. A parser that splits the whole line reads `0` for `a b` when `relay_up` writes the file and when `bridge_down` reads the pid, so a later process whose whole-line reading is also `0` matches the file and can be stopped.
+
+Different strings take the reused-pid path. When the file holds the real start time and the live reading is the shifted field, the original process is left running and its pidfile is removed. `socat` and `sleep` have the `python3` shape, so the first-`) ` split and the whole-line split both return their real start time.
+
 #### Partial-failure teardown (`do_up` → `teardown_run`)
 
 `do_up` writes `ports.json` **before** any `*_up` launch, so a half-started run is still teardown-able. Launch order is data → cascor → recurrence; the first failing leg sets `failed=1` and skips later services.
@@ -6209,7 +6236,7 @@ Test seams (operator-visible): `JUNIPER_SUITE_LAUNCHER`, `JUNIPER_SUITE_DRIVER`,
 | `--down` exits 1 with `NOT stopped` (and `not_stopped` in `teardown.json`) | The process a pidfile names is still alive: its kill was refused (another run's process, or one of this run's that no longer runs the recorded cmdline) or it survived SIGKILL. Its pidfile is kept; read the lines above the summary to see which, then stop this run's own processes by hand. |
 | `port <N>: its lock is held by run <id> … left in place` | Teardown found another run's `owner` file in that port's lockdir, so it did not free a port a live run holds. Expected on a repeated `--down` or `--all-mine`. `teardown.json` lists the port under `ports_kept`. |
 | `port <N>: … left in place` saying the lockdir is a symlink or not a directory, holds another entry, or has an `owner` that is not a regular file or names no run; or `could not remove …` | Teardown would not, or could not, remove that lock: it cannot prove the lock is this run's, or the `rmdir` failed. Nothing was deleted through a symlink. The port is under `ports_kept`, and every launcher skips it until the lockdir is gone: check that no run holds the port (`ss -tlnp 'sport = :<N>'`), then remove the lockdir by hand. |
-| `relay/<svc>: pid <N> started after the relay did … not stopping it` | The relay died before teardown and its pid now belongs to another process (its start time differs from the one `relay_up` recorded in `relays/<svc>.start`). Nothing to do: the relay is gone, and the process using its pid was left alone. |
+| `relay/<svc>: pid <N> started after the relay did … not stopping it` | The live start time differs from `relays/<svc>.start`. Teardown left that pid running and removed the relay pidfile. The usual cause is a relay that had already exited and a process that reused its pid. A shifted read logs the same line when it differs from the file: a whole-line split for a name with a space, a first-`) ` split for a name that contains `) `. [The relay start time](#the-relay-start-time). |
 | `--up` says `cannot take the <svc> port lock … (create_lockdir exit N)` | The lock primitive failed, not the range: `127` = no `python3` on `PATH`; `2` = the lock root is missing or unwritable, the owner file could not be written, or the C library has no `renameat2` (stderr says why). Exit 3 means "held" and only moves on to the next port. |
 | `--status` says UNSCRAPED | Expected without `--grafana-bridge`; opt in only when `socat` + deploy `prometheus/targets/` are available. |
 | Driver exit `2` on YAML | Unknown block/key, missing `experiment.seed`, or rule-6 infra key — see stderr. |
@@ -10066,6 +10093,7 @@ Source: `juniper-service-core/juniper_service_core/workers/registry.py` (`record
 | 0.6.95  | 2026-12-03 | ci.yml's `host-tooling-macos` job runs `tests/test_host_state_gate_boundaries.py` too (ruling 52 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`): 21 suites. The Test Suite Reference entry for `tests/test_ci_host_tooling_macos.py` and the CI/CD Pipeline Reference's job entry say so. |
 | 0.6.96  | 2026-12-03 | juniper-service-core's `WorkerCoordinator` refuses a worker the registry has busy, and `cancel_round()` releases the workers that held its unfinished tasks (fixed on `main`, unreleased; first in the next juniper-service-core release, 0.8.0; ruling 53 in section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`), as juniper-cascor's own coordinator has since its 0.6.0 and its 0.8.0. The timeout section's late-copy paragraph says so, replacing 0.6.92's statement that a worker released at a round boundary can be handed two tasks of the new round, and its gate line names `test_coordinator_busy_refusal_and_cancel_release.py`; that section's table keeps the second task for juniper-service-core 0.7.2 and earlier, as does the troubleshooting row for two `task_assign` frames, which also adds `cancel_round()` and a mid-result transport abort; § Shared Service-Core Contracts' `/ws/workers` bullet gains the refusal and `cancel_round()`'s release, and the `/ws/workers` contracts gain a One task per worker bullet; the Liveness paragraph of [A measured zero heartbeat overwrites](#a-measured-zero-heartbeat-overwrites) says `get_next_assignment` assigns only to a worker the registry has idle. |
 | 0.6.97  | 2026-12-04 | A round's worker release stays inside the coordinator lock (already on `main`; unreleased until juniper-service-core 0.8.0; ruling 53's second follow-up, section 8 of `notes/JUNIPER_2026-11-06_JUNIPER-ECOSYSTEM_CURSOR-FLOOD-4-DISPOSITION.md`). The reassignment section says why a later `complete_task` leaves the worker busy, and that the idle-after suites do not pin the shared section. |
+| 0.6.115 | 2026-12-05 | Relay start time: `proc_starttime` is field 22 of `/proc/<pid>/stat`, counted after the command name's last `)`. A space in the name (`a b`) makes a whole-line split read `0`; a space and a `) ` (`a b) c`) makes the first `) ` read `0` and the whole line read `1`. An empty reading skips `bridge_down`'s comparison, and a process in the run directory can then be stopped. [The relay start time](#the-relay-start-time). |
 | 0.6.22  | 2026-09-04 | X7 off-loop census: the count is **58** (canopy#567); the gate is authority for `main.py` only and the call-graph instrument covers the rest; v1 is the name-matching negative example; module-global expression exemptions certify a partial fix |
 | 0.6.59+1 | 2026-09-05 | Ruleset Context Audit: read-only fleet classifier for `required_status_checks` (`2026-08-10_ruleset_context_audit.py`); BLOCKING vs Tier 1 vs path-gated; advisory_predicate subtracts the live required set; text-mode 0 can still carry `ERROR:` rows |
 | 0.6.16  | 2026-09-04 | Required-context ruleset writer: add vs `--amend-integration-id` (#1612), observed-publisher pre-flight, six invariants, `Memory Budget` unpinned-id hole (#1611) |
