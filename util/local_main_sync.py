@@ -22,9 +22,13 @@ word, and the rebase had dropped the reverted commit as already upstream while k
 Subcommands
 -----------
 ``status`` (the default) is read-only. It fetches origin's main (``--no-fetch`` skips that) and says whether local
-main is level with origin/main, behind it (a fast-forward levels it) or holding commits of its own. It lists each
-local-only commit, shows what pushing local main would do to origin/main's files, naming the upstream commit that
-last changed each one, and reports whether the guard is installed.
+main is level with origin/main, behind it (a fast-forward levels it) or holding commits of its own. The DIVERGED
+line counts every local-only commit. The list shows at most ``LIST_LIMIT`` (40): ``git log --max-count`` returns
+the newest, and the tool reverses that window so the subjects read oldest first. One past the cap prints
+``... N older commit(s) not shown`` above the list and omits the oldest subjects. At exactly 40 every subject is
+listed and that line is absent. The commits left out are the older ones. What landing the local commits would do
+to origin/main's files is the net of every local-only commit, so a subject the list hides still counts in it,
+and it names the upstream commit that last changed each file. It also reports whether the guard is installed.
 
 ``repair`` levels local main with origin/main. When main holds local-only commits it first keeps them on a new
 branch, ``backup/main-<UTC time>``, then runs ``git reset --keep origin/main`` in the checkout that has main

@@ -11,8 +11,10 @@ On 2026-11-29 juniper-ml's local main held two commits that origin/main lacked, 
 that pull requests had landed (notes/JUNIPER_2026-11-29_JUNIPER-ML_LOCAL-MAIN-DIVERGENCE-ROOT-CAUSE.md). This suite
 replays both halves of that on throwaway repositories, then pins the three answers:
 
-- ``status`` says whether local main is level, behind or diverged, lists each local-only commit, and names the
-  upstream commit that each file change would undo; a level or behind-only main exits 0, a diverged one 1;
+- ``status`` says whether local main is level, behind or diverged, lists at most 40 local-only commits (the
+  newest, oldest first; older subjects are a count above the list), and names the upstream commit that each file
+  change would undo. That file report is the net of every local-only commit, so a hidden subject still counts
+  in it. A level or behind-only main exits 0, a diverged one 1;
 - ``repair`` keeps local-only commits on a backup branch and levels main (``reset --keep``, a fast-forward, or
   ``update-ref`` when main is not checked out), keeping untracked files and unrelated edits; without ``--apply``,
   when git refuses, or while an operation is in progress, it changes nothing;
