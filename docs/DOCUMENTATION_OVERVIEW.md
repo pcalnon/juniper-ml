@@ -2,9 +2,9 @@
 
 ## Navigation Guide to juniper-ml Documentation
 
-**Version:** 0.2.58
+**Version:** 0.2.59
 **Status:** Active
-**Last Updated:** 2026-11-15
+**Last Updated:** 2026-12-05
 **Project:** Juniper - Meta-Package for PyPI Distribution
 
 ---
@@ -61,7 +61,7 @@
 | **Read ratified perf metrics / bless a baseline** | [REFERENCE — Perf-lane metrics and baselines](REFERENCE.md#perf-lane-metrics-and-baselines) (`read_run_metrics.py` / `make_baseline.py`; `step_count` FAIL behind workload fingerprint, not `config_sha256`) | docs/ |
 | **Compare a suite to a Q-8 baseline**   | [REFERENCE — Perf-Lane Split Comparator](REFERENCE.md#perf-lane-split-comparator) (identity first; work exact / speed reported; exit 0/1/2) | docs/    |
 | **Read a suite report's gate inputs**   | [REFERENCE — Suite Report Gate Inputs](REFERENCE.md#suite-report-gate-inputs) (`step_count` / mean step beside de-ratified `wall_seconds`; `--compare-baseline` is reporting only) + [P2 plan](../notes/JUNIPER_2026-09-02_JUNIPER-ECOSYSTEM_PERF-LANE-P2-PLAN.md) item 1.4 | docs/ + notes/ |
-| **List or prune experiment RUN_DIRs**   | [REFERENCE — Run lister / pruner](REFERENCE.md#run-lister--pruner-list_runspy) (directory-truth; `--prune` deletes the `RUN_DIR`, `--down` keeps `artifacts/`) | docs/ |
+| **List or prune experiment RUN_DIRs**   | [REFERENCE — Run lister / pruner](REFERENCE.md#run-lister--pruner-list_runspy) (directory-truth; `--prune` deletes a real `RUN_DIR`; a `down` or `stale` symlinked run id raises and leaves the directory it names; `--down` keeps `artifacts/`) | docs/ |
 | **Run a multi-cell experiment suite**   | [REFERENCE — Suite Driver](REFERENCE.md#suite-driver) (`run_suite.py`: expansion, resume, cascor parallel floor, Grafana env toggle) + [CLI experimentation plan](../notes/JUNIPER_2026-07-29_JUNIPER-ECOSYSTEM_CASCOR-RECURRENCE-CLI-TEST-VALIDATION-EXPERIMENTATION-PLAN.md) Wave 7 | docs/ + notes/ |
 | **Read a recurrence `degraded` cell / suite r²** | [REFERENCE — Recurrence Degraded Outcome and Headline Metrics](REFERENCE.md#recurrence-degraded-outcome-and-headline-metrics) (`phases` → `degraded`, suite exit 1; `train_r2` / `cv_r2` from nested `stats.recurrence`) | docs/ |
 | **Report (not gate) a recurrence perf run** | [REFERENCE — Recurrence Work Is Not Countable](REFERENCE.md#recurrence-work-is-not-countable) (`work_countable` third state; `make_baseline` / `compare_baseline` refuse; PF-5/6/7 report-only) + [P2 plan](../notes/JUNIPER_2026-09-02_JUNIPER-ECOSYSTEM_PERF-LANE-P2-PLAN.md) | docs/ + notes/ |
@@ -277,6 +277,6 @@ Exact floors and ranges: [`REFERENCE.md`](REFERENCE.md#extras-reference) and `py
 
 ---
 
-**Last Updated:** 2026-11-15
-**Version:** 0.2.58
+**Last Updated:** 2026-12-05
+**Version:** 0.2.59
 **Maintainer:** Paul Calnon
