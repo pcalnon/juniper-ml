@@ -1,0 +1,16 @@
+PREDICTION (fixed before this run, written 2026-10-10T13:39:20Z): at least one eviction in the run, and at least one watchdog fire the release trace reads as false (the lane enabled within the 30 s before it), as in both 2026-10-05 runs
+load before 2026-10-10T13:39:20Z   08:39:20 up 32 days,  9:27,  4 users,  load average: 4.53, 4.65, 3.71
+[08:39:20] leg http://127.0.0.1:8053 serves 4f69524b538b3414fc7834d9e6a1e97d7a2b10b8
+[t=   8522ms]   modal cleared after 1 attempt(s)
+[08:47:14]   T-gate: fired at 292674 ms on request 54
+[08:50:20]   T-tab: fired at 476190 ms on request 93
+[08:51:32]   T-apply: MISSED
+[09:04:38]   T-mode: fired at 1334654 ms on request 249
+[09:04:39] BASELINE {"resolved": 46, "answered": 46, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 5107, "verdict": "CLEAN"}
+[09:04:39] T-gate took=True {"resolved": 38, "answered": 30, "answered_with_props": 0, "evicted": 8, "evicted_fraction": 0.211, "longest_evicted_run": 6, "cadence_ms_median": 5186, "verdict": "PARTIAL", "late": {"resolved": 18, "answered": 18, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 5169}}
+[09:04:39] T-tab took=False {"resolved": 32, "answered": 32, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 5532, "verdict": "NO-EFFECT", "late": {"resolved": 15, "answered": 15, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 5641}}
+[09:04:39] T-mode took=False {"resolved": 33, "answered": 33, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 5315, "verdict": "NO-EFFECT", "late": {"resolved": 16, "answered": 16, "answered_with_props": 0, "evicted": 0, "evicted_fraction": 0.0, "longest_evicted_run": 0, "cadence_ms_median": 5310}}
+[09:04:39] IDLE {"resolved": 120, "answered": 108, "answered_with_props": 0, "evicted": 12, "evicted_fraction": 0.1, "longest_evicted_run": 8, "cadence_ms_median": 5137, "fires": [[767659, true, null], [1127862, true, null], [1277966, true, null]]}
+[09:04:39] -> reports/e2e-canopy-2026-09-02/pacer-merged-live/f058-census-4f69524b-control.json
+exit=0
+load after  2026-10-10T14:04:39Z   09:04:39 up 32 days,  9:52,  4 users,  load average: 6.61, 6.07, 5.47
