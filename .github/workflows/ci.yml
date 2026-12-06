@@ -1127,6 +1127,13 @@ jobs:
           # safety-gated run lister/pruner -- state classification, --older-than, and the prune
           # safety gates, over synthetic RUN_ROOT fixtures. Also previously unwired.
           python3 -m unittest -v tests/test_list_runs.py
+          # tests/test_list_runs_symlink_prune_stops.py: `--prune --yes` raises on a symlinked
+          # run id and does not reach a later candidate, the SKIP lines, or `--json`.
+          # ignore_errors=True swallows that refusal and deletes the later run. The happy-path
+          # suite plants only real directories, so that swallow stays green there. A not_stopped
+          # symlink is skipped and a later down run is still removed. A dangling symlink and a
+          # symlink to a file are not rows.
+          python3 -m unittest -v tests/test_list_runs_symlink_prune_stops.py
           # tests/test_snapshot_index.py: hermetic tests for util/snapshot_index.py, the design
           # §6.2 snapshot index/query -- bytes-attr decode, append-only rescan, the
           # deferred-vs-present --limit counting, the D-C provenance filters, and the AST
