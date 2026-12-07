@@ -1,0 +1,435 @@
+L2 part A (the D4 rulings) result review -- lane S (sources and standing), HIGH rigor
+Reviewer lane: S. Frozen inputs: tmp/reeval-l2r/frozen/ (SHA256SUMS.frozen verified, all OK, 2026-12-05T06:49Z; the live
+note, d4_rulings.json, sources_catalog.json, size_tables.md and d4_decision_rules.md are byte-identical to the frozen copies).
+"The note" = notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md (frozen copy; line
+numbers are the frozen copy's). "The pre-registration" = reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md
+v1.0 (sha256 8f161232...e44ba, verified). "The catalog" = reports/2026-12-03_lmu-skill-reevaluation/l2/sources_catalog.json.
+"The plan" = notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md. "The decision rules" =
+reports/2026-12-03_lmu-skill-reevaluation/l2/d4_decision_rules.md. "lane:" paths are relative to tmp/reeval-l2r/lane-S/.
+
+What was re-derived (details and timestamps in LOG.md):
+- The 12 fetched sources, re-fetched with this lane's own code (lane: scripts/fetch_sources.py; User-Agent lit-review/1.0;
+  >= 3.5 s per host): 12 of 12 HTTP 200 and byte-identical to the line's raw bytes and to the catalog's raw_sha256
+  (lane: out/raw_sha256_compare.json, sha256 a48eef64...).
+- Text extracted page by page by two paths (pdfminer.six; poppler pdftotext) (lane: text/). All 56 text-layer excerpts
+  found verbatim (pdftotext: 56 exact; pdfminer: 45 exact, 3 hyphen-joined, 8 layout-only misses, each checked by eye).
+  The 9 excerpts from the three scans (dm1995 4, nw1987 1, nw1994 4) were read by eye on the page images, not from the
+  line's OCR: 9 of 9 verbatim and at their stated sections. 65 of 65 excerpts found; 8 locators are wrong (S-22).
+- Identifiers: the catalog lists 21 (not 25); 21 of 21 resolve on Crossref with matching title and year, first author
+  matching except ECTA5771 (Crossref lists no authors; the fetched PDF's title page and OpenAlex give Hansen); the 5 NBER
+  DOIs also on NBER's paper pages (lane: out/identifiers.json, sha256 46e00958...; out/openalex.json).
+- The 4 unfetched sources: an open copy of Clark and McCracken (2001) exists (S-13); none found for the other three.
+- The 9 line-L1 claims: present, identical and PASS in both the frozen and the committed L1 catalog (lane:
+  out/l1_claims_frozen.json, out/l1_claims_head.json).
+- Independent simulations (lane: scripts/sim_*.py, out/): U2's method-level null under Bartlett lags far beyond L_B
+  (S-2); R1 with and without its fold-boundary blocks (S-4); U1 under a drift and a reversal-leaning forecast (S-6).
+  Each re-implementation first reproduces the line's own numbers for the routes it tried, within about 2 Monte Carlo SE.
+
+======================================================================================================================
+
+ID: S-1
+SEVERITY: BLOCKER
+LOCATION: note line 79 (Part D4.3, U1 "Ruling", last sentence: "Until an amendment, a U1 verdict computed on PR-1.3's
+  statistic is reported with this measured distortion and decides nothing."); d4_rulings.json rulings[3]
+  .proposed_amendment ("until amended, a U1 verdict on PR-1.3's statistic is reported with this distortion and decides
+  nothing").
+DEFECT: D4 suspends a pre-registered verdict. PR-1.3 makes U1's threshold the use case's fit-for-purpose verdict (its
+  "U1 threshold" row), PR-0.2 lets D4 choose only the test within what the pre-registration fixes, and PR-0.5 makes any
+  change a new version decided with the Overtoad. "Decides nothing until an amendment" is a ruling outside what the
+  pre-registration admits: only the Overtoad can set U1's threshold aside or change its statistic. (D4's finding that
+  PR-1.3's statistic is oversized is right and is strengthened by S-6; the defect is the remedy D4 grants itself.)
+EVIDENCE: preregistration_phase1.md lines 176-184 (U1 metric and threshold), 34-38 (PR-0.2), 56-58 (PR-0.5); the
+  note's own "D4 cannot change the statistic (PR-1.3 fixes it)" in the same bullet.
+FIX: Reword (fixes.json S-1+S-6b): PR-1.3's statistic stays the U1 verdict until the Overtoad rules; D4 asks for that ruling
+  before L5's pre-registration is frozen and reports the measured distortion beside any U1 verdict. Editor: change
+  d4_rulings.json rulings[3].proposed_amendment's last clause the same way (rebuild with
+  util/ad-hoc/2026-12-04_lmu_reeval_l2_rulings.py and regenerate SHA256SUMS and outputs_manifest.json).
+
+ID: S-2
+SEVERITY: BLOCKER
+LOCATION: note line 21 (Part 1 item 1: "the pre-registered method-level null fails every admitted route (0.38 to
+  0.70)"); line 69 (Part D4.2: "Every admitted route then rejects at 0.38 to 0.70 ... is not testable from one dataset's
+  five expanding folds by any admitted route"); line 132 (D4.7 table: "any admitted route ... DR-3 at every h: no
+  usable test"); line 167 (D4.9: "A reviewer who reads PR-1.3 at the method level should conclude that no admitted
+  route tests it at the study's design"); d4_rulings.json rulings[0].pre_registered_primary_null_outcome; size_tables.md
+  Table 1b; tmp/reeval/l2/AGENT_REPORT.txt item 1.
+DEFECT: A size claim wrong beyond Monte Carlo error in the direction that matters, and the premise of P2. PR-1.2e admits
+  "Newey-West (Bartlett) lags of at least 2h with fixed-b critical values (Kiefer and Vogelsang 2005)", any lag from 2h
+  up to T - 1. The line tried only L_A = max(2h, ceil(1.3 sqrt T)), L_B = max(4h, ceil(1.3 sqrt T)) and 2h (b at most
+  0.21), although its own Table 1b shows size falling as L grows (h 63: 0.515 at L_A, 0.379 at L_B), and although kv2005's
+  Table I, which the catalog cites (kv-c4 to kv-c6), gives the 95% critical values to b = 1 (3.764, analytical).
+  Re-implemented independently on the line's design and centers, Bartlett at b = 1 (lag T - 1) rejects the method-level
+  null in its worst cell over the four designs and both readouts at 0.095 (h 1), 0.115 (h 2), 0.128 (h 3), 0.115 (h 5),
+  0.115 (h 10), 0.115 (h 21), 0.128 (h 42) and 0.122 (h 63), against the 0.38 to 0.57 the line's DR-3 would carry and the
+  0.38 to 0.70 the note calls every admitted route. So the pre-registered primary reading (the decision rules' own
+  "Primary null for U2") had an admitted route; by the line's DR-3, written before any result, it is R2 at b near 1 with
+  a residual distortion of about 0.10 to 0.13 that L5 carries. The switch to the forecast level was therefore a choice,
+  not forced by the absence of any admitted route.
+EVIDENCE: lane: scripts/sim_method_level_largeb_v2.py and out/method_level_largeb_v2_{t1_lb32,t1_lb64}_31337.json (1,000
+  repetitions each), _t5_lb64_31338.json (1,000), _t20_lb64_31339.json (400); summary lane:
+  out/method_level_largeb_summary.json (sha256 f47a32da...). Reproduction of the line's failing routes in the same runs:
+  t1_lb32 light, h 1: R1 0.712 (line 0.699), R2 at L_A 0.595 (line 0.598); t1_lb64 light h 1: R1 0.680 (line 0.668);
+  t5_lb64 light: R1 0.32 to 0.39 (line 0.33 to 0.36); t20_lb64 light: R1 0.27 to 0.33 (line 0.24 to 0.30); t1_lb32 light
+  h 63: R1 0.577 (line 0.595), L_A 0.496 (line 0.515). Worst cells at b = 1 are the 20-ticker light readout (400
+  repetitions, Monte Carlo SE about 0.016); on the one-ticker light designs b = 0.5 to 1 gives 0.001 to 0.13. Power at the
+  line's local alternative (2.487 sd of the numerator) at b = 1: smallest 0.84 to 0.88 over cells (R1's 0.91 to 0.93).
+  Critical values: kv2005 Table I (lane: text/kv2005.pdftotext.json; b 0.24: 2.179; 0.5: 2.781; 1.0: 3.764).
+FIX: Correct the text (fixes.json S-2a to S-2e, S-2f+S-3c and S-2g). Editor: re-run the line's size simulation with R2 at b in {0.24, 0.5, 1}
+  (L = round(b T) - 1, KV Table I critical values or the simulated table extended to b = 1) on the dtil, n and f series,
+  re-apply DR-1 to DR-3 and DR-10 to both readings, report both in Tables 1 and 1b and in d4_rulings.json, and put the
+  choice of reading to the Overtoad with each reading's ruled route, residual size and power (S-3).
+
+ID: S-3
+SEVERITY: MAJOR
+LOCATION: note line 44 (Part D4.0: "their unconditional case is the test function 1 (gw-c2). That is exactly PR-1.3's
+  U2 null."); line 54 (D4.1 Statement: "Giacomini and White's unconditional test, test function 1, of the forecasts as
+  made (gw2006: gw-c2)"); line 167 (D4.9: "the ruling applies the same rules (DR-1 to DR-3, DR-10) to the
+  forecast-level series"); d4_rulings.json rulings[0].test and .null_reading.
+DEFECT: (a) Standing: the forecast-level reading is what Giacomini and White's null is, but the note cites the wrong
+  sentence for it. GW's null (3) is conditional: E[dL(m,t+tau) | F_t] = 0, F_t holding the estimates, and for one-step
+  forecasts "the null hypothesis claims that the out-of-sample sequence {dL(m,t+1), F_t} is a martingale difference
+  sequence" (gw2006, Section 3.2.1); their framework "is based on the forecasts and forecast errors actually observed"
+  (Section 2.3). None of this is excerpted. gw-c2's sentence, read whole, says the opposite of what D4.0 uses it for:
+  "The standard unconditional approach to predictive ability testing corresponds to testing the hypothesis H0,h with
+  ht = 1 and with the parameter estimate [beta-hat] replaced with its probability limit beta*" -- GW's "unconditional
+  approach" is Diebold-Mariano's and West's population-level test, not theirs; the excerpt stops just before
+  "replaced with its probability limit". (b) Disclosure: the decision rules (written before any run) call the centered
+  differential "Diebold-Mariano and Giacomini-White's reading" and DR-10 says "The noise-only series (forecasts held as
+  made) is reported beside and decides nothing"; the ruling makes that series decide. D4.9 says the ruling "applies the
+  same rules (DR-1 to DR-3, DR-10)" without saying it reverses DR-10's last sentence. (c) Fit: PR-0.2 has PR-1.3 fix U2's
+  null; a reading of it chosen after the results, against the decision rules' own reading, is P2 and goes to the
+  Overtoad; the note presents it as D4's ruling. (d) An independent group restates GW's result and is not cited: ci2020's
+  Section 1, "if the objective is to compare forecasting methods as opposed to forecasting models, then Giacomini and
+  White (2006) showed that in an environment with asymptotically nonvanishing estimation uncertainty the DM test can
+  still be applied."
+EVIDENCE: lane: text/gw2006.pdftotext.json (Sections 2.3, 3.2 and 3.2.1 and Theorem 1's comments, PDF pp. 8-12; gw-c2's
+  full sentence runs across PDF pp. 10-11); text/ci2020.pdftotext.json (PDF p. 2); the decision rules ("Null designs"
+  and DR-10).
+FIX: fixes.json S-3a (D4.0), S-3b (D4.1 statement), S-2f+S-3c (D4.9 disclosure). Editor: add to the claims script and the
+  catalog these excerpts, each found verbatim (whitespace-normalized) in this lane's pdftotext extraction of the same
+  bytes: gw2006 comment 4 on Theorem 1 (PDF p. 12), "the null hypothesis imposes a particular time dependence structure
+  (in this case that of a martingale difference sequence), which implies that the asymptotic variance can be
+  consistently estimated by the sample variance." (32 words; Section 3.2.1's own sentence breaks "mar-tingale" across a
+  line, so it is the weaker excerpt); gw2006 Section 2.3 (PDF p. 8), "it is based on the forecasts and forecast errors
+  actually observed, rather than viewing them as estimates of some population quantities." (21 words); gw2006 Section 2
+  (PDF p. 5), "the conditional approach allows evaluation of the forecasting method, which includes the model, the
+  estimation procedure and the possible choice of estimation window." (23 words, the support D4.0's "model, estimation
+  procedure and window" needs, which gw-c6 lacks); ci2020 (PDF p. 2), the sentence quoted in (d) (35 words). Extend
+  gw-c2's excerpt to end "...replaced with its probability limit β ∗ ." or change its claim text to say it describes
+  the standard unconditional approach; re-verify and rebuild. P2 goes to the Overtoad as a choice between two
+  admissible readings with their sizes (S-2, S-4).
+
+ID: S-4
+SEVERITY: MAJOR
+LOCATION: note line 63 (D4.2 Statement: "B is 1,265 at h 1, 635 at h 2, 425 at h 3, 255 at h 5, 129 at h 10, 64 at h 21,
+  34 at h 42 and 24 at h 63 (each fold's rows counted from its own first eval row, so B is a little above T/h)"); line
+  77 (U1 Statement: "The blocks do not overlap by construction"); util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py
+  nob_positions() and u1_block_test()/run_u1_chunk() (starts = np.arange(eval_start, eval_stop, h)).
+DEFECT: R1 as built is not PR-1.2e's "non-overlapping samples". With 253 eval rows per fold, a fold's last start sits at
+  offset 252 (or 250), and its h-session target shares sessions with the next fold's first block at every h >= 2:
+  1 of 2, 2 of 3, 2 of 5, 7 of 10, 20 of 21, 41 of 42 and 62 of 63 (look-back 64; look-back 32 similar), four such pairs
+  per series. Blocks wholly inside each fold's eval span number 19 at h 63, exactly PR-1.2a's count ("about 19
+  non-overlapping eval blocks per ticker (four in each of the first four folds, three in the last...)"); the line uses
+  24. The overlap, not the route, explains R1's residual oversizing at long horizons: on the forecast-level series, R1
+  on in-fold blocks rejects at 0.033 to 0.050 at h 21, 42 and 63, the line's geometry at 0.050 to 0.070 in the same
+  repetitions. U1's blocks (Table 5, Table 5b, the forward-demeaning probe) share the defect, contradicting "The blocks
+  do not overlap by construction".
+EVIDENCE: lane: scripts/r1_block_geometry.py, out/r1_block_geometry.json; scripts/sim_r1_overlap.py,
+  out/r1_overlap_t1_lb64_5151.json (2,000 repetitions: line 0.051 to 0.057, in-fold 0.033 to 0.050) and
+  out/r1_overlap_t20_lb64_5152.json (400: line 0.050 to 0.070, in-fold 0.033 to 0.048); preregistration_phase1.md lines
+  128-132 (PR-1.2a's count) and 150-152 (PR-1.2e).
+FIX: fixes.json S-4a and S-4b. Editor: restrict R1's and U1's blocks to starts whose target ends inside the fold's eval
+  span (floor(n_f / h) per fold; the last fold as PR-1.2b leaves it), re-run Tables 1, 3, 4, 5 and 5b and U3's R1
+  column with that geometry, restate B (19 at h 63) and the sizes. The ruling (R1) stands and should improve.
+
+ID: S-5
+SEVERITY: MAJOR
+LOCATION: note line 49 (D4.0, last sentence: "The size checks of Part D4.7 are that calibration ... under Diebold's
+  reading (the per-date differential is the stationary primitive, its full dependence the test's business)."); line 57
+  (D4.1 Applicability caveat: "The ruling therefore rests on the size check under Diebold's reading (Part D4.0), with
+  the fold-position expectation removed (the primary null), not on GW's asymptotics.").
+DEFECT: Stale text that contradicts the ruling: the ruling rests on the forecast-level series (Table 1), whereas these
+  sentences say it rests on the method-level series (the fold-position expectation removed), the series on which every
+  route the line tried failed. Written before the post hoc switch (the line's LOG, 02:35:34Z: "wrote R1, R4, R5 text
+  (result-independent parts)") and not updated after it (03:05:44Z).
+EVIDENCE: the note itself (lines 49, 57 against 54, 64 and 167); tmp/reeval/l2/LOG.md (frozen copy).
+FIX: fixes.json S-5a and S-5b.
+
+ID: S-6
+SEVERITY: MAJOR
+LOCATION: P1: note line 78 (D4.3 size check: "a term whose sign is random per sample"); line 79 (Ruling: "demean each
+  block's return by the mean of the fold's later blocks (the fold's last block keeping its raw return), which removes a
+  constant drift in expectation and charges a constant position zero in expectation rather than exactly"); line 23
+  (Part 1 item 3); size_tables.md Table 5b; d4_rulings.json rulings[3].proposed_amendment.
+DEFECT: The proposal is right in substance and mis-stated. (a) PR-1.3's statistic is worse than "random sign": for a
+  forecast that leans against recent in-fold returns (the study's development folds lean that way: the plan's E7 row,
+  reversal "negative in 45 of 60 development folds"), the eval-block mean contains the very returns the position
+  reacts to, and the bias is systematically positive: a no-skill reversal rule passes U1's test at 0.057, 0.085, 0.122
+  and 0.185 (one ticker, h 1, 5, 21, 63) and at 0.076, 0.151, 0.309 and 0.554 (20-ticker book). Forward demeaning
+  removes it (0.045 to 0.057 one ticker, 0.045 to 0.073 book), and dropping each fold's last block as well gives 0.044
+  to 0.056. (b) "Removes a constant drift in expectation" is false as written: the fold's last block keeps its raw
+  return, so a constant position earns the drift there in expectation (mu per fold). Its t test does not over-reject a
+  constant long position at an 8% a year drift (0.000 to 0.048, conservative, because forward-demeaned values are
+  negatively correlated within a fold), but the statement to the Overtoad must be exact. (c) The probe covers the light
+  readout only (DR-10 counts both readouts), gross of costs, at zero drift, on the overlapping blocks of S-4; the note's
+  "on the same designs" does not say so. (d) Fit: forward demeaning is a change of PR-1.3's statistic, whose U1 metric
+  fixes "demeaned by their eval block's own mean ... so any constant position earns exactly zero" -- it needs the
+  Overtoad (PR-0.5), as the note says.
+EVIDENCE: lane: scripts/sim_u1_drift_reversal.py, out/u1_drift_reversal.json (sha256 22c51a75...; 4,000 repetitions one
+  ticker, 2,000 book); the line's _u1_stat() (frozen util, lines 714-728: later[:, -1] stays 0); the plan's E7 row.
+FIX: fixes.json S-6a, S-6c and S-1+S-6b. Editor: before the Overtoad is asked, size-check the proposal on both readouts, with a
+  drift, on the in-fold blocks of S-4, with and without each fold's last block; state the expectation correctly; report
+  that the test is conservative (power).
+
+ID: S-7
+SEVERITY: MAJOR
+LOCATION: note line 147 (D4.8 item 2: "Recommended: no admitted route was more robust than R1 in these designs, so a
+  comparison whose configuration fails the calibration is reported against the calibrated critical value (the 95%
+  quantile of the statistic over the calibration's own resamples), never the nominal one, and the failure is listed.").
+DEFECT: A calibrated critical value is not one of PR-1.2e's three admitted routes on an overlapping target (Student t on
+  the block count; fixed-b critical values; PR-3.1's bootstrap), and PR-0.2 binds L5's lag sets "within PR-1.2e's
+  rules"; recommending it to L5 invites an inadmissible route. "No admitted route was more robust than R1" is also not
+  established: R3 was never run on the forecast-level series (S-8), and at the method level R2 at large b was (S-2).
+EVIDENCE: preregistration_phase1.md lines 150-153 (PR-1.2e), 34-38 (PR-0.2); size_tables.md Table 1 (R3 n/a).
+FIX: fixes.json S-7.
+
+ID: S-8
+SEVERITY: MAJOR
+LOCATION: size_tables.md Table 1 (R3 column "n/a" at every h); note line 64 (D4.2: "The decision rules ... select R1 at
+  every horizon on the forecast-level null"); line 111 (D4.6: "the bootstrap machinery's size on a return differential
+  is R3's route in Table 1"); util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py run_returns_chunk() (bootstrap_route()
+  on d_tilde and f only).
+DEFECT: (a) R3 (PR-3.1's bootstrap), an admitted route, was never computed on the forecast-level series, so DR-2/DR-3's
+  selection there ran over three of the four candidates; the note does not say so. (b) D4.6's pointer for the
+  factorial's bootstrap is to an empty column. Where R3 was computed on a return differential it is not SIZE-OK at any
+  horizon: 0.087 to 0.126 on the Clark-West series (Table 3) and 0.547 to 0.570 at the method level (Table 1b). That is
+  the machinery PR-7.4's factorial contrasts use; D4.6 should report it and tell L5 that PR-3.8's calibration must check
+  it on L5's own cells.
+EVIDENCE: size_tables.md Tables 1, 1b, 3; the frozen size_sims.py lines 296-301.
+FIX: fixes.json S-8a and S-8b. Editor: run R3 on the n series and re-apply DR-2/DR-3 (S-2's re-run can carry it).
+
+ID: S-9
+SEVERITY: MAJOR
+LOCATION: note line 70 (D4.2 "Sources and strength": "several independent groups for fixed-b inference and for the
+  non-overlapping-samples route's exactness"); line 80 (D4.3: "A t test on non-overlapping returns: textbook
+  consensus.").
+DEFECT: Standing claimed without a source. No fetched source (none of the 65 excerpts) addresses non-overlapping samples;
+  the ruled route's standing is PR-1.2e's admission and this line's size check. "Exactness" is also wrong: Student t on
+  B - 1 is exact only for independent normal blocks, and GARCH-t block returns are neither normal nor independent in
+  variance. The same holds for U1's "textbook consensus" (its record's sources are l1:kmz2024 and l1:nagel2025, which are
+  about economic metrics, not the t test).
+EVIDENCE: lane: catalog_dump_claims.txt (all 65 claims); d4_rulings.json rulings[3].sources.
+FIX: fixes.json S-9a and S-9b.
+
+ID: S-10
+SEVERITY: MINOR
+LOCATION: note line 58 (D4.1: "several independent groups for Clark-West's statistic"); d4_rulings.json rulings[1]
+  .evidence_strength ("several independent groups (Clark and West; Clark and McCracken; used across the
+  return-predictability literature)"); line 91 (D4.3: "several independent groups for the robust losses"); rulings[4]
+  .evidence_strength ("(Patton; Hansen and Lunde)"); line 58 ("textbook consensus for DM with a robust standard error");
+  line 104 (R5: "the R2-versus-economic-value disagreement itself is textbook (the plan's Part 1.3)"); catalog gw2006
+  evidence_grade ("peer-reviewed and replicated") against the note's "one author group".
+DEFECT: Evidence strengths recorded above what the sources show. Clark and West (2007) and Clark and McCracken (2001)
+  share Todd Clark, so they are one author group under PR-5.3's definition ("independent when their sources share no
+  author"); "used across the return-predictability literature" cites nothing. For the robust losses only Patton (2011)
+  was fetched; Hansen and Lunde appear only as Patton cites them. No textbook was fetched for DM with a robust standard
+  error (the fetched sources show several independent groups using it: dm1995/diebold2015, hlw2017, ci2020, llsw2018);
+  the plan is not a source for "textbook". The catalog grades gw2006 "replicated" while the note says one author group.
+EVIDENCE: preregistration_phase1.md line 620 (PR-5.3); catalog author lists; lane: text/patton2011_l2.pdftotext.json
+  (Hansen and Lunde cited inside Patton's Section 2).
+FIX: fixes.json S-10a to S-10c. Editor: d4_rulings.json rulings[1] and [4] evidence_strength, and the catalog's gw2006
+  evidence_grade, likewise (rebuild).
+
+ID: S-11
+SEVERITY: MINOR
+LOCATION: note line 48 (D4.0: "A population-level DM test of West's (1996) kind is valid only for non-nested models
+  (gw2006's Section 2.4), or when estimation is by OLS under squared-error loss, or when the forecast sample is small
+  relative to the estimation sample (hlw2017: hlw-c7...)").
+DEFECT: hlw-c7 states the conditions jointly ("where the forecast models are non-nested, linear and estimated by ordinary
+  least squares (OLS), along with the loss function being mean squared forecast error, or when the number of forecast
+  observations is small relative to ..."), and gw2006 Section 2.4 says West's framework "is only valid under
+  non-nestedness". Non-nestedness is required in every case, not one alternative of three; read literally, the note
+  makes a nested OLS comparison valid. The conclusion ("None holds for U2's comparisons") is unaffected.
+EVIDENCE: lane: text/hlw2017.pdftotext.json (PDF p. 18), text/gw2006.pdftotext.json (Section 2.4, PDF p. 8).
+FIX: fixes.json S-11.
+
+ID: S-12
+SEVERITY: MINOR
+LOCATION: note line 157 (D4.9: "their correction enters through two later papers that state it (hlw2017: hlw-c5,
+  hlw-c6, two of its three authors; ci2020: ci-c5)").
+DEFECT: ci-c5 ("However, as also noted by DM, the test can be subject to large size distortions in small samples,")
+  states DM's small-sample distortion, not Harvey, Leybourne and Newbold's correction. ci2020 does name the correction,
+  in a sentence not in the catalog: "the fixed-m approach outperforms the modified statistic and critical value proposed
+  by Harvey et al. (1997) to improve the small-sample size behavior of the test".
+EVIDENCE: lane: text/ci2020.pdftotext.json (PDF pp. 1-2).
+FIX: fixes.json S-12. Editor: add that sentence as a ci2020 excerpt if the citation is kept.
+
+ID: S-13
+SEVERITY: MINOR
+LOCATION: note line 157 (D4.9: "Clark and McCracken (2001): the Federal Reserve Bank of Kansas City's copy timed out
+  three times; its result enters through cw2007 (cw-c2, cw-c6, cw-c7) and gw2006."); line 55 (D4.1: "Clark and
+  McCracken's (2001) statistics with simulated critical values are not ruled: their limits are context-specific
+  (gw2006's Section 2.4; cw-c6)"); catalog entry cm2001 ("not fetched").
+DEFECT: An open copy exists, so "could not fetch" no longer holds: Boston College's RePEc archive serves the same working
+  paper, RWP 99-11 (October 1999), at http://fmwww.bc.edu/RePEc/es2000/0319.pdf (sha256 d5e73753...; an April 1999 draft
+  at http://fmwww.bc.edu/cef99/papers/ClarkMcC.pdf, sha256 5eacf437...). On the points the note attributes to it, it
+  agrees: "comparing the post-sample forecast statistics against the inappropriate standard normal critical values makes
+  the tests undersized"; its tables hold for 1-step forecasts with "disturbances [that] form a conditionally
+  homoskedastic martingale difference sequence" (its Assumption 4); and for multi-step forecasts "the asymptotic
+  distributions ... appear to depend on the parameters of the data-generating process". The study's conditionally
+  heteroskedastic, multistep targets fall outside its tables, which is the better reason not to rule them. cw-c6 is about
+  Clark and McCracken (2005a), not 2001. The other three: West (1996) -- EconPapers lists RePEc:wpa:wuwpma:9410002 as
+  West's paper, but EconWPA serves West and Wilcox under that handle in both the PDF and the .ps.gz (the line's finding
+  holds); Harvey, Leybourne and Newbold (1997) -- OpenAlex "closed", IDEAS links only the publisher, CiteSeerX answered
+  429 (not retried); Andrews (1991) -- OpenAlex "closed", IDEAS lists no file for Cowles DP 877R.
+EVIDENCE: lane: raw/cm2001_bc_es2000/ (meta.json, source.bin, text.txt), raw/cm2001_bc_cef99/,
+  raw/west1996_econwpa_ps/ (source.txt: West and Wilcox), raw/west1996_econpapers/, raw/hln1997_ideas/,
+  raw/hln1997_citeseerx/, raw/andrews1991_ideas/, out/openalex.json.
+FIX: fixes.json S-13a and S-13b. Editor: fetch cm2001 under the claim discipline from the Boston College URL, add the
+  excerpts above, mark the catalog entry fetched and rebuild; move cw-c6's attribution to Clark and McCracken (2005a).
+
+ID: S-14
+SEVERITY: MINOR
+LOCATION: note line 28 ("16 sources, 25 identifiers, 65 excerpts"); tmp/reeval/l2/AGENT_REPORT.txt ("25 identifiers").
+DEFECT: The catalog lists 21 identifiers (all DOIs: five sources carry two, eleven carry one), and the verification
+  report checks 21.
+EVIDENCE: lane: out/identifiers.json (21 rows); sources_verify_report.txt (21 "doi" lines).
+FIX: fixes.json S-14.
+
+ID: S-15
+SEVERITY: MINOR
+LOCATION: note line 160 (D4.9: "the method-level route's residual size (typed as 0.38 to 0.60; it is 0.38 to 0.57)")
+  against lines 21 and 69 and the line's AGENT_REPORT ("0.38 to 0.70").
+DEFECT: Both ranges are right but name different things, and the note does not say which: 0.38 to 0.70 is every route
+  tried, worst cell per horizon (R1 0.595 to 0.702; R2 at L_A 0.515 to 0.611; at L_B 0.379 to 0.611; R3 0.547 to 0.570);
+  0.38 to 0.57 is the route DR-3 would select per horizon (R3 at h <= 10: 0.561 to 0.570; R2 at L_B at h >= 21: 0.379 to
+  0.533). Reconciled from size_tables.md Table 1b and d4_rulings.json rulings[0].pre_registered_primary_null_outcome.
+  Both fall once the large-b routes are tried (S-2).
+EVIDENCE: size_tables.md Table 1b.
+FIX: fixes.json S-15.
+
+ID: S-16
+SEVERITY: MINOR
+LOCATION: note lines 142-153 (D4.8).
+DEFECT: Against the pre-registration's Part 9, the plan's Part 10 and D4's own rulings, D4.8 omits: (a) U2's reading
+  (P2) and its consequence for L5: on the forecast level every U2 verdict, U2's equivalence bound for an absence claim
+  (PR-1.3), T1.2's floor under the ruled test and PR-3.1's date-block intervals (the factorial's included) are
+  conditional on the fitted forecasts, and the method-level question is carried only by replication; (b) U1's
+  statistic pending the Overtoad's ruling on P1, and what L5 does meanwhile (S-1); (c) R1's and U1's block construction
+  (S-4); (d) the SESOI_u,h values (Part 9's first item) at the values the Overtoad set at 2026-12-04T07:21:04Z (c 5 bp;
+  U2's Sharpe 0.40 to 0.45), which T1.2's levels must include; (e) T1.3's Monte Carlo design and the stopping rule
+  (Part 9 names both; item 3 names T1.2 and omits the stopping rule); (f) the plan's negative control (pass rate at most
+  the test's size) read against the ruled route's measured residual; (g) item 5 recommends HC1 for E7 at every horizon,
+  while the ratified E7 row reads "HAC-estimated" coefficients and PR-1.2e governs HAC on an overlapping target (HC1 is
+  HAC with no lag only at h 1); (h) item 8 leaves "Whether the model confidence set is reported" to L5 while R4 rules
+  it reported at h 1 only.
+EVIDENCE: preregistration_phase1.md lines 802-815 (Part 9); the plan lines 707-720 (Part 10) and 65 (E7 row);
+  reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md (07:21:04Z row).
+FIX: fixes.json S-16a+S-16c (item 8 reworded, items 9 to 13 added) and S-16b (item 5).
+
+ID: S-17
+SEVERITY: MINOR
+LOCATION: note lines 155-172 (D4.9).
+DEFECT: Departures from the line's brief (tmp/reeval/briefs/L2_D4.md) and from its own decision rules not disclosed:
+  (a) the reversal of DR-10's last sentence (S-3); (b) R3 not computed on the forecast-level series (S-8); (c) Bartlett
+  lags beyond L_B not tried at the method level (S-2); (d) the brief asks for a size check of every ruled test "at each
+  horizon of the grid", and E7's check covers h 1 to 5 on the one-ticker designs only (stated in D4.6, not listed here);
+  (e) the U1 probe's coverage (light readout, gross, zero drift: S-6); (f) the L1 catalog read had sha256 eb71a919...
+  (the catalog's l1_catalogue record), neither the committed version (7a2aeb0b...) nor the copy frozen for this review
+  (a75448b5..., L1 utc 03:04:16Z); the 9 cited claims are identical in both and PASS in both verifications.
+  Disclosed correctly: OpenAlex for one first author, the whitespace-insensitive title, the OCR, the post hoc items.
+EVIDENCE: the brief; the decision rules; lane: out/l1_claims_frozen.json, out/l1_claims_head.json; git show HEAD.
+FIX: fixes.json S-17.
+
+ID: S-18
+SEVERITY: MINOR
+LOCATION: note line 8 (header: only the 01:35:00Z rulings); line 78 ("even net of c = 10 bp ... it reaches 0.28");
+  size_tables.md Table 5 ("net of c = 10 bp"); util/ad-hoc/2026-12-04_lmu_reeval_l2_size_sims.py:85.
+DEFECT: The values changed after the line ran (2026-12-04T07:21:04Z: c 5 bp; U2's Sharpe 0.40 rising to 0.45). In D4
+  they touch only U1's net-of-cost rejection rates (Table 5's last column and line 78), computed at 10 bp; at 5 bp they
+  lie between the 10 bp column and the gross one (0.082 to 0.282 and 0.242 to 0.292 at the largest), not recomputed.
+  No ruling changes (DR-5 reads the gross boundary; no D4 number uses U2's Sharpe values or any SESOI). The note does
+  not mention the change.
+EVIDENCE: preregistration_phase1_log.md (07:21:04Z row); the note (no other cost or Sharpe value in D4).
+FIX: fixes.json S-18a and S-18b.
+
+ID: S-19
+SEVERITY: MINOR
+LOCATION: note line 64 (D4.2: "a truncation bias the fixed-b critical values do not correct: they account for the
+  estimator's randomness, not its bias (kv2005: kv-c1, kv-c2; llsw2018: llsw-c7)").
+DEFECT: None of the three excerpts says this; they support only that size distortions grow with persistence and
+  shrink with bandwidth. The bias formula is the line's derivation; checked here: for an equal-weight h-overlapping sum
+  the Bartlett estimator at lag L >= h - 1 has relative bias -(h^2 - 1) / (3 h (L + 1)), about h / (3 (L + 1)) as
+  stated.
+EVIDENCE: the three excerpts (lane: catalog_dump_claims.txt); the derivation (sum over j of (j/(L+1))(h-j)/h).
+FIX: fixes.json S-19.
+
+ID: S-20
+SEVERITY: MINOR
+LOCATION: note line 105 (D4.5: "P = T at fold 0 ..., Nagel's regime").
+DEFECT: nagel-c1 states the result for P >> T; the RFF readout reaches P = T only at fold 0 and has P < T in later folds,
+  the edge of Nagel's regime, not inside it.
+EVIDENCE: catalog l1_cited nagel-c1.
+FIX: fixes.json S-20.
+
+ID: S-21
+SEVERITY: MINOR
+LOCATION: line L1's catalog entry patton2011, claim patton-c5 (locator "Section 2.3"), cited by key at note line 91.
+DEFECT: In the shared raw bytes (sha256 d5c29cd7...), "It has long been known that squared returns are a quite noisy
+  proxy" opens Section 2.2 ("Using better volatility proxies"), PDF p. 10; Section 2.3 starts later. An observation for
+  line L1's review (its page is right).
+EVIDENCE: lane: text/patton2011_l2.pdftotext.json.
+FIX: none here (line L1's catalog).
+
+ID: S-22
+SEVERITY: NIT
+LOCATION: the catalog (claims in util/ad-hoc/2026-12-04_lmu_reeval_l2_claims.py).
+DEFECT: Eight locators name the wrong section of the fetched version (the excerpts are verbatim): pat-c9, pat-c10 and
+  pat-c13 are in Section 2's preamble (PDF p. 7), before Section 2.1 starts on p. 8; gw-c1 is comment 2 on Theorem 1 in
+  Section 3.2 (not 3.1); gw-c2 is in Section 3.2.1 "Null hypothesis" (not 3.1); db-c1 opens Section 2 "Forecast
+  Comparisons" (not Section 1); kv-c3 and kv-c7 are in Section 3.3 "Asymptotic Critical Values" of the working paper
+  (not Section 4). The verifier checks presence, not locators.
+EVIDENCE: lane: scripts/locator_check.py, out/locators.txt and the section offsets logged in LOG.md.
+FIX: Editor: correct the locators in the claims script, re-verify, rebuild the catalog and the files that record its
+  sha256 (d4_rulings.json, SHA256SUMS, outputs_manifest.json, sources_verify_report.txt).
+
+ID: S-23
+SEVERITY: NIT
+LOCATION: note line 186 (gw2006 "EconWPA working paper 0308001 (August 2003; ...)"); line 194 (cw2007 row) and line 158
+  (D4.9 author-order note); line 66 ("consistent with Harvey, Leybourne and Whitehouse's finding that the problem is a
+  small-sample one (hlw-c1, hlw-c9)").
+DEFECT: The fetched gw2006 copy says "This version: April 2003" (August 2003 is EconWPA's archive month). TWP 326's title
+  page lists Todd E. Clark first while Crossref and NBER list Kenneth D. West first; the identifier check confirms the
+  registry, not the title page, and D4.9 discloses only TWP 144's analogous case. hlw-c1 and hlw-c9 do not say the
+  problem is a small-sample one (the paper's title does).
+EVIDENCE: lane: text/gw2006.pdftotext.json p. 1, text/cw2007.pdftotext.json p. 1, out/identifiers.json (NBER meta).
+FIX: Editor: optional wording in the D4.10 table and the catalog's version text.
+
+ID: S-24
+SEVERITY: NIT
+LOCATION: note line 54 (D4.1: "Its inference route, lag set and critical values are R2's (Part D4.2), per horizon.") and
+  throughout.
+DEFECT: The note names its rulings R1 to R6 and its routes R1 to R3. "R2's (Part D4.2)" means Ruling R2, which rules route
+  R1; a reader can take it for route R2 (Bartlett). The tables and d4_rulings.json use route names (R1_nob, R2_L_A).
+EVIDENCE: the note, Parts 1 and D4.1 to D4.6.
+FIX: fixes.json S-24; the editor may rename the rulings (for example D4-R1 to D4-R6) throughout.
+
+======================================================================================================================
+Verdicts asked of this lane
+
+P1 (U1's forward demeaning): SOUND-WITH-CHANGES. The oversizing of PR-1.3's statistic is real and, for a reversal-leaning
+  forecast, a systematic bias (S-6a); forward demeaning is a valid test of the no-skill null in every case checked, but
+  it is a change of statistic (PR-1.3 fixes the demeaning), so it needs the Overtoad, as the note says. As stated it is
+  wrong on the drift (the last raw block), unchecked on the heavy readout and under drift, and computed on overlapping
+  blocks (S-4); state it exactly and size-check it so before the Overtoad sees it.
+P2 (U2's forecast-level reading): SOUND-WITH-CHANGES. The forecast-level reading is what PR-1.3's words ("the fitted
+  forecast ... a test of the forecasts as made, of Giacomini and White's kind") and GW's null (3) (conditional on F_t)
+  say, but its stated premise is false: the method-level null was not untestable, an admitted route the line did not
+  try (Bartlett at b near 1) holds it to about 0.10 to 0.13 (S-2); and its cited support is the wrong excerpt (S-3).
+  The 0.38 to 0.70 and 0.38 to 0.57 ranges are both right for the routes tried (S-15). Restate P2 to the Overtoad as a
+  choice between two admissible readings with measured sizes: the forecast level with R1 on in-fold blocks (at or below
+  nominal at long horizons, S-4) or the method level with R2 at b near 1 (residual 0.10 to 0.13, lower power). Either
+  way L5 must state that a U2 rejection, an equivalence bound and every PR-3.1 interval on one dataset is conditional on
+  its fitted forecasts or carries the residual, and that the method's generality rests on replication (S-16a).
+Overall: YES-WITH-FIXES. Sources: 12 of 12 byte-identical; 65 of 65 excerpts found (9 by eye on the scans); 21 of 21
+  identifiers resolve; 9 of 9 L1 claims stand. S-1 and S-2 block landing until fixed; neither overturns a ruled U2 route.
