@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 S = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R8A.KEhEbh"
 VERB, FIXED = S + "/verbatim_r7", S + "/rebuild/util/ad-hoc"
@@ -34,6 +35,7 @@ P = "2026-10-10_phase12_r7_"
 R7A = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R7A.5JjGiQ"
 OLD_T = str(Path.home()) + "/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/"
 NEW_T = str(Path.home()) + "/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/subagents/"
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 L7 = S + "/L7.md"
 L6 = S + "/L6.md"
 R6 = S + "/at_edf/reports/e2e-canopy-2026-09-02/pacer-merged-live/README.md"

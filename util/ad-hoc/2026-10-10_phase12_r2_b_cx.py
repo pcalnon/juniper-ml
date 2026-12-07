@@ -14,6 +14,7 @@
 import os
 import subprocess
 import sys
+import subprocess, sys, os
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 REPO = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"

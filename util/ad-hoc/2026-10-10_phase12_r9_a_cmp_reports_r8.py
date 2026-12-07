@@ -34,6 +34,7 @@ import sys
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 T = str(Path.home()) + "/.claude/projects/-home-pcalnon-Development-python-Juniper-juniper-ml--claude-worktrees-distributed-giggling-clarke/60fd9f01-0659-4302-90c1-952ce784c71d/subagents/agent-{}.jsonl"
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 
 def last_assistant_text(path):

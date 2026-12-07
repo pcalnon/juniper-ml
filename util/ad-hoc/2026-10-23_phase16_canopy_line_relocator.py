@@ -31,6 +31,7 @@ SKIPPED, UNKNOWN-FILE, NOFILE for a bare reference with no ``<file>:<a>`` refere
 or PORT for a bare reference that is one of the arc's service ports), the new range when one exists, and 60
 characters of context either side. The file attribution is a heuristic, not a parser of the
 prose: a row's file and revision are to be read against its context, and a NOFILE row by hand.
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
     python3 util/ad-hoc/2026-10-23_phase16_canopy_line_relocator.py --diff D --text T [--old-label 25c5c887] [--self-test]
 
@@ -53,6 +54,8 @@ BARE = re.compile(r"(?<![\w.]):(\d+)(?:-(\d+))?")
 QUALIFIER = re.compile(r"^[^;)]{0,40}?\bat\s+`([^`]+)`")
 # The arc's service ports: the trio (8051, 8101, 8202) and the verify legs (8052, 8053, 8058, 8059).
 KNOWN_PORTS = {8051, 8052, 8053, 8058, 8059, 8101, 8202}
+
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 
 def parse_diff(text):
     """Return {path: [(old_start, old_len, new_start, new_len), ...]} from a -U0 diff."""
@@ -122,6 +125,7 @@ def scan(text, hunks, old_label):
             rev = q.group(1) if q else None
             for m in re.finditer(r"%s|%s" % (NAMED.pattern, BARE.pattern), body):
                 ctx_lo = max(0, span.start() - 60)
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
                 if m.group(1):
                     fname, a, b = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
                     last_file = fname
@@ -138,6 +142,9 @@ def scan(text, hunks, old_label):
                 else:
                     continue
                 row = {"file": fname, "old": [a, b], "rev": rev or old_label, "context": " ".join(para[ctx_lo : span.end() + 60].split())}
+                row = {"file": fname, "old": [a, b], "rev": rev or old_label,
+                       "context": " ".join(para[ctx_lo:span.end() + 60].split())}
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
                 if rev and rev != old_label:
                     row["status"] = "SKIPPED"
                 elif fname.endswith(".js"):
@@ -182,6 +189,8 @@ def self_test():
         bad.append(("range 9-12 across an insertion", (None, True), rng))
     # The scan: an inherited file, a bare reference with no file before it, a port, and a reference read elsewhere.
     text = "A claim (`dashboard_manager.py:11`, `:25`) holds.\n\n" "Another (`:30`) on `:8052`, and (`:40` at `4f69524b`).\n\n" "A ``double`` span, then (`dashboard_manager.py:50`).\n"
+    )
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
     rows = scan(text, {"src/frontend/dashboard_manager.py": hunks}, "25c5c887")
     got = [(r["file"], r["old"], r["status"], r.get("new")) for r in rows]
     want = [
@@ -198,6 +207,7 @@ def self_test():
         print("FAIL", b)
     total = len(cases) + 3
     print("self-test:", "PASS" if not bad else "FAIL", f"({total - len(bad)} of {total})")
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
     return 0 if not bad else 1
 
 

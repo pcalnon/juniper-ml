@@ -42,6 +42,31 @@ directory holds what Phase 16 used to re-derive that text's claims against canop
 - **Three references the second version missed**, in one paragraph after a double-backticked span, now have rows:
   `test_poll_gating.py:228-230` (unchanged), `dashboard_manager.py:2645` (now `:2647`) and `CHANGELOG.md:244-252` (now
   `:333-341`), all lines of the merge and none cited by Phase 16.
+
+## Reading the relocation
+
+- **Heuristic file attribution.** A bare `:N` reference inherits the last file named in its paragraph. That works
+  for most of the text, but it is not a parser of the prose.
+- **Known misattributions**, which Phase 16 did not move, and which its text cites correctly (round 1, Lanes 16P-A
+  and 16P-C):
+  - three MOVED rows attributed to `CHANGELOG.md` (`:474`, `:2500`, `:4747-4750`), and one SKIPPED row there
+    (`:4761`), which are `dashboard_manager.py` at `4f69524b`;
+  - four UNCHANGED rows attributed to `metrics_panel.py` (`:474`, `:2500`, `:4747-4750`, `:4761`), the same parent
+    lines in F-CANOPY-073's paragraph;
+  - two `dashboard_manager.py` rows (`:3527-3529`, `:3748-3750`) read at the 0.7.0 and 0.8.0 tags;
+  - the manual's `:175` attributed to `dashboard_manager.py`, and its `:157-162` to `DEMO_MODE_QUICK_START.md`;
+  - `canopy_constants.py:476-491`, F-CANOPY-067's Phase 10 citation, made before canopy#731;
+  - one row whose `rev` reads `:966`, the qualifier pattern having read "called at `:966`" as a revision.
+- **NOFILE rows** (12) are bare references whose paragraph names no file before them. By hand, seven are lines of the
+  merge (`dashboard_manager.py:588` and `:2893-2900`, both unchanged in content at `afed03f0`, the second moved +2; the
+  manual's `:175`, `:176`, `:321` twice and `:168`, unchanged), and five were read elsewhere (`:474`, `:2491` and
+  `:4762` at `4f69524b`; the 0.8.1 manual's `:171-172` and `:276`).
+- **PORT rows** (15) are the legs' and the trio's ports, not line references.
+- **SKIPPED rows** were read at another revision (`4f69524b`, `v0.8.1`), or are the renderer's
+  `dash_renderer.dev.js`, which is not canopy's.
+- **A file the diff does not name** is unchanged between the two commits, so its references read UNCHANGED.
+>>>>>>> dee7b01c0 (freeze: canopy E2E ledger Phase 16 (the Linux host's 2026-10-10 checks on canopy#731's merge, ported), round 1 (local, never pushed))
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 - **TOUCHED would mean** that a hunk of the diff overlapped the cited lines; no reference was.
 
 ## What Phase 16 read by hand

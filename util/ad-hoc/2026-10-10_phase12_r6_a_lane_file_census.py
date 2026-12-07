@@ -22,6 +22,7 @@ from pathlib import Path
 SCR = Path("/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad")
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
 CANOPY = str(Path.home()) + "/Development/python/Juniper/juniper-canopy"
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 env = dict(os.environ, TMPDIR=str(SCR / "lane12R6A.EYWGbA"))
 ARCHIVED = {
     "lane12R5A.a1GyI5": {"bin/cadence.py", "bin/extract_canopy.py", "bin/extract_ml.py", "bin/pair_run.py", "bin/prescreen_changed.py"},

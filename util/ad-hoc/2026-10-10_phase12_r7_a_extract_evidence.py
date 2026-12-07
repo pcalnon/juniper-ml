@@ -16,6 +16,7 @@ import subprocess
 from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrite.py
 
 W = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 S = "/tmp/claude-1000/-home-pcalnon-Development-python-Juniper-juniper-ml/afdd6855-d0bf-4031-ba5a-00221554bed6/scratchpad/lane12R7A.5JjGiQ/ev"
 os.makedirs(S, exist_ok=True)
 D = "reports/e2e-canopy-2026-09-02/pacer-merged-live/"

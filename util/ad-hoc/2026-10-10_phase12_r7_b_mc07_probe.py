@@ -20,6 +20,7 @@ from pathlib import Path  # added by 2026-10-24_phase16_home_path_literal_rewrit
 SCR = os.path.dirname(os.path.abspath(__file__))
 os.environ["TMPDIR"] = SCR
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 for fn in ("2026-09-22_m_candidates_07_row_check.json", "2026-09-22_m_candidates_07_theme_diagnosis.json"):
     r = subprocess.run(["git", "-C", WT, "show", f"edf8984a:reports/e2e-canopy-2026-09-02/transcripts/{fn}"], capture_output=True)
     raw = r.stdout.decode("utf-8", "replace")

@@ -19,6 +19,7 @@ from pathlib import Path
 
 S = Path(__file__).resolve().parent.parent
 WT = str(Path.home()) + "/Development/python/Juniper/juniper-ml/.claude/worktrees/distributed-giggling-clarke"
+>>>>>>> 8d396d964 (freeze: canopy E2E ledger Phase 16 (the port), round 1's pass applied; the Linux-host handoff, the handoff chain, round 1's records and probes (local, never pushed))
 env = dict(os.environ, TMPDIR=str(S))
 OUT = S / "changed_at3e"
 names = subprocess.run(["git", "-C", WT, "diff", "--name-only", "2a69b817", "3e755469", "--", "*.py"], capture_output=True, text=True, env=env, check=True).stdout.split()
