@@ -64,6 +64,27 @@ Across `.md` / `.markdown` / `.rst` / `.txt` files:
 
 External URLs (`http`, `https`, `mailto`) and embedded images are skipped.
 
+### Heading anchors
+
+A same-file fragment (`#cafe`) and a fragment into another `.md` or `.markdown` file must equal the heading id. `_heading_to_anchor` in [`check_doc_links.py`](juniper_doc_tools/check_doc_links.py) builds that id, and the checker compares the fragment as written.
+
+1. Strip the heading and lowercase it.
+2. Normalize with NFKD, then drop every character that is not a Unicode word character, whitespace, or a hyphen. A combining mark left by NFKD drops in that pass, so `Café` is `cafe` and `Ångström` is `angstrom`. A letter NFKD does not split stays, so `Straße` is `straße` and `øl` is `øl`. An underscore stays. An ampersand, a backtick, and a period drop.
+3. Turn each whitespace character into one hyphen. A hyphen in the middle stays, including a run of them. Nothing collapses `--` into `-`.
+4. Strip hyphens from either end.
+
+| Heading text | Id | Reported missing |
+|---|---|---|
+| `Café` | `cafe` | `#café`, `#Cafe` |
+| `- Warning -` | `warning` | `#-warning`, `#warning-`, `#--warning--` |
+| `Left -- right` | `left----right` | `#left-right` |
+| `Design & the model` | `design--the-model` | `#design-the-model` |
+| `` `predict_merge.py` operator contract `` | `predict_mergepy-operator-contract` | `#predict_merge.py-operator-contract` |
+
+The hashes are the first characters on the line, so a heading with leading spaces adds no id. A heading line inside a fence is still an id. A link inside a fence is skipped. A second copy of a heading keeps the same id: `#dup` matches both, and `#dup-1` is reported missing.
+
+The error text and the CI command are in [Heading anchors](../docs/REFERENCE.md#heading-anchors).
+
 ## Status
 
 **Live** on PyPI, published independently of the meta-package on `juniper-doc-tools-v*` tags. Adopted
