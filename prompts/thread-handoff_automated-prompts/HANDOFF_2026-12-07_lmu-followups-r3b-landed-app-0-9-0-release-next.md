@@ -2,9 +2,10 @@
 
 **Written**: 2026-12-07 ~18:12Z (`date -u`) by session `peppy-nibbling-seal`.
 - **Worktrees**: juniper-ml `/home/pcalnon/Development/python/Juniper/juniper-ml/.claude/worktrees/peppy-nibbling-seal`
-  (branch `worktree-peppy-nibbling-seal`; nothing committed locally); juniper-recurrence
-  `/home/pcalnon/Development/python/Juniper/worktrees/juniper-recurrence--feat--r3b-app-alignment--20261207-1116--5dbda748`
-  (branch `feat/r3b-app-alignment`, merged; remove it once its `tmp/` is checked: it holds nothing).
+  (branch `worktree-peppy-nibbling-seal`; nothing committed locally; its `tmp/r3b/` holds the venvs). The
+  juniper-recurrence worktree `juniper-recurrence--feat--r3b-app-alignment--20261207-1116--5dbda748` is REMOVED (no
+  `tmp/`, only caches; its 12 files were blob-identical to `main`), with its local branch; GitHub deleted both remote
+  branches on merge.
 - **Durable copy** (survives `git worktree remove`): the primary checkout's
   `tmp/lmu-followups-20261204/s-peppy-nibbling-seal/`: every script, log, PR body and mutation record of this session.
 - **Merge approval**: granted by the Overtoad for this arc (again on 2026-12-07). **Every PyPI gate is the Overtoad's:
