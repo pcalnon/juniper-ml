@@ -1,0 +1,228 @@
+{
+  "activation": {
+    "activated_utc": "2026-12-04T03:05:00Z",
+    "blas": {
+      "numpy_build": {
+        "blas": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+          "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+          "name": "blas",
+          "openblas configuration": "unknown",
+          "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+          "version": "3.9.0"
+        },
+        "lapack": {
+          "detection method": "pkgconfig",
+          "found": true,
+          "include directory": "/opt/miniforge3/envs/JuniperCascor1/include",
+          "lib directory": "/opt/miniforge3/envs/JuniperCascor1/lib",
+          "name": "lapack",
+          "openblas configuration": "unknown",
+          "pc file directory": "/opt/miniforge3/envs/JuniperCascor1/lib/pkgconfig",
+          "version": "3.9.0"
+        }
+      },
+      "numpy_imported_before_activate": false,
+      "requested_threads": "1",
+      "runtime": [
+        {
+          "config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=128",
+          "corename": "Zen",
+          "library": "/opt/miniforge3/envs/JuniperCascor1/lib/libopenblasp-r0.3.34.so",
+          "num_threads": 1,
+          "parallel": 1,
+          "symbol_prefix": "openblas_"
+        }
+      ]
+    },
+    "interpreter": {
+      "build": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:08:32) [GCC 15.3.0]",
+      "executable": "/opt/miniforge3/envs/JuniperCascor1/bin/python",
+      "flags": {
+        "dont_write_bytecode": 1,
+        "ignore_environment": 0,
+        "isolated": 0,
+        "no_user_site": 0
+      },
+      "gil_enabled": true,
+      "prefix": "/opt/miniforge3/envs/JuniperCascor1",
+      "python": "3.14.7",
+      "sys_dont_write_bytecode": true
+    },
+    "packages": {
+      "numpy": "2.5.3",
+      "pyyaml": "6.0.3",
+      "scipy": "1.17.1",
+      "scipy_imported": false
+    },
+    "pins_verified": {
+      "app": {
+        "distribution": "juniper-recurrence",
+        "files_verified": 23,
+        "identical_to_wheel": true,
+        "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+        "version": "0.8.1",
+        "wheel_sha256": "2ad61d213e1b06fa1027e99ca91f5657691f12f2dc957397c72815aa710c54b2"
+      },
+      "data_client": {
+        "distribution": "juniper-data-client",
+        "files_verified": 5,
+        "root": "/home/pcalnon/Development/python/Juniper/juniper-data-client",
+        "validate_npz_contract": "juniper_data_client/contract.py",
+        "version": "0.6.0"
+      },
+      "harness": {
+        "path": "util/ad-hoc/2026-12-01_lmu_equities_harness.py",
+        "sha256": "3f76d3661adac2ffff8ebf104d83165d821eb60f90a3d02c99b2d11add5408e1"
+      },
+      "model": {
+        "distribution": "juniper-recurrence-model",
+        "files_verified": 9,
+        "module_file": "tmp/reeval/pins/model/juniper_recurrence_model/__init__.py",
+        "module_version": "0.6.0",
+        "pin_root": "tmp/reeval/pins/model",
+        "version": "0.6.0",
+        "wheel": "juniper_recurrence_model-0.6.0-py3-none-any.whl",
+        "wheel_sha256": "f4345b9cc2129a0e5f0646e5db537862964746fc2508e553f8d2be4c2eea8e5e"
+      },
+      "model_core": {
+        "distribution": "juniper-model-core",
+        "files_verified": 18,
+        "root": "/opt/miniforge3/envs/JuniperCascor1/lib/python3.14/site-packages",
+        "version": "0.3.2"
+      }
+    },
+    "prereg": {
+      "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+      "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+    },
+    "thread_env": {
+      "GOTO_NUM_THREADS": null,
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "models": 4,
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba",
+    "version": "v1.0"
+  },
+  "reps": 1000,
+  "run": "B",
+  "seed_entropy": 9070401,
+  "statistic": "T_max (Hansen, Lunde and Nason 2011), stationary bootstrap at PR-3.1's b, B 2,000",
+  "summary": {
+    "1": {
+      "alpha_0.05": {
+        "mc_se": 0.006122009474020765,
+        "n": 1000,
+        "p": 0.039
+      },
+      "alpha_0.10": {
+        "mc_se": 0.008724161850859944,
+        "n": 1000,
+        "p": 0.083
+      },
+      "b_mean": 15.380787187159704
+    },
+    "10": {
+      "alpha_0.05": {
+        "mc_se": 0.008819013550278738,
+        "n": 1000,
+        "p": 0.085
+      },
+      "alpha_0.10": {
+        "mc_se": 0.011353237423748346,
+        "n": 1000,
+        "p": 0.152
+      },
+      "b_mean": 23.863083854073782
+    },
+    "2": {
+      "alpha_0.05": {
+        "mc_se": 0.007147307185227175,
+        "n": 1000,
+        "p": 0.054
+      },
+      "alpha_0.10": {
+        "mc_se": 0.009775019181566858,
+        "n": 1000,
+        "p": 0.107
+      },
+      "b_mean": 15.621694019400932
+    },
+    "21": {
+      "alpha_0.05": {
+        "mc_se": 0.008819013550278738,
+        "n": 1000,
+        "p": 0.085
+      },
+      "alpha_0.10": {
+        "mc_se": 0.011850696182081457,
+        "n": 1000,
+        "p": 0.169
+      },
+      "b_mean": 42.66661650637553
+    },
+    "3": {
+      "alpha_0.05": {
+        "mc_se": 0.008014923580421713,
+        "n": 1000,
+        "p": 0.069
+      },
+      "alpha_0.10": {
+        "mc_se": 0.010276186062932104,
+        "n": 1000,
+        "p": 0.12
+      },
+      "b_mean": 16.109794840382932
+    },
+    "42": {
+      "alpha_0.05": {
+        "mc_se": 0.009815090422405696,
+        "n": 1000,
+        "p": 0.108
+      },
+      "alpha_0.10": {
+        "mc_se": 0.012227469075814503,
+        "n": 1000,
+        "p": 0.183
+      },
+      "b_mean": 84.022
+    },
+    "5": {
+      "alpha_0.05": {
+        "mc_se": 0.008226238508577295,
+        "n": 1000,
+        "p": 0.073
+      },
+      "alpha_0.10": {
+        "mc_se": 0.011534123287012324,
+        "n": 1000,
+        "p": 0.158
+      },
+      "b_mean": 16.78213189647338
+    },
+    "63": {
+      "alpha_0.05": {
+        "mc_se": 0.010313049985334114,
+        "n": 1000,
+        "p": 0.121
+      },
+      "alpha_0.10": {
+        "mc_se": 0.013120937466507492,
+        "n": 1000,
+        "p": 0.221
+      },
+      "b_mean": 126.0
+    }
+  },
+  "wall_seconds": 88.60970187187195
+}

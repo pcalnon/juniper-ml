@@ -1738,6 +1738,11 @@ jobs:
           # its own), and that the installed hooks refuse commit, --no-verify, amend, revert, cherry-pick, merge and a
           # rebase of a diverged main. Stdlib only; git and sh.
           python3 -m unittest -v tests/test_local_main_sync.py
+          # tests/test_local_main_missing_ref.py: a missing refs/heads/main is not LEVEL, and repair --apply
+          # does not create it. repair --apply --no-fetch exits 2 when refs/remotes/origin/main is gone and
+          # does not report LEVEL. The ahead/behind counts stay 0 when take_snapshot returns early, so the
+          # level arm would otherwise claim the mirror is healthy. Stdlib only; git.
+          python3 -m unittest -v tests/test_local_main_missing_ref.py
 
       - name: Run bash regression tests
         id: run-bash-regression-tests
