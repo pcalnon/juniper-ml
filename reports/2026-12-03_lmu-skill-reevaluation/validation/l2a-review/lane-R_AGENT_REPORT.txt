@@ -1,0 +1,17 @@
+Lane R (recomputation) review of L2 part A: 0 BLOCKER, 3 MAJOR, 7 MINOR, 1 NIT (tmp/reeval-l2r/lane-R/findings.txt; 18 validated fixes in fixes.json).
+
+Re-derived, matched:
+- Own implementations agree with the line's on shared inputs (14 checks): Bartlett/HLN, fixed-b (KV Table I within 0.013 to b 0.3), block t, paths/series (bit-equal), DM/CW, PW length, stationary bootstrap, MCS, M2.
+- All 3,664 pooled cells and Tables 1 to 9 recompute exactly from the raw records (sha256 checked); the calibration run, three skipped chunks and all 224,000 records' U1 fields reproduce bit for bit.
+- Own sims, seeds 60617 and 2718281, every design, readout and horizon: cells agree within MC error (12 of 1,792 with |z| > 3); U3 (0.057 at h 1), MCS, E7 and the method-level failure replicate.
+
+Most important:
+- R-1: R1 and U1 "non-overlapping" blocks overlap at fold ends (B 24 vs 20 at h 63); strict samples cut R1's long-h worst cell 0.067-0.072 to 0.050-0.056, SIZE-OK at h 10-63.
+- R-2: admitted Bartlett at b = 1 (never tried) cuts the method-level failure from 0.38-0.70 to 0.11-0.14 and is SIZE-OK at h 1-5 where R1 is not; "fails every admitted route (0.38-0.70)" and D4.8's "nothing more robust than R1" are false.
+- R-4: forward demeaning credits drift once per fold (weights sum to the last block's position); dropping each fold's last block fixes it.
+- c = 5 bp (line's runs re-made): Table 5's net column 0.142-0.287 (was 0.082-0.282); no ruling changes; U2's Sharpe values enter no D4 number.
+- R-3, R-6, R-7: L_2h omitted (it wins h 1 under DR-3); the MCS checked at the wrong level (h 2 passes); R3 never run on the ruled series.
+
+P1: sound-with-changes (oversizing real; forward demeaning valid only at zero drift, light-only evidence; conservative at long h). P2: sound-with-changes (0.38-0.70 = every named route, 0.38-0.57 = DR-3's choice; the forecast-level reading stands, failure overstated).
+
+Overall: yes-with-fixes. CPU about 3.7 CPU-hours (incl. ~6 min wasted by two aborted runs; one 3-minute 5th process).
