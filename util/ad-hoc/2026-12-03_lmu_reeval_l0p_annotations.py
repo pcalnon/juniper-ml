@@ -11,7 +11,7 @@ Created: 2026-12-03
 Status: ad-hoc -- investigation (LMU skill-study reevaluation arc: line L0-P, the annotations' disposition)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Part 5: the specification);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.0; PR-8.1, PR-8.2);
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.1; PR-8.1, PR-8.2; written against v1.0, and v1.1 changes none of these rules);
          notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-VS-VOELKER-2019-IMPLEMENTATION-AUDIT.md (the L0 note);
          util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py (activate(): the pre-registration and pin check)
 
@@ -64,10 +64,10 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 HELPER = REPO / "util" / "ad-hoc" / "2026-12-03_lmu_reeval_pinned_env.py"
 
-#: The Phase-1 pre-registration this script was written against (v1.0; PR-0.3, PR-8.1).
+#: The Phase-1 pre-registration this script checks (v1.1; written against v1.0; PR-0.3, PR-8.1).
 PREREG_PATH = "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
-PREREG_VERSION = "v1.0"
+PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+PREREG_VERSION = "v1.1"
 
 PAPER = REPO / "papers" / "NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper.pdf"
 ANNOTATED = REPO / "papers" / "NeurIPS-2019-legendre-memory-units-continuous-time-representation-in-recurrent-neural-networks-Paper_annotated.pdf"

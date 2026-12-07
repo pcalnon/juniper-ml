@@ -1,0 +1,317 @@
+One-lane fidelity review (HIGH rigor) of the Phase-1 pre-registration v1.1, before its push
+Lane: tmp/reeval-v1_1-review/ (worktree snug-conjuring-meteor). Reviewed 2026-12-05.
+
+Under review: tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md, sha256
+  fb054b6464deab988c0f47d3fb97e1a52a5ca6fc6373990c43cd5595cd9c431c (checked before and after the review), against v1.0
+  reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+  8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba; and tmp/reeval/v1_1/plan_v0_7.md against the plan
+  notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (v0.6, sha256 b6e5b82e...).
+Rulings read: reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md, the rows of 2026-12-04T01:35:00Z
+  (3), 07:21:04Z (2) and 2026-12-05T10:01:10Z (4; uncommitted in the worktree); item 3 of
+  prompts/thread-handoff_automated-prompts/HANDOFF_2026-12-04_lmu-reeval-s2-v4-q7-landed-l1p2-scan-blocked-l2d4-review-prereg-v1-1-next.md;
+  P1 and P2 from "For the Overtoad" and D4.0 to D4.9 of
+  notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md (untracked here; sha256 bd8da238...,
+  "the L2 note" below); the candidate texts the Overtoad was shown, tmp/reeval/v1_1/SLOTS.md (sha256 28ed3967..., unchanged
+  since the drafter's SHA256SUMS).
+
+Counts: BLOCKER 0, MAJOR 1, MINOR 5, NIT 11. Fixes: fixes.json, 22 entries (16 on the pre-registration, 6 on
+plan_v0_7.md); each "old" occurs exactly once, none overlap; build_fixes.py applies them to copies in this lane
+(patched_preregistration_phase1_v1_1_FINAL.md, sha256 705b5d9e...; patched_plan_v0_7.md, sha256 b56be098...).
+Line numbers are FINAL's.
+
+======================================================================================================================
+FINDINGS
+======================================================================================================================
+
+ID: V11-1
+SEVERITY: MAJOR
+LOCATION: PR-1.3, U1 metric, lines 202-205 ("is still computed and displayed beside U1's verdict with its measured
+  size (0.063 to 0.288 at nominal 0.05 on line L2's synthetic designs: the L2 note's P1, option 1)"); U2 threshold,
+  lines 219-221 ("is reported beside every U2 verdict with its measured size and decides nothing: ... 3.764, at 0.069
+  to 0.124 against nominal 0.05 on line L2's synthetic designs").
+DEFECT: The rulings say only "with its measured size" (P1 row: "PR-1.3's statistic is still computed and displayed
+  beside it with its measured size"; P2 row: "reported beside every U2 verdict with its measured size"). FINAL's
+  appositive parentheticals identify that size with line L2's synthetic figures, so v1.1 silently settles the
+  drafter's own open question 2 (L2's figure, or a size L5 measures) by adding content no ruling holds. The L2 note
+  itself supports both readings: D4.3 has L5 report U1 "with this measured distortion beside it (0.063 to 0.289 ...)",
+  while D4.8 item 2 has a verdict reported "with that configuration's measured size beside it, as U1's is", and D4.9
+  says the synthetic designs "do not replace PR-3.8's calibration on L5's own configurations".
+EVIDENCE: the log rows of 2026-12-05T10:01:10Z (P1, P2); the L2 note D4.3 Ruling, D4.8 item 2, D4.9 "Synthetic
+  designs"; tmp/reeval/v1_1/AGENT_REPORT.txt open question 2. The figures themselves are right: size_tables.md Table
+  10 (option 1 light/heavy: largest 0.288 at h 21, smallest 0.063 at h 63) and Table 11 (b = 1 row: 0.069 heavy h 10 to
+  0.124 light h 63, each the largest over designs).
+FIX: fixes.json V11-1a, V11-1b: keep the figures, attribute them ("line L2 measured ... on its synthetic designs";
+  U1's at the gross no-skill boundary, as the L2 note states them; U2's as the per-horizon largest over designs), so
+  the text holds under either reading and leaves the choice to L5's pre-registration (PR-0.2; the L2 note's D4.8).
+
+ID: V11-2
+SEVERITY: MINOR
+LOCATION: PR-1.3, U1 metric, lines 195-196: "such a drift cancels exactly, and a constant position earns none of it in
+  expectation (though not in every sample, as under v1.0's statistic)".
+DEFECT: The clause moves "in expectation" from the constant position's score onto the drift it earns, so it says a
+  constant position earns some drift in some samples, contradicting "cancels exactly" in the same sentence. Under the
+  amended statistic the drift's contribution is zero in every sample (the weights on block returns sum to zero in each
+  fold); what is zero only in expectation is the constant position's score (from noise), which v1.0's statistic
+  makes zero in every sample. The L2 note states it so: "a constant position earns none of it (its score is zero in
+  expectation, though not, as under PR-1.3's statistic, in every sample)" (D4.3) and P1 option 2.
+EVIDENCE: algebra: score of a constant position p = p sum_j (r_j - mean_{k>j} r_k); with r = mu + e, mu cancels term
+  by term for every sample; the remainder p sum_j (e_j - mean_{k>j} e_k) has mean 0 and is non-zero in general.
+FIX: fixes.json V11-2 (the L2 note's own wording, v1.0 for PR-1.3).
+
+ID: V11-3
+SEVERITY: MINOR
+LOCATION: the proxy's noise floor is named F_h at lines 244, 402-407, 501, 503 and 915; v1.0's PR-2.4 already names
+  "the fitted-model floor F_h" at lines 480 and 486 (unchanged bytes).
+DEFECT: One symbol, two quantities. PR-2.4's E4 presence rule covers U3 ("the positive control on volatility
+  targets") and compares "the fitted-model floor F_h" with SESOI_U3,h, which v1.1 now defines with F_h, the noise floor.
+  The L2 note's notation (F_h) was imported without checking v1.0's.
+EVIDENCE: FINAL lines 480 ("SUPPORTED for u at h when the fitted-model floor F_h (T1.2, 80% power ...") and 486
+  ("F_h is also reported against PES_h,k"), against 244, 402-407, 501, 503, 915.
+FIX: rename the noise floor NF_h in v1.1's new text only (v1.0's bytes keep F_h), noting at its definition that it is
+  the L2 note's F_h and not PR-2.4's: fixes.json V11-3a+V11-4a, V11-3b, V11-3c, V11-3d+V11-4b, V11-3e. After them F_h
+  remains only at lines 480/486 and in that note (patched copy).
+
+ID: V11-4
+SEVERITY: MINOR
+LOCATION: U3 threshold, lines 244-245, and PR-3.1's theta, lines 501-502, both cite "ruling (d) as the Overtoad's
+  ruling of 2026-12-05T10:01:10Z reads it".
+DEFECT: The 10:01:10Z (d) row reads ruling (d) as putting "U3's threshold and its theta and q on the noise-corrected
+  scale, as line L2's D4.3 reads it". v1.1 never cites D4.3 for U3, so the ruling's qualifier is dropped. It matters:
+  D4.3 computes the bound on the linear (Fieller) form D = mean L_model - (1 + delta_3) mean L_baseline + delta_3 F_h,
+  equal to the corrected ratio's bound whenever mean L_baseline > F_h and never dividing by an excess loss near zero,
+  while the corrected ratio itself loses the protection v1.0's U3 metric rests on ("never negative, so a ratio of means
+  keeps its direction", line 237): L_b - F_h can approach 0 or turn negative with an estimated floor (D4.3: M2's
+  bias +0.15 on the stochastic-volatility design).
+EVIDENCE: the log row of 2026-12-05T10:01:10Z, (d); the L2 note D4.3 "The test's form" and "Its uncertainty"; grep
+  of FINAL: D4.3 cited once, line 320, for U1 only.
+FIX: carried in fixes.json V11-3a+V11-4a and V11-3d+V11-4b ("ruling (d) on the noise-corrected scale as the L2 note's
+  D4.3 reads it, by the Overtoad's ruling of 2026-12-05T10:01:10Z"). The L2 note is defined as "the L2 note" at
+  line 198, before both. No computational form is added to v1.1's own text.
+
+ID: V11-5
+SEVERITY: MINOR
+LOCATION: tmp/reeval/v1_1/plan_v0_7.md P01 (new status line) and P10 (Part 13, Q6's row).
+DEFECT: Both were written at the draft stage and not updated for the answers of 2026-12-05T10:01:10Z. P01 says v1.1
+  "carries the Overtoad's rulings of 2026-12-04", yet v1.1 carries the four 2026-12-05 rows too (its own version
+  line names them). P10 records Q6's ratification and the 07:21:04Z values but not the 10:01:10Z amendments to U1's
+  metric and U2's and U3's thresholds, which are Q6-table changes.
+EVIDENCE: plan_v0_7.md lines 44 and 173; FINAL line 6 and the 1.3 heading (line 174).
+FIX: fixes.json V11-5a, V11-5b.
+
+ID: V11-6
+SEVERITY: MINOR
+LOCATION: tmp/reeval/v1_1/plan_v0_7.md P07 (Part 1.2's E1 row; the table row at line 21, the section at lines 120-133,
+  and "carried into P07 and P09" at line 31).
+DEFECT: The brief asks for the plan changes v1.1 forces and nothing more; P07 labels itself "recommended". No PR-0.7
+  item departs from the E1 row (the J6 departure, (19), is from Part 11's factorial and P09 aligns it), and the J6
+  arm's result is not counted in E1's share, so adding it to the E1 row's share column puts a non-share item there.
+EVIDENCE: plan_v0_7.md's table ("recommended (the row lists E1's in-process corrections)"); FINAL PR-0.7 (19), Part 9
+  ("its result reported beside E1's share and not counted in it").
+FIX: fixes.json V11-6a, V11-6b, V11-6c remove P07 (patched copy: no "P07" left, P06 then P08).
+
+ID: V11-7
+SEVERITY: NIT
+LOCATION: PR-1.3, U2 threshold, lines 233-235 (the absence claim's "R2's one-sided 95% upper bound below m_U2").
+DEFECT: The drafter's open question 3 (which route gives the absence claim's upper bound). v1.1 already settles the
+  level: the P2 row reads "U2's verdicts" at the forecast level, and v1.1's PR-0.2 and Part 9 leave L5 "the test for
+  each comparison (within the null and the routes PR-1.3 fixes for U2)". So nothing is open but the wording.
+EVIDENCE: FINAL lines 40 and 906; the log's P2 row; the L2 note D4.8 item 9 (the equivalence bound is conditional on
+  the fitted forecasts at the forecast level).
+FIX: optional, fixes.json V11-7 ("read at the forecast level by the route U2's verdict takes at h").
+
+ID: V11-8
+SEVERITY: NIT
+LOCATION: PR-0.7 (18), line 115.
+DEFECT: (18) states "S2 on the inputs of the counted specification" but cites only the ruling of 2026-12-04T07:21:04Z;
+  S2 per specification is the (k2) reading of 2026-12-05T10:01:10Z (PR-5.2 at line 702 cites both).
+FIX: fixes.json V11-8.
+
+ID: V11-9
+SEVERITY: NIT
+LOCATION: U2 threshold, line 222: "reversing line L2's decision rule DR-10".
+DEFECT: The P2 row says "it reverses the last sentence of line L2's DR-10", not DR-10.
+FIX: fixes.json V11-9.
+
+ID: V11-10
+SEVERITY: NIT
+LOCATION: PR-2.1, SESOI_U2 (O2), lines 394-395.
+DEFECT: The (O2) row names "the conditional one (Campbell and Thompson's identity)"; v1.1 says "the identity's own
+  units" and never names Campbell and Thompson. (Also, as adopted from SLOTS.md O2-A: "S^2 and DeltaS2 are the
+  informed investor's average conditional squared Sharpe ratio" reads as if S^2 were the informed investor's ratio; in
+  the identity S^2 is the buy-and-hold investor's and S^2 + DeltaS2 the informed investor's. Left as adopted.)
+FIX: fixes.json V11-10 (names the identity only).
+
+ID: V11-11
+SEVERITY: NIT
+LOCATION: PR-2.1, SESOI_U2, line 388 ("(PR-1.3's values)").
+DEFECT: The version line says "Each change made after a result had been read is labeled post hoc where it is made";
+  the SESOI_U2 constants changed post hoc (the 07:21:04Z row) carry no label where they are made (the label is at
+  PR-1.3's parameter paragraph only).
+FIX: fixes.json V11-11.
+
+ID: V11-12
+SEVERITY: NIT
+LOCATION: version line (line 6, "with the values changed at 07:21:04Z") and PR-0.1 (line 36, "its values changed at
+  07:21:04Z").
+DEFECT: Only c and U2's Sharpe ratios changed at 07:21:04Z (delta_3 "stays 0.02"; the other values "stand as
+  ratified"); the 1.3 heading says so precisely, these two do not.
+FIX: fixes.json V11-12a, V11-12b.
+
+ID: V11-13
+SEVERITY: NIT
+LOCATION: U2 threshold, line 224: "a nested-model test such as Clark and West's ... is reported beside it".
+DEFECT: In v1.0 "it" was the test of the forecasts as made; after v1.1's insertion the nearest antecedent is the
+  method-level test.
+FIX: fixes.json V11-13 ("beside the forecast-level test").
+
+ID: V11-14
+SEVERITY: NIT
+LOCATION: tmp/reeval/v1_1/plan_v0_7.md P11 (new Part 14.6), lines 196-198.
+DEFECT: "U1's statistic demeaned by the later blocks' mean" omits the half of P1's definition that makes it drift
+  neutral (each fold's last block left out of the score; scoring it credits a constant drift once per fold), and
+  omits the displayed size. The drafter's draft log row (CHANGES.md, "Draft log row") has the same omission; it is
+  outside fixes.json's two files.
+FIX: fixes.json V11-14; the orchestrator mirrors it in the log row.
+
+ID: V11-15
+SEVERITY: NIT
+LOCATION: line 6 (630 characters) and line 185 (the U3 table row, 651).
+DEFECT: The repository's markdown line length is 512; v1.0's longest line is 510. No gate fails: pre-commit's global
+  exclude has reports/.* (markdownlint never runs there; the drafter's run shows "Lint Markdown files ... Skipped"),
+  and no CI step lints reports/. The table row cannot be wrapped without cutting carried text.
+FIX: none proposed (the orchestrator may wrap line 6 at a word boundary).
+
+ID: V11-16
+SEVERITY: NIT
+LOCATION: landing (not v1.1's bytes).
+DEFECT: (a) v1.1 cites the L2 note by path and section (P1, P2, D4.1 to D4.3); here it is untracked, its landing is
+  juniper-ml#2912 (the P1 row), and the local origin/main (3f0089e1) does not hold it: land v1.1 after #2912 merges and
+  confirm the merged note's P1, P2 and D4.1 to D4.3 still carry the figures v1.1 quotes (this copy: sha256 bd8da238...).
+  (b) The version line says "checked by a one-lane fidelity review" while the header's Review record names round 1
+  only; this review's archived record belongs in the log row (SLOTS.md "Fill-ins at landing"). (c) The 2026-12-05
+  log rows are uncommitted in the worktree; they must land with or before v1.1, whose header points to them.
+FIX: none in fixes.json.
+
+ID: V11-17
+SEVERITY: NIT
+LOCATION: tmp/reeval/v1_1/plan_v0_7.md P03 to P06, P09, P12 (edits to the plan's body).
+DEFECT: v0.6 aligned v1.0's seventeen departures by reference only (Part 14.5: "governs where its PR-0.7 lists a
+  departure from this plan's text (seventeen ...)"; the body unchanged but for spelling). v0.7 rewrites the body for
+  (18) to (20), so the plan would carry two alignment practices, and PR-0.7 (18) to (20) would quote plan text that
+  v0.7 no longer holds while (1) to (17) quote text it still holds. Either practice satisfies PR-0.6; P11 already
+  says "(both now say so)". The orchestrator's choice: keep the body edits (and say in 14.6 that (18) to (20) are
+  aligned in the body, (1) to (17) by reference), or follow v0.6 and keep only P01, P02, P08, P10 and P11.
+FIX: none proposed.
+
+======================================================================================================================
+ITEM 1. EVERY DIFFERENCE, MAPPED (own diff: diff_hunks.py, difflib with autojunk off; my_hunks.json, my_hunks.txt)
+======================================================================================================================
+46 line-level hunks; 71,235 of v1.0's 78,980 characters (78,981 bytes) sit in equal blocks. Each hunk maps to a ruling, a number a ruling
+moves, or the version bookkeeping the brief asks for:
+- bookkeeping: 1 (version line, sha256 line), 2 (owner-rulings pointer);
+- PR-1.3 ratified (01:35:00Z): 3, 6, 7, 8, 9, 11, 16 (no floor "not taken"), 18 (Q6 readings);
+- values of 07:21:04Z and the source check: 16, 17, 19, 20, 23, 24, 27, 33, 36;
+- (a): 30, 31 (IC), 32; (b): 41 to 44; (c): 34; (d) and its 10:01:10Z reading: 10, 15, 20 (delta_3 note), 25, 28,
+  35, 46 (Part 9); J6/P4: 5 ((19)), 46; per claim (07:21:04Z) and (k2): 5 ((18)), 38;
+- 10:01:10Z: (g) 29, (h) 31, (O1) 31, (i) 39, (l) 40, (m) 37, (O2) 28, (J6) 46; P1: 12, 13, 21, 22, 26 (m_h's mean);
+  P2: 4, 5 ((20)), 14, 45.
+No stray byte: no line-ending, whitespace or trailing-space change (0 CR, final newline unchanged, no trailing
+whitespace); the same single non-ASCII character as v1.0 (U+0100); no spelling-only replacement among the 13 replace
+pairs with similarity >= 0.75 (all numbers or ruled words); no sentence lost beyond those a ruling retires (each
+deletion: "awaits ... ratification", "for the Overtoad to ratify", "may restore", "the Overtoad may set it", "is
+proposed", "narrowly", v1.0's demeaning rule, now described as v1.0's statistic beside the verdict). Tables keep their
+cell counts; no fence.
+
+======================================================================================================================
+ITEM 3. NUMBERS, RE-DERIVED (my_numbers.py -> my_numbers.json; my_numbers_o2_mc.py; my_se_ratio.py)
+======================================================================================================================
+Path A closed forms; path B independent numerics (quadrature for m_h = E|y_h|, a root finder on the unsolved identity
+DeltaS2 = R2 (1 + S^2) / (1 - R2), a root finder on the two curves for the crossing, finite differences of my own exact
+realized-Sharpe formula for O2, checked by Monte Carlo). A and B agree to < 1e-9 relative throughout.
+v1.0 first, from v1.0's values (c 10 bp; S 0.50 to 0.60): SESOI_U1 0.0012, 0.00024, 0.000058, 0.000019; SESOI_U2
+  0.00044, 0.0022, 0.0089, 0.025; crossing 1.668 ("near h 1.7"); 0.0000192 ("about 0.00002"); PR-3.4 0.000436; 0.11;
+  hit rate 0.5261 -> R2 0.006708, 15.39 times SESOI_U2,1 ("fifteen"); borrow 6.25 to 12.5 bp ("6 to 13"). All match.
+v1.1 (c 5 bp; S 0.40 to 0.45; Delta S^2 0.45^2 - 0.40^2 = 0.0425 exactly):
+  SESOI_U1,h at h 1, 2, 3, 5, 10, 21, 42, 63: 3.030e-4, 1.515e-4, 1.010e-4, 6.06e-5, 3.03e-5, 1.443e-5, 7.21e-6, 4.81e-6
+  SESOI_U2,h: 1.685e-4, 3.37e-4, 5.05e-4, 8.40e-4, 1.67e-3, 3.483e-3, 6.85e-3, 1.0113e-2
+  table (h 1, 5, 21, 63): 0.00030, 0.000061, 0.000014, 0.0000048 / 0.00017, 0.00084, 0.0035, 0.010: all match;
+  crossing 1.3411 ("near h 1.3"); SESOI_U5 is U2's at h 1 and U1's at every h from 2 (checked at all eight);
+  0.00030 < 0.0013 (so dropping "narrowly" is right); h-63 break-even 4.81e-6 ("about 0.000005");
+  PR-3.4 0.0001685 ("0.00017"); PR-2.3 0.006708 / 0.0001685 = 39.81 ("forty");
+  borrow fee, 63 of 252 sessions: 0.03% -> 0.75 bp, 0.17% -> 4.25, 0.19% -> 4.75 ("about 1 to 5 bp, up to about c");
+  buckets 0.25% -> 6.25, 0.375% -> 9.375 ("6 to 9 bp"); 0.5% (the 2016 mode, not quoted) -> 12.5;
+  O2 limit (1 - 3 S_h^2) / (1 + S_h^2): 0.99746, 0.98734, 0.94737, 0.84615 ("0.997, 0.987, 0.947, 0.846"). My own
+  derivation of the realized squared Sharpe ratio of the strategy w = mu (Gaussian mu): (S^2 + R^2)^2 / (S^2 + R^2 +
+  3 S^2 R^2 + R^4), whose first-order increment R^2 (1 - 3 S^2) against the identity's R^2 (1 + S^2) gives the limit;
+  the exact formula matches simulation at R2 0.02 and 0.05, h 1, 21, 63 (|z| <= 1.47, 8 x 5,000,000 draws each).
+  Kiefer and Vogelsang's b = 1 value: my fixed-b Monte Carlo (200,000 paths x 2,000 steps) gives 3.757 (one-sided 95%)
+  and 4.774 (97.5%); 20 independent batches of 10,000 give 3.755 +- 0.018 (my_numbers_extra.json), z -0.51 against the
+  quoted 3.764: consistent.
+  P1's standard-error ratios (quoted from the L2 note, measured on run A's records by its fidelity check, L2C-3): my
+  closed form for no-skill positions, per-block variances s^2 (1 + 1/(K - k)) against s^2 (1 - 1/K) over D4.2's in-fold
+  blocks, gives 1.016, 1.030, 1.042, 1.066, 1.122, 1.235, 1.464, 1.733 at h 1 to 63, against the quoted 1.02 to 1.06,
+  1.11, 1.22, 1.42 to 1.46, 1.65 to 1.73: consistent.
+  Quoted sizes checked against size_tables.md: Table 10 option 1 range 0.063 to 0.288, option 2 0.042 to 0.062;
+  Table 11 b = 1 row 0.069 to 0.124. The source-check figures in hunks 16 and 20 match q6_values_check.md's verdict
+  table word for word in substance (3 to 5 bp; 17 to 22 bp; 0.37, 0.42, 0.45 to 0.52; Delta(S^2) 0.030 to 0.061, which
+  I re-derived from monthly R2 0.25% and 0.5% at an annual S of 0.374: 0.0304 and 0.0610; 0% to 5%).
+The drafter's numbers.json carries the same values (1.341, 39.8, 0.846, 4.75, 9.375).
+
+======================================================================================================================
+ITEM 4. INTERNAL CONSISTENCY (check_xrefs.py)
+======================================================================================================================
+Every PR-x.y cited is defined (PR-1.2 and PR-1.3 are section headings, as in v1.0); PR-0.7 runs (1) to (20) in order,
+(17) now ends with ";", (20) with "."; every PR-0.7 (n) cited is <= 19 and exists; every "Part n" cited in parentheses
+exists (11 and 13 are the plan's). PR-0.7 (18) to (20)'s quotations of the plan are verbatim (plan lines 545, 63, 711;
+(19)'s paraphrase matches line 779). No new PR number. The version line names all three ruling times; three row
+definitions amended at 10:01:10Z (U1's metric, which also holds the display sentence; U2's and U3's thresholds) is
+accurate. The header's sha256 statement matches PR-0.3's practice (sidecar, plan's next version, running log) plus the
+log row, as the draft log row and plan_v0_7.md P11 also do. Part 9's P4/O3 reading matches L0's ledger (P4 =
+UNDOCUMENTED-DEVIATION, HIGH, to E3; the L0 note's line 369 identifies O3 with P4). Every adopted SLOTS.md candidate
+(g-A, h-A, O1-A, i-A, k2-A2, l-A, m-A, O2-A) is in FINAL verbatim with its date, O2-A's citation corrected to the L1
+note's identities table (which holds the limit formula, line 604); J6 follows the log row's words. Defects: V11-3, V11-8,
+V11-12, V11-13.
+
+======================================================================================================================
+ITEM 5. THE DRAFTER'S THREE OPEN QUESTIONS
+======================================================================================================================
+1. What "evaluated" means for the standard-error ratio. v1.1 need not settle it and should not: the text carries the
+   orchestrator's stated reading verbatim ("evaluated and displayed at every horizon"); the ratio decides no verdict
+   (U1's verdict is the amended statistic's), so a point value per horizon, with or without an interval, is a reporting
+   choice L5's pre-registration makes (PR-0.2). No text needed.
+2. Whether "measured size" is L2's synthetic figure or one L5 measures. v1.1 must not settle it implicitly, and today it
+   does (V11-1). Least-assuming text: V11-1a/V11-1b, which keep L2's figures as what line L2 measured and leave the
+   source of the displayed size to L5's pre-registration (the L2 note's D4.8 items 2 and 10 already name it there).
+3. Which route gives U2's absence-claim upper bound. Already settled by the rulings' own words: an absence claim is a
+   U2 verdict, read at the forecast level (the P2 row), within "the null and the routes PR-1.3 fixes for U2" (v1.1's
+   PR-0.2 and Part 9). Optional clarifying clause: V11-7.
+
+======================================================================================================================
+ITEM 6. plan_v0_7.md
+======================================================================================================================
+All twelve anchors occur exactly once in plan v0.6 (sha256 b6e5b82e..., as the drafter recorded) and compose
+(check_plan_spans.py); P11's anchor exists; Part 14.5's "awaits the Overtoad's ratification" exists across a line
+break. Forced: P01 and P11 (PR-0.3: the sha256 in the plan's next version), P02, P08 and P10 (the plan's statements that
+PR-1.3 awaits ratification would contradict v1.1), and, if body alignment is chosen (V11-17), P03 to P06 ((18)), P09
+((19)) and P12 ((20)). Not forced: P07 (V11-6). Stale: P01, P10 (V11-5). Incomplete: P11's U1 summary (V11-14). The
+plan states nothing else a ruling contradicts (no QLIKE, delta_3, mapping, sidedness, author-identity or U1-statistic
+text: searched). N01 (the status line's stale last sentence) is rightly left out.
+
+======================================================================================================================
+ITEM 7. SPELLING
+======================================================================================================================
+util/ad-hoc/2026-11-30_british_spelling_sweep_draft_hits.py with codespell 2.4.1's en-GB-to-en-US dictionary, under
+both python3 -B (the brief's command) and the pinned interpreter: new_text_spans.md (every inserted or replacing token
+span of my diff, 178 spans): 0 hits; plan_new_text.md (plan_v0_7.md's 12 new texts): 0 hits; fixes_new_text.md (my
+fixes): 0 hits. new_text_lines.md (whole changed lines, carried words included): 6 convert hits, all v1.0 words carried
+in place (normalised, capitalisation x2, annualised, catalogued x2); "catalogued" occurs 5 times in v1.0 and 5 in FINAL,
+and FINAL's 5 "cataloged" are all new. No carried British word was converted.
+
+======================================================================================================================
+CONCURRENCE WITH THE DRAFTER'S "Considered and left unchanged" (CHANGES.md)
+======================================================================================================================
+Agreed: the header's Plan of record "(v0.5)" (no ruling moves it; (18) to (20) quote text identical in v0.5 and v0.6);
+PR-0.3, PR-0.4, PR-8.1 and Part 10's "It starts empty" as true history; no PR-0.7 item for the post hoc timing (PR-0.5
+governs amendments; the plan's "before any L1 result is read" binds v1.0's fixing, not a logged later version); no item
+for P4 both ways (ALIGNMENT is still credited to one cause, the plan's Part 11 "never to both"); PR-2.2's "Effects at
+or below zero enter as reported" already serving ruling (a).
