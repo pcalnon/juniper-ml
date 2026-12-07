@@ -1,0 +1,177 @@
+L2 part A (the D4 rulings): the editor's record after the two-lane result review, 2026-12-05
+Editor brief: tmp/reeval/briefs/L2A_EDITOR.md (decisions E1 to E11, fixed by the orchestrator). Inputs: the copies frozen at
+2026-12-05T06:46:31Z (tmp/reeval-l2r/frozen/, SHA256SUMS.frozen); lane S (sources and standing) and lane R (recomputation),
+archived beside this file as lane-{S,R}_{findings.txt,fixes.json,AGENT_REPORT.txt}. Pre-registration v1.0 (sha256
+8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba) checked by every script run. The editor's step log is
+tmp/reeval-l2r/editor/LOG.md (gitignored).
+
+Changed: notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md (v0.1 -> v0.2);
+reports/2026-12-03_lmu-skill-reevaluation/l2/ (d4_rulings.json, size_tables.md, sources_catalog.json,
+sources_verify_report.txt, repro_check.json, SHA256SUMS, outputs_manifest.json, sims/fixedb_cv_table.json,
+sims/returns_runA.json, sims/returns_runB.json, sims/vol_runA.json, sims/vol_runB.json, sims/size_summary.json);
+util/ad-hoc/2026-12-04_lmu_reeval_l2_{size_sims,rulings,claims,sources,repro_check,common}.py. New: this directory.
+Unchanged: d4_decision_rules.md, crosscheck_env.json, crosscheck_venv.json, sims/calibration_centers.json, sims/vol_truth.json,
+sims/mcs_runA.json, sims/mcs_runB.json, sims/u1probe_runA.json, sims/u1probe_runB.json; the ocr, stats and crosscheck scripts.
+Session-3 edit recorded: util/ad-hoc/2026-12-04_lmu_reeval_l2_sources.py line 349 reads L1's field `source_id` (was `key`),
+made when L1 part 2 landed (juniper-ml#2909), before this pass.
+
+1. FIX DISPOSITIONS (56 entries: lane S 38, lane R 18). APPLIED 19, MERGED 37, REJECTED 0.
+   Mechanics: util/ad-hoc/2026-12-03_lmu_reeval_apply_fixes.py, lane S with --strict on the note (38 APPLIED, 0 other), then
+   lane R without --strict on that result (10 APPLIED, 8 NOT-FOUND, 0 MULTIPLE, 0 OVERLAP); the 8 NOT-FOUND spans had already
+   been rewritten by a lane S fix and were hand-merged; then the editor's pass (E1 to E11 and the recomputed numbers).
+   APPLIED = kept as written in the final note; MERGED = its substance kept, its text changed as stated.
+
+   S-18a     MERGED   header: "computed at 10 bp" became "first computed at 10 bp, recomputed at 5 bp" (E7); U2's Sharpe values enter no D4 number
+   S-2a      MERGED   with R-2a: Part 1 item 1 rewritten as P2's two readings, each with its route and sizes (E2)
+   S-14      APPLIED  21 identifiers (the excerpt count then became 76 with E8 and the added excerpts)
+   S-3a      MERGED   kept; "excerpts the result review asks to add" replaced by the added claims gw-c7, gw-c8, ci-c6; the null's level stated as P2
+   S-11      APPLIED
+   S-5a      MERGED   kept; "on which the ruling rests" became "which the line recommends", "(Part D4.9)" became "(P2, for the Overtoad)"
+   S-3b      MERGED   kept; cites gw-c7, gw-c8; adds the method-level counterpart of the statistic
+   S-24      MERGED   the rulings renamed D4-R1 to D4-R6 throughout (note and the claims' used_by), superseding the fix's wording
+   S-13b     MERGED   kept; cites cm2001 directly (cm-c2, cm-c3) once fetched (E8)
+   S-5b      MERGED   kept; "the routes this line tried do not control size (Table 1b ...)" became "no admitted route controls size (Tables 1b and 1c ...)"
+   S-10a     MERGED   kept; the ci2020 excerpt it asks for added (ci-c6)
+   S-4a      MERGED   with R-1a: the B sentence rewritten for E3's in-fold blocks (B 19 at h 63) with the recomputed sizes
+   S-8a      MERGED   R3 now computed on the forecast-level series (E6); the sentence rewritten with the result
+   S-19      APPLIED
+   S-2b      MERGED   D4.2's method-level bullet rewritten (E2)
+   S-2c      MERGED   with R-2b, in the same bullet
+   S-2d      MERGED   the same bullet, with both lanes' b = 1 figures and the editor's
+   S-9a      APPLIED
+   S-4b      MERGED   with R-1d: U1's blocks are now in-fold (E3)
+   S-18b     MERGED   with R-5a: recomputed at 5 bp (E7)
+   S-6a      MERGED   the reversal check recomputed on the line's paths and in-fold blocks; lane S's figures quoted beside
+   S-6c      MERGED   the variants now cover both readouts, in-fold blocks and a drift (E4); the sentence rewritten
+   S-1+S-6b  MERGED   with R-4a: E1 (the pre-registered test stands, reported with its size) and E4 (the last block left out of the score)
+   S-9b      APPLIED  (the ruling's name in its last sentence renamed D4-R5)
+   S-10b     APPLIED
+   S-10c     APPLIED
+   S-20      APPLIED
+   S-8b      MERGED   R3's sizes on all three series now computed (E6)
+   S-2e      MERGED   with R-2d: the summary-table row rewritten (E2)
+   S-7       APPLIED  (E5: the calibrated critical value stated as needing an amendment); R-2c's comparison added after it, post hoc
+   S-16b     APPLIED
+   S-16a+c   MERGED   items 8 to 11 adjusted to E1 to E6 (the model confidence set at h 1 and 2; U2 as P2; U1 pending P1, PR-1.3's statistic meanwhile; the in-fold blocks as built)
+   S-12      MERGED   kept; the ci2020 sentence now excerpted (ci-c7)
+   S-13a     MERGED   cm2001 fetched (E8): moved out of "Sources not fetched"
+   S-15      APPLIED
+   S-17      MERGED   kept; each departure now says how this version resolves it
+   S-2f+S-3c MERGED   D4.9's post hoc item rewritten as P2 (E2)
+   S-2g      MERGED   the same
+   R-1a      MERGED   (NOT-FOUND) with S-4a; E3 also drops the last fold's crossing block: B 19 at h 63 (PR-1.2a's count), not lane R's 20
+   R-1b      MERGED   B 19 at h 63, t's 0.95 quantile 1.734 (lane R: B 20, 1.729)
+   R-1c      MERGED   kept; worded for E3 ("with its blocks inside each fold")
+   R-1d      MERGED   (NOT-FOUND) with S-4b
+   R-2a      MERGED   (NOT-FOUND) with S-2a
+   R-2b      MERGED   (NOT-FOUND) with S-2c
+   R-2c      MERGED   (NOT-FOUND) with S-7: E5 keeps S-7's text; lane R's route comparison added as post hoc information with the recomputed sizes
+   R-2d      MERGED   (NOT-FOUND) with S-2e
+   R-4a      MERGED   (NOT-FOUND) with S-1+S-6b
+   R-5a      MERGED   (NOT-FOUND) with S-18b
+   R-6a      APPLIED
+   R-6b      APPLIED
+   R-6c      APPLIED
+   R-6d      APPLIED
+   R-6e      APPLIED
+   R-8a      APPLIED
+   R-10a     APPLIED
+   R-8b      APPLIED
+
+2. FINDINGS CARRIED BY INSTRUCTIONS (beyond fixes.json), HOW EACH WAS DONE
+   S-1, S-2, S-3, S-4, S-6, S-8 and R-1 to R-7: the decisions E1 to E7 (note sections and scripts as the note's Validation record
+   table says). Scripts: size_sims.py (block_starts and nob_positions in-fold; u1_block_test in-fold at 5 bp with three more
+   demeanings, a drift check, a reversal check and the first geometry for comparison; the forecast-level bootstrap on its own
+   seed stream; Bartlett at b near 0.5 and 1; _pool_rates at the test's own level; L_2h admitted; the fixed-b grid to b 1; the
+   `revise` subcommand; raw files of the revision tagged rev1); rulings.py (records and tables rebuilt); claims.py (S-22's
+   locators, gw-c2's text, gw-c7 to gw-c9, ci-c6, ci-c7, kv-c8, kv-c9, cm-c1 to cm-c4, used_by renamed); sources.py (cm2001's
+   copy, versions, grades); common.py (plain HTTP only for a source pinned by sha256: Boston College's host offers no TLS);
+   repro_check.py (every changed design).
+   S-10: d4_rulings.json rulings[0], [1], [4] and the catalog's grades of gw2006, cw2007, cm2001.
+   S-13 (E8): cm2001 fetched 2026-12-05T08:57:02Z from http://fmwww.bc.edu/RePEc/es2000/0319.pdf (HTTPS failed: SSL wrong
+   version number), 438,974 bytes, sha256 d5e737530ea2f4cd4b2fecae4b2d0a73642eeb6d1ed0c72a4a60f85e346ae58b, equal to lane S's
+   independent fetch (the pin); pdftotext extraction identical to lane S's; title page PASS; four excerpts PASS.
+   S-21: not this line's file; line L1's catalog reads Section 2.2 for patton-c5 since juniper-ml#2909.
+   S-22, S-23, S-24: claims, sources and note as stated in section 1.
+   R-9: the centers' precision and lane R's independent-centers result stated in D4.2 (from finding R-9); the JSON fields were
+   not added (re-running the calibration, about 440 CPU-seconds, would change no center).
+   R-11: the ruled route's worst cell with its Monte Carlo SE in Tables 1, 1b and 3; D4.2 names the assignments within two SE of
+   DR-1's bound (R1 at h 1, 2 and 10 on the forecast-level series).
+   E9: sources.py verify re-run (no fetch of a file on disk): 16 sources (13 fetched), 21 identifiers PASS, 76 excerpts PASS
+   (75 exact, 1 OCR nospace), 9 L1 claims PASS, failures 0; L1's catalog read now: sha256
+   ee9012f319d7884ed8cbe88763ecf8ce2f9741cf2bda8071cea77bbb7b3354f1. rulings.py build, tables, sha256sums re-run (SHA256SUMS:
+   20 files, all OK). repro_check.json: 8 of 8 recomputations identical with the scripts as committed (the fixed-b table on
+   the extended grid; chunk 0 of t1_lb64 A, t1_lb32 B, t5_lb64 B, t20_lb64 A against the merged records, bootstraps included;
+   U3 garch and sv chunk 0 A against the re-run records; the model confidence set's run A).
+
+3. THE RECOMPUTATION
+   size_sims.py revise --run A and --run B (4 workers each): each run's paths re-made from its own seeds; 7,888,000 stored fields
+   per run recomputed and compared: 0 mismatches; PR-1.3's U1 statistic on the line's first block geometry equal to the stored
+   U1 fields exactly (max relative difference 0.0). The two stored bootstraps carried over. vol --run A and --run B re-run whole:
+   225,740 fields per run equal to the stored records except R1's (14,000 changed per run, h 2 to 63). fixedb re-run with the
+   grid to b 1: the line's 300 grid points bit-identical. Pooled under DR-1 to DR-10 (summarize).
+
+4. EVERY NUMBER RECOMPUTED, WITH BOTH LANES' FIGURES (lane S | lane R | editor; worst cell over designs and readouts unless
+   stated; nominal 0.05)
+   Method-level null, Bartlett at b = 1 with fixed-b critical values (the brief's first item):
+     lane S 0.095 to 0.128 (its own implementation and seeds, 1,000 repetitions, 400 for twenty tickers; Kiefer and Vogelsang's 3.764)
+     lane R 0.107 to 0.143 (its own seeds, 1,500 + 1,500; its own simulated critical values, below Kiefer and Vogelsang's near b 1)
+     editor 0.094 to 0.124 with 3.764 (per h: 0.094, 0.103, 0.109, 0.114, 0.119, 0.116, 0.110, 0.124; the line's runs A and B,
+            4,000 / 2,000 repetitions; worst cell the twenty-ticker light readout but at h 42, the five-ticker); 0.093 to 0.121 with
+            this line's simulated table (3.793 at b 1); power 0.83 to 0.84. At b near 0.5: lane R 0.123 to 0.159 | editor 0.107 to 0.143 (KV 2.781).
+     The three differ by about one to two Monte Carlo SEs at the worst cell (a maximum over eight cells, which fewer repetitions
+     bias upward: lane R's twenty-ticker cells rest on 1,500 repetitions, lane S's on 400, the editor's on 2,000) and by the
+     critical value used; all three find the route above DR-1's bound at every horizon.
+   Method-level, the routes the decision rules name: line 0.379 to 0.702 | lane R 0.393 to 0.695 (own seeds) | editor 0.379 to
+     0.704 (in-fold R1 at h 2 is 0.704); DR-3's choice: line 0.38 to 0.57 | editor 0.379 to 0.570 (R3 at h <= 10, L_B at h >= 21; unchanged).
+   Forecast-level R1 (n series) per h: line's first geometry 0.0625, 0.0612, 0.057, 0.056, 0.054, 0.059, 0.0622, 0.063 |
+     lane S in-fold 0.033 to 0.050 at h 21 to 63 (its own simulation) | lane R strict (20 blocks at h 63; the line's runs, 2,000
+     repetitions a cell) 0.063, 0.060, 0.057, 0.055, 0.0585, 0.0545, 0.0525, 0.048 | editor in-fold (19 blocks) 0.0625, 0.060,
+     0.0555, 0.056, 0.0587, 0.053, 0.048, 0.046.
+   Forecast-level route selection: line R1 at every h (DR-2 at h 5, 10) | lane R: L_2h wins h 1 under DR-3 (0.0610 vs 0.0625) |
+     editor: R2 at L_2h at h 1 (DR-3, 0.061), R1 at h 2 to 63 (DR-3 at h 2 and 10; DR-2 at h 3, 5, 21, 42, 63); worst cell 0.046 to 0.061.
+   R3 on the forecast-level series: lane S not computed | lane R 0.089 to 0.167 (own seeds) | editor 0.080 to 0.152; never SIZE-OK, never smallest.
+   Clark-West (f) R1 at h 21, 42, 63: line 0.0617, 0.0617, 0.0665 | lane R strict 0.0565, 0.0545, 0.048 | editor 0.0563, 0.0512,
+     0.049. Routes: editor R1 at every h but h 3 (R2 at L_A 0.068); range 0.049 to 0.068 (line 0.062 to 0.068).
+   Large-b on the forecast level (post hoc): lane R at b 0.5 0.052 to 0.056 at h 1 to 10 (SIZE-OK) | editor 0.044 to 0.062 (b 0.5,
+     KV) and 0.049 to 0.063 (b 1, KV); SIZE-OK at h 1 to 21 (b 0.5 to h 42).
+   U1 on PR-1.3's statistic, gross: line 0.067 to 0.292 (first geometry) | lane R 0.076 to 0.285 light, 0.067 to 0.243 heavy (own
+     seeds), strict 0.075 to 0.277 / 0.067 to 0.231 | editor in-fold 0.063 to 0.289 (one ticker 0.063 to 0.085, five 0.123 to
+     0.159, twenty 0.205 to 0.289); in-fold vs first geometry: at most 0.028 apart per cell.
+   U1 net of c, largest per h (h 1 to 63): line at 10 bp 0.082, 0.133, 0.166, 0.212, 0.243, 0.262, 0.270, 0.282 | lane S not
+     recomputed (bracketed between the 10 bp and gross columns) | lane R at 5 bp, first geometry 0.1425, 0.192, 0.2145, 0.2425,
+     0.2615, 0.274, 0.277, 0.2875 | editor at 5 bp, first geometry: identical to lane R's; in-fold 0.1425, 0.1895, 0.215, 0.241,
+     0.259, 0.278, 0.2685, 0.2625.
+   U1 proposal (later-block mean, each fold's last block out): lane S 0.044 to 0.056 (reversal forecast, its own simulation) |
+     lane R light 0.041 to 0.063, heavy 0.038 to 0.065 (own seeds) | editor 0.042 to 0.062 (light 0.042 to 0.062, heavy 0.043 to
+     0.059; 3 of 64 cells above DR-1's bound); under a drift of 0.0004 a day identical in every cell; reversal 0.039 to 0.060;
+     constant long position under the drift 0.043 to 0.065; net of 5 bp 0.021 to 0.056; B 1,260, 625, 415, 245, 119, 54, 24, 14.
+   U1 first forward demeaning (last block scored): line 0.037 to 0.056 (light, its probe) | lane R 0.034 to 0.063 light, 0.035 to
+     0.060 heavy | editor 0.027 to 0.059; constant long under the drift: lane S 0.000 to 0.048 | lane R 0.048 at h 1 to 0.0003 at
+     h 63 | editor 0.007 to 0.050.
+   U1 with no demeaning: line 0.048 to 0.069 (light, probe) | lane R line 0.043 to 0.078, strict 0.043 to 0.059 | editor in-fold 0.042 to 0.058.
+   Reversal position under PR-1.3's statistic: lane S (Gaussian, first geometry) one ticker 0.057, 0.085, 0.122, 0.185 and book
+     0.076, 0.151, 0.309, 0.554 at h 1, 5, 21, 63 | editor (GARCH-t, in-fold) one ticker (look-back 64) 0.072, 0.078, 0.100,
+     0.157 and book 0.0715, 0.1285, 0.2935, 0.581.
+   Model confidence set at its own level: line 0.093, 0.109, 0.1225 at h 1 to 3 | lane R own 0.095, 0.111, 0.1115 | editor (the
+     line's runs re-pooled at the 0.10 level, bound 0.1134): SIZE-OK at h 1 and 2, not from h 3.
+   U3's R1 column (beside): line 0.050, 0.057, 0.055, 0.0495, 0.052, 0.046, 0.0555, 0.066 | editor in-fold 0.050, 0.058, 0.0545,
+     0.047, 0.0435, 0.0345, 0.043, 0.045. The rest of Table 6 unchanged (re-run records identical).
+   Fixed-b critical value at b 1: KV Table I 3.764 (analytical) | lane R simulated, up to 0.057 below KV near b 1 | editor
+     simulated at T 1,280 3.793 (b 0.5: 2.767 against KV 2.781).
+   Duplication (DR-1's 3-SE rule) among the revision's size cells: not duplicated: the post hoc b = 1 route on the method level at
+     t1_lb64 light h 5 (both critical values), the first forward demeaning at t1_lb64 heavy h 21 (with and without drift), two
+     reversal-check cells (t1_lb32 light h 10 and h 42); and the line's known comparator (harness lag, dtil, t1_lb64 light h 42).
+
+5. RULINGS THAT CHANGED: see the note's Validation record ("Rulings this pass changed").
+
+6. GATES (every changed or new file): G-TMP PASS and G-PATH PASS (6 scripts); CodeQL prescreen 0 predicted alerts (one, an unused
+   local the editor had added, removed); unused module-level loop variables 0; redundant lambdas 0; pre-commit PASS on the
+   scripts and the note (pre-commit excludes reports/ globally: the 29 files of l2/ and this directory were checked directly for
+   whitespace, end of file and JSON validity, 0 problems); juniper-check-doc-links with --exclude tmp: all links valid; the
+   pinned gitleaks on copies of every changed file: no leaks (a planted probe flagged); British-only spellings in added text:
+   none outside a verbatim excerpt (hlw-c6, the source's own spelling).
+
+7. CPU (by /usr/bin/time; at most four worker processes at once): revise A 2,709.7 s, revise B 2,452.5 s, vol A 265.2 s, vol B
+   268.2 s, fixed-b 14.5 s, repro checks 217.6 s and 205.6 s, timing check 45.2 s, the rest about 15 s: about 6,195 s
+   (1.72 CPU-hours). Deviation: one scratch text edit ran under the host's python3 (no repo module, scratch file only).
