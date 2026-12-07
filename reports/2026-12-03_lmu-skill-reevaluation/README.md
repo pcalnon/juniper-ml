@@ -7,20 +7,25 @@ Evidence for the arc planned in
 whose own evidence is [`reports/2026-12-01_lmu-equities-skill-study/`](../2026-12-01_lmu-equities-skill-study/).
 
 Phase 0 (the design and its adversarial review) is done. Phase 1 has its pre-registration and its pinned environment
-(below), and its lines LD, L0, L1 (part 1) and L3 have landed. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
+(below), and its lines LD, L0, L1 (parts 1 and 2), L2 (part A) and L3 have landed, with line L4's reference environments
+(step 0); the pre-registration is at v1.1. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
 Part 4.4 gives the rules).
 
 ## The Phase-1 pre-registration
 
 | Path | What it is |
 | --- | --- |
-| `preregistration_phase1.md` | v1.0: the rules by which LD's, L0's and L1's evidence is read (E0, E1 and E5, the SESOI and the plausible effect size, N8's rule, the factorial), the ratification of the plan's Parts 1.2, 10 and 11, and the use case by horizon table of metrics and thresholds proposed under Q6 for the Overtoad to ratify |
-| `preregistration_phase1.sha256` | Its sha256, the constant every LD, L0 and L1 script checks (its PR-0.3, PR-8.1) |
+| `preregistration_phase1.md` | v1.1 (sha256 prefix `705b5d9e`), which carries the Overtoad's rulings of 2026-12-04 and 2026-12-05: the rules by which LD's, L0's and L1's evidence is read (E0, E1 and E5, the SESOI and the plausible effect size, N8's rule, the factorial), the ratification of the plan's Parts 1.2, 10 and 11, and the use case by horizon table of metrics and thresholds under Q6 (PR-1.3), ratified by the Overtoad on 2026-12-04 and amended by the rulings since |
+| `preregistration_phase1.sha256` | Its sha256 (v1.1's), the constant every arc script checks: LD's, L0's, L1's, L2's, L3's V4 and L4's environments (its PR-0.3, PR-8.1) |
 | `preregistration_phase1_log.md` | Its ratification and deviation log, kept outside the hashed file |
 | `validation/prereg_round1_record.md` | Review round 1: three lanes (PS statistics, PF fidelity and completeness, PT facts) on v0.1; 86 findings and the editor's merge into v0.2 |
 | `validation/prereg_round2_record.md` | The second look: two lanes (S2, F2) on v0.2; 32 findings and the merge into v1.0 |
+| `validation/prereg_v1_1_record.md` | v1.1's review record: the one-lane fidelity review of the FINAL (0 BLOCKER, 1 MAJOR, 5 MINOR, 11 NIT; 22 fixes) and the pre-push check of the landing pull request |
 | `validation/frozen/prereg_v0_1.md`, `validation/frozen/prereg_v0_2.md` | The exact versions each round reviewed (sha256 prefixes `bf3d7d41`, `53afc9c1`) |
+| `validation/frozen/prereg_v1_0.md` | v1.0 as pushed on 2026-12-03 (sha256 prefix `8f161232`), frozen when v1.1 replaced it |
+| `validation/frozen/prereg_v1_1_final.md` | The FINAL of v1.1 that its fidelity review read (sha256 prefix `fb054b64`); the review's 16 fixes to it give v1.1 |
 | `validation/prereg-r1/`, `validation/prereg-r2/` | Each lane's findings and text fixes, the orchestrator's decisions (`DECISIONS.txt`), the editor's and the hand merges |
+| `validation/prereg-v1_1-review/` | The v1.1 fidelity review's findings, fixes and two-path number checks (`lane-V11/`); the drafter's change table, the candidate texts the Overtoad was shown and the moved numbers (`drafter/`); and the landing's reviewed plan change list, the scripts that applied it, moved the scripts' constants and appended the log row, and the scripts' checks (`landing/`); the pre-push check of the landing pull request (`prepush/`) |
 
 ## `infra/` -- the pinned environment every in-process run uses
 
@@ -45,7 +50,10 @@ L4 compares against (the plan's Part 9; owner ruling Q1: uv virtual environments
 change): K1, keras-lmu 0.9.0 on TensorFlow 2.19.1 at Python 3.12; K2, the HiPPO and S4 matrices code (`state-spaces/s4`
 at `e757cef5`) with torch on CPU; K3, nengolib 0.5.2 at Python 3.8 (it runs, but outside its declared Pythons). K0, the
 paper's own code, was fetched and is read, not run. `util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py --verify --smoke`
-checks them against this record, and `--rebuild` recreates them. No comparison has run yet.
+checks them against this record, and `--rebuild` recreates them. No comparison has run yet. The record was re-recorded
+under the pre-registration's v1.1 on 2026-12-07 (`--build record`, no rebuild: only the pre-registration, the script's
+and the plan's sha256, the times and the disk count changed; the freeze files are byte-identical; `--verify` passes;
+`validation/prereg_v1_1_record.md`).
 
 ## `ld/` -- line LD, the dataset audit
 
@@ -85,6 +93,31 @@ plausible effect size and each E5 row could be computed, counts only, under both
 unit; the Overtoad ruled per claim on 2026-12-04). Neither part computes a plausible effect size or an E5 verdict; the
 note's Part 9 lists what a part 3 must do first. The result reviews (two lanes each) are in `validation/l1-review/`
 (part 1) and `validation/l1-review-p2/` (part 2).
+
+## `l2/` -- line L2, best practices and gap analysis (part A)
+
+The evidence of
+[`notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md`](../../notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md),
+whose part A rules the metrics and tests L5's pre-registration waits for (its Part D4), each size-checked on synthetic
+data only (no study data was read): the decision rules DR-1 to DR-10, written before any size result existed (DR-10 while runs A and B ran)
+(`d4_decision_rules.md`); every ruling as a record, with its sources, evidence strength and size-check pointer
+(`d4_rulings.json`); the size checks' tables (`size_tables.md`, generated from `sims/size_summary.json` and
+`d4_rulings.json`); and `sims/`, the simulation summaries (the fixed-b critical-value table, the calibration run's
+centers, return runs A and B, the volatility-truth run, the two U3 runs, the two model-confidence-set runs and the two
+U1 probes), with `size_summary.json`, their pooling under the decision rules. The return and U3 runs' summaries
+name their raw per-repetition files with each file's sha256; those files stay under `tmp/reeval/l2/sim/`, not
+committed, and the other summaries name none.
+`sources_catalog.json` holds the line's 16 sources (13 fetched raw; every DOI resolved against Crossref's record, every
+excerpt found in its source's extraction) and the 9 line-L1 claims it cites by key, and `sources_verify_report.txt` is
+the verification's report (no failure). `crosscheck_env.json` and `crosscheck_venv.json` recompute the machinery by
+independent implementations (41 checks in the pinned environment and 45 against statsmodels and arch in an isolated
+one, none failed), and `repro_check.json` runs the scripts against the stored runs (eight recomputations, all
+identical). `SHA256SUMS` and `outputs_manifest.json` give every output's sha256; every output that records the
+pre-registration's sha256 records v1.0's, as computed. The scripts are the nine `util/ad-hoc/2026-12-04_lmu_reeval_l2_*.py`
+(the note's Part D4.10 gives each one's role and sha256; four of them hold v1.1's sha256 from the pull request that
+lands it). The result review (lanes S and R, then one lane checking the editor's pass) is in `validation/l2a-review/`:
+each lane's findings, fixes and report, the check's findings and fixes, the editor's record and the line's
+decision-rule freeze lines.
 
 ## `l0/` -- line L0, the implementation audit
 

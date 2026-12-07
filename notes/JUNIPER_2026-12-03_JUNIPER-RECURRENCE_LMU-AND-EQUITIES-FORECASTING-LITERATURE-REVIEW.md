@@ -3,9 +3,12 @@
 **Project**: juniper-ml (the reevaluation arc of juniper-recurrence's LMU equities skill study, line L1)
 **Author**: Paul Calnon
 **Created**: 2026-12-03 (UTC); part 2 2026-12-04 (UTC)
-**Status**: v0.5 -- PARTS 1 AND 2 of line L1's review, after part 2's result review (two lanes, F2 and C2; Validation
+**Status**: v0.6 -- PARTS 1 AND 2 of line L1's review, after part 2's result review (two lanes, F2 and C2; Validation
 record) and the Overtoad's rulings of 2026-12-04T07:21:04Z, recorded at landing on 2026-12-05 (Validation record, "Landing
-edits"). L1 lands as these two parts; Part 9 lists what a part 3 must do before any PES value or E5 verdict is
+edits"). v0.6 (2026-12-07) records the Overtoad's rulings of 2026-12-05T10:01:10Z on items (g), (h), (i) and (l) and
+proposal (m), with (k2) and (O1), wherever v0.5 treated them as open; the pre-registration's v1.1, which lands with
+v0.6, carries them (Part 7, item 1; Validation record, "v0.6").
+L1 lands as these two parts; Part 9 lists what a part 3 must do before any PES value or E5 verdict is
 computed. Part 1 (2026-12-03) is kept as its result review left it; part 2 (2026-12-04, brief
 `tmp/reeval/briefs/L1_PART2.md`) adds the Q6 parameter check (part A: Part 7, item 8; `q6_values_check.md`), 50 more
 sources for the review (part B: the sources the result review named, part 1's kept keys never sought, its retrieved but
@@ -20,7 +23,7 @@ is determinable at class 2 at h 2 and 3, the market-wide kind at class 2 at h 21
 and PR-5.4 sees two eligible effects from independent author groups at h 1 and 2. The Overtoad ruled at
 2026-12-04T07:21:04Z that the per-claim reading binds (post hoc, PR-0.5; PR-5.2 is amended in the pre-registration's
 next version). The catalog still applies the per-source grades, with the per-claim grades and counts beside; part 3
-regrades it under the ruling once items (g) to (i) are ruled (Part 7, item 1; Part 9, item 1). The stopping rule is NOT met: round 2 added eligible sources and round 3
+regrades it under the ruling and under items (g) to (i), ruled at 2026-12-05T10:01:10Z (Part 7, item 1; Part 9, item 1). The stopping rule is NOT met: round 2 added eligible sources and round 3
 was not run (budget); 41 kept records were never sought and 30 reports were sought and not retrieved (Parts 1.2, 1.3
 and 8). No PES value and no E5 verdict are computed. The Overtoad's rulings of 2026-12-04T01:35:00Z
 (`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`) ratified PR-1.3's values, before anyone had
@@ -34,7 +37,11 @@ any result is read against them (Part 7, item 8).
 **Pre-registration**: `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md` v1.0, sha256
 `8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba`, cited as "the pre-registration"; its PR-2.2,
 PR-2.3, PR-5.1 to PR-5.6 and PR-0.7 bind this line. Its PR-1.3 values were ratified on 2026-12-04 and changed after part A's check (above);
-nothing here is read against them.
+nothing here is read against them. The pre-registration's v1.1 (sha256
+`705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`), cited as "v1.1", carries the rulings of 2026-12-04 and
+2026-12-05 and replaces v1.0 at that path in the pull request that lands this note's v0.6 (v1.0 is frozen as
+`reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md`); parts 1 and 2 read v1.0, and part 3 is
+bound by v1.1.
 **Study under reevaluation**: `notes/JUNIPER_2026-12-01_JUNIPER-RECURRENCE_LMU-EQUITIES-SKILL-STUDY.md`, cited as "the
 study".
 
@@ -724,7 +731,9 @@ then need, the SESOI_u,h and m_u of the ratified values on the pooled design und
 
 - the screen's grading unit (Part 5): per source, the reading applied, leaves Mandal (h 1, 2) and Martin and Wagner
   (h 21, 42, 63) eligible; per claim, Becker and Leschinski (h 1, 2) and Wolff and Echterling (h 3, 5, 10) join them;
-- PR-2.3's "as reported" (item (h)): Mandal's R2 is L1's arithmetic on the reported pooled MSEs. The counts are given
+- PR-2.3's "as reported" (item (h), ruled at 2026-12-05T10:01:10Z: v1.1's PR-2.3 also maps an R2 computed exactly from
+  the mean squared errors the source reports for the model and the historical mean on the same rows; part 3 applies it,
+  Part 9, item 1): Mandal's R2 is L1's arithmetic on the reported pooled MSEs. The counts are given
   with it, as the line read the text, and without it, as the text read strictly would have them: without it, no
   eligible effect at h 1 to 10 per source, and one at h 1 and 2 per claim (Becker and Leschinski), with the own-ticker
   kind UNDETERMINED at h 2 and 3; Welch and Goyal's computed R2 moves no cell (Part 5);
@@ -734,12 +743,14 @@ then need, the SESOI_u,h and m_u of the ratified values on the pooled design und
   Bonferroni over 6 for PR-5.4's REFUTED condition), so it is counted as the headline; read as naming no headline, its
   median of six classifiers (50.97% against 50.86%, no bound) counts instead, and no eligible effect at h 1 and 2 has a
   bound under either reading of the screen (the `becker_median` scenarios);
-- PR-2.2's Bonferroni rule (item (g)): Becker and Leschinski's bound is above 0 only unwidened;
-- PR-5.2's grading of a model built on a pretrained model (item (i)): graded PASS on S2, Dehkordi et al.'s
+- PR-2.2's Bonferroni rule (item (g), ruled at 2026-12-05T10:01:10Z: v1.1's PR-2.2 widens only a headline the source
+  chose after seeing its evaluation results; part 3 applies it): Becker and Leschinski's bound is above 0 only unwidened;
+- PR-5.2's grading of a model built on a pretrained model (item (i), ruled at 2026-12-05T10:01:10Z: v1.1's PR-5.2
+  grades a pretrained model's training data under S2, as inputs; part 3 applies it): graded PASS on S2, Dehkordi et al.'s
   pre-registered after-open IC (0.010, t 0.82; a lower bound below 0 under every reading) would be a third class-0
   effect at h 1 and 2. The same overlap concern is graded under S1 for Brini et al. (UNCLEAR) and not at all for Goel et
-  al. or Rahimikia et al. (PASS): item (i) should cover all four, and graded as Brini et al., Goel et al.'s screen would
-  fail (a volatility source: no E5 or PES count moves; C2-11).
+  al. or Rahimikia et al. (PASS): item (i), as ruled for any pretrained model, covers all four, and graded as Brini
+  et al., Goel et al.'s screen would fail (a volatility source: no E5 or PES count moves; C2-11).
 
 Part 1 found no eligible effect at any h. Part 2's catalog adds eligible effects under either reading; its own grades
 mixed the two readings, which the result review replaced by the per-source reading throughout, with the per-claim
@@ -757,7 +768,7 @@ counts beside it.
    on the historical-mean R2 where, as they find, the mean is worse than zero), and a mapping for (mean IC)^2 recovered
    from a mean of IC^2 (it cannot be: the mean IC is not reported). The proposed text is in
    `tmp/reeval/l1/proposed_prereg_note.txt` for the orchestrator, with the result review's additions below; L1 changes
-   no rule.
+   no rule. The first, the bound, was ruled at 2026-12-05T10:01:10Z as (O1) (below; v1.1's PR-2.3).
    Neither amendment is needed for PR-2.2 or PR-5.4 to be computable: as written they compute UNDETERMINED, and a bound
    is not a value, so the first could enter PR-5.4's REFUTED clause but not PES's median. What computability does need
    once mapped hit rates or ICs enter (Part 6) were two **amendment candidates** (the result review's L1C-14): (a) a sign
@@ -782,7 +793,8 @@ counts beside it.
    (f) the Q6 values, since ratified, part A's contradictions ruled at 2026-12-04T07:21:04Z (item 8); (g)
    "chosen among several"; (h) an R2 computed from reported losses, for which Parts 5 and 6 now give the counts with
    and without such values; (i) S2 for pretrained models, which the result review widens to every pretrained model
-   (C2-11); (k) the screen's granularity; (l) author identity. (g), (h), (i) and (l) are still open. **Item (k), the
+   (C2-11); (k) the screen's granularity; (l) author identity. (g), (h), (i) and (l) were ruled at 2026-12-05T10:01:10Z
+   (below). **Item (k), the
    question part 2's result review left open (its decision E3), was ruled at 2026-12-04T07:21:04Z: per claim.** The
    Overtoad chose "Per claim (Recommended)": "Each effect is screened on its own grades. S5's own text is
    claim-level, so a paper's statistical effect is not failed for its separate trading claim. Amends PR-5.2 in the
@@ -796,6 +808,24 @@ counts beside it.
    and the proposed text is in `tmp/reeval/l1/proposed_prereg_note.txt` (its result-review section). The catalog
    keeps part 2's per-source grades, with the per-claim grades beside, until part 3 regrades it under the ruling
    (Part 9, item 1).
+   **Items (g), (h), (i) and (l), and the result review's proposal (m) (C2-10), were ruled at 2026-12-05T10:01:10Z**
+   (`reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md`, two rows of that time; post hoc,
+   PR-0.5). Asked at 09:48:25Z with the candidate texts (archived as `reports/2026-12-03_lmu-skill-reevaluation/validation/prereg-v1_1-review/drafter/SLOTS.md`), when only counts had been
+   computed (no PES value or E5 verdict), the Overtoad chose "Adopt all five (Recommended)" twice, for L1's open
+   eligibility items and for five conventions. In the log's words: (g) PR-2.2 widens only a headline the source chose
+   after seeing its evaluation results, and a primary specification fixed before its test is not widened (v1.1's
+   PR-2.2); (h) PR-2.3 also maps an R2 computed exactly from the mean squared errors the source reports for the model
+   and the historical mean on the same rows (v1.1's PR-2.3); (i) PR-5.2's S2 treats a pretrained model's training data
+   as inputs: PASS only if they provably end before the evaluation period, FAIL if they reach into it, UNCLEAR if the
+   cut-off is undisclosed (v1.1's PR-5.2); (k2) the per-claim ruling of 2026-12-04T07:21:04Z reads S1 and S5 per
+   claim, S2 per specification, and S3 and S4 per source, as in the counts the Overtoad was shown (v1.1's PR-5.2 and
+   PR-0.7 (18)); (O1) an R2 against a zero forecast, where the source reports the historical mean as the worse
+   benchmark, enters as a lower bound only, never a value (v1.1's PR-2.3); (l) PR-5.3 identifies authors by ORCID,
+   else by full name, so a shared family name is not a shared author (v1.1's PR-5.3); (m) reviews and surveys are
+   admitted and coded "discovery only": they find primary sources and never count themselves (v1.1's PR-5.1). The
+   conventions row also ruled (O2), (d) and (J6), which bear on SESOI_U2, U3's threshold and E1's share, not on the
+   catalog (v1.1's PR-2.1, PR-1.3 and PR-3.1, and its Part 9). This note's grades and counts are unchanged: part 3
+   regrades the catalog under the per-claim screen and these rulings (Part 9, item 1).
 2. **For S (E5, E4).** The literature does not supply the "well-powered out-of-sample nulls in or near this setting"
    E5's presence needs; what it does supply, in class 0 at h 1, is economic decay to zero or below after costs by
    2010-2015 [kdh2017; fk2018], one author group's evidence (Krauss is on both), which is not the same as a
@@ -986,11 +1016,15 @@ L1 lands as parts 1 and 2. **Before any PES value or E5 verdict is computed, a p
 
 1. **Regrade the catalog to the ruled reading.** The decision part 2's result review recorded (its decision E3; Part
    5; Part 7, item 1; `tmp/reeval/l1/proposed_prereg_note.txt`, item (k)), whether PR-5.2's screen grades a source or
-   the claims and specifications an effect rests on, was ruled at 2026-12-04T07:21:04Z: per claim. Every source part 3
-   adds must be screened under it, and the catalog regraded to it, once the open items that change what is eligible
-   are ruled: (g) a
-   headline chosen among several (Becker and Leschinski's best of six), (h) an R2 computed from reported losses
-   (Mandal; Welch and Goyal), and (i) how a pretrained model's training window is graded, for all four such sources.
+   the claims and specifications an effect rests on, was ruled at 2026-12-04T07:21:04Z: per claim. The items that change
+   what is eligible were ruled at 2026-12-05T10:01:10Z ("Adopt all five (Recommended)"; verbatim in Part 7, item 1): (g)
+   a headline chosen among several (Becker and Leschinski's best of six; v1.1's PR-2.2), (h) an R2 computed from
+   reported losses (Mandal; Welch and Goyal; v1.1's PR-2.3), (i) how a pretrained model's training window is graded,
+   for all four such sources (v1.1's PR-5.2, S2), (k2) S1 and S5 per claim, S2 per specification, and S3 and S4 per
+   source (v1.1's PR-5.2), (O1) an R2 against a zero forecast as a lower bound only (v1.1's PR-2.3), (l) authors
+   identified by ORCID, else by full name (v1.1's PR-5.3), and (m) reviews and surveys coded discovery only (v1.1's
+   PR-5.1). Part 3 regrades the catalog to the per-claim screen and every one of these rulings, and screens every
+   source it adds under them.
 2. **Seek the 41 records kept at screening and never sought** (`prisma.json`, `kept_at_screening_never_sought`). Ten,
    by their titles and the line's own screen notes, study market-return predictability out of sample: Kelly and Jiang
    (2014); Jiang, Lee, Martin and Zhou (2019); Martin (2017); Pettenuzzo, Timmermann and Valkanov (2014); Elliott,
@@ -1014,7 +1048,8 @@ L1 lands as parts 1 and 2. **Before any PES value or E5 verdict is computed, a p
    which reports live forecasting skill and investment performance within PR-5.2's scope (C2-16).
 
 Outside L1: the pre-registration's v1.1, carrying rulings (a) to (d), the Q6 values ruled at 2026-12-04T07:21:04Z (Part 7,
-item 8) and the per-claim screen, is the orchestrator's; items (g), (h), (i) and (l), and proposal (m) (C2-10), are the Overtoad's.
+item 8), the per-claim screen and the rulings of 2026-12-05T10:01:10Z on items (g), (h), (i) and (l), proposal (m)
+(C2-10), (k2) and (O1) (Part 7, item 1), is the orchestrator's; it lands with this note's v0.6.
 
 ---
 
@@ -1273,3 +1308,13 @@ finding above.
   duplicate pairs and their counts, the secret scan and its control, and the verify run (outputs redirected, network
   blocked). Land with fixes: 0 BLOCKER, 1 MAJOR (Part 5 still called the screen's reading an open question), 4 MINOR
   and 6 NIT; all 12 fixes applied. The locator correction above came after its check.
+
+### v0.6, 2026-12-07 (session 4)
+
+Made for the pull request that lands the pre-registration's v1.1 (sha256 `705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`),
+which carries the rulings below. No count, grade or catalog entry changed.
+
+- **The Overtoad's rulings of 2026-12-05T10:01:10Z recorded** (status line; Part 6; Part 7, item 1; Part 9): items (g),
+  (h), (i) and (l) and proposal (m), with (k2) and (O1), each with the rule of v1.1 it became, verbatim from
+  `reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md` in Part 7, item 1; all are post hoc
+  (PR-0.5). Part 9, item 1 still has part 3 regrade the catalog, now under the per-claim screen and these rulings.
