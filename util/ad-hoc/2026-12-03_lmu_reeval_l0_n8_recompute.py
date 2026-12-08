@@ -9,7 +9,7 @@ Created: 2026-12-03
 Status: ad-hoc -- investigation (LMU skill-study reevaluation arc, line L0, numeric half L0-N: check N8)
 Retire when: RETAINED -- ad-hoc scripts are kept as provenance of record (Overtoad policy 2026-08-25)
 Related: notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-SKILL-STUDY-REEVALUATION-PLAN.md (Part 5, N8; Part 9, K4);
-         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.0: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12));
+         reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md (v1.1: PR-6.5, PR-3.9, PR-4.4, PR-0.7 (12); written against v1.0, and v1.1 changes none of these rules);
          util/ad-hoc/2026-12-03_lmu_reeval_l0_checks.py (N1 to N7, the cell grades this script reads); juniper-recurrence#248
 
 What it does
@@ -49,8 +49,8 @@ from typing import Any
 REPO = Path(__file__).resolve().parents[2]
 CHECKS = REPO / "util" / "ad-hoc" / "2026-12-03_lmu_reeval_l0_checks.py"
 PREREG_REL = "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
-PREREG_VERSION = "v1.0"
+PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+PREREG_VERSION = "v1.1"
 OUT = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "l0"
 SCRATCH = REPO / "tmp" / "reeval" / "l0n"
 ROWS_DIR = SCRATCH / "n8_rows"

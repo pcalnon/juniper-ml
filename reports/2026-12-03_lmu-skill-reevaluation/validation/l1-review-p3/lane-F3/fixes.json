@@ -1,0 +1,92 @@
+[
+ {
+  "id": "F3-2a",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py",
+  "old": "        r2 = value**2\n        out.update(mapped=True, r2=r2, r2_check=_bisect(math.sqrt, abs(value), 0.0, 1.0), kind=\"FITTED\", assumption=\"rho^2\" + (",
+  "new": "        # v1.1 PR-2.3, ruling (a) of 2026-12-04T01:35:00Z: the square takes the correlation's sign (result review, lane F3).\n        r2 = math.copysign(value**2, value)\n        out.update(mapped=True, r2=r2, r2_check=math.copysign(_bisect(math.sqrt, abs(value), 0.0, 1.0), value), kind=\"FITTED\", assumption=\"rho |rho| (rho^2 with rho's sign)\" + ("
+ },
+ {
+  "id": "F3-2b",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py",
+  "old": "out.update(mapped=True, r2=rho**2, r2_check=rho_check**2, rho=rho, kind=\"FITTED\", assumption=\"bivariate normal: rho = 2 sin(pi rho_s / 6)\")",
+  "new": "out.update(mapped=True, r2=math.copysign(rho**2, rho), r2_check=math.copysign(rho_check**2, rho_check), rho=rho, kind=\"FITTED\", assumption=\"bivariate normal: rho = 2 sin(pi rho_s / 6), squared with its sign\")"
+ },
+ {
+  "id": "F3-2c",
+  "file": "util/ad-hoc/2026-12-03_lmu_reeval_l1_build.py",
+  "old": "out.update(mapped=True, r2=rho**2, r2_check=rho_check**2, rho=rho, kind=\"FITTED\", assumption=\"Sheppard (bivariate normal): rho = sin(pi (p - 1/2))\"",
+  "new": "out.update(mapped=True, r2=math.copysign(rho**2, rho), r2_check=math.copysign(rho_check**2, rho_check), rho=rho, kind=\"FITTED\", assumption=\"Sheppard (bivariate normal): rho = sin(pi (p - 1/2)), squared with its sign\""
+ },
+ {
+  "id": "F3-1a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "PES_h,k is determinable at class 2 for the own-ticker kind at h 2 and 3, for the market-wide kind at h 21, 42 and 63\n(at class 3 at h 10) and for the cross-sectional kind at h 10, and UNDETERMINED in every other cell.",
+  "new": "PES_h,k is determinable at class 2 for the own-ticker kind at h 2 and 3, for the market-wide kind at h 1, 2, 21, 42 and 63\n(at class 3 at h 3 and 10) and for the cross-sectional kind at h 10, and UNDETERMINED in every other cell."
+ },
+ {
+  "id": "F3-1b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "h 21 and 42 at class 2, now on 7 effects from 5 groups (part 2: 4 from 4)",
+  "new": "h 21 and 42 at class 2, now on 8 effects from 6 groups, Wang's 22-day sector-ETF R2 included (part 2: 4 from 4)"
+ },
+ {
+  "id": "F3-1c",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "joins Becker and Leschinski: 2 effects from 2 groups, still UNDETERMINED.",
+  "new": "joins Becker and Leschinski, and Wang's next-day sector-ETF R2 against the historical mean (-0.018%, computed under\n  P3-3 from Table 2's RMSEs; class 2 at h 1 and 2, class 3 at h 3; P3-S1) makes 3 effects from 3 groups: determinable\n  at class 2 at h 1 and 2 and at class 3 at h 3 (found by the result review, lane F3)."
+ },
+ {
+  "id": "F3-1d",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "An R2 against the historical mean that follows exactly from\ntwo reported R2 values against zero on the same rows (US sector ETFs, 1.81%) is left unmapped, since the part-3\nprotocol's P3-3 names MSE, RMSE or SSE inputs only.",
+  "new": "Wang's sector-ETF R2 against the historical mean is mapped under P3-3 from\nthe RMSEs Table 2 prints for LASSO and the historical mean on the same rows (1 - (4.4973 / 4.5387)^2 = 1.82% at 22\ndays, -0.018% next-day); the ratio of the two R2 values against zero (1.81%) agrees to rounding."
+ },
+ {
+  "id": "F3-1e",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 1 and 2 | market-wide | UNDETERMINED: 2 effects, 2 groups | becker2018 (0), fang2026csihf (2) |",
+  "new": "| 1 and 2 | market-wide | class 2: 3 effects, 3 groups | becker2018 (0), fang2026csihf (2), wang2026sector (2) |"
+ },
+ {
+  "id": "F3-1f",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 3 | market-wide | UNDETERMINED: 2 effects, 2 groups | becker2018 (2), fang2026csihf (3) |",
+  "new": "| 3 | market-wide | class 3: 3 effects, 3 groups | becker2018 (2), fang2026csihf (3), wang2026sector (3) |"
+ },
+ {
+  "id": "F3-1g",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 10 | market-wide | class 3: 7 effects, 5 groups | chen2026lookahead (3), jlmz2019 (3), kj2014 (3), martin2017 (3), mw2019 (2), oaw3003243649 (3), rrz2016 (3) |",
+  "new": "| 10 | market-wide | class 3: 8 effects, 6 groups | chen2026lookahead (3), jlmz2019 (3), kj2014 (3), martin2017 (3), mw2019 (2), oaw3003243649 (3), rrz2016 (3), wang2026sector (3) |"
+ },
+ {
+  "id": "F3-1h",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 21 and 42 | market-wide | class 2: 7 effects, 5 groups | chen2026lookahead (2), jlmz2019 (2), kj2014 (2), martin2017 (2), mw2019 (0), oaw3003243649 (2), rrz2016 (2) |",
+  "new": "| 21 and 42 | market-wide | class 2: 8 effects, 6 groups | chen2026lookahead (2), jlmz2019 (2), kj2014 (2), martin2017 (2), mw2019 (0), oaw3003243649 (2), rrz2016 (2), wang2026sector (2) |"
+ },
+ {
+  "id": "F3-1i",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "| 63 | market-wide | class 2: 4 effects, 3 groups | chen2026lookahead (2), jlmz2019 (3), kj2014 (3), martin2017 (2), mw2019 (0), oaw3003243649 (3), rrz2016 (2) |",
+  "new": "| 63 | market-wide | class 2: 4 effects, 3 groups | chen2026lookahead (2), jlmz2019 (3), kj2014 (3), martin2017 (2), mw2019 (0), oaw3003243649 (3), rrz2016 (2), wang2026sector (3) |"
+ },
+ {
+  "id": "F3-3a",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Two of these are publisher PDFs posted on an author's own site, a route the brief admits (\"the authors' own\n  pages\"): Goyal, Welch and Zafirov's is Open Access in any case; Chordia, Goyal and Saretto's carries a university's\n  license download stamp, named here for the result review.",
+  "new": "Three of these are publisher PDFs posted on an author's own site, a route the brief admits (\"the authors' own\n  pages\"): Goyal, Welch and Zafirov's is Open Access in any case; Chordia, Goyal and Saretto's carries a university's\n  license download stamp (\"by Universite and EPFL Lausanne user on 01 May 2020\"), and no admitted route that serves it\n  was reachable (UNIL's repository pages are script applications; the Swiss Finance Institute series links SSRN);\n  Voelker and Eliasmith's is the MIT Press PDF (no download stamp) on the authors' lab site. All three are named here for\n  the result review; Goyal's two files are on Google Drive, linked from his own site."
+ },
+ {
+  "id": "F3-3b",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "Two retrieved reports are publisher PDFs posted on an author's own site",
+  "new": "Three retrieved reports are publisher PDFs posted on an author's own site"
+ },
+ {
+  "id": "F3-4",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "and part 2's Rapach, Ringgenberg and Zhou), named here for the result review.",
+  "new": "and part 2's Rapach, Ringgenberg and Zhou), named here for the result review. The host names no owner (its root\n  serves a default server page, and `www.aefweb.net` fails TLS certificate verification, not bypassed); OpenAlex lists\n  an admitted copy for two of the three (Singapore Management University's InK repository for Huang et al.; Brigham\n  Young University's ScholarsArchive for Jiang et al.), and on 2026-12-08 both refused an automated client (a challenge\n  page; HTTP 403). Other part-3 copies outside the publisher, arXiv, a working-paper series or an institutional\n  repository: Li, Ng and Swaminathan's manuscript on LSV Asset Management's site (an author's firm), Jacobs and\n  Mueller's accepted version on a Humboldt University finance seminar's page, the AEA meeting's copy of Pettenuzzo,\n  Timmermann and Valkanov, and the authors' own pages of Elliott, Gargano and Timmermann and of Cheng et al."
+ }
+]

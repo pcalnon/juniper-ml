@@ -39,8 +39,8 @@ from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
 PREREG_PATH = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1.md"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
-PREREG_VERSION = "v1.0"
+PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
+PREREG_VERSION = "v1.1"
 L1_TMP = REPO / "tmp" / "reeval" / "l1"
 RAW = L1_TMP / "raw"
 SEARCH = L1_TMP / "search"
