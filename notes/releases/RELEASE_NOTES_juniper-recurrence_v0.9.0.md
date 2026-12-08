@@ -1,24 +1,24 @@
-# juniper-recurrence v0.9.0 – :lock: SECURITY PATCH RELEASE
+# juniper-recurrence v0.9.0 – :lock: SECURITY RELEASE (MINOR)
 
 **Release Date:** 2026-12-08
-**Release Type:** Security Patch
-**Priority:** [PRIORITY_LEVEL]
+**Release Type:** MINOR (security-bearing)
+**Priority:** Low: the service never configures Sentry, so juniper-observability 0.4.2's fixes cannot reach it; upgrade with the release's other changes
 **Package Affected:** juniper-recurrence
 
 ---
 
-This is a security-bearing release of `juniper-recurrence` v0.9.0. It carries a `Security` Keep-a-Changelog category and was drafted by the release-train from the security template; complete the advisory details (CWE, advisory URL, affected versions) before the ceremony.
+This is a security-bearing minor release of `juniper-recurrence` v0.9.0. Its image is the first to carry `juniper-observability` 0.4.2 and `juniper-service-core` 0.7.2 (0.8.1's image locked 0.4.1 and 0.7.1; juniper-recurrence#233 moved the lock after 0.8.1, and no image was published in between), and the package now floors `juniper-service-core>=0.7.2,<0.8.0`, and `juniper-observability[prometheus]>=0.4.2,<0.5.0` under its optional `[observability]` extra. juniper-observability 0.4.2's fixes are all in its Sentry module (it scrubs Sentry transactions as well as error events, redacts parsed cookies and filters four more credential headers; its own notes rate them Medium). This service never configures Sentry and installs no `sentry-sdk`, so none of them reaches it: that floor keeps an environment consistent with the sibling services. juniper-service-core 0.7.2, a plain patch, changes the service only where API keys are configured (`JUNIPER_RECURRENCE_API_KEYS` or `JUNIPER_RECURRENCE_API_KEYS_FILE`): the default `FailedAuthThrottle` that its `SecurityMiddleware` builds now rounds a throttled client's `Retry-After` up instead of truncating it, so a client that waits as told is no longer rejected again. The publish workflows now grant `id-token: write` only to the jobs that upload (`### Fixed`); nothing that ships changes with that. The release also adds an opt-in input `alignment` to `POST /v1/train`, `POST /v1/crossval` and the `train` CLI, reported in every `diagnostics` block, which `juniper-recurrence-client` 0.3.1 cannot send yet, and floors `juniper-recurrence-model` at 0.8.0, which that field needs and which carries the GCV default's abstention, so a default fit can differ from 0.8.1's (`### Fixed`). juniper-ml 0.11.5's `[recurrence]` and `[all]` extras still cap `juniper-recurrence<0.9.0`: an install through them gets 0.8.1, and upgrading through them moves 0.9.0 back to 0.8.1 (`### Changed`).
 
 ---
 
-## Security Impact ([SEVERITY])
+## Security Impact (None: not reachable in this service)
 
 | Attribute | Value |
 | --------- | ----- |
 | **Package** | `juniper-recurrence` |
 | **Fixed in** | 0.9.0 |
-| **Vulnerability class** | [VULNERABILITY_CLASS] ([CWE_ID]) |
-| **Advisory** | [DEPENDABOT_ALERT_URL] |
+| **Vulnerability class** | Fixed by juniper-observability 0.4.2, which this release floors under `[observability]` and which its image is the first to lock; not reachable in this service, which never configures Sentry: sensitive information sent to an external service ([CWE-201](https://cwe.mitre.org/data/definitions/201.html)) |
+| **Advisory** | None. Internal findings, fixed in juniper-observability 0.4.2, which its own notes rate Medium: round-42 finding F2 (2026-09-24) and the validation of consolidated-plan item P3-07 (2026-11-08); there is no CVE or Dependabot alert |
 
 ---
 
