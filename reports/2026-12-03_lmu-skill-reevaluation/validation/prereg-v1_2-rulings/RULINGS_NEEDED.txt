@@ -1,0 +1,269 @@
+RULINGS NEEDED FROM THE OVERTOAD -- line L1, part 3, after its result review (2026-12-08)
+Prepared by the part-3 editor for the orchestrator, who asks the Overtoad. Plain text.
+
+What binds now: the pre-registration's v1.1 (reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md, sha256
+705b5d9e...) and part 3's protocol (reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md). The counts below are
+the catalog as the result review edited it ("as edited"; the L1 note v0.8, Parts 5 and 6; determinability.json), each
+alternative computed by util/ad-hoc/2026-12-08_lmu_reeval_l1_review3_scenarios.py with the build's own functions
+(tmp/reeval/l1/editor_p3/scenarios.txt). Counts only: no PES value, no median across sources, no SESOI comparison, no
+E5 verdict. Every item is post hoc (PR-0.5): asked after counts were read. A cell reads "state (effects, groups)".
+
+As edited, for reference: market-wide h 10 class 3 (7, 6), h 21 and 42 class 2 (7, 6), h 63 class 2 (4, 3);
+market-wide h 1 to 3 UNDETERMINED (2, 2); own-ticker h 2 and 3 UNDETERMINED (1, 1), h 1 none; cross-sectional h 10
+class 2 (3, 3); every other cell UNDETERMINED. PR-5.4: h 1 and 2 no eligible value; h 3 to 10 one value (Wolff and
+Echterling), its lower bound above 0; h 21 and 42 two values from two groups, no bound; h 63 one value; no (O1) bound.
+
+=====================================================================================================================
+BEFORE L5'S PRE-REGISTRATION FIXES ANY PES VALUE
+=====================================================================================================================
+
+R1. p3-a -- the S2 grade of a median over specifications
+Question: When a source names no headline and PR-2.2 counts the median over its reported specifications, does S2 grade
+every specification the median is taken over (the worst grade counting), or only some of them?
+What it moves: Campbell and Thompson's and Welch and Goyal's medians. Worst grade (as edited): both out, market-wide
+h 10 to 42 (7, 6). Graded on the price-based specifications (part 2's per-claim column): both in, h 10 to 42 (9, 8);
+h 63 unchanged (both stand at class 3 there). No state changes. History (the result review's C3-7): ruling (k2) of
+2026-12-05T10:01:10Z was adopted "as in the counts the Overtoad was shown", and those counts held both medians; part
+3's protocol (P3-1, written before any grade changed) removed them, which v1.1's text ("S2 the inputs of the counted
+specification") supports.
+Candidates:
+ A (recommended) Every specification the median is taken over; the worst grade is the unit's. Why: the counted number
+   is computed from all of them, so an input that fails S2 shapes it; grading a subset while counting the whole median
+   has the screen read one set of specifications and the count another.
+   Text: "PR-5.2, S2: where PR-2.2 counts the median over a source's reported specifications, S2 grades every
+   specification the median is taken over, and the worst grade (FAIL over UNCLEAR over PASS) is the unit's."
+ B The median is retaken over the specifications whose S2 is PASS, and that median counts. Why not first: it counts a
+   number the source never reported and needs a recomputation for each such source (counts as in the alternative above,
+   if the price-only medians map).
+   Text: "PR-5.2, S2: where PR-2.2 counts a median over specifications, it is taken over the specifications whose S2 is
+   PASS; a source with none contributes no effect."
+ C As the counts shown on 2026-12-05: S2 graded on the source's price-based specifications, the median over all.
+   Why not: the inconsistency A removes.
+   Text: "PR-5.2, S2: for a median over specifications, S2 grades the specifications the source presents as its main
+   ones; the median over all reported specifications counts."
+
+R2. p3-f, with the result review's C3-4 -- pretrained states re-issued inside the evaluation period
+Question: For a pretrained model re-trained or re-issued at dates inside the evaluation period (one state per year,
+each used only after its cut-off), is ruling (i)'s cut-off read per forecast or for the whole evaluation period; and can
+a specification whose architecture and released parameters postdate the forecast dates pass S1?
+What it moves: Chen et al. (chen2026lookahead; Kelly et al.'s and Yan et al.'s vintages rest on the same reading but
+have no counted effect). Per forecast with S1 grading how a specification was chosen (as edited): Chen et al. in.
+Whole-period, or an S1 that requires the architecture to precede the evaluation: Chen et al. out, market-wide h 10 to
+42 (6, 5), h 63 (3, 2); no state changes.
+Candidates:
+ A (recommended) Per forecast; S1 grades how the architecture and settings were chosen, not their release date. Why:
+   S2 asks whether each forecast's inputs were available at its forecast date, which per-vintage cut-offs before each
+   target window satisfy; it is how P3-1 reads a source's own recursive re-estimation; and every modern model evaluated
+   on history postdates its forecast dates (Gu, Kelly and Xiu's networks; every pretrained model part 3 screened), so
+   P3-1 asks whether it was tuned on the evaluation, which nothing here was (the states' hyperparameters follow the
+   original specifications: catalog claim rahimikia-p3r-c1).
+   Text: "PR-5.2, S2 with ruling (i): for a pretrained model re-trained or re-issued at dates inside the evaluation
+   period, the cut-off is read per forecast: each forecast's model state must have a stated cut-off before that
+   forecast's target window. S1 grades how a specification's architecture and settings were chosen; a later release
+   date alone is not a failure."
+ B Whole period (P3-5's text read literally): every state's training data must end before the evaluation period begins.
+   Text: "PR-5.2, S2 with ruling (i): every model state a specification uses must have a stated cut-off before the
+   evaluation period begins; a model re-trained inside the evaluation period fails S2."
+ C Per forecast for S2, but S1 UNCLEAR when the architecture or training recipe was fixed after the evaluation began
+   and no fetched source shows it chosen without that period's data (the lane's reading).
+   Text: "PR-5.2, S1: a specification whose architecture, released parameters or training recipe were fixed after the
+   evaluation period began is UNCLEAR unless a fetched source shows them chosen without that period's data."
+
+R3. p3-g -- an R2 against the historical mean derived from two R2 values against a zero forecast
+Question: Does PR-2.3 map an R2 against the historical mean that follows exactly from the R2 values against a zero
+forecast a source reports for the model and for the historical mean on the same rows?
+What it moves: no current count. The one source part 3 flagged (Wang 2026) prints the RMSEs ruling (h) names, so it is
+mapped under P3-3 without this rule (the result review's F3-1); lane F3's sweep found no other source needing it.
+Candidates:
+ A (recommended) Yes, labeled computed. Why: it is the same MSE ratio (h) maps, derived exactly from reported numbers
+   on the same rows; refusing it treats one piece of information differently by its print format.
+   Text: "PR-2.3, ruling (h): ... or computed from the R2 values against a common benchmark that the source reports for
+   the model and for the historical mean on the same rows, from which the ratio of mean squared errors follows exactly."
+ B No: only reported MSE, RMSE or SSE.
+   Text: "PR-2.3, ruling (h): an R2 is computed only from the mean squared errors, root mean squared errors or sums of
+   squared errors a source reports."
+
+R4. The tie-break among a source's effects in one class (C3-8)
+Question: When a source has two mapped effects of the same standing in the same class at a grid horizon h, which counts:
+the earlier-cataloged one (the build's rule, P3-1's "then catalog order") or the one whose own horizon is nearest h?
+What it moves: no state, effect count or group count, but which values count, so the values a PES median would be
+taken over: at h 42 Chen et al.'s, Martin's, Martin and Wagner's and Rapach, Ringgenberg and Zhou's longer-horizon R2
+(3 months, 2 months, 91 days, a quarter) instead of their one-month R2; at h 63 Martin's three-month R2 instead of his
+two-month; PR-5.4 at h 42 Martin and Wagner's 91-day R2 instead of their 30-day (the cross-sectional cell at h 42 too).
+Candidates:
+ A (recommended) Nearest horizon, then catalog order. Why: PR-2.2's classes already prefer the nearer setting by the
+   horizon ratio; within a class the same ratio still measures distance, while catalog order is an accident of entry.
+   Text: "PR-2.2: among a source's effects at (h, kind) of the same standing and class, the one whose own horizon H is
+   nearest h (the smallest max(H/h, h/H)) counts; a remaining tie goes to the effect the catalog lists first."
+ B Catalog order (as now).
+   Text: "PR-2.2: among a source's effects at (h, kind) of the same standing and class, the first the catalog lists
+   counts."
+ C The median of the tied effects' mapped values.
+   Text: "PR-2.2: among a source's effects at (h, kind) of the same standing and class, the median of their mapped
+   values counts."
+
+R5. The order of map and median for an even number of specifications (F3-5)
+Question: For a source's median over an even number of specifications of a correlation-type statistic (an IC, a rank
+IC, a hit rate), is the median taken of the statistics and then mapped, or of the mapped (signed) R2 values?
+What it moves: no count; three values, none counted now: Upadhyay's median of H9 and H11, 0.00193 (median, then map)
+against 0.00681 (map, then median); Becker and Leschinski's median of six, 1.19e-5 against 1.44e-5; Pallavi's median of
+four, -0.00715 against -0.00716 (catalog field median_order_review3).
+Candidates:
+ A (recommended) Map each specification first (with its sign), then take the median, as P3-3 does for (h) values. Why:
+   the median and the SESOI live on the R2 scale and the mapping is nonlinear; one order for every statistic.
+   Text: "PR-2.2: a source's median over its reported specifications is taken over the specifications' R2 values, each
+   mapped by PR-2.3 first, with its sign."
+ B The median of the statistic, then mapped (the build's current reading).
+   Text: "PR-2.2: a source's median over its reported specifications is the median of the reported statistic, mapped
+   by PR-2.3."
+
+R6. Lexicons under S2 (C3-3)
+Question: Is a sentiment lexicon (a published word list or rule-based scorer) a pretrained model whose construction data
+are S2 inputs under ruling (i), or a published method graded under S2's general rule?
+What it moves: Jiang, Lee, Martin and Zhou (the Loughran and McDonald 2011 lists; evaluation from 2007:01). As a
+pretrained model (as edited): S2 UNCLEAR, out; market-wide h 10 to 42 (7, 6). As a method: in, h 10 to 42 (8, 6); h 63
+unchanged; no state changes. Mandal (VADER, 2014, evaluation 2019-2020) passes S2 either way (its unit fails S3: R8).
+Candidates:
+ A (recommended) A pretrained model. Why: a lexicon built or validated by others on a text corpus encodes that corpus's
+   period as a trained model does; part 3 already graded Mandal's VADER this way, and one rule then covers lexicons,
+   embeddings and language models alike.
+   Text: "PR-5.2, S2 with ruling (i): a sentiment lexicon or other scoring rule built by others from text is a
+   pretrained model: PASS only if it was published, or its corpus ends, before the evaluation period begins; UNCLEAR if
+   neither is stated."
+ B A published method: S2 grades only the dated text it scores.
+   Text: "PR-5.2, S2: a published lexicon or rule-based scorer is a method, not a pretrained model; S2 grades the text
+   it scores."
+ C An input available from its publication date: forecasts made before it fail S2.
+   Text: "PR-5.2, S2: a lexicon is an input available from its publication date; a specification that uses it for
+   forecasts made earlier fails S2." (Counts as A.)
+
+R7. C3-1 -- unstated intraday timing and estimation windows under S2 (the editor regraded from the rules' text;
+confirm or amend)
+Question: Is a market input whose time against the forecast time is unstated, or a derived input (a principal
+component, a HAR-based variance premium) whose estimation window is unstated, UNCLEAR under S2 when the source states
+only a one-period lag?
+What it moves: Becker and Leschinski (VIX return, variance premium, yield-curve component against a 3:55pm forecast),
+and, read the same way, Kharitonov and Algazinov (news without reliable publication times). UNCLEAR (as edited): both
+out. A stated one-period lag passes, applied to both: own-ticker h 2 and 3 class 2 (3, 3); market-wide h 1 and 2 class 2
+(4, 4), h 3 class 3 (4, 4); own-ticker h 1 (2, 2); PR-5.4 at h 1 and 2 two values from two groups, one bound (Becker and
+Leschinski's: lower bound above 0 unwidened, not widened). Becker and Leschinski alone restored: market-wide h 1 and 2
+class 2 (3, 3), h 3 class 3 (3, 3), own-ticker UNDETERMINED, PR-5.4 at h 1 and 2 one value with its bound.
+Candidates:
+ A (recommended; as edited) UNCLEAR. Why: P3-1's PASS needs every input shown available at forecast time; a one-period
+   lag says nothing about a close after the forecast time or a full-sample estimate; it is how part 3 graded
+   Kharitonov and Algazinov's news and Gu, Kelly and Xiu's macroeconomic predictors.
+   Text: "PR-5.2, S2: an input is shown available at forecast time only if its time stamp precedes the forecast time
+   and any estimate it depends on (a principal component, a fitted conditional variance) uses data before the forecast
+   date; a stated one-period lag alone shows neither; not shown is UNCLEAR."
+ B PASS when the source states a one-period lag for every input and no input is shown unavailable (applied to every
+   like case, Kharitonov and Algazinov included).
+   Text: "PR-5.2, S2: inputs a source states are lagged one period relative to the target are available at forecast
+   time unless the source shows otherwise; an unstated intraday cut-off or estimation window does not make an input
+   UNCLEAR."
+
+R8. C3-2 -- hand-named current large caps under S3 (the editor regraded from the rules' text; confirm or amend)
+Question: Is a set of individual stocks the source names without a stated selection rule, large and listed at its
+writing and evaluated over an earlier period, FAIL ("survivors used back in time") or UNCLEAR ("not stated")?
+What it moves: Mandal (NVIDIA and JPMorgan Chase, 2019-2020); Park's ten and Marković and Dukić's AAPL move no count
+either way (no mapped effect, or other failures). FAIL (as edited): Mandal out. UNCLEAR for all three: Mandal in,
+own-ticker h 1 (1, 1), h 2 and 3 (2, 2), still UNDETERMINED; PR-5.4 at h 1 and 2 one value without a bound. With R7's B
+as well (Becker and Leschinski and Kharitonov and Algazinov in too): own-ticker h 1 and 2 class 0 (3, 3), h 3 class 2
+(4, 4); market-wide h 1 and 2 class 2 (4, 4), h 3 class 3 (4, 4); PR-5.4 at h 1 and 2 three values from three groups,
+one bound (Becker and Leschinski's). Part 3's delivered counts (own-ticker h 2 and 3 class 2, PR-5.4 two values) follow
+only if Becker and Leschinski's and Mandal's grades are restored while Kharitonov and Algazinov's stays UNCLEAR.
+Candidates:
+ A (recommended; as edited) FAIL. Why: the set is chosen with knowledge of survival and later standing, the bias S3
+   exists to catch; part 3 graded Park's and Marković and Dukić's sets FAIL; the study's own megacap5 universe is the
+   same kind of set, and L5 needs one reading for it.
+   Text: "PR-5.2, S3: individual stocks a source names without a stated ex-ante selection rule, listed at its writing
+   and evaluated over an earlier period, are survivors used back in time: FAIL. A set drawn from a stated source
+   without a stated rule, its members not named, is UNCLEAR."
+ B UNCLEAR unless the source states or shows selection on later survival, size or performance.
+   Text: "PR-5.2, S3: a hand-named set of stocks is FAIL only where the source states or shows that it was chosen on
+   later survival, size or performance; otherwise UNCLEAR."
+
+R9. Upadhyay's H9 (C3-9)
+Question: When a source registers several daily hypotheses before its test and names none as its headline, does PR-2.2
+count the median over them, or the registered hypothesis the source reports as its replicated result?
+What it moves: The median (as edited) counts; its unit fails S2 (one model's training cut-off undisclosed): no count.
+H9 as headline (Kronos-small, rank IC +0.116 on NQ Blind; its unit passes on Kronos-small's June 2024 cut-off):
+market-wide h 1 and 2 class 2 (3, 3: Fang and Slepaczuk, Upadhyay, Wang), h 3 class 3 (3, 3); PR-5.4 unaffected
+(class 2).
+Candidates:
+ A (recommended; as edited) The median. Why: PR-2.2 counts the median where a source names no headline, and the
+   abstract names neither hypothesis; counting the one that replicated selects on the result, the winner's curse PR-2.2
+   guards against.
+   Text: "PR-2.2: a source that registers several primary hypotheses and names none as its headline counts the median
+   over them; a hypothesis it later reports as replicated is not thereby its headline."
+ B H9 as the headline (fixed before the test, so not widened).
+   Text: "PR-2.2: where a source registers several hypotheses before its test, the one it reports as its finding is its
+   headline; a headline fixed before the test is not widened."
+
+R10. Provenance of copies from third-party hosts and licensed downloads (F3-3, F3-4)
+Question: Are copies served by a host that names no owner (publisher PDFs reposted at down.aefweb.net, one of them a
+JSTOR download) and a publisher PDF carrying a university's licensed download stamp, posted on an author's own site,
+admitted routes under the claim discipline?
+What it moves: Rapach, Ringgenberg and Zhou is the counted one (down.aefweb.net). Admitted (as edited): in. Not
+admitted: out, market-wide h 10 to 42 (6, 5), h 63 (3, 2), no state changes; Jiang, Lee, Martin and Zhou (out on S2
+anyway), Huang, Jiang, Tu and Zhou and Chordia, Goyal and Saretto move no count. Every such entry records its host, the
+host's owner and whether an admitted route lists the same report (catalog field provenance_review3).
+Candidates:
+ A (recommended) Admitted, flagged. Why: the bytes are the published article at a location OpenAlex and RePEc list or
+   on an author's own page; the claim discipline exists to verify text, which both review lanes did on these bytes; the
+   provenance is recorded with each entry.
+   Text: "Claim discipline (PR-5.6): a copy at a location OpenAlex or RePEc lists, or on an author's own page, is an
+   admitted route even when it reposts a publisher's PDF; its host, the host's owner and any download stamp are
+   recorded with the entry."
+ B Not admitted: only the publisher, arXiv, a working-paper series, an institutional repository or an author's own page
+   serving the author's version; such a report is recorded as not retrieved.
+   Text: "Claim discipline (PR-5.6): a copy served by a host that names no owner, or one carrying another party's
+   licensed download stamp, is not an admitted route; the report is recorded as not retrieved."
+ C Admitted only where an admitted route lists the same report, whether or not that route served this client (counts
+   as B: Rapach, Ringgenberg and Zhou has no such listing besides SSRN).
+   Text: "Claim discipline (PR-5.6): a reposted or licensed copy is admitted only where a publisher, repository,
+   working-paper series or author's page lists the same report."
+
+=====================================================================================================================
+BEFORE ANY E5 VERDICT
+=====================================================================================================================
+
+R11. p3-b -- which headlines PR-2.2 widens
+Question: Is a headline that the source neither shows fixed before its test nor states it chose after its results
+widened when it is also the best of the reported specifications on the evaluation results?
+What it moves: no current count: as edited, no eligible class-0 or class-1 value is a widened headline (Becker and
+Leschinski's best of six, the only one as part 3 delivered the catalog, is out under R7's A). Under R7's B it is back:
+widened, its lower bound is not above 0; unwidened, it is.
+Candidates:
+ A (recommended) Widened (P3-2). Why: the winner's curse PR-2.2 guards against is present whatever the intent.
+   Text: "PR-2.2: a headline that is the best of the reported specifications on the evaluation results is widened
+   unless the source shows it fixed before its test."
+ B Widened only when the source states it chose the headline after seeing the evaluation results.
+   Text: "PR-2.2: a headline is widened only where the source states that it was chosen after the evaluation results
+   were seen."
+
+R12. p3-c -- (O1) and a statement about another sample
+Question: Does a source's report that the historical mean is the worse benchmark, made for its full sample, make an R2
+against a zero forecast on a subsample an (O1) lower bound; and does a reason given for a zero benchmark count as such
+a report?
+What it moves: no current count: Gu, Kelly and Xiu's bound (and its Top 1000 R2, class 0 at h 21 and 42, if a
+full-sample statement covered it) belongs to a unit that fails S2; Fieberg et al.'s and Rahimikia et al.'s R2 values
+against zero are class 2, which PR-5.4 does not read.
+Candidates:
+ A (recommended) Only on the rows of the counted effect. Why: large stocks' longer histories make the historical mean
+   less noisy, so a full-sample comparison does not carry to them; a reason for a benchmark is not a measured loss.
+   Text: "PR-2.3, (O1): '... where the source reports the historical mean to be the worse benchmark on the rows of the
+   counted effect; a statement about another sample, or a reason given for using a zero benchmark, does not cover
+   them'."
+ B A full-sample statement covers every subsample the source reports.
+   Text: "PR-2.3, (O1): a source's report that the historical mean is the worse benchmark covers every subsample of the
+   same data the source reports."
+
+=====================================================================================================================
+NOT NEEDED BEFORE PES VALUES OR E5 VERDICTS (the stopping rule's accounting only): p3-d (whether a cataloged review is
+an eligible addition), p3-e (whether a round complete only within keyword filters counts toward the rule) and p3-h (a
+record one screen codes D-REVIEW is discovery only even where another coded it E-TYPE or E-DUP). Their candidate texts
+are in tmp/reeval/l1/proposed_prereg_note.txt (part 3's section).
+
+FOR L5'S PRE-REGISTRATION, NOT A RULING (C3-16): Wong et al.'s and Wolff and Echterling's mapped R2 in the own-ticker
+pools is that of the cross-sectionally demeaned target; PR-2.3 multiplies it by the target's idiosyncratic share before
+it meets a raw-return SESOI. No cell's state moves through it; L5 fixes which value an own-ticker median takes.

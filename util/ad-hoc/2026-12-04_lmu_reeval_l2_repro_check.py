@@ -49,7 +49,7 @@ from typing import Any
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 PREREG_PATH = REPO / "reports" / "2026-12-03_lmu-skill-reevaluation" / "preregistration_phase1.md"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
 CHECKED = ("2026-12-04_lmu_reeval_l2_size_sims.py", "2026-12-04_lmu_reeval_l2_stats.py", "2026-12-04_lmu_reeval_l2_common.py")
 RETURN_CHUNKS = (("A", "t1_lb64", 0), ("B", "t1_lb32", 0), ("B", "t5_lb64", 0), ("A", "t20_lb64", 0))
 VOL_CHUNKS = (("A", "garch", 0), ("A", "sv", 0))
