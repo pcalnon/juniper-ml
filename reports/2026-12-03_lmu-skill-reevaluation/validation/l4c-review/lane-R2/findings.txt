@@ -1,0 +1,233 @@
+L4 comparisons result review -- lane R2 (attack each equivalence claim)
+Reviewer lane R2, 2026-12-08 (UTC, from date -u: started 00:12, findings written about 00:40).
+Under review: notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md ("the note"),
+reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/ (decision_rules.md, c1..c6 JSON), the K5 legs, and the
+scripts util/ad-hoc/2026-12-07_lmu_reeval_l4_*.py. Rules: plan v0.7 Part 9 (notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_
+LMU-SKILL-STUDY-REEVALUATION-PLAN.md), pre-registration v1.1 PR-6.3/PR-6.4 (reports/2026-12-03_lmu-skill-reevaluation/
+preregistration_phase1.md, sha256 705b5d9e... verified).
+
+Every probe below is in this lane (tmp/reeval-l4c-review/lane-R2/), written from the plan, the references' own code
+and the paper, not from the line's scripts. Model side only through activate() of
+util/ad-hoc/2026-12-03_lmu_reeval_pinned_env.py (JuniperCascor1, -I -B, one BLAS thread); K2 and K3 only in their
+recorded venvs (run_ref.bash: -I -B, one thread, HOME/TMPDIR in this lane's sandbox); K5 in a process of its own
+without activate(). At most 2 processes at once.
+
+RE-DERIVATIONS (one number or more per comparison; all matched the line):
+- C1 (p1a_k2_dump.py, p1b_k3_dump.py, p1c_c1_compare.py -> out/p1c_c1.json): K2 'legt' transform worst 2.2204e-16
+  (line: 2.2e-16); the transform proved exact entrywise in rational arithmetic ((S A S^-1)_ij^2 = (2i+1)(2j+1), signs
+  equal K2's) for d 1..64; K3 PadeDelay per-coefficient worst 7.6813e-16 at d 59 (line: 7.68e-16 at d 59), computed
+  from K3's lower-Hessenberg realization (D's coefficients = prod u_i, N's = C_j prod u_i) exactly from its float64
+  entries against my closed-form [q-1/q] Pade of exp(-s); the model's (A, B, 1^T) equals that Pade exactly (2d Taylor
+  moments, exact Gauss-Jordan) at d 2, 3, 16, 32, 59; K2 'lmu' equals the model exactly. C1 PASS confirmed.
+- C2 (p2_c2_stepmatrices.py -> out/p2_c2.log, out/p2_c2.json): mpmath Pade-method expm at 50 digits (90-digit
+  recheck), N3's quantity at N3's study points: d 12 1.7892e-11, d 16 5.4938e-9, d 24 2.4346e-4, d 32 0.10607 (line:
+  1.789e-11, 5.4938e-9, 2.4346e-4, 0.10607). C2 confirmed.
+- C3 normwise (p3a_c3_trajectories.py part A -> out/p3a_c3.log, out/p3a_c3.json): C3's 24 channels rebuilt from
+  decision_rules.md's recipe (CAT window sha256 797c8495... equals the line's), reference = mpmath expm pairs carried
+  in np.longdouble: G0 worst d 16 5.07e-9, d 24 1.81e-4, d 32 0.132; real gaps d 16 5.42e-9, d 24 2.14e-4, d 32 0.123
+  (line: 5.07e-9, 1.81e-4, 0.132; 5.42e-9, 2.14e-4, 0.123). Confirmed.
+- K5 legs (p3b_k5_mapping.py -> out/p3b_k5.json): addendum 2's mapping is right: K5 "b" against my "prev" 7.8e-16,
+  K5 "a" against my "curr" 7.2e-16; the swapped mapping gives 1.58 (the leg can fail). K5's dc_group_delay equals my
+  closed form exactly at d 4, 8, 16 and theta 5, 21; offsets from theta +- 0.5 are 0.016 to 0.162 (line: 0.016 to 0.16).
+- C4 (p4a_c4_data.py in K3's venv, p4c_c4_causal_scipy.py -> out/p4c_c4_T100.json, out/p4c_c4_T1000.json): the
+  notebook's data regenerated from cell 2 under nengo 2.8.0 are bit-identical to the line's (T 100 and 1000); my
+  memory reproduces Figure 3 (T 100: 7.177e-3, 1.043e-2, 1.402e-2, 1.812e-2; T 1000: 7.406e-5 ... 1.973e-4) and the
+  line's "aligned" profile (2.600e-3, 1.181e-3, 3.000e-4, 5.076e-5); p4b_c4_causal.py (mpmath Pade expm, 35 digits)
+  repeats the T 100 values to every printed digit. Figure 3's y axis labels (10^-8 at the lowest
+  major tick) were checked in the line's trace, so the hard-coded -8 decade offset in extract_figure3 is right and the
+  calibration is not circular.
+- C6: counts re-read from c6_operational.json (70 cells, 157 citations, 0 unverified); K0 lmu.py:36 (the docstring's
+  "window lengths are trained") and 107-108 (theta used only at construction), K2 transition.py:146-147 (zoh raises
+  NotImplementedError), readouts.py:62 (logspace(-6, 3, 60)), _readout_mlp.py:71 (max_epochs 200) re-read: as stated.
+- Provenance: every SHA256SUMS checks; decision_rules.md's first 19,159 bytes hash to the frozen 5ca3cbee...; c2, c4,
+  c1 record 5ca3cbee, c3 eca24ca9, c1_k5/c3_k5/c6 5a50b978; recorded reference versions equal the freeze files; the
+  fetched hippo.py (d947076e...) and capacity.ipynb (8277d6e8...) equal environments.json's record.
+
+FINDINGS
+
+ID: R2-1
+SEVERITY: MAJOR
+LOCATION: notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md lines 40-44 (the
+  Answer's "right up to d 16"), 255-258 ("Up to d 16 every comparison is within N3's gates"), 253 (C3's PR-6.4 row);
+  reports/2026-12-03_lmu-skill-reevaluation/l4/comparisons/decision_rules.md line 170 (C3 "Metrics");
+  util/ad-hoc/2026-12-07_lmu_reeval_l4_c3_trajectories.py line 209 (compare()).
+DEFECT: C3 applies only half of N3's gates as PR-6.3 states them for a memory trajectory. PR-6.3's N4 (and the plan's
+  Part 5 N4) grades a trajectory "normwise and per-column signal-relative ... A cell's grade is the worst of its
+  normwise and per-column grades"; C3's metric is normwise per channel (Frobenius over steps x d, and the readout
+  state's 2-norm), never per memory column. On C3's own dataset the per-column half fails at the study's default d:
+  so "the discretization and the memory are right up to d 16" and "Up to d 16 every comparison is within N3's gates"
+  hold normwise only, and the note never says so. Line L0's G1 already grades this dataset's d 16 cells DEFECT per
+  column (normwise about 6e-9), which the note does not mention.
+EVIDENCE: p3a_c3_trajectories.py part C (out/p3a_c3.log, out/p3a_c3.json): N4's rule on sector5_2015-2022_lb64
+  (cross-window std of the readout-state error over cross-window std of the reference, per feature and memory column;
+  "constant" below 1e-8 of the feature's mean |level|), the model's prev drive, my longdouble reference:
+    all tickers, every 5th training window (1,346): d 16 theta 5 per-column 3.43e-6 (total_shares, order 7; 3 columns
+    DEFECT), theta 21 1.06e-6 (total_shares, order 5) -> DEFECT; theta 91 4.0e-8 ADEQUATE; normwise 4.7e-9 to 5.0e-9.
+    CAT's 1,346 training windows: d 16 theta 5 1.04e-6 -> DEFECT; theta 21 2.96e-7; theta 91 2.3e-8.
+    d 8 and d 12: per column <= 2.6e-8 (ADEQUATE or FAITHFUL).
+  reports/2026-12-03_lmu-skill-reevaluation/l0/cell_grades.json, dataset sector5_2015-2022_lb64, d 16, raw previous:
+  DEFECT at theta 5 (5.51e-6, total_shares order 7), 10 (3.07e-6), 21 (2.43e-6, total_shares order 5), 42 (1.06e-4,
+  cost_basis), 63 (2.09e-6) and four data-driven multi-theta cells (theta_eff 4.55 to 30.03; 2.04e-6 to 2.1e-2): nine
+  DEFECT cells at d 16 on this dataset, all study operating points.
+  Part B (one window, per column, within-window): d 16 2.6e-7 to 2.7e-7, 50x its normwise 5e-9.
+FIX: In the note, qualify every "right up to d 16" / "within N3's gates up to d 16" as normwise (per channel), state
+  that C3 did not grade per memory column, and cite L0's G1 per-column DEFECT at d 16 on this very dataset (theta 5, 10,
+  21, 42, 63 and the data-driven multi-theta cells) beside C3's PR-6.4 row; optionally add a POST HOC per-column leg
+  (an addendum to decision_rules.md, labeled post hoc) over the dataset's training windows. Entries R2-1a..R2-1d in
+  fixes.json.
+
+ID: R2-2
+SEVERITY: MAJOR
+LOCATION: decision_rules.md lines 176-178 ("Every C3 point lies at the study's operating points (its d, pinned theta
+  5 and 21 and lb64's data-driven theta, gaps 1 to 4)"); the note line 207 (C3's grid), line 253 (C3's PR-6.4 row:
+  "theta 5, 21 and 91"), line 42 and lines 215/223 (the d 24 headline "2.1e-4 trajectories").
+DEFECT: The premise is false. By N3's study points, which decision_rules.md itself adopts as "the operating points the
+  study ran", the study ran d 2, 3, 4, 6, 12, 24 and 32 only at theta 44 and 91; theta 5 and 21 occur only with d 1,
+  8 and 16. So 14 of C3's 30 (d, theta) pairs are not operating points the study ran, including 4 of the 6 DEFECT
+  pairs at d 24 and 32 that the note's PR-6.4 row lists. The d 24 trajectory headline (2.1e-4) comes from one of
+  them (theta 21, G2, an impulse channel); at the study's theta 91 the worst is 2.0e-4. PR-6.4 reads a comparison only
+  "there" (at an operating point the study ran). The yes/no is unchanged (theta 91 is DEFECT at d 24 and 32), but the
+  "Where" column and the rule's sentence misstate what PR-6.4 reads.
+EVIDENCE: reports/2026-12-03_lmu-skill-reevaluation/l0/n3_step_matrices.json, points of kind "study" grouped by d
+  (listed in this review's transcript): d 2, 3, 4, 6, 12, 24, 32 -> theta {44, 91}; d 1 -> {5, 10, 21, 42, 44, 63, 91};
+  d 8 and 16 -> many, including 5 and 21. p3a part A (out/p3a_c3.json, flag study_point): d 24 worst over the grid
+  2.136e-4 at theta 21 / G2 (impulses, not a study point); at theta 91: 1.75e-4 to 1.99e-4; d 12 at theta 91
+  3.03e-11 (grid 3.41e-11); d 32 at theta 91 0.132 (the worst is a study point).
+FIX: Restate C3's PR-6.4 "Where" as d 24 and d 32 at theta 91 (constant and real gaps, both conventions), and say that
+  the theta 5 and 21 rows at d 2 to 6, 12, 24 and 32 are off-study grid points, reported and not read by PR-6.4; give
+  the d 24 trajectory headline at the study's points (2.0e-4) or as a range. The frozen rule cannot be edited: record
+  the correction in the note (and, if wanted, as a labeled addendum 3). Entry R2-2a in fixes.json (R2-1b and R2-1d
+  carry the headline and PR-6.4 row changes).
+
+ID: R2-3
+SEVERITY: MAJOR
+LOCATION: the note lines 167-170 (C4, "The misalignment"), lines 48-49 (Answer), line 268 (findings item 4, "not the
+  LMU's"); the same claim goes to line L5's T1.1 (item 2 of tmp/reeval/l4/compare/PROPOSED_ISSUE_COMMENTS.txt).
+DEFECT: The causal claim is CONFIRMED in substance, but the note's evidence and wording mischaracterize it. (a) theta
+  = T + 0.5 aligns the decoder only at delay T: with the notebook's decoder rho = s/T, a read at delay s lies
+  0.5 (1 - s/T) steps off the center of the target sample's hold interval, so the "aligned" profile that "falls with
+  delay" (2.6e-3, 1.2e-3, 3.0e-4, 5.1e-5) is that residual offset, not the memory's own error (at T/4 it is 320 times
+  the centered read). (b) Under the notebook's theta the offset is 0.5 + 0.5 s/T steps (one step only at delay T), and
+  Figure 3's MSE follows that offset squared: that, not a constant one-step shift, is why it rises. (c) Read at the
+  center of each target sample's interval, the memory's own error is flat at T/4..3T/4 and higher at delay T, where
+  theta = T + 0.5 puts the read at the window's far end (rho = 1): 5.1e-5 against 8e-6 (T 100), 1.0e-6 against 8e-10
+  (T 1000); with the first T/2 outputs (a start-of-sequence transient) excluded, 4x to 6x the interior. All of it is two
+  to five orders of magnitude below Figure 3's values, so "not the LMU's" holds for Figure 3's values and their rise,
+  while the memory's own error is not flat in delay. P2 (the only pre-stated test) checks delay T alone, so the note's
+  own evidence does not establish the claim for the whole curve. L5's T1.1 compares a fitted readout with the analytic
+  decoder "with C4's calibration": taking theta = T + 0.5, rho = s/T as "aligned" would leave its reference misaligned
+  at every delay but T, by up to 320 times the aligned error.
+EVIDENCE: p4c_c4_causal_scipy.py (out/p4c_c4_T100.json, out/p4c_c4_T1000.json; data from p4a_c4_data.py, identical to
+  the line's), d 100, equation (4)'s drive, MSE at delays 0, T/4, T/2, 3T/4, T:
+    T 100  notebook (theta T-0.5, rho s/T)            2.50e-4 7.18e-3 1.04e-2 1.40e-2 1.81e-2  (= Figure 3)
+           line's "aligned" (theta T+0.5, rho s/T)    1.14e-4 2.60e-3 1.18e-3 3.00e-4 5.08e-5
+           centered (theta T+0.5, rho (s+0.5)/(T+0.5)) 3.17e-5 8.11e-6 8.37e-6 8.88e-6 5.08e-5
+           edge reads (offset 0.5 at every delay)      1.14e-4 4.62e-3 4.68e-3 4.63e-3 4.69e-3
+    T 1000 notebook                                    3.08e-6 7.41e-5 1.10e-4 1.50e-4 1.97e-4  (= Figure 3)
+           line's "aligned"                            3.07e-6 2.67e-5 1.22e-5 3.05e-6 1.01e-6
+           centered                                    3.34e-8 8.45e-10 8.31e-10 8.96e-10 1.01e-6
+  The notebook's MSE over (edge MSE x (offset/0.5)^2), offset 0.5 + 0.5 s/T: 0.987, 0.996, 0.984, 0.973 (T 100);
+  0.972, 1.000, 1.001, 1.011 (T 1000). The line's "aligned" profile over (edge MSE x (0.5 (1 - s/T)/0.5)^2 + the
+  centered MSE): 0.990, 1.007, 1.001, 1.000 (T 100); 0.972, 1.000, 1.001, 1.000 (T 1000): its fall with delay is the
+  residual offset, term for term. p4b_c4_causal.py (out/p4b_c4_T100.json; mpmath Pade expm at 35 digits instead of
+  scipy) gives the same T 100 values to every printed digit. p4d_c4_delayT_transient.py (out/p4d_c4_T100.json,
+  out/p4d_c4_T1000.json): centered delay-T error by sixth of output time, theta T + 0.5: T 100 6.7e-5, 4.7e-5 ... 4.5e-5
+  (persistent, 4.8e-5 after the first T/2 outputs); T 1000 6.0e-6 then 3.0e-9 to 3.4e-9 (3.3e-9 after the first T/2,
+  against 8.2e-10 to 8.3e-10 at T/4..3T/4); at theta 2T the same delay reads rho near 0.5 and is flat (7.8e-6 at T 100)
+  once the transient is excluded.
+FIX: Say that theta = T + 0.5 aligns delay T only and that the falling profile under it is the residual offset; state
+  the mechanism (offset 0.5 + 0.5 s/T steps, MSE following its square); replace "not the LMU's" by "Figure 3's values
+  and their rise are the misalignment's; the memory's own error, two to five orders of magnitude smaller, is flat at
+  T/4 to 3T/4 and higher at the window's far end";
+  carry the same correction into item 2 of PROPOSED_ISSUE_COMMENTS.txt before it reaches L5's T1.1 (read each delay
+  at rho = (s + 0.5)/theta for equation (4)'s drive, (s - 0.5)/theta for the model's). Entries R2-3a..R2-3c.
+
+ID: R2-4
+SEVERITY: MINOR
+LOCATION: the note line 36 (Answer), line 188 (C1's K5 bullet), line 251 (PR-6.4 row "K2, K3 and K5 legs"), line
+  263 (findings item 2).
+DEFECT: A transcription counted as independent agreement. K5's lmu_matrices writes equation (2) literally (decision
+  rules addendum 2: "the transform is the identity"); agreement with it is N1 again, exactly the class the plan and the
+  note's own section 7 put under "Transcription checks (N1 again, not independent agreement)" for K1's _gen_AB, K2's
+  'lmu' and K3's LegendreDelay. The note instead leads C1's Answer with it and lists it as a C1 leg beside K2 and K3.
+  C1's PASS stands on K2 and K3 (re-derived above).
+EVIDENCE: decision_rules.md addendum 2 ("K5 writes eq. (2) literally"); util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py
+  lmu_matrices_int (eq. (2) entries); p1c (model equals my eq. (2) exactly, K2 'lmu' exactly).
+FIX: Label K5's C1 leg an independent transcription of equation (2) (N1 again) and attribute C1's independent PASS to
+  K2 and K3. Entries R2-4a..R2-4d.
+
+ID: R2-5
+SEVERITY: MINOR
+LOCATION: the note line 52 (Answer: "C6, PASS: 60 cells, 141 verified locators").
+DEFECT: Stale count: that is C6's run before K5's column (LOG.md 23:53:49Z). The final c6_operational.json and the
+  note's own section 4 (line 106) say 70 cells and 157 citations.
+EVIDENCE: c6_operational.json counts {"cells": 70, "citations": 157, "unverified": 0}; tmp/reeval/l4/compare/LOG.md.
+FIX: "C6, PASS: 70 cells, 157 verified locators". Entry R2-5.
+
+ID: R2-6
+SEVERITY: MINOR
+LOCATION: the note lines 43-44 ("now confirmed by two references independent of line L0's") and lines 255-256 ("three
+  references independent of line L0's and of each other").
+DEFECT: The two sentences disagree (two against three), and "independent of line L0's" holds for authorship only: K4
+  is scipy.linalg.expm and K5's pair is mpmath.expm, the same two exponentials line L0's N3 used (its reference and
+  its second leg); only K1 (tf.linalg.expm) is an engine L0 did not use. The J2 confirmation stands (three engines agree
+  to 1e-11), but the independence claimed is stronger than what was done.
+EVIDENCE: the plan's Part 5 N3 (mpmath.expm reference, scipy.linalg.expm second leg); K5 module zoh_pair docstring
+  ("mpmath.expm at 60 digits"); decision_rules.md "K4" bullet.
+FIX: "confirmed by three references written independently of line L0's (K1 on TensorFlow's exponential; K4 and K5 on
+  the scipy and mpmath exponentials L0's N3 also used)", in both places. Folded into entries R2-1b and R2-1c.
+
+ID: R2-7
+SEVERITY: NIT
+LOCATION: the note lines 209-216 (C3 table, third column "the one-step-shift identity"), 225-226, and 265-266 (item 3,
+  "confirmed at constant gaps as an exact one-step shift of equation (4)").
+DEFECT: The identity column repeats the first column by construction: K1's prev feed is the same input delayed one
+  step behind a leading 0, so K1-prev at step k equals K1-eq4 at step k - 1 bit for bit, and "model prev at k against
+  K1-eq4 at k - 1" is the model-against-K1-prev comparison again (same numbers in the table), not a second check.
+EVIDENCE: tmp/reeval/l4/compare/xfer/c3/k1_trajectories.npz read in this review: prev[1:] == eq4[:-1] exactly in 30 of
+  30 (d, theta) configurations (max abs difference 0.0).
+FIX: Say so in the bullet (entry R2-7).
+
+ID: R2-8
+SEVERITY: NIT
+LOCATION: the note lines 272-273 (findings item 5: "These are E2's and E3's material (C5, line L5), not E1's.").
+DEFECT: The note assigns explanations itself. PR-6.4 routes UNDOCUMENTED-DEVIATION rows to E2/E3 and credits O3's
+  drive "as PR-7.5 says" (ALIGNMENT is E1's if L0 grades O3 a DEFECT, E3's otherwise); the note's own rule is to
+  report what PR-6.4 reads, not to decide it. The current text agrees with L0's grading, so nothing changes now.
+EVIDENCE: preregistration_phase1.md PR-6.4 and PR-7.5.
+FIX: Cite the routing instead of asserting it (entry R2-8).
+
+ID: R2-9
+SEVERITY: NIT
+LOCATION: the note lines 58-60 ("Every reference ran in its own interpreter ..., and each run checked its
+  interpreter's package versions against that record").
+DEFECT: Not true of K4: the C2, C3 and C4 scripts compute K4 (scipy.signal.cont2discrete, scipy.linalg.expm) inside
+  the model's own process after activate() (e.g. util/ad-hoc/2026-12-07_lmu_reeval_l4_c2_discretization.py lines
+  113-117, 149), and JuniperCascor1's scipy 1.17.1 is recorded by activate() (pinned_env.py line 432) but checked
+  against no pin or record (activate() checks numpy only).
+EVIDENCE: the lines cited; c2_discretization.json provenance.pinned_environment.packages {"scipy": "1.17.1",
+  "scipy_imported": false}.
+FIX: Say which references ran in their own interpreters and that K4 ran in the model's process with a recorded,
+  unpinned scipy (entry R2-9).
+
+CHECKED AND NOT FOUND DEFECTIVE (each attacked, each held):
+- K1 as its authors intend: keras-lmu 0.9.0 layers.py (installed) _gen_AB/_cont2discrete_zoh = tf.linalg.expm of the
+  (transposed) augmented system at a unit step from A/theta, B/theta; call(): m = m A + u B, so u_t enters m_t
+  (equation (4)); kernel_initializer=None gives no kernel; float64 was in effect (C2's d 1 error 2.2e-16). theta in K1
+  = theta/dt is the right unit conversion. LMUFeedforward was not needed by C1 to C4 and was not used.
+- K2 'legt' -> LMU transform exact (p1c); the factor 1/2 is the code's "Halve again" (hippo.py:61-63).
+- K3: PadeDelay(1, d) with its default p = order - 1 (analog.py _proper_delay), order 1 refused as stated.
+- K4: cont2discrete ZOH and expm as documented. K5: documented entry points; mapping verified (above).
+- Drive conventions: the harness's aligned_input (lines 435-440) is u[k] over (t[k-1], t[k]] with u[0] dropping out,
+  as C3's "curr", K1's u_0 := 0 feed and K5's "a"; prev as the model's rollout_batch docstring and K5's "b".
+- C4's setup equals capacity.ipynb cells 2 and 4 (theta = sequence_length/2.5 - 0.5, the Legendre initializer at
+  linspace(-1, 1, 5) = rho s/T, MSE from step T on the test half); K0's LMUCell is equation (4) (lmu.py:197).
+- No tolerance found loose enough to pass a defect: C1 1e-15 (matrices) and N2's 1e-12 (coefficients) against
+  measured 2e-16 and 8e-16; C4's factor 1.25 against measured 1 +- 2e-5; C3's group-delay 1e-9.
+- No place where the note decides E1's verdict (section 10 reports PR-6.4's reading); see R2-8 for the one routing
+  sentence.
+
+VERDICT: yes-with-fixes. The equivalence claims hold where the note makes them normwise (C1, C2, C3 at d 24/32, K5's
+mapping, C4's calibration), every headline number re-derived independently; the fixes are R2-1 (per-column half of the
+gate missing; "right up to d 16" is normwise only), R2-2 (C3's off-study theta points in PR-6.4's "where") and R2-3
+(C4's "aligned" and "not the LMU's").

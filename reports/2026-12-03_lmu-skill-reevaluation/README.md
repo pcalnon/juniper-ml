@@ -8,7 +8,7 @@ whose own evidence is [`reports/2026-12-01_lmu-equities-skill-study/`](../2026-1
 
 Phase 0 (the design and its adversarial review) is done. Phase 1 has its pre-registration and its pinned environment
 (below), and its lines LD, L0, L1 (parts 1 and 2), L2 (part A) and L3 have landed, with line L4's reference environments
-(step 0); the pre-registration is at v1.1. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
+(step 0) and its comparisons C1 to C4 and C6 with the independent reference K5; the pre-registration is at v1.1. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
 Part 4.4 gives the rules).
 
 ## The Phase-1 pre-registration
@@ -50,10 +50,43 @@ L4 compares against (the plan's Part 9; owner ruling Q1: uv virtual environments
 change): K1, keras-lmu 0.9.0 on TensorFlow 2.19.1 at Python 3.12; K2, the HiPPO and S4 matrices code (`state-spaces/s4`
 at `e757cef5`) with torch on CPU; K3, nengolib 0.5.2 at Python 3.8 (it runs, but outside its declared Pythons). K0, the
 paper's own code, was fetched and is read, not run. `util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py --verify --smoke`
-checks them against this record, and `--rebuild` recreates them. No comparison has run yet. The record was re-recorded
+checks them against this record, and `--rebuild` recreates them. The comparisons that use them are in `l4/comparisons/` and the paper-alone reference K5 in `l4/k5/` (below). The record was re-recorded
 under the pre-registration's v1.1 on 2026-12-07 (`--build record`, no rebuild: only the pre-registration, the script's
 and the plan's sha256, the times and the disk count changed; the freeze files are byte-identical; `--verify` passes;
 `validation/prereg_v1_1_record.md`).
+
+## `l4/comparisons/` -- line L4, comparisons C1 to C4 and C6 against known-good implementations
+
+The evidence of
+[`notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md`](../../notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md):
+the decision rules (`decision_rules.md`), written before any comparison ran, with addendum 1 (before C3 ran), addendum 2
+(K5's mapping, before any K5 output was compared) and addendum 3 (post hoc, after the result review: C3 graded per
+memory column on a window set as PR-6.3 grades a trajectory, and PR-6.4 read at the study's operating points only; the
+note gives each version's sha256); one JSON per comparison (`c6_operational.json` with its table
+`c6_operational.md`, `c2_discretization.json`, `c4_capacity.json`, `c1_matrices.json`, `c3_trajectories.json`); the K5
+legs of C1 and C3 (`c1_k5.json`, `c3_k5.json`); and `SHA256SUMS`. Every output records the pre-registration's v1.1
+sha256, the decision rules' sha256 it ran under, `activate()`'s record of the pins and each reference's versions as its
+own interpreter reported them. The outcomes: C1 PASS; C2 FAIL at d 24 and d 32; C3 FAIL (d 24 and d 32, and per memory column d 16 at the study's theta 5 and 21); C4's calibration
+PASS (Figure 3 reproduced to 2e-5); C6 PASS (70 cells, 157 verified locators). C5 is line L5's (Phase 2). The scripts are
+the eight `util/ad-hoc/2026-12-07_lmu_reeval_l4_*.py` (K5's module among them); the arrays exchanged with the reference
+processes stay under `tmp/reeval/l4/compare/xfer/` and, for the editor's re-runs, `tmp/reeval/l4/editor/rerun/xfer/`,
+not committed. C3, the K5 legs and C6 were re-run on 2026-12-08 after the result review: every value the earlier
+outputs held reproduced bit for bit. The result review (three lanes, HIGH rigor) is in `validation/l4c-review/`: each
+lane's findings and text fixes, lane R3's audit of K5's author's transcript (`k5_tool_calls.json`,
+`k5_access_audit.txt`) and a `SHA256SUMS` (each file the lane's own, but for one quotation put in a code span so that the
+doc-link check passes); the note's Validation record gives every finding's disposition.
+
+## `l4/k5/` -- reference K5, the LMU memory written from the paper alone
+
+`k5_statement.md` (equations (2) to (4) of the paper, each tied to its page; the exact zero-order hold, computed in
+mpmath at 60 and 100 digits and rounded to float64, without scipy; the two drive conventions on irregular gaps and their
+DC group delays; the self-tests; and the independence record), `selftest.json` (10 tests and 625 criteria, all passed,
+with the module's sha256) and `SHA256SUMS`. The module is `util/ad-hoc/2026-12-07_lmu_reeval_l4_k5_reference.py`,
+written by an agent that opened only its brief, the paper, the scripts' header convention and numerical documentation; the result review's lane R3
+audited its transcript (`validation/l4c-review/lane-R3/`). The statement's independence record was edited after the
+comparisons first used it (three quotations of the memory index put in code spans, so that the doc-link check passes,
+and two sentences corrected: the review's R3-1 to R3-3), which moved its sha256 from `554ab039` to `34e5bf62`; the K5
+legs and C6 were re-run to record the new value.
 
 ## `ld/` -- line LD, the dataset audit
 
