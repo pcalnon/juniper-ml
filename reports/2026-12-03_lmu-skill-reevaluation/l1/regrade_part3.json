@@ -1,0 +1,2661 @@
+{
+  "catalog_edits": {
+    "by": "P3-A",
+    "changes": [
+      {
+        "criterion": "S5",
+        "effects": [
+          "ct-panelD-median-m"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "ct2008",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "authors": [
+          {
+            "name": "John Y. Campbell",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Samuel B. Thompson",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "ct2008"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "fk-acc-k10"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "fk2018",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "fk-acc-k10",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: the LSTM is the paper's subject, introduced as its method before the results; k = 10 is its stated main portfolio size",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "fk2018"
+      },
+      {
+        "authors": [
+          {
+            "name": "Thomas Fischer",
+            "orcid": "0000-0002-1265-252X",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Christopher Krauss",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "fk2018"
+      },
+      {
+        "criterion": "S2",
+        "effects": [
+          "gkx-nn3-all-m",
+          "gkx-nn3-top1000-m"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: NN3's inputs are the 94 characteristics, whose publication lags are stated (one, four and six months), interacted with eight Welch and Goyal (2008) macroeconomic predictors from Goyal's website, among them the earnings-price and book-to-market ratios, whose publication lags are not stated: UNCLEAR, graded as every other source built on the Goyal-Welch data (Campbell and Thompson; Welch and G",
+        "rule": "P3-1",
+        "source": "gkx2020",
+        "unit": "u1",
+        "v1_1": "UNCLEAR"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "gkx-nn3-all-m",
+          "gkx-nn3-top1000-m"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "gkx2020",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "change": "S2 corrected PASS -> UNCLEAR on re-examination: NN3's eight Welch-Goyal macroeconomic predictors (ep, bm) carry no stated publication lag, graded as every other Goyal-Welch-data source; the unit now fails, so its (O1) lower bound is not eligible",
+        "correction_utc": "2026-12-07T23:51:00Z",
+        "rule": "P3-1",
+        "source": "gkx2020"
+      },
+      {
+        "effect": "gkx-nn3-all-m",
+        "fields": {
+          "bonferroni_k": 13,
+          "g_basis": "P3-2: NN3 is named 'the best performing nonlinear method, and the best predictor overall' among 13 models on the test period, not shown fixed before it",
+          "g_chosen_after_results": true,
+          "o1_basis": "P3-4: claim gkx-c1: against historical mean stock returns 'the out-of-sample monthly R2 of all methods rises by roughly three percentage points' on the paper's own sample (all stocks), so the mean is the worse benchmark on these rows",
+          "o1_lower_bound": true
+        },
+        "rule": "P3-2, P3-4",
+        "source": "gkx2020"
+      },
+      {
+        "effect": "gkx-nn3-top1000-m",
+        "fields": {
+          "bonferroni_k": 13,
+          "g_basis": "as gkx-nn3-all-m",
+          "g_chosen_after_results": true,
+          "o1_basis": "P3-4: claim gkx-c1's statement concerns the full sample's R2 ('all methods'), not the Top 1000 rows, and no figure is given for them; large stocks' longer histories make the historical mean less noisy, so the statement does not cover this subsample: not mapped",
+          "o1_lower_bound": false
+        },
+        "rule": "P3-2, P3-4",
+        "source": "gkx2020"
+      },
+      {
+        "authors": [
+          {
+            "name": "Shihao Gu",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Bryan Kelly",
+            "orcid": "0000-0001-6752-822X",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Dacheng Xiu",
+            "orcid": "0000-0002-2250-0861",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "gkx2020"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christopher Krauss",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Xuan Anh Do",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Nicolas Huck",
+            "orcid": "0000-0002-3597-6412",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "kdh2017"
+      },
+      {
+        "criterion": "S1",
+        "effects": [
+          "kmz-nl-r2-m"
+        ],
+        "part2_per_claim": "NOT GRADED",
+        "part2_per_source": "NOT GRADED",
+        "reason": "P3-1: every model is re-estimated on a rolling training window of 12, 60 or 120 months before each forecast (claim kmz-c4) and the whole grid of complexity and shrinkage is reported (Figures 7 to 9), so nothing is tuned on the evaluation period",
+        "rule": "P3-1",
+        "source": "kmz2024",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S2",
+        "effects": [
+          "kmz-nl-r2-m"
+        ],
+        "part2_per_claim": "NOT GRADED",
+        "part2_per_source": "NOT GRADED",
+        "reason": "P3-1: the inputs are the 15 Goyal and Welch (2008) predictors, whose accounting-based series carry no stated publication lag in the fetched text (graded as ct2008's S2)",
+        "rule": "P3-1",
+        "source": "kmz2024",
+        "unit": "u1",
+        "v1_1": "UNCLEAR"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "kmz-nl-r2-m"
+        ],
+        "part2_per_claim": "FAIL",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "kmz2024",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S1",
+        "effects": [
+          "kmz-nl-ir-m"
+        ],
+        "part2_per_claim": "NOT GRADED",
+        "part2_per_source": "NOT GRADED",
+        "reason": "as u1",
+        "rule": "P3-1",
+        "source": "kmz2024",
+        "unit": "u2",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S2",
+        "effects": [
+          "kmz-nl-ir-m"
+        ],
+        "part2_per_claim": "NOT GRADED",
+        "part2_per_source": "NOT GRADED",
+        "reason": "as u1",
+        "rule": "P3-1",
+        "source": "kmz2024",
+        "unit": "u2",
+        "v1_1": "UNCLEAR"
+      },
+      {
+        "effect": "kmz-nl-r2-m",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: one point of a fully reported grid of complexity and shrinkage, shown in the comparison table at the paper's main window; the R2 is not the best of the grid",
+          "g_chosen_after_results": false,
+          "o1_basis": "P3-4: the fetched text does not report the historical mean's squared error or R2 on the same rows",
+          "o1_lower_bound": false
+        },
+        "rule": "P3-2, P3-4",
+        "source": "kmz2024"
+      },
+      {
+        "authors": [
+          {
+            "name": "BRYAN KELLY",
+            "orcid": "0000-0001-6752-822X",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "SEMYON MALAMUD",
+            "orcid": "0000-0001-6574-7322",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "KANGYING ZHOU",
+            "orcid": "0009-0007-4166-6959",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "kmz2024"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "babiak-lstm-r2q-m"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "babiak2026",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "babiak-lstm-r2q-m",
+        "fields": {
+          "bonferroni_k": 8,
+          "g_basis": "P3-2: the source names the LSTM its best-performing specification (claim babiak-c1) among eight reported, after their evaluation",
+          "g_chosen_after_results": true
+        },
+        "rule": "P3-2",
+        "source": "babiak2026"
+      },
+      {
+        "authors": [
+          {
+            "name": "Mykola Babiak",
+            "orcid": "0000-0002-9277-3937",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Jozef Baruník",
+            "orcid": "0000-0001-5097-2607",
+            "orcid_basis": "crossref"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "babiak2026"
+      },
+      {
+        "criterion": "S1",
+        "effects": [
+          "bl-logit-hr-d"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: variables chosen by forward selection with cross-validation and tuning parameters by grid search on 1996-2003; out-of-sample forecasts 2004-2017 from a rolling 1,000-day re-estimation; every classifier's result is reported. The prominence given to the logistic regression after the 2004-2017 hit rates were read is P3-2's matter (PR-2.2's widening, k 6), not an S1 failure of its statistic",
+        "rule": "P3-1",
+        "source": "becker2018",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "bl-logit-hr-d"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "becker2018",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S1",
+        "effects": [
+          "bl-median6-hr-d"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "FAIL",
+        "reason": "as u1: every classifier is selected and tuned on 1996-2003 only",
+        "rule": "P3-1",
+        "source": "becker2018",
+        "unit": "u2",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "bl-median6-hr-d"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "becker2018",
+        "unit": "u2",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "bl-logit-hr-d",
+        "fields": {
+          "bonferroni_k": 6,
+          "g_basis": "P3-2: the source names the logistic regression its best performer by the 2004-2017 out-of-sample hit rate among six fully reported classifiers and carries only it to its trading section (claim bl-c6); not shown fixed before the test",
+          "g_chosen_after_results": true
+        },
+        "rule": "P3-2",
+        "source": "becker2018"
+      },
+      {
+        "authors": [
+          {
+            "name": "Janis Becker",
+            "orcid": null,
+            "orcid_basis": "none found (no DOI or arXiv id; no ORCID printed)"
+          },
+          {
+            "name": "Christian Leschinski",
+            "orcid": null,
+            "orcid_basis": "none found (no DOI or arXiv id; no ORCID printed)"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "becker2018"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "dk-layafin-ic-id"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "dehkordi2026",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "dk-layafin-ic-id",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: the pre-registered primary instrument, selected on validation data before the blinded test was unblinded (claim dk-c4): a primary specification fixed before its test",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "dehkordi2026"
+      },
+      {
+        "authors": [
+          {
+            "name": "Amir Dehkordi",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Alireza Kargarzadeh",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Nariman Khaledian",
+            "orcid": "0000-0002-9972-9605",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Navid Parvini",
+            "orcid": "0000-0001-7532-9693",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Sid Ghatak",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Arman Khaledian",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "dehkordi2026"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "fieberg-r2zero-all-m"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "fieberg2022",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "fieberg-r2zero-all-m",
+        "fields": {
+          "o1_basis": "P3-4: claim fieberg-c1 states why the zero benchmark is used (the historical mean inflates a panel R2, citing GKX's argument), not a measurement of the historical mean on its own rows",
+          "o1_lower_bound": false,
+          "part3_note": "the recorded value is the best of the eight models (the neural network, 0.67%), not the median PR-2.2 asks for where no headline is named; the median of the eight in value_text is 0.425% (L1's arithmetic). Not mapped, so no count moves"
+        },
+        "rule": "P3-4",
+        "source": "fieberg2022"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christian Fieberg",
+            "orcid": "0000-0001-7148-2092",
+            "orcid_basis": "crossref"
+          },
+          {
+            "name": "Daniel Metko",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Thorsten Poddig",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Thomas Loy",
+            "orcid": "0000-0003-2716-9036",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "fieberg2022"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "fsc-sop-median16-m"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "fsc2011",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "authors": [
+          {
+            "name": "Miguel A. Ferreira",
+            "orcid": "0000-0003-0537-2703",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Pedro Santa-Clara",
+            "orcid": "0000-0001-9815-5534",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "fsc2011"
+      },
+      {
+        "effect": "gpz-sharpe-d",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: the paper's proposed arbitrage model, introduced as its method; not mapped, so no count reads it",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "gpz2025"
+      },
+      {
+        "authors": [
+          {
+            "name": "Jorge Guijarro-Ordonez",
+            "orcid": "0000-0002-6453-6563",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Markus Pelger",
+            "orcid": "0000-0001-7111-3588",
+            "orcid_basis": "crossref"
+          },
+          {
+            "name": "Greg Zanotti",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "gpz2025"
+      },
+      {
+        "criterion": "S5",
+        "effects": [],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "jkx2023",
+        "unit": "u2",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "kp-pls100-m"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "kp2013",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "kp-median3-m"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "kp2013",
+        "unit": "u2",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "kp-pls100-m",
+        "fields": {
+          "bonferroni_k": 3,
+          "g_basis": "P3-2: the 100-portfolio set is the best of the three reported predictor sets and the paper's headline figure; not shown fixed before the test",
+          "g_chosen_after_results": true
+        },
+        "rule": "P3-2",
+        "source": "kp2013"
+      },
+      {
+        "authors": [
+          {
+            "name": "BRYAN KELLY",
+            "orcid": "0000-0001-6752-822X",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "SETH PRUITT",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "kp2013"
+      },
+      {
+        "effect": "leh-pA-1wk-w",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: the a priori rule the source states ('one plausible set of a priori choices'); not mapped",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "lehmann1990"
+      },
+      {
+        "authors": [
+          {
+            "name": "Bruce N. Lehmann",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "lehmann1990"
+      },
+      {
+        "effect": "llt-gpt4-ls-d",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: the paper's subject model (GPT-4) on its stated main strategy; not mapped, so no count reads it",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "llt2026"
+      },
+      {
+        "authors": [
+          {
+            "name": "Alejandro Lopez-Lira",
+            "orcid": "0000-0002-5133-7776",
+            "orcid_basis": "crossref"
+          },
+          {
+            "name": "Yuehua Tang",
+            "orcid": "0000-0001-7288-2995",
+            "orcid_basis": "crossref"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "llt2026"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "mandal-r2hm-pooled-d"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "mandal2026",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "mandal-r2hm-pooled-d",
+        "fields": {},
+        "rule": "P3-3",
+        "source": "mandal2026"
+      },
+      {
+        "authors": [
+          {
+            "name": "Sohom Mandal",
+            "orcid": "0000-0003-4698-9929",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "mandal2026"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "nrtz-pcall-m"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "nrtz2014",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "nrtz-median31-m"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "nrtz2014",
+        "unit": "u2",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "nrtz-pcall-m",
+        "fields": {
+          "bonferroni_k": 31,
+          "g_basis": "P3-2: PC-ALL is named 'the best-to-date out-of-sample forecast' (claim nrtz-c1) and is the best of the 31 reported specifications on the evaluation period, one of the source's three principal-component variants; not shown fixed before the test",
+          "g_chosen_after_results": true
+        },
+        "rule": "P3-2",
+        "source": "nrtz2014"
+      },
+      {
+        "authors": [
+          {
+            "name": "Christopher J. Neely",
+            "orcid": "0000-0003-2852-9419",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "David E. Rapach",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Jun Tu",
+            "orcid": "0000-0001-9641-2162",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Guofu Zhou",
+            "orcid": "0000-0002-4104-403X",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "nrtz2014"
+      },
+      {
+        "criterion": "S2",
+        "effects": [
+          "rrz-sii-m",
+          "rrz-sii-q"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "UNCLEAR",
+        "reason": "P3-1: the counted specification is the univariate regression on SII, whose inputs were public at each forecast date (claim rrz-c3) and whose trend is estimated on data through month t; the 14 Goyal-Welch comparison predictors are other specifications, not inputs of this one",
+        "rule": "P3-1",
+        "source": "rrz2016",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "rrz-sii-m",
+          "rrz-sii-q"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "rrz2016",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "rrz-sii-m",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: SII is the source's one proposed predictor, its subject from the title on (claim rrz-c1); the 14 Goyal-Welch predictors are the literature's benchmarks reported beside it, not alternatives it was chosen among",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "rrz2016"
+      },
+      {
+        "effect": "rrz-sii-q",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "as rrz-sii-m",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "rrz2016"
+      },
+      {
+        "authors": [
+          {
+            "name": "David E. Rapach",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Matthew C. Ringgenberg",
+            "orcid": "0000-0002-3013-2085",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Guofu Zhou",
+            "orcid": "0000-0002-4104-403X",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "rrz2016"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "we-acc-median-w"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "we2023",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "authors": [
+          {
+            "name": "Dominik Wolff",
+            "orcid": "0000-0002-3518-9291",
+            "orcid_basis": "crossref"
+          },
+          {
+            "name": "Fabian Echterling",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "we2023"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "wg-median15-m"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "wg2008",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "wg-median15-m",
+        "fields": {},
+        "rule": "P3-3",
+        "source": "wg2008"
+      },
+      {
+        "authors": [
+          {
+            "name": "Ivo Welch",
+            "orcid": "0000-0002-4347-7250",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Amit Goyal",
+            "orcid": "0000-0002-4004-8039",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "wg2008"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "kilic-bestml-vs-har-qlike-1d"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "kilic2026",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "authors": [
+          {
+            "name": "Rehim Kılıç",
+            "orcid": "0009-0005-2650-3823",
+            "orcid_basis": "crossref"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "kilic2026"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "pollok-lasso-vs-har-qlike-1d"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "pollok2025",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "authors": [
+          {
+            "name": "Austin Pollok",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "pollok2025"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "zhang-qlike-1d"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "zhang2023",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "authors": [
+          {
+            "name": "Chao Zhang",
+            "orcid": "0000-0002-0013-336X",
+            "orcid_basis": "crossref"
+          },
+          {
+            "name": "Yihuang Zhang",
+            "orcid": "0000-0002-0780-236X",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Mihai Cucuringu",
+            "orcid": "0000-0002-8464-2152",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Zhongmin Qian",
+            "orcid": "0000-0002-5508-8009",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "zhang2023"
+      },
+      {
+        "change": "discovery only",
+        "rule": "P3-7",
+        "source": "rc2009"
+      },
+      {
+        "criterion": "S1",
+        "effects": [],
+        "part2_per_claim": "UNCLEAR",
+        "part2_per_source": "UNCLEAR",
+        "reason": "P3-1: the econometric models are re-estimated at every origin of a rolling 1,000-day window and the foundation models are zero-shot with a 1,000-day context fixed in advance; the pretraining window is graded under S2 (ruling (i))",
+        "rule": "P3-5",
+        "source": "brini2026",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S2",
+        "effects": [],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-5 (ruling (i)): the foundation models were released in 2024 and 2025, during the 2015-2026 evaluation, and the source states that exact pretraining cut-offs are not published for most of them: a cut-off undisclosed (part 2 graded this concern UNCLEAR under S1)",
+        "rule": "P3-5",
+        "source": "brini2026",
+        "unit": "u1",
+        "v1_1": "UNCLEAR"
+      },
+      {
+        "criterion": "S5",
+        "effects": [],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "brini2026",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S1",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-1: live evaluation: every forecast was submitted before its four-week period and scored once the data became available",
+        "rule": "P3-1",
+        "source": "m6_2023",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S2",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-1: live submissions can use only data available before each submission deadline; any pretrained model a team used was released before the period it forecast",
+        "rule": "P3-1",
+        "source": "m6_2023",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S5",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "m6_2023",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S1",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "as u1 (live evaluation)",
+        "rule": "P3-1",
+        "source": "m6_2023",
+        "unit": "u2",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S2",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "as u1 (live submissions)",
+        "rule": "P3-1",
+        "source": "m6_2023",
+        "unit": "u2",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S5",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-1: the investment performance is a portfolio's return over its daily standard deviation, and the fetched text states no transaction cost: an economic claim before costs",
+        "rule": "P3-1",
+        "source": "m6_2023",
+        "unit": "u2",
+        "v1_1": "FAIL"
+      },
+      {
+        "change": "discovery only",
+        "rule": "P3-7",
+        "source": "kong2026bias"
+      },
+      {
+        "change": "discovery only",
+        "rule": "P3-7",
+        "source": "buczynski2021"
+      },
+      {
+        "criterion": "S5",
+        "effects": [],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "fjellstrom2022",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S2",
+        "effects": [],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-5 (ruling (i)): the pre-trained TimesFM's corpus spans Google Trends 2007-2022 and Wikipedia pageviews from January 2012 to November 2023 (timesfm2024: claims timesfm-p3-c1, timesfm-p3-c2), which reaches into the test blocks of this January 2000 to December 2021 sample (the fine-tuning starts on its first half)",
+        "rule": "P3-5",
+        "source": "goel2025rv",
+        "unit": "u1",
+        "v1_1": "FAIL"
+      },
+      {
+        "criterion": "S1",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-1: a rolling three-year estimation window re-estimated at each step, one-step-ahead forecasts, default configurations with hyperparameters fixed across assets",
+        "rule": "P3-1",
+        "source": "huang2026pretrained",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S2",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-5 (ruling (i)): TimeGPT and TimesFM are applied zero-shot; the fetched text does not state its evaluation period, so whether their pretraining data reach into it cannot be judged (a cut-off not compared with any stated period)",
+        "rule": "P3-5",
+        "source": "huang2026pretrained",
+        "unit": "u1",
+        "v1_1": "UNCLEAR"
+      },
+      {
+        "criterion": "S5",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "huang2026pretrained",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "mw-r2-rx-1m",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: one formula with no free parameter; the benchmarks are not specifications of the forecast",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "mw2019"
+      },
+      {
+        "effect": "mw-r2-rx-3m",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "as mw-r2-rx-1m",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "mw2019"
+      },
+      {
+        "authors": [
+          {
+            "name": "IAN W. R. MARTIN",
+            "orcid": "0000-0001-8373-5317",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "CHRISTIAN WAGNER",
+            "orcid": "0000-0003-2385-4853",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "mw2019"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "rahimikia-catboost-r2-d"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "rahimikia2025",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S2",
+        "effects": [
+          "rahimikia-chronos-r2-d"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-5 (ruling (i)): the public checkpoint's pretraining cut-off is not stated in the fetched sources, and the source says its corpora may overlap the 2001-2023 evaluation period",
+        "rule": "P3-5",
+        "source": "rahimikia2025",
+        "unit": "u2",
+        "v1_1": "UNCLEAR"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "rahimikia-chronos-r2-d"
+        ],
+        "part2_per_claim": "NOT APPLICABLE",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "rahimikia2025",
+        "unit": "u2",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "rahimikia-catboost-r2-d",
+        "fields": {
+          "bonferroni_k": null,
+          "g_basis": "P3-2: CatBoost is named the strongest of the conventional benchmarks after their evaluation, and the value is its best input window; the number of specifications is not countable from the cataloged text (S4 UNCLEAR); a class-2 effect, which PR-5.4 never reads",
+          "g_chosen_after_results": true,
+          "o1_basis": "P3-4: the source says only that a zero-return benchmark avoids estimating historical means, which can be noisy for individual stocks; it reports no historical-mean loss on the same rows",
+          "o1_lower_bound": false
+        },
+        "rule": "P3-2, P3-4",
+        "source": "rahimikia2025"
+      },
+      {
+        "effect": "rahimikia-chronos-r2-d",
+        "fields": {
+          "o1_basis": "as rahimikia-catboost-r2-d",
+          "o1_lower_bound": false
+        },
+        "rule": "P3-4",
+        "source": "rahimikia2025"
+      },
+      {
+        "authors": [
+          {
+            "name": "Eghbal Rahimikia",
+            "orcid": "0000-0001-6583-2332",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Hao Ni",
+            "orcid": "0000-0001-5485-4376",
+            "orcid_basis": "openalex"
+          },
+          {
+            "name": "Weiguan Wang",
+            "orcid": null,
+            "orcid_basis": "none found"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "rahimikia2025"
+      },
+      {
+        "criterion": "S1",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-1: a chronological split, the test set after the training set; the foundation models are applied off the shelf and the controlled sweeps are stated not to select the headline result",
+        "rule": "P3-1",
+        "source": "wan2026collapse",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "criterion": "S2",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-5 (ruling (i)): the claim rests on pretrained foundation models, among them TimesFM, whose pretraining corpus runs to November 2023 (timesfm2024: claim timesfm-p3-c2), into this test period, which starts in late 2022 and runs to early 2026; Chronos's cut-off is not stated in any fetched source (UNCLEAR); the worst grade among the claim's models is FAIL",
+        "rule": "P3-5",
+        "source": "wan2026collapse",
+        "unit": "u1",
+        "v1_1": "FAIL"
+      },
+      {
+        "criterion": "S5",
+        "effects": [],
+        "part2_per_claim": null,
+        "part2_per_source": null,
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "wan2026collapse",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S5",
+        "effects": [
+          "stockgpt-fm-d",
+          "stockgpt-fm-20d"
+        ],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "stockgpt2024",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "effect": "stockgpt-fm-d",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: the paper's one model; not mapped",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "stockgpt2024"
+      },
+      {
+        "effect": "stockgpt-fm-20d",
+        "fields": {
+          "bonferroni_k": 1,
+          "g_basis": "P3-2: the paper's one model; not mapped",
+          "g_chosen_after_results": false
+        },
+        "rule": "P3-2",
+        "source": "stockgpt2024"
+      },
+      {
+        "authors": [
+          {
+            "name": "Dat Mai",
+            "orcid": "0000-0002-1579-8786",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "stockgpt2024"
+      },
+      {
+        "criterion": "S5",
+        "effects": [],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "PASS",
+        "reason": "P3-1: the counted effect is a statistical claim, so S5 does not apply to it (v1.1 PR-5.2), whatever the source's separate economic claims",
+        "rule": "P3-1",
+        "source": "audrino2024",
+        "unit": "u1",
+        "v1_1": "NOT APPLICABLE"
+      },
+      {
+        "criterion": "S1",
+        "effects": [],
+        "part2_per_claim": "PASS",
+        "part2_per_source": "FAIL",
+        "reason": "P3-1: the HAR(3) and the AR benchmarks are re-estimated daily on a moving window of 1,000 observations, and the HAR's daily, weekly and monthly components are fixed by design, not tuned on the evaluation period",
+        "rule": "P3-1",
+        "source": "corsi2009",
+        "unit": "u1",
+        "v1_1": "PASS"
+      },
+      {
+        "authors": [
+          {
+            "name": "Kim Christensen",
+            "orcid": "0000-0003-3635-6319",
+            "orcid_basis": "crossref"
+          },
+          {
+            "name": "Mathias Siggaard",
+            "orcid": null,
+            "orcid_basis": "none found"
+          },
+          {
+            "name": "Bezirgen Veliyev",
+            "orcid": "0000-0003-4627-0674",
+            "orcid_basis": "openalex"
+          }
+        ],
+        "rule": "P3-6",
+        "source": "csv2023"
+      }
+    ],
+    "entries_edited": 48,
+    "post_hoc_part3_after_trial_builds": {
+      "after_trial_build": "2026-12-07T23:46:34Z",
+      "changes": [
+        {
+          "by": "P3-A",
+          "field": "S2",
+          "moved": "its (O1) lower bound (class 1 at h 21 and 42) left PR-5.4's (O1) count; no PES cell (a bound never enters PES)",
+          "new": "UNCLEAR",
+          "old": "PASS",
+          "source": "gkx2020",
+          "unit": "u1",
+          "utc": "2026-12-07T23:51:00Z"
+        },
+        {
+          "by": "P3-S1",
+          "field": "S2",
+          "moved": "its effect left the market-wide pools at h 10 to 63, which it had entered in a trial build",
+          "new": "UNCLEAR",
+          "old": "PASS",
+          "source": "yae2023r2hack",
+          "unit": "u1",
+          "utc": "2026-12-08T00:23:48Z"
+        },
+        {
+          "by": "P3-S2",
+          "field": "S2",
+          "moved": "no count (both units fail S5 as well)",
+          "new": "UNCLEAR",
+          "old": "PASS",
+          "source": "laguerre2026",
+          "unit": "u1, u2",
+          "utc": "2026-12-08T00:30:29Z"
+        },
+        {
+          "by": "P3-S2",
+          "field": "S2",
+          "moved": "no count (the unit fails S1 as well)",
+          "new": "UNCLEAR",
+          "old": "PASS",
+          "source": "np2016",
+          "unit": "u1",
+          "utc": "2026-12-08T00:30:29Z"
+        },
+        {
+          "by": "P3-S1",
+          "effect": "fang-xgb-ic-1d",
+          "field": "kinds",
+          "moved": "with own-ticker kept, the own-ticker cell at h 1 would have been determinable at class 2",
+          "new": [
+            "market-wide"
+          ],
+          "old": [
+            "own-ticker",
+            "market-wide"
+          ],
+          "source": "fang2026csihf",
+          "utc": "2026-12-08T01:00:08Z"
+        },
+        {
+          "by": "P3-S1",
+          "effect": "qin-lstm-r2ar-1d",
+          "field": "kinds",
+          "moved": "no count",
+          "new": [
+            "market-wide"
+          ],
+          "old": [
+            "own-ticker",
+            "market-wide"
+          ],
+          "source": "qin2026csi300",
+          "utc": "2026-12-08T01:00:08Z"
+        },
+        {
+          "by": "P3-S1",
+          "effect": "wang-lasso-r2zero-1d, wang-lasso-r2zero-22d",
+          "field": "kinds",
+          "moved": "no count while the effects were unmapped (as part 3 delivered them)",
+          "new": [
+            "market-wide"
+          ],
+          "old": [
+            "own-ticker",
+            "market-wide"
+          ],
+          "source": "wang2026sector",
+          "utc": "2026-12-08T01:00:08Z"
+        },
+        {
+          "by": "P3-S1",
+          "effect": "man-tcnlstm-r2hm-m",
+          "field": "kinds",
+          "moved": "no count",
+          "new": [
+            "market-wide"
+          ],
+          "old": [
+            "own-ticker",
+            "market-wide"
+          ],
+          "source": "manahov2026tcn",
+          "utc": "2026-12-08T01:00:08Z"
+        },
+        {
+          "by": "P3-A",
+          "effect": "upa-median2-ic-d, upa-h9-holdout-ic-d",
+          "field": "kinds",
+          "moved": "no count (the counted median's unit fails S2)",
+          "new": [
+            "market-wide"
+          ],
+          "old": [
+            "own-ticker",
+            "market-wide"
+          ],
+          "source": "upadhyay2026",
+          "utc": "2026-12-08T00:59:54Z"
+        },
+        {
+          "by": "P3-A",
+          "field": "S2 (reading)",
+          "moved": "read whole-period the units fail: the market-wide cells lose one effect and one group at h 10 to 63, no state changing",
+          "new": "per-forecast reading confirmed (p3-f)",
+          "old": "graded per forecast by P3-S1",
+          "source": "chen2026lookahead",
+          "unit": "u1, u2",
+          "utc": "2026-12-08T00:50:47Z"
+        }
+      ],
+      "note": "the result review, part 3 (C3-5): every grade, signal kind and reading part 3 changed or confirmed after its first trial build had been read (2026-12-07T23:46:34Z), each post hoc (PR-0.5), with what it moved in part 3's catalog as delivered; added by util/ad-hoc/2026-12-08_lmu_reeval_l1_review3_edits.py"
+    },
+    "prereg": {
+      "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+      "sha256": "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d",
+      "version": "v1.1"
+    },
+    "protocol": {
+      "path": "reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md",
+      "sha256": "0f2ed806675932c21e64a9f089ea5cbe9f133dc94a9f64cf3f302fdebe06eee9"
+    },
+    "result_review_p3_changes": {
+      "by": "L1P3-editor",
+      "changes": [
+        {
+          "change": "effect wang-lasso-r2zero-1d: metric oos_r2_vs_zero -> oos_r2_vs_hist_mean, value 0.0011 -> -0.000177 (P3-3 from Table 2's RMSEs, LASSO 1.1306 and the historical mean 1.1305, page 6; two forms agree to 1e-12); o1_lower_bound False and o1_basis removed (an (h) value is not an (O1) record; part 3's basis read: P3-4: at this horizon the source reports the historical mean only as indistinguishable from the zero forecast, not that it has the larger squared error on the same rows: not a bound; not mapped)",
+          "file_stem": "p3s1_wang2026sector",
+          "finding": "F3-1",
+          "source": "wang2026sector"
+        },
+        {
+          "change": "effect wang-lasso-r2zero-22d: metric oos_r2_vs_zero -> oos_r2_vs_hist_mean, value 0.0633 -> 0.01816 (P3-3 from Table 2's RMSEs, LASSO 4.4973 and the historical mean 4.5387, page 6; two forms agree to 1e-12); o1_lower_bound False and o1_basis removed (an (h) value is not an (O1) record; part 3's basis read: P3-4: the historical mean has the SMALLER squared error than the zero forecast on the same rows (R2 4.60% against zero), so the R2 against zero overstates the R2 against the historical mean: not a lower bound; not mapped as reported)",
+          "file_stem": "p3s1_wang2026sector",
+          "finding": "F3-1",
+          "source": "wang2026sector"
+        },
+        {
+          "change": "statistics_not_mapped, the 5-day row: its P3-3 value (-0.000659) and what adding it would move recorded; not added as an effect",
+          "file_stem": "p3s1_wang2026sector",
+          "finding": "F3-1",
+          "source": "wang2026sector"
+        },
+        {
+          "change": "label: part 3's change of kinds for wang-lasso-r2zero-1d, wang-lasso-r2zero-22d, ['own-ticker', 'market-wide'] -> ['market-wide'] (P3-S1, 2026-12-08T01:00:08Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: no count while the effects were unmapped (as part 3 delivered them)",
+          "file_stem": "p3s1_wang2026sector",
+          "finding": "C3-5",
+          "source": "wang2026sector"
+        },
+        {
+          "change": "screen_v11 u1 S2 PASS -> UNCLEAR (P3-1: inputs whose availability at the 3:55pm forecast time and whose estimation windows are not stated; part 3's grade kept as S2_superseded_review3); the unit now fails",
+          "file_stem": "rq4_becker2018",
+          "finding": "C3-1",
+          "source": "becker2018"
+        },
+        {
+          "change": "screen_v11 u2 S2 PASS -> UNCLEAR (P3-1: inputs whose availability at the 3:55pm forecast time and whose estimation windows are not stated; part 3's grade kept as S2_superseded_review3); the unit now fails",
+          "file_stem": "rq4_becker2018",
+          "finding": "C3-1",
+          "source": "becker2018"
+        },
+        {
+          "change": "authors: Janis Becker ORCID 0000-0001-5104-6330 (basis openalex, P3-6's third basis); no independent group changes",
+          "file_stem": "rq4_becker2018",
+          "finding": "C3-14",
+          "source": "becker2018"
+        },
+        {
+          "change": "authors: Christian Leschinski ORCID 0000-0002-1456-6211 (basis openalex, P3-6's third basis); no independent group changes",
+          "file_stem": "rq4_becker2018",
+          "finding": "C3-14",
+          "source": "becker2018"
+        },
+        {
+          "change": "effect bl-median6-hr-d: both orders recorded (median then map 1.19422e-05; map then median 1.44095e-05); the value is unchanged",
+          "file_stem": "rq4_becker2018",
+          "finding": "F3-5",
+          "source": "becker2018"
+        },
+        {
+          "change": "screen_v11 S3 UNCLEAR -> FAIL (protocol.md: hand-named current large caps carried back, graded as park2026joint and markovic2026aapl; part 3's grade kept as S3_superseded_review3); its unit now fails",
+          "file_stem": "rq4_mandal2026",
+          "finding": "C3-2",
+          "source": "mandal2026"
+        },
+        {
+          "change": "screen_v11 u1 S2 PASS -> UNCLEAR (P3-5 as applied to Mandal's VADER: the Loughran and McDonald (2011) lexicon was released after the 2007:01 evaluation start, its cut-off not stated in any fetched source; part 3's grade kept as S2_superseded_review3); the unit now fails",
+          "file_stem": "p3k_jlmz2019",
+          "finding": "C3-3",
+          "source": "jlmz2019"
+        },
+        {
+          "change": "provenance_review3 recorded: served by down.aefweb.net (none named (its root serves a default server page; www.aefweb.net fails TLS certificate verification, not bypassed)); admitted route: OpenAlex lists Brigham Young University's ScholarsArchive, which answered the review's client HTTP 403; the entry kept, flagged",
+          "file_stem": "p3k_jlmz2019",
+          "finding": "F3-4",
+          "source": "jlmz2019"
+        },
+        {
+          "change": "screen_v11 u1 S1 PASS kept, its reason re-examined against the source's statement that the architecture and released parameters postdate the forecast dates (P3-1 grades how they were chosen; part 3's reason kept as S1_superseded_review3); S2's per-forecast reading (p3-f) marked post hoc",
+          "file_stem": "p3s1_chen2026lookahead",
+          "finding": "C3-4",
+          "source": "chen2026lookahead"
+        },
+        {
+          "change": "screen_v11 u2 S1 PASS kept, its reason re-examined against the source's statement that the architecture and released parameters postdate the forecast dates (P3-1 grades how they were chosen; part 3's reason kept as S1_superseded_review3); S2's per-forecast reading (p3-f) marked post hoc",
+          "file_stem": "p3s1_chen2026lookahead",
+          "finding": "C3-4",
+          "source": "chen2026lookahead"
+        },
+        {
+          "change": "label: the per-forecast S2 reading (p3-f), first graded by P3-S1, was confirmed by P3-A at integration (2026-12-08T00:50:47Z) after trial builds had been read: post hoc; read whole-period the units fail and the market-wide cells lose one effect and one group at h 10 to 63, no state changing (as part 3 delivered the catalog)",
+          "file_stem": "p3s1_chen2026lookahead",
+          "finding": "C3-5",
+          "source": "chen2026lookahead"
+        },
+        {
+          "change": "screen_v11 u1 S2 PASS kept; its reason marks the per-vintage reading (p3-f) it rests on, post hoc; no count moves (the source has no counted effect)",
+          "file_stem": "p3s2_kelly2026pit",
+          "finding": "C3-4",
+          "source": "kelly2026pit"
+        },
+        {
+          "change": "screen_v11 u1 S2 PASS kept; its reason marks the per-vintage reading (p3-f) it rests on, post hoc; no count moves (the source has no counted effect)",
+          "file_stem": "p3s2_yan2026datedgpt",
+          "finding": "C3-4",
+          "source": "yan2026datedgpt"
+        },
+        {
+          "change": "claim rahimikia-p3r-c1 added (the basis of chen2026lookahead's S1: the TSFM hyperparameters follow the original model specifications)",
+          "file_stem": "sb2_rahimikia2025",
+          "finding": "C3-4",
+          "source": "rahimikia2025"
+        },
+        {
+          "change": "label: part 3's change of S2 for u1, PASS -> UNCLEAR (P3-A, 2026-12-07T23:51:00Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: its (O1) lower bound (class 1 at h 21 and 42) left PR-5.4's (O1) count; no PES cell (a bound never enters PES)",
+          "file_stem": "gkx2020",
+          "finding": "C3-5",
+          "source": "gkx2020"
+        },
+        {
+          "change": "label: part 3's change of S2 for u1, PASS -> UNCLEAR (P3-S1, 2026-12-08T00:23:48Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: its effect left the market-wide pools at h 10 to 63, which it had entered in a trial build",
+          "file_stem": "p3s1_yae2023r2hack",
+          "finding": "C3-5",
+          "source": "yae2023r2hack"
+        },
+        {
+          "change": "label: part 3's change of S2 for u1, u2, PASS -> UNCLEAR (P3-S2, 2026-12-08T00:30:29Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: no count (both units fail S5 as well)",
+          "file_stem": "p3s2_laguerre2026",
+          "finding": "C3-5",
+          "source": "laguerre2026"
+        },
+        {
+          "change": "label: part 3's change of S2 for u1, PASS -> UNCLEAR (P3-S2, 2026-12-08T00:30:29Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: no count (the unit fails S1 as well)",
+          "file_stem": "p3s2_np2016",
+          "finding": "C3-5",
+          "source": "np2016"
+        },
+        {
+          "change": "label: part 3's change of kinds for fang-xgb-ic-1d, ['own-ticker', 'market-wide'] -> ['market-wide'] (P3-S1, 2026-12-08T01:00:08Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: with own-ticker kept, the own-ticker cell at h 1 would have been determinable at class 2",
+          "file_stem": "p3s1_fang2026csihf",
+          "finding": "C3-5",
+          "source": "fang2026csihf"
+        },
+        {
+          "change": "label: part 3's change of kinds for qin-lstm-r2ar-1d, ['own-ticker', 'market-wide'] -> ['market-wide'] (P3-S1, 2026-12-08T01:00:08Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: no count",
+          "file_stem": "p3s1_qin2026csi300",
+          "finding": "C3-5",
+          "source": "qin2026csi300"
+        },
+        {
+          "change": "label: part 3's change of kinds for man-tcnlstm-r2hm-m, ['own-ticker', 'market-wide'] -> ['market-wide'] (P3-S1, 2026-12-08T01:00:08Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: no count",
+          "file_stem": "p3s1_manahov2026tcn",
+          "finding": "C3-5",
+          "source": "manahov2026tcn"
+        },
+        {
+          "change": "label: part 3's change of kinds for upa-median2-ic-d, upa-h9-holdout-ic-d, ['own-ticker', 'market-wide'] -> ['market-wide'] (P3-A, 2026-12-08T00:59:54Z), was made after the first trial build (2026-12-07T23:46:34Z) had been read: post hoc; what it moved in part 3's catalog: no count (the counted median's unit fails S2)",
+          "file_stem": "p3s2_upadhyay2026",
+          "finding": "C3-5",
+          "source": "upadhyay2026"
+        },
+        {
+          "change": "effect upa-median2-ic-d: both orders recorded (median then map 0.00193413; map then median 0.00680759); the value is unchanged",
+          "file_stem": "p3s2_upadhyay2026",
+          "finding": "F3-5",
+          "source": "upadhyay2026"
+        },
+        {
+          "change": "effect pal-med4-hitp0-1d: both orders recorded (median then map -0.00715121; map then median -0.00715824); the value is unchanged",
+          "file_stem": "p3s1_pallavi2022sp500",
+          "finding": "F3-5",
+          "source": "pallavi2022sp500"
+        },
+        {
+          "change": "provenance_review3 recorded: served by drive.google.com (linked from Amit Goyal's own site (sites.google.com/view/agoyal145): an author's own page); admitted route: yes: the publisher's Open Access copy (OpenAlex: hybrid, cc-by-nc; no file URL given, so not fetched); the entry kept, flagged",
+          "file_stem": "p3u_gwz2024",
+          "finding": "F3-3",
+          "source": "gwz2024"
+        },
+        {
+          "change": "provenance_review3 recorded: served by drive.google.com (linked from Amit Goyal's own site (sites.google.com/view/agoyal145): an author's own page); admitted route: none reachable: OpenAlex lists the publisher (closed), SSRN (not admitted), the Swiss Finance Institute series (an IDEAS page whose file is SSRN's), Figshare and the University of Lausanne's repository (script-only pages, no static file); the entry kept, flagged",
+          "file_stem": "p3u_cgs2020",
+          "finding": "F3-3",
+          "source": "cgs2020"
+        },
+        {
+          "change": "provenance_review3 recorded: served by compneuro.uwaterloo.ca (the authors' lab site (the University of Waterloo's Computational Neuroscience Research Group): the authors' own pages); admitted route: the authors' own page is itself an admitted route; no publisher open-access copy is recorded; the entry kept, flagged",
+          "file_stem": "p3u_voelker2018",
+          "finding": "F3-3",
+          "source": "voelker2018"
+        },
+        {
+          "change": "provenance_review3 recorded: served by down.aefweb.net (none named (its root serves a default server page; www.aefweb.net fails TLS certificate verification, not bypassed)); admitted route: OpenAlex lists Singapore Management University's InK repository, which served the review's client a challenge page (not passed); the entry kept, flagged",
+          "file_stem": "p3k_hjtz2015",
+          "finding": "F3-4",
+          "source": "hjtz2015"
+        },
+        {
+          "change": "provenance_review3 recorded: served by down.aefweb.net (none named (its root serves a default server page; www.aefweb.net fails TLS certificate verification, not bypassed)); admitted route: none besides SSRN (not admitted) in OpenAlex's locations; the entry kept, flagged",
+          "file_stem": "rq4_rrz2016",
+          "finding": "F3-4",
+          "source": "rrz2016"
+        },
+        {
+          "change": "provenance_review3 recorded: served by www.lsvasset.com (LSV Asset Management, an author's firm); admitted route: not established; the result review could not re-fetch it (the host ended the TLS handshake, 2026-12-08: F3-6), so its excerpts rest on the line's own fetch alone; the entry kept, flagged",
+          "file_stem": "p3k_lns2013",
+          "finding": "F3-4",
+          "source": "lns2013"
+        },
+        {
+          "change": "provenance_review3 recorded: served by www.wiwi.hu-berlin.de (Humboldt University of Berlin (a finance seminar's papers page), not a repository); admitted route: not established; the entry kept, flagged",
+          "file_stem": "p3u_jm2020",
+          "finding": "F3-4",
+          "source": "jm2020"
+        },
+        {
+          "change": "provenance_review3 recorded: served by topcat.aeaweb.org (the American Economic Association (its 2014 annual meeting's paper site)); admitted route: the published version's OpenAlex locations are the publisher, SSRN and an Aarhus University landing page (the entry's fetched_version); none was fetched; the entry kept, flagged",
+          "file_stem": "p3k_ptv2014",
+          "finding": "F3-4",
+          "source": "ptv2014"
+        },
+        {
+          "change": "provenance_review3 recorded: served by rady.ucsd.edu (Allan Timmermann's research files at UC San Diego's Rady School: an author's own pages); admitted route: the authors' own pages are an admitted route; the entry kept, flagged",
+          "file_stem": "p3k_egt2013",
+          "finding": "F3-4",
+          "source": "egt2013"
+        },
+        {
+          "change": "provenance_review3 recorded: served by norman-swanson.github.io (Norman Swanson's site: an author's own page); admitted route: the authors' own pages are an admitted route; the entry kept, flagged",
+          "file_stem": "p3k_cheng2021",
+          "finding": "F3-4",
+          "source": "cheng2021"
+        },
+        {
+          "change": "provenance_review3 recorded: served by zenodo.org (Zenodo, CERN's open repository (the record carries CC BY 4.0, in the 'eu' and 'digitalfinance' communities)); admitted route: Zenodo is an open repository; the copy is CC BY 4.0; the entry kept, flagged",
+          "file_stem": "p3k_jheng2026",
+          "finding": "F3-4",
+          "source": "jheng2026"
+        }
+      ],
+      "note": "every catalog change the part-3 result review's editor made (util/ad-hoc/2026-12-08_lmu_reeval_l1_review3_edits.py), all post hoc (PR-0.5: made after the counts were read); the findings are archived in reports/2026-12-03_lmu-skill-reevaluation/validation/l1-review-p3/",
+      "utc": "2026-12-08T02:04:24Z"
+    },
+    "utc": "2026-12-07T23:20:32Z"
+  },
+  "effects": [
+    {
+      "changed_from_part2_per_claim": true,
+      "computed_from_reported_h": false,
+      "effect": "ct-panelD-median-m",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "ct2008"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "fk-acc-k10",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "FAIL",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL",
+      "source": "fk2018"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "fk-net-2010-2015",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "FAIL",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL",
+      "source": "fk2018"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "gkx-nn3-all-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "lower bound (O1)",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "gkx2020"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "gkx-nn3-top1000-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "gkx2020"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "kdh-ens-k10-net-2010",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "kdh2017"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "kmz-nl-r2-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "FAIL",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "kmz2024"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "kmz-nl-ir-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "FAIL",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL",
+      "source": "kmz2024"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "babiak-lstm-r2q-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "FAIL (S1 or S2 not PASS)",
+      "screen_part2_per_source": "FAIL (S1 or S2 not PASS)",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "babiak2026"
+    },
+    {
+      "changed_from_part2_per_claim": true,
+      "computed_from_reported_h": false,
+      "effect": "bl-logit-hr-d",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "becker2018"
+    },
+    {
+      "changed_from_part2_per_claim": true,
+      "computed_from_reported_h": false,
+      "effect": "bl-median6-hr-d",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "becker2018"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "dk-layafin-ic-id",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "FAIL (S1 or S2 not PASS)",
+      "screen_part2_per_source": "FAIL (S1 or S2 not PASS)",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "dehkordi2026"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "fieberg-r2zero-all-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "PASS",
+      "source": "fieberg2022"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "fsc-sop-median16-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "FAIL (S1 or S2 not PASS)",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "fsc2011"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "gpz-sharpe-d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "gpz2025"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "kp-pls100-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "FAIL (S1 or S2 not PASS)",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "kp2013"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "kp-median3-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "FAIL (S1 or S2 not PASS)",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "kp2013"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "leh-pA-1wk-w",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "lehmann1990"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "llt-gpt4-ls-d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL",
+      "source": "llt2026"
+    },
+    {
+      "changed_from_part2_per_claim": true,
+      "computed_from_reported_h": true,
+      "effect": "mandal-r2hm-pooled-d",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": true,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "FAIL",
+      "source": "mandal2026"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "nrtz-pcall-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "FAIL (S1 or S2 not PASS)",
+      "screen_part2_per_source": "FAIL (S1 or S2 not PASS)",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "nrtz2014"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "nrtz-median31-m",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "FAIL (S1 or S2 not PASS)",
+      "screen_part2_per_source": "FAIL (S1 or S2 not PASS)",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "nrtz2014"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "rrz-sii-m",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": false,
+      "eligible_v11": true,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "PASS",
+      "source": "rrz2016"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "rrz-sii-q",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": false,
+      "eligible_v11": true,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "PASS",
+      "source": "rrz2016"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "we-acc-median-w",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": false,
+      "eligible_v11": true,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "PASS",
+      "source": "we2023"
+    },
+    {
+      "changed_from_part2_per_claim": true,
+      "computed_from_reported_h": true,
+      "effect": "wg-median15-m",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL (S1 or S2 not PASS)",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "wg2008"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "kilic-bestml-vs-har-qlike-1d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "FAIL",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL",
+      "source": "kilic2026"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "pollok-lasso-vs-har-qlike-1d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "FAIL (S1 or S2 not PASS)",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "pollok2025"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "zhang-qlike-1d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "FAIL",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL",
+      "source": "zhang2023"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "mw-r2-rx-1m",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": true,
+      "eligible_v11": true,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "mw2019"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "mw-r2-rx-3m",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": true,
+      "eligible_v11": true,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "mw2019"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "mw-r2-mkt-1m",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": true,
+      "eligible_v11": true,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "mw2019"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "mw-r2-mkt-3m",
+      "eligible_part2_per_claim": true,
+      "eligible_part2_per_source": true,
+      "eligible_v11": true,
+      "mapping_v11": "value",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "mw2019"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "rahimikia-catboost-r2-d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "PASS",
+      "source": "rahimikia2025"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "rahimikia-chronos-r2-d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL (S1 or S2 not PASS)",
+      "source": "rahimikia2025"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "stockgpt-fm-d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "stockgpt2024"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "stockgpt-fm-20d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "PASS",
+      "screen_part2_per_source": "PASS",
+      "screen_v11": "PASS",
+      "source": "stockgpt2024"
+    },
+    {
+      "changed_from_part2_per_claim": false,
+      "computed_from_reported_h": false,
+      "effect": "csv-rf-mse-1d",
+      "eligible_part2_per_claim": false,
+      "eligible_part2_per_source": false,
+      "eligible_v11": false,
+      "mapping_v11": "not mapped",
+      "screen_part2_per_claim": "FAIL",
+      "screen_part2_per_source": "FAIL",
+      "screen_v11": "FAIL",
+      "source": "csv2023"
+    }
+  ],
+  "note": "counts only: no PES value, no E5 verdict (PR-0.4); every change from part 2's per-claim reading is explained in the L1 note (v0.7, Parts 5 and 6)",
+  "pes_cells_changed_from_part2_per_claim": [
+    {
+      "cell": "1|own-ticker",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "becker2018",
+          "mandal2026"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 0,
+        "groups": 0,
+        "sources": []
+      }
+    },
+    {
+      "cell": "1|market-wide",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "becker2018"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "fang2026csihf",
+          "wang2026sector"
+        ]
+      }
+    },
+    {
+      "cell": "2|own-ticker",
+      "part2_per_claim": {
+        "class": 2,
+        "effects": 3,
+        "groups": 3,
+        "sources": [
+          "becker2018",
+          "mandal2026",
+          "we2023"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "we2023"
+        ]
+      }
+    },
+    {
+      "cell": "2|market-wide",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "becker2018"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "fang2026csihf",
+          "wang2026sector"
+        ]
+      }
+    },
+    {
+      "cell": "3|own-ticker",
+      "part2_per_claim": {
+        "class": 2,
+        "effects": 3,
+        "groups": 3,
+        "sources": [
+          "becker2018",
+          "mandal2026",
+          "we2023"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "we2023"
+        ]
+      }
+    },
+    {
+      "cell": "3|market-wide",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "becker2018"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "fang2026csihf",
+          "wang2026sector"
+        ]
+      }
+    },
+    {
+      "cell": "10|own-ticker",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "we2023"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "oaw3015751288",
+          "we2023"
+        ]
+      }
+    },
+    {
+      "cell": "10|cross-sectional",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "mw2019",
+          "we2023"
+        ]
+      },
+      "v1_1": {
+        "class": 2,
+        "effects": 3,
+        "groups": 3,
+        "sources": [
+          "mw2019",
+          "oaw3015751288",
+          "we2023"
+        ]
+      }
+    },
+    {
+      "cell": "10|market-wide",
+      "part2_per_claim": {
+        "class": 3,
+        "effects": 4,
+        "groups": 4,
+        "sources": [
+          "ct2008",
+          "mw2019",
+          "rrz2016",
+          "wg2008"
+        ]
+      },
+      "v1_1": {
+        "class": 3,
+        "effects": 7,
+        "groups": 6,
+        "sources": [
+          "chen2026lookahead",
+          "kj2014",
+          "martin2017",
+          "mw2019",
+          "oaw3003243649",
+          "rrz2016",
+          "wang2026sector"
+        ]
+      }
+    },
+    {
+      "cell": "21|own-ticker",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 0,
+        "groups": 0,
+        "sources": []
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "oaw3015751288"
+        ]
+      }
+    },
+    {
+      "cell": "21|cross-sectional",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "mw2019"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "mw2019",
+          "oaw3015751288"
+        ]
+      }
+    },
+    {
+      "cell": "21|market-wide",
+      "part2_per_claim": {
+        "class": 2,
+        "effects": 4,
+        "groups": 4,
+        "sources": [
+          "ct2008",
+          "mw2019",
+          "rrz2016",
+          "wg2008"
+        ]
+      },
+      "v1_1": {
+        "class": 2,
+        "effects": 7,
+        "groups": 6,
+        "sources": [
+          "chen2026lookahead",
+          "kj2014",
+          "martin2017",
+          "mw2019",
+          "oaw3003243649",
+          "rrz2016",
+          "wang2026sector"
+        ]
+      }
+    },
+    {
+      "cell": "42|own-ticker",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 0,
+        "groups": 0,
+        "sources": []
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "oaw3015751288"
+        ]
+      }
+    },
+    {
+      "cell": "42|cross-sectional",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "mw2019"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "mw2019",
+          "oaw3015751288"
+        ]
+      }
+    },
+    {
+      "cell": "42|market-wide",
+      "part2_per_claim": {
+        "class": 2,
+        "effects": 4,
+        "groups": 4,
+        "sources": [
+          "ct2008",
+          "mw2019",
+          "rrz2016",
+          "wg2008"
+        ]
+      },
+      "v1_1": {
+        "class": 2,
+        "effects": 7,
+        "groups": 6,
+        "sources": [
+          "chen2026lookahead",
+          "kj2014",
+          "martin2017",
+          "mw2019",
+          "oaw3003243649",
+          "rrz2016",
+          "wang2026sector"
+        ]
+      }
+    },
+    {
+      "cell": "63|own-ticker",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 0,
+        "groups": 0,
+        "sources": []
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "oaw3015751288"
+        ]
+      }
+    },
+    {
+      "cell": "63|cross-sectional",
+      "part2_per_claim": {
+        "class": null,
+        "effects": 1,
+        "groups": 1,
+        "sources": [
+          "mw2019"
+        ]
+      },
+      "v1_1": {
+        "class": null,
+        "effects": 2,
+        "groups": 2,
+        "sources": [
+          "mw2019",
+          "oaw3015751288"
+        ]
+      }
+    },
+    {
+      "cell": "63|market-wide",
+      "part2_per_claim": {
+        "class": 3,
+        "effects": 4,
+        "groups": 4,
+        "sources": [
+          "ct2008",
+          "mw2019",
+          "rrz2016",
+          "wg2008"
+        ]
+      },
+      "v1_1": {
+        "class": 2,
+        "effects": 4,
+        "groups": 3,
+        "sources": [
+          "chen2026lookahead",
+          "kj2014",
+          "martin2017",
+          "mw2019",
+          "oaw3003243649",
+          "rrz2016",
+          "wang2026sector"
+        ]
+      }
+    }
+  ],
+  "prereg": {
+    "path": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1.md",
+    "sha256": "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d",
+    "version": "v1.1"
+  },
+  "protocol": "reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md",
+  "utc": "2026-12-08T02:25:38Z"
+}

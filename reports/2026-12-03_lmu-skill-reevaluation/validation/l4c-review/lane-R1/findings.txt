@@ -1,0 +1,226 @@
+LANE R1 -- REPRODUCTION -- result review of line L4's comparisons (C1 to C4, C6, the K5 legs) and K5's self-test
+Worktree: snug-conjuring-meteor. Lane directory: tmp/reeval-l4c-review/lane-R1/ (every path below is relative to it
+unless it starts with notes/, reports/, util/ or tmp/reeval/). Times are UTC from `date -u`.
+Run: 2026-12-08T00:12Z to (see the end). At most 2 compute processes at once; nothing written outside this lane; no git
+writes; nothing under /tmp or /var/tmp (find /tmp /var/tmp -newer make_env_copy.py: empty).
+
+=====================================================================================================================
+WHAT WAS RE-DERIVED (evidence first; the findings follow)
+=====================================================================================================================
+
+(1) THE ENVIRONMENTS, rebuilt from their record (reports/2026-12-03_lmu-skill-reevaluation/l4/environments.json and
+    its freeze files), into this lane.
+    - Script: envs/lane_l4_envs.py = util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py with every written path pointed at
+      this lane (make_env_copy.py; diff in its output): uv's managed Pythons, cache, sandbox HOME, run TMPDIR, logs and
+      state under l4/, the virtual environments under venvs/; sources COPIED from tmp/reeval/l4/sources/ (read only)
+      and accepted only if sha256 AND git blob sha1 equal the record's (no network to GitHub's raw host);
+      UV_CONCURRENT_INSTALLS 4 -> 2 (the 2-core cap; parallelism only). Network: the record's own hosts (PyPI,
+      download.pytorch.org for K2's torch group, python-build-standalone's GitHub release assets for the two Pythons).
+    - Run: `--rebuild` (00:15:13Z to 00:18:13Z, 62 CPU-s), which reinstalls group by group with --no-deps at the
+      recorded versions from the recorded index, then `--verify --smoke`: "verify: OK (0 mismatches; smoke re-run:
+      True)" (envs/rebuild.out). That covers: Python version_info; `uv pip freeze` text equal to each recorded freeze
+      file; importlib.metadata equal to the record's package map; every source's sha256; l4/SHA256SUMS; JuniperCascor1's
+      scipy; and the smoke digests (K1's LMUCell and LMUFeedforward outputs and _gen_AB for d 1..8; K2's
+      transition('legt'|'lmu', 8); K3's imports and PadeDelay/LegendreDelay construction).
+    - Freezes, byte for byte (envs/freeze_l4-k*.lane.txt): sha256 95836db2... (K1, 39 lines), d9cf2955... (K2, 13),
+      bd97e55a... (K3, 4): IDENTICAL to freeze_l4-k1/k2/k3.txt.
+    - Every installed file (venv_bitwise_compare.py -> venv_bitwise_compare.json): K1 21,565 files, K2 17,921, K3 2,413,
+      the same file sets; every file byte-identical to the line's environments except 13 dist-info RECORD files (9 in
+      K1, 3 in K2, 1 in K3) whose only differing lines are the ../../../bin/ entry-point scripts (their shebangs name the
+      venv's own path; checked for all 13); the two managed Python trees (4,771 and 5,132 files) identical except
+      _sysconfigdata, which differs only in the install paths.
+
+(2) EVERY COMPARISON RE-RUN with copies of util/ad-hoc/2026-12-07_lmu_reeval_l4_*.py (make_script_copies.py ->
+    scripts/, diff in scripts_patch.diff: the common module's REPO/OUT/SCRATCH/VENVS point at this lane, the decision
+    rules stay the line's file; C1, C4 and C6 read the lane's byte-identical copies of the sources; C2, C3 and the K5
+    legs unchanged), model side through activate() (JuniperCascor1 python -I -B, PYTHONDONTWRITEBYTECODE=1, one BLAS
+    thread), each reference in this lane's rebuilt environment (run_stream.bash; two streams, 00:21:52Z to 00:29:04Z).
+    Leaf-by-leaf comparison with the line's JSON (json_compare.py; cmp_c1_c6.out, cmp_c2.out, cmp_c3.out, cmp_c4.out,
+    cmp_k5legs.out):
+      c1_matrices      409 numeric leaves:  all identical except 6 CPU/wall-time leaves
+      c2_discretization 17,019:             all identical except 4 CPU/wall-time leaves
+      c3_trajectories  7,208:               all identical except 3 CPU-time leaves
+      c4_capacity      4,068:               all identical except 6 CPU/wall-time leaves
+      c6_operational   194:                 all identical except 3 CPU-time leaves; c6_operational.md byte-identical;
+                                            every cited file's sha256 identical (K1's and K3's from this lane's venvs)
+      c1_k5            146:                 all identical except 4 CPU/wall-time leaves
+      c3_k5            2,760:               all identical except 3 CPU-time leaves
+    Tolerance used: ZERO (bit-identical); none needed. The only non-numeric differences are paths (lane vs line),
+    timestamps, the patched scripts' sha256, the decision rules' sha256 (5a50b978 now, the full file; the line's C2, C4
+    and C1 ran under 5ca3cbee and C3 under eca24ca9) and, in c1_matrices/c3_trajectories, the K5 status (K5 had not
+    landed when the line ran them) and the outcome_scope sentence that depends on it. Outcomes identical: C1 PASS, C2
+    FAIL (16 of 276 study points DEFECT; first grid DEFECT d 20), C3 FAIL (42 DEFECT entries), C4 calibration PASS
+    (P1 T, P2 T, P3 F, P4 F), C6 PASS (70 cells, 157 citations, 0 unverified), K5 legs C1 PASS / C3 FAIL (36).
+    The 16 exchanged files under compare/xfer/ (every .npz, configs, page-4 trace) are byte-identical to the line's
+    tmp/reeval/l4/compare/xfer/ (xfer_line.sha256 vs xfer_lane.sha256), the nengo-generated capacity data included.
+    CPU: C1 354 s, C4 228 s, C2 29 s, C3 71 s, K5 legs 90 s, C6 0.5 s.
+
+(3) K5'S SELF-TEST re-run (run_k5_selftest.bash): the unmodified module in place (sha256 f8c5c4a3..., the value the
+    statement records), `selftest --jobs 2 --out k5/selftest.json`, one BLAS thread, 00:29:07Z to 00:58:12Z (29 min
+    wall, 3,490 CPU-s; the line's run took 926 s on 4 workers). Result: 10 of 10 tests passed, 625 of 625 criteria OK.
+    Against reports/.../l4/k5/selftest.json (json_compare_files.py -> k5/selftest_compare.out): 11,216 leaves, 9,246
+    numeric; every difference is a timing (per-task and per-row seconds, wall_seconds, started/finished) or the worker
+    count; with those keys removed the two documents are identical (319,044 characters of canonical JSON). The
+    statement's golden zoh_pair(4, 1.0, 0.1) is also checked against an independent exact pair in (6E).
+
+(4) THE DECISION RULES' TIMELINE (timeline_check.py -> timeline_check.out; exact file times by stat in UTC):
+    - tmp/reeval/l4/compare/decision_rules_FROZEN_20261207T232141Z.md: mtime 23:21:41.437Z, sha256 5ca3cbee... = the
+      LOG line of 23:21:41Z; the current decision_rules.md begins with it byte for byte (19,159 bytes), and its prefix
+      through addendum 1 hashes to eca24ca9... as the LOG and the note say; the whole file to 5a50b978...
+    - Every output records the rules' sha256 it ran under, and each is the right one: c2 (23:31:11Z), c4 (23:42:38Z)
+      and c1 (23:56:01Z) record 5ca3cbee; c3 (00:00:45Z) records eca24ca9; c1_k5, c3_k5 (00:08:33Z) and the final c6
+      (00:09:11Z) record 5a50b978.
+    - Addendum 1: drafted 23:53:05Z (addendum_c3.md), appended 23:56:22Z (apply_addendum_c3.py; LOG 23:56:23Z), C3's
+      first run 23:56:30Z. Addendum 2: drafted 00:05:47Z, appended 00:05:53Z (decision_rules.md mtime), K5 legs script
+      00:07:07Z, outputs 00:08:33Z. Every script's mtime precedes its output, and every output's recorded script and
+      common-module sha256 equals the current file's (no script changed after the output it vouches for).
+    - Nothing compared ran before 23:21:41Z: the first reference process is C2's K1 run (sandbox and xfer/c2 created
+      23:30:35Z); before the rules only the environment check (23:03:39-23:04:18Z) and Figure 3's trace exploration
+      (23:12Z, see R1-4) ran.
+    Verdict on (4): the rules and both addenda were written before the runs they govern; three record defects below
+    (R1-2, R1-3, R1-4).
+
+(5) THE NOTE'S HEADLINE NUMBERS recomputed from the JSON's per-point records, not the scripts' summaries
+    (headline_recompute.py; headline_recompute_line.out on the line's JSON, headline_recompute_lane.out on this lane's:
+    identical except the K5 status text). Every number of sections 1 and 4 to 10 matches, including: C2's table (every
+    row and column), 661/661 grade agreement, 11 and 15 shared digits at d 24 and 32, first grid DEFECT d 20 (1.29e-6),
+    grid d 48/64/100 = 32.6/0.650/1.30, reference agreement 4.81e-13 (study) and 3.95e-7 at d 100 r 3.16 (N3 2.96e-7),
+    the three reference_limited points, K1's second read path 5.92e-16; C4's ratios 0.999999..1.000020, 1.59e-13 over
+    108 cells, 2.50e-4 and 3.08e-6 at delay 0, 7.18e-3/1.04e-2/1.40e-2/1.81e-2, 356.94 and 196.30-fold, 2.6e-3/1.2e-3/
+    3.0e-4/5.1e-5, P4's 0.7030 at T 100 delay T (all other ratios within 0.9934..1.0025), P3's d-100 ratios 78.0,
+    172.9, 77.7, 78.0 (the note's "78 to 173" is right; LOG.md's "171x" at 23:46:43Z is a typo), 0.711..1.900 and
+    0.047..0.143 at d <= 16, model vs references 6.43e-13/5.78e-11/4.03e-9/0.710; C1's 2.2e-16 (d 2), 1.2e-16,
+    7.68e-16 (d 59), 2.32e-15, K5 64/64 exact; C3's table (every cell), 3.32e-11 and 9.18e-11, 9.59e-3..2.935 at
+    G1/G2 and 0 at G0, 1.000 step, 0.0156..0.1622, 1.4e-14, model 2.5e-12 (d 4, 8) and 2.0e-9/5.5e-8 (d 16),
+    readout-change medians 0.08%..3.2% / 2.3%..55% / >= 100%, K5 5.4e-9/2.1e-4/0.13, 8.7e-11, 11 reference_limited,
+    7.1e-15; L0's N3 grid (reports/.../l0/n3_step_matrices.json) does give d 19 = 4.89e-7 and d 20 = 1.29e-6.
+    ONE MISMATCH: R1-1 (section 1's C6 counts).
+
+(6) AN INDEPENDENT PATH, not the line's scripts, not K1, not scipy (independent_rederive.py -> independent_rederive.out
+    and .json; independent_k2.py -> independent_k2.out; run_independent.bash, 00:58:23Z to 01:00:37Z, 126 CPU-s):
+    equation (2) written here, the exact pair from mpmath.expm of the augmented system at 50 digits, errors evaluated in
+    mpmath, rounding to float64 done exactly (through Fraction); the model only through activate().
+    (A) C2: the model's worst error at the study's d 16 / 24 / 32 = 5.4937896e-9 / 2.43464086893e-4 / 0.10606795418189
+        (the line, against K1: 5.4937896e-9 / 2.43464086893e-4 / 0.10606795418189); per point, |mine - the line's
+        grade against K4| <= 4.2e-15. Grid d 19 = 4.894e-7 (ADEQUATE), d 20 = 1.286e-6 (DEFECT): "first grid DEFECT
+        d 20" confirmed (both values equal L0's N3 model_graded_error bit for bit).
+    (B) C4: equation (4)'s drive, T 100, d 100, my exact pair, my float64 recurrence and my exact-rational decoder
+        P_i(2 rho - 1): MSEs equal K1's within 1.2e-13 (theta 99.5) and 4.1e-12 (theta 100.5) relative; calibration
+        ratios 1.0000017 / 0.9999994 / 0.9999992 / 1.0000001 and the P2 ratio 356.9392 reproduced.
+    (C) C3, G0, the model's drive, per input set (noise, steps, impulses): d 24 theta 5 within 7.3e-11 relative of the
+        line's model-vs-K1 values (absolute <= 1.0e-14), d 32 theta 5 within 2.2e-14, d 16 theta 21 within 1.2e-14
+        absolute (inside the references' own 4.3e-12 disagreement at d 16).
+    (D) C3's group-delay closed form, sum k h_k / sum h_k with h_k = 1^T Abar^(k-1) Bbar, in mpmath: equal to the line's
+        K4 values within 7.1e-15 steps at all six (d, theta); minus (theta + 0.5): -0.162 to +0.037, |.| 0.016 to 0.162,
+        as the note says; the two conventions differ by exactly 1 step by construction.
+    (E) K5's golden zoh_pair(4, 1.0, 0.1) (k5_statement.md, Appendix A) equals my exact pair rounded to nearest, bit
+        for bit (20 of 20 entries).
+    (F) C1's K2 leg in this lane's rebuilt K2 environment, my own exact-form transform ((S A S^-1)_ij = (-1)^(i+j)
+        a_ij sqrt((2j+1)/(2i+1)), halved) against hippo.transition('legt', d): worst 1.3e-16 (d 4); every d 1..64
+        within 1e-15 (the line: 2.2e-16).
+    Every independent value agrees with the line's within the references' own precision: nothing to refute.
+
+=====================================================================================================================
+FINDINGS
+=====================================================================================================================
+
+ID: R1-1
+SEVERITY: MINOR
+LOCATION: notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md line 52 (section 1,
+  "Answer, in short", last bullet)
+DEFECT: The headline says "C6, PASS: 60 cells, 141 verified locators". Those are the counts of the 23:53:49Z run,
+  before K5's column; the C6 output the note cites (c6_operational.json, final run 00:09:11Z, in SHA256SUMS) records
+  70 cells and 157 citations, which section 4 (lines 106-107) states correctly. The note contradicts itself and its
+  own output in its summary.
+EVIDENCE: headline_recompute_line.out, "C6 counts | computed {'cells': 70, 'citations': 157, 'unverified': 0}";
+  tmp/reeval/l4/compare/LOG.md lines of 23:53:49Z (60 cells, 141) and 00:09:11Z (70 cells, 157); this lane's re-run
+  gives 70/157 (cmp_c1_c6.out).
+FIX: fixes.json R1-1: "(C6, PASS: 70 cells, 157 verified locators)".
+
+ID: R1-2
+SEVERITY: MINOR
+LOCATION: notes/...KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md line 7 ("after K5 landed (2026-12-08T00:04Z)") and line 278
+  ("it landed at about 2026-12-08T00:04Z"); tmp/reeval/l4/compare/LOG.md line of 00:04:57Z; decision_rules.md
+  addendum 2's first sentence.
+DEFECT: The line started using K5 while K5's author was still finishing it, and the record names a K5 statement that
+  no longer exists. LOG.md's "K5 LANDED" check at 00:04:57Z hashed k5_statement.md as 871d05de...; K5's author had
+  written a first SHA256SUMS at about 00:04:43Z (tmp/reeval/l4/k5/LOG.md), then regenerated the statement ("removed an
+  unverified claim about float(mpf) rounding") and rewrote SHA256SUMS at 00:05:01Z (file mtimes 00:05:01.391Z and
+  .474Z; K5 LOG line 00:05:20Z); its log says done at 00:05:36Z (AGENT_REPORT.txt last written 00:05:48Z). The final
+  statement's sha256 is 554ab039.... Addendum 2 (drafted by 00:05:47Z) was written while the statement was being
+  replaced; which version its author read is not recorded. No output is affected: the K5 legs
+  re-checked the sums at 00:07:07Z and C6 at 00:09:11Z, and c1_k5.json, c3_k5.json and c6_operational.json all record
+  554ab039 (timeline_check.out). The brief's gate ("SHA256SUMS exists and its sums check") was met by a transient
+  SHA256SUMS, so it did not mean "K5 is finished"; the note should say what happened rather than "landed at 00:04Z".
+EVIDENCE: timeline_check.out (K5 SHA256SUMS mtime 00:05:01.473625Z; statement 00:05:01.391294Z; recorded entries
+  554ab039 in both K5-leg outputs); tmp/reeval/l4/k5/LOG.md lines 00:04:43Z, 00:05:20Z, 00:05:36Z;
+  tmp/reeval/l4/compare/LOG.md line 00:04:57Z.
+FIX: fixes.json R1-2a and R1-2b (the note only; decision_rules.md is a hashed record and is not edited). For later
+  lines: a "done" marker written last by the reference's author (for example AGENT_REPORT.txt present and listed in
+  SHA256SUMS) rather than SHA256SUMS alone.
+
+ID: R1-3
+SEVERITY: NIT
+LOCATION: notes/...KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md line 58
+DEFECT: "`--verify --smoke` passed at 2026-12-07T23:03Z": the check ran 23:03:39Z to 23:04:18Z (39 s wall,
+  tmp/reeval/l4/compare/verify_smoke.time.txt, mtime 23:04:18Z) and LOG.md records it at 23:04:23Z.
+EVIDENCE: timeline_stat.txt (verify_smoke.time.txt mtime 2026-12-07 23:04:18.810Z; its content: 39.04 s wall);
+  tmp/reeval/l4/compare/LOG.md line 2 (23:04:23Z).
+FIX: fixes.json R1-3 ("23:04Z").
+
+ID: R1-4
+SEVERITY: NIT
+LOCATION: notes/...KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md line 84 (section 3, "Rules before results") and line 287
+  (section 12, "Each is in tmp/reeval/l4/compare/LOG.md"); tmp/reeval/l4/compare/LOG.md
+DEFECT: The step log omits two steps the note says it holds. (a) At 23:12:09-23:12:47Z, nine minutes before the rules,
+  the agent extracted page 4's vector trace and listed Figure 3's colored marks and tick labels
+  (tmp/reeval/l4/compare/fig3/explore_trace.py, explore_axes.py, page4_trace.xml); C4's calibration factor (1.25) was
+  therefore fixed with Figure 3's marks in view. Not post hoc in substance (no K1 or model run existed: the first
+  reference process started 23:30:35Z), but undisclosed. (b) C4's first run, which "stopped on an axis-tick count"
+  (note lines 285-286), has no LOG line, although the note says "Each is in LOG.md"; the C4 script was last edited at
+  23:39:03.497Z, 10 ms before the run that wrote c4_capacity.json. Also, the first outputs of C6 (FAIL, 23:28:13Z) and
+  C3 (23:57:44Z) were overwritten by their reruns, so "changing no grade" can be checked only against LOG.md's counts.
+EVIDENCE: timeline_stat.txt (fig3/ files 23:12:09-23:12:47Z; c4 script 23:39:03.497Z; c4_run.err 23:39:03.507Z;
+  sandbox and xfer/c2/k1_points.npz 23:30:35Z); grep of LOG.md (no "tick" or stopped-run line).
+FIX: fixes.json R1-4a and R1-4b (disclose both in the note).
+
+ID: R1-5
+SEVERITY: NIT
+LOCATION: util/ad-hoc/2026-12-07_lmu_reeval_l4_compare_common.py, reference_record() (line 338; "venv" at line 355;
+  executable_prefix produced at line 328 and dropped)
+DEFECT: Each output's reference record copies "venv" from environments.json instead of the live interpreter's
+  sys.prefix (VERSIONS_SNIPPET returns executable_prefix; reference_record drops it), so an output cannot show which
+  environment produced it: this lane's outputs, made in rebuilt environments under tmp/reeval-l4c-review/lane-R1/venvs/,
+  still say "venv": "tmp/reeval/venvs/l4-k1". The versions check still binds the package versions, so no result is in
+  doubt.
+EVIDENCE: peek.py c4_capacity "d['provenance']['references']" lane (venv field) against scripts/... (VENVS patched).
+FIX: none to this line's files (editing the script would orphan the sha256 its outputs record); for later scripts,
+  record rel(live["executable_prefix"]) beside the record's venv.
+
+ID: R1-6
+SEVERITY: NIT
+LOCATION: reports/2026-12-03_lmu-skill-reevaluation/l4/environments.json (the record) and
+  util/ad-hoc/2026-12-04_lmu_reeval_l4_envs.py rebuild()/verify()
+DEFECT: The record pins versions and indexes, not wheel files: --rebuild resolves name==version again and --verify
+  compares versions and freeze text, so a wheel re-uploaded or added later for the same version (another build tag)
+  would rebuild different bytes undetected. Today the rebuild is byte-identical (item 1), so nothing here is affected.
+EVIDENCE: venv_bitwise_compare.json; the rebuild logs l4/logs/rebuild_l4-k*_group*.log (uv resolved and downloaded by
+  version).
+FIX: (orchestrator's record, for the future) record each installed distribution's wheel filename and sha256 and
+  rebuild with hashes; verify could also hash each dist-info RECORD.
+
+=====================================================================================================================
+COUNTS AND VERDICT
+=====================================================================================================================
+BLOCKER 0, MAJOR 0, MINOR 2 (R1-1, R1-2), NIT 4 (R1-3 to R1-6).
+Reproduction: complete and exact. Environments rebuilt byte-identical; every comparison and the K5 legs re-run with
+every non-timing number bit-identical; K5's self-test identical apart from timings; the decision rules and both
+addenda precede the runs they govern; every headline number of the note recomputes, except section 1's C6 counts;
+an independent mpmath path agrees with C1's K2 leg, C2, C3 and C4's calibration within the references' precision.
+Nothing in this lane re-decides E1; the note's section 10 (what PR-6.4 reads: C2 and C3 beyond N3's gates at d 24 and
+d 32 only; C1 within) is reproduced as stated.
+VERDICT: yes-with-fixes (fixes.json: six edits to the note; check_fixes.py: each "old" occurs once, none overlap).
+Lane cost: about 75 CPU-minutes (K5's self-test 58 of them), at most 2 compute processes at once; wall 00:12Z to
+01:03Z. The lane holds 3.9 GB (rebuilt environments, uv's cache and Pythons, exchanged arrays): kept for the other
+lanes and the orchestrator under the tmp/ retention rule; delete with the review's close-out.
+=====================================================================================================================

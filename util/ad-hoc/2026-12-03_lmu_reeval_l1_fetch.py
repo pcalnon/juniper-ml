@@ -24,6 +24,11 @@ Subcommands (run with ``python -I -B``: fetched bytes are untrusted data, kept u
   screen TAG --keep I[=KEY],... [--reason I=CODE ...] [--default CODE]   the screening decision for a logged query
 
 A WebFetch tool or a search engine's answer is never a citation (plan Part 6): only ``fetch`` makes a source citable.
+
+Extended by part 3 (2026-12-07; tmp/reeval/briefs/L1_PART3.md, reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md):
+``cites --page N`` pages through a forward set (OpenAlex, sorted by citations); the screening code ``D-REVIEW`` records a
+review or survey as discovery only (the Overtoad's ruling (m), pre-registration v1.1's PR-5.1), which the build counts
+apart from the exclusions. Nothing else changed.
 """
 
 from __future__ import annotations
@@ -66,6 +71,9 @@ REASONS = {
     "E-BUDGET": "not assessed: the line's budget ran out (counted as not reached, not as excluded on merit)",
     "E-LOWQ": "screened out on methodology at the title/abstract stage (RQ9's screen would fail S1 or S2)",
     "E-PRIORITY": "not assessed in full text under the budget: by its title the setting is at best class 2 or 3 (non-US or single-sector stocks, an index, an industry) or the statistic is unlikely to map (a price level); counted as not reached, not as excluded on merit",
+    # Part 3 (2026-12-07; reports/2026-12-03_lmu-skill-reevaluation/l1/protocol_part3.md, P3-7): the Overtoad's
+    # ruling (m) of 2026-12-05T10:01:10Z (pre-registration v1.1, PR-5.1). Not an exclusion: the build counts it apart.
+    "D-REVIEW": "a review or survey: admitted under its type and coded discovery only (PR-5.1 as ruled (m)); neither kept for full text as a source nor excluded on merit",
 }
 
 
@@ -285,6 +293,9 @@ def cmd_cites(args: argparse.Namespace) -> int:
     params = {"filter": f"cites:{args.work}", "per-page": args.limit, "sort": "cited_by_count:desc"}
     if args.search:
         params["search"] = args.search
+    # Part 3 (2026-12-07): later pages of a forward set (OpenAlex pages up to 10,000 results; per-page at most 200).
+    if args.page > 1:
+        params["page"] = args.page
     url = "https://api.openalex.org/works?" + urllib.parse.urlencode(params)
     result = C.http_get(url)
     hits, total = _hits_openalex(result["body"])
@@ -381,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tag", required=True)
     p.add_argument("--limit", type=int, default=25)
     p.add_argument("--search", default="")
+    p.add_argument("--page", type=int, default=1, help="part 3: the page of the forward set (sorted by citations, descending)")
     p.set_defaults(func=cmd_cites)
     p = sub.add_parser("oa")
     p.add_argument("dois", nargs="+")
