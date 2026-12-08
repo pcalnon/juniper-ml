@@ -63,7 +63,7 @@ Subcommands
 
 Every output records the plan's sha256 (line L3 is not gated by the Phase-1 pre-registration, whose PR-8.1 names LD,
 L0 and L1; the orchestrator's instruction for L3 is to record the plan's sha256 instead) and activate()'s record. V4
-also checks the Phase-1 pre-registration's sha256 (v1.0), refuses to run on a mismatch, and records it.
+also checks the Phase-1 pre-registration's sha256 (v1.1; V4 was drawn against v1.0), refuses to run on a mismatch, and records it.
 
 Run from the checkout root, at one BLAS thread (activate()'s default):
 
@@ -1512,10 +1512,10 @@ N7_TABLES_EXPECTED = 97
 CELL_GRADES_JSON = L0_DIR / "cell_grades.json"
 CELL_GRADES_SHA256 = "1317b7fc8eff209c341dd409f3a5d410c54b7f5c79c4f351f86f0d1f4d54f4c4"
 D16_DEFECT_CELLS_EXPECTED = 89
-#: The Phase-1 pre-registration (v1.0). V4 checks and records it and refuses on a mismatch; V1 to V6 keep ``PREREG``.
+#: The Phase-1 pre-registration (v1.1; V4 was drawn against v1.0). V4 checks and records it and refuses on a mismatch; V1 to V6 keep ``PREREG``.
 PREREG_PATH = REEVAL / "preregistration_phase1.md"
-PREREG_VERSION = "v1.0"
-PREREG_SHA256 = "8f1612320afbaa089b0b53ef1fe1ab3e5683ddc86a1236b2d9f50483c57e44ba"
+PREREG_VERSION = "v1.1"
+PREREG_SHA256 = "705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d"
 #: V4's decision rules, written before any V4 value (scratch, gitignored; the line note carries the durable copy).
 V4_RULES = REPO / "tmp" / "reeval" / "l3v4" / "decision_rules.md"
 V4_RULES_SHA256 = "4769f40ff8937cb88bbdf5332e72680d75831a17e93a44b95cdeb7a9b669b5f5"
