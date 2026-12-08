@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R1-1",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "(C6, PASS: 60 cells, 141 verified locators)",
+  "new": "(C6, PASS: 70 cells, 157 verified locators)"
+ },
+ {
+  "id": "R1-2a",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "K5 landed (2026-12-08T00:04Z)",
+  "new": "K5 landed (its final files at 2026-12-08T00:05Z)"
+ },
+ {
+  "id": "R1-2b",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "it landed at about 2026-12-08T00:04Z, and its legs ran under addendum 2.",
+  "new": "its `SHA256SUMS` was first written at about 2026-12-08T00:04:43Z, and the check logged at 00:04:57Z (`tmp/reeval/l4/compare/LOG.md`) saw a `k5_statement.md` (sha256 `871d05de...`) that K5's author replaced at 00:05:01Z (file times; sha256 `554ab039...`, `SHA256SUMS` rewritten; K5's own log, `tmp/reeval/l4/k5/LOG.md`, records it at 00:05:20Z and the author done at 00:05:36Z). Addendum 2 was therefore written while K5 was being finished. The K5 legs re-checked the sums at 00:07:07Z and ran on the final files (`c1_k5.json` and `c3_k5.json` record `554ab039...`), as did C6's K5 column (checked at 00:09:11Z)."
+ },
+ {
+  "id": "R1-3",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "passed at 2026-12-07T23:03Z",
+  "new": "passed at 2026-12-07T23:04Z"
+ },
+ {
+  "id": "R1-4a",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "Addendum 1 (before C3 ran) added C3's second path at the real gaps (below).",
+  "new": "Addendum 1 (before C3 ran) added C3's second path at the real gaps (below). Before the rules, at 2026-12-07T23:12Z, page 4's vector trace had been extracted and its marks and ticks listed to locate Figure 3's axes (`tmp/reeval/l4/compare/fig3/`; no line in `LOG.md`), so C4's calibration factor was fixed with Figure 3's marks in view but before any reference ran (the first K1 run started at 23:30:35Z)."
+ },
+ {
+  "id": "R1-4b",
+  "file": "notes/JUNIPER_2026-12-07_JUNIPER-RECURRENCE_LMU-KNOWN-GOOD-IMPLEMENTATION-COMPARISON.md",
+  "old": "Each is in `tmp/reeval/l4/compare/LOG.md`.",
+  "new": "Each is in `tmp/reeval/l4/compare/LOG.md` except C4's stopped first run, which has no line there (the script was last edited at 23:39:03Z, just before the run that wrote `c4_capacity.json`). The first outputs of C6 (23:28Z) and C3 (23:57Z) were overwritten by their reruns, so only `LOG.md`'s counts record them."
+ }
+]
