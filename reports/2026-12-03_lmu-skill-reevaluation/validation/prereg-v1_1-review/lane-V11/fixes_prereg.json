@@ -1,0 +1,98 @@
+[
+ {
+  "id": "V11-1a",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "with its measured size (0.063 to 0.288 at nominal\n  0.05 on line L2's synthetic designs: the L2 note's P1, option 1)",
+  "new": "with its measured size (line L2 measured 0.063 to 0.288\n  at nominal 0.05 on its synthetic designs, at the gross no-skill boundary: the L2 note's P1, option 1)"
+ },
+ {
+  "id": "V11-1b",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "critical value 3.764, at 0.069 to 0.124 against\n  nominal 0.05 on line L2's synthetic designs (the L2 note's D4.1, D4.2 and P2;",
+  "new": "critical value 3.764 (line L2 measured 0.069 to 0.124\n  at nominal 0.05, the largest over its synthetic designs at each horizon and readout; the L2 note's D4.1, D4.2 and P2;"
+ },
+ {
+  "id": "V11-2",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "such a drift cancels exactly, and a constant position earns none of it in\n  expectation (though not in every sample, as under v1.0's statistic), so only timing is credited;",
+  "new": "such a drift cancels exactly, and a constant position earns none of it (its score is zero in\n  expectation, though not, as under v1.0's statistic, in every sample), so only timing is credited;"
+ },
+ {
+  "id": "V11-3a+V11-4a",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "QLIKE losses after the proxy's measured noise floor F_h is removed from\n  both (PR-2.1; ruling (d) as the Overtoad's ruling of 2026-12-05T10:01:10Z reads it, post hoc: PR-0.5) (the model's mean over the baseline's on the same rows",
+  "new": "QLIKE losses after the proxy's measured noise floor NF_h is removed from\n  both (PR-2.1; ruling (d) on the noise-corrected scale as the L2 note's D4.3 reads it, by the Overtoad's ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5) (the model's mean less NF_h over the baseline's less NF_h on the same rows"
+ },
+ {
+  "id": "V11-3b",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "after the volatility proxy's measured noise floor\n    F_h is removed from both: (L_m - F_h) / (L_b - F_h), L_m and L_b the model's and the baseline's mean QLIKE on the\n    same rows and F_h the loss the proxy's noise adds alike to every forecast's mean QLIKE. L5's pre-registration\n    states how F_h is measured",
+  "new": "after the volatility proxy's measured noise floor\n    NF_h is removed from both: (L_m - NF_h) / (L_b - NF_h), L_m and L_b the model's and the baseline's mean QLIKE on the\n    same rows and NF_h the loss the proxy's noise adds alike to every forecast's mean QLIKE (the L2 note's F_h, not\n    PR-2.4's fitted-model floor F_h). L5's pre-registration\n    states how NF_h is measured"
+ },
+ {
+  "id": "V11-3c",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "mean QLIKE less F_h over the train-mean\n    forecast's mean QLIKE less F_h (as in theta: PR-3.1) on the same rows, computed with theta from the baselines and F_h alone.",
+  "new": "mean QLIKE less NF_h over the train-mean\n    forecast's mean QLIKE less NF_h (as in theta: PR-3.1) on the same rows, computed with theta from the baselines and NF_h alone."
+ },
+ {
+  "id": "V11-3d+V11-4b",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "less the proxy's noise floor F_h (PR-2.1: ruling (d) as the Overtoad's\n  ruling of 2026-12-05T10:01:10Z reads it, post hoc: PR-0.5) to that of the per-ticker train-mean variance forecast\n  less F_h (PR-1.3's third",
+  "new": "less the proxy's noise floor NF_h (PR-2.1: ruling (d) on the noise-corrected scale as the L2 note's D4.3 reads it, by the Overtoad's\n  ruling of 2026-12-05T10:01:10Z, post hoc: PR-0.5) to that of the per-ticker train-mean variance forecast\n  less NF_h (PR-1.3's third"
+ },
+ {
+  "id": "V11-3e",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "Added by v1.1, post hoc (PR-0.5): F_h, the proxy's noise floor that SESOI_U3 removes",
+  "new": "Added by v1.1, post hoc (PR-0.5): NF_h, the proxy's noise floor that SESOI_U3 removes"
+ },
+ {
+  "id": "V11-7",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "an equivalence result: R2's\n  one-sided 95% upper bound below m_U2 (PR-3.2)",
+  "new": "an equivalence result: R2's\n  one-sided 95% upper bound, read at the forecast level by the route U2's verdict takes at h, below m_U2 (PR-3.2)"
+ },
+ {
+  "id": "V11-8",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "screen\"; post hoc (the Overtoad's ruling of 2026-12-04T07:21:04Z);",
+  "new": "screen\"; post hoc (the Overtoad's ruling of 2026-12-04T07:21:04Z, as read at 2026-12-05T10:01:10Z);"
+ },
+ {
+  "id": "V11-9",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "reversing line L2's decision rule DR-10, under which the forecast-level series decided\n  nothing)",
+  "new": "reversing the last sentence of line L2's decision rule DR-10, under which the forecast-level series decided\n  nothing)"
+ },
+ {
+  "id": "V11-10",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "squared Sharpe ratio, the identity's own units;",
+  "new": "squared Sharpe ratio, the units of Campbell and Thompson's identity;"
+ },
+ {
+  "id": "V11-11",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "DeltaS2_h = 0.0425 h/252 (PR-1.3's values). It",
+  "new": "DeltaS2_h = 0.0425 h/252 (PR-1.3's values, changed at 2026-12-04T07:21:04Z: post hoc, PR-0.5). It"
+ },
+ {
+  "id": "V11-12a",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "with the values changed at 07:21:04Z and three row definitions",
+  "new": "with c and U2's Sharpe ratios changed at 07:21:04Z and three row definitions"
+ },
+ {
+  "id": "V11-12b",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "its values changed at 07:21:04Z and its U1 metric",
+  "new": "its c and U2's Sharpe ratios changed at 07:21:04Z and its U1 metric"
+ },
+ {
+  "id": "V11-13",
+  "file": "tmp/reeval/v1_1/preregistration_phase1_v1_1_FINAL.md",
+  "old": "is reported beside it and never decides this",
+  "new": "is reported beside the forecast-level test and never decides this"
+ }
+]

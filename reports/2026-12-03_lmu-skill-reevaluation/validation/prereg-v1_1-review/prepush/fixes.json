@@ -1,0 +1,116 @@
+[
+ {
+  "id": "P-1a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "Read before it: LD's, L0's and L1 parts 1 and 2's results",
+  "new": "Read before it: LD's, L0's, L3's and L1 parts 1 and 2's results"
+ },
+ {
+  "id": "P-1b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "no PES value, E5 verdict or study cell had been computed.",
+  "new": "no PES value or E5 verdict had been computed, and the only study cells computed were LD's and L0's recomputations, L3's instrumented fits and the infrastructure's parity re-runs."
+ },
+ {
+  "id": "P-2a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "U1's statistic demeaned by the mean of the fold's later blocks, with v1.0's statistic and the ratio of their standard errors displayed beside (P1)",
+  "new": "U1's statistic demeaned by the mean of the fold's later blocks with each fold's last block left out of the score, v1.0's statistic with its measured size and the ratio of their standard errors displayed beside (P1)"
+ },
+ {
+  "id": "P-4b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/preregistration_phase1_log.md",
+  "old": "and each one's own check accepts v1.1 and refuses v1.0 (`validation/prereg-v1_1-review/landing/prove_checks.json`)",
+  "new": "and each one's own check accepts v1.1 and refuses v1.0, but one, which records the pre-registration without enforcing it, records the mismatch (`validation/prereg-v1_1-review/landing/prove_checks.json`)"
+ },
+ {
+  "id": "P-13a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "the file the log's rows of\n   2026-12-05T10:01:10Z cite at its scratch path.",
+  "new": "the file the first of the log's rows of\n   2026-12-05T10:01:10Z cites at its scratch path."
+ },
+ {
+  "id": "P-8a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "`sha256sum -c --ignore-missing SHA256SUMS` in\nthat directory verifies every archived file.",
+  "new": "`sha256sum -c --ignore-missing SHA256SUMS` in\nthat directory verifies every archived file but `fixes_prereg.json` and `fixes_plan.json`, the split of `fixes.json`\nby target file that the fixes were applied from (an exact partition of its 22 entries; not in the lane's sums)."
+ },
+ {
+  "id": "P-8b (only with the archive step: tmp/reeval/v1_1/plan_v0_7.md -> validation/prereg-v1_1-review/drafter/plan_v0_7.md)",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "give\n   `prereg-v1_1-review/landing/plan_v0_7_REVIEWED.md`.",
+  "new": "give\n   `prereg-v1_1-review/landing/plan_v0_7_REVIEWED.md` from the drafter's `plan_v0_7.md`."
+ },
+ {
+  "id": "P-2b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "| V11-14 | APPLIED |",
+  "new": "| V11-14 | APPLIED, and mirrored in the log's v1.1 row |"
+ },
+ {
+  "id": "P-13b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "the same thirteen the drafter's survey found.",
+  "new": "the same thirteen the drafter's survey found (`tmp/reeval/v1_1/script_constants.txt`, in the arc's scratch; its sha256 is in `prereg-v1_1-review/drafter/SHA256SUMS`)."
+ },
+ {
+  "id": "P-4a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "Each script's own check, run without its\n  `main()`, accepts v1.1 and, pointed at the frozen v1.0, refuses it: 13 of 13 (`landing/prove_checks.py`,\n  `landing/prove_checks.json`).",
+  "new": "Each script's own check accepts v1.1 and, pointed at the frozen v1.0, refuses it: 12 of 13, and the thirteenth,\n  `l3_v4_output_checks`, which records the pre-registration without enforcing it, records the mismatch (its\n  comparison is asserted directly); no script's analysis runs (`l2_ocr`'s `main()` stops at the OCR engine's import,\n  and `l2_claims`'s check is its `__main__` block) (`landing/prove_checks.py`, `landing/prove_checks.json`)."
+ },
+ {
+  "id": "P-13d",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "names no moving script's sha256.",
+  "new": "names no moving script's sha256. Both notes' headers name `preregistration_phase1.md` as v1.0, with v1.0's\n    sha256; that path holds v1.1 from this landing, and v1.0 is `validation/frozen/prereg_v1_0.md`."
+ },
+ {
+  "id": "P-9+P-7",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "  - Outputs: every output a script wrote before this landing records v1.0's sha256 and that script's sha256 then\n    (PR-8.1); none is rewritten.",
+  "new": "  - Outputs: every output that records the pre-registration's sha256 records v1.0's, and, where it records its\n    script's sha256, that script's then (PR-8.1); none is rewritten but line L4's record (below). A re-run records\n    v1.1's instead: V4's output checks (`2026-12-04_lmu_reeval_l3_v4_output_checks.py full`) drop the script's and the\n    plan's sha256 but not the pre-registration's, so V4's next redraw compares `prereg` as a known difference."
+ },
+ {
+  "id": "P-13c",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/validation/prereg_v1_1_record.md",
+  "old": "the evidence README lists v1.1",
+  "new": "the evidence README (`reports/2026-12-03_lmu-skill-reevaluation/README.md`) lists v1.1"
+ },
+ {
+  "id": "P-6",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-TOPOLOGY-VISUALIZATION-SURVEY.md",
+  "old": "since 2026-12-04 `figures` checks that file's sha256 (v1.0) whenever it draws V4",
+  "new": "since 2026-12-04 `figures` checks that file's sha256 (v1.0's until 2026-12-07, v1.1's since) whenever it draws V4"
+ },
+ {
+  "id": "P-10",
+  "file": "notes/JUNIPER_2026-12-04_JUNIPER-RECURRENCE_LMU-EQUITIES-BEST-PRACTICES-GAP-ANALYSIS.md",
+  "old": "The Overtoad ruled it at 2026-12-05T10:01:10Z: U1's verdict uses this amended statistic, PR-1.3's statistic as v1.0 states it is computed and displayed beside it with its measured size, and the ratio of the two statistics' standard errors is evaluated and displayed at every horizon (v1.1's PR-1.3).",
+  "new": "The Overtoad ruled it at 2026-12-05T10:01:10Z, choosing the amendment with a note to keep, evaluate and display both statistics; on the orchestrator's reading of that note, which v1.1's PR-1.3 carries, U1's verdict uses this amended statistic, PR-1.3's statistic as v1.0 states it is computed and displayed beside it with its measured size, and the ratio of the two statistics' standard errors is evaluated and displayed at every horizon."
+ },
+ {
+  "id": "P-12",
+  "file": "notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md",
+  "old": "changed after part A's check (above);\nnothing here is read against them.",
+  "new": "changed after part A's check (above);\nnothing here is read against them. The pre-registration's v1.1 (sha256\n`705b5d9e6f39e8851c62e477bc611dd331ff22108c1301ffb6090b83b13bcf2d`), cited as \"v1.1\", carries the rulings of 2026-12-04 and\n2026-12-05 and replaces v1.0 at that path in the pull request that lands this note's v0.6 (v1.0 is frozen as\n`reports/2026-12-03_lmu-skill-reevaluation/validation/frozen/prereg_v1_0.md`); parts 1 and 2 read v1.0, and part 3 is\nbound by v1.1."
+ },
+ {
+  "id": "P-11b",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/README.md",
+  "old": "the decision rules DR-1 to DR-10, written before any size simulation ran",
+  "new": "the decision rules DR-1 to DR-10, written before any size result existed (DR-10 while runs A and B ran)"
+ },
+ {
+  "id": "P-11a",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/README.md",
+  "old": "Each summary names its raw\nper-repetition file with that file's sha256; the raw files stay under `tmp/reeval/l2/sim/`, not committed.",
+  "new": "The return and U3 runs' summaries\nname their raw per-repetition files with each file's sha256; those files stay under `tmp/reeval/l2/sim/`, not\ncommitted, and the other summaries name none."
+ },
+ {
+  "id": "P-11c",
+  "file": "reports/2026-12-03_lmu-skill-reevaluation/README.md",
+  "old": "| `validation/prereg-v1_1-review/` | The v1.1 fidelity review's findings, fixes and two-path number checks, and the drafter's moved numbers |",
+  "new": "| `validation/prereg-v1_1-review/` | The v1.1 fidelity review's findings, fixes and two-path number checks (`lane-V11/`); the drafter's change table, the candidate texts the Overtoad was shown and the moved numbers (`drafter/`); and the landing's reviewed plan change list, the scripts that applied it, moved the scripts' constants and appended the log row, and the scripts' checks (`landing/`) |"
+ }
+]
