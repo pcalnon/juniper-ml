@@ -7,7 +7,7 @@ Evidence for the arc planned in
 whose own evidence is [`reports/2026-12-01_lmu-equities-skill-study/`](../2026-12-01_lmu-equities-skill-study/).
 
 Phase 0 (the design and its adversarial review) is done. Phase 1 has its pre-registration and its pinned environment
-(below), and its lines LD, L0, L1 (parts 1 and 2), L2 (part A) and L3 have landed, with line L4's reference environments
+(below), and its lines LD, L0, L1 (parts 1 to 3), L2 (part A) and L3 have landed, with line L4's reference environments
 (step 0) and its comparisons C1 to C4 and C6 with the independent reference K5; the pre-registration is at v1.1. Each line of inquiry adds its own subdirectory here when it runs (`ld/`, `l0/` to `l5/`, `s/`; the plan's
 Part 4.4 gives the rules).
 
@@ -113,7 +113,7 @@ Its result review (one lane) is in `validation/l3-review/`: findings, fixes, and
 computation and V6 ablation. V4's own review (one lane) is in `validation/l3v4-review/`: findings, fixes, and the
 reviewer's exact-eigenvalue, DEFECT-count and d 32 re-derivations.
 
-## `l1/` -- line L1, the literature review (parts 1 and 2)
+## `l1/` -- line L1, the literature review (parts 1 to 3)
 
 The evidence of
 [`notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md`](../../notes/JUNIPER_2026-12-03_JUNIPER-RECURRENCE_LMU-AND-EQUITIES-FORECASTING-LITERATURE-REVIEW.md):
@@ -122,10 +122,19 @@ raw, its sha256, excerpts of at most 50 words, the screen grades and the mapped 
 identity check and the verify report. Raw source texts stay outside git. Part 2 (2026-12-04) adds the sources part 1's
 review found missing, a second snowballing round, the check of the pre-registration's proposed Q6 values against
 sources (`q6_values_check.md` and `.json`) and the determinability counts (`determinability.json`: whether each
-plausible effect size and each E5 row could be computed, counts only, under both readings of the screen's grading
-unit; the Overtoad ruled per claim on 2026-12-04). Neither part computes a plausible effect size or an E5 verdict; the
-note's Part 9 lists what a part 3 must do first. The result reviews (two lanes each) are in `validation/l1-review/`
-(part 1) and `validation/l1-review-p2/` (part 2).
+plausible effect size and each E5 row could be computed, counts only). Part 3 (2026-12-07), bound by the
+pre-registration's v1.1 and by its own protocol (`protocol_part3.md`, written before any grade changed), regrades the
+catalog under v1.1's rulings (`regrade_part3.json`: every grade, mapping and cell that changed, with the ruling and the
+protocol rule), seeks the records kept and never sought and the reports not retrieved, and continues the snowballing:
+183 review sources, 94 of them part 3's; `determinability.json` gives v1.1's counts first and part 2's readings as
+records. Part 3's result review (2026-12-08) mapped one source's two effects, regraded three sources as like sources are
+graded, kept the sign of every squared correlation and labeled post hoc every change made after counts had been read:
+the outputs carry the edited catalog, and `determinability.json`'s `review3_counts_both_ways` keeps part 3's counts as
+delivered beside it (written after each build by `util/ad-hoc/2026-12-08_lmu_reeval_l1_review3_scenarios.py`, before
+the verify run and `SHA256SUMS`). No part computes a plausible effect size or an E5 verdict; the note's Part 9 lists the
+readings the Overtoad must rule first. The result reviews (two lanes each) are in `validation/l1-review/` (part 1),
+`validation/l1-review-p2/` (part 2) and `validation/l1-review-p3/` (part 3: each lane's findings and text fixes, with a
+`SHA256SUMS`).
 
 ## `l2/` -- line L2, best practices and gap analysis (part A)
 
